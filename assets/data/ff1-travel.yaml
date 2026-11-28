@@ -170,13 +170,13 @@ dungeons:
   start: {map: western-keep-1f, entrance: arrival}
   goal: {boss: western-keep-2f}
   ff1: {cells: 511, chests: 3, story: 23, clear: 227}
-  enforce: false
+  enforce: true    # S1-4a
 - id: marsh_cave
   maps: [marsh-cave-b1, marsh-cave-b2, marsh-cave-b3]
   start: {map: marsh-cave-b1, entrance: arrival}
   goal: {boss: marsh-cave-b3}
   ff1: {cells: 3638, chests: 18, story: 165, clear: 782}
-  enforce: false
+  enforce: true    # S1-4a
 - id: dwarf_hall
   maps: [dwarf-hall]
   start: {map: dwarf-hall, entrance: arrival}
