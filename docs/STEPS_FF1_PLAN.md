@@ -671,3 +671,16 @@ S1-3 and S1-4 re-fit on the real geometry.
 machinery of rev 5 is dropped: S1-1 removes the 7.0 bound instead); D-S5 becomes variant M (`exploreTour` in
 `quest.yaml`, filled by S1-4a / S1-4e / S1-4f). 5.5 step 3's short branch no longer stops; the surplus branch and the
 gold check still do.
+
+## S1-3 implementation note (found while starting S1-3; re-check 5.3.1 with Momus before the refactor commit)
+
+The region specs (`world_specs/*.py`) do not call `S.world` / `S.poly` themselves: their records keep Cornelia-relative
+offsets, and the worldgen modules convert them (`worldgen/compose.py:27,44,54`, `climate.py:37`, `gorges.py:58`,
+`owners.py:45`, `relief.py:30,33,40`, `shape.py:51,75,78,80,85,94,109,117,124,127`, `stamps.py:47,92,98,101`), next to
+the content-time callers 5.3.1 lists. Two ways to apply k: (1) the `_k` forms at those worldgen call sites, which need
+each record's region (the merged `bundle` lists carry it only on `Continent.region`), or (2) one transform at
+`world_specs.load()` that scales the offset fields of every non-act-1 `RegionSpec` (polygons, `owner_line`, ridge /
+barrier / wall / sea-line points, pass / cone / dock `at` and `toward`, disc / lake / isle centres, inland-sea
+polygons, `routes`, climate-hint points, corridor and road points; never radii, widths, spot `offset`s (site-relative)
+or `sites` (absolute, from `target(ref)`)), plus the content-time `_k` callers. (2) keeps worldgen unchanged and is the
+recommended form; its k = 1 byte-equality commit stays as 5.3.1 says.
