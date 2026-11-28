@@ -639,7 +639,7 @@ O-4, O-5, O-7, O-8 resolved and removed; the branch re-cut from f191ba48.
 - Notes: R10 points to the ruled exception; check 4 keeps the leg's other gates; act 1's acceptance includes
   `approaches`; S1-0 reports each cap's extra fights.
 
-## S1-0 result: the feasibility fit (2026-11-28, base f191ba48)
+## S1-0 result: the feasibility fit (2026-11-28, base f191ba48; re-measured on a192fe00 after `equip-ff1`)
 
 `npm run grind-fit -- --base docs/steps_ff1_base.json` wrote the base (32 points). `npm run grind-fit -- --estimate
 --variant A|B|M` gave (full tables: `docs/steps_ff1_feasibility.md`):
@@ -656,6 +656,10 @@ O-4, O-5, O-7, O-8 resolved and removed; the branch re-cut from f191ba48.
   Astos, 4 more than today's model's 69 with the keep) and **S10 12** (the dwarves' voyage at 3/256: 30 fights, 20
   fewer than today's model's 50). S14 lands at 7.0, the cap. S31 (optional, no band) ends 1.5 levels under its base,
   reported only.
+
+Re-measured on mainline a192fe00 (`equip-ff1` merged): `npm run travel` unchanged (80 rows, 17 in window); the base's
+levels unchanged, start gold 10,000 G lower from S19 on (one price of the equipment overhaul); every variant's fit
+table unchanged (same grinds, levels, gold deltas within rounding).
 
 This is 5.5 step 3's stop: it needs the user's rulings on (1) the caps S6 13.5 and S10 12 (D-S12), and (2) variant
 B exploration for the four named dungeons (option (f)). The estimate's scalings are uniform per region and dungeon;
