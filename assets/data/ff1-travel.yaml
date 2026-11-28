@@ -183,33 +183,33 @@ dungeons:
   goal:
     npc: [dwarf-hall, ert_nerrick]
   ff1: {cells: 465, chests: 10, story: 69, clear: 127}
-  enforce: false
+  enforce: true    # S1-4b
 - id: earth_cave_vampire
   maps: [cavern-earth-b1, cavern-earth-b2, cavern-earth-b3]
   start: {map: cavern-earth-b1, entrance: arrival}
   goal: {boss: cavern-earth-b3}
   ff1: {cells: 1443, chests: 16, story: 235, clear: 752}
-  enforce: false
+  enforce: true    # S1-4b
 - id: earth_cave_lich
   maps: [cavern-earth-b1, cavern-earth-b2, cavern-earth-b3, cavern-earth-b4, cavern-earth-b5]
   start: {map: cavern-earth-b1, entrance: arrival}
   goal: {boss: cavern-earth-b5}
   ff1: {cells: 2680, chests: 24, story: 433, clear: 1065}
-  enforce: false
+  enforce: true    # S1-4b
 - id: giant_tunnel
   maps: [giant-tunnel]
   start: {map: giant-tunnel, entrance: arrival}
   goal:
     exit: [giant-tunnel, ert_giant_west]
   ff1: {cells: 107, chests: 4, story: 31, clear: 66}
-  enforce: false
+  enforce: true    # S1-4b
 - id: sage_cave
   maps: [sage-cave]
   start: {map: sage-cave, entrance: arrival}
   goal:
     npc: [sage-cave, ert_sarda]
   ff1: {cells: 155, chests: 0, story: 48, clear: 48}
-  enforce: false
+  enforce: true    # S1-4b
 - id: gurgu
   maps: [gurgu-b1, gurgu-b2, gurgu-b3, gurgu-b4, gurgu-b5]
   start: {map: gurgu-b1, entrance: arrival}
