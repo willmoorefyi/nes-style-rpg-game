@@ -252,7 +252,7 @@ stages:
     kit: w_s10
     maps: [dwarf-hall]
     zones: [overworld:ert_isthmus, overworld:ert_aldi, overworld:ert_sea, overworld:a1_north_sea, overworld:elf_sea]
-    grind: 16.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 6.0 -> 16.5
+    grind: 16.0    # pass S1-4b: re-fit with the dwarf hall's re-layout 16.5 -> 16.0; S1-3: FF1's world (scale, chances, routes) re-fit 6.0 -> 16.5
     # on foot at the hall's mouth, the ship moored at the dwarves' landing cove (the `ert_dwarf` dock)
     entry: {map: overworld, at: ert_s_dwarf, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_dwarf_ship}]}
     walk: [overworld:warp:dwarf-hall, dwarf-hall:npc:ert_nerrick]
@@ -272,7 +272,7 @@ stages:
     kit: w_s12
     maps: [giant-tunnel, sage-cave]
     zones: [overworld:ert_badlands, overworld:ert_sarda_coast]
-    grind: 4.0    # pass S1-3: FF1's world (scale, chances, routes) re-fit 5.0 -> 4.0; QW2: 7.0 -> 5.0 (Sarda's cave moved to the south cape, a 42-step walk from the tunnel)
+    grind: 2.0    # pass S1-4b: FF1's tunnel (8/256, the badlands table) and Sarda's cave re-fit 4.0 -> 2.0; S1-3: FF1's world (scale, chances, routes) re-fit 5.0 -> 4.0; QW2: 7.0 -> 5.0 (Sarda's cave moved to the south cape, a 42-step walk from the tunnel)
     # on foot at the tunnel's east mouth, the ship moored at Melmond's harbour (the `ert_melmond` dock)
     entry: {map: overworld, at: ert_s_giant, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_melmond_ship}]}
     walk: [overworld:warp:giant-tunnel, giant-tunnel:npc:ert_giant, giant-tunnel:warp:ert_giant_west,
@@ -347,7 +347,7 @@ stages:
     kit: w_s11
     maps: [cavern-earth-b1, cavern-earth-b2, cavern-earth-b3]
     zones: [overworld:ert_plain]
-    grind: 6.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 7.0 -> 6.5
+    grind: 4.0    # pass S1-4b: FF1's Cavern of Earth B1-B3 re-fit 6.5 -> 4.0; S1-3: FF1's world (scale, chances, routes) re-fit 7.0 -> 6.5
     # where S10 ends, on foot at the dwarf hall's mouth with the ship at the landing cove (the `ert_dwarf` dock): the
     # cavern lies beyond the canal, so withholding CANAL_OPEN strands it (GT-12, GT-13 read S11's SKIP)
     entry: {map: overworld, at: ert_s_dwarf, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_dwarf_ship}]}
@@ -370,7 +370,7 @@ stages:
     kit: w_s13
     maps: [cavern-earth-b4, cavern-earth-b5]
     zones: [overworld:ert_badlands]
-    grind: 3.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 4.0 -> 3.5
+    grind: 2.0    # pass S1-4b: FF1's Cavern of Earth B4-B5 re-fit 3.5 -> 2.0; S1-3: FF1's world (scale, chances, routes) re-fit 4.0 -> 3.5
     entry: {map: overworld, at: ert_s_earth_cave, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_melmond_ship}]}
     # the rod breaks B3's seal, the Sovereign falls on B5, his shade at the altar lights the crystal
     walk: [cavern-earth-b3:gate:EARTH_SEAL_BROKEN, cavern-earth-b5:battle:EARTH_CAVE_COMPLETE,

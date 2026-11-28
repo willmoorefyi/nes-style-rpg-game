@@ -2914,6 +2914,28 @@
   items: {}
   gold: 100
   enemies: []
+- id: s1_earth_b1
+  name: S1-4b - Cavern of Earth B1 (FF1 size)
+  mode: field
+  map: cavern-earth-b1
+  spawn: [23, 39]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: s1_dwarf_adit
+  name: S1-4b - the Dwarf hall's adit and strongroom
+  mode: field
+  map: dwarf-hall
+  spawn: [38, 42]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: ar_keep
   name: AR-P2 - Western Keep 1F
   mode: field
@@ -2929,7 +2951,7 @@
   name: AR-P2 - Cavern of Earth B2
   mode: field
   map: cavern-earth-b2
-  spawn: [19, 8]
+  spawn: [22, 16]
   fieldMode: walking
   party:
     - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }

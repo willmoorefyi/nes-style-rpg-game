@@ -51,9 +51,9 @@ describe('ERT-D: the Cavern of Earth floors', () => {
     expect(targets(b1, 'overworld')).toEqual(['ert_earth_cave']);
   });
 
-  it('chests per floor 3 / 4 / 3 / 4 / 2, each with its own CHEST_ERT_D_ flag; no key item in a chest', () => {
+  it('chests per floor 6 / 6 / 6 / 6 / 4 (pass S1, S1-4b: at FF1 size), each with its own CHEST_ERT_D_ flag; no key item in a chest', () => {
     const chests = [b1, b2, b3, b4, b5].map((m) => m.npcs.filter((n) => n.chestItem));
-    expect(chests.map((c) => c.length)).toEqual([3, 4, 3, 4, 2]);
+    expect(chests.map((c) => c.length)).toEqual([6, 6, 6, 6, 4]);
     const flags = chests.flat().map((n) => n.chestFlag!);
     expect(new Set(flags).size).toBe(flags.length);
     for (const f of flags) expect(f).toMatch(/^CHEST_ERT_D_/);

@@ -29,50 +29,62 @@ materials:
     sat: 1.8
     shade: 0.9
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWFFFFFFFFFFFFFFWWWWWWW
-  WWWWWWWWWFFFFFFFFFFFFFFFFFFWWW
-  WWWWWWWWW--------------FFFFWWW
-  WWWWWWWWW------------------WWW
-  WWWWWWWWW------------------WWW
-  WWWWWWWWW------------------WWW
-  WWWWWFFWW------------------WWW
-  WWWWWFFFF------------------WWW
-  WWWWW--FF--------------WWWWWWW
-  WWWWW------------------WWWWWWW
-  WWFFF------------------WWWWWWW
-  WWFFF--WW--------------WWWWWWW
-  WW-----WW--------------WWWWWWW
-  WWWWW--WWWWWWWWWWWWWWWWWWWWWWW
-  WWWWW--WWWWWWWWWWWWWWWWWWWWWWW
-  WWWWW--FFFFFFFFFFFFFFFFWWWWWWW
-  WWWWW--FFFFFFFFFFFFFFFFWWWWWWW
-  WWWWW------------------WWWWWWW
-  WWWWW-------------WWWWWWWWWWWW
-  WWWWWWWWWWWWWWWW--WWWWWWWWWWWW
-  WWWWWWWWWWWWWWWW--WWWWWWWWWWWW
-  WWWWWWWWWWWWWWWW--WWWWWWWWWWWW
-  WWWWWWWWWWWWWWWW--WWWWWWWWWWWW
-  WWWWWWWWWWWWWWWW--WWWWWWWWWWWW
-  WWWWWWWWWWWFFFFF--FWWWWWWWWWWW
-  WWWWWWWWWWWFFFFF--FWWWWWWWWWWW
-  WWWWWWWWWWW--------WWWWWWWWWWW
-  WWWWWWWWWWW--------WWWWWWWWWWW
-  WWWWWWWWWWW--------WWWWWWWWWWW
-  WWWWWWWWWWW--------WWWWWWWWWWW
-  WWWWWWWWWWW--------WWWWWWWWWWW
-  WWWWWWWWWWW--------WWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWFFFFFFFFFFFFFFWWWWWWWWWWWWWWWWW
+  WWWWWWWWWFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWW
+  WWWWWWWWW--------------FFFFWWWWWWWWWWWWW
+  WWWWWWWWW------------------WWWWWWWWWWWWW
+  WWWWWWWWW------------------WWWWWWWWWWWWW
+  WWWWWWWWW------------------WWWWWWWWWWWWW
+  WWWWWWWWW------------------WWWWWWWWWWWWW
+  WWWWWWWWW------------------WWWWWWWWWWWWW
+  WWWWWWWWW--------------WWWWWFWWWWWWWWWWW
+  WWWWWWWWW--------------WWWWWFWWWWWWWWWWW
+  WWWWWWWWW--------------WWWWW-WWWWWWWWWWW
+  WWWWWWWWW--------------WWWWW-WWWWWWWWWWW
+  WWWWWWWWW--------------WWWWW-WWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWW--WWWWWWWW-WWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWW--WWWWWWWW-WWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWW--FFFFFFFF-FFFFFFFWWWW
+  WWWWWWWWWWWWWWWWWW--FFFFFFFF-FFFFFFFWWWW
+  WWWWWWWWWWWWWWWWWW------------------WWWW
+  WWWWWWWWWWWWWWWWWW------------------WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWFWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWFWWWWWWWWWWWWWWWWWWWWWWW%%FFFW
+  WWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWW%%FFFW
+  WWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWW-----W
+  WWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWFFFFFF-FFFFFFFFFFFFFFFFFFFFFFF--WWWW
+  WWWWFFFFFF-FFFFFFFFFFFFFFFFFFFFFFF--WWWW
+  WWWW---------------------%%%--------WWWW
+  WWWW---------------------%%%--------WWWW
+  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWW%%WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWW%%WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWW--WWWWWWWWFFFFFFFFWWWWWWWWWWWWWWWWWW
+  WWWW--WWWWWWWWFFFFFFFFWWWWWWWWWWWWWWWWWW
+  WWWW--FFFFFFFF--------WWWWWWWWWWWWWWWWWW
+  WWWW--FFFFFFFF--------FFFFFFWWWWWWWWWWWW
+  WWWW------------------FFFFFFWWWWWWWWWWWW
+  WWWW------------------------WWWWWWWWWWWW
+  WWWWWWWWWWWWWW--------WWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWW--------WWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [13, 27]
+  arrival: [16, 38]
   boss: [15, 8]
 objects:
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 13
-  y: 25
+  x: 16
+  y: 36
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -123,64 +135,78 @@ objects:
 - type: deco
   parts:
   - [brazier]
-  x: 12
-  y: 28
+  x: 15
+  y: 41
 - type: deco
   parts:
   - [brazier]
-  x: 17
-  y: 28
+  x: 20
+  y: 41
 - type: deco
   parts:
   - [ar_crystal_tall_0_0]
   - [ar_crystal_tall_1_0]
+  x: 12
+  y: 2
+  on_wall: true
+- type: deco
+  parts:
+  - [ar_crystal_tall_0_0]
+  - [ar_crystal_tall_1_0]
+  x: 22
+  y: 2
+  on_wall: true
+- type: deco
+  parts:
+  - [ar_wall_torch_0_0]
+  x: 26
+  y: 3
+  on_wall: true
+- type: deco
+  parts:
+  - [ar_wall_torch_0_0]
   x: 9
-  y: 2
-  on_wall: true
-- type: deco
-  parts:
-  - [ar_crystal_tall_0_0]
-  - [ar_crystal_tall_1_0]
-  x: 11
-  y: 26
-  on_wall: true
-- type: deco
-  parts:
-  - [ar_wall_torch_0_0]
-  x: 23
-  y: 2
-  on_wall: true
-- type: deco
-  parts:
-  - [ar_wall_torch_0_0]
-  x: 7
-  y: 16
+  y: 28
   on_wall: true
 - type: deco
   parts:
   - [ar_crystal_cluster_0_0]
-  x: 19
+  x: 20
   y: 12
 - type: deco
   parts:
   - [ar_skull_0_0]
-  x: 10
-  y: 9
+  x: 13
+  y: 12
 npcs:
 - id: chest_ert_d_b5_drift_w
   sprite: chest
-  x: 2
-  y: 13
+  x: 10
+  y: 23
   chestItem: phoenix_down
   chestFlag: CHEST_ERT_D_B5_DRIFT_W
   dialog: [You found a Phoenix Down!]
 - id: chest_ert_d_b5_drift_e
   sprite: chest
-  x: 22
-  y: 18
+  x: 38
+  y: 24
   chestItem: wizard_staff
   chestFlag: CHEST_ERT_D_B5_DRIFT_E
   dialog: [You found a Wizard Staff!]
+- id: chest_ert_d_b5_crevasse
+  sprite: chest
+  x: 28
+  y: 11
+  chestItem: ether
+  chestFlag: CHEST_ERT_D_B5_CREVASSE
+  dialog: [You found an Ether!]
+- id: chest_ert_d_b5_hoarfrost
+  sprite: chest
+  x: 27
+  y: 41
+  chestItem: hi_potion
+  chestFlag: CHEST_ERT_D_B5_HOARFROST
+  dialog: [You found a Hi-Potion!]
 - id: ert_d_lich
   sprite: king
   tint: '#b9d4ec'
@@ -202,9 +228,9 @@ npcs:
     requiredFlags: [EARTH_CAVE_COMPLETE]
   dialog: ['A pale shade of the king kneels at the altar, his hands on a dull grey crystal.']
 transitions:
-- {x: 13, y: 26, targetMap: cavern-earth-b4, targetEntrance: down}
-- {x: 14, y: 26, targetMap: cavern-earth-b4, targetEntrance: down}
-encounterRate: {min: 18, max: 30}
+- {x: 16, y: 37, targetMap: cavern-earth-b4, targetEntrance: down}
+- {x: 17, y: 37, targetMap: cavern-earth-b4, targetEntrance: down}
+encounterChance: 8
 encounters:
 - groups:
   - {id: earth_elemental, min: 1, max: 1}
@@ -234,5 +260,5 @@ scriptedEncounters:
   postVictoryCutscene: ert_lich_falls
   message: 'The Sovereign stands, and the cavern walls bulge: two shapes of living rock tear free to stand at his side.'
 ambient:
-- {kind: flame, prop: wall_torch, x: 23, y: 2}
-- {kind: flame, prop: wall_torch, x: 7, y: 16}
+- {kind: flame, prop: wall_torch, x: 26, y: 3}
+- {kind: flame, prop: wall_torch, x: 9, y: 28}

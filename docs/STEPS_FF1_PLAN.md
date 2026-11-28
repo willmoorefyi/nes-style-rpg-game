@@ -787,3 +787,46 @@ Both dungeons `enforce: true`; `npm run travel`: 43 rows in window, 0 enforced O
 S6 4.0 -> 13.5 (Astos L10.56, base 10.54; start gold -2.2 %; the plan's estimate was 13.5). `--check` OK; every
 later stage unchanged within 0.15 of its base. `quest --strict` OK (c: 934,509 states). No gate row or
 `nonLoadBearing` changed (no `--mutate`).
+
+## S1-4b result (2026-11-28, on c843ab7c)
+
+**Cavern of Earth** (`layouts/earth/cavern_upper.py`, `cavern_lower.py`, chance 8 through `cavern_common.CHANCE`):
+B1 48x42 (the west arm now winds north in a serpentine to the stair room, the east arm runs north to the annex stair,
+six blind drifts), B2 52x46 (a drift down to the lake loop, the south cut round to the stair chamber; the slide and the
+walled-off ore annex kept), B3 48x40 (a bone stair winds down from the arrival to the hall of niches; the vampire and
+his bier kept at (34, 14); the rod seal (gate (28, 33)) and its chamber with the stair down now south of the hall),
+B4 52x44 (a frost drift up to a larger ring; the false stair, the pit, the pocket and the crack kept), B5 40x46 (the
+approach doubles back west, east and west; the Sovereign (15, 6), the throne and the altar shade (24, 6) kept, so the
+`nonLoadBearing` cells of S11 and S13 are unchanged). Every old chest, NPC, stair, gate and slide kept and moved with
+the geometry; 12 new chests (consumables only): 6 / 6 / 6 / 6 / 4 per floor. Props of `props_ar_maps.DRESS`
+re-placed (same props, same counts). To the vampire: cells 1,544 (>= 1,155), chests 18 (>= 14), story 233 (200-270),
+clear 699 (639-865). To the Lich: cells 2,561 (>= 2,144), chests 28 (>= 22), story 406 (368-498), clear 1,065
+(905-1,225).
+
+**Giant's tunnel** (`layouts/earth/giant.py`): chance 8 with the `ert_badlands` table (`world_earth_sites.TABLES`,
+no new enemy), backdrop `cave`; the geometry kept (a spoil nook added so no cell is lost), three new chests (the bore,
+the east cavern's dig, the west gallery's spoil); the Great Axe (C2) kept at (4, 18). Cells 265, chests 4, story 32
+(25-37), clear 70 (56-76).
+
+**Sarda's cave** (`layouts/earth/sage.py`, chance 0): 20x28, the room kept with Sarda at (7, 5) (S12's
+`nonLoadBearing` cell), a winding tide passage from the south mouth. Cells 151 (>= 124), story 45 (41-55), clear 51
+(41-55).
+
+**Dwarf hall** (`layouts/earth/dwarf.py`, chance 0): 44x44, the hall and its north rooms kept (the DW scenario spawns
+stay valid), a long adit from the south mouth, a strongroom with ten chests (consumables) off the hall's east end.
+Cells 720, chests 10 (>= 9), story 67 (59-79), clear 118 (108-146).
+
+All five dungeons `enforce: true`; `npm run travel`: 80 rows, 59 in window, 0 enforced OUT.
+
+**Grind re-fit** (`grind-fit --fit S10,S11,S12,S13`, no cap): S10 16.5 -> 16.0 (L11.36, base 11.37; start gold
+-9.7 %), S11 6.5 -> 4.0 (the Vampire L14.32, base 14.37; -9.9 %), S12 4.0 -> 2.0 (L15.09, base 15.06; -4.8 %), S13
+3.5 -> 2.0 (the Lich L17.06, base 17.07; -2.7 %). Every later stage within 0.12 of its base. `--check` OK;
+`quest --strict` OK (c: 934,509 states). No gate row or `nonLoadBearing` changed (no `--mutate`).
+
+**Tests and data**: `ert_d_cavern` chest counts, `dwNpcArt` counts the hall's dwarves without the chests; the
+`ar_earth` scenario spawn moved; scenarios `s1_earth_b1`, `s1_dwarf_adit` added.
+
+**Gates**: the five layout scripts re-run byte-equal; `build_map.py` and `--check-determinism` on the 8 maps;
+`npm run travel` 0 enforced OUT; `quest --strict` OK; `grind-fit --check` OK; `npm run build` OK; `test:fast` 509
+files, 12,125 tests pass. Browser (`?mute=1`): `s1_earth_b1` (the mouth, the hall, a B1 battle of wights at 8/256),
+`s1_dwarf_adit` and `w_dw_hall` (the adit, the strongroom's ten chests); screenshots in `~/temp/ff-game/steps/s1-4b/`.

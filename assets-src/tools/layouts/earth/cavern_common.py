@@ -21,6 +21,7 @@ ICE = {"floor_stone": {"from": "ar_ice"}, "rubble": {**remap("ice", "ar_temple_r
        "in_wall_top": {"from": "temple_wall_top", "shade": 0.4},
        "in_wall_face": {**remap("ice", "temple_wall_face"), "shade": 0.9}}
 EXIT = {"map": "overworld", "entrance": "ert_earth_cave"}
+CHANCE = 8                                   # pass S1 (S1-4b): FF1's dungeon chance, 8/256
 NOTE = ("Concept: a cavern under the grey badlands that the earth's rot drains into; the upper galleries are a "
         "vampire's larder, and under them lies the frozen undercroft of the Rime Sovereign's drowned-in-stone fortress.\n"
         "Distinct: an ore annex reached by its own stair from B1 and walled off from the rest of B2; a still cave lake "
@@ -40,13 +41,17 @@ def table(*rows: tuple[int, list[tuple[str, int, int]]]) -> list[dict]:
 class Room(BaseRoom):
     def write_floor(self, header: str, entrances: dict, *, mats: dict, encounters: list, background: str = "cave",
                     can_save: bool = True, extra: dict | None = None) -> Path:
-        quiet = {"encounterRate": {"min": 18, "max": 30}, "encounters": encounters,
+        quiet = {"encounterChance": CHANCE, "encounters": encounters,
                  "battleBackgrounds": {"default": background}, "no_static_chokepoints": True,
                  "no_unreachable_walkable": True}
         script = "earth/cavern_upper.py" if self.id[-1] in "123" else "earth/cavern_lower.py"
         return self.write(f"{header}\n{NOTE}", entrances, kits=KITS, mats=mats, trim=None, quiet=quiet, script=script,
                           legend=LEGEND, music="dungeon",
                           extra={"exit": EXIT, **(extra or {}), "canSave": can_save})
+
+    def path(self, *pts: tuple[int, int], width: int = 2, ch: str = "-") -> None:
+        """A corridor along the polyline `pts` (`width` cells, anchored top-left)."""
+        self.g.line(list(pts), ch, width=width)
 
     def chest(self, cid: str, item: str, label: str, x: int, y: int) -> None:
         self.npcs.append({"id": f"chest_ert_d_{cid}", "sprite": "chest", "x": x, "y": y, "chestItem": item,

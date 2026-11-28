@@ -30,37 +30,49 @@ materials:
     sat: 1.3
     shade: 0.95
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWFFFFFFFFFWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWFFFFFFFFFWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWW---------WWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWW---------WWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWW---------WWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWW---------WWWFFFFFFFFFFFFFWW
-  WWWWWWWWWWWWW---------WWWFFFFFFFFFFFFFWW
-  WWFFFFFFFFWWW---------WWW-----------%%WW
-  WWFFFFFFFFWWW---------WWW-----------%%WW
-  WW--------FFFFFFF-FFFFFFF-------------WW
-  WW--------FFFFFFF-FFFFFFF-------------WW
-  WW------------------------------------WW
-  WW------------------------------------WW
-  WW------------------------------------WW
-  WW--------WW-WWWWWWWW-WWW-------------WW
-  WW--------WW-WWWWWWWW-WWW--%%%--------WW
-  WWWW--WWWWWW-WWWWWWWW-WWW--%%%--------WW
-  WWWW--WWWWWW-WWWWWWWW-WWW--%%%--------WW
-  WWWW--WWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWWW
-  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFFWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFFWWWWWWWWWW
+  WWFFFFFFFFWWWWWWWWWWWWWWW-----------%%WWWWWWWWWW
+  WWFFFFFFFFWWWWWWWWWWWWWWW-----------%%WWWWWWWWWW
+  WW--------FFFFFFFFFFFWWWW-------------WWWWWWWWWW
+  WW--------FFFFFFFFFFFWWWW-------------WWWWWWWWWW
+  WW-------------------WWWW-------------WWWWWWWWWW
+  WW--------WWWWWWWWWWWWWWW-------------WWWWWWWWWW
+  WW--------WWWWWWWWWWWWWWW-------------WWWWWWWWWW
+  WW--------WWWWWWWWWWWWWWW-------------WWWWWWWWWW
+  WW--------WWWWWWWWWWWWWWW--%%%--------WWWWWWWWWW
+  WWWWW--WWWWWWWWWWWWWWWWWW--%%%--------WWWWWWWWWW
+  WWWWW--WWWWWWWWWWWWWWFWWW--%%%--------WWWWWWWWWW
+  WWWWW--WWWWWWWWWWWWWWFWWWWWWWWW--WWWFWWWWWWWWWWW
+  WWWWW--WWWWWWWWWWWWWW-WWWWWWWWW--WWWFWWWWWWWWWWW
+  WWWWW--FFFFFFFFWWWWWW-WWWWWWWWW--WWW-WWWWWWWWWWW
+  WWWWW--FFFFFFFFWWWWWW-WWWWWWWWW--WWW-WWWWWWWWWWW
+  WWWWW----------WWWWWF-FFFFFFFFF--FFF-FFWWWWWWWWW
+  WWWWW----------FWWWWF-FFFFFFFFF--FFF-FFWWWWWWWWW
+  WWWWWW-WWWWWW--FWWWW-------------------FFFFFFWWW
+  WWWWWW-WWWWWW-%%WWWW-------------------FFFFFFWWW
+  WWWWWW-WWWWWW-%%FFFF-------------------------WWW
+  WWWWWW-WWWWWW--FFFFF-------------------WWWWW-WWW
+  WWWWWW-WWWWWW--------------------------WWWWW-WWW
+  WWWWWW-WWWWWW--------------------------WWWWW-WWW
+  WWWWWF-FFFFWWWWWWWWWWWFFFFFF-FFFFFFWWWWWWWWW-WWW
+  WWWWWF-FFFFWWWWWWWWWWWFFFFFF-FFFFFFWWWWWWWWW-WWW
+  WWWWW------WWWWWWWWWWW-------------WWWWWWWWW-WWW
+  WWWWW------WWWWWWWWWWW-------------WWWWWWWWW-WWW
+  WWWWW------WWWWWWWWWWW-------------WWWWWWWWW-WWW
+  WWWWW------WWWWWWWWWWW-------------WWWWWWWWW-WWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
   arrival: [4, 11]
-  down: [16, 7]
+  down: [23, 37]
   boss: [32, 14]
 objects:
 - type: deco
@@ -75,21 +87,21 @@ objects:
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 16
-  y: 5
+  x: 23
+  y: 35
   walkable_rows: [0]
 - type: deco
   parts:
   - [statue_top]
   - [statue_bottom]
-  x: 16
-  y: 9
+  x: 27
+  y: 34
 - type: deco
   parts:
   - [statue_top]
   - [statue_bottom]
-  x: 18
-  y: 9
+  x: 29
+  y: 34
 - type: deco
   parts:
   - [altar_l, altar_r]
@@ -108,32 +120,26 @@ objects:
 - type: deco
   parts:
   - [torch]
-  x: 11
-  y: 11
-  on_wall: true
-- type: deco
-  parts:
-  - [torch]
-  x: 15
-  y: 11
-  on_wall: true
-- type: deco
-  parts:
-  - [torch]
-  x: 19
-  y: 11
-  on_wall: true
-- type: deco
-  parts:
-  - [torch]
   x: 23
-  y: 11
+  y: 24
+  on_wall: true
+- type: deco
+  parts:
+  - [torch]
+  x: 27
+  y: 24
+  on_wall: true
+- type: deco
+  parts:
+  - [torch]
+  x: 34
+  y: 24
   on_wall: true
 - type: deco
   parts:
   - [skulls]
   x: 5
-  y: 21
+  y: 35
 - type: deco
   parts:
   - [skulls]
@@ -143,8 +149,8 @@ objects:
   parts:
   - [ar_bar_gate_0_0, ar_bar_gate_0_1]
   - [ar_bar_gate_1_0, ar_bar_gate_1_1]
-  x: 13
-  y: 2
+  x: 16
+  y: 11
   on_wall: true
 - type: deco
   parts:
@@ -157,58 +163,79 @@ objects:
   parts:
   - [ar_crystal_tall_0_0]
   - [ar_crystal_tall_1_0]
-  x: 2
-  y: 10
+  x: 7
+  y: 33
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 25
-  y: 7
+  x: 30
+  y: 8
   on_wall: true
 - type: deco
   parts:
   - [ar_cobweb_0_0]
-  x: 10
-  y: 11
+  x: 12
+  y: 12
   on_wall: true
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
-  x: 26
-  y: 16
+  x: 31
+  y: 27
 - type: deco
   parts:
   - [ar_crystal_cluster_0_0]
-  x: 17
-  y: 14
+  x: 27
+  y: 18
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
-  x: 33
-  y: 16
+  x: 36
+  y: 27
 npcs:
 - id: chest_ert_d_b3_niche_w
   sprite: chest
-  x: 12
-  y: 19
+  x: 21
+  y: 21
   chestItem: phoenix_down
   chestFlag: CHEST_ERT_D_B3_NICHE_W
   dialog: [You found a Phoenix Down!]
 - id: chest_ert_d_b3_niche_e
   sprite: chest
-  x: 21
-  y: 20
+  x: 36
+  y: 22
   chestItem: cabin
   chestFlag: CHEST_ERT_D_B3_NICHE_E
   dialog: [You found a Cabin!]
 - id: chest_ert_d_b3_seal
   sprite: chest
-  x: 20
-  y: 5
+  x: 33
+  y: 35
   chestItem: falchion
   chestFlag: CHEST_ERT_D_B3_SEAL
   dialog: [You found a Falchion!]
+- id: chest_ert_d_b3_drift
+  sprite: chest
+  x: 20
+  y: 13
+  chestItem: ether
+  chestFlag: CHEST_ERT_D_B3_DRIFT
+  dialog: [You found an Ether!]
+- id: chest_ert_d_b3_ossuary
+  sprite: chest
+  x: 10
+  y: 37
+  chestItem: hi_potion
+  chestFlag: CHEST_ERT_D_B3_OSSUARY
+  dialog: [You found a Hi-Potion!]
+- id: chest_ert_d_b3_charnel
+  sprite: chest
+  x: 44
+  y: 37
+  chestItem: soft
+  chestFlag: CHEST_ERT_D_B3_CHARNEL
+  dialog: [You found a Soft!]
 - id: ert_d_vampire
   sprite: burgher
   tint: '#8a3040'
@@ -233,9 +260,9 @@ npcs:
 transitions:
 - {x: 4, y: 10, targetMap: cavern-earth-b2, targetEntrance: down}
 - {x: 5, y: 10, targetMap: cavern-earth-b2, targetEntrance: down}
-- {x: 16, y: 5, targetMap: cavern-earth-b4, targetEntrance: arrival}
-- {x: 17, y: 5, targetMap: cavern-earth-b4, targetEntrance: arrival}
-encounterRate: {min: 18, max: 30}
+- {x: 23, y: 35, targetMap: cavern-earth-b4, targetEntrance: arrival}
+- {x: 24, y: 35, targetMap: cavern-earth-b4, targetEntrance: arrival}
+encounterChance: 8
 encounters:
 - groups:
   - {id: mummy, min: 2, max: 4}
@@ -259,8 +286,8 @@ no_unreachable_walkable: true
 canSave: false
 exit: {map: overworld, entrance: ert_earth_cave}
 keyItemGates:
-- x: 17
-  y: 12
+- x: 28
+  y: 33
   requiredItem: rod
   flag: EARTH_SEAL_BROKEN
   permanent: true
@@ -278,4 +305,4 @@ scriptedEncounters:
   postVictoryCutscene: ert_vampire_falls
   message: He rises off the bier in one smooth motion, and three wrapped shapes climb out of the niches behind him.
 ambient:
-- {kind: flame, prop: wall_torch, x: 25, y: 7}
+- {kind: flame, prop: wall_torch, x: 30, y: 8}

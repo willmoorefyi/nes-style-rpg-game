@@ -1,6 +1,7 @@
 """The dwarf hall under the Duergar isthmus (docs/WORLD_PLAN.md 4.0.1 `dwarf` row, 4.3; ERT-O) -> assets-src/maps/
-dwarf-hall.yaml. One 40x30 cave map: a long hall with three rooms off its north side (Smyth's forge, the drafting room
-where Nerrick keeps the canal plans, the store), the way out to the overworld (`ert_dwarf`) at the south.
+dwarf-hall.yaml. One 44x44 cave map: a long hall with three rooms off its north side (Smyth's forge, the drafting room
+where Nerrick keeps the canal plans, the store) and the strongroom off its east end (ten chests), reached by a long
+adit from the way out to the overworld (`ert_dwarf`) at the south (pass S1, S1-4b: FF1's walk and chests).
 
 Nerrick takes the TNT through his cutscene `ert_canal_blast` (CANAL_OPEN); Smyth forges `excalibur` from `adamant`
 (`ert_smyth_forge`, S31, optional). Thirteen dwarves talk, nine change their lines on CANAL_OPEN, two are hint NPCs
@@ -30,7 +31,8 @@ NOTE = ("Concept: the dwarves' hall hewn under the isthmus, a working mine town 
         "Distinct: the canal plans spread on the drafting table where the foreman keeps watch over them; the store "
         "sells across a wall-to-wall counter cut from the living rock; crates of ore stand along the hall's south "
         "wall, with a heap of sorted ore and a slag pile at either end.\n"
-        "Topology: one map, no stairs: overworld (ert_dwarf) -> hall -> forge | drafting room | store; exit south.")
+        "Topology: one map, no stairs: overworld (ert_dwarf) -> adit -> hall -> forge | drafting room | store | "
+        "strongroom; exit south.")
 OPEN = "CANAL_OPEN"
 # S31 (optional, after S27): Smyth's forge trade (cutscene `ert_smyth_forge`): the adamant from the sky castle's 3F
 # vault chest (CHEST_WND_D2_ADAMANT) for Excalibur, as soon as the party brings it (user ruling 2026-11-18: the
@@ -50,14 +52,18 @@ def when(flag: str, lines: list[str], default: list[str], item: str | None = Non
 
 
 def build() -> Path:
-    r = Room("dwarf-hall", "Dwarf Hall", 40, 30)
+    r = Room("dwarf-hall", "Dwarf Hall", 44, 44)
     g = r.g
     g.carve(2, 4, 11, 10)                                # Smyth's forge
     g.carve(14, 4, 25, 9, "_")                           # the drafting room
     g.carve(28, 4, 37, 10)                               # the store
     g.carve(3, 14, 36, 26)                               # the hall
-    for x0, y0, x1, y1 in ((6, 11, 7, 13), (19, 10, 20, 13), (32, 11, 33, 13), (19, 27, 20, 29)):
+    for x0, y0, x1, y1 in ((6, 11, 7, 13), (19, 10, 20, 13), (32, 11, 33, 13), (19, 27, 20, 29), (37, 17, 38, 18)):
         g.carve(x0, y0, x1, y1)
+    g.line([(19, 29), (19, 31), (12, 31), (12, 37), (38, 37), (38, 42)], "-", width=2)   # pass S1: the long adit
+    g.carve(39, 14, 42, 21)                              # the strongroom east of the hall
+    for x0, y0, x1, y1 in ((12, 33, 13, 34), (24, 37, 26, 38)):
+        g.carve(x0, y0, x1, y1, "%")
     g.carve(8, 24, 9, 25, "%")
     g.carve(29, 16, 31, 16, "%")
     g.carve(28, 7, 37, 7, "c")                           # the store counter, wall to wall
@@ -139,9 +145,16 @@ def build() -> Path:
                    "dialog": ["Store's shut. Every rope and lamp went down the canal works."],
                    "shopId": "dwarf_item"})   # closed (pass EQ D-EQ8)
     staff = [[x, y] for y in range(4, 7) for x in range(28, 38)]
-    r.transitions += [{"x": x, "y": 29, "targetMap": "overworld", "targetEntrance": "ert_dwarf"} for x in (19, 20)]
-    return r.write(NOTE, {"arrival": [19, 28]}, kits=KITS, mats=MATS, trim=None,
-                   quiet={"encounterRate": {"min": 999, "max": 999}, "encounters": []}, script="earth/dwarf.py",
+    for i, (item, label, x, y) in enumerate((                # pass S1 (S1-4b): FF1's ten chests, the hall's strongroom
+            ("hi_potion", "a Hi-Potion", 42, 14), ("ether", "an Ether", 42, 15), ("phoenix_down", "a Phoenix Down", 42, 16),
+            ("soft", "a Soft", 42, 17), ("tent", "a Tent", 42, 18), ("potion", "a Potion", 42, 19),
+            ("antidote", "an Antidote", 42, 20), ("cabin", "a Cabin", 42, 21), ("hi_potion", "a Hi-Potion", 39, 21),
+            ("ether", "an Ether", 39, 14))):
+        r.npcs.append({"id": f"chest_ert_o_hall_{i + 1}", "sprite": "chest", "x": x, "y": y, "chestItem": item,
+                       "chestFlag": f"CHEST_ERT_O_HALL_{i + 1}", "dialog": [f"You found {label}!"]})
+    r.transitions += [{"x": x, "y": 43, "targetMap": "overworld", "targetEntrance": "ert_dwarf"} for x in (38, 39)]
+    return r.write(NOTE, {"arrival": [38, 42]}, kits=KITS, mats=MATS, trim=None,
+                   quiet={"encounterChance": 0, "encounters": []}, script="earth/dwarf.py",   # pass S1: none (FF1)
                    legend=LEGEND, music="town", extra={
                        "no_static_chokepoints": True, "no_unreachable_walkable": True, "unreachable_ok": staff,
                        "contrast": [{"a": "W", "b": "-", "min": 0.2}],

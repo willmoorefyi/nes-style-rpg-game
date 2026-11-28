@@ -3,13 +3,18 @@ cavern-earth-b1..b3.yaml.
 
   python3 -I assets-src/tools/layouts/earth/cavern_upper.py && python3 -I assets-src/tools/build_map.py cavern-earth-b1 cavern-earth-b2 cavern-earth-b3
 
-  cavern-earth-b1  a split gallery: from the mouth hall a west arm runs to the stair down to B2, an east arm to a second
-                   stair down into the ore annex (a dead end on B2's map); B2's rubble slide lands in an alcove north
-                   of the hall
-  cavern-earth-b2  a loop around a still cave lake; the stair down to B3 in a chamber east of it; a rubble slide on the
-                   north shore throws the party back up to B1; the walled-off ore annex in the south-west
-  cavern-earth-b3  the vampire's crypt: a hall of burial niches east of the arrival to his chamber; the side chamber of
-                   the rod seal (keyItemGates, requiredItem rod, permanent, EARTH_SEAL_BROKEN) holds the stair to B4
+  cavern-earth-b1  a split gallery: from the mouth hall a west arm winds north to the stair down to B2, an east arm to
+                   a second stair down into the ore annex (a dead end on B2's map); B2's rubble slide lands in an
+                   alcove north of the hall
+  cavern-earth-b2  a drift down to a loop around a still cave lake; the south cut round to the stair down to B3 in a
+                   chamber east of it; a rubble slide on the north shore throws the party back up to B1; the walled-off
+                   ore annex in the south-west
+  cavern-earth-b3  the vampire's crypt: a bone stair winds down from the arrival to the hall of burial niches, his
+                   chamber north of it; the side chamber of the rod seal (keyItemGates, requiredItem rod, permanent,
+                   EARTH_SEAL_BROKEN) south of the hall holds the stair to B4
+
+Pass S1 (S1-4b, docs/STEPS_FF1_PLAN.md 4.2): the floors at FF1's size (B1-B3: cells >= 1,155, 18 chests, the mouth to
+the vampire 200-270 steps, the clear 639-865), chance 8/256; blind drifts end at the new chests.
 
 The vampire is an NPC on his bier; talking to him starts the fight with three mummies (VAMPIRE_DEFEATED); his
 postVictoryCutscene `ert_vampire_falls` gives the ruby (D-W14). B3 is the boss floor: canSave false.
@@ -32,112 +37,122 @@ UP, DOWN = "cavern-earth-b{}", "arrival"
 
 
 def b1() -> Room:
-    r = Room("cavern-earth-b1", "Cavern of Earth B1", 34, 28)
+    r = Room("cavern-earth-b1", "Cavern of Earth B1", 48, 42)
     g = r.g
-    g.carve(15, 22, 18, 27)                  # the mouth passage, out to the badlands at the south edge
-    g.carve(10, 15, 23, 21)                  # the mouth hall
-    g.carve(14, 10, 19, 13, "%")             # the slide alcove (B2's rubble slide lands here)
-    g.carve(16, 14, 17, 14)
-    g.carve(3, 17, 9, 19)                    # the west arm
-    g.carve(3, 7, 5, 16)
-    g.carve(2, 3, 11, 6)                     # the west stair room
-    g.carve(6, 12, 9, 12)                    # a blind drift off the west arm
-    g.carve(24, 17, 30, 19)                  # the east arm
-    g.carve(28, 7, 30, 16)
-    g.carve(22, 3, 31, 6)                    # the annex stair room
-    g.carve(31, 13, 32, 13)                  # a blind drift off the east arm
-    g.carve(11, 22, 11, 25)                  # the ore spur
-    for x0, y0, x1, y1 in ((21, 19, 23, 21), (4, 18, 5, 19), (29, 9, 30, 10)):
+    g.carve(22, 34, 25, 41)                  # the mouth passage, out to the badlands at the south edge
+    g.carve(15, 27, 32, 33)                  # the mouth hall
+    g.carve(20, 18, 27, 22, "%")             # the slide alcove (B2's rubble slide lands here)
+    g.carve(23, 23, 24, 26)
+    r.path((15, 31), (4, 31), (4, 21), (14, 21), (14, 13), (4, 13), (4, 9))   # the west arm winds north ...
+    g.carve(2, 3, 12, 8)                     # ... to the west stair room
+    r.path((33, 30), (42, 30), (42, 9))      # the east arm, north to ...
+    g.carve(34, 3, 45, 8)                    # ... the annex stair room
+    for pts in (((16, 13), (30, 13)), ((8, 33), (8, 39)), ((10, 30), (10, 25)), ((41, 18), (35, 18)),
+                ((44, 26), (46, 26)), ((26, 37), (30, 37))):
+        r.path(*pts, width=1)                # blind drifts, each ending at a chest
+    for x0, y0, x1, y1 in ((29, 32, 31, 33), (4, 26, 5, 27), (42, 14, 43, 15), (16, 27, 17, 28)):
         g.carve(x0, y0, x1, y1, "%")
     g.faces(2)
-    r.stairs_down(8, 4, "cavern-earth-b2", "arrival")
-    r.stairs_down(26, 4, "cavern-earth-b2", "annex")
-    r.transitions += [{"x": x, "y": 27, "targetMap": "overworld", "targetEntrance": "ert_earth_cave"} for x in (16, 17)]
-    r.deco([["torch"]], 13, 13, on_wall=True)
-    r.deco([["torch"]], 20, 13, on_wall=True)
-    r.deco([["skulls"]], 22, 16)
-    r.deco([["vines"]], 4, 1, on_wall=True)
-    r.deco([["fallen_l", "fallen_r"]], 12, 16)
-    for x in (23, 30):
+    r.stairs_down(9, 4, "cavern-earth-b2", "arrival")
+    r.stairs_down(38, 4, "cavern-earth-b2", "annex")
+    r.transitions += [{"x": x, "y": 41, "targetMap": "overworld", "targetEntrance": "ert_earth_cave"} for x in (23, 24)]
+    r.deco([["torch"]], 18, 25, on_wall=True)
+    r.deco([["torch"]], 29, 25, on_wall=True)
+    r.deco([["skulls"]], 31, 28)
+    r.deco([["vines"]], 6, 1, on_wall=True)
+    r.deco([["fallen_l", "fallen_r"]], 19, 32)
+    for x in (35, 44):
         r.objects.append({"type": "crate", "x": x, "y": 3})
-    r.chest("b1_drift_w", "hi_potion", "a Hi-Potion", 9, 12)
-    r.chest("b1_drift_e", "phoenix_down", "a Phoenix Down", 32, 13)
-    r.chest("b1_ore", "tent", "a Tent", 11, 25)
-    r.npcs.append({"id": "ert_d_prospector", "sprite": "farmer", "tint": "#9c8a6e", "x": 19, "y": 20, "dialog": [
+    r.chest("b1_drift_w", "hi_potion", "a Hi-Potion", 30, 13)
+    r.chest("b1_drift_e", "phoenix_down", "a Phoenix Down", 35, 18)
+    r.chest("b1_ore", "tent", "a Tent", 8, 39)
+    r.chest("b1_seam", "soft", "a Soft", 10, 25)          # pass S1 (S1-4b): FF1's size, more chests
+    r.chest("b1_crawl", "potion", "a Potion", 46, 26)
+    r.chest("b1_mouth", "antidote", "an Antidote", 30, 37)
+    r.npcs.append({"id": "ert_d_prospector", "sprite": "farmer", "tint": "#9c8a6e", "x": 27, "y": 30, "dialog": [
         {"condition": "VAMPIRE_DEFEATED", "text": [
             "The thing in the crypt is dead? Then I'll dig the annex again. The ore down there is still warm."]},
         {"text": ["Two stairs, two ways. The west one goes on down to the lake. The east one only to the old ore annex.",
                   "Below the lake there's a crypt. Something there drinks the life out of the ground. Melmond feels it."]}]})
     r.write_floor("Cavern of Earth B1: the mouth hall, the split gallery and its two stairs down.",
-                  {"arrival": [16, 25], "down": [8, 6], "annex_up": [26, 6], "slide": [16, 12]},
+                  {"arrival": [23, 39], "down": [9, 6], "annex_up": [38, 6], "slide": [23, 20]},
                   mats=CAVE, encounters=B1_TABLE)
     return r
 
 
 def b2() -> Room:
-    r = Room("cavern-earth-b2", "Cavern of Earth B2", 38, 30)
+    r = Room("cavern-earth-b2", "Cavern of Earth B2", 52, 46)
     g = r.g
-    g.carve(2, 6, 8, 12)                     # the arrival chamber under B1's west stair
-    g.carve(9, 9, 9, 10)
-    g.carve(10, 6, 29, 22)                   # the shore path around the lake
-    g.rect(13, 9, 26, 19, "~")               # the cave lake
-    g.carve(18, 2, 21, 5, "%")               # the rubble slide up the north shore
-    g.carve(32, 12, 36, 18)                  # the stair chamber east of the lake
-    g.carve(30, 14, 31, 15)
-    g.carve(19, 23, 19, 26)                  # a blind cut south of the lake
-    g.carve(35, 19, 35, 23)                  # a blind cut below the stair chamber
-    g.carve(2, 20, 8, 26)                    # the ore annex (walled off; only B1's east stair reaches it)
-    g.carve(6, 27, 6, 28)
-    g.carve(11, 21, 12, 22, "%")
+    g.carve(2, 4, 9, 10)                     # the arrival chamber under B1's west stair
+    r.path((10, 5), (24, 5), (24, 14))       # the drift east and down to the lake
+    g.carve(14, 15, 33, 28)                  # the shore path around the lake
+    g.rect(17, 18, 30, 25, "~")              # the cave lake
+    g.carve(15, 10, 18, 14, "%")             # the rubble slide up the north shore
+    r.path((24, 29), (24, 33), (42, 33), (42, 27))   # the south cut, round to ...
+    g.carve(39, 18, 47, 26)                  # ... the stair chamber east of the lake
+    for pts in (((30, 35), (30, 40), (36, 40)), ((48, 22), (50, 22)), ((13, 22), (6, 22)), ((34, 20), (37, 20))):
+        r.path(*pts, width=1)                # blind cuts, each ending at a chest
+    g.carve(2, 30, 10, 38)                   # the ore annex (walled off; only B1's east stair reaches it)
+    r.path((6, 39), (6, 42), width=1)
+    for x0, y0, x1, y1 in ((8, 35, 9, 36), (31, 26, 33, 28), (45, 24, 46, 25)):
+        g.carve(x0, y0, x1, y1, "%")
     g.faces(2)
-    r.stairs_up(4, 4, "cavern-earth-b1", "down")
-    r.stairs_up(4, 18, "cavern-earth-b1", "annex_up")
-    r.stairs_down(33, 13, "cavern-earth-b3", "arrival")
-    r.transitions += [{"x": x, "y": 3, "targetMap": "cavern-earth-b1", "targetEntrance": "slide"} for x in (19, 20)]
-    r.deco([["skulls"]], 28, 21)
-    r.deco([["vines"]], 24, 4, on_wall=True)
-    r.deco([["torch"]], 34, 10, on_wall=True)
-    for x, y in ((3, 22), (3, 23), (8, 20)):
+    r.stairs_up(4, 2, "cavern-earth-b1", "down")
+    r.stairs_up(4, 28, "cavern-earth-b1", "annex_up")
+    r.stairs_down(43, 19, "cavern-earth-b3", "arrival")
+    r.transitions += [{"x": x, "y": 11, "targetMap": "cavern-earth-b1", "targetEntrance": "slide"} for x in (16, 17)]
+    r.deco([["skulls"]], 32, 16)
+    r.deco([["vines"]], 28, 13, on_wall=True)
+    r.deco([["torch"]], 41, 16, on_wall=True)
+    for x, y in ((3, 32), (3, 33), (10, 30)):
         r.objects.append({"type": "crate", "x": x, "y": y})
-    r.deco([["gold_heap"]], 7, 22)
-    r.chest("b2_south_cut", "ether", "an Ether", 19, 26)
-    r.chest("b2_stair_cut", "soft", "a Soft", 35, 23)
-    r.chest("b2_annex", "mythril_helm", "a Mythril Helm", 2, 26)
-    r.chest("b2_annex_shaft", "hi_potion", "a Hi-Potion", 6, 28)
+    r.deco([["gold_heap"]], 9, 32)
+    r.chest("b2_south_cut", "ether", "an Ether", 36, 40)
+    r.chest("b2_stair_cut", "soft", "a Soft", 50, 22)
+    r.chest("b2_annex", "mythril_helm", "a Mythril Helm", 2, 38)
+    r.chest("b2_annex_shaft", "hi_potion", "a Hi-Potion", 6, 42)
+    r.chest("b2_west_shore", "potion", "a Potion", 6, 22)        # pass S1 (S1-4b): FF1's size, more chests
+    r.chest("b2_east_shore", "antidote", "an Antidote", 37, 20)
     r.write_floor("Cavern of Earth B2: the shore path around the cave lake, the slide, and the walled-off ore annex.",
-                  {"arrival": [4, 6], "down": [33, 15], "annex": [4, 20]}, mats=CAVE, encounters=B2_TABLE,
+                  {"arrival": [4, 4], "down": [43, 21], "annex": [4, 30]}, mats=CAVE, encounters=B2_TABLE,
                   extra={"no_unreachable_walkable": {"reach_roots": ["annex"]}, "no_static_chokepoints": False})
     return r
 
 
 def b3() -> Room:
-    r = Room("cavern-earth-b3", "Cavern of Earth B3", 40, 28)
+    r = Room("cavern-earth-b3", "Cavern of Earth B3", 48, 40)
     g = r.g
     g.carve(2, 11, 9, 17)                    # the arrival chamber under B2's stair
-    g.carve(10, 13, 24, 15)                  # the hall of burial niches
-    g.carve(25, 9, 37, 19)                   # the vampire's chamber
-    g.carve(17, 11, 17, 12)                  # the seal's doorway (the keyItemGate is its lower cell)
-    g.carve(13, 4, 21, 10)                   # the seal chamber
-    g.carve(12, 16, 12, 19)                  # a burial niche (blind)
-    g.carve(21, 16, 21, 20)                  # a burial niche (blind)
-    g.carve(4, 18, 5, 22)                    # an ossuary below the arrival
-    for x0, y0, x1, y1 in ((27, 17, 29, 19), (36, 9, 37, 10)):
+    r.path((5, 18), (5, 24), (13, 24), (13, 30), (20, 30))   # the bone stair winds down to ...
+    g.carve(20, 26, 38, 31)                  # ... the hall of burial niches
+    r.path((31, 20), (31, 25))
+    g.carve(25, 9, 37, 19)                   # the vampire's chamber, north of the hall
+    g.carve(28, 32, 28, 33)                  # the seal's doorway (the keyItemGate is its lower cell)
+    g.carve(22, 34, 34, 37)                  # the seal chamber
+    for pts in (((21, 25), (21, 21)), ((36, 25), (36, 22)), ((10, 13), (20, 13)), ((6, 26), (6, 33)),
+                ((39, 28), (44, 28), (44, 37))):
+        r.path(*pts, width=1)                # burial niches and drifts, each ending at a chest
+    g.carve(5, 34, 10, 37)                   # an ossuary off the bone stair
+    for x0, y0, x1, y1 in ((27, 17, 29, 19), (36, 9, 37, 10), (14, 27, 15, 28)):
         g.carve(x0, y0, x1, y1, "%")
     g.faces(2)
     r.stairs_up(4, 9, "cavern-earth-b2", "down")
-    r.stairs_down(16, 5, "cavern-earth-b4", "arrival")
-    for x in (16, 18):
-        r.statue(x, 9)                       # broken guardians on either side of the seal's doorway
+    r.stairs_down(23, 35, "cavern-earth-b4", "arrival")
+    for x in (27, 29):
+        r.statue(x, 34)                      # broken guardians inside the seal's doorway
     r.deco([["altar_l", "altar_r"]], 35, 13)  # the vampire's bier
     for (x, y) in ((27, 10), (35, 18)):
         r.deco([["brazier"]], x, y)
-    for x in (11, 15, 19, 23):
-        r.deco([["torch"]], x, 11, on_wall=True)
-    r.deco([["skulls"]], 5, 21)
+    for x in (23, 27, 34):
+        r.deco([["torch"]], x, 24, on_wall=True)
+    r.deco([["skulls"]], 5, 35)
     r.deco([["skulls"]], 30, 11)
-    r.chest("b3_niche_w", "phoenix_down", "a Phoenix Down", 12, 19)
-    r.chest("b3_niche_e", "cabin", "a Cabin", 21, 20)
-    r.chest("b3_seal", "falchion", "a Falchion", 20, 5)
+    r.chest("b3_niche_w", "phoenix_down", "a Phoenix Down", 21, 21)
+    r.chest("b3_niche_e", "cabin", "a Cabin", 36, 22)
+    r.chest("b3_seal", "falchion", "a Falchion", 33, 35)
+    r.chest("b3_drift", "ether", "an Ether", 20, 13)        # pass S1 (S1-4b): FF1's size, more chests
+    r.chest("b3_ossuary", "hi_potion", "a Hi-Potion", 10, 37)
+    r.chest("b3_charnel", "soft", "a Soft", 44, 37)
     r.npcs.append({"id": "ert_d_vampire", "sprite": "burgher", "tint": "#8a3040", "x": 34, "y": 14,
                    "hideIf": "VAMPIRE_DEFEATED", "dialog": [
                        "A pale young man in a red-lined cape sits up on the bier, licking cold lips.",
@@ -152,9 +167,9 @@ def b3() -> Room:
                   "He keeps a red stone on his bier, warm as a coal. He likes to hold it while he waits."]}]})
     r.write_floor("Cavern of Earth B3: the hall of burial niches, the vampire's chamber east of the arrival, and the "
                   "rod seal's side chamber with the stair down.",
-                  {"arrival": [4, 11], "down": [16, 7], "boss": [32, 14]}, mats=CAVE, encounters=B3_TABLE,
+                  {"arrival": [4, 11], "down": [23, 37], "boss": [32, 14]}, mats=CAVE, encounters=B3_TABLE,
                   can_save=False, extra={
-                      "keyItemGates": [{"x": 17, "y": 12, "requiredItem": "rod", "flag": "EARTH_SEAL_BROKEN",
+                      "keyItemGates": [{"x": 28, "y": 33, "requiredItem": "rod", "flag": "EARTH_SEAL_BROKEN",
                                         "permanent": True, "message": [
                                             {"condition": "item:rod", "text": [
                                                 "The rod hums in your hand. The fused stone of the seal cracks along a hair-thin line."]},

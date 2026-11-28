@@ -29,60 +29,68 @@ materials:
     sat: 1.8
     shade: 0.9
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFFW
-  WFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFFW
-  W-----WWWWWWWWWWWWWWWWWWWWWWWWWWWW-----W
-  W-----FFFFFFFFFFFFFFFFFFFFFFFFFFFF-----W
-  W-----FFFFFFFFFFFFFFFFFFFFFFFFFFFF-----W
-  W--------------------------------------W
-  W------------------------------%%------W
-  W------------------------------%%------W
-  WWWWWW---WWWWWWWWWWWWWWWWWWWWWW---WWWWWW
-  WWWWWW---WWWWWWWWWWWWWWWWWWWWWW---WWWWWW
-  WWWWWW---WWWWWFFFFFFFFFFFFWWWWW---WWWWWW
-  WWWWWW---WWWWWFFFFFFFFFFFFWWWWW---WWWWWW
-  WWWWWW---WWWWW------------WWWWW---WWWWWW
-  WWWWWW---WWWWW------------WWWWW---WWWWWW
-  WWWWWW---WWWWW-------%%%--WWWWW---WWWWWW
-  WWWWWW---WWWWW-------%%%--WWWWW---FFFFWW
-  WWWWWW---WWWWW------------WWWWW---FFFFWW
-  WWWFFF---WWWWWWWWWWWWWWWWWWWWWW-------WW
-  WWWFFF---WWWWWWWWWWWWWWWWWWWWWW---WWWWWW
-  WWW------FFFFFFFFFFFFFFFFFFFFFF---WWWWWW
-  WWWWWW---FFFFFFFFFFFFFFFFFFFFFF---WWWWWW
-  WWWWWW-%%-------------------------WWWWWW
-  WWWWWW-%%-------------------------WWWWWW
-  WWWWWW----------------------------WWWWWW
-  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW--FFFFFWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW--FFFFFWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW-------WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW-------WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW-------WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW-------WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW-------WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW-------WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFFW
+  WFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFFW
+  W-----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-----W
+  W-----FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF-----W
+  W-----FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF-----W
+  W--------------------------------------------------W
+  W------------------------------------------%%------W
+  W------------------------------------------%%------W
+  W--------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--------W
+  WWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWWFFFFFFFFFFFFFFFFWWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWWFFFFFFFFFFFFFFFFWWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWW----------------WWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWW----------------WWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWW----------------WWWWWWWWW---WWWWWW
+  WWFFFF---WWWWWWWWW----------------WWWWWWWWW---WWWWWW
+  WWFFFF---WWWWWWWWW----------------WWWWWWWWW---WWWWWW
+  WW-------WWWWWWWWW------------%%%-WWWWWWWWW---FFFFFW
+  WWWWWW---WWWWWWWWW------------%%%-WWWWWWWWW---FFFFFW
+  WWWWWW---WWWWWWWWW----------------WWWWWWWWW--------W
+  WWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW---WWWWWW
+  WWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW---WWWWWW
+  WWWWWW-%%WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW---WWWWWW
+  WWWWWW-%%WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW---WWWWWW
+  WWWWWW---FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF---WWWWWW
+  WWWWWW---FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF---WWWWWW
+  WWWWWW----------------%%%---------------------WWWWWW
+  WWWWWW----------------%%%---------------------WWWWWW
+  WWWWWW----------------------------------------WWWWWW
+  WWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW--WWWWWWWFFFFFFFFFFFFWW-WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW--WWWWWWWFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW--FFFFFFF------------WWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW--FFFFFFF------------FFFFFFFFFFWWWWWWWWWW
+  WWWWWWWWWWW---------------------FFFFFFFFFFWWWWWWWWWW
+  WWWWWWWWWWW-------------------------------WWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWW------------WWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [21, 28]
-  down: [35, 6]
-  pocket: [16, 15]
+  arrival: [28, 38]
+  down: [47, 6]
+  pocket: [20, 16]
 objects:
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 21
-  y: 26
+  x: 28
+  y: 36
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 35
+  x: 47
   y: 4
   walkable_rows: [0]
 - type: deco
@@ -95,139 +103,139 @@ objects:
 - type: deco
   parts:
   - [vines]
-  x: 24
-  y: 11
+  x: 32
+  y: 13
   on_wall: true
 - type: deco
   parts:
   - [pillar_top]
   - [pillar_bottom]
-  x: 12
-  y: 7
+  x: 21
+  y: 39
   fit: true
 - type: deco
   parts:
   - [pillar_top]
   - [pillar_bottom]
-  x: 27
-  y: 7
-  fit: true
-- type: deco
-  parts:
-  - [pillar_top]
-  - [pillar_bottom]
-  x: 12
-  y: 23
-  fit: true
-- type: deco
-  parts:
-  - [pillar_top]
-  - [pillar_bottom]
-  x: 27
-  y: 23
+  x: 30
+  y: 39
   fit: true
 - type: deco
   parts:
   - [skulls]
-  x: 15
-  y: 16
+  x: 19
+  y: 21
 - type: deco
   parts:
   - [tpillar_broken_top]
   - [tpillar_broken_bottom]
-  x: 19
+  x: 25
   y: 6
 - type: deco
   parts:
   - [ar_crystal_tall_0_0]
   - [ar_crystal_tall_1_0]
-  x: 5
-  y: 2
+  x: 6
+  y: 5
   on_wall: true
 - type: deco
   parts:
   - [ar_stone_coffin_0_0]
   - [ar_stone_coffin_1_0]
-  x: 38
-  y: 2
+  x: 44
+  y: 5
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 19
-  y: 26
+  x: 25
+  y: 36
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_chains_0_0]
   - [ar_wall_chains_1_0]
-  x: 21
+  x: 27
   y: 4
   on_wall: true
 - type: deco
   parts:
   - [ar_crystal_cluster_0_0]
-  x: 32
-  y: 17
+  x: 42
+  y: 31
 - type: deco
   parts:
   - [ar_skeleton_slumped_0_0]
-  x: 7
-  y: 15
+  x: 20
+  y: 19
 - type: deco
   parts:
   - [ar_mine_cart_ore_0_0]
-  x: 18
-  y: 15
+  x: 23
+  y: 19
 npcs:
 - id: chest_ert_d_b4_drift_w
   sprite: chest
-  x: 3
+  x: 2
   y: 20
   chestItem: ether
   chestFlag: CHEST_ERT_D_B4_DRIFT_W
   dialog: [You found an Ether!]
 - id: chest_ert_d_b4_drift_e
   sprite: chest
-  x: 37
-  y: 18
+  x: 50
+  y: 22
   chestItem: hi_potion
   chestFlag: CHEST_ERT_D_B4_DRIFT_E
   dialog: [You found a Hi-Potion!]
 - id: chest_ert_d_b4_pocket
   sprite: chest
-  x: 14
-  y: 17
+  x: 18
+  y: 22
   chestItem: black_robe
   chestFlag: CHEST_ERT_D_B4_POCKET
   dialog: [You found a Black Robe!]
 - id: chest_ert_d_b4_stair
   sprite: chest
-  x: 38
-  y: 8
+  x: 50
+  y: 9
   chestItem: soft
   chestFlag: CHEST_ERT_D_B4_STAIR
   dialog: [You found a Soft!]
+- id: chest_ert_d_b4_drift_s
+  sprite: chest
+  x: 34
+  y: 36
+  chestItem: phoenix_down
+  chestFlag: CHEST_ERT_D_B4_DRIFT_S
+  dialog: [You found a Phoenix Down!]
+- id: chest_ert_d_b4_icefall
+  sprite: chest
+  x: 41
+  y: 41
+  chestItem: potion
+  chestFlag: CHEST_ERT_D_B4_ICEFALL
+  dialog: [You found a Potion!]
 - id: ert_d_frozen_herald
   sprite: knight
   tint: '#9fb8d0'
-  x: 22
-  y: 30
+  x: 25
+  y: 41
   dialog:
   - condition: EARTH_CRYSTAL_LIT
     text: [The frost is going out of my joints. My king has let the earth go.]
   - text: [A herald in rimed armour speaks without moving his frozen jaw., '"Two stairs lead down from the ring. My king built one of them for
         his enemies."']
 transitions:
-- {x: 21, y: 27, targetMap: cavern-earth-b3, targetEntrance: down}
-- {x: 22, y: 27, targetMap: cavern-earth-b3, targetEntrance: down}
-- {x: 35, y: 4, targetMap: cavern-earth-b5, targetEntrance: arrival}
-- {x: 36, y: 4, targetMap: cavern-earth-b5, targetEntrance: arrival}
+- {x: 28, y: 37, targetMap: cavern-earth-b3, targetEntrance: down}
+- {x: 29, y: 37, targetMap: cavern-earth-b3, targetEntrance: down}
+- {x: 47, y: 4, targetMap: cavern-earth-b5, targetEntrance: arrival}
+- {x: 48, y: 4, targetMap: cavern-earth-b5, targetEntrance: arrival}
 - {x: 2, y: 4, targetMap: cavern-earth-b4, targetEntrance: pocket}
 - {x: 3, y: 4, targetMap: cavern-earth-b4, targetEntrance: pocket}
-- {x: 24, y: 13, targetMap: cavern-earth-b4, targetEntrance: arrival}
-- {x: 25, y: 13, targetMap: cavern-earth-b4, targetEntrance: arrival}
-encounterRate: {min: 18, max: 30}
+- {x: 32, y: 15, targetMap: cavern-earth-b4, targetEntrance: arrival}
+- {x: 33, y: 15, targetMap: cavern-earth-b4, targetEntrance: arrival}
+encounterChance: 8
 encounters:
 - groups:
   - {id: wight, min: 3, max: 5}
@@ -249,4 +257,4 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: ert_earth_cave}
 ambient:
-- {kind: flame, prop: wall_torch, x: 19, y: 26}
+- {kind: flame, prop: wall_torch, x: 25, y: 36}

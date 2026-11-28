@@ -30,170 +30,205 @@ materials:
     sat: 1.3
     shade: 0.95
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWFFFFFFFFFFWWWWWWWWWWFFFFFFFFFFWW
-  WWFFFFFFFFFFWWWWWWWWWWFFFFFFFFFFWW
-  WW----------WWWWWWWWWW----------WW
-  WW----------WWWWWWWWWW----------WW
-  WW----------WWWWWWWWWW----------WW
-  WW----------WWWWWWWWWW----------WW
-  WWW---WWWWWWWWWWWWWWWWWWWWWW---WWW
-  WWW---WWWWWWWWFFFFFFWWWWWWWW---WWW
-  WWW---WWWWWWWWFFFFFFWWWWWWWW-%%WWW
-  WWW---FFFFWWWW%%%%%%WWWWWWWW-%%WWW
-  WWW---FFFFWWWW%%%%%%WWWWWWWW---FFW
-  WWW-------WWWW%%%%%%WWWWWWWW---FFW
-  WWW---WWWWFFFF%%%%%%FFFFWWWW-----W
-  WWW---WWWWFFFFFF--FFFFFFWWWW---WWW
-  WWW---FFFF--------------FFFF---WWW
-  WWW---FFFF--------------FFFF---WWW
-  WWW----------------------------WWW
-  WWW-%%-------------------------WWW
-  WWW-%%---------------%%%-------WWW
-  WWWWWWWWWW-----------%%%WWWWWWWWWW
-  WWWWWWWWWW-----------%%%WWWWWWWWWW
-  WWWWWWWWWWW-WWW----WWWWWWWWWWWWWWW
-  WWWWWWWWWWW-WWW----WWWWWWWWWWWWWWW
-  WWWWWWWWWWW-WWW----WWWWWWWWWWWWWWW
-  WWWWWWWWWWW-WWW----WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----WWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFWW
+  WWFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFWW
+  WW-----------WWWWWWWWWWWWWWWWWWWWW------------WW
+  WW-----------WWWWWWWWWWWWWWWWWWWWW------------WW
+  WW-----------WWWWWWWWWWWWWWWWWWWWW------------WW
+  WW-----------WWWWWWWWWWWWWWWWWWWWW------------WW
+  WW-----------WWWWWWWWWWWWWWWWWWWWW------------WW
+  WW-----------WWWWWWWWWWWWWWWWWWWWW------------WW
+  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWW--FFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWWWWW--WWWW
+  WWWW--FFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWWWWW--WWWW
+  WWWW---------------------------WWWWWWWWWWW--WWWW
+  WWWW------------WWWWWWWWWWWWWWWWWWWWWWWWWW%%WWWW
+  WWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWW%%WWWW
+  WWWWWWWWWWWWWW--WWWWFFFFFFFFWWWWWWWFFFFFFF--WWWW
+  WWWWWWWWWWWWWW--WWWWFFFFFFFFWWWWWWWFFFFFFF--WWWW
+  WWWWWWWWWWWWWW--WWWW%%%%%%%%WWWWWWW---------WWWW
+  WWWWFFFFFFFFFF--WWWW%%%%%%%%WWWWWWWWWWWWWW--WWWW
+  WWWWFFFFFFFFFF--WWWW%%%%%%%%WWWWWWWWWWWWWW--WWWW
+  WWWW------------WWWW%%%%%%%%WWWWWWWWWWWWWW--WWWW
+  WWWW------------WWWW%%%%%%%%WWWWWWWWWWWWWW--WWWW
+  WWWW--WWWWFWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW--WWWW
+  WWWW--WWWWFWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW--FFFW
+  WWWW--WWWW-WWWWFFFFFFFF--FFFFFFFFWWWWWWWWW--FFFW
+  WWWW%%WWWW-WWWWFFFFFFFF--FFFFFFFFWWWWWWWWW-----W
+  WWWW%%WWWW-WWWW-%%---------------WWWWWWWWW--WWWW
+  WWWW--WWWW-WWWW-%%---------------FFFFFFFFF--WWWW
+  WWWW--FFFF-FFFF------------------FFFFFFFFF--WWWW
+  WWWW--FFFF-FFFF-----------------------------WWWW
+  WWWW----------------------------------------WWWW
+  WWWW-------------------------%%%-WWWWWWWWWWWWWWW
+  WWWWWWWW-WWWWWW--------------%%%-WWWWWWWWWWWWWWW
+  WWWWWWWW-WWWWWWWWWWWWW----WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWW-WWWWWWWWWWWWW----FFFFFWWWWWWWWWWWWWWWWW
+  WWWWWWWW-WWWWWWWWWWWWW----FFFFFWWWWWWWWWWWWWWWWW
+  WWWWWWWW-WWWWWWWWWWWWW---------WWWWWWWWWWWWWWWWW
+  WWWWWWWW-WWWWWWWWWWWWW----WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWW-WWWWWWWWWWWWW----WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWW----WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWW----WWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [16, 25]
-  down: [8, 6]
-  annex_up: [26, 6]
-  slide: [16, 12]
+  arrival: [23, 39]
+  down: [9, 6]
+  annex_up: [38, 6]
+  slide: [23, 20]
 objects:
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 8
+  x: 9
   y: 4
   walkable_rows: [0]
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 26
+  x: 38
   y: 4
   walkable_rows: [0]
 - type: deco
   parts:
   - [torch]
-  x: 13
-  y: 13
+  x: 18
+  y: 25
   on_wall: true
 - type: deco
   parts:
   - [torch]
-  x: 20
-  y: 13
+  x: 29
+  y: 25
   on_wall: true
 - type: deco
   parts:
   - [skulls]
-  x: 22
-  y: 16
+  x: 31
+  y: 28
 - type: deco
   parts:
   - [vines]
-  x: 4
+  x: 6
   y: 1
   on_wall: true
 - type: deco
   parts:
   - [fallen_l, fallen_r]
-  x: 12
-  y: 16
-- {type: crate, x: 23, y: 3}
-- {type: crate, x: 30, y: 3}
+  x: 19
+  y: 32
+- {type: crate, x: 35, y: 3}
+- {type: crate, x: 44, y: 3}
 - type: deco
   parts:
   - [ar_crystal_tall_0_0]
   - [ar_crystal_tall_1_0]
-  x: 2
+  x: 4
   y: 2
   on_wall: true
 - type: deco
   parts:
   - [ar_stalagmite_0_0]
   - [ar_stalagmite_1_0]
-  x: 29
+  x: 42
   y: 2
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 15
-  y: 8
+  x: 21
+  y: 12
   on_wall: true
 - type: deco
   parts:
   - [ar_cobweb_0_0]
-  x: 27
-  y: 15
+  x: 38
+  y: 17
   on_wall: true
 - type: deco
   parts:
   - [ar_mine_cart_ore_0_0]
-  x: 11
-  y: 20
+  x: 30
+  y: 29
 - type: deco
   parts:
   - [ar_crystal_cluster_0_0]
-  x: 4
-  y: 11
+  x: 6
+  y: 7
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
-  x: 19
-  y: 16
+  x: 21
+  y: 29
 - type: deco
   parts:
   - [ar_barrels_0_0]
-  x: 23
-  y: 5
+  x: 41
+  y: 7
 npcs:
 - id: chest_ert_d_b1_drift_w
   sprite: chest
-  x: 9
-  y: 12
+  x: 30
+  y: 13
   chestItem: hi_potion
   chestFlag: CHEST_ERT_D_B1_DRIFT_W
   dialog: [You found a Hi-Potion!]
 - id: chest_ert_d_b1_drift_e
   sprite: chest
-  x: 32
-  y: 13
+  x: 35
+  y: 18
   chestItem: phoenix_down
   chestFlag: CHEST_ERT_D_B1_DRIFT_E
   dialog: [You found a Phoenix Down!]
 - id: chest_ert_d_b1_ore
   sprite: chest
-  x: 11
-  y: 25
+  x: 8
+  y: 39
   chestItem: tent
   chestFlag: CHEST_ERT_D_B1_ORE
   dialog: [You found a Tent!]
+- id: chest_ert_d_b1_seam
+  sprite: chest
+  x: 10
+  y: 25
+  chestItem: soft
+  chestFlag: CHEST_ERT_D_B1_SEAM
+  dialog: [You found a Soft!]
+- id: chest_ert_d_b1_crawl
+  sprite: chest
+  x: 46
+  y: 26
+  chestItem: potion
+  chestFlag: CHEST_ERT_D_B1_CRAWL
+  dialog: [You found a Potion!]
+- id: chest_ert_d_b1_mouth
+  sprite: chest
+  x: 30
+  y: 37
+  chestItem: antidote
+  chestFlag: CHEST_ERT_D_B1_MOUTH
+  dialog: [You found an Antidote!]
 - id: ert_d_prospector
   sprite: farmer
   tint: '#9c8a6e'
-  x: 19
-  y: 20
+  x: 27
+  y: 30
   dialog:
   - condition: VAMPIRE_DEFEATED
     text: ['The thing in the crypt is dead? Then I''ll dig the annex again. The ore down there is still warm.']
   - text: ['Two stairs, two ways. The west one goes on down to the lake. The east one only to the old ore annex.', Below the lake there's a crypt.
         Something there drinks the life out of the ground. Melmond feels it.]
 transitions:
-- {x: 8, y: 4, targetMap: cavern-earth-b2, targetEntrance: arrival}
 - {x: 9, y: 4, targetMap: cavern-earth-b2, targetEntrance: arrival}
-- {x: 26, y: 4, targetMap: cavern-earth-b2, targetEntrance: annex}
-- {x: 27, y: 4, targetMap: cavern-earth-b2, targetEntrance: annex}
-- {x: 16, y: 27, targetMap: overworld, targetEntrance: ert_earth_cave}
-- {x: 17, y: 27, targetMap: overworld, targetEntrance: ert_earth_cave}
-encounterRate: {min: 18, max: 30}
+- {x: 10, y: 4, targetMap: cavern-earth-b2, targetEntrance: arrival}
+- {x: 38, y: 4, targetMap: cavern-earth-b2, targetEntrance: annex}
+- {x: 39, y: 4, targetMap: cavern-earth-b2, targetEntrance: annex}
+- {x: 23, y: 41, targetMap: overworld, targetEntrance: ert_earth_cave}
+- {x: 24, y: 41, targetMap: overworld, targetEntrance: ert_earth_cave}
+encounterChance: 8
 encounters:
 - groups:
   - {id: mummy, min: 2, max: 4}
@@ -214,4 +249,4 @@ no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: ert_earth_cave}
 ambient:
-- {kind: flame, prop: wall_torch, x: 15, y: 8}
+- {kind: flame, prop: wall_torch, x: 21, y: 12}

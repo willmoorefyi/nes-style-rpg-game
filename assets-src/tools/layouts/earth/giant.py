@@ -1,6 +1,7 @@
 """The giant's tunnel under the western range (docs/WORLD_PLAN.md 4.3; ERT-O) -> assets-src/maps/giant-tunnel.yaml.
 One 32x20 cave map from the east mouth (`arrival`, overworld `ert_giant`) to the west mouth (`west`, overworld
-`ert_giant_west`, Sarda's coast). Its only way through is a two-cell neck where the giant lies; he takes the ruby in
+`ert_giant_west`, Sarda's coast). Pass S1 (S1-4b): FF1's battles (8/256, the badlands table) and four chests. Its
+only way through is a two-cell neck where the giant lies; he takes the ruby in
 his cutscene `ert_giant_feast` (TITAN_FED) and is gone after it (`hideIf: TITAN_FED`). GT-36 removes him; GT-15 his
 `requiredItem`.
 
@@ -16,12 +17,13 @@ from dwarf import KITS, LEGEND, MATS  # noqa: E402  (the shared cave materials)
 
 MATS = {**MATS, "floor_stone": {"from": "ar_cave"}, "rubble": {**MATS["rubble"], "from": "ar_temple_rubble_cool"}}   # AR-T2
 from common import Room  # noqa: E402
+from world_earth_sites import TABLES  # noqa: E402  (pass S1: the badlands roster, FF1's battles in the tunnel)
 
 NOTE = ("Concept: a raw tunnel bored straight through the western range, two caverns joined by a gallery that "
         "narrows to a single throat where a hungry giant has wedged himself.\n"
         "Distinct: two caverns joined by a gallery that narrows to a one-cell throat; once fed, the giant sleeps on in "
         "a niche off the west gallery (he is there, snoring, after TITAN_FED); a prospector camps by the east mouth; "
-        "a dead-end pocket with a chest off the west cavern.\n"
+        "a dead-end pocket with a chest off the west cavern, a blind bore north of the east one.\n"
         "Topology: one map, no stairs: east mouth (ert_giant) -> east cavern -> throat (the giant) -> west gallery "
         "-> west cavern -> west mouth (ert_giant_west); a dead-end pocket with a chest off the west cavern.")
 NECK = [(15, 10), (16, 10)]                              # the throat: the only cells joining the two halves
@@ -42,6 +44,7 @@ def build() -> Path:
     g.carve(0, 11, 1, 12)                                # west mouth (the west edge)
     g.carve(3, 16, 5, 18)                                # a dead-end pocket
     g.carve(25, 1, 26, 3)                                # a blind bore north of the east cavern
+    g.carve(9, 13, 10, 14)                               # pass S1: a spoil nook under the west gallery
     for x0, y0, x1, y1 in ((24, 13, 26, 14), (10, 11, 11, 12), (2, 6, 3, 6)):
         g.carve(x0, y0, x1, y1, "%")
     g.faces(2)
@@ -64,12 +67,17 @@ def build() -> Path:
         {"condition": "TITAN_FED", "text": ["He's gone into his hole, snoring. The coast beyond the range is yours."]},
         {"text": ["Don't wake him, friend. He only eats stones, but he likes the burning kind best.",
                   "The thing that rules the Cavern of Earth is said to keep such a stone."]}]})
-    r.npcs.append({"id": "chest_ert_o_tunnel_axe", "sprite": "chest", "x": 4, "y": 18, "chestItem": "great_axe",
-                   "chestFlag": "CHEST_ERT_O_TUNNEL_AXE", "dialog": ["You found a Great Axe!"]})
+    for cid, item, label, x, y in (("tunnel_axe", "great_axe", "a Great Axe", 4, 18),
+                                   ("tunnel_bore", "ether", "an Ether", 25, 1),      # pass S1 (S1-4b): FF1's 4 chests
+                                   ("tunnel_dig", "hi_potion", "a Hi-Potion", 30, 15),
+                                   ("tunnel_spoil", "phoenix_down", "a Phoenix Down", 8, 12)):
+        r.npcs.append({"id": f"chest_ert_o_{cid}", "sprite": "chest", "x": x, "y": y, "chestItem": item,
+                       "chestFlag": f"CHEST_ERT_O_{cid.upper()}", "dialog": [f"You found {label}!"]})
     r.transitions += [{"x": 31, "y": y, "targetMap": "overworld", "targetEntrance": "ert_giant"} for y in (9, 10)]
     r.transitions += [{"x": 0, "y": y, "targetMap": "overworld", "targetEntrance": "ert_giant_west"} for y in (11, 12)]
     return r.write(NOTE, {"arrival": [30, 9], "west": [1, 11]}, kits=KITS, mats=MATS, trim=None,
-                   quiet={"encounterRate": {"min": 999, "max": 999}, "encounters": []}, script="earth/giant.py",
+                   quiet={"encounterChance": 8, "encounters": TABLES["ert_badlands"],             # pass S1: FF1's 8/256
+                          "battleBackgrounds": {"default": "cave"}}, script="earth/giant.py",
                    legend=LEGEND, music="dungeon", extra={
                        "no_unreachable_walkable": True, "unreachable_ok": ["west"], "contrast": [{"a": "W", "b": "-", "min": 0.2}],
                        "exit": {"map": "overworld", "entrance": "ert_giant"}})

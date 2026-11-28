@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 
-type Npc = { id: string; sprite: string; tint?: string; wander?: boolean };
+type Npc = { id: string; sprite: string; tint?: string; wander?: boolean; chestItem?: string };
 const npcs = (m: string) => (parse(readFileSync(`assets/maps/ai/${m}.yaml`, 'utf-8')) as { npcs: Npc[] }).npcs;
 const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${id}/field.json`, 'utf-8')) as {
   backend: string; pass: string; approved: string; grid: number[]; bottom_row: number; figure_px: number[];
@@ -60,7 +60,7 @@ describe('DW: the dwarf field sheets', () => {
 
 describe('DW: where the dwarves stand', () => {
   it('every dwarf of the dwarf hall wears a dwarf sheet, untinted', () => {
-    const hall = npcs('dwarf-hall');
+    const hall = npcs('dwarf-hall').filter((n) => !n.chestItem);   // pass S1 (S1-4b): the strongroom's ten chests aside
     expect(hall.length).toBe(14);
     for (const n of hall) expect([n.id, n.sprite.startsWith('dwarf_'), n.tint], n.id).toEqual([n.id, true, undefined]);
     const want: [string, string][] = [['ert_nerrick', 'dwarf_nerrick'], ['ert_smyth', 'dwarf_smith'],
