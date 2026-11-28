@@ -215,13 +215,13 @@ dungeons:
   start: {map: gurgu-b1, entrance: arrival}
   goal: {boss: gurgu-b5}
   ff1: {cells: 3502, chests: 37, story: 355, clear: 1093}
-  enforce: false
+  enforce: true    # S1-4c
 - id: ice_cavern
   maps: [ice-cavern-b1, ice-cavern-b2, ice-cavern-b3]
   start: {map: ice-cavern-b1, entrance: arrival}
   goal: {boss: ice-cavern-b3}
   ff1: {cells: 1271, chests: 16, story: 278, clear: 443}
-  enforce: false
+  enforce: true    # S1-4c
 - id: citadel
   maps: [citadel-1f, citadel-2f, citadel-3f]
   start: {map: citadel-1f, entrance: arrival}
