@@ -215,7 +215,10 @@ describe('questGraph: the import rule', () => {
     // pure revalidateNw2 (it imports only the types, fieldRules*, and worldReset)
     /^\.\.\/systems\/worldRevalidate\.js$/,
     // WR (docs/WORLD_WRAP_PLAN.md): the wrapped world's pure step helpers (questExits.ts, questWrap.ts)
-    /^\.\.\/systems\/worldWrap\.js$/];
+    /^\.\.\/systems\/worldWrap\.js$/,
+    // S1-0 (docs/STEPS_FF1_PLAN.md 3.2): the FF1 travel measurers (travelMeasure.ts, travelDungeon.ts) are verifier
+    // siblings; they import only quest* modules, fieldRules, worldWrap and the types
+    /^\.\/travel\w+\.js$/];
 
   it('src/progression imports nothing else', () => {
     const dir = 'src/progression';
