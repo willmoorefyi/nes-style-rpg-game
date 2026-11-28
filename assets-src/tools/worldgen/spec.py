@@ -166,6 +166,21 @@ def a1_pin(today: Cell) -> Cell:
     return (today[0] + A1_DELTA[0], today[1] + A1_DELTA[1])
 
 
+# pass S1 (docs/STEPS_FF1_PLAN.md 5.3.1): the scale of every non-act-1 region's Cornelia-relative geometry, applied
+# once by `world_specs.load()` (`world_specs/scale.py`) and by the content-time `_k` callers; act 1 is never scaled
+GEOM_K = 1.0
+
+
+def world_k(p: Point) -> Cell:
+    """`world()` of a non-act-1 offset, scaled by GEOM_K about Cornelia."""
+    return world((p[0] * GEOM_K, p[1] * GEOM_K))
+
+
+def poly_k(points: tuple[Point, ...] | list[Point]) -> list[Point]:
+    """`poly()` of non-act-1 offsets, scaled by GEOM_K about Cornelia."""
+    return poly([(x * GEOM_K, y * GEOM_K) for x, y in points])
+
+
 def poly(points: tuple[Point, ...] | list[Point]) -> list[Point]:
     """A Cornelia-relative polyline or polygon in (unrounded) world coordinates, for the signed-distance fields."""
     return [(CORNELIA_NW[0] + x, CORNELIA_NW[1] + y) for x, y in points]

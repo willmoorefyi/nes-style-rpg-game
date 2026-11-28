@@ -47,5 +47,5 @@ def sites(region: str, nudges: dict | None = None, extra: dict | None = None) ->
     nudges = nudges or {}
     out = {e: site(e, nudges.get(e, (0, 0))) for e, a in anchors().items() if a["region"] == region}
     for e, rel in (extra or {}).items():
-        out[e] = S.world(rel)
+        out[e] = S.world_k(rel)                    # pass S1: a non-act-1 offset, scaled
     return out

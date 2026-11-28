@@ -15,11 +15,13 @@ from __future__ import annotations
 
 import numpy as np
 
+from worldgen import spec as S
 from worldgen.geom import flood
 from wind import world_sites as WS
 
 DOOR = (0, -1)                               # every WIND door is one step north of its arrival (pass W)
-CAIRN = (224, 51)                            # the cairn's target (world): the neck between the arm and the Pinewold
+CAIRN = (78, -104)                           # the cairn's target (Cornelia-relative, pass S1: world (224, 51) at k 1): the neck
+#                                              between the arm and the Pinewold
 DIAL = (6, 2)                                # the dial's target: this far from the Mirage Tower's arrival
 NOTES = [
     "NW-R WIND: the Mirage sands in a closed mountain ring (salt pan, stone spine, oasis meadow), the tower door on "
@@ -85,7 +87,7 @@ def objects(g: np.ndarray, ent: dict, parts: dict) -> tuple[list[dict], list[dic
     objs = icons(ent)
     taken = covered(objs) | set(ent.values())
     mx, my = ent["wnd_mirage"]
-    cells = [_boulder(parts["wnd_highlands"], CAIRN, taken)]
+    cells = [_boulder(parts["wnd_highlands"], S.world_k(CAIRN), taken)]
     cells.append(_boulder(parts["wnd_mirage_sands"], (mx + DIAL[0], my + DIAL[1]), taken | set(cells)))
     insp = []
     for (x, y), (_x, _y, text) in zip(cells, WS.INSPECT):

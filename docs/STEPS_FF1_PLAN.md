@@ -684,3 +684,31 @@ barrier / wall / sea-line points, pass / cone / dock `at` and `toward`, disc / l
 polygons, `routes`, climate-hint points, corridor and road points; never radii, widths, spot `offset`s (site-relative)
 or `sites` (absolute, from `target(ref)`)), plus the content-time `_k` callers. (2) keeps worldgen unchanged and is the
 recommended form; its k = 1 byte-equality commit stays as 5.3.1 says.
+
+### The note after Momus' review (REJECT, 4 blocking; fixed)
+
+Option (2) as built (`layouts/world_specs/scale.py`, called by `world_specs.load()`):
+
+1. `common.sites`' `extra` sites (EARTH's `ert_giant_west`, ORDEAL's `ord_meadow` and the five islets, which centre
+   their `isle_sites` islets) are Cornelia-relative offsets: converted with `spec.world_k`, so they scale. Anchored
+   sites (`target(ref)`) are absolute and never scaled again.
+2. `RegionSpec.canal` (relative rows and x range) is translated by its centre's scaled offset, its size kept (a
+   feature keeps its size, 5.3.1); `Relation.value` scales for `north_of` / `min_dist` (distances between sites),
+   not for `bearing` (degrees).
+3. Literal world cells in non-act-1 content modules (inventory: `grep -nE "\([0-9]{2,3}, [0-9]{2,3}\)"` over the
+   region `world_*.py` libraries): `wind/world_nw.py` `PAN` (196, 53) and `wind/world_nw_objects.py` `CAIRN` (224, 51)
+   become Cornelia-relative offsets through `world_k`; `elf/world_sites.py` and `wind/world_sites.py` hold pass W's
+   cells, read only as differences (site-relative), unchanged. The other content-time callers (`PROMONTORY`,
+   `NECK_BOX`, `TIP_Y`, `SPEC.RING`) use `world_k` / `poly_k`; `owners.py`'s isle centres come from the already-scaled
+   bundle (plain `S.poly`, not `_k`), its `CARDIA_NORTH` becomes `round(60 x GEOM_K)`.
+4. The proof is not only k = 1 byte-equality. `worldgen/selftest_scale.py` (run by `selftest.py`): (a) every field of
+   every record type is classified in `scale.FIELDS` (an unclassified field or RegionSpec field fails, at the
+   transform too); (b) a synthetic spec holding every scaled field, and the real specs through `load()`, at k = 2:
+   every offset exactly doubled, every other field unchanged, act 1 identical; (c) the grep gate: every plain
+   `S.world(` / `S.poly(` outside act 1's modules is in an allowlist (the generator reading scaled records, act-1
+   pins), the rest of the region modules use `_k`; (d) act 1 never scaled at the real `GEOM_K`.
+
+`Route` / `Stamp` / `Pin` have no spec producers (the spec's `routes` are polylines, rasterised after the transform),
+so `cells_scaled` is not needed; gorge indices count from the route's ends and survive. WIND's `_unwarp` vertices and
+the seam spot offsets (`fir_s_seam_e`, `wat_s_seam_nw`, `wnd_s_seam_landing`) drift with the scale and are re-placed
+in the seam work.

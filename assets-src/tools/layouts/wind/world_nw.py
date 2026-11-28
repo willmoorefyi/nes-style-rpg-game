@@ -37,7 +37,7 @@ WET = ["r", "≈"]
 PARTS = (("wnd_highlands", "wnd_gaia"), ("wnd_mirage_sands", "wnd_mirage"), ("wnd_lufen_moor", "wnd_lufenia"))
 MEADOWS = {"wnd_gaia": ((1, 2), 4.0)}         # offset, radius; NW2-N: the Mirage's and Lufenia's are the hike pass's
 SEAL_MAX = 80                                # the largest pocket `seal` turns to rock
-PAN = ((196, 53), 2.4)                       # the salt pan in the sands (world cell, radius of a ragged disc)
+PAN = ((50, -102), 2.4)                      # the salt pan in the sands (Cornelia-relative, pass S1: world (196, 53) at k 1)
 SNOW, TAIGA = "ice_cave", "dark_forest"      # the staged backdrops of snow and taiga (D-NW9, NW2 Q8; no new art)
 BACKDROPS = {
     "wnd_highlands": {"default": "grassland", "terrain": {"forest": "forest", "taiga": TAIGA, "snow": SNOW}},
@@ -94,14 +94,14 @@ def parts(g, mine, ent) -> dict:
 
 
 def stamp(g, mine, ent) -> None:
-    ring = sdist(S.poly(SPEC.RING)) > 0
+    ring = sdist(S.poly_k(SPEC.RING)) > 0
     floor = flood(~np.isin(g, ["o", "m"]) & mine & ring, [ent["wnd_mirage"]])
     shore = floor & _near(g == "o")
     if shore.any():
         raise SystemExit(f"wind: the Mirage sands reach the sea at {tuple(np.argwhere(shore)[0][::-1])}: the ring "
                          "is open")
     g[floor] = "s"                            # the sands (the basin's own pools and streams dry out) ...
-    g[_ragged(*PAN, 1297) & floor] = "≈"      # ... but for the salt pan
+    g[_ragged(S.world_k(PAN[0]), PAN[1], 1297) & floor] = "≈"      # ... but for the salt pan
     for e, ((ox, oy), r) in MEADOWS.items():  # the airship meadows: snow, taiga, sand, moor -> grass
         x, y = ent[e]
         g[_ragged((x + ox, y + oy), r, 1301 + len(e)) & mine & np.isin(g, ["t", "n", "s", "w"])] = "."

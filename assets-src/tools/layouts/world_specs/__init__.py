@@ -17,9 +17,10 @@ for p in (TOOLS, TOOLS / "layouts"):
 
 
 def load() -> list:
-    """Every region's RegionSpec, in world_api.REGIONS order."""
+    """Every region's RegionSpec, in world_api.REGIONS order, each non-act-1 spec scaled by `spec.GEOM_K` about
+    Cornelia (`scale.py`, pass S1)."""
     from world_api import REGIONS
 
-    from . import a1, earth, elf, fire, ordeal, water, wind
+    from . import a1, earth, elf, fire, ordeal, scale, water, wind
     mods = {"a1": a1, "elf": elf, "earth": earth, "fire": fire, "ordeal": ordeal, "water": water, "wind": wind}
-    return [mods[r].spec() for r in REGIONS]
+    return [scale.region(mods[r].spec()) for r in REGIONS]     # pass S1: non-act-1 offsets x GEOM_K (5.3.1)

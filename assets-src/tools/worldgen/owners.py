@@ -27,7 +27,7 @@ from .shape import TEMPLATE
 
 CHUNK = 16
 CARDIA_PAD = 3                               # cells beyond an owned isle field's radius
-CARDIA_NORTH = 60                            # ... only north of this many rows above Cornelia
+CARDIA_NORTH = 60                            # ... only north of this many rows above Cornelia (x GEOM_K, pass S1)
 MAJOR = 200                                  # a region holding this many cells of a landmass shares it
 
 
@@ -44,7 +44,7 @@ def owners(sh: dict, g: np.ndarray, b: RegionSpec, regions: tuple[str, ...]) -> 
         if isle.owner:
             cx, cy = S.poly([isle.centre])[0]
             near = np.hypot(XX - cx, YY - cy) < isle.radius + CARDIA_PAD
-            region[near & (YY < S.CORNELIA_NW[1] - CARDIA_NORTH)] = regions.index(isle.owner)
+            region[near & (YY < S.CORNELIA_NW[1] - round(CARDIA_NORTH * S.GEOM_K))] = regions.index(isle.owner)
     land = g != "o"
     lab, sz = components(land)
     for k in range(1, len(sz)):

@@ -64,7 +64,7 @@ def zone_cells(g, meta) -> dict[str, set]:
 
 def _land_zone(x: int, y: int, e: dict, shore: bool, south: bool) -> str:
     d = {k: float(np.hypot(x - e[k][0], y - e[k][1])) for k in ("fir_crescent",) + SOUTH}
-    if not shore and not south and y <= S.world((0, TIP_Y))[1]:
+    if not shore and not south and y <= S.world_k((0, TIP_Y))[1]:
         return "fir_tundra"
     if shore or (not south and d["fir_crescent"] <= min(d[s] for s in SOUTH)):
         return "fir_lakeshore"

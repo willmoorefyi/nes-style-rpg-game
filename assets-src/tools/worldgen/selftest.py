@@ -10,6 +10,8 @@
 6. locality (2.5): editing one continent changes the land field only within its box plus a 24-cell margin;
 6b. NW2's `cold` climate hint is local (it raises the cold field inside 1.5 radii only);
 7. determinism (G-NW5): the composer v2's source is byte-identical under PYTHONHASHSEED 0 and 1;
+8b. pass S1's scale (`selftest_scale.py`: the field table, exactly-once scaling at k 2, act 1 never scaled, the
+   plain-caller allowlist);
 8. preset B at seed 1987 meets NW-0's gates (G-NW1-3, the land band, the exemption cap, no ford cut) and every
    check passes (NW-RINT: the exact NW-0 figures are a record in the plan; the region tranches move them).
 Gate checks on mutated worlds are `selftest_gates.py`.
@@ -184,6 +186,11 @@ def case_b(fig: dict) -> str:
            f"longest coast run {r32['G1_longest_nonexempt']}, jogs {fig['jogs']}), every check OK"
 
 
+def case_scale() -> str:
+    from worldgen import selftest_scale as SS
+    return "; ".join(c() for c in (SS.case_fields, SS.case_synthetic, SS.case_real, SS.case_act1, SS.case_callers))
+
+
 def main() -> int:
     import world
     fails = 0
@@ -191,7 +198,7 @@ def main() -> int:
                                      corridors=[Corridor("c", ((-55, -40), (15, -40)))]))
     g0, meta, _b, _doc, ch = world.build()
     cases = [case_square, lambda: case_ridge(g, m), lambda: case_rivers(g), lambda: case_route(g, m), case_fords, case_ford_bend,
-             case_locality, case_cold, case_determinism, lambda: case_b(world.figures(g0, meta, ch))]
+             case_locality, case_cold, case_determinism, case_scale, lambda: case_b(world.figures(g0, meta, ch))]
     for c in cases:
         try:
             print("OK", c())

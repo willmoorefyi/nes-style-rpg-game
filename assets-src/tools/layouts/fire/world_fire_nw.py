@@ -116,7 +116,7 @@ def _promontory(g, meta) -> tuple[int, int]:
     """Bend Crescent Lake into a crescent: the ring's spur into its east half (never a route cell). Returns the
     Circle's stones' top-left, on the spur's west tip."""
     routes = {c for cells in meta["routes"].values() for c in cells}
-    (px, py), r = S.poly([PROMONTORY[0]])[0], PROMONTORY[1]
+    (px, py), r = S.poly_k([PROMONTORY[0]])[0], PROMONTORY[1]
     spur = disc(px, py, r) & (g == "≈")
     for y, x in np.argwhere(spur):
         if (x, y) not in routes:
@@ -132,8 +132,8 @@ def neck(g, meta) -> int:
     or river cell turns rock, so no river at the seam carries an early canoe from Elfland into FIRE and no foot path
     crosses it. A stamp, not a ridge: a ridge's rain shadow moves the biome quantiles of the whole world (2.5's
     locality note) and so every region's chunks. Returns the cells stamped."""
-    x0, y0 = S.world(NECK_BOX[:2])
-    x1, y1 = S.world(NECK_BOX[2:])
+    x0, y0 = S.world_k(NECK_BOX[:2])
+    x1, y1 = S.world_k(NECK_BOX[2:])
     reg = meta["region"]
     fire, elf = REGIONS.index(REGION), REGIONS.index("elf")
     elfy = (reg == elf) & ~np.isin(g, ["o", "m"])
