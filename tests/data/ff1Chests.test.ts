@@ -12,7 +12,7 @@ import { loadRealRegistries } from '../helpers/realData.js';
 
 /** [row, map, x, y, item, chest NPC id, chest flag, the item it held before]. */
 const SWAPS: ReadonlyArray<[string, string, number, number, string, string, string, string]> = [
-  ['C1', 'marsh-cave-b1', 4, 8, 'iron_sword', 'chest_elf_d_b1_west_sword', 'CHEST_ELF_D_B1_WEST_SWORD', 'hi_potion'],
+  ['C1', 'marsh-cave-b1', 7, 13, 'iron_sword', 'chest_elf_d_b1_west_sword', 'CHEST_ELF_D_B1_WEST_SWORD', 'hi_potion'],
   ['C2', 'giant-tunnel', 4, 18, 'great_axe', 'chest_ert_o_tunnel_axe', 'CHEST_ERT_O_TUNNEL_AXE', 'hi_potion'],
   ['C3', 'ice-cavern-b1', 2, 4, 'flame_sword', 'chest_fir_d2_b1_grotto_sword', 'CHEST_FIR_D2_B1_GROTTO_SWORD', 'hi_potion'],
   ['C4', 'mirage-2f', 36, 28, 'thor_hammer', 'chest_south_nook_hammer', 'CHEST_WND_D1_SOUTH_NOOK_HAMMER', 'hi_potion'],

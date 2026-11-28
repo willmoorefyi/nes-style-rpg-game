@@ -57,11 +57,18 @@ describe('ELF-O: the Western Keep', () => {
     expect([f1.exit, f2.exit]).toEqual([{ map: 'overworld', entrance: 'elf_keep' }, { map: 'overworld', entrance: 'elf_keep' }]);
   });
 
-  it('twin stairs: each wing of 1F climbs to its own 2F gallery and back', () => {
+  it('twin stairs: each wing of 1F climbs to its own 2F gallery and back; the grand stair joins courtyard and throne room', () => {
     const up = f1.transitions.filter((t) => t.targetMap === 'western-keep-2f').map((t) => t.targetEntrance);
     const down = f2.transitions.filter((t) => t.targetMap === 'western-keep-1f').map((t) => t.targetEntrance);
-    expect([...new Set(up)].sort()).toEqual(['arrival', 'arrival_east']);
-    expect([...new Set(down)].sort()).toEqual(['up', 'up_east']);
+    expect([...new Set(up)].sort()).toEqual(['arrival', 'arrival_centre', 'arrival_east']);
+    expect([...new Set(down)].sort()).toEqual(['up', 'up_centre', 'up_east']);
+  });
+
+  it('pass S1 (S1-4a, D-S2): no random battles in the keep (chance 0, no table)', () => {
+    for (const m of [f1, f2]) {
+      expect((m as MapData & { encounterChance?: number }).encounterChance, m.id).toBe(0);
+      expect(m.encounters ?? [], m.id).toEqual([]);
+    }
   });
 });
 

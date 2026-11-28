@@ -2,7 +2,7 @@
 # Western Keep 2F: the throne room between the west and east galleries; the false king waits on the left throne.
 # Concept: an elven border keep taken by a dark elf in the king's shape, whose courtiers half-know it.
 # Distinct: a hall of mirrors that loops the two wings together; twin stairs that each reach their own gallery; a throne room with two thrones and two kings, one of them a reflection; gargoyle sentinels on the dais that wake with the false king.
-# Topology: 1F -> 2F (twin stairs from the two wings, so 1F's loop closes through 2F too) -> 2F boss.
+# Topology: 1F -> 2F (twin stairs from the two wings, so 1F's loop closes through 2F too; the grand stair from the courtyard to the throne room) -> 2F boss.
 # legend: W wall top  F wall face  - flagstone  _ wood floor  + mirror-hall runner  % rubble
 id: western-keep-2f
 name: Western Keep 2F
@@ -55,6 +55,7 @@ carpet_trim: [120, 150, 110]
 entrances:
   arrival: [3, 19]
   arrival_east: [29, 19]
+  arrival_centre: [16, 13]
   boss: [14, 8]
 objects:
 - type: deco
@@ -70,6 +71,13 @@ objects:
   - [stairwell_1_0, stairwell_1_1]
   x: 29
   y: 20
+  walkable_rows: [0]
+- type: deco
+  parts:
+  - [stairwell_0_0, stairwell_0_1]
+  - [stairwell_1_0, stairwell_1_1]
+  x: 16
+  y: 11
   walkable_rows: [0]
 - type: deco
   parts:
@@ -270,21 +278,10 @@ transitions:
 - {x: 4, y: 20, targetMap: western-keep-1f, targetEntrance: up}
 - {x: 29, y: 20, targetMap: western-keep-1f, targetEntrance: up_east}
 - {x: 30, y: 20, targetMap: western-keep-1f, targetEntrance: up_east}
-encounterRate: {min: 16, max: 28}
-encounters:
-- groups:
-  - {id: gargoyle, min: 1, max: 2}
-  weight: 3
-- groups:
-  - {id: bloodbones, min: 1, max: 2}
-  weight: 3
-- groups:
-  - {id: ghast, min: 1, max: 2}
-  - {id: bloodbones, min: 0, max: 1}
-  weight: 2
-- groups:
-  - {id: ogre_chief, min: 1}
-  weight: 1
+- {x: 16, y: 11, targetMap: western-keep-1f, targetEntrance: up_centre}
+- {x: 17, y: 11, targetMap: western-keep-1f, targetEntrance: up_centre}
+encounterChance: 0
+encounters: []
 battleBackgrounds: {default: palace}
 no_static_chokepoints: true
 no_unreachable_walkable: true

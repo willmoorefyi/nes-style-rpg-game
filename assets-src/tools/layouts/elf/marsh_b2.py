@@ -5,7 +5,8 @@
 Two halves on one map with a rock spine between them; they are joined only through B1 (each has its own stair up).
 West half: the arrival hall, a peat neck straight down to the fog-filled eel pool (or a boardwalk round by the east
 wall), and the stair down to B3 beside the pool. East half: the arrival room, a gallery north to the ledge, and the
-ledge's boardwalk west to where it has collapsed: the one-way pit to B3. Four chests, two in each half.
+ledge's boardwalk west to where it has collapsed: the one-way pit to B3; the boat hall off the gallery. Seven
+chests, three in the west half and four in the east (pass S1, S1-4a: FF1's size).
 """
 from __future__ import annotations
 
@@ -16,30 +17,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from marsh_b1 import NOTE  # noqa: E402
 from marsh_common import Floor, chest, talk  # noqa: E402
 
-W, H = 46, 30
-PIT = [(27, 5), (27, 6)]                 # the collapsed end of the north ledge
+W, H = 64, 46
+PIT = [(38, 8), (38, 9)]                 # the collapsed end of the north ledge
 
 
 def west(f: Floor) -> None:
     g = f.g
-    g.rect(2, 5, 10, 10, "-")            # the arrival hall
-    g.rect(10, 2, 10, 4, "_")            # the north niche (a dead end)
-    g.rect(5, 11, 6, 16, "w")            # the peat neck, straight down to the pool hall
-    g.line([(11, 7), (16, 7), (16, 16)], "_", width=1)   # ... or the boardwalk round by the east wall
-    g.rect(2, 17, 17, 25, "+")           # the eel pool hall, in fog
-    g.rect(6, 19, 12, 23, "≈")           # the eel pool
-    g.line([(3, 26), (3, 28)], "_", width=1)             # the drowned alcove (a dead end)
-    g.rect(18, 19, 20, 20, "w")          # a peat bay off the pool hall
+    g.rect(3, 8, 18, 16, "-")            # the arrival hall
+    g.rect(14, 3, 14, 7, "_")            # the north niche (a dead end)
+    g.rect(7, 17, 8, 24, "w")            # the peat neck, straight down to the pool hall
+    g.line([(19, 10), (23, 10), (23, 24)], "_", width=1)   # ... or the boardwalk round by the east wall
+    g.rect(3, 25, 26, 38, "+")           # the eel pool hall, in fog
+    g.rect(8, 28, 17, 34, "≈")           # the eel pool
+    g.line([(4, 39), (4, 43)], "_", width=1)             # the drowned alcove (a dead end)
+    g.rect(27, 28, 30, 30, "w")          # a peat bay off the pool hall
+    g.line([(27, 35), (30, 35), (30, 41)], "_", width=1)  # the old weir walk (a dead end)
+    g.rect(24, 15, 24, 16, "_")          # off the boardwalk ...
+    g.rect(25, 12, 31, 20, "-")          # ... the eel-keepers' cell
 
 
 def east(f: Floor) -> None:
     g = f.g
-    g.rect(30, 21, 40, 27, "-")          # the arrival room
-    g.rect(31, 26, 35, 27, "w")          # its peat corner
-    g.line([(29, 25), (26, 25)], "_", width=1)           # the west alcove (a dead end)
-    g.line([(41, 24), (43, 24), (43, 7)], "-", width=2)  # the gallery north to the ledge
-    g.rect(27, 5, 44, 6, "_")            # the north ledge's boardwalk
-    g.line([(42, 14), (37, 14)], "_", width=1)           # the side cut to the sunken boat (a dead end)
+    g.rect(42, 32, 56, 40, "-")          # the arrival room
+    g.rect(43, 39, 49, 40, "w")          # its peat corner
+    g.line([(41, 37), (36, 37)], "_", width=1)           # the west alcove (a dead end)
+    g.rect(50, 41, 50, 43, "_")          # the sump stair (a dead end)
+    g.line([(57, 36), (60, 36), (60, 10)], "-", width=2)  # the gallery north to the ledge
+    g.rect(38, 8, 61, 9, "_")            # the north ledge's boardwalk
+    g.line([(48, 10), (48, 16)], "_", width=1)           # a broken spur off the ledge (a dead end)
+    g.rect(56, 21, 59, 22, "_")          # the side cut ...
+    g.rect(38, 17, 55, 25, "-")          # ... to the boat hall, where the sunken boat lies
     for x, y in PIT:
         g.set(x, y, "%")                 # where the boardwalk gave way
 
@@ -49,23 +56,26 @@ def build() -> Floor:
     west(f)
     east(f)
     f.g.faces(2)
-    f.stairs_up(3, 3, "marsh-cave-b1", "down")               # the west half's stair, back to B1's west bank
-    f.stairs_up(34, 19, "marsh-cave-b1", "down_east")        # the east half's stair, back to B1's east bank
-    f.stairs_down(13, 23, "marsh-cave-b3", "arrival")        # beside the eel pool, down to the barrow
+    f.stairs_up(4, 6, "marsh-cave-b1", "down")               # the west half's stair, back to B1's west bank
+    f.stairs_up(48, 30, "marsh-cave-b1", "down_east")        # the east half's stair, back to B1's east bank
+    f.stairs_down(19, 34, "marsh-cave-b3", "arrival")        # beside the eel pool, down to the barrow
     f.transitions += [{"x": x, "y": y, "targetMap": "marsh-cave-b3", "targetEntrance": "pit"} for x, y in PIT]
-    f.deco([["skulls"]], 4, 9)
-    f.deco([["fallen_l", "fallen_r"]], 35, 23)
-    f.deco([["vines"]], 9, 15, on_wall=True)
-    for x in (31, 39):
-        f.deco([["vines"]], x, 3, on_wall=True)
-    f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 2, 17)
-    f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 16, 24)
+    f.deco([["skulls"]], 11, 14)
+    f.deco([["fallen_l", "fallen_r"]], 49, 34)
+    f.deco([["vines"]], 12, 22, on_wall=True)
+    for x in (46, 54):
+        f.deco([["vines"]], x, 6, on_wall=True)
+    f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 3, 25)
+    f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 23, 36)
     f.npcs += [
-        chest("b2_niche", "phoenix_down", "a Phoenix Down", 10, 2),
-        chest("b2_alcove", "mythril_helm", "a Mythril Helm", 3, 28),
-        chest("b2_boat", "ether", "an Ether", 37, 14),
-        chest("b2_sluice", "power_staff", "a Power Staff", 26, 25),
-        {"id": "elf_d_drowned_scout", "sprite": "old_man", "tint": "#9fb8c8", "x": 15, "y": 18, "dialog": talk(
+        chest("b2_niche", "phoenix_down", "a Phoenix Down", 14, 3),
+        chest("b2_alcove", "mythril_helm", "a Mythril Helm", 4, 43),
+        chest("b2_boat", "ether", "an Ether", 38, 21),
+        chest("b2_sluice", "power_staff", "a Power Staff", 36, 37),
+        chest("b2_weir", "copper_bracelet", "a Copper Bracelet", 30, 41),    # pass S1 (S1-4a): FF1's size
+        chest("b2_spur", "hi_potion", "a Hi-Potion", 48, 16),
+        chest("b2_sump", "cap", "a Cap", 50, 43),
+        {"id": "elf_d_drowned_scout", "sprite": "old_man", "tint": "#9fb8c8", "x": 21, "y": 27, "dialog": talk(
             ["A pale elf sits by the pool, wet to the skin, though no water drips from him.",
              "\"We came down for the king's crown when the marsh took his escort. Three things came up out of the "
              "water below and we did not go back up.\"",
@@ -78,11 +88,11 @@ def build() -> Floor:
 
 def main() -> None:
     f = build()
-    inspect = [{"x": 28, "y": 4, "text": [
+    inspect = [{"x": 39, "y": 7, "text": [
         "The boardwalk ends in splinters. Below, a shaft drops into the dark, and something far down drips."]}]
     print(f.write("b2", "Marsh Cave B2: two halves split by the sunken barrow's wall, each with its own stair from "
                         "B1.\n" + NOTE,
-                  {"arrival": [3, 5], "arrival_east": [34, 21], "down": [13, 22]},
+                  {"arrival": [4, 8], "arrival_east": [48, 32], "down": [19, 33]},
                   extra={"canSave": False, "inspect": inspect}, roots=["arrival_east"]))
 
 

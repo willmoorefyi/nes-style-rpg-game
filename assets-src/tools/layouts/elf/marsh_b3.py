@@ -6,7 +6,9 @@ The barrow under the bog. The stair from B2's west half comes down into the floo
 pit from B2's ledge drops into the fallen gallery (north-east). Two ways run west: the long south passage, half drowned
 in peat, to the burial gallery and its niches; or the fog-dark crypt of pillars in the middle. The burial gallery
 climbs north to the bier hall (north-west), where the crown lies and its three keepers wait (piscodemon x3; the
-cutscene `elf_d_crown` gives the crown). The whole floor is the boss approach (`canSave: false`).
+cutscene `elf_d_crown` gives the crown). The crypt's north door leads to the vault and the embalmers' room, the
+fallen gallery's way down to the ossuary (pass S1, S1-4a: FF1's size; the bier stays at (7, 4)). The whole floor is
+the boss approach (`canSave: false`).
 """
 from __future__ import annotations
 
@@ -17,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from marsh_b1 import NOTE  # noqa: E402
 from marsh_common import DONE, Floor, chest, talk  # noqa: E402
 
-W, H = 38, 36
+W, H = 60, 56
 BIER = (7, 4)                          # the crown on its bier: talking to it wakes the keepers
 GUARD = ["piscodemon", "piscodemon", "piscodemon"]
 
@@ -25,40 +27,50 @@ GUARD = ["piscodemon", "piscodemon", "piscodemon"]
 def build() -> Floor:
     f = Floor("marsh-cave-b3", "Marsh Cave B3", W, H)
     g = f.g
-    g.rect(26, 27, 35, 32, "-")          # the flooded antechamber (the stair from B2)
-    g.rect(31, 31, 34, 32, "≈")          # its sump
-    g.rect(8, 30, 25, 31, "-")           # the long south passage ...
-    g.rect(12, 30, 19, 31, "w")          # ... half drowned in peat
-    g.rect(4, 12, 7, 31, "-")            # the burial gallery, south to north
-    for y, x0, x1 in ((16, 1, 3), (22, 8, 10), (26, 8, 12)):
+    g.rect(44, 42, 57, 51, "-")          # the flooded antechamber (the stair from B2)
+    g.rect(51, 48, 55, 50, "≈")          # its sump
+    g.rect(8, 48, 43, 49, "-")           # the long south passage ...
+    g.rect(16, 48, 30, 49, "w")          # ... half drowned in peat
+    g.rect(4, 12, 7, 49, "-")            # the burial gallery, south to north
+    for y, x0, x1 in ((16, 1, 3), (30, 1, 3), (22, 8, 10), (40, 8, 12)):
         g.rect(x0, y, x1, y, "_")        # burial niches off the gallery (dead ends)
     g.rect(2, 3, 13, 9, "+")             # the bier hall, in fog
     g.rect(5, 10, 6, 11, "-")            # the bier hall's door
-    g.rect(14, 14, 24, 24, "+")          # the crypt of pillars, in fog
-    g.rect(8, 19, 13, 20, "-")           # crypt <-> burial gallery
-    g.line([(24, 24), (27, 24), (27, 26)], "-", width=2)   # crypt <-> antechamber
-    g.rect(26, 4, 34, 10, "%")           # the fallen gallery (the pit from B2 lands here)
-    g.rect(28, 6, 32, 9, "-")
-    g.rect(35, 7, 36, 7, "_")            # its east niche (a dead end)
-    g.line([(29, 11), (29, 16), (25, 16)], "-", width=2)   # fallen gallery -> crypt
-    g.rect(18, 25, 18, 27, "_")          # a dead-end drain below the crypt
-    g.rect(5, 32, 5, 34, "_")            # the cist below the gallery's foot (a dead end)
+    g.rect(18, 18, 36, 36, "+")          # the crypt of pillars, in fog
+    g.rect(8, 26, 17, 27, "-")           # crypt <-> burial gallery
+    g.rect(26, 16, 26, 17, "-")          # the crypt's north door ...
+    g.rect(23, 12, 29, 15, "-")          # ... to the vault (a dead end)
+    g.rect(30, 13, 31, 14, "-")          # ... and on through the vault
+    g.rect(32, 4, 37, 14, "-")           # ... to the embalmers' room (a dead end)
+    g.line([(36, 34), (45, 34), (45, 41)], "-", width=2)   # crypt <-> antechamber
+    g.rect(40, 5, 54, 15, "%")           # the fallen gallery (the pit from B2 lands here)
+    g.rect(43, 8, 51, 13, "-")
+    g.rect(55, 10, 57, 10, "_")          # its east niche (a dead end)
+    g.line([(46, 16), (46, 24), (37, 24)], "-", width=2)   # fallen gallery -> crypt
+    g.rect(48, 20, 48, 21, "-")          # off it ...
+    g.rect(49, 18, 57, 31, "-")          # ... the ossuary (a dead end)
+    g.rect(26, 37, 26, 41, "_")          # a dead-end drain below the crypt
+    g.rect(5, 50, 5, 53, "_")            # the cist below the gallery's foot (a dead end)
     g.faces(2)
-    f.stairs_up(30, 25, "marsh-cave-b2", "down")             # back up to B2's west half
+    f.stairs_up(49, 40, "marsh-cave-b2", "down")             # back up to B2's west half
     f.deco([["altar_l", "altar_r"]], 7, 3)                   # the bier
     f.deco([["crown_cushion"]], 9, 3)
     for x, y in ((3, 4), (12, 4), (3, 8), (12, 8)):
         f.deco([["brazier"]], x, y)
-    for x, y in ((16, 16), (22, 16), (16, 22), (22, 22)):
+    for x, y in ((21, 21), (33, 21), (21, 32), (33, 32)):
         f.deco([["tpillar_top"], ["tpillar_bottom"]], x, y)
-    f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 19, 18)
-    for x, y in ((5, 14), (6, 24), (27, 31), (33, 5)):
+    f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 27, 26)
+    for x, y in ((5, 14), (6, 32), (46, 50), (52, 7)):
         f.deco([["skulls"]], x, y)
-    f.deco([["vines"]], 28, 25, on_wall=True)
+    f.deco([["vines"]], 53, 40, on_wall=True)
     f.npcs += [
         chest("b3_niche", "scimitar", "a Scimitar", 1, 16),
-        chest("b3_cist", "soft", "a Soft", 5, 34),
-        chest("b3_fallen", "hi_potion", "a Hi-Potion", 36, 7),
+        chest("b3_cist", "soft", "a Soft", 5, 53),
+        chest("b3_fallen", "hi_potion", "a Hi-Potion", 57, 10),
+        chest("b3_niche_south", "iron_helm", "an Iron Helm", 1, 30),     # pass S1 (S1-4a): FF1's size
+        chest("b3_vault", "cabin", "a Cabin", 26, 12),
+        chest("b3_drain", "antidote", "an Antidote", 26, 41),
+        chest("b3_ossuary", "iron_armor", "Iron Armor", 57, 31),
         {"id": "elf_d_bier", "sprite": "chest", "x": BIER[0], "y": BIER[1], "hideIf": DONE,
          "dialog": ["On the bier lies a slim crown of elven silver, green with marsh-rot."]},
         # P1-1-09 (FX-S): the last word before the keepers, on the gallery both ways to the bier hall share
@@ -83,7 +95,7 @@ def main() -> None:
                  "message": "As your hand closes on the crown, the braziers gutter out. Three hunched shapes unfold "
                             "from the fog behind the bier, tentacles where their mouths should be, eyes like lamps."}
     print(f.write("b3", "Marsh Cave B3: the drowned barrow; the bier hall lies north-west of the antechamber.\n" + NOTE,
-                  {"arrival": [30, 27], "pit": [30, 7], "boss": [BIER[0], BIER[1] + 3]},
+                  {"arrival": [49, 42], "pit": [47, 10], "boss": [BIER[0], BIER[1] + 3]},
                   extra={"canSave": False, "inspect": inspect, "scriptedEncounters": [encounter]}))
 
 

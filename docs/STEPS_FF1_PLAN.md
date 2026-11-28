@@ -766,3 +766,24 @@ dry-run of the compile's collision checks (no painting) caught #1's failure befo
 S22 2.0 -> 2.5, S24 2.0 -> 2.5, S26 2.0 -> 1.0, S23 2.0 -> 9.5; the rest unchanged. Every point within 0.15 of the
 base (largest S0 / S29 / S30 +0.15), start gold within +8.5 % (S1) / -3.3 % (S11); `--check` OK; `quest --strict`
 OK (c: 928,695 states).
+
+## S1-4a result (2026-11-28, on 913f2c9f)
+
+**Western Keep** (`layouts/elf/keep.py`): chance 0, no table (D-S2); the grand stair in the courtyard's north wall
+(1F `up_centre` / 2F `arrival_centre`) climbs straight into the throne room, the twin wing stairs, galleries, chests
+and NPCs kept, the map sizes unchanged. Cells 803 (>= 409), chests 4 (>= 2), story 25 (17-29; was 59), clear 220
+(193-261).
+
+**Marsh Cave** (`layouts/elf/marsh_b1.py` .. `marsh_b3.py`, chance 8): B1 64x50 (the banks and ring of boardwalks at
+about 1.6x, the sunken shrine isle, two more chest spurs), B2 64x46 (the two halves kept apart, the eel-keepers' cell,
+the boat hall, three more chests), B3 60x56 (the bier hall and the bier kept at (7, 4), the gallery, crypt, passage,
+antechamber and fallen gallery enlarged, the vault, the embalmers' room and the ossuary added; four more chests).
+Every old chest, NPC, stair, pit and inspect cell kept (moved with the geometry; the iron sword C1 now at B1 (7, 13)),
+the props of `props_ar_maps.DRESS` re-placed on the new floors (same props, same counts). Cells 3,238 (>= 2,911),
+chests 18 (>= 16), story 167 (140-190), clear 733 (665-899). `exploreTour: [marsh-cave-*]` in `quest.yaml` (variant M).
+Both dungeons `enforce: true`; `npm run travel`: 43 rows in window, 0 enforced OUT.
+
+**Grind re-fit** (`grind-fit --fit S5,S6`, no cap): S5 2.0 -> 5.5 (Piscodemon L8.55, base 8.57; start gold -2.2 %),
+S6 4.0 -> 13.5 (Astos L10.56, base 10.54; start gold -2.2 %; the plan's estimate was 13.5). `--check` OK; every
+later stage unchanged within 0.15 of its base. `quest --strict` OK (c: 934,509 states). No gate row or
+`nonLoadBearing` changed (no `--mutate`).

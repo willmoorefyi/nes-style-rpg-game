@@ -12,6 +12,10 @@
 # world_api.BASIN_SEEDS, WORLD 3.4), nonLoadBearing ([{map, kind, at, reason}]), optional, milestones (an ordered
 # list of the stage's own flags).
 goal: CHAOS_DEFEATED
+# pass S1 (docs/STEPS_FF1_PLAN.md D-S5, variant M; user ruling 2026-11-28): the maps whose one exploration in the
+# curve model is their clear tour (every chest, stair and boss per section), not every walkable cell; S1-4a adds the
+# Marsh Cave, S1-4e the Waterfall cave and the Sea Shrine, S1-4f Mirage and the Sky Castle
+exploreTour: [marsh-cave-*]
 stages:
   # Act 1 (built; the integrator's)
   - id: S0
@@ -139,7 +143,7 @@ stages:
     kit: w_s6
     maps: [western-keep-*]
     zones: [overworld:elf_keep_moor]
-    grind: 4.0
+    grind: 13.5    # pass S1-4a: the keep without battles (chance 0, D-S2), re-fit 4.0 -> 13.5
     # the crown trade (it sets ELF_O_CROWN_GIVEN and pays an Ether), then the fight it opens; the cutscene gives the eye
     walk: [western-keep-2f:npc:false_king, western-keep-2f:battle:ASTOS_DEFEATED]
     # INT-W2b: the ship moored at Elfheim's harbour (the `elf_port` dock), as the party came; without it the assumed
@@ -223,7 +227,7 @@ stages:
     kit: w_s5
     maps: [marsh-cave-*]
     zones: [overworld:elf_fen]
-    grind: 2.0
+    grind: 5.5    # pass S1-4a: the Marsh Cave at FF1's size, explored by its tour (exploreTour), re-fit 2.0 -> 5.5
     # S5 needs the ship (it is what carries the party to Elfland), so the proofs start where S2 leaves it: on foot on
     # Pravoka's quay, the ship at the `a1_pravoka` dock (withheld, Elfland is out of reach). Then across the Aldi, down
     # B1's west stair and B2's stair to the barrow, and the bier (the guard's fight; `elf_d_crown` gives the crown)

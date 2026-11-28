@@ -3,9 +3,13 @@
   python3 -I assets-src/tools/layouts/elf/keep.py && python3 -I assets-src/tools/build_map.py western-keep-1f western-keep-2f
 
   western-keep-1f  the courtyard between two wings; a hall of mirrors across the north joins the wings' stair rooms,
-                   so 1F is one loop (courtyard, west wing, mirror hall, east wing); two dead-end store passages
+                   so 1F is one loop (courtyard, west wing, mirror hall, east wing); two dead-end store passages;
+                   the grand stair in the courtyard's north wall climbs straight to the throne room (pass S1)
   western-keep-2f  the false king's throne room between two galleries, each reached by its own stair from 1F; two
                    thrones, two kings: one is the real false king, the other his reflection
+
+Pass S1 (S1-4a, docs/STEPS_FF1_PLAN.md 4.2): FF1's keep has no random battles (chance 0), and its story route (gate
+to the king) is about 23 steps: the grand stair gives that route; the wings, galleries and chests stay for the clear.
 
 The false king asks for the crown from the Marsh Cave (he is on his throne once the Marsh Cave's guard has fallen).
 His cutscene `elf_o_crown_taken` takes it, pays the party off with an Ether and sets ELF_O_CROWN_GIVEN; then Astos
@@ -28,12 +32,10 @@ NOTE = ("Concept: an elven border keep taken by a dark elf in the king's shape, 
         "Distinct: a hall of mirrors that loops the two wings together; twin stairs that each reach their own "
         "gallery; a throne room with two thrones and two kings, one of them a reflection; gargoyle sentinels on "
         "the dais that wake with the false king.\n"
-        "Topology: 1F -> 2F (twin stairs from the two wings, so 1F's loop closes through 2F too) -> 2F boss.")
-ENCOUNTERS = [{"groups": [{"id": "gargoyle", "min": 1, "max": 2}], "weight": 3},
-              {"groups": [{"id": "bloodbones", "min": 1, "max": 2}], "weight": 3},
-              {"groups": [{"id": "ghast", "min": 1, "max": 2}, {"id": "bloodbones", "min": 0, "max": 1}], "weight": 2},
-              {"groups": [{"id": "ogre_chief", "min": 1}], "weight": 1}]
-QUIET = {"encounterRate": {"min": 16, "max": 28}, "encounters": ENCOUNTERS, "battleBackgrounds": {"default": "palace"},
+        "Topology: 1F -> 2F (twin stairs from the two wings, so 1F's loop closes through 2F too; the grand stair "
+        "from the courtyard to the throne room) -> 2F boss.")
+# pass S1 (S1-4a, user ruling D-S2 2026-11-28): FF1's keep has no random battles, chance 0
+QUIET = {"encounterChance": 0, "encounters": [], "battleBackgrounds": {"default": "palace"},
          "no_static_chokepoints": True, "no_unreachable_walkable": True}
 EXIT = {"map": "overworld", "entrance": "elf_keep"}
 SUSPECT = "ASTOS_DEFEATED"
@@ -85,6 +87,7 @@ for x, y in [(14, 15), (15, 15), (21, 21), (20, 22), (13, 22), (22, 16)]:
 g.faces(2)
 f1.stairs_up(4, 4, "western-keep-2f", "arrival")          # the west wing's stair
 f1.stairs_up(30, 4, "western-keep-2f", "arrival_east")    # the east wing's stair
+f1.stairs_up(15, 12, "western-keep-2f", "arrival_centre")  # the grand stair, straight up to the throne room
 f1.transitions += [{"x": x, "y": 30, "targetMap": "overworld", "targetEntrance": "elf_keep"} for x in (17, 18)]
 for x in (12, 15, 18, 21, 24):           # the mirrors: tall panes between banners on the hall's north face
     f1.wall([["arch_window_top"], ["arch_window_bottom"]], x, 4)
@@ -136,7 +139,7 @@ f1.npcs += [
 ]
 f1.write("Western Keep 1F: the courtyard between the guard hall and the chapel; the hall of mirrors joins the two "
          "stair rooms.\n" + NOTE,
-         {"arrival": [17, 28], "up": [4, 6], "up_east": [30, 6]}, extra={"canSave": False})
+         {"arrival": [17, 28], "up": [4, 6], "up_east": [30, 6], "up_centre": [15, 14]}, extra={"canSave": False})
 
 # ════════════════════════════ 2F: the galleries and the throne room ════════════════════════════
 f2 = Room("western-keep-2f", "Western Keep 2F", 34, 26)
@@ -153,6 +156,7 @@ g.carve(15, 18, 18, 21)                  # the antechamber below the throne room
 g.faces(2)
 f2.stairs_down(3, 20, "western-keep-1f", "up")            # back to the west wing
 f2.stairs_down(29, 20, "western-keep-1f", "up_east")      # back to the east wing
+f2.stairs_down(16, 11, "western-keep-1f", "up_centre")    # the grand stair, down to the courtyard
 f2.deco([["throne_0_0", "throne_0_1"], ["throne_1_0", "throne_1_1"]], 13, 5, fit=True)    # the false king's throne
 f2.deco([["throne_0_0", "throne_0_1"], ["throne_1_0", "throne_1_1"]], 19, 5, fit=True)    # its mirror image
 for x in (12, 21):
@@ -195,7 +199,7 @@ f2.npcs += [
 f2.objects.append({"type": "flowers", "x": 17, "y": 21})
 f2.write("Western Keep 2F: the throne room between the west and east galleries; the false king waits on the left "
          "throne.\n" + NOTE,
-         {"arrival": [3, 19], "arrival_east": [29, 19], "boss": [14, 8]},
+         {"arrival": [3, 19], "arrival_east": [29, 19], "arrival_centre": [16, 13], "boss": [14, 8]},
          extra={"canSave": False,
                 "scriptedEncounters": [{
                     "x": 14, "y": 7, "npc": "astos", "enemyIds": ["astos", "gargoyle", "gargoyle", "gargoyle"],

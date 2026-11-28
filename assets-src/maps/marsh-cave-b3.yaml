@@ -45,53 +45,73 @@ materials:
     sat: 0.85
     shade: 0.72
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWWWWWW
-  WWFFFFFFFFFFFFWWWWWWWWWWWWFFFFFFFFFWWW
-  WW++++++++++++WWWWWWWWWWWWFFFFFFFFFWWW
-  WW++++++++++++WWWWWWWWWWWW%%%%%%%%%WWW
-  WW++++++++++++WWWWWWWWWWWW%%%%%%%%%FFW
-  WW++++++++++++WWWWWWWWWWWW%%-----%%FFW
-  WW++++++++++++WWWWWWWWWWWW%%-----%%__W
-  WW++++++++++++WWWWWWWWWWWW%%-----%%WWW
-  WW++++++++++++WWWWWWWWWWWW%%-----%%WWW
-  WWWWF--FWWWWWWWWWWWWWWWWWW%%%%%%%%%WWW
-  WWWWF--FWWWWWWWWWWWWWWWWWWWWW--WWWWWWW
-  WWWW----WWWWWWFFFFFFFFFFFWWWW--WWWWWWW
-  WWWW----WWWWWWFFFFFFFFFFFWWWW--WWWWWWW
-  WFFF----WWWWWW+++++++++++FFFF--WWWWWWW
-  WFFF----WWWWWW+++++++++++FFFF--WWWWWWW
-  W___----WWWWWW+++++++++++------WWWWWWW
-  WWWW----FFFFFF+++++++++++------WWWWWWW
-  WWWW----FFFFFF+++++++++++WWWWWWWWWWWWW
-  WWWW----------+++++++++++WWWWWWWWWWWWW
-  WWWW----------+++++++++++WWWWWWWWWWWWW
-  WWWW----FFFWWW+++++++++++WWWWWWWWWWWWW
-  WWWW----___WWW+++++++++++FFFFWWWWWWWWW
-  WWWW----WWWWWW+++++++++++FFFFWWWWWWWWW
-  WWWW----FFFFFW++++++++++-----WWWWWWWWW
-  WWWW----FFFFFWWWWW_WWWWW-----FFFFFFFWW
-  WWWW----_____WWWWW_WWWWWWWF--FFFFFFFWW
-  WWWW----WWWWWWWWWW_WWWWWWW----------WW
-  WWWW----FFFFFFFFFFFFFFFFFF----------WW
-  WWWW----FFFFFFFFFFFFFFFFFF----------WW
-  WWWW--------wwwwwwww----------------WW
-  WWWW--------wwwwwwww-----------≈≈≈≈-WW
-  WWWWW_WWWWWWWWWWWWWWWWWWWW-----≈≈≈≈-WW
-  WWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWFFFFFFWWWWWWWWWWWWWWWWWWWWWW
+  WW++++++++++++WWWWWWWWWWWWWWWWWWFFFFFFWWFFFFFFFFFFFFFFFWWWWW
+  WW++++++++++++WWWWWWWWWWWWWWWWWW------WWFFFFFFFFFFFFFFFWWWWW
+  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
+  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
+  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
+  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%---------%%%FFFWW
+  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%---------%%%FFFWW
+  WWWWF--FWWWWWWWWWWWWWWWFFFFFFFWW------WW%%%---------%%%___WW
+  WWWWF--FWWWWWWWWWWWWWWWFFFFFFFFF------WW%%%---------%%%WWWWW
+  WWWW----WWWWWWWWWWWWWWW-------FF------WW%%%---------%%%WWWWW
+  WWWW----WWWWWWWWWWWWWWW---------------WW%%%---------%%%WWWWW
+  WFFF----WWWWWWWWWWWWWWW---------------WW%%%%%%%%%%%%%%%WWWWW
+  WFFF----WWWWWWWWWWWWWWW-------WWWWWWWWWW%%%%%%%%%%%%%%%WWWWW
+  W___----WWWWWWWWWWFFFFFFFF-FFFFFFFFFFWWWWWWWWW--WFFFFFFFFFWW
+  WWWW----WWWWWWWWWWFFFFFFFF-FFFFFFFFFFWWWWWWWWW--WFFFFFFFFFWW
+  WWWW----WWWWWWWWWW+++++++++++++++++++WWWWWWWWW--F---------WW
+  WWWW----WWWWWWWWWW+++++++++++++++++++WWWWWWWWW--F---------WW
+  WWWW----FFFWWWWWWW+++++++++++++++++++WWWWWWWWW------------WW
+  WWWW----FFFWWWWWWW+++++++++++++++++++WWWWWWWWW------------WW
+  WWWW----___WWWWWWW+++++++++++++++++++FFFFFFFFF--W---------WW
+  WWWW----WWWWWWWWWW+++++++++++++++++++FFFFFFFFF--W---------WW
+  WWWW----FFFFFFFFFF+++++++++++++++++++-----------W---------WW
+  WWWW----FFFFFFFFFF+++++++++++++++++++-----------W---------WW
+  WWWW--------------+++++++++++++++++++WWWWWWWWWWWW---------WW
+  WWWW--------------+++++++++++++++++++WWWWWWWWWWWW---------WW
+  WFFF----WWWWWWWWWW+++++++++++++++++++WWWWWWWWWWWW---------WW
+  WFFF----WWWWWWWWWW+++++++++++++++++++WWWWWWWWWWWW---------WW
+  W___----WWWWWWWWWW+++++++++++++++++++WWWWWWWWWWWW---------WW
+  WWWW----WWWWWWWWWW+++++++++++++++++++WWWWWWWWWWWW---------WW
+  WWWW----WWWWWWWWWW+++++++++++++++++++FFFFFFFFFFWWWWWWWWWWWWW
+  WWWW----WWWWWWWWWW+++++++++++++++++++FFFFFFFFFFWWWWWWWWWWWWW
+  WWWW----WWWWWWWWWW++++++++++++++++++-----------WWWWWWWWWWWWW
+  WWWW----WWWWWWWWWW++++++++++++++++++-----------WWWWWWWWWWWWW
+  WWWW----WWWWWWWWWW+++++++++++++++++++WWWWWWWW--WWWWWWWWWWWWW
+  WWWW----WWWWWWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWW
+  WWWW----FFFFFWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWW
+  WWWW----FFFFFWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWW
+  WWWW----_____WWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWF--FFFFFFFFFFFWW
+  WWWW----WWWWWWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWF--FFFFFFFFFFFWW
+  WWWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--------------WW
+  WWWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--------------WW
+  WWWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--------------WW
+  WWWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--------------WW
+  WWWW----FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF--------------WW
+  WWWW----FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF--------------WW
+  WWWW------------wwwwwwwwwwwwwww--------------------≈≈≈≈≈--WW
+  WWWW------------wwwwwwwwwwwwwww--------------------≈≈≈≈≈--WW
+  WWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-------≈≈≈≈≈--WW
+  WWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--------------WW
+  WWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [30, 27]
-  pit: [30, 7]
+  arrival: [49, 42]
+  pit: [47, 10]
   boss: [7, 7]
 objects:
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 30
-  y: 25
+  x: 49
+  y: 40
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -128,32 +148,32 @@ objects:
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
-  x: 16
-  y: 16
+  x: 21
+  y: 21
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
-  x: 22
-  y: 16
+  x: 33
+  y: 21
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
-  x: 16
-  y: 22
+  x: 21
+  y: 32
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
-  x: 22
-  y: 22
+  x: 33
+  y: 32
 - type: deco
   parts:
   - [tpillar_broken_top]
   - [tpillar_broken_bottom]
-  x: 19
-  y: 18
+  x: 27
+  y: 26
 - type: deco
   parts:
   - [skulls]
@@ -163,22 +183,22 @@ objects:
   parts:
   - [skulls]
   x: 6
-  y: 24
+  y: 32
 - type: deco
   parts:
   - [skulls]
-  x: 27
-  y: 31
+  x: 46
+  y: 50
 - type: deco
   parts:
   - [skulls]
-  x: 33
-  y: 5
+  x: 52
+  y: 7
 - type: deco
   parts:
   - [vines]
-  x: 28
-  y: 25
+  x: 53
+  y: 40
   on_wall: true
 - type: deco
   parts:
@@ -191,40 +211,40 @@ objects:
   parts:
   - [ar_sealed_coffin_0_0]
   - [ar_sealed_coffin_1_0]
-  x: 35
-  y: 26
+  x: 56
+  y: 41
   on_wall: true
 - type: deco
   parts:
   - [ar_cage_hanging_0_0]
   - [ar_cage_hanging_1_0]
-  x: 18
-  y: 13
+  x: 20
+  y: 17
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 34
-  y: 2
+  x: 52
+  y: 4
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_chains_0_0]
   - [ar_wall_chains_1_0]
-  x: 8
-  y: 28
+  x: 10
+  y: 46
   on_wall: true
 - type: deco
   parts:
   - [ar_cobweb_0_0]
-  x: 21
-  y: 28
+  x: 36
+  y: 47
   on_wall: true
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
-  x: 5
-  y: 16
+  x: 6
+  y: 17
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
@@ -233,8 +253,8 @@ objects:
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
-  x: 28
-  y: 9
+  x: 48
+  y: 12
 npcs:
 - id: chest_elf_d_b3_niche
   sprite: chest
@@ -246,17 +266,45 @@ npcs:
 - id: chest_elf_d_b3_cist
   sprite: chest
   x: 5
-  y: 34
+  y: 53
   chestItem: soft
   chestFlag: CHEST_ELF_D_B3_CIST
   dialog: [You found a Soft!]
 - id: chest_elf_d_b3_fallen
   sprite: chest
-  x: 36
-  y: 7
+  x: 57
+  y: 10
   chestItem: hi_potion
   chestFlag: CHEST_ELF_D_B3_FALLEN
   dialog: [You found a Hi-Potion!]
+- id: chest_elf_d_b3_niche_south
+  sprite: chest
+  x: 1
+  y: 30
+  chestItem: iron_helm
+  chestFlag: CHEST_ELF_D_B3_NICHE_SOUTH
+  dialog: [You found an Iron Helm!]
+- id: chest_elf_d_b3_vault
+  sprite: chest
+  x: 26
+  y: 12
+  chestItem: cabin
+  chestFlag: CHEST_ELF_D_B3_VAULT
+  dialog: [You found a Cabin!]
+- id: chest_elf_d_b3_drain
+  sprite: chest
+  x: 26
+  y: 41
+  chestItem: antidote
+  chestFlag: CHEST_ELF_D_B3_DRAIN
+  dialog: [You found an Antidote!]
+- id: chest_elf_d_b3_ossuary
+  sprite: chest
+  x: 57
+  y: 31
+  chestItem: iron_armor
+  chestFlag: CHEST_ELF_D_B3_OSSUARY
+  dialog: [You found Iron Armor!]
 - id: elf_d_bier
   sprite: chest
   x: 7
@@ -275,9 +323,9 @@ npcs:
         together. Our swords alone were not enough."', '"Let your mages cast from the first breath, fire and the white healing both, and keep
         potions to hand. Do not count on steel."']
 transitions:
-- {x: 30, y: 26, targetMap: marsh-cave-b2, targetEntrance: down}
-- {x: 31, y: 26, targetMap: marsh-cave-b2, targetEntrance: down}
-encounterRate: {min: 14, max: 26}
+- {x: 49, y: 41, targetMap: marsh-cave-b2, targetEntrance: down}
+- {x: 50, y: 41, targetMap: marsh-cave-b2, targetEntrance: down}
+encounterChance: 8
 encounters:
 - groups:
   - {id: ghast, min: 1, max: 3}
@@ -319,8 +367,8 @@ scriptedEncounters:
 hazards:
 - id: elf_d_peat_b3
   rects:
-  - [12, 30, 19, 31]
+  - [16, 48, 30, 49]
   damage: 1
 ambient:
-- {kind: flame, prop: wall_torch, x: 34, y: 2}
+- {kind: flame, prop: wall_torch, x: 52, y: 4}
 - {kind: flame, prop: mushrooms_glow, x: 10, y: 5}

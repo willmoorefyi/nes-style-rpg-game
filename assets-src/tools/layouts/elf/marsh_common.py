@@ -32,7 +32,7 @@ LEGEND = ("legend: W rock  F rock face  - mud bank / barrow stone  _ boardwalk  
           "w peat (hazard 1)  + fog-dark floor  % rubble")
 EXIT = {"map": "overworld", "entrance": "elf_marsh"}
 DONE = "MARSH_GUARD_DEFEATED"
-RATE = {"min": 14, "max": 26}
+CHANCE = 8                               # pass S1 (S1-4a): FF1's dungeon chance, 8/256 per step
 BACKDROP = {"default": "swamp_cave"}
 
 
@@ -106,7 +106,7 @@ class Floor(BaseRoom):
         rects = peat_rects(self.g.g)
         if rects:
             doc["hazards"] = [{"id": f"elf_d_peat_{table}", "rects": rects, "damage": 1}]
-        quiet = {"encounterRate": RATE, "encounters": TABLES[table], "battleBackgrounds": BACKDROP,
+        quiet = {"encounterChance": CHANCE, "encounters": TABLES[table], "battleBackgrounds": BACKDROP,
                  **({} if roots else {"no_static_chokepoints": True}),
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
         return super().write(header, entrances, kits=KITS, mats=MATS, trim=None, quiet=quiet,

@@ -2896,7 +2896,18 @@
   name: AR-P2 - Marsh Cave B2
   mode: field
   map: marsh-cave-b2
-  spawn: [32, 21]
+  spawn: [45, 35]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: s1_marsh_b1
+  name: S1-4a - Marsh Cave B1 (FF1 size)
+  mode: field
+  map: marsh-cave-b1
+  spawn: [31, 46]
   fieldMode: walking
   party:
     - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }

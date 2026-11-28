@@ -45,150 +45,182 @@ materials:
     sat: 0.85
     shade: 0.72
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWW
-  WWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWW
-  WWWWW≈≈≈≈≈≈≈≈≈------------≈≈≈≈≈≈≈≈≈FFFWW
-  WWFFF≈≈≈≈≈≈≈≈≈---++++++---≈≈≈≈≈≈≈≈≈FFFWW
-  WWFFF≈≈≈______---++++++---______≈≈≈≈≈≈WW
-  WW≈≈≈≈≈≈_≈≈≈≈≈---++++++---≈≈≈≈≈_≈≈≈≈≈≈WW
-  WW≈≈_≈≈≈_≈≈≈≈≈------------≈≈≈≈≈_≈≈≈_≈≈WW
-  WW≈≈_≈≈≈_≈≈≈≈≈≈wwwwwwwwww≈≈≈≈≈≈_≈≈≈_≈≈WW
-  WW≈≈_≈≈≈_≈≈≈≈≈≈wwwwwwwwww≈≈≈≈≈≈_≈≈≈_≈≈WW
-  WW≈≈_≈≈≈_≈≈≈≈≈≈wwwwwwwwww≈≈≈≈≈≈_≈≈≈_≈≈WW
-  WW≈≈_≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈_≈≈WW
-  WW≈--------≈WW≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------≈WW
-  WW≈--------≈FF≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------≈WW
-  WW≈--------≈FF≈≈≈≈≈≈≈≈≈≈≈≈WW≈--------≈WW
-  WW≈--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈FF≈--------≈WW
-  WW≈--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈FF≈--------≈WW
-  WW≈--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------≈WW
-  WW≈--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------≈WW
-  WW≈≈≈≈≈_≈wwwwww≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈WW
-  WW≈≈www_wwwwwww≈≈≈≈≈≈≈≈≈≈≈≈wwwww_www≈≈WW
-  WW≈≈www_wwwwwww----------≈≈wwwww_www≈≈WW
-  WW≈≈www_wwwww≈≈----------≈≈wwwww_www≈≈WW
-  WW≈≈www_wwwww≈≈----------≈≈wwwww_www≈≈WW
-  WW≈≈≈≈≈________----------________≈≈≈≈≈WW
-  WWWWWWWWW≈≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈≈≈≈WW
-  WWWWWWWWW≈≈≈≈≈≈----------____%≈≈≈WWWWWWW
-  WWWWWWWWW≈≈≈≈≈≈≈≈≈≈--≈≈≈≈≈≈≈≈≈≈≈≈WWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWW
+  WWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWW
+  WWWWWWWW≈≈≈≈≈≈≈≈≈≈≈≈------------------------≈≈_≈≈≈≈≈≈≈≈≈WWWWWWWW
+  WWWWWWWW≈≈≈≈≈≈≈≈≈≈≈≈------------------------≈≈_≈≈≈≈≈≈≈≈≈FFFFFWWW
+  WWWFFFFF≈≈≈≈≈≈≈≈≈≈≈≈-------++++++++++-------≈≈_≈≈≈≈≈≈≈≈≈FFFFFWWW
+  WWWFFFFF≈≈≈≈≈≈≈≈≈≈≈≈-------++++++++++-------≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈_______-------++++++++++-------_______≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈-------++++++++++-------≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈------------------------≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈------------------------≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈wwwwwwwwwwwwwwww≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈wwwwwwwwwwwwwwww≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈wwwwwwwwwwwwwwww≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈wwwwwwwwwwwwwwww≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈wwwwwwwwwwwwwwww≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈------------≈WWW≈≈≈≈≈≈≈≈≈≈≈≈≈FFF≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈WWW≈≈≈≈≈≈≈≈≈≈≈≈≈FFF≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈FFF≈----------≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈FFF≈----------≈≈≈≈≈≈≈≈≈≈WW≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈WW≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈FF≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈FF≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈≈≈≈≈_≈≈WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈≈≈≈≈_≈≈FFF≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈≈≈≈≈≈≈_≈≈wwwwwwww≈≈≈≈_≈≈FFF≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈_≈≈wwwwwwww≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈wwwww_wwwwwwwwww≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈wwwwwwwww_wwww≈≈≈≈WWW
+  WWW≈≈≈wwwww_wwwwwwwwww≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈wwwwwwwww_wwww≈≈≈≈WWW
+  WWW≈≈≈wwwww_wwwwwwwwww--------------------≈wwwwwwwww_wwww≈≈≈≈WWW
+  WWW≈≈≈wwwww_wwwwwww≈≈≈--------------------≈wwwwwwwww_wwww≈≈≈≈WWW
+  WWW≈≈≈wwwww_wwwwwww≈≈≈--------------------≈wwwwwwwww_wwww≈≈≈≈WWW
+  WWW≈≈≈wwwww_wwwwwww≈≈≈--------------------≈wwwwwwwww_wwww≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈--------------------≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈___________--------------------___________≈≈≈≈≈≈≈≈WWW
+  WWWWWWWWWWWWWW≈≈≈_≈≈≈≈--------------------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWWWWWWWWWWWWW≈≈≈_≈≈≈≈--------------------≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWW
+  WWWWWWWWWWWWWW≈≈≈_≈≈≈≈--------------------____%≈≈≈≈≈≈WWWWWWWWWWW
+  WWWWWWWWWWWWWW≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [19, 29]
-  down: [4, 17]
-  down_east: [34, 17]
+  arrival: [31, 47]
+  down: [7, 27]
+  down_east: [54, 27]
 objects:
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 4
-  y: 15
+  x: 7
+  y: 25
   walkable_rows: [0]
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 34
-  y: 15
+  x: 54
+  y: 25
   walkable_rows: [0]
 - type: deco
   parts:
   - [fallen_l, fallen_r]
-  x: 6
-  y: 13
+  x: 10
+  y: 21
 - type: deco
   parts:
   - [skulls]
-  x: 16
-  y: 26
+  x: 26
+  y: 42
 - type: deco
   parts:
   - [skulls]
-  x: 33
-  y: 18
+  x: 53
+  y: 29
 - type: deco
   parts:
   - [vines]
-  x: 9
-  y: 2
+  x: 14
+  y: 4
   on_wall: true
 - type: deco
   parts:
   - [vines]
-  x: 30
-  y: 2
+  x: 48
+  y: 4
   on_wall: true
 - type: deco
   parts:
   - [tpillar_broken_top]
   - [tpillar_broken_bottom]
-  x: 15
-  y: 4
+  x: 21
+  y: 6
 - type: deco
   parts:
   - [tpillar_broken_top]
   - [tpillar_broken_bottom]
-  x: 24
-  y: 4
+  x: 42
+  y: 6
 - type: deco
   parts:
   - [ar_stone_coffin_0_0]
   - [ar_stone_coffin_1_0]
-  x: 16
-  y: 3
+  x: 25
+  y: 5
   on_wall: true
 - type: deco
   parts:
   - [ar_cage_hanging_0_0]
   - [ar_cage_hanging_1_0]
-  x: 23
-  y: 3
+  x: 37
+  y: 5
   on_wall: true
 - type: deco
   parts:
   - [ar_bog_lantern_0_0]
-  x: 18
-  y: 26
+  x: 28
+  y: 41
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
-  x: 31
-  y: 17
+  x: 49
+  y: 28
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
-  x: 7
-  y: 15
+  x: 12
+  y: 24
 - type: deco
   parts:
   - [ar_skull_0_0]
-  x: 23
-  y: 26
+  x: 37
+  y: 42
 npcs:
 - id: chest_elf_d_b1_west_sword
   sprite: chest
-  x: 4
-  y: 8
+  x: 7
+  y: 13
   chestItem: iron_sword
   chestFlag: CHEST_ELF_D_B1_WEST_SWORD
   dialog: [You found an Iron Sword!]
 - id: chest_elf_d_b1_east
   sprite: chest
-  x: 35
-  y: 8
+  x: 56
+  y: 13
   chestItem: antidote
   chestFlag: CHEST_ELF_D_B1_EAST
   dialog: [You found an Antidote!]
+- id: chest_elf_d_b1_reed
+  sprite: chest
+  x: 17
+  y: 44
+  chestItem: tent
+  chestFlag: CHEST_ELF_D_B1_REED
+  dialog: [You found a Tent!]
+- id: chest_elf_d_b1_north_shield
+  sprite: chest
+  x: 46
+  y: 6
+  chestItem: iron_shield
+  chestFlag: CHEST_ELF_D_B1_NORTH_SHIELD
+  dialog: [You found an Iron Shield!]
 - id: elf_d_fenwarden
   sprite: guard
   tint: '#7f9a6a'
-  x: 22
-  y: 24
+  x: 35
+  y: 39
   dialog:
   - condition: MARSH_GUARD_DEFEATED
     text: ['Fenwarden Ysolde: The water has gone still since you came up. Whatever kept the barrow is quiet.', The crown you carry was never the
@@ -196,13 +228,13 @@ npcs:
   - text: ['Fenwarden Ysolde: Keep to the planks. The brown shoals look like firm ground, and they eat your boots and then your feet.', 'Both
         stairs go down to the same hall, the old ones say. They are wrong. The hall below was split when the barrow sank.']
 transitions:
-- {x: 4, y: 15, targetMap: marsh-cave-b2, targetEntrance: arrival}
-- {x: 5, y: 15, targetMap: marsh-cave-b2, targetEntrance: arrival}
-- {x: 34, y: 15, targetMap: marsh-cave-b2, targetEntrance: arrival_east}
-- {x: 35, y: 15, targetMap: marsh-cave-b2, targetEntrance: arrival_east}
-- {x: 19, y: 31, targetMap: overworld, targetEntrance: elf_marsh}
-- {x: 20, y: 31, targetMap: overworld, targetEntrance: elf_marsh}
-encounterRate: {min: 14, max: 26}
+- {x: 7, y: 25, targetMap: marsh-cave-b2, targetEntrance: arrival}
+- {x: 8, y: 25, targetMap: marsh-cave-b2, targetEntrance: arrival}
+- {x: 54, y: 25, targetMap: marsh-cave-b2, targetEntrance: arrival_east}
+- {x: 55, y: 25, targetMap: marsh-cave-b2, targetEntrance: arrival_east}
+- {x: 31, y: 49, targetMap: overworld, targetEntrance: elf_marsh}
+- {x: 32, y: 49, targetMap: overworld, targetEntrance: elf_marsh}
+encounterChance: 8
 encounters:
 - groups:
   - {id: green_slime, min: 2, max: 4}
@@ -226,21 +258,21 @@ no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: elf_marsh}
 inspect:
-- x: 19
-  y: 3
+- x: 31
+  y: 5
   text: ['Under the mound the rock is cut square: a door lintel, carved with reeds, sunk to its shoulders in the bog.', 'Whatever was buried here,
       the elves who buried it are long gone. The way in must lie deeper.']
 hazards:
 - id: elf_d_peat_b1
   rects:
-  - [15, 9, 24, 11]
-  - [9, 20, 14, 20]
-  - [4, 21, 6, 24]
-  - [8, 21, 14, 22]
-  - [27, 21, 31, 24]
-  - [33, 21, 35, 24]
-  - [8, 23, 12, 24]
+  - [24, 14, 39, 18]
+  - [14, 31, 21, 32]
+  - [6, 33, 10, 38]
+  - [12, 33, 21, 35]
+  - [43, 33, 51, 38]
+  - [53, 33, 56, 38]
+  - [12, 36, 18, 38]
   damage: 1
 ambient:
-- {kind: flame, prop: bog_lantern, x: 18, y: 26}
-- {kind: flame, prop: mushrooms_glow, x: 31, y: 17}
+- {kind: flame, prop: bog_lantern, x: 28, y: 41}
+- {kind: flame, prop: mushrooms_glow, x: 49, y: 28}
