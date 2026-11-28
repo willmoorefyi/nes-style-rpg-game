@@ -33,14 +33,14 @@ stages:
       - {map: overworld, kind: gate, ref: a1_bridge_gate_w, reason: "redundant with north_bridge; the gap is water without the flag"}
       - {map: overworld, kind: gate, ref: a1_bridge_gate_e, reason: "redundant with north_bridge; the gap is water without the flag"}
       # the generic mutation list (QUEST 5.4: a boss NPC's hideIf), added by W1-I like QUEST 4.5's bridge entries
-      - {map: temple-of-fiends, kind: npc, at: [11, 6], reason: "Garland's hideIf only clears the beaten boss off his dais, a dead end"}
+      - {map: temple-of-fiends, kind: npc, at: [21, 25], reason: "Garland's hideIf only clears the beaten boss off one cell of the altar room's 4-wide doorway row (S1-2): before the fight the three trigger cells beside him close the cut; after it they are inert and the rest of the row stays open"}
       # INT: the three elements a `--stage S0` run can't see (the run checks only S0's own (b), and S0 has no
       # ancestors). The full run catches each (none is uncaught in the full `--mutate` run on 0e4007e1): the King's and
       # the princess's PRINCESS_RESCUED keep S0's lute and S1's order behind the rescue, and the temple's stair to the
       # past is S29's time gate (TIME_GATE_OPEN)
       - {map: cornelia-castle-2f, kind: npc, at: [21, 8], stage: S0, element: "cornelia-castle-2f npc king needs PRINCESS_RESCUED removed", reason: "stage scope: the King's line to the builders is S1's; the full run catches it"}
       - {map: cornelia-castle-2f, kind: npc, at: [22, 8], stage: S0, element: "cornelia-castle-2f npc princess needs PRINCESS_RESCUED removed", reason: "stage scope: the princess's gift waits for S0's own rescue; the full run catches it"}
-      - {map: temple-of-fiends, kind: transition, at: [3, 4], stage: S0, element: "temple-of-fiends transition to past-temple-1 flags removed", reason: "stage scope: the stair to the past is S29's; the full run catches it"}
+      - {map: temple-of-fiends, kind: transition, at: [17, 18], stage: S0, element: "temple-of-fiends transition to past-temple-1 flags removed", reason: "stage scope: the stair to the past is S29's; the full run catches it"}
     status: built
   # === A1-O (pass W: owned by A1-O) ===
   - id: S1
@@ -740,8 +740,8 @@ stages:
     basins: {}
     nonLoadBearing:
       # GT-33 (W1-I, /tmp/world_int_notes.md): EARTH_CRYSTAL_LIT gates the canoe (S14), which FIRE (S15) needs
-      - {map: temple-of-fiends, kind: gate, at: [3, 4], reason: "EARTH_CRYSTAL_LIT is redundant on the time gate: it gates the canoe (S14), which the fire crystal (S15), also required here, needs"}
-      - {map: temple-of-fiends, kind: npc, at: [3, 3], reason: "the hour keeper's showIf EARTH_CRYSTAL_LIT only shows him; he is talked to only from the gate cell (3, 4), which needs all four crystals and the lute"}
+      - {map: temple-of-fiends, kind: gate, at: [17, 18], reason: "EARTH_CRYSTAL_LIT is redundant on the time gate: it gates the canoe (S14), which the fire crystal (S15), also required here, needs"}
+      - {map: temple-of-fiends, kind: npc, at: [17, 17], reason: "the hour keeper's showIf EARTH_CRYSTAL_LIT only shows him; he is talked to only from the gate cell (17, 18), which needs all four crystals and the lute"}
     status: built
   - id: S30
     title: "The temple of the past 1-5"
@@ -758,7 +758,7 @@ stages:
     # in the act-1 temple's altar room below the time gate (its `time_gate` arrival), the airship parked by the door;
     # down the stair (TIME_GATE_OPEN), each refight opens the stair on, the cross's two wards open its west and north
     # arms, and the shrine's Chaos ends the game
-    entry: {map: temple-of-fiends, x: 3, y: 5, mode: walking, vehicles: [{type: airship, map: overworld, at: a1_s_temple_airship}]}
+    entry: {map: temple-of-fiends, x: 17, y: 19, mode: walking, vehicles: [{type: airship, map: overworld, at: a1_s_temple_airship}]}
     walk: [temple-of-fiends:warp:past-temple-1, past-temple-1:battle:past_lich, past-temple-1:warp:past-temple-2, past-temple-2:cutscene:ward_hub,
       past-temple-2:cutscene:ward_west, past-temple-2:battle:past_ashen_queen, past-temple-2:warp:past-temple-3,
       past-temple-3:battle:past_drowned_sovereign, past-temple-3:warp:past-temple-4,
