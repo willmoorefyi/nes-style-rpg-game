@@ -1,0 +1,139 @@
+"""The Temple of Fiends (pass S1, docs/STEPS_FF1_PLAN.md 5.4; S0) -> assets-src/maps/temple-of-fiends.yaml.
+
+  python3 -I assets-src/tools/layouts/a1/temple.py && python3 -I assets-src/tools/build_map.py temple-of-fiends
+
+FF1's shape in our own words, at FF1's size (table 4.2: at least 473 walkable cells, 5+ chests, entrance to Garland
+2-14 steps, the full clear 156-212): a corridor from the south door into a ring of galleries round the altar room,
+Garland in the altar room's doorway with the princess behind him, chest rooms at the four corners. The hour keeper's
+corner (the time gate to the past, PST) is a one-cell niche in the altar room's north wall.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from common import Room  # noqa: E402
+
+W, H = 44, 38
+DOOR = (21, 22)                       # the south door cells, row H - 1
+GARLAND = (21, 25)                    # the doorway row 25, x 20-23
+GATE = (17, 18)                       # the time gate cell under the keeper's niche (17, 17)
+KITS = ["temple", "castle", "interior", "town"]
+MATS = {"floor_stone": {"from": "ar_temple_floor_cool", "shade": 1.3},
+        "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.3},
+        "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
+        "in_wall_face": {"from": "temple_wall_face", "shade": 1.2},
+        "floor": {"from": "cobble", "shade": 0.7}}
+LEGEND = "legend: W wall top, F wall face, - floor, _ causeway, % rubble"
+GARLAND_MSG = "Garland: I, Garland, will knock you all down!"
+TABLE = [{"groups": [{"id": "skeleton", "min": 1, "max": 3}], "weight": 4},
+         {"groups": [{"id": "skeleton", "min": 1, "max": 2}, {"id": "gr_imp", "min": 1, "max": 2}], "weight": 3},
+         {"groups": [{"id": "gr_imp", "min": 2, "max": 3}], "weight": 2},
+         {"groups": [{"id": "skeleton", "min": 2, "max": 3}], "weight": 1}]
+CHESTS = [("chest_potion", "potion", "CHEST_TOF_POTION", "a Potion", 3, 4),
+          ("chest_cabin", "cabin", "CHEST_TOF_CABIN", "a Cabin", 8, 4),
+          ("chest_antidote", "antidote", "CHEST_TOF_ANTIDOTE", "an Antidote", 35, 4),
+          ("chest_heal", "potion", "CHEST_TOF_HEAL", "a Potion", 40, 4),
+          ("chest_cap", "cap", "CHEST_TOF_CAP", "a Cap", 1, 20),
+          ("chest_rapier", "rapier", "CHEST_TOF_RAPIER", "a Rapier", 42, 20)]
+
+
+def carve(r: Room) -> None:
+    g = r.g
+    for x0, y0, x1, y1 in ((2, 3, 9, 9), (34, 3, 41, 9),          # the north-west and north-east chest rooms
+                           (7, 10, 8, 12), (35, 10, 36, 12),        # their doors down to the north gallery
+                           (6, 13, 37, 15),                         # the north gallery
+                           (6, 13, 10, 31), (33, 13, 37, 31),       # the west and east wings
+                           (6, 29, 37, 31),                         # the south gallery
+                           (1, 20, 3, 27), (4, 23, 5, 24),          # the south-west chest room and its door
+                           (40, 20, 42, 27), (38, 23, 39, 24),      # the south-east chest room and its door
+                           (16, 18, 27, 24),                        # the altar room
+                           (20, 25, 23, 28),                        # its doorway passage (Garland's row 25)
+                           (DOOR[0], 32, DOOR[1], H - 1)):          # the entry corridor to the south door
+        g.carve(x0, y0, x1, y1, "-")
+    g.carve(GATE[0], GATE[1] - 1, GATE[0], GATE[1] - 1, "-")        # the keeper's niche
+    for y in range(19, H):                                          # the causeway: door -> altar
+        g.carve(20, y, 23, y, "_") if 25 <= y <= 31 else None
+        g.carve(DOOR[0], y, DOOR[1], y, "_") if y >= 32 else None
+    g.carve(20, 19, 23, 24, "_")
+    for x, y in ((8, 17), (9, 18), (35, 26), (34, 27), (12, 30), (13, 30), (30, 14), (31, 14), (3, 7), (39, 8),
+                 (25, 23), (18, 22), (2, 25), (41, 22), (7, 22), (36, 18), (14, 31), (15, 31), (28, 30), (29, 31),
+                 (7, 6), (6, 7), (37, 4), (36, 3), (9, 14), (10, 15), (34, 15), (33, 21), (7, 28), (36, 30),
+                 (24, 13), (25, 14), (18, 15), (3, 23), (40, 25), (5, 4)):
+        g.set(x, y, "%")
+    g.faces(2)
+
+
+def dress(r: Room) -> None:
+    r.deco([["altar_l", "altar_r"]], 21, 19)
+    for x in (19, 24):
+        r.deco([["brazier"]], x, 19)
+    for x in (17, 26):
+        r.deco([["fiend_statue_top"], ["fiend_statue_bottom"]], x, 20)
+    for x, y in ((12, 13), (31, 13), (12, 29), (31, 29)):
+        r.deco([["tpillar_top"], ["tpillar_bottom"]], x, y)
+    for x, y in ((16, 29), (27, 29)):
+        r.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], x, y, collide="alpha")
+    r.deco([["fallen_l", "fallen_r"]], 7, 25)
+    for x, y in ((5, 8), (37, 5), (9, 30)):
+        r.deco([["skulls"]], x, y, block=False)
+    for x in (2, 41):
+        r.deco([["brazier"]], x, 26)
+
+
+def people(r: Room) -> None:
+    for cid, item, flag, name, x, y in CHESTS:
+        r.npcs.append({"chestFlag": flag, "chestItem": item, "dialog": [f"You found {name}!"], "id": cid,
+                       "sprite": "chest", "x": x, "y": y})
+    # B1: Garland stands in the doorway row; with the three trigger cells beside him the altar room's whole 4-wide cut
+    # is closed, so no path reaches the princess without the fight
+    r.npcs += [
+        {"id": "garland", "sprite": "garland_npc", "x": GARLAND[0], "y": GARLAND[1], "hideIf": "GARLAND_DEFEATED",
+         "dialog": ["Garland: You dare follow me here?", "No one will take the princess from me!"]},
+        {"id": "captive_princess", "sprite": "princess", "x": 25, "y": 21, "hideIf": "PRINCESS_RESCUED",
+         "dialog": ["Please... help me! Garland has gone mad!"]},
+        # PST (WORLD 4.8, S29): the time gate; the keeper stands in the niche once the earth crystal is lit, and the
+        # niche's one walkable neighbour is the gate cell (the lute and the four crystal flags) and the stair down
+        {"id": "hour_keeper", "sprite": "old_man", "tint": "#b9c6d6", "x": GATE[0], "y": GATE[1] - 1,
+         "showIf": "EARTH_CRYSTAL_LIT",
+         "dialog": [{"condition": "TIME_GATE_OPEN", "text": [
+             "The keeper's outline is fainter than before. 'The stair will hold while the four lights burn. Go down when you are ready.'"]},
+             {"text": ["A grey old man stands in the corner as if he had always stood there, though no dust has settled on him.",
+                       "Keeper: I tended this house before it was a ruin. Your song, and the light of the four crystals, can wind it back to the day I left."]}],
+         "cutscene": {"id": "pst_time_gate", "onceFlag": "TIME_GATE_OPEN"}},
+    ]
+    r.transitions += [{"x": x, "y": H - 1, "targetMap": "overworld", "targetEntrance": "temple"} for x in DOOR]
+    r.transitions.append({"x": GATE[0], "y": GATE[1], "targetMap": "past-temple-1", "targetEntrance": "arrival",
+                          "requiredFlags": ["TIME_GATE_OPEN"]})
+
+
+def extra() -> dict:
+    enc = [{"enemyIds": ["garland"], "flag": "GARLAND_DEFEATED", "isBoss": True, "message": GARLAND_MSG,
+            "postVictoryCutscene": "garland_defeated", "x": x, "y": GARLAND[1], **({"npc": "garland"} if x == 22 else {})}
+           for x in (20, 22, 23)]
+    gate = {"x": GATE[0], "y": GATE[1], "requiredItem": "lute",
+            "requiredFlags": ["EARTH_CRYSTAL_LIT", "FIRE_CRYSTAL_LIT", "WATER_CRYSTAL_LIT", "WIND_CRYSTAL_LIT"],
+            "permanent": False, "message": [
+                {"condition": "EARTH_CRYSTAL_LIT", "text": [
+                    "The old man in the corner shakes his head. 'Not while any of the four lights is dark, and not without the princess's song.'"]},
+                {"text": ["The air in this corner is cold and still, and the floor stones are worn into a shallow ring."]}]}
+    return {"contrast": [{"a": "W", "b": "-", "min": 0.2}, {"a": "W", "b": "_", "min": 0.2}],
+            "scriptedEncounters": enc, "keyItemGates": [gate], "battleBackgrounds": {"default": "temple"},
+            "canSave": False, "music": "dungeon"}
+
+
+def build() -> Path:
+    r = Room("temple-of-fiends", "Temple of Fiends", W, H)
+    carve(r)
+    dress(r)
+    people(r)
+    quiet = {"encounterChance": 8, "encounters": TABLE}       # pass S1: FF1's dungeon chance, 8/256
+    ent = {"entry": [DOOR[0], H - 2], "time_gate": [GATE[0], GATE[1] + 1], "garland_front": [GARLAND[0], GARLAND[1] + 1]}
+    return r.write("Temple of Fiends (pass S1: FF1's shape and size, docs/STEPS_FF1_PLAN.md 5.4).", ent, kits=KITS,
+                   mats=MATS, trim=None, quiet=quiet, script="a1/temple.py", legend=LEGEND, music="dungeon",
+                   extra=extra())
+
+
+if __name__ == "__main__":
+    print(build())

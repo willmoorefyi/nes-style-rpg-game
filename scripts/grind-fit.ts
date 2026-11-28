@@ -60,6 +60,42 @@ if (opt('--check')) {
 }
 
 if (args.includes('--estimate')) estimate(opt('--variant') ?? 'A');
+if (opt('--fit')) fitReal(opt('--fit')!.split(','), opt('--base-file') ?? 'docs/steps_ff1_base.json');
+
+/** `--fit S0,S3`: on today's data (no weighting), each named stage's grind (in witness order, 0.5 steps, >= 1.0, no
+ *  cap: D-S12) that puts its point closest to the base file's level; prints each stage's base, level and gold. */
+function fitReal(stages: string[], baseFile: string): void {
+  const base = new Map((JSON.parse(readFileSync(baseFile, 'utf8')).stages as BaseRow[]).map((b) => [b.stage, b]));
+  const grind = new Map(fileGrind);
+  const run = (): ReplayResult => replayCurve(ctx, trace, (s, g) => (s ? grind.get(s) ?? g : g));
+  let r = run();
+  for (const s of r.order.filter((x) => stages.includes(x))) {
+    const b = base.get(s);
+    if (!b || !Number.isFinite(b.level)) continue;
+    let best = { g: grind.get(s)!, d: Infinity, rr: r };
+    for (let g = 1; g <= 40.001; g += 0.5) {
+      grind.set(s, g);
+      const rr = run();
+      const p = rr.points.get(s);
+      if (!p) break;
+      const d = Math.abs(p.level - b.level);
+      if (d < best.d) best = { g, d, rr };
+      if (p.level > b.level + 0.5) break;
+    }
+    grind.set(s, best.g);
+    r = best.rr;
+  }
+  for (const s of ctx.world.quest.stages) {
+    const b = base.get(s.id);
+    const p = r.points.get(s.id);
+    if (!b || !p || !Number.isFinite(b.level)) continue;
+    const g = r.startGold.get(s.id);
+    const dg = g !== undefined && b.startGold ? ` gold ${((g / b.startGold - 1) * 100).toFixed(1)} %` : '';
+    const mark = stages.includes(s.id) ? ` grind ${s.grind} -> ${grind.get(s.id)}` : '';
+    const out = Math.abs(p.level - b.level) > 0.5 ? ' OUT' : '';
+    console.log(`${s.id} L${p.level.toFixed(2)} (base ${b.level.toFixed(2)}, ${(p.level - b.level).toFixed(2)})${out}${dg}${mark}`);
+  }
+}
 
 function estimate(variant: string): void {
   const t = loadTravelTargets(root);

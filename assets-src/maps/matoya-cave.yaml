@@ -26,60 +26,68 @@ materials:
     sat: 1.3
     shade: 1.5
 ground: |
-  WWWWWWWWWWWWWWWWWW
-  WWWWWWFFFFFFWWWWWW
-  WWWFFFFFFFFFFFFWWW
-  WWWFFF------FFFFFW
-  WWF------------FFW
-  WWF--------------W
-  WW---------------W
-  WW-----++++------W
-  WW-----++++------W
-  WW-------------WWW
-  WWW------------WWW
-  WWWWWWWW--WWWWWWWW
-  WWWWWWWW--WWWWWWWW
-  WWWWWWWW-WWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWFFFFFFWWWWWWWWWW
+  WWWWWWWFFFFFFFFFFFFWWWWWWW
+  WWWWWWWFFF------FFFFFWWWWW
+  WWWWWWF------------FFWWWWW
+  WWWWWWF--------------WWWWW
+  WWWWWW---------------WWWWW
+  WWWWWW-----++++------WWWWW
+  WWWWWW-----++++------WWWWW
+  WWWWWW-------------WWWWWWW
+  WWWWWWW------------WWWWWWW
+  WWWWWWWWWWWW--WWWWWWWWWWWW
+  WWWFFFFFWWWW--WWWWWWWWWWWW
+  WWWFFFFFFFFF--WWWWWWWWWWWW
+  WWW-----FFFF--WWWWWWWWWWWW
+  WWW-----------WWWWWWWWWWWW
+  WWW-----------WWWWWWWWWWWW
+  WWW--------FFFFFFWWWWWWWWW
+  WWW--------FFFFFFWWWWWWWWW
+  WWWWWWWW---------WWWWWWWWW
+  WWWWWWWW---------WWWWWWWWW
+  WWWWWWWWWWWWWWWW-WWWWWWWWW
 carpet_trim: [120, 80, 150]
 entrances:
-  arrival: [8, 12]
+  arrival: [16, 20]
 objects:
 - type: deco
   parts:
   - [fireplace_0_0, fireplace_0_1]
   - [fireplace_1_0, fireplace_1_1]
+  x: 12
+  y: 1
+  on_wall: true
+- type: deco
+  parts:
+  - [potion_shelf]
   x: 8
-  y: 1
-  on_wall: true
-- type: deco
-  parts:
-  - [potion_shelf]
-  x: 4
   y: 2
   on_wall: true
 - type: deco
   parts:
   - [potion_shelf]
-  x: 13
+  x: 17
   y: 2
   on_wall: true
 - type: deco
   parts:
   - [torch]
-  x: 6
+  x: 10
   y: 1
   on_wall: true
 - type: deco
   parts:
   - [torch]
-  x: 11
+  x: 15
   y: 1
   on_wall: true
 - type: deco
   parts:
   - [bookshelf_top]
   - [bookshelf_bottom]
-  x: 3
+  x: 7
   y: 4
   offset: [0, -27]
   collide: alpha
@@ -87,7 +95,7 @@ objects:
   parts:
   - [bookshelf_top]
   - [bookshelf_bottom]
-  x: 14
+  x: 18
   y: 4
   offset: [0, -27]
   collide: alpha
@@ -95,48 +103,69 @@ objects:
   parts:
   - [bed_top]
   - [bed_bottom]
-  x: 16
+  x: 20
   y: 5
   offset: [0, -38]
   collide: alpha
 - type: deco
   parts:
   - [table]
-  x: 11
+  x: 15
   y: 5
 - type: deco
   parts:
   - [orb_white]
-  x: 6
+  x: 10
   y: 3
 - type: deco
   parts:
   - [plant]
-  x: 12
+  x: 16
   y: 4
 - type: deco
   parts:
   - [plant]
-  x: 2
+  x: 6
   y: 9
 - type: deco
   parts:
   - [plant]
-  x: 3
+  x: 7
   y: 10
 - type: deco
   parts:
   - [plant]
-  x: 16
+  x: 20
   y: 8
-- {type: barrel, x: 14, y: 10}
-- {type: crate, x: 13, y: 10}
-- {type: barrel, x: 4, y: 10}
+- {type: barrel, x: 18, y: 10}
+- {type: crate, x: 17, y: 10}
+- {type: barrel, x: 8, y: 10}
 npcs:
+- id: chest_matoya_1
+  sprite: chest
+  x: 7
+  y: 14
+  chestItem: potion
+  chestFlag: CHEST_A1_O_MATOYA_1
+  dialog: [You found a Potion!]
+- id: chest_matoya_2
+  sprite: chest
+  x: 7
+  y: 18
+  chestItem: antidote
+  chestFlag: CHEST_A1_O_MATOYA_2
+  dialog: [You found an Antidote!]
+- id: chest_matoya_3
+  sprite: chest
+  x: 13
+  y: 16
+  chestItem: tent
+  chestFlag: CHEST_A1_O_MATOYA_3
+  dialog: [You found a Tent!]
 - id: matoya
   sprite: vendor_f
   tint: '#b59ad6'
-  x: 9
+  x: 13
   y: 5
   dialog:
   - condition: A1_O_HERB_GIVEN
@@ -153,7 +182,7 @@ npcs:
   cutscene: {id: a1_matoya_sight, onceFlag: A1_O_HERB_GIVEN}
 - id: broom_1
   sprite: broom
-  x: 5
+  x: 9
   y: 8
   wander: true
   dialog:
@@ -162,7 +191,7 @@ npcs:
   - text: ['The broom sweeps a circle round your feet, then sweeps the circle again, a little smaller.']
 - id: broom_2
   sprite: broom
-  x: 12
+  x: 16
   y: 9
   wander: true
   dialog:
@@ -171,7 +200,7 @@ npcs:
   - text: [Swish. Swish. The broom knocks against a jar labelled EYE OF NEWT (NOT THAT EYE).]
 - id: broom_3
   sprite: broom
-  x: 15
+  x: 19
   y: 7
   wander: true
   dialog:
@@ -179,8 +208,8 @@ npcs:
     text: [The broom is dancing. There is no other word for it.]
   - text: ['The broom leans close, as if to whisper. The mistress hasn''t seen a thing in weeks, it seems to say.']
 transitions:
-- {x: 8, y: 13, targetMap: overworld, targetEntrance: a1_matoya}
-encounterRate: {min: 999, max: 999}
+- {x: 16, y: 21, targetMap: overworld, targetEntrance: a1_matoya}
+encounterChance: 0
 encounters: []
 canSave: true
 exit: {map: overworld, entrance: a1_matoya}

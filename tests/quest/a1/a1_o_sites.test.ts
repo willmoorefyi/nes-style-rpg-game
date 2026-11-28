@@ -65,7 +65,7 @@ describe("Matoya's cave (S3, S7)", () => {
   it('is at least 16x14, with Matoya and three wandering brooms', () => {
     expect(cave.width).toBeGreaterThanOrEqual(16);
     expect(cave.height).toBeGreaterThanOrEqual(14);
-    expect(cave.npcs).toHaveLength(4);
+    expect(cave.npcs).toHaveLength(7);   // pass S1: and FF1's three chests
     expect(cave.npcs.filter((n) => n.id.startsWith('broom_') && n.wander)).toHaveLength(3);
   });
 

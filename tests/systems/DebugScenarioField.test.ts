@@ -173,6 +173,6 @@ describe('DebugScenarioLoader field mode', () => {
       expect(m.level).toBe(1);
       expect(m.equipment.some((e) => ['rapier', 'iron_sword', 'small_knife', 'hammer'].includes(e)), m.name).toBe(false);
     }
-    expect(byId.get('u_retry_trap')!.spawn).toEqual([11, 7]);
+    expect(byId.get('u_retry_trap')!.spawn).toEqual([21, 26]);
   });
 });

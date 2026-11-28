@@ -162,26 +162,23 @@ describe('W4: route encounters (overworld rate {10, 22})', () => {
   });
 });
 
-describe('B9: temple routes (rate {12, 22})', () => {
+describe('B9: temple routes (pass S1: FF1\'s temple at chance 8/256)', () => {
   const entry = TEMPLE.entrances!.entry as Cell;
   const garland = TEMPLE.npcs!.find((n) => n.id === 'garland')!;
   const front: Cell = [garland.x, garland.y + 1];
-  /** The cell beside each chest, on the hall side (the order a player sweeps them: west pair, then east pair). */
-  const stands = TEMPLE.npcs!.filter((n) => n.chestItem).map((n): Cell => [n.x < 12 ? n.x + 1 : n.x - 1, n.y])
-    .sort((a, b) => a[0] - b[0] || (a[0] < 12 ? a[1] - b[1] : b[1] - a[1]));
+  /** The cell beside each chest in a player's sweep: the south-west room, the north-west pair, the north-east pair,
+   *  the south-east room (layouts/a1/temple.py). */
+  const stands: Cell[] = [[2, 20], [3, 5], [8, 5], [35, 5], [40, 5], [41, 20]];
 
-  it('entry -> the 4 chests -> Garland: 2-3 battles on average (old 4.0)', () => {
-    expect(stands.length).toBe(4);
+  it('entry -> the 6 chests -> Garland: 5-8 battles on average (measured 6.55; the countdown temple\'s 4 chests 2-3)', () => {
+    expect(TEMPLE.npcs!.filter((n) => n.chestItem)).toHaveLength(6);
     const m = mean(battlesPerTrip(TEMPLE, route(TEMPLE, entry, ...stands, front)));
-    expect(m).toBeGreaterThanOrEqual(2);
-    expect(m).toBeLessThanOrEqual(3);
+    expect(m).toBeGreaterThanOrEqual(5);
+    expect(m).toBeLessThanOrEqual(8);
   });
 
-  // pass S1-1 (docs/STEPS_FF1_PLAN.md D-S1): one roll per step, no countdown, so the 14-step direct route meets its
-  // expected 14 / 17 battles (the countdown's min of 12 had kept it near 0); S1-2's FF1 temple (8 steps at 8/256)
-  // brings it back near 0.25
-  it('entry -> Garland: at most 0.85 battles on average (measured 0.773 under per-step rolls; countdown 0.35)', () => {
-    expect(mean(battlesPerTrip(TEMPLE, route(TEMPLE, entry, front)))).toBeLessThanOrEqual(0.85);
+  it('entry -> Garland: at most 0.6 battles on average (measured 0.31: 10 counted steps at 8/256)', () => {
+    expect(mean(battlesPerTrip(TEMPLE, route(TEMPLE, entry, front)))).toBeLessThanOrEqual(0.6);
   });
 });
 

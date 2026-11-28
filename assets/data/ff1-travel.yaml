@@ -153,14 +153,14 @@ dungeons:
   start: {map: temple-of-fiends, entrance: entry}
   goal: {boss: temple-of-fiends}
   ff1: {cells: 591, chests: 6, story: 8, clear: 184}
-  enforce: false
+  enforce: true
 - id: matoya_cave
   maps: [matoya-cave]
   start: {map: matoya-cave, entrance: arrival}
   goal:
     npc: [matoya-cave, matoya]
   ff1: {cells: 182, chests: 3, story: 22, clear: 34}
-  enforce: false
+  enforce: true
 - id: western_keep
   maps: [western-keep-1f, western-keep-2f]
   start: {map: western-keep-1f, entrance: arrival}

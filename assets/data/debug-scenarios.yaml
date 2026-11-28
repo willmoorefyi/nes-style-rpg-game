@@ -352,12 +352,12 @@
   background: assets/backgrounds/abandoned_castle.webp
 
 # R (second-pass remediation, docs/FIX_PLAN_PENINSULA.md R0; open with ?mute=1&scenario=<id>).
-# Temple spawns (r_garland, r_temple_garland) depend on R4b's Garland room and are re-checked after the rebuild.
+# Temple spawns (r_garland, r_temple_garland, u_retry_trap) below Garland (21, 25) in pass S1's temple (layouts/a1/temple.py).
 - id: r_garland
   name: R - Lv20 full kit next to Garland (T2, B1)
   mode: field
   map: temple-of-fiends
-  spawn: [11, 7]
+  spawn: [21, 26]
   party:
     - { class: warrior, name: FGHTR, level: 20, equipment: [rapier, chain_mail, wooden_shield, cap], spells: [] }
     - { class: thief, name: THIEF, level: 20, equipment: [rapier, leather_armor, cap], spells: [] }
@@ -370,7 +370,7 @@
   name: R - Lv2 start kit below Garland (B1)
   mode: field
   map: temple-of-fiends
-  spawn: [11, 8]
+  spawn: [21, 27]
   party:
     - { class: warrior, name: FGHTR, level: 2, equipment: [rapier, leather_armor, wooden_shield], spells: [] }
     - { class: thief, name: THIEF, level: 2, equipment: [rapier, leather_armor], spells: [] }
@@ -769,7 +769,7 @@
   name: U - Lv1 400 G kit below Garland, FGHTR down, THIEF at 1 HP (U4)
   mode: field
   map: temple-of-fiends
-  spawn: [11, 7]
+  spawn: [21, 26]
   party:
     - { class: warrior, name: FGHTR, level: 1, equipment: [rapier, leather_armor, wooden_shield], spells: [], hp: 0 }
     - { class: thief, name: THIEF, level: 1, equipment: [rapier, leather_armor], spells: [], hp: 1 }

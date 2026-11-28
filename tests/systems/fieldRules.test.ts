@@ -117,14 +117,14 @@ describe.each(overworlds)('fieldRules: the north bridge (%s)', (_name, ow) => {
 describe('fieldRules: the temple\'s Garland cells', () => {
   const temple = load('temple-of-fiends');
 
-  it.each([[10], [13]])('stepping onto (%i, 6) starts Garland until GARLAND_DEFEATED', (x) => {
-    const from = { x, y: 7 };
-    const step = fieldStep(temple, from, { x, y: 6 }, state());
+  it.each([[20], [23]])('stepping onto (%i, 25) starts Garland until GARLAND_DEFEATED (pass S1 temple)', (x) => {
+    const from = { x, y: 26 };
+    const step = fieldStep(temple, from, { x, y: 25 }, state());
     expect(step.ok).toBe(true);
     expect(step.encounter?.enemyIds).toEqual(['garland']);
     expect(step.encounter?.isBoss).toBe(true);
-    expect(dueEncounter(temple, { x, y: 6 }, state(['GARLAND_DEFEATED']))).toBeNull();
-    expect(fieldStep(temple, from, { x, y: 6 }, state(['GARLAND_DEFEATED'])).encounter).toBeUndefined();
+    expect(dueEncounter(temple, { x, y: 25 }, state(['GARLAND_DEFEATED']))).toBeNull();
+    expect(fieldStep(temple, from, { x, y: 25 }, state(['GARLAND_DEFEATED'])).encounter).toBeUndefined();
   });
 
   it('Garland blocks his cell and talking to him starts the fight; he is gone once defeated', () => {

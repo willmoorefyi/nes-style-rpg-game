@@ -64,29 +64,29 @@ const nextTo = (_m: MapData, n: MapNPC, seen: Set<string>): boolean =>
   [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has(k(n.x + dx, n.y + dy)));
 
 describe('PST: the time gate in the act-1 temple (S29)', () => {
-  const gate = (temple.keyItemGates ?? []).find((g) => g.x === 3 && g.y === 4)!;
+  const gate = (temple.keyItemGates ?? []).find((g) => g.x === 17 && g.y === 18)!;   // pass S1's temple: the niche (17, 17), the gate (17, 18)
   const keeper = npc(temple, 'hour_keeper');
 
-  it('the gate cell (3, 4) needs the lute and the four crystal flags; it is also the stair down (TIME_GATE_OPEN)', () => {
+  it('the gate cell (17, 18) needs the lute and the four crystal flags; it is also the stair down (TIME_GATE_OPEN)', () => {
     expect(gate.requiredItem).toBe('lute');
     expect([...(gate.requiredFlags ?? [])].sort()).toEqual([...CRYSTALS].sort());
     expect(gateCheck(gate, state(CRYSTALS, ['lute'])).open).toBe(true);
     for (const f of CRYSTALS) expect(gateCheck(gate, state(CRYSTALS.filter((c) => c !== f), ['lute'])).open, f).toBe(false);
     expect(gateCheck(gate, state(CRYSTALS)).open).toBe(false);
-    expect(canEnter(temple, { x: 3, y: 4 }, 'walking', state(['GARLAND_DEFEATED']))).toBe(false);
-    const stair = temple.transitions.filter((t) => t.x === 3 && t.y === 4);
-    expect(stair).toEqual([{ x: 3, y: 4, targetMap: 'past-temple-1', targetEntrance: 'arrival', requiredFlags: ['TIME_GATE_OPEN'] }]);
-    expect(at(temple, 'time_gate')).toEqual([3, 5]);
+    expect(canEnter(temple, { x: 17, y: 18 }, 'walking', state(['GARLAND_DEFEATED']))).toBe(false);
+    const stair = temple.transitions.filter((t) => t.x === 17 && t.y === 18);
+    expect(stair).toEqual([{ x: 17, y: 18, targetMap: 'past-temple-1', targetEntrance: 'arrival', requiredFlags: ['TIME_GATE_OPEN'] }]);
+    expect(at(temple, 'time_gate')).toEqual([17, 19]);
     expect(stairTo(f1, 'temple-of-fiends').every((t) => t.targetEntrance === 'time_gate')).toBe(true);
   });
 
-  it('the hour keeper stands in the corner (3, 3) from the earth crystal on and is talked to only from the gate cell', () => {
-    expect([keeper.x, keeper.y]).toEqual([3, 3]);
+  it('the hour keeper stands in the niche (17, 17) from the earth crystal on and is talked to only from the gate cell', () => {
+    expect([keeper.x, keeper.y]).toEqual([17, 17]);
     expect(keeper.showIf).toBe('EARTH_CRYSTAL_LIT');
     expect(keeper.cutscene).toEqual({ id: 'pst_time_gate', onceFlag: 'TIME_GATE_OPEN' });
-    const open = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [3 + dx, 3 + dy] as Cell)
+    const open = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [17 + dx, 17 + dy] as Cell)
       .filter(([x, y]) => terrainAllows('walking', baseTerrain(temple, x, y)));
-    expect(open).toEqual([[3, 4]]);
+    expect(open).toEqual([[17, 18]]);
     const steps = cutscene('pst_time_gate');
     expect(steps.filter((s) => s.type === 'set_flag').map((s) => s.flag)).toEqual(['TIME_GATE_OPEN']);
     // the party is set back off the ring onto the time_gate arrival and takes the stair itself

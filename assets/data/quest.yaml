@@ -25,7 +25,7 @@ stages:
     kit: arrive
     maps: [cornelia, cornelia-*, temple-of-fiends]
     zones: [overworld:temple_approach, overworld:east_pocket]
-    grind: 2.0
+    grind: 1.0    # pass S1-2: FF1's temple (583 cells at 8/256) explores to Garland's band; was 2.0
     walk: []
     basins: {}
     nonLoadBearing:
