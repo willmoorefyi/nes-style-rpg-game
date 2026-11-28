@@ -26,6 +26,7 @@ import type { QuestContext } from './questProofs.js';
 import { lateOf } from './questLateData.js';
 import { encounterAt, explorationTables, tableRewards } from './questExplore.js';
 import { noteSeam, type SeamNote } from './questWrap.js';
+import type { CurveTrace } from './questCurveTrace.js';
 
 export { encounterAt, tableRewards };
 
@@ -97,8 +98,9 @@ const snapshot = (sat: Saturator, place: QuestPlace): QuestState => ({
  * and no map explored: a party that rushes (proof (f)'s price walls stop a rusher; a grinding party earns its way in;
  * INT-W2c).
  */
-export function curveOf(ctx: QuestContext, opts: { rush?: boolean } = {}): CurveResult {
-  const cache = opts.rush ? RUSH_CURVES : CURVES;
+export function curveOf(ctx: QuestContext, opts: { rush?: boolean; trace?: CurveTrace } = {}): CurveResult {
+  const cache = opts.trace ? new WeakMap<QuestContext, CurveResult>() : opts.rush ? RUSH_CURVES : CURVES;
+  const tr = opts.trace?.events;   // pass S1 (questCurveTrace.ts): the walk as a timeline, for scripts/grind-fit.ts
   const cached = cache.get(ctx);
   if (cached) return cached;
   const data = lateOf(ctx);
@@ -124,10 +126,12 @@ export function curveOf(ctx: QuestContext, opts: { rush?: boolean } = {}): Curve
     for (const s of world.quest.stages) {
       if (!out.stageStartGold.has(s.id) && s.after.every(done)) {
         out.stageStartGold.set(s.id, out.gold);
+        tr?.push({ k: 'start', stage: s.id });
         if (tainted) out.assumedGold.add(s.id);
       }
       if (done(s.id) && !out.points.has(s.id)) {
         out.points.set(s.id, { stage: s.id, level: level(), at: 'end', fights: fightsBy.get(s.id) ?? 0 });
+        tr?.push({ k: 'end', stage: s.id });
       }
     }
   };
@@ -150,6 +154,7 @@ export function curveOf(ctx: QuestContext, opts: { rush?: boolean } = {}): Curve
     if (ev.source.type === 'stage') {
       const band = ev.source.stage.band;
       if (band) out.xp = Math.max(out.xp, 4 * xpToReach(band[0]));
+      tr?.push({ k: 'assume', stage: ev.source.stage.id, xp: band ? 4 * xpToReach(band[0]) : 0 });
       tainted = true;
       sat.apply(ev.id, eff, at);
       const s = ev.source.stage;
@@ -191,6 +196,7 @@ export function curveOf(ctx: QuestContext, opts: { rush?: boolean } = {}): Curve
       out.xp += xp;
       out.gold += gold;
       if (stage) fightsBy.set(stage.id, (fightsBy.get(stage.id) ?? 0) + f);
+      tr?.push({ k: 'walk', stage: stage?.id ?? null, grind: opts.rush ? 1 : stage?.grind ?? 1, cells: path.map((c) => ({ ...c })) });
       pos = eff.warp ?? at;
     }
     if (eff.battle?.length && stage && !out.points.has(stage.id) && stage.boss.some((b) => eff.battle!.includes(b))) {
@@ -200,6 +206,7 @@ export function curveOf(ctx: QuestContext, opts: { rush?: boolean } = {}): Curve
       });
     }
     if (eff.battle?.length) out.segments.push({ stage: stage?.id ?? null, fights: [], battle: [...eff.battle] });
+    if (eff.battle?.length || ev.takes.gold) tr?.push({ k: 'battle', stage: stage?.id ?? null, enemies: [...eff.battle ?? []], gold: ev.takes.gold });
     for (const id of eff.battle ?? []) {
       const r = data.enemies.get(id);
       out.xp += r?.xp ?? 0;

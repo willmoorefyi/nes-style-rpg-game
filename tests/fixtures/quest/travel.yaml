@@ -1,0 +1,58 @@
+# The travel measurement's fixture (docs/STEPS_FF1_PLAN.md 3.2; ff1Travel.test.ts). A world map whose rock column
+# x 5 (rows 0-5) forces the walk from `a` to `b`'s door through the gap at (5, 6), and a two-floor site: floor 1 an
+# open room with two chests and a stair, floor 2 an open room with a boss. Hand-computed answers in the test.
+start: {map: overworld, x: 1, y: 1}
+worldMap: overworld
+items:
+  - {id: potion, type: consumable}
+quest:
+  goal: DONE
+  stages:
+    - {id: S0, grants: {flags: [DONE]}}
+maps:
+  - id: overworld
+    grid:
+      - ".....#......"
+      - ".....#......"
+      - ".....#......"
+      - ".....#......"
+      - ".....#......"
+      - ".....#......"
+      - "............"
+      - "............"
+    entrances: {a: [1, 1], b: [10, 2]}
+    transitions:
+      - {x: 10, y: 1, targetMap: site, targetEntrance: in}
+    encounterRate: {min: 16, max: 16}
+    encounters: [{enemies: [goblin], weight: 1}]
+  - id: site
+    grid:
+      - "##########"
+      - "#........#"
+      - "#........#"
+      - "#........#"
+      - "#........#"
+      - "#........#"
+      - "#........#"
+      - "##########"
+    entrances: {in: [1, 6]}
+    transitions:
+      - {x: 8, y: 6, targetMap: site2, targetEntrance: down}
+    npcs:
+      - {id: chest_ne, sprite: chest, x: 8, y: 1, chestItem: potion, chestFlag: CHEST_NE}
+      - {id: chest_nw, sprite: chest, x: 1, y: 1, chestItem: potion, chestFlag: CHEST_NW}
+    encounterRate: {min: 20, max: 20}
+    encounters: [{enemies: [goblin], weight: 1}]
+  - id: site2
+    grid:
+      - "##########"
+      - "#........#"
+      - "#........#"
+      - "#........#"
+      - "#........#"
+      - "#........#"
+      - "#........#"
+      - "##########"
+    entrances: {down: [1, 1]}
+    scriptedEncounters:
+      - {x: 5, y: 3, enemyIds: [goblin], flag: BOSS_DOWN, isBoss: true}

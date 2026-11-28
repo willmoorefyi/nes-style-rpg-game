@@ -25,11 +25,12 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import yaml
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(TOOLS / "layouts"))
-from worldgen import bundle, gates, gates_canoe, gates_hike, gates_reach, prewalk  # noqa: E402
+from worldgen import bundle, gates, gates_canoe, gates_ff1, gates_hike, gates_reach, prewalk  # noqa: E402
 from worldgen.geom import raster_line  # noqa: E402
 from world_api import CANOE_BARRIERS, DOCKS_ALLOWED, NORTH_REGIONS  # noqa: E402
 
@@ -232,6 +233,13 @@ def nw2_cases(g, meta, b, doc, ent_map, case) -> None:
     case("a `spot:` barrier seed resolves (crescent_ring from fir_s_crescent holds on foot, with a cut)",
          r["ok"] and not r["crescent_ring_foot"] and bool(r["cuts"]["crescent_ring"]),
          f"cut {len(r['cuts']['crescent_ring'])}")
+    t = yaml.safe_load(gates_ff1.TARGETS.read_text())     # pass S1 (STEPS_FF1_PLAN 3.3): an enforced leg
+    leg = next(x for x in t["legs"] if x["id"] == "cornelia-temple")
+    leg["enforce"], t["legs"] = True, [leg]
+    r = gates_ff1.ff1_legs(g, meta, doc["transitions"], t)       # FF1's 65 steps: today's 24-step walk fails
+    leg["ff1"] = r["legs"]["cornelia-temple"]["steps"] or 0
+    ok = gates_ff1.ff1_legs(g, meta, doc["transitions"], t)["ok"]   # ... and passes at its own length
+    case("ff1_legs: an enforced leg outside its window fails, inside it passes", not r["ok"] and ok, f"{r['why'][:1]}")
 
 
 if __name__ == "__main__":
