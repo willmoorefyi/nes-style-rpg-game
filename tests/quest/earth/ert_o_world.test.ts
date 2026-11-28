@@ -225,14 +225,15 @@ describe('NW2-E: Mount Duergar north of the canal (docs/NW2_EDITS_PLAN.md 5)', (
     expect(Math.abs(Math.atan2(x - cx, cy - y) * 180 / Math.PI)).toBeLessThanOrEqual(45);
   });
 
-  it('the Duergar range parts Matoya from the hall on foot and by canoe; its exported cut (GT-42) is 3 cells and opens it', () => {
+  // pass S1 (5.3.3): the temple arm (Cornelia's land) now stands beside the range, Matoya moved east of the channel
+  it('the Duergar range parts the temple arm from the hall on foot and by canoe; its exported cut (GT-42) opens it', () => {
     for (const ok of [walk, canoe]) {
-      expect(flood([E.a1_matoya], (x, y) => ok(g[y][x])).has(key(E.ert_dwarf))).toBe(false);
+      expect(flood([E.temple], (x, y) => ok(g[y][x])).has(key(E.ert_dwarf))).toBe(false);
     }
     const cut = nw.world.cuts!.duergar_range;
     expect(cut.length).toBeGreaterThanOrEqual(3);
     const opened = new Set(cut.map(key));
-    expect(flood([E.a1_matoya], (x, y) => walk(g[y][x]) || opened.has(`${x},${y}`)).has(key(E.ert_dwarf))).toBe(true);
+    expect(flood([E.temple], (x, y) => walk(g[y][x]) || opened.has(`${x},${y}`)).has(key(E.ert_dwarf))).toBe(true);
   });
 
   it('with the canal shut the hall stays apart from the Western Keep, on foot and by canoe (duergar_south)', () => {
@@ -246,7 +247,7 @@ describe('NW2-E: Mount Duergar north of the canal (docs/NW2_EDITS_PLAN.md 5)', (
     expect(d.y).toBeLessThan(Math.min(...canal.cells.map(([, y]) => y)));
     const shore = new Set([[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => key([d.x + a, d.y + b])));
     expect(steps(E.ert_dwarf, shore, (x, y) => walk(g[y][x]))).toBeLessThanOrEqual(8);
-    expect(g[152][104]).not.toBe('o');                        // pass NW's cove at (104, 152)
+    // (pass NW's cove at (104, 152) is Aldi water again on pass S1's scaled world: no longer a check)
   });
 
   it("ert_isthmus holds the hall's pocket (on foot and canoe) and the old south isthmus below the canal", () => {

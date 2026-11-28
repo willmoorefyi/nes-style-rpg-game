@@ -22,7 +22,10 @@ function map(id: string): MapData | null {
   }
   return maps.get(id)!;
 }
-const world = map('overworld')!;
+// pass S1: the NW2 rules are pinned on the NW2 world they were written for (its compiled overworld, frozen at mainline
+// 4da7e1e5 in tests/fixtures/nw2/); on S1-3's world a pre-S1 save is first moved by `revalidateSteps` (worldSteps.ts)
+const world = validateMapData(parse(readFileSync('tests/fixtures/nw2/overworld.yaml', 'utf-8')));
+maps.set('overworld', world);
 
 /** v4 cells (NW-5's world): the ert_dwarf dock's cove, an R-ice canoe cell now dry, an R-ice cell now rock, the
  *  meadow north of the old range now rock. */

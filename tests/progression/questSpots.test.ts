@@ -118,7 +118,7 @@ describe('the verifier options (NW-1)', () => {
 
   it('--anchors replaces world-anchors.yaml, whose bands are read from the file', () => {
     // NW-5: the default file is the NW world's; pass W's (frozen) is the one passed in
-    expect(loadLateData().geo!.scale).toEqual([0.75, 0.95]);
+    expect(loadLateData().geo!.scale).toEqual([0.95, 1.05]);   // pass S1 (D-S4)
     expect(loadLateData().geo!.longPair).toBe(23);
     const passW = loadLateData(process.cwd(), { anchors: 'tests/fixtures/passW/world-anchors.yaml' }).geo!;
     expect(passW.scale).toEqual([0.6, 0.8]);

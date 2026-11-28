@@ -64,9 +64,9 @@ describe('T4 save compatibility (revision 16): a pre-T4 save', () => {
     expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('version'));
     expect(loaded.fieldMode).toBe('walking');
     expect(loaded.vehicles).toEqual([]);
-    expect(SAVE_VERSION).toBe(5);
+    expect(SAVE_VERSION).toBe(6);
     SaveManager.save(1, loaded.party, new Inventory(), new GameFlags(), 'cornelia', { x: 0, y: 0 }, 0);
-    expect(JSON.parse(store.ff1_save_1).version).toBe(5);
+    expect(JSON.parse(store.ff1_save_1).version).toBe(6);
     warn.mockRestore();
   });
 

@@ -25,7 +25,7 @@ TAIGA, SNOW = "t", "n"                       # D-NW9, D-NW2-4: walkable; the air
 CORNELIA_NW: Cell = (146, 155)
 CORNELIA_TODAY: Cell = (92, 111)
 A1_DELTA: Cell = (CORNELIA_NW[0] - CORNELIA_TODAY[0], CORNELIA_NW[1] - CORNELIA_TODAY[1])     # (+54, +44)
-S_STAR = 0.86                                # cells per classic tile (D-NW1; today 0.735)
+S_STAR = 1.0                                 # cells per classic tile (pass S1, D-S4: FF1's scale; NW: 0.86)
 
 REGIONS = ("a1", "elf", "earth", "fire", "ordeal", "water", "wind")     # tie-break order (owner grid, 3.4)
 PREFIXES = {"a1": "a1", "elf": "elf", "earth": "ert", "fire": "fir", "ordeal": "ord", "water": "wat", "wind": "wnd"}
@@ -38,7 +38,7 @@ G1_MAX_RUN = 6                               # G-NW1 / G-NW3: a straight run lon
 EXEMPT_KINDS = ("quay", "dock", "canal", "bridge", "icon")    # 0.1.1: the stamp kinds whose cells (+ ring) are exempt
 STAMP_KINDS = EXEMPT_KINDS + ("pond", "rock")                 # 3.3: every kind a region's stamp may have
 EXEMPT_CAP = 600                             # 0.1.1: the exemption list may hold at most this many cells
-LAND_TARGET = (26_000, 31_800)               # D-NW12: preset B's 28,874 land cells +- 10 %
+LAND_TARGET = (33_000, 40_000)               # pass S1, D-S11: FF1's scale (NW: 26,000-31,800, preset B's 28,874 +- 10 %)
 SPOT_KINDS = ("land", "dock", "landing")     # 5.2: a spot's kind (walkable, Water, a landing cell)
 
 # WR (docs/WORLD_WRAP_PLAN.md 2, D-WR-2): the world wraps (a torus, as FF1's); its seam stays open ocean. No non-Water
@@ -102,7 +102,7 @@ GORGE_M = 26                                 # D-NW2-2: a gorge's least-canoe pa
 GORGE_N = 12                                 # ... of which >= N are pass cells
 E_CANOE_MIN = 1.0                            # D-NW2-3: expected fights on a one-way gorge (canoe rate counted)
 E_HIKE_MIN = 1.0                             # ... and on a one-way hike, at the site's mode
-MODE_RATE = {"walking": 1.0, "canoe": 0.5}   # questCurve.ts MODE_RATE (CanoeMode's 0.5); pinned by a test
+MODE_RATE = {"walking": 1.0, "canoe": 1.0}   # questCurve.ts MODE_RATE (CanoeMode's 1.0 since pass S1, D-S2); pinned by a test
 
 
 @dataclass

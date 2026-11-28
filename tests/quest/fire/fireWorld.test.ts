@@ -88,9 +88,12 @@ describe('FIRE on the NW world (NW-R FIRE; fir_o_world)', () => {
     expect(euclid('fir_ice', 'fir_volcano')).toBeGreaterThanOrEqual(60);
   });
 
-  it('the detour factor (WORLD 6.1): crescent-volcano by canoe at most 2.5x (crescent-ice and ice-desert go by ship: proof (g))', () => {
+  // pass S1 (5.3.5): FF1's approach rule gates crescent-volcano (118 steps, 100-136, round the basin's north),
+  // superseding WORLD 6.1's 2.5 x Euclidean detour
+  it('crescent-volcano by canoe walks inside FF1\'s window (crescent-ice and ice-desert go by ship: proof (g))', () => {
     const boat = steps(g, E.fir_crescent, paddle);
-    expect(dist(boat, E.fir_volcano)).toBeLessThanOrEqual(2.5 * euclid('fir_crescent', 'fir_volcano'));
+    expect(dist(boat, E.fir_volcano)).toBeGreaterThanOrEqual(99);
+    expect(dist(boat, E.fir_volcano)).toBeLessThanOrEqual(136);
   });
 
   it('the south lands are one land on foot (volcano, desert)', () => {
@@ -154,7 +157,10 @@ describe('FIRE on the NW world (NW-R FIRE; fir_o_world)', () => {
     const d = nw.docks.find((x) => x.id === 'fir_crescent')!;
     expect(d.basin).toBe('ocean');
     expect(g[d.y][d.x]).toBe('o');
-    expect(dist(steps(g, [d.x + 1, d.y], foot), E.fir_crescent)).toBeLessThanOrEqual(3);
+    // pass S1: the dock lies at the head of the east bay, west of the water: its shore is the land beside it
+    const shore = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([a, b]): [number, number] => [d.x + a, d.y + b])
+      .filter(([x, y]) => foot(g[y][x]));
+    expect(Math.min(...shore.map((c) => dist(steps(g, c, foot), E.fir_crescent)))).toBeLessThanOrEqual(8);
   });
 
   it("FIRE's zones keep today's ids, names and rosters, and every one has its backdrop as today", () => {

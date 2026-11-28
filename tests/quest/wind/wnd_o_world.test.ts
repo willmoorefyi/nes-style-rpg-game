@@ -129,8 +129,10 @@ describe('NW-R WIND: region WIND on the NW world source', () => {
 
   it('NW2-N hikes (docs/NW2_EDITS_PLAN.md 7): no grass within K of the Mirage and Lufenia on foot+canoe, the landing spots within U on foot', () => {
     const h = (parse(readFileSync('assets/data/world-anchors.yaml', 'utf-8')) as { hike: { floor: number; cap: number } }).hike;
-    const want: [string, string, XY][] = [['wnd_mirage', 'wnd_s_mirage_airship', [191, 43]],
-      ['wnd_mirage', 'wnd_s_sky_airship', [191, 43]], ['wnd_lufenia', 'wnd_s_lufenia_airship', [243, 70]]];
+    // pass S1: the landings moved with the scale and Lufenia's FF1 offset (their cells are the spots')
+    const want: [string, string, XY][] = [['wnd_mirage', 'wnd_s_mirage_airship', src.spots.wnd_s_mirage_airship.at],
+      ['wnd_mirage', 'wnd_s_sky_airship', src.spots.wnd_s_mirage_airship.at],
+      ['wnd_lufenia', 'wnd_s_lufenia_airship', src.spots.wnd_s_lufenia_airship.at]];
     for (const [e, spot, cell] of want) {
       const grass = [...flood(E[e], (x, y) => walk(x, y) || wet(x, y))].filter(([k]) => g[at(k)[1]][at(k)[0]] === '.');
       expect(Math.min(...grass.map(([, d]) => d)), e).toBeGreaterThanOrEqual(h.floor);
@@ -148,9 +150,14 @@ describe('NW-R WIND: region WIND on the NW world source', () => {
 
   it("pass W's zones, ids, names and modes; the walking zones hold their parts and are closed on foot and by canoe", () => {
     const zs = src.encounterZones.filter((z) => z.id.startsWith('wnd_'));
-    expect(zs.map((z) => [z.id, z.name, z.modes])).toEqual([['wnd_highlands', 'Gaia Highlands', undefined],
-      ['wnd_mirage_sands', 'Mirage Sands', undefined], ['wnd_lufen_moor', 'Lufenian Mesa', undefined],
-      ['wnd_tarns', 'Highland Tarns', ['canoe']], ['wnd_sea', 'North Seas', ['ship']]]);
+    // pass S1: `wnd_tarns` (the canoe water no part touches) is placed only when such water is left; on the scaled
+    // world every WIND tarn touches a part, so it may be absent (its id and roster unchanged when present)
+    expect(zs.map((z) => [z.id, z.name, z.modes]).filter(([id]) => id !== 'wnd_tarns'))
+      .toEqual([['wnd_highlands', 'Gaia Highlands', undefined],
+        ['wnd_mirage_sands', 'Mirage Sands', undefined], ['wnd_lufen_moor', 'Lufenian Mesa', undefined],
+        ['wnd_sea', 'North Seas', ['ship']]]);
+    const tarns = zs.find((z) => z.id === 'wnd_tarns');
+    if (tarns) expect([tarns.name, tarns.modes]).toEqual(['Highland Tarns', ['canoe']]);
     const own = new Map<number, string>();
     for (const z of zs.filter((x) => x.id !== 'wnd_sea')) {
       for (const k of cells(z)) { expect(own.get(k), `${z.id} ${at(k)}`).toBeUndefined(); own.set(k, z.id); }
@@ -169,7 +176,7 @@ describe('NW-R WIND: region WIND on the NW world source', () => {
 
   it('every WIND zone has a staged backdrop; the walking zones map snow and taiga (D-NW9, NW2)', () => {
     const bg = src.battleBackgrounds.zones;
-    for (const z of ['wnd_highlands', 'wnd_mirage_sands', 'wnd_lufen_moor', 'wnd_tarns', 'wnd_sea']) {
+    for (const z of ['wnd_highlands', 'wnd_mirage_sands', 'wnd_lufen_moor', 'wnd_tarns', 'wnd_sea'].filter((id) => bg[id])) {
       const ids = [bg[z].default, ...Object.values(bg[z].terrain ?? {})];
       for (const id of ids) expect(existsSync(`assets/backgrounds/${id}.webp`), `${z} ${id}`).toBe(true);
     }

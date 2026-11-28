@@ -712,3 +712,57 @@ Option (2) as built (`layouts/world_specs/scale.py`, called by `world_specs.load
 so `cells_scaled` is not needed; gorge indices count from the route's ends and survive. WIND's `_unwarp` vertices and
 the seam spot offsets (`fir_s_seam_e`, `wat_s_seam_nw`, `wnd_s_seam_landing`) drift with the scale and are re-placed
 in the seam work.
+
+## S1-3 result (2026-11-28, on 69a0f84e)
+
+**The scale.** `GEOM_K` = 1 / 0.86 and `S_STAR` 1.0 (`world_specs/scale.py`, the k = 1 refactor 69a0f84e proven
+byte-identical first); continents clamped off the seam; `world-anchors.yaml` at FF1's refs (Lufenia moved; dwarf, ice,
+Sarda, Bahamut kept), fit band [0.95, 1.05], `distanceExempt` empty; proof (g) s* = 1.005. Land 33,126 in the new band
+[33,000, 40,000] (per-continent `grow` knob, 7.0-9.0, on EARTH's Melmond land, FIRE, ELF, WATER, WIND's arm, ORDEAL);
+G-NW1 6, G-NW2 30.7, G-NW3 6 (NW-0's measure 6), exempt 444, every `world.py` line OK, 0 ford cuts.
+
+**Act 1** redrawn at FF1's offsets (`a1/world_a1_pins.py`, `TEMPLATE_AT` (-34, -58)): the temple (-22, -39) on an arm of
+Cornelia's land west of a channel cut from the bridge bay to the north sea; Matoya (16, -45) in a cliff horseshoe
+behind the north shore ridge (its pass the junction of the three mainland ways), Pravoka (58, -10) on the Aldi's new
+north-east arm, W_east moved east to FIRE's coast (the outer fjord dropped), W_south carried north to the Aldi's south
+shore. `FF1_WALKS` replace `TODAY_WALKS` (the `walks` line).
+
+**Legs** (`npm run travel`, compiled; window): cornelia-temple 68 (55-75), cornelia-pravoka 111 (88-120),
+cornelia-matoya 86 (71-95), pravoka-matoya 100 (93-125), pravoka-elfheim 147 (133-179), elfheim-marsh 103 (87-117),
+elfheim-keep 76 (65-89), elfheim-dwarf 143 (132-178), dwarf-melmond 101 (99-133), melmond-earth_cave 65 (57-77),
+melmond-giant_east 56 (48-66), giant_west-sarda 46 (37-49), crescent-volcano 123 (100-136), crescent-ice 260
+(195-263), onrac-waterfall 62 (50-68); melmond-crescent 192 (exempt, ruled). Every leg `enforce: true` but the
+exemption.
+
+**Route rules** (`Approach` records, `worldgen/gates_route.py`, `world.py` `approaches`, 15 records; selftest cases in
+`selftest_route.py`; the TS twin `tests/progression/ff1Approaches.test.ts`): the temple hollow opened to the
+south-west; the spine + the north-shore spur + Pravoka's south scarp (Pravoka from the west); the ridge's pass, the
+vale wall and Matoya's cliffs (Matoya from the south, both ways); ELF's fen wall and fen spur (the marsh from the
+west), the moor scarp under the moved W_arm (the keep from the south); EARTH's badlands ridge (the cave from the
+west), the giant's spur (the east mouth from the east), Sarda's cliffs; FIRE's Cinder Gorge looped north of
+Crescent's basin (the volcano from the north) and the Rime Gorge from the tip's west coast (the ice from the south);
+WATER's stream walled from the falls to the downs (a new `Gorge`, S21: the falls from the south). Sea legs check steps
+and side only. The game's own sides: giant_west-sarda N (Sarda kept, ruled); on the compiled world the objects turn
+the keep's and Sarda's last steps from the west (`compiledSide`, ff1-travel.yaml). `detours` keeps only the pairs
+without a rule; ice-desert's factor 2.5 -> 3.5 (the Cinder Gorge's long canoe way). New spec records: `Approach`,
+`DryDisc` (no generated river or tarn; `fill` makes ponds land), `Template.named`, the `grow` knob.
+
+**Chances.** `world_balance.py` writes FF1's chances (10, ship zones 3; `STEP_FACTOR` / `CAP` retired); the canoe's
+rate 1.0 (`CanoeMode`, `MODE_RATE`, `world_api.MODE_RATE`). Not done in S1-3: the 120 town, castle and house maps'
+`encounterRate 999` -> `encounterChance: 0` (no encounter tables, so no battles either way; left for S1-5).
+
+**Saves.** `SAVE_VERSION` 6 (`STEPS_SAVE_VERSION`), `ACCEPTED_VERSIONS` [1, 2, 3, 4, 5, 6]; `revalidateSteps`
+(`src/systems/worldSteps.ts`) with `assets/data/pre-s1-sites.yaml` (the base's entrances, docks, landings), run by
+`loadRevalidate.ts` before the NW2 rules; tests `tests/systems/worldSteps.test.ts`; the NW2 tests pinned on the NW2
+world (`tests/fixtures/nw2/overworld.yaml`).
+
+**Compile.** 3 of 3: #1 failed (`no_unreachable_walkable` at Lufenia's icon corner, fixed by a nudge), #2 passed, #3
+passed after moving the cairn back into Pravoka's kept block (its inspect cell had dropped out of the source); a
+dry-run of the compile's collision checks (no painting) caught #1's failure before #2 and #3. `--check-determinism
+--changed` (full fallback) and `mode7_atlas.py --check-determinism` pass; `world.py` re-runs byte-equal.
+
+**Grind re-fit** (`npm run grind-fit -- --fit <all>`, no cap): S7 1.0 -> 1.5, S8 1.0 -> 1.5, S10 6.0 -> 16.5, S12 5.0 ->
+4.0, S11 7.0 -> 6.5, S13 4.0 -> 3.5, S17 3.0 -> 1.5, S14 6.0 -> 12.5, S15 3.0 -> 2.5, S19 2.0 -> 1.0, S21 2.0 -> 1.0,
+S22 2.0 -> 2.5, S24 2.0 -> 2.5, S26 2.0 -> 1.0, S23 2.0 -> 9.5; the rest unchanged. Every point within 0.15 of the
+base (largest S0 / S29 / S30 +0.15), start gold within +8.5 % (S1) / -3.3 % (S11); `--check` OK; `quest --strict`
+OK (c: 928,695 states).

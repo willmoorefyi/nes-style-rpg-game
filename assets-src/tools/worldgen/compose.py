@@ -22,6 +22,14 @@ PIN_R = 2.5                                  # every site is pinned land within 
 FROZEN_R = 1.6                               # ... and frozen against the tidy and the jogs within this one
 
 
+def _near_land(land: np.ndarray) -> np.ndarray:
+    """Cells within 3 of land (a dry disc fills ponds and inlets, never open sea far from a coast)."""
+    m = land.copy()
+    for _ in range(3):
+        m = m | np.roll(m, 1, 0) | np.roll(m, -1, 0) | np.roll(m, 1, 1) | np.roll(m, -1, 1)
+    return m
+
+
 def resolve(points, sites: dict) -> list:
     """A corridor's or road's points: entrance names -> their site cells, rel points -> world cells (unrounded)."""
     return [tuple(sites[p]) if isinstance(p, str) else S.poly([p])[0] for p in points]
@@ -49,6 +57,12 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
             land[y - 1:y + 2, x - 1:x + 2] |= ~sh["sea"][y - 1:y + 2, x - 1:x + 2]
             land[y, x] = True
     land = np.where(sh["keep"], sh["keepch"] != "o", land)
+    dry, fill = np.zeros((N, N), bool), np.zeros((N, N), bool)
+    for dd in b.dry:                         # pass S1: a dry disc has no generated river or pit lake; a `fill`
+        m = disc(*S.poly([dd.centre])[0], dd.radius)      # one is dry ground too (no inlet pond) where land meets it
+        dry |= m
+        fill |= m if dd.fill else False
+    land |= fill & ~sh["hard"] & ~sh["keep"] & _near_land(land)
     land, lake0 = shape.tidy_land(land, pinned, seeds)
     elev = relief.relief(sh, b, seed, land)
     routes = {k: raster_line(S.poly(v)) for k, v in b.routes.items()}
@@ -61,6 +75,7 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
     elev = relief.carve(elev, land, sh, rmask, relief.corridor_mask(corr), b.sites, high)
     moist, cold, wet = climate.climate(b, land, elev, sh["field"], seed)
     banned = relief.walls_all(sh) | sh["keep"] | pinned | gorges.banks(b, routes, (N, N), gorges.DRY_R)
+    banned |= dry                            # pass S1: the spec's dry discs
     river, lake, _acc = hydro.rivers(land, elev, moist, seed, banned)
     g = climate.biomes(land, elev, moist, cold, wet, river, lake, seed)
     g[lake0] = "≈"
@@ -97,7 +112,7 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
     sealed = finish.seal(g, gap, seeds)
     jogs = finish.jog(g, exempt, sh["keep"], frozen, sh["cores"])
     sealed += finish.seal(g, gap, seeds)
-    tarns = hydro.tarns(g, elev, frozen)
+    tarns = hydro.tarns(g, elev, frozen | dry)    # pass S1: no pit lake (tarn) in a dry disc either
     region = owners.owners(sh, g, b, regions)
     meta = dict(entrances={e: [int(x), int(y)] for e, (x, y) in b.sites.items()}, docks=docks, routes=routes,
                 corridors=corr, fords=fl, ford_cuts=cut, canal=canal, bridge=list(t.bridge), exempt=exempt,

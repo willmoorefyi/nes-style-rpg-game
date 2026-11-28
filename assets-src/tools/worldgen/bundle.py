@@ -48,6 +48,15 @@ class InlandSea:
 
 
 @dataclass(frozen=True)
+class DryDisc:
+    """Pass S1: no generated river or pit lake inside the disc (hydro's `banned`), e.g. a basin whose outflow would
+    open a canoe way round a gorge (Crescent's basin); `fill`: its ponds and inlets near land become land too."""
+    centre: Point
+    radius: float
+    fill: bool = False
+
+
+@dataclass(frozen=True)
 class Lake:
     centre: Point
     radius: float
@@ -135,6 +144,22 @@ class Apart:
     canal: bool = False
 
 
+@dataclass(frozen=True)
+class Approach:
+    """Pass S1 (docs/STEPS_FF1_PLAN.md 5.3.5, D-S13): an FF1 approach, gated by `approaches` (`gates_route.py`): the
+    leg `leg` of `assets/data/ff1-travel.yaml` is in its window, its last 8 steps come from `side`, and the named
+    `barrier` features force the detour (made passable, they cut at least half of it); `about` says what FF1 does."""
+    leg: str
+    site: str
+    start: str
+    modes: tuple[str, ...]
+    side: str
+    ff1_steps: int
+    ff1_detour: float
+    barrier: tuple[str, ...] = ()
+    about: str = ""
+
+
 @dataclass
 class Template:
     """Act 1's template (3.6, NW-0): today's outline and the cells copied from today's world, in world rasters."""
@@ -150,6 +175,7 @@ class Template:
     exempt: tuple[Cell, ...] = ()            # the bridge, the footbridge, the jetty (exempt)
     bridge: tuple[Cell, ...] = ()            # the north bridge patch cells (the first 4 are the gap rows)
     seed_cell: Cell = (0, 0)                 # the Aldi seed (world_api.BASIN_SEEDS["aldi"])
+    named: dict = field(default_factory=dict)   # pass S1: name -> world cells of a kept wall (an Approach barrier)
 
 
 @dataclass
@@ -188,6 +214,8 @@ class RegionSpec:
     hikes: list[Hike] = field(default_factory=list)                 # NW2 8: `hikes`
     relations: list[Relation] = field(default_factory=list)         # NW2 8: `relations`
     apart: list[Apart] = field(default_factory=list)                # NW2 8: `duergar_south`
+    approaches: list[Approach] = field(default_factory=list)        # pass S1 5.3.5: `approaches`
+    dry: list[DryDisc] = field(default_factory=list)                # pass S1: no generated rivers inside
 
 
 def empty_template(n: int = 256) -> Template:
@@ -202,7 +230,7 @@ def merge(specs: list[RegionSpec]) -> RegionSpec:
     for s in specs:
         for f in ("continents", "ridges", "barriers", "walls", "passes", "cones", "sea_lines", "sea_discs",
                   "inland_seas", "lakes", "isles", "climate", "docks", "corridors", "roads", "spots", "gorges", "hikes",
-                  "relations", "apart"):
+                  "relations", "apart", "approaches", "dry"):
             getattr(out, f).extend(getattr(s, f))
         for f in ("routes", "isle_sites", "sites", "barrier_seeds", "links"):
             getattr(out, f).update(getattr(s, f))
@@ -215,6 +243,6 @@ def merge(specs: list[RegionSpec]) -> RegionSpec:
     return out
 
 
-__all__ = ["Apart", "Barrier", "Cone", "Dock", "Gorge", "Hike", "InlandSea", "Lake", "RegionSpec", "Relation", "SeaDisc",
+__all__ = ["Apart", "Approach", "DryDisc", "Barrier", "Cone", "Dock", "Gorge", "Hike", "InlandSea", "Lake", "RegionSpec", "Relation", "SeaDisc",
            "SeaLine", "SpotDef", "Template", "empty_template", "merge", "Cell", "ClimateHint", "Continent", "Corridor", "IsleField", "Pass", "Ridge",
            "Road", "WallLine"]

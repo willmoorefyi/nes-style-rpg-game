@@ -30,14 +30,15 @@ def window(ff1: int, tol: dict) -> tuple[int, int]:
     return round(ff1 * tol["ratio"][0]), round(ff1 * tol["ratio"][1])
 
 
-def leg_steps(h, start, goal, modes, docks, ship_at, doors) -> int | None:
-    """Fewest steps from `start` to `goal` over (x, y, mode), or None."""
+def leg_path(h, start, goal, modes, docks, ship_at, doors) -> list | None:
+    """The fewest-steps path from `start` to `goal` over (x, y, mode), [start, ..., goal] (first found in D4 order), or
+    None."""
     H, W = h.shape
     on_foot = walk(h)
     canoe_ok = (h == "r") | (h == "≈")
     water = h == "o"
     s = (start[0], start[1], "walking")
-    dist = {s: 0}
+    par = {s: None}
     q = deque([s])
     while q:
         c = q.popleft()
@@ -47,7 +48,11 @@ def leg_steps(h, start, goal, modes, docks, ship_at, doors) -> int | None:
             if not (0 <= nx < W and 0 <= ny < H):
                 continue
             if (nx, ny) == goal and m == "walking":
-                return dist[c] + 1
+                out = [(nx, ny, "walking")]
+                while c is not None:
+                    out.append(c)
+                    c = par[c]
+                return out[::-1]
             if (nx, ny) in doors:
                 continue
             cand = []
@@ -65,10 +70,16 @@ def leg_steps(h, start, goal, modes, docks, ship_at, doors) -> int | None:
                     cand.append("walking")
             for nm in cand:
                 n = (nx, ny, nm)
-                if n not in dist:
-                    dist[n] = dist[c] + 1
+                if n not in par:
+                    par[n] = c
                     q.append(n)
     return None
+
+
+def leg_steps(h, start, goal, modes, docks, ship_at, doors) -> int | None:
+    """Fewest steps from `start` to `goal` over (x, y, mode), or None."""
+    p = leg_path(h, start, goal, modes, docks, ship_at, doors)
+    return len(p) - 1 if p else None
 
 
 def ff1_legs(g, meta, transitions, targets: dict | None = None) -> dict:

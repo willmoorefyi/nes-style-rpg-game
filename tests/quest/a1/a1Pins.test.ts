@@ -26,34 +26,49 @@ const todayPatch = today.patches.find((p) => p.id === 'north_bridge')!;
 const footbridge: XY[] = [];
 for (let y = 99; y <= 122; y++) for (let x = 100; x <= 118; x++) if (tg[y][x] === '=') footbridge.push(pin([x, y]));
 const tombEnd = nw.road_check!.ends[0];
+/** Pass S1 (docs/STEPS_FF1_PLAN.md 5.3.3, D-S3: FF1's figures replace pass W's): the temple, Matoya and Pravoka moved to
+ * FF1's offsets, each with its kept block (rel deltas from pass W's pins); everything else of act 1 stays. */
+const S1_MOVED: Record<string, XY> = { temple: [-9, -31], a1_matoya: [34, -10], a1_pravoka: [19, 0] };
+const DOOR_MAP: Record<string, string> = { 'temple-of-fiends': 'temple', 'matoya-cave': 'a1_matoya', pravoka: 'a1_pravoka' };
+const SPOT_OF: Record<string, string> = { a1_s_temple: 'temple', a1_s_temple_road: 'temple', a1_s_matoya: 'a1_matoya',
+  a1_s_pravoka: 'a1_pravoka', a1_s_pravoka_ship: 'a1_pravoka' };
+const OBJ_OF: Record<string, XY> = { temple: [-9, -31], matoya_cave: [34, -10], pravoka: [19, 0], cairn: [19, 0] };
+const mv = (c: XY, d: XY = [0, 0]): XY => [c[0] + d[0], c[1] + d[1]];
 
 describe('act 1 pins (NW-3, 3.6.2)', () => {
 
-  it('every act-1 entrance, door, gate, patch cell, dock and spot is today\'s cell + (54, 44)', () => {
-    for (const e of ACT1) expect(E[e], e).toEqual(pin(today.entrances[e]));
+  it('every act-1 entrance, door, gate, patch cell, dock and spot is today\'s cell + (54, 44), or moved by S1 to FF1', () => {
+    for (const e of ACT1) expect(E[e], e).toEqual(mv(pin(today.entrances[e]), S1_MOVED[e]));
     const maps = new Set(['cornelia', 'temple-of-fiends', 'matoya-cave', 'pravoka']);
     const doors = (s: typeof nw) => s.transitions.filter((t) => maps.has(t.targetMap));
     expect(doors(nw)).toHaveLength(7);
-    expect(doors(nw)).toEqual(doors(today).map((t) => ({ ...t, x: t.x + 54, y: t.y + 44 })));
+    expect(doors(nw)).toEqual(doors(today).map((t) => {
+      const d = S1_MOVED[DOOR_MAP[t.targetMap]] ?? [0, 0];
+      return { ...t, x: t.x + 54 + d[0], y: t.y + 44 + d[1] };
+    }));
     expect((nw.keyItemGates ?? []).map((k) => [k.x, k.y])).toEqual((today.keyItemGates ?? []).map((k) => pin([k.x, k.y])));
     expect(patch.cells).toEqual(todayPatch.cells.map(pin));
     const dock = (s: typeof nw) => s.docks.find((d) => d.id === 'a1_pravoka')!;
-    expect([dock(nw).x, dock(nw).y]).toEqual(pin([dock(today).x, dock(today).y]));
+    expect([dock(nw).x, dock(nw).y]).toEqual(mv(pin([dock(today).x, dock(today).y]), S1_MOVED.a1_pravoka));
     expect(nw.world.basins.aldi).toEqual(pin(today.world.basins.aldi));
     // a landing spot may be resolved to the nearest grass cell (spots.resolve): the temple's moves 1 off the road
     const spots = (s: typeof nw) => Object.entries(s.spots).filter(([k]) => k.startsWith('a1_s_'));
     expect(spots(nw).map(([k]) => k)).toEqual(spots(today).map(([k]) => k));
     for (const [k, v] of spots(today)) {
-      const [x, y] = pin(v.at), [nx, ny] = nw.spots[k].at;
+      const [x, y] = mv(pin(v.at), S1_MOVED[SPOT_OF[k]]), [nx, ny] = nw.spots[k].at;
       const d = Math.abs(nx - x) + Math.abs(ny - y);
-      if (v.kind === 'landing') expect(d, k).toBeLessThanOrEqual(2);
+      if (k === 'a1_s_temple_airship') expect(Math.abs(nx - E.temple[0]) + Math.abs(ny - E.temple[1])).toBeLessThan(16);
+      else if (v.kind === 'landing') expect(d, k).toBeLessThanOrEqual(2);
       else expect([nx, ny], k).toEqual([x, y]);
       if (v.kind === 'landing') expect(at([nx, ny]), k).toBe('.');
     }
   });
 
-  it('every placed act-1 object, inspect cell and NPC is today\'s, moved by (54, 44)', () => {
-    const was = (list: { x: number; y: number }[] | undefined) => new Set((list ?? []).filter((o) => inAct1([o.x, o.y])).map((o) => key(pin([o.x, o.y]))));
+  it('every placed act-1 object, inspect cell and NPC is today\'s, moved by (54, 44) (and by S1 for the moved sites)', () => {
+    const was = (list: { x: number; y: number; name?: string; type?: string }[] | undefined) => new Set((list ?? [])
+      .filter((o) => inAct1([o.x, o.y]))
+      .map((o) => key(mv(pin([o.x, o.y]), OBJ_OF[o.name ?? ''] ?? (o.type === 'ship' ? S1_MOVED.a1_pravoka
+        : (o as { text?: string[] }).text?.[0]?.startsWith('Travellers') ? OBJ_OF.cairn : [0, 0])))));
     for (const [name, now, then] of [['objects', nw.objects, today.objects], ['inspect', nw.inspect, today.inspect],
       ['npcs', nw.npcs, today.npcs], ['vehicles', nw.vehicles, today.vehicles]] as const) {
       // (the lighthouse is placed anew, NW-RINT: its own test below)
@@ -121,10 +136,10 @@ describe("act 1's promises (NW-3, 3.6.3)", () => {
     expect(reach(on, E.cornelia, E.a1_pravoka)).toBe(true);
   });
 
-  it("Pravoka's channel keeps at least 6 Water cells on every row y 92-110 (today's), east of x 132", () => {
+  it("Pravoka's channel keeps at least 6 Water cells on every row rel y -16..-1, east of rel x 59 (pass S1's channel)", () => {
     const short: string[] = [];
-    for (let y = 92; y <= 110; y++) {
-      const [x0, yy] = pin([132, y]);
+    for (let y = -16; y <= -1; y++) {
+      const [x0, yy] = [146 + 59, 155 + y];
       let n = 0;
       while (on[yy][x0 + n] === 'o') n++;
       if (n < 6) short.push(`row ${yy}: ${n}`);

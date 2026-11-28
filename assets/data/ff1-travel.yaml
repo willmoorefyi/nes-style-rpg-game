@@ -19,7 +19,7 @@ legs:
   ff1: 65
   ff1Detour: 1.07
   ff1Side: S
-  enforce: false
+  enforce: true
 - id: cornelia-pravoka
   from: cornelia
   to: a1_pravoka
@@ -27,7 +27,7 @@ legs:
   ff1: 104
   ff1Detour: 1.49
   ff1Side: W
-  enforce: false
+  enforce: true
 - id: cornelia-matoya
   from: cornelia
   to: a1_matoya
@@ -35,7 +35,7 @@ legs:
   ff1: 83
   ff1Detour: 1.36
   ff1Side: S
-  enforce: false
+  enforce: true
 - id: pravoka-matoya
   from: a1_pravoka
   to: a1_matoya
@@ -43,7 +43,7 @@ legs:
   ff1: 109
   ff1Detour: 1.45
   ff1Side: S
-  enforce: false
+  enforce: true
 - id: pravoka-elfheim
   from: a1_pravoka
   to: elf_elfheim
@@ -52,7 +52,7 @@ legs:
   ff1Detour: 1.07
   ff1Side: N
   ship: a1_pravoka
-  enforce: false
+  enforce: true
 - id: elfheim-marsh
   from: elf_elfheim
   to: elf_marsh
@@ -60,7 +60,7 @@ legs:
   ff1: 102
   ff1Detour: 2.12
   ff1Side: W
-  enforce: false
+  enforce: true
 - id: elfheim-keep
   from: elf_elfheim
   to: elf_keep
@@ -68,7 +68,9 @@ legs:
   ff1: 77
   ff1Detour: 1.12
   ff1Side: S
-  enforce: false
+  compiledSide: W    # pass S1: the source's ground enters from the south (world.py `approaches`); on the compiled
+#                    world the keep icon's collision turns the last steps along the moat row, from the west
+  enforce: true
 - id: elfheim-dwarf
   from: elf_elfheim
   to: ert_dwarf
@@ -77,7 +79,7 @@ legs:
   ff1Detour: 1.5
   ff1Side: E
   ship: elf_port
-  enforce: false
+  enforce: true
 - id: dwarf-melmond
   from: ert_dwarf
   to: ert_melmond
@@ -86,7 +88,7 @@ legs:
   ff1Detour: 4.83
   ff1Side: S
   ship: ert_dwarf
-  enforce: false
+  enforce: true
 - id: melmond-earth_cave
   from: ert_melmond
   to: ert_earth_cave
@@ -94,7 +96,7 @@ legs:
   ff1: 67
   ff1Detour: 1.56
   ff1Side: W
-  enforce: false
+  enforce: true
 - id: melmond-giant_east
   from: ert_melmond
   to: ert_giant
@@ -102,7 +104,7 @@ legs:
   ff1: 57
   ff1Detour: 1.08
   ff1Side: E
-  enforce: false
+  enforce: true
 - id: giant_west-sarda
   from: ert_giant_west
   to: ert_sarda
@@ -110,7 +112,9 @@ legs:
   ff1: 43
   ff1Detour: 2.87
   ff1Side: E
-  enforce: false
+  side: N            # pass S1 (5.3.5 check 3): the game's own side; Sarda's cave kept at its QW2 place (ruled 2026-11-28)
+  compiledSide: W    # ... and on the compiled world the cave mouth's rock sends the last steps round from the west
+  enforce: true
 - id: melmond-crescent
   from: ert_melmond
   to: fir_crescent
@@ -127,7 +131,7 @@ legs:
   ff1: 118
   ff1Detour: 2.68
   ff1Side: N
-  enforce: false
+  enforce: true
 - id: crescent-ice
   from: fir_crescent
   to: fir_ice
@@ -136,7 +140,7 @@ legs:
   ff1Detour: 4.02
   ff1Side: S
   ship: fir_crescent
-  enforce: false
+  enforce: true
 - id: onrac-waterfall
   from: wat_onrac
   to: wat_waterfall
@@ -144,7 +148,7 @@ legs:
   ff1: 59
   ff1Detour: 1.69
   ff1Side: S
-  enforce: false
+  enforce: true
 exceptions:
 - {leg: melmond-crescent, ruling: '2026-11-28: the current Melmond - Crescent route is fine'}
 dungeons:

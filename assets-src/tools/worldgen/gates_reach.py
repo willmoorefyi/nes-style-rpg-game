@@ -25,8 +25,9 @@ from .gates import LANDING, WALL_GROW, canoe, cells, grow, joined, mask_cells, o
 from .geom import bfs_dist, components, ring1
 
 # WORLD 6.1's walking detour hops (2.5; melmond-sarda through the tunnel 3.0)
-DETOURS = (("cornelia", "a1_pravoka"), ("cornelia", "a1_matoya"), ("elf_elfheim", "elf_keep"),
-           ("elf_elfheim", "elf_marsh"), ("ert_melmond", "ert_earth_cave"), ("ert_melmond", "ert_giant"))
+# pass S1 (5.3.5): every pair NW-0 listed here has an FF1 approach rule now (`gates_route.approaches`: the leg's
+# window, its side, its barrier), which supersedes the 2.5 x Euclidean detour; only the tunnel's sum is left
+DETOURS: tuple[tuple[str, str], ...] = ()
 # NW2: fir_ice-fir_desert left (the ice tip is off the south lands on foot; proof (g) checks it by ship and canoe)
 DETOUR_MAX, TUNNEL_MAX = 2.5, 3.0
 

@@ -19,11 +19,11 @@ const targets = (): Map<string, XY> => new Map(geo.anchors.map((a) => [a.name, [
 const codes = (cells: Map<string, XY>): string[] => geoCheck({ geo, cells }).failures.map((f) => f.message);
 
 describe('macroGeography: the anchors at their targets', () => {
-  it('31 pairs, s* = 0.849 (NW2-F: the Ice Cavern on the tip; QW2: Sarda\'s cave on the south cape), no failure', () => {
+  it('31 pairs, s* = 1.000 at the targets (pass S1: FF1\'s offsets at s 1.0; NW2: 0.849), no failure', () => {
     const out = geoCheck({ geo, cells: targets() });
     expect(geo.pairs).toHaveLength(31);
     expect(out.failures).toEqual([]);
-    expect(out.scale).toBeCloseTo(0.849, 3);
+    expect(out.scale).toBeCloseTo(1.0, 3);
     expect(out.assumed).toEqual([]);
   });
 
@@ -72,7 +72,7 @@ describe('macroGeography: the RED fixtures of step 7', () => {
     const cells = new Map(geo.anchors.map((a) => [a.name,
       [Math.round(cx + 1.5 * (a.target[0] - cx)), Math.round(cy + 1.5 * (a.target[1] - cy))] as XY]));
     const msgs = codes(cells);
-    expect(msgs.some((m) => /^GEO scale s\*=1\.\d+ outside \[0\.75, 0\.95\]$/.test(m))).toBe(true);
+    expect(msgs.some((m) => /^GEO scale s\*=1\.\d+ outside \[0\.95, 1\.05\]$/.test(m))).toBe(true);
     expect(msgs.some((m) => m.startsWith('GEO place onrac '))).toBe(true);
   });
 
@@ -115,7 +115,7 @@ describe('macroGeography: the repository', () => {
   it('(g) passes, the unbuilt anchors assumed; --strict fails each assumed anchor', () => {
     const r = proofGeo(ctx);
     expect(r.failures).toEqual([]);
-    expect(r.line).toMatch(/^\(g\) geography: OK {2}s\*=0\.85\d \(31 pairs; \d+ assumed\)$/);
+    expect(r.line).toMatch(/^\(g\) geography: OK {2}s\*=1\.00\d \(31 pairs; \d+ assumed\)$/);
     const strict = proofGeo(createQuestContext(ctx.world, { strict: true }));
     expect(strict.failures.every((f) => f.message.startsWith('GEO assumed '))).toBe(true);
     // one strict failure per assumed anchor; 0 once every region has placed its anchors

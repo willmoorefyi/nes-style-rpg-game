@@ -3,7 +3,7 @@
  * `assets-src/maps/overworld.yaml` (written by `layouts/world.py`; committed source only, as every
  * `tests/nw/` test). G-NW1 and G-NW3 runs over 6 edges lie only at the composer's stamps (entrances, doors, docks,
  * patches: the exemption list of 0.1.1, measured here by distance), G-NW2's coast index is at least 30, the land is
- * D-NW12's 28,874 +- 10 %, and every spot, dock and entrance stands on a cell of its kind.
+ * D-S11's [33,000, 40,000] (pass S1), and every spot, dock and entrance stands on a cell of its kind.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -60,7 +60,7 @@ describe('the NW world source (NW-2)', () => {
     for (let i = 0; i < N; i++) expect([g[0][i], g[N - 1][i], g[i][0], g[i][N - 1]]).toEqual(['o', 'o', 'o', 'o']);
   });
 
-  it('G-NW2: the coast index is at least 30; the land is 28,874 +- 10 % (D-NW12)', () => {
+  it('G-NW2: the coast index is at least 30; the land is in [33,000, 40,000] (pass S1, D-S11; NW: 28,874 +- 10 %)', () => {
     let edges = 0;
     let land = 0;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -69,8 +69,8 @@ describe('the NW world source (NW-2)', () => {
       if (y + 1 < N && isSea(x, y) !== isSea(x, y + 1)) edges++;
     }
     expect(edges / Math.sqrt(land)).toBeGreaterThanOrEqual(30);
-    expect(land).toBeGreaterThanOrEqual(26_000);
-    expect(land).toBeLessThanOrEqual(31_800);
+    expect(land).toBeGreaterThanOrEqual(33_000);
+    expect(land).toBeLessThanOrEqual(40_000);
   });
 
   it('G-NW1: every straight coast run over 6 edges lies at a stamp', () => {

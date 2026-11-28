@@ -24,21 +24,41 @@ Design note (NW-R ELF).
 """
 from __future__ import annotations
 
-from worldgen.bundle import (ClimateHint, Continent, Corridor, Dock, IsleField, RegionSpec, Ridge, SeaLine, SpotDef,
-                             WallLine)
+from worldgen.bundle import (Approach, Barrier, ClimateHint, Continent, Corridor, Dock, IsleField, RegionSpec, Ridge,
+                             SeaLine, SpotDef, WallLine)
 
 from .common import sites
+from .scale import at, moved
+
+
+def A(*pts) -> tuple:
+    """Pass S1: S1-3's world cells -> the unscaled offsets the k scale maps onto them."""
+    return tuple(at(x, y) for x, y in pts)
+
 
 ELFLAND = ((-52, 15), (-44, 16), (-38, 19), (-32, 25), (-24, 31), (-16, 36), (-8, 35), (0, 37), (8, 36), (16, 34),
            (22, 34), (20, 42), (14, 50), (8, 58), (-2, 64), (-14, 70), (-28, 74), (-42, 77), (-54, 74), (-62, 66),
            (-64, 54), (-61, 42), (-58, 32), (-55, 22))
-PORT = (-12, 33)
+# pass S1 (5.3.2): Elfheim's local move (0, +12) to FF1's offset carries its dock south with it, at the head of a firth
+# cut from the Aldi's south shore (FIRTH), and the low fells behind it; the fen wall (5.3.5, elfheim - marsh: FF1
+# 102, entered from the west) runs from the south coast north to the moor, so the way to the Marsh Cave goes round its
+# north end and down the fens' west side (world cells)
+ELF_MOVE = (0, 12)
+PORT = moved(((-12, 33),), ELF_MOVE)[0]
+FIRTH = A((132, 188), (132, 196), (131, 204))
+FEN_WALL = A((114, 240), (113, 228), (110, 214), (104, 205), (101, 203))
+FEN_NORTH = A((109, 224), (99, 225), (90, 224))     # ... and its spur west across the fens' north, so the cave's
+#                                                      mouth is entered from the west
+# 5.3.5, elfheim - keep (FF1 77, entered from the south): W_arm runs north and east of the keep's crag (its moor
+# walled on the east and north, as FF1's), so the moor road climbs to it from the south
+W_ARM = A((90, 166), (93, 173), (100, 177), (108, 186))
+MOOR_SCARP = A((102, 183), (99, 188), (97, 192))   # ... and the moor's scarp south-east of it, rounded at its foot
 
 
 def elf_sites() -> dict[str, tuple[int, int]]:
     """The anchored sites, plus Elfheim's side arrivals (PT-5): the cells beside its icon's middle row, 2 west / east
     of the gate and 2 north (the icon stands north of the gate, its door the bottom-middle cell)."""
-    out = sites("elf")
+    out = sites("elf", nudges={"elf_keep": (1, 1)})    # pass S1: the keep on Elfland's own arm (owner grid)
     gx, gy = out["elf_elfheim"]
     out["elf_elfheim_west"], out["elf_elfheim_east"] = (gx - 2, gy - 2), (gx + 2, gy - 2)
     return out
@@ -47,26 +67,37 @@ def elf_sites() -> dict[str, tuple[int, int]]:
 def spec() -> RegionSpec:
     return RegionSpec(
         region="elf",
-        continents=[Continent("elfland", "elf", ELFLAND, fjord=0.5)],
-        ridges=[Ridge(((-36, 44), (-20, 50), (-4, 50)), 0.55, 2.5, "the low fells"),
+        continents=[Continent("elfland", "elf", ELFLAND, fjord=0.5, knobs={"grow": 8.0})],
+        ridges=[Ridge(moved(((-36, 44), (-20, 50), (-4, 50)), ELF_MOVE), 0.55, 2.5, "the low fells"),
                 Ridge(((6, 42), (12, 50)), 0.7, 2.6, "the east fells"),
                 Ridge(((13, 38), (14, 45), (14.5, 52)), 0.9, 1.6, "the march")],
-        walls=[WallLine("W_arm", ((-49, 10), (-48, 19), (-42, 24), (-34, 28)))],
-        sea_lines=[SeaLine(((-38, 84), (-41, 75), (-45, 69)), 1.0), SeaLine(((-20, 80), (-23, 72), (-25, 67)), 1.0)],
+        barriers=[Barrier("elf_fen_wall", FEN_WALL), Barrier("elf_fen_north", FEN_NORTH),
+                  Barrier("elf_moor_scarp", MOOR_SCARP, base=1.3)],
+        walls=[WallLine("W_arm", W_ARM)],
+        sea_lines=[SeaLine(((-38, 84), (-41, 75), (-45, 69)), 1.0), SeaLine(((-20, 80), (-23, 72), (-25, 67)), 1.0),
+                   SeaLine(FIRTH, 1.6)],
         isles=[IsleField((-22, 88), 12, 4, 106), IsleField((-60, 88), 12, 5, 109)],
         climate=[ClimateHint("wet", (-47, 61), 6), ClimateHint("wet", (-41, 67), 6), ClimateHint("wet", (-51, 68), 5),
-                 ClimateHint("wet", (-24, 49), 10)],
+                 ClimateHint("wet", moved(((-24, 49),), ELF_MOVE)[0], 10)],
         sites=elf_sites(),
         towns=("elf_elfheim",),
         docks=[Dock("elf_port", PORT, "aldi", "elf_elfheim")],
-        corridors=[Corridor("elf_port", (PORT, (-12, 36), "elf_elfheim")),
+        corridors=[Corridor("elf_port", (PORT, moved(((-12, 36),), ELF_MOVE)[0], "elf_elfheim")),
                    Corridor("elf_keep", ("elf_elfheim", (-26, 38), (-36, 30), "elf_keep")),
-                   Corridor("elf_marsh", ("elf_elfheim", (-24, 50), (-38, 60), "elf_marsh"))],
+                   Corridor("elf_marsh", ("elf_elfheim", *A((104, 198), (84, 204), (82, 229)), "elf_marsh"),
+                            max_fords=3)],    # pass S1: the long way round the fen wall fords three streams
         dock_links=("elf_port",),
+        approaches=[Approach("pravoka-elfheim", "elf_elfheim", "a1_pravoka", ("ship", "walking"), "N", 156, 1.07, (),
+                             "across the Aldi to the firth's head, then south to Elfheim's gate"),
+                    Approach("elfheim-marsh", "elf_marsh", "elf_elfheim", ("walking",), "W", 102, 2.12,
+                             ("elf_fen_wall", "elf_fen_north"),
+                             "round the fen wall's north end, entering the fens from the west"),
+                    Approach("elfheim-keep", "elf_keep", "elf_elfheim", ("walking",), "S", 77, 1.12, ("elf_moor_scarp",),
+                             "round the moor scarp's foot and up to the keep's crag below W_arm, from the south")],
         spots=[SpotDef("elf_s_keep", "elf_keep", (0, 0), "land"),
                SpotDef("elf_s_elfheim", "elf_elfheim", (0, 0), "land"),
                SpotDef("elf_s_port_ship", "dock:elf_port", (0, 0), "dock"),
-               SpotDef("elf_s_seam_s", "elf_elfheim", (-32, 57), "dock")],     # WR: at sea by the south seam
+               SpotDef("elf_s_seam_s", "elf_elfheim", (-30, 38), "dock")],     # WR: at sea by the south seam (world (100, 253))
     )
 
 

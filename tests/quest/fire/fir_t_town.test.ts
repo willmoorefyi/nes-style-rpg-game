@@ -184,7 +184,9 @@ describe('Crescent Lake: services, flags and the site (B5, 4.0.1)', () => {
     const dx = gx - site.gate[0], dy = gy - site.gate[1];
     const door = ow.transitions.find((t) => t.targetMap === 'crescent')!;
     expect([door.x, door.y, door.targetEntrance]).toEqual([site.door[0] + dx, site.door[1] + dy, 'gate']);
-    expect((ow.docks ?? []).find((d) => d.id === site.dock.id))
-      .toEqual({ ...site.dock, x: site.dock.x + dx, y: site.dock.y + dy });
+    // pass S1 (5.3.2): the dock moved to the head of Crescent's east bay, within the 12 steps of `dock_towns`
+    const dock = (ow.docks ?? []).find((d) => d.id === site.dock.id)!;
+    expect(dock.basin).toBe(site.dock.basin);
+    expect(Math.abs(dock.x - gx) + Math.abs(dock.y - gy)).toBeLessThanOrEqual(12);
   });
 });

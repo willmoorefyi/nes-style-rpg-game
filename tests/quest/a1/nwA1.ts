@@ -36,6 +36,9 @@ export const ACT1 = ['cornelia', 'cornelia_west', 'cornelia_east', 'cornelia_nor
 /** today's act-1 content box (`a1/world_a1_derive.py`: x 64-141, y 64-145). */
 export const inAct1 = ([x, y]: XY): boolean => x >= 64 && x <= 141 && y >= 64 && y <= 145;
 export const pin = ([x, y]: XY): XY => [x + DELTA[0], y + DELTA[1]];
+/** Pass S1 (docs/STEPS_FF1_PLAN.md 5.3.3): act 1 redrawn at FF1's offsets: its template's box on the world (x 112-216,
+ * y 97-189: `a1/world_a1_pins.py` TEMPLATE_AT (-34, -58), 105 x 92 cells, from CORNELIA_NW; a 2-4 cell margin). */
+export const inS1Act1 = ([x, y]: XY): boolean => x >= 108 && x <= 218 && y >= 94 && y <= 190;
 
 const read = (path: string): Src => parse(readFileSync(path, 'utf-8')) as Src;
 export const today = read('tests/fixtures/passW/overworld.yaml');
@@ -47,7 +50,7 @@ export const nw = read('assets-src/maps/overworld.yaml');
 export function act1Cell([x, y]: XY, s: Src = nw): boolean {
   const other = Object.entries(s.regions ?? {}).some(([r, v]) => r !== 'a1'
     && (v.land ?? []).some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d));
-  return inAct1([x - DELTA[0], y - DELTA[1]]) && !other;
+  return inS1Act1([x, y]) && !other;
 }
 export const grid = (s: Src): string[][] => s.ground.replace(/\n$/, '').split('\n').map((r) => [...r]);
 

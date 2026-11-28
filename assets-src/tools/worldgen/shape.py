@@ -49,7 +49,7 @@ def shape(b: RegionSpec, p: S.Preset, seed: int) -> dict:
     for c in b.continents:
         fj = c.knobs.get("fjord", p.fjord)
         cont[c.name] = sdist(S.poly(c.polygon), wx + .5 + sx_ + c.fjord * (fj * fx),
-                             wy + .5 + sy_ + c.fjord * (fj * fy)) + p.grow
+                             wy + .5 + sy_ + c.fjord * (fj * fy)) + c.knobs.get("grow", p.grow)   # S1: a grow knob
     cont[TEMPLATE] = bilinear(edt_signed(t.land), XX + .5 + t.warp * (wx - XX), YY + .5 + t.warp * (wy - YY))
     field = np.maximum.reduce(list(cont.values()))
     # the coast noise fades to 0 near act 1's kept cells, the sound and the channel

@@ -29,7 +29,9 @@ SPINE = ((112, 70), (110, 62), (110, 54), (113, 45), (120, 37), (130, 30), (138,
 CRAG = ((111, 52), (117, 52), (122, 51))      # the spur the Citadel is cut into (its icon's top row: the crag)
 BAY = (136, 52)                               # the arc's bay, open to the south-east (Cardia)
 BAY_MOUTH = ((136, 50), (145, 60))
-NORTH_SEA = ((-140, -60), (-100, -61), (-60, -59), (-20, -60), (20, -60), (60, -58), (110, -59))
+# pass S1: the east end stops at x 60 (world 216): Lufenia's tail (WIND) now runs south past it to FF1's offset, and
+# WIND's TIP_STRAIT parts it from FIRE's Rime Hollow instead
+NORTH_SEA = ((-140, -60), (-100, -61), (-60, -59), (-20, -60), (20, -60), (60, -58))
 # the named islets (world cells; Cornelia-relative in EXTRA): the reach roots and the hermit's hut
 ISLETS = {"ord_isle_hermit": (152, 70), "ord_isle_north": (151, 59), "ord_isle_stack": (154, 80),
           "ord_isle_west": (146, 88), "ord_isle_east": (165, 74)}
@@ -64,7 +66,7 @@ def _arc() -> tuple:
 def spec() -> RegionSpec:
     return RegionSpec(
         region="ordeal",
-        continents=[Continent("citadel", "ordeal", _arc(), fjord=1.2)],
+        continents=[Continent("citadel", "ordeal", _arc(), fjord=1.2, knobs={"grow": 7.5})],   # S1: D-S11 land
         ridges=[Ridge(tuple(map(rel, SPINE)), 1.1, 3.0, "the arc's spine"),
                 Ridge(tuple(map(rel, CRAG)), 0.8, 1.6, "the Citadel's crag")],
         sea_lines=[SeaLine(NORTH_SEA, 3.2), SeaLine(tuple(map(rel, BAY_MOUTH)), 2.5)],

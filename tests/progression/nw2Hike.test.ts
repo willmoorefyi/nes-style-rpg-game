@@ -39,7 +39,7 @@ describe('NW2 hike bounds', () => {
     const py = readFileSync('assets-src/tools/layouts/world_specs/common.py', 'utf-8');
     expect(py).toMatch(/"hike"/);
     const api = readFileSync('assets-src/tools/layouts/world_api.py', 'utf-8');
-    expect(api).toContain(`MODE_RATE = {"walking": ${MODE_RATE.walking.toFixed(1)}, "canoe": ${MODE_RATE.canoe}}`);
+    expect(api).toContain(`MODE_RATE = {"walking": ${MODE_RATE.walking.toFixed(1)}, "canoe": ${MODE_RATE.canoe.toFixed(1)}}`);
   });
 });
 

@@ -2,7 +2,7 @@
  * The curve model (docs/QUEST_PLAN.md 5.2 (d), docs/WORLD_PLAN.md 6.0 (d), (d3), (f)): deterministic, no battles.
  * It replays the witness of proof (a) (the saturation from the start, event by event) and walks a shortest cell route
  * to each event. Each route cell in an encounter zone adds `1 / mean steps` fights, times the mode's multiplier
- * (walking 1, canoe 0.5, ship 1, airship 0) and the stage's `grind`; a fight gives the table's expected formation
+ * (walking 1, canoe 1 (pass S1: FF1 rolls rivers at the land chance; NW: 0.5), ship 1, airship 0) and the stage's `grind`; a fight gives the table's expected formation
  * xp and gold, and a scripted battle its enemies' rewards. Each member gets a quarter of the xp.
  *
  * Exploration (INT-W2c): the first time the walk enters a map other than the world map, the party is taken to explore
@@ -31,7 +31,7 @@ import type { CurveTrace } from './questCurveTrace.js';
 
 export { encounterAt, tableRewards };
 
-export const MODE_RATE: Readonly<Record<FieldMode, number>> = { walking: 1, canoe: 0.5, ship: 1, airship: 0 };
+export const MODE_RATE: Readonly<Record<FieldMode, number>> = { walking: 1, canoe: 1, ship: 1, airship: 0 };
 
 export interface StagePoint {
   stage: string;

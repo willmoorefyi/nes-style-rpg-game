@@ -75,9 +75,9 @@ beforeAll(loadRealRegistries);
 beforeEach(() => { for (const k of Object.keys(store)) delete store[k]; });
 
 describe('saveWorldReset: the 8 cases (5.3)', () => {
-  it('saves are version 5 (NW2); v1-v5 are read', () => {
-    expect(SAVE_VERSION).toBe(5);
-    expect(ACCEPTED_VERSIONS).toEqual([1, 2, 3, 4, 5]);
+  it('saves are version 6 (pass S1: FF1\'s scale); v1-v6 are read', () => {
+    expect(SAVE_VERSION).toBe(6);
+    expect(ACCEPTED_VERSIONS).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it('1. a v3 save on foot on the world map, no vehicle: Cornelia', () => {

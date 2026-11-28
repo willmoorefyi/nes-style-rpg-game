@@ -25,9 +25,9 @@ const raw = parse(readFileSync(join(root, 'assets-src/maps/overworld.yaml'), 'ut
 const source = raw;
 const ground = raw.ground.trimEnd().split('\n');
 const ch = (x: number, y: number) => ground[y]?.[x] ?? 'o';
-/** Act 1's cells: pass W's act-1 box (x 64-141, y 64-145) moved by the pins' delta (+54, +44; Cornelia's south-gate
- * arrival (92, 111) -> (146, 155)), less the land of another region (`nwA1.act1Cell`'s rule). */
-const [AX0, AY0, AX1, AY1] = [64 + 54, 64 + 44, 141 + 54, 145 + 44];
+/** Act 1's cells: its template's box since pass S1's redraw at FF1's offsets (x 108-218, y 94-190, a margin round its template; `nwA1.inS1Act1`),
+ * less the land of another region (`nwA1.act1Cell`'s rule). */
+const [AX0, AY0, AX1, AY1] = [108, 94, 218, 190];
 const otherLand = Object.entries(raw.regions ?? {}).filter(([r]) => r !== 'a1').flatMap(([, v]) => v.land ?? []);
 const inFrame = (x: number, y: number) => x >= AX0 && x <= AX1 && y >= AY0 && y <= AY1
   && !otherLand.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
@@ -164,8 +164,8 @@ describe('overworld layout (T3c)', () => {
     // the mainland is clearly larger than the peninsula, and joins it over land behind the range
     const peninsula = reach(start);
     const mainland = reach(entrance('north_shore'));
-    expect(mainland.size, `mainland ${mainland.size} vs peninsula ${peninsula.size} cells`)
-      .toBeGreaterThan(1.15 * peninsula.size);
+    expect(mainland.size, `mainland ${mainland.size} vs peninsula ${peninsula.size} cells`)   // pass S1: the temple arm
+      .toBeGreaterThan(peninsula.size);                                                       // is Cornelia's land now
     // the isthmus: were the mountains walkable, the north shore could be reached on foot (no water in the way)
     const rock = new Set<string>();
     for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) if (inFrame(x, y) && terrain(x, y) === MOUNTAIN) rock.add(key(x, y));
@@ -312,12 +312,12 @@ describe('overworld layout (T3c)', () => {
     }
   });
 
-  it('act-1 distances stay close to the old map: south gate to the temple door and to the bridge foot', () => {
+  it('act-1 distances: the south gate to the temple door in FF1\'s window (pass S1, D-S3), to the bridge foot as before', () => {
     const foot: Cell = [gates[0].x, gates[0].y + 1];
     const temple = steps(start, entrance('temple'));
     const bridge = steps(start, foot);
-    expect(temple).toBeGreaterThanOrEqual(20);           // W6 (decision R-13): the footbridge shortens it 29 -> 23
-    expect(temple).toBeLessThanOrEqual(40);
+    expect(temple).toBeGreaterThanOrEqual(55);           // pass S1: FF1's 65 steps (55-75; W6's 23 retired)
+    expect(temple).toBeLessThanOrEqual(75);
     expect(bridge).toBeGreaterThanOrEqual(18);
     expect(bridge).toBeLessThanOrEqual(30);
   });

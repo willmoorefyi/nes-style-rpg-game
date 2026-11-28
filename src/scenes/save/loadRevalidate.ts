@@ -8,8 +8,11 @@ import type { FieldMode, MapData, VehicleState } from '../../types/index.js';
 import type { LoadedSave } from '../../systems/SaveManager.js';
 import { revalidateNw2, wayOutSearch } from '../../systems/worldRevalidate.js';
 import { RESET_MAP } from '../../systems/worldReset.js';
+import { revalidateSteps, type PreS1Sites } from '../../systems/worldSteps.js';
 
 export type MapSource = (mapId: string) => Promise<MapData>;
+/** The pre-S1 places (`assets/data/pre-s1-sites.yaml`); null when they cannot be read. */
+export type SitesSource = () => Promise<PreS1Sites | null>;
 
 /** The map, or null with a console error. */
 async function tryLoad(load: MapSource, id: string): Promise<MapData | null> {
@@ -29,11 +32,35 @@ export async function wayOutAsync(start: string, flags: ReadonlySet<string>, loa
   return r.value;
 }
 
-/** The loaded save after the NW2 rules; a save not marked `revalidate` comes back unchanged. */
-export async function revalidateLoaded(data: LoadedSave, load: MapSource): Promise<LoadedSave> {
-  if (!data.revalidate) return data;
+/** Pass S1 (docs/STEPS_FF1_PLAN.md 5.7): a pre-S1 save's world-map cells, interior cell and parked vehicles moved onto
+ * S1-3's world (`revalidateSteps`); `changed` when anything moved (the field says so once). */
+async function relocate(data: LoadedSave, overworld: MapData, load: MapSource, sites: SitesSource):
+  Promise<{ data: LoadedSave; changed: boolean }> {
+  const pre = await Promise.resolve().then(sites)
+    .catch((e: unknown) => { console.error('Load: the pre-S1 sites could not be read', e); return null; });
+  if (!pre) return { data, changed: false };
+  const inside = data.currentMap === RESET_MAP ? null : await tryLoad(load, data.currentMap);
+  const r = revalidateSteps({
+    map: data.currentMap, x: data.playerPosition.x, y: data.playerPosition.y, mode: data.fieldMode,
+    flags: new Set(Object.keys(data.flags.getAll())), items: new Set(data.inventory.getAll().map((i) => i.itemId)),
+    vehicles: data.vehicles,
+  }, { overworld, sites: pre, inside });
+  if (r.changes.length) console.info(`Load: S1-3's world moved this save: ${r.changes.join('; ')}`);
+  return {
+    data: { ...data, currentMap: r.map, playerPosition: { x: r.x, y: r.y }, fieldMode: r.mode, vehicles: r.vehicles },
+    changed: r.changes.length > 0,
+  };
+}
+
+/** The loaded save after pass S1's relocation (a `steps` save) and the NW2 rules (a `steps` or `revalidate` save); any
+ * other save comes back unchanged. `moved`: the S1 relocation changed it. */
+export async function revalidateLoaded(data: LoadedSave, load: MapSource, sites: SitesSource = async () => null):
+  Promise<LoadedSave & { moved?: boolean }> {
+  if (!data.revalidate && !data.steps) return data;
   const overworld = await tryLoad(load, RESET_MAP);
   if (!overworld) return data;
+  let moved = false;
+  if (data.steps) ({ data, changed: moved } = await relocate(data, overworld, load, sites));
   const flags = new Set(Object.keys(data.flags.getAll()));
   const items = new Set(data.inventory.getAll().map((i) => i.itemId));
   const wayOut = data.currentMap === RESET_MAP ? null : await wayOutAsync(data.currentMap, flags, load);
@@ -47,6 +74,6 @@ export async function revalidateLoaded(data: LoadedSave, load: MapSource): Promi
   return {
     ...data, currentMap: r.map, playerPosition: { x: r.x, y: r.y }, fieldMode: mode,
     vehicles: r.reset ? r.vehicles : [...r.vehicles, ...spots],
-    reset: r.reset, revalidate: false,
+    reset: r.reset, revalidate: false, steps: false, moved,
   };
 }

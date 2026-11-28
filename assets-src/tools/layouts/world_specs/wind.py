@@ -65,7 +65,7 @@ def _band(line, halves) -> list:
 
 # the anchors, nudged inside their +-2 window off the chunk lines (0.1.1): Gaia's door row off x 208, the Mirage
 # Tower's three rows off y 64
-NUDGES = {"wnd_gaia": (2, 0), "wnd_mirage": (2, 2)}
+NUDGES = {"wnd_gaia": (2, 0), "wnd_mirage": (2, 2), "wnd_lufenia": (1, 0)}   # S1: Lufenia's icon off the tip's corner
 RING_C = (190, 58)                          # the sands' middle
 RING_PTS = ((184, 43), (192, 40), (199, 42), (204, 48), (206, 56), (204, 64), (199, 71), (191, 75), (183, 75),
             (178, 72), (177, 66), (179, 58), (181, 50), (184, 43))
@@ -73,18 +73,27 @@ RING = W(*RING_PTS)
 # the basin's coast: the ring's outer slopes, a few cells beyond it (the polygon is grown by the preset's `grow`);
 # each arc drawn in or out by k: out in the north and the south-west, where the coast noise eats most; in on the
 # north-west, which faces the Citadel's coast across a narrow strait, and on the east, along the Sundering
-RING_K = (0.8, 1.08, 1.08, 0.9, 0.9, 0.9, 0.9, 0.85, 0.82, 0.95, 1.0, 0.78, 0.74)
+RING_K = (0.8, 1.08, 1.08, 0.9, 0.9, 0.9, 0.9, 0.85, 0.82, 0.95, 1.0, 0.9, 0.9)   # pass S1: the west arcs 0.78, 0.74 -> 0.9
 BASIN = _unwarp([(RING_C[0] + k * (x - RING_C[0]), RING_C[1] + k * (y - RING_C[1]))
                  for (x, y), k in zip(RING_PTS[:-1], RING_K)])
 # Gaia's arm hooking north-east from the ring, then the tail south along the east coast to Lufenia
+def B(*pts: tuple[float, float]) -> tuple[tuple[float, float], ...]:
+    """Pass S1: S1-3's world cells (after the k scale) -> this spec's base-world cells (the frame W() reads)."""
+    return tuple((CX + (x - CX) / S.GEOM_K, CY + (y - CY) / S.GEOM_K) for x, y in pts)
+
+
+# pass S1 (5.3.2, ruled 2026-11-28): Lufenia moves to FF1's offset (83, -63), world (229, 92): the tail runs on south
+# along the east coast to its new tip, a strait (TIP_STRAIT) away from FIRE's Rime Hollow
 ARM_LINE = ((196, 46), (203, 43), (210, 39), (218, 35), (226, 31), (232, 36), (231, 46), (228, 58), (226, 70),
-            (224, 80), (222, 87))
-ARM = _unwarp(_band(ARM_LINE, (5.0, 5.0, 4.8, 4.6, 4.2, 3.8, 3.8, 3.8, 3.0, 2.8, 2.0)))
+            (224, 80), (222, 87)) + B((233, 80), (231, 86), (229, 92))
+ARM = _unwarp(_band(ARM_LINE, (5.0, 5.0, 4.8, 4.6, 4.2, 3.8, 3.8, 3.8, 3.0, 3.4, 4.2, 5.0, 5.4, 5.4)))
+TIP_STRAIT = B((213, 97), (229, 96.5), (246, 96))
 # the ring's west spur: where the basin's north-west slope meets the Citadel's east horn the two coasts touch, and
 # the spur keeps that neck rock (no walk from the Citadel's land onto WIND's)
 SPUR = W((177, 35), (176, 43), (176, 51))
 CLIFFS = W((205, 61), (214, 60), (224, 62), (232, 60), (240, 61))           # Lufenia's mesa cliffs
-MIRAGE_LANDING, LUFENIA_LANDING = (9, -25), (25, -6)    # NW2-N: the hike landings (spot offsets from the arrivals)
+MIRAGE_LANDING, LUFENIA_LANDING = (9, -25), (7, -26)    # NW2-N: the hike landings (spot offsets from the arrivals);
+#                                                         pass S1: Lufenia's up the tail from its new tip
 SUNDERING = W((210, 55), (211, 62), (211, 68), (209, 76), (206, 86))         # the sound between the ring and the tail
 
 
@@ -92,7 +101,7 @@ def spec() -> RegionSpec:
     return RegionSpec(
         region="wind",
         continents=[Continent("mirage", "wind", BASIN, fjord=0.5, knobs={"detail": 12, "finger": 6}),
-                    Continent("gaia", "wind", ARM, fjord=0.8, knobs={"detail": 16, "finger": 10})],
+                    Continent("gaia", "wind", ARM, fjord=0.8, knobs={"detail": 16, "finger": 10, "grow": 7.5})],
         ridges=[Ridge(RING, 1.0, 3.0, "the Mirage ring"),
                 Ridge(W((203, 37), (212, 32), (222, 28), (231, 30)), 0.9, 2.4, "Gaia's north range"),
                 Ridge(W((229, 47), (227, 54)), 0.7, 1.8, "the Pinewold's knot"),
@@ -100,7 +109,7 @@ def spec() -> RegionSpec:
                 Ridge(W((188, 50), (191, 55), (189, 60)), 0.55, 1.1, "the stone spine")],
         barriers=[Barrier("wnd_mirage_ring", RING, base=1.5), Barrier("wnd_mesa_cliffs", CLIFFS, base=1.5),
                   Barrier("wnd_west_spur", SPUR, base=1.2)],
-        sea_lines=[SeaLine(SUNDERING, 2.4)],
+        sea_lines=[SeaLine(SUNDERING, 2.4), SeaLine(W(*TIP_STRAIT), 2.0)],
         sea_discs=[SeaDisc(W((178, 81))[0], 4.0)],         # the bight between the ring and Cardia (no land bridge)
         lakes=[Lake(W((215, 37))[0], 2.2, "Gaia's crater tarn")],
         isles=[IsleField(W((238, 18))[0], 6, 3, 108)],
@@ -117,8 +126,8 @@ def spec() -> RegionSpec:
                SpotDef("wnd_s_sky_airship", "wnd_mirage", MIRAGE_LANDING, "landing"),
                SpotDef("wnd_s_mirage_airship", "wnd_mirage", MIRAGE_LANDING, "landing"),
                SpotDef("wnd_s_lufenia_airship", "wnd_lufenia", LUFENIA_LANDING, "landing"),
-               SpotDef("wnd_s_ship", "wnd_lufenia", (20, 16), "dock"),
-               SpotDef("wnd_s_seam_landing", "wnd_gaia", (39, -10), "landing")],     # WR: grass by the east seam
+               SpotDef("wnd_s_ship", "wnd_lufenia", (11, -7), "dock"),        # pass S1: off the tail's east coast
+               SpotDef("wnd_s_seam_landing", "wnd_gaia", (32, 10), "landing")],     # WR: grass by the east seam (world (249, 31))
         north=("wnd_gaia", "wnd_mirage", "wnd_lufenia"),
         hikes=[Hike("wnd_mirage", "wnd_s_mirage_airship"), Hike("wnd_lufenia", "wnd_s_lufenia_airship")],
     )

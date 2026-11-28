@@ -24,6 +24,10 @@ export interface TravelTolerance {
 
 export interface LegTarget {
   id: string; from: string; to: string; modes: FieldMode[]; ff1: number; ff1Detour?: number; ff1Side?: string;
+  /** Pass S1 (5.3.5 check 3): the game's own entry side where FF1's is unreachable (the record says why). */
+  side?: string;
+  /** The side on the compiled world where its objects turn the last steps (the source gate keeps `side`). */
+  compiledSide?: string;
   ship?: string; enforce: boolean;
 }
 

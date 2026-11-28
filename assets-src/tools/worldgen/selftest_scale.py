@@ -4,8 +4,8 @@
 
 1. every record type and field of `scale.FIELDS` matches its dataclass (no field unclassified, none stale);
 2. on a synthetic spec holding every scaled field, k = 2 doubles each offset exactly once and keeps every other field;
-3. on the real specs, `load()` at k = 2 doubles every non-act-1 offset of the k = 1 specs exactly once (no field
-   scaled twice or missed by the loader), and act 1's spec is unchanged;
+3. on the real specs, `load()` is exactly one transform of each raw spec, and the transform at k = 2 doubles every
+   non-act-1 offset exactly once; act 1's spec is unchanged;
 4. with the real GEOM_K, act 1 is never scaled: every act-1 site, spot, dock, template cell list, road and corridor
    point equals `world()` / the hand-drawn source of `a1/world_a1_pins.py`, and `KEEP_RECTS`' and `TOMB_END`'s
    world cells are `world()` of the source.
@@ -62,7 +62,7 @@ def case_synthetic() -> str:
              "docks": B.Dock, "corridors": B.Corridor, "roads": B.Road, "spots": B.SpotDef}
     s = B.RegionSpec(region="test", routes={"R": ((1.0, 1.0), (2.0, 3.0))}, canal=((-15, -14, -13), (-53, -46)),
                      **{f: [_sample(t)] for f, t in lists.items()})
-    out = SC.region(s, 2.0)
+    out = SC.region(s, 2.0, seam=False)
     for f, t in lists.items():
         a, b = getattr(s, f)[0], getattr(out, f)[0]
         for fd in dataclasses.fields(t):
@@ -102,42 +102,31 @@ def _flat(s) -> list:
 
 
 def case_real() -> str:
+    """The loader applies the transform exactly once to every non-act-1 spec (`load()` equals `region()` of each raw
+    spec), and on the raw specs k = 2 doubles every offset exactly once (continent clamps aside). Pass S1's spec-time
+    helpers (`scale.at`, `scale.moved`) name S1-3 world cells, so they read the real GEOM_K by design: this case
+    transforms the raw specs, it does not re-run them at another GEOM_K."""
     import world_specs
-    k0 = S.GEOM_K
-    try:
-        S.GEOM_K = 1.0
-        one = world_specs.load()
-        S.GEOM_K = 2.0
-        two = world_specs.load()
-    finally:
-        S.GEOM_K = k0
+    from world_api import REGIONS
+    from world_specs import a1, earth, elf, fire, ordeal, water, wind
+    mods = {"a1": a1, "elf": elf, "earth": earth, "fire": fire, "ordeal": ordeal, "water": water, "wind": wind}
+    raw = [mods[r].spec() for r in REGIONS]
+    loaded = world_specs.load()
     n = 0
-    for a, b in zip(one, two):
-        fa, fb = _flat(a), _flat(b)
+    for a, got in zip(raw, loaded):
+        once = SC.region(a)
+        assert _flat(once) == _flat(got) and once.sites == got.sites, f"{a.region}: load() is not one transform"
+        two = SC.region(a, 2.0, seam=False)
+        fa, fb = _flat(a), _flat(two)
         assert len(fa) == len(fb), f"{a.region}: {len(fa)} vs {len(fb)} offsets"
         if a.region == "a1":
-            assert fa == fb and a.sites == b.sites and a.canal == b.canal, "act 1's spec changed with GEOM_K"
-            assert [d.offset for d in a.spots] == [d.offset for d in b.spots], "act 1's spots changed with GEOM_K"
+            assert fa == fb and a.sites == two.sites, "act 1's spec changed with k"
             continue
         for p, q in zip(fa, fb):
             assert abs(q[0] - 2 * p[0]) < 1e-9 and abs(q[1] - 2 * p[1]) < 1e-9, f"{a.region}: {p} -> {q} (not x2)"
+        assert a.sites == two.sites, f"{a.region}: the transform moved a site"
         n += len(fa)
-        assert a.sites.keys() == b.sites.keys()
-    from world_specs.common import anchors
-    anch = anchors()
-    for a, b in zip(one, two):
-        for e, c in a.sites.items():
-            if a.region == "a1" or e in anch:
-                assert b.sites[e] == c, f"{e}: an anchored / act-1 site moved with GEOM_K ({c} -> {b.sites[e]})"
-            elif e in ("elf_elfheim_west", "elf_elfheim_east"):
-                continue                            # Elfheim's side arrivals hang off its anchored gate
-            else:
-                rel = (c[0] - S.CORNELIA_NW[0], c[1] - S.CORNELIA_NW[1])
-                want = S.world((2 * rel[0], 2 * rel[1]))
-                assert abs(b.sites[e][0] - want[0]) <= 1 and abs(b.sites[e][1] - want[1]) <= 1, \
-                    f"{e}: extra site {c} -> {b.sites[e]}, want about {want} (x2)"
-                n += 1
-    return f"scale real specs: {n} non-act-1 offsets doubled exactly once at k 2; act 1 unchanged"
+    return f"scale real specs: load() is one transform; {n} non-act-1 offsets doubled exactly once at k 2; act 1 unchanged"
 
 
 def case_act1() -> str:
@@ -167,9 +156,9 @@ def _act1(world_specs, P) -> str:
 
 # every S.world / S.poly call outside act 1's modules, with its form (pass S1: `_k` = a scaled non-act-1 offset)
 UNSCALED = {   # call sites that convert act-1 offsets (never scaled) or are the transform itself
-    "layouts/world_source.py": 2, "layouts/world.py": 2, "worldgen/compose.py": 3, "worldgen/relief.py": 3,
+    "layouts/world_source.py": 2, "layouts/world.py": 2, "worldgen/compose.py": 4, "worldgen/relief.py": 3,
     "worldgen/shape.py": 10, "worldgen/gorges.py": 1, "worldgen/climate.py": 1, "worldgen/stamps.py": 4,
-    "worldgen/owners.py": 1, "layouts/world_specs/a1.py": 9,
+    "worldgen/owners.py": 1, "layouts/world_specs/a1.py": 10, "worldgen/gates_route.py": 5,
 }
 
 

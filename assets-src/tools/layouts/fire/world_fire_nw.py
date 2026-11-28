@@ -38,7 +38,8 @@ from fire.world_fire_nw_zones import REGION, row_rects, zone_cells
 
 TARGETS = {"fir_crescent": "crescent", "fir_volcano": "gurgu-b1", "fir_ice": "ice-cavern-b1"}
 LAKE = ((67, 22), 5.0)                   # Crescent Lake (world_specs/fire.py), Cornelia-relative centre and radius
-PROMONTORY = ((70.5, 22), 3.2)           # the ring's spur into the lake that makes it a crescent opening west
+# the ring's spur into the lake that makes it a crescent opening west (pass S1: on the moved lake's east side)
+PROMONTORY = (((231.5 - 146) * 0.86, (203 - 155) * 0.86), 3.2)
 NECK_BOX, NECK_R = (10, 29, 26, 52), 2   # the neck's box (Cornelia-relative x0, y0, x1, y1); its rock's reach
 HOLLOW_MAX = 90                          # NW2: the Rime Hollow's floor is at most this many cells
 VENT_BOXES = ((3, -8, 7, -6), (5, -4, 10, -2), (-6, -9, -2, -7))   # (dx0, dy0, dx1, dy1) from Gurgu's entrance

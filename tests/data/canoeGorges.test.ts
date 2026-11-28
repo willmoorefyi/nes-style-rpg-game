@@ -3,14 +3,15 @@
  * from Crescent's dock road to Gurgu (the Cinder Gorge, R-volcano) and from the Frost Shore by the `fir_ice` dock to
  * the Ice Cavern (the Rime Gorge, R-ice), the least-canoe path (fewest canoe steps, then fewest steps) has at least
  * M = 26 forced canoe steps, at least N = 12 pass cells (a canoe cell with no walkable 4-neighbour and rock within 2
- * cells on both sides across its flow), and E_canoe = sum of MODE_RATE.canoe (0.5) / the cell's zone mean step >= 1.0;
+ * cells on both sides across its flow), and E_canoe = sum of MODE_RATE.canoe (1.0 since pass S1) / the cell's zone
+ * mean step (256 / encounterChance) >= 1.0;
  * neither site is reached on foot. The composer's `gorges` line checks the same over prewalk's starts.
  */
 import { describe, expect, it } from 'vitest';
 import { grid, nw, type XY } from '../quest/a1/nwA1.js';
 
-interface Zone { id: string; modes?: string[]; rects: number[][]; encounterRate?: { min: number; max: number } }
-const src = nw as unknown as typeof nw & { encounterZones: Zone[]; encounterRate: { min: number; max: number } };
+interface Zone { id: string; modes?: string[]; rects: number[][]; encounterChance?: number }
+const src = nw as unknown as typeof nw & { encounterZones: Zone[]; encounterChance: number };
 const g = grid(nw);
 const H = g.length;
 const W = g[0].length;
@@ -20,7 +21,7 @@ const walk = (x: number, y: number): boolean => !BLOCK.has(g[y][x]);
 const D4: XY[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const M = 26;
 const N = 12;
-const CANOE_RATE = 0.5;
+const CANOE_RATE = 1.0;               // pass S1 (D-S2): FF1 rolls rivers at the land chance (NW: 0.5)
 
 /** The least-canoe path (Dijkstra on (canoe steps, steps)), start to goal inclusive. */
 function leastCanoe(start: XY, goal: XY): XY[] {
@@ -66,8 +67,7 @@ function passCells(path: XY[]): number {
 function canoeMean(x: number, y: number): number {
   const z = src.encounterZones.find((q) => (q.modes ?? ['walking', 'canoe']).includes('canoe')
     && q.rects.some(([x0, y0, x1, y1]) => x0 <= x && x <= x1 && y0 <= y && y <= y1));
-  const r = z?.encounterRate ?? src.encounterRate;
-  return (r.min + r.max) / 2;
+  return 256 / (z?.encounterChance ?? src.encounterChance);   // pass S1: FF1's per-step chance (D-S1)
 }
 
 describe('NW2 canoe gorges (the Cinder Gorge to Gurgu, the Rime Gorge to the Ice Cavern)', () => {
@@ -76,7 +76,7 @@ describe('NW2 canoe gorges (the Cinder Gorge to Gurgu, the Rime Gorge to the Ice
     ['fir_ice', nw.spots.fir_s_ice_shore.at, nw.entrances.fir_ice],
   ];
   for (const [site, start, goal] of cases) {
-    it(`${site}: >= ${M} forced canoe steps, >= ${N} pass cells, E_canoe >= 1.0 at the canoe's 0.5 rate`, () => {
+    it(`${site}: >= ${M} forced canoe steps, >= ${N} pass cells, E_canoe >= 1.0 at FF1's chance`, () => {
       const path = leastCanoe(start, goal);
       expect(path.length, site).toBeGreaterThan(0);
       const wet = path.slice(1).filter(([x, y]) => WET.has(g[y][x]));
@@ -89,8 +89,8 @@ describe('NW2 canoe gorges (the Cinder Gorge to Gurgu, the Rime Gorge to the Ice
     });
   }
 
-  it('the canoe zone of both gorges, fir_rivers, has a step mean of at most 0.75 x the map\'s (D-NW2-3: rate 8-17)', () => {
+  it('the canoe zone of both gorges, fir_rivers, rolls FF1\'s world chance 10/256 (pass S1, D-S2, D-S6)', () => {
     const z = src.encounterZones.find((q) => q.id === 'fir_rivers')!;
-    expect(z.encounterRate).toEqual({ min: 8, max: 17 });
+    expect(z.encounterChance).toBe(10);
   });
 });

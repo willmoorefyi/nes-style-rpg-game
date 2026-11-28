@@ -5,6 +5,7 @@ import { Inventory } from '../entities/Inventory.js';
 import { GameFlags } from '../core/GameFlags.js';
 import { parseBoosts, type Boosts } from '../core/Boosts.js';
 import { isPreNw2, NW_SAVE_VERSION, NW2_SAVE_VERSION, resetSave } from './worldReset.js';
+import { isPreSteps, STEPS_SAVE_VERSION } from './worldSteps.js';
 import { relocateRetired } from './retiredMaps.js';
 
 const SAVE_KEY_PREFIX = 'ff1_save_';
@@ -19,10 +20,13 @@ const MAX_SLOTS = 3;
  * Version 5 (pass NW2) is the NW2 world: a version-4 save loads as it was saved and is marked `revalidate`, so
  * `LoadScene` checks its vehicles and place on the new world (`revalidateNw2`, worldRevalidate.ts,
  * docs/NW2_EDITS_PLAN.md 12).
+ * Version 6 (pass S1) is the world at FF1's scale (docs/STEPS_FF1_PLAN.md 5.7): an older save that was not reset is
+ * marked `steps`, so `LoadScene` moves its world-map cells and vehicles onto the new world (`revalidateSteps`,
+ * worldSteps.ts) before the NW2 rules check it.
  */
-export const SAVE_VERSION = NW2_SAVE_VERSION;
+export const SAVE_VERSION = STEPS_SAVE_VERSION;
 /** The versions `load` reads. */
-export const ACCEPTED_VERSIONS: readonly number[] = [1, 2, 3, NW_SAVE_VERSION, NW2_SAVE_VERSION];
+export const ACCEPTED_VERSIONS: readonly number[] = [1, 2, 3, NW_SAVE_VERSION, NW2_SAVE_VERSION, STEPS_SAVE_VERSION];
 
 /** The field part of a save (v2): the party's mode and the parked vehicles of every map; the boosts (v3). */
 export interface SaveField {
@@ -48,6 +52,8 @@ export interface LoadedSave {
   reset: boolean;
   /** A v4 save (the first NW world): the loader revalidates it on the NW2 world before the field opens. */
   revalidate: boolean;
+  /** Pass S1: a save of an earlier world (v1-v5, not reset): the loader moves it onto S1-3's world first. */
+  steps: boolean;
   /** Pass CD: a save inside a retired map (retiredMaps.ts) loads at this entrance of its new map; else null. */
   entrance: string | null;
 }
@@ -171,6 +177,7 @@ export class SaveManager {
         boosts: parseBoosts(data.boosts),   // v1 / v2: none saved, the defaults
         reset: moved,
         revalidate: isPreNw2(stored),
+        steps: !moved && isPreSteps(stored),
         entrance: moved ? null : retired.entrance,
       };
     } catch (e) {

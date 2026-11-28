@@ -60,8 +60,9 @@ describe('overworld encounter zone coverage (FX-C, P2-01)', () => {
       }
     }
     expect(missing).toEqual([]);
-    for (const id of ['wat_streams', 'wnd_tarns']) {
+    for (const id of ['wat_streams', 'wnd_tarns']) {      // pass S1: wnd_tarns only when WIND has left-over canoe water
       const z = (map.encounterZones ?? []).find((zone) => zone.id === id)!;
+      if (!z && id === 'wnd_tarns') continue;
       expect(z && zoneAppliesTo(z, 'canoe'), id).toBe(true);
     }
   });

@@ -24,13 +24,24 @@ composed ground by `content`, from `water/world_water_nw.py` and `water/world_wa
 """
 from __future__ import annotations
 
-from worldgen.bundle import ClimateHint, Continent, Hike, IsleField, RegionSpec, Ridge, SeaDisc, SpotDef
+from worldgen.bundle import (Approach, ClimateHint, Continent, DryDisc, Gorge, Hike, IsleField, RegionSpec, Ridge,
+                             SeaDisc, SpotDef)
 
 from .common import sites
+from .scale import at, moved
 
-ONRAC = ((-110, -128), (-98, -136), (-84, -138), (-70, -132), (-62, -122), (-62, -110), (-66, -100), (-68, -94),
+# pass S1 (5.3.2): Onrac's local move to FF1's offset, (+2, -6) world cells after the k scale, carries the region's
+# ground with it (its bay, the spine, the meadows); the waterfall and the caravan then move by their own remainders
+SHIFT = (2, -6)
+
+ONRAC_W = ((-110, -128), (-98, -136), (-84, -138), (-70, -132), (-62, -122), (-62, -110), (-66, -100), (-68, -94),
          (-71, -90), (-73, -82), (-80, -73), (-92, -70), (-104, -74), (-114, -80), (-122, -92), (-124, -106),
          (-120, -120))
+ONRAC = moved(ONRAC_W, SHIFT)
+# pass S1 (5.3.5, onrac - waterfall: FF1 59 steps, entered from the south): the stream from the falls' ledge runs
+# south, then east down its walled valley to the downs north-east of Onrac (world cells); the falls' airship landing
+# lies beyond the valley's mouth, more than the hike floor from Onrac
+R_WATERFALL = ((49, 23), (49, 31), (50, 33), (55, 35), (60, 34), (66, 36), (71, 37))
 # the region's map checks on its raster (map_checks_region): every door leaves by one cell. Today's `river_check` and
 # `min_blob` are not carried: the generated rivers rise in snow and taiga (the generator's hydrology; `routes`
 # guards R-waterfall), the ledge is 2 sand cells by design (NW-4), and a raster's shared chunks hold other regions' cells
@@ -41,23 +52,31 @@ def spec() -> RegionSpec:
     from water import world_water_nw as NW
     return RegionSpec(
         region="water",
-        continents=[Continent("onrac", "water", ONRAC, fjord=1.6)],
-        ridges=[Ridge(((-90, -132), (-88, -116), (-86, -100), (-89, -84)), 1.1, 3.8, "Onrac's spine"),
-                Ridge(((-114, -96), (-106, -84)), 0.6, 2.5, "the caravan's hills")],
-        sea_discs=[SeaDisc((-66, -83), 4.5)],
-        routes={"R-waterfall": ((-76, -118), (-75, -110), (-74, -100), (-72, -92), (-69, -86))},
-        isles=[IsleField((-98, -46), 16, 9, 105)],
-        climate=[ClimateHint("arid", (-103, -100), 16),
-                 ClimateHint("cold", (-74, -93), 10),     # NW2-T (D-NW2-8): taiga over the meadows east of the spine
-                 ClimateHint("warm", (-102, -98), 6)],    # ... and the caravan's dunes kept out of it
-        sites=sites("water", {"wat_caravan": (2, 2)}),   # the camp at the dunes' edge (inside the +-2 window)
+        continents=[Continent("onrac", "water", ONRAC, fjord=1.6, knobs={"grow": 9.0})],
+        ridges=[Ridge(moved(((-90, -132), (-88, -116), (-86, -100), (-89, -84)), SHIFT), 1.1, 3.8, "Onrac's spine"),
+                Ridge(moved(((-114, -96), (-106, -84)), SHIFT), 0.6, 2.5, "the caravan's hills")],
+        sea_discs=[SeaDisc(moved(((-66, -83),), SHIFT)[0], 4.5)],
+        routes={"R-waterfall": tuple(at(x, y) for x, y in R_WATERFALL)},
+        isles=[IsleField(moved(((-98, -46),), SHIFT)[0], 16, 9, 105)],
+        climate=[ClimateHint("arid", moved(((-103, -100),), SHIFT)[0], 16),
+                 ClimateHint("cold", moved(((-74, -93),), SHIFT)[0], 10),     # NW2-T (D-NW2-8): taiga east of the spine
+                 ClimateHint("warm", moved(((-102, -98),), SHIFT)[0], 6),     # ... and the caravan's dunes kept out of it
+                 ClimateHint("arid", at(24, 47), 14), ClimateHint("warm", at(24, 47), 14)],   # S1: the dunes at the camp
+        sites=sites("water", {"wat_caravan": (2, 2), "wat_onrac": (2, 0)}),   # the camp at the dunes' edge (inside the +-2 window)
         towns=("wat_onrac",),
         spots=[SpotDef("wat_s_onrac", "wat_onrac", (0, 0), "land"),
                *(SpotDef(name, site, off, "landing") for name, site, off in NW.HIKES),
-               SpotDef("wat_s_seam_nw", "wat_onrac", (-64, -66), "dock")],     # WR: at sea by the corner
+               SpotDef("wat_s_seam_nw", "wat_onrac", (-53, -46), "dock")],     # WR: at sea by the corner (world (3, 3))
         hikes=[Hike(site, name) for name, site, _off in NW.HIKES],     # NW2-W (7): the three hikes
         north=("wat_onrac", "wat_waterfall", "wat_caravan"),
+        # pass S1 (5.3.5): the stream's valley walled from below the falls to the meadow, so the ledge is reached up
+        # the whole stream by canoe (FF1: the falls reached up the river from Onrac, entered from the south)
+        gorges=[Gorge("R-waterfall", 3, -8, "wat_waterfall", "S21")],
+        approaches=[Approach("onrac-waterfall", "wat_waterfall", "wat_onrac", ("canoe", "walking"), "S", 59, 1.69,
+                             ("R-waterfall", "Onrac's spine"),
+                             "up the walled stream from Onrac's meadow to the falls' ledge")],
         ledges=("wat_waterfall",),           # NW-4: the cave mouth is a ledge on R-waterfall, reached by canoe only
+        dry=[DryDisc(at(63, 60), 7.0, fill=True)],    # pass S1: no pond on the chunk line south-east of Onrac (G-NW3)
     )
 
 

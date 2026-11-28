@@ -12,8 +12,9 @@
   (`stubs`, 3.10: a dead end must be a gate, door, entrance, bridge or TOMB_END cell itself, not one cell off);
 - every pin cell has its material (`pins`: the entrances walkable, the gap rows Water, the gate cells, the jetty and
   the footbridges bridge `=`, Pravoka's dock Water).
-`walks`: the four act-1 walks within +-10 % of today's (3.6.3's feel table; today's figures are derived from today's
-ground into the pins, `TODAY_WALKS`), BFS on the new world.
+`walks`: the four act-1 walks of FF1 (pass S1, D-S3: FF1's figures replace pass W's +-10 % promise), each within
+its window of `assets/data/ff1-travel.yaml` (`FF1_WALKS`: the walk from Cornelia's south-gate arrival, or Pravoka's
+gate arrival, to the door beside the target's arrival, the bridge patch open), BFS on the new world.
 Cells come from `a1/world_a1_pins.py` (Cornelia-relative): world = `spec.world(rel)`.
 """
 from __future__ import annotations
@@ -114,15 +115,15 @@ def act1(g: np.ndarray, meta: dict, trans: list[dict] | None = None, gates: list
 
 
 def walks(g: np.ndarray, meta: dict) -> dict:
-    gate = W(P.BRIDGE_GATE)
+    from worldgen.gates_ff1 import TARGETS, window
+    import yaml
+    tol = yaml.safe_load(Path(TARGETS).read_text())["tolerance"]
     E = {e: W(c) for e, c in P.ENTRANCES.items()}
-    rows = [("south gate -> bridge gate", E["cornelia"], gate, False),
-            ("Cornelia -> Temple door", E["cornelia"], E["temple"], False),
-            ("bridge -> Pravoka gate", gate, E["a1_pravoka"], True),
-            ("bridge -> Matoya's door", gate, E["a1_matoya"], True)]
-    h_on, h_off = with_patches(g, meta), with_patches(g, meta, bridge=False)
-    new = {n: int(bfs_dist(walk(h_on if br else h_off), [a])[b[1], b[0]]) for n, a, b, br in rows}
-    out = {n: {"today": P.TODAY_WALKS[n], "new": new[n],
-               "ratio": round(new[n] / P.TODAY_WALKS[n], 3) if new[n] >= 0 else None} for n in new}
-    ok = all(v["ratio"] is not None and WALK_BAND[0] <= v["ratio"] <= WALK_BAND[1] for v in out.values())
-    return {"ok": ok, **out}
+    h_on = with_patches(g, meta)
+    out = {}
+    for n, (a, b, ff1) in P.FF1_WALKS.items():
+        d = int(bfs_dist(walk(h_on), [E[a]])[E[b][1], E[b][0]])
+        steps = d + 1 if d >= 0 else None             # the arrival -> its door, one step
+        lo, hi = window(ff1, tol)
+        out[n] = {"ff1": ff1, "new": steps, "window": [lo, hi], "ok": steps is not None and lo <= steps <= hi}
+    return {"ok": all(v["ok"] for v in out.values()), **out}

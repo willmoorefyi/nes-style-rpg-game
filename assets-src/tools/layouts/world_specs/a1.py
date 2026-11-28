@@ -19,34 +19,37 @@ from a1 import world_a1_pins as P
 from world_api import CORNELIA_NW, WORLD_W
 
 from worldgen import spec as S
-from worldgen.bundle import (Barrier, ClimateHint, Continent, Corridor, Dock, InlandSea, IsleField, RegionSpec, Ridge,
-                             Road, SeaLine, SpotDef, Template, WallLine)
+from worldgen.bundle import (Approach, Barrier, ClimateHint, Continent, Corridor, Dock, DryDisc, InlandSea, IsleField, RegionSpec,
+                             Ridge, Road, SeaLine, SpotDef, Template, WallLine)
 
-EXT_A1 = ((-25, -34), (-26, -40), (-28, -47), (-28, -50), (-20, -47), (-12, -52), (-2, -50), (6, -54),
-          (14, -50), (22, -53), (30, -47), (38, -49), (45, -45), (49, -41), (47, -34), (30, -31), (0, -31),
+# pass S1 (5.3.3): act 1 redrawn at FF1's offsets (never scaled): the temple arm (Cornelia's land north of the old
+# sound, the temple at (-22, -39)) west of the channel, the mainland east of it (Matoya (16, -45) behind the north
+# shore ridge, Pravoka (58, -12) on the Aldi's new north-east arm); the mainland's north coast reaches past Matoya
+EXT_A1 = ((-25, -34), (-26, -40), (-28, -47), (-28, -52), (-20, -51), (-12, -54), (-2, -55), (6, -57),
+          (14, -57), (22, -56), (30, -52), (38, -52), (45, -48), (49, -41), (47, -34), (30, -31), (0, -31),
           (-26, -31))
 # NW2-E (docs/NW2_EDITS_PLAN.md 5): the mainland east of the Duergar range, a fjord-free field beside EARTH's lobe so
 # the owner line follows the range's crest (EXT_A1's fjord warp folds there, so it is trimmed east of the crest)
 DUERGAR_EAST = ((-32, -47), (-22, -47), (-22, -32), (-29, -30), (-32, -32))
-W_EAST = ((48, -42), (51, -36), (48.5, -30), (51, -24), (48.5, -18), (51.5, -12), (49, -6), (51.5, 0), (49, 6),
-          (51.5, 12), (49, 18), (50.5, 24), (45, 30), (34, 35), (24, 36))
+# pass S1: Pravoka's range, the Aldi's east wall, moved east with Pravoka (FF1's offset): from the mainland's
+# north-east corner (R1's east end) south to the Aldi's south-east corner, where FIRE's land meets it
+W_EAST = ((68, -29), (69, -22), (68, -15), (70, -8), (69.5, -1), (69, 6), (68, 13), (69, 20), (69, 32))
 RIDGES = (
-    Ridge(((-36, -44), (-24, -46), (-12, -44)), 0.8, 2.6, "mainland north-west downs"),
-    Ridge(((8, -48), (20, -47), (30, -42), (38, -40)), 0.85, 2.8, "mainland north-east ridge"),
-    Ridge(((50, -30), (54, -28)), 0.8, 1.6, "W_east spur"),
-    Ridge(((51, -6), (54.5, -3)), 0.8, 1.6, "W_east spur"),
-    Ridge(((50, 18), (54, 20)), 0.8, 1.6, "W_east spur"),
+    Ridge(((-30, -50), (-20, -53), (-12, -51)), 0.8, 2.6, "the arm's north downs"),
+    Ridge(((30, -46), (38, -46), (44, -42)), 0.85, 2.8, "mainland north-east ridge"),
 )
-OUTER_FJORD = SeaLine(((56.5, -52), (56.5, -30), (56, -10), (56.5, 10), (56, 27)), 2.8, fjord=True, keep_wall="W_east")
-ALDI = ((-42, -26), (-30, -28), (-27, -22), (-27, -12), (-26, 0), (-20, 12), (0, 12), (16, 8), (20, -2), (32, -4),
-        (36, -16), (39, -20), (46, -20), (46, 30), (36, 31), (22, 32), (8, 31), (-6, 30), (-8, 34), (-15, 34),
-        (-18, 30), (-30, 25), (-38, 19), (-43, 10), (-43, 0), (-43, -14))
+# pass S1: the western channel (the ocean between the mainland and FIRE's Frost Shore); NW's outer fjord east of
+# W_east is gone (FIRE's land stands against the moved wall)
+OUTER_FJORD = SeaLine(((55.5, -58), (55.5, -40), (55.5, -31)), 2.8, fjord=True, keep_wall="W_east")
+ALDI = ((-42, -26), (-33, -28), (-32, -22), (-32, -12), (-28, 0), (-20, 12), (0, 12), (16, 8), (20, -2), (32, 3),
+        (44, 3), (52, 3), (58, 1), (65, -1), (68, 2), (68, 36), (56, 37), (46, 36), (36, 34), (22, 32), (8, 31), (-6, 30),
+        (-8, 34), (-15, 34), (-18, 30), (-30, 25), (-38, 19), (-43, 10), (-43, 0), (-43, -14))
 # 2.4 rule 4b: the walks of S0-S3 (Cornelia -> the bridge, the temple; the north shore -> Pravoka, Matoya)
 CORRIDORS = (
     Corridor("a1_bridge", ("cornelia", P.BRIDGE_FOOT)),
-    Corridor("a1_temple", ("cornelia", (-6, -5), "temple")),
-    Corridor("a1_pravoka", ("north_shore", (9, -22), (24, -23), (32, -18), (34, -14), "a1_pravoka")),
-    Corridor("a1_matoya", ("north_shore", (-4, -25), (-12, -31), "a1_matoya")),
+    Corridor("a1_temple", ("cornelia", (-6, -5), (-11, -14), (-15, -25), (-20, -33), "temple")),
+    Corridor("a1_pravoka", ("north_shore", (9, -22), (24, -23), (31, -20), (32, -6), (40, -6), (50, -8), "a1_pravoka")),
+    Corridor("a1_matoya", ("north_shore", (17, -23), (17, -30), (28, -31), (29, -36), (16, -37), "a1_matoya")),
 )
 
 
@@ -77,7 +80,10 @@ def template() -> Template:
         road_keep=((0, 0), 0.0),                          # no road of today is kept: all are routed
         icons=tuple(S.world(q) for q in P.CITY_ICON + P.PRAVOKA_ICON + P.TEMPLE_ICON),
         exempt=tuple(S.world(q) for q in P.BRIDGE_PATCH + P.FOOTBRIDGE + P.JETTY),
-        bridge=tuple(S.world(q) for q in P.BRIDGE_PATCH), seed_cell=S.world(P.ALDI_SEED))
+        bridge=tuple(S.world(q) for q in P.BRIDGE_PATCH), seed_cell=S.world(P.ALDI_SEED),
+        named={n: [S.world((x, y)) for x0, y0, x1, y1 in rs for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)
+                   if P.TEMPLATE[y - P.TEMPLATE_AT[1]][x - P.TEMPLATE_AT[0]] == "m"]
+               for n, rs in P.A1_WALLS.items()})
 
 
 def spots() -> list[SpotDef]:
@@ -92,7 +98,8 @@ def spec() -> RegionSpec:
         ridges=list(RIDGES),
         barriers=[Barrier("spine", tuple(P.SPINE), base=1.6, rn=0.8, warped=False)],
         walls=[WallLine("W_east", W_EAST, wobble=0.5)],
-        sea_lines=[OUTER_FJORD],
+        # pass S1: the channel between the temple arm and the mainland, forced open from the bridge bay to the north sea
+        sea_lines=[OUTER_FJORD, SeaLine(((-6, -24), (-6, -50), (-6, -72)), 1.4)],
         inland_seas=[InlandSea("aldi", ALDI)],
         isles=[IsleField((-36, 2), 3, 1, 102), IsleField((-6, 23), 3, 1, 103)],
         climate=[ClimateHint("mild", (2, -6), 26)],
@@ -104,6 +111,18 @@ def spec() -> RegionSpec:
         spots=spots(),
         template=template(),
         barrier_seeds={"spine": ("cornelia", ("a1_pravoka",), True, True)},
+        dry=[DryDisc((33, -3), 6.0)],
+        approaches=[Approach("cornelia-temple", "temple", "cornelia", ("walking",), "S", 65, 1.07,
+                             ("a1_temple_hollow",), "up the temple arm to the hollow, opened to the south"),
+                    Approach("cornelia-pravoka", "a1_pravoka", "cornelia", ("walking",), "W", 104, 1.49,
+                             ("spine", "a1_spur", "a1_pravoka_scarp"), "over the bridge (the spine closes the peninsula),"
+                             " along the north shore, round the spur's foot and the scarp to the harbour, from the west"),
+                    Approach("cornelia-matoya", "a1_matoya", "cornelia", ("walking",), "S", 83, 1.36,
+                             ("a1_vale_wall", "a1_matoya_cliffs"), "through the ridge's pass, round the vale wall "
+                             "and up into Matoya's cliffs from the south"),
+                    Approach("pravoka-matoya", "a1_matoya", "a1_pravoka", ("walking",), "S", 109, 1.45,
+                             ("a1_north_shore_ridge", "a1_vale_wall"), "back round the spur to the ridge's pass, "
+                             "then the vale to Matoya's cliffs from the south")],       # pass S1: no river along the spine's foot under the spur (the way east)
     )
 
 

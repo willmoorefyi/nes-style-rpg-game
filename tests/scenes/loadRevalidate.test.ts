@@ -69,7 +69,7 @@ function game() {
 
 /** Choose slot 1 and answer Yes (from the title: the prompt starts on Yes). */
 function loadSlot(g: ReturnType<typeof game>): LoadScene {
-  const scene = new LoadScene(g as unknown as Game, maps);
+  const scene = new LoadScene(g as unknown as Game, maps, async () => null);   // the NW2 path alone (no S1 sites)
   scene.enter();
   scene.openedFromTitle();
   const press = (a: string): void => { g.pressed.add(a); scene.update(1); g.pressed.clear(); };
@@ -138,8 +138,8 @@ describe('loadRevalidate: LoadScene checks a v4 save on the NW2 world', () => {
     expect(g.pendingNotice).toBeNull();
   });
 
-  it('a v5 save loads at once, with no map read', () => {
-    stored(5, 'overworld', entrance(world(), 'fir_ice'), ['BIKKE_DEFEATED'], [], []);
+  it('a v6 save (pass S1) loads at once, with no map read', () => {
+    stored(6, 'overworld', entrance(world(), 'fir_ice'), ['BIKKE_DEFEATED'], [], []);
     const g = game();
     const scene = loadSlot(g);
     expect(scene.busy).toBe(false);

@@ -35,7 +35,8 @@ from worldgen import gates  # noqa: E402
 from worldgen import spec as S  # noqa: E402
 from worldgen.geom import components, flood  # noqa: E402
 
-LIGHTHOUSE = (194, 140)              # world cell of the icon's top-left (its 2x3 cells all rock, Water to the west)
+LIGHTHOUSE = (211, 140)              # world cell of the icon's top-left (its 2x3 cells all rock, Water to the west);
+#                                      pass S1: on W_east's west face across Pravoka's harbour (moved with Pravoka)
 # today's map-level tables of act 1 (world_a1.py): the encounter rate and the backdrops of the fields
 ENCOUNTER_RATE = {"min": 10, "max": 22}
 DEFAULT_BACKDROPS = {"default": "grassland", "terrain": {"forest": "forest", "desert": "shoreline", "swamp": "swamp",

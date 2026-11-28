@@ -20,7 +20,9 @@ describe('ff1_legs (source) and legSteps (compiled) agree', () => {
     const root = process.cwd();
     const ctx = createQuestContext(loadQuestWorld({ root }));
     const off: string[] = [];
-    for (const leg of loadTravelTargets(root).legs) {
+    const t = loadTravelTargets(root);
+    const exempt = new Set(t.exceptions.map((e) => e.leg));   // pass S1: a ruled exception is report-only (Melmond -
+    for (const leg of t.legs.filter((l) => !exempt.has(l.id))) {   // Crescent's verifier way crosses the seam)
       const ts = legSteps(ctx, leg).steps;
       const p = py[leg.id];
       if (ts === null || p === null || p === undefined) { off.push(`${leg.id}: ts ${ts}, py ${p}`); continue; }

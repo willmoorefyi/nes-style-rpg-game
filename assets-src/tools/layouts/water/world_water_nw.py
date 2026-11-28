@@ -15,8 +15,8 @@ offsets today's world (`world_water_sites.py`, `world_water_land.py`) uses, so t
 - the caravan (`wat_caravan`): the 2x2 tent above the arrival, its top row on a rock outcrop, the crate west of the
   door (so the door has one way out) and the oasis signpost (today's dirt track is left out: on the NW world
   every road tip must be a door or a listed end, `road_check.no_stubs` and act 1's `stubs` check);
-- the cairn: on the first grass bank of R-waterfall at least CAIRN_FROM rows below the ledge (where the gorge opens
-  into Onrac's meadow, the canoe launch); the sea-stacks: 2x2 rock in open WATER sea, each with a ring of water.
+- the cairn: on the first grass or taiga bank of R-waterfall at least CAIRN_FROM rows below the ledge (pass S1: where
+  the walled stream opens onto the downs north-east of Onrac, the canoe launch); the sea-stacks: 2x2 rock in open WATER sea, each with a ring of water.
 
 Ground stamps touch only WATER's own cells (asserted).
 """
@@ -41,13 +41,14 @@ CLEAR_OFF = (-2, 0)              # kept clear of Onrac's dressing (NW's landing 
 # NW2-W (docs/NW2_EDITS_PLAN.md 7; K 25, U 50): the hikes' landings, rel their sites (spot, site, offset). Onrac and
 # the caravan share the south-coast meadow (Q14), the waterfall's lies on the east downs (foot+canoe); re-measured on
 # NW2-T's ground: d 34 / 35 / 35 steps, floor 30 (the `hikes` line is the authority)
-HIKES = (("wat_s_onrac_airship", "wat_onrac", (-14, 16)), ("wat_s_caravan_airship", "wat_caravan", (7, 28)),
-         ("wat_s_waterfall_airship", "wat_waterfall", (15, 20)))
+HIKES = (("wat_s_onrac_airship", "wat_onrac", (-14, 16)), ("wat_s_caravan_airship", "wat_caravan", (19, 21)),
+         ("wat_s_waterfall_airship", "wat_waterfall", (30, 14)))     # pass S1: beyond the walled stream's mouth
 OUTCROP = [(x, y) for y in (-3, -2) for x in range(-1, 3)]   # rock under the tent's top row, rel the arrival
 CRATE_OFF = (-1, -1)             # west of the tent's door
 POST_OFF = (5, 0)                # the oasis signpost, rel the arrival
 CAIRN_FROM = 6                   # the cairn: first grass bank of R-waterfall this many rows below the ledge
 STACKS = [(-1, 23), (3, 20), (7, 22), (11, 19)]       # sea-stacks (top-left), rel Onrac's gate: the bay's mouth
+STACK_DY = 12                    # pass S1: the stacks' row may move this many cells south to find the open sea
 
 
 def _add(c: Cell, d: Cell) -> Cell:
@@ -73,7 +74,19 @@ class Places:
         self.tent, self.tent_door = (cx, cy - 2), (cx, cy - 1)
         self.crate, self.post = _add(self.camp, CRATE_OFF), _add(self.camp, POST_OFF)
         self.cairn = self._cairn()
-        self.stacks = [_add(self.gate, d) for d in STACKS]
+        self.stacks = self._stacks()
+
+    def _stack_ok(self, x: int, y: int) -> bool:
+        return all(self.ch((x + i, y + j)) == "o" and self.mine[y + j, x + i] for j in range(-1, 3) for i in range(-1, 3))
+
+    def _stacks(self) -> list[Cell]:
+        """The sea-stacks at STACKS off Onrac's gate, the row moved south by the fewest cells (at most STACK_DY) that
+        puts every stack in open WATER sea (pass S1: the k-scaled coast)."""
+        for dy in range(STACK_DY + 1):
+            cells = [_add(self.gate, (dx, sy + dy)) for dx, sy in STACKS]
+            if all(self._stack_ok(x, y) for x, y in cells):
+                return cells
+        return [_add(self.gate, d) for d in STACKS]
 
     def ch(self, c: Cell) -> str:
         return str(self.g[c[1], c[0]])
@@ -89,8 +102,8 @@ class Places:
         for x, y in route:
             if y < self.ledge[1] + CAIRN_FROM:
                 continue
-            for c in ((x - 1, y), (x + 1, y)):
-                if self.ch(c) == "." and c not in on and self.mine[c[1], c[0]]:
+            for c in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):    # pass S1: the mouth runs east-west
+                if self.ch(c) in ".t" and c not in on and self.mine[c[1], c[0]]:
                     return c
         raise AssertionError("WATER: no grass bank on R-waterfall below the gorge for the cairn")
 

@@ -166,13 +166,16 @@ describe('NW-R ELF: Elfland on the NW world source', () => {
     expect([[w.x, w.y], [w.x, w.y + 1]].some(([x, y]) => DIRS.some(([dx, dy]) => g[y + dy][x + dx] === ','))).toBe(true);
   });
 
-  it('Elfheim-keep and Elfheim-marsh walk at most 2.5x their straight line; the dwarves are off the arm on foot', () => {
+  // pass S1 (5.3.5): FF1's approach rules gate both walks (their windows: the keep 65-89, the marsh 87-117, round the
+  // fen wall; `world.py`'s `approaches`), superseding the 2.5 x Euclidean detour
+  it('Elfheim-keep and Elfheim-marsh walk inside FF1\'s windows; the dwarves are off the arm on foot', () => {
     const d = bfs([E.elf_elfheim], walk);
-    for (const k of ['elf_keep', 'elf_marsh']) {
+    for (const [k, lo, hi] of [['elf_keep', 65, 89], ['elf_marsh', 87, 117]] as const) {
       const [x, y] = E[k];
       const path = d.get(`${x},${y}`);
       expect(path, k).toBeDefined();
-      expect(path!, k).toBeLessThanOrEqual(2.5 * Math.hypot(x - E.elf_elfheim[0], y - E.elf_elfheim[1]));
+      expect(path! + 1, k).toBeGreaterThanOrEqual(lo);     // the arrival -> its door
+      expect(path! + 1, k).toBeLessThanOrEqual(hi);
     }
     // NW2-E (docs/NW2_EDITS_PLAN.md 5): the hall moved north of the canal, so even with the canal shut (its saddle
     // walkable) the keep's arm does not walk to it (duergar_south)

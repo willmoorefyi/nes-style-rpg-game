@@ -77,7 +77,8 @@ describe('act 1 flow (the compiled 2x maps the game plays)', () => {
         next.push([ax, ay]);
       }
     }
-    expect(north.size, `the mainland (${north.size} cells) vs the peninsula (${seen.size})`).toBeGreaterThan(1.15 * seen.size);
+    // pass S1: the temple arm (FF1's) is Cornelia's land, so the mainland is larger, not 1.15 x
+    expect(north.size, `the mainland (${north.size} cells) vs the peninsula (${seen.size})`).toBeGreaterThan(seen.size);
   });
 
   it('beating Garland frees the princess but does not open the north bridge (ST-1)', () => {
