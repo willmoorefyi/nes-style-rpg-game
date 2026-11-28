@@ -1,6 +1,6 @@
-# Steps and encounters to FF1 (pass S1) — plan, rev 5 (user rulings 2026-11-28)
+# Steps and encounters to FF1 (pass S1) — plan, rev 6 (user rulings 2026-11-28)
 
-Status: **Momus OKAY (rev 5, 4/5)**; its three minor notes applied. Rev 4 folded in the user's rulings of 2026-11-28 (section 10) and adds the route rules (5.3.5); rev 3 was **Momus OKAY (4/5)** after rev 1 (REJECT, 7 blocking) and rev 2 (REJECT, 1 blocking); every finding fixed, lists at the end; rev 3's two notes applied. Branch `steps-ff1`, re-cut from `mainline` f191ba48 (`class-copynote` in). S1-0 (no game
+Status: **Momus OKAY (rev 6 amendment; rev 5 4/5)**; its three minor notes applied. Rev 4 folded in the user's rulings of 2026-11-28 (section 10) and adds the route rules (5.3.5); rev 3 was **Momus OKAY (4/5)** after rev 1 (REJECT, 7 blocking) and rev 2 (REJECT, 1 blocking); every finding fixed, lists at the end; rev 3's two notes applied. Branch `steps-ff1`, re-cut from `mainline` f191ba48 (`class-copynote` in). S1-0 (no game
 change) runs on it; S1-1 onward is based on `mainline` after `equip-ff1` lands (the integrator names the commit), and
 S1-0's figures are re-measured on that base before S1-1.
 
@@ -27,7 +27,7 @@ Success (all measured by committed tools, section 3):
   countdown is gone.
 - **S-3 Balance.** `npm run quest -- --strict` OK; each boss's curve level (and each boss-less stage's end level)
   within its band and within ±0.5 of its base level (`docs/steps_ff1_base.json`, 4.4); every stage's start gold within
-  ±15 % of the base and (d3), (e), (f) OK; every `grind` in [1.0, cap] in 0.5 steps, cap 7.0 (D-NW2-10, the 2026-11-17 cap) or a stage's ruled `grindCap` (D-S12);
+  ±15 % of the base and (d3), (e), (f) OK; every `grind` >= 1.0 in 0.5 steps, no upper cap (ruled 2026-11-28, D-S12);
   the balance tests re-measured or kept per 5.6.
 - **S-4 Gates.** The world-change gates of AGENTS.md in S1-3, every tranche's agent gates, and the integrator gates
   once per merge batch (section 6).
@@ -43,14 +43,14 @@ S1-2 or S1-3 starts. The rest are the plan's, open to veto at review.
 | D-S2 | FF1's chances (table 4.3): world on foot and by canoe 10, by ship 3, airship 0; dungeon floors 8; Sky Castle 5F 24; the Temple of the Past fiend floors 9 / 10 / 11 / 12; no battles in the Western Keep (FF1's Northwest Castle), towns, castles, Sea Shrine B1, the Chaos floor, Matoya's, the Sage's and the Dwarves' caves; the Waterfall cave and the Giant's tunnel get battles (8). The canoe's mode multiplier goes from 0.5 to 1.0 (FF1 rolls rivers at the land chance); the ship's sea zones carry 3. **Ruled 2026-11-28**: the Western Keep has no random battles. |
 | D-S3 | Travel targets are FF1's steps: legs and dungeon story / full-clear routes within 0.85-1.15x FF1 (±6 steps for an FF1 figure under 40); dungeon walkable cells at least 0.8x FF1; chests at least FF1's count minus max(1, 10 %). No dungeon's cell count shrinks and no chest is removed (the Temple of the Past keeps its 20, the Western Keep its 4): a dungeon whose story is too long (Western Keep 59 against 17-29, Mirage + Sky 397 against 292-394) shortens its story path by re-layout at equal or larger area. **Ruled 2026-11-28**: this replaces act 1's "walks within ±10 % of pass W" promise (`TODAY_WALKS`) and the pass-W act-1 pin comparisons with FF1's figures. |
 | D-S4 | The world moves to FF1's scale and offsets (5.3): `S_STAR` 0.86 -> 1.0; every region spec's Cornelia-relative geometry is scaled by k = 1 / 0.86 about Cornelia (5.3.1); the anchors take FF1's real offsets (table 5.3.2) except those ruled otherwise (the NW2 rulings D-NW2-5 for the dwarves and the Ice Cavern; Bahamut / Cardia and Sarda keep their places, ruled 2026-11-28; Lufenia moves to FF1's offset, ruled 2026-11-28). Fit band [0.75, 0.95] -> [0.95, 1.05]; `distanceExempt` cornelia-temple removed. |
-| D-S5 | Exploration in the curve model stays "each walkable cell of a map once, the first time it is entered" (INT-W2c, variant A). Variant B (exploration = the map's clear tour, 3.2) is used only for maps named by a user ruling from S1-0's feasibility stop (5.5 (f)). |
+| D-S5 | **Ruled 2026-11-28 (variant M)**: exploration in the curve model is "each walkable cell of a map once, the first time it is entered" (INT-W2c), except for the maps of the Marsh Cave, the Waterfall cave, the Sea Shrine and Mirage + Sky Castle, whose exploration is their clear tour (3.2: every chest, stair and the goal, per section): `quest.yaml` gets a top-level `exploreTour: [map globs]` read by `questExplore` (the tour's steps x the cell's chance instead of the cell count). S1-1 adds the mechanism with an empty list (neutral); S1-4a (the Marsh Cave), S1-4e (the Waterfall cave, the Sea Shrine) and S1-4f (Mirage + Sky) add their maps when they re-author them. |
 | D-S6 | `world_balance.py`'s step-mean factors are retired: `STEP_FACTOR` and `CAP` go; `apply` writes each zone's `encounterChance` (3 for a `modes: [ship]` zone, else 10; the world default 10). The balance levers are `grind` and geometry, plus the ruled fallbacks of 5.5. |
 | D-S7 | Saves: a new `SAVE_VERSION` = the base's + 1, appended to `ACCEPTED_VERSIONS`; earlier versions are relocated by 5.7 (world-map party, every parked vehicle, interior cells), after the NW2 revalidation for v4 and the D-NW8 reset for v1-v3 as today. |
 | D-S8 | Step time unchanged (walk 200 ms per cell; FF1's is 267 ms; ship and airship already match FF1's 133 / 67 ms). **Ruled 2026-11-28**: no walk-speed change. |
 | D-S9 | Cardia Deep (pass CD, user-approved village) keeps its layout; its warrens roll the dungeon chance 8 (FF1's Bahamut cave has no battles; the warrens are this game's own). Exempt from the dungeon windows. |
 | D-S10 | No minimum gap after a battle (FF1 has none; option O-6). |
 | D-S11 | The `land` band of `world.py` moves from [26,000, 31,800] to [33,000, 40,000] (scaling the land by k gives about 27,000 x k² = 36,500 cells). **Ruled 2026-11-28**: the land may grow, and FF1-style routing (mountains, rivers and other impassable ground forcing detours round landmarks) is added as gated route rules (D-S13, 5.3.5). |
-| D-S12 | **Ruled 2026-11-28** (balance fallback for the short stages S6, S10, S14 and any other short stage): raise the `grind` cap for the named stages rather than break FF1's rates or give the Keep battles (FF1 players grind before Astos and the dwarves). Representation: an optional per-stage `grindCap` in `quest.yaml` (default 7.0), allowed only on a stage whose entry carries a `grindCapRuling` string (the ruling's date and text). S1-1 changes `src/types/quest.ts` (`QuestStage.grindCap?: number`, `grindCapRuling?: string`), `src/core/schemaValidationQuest.ts` (the 1.0-7.0 check reads the stage's cap; `grindCap` without `grindCapRuling`, or below 7.0, is refused), `src/progression/questProofsLate.ts` (`GRIND_RANGE`'s upper end per stage) and `tests/progression/questLate.test.ts` (the two pinned cases plus a ruled-cap case and a cap-without-ruling case). The cap values come from S1-0's feasibility fit, reported with the extra fights they cost; the user confirms them once (that is the bound). After that confirmation the short branch of 5.5 step 3 applies (c) up to the confirmed cap without a further stop; a stage that would need more than its confirmed cap is a stop. Options (a) and (b) are ruled out (FF1 rates, no Keep battles). |
+| D-S12 | **Ruled 2026-11-28: no grind cap for now** ("lift all grinding caps for now"). S1-1 removes the 7.0 upper bound from `src/core/schemaValidationQuest.ts`, proof (d)'s `GRIND_RANGE` (`src/progression/questProofsLate.ts`) and `tests/progression/questLate.test.ts` (grind >= 1.0 and the 0.5-step grid stay); no `grindCap` field. The fitter picks whatever each stage needs (S1-0: S6 about 13.5, S10 about 12) and every tranche reports every grind it sets. |
 | D-S13 | **Route rules (ruled 2026-11-28)**: every leg of table 4.1 except Melmond - Crescent (exempt, ruled) and each FF1 approach named in 5.3.5 is a recorded `Approach` in its region's spec, gated by `world.py`'s `approaches` line and its verifier twin: the shortest path is FF1-length, enters the site from FF1's side (or the game's own side where 5.3.5 records it), and is forced by the named impassable barrier. |
 
 ## 2. Baseline (phase 1, at mainline 9b07bab7; re-measured on the base in S1-0)
@@ -60,7 +60,7 @@ S1-2 or S1-3 starts. The rest are the plan's, open to veto at review.
   `temple_approach` 13, `a1_aldi` 11.5 at sea); canoe x0.5; dungeons 12-22 (ToF, mean 17) to 18-30 (mean 24); Cardia
   warrens 24-36.
 - Curve (`curve.json`): 1,272.8 fights to Chaos (route 241.9, exploration 718.2, the rest grind); boss levels in 4.4.
-  S20 (Onrac, grind 7.0, at the cap) has no witness segment today (its walk is charged to neighbouring stages), so its
+  S20 (Onrac, grind 7.0) has no witness segment today (its walk is charged to neighbouring stages), so its
   grind is inert; S1-0 records which stage each world-map segment is charged to.
 
 ## 3. Tools (S1-0; committed, no FF1 data)
@@ -458,17 +458,17 @@ cells >= 473; the hour-keeper's `time_gate` to the past, the scripted Garland en
 ### 5.5 Balance re-fit (`scripts/grind-fit.ts`; every tranche, closed in S1-5)
 
 1. Run the curve on the tranche's data. For each stage in witness order, choose the `grind` in {1.0, 1.5, ..., cap}
-   (cap 7.0, or the stage's raised cap of D-S12)
+   (no upper cap, D-S12)
    that puts its point (boss level, or end level) closest to the base level; recompute and continue (earlier stages
    held).
 2. The tranche is accepted when, for every stage it owns (section 6) and every stage before them, the point is within
    ±0.5 of the base and the start gold within ±15 %, and `quest --strict` passes for every stage (bands, (d3), (e),
    (f)). Stages after the tranche's own may drift inside their bands; a later stage that leaves its band stops the
    tranche (step 3). S1-3 and S1-5 restore ±0.5 everywhere.
-3. **Stop** (report the figures, wait for a ruling) when a stage's best grind leaves it outside ±0.5 (short: even 7.0
-   is too low; surplus: even 1.0 is too high, or one 0.5 step jumps across the window), or its gold leaves ±15 %. The
+3. **Stop** (report the figures, wait for a ruling) when a stage's best grind leaves it outside ±0.5 (surplus: even
+   1.0 is too high, or one 0.5 step jumps across the window; a short stage raises its grind, D-S12), or its gold leaves ±15 %. The
    options, each an FF1 deviation or a ruling, chosen per stage by the user:
-   - short: (c) a higher grind cap for the named stage (D-S12, ruled: the default); (a) the Western Keep keeping
+   - short: the grind rises as far as needed (D-S12: no cap), so no short stop remains; (a) the Western Keep keeping
      battles and (b) the voyages keeping a chance above 3 are ruled out (FF1 fidelity);
    - surplus: (e) a dungeon chance below 8 for the named maps; (f) variant B exploration (the clear tour, D-S5) for
      the named maps;
@@ -476,7 +476,7 @@ cells >= 473; the hour-keeper's `time_gate` to the past, the scripted Garland en
 
 S1-0 runs the procedure on `--estimate` (3.4), on both variants, before any data change, and stops there with the
 carried figures if any stage would need a ruling: for each short stage the cap it needs and the extra fights over
-today's (grind x route fights), so the user confirms the caps knowing their cost (D-S12).
+today's (grind x route fights), reported with every grind (D-S12).
 
 ### 5.6 Balance tests
 
@@ -524,15 +524,15 @@ or `nonLoadBearing`. `--from-reset`, `test:full` and the full world determinism 
 | Tranche | Content | Owns stages | Failing-first test |
 |---|---|---|---|
 | **S1-0** Tools, base, feasibility | 3.1-3.4; `docs/steps_ff1_base.json`; the feasibility fit (5.5) on `--estimate`, its table appended here; ends by collecting the rulings of section 10 | - | `ff1Travel.test.ts` fixture cases; `selftest_gates.py` ff1 case |
-| **S1-1** Encounter engine | 5.1; 5.2 types, validators, compiler pass-through; no data change | - | `EncounterSystem.test.ts` per-step cases; the countdown-coupled assertions (about 54 lines: `stepsRemaining`, `setRate`, `restart`) rewritten; gate: `quest --strict --json` byte-equal to S1-0's |
+| **S1-1** Encounter engine | 5.1; 5.2 types, validators, compiler pass-through; the grind cap removed (D-S12); the `exploreTour` mechanism, empty (D-S5: its type in `src/types/quest.ts`, its schema in `schemaValidationQuest.ts`, a list of map globs each matching a map); no data change | - | `EncounterSystem.test.ts` per-step cases; the countdown-coupled assertions (about 54 lines: `stepsRemaining`, `setRate`, `restart`) rewritten; gate: `quest --strict --json` byte-equal to S1-0's |
 | **S1-2** Act-1 interiors | Temple of Fiends (`layouts/a1/temple.py`), Matoya's cave; chances 8 / 0 | S0, S3 | both dungeons' `enforce: true` |
 | **S1-3** The world (one compile) | 5.3 (transform, anchors, act 1, checks, the route rules 5.3.5), world and town chances, canoe 1.0, `world_balance` retired, saves 5.7, every leg of 4.1 enforced; grind re-fit of every stage to ±0.5 | S0-S31 (route) | `ff1_legs`, `approaches` and `walks` enforced (fail on the base world); `ff1Approaches.test.ts`; `worldSteps.test.ts`; `ff1LegsAgree.test.ts` |
-| **S1-4a** ELF | Western Keep (chance 0, story shortened at equal area), Marsh Cave B1-B3 | S5, S6 | their `enforce` |
+| **S1-4a** ELF | Western Keep (chance 0, story shortened at equal area), Marsh Cave B1-B3 (its maps into `exploreTour`) | S5, S6 | their `enforce` |
 | **S1-4b** EARTH | Cavern of Earth B1-B5, Giant's tunnel (+ table), Sage's cave (re-layout), Dwarf hall (re-layout, chests) | S10, S11, S12, S13 | idem |
 | **S1-4c** FIRE | Gurgu B1-B5, Ice Cavern B1-B3 | S15, S16 | idem |
 | **S1-4d** ORDEAL | Citadel 1F-3F; Cardia warrens chance 8 | S18, S19 | idem |
-| **S1-4e** WATER | Waterfall cave (+ table), Sea Shrine B1-B5 | S21, S24 | idem |
-| **S1-4f** WIND | Mirage 1F-3F, Sky Castle 1F-5F (5F 24; the story path shortened, the clear grown) | S27, S28 | idem |
+| **S1-4e** WATER | Waterfall cave (+ table), Sea Shrine B1-B5 (both into `exploreTour`) | S21, S24 | idem |
+| **S1-4f** WIND | Mirage 1F-3F, Sky Castle 1F-5F (5F 24; the story path shortened, the clear grown; all into `exploreTour`) | S27, S28 | idem |
 | **S1-4g** PAST | Temple of the Past (9-12, 8; floors added if the steps need them) | S30 | idem |
 | **S1-5** Close-out | the cumulative re-fit (5.5) on the merged data; balance tests 5.6; AGENTS.md (encounters, the world scale, `ff1-travel.yaml`, `npm run travel`, the temple script), `docs/PROGRESS.md` | all (±0.5 everywhere) | every entry `enforce: true` |
 
@@ -553,7 +553,7 @@ stage (5.5 step 2); S1-5 does. The integrator merges each as a batch (or neighbo
 
 | Id | Risk | Mitigation |
 |---|---|---|
-| R1 | The balance cannot reach ±0.5 within grind [1, cap] (phase 1 estimate: S6, S10, S14 short; S15+ surplus) | S1-0's carried feasibility fit on `--estimate` before any data change; the stop-and-rule options 5.5 (a)-(f) |
+| R1 | The balance cannot reach ±0.5 within grind >= 1.0 (phase 1 estimate: S6, S10, S14 short; S15+ surplus) | S1-0's carried feasibility fit on `--estimate` before any data change; the stop-and-rule options 5.5 (a)-(f) |
 | R2 | Act 1's redraw breaks play-tested act-1 content (scripted battles, spots, cutscene warps, the bridge cutscene) | names not cells everywhere (AGENTS rule); act-1 suites (`tests/quest/a1/`, the peninsula tests) in S1-3's touched tests; a browser walk of the act-1 previews (`act1_overworld`, the `r_*` field starts) with `?mute=1` |
 | R3 | The world compile fails late (determinism, seam, land band, art coverage, G-NW1 on clipped coasts) | `world.py --check` and `ff1_legs` first; the compile budget of 3 (section 6) |
 | R4 | The countdown-coupled assertions and seeded suites change numbers | S1-1 rewrites them with scripted rngs; seeded bounds re-measured or kept (5.6) |
@@ -584,8 +584,8 @@ stage (5.5 step 2); S1-5 does. The integrator merges each as a batch (or neighbo
 ## 10. Rulings (user, 2026-11-28)
 
 1. D-S3: yes, FF1's figures replace act 1's pass-W walk promise and the pass-W pin comparisons.
-2. D-S2: yes, the Western Keep has no random battles; D-S12: the short stages raise the grind cap (the cap reported by
-   S1-0's fit).
+2. D-S2: yes, the Western Keep has no random battles; D-S12: the grind cap is lifted (2026-11-28, "lift all grinding caps for now"); D-S5: variant M
+   ("yes count it").
 3. D-S8: no walk-speed change (200 ms kept).
 4. D-S11: yes, the land may grow (about 36,500 cells); and D-S13, FF1-style routing round landmarks as gated rules
    (5.3.5).
@@ -664,3 +664,10 @@ table unchanged (same grinds, levels, gold deltas within rounding).
 This is 5.5 step 3's stop: it needs the user's rulings on (1) the caps S6 13.5 and S10 12 (D-S12), and (2) variant
 B exploration for the four named dungeons (option (f)). The estimate's scalings are uniform per region and dungeon;
 S1-3 and S1-4 re-fit on the real geometry.
+
+## Rev 6 (user rulings 2026-11-28, after S1-0)
+
+"1. lift all grinding caps for now. 2. yes count it." D-S12 becomes no cap (the `grindCap` / `grindCapRuling`
+machinery of rev 5 is dropped: S1-1 removes the 7.0 bound instead); D-S5 becomes variant M (`exploreTour` in
+`quest.yaml`, filled by S1-4a / S1-4e / S1-4f). 5.5 step 3's short branch no longer stops; the surplus branch and the
+gold check still do.
