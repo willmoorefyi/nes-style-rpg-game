@@ -171,6 +171,9 @@ function referencedMaps(maps: ReadonlyMap<string, MapData>, cutscenes: ReadonlyM
 export function buildQuestWorld(input: QuestWorldInput): QuestWorld {
   const maps = new Map(input.maps.map((m) => [m.id, m]));
   const quest = resolveQuestPlaces(validateQuestData(input.quest), maps);
+  for (const g of quest.exploreTour ?? []) {   // pass S1 (D-S5): every exploreTour glob names a map
+    if (![...maps.keys()].some((id) => globMatch(id, g))) throw new Error(`quest.exploreTour: ${g} matches no map`);
+  }
   const cutscenes = new Map(input.cutscenes.map((c) => [c.id, c.steps ?? []]));
   const keyItems = new Set(input.items.filter((i) => i.type === 'key').map((i) => i.id));
   const consumed = new Set(CONSUMED_KEY_ITEMS);

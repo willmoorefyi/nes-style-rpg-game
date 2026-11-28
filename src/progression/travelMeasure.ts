@@ -11,7 +11,7 @@ import type { QuestContext } from './questProofs.js';
 import { closure } from './questProofs.js';
 import { route } from './questRoute.js';
 import { arrivalOf } from './questCatalog.js';
-import { encounterAt } from './questExplore.js';
+import { encounterAt, stepFights } from './questExplore.js';
 import { MODE_RATE } from './questCurve.js';
 
 export interface TravelTolerance {
@@ -48,10 +48,7 @@ export const inWindow = (v: number | null, w: [number, number]): boolean => v !=
 export function stepChance(map: MapData, x: number, y: number, mode: FieldMode): number {
   const enc = encounterAt(map, x, y, mode);
   if (!enc) return 0;
-  const zone = (map.encounterZones ?? []).find((z) => z.encounters === enc.table) as { encounterChance?: number } | undefined;
-  const chance = zone?.encounterChance ?? (map as { encounterChance?: number }).encounterChance;
-  const p = chance !== undefined ? chance / 256 : 1 / ((enc.rate.min + enc.rate.max) / 2);
-  return p * MODE_RATE[mode];
+  return stepFights(enc, MODE_RATE[mode]);
 }
 
 /** The late state: the closure's flags and items, every vehicle off the map but the leg's ship. */

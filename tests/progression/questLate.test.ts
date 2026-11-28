@@ -87,11 +87,15 @@ describe('questLate: each proof passes clean and fails on its RED variant', () =
     expect(msgs(proofBands(ctxOf((i) => { stage(i, 'S1').band = [5, 9]; })))).toEqual([expect.stringMatching(/^BAND S1 ogre L1\.\d outside \[5,9\]$/)]);
   });
 
-  it('(d) RED grind: a stage cannot declare its way into its band (the schema refuses it too)', () => {
-    expect(() => ctxOf((i) => { stage(i, 'S2').grind = 8; })).toThrow(/grind: expected 1.0-7.0/);
+  it('(d) RED grind: below 1.0 is refused (the schema too); no upper cap (pass S1, user ruling 2026-11-28)', () => {
+    expect(() => ctxOf((i) => { stage(i, 'S2').grind = 0.5; })).toThrow(/grind: expected >= 1.0/);
     const ctx = ctxOf();
-    ctx.world.stages.get('S2')!.grind = 8;
-    expect(msgs(proofBands(ctx))).toEqual(['BAND S2 grind 8 outside [1.0, 7.0]']);
+    ctx.world.stages.get('S2')!.grind = 0.5;
+    expect(msgs(proofBands(ctx))).toEqual(['BAND S2 grind 0.5 below 1.0']);
+    expect(() => ctxOf((i) => { stage(i, 'S2').grind = 13.5; })).not.toThrow();
+    const big = ctxOf();
+    big.world.stages.get('S2')!.grind = 13.5;
+    expect(msgs(proofBands(big)).filter((m) => m.includes('grind'))).toEqual([]);
   });
 
   it('(d) RED gold: the outpost\'s band stage starts below half its kit\'s price', () => {

@@ -1,3 +1,4 @@
+import type { EncounterOdds } from '../systems/encounterChance.js';
 import { Container } from 'pixi.js';
 import type { BakedMapArtQuestFields, EncounterZoneQuestFields, MapDataQuestFields, MapNPCQuestFields, RequiredFlagsField,
   SaveDataQuestFields } from './quest.js';
@@ -289,11 +290,10 @@ export interface EncounterRate {
 }
 
 /** A region of a map with its own table (and optionally rate); rects are inclusive [x0, y0, x1, y1]. */
-export interface EncounterZone extends EncounterZoneQuestFields {
+export interface EncounterZone extends EncounterZoneQuestFields, EncounterOdds {   // odds: pass S1's encounterChance
   id: string;
   rects: [number, number, number, number][];
   encounters: EncounterEntry[];
-  encounterRate?: EncounterRate;
 }
 
 /** A one-time scripted encounter placed at a specific map tile */
@@ -310,7 +310,7 @@ export interface ScriptedEncounter extends RequiredFlagsField {
   npc?: string;
 }
 
-export interface MapData extends MapDataQuestFields {
+export interface MapData extends MapDataQuestFields, EncounterOdds {
   id: string;
   /** Display name for the field HUD (no label when missing). */
   name?: string;
@@ -321,7 +321,6 @@ export interface MapData extends MapDataQuestFields {
   collision: number[];
   npcs: MapNPC[];
   transitions: MapTransition[];
-  encounterRate?: EncounterRate;
   encounters?: EncounterEntry[];
   /** Regional tables: the first zone containing the player's cell overrides `encounters` (and `encounterRate`). */
   encounterZones?: EncounterZone[];

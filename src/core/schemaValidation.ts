@@ -1,5 +1,5 @@
 import type { EnemyData, MapData, ShopData, StatBlock } from '../types/index.js';
-import { validateEncounterEntries, validateEncounterZones } from './encounterValidation.js';
+import { validateEncounterEntries, validateEncounterOdds, validateEncounterZones } from './encounterValidation.js';
 import { validateBossPhases, validateKeyItemGates, validateScriptedEncounters } from './mapValidators.js';
 import { validateEnemyAttack } from './schemaValidationFx.js';
 import { validateEnemyRoster } from './enemyRosterValidation.js';
@@ -264,6 +264,7 @@ export function validateMapData(data: unknown): MapData {
   if (data.camp !== undefined) assertType('MapData.camp', data.camp, 'boolean');
   if (data.name !== undefined) assertString('MapData.name', data.name);
   if (data.encounters !== undefined) validateEncounterEntries('MapData.encounters', data.encounters);
+  validateEncounterOdds('MapData', data);
   if (data.encounterZones !== undefined) {
     validateEncounterZones(data.encounterZones, data.width as number, data.height as number);
   }

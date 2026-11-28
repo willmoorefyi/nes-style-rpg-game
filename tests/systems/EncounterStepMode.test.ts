@@ -11,7 +11,7 @@ describe('EncounterSystem step mode (P2-01)', () => {
   function make() {
     const events = new EventBus();
     const sys = new EncounterSystem(events, () => 0);
-    sys.setRate({ min: 1, max: 1 });
+    sys.setChance(1);
     sys.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
     sys.setZones([walkZone, canoeZone]);
     const callback = vi.fn();

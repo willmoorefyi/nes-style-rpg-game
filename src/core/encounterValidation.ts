@@ -73,6 +73,17 @@ export function validateEncounterZones(value: unknown, width: number, height: nu
       }
     });
     validateEncounterEntries(`${p}.encounters`, zone.encounters);
-    if (zone.encounterRate !== undefined) validateRate(`${p}.encounterRate`, zone.encounterRate);
+    validateEncounterOdds(p, zone);
   });
+}
+
+/** A map's or zone's odds (pass S1, D-S1): `encounterChance` an integer 0-255 (out of 256) or the legacy
+ *  `encounterRate`, never both. */
+export function validateEncounterOdds(path: string, o: Record<string, unknown>): void {
+  if (o.encounterRate !== undefined) validateRate(`${path}.encounterRate`, o.encounterRate);
+  if (o.encounterChance === undefined) return;
+  if (!isInt(o.encounterChance) || o.encounterChance < 0 || o.encounterChance > 255) {
+    fail(`${path}.encounterChance`, 'expected an integer 0-255 (the chance out of 256)');
+  }
+  if (o.encounterRate !== undefined) fail(path, 'give encounterChance or encounterRate, not both');
 }

@@ -19,7 +19,7 @@ from map_graph import walkable
 MAX_FORMATION = 9                                   # EncounterTable.MAX_FORMATION (src/systems/EncounterTable.ts)
 ENEMIES_FILE = Path(__file__).resolve().parents[2] / "assets" / "data" / "enemies.yaml"
 # pass W (QUEST 3.4, WORLD 4.0.3; types/quest.ts EncounterZoneQuestFields): `modes` and the bestiary `name`
-ZONE_KEYS = {"id", "rects", "encounters", "encounterRate", "modes", "name"}
+ZONE_KEYS = {"id", "rects", "encounters", "encounterRate", "encounterChance", "modes", "name"}   # chance: pass S1
 FIELD_MODES = ("walking", "canoe", "ship", "airship")
 
 
@@ -84,6 +84,7 @@ def encounter_errors(src: dict, c) -> list[str]:
     """The map's `encounters` and its `encounterZones` (docs/FIX_PLAN_PENINSULA.md T4 §2.5)."""
     enemies = known_enemies()
     errors = table_errors("encounters", src["encounters"], enemies) if "encounters" in src else []
+    errors += chance_errors("map", src)
     zones = src.get("encounterZones")
     if zones is None:
         return errors
@@ -128,4 +129,16 @@ def encounter_errors(src: dict, c) -> list[str]:
         if rate is not None and not (isinstance(rate, dict) and _is_int(rate.get("min")) and _is_int(rate.get("max"))
                                      and 1 <= rate["min"] <= rate["max"]):
             errors.append(f"{p}: encounterRate must be {{min, max}} integers with 1 <= min <= max")
+        errors += chance_errors(p, z)
     return errors
+
+
+def chance_errors(where: str, o: dict) -> list[str]:
+    """Pass S1 (docs/STEPS_FF1_PLAN.md D-S1): `encounterChance` an integer 0-255 (out of 256), never with
+    `encounterRate` (encounterValidation.ts validateEncounterOdds)."""
+    ch = o.get("encounterChance")
+    if ch is None:
+        return []
+    if not _is_int(ch) or not 0 <= ch <= 255:
+        return [f"{where}: encounterChance must be an integer 0-255"]
+    return [f"{where}: give encounterChance or encounterRate, not both"] if "encounterRate" in o else []

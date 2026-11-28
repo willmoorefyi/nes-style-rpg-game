@@ -8,7 +8,8 @@ import type { EncounterEntry, FieldMode, MapData } from '../types/index.js';
 import type { QuestPlace } from './questTypes.js';
 import type { QuestContext } from './questProofs.js';
 import { lateOf } from './questLateData.js';
-import { encounterAt, explorationTables, tableRewards } from './questExplore.js';
+import { encounterAt, stepFights, tableRewards } from './questExplore.js';
+import { explorationOf } from './questExploreTour.js';
 import { fractionalLevel, MODE_RATE } from './questCurve.js';
 
 export type TraceEvent =
@@ -39,7 +40,6 @@ export interface ReplayResult {
   order: string[];
 }
 
-const mean = (r: { min: number; max: number }): number => (r.min + r.max) / 2;
 
 export function replayCurve(ctx: QuestContext, trace: CurveTrace, grind: (stage: string | null, fileGrind: number) => number,
   w: ReplayWeights = {}): ReplayResult {
@@ -68,7 +68,7 @@ export function replayCurve(ctx: QuestContext, trace: CurveTrace, grind: (stage:
         if (!map) continue;
         if (!explored.has(c.map)) {
           explored.add(c.map);
-          const base = explorationTables(map);
+          const base = explorationOf(world.quest.exploreTour, map);
           for (const [t, n] of (w.explore ? w.explore(map, base) : base)) {
             const r = tableRewards(data, t);
             xp += n * r.xp; gold += n * r.gold;
@@ -77,7 +77,7 @@ export function replayCurve(ctx: QuestContext, trace: CurveTrace, grind: (stage:
         }
         const enc = encounterAt(map, c.x, c.y, c.mode as FieldMode);
         if (!enc) continue;
-        const base = MODE_RATE[c.mode as FieldMode] / mean(enc.rate);
+        const base = stepFights(enc, MODE_RATE[c.mode as FieldMode]);
         const n = w.routeCell ? w.routeCell(map, c, enc.table, base) : base;
         const r = tableRewards(data, enc.table);
         xp += g * n * r.xp; gold += g * n * r.gold;

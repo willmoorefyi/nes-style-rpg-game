@@ -5,6 +5,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { EncounterSystem } from '../../src/systems/EncounterSystem.js';
+import { encounterProbability } from '../../src/systems/encounterChance.js';
 import { EventBus } from '../../src/core/EventBus.js';
 import { mulberry32 } from '../helpers/battlePolicies.js';
 import { OVERWORLD, TEMPLE } from '../helpers/balanceData.js';
@@ -18,7 +19,7 @@ function systemFor(map: MapData, seed: number): { events: EventBus; system: Enco
   const events = new EventBus();
   const system = new EncounterSystem(events, mulberry32(seed));
   system.setStepFilter(encounterStepFilter(map));
-  if (map.encounterRate) system.setRate(map.encounterRate);
+  system.setChance(encounterProbability(map));
   system.setEncounters(map.encounters ?? []);
   system.setZones(map.encounterZones ?? []);
   const out: string[][] = [];
@@ -76,12 +77,21 @@ describe('act-1 overworld encounters (T4e)', () => {
 });
 
 describe('act-1 zone tables with the step filter (as loadMap wires them)', () => {
-  /** Battles fired by `steps` steps on (x, y), and whether the countdown moved. */
+  /** Battles fired by `steps` steps on (x, y), and whether any step rolled (pass S1: a counted step draws once). */
   function stepOn(map: MapData, x: number, y: number, steps: number): { battles: number; counted: boolean } {
-    const { events, system, out } = systemFor(map, 21);
-    const before = system.stepsRemaining;
+    let draws = 0;
+    const rng = mulberry32(21);
+    const events = new EventBus();
+    const system = new EncounterSystem(events, () => { draws++; return rng(); });
+    system.setStepFilter(encounterStepFilter(map));
+    system.setChance(encounterProbability(map));
+    system.setEncounters(map.encounters ?? []);
+    system.setZones(map.encounterZones ?? []);
+    const out: string[][] = [];
+    system.setOnEncounter((enemies) => out.push(enemies));
+    system.start();
     for (let i = 0; i < steps; i++) events.emit('playerMove', { x, y });
-    const counted = system.stepsRemaining !== before || out.length > 0;
+    const counted = draws > 0 || out.length > 0;
     system.stop();
     return { battles: out.length, counted };
   }

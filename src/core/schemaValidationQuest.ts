@@ -161,7 +161,8 @@ function validateStage(p: string, s: Obj): void {
   }
   if (s.kit !== null) want(`${p}.kit`, s.kit, 'string');
   want(`${p}.grind`, s.grind, 'number');
-  if ((s.grind as number) < 1 || (s.grind as number) > 7) throw new ValidationError(`${p}.grind: expected 1.0-7.0`);
+  // no upper cap (pass S1, user ruling 2026-11-28: "lift all grinding caps for now")
+  if ((s.grind as number) < 1) throw new ValidationError(`${p}.grind: expected >= 1.0`);
   want(`${p}.basins`, s.basins, 'object');
   for (const [name, c] of Object.entries(s.basins as Obj)) cell(`${p}.basins.${name}`, c);
   list(`${p}.nonLoadBearing`, s.nonLoadBearing, (q, n) => {
@@ -225,5 +226,6 @@ export function validateQuestData(data: unknown): QuestData {
     }
   });
   want('quest.towns', q.towns, 'array');
+  if (q.exploreTour !== undefined) strings('quest.exploreTour', q.exploreTour);   // pass S1 (D-S5): map globs
   return data as QuestData;
 }

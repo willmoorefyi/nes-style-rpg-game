@@ -11,19 +11,18 @@ import { createMockGame, createMapData } from '../helpers/testUtils.js';
 const goblins = [{ enemies: ['goblin'], weight: 1 }];
 
 describe('EncounterSystem step filter (EB-2)', () => {
-  it('fires on the step where stepsRemaining is 1, but never on a filtered (warp) tile', () => {
+  it('never rolls on a filtered (warp) tile; the next counted step rolls', () => {
     const events = new EventBus();
-    const sys = new EncounterSystem(events, () => 0);
-    sys.setRate({ min: 2, max: 2 });
+    const draws = vi.fn(() => 0);
+    const sys = new EncounterSystem(events, draws);
+    sys.setChance(1);
     sys.setEncounters(goblins);
     sys.setStepFilter((x, y) => !(x === 5 && y === 5));
     const battle = vi.fn();
     sys.setOnEncounter(battle);
     sys.start();
-    events.emit('playerMove', { x: 1, y: 1 });
-    expect(sys.stepsRemaining).toBe(1);
-    events.emit('playerMove', { x: 5, y: 5 });   // the warp: neither counts down nor triggers
-    expect(sys.stepsRemaining).toBe(1);
+    events.emit('playerMove', { x: 5, y: 5 });   // the warp: no roll, no battle
+    expect(draws).not.toHaveBeenCalled();
     expect(battle).not.toHaveBeenCalled();
     events.emit('playerMove', { x: 2, y: 1 });
     expect(battle).toHaveBeenCalledTimes(1);
@@ -33,12 +32,14 @@ describe('EncounterSystem step filter (EB-2)', () => {
   it('a null filter counts every step', () => {
     const events = new EventBus();
     const sys = new EncounterSystem(events, () => 0);
-    sys.setRate({ min: 3, max: 3 });
+    sys.setChance(1);
     sys.setEncounters(goblins);
     sys.setStepFilter(null);
+    const battle = vi.fn();
+    sys.setOnEncounter(battle);
     sys.start();
     events.emit('playerMove', { x: 5, y: 5 });
-    expect(sys.stepsRemaining).toBe(2);
+    expect(battle).toHaveBeenCalledTimes(1);
     sys.stop();
   });
 });

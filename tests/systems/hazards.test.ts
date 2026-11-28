@@ -75,7 +75,7 @@ describe('zone modes (GAP-6)', () => {
     const sys = new EncounterSystem(events, () => 0);
     const met: string[][] = [];
     sys.setOnEncounter((e) => met.push(e));
-    sys.setRate({ min: 1, max: 1 });
+    sys.setChance(1);
     sys.setEncounters([{ enemies: ['imp'], weight: 1 }]);
     sys.setZones([sea, shore]);
     sys.start();

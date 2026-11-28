@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { BattleStateMachine } from '../../src/battle/BattleStateMachine.js';
 import { EventBus } from '../../src/core/EventBus.js';
 import { EncounterSystem } from '../../src/systems/EncounterSystem.js';
+import { encounterProbability } from '../../src/systems/encounterChance.js';
 import { CollisionMap } from '../../src/rendering/CollisionMap.js';
 import { WalkingMode } from '../../src/entities/WalkingMode.js';
 import { encounterStepFilter } from '../../src/scenes/exploration/FieldTiles.js';
@@ -126,13 +127,13 @@ function route(map: MapData, from: Cell, ...via: Cell[]): Cell[] {
   return out;
 }
 
-/** Battles per trip along `steps` on the real EncounterSystem (fresh per trip, its countdown rolled by setRate). */
+/** Battles per trip along `steps` on the real EncounterSystem (fresh per trip; pass S1: one roll per counted step). */
 function battlesPerTrip(map: MapData, steps: Cell[], seeds = 2000): number[] {
   return Array.from({ length: seeds }, (_, i) => {
     const bus = new EventBus();
     const sys = new EncounterSystem(bus, mulberry32(i * 7919 + 1));
     sys.setStepFilter(encounterStepFilter(map));
-    if (map.encounterRate) sys.setRate(map.encounterRate);
+    sys.setChance(encounterProbability(map));
     sys.setEncounters(map.encounters ?? []);
     sys.setZones(map.encounterZones ?? []);
     let n = 0;
@@ -176,8 +177,11 @@ describe('B9: temple routes (rate {12, 22})', () => {
     expect(m).toBeLessThanOrEqual(3);
   });
 
-  it('entry -> Garland: at most 0.35 battles on average (old 0.76)', () => {
-    expect(mean(battlesPerTrip(TEMPLE, route(TEMPLE, entry, front)))).toBeLessThanOrEqual(0.35);
+  // pass S1-1 (docs/STEPS_FF1_PLAN.md D-S1): one roll per step, no countdown, so the 14-step direct route meets its
+  // expected 14 / 17 battles (the countdown's min of 12 had kept it near 0); S1-2's FF1 temple (8 steps at 8/256)
+  // brings it back near 0.25
+  it('entry -> Garland: at most 0.85 battles on average (measured 0.773 under per-step rolls; countdown 0.35)', () => {
+    expect(mean(battlesPerTrip(TEMPLE, route(TEMPLE, entry, front)))).toBeLessThanOrEqual(0.85);
   });
 });
 

@@ -11,6 +11,9 @@ import { stepTo } from '../systems/worldWrap.js';
 import { arrivalOf } from './questCatalog.js';
 import type { QuestContext } from './questProofs.js';
 import { lateState, stepChance } from './travelMeasure.js';
+import { tourLength } from './questExploreTour.js';
+
+export { tourLength };
 
 export interface DungeonTarget {
   id: string;
@@ -114,34 +117,6 @@ function story(ctx: QuestContext, d: DungeonTarget, start: QuestPlace): { steps:
     }
   }
   return { steps: null, battles: 0 };
-}
-
-/** Nearest neighbour from point 0, then 2-opt with a free end (ties by index). */
-export function tourLength(dm: number[][]): { length: number; order: number[] } {
-  const n = dm.length;
-  const order = [0];
-  const left = new Set(Array.from({ length: n - 1 }, (_, i) => i + 1));
-  while (left.size) {
-    const cur = order[order.length - 1];
-    let best = -1;
-    for (const j of left) if (best < 0 || dm[cur][j] < dm[cur][best]) best = j;
-    order.push(best);
-    left.delete(best);
-  }
-  const len = (o: number[]): number => o.slice(1).reduce((s, v, i) => s + dm[o[i]][v], 0);
-  let bestLen = len(order);
-  let improved = true;
-  while (improved) {
-    improved = false;
-    for (let i = 1; i < order.length - 1; i++) {
-      for (let j = i + 1; j < order.length; j++) {
-        const cand = [...order.slice(0, i), ...order.slice(i, j + 1).reverse(), ...order.slice(j + 1)];
-        const l = len(cand);
-        if (l < bestLen) { order.splice(0, order.length, ...cand); bestLen = l; improved = true; }
-      }
-    }
-  }
-  return { length: bestLen, order };
 }
 
 export function dungeonFigures(ctx: QuestContext, d: DungeonTarget): DungeonFigures {

@@ -16,7 +16,8 @@ import { BAND_GOLD_SHARE, proofEarlyShops, proofPriceWalls, townBuilt } from './
 import { proofGeo } from './questGeo.js';
 import { proofTravel } from './questTravel.js';
 
-export const GRIND_RANGE: readonly [number, number] = [1.0, 7.0];
+/** grind >= 1.0, no upper cap (pass S1, user ruling 2026-11-28: "lift all grinding caps for now"). */
+export const GRIND_RANGE: readonly [number, number] = [1.0, Infinity];
 export const TAKE_GOLD_SHARE = 0.8;
 
 export function proofBands(ctx: QuestContext): ProofResult {
@@ -28,7 +29,7 @@ export function proofBands(ctx: QuestContext): ProofResult {
   let pending = 0;
   for (const s of ctx.checked) {
     if (s.grind < GRIND_RANGE[0] || s.grind > GRIND_RANGE[1]) {
-      failures.push(fail('d', 'BAND', `BAND ${s.id} grind ${s.grind} outside [${GRIND_RANGE[0].toFixed(1)}, ${GRIND_RANGE[1].toFixed(1)}]`));
+      failures.push(fail('d', 'BAND', `BAND ${s.id} grind ${s.grind} below ${GRIND_RANGE[0].toFixed(1)}`));
     }
     if (s.status !== 'built') { pending++; continue; }
     if (!s.band) continue;

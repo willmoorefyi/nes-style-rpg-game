@@ -75,16 +75,17 @@ describe('the Encounters boost', () => {
     expect(battle.mock.calls[0][1]).toMatchObject({ isBoss: true, canRun: false });
   });
 
-  it('x2 halves the steps to the next battle; x0.5 doubles them (EncounterSystem rate x mode x boost)', () => {
-    const steps = (mult: number): number => {
+  it('x2 doubles the per-step battle odds; x0.5 halves them (EncounterSystem odds x mode x boost)', () => {
+    const odds = (mult: number): number => {
       const sys = new EncounterSystem(new EventBus(), () => 0);
+      sys.setChance(1 / 30);
+      sys.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
       sys.setRateMultiplier(mult);
-      sys.setRate({ min: 30, max: 30 });
-      return sys.stepsRemaining;
+      return sys.stepProbability(1, 1);
     };
-    expect(steps(1)).toBe(30);
-    expect(steps(2)).toBe(15);
-    expect(steps(0.5)).toBe(60);
+    expect(odds(1)).toBeCloseTo(1 / 30, 12);
+    expect(odds(2)).toBeCloseTo(1 / 15, 12);
+    expect(odds(0.5)).toBeCloseTo(1 / 60, 12);
   });
 });
 

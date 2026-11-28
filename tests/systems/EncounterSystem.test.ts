@@ -1,100 +1,102 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EncounterSystem } from '../../src/systems/EncounterSystem.js';
+import { encounterProbability } from '../../src/systems/encounterChance.js';
 import { EventBus } from '../../src/core/EventBus.js';
 import type { EncounterZone } from '../../src/types/index.js';
 
-describe('EncounterSystem', () => {
+/** A scripted rng: the values in turn, then the last one again. */
+function seq(...values: number[]): () => number {
+  let i = 0;
+  return () => values[Math.min(i++, values.length - 1)];
+}
+
+describe('encounterProbability (pass S1, D-S1)', () => {
+  it('is encounterChance / 256, else the legacy 1 / mean steps, else the fallback, else 1 / 25', () => {
+    expect(encounterProbability({ encounterChance: 10 })).toBe(10 / 256);
+    expect(encounterProbability({ encounterChance: 0 })).toBe(0);
+    expect(encounterProbability({ encounterRate: { min: 10, max: 22 } })).toBe(1 / 16);
+    expect(encounterProbability({}, 0.5)).toBe(0.5);
+    expect(encounterProbability({})).toBe(1 / 25);
+  });
+});
+
+describe('EncounterSystem: one roll per counted step (pass S1)', () => {
   let events: EventBus;
-  let system: EncounterSystem;
+  beforeEach(() => { events = new EventBus(); });
 
-  beforeEach(() => {
-    events = new EventBus();
-    system = new EncounterSystem(events);
-  });
-
-  it('initializes with default rate', () => {
-    expect(system.stepsRemaining).toBeGreaterThanOrEqual(20);
-    expect(system.stepsRemaining).toBeLessThanOrEqual(30);
-  });
-
-  it('setRate changes step range', () => {
-    const rng = () => 0;
+  function make(rng: () => number, p: number) {
     const sys = new EncounterSystem(events, rng);
-    sys.setRate({ min: 5, max: 10 });
-    expect(sys.stepsRemaining).toBe(5);
-  });
-
-  it('decrements counter on playerMove', () => {
-    system.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
-    system.start();
-    const initial = system.stepsRemaining;
-    events.emit('playerMove', { x: 1, y: 1 });
-    expect(system.stepsRemaining).toBe(initial - 1);
-    system.stop();
-  });
-
-  it('triggers encounter when counter reaches 0', () => {
-    const rng = () => 0;
-    const sys = new EncounterSystem(events, rng);
-    sys.setRate({ min: 2, max: 2 });
+    sys.setChance(p);
     sys.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
     const callback = vi.fn();
     sys.setOnEncounter(callback);
     sys.start();
+    return { sys, callback };
+  }
 
+  it('the default map probability is 1 / 25', () => {
+    expect(new EncounterSystem(events).chance).toBe(1 / 25);
+  });
+
+  it('at chance 10/256 a draw of 0.04 misses and 0.03 fires (10/256 = 0.039)', () => {
+    const { callback } = make(seq(0.04, 0.03), 10 / 256);
     events.emit('playerMove', { x: 1, y: 1 });
     expect(callback).not.toHaveBeenCalled();
     events.emit('playerMove', { x: 2, y: 1 });
     expect(callback).toHaveBeenCalledWith(['goblin']);
-
-    sys.stop();
   });
 
-  it('resets counter after encounter', () => {
-    const rng = () => 0;
-    const sys = new EncounterSystem(events, rng);
-    sys.setRate({ min: 1, max: 1 });
-    sys.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
-    sys.setOnEncounter(() => {});
-    sys.start();
-
+  it('no minimum gap: a battle may follow the last one on the next step (D-S10)', () => {
+    const { callback } = make(() => 0, 10 / 256);
     events.emit('playerMove', { x: 1, y: 1 });
-    expect(sys.stepsRemaining).toBe(1);
-
-    sys.stop();
+    events.emit('playerMove', { x: 2, y: 1 });
+    expect(callback).toHaveBeenCalledTimes(2);
   });
 
-  it('does not trigger when no encounters set', () => {
-    const rng = () => 0;
-    const sys = new EncounterSystem(events, rng);
-    sys.setRate({ min: 1, max: 1 });
+  it('a seeded walk of 25,600 steps at 10/256 gives about 1,000 battles (FF1 overworld: 25.6 steps each)', () => {
+    const { callback } = make(seeded(7), 10 / 256);
+    for (let i = 0; i < 25600; i++) events.emit('playerMove', { x: 1, y: 1 });
+    expect(callback.mock.calls.length).toBeGreaterThan(900);
+    expect(callback.mock.calls.length).toBeLessThan(1100);
+  });
+
+  it('does not trigger when no encounters set, and stop removes the listener', () => {
+    const sys = new EncounterSystem(events, () => 0);
+    sys.setChance(1);
     const callback = vi.fn();
     sys.setOnEncounter(callback);
     sys.start();
-
     events.emit('playerMove', { x: 1, y: 1 });
     expect(callback).not.toHaveBeenCalled();
-
+    sys.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
     sys.stop();
+    events.emit('playerMove', { x: 1, y: 1 });
+    expect(callback).not.toHaveBeenCalled();
   });
 
-  it('stop removes listener', () => {
-    system.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
-    system.start();
-    system.stop();
-    const initial = system.stepsRemaining;
+  it('the multiplier scales the probability (mode x boost), 0 rolls nothing, and it is capped at 1', () => {
+    const { sys, callback } = make(seq(0.05), 1 / 16);
+    sys.setRateMultiplier(0.5);
+    expect(sys.stepProbability(1, 1)).toBe(1 / 32);
     events.emit('playerMove', { x: 1, y: 1 });
-    expect(system.stepsRemaining).toBe(initial);
+    expect(callback).not.toHaveBeenCalled();
+    sys.setRateMultiplier(2);
+    events.emit('playerMove', { x: 1, y: 1 });
+    expect(callback).toHaveBeenCalledTimes(1);
+    sys.setRateMultiplier(100);
+    expect(sys.stepProbability(1, 1)).toBe(1);
+    sys.setRateMultiplier(0);
+    expect(sys.stepProbability(1, 1)).toBe(0);
   });
 });
 
 describe('EncounterSystem zones (T4c)', () => {
   const zone: EncounterZone = { id: 'z', rects: [[0, 0, 4, 4]], encounters: [{ enemies: ['zone_enemy'], weight: 1 }] };
 
-  function makeSystem(rng: () => number, zones: EncounterZone[]) {
+  function makeSystem(rng: () => number, zones: EncounterZone[], p = 1) {
     const events = new EventBus();
     const sys = new EncounterSystem(events, rng);
-    sys.setRate({ min: 1, max: 1 });
+    sys.setChance(p);
     sys.setEncounters([{ enemies: ['map_enemy'], weight: 1 }]);
     sys.setZones(zones);
     const callback = vi.fn();
@@ -121,23 +123,19 @@ describe('EncounterSystem zones (T4c)', () => {
     expect(callback).toHaveBeenLastCalledWith(['second']);
   });
 
-  it('resets the counter with the zone rate after a battle in the zone, and keeps the map base rate', () => {
-    const rated: EncounterZone = { ...zone, encounterRate: { min: 40, max: 50 } };
-    const { events, sys, callback } = makeSystem(seeded(3), [rated]);
-    events.emit('playerMove', { x: 2, y: 2 });
-    expect(callback).toHaveBeenCalledTimes(1);
-    expect(sys.stepsRemaining).toBeGreaterThanOrEqual(40);
-    expect(sys.stepsRemaining).toBeLessThanOrEqual(50);
-    // walk out and count down: the next reset uses the map's own rate (1-1), not the zone's
-    while (callback.mock.calls.length < 2) events.emit('playerMove', { x: 9, y: 9 });
-    expect(callback).toHaveBeenLastCalledWith(['map_enemy']);
-    expect(sys.stepsRemaining).toBe(1);
+  it('a zone rolls its own odds while the party stands in it (chance, legacy rate), else the map\'s', () => {
+    const chanced: EncounterZone = { ...zone, id: 'c', encounterChance: 3 };
+    const rated: EncounterZone = { id: 'r', rects: [[5, 5, 6, 6]], encounters: zone.encounters, encounterRate: { min: 40, max: 50 } };
+    const { sys } = makeSystem(() => 0.5, [chanced, rated], 10 / 256);
+    expect(sys.stepProbability(1, 1)).toBe(3 / 256);
+    expect(sys.stepProbability(5, 5)).toBe(1 / 45);
+    expect(sys.stepProbability(9, 9)).toBe(10 / 256);
   });
 
   it('counts steps in a zone with a table even when the map has none', () => {
     const events = new EventBus();
     const sys = new EncounterSystem(events, () => 0);
-    sys.setRate({ min: 1, max: 1 });
+    sys.setChance(1);
     sys.setEncounters([]);
     sys.setZones([zone]);
     const callback = vi.fn();
@@ -162,43 +160,6 @@ describe('EncounterSystem zones (T4c)', () => {
     const { events, callback } = makeSystem(() => 0, [groups]);
     events.emit('playerMove', { x: 0, y: 0 });
     expect(callback).toHaveBeenCalledWith(['wolf', 'wolf', 'wolf']);
-  });
-});
-
-describe('W4: the countdown is not restarted by map loads', () => {
-  it('a running countdown survives map loads and is only clamped to a smaller map maximum', () => {
-    const events = new EventBus();
-    const sys = new EncounterSystem(events, () => 0);
-    sys.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
-    sys.start();
-    sys.setRate({ min: 15, max: 30 });                   // the first map: a fresh roll
-    expect(sys.stepsRemaining).toBe(15);
-    for (let i = 0; i < 5; i++) events.emit('playerMove', { x: 1, y: 1 });
-    expect(sys.stepsRemaining).toBe(10);
-    sys.setRate({ min: 999, max: 999 });                 // an interior
-    expect(sys.stepsRemaining).toBe(10);
-    sys.setRate({ min: 8, max: 15 });                    // the temple
-    expect(sys.stepsRemaining).toBe(10);
-    sys.setRate({ min: 2, max: 5 });
-    expect(sys.stepsRemaining).toBe(5);
-    sys.stop();
-  });
-
-  it('restart() rolls a fresh countdown on the current rate (new game, load, retry)', () => {
-    const sys = new EncounterSystem(new EventBus(), () => 0);
-    sys.setRate({ min: 15, max: 30 });
-    sys.setRate({ min: 4, max: 6 });
-    expect(sys.stepsRemaining).toBe(6);
-    sys.restart();
-    expect(sys.stepsRemaining).toBe(4);
-  });
-
-  it('the clamp uses the movement mode multiplier', () => {
-    const sys = new EncounterSystem(new EventBus(), () => 0);
-    sys.setRate({ min: 30, max: 30 });
-    sys.setRateMultiplier(2);
-    sys.setRate({ min: 10, max: 10 });
-    expect(sys.stepsRemaining).toBe(5);
   });
 });
 

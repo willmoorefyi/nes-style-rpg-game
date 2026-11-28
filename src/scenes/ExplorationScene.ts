@@ -9,6 +9,7 @@ import type { PlayerController } from '../entities/PlayerController.js';
 import { MapTransitionSystem, entrancePosition, restoredSpawn } from '../systems/MapTransition.js';
 import { NPCInteractionSystem } from '../systems/NPCInteraction.js';
 import { EncounterSystem } from '../systems/EncounterSystem.js';
+import { encounterProbability } from '../systems/encounterChance.js';
 import { DialogBox } from '../ui/DialogBox.js';
 import { ErrorDisplay } from '../ui/ErrorDisplay.js';
 import { PlaceholderTextures } from '../rendering/PlaceholderTextures.js';
@@ -183,8 +184,6 @@ export class ExplorationScene implements Scene {
     const entrance = this.game.currentMapId ? this.game.pendingEntrance : 'south_gate';
     this.game.pendingEntrance = null;
     await this.loadMap(mapId);
-    // W4: a new game, load or retry rolls a fresh countdown (map changes only clamp it)
-    this.encounterSystem.restart();
     if (this.currentMapData) {
       const map = this.currentMapData;
       const hasEntrance = entrance !== null && map.entrances?.[entrance] !== undefined;
@@ -303,7 +302,7 @@ export class ExplorationScene implements Scene {
       ? modeAfterStep(this.currentMapData, this.stepOrigin, { x, y },
         this.vehicles.fieldState(fieldModeOf(this.player.currentMode)))
       : null);
-    if (mapData.encounterRate) this.encounterSystem.setRate(mapData.encounterRate);
+    this.encounterSystem.setChance(encounterProbability(mapData)); // pass S1: per-step rolls (encounterChance / 256)
     // a map without an encounter table has no random battles (towns, castles, interiors); never keep the last map's
     this.encounterSystem.setEncounters(mapData.encounters ?? []);
     this.encounterSystem.setZones(mapData.encounterZones ?? []);

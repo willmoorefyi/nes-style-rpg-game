@@ -197,14 +197,16 @@ describe('S1 / S2: the field while enter() is loading', () => {
     expect(game.scenes.push).not.toHaveBeenCalledWith('fieldMenu');
   });
 
-  it('W4: entering the field rolls a fresh encounter countdown after the map is loaded', async () => {
-    const restart = vi.spyOn(EncounterSystem.prototype, 'restart');
-    const setRate = vi.spyOn(EncounterSystem.prototype, 'setRate');
+  it('pass S1: entering the field sets the map\'s per-step odds (legacy rate: 1 / mean; encounterChance / 256)', async () => {
+    const setChance = vi.spyOn(EncounterSystem.prototype, 'setChance');
     const game = gameWith(createMapData({ id: 'overworld', encounterRate: { min: 10, max: 22 } }));
     game.currentMapId = 'overworld';
     await new ExplorationScene(game as unknown as Game).enter();
-    expect(restart).toHaveBeenCalledTimes(1);
-    expect(setRate.mock.invocationCallOrder[0]).toBeLessThan(restart.mock.invocationCallOrder[0]);
+    expect(setChance).toHaveBeenLastCalledWith(1 / 16);
+    const chanced = gameWith(createMapData({ id: 'overworld', encounterChance: 10 }));
+    chanced.currentMapId = 'overworld';
+    await new ExplorationScene(chanced as unknown as Game).enter();
+    expect(setChance).toHaveBeenLastCalledWith(10 / 256);
   });
 });
 

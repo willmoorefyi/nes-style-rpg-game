@@ -16,11 +16,15 @@ describe('EncounterTable RNG', () => {
 });
 
 describe('EncounterSystem RNG', () => {
-  it('uses injected rng for step counter', () => {
-    const rng = () => 0;
+  it('uses injected rng for the per-step roll (pass S1)', () => {
     const events = new EventBus();
-    const system = new EncounterSystem(events, rng);
-    system.setRate({ min: 10, max: 20 });
-    expect(system.stepsRemaining).toBe(10);
+    const met: string[][] = [];
+    const system = new EncounterSystem(events, () => 0.05);
+    system.setChance(1 / 16);
+    system.setEncounters([{ enemies: ['goblin'], weight: 1 }]);
+    system.setOnEncounter((e) => met.push(e));
+    system.start();
+    events.emit('playerMove', { x: 1, y: 1 });
+    expect(met).toEqual([['goblin']]);
   });
 });

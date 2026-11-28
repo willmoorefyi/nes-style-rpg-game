@@ -210,4 +210,6 @@ export interface QuestData {
   goal: string;
   stages: QuestStage[];
   towns: QuestTown[];
+  /** Map globs explored by their clear tour, not every cell (pass S1, D-S5, variant M; questExploreTour.ts). */
+  exploreTour?: string[];
 }

@@ -24,7 +24,8 @@ import { Saturator } from './questSaturate.js';
 import { route } from './questRoute.js';
 import type { QuestContext } from './questProofs.js';
 import { lateOf } from './questLateData.js';
-import { encounterAt, explorationTables, tableRewards } from './questExplore.js';
+import { encounterAt, stepFights, tableRewards } from './questExplore.js';
+import { explorationOf } from './questExploreTour.js';
 import { noteSeam, type SeamNote } from './questWrap.js';
 import type { CurveTrace } from './questCurveTrace.js';
 
@@ -177,10 +178,10 @@ export function curveOf(ctx: QuestContext, opts: { rush?: boolean; trace?: Curve
         prev = c;
         if (map && !opts.rush && !explored.has(c.map)) {
           explored.add(c.map);
-          for (const [t, n] of explorationTables(map)) add(t, n);
+          for (const [t, n] of explorationOf(world.quest.exploreTour, map)) add(t, n);
         }
         const enc = map ? encounterAt(map, c.x, c.y, c.mode) : null;
-        if (enc) add(enc.table, grind * MODE_RATE[c.mode] / ((enc.rate.min + enc.rate.max) / 2));
+        if (enc) add(enc.table, stepFights(enc, grind * MODE_RATE[c.mode]));
       }
       let f = 0;
       let xp = 0;

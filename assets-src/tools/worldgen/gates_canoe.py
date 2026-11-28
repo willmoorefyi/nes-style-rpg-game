@@ -40,20 +40,28 @@ def none_declared(**extra) -> dict:
     return {"ok": True, "note": "none declared", "why": [], **extra}
 
 
+def mean_steps(o: dict, fallback: float | None) -> float:
+    """Mean steps per battle of a map or zone: 256 / encounterChance (pass S1), else the legacy rate's mean, else the
+    fallback (a zone: the map's)."""
+    if o.get("encounterChance") is not None:
+        return 256 / o["encounterChance"] if o["encounterChance"] else float("inf")
+    r = o.get("encounterRate")
+    return (r["min"] + r["max"]) / 2 if r else fallback
+
+
 def zone_means(doc: dict, shape) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     """mode -> (zone id per cell, "" for the map's own table; its mean step count)."""
-    r = doc["encounterRate"]
-    base = (r["min"] + r["max"]) / 2
+    base = mean_steps(doc, None)
     out = {}
     for mode in DEFAULT_MODES:
         zid, mean = np.full(shape, "", object), np.full(shape, base, float)
         for z in reversed(doc.get("encounterZones") or []):        # the first zone listed wins
             if mode not in (z.get("modes") or DEFAULT_MODES):
                 continue
-            zr = z.get("encounterRate") or r
+            zm = mean_steps(z, base)
             for x0, y0, x1, y1 in z["rects"]:
                 zid[y0:y1 + 1, x0:x1 + 1] = z["id"]
-                mean[y0:y1 + 1, x0:x1 + 1] = (zr["min"] + zr["max"]) / 2
+                mean[y0:y1 + 1, x0:x1 + 1] = zm
         out[mode] = (zid, mean)
     return out
 
