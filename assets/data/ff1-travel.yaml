@@ -246,7 +246,7 @@ dungeons:
   start: {map: mirage-1f, entrance: arrival}
   goal: {boss: sky-castle-5f}
   ff1: {cells: 5144, chests: 52, story: 343, clear: 1078}
-  enforce: false
+  enforce: true    # S1-4f
 - id: temple_of_the_past
   maps: [past-temple-1, past-temple-2, past-temple-3, past-temple-4, past-temple-5, past-chaos]
   start: {map: past-temple-1, entrance: arrival}
