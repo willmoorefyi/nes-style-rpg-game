@@ -67,6 +67,16 @@ ground: |
   WWWW----------------------WWWW
   WWWW----------------------WWWW
   WWWW----------------------WWWW
+  WWWWWWWWWWWWWW--WWWWWWWWWWWWWW
+  WWWWFFFFFFFFFF--FFFFFFFFFFWWWW
+  WWWWFFFFFFFFFF--FFFFFFFFFFWWWW
+  WWWW----------------------WWWW
+  WWWW----------------------WWWW
+  WWWW----------------------WWWW
+  WWWW----------------------WWWW
+  WWWW----------------------WWWW
+  WWWW----------------------WWWW
+  WWWW----------------------WWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
@@ -127,6 +137,30 @@ objects:
   - [brazier]
   x: 20
   y: 3
+- type: deco
+  parts:
+  - [fiend_statue_top]
+  - [fiend_statue_bottom]
+  x: 6
+  y: 36
+- type: deco
+  parts:
+  - [fiend_statue_top]
+  - [fiend_statue_bottom]
+  x: 11
+  y: 36
+- type: deco
+  parts:
+  - [fiend_statue_top]
+  - [fiend_statue_bottom]
+  x: 18
+  y: 36
+- type: deco
+  parts:
+  - [fiend_statue_top]
+  - [fiend_statue_bottom]
+  x: 23
+  y: 36
 - type: deco
   parts:
   - [ar_ruin_column_rune_0_0]
@@ -190,7 +224,7 @@ npcs:
 transitions:
 - {x: 20, y: 25, targetMap: past-temple-5, targetEntrance: down}
 - {x: 21, y: 25, targetMap: past-temple-5, targetEntrance: down}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 battleBackgrounds: {default: rim}
 no_static_chokepoints: true
@@ -215,6 +249,10 @@ inspect:
 - x: 15
   y: 11
   text: ['The paint of the shadow is still wet. It has run down the wall in four thin streaks, one for each of the fiends.']
+- x: 6
+  y: 37
+  text: ['Four plinths stand under the shrine, each carved for a fiend. The statues on them are only stone; whatever sat here has gone up the
+      stair.']
 ambient:
 - {kind: flame, prop: wall_torch, x: 25, y: 1}
 - {kind: flame, prop: wall_torch, x: 23, y: 24}

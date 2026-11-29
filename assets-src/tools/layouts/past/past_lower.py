@@ -6,11 +6,13 @@ layouts -> assets-src/maps/past-temple-4.yaml, -5.yaml, past-chaos.yaml.
   past-temple-4  a stairwell spiral: three square rings, each plugged just past the point where the ring before it
                  drops in, wind down to a small well room in the middle, where the Hollow Seraph waits by the stair;
                  blind alcoves in the walls between the rings hold chests (the Masamune in the deepest)
-  past-temple-5  a hall of eyes: from the south hall two routes climb to the north landing, a colonnade in the west
-                 and a chain of three chambers in the east, either side of a wall carved with watching eyes; the
-                 Death Eye guards the landing's stair down to the shrine
+  past-temple-5  a hall of eyes: floor 4's stair lands at the west end of a lower hall of piers (S1-4g), which
+                 climbs to the south hall's east end; from the south hall two routes climb to the north landing, a
+                 colonnade in the west and a chain of three chambers in the east, either side of a wall carved with
+                 watching eyes; the Death Eye guards the landing's stair down to the shrine
   past-chaos     the shrine of Chaos: from the vestibule a pillared processional runs up to a blank wall with a
-                 painted shadow; the sanctum is entered by the side aisles at its two ends; no random battles
+                 painted shadow; the sanctum is entered by the side aisles at its two ends; below the vestibule
+                 the fiends' vault keeps four empty plinths (a dead end, S1-4g); no random battles
 """
 from __future__ import annotations
 
@@ -60,7 +62,7 @@ f4.write("Temple of the Past 4: a stairwell spiral of three rings round a well r
          extra={"scriptedEncounters": [seraph]})
 
 # ════════════════════════════ floor 5: the hall of eyes ════════════════════════════
-f5 = Room("past-temple-5", "Temple of the Past 5", 46, 34)
+f5 = Room("past-temple-5", "Temple of the Past 5", 46, 46)
 g = f5.g
 g.carve(4, 27, 41, 30)                           # the south hall (from floor 4)
 g.carve(4, 6, 9, 26)                             # the west route: the colonnade
@@ -73,9 +75,14 @@ g.carve(4, 3, 41, 5)                             # the north landing, where the 
 g.carve(2, 15, 3, 15)                            # niches: off the colonnade (blind)
 g.carve(42, 14, 43, 14)                          # off the second chamber (blind)
 g.carve(12, 31, 12, 32)                          # off the south hall (blind)
+g.carve(38, 31, 39, 35)                          # S1-4g: the south hall's stair down at its east end ...
+g.carve(4, 36, 41, 43)                           # ... to the lower hall (floor 4's stair lands at its west end)
+for x in range(9, 38, 4):
+    g.set(x, 38, "W")                            # the lower hall's two rows of piers
+    g.set(x, 41, "W")
 g.carve(22, 3, 23, 5, "+")
 g.faces(2)
-f5.stairs_up(22, 25, "past-temple-4", "down")
+f5.stairs_up(5, 34, "past-temple-4", "down")
 f5.gated_stairs_down(22, 3, "past-chaos", "arrival", "DEATH_EYE_DEFEATED")
 for y in (9, 14, 19, 24):
     f5.deco([["tpillar_top"], ["tpillar_bottom"]], 7, y - 1)
@@ -98,11 +105,11 @@ eye = f5.boss({"id": "past_death_eye", "sprite": "black_wizard", "tint": "#6a5a8
               ["death_eye", "iron_golem"], "DEATH_EYE_DEFEATED", "pst_death_eye_falls",
               "The grave cloth unwinds, and an iron warden clanks out of the wall to stand beside the eye.")
 f5.write("Temple of the Past 5: a hall of eyes; two routes meet at the landing the Death Eye guards.",
-         {"arrival": [22, 27], "down": [24, 4], "boss": [20, 5]}, table=LOWER, script=SCRIPT,
+         {"arrival": [5, 36], "down": [24, 4], "boss": [20, 5]}, table=LOWER, script=SCRIPT,
          extra={"scriptedEncounters": [eye], "inspect": EYES})
 
 # ════════════════════════════ the shrine of Chaos ════════════════════════════
-fc = Room("past-chaos", "Chaos's Shrine", 30, 32)
+fc = Room("past-chaos", "Chaos's Shrine", 30, 42)
 g = fc.g
 g.carve(4, 26, 25, 29)                           # the vestibule (from floor 5)
 g.carve(12, 12, 17, 25)                          # the processional, ending at a blank wall
@@ -111,6 +118,8 @@ g.carve(24, 9, 25, 25)                           # ... and the east, up to the s
 g.carve(4, 3, 25, 8)                             # the sanctum
 g.carve(2, 6, 3, 6)                              # the sanctum's side niches (blind)
 g.carve(26, 6, 27, 6)
+g.carve(14, 30, 15, 32)                          # S1-4g: a stair down from the vestibule ...
+g.carve(4, 33, 25, 39)                           # ... to the fiends' vault, four empty plinths (a dead end)
 g.carve(14, 4, 15, 8, "+")
 g.carve(14, 12, 15, 25, "+")
 g.faces(2)
@@ -120,6 +129,8 @@ for y in (13, 17, 21):
         fc.deco([["tpillar_top"], ["tpillar_bottom"]], x, y)
 for x in (9, 20):
     fc.deco([["brazier"]], x, 3)
+for x in (6, 11, 18, 23):                        # the vault's plinths, one for each fiend
+    fc.deco([["fiend_statue_top"], ["fiend_statue_bottom"]], x, 36)
 fc.npcs += [
     chest("shrine_west", "ether", "an Ether", 2, 6),
     chest("shrine_east", "phoenix_down", "a Phoenix Down", 27, 6),
@@ -127,7 +138,9 @@ fc.npcs += [
 SHADOW = [{"x": 14, "y": 11, "text": ["On the blank wall where the processional ends, someone has painted a shadow: a "
                                       "crowned shape with too many arms, reaching up toward the sanctum."]},
           {"x": 15, "y": 11, "text": ["The paint of the shadow is still wet. It has run down the wall in four thin "
-                                      "streaks, one for each of the fiends."]}]
+                                      "streaks, one for each of the fiends."]},
+          {"x": 6, "y": 37, "text": ["Four plinths stand under the shrine, each carved for a fiend. The statues on "
+                                     "them are only stone; whatever sat here has gone up the stair."]}]
 chaos = fc.boss({"id": "past_chaos", "sprite": "king", "tint": "#5b3d84", "x": 14, "y": 5,
                  "dialog": ["A robed figure sits on the sanctum's dais, crowned with a ring of flame that gives no "
                             "heat. Four dim orbs turn slowly about its head.",
@@ -138,5 +151,5 @@ chaos = fc.boss({"id": "past_chaos", "sprite": "king", "tint": "#5b3d84", "x": 1
                 "growing until the sanctum is too small to hold it.")
 fc.write("Chaos's Shrine: a processional to a blank wall; side aisles climb to the sanctum where Chaos waits.",
          {"arrival": [20, 26], "boss": [14, 7]}, table=[], bg="rim", script=SCRIPT,
-         extra={"scriptedEncounters": [chaos], "encounterRate": {"min": 999, "max": 999}, "inspect": SHADOW})
+         extra={"scriptedEncounters": [chaos], "inspect": SHADOW})
 print("past-temple-4, past-temple-5, past-chaos written")

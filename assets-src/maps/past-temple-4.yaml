@@ -181,7 +181,7 @@ transitions:
   targetMap: past-temple-5
   targetEntrance: arrival
   requiredFlags: [PAST_SERAPH_DEFEATED]
-encounterRate: {min: 16, max: 28}
+encounterChance: 12
 encounters:
 - groups:
   - {id: rhyos, min: 1, max: 2}

@@ -971,6 +971,27 @@ travel` 0 enforced OUT; `quest --strict` OK; `grind-fit --check` OK; `npm run bu
 257 tests) and `nonLoadBearingCells`; `test:fast` 510 files, 12,349 tests pass (2 workers). Browser (`?mute=1`): `s1_mirage_1f` (a guardian
 on the outer ring at 8/256) and `s1_sky_1f` (the chandlery's chests); screenshots in `~/temp/ff-game/steps/s1-4f/`.
 
+## S1-4g result (2026-11-29, on 9f8b8aa4)
+
+**Temple of the Past** (`layouts/past/past_upper.py`, `past_lower.py`; `past_common.CHANCE`: floors 1-5 at 9 / 10 /
+11 / 12 / 8, the shrine 0, D-S2, replacing the old 16-28 rate): 1F 40x55 (the time gate's stair now lands at the east
+end of a two-hall undercroft, walked west, north and back east up to the old vestibule), 2F 44x53 (an ossuary below
+the south vestibule, a dead end), 3F 32x58 (floor 2's stair lands at the west end of a crypt of piers under the
+narthex, which climbs to the narthex's east end), 4F unchanged (the spiral), 5F 46x46 (floor 4's stair lands at the
+west end of a lower hall of piers, which climbs to the south hall's east end; the two routes to the landing
+unchanged), the shrine 30x42 (the fiends' vault below the vestibule, four plinths and an inspect line, a dead end
+with no battles). Only the arrival stairs moved (1F, 3F, 5F); every chest, NPC, boss, gate, inspect cell and prop
+stands where it was, so S30's `nonLoadBearing` cells are unchanged (no `--mutate`). No chest added (20, FF1 7).
+Cells 3,874 (>= 3,756; was 2,836), chests 20, story 572 (475-643; was 461), clear 916 (793-1,073; was 785).
+`enforce: true`; `npm run travel`: 80 rows, 80 in window, 0 enforced OUT.
+
+**Grind re-fit** (`grind-fit --fit S30`): S30 1.0 kept (the Lich's refight L35.89, base 35.69, +0.20; start gold
+-1.8 %; 1.0 is the floor). A first cut with a 6-row undercroft on 1F put the Lich at +0.48 (its 370 cells are
+explored before the refight); the undercroft was cut to 3 rows and the cells moved to the shrine's vault (chance 0)
+and the ossuary (after the Lich). S29 +0.08, S31 -0.43 unchanged. `--check` OK.
+
+**Tests and data**: scenarios `s1_past_1`, `s1_past_5`.
+
 ## S1 decisions log
 
 Standing rule (user, 2026-11-29): balance guardrails never block a tranche; each one that trips is relaxed minimally or
@@ -986,3 +1007,4 @@ re-baselined with its measured value, logged here and reported at the end.
 | S1-4f | S31 (optional, no band) under ±0.5 | L32.03 at grind 1.0 (base 33.41, -1.38): the Sky Castle's tour no longer charges 1F-3F's every cell to its walk | grind 1.0 -> 13.0 (L32.98, -0.43), S28 re-fit to 3.0 | `--check` covers S31; no cap (D-S12); S28, S29, S30 stay within 0.08 |
 | S1-4f | `wnd_d1_tower` 1F spiral walk > 150 | 110 | bound 100 | the story cut FF1 asks for (397 -> 325) is the spiral's second turn |
 | S1-4f | S1-4e's Chaos-door relaxation | back within [38, 41] | bound restored to 41 | S27-S30 re-fit |
+| S1-4g | S30 at the grind floor 1.0 | the Lich's refight L35.89 (base 35.69, +0.20), gold -1.8 % | kept | inside ±0.5; the temple's FF1-size floors are surplus before the first refight, no grind below 1.0 |

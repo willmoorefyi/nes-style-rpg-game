@@ -68,11 +68,23 @@ ground: |
   WWWW--------------------------------------WWWW
   WWWW--------------------------------------WWWW
   WWWW--------------------------------------WWWW
-  WWWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
+  WWWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
+  WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF--FFWWWW
+  WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF--FFWWWW
+  WWWW--------------------------------------WWWW
+  WWWW--------------------------------------WWWW
+  WWWW-----F---F---F---F---F---F---F---F----WWWW
+  WWWW--------------------------------------WWWW
+  WWWW--------------------------------------WWWW
+  WWWW-----F---F---F---F---F---F---F---F----WWWW
+  WWWW--------------------------------------WWWW
+  WWWW--------------------------------------WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [22, 27]
+  arrival: [5, 36]
   down: [24, 4]
   boss: [20, 5]
 objects:
@@ -80,8 +92,8 @@ objects:
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 22
-  y: 25
+  x: 5
+  y: 34
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -196,8 +208,8 @@ npcs:
       settles on you, and you feel the last few minutes go thin, as if they might be taken back.']
   hideIf: DEATH_EYE_DEFEATED
 transitions:
-- {x: 22, y: 26, targetMap: past-temple-4, targetEntrance: down}
-- {x: 23, y: 26, targetMap: past-temple-4, targetEntrance: down}
+- {x: 5, y: 35, targetMap: past-temple-4, targetEntrance: down}
+- {x: 6, y: 35, targetMap: past-temple-4, targetEntrance: down}
 - x: 22
   y: 3
   targetMap: past-chaos
@@ -208,7 +220,7 @@ transitions:
   targetMap: past-chaos
   targetEntrance: arrival
   requiredFlags: [DEATH_EYE_DEFEATED]
-encounterRate: {min: 16, max: 28}
+encounterChance: 8
 encounters:
 - groups:
   - {id: rhyos, min: 1, max: 2}

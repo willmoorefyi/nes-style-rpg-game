@@ -3024,6 +3024,28 @@
   items: {}
   gold: 100
   enemies: []
+- id: s1_past_1
+  name: S1-4g - Temple of the Past 1, the lower undercroft below the time gate
+  mode: field
+  map: past-temple-1
+  entrance: arrival
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 36, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: s1_past_5
+  name: S1-4g - Temple of the Past 5, the lower hall of piers
+  mode: field
+  map: past-temple-5
+  spawn: [20, 39]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 38, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: ar_keep
   name: AR-P2 - Western Keep 1F
   mode: field

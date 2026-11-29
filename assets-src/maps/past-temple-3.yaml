@@ -81,10 +81,22 @@ ground: |
   WWWW------------------------WWWW
   WWWW------------------------WWWW
   WWWW------------------------WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWW
+  WWWWFFFFFFFFFFFFFFFFFFFFF--FWWWW
+  WWWWFFFFFFFFFFFFFFFFFFFFF--FWWWW
+  WWWW------------------------WWWW
+  WWWW------------------------WWWW
+  WWWW-----F----F----F----F---WWWW
+  WWWW------------------------WWWW
+  WWWW------------------------WWWW
+  WWWW-----F----F----F----F---WWWW
+  WWWW------------------------WWWW
+  WWWW------------------------WWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [15, 41]
+  arrival: [5, 48]
   down: [18, 4]
   boss: [15, 8]
 objects:
@@ -92,8 +104,8 @@ objects:
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 15
-  y: 39
+  x: 5
+  y: 46
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -189,8 +201,8 @@ npcs:
       shrine sank, and this nave sank with it, a hundred lifetimes before your birth. Here the tide still comes in. Wade out to me.']
   hideIf: PAST_DROWNED_DEFEATED
 transitions:
-- {x: 15, y: 40, targetMap: past-temple-2, targetEntrance: down}
-- {x: 16, y: 40, targetMap: past-temple-2, targetEntrance: down}
+- {x: 5, y: 47, targetMap: past-temple-2, targetEntrance: down}
+- {x: 6, y: 47, targetMap: past-temple-2, targetEntrance: down}
 - x: 19
   y: 3
   targetMap: past-temple-4
@@ -201,7 +213,7 @@ transitions:
   targetMap: past-temple-4
   targetEntrance: arrival
   requiredFlags: [PAST_DROWNED_DEFEATED]
-encounterRate: {min: 16, max: 28}
+encounterChance: 11
 encounters:
 - groups:
   - {id: rhyos, min: 1, max: 2}

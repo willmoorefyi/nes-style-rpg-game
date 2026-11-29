@@ -85,7 +85,7 @@ transitions:
   requiredFlags: [PAST_SERAPH_DEFEATED]
 name: Temple of the Past 4
 music: dungeon
-encounterRate: {min: 16, max: 28}
+encounterChance: 12
 encounters:
 - groups:
   - {id: rhyos, min: 1, max: 2}

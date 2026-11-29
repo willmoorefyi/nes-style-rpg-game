@@ -76,9 +76,24 @@ ground: |
   WWWWWWWWWWWWW--FFFFFFFFFFFFWWWWWWWWWWWWW
   WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
   WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWW
+  WWWWWFFFFFFFFFFFFFFFFFFF--FFFFFFFFFWWWWW
+  WWWWWFFFFFFFFFFFFFFFFFFF--FFFFFFFFFWWWWW
+  WWWWW------------------------------WWWWW
+  WWWWW------------------------------WWWWW
+  WWWWW------------------------------WWWWW
+  WWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWW--FFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWW
+  WWWWW--FFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWW
+  WWWWW------------------------------WWWWW
+  WWWWW------------------------------WWWWW
+  WWWWW------------------------------WWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [19, 37]
+  arrival: [31, 50]
   down: [15, 6]
   down_east: [24, 6]
   boss: [19, 7]
@@ -87,8 +102,8 @@ objects:
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 19
-  y: 35
+  x: 31
+  y: 48
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -145,6 +160,26 @@ objects:
   x: 4
   y: 20
   block: false
+- type: deco
+  parts:
+  - [brazier]
+  x: 12
+  y: 44
+- type: deco
+  parts:
+  - [brazier]
+  x: 12
+  y: 50
+- type: deco
+  parts:
+  - [brazier]
+  x: 24
+  y: 44
+- type: deco
+  parts:
+  - [brazier]
+  x: 24
+  y: 50
 - type: deco
   parts:
   - [ar_ruin_column_rune_0_0]
@@ -232,8 +267,8 @@ npcs:
       Sovereign: I remember you. You broke my seal under Melmond. Here the seal was never set, and the cold has had longer to grow.']
   hideIf: PAST_LICH_DEFEATED
 transitions:
-- {x: 19, y: 36, targetMap: temple-of-fiends, targetEntrance: time_gate}
-- {x: 20, y: 36, targetMap: temple-of-fiends, targetEntrance: time_gate}
+- {x: 31, y: 49, targetMap: temple-of-fiends, targetEntrance: time_gate}
+- {x: 32, y: 49, targetMap: temple-of-fiends, targetEntrance: time_gate}
 - x: 14
   y: 4
   targetMap: past-temple-2
@@ -254,7 +289,7 @@ transitions:
   targetMap: past-temple-2
   targetEntrance: east
   requiredFlags: [PAST_LICH_DEFEATED]
-encounterRate: {min: 16, max: 28}
+encounterChance: 9
 encounters:
 - groups:
   - {id: death_knight, min: 1, max: 3}

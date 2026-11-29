@@ -29,7 +29,10 @@ MATS = {"floor_stone": {"from": "ar_temple_floor_cool", "hue": 25, "sat": 0.55, 
 LEGEND = "legend: W rock  F wall face  - temple stone  + red runner  % fallen masonry  ≈ flood water (deep)"
 EXIT = {"map": "overworld", "entrance": "temple"}
 BACKDROP = "fiend_hall"
-RATE = {"min": 16, "max": 28}
+# pass S1 (S1-4g): FF1's Temple of the Past chances x/256, one per floor (the fiend floors 9 / 10 / 11 / 12, D-S2);
+# the shrine of Chaos has no random battles
+CHANCE = {"past-temple-1": 9, "past-temple-2": 10, "past-temple-3": 11, "past-temple-4": 12, "past-temple-5": 8,
+          "past-chaos": 0}
 CONCEPT = ("Concept: the Temple of Fiends as it stood before it fell, kept whole by the power that holds Chaos; "
            "the four fiends wait in it a second time, each on its own floor, and the deeper you go the less of the "
            "temple has collapsed.")
@@ -63,8 +66,8 @@ LOWER = [{"groups": [{"id": "rhyos", "min": 1, "max": 2}], "weight": 3},
          {"groups": [{"id": "vampire_lord", "min": 1}, {"id": "rhyos", "min": 1}], "weight": 1}]
 
 
-def quiet(table: list, bg: str, reach_roots: list | None = None) -> dict:
-    return {"encounterRate": RATE, "encounters": table, "battleBackgrounds": {"default": bg},
+def quiet(map_id: str, table: list, bg: str, reach_roots: list | None = None) -> dict:
+    return {"encounterChance": CHANCE[map_id], "encounters": table, "battleBackgrounds": {"default": bg},
             "no_static_chokepoints": reach_roots is None,
             "no_unreachable_walkable": {"reach_roots": reach_roots} if reach_roots else True}
 
@@ -75,7 +78,7 @@ class Room(BaseRoom):
         doc = {"exit": EXIT, "canSave": False, **(extra or {})}
         note = f"{CONCEPT}\nDistinct: {DISTINCT[self.id]}.\n{TOPOLOGY}"
         return super().write(header + "\n" + note, entrances, kits=KITS, mats=MATS, trim=None,
-                             quiet=quiet(table, bg, reach_roots), script=script, legend=LEGEND, music="dungeon",
+                             quiet=quiet(self.id, table, bg, reach_roots), script=script, legend=LEGEND, music="dungeon",
                              extra=doc)
 
     def gated_stairs_down(self, x: int, y: int, to_map: str, to_entrance: str, flag: str) -> None:
