@@ -227,7 +227,7 @@ dungeons:
   start: {map: citadel-1f, entrance: arrival}
   goal: {boss: citadel-3f}
   ff1: {cells: 854, chests: 10, story: 175, clear: 295}
-  enforce: false
+  enforce: true    # S1-4d
 - id: waterfall_cave
   maps: [waterfall-cave]
   start: {map: waterfall-cave, entrance: arrival}
