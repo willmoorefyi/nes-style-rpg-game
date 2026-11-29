@@ -6,10 +6,12 @@ sky-castle-1f.yaml, sky-castle-2f.yaml.
   sky-castle-1f  the dock ring: an octagonal walk round a well of open sky, four spokes over the air to a central
                  hub whose north stair climbs to 2F's arrival island; the Mirage console's beam sets the party down
                  on the south berth (entrance `arrival`), whose tip drops back to the Mirage Tower's top; the east
-                 berth holds a second stair up (to 2F's east island), three blind berths a chest each
+                 berth holds a second stair up (to 2F's east island), three blind berths a chest each; two dock stairs off the
+                 ring's south side lead down to the chandlery and the sail loft, two chests each (S1-4f)
   sky-castle-2f  the light-bridge maze: six floating islands over the sky, joined by narrow light-bridges and by
                  amber conveyor belts that carry the walker one way only (B to D, C to F, D to the stair island E, and
-                 E back to C); the stair up stands on E, reached only by a belt; three blind bridge stubs hold chests
+                 E back to C); the stair up stands on E, reached only by a belt; three blind bridge stubs hold chests;
+                 a bridge east off E reaches G, the lantern island, with two more (S1-4f)
 """
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ def octagon(x0: int, y0: int, x1: int, y1: int, cut: int) -> list[tuple[int, int
 
 
 # ════════════════════════════ 1F: the dock ring ════════════════════════════
-f1 = Room("sky-castle-1f", "Sky Castle 1F", 40, 38)
+f1 = Room("sky-castle-1f", "Sky Castle 1F", 40, 44)
 g = f1.g
 outer = polygon_mask(g.w, g.h, octagon(5, 6, 35, 32, 5))
 inner = polygon_mask(g.w, g.h, octagon(8, 9, 32, 29, 4))
@@ -49,6 +51,10 @@ g.carve(35, 20, 38, 21)                          # the east berth, its stair up 
 g.carve(20, 1, 20, 5)                            # the north berth (blind)
 g.carve(1, 18, 4, 18)                            # the west berth (blind)
 g.carve(35, 26, 38, 26)                          # the south-east berth (blind)
+g.carve(15, 32, 16, 35)                          # S1-4f: the south-west dock stair ...
+g.carve(4, 36, 16, 42)                           # ... down to the chandlery
+g.carve(23, 32, 24, 35)                          # and the south-east dock stair ...
+g.carve(23, 36, 36, 42)                          # ... down to the sail loft
 g.faces(2)
 f1.stairs_up(17, 13, "sky-castle-2f", "arrival")
 f1.stairs_up(36, 18, "sky-castle-2f", "east")
@@ -62,7 +68,13 @@ f1.npcs += [
     chest("berth_north_ring", "pro_ring", "a ProRing", 20, 1),
     chest("berth_west", "phoenix_down", "a Phoenix Down", 1, 18),
     chest("berth_southeast", "ether", "an Ether", 38, 26),
+    chest("chandlery_a", "hi_potion", "a Hi-Potion", 16, 37),                       # S1-4f
+    chest("chandlery_b", "phoenix_down", "a Phoenix Down", 13, 36),
+    chest("loft_a", "ether", "an Ether", 23, 37),
+    chest("loft_b", "cabin", "a Cabin", 26, 36),
 ]
+for x, y in ((5, 41), (6, 41), (35, 41)):
+    f1.deco([["crate"]], x, y)
 f1.npcs.append({"id": "wnd_sentry_hub", "sprite": "robot_sentry", "x": 23, "y": 17, "dialog": [   # AR: flavour only
     "The sentry's lens turns to follow you. A thin voice crackles: \"BERTH... UNASSIGNED. AWAIT... THE STEWARD.\""]})
 f1.write("Sky Castle 1F: the dock ring round a well of sky; four spokes to the hub, whose stair climbs to 2F.",
@@ -91,6 +103,8 @@ g.carve(7, 13, 7, 23, "+")                       # A - C
 g.carve(8, 18, 10, 18, "+")                      # ... and its blind stub
 g.carve(24, 16, 28, 16, "+")                     # F - D
 g.carve(38, 14, 41, 14, "+")                     # a blind stub off D
+g.carve(31, 5, 35, 5, "+")                       # S1-4f: E - G, a bridge east off the stair island ...
+g.carve(36, 2, 43, 8)                            # ... to G, the lantern island
 g.faces(2)
 f2.belt([(35, y) for y in range(20, 24)], "d_belt")        # B => D
 f2.belt([(x, 12) for x in range(12, 16)], "f_belt")        # C => F
@@ -105,6 +119,8 @@ f2.npcs += [
     chest("bridge_south", "diamond_helm", "a Diamond Helm", 22, 31),
     chest("bridge_west", "cabin", "a Cabin", 10, 18),
     chest("bridge_east_opal", "opal_gauntlet", "an Opal Gauntlet", 41, 14),
+    chest("lantern_a", "hi_potion", "a Hi-Potion", 37, 4),                          # S1-4f
+    chest("lantern_b", "ether", "an Ether", 37, 7),
 ]
 f2.npcs.append({"id": "wnd_sentry_east", "sprite": "robot_sentry", "x": 41, "y": 30, "dialog": [  # AR: flavour only
     "Rust has fused the sentry's joints. Somewhere inside it a gear ticks once, and stops."]})

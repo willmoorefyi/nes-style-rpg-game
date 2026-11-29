@@ -71,11 +71,17 @@ ground: |
   WWWWWWW-------------------------WWWWWWWW
   WWWWWWWW-----------------------WWWWWWWWW
   WWWWWWWWW---------------------WWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW--WW--WW--WWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW--WW--WW--WWWWWWWWWWWWWWW
+  WWWWFFFFFFFFFFF--WW--WW--FFFFFFFFFFFFWWW
+  WWWWFFFFFFFFFFF--WW--WW--FFFFFFFFFFFFWWW
+  WWWW-------------WW--WW--------------WWW
+  WWWW-------------WWWWWW--------------WWW
+  WWWW-------------WWWWWW--------------WWW
+  WWWW-------------WWWWWW--------------WWW
+  WWWW-------------WWWWWW--------------WWW
+  WWWW-------------WWWWWW--------------WWW
+  WWWW-------------WWWWWW--------------WWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
   arrival: [19, 34]
@@ -132,6 +138,21 @@ objects:
   y: 29
 - type: deco
   parts:
+  - [crate]
+  x: 5
+  y: 41
+- type: deco
+  parts:
+  - [crate]
+  x: 6
+  y: 41
+- type: deco
+  parts:
+  - [crate]
+  x: 35
+  y: 41
+- type: deco
+  parts:
   - [ar_light_pylon_0_0]
   - [ar_light_pylon_1_0]
   x: 9
@@ -183,6 +204,34 @@ npcs:
   chestItem: ether
   chestFlag: CHEST_WND_D2_BERTH_SOUTHEAST
   dialog: [You found an Ether!]
+- id: chest_chandlery_a
+  sprite: chest
+  x: 16
+  y: 37
+  chestItem: hi_potion
+  chestFlag: CHEST_WND_D2_CHANDLERY_A
+  dialog: [You found a Hi-Potion!]
+- id: chest_chandlery_b
+  sprite: chest
+  x: 13
+  y: 36
+  chestItem: phoenix_down
+  chestFlag: CHEST_WND_D2_CHANDLERY_B
+  dialog: [You found a Phoenix Down!]
+- id: chest_loft_a
+  sprite: chest
+  x: 23
+  y: 37
+  chestItem: ether
+  chestFlag: CHEST_WND_D2_LOFT_A
+  dialog: [You found an Ether!]
+- id: chest_loft_b
+  sprite: chest
+  x: 26
+  y: 36
+  chestItem: cabin
+  chestFlag: CHEST_WND_D2_LOFT_B
+  dialog: [You found a Cabin!]
 - id: wnd_sentry_hub
   sprite: robot_sentry
   x: 23
@@ -195,7 +244,7 @@ transitions:
 - {x: 37, y: 19, targetMap: sky-castle-2f, targetEntrance: east}
 - {x: 19, y: 36, targetMap: mirage-3f, targetEntrance: ring}
 - {x: 20, y: 36, targetMap: mirage-3f, targetEntrance: ring}
-encounterRate: {min: 18, max: 30}
+encounterChance: 8
 encounters:
 - groups:
   - {id: air_elemental, min: 1, max: 2}

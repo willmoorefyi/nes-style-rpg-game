@@ -3,15 +3,17 @@
   python3 -I assets-src/tools/layouts/wind/mirage_floors.py && python3 -I assets-src/tools/build_map.py mirage-1f mirage-2f mirage-3f
 
   mirage-1f  the vestibule (the overworld door's `arrival`) and its chime door, a `keyItemGates` pair that wants the
-             `chime` (beyond it, `inner`); then the spiral gallery: an outer and an inner ring round the shaft's foot,
-             each blocked just short of where it is entered, so the walker winds the whole way round twice before the
-             core; the core's stair up, and the sealed well at the shaft's foot (its own stair up, a chest, and the
+             `chime` (beyond it, `inner`); then the spiral gallery: an outer ring round the shaft's foot, open both
+             ways from the door to the stair-cut at its north side, and an inner ring blocked just east of where it is
+             entered, so the walker winds the long way round it to the core (S1-4f: one turn shorter, FF1's story);
+             the bronze store off the outer ring's east side and the lamp room off the vestibule (S1-4f); the core's stair up, and the sealed well at the shaft's foot (its own stair up, a chest, and the
              landing of the fall from 2F)
   mirage-2f  two half-floors either side of the open shaft, joined only by a bronze bridge; the west half runs from the
              arrival hall up a corridor to the north room (the stair down into the well) and the ledge to the bridge;
              one cracked span off the bridge
-             drops the walker into the 1F well (one-way); the east half holds the stair up
-  mirage-3f  the console room: a console of bronze dials with a square socket (`requiredItem: cube`, cutscene
+             drops the walker into the 1F well (one-way); the east half holds the stair up and (S1-4f) the windlass
+             room; the gallery of winds lies under the west half
+  mirage-3f  the console room (two orrery rooms off the stairwell's bay, S1-4f): a console of bronze dials with a square socket (`requiredItem: cube`, cutscene
              `mirage_ascent`, onceFlag SKY_FORTRESS_OPEN, which warps to `sky-castle-1f` `arrival`); the bronze ring
              in the floor before it lifts the party to the sky castle again once SKY_FORTRESS_OPEN is set
 """
@@ -28,15 +30,14 @@ DOOR = ("A tall door of pale metal fills the arch, without handle or keyhole. Al
         "bronze cups, and it gives off a faint hum, as if it were waiting to hear one note.")
 
 # ════════════════════════════ 1F: the vestibule, the spiral and the well ════════════════════════════
-f1 = Room("mirage-1f", "Mirage Tower 1F", 38, 40, "1f")
+f1 = Room("mirage-1f", "Mirage Tower 1F", 52, 40, "1f")
 g = f1.g
 for x0, y0, x1, y1 in [(2, 3, 35, 4), (2, 27, 35, 28), (2, 3, 3, 28), (34, 3, 35, 28)]:
     g.carve(x0, y0, x1, y1)              # the outer ring
 for x0, y0, x1, y1 in [(7, 8, 30, 9), (7, 22, 30, 23), (7, 8, 8, 23), (29, 8, 30, 23)]:
     g.carve(x0, y0, x1, y1)              # the inner ring
-g.rect(15, 27, 16, 28, "W")              # the outer ring is blocked just west of the door's way in
-g.rect(12, 22, 13, 23, "W")              # and the inner ring just east of its way in
-g.carve(10, 24, 11, 26)                  # outer ring -> inner ring (the far end of the first turn)
+g.carve(24, 5, 25, 7)                    # outer ring -> inner ring, the stair-cut at the north side (S1-4f)
+g.rect(26, 8, 27, 9, "W")                # the inner ring is blocked just east of its way in
 g.carve(12, 13, 25, 19)                  # the core round the shaft's foot
 g.rect(15, 13, 22, 17, "W")              # the well's walls
 g.carve(16, 15, 21, 16, "%")             # the well: fallen masonry at the shaft's foot
@@ -49,6 +50,9 @@ g.carve(12, 34, 12, 34)                  # its two niches (dead ends)
 g.carve(25, 34, 25, 34)
 g.carve(18, 29, 19, 31, "+")             # the chime door's arch (its first row is the gate)
 g.carve(18, 37, 19, 39)                  # the way out to the sands
+g.carve(36, 15, 37, 16)                  # S1-4f: the outer ring's east door ...
+g.carve(38, 6, 49, 26)                   # ... to the bronze store
+g.carve(26, 32, 36, 38)                  # S1-4f: the lamp room, through the vestibule's east niche
 g.faces(2)
 f1.stairs_up(12, 11, "mirage-2f", "arrival")
 f1.stairs_up(18, 13, "mirage-2f", "well")
@@ -67,8 +71,16 @@ f1.npcs += [
     chest("outer_spur", "cabin", "a Cabin", 20, 6),
     chest("inner_spur", "phoenix_down", "a Phoenix Down", 10, 16),
     chest("well", "diamond_helm", "a Diamond Helm", 21, 15),
+    chest("store_north", "hi_potion", "a Hi-Potion", 40, 12),                       # S1-4f
+    chest("store_south", "ether", "an Ether", 40, 19),
+    chest("store_deep", "phoenix_down", "a Phoenix Down", 44, 15),
+    chest("lamp_north", "cabin", "a Cabin", 28, 33),
+    chest("lamp_south", "hi_potion", "a Hi-Potion", 28, 37),
 ]
-f1.write("Mirage Tower 1F: the vestibule and its chime door; the spiral gallery wound twice round the shaft's foot.",
+for x, y in ((47, 8), (48, 8), (47, 24)):
+    f1.deco([["crate"]], x, y)
+f1.deco([["barrel"]], 48, 24)
+f1.write("Mirage Tower 1F: the vestibule and its chime door; the spiral gallery round the shaft's foot.",
          {"arrival": [18, 37], "inner": [18, 29], "up": [12, 13], "well": [18, 15], "shaft": [20, 16]},
          # the well is reached only from 2F (its stair down, or the fall): a reach root, and no chokepoint check (it
          # floods from the arrival alone; 1F's only static NPCs are the three chests, each at a dead end)
@@ -80,7 +92,7 @@ f1.write("Mirage Tower 1F: the vestibule and its chime door; the spiral gallery 
                     "go of us.\""]}]})
 
 # ════════════════════════════ 2F: the two half-floors and the bridge ════════════════════════════
-f2 = Room("mirage-2f", "Mirage Tower 2F", 40, 32, "2f")
+f2 = Room("mirage-2f", "Mirage Tower 2F", 52, 40, "2f")
 g = f2.g
 g.rect(16, 3, 23, 28, "x")               # the open shaft
 g.carve(3, 22, 13, 27)                   # west half: the south hall (the arrival)
@@ -93,7 +105,10 @@ g.carve(15, 14, 24, 15, "+")             # the bronze bridge over the shaft
 g.carve(19, 16, 19, 16, "+")             # the cracked span off the bridge
 g.set(19, 17, "%")                       # where it gives way
 g.carve(25, 11, 36, 17)                  # east half: the hall at the shaft's east lip
-g.carve(37, 14, 37, 14)                  # its east spur (a dead end)
+g.carve(37, 14, 39, 14)                  # its east passage (S1-4f) ...
+g.carve(40, 9, 50, 22)                   # ... to the windlass room
+g.carve(8, 28, 9, 29)                    # S1-4f: the south hall's door ...
+g.carve(3, 30, 30, 37)                   # ... down to the gallery of winds
 g.carve(31, 8, 32, 10)                   # hall -> the north wing
 g.carve(27, 4, 36, 7)                    # the north wing
 g.carve(37, 5, 37, 5)                    # its end
@@ -115,12 +130,19 @@ f2.npcs += [
     chest("north_spur", "ether", "an Ether", 10, 3),
     chest("north_wing", "diamond_armlet", "a Diamond Armlet", 37, 5),
     chest("south_nook_hammer", "thor_hammer", "a Thor Hammer", 36, 28),
+    chest("windlass_north", "hi_potion", "a Hi-Potion", 41, 11),                    # S1-4f
+    chest("windlass_south", "ether", "an Ether", 41, 18),
+    chest("windlass_deep", "cabin", "a Cabin", 46, 10),
+    chest("gallery_west", "phoenix_down", "a Phoenix Down", 5, 31),
+    chest("gallery_east", "hi_potion", "a Hi-Potion", 12, 31),
 ]
+for x in (44, 47):
+    f2.pillar(x, 15)
 f2.write("Mirage Tower 2F: two half-floors joined by a bronze bridge over the open shaft; a cracked span drops to 1F.",
          {"arrival": [4, 26], "well": [6, 6], "up": [28, 22]})
 
 # ════════════════════════════ 3F: the console room ════════════════════════════
-f3 = Room("mirage-3f", "Mirage Tower 3F", 28, 24, "3f")
+f3 = Room("mirage-3f", "Mirage Tower 3F", 28, 30, "3f")
 g = f3.g
 g.carve(6, 5, 21, 19)                    # the round chamber
 g.carve(4, 7, 23, 17)
@@ -129,6 +151,10 @@ g.carve(11, 20, 16, 21)                  # the stairwell's bay
 g.carve(2, 12, 3, 12)                    # the west alcove (a dead end)
 g.carve(24, 12, 25, 12)                  # the east alcove (a dead end)
 g.carve(21, 3, 21, 4)                    # the lookout slot (a dead end)
+g.carve(10, 21, 10, 22)                  # S1-4f: the bay's west door ...
+g.carve(3, 22, 9, 28)                    # ... to the west orrery room
+g.carve(17, 21, 17, 22)                  # and its east door ...
+g.carve(18, 22, 24, 28)                  # ... to the east orrery room
 g.faces(2)
 f3.stairs_down(13, 20, "mirage-2f", "up")
 f3.deco(RING, 13, 9, block=False)
@@ -144,6 +170,10 @@ for x in (8, 19):
 f3.npcs += [
     chest("west_alcove", "white_robe", "a White Robe", 2, 12),
     chest("east_alcove", "defender", "a Defender", 25, 12),
+    chest("orrery_west_a", "hi_potion", "a Hi-Potion", 8, 24),                      # S1-4f
+    chest("orrery_west_b", "ether", "an Ether", 4, 27),
+    chest("orrery_east_a", "phoenix_down", "a Phoenix Down", 19, 24),
+    chest("orrery_east_b", "cabin", "a Cabin", 23, 27),
     {"id": "mirage_console", "sprite": "chest", "tint": "#b48a48", "x": 13, "y": 5, "requiredItem": "cube",
      "cutscene": {"id": "mirage_ascent", "onceFlag": OPEN},
      "dialog": [{"condition": OPEN,

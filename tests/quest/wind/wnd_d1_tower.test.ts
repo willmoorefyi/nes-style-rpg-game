@@ -1,6 +1,6 @@
 /**
- * The Mirage Tower on the compiled maps (docs/WORLD_PLAN.md 4.0.2, 4.7; WND-D1): chests 3 / 2 per floor and EXIT, the
- * vestibule's chime door (the only way to `inner`), the spiral gallery (the core's stair is a long walk round both
+ * The Mirage Tower on the compiled maps (docs/WORLD_PLAN.md 4.0.2, 4.7; WND-D1): chests 8 / 8 / 6 per floor (S1-4f) and EXIT, the
+ * vestibule's chime door (the only way to `inner`), the spiral gallery (the core's stair is a long walk round the
  * rings), the shaft's sealed well (reached only from 2F: its stair down and the one-way fall off the bridge), the two
  * half-floors of 2F joined only by the bridge, the console (the cube, `mirage_ascent`, SKY_FORTRESS_OPEN, the warp to
  * `sky-castle-1f`) and the ring that lifts the party again once the flag is set; the canon entrances and the roster.
@@ -44,8 +44,8 @@ const stairTo = (m: MapData, target: string, entrance?: string): string[] => m.t
 const gates = (m: MapData): Set<string> => new Set((m.keyItemGates ?? []).map((g) => `${g.x},${g.y}`));
 
 describe('WND-D1: the Mirage Tower (S27)', () => {
-  it('chests 3 / 3 / 2, each flag CHEST_WND_D1_; EXIT to the sands; the canon entrances; the tower background', () => {
-    expect([f1, f2, f3].map((m) => chests(m).length)).toEqual([3, 3, 2]);
+  it('chests 8 / 8 / 6 (S1-4f, at FF1\'s size), each flag CHEST_WND_D1_; EXIT to the sands; the canon entrances; the tower background', () => {
+    expect([f1, f2, f3].map((m) => chests(m).length)).toEqual([8, 8, 6]);
     for (const m of [f1, f2, f3]) {
       for (const c of chests(m)) expect(c.chestFlag, c.id).toMatch(/^CHEST_WND_D1_/);
       expect(m.exit).toEqual({ map: 'overworld', entrance: 'wnd_mirage' });
@@ -70,12 +70,13 @@ describe('WND-D1: the Mirage Tower (S27)', () => {
     expect(open.has(key(at(f1, 'inner')))).toBe(true);
   });
 
-  it('1F: the spiral winds round both rings, so the stair up is far from the door though the core is near it', () => {
+  // S1-4f (FF1's story): the outer ring is open both ways to the north stair-cut, the inner wound the long way; 110
+  it('1F: the spiral winds round the rings, so the stair up is far from the door though the core is near it', () => {
     const d = dist(f1, at(f1, 'inner'));
     const up = Math.min(...stairTo(f1, 'mirage-2f', 'arrival').map((k) => d.get(k) ?? Infinity));
     const [ix, iy] = at(f1, 'inner');
     const [ux, uy] = at(f1, 'up');
-    expect(up).toBeGreaterThan(150);
+    expect(up).toBeGreaterThan(100);
     expect(Math.abs(ix - ux) + Math.abs(iy - uy)).toBeLessThan(25);
   });
 

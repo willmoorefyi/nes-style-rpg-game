@@ -937,6 +937,40 @@ door median, fixed as logged). Browser (`?mute=1`): `s1_waterfall` (the curtain 
 battle at 8/256 on the waterfall backdrop) and `s1_shrine_b4` (the deep gallery and its niche chest); screenshots in
 `~/temp/ff-game/steps/s1-4e/`.
 
+## S1-4f result (2026-11-29, on 7ad05c40)
+
+**Mirage Tower** (`layouts/wind/mirage_floors.py`, `mirage_common.CHANCE` 8): 1F 52x40 (the outer ring open both ways
+from the chime door to a stair-cut at its north side, the inner ring blocked just east of it so the walker winds the
+long way to the core: one turn shorter than before, FF1's story; the bronze store off the east side, the lamp room off
+the vestibule), 2F 52x40 (the windlass room east of the east hall, the gallery of winds under the west half; the two
+half-floors still meet only on the bridge), 3F 28x30 (two orrery rooms off the stairwell's bay). 14 new chests
+(consumables), 8 / 8 / 6 per floor; `ff1Chests` C4 unchanged.
+
+**Sky Castle** (`layouts/wind/sky_lower.py`, `sky_upper.py`, `sky_common.CHANCE` 8, 5F `SPIRE_CHANCE` 24, the engine
+zone 8): 1F 40x44 (two dock stairs off the ring's south side to the chandlery and the sail loft), 2F (G, the lantern
+island, by a bridge east off E), 3F (the copy room and the instrument room off the landing), 4F 44x38 (the boiler room
+under the south hall; the engine zone covers the whole floor), 5F unchanged (the seraph and S28's cells kept). 12 new
+chests, 7 / 5 / 7 / 6 / 2 per floor; `ff1Chests` C6, C15, C16 unchanged. Every old chest, NPC, stair, belt, gate and
+inspect cell kept; the props of `props_ar_maps.DRESS` stand where they were.
+
+Mirage + Sky: cells 4,390 (>= 4,116), chests 49 (>= 47), story 325 (292-394; was 397), clear 1,217 (916-1,240).
+`exploreTour` gains `mirage-*` and `sky-castle-*` (variant M). `enforce: true`; `npm run travel`: 80 rows, 77 in
+window, 0 enforced OUT.
+
+**Grind re-fit** (`grind-fit --fit S27,S28`, S31 by hand): S27 1.0 -> 2.5 (L30.80, base 30.72; start gold +1.7 %), S28
+1.0 -> 3.0 (the Hollow Seraph L34.31, base 34.28; -1.7 %), S31 1.0 -> 13.0 (L32.98, base 33.41, -0.43; -1.7 %;
+decisions log). S29 L34.48 (+0.08), S30 (Lich 2) L35.77 (+0.08). `--check` OK. `quest --strict` OK (c: 937,893 states;
+(f) `crescent 9883/78670`, `gaia 119560/290990`). No gate row or `nonLoadBearing` changed (no `--mutate`).
+
+**Tests and data**: the chest counts in `wnd_d1_tower` / `wnd_d2_sites`; the 1F spiral's walk bound 150 -> 100
+(measured 110: one turn shorter, FF1's story); `questCurve`'s Chaos-door median back to [38, 41] (S1-4e's relaxation
+undone); scenarios `s1_mirage_1f`, `s1_sky_1f`.
+
+**Gates**: the three layout scripts re-run byte-equal; `build_map.py` and `--check-determinism` on the 8 maps; `npm run
+travel` 0 enforced OUT; `quest --strict` OK; `grind-fit --check` OK; `npm run build` OK; the touched tests (19 files,
+257 tests) and `nonLoadBearingCells`; `test:fast` 510 files, 12,349 tests pass (2 workers). Browser (`?mute=1`): `s1_mirage_1f` (a guardian
+on the outer ring at 8/256) and `s1_sky_1f` (the chandlery's chests); screenshots in `~/temp/ff-game/steps/s1-4f/`.
+
 ## S1 decisions log
 
 Standing rule (user, 2026-11-29): balance guardrails never block a tranche; each one that trips is relaxed minimally or
@@ -949,3 +983,6 @@ re-baselined with its measured value, logged here and reported at the end.
 | S1-4d | none | S18 L26.36 (-0.04), S19 L26.66 (-0.01), gold -3.2 / -2.4 %, Gaia 119,560 (50 % wall 145,495) | - | every guardrail held |
 | S1-4e | S21 at the grind floor 1.0 | L29.51 (base 29.22, +0.29), gold -3.1 % | kept | inside ±0.5; the Waterfall cave's new battles are surplus, no grind below 1.0 |
 | S1-4e | `questCurve.test.ts` Chaos-door median [38, 41] | 41.23 (S27-S30 +0.45 until S1-4f re-fits them) | top 41 -> 42 | later stages may drift inside their bands (5.5 step 2); re-checked at S1-4f |
+| S1-4f | S31 (optional, no band) under ±0.5 | L32.03 at grind 1.0 (base 33.41, -1.38): the Sky Castle's tour no longer charges 1F-3F's every cell to its walk | grind 1.0 -> 13.0 (L32.98, -0.43), S28 re-fit to 3.0 | `--check` covers S31; no cap (D-S12); S28, S29, S30 stay within 0.08 |
+| S1-4f | `wnd_d1_tower` 1F spiral walk > 150 | 110 | bound 100 | the story cut FF1 asks for (397 -> 325) is the spiral's second turn |
+| S1-4f | S1-4e's Chaos-door relaxation | back within [38, 41] | bound restored to 41 | S27-S30 re-fit |

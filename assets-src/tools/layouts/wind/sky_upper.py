@@ -6,10 +6,10 @@ sky-castle-3f.yaml, sky-castle-4f.yaml, sky-castle-5f.yaml.
   sky-castle-3f  the archive: the stair arrives in a south landing below a reading hall of shelf stacks and star
                  charts; a door in the hall's west wall opens on a narrow stair-passage down to the sealed vault (a
                  dead end holding the adamant, CHEST_WND_D2_ADAMANT); two blind north niches and an east niche hold
-                 chests; the stair up stands in the hall's north wall
+                 chests, and (S1-4f) the copy room and the instrument room off the landing three more; the stair up stands in the hall's north wall
   sky-castle-4f  the engine halls: three long halls run west to east, the stokers' aisles between their furnaces and
                  pistons, joined by cross passages that never line up; the stair up rises from the south hall's east
-                 end; three blind bays hold chests. The whole floor is the zone `wnd_d2_engine`, where the Warmech, the
+                 end; three blind bays hold chests, and (S1-4f) the boiler room under the south hall three more. The whole floor is the zone `wnd_d2_engine`, where the Warmech, the
                  engines' watchman, walks (1 in 64)
   sky-castle-5f  the seraph's spire (`canSave: false`): a narrow nave runs due north of the arrival up a light-bridge
                  runner to the Hollow Seraph before the wind crystal's altar; her fall (`wnd_seraph_falls`) lights
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from sky_common import ENGINE, ENGINE_ZONE, RATE, UPPER, WON, Room, chest  # noqa: E402
+from sky_common import CHANCE, ENGINE, ENGINE_ZONE, SPIRE_CHANCE, UPPER, WON, Room, chest  # noqa: E402
 
 SCRIPT = "wind/sky_upper.py"
 
@@ -37,6 +37,10 @@ g.carve(32, 11, 34, 11)                          # the east niche (blind)
 g.carve(2, 13, 4, 13)                            # the west door ...
 g.carve(2, 14, 2, 21)                            # ... and the narrow passage down to the vault
 g.carve(1, 22, 6, 27)                            # the sealed vault
+g.carve(14, 25, 14, 25)                          # S1-4f: the landing's west door ...
+g.carve(9, 23, 13, 27)                           # ... to the copy room
+g.carve(23, 25, 23, 25)                          # and its east door ...
+g.carve(24, 23, 32, 27)                          # ... to the instrument room
 g.faces(2)
 f3.stairs_down(18, 26, "sky-castle-2f", "up")
 f3.stairs_up(20, 4, "sky-castle-4f", "arrival")
@@ -55,6 +59,9 @@ f3.npcs += [
     chest("niche_north_west", "ether", "an Ether", 12, 3),
     chest("niche_north_east", "phoenix_down", "a Phoenix Down", 27, 3),
     chest("niche_east", "diamond_armlet", "a Diamond Armlet", 34, 11),
+    chest("copy_room", "hi_potion", "a Hi-Potion", 12, 24),                         # S1-4f
+    chest("instrument_a", "ether", "an Ether", 25, 24),
+    chest("instrument_b", "phoenix_down", "a Phoenix Down", 25, 27),
     {"id": "wnd_d2_archivist", "sprite": "old_man", "tint": "#c9a45a", "x": 24, "y": 19,
      "dialog": [{"condition": WON, "text": [
          "Archivist: The vane on the spire is turning. I had stopped recording the wind. I shall have to begin again."]},
@@ -71,7 +78,7 @@ f3.write("Sky Castle 3F: the archive; shelf stacks and star charts, a sealed vau
              "corner a note: the hard ore for the forge below the isthmus is kept in the vault."]}]})
 
 # ════════════════════════════ 4F: the engine halls ════════════════════════════
-f4 = Room("sky-castle-4f", "Sky Castle 4F", 44, 30)
+f4 = Room("sky-castle-4f", "Sky Castle 4F", 44, 38)
 g = f4.g
 g.carve(2, 13, 7, 17)                            # the west landing (from 3F)
 g.carve(8, 4, 39, 8)                             # the north hall
@@ -84,6 +91,8 @@ g.carve(20, 1, 20, 3)                            # a north bay (blind)
 g.carve(40, 6, 42, 6)                            # an east bay off the north hall (blind)
 g.carve(40, 24, 42, 24)                          # an east bay off the south hall (blind)
 g.carve(8, 27, 8, 28)                            # a coal chute off the south hall (blind)
+g.carve(30, 27, 31, 29)                          # S1-4f: the south hall's stair down ...
+g.carve(24, 30, 40, 35)                          # ... to the boiler room
 g.faces(2)
 f4.stairs_down(3, 16, "sky-castle-3f", "up")
 f4.stairs_up(36, 20, "sky-castle-5f", "arrival")
@@ -97,13 +106,16 @@ f4.npcs += [
     chest("bay_north_claw", "dragon_claw", "a Dragon Claw", 20, 1),
     chest("bay_east", "diamond_shield", "a Diamond Shield", 42, 6),
     chest("bay_south_east", "cabin", "a Cabin", 42, 24),
+    chest("boiler_a", "hi_potion", "a Hi-Potion", 28, 31),                          # S1-4f
+    chest("boiler_b", "ether", "an Ether", 33, 31),
+    chest("boiler_c", "phoenix_down", "a Phoenix Down", 28, 34),
     {"id": "wnd_ancient_stoker", "sprite": "robot_ancient", "x": 31, "y": 13, "dialog": [   # AR-N3: flavour only
         "The old robot tends the furnace with an empty shovel. It swings it to the fire, and lifts it again."]},
 ]
 f4.write("Sky Castle 4F: the engine halls; three halls of furnaces and pistons, the Warmech's beat.",
          {"arrival": [5, 14], "up": [36, 23]}, table=UPPER, bg="sky_palace", script=SCRIPT,
-         extra={"encounterZones": [{"id": ENGINE_ZONE, "name": "Sky Castle Engine Halls", "rects": [[0, 0, 43, 29]],
-                                    "encounters": ENGINE, "encounterRate": RATE}],
+         extra={"encounterZones": [{"id": ENGINE_ZONE, "name": "Sky Castle Engine Halls", "rects": [[0, 0, 43, 37]],
+                                    "encounters": ENGINE, "encounterChance": CHANCE}],
                 "inspect": [{"x": 22, "y": 7, "text": [
                     "A piston lies snapped in two, its iron scored by something that walks on more feet than a man. "
                     "The scoring runs on down the hall."]}]})
@@ -132,7 +144,7 @@ f5.npcs += [
                 "crystal, and the world has been quiet since. You will not open it."]},
 ]
 f5.write("Sky Castle 5F: the seraph's spire; she waits due north of the stair, before the wind crystal's altar.",
-         {"arrival": [12, 28], "boss": [12, 11]}, table=UPPER, bg="throne_tiamat", script=SCRIPT,
+         {"arrival": [12, 28], "boss": [12, 11]}, table=UPPER, bg="throne_tiamat", script=SCRIPT, chance=SPIRE_CHANCE,
          extra={"canSave": False,
                 "inspect": [{"x": 12, "y": 5, "text": [
                     {"condition": WON, "text": ["The crystal on the altar spins slowly on its point, and a draught "

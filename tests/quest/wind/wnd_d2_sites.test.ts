@@ -1,5 +1,5 @@
 /**
- * The sky castle on the compiled maps (docs/WORLD_PLAN.md 4.0.2, 4.7; WND-D2): the chests per floor (3 / 3 / 4 / 3 / 2)
+ * The sky castle on the compiled maps (docs/WORLD_PLAN.md 4.0.2, 4.7; WND-D2): the chests per floor (7 / 5 / 7 / 6 / 2, S1-4f)
  * and EXIT; the canon entrances and links kept for the hand-off with WND-D1 (`arrival` from `mirage_ascent`); 1F's
  * dock ring, its hub stair and the twin east-berth stair, the berth beam back to `mirage-3f`; 2F's belts, one way only,
  * and the stair island reached only by a belt; 3F's adamant in the sealed vault; 4F's zone `wnd_d2_engine` with the
@@ -72,8 +72,8 @@ function edges(): Map<string, string[]> {
 }
 
 describe('WND-D2: the sky castle (S28)', () => {
-  it('chests 3 / 3 / 4 / 3 / 2, each flag CHEST_WND_D2_; EXIT to wnd_mirage; 5F no save; the staged backdrops', () => {
-    expect(FLOORS.map((m) => chests(m).length)).toEqual([3, 3, 4, 3, 2]);
+  it('chests 7 / 5 / 7 / 6 / 2 (S1-4f), each flag CHEST_WND_D2_; EXIT to wnd_mirage; 5F no save; the staged backdrops', () => {
+    expect(FLOORS.map((m) => chests(m).length)).toEqual([7, 5, 7, 6, 2]);
     for (const m of FLOORS) {
       for (const c of chests(m)) expect(c.chestFlag, c.id).toMatch(/^CHEST_WND_D2_/);
       expect(m.exit).toEqual({ map: 'overworld', entrance: 'wnd_mirage' });

@@ -15,7 +15,7 @@ goal: CHAOS_DEFEATED
 # pass S1 (docs/STEPS_FF1_PLAN.md D-S5, variant M; user ruling 2026-11-28): the maps whose one exploration in the
 # curve model is their clear tour (every chest, stair and boss per section), not every walkable cell; S1-4a adds the
 # Marsh Cave, S1-4e the Waterfall cave and the Sea Shrine, S1-4f Mirage and the Sky Castle
-exploreTour: [marsh-cave-*, waterfall-cave, sea-shrine-*]
+exploreTour: [marsh-cave-*, waterfall-cave, sea-shrine-*, mirage-*, sky-castle-*]
 stages:
   # Act 1 (built; the integrator's)
   - id: S0
@@ -292,7 +292,7 @@ stages:
     kit: null
     maps: []
     zones: []
-    grind: 1.0
+    grind: 13.0    # pass S1-4f: the Sky Castle's tour (exploreTour) no longer charges 1F-3F's every cell to this walk; re-fit 1.0 -> 13.0
     # Smyth forges in the dwarf hall (dwarf-hall, npc ert_smyth: requiredItem adamant, cutscene ert_smyth_forge).
     # INT: built. `excalibur` is gear, but a stage's grants are key items to the verifier (questData.ts), so the
     # cutscene's give_item is tracked like any key item; the trade is switched on in earth/dwarf.py.
@@ -676,7 +676,7 @@ stages:
     kit: w_s27
     maps: [mirage-*]
     zones: [overworld:wnd_mirage_sands]
-    grind: 1.0
+    grind: 2.5    # pass S1-4f: Mirage at FF1's size, explored by its tour (exploreTour), re-fit 1.0 -> 2.5
     # WND-D1: the assumed start is WND-O's for S26 (Cornelia's south gate, the airship on the grass below it, the
     # ship at anchor off the mesa where no shore reaches it); the walk flies to the sands, rings the vestibule door
     # (the chime) and climbs to the console (the cube)
@@ -708,7 +708,7 @@ stages:
     kit: w_s28
     maps: [sky-castle-*]
     zones: [sky-castle-4f:wnd_d2_engine]
-    grind: 1.0
+    grind: 3.0    # pass S1-4f: the Sky Castle at FF1's size, explored by its tour (exploreTour), re-fit 1.0 -> 3.0
     # set down by the Mirage console's beam on 1F's south berth (mirage_ascent warps to sky-castle-1f `arrival`), the
     # airship on the sands' north meadow, the Mirage Tower's hike landing (NW2-N; the berth's beam drops back to the
     # tower's top); up the hub

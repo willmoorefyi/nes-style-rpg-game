@@ -22,8 +22,8 @@ TRIM = [176, 132, 64]                          # the bronze inlay's rim
 LEGEND = "legend: W wall top  F wall face  - sandstone  + bronze inlay / bridge  % fallen masonry  x the open shaft"
 NOTE = ("Concept: a tower that was raised in one night by people who left the ground for good; each floor is a stage of "
         "a machine for going up, and the last stage still waits for the key they took with them.\n"
-        "Distinct: a spiral gallery wound twice round the shaft's foot, each turn walled off just short of where it was "
-        "entered; a sealed well of fallen masonry at the shaft's foot, reached only from above (its own stair down from "
+        "Distinct: a spiral gallery round the shaft's foot, the outer ring climbing to the inner at its north side and "
+        "the inner walled off just past where it is entered; a sealed well of fallen masonry at the shaft's foot, reached only from above (its own stair down from "
         "2F, or the fall) and left by its own stair back up; two half-floors either side of the open shaft, joined only "
         "by one bronze bridge, with a cracked span off it that drops the walker into that well; the console's dais of "
         "bronze inlay between two globes, with a reading stand.\n"
@@ -45,6 +45,7 @@ ENCOUNTERS = {
 }
 EXIT = {"map": "overworld", "entrance": "wnd_mirage"}
 OPEN = "SKY_FORTRESS_OPEN"
+CHANCE = 8                                     # pass S1 (S1-4f): FF1's dungeon chance, 8/256
 
 
 class Room(BaseRoom):
@@ -53,7 +54,7 @@ class Room(BaseRoom):
         self.floor = floor
 
     def write(self, header: str, entrances: dict, extra: dict | None = None):
-        quiet = {"encounterRate": {"min": 18, "max": 30}, "encounters": ENCOUNTERS[self.floor],
+        quiet = {"encounterChance": CHANCE, "encounters": ENCOUNTERS[self.floor],
                  "battleBackgrounds": {"default": "tower_of_babel"}, "no_static_chokepoints": True,
                  "no_unreachable_walkable": True}
         return super().write(header + "\n" + NOTE, entrances, kits=KITS, mats=MATS, trim=TRIM, quiet=quiet,

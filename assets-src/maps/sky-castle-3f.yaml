@@ -60,13 +60,13 @@ ground: |
   WW-WW---------------------------WWWW
   WW-WW---------------------------WWWW
   WF-FF---------------------------WWWW
-  WF-FFFFWWWWWWWWWW--WWWWWWWWWWWWWWWWW
-  W------WWWWWWWWFF--FFFFWWWWWWWWWWWWW
-  W------WWWWWWWWFF--FFFFWWWWWWWWWWWWW
-  W------WWWWWWWW--------WWWWWWWWWWWWW
-  W------WWWWWWWW--------WWWWWWWWWWWWW
-  W------WWWWWWWW--------WWWWWWWWWWWWW
-  W------WWWWWWWW--------WWWWWWWWWWWWW
+  WF-FFFFWWFFFFFWWW--WWWWWFFFFFFFFFWWW
+  W------WWFFFFFWFF--FFFFWFFFFFFFFFWWW
+  W------WW-----FFF--FFFFF---------WWW
+  W------WW-----F--------F---------WWW
+  W------WW------------------------WWW
+  W------WW-----W--------W---------WWW
+  W------WW-----W--------W---------WWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
@@ -395,6 +395,27 @@ npcs:
   chestItem: diamond_armlet
   chestFlag: CHEST_WND_D2_NICHE_EAST
   dialog: [You found a Diamond Armlet!]
+- id: chest_copy_room
+  sprite: chest
+  x: 12
+  y: 24
+  chestItem: hi_potion
+  chestFlag: CHEST_WND_D2_COPY_ROOM
+  dialog: [You found a Hi-Potion!]
+- id: chest_instrument_a
+  sprite: chest
+  x: 25
+  y: 24
+  chestItem: ether
+  chestFlag: CHEST_WND_D2_INSTRUMENT_A
+  dialog: [You found an Ether!]
+- id: chest_instrument_b
+  sprite: chest
+  x: 25
+  y: 27
+  chestItem: phoenix_down
+  chestFlag: CHEST_WND_D2_INSTRUMENT_B
+  dialog: [You found a Phoenix Down!]
 - id: wnd_d2_archivist
   sprite: old_man
   tint: '#c9a45a'
@@ -415,7 +436,7 @@ transitions:
 - {x: 19, y: 26, targetMap: sky-castle-2f, targetEntrance: up}
 - {x: 20, y: 5, targetMap: sky-castle-4f, targetEntrance: arrival}
 - {x: 21, y: 5, targetMap: sky-castle-4f, targetEntrance: arrival}
-encounterRate: {min: 18, max: 30}
+encounterChance: 8
 encounters:
 - groups:
   - {id: death_knight, min: 1, max: 3}

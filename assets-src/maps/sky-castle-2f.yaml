@@ -39,15 +39,15 @@ materials:
     sat: 3.0
     shade: 0.9
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWFFFFFFFFFFFFFFWWWWWWWWWWWWWWW
-  WWWFFFFFFFFFWWWWWFFFFFFFFFFFFFFWWWWWWWWWWWWWWW
-  WWWFFFFFFFFFWWWWW--------------WWWWWWWWWWWWWWW
-  WWW---------WWWWW--------------WWWWWWWWWWWWWWW
-  WWW---------%%%%%--------------WWWWWWWWWWWWWWW
-  WWW---------WWWWW--------------WWWWWWWWWWWWWWW
-  WWW---------WWWWW--------------WWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFFFFFWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFFFFFWW
+  WWWWWWWWWWWWWWWWWFFFFFFFFFFFFFFWWWWW--------WW
+  WWWFFFFFFFFFWWWWWFFFFFFFFFFFFFFFFFFF--------WW
+  WWWFFFFFFFFFWWWWW--------------FFFFF--------WW
+  WWW---------WWWWW--------------+++++--------WW
+  WWW---------%%%%%--------------WWWWW--------WW
+  WWW---------WWWWW--------------WWWWW--------WW
+  WWW---------WWWWW--------------WWWWW--------WW
   WWW---------WWWWWWWWWWWWWWWWWW%WWWWWWWWWWWWWWW
   WWW---------WWWWFFFFFFFFWWWWWW%WWWWWWWWWWWWWWW
   WWW---------WWWWFFFFFFFFWWWWWF%FFFFFFFWWWWWWWW
@@ -185,6 +185,20 @@ npcs:
   chestItem: opal_gauntlet
   chestFlag: CHEST_WND_D2_BRIDGE_EAST_OPAL
   dialog: [You found an Opal Gauntlet!]
+- id: chest_lantern_a
+  sprite: chest
+  x: 37
+  y: 4
+  chestItem: hi_potion
+  chestFlag: CHEST_WND_D2_LANTERN_A
+  dialog: [You found a Hi-Potion!]
+- id: chest_lantern_b
+  sprite: chest
+  x: 37
+  y: 7
+  chestItem: ether
+  chestFlag: CHEST_WND_D2_LANTERN_B
+  dialog: [You found an Ether!]
 - id: wnd_sentry_east
   sprite: robot_sentry
   x: 41
@@ -214,7 +228,7 @@ transitions:
 - {x: 39, y: 28, targetMap: sky-castle-1f, targetEntrance: up_east}
 - {x: 21, y: 3, targetMap: sky-castle-3f, targetEntrance: arrival}
 - {x: 22, y: 3, targetMap: sky-castle-3f, targetEntrance: arrival}
-encounterRate: {min: 18, max: 30}
+encounterChance: 8
 encounters:
 - groups:
   - {id: air_elemental, min: 1, max: 2}

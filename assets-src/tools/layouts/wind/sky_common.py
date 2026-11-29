@@ -54,13 +54,14 @@ ENGINE = [{"groups": [{"id": "soldier", "min": 1, "max": 2}], "weight": 20},
           {"groups": [{"id": "dark_fighter", "min": 1}, {"id": "soldier", "min": 0, "max": 1}], "weight": 9},
           {"groups": [{"id": "warmech", "min": 1}, {"id": "air_elemental", "min": 1}], "weight": 1}]
 ENGINE_ZONE = "wnd_d2_engine"
-RATE = {"min": 18, "max": 30}
+CHANCE = 8                                     # pass S1 (S1-4f): FF1's dungeon chance, 8/256
+SPIRE_CHANCE = 24                              # FF1's Sky Castle 5F, 24/256 (D-S2)
 
 
 class Room(BaseRoom):
     def write(self, header: str, entrances: dict, *, table: list, bg: str, script: str,  # type: ignore[override]
-              extra: dict | None = None):
-        quiet = {"encounterRate": RATE, "encounters": table, "battleBackgrounds": {"default": bg},
+              extra: dict | None = None, chance: int = CHANCE):
+        quiet = {"encounterChance": chance, "encounters": table, "battleBackgrounds": {"default": bg},
                  "no_static_chokepoints": True, "no_unreachable_walkable": True}
         return super().write(header + "\n" + NOTE, entrances, kits=KITS, mats=MATS, trim=None, quiet=quiet,
                              script=script, legend=LEGEND, music="dungeon", extra={"exit": EXIT, **(extra or {})})

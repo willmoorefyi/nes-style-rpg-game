@@ -3002,6 +3002,28 @@
   items: {}
   gold: 100
   enemies: []
+- id: s1_mirage_1f
+  name: S1-4f - Mirage Tower 1F, the outer ring by the bronze store
+  mode: field
+  map: mirage-1f
+  spawn: [34, 16]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 32, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: s1_sky_1f
+  name: S1-4f - Sky Castle 1F, the chandlery
+  mode: field
+  map: sky-castle-1f
+  spawn: [15, 34]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 34, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: ar_keep
   name: AR-P2 - Western Keep 1F
   mode: field
