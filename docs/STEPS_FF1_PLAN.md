@@ -900,6 +900,43 @@ the touched tests (11 files, 223 tests) and `nonLoadBearingCells`; `test:fast` 5
 workers). Browser (`?mute=1`): `s1_citadel_1f` (a minotaur zombie on the approach at 8/256) and `s1_citadel_3f` (the
 landing, the Aegis chest, the gallery); screenshots in `~/temp/ff-game/steps/s1-4d/`.
 
+## S1-4e result (2026-11-29, on 919fe8cb)
+
+**Waterfall cave** (`layouts/water/waterfall.py`, chance 8 with the Onrac coast's roster `wat_isles`, backdrop
+`waterfall`, D-S2): 56x44, three long halls stacked behind the falls (the curtain hall west, the drip gallery east with
+two tide pools, the spray hall west over the channel's footbridge), then the passage up to the vault, whose automaton
+stays at (14, 4) (S21's `nonLoadBearing` cell unchanged). Six chests in wall nooks beside the way (the Ether and the
+Rune Knife kept, `ff1Chests` C5 now (44, 18); four new consumables). Cells 957 (>= 856), chests 6 (>= 5), story 167
+(144-194; was 15), clear 175 (146-198).
+
+**Sea Shrine** (`layouts/water/shrine_b1.py` .. `shrine_b5.py`, `shrine_common.CHANCE` 8, B1 0): B1 38x26 (the drying
+cave), B2 48x40 (the infirmary, the ossuary, the refectory), B3 60x40 (the east transept opens on the drowned aisle,
+two walks either side of a long pool, the stairwell down at the east walk's head), B4 64x60 (the halls run on through
+the tide hall, the sluice, the deep gallery and the rising passage to the lantern room's stairwell; the library through
+four winding aisles to its stairwell; the routes still meet only in the stair room), B5 48x58 (the south corridor and
+the sea-walk, the west passage and the cistern; the king (15, 7) and the throne terrace kept, S24's `nonLoadBearing`
+cell unchanged). Every old chest, NPC, stair and inspect cell kept; 16 new chests (consumables), 3 / 6 / 6 / 10 / 5 per
+floor; B5's props re-placed (same props, same counts). Cells 3,716 (>= 3,358), chests 30 (>= 29), story 316 (308-416;
+was 109), clear 1,226 (985-1,333). `exploreTour` gains `waterfall-cave` and `sea-shrine-*` (variant M). Both dungeons
+`enforce: true`; `npm run travel`: 80 rows, 74 in window, 0 enforced OUT.
+
+**Grind re-fit** (`grind-fit --fit S21,S24`): S21 1.0 kept (L29.51, base 29.22, +0.29; start gold -3.1 %; 1.0 is the
+floor), S24 2.5 -> 4.5 (the Drowned Sovereign L28.97, base 28.90; -2.2 %). Later stages drift inside ±0.5 until S1-4f
+re-fits them (S27 +0.44, S28 +0.46, S29 +0.47, S30 +0.47, S31 +0.45). `--check` OK. `quest --strict` OK (c: 937,893
+states; (f) `crescent 9883/78670`, `gaia 119560/290990`, measured first). No gate row or `nonLoadBearing` changed (no
+`--mutate`).
+
+**Tests and data**: the shrine's chest counts (`wat_d_shrine`), the cave's chests and chance (`wat_o_sites`), `ff1Chests`
+C5; `questCurve`'s Chaos-door median bound 41 -> 42 (decisions log); the `ar_shrine` spawn; scenarios `s1_waterfall`,
+`s1_shrine_b4`.
+
+**Gates**: the six layout scripts re-run byte-equal; `build_map.py` and `--check-determinism` on the 6 maps; `npm run
+travel` 0 enforced OUT; `quest --strict` OK; `grind-fit --check` OK; `npm run build` OK; the touched tests (12 files,
+289 tests) and `nonLoadBearingCells`; `test:fast` 510 files, 12,293 tests pass (2 workers; the one failure, the Chaos
+door median, fixed as logged). Browser (`?mute=1`): `s1_waterfall` (the curtain hall, the pool chest, a weretiger
+battle at 8/256 on the waterfall backdrop) and `s1_shrine_b4` (the deep gallery and its niche chest); screenshots in
+`~/temp/ff-game/steps/s1-4e/`.
+
 ## S1 decisions log
 
 Standing rule (user, 2026-11-29): balance guardrails never block a tranche; each one that trips is relaxed minimally or
@@ -910,3 +947,5 @@ re-baselined with its measured value, logged here and reported at the end.
 | S1-4c | proof (f), Gaia's price wall (40 %) | 119,560 G vs 116,396 | share 50 % (user ruling, option 2) | FF1's story walks in Gurgu and the Ice Cavern; the rushing curve walks the story only |
 | S1-4c | S15 at the grind floor 1.0 | the queen L22.17 (base 22.03, +0.13) | kept | inside ±0.5; Gurgu at FF1's size is surplus, no grind below 1.0 |
 | S1-4d | none | S18 L26.36 (-0.04), S19 L26.66 (-0.01), gold -3.2 / -2.4 %, Gaia 119,560 (50 % wall 145,495) | - | every guardrail held |
+| S1-4e | S21 at the grind floor 1.0 | L29.51 (base 29.22, +0.29), gold -3.1 % | kept | inside ±0.5; the Waterfall cave's new battles are surplus, no grind below 1.0 |
+| S1-4e | `questCurve.test.ts` Chaos-door median [38, 41] | 41.23 (S27-S30 +0.45 until S1-4f re-fits them) | top 41 -> 42 | later stages may drift inside their bands (5.5 step 2); re-checked at S1-4f |

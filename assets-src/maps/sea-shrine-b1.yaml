@@ -48,32 +48,32 @@ materials:
     sat: 1.1
     shade: 1.0
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWW
-  WWWWWWWWWFFFFFFFFFFFF_FFFWWWWWWWWW
-  WWWWWWWWWFFFFFFFFFFFF_FFFWWWWWWWWW
-  WWWWWWFFF----------------FFFWWWWWW
-  WWWWWWFFF----------------FFFFFFFWW
-  WWWWWW----------------------FFFFWW
-  WWWWWW---≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈---____WW
-  WWWWWW---≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈---WWWWWW
-  WWWWWW---≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈---WWWWWW
-  WWFFFF---≈≈≈≈≈≈----≈≈≈≈≈≈---WWWWWW
-  WWFFFF---≈≈≈≈≈≈----≈≈≈≈≈≈---WWWWWW
-  WW____---≈≈≈≈≈≈----≈≈≈≈≈≈---WWWWWW
-  WWWWWW---≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈---WWWWWW
-  WWWWWW---≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈---WWWWWW
-  WWWWWW---≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈---WWWWWW
-  WWWWWW---≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈---WWWWWW
-  WWWWWW--------------------WWWWWWWW
-  WWWWWWWWW-----------------WWWWWWWW
-  WWWWWWWWW-----------------WWWWWWWW
-  WWWWWWWWWWWWWWW----WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWW
+  WWWWWWWWWFFFFFFFFFFFF_FFFWWWWWWWWWWWWW
+  WWWWWWWWWFFFFFFFFFFFF_FFFWWWWWWWWWWWWW
+  WWWWWWFFF----------------FFFWWWWWWWWWW
+  WWWWWWFFF----------------FFFFFFFWWWWWW
+  WWWWWW----------------------FFFFWWWWWW
+  WWWWWW---≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈---____WWWWWW
+  WWWWWW---≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈---WWWWWWWWWW
+  WWWWWW---≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈---WWWWWWWWWW
+  WWFFFF---≈≈≈≈≈≈----≈≈≈≈≈≈---WFFFFFFWWW
+  WWFFFF---≈≈≈≈≈≈----≈≈≈≈≈≈---FFFFFFFWWW
+  WW____---≈≈≈≈≈≈----≈≈≈≈≈≈---F------WWW
+  WWWWWW---≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈----------WWW
+  WWWWWW---≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈----------WWW
+  WWWWWW---≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈---W------WWW
+  WWWWWW---≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈---W------WWW
+  WWWWWW--------------------WWW------WWW
+  WWWWWWWWW-----------------WWW------WWW
+  WWWWWWWWW-----------------WWW------WWW
+  WWWWWWWWWWWWWWW----WWWWWWWWWW------WWW
+  WWWWWWWWWWWWWWW----WWWWWWWWWWWWWWW_WWW
+  WWWWWWWWWWWWWWW----WWWWWWWWWWWWWWW_WWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
   down: [16, 20]
 objects:
@@ -167,6 +167,13 @@ npcs:
   chestItem: diamond_helm
   chestFlag: CHEST_WAT_D_B1_EAST
   dialog: [You found a Diamond Helm!]
+- id: chest_wat_d_b1_drying
+  sprite: chest
+  x: 34
+  y: 22
+  chestItem: hi_potion
+  chestFlag: CHEST_WAT_D_B1_DRYING
+  dialog: [You found a Hi-Potion!]
 - id: wat_d_elder
   sprite: mermaid
   x: 16
@@ -207,7 +214,7 @@ npcs:
 transitions:
 - {x: 16, y: 21, targetMap: sea-shrine-b2, targetEntrance: up}
 - {x: 17, y: 21, targetMap: sea-shrine-b2, targetEntrance: up}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 battleBackgrounds: {default: water_temple}
 no_static_chokepoints: true

@@ -48,46 +48,70 @@ materials:
     sat: 1.1
     shade: 1.0
 ground: |
-  WWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWFFFFFFFFFFFFFFFF_FFFFFWWWWWWWWWWFFFFFFFFWW
-  WWWWFFFFFFFFFFFFFFFF_FFFFFWWWWWWWWWWFFFFFFFFWW
-  WWWW++++++++++++++++++++++FFFFFFFFFF--------WW
-  WWWW++++++++++++++++++++++FFFFFFFFFF--------WW
-  WWWW++++++++++++++++++++++------------------WW
-  WWWW++++++++++++++++++++++------------------WW
-  WWFF++++++++++++++++++++++WWWWWWWWWW--------WW
-  WWFF++++++++++≈≈≈≈++++++++WWWWWWWWWW--------WW
-  WW__++++++++++≈≈≈≈++++++++WWWWWWWWWWWWWW--WWWW
-  WWWW++++++++++≈≈≈≈++++++++WWWWWWWWWWWWWW--WWWW
-  WWWW++++++++++++++++++++++WWWWWWWFFFFFFF--FFWW
-  WWWW++++++++++++++++++++++WWWWWWWFFFFFFF--FFFW
-  WWWW++++++++++++++++++++++WWWWWWW-----------FW
-  WWWW++++++++++++++++++++++WWWWWWW-----------_W
-  WWWW++++++++++++++++++++++WWWWWWW-----------WW
-  WWWW++++++++++++++++++++++WWWWWWW≈≈≈≈__≈≈≈≈≈WW
-  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW-----------WW
-  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW-----------WW
-  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW-----------WW
-  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
-  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
-  WWWWWW--WWWWWWWWWWWWWWWWFFFFFFFFFFFFFF--FFFFWW
-  WWWWWW--WWWWWWWWWWWWWWWWFFFFFFFFFFFFFF--FFFFWW
-  WWWFFF--FFFFFWWWWWWWWWWW--------------------WW
-  WWWFFF--FFFFFWWWWWWWWWWW--------------------WW
-  WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WW
-  WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WW
-  WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WW
-  WWW----------WWWWWWWWWWW--------------------WW
-  WWW----------WWWWWWWWWWW--------------------WW
-  WWW----------WWWWWWWWWWWWWWWWWWWW_WWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW_WWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWFFFFFFFFFFFFFFFF_FFFFFWWWWWWWWWWFFFFFFFFWWWWWWWWWWWWWWWWWWWW
+  WWWWFFFFFFFFFFFFFFFF_FFFFFWWWWWWWWWWFFFFFFFFWWWWWWWWWWWWWWWWWWWW
+  WWWW++++++++++++++++++++++FFFFFFFFFF--------WWWWWWWWWWWWWWWWWWWW
+  WWWW++++++++++++++++++++++FFFFFFFFFF--------WWWWWWWWWWWWWWWWWWWW
+  WWWW++++++++++++++++++++++------------------WWWWWWWWWWWWWWWWWWWW
+  WWWW++++++++++++++++++++++------------------WWWWWWWWWWWWWWWWWWWW
+  WWFF++++++++++++++++++++++WWWWWWWWWW--------WWWWWWWWWWWWWWWWWWWW
+  WWFF++++++++++≈≈≈≈++++++++WWWWWWWWWW--------WWWWWWWWWWWWWWWWWWWW
+  WW__++++++++++≈≈≈≈++++++++WWWWWWWWWWWWWW--WWWWWWWWWWWWWWFWWWWWWW
+  WWWW++++++++++≈≈≈≈++++++++WWWWWWWWWWWWWW--WWWWWWWWWWWWWWFWWWWWWW
+  WWWW++++++++++++++++++++++WWWWWWWFFFFFFF--FFWWWWFFFFFFFF_FFFFWWW
+  WWWW++++++++++++++++++++++WWWWWWWFFFFFFF--FFFWWWFFFFFFFF_FFFFWWW
+  WWWW++++++++++++++++++++++WWWWWWW-----------FWWW-------------WWW
+  WWWW++++++++++++++++++++++WWWWWWW-----------_WWW-------------WWW
+  WWWW++++++++++++++++++++++WWWWWWW-----------WWWW-------------WWW
+  WWWW++++++++++++++++++++++WWWWWWW≈≈≈≈__≈≈≈≈≈WWWW-------------WWW
+  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW-----------WWWW-------------WWW
+  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW-----------WWWW-------------WWW
+  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW-----------WWWW-------------WWW
+  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWW-------------WWW
+  WWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW----WWW
+  WWWWWW--WWWWWWWWWWWWWWWWFFFFFFFFFFFFFF--FFFFWWWWWWWWWWWWW----WWW
+  WWWWWW--WWWWWWWWWWWWWWWWFFFFFFFFFFFFFF--FFFFWWWWWWWWWWWWW----WWW
+  WWWFFF--FFFFFWWWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
+  WWWFFF--FFFFFWWWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
+  WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WWWWWWWWWWWWW----WWW
+  WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WWWWWWWWWWWWW----WWW
+  WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WWWWWWWWWWWWW----WWW
+  WWW----------WWWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
+  WWW----------WWWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
+  WWW----------WWWWWWWWWWWWWWWWWWWW_WWWWWWW--WWWWWWWWWWWWWW----WWW
+  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWW_WWWWWWW--WWWWWWWWWWWWWW----WWW
+  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWW----WWW
+  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWW----WWW
+  WWWW--WWWWWWWWWWWWWWWWWWFFFFFFFFFFFFFFFFF--FFWWWWWWWWWWWW----WWW
+  WWFF--FFFFFFFFFFFFFWWWWWFFFFFFFFFFFFFFFFF--FFWWWWWWWWWWWW----WWW
+  WWFF--FFFFFFFFFFFFFFFWWW---------------------WWWWWWWWWWWW----WWW
+  WW-----------------FFWWW---------------------WWWWWWWWWWWW----WWW
+  WW-----------------__WWW-----≈≈≈-----≈≈≈-----FFWWWWWWWWWW----WWW
+  WW-----------------WWWWW-----≈≈≈-----≈≈≈-----FFWWWWWWWWWW----WWW
+  WWWWWWWWWWWWWWWW---WWWWW---------------------__WWWWWWWWWW----WWW
+  WWFFFFFFFFFFFFFF---WWWWW---------------------WWWWWWWWWWWW----WWW
+  WWFFFFFFFFFFFFFF---WWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WW-----------------WWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WW-----------------WWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WW-----------------WWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WW---WWWWWWWWWWWWWWWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WW---FFFFFFFFFFFFFFWWWWW---FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF----WWW
+  WW---FFFFFFFFFFFFFFFFWWW---FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF----WWW
+  WW-----------------FFWWW-------------------------------------WWW
+  WW-----------------__WWW-------------------------------------WWW
+  WW-----------------WWWWW----------≈≈≈---------≈≈≈------------WWW
+  WWWWWWWWWWWWWWWW---WWWWW----------≈≈≈---------≈≈≈------------WWW
+  WWWFFFFFFFFFFFFF---WWWWW-------------------------------------WWW
+  WWWFFFFFFFFFFFFF---WWWWW-------------------------------------WWW
+  WWW----------------WWWWWWWWWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWWWWWWW
+  WWW----------------WWWWWWWWWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
   arrival: [39, 4]
-  down: [26, 27]
-  down_west: [8, 29]
+  down: [50, 15]
+  down_west: [5, 57]
 objects:
 - type: deco
   parts:
@@ -101,15 +125,15 @@ objects:
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 26
-  y: 28
+  x: 50
+  y: 16
   walkable_rows: [0]
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 8
-  y: 30
+  x: 3
+  y: 57
   walkable_rows: [0]
 - type: deco
   parts:
@@ -307,6 +331,48 @@ npcs:
   chestItem: phoenix_down
   chestFlag: CHEST_WAT_D_B4_CLOSET
   dialog: [You found a Phoenix Down!]
+- id: chest_wat_d_b4_tide
+  sprite: chest
+  x: 46
+  y: 42
+  chestItem: hi_potion
+  chestFlag: CHEST_WAT_D_B4_TIDE
+  dialog: [You found a Hi-Potion!]
+- id: chest_wat_d_b4_deep
+  sprite: chest
+  x: 40
+  y: 58
+  chestItem: cabin
+  chestFlag: CHEST_WAT_D_B4_DEEP
+  dialog: [You found a Cabin!]
+- id: chest_wat_d_b4_lantern
+  sprite: chest
+  x: 56
+  y: 12
+  chestItem: ether
+  chestFlag: CHEST_WAT_D_B4_LANTERN
+  dialog: [You found an Ether!]
+- id: chest_wat_d_b4_aisle_one
+  sprite: chest
+  x: 20
+  y: 40
+  chestItem: phoenix_down
+  chestFlag: CHEST_WAT_D_B4_AISLE_ONE
+  dialog: [You found a Phoenix Down!]
+- id: chest_wat_d_b4_aisle_three
+  sprite: chest
+  x: 20
+  y: 52
+  chestItem: hi_potion
+  chestFlag: CHEST_WAT_D_B4_AISLE_THREE
+  dialog: [You found a Hi-Potion!]
+- id: chest_wat_d_b4_stacks
+  sprite: chest
+  x: 18
+  y: 58
+  chestItem: soft
+  chestFlag: CHEST_WAT_D_B4_STACKS
+  dialog: [You found a Soft!]
 - id: wat_d_librarian
   sprite: old_man
   tint: '#8fb0b8'
@@ -322,11 +388,11 @@ npcs:
 transitions:
 - {x: 39, y: 3, targetMap: sea-shrine-b3, targetEntrance: down}
 - {x: 40, y: 3, targetMap: sea-shrine-b3, targetEntrance: down}
-- {x: 26, y: 28, targetMap: sea-shrine-b5, targetEntrance: arrival}
-- {x: 27, y: 28, targetMap: sea-shrine-b5, targetEntrance: arrival}
-- {x: 8, y: 30, targetMap: sea-shrine-b5, targetEntrance: arrival_west}
-- {x: 9, y: 30, targetMap: sea-shrine-b5, targetEntrance: arrival_west}
-encounterRate: {min: 16, max: 28}
+- {x: 50, y: 16, targetMap: sea-shrine-b5, targetEntrance: arrival}
+- {x: 51, y: 16, targetMap: sea-shrine-b5, targetEntrance: arrival}
+- {x: 3, y: 57, targetMap: sea-shrine-b5, targetEntrance: arrival_west}
+- {x: 4, y: 57, targetMap: sea-shrine-b5, targetEntrance: arrival_west}
+encounterChance: 8
 encounters:
 - groups:
   - {id: sea_troll, min: 1, max: 3}

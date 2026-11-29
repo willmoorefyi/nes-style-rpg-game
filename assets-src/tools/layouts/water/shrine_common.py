@@ -33,7 +33,7 @@ LEGEND = ("legend: W rock  F wall face  - shrine flagstone  + kelp-dark floor  _
           "≈ sea water")
 EXIT = {"map": "overworld", "entrance": "wat_onrac"}
 DONE = "WATER_CRYSTAL_LIT"
-RATE = {"min": 16, "max": 28}
+CHANCE = 8                                   # pass S1 (S1-4e): FF1's dungeon chance, 8/256; B1 has none (D-S2)
 SHRINE_BG = {"default": "water_temple"}
 THRONE_BG = {"default": "throne_kraken"}
 NOTE = ("Concept: a temple of the sea folk in a drowned cave under Onrac's bay, sunk with the kingdom whose king "
@@ -91,7 +91,7 @@ class Floor(BaseRoom):
         self.g.rect(0, 0, w - 1, h - 1, "W")
 
     def write(self, table: str | None, header: str, entrances: dict, extra: dict | None = None, throne: bool = False):
-        quiet = {"encounterRate": RATE if table else {"min": 999, "max": 999},
+        quiet = {"encounterChance": CHANCE if table else 0,
                  "encounters": TABLES[table] if table else [],
                  "battleBackgrounds": THRONE_BG if throne else SHRINE_BG,
                  "no_static_chokepoints": True, "no_unreachable_walkable": True}

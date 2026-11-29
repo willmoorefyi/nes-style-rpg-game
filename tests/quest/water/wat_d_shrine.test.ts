@@ -3,7 +3,7 @@
  * quest data: the submarine's pier in B3 (the nave) leads back to Onrac's dry dock once WAT-T's Onrac is built; the
  * nave splits up (B2, then B1, the mermaids' grotto, a dead end with hint NPCs and no monsters) and down (B4, two
  * routes that meet only in the stair room, each to its own stairwell, then B5); B5's boss lies north of the arrival;
- * the chest counts 2 / 3 / 3 / 4 / 2; no chest cuts off a way on from any arrival; the slab comes only from
+ * the chest counts 3 / 6 / 6 / 10 / 5 (S1-4e); no chest cuts off a way on from any arrival; the slab comes only from
  * `wat_drowned_falls`; then the S24 walk.
  *
  * Onrac (and its submarine gate, `requiredItem: oxyale`) is WAT-T's. Until it is compiled, proofs (b) and (c) of
@@ -80,9 +80,9 @@ describe('WAT-D: the Sea Shrine floors', () => {
     expect(b5.entrances?.boss).toBeDefined();
   });
 
-  it('chests: B1 2, B2 3, B3 3, B4 4, B5 2, all CHEST_WAT_D_*; none cuts off a way on from any arrival', () => {
+  it('chests: B1 3, B2 6, B3 6, B4 10, B5 5 (S1-4e, FF1\'s 32 less 10 %), all CHEST_WAT_D_*; none cuts off a way on from any arrival', () => {
     const chests = (m: MapData) => m.npcs.filter((n) => n.chestItem);
-    expect(ALL.map((m) => chests(m).length)).toEqual([2, 3, 3, 4, 2]);
+    expect(ALL.map((m) => chests(m).length)).toEqual([3, 6, 6, 10, 5]);
     for (const m of ALL) for (const c of chests(m)) expect(c.chestFlag).toMatch(/^CHEST_WAT_D_/);
     for (const m of ALL) {
       for (const e of Object.keys(m.entrances ?? {})) {

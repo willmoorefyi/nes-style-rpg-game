@@ -16,7 +16,7 @@ const SWAPS: ReadonlyArray<[string, string, number, number, string, string, stri
   ['C2', 'giant-tunnel', 4, 18, 'great_axe', 'chest_ert_o_tunnel_axe', 'CHEST_ERT_O_TUNNEL_AXE', 'hi_potion'],
   ['C3', 'ice-cavern-b1', 7, 28, 'flame_sword', 'chest_fir_d2_b1_grotto_sword', 'CHEST_FIR_D2_B1_GROTTO_SWORD', 'hi_potion'],
   ['C4', 'mirage-2f', 36, 28, 'thor_hammer', 'chest_south_nook_hammer', 'CHEST_WND_D1_SOUTH_NOOK_HAMMER', 'hi_potion'],
-  ['C5', 'waterfall-cave', 27, 6, 'rune_knife', 'chest_wat_o_falls_east_knife', 'CHEST_WAT_O_FALLS_EAST_KNIFE', 'hi_potion'],
+  ['C5', 'waterfall-cave', 44, 18, 'rune_knife', 'chest_wat_o_falls_east_knife', 'CHEST_WAT_O_FALLS_EAST_KNIFE', 'hi_potion'],
   ['C6', 'sky-castle-4f', 20, 1, 'dragon_claw', 'chest_bay_north_claw', 'CHEST_WND_D2_BAY_NORTH_CLAW', 'hi_potion'],
   ['C7', 'sea-shrine-b3', 39, 5, 'diamond_armor', 'chest_wat_d_b3_vestry_armor', 'CHEST_WAT_D_B3_VESTRY_ARMOR', 'hi_potion'],
   ['C8', 'citadel-2f', 30, 5, 'zeus_gauntlet', 'chest_hall_east_zeus', 'CHEST_ORD_O_HALL_EAST_ZEUS', 'hi_potion'],

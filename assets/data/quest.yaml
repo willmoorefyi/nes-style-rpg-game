@@ -15,7 +15,7 @@ goal: CHAOS_DEFEATED
 # pass S1 (docs/STEPS_FF1_PLAN.md D-S5, variant M; user ruling 2026-11-28): the maps whose one exploration in the
 # curve model is their clear tour (every chest, stair and boss per section), not every walkable cell; S1-4a adds the
 # Marsh Cave, S1-4e the Waterfall cave and the Sea Shrine, S1-4f Mirage and the Sky Castle
-exploreTour: [marsh-cave-*]
+exploreTour: [marsh-cave-*, waterfall-cave, sea-shrine-*]
 stages:
   # Act 1 (built; the integrator's)
   - id: S0
@@ -540,7 +540,7 @@ stages:
     kit: w_s21
     maps: [waterfall-cave]
     zones: [overworld:wat_streams]
-    grind: 1.0    # pass S1-3: FF1's world (scale, chances, routes) re-fit 2.0 -> 1.0
+    grind: 1.0    # pass S1-4e: the Waterfall cave at FF1's size with battles (8/256, exploreTour); 1.0 kept (the floor)
     walk: [waterfall-cave:gift:cube]
     # Cornelia's south gate, the airship landed beside it: WATER is airship-only (2.8), so (b) sees the airship's part
     entry: {map: overworld, at: a1_s_cornelia, mode: walking, vehicles: [{type: airship, map: overworld, at: a1_s_airship}]}
@@ -602,7 +602,7 @@ stages:
     kit: w_s24
     maps: [sea-shrine-*]
     zones: []
-    grind: 2.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 2.0 -> 2.5
+    grind: 4.5    # pass S1-4e: the Sea Shrine at FF1's size, explored by its tour (exploreTour), re-fit 2.5 -> 4.5
     # at Onrac's gate with the airship landed beside it (as S20 leaves it): into the town, through the dry dock's
     # oxyale gate (WAT-T's submarine) to the nave's pier on sea-shrine-b3, down the east stairwell to B4, the halls'
     # stair to B5, and the throne. Withholding the oxyale shuts the gate (proof (b))

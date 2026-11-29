@@ -2496,7 +2496,7 @@
 # S24 (docs/WORLD_PLAN.md 5.3, 6.5): the field start on the walkway of Onrac's dry dock (entrance `dry_dock`, WAT-T's
 # map), in front of the submarine (the gated cell east of it, oxyale held). The band-low party (Lv 27, upgraded
 # classes: S20 on) in the B6 kit (w_onrac), every flag up to S23 and the airship parked by Onrac. Walk: board (east),
-# arrive on the nave's pier in sea-shrine-b3, the east stairwell to B4, the halls' stair to B5, north to the throne,
+# arrive on the nave's pier in sea-shrine-b3, the drowned aisle's stairwell to B4, the halls' stair to B5, north to the throne,
 # win (WATER_CRYSTAL_LIT, slab). w_boss_drowned_sovereign is the fight alone at the test level 28 in the kit w_s24.
 - id: w_s24_start
   name: WAT-D S24 - the Sea Shrine (Onrac's dry dock, the submarine)
@@ -2980,6 +2980,28 @@
   items: {}
   gold: 100
   enemies: []
+- id: s1_waterfall
+  name: S1-4e - the Waterfall cave, the curtain hall
+  mode: field
+  map: waterfall-cave
+  spawn: [44, 34]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: s1_shrine_b4
+  name: S1-4e - Sea Shrine B4, the deep gallery
+  mode: field
+  map: sea-shrine-b4
+  spawn: [42, 54]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: ar_keep
   name: AR-P2 - Western Keep 1F
   mode: field
@@ -3028,7 +3050,7 @@
   name: AR-P2 - Sea Shrine B5
   mode: field
   map: sea-shrine-b5
-  spawn: [16, 29]
+  spawn: [16, 50]
   fieldMode: walking
   party:
     - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }

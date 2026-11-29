@@ -48,36 +48,46 @@ materials:
     sat: 1.1
     shade: 1.0
 ground: |
-  WWWWWWWWWWWWWFWWWWFWWWWFWWWWWWWWWWWW
-  WWWWWWWWWWWWWFWWWWFWWWWFWWWWWWWWWWWW
-  WWWWWWWWWWWWW_WWWW_WWWW_WWWWWWWWWWWW
-  WWFFFFFFWWWWW_WWWW_WWWW_WWWWWWWWWWWW
-  WWFFFFFFFFFFF_FFFF_FFFF_FFFFWWWWWWWW
-  WW------FFFFF_FFFF_FFFF_FFFFWWWWWWWW
-  WW--------------------------WWWWWWWW
-  WW--------------------------WWWWWWWW
-  WW--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WW--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WW--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WW_WWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WW_WWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WW_WWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WW_WWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WWWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WWWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWW
-  WWWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFFFWW
-  WWWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFFFWW
-  WWWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------WW
-  WWWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------WW
-  WWWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------WW
-  WWWWWWWW--------------------------WW
-  WWWWWWWW--------------------------WW
-  WWWWWWWWWWWFFFFFF--FFFFFFWWW------WW
-  WWWWWWWWWWW++++++++++++++WWW------WW
-  WWWWWWWWWWW++++++++++++++WWWWWWWWWWW
-  WWWWWWWWWWW++++++++++++++WWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWFWWWWFWWWWFWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWFWWWWFWWWWFWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWW_WWWW_WWWW_WWWWWWWWWWWWWWWWWWWWWWWW
+  WWFFFFFFWWWWW_WWWW_WWWW_WWWWWWWWWWWWWWWWWWWWWWWW
+  WWFFFFFFFFFFF_FFFF_FFFF_FFFFWWWWWWWWWWWWWWWWWWWW
+  WW------FFFFF_FFFF_FFFF_FFFFWWWWWWWWWWWWWWWWWWWW
+  WW--------------------------WWWWWWWWWWWWWWWWWWWW
+  WW--------------------------WWWWWWWWWWWWWWWWWWWW
+  WW--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWWWWFWWWWW
+  WW--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWWWWFWWWWW
+  WW--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWFFFF_FFFWW
+  WW_WWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWFFFF_FFFWW
+  WW_WWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWW--------WW
+  WW_WWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWW--------WW
+  WW_WWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWW--------WW
+  WWFFFFFW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWW--------WW
+  WWFFFFFW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWW--------WW
+  WW-----F--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFFFWWWW--------WW
+  WW-----F--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFFFWWWW--------WW
+  WW--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------FFFF--------WW
+  WW--------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------FFFF--------WW
+  WW-----W--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈--------------------WW
+  WW-----W--------------------------------------WW
+  WW-----W--------------------------WWWW--------WW
+  WW-----WWWWFFFFFF--FFFFFFWWW------WWWW--------WW
+  WW-----WWWW++++++++++++++WWW------WWWW--------WW
+  WW-----WWWW++++++++++++++WWWWWWWWWWWWW--------WW
+  WW-----WWWW++++++++++++++WWWWWWWWWWWWW--------WW
+  WW_WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWW--------WW
+  WW_WWWWWWWWWFFFFFFFFFF--FFFFFFFFFFWWWW--------WW
+  WWWWWWWWWWWWFFFFFFFFFF--FFFFFFFFFFWWWW--------WW
+  WWWWWWWWWWWW----------------------WWWWWWWWWWWWWW
+  WWWWWWWWWWWW----------------------WWWWWWWWWWWWWW
+  WWWWWWWWWWWW----------------------WWWWWWWWWWWWWW
+  WWWWWWWWWWWW----------------------WWWWWWWWWWWWWW
+  WWWWWWWWWWWW----------------------WWWWWWWWWWWWWW
+  WWWWWWWWWWWW----------------------WWWWWWWWWWWWWW
+  WWWWWWWWWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
   down: [30, 21]
   up: [3, 5]
@@ -187,6 +197,27 @@ npcs:
   chestItem: power_gauntlet
   chestFlag: CHEST_WAT_D_B2_CHAPTER_POWER
   dialog: [You found a Power Gauntlet!]
+- id: chest_wat_d_b2_infirmary
+  sprite: chest
+  x: 42
+  y: 10
+  chestItem: hi_potion
+  chestFlag: CHEST_WAT_D_B2_INFIRMARY
+  dialog: [You found a Hi-Potion!]
+- id: chest_wat_d_b2_ossuary
+  sprite: chest
+  x: 12
+  y: 38
+  chestItem: phoenix_down
+  chestFlag: CHEST_WAT_D_B2_OSSUARY
+  dialog: [You found a Phoenix Down!]
+- id: chest_wat_d_b2_refectory
+  sprite: chest
+  x: 2
+  y: 29
+  chestItem: cabin
+  chestFlag: CHEST_WAT_D_B2_REFECTORY
+  dialog: [You found a Cabin!]
 - id: wat_d_brother
   sprite: mage
   tint: '#6f9aa6'
@@ -203,7 +234,7 @@ transitions:
 - {x: 4, y: 4, targetMap: sea-shrine-b1, targetEntrance: down}
 - {x: 30, y: 22, targetMap: sea-shrine-b3, targetEntrance: up}
 - {x: 31, y: 22, targetMap: sea-shrine-b3, targetEntrance: up}
-encounterRate: {min: 16, max: 28}
+encounterChance: 8
 encounters:
 - groups:
   - {id: sahagin_prince, min: 2, max: 3}

@@ -4,8 +4,8 @@
 
 The top of the shrine, a dome of rock above the tide line where the air is still dry. A green lagoon fills the middle;
 a stone shore runs round it, and a plank walk leads out to the elder's rock. The last of the sea folk live here and no
-monster comes up this far (no encounters). The stairwell from B2 opens at the south; two sea-cave tunnels end in the
-grotto's two chests. The floor is a dead end: everything that matters lies below the nave.
+monster comes up this far (no encounters). The stairwell from B2 opens at the south; two sea-cave tunnels and the drying cave (S1-4e)
+end in the grotto's three chests. The floor is a dead end: everything that matters lies below the nave.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shrine_common import NOTE, Floor, chest, talk  # noqa: E402
 
-W, H = 34, 26
+W, H = 38, 26
 
 
 def mermaid(nid: str, x: int, y: int, before: list[str], after: list[str]) -> dict:
@@ -36,6 +36,9 @@ def build() -> Floor:
     g.rect(2, 12, 5, 12, "_")            # the west sea-cave tunnel (a dead end)
     g.rect(28, 7, 31, 7, "_")            # the east sea-cave tunnel (a dead end)
     g.rect(21, 2, 21, 3, "_")            # the drip cleft (a dead end)
+    g.rect(28, 13, 28, 14, "-")          # S1-4e: the shore's east door ...
+    g.rect(29, 12, 34, 20, "-")          # ... to the drying cave, where the sea folk dry their nets
+    g.rect(34, 21, 34, 22, "_")          # its south niche (a dead end)
     g.faces(2)
     f.stairs_down(16, 21, "sea-shrine-b2", "up")             # back down to the cloister
     for x, y in ((10, 4), (23, 4), (7, 15)):
@@ -46,6 +49,7 @@ def build() -> Floor:
     f.npcs += [
         chest("b1_west", "ether", "an Ether", 2, 12),
         chest("b1_east", "diamond_helm", "a Diamond Helm", 31, 7),
+        chest("b1_drying", "hi_potion", "a Hi-Potion", 34, 22),                      # S1-4e
         mermaid("elder", 16, 11, [
             "Elder Maraleth: You climbed past the brothers and their garden. Then you have come for the king.",
             "He is not cruel. He is sure. When the storm came he chose to sink us all rather than lose one of us, "

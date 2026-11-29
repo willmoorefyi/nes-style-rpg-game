@@ -146,10 +146,13 @@ describe('questCurve: seeded battles along the witness walk (QUEST 6.4)', () => 
     expect(rows.length).toBeGreaterThanOrEqual(12);
   });
 
-  it('the median at Chaos\'s door is in [38, 41] (measured 40.7 at WR; 40.4 before)', () => {
+  // pass S1-4e (standing rule, user 2026-11-29; plan's S1 decisions log): the Sea Shrine's re-fit leaves S27-S30
+  // (S1-4f's and S1-4g's stages) +0.45 over their base until S1-4f re-fits them; measured 41.23, so the top is 42
+  // until then
+  it('the median at Chaos\'s door is in [38, 42] (measured 41.2 at S1-4e; 40.7 at WR; 40.4 before)', () => {
     const lv = median(runs.map((r) => r.chaosDoor));
     expect(lv).toBeGreaterThanOrEqual(38);
-    expect(lv).toBeLessThanOrEqual(41);
+    expect(lv).toBeLessThanOrEqual(42);
   });
 
   // An optional stage may be harder (FX-D integrator ruling, 2026-11-19): S31 holds the Warmech, FF1's optional

@@ -6,7 +6,8 @@ The sea folk's cloister, one floor above the nave. The stairwell from B3 comes u
 two-wide walk runs all the way round the garth, a sunken sea garden of kale beds under the tide, so either way round
 leads to the north-west stair room and its stair up to the grotto. Off the north walk, three narrow cells (two with
 chests, one with the tally of the last brother who stayed); off the south walk, the chapter house with the third
-chest.
+chest. S1-4e (FF1's size): the infirmary east of the stair room, the ossuary below the chapter house and the
+refectory off the west walk, each with a chest in a niche.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shrine_common import NOTE, Floor, chest, talk  # noqa: E402
 
-W, H = 36, 30
+W, H = 48, 40
 
 
 def build() -> Floor:
@@ -31,6 +32,16 @@ def build() -> Floor:
     g.rect(17, 24, 18, 24, "-")          # the chapter house door
     g.rect(11, 25, 24, 27, "+")          # the chapter house, kelp-dark
     g.rect(2, 11, 2, 14, "_")            # the stair room's flooded closet (a dead end)
+    # S1-4e: the cloister's outer rooms, at FF1's size
+    g.rect(34, 21, 37, 22, "-")          # the stair room's east passage ...
+    g.rect(38, 12, 45, 30, "-")          # ... to the infirmary
+    g.rect(42, 10, 42, 11, "_")          # its north niche (a dead end)
+    g.rect(22, 28, 23, 30, "-")          # the chapter house's south door ...
+    g.rect(12, 31, 33, 36, "-")          # ... to the ossuary
+    g.rect(12, 37, 12, 38, "_")          # its west niche (a dead end)
+    g.rect(7, 19, 7, 20, "-")            # the west walk's door ...
+    g.rect(2, 17, 6, 27, "-")            # ... to the refectory
+    g.rect(2, 28, 2, 29, "_")            # its south niche (a dead end)
     g.faces(2)
     f.stairs_up(3, 3, "sea-shrine-b1", "down")               # up to the grotto
     f.stairs_down(30, 22, "sea-shrine-b3", "up")             # back down to the nave
@@ -42,6 +53,9 @@ def build() -> Floor:
         chest("b2_cell_w", "phoenix_down", "a Phoenix Down", 13, 2),
         chest("b2_cell_e", "opal_armlet", "an Opal Armlet", 23, 2),
         chest("b2_chapter_power", "power_gauntlet", "a Power Gauntlet", 24, 27),
+        chest("b2_infirmary", "hi_potion", "a Hi-Potion", 42, 10),                   # S1-4e
+        chest("b2_ossuary", "phoenix_down", "a Phoenix Down", 12, 38),
+        chest("b2_refectory", "cabin", "a Cabin", 2, 29),
         {"id": "wat_d_brother", "sprite": "mage", "tint": "#6f9aa6", "x": 13, "y": 26, "dialog": talk(
             ["A drowned brother of the shrine reads at the chapter table. The pages do not turn; the water turns them.",
              "\"The garth was our garden. The king said the sea would tend it, and it has, better than we did.\"",

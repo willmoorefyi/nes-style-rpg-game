@@ -48,43 +48,67 @@ materials:
     sat: 1.1
     shade: 1.0
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWFFFFFFFFFFFFFFFFFFWWWWWWW
-  WWWWWWWFFFFFFFFFFFFFFFFFFWWWWWWW
-  WWWWWWW++++++++++++++++++WWWWWWW
-  WWWWWWW++++++++++++++++++WWWWWWW
-  WWWWFFF++++++++++++++++++WWWWWWW
-  WWWWFFF++++++++++++++++++WWWWWWW
-  WWWW___++++++++++++++++++WWWWWWW
-  WWWWWWW++++++++++++++++++WWWWWWW
-  WWWWWWW++++++++++++++++++WWWWWWW
-  WWWWWWW++++++++++++++++++WWWWWWW
-  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WWWWWWW--______________--WWWWWWW
-  WWWWWWW--______________--WWWWWWW
-  WWFFFFW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WWFFFFF--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WW----F--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WW-------≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WW-------≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWW
-  WW----W--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFWWW
-  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFWWW
-  WWWWWWW--WWWWFFFFFFWWWW--____WWW
-  WWWWWWW--FFFFFFFFFFFFFF--WWWWWWW
-  WWWWWWW--FFFF------FFFF--WWWWWWW
-  WWWWWWW------------------WWWWWWW
-  WWWWWWWWWWWWW------WWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWW++++++++++++++++++WWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWW++++++++++++++++++WWWWWWWWWWWWWWWWWWWWWWW
+  WWWWFFF++++++++++++++++++WWWWWWWWWWWWWWWWWWWWWWW
+  WWWWFFF++++++++++++++++++WWWWWWWWWWWWWWWWWWWWWWW
+  WWWW___++++++++++++++++++WWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWW++++++++++++++++++WWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWW++++++++++++++++++WWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWW++++++++++++++++++WWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFFFFFFFFFFFFFWWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFFFFFFFFFFFFFWWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈------------------WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈------------------WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--______________--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--______________--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--WWWWWWWWWWWW----WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFWWWWWWWW----WWWWWWW
+  WWWWWWW--≈≈≈≈≈≈≈≈≈≈≈≈≈≈--FFFFWWWWWWWW----WWWWWWW
+  WWWWWWW--WWWWWWWWWWWWWW--____WWWWWWWW----WWWWWWW
+  WWWWWWW--WWWWWWWWWWWWWW--FFFFFFFFFWWW----FFFWWWW
+  WWWWWWW--WWWWWWWWWWWWWW--FFFFFFFFFWWW----FFFWWWW
+  WWWWWWW--WWWWWWWWWWWWWW-----------WWW----___WWWW
+  WWFFFFFFFFFFFFFFFFFFFFFFF---------WWW----WWWWWWW
+  WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF--WWW----WWWWWWW
+  WW--------------------------------WWW----WWWWWWW
+  WW---------≈≈≈--------≈≈≈---------WWW----WWWWWWW
+  WW---------≈≈≈--------≈≈≈---------WWW----WWWWWWW
+  WW--------------------------------WWW----WWWWWWW
+  WW--------------------------------WWW----WWWWWWW
+  WW--WWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWFFFFFFWWWWWWWWWWWWWWWWWW----WWWWWWW
+  WW--WWWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFF----WWWWWWW
+  WW--WWWWWWWWW------FFFFFFFFFFFFFFFFFF----WWWWWWW
+  WW--FFFFWWWWW--------------------------WWWWWWWWW
+  WW--FFFFWWWWW--------------------------WWWWWWWWW
+  WW------WWWWWWWWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWWW
+  WW------WWWWWWWWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWWW
+  WW------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WW------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [15, 29]
-  arrival_west: [3, 22]
+  arrival: [15, 49]
+  arrival_west: [3, 52]
   boss: [15, 9]
 objects:
 - type: deco
@@ -92,7 +116,7 @@ objects:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
   x: 15
-  y: 27
+  y: 47
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -100,7 +124,7 @@ objects:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
   x: 3
-  y: 20
+  y: 50
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -155,33 +179,33 @@ objects:
   parts:
   - [vines]
   x: 10
-  y: 28
+  y: 32
   on_wall: true
 - type: deco
   parts:
   - [vines]
   x: 21
-  y: 28
+  y: 32
   on_wall: true
 - type: deco
   parts:
   - [ar_kelp_0_0]
   - [ar_kelp_1_0]
-  x: 13
-  y: 28
+  x: 18
+  y: 48
   on_wall: true
 - type: deco
   parts:
   - [ar_candelabra_0_0]
   - [ar_candelabra_1_0]
-  x: 18
-  y: 28
+  x: 13
+  y: 48
   on_wall: true
 - type: deco
   parts:
   - [ar_coral_pink_0_0]
-  x: 3
-  y: 24
+  x: 6
+  y: 55
 npcs:
 - id: chest_wat_d_b5_niche_w
   sprite: chest
@@ -197,6 +221,27 @@ npcs:
   chestItem: opal_gauntlet
   chestFlag: CHEST_WAT_D_B5_NICHE_E_OPAL
   dialog: [You found an Opal Gauntlet!]
+- id: chest_wat_d_b5_cistern
+  sprite: chest
+  x: 18
+  y: 39
+  chestItem: hi_potion
+  chestFlag: CHEST_WAT_D_B5_CISTERN
+  dialog: [You found a Hi-Potion!]
+- id: chest_wat_d_b5_seawalk
+  sprite: chest
+  x: 43
+  y: 30
+  chestItem: ether
+  chestFlag: CHEST_WAT_D_B5_SEAWALK
+  dialog: [You found an Ether!]
+- id: chest_wat_d_b5_corridor
+  sprite: chest
+  x: 28
+  y: 53
+  chestItem: phoenix_down
+  chestFlag: CHEST_WAT_D_B5_CORRIDOR
+  dialog: [You found a Phoenix Down!]
 - id: wat_d_sovereign
   sprite: king
   tint: '#3d6f78'
@@ -205,11 +250,11 @@ npcs:
   hideIf: WATER_CRYSTAL_LIT
   dialog: [A king sits before his throne in robes that move as if a current runs through them. A grey tablet hangs on a chain at his breast.]
 transitions:
-- {x: 15, y: 28, targetMap: sea-shrine-b4, targetEntrance: down}
-- {x: 16, y: 28, targetMap: sea-shrine-b4, targetEntrance: down}
-- {x: 3, y: 21, targetMap: sea-shrine-b4, targetEntrance: down_west}
-- {x: 4, y: 21, targetMap: sea-shrine-b4, targetEntrance: down_west}
-encounterRate: {min: 16, max: 28}
+- {x: 15, y: 48, targetMap: sea-shrine-b4, targetEntrance: down}
+- {x: 16, y: 48, targetMap: sea-shrine-b4, targetEntrance: down}
+- {x: 3, y: 51, targetMap: sea-shrine-b4, targetEntrance: down_west}
+- {x: 4, y: 51, targetMap: sea-shrine-b4, targetEntrance: down_west}
+encounterChance: 8
 encounters:
 - groups:
   - {id: water_elemental, min: 1, max: 2}
@@ -246,4 +291,4 @@ scriptedEncounters:
   postVictoryCutscene: wat_drowned_falls
   message: The king lifts his head. "You came down through my sea. Then you know it is calm. Stay, and you will never be afraid of a storm again."
 ambient:
-- {kind: flame, prop: candelabra, x: 18, y: 28}
+- {kind: flame, prop: candelabra, x: 13, y: 48}
