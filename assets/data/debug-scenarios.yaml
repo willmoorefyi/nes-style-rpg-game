@@ -2958,6 +2958,28 @@
   items: {}
   gold: 100
   enemies: []
+- id: s1_citadel_1f
+  name: S1-4d - Citadel of Trials 1F, the approach from the gate
+  mode: field
+  map: citadel-1f
+  spawn: [12, 40]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: s1_citadel_3f
+  name: S1-4d - Citadel of Trials 3F, the east gallery
+  mode: field
+  map: citadel-3f
+  spawn: [35, 9]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: ar_keep
   name: AR-P2 - Western Keep 1F
   mode: field

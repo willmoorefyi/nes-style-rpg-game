@@ -33,10 +33,10 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWFFFFFWWWWWWWWWWWWWWWWWWWWWWWFWWWWW
-  WWFFFFFWWWWWWWWWWWWWWWWWWWWWWWFWWWWW
-  WW-----WWWFFFFFFFFFFFFFFFFWWWW-WWWWW
-  WW-----WWWFFFFFFFFFFFFFFFFWWWW-WWWWW
+  WWFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWFFFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WW-----FFWFFFFFFFFFFFFFFFFWWWWFWWWWW
+  WW-------WFFFFFFFFFFFFFFFFWWWWFWWWWW
   WW-----WWW----------------WWWW-WWWWW
   WW-----WWW----------------WWFF-FFWWW
   WW-----WWW------++++---%--WWFF-FFWWW
@@ -49,19 +49,33 @@ ground: |
   WW-----WWW------++++------WW-----FWW
   WW-----WWW------++++------WW------WW
   WW-----WWW------++++----%-WW------WW
-  WW-----WWW------++++------WWWWWWW-WW
-  WW-WWWWWWW--%---++++------WWWWWWW-WW
-  WW-WWWWWWW---%--++++------WWWWWWW-WW
-  WW-WWWWWWW------++++------WWWWWWWWWW
-  WW-WWWWWWWW-WWWW----WWWWWWWWWWWWWWWW
-  WWWWWWWWWWW-WWWW----WWWWWWWWWWWWWWWW
-  WWWWWWWWWWW-WWWW----WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWW----WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
+  WW-----WWW------++++------WWWW--W-WW
+  WWWWWWWWWW--%---++++------WWWW--WWWW
+  WWWWWWWWWW---%--++++------WWWW--WWWW
+  WWWWWWWWWW------++++------WWWW--WWWW
+  WWWWWWWWWWW-WWWW----WWWWWWWWWW--WWWW
+  WWWWWWWWWWW-WWWW----WWWWWWWWWW--WWWW
+  WWWWWWWWWWW-WWWW----WWWWWWWWWW--WWWW
+  WWWWWWWWWWWWWWWW----WWWWWWWWWW--WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWW
+  WWWWWWWWWWWWFFFFFFFFFFFFFFFFFF--WWWW
+  WWWWWWWWWWWWFFFFFFFFFFFFFFFFFF--WWWW
+  WWWWWWWWWWWW--------------------WWWW
+  WWWWWWWWWWWW--------------------WWWW
+  WWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWW
 carpet_trim: [150, 170, 200]
 entrances:
-  arrival: [17, 27]
+  arrival: [12, 41]
   up: [3, 6]
   chute: [21, 21]
 objects:
@@ -170,8 +184,8 @@ objects:
   parts:
   - [ar_brazier_tall_0_0]
   - [ar_brazier_tall_1_0]
-  x: 33
-  y: 17
+  x: 29
+  y: 36
   on_wall: true
 - type: deco
   parts:
@@ -184,49 +198,49 @@ objects:
   parts:
   - [ar_wall_torch_0_0]
   x: 31
-  y: 9
+  y: 10
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
   x: 16
-  y: 6
+  y: 7
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
   x: 9
-  y: 12
+  y: 13
   on_wall: true
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
   x: 17
-  y: 25
+  y: 26
 - type: deco
   parts:
   - [ar_barrels_0_0]
-  x: 20
-  y: 16
+  x: 18
+  y: 23
 npcs:
 - id: chest_cistern
   sprite: chest
-  x: 2
-  y: 24
+  x: 8
+  y: 7
   chestItem: cabin
   chestFlag: CHEST_ORD_O_CISTERN
   dialog: [You found a Cabin!]
 - id: chest_north_nook
   sprite: chest
   x: 30
-  y: 6
+  y: 8
   chestItem: opal_helm
   chestFlag: CHEST_ORD_O_NORTH_NOOK
   dialog: [You found an Opal Helm!]
 - id: chest_south_nook
   sprite: chest
   x: 33
-  y: 22
+  y: 20
   chestItem: hi_potion
   chestFlag: CHEST_ORD_O_SOUTH_NOOK
   dialog: [You found a Hi-Potion!]
@@ -246,9 +260,9 @@ npcs:
 transitions:
 - {x: 3, y: 5, targetMap: citadel-2f, targetEntrance: arrival}
 - {x: 4, y: 5, targetMap: citadel-2f, targetEntrance: arrival}
-- {x: 17, y: 29, targetMap: overworld, targetEntrance: ord_citadel}
-- {x: 18, y: 29, targetMap: overworld, targetEntrance: ord_citadel}
-encounterRate: {min: 18, max: 30}
+- {x: 12, y: 43, targetMap: overworld, targetEntrance: ord_citadel}
+- {x: 13, y: 43, targetMap: overworld, targetEntrance: ord_citadel}
+encounterChance: 8
 encounters:
 - groups:
   - {id: minotaur_zombie, min: 1, max: 2}
@@ -277,8 +291,8 @@ keyItemGates:
 - {x: 7, y: 15, requiredFlag: ORD_O_THRONE, permanent: true, message: 'A sheet of grey light fills the arch. Somewhere behind you, the empty throne
     waits.'}
 ambient:
-- {kind: flame, prop: brazier_tall, x: 33, y: 17}
+- {kind: flame, prop: brazier_tall, x: 29, y: 36}
 - {kind: flame, prop: standing_torch, x: 22, y: 7}
-- {kind: flame, prop: wall_torch, x: 31, y: 9}
-- {kind: flame, prop: wall_torch, x: 16, y: 6}
-- {kind: flame, prop: wall_torch, x: 9, y: 12}
+- {kind: flame, prop: wall_torch, x: 31, y: 10}
+- {kind: flame, prop: wall_torch, x: 16, y: 7}
+- {kind: flame, prop: wall_torch, x: 9, y: 13}

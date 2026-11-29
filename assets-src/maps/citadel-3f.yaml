@@ -29,39 +29,39 @@ materials:
     from: ar_temple_rubble_cool
     shade: 0.9
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWW
-  WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWW
-  WW-----------------------------WWW
-  WW-----------------------------WWW
-  WW-----------------------------FFW
-  WW-----------------------------FFW
-  WW-------------------------------W
-  WW------------++++++++++++++++---W
-  WW------------++++++++++++++++---W
-  WW-------------------------------W
-  WW-----------------------------WWW
-  WW-----------------------------WWW
-  WW-----------------------------WWW
-  WW-----------------------------WWW
-  WWWWWWWWWWWW-WWWWWWWWW-WWWWWWWWWWW
-  WWWWWWWWWWWW-WWWWWWWWW-WWWWWWWWWWW
-  WWWWWWWWWWWW-WWWWWWWWW-WWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFWWWWWWWWWWWWWWWWWW
+  WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWFFFFWWWWWWWWWWWWWWWWWW
+  WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWW----WWWWWWWWWWWWWWWWWW
+  WW-----------------------------WWW----FFFFFFFFFFFFFFFWWW
+  WW-----------------------------WWW----FFFFFFFFFFFFFFFWWW
+  WW-----------------------------WWW-------------------WWW
+  WW-----------------------------WWW-------------------WWW
+  WW-----------------------------WWW----WWWWWWWWWWWWW--WWW
+  WW------------++++++++++++++++-WWW----WWWWWWWWWWWWW--WWW
+  WW------------++++++++++++++++-WWWWWWWWWWWWWWWWWWWW--WWW
+  WW-----------------------------WWWWWWWWWWWWWWWWWWWW--WWW
+  WW-----------------------------FFFFFFFFFFFFFFFFFFFF--WWW
+  WW-----------------------------FFFFFFFFFFFFFFFFFFFF--WWW
+  WW---------------------------------------------------WWW
+  WW---------------------------------------------------WWW
+  WWWWWWWWWWWW-WWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW-WWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW-WWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 carpet_trim: [150, 170, 200]
 entrances:
-  arrival: [30, 11]
+  arrival: [35, 8]
   boss: [11, 10]
 objects:
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 31
-  y: 11
+  x: 35
+  y: 4
   walkable_rows: [0]
 - type: deco
   parts:
@@ -156,34 +156,34 @@ objects:
   parts:
   - [ar_standing_torch_0_0]
   - [ar_standing_torch_1_0]
-  x: 2
+  x: 3
   y: 4
   on_wall: true
 - type: deco
   parts:
   - [ar_standing_torch_0_0]
   - [ar_standing_torch_1_0]
-  x: 30
-  y: 4
+  x: 51
+  y: 6
   on_wall: true
 - type: deco
   parts:
   - [ar_candelabra_0_0]
   - [ar_candelabra_1_0]
-  x: 15
+  x: 26
   y: 4
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 22
-  y: 3
+  x: 38
+  y: 6
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 9
-  y: 3
+  x: 15
+  y: 4
   on_wall: true
 npcs:
 - id: chest_niche_west_gauntlet
@@ -202,8 +202,8 @@ npcs:
   dialog: [You found an Ether!]
 - id: chest_landing
   sprite: chest
-  x: 32
-  y: 9
+  x: 34
+  y: 10
   chestItem: aegis_shield
   chestFlag: CHEST_ORD_O_LANDING
   dialog: [You found an Aegis Shield!]
@@ -216,11 +216,11 @@ npcs:
   dialog: ['A keeper in rotted robes kneels on the dais. Behind it, bones the size of a ship''s ribs lie coiled.', 'Keeper: Three of us were left
       to wake it. We have waited a long time for someone worth waking it for.']
 transitions:
-- {x: 31, y: 11, targetMap: citadel-2f, targetEntrance: up}
-- {x: 32, y: 11, targetMap: citadel-2f, targetEntrance: up}
+- {x: 35, y: 4, targetMap: citadel-2f, targetEntrance: up}
+- {x: 36, y: 4, targetMap: citadel-2f, targetEntrance: up}
 - {x: 2, y: 10, targetMap: citadel-1f, targetEntrance: chute, requiredFlag: ORDEALS_GUARD_DEFEATED}
 - {x: 3, y: 10, targetMap: citadel-1f, targetEntrance: chute, requiredFlag: ORDEALS_GUARD_DEFEATED}
-encounterRate: {min: 18, max: 30}
+encounterChance: 8
 encounters:
 - groups:
   - {id: minotaur_zombie, min: 1, max: 2}
@@ -254,8 +254,8 @@ scriptedEncounters:
   message: 'Two more keepers rise from the statues'' shadows. The bones behind them unfold until a dragon''s skull scrapes the vault, and a voice
     like wind through ribs says: Climb me.'
 ambient:
-- {kind: flame, prop: standing_torch, x: 2, y: 4}
-- {kind: flame, prop: standing_torch, x: 30, y: 4}
-- {kind: flame, prop: candelabra, x: 15, y: 4}
-- {kind: flame, prop: wall_torch, x: 22, y: 3}
-- {kind: flame, prop: wall_torch, x: 9, y: 3}
+- {kind: flame, prop: standing_torch, x: 3, y: 4}
+- {kind: flame, prop: standing_torch, x: 51, y: 6}
+- {kind: flame, prop: candelabra, x: 26, y: 4}
+- {kind: flame, prop: wall_torch, x: 38, y: 6}
+- {kind: flame, prop: wall_torch, x: 15, y: 4}

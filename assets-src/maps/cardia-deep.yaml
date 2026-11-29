@@ -959,7 +959,7 @@ transitions:
 - {x: 30, y: 52, targetMap: overworld, targetEntrance: ord_isle_stack}
 - {x: 16, y: 51, targetMap: overworld, targetEntrance: ord_isle_west}
 - {x: 17, y: 51, targetMap: overworld, targetEntrance: ord_isle_west}
-encounterRate: &id001 {min: 24, max: 36}
+encounterChance: 8
 encounters: []
 canSave: true
 exit: {map: overworld, entrance: ord_bahamut}
@@ -973,7 +973,7 @@ encounterZones:
   - [56, 38, 67, 44]
   - [27, 49, 37, 56]
   - [11, 52, 19, 55]
-  encounterRate: *id001
+  encounterChance: 8
   encounters:
   - groups:
     - {id: wyrm, min: 1}

@@ -85,13 +85,13 @@ DRESS: dict[str, list[tuple[str, int, int]]] = {
         ("fiend_brazier", 35, 14)],
     "past-chaos": [("ruin_column_rune", 4, 2), ("ruin_column_rune", 6, 25), ("wall_torch", 25, 1),
         ("wall_torch", 23, 24), ("fiend_brazier", 16, 4), ("fiend_brazier", 14, 26)],
-    "citadel-1f": [("portcullis_closed", 10, 6), ("brazier_tall", 33, 17), ("standing_torch", 22, 7),
-        ("wall_torch", 31, 9), ("wall_torch", 16, 6), ("wall_torch", 9, 12), ("cage_floor", 17, 25),
-        ("barrels", 20, 16)],
-    "citadel-2f": [("iron_door", 7, 2), ("candelabra", 35, 17), ("brazier_tall", 4, 17), ("wall_torch", 24, 2),
-        ("wall_torch", 17, 16), ("wall_chains", 26, 16), ("cage_floor", 33, 7)],
-    "citadel-3f": [("standing_torch", 2, 4), ("standing_torch", 30, 4), ("candelabra", 15, 4), ("wall_torch", 22, 3),
-        ("wall_torch", 9, 3)],
+    "citadel-1f": [("portcullis_closed", 10, 6), ("brazier_tall", 29, 36), ("standing_torch", 22, 7),
+        ("wall_torch", 31, 10), ("wall_torch", 16, 7), ("wall_torch", 9, 13), ("cage_floor", 17, 26),
+        ("barrels", 18, 23)],
+    "citadel-2f": [("iron_door", 11, 2), ("candelabra", 34, 17), ("brazier_tall", 5, 17), ("wall_torch", 24, 3),
+        ("wall_torch", 17, 17), ("wall_chains", 26, 16), ("cage_floor", 26, 7)],
+    "citadel-3f": [("standing_torch", 3, 4), ("standing_torch", 51, 6), ("candelabra", 26, 4), ("wall_torch", 38, 6),
+        ("wall_torch", 15, 4)],
     # pass CD (docs/CARDIA_PLAN.md 5.4): Cardia Deep. Village torches every 6-10 face cells, one torch at each
     # warren stair; the Court's braziers flank the dais; a magma mound by each nest; the Sanctum lit green; the
     # Grotto's sea props; the wyverns' bones in every warren

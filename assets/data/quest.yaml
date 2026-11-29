@@ -494,7 +494,7 @@ stages:
     kit: w_s18
     maps: [citadel-*]
     zones: [overworld:ord_heath]
-    grind: 2.0
+    grind: 2.5    # pass S1-4d: FF1's Citadel 1F-3F (8/256, the long approaches) re-fit 2.0 -> 2.5
     # fly from the desert to the plateau's meadow; take the throne (1F), cross the pad lattice (2F), win (3F)
     walk: ["citadel-1f:cutscene:stone_steward", "citadel-3f:battle:trial_guardian"]
     entry: {map: overworld, at: fir_s_hull, mode: walking, vehicles: [{type: airship, map: overworld, at: fir_s_airship}, {type: ship, map: overworld, at: fir_s_crescent_ship}]}
@@ -518,7 +518,7 @@ stages:
     kit: w_s19
     maps: [cardia-deep]
     zones: [overworld:ord_isles]
-    grind: 1.0    # pass S1-3: FF1's world (scale, chances, routes) re-fit 2.0 -> 1.0
+    grind: 2.0    # pass S1-4d: Cardia's warrens at FF1's 8/256 re-fit 1.0 -> 2.0; S1-3: FF1's world (scale, chances, routes) re-fit 2.0 -> 1.0
     # fly from the citadel's meadow to Bahamut's isle (or any Cardia islet with a cave); down its stair, through the
     # warren into Cardia Deep; lay the seal before Bahamut in his Court (pass CD, docs/CARDIA_PLAN.md 4.1)
     walk: ["cardia-deep:cutscene:bahamut"]

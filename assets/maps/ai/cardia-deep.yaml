@@ -289,7 +289,7 @@ transitions:
 - {x: 17, y: 51, targetMap: overworld, targetEntrance: ord_isle_west}
 name: Cardia Deep
 music: town
-encounterRate: &id001 {min: 24, max: 36}
+encounterChance: 8
 encounters: []
 battleBackgrounds: {default: cave}
 canSave: true
@@ -302,7 +302,7 @@ encounterZones:
   - [56, 38, 67, 44]
   - [27, 49, 37, 56]
   - [11, 52, 19, 55]
-  encounterRate: *id001
+  encounterChance: 8
   encounters:
   - groups:
     - {id: wyrm, min: 1}

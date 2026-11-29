@@ -19,7 +19,7 @@ const SWAPS: ReadonlyArray<[string, string, number, number, string, string, stri
   ['C5', 'waterfall-cave', 27, 6, 'rune_knife', 'chest_wat_o_falls_east_knife', 'CHEST_WAT_O_FALLS_EAST_KNIFE', 'hi_potion'],
   ['C6', 'sky-castle-4f', 20, 1, 'dragon_claw', 'chest_bay_north_claw', 'CHEST_WND_D2_BAY_NORTH_CLAW', 'hi_potion'],
   ['C7', 'sea-shrine-b3', 39, 5, 'diamond_armor', 'chest_wat_d_b3_vestry_armor', 'CHEST_WAT_D_B3_VESTRY_ARMOR', 'hi_potion'],
-  ['C8', 'citadel-2f', 34, 5, 'zeus_gauntlet', 'chest_hall_east_zeus', 'CHEST_ORD_O_HALL_EAST_ZEUS', 'hi_potion'],
+  ['C8', 'citadel-2f', 30, 5, 'zeus_gauntlet', 'chest_hall_east_zeus', 'CHEST_ORD_O_HALL_EAST_ZEUS', 'hi_potion'],
   ['C9', 'sea-shrine-b2', 24, 27, 'power_gauntlet', 'chest_wat_d_b2_chapter_power', 'CHEST_WAT_D_B2_CHAPTER_POWER', 'hi_potion'],
   ['C10', 'sea-shrine-b5', 28, 27, 'opal_gauntlet', 'chest_wat_d_b5_niche_e_opal', 'CHEST_WAT_D_B5_NICHE_E_OPAL', 'hi_potion'],
   ['C11', 'elfheim-vault', 2, 6, 'copper_gauntlet', 'chest_elf_t_ether_gauntlet', 'CHEST_ELF_T_ETHER_GAUNTLET', 'ether'],

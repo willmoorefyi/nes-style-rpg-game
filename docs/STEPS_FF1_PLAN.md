@@ -872,6 +872,34 @@ workers). Browser (`?mute=1`): `s1_gurgu_b1` (the mouth, the flank passage, its 
 `s1_ice_b1` (the pillar hall, Brannoc); screenshots in `~/temp/ff-game/steps/s1-4c/`. AGENTS.md: the balance-guardrails
 standing rule (user, 2026-11-29) under Test Patterns.
 
+## S1-4d result (2026-11-29, on 70fce34b)
+
+**Citadel of Trials** (`layouts/ordeal/citadel.py`, chance 8): 1F 36x44 (the approach from the meadow gate runs east
+under the court and climbs into the east hall from the south; the old gate passage is the court's south porch, the
+store nooks shortened, the cistern niche moved beside the wing's stair), 2F (the north hall drawn in to x 8-31, the ring's
+alcoves beside the stair down; the pad lattice unchanged), 3F 56x22 (the landing beyond an east gallery that doubles
+back to the hall's south-east corner). The throne arch (7, 14-15), the guardian (8, 10) and the stair behind the dais
+(2-3, 10) stay where they were, so S18's `nonLoadBearing` cells are unchanged. No chest added (10, 3 / 4 / 3); every
+chest, NPC, pad, stair, gate and inspect cell kept and moved with its room (`ff1Chests` C8 now (30, 5)); props
+re-placed (same props, same counts). Cells 1,342 (>= 684), chests 10 (>= 9), story 176 (149-201; was 87), clear 323
+(251-339). `enforce: true`; `npm run travel`: 80 rows, 66 in window, 0 enforced OUT.
+
+**Cardia Deep** (`layouts/ordeal/cardia_deep.py`, D-S9): the warrens' zone `ord_deep_warrens` and the map roll
+`encounterChance: 8` instead of the old 24-36 rate (the village has no table, so it stays quiet).
+
+**Grind re-fit** (`grind-fit --fit S18,S19`): S18 2.0 -> 2.5 (the dragon zombie L26.36, base 26.39; start gold
+-3.2 %), S19 1.0 -> 2.0 (L26.66, base 26.67; -2.4 %). Every later stage within 0.15 of its base; `--check` OK.
+`quest --strict` OK (c: 934,509 states; (f) `gaia 119560/290990`, measured first: the Citadel comes after Gaia's first
+visit). No gate row or `nonLoadBearing` changed (no `--mutate`).
+
+**Tests and data**: Cardia's chance in `ord_o_sites`; `ff1Chests` C8; scenarios `s1_citadel_1f`, `s1_citadel_3f`.
+
+**Gates**: the two layout scripts re-run byte-equal; `build_map.py` and `--check-determinism` on `citadel-1f` .. `-3f`
+and `cardia-deep`; `npm run travel` 0 enforced OUT; `quest --strict` OK; `grind-fit --check` OK; `npm run build` OK;
+the touched tests (11 files, 223 tests) and `nonLoadBearingCells`; `test:fast` 510 files, 12,240 tests pass (2
+workers). Browser (`?mute=1`): `s1_citadel_1f` (a minotaur zombie on the approach at 8/256) and `s1_citadel_3f` (the
+landing, the Aegis chest, the gallery); screenshots in `~/temp/ff-game/steps/s1-4d/`.
+
 ## S1 decisions log
 
 Standing rule (user, 2026-11-29): balance guardrails never block a tranche; each one that trips is relaxed minimally or
@@ -881,3 +909,4 @@ re-baselined with its measured value, logged here and reported at the end.
 |---|---|---|---|---|
 | S1-4c | proof (f), Gaia's price wall (40 %) | 119,560 G vs 116,396 | share 50 % (user ruling, option 2) | FF1's story walks in Gurgu and the Ice Cavern; the rushing curve walks the story only |
 | S1-4c | S15 at the grind floor 1.0 | the queen L22.17 (base 22.03, +0.13) | kept | inside ±0.5; Gurgu at FF1's size is surplus, no grind below 1.0 |
+| S1-4d | none | S18 L26.36 (-0.04), S19 L26.66 (-0.01), gold -3.2 / -2.4 %, Gaia 119,560 (50 % wall 145,495) | - | every guardrail held |

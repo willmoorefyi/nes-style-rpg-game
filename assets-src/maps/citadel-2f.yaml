@@ -31,17 +31,17 @@ materials:
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WWWW--------------------------------WWWW
-  WWWW--------------------------------WWWW
-  WWWW--------------------------------WWWW
-  WWWW--------------------------------WWWW
-  WWWW--------------------------------WWWW
-  WWWW--------------------------------WWWW
-  WWWW--------------------------------WWWW
-  WWWW---------------+----------------WWWW
-  WWWW--------------------------------WWWW
+  WWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWW
+  WWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWW
+  WWWWWWWW------------------------WWWWWWWW
+  WWWWWWWW------------------------WWWWWWWW
+  WWWWWWWW------------------------WWWWWWWW
+  WWWWWWWW------------------------WWWWWWWW
+  WWWWWWWW------------------------WWWWWWWW
+  WWWWWWWW------------------------WWWWWWWW
+  WWWWWWWW------------------------WWWWWWWW
+  WWWWWWWW-----------+------------WWWWWWWW
+  WWWWWWWW------------------------WWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -59,15 +59,15 @@ ground: |
   WWWW--FFFF-FFFFF-FFFFF-FFFFF-FFFFF--WWWW
   WWWW--------------------------------WWWW
   WWWW--------------------------------WWWW
-  WWWWWWW-WWWWWWWWWWW--WWWWWWWWWWW-WWWWWWW
+  WWWWWWWWWWWWWWWW-WW--WW-WWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 carpet_trim: [150, 170, 200]
 entrances:
   arrival: [19, 28]
   up: [19, 4]
   ring: [21, 28]
-  hall_west: [6, 10]
-  hall_east: [33, 10]
+  hall_west: [10, 10]
+  hall_east: [29, 10]
 objects:
 - type: deco
   parts:
@@ -88,14 +88,14 @@ objects:
   parts:
   - [pillar_top]
   - [pillar_bottom]
-  x: 8
+  x: 11
   y: 6
   fit: true
 - type: deco
   parts:
   - [pillar_top]
   - [pillar_bottom]
-  x: 31
+  x: 28
   y: 6
   fit: true
 - type: deco
@@ -114,34 +114,34 @@ objects:
   parts:
   - [ar_iron_door_0_0, ar_iron_door_0_1]
   - [ar_iron_door_1_0, ar_iron_door_1_1]
-  x: 7
+  x: 11
   y: 2
   on_wall: true
 - type: deco
   parts:
   - [ar_candelabra_0_0]
   - [ar_candelabra_1_0]
-  x: 35
+  x: 34
   y: 17
   on_wall: true
 - type: deco
   parts:
   - [ar_brazier_tall_0_0]
   - [ar_brazier_tall_1_0]
-  x: 4
+  x: 5
   y: 17
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
   x: 24
-  y: 2
+  y: 3
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
   x: 17
-  y: 16
+  y: 17
   on_wall: true
 - type: deco
   parts:
@@ -153,33 +153,33 @@ objects:
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
-  x: 33
+  x: 26
   y: 7
 npcs:
 - id: chest_ring_west
   sprite: chest
-  x: 7
+  x: 16
   y: 30
   chestItem: ether
   chestFlag: CHEST_ORD_O_RING_WEST
   dialog: [You found an Ether!]
 - id: chest_ring_east
   sprite: chest
-  x: 32
+  x: 23
   y: 30
   chestItem: phoenix_down
   chestFlag: CHEST_ORD_O_RING_EAST
   dialog: [You found a Phoenix Down!]
 - id: chest_hall_west
   sprite: chest
-  x: 5
+  x: 9
   y: 5
   chestItem: opal_armlet
   chestFlag: CHEST_ORD_O_HALL_WEST
   dialog: [You found an Opal Armlet!]
 - id: chest_hall_east_zeus
   sprite: chest
-  x: 34
+  x: 30
   y: 5
   chestItem: zeus_gauntlet
   chestFlag: CHEST_ORD_O_HALL_EAST_ZEUS
@@ -196,7 +196,7 @@ transitions:
 - {x: 19, y: 24, targetMap: citadel-2f, targetEntrance: hall_west}
 - {x: 31, y: 24, targetMap: citadel-2f, targetEntrance: hall_east}
 - {x: 19, y: 11, targetMap: citadel-2f, targetEntrance: ring}
-encounterRate: {min: 18, max: 30}
+encounterChance: 8
 encounters:
 - groups:
   - {id: minotaur_zombie, min: 1, max: 2}
@@ -221,7 +221,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: ord_citadel}
 ambient:
-- {kind: flame, prop: candelabra, x: 35, y: 17}
-- {kind: flame, prop: brazier_tall, x: 4, y: 17}
-- {kind: flame, prop: wall_torch, x: 24, y: 2}
-- {kind: flame, prop: wall_torch, x: 17, y: 16}
+- {kind: flame, prop: candelabra, x: 34, y: 17}
+- {kind: flame, prop: brazier_tall, x: 5, y: 17}
+- {kind: flame, prop: wall_torch, x: 24, y: 3}
+- {kind: flame, prop: wall_torch, x: 17, y: 17}
