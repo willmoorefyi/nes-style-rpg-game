@@ -145,7 +145,7 @@ npcs:
   - text: ['Mind the books. The Doctor knows where each one is, and if you move it, he will know that too.']
 transitions:
 - {x: 5, y: 9, targetMap: melmond, targetEntrance: house_unne}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

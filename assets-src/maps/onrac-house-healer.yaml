@@ -115,7 +115,7 @@ npcs:
   - text: ['Keep the stove fed, keep the blankets warm, and keep the sailors out of the brandy. That''s the job.']
 transitions:
 - {x: 6, y: 9, targetMap: onrac, targetEntrance: house_healer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -120,9 +120,9 @@ describe('T4d starting kit (NG-5, revision 10)', () => {
 });
 
 describe('T4d act-1 enemies (FF1 counterparts)', () => {
-  it('Garland (pass F item 2, FB-2; U1 had 340 HP and 0.25): 360 HP, attack 9, two hits, accuracy 15, no weakness; 3 hits at <= 75 % HP (play-test fix: 400 / 0.5 took 11-13 rounds)', () => {
+  it('Garland (pass F item 2, FB-2; U1 had 340 HP and 0.25; pass S1 S1-5: 360 -> 305 HP for FF1 gear): 305 HP, attack 9, two hits, accuracy 15, no weakness; 3 hits at <= 75 % HP (play-test fix: 400 / 0.5 took 11-13 rounds)', () => {
     const g = enemy('garland');
-    expect(g.stats.hp).toBe(360);
+    expect(g.stats.hp).toBe(305);
     expect(g.stats.attack).toBe(9);
     expect(g.stats.accuracy).toBe(15);
     expect(g.stats.hits).toBe(2);

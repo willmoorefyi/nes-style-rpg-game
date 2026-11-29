@@ -309,6 +309,20 @@ determinism only on what changed, leave the heavy proofs to the integrator once 
 - **Process**: agents run build, test:fast, their tests and `quest --strict`; the integrator runs `--mutate`,
   `--from-reset` and `test:full` once per batch on an integration branch (AGENTS.md "Who runs what").
 
+
+## Pass S1: steps and encounters to FF1 (2026-11-29)
+
+The user's request: travel distances and the random-encounter rate mirror NES FF1, the game stays balanced. Plan,
+tranche results, the decisions log and the end-of-pass findings report: `docs/STEPS_FF1_PLAN.md`.
+- **Rolls**: FF1's per-step chance (`encounterChance` x/256 on maps and zones; world 10, ship 3, dungeons 8, Sky
+  Castle 5F 24, Temple of the Past 9-12, towns and the Western Keep 0); the countdown is gone.
+- **World** at FF1's scale (s* 1.0) and offsets, route rules (`Approach` records), save v6 with relocation of older
+  saves; **dungeons** re-authored to FF1's cells, chests, story and clear-tour steps (`assets/data/ff1-travel.yaml`,
+  `npm run travel`: 80 of 80 rows in window).
+- **Balance**: every stage's `grind` re-fitted (`npm run grind-fit`, no cap) so each boss is met at the base level
+  (within 0.29; optional S31 -0.43) and gold (within ±10 %); bosses re-tuned (stats and phases only) so the balance
+  tests' pre-equipment-pass targets hold again under FF1's gear.
+
 ---
 
 ## Current Metrics

@@ -41,6 +41,6 @@ transitions:
 - {x: 3, y: 8, targetMap: melmond, targetEntrance: house_vintner}
 name: Vintner's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

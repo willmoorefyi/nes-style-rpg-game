@@ -92,7 +92,7 @@ npcs:
   wander: true
 transitions:
 - {x: 3, y: 7, targetMap: elfheim, targetEntrance: house_bowyer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

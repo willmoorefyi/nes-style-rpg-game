@@ -26,6 +26,6 @@ transitions:
 - {x: 3, y: 8, targetMap: pravoka, targetEntrance: house_storehouse}
 name: Old Warehouse
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

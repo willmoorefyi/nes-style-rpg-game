@@ -114,7 +114,7 @@ npcs:
   - text: [Keep your voice down. Half the drinkers in here answer to Bikke.]
 transitions:
 - {x: 9, y: 10, targetMap: pravoka, targetEntrance: inn}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

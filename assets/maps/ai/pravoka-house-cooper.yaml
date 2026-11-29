@@ -38,6 +38,6 @@ transitions:
 - {x: 5, y: 7, targetMap: pravoka, targetEntrance: house_cooper}
 name: Cooper's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

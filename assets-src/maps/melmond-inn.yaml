@@ -100,7 +100,7 @@ npcs:
   - text: [Nothing to do but sit. The fields don't need us when nothing grows in them.]
 transitions:
 - {x: 8, y: 9, targetMap: melmond, targetEntrance: inn}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

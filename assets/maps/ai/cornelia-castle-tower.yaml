@@ -30,6 +30,6 @@ transitions:
 - {x: 10, y: 9, targetMap: cornelia-castle-2f, targetEntrance: tower}
 name: Cornelia Castle 3F
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

@@ -10,8 +10,8 @@
  * below 40 % of its kit's 4-member price: `PRICEWALL <town> <gold> vs <price>`. The gold is the rushing curve's
  * (every `grind` 1.0): the wall stops a party that rushes, and a party that grinds earns its way in (INT-W2c, after
  * the user's 2026-11-17 grinding ruling; (d)'s bands stay on the ground curve). Pass S1 (user ruling 2026-11-29,
- * docs/STEPS_FF1_PLAN.md "S1-4c result"): FF1's longer dungeon walks raise the rusher's gold, so Gaia's share is 50 %
- * (`WALL_SHARES`); Crescent keeps 40 %. Re-measured at S1-5.
+ * docs/STEPS_FF1_PLAN.md "S1-4c result"): FF1's longer dungeon walks raise the rusher's gold, so Gaia's share was 50 %;
+ * re-measured at S1-5 (119,560 of 290,990, 41.1 %) it is 45 % (`WALL_SHARES`, S1 decisions log); Crescent keeps 40 %.
  */
 import type { QuestStage, QuestTown } from '../types/index.js';
 import type { ProofFailure, ProofResult, QuestState } from './questTypes.js';
@@ -24,8 +24,8 @@ import { curveOf } from './questCurve.js';
 import { kitPrice, lateOf } from './questLateData.js';
 
 export const WALL_SHARE = 0.4;
-/** Per-town shares that override WALL_SHARE (pass S1, user ruling 2026-11-29; re-measured at S1-5). */
-export const WALL_SHARES: Readonly<Record<string, number>> = { gaia: 0.5 };
+/** Per-town shares that override WALL_SHARE (pass S1: user ruling 2026-11-29, 50 %; S1-5 re-measured 41.1 %: 45 %). */
+export const WALL_SHARES: Readonly<Record<string, number>> = { gaia: 0.45 };
 export const BAND_GOLD_SHARE = 0.5;
 
 /** The catalog event ids of a town's keepers. */

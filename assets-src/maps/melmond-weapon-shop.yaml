@@ -74,7 +74,7 @@ npcs:
   shopId: melmond_weapon
 transitions:
 - {x: 6, y: 7, targetMap: melmond, targetEntrance: weapon_shop}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

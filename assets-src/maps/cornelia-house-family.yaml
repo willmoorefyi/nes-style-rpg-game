@@ -117,7 +117,7 @@ npcs:
       Hurt is easier to mend than to carry.]
 transitions:
 - {x: 3, y: 9, targetMap: cornelia, targetEntrance: house_family}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

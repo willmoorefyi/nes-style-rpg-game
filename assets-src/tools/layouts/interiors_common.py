@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Room  # noqa: E402
 
 KITS = ["interior", "town", "castle"]
-QUIET = {"encounterRate": {"min": 999, "max": 999}, "encounters": []}
+QUIET = {"encounterChance": 0, "encounters": []}
 CHECKS = {"no_static_chokepoints": True, "no_unreachable_walkable": True}       # M4
 LEGEND = "legend: W wall top  F wall face  _ wood floor  - stone / earth floor  + carpet  c counter"
 TOWN = "cornelia"                                # the default town

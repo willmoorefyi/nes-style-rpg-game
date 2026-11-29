@@ -100,7 +100,7 @@ npcs:
 transitions:
 - {x: 5, y: 3, targetMap: elfheim-castle, targetEntrance: vault}
 - {x: 6, y: 3, targetMap: elfheim-castle, targetEntrance: vault}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 no_static_chokepoints: true
 no_unreachable_walkable: true

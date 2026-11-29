@@ -346,7 +346,7 @@ npcs:
 transitions:
 - {x: 17, y: 31, targetMap: overworld, targetEntrance: wnd_lufenia}
 - {x: 18, y: 31, targetMap: overworld, targetEntrance: wnd_lufenia}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

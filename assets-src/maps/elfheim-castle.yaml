@@ -201,7 +201,7 @@ transitions:
 - {x: 21, y: 14, targetMap: elfheim-vault, targetEntrance: door}
 - {x: 12, y: 19, targetMap: elfheim, targetEntrance: north_gate}
 - {x: 13, y: 19, targetMap: elfheim, targetEntrance: north_gate}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 no_static_chokepoints: true
 no_unreachable_walkable: true

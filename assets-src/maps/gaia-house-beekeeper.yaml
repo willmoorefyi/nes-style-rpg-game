@@ -95,7 +95,7 @@ npcs:
   - text: [I talk to the bees so they don't get lonely. They don't answer. They're sulking.]
 transitions:
 - {x: 7, y: 8, targetMap: gaia, targetEntrance: house_beekeeper}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

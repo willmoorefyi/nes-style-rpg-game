@@ -94,7 +94,7 @@ npcs:
   - text: [I write every tolling in Grandad's book. Thirty-one thousand and some. My hand aches just saying it.]
 transitions:
 - {x: 5, y: 8, targetMap: onrac, targetEntrance: house_bellringer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

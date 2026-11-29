@@ -77,7 +77,7 @@ npcs:
   - text: [I count the salt barrels. There are four. I count them again tomorrow. There will be four.]
 transitions:
 - {x: 3, y: 8, targetMap: onrac, targetEntrance: house_smoker}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -23,6 +23,6 @@ transitions:
 - {x: 6, y: 7, targetMap: cornelia, targetEntrance: house_weaver}
 name: Weaver's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

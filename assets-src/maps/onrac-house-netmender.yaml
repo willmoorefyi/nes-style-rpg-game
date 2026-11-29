@@ -109,7 +109,7 @@ npcs:
   - text: [Mum's teaching me the knots. This one's a sheet bend. This one's a mess. I'm on the mess.]
 transitions:
 - {x: 3, y: 8, targetMap: onrac, targetEntrance: house_netmender}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

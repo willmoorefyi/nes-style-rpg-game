@@ -80,7 +80,7 @@ npcs:
         He never remembers to use them.']
 transitions:
 - {x: 4, y: 7, targetMap: cornelia, targetEntrance: house_fisher}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

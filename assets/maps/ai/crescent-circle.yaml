@@ -155,7 +155,7 @@ transitions:
 - {x: 13, y: 0, targetMap: crescent, targetEntrance: circle}
 name: Circle of Sages
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 noWander:
 - [12, 0]

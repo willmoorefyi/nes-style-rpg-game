@@ -181,7 +181,7 @@ doc = {
     "transitions": [{"x": x, "y": y, "targetMap": "overworld", "targetEntrance": SITE.ANCHOR} for (x, y) in EXIT]
     + [{"x": GANGWAY[0], "y": GANGWAY[1], "targetMap": "sea-shrine-b3", "targetEntrance": "nave"}],
     "noWander": P.NO_WANDER,
-    "encounterRate": {"min": 999, "max": 999},
+    "encounterChance": 0,
     "encounters": [],
     "canSave": True,
     "no_static_chokepoints": True,

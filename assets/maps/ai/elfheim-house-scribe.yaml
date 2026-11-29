@@ -36,6 +36,6 @@ transitions:
 - {x: 9, y: 10, targetMap: elfheim, targetEntrance: house_scribe}
 name: Scribe's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

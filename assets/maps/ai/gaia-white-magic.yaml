@@ -25,6 +25,6 @@ transitions:
 - {x: 6, y: 9, targetMap: gaia, targetEntrance: white_magic}
 name: White Magic Shop
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

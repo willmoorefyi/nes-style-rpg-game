@@ -135,7 +135,7 @@ npcs:
         is still coming round., Take what is in the chest in my armoury. An old man has no use for it now.]
 transitions:
 - {x: 4, y: 8, targetMap: cornelia, targetEntrance: house_knight}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

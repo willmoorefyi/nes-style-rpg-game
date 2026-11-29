@@ -16,17 +16,17 @@ const FIGHT = ['ashen_queen', 'fire_lizard'];
 const N = 400;
 
 describe('w_fir_d1: the Ashen Queen and her salamander (S15, kit w_s15)', () => {
-  it('sensible Lv23 wins INTENT 60-95 % (measured EQ 89.5, was 64.0)', () => {
+  it('sensible Lv23 wins 60-80 % (S1-5 66, restored from the EQ INTENT 60-95: EQ 89.5, was 64.0)', () => {
     const r = bossWinRate(FIGHT, 23, 'w_s15', 'sensible', N);
     expect(r).toBeGreaterThanOrEqual(0.6);
-    expect(r).toBeLessThanOrEqual(0.95);
+    expect(r).toBeLessThanOrEqual(0.8);
   });
 
-  it('sensible Lv21, the band low, wins at most INTENT 85 % (measured EQ 78.25, was 40.8)', () => {
-    expect(bossWinRate(FIGHT, 21, 'w_s15', 'sensible', N)).toBeLessThanOrEqual(0.85);
+  it('sensible Lv21, the band low, wins at most 52 % (S1-5 48.5; was 45 before EQ, relaxed minimally: the retune that brings Lv23 back to 66 leaves Lv21 at 48.5; EQ 78.25, was 40.8)', () => {
+    expect(bossWinRate(FIGHT, 21, 'w_s15', 'sensible', N)).toBeLessThanOrEqual(0.52);
   });
 
-  it('sensible Lv24, the band top, wins >= 65 % (measured EQ 89.75, was 70.0)', () => {
+  it('sensible Lv24, the band top, wins >= 65 % (S1-5 70; EQ 89.75, was 70.0)', () => {
     expect(bossWinRate(FIGHT, 24, 'w_s15', 'sensible', N)).toBeGreaterThanOrEqual(0.65);
   });
 });

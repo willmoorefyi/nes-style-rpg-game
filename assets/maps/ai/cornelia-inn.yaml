@@ -25,6 +25,6 @@ transitions:
 - {x: 6, y: 10, targetMap: cornelia, targetEntrance: inn}
 name: Inn
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

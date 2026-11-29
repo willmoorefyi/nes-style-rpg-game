@@ -695,7 +695,7 @@ transitions:
 - {x: 40, y: 28, targetMap: cornelia-castle-cellar, targetEntrance: stairs}
 - {x: 21, y: 33, targetMap: cornelia, targetEntrance: castle}
 - {x: 22, y: 33, targetMap: cornelia, targetEntrance: castle}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 no_static_chokepoints: true
 no_unreachable_walkable: true

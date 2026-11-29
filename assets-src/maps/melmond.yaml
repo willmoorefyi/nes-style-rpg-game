@@ -1806,7 +1806,7 @@ patches:
   - {type: flowers, x: 26, y: 19}
   - {type: flowers, x: 18, y: 21}
   - {type: flowers, x: 23, y: 22}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

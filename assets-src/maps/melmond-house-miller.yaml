@@ -87,7 +87,7 @@ npcs:
   - text: [We're living on last year's flour. I stretch it with bark. Don't tell Hobb.]
 transitions:
 - {x: 3, y: 8, targetMap: melmond, targetEntrance: house_miller}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

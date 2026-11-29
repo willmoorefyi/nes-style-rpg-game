@@ -792,7 +792,7 @@ transitions:
 - {x: 17, y: 45, targetMap: overworld, targetEntrance: wnd_gaia}
 - {x: 18, y: 45, targetMap: overworld, targetEntrance: wnd_gaia}
 - {x: 24, y: 3, targetMap: gaia-spring, targetEntrance: arrival}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

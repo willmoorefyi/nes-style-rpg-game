@@ -165,7 +165,7 @@ npcs:
 transitions:
 - {x: 12, y: 17, targetMap: overworld, targetEntrance: wat_caravan}
 - {x: 13, y: 17, targetMap: overworld, targetEntrance: wat_caravan}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

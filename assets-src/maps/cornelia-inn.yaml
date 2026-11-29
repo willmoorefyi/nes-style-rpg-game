@@ -109,7 +109,7 @@ npcs:
   shopId: cornelia_inn
 transitions:
 - {x: 6, y: 10, targetMap: cornelia, targetEntrance: inn}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

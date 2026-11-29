@@ -113,7 +113,7 @@ npcs:
   - text: ['We grow our herbs indoors in pots, the soil outside kills them. Even the mint gives up.']
 transitions:
 - {x: 6, y: 8, targetMap: melmond, targetEntrance: house_healer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

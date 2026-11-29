@@ -88,7 +88,7 @@ npcs:
   dialog: ['I keep the kiln fed. Too hot and the pots burst, too cool and they weep. It''s like minding a dragon.']
 transitions:
 - {x: 3, y: 8, targetMap: crescent, targetEntrance: house_potter}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -41,6 +41,6 @@ transitions:
 - {x: 7, y: 9, targetMap: lufenia, targetEntrance: house_elder}
 name: Elder's Hall
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

@@ -843,5 +843,5 @@ road_check:
   - [44, 28]
 no_static_chokepoints: true
 no_unreachable_walkable: true
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []

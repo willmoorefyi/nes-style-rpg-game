@@ -90,7 +90,7 @@ npcs:
   dialog: ['I count the rope. Fifty fathoms, fifty-one, fifty... I lost count again.']
 transitions:
 - {x: 3, y: 8, targetMap: pravoka, targetEntrance: house_chandler}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

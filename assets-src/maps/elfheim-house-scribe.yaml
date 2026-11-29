@@ -104,7 +104,7 @@ npcs:
         a cask in the vault still.]
 transitions:
 - {x: 9, y: 10, targetMap: elfheim, targetEntrance: house_scribe}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

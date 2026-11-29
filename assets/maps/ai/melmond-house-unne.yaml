@@ -46,6 +46,6 @@ transitions:
 - {x: 5, y: 9, targetMap: melmond, targetEntrance: house_unne}
 name: Dr. Unne's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

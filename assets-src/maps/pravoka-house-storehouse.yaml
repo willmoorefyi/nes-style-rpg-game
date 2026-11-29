@@ -68,7 +68,7 @@ npcs:
   - text: [They emptied this store in a night. I come in each day and count the empty floor. It keeps me sane.]
 transitions:
 - {x: 3, y: 8, targetMap: pravoka, targetEntrance: house_storehouse}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -24,6 +24,6 @@ transitions:
 - {x: 4, y: 7, targetMap: cornelia, targetEntrance: item_shop}
 name: Item Shop
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

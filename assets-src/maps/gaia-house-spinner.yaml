@@ -92,7 +92,7 @@ npcs:
   - text: [When I was a boy the spring sang. You could hear it from this room on a quiet night.]
 transitions:
 - {x: 5, y: 9, targetMap: gaia, targetEntrance: house_spinner}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

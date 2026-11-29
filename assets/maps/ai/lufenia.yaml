@@ -158,6 +158,6 @@ transitions:
 - {x: 22, y: 25, targetMap: lufenia-inn, targetEntrance: door, effect: door}
 name: Lufenia
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

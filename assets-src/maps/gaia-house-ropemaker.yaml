@@ -78,7 +78,7 @@ npcs:
   wander: true
 transitions:
 - {x: 2, y: 7, targetMap: gaia, targetEntrance: house_ropemaker}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -25,6 +25,6 @@ transitions:
 - {x: 7, y: 8, targetMap: lufenia, targetEntrance: black_magic}
 name: Black Magic
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

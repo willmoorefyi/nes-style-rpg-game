@@ -94,7 +94,7 @@ npcs:
   dialog: ['A small elf is asleep on the stage, using a lute for a pillow.']
 transitions:
 - {x: 5, y: 9, targetMap: elfheim, targetEntrance: house_bard}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

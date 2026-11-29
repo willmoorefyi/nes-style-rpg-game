@@ -178,18 +178,18 @@ describe('roster data: the rematches (D1, 124-127)', () => {
     expect(enemies.filter((e) => e.rematchOf).map((e) => e.id).sort()).toEqual(Object.keys(REMATCH).sort());
   });
 
-  it('lich_2 scales the lich\'s tuned numbers by spec rematch / first: attack 44, defense 25, magic defense 23', () => {
+  it('lich_2 scales the lich\'s tuned numbers by spec rematch / first: attack 44, magic defense 23; defense 95 (S1-5 retune, was 25)', () => {
     const s = byId('lich_2').stats;
-    expect([s.hp, s.attack, s.defense, s.magicDefense, s.accuracy, s.evade]).toEqual([1000, 44, 25, 23, undefined, undefined]);
+    expect([s.hp, s.attack, s.defense, s.magicDefense, s.accuracy, s.evade]).toEqual([1000, 44, 95, 23, undefined, undefined]);
     expect(byId('lich_2').weakness).toBeUndefined();
     expect(byId('lich_2').resist).toBe('ice');
   });
 
-  it('the new fiends\' rematches are the spec rematch rows', () => {
+  it('the new fiends\' rematches are the spec rematch rows (defense raised by the S1-5 retune: 60 -> 130, 70 -> 140)', () => {
     const q = byId('ashen_queen_2').stats;
-    expect([q.attack, q.hits, q.defense, q.evade, q.magicDefense, q.accuracy]).toEqual([60, 6, 60, 60, 184, 62]);
+    expect([q.attack, q.hits, q.defense, q.evade, q.magicDefense, q.accuracy]).toEqual([60, 6, 130, 60, 184, 62]);
     const d = byId('drowned_sovereign_2').stats;
-    expect([d.attack, d.hits, d.defense, d.evade, d.magicDefense, d.accuracy]).toEqual([70, 8, 70, 98, 200, 112]);
+    expect([d.attack, d.hits, d.defense, d.evade, d.magicDefense, d.accuracy]).toEqual([70, 8, 140, 98, 200, 112]);
   });
 });
 

@@ -41,6 +41,6 @@ transitions:
 - {x: 6, y: 9, targetMap: crescent, targetEntrance: house_boatwright}
 name: Boatwright's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

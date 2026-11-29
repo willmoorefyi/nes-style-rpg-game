@@ -96,7 +96,7 @@ npcs:
   - text: ['We grind by hand now, a cupful at a time. Brann can''t bear to watch, so I do it.']
 transitions:
 - {x: 4, y: 8, targetMap: gaia, targetEntrance: house_windmiller}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

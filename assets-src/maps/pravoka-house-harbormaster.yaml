@@ -122,7 +122,7 @@ npcs:
   tint: '#b4b4c8'
 transitions:
 - {x: 3, y: 9, targetMap: pravoka, targetEntrance: house_harbormaster}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

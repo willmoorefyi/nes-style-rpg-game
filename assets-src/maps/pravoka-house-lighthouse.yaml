@@ -124,7 +124,7 @@ npcs:
   - text: [Asked the Captain to let my boat out. He answered with the flat of his cutlass. I've had kinder answers.]
 transitions:
 - {x: 8, y: 9, targetMap: pravoka, targetEntrance: house_lighthouse}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

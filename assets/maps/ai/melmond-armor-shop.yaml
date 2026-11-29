@@ -24,6 +24,6 @@ transitions:
 - {x: 3, y: 8, targetMap: melmond, targetEntrance: armor_shop}
 name: Armor Shop
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

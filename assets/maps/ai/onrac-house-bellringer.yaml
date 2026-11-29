@@ -35,6 +35,6 @@ transitions:
 - {x: 5, y: 8, targetMap: onrac, targetEntrance: house_bellringer}
 name: Bell-ringer's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

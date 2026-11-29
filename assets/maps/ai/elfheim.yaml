@@ -258,7 +258,7 @@ transitions:
 - {x: 30, y: 38, targetMap: elfheim-inn, targetEntrance: door, effect: door}
 name: Elfheim
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 inspect:

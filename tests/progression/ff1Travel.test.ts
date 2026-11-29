@@ -86,6 +86,19 @@ describe('ff1-travel.yaml on the real world', () => {
     expect(chanceMismatches(ctx, targets)).toEqual([]);
   });
 
+  it('S1-5: no map rolls the legacy countdown; every map off the table is a quiet one (towns, castles, houses: 0)', () => {
+    const bad: string[] = [];
+    for (const [id, m] of ctx.world.maps) {
+      const mm = m as { encounterChance?: number; encounterRate?: unknown };
+      if (mm.encounterRate !== undefined) bad.push(`${id}: encounterRate`);
+      if (mm.encounterChance === undefined) bad.push(`${id}: no encounterChance`);
+      else if (id !== ctx.world.worldMap && !(id in targets.chances.maps) && mm.encounterChance !== 0) {
+        bad.push(`${id}: encounterChance ${mm.encounterChance} off the table`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   it('every leg names world entrances and every dungeon its maps', () => {
     const w = ctx.world.maps.get(ctx.world.worldMap)!;
     for (const l of targets.legs) {

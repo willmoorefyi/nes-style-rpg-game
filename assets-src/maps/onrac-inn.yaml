@@ -99,7 +99,7 @@ npcs:
   - text: [Thirty years I've skippered out of Onrac. Never once past the stacks. I like being alive.]
 transitions:
 - {x: 4, y: 9, targetMap: onrac, targetEntrance: inn}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

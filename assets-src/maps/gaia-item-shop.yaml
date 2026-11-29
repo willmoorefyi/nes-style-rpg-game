@@ -77,7 +77,7 @@ npcs:
   shopId: gaia_item
 transitions:
 - {x: 6, y: 8, targetMap: gaia, targetEntrance: item_shop}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

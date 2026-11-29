@@ -169,7 +169,7 @@ doc = {
     "transitions": [{"x": x, "y": H - 1, "targetMap": "overworld", "targetEntrance": "elf_elfheim"} for x in (CX, CX + 1)]
     + [{"x": x, "y": y, "targetMap": "overworld", "targetEntrance": f"elf_elfheim_{side}"}
        for side, x in (("west", 0), ("east", W - 1)) for y in SIDE_ROWS],
-    "encounterRate": {"min": 999, "max": 999},
+    "encounterChance": 0,
     "encounters": [],
     "canSave": True,
     "no_static_chokepoints": True,

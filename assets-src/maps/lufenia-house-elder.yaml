@@ -124,7 +124,7 @@ npcs:
   - text: [Hesh. Doru lai mennath sor.]
 transitions:
 - {x: 7, y: 9, targetMap: lufenia, targetEntrance: house_elder}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -37,6 +37,6 @@ transitions:
 - {x: 4, y: 10, targetMap: elfheim, targetEntrance: inn}
 name: Inn
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

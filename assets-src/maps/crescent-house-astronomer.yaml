@@ -115,7 +115,7 @@ npcs:
   dialog: [Mother stays up all night and sleeps all day. I've learned to cook breakfast at sunset.]
 transitions:
 - {x: 3, y: 9, targetMap: crescent, targetEntrance: house_astronomer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

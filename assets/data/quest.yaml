@@ -14,8 +14,9 @@
 goal: CHAOS_DEFEATED
 # pass S1 (docs/STEPS_FF1_PLAN.md D-S5, variant M; user ruling 2026-11-28): the maps whose one exploration in the
 # curve model is their clear tour (every chest, stair and boss per section), not every walkable cell; S1-4a adds the
-# Marsh Cave, S1-4e the Waterfall cave and the Sea Shrine, S1-4f Mirage and the Sky Castle
-exploreTour: [marsh-cave-*, waterfall-cave, sea-shrine-*, mirage-*, sky-castle-*]
+# Marsh Cave, S1-4e the Waterfall cave and the Sea Shrine, S1-4f Mirage and the Sky Castle, S1-5 the Temple of the
+# Past's floors 2 and 5 (their S1-4g halls put Chaos's door at L41.8 when explored cell by cell; S1-5 decisions log)
+exploreTour: [marsh-cave-*, waterfall-cave, sea-shrine-*, mirage-*, sky-castle-*, past-temple-2, past-temple-5]
 stages:
   # Act 1 (built; the integrator's)
   - id: S0
@@ -857,8 +858,8 @@ towns:
   # === WND-T town (pass W: owned by WND-T) ===
   - id: gaia
     owner: WND-T
-    # proof (f): Gaia's price wall is 50 % of its kit's price, not 40 % (pass S1, user ruling 2026-11-29: FF1's
-    # longer dungeon walks raise the rusher's gold; questShops.WALL_SHARES); re-measured at S1-5
+    # proof (f): Gaia's price wall is 45 % of its kit's price, not 40 % (pass S1, user ruling 2026-11-29: FF1's
+    # longer dungeon walks raise the rusher's gold; questShops.WALL_SHARES): 50 % until S1-5, which measured 41.1 %
     maps: [gaia, gaia-*]
     opensAfter: [S17]
     bandStage: S23

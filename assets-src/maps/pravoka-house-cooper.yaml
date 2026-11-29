@@ -84,7 +84,7 @@ npcs:
   dialog: ['He talks to the staves while he works. Says it makes them sit tighter. Thirty years, and no leaks.']
 transitions:
 - {x: 5, y: 7, targetMap: pravoka, targetEntrance: house_cooper}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

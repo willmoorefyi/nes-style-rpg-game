@@ -992,6 +992,139 @@ and the ossuary (after the Lich). S29 +0.08, S31 -0.43 unchanged. `--check` OK.
 
 **Tests and data**: scenarios `s1_past_1`, `s1_past_5`.
 
+## S1-5 result (2026-11-29, on 6305297f): close-out
+
+**Quiet maps.** The 114 generated town, castle, house, shop and inn sources (`interiors_common.QUIET`, `castle.py`,
+the town scripts of every region, `stubs.py`) and Cornelia itself write `encounterChance: 0` instead of
+`encounterRate 999`; so do the six hand-written 1x Cornelia shop maps. All recompiled (58 old RGB chunk PNGs came out
+palette-indexed, pixel-identical; they had not been recompiled since `save_chunk` changed). Every one of the 163 maps
+now carries an `encounterChance` and none an `encounterRate` (`ff1Travel.test.ts`, new case); `ff1-travel.yaml`'s
+`chances` are `enforce: true` (0 mismatches), so every entry is enforced but the ruled Melmond - Crescent exemption.
+
+**The enemy retune (folded in from pass EQ, D-EQ17).** Stats and boss-phase overrides only, no new mechanic, no reward
+changed (so the curve model, which reads XP and gold, is unchanged). FF1's numbers guided the direction where the
+game had drifted above them (Garland, the Vampire, the Lich, the zombie dragon move toward FF1); the late bosses
+already sat at FF1's numbers and FF1's gear made them easy, so they move past FF1 (defense, the lever that holds a
+fight's length against the late weapons' hit counts):
+
+| enemy | before | after | FF1 |
+|---|---|---|---|
+| garland | HP 360 | HP 305 | HP 106 |
+| vampire | HP 280, phase attack 90 (4 hits) | HP 240, phase attack 72 | HP 156, ATK 76 |
+| lich (Rime Sovereign) | phase attack 90 (4 hits) | phase attack 74 | HP 400, ATK 40 |
+| ashen_queen | phase attack 61 (6 hits) | phase attack 73 | Kary: HP 600, ATK 40 x6 |
+| evil_eye | phase attack 100 (3 hits) | phase attack 108 | Eye: HP 162, ATK 30 |
+| dragon_zombie (trial guardian) | phase attack 95 (3 hits) | phase attack 88 | ZombieD: ATK 56 |
+| drowned_sovereign | DEF 90 | DEF 105 | Kraken: DEF 50 |
+| hollow_seraph | HP 1000, DEF 80, phase attack 82 (13 hits) | HP 1100, DEF 112, phase attack 100 | Tiamat: HP 1000, DEF 80 |
+| warmech | DEF 80 | DEF 145 | DEF 80 |
+| lich_2 | DEF 25, phase attack 110 | DEF 95, phase attack 125 | |
+| ashen_queen_2 | DEF 60, phase attack 80 | DEF 130, phase attack 95 | |
+| drowned_sovereign_2 | DEF 70, phase attack 82 | DEF 140, phase attack 97 | |
+| hollow_seraph_2 | DEF 90, phase attack 92 | DEF 160, phase attack 107 | |
+| death_eye | DEF 60, phase attack 125 | DEF 130, phase attack 140 | (not in FF1) |
+| chaos F1-F4 | DEF 100 / 160 / 140 / 110, ATK 50 / 50 / 35 / 45 | DEF 140 / 200 / 180 / 150, ATK 60 / 60 / 45 / 55 | Chaos: HP 2000, DEF 50 |
+
+Vitality and strength follow the roster rule where it applies (`rosterData.test.ts`; its rematch rows now pin the
+new defenses). Chaos's pool stays 20000 (U-3).
+
+**Balance tests (400 seeds; pre-EQ -> EQ -> S1-5; every bound re-measured, at least 3 points from its value; the
+INTENT bounds restored to their pre-EQ targets but one):**
+
+| test | pre-EQ | EQ | S1-5 | bound now |
+|---|---|---|---|---|
+| Garland, sensible Lv2 lv2 kit | 70 | 55.75 | 74.75 | 60-80 |
+| Garland, careless Lv3 400 G kit | 64.75 | 45.5 | 69.5 | 55-75 (restored) |
+| Garland, careless Lv2 400 G kit | 13.75 | 6.5 | 22 | 2-25 (was 2-15) |
+| Garland, sensible Lv2 400 G kit | 74 | 62 | 76.75 | 60-85 (was 55-75) |
+| Garland after 2 temple battles, 400 G kit | 60 | 39 | 59 | 55-70 (restored) |
+| Garland after 2 temple battles, lv2 kit | 50.5 | 31.5 | 50.75 | 40-58 (restored) |
+| Garland after 3 temple battles, arrival kit | 61.5 | 34.25 | 54 | 50-70 (restored) |
+| Vampire Lv12 / Lv14 / Lv16 | 50.8 / 79.3 / 90.5 | 22 / 53 / 77.75 | 50 / 78.25 / 93.75 | <= 60 / 75-95 / >= 85 (restored) |
+| Rime Sovereign Lv15 / Lv17 / Lv19 | 14.8 / 69.8 / 91.3 | 24.75 / 48.25 / 70.5 | 39 / 67.5 / 90.25 | <= 45 / 60-80 / >= 85 (restored) |
+| Ashen Queen Lv21 / Lv23 / Lv24 | 40.8 / 64 / 70 | 78.25 / 89.5 / 89.75 | 48.5 / 66 / 70 | <= 52 (was 45) / 60-80 / >= 65 |
+| Evil Eye Lv20 / Lv22 / Lv24 | 60.3 / 80 / 88.8 | 66.75 / 79.5 / 92.5 | 60.75 / 71.5 / 89.5 | <= 64 (restored) / 65-90 (was 70-90) / >= 85 |
+| Trial guardian Lv23 / Lv25 / Lv27 | 74.5 / 86.5 / 99 | 55.5 / 74.25 / 91.75 | 66.25 / 84 / 96.75 | <= 80 / 75-95 (restored) / >= 85 |
+| Drowned Sovereign Lv26 / Lv28 / Lv32 | 36.3 / 68 / 91.5 | 59.75 / 81.5 / 99.25 | 42 / 65.75 / 96.25 | <= 45 / 60-80 (restored) / >= 85 |
+| Hollow Seraph Lv30 / Lv32 / Lv34 / careless | 44.3 / 65 / 85.3 / 65.8 | 91 / 97.25 / 99.75 / 97.5 | 44.75 / 64.25 / 84.25 / 66.25 | <= 50 / 60-80 / >= 80 / <= 80 (restored) |
+| Warmech Lv30 / Lv32 / careless | 46.5 / 60.3 / 57.5 | 86.25 / 93 / 91.5 | 43.25 / 62.25 / 52.75 | <= 50 / 55-80 / <= 80 (restored) |
+| Temple of the Past: 4 refights L37 / L34; alone; floor 5 | 78.5 / 17.8; 100 x4; 82.5 | 97.25 / 95.25; 100 x4; 97.25 | 68.25 / 24.25; 100 / 100 / 99 / 97; 76.25 | 60-85 / <= 40; >= 85; 70-90 (restored) |
+| Chaos L40 typical (aggressive): all forms act twice | 99.5 | 31.8 | 98.4 (98.1) | >= 90 (restored) |
+| Chaos: rounds in 10-16 / median | about 100 / 12 | 71.8 / 10 | 97.3 (94) / 13 | >= 91 / [10, 15] (restored) |
+| Chaos: win | 96.5 (91.8) | 100 (100) | 94.8 (91.8) | [85, 99.5] ([75, 97]) (restored) |
+| Chaos: median party hit (U-3 >= 500) / command phase | 577 / >= 97 | 766 / 99.3 | 554 (540) / 100 | >= 500 / >= 97 (restored) |
+
+`questCurve.test.ts` (the seeded replay of the witness): every boss median in its band (Garland L2.8 ... the Lich's
+refight L35.8), Chaos's door L39.8 in [38, 41], wipes at most 0.03 per run (S28 and the optional S31). The other
+balance files (`zones`, `fieldPacing`, `economy`, `w_a1_t`, `w_elf_d`, `w_elf_o`, `bossForms`) pass unchanged.
+
+**Chaos's door and the Temple of the Past.** S1-4g's new halls on floors 2-5 put the seeded door at L41.8 (over 41)
+when explored cell by cell (with the old enemies too: the retune does not move it). Floors 2 and 5, whose new halls
+are the dead-end ossuary and the lower hall of piers, join `exploreTour` (variant M, as the four big dungeons): the
+door is L39.8. All four floors on the tour put it at L38.2, too near the floor; floor 1 stays cell by cell, so the
+Lich's point (S30) is unchanged.
+
+**The cumulative re-fit.** `grind-fit --fit` over every stage, in witness order, moves early stages toward their base
+by hundredths and pushes S28-S30 up (S30 L36.30, +0.61, out); fitting S31 alone (13.0 -> 17.5, L33.43) pushes S29 and
+S30 out the same way (the optional S31 comes before S25 in the witness and carries its levels on). So every grind is
+kept as the tranches set it: every stage within 0.29 of its base but S31 (-0.43, optional), every start gold within
++8.5 % / -9.9 %; `--check` OK.
+
+**Price wall.** Re-measured: Gaia 119,560 of 290,990 (41.1 %) at its first keeper, Crescent 9,883 of 78,670 (12.6 %).
+Gaia's share 50 % -> 45 % (the minimal relaxation of FF1's 40 % with a 3.9-point margin); Crescent keeps 40 %.
+
+**Gates**: `npm run build` OK; `quest --strict` OK (c: 937,893 states; (f) `crescent 9883/78670 gaia 119560/290990`);
+`grind-fit --check` OK; `npm run travel` 80 rows, 80 in window, 0 enforced OUT; the 115 changed maps' scripts re-run
+byte-equal and `--check-determinism` on every one of them; `test:fast` 510 files, 12,354 tests pass (2 workers; the
+stat pins of `actOneBalance`, `bestiaryModel`, `bestiarySceneForms` and `rosterData` follow the retune); `quest --strict
+--mutate --jobs 6` OK (68 gate rows, 114 elements; 117 jobs, wall 1,499 s, cache stored `904d5cd74219`).
+
+## The end-of-pass findings report (pass S1, for the user)
+
+**What the pass did.** Every overworld leg and dungeon now has FF1's step count (80 of 80 rows of `npm run travel` in
+window; Melmond - Crescent exempt by ruling) and every map and zone rolls FF1's per-step chance (world 10, ship 3,
+dungeons 8, Sky Castle 5F 24, Temple of the Past 9-12, towns and the keep 0). The curve was re-fitted so every boss
+is met at its base level (within 0.29; the optional S31 -0.43) with its base gold (within +8.5 / -9.9 %), and the
+enemies were re-tuned so the balance tests' targets of before pass EQ hold again under FF1's gear.
+
+**Every decisions-log entry, in short** (the table below has the numbers):
+1. Gaia's price wall: 40 % tripped at S1-4c (119,560 vs 116,396); ruled 50 %; re-measured here at 41.1 %: 45 %.
+2. Grind floor 1.0: S15 (+0.13), S21 (+0.29), S30 (+0.20) sit at the floor with a small surplus: FF1-size dungeons
+   give more fights than the old model; no grind below 1.0 exists, so the surplus is kept (all inside ±0.5).
+3. S31 (optional, the Warmech) grind 13.0, L32.98 (-0.43): raising it pushes the required S28-S30 out, so it stays.
+4. Chaos's door: relaxed to 42 at S1-4e, restored at S1-4f; at S1-5 two Temple of the Past floors joined the clear
+   tour to keep it at L39.8.
+5. The Mirage 1F spiral bound 150 -> 100 (110): FF1's shorter story.
+6. Enemy retune bounds: all INTENT bounds back to their pre-EQ targets except the Ashen Queen at Lv21 (<= 52, was 45:
+   48.5; one curve cannot give the pre-EQ 41 at Lv21 and 64 at Lv23 under FF1's gear), and three non-INTENT bounds
+   re-measured (Garland careless Lv2 2-25, Garland sensible Lv2 400 G 60-85, the Evil Eye at Lv22 65-90).
+
+**What we learned about grinding, levelling, gold, loot and XP.**
+- **Grinding is the lever, and FF1 needs a lot of it where it has no battles.** The stages that cross quiet ground
+  need large grinds to meet the old levels: S6 13.5 (the Western Keep has no battles in FF1, so Elfland's moor
+  carries Astos's level), S10 16.0 (the dwarves' voyage at the ship's 3/256), S14 12.5 (the north-sea voyage), S23
+  9.5, S31 13.0. These are the stages a player of this game will grind on the world map, as in FF1. With no cap
+  (D-S12) the fitter never stops; a cap of 7 would have left S6, S10, S14, S23 and S31 1-3 levels short.
+- **FF1-size dungeons are surplus, not short.** Exploring every cell of a 3,000-5,000-cell FF1 dungeon at 8/256
+  over-levels the party by 1-3.5 levels (S1-0's variant A); the clear tour (the walk a player takes to open every
+  chest, D-S5 variant M) is the right model for the five largest (now also two Temple of the Past floors). Stages
+  right after a big dungeon sit at the grind floor (2 above).
+- **Levels match the base; the curve's shape held.** Every boss is met at the base's level within 0.29 (required
+  stages); the questCurve replay puts every boss inside its band and Chaos's door at L39.8 (was 40.4-40.7).
+- **Gold is slightly lower mid-game, higher in act 1.** Start gold runs -9.9 % (S11, Melmond) to +8.5 % (S1): FF1's
+  longer act-1 walks pay a little more, the grinds that restore levels in S7-S11 earn a little less gold per level
+  (the moor's and the sea's foes pay less than the old keep's). Every town's kit stays affordable ((d), (d3)); the
+  rusher reaches Gaia with 41 % of its kit, so the wall is 45 %.
+- **Loot.** No chest was removed; the re-authored dungeons gained about 110 chests of consumables (no gold chests,
+  so gold moves only by battles); the Temple of the Past keeps its 20 (FF1 7). Loot did not move the curve (the model
+  reads no items) but makes the long FF1 dungeons self-supplying.
+- **XP.** No enemy's XP or gold changed in the retune, so the curve, the grinds and the bands are independent of
+  it; the retune moved only the boss fights' difficulty. FF1's equipment (pass EQ) is what made the late game easy:
+  its late weapons' hit counts (Masamune 50 %) roughly double the party's damage, so the late bosses needed more
+  defense than FF1's (the Warmech 145 against FF1's 80); act 1 and Melmond got harder with FF1's shops, so their
+  bosses moved toward FF1's own, lower numbers (Garland 305 HP against FF1's 106 would be far too easy here: this
+  game's party and formulas are not FF1's).
+
 ## S1 decisions log
 
 Standing rule (user, 2026-11-29): balance guardrails never block a tranche; each one that trips is relaxed minimally or
@@ -1008,3 +1141,9 @@ re-baselined with its measured value, logged here and reported at the end.
 | S1-4f | `wnd_d1_tower` 1F spiral walk > 150 | 110 | bound 100 | the story cut FF1 asks for (397 -> 325) is the spiral's second turn |
 | S1-4f | S1-4e's Chaos-door relaxation | back within [38, 41] | bound restored to 41 | S27-S30 re-fit |
 | S1-4g | S30 at the grind floor 1.0 | the Lich's refight L35.89 (base 35.69, +0.20), gold -1.8 % | kept | inside ±0.5; the temple's FF1-size floors are surplus before the first refight, no grind below 1.0 |
+| S1-5 | Chaos's door in `questCurve.test.ts` [38, 41] | L41.76 after S1-4g's new halls (unchanged by the retune) | floors 2 and 5 of the Temple of the Past join `exploreTour`: L39.84 | variant M, as the big dungeons; all four floors gave L38.24; floor 1 (the S30 point) stays cell by cell |
+| S1-5 | the cumulative re-fit | greedy over every stage: S30 +0.61 (out); S31 alone 13 -> 17.5: S29, S30 out | every grind kept as the tranches set it | every stage already within ±0.5 (largest S31 -0.43, required S21 +0.29) |
+| S1-5 | proof (f), Gaia's wall (50 % since S1-4c) | 119,560 of 290,990 (41.1 %) | 45 % | the minimal relaxation of 40 % with a 3.9-point margin |
+| S1-5 | the enemy retune's Ashen Queen at Lv21 (pre-EQ <= 45) | 48.5 at the attack that restores Lv23 (66) | bound <= 52 | the Lv21-Lv23 slope under FF1's gear is flatter than before EQ |
+| S1-5 | Garland careless Lv2 (2-15), sensible Lv2 400 G (55-75), the Evil Eye Lv22 (70-90) | 22 / 76.75 / 71.5 | 2-25 / 60-85 / 65-90 | re-measured by the 3-point rule after the retune restored the INTENT bounds |
+| S1-5 | the rematch spec rows in `rosterData.test.ts` (FF1's numbers) | ashen_queen_2 / drowned_sovereign_2 / lich_2 defense 60 / 70 / 25 | 130 / 140 / 95 | the refights at L37 won 97 % (pre-EQ 78.5); defense restores 68.25 |

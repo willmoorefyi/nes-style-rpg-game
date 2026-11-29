@@ -238,8 +238,9 @@
   protect: [status, poison_stone, death, earth]
   attackStatus: [stun]
   specials: [{id: dazzle, rate: 0.25}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): hp 280 -> 240 (FF1 156), phase attack 90 -> 72 (FF1 76)
   stats:
-    hp: 280
+    hp: 240
     strength: 28
     agility: 18
     intelligence: 20
@@ -263,7 +264,7 @@
     patternId: aggressive
     message: His eyes burn red!
     hits: 4
-    attack: 90
+    attack: 72
 # === end ERT-D vampire ===
 - id: dragon
   name: Red Dragon
@@ -297,8 +298,9 @@
   num: 12
   tuned: true                # D4: keeps its tuned numbers
   description: "The knight who once guarded Cornelia's princess. Something in the old temple turned his oath to ash."
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): hp 360 -> 305 (FF1 106): act 1 after pass EQ's FF1 gear
   stats:
-    hp: 360
+    hp: 305
     strength: 15
     agility: 8
     intelligence: 1
@@ -330,6 +332,7 @@
   protect: [status, poison_stone, death]
   attackStatus: [stun]
   spells: [ice2, slp2, fast, lit2, hold, fir2, slow, slep]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): phase attack 90 -> 74 (FF1 40)
   stats:
     hp: 800
     strength: 20
@@ -366,7 +369,7 @@
     patternId: aggressive
     message: His skull fractures!
     hits: 4
-    attack: 90
+    attack: 74
   family: undead
   size: boss
 # === end ERT-D lich ===
@@ -1640,6 +1643,7 @@
   protect: [poison_stone]
   statusWeak: [status]
   spells: [fir2, dark, hold]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): phase attack 61 -> 73
   stats:
     hp: 600
     strength: 32
@@ -1671,7 +1675,7 @@
   - hpThreshold: 1.0
     patternId: aggressive
     hits: 6
-    attack: 61
+    attack: 73
     message: "Flame runs down the Ashen Queen's six arms!"
   - hpThreshold: 0.5
     patternId: aggressive
@@ -1857,6 +1861,7 @@
   protect: [earth]
   spells: [xxxx, brak, rub, lit2, hold, mute, slow, slep]
   specials: [{id: glance, rate: 0.0575}, {id: squint, rate: 0.0575}, {id: gaze, rate: 0.0575}, {id: stare, rate: 0.0575}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): phase attack 100 -> 108
   stats:
     hp: 162
     strength: 24
@@ -1889,7 +1894,7 @@
   - hpThreshold: 1.0
     patternId: aggressive
     hits: 3
-    attack: 100
+    attack: 108
     message: "The great eye snaps open, glaring!"
 # === end FIR-D2 evil_eye ===
 - id: desert_baretta
@@ -2296,6 +2301,7 @@
   description: "A dragon dead too long to rest, its wings torn and its ribs bare. It still guards the trial it was set to guard."
   protect: [status, poison_stone, death, earth]
   attackStatus: [stun]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): phase attack 95 -> 88 (FF1 56)
   stats:
     hp: 268
     strength: 45
@@ -2323,7 +2329,7 @@
     patternId: aggressive
     message: Grave-light kindles in the carcass's ribs. Its claws rake the air!
     hits: 3
-    attack: 95
+    attack: 88
 # === end ORD-O dragon_zombie ===
 - id: sahagin_prince
   name: Sahagin Prince
@@ -2574,15 +2580,16 @@
   description: "A crowned king in impossibly flowing robes. He saved his sinking kingdom by drowning it, and would save the world the same way."
   protect: [earth]
   specials: [{id: ink, rate: 0.25}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 90 -> 105 (FF1 50)
   stats:
     hp: 900
     strength: 40
     agility: 19
     intelligence: 1
-    vitality: 47
+    vitality: 55
     luck: 5
     attack: 50
-    defense: 90
+    defense: 105
     magicDefense: 160
     accuracy: 88
     hits: 8
@@ -3011,15 +3018,16 @@
   description: "An ancient war machine that still patrols the bridge of the sky fortress. Few who meet it walk away."
   protect: [status, poison_stone, death, earth]
   specials: [{id: nuclear, rate: 0.25}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 80 -> 145 (FF1 80)
   stats:
     hp: 1050
     strength: 102
     agility: 21
     intelligence: 1
-    vitality: 42
+    vitality: 75
     luck: 5
     attack: 128
-    defense: 80
+    defense: 145
     magicDefense: 200
     accuracy: 198
     hits: 2
@@ -3049,15 +3057,16 @@
   protect: [earth]
   statusWeak: [poison_stone]
   specials: [{id: thunder, rate: 0.125}, {id: poison, rate: 0.125}, {id: blizzard, rate: 0.125}, {id: blaze, rate: 0.125}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): hp 1000 -> 1100, defense 80 -> 112, phase attack 82 -> 100 (FF1 1000 / 80)
   stats:
-    hp: 1000
+    hp: 1100
     strength: 39
     agility: 17
     intelligence: 1
-    vitality: 42
+    vitality: 58
     luck: 5
     attack: 49
-    defense: 80
+    defense: 112
     magicDefense: 200
     accuracy: 78
     hits: 4
@@ -3074,7 +3083,7 @@
   - hpThreshold: 1.0
     patternId: aggressive
     hits: 13
-    attack: 82
+    attack: 100
     message: "The Hollow Seraph's four blades of light spin up to a scream!"
   - hpThreshold: 0.5
     patternId: aggressive
@@ -3116,15 +3125,16 @@
   attackStatus: [stun]
   spells: [stop, zap, xfer, brak, rub, hold, mute, slow]
   specials: [{id: glare, rate: 0.25}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 60 -> 130, phase attack 125 -> 140
   stats:
     hp: 600
     strength: 96
     agility: 9
     intelligence: 25
-    vitality: 32
+    vitality: 67
     luck: 5
     attack: 120
-    defense: 60
+    defense: 130
     magicDefense: 160
     accuracy: 148
     evade: 24
@@ -3146,7 +3156,7 @@
   - hpThreshold: 1.0
     patternId: aggressive
     hits: 8
-    attack: 125
+    attack: 140
   - hpThreshold: 0.5
     patternId: aggressive
     message: "The Death Eye's grave cloth unravels!"
@@ -3163,6 +3173,7 @@
   protect: [status, poison_stone, death]
   attackStatus: [stun]
   spells: [nuke, stop, zap, xxxx]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 25 -> 95, phase attack 110 -> 125
   stats:
     hp: 1000
     strength: 35
@@ -3171,7 +3182,7 @@
     vitality: 15
     luck: 5
     attack: 44
-    defense: 25
+    defense: 95
     magicDefense: 23
   xpReward: 2000
   goldReward: 1
@@ -3184,7 +3195,7 @@
   - hpThreshold: 1.0
     patternId: aggressive
     hits: 10
-    attack: 110
+    attack: 125
   - hpThreshold: 0.5
     patternId: aggressive
     message: "The Rime Sovereign's skull fractures!"
@@ -3247,15 +3258,16 @@
   description: "The Ashen Queen, reborn in the temple of the past. Her six arms strike six times, and her rite now kills."
   protect: [poison_stone]
   spells: [fir3, rub, stun]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 60 -> 130, phase attack 80 -> 95
   stats:
     hp: 700
     strength: 48
     agility: 15
     intelligence: 10
-    vitality: 32
+    vitality: 67
     luck: 5
     attack: 60
-    defense: 60
+    defense: 130
     magicDefense: 184
     accuracy: 62
     hits: 6
@@ -3270,7 +3282,7 @@
   - hpThreshold: 1.0
     patternId: aggressive
     hits: 14
-    attack: 80
+    attack: 95
   - hpThreshold: 0.5
     patternId: aggressive
     message: "The Ashen Queen's rite turns to inferno!"
@@ -3286,15 +3298,16 @@
   protect: [earth]
   spells: [lit2]
   specials: [{id: ink, rate: 0.16}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 70 -> 140, phase attack 82 -> 97
   stats:
     hp: 900
     strength: 56
     agility: 21
     intelligence: 4
-    vitality: 37
+    vitality: 72
     luck: 5
     attack: 70
-    defense: 70
+    defense: 140
     magicDefense: 200
     accuracy: 112
     hits: 8
@@ -3313,7 +3326,7 @@
   - hpThreshold: 1.0
     patternId: aggressive
     hits: 11
-    attack: 82
+    attack: 97
   - hpThreshold: 0.5
     patternId: aggressive
     message: "The Drowned Sovereign's robes tear open!"
@@ -3330,15 +3343,16 @@
   protect: [earth]
   spells: [bane, ice2, lit2, fir2]
   specials: [{id: thunder, rate: 0.0625}, {id: poison, rate: 0.0625}, {id: blizzard, rate: 0.0625}, {id: blaze, rate: 0.0625}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 90 -> 160, phase attack 92 -> 107
   stats:
     hp: 1100
     strength: 60
     agility: 20
     intelligence: 13
-    vitality: 47
+    vitality: 82
     luck: 5
     attack: 75
-    defense: 90
+    defense: 160
     magicDefense: 200
     accuracy: 84
     hits: 4
@@ -3360,7 +3374,7 @@
   - hpThreshold: 1.0
     patternId: aggressive
     hits: 9
-    attack: 92
+    attack: 107
   - hpThreshold: 0.5
     patternId: aggressive
     message: "The Hollow Seraph's armour cracks!"
@@ -3374,15 +3388,16 @@
   attackStatus: [stun]
   spells: [ice3, lit3, slo2, cur4, fir3, ice2, fast, nuke]
   specials: [{id: crack, rate: 0.0625}, {id: inferno, rate: 0.0625}, {id: swirl, rate: 0.0625}, {id: tornado, rate: 0.0625}]
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 100 -> 140, attack 50 -> 60
   stats:
     hp: 20000
-    strength: 40
+    strength: 48
     agility: 22
     intelligence: 25
-    vitality: 52
+    vitality: 72
     luck: 5
-    attack: 50
-    defense: 100
+    attack: 60
+    defense: 140
     magicDefense: 200
     accuracy: 198
     hits: 2
@@ -3421,15 +3436,16 @@
   attackStatus: []
   spells: [fir2, ice2, lit2, fast]
   specials: []
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 160 -> 200, attack 50 -> 60
   stats:
     hp: 20000
-    strength: 40
+    strength: 48
     agility: 160
     intelligence: 13
-    vitality: 82
+    vitality: 99
     luck: 5
-    attack: 50
-    defense: 160
+    attack: 60
+    defense: 200
     magicDefense: 220
     accuracy: 198
     hits: 1
@@ -3462,15 +3478,16 @@
   attackStatus: [stun]
   spells: [ice, fir2, ice2, lit2]
   specials: []
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 140 -> 180, attack 35 -> 45
   stats:
     hp: 20000
-    strength: 28
+    strength: 36
     agility: 160
     intelligence: 13
-    vitality: 72
+    vitality: 92
     luck: 5
-    attack: 35
-    defense: 140
+    attack: 45
+    defense: 180
     magicDefense: 240
     accuracy: 198
     hits: 3
@@ -3514,15 +3531,16 @@
   attackStatus: [stun]
   spells: [ice, fir2, ice2, lit2]
   specials: []
+  # S1-5 retune (docs/STEPS_FF1_PLAN.md, "S1-5 result"): defense 110 -> 150, attack 45 -> 55
   stats:
     hp: 20000
-    strength: 36
+    strength: 44
     agility: 160
     intelligence: 13
-    vitality: 57
+    vitality: 77
     luck: 5
-    attack: 45
-    defense: 110
+    attack: 55
+    defense: 150
     magicDefense: 240
     accuracy: 198
     hits: 4

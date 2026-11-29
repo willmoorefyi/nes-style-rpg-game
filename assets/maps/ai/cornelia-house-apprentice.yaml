@@ -34,6 +34,6 @@ transitions:
 - {x: 4, y: 8, targetMap: cornelia, targetEntrance: house_apprentice}
 name: Apprentice's Room
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

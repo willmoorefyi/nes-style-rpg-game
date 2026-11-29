@@ -100,7 +100,7 @@ npcs:
   - text: ['Riveting all morning, caulking all afternoon. At night I dream of rivets. They''re caulking me.']
 transitions:
 - {x: 7, y: 9, targetMap: onrac, targetEntrance: house_shipwright}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

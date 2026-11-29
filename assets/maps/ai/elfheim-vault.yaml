@@ -40,6 +40,6 @@ transitions:
 - {x: 6, y: 3, targetMap: elfheim-castle, targetEntrance: vault}
 name: Elfheim Vault
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

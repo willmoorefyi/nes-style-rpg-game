@@ -53,7 +53,7 @@ transitions:
 - {x: 11, y: 16, targetMap: gaia, targetEntrance: spring}
 name: Gaia Spring
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 inspect:

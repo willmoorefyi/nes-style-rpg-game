@@ -24,7 +24,7 @@ CASTLE_MATS = {"floor_stone": "marble", "in_wall_face": "castle_wall_in",
                "in_wall_top": {"from": "slate", "shade": 0.55}, "floor": {"from": "floor", "shade": 0.8}}
 GOLD = [214, 170, 64]
 LEGEND = "legend: W wall top  F wall face  - marble  _ wood floor  + royal carpet"
-QUIET = {"encounterRate": {"min": 999, "max": 999}, "encounters": [], "no_static_chokepoints": True,
+QUIET = {"encounterChance": 0, "encounters": [], "no_static_chokepoints": True,
          "no_unreachable_walkable": True}                                                  # M4
 
 

@@ -26,6 +26,6 @@ transitions:
 - {x: 3, y: 7, targetMap: pravoka, targetEntrance: house_loft}
 name: Sail Loft
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

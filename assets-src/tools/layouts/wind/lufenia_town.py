@@ -87,7 +87,7 @@ doc = {
     "npcs": npcs,
     "transitions": [{"x": x, "y": H - 1, "targetMap": "overworld", "targetEntrance": "wnd_lufenia"}
                     for x in (GATE_X, GATE_X + 1)],
-    "encounterRate": {"min": 999, "max": 999},
+    "encounterChance": 0,
     "encounters": [],
     "canSave": True,
     "no_static_chokepoints": True,

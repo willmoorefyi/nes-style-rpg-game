@@ -33,6 +33,6 @@ transitions:
 - {x: 4, y: 7, targetMap: cornelia, targetEntrance: house_fisher}
 name: Fisher's Cottage
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

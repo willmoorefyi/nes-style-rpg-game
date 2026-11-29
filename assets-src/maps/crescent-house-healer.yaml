@@ -123,7 +123,7 @@ npcs:
   - text: ['Don''t mind me. I''m just lying here being grey. It''s very restful, the grey.']
 transitions:
 - {x: 6, y: 9, targetMap: crescent, targetEntrance: house_healer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -120,9 +120,7 @@ transitions:
     y: 5
     targetMap: cornelia
     targetEntrance: item_shop
-encounterRate:
-  min: 999
-  max: 999
+encounterChance: 0
 encounters: []
 entrances:
   door: [4, 4]

@@ -84,7 +84,7 @@ npcs:
   - text: [Mother says I can't go out till the pirates sail. I counted their boots through a crack. Nine pairs.]
 transitions:
 - {x: 3, y: 7, targetMap: pravoka, targetEntrance: house_cottage}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

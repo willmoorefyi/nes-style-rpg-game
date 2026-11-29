@@ -228,7 +228,7 @@ transitions:
 - {x: 41, y: 20, targetMap: onrac-house-shipwright, targetEntrance: door, effect: door}
 name: Onrac
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 keyItemGates:

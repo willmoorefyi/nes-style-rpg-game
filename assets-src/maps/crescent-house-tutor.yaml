@@ -124,7 +124,7 @@ npcs:
   dialog: [I sit at the back so I can see out of the window. The window's more interesting than geography.]
 transitions:
 - {x: 6, y: 9, targetMap: crescent, targetEntrance: house_tutor}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

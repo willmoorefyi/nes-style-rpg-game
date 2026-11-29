@@ -33,6 +33,6 @@ transitions:
 - {x: 3, y: 8, targetMap: cornelia, targetEntrance: house_gardener}
 name: Gardener's Lodge
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

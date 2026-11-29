@@ -101,7 +101,7 @@ npcs:
   - text: [Aun'tirel... aun'tirel vasso.]
 transitions:
 - {x: 3, y: 7, targetMap: lufenia, targetEntrance: house_healer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

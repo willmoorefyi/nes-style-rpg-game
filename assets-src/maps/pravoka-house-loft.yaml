@@ -96,7 +96,7 @@ npcs:
   - text: ['I sew sails for a brig that isn''t ours, behind a door I keep shut. Better than sewing nothing.']
 transitions:
 - {x: 3, y: 7, targetMap: pravoka, targetEntrance: house_loft}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

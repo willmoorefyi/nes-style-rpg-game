@@ -100,7 +100,7 @@ npcs:
   - text: [We burn sage to keep the air moving in here. It isn't the same as a window and a breeze.]
 transitions:
 - {x: 3, y: 9, targetMap: gaia, targetEntrance: house_healer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

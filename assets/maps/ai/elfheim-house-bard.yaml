@@ -39,6 +39,6 @@ transitions:
 - {x: 5, y: 9, targetMap: elfheim, targetEntrance: house_bard}
 name: Bard's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

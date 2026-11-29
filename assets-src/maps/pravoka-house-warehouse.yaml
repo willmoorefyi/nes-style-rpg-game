@@ -108,7 +108,7 @@ npcs:
   - text: [Not so loud! If the pirates see me they'll put me on the brig to scrub the deck.]
 transitions:
 - {x: 7, y: 9, targetMap: pravoka, targetEntrance: house_warehouse}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

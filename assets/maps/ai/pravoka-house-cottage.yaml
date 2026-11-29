@@ -34,6 +34,6 @@ transitions:
 - {x: 3, y: 7, targetMap: pravoka, targetEntrance: house_cottage}
 name: Boarded Cottage
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

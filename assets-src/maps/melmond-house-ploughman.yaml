@@ -93,7 +93,7 @@ npcs:
   - text: ['In my day the soil was black as a crow''s wing. You could eat it with a spoon. We didn''t, mind.']
 transitions:
 - {x: 6, y: 7, targetMap: melmond, targetEntrance: house_ploughman}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

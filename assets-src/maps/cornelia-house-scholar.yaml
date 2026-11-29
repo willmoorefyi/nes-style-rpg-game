@@ -137,7 +137,7 @@ npcs:
         you carries an orb, dark as the crystals now. When a crystal wakes, its orb shines again.']
 transitions:
 - {x: 6, y: 9, targetMap: cornelia, targetEntrance: house_scholar}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

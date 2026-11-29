@@ -187,7 +187,7 @@ doc = {
     "road_check": {"materials": ["cobble", "dirt"], "ends": LANE_ENDS},
     "no_static_chokepoints": True,
     "no_unreachable_walkable": True,
-    "encounterRate": {"min": 999, "max": 999},
+    "encounterChance": 0,
     "encounters": [],
     "battleBackgrounds": {"default": "shoreline"},        # the captain's fight on the brig pier
 }

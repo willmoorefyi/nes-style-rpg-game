@@ -111,7 +111,7 @@ npcs:
   dialog: ['Sixty years I''ve tied knots. The sea takes nets, and boats, and men, and gives back fish. A fair trade, mostly.']
 transitions:
 - {x: 5, y: 7, targetMap: pravoka, targetEntrance: house_netmaker}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

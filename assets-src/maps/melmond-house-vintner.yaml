@@ -98,7 +98,7 @@ npcs:
   - text: [I'm meant to learn the vines from Father. All I've learned is how to sweep up dead leaves.]
 transitions:
 - {x: 3, y: 8, targetMap: melmond, targetEntrance: house_vintner}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

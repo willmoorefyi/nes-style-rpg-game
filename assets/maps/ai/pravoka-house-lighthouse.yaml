@@ -42,6 +42,6 @@ transitions:
 - {x: 8, y: 9, targetMap: pravoka, targetEntrance: house_lighthouse}
 name: Lighthouse Keeper's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

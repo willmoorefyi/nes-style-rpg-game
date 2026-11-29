@@ -94,7 +94,7 @@ npcs:
   - text: [I came up for wool and found the fleeces damp and the sheep gone. So I'm drinking. Slowly.]
 transitions:
 - {x: 4, y: 9, targetMap: gaia, targetEntrance: inn}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

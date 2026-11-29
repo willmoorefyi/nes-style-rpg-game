@@ -205,7 +205,7 @@ doc = {
     "inspect": INSPECT,
     "transitions": [{"x": x, "y": y, "targetMap": "overworld", "targetEntrance": "ert_melmond"} for (x, y) in EXIT],
     "patches": [PATCH],
-    "encounterRate": {"min": 999, "max": 999},
+    "encounterChance": 0,
     "encounters": [],
     "canSave": True,
     "no_static_chokepoints": True,

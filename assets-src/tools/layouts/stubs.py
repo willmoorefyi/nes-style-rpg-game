@@ -65,7 +65,7 @@ def stub_doc(r: MapRow) -> tuple[dict, str]:
     rows.append("W" * GAP[0] + ("-" if gap_open else "W") + "W" * (W - GAP[0] - 1))
     doc = {"id": r.id, "name": r.name, "kits": ["interior"], "music": MUSIC[r.kind],
            "entrances": {n: list(cells[n]) for n in names}, "objects": [], "npcs": [], "transitions": transitions,
-           "encounterRate": {"min": 999, "max": 999}, "encounters": [], "canSave": True}
+           "encounterChance": 0, "encounters": [], "canSave": True}
     if r.kind == "floor":
         doc["exit"] = {"map": r.exit[0], "entrance": r.exit[1]}
     return doc, "\n".join(rows) + "\n"

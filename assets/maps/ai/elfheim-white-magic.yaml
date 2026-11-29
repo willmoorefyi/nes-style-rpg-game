@@ -27,6 +27,6 @@ transitions:
 - {x: 5, y: 9, targetMap: elfheim, targetEntrance: white_magic}
 name: White Magic
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

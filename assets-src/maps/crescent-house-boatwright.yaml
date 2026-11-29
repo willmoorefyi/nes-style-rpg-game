@@ -97,7 +97,7 @@ npcs:
   dialog: [He talks to the hulls. Says it makes the planks lie easy. I talk to him. It doesn't make him lie easy.]
 transitions:
 - {x: 6, y: 9, targetMap: crescent, targetEntrance: house_boatwright}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

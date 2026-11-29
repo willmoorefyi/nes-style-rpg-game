@@ -24,6 +24,6 @@ transitions:
 - {x: 2, y: 8, targetMap: gaia, targetEntrance: weapon_shop}
 name: Weapon Shop
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

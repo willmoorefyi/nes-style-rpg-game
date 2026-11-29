@@ -37,6 +37,6 @@ transitions:
 - {x: 4, y: 8, targetMap: cornelia, targetEntrance: house_knight}
 name: Retired Knight's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

@@ -266,4 +266,4 @@ chances:
     past-temple-3: 11, past-temple-4: 12, past-temple-5: 8, sage-cave: 0, sea-shrine-b1: 0, sea-shrine-b2: 8, sea-shrine-b3: 8,
     sea-shrine-b4: 8, sea-shrine-b5: 8, sky-castle-1f: 8, sky-castle-2f: 8, sky-castle-3f: 8, sky-castle-4f: 8, sky-castle-5f: 24,
     temple-of-fiends: 8, waterfall-cave: 8, western-keep-1f: 0, western-keep-2f: 0}
-  enforce: false
+  enforce: true    # S1-5

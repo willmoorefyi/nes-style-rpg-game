@@ -47,6 +47,6 @@ transitions:
 - {x: 3, y: 10, targetMap: crescent, targetEntrance: house_archivist}
 name: Archive
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

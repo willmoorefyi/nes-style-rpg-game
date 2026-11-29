@@ -134,7 +134,7 @@ npcs:
   - text: ['Quietly, please: I am copying a treatise on rot. It is extremely long and it smells of the cellar.']
 transitions:
 - {x: 3, y: 10, targetMap: crescent, targetEntrance: house_archivist}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

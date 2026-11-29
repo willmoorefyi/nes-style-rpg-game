@@ -146,7 +146,7 @@ doc = {
     "noWander": [[x, y] for x in (12, 13) for y in range(0, 8)],
     "no_static_chokepoints": True,
     "no_unreachable_walkable": True,
-    "encounterRate": {"min": 999, "max": 999},
+    "encounterChance": 0,
     "encounters": [],
     "exit": {"map": SITE.TOWN, "entrance": "circle"},
 }

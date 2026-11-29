@@ -38,6 +38,6 @@ transitions:
 - {x: 7, y: 9, targetMap: onrac, targetEntrance: house_shipwright}
 name: Shipwright's Shed
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

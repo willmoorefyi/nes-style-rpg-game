@@ -94,7 +94,7 @@ npcs:
   - text: [He measures the hedges every morning. I measure him every evening. He's getting thinner.]
 transitions:
 - {x: 6, y: 8, targetMap: elfheim, targetEntrance: house_warden}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

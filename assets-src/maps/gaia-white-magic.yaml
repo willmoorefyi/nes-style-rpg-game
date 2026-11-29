@@ -58,7 +58,7 @@ npcs:
   shopId: gaia_white
 transitions:
 - {x: 6, y: 9, targetMap: gaia, targetEntrance: white_magic}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

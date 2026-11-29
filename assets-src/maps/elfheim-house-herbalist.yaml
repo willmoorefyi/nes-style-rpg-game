@@ -113,7 +113,7 @@ npcs:
   - text: ['I chop, I dry, I label. Mistress says in a hundred years I may be allowed to mix.']
 transitions:
 - {x: 4, y: 8, targetMap: elfheim, targetEntrance: house_herbalist}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

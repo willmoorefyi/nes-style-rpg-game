@@ -95,7 +95,7 @@ npcs:
   tint: '#dfe6f5'
 transitions:
 - {x: 5, y: 8, targetMap: lufenia, targetEntrance: house_stargazer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

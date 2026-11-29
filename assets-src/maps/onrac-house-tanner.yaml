@@ -95,7 +95,7 @@ npcs:
   - text: ['Come in by the fire. Don''t mind him. Don''t mind the smell either, if you can manage it.']
 transitions:
 - {x: 2, y: 8, targetMap: onrac, targetEntrance: house_tanner}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -14,6 +14,8 @@ npm run test:fast    # Every test but the heavy tier: 425 files, 10,201 tests, a
 npm run test:full    # Everything, both tiers: with a mutation-cache hit about 4 min (224 s at TS, 2 workers); on a miss about 23 min (the suite runs live in its pool) (the integrator's check, once per merge batch)
 npm run test:world   # The heavy tier alone (tests/tiers.ts): the real-world mutation suite through its cache (hit: the live audit, about 3 min; miss: the pool, 4 workers) and questGraph
 npm test             # = test:full (unchanged meaning: all tests)
+npm run travel       # pass S1: every leg and dungeon of assets/data/ff1-travel.yaml against FF1's steps (seconds)
+npm run grind-fit -- --check docs/steps_ff1_base.json   # pass S1: every stage within ±0.5 level / ±15 % gold of the base
 ```
 
 **Always run `npm run build` and `npm run test:fast` after making changes**, plus the tests of what you touched; both must pass clean before any work is considered complete. After a change to world or quest data (maps, layouts, `quest.yaml`), `src/progression/**` or the field rules, run `npm run quest -- --strict` (every proof, about 2 min). `--mutate`, `--from-reset`, `npm run test:full` and the full determinism check are the integrator's, once per merge batch (TS, `docs/TEST_SPEED_PLAN.md` 7.1); an agent may run `npm run quest -- --strict --mutate` (parallel, about 16 min) when it edits a gate-table row or `nonLoadBearing`, and its result lands in the shared mutation cache. Times: measured at TST on this machine (14 cores) with `--maxWorkers=2`, see "Test tiers" under Testing.
@@ -77,7 +79,7 @@ All shared types live in `src/types/index.ts`. Key ones:
 - `EnemyData` / `EnemyInstance` — enemy definitions and battle instances
 - `SpellData` — spell definitions (level, type, effect, targeting, element)
 - `ItemData` — items (weapons, armor, consumables, key items)
-- `MapData` — tile maps with layers, NPCs, transitions (`effect: door` zooms into shop/house doors, otherwise fade), encounters (`encounters`, `encounterZones`), `inspect` cells, `name` (the HUD label; no label when missing), `camp` (Tent/Cabin allowed; world map only) and `battleBackgrounds` (`default`, `terrain`, and per-encounter-zone `zones`)
+- `MapData` — tile maps with layers, NPCs, transitions (`effect: door` zooms into shop/house doors, otherwise fade), encounters (`encounters`, `encounterZones`, `encounterChance`: FF1's per-step chance out of 256, see "Steps and encounters (pass S1)"), `inspect` cells, `name` (the HUD label; no label when missing), `camp` (Tent/Cabin allowed; world map only) and `battleBackgrounds` (`default`, `terrain`, and per-encounter-zone `zones`)
 - `ItemData.description` — the one-line text shown in the help bar (`src/ui/HelpWindow.ts`) of the item, equip, field-magic and shop screens. Shared UI: `HelpWindow`, the field menu's `PartyPanel` (`src/ui/PartyPanel.ts`) and the battle's `BattlePartyPanel` (`src/scenes/battle/`)
 - `ItemData.prompt` — the confirm question before a party item (Tent, Cabin) is used; missing means "Use <name>?"
 - `CharacterClassData.abbr` — the short class label (WAR, THF, WHM …) for tight UI; read it through `classLabel()` (`src/data/classLabel.ts`: slot strip, magic shop, save slots), which falls back to the full name
@@ -312,8 +314,11 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
 - **Size.** The world map `overworld` is 256x256 cells (`layouts/world_api.py`: `WORLD_W`, `WORLD_H`, `CHUNK` 16, so
   256 chunks), one whole-world generator, no region boxes and no act-1 frame (NW-5 removed `A1_ORIGIN`,
   `world.frames`, `shiftA1`, `Game.pendingFrame` and `worldOffsetOf`). Cornelia's south-gate arrival is
-  `CORNELIA_NW` (146, 155); every other anchor's target is `CORNELIA_NW + S_STAR x ref` (s* 0.86, the reference offsets
-  of `assets/data/world-anchors.yaml`).
+  `CORNELIA_NW` (146, 155); every other anchor's target is `CORNELIA_NW + S_STAR x ref` (s* 1.0 since pass S1: FF1's
+  scale; the reference offsets of `assets/data/world-anchors.yaml` are FF1's real offsets, but for the ruled dwarves,
+  Ice Cavern, Sarda and Bahamut). The region specs keep their Cornelia-relative geometry and are scaled by `GEOM_K` =
+  1 / 0.86 in one transform at `world_specs.load()` (`world_specs/scale.py`; every record field classified in
+  `scale.FIELDS`, `worldgen/selftest_scale.py`); act 1 is never scaled.
 - **The wrap (pass WR, `docs/WORLD_WRAP_PLAN.md`; its result at the end).** The world map is a torus, as FF1's: every
   mode steps from x 255 to 0 and y 255 to 0 (and back). `MapData.wrap: true` is written by `world.py`
   (`world_source.py`) and passed through by the compiler; the schema allows it only on a streamed baked map of whole
@@ -338,7 +343,8 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   by NW-3 from pass W's world) holds every act-1 site, door, gate, patch cell, spot, object, inspect cell and road
   point **Cornelia-relative** (world = CORNELIA_NW + rel; pass W's cell + (54, 44)), and `a1/world_a1_checks.py` its
   promises (the bridge the only way off the peninsula, the tomb only over the east footbridge, Pravoka's channel, 2
-  key-item gates, the walks within +-10 % of pass W's: 22 / 23 / 59 / 39). Act 1's encounter tables stay in
+  key-item gates, the walks at FF1's steps: `FF1_WALKS` 65 / 104 / 83 / 109 within 0.85-1.15x, measured 68 / 111 / 86 /
+  100 at S1-3; D-S3 replaced pass W's walks). Act 1's encounter tables stay in
   `overworld_zones.py` (the fields, the map default) and `a1/world_a1_zones.py`; its zones' cells are
   `a1/world_a1_nw.py`'s.
 - **Regions** (`world_api.REGIONS`; prefix): `a1`, `elf`, `ert` (EARTH), `fir`, `ord`, `wat`, `wnd`. A region owns
@@ -352,8 +358,8 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   isthmus).
 - **The composer.** `python3 -I assets-src/tools/layouts/world.py` (`--metrics`, `--json FILE`, `--check`, `--out
   FILE`, `--owned-chunks <r>`) merges the specs, runs `tools/worldgen/compose.py` (shape, relief, hydro, climate,
-  stamps, roads, finish (seal, jogs), owners) at preset B, seed 1987, places the content, resolves the spots, applies
-  the step-mean scaling (`world_balance.py`, below) and writes `assets-src/maps/overworld.yaml`. It prints one line per
+  stamps, roads, finish (seal, jogs), owners) at preset B, seed 1987, places the content, resolves the spots, writes
+  FF1's encounter chances (`world_balance.py`, below) and writes `assets-src/maps/overworld.yaml`. It prints one line per
   check of plan 3.8 and exits 1 on a failure: `world`, `basins` (aldi .., ocean ..; canal joins), `docks`, `walls`
   (W_west, W_isthmus, W_arm, W_south, W_east with their minimal water cuts), `barriers` (`spine`, `western_range`,
   `duergar_range` and `ice_neck` by foot and canoe, `crescent_ring` and `ice_ring` by foot; minimal cuts >= 3),
@@ -362,8 +368,9 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   mode), `straits`, `prewalk` (S0-S14: every required entrance on foot from the stage's starts), `act1`, `walks`,
   `detours`, `pins`, `coverage` (every walkable / canoe cell in a zone of its owner region; act 1's fields are the map
   default), NW2's `canoe_gates`, `gorges`, `relations`, `duergar_south`, `hikes`, `dock_towns` and `taiga_share`
-  (below), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
-  chunk line), land (in [26,000, 31,800]; 26,948 at NW2-INT, near the floor), the exemptions (cap 600; 440) and the
+  (below), pass S1's `ff1_legs` (each leg of `ff1-travel.yaml` on the source's ground, `worldgen/gates_ff1.py`) and
+  `approaches` (the route rules, below), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
+  chunk line), land (in [33,000, 40,000] since pass S1, D-S11; 33,126 at S1-3), the exemptions (cap 600; 440) and the
   jogs. A failure names its rule, region and cells. Selftests: `python3 -I
   assets-src/tools/worldgen/selftest.py` (synthetic specs, locality, determinism, NW-0's gates on the world) and
   `selftest_gates.py` (each check fails on its mutated fixture). Snow `n` and taiga `t` (TerrainType 13 / 12; D-NW9, D-NW2-4):
@@ -440,23 +447,16 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   (`questSpots.resolveQuestPlaces`); scenarios use `spot:` and vehicle `at:`; `set_vehicle` takes `at:`. A new world
   place needs a spot in its region's spec. Tests read places by spot or record (`tests/helpers/worldSpots.ts`:
   `spot(map, name)`, `worldSize(map)`), never by a literal world cell.
-- **The step-mean scaling (NW-5, plan 4.4 lever 1).** `layouts/world_balance.py`: one factor per world zone on the
-  map's rate (10-22 steps), fitted from the curve model's witnesses of pass W's world and the NW world so each
-  stage's walk earns pass W's xp again (factors 0.67-2.25; the method and the table in the file and in plan 16). No
-  enemy, table, item or formula changed. NW2-BAL re-fit it on the NW2 world (`wat_sea` 2.25, `ord_heath` 1.4,
-  `fir_tundra` 2.0, `wnd_mirage_sands` 2.1) under the `CAP` dict that `apply` asserts (`fir_rivers` 0.75 for E_canoe;
-  `wat_isles` 2.0, `wat_streams` 2.0, `wnd_lufen_moor` 1.9, `wnd_mirage_sands` 2.1 for E_hike), and lowered two
-  `grind`s (S16 2.0 -> 1.5, S17 4.0 -> 3.0; D-NW2-10: 0.5 steps, never below 1.0); every stage is within 0.11 of
-  NW's level. QW2 (user ruling 2026-11-22) moved Sarda's cave to the south cape (door (52, 192), anchor `sarda`
-  ref (-109, 44), target (52, 193); 42 steps from the giant's west mouth, was 5) and re-balanced it with
-  `ert_sarda_coast` 0.67 -> 2.25 and S12's `grind` 7.0 -> 5.0 (every stage within 0.07 of its level before the
-  move; `docs/NW2_EDITS_PLAN.md`, "QW2 result"). Re-fit after a change that moves the witness's walks a lot.
+- **Encounter chances (pass S1, D-S6).** `layouts/world_balance.py` no longer scales anything (pass NW's step-mean
+  factors and their `CAP` are retired): `apply` writes FF1's `encounterChance` on the world source and every zone, 3
+  for a `modes: [ship]` zone, else 10 (the world default 10); no `encounterRate` is left on the world. The balance
+  levers are each stage's `grind` and the geometry (see "Steps and encounters (pass S1)").
 - **The verifier** (`src/progression/`, CLI `scripts/quest-verify.ts`): a state search over flags, key items,
   vehicles and places, firing the field rules the game runs (`src/systems/fieldRules.ts`). Proofs (a) order, (b) no
   skip, (c) no soft-lock, (d) bands (the curve model's whole-party level at each boss in its `band`, up to the top
   level + 1; kits affordable; (d3) every `takeGold` price at most 80 % of the stage's starting gold), (e) early shops,
   (f) price walls (Crescent, Gaia), (g) geography (the anchors of `assets/data/world-anchors.yaml` within the fitted
-  scale [0.75, 0.95], distance, bearing and detour bands), (h) the travel matrix (rows T0-T10, T6b, the two basin
+  scale [0.95, 1.05] since pass S1 (s* 1.005 at S1-3; `distanceExempt` empty), distance, bearing and detour bands), (h) the travel matrix (rows T0-T10, T6b, the two basin
   rows; the seeds from the map's `world.basins`; T6's landing is a BFS in the anchor's hike mode, bounded by U; WR:
   `WRAP`, `questWrap.wrapInvariant`, the flat and wrapped labellings of walk, walk+canoe and ship equal, the line ends
   `; WRAP OK` on a wrapped world). WR: every neighbour loop steps through `worldWrap.stepTo` / `stepIndex`, so routes
@@ -467,8 +467,11 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   `--from-reset` (NW-5, `questReset.ts`) runs proof (c) again from every stage's save-reset state (the party at
   `cornelia` on foot, the vehicles of `worldReset.resetVehicles`) and from 50 seeded mid-stage samples per stage.
 - **The curve model** (`questCurve.ts`, `questExplore.ts`): no battles. It walks the witness of (a); each route cell in
-  an encounter zone adds `1 / mean steps` fights (the zone's `encounterRate`, else the map's) times the mode's rate and
-  the stage's `grind` (1.0-7.0), and the first time the walk enters a map other than the world map it explores it once.
+  an encounter zone adds its per-step chance (`encounterChance / 256`, the zone's, else the map's; a legacy
+  `encounterRate` as 1 / mean steps) times the mode's rate (canoe 1.0 since pass S1) and the stage's `grind` (>= 1.0
+  in 0.5 steps, no upper cap since pass S1, D-S12), and the first time the walk enters a map other than the world map
+  it explores it once: every walkable cell once, except the maps of `quest.yaml`'s `exploreTour` (the Marsh Cave, the
+  Waterfall cave, the Sea Shrine, Mirage + Sky Castle; D-S5 variant M), whose exploration is their clear tour.
   `tests/balance/questCurve.test.ts` replays its `segments` with seeded battles (each boss in its band, Chaos's door
   in [38, 41], wipes per stage).
 - **Commands.** `npm run quest` (assume mode), `npm run quest -- --strict` (every proof), `--mutate` (the mutation
@@ -483,8 +486,14 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   (`questSearch.ts`; the state key is compact: flag and item bitsets): the full NW2 graph is 835,121 states (NW's was
   1,348,366; `--stage S30`'s 2,096,640 at NW); `npm run quest -- --strict` takes about 2 min (115 s, 3.0 GB at
   NW2-INT) and runs with an 8 GB heap.
-- **Saves (NW-5, plan 5.3, D-NW8; NW2-S).** `SAVE_VERSION` 5 (`NW2_SAVE_VERSION`; `NW_SAVE_VERSION` 4 is the first
-  NW world; v1-v5 read, a v5 save loads as saved). A v1-v3 save is reset by the pure `resetSave` of
+- **Saves (NW-5, plan 5.3, D-NW8; NW2-S; pass S1).** `SAVE_VERSION` 6 (`STEPS_SAVE_VERSION`, the FF1-scale world of
+  pass S1; `NW2_SAVE_VERSION` 5, `NW_SAVE_VERSION` 4 is the first NW world; `ACCEPTED_VERSIONS` v1-v6, a v6 save loads
+  as saved). A v1-v5 save that is not reset is relocated first by the pure `revalidateSteps`
+  (`src/systems/worldSteps.ts`, data `assets/data/pre-s1-sites.yaml`: the base's entrances, docks and landings; host
+  `loadRevalidate.ts`): on the world map the party goes to the new arrival of the pre-S1 entrance nearest its cell, on
+  foot; inside a map it keeps its cell if reachable with its own flags, else `arrival`; a parked ship goes to the new
+  dock of the nearest pre-S1 dock's id, an airship to the landing nearest its site; the field says "The world has
+  changed." once; then the NW2 rules below run as a safety net (`tests/systems/worldSteps.test.ts`). A v1-v3 save is reset by the pure `resetSave` of
   `src/systems/worldReset.ts` (`LoadedSave.reset`): on the world map, or owning the ship (`BIKKE_DEFEATED`) or the
   airship (`AIRSHIP_RAISED`) wherever it is (Q4a), it loads at Cornelia's world entrance on foot (`LoadScene` sets
   `game.pendingEntrance = 'cornelia'`); its world-map vehicles become `resetVehicles(flags)` (the ship at the
@@ -703,6 +712,49 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   so do not give those `wander`. Test: `tests/data/dwNpcArt.test.ts`. Previews: `?mute=1&scenario=w_dw_hall |
   w_dw_rooms | w_dw_forge`.
 
+### Steps and encounters (pass S1, `docs/STEPS_FF1_PLAN.md`)
+
+Travel distances and random-battle rates follow NES FF1; the curve is re-fitted so every boss is met at the base's
+level and gold (`docs/steps_ff1_base.json`). The plan's decisions D-S1..D-S13, every tranche's result and the "S1
+decisions log" (each guardrail that tripped, with its measured value) are in the plan; its last section is the
+end-of-pass findings report.
+
+- **FF1's rolls (D-S1, D-S10).** `EncounterSystem` rolls once per counted step: a battle when `rng() < p x multiplier`,
+  `p = encounterChance / 256` of the step's zone (else the map's; `encounterProbability`, `src/systems/
+  encounterChance.ts`), the multiplier the mode's rate (on foot and canoe 1.0) times the Encounters boost. No
+  countdown, no minimum gap. `encounterChance` (integer 0-255) sits on `MapData` and `EncounterZone`; the legacy
+  `encounterRate` ({min, max}) is read only for legacy sources (the frozen fixtures, the 1x `assets/maps/*.yaml` world
+  and temple) as `p = 1 / mean`; a map or zone gives one or the other (`encounterValidation.ts`).
+- **The chances (table 4.3).** World on foot and by canoe 10, by ship 3 (`modes: [ship]` zones), airship 0; dungeon
+  floors 8 (the Giant's tunnel and the Waterfall cave got tables, D-S2); the Sky Castle 5F 24; the Temple of the Past
+  9 / 10 / 11 / 12 / 8 (floors 1-5); Cardia Deep's warrens 8 (D-S9); 0 in every town, castle, house, shop, the Western
+  Keep, Matoya's, the Sage's and the Dwarves' caves, Sea Shrine B1 and the shrine of Chaos (since S1-5 every map has
+  an `encounterChance`, quiet ones 0: `ff1Travel.test.ts`). A new map sets it in its layout script; a dungeon takes
+  its region's `CHANCE` constant.
+- **The targets (`assets/data/ff1-travel.yaml`).** FF1's figures (derived offline from the public disassembly; no ROM
+  data): the world legs door to door (steps by mode), every dungeon's walkable cells, chests, story route (entrance
+  to boss) and clear tour (every chest, stair and the boss, nearest neighbour + 2-opt), the windows (`tolerance`:
+  0.85-1.15x, ±6 steps under 40, cells >= 0.8x, chests >= FF1's minus max(1, 10 %)), the ruled exemptions
+  (Melmond - Crescent; Cardia Deep) and each map's chance. Every entry is `enforce: true` since S1-5. `npm run travel
+  [-- --json FILE] [--only id,...]` prints every row (FF1, window, the game's value, battles; exit 1 on an enforced
+  row out), measured on the compiled maps by `src/progression/travelMeasure.ts` (legs), `travelDungeon.ts`
+  (dungeons) and `travelTargets.ts`; `tests/progression/ff1Travel.test.ts` gates it. A dungeon edit keeps its figures
+  in window (more area, longer story, no chest removed: D-S3).
+- **Route rules (D-S13, plan 5.3.5).** Each world leg (but the exempt one) is an `Approach` record in its region's
+  spec (`leg`, `site`, `start`, `modes`, `side`, `ff1_steps`, `ff1_detour`, `barrier`): `world.py`'s `approaches`
+  line (`worldgen/gates_route.py`, selftest `selftest_route.py`) checks the shortest path is in its window, its last 8
+  steps come from `side` and it is forced by the named impassable barrier; its TS twin
+  `tests/progression/ff1Approaches.test.ts` checks the compiled world (`compiledSide` where the compiled objects turn
+  the last steps). `ff1_legs` (`worldgen/gates_ff1.py`) and `travelMeasure.legSteps` agree within max(6, 5 %)
+  (`tests/data/ff1LegsAgree.test.ts`).
+- **The grind fit (`scripts/grind-fit.ts`).** `npm run grind-fit -- --check docs/steps_ff1_base.json` (every stage
+  within ±0.5 level of the base and ±15 % start gold; part of a tranche's gates), `--fit S5,S6` (each named stage's
+  `grind` in 0.5 steps from 1.0, no cap, closest to its base level, earlier stages held; prints every stage),
+  `--base FILE` (writes the base) and `--estimate [--variant A|B|M]` (S1-0's feasibility weighting). It runs the curve
+  once with a trace (`questCurveTrace.ts`) and replays it per grind vector. After a change to a dungeon, a world
+  route or an enemy reward, re-fit the stages it touches and log any stage left at the grind floor 1.0 or outside its
+  window (the balance-guardrails rule under Test Patterns).
+
 ### Town themes (AR-W2)
 
 **The reference for any future town art is `docs/TOWN_THEMES.md` with its concept art in `docs/art/town_themes/<town>/`**
@@ -825,10 +877,11 @@ one shared HP pool (**20000**, user ruling U-3, which overrides D-U3's 6000 and 
   `setEnemyHp(enemy, n)` clamps at the current floor, so each nudge moves **one form**. Use (b) to step through the forms.
 - **Run:** `canRun` is false for a battle with a form chain unless its `bossConfig.canRun` says otherwise
   (`BattleTrigger`, D-C7-6).
-- **Stats (B3-20k, tuned by `tests/balance/chaos.test.ts`):** all four records hp 20000; defense 100 / 160 / 140 / 110,
-  agility 22 (roster rule) / 160 / 160 / 160, attack 50 / 50 / 35 / 45 (F1 / F2 / F3 / F4; strength and vitality
-  derived by the rosterData rule). Measured at level 40 (typical / aggressive policy): win 96.5 / 91.8 %, median 12
-  rounds, every form acts >= 2 times in 99.5 % of wins, median party hit 577 / 568 (U-3 target >= 500). The level cliff
+- **Stats (B3-20k, re-tuned by pass S1's S1-5 for pass EQ's FF1 gear, `tests/balance/chaos.test.ts`):** all four
+  records hp 20000; defense 140 / 200 / 180 / 150 (was 100 / 160 / 140 / 110), agility 22 (roster rule) / 160 / 160 /
+  160, attack 60 / 60 / 45 / 55 (was 50 / 50 / 35 / 45) (F1 / F2 / F3 / F4; strength and vitality derived by the
+  rosterData rule). Measured at level 40 (typical / aggressive policy): win 94.8 / 91.8 %, median 13 rounds, every form
+  acts >= 2 times in 98.4 / 98.1 % of wins, median party hit 554 / 540 (U-3 target >= 500). The level cliff
   (35 / 38 / 42 / 45) is reported, not pinned: at 42+ F1 mostly acts once.
 - **View:** a colossus form bypasses the layout engine and draws in the `colossus` layer (between `bg` and `ui`,
   `BattleLayers`) through `ColossusView` / `ColossusPoseController` (`src/scenes/battle/colossus/`; timelines in

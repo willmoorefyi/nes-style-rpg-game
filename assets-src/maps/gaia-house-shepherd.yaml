@@ -90,7 +90,7 @@ npcs:
   - text: [Mind the fleeces. They're all I have to spin for Hilde until the sheep come back.]
 transitions:
 - {x: 9, y: 7, targetMap: gaia, targetEntrance: house_shepherd}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

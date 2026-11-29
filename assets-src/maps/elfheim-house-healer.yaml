@@ -100,7 +100,7 @@ npcs:
   - text: [I tried to cut through the ring hedge on a dare. The hedge cut back.]
 transitions:
 - {x: 2, y: 8, targetMap: elfheim, targetEntrance: house_healer}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

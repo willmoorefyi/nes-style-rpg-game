@@ -26,7 +26,7 @@ MATS = {"floor_stone": {"from": "marble", "shade": 0.9}, "in_wall_face": {"from"
         "carpet": {"from": "carpet", "hue": 120, "sat": 0.7, "shade": 0.85}}      # the green runner
 TRIM = [120, 170, 110]                           # leaf green and silver
 LEGEND = "legend: W wall top  F wall face  - marble  _ wood floor  + green runner"
-QUIET = {"encounterRate": {"min": 999, "max": 999}, "encounters": [], "no_static_chokepoints": True,
+QUIET = {"encounterChance": 0, "encounters": [], "no_static_chokepoints": True,
          "no_unreachable_walkable": True}
 VAULT_FLAG = "ELF_T_VAULT_OPEN"
 PRINCE = {"id": "elf_prince_wakes", "onceFlag": AWAKE}

@@ -43,6 +43,6 @@ transitions:
 - {x: 6, y: 9, targetMap: crescent, targetEntrance: house_tutor}
 name: Tutor's School
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

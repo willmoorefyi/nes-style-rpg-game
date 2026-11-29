@@ -304,6 +304,7 @@ doc = {
     "name": "Cornelia",
     "kits": ["town", "castle"],
     "music": "town",
+    "encounterChance": 0,                         # pass S1 (S1-5): no random battles in a town (FF1)
     "entrances": {"south_gate": [CX, 67], "west_gate": [4, 44], "east_gate": [55, 44], "castle_gate": [55, 24],
                   "north_postern": [6, 3]},
     # the single-file north-postern route and its bridge (CT-3): wandering NPCs (the gardener) never plug it

@@ -29,6 +29,6 @@ transitions:
 - {x: 2, y: 8, targetMap: crescent, targetEntrance: black_magic}
 name: Black Magic Shop
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

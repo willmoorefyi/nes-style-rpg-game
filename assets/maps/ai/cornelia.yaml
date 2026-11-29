@@ -433,6 +433,7 @@ transitions:
 - {x: 61, y: 71, targetMap: overworld, targetEntrance: cornelia}
 name: Cornelia
 music: town
+encounterChance: 0
 noWander:
 - [8, 17]
 - [8, 18]

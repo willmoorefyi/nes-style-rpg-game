@@ -3397,7 +3397,7 @@ transitions:
 - {x: 0, y: 24, targetMap: overworld, targetEntrance: elf_elfheim_west}
 - {x: 51, y: 23, targetMap: overworld, targetEntrance: elf_elfheim_east}
 - {x: 51, y: 24, targetMap: overworld, targetEntrance: elf_elfheim_east}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

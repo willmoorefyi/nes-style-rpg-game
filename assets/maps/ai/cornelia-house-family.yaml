@@ -31,6 +31,6 @@ transitions:
 - {x: 3, y: 9, targetMap: cornelia, targetEntrance: house_family}
 name: Family Home
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

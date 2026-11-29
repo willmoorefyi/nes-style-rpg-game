@@ -229,7 +229,7 @@ transitions:
 - {x: 0, y: 35, targetMap: overworld, targetEntrance: a1_pravoka}
 name: Pravoka
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 battleBackgrounds: {default: shoreline}
 scriptedEncounters:

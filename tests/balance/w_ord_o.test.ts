@@ -16,17 +16,17 @@ const FIGHT = ['dragon_zombie', 'king_mummy', 'king_mummy', 'king_mummy'];
 const N = 400;
 
 describe('w_ord_o: the trial guardian and its keepers (S18, kit w_s18)', () => {
-  it('sensible Lv25 wins INTENT 70-95 % (measured EQ 74.25, was 86.5)', () => {
+  it('sensible Lv25 wins 75-95 % (S1-5 84, restored from the EQ INTENT 70-95: EQ 74.25, was 86.5)', () => {
     const r = bossWinRate(FIGHT, 25, 'w_s18', 'sensible', N);
-    expect(r).toBeGreaterThanOrEqual(0.7);
+    expect(r).toBeGreaterThanOrEqual(0.75);
     expect(r).toBeLessThanOrEqual(0.95);
   });
 
-  it('sensible Lv27, the band top, wins >= 85 % (measured EQ 91.75, was 99.0)', () => {
+  it('sensible Lv27, the band top, wins >= 85 % (S1-5 96.75; EQ 91.75, was 99.0)', () => {
     expect(bossWinRate(FIGHT, 27, 'w_s18', 'sensible', N)).toBeGreaterThanOrEqual(0.85);
   });
 
-  it('sensible Lv23, below the band, wins at most 80 % (measured EQ 55.5, was 74.5)', () => {
+  it('sensible Lv23, below the band, wins at most 80 % (S1-5 66.25; EQ 55.5, was 74.5)', () => {
     expect(bossWinRate(FIGHT, 23, 'w_s18', 'sensible', N)).toBeLessThanOrEqual(0.8);
   });
 });

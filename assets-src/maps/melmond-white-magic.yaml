@@ -65,7 +65,7 @@ npcs:
   shopId: melmond_white
 transitions:
 - {x: 5, y: 8, targetMap: melmond, targetEntrance: white_magic}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

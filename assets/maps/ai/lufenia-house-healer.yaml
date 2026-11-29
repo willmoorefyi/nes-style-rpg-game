@@ -34,6 +34,6 @@ transitions:
 - {x: 3, y: 7, targetMap: lufenia, targetEntrance: house_healer}
 name: Healer's House
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

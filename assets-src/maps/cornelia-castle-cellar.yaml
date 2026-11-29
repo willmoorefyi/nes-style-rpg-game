@@ -173,7 +173,7 @@ npcs:
 transitions:
 - {x: 10, y: 3, targetMap: cornelia-castle, targetEntrance: cellar}
 - {x: 11, y: 3, targetMap: cornelia-castle, targetEntrance: cellar}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 no_static_chokepoints: true
 no_unreachable_walkable: true

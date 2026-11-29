@@ -27,6 +27,6 @@ transitions:
 - {x: 6, y: 9, targetMap: cornelia, targetEntrance: house_scholar}
 name: Scholar's Study
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

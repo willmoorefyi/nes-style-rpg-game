@@ -82,7 +82,7 @@ npcs:
       'There''s an antidote in the chest by the door. Take it, take it.']
 transitions:
 - {x: 3, y: 8, targetMap: cornelia, targetEntrance: house_farm}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

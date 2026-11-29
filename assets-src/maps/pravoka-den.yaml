@@ -97,7 +97,7 @@ npcs:
   showIf: BIKKE_DEFEATED
 transitions:
 - {x: 5, y: 8, targetMap: pravoka, targetEntrance: pirates_den}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

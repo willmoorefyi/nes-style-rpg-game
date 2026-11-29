@@ -193,7 +193,7 @@ doc = {
     "inspect": INSPECT,
     "transitions": [{"x": x, "y": y, "targetMap": "overworld", "targetEntrance": "wnd_gaia"} for (x, y) in EXIT]
     + [{"x": GROTTO[0], "y": GROTTO[1] + 1, "targetMap": "gaia-spring", "targetEntrance": "arrival"}],
-    "encounterRate": {"min": 999, "max": 999},
+    "encounterChance": 0,
     "encounters": [],
     "canSave": True,
     "no_static_chokepoints": True,

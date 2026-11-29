@@ -69,7 +69,7 @@ npcs:
   showIf: LUFENIAN_LEARNED
 transitions:
 - {x: 7, y: 8, targetMap: lufenia, targetEntrance: black_magic}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

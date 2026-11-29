@@ -24,6 +24,6 @@ transitions:
 - {x: 5, y: 8, targetMap: onrac, targetEntrance: white_magic}
 name: White Magic Shop
 music: shop
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true

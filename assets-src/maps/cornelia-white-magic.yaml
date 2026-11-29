@@ -79,7 +79,7 @@ npcs:
 transitions:
 - {x: 4, y: 8, targetMap: cornelia, targetEntrance: white_magic}
 - {x: 5, y: 8, targetMap: cornelia, targetEntrance: white_magic}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

@@ -113,7 +113,7 @@ npcs:
 transitions:
 - {x: 9, y: 9, targetMap: cornelia-castle-2f, targetEntrance: tower}
 - {x: 10, y: 9, targetMap: cornelia-castle-2f, targetEntrance: tower}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 no_static_chokepoints: true
 no_unreachable_walkable: true

@@ -243,7 +243,7 @@ transitions:
 - {x: 39, y: 18, targetMap: gaia-house-shepherd, targetEntrance: door, effect: door}
 name: Gaia
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 inspect:

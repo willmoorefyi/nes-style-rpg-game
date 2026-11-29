@@ -72,7 +72,7 @@ npcs:
   shopId: onrac_item
 transitions:
 - {x: 2, y: 8, targetMap: onrac, targetEntrance: item_shop}
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
 no_static_chokepoints: true

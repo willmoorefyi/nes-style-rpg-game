@@ -42,6 +42,6 @@ transitions:
 - {x: 6, y: 7, targetMap: melmond, targetEntrance: house_ploughman}
 name: Ploughman's Cottage
 music: town
-encounterRate: {min: 999, max: 999}
+encounterChance: 0
 encounters: []
 canSave: true
