@@ -252,7 +252,7 @@ dungeons:
   start: {map: past-temple-1, entrance: arrival}
   goal: {boss: past-chaos}
   ff1: {cells: 4695, chests: 7, story: 559, clear: 933}
-  enforce: false
+  enforce: true    # S1-4g
 exempt:
 - id: cardia_deep
   maps: [cardia-deep]
