@@ -32,48 +32,48 @@ materials:
     from: temple_wall_top
     shade: 0.32
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWFFFFFFWWWWWWWWWWWW
-  WWWWWWWWWWWWFFFFFFWWWWWWWWWWWW
-  WWWWWWWWWWWW------WWWWWWWWWWWW
-  WWWWWWWWWWWW------WWWWWWWWWWWW
-  WWWWWWWWWWWW------WWWWWWWWWWWW
-  WWWWWWWWWWWW------WWWWWWWWWWWW
-  WWWWWWWWWWWWW----WWWWWWWWWWWWW
-  WWWWWWWWWWWWW----WWWWWWWWWWWWW
-  WWWWFFFFFFFFF----FFFFFFFFFWWWW
-  WWWWFFFFFFFFF----FFFFFFFFFWWWW
-  WWWW----------++----------WWWW
-  WWWW----------++----------WWWW
-  WWWW-%%%%-----++-----%%%%-WWWW
-  WWWW-%%%%-----++-----%%%%-WWWW
-  WWWW-%%%%-----++-----%%%%-WWWW
-  WWWW-%%%%-----++-----%%%%-WWWW
-  WWWW-%%%%-----++-----%%%%-WWWW
-  WWWW----------++----------WWWW
-  WWWW----------++----------WWWW
-  WWWW----------++----------WWWW
-  WWWW-%%%--------------%%%-WWWW
-  WFFF-%%%--------------%%%-FFFW
-  WFFF-%%%--------------%%%-FFFW
-  W----%%%--------------%%%----W
-  WWWW-%%%--------------%%%-WWWW
-  WWWW----------------------WWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWFFFFFFFFFFFFFFFFWWWWWWW
+  WWWWWWWWWWWFFFFFFFFFFFFFFFFWWWWWWW
+  WWWWWWWWWWW----------------WWWWWWW
+  WWWWWWWWWWW--------------WWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWW
+  WWWFFFFFFFFFFFFFFFFFFFF--WWWWWWWWW
+  WWWFFFFFFFFFFFFFFFFFFFF--WWWWWWWWW
+  WWW----------------------WWWWWWWWW
+  WWW----------------------WWWWWWWWW
+  WWWW--FFFFFFFFFFFFFFFFFFFFWWWWWWWW
+  WWWW--FFFFFFFFFFFFFFFFFFFFFFFWWWWW
+  WWWW----------++----------FFFWWWWW
+  WWWW----------++-------------WWWWW
+  WWWW-%%%%-----++-----%%%%-WWWWWWWW
+  WWWW-%%%%-----++-----%%%%-WWWWWWWW
+  WWWW-%%%%-----++-----%%%%-WWWWWWWW
+  WWWW-%%%%-----++-----%%%%-WWWWWWWW
+  WWWW-%%%%-----++-----%%%%-WWWWWWWW
+  WWWW----------++----------WWWWWWWW
+  WWWW----------++----------WWWWWWWW
+  WWWW----------++----------WWWWWWWW
+  WWWW-%%%--------------%%%-WWWWWWWW
+  WFFF-%%%--------------%%%-FFFWWWWW
+  WFFF-%%%--------------%%%-FFFWWWWW
+  W----%%%--------------%%%----WWWWW
+  WWWW-%%%--------------%%%-WWWWWWWW
+  WWWW----------------------WWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [14, 5]
+  arrival: [13, 3]
   boss: [14, 20]
 objects:
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 14
-  y: 2
+  x: 13
+  y: 1
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -109,39 +109,39 @@ objects:
   parts:
   - [ar_fire_idol_0_0]
   - [ar_fire_idol_1_0]
-  x: 12
-  y: 3
+  x: 17
+  y: 2
   on_wall: true
 - type: deco
   parts:
   - [ar_fire_idol_0_0]
   - [ar_fire_idol_1_0]
-  x: 25
+  x: 24
   y: 11
   on_wall: true
 - type: deco
   parts:
   - [ar_brazier_tall_0_0]
   - [ar_brazier_tall_1_0]
-  x: 4
+  x: 6
   y: 11
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
   x: 3
-  y: 23
+  y: 24
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
   x: 26
-  y: 23
+  y: 24
   on_wall: true
 - type: deco
   parts:
   - [ar_lava_vent_0_0]
-  x: 14
+  x: 16
   y: 14
 npcs:
 - id: chest_court_west
@@ -158,6 +158,27 @@ npcs:
   chestItem: hi_potion
   chestFlag: CHEST_FIR_D1_COURT_EAST
   dialog: [You found a Hi-Potion!]
+- id: chest_court_north_east
+  sprite: chest
+  x: 28
+  y: 13
+  chestItem: ether
+  chestFlag: CHEST_FIR_D1_COURT_NORTH_EAST
+  dialog: [You found an Ether!]
+- id: chest_court_gallery_notch
+  sprite: chest
+  x: 26
+  y: 3
+  chestItem: potion
+  chestFlag: CHEST_FIR_D1_COURT_GALLERY_NOTCH
+  dialog: [You found a Potion!]
+- id: chest_court_gallery_west
+  sprite: chest
+  x: 3
+  y: 8
+  chestItem: soft
+  chestFlag: CHEST_FIR_D1_COURT_GALLERY_WEST
+  dialog: [You found a Soft!]
 - id: ashen_queen
   sprite: princess
   tint: '#b8573a'
@@ -167,9 +188,9 @@ npcs:
   dialog: ['A woman in a scorched sun-priest''s robe kneels before the altar, her back to you. Ash settles on her shoulders and does not melt.',
     'Ashen Queen: They built this house to keep the fire. I am the fire now. Come closer and be kept.']
 transitions:
-- {x: 14, y: 3, targetMap: gurgu-b4, targetEntrance: down}
-- {x: 15, y: 3, targetMap: gurgu-b4, targetEntrance: down}
-encounterRate: {min: 18, max: 30}
+- {x: 13, y: 2, targetMap: gurgu-b4, targetEntrance: down}
+- {x: 14, y: 2, targetMap: gurgu-b4, targetEntrance: down}
+encounterChance: 8
 encounters:
 - groups:
   - {id: horned_devil, min: 2, max: 4}
@@ -234,9 +255,9 @@ hazards:
   - [5, 26, 7, 26]
   - [22, 26, 24, 26]
 ambient:
-- {kind: flame, prop: fire_idol, x: 12, y: 3}
-- {kind: flame, prop: fire_idol, x: 25, y: 11}
-- {kind: flame, prop: brazier_tall, x: 4, y: 11}
-- {kind: flame, prop: wall_torch, x: 3, y: 23}
-- {kind: flame, prop: wall_torch, x: 26, y: 23}
-- {kind: flame, prop: lava_vent, x: 14, y: 14}
+- {kind: flame, prop: fire_idol, x: 17, y: 2}
+- {kind: flame, prop: fire_idol, x: 24, y: 11}
+- {kind: flame, prop: brazier_tall, x: 6, y: 11}
+- {kind: flame, prop: wall_torch, x: 3, y: 24}
+- {kind: flame, prop: wall_torch, x: 26, y: 24}
+- {kind: flame, prop: lava_vent, x: 16, y: 14}

@@ -14,7 +14,7 @@ import { loadRealRegistries } from '../helpers/realData.js';
 const SWAPS: ReadonlyArray<[string, string, number, number, string, string, string, string]> = [
   ['C1', 'marsh-cave-b1', 7, 13, 'iron_sword', 'chest_elf_d_b1_west_sword', 'CHEST_ELF_D_B1_WEST_SWORD', 'hi_potion'],
   ['C2', 'giant-tunnel', 4, 18, 'great_axe', 'chest_ert_o_tunnel_axe', 'CHEST_ERT_O_TUNNEL_AXE', 'hi_potion'],
-  ['C3', 'ice-cavern-b1', 2, 4, 'flame_sword', 'chest_fir_d2_b1_grotto_sword', 'CHEST_FIR_D2_B1_GROTTO_SWORD', 'hi_potion'],
+  ['C3', 'ice-cavern-b1', 7, 28, 'flame_sword', 'chest_fir_d2_b1_grotto_sword', 'CHEST_FIR_D2_B1_GROTTO_SWORD', 'hi_potion'],
   ['C4', 'mirage-2f', 36, 28, 'thor_hammer', 'chest_south_nook_hammer', 'CHEST_WND_D1_SOUTH_NOOK_HAMMER', 'hi_potion'],
   ['C5', 'waterfall-cave', 27, 6, 'rune_knife', 'chest_wat_o_falls_east_knife', 'CHEST_WAT_O_FALLS_EAST_KNIFE', 'hi_potion'],
   ['C6', 'sky-castle-4f', 20, 1, 'dragon_claw', 'chest_bay_north_claw', 'CHEST_WND_D2_BAY_NORTH_CLAW', 'hi_potion'],
@@ -24,7 +24,7 @@ const SWAPS: ReadonlyArray<[string, string, number, number, string, string, stri
   ['C10', 'sea-shrine-b5', 28, 27, 'opal_gauntlet', 'chest_wat_d_b5_niche_e_opal', 'CHEST_WAT_D_B5_NICHE_E_OPAL', 'hi_potion'],
   ['C11', 'elfheim-vault', 2, 6, 'copper_gauntlet', 'chest_elf_t_ether_gauntlet', 'CHEST_ELF_T_ETHER_GAUNTLET', 'ether'],
   ['C12', 'citadel-3f', 12, 19, 'iron_gauntlet', 'chest_niche_west_gauntlet', 'CHEST_ORD_O_NICHE_WEST_GAUNTLET', 'hi_potion'],
-  ['C13', 'gurgu-b1', 10, 4, 'silver_gauntlet', 'chest_rim_northwest_gauntlet', 'CHEST_FIR_D1_RIM_NORTHWEST_GAUNTLET', 'hi_potion'],
+  ['C13', 'gurgu-b1', 12, 2, 'silver_gauntlet', 'chest_rim_northwest_gauntlet', 'CHEST_FIR_D1_RIM_NORTHWEST_GAUNTLET', 'hi_potion'],
   ['C14', 'ice-cavern-b3', 38, 8, 'silver_gauntlet', 'chest_fir_d2_b3_niche_gauntlet', 'CHEST_FIR_D2_B3_NICHE_GAUNTLET', 'hi_potion'],
   ['C15', 'sky-castle-2f', 41, 14, 'opal_gauntlet', 'chest_bridge_east_opal', 'CHEST_WND_D2_BRIDGE_EAST_OPAL', 'hi_potion'],
   ['C16', 'sky-castle-1f', 20, 1, 'pro_ring', 'chest_berth_north_ring', 'CHEST_WND_D2_BERTH_NORTH_RING', 'hi_potion'],

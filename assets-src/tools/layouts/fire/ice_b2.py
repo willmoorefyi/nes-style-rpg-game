@@ -6,10 +6,10 @@ A field of sheet ice in three bands (south, middle, north), split by two ridges 
 Cracked ice (`%`) does not hold: the hot spring under it throws whoever breaks through up a meltwater spout, a
 one-way pit into a pocket of B1 (west of x 22 the west pocket, east of it the north-east one), whose stair comes back
 down to this floor's arrival. The direct necks are
-cracked; the safe ones are far round. The north band ends at the ice shelf, a wall of old ice with the hidden stair
+cracked; the safe ones are far round, at opposite ends (the south ridge's west, the north ridge's east; pass S1-4c). The north band ends at the ice shelf, a wall of old ice with the hidden stair
 hall behind it: talking to Hesk the ice-cutter plays `fir_d2_shelf`, which sets FIR_D2_SHELF, and the patch
-`fir_d2_shelf` turns the shelf's cells into floor for good. Four chests: three in the field's blind spurs, one in the
-stair hall.
+`fir_d2_shelf` turns the shelf's cells into floor for good. Five chests: three in the field's blind spurs, one in the
+stair hall, one in the arrival room.
 """
 from __future__ import annotations
 
@@ -23,9 +23,10 @@ from ice_common import SHELF, Floor, chest, talk  # noqa: E402
 W, H = 44, 38
 SHELF_CELLS = [(x, y) for y in (7, 8) for x in (20, 21)]          # the ice shelf, between the hall and the north band
 NECK_CRACKS = [(20, 13), (21, 13), (20, 14), (21, 14),          # the direct neck under the shelf
-               (10, 19), (11, 19), (10, 20), (11, 20),          # the west neck of the south ridge
-               (36, 19), (37, 19), (36, 20), (37, 20)]          # its east neck
-LOOSE_CRACKS = [(14, 16), (15, 17), (29, 16), (12, 10), (27, 11), (8, 23), (31, 22)]
+               (5, 13), (6, 13), (5, 14), (6, 14),              # the north ridge's west neck
+               (22, 19), (23, 19), (22, 20), (23, 20),          # the south ridge's middle neck
+               (10, 19), (11, 19), (10, 20), (11, 20)]          # its west-middle neck
+LOOSE_CRACKS = [(9, 24), (13, 21), (15, 15), (29, 18), (33, 12), (27, 9), (12, 25)]
 SPLIT = 22                               # cracks west of this x drop to B1's west pocket, the rest to its north-east one
 
 
@@ -34,16 +35,17 @@ def build() -> Floor:
     g = f.g
     g.rect(16, 2, 25, 6, "-")            # the hidden stair hall, behind the shelf
     g.rect(4, 9, 39, 12, "+")            # the north band
-    g.rect(1, 10, 3, 10, "_")            # its west alcove (a dead end)
-    for x0 in (5, 20, 34):               # the north ridge's necks: west and east safe, the middle one cracked
+    g.rect(40, 10, 42, 10, "_")          # its east alcove (a dead end)
+    # pass S1 (S1-4c): the safe necks lie at the far ends, one west, one east, so the safe way snakes the whole field
+    for x0 in (5, 20, 38):               # the north ridge's necks: the east one safe, the others cracked
         g.rect(x0, 13, x0 + 1, 14, "+")
     g.rect(4, 15, 39, 18, "+")           # the middle band
     g.rect(40, 16, 42, 16, "_")          # its east spur (a dead end)
-    for x0 in (10, 22, 36):              # the south ridge's necks: the middle one safe, both sides cracked
+    for x0 in (4, 10, 22):               # the south ridge's necks: the west one safe, the others cracked
         g.rect(x0, 19, x0 + 1, 20, "+")
     g.rect(4, 21, 39, 25, "+")           # the south band
     g.rect(1, 23, 3, 23, "_")            # its west spur (a dead end)
-    for x0, y0, x1, y1 in ((9, 16, 10, 17), (25, 15, 27, 16), (33, 22, 34, 24), (17, 10, 18, 11)):
+    for x0, y0, x1, y1 in ((10, 16, 11, 17), (25, 15, 27, 16), (33, 22, 34, 24), (14, 10, 15, 11)):
         g.rect(x0, y0, x1, y1, "W")      # ice rock standing in the field
     g.rect(16, 26, 17, 30, "-")          # the way up from the arrival room
     g.rect(13, 31, 27, 35, "-")          # the arrival room
@@ -54,17 +56,18 @@ def build() -> Floor:
     f.stairs_down(20, 3, "ice-cavern-b3", "arrival")         # the true way down, behind the shelf
     f.transitions += [{"x": x, "y": y, "targetMap": "ice-cavern-b1",
                        "targetEntrance": "pocket_w" if x < SPLIT else "pocket_e"} for x, y in NECK_CRACKS + LOOSE_CRACKS]
-    f.floe(6, 16)
+    f.floe(7, 10)
     f.floe(30, 23)
-    f.floe(37, 10)
+    f.floe(10, 22)
     f.pillar(16, 3)
     f.pillar(25, 3)
     f.deco([["skulls"]], 24, 33)
     f.npcs += [
-        chest("b2_alcove", "phoenix_down", "a Phoenix Down", 1, 10),
+        chest("b2_alcove", "phoenix_down", "a Phoenix Down", 42, 10),
         chest("b2_spur", "opal_armlet", "an Opal Armlet", 42, 16),
         chest("b2_south", "hi_potion", "a Hi-Potion", 1, 23),
         chest("b2_hall", "ice_brand", "an Ice Brand", 17, 5),
+        chest("b2_arrival", "potion", "a Potion", 13, 31),          # pass S1 (S1-4c): FF1's size, more chests
         {"id": "fir_d2_hesk", "sprite": "old_man", "tint": "#d8e8f4", "x": 23, "y": 9,
          "cutscene": {"id": "fir_d2_shelf", "onceFlag": SHELF}, "dialog": talk(
              (SHELF, ["Hesk: There's your stair, and good riddance to the secret. Go carefully. The eye below has "

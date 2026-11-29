@@ -44,8 +44,11 @@ LOWER = [{"groups": [{"id": "horned_devil", "min": 2, "max": 4}], "weight": 3},
          {"groups": [{"id": "dragon", "min": 1}], "weight": 1}]
 
 
+CHANCE = 8                                   # pass S1 (S1-4c): FF1's dungeon chance, 8/256
+
+
 def quiet(table: list, bg: str) -> dict:
-    return {"encounterRate": {"min": 18, "max": 30}, "encounters": table, "battleBackgrounds": {"default": bg},
+    return {"encounterChance": CHANCE, "encounters": table, "battleBackgrounds": {"default": bg},
             "no_static_chokepoints": True, "no_unreachable_walkable": True}
 
 

@@ -1,5 +1,6 @@
 /**
- * Gurgu Volcano on the compiled maps (docs/WORLD_PLAN.md 4.0.2, 4.4; FIR-D1): the chests per floor (3 / 4 / 4 / 4 / 2)
+ * Gurgu Volcano on the compiled maps (docs/WORLD_PLAN.md 4.0.2, 4.4; FIR-D1): the chests per floor (7 / 7 / 10 / 10 / 5
+ * since pass S1's S1-4c, FF1's size)
  * and EXIT; B1's rim walk round a rock crater with its two stairs on opposite sides; the two galleries that cross (B2
  * west to east, B3 north to south), B2's east stair to B3's north gallery and its west stair to the sealed forge, a
  * dead end with treasure; B4's two routes; B5's queen due south of the arrival, her battle and `fir_ashen_falls`
@@ -44,8 +45,8 @@ const stairs = (m: MapData, target: string, entrance?: string): string[] => m.tr
 const reaches = (seen: Set<string>, cells: string[]): boolean => cells.some((c) => seen.has(c));
 
 describe('FIR-D1: Gurgu Volcano (S15)', () => {
-  it('chests 3 / 4 / 4 / 4 / 2, each flag CHEST_FIR_D1_; EXIT to fir_volcano; B5 no save; the staged backdrops', () => {
-    expect(FLOORS.map((m) => chests(m).length)).toEqual([3, 4, 4, 4, 2]);
+  it('chests 7 / 7 / 10 / 10 / 5, each flag CHEST_FIR_D1_; EXIT to fir_volcano; B5 no save; the staged backdrops', () => {
+    expect(FLOORS.map((m) => chests(m).length)).toEqual([7, 7, 10, 10, 5]);
     for (const m of FLOORS) {
       for (const c of chests(m)) expect(c.chestFlag, c.id).toMatch(/^CHEST_FIR_D1_/);
       expect(m.exit).toEqual({ map: 'overworld', entrance: 'fir_volcano' });
@@ -65,10 +66,9 @@ describe('FIR-D1: Gurgu Volcano (S15)', () => {
     expect(Math.max(...west.map((t) => t.x))).toBeLessThan(cx - 12);
     const rim = walk(b1, at(b1, 'arrival'));
     expect(reaches(rim, east.map((t) => `${t.x},${t.y}`)) && reaches(rim, west.map((t) => `${t.x},${t.y}`))).toBe(true);
-    // a ring: with the south arc closed (the rows below the crater, at the arrival's column) the east stair's landing
-    // still reaches the west stair, round by the north
-    const [ax] = at(b1, 'arrival');
-    const south = [24, 25, 26, 27, 28].flatMap((y) => [ax, ax + 1].map((x) => `${x},${y}`));
+    // a ring: with the south arc closed (the rim's cells due south of the crater, by the flank passage's head) the
+    // east stair's landing still reaches the west stair, round by the north
+    const south = [29, 30, 31, 32, 33, 34].flatMap((y) => [28, 29].map((x) => `${x},${y}`));
     const north = walk(b1, at(b1, 'down'), false, south);
     expect(north.has(at(b1, 'arrival').join(','))).toBe(false);
     expect(reaches(north, west.map((t) => `${t.x},${t.y}`))).toBe(true);

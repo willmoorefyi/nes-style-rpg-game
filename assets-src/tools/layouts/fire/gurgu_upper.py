@@ -3,12 +3,17 @@ gurgu-b2.yaml.
 
   python3 -I assets-src/tools/layouts/fire/gurgu_upper.py && python3 -I assets-src/tools/build_map.py gurgu-b1 gurgu-b2
 
-  gurgu-b1  the caldera rim: a walk all the way round a sheer crater of rock, entered from the volcano's south flank;
-            two stairs down on opposite sides of the rim (east to B2's arrival, west to B2's west landing); a lava
-            seam crosses the north arc (the south arcs reach both stairs dry); three blind fumarole spurs with chests
-  gurgu-b2  the upper lava gallery, running west to east: two lava streams cross it from wall to wall, each with one
-            ford of bare stone in its middle; its east stair goes on down to B3's north gallery, its west stair drops
-            into B3's sealed forge; four blind side cuts, each with a chest
+  gurgu-b1  the caldera rim: a walk all the way round a sheer crater of rock, entered from the volcano's south flank
+            up a doubling passage; two stairs down on opposite sides of the rim (east to B2's arrival, west to B2's
+            west landing); a lava seam crosses the north arc (the south arcs reach both stairs dry); five blind
+            fumarole spurs and two passage niches with chests
+  gurgu-b2  the upper lava gallery, a hairpin: its north reach runs west from the east landing, bends at the west
+            landing and comes back east as the south reach; four lava streams cross the reaches from wall to wall,
+            each with one ford of bare stone; the south reach's east stair goes on down to B3's north gallery, the
+            west stair at the bend drops into B3's sealed forge; six blind side cuts and a notch, each with a chest
+
+Pass S1 (S1-4c, docs/STEPS_FF1_PLAN.md 4.2): the floors at FF1's size (B1-B5: cells >= 2,802, 33+ chests, the mouth to
+the queen 302-408 steps, the clear 929-1,257), chance 8/256; blind cuts end at the new chests (consumables only).
 """
 from __future__ import annotations
 
@@ -30,69 +35,85 @@ def octagon(x0: int, y0: int, x1: int, y1: int, cut: int) -> list[tuple[int, int
 
 
 # ════════════════════════════ B1: the caldera rim ════════════════════════════
-b1 = Room("gurgu-b1", "Gurgu Volcano B1", 40, 34)
+b1 = Room("gurgu-b1", "Gurgu Volcano B1", 58, 46)
 g = b1.g
-outer = polygon_mask(g.w, g.h, octagon(3, 8, 37, 29, 4))
-inner = polygon_mask(g.w, g.h, octagon(7, 12, 33, 25, 3))
+outer = polygon_mask(g.w, g.h, octagon(3, 6, 55, 34, 6))
+inner = polygon_mask(g.w, g.h, octagon(7, 10, 51, 30, 4))
 for y in range(g.h):
     for x in range(g.w):
         if outer[y][x] and not inner[y][x]:
             g.set(x, y, "-")                     # the rim walk round the crater (the crater stays rock)
-g.carve(19, 29, 20, 33)                          # the south flank passage, out to the overworld
-g.carve(37, 16, 38, 19)                          # the east stair's niche
-g.carve(1, 17, 2, 20)                            # the west stair's niche (one row lower: the rim is not a mirror)
-g.rect(17, 8, 20, 11, "%")                       # the lava seam across the north arc
-g.rect(30, 9, 31, 10, "%")                       # a lava weep in the north-east bend
-for x, y0, y1 in [(24, 3, 7), (10, 4, 8)]:
-    g.carve(x, y0, x, y1)                        # two north fumarole spurs (blind)
-g.carve(9, 29, 9, 31)                            # the south-west spur (blind)
+g.carve(28, 34, 29, 37)                          # the south flank passage, down from the rim ...
+g.carve(22, 37, 29, 38)                          # ... west under the crater's foot ...
+g.carve(22, 39, 23, 40)
+g.carve(22, 41, 42, 42)                          # ... and back east ...
+g.carve(41, 43, 42, 45)                          # ... out to the overworld
+g.carve(19, 37, 21, 37)                          # a blind niche at the passage's west turn
+g.carve(43, 41, 45, 41)                          # a blind niche at its east turn
+g.carve(55, 18, 56, 21)                          # the east stair's niche
+g.carve(1, 19, 2, 22)                            # the west stair's niche (one row lower: the rim is not a mirror)
+g.rect(27, 6, 30, 11, "%", only="-")             # the lava seam across the north arc
+g.rect(45, 8, 46, 9, "%", only="-")              # a lava weep in the north-east bend
+for x, y0, y1 in [(24, 2, 6), (12, 2, 6), (40, 2, 6)]:
+    g.carve(x, y0, x, y1)                        # three north fumarole spurs (blind)
+for x, y0, y1 in [(10, 34, 41), (48, 34, 41)]:
+    g.carve(x, y0, x, y1)                        # the south-west and south-east spurs (blind)
 g.faces(2)
-b1.stairs_down(37, 17, "gurgu-b2", "arrival")
-b1.stairs_down(1, 18, "gurgu-b2", "west")
-b1.transitions += [{"x": x, "y": 33, "targetMap": "overworld", "targetEntrance": "fir_volcano"} for x in (19, 20)]
-for x in (14, 26):
-    b1.deco([["brazier"]], x, 27)
-b1.deco([["skulls"]], 5, 22)
-b1.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 33, 21)
+b1.stairs_down(55, 19, "gurgu-b2", "arrival")
+b1.stairs_down(1, 20, "gurgu-b2", "west")
+b1.transitions += [{"x": x, "y": 45, "targetMap": "overworld", "targetEntrance": "fir_volcano"} for x in (41, 42)]
+for x in (20, 38):
+    b1.deco([["brazier"]], x, 32)
+b1.deco([["skulls"]], 5, 25)
+b1.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 52, 24)
 b1.npcs += [
-    chest("rim_north", "ether", "an Ether", 24, 3),
-    chest("rim_northwest_gauntlet", "silver_gauntlet", "a Silver Gauntlet", 10, 4),
-    chest("rim_southwest", "phoenix_down", "a Phoenix Down", 9, 31),
+    chest("rim_north", "ether", "an Ether", 24, 2),
+    chest("rim_northwest_gauntlet", "silver_gauntlet", "a Silver Gauntlet", 12, 2),
+    chest("rim_southwest", "phoenix_down", "a Phoenix Down", 10, 41),
+    chest("rim_northeast", "hi_potion", "a Hi-Potion", 40, 2),              # pass S1 (S1-4c): FF1's size, more chests
+    chest("rim_southeast", "soft", "a Soft", 48, 41),
+    chest("flank_west", "potion", "a Potion", 19, 37),
+    chest("flank_east", "antidote", "an Antidote", 45, 41),
 ]
 b1.write("Gurgu Volcano B1: the caldera rim, walked round a sheer crater; stairs down on its east and west sides.",
-         {"arrival": [19, 31], "down": [36, 18], "west": [3, 19]}, table=UPPER, bg="fire_temple", script=SCRIPT)
+         {"arrival": [41, 43], "down": [54, 20], "west": [3, 21]}, table=UPPER, bg="fire_temple", script=SCRIPT)
 
 # ════════════════════════════ B2: the upper lava gallery ════════════════════════════
-b2 = Room("gurgu-b2", "Gurgu Volcano B2", 48, 26)
+b2 = Room("gurgu-b2", "Gurgu Volcano B2", 64, 34)
 g = b2.g
-g.carve(3, 10, 23, 14)                           # the gallery's west reach
-g.carve(22, 12, 44, 16)                          # its east reach, a step lower
-g.carve(37, 6, 40, 11)                           # the east landing (from B1's east stair)
-g.carve(5, 6, 8, 9)                              # the west landing (from B1's west stair)
-g.carve(42, 17, 43, 20)                          # the stair down to B3's north gallery
-g.carve(4, 15, 5, 19)                            # the stair down into B3's forge
-g.rect(15, 10, 16, 14, "%")                      # the west lava stream, across the gallery's full height ...
-g.rect(15, 12, 16, 12, "-")                      # ... but for a ford of bare stone in its middle
-g.rect(30, 12, 31, 16, "%")                      # the east lava stream ...
-g.rect(30, 14, 31, 14, "-")                      # ... and its ford
-for x, y0, y1 in [(18, 5, 9), (27, 5, 11)]:
-    g.carve(x, y0, x, y1)                        # two north side cuts (blind)
-for x, y0, y1 in [(12, 15, 21), (34, 17, 22)]:
-    g.carve(x, y0, x, y1)                        # two south side cuts (blind)
+g.carve(4, 11, 57, 14)                           # the gallery's north reach, west from the east landing ...
+g.carve(4, 15, 9, 19)                            # ... round its west bend ...
+g.carve(4, 20, 57, 24)                           # ... and its south reach, back east
+g.carve(54, 6, 57, 10)                           # the east landing (from B1's east stair)
+g.carve(5, 6, 8, 10)                             # the west landing (from B1's west stair)
+g.carve(58, 22, 59, 26)                          # the stair down to B3's north gallery
+g.carve(5, 25, 6, 29)                            # the stair down into B3's forge
+for x, ford, y0, y1 in [(24, 12, 11, 14), (40, 13, 11, 14), (20, 22, 20, 24), (36, 21, 20, 24)]:
+    g.rect(x, y0, x + 1, y1, "%")                # four lava streams across the reaches, wall to wall ...
+    g.rect(x, ford, x + 1, ford, "-")            # ... each with one ford of bare stone
+for x, y0, y1 in [(18, 2, 10), (30, 2, 10), (46, 2, 10)]:
+    g.carve(x, y0, x, y1)                        # three north side cuts (blind)
+for x, y0, y1 in [(14, 25, 31), (30, 25, 31), (46, 25, 31)]:
+    g.carve(x, y0, x, y1)                        # three south side cuts (blind)
+g.carve(2, 17, 3, 17)                            # a blind notch in the west bend
 g.faces(2)
-b2.stairs_up(38, 4, "gurgu-b1", "down")
+b2.stairs_up(55, 4, "gurgu-b1", "down")
 b2.stairs_up(6, 4, "gurgu-b1", "west")
-b2.stairs_down(42, 19, "gurgu-b3", "arrival")
-b2.stairs_down(4, 18, "gurgu-b3", "forge")
-for x in (10, 36):
-    b2.deco([["brazier"]], x, 10 if x < 22 else 12)
+b2.stairs_down(58, 25, "gurgu-b3", "arrival")
+b2.stairs_down(5, 28, "gurgu-b3", "forge")
+b2.deco([["brazier"]], 12, 11)
+b2.deco([["brazier"]], 50, 20)
 b2.npcs += [
-    chest("gallery_north_west", "hi_potion", "a Hi-Potion", 18, 5),
-    chest("gallery_north_east", "opal_helm", "an Opal Helm", 27, 5),
-    chest("gallery_south_west", "cabin", "a Cabin", 12, 21),
-    chest("gallery_south_east", "ether", "an Ether", 34, 22),
+    chest("gallery_north_west", "hi_potion", "a Hi-Potion", 18, 2),
+    chest("gallery_north_east", "opal_helm", "an Opal Helm", 46, 2),
+    chest("gallery_south_west", "cabin", "a Cabin", 14, 31),
+    chest("gallery_south_east", "ether", "an Ether", 46, 31),
+    chest("gallery_north_mid", "potion", "a Potion", 30, 2),                 # pass S1 (S1-4c): FF1's size, more chests
+    chest("gallery_south_mid", "phoenix_down", "a Phoenix Down", 30, 31),
+    chest("gallery_bend", "soft", "a Soft", 2, 17),
 ]
-b2.write("Gurgu Volcano B2: the upper lava gallery, west to east; two lava streams, each with one stone ford, cross it.",
-         {"arrival": [38, 7], "west": [6, 7], "down": [42, 18], "forge": [4, 17]}, table=UPPER, bg="fire_temple",
+b2.write("Gurgu Volcano B2: the upper lava gallery, a hairpin west and back east; four lava streams, each with one "
+         "stone ford, cross it.",
+         {"arrival": [55, 7], "west": [6, 7], "down": [58, 24], "forge": [5, 27]}, table=UPPER, bg="fire_temple",
          script=SCRIPT)
 print("gurgu-b1, gurgu-b2 written")

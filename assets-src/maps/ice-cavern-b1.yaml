@@ -38,193 +38,220 @@ materials:
     sat: 0.6
     shade: 0.55
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFFFFFWW
-  WWFFFFFFFWWWWWFFFFFFFFFFFFWWWWFFFFFFFFWW
-  WWFFFFFFFWWWWWFFFFFFFFFFFFWWWW++++++++WW
-  WW-------WWFFF------------WWWW++++++++WW
-  WW---≈≈≈-WWFFF------------WWWW++++++++WW
-  WW---≈≈≈-WW___------------WWWW++++++++WW
-  WW---≈≈≈-WWWWW------------WWWW++++++++WW
-  WW-------WWWWW------------WWWW++++++++WW
-  WW-------WWWWWWWWWW--WWWWWWWWW++++++++WW
-  WW-------WWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WW-------WWWWWWWWWW--WWWWWWWWWFFFFFFFFWW
-  WWWWW--WWWWWWWWWWWW--WWWWWWWWWFFFFFFFFWW
-  WWWWW--WWWWWFFFFFFF--FFFFFFFWW--------WW
-  WWWWW--FFFWWFFFFFFF--FFFFFFFWW--------WW
-  WWWWW--FFFWW----------------WW--≈≈≈≈--WW
-  WWWWW--___WW----------------WW--≈≈≈≈--WW
-  WWWWW--WWWWW----------------WW--≈≈≈≈--WW
-  WWWWW--WWWWW----------------WW--≈≈≈≈--WW
-  WWWWW--FFFFF----------------WW--≈≈≈≈--WW
-  WWWWW--FFFFF----------------WW--------WW
-  WWWWW-----------------------WW--------WW
-  WWWWW-----------------------FF--------WW
-  WWWWWWWWWWWW----------------FF--------WW
-  WWFFFFFFFWWW---++++++++++--------WWW_WWW
-  WWFFFFFFFWWW---++++++++++--------WWW_WWW
-  WW+++++++WWW---++++++++++---WWWWWWWW_WWW
-  WW+++++++WWW---++++++++++---WWWWWWWW_WWW
-  WW+++++++WWW----------------WWWWWWWW_WWW
-  WW+++++++WWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WW+++++++WWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WW+++++++WWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWFFFFFFFFFFFFWWWWWWWWWWWWWWWWFFFFFW
+  WWWWWWWWWWWWWWFFFFFFFFFFFFWWWWWWWWWWWWWWWWFFFFFW
+  WWWWWWWWWWWWFW------------WWWWWWWWWWWWWWWW+++++W
+  WWWWWWWWWWWWFW------------WWWWWWWWWWWWWWWW+++++W
+  WWWWWWWWWWFF_F------------WWWWWWWWWWWWWWWW+++++W
+  WWWWWWWWWWFF_F------------WWWWWWWWWWWWWWWW+++++W
+  WWWWWWWWWW----------------WWWWWWWWWWWWWWWW+++++W
+  WWWWWWWWWW----------------WWWWWWWWWWWWWWWW+++++W
+  WWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW+++++W
+  WWWWWWWWWW--FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
+  WWWWWWWWWW--FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
+  WWWWWWWWWW--------------------------------__WWWW
+  WWWWWWWWWW--------------------------------WWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
+  WWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFFFFFFFFFF--WWWWWW
+  WWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFFFFFFFFFF--WWWWWW
+  WWWWWWWWWWWWWWWWWWW-----------------------WWWWWW
+  WWWWWWWWWWWWWWWWWWW-----------------------WWWWWW
+  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWW--FFFFFFWWWWWWWWW
+  WWWWWWWWWWWWFFFFFFF--FFFFFFFWWW--FFFFFFWWWWWWWWW
+  WWFFFFFFWWWWFFFFFFF--FFFFFFFWWW--------WWWWWWWWW
+  WWFFFFFFWWWW----------------WWW--------WWWWWWWWW
+  WW------WWWW----------------WWW--≈≈≈≈--WWWWWWWWW
+  WW--≈≈≈-FFFF----------------WWW--≈≈≈≈--WWWWWWWWW
+  WW--≈≈≈-FFFF----------------WWW--≈≈≈≈--WWWWWWWWW
+  WW--≈≈≈---------------------WWW--≈≈≈≈--WWWWWWWWW
+  WW--------------------------WWW--≈≈≈≈--FFFWWWWWW
+  WW------FFWW----------------WWW--------FFFWWWWWW
+  WW------FFWW----------------WWW--------___WWWWWW
+  WW------__WW---++++++++++---WWW--------WWWWWWWWW
+  WW------WWWW---++++++++++---WWWWWWWWWWWWWWWWWWWW
+  WWFFFFFFWWWW---++++++++++---WWWWWWWWWWWWWWWWWWWW
+  WWFFFFFFWWWW---++++++++++---WWWWWWWWWWWWWWWWWWWW
+  WW++++++WWWW----------------WWWWWWWWWWWWWWWWWWWW
+  WW++++++WWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WW++++++WWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WW++++++WWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [19, 31]
-  down: [19, 7]
-  pocket_w: [6, 27]
-  pocket_e: [32, 5]
+  arrival: [19, 37]
+  down: [20, 5]
+  pocket_w: [6, 35]
+  pocket_e: [43, 6]
 objects:
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 19
-  y: 5
+  x: 20
+  y: 3
   walkable_rows: [0]
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
   x: 3
-  y: 27
+  y: 35
   walkable_rows: [0]
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 35
-  y: 4
+  x: 44
+  y: 3
   walkable_rows: [0]
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
   x: 14
-  y: 17
+  y: 24
   style: snow
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
-  x: 24
-  y: 17
+  x: 25
+  y: 24
   style: snow
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
   x: 14
-  y: 21
+  y: 28
   style: snow
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
-  x: 24
-  y: 21
+  x: 25
+  y: 28
   style: snow
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
   x: 17
-  y: 19
+  y: 26
   style: snow
 - type: deco
   parts:
   - [tpillar_top]
   - [tpillar_bottom]
   x: 22
-  y: 19
+  y: 26
   style: snow
 - type: deco
   parts:
   - [ice_floe_icon_0_0, ice_floe_icon_0_1]
   - [ice_floe_icon_1_0, ice_floe_icon_1_1]
-  x: 3
-  y: 9
+  x: 2
+  y: 28
 - type: deco
   parts:
   - [ice_floe_icon_0_0, ice_floe_icon_0_1]
   - [ice_floe_icon_1_0, ice_floe_icon_1_1]
-  x: 31
-  y: 21
+  x: 37
+  y: 22
 - type: deco
   parts:
   - [ice_floe_icon_0_0, ice_floe_icon_0_1]
   - [ice_floe_icon_1_0, ice_floe_icon_1_1]
-  x: 6
-  y: 29
+  x: 23
+  y: 5
 - type: deco
   parts:
   - [skulls]
-  x: 25
-  y: 5
+  x: 15
+  y: 2
 - type: deco
   parts:
   - [fallen_l, fallen_r]
   x: 12
-  y: 27
+  y: 33
 - type: deco
   parts:
   - [ar_ice_pillar_0_0]
   - [ar_ice_pillar_1_0]
-  x: 4
-  y: 3
+  x: 12
+  y: 10
   on_wall: true
 - type: deco
   parts:
   - [ar_frozen_knight_0_0]
   - [ar_frozen_knight_1_0]
-  x: 31
-  y: 12
+  x: 37
+  y: 16
   on_wall: true
 - type: deco
   parts:
   - [ar_ice_shards_0_0]
-  x: 13
-  y: 24
+  x: 19
+  y: 28
 - type: deco
   parts:
   - [ar_ice_block_0_0]
   x: 17
-  y: 5
+  y: 6
 - type: deco
   parts:
   - [ar_skeleton_slumped_0_0]
-  x: 26
-  y: 26
+  x: 32
+  y: 29
 npcs:
 - id: chest_fir_d2_b1_grotto_sword
   sprite: chest
-  x: 2
-  y: 4
+  x: 7
+  y: 28
   chestItem: flame_sword
   chestFlag: CHEST_FIR_D2_B1_GROTTO_SWORD
   dialog: [You found a Flame Sword!]
 - id: chest_fir_d2_b1_pool
   sprite: chest
-  x: 37
-  y: 13
+  x: 33
+  y: 21
   chestItem: ether
   chestFlag: CHEST_FIR_D2_B1_POOL
   dialog: [You found an Ether!]
 - id: chest_fir_d2_b1_pocket
   sprite: chest
-  x: 2
-  y: 31
+  x: 7
+  y: 37
   chestItem: cabin
   chestFlag: CHEST_FIR_D2_B1_POCKET
   dialog: [You found a Cabin!]
+- id: chest_fir_d2_b1_alcove
+  sprite: chest
+  x: 12
+  y: 4
+  chestItem: soft
+  chestFlag: CHEST_FIR_D2_B1_ALCOVE
+  dialog: [You found a Soft!]
+- id: chest_fir_d2_b1_notch
+  sprite: chest
+  x: 43
+  y: 11
+  chestItem: potion
+  chestFlag: CHEST_FIR_D2_B1_NOTCH
+  dialog: [You found a Potion!]
+- id: chest_fir_d2_b1_pocket_east
+  sprite: chest
+  x: 46
+  y: 8
+  chestItem: hi_potion
+  chestFlag: CHEST_FIR_D2_B1_POCKET_EAST
+  dialog: [You found a Hi-Potion!]
 - id: fir_d2_cutter
   sprite: farmer
   tint: '#c8dcec'
-  x: 17
-  y: 26
+  x: 18
+  y: 33
   dialog:
   - condition: EVIL_EYE_DEFEATED
     text: ['Ice-cutter Brannoc: The cold has gone out of the deep ice. You did that, didn''t you? The whole cavern sighed an hour ago, like a
@@ -234,15 +261,15 @@ npcs:
         the end of it. My father hid the last stair behind a shelf of ice on the lower floor, to keep the quarry to ourselves. Old Hesk still
         sits by it.']
 transitions:
-- {x: 19, y: 5, targetMap: ice-cavern-b2, targetEntrance: arrival}
-- {x: 20, y: 5, targetMap: ice-cavern-b2, targetEntrance: arrival}
-- {x: 3, y: 27, targetMap: ice-cavern-b2, targetEntrance: arrival}
-- {x: 4, y: 27, targetMap: ice-cavern-b2, targetEntrance: arrival}
-- {x: 35, y: 4, targetMap: ice-cavern-b2, targetEntrance: arrival}
-- {x: 36, y: 4, targetMap: ice-cavern-b2, targetEntrance: arrival}
-- {x: 19, y: 33, targetMap: overworld, targetEntrance: fir_ice}
-- {x: 20, y: 33, targetMap: overworld, targetEntrance: fir_ice}
-encounterRate: {min: 14, max: 26}
+- {x: 20, y: 3, targetMap: ice-cavern-b2, targetEntrance: arrival}
+- {x: 21, y: 3, targetMap: ice-cavern-b2, targetEntrance: arrival}
+- {x: 3, y: 35, targetMap: ice-cavern-b2, targetEntrance: arrival}
+- {x: 4, y: 35, targetMap: ice-cavern-b2, targetEntrance: arrival}
+- {x: 44, y: 3, targetMap: ice-cavern-b2, targetEntrance: arrival}
+- {x: 45, y: 3, targetMap: ice-cavern-b2, targetEntrance: arrival}
+- {x: 19, y: 39, targetMap: overworld, targetEntrance: fir_ice}
+- {x: 20, y: 39, targetMap: overworld, targetEntrance: fir_ice}
+encounterChance: 8
 encounters:
 - groups:
   - {id: winter_wolf, min: 2, max: 4}
@@ -263,6 +290,6 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: fir_ice}
 inspect:
-- x: 6
-  y: 3
+- x: 5
+  y: 22
   text: ['A waterfall hangs frozen from the roof, every ripple stopped. Behind the ice, something pale and round seems to watch you, then is gone.']

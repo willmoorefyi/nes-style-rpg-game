@@ -32,145 +32,185 @@ materials:
     from: temple_wall_top
     shade: 0.32
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWW
-  WWWWWWWWWWFWWWWWWWWWWWWWFWWWWWWWWWWWWWWW
-  WWWWWWWWWWFWWWWWWWWWWWWW-WWWWWWWWWWWWWWW
-  WWWWWWWWWW-WWWWWWWWWWWWW-WWWWWWWWWWWWWWW
-  WWWWWWWWWW-WWWWWWWWWWWWW-WWWWWWWWWWWWWWW
-  WWWWWWFFFF-FFFFFFFFFFFFF-FFFFFFFFWWWWWWW
-  WWWWWFFFFF-FFFFFFFFFFFFF-FFFFFFFFFWWWWWW
-  WWWWFF-----------%%%%------------FFWWWWW
-  WWWFF------------%%%%---------%%--FFWWWW
-  WWWF-------------%%%%---------%%---FFWWW
-  WWW--------------%%%%---------------FWWW
-  WWW------WWWWWWWWWWWWWWWWWWWWW-------WWW
-  WWW-----WWWWWWWWWWWWWWWWWWWWWWW------WWW
-  WWW----WWWWWWWWWWWWWWWWWWWWWWWWW-----FFW
-  WFF----WWWWWWWWWWWWWWWWWWWWWWWWWW----FFW
-  WFF----WWWWWWWWWWWWWWWWWWWWWWWWWW------W
-  W------WWWWWWWWWWWWWWWWWWWWWWWWWW------W
-  W------WWWWWWWWWWWWWWWWWWWWWWWWWW------W
-  W------WWWWWWWWWWWWWWWWWWWWWWWWWW------W
-  W------WWWWWWWWWWWWWWWWWWWWWWWWWF----WWW
-  WWW----FWWWWWWWWWWWWWWWWWWWWWWWFF----WWW
-  WWW----FFWWWWWWWWWWWWWWWWWWWWWFF-----WWW
-  WWW-----FFFFFFFFFFFFFFFFFFFFFFF------WWW
-  WWW------FFFFFFFFFFFFFFFFFFFFF-------WWW
-  WWW---------------------------------WWWW
-  WWWW-------------------------------WWWWW
-  WWWWW-----------------------------WWWWWW
-  WWWWWW---------------------------WWWWWWW
-  WWWWWWWWW-WWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWW-WWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWW-WWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWFWWWWWWWWWWWFWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWFWWWWWWWWWWWFWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW-WWWWWWWWWWW-WWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWW-WWWWWWWWWWW-WWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWW
+  WWWWWWWWFFFF-FFFFFFFFFFF-FFFFFFFFFFFFFFF-FFFFFFFFWWWWWWWWW
+  WWWWWWWFFFFF-FFFFFFFFFFF-FFFFFFFFFFFFFFF-FFFFFFFFFWWWWWWWW
+  WWWWWWFF-------------------%%%%------------------FFWWWWWWW
+  WWWWWFF--------------------%%%%-------------------FFWWWWWW
+  WWWWFF---------------------%%%%--------------%%----FFWWWWW
+  WWWFF----------------------%%%%--------------%%-----FFWWWW
+  WWWF------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------FFWWW
+  WWW------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------FWWW
+  WWW-----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------WWW
+  WWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-----WWW
+  WWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----FFW
+  WFF----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----FFW
+  WFF----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------W
+  W------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------W
+  W------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------W
+  W------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------W
+  W------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WWW----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWF----WWW
+  WWW----FWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFF----WWW
+  WWW----FFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFF-----WWW
+  WWW-----FFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFF------WWW
+  WWW------FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF------WWWW
+  WWWW------FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF------WWWWW
+  WWWWW-----------------------------------------------WWWWWW
+  WWWWWW---------------------------------------------WWWWWWW
+  WWWWWWW-------------------------------------------WWWWWWWW
+  WWWWWWWW-----------------------------------------WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWW-WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWWFFFFFFFFF--WWWWWWWWWWWWWWWWWW-WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWWFFFFFFFFF--WWWWWWWWWWWWWWWWWW-WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWW-----------WWWWWWWWWWWWWWWWWW-WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWWWWW--------WWWWWWWWWWWWWWWWWW-WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWWWWW--FFFFFFFFFFFFFFFFFFFFFFWW-WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWWWWW--FFFFFFFFFFFFFFFFFFFFFFWW-WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWWWWW------------------------WW-WWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWW---------------------WWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWW
 entrances:
-  arrival: [19, 31]
-  down: [36, 18]
-  west: [3, 19]
+  arrival: [41, 43]
+  down: [54, 20]
+  west: [3, 21]
 objects:
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
-  x: 37
-  y: 17
+  x: 55
+  y: 19
   walkable_rows: [0]
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
   x: 1
-  y: 18
+  y: 20
   walkable_rows: [0]
 - type: deco
   parts:
   - [brazier]
-  x: 14
-  y: 27
+  x: 20
+  y: 32
 - type: deco
   parts:
   - [brazier]
-  x: 26
-  y: 27
+  x: 38
+  y: 32
 - type: deco
   parts:
   - [skulls]
   x: 5
-  y: 22
+  y: 25
 - type: deco
   parts:
   - [tpillar_broken_top]
   - [tpillar_broken_bottom]
-  x: 33
-  y: 21
+  x: 52
+  y: 24
 - type: deco
   parts:
   - [ar_magma_mound_0_0, ar_magma_mound_0_1]
-  x: 6
+  x: 12
   y: 8
 - type: deco
   parts:
   - [ar_obsidian_spire_0_0]
   - [ar_obsidian_spire_1_0]
-  x: 36
-  y: 11
+  x: 47
+  y: 5
   on_wall: true
 - type: deco
   parts:
   - [ar_brazier_tall_0_0]
   - [ar_brazier_tall_1_0]
-  x: 9
-  y: 24
+  x: 23
+  y: 36
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 21
-  y: 6
+  x: 43
+  y: 5
   on_wall: true
 - type: deco
   parts:
   - [ar_lava_vent_0_0]
-  x: 24
-  y: 27
+  x: 47
+  y: 32
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
-  x: 35
-  y: 23
+  x: 52
+  y: 27
 npcs:
 - id: chest_rim_north
   sprite: chest
   x: 24
-  y: 3
+  y: 2
   chestItem: ether
   chestFlag: CHEST_FIR_D1_RIM_NORTH
   dialog: [You found an Ether!]
 - id: chest_rim_northwest_gauntlet
   sprite: chest
-  x: 10
-  y: 4
+  x: 12
+  y: 2
   chestItem: silver_gauntlet
   chestFlag: CHEST_FIR_D1_RIM_NORTHWEST_GAUNTLET
   dialog: [You found a Silver Gauntlet!]
 - id: chest_rim_southwest
   sprite: chest
-  x: 9
-  y: 31
+  x: 10
+  y: 41
   chestItem: phoenix_down
   chestFlag: CHEST_FIR_D1_RIM_SOUTHWEST
   dialog: [You found a Phoenix Down!]
+- id: chest_rim_northeast
+  sprite: chest
+  x: 40
+  y: 2
+  chestItem: hi_potion
+  chestFlag: CHEST_FIR_D1_RIM_NORTHEAST
+  dialog: [You found a Hi-Potion!]
+- id: chest_rim_southeast
+  sprite: chest
+  x: 48
+  y: 41
+  chestItem: soft
+  chestFlag: CHEST_FIR_D1_RIM_SOUTHEAST
+  dialog: [You found a Soft!]
+- id: chest_flank_west
+  sprite: chest
+  x: 19
+  y: 37
+  chestItem: potion
+  chestFlag: CHEST_FIR_D1_FLANK_WEST
+  dialog: [You found a Potion!]
+- id: chest_flank_east
+  sprite: chest
+  x: 45
+  y: 41
+  chestItem: antidote
+  chestFlag: CHEST_FIR_D1_FLANK_EAST
+  dialog: [You found an Antidote!]
 transitions:
-- {x: 37, y: 17, targetMap: gurgu-b2, targetEntrance: arrival}
-- {x: 38, y: 17, targetMap: gurgu-b2, targetEntrance: arrival}
-- {x: 1, y: 18, targetMap: gurgu-b2, targetEntrance: west}
-- {x: 2, y: 18, targetMap: gurgu-b2, targetEntrance: west}
-- {x: 19, y: 33, targetMap: overworld, targetEntrance: fir_volcano}
-- {x: 20, y: 33, targetMap: overworld, targetEntrance: fir_volcano}
-encounterRate: {min: 18, max: 30}
+- {x: 55, y: 19, targetMap: gurgu-b2, targetEntrance: arrival}
+- {x: 56, y: 19, targetMap: gurgu-b2, targetEntrance: arrival}
+- {x: 1, y: 20, targetMap: gurgu-b2, targetEntrance: west}
+- {x: 2, y: 20, targetMap: gurgu-b2, targetEntrance: west}
+- {x: 41, y: 45, targetMap: overworld, targetEntrance: fir_volcano}
+- {x: 42, y: 45, targetMap: overworld, targetEntrance: fir_volcano}
+encounterChance: 8
 encounters:
 - groups:
   - {id: fire_lizard, min: 1, max: 2}
@@ -197,14 +237,14 @@ hazards:
 - id: gurgu_b1_lava
   damage: 1
   rects:
-  - [17, 8, 20, 8]
-  - [17, 9, 20, 9]
-  - [30, 9, 31, 9]
-  - [17, 10, 20, 10]
-  - [30, 10, 31, 10]
-  - [17, 11, 20, 11]
+  - [27, 6, 30, 6]
+  - [27, 7, 30, 7]
+  - [27, 8, 30, 8]
+  - [45, 8, 46, 8]
+  - [27, 9, 30, 9]
+  - [45, 9, 46, 9]
 ambient:
-- {kind: flame, prop: magma_mound, x: 6, y: 8}
-- {kind: flame, prop: brazier_tall, x: 9, y: 24}
-- {kind: flame, prop: wall_torch, x: 21, y: 6}
-- {kind: flame, prop: lava_vent, x: 24, y: 27}
+- {kind: flame, prop: magma_mound, x: 12, y: 8}
+- {kind: flame, prop: brazier_tall, x: 23, y: 36}
+- {kind: flame, prop: wall_torch, x: 43, y: 5}
+- {kind: flame, prop: lava_vent, x: 47, y: 32}

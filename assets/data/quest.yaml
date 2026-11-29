@@ -443,7 +443,7 @@ stages:
     kit: w_s15
     maps: [gurgu-*]
     zones: [overworld:fir_ashlands]
-    grind: 2.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 3.0 -> 2.5
+    grind: 1.0    # pass S1-4c: FF1's Gurgu B1-B5 (8/256) re-fit 2.5 -> 1.0; S1-3: FF1's world (scale, chances, routes) re-fit 3.0 -> 2.5
     # on foot on Crescent's shore by the fir_crescent dock, the ship moored there; paddle R-volcano to the mouth,
     # then down the five floors (B2's east stair to B3's north gallery) to the queen
     entry: {map: overworld, at: fir_s_crescent_road, mode: walking, vehicles: [{type: ship, map: overworld, at: fir_s_crescent_ship}]}
@@ -467,7 +467,7 @@ stages:
     kit: w_s16
     maps: [ice-cavern-*]
     zones: [overworld:fir_tundra]
-    grind: 1.5    # NW2-BAL: 2.0 -> 1.5 (the Rime Gorge's canoe fights, D-NW2-10)
+    grind: 2.5    # pass S1-4c: FF1's Ice Cavern B1-B3 (8/256) re-fit 1.5 -> 2.5; NW2-BAL: 2.0 -> 1.5 (the Rime Gorge's canoe fights, D-NW2-10)
     # S16 needs the canoe (only a boat reaches the Rime Hollow, by R-ice), so the proofs start on foot at Crescent
     # Lake's gate with the ship at the `fir_crescent` dock; NW2: aboard the ship round the peninsula's tip to the
     # `fir_ice` dock (the Frost Shore beyond ice_neck), up R-ice's gorge to the hollow, then B1's stair, the shelf
@@ -857,6 +857,8 @@ towns:
   # === WND-T town (pass W: owned by WND-T) ===
   - id: gaia
     owner: WND-T
+    # proof (f): Gaia's price wall is 50 % of its kit's price, not 40 % (pass S1, user ruling 2026-11-29: FF1's
+    # longer dungeon walks raise the rusher's gold; questShops.WALL_SHARES); re-measured at S1-5
     maps: [gaia, gaia-*]
     opensAfter: [S17]
     bandStage: S23

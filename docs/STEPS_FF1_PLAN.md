@@ -830,3 +830,54 @@ All five dungeons `enforce: true`; `npm run travel`: 80 rows, 59 in window, 0 en
 `npm run travel` 0 enforced OUT; `quest --strict` OK; `grind-fit --check` OK; `npm run build` OK; `test:fast` 509
 files, 12,125 tests pass. Browser (`?mute=1`): `s1_earth_b1` (the mouth, the hall, a B1 battle of wights at 8/256),
 `s1_dwarf_adit` and `w_dw_hall` (the adit, the strongroom's ten chests); screenshots in `~/temp/ff-game/steps/s1-4b/`.
+
+## S1-4c result (2026-11-29, on ba3b8ced)
+
+**Gurgu Volcano** (`layouts/fire/gurgu_upper.py`, `gurgu_lower.py`, chance 8 through `gurgu_common.CHANCE`): B1 58x46
+(the caldera rim round its crater, 4 wide, entered up a doubling flank passage; the stairs on opposite sides), B2 64x34
+(the upper gallery as a hairpin: the north reach west from the east landing, the bend with the forge stair, the south
+reach back east to the stair down; four lava streams with one ford each), B3 42x46 (three reaches snaking east, west,
+east; the walled-off forge kept), B4 52x44 (the lava field's short way 74 steps, the dry way 91; two basalt shelves
+trim the open lava), B5 34x32 (a gallery east and back west along the court's north wall; the queen (14, 22), her
+altar and the `nonLoadBearing` cell unchanged). Every old chest, stair, NPC, inspect cell and hazard kept and moved with
+its room; 22 new chests (consumables only), 7 / 7 / 10 / 10 / 5 per floor. Cells 3,165 (>= 2,802), chests 39 (>= 33),
+story 358 (302-408), clear 1,094 (929-1,257).
+
+**Ice Cavern** (`layouts/fire/ice_b1.py` .. `ice_b3.py`, chance 8 through `ice_common.CHANCE`): B1 48x40 (the cutters'
+road winds from the pillar hall to the stair chamber, the pool branch off the road, the grotto west of the hall; both
+pockets kept), B2 44x38 (the safe necks at opposite ends, the south ridge's west and the north ridge's east, so the safe
+way snakes the field; 16 neck and 7 loose cracks; the shelf patch (20, 7) and Hesk kept), B3 40x44 (a new south-west
+landing and the rime steps up to the old hub; the stone (33, 4) kept). 5 new chests (6 / 5 / 4). Cells 1,704
+(>= 1,017), chests 15 (>= 14), story 274 (236-320), clear 477 (377-509). The FF1 chest rows C3 and C13 moved with
+their rooms (`ff1Chests.test.ts`). Props of `props_ar_maps.DRESS` re-placed on all 8 floors (same props, same counts).
+Both dungeons `enforce: true`; `npm run travel`: 80 rows, 65 in window, 0 enforced OUT.
+
+**Grind re-fit** (`grind-fit --fit S15,S16`): S15 2.5 -> 1.0 (the Ashen Queen L22.17, base 22.03; start gold -2.3 %;
+1.0 is the floor, so the queen sits +0.13 over the base), S16 1.5 -> 2.5 (the Evil Eye L24.60, base 24.59; -2.3 %).
+Every later stage within 0.11 of its base. `--check` OK.
+
+**Price wall (user ruling 2026-11-29, "option 2")**: the rushing curve walks the story only, so FF1's longer Gurgu
+and Ice Cavern walks raised the gold at Gaia from 110,284 (base) to 119,560, over 40 % of Gaia's kit (116,396).
+Gaia's share in proof (f) is now 50 % (`questShops.WALL_SHARES`, noted in `quest.yaml`); Crescent keeps 40 % (9,883 of
+78,670). Re-measured at S1-5. `quest --strict` OK (c: 934,509 states; (f) `gaia 119560/290990`). No gate row or
+`nonLoadBearing` changed (no `--mutate`).
+
+**Tests and data**: chest counts in `fir_d1_sites` / `fir_d2_ice`, B1's ring cells, the B4 hazard figures (91 vs 74),
+`ff1Chests` C3 / C13; the `ar_gurgu` spawn; scenarios `s1_gurgu_b1`, `s1_ice_b1`.
+
+**Gates**: the five layout scripts re-run byte-equal; `build_map.py` and `--check-determinism` on the 8 maps (B1 and B4
+again after the trims); `npm run travel` 0 enforced OUT; `quest --strict` OK; `grind-fit --check` OK; `npm run build`
+OK; the touched tests (14 files, 251 tests) and `nonLoadBearingCells`; `test:fast` 510 files, 12,236 tests pass (2
+workers). Browser (`?mute=1`): `s1_gurgu_b1` (the mouth, the flank passage, its lit brazier and niche chest) and
+`s1_ice_b1` (the pillar hall, Brannoc); screenshots in `~/temp/ff-game/steps/s1-4c/`. AGENTS.md: the balance-guardrails
+standing rule (user, 2026-11-29) under Test Patterns.
+
+## S1 decisions log
+
+Standing rule (user, 2026-11-29): balance guardrails never block a tranche; each one that trips is relaxed minimally or
+re-baselined with its measured value, logged here and reported at the end.
+
+| Tranche | What tripped | Measured | Done | Why |
+|---|---|---|---|---|
+| S1-4c | proof (f), Gaia's price wall (40 %) | 119,560 G vs 116,396 | share 50 % (user ruling, option 2) | FF1's story walks in Gurgu and the Ice Cavern; the rushing curve walks the story only |
+| S1-4c | S15 at the grind floor 1.0 | the queen L22.17 (base 22.03, +0.13) | kept | inside ±0.5; Gurgu at FF1's size is surplus, no grind below 1.0 |

@@ -2,7 +2,8 @@
 
   python3 -I assets-src/tools/layouts/fire/ice_b3.py && python3 -I assets-src/tools/build_map.py ice-cavern-b3
 
-The stair from B2's hidden hall comes down in the south-west. Two ways lead to the vault in the north-east: north up
+The stair from B2's hidden hall comes down in the far south-west; the rime steps wind up from its landing to the hub
+where two ways part (pass S1-4c: FF1's length). Two ways lead to the vault in the north-east: north up
 the gallery of the frozen watchers (ice-bound figures in a row of whitened pillars) and east along its upper passage;
 or east along the long south gut to the sump hall, then north up the rime stair. Between them lies the mirror pool,
 joined to both. The vault holds the floating stone on its plinth; touching it wakes the eye, its warden and two
@@ -18,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ice_b1 import NOTE  # noqa: E402
 from ice_common import DONE, Floor, chest  # noqa: E402
 
-W, H = 40, 34
+W, H = 40, 44
 STONE = (33, 4)                          # the levistone on its plinth: touching it wakes the eye
 GUARD = ["evil_eye", "ice_gigas", "dark_wizard", "dark_wizard"]
 
@@ -26,7 +27,13 @@ GUARD = ["evil_eye", "ice_gigas", "dark_wizard", "dark_wizard"]
 def build() -> Floor:
     f = Floor("ice-cavern-b3", "Ice Cavern B3", W, H)
     g = f.g
-    g.rect(2, 26, 12, 29, "-")           # the landing (the stair from B2)
+    g.rect(2, 38, 10, 41, "-")           # the landing (the stair from B2)
+    # pass S1 (S1-4c): FF1's length; the rime steps wind up from the landing to the old ice-cutters' hub
+    g.rect(11, 39, 22, 40, "-")
+    g.rect(21, 34, 22, 38, "-")
+    g.rect(13, 34, 22, 35, "-")
+    g.rect(11, 30, 12, 35, "-")
+    g.rect(2, 26, 12, 29, "-")           # the hub, where the two ways part
     g.rect(5, 10, 7, 25, "-")            # the gallery of the frozen watchers, south to north
     g.rect(2, 3, 13, 9, "+")             # its north hall, glazed with sheet ice
     g.rect(2, 1, 3, 2, "_")              # a snow-filled cleft above it (a dead end)
@@ -44,13 +51,13 @@ def build() -> Floor:
     g.rect(29, 2, 37, 6, "+")            # its glazed dais
     g.rect(38, 8, 38, 8, "-")            # a niche in the vault's east wall (a dead end; frost floor, FX-D P3-04)
     g.faces(2)
-    f.stairs_up(9, 24, "ice-cavern-b2", "down")              # back up to B2's hidden hall
+    f.stairs_up(4, 36, "ice-cavern-b2", "down")              # back up to B2's hidden hall
     for y in (11, 14, 20, 23):           # the watchers stand along the gallery's east side
         f.pillar(7, y)
     for x, y in ((28, 3), (36, 3), (28, 8), (36, 8)):
         f.pillar(x, y)
     f.deco([["altar_l", "altar_r"]], 32, 3)                  # the plinth; the stone NPC hangs before it
-    f.floe(11, 28)
+    f.floe(2, 28)
     f.floe(16, 19)
     f.deco([["skulls"]], 4, 5)
     f.deco([["fallen_l", "fallen_r"]], 22, 27)
@@ -58,6 +65,7 @@ def build() -> Floor:
         chest("b3_cleft", "opal_helm", "an Opal Helm", 2, 1),
         chest("b3_drain", "phoenix_down", "a Phoenix Down", 20, 32),
         chest("b3_niche_gauntlet", "silver_gauntlet", "a Silver Gauntlet", 38, 8),
+        chest("b3_landing", "hi_potion", "a Hi-Potion", 10, 41),     # pass S1 (S1-4c): FF1's size, more chests
         {"id": "fir_d2_stone", "sprite": "chest", "tint": "#b8d8ff", "x": STONE[0], "y": STONE[1],
          "hideIf": DONE,
          "dialog": ["On the plinth a grey stone the size of a fist hangs a finger's width above the ice, turning "
@@ -76,7 +84,7 @@ def main() -> None:
                  "message": "As your fingers close on the stone, the dais groans. Out of the vault's dark roof sinks "
                             "a great eye ringed with stalks, and the frost giant who keeps it steps out of the wall."}
     print(f.write("b3", "Ice Cavern B3: the eye's vault lies north-east of the landing; two ways lead there.\n" + NOTE,
-                  {"arrival": [9, 27], "boss": [33, 8]},
+                  {"arrival": [4, 39], "boss": [33, 8]},
                   extra={"canSave": False, "inspect": inspect, "scriptedEncounters": [encounter]}))
 
 

@@ -46,24 +46,24 @@ ground: |
   WWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWWW
   WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WFFF++++++++++++++++++++++++++++++++++++WWWW
-  W___++++++++%++++FF+++++++++++++++++++++WWWW
-  WWWW+++++++++++++FF++++++++%++++++++++++WWWW
-  WWWW++++++++++++++++++++++++++++++++++++WWWW
-  WWWWF++FFFFFFFFFFFFF%%FFFWWWFFFFFF++FFFFWWWW
-  WWWWF++FFFFFFFFFFFFF%%FFFWWWFFFFFF++FFFFFFFW
-  WWWW+++++++++++++++++++++FFF++++++++++++FFFW
-  WWWW+++++FF+++%++++++++++FFF+%++++++++++___W
-  WWWW+++++FF++++%++++++++++++++++++++++++WWWW
-  WWWW++++++++++++++++++++++++++++++++++++WWWW
-  WWWWFFFFFF%%FFFFFFFFFF++FFFFFFFFFFFF%%FFWWWW
-  WWWWFFFFFF%%FFFFFFFFFF++FFFFFFFFFFFF%%FFWWWW
-  WFFF++++++++++++++++++++++++++++++++++++WWWW
-  WFFF+++++++++++++++++++++++++++%+WW+++++WWWW
-  W___++++%++++++++++++++++++++++++FF+++++WWWW
-  WWWW+++++++++++++++++++++++++++++FF+++++WWWW
-  WWWW++++++++++++++++++++++++++++++++++++WWWW
+  WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW
+  WWWW+++++++++++++++++++++++%++++++++++++FFFW
+  WWWW++++++++++FF++++++++++++++++++++++++___W
+  WWWW++++++++++FF++++++++++++++++++++++++WWWW
+  WWWW+++++++++++++++++++++++++++++%++++++WWWW
+  WWWWF%%FFFFFFFFFFFFF%%FFFWWWFFFFFFFFFF++WWWW
+  WWWWF%%FFFFFFFFFFFFF%%FFFWWWFFFFFFFFFF++FFFW
+  WWWW+++++++++++%+++++++++FFF++++++++++++FFFW
+  WWWW++++++FF+++++++++++++FFF++++++++++++___W
+  WWWW++++++FF++++++++++++++++++++++++++++WWWW
+  WWWW+++++++++++++++++++++++++%++++++++++WWWW
+  WWWW++FFFF%%FFFFFFFFFF%%FFFFFFFFFFFFFFFFWWWW
+  WWWW++FFFF%%FFFFFFFFFF%%FFFFFFFFFFFFFFFFWWWW
+  WFFF+++++++++%++++++++++++++++++++++++++WWWW
+  WFFF+++++++++++++++++++++++++++++WW+++++WWWW
+  W___+++++++++++++++++++++++++++++FF+++++WWWW
+  WWWW+++++%+++++++++++++++++++++++FF+++++WWWW
+  WWWW++++++++%+++++++++++++++++++++++++++WWWW
   WWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -99,8 +99,8 @@ objects:
   parts:
   - [ice_floe_icon_0_0, ice_floe_icon_0_1]
   - [ice_floe_icon_1_0, ice_floe_icon_1_1]
-  x: 6
-  y: 16
+  x: 7
+  y: 10
 - type: deco
   parts:
   - [ice_floe_icon_0_0, ice_floe_icon_0_1]
@@ -111,8 +111,8 @@ objects:
   parts:
   - [ice_floe_icon_0_0, ice_floe_icon_0_1]
   - [ice_floe_icon_1_0, ice_floe_icon_1_1]
-  x: 37
-  y: 10
+  x: 10
+  y: 22
 - type: deco
   parts:
   - [tpillar_top]
@@ -137,29 +137,29 @@ objects:
   - [ar_ice_spire_0_0]
   - [ar_ice_spire_1_0]
   x: 18
-  y: 1
+  y: 30
   on_wall: true
 - type: deco
   parts:
   - [ar_frozen_knight_0_0]
   - [ar_frozen_knight_1_0]
-  x: 13
+  x: 26
   y: 30
   on_wall: true
 - type: deco
   parts:
   - [ar_ice_shards_0_0]
   x: 26
-  y: 32
+  y: 33
 - type: deco
   parts:
   - [ar_ice_block_0_0]
   x: 19
-  y: 32
+  y: 33
 npcs:
 - id: chest_fir_d2_b2_alcove
   sprite: chest
-  x: 1
+  x: 42
   y: 10
   chestItem: phoenix_down
   chestFlag: CHEST_FIR_D2_B2_ALCOVE
@@ -185,6 +185,13 @@ npcs:
   chestItem: ice_brand
   chestFlag: CHEST_FIR_D2_B2_HALL
   dialog: [You found an Ice Brand!]
+- id: chest_fir_d2_b2_arrival
+  sprite: chest
+  x: 13
+  y: 31
+  chestItem: potion
+  chestFlag: CHEST_FIR_D2_B2_ARRIVAL
+  dialog: [You found a Potion!]
 - id: fir_d2_hesk
   sprite: old_man
   tint: '#d8e8f4'
@@ -205,22 +212,26 @@ transitions:
 - {x: 21, y: 13, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
 - {x: 20, y: 14, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
 - {x: 21, y: 14, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+- {x: 5, y: 13, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+- {x: 6, y: 13, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+- {x: 5, y: 14, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+- {x: 6, y: 14, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+- {x: 22, y: 19, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
+- {x: 23, y: 19, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
+- {x: 22, y: 20, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
+- {x: 23, y: 20, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
 - {x: 10, y: 19, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
 - {x: 11, y: 19, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
 - {x: 10, y: 20, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
 - {x: 11, y: 20, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
-- {x: 36, y: 19, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
-- {x: 37, y: 19, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
-- {x: 36, y: 20, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
-- {x: 37, y: 20, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
-- {x: 14, y: 16, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
-- {x: 15, y: 17, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
-- {x: 29, y: 16, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
-- {x: 12, y: 10, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
-- {x: 27, y: 11, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
-- {x: 8, y: 23, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
-- {x: 31, y: 22, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
-encounterRate: {min: 14, max: 26}
+- {x: 9, y: 24, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+- {x: 13, y: 21, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+- {x: 15, y: 15, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+- {x: 29, y: 18, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
+- {x: 33, y: 12, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
+- {x: 27, y: 9, targetMap: ice-cavern-b1, targetEntrance: pocket_e}
+- {x: 12, y: 25, targetMap: ice-cavern-b1, targetEntrance: pocket_w}
+encounterChance: 8
 encounters:
 - groups:
   - {id: remorazz, min: 1, max: 2}

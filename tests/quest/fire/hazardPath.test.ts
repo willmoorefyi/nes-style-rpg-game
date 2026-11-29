@@ -75,7 +75,7 @@ describe('FIR-D1: Gurgu Volcano keeps a hazard-free route (WORLD 4.0.2)', () => 
     });
   }
 
-  it('gurgu-b4: the short way crosses the lava, the dry way is longer (measured 74 vs 57 steps)', () => {
+  it('gurgu-b4: the short way crosses the lava, the dry way is longer (measured 91 vs 74 steps at S1-4c)', () => {
     const m = FLOORS[3];
     const cells = m.transitions.filter((t) => t.targetMap === 'gurgu-b5').map((t) => `${t.x},${t.y}`);
     const all = near(steps(m, m.entrances!.arrival, false), cells);

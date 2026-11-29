@@ -4,7 +4,7 @@
  * off from the hall and reached only by B2's cracked ice (one-way pits), each with a stair back down to B2's arrival;
  * B2's way down lies behind the ice shelf, which opens (the patch `fir_d2_shelf`) only on FIR_D2_SHELF, the flag Hesk's
  * cutscene sets; a safe way round the cracks reaches the shelf; B3's vault lies north-east of the arrival; chests
- * 3 / 4 / 3 and none cuts off a way on; the levistone comes only from the eye's postVictoryCutscene; then the S16 walk
+ * 6 / 5 / 4 (pass S1's S1-4c, FF1's size) and none cuts off a way on; the levistone comes only from the eye's postVictoryCutscene; then the S16 walk
  * and proofs (a)-(c) in assume mode (`--stage S16`; (b) withholds the canoe).
  */
 import { describe, expect, it } from 'vitest';
@@ -83,9 +83,9 @@ describe('FIR-D2: the Ice Cavern floors', () => {
     expect(deadEnds(b3)).toBeGreaterThanOrEqual(2);
   });
 
-  it('chests: B1 3, B2 4, B3 3, all CHEST_FIR_D2_*; none cuts off a way on from any arrival', () => {
+  it('chests: B1 6, B2 5, B3 4, all CHEST_FIR_D2_*; none cuts off a way on from any arrival', () => {
     const chests = (m: MapData) => m.npcs.filter((n) => n.chestItem);
-    expect([b1, b2, b3].map((m) => chests(m).length)).toEqual([3, 4, 3]);
+    expect([b1, b2, b3].map((m) => chests(m).length)).toEqual([6, 5, 4]);
     for (const m of [b1, b2, b3]) for (const c of chests(m)) expect(c.chestFlag).toMatch(/^CHEST_FIR_D2_/);
     for (const m of [b1, b2, b3]) for (const e of Object.keys(m.entrances ?? {})) {
       const open = distances(m, at(m, e), SHELF, new Set(), false);

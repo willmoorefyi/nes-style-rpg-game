@@ -35,7 +35,7 @@ LEGEND = ("legend: W ice rock  F ice face  - frost floor  + sheet ice  % cracked
 EXIT = {"map": "overworld", "entrance": "fir_ice"}
 DONE = "EVIL_EYE_DEFEATED"
 SHELF = "FIR_D2_SHELF"
-RATE = {"min": 14, "max": 26}
+CHANCE = 8                               # pass S1 (S1-4c): FF1's dungeon chance, 8/256
 BACKDROP = {"default": "ice_cave"}
 FROST = "snow"                           # the part style that whitens a pillar or a floe
 
@@ -89,7 +89,7 @@ class Floor(BaseRoom):
         self.deco(landmark_parts("ice_floe"), x, y)   # LM-INT: no frost style (the art is ice); solid, as the placeholder
 
     def write(self, table: str, header: str, entrances: dict, extra: dict | None = None, roots: list | None = None):
-        quiet = {"encounterRate": RATE, "encounters": TABLES[table], "battleBackgrounds": BACKDROP,
+        quiet = {"encounterChance": CHANCE, "encounters": TABLES[table], "battleBackgrounds": BACKDROP,
                  **({} if roots else {"no_static_chokepoints": True}),
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
         return super().write(header, entrances, kits=KITS, mats=MATS, trim=None, quiet=quiet,
