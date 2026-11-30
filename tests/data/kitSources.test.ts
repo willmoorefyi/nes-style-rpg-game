@@ -18,6 +18,7 @@ import { slotOf } from '../../src/entities/EquipmentRules.js';
 import type { ItemData, MapData, ShopData } from '../../src/types/index.js';
 import type { QuestData } from '../../src/types/quest.js';
 import { loadRealRegistries } from '../helpers/realData.js';
+import { roomAt } from '../../src/scenes/exploration/roomState.js';
 
 interface Row { gear: string[]; found?: string[]; spells: string[] }
 const KITS = parse(readFileSync('assets/data/kits.yaml', 'utf-8')) as Record<string, Record<string, Row>>;
@@ -50,11 +51,19 @@ function before(a: ItemData, b: ItemData): boolean {
 const soldUpTo = (band: number): string[] => SHOPS.filter((s) => (s.type === 'weapon' || s.type === 'armor')
   && TOWN_BAND[s.id.slice(0, s.id.lastIndexOf('_'))] <= band).flatMap((s) => s.inventory);
 
-function chestsByMap(): Map<string, string[]> {
-  const out = new Map<string, string[]>();
+/** PT3-R2: a chest is `{item, key}`, `key` the item a locked room's door asks for (its keyItemGates entry on a door
+ *  cell of the room the chest stands in), else null. */
+interface Chest { item: string; key: string | null }
+function chestsByMap(): Map<string, Chest[]> {
+  const out = new Map<string, Chest[]>();
   for (const f of readdirSync('assets/maps/ai').filter((x) => x.endsWith('.yaml') && x !== 'index.yaml')) {
     const m = parse(readFileSync(`assets/maps/ai/${f}`, 'utf-8')) as MapData;
-    out.set(m.id, (m.npcs ?? []).flatMap((n) => (n.chestItem ? [n.chestItem] : [])));
+    const lockOf = (c: { x: number; y: number }): string | null => {
+      const room = roomAt(m.rooms, c);
+      const gate = room?.doors.map((d) => (m.keyItemGates ?? []).find((g) => g.x === d.x && g.y === d.y)).find((g) => g);
+      return gate?.requiredItem ?? null;
+    };
+    out.set(m.id, (m.npcs ?? []).flatMap((n) => (n.chestItem ? [{ item: n.chestItem, key: lockOf(n) }] : [])));
   }
   return out;
 }
@@ -71,12 +80,18 @@ function ancestors(id: string): Set<string> {
   }
   return out;
 }
-/** The chest pool of a stage: chest items on the maps of the stage and its ancestors, with their counts. */
+/** The chest pool of a stage: chest items on the maps of the stage and its ancestors, with their counts; a chest in a
+ *  locked room (PT3-R2, the Mystic Key rooms) counts only once the stage or an ancestor grants the door's key. */
 function pool(stage: string): Map<string, number> {
   const out = new Map<string, number>();
-  for (const a of ancestors(stage)) {
+  const anc = ancestors(stage);
+  const held = new Set([...anc].flatMap((a) => STAGES.get(a)?.grants.items ?? []));
+  for (const a of anc) {
     const pats = (STAGES.get(a)?.maps ?? []).map(glob);
-    for (const [map, items] of CHESTS) if (pats.some((r) => r.test(map))) for (const i of items) out.set(i, (out.get(i) ?? 0) + 1);
+    for (const [map, chests] of CHESTS) {
+      if (!pats.some((r) => r.test(map))) continue;
+      for (const c of chests) if (!c.key || held.has(c.key)) out.set(c.item, (out.get(c.item) ?? 0) + 1);
+    }
   }
   return out;
 }

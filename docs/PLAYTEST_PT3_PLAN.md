@@ -239,10 +239,10 @@ Cave B3 3, Dwarf Cave's big locked room 9).**
 |---|---|---|---|---|---|---|---|---|
 | L1 | temple-of-fiends | treasury | [13,11,16,11] | (14,12) | Y (the CG-2 gate) | chest_were_sword, chest_rune_sword (N) | exists: at [14,12] (S0) | ToF 1F, the locked room (Were Sword, Rune Sword, Soft) |
 | L2 | cornelia-castle | treasury vault (re-carve, D-PT3R-5) | [39,19,41,21], [40,22,40,22] | (40,23) | Y | chest_treasury_cabin -> (39,19), chest_treasury_phoenix -> (41,19) (Y) | at [40,23] (S0) | Corneria Castle 1F, the locked treasury (6 chests, the TNT among them) |
-| L3 | elfheim-castle | vault room (re-carve, D-PT3R-6) | [19,4,22,7], [20,8,20,8] | (20,9) | Y (load-bearing: S9's TNT, GT-10) | none; the stair down to `elfheim-vault` (3 chests) moves inside | none (load-bearing) | Elf Castle, the locked treasury (4 chests) |
+| L3 | elfheim-castle | vault room (re-carve, D-PT3R-6, D-PT3R-18) | [19,4,22,7], [20,8,20,8] | (20,9) | Y (load-bearing: S9's TNT, GT-10) | none; the stair down to `elfheim-vault` (3 chests) moves inside, to (21-22, 6) | none (load-bearing) | Elf Castle, the locked treasury (4 chests) |
 | L4 | western-keep-2f | reliquary | [4,3,4,4] | (4,5) | Y | chest_reliquary (gold_armlet) (N) | at [4,5] (S6) | Northwest Castle, the locked room (Falchion, Power Staff, Iron Gauntlet) |
 | L5 | western-keep-2f | armoury | [29,3,29,4] | (29,5) | Y | chest_armoury (N) | at [29,5] (S6) | as L4 (the keep is symmetrical: FF1's one room is our two niches) |
-| L6 | marsh-cave-b3 | vault and embalmers' room | [23,12,29,15], [30,13,31,14], [32,4,37,14] | (26,16) | Y | chest_elf_d_b3_vault (N) | at [26,16] (S5) | Marsh Cave B3, the locked door at the bottom (3 chests) |
+| L6 | marsh-cave-b3 | vault and embalmers' room | [23,12,29,15], [30,13,31,14], [32,4,37,14], [26,16,26,16] | (26,17) | Y | chest_elf_d_b3_vault (N) | at [26,17] (S5) | Marsh Cave B3, the locked door at the bottom (3 chests) |
 | L7 | dwarf-hall | strongroom | [39,14,42,21] | (38,17), (38,18) | Y | chest_ert_o_hall_1 .. _10, chest_ert_o_hall_dragon_sword (N) | at [38,17], [38,18] (S10) | Dwarf Cave, the big locked room (9 chests, the Dragon Sword) |
 
 **FF1's unlocked door rooms (36 rooms on 18 maps).** FF1 has door rooms in the Temple of Fiends, Corneria Castle,

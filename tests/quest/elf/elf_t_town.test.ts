@@ -14,6 +14,7 @@ import type { MapData, MapNPC } from '../../../src/types/index.js';
 import { baseTerrain, gateCheck, npcOutcome, terrainAllows, type FieldState } from '../../../src/systems/fieldRules.js';
 import { validateMapData } from '../../../src/core/schemaValidation.js';
 import { canonRows } from '../questMaps.js';
+import { roomAt } from '../../../src/scenes/exploration/roomState.js';
 
 const load = (id: string): MapData => validateMapData(parse(readFileSync(`assets/maps/ai/${id}.yaml`, 'utf-8'))) as MapData;
 const town = load('elfheim');
@@ -133,10 +134,13 @@ describe('Elfheim: the prince and the vault (S8, S9)', () => {
     expect(steps.filter((s) => s.type === 'warp').map((s) => s.map)).toEqual(['elfheim-castle-chamber']);
   });
 
-  it('the vault stair is behind a permanent living gate that opens to the Mystic Key (GT-10)', () => {
+  it('the vault stair is in the vault room, behind its door\'s permanent living gate (the Mystic Key, GT-10; PT3-R2 L3)', () => {
     const stair = castle.transitions.filter((t) => t.targetMap === 'elfheim-vault');
     const gates = castle.keyItemGates ?? [];
-    expect(gates.map((g) => [g.x, g.y]).sort()).toEqual(stair.map((t) => [t.x, t.y]).sort());
+    const room = (castle.rooms ?? []).find((r) => r.id === 'vault');
+    expect(room).toBeDefined();
+    expect(gates.map((g) => [g.x, g.y]).sort()).toEqual(room!.doors.map((d) => [d.x, d.y]).sort());
+    for (const t of stair) expect(roomAt([room!], t)?.id, `${t.x},${t.y}`).toBe('vault');
     for (const g of gates) {
       expect(g).toMatchObject({ requiredItem: 'mystic_key', permanent: true, flag: 'ELF_T_VAULT_OPEN' });
       expect(gateCheck(g, state(['PRINCE_AWAKE'])).open).toBe(false);

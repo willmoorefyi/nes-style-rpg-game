@@ -12,7 +12,8 @@ import type { MapData } from '../../src/types/index.js';
 import { roomAt } from '../../src/scenes/exploration/roomState.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const BUILT = ['L1', 'U1', 'U2', 'U3', 'U4'];   // PT3-R1: the Temple of Fiends
+const BUILT = ['L1', 'U1', 'U2', 'U3', 'U4',    // PT3-R1: the Temple of Fiends
+  'L2', 'L3', 'L4', 'L5', 'L6', 'L7'];             // PT3-R2: the other Mystic Key rooms
 
 interface Row { id: string; map: string; rects: number[][]; doors: number[][]; locked: boolean; chests: string[] }
 
