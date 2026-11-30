@@ -49,7 +49,7 @@ src/
 │                   #   InputManager, AudioManager, GameFlags, schemaValidation
 ├── battle/         # Combat: BattleStateMachine, SpellExecutor, DamageFormula, Elements,
 │                   #   StatusEffects, BattleCommands, TurnOrder, EnemyAI, AIBehavior,
-│                   #   BasicAI, BossAI
+│                   #   BossAI
 ├── scenes/         # All scenes: Exploration, Battle, FieldMenu, Status, Equip, Item,
 │                   #   Shop, MagicShop, Inn, Save, Load, GameOver, FieldMagic, FieldOrder
 │   └── battle/     # Decomposed battle scene modules:
@@ -57,7 +57,7 @@ src/
 │                   #   BattleFieldTargeting, BattleAnimationController, battleMessageUtils
 ├── systems/        # Game systems: EncounterSystem, EncounterTable, MapLoader,
 │                   #   MapTransition, DialogManager, BattleTrigger, SaveManager,
-│                   #   NPCInteraction, ItemEffects, KeyItemGateSystem,
+│                   #   NPCInteraction, ItemEffects,
 │                   #   ClassUpgradeSystem, VehicleManager, CutsceneManager,
 │                   #   CutsceneRegistry
 ├── entities/       # Game objects: Character, Inventory, PartyManager, PlayerController,
