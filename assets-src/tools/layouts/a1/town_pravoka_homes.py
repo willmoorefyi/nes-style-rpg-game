@@ -47,7 +47,7 @@ def build() -> list[Path]:
     r.wall([["torch"]], 4, 1)
     r.wall([["potion_shelf"]], 7, 1)
     for y in (4, 6):
-        r.tall("bed", 1, y)
+        r.long_bed(1, y)
     r.one("table", 9, 3)
     r.one("orb_white", 10, 3)                         # the lighthouse lens, taken down for polishing
     r.one("plant", 10, 8)
@@ -115,7 +115,7 @@ def build() -> list[Path]:
     r.one("table", 3, 4)
     r.one("table", 4, 4)
     r.one("table", 5, 4)
-    r.tall("bed", 8, 2)
+    r.long_bed(8, 2)
     r.thing("barrel", 1, 6)
     r.one("plant", 8, 6)
     r.npc("netmaker", "villager_f", 4, 3, said(
@@ -169,7 +169,7 @@ def build() -> list[Path]:
     g.faces(1)
     r.fireplace(6, 0)
     r.wall([["window_in"]], 2, 1)
-    r.tall("bed", 1, 2)
+    r.long_bed(1, 2)
     for (x, y) in [(9, 2), (9, 3), (8, 2), (9, 6), (1, 6), (2, 6)]:
         r.thing("barrel", x, y)
     r.one("table", 5, 4)

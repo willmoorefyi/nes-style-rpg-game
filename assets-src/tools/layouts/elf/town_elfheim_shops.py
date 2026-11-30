@@ -134,8 +134,8 @@ def build() -> list[Path]:
     g.faces(2)
     r.fireplace(5, 1)
     for x in (10, 12):
-        r.tall("bed", x, 3)
-    r.tall("bed", 10, 6)
+        r.long_bed(x, 3)
+    r.long_bed(10, 6)
     r.one("table", 7, 3)
     r.one("plant", 12, 9)
     r.staff(1, 3, 4, 4)

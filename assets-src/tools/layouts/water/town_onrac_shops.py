@@ -128,8 +128,8 @@ def build() -> list[Path]:
     g.faces(2)
     r.fireplace(5, 1)
     r.wall([["window_in"]], 2, 1)
-    for (x, y) in [(9, 3), (11, 3), (9, 6), (12, 6)]:
-        r.tall("bed", x, y)
+    for (x, y) in [(9, 3), (11, 3), (10, 6), (12, 6)]:     # PT3-B2: (10, 6) clears the inner doorway
+        r.long_bed(x, y)
     r.one("table", 6, 5)
     r.thing("barrel", 1, 8)
     r.staff(1, 3, 3, 4)

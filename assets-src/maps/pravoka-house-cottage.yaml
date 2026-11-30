@@ -44,20 +44,16 @@ objects:
   on_wall: true
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 6
   y: 2
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 8
   y: 2
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
   - [table]

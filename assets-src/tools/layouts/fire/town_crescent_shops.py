@@ -159,7 +159,7 @@ def build() -> list[Path]:
     r.open_exit("+")
     g.faces(2)
     for x in (2, 4, 6, 8):
-        r.tall("bed", x, 3)
+        r.long_bed(x, 3)
     r.wall([["window_in"]], 5, 1)
     r.wall([["window_in"]], 10, 1)
     r.one("table", 2, 8)

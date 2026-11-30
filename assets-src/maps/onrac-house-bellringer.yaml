@@ -66,12 +66,10 @@ objects:
   y: 5
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 9
   y: 3
-  offset: [0, -38]
-  collide: alpha
 - {type: barrel, x: 1, y: 7}
 npcs:
 - id: onrac_bellringer

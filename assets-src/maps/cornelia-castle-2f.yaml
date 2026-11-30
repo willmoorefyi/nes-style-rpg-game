@@ -267,12 +267,10 @@ objects:
   y: 8
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 2
   y: 6
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
   - [desk]

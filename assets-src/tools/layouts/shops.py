@@ -138,7 +138,7 @@ def build() -> list[Path]:
     r.open_exit("+")
     g.faces(2)
     for x in (1, 3, 5, 7):
-        r.tall("bed", x, 3)
+        r.long_bed(x, 3)
     r.wall([["window_in"]], 2, 1)
     r.wall([["window_in"]], 6, 1)
     r.one("plant", 10, 3)

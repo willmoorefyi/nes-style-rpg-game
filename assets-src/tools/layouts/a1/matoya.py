@@ -76,7 +76,7 @@ def build() -> Path:
     r.wall([["torch"]], 11 + OX, 1)
     r.tall("bookshelf", 3 + OX, 4)
     r.tall("bookshelf", 14 + OX, 4)
-    r.tall("bed", 16 + OX, 5)
+    r.long_bed(16 + OX, 5)
     r.deco([["table"]], 11 + OX, 5)
     r.deco([["orb_white"]], 6 + OX, 3)
     for x, y in ((12, 4), (2, 9), (3, 10), (16, 8)):

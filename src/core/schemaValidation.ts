@@ -209,6 +209,10 @@ export function validateMapData(data: unknown): MapData {
     assertNumber(`MapData.npcs[${i}].x`, n.x);
     assertNumber(`MapData.npcs[${i}].y`, n.y);
     assertString(`MapData.npcs[${i}].sprite`, n.sprite);
+    // PT3-B3: `sprite: none` is a talk-only target (nothing drawn): nothing to walk about or to tint
+    if (n.sprite === 'none' && (n.wander === true || n.tint !== undefined)) {
+      throw new ValidationError(`MapData.npcs[${i}] (${String(n.id)}): a sprite: none NPC may not wander or take a tint`);
+    }
     assertArray(`MapData.npcs[${i}].dialog`, n.dialog);
     if (n.cutscene !== undefined) {
       assertObject(`MapData.npcs[${i}].cutscene`, n.cutscene);

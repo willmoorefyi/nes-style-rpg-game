@@ -311,20 +311,26 @@ describe('Cornelia second pass (R4a)', () => {
     }
   });
 
-  it('beds and bookshelves on the floor stand against the wall and block only their art (M5)', () => {
+  it('bookshelves stand against the wall and block only their art (M5); beds are full length (PT3-B2)', () => {
     let n = 0;
     for (const id of INTERIORS) {
       const col = new CollisionMap(compiled(id));
       for (const o of placed(id)) {
         const top = o.parts?.[0]?.[0];
-        if (o.on_wall || (top !== 'bed_top' && top !== 'bookshelf_top')) continue;
+        expect(top, `${id} (${o.x}, ${o.y}): the 1-cell bed is gone (PT3-B2)`).not.toBe('bed_top');
+        if (top === 'bed_long_top') {      // PT3-B2: unlifted, blocking both its cells
+          n++;
+          expect(o.offset ?? [0, 0], `${id} bed (${o.x}, ${o.y})`).toEqual([0, 0]);
+          for (const y of [o.y, o.y + 1]) expect(col.isWalkable(o.x, y, walk), `${id} bed cell (${o.x}, ${y})`).toBe(false);
+          continue;
+        }
+        if (o.on_wall || top !== 'bookshelf_top') continue;
         n++;
         expect(o.collide, `${id} ${top} (${o.x}, ${o.y})`).toBe('alpha');
         expect(o.offset?.[1] ?? 0, `${id} ${top} (${o.x}, ${o.y})`).toBeLessThan(0);
-        if (top === 'bed_top') expect(col.isWalkable(o.x, o.y + 1, walk), `${id} below the bed (${o.x}, ${o.y})`).toBe(true);
       }
     }
-    expect(n).toBe(19);                    // + 16 in the castle (castleLayout): the 35 of M5
+    expect(n).toBe(19);                    // beds and bookshelves; + 16 in the castle (castleLayout): the 35 of M5
   });
 
   it('every gate passage has a turret on both sides (M7)', () => {

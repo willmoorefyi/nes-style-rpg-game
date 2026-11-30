@@ -113,7 +113,7 @@ def build() -> list[Path]:
     r.open_exit("-")
     g.faces(2)
     for x in (6, 8, 10):
-        r.tall("bed", x, 3)
+        r.long_bed(x, 3)
     r.wall([["potion_shelf"]], 2, 1)
     r.one("orb_white", 1, 7)
     r.one("table", 3, 3)
@@ -164,7 +164,7 @@ def build() -> list[Path]:
     r.one("map_table_l", 6, 3)
     r.one("map_table_r", 7, 3)
     r.wall([["weapon_rack"]], 9, 1)
-    r.tall("bed", 10, 5)
+    r.long_bed(10, 5)
     r.thing("barrel", 1, 7)
     r.npc("elfheim_hedge_warden", "elf_guard", 6, 5, talk(
         ["This map shows the ring as it was planted, nine hundred years ago. It's half again as thick now.",

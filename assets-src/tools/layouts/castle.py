@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Room as BaseRoom  # noqa: E402
+from castle_rooms import dress_barracks, dress_treasury  # noqa: E402
 
 KITS = ["castle", "interior", "town"]
 CASTLE_MATS = {"floor_stone": "marble", "in_wall_face": "castle_wall_in",
@@ -84,16 +85,7 @@ for x in (16, 27):
     f1.wall([["tapestry"]], x, 1)
 f1.wall([["banner"]], 21, 1)
 f1.wall([["banner"]], 22, 1)
-# barracks
-for x in (3, 5, 7):
-    f1.tall("bed", x, 4)
-for x in (3, 6):
-    f1.wall([["weapon_rack"]], x, 2)
-f1.wall([["torch"]], 9, 2)
-for (x, y) in [(11, 6), (11, 9)]:
-    f1.deco([["armor_stand"]], x, y)
-for (x, y, t) in [(2, 14, "barrel"), (3, 14, "crate"), (2, 13, "barrel")]:
-    f1.objects.append({"type": t, "x": x, "y": y})
+dress_barracks(f1)                       # barracks (castle_rooms.py)
 # banquet hall
 f1.deco([["fireplace_0_0", "fireplace_0_1"], ["fireplace_1_0", "fireplace_1_1"]], 4, 17, on_wall=True)
 f1.wall([["tapestry"]], 7, 17)
@@ -112,21 +104,7 @@ for (x, y) in [(35, 9), (38, 9), (35, 12)]:
 f1.deco([["orb_white"]], 41, 14)
 f1.deco([["plant"]], 32, 14)
 f1.deco([["globe"]], 38, 12)                 # castle/kit_stairs_lib
-# treasury, with the stair down to the cellar
-f1.wall([["banner"]], 34, 17)
-f1.wall([["torch"]], 39, 17)
-f1.stairs_down(39, 28, "cornelia-castle-cellar", "stairs")
-for (x, y, t) in [(32, 30, "crate"), (33, 30, "barrel"), (41, 19, "crate"), (41, 20, "barrel")]:
-    f1.objects.append({"type": t, "x": x, "y": y})
-f1.deco([["armor_stand"]], 32, 19)
-f1.deco([["armor_stand"]], 33, 19)
-f1.wall([["weapon_rack"]], 35, 17)          # not 37: that cell is in the library doorway (CA-4)
-f1.wall([["weapon_rack"]], 40, 17)
-for (x, y) in [(32, 21), (32, 22)]:          # CA-4: clear of the doorway from the hall at (32, 25-26)
-    f1.objects.append({"type": "barrel", "x": x, "y": y})
-# CA-7: the gold heap and the crown on its cushion, between the two chests (castle/kit_stairs_lib)
-f1.deco([["gold_heap"]], 36, 22)
-f1.deco([["crown_cushion"]], 38, 22)
+dress_treasury(f1)                       # treasury, with the stair down to the cellar (castle_rooms.py)
 
 f1.npcs += [
     {"id": "hall_guard_w", "sprite": "guard", "x": 19, "y": 30, "dialog": ["Welcome to Cornelia Castle.",
@@ -214,7 +192,7 @@ for (x, y) in [(13, 24), (30, 24), (13, 14), (30, 14)]:
 for (x, y) in [(12, 6), (31, 6), (12, 25), (31, 25), (18, 25), (25, 25), (19, 8), (20, 8), (23, 8), (24, 8)]:
     f2.deco([["plant"]], x, y)
 # the princess's chamber
-f2.tall("bed", 2, 6)
+f2.long_bed(2, 6)
 f2.deco([["desk"]], 9, 6)
 f2.tall("bookshelf", 10, 6)
 f2.deco([["plant"]], 4, 6)

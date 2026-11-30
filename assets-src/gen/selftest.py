@@ -260,6 +260,11 @@ def test_style_lock() -> None:
             check(SRo.revived_ok(meta, GEN.CACHE), f"{meta['character']} {meta['sheet']}: revived from "
                                                    f"{meta['revived_from']}, cache/{meta['cache_key']} present")
             continue
+        if meta.get("backend") == "offline":               # PT3-B1: built offline from approved sheets (bed_long.py)
+            why = SRo_.offline_ok(meta)
+            check(why is None, f"{meta['character']} {meta['sheet']}: backend offline, {meta.get('tool')} rebuilds "
+                               f"byte for byte {why or ''}")
+            continue
         if meta.get("backend") == "user" and meta.get("vehicle"):   # PT: the user-rendered ship end views
             from gen import field_user as FU
             why = FU.user_check(meta)

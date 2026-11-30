@@ -54,8 +54,8 @@ def build() -> list[Path]:
     r.one("table", 4, 5)
     r.one("plant", 1, 3)
     r.thing("barrel", 6, 3)
-    r.tall("bed", 8, 3)
-    r.tall("bed", 11, 3)
+    r.long_bed(8, 3)
+    r.long_bed(11, 3)
     r.tall("bookshelf", 10, 3)
     r.one("plant", 11, 8)
     r.npc("mother", "villager_f", 5, 7, [

@@ -10,8 +10,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 MAPS = ROOT / "assets-src" / "maps"
-# M5: 96 minus the art height (approved/interior/furniture.json prop_px: bed 32x58, bookshelf 41x69), native px
-TALL_TOP = {"bed": 38, "bookshelf": 27}
+# M5: 96 minus the art height (approved/interior/furniture.json prop_px: bookshelf 41x69), native px; the bed's 38
+# went with PT3-B2 (beds are Room.long_bed now)
+TALL_TOP = {"bookshelf": 27}
 
 
 class Grid:
@@ -86,8 +87,13 @@ class Room:
     def tall(self, part, x, y):
         """A two-cell floor part (<part>_top over <part>_bottom). M5: the art is bottom-anchored in a 48x96 footprint
         but shorter than it, so it is lifted against the wall (TALL_TOP native px) and blocks only the cells its art
-        covers (collide: alpha): a bed blocks one cell, a bookshelf two."""
+        covers (collide: alpha): a bookshelf blocks two."""
         self.deco([[f"{part}_top"], [f"{part}_bottom"]], x, y, offset=[0, -TALL_TOP[part]], collide="alpha")
+
+    def long_bed(self, x, y):
+        """PT3-B2: the full-length bed (approved/interior/bed_long, gen/bed_long.py), its head on (x, y) and its
+        blanket on (x, y + 1); below-layer art inside its two cells (no lift, no above rows), blocking both."""
+        self.deco([["bed_long_top"], ["bed_long_bottom"]], x, y)
 
     def wall(self, parts, x, y):                       # hung on a wall face
         self.deco(parts, x, y, on_wall=True)

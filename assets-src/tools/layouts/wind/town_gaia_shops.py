@@ -133,7 +133,7 @@ def build() -> list[Path]:
     r.open_exit()
     g.faces(1)
     for (x, y) in [(10, 2), (12, 2), (10, 5), (12, 5)]:
-        r.tall("bed", x, y)
+        r.long_bed(x, y)
     r.fireplace(5, 1)
     r.deco([["banquet_l", "banquet_r"]], 5, 4)
     r.thing("barrel", 1, 8)

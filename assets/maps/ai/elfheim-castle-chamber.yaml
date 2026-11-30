@@ -9,27 +9,29 @@ art:
   chunk: 16
   below: [assets/maps/ai/elfheim-castle-chamber/below_0_0.png]
   above: [null]
+  patches: {elf_prince_bed: assets/maps/ai/elfheim-castle-chamber/patch_elf_prince_bed.png}
 entrances:
   door: [2, 6]
-collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 8, 1, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
+  prince_side: [6, 3]
+collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 1, 8, 1, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1,
+  8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1]
 npcs:
 - id: elfheim_prince
-  sprite: elf_prince
+  sprite: none
   x: 7
-  y: 4
+  y: 3
   hideIf: PRINCE_AWAKE
   requiredItem: herb
   cutscene: {id: elf_prince_wakes, onceFlag: PRINCE_AWAKE}
   dialog:
   - condition: item:herb
-    text: [The prince sleeps on his bier. The herb in your pack smells sharp enough to wake a stone. You crush a leaf beneath his nose...]
-  - text: ['The prince lies on his bier, breathing slow and deep. Nothing you say reaches him.', A faint frost of dark elf magic rimes his eyelashes.]
+    text: [The prince sleeps in his bed. The herb in your pack smells sharp enough to wake a stone. You crush a leaf beneath his nose...]
+  - text: ['The prince lies in his bed, breathing slow and deep. Nothing you say reaches him.', A faint frost of dark elf magic rimes his eyelashes.]
 - id: elfheim_prince_awake
   sprite: elf_prince
-  x: 7
-  y: 4
+  x: 8
+  y: 3
   showIf: PRINCE_AWAKE
   dialog: [The key opens the living gate below the hall. Take whatever the vault holds that helps you., 'If the dwarves of the strait still want blasting powder, there is a cask of it down there. Astos
       never found it; that is something.']
@@ -59,3 +61,10 @@ music: town
 encounterChance: 0
 encounters: []
 canSave: true
+patches:
+- id: elf_prince_bed
+  flag: PRINCE_AWAKE
+  cells:
+  - [7, 3]
+  - [7, 4]
+  terrain: 1

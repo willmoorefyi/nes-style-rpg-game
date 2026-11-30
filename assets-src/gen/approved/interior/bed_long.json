@@ -1,0 +1,299 @@
+{
+ "kit": "interior",
+ "sheet": "bed_long",
+ "backend": "offline",
+ "tool": "assets-src/gen/bed_long.py",
+ "pass": "PT3-B1",
+ "tile": 48,
+ "cells": [
+  [
+   "bed_long_top",
+   "bed_long_prince_top"
+  ],
+  [
+   "bed_long_bottom",
+   "bed_long_prince_bottom"
+  ]
+ ],
+ "sources": {
+  "furniture": {
+   "file": "approved/interior/furniture.png",
+   "sha256": "a42a076725fead39618af8467468313a6f07c1842422e91aef496d2dac246c93",
+   "json_sha256": "53e657918fe1f0ce045bbf15a0d5d2b6d739aed2b8e95f233146a3044cdf2a8e",
+   "cells": [
+    "bed_top",
+    "bed_bottom"
+   ]
+  },
+  "prince": {
+   "file": "approved/elf_prince/field.png",
+   "sha256": "5be79111c89149a787195298aea750948d15364ff53a19fc584e90f86f67e23f",
+   "json_sha256": "285a11b06b243ae19da44fff89aaa1cd28f95d28dc184e6fb7f959e7bc450294",
+   "frame": "down/stand",
+   "rows": [
+    6,
+    34
+   ],
+   "clip_x": [
+    10,
+    38
+   ],
+   "at_row": 11
+  }
+ },
+ "method": "whole-row repeats of the approved bed's blanket band (kneel_seams.pick: the rows most like their neighbour doubled, spread out first); no blending, no new colour, binary alpha; below-layer pixels only, inside the two cells. Prince: his down-stand head composited onto the pillow above the sheet's turnover, cream sheet rows under his neck, the body bump in the blanket's own ramp.",
+ "height": 88,
+ "rows": [
+  8,
+  95
+ ],
+ "bed_long": {
+  "blanket_band": [
+   62,
+   77
+  ],
+  "blanket_rows": [
+   62,
+   62,
+   62,
+   63,
+   63,
+   63,
+   64,
+   64,
+   64,
+   65,
+   65,
+   65,
+   66,
+   66,
+   66,
+   67,
+   67,
+   67,
+   68,
+   68,
+   68,
+   69,
+   69,
+   69,
+   69,
+   70,
+   70,
+   70,
+   71,
+   71,
+   71,
+   71,
+   72,
+   72,
+   72,
+   73,
+   73,
+   73,
+   74,
+   74,
+   74,
+   75,
+   75,
+   75,
+   76
+  ]
+ },
+ "bed_long_prince": {
+  "blanket_band": [
+   62,
+   77
+  ],
+  "blanket_rows": [
+   62,
+   62,
+   63,
+   63,
+   64,
+   64,
+   65,
+   65,
+   65,
+   66,
+   66,
+   67,
+   67,
+   67,
+   68,
+   68,
+   69,
+   69,
+   69,
+   70,
+   70,
+   71,
+   71,
+   71,
+   72,
+   72,
+   72,
+   73,
+   73,
+   74,
+   74,
+   75,
+   75,
+   76
+  ],
+  "sheet_row": 58,
+  "sheet_rows": 11,
+  "turnover_row": 38,
+  "bump": {
+   "rows": [
+    44,
+    77
+   ],
+   "cx": 23.5,
+   "top": 1,
+   "bottom": 34,
+   "rx": 10.5
+  },
+  "ramp": [
+   [
+    107,
+    24,
+    41
+   ],
+   [
+    140,
+    41,
+    49
+   ],
+   [
+    181,
+    57,
+    66
+   ],
+   [
+    189,
+    66,
+    66
+   ]
+  ],
+  "eyes": {
+   "pass": "PT3-B3",
+   "skin_from": [
+    20,
+    25
+   ],
+   "lash_from": [
+    18,
+    22
+   ],
+   "skin": [
+    [
+     19,
+     21
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     27,
+     21
+    ],
+    [
+     28,
+     21
+    ],
+    [
+     29,
+     21
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     27,
+     22
+    ],
+    [
+     28,
+     22
+    ],
+    [
+     29,
+     22
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     27,
+     23
+    ],
+    [
+     28,
+     23
+    ],
+    [
+     29,
+     23
+    ]
+   ],
+   "lash": [
+    [
+     18,
+     22
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     30,
+     22
+    ],
+    [
+     29,
+     23
+    ],
+    [
+     28,
+     23
+    ],
+    [
+     27,
+     23
+    ]
+   ]
+  }
+ }
+}

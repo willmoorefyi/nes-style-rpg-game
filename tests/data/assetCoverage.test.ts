@@ -1,6 +1,7 @@
 import { BATTLE_POSES } from '../../src/rendering/CharacterAtlas.js';
 import { BOSS_FRAMES, FRAME_FALLBACK, FRAME_SOURCE, MONSTER_FRAMES, isOrbitFrame, resolveFrame, type MonsterFrame } from '../../src/scenes/battle/enemyChoreography.js';
 import { KNEEL_FRAMES, isKneelFrame } from '../../src/scenes/battle/kneelChoreography.js';
+import { npcDrawsSprite } from '../../src/entities/NPC.js';
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
@@ -58,7 +59,8 @@ const manifest = JSON.parse(readFileSync(join(assets, 'data/audio-manifest.json'
 const mapNpcSprites = readdirSync(join(assets, 'maps'))
   .filter((f) => f.endsWith('.yaml'))
   .flatMap((f) => readYaml<{ npcs?: Array<{ sprite: string }> }>(`maps/${f}`).npcs ?? [])
-  .map((n) => n.sprite);
+  .map((n) => n.sprite)
+  .filter(npcDrawsSprite); // PT3-B3: `sprite: none` (a talk-only NPC) draws nothing
 /**
  * GAP-10 (W1-B): the NPCs of the compiled 2x maps (assets/maps/ai, what the game plays) and of their sources
  * (assets-src/maps, which the region tranches write). New NPC kinds reuse an existing field sheet plus a `tint`.
@@ -83,7 +85,7 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
       expect(atlas.sheets[sprite]).toBeDefined();
     });
 
-    it.each([...new Set(compiledNpcs.map((n) => n.sprite))])('compiled-map NPC sprite "%s" has a 2x field sheet', (sprite) => {
+    it.each([...new Set(compiledNpcs.map((n) => n.sprite).filter(npcDrawsSprite))])('compiled-map NPC sprite "%s" has a 2x field sheet', (sprite) => {
       expect(fieldAiAtlas.sheets[sprite] ?? fieldAiAtlas.sheets[fieldAiAtlas.fallbacks?.[sprite] ?? '']).toBeDefined();
     });
 
@@ -171,7 +173,8 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
       const sprites = readdirSync(join(assets, 'maps/ai'))
         .filter((f) => f.endsWith('.yaml') && f !== 'index.yaml')
         .flatMap((f) => readYaml<{ npcs?: Array<{ sprite: string }> }>(`maps/ai/${f}`).npcs ?? [])
-        .map((n) => n.sprite);
+        .map((n) => n.sprite)
+        .filter(npcDrawsSprite); // PT3-B3: `sprite: none` draws nothing
       for (const sp of new Set(sprites)) {
         expect(sp in meta!.sheets || sp in atlas.sheets, sp).toBe(true);
       }

@@ -37,36 +37,28 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 1
   y: 3
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
-  x: 3
+  - [bed_long_top]
+  - [bed_long_bottom]
+  x: 2
   y: 3
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
-  x: 9
+  - [bed_long_top]
+  - [bed_long_bottom]
+  x: 10
   y: 3
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 11
   y: 3
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
   - [window_in]

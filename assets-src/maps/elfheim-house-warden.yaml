@@ -67,12 +67,10 @@ objects:
   on_wall: true
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 10
   y: 5
-  offset: [0, -38]
-  collide: alpha
 - {type: barrel, x: 1, y: 7}
 npcs:
 - id: elfheim_hedge_warden

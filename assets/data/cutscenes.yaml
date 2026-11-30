@@ -209,11 +209,12 @@
       duration: 500
     - type: set_flag
       flag: PRINCE_AWAKE
-    # the warp reloads the chamber behind the fade, so the woken prince (showIf PRINCE_AWAKE) stands by his bier
+    # the warp reloads the chamber behind the fade, so the woken prince (showIf PRINCE_AWAKE) stands beside the empty
+    # bed (PT3-B3: the bed's PRINCE_AWAKE patch), at (8, 3); the party faces him from the cell below
     - type: warp
       map: elfheim-castle-chamber
-      x: 7
-      y: 5
+      x: 8
+      y: 4
       facing: up
     - type: wait
       duration: 400
