@@ -221,6 +221,112 @@ voyage stages (S2, S4, S10, S14, ...); under the standing rule, any guardrail th
 - Previews: `?mute=1&scenario=pt3_temple_room` (outside and inside the treasury), `pt3_castle_treasury`,
   `pt3_marsh_b3_room`, `pt3_sea_shrine_room`.
 
+### R1 table (D0)
+
+Derived 2026-11-30 from FF1's public treasure lists and dungeon maps (RPGClassics' FF1 shrine: "Treasure lists and
+locations", which marks the locked chests (L), and its floor maps; facts only) against our compiled sources
+(`assets-src/maps/<id>.yaml`), with a dead-end-chamber scan (a chamber of 2x2-walkable cells reached by one opening of
+at most 2 cells) as the candidate list. Rects are inclusive interior cells `[x0, y0, x1, y1]`; a door is the opening
+cell on the rect's border or just outside it (the door cell counts as inside, R1). Two door cells = a double door
+(D-PT3R-3). "Locked" = a `mystic_key` gate on every door cell (`permanent: false`, but the Elfheim vault keeps its
+`permanent: true` + `ELF_T_VAULT_OPEN`). Chests: ids as compiled; "moved" only where a re-carve moves them. NLB = the
+`nonLoadBearing` row the stage needs (`{map, kind: gate, at}` on the stage whose `maps` hold the map).
+
+**FF1's Mystic Key rooms (7 rooms on 6 maps; FF1: Corneria Castle 6 (L), ToF 3, Elf Castle 4, Northwest Castle 3, Marsh
+Cave B3 3, Dwarf Cave's big locked room 9).**
+
+| # | map | room | rects | doors | locked | chests inside (moved) | NLB (stage) | FF1 source |
+|---|---|---|---|---|---|---|---|---|
+| L1 | temple-of-fiends | treasury | [13,11,16,11] | (14,12) | Y (the CG-2 gate) | chest_were_sword, chest_rune_sword (N) | exists: at [14,12] (S0) | ToF 1F, the locked room (Were Sword, Rune Sword, Soft) |
+| L2 | cornelia-castle | treasury vault (re-carve, D-PT3R-5) | [39,19,41,21], [40,22,40,22] | (40,23) | Y | chest_treasury_cabin -> (39,19), chest_treasury_phoenix -> (41,19) (Y) | at [40,23] (S0) | Corneria Castle 1F, the locked treasury (6 chests, the TNT among them) |
+| L3 | elfheim-castle | vault room (re-carve, D-PT3R-6) | [19,4,22,7], [20,8,20,8] | (20,9) | Y (load-bearing: S9's TNT, GT-10) | none; the stair down to `elfheim-vault` (3 chests) moves inside | none (load-bearing) | Elf Castle, the locked treasury (4 chests) |
+| L4 | western-keep-2f | reliquary | [4,3,4,4] | (4,5) | Y | chest_reliquary (gold_armlet) (N) | at [4,5] (S6) | Northwest Castle, the locked room (Falchion, Power Staff, Iron Gauntlet) |
+| L5 | western-keep-2f | armoury | [29,3,29,4] | (29,5) | Y | chest_armoury (N) | at [29,5] (S6) | as L4 (the keep is symmetrical: FF1's one room is our two niches) |
+| L6 | marsh-cave-b3 | vault and embalmers' room | [23,12,29,15], [30,13,31,14], [32,4,37,14] | (26,16) | Y | chest_elf_d_b3_vault (N) | at [26,16] (S5) | Marsh Cave B3, the locked door at the bottom (3 chests) |
+| L7 | dwarf-hall | strongroom | [39,14,42,21] | (38,17), (38,18) | Y | chest_ert_o_hall_1 .. _10, chest_ert_o_hall_dragon_sword (N) | at [38,17], [38,18] (S10) | Dwarf Cave, the big locked room (9 chests, the Dragon Sword) |
+
+**FF1's unlocked door rooms (36 rooms on 18 maps).** FF1 has door rooms in the Temple of Fiends, Corneria Castle,
+Marsh Cave B1-B3, the Earth Cave, the Ice Cave, the Waterfall, the Sea Shrine, the Sky Castle 1F-4F and the Temple of
+Fiends revisited (the fiends' rooms); Gurgu, the Mirage Tower and the Castle of Ordeals have none (open floors), so
+their chambers stay open.
+
+| # | map | room | rects | doors | chests inside | FF1 source |
+|---|---|---|---|---|---|---|
+| U1 | temple-of-fiends | north-west room | [2,3,9,9] | (7,10), (8,10) | chest_potion, chest_cabin | ToF corner rooms (Cabin, Heal) |
+| U2 | temple-of-fiends | north-east room | [34,3,41,9] | (35,10), (36,10) | chest_antidote, chest_heal | ToF corner rooms |
+| U3 | temple-of-fiends | west room | [1,20,3,27] | (4,23), (4,24) | chest_cap | ToF side rooms (Cap) |
+| U4 | temple-of-fiends | east room | [40,20,42,27] | (39,23), (39,24) | chest_rapier | ToF side rooms |
+| U5 | cornelia-castle-2f | north-west room (maid) | [2,6,10,14] | (11,10), (11,11) | - | Corneria Castle's side rooms |
+| U6 | cornelia-castle-2f | north-east room (tower guard) | [33,6,41,14] | (32,10), (32,11) | - | as U5 |
+| U7 | cornelia-castle-2f | south-west room (court mage) | [2,18,10,25] | (11,21), (11,22) | - | as U5 |
+| U8 | cornelia-castle-2f | south-east room (chapel) | [33,18,41,25] | (32,21), (32,22) | - | as U5 |
+| U9 | marsh-cave-b1 | south room | [22,23,31,27] | (26,28) | - | Marsh B1's room (south-east) |
+| U10 | marsh-cave-b2 | eel-keepers' cell | [25,12,31,20] | (24,15), (24,16) | - | Marsh B2's rooms (B2-A / B2-B) |
+| U11 | marsh-cave-b3 | bier hall (the crown) | [2,3,13,9] | (5,10), (6,10) | elf_d_bier (the crown's bier) | Marsh B3, the crown's room |
+| U12 | marsh-cave-b3 | ossuary | [49,18,57,31] | (48,20), (48,21) | chest_elf_d_b3_ossuary | Marsh B3's grid of rooms |
+| U13 | cavern-earth-b2 | annex | [2,30,10,38] | (6,39) | chest_ert_d_b2_annex | Earth Cave B2's rooms |
+| U14 | cavern-earth-b3 | vampire's hall | [25,9,37,19] | (31,20), (32,20) | - (the vampire) | Earth Cave B3, the Vampire's room |
+| U15 | cavern-earth-b3 | ossuary | [5,34,10,37] | (6,33) | chest_ert_d_b3_ossuary | Earth Cave B3's rooms |
+| U16 | cavern-earth-b5 | lich's hall | [9,3,22,13], [23,4,26,8] | (18,14), (19,14) | - (the Lich, the altar shade) | Earth Cave B5, the Lich's room |
+| U17 | ice-cavern-b3 | landing room | [2,38,10,41] | (11,39), (11,40) | chest_fir_d2_b3_landing_armor | Ice Cave B3, the Ice Armor's room |
+| U18 | waterfall-cave | vault (the automaton) | [8,3,21,7] | (7,4), (7,5) | - (the automaton) | the Waterfall's robot room |
+| U19 | sea-shrine-b1 | elder's room | [15,10,18,12] | (16,9) | - (the elder) | Sea Shrine's rooms |
+| U20 | sea-shrine-b2 | chapter house | [11,25,24,27] | (17,24), (18,24), (22,28), (23,28) | chest_wat_d_b2_chapter_power | Sea Shrine 2's rooms |
+| U21 | sea-shrine-b2 | ossuary | [12,31,33,36], [12,37,12,38] | (22,30), (23,30) | chest_wat_d_b2_ossuary_staff | as U20 (Mage Staff) |
+| U22 | sea-shrine-b2 | infirmary | [38,12,45,30], [42,10,42,11] | (37,21), (37,22) | chest_wat_d_b2_infirmary_axe | as U20 (Light Axe) |
+| U23 | sea-shrine-b2 | refectory | [2,17,6,27], [2,28,2,29] | (7,19), (7,20) | chest_wat_d_b2_refectory | as U20 |
+| U24 | sea-shrine-b5 | south vestibule | [13,49,18,51] | (19,50), (19,51) | - | Sea Shrine B2's rooms |
+| U25 | sea-shrine-b5 | west vestibule | [2,52,7,55] | (2,51), (3,51) | - | as U24 |
+| U26 | sky-castle-1f | chandlery | [4,36,16,42] | (15,35), (16,35) | chest_chandlery_helmet, chest_chandlery_b | Sky Castle 1F, the right treasure room (Heal Helmet, Bane Sword) |
+| U27 | sky-castle-1f | loft | [23,36,36,42] | (23,35), (24,35) | chest_loft_sword, chest_loft_b | Sky Castle 1F, the left treasure room |
+| U28 | sky-castle-2f | lantern room | [36,2,43,8] | (35,5) | chest_lantern_a, chest_lantern_b | Sky Castle 2F's rooms |
+| U29 | sky-castle-3f | sealed vault | [1,22,6,27] | (2,21) | chest_adamant | Sky Castle 2F, the Adamant's room |
+| U30 | sky-castle-3f | copy room | [9,23,13,27] | (14,25) | chest_copy_room_katana | Sky Castle 3F, the left room (Katana) |
+| U31 | sky-castle-3f | instrument room | [24,23,32,27] | (23,25) | chest_instrument_cape, chest_instrument_b | Sky Castle 3F, the right room (Pro Cape) |
+| U32 | sky-castle-4f | boiler room | [24,30,40,35] | (30,29), (31,29) | chest_boiler_a, _b, _c | Sky Castle 4F's rooms |
+| U33 | past-temple-1 | lich's hall | [13,3,26,8] | (19,9), (20,9) | - (the Lich; its 4 stair cells inside) | ToF revisited, the Lich's room |
+| U34 | past-temple-2 | ashen queen's hall | [19,3,24,13] | (21,14), (22,14) | - (the queen; 2 stair cells) | ToF revisited, Kary's room |
+| U35 | past-temple-2 | cross's east room | [38,17,41,26], [30,19,37,24] | (33,25) | chest_cross_east_katana | ToF revisited, Kary's floor (Katana) |
+| U36 | past-temple-4 | well room | [14,16,19,21] | (14,15), (15,15) | - (the seraph; 2 stair cells) | ToF revisited, Tiamat's room |
+
+**Total: 43 rooms on 24 maps** (7 locked, 36 open): temple-of-fiends 5, cornelia-castle 1, cornelia-castle-2f 4,
+elfheim-castle 1, western-keep-2f 2, marsh-cave-b1 1, marsh-cave-b2 1, marsh-cave-b3 3, dwarf-hall 1, cavern-earth-b2 1,
+cavern-earth-b3 2, cavern-earth-b5 1, ice-cavern-b3 1, waterfall-cave 1, sea-shrine-b1 1, sea-shrine-b2 4,
+sea-shrine-b5 2, sky-castle-1f 2, sky-castle-2f 1, sky-castle-3f 3, sky-castle-4f 1, past-temple-1 1, past-temple-2 2,
+past-temple-4 1.
+
+**Not placed (no matching enclosed space; no re-carve):** Sea Shrine B3 / B4 (their halls are the route, each joined
+on two or more sides; only 1-wide niches hang off them), Sky Castle 5F (FF1's has none), Temple of the Past 3 / 5 (route
+halls), Earth Cave B1 / B4 and Ice Cave B1 / B2 (their chambers hold the stairs or the route, and FF1's rooms there do
+not match a chamber of ours), Elfheim castle's side rooms (the hall is one room; the chamber is `pt3-beds`'), Cornelia
+Castle 1F's wings (halls open on two corridors), every 1-wide chest niche but the keep's two (L4 / L5), and the
+Dwarves' forge, drafting room and store (homes, not FF1 rooms).
+
+**Decisions (D-PT3R).**
+- D-PT3R-1: the scope is the FF1 maps that have door rooms (above); Gurgu, the Mirage, the Citadel, the Giant's tunnel
+  and Cardia keep their open chambers.
+- D-PT3R-2: a room is a dead-end chamber with one opening of 1-2 cells, or a chamber whose every opening becomes a door
+  (U20); route halls, stair junctions and 1-wide niches are not rooms (but the keep's L4 / L5, FF1's locked chests).
+- D-PT3R-3: a 2-cell opening is a double door (two door cells, each with the door art), never re-carved; side doors
+  (east / west walls) are allowed, the door deco faces the room.
+- D-PT3R-4: no chest is removed or moved in a dungeon; FF1's chest counts are not copied (ours keep their own).
+- D-PT3R-5: Cornelia's treasury hall keeps the cellar stair, the guard and the hall open (the cellar's robe and wooden
+  armour stay before the key, as the early kits need); the locked vault is re-carved in its north-east corner: wall
+  `W` at x 38 (y 19-23) and y 22 (x 38-41), face `F` at y 23 (x 38-41), the door (40, 23) with the passage (40, 22);
+  the two chests move into it. Done in `castle_rooms.py` after the rebase onto `pt3-beds` (R0).
+- D-PT3R-6: Elfheim's vault gets a room in the hall's north-east corner: wall `W` at x 18 (y 4-9) and y 8 (x 18-22),
+  face `F` at y 9 (x 18-22), the door (20, 9) with the passage (20, 8); the stair down to `elfheim-vault` moves from
+  (20-21, 14) to (21, 5), (22, 5), the `vault` entrance to (21, 6); the living-wood gate (its message, `permanent`,
+  `ELF_T_VAULT_OPEN`) moves from the stair to the door. After the rebase (R0); `chamber()` is untouched.
+- D-PT3R-7 (gear): the keep's reliquary (L4) moves the Gold Armlet behind the key, which S6-S8 do not hold: take
+  `gold_armlet` out of `found` in `w_s6` (and its aliases `w_s7`, `w_s8`) and keep it from `w_s9` on (logged; then
+  `grind-fit --check`). The other locked chests are consumables, or (L1, L7) already after the key or already locked.
+- D-PT3R-8 (travel): the clear tours of the keep (S6) and the Marsh Cave (S5) cross locked doors whose key comes at S8;
+  FF1's figures count those chests, so `travelDungeon` measures a door room with its key held (doors open). If a
+  dungeon's figures leave the window, that is fixed, not relaxed.
+- D-PT3R-9: rows may be added by D3 only for a chamber found while building that matches an FF1 room; each added row is
+  logged here.
+
 ### R2. The stray ford (S2)
 - **`hydro.crossing`** returns a run only when every flank cell is in WET. With none, `fords()` fills that crossing's
   river cells inside the corridor band as `.` and counts it in `cut`. The old fallback goes.
