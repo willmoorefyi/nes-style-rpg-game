@@ -111,7 +111,7 @@ describe('E4: learning a spell takes a spell and a member, with no slot step', (
     const wmag = new Character({ name: 'W.MAG', classData: ClassRegistry.getClass('white_mage')! });
     wmag.learnSpell('cure', 1);
     const rmag = new Character({ name: 'R.MAG', classData: ClassRegistry.getClass('red_mage')! });
-    for (const id of ['cure', 'harm', 'fog']) rmag.learnSpell(id, 1);
+    for (const id of ['cure', 'fire', 'lit']) rmag.learnSpell(id, 1);   // pass CG-7: three of FF1's Red Mage L1 spells
     const fghtr = new Character({ name: 'FGHTR', classData: ClassRegistry.getClass('warrior')! });
     for (const c of [wmag, rmag, fghtr]) party.add(c);
     party.addGold(3000);
@@ -135,9 +135,9 @@ describe('E4: learning a spell takes a spell and a member, with no slot step', (
     tap('down'); // HARM
     tap('confirm');
     expect(scene.phase).toBe('character');
-    expect(scene.menuItems.map((m) => m.enabled)).toEqual([true, false]); // W.MAG, R.MAG (knows it)
+    // pass CG-7: FF1's HARM is the White Mage's and Wizard's only, so the R.MAG is not offered
+    expect(scene.menuItems.map((m) => m.enabled)).toEqual([true]); // W.MAG
     expect(scene.menuItems[0].label).toMatch(/^W\.MAG +L1 1\/3$/);
-    expect(scene.menuItems[1].label).toMatch(/^R\.MAG +L1 3\/3 +\(knows\)$/);
     tap('confirm'); // W.MAG
     expect(scene.phase).toBe('spells');
     expect(wmag.getSpellsAtLevel(1)).toContain('harm');
@@ -148,14 +148,13 @@ describe('E4: learning a spell takes a spell and a member, with no slot step', (
   it('a disabled (full) member cannot be chosen', () => {
     const { scene, tap, party, rmag } = open();
     tap('down');
-    tap('down');
-    tap('down'); // RUSE
+    tap('down'); // FOG (pass CG-7: FF1's RUSE is no Red Mage spell)
     tap('confirm');
     expect(scene.menuItems[1]).toEqual({ label: expect.stringMatching(/^R\.MAG +L1 3\/3 +\(full\)$/), enabled: false });
     tap('down'); // R.MAG (full)
     tap('confirm');
     expect(scene.phase).toBe('character');
-    expect(rmag.getSpellsAtLevel(1)).not.toContain('ruse');
+    expect(rmag.getSpellsAtLevel(1)).not.toContain('fog');
     expect(party.gold).toBe(3000);
     tap('cancel');
     expect(scene.phase).toBe('spells');

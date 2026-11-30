@@ -2,6 +2,7 @@
   name: CURE
   level: 1
   type: white
+  learnBy: [knight, red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: heal
   targeting: single_ally
   description: Restore HP to one ally
@@ -11,6 +12,7 @@
   name: HARM
   level: 1
   type: white
+  learnBy: [white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage_holy
   targeting: all
   description: Deal holy damage to undead
@@ -22,6 +24,7 @@
   name: FOG
   level: 1
   type: white
+  learnBy: [knight, red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_defense
   targeting: single_ally
   description: Raise defense of one ally
@@ -31,6 +34,7 @@
   name: RUSE
   level: 1
   type: white
+  learnBy: [knight, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_evade
   targeting: self
   description: Raise evasion of self
@@ -40,6 +44,7 @@
   name: LAMP
   level: 2
   type: white
+  learnBy: [knight, red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: cure_blind
   targeting: single_ally
   description: Cure blindness on one ally
@@ -49,6 +54,7 @@
   name: MUTE
   level: 2
   type: white
+  learnBy: [knight, red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_silence
   targeting: single
   description: Inflict silence on one enemy
@@ -59,6 +65,7 @@
   name: ALIT
   level: 2
   type: white
+  learnBy: [knight, red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: resist_lightning
   targeting: all_allies
   description: Grant lightning resistance to all allies
@@ -68,6 +75,7 @@
   name: INVS
   level: 2
   type: white
+  learnBy: [knight, red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_evade
   targeting: single_ally
   description: Raise evasion of one ally
@@ -77,6 +85,7 @@
   name: CUR2
   level: 3
   type: white
+  learnBy: [knight, red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: heal
   targeting: single_ally
   description: Restore HP to one ally
@@ -86,6 +95,7 @@
   name: HRM2
   level: 3
   type: white
+  learnBy: [white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage_holy
   targeting: all
   description: Deal holy damage to all undead
@@ -97,6 +107,7 @@
   name: AFIR
   level: 3
   type: white
+  learnBy: [knight, red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: resist_fire
   targeting: all_allies
   description: Grant fire resistance to all allies
@@ -106,6 +117,7 @@
   name: HEAL
   level: 3
   type: white
+  learnBy: [white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: heal
   targeting: all_allies
   description: Restore HP to all allies
@@ -115,6 +127,7 @@
   name: PURE
   level: 4
   type: white
+  learnBy: [red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: cure_poison
   targeting: single_ally
   description: Cure poison on one ally
@@ -124,6 +137,7 @@
   name: FEAR
   level: 4
   type: white
+  learnBy: [white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: debuff_morale
   targeting: all
   description: Lower morale of all enemies
@@ -134,6 +148,7 @@
   name: AICE
   level: 4
   type: white
+  learnBy: [red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: resist_ice
   targeting: all_allies
   description: Grant ice resistance to all allies
@@ -143,6 +158,7 @@
   name: AMUT
   level: 4
   type: white
+  learnBy: [red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: cure_silence
   targeting: single_ally
   description: Cure silence on one ally
@@ -152,6 +168,7 @@
   name: CUR3
   level: 5
   type: white
+  learnBy: [red_mage, red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: heal
   targeting: single_ally
   description: Restore HP to one ally
@@ -161,6 +178,7 @@
   name: LIFE
   level: 5
   type: white
+  learnBy: [red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: revive
   targeting: single_ally
   description: Revive one fallen ally with 1 HP
@@ -170,6 +188,7 @@
   name: HRM3
   level: 5
   type: white
+  learnBy: [white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage_holy
   targeting: all
   description: Deal strong holy damage to all undead
@@ -181,6 +200,7 @@
   name: HEL2
   level: 5
   type: white
+  learnBy: [white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: heal
   targeting: all_allies
   description: Restore more HP to all allies
@@ -190,6 +210,7 @@
   name: SOFT
   level: 6
   type: white
+  learnBy: [white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: cure_stone
   targeting: single_ally
   description: Cure stone on one ally
@@ -199,6 +220,7 @@
   name: EXIT
   level: 6
   type: white
+  learnBy: [red_wizard, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: field_exit
   targeting: self
   description: Escape from a dungeon to its entrance
@@ -208,6 +230,7 @@
   name: FOG2
   level: 6
   type: white
+  learnBy: [red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_defense
   targeting: all_allies
   description: Raise defense of all allies
@@ -217,6 +240,7 @@
   name: INV2
   level: 6
   type: white
+  learnBy: [red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_evade
   targeting: all_allies
   description: Raise evasion of all allies
@@ -226,6 +250,7 @@
   name: CUR4
   level: 7
   type: white
+  learnBy: [white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: heal_full
   targeting: single_ally
   description: Fully restore HP and cure ailments of one ally
@@ -235,6 +260,7 @@
   name: HRM4
   level: 7
   type: white
+  learnBy: [white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage_holy
   targeting: all
   description: Deal great holy damage to all undead
@@ -246,6 +272,7 @@
   name: ARUB
   level: 7
   type: white
+  learnBy: [red_wizard, white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: resist_death
   targeting: all_allies
   description: Grant death resistance to all allies
@@ -255,6 +282,7 @@
   name: HEL3
   level: 7
   type: white
+  learnBy: [white_mage, white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: heal
   targeting: all_allies
   description: Restore much HP to all allies
@@ -264,6 +292,7 @@
   name: LIF2
   level: 8
   type: white
+  learnBy: [white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: revive
   targeting: single_ally
   description: Revive one fallen ally with full HP
@@ -273,6 +302,7 @@
   name: FADE
   level: 8
   type: white
+  learnBy: [white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage_holy
   targeting: all
   description: Deal holy damage to all enemies
@@ -283,6 +313,7 @@
   name: WALL
   level: 8
   type: white
+  learnBy: [white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: wall
   targeting: all_allies
   description: Shield all allies from elements and ailments
@@ -292,6 +323,7 @@
   name: XFER
   level: 8
   type: white
+  learnBy: [white_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: dispel
   targeting: single
   description: Strip the buffs and resistances of one enemy
@@ -302,6 +334,7 @@
   name: FIRE
   level: 1
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: single
   description: Deal fire damage to one enemy
@@ -312,6 +345,7 @@
   name: LIT
   level: 1
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: single
   description: Deal lightning damage to one enemy
@@ -322,6 +356,7 @@
   name: SLEP
   level: 1
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_sleep
   targeting: all
   description: Put all enemies to sleep
@@ -332,6 +367,7 @@
   name: LOCK
   level: 1
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: debuff_evade
   targeting: single
   description: Lower enemy evasion
@@ -342,6 +378,7 @@
   name: ICE
   level: 2
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: single
   description: Deal ice damage to one enemy
@@ -352,6 +389,7 @@
   name: DARK
   level: 2
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_blind
   targeting: all
   description: Blind all enemies
@@ -362,6 +400,7 @@
   name: TMPR
   level: 2
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_attack
   targeting: single_ally
   description: Raise attack of one ally
@@ -371,6 +410,7 @@
   name: SLOW
   level: 2
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: debuff_speed
   targeting: single
   description: Reduce speed of one enemy
@@ -381,6 +421,7 @@
   name: FIR2
   level: 3
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: all
   description: Deal fire damage to all enemies
@@ -391,6 +432,7 @@
   name: HOLD
   level: 3
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_stun
   targeting: single
   description: Paralyze one enemy
@@ -401,6 +443,7 @@
   name: LIT2
   level: 3
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: all
   description: Deal lightning damage to all enemies
@@ -411,6 +454,7 @@
   name: LOK2
   level: 3
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: debuff_evade
   targeting: all
   description: Lower evasion of all enemies
@@ -421,6 +465,7 @@
   name: SLP2
   level: 4
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_sleep
   targeting: all
   description: Put all enemies into deep sleep
@@ -431,6 +476,7 @@
   name: FAST
   level: 4
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_speed
   targeting: single_ally
   description: Double attack speed of one ally
@@ -440,6 +486,7 @@
   name: CONF
   level: 4
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_stun
   targeting: all
   description: Confuse all enemies
@@ -450,6 +497,7 @@
   name: ICE2
   level: 4
   type: black
+  learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: all
   description: Deal ice damage to all enemies
@@ -460,6 +508,7 @@
   name: FIR3
   level: 5
   type: black
+  learnBy: [red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: all
   description: Deal strong fire damage to all enemies
@@ -470,6 +519,7 @@
   name: BANE
   level: 5
   type: black
+  learnBy: [red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_death
   targeting: all
   description: Poison gas that may kill all enemies
@@ -480,6 +530,7 @@
   name: WARP
   level: 5
   type: black
+  learnBy: [red_wizard, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: field_warp
   targeting: self
   description: Return to the previous floor of a dungeon
@@ -489,6 +540,7 @@
   name: SLO2
   level: 5
   type: black
+  learnBy: [red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: debuff_speed
   targeting: all
   description: Reduce speed of all enemies
@@ -499,6 +551,7 @@
   name: LIT3
   level: 6
   type: black
+  learnBy: [red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: all
   description: Deal strong lightning damage to all enemies
@@ -509,6 +562,7 @@
   name: RUB
   level: 6
   type: black
+  learnBy: [black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_death
   targeting: single
   description: May kill one enemy
@@ -519,6 +573,7 @@
   name: QAKE
   level: 6
   type: black
+  learnBy: [black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_death
   targeting: all
   description: An earthquake that may swallow all grounded enemies
@@ -529,6 +584,7 @@
   name: STUN
   level: 6
   type: black
+  learnBy: [black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_stun
   targeting: single
   description: Paralyze one enemy (rarely misses)
@@ -539,6 +595,7 @@
   name: ICE3
   level: 7
   type: black
+  learnBy: [red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: all
   description: Deal strong ice damage to all enemies
@@ -549,6 +606,7 @@
   name: BRAK
   level: 7
   type: black
+  learnBy: [black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_stone
   targeting: single
   description: Turn one enemy to stone
@@ -559,6 +617,7 @@
   name: SABR
   level: 7
   type: black
+  learnBy: [black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: buff_attack
   targeting: self
   description: Greatly raise attack of self
@@ -568,6 +627,7 @@
   name: BLND
   level: 7
   type: black
+  learnBy: [black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_blind
   targeting: single
   description: Blind one enemy (rarely misses)
@@ -578,6 +638,7 @@
   name: STOP
   level: 8
   type: black
+  learnBy: [black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: stop
   targeting: all
   description: Stop time for all enemies
@@ -588,6 +649,7 @@
   name: "ZAP!"
   level: 8
   type: black
+  learnBy: [black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_death
   targeting: all
   description: Banish all enemies to another dimension
@@ -598,6 +660,7 @@
   name: XXXX
   level: 8
   type: black
+  learnBy: [black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: status_death
   targeting: single
   description: Kill one enemy with under 300 HP
@@ -608,6 +671,7 @@
   name: NUKE
   level: 8
   type: black
+  learnBy: [black_wizard]   # pass CG-7: NES FF1's list (facts §4)
   effect: damage
   targeting: all
   description: Deal massive damage to all enemies

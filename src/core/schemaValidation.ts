@@ -334,6 +334,10 @@ export function validateSpellData(data: unknown): import('../types/index.js').Sp
   }
   assertString('SpellData.description', data.description);
   assertOptionalNumbers('SpellData', data, ['accuracy', 'price']);
+  if (data.learnBy !== undefined) {   // pass CG-7: FF1's learn list (class ids)
+    assertArray('SpellData.learnBy', data.learnBy);
+    (data.learnBy as unknown[]).forEach((c, i) => assertString(`SpellData.learnBy[${i}]`, c));
+  }
   return data as unknown as import('../types/index.js').SpellData;
 }
 
