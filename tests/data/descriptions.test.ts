@@ -9,8 +9,8 @@ import { validateItemData } from '../../src/core/schemaValidation.js';
 const items = parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../assets/data/items.yaml'), 'utf-8')) as Array<ItemData & { element?: string }>;  // `element`: data only (weapons), not on ItemData
 
 describe('MS-7: every item has a real description', () => {
-  it('covers all 98 items (pass EQ: + 17)', () => {
-    expect(items).toHaveLength(98);
+  it('covers all 114 items (pass EQ: + 17; pass CG-2: + 16)', () => {
+    expect(items).toHaveLength(114);
   });
 
   it.each(items.map((i) => [i.id, i] as const))('%s: a non-empty description that is not its name', (_id, item) => {

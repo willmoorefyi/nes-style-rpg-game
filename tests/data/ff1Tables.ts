@@ -82,6 +82,23 @@ export const GEAR: readonly GearRow[] = [
   {'id': 'diamond_shield', 'ff1': 'opal_shield', 'defense': 16, 'weight': 0, 'price': 25000, 'usableBy': ['knight'], 'resist': ['lightning']},
   {'id': 'diamond_helm', 'ff1': 'opal_helmet', 'defense': 8, 'weight': 3, 'price': 20000, 'usableBy': ['knight']},
   {'id': 'excalibur', 'ff1': 'xcalber', 'attack': 45, 'hit': 35, 'crit': 39, 'price': 0, 'usableBy': ['knight'], 'bonusVsFamily': 'all'},
+  // pass CG-2: the NES gear the EQ pass left out (stats/jobs from ff1_equipment_reference; prices = NES, chest-only)
+  {'id': 'were_sword', 'ff1': 'were_sword', 'attack': 18, 'hit': 15, 'crit': 26, 'price': 6000, 'usableBy': ['warrior', 'knight', 'ninja', 'red_mage', 'red_wizard'], 'bonusVsFamily': 'were'},
+  {'id': 'rune_sword', 'ff1': 'rune_sword', 'attack': 18, 'hit': 15, 'crit': 27, 'price': 5000, 'usableBy': ['warrior', 'knight', 'thief', 'ninja', 'red_mage', 'red_wizard'], 'bonusVsFamily': 'magical'},
+  {'id': 'dragon_sword', 'ff1': 'dragon_sword', 'attack': 19, 'hit': 15, 'crit': 22, 'price': 8000, 'usableBy': ['warrior', 'knight', 'thief', 'ninja', 'red_mage', 'red_wizard'], 'bonusVsFamily': 'dragon'},
+  {'id': 'giant_sword', 'ff1': 'giant_sword', 'attack': 21, 'hit': 20, 'crit': 23, 'price': 8000, 'usableBy': ['warrior', 'knight', 'ninja', 'red_mage', 'red_wizard'], 'bonusVsFamily': 'giant'},
+  {'id': 'bane_sword', 'ff1': 'bane_sword', 'attack': 22, 'hit': 20, 'crit': 37, 'price': 60000, 'usableBy': ['knight', 'ninja', 'red_wizard'], 'battleSpell': 'bane'},
+  {'id': 'katana', 'ff1': 'katana', 'attack': 33, 'hit': 35, 'crit': 38, 'price': 60000, 'usableBy': ['ninja']},
+  {'id': 'light_axe', 'ff1': 'light_axe', 'attack': 28, 'hit': 15, 'crit': 29, 'price': 10000, 'usableBy': ['warrior', 'knight', 'ninja'], 'battleSpell': 'hrm2'},
+  {'id': 'heal_staff', 'ff1': 'heal_staff', 'attack': 6, 'hit': 0, 'crit': 30, 'price': 25000, 'usableBy': ['ninja', 'white_mage', 'white_wizard'], 'battleSpell': 'heal'},
+  {'id': 'mage_staff', 'ff1': 'mage_staff', 'attack': 12, 'hit': 10, 'crit': 31, 'price': 25000, 'usableBy': ['ninja', 'black_mage', 'black_wizard'], 'battleSpell': 'fir2'},
+  {'id': 'flame_armor', 'ff1': 'flame_armor', 'defense': 34, 'weight': 10, 'price': 30000, 'usableBy': ['warrior', 'knight', 'ninja'], 'resist': ['ice']},
+  {'id': 'ice_armor', 'ff1': 'ice_armor', 'defense': 34, 'weight': 10, 'price': 30000, 'usableBy': ['warrior', 'knight', 'ninja'], 'resist': ['fire']},
+  {'id': 'flame_shield', 'ff1': 'flame_shield', 'defense': 12, 'weight': 0, 'price': 10000, 'usableBy': ['warrior', 'knight', 'ninja'], 'resist': ['ice']},
+  {'id': 'ice_shield', 'ff1': 'ice_shield', 'defense': 12, 'weight': 0, 'price': 10000, 'usableBy': ['warrior', 'knight', 'ninja'], 'resist': ['fire']},
+  {'id': 'procape', 'ff1': 'procape', 'defense': 8, 'weight': 2, 'price': 20000, 'usableBy': ['warrior', 'knight', 'thief', 'ninja', 'red_mage', 'red_wizard', 'white_mage', 'white_wizard', 'black_mage', 'black_wizard']},
+  {'id': 'heal_helmet', 'ff1': 'heal_helmet', 'defense': 6, 'weight': 3, 'price': 20000, 'usableBy': ['knight', 'ninja'], 'battleSpell': 'heal'},
+  {'id': 'ribbon', 'ff1': 'ribbon', 'defense': 1, 'weight': 1, 'price': 2, 'usableBy': ['warrior', 'knight', 'thief', 'ninja', 'monk', 'master', 'red_mage', 'red_wizard', 'white_mage', 'white_wizard', 'black_mage', 'black_wizard'], 'resist': ['fire', 'ice', 'lightning', 'earth', 'holy', 'dark', 'water', 'wind', 'status', 'poison_stone', 'death', 'time']},
 ];
 
 /** Every shop's inventory, in FF1's order (plan 5); `CLOSED` sell nothing (D-EQ8). */

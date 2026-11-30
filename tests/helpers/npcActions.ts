@@ -4,6 +4,7 @@
  */
 import { vi } from 'vitest';
 import { Texture } from 'pixi.js';
+import { EventBus } from '../../src/core/EventBus.js';
 import { GameFlags } from '../../src/core/GameFlags.js';
 import { Inventory } from '../../src/entities/Inventory.js';
 import { PartyManager } from '../../src/entities/PartyManager.js';
@@ -23,22 +24,26 @@ export function npcHost(npcs: MapNPC[], opts: { gold?: number; party?: Character
     inventory: new Inventory(),
     party,
     scenes: { register: vi.fn(), push: vi.fn().mockResolvedValue(undefined), pop: vi.fn().mockResolvedValue(undefined) },
-    events: { on: vi.fn(), off: vi.fn(), emit: vi.fn() },
+    events: new EventBus(),   // real: the guarded chests listen for battleEnd (pass CG-2)
     input: { isJustPressed: vi.fn().mockReturnValue(false), isPressed: vi.fn().mockReturnValue(false) },
   };
   const map: MapData = createMapData({ npcs });
   const lines: string[][] = [];
-  const dialog = { start: vi.fn((l: string[]) => { lines.push([...l]); }) };
+  const dialog = {
+    start: vi.fn((l: string[]) => { lines.push([...l]); }),
+    enqueue: vi.fn((l: string[]) => { lines.push([...l]); }),
+  };
+  const startEncounter = vi.fn();
   const actions = new FieldNpcActions({
     game: game as unknown as Game, dialog: dialog as never, map: () => map,
-    playCutscene: vi.fn().mockResolvedValue(undefined), startEncounter: vi.fn(),
+    playCutscene: vi.fn().mockResolvedValue(undefined), startEncounter,
   });
   const entity = (id: string): NPC => {
     const def = npcs.find((n) => n.id === id);
     if (!def) throw new Error(`no npc ${id}`);
     return new NPC(def as NPCData, Texture.WHITE);
   };
-  return { game, map, dialog, lines, actions, entity };
+  return { game, map, dialog, lines, actions, entity, startEncounter };
 }
 
 /** A level-`level` member, fallen when `hp` is 0. */

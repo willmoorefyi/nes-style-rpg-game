@@ -43,7 +43,7 @@ interface MapFile {
   encounterZones?: Array<{ id: string; encounters: EncounterFile[] }>;
   transitions?: Array<{ targetMap: string }>;
   npcs?: Array<{ id: string; dialog: string[] | Array<{ condition?: string; text: string[] }>; shopId?: string; chestItem?: string;
-    chestFlag?: string; cutscene?: { id: string } }>;
+    chestFlag?: string; guard?: string[]; cutscene?: { id: string } }>;
   scriptedEncounters?: Array<{ enemyIds: string[]; flag: string; postVictoryCutscene?: string }>;
   keyItemGates?: Array<{ requiredItem?: string; requiredFlag?: string; requiredFlags?: string[]; x: number; y: number }>;
   battleBackgrounds?: { default?: string; terrain?: Record<string, string> };
@@ -376,6 +376,20 @@ describe('Cross-file data validation', () => {
             expect(itemIds.has(npc.chestItem!)).toBe(true);
           });
         }
+      });
+    });
+  });
+
+  // (n1b) pass CG-2: a chest guard names enemies that exist, only on a chest
+  describe('NPC guard → Enemies', () => {
+    refMaps.forEach((map) => {
+      (map.npcs ?? []).forEach((npc) => {
+        if (!npc.guard) return;
+        it(`map "${map.id}" (${map.variant}) chest "${npc.id}" guard enemies exist`, () => {
+          expect(npc.chestItem && npc.chestFlag, 'guard only on a chest').toBeTruthy();
+          expect(npc.guard!.length).toBeGreaterThan(0);
+          for (const e of npc.guard!) expect(enemyIds.has(e), e).toBe(true);
+        });
       });
     });
   });

@@ -80,6 +80,15 @@ describe('schemaValidation', () => {
       expect(() => validateMapData({ ...validMap, entrances: { gate: ['a', 1] } })).toThrow(/gate\[0\]/);
     });
 
+    it('pass CG-2: guard is a non-empty enemy list, only on a chest', () => {
+      const box = { id: 'box', x: 1, y: 1, sprite: 'chest', dialog: [], chestItem: 'ribbon', chestFlag: 'CHEST_X' };
+      expect(() => validateMapData({ ...validMap, npcs: [{ ...box, guard: ['ghost'] }] })).not.toThrow();
+      expect(() => validateMapData({ ...validMap, npcs: [{ ...box, guard: [] }] })).toThrow(/at least one enemy/);
+      expect(() => validateMapData({ ...validMap, npcs: [{ ...box, guard: [3] }] })).toThrow(/guard\[0\]/);
+      expect(() => validateMapData({ ...validMap, npcs: [{ ...box, chestFlag: undefined, guard: ['ghost'] }] }))
+        .toThrow(/only a chest/);
+    });
+
     it('validates noWander as a list of [x, y] pairs', () => {
       expect(() => validateMapData({ ...validMap, noWander: [[1, 1], [2, 1]] })).not.toThrow();
       expect(() => validateMapData({ ...validMap, noWander: { a: [1, 1] } })).toThrow(/MapData.noWander/);

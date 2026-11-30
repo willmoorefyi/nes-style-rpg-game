@@ -69,7 +69,9 @@ describe('EQ: FF1 gear (Appendix A)', () => {
 
   it('every battleSpell is a spell; every resist is an element or a protection category', () => {
     const spells = new Set(SPELLS.map((s) => s.id));
-    const cats = ['fire', 'ice', 'lightning', 'earth', 'holy', 'poison', 'death', 'poison_stone', 'status', 'time'];
+    // pass CG-2: dark / water / wind added for the Ribbon (the engine's full category list, WALL_RESISTS)
+    const cats = ['fire', 'ice', 'lightning', 'earth', 'holy', 'dark', 'water', 'wind', 'poison', 'death',
+      'poison_stone', 'status', 'time'];
     for (const it of ITEMS) {
       if (it.battleSpell) expect(spells.has(it.battleSpell), it.id).toBe(true);
       for (const r of it.resist ?? []) expect(cats, `${it.id}: ${r}`).toContain(r);
