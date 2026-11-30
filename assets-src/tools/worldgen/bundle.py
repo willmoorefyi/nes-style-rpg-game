@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .spec import (Cell, ClimateHint, Continent, Corridor, IsleField, Pass, Point, Ridge, Road, WallLine)
+from .spec import (Cell, ClimateHint, Continent, Corridor, IsleField, Pass, Point, Range, Ridge, Road, Shrink, WallLine)
 
 
 @dataclass(frozen=True)
@@ -175,6 +175,7 @@ class Template:
     exempt: tuple[Cell, ...] = ()            # the bridge, the footbridge, the jetty (exempt)
     bridge: tuple[Cell, ...] = ()            # the north bridge patch cells (the first 4 are the gap rows)
     seed_cell: Cell = (0, 0)                 # the Aldi seed (world_api.BASIN_SEEDS["aldi"])
+    keep_rects: tuple = ()                   # PT3 R3: act 1's kept rectangles (world x0, y0, x1, y1), never massif
     named: dict = field(default_factory=dict)   # pass S1: name -> world cells of a kept wall (an Approach barrier)
 
 
@@ -216,6 +217,8 @@ class RegionSpec:
     apart: list[Apart] = field(default_factory=list)                # NW2 8: `duergar_south`
     approaches: list[Approach] = field(default_factory=list)        # pass S1 5.3.5: `approaches`
     dry: list[DryDisc] = field(default_factory=list)                # pass S1: no generated rivers inside
+    ranges: list[Range] = field(default_factory=list)               # PT3 R3: massif-only ranges
+    shrinks: list[Shrink] = field(default_factory=list)             # PT3 R3: the massif's flank fallback
 
 
 def empty_template(n: int = 256) -> Template:
@@ -230,19 +233,17 @@ def merge(specs: list[RegionSpec]) -> RegionSpec:
     for s in specs:
         for f in ("continents", "ridges", "barriers", "walls", "passes", "cones", "sea_lines", "sea_discs",
                   "inland_seas", "lakes", "isles", "climate", "docks", "corridors", "roads", "spots", "gorges", "hikes",
-                  "relations", "apart", "approaches", "dry"):
+                  "relations", "apart", "approaches", "dry", "ranges", "shrinks"):
             getattr(out, f).extend(getattr(s, f))
         for f in ("routes", "isle_sites", "sites", "barrier_seeds", "links"):
             getattr(out, f).update(getattr(s, f))
         out.towns += s.towns
         out.dock_links += s.dock_links
-        out.north += s.north
-        out.ledges += s.ledges
-        out.canal = out.canal or s.canal
-        out.template = out.template or s.template
+        out.north, out.ledges = out.north + s.north, out.ledges + s.ledges
+        out.canal, out.template = out.canal or s.canal, out.template or s.template
     return out
 
 
-__all__ = ["Apart", "Approach", "DryDisc", "Barrier", "Cone", "Dock", "Gorge", "Hike", "InlandSea", "Lake", "RegionSpec", "Relation", "SeaDisc",
+__all__ = ["Apart", "Approach", "DryDisc", "Barrier", "Cone", "Dock", "Gorge", "Hike", "InlandSea", "Lake", "Range", "RegionSpec", "Relation", "SeaDisc",
            "SeaLine", "SpotDef", "Template", "empty_template", "merge", "Cell", "ClimateHint", "Continent", "Corridor", "IsleField", "Pass", "Ridge",
            "Road", "WallLine"]

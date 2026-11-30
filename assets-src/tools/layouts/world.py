@@ -33,15 +33,15 @@ from a1 import world_a1_checks as A1C  # noqa: E402
 from a1 import world_a1_pins as P  # noqa: E402
 from world_api import (BARRIERS, CANOE_BARRIERS, DOCKS_ALLOWED, EXEMPT_CAP, G2_MIN, LAND_TARGET,  # noqa: E402
                           NORTH_REGIONS, REGIONS, SEA_CLASS, SEAM_MARGIN, TAIGA_MIN)
-from worldgen import (bundle, compose, gates, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_reach,  # noqa: E402
-                      gates_route, gates_wrap,
+from worldgen import (bundle, compose, gates, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_ranges,  # noqa: E402
+                      gates_reach, gates_route, gates_wrap,
                       hikes, metrics, owners, prewalk, spots)
 from world_specs.common import hike  # noqa: E402
 from worldgen import spec as S  # noqa: E402
 
 CHECKS = ("world", "basins", "docks", "walls", "barriers", "routes", "north", "landings", "straits", "prewalk", "act1",
           "walks", "detours", "pins", "coverage", "canoe_gates", "gorges", "relations", "duergar_south", "hikes",
-          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches", "fords")  # fords: PT3 R2; ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
+          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches", "fords", "ranges")  # ranges: PT3 R3; fords: PT3 R2; ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
                                          # declared records only; taiga_share: NW2-T (D-NW2-8)
 
 
@@ -107,7 +107,7 @@ def run_checks(g, meta, b, doc, ent_map, sp, sp_err, blocked) -> dict:
             "wrap": gates_wrap.wrap_check(g, meta, SEAM_MARGIN),   # WR: the torus (docs/WORLD_WRAP_PLAN.md 6.1)
             "ff1_legs": gates_ff1.ff1_legs(g, meta, doc["transitions"]),
             "approaches": gates_route.approaches(g, meta, b, doc["transitions"]),   # pass S1 5.3.5 (D-S13)
-            "fords": gates_fords.fords(g, meta)}
+            "fords": gates_fords.fords(g, meta), "ranges": gates_ranges.ranges(g, meta["range_zone"], gates_ranges.route_cells(meta))}
 
 
 def ford_exempt(meta: dict) -> list[tuple[int, int]]:

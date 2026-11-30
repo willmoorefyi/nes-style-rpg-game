@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import math
 
+from worldgen.spec import Shrink
 from worldgen.bundle import (Approach, Barrier, ClimateHint, Cone, Continent, Corridor, Dock, DryDisc, Gorge, IsleField, Lake,
                              RegionSpec, Relation, Ridge, SeaLine, SpotDef, WallLine)
 
@@ -46,7 +47,8 @@ SOUTHEAST = ((60, -40), (65, -44), (71, -40), (77, -30), (81, -16), (80, -2), (8
 # entered from the north) leaves the lake northward, loops north round the lobe's south end, runs back south beside
 # W_east's foot and west under the Aldi's south shore, and comes down to the volcano's north; the ship docks in the
 # east bay below the lake
-CRESCENT_RING = A((205, 190), (205, 204), (207, 214), (210, 221), (220, 224), (234, 223), (247, 222))
+# PT3 R3: a vertex (203.5, 198) on its straight west arm, so its massif's lake face is no 11-cell straight edge
+CRESCENT_RING = A((205, 190), (203.5, 198), (205, 204), (207, 214), (210, 221), (220, 224), (234, 223), (247, 222))
 # NW2-F: the Rime Hollow's wall (a circle), the Rime Tarn, the neck across the peninsula, the two gorges
 HOLLOW, HOLLOW_R = (69, -44), 6.0
 TARN = ((70, -42), 2.0)
@@ -103,6 +105,10 @@ def spec() -> RegionSpec:
                        "ice_neck": ("fir_crescent", ("spot:fir_s_ice_shore", "fir_ice"), True, False),
                        "ice_ring": ("spot:fir_s_ice_shore", ("fir_ice",), False, False)},
         gorges=[Gorge(*g) for g in GORGES],
+        # PT3 R3's fallback: the Rime Gorge's bank no flank or spur along the Frost Shore's way south past the
+        # gorge's mouth and east under its south bank into the tip's taiga (pass S1's walk), so the tip stays one
+        # walk (fireWorld's taiga share)
+        shrinks=[Shrink("bank:R-ice", A((210, 112), (210, 119), (213, 117), (232, 117)), 3)],
         approaches=[Approach("crescent-volcano", "fir_volcano", "fir_crescent", ("canoe", "walking"), "N", 118, 2.68,
                              ("crescent_ring", "R-volcano"), "by canoe up the Cinder Gorge round the basin's north, then "
                              "down to the volcano from the north"),

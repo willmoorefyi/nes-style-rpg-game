@@ -50,8 +50,11 @@ describe('PT3 R2: every ford has water on both flanks of its crossing', () => {
     expect(dryFords(g, exempt)).toEqual([]);
   });
 
-  it('the stray ford at (164, 133) is gone', () => {
-    expect(g.at(164, 133)).not.toBe('=');
+  it('the stray ford at (164, 133) is gone: no dry-flanked ford there', () => {
+    // PT3 R3: the massif pass moved the generated rivers, and a river now runs east-west under (164, 133), so a
+    // corridor's ford may stand there again; it is wet on both flanks (the old one was over a dry tail)
+    if (g.at(164, 133) === '=') expect(['r', '≈']).toContain(g.at(163, 133));
+    expect(dryFords(g, exempt)).not.toContain('164,133');
   });
 
   it('the rule fails on a dry-flanked ford and passes a river crossing and a two-wide bridge (mutated grids)', () => {

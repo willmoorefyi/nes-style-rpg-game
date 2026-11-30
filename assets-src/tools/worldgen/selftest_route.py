@@ -2,10 +2,16 @@
 from __future__ import annotations
 
 import copy
+import sys
+from pathlib import Path
 
 import yaml
 
-from worldgen import gates_ff1
+TOOLS = Path(__file__).resolve().parents[1]      # PT3: runnable on its own (it runs `selftest_gates.py`, its host)
+for p in (str(TOOLS / "layouts"), str(TOOLS)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+from worldgen import gates_ff1  # noqa: E402
 
 
 def ff1_case(g, meta, doc, case) -> None:
@@ -42,3 +48,8 @@ def approach_cases(g, meta, b, doc, case) -> None:
     case("approaches: the world passes; a window missed (check 1), the wrong side (check 3) and a barrier that does "
          "not force the detour (check 4) fail", ok and not r1["ok"] and not r3["ok"] and not r4["ok"],
          f"{r1['why'][:1]} {r3['why'][:1]} {r4['why'][:1]}")
+
+
+if __name__ == "__main__":
+    from worldgen import selftest_gates
+    sys.exit(selftest_gates.main())

@@ -12,7 +12,7 @@ import time
 
 import numpy as np
 
-from . import climate, finish, gorges, hydro, owners, relief, roads, shape, stamps
+from . import climate, finish, gorges, hydro, massif, owners, relief, roads, shape, stamps
 from . import spec as S
 from .bundle import RegionSpec
 from .geom import disc, raster_line, ring1
@@ -72,10 +72,15 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
             rmask[y, x] = True
     bank = gorges.banks(b, routes, (N, N))   # NW2: the gorges' rock banks (raised here, stamped after the routes)
     high = gorges.banks(b, routes, (N, N), gorges.RAISE_R)
-    elev = relief.carve(elev, land, sh, rmask, relief.corridor_mask(corr), b.sites, high)
+    cmask = relief.corridor_mask(corr)
+    elev = relief.carve(elev, land, sh, rmask, cmask, b.sites, high)
+    mkeep = relief.massif_keep(sh, b, land, rmask, cmask, doors)      # PT3 R3: the massif pass (`massif.py`)
+    mass, mm = relief.massifs(sh, b, routes, mkeep, land, rmask)
+    elev = np.where(mm, np.maximum(elev, relief.MASSIF_ELEV), elev)
     moist, cold, wet = climate.climate(b, land, elev, sh["field"], seed)
     banned = relief.walls_all(sh) | sh["keep"] | pinned | gorges.banks(b, routes, (N, N), gorges.DRY_R)
     banned |= dry                            # pass S1: the spec's dry discs
+    banned |= mm                             # PT3 R3: no generated river through a massif
     river, lake, _acc = hydro.rivers(land, elev, moist, seed, banned)
     g = climate.biomes(land, elev, moist, cold, wet, river, lake, seed)
     g[lake0] = "≈"
@@ -84,6 +89,8 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
     (rx, ry), rr = t.road_keep
     keepch[np.isin(keepch, [",", ":"]) & ~disc(rx, ry, rr)] = "."
     g = np.where(sh["keep"], keepch, g)
+    g[mm] = "m"                              # PT3 R3: every massif cell is rock (the tidy left its peaks)
+    skirt = massif.skirts(g, mm, mkeep)
     exempt = np.zeros((N, N), bool)
     stamps.sites(g, exempt, b, doors, a1_sites)
     for x, y in t.icons:
@@ -113,12 +120,18 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
     jogs = finish.jog(g, exempt, sh["keep"], frozen, sh["cores"])
     sealed += finish.seal(g, gap, seeds)
     tarns = hydro.tarns(g, elev, frozen | dry)    # pass S1: no pit lake (tarn) in a dry disc either
+    for r in b.ranges:                       # PT3 R3: a massif-only range's cells, an Approach's barrier
+        t.named[r.name] = sorted(set(t.named.get(r.name, [])) |   # ... with its kept cells, if any
+                                 {(int(x), int(y)) for y, x in np.argwhere(mass[r.name] & (g == "m"))})
     region = owners.owners(sh, g, b, regions)
     meta = dict(entrances={e: [int(x), int(y)] for e, (x, y) in b.sites.items()}, docks=docks, routes=routes,
                 corridors=corr, fords=fl, ford_cuts=cut, ford_dry=dry_cut, canal=canal, bridge=list(t.bridge),
                 exempt=exempt,
                 region=region, regions=regions, roads_ok=roads_ok, elev=elev, cold=cold, walls=sh["walls"],
-                barriers=sh["barriers"], keep=sh["keep"], wall_masks=sh["wall_masks"], inner=sh["inner"],
+                barriers=relief.with_massif(sh["barriers"], mass), keep=sh["keep"], wall_masks=sh["wall_masks"],
+                inner=sh["inner"],
                 sealed=sealed, jogs=jogs, tarns=tarns, hard=sh["hard"], seeds={"aldi": t.seed_cell, "ocean": (2, 2)},
-                frozen=frozen, ledges=list(b.ledges), piers=[], gen_s=time.time() - t0)   # piers: PT3 R4's stamp
+                frozen=frozen, ledges=list(b.ledges), piers=[], massif=mm, massif_skirt=skirt,
+                range_zone=mm | bank | relief.walls_all(sh),   # PT3 R3: the `ranges` gate's cells
+                gen_s=time.time() - t0)   # piers: PT3 R4's stamp
     return g, meta

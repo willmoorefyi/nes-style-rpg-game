@@ -370,7 +370,7 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   `detours`, `pins`, `coverage` (every walkable / canoe cell in a zone of its owner region; act 1's fields are the map
   default), NW2's `canoe_gates`, `gorges`, `relations`, `duergar_south`, `hikes`, `dock_towns` and `taiga_share`
   (below), pass S1's `ff1_legs` (each leg of `ff1-travel.yaml` on the source's ground, `worldgen/gates_ff1.py`) and
-  `approaches` (the route rules, below), PT3's `fords` (`worldgen/gates_fords.py`: every `=` cell has water on both flanks of its crossing, but the `world.fordExempt` cells (the act-1 bridge patch, jetty, footbridges, Pravoka's quay, the harbour piers of `meta["piers"]`); `hydro.crossing` bridges a river only where every flank is river, else the crossing is filled as grass, a `dry tail` ford cut; `tests/data/worldFords.test.ts`), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
+  `approaches` (the route rules, below), PT3's `fords` (`worldgen/gates_fords.py`: every `=` cell has water on both flanks of its crossing, but the `world.fordExempt` cells (the act-1 bridge patch, jetty, footbridges, Pravoka's quay, the harbour piers of `meta["piers"]`); `hydro.crossing` bridges a river only where every flank is river, else the crossing is filled as grass, a `dry tail` ford cut; `tests/data/worldFords.test.ts`), PT3's `ranges` (`worldgen/gates_ranges.py`: over every range's cells, `meta["range_zone"]`, no straight `m` / non-`m` edge along a row or column over 8 cells (edges facing a pinned route's river exempt) and no range of one width over 10 cells; `tests/data/worldRanges.test.ts` checks act 1's mainland), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
   chunk line), land (in [33,000, 40,000] since pass S1, D-S11; 33,126 at S1-3), the exemptions (cap 600; 440) and the
   jogs. A failure names its rule, region and cells. Selftests: `python3 -I
   assets-src/tools/worldgen/selftest.py` (synthetic specs, locality, determinism, NW-0's gates on the world) and
@@ -381,6 +381,18 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   AR sheet's `taiga` (lifted out of the near-black) and `snow`, with `conifer_clump` edges (the build_map fallbacks
   and `_speckle` are retired); 1x `tiles_cold.taiga`; battle backdrop `dark_forest`; a `tundra` backdrop key is refused.
   Taiga's share at NW2-INT: 34.5 % (1,903 of 5,514 cells).
+- **Massif ranges (PT3 R3, `docs/PLAYTEST_PT3_PLAN.md` item 3).** `worldgen/massif.py` (called by `relief.massifs`
+  after `carve`; seed `1987 ^ 0x4D41`) draws every wall line, barrier ridge, act-1 range and gorge bank as a natural
+  massif: a centreline warped by 2-octave value noise (peak 1.5 cells, wavelength 14), a 2-cell impassable core (a
+  wall's or barrier's own forced band, moved by the warp, never clipped by a corridor: it never was), flanks of
+  0-3 cells per side (wavelength 18, 40 % bare, the edge sampled at a cell-scale jitter), spurs every 12-20 cells
+  (3-6 long, 45-80 deg), ends tapering over 3 cells into scattered peaks, forest skirts at 35 % on grass. Flanks,
+  spurs and tapers never paint the keep mask (act 1's kept cells, corridors, sites and doors, docks, spots), act 1's
+  `KEEP_RECTS`, routes, passes, lakes or water. Act 1's former straight walls are `A1_RANGES` polylines in
+  `a1/world_a1_pins.py` (Matoya's cliffs a horseshoe open to the south; only Pravoka's scarp and the temple hollow's
+  floor stay kept in `TEMPLATE`, `A1_WALLS`); an `Approach` names them like any barrier. The fallback for a failing
+  window, approach, walk or track is a `spec.Shrink(line, points, steps)` (flanks narrower, no spur, core untouched;
+  in use: `ert_giant_spur` along Melmond's track, `bank:R-ice` along the Frost Shore's walk, Matoya's hollow); decisions D-W3-1..10 in the plan's "PT3 decisions log".
 - **NW2 geography (`docs/NW2_EDITS_PLAN.md` 4-7; the checks run only over the records the specs declare: `Gorge`,
   `Hike`, `Relation`, the barrier seeds).**
   - **Gorges (D-NW2-2, -3).** Gurgu `fir_volcano` (177, 203) is reached only by canoe from Crescent's dock: Crescent

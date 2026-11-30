@@ -24,6 +24,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from worldgen.spec import Shrink
 from worldgen.bundle import (Apart, Approach, Barrier, ClimateHint, Continent, Corridor, Dock, DryDisc, IsleField, Pass,
                              RegionSpec,
                              Relation, Ridge, SeaLine, SpotDef, WallLine)
@@ -44,7 +45,8 @@ MELMOND = ((-60, -13), (-66, -18), (-76, -16), (-86, -20), (-96, -16), (-104, -1
            (-98, 24), (-90, 30), (-80, 34), (-72, 30), (-66, 24), (-62, 16), (-61, 8), (-61, 0), (-61, -6))
 # pass S1 (5.3.2): the giant's local move (-18, +8) carries the range west with its mouths; its south end bends
 # south-east so Sarda's cave (kept, QW2) stays on the cape west of it (world cells)
-WESTERN_RANGE = A((31, 117), (32, 132), (30, 147), (32, 160), (32, 172), (36, 181), (42, 189), (45, 197), (47, 204), (50, 209))
+# PT3 R3: its (32, 172) vertex 0.5 west, so its massif's west face below it is no straight 9-cell edge (`ranges`)
+WESTERN_RANGE = A((31, 117), (32, 132), (30, 147), (32, 160), (31.5, 172), (36, 181), (42, 189), (45, 197), (47, 204), (50, 209))
 # pass S1 (5.3.5, melmond - earth_cave: FF1 67, entered from the west): the badlands ridge wraps the Cavern's mouth on
 # the north and east, so the way from Melmond runs round its west end
 BADLANDS_RIDGE = A((49, 173), (56, 172), (63, 174), (66, 180), (66, 190))
@@ -93,6 +95,9 @@ def spec() -> RegionSpec:
                        "duergar_range": ("temple", ("ert_dwarf",), True, False)},   # pass S1: the temple arm
         relations=[Relation("ert_dwarf", "canal", "north_of", 10), Relation("ert_dwarf", "canal", "bearing", 45, 0)],
         apart=[Apart("duergar_south", "ert_dwarf", "elf_keep")],
+        # PT3 R3's fallback: the spur's south flank 1 cell narrower, no spur, along its foot where Melmond's track to
+        # the giant's east mouth ran (pass S1's cells), so the track and the Cavern's fork still route
+        shrinks=[Shrink("ert_giant_spur", A((47, 158), (47, 169), (37, 169)), 1)],
         dry=[DryDisc(at(34, 196), 5.0, fill=True),       # pass S1: no pond beside Sarda's door (the cliffs make the detour),
              DryDisc(at(44, 198), 5.0, fill=True)],      # ... nor at the range's south end (the canoe never rounds it)
         # pass S1 (5.3.5): FF1's approaches on EARTH's legs (the sea legs check steps and side only)

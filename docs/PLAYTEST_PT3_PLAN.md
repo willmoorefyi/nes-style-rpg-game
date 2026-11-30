@@ -393,3 +393,42 @@ not reduce land; the bays (R4) remove about 120 cells from 33,126.
     leaves `castle.py`, `common.py`'s bed code and `town_elfheim_castle.py`'s chamber alone until it has rebased onto
     `pt3-beds`.
   - Merge order at integration: beds, rooms, world.
+
+## PT3 decisions log (pt3-world)
+
+**PT3-W3 (R3, natural ranges), 2026-11-30.** `worldgen/massif.py` with the fixed parameters of R3; `ranges` gated.
+- **D-W3-1 (gate scope).** `ranges` runs over the ranges' cells (`meta["range_zone"]`: every massif line's cells,
+  every wall's or barrier's forced band, every gorge's bank). NW's generated relief (the `Ridge` and `Cone`
+  mountains) is measured too but only reported (`outside`, 2 at W3); the ridges get no massif (their saddles are
+  walked: a 2-cell core would close them), a deviation from item 3's "every ridge", logged here.
+- **D-W3-2.** A range edge facing a pinned canoe route's river is not counted (a gorge's bank follows its pinned,
+  straight raster route by NW2's design; the route never moves). Its outer edge is.
+- **D-W3-3 (walls and barriers).** A wall's or barrier's core is its forced band's own half-width (at least 1.0),
+  moved by the centreline warp; it is clipped only where the old band was (land, off routes, off the sites' flats),
+  never by a corridor's band: before PT3 a corridor that met a band never crossed it (`elfheim-keep` lost its
+  forced detour, 76 -> 68 steps, while the core was clipped by the corridor). Flanks, spurs and tapers never paint
+  the keep mask. `barriers`' cuts read the band with its massif (`relief.with_massif`); `walls` keeps the band
+  (it measures land and water, which the massif never changes).
+- **D-W3-4 (sampling details, within the fixed parameters).** The centreline offset is scaled so its peak over the
+  line is 1.5 cells and fades to 0 over the last 4 cells of each end (an end still meets its coast); the flank noise
+  has a half-amplitude octave at 9 beside 18 (40 % bare still); a flank's edge is measured at a cell-scale jittered
+  point (std 0.75 cells), so a bare side is ragged; a spur prefers a bare side and stops at its first kept or water cell; repeated polyline
+  points are dropped; a line's flank or spur cut off from its core by the clip (across a strait, behind a kept
+  cell) is dropped (one stood on the forest islet north of the ice ring and left an unreachable cell); a spec lake
+  is kept off at its radius (no extra ring). A gorge bank's flanks are 1..3 (never bare: the stamped bank is a straight Chebyshev band).
+- **D-W3-5 (act 1).** `A1_RANGES` replace the north shore ridge, the vale wall, Matoya's cliffs (a horseshoe; a
+  `Shrink` of 3 keeps its hollow), the spur and the temple hollow's east wall. Kept in `TEMPLATE`: Pravoka's scarp
+  (inside `KEEP_RECTS`) and the temple hollow's 8-cell floor (the temple corridor runs through it: a massif, never
+  painted on a corridor, would open it, and `cornelia-temple`'s barrier check failed, 64 = 64 without).
+- **D-W3-6 (the fallback, `spec.Shrink`; core never touched).** `ert_giant_spur` 1 step along pass S1's Melmond
+  track to the giant's east mouth (its flanks closed the Cavern's fork: "Melmond's track cannot be routed");
+  `bank:R-ice` 3 steps along the Frost Shore's walk past the gorge's mouth and under its south bank (the tip's taiga
+  was cut off: `fireWorld`'s tip taiga share 0.36-0.46 < 0.5; now 0.60, 275 of 455 cells).
+- **D-W3-7 (geometry nudges, no corridor moved).** The vale wall's polyline (A1_RANGES, authored here) bends at its
+  east end, `western_range`'s (32, 172) vertex moved 0.5 west and `crescent_ring` gained a vertex (203.5, 198) on
+  its straight west arm: each left one 9-11-cell straight face.
+- **D-W3-8.** The generated roads are not in the keep mask (they are routed over the finished ground, `roads.lay`).
+- **D-W3-9.** W1's `worldFords` regression at (164, 133): a river now runs under it, so a corridor's ford may stand
+  there; the test now asserts it is not dry-flanked.
+- **D-W3-10 (land, a geometry figure).** Land 33,016 (was 33,126), inside [33,000, 40,000]: no `LAND_TARGET` change
+  and no continent grown. W4's bays (about 120 cells) will take it under 33,000: W4 grows the mainland first (R3).

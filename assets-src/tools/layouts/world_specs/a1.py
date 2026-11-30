@@ -83,7 +83,8 @@ def template() -> Template:
         bridge=tuple(S.world(q) for q in P.BRIDGE_PATCH), seed_cell=S.world(P.ALDI_SEED),
         named={n: [S.world((x, y)) for x0, y0, x1, y1 in rs for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)
                    if P.TEMPLATE[y - P.TEMPLATE_AT[1]][x - P.TEMPLATE_AT[0]] == "m"]
-               for n, rs in P.A1_WALLS.items()})
+               for n, rs in P.A1_WALLS.items()},        # PT3 R3: the A1_RANGES' cells are named by the composer
+        keep_rects=tuple((*S.world((x0, y0)), *S.world((x1, y1))) for x0, y0, x1, y1 in P.KEEP_RECTS.values()))
 
 
 def spots() -> list[SpotDef]:
@@ -97,6 +98,9 @@ def spec() -> RegionSpec:
         continents=[Continent("a1_ext", "a1", EXT_A1, fjord=1.0), Continent("a1_duergar_east", "a1", DUERGAR_EAST)],
         ridges=list(RIDGES),
         barriers=[Barrier("spine", tuple(P.SPINE), base=1.6, rn=0.8, warped=False)],
+        ranges=[S.Range(n, tuple(tuple(ln) for ln in lines)) for n, lines in P.A1_RANGES.items()],   # PT3 R3
+        # ... and Matoya's horseshoe keeps its hollow: no flank or spur inside it (the cliffs are open to the south)
+        shrinks=[S.Shrink("a1_matoya_cliffs", ((x, -39.5), (x, -51.5)), 3) for x in (14.5, 16.5, 18.5)],
         walls=[WallLine("W_east", W_EAST, wobble=0.5)],
         # pass S1: the channel between the temple arm and the mainland, forced open from the bridge bay to the north sea
         sea_lines=[OUTER_FJORD, SeaLine(((-6, -24), (-6, -50), (-6, -72)), 1.4)],
