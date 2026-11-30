@@ -46,12 +46,15 @@ gear:
 - ff1: were_sword
   nes: Were Sword
   slot: weapon
+  pending: CG-2
 - ff1: rune_sword
   nes: Rune Sword
   slot: weapon
+  pending: CG-2
 - ff1: dragon_sword
   nes: Dragon Sword
   slot: weapon
+  pending: CG-2
 - ff1: coral_sword
   nes: Coral Sword
   slot: weapon
@@ -63,9 +66,11 @@ gear:
 - ff1: giant_sword
   nes: Giant Sword
   slot: weapon
+  pending: CG-2
 - ff1: bane_sword
   nes: Bane Sword
   slot: weapon
+  pending: CG-2
 - ff1: silver_sword
   nes: Silver Sword
   slot: weapon
@@ -93,6 +98,7 @@ gear:
 - ff1: katana
   nes: Katana
   slot: weapon
+  pending: CG-2
 - ff1: xcalber
   nes: Xcalber
   slot: weapon
@@ -124,6 +130,7 @@ gear:
 - ff1: light_axe
   nes: Light Axe
   slot: weapon
+  pending: CG-2
 - ff1: iron_hammer
   nes: Iron Hammer
   slot: weapon
@@ -151,9 +158,11 @@ gear:
 - ff1: heal_staff
   nes: Heal Staff
   slot: weapon
+  pending: CG-2
 - ff1: mage_staff
   nes: Mage Staff
   slot: weapon
+  pending: CG-2
 - ff1: wizard_staff
   nes: Wizard Staff
   slot: weapon
@@ -187,9 +196,11 @@ gear:
 - ff1: flame_armor
   nes: Flame Armor
   slot: armor
+  pending: CG-2
 - ff1: ice_armor
   nes: Ice Armor
   slot: armor
+  pending: CG-2
 - ff1: opal_armor
   nes: Opal Armor
   slot: armor
@@ -245,9 +256,11 @@ gear:
 - ff1: flame_shield
   nes: Flame Shield
   slot: shield
+  pending: CG-2
 - ff1: ice_shield
   nes: Ice Shield
   slot: shield
+  pending: CG-2
 - ff1: opal_shield
   nes: Opal Shield
   slot: shield
@@ -259,6 +272,7 @@ gear:
 - ff1: procape
   nes: ProCape
   slot: shield
+  pending: CG-2
 - ff1: cap
   nes: Cap
   slot: helmet
@@ -284,9 +298,11 @@ gear:
 - ff1: heal_helmet
   nes: Heal Helmet
   slot: helmet
+  pending: CG-2
 - ff1: ribbon
   nes: Ribbon
   slot: helmet
+  pending: CG-2
 - ff1: gloves
   nes: Gloves
   slot: hands
@@ -1049,6 +1065,7 @@ enemies:
   game: ankheg
 - num: 51
   name: Piranha
+  pending: CG-10
 - num: 52
   name: Red Piranha
   game: red_piranha
@@ -1288,9 +1305,11 @@ music:
 - nes: $42
   title: Opening Theme
   uses: the bridge scene
+  pending: CG-5
 - nes: $43
   title: Ending Theme
   uses: the ending
+  pending: CG-5
 - nes: $44
   title: Main Theme
   uses: world map on foot and by canoe
@@ -1298,9 +1317,11 @@ music:
 - nes: $45
   title: Ship
   uses: world map by ship
+  pending: CG-5
 - nes: $46
   title: Airship
   uses: world map by airship
+  pending: CG-5
 - nes: $47
   title: Town
   uses: the 8 towns
@@ -1308,12 +1329,15 @@ music:
 - nes: $48
   title: Cornelia Castle
   uses: the castles and the Castle of Ordeals
+  pending: CG-5
 - nes: $49
   title: Gurgu Volcano
   uses: Earth Cave, Gurgu Volcano, Titan's Tunnel
+  pending: CG-5
 - nes: $4A
   title: Matoya's Cave
   uses: Ice Cave, Waterfall, Dwarf Cave, Matoya, Sarda, Cardia, Bahamut
+  pending: CG-5
 - nes: $4B
   title: Dungeon
   uses: Marsh Cave, Mirage Tower
@@ -1321,12 +1345,15 @@ music:
 - nes: $4C
   title: Temple of Chaos
   uses: Temple of Fiends, Sea Shrine
+  pending: CG-5
 - nes: $4D
   title: Floating Castle
   uses: Sky Castle
+  pending: CG-5
 - nes: $4E
   title: Sunken Shrine
   uses: Temple of Fiends of the past
+  pending: CG-5
 - nes: $4F
   title: Shop
   uses: shops, inns, clinics
@@ -1338,6 +1365,7 @@ music:
 - nes: $51
   title: Menu Screen
   uses: the field menu
+  pending: CG-5
 - nes: $52
   title: Dead Music
   uses: game over
