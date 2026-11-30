@@ -162,6 +162,19 @@ def approved_metas(root: Path) -> list[Path]:
     return sorted(root.glob("*/*.json"))
 
 
+OFFLINE_TOOLS = {"assets-src/gen/bed_long.py": "gen.bed_long"}   # PT3-B1: sheets built offline from approved art
+
+
+def offline_ok(meta: dict) -> str | None:
+    """A `backend: offline` sheet (built from other approved sheets by a script, no request of its own) is checked by
+    its tool's byte-for-byte rebuild; None when it matches, else why not."""
+    mod = OFFLINE_TOOLS.get(meta.get("tool", ""))
+    if mod is None:
+        return f"backend offline with an unknown tool {meta.get('tool')!r}"
+    import importlib
+    return None if importlib.import_module(mod).check() else f"{meta['tool']} --check: the committed sheet differs"
+
+
 def revived_ok(meta: dict, cache: Path) -> bool:
     """FW-RT revival (docs/REDESIGN_PLAN.md 5): a json with `revived_from` was approved under the old id and prompt, so
     it is checked against the archived key's committed cache file instead of a re-plan."""
@@ -246,6 +259,12 @@ def _approved_keys(check: Callable[[bool, str], None]) -> None:
             if not revived_ok(meta, GEN.CACHE):
                 bad.append(f"{cid} {meta['sheet']}: revived from {meta['revived_from']}, cache/{meta.get('cache_key')} "
                            "missing")
+            continue
+        if meta.get("backend") == "offline":         # PT3-B1: built offline from approved sheets, rebuilt byte for byte
+            done += 1
+            why = offline_ok(meta)
+            if why:
+                bad.append(f"{cid} {meta['sheet']}: {why}")
             continue
         if meta.get("backend") == "user":            # EF-H / PT: user-rendered sheets, re-imported byte for byte
             from gen import field_user as FU
