@@ -23,7 +23,7 @@ describe('CG-10: the Piranha', () => {
     const zones = (WORLD.encounterZones ?? []).filter((z) => ['wat_streams', 'fir_rivers', 'wnd_tarns'].includes(z.id));
     expect(zones.map((z) => z.id).sort()).toEqual(['fir_rivers', 'wat_streams']);   // the world has no wnd_tarns zone since pass S1
     for (const z of zones) {
-      const g = z.encounters.flatMap((e) => ('groups' in e ? e.groups : [])).find((x) => x.id === 'piranha');
+      const g = z.encounters.flatMap((e) => ('groups' in e ? e.groups : [])).find((x) => x?.id === 'piranha');
       expect(g, z.id).toMatchObject({ id: 'piranha', min: 2, max: 4 });
     }
   });
