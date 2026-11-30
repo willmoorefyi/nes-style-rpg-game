@@ -1057,6 +1057,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
@@ -1090,6 +1091,7 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
@@ -1282,6 +1284,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
   spellCharges:
@@ -1315,6 +1318,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
   spellCharges:
@@ -1349,6 +1353,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
   spellCharges:
@@ -1382,6 +1387,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
@@ -1417,6 +1423,7 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
@@ -1499,6 +1506,7 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
@@ -1742,6 +1750,7 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
@@ -1778,6 +1787,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
@@ -1856,6 +1866,7 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }
@@ -2039,6 +2050,7 @@
     luck: 1
   usableEquipment: [sword, axe, hammer, heavy_armor, shield, knight_armor]
   spellLevels: { white: 3, black: 0 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 10, growth: 3 }
   magicDefense: { base: 15, growth: 3 }
@@ -2103,6 +2115,7 @@
     luck: 4
   usableEquipment: [knife, light_sword, sword, nunchaku, light_armor]
   spellLevels: { white: 0, black: 4 }
+  maxCharges: 4   # pass CG-8: NES FF1 caps the Knight's and the Ninja's charges at 4 per level
   # FF1 hit% and magic defence: base + growth * (level - 1) (T4 §1.4)
   hitPercent: { base: 5, growth: 2 }
   magicDefense: { base: 15, growth: 2 }

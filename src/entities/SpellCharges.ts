@@ -19,5 +19,6 @@ export function maxChargesFor(classData: CharacterClassData, charLevel: number, 
       rowLevel = level;
     }
   }
-  return Math.min(MAX_CHARGES, row?.[spellLevel - 1] ?? 0);
+  // pass CG-8: the class's cap (NES FF1: 4 for the Knight and the Ninja, 9 for the rest)
+  return Math.min(classData.maxCharges ?? MAX_CHARGES, row?.[spellLevel - 1] ?? 0);
 }
