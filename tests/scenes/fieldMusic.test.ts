@@ -71,7 +71,7 @@ describe('CG-5: FieldMusic', () => {
     expect(play).toHaveBeenLastCalledWith('castle');
     fm.reset();
     fm.frame('cornelia-castle', 'walking');
-    expect(play.mock.calls.filter((c) => c[0] === 'castle')).toHaveLength(2);
+    expect(play.mock.calls.filter((c) => c[0] === 'castle')).toHaveLength(3);
   });
 
   it('without a loader (a test mock), each map plays its own track', async () => {

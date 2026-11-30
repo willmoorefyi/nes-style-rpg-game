@@ -27,6 +27,8 @@ export interface CutsceneHost {
   endGame?: CutsceneDeps['endGame'];
   /** end_game's card on black (a host without it shows the text as a dialog line). */
   showCard?: CutsceneDeps['showCard'];
+  /** A `music` step (pass CG-5): the field's resolver plays the track. */
+  music?: CutsceneDeps['music'];
 }
 
 /** Play cutscene `id` in the field. Resolves false (and logs) when the id is unknown. */
@@ -50,6 +52,7 @@ export async function playFieldCutscene(id: string, host: CutsceneHost): Promise
     setVehicle: host.setVehicle,
     endGame: host.endGame,
     showCard: host.showCard,
+    music: host.music,
   });
   await manager.play(script);
   // the press that closed the last line, or a mash after the scene, must not talk to the NPC again

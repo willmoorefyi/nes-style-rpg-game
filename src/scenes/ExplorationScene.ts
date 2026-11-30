@@ -1,3 +1,4 @@
+import { FieldMusic } from './exploration/fieldMusic.js';
 import { Container } from 'pixi.js';
 import { battleBackgroundPath } from '../rendering/BattleBackground.js';
 import { battleBackdropId } from './exploration/BattleBackdrop.js';
@@ -85,6 +86,7 @@ export class ExplorationScene implements Scene {
   private battleFlash = new BattleFlashEffect(this.container);
   private fadeOverlay: FadeOverlay;
   private endCard = new EndCard();
+  private readonly music: FieldMusic;   // pass CG-5
   private fieldTransition: FieldTransition;
   private npcs: NPC[] = [];
   /** Every NPC def of the map (flag-hidden ones too) and which of the flagged ones were present at the last refresh. */
@@ -101,6 +103,7 @@ export class ExplorationScene implements Scene {
 
   constructor(game: Game) {
     this.game = game;
+    this.music = new FieldMusic({ play: (id) => game.audio.playMusic(id), loadYaml: game.assets?.loadYaml?.bind(game.assets) });
     this.camera = new Camera(this.worldContainer);
     this.mapTransition = new MapTransitionSystem(game.data);
     this.npcInteraction = new NPCInteractionSystem();
@@ -178,6 +181,7 @@ export class ExplorationScene implements Scene {
   async enter(): Promise<void> {
     this.resetForEnter();
     await this.placeholders.loadArt();
+    await this.music.init();
     await battleArt.load();
     this.encounterSystem.start();
     // the saved / retried / scenario map, or a new game: Cornelia's south gate
@@ -231,7 +235,7 @@ export class ExplorationScene implements Scene {
         onFlagSet: () => this.refreshNpcPresence(),
         warp: (w) => this.fieldTransition.warp(w),
         onHeal: () => this.game.events.emit('partyHealed', {}),
-        inventory: this.game.inventory, showCard: (t) => this.endCard.show(t), endGame: () => this.game.scenes.switchTo('title'), // W1-B (GAP-13)
+        inventory: this.game.inventory, showCard: (t) => { this.music.override('ending'); return this.endCard.show(t); }, music: (t) => this.music.override(t), endGame: () => this.game.scenes.switchTo('title'), // W1-B (GAP-13)
         setVehicle: (v) => this.vehicles.setVehicle(v), // W1-A
       });
     } finally {
@@ -417,6 +421,7 @@ export class ExplorationScene implements Scene {
     }
     if (!this.player) return;
 
+    this.music.frame(this.game.currentMapId, fieldModeOf(this.player.currentMode), this.currentMapData?.music);   // CG-5
     this.refreshNpcPresence(); // a flag set anywhere (an NPC's gift, a step, a battle) shows or hides its NPCs (P3-03)
     // the movement mode's encounter rate times the Encounters boost (0 = Off); the Walk speed boost (src/core/Boosts.ts)
     this.encounterSystem.setRateMultiplier(this.player.encounterRateMultiplier * this.game.boosts.encounters);
@@ -526,9 +531,9 @@ export class ExplorationScene implements Scene {
   }
 
   /** The current map's track (overworld when it names none); playMusic keeps a track that is already playing. */
-  private playMapMusic(): void {
-    const track = this.currentMapData?.music ?? 'overworld';
-    this.game.audio.playMusic(track).catch((e) => console.error(`Music ${track} failed:`, e));
+  private playMapMusic(): void {   // pass CG-5: by place and vehicle (fieldMusic.ts); the next free frame re-checks
+    this.music.reset();
+    this.music.frame(this.game.currentMapId, this.game.fieldMode, this.currentMapData?.music);
   }
 
   onResume(): void {

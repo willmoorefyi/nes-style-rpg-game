@@ -34,7 +34,7 @@ How looping works
     rendered non-circularly with a ringing tail and end in a fade to silence.
 
 How to add a track
-    1. Write a function returning ``Song(...)`` in songs_field.py / songs_fight.py (copy a
+    1. Write a function returning ``Song(...)`` in a songs_*.py module (copy a
        neighbour): choose ``bpm``, ``bar_beats``, ``scale`` (pitch classes), ``Track`` list and
        ``Section`` list.  Each Section gives a chord string ("Am:1 F:1 C:2 G:2", durations in the
        same 1/2/4/8 notation, 1 = a whole note) and a part per track: a note string for melodies
@@ -54,7 +54,10 @@ import numpy as np
 
 __all__ = ["build", "MUSIC_NAMES", "SFX_NAMES"]
 
-MUSIC_NAMES = ["title", "overworld", "town", "shop", "dungeon", "battle", "boss", "victory", "gameover"]
+MUSIC_NAMES = ["title", "overworld", "town", "shop", "dungeon", "battle", "boss", "victory", "gameover",
+               # pass CG-5: the NES-equivalent roles the game lacked (docs/CLASSIC_GAPS_PLAN.md 8)
+               "ship", "airship", "menu", "cave", "volcano", "castle", "temple", "sky", "past", "opening",
+               "ending"]
 SFX_NAMES = ["cursor-move", "cursor-select", "cursor-cancel", "battle-hit", "battle-miss", "battle-victory",
              "spell-cast"]
 
@@ -88,8 +91,9 @@ def _encode_calibrated(x: np.ndarray, target_db: float, wav: Path, ogg: Path) ->
 
 
 def song_registry() -> dict:
-    from . import songs_fight, songs_field
-    return {**songs_field.ALL, **songs_fight.ALL}
+    from . import songs_caves, songs_field, songs_fight, songs_halls, songs_heights, songs_story, songs_travel
+    return {**songs_field.ALL, **songs_fight.ALL, **songs_travel.ALL, **songs_caves.ALL, **songs_halls.ALL,
+            **songs_heights.ALL, **songs_story.ALL}
 
 
 def render_music(name: str) -> tuple[np.ndarray, bool]:

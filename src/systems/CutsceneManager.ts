@@ -15,8 +15,10 @@ export interface CutsceneWarp {
 
 /** A single step in a cutscene script */
 export interface CutsceneStep {
-  type: 'dialog' | 'fade_out' | 'fade_in' | 'wait' | 'set_flag' | 'heal_party' | 'warp' | 'backdrop'
+  type: 'dialog' | 'fade_out' | 'fade_in' | 'wait' | 'set_flag' | 'heal_party' | 'warp' | 'backdrop' | 'music'
     | QuestStepType;
+  /** For music (pass CG-5): the track to play (audio-manifest.json); the field's comes back after the cutscene. */
+  track?: string;
   text?: string;       // for dialog
   duration?: number;   // for fade/wait (ms)
   flag?: string;       // for set_flag
@@ -98,6 +100,8 @@ export interface CutsceneDeps {
   endGame?: () => void | Promise<void>;
   /** end_game's card (lines split on \n, the last one the title); without it the text is a dialog line. */
   showCard?: (text: string) => Promise<void>;
+  /** music (pass CG-5): play a track; a host without it skips the step. */
+  music?: (track: string) => void;
 }
 
 /** The end card end_game shows when its step has no `text`. */
@@ -105,7 +109,7 @@ export const END_GAME_TEXT = 'The End';
 
 /** The step types CutsceneManager plays. */
 export const CUTSCENE_STEP_TYPES: readonly CutsceneStep['type'][] =
-  ['dialog', 'fade_out', 'fade_in', 'wait', 'set_flag', 'heal_party', 'warp', 'backdrop', ...QUEST_STEP_TYPES];
+  ['dialog', 'fade_out', 'fade_in', 'wait', 'set_flag', 'heal_party', 'warp', 'backdrop', 'music', ...QUEST_STEP_TYPES];
 
 /**
  * Lightweight cutscene system: executes a sequence of steps.
@@ -178,6 +182,10 @@ export class CutsceneManager {
           this.backdropWarned = true;
           console.error('Cutscene backdrop step skipped: this host shows no backdrops');
         }
+        break;
+
+      case 'music':
+        if (step.track) this.deps.music?.(step.track);
         break;
 
       case 'give_item': case 'take_item':

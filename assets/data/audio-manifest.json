@@ -8,7 +8,18 @@
     "victory": "assets/audio/music/victory.ogg",
     "gameover": "assets/audio/music/gameover.ogg",
     "title": "assets/audio/music/title.ogg",
-    "shop": "assets/audio/music/shop.ogg"
+    "shop": "assets/audio/music/shop.ogg",
+    "ship": "assets/audio/music/ship.ogg",
+    "airship": "assets/audio/music/airship.ogg",
+    "menu": "assets/audio/music/menu.ogg",
+    "cave": "assets/audio/music/cave.ogg",
+    "volcano": "assets/audio/music/volcano.ogg",
+    "castle": "assets/audio/music/castle.ogg",
+    "temple": "assets/audio/music/temple.ogg",
+    "sky": "assets/audio/music/sky.ogg",
+    "past": "assets/audio/music/past.ogg",
+    "opening": "assets/audio/music/opening.ogg",
+    "ending": "assets/audio/music/ending.ogg"
   },
   "sfx": {
     "cursor-move": "assets/audio/sfx/cursor-move.ogg",

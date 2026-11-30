@@ -92,6 +92,7 @@ export class FieldMenuScene implements Scene {
   }
 
   enter(): void {
+    this.game.audio?.playMusic('menu')?.catch((e) => console.error('Menu music failed:', e));   // pass CG-5 (NES)
     // C7: Evaluate canSave on enter, not constructor
     const exploration = this.game.scenes.get<ExplorationScene>('exploration');
     // redraws the item, so Save is only grey where the map forbids saving

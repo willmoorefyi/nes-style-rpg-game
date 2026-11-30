@@ -85,6 +85,8 @@
 # princess's lute: the hammers ring over a fade, then BRIDGE_BUILT (the patch north_bridge lays the deck over the gap).
 - id: a1_bridge_finished
   steps:
+    - type: music          # pass CG-5: FF1's opening theme plays at the bridge, as the journey begins
+      track: opening
     - type: dialog
       text: "Foreman: Right, lads, the King's warriors are here! Last span, and lively!"
     - type: fade_out

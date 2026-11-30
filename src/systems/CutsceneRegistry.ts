@@ -15,6 +15,7 @@ function validDim(dim: unknown): boolean {
 export function scriptProblem(steps: readonly CutsceneStep[]): string | null {
   for (const [i, step] of steps.entries()) {
     if (!CUTSCENE_STEP_TYPES.includes(step?.type)) return `step ${i} has unknown type '${String(step?.type)}'`;
+    if (step.type === 'music' && (typeof step.track !== 'string' || !step.track)) return `step ${i} (music) has no track`;
     if (step.type === 'warp' && !cutsceneWarp(step)) return `step ${i} is a warp without map and an entrance or x and y`;
     if ((step.type === 'give_item' || step.type === 'take_item') && (typeof step.item !== 'string' || !step.item)) {
       return `step ${i} is a ${step.type} without an item`;

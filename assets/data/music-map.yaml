@@ -1,0 +1,36 @@
+# Field music by place and vehicle (pass CG-5, docs/CLASSIC_GAPS_PLAN.md 8). NES FF1 picks the world map's track by
+# vehicle and every other map's by its tileset (DIS lut_VehicleMusic / lut_TilesetMusicTrack; facts §9), so the maps
+# that share an NES tileset share a track here. The first matching glob wins; a map no glob matches keeps its own
+# `music` (towns, shops, inns), else `overworld`. Read by src/scenes/exploration/fieldMusic.ts.
+vehicles:          # the world map (overworld) by movement mode; walking and canoe share the main theme, as on the NES
+  walking: overworld
+  canoe: overworld
+  ship: ship
+  airship: airship
+maps:
+  # NES tileset 1, "Cornelia Castle": the castles and the Castle of Ordeals
+  - {glob: cornelia-castle*, track: castle}
+  - {glob: elfheim-castle*, track: castle}
+  - {glob: western-keep-*, track: castle}
+  - {glob: citadel-*, track: castle}
+  # tileset 2, "Gurgu Volcano": the Earth Cave, Gurgu Volcano, Titan's Tunnel
+  - {glob: cavern-earth-*, track: volcano}
+  - {glob: gurgu-*, track: volcano}
+  - {glob: giant-tunnel, track: volcano}
+  # tileset 3, "Matoya's Cave": the Ice Cave, the Waterfall, the Dwarf Cave, Matoya, Sarda, Cardia, Bahamut
+  - {glob: matoya-cave, track: cave}
+  - {glob: ice-cavern-*, track: cave}
+  - {glob: waterfall-cave, track: cave}
+  - {glob: dwarf-hall, track: cave}
+  - {glob: sage-cave, track: cave}
+  - {glob: cardia-deep, track: cave}
+  # tileset 4, "Dungeon": the Marsh Cave and the Mirage Tower
+  - {glob: marsh-cave-*, track: dungeon}
+  - {glob: mirage-*, track: dungeon}
+  # tileset 5, "Temple of Chaos": the Temple of Fiends and the Sea Shrine
+  - {glob: temple-of-fiends, track: temple}
+  - {glob: sea-shrine-*, track: temple}
+  # tileset 6, "Floating Castle": the Sky Castle
+  - {glob: sky-castle-*, track: sky}
+  # tileset 7: the Temple of Fiends of the past
+  - {glob: past-*, track: past}
