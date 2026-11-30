@@ -359,3 +359,37 @@ not reduce land; the bays (R4) remove about 120 cells from 33,126.
 - AGENTS.md's six steps, plus `npm run travel` and `npm run grind-fit -- --check docs/steps_ff1_base.json`.
 - A browser pass over every R1-R6 preview, screenshots in `~/temp/ff-game/playtest2/`.
 - Then fast-forward `mainline`, switch the main checkout, and push.
+
+## Rev 2.1 (Momus round 2: OKAY 4/5; its required fixes)
+- **R4 berth invariant (required 1).**
+  - New `world.py` line `berths` (`worldgen/gates_berths.py`), with a TS twin in `fieldRulesBerths.test.ts`, checking
+    patches off and on:
+    - each berth is in the same ship component as its canonical `(x, y)`;
+    - every walkable 4-neighbour of each berth is in the same walking component as the canonical dock's land side, and
+      is not a gate, transition or patch cell.
+  - Its selftest fixture (a berth facing another component) must fail.
+  - With this invariant, proofs (b) and (c) still hold on the canonical-dock model.
+  - When a pier splits the bay, the berths are the bay's water cells 4-adjacent to the quay or the pier. The Frost Shore
+    `fir_ice` may have 1 berth if the Rime Gorge's constraints leave no room; the test allows `>= 1` there and logs it.
+- **R6 bed patch (required 2).**
+  - The `PRINCE_AWAKE` patch names `terrain` = the bed cells' compiled blocked terrain, so both cells stay unwalkable
+    set and unset (`longBeds.test.ts` asserts both).
+  - `bed_long*` draws below-layer pixels only, inside its two cells (no lift, no above rows).
+  - The talk target `elfheim_prince` (`sprite: none`) sits on the bed's top cell. The player talks from the free floor
+    cell beside it, named in the layout.
+  - `map_checks`' talkable and static-NPC checks must accept it, or get a `sprite: none` exception with a test.
+- **R1 no-bounce API (required 3).** A new `fieldRules.gateRefusal(map, from, to, mode, state): KeyItemGate | null`,
+  built on `gateCheck`, so the message comes from the one rule path. `ExplorationScene` calls it before starting a
+  move. `fieldStep` is unchanged: a refused step there already yields empty `setFlags`, which is why no flag is set.
+- **R1 roof layer.** A roof hides whatever is inside the room from outside (NPCs, chests), as on the NES; a test pins
+  this.
+- **R1 gear.** `pt3-rooms` runs `grind-fit --check` itself.
+- **R3 land.** A `LAND_TARGET` re-baseline is a geometry decision: logged and reported to the user, not covered by the
+  standing balance rule.
+- **R0 amended (parallel work).**
+  - `pt3-world` runs in parallel from `mainline`; it shares no files with the other two but `quest.yaml` (`grind`
+    lines).
+  - `pt3-beds` and `pt3-rooms` start together. `pt3-beds`' first commit is the `castle.py` extraction; `pt3-rooms`
+    leaves `castle.py`, `common.py`'s bed code and `town_elfheim_castle.py`'s chamber alone until it has rebased onto
+    `pt3-beds`.
+  - Merge order at integration: beds, rooms, world.
