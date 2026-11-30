@@ -265,6 +265,7 @@ encounters:
 battleBackgrounds: {default: sky_palace}
 no_static_chokepoints: true
 no_unreachable_walkable: true
+roof_ground: F
 canSave: true
 exit: {map: overworld, entrance: wnd_mirage}
 keyItemGates:
@@ -281,3 +282,16 @@ ambient:
 - {kind: flame, prop: light_pylon, x: 9, y: 5}
 - {kind: flame, prop: light_pylon, x: 11, y: 28}
 - {kind: flame, prop: console, x: 29, y: 29}
+rooms:
+- id: chandlery
+  rects:
+  - [4, 36, 16, 42]
+  doors:
+  - {x: 15, y: 35}
+  - {x: 16, y: 35}
+- id: loft
+  rects:
+  - [23, 36, 36, 42]
+  doors:
+  - {x: 23, y: 35}
+  - {x: 24, y: 35}

@@ -81,6 +81,8 @@ def build() -> Floor:
             ["Fenwarden Ysolde: The water has gone still since you came up. Whatever kept the barrow is quiet.",
              "The crown you carry was never the marsh's to keep. Take it north to the keep on the arm."])},
     ]
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U9): FF1's door rooms, unlocked
+    f.room("south_room", [(22, 23, 31, 27)], [(26, 28)])
     return f
 
 

@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/sky-castle-3f/below_0_0.png, assets/maps/ai/sky-castle-3f/below_0_1.png, assets/maps/ai/sky-castle-3f/below_0_2.png, assets/maps/ai/sky-castle-3f/below_1_0.png, assets/maps/ai/sky-castle-3f/below_1_1.png,
     assets/maps/ai/sky-castle-3f/below_1_2.png]
   above: [null, null, null, null, null, null]
+  roofs: {sealed_vault: assets/maps/ai/sky-castle-3f/roof_sealed_vault.png, copy_room: assets/maps/ai/sky-castle-3f/roof_copy_room.png, instrument_room: assets/maps/ai/sky-castle-3f/roof_instrument_room.png}
+  doors: {door_open: assets/maps/ai/sky-castle-3f/door_open.png, door_plain: assets/maps/ai/sky-castle-3f/door_plain.png}
 entrances:
   arrival: [20, 25]
   up: [20, 7]
@@ -158,3 +160,28 @@ ambient:
       '...................12..', '.......1.211...1....11.', '....1..11.22.......1112', 2.1...1..1.11.1........, 121...11..1............, '.......................', '.......................', '.......................',
       '.......................', '.......................', '.......................', '.......................', '........11.............', '........1..............', '........11....12.......']
     tongue: false
+rooms:
+- id: sealed_vault
+  rects:
+  - [1, 22, 6, 27]
+  doors:
+  - x: 2
+    y: 21
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [1, 20, 6, 27]
+- id: copy_room
+  rects:
+  - [9, 23, 13, 27]
+  doors:
+  - x: 14
+    y: 25
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [9, 21, 13, 27]
+- id: instrument_room
+  rects:
+  - [24, 23, 32, 27]
+  doors:
+  - x: 23
+    y: 25
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [24, 21, 32, 27]

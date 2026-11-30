@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/sea-shrine-b1/below_0_0.png, assets/maps/ai/sea-shrine-b1/below_0_1.png, assets/maps/ai/sea-shrine-b1/below_0_2.png, assets/maps/ai/sea-shrine-b1/below_1_0.png, assets/maps/ai/sea-shrine-b1/below_1_1.png,
     assets/maps/ai/sea-shrine-b1/below_1_2.png]
   above: [null, null, null, null, null, null]
+  roofs: {elder_room: assets/maps/ai/sea-shrine-b1/roof_elder_room.png}
+  doors: {door_open: assets/maps/ai/sea-shrine-b1/door_open.png, door_plain: assets/maps/ai/sea-shrine-b1/door_plain.png}
 entrances:
   down: [16, 20]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -115,3 +117,12 @@ ambient:
       .1................11, 11................11, 11................11, 1..................1, '....................', '....................', '....................', '....................', '....................',
       '....................', '..........1.........', '....................', '....................', '..........11........']
     tongue: true
+rooms:
+- id: elder_room
+  rects:
+  - [15, 10, 18, 12]
+  doors:
+  - x: 16
+    y: 9
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [15, 10, 18, 12]

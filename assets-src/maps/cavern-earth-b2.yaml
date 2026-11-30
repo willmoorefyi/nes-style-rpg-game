@@ -252,3 +252,9 @@ exit: {map: overworld, entrance: ert_earth_cave}
 ambient:
 - {kind: flame, prop: wall_torch, x: 23, y: 4}
 - {kind: flame, prop: mushrooms_glow, x: 46, y: 22}
+rooms:
+- id: annex
+  rects:
+  - [2, 30, 10, 38]
+  doors:
+  - {x: 6, y: 39}

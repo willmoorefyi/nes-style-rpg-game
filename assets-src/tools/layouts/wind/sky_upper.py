@@ -71,6 +71,10 @@ f3.npcs += [
     {"id": "wnd_ancient_archive", "sprite": "robot_ancient", "x": 30, "y": 19, "dialog": [   # AR-N3: flavour only
         "An old robot, green with age, stands in the corner of the hall. Its eyes brighten as you pass, then dim."]},
 ]
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U29, U30, U31): FF1's door rooms, unlocked
+f3.room("sealed_vault", [(1, 22, 6, 27)], [(2, 21)])
+f3.room("copy_room", [(9, 23, 13, 27)], [(14, 25)])
+f3.room("instrument_room", [(24, 23, 32, 27)], [(23, 25)])
 f3.write("Sky Castle 3F: the archive; shelf stacks and star charts, a sealed vault down a west passage.",
          {"arrival": [20, 25], "up": [20, 7]}, table=UPPER, bg="sky_palace", script=SCRIPT,
          extra={"inspect": [{"x": 15, "y": 18, "text": [
@@ -112,6 +116,8 @@ f4.npcs += [
     {"id": "wnd_ancient_stoker", "sprite": "robot_ancient", "x": 31, "y": 13, "dialog": [   # AR-N3: flavour only
         "The old robot tends the furnace with an empty shovel. It swings it to the fire, and lifts it again."]},
 ]
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U32): FF1's door rooms, unlocked
+f4.room("boiler_room", [(24, 30, 40, 35)], [(30, 29), (31, 29)])
 f4.write("Sky Castle 4F: the engine halls; three halls of furnaces and pistons, the Warmech's beat.",
          {"arrival": [5, 14], "up": [36, 23]}, table=UPPER, bg="sky_palace", script=SCRIPT,
          extra={"encounterZones": [{"id": ENGINE_ZONE, "name": "Sky Castle Engine Halls", "rects": [[0, 0, 43, 37]],

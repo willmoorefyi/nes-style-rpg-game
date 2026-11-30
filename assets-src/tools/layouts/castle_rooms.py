@@ -48,3 +48,12 @@ def dress_treasury(f1) -> None:
     f1.deco([["gold_heap"]], 36, 22)
     f1.deco([["crown_cushion"]], 40, 19)        # PT3-R2: in the vault, between the two chests
     f1.room("vault", [(39, 19, 41, 21), (40, 22, 40, 22)], [(40, 23)])
+
+
+def side_rooms_2f(f2) -> None:
+    """PT3-R3 (docs/PLAYTEST_PT3_PLAN.md R1 table U5-U8): FF1's side rooms of the castle, the four corner rooms of 2F
+    (the maid's, the tower guard's, the court mage's and the chapel), each behind an unlocked double door."""
+    f2.room("maid_room", [(2, 6, 10, 14)], [(11, 10), (11, 11)])
+    f2.room("guard_room", [(33, 6, 41, 14)], [(32, 10), (32, 11)])
+    f2.room("study", [(2, 18, 10, 25)], [(11, 21), (11, 22)])
+    f2.room("chapel", [(33, 18, 41, 25)], [(32, 21), (32, 22)])

@@ -106,6 +106,8 @@ def b5() -> Room:
                    "cutscene": {"id": "ert_earth_crystal", "onceFlag": "EARTH_CRYSTAL_LIT",
                                 "requiredFlags": ["EARTH_CAVE_COMPLETE"]},
                    "dialog": ["A pale shade of the king kneels at the altar, his hands on a dull grey crystal."]})
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U16): FF1's door rooms, unlocked
+    r.room("lich_hall", [(9, 3, 22, 13), (23, 4, 26, 8)], [(18, 14), (19, 14)])
     r.write_floor("Cavern of Earth B5: the cold approach round the west side to the throne hall; the crystal's altar "
                   "beside the throne.",
                   {"arrival": [16, 38], "boss": [15, 8]}, mats=ICE, encounters=B5_TABLE, background="throne_lich",

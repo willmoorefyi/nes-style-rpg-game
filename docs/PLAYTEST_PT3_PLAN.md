@@ -396,6 +396,27 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - Scenarios: `pt3_castle_treasury` (+ `_key`), `pt3_marsh_b3_room` (+ `_key`), `pt3_elfheim_vault_key`,
   `pt3_keep_niches_key`, `pt3_dwarf_strongroom_key`.
 
+**R-D3 decisions (PT3-R3, FF1's unlocked door rooms U5-U36).**
+- D-PT3R-26: all 32 unlocked rows are built as tabled (rects and doors unchanged; no carve, no chest moved, no row
+  added or dropped), so the room table is complete: 43 rooms on 24 maps (7 locked, 36 open). Each script calls
+  `room()` before it writes (the caverns before `write_floor`); Cornelia 2F's four through
+  `castle_rooms.side_rooms_2f` (`castle.py` 344 lines). The doors are the bar gate (`door_plain`) / open arch. No
+  dungeon's cells, chests or tours changed: `npm run travel` 80 / 80 in window, no figure moved.
+- D-PT3R-27 (browser check, `24_sea_shrine_b2_outside` .. `25_sea_shrine_b2_doorway`): in a north door (the chapter
+  house's) the two-tile hero's head overhangs the cell above, which is outside the room, so the black mask cut it off.
+  `FieldRooms.headZ` now lifts the hero over the mask while it stands in a door whose cell above is masked
+  (`PlayerController.setOverMask`; `ExplorationScene.ts` 580 lines); test in `fieldRooms.test.ts`. Known limit: an
+  NPC in a north door is not lifted (none stands in one).
+- D-PT3R-28 (`28_sky_castle_outside`): the Sky Castle's wall top `W` is open sky, so its roofs read as empty sky with
+  doors over the void. A floor with rooms now writes `roof_ground: F` (the parapet's masonry, `sky_common.py`), so a
+  room reads as a building from outside.
+- D-PT3R-29: Sea Shrine B1's elder's room (U19) is an islet in the lagoon with no walls; from inside, the lagoon round
+  it shows as its walls (the shown-cells rule, D-PT3R-11). Kept: it reads as a hut on the water from outside.
+- D-PT3R-30: no gate and no `nonLoadBearing` row changed (unlocked rooms), so `--mutate` was not re-run; the R-D2 run
+  stands.
+- Scenarios: `pt3_sea_shrine_room`, `pt3_sea_shrine_b2_room`, `pt3_marsh_b2_room`, `pt3_sky_castle_room`,
+  `pt3_past_temple_room` (each + `_inside`); screenshots `22`-`31` in `~/temp/ff-game/playtest2/rooms/`.
+
 ### R2. The stray ford (S2)
 - **`hydro.crossing`** returns a run only when every flank cell is in WET. With none, `fords()` fills that crossing's
   river cells inside the corridor band as `.` and counts it in `cut`. The old fallback goes.

@@ -566,3 +566,28 @@ unreachable_ok:
 - [20, 7]
 - [23, 6]
 - [23, 7]
+rooms:
+- id: maid_room
+  rects:
+  - [2, 6, 10, 14]
+  doors:
+  - {x: 11, y: 10}
+  - {x: 11, y: 11}
+- id: guard_room
+  rects:
+  - [33, 6, 41, 14]
+  doors:
+  - {x: 32, y: 10}
+  - {x: 32, y: 11}
+- id: study
+  rects:
+  - [2, 18, 10, 25]
+  doors:
+  - {x: 11, y: 21}
+  - {x: 11, y: 22}
+- id: chapel
+  rects:
+  - [33, 18, 41, 25]
+  doors:
+  - {x: 32, y: 21}
+  - {x: 32, y: 22}

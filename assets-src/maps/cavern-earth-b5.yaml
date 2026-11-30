@@ -262,3 +262,11 @@ scriptedEncounters:
 ambient:
 - {kind: flame, prop: wall_torch, x: 26, y: 3}
 - {kind: flame, prop: wall_torch, x: 9, y: 28}
+rooms:
+- id: lich_hall
+  rects:
+  - [9, 3, 22, 13]
+  - [23, 4, 26, 8]
+  doors:
+  - {x: 18, y: 14}
+  - {x: 19, y: 14}

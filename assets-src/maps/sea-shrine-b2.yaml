@@ -262,3 +262,33 @@ inspect:
 - x: 10
   y: 8
   text: ['Under the water lies a garden: rows of sea-kale in stone beds, swaying in a current you cannot feel.']
+rooms:
+- id: chapter_house
+  rects:
+  - [11, 25, 24, 27]
+  doors:
+  - {x: 17, y: 24}
+  - {x: 18, y: 24}
+  - {x: 22, y: 28}
+  - {x: 23, y: 28}
+- id: ossuary
+  rects:
+  - [12, 31, 33, 36]
+  - [12, 37, 12, 38]
+  doors:
+  - {x: 22, y: 30}
+  - {x: 23, y: 30}
+- id: infirmary
+  rects:
+  - [38, 12, 45, 30]
+  - [42, 10, 42, 11]
+  doors:
+  - {x: 37, y: 21}
+  - {x: 37, y: 22}
+- id: refectory
+  rects:
+  - [2, 17, 6, 27]
+  - [2, 28, 2, 29]
+  doors:
+  - {x: 7, y: 19}
+  - {x: 7, y: 20}

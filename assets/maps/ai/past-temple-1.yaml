@@ -11,6 +11,8 @@ art:
     assets/maps/ai/past-temple-1/below_1_2.png, assets/maps/ai/past-temple-1/below_2_0.png, assets/maps/ai/past-temple-1/below_2_1.png, assets/maps/ai/past-temple-1/below_2_2.png, assets/maps/ai/past-temple-1/below_3_0.png,
     assets/maps/ai/past-temple-1/below_3_1.png, assets/maps/ai/past-temple-1/below_3_2.png]
   above: [null, null, null, null, null, null, null, null, null, null, null, null]
+  roofs: {lich_hall: assets/maps/ai/past-temple-1/roof_lich_hall.png}
+  doors: {door_open: assets/maps/ai/past-temple-1/door_open.png, door_plain: assets/maps/ai/past-temple-1/door_plain.png}
 entrances:
   arrival: [31, 50]
   down: [15, 6]
@@ -185,3 +187,15 @@ ambient:
     rows: ['......1................', '.....11................', '....111.........33.....', '...111..........31..1..', '...113...........11.11.', '...11............311.11', .3113...11.......311..1, 1111..............111..,
       111...............111.., 1113..1...........131.., .1333133..3......3331.., '....13333.331..3333....']
     tongue: true
+rooms:
+- id: lich_hall
+  rects:
+  - [13, 3, 26, 8]
+  doors:
+  - x: 19
+    y: 9
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 20
+    y: 9
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [13, 1, 26, 8]

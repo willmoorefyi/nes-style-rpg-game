@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/past-temple-4/below_0_0.png, assets/maps/ai/past-temple-4/below_0_1.png, assets/maps/ai/past-temple-4/below_0_2.png, assets/maps/ai/past-temple-4/below_1_0.png, assets/maps/ai/past-temple-4/below_1_1.png,
     assets/maps/ai/past-temple-4/below_1_2.png, assets/maps/ai/past-temple-4/below_2_0.png, assets/maps/ai/past-temple-4/below_2_1.png, assets/maps/ai/past-temple-4/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
+  roofs: {well_room: assets/maps/ai/past-temple-4/roof_well_room.png}
+  doors: {door_open: assets/maps/ai/past-temple-4/door_open.png, door_plain: assets/maps/ai/past-temple-4/door_plain.png}
 entrances:
   arrival: [2, 4]
   down: [16, 17]
@@ -159,3 +161,15 @@ ambient:
     rows: ['......1................', '.....11................', '....111.........33.....', '...111..........31..1..', '...113...........11.11.', '...11............311.11', .3113...11.......311..1, 1111..............111..,
       111...............111.., 1113..1...........131.., .1333133..3......3331.., '....13333.331..3333....']
     tongue: true
+rooms:
+- id: well_room
+  rects:
+  - [14, 16, 19, 21]
+  doors:
+  - x: 14
+    y: 15
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 15
+    y: 15
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [14, 14, 19, 21]

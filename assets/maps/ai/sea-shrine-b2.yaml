@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/sea-shrine-b2/below_0_0.png, assets/maps/ai/sea-shrine-b2/below_0_1.png, assets/maps/ai/sea-shrine-b2/below_0_2.png, assets/maps/ai/sea-shrine-b2/below_1_0.png, assets/maps/ai/sea-shrine-b2/below_1_1.png,
     assets/maps/ai/sea-shrine-b2/below_1_2.png, assets/maps/ai/sea-shrine-b2/below_2_0.png, assets/maps/ai/sea-shrine-b2/below_2_1.png, assets/maps/ai/sea-shrine-b2/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
+  roofs: {chapter_house: assets/maps/ai/sea-shrine-b2/roof_chapter_house.png, ossuary: assets/maps/ai/sea-shrine-b2/roof_ossuary.png, infirmary: assets/maps/ai/sea-shrine-b2/roof_infirmary.png, refectory: assets/maps/ai/sea-shrine-b2/roof_refectory.png}
+  doors: {door_open: assets/maps/ai/sea-shrine-b2/door_open.png, door_plain: assets/maps/ai/sea-shrine-b2/door_plain.png}
 entrances:
   down: [30, 21]
   up: [3, 5]
@@ -128,3 +130,57 @@ inspect:
   y: 8
   text: ['Under the water lies a garden: rows of sea-kale in stone beds, swaying in a current you cannot feel.']
 exit: {map: overworld, entrance: wat_onrac}
+rooms:
+- id: chapter_house
+  rects:
+  - [11, 25, 24, 27]
+  doors:
+  - x: 17
+    y: 24
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 18
+    y: 24
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 22
+    y: 28
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 23
+    y: 28
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [11, 24, 24, 27]
+- id: ossuary
+  rects:
+  - [12, 31, 33, 36]
+  - [12, 37, 12, 38]
+  doors:
+  - x: 22
+    y: 30
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 23
+    y: 30
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [12, 29, 33, 38]
+- id: infirmary
+  rects:
+  - [38, 12, 45, 30]
+  - [42, 10, 42, 11]
+  doors:
+  - x: 37
+    y: 21
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 37
+    y: 22
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [38, 8, 45, 30]
+- id: refectory
+  rects:
+  - [2, 17, 6, 27]
+  - [2, 28, 2, 29]
+  doors:
+  - x: 7
+    y: 19
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 7
+    y: 20
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [2, 15, 6, 29]

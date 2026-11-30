@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/sky-castle-4f/below_0_0.png, assets/maps/ai/sky-castle-4f/below_0_1.png, assets/maps/ai/sky-castle-4f/below_0_2.png, assets/maps/ai/sky-castle-4f/below_1_0.png, assets/maps/ai/sky-castle-4f/below_1_1.png,
     assets/maps/ai/sky-castle-4f/below_1_2.png, assets/maps/ai/sky-castle-4f/below_2_0.png, assets/maps/ai/sky-castle-4f/below_2_1.png, assets/maps/ai/sky-castle-4f/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
+  roofs: {boiler_room: assets/maps/ai/sky-castle-4f/roof_boiler_room.png}
+  doors: {door_open: assets/maps/ai/sky-castle-4f/door_open.png, door_plain: assets/maps/ai/sky-castle-4f/door_plain.png}
 entrances:
   arrival: [5, 14]
   up: [36, 23]
@@ -191,3 +193,15 @@ ambient:
       '...................12..', '.......1.211...1....11.', '....1..11.22.......1112', 2.1...1..1.11.1........, 121...11..1............, '.......................', '.......................', '.......................',
       '.......................', '.......................', '.......................', '.......................', '........11.............', '........1..............', '........11....12.......']
     tongue: false
+rooms:
+- id: boiler_room
+  rects:
+  - [24, 30, 40, 35]
+  doors:
+  - x: 30
+    y: 29
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 31
+    y: 29
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [24, 28, 40, 35]

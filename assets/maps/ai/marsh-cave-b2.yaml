@@ -11,6 +11,8 @@ art:
     assets/maps/ai/marsh-cave-b2/below_1_1.png, assets/maps/ai/marsh-cave-b2/below_1_2.png, assets/maps/ai/marsh-cave-b2/below_1_3.png, assets/maps/ai/marsh-cave-b2/below_2_0.png, assets/maps/ai/marsh-cave-b2/below_2_1.png,
     assets/maps/ai/marsh-cave-b2/below_2_2.png, assets/maps/ai/marsh-cave-b2/below_2_3.png]
   above: [null, null, null, null, null, null, null, null, null, null, null, null]
+  roofs: {eel_keepers: assets/maps/ai/marsh-cave-b2/roof_eel_keepers.png}
+  doors: {door_open: assets/maps/ai/marsh-cave-b2/door_open.png, door_plain: assets/maps/ai/marsh-cave-b2/door_plain.png}
 entrances:
   arrival: [4, 8]
   arrival_east: [48, 32]
@@ -236,3 +238,15 @@ ambient:
     rows: ['.......11', '.......11', '.......11', .111...11, .11131.11, .33331.11, 133331..1, 133331..1, 13..31..1, 1...31..1, 313..3..1, '........1', '........1', '........1', '.........', '.........',
       '.........', '.........', '....1....']
     tongue: false
+rooms:
+- id: eel_keepers
+  rects:
+  - [25, 12, 31, 20]
+  doors:
+  - x: 24
+    y: 15
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 24
+    y: 16
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [25, 10, 31, 20]

@@ -384,3 +384,15 @@ rooms:
   - [26, 16, 26, 16]
   doors:
   - {x: 26, y: 17}
+- id: bier_hall
+  rects:
+  - [2, 3, 13, 9]
+  doors:
+  - {x: 5, y: 10}
+  - {x: 6, y: 10}
+- id: ossuary
+  rects:
+  - [49, 18, 57, 31]
+  doors:
+  - {x: 48, y: 20}
+  - {x: 48, y: 21}

@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Room as BaseRoom  # noqa: E402
-from castle_rooms import VAULT_GATE, carve_vault, dress_barracks, dress_treasury  # noqa: E402
+from castle_rooms import VAULT_GATE, carve_vault, dress_barracks, dress_treasury, side_rooms_2f  # noqa: E402
 
 KITS = ["castle", "interior", "town"]
 CASTLE_MATS = {"floor_stone": "marble", "in_wall_face": "castle_wall_in",
@@ -276,6 +276,7 @@ f2.npcs += [
     {"id": "chapel_priest", "sprite": "mage", "x": 37, "y": 21,
      "dialog": ["Welcome to the royal chapel.", "May the light of the crystals watch over you."]},
 ]
+side_rooms_2f(f2)                        # PT3-R3: FF1's side rooms, the four corner rooms (castle_rooms.py)
 f2.write("Cornelia Castle 2F: throne room, the princess's chamber, the King's study, guard room (tower stair),"
          " chapel.",
          {"stairs": [21, 23], "tower": [37, 6], "throne_return": [21, 9]},     # T2: the rescue warps here

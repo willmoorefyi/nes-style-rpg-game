@@ -276,3 +276,9 @@ hazards:
 ambient:
 - {kind: flame, prop: bog_lantern, x: 28, y: 41}
 - {kind: flame, prop: mushrooms_glow, x: 49, y: 28}
+rooms:
+- id: south_room
+  rects:
+  - [22, 23, 31, 27]
+  doors:
+  - {x: 26, y: 28}

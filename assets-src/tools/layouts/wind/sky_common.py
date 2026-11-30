@@ -63,6 +63,8 @@ class Room(BaseRoom):
               extra: dict | None = None, chance: int = CHANCE):
         quiet = {"encounterChance": chance, "encounters": table, "battleBackgrounds": {"default": bg},
                  "no_static_chokepoints": True, "no_unreachable_walkable": True}
+        if self.rooms:      # PT3-R3 (D-PT3R-27): the wall top is open sky, so a room's roof is the parapet's masonry
+            quiet["roof_ground"] = "F"
         return super().write(header + "\n" + NOTE, entrances, kits=KITS, mats=MATS, trim=None, quiet=quiet,
                              script=script, legend=LEGEND, music="dungeon", extra={"exit": EXIT, **(extra or {})})
 

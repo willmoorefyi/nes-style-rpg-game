@@ -272,3 +272,10 @@ no_static_chokepoints: true
 no_unreachable_walkable: true
 ambient:
 - {kind: flame, prop: wall_torch, x: 24, y: 9}
+rooms:
+- id: vault
+  rects:
+  - [8, 3, 21, 7]
+  doors:
+  - {x: 7, y: 4}
+  - {x: 7, y: 5}

@@ -484,6 +484,106 @@
   items: { mystic_key: 1 }
   gold: 100
   enemies: []
+- id: pt3_sea_shrine_room
+  name: "PT3 - Sea Shrine B1 elder's room, outside, at its door"
+  mode: field
+  map: sea-shrine-b1
+  spawn: [16, 8]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_sea_shrine_room_inside
+  name: "PT3 - Sea Shrine B1 elder's room, inside"
+  mode: field
+  map: sea-shrine-b1
+  spawn: [17, 11]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_sea_shrine_b2_room
+  name: "PT3 - Sea Shrine B2 chapter house, outside, at its door"
+  mode: field
+  map: sea-shrine-b2
+  spawn: [17, 23]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_sea_shrine_b2_room_inside
+  name: "PT3 - Sea Shrine B2 chapter house, inside"
+  mode: field
+  map: sea-shrine-b2
+  spawn: [17, 26]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_marsh_b2_room
+  name: "PT3 - Marsh Cave B2 eel-keepers' cell, outside, at its door"
+  mode: field
+  map: marsh-cave-b2
+  spawn: [23, 15]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_marsh_b2_room_inside
+  name: "PT3 - Marsh Cave B2 eel-keepers' cell, inside"
+  mode: field
+  map: marsh-cave-b2
+  spawn: [27, 16]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_sky_castle_room
+  name: "PT3 - Sky Castle 1F chandlery, outside, at its door"
+  mode: field
+  map: sky-castle-1f
+  spawn: [15, 34]
+  party:
+    - { class: warrior, name: WAR, level: 35, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_sky_castle_room_inside
+  name: "PT3 - Sky Castle 1F chandlery, inside"
+  mode: field
+  map: sky-castle-1f
+  spawn: [10, 39]
+  party:
+    - { class: warrior, name: WAR, level: 35, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_past_temple_room
+  name: "PT3 - Temple of the Past 1 lich's hall, outside, at its door"
+  mode: field
+  map: past-temple-1
+  spawn: [19, 10]
+  party:
+    - { class: warrior, name: WAR, level: 35, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_past_temple_room_inside
+  name: "PT3 - Temple of the Past 1 lich's hall, inside"
+  mode: field
+  map: past-temple-1
+  spawn: [19, 6]
+  party:
+    - { class: warrior, name: WAR, level: 35, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: r_temple_party
   name: R - Lv2 start kit at the temple entry (B9)
   mode: field

@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/cornelia-castle-2f/below_0_0.png, assets/maps/ai/cornelia-castle-2f/below_0_1.png, assets/maps/ai/cornelia-castle-2f/below_0_2.png, assets/maps/ai/cornelia-castle-2f/below_1_0.png,
     assets/maps/ai/cornelia-castle-2f/below_1_1.png, assets/maps/ai/cornelia-castle-2f/below_1_2.png]
   above: [null, null, null, null, null, null]
+  roofs: {maid_room: assets/maps/ai/cornelia-castle-2f/roof_maid_room.png, guard_room: assets/maps/ai/cornelia-castle-2f/roof_guard_room.png, study: assets/maps/ai/cornelia-castle-2f/roof_study.png, chapel: assets/maps/ai/cornelia-castle-2f/roof_chapel.png}
+  doors: {door_open: assets/maps/ai/cornelia-castle-2f/door_open.png, door_plain: assets/maps/ai/cornelia-castle-2f/door_plain.png}
 entrances:
   stairs: [21, 23]
   tower: [37, 6]
@@ -116,3 +118,48 @@ music: town
 encounterChance: 0
 encounters: []
 canSave: true
+rooms:
+- id: maid_room
+  rects:
+  - [2, 6, 10, 14]
+  doors:
+  - x: 11
+    y: 10
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 11
+    y: 11
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [2, 4, 10, 14]
+- id: guard_room
+  rects:
+  - [33, 6, 41, 14]
+  doors:
+  - x: 32
+    y: 10
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 32
+    y: 11
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [33, 4, 41, 14]
+- id: study
+  rects:
+  - [2, 18, 10, 25]
+  doors:
+  - x: 11
+    y: 21
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 11
+    y: 22
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [2, 16, 10, 25]
+- id: chapel
+  rects:
+  - [33, 18, 41, 25]
+  doors:
+  - x: 32
+    y: 21
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 32
+    y: 22
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [33, 16, 41, 25]

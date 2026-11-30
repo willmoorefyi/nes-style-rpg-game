@@ -83,6 +83,8 @@ def build() -> Floor:
              "It is not a way back.\""],
             ["The pale elf is gone. A ring of dry stone shows where he sat."])},
     ]
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U10): FF1's door rooms, unlocked
+    f.room("eel_keepers", [(25, 12, 31, 20)], [(24, 15), (24, 16)])
     return f
 
 

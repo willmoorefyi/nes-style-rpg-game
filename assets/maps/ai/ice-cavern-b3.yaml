@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/ice-cavern-b3/below_0_0.png, assets/maps/ai/ice-cavern-b3/below_0_1.png, assets/maps/ai/ice-cavern-b3/below_0_2.png, assets/maps/ai/ice-cavern-b3/below_1_0.png, assets/maps/ai/ice-cavern-b3/below_1_1.png,
     assets/maps/ai/ice-cavern-b3/below_1_2.png, assets/maps/ai/ice-cavern-b3/below_2_0.png, assets/maps/ai/ice-cavern-b3/below_2_1.png, assets/maps/ai/ice-cavern-b3/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
+  roofs: {landing_room: assets/maps/ai/ice-cavern-b3/roof_landing_room.png}
+  doors: {door_open: assets/maps/ai/ice-cavern-b3/door_open.png, door_plain: assets/maps/ai/ice-cavern-b3/door_plain.png}
 entrances:
   arrival: [4, 39]
   boss: [33, 8]
@@ -118,3 +120,15 @@ inspect:
   y: 11
   text: ['Figures stand inside the ice of the pillars, arms raised as if to shield their eyes. Their own eyes are open.']
 exit: {map: overworld, entrance: fir_ice}
+rooms:
+- id: landing_room
+  rects:
+  - [2, 38, 10, 41]
+  doors:
+  - x: 11
+    y: 39
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 11
+    y: 40
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [2, 36, 10, 41]

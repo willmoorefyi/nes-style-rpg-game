@@ -77,6 +77,9 @@ for x, y in ((5, 41), (6, 41), (35, 41)):
     f1.deco([["crate"]], x, y)
 f1.npcs.append({"id": "wnd_sentry_hub", "sprite": "robot_sentry", "x": 23, "y": 17, "dialog": [   # AR: flavour only
     "The sentry's lens turns to follow you. A thin voice crackles: \"BERTH... UNASSIGNED. AWAIT... THE STEWARD.\""]})
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U26, U27): FF1's door rooms, unlocked
+f1.room("chandlery", [(4, 36, 16, 42)], [(15, 35), (16, 35)])
+f1.room("loft", [(23, 36, 36, 42)], [(23, 35), (24, 35)])
 f1.write("Sky Castle 1F: the dock ring round a well of sky; four spokes to the hub, whose stair climbs to 2F.",
          {"arrival": [19, 34], "up": [17, 16], "up_east": [37, 21]}, table=LOWER, bg="sky_palace", script=SCRIPT,
          # the berth's ward opens for those the console sent up (it is always open in play: mirage_ascent sets the
@@ -124,6 +127,8 @@ f2.npcs += [
 ]
 f2.npcs.append({"id": "wnd_sentry_east", "sprite": "robot_sentry", "x": 41, "y": 30, "dialog": [  # AR: flavour only
     "Rust has fused the sentry's joints. Somewhere inside it a gear ticks once, and stops."]})
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U28): FF1's door rooms, unlocked
+f2.room("lantern_room", [(36, 2, 43, 8)], [(35, 5)])
 f2.write("Sky Castle 2F: the light-bridge maze; islands over the sky, joined by bridges and one-way belts.",
          {"arrival": [8, 26], "east": [36, 26], "up": [21, 5], "c_belt": [7, 8], "d_belt": [31, 15],
           "e_belt": [24, 6], "f_belt": [19, 15]}, table=LOWER, bg="sky_palace", script=SCRIPT,

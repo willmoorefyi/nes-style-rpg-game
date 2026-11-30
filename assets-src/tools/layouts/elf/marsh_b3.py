@@ -85,6 +85,9 @@ def build() -> Floor:
     # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L6): FF1's locked room at the bottom of B3, the vault and the
     # embalmers' room behind one Mystic Key door at the foot of their passage
     f.room("vault", [(23, 12, 29, 15), (30, 13, 31, 14), (32, 4, 37, 14), (26, 16, 26, 16)], [(26, 17)])
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U11, U12): FF1's door rooms, unlocked
+    f.room("bier_hall", [(2, 3, 13, 9)], [(5, 10), (6, 10)])
+    f.room("ossuary", [(49, 18, 57, 31)], [(48, 20), (48, 21)])
     return f
 
 

@@ -57,6 +57,8 @@ seraph = f4.boss({"id": "past_hollow_seraph", "sprite": "white_wizard", "tint": 
                              "Fall a little further."]},
                  ["hollow_seraph_2"], "PAST_SERAPH_DEFEATED", "pst_seraph_falls",
                  "The blades stop turning, and every one of them turns toward you.")
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U36): FF1's door rooms, unlocked
+f4.room("well_room", [(14, 16, 19, 21)], [(14, 15), (15, 15)])
 f4.write("Temple of the Past 4: a stairwell spiral of three rings round a well room; the Hollow Seraph waits there.",
          {"arrival": [2, 4], "down": [16, 17], "boss": [15, 20]}, table=LOWER, script=SCRIPT,
          extra={"scriptedEncounters": [seraph]})
