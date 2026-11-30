@@ -455,7 +455,7 @@ final rules (instead of on T2's and again on T3's) gives the same end state with
 ## 12. Follow-ups (not in this pass)
 
 1. Removing the closed shops' rooms (D-EQ8).
-2. FF1's chest items the game lacks (14 weapons, 11 armours: Were / Rune / Dragon / Giant / Bane Sword, Katana, Light
+2. Done in pass CG-2 (`docs/CLASSIC_GAPS_PLAN.md` 5). FF1's chest items the game lacks (14 weapons, 11 armours: Were / Rune / Dragon / Giant / Bane Sword, Katana, Light
    Axe, Heal / Mage Staff, Flame / Ice Armor and Shield, ProCape, Ribbon, Heal Helmet), with their spells and
    resistances.
 3. Renaming `iron_helm` "Iron Helm" to "Wooden Helm" (name only).

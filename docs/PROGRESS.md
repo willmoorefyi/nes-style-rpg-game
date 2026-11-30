@@ -327,7 +327,7 @@ tranche results, the decisions log and the end-of-pass findings report: `docs/ST
 
 ## Current Metrics
 
-- **Tests:** 2625 (all passing)
+- **Tests:** 2625 (all passing) (at that phase; see the latest pass result for today's counts)
 - **Test files:** 159
 - **Source files:** 80+ TypeScript files
 - **Phases complete:** 18/18

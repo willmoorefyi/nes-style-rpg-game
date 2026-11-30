@@ -47,6 +47,11 @@ const NEW_FILES = [
   'assets-src/gen/monster_atlas.py',
   // int-ef2: the fine scales' crop and the exact texture px
   'assets-src/gen/monster_hires_crop.py', 'src/rendering/texPx.ts',
+  // pass CG: the classic rules' modules and the new songs
+  'src/battle/attackStatus.ts', 'src/battle/openingRound.ts', 'src/battle/confusion.ts', 'src/systems/fieldPoison.ts',
+  'src/scenes/exploration/fieldMusic.ts', 'src/types/classic.ts', 'assets-src/audio/songs_travel.py',
+  'assets-src/audio/songs_caves.py', 'assets-src/audio/songs_halls.py', 'assets-src/audio/songs_heights.py',
+  'assets-src/audio/songs_story.py',
 ];
 
 describe('file-size ceilings', () => {
