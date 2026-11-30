@@ -39,7 +39,7 @@ def bellringer(out: list[Path]) -> None:
     r.wall([["tapestry"]], 9, 1)
     r.one("lectern", 8, 3)                            # the tolling log
     r.one("table", 4, 5)
-    r.tall("bed", 9, 3)
+    r.long_bed(9, 3)
     r.thing("barrel", 1, 7)
     r.npc("onrac_bellringer", "old_man", 6, 4, when(
         (LIT, ["I went up at dusk and the rope was already swinging. Nobody's hand on it but the wind's.",
@@ -68,8 +68,8 @@ def netmender(out: list[Path]) -> None:
     r.wall([["window_in"]], 10, 1)
     r.one("stone_bench", 4, 4)
     r.one("stone_bench", 5, 4)                        # the long mending bench
-    r.tall("bed", 9, 3)
-    r.tall("bed", 10, 3)
+    r.long_bed(9, 3)
+    r.long_bed(10, 3)
     r.thing("crate", 1, 3)
     r.thing("barrel", 1, 7)
     chest(r, "netmender", "phoenix_down", "a Phoenix Down", 10, 7)
@@ -128,7 +128,7 @@ def shipwright(out: list[Path]) -> None:
     r.deco([["map_table_l", "map_table_r"]], 6, 4)    # the submarine's plans
     r.one("desk", 9, 4)
     r.one("globe", 12, 3)
-    r.tall("bed", 1, 3)
+    r.long_bed(1, 3)
     for (x, y) in [(11, 7), (12, 7), (12, 8)]:
         r.thing("barrel", x, y)
     r.thing("crate", 1, 8)
@@ -154,7 +154,7 @@ def healer(out: list[Path]) -> None:
     r.open_exit("-")
     g.faces(2)
     for x in (6, 8, 10):
-        r.tall("bed", x, 3)
+        r.long_bed(x, 3)
     r.fireplace(1, 1)
     r.wall([["potion_shelf"]], 3, 1)
     r.wall([["potion_shelf"]], 4, 1)
@@ -188,7 +188,7 @@ def tanner(out: list[Path]) -> None:
     r.wall([["banner"]], 4, 1)
     r.fireplace(7, 1)
     r.one("stone_bench", 3, 4)                        # the scraping bench
-    r.tall("bed", 9, 3)
+    r.long_bed(9, 3)
     r.thing("barrel", 1, 7)
     r.thing("crate", 5, 7)
     chest(r, "tanner", "ether", "an Ether", 1, 3)

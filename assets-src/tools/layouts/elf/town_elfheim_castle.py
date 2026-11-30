@@ -109,7 +109,7 @@ def chamber() -> Path:
     r.wall([["window_in"]], 11, 1)
     r.deco([["orb_white"]], 6, 3)
     r.deco([["orb_white"]], 9, 3)
-    r.tall("bed", 12, 3)
+    r.long_bed(12, 3)
     r.deco([["plant"]], 1, 3)
     r.deco([["table"]], 12, 8)
     r.npcs += [

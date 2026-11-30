@@ -25,7 +25,7 @@ def build() -> list[Path]:
     r.one("table", 5, 4)
     r.one("table", 6, 4)
     r.one("table", 7, 4)
-    r.tall("bed", 9, 2)
+    r.long_bed(9, 2)
     r.thing("crate", 1, 6)
     r.thing("barrel", 9, 6)
     r.npc("sailmaker", "villager_f", 6, 3, said(
@@ -46,8 +46,8 @@ def build() -> list[Path]:
     g.faces(1)
     r.fireplace(1, 0)
     r.wall([["banner"]], 6, 1)
-    r.tall("bed", 6, 2)
-    r.tall("bed", 8, 2)
+    r.long_bed(6, 2)
+    r.long_bed(8, 2)
     r.one("table", 4, 4)
     r.thing("barrel", 1, 6)
     r.thing("crate", 8, 6)
@@ -95,7 +95,7 @@ def build() -> list[Path]:
     r.wall([["torch"]], 5, 1)
     r.wall([["banner"]], 7, 1)
     for x in (1, 9):
-        r.tall("bed", x, 3)
+        r.long_bed(x, 3)
     r.one("table", 4, 4)
     r.one("table", 5, 4)
     for (x, y) in [(1, 7), (2, 7), (9, 7)]:

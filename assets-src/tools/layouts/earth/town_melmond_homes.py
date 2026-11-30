@@ -48,7 +48,7 @@ def unne(out: list[Path]) -> None:
     r.one("lectern", 7, 4)
     r.one("globe", 1, 8)
     r.one("desk", 9, 8)
-    r.tall("bed", 12, 4)
+    r.long_bed(12, 4)
     r.npc("ert_unne", "dr_unne", 6, 4, [
         {"condition": LEARNED, "text": [
             "Now you can read the sky-folk's letters as well as I can. Lufenia is on a mesa in the far north-east.",
@@ -120,7 +120,7 @@ def vintner(out: list[Path]) -> None:
     for (x, y) in [(8, 2), (10, 2), (10, 3), (10, 4), (8, 7), (10, 7)]:
         r.thing("barrel", x, y)
     r.one("table", 2, 4)
-    r.tall("bed", 6, 3)
+    r.long_bed(6, 3)
     r.one("plant", 1, 7)
     chest(r, "vintner", "soft", "a Soft", 9, 2)
     r.npc("melmond_vintner", "burgher", 3, 5, when(
@@ -144,8 +144,8 @@ def ploughman(out: list[Path]) -> None:
     g.carve(1, 2, 8, 6, "-")
     r.open_exit("-")
     g.faces(1)
-    r.tall("bed", 1, 2)
-    r.tall("bed", 2, 2)
+    r.long_bed(1, 2)
+    r.long_bed(2, 2)
     r.wall([["window_in"]], 4, 1)
     r.wall([["window_in"]], 7, 1)
     r.one("table", 4, 4)
@@ -175,7 +175,7 @@ def healer(out: list[Path]) -> None:
     r.open_exit("-")
     g.faces(2)
     for x in (7, 9, 11):
-        r.tall("bed", x, 3)
+        r.long_bed(x, 3)
     r.wall([["potion_shelf"]], 2, 1)
     r.wall([["potion_shelf"]], 3, 1)
     r.wall([["window_in"]], 5, 1)

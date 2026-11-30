@@ -46,7 +46,7 @@ def build() -> list[Path]:
     r.wall([["potion_shelf"]], 6, 1)
     r.wall([["potion_shelf"]], 7, 1)
     for y in (3, 5, 7):
-        r.tall("bed", 1, y)
+        r.long_bed(1, y)
     r.one("table", 10, 3)
     r.one("table", 11, 3)
     r.one("plant", 11, 8)
@@ -84,7 +84,7 @@ def build() -> list[Path]:
     r.one("map_table_l", 3, 4)
     r.one("map_table_r", 4, 4)
     r.one("lectern", 6, 3)
-    r.tall("bed", 10, 3)
+    r.long_bed(10, 3)
     r.tall("bookshelf", 8, 3)
     chest(r, "astronomer", "ether", "an Ether", 10, 6)
     r.npc("astronomer", "scholar", 2, 6, said(
@@ -116,7 +116,7 @@ def build() -> list[Path]:
         r.thing("crate", x, 5)                        # a hull on the stocks, its ribs crated in
     r.thing("barrel", 1, 8)
     r.thing("barrel", 12, 8)
-    r.tall("bed", 12, 3)
+    r.long_bed(12, 3)
     r.one("table", 9, 4)
     chest(r, "boatwright", "hi_potion", "a Hi-Potion", 1, 3)
     r.npc("boatwright", "farmer", 7, 4, said(

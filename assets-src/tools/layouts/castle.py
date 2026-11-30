@@ -192,7 +192,7 @@ for (x, y) in [(13, 24), (30, 24), (13, 14), (30, 14)]:
 for (x, y) in [(12, 6), (31, 6), (12, 25), (31, 25), (18, 25), (25, 25), (19, 8), (20, 8), (23, 8), (24, 8)]:
     f2.deco([["plant"]], x, y)
 # the princess's chamber
-f2.tall("bed", 2, 6)
+f2.long_bed(2, 6)
 f2.deco([["desk"]], 9, 6)
 f2.tall("bookshelf", 10, 6)
 f2.deco([["plant"]], 4, 6)

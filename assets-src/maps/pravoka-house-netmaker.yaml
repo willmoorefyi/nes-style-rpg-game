@@ -83,12 +83,10 @@ objects:
   y: 4
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 8
   y: 2
-  offset: [0, -38]
-  collide: alpha
 - {type: barrel, x: 1, y: 6}
 - type: deco
   parts:

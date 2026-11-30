@@ -6,7 +6,7 @@ from __future__ import annotations
 def dress_barracks(f1) -> None:
     """The barracks: beds, weapon racks, a torch, armour stands and the stores in the south-west corner."""
     for x in (3, 5, 7):
-        f1.tall("bed", x, 4)
+        f1.long_bed(x, 4)
     for x in (3, 6):
         f1.wall([["weapon_rack"]], x, 2)
     f1.wall([["torch"]], 9, 2)

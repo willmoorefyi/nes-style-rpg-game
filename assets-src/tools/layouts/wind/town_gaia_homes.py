@@ -33,7 +33,7 @@ def windmiller(out: list[Path]) -> None:
     g.carve(8, 2, 10, 2, "_")                         # the bed alcove under the eaves
     r.open_exit()
     g.faces(1)
-    r.tall("bed", 9, 2)
+    r.long_bed(9, 2)
     r.fireplace(2, 1)
     r.wall([["window_in"]], 5, 2)
     r.wall([["window_in"]], 7, 2)
@@ -96,7 +96,7 @@ def spinner(out: list[Path]) -> None:
     g.faces(2)
     r.wall([["tapestry"]], 6, 2)
     r.wall([["tapestry"]], 8, 2)
-    r.tall("bed", 1, 2)
+    r.long_bed(1, 2)
     r.one("plant", 4, 2)
     r.one("table", 7, 5)
     for (x, y) in [(9, 4), (9, 5), (1, 8)]:
@@ -126,7 +126,7 @@ def healer(out: list[Path]) -> None:
     r.open_exit("-")
     g.faces(2)
     for y in (3, 6):
-        r.tall("bed", 10, y)
+        r.long_bed(10, y)
     r.wall([["potion_shelf"]], 2, 2)
     r.wall([["potion_shelf"]], 4, 2)
     r.one("orb_white", 1, 4)
@@ -159,7 +159,7 @@ def beekeeper(out: list[Path]) -> None:
     r.wall([["potion_shelf"]], 4, 2)
     r.wall([["potion_shelf"]], 5, 2)
     r.wall([["window_in"]], 7, 2)
-    r.tall("bed", 1, 4)
+    r.long_bed(1, 4)
     for (x, y) in [(8, 3), (8, 4)]:
         r.thing("barrel", x, y)                       # honey
     r.one("table", 4, 5)
@@ -185,8 +185,8 @@ def shepherd(out: list[Path]) -> None:
     g.carve(2, 4, 4, 5, "+")
     r.open_exit("-")
     g.faces(1)
-    r.tall("bed", 1, 2)
-    r.tall("bed", 3, 2)
+    r.long_bed(1, 2)
+    r.long_bed(3, 2)
     r.fireplace(6, 0)
     r.wall([["weapon_rack"]], 9, 1)                   # crooks and staves
     for (x, y) in [(11, 2), (11, 3), (10, 2)]:

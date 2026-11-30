@@ -80,12 +80,10 @@ objects:
   y: 3
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 12
   y: 3
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
   - [plant]

@@ -33,12 +33,10 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [bed_top]
-  - [bed_bottom]
+  - [bed_long_top]
+  - [bed_long_bottom]
   x: 9
   y: 2
-  offset: [0, -38]
-  collide: alpha
 - type: deco
   parts:
   - [fireplace_0_0, fireplace_0_1]

@@ -74,7 +74,7 @@ def build() -> list[Path]:
     r.pillar(9, 5)
     r.one("plant", 1, 3)
     r.one("plant", 9, 3)
-    r.tall("bed", 12, 5)
+    r.long_bed(12, 5)
     r.one("table", 11, 8)
     chime = {"id": "wnd_chime_given", "requiredFlags": [LEARNED], "onceFlag": "CHIME_GIVEN"}
     r.npc("lufenia_elder", "luf_senator", 5, 4, [
@@ -100,7 +100,7 @@ def build() -> list[Path]:
     r.open_exit("-")
     g.faces(1)
     for x in (6, 8, 10):
-        r.tall("bed", x, 2)
+        r.long_bed(x, 2)
     r.wall([["potion_shelf"]], 2, 1)
     r.wall([["potion_shelf"]], 3, 1)
     r.one("table", 1, 2)
@@ -169,8 +169,8 @@ def build() -> list[Path]:
     g.carve(1, 7, 4, 8, "+")
     r.open_exit()
     g.faces(2)
-    for x in (1, 3, 9, 11):
-        r.tall("bed", x, 3)
+    for x in (1, 2, 10, 11):                          # PT3-B2: paired, so no alcove cell is shut in
+        r.long_bed(x, 3)
     r.wall([["window_in"]], 6, 1)
     r.one("plant", 5, 3)
     r.one("plant", 7, 3)
