@@ -1,3 +1,4 @@
+import { stepPoison } from '../systems/fieldPoison.js';
 import { FieldMusic } from './exploration/fieldMusic.js';
 import { Container } from 'pixi.js';
 import { battleBackgroundPath } from '../rendering/BattleBackground.js';
@@ -474,6 +475,7 @@ export class ExplorationScene implements Scene {
       }
       this.vehicles.afterStep(this.player, this.stepOrigin, step); // boarding, canoe, docks (W1-A)
       if (step.hazard) hazardStep(this.container, this.game.party.all, step.hazard); // lava, peat (W1-B)
+      stepPoison(this.game.party.all, this.game.currentMapId === 'overworld', fieldModeOf(this.player.currentMode));   // CG-6
       if (step.transition) {
         this.fieldTransition.run(step.transition).catch((e) => console.error('Map transition failed:', e));
         return;
