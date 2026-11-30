@@ -125,14 +125,14 @@ describe('C7: the form sub-entries wired on the real data', () => {
   const flat = (lines: { left: string; right?: string }[]): string =>
     lines.map((l) => `${l.left} ${l.right ?? ''}`.replace(/\s+/g, ' ').trim()).join('\n');
 
-  it('lists Chaos (Orrery) and Chaos (Horizon) right after 128 Chaos; the title total is 127 (top-level only)', () => {
+  it('lists Chaos (Orrery) and Chaos (Horizon) right after 128 Chaos; the title total is 128 (top-level only)', () => {
     const entries = list();
     const at = entries.findIndex((e) => e.id === 'chaos');
     expect(entries.slice(at, at + 3).map((e) => e.label)).toEqual(['128 Chaos', '128 Chaos (Orrery)', '128 Chaos (Horizon)']);
-    expect(entries).toHaveLength(129);
-    expect(listedCount(entries)).toBe(127);
-    expect(titleCount(entries[at + 1], listedCount(entries), data)).toBe('128 Chaos (Orrery)  127/127');
-    expect(titleCount(entries[at + 2], listedCount(entries), data)).toBe('128 Chaos (Horizon)  127/127');
+    expect(entries).toHaveLength(130);
+    expect(listedCount(entries)).toBe(128);
+    expect(titleCount(entries[at + 1], listedCount(entries), data)).toBe('128 Chaos (Orrery)  128/128');
+    expect(titleCount(entries[at + 2], listedCount(entries), data)).toBe('128 Chaos (Horizon)  128/128');
   });
 
   it('F4 is the Horizon entry\'s page: F3 stats, F3 info, then F4 stats and F4 info ("128 Chaos (Core)")', () => {

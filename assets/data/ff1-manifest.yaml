@@ -1065,7 +1065,7 @@ enemies:
   game: ankheg
 - num: 51
   name: Piranha
-  pending: CG-10
+  game: piranha
 - num: 52
   name: Red Piranha
   game: red_piranha

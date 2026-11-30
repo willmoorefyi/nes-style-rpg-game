@@ -59,6 +59,11 @@ describe('roster data: coverage and numbering', () => {
     for (const e of roster.filter((x) => !x.rematchOf && !x.formOf)) expect(e.sprite, e.id).toBe(e.id);
   });
 
+  it('the nums are contiguous: every spec number from 1 to 128 is filled, no vacancy (the classic pass filled 051 Piranha)', () => {
+    const nums = numbered.map((e) => e.num!).sort((a, b) => a - b);
+    expect(nums).toEqual(Array.from({ length: 128 }, (_, i) => i + 1));
+  });
+
   it('the fiends and Chaos sit at their spec numbers with the New Fiends names', () => {
     const at = (num: number): string | undefined => enemies.find((e) => e.num === num)?.name;
     expect([at(49), at(67), at(102), at(119), at(128)]).toEqual(['Rime Sovereign', 'Ashen Queen', 'Drowned Sovereign', 'Hollow Seraph', 'Chaos']);
