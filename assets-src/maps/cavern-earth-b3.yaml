@@ -306,3 +306,15 @@ scriptedEncounters:
   message: He rises off the bier in one smooth motion, and three wrapped shapes climb out of the niches behind him.
 ambient:
 - {kind: flame, prop: wall_torch, x: 30, y: 8}
+rooms:
+- id: vampire_hall
+  rects:
+  - [25, 9, 37, 19]
+  doors:
+  - {x: 31, y: 20}
+  - {x: 32, y: 20}
+- id: ossuary
+  rects:
+  - [5, 34, 10, 37]
+  doors:
+  - {x: 6, y: 33}

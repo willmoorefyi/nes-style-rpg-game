@@ -273,6 +273,7 @@ encounters:
 battleBackgrounds: {default: sky_palace}
 no_static_chokepoints: true
 no_unreachable_walkable: true
+roof_ground: F
 canSave: true
 exit: {map: overworld, entrance: wnd_mirage}
 encounterZones:
@@ -310,3 +311,10 @@ ambient:
 - {kind: flame, prop: light_pylon, x: 39, y: 12}
 - {kind: flame, prop: light_pylon, x: 8, y: 21}
 - {kind: flame, prop: console, x: 24, y: 5}
+rooms:
+- id: boiler_room
+  rects:
+  - [24, 30, 40, 35]
+  doors:
+  - {x: 30, y: 29}
+  - {x: 31, y: 29}

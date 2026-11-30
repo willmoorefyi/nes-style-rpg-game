@@ -287,3 +287,10 @@ scriptedEncounters:
   postVictoryCutscene: fir_evil_eye_falls
   message: As your fingers close on the stone, the dais groans. Out of the vault's dark roof sinks a great eye ringed with stalks, and the frost
     giant who keeps it steps out of the wall.
+rooms:
+- id: landing_room
+  rects:
+  - [2, 38, 10, 41]
+  doors:
+  - {x: 11, y: 39}
+  - {x: 11, y: 40}

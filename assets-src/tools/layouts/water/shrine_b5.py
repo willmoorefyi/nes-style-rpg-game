@@ -71,6 +71,9 @@ def build() -> Floor:
          "dialog": ["A king sits before his throne in robes that move as if a current runs through them. A grey tablet "
                     "hangs on a chain at his breast."]},
     ]
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U24, U25): FF1's door rooms, unlocked
+    f.room("south_vestibule", [(13, 49, 18, 51)], [(19, 50), (19, 51)])
+    f.room("west_vestibule", [(2, 52, 7, 55)], [(2, 51), (3, 51)])
     return f
 
 

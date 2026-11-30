@@ -221,6 +221,209 @@ voyage stages (S2, S4, S10, S14, ...); under the standing rule, any guardrail th
 - Previews: `?mute=1&scenario=pt3_temple_room` (outside and inside the treasury), `pt3_castle_treasury`,
   `pt3_marsh_b3_room`, `pt3_sea_shrine_room`.
 
+### R1 table (D0)
+
+Derived 2026-11-30 from FF1's public treasure lists and dungeon maps (RPGClassics' FF1 shrine: "Treasure lists and
+locations", which marks the locked chests (L), and its floor maps; facts only) against our compiled sources
+(`assets-src/maps/<id>.yaml`), with a dead-end-chamber scan (a chamber of 2x2-walkable cells reached by one opening of
+at most 2 cells) as the candidate list. Rects are inclusive interior cells `[x0, y0, x1, y1]`; a door is the opening
+cell on the rect's border or just outside it (the door cell counts as inside, R1). Two door cells = a double door
+(D-PT3R-3). "Locked" = a `mystic_key` gate on every door cell (`permanent: false`, but the Elfheim vault keeps its
+`permanent: true` + `ELF_T_VAULT_OPEN`). Chests: ids as compiled; "moved" only where a re-carve moves them. NLB = the
+`nonLoadBearing` row the stage needs (`{map, kind: gate, at}` on the stage whose `maps` hold the map).
+
+**FF1's Mystic Key rooms (7 rooms on 6 maps; FF1: Corneria Castle 6 (L), ToF 3, Elf Castle 4, Northwest Castle 3, Marsh
+Cave B3 3, Dwarf Cave's big locked room 9).**
+
+| # | map | room | rects | doors | locked | chests inside (moved) | NLB (stage) | FF1 source |
+|---|---|---|---|---|---|---|---|---|
+| L1 | temple-of-fiends | treasury | [13,11,16,11] | (14,12) | Y (the CG-2 gate) | chest_were_sword, chest_rune_sword (N) | exists: at [14,12] (S0) | ToF 1F, the locked room (Were Sword, Rune Sword, Soft) |
+| L2 | cornelia-castle | treasury vault (re-carve, D-PT3R-5) | [39,19,41,21], [40,22,40,22] | (40,23) | Y | chest_treasury_cabin -> (39,19), chest_treasury_phoenix -> (41,19) (Y) | at [40,23] (S0) | Corneria Castle 1F, the locked treasury (6 chests, the TNT among them) |
+| L3 | elfheim-castle | vault room (re-carve, D-PT3R-6, D-PT3R-18) | [19,4,22,7], [20,8,20,8] | (20,9) | Y (load-bearing: S9's TNT, GT-10) | none; the stair down to `elfheim-vault` (3 chests) moves inside, to (21-22, 6) | none (load-bearing) | Elf Castle, the locked treasury (4 chests) |
+| L4 | western-keep-2f | reliquary | [4,3,4,4] | (4,5) | Y | chest_reliquary (gold_armlet) (N) | at [4,5] (S6) | Northwest Castle, the locked room (Falchion, Power Staff, Iron Gauntlet) |
+| L5 | western-keep-2f | armoury | [29,3,29,4] | (29,5) | Y | chest_armoury (N) | at [29,5] (S6) | as L4 (the keep is symmetrical: FF1's one room is our two niches) |
+| L6 | marsh-cave-b3 | vault and embalmers' room | [23,12,29,15], [30,13,31,14], [32,4,37,14], [26,16,26,16] | (26,17) | Y | chest_elf_d_b3_vault (N) | at [26,17] (S5) | Marsh Cave B3, the locked door at the bottom (3 chests) |
+| L7 | dwarf-hall | strongroom | [39,14,42,21] | (38,17), (38,18) | Y | chest_ert_o_hall_1 .. _10, chest_ert_o_hall_dragon_sword (N) | at [38,17], [38,18] (S10) | Dwarf Cave, the big locked room (9 chests, the Dragon Sword) |
+
+**FF1's unlocked door rooms (35 rooms on 17 maps; U19 dropped, D-PT3R-31).** FF1 has door rooms in the Temple of Fiends, Corneria Castle,
+Marsh Cave B1-B3, the Earth Cave, the Ice Cave, the Waterfall, the Sea Shrine, the Sky Castle 1F-4F and the Temple of
+Fiends revisited (the fiends' rooms); Gurgu, the Mirage Tower and the Castle of Ordeals have none (open floors), so
+their chambers stay open.
+
+| # | map | room | rects | doors | chests inside | FF1 source |
+|---|---|---|---|---|---|---|
+| U1 | temple-of-fiends | north-west room | [2,3,9,9] | (7,10), (8,10) | chest_potion, chest_cabin | ToF corner rooms (Cabin, Heal) |
+| U2 | temple-of-fiends | north-east room | [34,3,41,9] | (35,10), (36,10) | chest_antidote, chest_heal | ToF corner rooms |
+| U3 | temple-of-fiends | west room | [1,20,3,27] | (4,23), (4,24) | chest_cap | ToF side rooms (Cap) |
+| U4 | temple-of-fiends | east room | [40,20,42,27] | (39,23), (39,24) | chest_rapier | ToF side rooms |
+| U5 | cornelia-castle-2f | north-west room (maid) | [2,6,10,14] | (11,10), (11,11) | - | Corneria Castle's side rooms |
+| U6 | cornelia-castle-2f | north-east room (tower guard) | [33,6,41,14] | (32,10), (32,11) | - | as U5 |
+| U7 | cornelia-castle-2f | south-west room (court mage) | [2,18,10,25] | (11,21), (11,22) | - | as U5 |
+| U8 | cornelia-castle-2f | south-east room (chapel) | [33,18,41,25] | (32,21), (32,22) | - | as U5 |
+| U9 | marsh-cave-b1 | south room | [22,23,31,27] | (26,28) | - | Marsh B1's room (south-east) |
+| U10 | marsh-cave-b2 | eel-keepers' cell | [25,12,31,20] | (24,15), (24,16) | - | Marsh B2's rooms (B2-A / B2-B) |
+| U11 | marsh-cave-b3 | bier hall (the crown) | [2,3,13,9] | (5,10), (6,10) | elf_d_bier (the crown's bier) | Marsh B3, the crown's room |
+| U12 | marsh-cave-b3 | ossuary | [49,18,57,31] | (48,20), (48,21) | chest_elf_d_b3_ossuary | Marsh B3's grid of rooms |
+| U13 | cavern-earth-b2 | annex | [2,30,10,38] | (6,39) | chest_ert_d_b2_annex | Earth Cave B2's rooms |
+| U14 | cavern-earth-b3 | vampire's hall | [25,9,37,19] | (31,20), (32,20) | - (the vampire) | Earth Cave B3, the Vampire's room |
+| U15 | cavern-earth-b3 | ossuary | [5,34,10,37] | (6,33) | chest_ert_d_b3_ossuary | Earth Cave B3's rooms |
+| U16 | cavern-earth-b5 | lich's hall | [9,3,22,13], [23,4,26,8] | (18,14), (19,14) | - (the Lich, the altar shade) | Earth Cave B5, the Lich's room |
+| U17 | ice-cavern-b3 | landing room | [2,38,10,41] | (11,39), (11,40) | chest_fir_d2_b3_landing_armor | Ice Cave B3, the Ice Armor's room |
+| U18 | waterfall-cave | vault (the automaton) | [8,3,21,7] | (7,4), (7,5) | - (the automaton) | the Waterfall's robot room |
+| U20 | sea-shrine-b2 | chapter house | [11,25,24,27] | (17,24), (18,24), (22,28), (23,28) | chest_wat_d_b2_chapter_power | Sea Shrine 2's rooms |
+| U21 | sea-shrine-b2 | ossuary | [12,31,33,36], [12,37,12,38] | (22,30), (23,30) | chest_wat_d_b2_ossuary_staff | as U20 (Mage Staff) |
+| U22 | sea-shrine-b2 | infirmary | [38,12,45,30], [42,10,42,11] | (37,21), (37,22) | chest_wat_d_b2_infirmary_axe | as U20 (Light Axe) |
+| U23 | sea-shrine-b2 | refectory | [2,17,6,27], [2,28,2,29] | (7,19), (7,20) | chest_wat_d_b2_refectory | as U20 |
+| U24 | sea-shrine-b5 | south vestibule | [13,49,18,51] | (19,50), (19,51) | - | Sea Shrine B2's rooms |
+| U25 | sea-shrine-b5 | west vestibule | [2,52,7,55] | (2,51), (3,51) | - | as U24 |
+| U26 | sky-castle-1f | chandlery | [4,36,16,42] | (15,35), (16,35) | chest_chandlery_helmet, chest_chandlery_b | Sky Castle 1F, the right treasure room (Heal Helmet, Bane Sword) |
+| U27 | sky-castle-1f | loft | [23,36,36,42] | (23,35), (24,35) | chest_loft_sword, chest_loft_b | Sky Castle 1F, the left treasure room |
+| U28 | sky-castle-2f | lantern room | [36,2,43,8] | (35,5) | chest_lantern_a, chest_lantern_b | Sky Castle 2F's rooms |
+| U29 | sky-castle-3f | sealed vault | [1,22,6,27] | (2,21) | chest_adamant | Sky Castle 2F, the Adamant's room |
+| U30 | sky-castle-3f | copy room | [9,23,13,27] | (14,25) | chest_copy_room_katana | Sky Castle 3F, the left room (Katana) |
+| U31 | sky-castle-3f | instrument room | [24,23,32,27] | (23,25) | chest_instrument_cape, chest_instrument_b | Sky Castle 3F, the right room (Pro Cape) |
+| U32 | sky-castle-4f | boiler room | [24,30,40,35] | (30,29), (31,29) | chest_boiler_a, _b, _c | Sky Castle 4F's rooms |
+| U33 | past-temple-1 | lich's hall | [13,3,26,8] | (19,9), (20,9) | - (the Lich; its 4 stair cells inside) | ToF revisited, the Lich's room |
+| U34 | past-temple-2 | ashen queen's hall | [19,3,24,13] | (21,14), (22,14) | - (the queen; 2 stair cells) | ToF revisited, Kary's room |
+| U35 | past-temple-2 | cross's east room | [38,17,41,26], [30,19,37,24] | (33,25) | chest_cross_east_katana | ToF revisited, Kary's floor (Katana) |
+| U36 | past-temple-4 | well room | [14,16,19,21] | (14,15), (15,15) | - (the seraph; 2 stair cells) | ToF revisited, Tiamat's room |
+
+**Total: 42 rooms on 23 maps** (7 locked, 35 open; U19, Sea Shrine B1's elder's islet, dropped by D-PT3R-31): temple-of-fiends 5, cornelia-castle 1, cornelia-castle-2f 4,
+elfheim-castle 1, western-keep-2f 2, marsh-cave-b1 1, marsh-cave-b2 1, marsh-cave-b3 3, dwarf-hall 1, cavern-earth-b2 1,
+cavern-earth-b3 2, cavern-earth-b5 1, ice-cavern-b3 1, waterfall-cave 1, sea-shrine-b2 4,
+sea-shrine-b5 2, sky-castle-1f 2, sky-castle-2f 1, sky-castle-3f 3, sky-castle-4f 1, past-temple-1 1, past-temple-2 2,
+past-temple-4 1.
+
+**Not placed (no matching enclosed space; no re-carve):** Sea Shrine B1's elder's islet (U19, dropped by D-PT3R-31: an islet in the lagoon with no walls), Sea Shrine B3 / B4 (their halls are the route, each joined
+on two or more sides; only 1-wide niches hang off them), Sky Castle 5F (FF1's has none), Temple of the Past 3 / 5 (route
+halls), Earth Cave B1 / B4 and Ice Cave B1 / B2 (their chambers hold the stairs or the route, and FF1's rooms there do
+not match a chamber of ours), Elfheim castle's side rooms (the hall is one room; the chamber is `pt3-beds`'), Cornelia
+Castle 1F's wings (halls open on two corridors), every 1-wide chest niche but the keep's two (L4 / L5), and the
+Dwarves' forge, drafting room and store (homes, not FF1 rooms).
+
+**Decisions (D-PT3R).**
+- D-PT3R-1: the scope is the FF1 maps that have door rooms (above); Gurgu, the Mirage, the Citadel, the Giant's tunnel
+  and Cardia keep their open chambers.
+- D-PT3R-2: a room is a dead-end chamber with one opening of 1-2 cells, or a chamber whose every opening becomes a door
+  (U20); route halls, stair junctions and 1-wide niches are not rooms (but the keep's L4 / L5, FF1's locked chests).
+- D-PT3R-3: a 2-cell opening is a double door (two door cells, each with the door art), never re-carved; side doors
+  (east / west walls) are allowed, the door deco faces the room.
+- D-PT3R-4: no chest is removed or moved in a dungeon; FF1's chest counts are not copied (ours keep their own).
+- D-PT3R-5: Cornelia's treasury hall keeps the cellar stair, the guard and the hall open (the cellar's robe and wooden
+  armour stay before the key, as the early kits need); the locked vault is re-carved in its north-east corner: wall
+  `W` at x 38 (y 19-23) and y 22 (x 38-41), face `F` at y 23 (x 38-41), the door (40, 23) with the passage (40, 22);
+  the two chests move into it. Done in `castle_rooms.py` after the rebase onto `pt3-beds` (R0).
+- D-PT3R-6: Elfheim's vault gets a room in the hall's north-east corner: wall `W` at x 18 (y 4-9) and y 8 (x 18-22),
+  face `F` at y 9 (x 18-22), the door (20, 9) with the passage (20, 8); the stair down to `elfheim-vault` moves from
+  (20-21, 14) to (21, 5), (22, 5), the `vault` entrance to (21, 6); the living-wood gate (its message, `permanent`,
+  `ELF_T_VAULT_OPEN`) moves from the stair to the door. After the rebase (R0); `chamber()` is untouched.
+- D-PT3R-7 (gear): the keep's reliquary (L4) moves the Gold Armlet behind the key, which S6-S8 do not hold: take
+  `gold_armlet` out of `found` in `w_s6` (and its aliases `w_s7`, `w_s8`) and keep it from `w_s9` on (logged; then
+  `grind-fit --check`). The other locked chests are consumables, or (L1, L7) already after the key or already locked.
+- D-PT3R-8 (travel): the clear tours of the keep (S6) and the Marsh Cave (S5) cross locked doors whose key comes at S8;
+  FF1's figures count those chests, so `travelDungeon` measures a door room with its key held (doors open). If a
+  dungeon's figures leave the window, that is fixed, not relaxed.
+- D-PT3R-9: rows may be added by D3 only for a chamber found while building that matches an FF1 room; each added row is
+  logged here.
+
+**R-D1 decisions (PT3-R1, the mechanism).**
+- D-PT3R-10 (door art): no approved castle-kit plain door exists (the town house door sits in cream plaster), so the
+  door frames are the approved AR dungeon props at half size (2x2 cells -> 1, box-filtered, binary alpha, 15-bit):
+  `door_iron` (the iron door: a locked door, a key-item gate on its cell), `door_plain` (the bar gate: an unlocked
+  door) and `door_open` (the portcullis' open arch, shown while someone stands in the door). Baked per map by
+  `assets-src/tools/rooms_bake.py` into `assets/maps/ai/<id>/door_<part>.png`; no AI call, no new art.
+- D-PT3R-11 (roof and inside view): a roof covers the room's rect cells and the wall-face cells `F` straight above
+  each rect column (its back wall), drawn as the map's wall top `W` in the map's own pixel frame (a raster compile
+  like a patch overlay). The inside view shows the rects, the doors, up to 3 unwalkable rows above each rect (the back
+  wall) and every unwalkable cell 8-adjacent to those (`roomState.shownCells`); every other cell is black.
+- D-PT3R-12 (what hides): NPCs, wanderers, chests and ambient flames show only in the hero's region (the same room,
+  or outside every room): from outside a room its contents are hidden as well as roofed (Rev 2.1).
+- D-PT3R-13 (no bounce): `PlayerController.moveGuard` asks `FieldGateRefusal.refuse` (on `fieldRules.gateRefusal`)
+  before a step starts; the message shows once per press (a frame with no direction held ends the press). The old
+  step-back stays as a safety net for a refusal found after a move; no gate reaches it.
+- D-PT3R-14 (ceilings): `ExplorationScene.ts` 579 lines (ceiling 590 unchanged): `cleanupTempScenes` moved to
+  `NpcPresence.ts` and the battle backdrop lookup to `BattleBackdrop.fieldBattleBackground`; `types/index.ts` 441
+  (`RoomDef` lives in `types/rooms.ts`).
+- D-PT3R-15: the temple's four corner rooms (U1-U4) are built in R-D1 with its treasury (L1); the carve is unchanged,
+  so its `ff1-travel.yaml` figures are too. The treasury gate's line now says "the treasury" (was "the alcove").
+- D-PT3R-16: `tests/data/piranha.test.ts` failed `tsc` on mainline (`x` possibly undefined, CG-10); fixed (`x?.id`) so
+  `npm run build` passes.
+- D-PT3R-17: `rooms_bake.py` joins the compiler closure (`LAZY_IMPORTS`), so the world's `build.compiler` digest
+  changes and its `--check-determinism --changed` falls back to the full check at integration (as `pt3-world` does).
+- Known limit: a deco's above-layer art inside a room is drawn over its roof (the above layer sorts over the roof);
+  none of the R-D1 rooms has one.
+
+**R-D2 decisions (PT3-R2, the other Mystic Key rooms L2-L7).**
+- D-PT3R-18 (Elfheim): the vault room is carved as D-PT3R-6 says, but the stair down is a 2x2 stairwell whose lower row
+  is solid, so it stands at (21-22, 6-7) (the walkable top row (21, 6), (22, 6) leads down) and the `vault` arrival is
+  (21, 5), above it; the north-east pillar (19, 8) is dropped (its cell is the new wall). The living gate (permanent,
+  `ELF_T_VAULT_OPEN`, its message now "the vault's door") moved from the two stair cells to the door (20, 9). Because a
+  permanent gate on a plain cell is a verifier event (not a key check on a transition), S9's `walk` gains its first
+  step `elfheim-castle:gate:ELF_T_VAULT_OPEN` (quest.yaml's S9 `walk`, the one edit outside `nonLoadBearing`; a real
+  fix: the replay failed "not available" without it). `elf_t_town.test.ts` now pins the gate on the vault room's
+  door and the stair inside the room.
+- D-PT3R-19 (Cornelia): the vault is carved as D-PT3R-5 (`castle_rooms.carve_vault`, before `faces()`); its chests move
+  to (39, 19) and (41, 19), the crown cushion to (40, 19) between them (`castleLayout.test.ts` updated), the crate and
+  barrel of the old (41, 19-20) to (39, 21) and (41, 21). `castle.py` 343 lines (ceiling 360).
+- D-PT3R-20 (Marsh B3): the room's passage (26, 16) joins its rects, and the door is (26, 17), the passage's foot in
+  the lower face row beside the corridor (as Cornelia's), not (26, 16); the `nonLoadBearing` row is at [26, 17].
+- D-PT3R-21 (gear, guardrail): `gold_armlet` left `found` in `w_s6` (= `w_s7`, `w_s8`; 7 rows), kept from `w_s9` on.
+  `kitSources.test.ts` now counts a chest in a locked room only once the stage or an ancestor grants the door's key.
+  Astos at L11 with `w_s6` fell from 72.75 % to 59.5 % (`tests/balance/w_elf_o.test.ts`): the bound 65-85 % is
+  re-baselined to 56-85 % (3 points under the measured value; the standing guardrail rule). L9 <= 50 % and L13 >=
+  85 % still hold; `grind-fit --check` OK; `quest --strict` (d) astos L10.6 [10, 13].
+- D-PT3R-22 (travel): `travelDungeon` already measures in the late state (every key item held), so the clear tours
+  cross the locked doors with the key (D-PT3R-8) with no code change; `npm run travel` 80 / 80 in window. The curve
+  model's tours and explorations ignore gates, so no stage's figures moved.
+- D-PT3R-23: `nonLoadBearing` rows added: cornelia-castle [40, 23] (S0), western-keep-2f [4, 5] and [29, 5] (S6),
+  marsh-cave-b3 [26, 17] (S5), dwarf-hall [38, 17] and [38, 18] (S10). The Elfheim door is load-bearing (GT-10).
+- Gates at b3f40d7a: `quest --strict --mutate --jobs 4`: 123 jobs on 4 workers, wall 2524 s, cache stored
+  e07da04a604a, `mutations: OK (68 gate rows; 120 elements, each removal reported)`, none uncaught; `quest --strict`
+  OK (937,959 states); `travel` 80 / 80; `grind-fit --check` OK; `test:fast` 530 files (2 failures fixed above).
+- D-PT3R-24 (integrator review of `15_marsh_b3_inside.png`): the cobbles at the top right and the right edge are the
+  room's own cells, not a leak: L6 is one locked room of three rects, and the shot shows its embalmers' room
+  [32, 4, 37, 14] (up past the view's top) and the join [30, 13, 31, 14]; its east wall (x 38-39) lies just past the
+  view's right edge, so the floor seems to run off-screen. No rect takes in a corridor or hall, and the mask misses
+  no cell: `fieldRooms.test.ts` now checks every view cell from inside (masked unless the room's or its walls'), the
+  margin past the map on every side, and every built room on its compiled map (no walkable cell outside the room
+  shows; every rect cell shows). No code change.
+- D-PT3R-25 (browser check of the Elfheim vault, the keep niches, the Dwarf strongroom): all read right (roof and
+  door from outside, black outside from inside). The keep 2F's AR `iron_door` dressing at (2, 4), a fake door two
+  cells from the reliquary's real one, is dropped from `props_ar_maps.DRESS` (315 AR props on 43 maps now). The
+  strongroom's doors are side doors (D-PT3R-3) drawn with the front-facing door art; the doors pack (R-D4) should
+  add a side-door frame.
+- Scenarios: `pt3_castle_treasury` (+ `_key`), `pt3_marsh_b3_room` (+ `_key`), `pt3_elfheim_vault_key`,
+  `pt3_keep_niches_key`, `pt3_dwarf_strongroom_key`.
+
+**R-D3 decisions (PT3-R3, FF1's unlocked door rooms U5-U36).**
+- D-PT3R-26: all 32 unlocked rows are built as tabled (rects and doors unchanged; no carve, no chest moved, no row
+  added or dropped), so the room table is complete (43 rooms on 24 maps, 42 on 23 after D-PT3R-31). Each script calls
+  `room()` before it writes (the caverns before `write_floor`); Cornelia 2F's four through
+  `castle_rooms.side_rooms_2f` (`castle.py` 344 lines). The doors are the bar gate (`door_plain`) / open arch. No
+  dungeon's cells, chests or tours changed: `npm run travel` 80 / 80 in window, no figure moved.
+- D-PT3R-27 (browser check, `24_sea_shrine_b2_outside` .. `25_sea_shrine_b2_doorway`): in a north door (the chapter
+  house's) the two-tile hero's head overhangs the cell above, which is outside the room, so the black mask cut it off.
+  `FieldRooms.headZ` now lifts the hero over the mask while it stands in a door whose cell above is masked
+  (`PlayerController.setOverMask`; `ExplorationScene.ts` 580 lines); test in `fieldRooms.test.ts`. Known limit: an
+  NPC in a north door is not lifted (none stands in one).
+- D-PT3R-28 (`28_sky_castle_outside`): the Sky Castle's wall top `W` is open sky, so its roofs read as empty sky with
+  doors over the void. A floor with rooms now writes `roof_ground: F` (the parapet's masonry, `sky_common.py`), so a
+  room reads as a building from outside.
+- D-PT3R-29: superseded by D-PT3R-31.
+- D-PT3R-30: no gate and no `nonLoadBearing` row changed (unlocked rooms), so `--mutate` was not re-run; the R-D2 run
+  stands.
+- D-PT3R-31 (integrator review of `22_sea_shrine_outside`): U19, Sea Shrine B1's elder's room, is dropped. It is an
+  islet of 3 rows in the lagoon with no walls, so its roof was a flat dark block on the water that read as a hole, and
+  inside the water showed as its walls; a walled hut would need the whole islet for its walls (no floor left for the
+  elder), and FF1's mermaid floor is an open floor. The table row is removed (42 rooms on 23 maps) and the islet stays
+  open; `rooms.test.ts` expects 42 rows and builds U5-U36 but U19.
+- D-PT3R-32 (integrator review of `25_sea_shrine_b2_doorway`): the "dim" chapter house is its own floor art, not a
+  fade: the source paints the room in `+` (kelp-dark floor: the `carpet` material at shade 0.62, since pass W), darker
+  than the corridor's `-` flagstone; standing on a door cell the roof is hidden and no room, door or back-wall cell is
+  masked (a new `fieldRooms.test.ts` case on the compiled chapter house). The art is unchanged.
+- Scenarios: `pt3_sea_shrine_b2_room`, `pt3_marsh_b2_room`, `pt3_sky_castle_room`,
+  `pt3_past_temple_room` (each + `_inside`); screenshots `22`-`31` in `~/temp/ff-game/playtest2/rooms/`.
+
 ### R2. The stray ford (S2)
 - **`hydro.crossing`** returns a run only when every flank cell is in WET. With none, `fords()` fills that crossing's
   river cells inside the corridor band as `.` and counts it in `cut`. The old fallback goes.

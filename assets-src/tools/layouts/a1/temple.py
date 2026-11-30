@@ -124,11 +124,18 @@ def extra() -> dict:
                     "The old man in the corner shakes his head. 'Not while any of the four lights is dark, and not without the princess's song.'"]},
                 {"text": ["The air in this corner is cold and still, and the floor stones are worn into a shallow ring."]}]}
     # pass CG-2: the treasury's barred door, FF1's Mystic Key room
-    treasury = {"x": 14, "y": 12, "requiredItem": "mystic_key", "permanent": False,
-                "message": "A door of black iron bars the alcove. Its lock is of curious, unrusted make."}
+    treasury = Room.door_gate(14, 12, "A door of black iron bars the treasury. Its lock is of curious, unrusted make.")
     return {"contrast": [{"a": "W", "b": "-", "min": 0.2}, {"a": "W", "b": "_", "min": 0.2}],
             "scriptedEncounters": enc, "keyItemGates": [gate, treasury], "battleBackgrounds": {"default": "temple"},
             "canSave": False, "music": "dungeon"}
+
+
+# PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1 table, L1 and U1-U4): FF1's door rooms, on the rooms the carve already has
+ROOMS = [("treasury", [(13, 11, 16, 11)], [(14, 12)]),                # L1: the Mystic Key room (its gate in extra())
+         ("north_west", [(2, 3, 9, 9)], [(7, 10), (8, 10)]),          # U1-U4: the four corner chest rooms
+         ("north_east", [(34, 3, 41, 9)], [(35, 10), (36, 10)]),
+         ("west", [(1, 20, 3, 27)], [(4, 23), (4, 24)]),
+         ("east", [(40, 20, 42, 27)], [(39, 23), (39, 24)])]
 
 
 def build() -> Path:
@@ -136,6 +143,8 @@ def build() -> Path:
     carve(r)
     dress(r)
     people(r)
+    for rid, rects, doors in ROOMS:
+        r.room(rid, rects, doors)
     quiet = {"encounterChance": 8, "encounters": TABLE}       # pass S1: FF1's dungeon chance, 8/256
     ent = {"entry": [DOOR[0], H - 2], "time_gate": [GATE[0], GATE[1] + 1], "garland_front": [GARLAND[0], GARLAND[1] + 1]}
     return r.write("Temple of Fiends (pass S1: FF1's shape and size, docs/STEPS_FF1_PLAN.md 5.4).", ent, kits=KITS,

@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/dwarf-hall/below_0_0.png, assets/maps/ai/dwarf-hall/below_0_1.png, assets/maps/ai/dwarf-hall/below_0_2.png, assets/maps/ai/dwarf-hall/below_1_0.png, assets/maps/ai/dwarf-hall/below_1_1.png,
     assets/maps/ai/dwarf-hall/below_1_2.png, assets/maps/ai/dwarf-hall/below_2_0.png, assets/maps/ai/dwarf-hall/below_2_1.png, assets/maps/ai/dwarf-hall/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
+  roofs: {strongroom: assets/maps/ai/dwarf-hall/roof_strongroom.png}
+  doors: {door_iron: assets/maps/ai/dwarf-hall/door_iron.png, door_open: assets/maps/ai/dwarf-hall/door_open.png}
 entrances:
   arrival: [38, 42]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -240,4 +242,19 @@ music: town
 encounterChance: 0
 encounters: []
 canSave: true
+keyItemGates:
+- {x: 38, y: 17, requiredItem: mystic_key, permanent: false, message: An iron door bars the strongroom. Its lock is of a make even the dwarves cannot pick.}
+- {x: 38, y: 18, requiredItem: mystic_key, permanent: false, message: An iron door bars the strongroom. Its lock is of a make even the dwarves cannot pick.}
 exit: {map: overworld, entrance: ert_dwarf}
+rooms:
+- id: strongroom
+  rects:
+  - [39, 14, 42, 21]
+  doors:
+  - x: 38
+    y: 17
+    doorArt: {closed: door_iron, open: door_open}
+  - x: 38
+    y: 18
+    doorArt: {closed: door_iron, open: door_open}
+  roof: [39, 12, 42, 21]

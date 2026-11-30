@@ -1,10 +1,11 @@
 import { stepPoison } from '../systems/fieldPoison.js';
 import { FieldMusic } from './exploration/fieldMusic.js';
 import { Container } from 'pixi.js';
-import { battleBackgroundPath } from '../rendering/BattleBackground.js';
-import { battleBackdropId } from './exploration/BattleBackdrop.js';
+import { fieldBattleBackground } from './exploration/BattleBackdrop.js';
+import { FieldRooms } from './exploration/FieldRooms.js';
+import { FieldGateRefusal } from './exploration/FieldGateRefusal.js';
 import type { MapData, MapNPC, Scene, ScriptedEncounter } from '../types/index.js';
-import { TerrainType, npcPresent } from '../types/index.js';
+import { npcPresent } from '../types/index.js';
 import type { Game } from '../core/Game.js';
 import { Camera } from '../rendering/Camera.js';
 import type { PlayerController } from '../entities/PlayerController.js';
@@ -36,7 +37,7 @@ import { FieldNpcActions } from './exploration/FieldNpcActions.js';
 import { FieldAmbient } from './exploration/FieldAmbient.js';
 import { hazardStep } from './exploration/FieldHazard.js';
 import { playFieldCutscene } from './exploration/ExplorationCutscenes.js';
-import { npcPresenceChanges } from './exploration/NpcPresence.js';
+import { cleanupTempScenes, npcPresenceChanges } from './exploration/NpcPresence.js';
 import { noWanderTiles, updateWanderers } from './exploration/NpcWander.js';
 import { encounterStepFilter } from './exploration/FieldTiles.js';
 import { FlightView } from './exploration/mode7/FlightView.js';
@@ -72,10 +73,12 @@ export class ExplorationScene implements Scene {
   private dialogManager: DialogManager;
   private battleTrigger: BattleTrigger;
   private paused = false;
-  /** Where the current step began (a blocked key-item gate sends the player back here). */
+  /** Where the current step began (the step's origin for the field rules). */
   private stepOrigin = { x: 0, y: 0 };
   private vehicles: FieldVehicles;
   private ambient = new FieldAmbient(); // the volcano's smoke (LM-INT)
+  private rooms = new FieldRooms(); // PT3-R1: rooms with doors (roofs, the inside mask)
+  private gates: FieldGateRefusal; // PT3-R1: a shut gate refuses the step in place
   private npcActions: FieldNpcActions;
   private flight: FlightView; // the Mode 7 airship view (docs/MODE7_PLAN.md)
   private walkingMode: MovementMode = new WalkingMode();
@@ -119,6 +122,8 @@ export class ExplorationScene implements Scene {
     this.npcActions = new FieldNpcActions({ game, dialog: this.dialogManager, map: () => this.currentMapData,
       playCutscene: (id) => this.playCutscene(id), startEncounter: (e) => this.triggerScriptedEncounter(e) });
     this.battleTrigger = new BattleTrigger(game);
+    this.gates = new FieldGateRefusal({ map: () => this.currentMapData, say: (m) => this.dialogManager.start([m]), input: game.input,
+      hero: () => this.player && { x: this.player.gridX, y: this.player.gridY, state: this.vehicles.fieldState(fieldModeOf(this.player.currentMode)) } });
     this.battleTrigger.setCutscenePlayer((id) => this.playCutscene(id));
     this.battleTrigger.setOnBattleTriggered(() => {
       this.encounterSystem.stop();
@@ -332,6 +337,7 @@ export class ExplorationScene implements Scene {
     this.vehicles.setMap(mapData);
     this.flight.setMap(mapData);
     this.ambient.setMap(mapData, this.worldContainer);
+    this.rooms.setMap(mapData, this.worldContainer, tilemap.roomTextures ?? null, (x, y) => collisionMap.isWalkable(x, y, this.walkingMode), this.ambient);
     this.camera.update();
     tilemap.render();
     // B5: Update HUD with map name and gold
@@ -345,6 +351,7 @@ export class ExplorationScene implements Scene {
     this.player = built.player;
     this.leaderClassId = built.leaderClassId;
     this.worldContainer.addChild(built.player.animation.sprite);
+    built.player.moveGuard = (to) => this.gates.refuse(to);
     this.camera.follow(built.player);
     built.player.setNPCPositions(this.npcs.map(n => ({ x: n.tileX, y: n.tileY })));
     this.npcInteraction.setPlayer(built.player);
@@ -361,6 +368,7 @@ export class ExplorationScene implements Scene {
   /** After the player was placed: the saved tile, the camera and the tilemap. */
   private redraw(): void {
     if (this.player) recordPlayer(this.game, this.player);
+    if (this.player) this.rooms.update({ x: this.player.gridX, y: this.player.gridY }, [], this.npcs);   // a load inside a room
     this.camera.update();
     this.tilemap?.render();
   }
@@ -438,6 +446,7 @@ export class ExplorationScene implements Scene {
 
     const wasMoving = this.player.isMoving;
     if (!wasMoving) this.stepOrigin = { x: this.player.gridX, y: this.player.gridY };
+    this.gates.frame();
     this.player.update(dt);
     // Wandering NPCs: near home, on foot-walkable ground, off doors and warps, still while the player is beside them
     const collision = this.collisionMap;
@@ -448,6 +457,8 @@ export class ExplorationScene implements Scene {
     });
     this.player.setNPCPositions(this.npcs.map(n => ({ x: n.tileX, y: n.tileY })));
     recordPlayer(this.game, this.player);
+    this.rooms.update({ x: this.player.gridX, y: this.player.gridY }, [this.player.targetTile], this.npcs);
+    this.player.setOverMask(this.rooms.headZ([{ x: this.player.gridX, y: this.player.gridY }]));
     const hit = this.npcInteraction.interact();
     if (hit?.kind === 'inspect') {
       this.dialogManager.start(hit.lines);
@@ -466,11 +477,9 @@ export class ExplorationScene implements Scene {
       const step = fieldStep(this.currentMapData, this.stepOrigin, here,
         this.vehicles.fieldState(fieldModeOf(this.player.currentMode)));
       for (const flag of step.setFlags) this.game.gameFlags.set(flag);
-      if (!step.ok) {
-        // the cell cannot be entered (a shut gate): step back to where the move started
+      if (!step.ok) { // a safety net: FieldGateRefusal refuses every shut gate before the move starts (PT3-R1)
         this.player.setPosition(this.stepOrigin.x, this.stepOrigin.y);
-        recordPlayer(this.game, this.player); // game.playerPosition was the gate cell until the next step (WND-D1)
-        if (step.message !== undefined) this.dialogManager.start([step.message]);
+        recordPlayer(this.game, this.player);
         return;
       }
       this.vehicles.afterStep(this.player, this.stepOrigin, step); // boarding, canoe, docks (W1-A)
@@ -491,13 +500,8 @@ export class ExplorationScene implements Scene {
 
   /** Backdrop for a battle here (see BattleBackdrop.ts). */
   private battleBackground(): string | undefined {
-    const collision = this.collisionMap;
-    const pos = this.player ? { x: this.player.gridX, y: this.player.gridY } : null;
-    const terrainAt = (x: number, y: number): string | undefined =>
-      collision ? TerrainType[collision.getTerrainType(x, y)] : undefined;
-    const zoneId = pos ? this.encounterSystem.zoneAt(pos.x, pos.y)?.id ?? null : null;
-    const id = battleBackdropId(this.battleBackgrounds, pos, terrainAt, zoneId);
-    return id ? battleBackgroundPath(id) : undefined;
+    return fieldBattleBackground(this.battleBackgrounds, this.collisionMap, this.player && { x: this.player.gridX,
+      y: this.player.gridY }, (x, y) => this.encounterSystem.zoneAt(x, y)?.id ?? null);
   }
 
   /** Trigger a scripted encounter: show message, then start battle */
@@ -523,6 +527,7 @@ export class ExplorationScene implements Scene {
     this.game.events.off('battleEnd', this.handleBattleEnd);
     this.game.events.off('showDialog', this.handleShowDialog);
     this.ambient.clear();
+    this.rooms.clear();
     this.flight.clear();
     this.worldContainer.removeChildren();
   }
@@ -548,20 +553,7 @@ export class ExplorationScene implements Scene {
     this.refreshNpcPresence();
     this.refreshLeader();
     // Cleanup temp shop scenes on resume
-    this.cleanupTempScenes();
-  }
-
-  /** Remove temporary shop scenes registered during NPC interaction */
-  private cleanupTempScenes(): void {
-    // Temp scenes are prefixed with _shop_
-    // SceneManager.unregister is safe to call even if not registered
-    if (this.currentMapData?.npcs) {
-      for (const npc of this.currentMapData.npcs) {
-        if (npc.shopId) {
-          this.game.scenes.unregister(`_shop_${npc.shopId}`);
-        }
-      }
-    }
+    cleanupTempScenes(this.game.scenes, this.currentMapData);
   }
 
   setPlayerPosition(x: number, y: number): void {

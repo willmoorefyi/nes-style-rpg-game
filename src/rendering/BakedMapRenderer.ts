@@ -2,6 +2,7 @@ import { Container, Sprite, type Texture } from 'pixi.js';
 import type { BakedMapArt, MapData } from '../types/index.js';
 import type { Camera } from './Camera.js';
 import type { MapRenderer } from './MapRenderer.js';
+import type { RoomTextures } from '../scenes/exploration/FieldRooms.js';
 import { TILE_SIZE } from '../core/LayoutConstants.js';
 import { assetChunkSource, chunkRect, streams, type ChunkRect, type ChunkSource } from './chunkStreaming.js';
 import { StreamedChunks } from './StreamedChunks.js';
@@ -14,6 +15,8 @@ export interface BakedTextures {
   above: (Texture | null)[];
   /** Patch overlay art by patch id (`art.patches`). */
   patches?: Record<string, Texture>;
+  /** PT3-R1: the rooms' roof overlays (`art.roofs`) and door frames (`art.doors`). */
+  rooms?: RoomTextures;
 }
 
 /** Load a compiled map's art (nearest scaling) before the map is shown, so the first frame is complete: every chunk
@@ -26,7 +29,12 @@ export async function loadBakedTextures(art: BakedMapArt, source: ChunkSource = 
   const patches: Record<string, Texture> = {};
   await Promise.all(Object.entries(art.patches ?? {}).map(([id, p]) => source.load(p).then((t) => { patches[id] = t; },
     (err: unknown) => console.error(`Map art: could not load the patch overlay ${p}`, err))));
-  return { below, above, patches };
+  const rooms: RoomTextures = { roofs: {}, doors: {} };
+  for (const key of ['roofs', 'doors'] as const) {
+    await Promise.all(Object.entries(art[key] ?? {}).map(([id, p]) => source.load(p).then((t) => { rooms[key][id] = t; },
+      (err: unknown) => console.error(`Map art: could not load the room art ${p}`, err))));
+  }
+  return { below, above, patches, rooms };
 }
 
 /** WR (D-WR-10): on a wrapped map the layers take sentinels, so a character's image shifted by a period (about +-50,000)
@@ -54,6 +62,7 @@ interface PatchSprite { sprite: Sprite; flag: string; x0: number; y0: number; x1
 export class BakedMapRenderer implements MapRenderer {
   readonly container = new Container();
   readonly aboveContainer = new Container();
+  readonly roomTextures: RoomTextures;
   private readonly chunks: { sprite: Sprite; col: number; row: number }[] = [];
   private readonly patchSprites: PatchSprite[] = [];
   private readonly streamed: StreamedChunks | null = null;
@@ -69,6 +78,7 @@ export class BakedMapRenderer implements MapRenderer {
     const art = mapData.art;
     if (!art) throw new Error(`map ${mapData.id} has no baked art`);
     this.hasFlag = options.hasFlag;
+    this.roomTextures = textures.rooms ?? { roofs: {}, doors: {} };
     this.scale = TILE_SIZE / art.tile;
     this.chunkTiles = art.chunk;
     this.chunkPx = art.chunk * TILE_SIZE;

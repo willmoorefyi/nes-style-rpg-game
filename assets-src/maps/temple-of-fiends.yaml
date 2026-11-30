@@ -308,6 +308,36 @@ keyItemGates:
   - condition: EARTH_CRYSTAL_LIT
     text: ['The old man in the corner shakes his head. ''Not while any of the four lights is dark, and not without the princess''s song.''']
   - text: ['The air in this corner is cold and still, and the floor stones are worn into a shallow ring.']
-- {x: 14, y: 12, requiredItem: mystic_key, permanent: false, message: 'A door of black iron bars the alcove. Its lock is of curious, unrusted
+- {x: 14, y: 12, requiredItem: mystic_key, permanent: false, message: 'A door of black iron bars the treasury. Its lock is of curious, unrusted
     make.'}
 battleBackgrounds: {default: temple}
+rooms:
+- id: treasury
+  rects:
+  - [13, 11, 16, 11]
+  doors:
+  - {x: 14, y: 12}
+- id: north_west
+  rects:
+  - [2, 3, 9, 9]
+  doors:
+  - {x: 7, y: 10}
+  - {x: 8, y: 10}
+- id: north_east
+  rects:
+  - [34, 3, 41, 9]
+  doors:
+  - {x: 35, y: 10}
+  - {x: 36, y: 10}
+- id: west
+  rects:
+  - [1, 20, 3, 27]
+  doors:
+  - {x: 4, y: 23}
+  - {x: 4, y: 24}
+- id: east
+  rects:
+  - [40, 20, 42, 27]
+  doors:
+  - {x: 39, y: 23}
+  - {x: 39, y: 24}

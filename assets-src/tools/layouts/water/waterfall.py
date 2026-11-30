@@ -100,6 +100,8 @@ def build() -> Room:
     for x, y in ((6, 35), (49, 26), (24, 16), (51, 32)):
         r.deco([["urn"]], x, y)
     r.transitions += [{"x": x, "y": H - 1, "targetMap": "overworld", "targetEntrance": "wat_waterfall"} for x in GAP]
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U18): FF1's door rooms, unlocked
+    r.room("vault", [(8, 3, 21, 7)], [(7, 4), (7, 5)])
     return r
 
 

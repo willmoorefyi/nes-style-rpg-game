@@ -1231,6 +1231,7 @@ def write(src: dict, c: Compiled, out_dir: Path = OUT, kit: K.Kit | None = None,
             above.append(None)
     if kit is not None:
         HOOKS.bake_patches(c.id, src, c.grid, kit, out_dir)
+        HOOKS.bake_rooms(c.id, src, kit, out_dir)    # PT3-R1: the rooms' roofs and door frames (rooms_bake.py)
         HOOKS.bake_mode7(c.id, src, out_dir, is_world)
         HOOKS.check_seam(c.id, src, out_dir)          # WR: a wrapped map's seam looks like an interior chunk line
     doc = {"id": c.id, "width": c.width, "height": c.height, "layers": [], "tilesets": [],

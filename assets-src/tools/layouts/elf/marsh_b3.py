@@ -82,7 +82,17 @@ def build() -> Floor:
             ["The knight has slid down the wall to rest. \"The keepers are gone? Then the king will have his "
              "crown. Go on, I will follow when I can.\""])},
     ]
+    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L6): FF1's locked room at the bottom of B3, the vault and the
+    # embalmers' room behind one Mystic Key door at the foot of their passage
+    f.room("vault", [(23, 12, 29, 15), (30, 13, 31, 14), (32, 4, 37, 14), (26, 16, 26, 16)], [(26, 17)])
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U11, U12): FF1's door rooms, unlocked
+    f.room("bier_hall", [(2, 3, 13, 9)], [(5, 10), (6, 10)])
+    f.room("ossuary", [(49, 18, 57, 31)], [(48, 20), (48, 21)])
     return f
+
+
+VAULT_DOOR = Floor.door_gate(26, 17, "An iron door seals the barrow's vault. Its lock is of a curious make, and "
+                             "no rust has touched it.")
 
 
 def main() -> None:
@@ -96,7 +106,8 @@ def main() -> None:
                             "from the fog behind the bier, tentacles where their mouths should be, eyes like lamps."}
     print(f.write("b3", "Marsh Cave B3: the drowned barrow; the bier hall lies north-west of the antechamber.\n" + NOTE,
                   {"arrival": [49, 42], "pit": [47, 10], "boss": [BIER[0], BIER[1] + 3]},
-                  extra={"canSave": False, "inspect": inspect, "scriptedEncounters": [encounter]}))
+                  extra={"canSave": False, "inspect": inspect, "scriptedEncounters": [encounter],
+                         "keyItemGates": [VAULT_DOOR]}))
 
 
 if __name__ == "__main__":

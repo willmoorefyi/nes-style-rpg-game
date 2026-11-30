@@ -457,6 +457,7 @@ encounters:
 battleBackgrounds: {default: sky_palace}
 no_static_chokepoints: true
 no_unreachable_walkable: true
+roof_ground: F
 canSave: true
 exit: {map: overworld, entrance: wnd_mirage}
 inspect:
@@ -467,3 +468,19 @@ inspect:
 ambient:
 - {kind: flame, prop: light_pylon, x: 5, y: 5}
 - {kind: flame, prop: console, x: 16, y: 26}
+rooms:
+- id: sealed_vault
+  rects:
+  - [1, 22, 6, 27]
+  doors:
+  - {x: 2, y: 21}
+- id: copy_room
+  rects:
+  - [9, 23, 13, 27]
+  doors:
+  - {x: 14, y: 25}
+- id: instrument_room
+  rects:
+  - [24, 23, 32, 27]
+  doors:
+  - {x: 23, y: 25}

@@ -197,10 +197,15 @@ f2.npcs += [
                     ["The stone sentinels are only stone now. I swept the ash from the dais myself."])},
 ]
 f2.objects.append({"type": "flowers", "x": 17, "y": 21})
+# PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L4, L5): FF1's locked room, as the two niches behind Mystic Key doors
+f2.room("reliquary", [(4, 3, 4, 4)], [(4, 5)])
+f2.room("armoury", [(29, 3, 29, 4)], [(29, 5)])
+KEEP_DOORS = [Room.door_gate(x, 5, "An iron door shuts the niche. Its lock is of a curious make, finer than the keep's.")
+              for x in (4, 29)]
 f2.write("Western Keep 2F: the throne room between the west and east galleries; the false king waits on the left "
          "throne.\n" + NOTE,
          {"arrival": [3, 19], "arrival_east": [29, 19], "arrival_centre": [16, 13], "boss": [14, 8]},
-         extra={"canSave": False,
+         extra={"canSave": False, "keyItemGates": KEEP_DOORS,
                 "scriptedEncounters": [{
                     "x": 14, "y": 7, "npc": "astos", "enemyIds": ["astos", "gargoyle", "gargoyle", "gargoyle"],
                     "flag": "ASTOS_DEFEATED", "requiredFlags": ["MARSH_GUARD_DEFEATED", "ELF_O_CROWN_GIVEN"],

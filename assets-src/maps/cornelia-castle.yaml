@@ -35,13 +35,13 @@ ground: |
   WW__________WW-------++-------WW__________WW
   WW__________WW-------++-------WW__________WW
   WWWWWWWWW__WWW-------++-------WWWWWW--WWWWWW
-  WWFFFFFFF__FWW-------++-------WWFFFF--FFFFWW
-  WWFFFFFFF__FWW-------++-------WWFFFF--FFFFWW
-  WW__________WW-------++-------WW----------WW
-  WW__________WW-------++-------WW----------WW
-  WW__________WW-------++-------WW----------WW
-  WW__________WW-------++-------WW----------WW
-  WW__________FF-------++-------FF----------WW
+  WWFFFFFFF__FWW-------++-------WWFFFF--WFFFWW
+  WWFFFFFFF__FWW-------++-------WWFFFF--WFFFWW
+  WW__________WW-------++-------WW------W---WW
+  WW__________WW-------++-------WW------W---WW
+  WW__________WW-------++-------WW------W---WW
+  WW__________WW-------++-------WW------FF-FWW
+  WW__________FF-------++-------FF------FF-FWW
   WW__________FF-------++-------FF----------WW
   WW__________++++++++++++++++++++----------WW
   WW__________++++++++++++++++++++----------WW
@@ -547,8 +547,8 @@ objects:
   walkable_rows: [0]
 - {type: crate, x: 32, y: 30}
 - {type: barrel, x: 33, y: 30}
-- {type: crate, x: 41, y: 19}
-- {type: barrel, x: 41, y: 20}
+- {type: crate, x: 39, y: 21}
+- {type: barrel, x: 41, y: 21}
 - type: deco
   parts:
   - [armor_stand]
@@ -581,8 +581,8 @@ objects:
 - type: deco
   parts:
   - [crown_cushion]
-  x: 38
-  y: 22
+  x: 40
+  y: 19
 npcs:
 - id: hall_guard_w
   sprite: guard
@@ -662,15 +662,15 @@ npcs:
       long before my time. A winter storm took it.]
 - id: chest_treasury_cabin
   sprite: chest
-  x: 35
-  y: 24
+  x: 39
+  y: 19
   chestItem: cabin
   chestFlag: CHEST_CORNELIA_TREASURY_1
   dialog: [You found a Cabin!]
 - id: chest_treasury_phoenix
   sprite: chest
-  x: 37
-  y: 24
+  x: 41
+  y: 19
   chestItem: phoenix_down
   chestFlag: CHEST_CORNELIA_TREASURY_2
   dialog: [You found a Phoenix Down!]
@@ -694,3 +694,13 @@ encounters: []
 no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: true
+keyItemGates:
+- {x: 40, y: 23, requiredItem: mystic_key, permanent: false, message: An iron door seals the royal vault. Its lock is of a curious make no smith
+    here knows.}
+rooms:
+- id: vault
+  rects:
+  - [39, 19, 41, 21]
+  - [40, 22, 40, 22]
+  doors:
+  - {x: 40, y: 23}

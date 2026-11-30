@@ -329,3 +329,10 @@ ambient:
 - {kind: flame, prop: cauldron_brew, x: 43, y: 33}
 - {kind: flame, prop: mushrooms_glow, x: 6, y: 36}
 - {kind: flame, prop: bog_lantern, x: 22, y: 33}
+rooms:
+- id: eel_keepers
+  rects:
+  - [25, 12, 31, 20]
+  doors:
+  - {x: 24, y: 15}
+  - {x: 24, y: 16}

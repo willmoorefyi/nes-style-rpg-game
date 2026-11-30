@@ -9,17 +9,19 @@ art:
   chunk: 16
   below: [assets/maps/ai/elfheim-castle/below_0_0.png, assets/maps/ai/elfheim-castle/below_0_1.png, assets/maps/ai/elfheim-castle/below_1_0.png, assets/maps/ai/elfheim-castle/below_1_1.png]
   above: [null, null, null, null]
+  roofs: {vault: assets/maps/ai/elfheim-castle/roof_vault.png}
+  doors: {door_iron: assets/maps/ai/elfheim-castle/door_iron.png, door_open: assets/maps/ai/elfheim-castle/door_open.png}
 entrances:
   gate: [12, 18]
   chamber: [4, 4]
-  vault: [20, 13]
+  vault: [21, 5]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1,
-  1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1,
+  1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 npcs:
 - id: elfheim_steward
@@ -39,7 +41,7 @@ npcs:
   dialog:
   - condition: PRINCE_AWAKE
     text: ['The prince''s key opens the living gate to the vault. If he gave it to you, you may pass.']
-  - text: [The stair in the corner goes down to the vault. The gate is grown shut; only the prince's key opens it.]
+  - text: [The door in the corner opens on the stair down to the vault. Its gate is grown shut; only the prince's key opens it.]
 - id: elfheim_lady
   sprite: elf_woman
   x: 8
@@ -60,8 +62,8 @@ npcs:
 transitions:
 - {x: 4, y: 3, targetMap: elfheim-castle-chamber, targetEntrance: door}
 - {x: 5, y: 3, targetMap: elfheim-castle-chamber, targetEntrance: door}
-- {x: 20, y: 14, targetMap: elfheim-vault, targetEntrance: door}
-- {x: 21, y: 14, targetMap: elfheim-vault, targetEntrance: door}
+- {x: 21, y: 6, targetMap: elfheim-vault, targetEntrance: door}
+- {x: 22, y: 6, targetMap: elfheim-vault, targetEntrance: door}
 - {x: 12, y: 19, targetMap: elfheim, targetEntrance: north_gate}
 - {x: 13, y: 19, targetMap: elfheim, targetEntrance: north_gate}
 name: Elfheim Castle
@@ -71,17 +73,21 @@ encounters: []
 canSave: true
 keyItemGates:
 - x: 20
-  y: 14
+  y: 9
   requiredItem: mystic_key
   flag: ELF_T_VAULT_OPEN
   permanent: true
-  message: &id001
+  message:
   - condition: PRINCE_AWAKE
-    text: [The living gate stirs at the stair but does not open. It wants the prince's key.]
-  - text: [A gate of living wood is grown across the stair down. Its lock is a knot shaped like a leaf.]
-- x: 21
-  y: 14
-  requiredItem: mystic_key
-  flag: ELF_T_VAULT_OPEN
-  permanent: true
-  message: *id001
+    text: [The living gate stirs in the doorway but does not open. It wants the prince's key.]
+  - text: [A gate of living wood is grown across the vault's door. Its lock is a knot shaped like a leaf.]
+rooms:
+- id: vault
+  rects:
+  - [19, 4, 22, 7]
+  - [20, 8, 20, 8]
+  doors:
+  - x: 20
+    y: 9
+    doorArt: {closed: door_iron, open: door_open}
+  roof: [19, 2, 22, 8]

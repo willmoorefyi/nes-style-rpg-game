@@ -63,6 +63,11 @@ def build() -> Floor:
             ["The brother has closed his book.", "\"The garden is drying at the edges. I had forgotten the colour "
              "of the kale in the light.\""])},
     ]
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U20, U21, U22, U23): FF1's door rooms, unlocked
+    f.room("chapter_house", [(11, 25, 24, 27)], [(17, 24), (18, 24), (22, 28), (23, 28)])
+    f.room("ossuary", [(12, 31, 33, 36), (12, 37, 12, 38)], [(22, 30), (23, 30)])
+    f.room("infirmary", [(38, 12, 45, 30), (42, 10, 42, 11)], [(37, 21), (37, 22)])
+    f.room("refectory", [(2, 17, 6, 27), (2, 28, 2, 29)], [(7, 19), (7, 20)])
     return f
 
 

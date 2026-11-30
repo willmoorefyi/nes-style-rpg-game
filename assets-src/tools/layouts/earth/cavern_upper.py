@@ -113,6 +113,8 @@ def b2() -> Room:
     r.chest("b2_annex_shaft", "hi_potion", "a Hi-Potion", 6, 42)
     r.chest("b2_west_shore", "potion", "a Potion", 6, 22)        # pass S1 (S1-4b): FF1's size, more chests
     r.chest("b2_east_shore", "antidote", "an Antidote", 37, 20)
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U13): FF1's door rooms, unlocked
+    r.room("annex", [(2, 30, 10, 38)], [(6, 39)])
     r.write_floor("Cavern of Earth B2: the shore path around the cave lake, the slide, and the walled-off ore annex.",
                   {"arrival": [4, 4], "down": [43, 21], "annex": [4, 30]}, mats=CAVE, encounters=B2_TABLE,
                   extra={"no_unreachable_walkable": {"reach_roots": ["annex"]}, "no_static_chokepoints": False})
@@ -165,6 +167,9 @@ def b3() -> Room:
             "Only a sage's rod could break that stone. Ask in the west, beyond the range."]},
         {"text": ["I was a gravedigger here, before the crypt filled with the wrong kind of sleeper.",
                   "He keeps a red stone on his bier, warm as a coal. He likes to hold it while he waits."]}]})
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U14, U15): FF1's door rooms, unlocked
+    r.room("vampire_hall", [(25, 9, 37, 19)], [(31, 20), (32, 20)])
+    r.room("ossuary", [(5, 34, 10, 37)], [(6, 33)])
     r.write_floor("Cavern of Earth B3: the hall of burial niches, the vampire's chamber east of the arrival, and the "
                   "rod seal's side chamber with the stair down.",
                   {"arrival": [4, 11], "down": [23, 37], "boss": [32, 14]}, mats=CAVE, encounters=B3_TABLE,

@@ -4,8 +4,9 @@ assets-src/maps/elfheim-castle.yaml, elfheim-castle-chamber.yaml, elfheim-vault.
   python3 -I assets-src/tools/layouts/elf/town_elfheim_rooms.py
 
   elfheim-castle          the hall on the rise, entered from the town's north gate: the prince's empty throne at its
-                          head, the stair up to his chamber in the north-west, the stair down to the vault in the
-                          south-east behind a gate of living wood (keyItemGates: mystic_key, permanent, ELF_T_VAULT_OPEN)
+                          head, the stair up to his chamber in the north-west, the stair down to the vault in a walled
+                          room in the north-east, its door a gate of living wood (keyItemGates: mystic_key, permanent,
+                          ELF_T_VAULT_OPEN; PT3-R2)
   elfheim-castle-chamber  the prince asleep in his bed; with Matoya's herb, talking to him plays `elf_prince_wakes` (takes the
                           herb, gives the Mystic Key, sets PRINCE_AWAKE); then the woken prince stands beside the empty bed
   elfheim-vault           the vault: the dwarves' TNT (CHEST_ELF_T_TNT) and two B3 chests
@@ -53,16 +54,23 @@ def hall() -> Path:
     g.carve(3, 4, 22, 16)                        # the great hall
     g.carve(12, 4, 13, 18, "+")                  # the runner from the door to the throne
     g.carve(12, 17, 13, 19)                      # the door passage, out to the rise
+    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L3, D-PT3R-6/18): FF1's locked treasury, a vault room walled off the
+    # hall's north-east corner (wall at x 18 and rows 8-9, the passage (20, 8) and the door (20, 9) left open)
+    g.rect(18, 4, 18, 9, "W")
+    g.rect(18, 8, 22, 9, "W")
+    g.set(20, 8, "-")
+    g.set(20, 9, "-")
     g.faces(2)
     r.stairs_up(4, 2, "elfheim-castle-chamber", "door")          # up to the prince's chamber
-    r.stairs_down(20, 14, "elfheim-vault", "door")               # down to the vault, behind the living gate
+    r.stairs_down(21, 6, "elfheim-vault", "door")                # down to the vault, in the vault room
+    r.room("vault", [(19, 4, 22, 7), (20, 8, 20, 8)], [(20, 9)])
     r.deco([["throne_0_0", "throne_0_1"], ["throne_1_0", "throne_1_1"]], 12, 4)
     for x in (8, 17):
         r.wall([["arch_window_top"], ["arch_window_bottom"]], x, 2)
     for x in (10, 15):
         r.wall([["banner"]], x, 2)
     r.wall([["tapestry"]], 20, 2)
-    for x, y in ((6, 8), (19, 8), (6, 13), (19, 13)):
+    for x, y in ((6, 8), (6, 13), (19, 13)):    # PT3-R2: the north-east pillar's cell is the vault room's wall
         r.pillar(x, y)
     for x, y in ((3, 16), (22, 4), (11, 4), (14, 4)):
         r.deco([["plant"]], x, y)
@@ -75,7 +83,8 @@ def hall() -> Path:
             awake=["The prince sat on his throne this morning and fell asleep in it. Only for a nap, he said. "
                    "I nearly fainted."])},
         {"id": "elfheim_hall_guard", "sprite": "elf_guard", "x": 15, "y": 11, "dialog": talk(
-            ["The stair in the corner goes down to the vault. The gate is grown shut; only the prince's key opens it."],
+            ["The door in the corner opens on the stair down to the vault. Its gate is grown shut; only the prince's "
+             "key opens it."],
             awake=["The prince's key opens the living gate to the vault. If he gave it to you, you may pass."])},
         {"id": "elfheim_lady", "sprite": "elf_woman", "x": 8, "y": 11, "wander": True, "dialog": talk(
             ["We hold court without a prince. It is mostly sighing."],
@@ -86,15 +95,15 @@ def hall() -> Path:
             awake=["Matoya's herb, and gone in a breath. I'll write to her. Respectfully."])},
     ]
     gate = {"requiredItem": "mystic_key", "flag": VAULT_FLAG, "permanent": True, "message": [
-        {"condition": AWAKE, "text": ["The living gate stirs at the stair but does not open. It wants the prince's key."]},
-        {"text": ["A gate of living wood is grown across the stair down. Its lock is a knot shaped like a leaf."]}]}
-    keys = [{"x": x, "y": 14, **gate} for x in (20, 21)]
+        {"condition": AWAKE, "text": ["The living gate stirs in the doorway but does not open. It wants the prince's key."]},
+        {"text": ["A gate of living wood is grown across the vault's door. Its lock is a knot shaped like a leaf."]}]}
+    keys = [{"x": 20, "y": 9, **gate}]                         # PT3-R2: on the vault room's door
     return r.write(note("the elven castle's hall on the rise: an empty throne, a stair up and a stair down",
                         "the prince's throne left empty at the head of a green runner, potted ferns at its sides; the "
-                        "stair down to a vault beneath the hall, sunk in the floor beside the south-east pillar",
-                        "the hall -> the chamber (stair up, north-west) and the vault (stair down, south-east, behind "
+                        "stair down to a vault beneath the hall, in a walled room in the north-east corner",
+                        "the hall -> the chamber (stair up, north-west) and the vault (stair down, north-east room, behind "
                         "the Mystic Key gate); the door is the way out"),
-                   {"gate": [12, 18], "chamber": [4, 4], "vault": [20, 13]}, extra={"keyItemGates": keys})
+                   {"gate": [12, 18], "chamber": [4, 4], "vault": [21, 5]}, extra={"keyItemGates": keys})
 
 
 # PT3-B3 (docs/PLAYTEST_PT3_PLAN.md R6, Rev 2.1): the prince sleeps in the full-length bed between the two orbs. The

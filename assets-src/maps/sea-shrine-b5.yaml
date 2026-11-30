@@ -292,3 +292,16 @@ scriptedEncounters:
   message: The king lifts his head. "You came down through my sea. Then you know it is calm. Stay, and you will never be afraid of a storm again."
 ambient:
 - {kind: flame, prop: candelabra, x: 13, y: 48}
+rooms:
+- id: south_vestibule
+  rects:
+  - [13, 49, 18, 51]
+  doors:
+  - {x: 19, y: 50}
+  - {x: 19, y: 51}
+- id: west_vestibule
+  rects:
+  - [2, 52, 7, 55]
+  doors:
+  - {x: 2, y: 51}
+  - {x: 3, y: 51}

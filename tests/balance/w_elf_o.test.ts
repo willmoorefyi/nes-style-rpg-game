@@ -16,9 +16,11 @@ const FIGHT = ['astos', 'gargoyle', 'gargoyle', 'gargoyle'];
 const N = 400;
 
 describe('w_elf_o: Astos and the sentinels (S6, kit w_s6)', () => {
-  it('sensible Lv11 wins 65-85 % (measured EQ 72.75, was 78.5)', () => {
+  // PT3-R2 (D-PT3R-21): the Gold Armlet left w_s6's `found` (its niche is behind the Mystic Key, S8), so L11 fell to
+  // 59.5 %; the lower bound is re-baselined 3 points under it (the standing guardrail rule)
+  it('sensible Lv11 wins 56-85 % (measured PT3-R2 59.5, EQ 72.75, was 78.5)', () => {
     const r = bossWinRate(FIGHT, 11, 'w_s6', 'sensible', N);
-    expect(r).toBeGreaterThanOrEqual(0.65);
+    expect(r).toBeGreaterThanOrEqual(0.56);
     expect(r).toBeLessThanOrEqual(0.85);
   });
 

@@ -82,6 +82,8 @@ lich = f1.boss({"id": "past_lich", "sprite": "old_man", "tint": "#9fc4e0", "x": 
                ["lich_2", "death_knight", "death_knight"], "PAST_LICH_DEFEATED", "pst_lich_falls",
                "The high seat cracks in two as he stands. Two knights in black plate step out of the walls to "
                "flank him.")
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U33): FF1's door rooms, unlocked
+f1.room("lich_hall", [(13, 3, 26, 8)], [(19, 9), (20, 9)])
 f1.write("Temple of the Past 1: a ring of collapsed cloisters; the Rime Sovereign holds the chapter house.",
          {"arrival": [31, 50], "down": [15, 6], "down_east": [24, 6], "boss": [19, 7]}, table=UPPER, script=SCRIPT,
          extra={"scriptedEncounters": [lich],
@@ -145,6 +147,9 @@ queen = f2.boss({"id": "past_ashen_queen", "sprite": "princess", "tint": "#c4663
                             "left me. Come and warm yourselves."]},
                 ["ashen_queen_2", "rhyos"], "PAST_ASHEN_DEFEATED", "pst_ashen_falls",
                 "Six arms unfold from her robe, and a horned lizard crawls out of the glowing stone beside her.")
+# PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U34, U35): FF1's door rooms, unlocked
+f2.room("queen_hall", [(19, 3, 24, 13)], [(21, 14), (22, 14)])
+f2.room("cross_east", [(38, 17, 41, 26), (30, 19, 37, 24)], [(33, 25)])
 f2.write("Temple of the Past 2: a cross of four sealed arms; ward keepers open the west and north arms in turn.",
          {"arrival": [16, 36], "east": [39, 17], "down": [23, 4], "boss": [21, 10]}, table=UPPER, script=SCRIPT,
          reach_roots=["east"],

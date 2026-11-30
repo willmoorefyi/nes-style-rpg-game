@@ -250,6 +250,7 @@ battleBackgrounds: {default: sky_palace}
 no_static_chokepoints: true
 no_unreachable_walkable:
   reach_roots: [east]
+roof_ground: F
 canSave: true
 exit: {map: overworld, entrance: wnd_mirage}
 inspect:
@@ -264,3 +265,9 @@ ambient:
 - {kind: flame, prop: light_pylon, x: 40, y: 23}
 - {kind: flame, prop: console, x: 8, y: 29}
 - {kind: flame, prop: console, x: 21, y: 17}
+rooms:
+- id: lantern_room
+  rects:
+  - [36, 2, 43, 8]
+  doors:
+  - {x: 35, y: 5}

@@ -20,6 +20,8 @@ const MS_PER_FRAME = 1000 / 60;
 
 export class FieldAmbient {
   private columns: SmokeColumn[] = [];
+  /** Each smoke column's cell (PT3-R1: FieldRooms hides the effects outside the hero's room). */
+  private cells: { x: number; y: number }[] = [];
   private lights: FlameLight[] = [];
   private ms = 0;
 
@@ -45,6 +47,7 @@ export class FieldAmbient {
       column.root.zIndex = aboveZIndex(map) + 1;
       world.addChild(column.root);
       this.columns.push(column);
+      this.cells.push({ x: e.x, y: e.y });
     }
     this.draw();
   }
@@ -70,10 +73,21 @@ export class FieldAmbient {
     return this.columns;
   }
 
+  /** PT3-R1 (FieldRooms): hide the effects on the cells `hidden` names (a room's outside, or its inside from outside);
+   *  null shows them all. */
+  setHidden(hidden: ((x: number, y: number) => boolean) | null): void {
+    this.columns.forEach((c, i) => { c.root.visible = !hidden?.(this.cells[i].x, this.cells[i].y); });
+    for (const l of this.lights) {
+      const show = !hidden?.(l.effect.x, l.effect.y);
+      for (const n of l.nodes) n.visible = show;
+    }
+  }
+
   clear(): void {
     for (const c of this.columns) c.destroy();
     for (const l of this.lights) l.destroy();
     this.columns = [];
+    this.cells = [];
     this.lights = [];
   }
 

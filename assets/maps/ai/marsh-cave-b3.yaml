@@ -12,6 +12,8 @@ art:
     assets/maps/ai/marsh-cave-b3/below_2_2.png, assets/maps/ai/marsh-cave-b3/below_2_3.png, assets/maps/ai/marsh-cave-b3/below_3_0.png, assets/maps/ai/marsh-cave-b3/below_3_1.png, assets/maps/ai/marsh-cave-b3/below_3_2.png,
     assets/maps/ai/marsh-cave-b3/below_3_3.png]
   above: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+  roofs: {vault: assets/maps/ai/marsh-cave-b3/roof_vault.png, bier_hall: assets/maps/ai/marsh-cave-b3/roof_bier_hall.png, ossuary: assets/maps/ai/marsh-cave-b3/roof_ossuary.png}
+  doors: {door_iron: assets/maps/ai/marsh-cave-b3/door_iron.png, door_open: assets/maps/ai/marsh-cave-b3/door_open.png, door_plain: assets/maps/ai/marsh-cave-b3/door_plain.png}
 entrances:
   arrival: [49, 42]
   pit: [47, 10]
@@ -168,6 +170,8 @@ scriptedEncounters:
   isBoss: true
   postVictoryCutscene: elf_d_crown
   message: As your hand closes on the crown, the braziers gutter out. Three hunched shapes unfold from the fog behind the bier, tentacles where their mouths should be, eyes like lamps.
+keyItemGates:
+- {x: 26, y: 17, requiredItem: mystic_key, permanent: false, message: 'An iron door seals the barrow''s vault. Its lock is of a curious make, and no rust has touched it.'}
 inspect:
 - x: 8
   y: 3
@@ -210,3 +214,37 @@ ambient:
       3............1.33.........3....., '...........13..333..............', 1......11......233.111.........., ..333...........33.............., '...............13...............', '................1....1..........',
       '................................', '................................', '...................1............', '..............1.................']
     tongue: false
+rooms:
+- id: vault
+  rects:
+  - [23, 12, 29, 15]
+  - [30, 13, 31, 14]
+  - [32, 4, 37, 14]
+  - [26, 16, 26, 16]
+  doors:
+  - x: 26
+    y: 17
+    doorArt: {closed: door_iron, open: door_open}
+  roof: [23, 2, 37, 16]
+- id: bier_hall
+  rects:
+  - [2, 3, 13, 9]
+  doors:
+  - x: 5
+    y: 10
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 6
+    y: 10
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [2, 1, 13, 9]
+- id: ossuary
+  rects:
+  - [49, 18, 57, 31]
+  doors:
+  - x: 48
+    y: 20
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 48
+    y: 21
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [49, 16, 57, 31]

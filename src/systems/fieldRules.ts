@@ -169,6 +169,20 @@ export function dueEncounter(map: MapData, cell: Cell, state: FieldState): Scrip
   return dueEncounterWhere(map.scriptedEncounters ?? [], (e) => e.x === cell.x && e.y === cell.y, state);
 }
 
+/**
+ * PT3-R1 (docs/PLAYTEST_PT3_PLAN.md Rev 2.1): the shut gate a step from `from` to the 4-neighbour `to` would meet, or
+ * null (no gate, an open one, a step the terrain refuses anyway, or flying). The game asks before the move starts and
+ * refuses it in place (no step in and back); the message is `gateCheck(gate, state).message`. Built on `gateCheck`,
+ * so it agrees with `fieldStep`, which still refuses the same step with empty `setFlags`.
+ */
+export function gateRefusal(map: MapData, from: Cell, at: Cell, mode: FieldMode, state: FieldState): KeyItemGate | null {
+  const to = canonOf(map, at);
+  if (mode === 'airship' || !to || !isStep(map, from, to)) return null;
+  const gate = gateAt(map, to);
+  if (!gate || gateCheck(gate, state).open) return null;
+  return modeAfterStep(map, from, to, { ...state, mode }) === null ? null : gate;
+}
+
 export interface StepResult {
   ok: boolean;
   mode: FieldMode;

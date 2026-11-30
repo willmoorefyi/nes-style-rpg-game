@@ -360,3 +360,16 @@ ambient:
 - {kind: flame, prop: wall_torch, x: 19, y: 28}
 - {kind: flame, prop: fiend_brazier, x: 16, y: 38}
 - {kind: flame, prop: fiend_brazier, x: 23, y: 7}
+rooms:
+- id: queen_hall
+  rects:
+  - [19, 3, 24, 13]
+  doors:
+  - {x: 21, y: 14}
+  - {x: 22, y: 14}
+- id: cross_east
+  rects:
+  - [38, 17, 41, 26]
+  - [30, 19, 37, 24]
+  doors:
+  - {x: 33, y: 25}

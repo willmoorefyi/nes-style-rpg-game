@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/cornelia-castle/below_0_0.png, assets/maps/ai/cornelia-castle/below_0_1.png, assets/maps/ai/cornelia-castle/below_0_2.png, assets/maps/ai/cornelia-castle/below_1_0.png, assets/maps/ai/cornelia-castle/below_1_1.png,
     assets/maps/ai/cornelia-castle/below_1_2.png, assets/maps/ai/cornelia-castle/below_2_0.png, assets/maps/ai/cornelia-castle/below_2_1.png, assets/maps/ai/cornelia-castle/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
+  roofs: {vault: assets/maps/ai/cornelia-castle/roof_vault.png}
+  doors: {door_iron: assets/maps/ai/cornelia-castle/door_iron.png, door_open: assets/maps/ai/cornelia-castle/door_open.png}
 entrances:
   gate: [21, 31]
   stairs: [21, 9]
@@ -27,9 +29,9 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 8, 8, 8, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8,
   1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1,
-  1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 8, 1, 1, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8,
-  8, 8, 1, 8, 1, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1,
+  1, 1, 8, 8, 8, 8, 1, 8, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 1, 1, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8,
+  8, 8, 1, 8, 1, 1, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1,
   1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8,
@@ -115,15 +117,15 @@ npcs:
   dialog: ['These shelves hold the chronicles of Cornelia, back to the sailors who founded it.', The old charts show a bridge to the north since long before my time. A winter storm took it.]
 - id: chest_treasury_cabin
   sprite: chest
-  x: 35
-  y: 24
+  x: 39
+  y: 19
   chestItem: cabin
   chestFlag: CHEST_CORNELIA_TREASURY_1
   dialog: [You found a Cabin!]
 - id: chest_treasury_phoenix
   sprite: chest
-  x: 37
-  y: 24
+  x: 41
+  y: 19
   chestItem: phoenix_down
   chestFlag: CHEST_CORNELIA_TREASURY_2
   dialog: [You found a Phoenix Down!]
@@ -147,3 +149,15 @@ music: town
 encounterChance: 0
 encounters: []
 canSave: true
+keyItemGates:
+- {x: 40, y: 23, requiredItem: mystic_key, permanent: false, message: An iron door seals the royal vault. Its lock is of a curious make no smith here knows.}
+rooms:
+- id: vault
+  rects:
+  - [39, 19, 41, 21]
+  - [40, 22, 40, 22]
+  doors:
+  - x: 40
+    y: 23
+    doorArt: {closed: door_iron, open: door_open}
+  roof: [39, 17, 41, 22]

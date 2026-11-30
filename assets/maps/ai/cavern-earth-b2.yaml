@@ -11,6 +11,8 @@ art:
     assets/maps/ai/cavern-earth-b2/below_1_1.png, assets/maps/ai/cavern-earth-b2/below_1_2.png, assets/maps/ai/cavern-earth-b2/below_1_3.png, assets/maps/ai/cavern-earth-b2/below_2_0.png, assets/maps/ai/cavern-earth-b2/below_2_1.png,
     assets/maps/ai/cavern-earth-b2/below_2_2.png, assets/maps/ai/cavern-earth-b2/below_2_3.png]
   above: [null, null, null, null, null, null, null, null, null, null, null, null]
+  roofs: {annex: assets/maps/ai/cavern-earth-b2/roof_annex.png}
+  doors: {door_open: assets/maps/ai/cavern-earth-b2/door_open.png, door_plain: assets/maps/ai/cavern-earth-b2/door_plain.png}
 entrances:
   arrival: [4, 4]
   down: [43, 21]
@@ -154,3 +156,12 @@ ambient:
       3............1.33.........3....., '...........13..333..............', 1......11......233.111.........., ..333...........33.............., '...............13...............', '................1....1..........',
       '................................', '................................', '...................1............', '..............1.................']
     tongue: false
+rooms:
+- id: annex
+  rects:
+  - [2, 30, 10, 38]
+  doors:
+  - x: 6
+    y: 39
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [2, 28, 10, 38]

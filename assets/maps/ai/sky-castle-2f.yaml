@@ -10,6 +10,8 @@ art:
   below: [assets/maps/ai/sky-castle-2f/below_0_0.png, assets/maps/ai/sky-castle-2f/below_0_1.png, assets/maps/ai/sky-castle-2f/below_0_2.png, assets/maps/ai/sky-castle-2f/below_1_0.png, assets/maps/ai/sky-castle-2f/below_1_1.png,
     assets/maps/ai/sky-castle-2f/below_1_2.png, assets/maps/ai/sky-castle-2f/below_2_0.png, assets/maps/ai/sky-castle-2f/below_2_1.png, assets/maps/ai/sky-castle-2f/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
+  roofs: {lantern_room: assets/maps/ai/sky-castle-2f/roof_lantern_room.png}
+  doors: {door_open: assets/maps/ai/sky-castle-2f/door_open.png, door_plain: assets/maps/ai/sky-castle-2f/door_plain.png}
 entrances:
   arrival: [8, 26]
   east: [36, 26]
@@ -184,3 +186,12 @@ ambient:
       '...................12..', '.......1.211...1....11.', '....1..11.22.......1112', 2.1...1..1.11.1........, 121...11..1............, '.......................', '.......................', '.......................',
       '.......................', '.......................', '.......................', '.......................', '........11.............', '........1..............', '........11....12.......']
     tongue: false
+rooms:
+- id: lantern_room
+  rects:
+  - [36, 2, 43, 8]
+  doors:
+  - x: 35
+    y: 5
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [36, 0, 43, 8]

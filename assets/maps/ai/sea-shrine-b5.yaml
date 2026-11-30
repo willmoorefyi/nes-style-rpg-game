@@ -11,6 +11,8 @@ art:
     assets/maps/ai/sea-shrine-b5/below_1_2.png, assets/maps/ai/sea-shrine-b5/below_2_0.png, assets/maps/ai/sea-shrine-b5/below_2_1.png, assets/maps/ai/sea-shrine-b5/below_2_2.png, assets/maps/ai/sea-shrine-b5/below_3_0.png,
     assets/maps/ai/sea-shrine-b5/below_3_1.png, assets/maps/ai/sea-shrine-b5/below_3_2.png]
   above: [null, null, null, null, null, null, null, null, null, null, null, null]
+  roofs: {south_vestibule: assets/maps/ai/sea-shrine-b5/roof_south_vestibule.png, west_vestibule: assets/maps/ai/sea-shrine-b5/roof_west_vestibule.png}
+  doors: {door_open: assets/maps/ai/sea-shrine-b5/door_open.png, door_plain: assets/maps/ai/sea-shrine-b5/door_plain.png}
 entrances:
   arrival: [15, 49]
   arrival_west: [3, 52]
@@ -158,3 +160,26 @@ ambient:
       .1................11, 11................11, 11................11, 1..................1, '....................', '....................', '....................', '....................', '....................',
       '....................', '..........1.........', '....................', '....................', '..........11........']
     tongue: true
+rooms:
+- id: south_vestibule
+  rects:
+  - [13, 49, 18, 51]
+  doors:
+  - x: 19
+    y: 50
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 19
+    y: 51
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [13, 47, 18, 51]
+- id: west_vestibule
+  rects:
+  - [2, 52, 7, 55]
+  doors:
+  - x: 2
+    y: 51
+    doorArt: {closed: door_plain, open: door_open}
+  - x: 3
+    y: 51
+    doorArt: {closed: door_plain, open: door_open}
+  roof: [2, 50, 7, 55]

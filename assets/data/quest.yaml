@@ -48,6 +48,8 @@ stages:
       - {map: temple-of-fiends, kind: transition, at: [17, 18], stage: S0, element: "temple-of-fiends transition to past-temple-1 flags removed", reason: "stage scope: the stair to the past is S29's; the full run catches it"}
       # pass CG-2 (docs/CLASSIC_GAPS_PLAN.md 5): FF1's Mystic Key room, optional loot only
       - {map: temple-of-fiends, kind: gate, at: [14, 12], reason: "the Mystic Key room holds optional loot (the Were and Rune Swords, FF1's)"}
+      # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L2): FF1's locked treasury in Cornelia Castle
+      - {map: cornelia-castle, kind: gate, at: [40, 23], reason: "PT3-R2: the royal vault, FF1's Mystic Key treasury, holds optional loot (a Cabin, a Phoenix Down)"}
     status: built
   # === A1-O (pass W: owned by A1-O) ===
   - id: S1
@@ -157,6 +159,9 @@ stages:
       # GT-6 and the generic NPC elements at Astos's cell: MARSH_GUARD_DEFEATED is redundant with the crown, which only
       # the Marsh Cave guard's victory gives (D-W14); his hideIf only clears the beaten boss off the dais
       - {map: western-keep-2f, kind: npc, at: [14, 7], reason: "the crown, which Astos also requires, is given only by the guard's victory (D-W14); hideIf only clears the beaten boss off his dais"}
+      # PT3-R2 (R1 table L4, L5): FF1's locked room, the two niches behind Mystic Key doors
+      - {map: western-keep-2f, kind: gate, at: [4, 5], reason: "PT3-R2: the reliquary niche holds optional loot (the Gold Armlet)"}
+      - {map: western-keep-2f, kind: gate, at: [29, 5], reason: "PT3-R2: the armoury niche holds optional loot (a Hi-Potion)"}
     status: built
   # === end ELF-O ===
   # === ELF-T (pass W: owned by ELF-T) ===
@@ -211,9 +216,9 @@ stages:
     maps: [elfheim-vault]
     zones: []
     grind: 1.0
-    # the vault's chest holds the TNT (the living gate in elfheim-castle, S8's map, opens to the Mystic Key first and
-    # is settled before the walk starts, so it is not a step)
-    walk: ["elfheim-vault:chest:tnt"]
+    # the vault's chest holds the TNT; PT3-R2: the living gate is the vault room's door in elfheim-castle (S8's map),
+    # a cell of its own (no longer the stair's transition), so opening it with the Mystic Key is the walk's first step
+    walk: ["elfheim-castle:gate:ELF_T_VAULT_OPEN", "elfheim-vault:chest:tnt"]
     entry: {map: overworld, at: elf_s_elfheim, mode: walking, vehicles: [{type: ship, map: overworld, at: elf_s_port_ship}]}
     basins: {}
     nonLoadBearing: []
@@ -242,6 +247,8 @@ stages:
     nonLoadBearing:
       # the bier's hideIf only clears the taken crown off the bier; the fight itself is once (its flag)
       - {map: marsh-cave-b3, kind: npc, at: [7, 4], reason: "hideIf only clears the taken crown off the bier; the guard's fight is once by its flag MARSH_GUARD_DEFEATED"}
+      # PT3-R2 (R1 table L6): FF1's locked door at the bottom of B3
+      - {map: marsh-cave-b3, kind: gate, at: [26, 17], reason: "PT3-R2: the vault and the embalmers' room hold optional loot (a Cabin)"}
     status: built
   # === end ELF-D ===
   # === ERT-O (pass W: owned by ERT-O) ===
@@ -263,7 +270,10 @@ stages:
     basins: {}
     # NW2-E: the hall is north of the canal, walled off from Matoya (duergar_range) and from Elfland (duergar_south),
     # so the ert_dwarf dock is load-bearing (GT-14 caught)
-    nonLoadBearing: []
+    nonLoadBearing:
+      # PT3-R2 (R1 table L7): FF1's big locked room, the strongroom's double Mystic Key door
+      - {map: dwarf-hall, kind: gate, at: [38, 17], reason: "PT3-R2: the strongroom holds optional loot (the Dragon Sword and ten consumables)"}
+      - {map: dwarf-hall, kind: gate, at: [38, 18], reason: "PT3-R2: the strongroom holds optional loot (the Dragon Sword and ten consumables)"}
     status: built
   - id: S12
     title: "The giant's tunnel and Sarda"

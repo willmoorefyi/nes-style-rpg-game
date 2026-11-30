@@ -72,6 +72,8 @@ def build() -> Floor:
          "dialog": ["On the plinth a grey stone the size of a fist hangs a finger's width above the ice, turning "
                     "slowly, though no air moves."]},
     ]
+    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U17): FF1's door rooms, unlocked
+    f.room("landing_room", [(2, 38, 10, 41)], [(11, 39), (11, 40)])
     return f
 
 

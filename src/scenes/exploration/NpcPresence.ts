@@ -1,5 +1,5 @@
 import type { NPC } from '../../entities/NPC.js';
-import { npcPresent, type MapNPC } from '../../types/index.js';
+import { npcPresent, type MapData, type MapNPC } from '../../types/index.js';
 
 /**
  * The NPCs a flag change took away or brought (`showIf` / `hideIf`): the live NPCs whose def no longer passes, and the
@@ -16,4 +16,13 @@ export function npcPresenceChanges(npcs: readonly NPC[], defs: readonly MapNPC[]
   });
   const appear = defs.filter((d) => !live.has(d.id) && npcPresent(d, hasFlag));
   return { gone, appear };
+}
+
+/** Remove the temporary shop scenes registered during NPC interaction (moved from ExplorationScene, PT3-R1). */
+export function cleanupTempScenes(scenes: { unregister(name: string): void }, map: Pick<MapData, 'npcs'> | null): void {
+  // Temp scenes are prefixed with _shop_
+  // SceneManager.unregister is safe to call even if not registered
+  for (const npc of map?.npcs ?? []) {
+    if (npc.shopId) scenes.unregister(`_shop_${npc.shopId}`);
+  }
 }

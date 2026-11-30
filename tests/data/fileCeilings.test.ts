@@ -56,6 +56,9 @@ const NEW_FILES = [
   'assets-src/audio/songs_story.py',
   // PT3-B0: castle.py's barracks and treasury dressing
   'assets-src/tools/layouts/castle_rooms.py',
+  // PT3-R1: rooms with doors and the no-bounce gate refusal
+  'src/types/rooms.ts', 'src/core/schemaValidationRooms.ts', 'src/scenes/exploration/roomState.ts',
+  'src/scenes/exploration/FieldRooms.ts', 'src/scenes/exploration/FieldGateRefusal.ts', 'assets-src/tools/rooms_bake.py',
 ];
 
 describe('file-size ceilings', () => {

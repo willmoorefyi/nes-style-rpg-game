@@ -327,3 +327,10 @@ ambient:
 - {kind: flame, prop: wall_torch, x: 36, y: 10}
 - {kind: flame, prop: wall_torch, x: 3, y: 10}
 - {kind: flame, prop: fiend_brazier, x: 19, y: 32}
+rooms:
+- id: lich_hall
+  rects:
+  - [13, 3, 26, 8]
+  doors:
+  - {x: 19, y: 9}
+  - {x: 20, y: 9}

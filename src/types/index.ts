@@ -3,9 +3,9 @@ import { Container } from 'pixi.js';
 import type { BakedMapArtQuestFields, EncounterZoneQuestFields, MapDataQuestFields, MapNPCQuestFields, RequiredFlagsField,
   SaveDataQuestFields } from './quest.js';
 export * from './quest.js';
-import type { AmbientEffect } from './ambient.js';
+import type { AmbientEffect } from './ambient.js'; import type { BakedRoomArt, MapDataRoomFields } from './rooms.js';
 import type { ClassicClassFields, ClassicNpcFields, ClassicSpellFields } from './classic.js';
-export * from './ambient.js';
+export * from './ambient.js'; export * from './rooms.js';
 
 export interface Scene {
   readonly container: Container;
@@ -311,7 +311,7 @@ export interface ScriptedEncounter extends RequiredFlagsField {
   npc?: string;
 }
 
-export interface MapData extends MapDataQuestFields, EncounterOdds {
+export interface MapData extends MapDataQuestFields, EncounterOdds, MapDataRoomFields {
   id: string;
   /** Display name for the field HUD (no label when missing). */
   name?: string;
@@ -361,7 +361,7 @@ export interface MapInspectCell {
 }
 
 /** Baked map chunks: `chunk` x `chunk` tiles of `tile` native px each, row-major; `above` is null where empty. */
-export interface BakedMapArt extends BakedMapArtQuestFields {
+export interface BakedMapArt extends BakedMapArtQuestFields, BakedRoomArt {
   tile: number;
   chunk: number;
   below: string[];
