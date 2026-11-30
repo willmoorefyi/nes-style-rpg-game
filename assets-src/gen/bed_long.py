@@ -51,11 +51,11 @@ HEAD_ROWS = (6, 34)            # the down-stand frame's head and collar (frame r
 HEAD_AT = 11                   # canvas row of the frame's HEAD_ROWS[0]
 SHEET_UNDER = 11               # cream sheet rows between the pillow and the turnover (the turnover reaches his chin)
 CLIP_X = (10, 38)              # the head is kept inside the bed posts (inclusive start, exclusive end)
-# his eyes closed (frame px): skin over the open eye, a lash line sloping down to the nose; colours sampled from the frame
+# his eyes closed (frame px; PT3-B3 redrew them): the open eye and its brow under skin, then one curved lash line per
+# eye, flat along row 23 and turned up at the outer corner (row 22), with no dark pupil; colours sampled from the frame
 SKIN_AT, LASH_AT = (20, 25), (18, 22)          # (x, y) of a cheek pixel and an outer lash pixel
-EYE_SKIN = [(x, 21) for x in (20, 21, 27, 28)] + [(x, 22) for x in (19, 20, 21, 27, 28, 29)] \
-    + [(x, 23) for x in (20, 21, 27, 28)]
-EYE_LASH = [(19, 22), (20, 23), (21, 23), (29, 22), (28, 23), (27, 23)]
+EYE_SKIN = [(x, y) for y in (21, 22, 23) for x in (19, 20, 21, 27, 28, 29)]
+EYE_LASH = [(18, 22), (19, 23), (20, 23), (21, 23), (30, 22), (29, 23), (28, 23), (27, 23)]
 BUMP = {"cx": 23.5, "top": 1, "bottom": 34, "rx": 10.5}   # body bump, rows below the turnover's end
 
 
@@ -205,7 +205,9 @@ def build() -> tuple[bytes, bytes, Image.Image]:
         "bed_long": {"blanket_band": list(BLANKET), "blanket_rows": [b0 + i for i in idx]},
         "bed_long_prince": {"blanket_band": list(BLANKET), "blanket_rows": [b0 + i for i in info["blanket_rows"]],
                             "sheet_row": SHEET_ROW, "sheet_rows": SHEET_UNDER, "turnover_row": info["turnover_row"],
-                            "bump": info["bump"], "ramp": [list(c) for c in info["ramp"]]},
+                            "bump": info["bump"], "ramp": [list(c) for c in info["ramp"]],
+                            "eyes": {"pass": "PT3-B3", "skin_from": list(SKIN_AT), "lash_from": list(LASH_AT),
+                                     "skin": [list(c) for c in EYE_SKIN], "lash": [list(c) for c in EYE_LASH]}},
     }
     return buf.getvalue(), (json.dumps(meta, indent=1) + "\n").encode(), img
 

@@ -6,7 +6,8 @@ import { streams, type ChunkSource } from '../rendering/chunkStreaming.js';
 import type { MapRenderer } from '../rendering/MapRenderer.js';
 import { CollisionMap } from '../rendering/CollisionMap.js';
 import type { MovementMode } from '../entities/MovementMode.js';
-import { NPC, type NPCData } from '../entities/NPC.js';
+import { Texture } from 'pixi.js';
+import { NPC, npcDrawsSprite, type NPCData } from '../entities/NPC.js';
 import type { PlaceholderTextures } from '../rendering/PlaceholderTextures.js';
 import { isPreviewAi } from '../core/artPreview.js';
 
@@ -84,8 +85,10 @@ export class MapLoader {
 
   /** One NPC from its map def (also for a def a flag change brings into the map); a looted chest shows as opened. */
   createNpc(def: MapNPC, hasFlag?: (flag: string) => boolean): NPC {
-    const npc = new NPC(def as NPCData, this.placeholders.getNPCTexture(def.sprite),
-      this.placeholders.getNPCFrames(def.sprite) ?? undefined);
+    // PT3-B3: a talk-only NPC (`sprite: none`) has no art to look up
+    const npc = npcDrawsSprite(def.sprite)
+      ? new NPC(def as NPCData, this.placeholders.getNPCTexture(def.sprite), this.placeholders.getNPCFrames(def.sprite) ?? undefined)
+      : new NPC(def as NPCData, Texture.EMPTY);
     // ST-12: chests looted on an earlier visit show as opened
     if (npc.chestFlag && hasFlag?.(npc.chestFlag)) npc.setOpened();
     return npc;

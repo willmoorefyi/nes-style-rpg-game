@@ -47,6 +47,14 @@ describe('DebugScenarioLoader field mode', () => {
     expect(game.scenes.switchTo).toHaveBeenCalledWith('exploration');
   });
 
+  it('a scenario facing (PT3-B3) becomes the hero\'s pending facing; none leaves it unset', async () => {
+    const game = { ...fakeGame(), pendingEntrance: null as string | null, pendingFacing: null as string | null };
+    await new DebugScenarioLoader(game as unknown as Game).run({ ...field, spawn: undefined, entrance: 'prince_side', facing: 'right' });
+    expect(game.pendingFacing).toBe('right');
+    await new DebugScenarioLoader(game as unknown as Game).run(field);
+    expect(game.pendingFacing).toBeNull();
+  });
+
   // NW-1 (docs/NATURAL_WORLD_PLAN.md 5.2): a spot spawn and a vehicle's spot become cells when the scenario starts
   const spotData = {
     loadMapManifest: vi.fn(async () => [] as string[]),
@@ -148,9 +156,10 @@ describe('DebugScenarioLoader field mode', () => {
     const known = ['GARLAND_DEFEATED', 'PRINCESS_RESCUED', 'GOT_LUTE', 'INTRO_COMPLETE'];
     for (const s of scenarios) {
       // pass W's w_* stage starts (and pass CD's cd_* Cardia starts, AV's av_* airship previews) hold later story flags
-      // (WORLD 6.5), and PT's pt_* playtest previews (docs/PLAYTEST_ELFHEIM_PLAN.md): any known flag
+      // (WORLD 6.5), and PT's pt_* / pt3_* playtest previews (docs/PLAYTEST_ELFHEIM_PLAN.md, PLAYTEST_PT3_PLAN.md): any
+      // known flag
       for (const f of s.flags ?? []) {
-        if (['w_', 'm7_', 'cd_', 'av_', 'wr_', 'pt_'].some((p) => s.id.startsWith(p))) expect(known.includes(f) || isKnownFlag(f), `${s.id} flag ${f}`).toBe(true);
+        if (['w_', 'm7_', 'cd_', 'av_', 'wr_', 'pt_', 'pt3_'].some((p) => s.id.startsWith(p))) expect(known.includes(f) || isKnownFlag(f), `${s.id} flag ${f}`).toBe(true);
         else expect(known, `${s.id} flag ${f}`).toContain(f);
       }
       // pass F's f_* scenarios also start members stoned and afraid

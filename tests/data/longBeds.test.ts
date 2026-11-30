@@ -71,3 +71,48 @@ describe('PT3-B2: full-length beds', () => {
     expect(blocked).toEqual([]);
   });
 });
+
+/**
+ * PT3-B3 (R6, Rev 2.1 "R6 bed patch"): the Elf prince sleeps in the chamber's `bed_long_prince`; the PRINCE_AWAKE
+ * patch swaps its two cells' art to the empty bed (`bed_long`), with the bed cells' blocked terrain, so both cells
+ * block with the flag unset and set. The talk target `elfheim_prince` (`sprite: none`) is on the head cell, talked to
+ * from the walkable entrance `prince_side` beside it; the woken prince stands on another free cell beside it.
+ */
+describe('PT3-B3: the prince\'s bed', () => {
+  const src = parse(readFileSync(join(SRC, 'elfheim-castle-chamber.yaml'), 'utf-8')) as Source & {
+    patches: Array<{ id: string; flag: string; cells: number[][]; objects?: Deco[] }> };
+  const m = parse(readFileSync(join(OUT, 'elfheim-castle-chamber.yaml'), 'utf-8')) as MapData;
+  const bed = (src.objects ?? []).find((o) => partsOf(o).includes('bed_long_prince_top'))!;
+  const patch = src.patches.find((p) => p.id === 'elf_prince_bed')!;
+  const npc = (id: string) => m.npcs.find((n) => n.id === id)!;
+
+  it('the sleeping bed is placed once, and the patch draws the empty bed on the same two cells', () => {
+    expect(bed.parts).toEqual([['bed_long_prince_top'], ['bed_long_prince_bottom']]);
+    expect(patch.flag).toBe('PRINCE_AWAKE');
+    expect(patch.cells).toEqual([[bed.x, bed.y], [bed.x, bed.y + 1]]);
+    expect(patch.objects).toEqual([{ type: 'deco', parts: [['bed_long_top'], ['bed_long_bottom']], x: bed.x, y: bed.y }]);
+    expect(m.art?.patches?.elf_prince_bed).toBeDefined();
+  });
+
+  it('both bed cells block with PRINCE_AWAKE unset and set', () => {
+    for (const awake of [false, true]) {
+      const col = new CollisionMap(m, (f) => awake && f === 'PRINCE_AWAKE');
+      for (const y of [bed.y, bed.y + 1]) expect(col.isWalkable(bed.x, y, walk), `(${bed.x}, ${y}) awake ${awake}`).toBe(false);
+    }
+  });
+
+  it('the talk target is on the head cell, talked to from prince_side; the woken prince stands beside the bed', () => {
+    const sleeper = npc('elfheim_prince');
+    expect([sleeper.sprite, sleeper.x, sleeper.y, sleeper.hideIf]).toEqual(['none', bed.x, bed.y, 'PRINCE_AWAKE']);
+    const [tx, ty] = m.entrances!.prince_side;
+    expect(Math.abs(tx - bed.x) + Math.abs(ty - bed.y)).toBe(1);
+    for (const awake of [false, true]) {
+      expect(new CollisionMap(m, (f) => awake && f === 'PRINCE_AWAKE').isWalkable(tx, ty, walk)).toBe(true);
+    }
+    const up = npc('elfheim_prince_awake');
+    expect([up.sprite, up.showIf]).toEqual(['elf_prince', 'PRINCE_AWAKE']);
+    expect(Math.abs(up.x - bed.x) + Math.abs(up.y - bed.y)).toBe(1);
+    expect([up.x, up.y]).not.toEqual([tx, ty]);
+    expect(new CollisionMap(m).isWalkable(up.x, up.y, walk)).toBe(true);
+  });
+});

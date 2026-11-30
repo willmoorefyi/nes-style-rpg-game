@@ -22,7 +22,9 @@ const ELF_SHEETS = ['elf_man', 'elf_woman', 'elf_guard', 'elf_elder', 'elf_mage'
 
 describe('PT: the elves of Elfheim', () => {
   it('every person on an Elfheim map wears an elf sheet, but the three visitors', () => {
-    const bad = ELFHEIM.flatMap((m) => npcs(m).filter((n) => !n.sprite.startsWith('elf_') && !ELFHEIM_VISITORS[`${m}:${n.id}`])
+    // PT3-B3: the sleeping prince is a talk-only target (`sprite: none`); his art is the bed's
+    const bad = ELFHEIM.flatMap((m) => npcs(m).filter((n) => !n.sprite.startsWith('elf_') && n.sprite !== 'none'
+      && !ELFHEIM_VISITORS[`${m}:${n.id}`])
       .map((n) => `${m}:${n.id} (${n.sprite})`));
     expect(bad).toEqual([]);
     const visitors = ELFHEIM.flatMap((m) => npcs(m).filter((n) => ELFHEIM_VISITORS[`${m}:${n.id}`]).map((n) => `${m}:${n.id}`));

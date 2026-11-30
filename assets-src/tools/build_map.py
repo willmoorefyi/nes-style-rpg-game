@@ -1106,7 +1106,9 @@ def validate(src: dict, c: Compiled) -> None:
     errors = []
     for npc in src.get("npcs") or []:
         on_counter = 0 <= npc["y"] < c.height and 0 <= npc["x"] < c.width and int(c.collision[npc["y"], npc["x"]]) == COUNTER
-        if not _walkable(c, npc["x"], npc["y"]) and not on_counter:
+        # PT3-B3: a talk-only NPC (`sprite: none`, the sleeping prince on his bed) may stand on blocked furniture; it
+        # still needs a reachable cell to be talked from (map_checks' talkable)
+        if not _walkable(c, npc["x"], npc["y"]) and not on_counter and npc.get("sprite") != "none":
             errors.append(f"NPC {npc['id']} at ({npc['x']}, {npc['y']}) is on a blocked cell")
     for name, (x, y) in c.entrances.items():
         if not _walkable(c, x, y):
@@ -1543,6 +1545,10 @@ def selftest() -> None:
     expect_error({**base, "objects": [{"type": "tree", "x": 5, "y": 1}, {"type": "bush", "x": 5, "y": 0}]}, "overlaps")
     expect_error({**base, "ground": base["ground"].replace("..:.....~.", "..:..?..~.", 1)}, "unknown legend")
     expect_error({**base, "npcs": [{"id": "n", "x": 8, "y": 2, "sprite": "villager", "dialog": []}]}, "blocked cell")
+    # PT3-B3: a talk-only NPC (`sprite: none`) may stand on a blocked cell (the tree trunk) with a reachable neighbour
+    compile_map({**base, "objects": [{"type": "tree", "x": 5, "y": 1}],
+                 "npcs": [{"id": "n", "x": 5, "y": 1, "sprite": "none", "dialog": []}]}, kit, check_interiors=False)
+    ok += 1
     expect_error({**base, "entrances": {"west": [0, 0], "island": [9, 9]}}, "blocked cell")
     pocket = {"id": "pocket", "ground": "..#..\n..#..\n..#..", "entrances": {"west": [0, 0], "east": [4, 0]}}
     expect_error(pocket, "not reachable")

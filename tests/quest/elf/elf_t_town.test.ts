@@ -122,7 +122,9 @@ describe('Elfheim: the prince and the vault (S8, S9)', () => {
     expect(npcOutcome(prince, state(['PRINCE_AWAKE'], ['herb']), []).present).toBe(false);
     expect(npcOutcome(awake, state([]), []).present).toBe(false);
     expect(npcOutcome(awake, state(['PRINCE_AWAKE']), []).present).toBe(true);
-    expect([awake.x, awake.y]).toEqual([prince.x, prince.y]);
+    // PT3-B3: the sleeper is a talk target on the bed's head cell; the woken prince stands beside the bed
+    expect(prince.sprite).toBe('none');
+    expect(Math.abs(awake.x - prince.x) + Math.abs(awake.y - prince.y)).toBe(1);
   });
 
   it('elf_prince_wakes takes the herb, gives the Mystic Key, sets PRINCE_AWAKE and reloads the chamber', () => {

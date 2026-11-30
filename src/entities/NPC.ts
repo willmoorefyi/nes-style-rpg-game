@@ -21,6 +21,14 @@ export interface NPCData {
   tint?: string;
 }
 
+/** PT3-B3: the `sprite` of a talk-only NPC (the sleeping prince on his bed): no sprite is drawn, the cell blocks. */
+export const NO_SPRITE = 'none';
+
+/** Whether an NPC `sprite` name is drawn (and so needs a field sheet): every name but `none`. */
+export function npcDrawsSprite(sprite: string | undefined): boolean {
+  return sprite !== NO_SPRITE;
+}
+
 /** A valid `tint` ("#rrggbb"), else null (an invalid one is logged by the caller). */
 export function npcTint(tint: string | undefined): string | null {
   return tint !== undefined && /^#[0-9a-fA-F]{6}$/.test(tint) ? tint : null;
@@ -67,6 +75,8 @@ export class NPC {
   readonly giftFlag?: string;
   readonly cutscene?: NPCCutscene;
   readonly wander: boolean;
+  /** `sprite: none`: talked to, never drawn (its sprite stays invisible). */
+  readonly talkOnly: boolean;
   /** Where the NPC was placed; wandering stays near it. */
   readonly spawn: { readonly x: number; readonly y: number };
   private readonly rng: () => number;
@@ -97,10 +107,12 @@ export class NPC {
     this.giftItem = data.giftItem;
     this.giftFlag = data.giftFlag;
     this.cutscene = data.cutscene;
-    this.wander = data.wander ?? false;
-    this.art = art ?? null;
-    this.offsetY = art ? TILE_SIZE - art.frameHeight : 0;
-    this.sprite = new Sprite(art ? art.frames[FACE_ROW.down][0] : texture);
+    this.talkOnly = !npcDrawsSprite(data.sprite);
+    this.wander = !this.talkOnly && (data.wander ?? false);
+    this.art = this.talkOnly ? null : art ?? null;
+    this.offsetY = this.art ? TILE_SIZE - this.art.frameHeight : 0;
+    this.sprite = new Sprite(this.art ? this.art.frames[FACE_ROW.down][0] : texture);
+    this.sprite.visible = !this.talkOnly;
     if (art?.scale) this.sprite.scale.set(art.scale);
     const tint = npcTint(data.tint);
     if (tint) this.sprite.tint = tint;

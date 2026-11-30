@@ -196,7 +196,8 @@ stages:
     walk: ["elfheim-castle-chamber:npc:elfheim_prince"]
     entry: {map: overworld, at: elf_s_elfheim, mode: walking, vehicles: [{type: ship, map: overworld, at: elf_s_port_ship}]}
     basins: {}
-    nonLoadBearing: []
+    nonLoadBearing:
+      - {map: elfheim-castle-chamber, kind: patch, at: [7, 3], reason: "PT3-B3: the prince's bed patch only swaps the bed's art to the empty bed; its terrain is the bed's own Wall, so forcing it on changes no cell"}
     status: built
   - id: S9
     title: "The Elfheim vault"

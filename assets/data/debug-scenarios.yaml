@@ -3983,3 +3983,32 @@
   gold: 0
   enemies: [goblin, goblin, wolf]
   background: assets/backgrounds/forest.webp
+# PT3-B3 (docs/PLAYTEST_PT3_PLAN.md R6): the Elf prince's chamber, the party on `prince_side` (the free cell west of
+# his bed's head) facing the bed. Asleep: the crown / eye / herb chain done (S0-S7 flags, Matoya's herb held), so
+# confirm plays elf_prince_wakes; awake: PRINCE_AWAKE set, the empty bed and the prince standing east of it.
+# ?mute=1&scenario=pt3_prince_asleep | pt3_prince_awake
+- id: pt3_prince_asleep
+  name: PT3 - the Elf prince asleep in his bed (Matoya's herb held)
+  mode: field
+  map: elfheim-castle-chamber
+  entrance: prince_side
+  facing: right
+  flags: *elf_t_flags
+  vehicles: *elf_t_ship
+  party: *elf_t_party
+  items: { lute: 1, herb: 1, potion: 3, hi_potion: 2 }
+  gold: 1200
+  enemies: []
+- id: pt3_prince_awake
+  name: PT3 - the Elf prince awake beside the empty bed
+  mode: field
+  map: elfheim-castle-chamber
+  entrance: prince_side
+  facing: right
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED,
+          MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE]
+  vehicles: *elf_t_ship
+  party: *elf_t_party
+  items: { lute: 1, mystic_key: 1, potion: 3, hi_potion: 2 }
+  gold: 1200
+  enemies: []

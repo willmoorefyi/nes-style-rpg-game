@@ -6,8 +6,8 @@ assets-src/maps/elfheim-castle.yaml, elfheim-castle-chamber.yaml, elfheim-vault.
   elfheim-castle          the hall on the rise, entered from the town's north gate: the prince's empty throne at its
                           head, the stair up to his chamber in the north-west, the stair down to the vault in the
                           south-east behind a gate of living wood (keyItemGates: mystic_key, permanent, ELF_T_VAULT_OPEN)
-  elfheim-castle-chamber  the prince on his bier; with Matoya's herb, talking to him plays `elf_prince_wakes` (takes the
-                          herb, gives the Mystic Key, sets PRINCE_AWAKE); then the woken prince stands in his place
+  elfheim-castle-chamber  the prince asleep in his bed; with Matoya's herb, talking to him plays `elf_prince_wakes` (takes the
+                          herb, gives the Mystic Key, sets PRINCE_AWAKE); then the woken prince stands beside the empty bed
   elfheim-vault           the vault: the dwarves' TNT (CHEST_ELF_T_TNT) and two B3 chests
 """
 from __future__ import annotations
@@ -97,29 +97,50 @@ def hall() -> Path:
                    {"gate": [12, 18], "chamber": [4, 4], "vault": [20, 13]}, extra={"keyItemGates": keys})
 
 
+# PT3-B3 (docs/PLAYTEST_PT3_PLAN.md R6, Rev 2.1): the prince sleeps in the full-length bed between the two orbs. The
+# bed's art swaps to the empty bed_long by the PRINCE_AWAKE patch (art only: its terrain stays the bed's blocked Wall,
+# so both cells block with the flag set and unset); the sleeping prince is a talk-only target (`sprite: none`) on the
+# bed's head cell, talked to from PRINCE_TALK, the free floor cell west of the head (an entrance of the map, so the
+# preview pt3_prince_asleep starts there); the woken prince stands at PRINCE_AWAKE_AT, east of the head.
+PRINCE_BED = (7, 3)                              # the bed's head cell; its foot is (7, 4)
+PRINCE_TALK = (6, 3)                             # the free floor cell beside the head, where the player talks from
+PRINCE_AWAKE_AT = (8, 3)                         # the woken prince, beside the empty bed
+WALL_TERRAIN = 1                                 # TerrainType.Wall: the compiled terrain of a bed cell
+
+
+def prince_bed_patch() -> dict:
+    """PRINCE_AWAKE swaps the bed's two cells to the empty bed (the base deco is left out of the patched art)."""
+    bx, by = PRINCE_BED
+    return {"id": "elf_prince_bed", "flag": AWAKE, "ground": "+", "terrain": WALL_TERRAIN,
+            "cells": [[bx, by], [bx, by + 1]],
+            "objects": [{"type": "deco", "parts": [["bed_long_top"], ["bed_long_bottom"]], "x": bx, "y": by}]}
+
+
 def chamber() -> Path:
     r = Room("elfheim-castle-chamber", "The Prince's Chamber", 14, 10)
     g = r.g
+    bx, by = PRINCE_BED
     g.carve(1, 3, 12, 8, "_")
-    g.carve(6, 3, 9, 6, "+")                     # the bier's carpet
+    g.carve(bx - 1, 3, bx + 1, 6, "+")           # the carpet under the bed and beside it
     g.faces(2)
     r.stairs_down(2, 7, "elfheim-castle", "chamber")
-    for x in (6, 9):
+    for x in (bx - 2, bx + 2):
         r.wall([["torch"]], x, 1)
+        r.deco([["orb_white"]], x, 3)            # the two orbs, one cell clear of the bed's head on each side
     r.wall([["window_in"]], 11, 1)
-    r.deco([["orb_white"]], 6, 3)
-    r.deco([["orb_white"]], 9, 3)
+    r.deco([["bed_long_prince_top"], ["bed_long_prince_bottom"]], bx, by)
     r.long_bed(12, 3)
     r.deco([["plant"]], 1, 3)
     r.deco([["table"]], 12, 8)
     r.npcs += [
-        {"id": "elfheim_prince", "sprite": "elf_prince", "x": 7, "y": 4, "hideIf": AWAKE,
+        {"id": "elfheim_prince", "sprite": "none", "x": bx, "y": by, "hideIf": AWAKE,
          "requiredItem": "herb", "cutscene": PRINCE, "dialog": [
-             {"condition": HERB, "text": ["The prince sleeps on his bier. The herb in your pack smells sharp enough to "
+             {"condition": HERB, "text": ["The prince sleeps in his bed. The herb in your pack smells sharp enough to "
                                           "wake a stone. You crush a leaf beneath his nose..."]},
-             {"text": ["The prince lies on his bier, breathing slow and deep. Nothing you say reaches him.",
+             {"text": ["The prince lies in his bed, breathing slow and deep. Nothing you say reaches him.",
                        "A faint frost of dark elf magic rimes his eyelashes."]}]},
-        {"id": "elfheim_prince_awake", "sprite": "elf_prince", "x": 7, "y": 4, "showIf": AWAKE, "dialog": [
+        {"id": "elfheim_prince_awake", "sprite": "elf_prince", "x": PRINCE_AWAKE_AT[0], "y": PRINCE_AWAKE_AT[1],
+         "showIf": AWAKE, "dialog": [
             "The key opens the living gate below the hall. Take whatever the vault holds that helps you.",
             "If the dwarves of the strait still want blasting powder, there is a cask of it down there. Astos never "
             "found it; that is something."]},
@@ -132,10 +153,11 @@ def chamber() -> Path:
             ["I've stood here since the curse. If he wakes, I want to be the first face he sees."],
             awake=["He saw my face first. He said I needed a shave. Best day of my life."])},
     ]
-    return r.write(note("the prince's chamber, his bier between two white orbs under a torchlit wall",
-                        "a carpeted bier between two orbs where the prince lies; a nurse's bed in the corner",
+    return r.write(note("the prince's chamber, his bed between two white orbs under a torchlit wall",
+                        "a full-length bed on a carpet between two orbs where the prince sleeps; a nurse's bed in "
+                        "the corner",
                         "one room; the stair down to the hall is the only way in or out"),
-                   {"door": [2, 6]})
+                   {"door": [2, 6], "prince_side": list(PRINCE_TALK)}, extra={"patches": [prince_bed_patch()]})
 
 
 def vault() -> Path:

@@ -4,6 +4,7 @@ import type { EnemyAiPatterns } from '../scenes/battle/BattleSceneTypes.js';
 import type { StatusEffect } from '../battle/StatusEffects.js';
 import { applyDebugParty, isStatus, type DebugMember } from './debugParty.js';
 import type { FieldMode, MapData, ParkedVehicle, VehicleState } from '../types/index.js';
+import type { Direction } from '../rendering/SpriteAnimation.js';
 import { fieldMapLoader } from './fieldTravel.js';
 
 export interface DebugScenario {
@@ -29,6 +30,8 @@ export interface DebugScenario {
   spawn?: [number, number];
   entrance?: string;
   spot?: string;
+  /** The hero's facing at a field start (PT3-B3: the prince previews start facing his bed); default down. */
+  facing?: Direction;
   /** Parked vehicles and the party's field mode at the start (QUEST 4.1; W1-A); on the world map a vehicle names
    *  a spot (`at`, NW-1), resolved to its cell when the scenario starts. */
   vehicles?: ParkedVehicle[];
@@ -96,6 +99,7 @@ export class DebugScenarioLoader {
     this.applyParty(scenario);
     this.game.currentMapId = scenario.map;
     this.game.pendingEntrance = scenario.entrance ?? null;
+    this.game.pendingFacing = scenario.facing ?? null;
     this.game.vehicles = spots.vehicles; // W1-A: parked vehicles (cells only), the field mode
     this.game.fieldMode = scenario.fieldMode ?? 'walking';
     if (spots.spawn) this.game.playerPosition = { x: spots.spawn[0], y: spots.spawn[1] };
