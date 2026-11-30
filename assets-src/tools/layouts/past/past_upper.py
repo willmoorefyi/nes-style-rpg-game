@@ -133,9 +133,9 @@ f2.npcs += [
     ward("west", 4, 21, "PST_WARD_WEST", "pst_ward_west",
          ["A second acolyte kneels at the end of the west arm, its forehead to the floor.",
           "The kneeling acolyte has lifted its head toward the north arm."]),
-    chest("cross_west", "soft", "a Soft", 3, 28),
+    chest("cross_west_cape", "procape", "a ProCape", 3, 28),       # pass CG-2 (C22): FF1's fire floor (was a Soft)
     chest("cross_east_ring", "pro_ring", "a ProRing", 33, 28),
-    chest("cross_east_vestibule", "ether", "an Ether", 41, 26),
+    chest("cross_east_katana", "katana", "a Katana", 41, 26),   # pass CG-2 (C21): FF1's fire floor
     chest("cross_south", "phoenix_down", "a Phoenix Down", 30, 38),
 ]
 queen = f2.boss({"id": "past_ashen_queen", "sprite": "princess", "tint": "#c4663f", "x": 21, "y": 8,

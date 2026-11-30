@@ -91,6 +91,7 @@ g.carve(47, 25, 48, 33)                          # ... down to the stair hall
 g.carve(26, 2, 26, 5)                            # a blind cut north of the corridor
 g.carve(16, 2, 16, 5)                            # another, further west
 g.carve(37, 2, 37, 5)                            # and one further east
+g.carve(31, 2, 31, 5)                            # and one between them (pass CG-2: the Flame Shield)
 g.carve(44, 17, 44, 20)                          # a blind cut in the doubling
 g.carve(49, 11, 50, 11)                          # a blind notch off the east side
 g.carve(38, 34, 48, 40)                          # the stair hall
@@ -118,6 +119,7 @@ b4.npcs += [
     chest("lava_field_south", "hi_potion", "a Hi-Potion", 11, 35),
     chest("maze_north_east", "antidote", "an Antidote", 37, 2),
     chest("lava_field_east", "ether", "an Ether", 34, 11),
+    chest("maze_flame_shield", "flame_shield", "a Flame Shield", 31, 2),     # pass CG-2 (C5): FF1's Gurgu B4 Flame Shield
 ]
 b4.write("Gurgu Volcano B4: the basalt maze; the short way wades the lava field, the dry way winds round it.",
          {"arrival": [3, 5], "down": [43, 38]}, table=LOWER, bg="magma_temple", script=SCRIPT)
@@ -136,6 +138,7 @@ for x0, y0, x1, y1 in [(5, 14, 8, 18), (21, 14, 24, 18), (5, 22, 7, 26), (22, 22
 g.carve(1, 25, 3, 25)                            # the west alcove (blind)
 g.carve(26, 25, 28, 25)                          # the east alcove (blind)
 g.carve(26, 13, 28, 13)                          # a north-east alcove (blind)
+g.carve(1, 13, 3, 13)                            # a north-west alcove (blind; pass CG-2: the Flame Armor)
 g.carve(25, 3, 26, 3)                            # a notch at the east gallery's end (blind)
 g.faces(2)
 b5.stairs_up(13, 1, "gurgu-b4", "down")
@@ -150,6 +153,7 @@ b5.npcs += [
     chest("court_north_east", "ether", "an Ether", 28, 13),                 # pass S1 (S1-4c): FF1's size, more chests
     chest("court_gallery_notch", "potion", "a Potion", 26, 3),
     chest("court_gallery_west", "soft", "a Soft", 3, 8),
+    chest("court_flame_armor", "flame_armor", "Flame Armor", 1, 13),        # pass CG-2 (C6): FF1's Gurgu B5 Flame Armor
     {"id": "ashen_queen", "sprite": "princess", "tint": "#b8573a", "x": 14, "y": 22, "hideIf": WON,
      "dialog": ["A woman in a scorched sun-priest's robe kneels before the altar, her back to you. Ash settles on her "
                 "shoulders and does not melt.",

@@ -65,7 +65,8 @@ def build() -> Floor:
         chest("b3_cleft", "opal_helm", "an Opal Helm", 2, 1),
         chest("b3_drain", "phoenix_down", "a Phoenix Down", 20, 32),
         chest("b3_niche_gauntlet", "silver_gauntlet", "a Silver Gauntlet", 38, 8),
-        chest("b3_landing", "hi_potion", "a Hi-Potion", 10, 41),     # pass S1 (S1-4c): FF1's size, more chests
+        # pass CG-2 (C8, D-CG6): FF1's Ice Cave B3 Ice Armor, "guarded by Frost Dragons": a monster-in-a-box
+        {**chest("b3_landing_armor", "ice_armor", "Ice Armor", 10, 41), "guard": ["white_dragon"]},
         {"id": "fir_d2_stone", "sprite": "chest", "tint": "#b8d8ff", "x": STONE[0], "y": STONE[1],
          "hideIf": DONE,
          "dialog": ["On the plinth a grey stone the size of a fist hangs a finger's width above the ice, turning "

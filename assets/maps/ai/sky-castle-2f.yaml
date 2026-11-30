@@ -50,13 +50,13 @@ npcs:
   chestItem: diamond_helm
   chestFlag: CHEST_WND_D2_BRIDGE_SOUTH
   dialog: [You found a Diamond Helm!]
-- id: chest_bridge_west
+- id: chest_bridge_ribbon
   sprite: chest
   x: 10
   y: 18
-  chestItem: cabin
-  chestFlag: CHEST_WND_D2_BRIDGE_WEST
-  dialog: [You found a Cabin!]
+  chestItem: ribbon
+  chestFlag: CHEST_WND_D2_BRIDGE_RIBBON
+  dialog: [You found a Ribbon!]
 - id: chest_bridge_east_opal
   sprite: chest
   x: 41

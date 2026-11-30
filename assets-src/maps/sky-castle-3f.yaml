@@ -395,20 +395,20 @@ npcs:
   chestItem: diamond_armlet
   chestFlag: CHEST_WND_D2_NICHE_EAST
   dialog: [You found a Diamond Armlet!]
-- id: chest_copy_room
+- id: chest_copy_room_katana
   sprite: chest
   x: 12
   y: 24
-  chestItem: hi_potion
-  chestFlag: CHEST_WND_D2_COPY_ROOM
-  dialog: [You found a Hi-Potion!]
-- id: chest_instrument_a
+  chestItem: katana
+  chestFlag: CHEST_WND_D2_COPY_ROOM_KATANA
+  dialog: [You found a Katana!]
+- id: chest_instrument_cape
   sprite: chest
   x: 25
   y: 24
-  chestItem: ether
-  chestFlag: CHEST_WND_D2_INSTRUMENT_A
-  dialog: [You found an Ether!]
+  chestItem: procape
+  chestFlag: CHEST_WND_D2_INSTRUMENT_CAPE
+  dialog: [You found a ProCape!]
 - id: chest_instrument_b
   sprite: chest
   x: 25

@@ -68,9 +68,9 @@ f1.npcs += [
     chest("berth_north_ring", "pro_ring", "a ProRing", 20, 1),
     chest("berth_west", "phoenix_down", "a Phoenix Down", 1, 18),
     chest("berth_southeast", "ether", "an Ether", 38, 26),
-    chest("chandlery_a", "hi_potion", "a Hi-Potion", 16, 37),                       # S1-4f
+    chest("chandlery_helmet", "heal_helmet", "a Heal Helmet", 16, 37),             # pass CG-2 (C16): FF1's Sky 1F
     chest("chandlery_b", "phoenix_down", "a Phoenix Down", 13, 36),
-    chest("loft_a", "ether", "an Ether", 23, 37),
+    chest("loft_sword", "bane_sword", "a Bane Sword", 23, 37),   # pass CG-2 (C17): FF1's Sky 1F
     chest("loft_b", "cabin", "a Cabin", 26, 36),
 ]
 for x, y in ((5, 41), (6, 41), (35, 41)):
@@ -117,7 +117,7 @@ for x, y in [(4, 25), (10, 25), (34, 25), (42, 25), (17, 13), (23, 13)]:
     f2.deco([["brazier"]], x, y)
 f2.npcs += [
     chest("bridge_south", "diamond_helm", "a Diamond Helm", 22, 31),
-    chest("bridge_west", "cabin", "a Cabin", 10, 18),
+    chest("bridge_ribbon", "ribbon", "a Ribbon", 10, 18),   # pass CG-2 (C18): FF1's Sky 2F Ribbon (was a Cabin)
     chest("bridge_east_opal", "opal_gauntlet", "an Opal Gauntlet", 41, 14),
     chest("lantern_a", "hi_potion", "a Hi-Potion", 37, 4),                          # S1-4f
     chest("lantern_b", "ether", "an Ether", 37, 7),

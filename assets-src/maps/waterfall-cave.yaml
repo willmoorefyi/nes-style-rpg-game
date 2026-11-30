@@ -47,9 +47,9 @@ ground: |
   WWWW--------------------------≈≈-------------------WWWWW
   WWWW--------------------------≈≈-------------------WWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-W-----WWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFWWWWW-----WWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFWWWW-----WWWWW
   WWWWFFFFFFFFFFFFFFFFWWWFFFFFFFFFFFFFFFFFFFFFFF-----WWWWW
-  WWWWFFFFFFFFFFFFFFFFWWWFFFFFFFFFFFFFFFFF-FFFFF-----WWWWW
+  WWWWFFFFFFFFFFFFFFFFWWWFFFFFFFFFFFFFFFFF--FFFF-----WWWWW
   WWWW----------------FFF----------------------------WWWWW
   WWWW----------------FFF----------≈≈≈---------------WWWWW
   WWWW-----------≈≈≈---------------≈≈≈---------------WWWWW
@@ -238,6 +238,13 @@ npcs:
   chestItem: hi_potion
   chestFlag: CHEST_WAT_O_FALLS_SPRAY
   dialog: [You found a Hi-Potion!]
+- id: chest_wat_o_falls_drip_ribbon
+  sprite: chest
+  x: 41
+  y: 21
+  chestItem: ribbon
+  chestFlag: CHEST_WAT_O_FALLS_DRIP_RIBBON
+  dialog: [You found a Ribbon!]
 transitions:
 - {x: 48, y: 43, targetMap: overworld, targetEntrance: wat_waterfall}
 - {x: 49, y: 43, targetMap: overworld, targetEntrance: wat_waterfall}

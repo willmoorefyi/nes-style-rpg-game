@@ -1361,3 +1361,249 @@
 # === end WND-D2 ===
 # === PST (pass W: owned by PST) ===
 # === end PST ===
+# === pass CG-2 (NES FF1 gear; chest-only, prices = the NES list prices (MECH), stats from ff1_equipment_reference) ===
+- id: were_sword
+  name: Were Sword
+  description: "Strong vs werebeasts. ATK 18, hit +15."
+  type: weapon
+  stats:
+    attack: 18
+  price: 6000
+  usableBy:
+  - warrior
+  - knight
+  - ninja
+  - red_mage
+  - red_wizard
+  hit: 15
+  crit: 26
+  bonusVsFamily: were
+- id: rune_sword
+  name: Rune Sword
+  description: "Runes against spellcasters. ATK 18, hit +15."
+  type: weapon
+  stats:
+    attack: 18
+  price: 5000
+  usableBy:
+  - warrior
+  - knight
+  - thief
+  - ninja
+  - red_mage
+  - red_wizard
+  hit: 15
+  crit: 27
+  bonusVsFamily: magical
+- id: dragon_sword
+  name: Dragon Sword
+  description: "Strong vs dragons. ATK 19, hit +15."
+  type: weapon
+  stats:
+    attack: 19
+  price: 8000
+  usableBy:
+  - warrior
+  - knight
+  - thief
+  - ninja
+  - red_mage
+  - red_wizard
+  hit: 15
+  crit: 22
+  bonusVsFamily: dragon
+- id: giant_sword
+  name: Giant Sword
+  description: "Strong vs giants. ATK 21, hit +20."
+  type: weapon
+  stats:
+    attack: 21
+  price: 8000
+  usableBy:
+  - warrior
+  - knight
+  - ninja
+  - red_mage
+  - red_wizard
+  hit: 20
+  crit: 23
+  bonusVsFamily: giant
+- id: bane_sword
+  name: Bane Sword
+  description: "Use: BANE. ATK 22, hit +20."
+  type: weapon
+  stats:
+    attack: 22
+  price: 60000
+  usableBy:
+  - knight
+  - ninja
+  - red_wizard
+  hit: 20
+  crit: 37
+  battleSpell: bane
+- id: katana
+  name: Katana
+  description: "The ninja's blade. ATK 33, hit +35."
+  type: weapon
+  stats:
+    attack: 33
+  price: 60000
+  usableBy:
+  - ninja
+  hit: 35
+  crit: 38
+- id: light_axe
+  name: Light Axe
+  description: "Use: HRM2. ATK 28, hit +15."
+  type: weapon
+  stats:
+    attack: 28
+  price: 10000
+  usableBy:
+  - warrior
+  - knight
+  - ninja
+  hit: 15
+  crit: 29
+  battleSpell: hrm2
+- id: heal_staff
+  name: Heal Staff
+  description: "Use: HEAL. ATK 6."
+  type: weapon
+  stats:
+    attack: 6
+  price: 25000
+  usableBy:
+  - ninja
+  - white_mage
+  - white_wizard
+  hit: 0
+  crit: 30
+  battleSpell: heal
+- id: mage_staff
+  name: Mage Staff
+  description: "Use: FIR2. ATK 12, hit +10."
+  type: weapon
+  stats:
+    attack: 12
+  price: 25000
+  usableBy:
+  - ninja
+  - black_mage
+  - black_wizard
+  hit: 10
+  crit: 31
+  battleSpell: fir2
+- id: flame_armor
+  name: Flame Armor
+  description: "Flame mail. Wards ice. DEF 34, evade -10."
+  type: armor
+  slot: armor
+  stats:
+    defense: 34
+  price: 30000
+  usableBy:
+  - warrior
+  - knight
+  - ninja
+  weight: 10
+  resist: [ice]
+- id: ice_armor
+  name: Ice Armor
+  description: "Ice mail. Wards fire. DEF 34, evade -10."
+  type: armor
+  slot: armor
+  stats:
+    defense: 34
+  price: 30000
+  usableBy:
+  - warrior
+  - knight
+  - ninja
+  weight: 10
+  resist: [fire]
+- id: flame_shield
+  name: Flame Shield
+  description: "Wards ice. DEF 12."
+  type: armor
+  slot: shield
+  stats:
+    defense: 12
+  price: 10000
+  usableBy:
+  - warrior
+  - knight
+  - ninja
+  weight: 0
+  resist: [ice]
+- id: ice_shield
+  name: Ice Shield
+  description: "Wards fire. DEF 12."
+  type: armor
+  slot: shield
+  stats:
+    defense: 12
+  price: 10000
+  usableBy:
+  - warrior
+  - knight
+  - ninja
+  weight: 0
+  resist: [fire]
+- id: procape
+  name: ProCape
+  description: "A cape of proof. DEF 8, evade -2."
+  type: armor
+  slot: shield
+  stats:
+    defense: 8
+  price: 20000
+  usableBy:
+  - warrior
+  - knight
+  - thief
+  - ninja
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+  - black_mage
+  - black_wizard
+  weight: 2
+- id: heal_helmet
+  name: Heal Helmet
+  description: "Use: HEAL. DEF 6, evade -3."
+  type: armor
+  slot: helmet
+  stats:
+    defense: 6
+  price: 20000
+  usableBy:
+  - knight
+  - ninja
+  weight: 3
+  battleSpell: heal
+- id: ribbon
+  name: Ribbon
+  description: "Wards every element and ailment. DEF 1, evade -1."
+  type: armor
+  slot: helmet
+  stats:
+    defense: 1
+  price: 2
+  usableBy:
+  - warrior
+  - knight
+  - thief
+  - ninja
+  - monk
+  - master
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+  - black_mage
+  - black_wizard
+  weight: 1
+  resist: [fire, ice, lightning, earth, holy, dark, water, wind, status, poison_stone, death, time]

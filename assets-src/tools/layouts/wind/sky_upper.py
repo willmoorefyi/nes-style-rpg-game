@@ -59,8 +59,8 @@ f3.npcs += [
     chest("niche_north_west", "ether", "an Ether", 12, 3),
     chest("niche_north_east", "phoenix_down", "a Phoenix Down", 27, 3),
     chest("niche_east", "diamond_armlet", "a Diamond Armlet", 34, 11),
-    chest("copy_room", "hi_potion", "a Hi-Potion", 12, 24),                         # S1-4f
-    chest("instrument_a", "ether", "an Ether", 25, 24),
+    chest("copy_room_katana", "katana", "a Katana", 12, 24),                       # pass CG-2 (C19): FF1's Sky 3F
+    chest("instrument_cape", "procape", "a ProCape", 25, 24),   # pass CG-2 (C20): FF1's Sky 3F
     chest("instrument_b", "phoenix_down", "a Phoenix Down", 25, 27),
     {"id": "wnd_d2_archivist", "sprite": "old_man", "tint": "#c9a45a", "x": 24, "y": 19,
      "dialog": [{"condition": WON, "text": [

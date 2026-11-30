@@ -43,9 +43,9 @@ ground: |
   WWW----------------------WWWWWWWWW
   WWW----------------------WWWWWWWWW
   WWWW--FFFFFFFFFFFFFFFFFFFFWWWWWWWW
-  WWWW--FFFFFFFFFFFFFFFFFFFFFFFWWWWW
-  WWWW----------++----------FFFWWWWW
-  WWWW----------++-------------WWWWW
+  WFFF--FFFFFFFFFFFFFFFFFFFFFFFWWWWW
+  WFFF----------++----------FFFWWWWW
+  W-------------++-------------WWWWW
   WWWW-%%%%-----++-----%%%%-WWWWWWWW
   WWWW-%%%%-----++-----%%%%-WWWWWWWW
   WWWW-%%%%-----++-----%%%%-WWWWWWWW
@@ -179,6 +179,13 @@ npcs:
   chestItem: soft
   chestFlag: CHEST_FIR_D1_COURT_GALLERY_WEST
   dialog: [You found a Soft!]
+- id: chest_court_flame_armor
+  sprite: chest
+  x: 1
+  y: 13
+  chestItem: flame_armor
+  chestFlag: CHEST_FIR_D1_COURT_FLAME_ARMOR
+  dialog: [You found Flame Armor!]
 - id: ashen_queen
   sprite: princess
   tint: '#b8573a'

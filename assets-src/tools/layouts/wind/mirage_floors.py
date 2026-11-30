@@ -71,7 +71,7 @@ f1.npcs += [
     chest("outer_spur", "cabin", "a Cabin", 20, 6),
     chest("inner_spur", "phoenix_down", "a Phoenix Down", 10, 16),
     chest("well", "diamond_helm", "a Diamond Helm", 21, 15),
-    chest("store_north", "hi_potion", "a Hi-Potion", 40, 12),                       # S1-4f
+    chest("store_north_helmet", "heal_helmet", "a Heal Helmet", 40, 12),            # pass CG-2 (C15): FF1's Mirage 1F
     chest("store_south", "ether", "an Ether", 40, 19),
     chest("store_deep", "phoenix_down", "a Phoenix Down", 44, 15),
     chest("lamp_north", "cabin", "a Cabin", 28, 33),

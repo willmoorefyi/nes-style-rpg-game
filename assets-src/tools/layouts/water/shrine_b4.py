@@ -70,6 +70,8 @@ def library(f: Floor) -> None:
     g.rect(3, 57, 18, 58, "-")           # ... and the last (west), to the stairwell
     g.rect(19, 40, 20, 40, "_")          # the first aisle's carrel (a dead end)
     g.rect(19, 52, 20, 52, "_")          # the third aisle's carrel (a dead end)
+    g.rect(19, 46, 20, 46, "_")          # the second aisle's carrel (a dead end; pass CG-2: the Light Axe)
+    g.rect(13, 28, 14, 28, "_")          # the reading room's east nook (a dead end; pass CG-2: the Ribbon)
 
 
 def build() -> Floor:
@@ -105,6 +107,8 @@ def build() -> Floor:
         chest("b4_aisle_one", "phoenix_down", "a Phoenix Down", 20, 40),
         chest("b4_aisle_three", "hi_potion", "a Hi-Potion", 20, 52),
         chest("b4_stacks", "soft", "a Soft", 18, 58),
+        chest("b4_nook_ribbon", "ribbon", "a Ribbon", 14, 28),      # pass CG-2 (C11): FF1's Sea Shrine B4 Ribbon
+        chest("b4_carrel_axe", "light_axe", "a Light Axe", 20, 46),   # pass CG-2 (C12): FF1's Sea Shrine B4 Light Axe
         {"id": "wat_d_librarian", "sprite": "old_man", "tint": "#8fb0b8", "x": 11, "y": 29, "dialog": talk(
             ["A drowned librarian sits at the map table, his finger on a chart of a city that is not there any more.",
              "\"The sky folk sent a tablet of their tongue down to us, long ago, so the sea could speak with the "

@@ -171,7 +171,8 @@ describe('B9: temple routes (pass S1: FF1\'s temple at chance 8/256)', () => {
   const stands: Cell[] = [[2, 20], [3, 5], [8, 5], [35, 5], [40, 5], [41, 20]];
 
   it('entry -> the 6 chests -> Garland: 5-8 battles on average (measured 6.55; the countdown temple\'s 4 chests 2-3)', () => {
-    expect(TEMPLE.npcs!.filter((n) => n.chestItem)).toHaveLength(6);
+    // pass CG-2: + the 2 Mystic Key room chests (S8 on), not in an act-1 sweep
+    expect(TEMPLE.npcs!.filter((n) => n.chestItem && !['were_sword', 'rune_sword'].includes(n.chestItem))).toHaveLength(6);
     const m = mean(battlesPerTrip(TEMPLE, route(TEMPLE, entry, ...stands, front)));
     expect(m).toBeGreaterThanOrEqual(5);
     expect(m).toBeLessThanOrEqual(8);

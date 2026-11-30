@@ -44,6 +44,9 @@ export interface NpcOutcome {
   action?: string;
 }
 
+/** pass CG-2: the flag a guarded chest's victory sets — the chest flag with the `_GUARD` suffix. */
+export const guardFlagOf = (chestFlag: string): string => `${chestFlag}_GUARD`;
+
 /** The cutscene an NPC plays after talking, if its flags allow it now (its `onceFlag` unset). */
 export function npcCutsceneFor(npc: Pick<MapNPC, 'cutscene'>, flags: ReadonlySet<string>): string | undefined {
   const c = npc.cutscene;

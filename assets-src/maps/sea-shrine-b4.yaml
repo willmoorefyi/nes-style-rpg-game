@@ -74,9 +74,9 @@ ground: |
   WWWWWW--WWWWWWWWWWWWWWWWFFFFFFFFFFFFFF--FFFFWWWWWWWWWWWWW----WWW
   WWWWWW--WWWWWWWWWWWWWWWWFFFFFFFFFFFFFF--FFFFWWWWWWWWWWWWW----WWW
   WWWFFF--FFFFFWWWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
-  WWWFFF--FFFFFWWWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
-  WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WWWWWWWWWWWWW----WWW
-  WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WWWWWWWWWWWWW----WWW
+  WWWFFF--FFFFFFFWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
+  WWW----------FFWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WWWWWWWWWWWWW----WWW
+  WWW----------__WWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WWWWWWWWWWWWW----WWW
   WWW----------WWWWWWWWWWW-----≈≈≈--≈≈≈--≈≈≈--WWWWWWWWWWWWW----WWW
   WWW----------WWWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
   WWW----------WWWWWWWWWWW--------------------WWWWWWWWWWWWW----WWW
@@ -92,9 +92,9 @@ ground: |
   WW-----------------WWWWW-----≈≈≈-----≈≈≈-----FFWWWWWWWWWW----WWW
   WWWWWWWWWWWWWWWW---WWWWW---------------------__WWWWWWWWWW----WWW
   WWFFFFFFFFFFFFFF---WWWWW---------------------WWWWWWWWWWWW----WWW
-  WWFFFFFFFFFFFFFF---WWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
-  WW-----------------WWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
-  WW-----------------WWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WWFFFFFFFFFFFFFF---FFWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WW-----------------FFWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
+  WW-----------------__WWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
   WW-----------------WWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
   WW---WWWWWWWWWWWWWWWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW----WWW
   WW---FFFFFFFFFFFFFFWWWWW---FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF----WWW
@@ -373,6 +373,20 @@ npcs:
   chestItem: soft
   chestFlag: CHEST_WAT_D_B4_STACKS
   dialog: [You found a Soft!]
+- id: chest_wat_d_b4_nook_ribbon
+  sprite: chest
+  x: 14
+  y: 28
+  chestItem: ribbon
+  chestFlag: CHEST_WAT_D_B4_NOOK_RIBBON
+  dialog: [You found a Ribbon!]
+- id: chest_wat_d_b4_carrel_axe
+  sprite: chest
+  x: 20
+  y: 46
+  chestItem: light_axe
+  chestFlag: CHEST_WAT_D_B4_CARREL_AXE
+  dialog: [You found a Light Axe!]
 - id: wat_d_librarian
   sprite: old_man
   tint: '#8fb0b8'

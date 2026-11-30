@@ -253,13 +253,13 @@ npcs:
     text: [The kneeling acolyte has lifted its head toward the north arm.]
   - text: ['A second acolyte kneels at the end of the west arm, its forehead to the floor.']
   cutscene: {id: pst_ward_west, onceFlag: PST_WARD_WEST}
-- id: chest_cross_west
+- id: chest_cross_west_cape
   sprite: chest
   x: 3
   y: 28
-  chestItem: soft
-  chestFlag: CHEST_PST_CROSS_WEST
-  dialog: [You found a Soft!]
+  chestItem: procape
+  chestFlag: CHEST_PST_CROSS_WEST_CAPE
+  dialog: [You found a ProCape!]
 - id: chest_cross_east_ring
   sprite: chest
   x: 33
@@ -267,13 +267,13 @@ npcs:
   chestItem: pro_ring
   chestFlag: CHEST_PST_CROSS_EAST_RING
   dialog: [You found a ProRing!]
-- id: chest_cross_east_vestibule
+- id: chest_cross_east_katana
   sprite: chest
   x: 41
   y: 26
-  chestItem: ether
-  chestFlag: CHEST_PST_CROSS_EAST_VESTIBULE
-  dialog: [You found an Ether!]
+  chestItem: katana
+  chestFlag: CHEST_PST_CROSS_EAST_KATANA
+  dialog: [You found a Katana!]
 - id: chest_cross_south
   sprite: chest
   x: 30

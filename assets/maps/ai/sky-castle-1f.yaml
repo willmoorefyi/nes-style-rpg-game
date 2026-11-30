@@ -63,13 +63,13 @@ npcs:
   chestItem: ether
   chestFlag: CHEST_WND_D2_BERTH_SOUTHEAST
   dialog: [You found an Ether!]
-- id: chest_chandlery_a
+- id: chest_chandlery_helmet
   sprite: chest
   x: 16
   y: 37
-  chestItem: hi_potion
-  chestFlag: CHEST_WND_D2_CHANDLERY_A
-  dialog: [You found a Hi-Potion!]
+  chestItem: heal_helmet
+  chestFlag: CHEST_WND_D2_CHANDLERY_HELMET
+  dialog: [You found a Heal Helmet!]
 - id: chest_chandlery_b
   sprite: chest
   x: 13
@@ -77,13 +77,13 @@ npcs:
   chestItem: phoenix_down
   chestFlag: CHEST_WND_D2_CHANDLERY_B
   dialog: [You found a Phoenix Down!]
-- id: chest_loft_a
+- id: chest_loft_sword
   sprite: chest
   x: 23
   y: 37
-  chestItem: ether
-  chestFlag: CHEST_WND_D2_LOFT_A
-  dialog: [You found an Ether!]
+  chestItem: bane_sword
+  chestFlag: CHEST_WND_D2_LOFT_SWORD
+  dialog: [You found a Bane Sword!]
 - id: chest_loft_b
   sprite: chest
   x: 26

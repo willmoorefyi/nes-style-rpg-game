@@ -420,12 +420,12 @@ w_s9: &a_s9
   shieldmaiden: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm, copper_gauntlet], spells: [] }
   legionnaire: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm, copper_gauntlet], spells: [] }
   barbarian: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm, copper_gauntlet], spells: [] }
-  thief: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
-  aeronaut: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
-  fencer: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
-  arquebusier: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
-  hunter: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
-  ronin: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
+  thief: { gear: [sabre, copper_bracelet, cap, gloves], found: [rune_sword], spells: [] }
+  aeronaut: { gear: [sabre, copper_bracelet, cap, gloves], found: [rune_sword], spells: [] }
+  fencer: { gear: [sabre, copper_bracelet, cap, gloves], found: [rune_sword], spells: [] }
+  arquebusier: { gear: [sabre, copper_bracelet, cap, gloves], found: [rune_sword], spells: [] }
+  hunter: { gear: [sabre, copper_bracelet, cap, gloves], found: [rune_sword], spells: [] }
+  ronin: { gear: [sabre, copper_bracelet, cap, gloves], found: [rune_sword], spells: [] }
   monk: { gear: [copper_bracelet, cap, gloves], spells: [] }
   dancer_hero: { gear: [copper_bracelet, cap, gloves], spells: [] }
   witch_hunter: { gear: [copper_bracelet, cap, gloves], spells: [] }
@@ -486,12 +486,12 @@ w_s11: &a_s11
   shieldmaiden: { gear: [mythril_sword, mythril_armor, iron_shield, great_helm, iron_gauntlet], found: [mythril_helm], spells: [] }
   legionnaire: { gear: [mythril_sword, mythril_armor, iron_shield, great_helm, iron_gauntlet], found: [mythril_helm], spells: [] }
   barbarian: { gear: [mythril_sword, mythril_armor, iron_shield, great_helm, iron_gauntlet], found: [mythril_helm], spells: [] }
-  thief: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet], spells: [] }
-  aeronaut: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet], spells: [] }
-  fencer: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet], spells: [] }
-  arquebusier: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet], spells: [] }
-  hunter: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet], spells: [] }
-  ronin: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet], spells: [] }
+  thief: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  fencer: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  hunter: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  ronin: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -553,12 +553,12 @@ w_s14: &a_s14
   shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [] }
   legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [] }
   barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [] }
-  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
+  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -578,19 +578,19 @@ w_s14: &a_s14
   scholar_hero: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   rune_knight: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s15: &a_s15
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet], spells: [] }
-  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet, flame_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet, flame_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet, flame_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet, flame_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet, flame_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet, flame_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [sun_blade, opal_armlet, flame_shield], spells: [] }
+  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -610,19 +610,19 @@ w_s15: &a_s15
   scholar_hero: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   rune_knight: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s16: &a_s16
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -707,19 +707,19 @@ w_onrac: &a_onrac
   sage_hero: { gear: [mythril_sword, mythril_mail, buckler, cap, silver_gauntlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   mystic_warrior: { gear: [mythril_sword, mythril_mail, buckler, cap, silver_gauntlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s18: &a_s18
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -739,19 +739,19 @@ w_s18: &a_s18
   scholar_hero: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   rune_knight: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s19: &a_s19
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet], spells: [] }
-  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
-  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
+  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -777,12 +777,12 @@ w_s19: &a_s19
   valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, aegis_shield, opal_helm], spells: [cure, cure2] }
   centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, aegis_shield, opal_helm], spells: [cure, cure2] }
   berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, diamond_armlet, aegis_shield, opal_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet], spells: [fire, ice, fir2] }
+  ninja: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet, ice_shield], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet, ice_shield], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet, ice_shield], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet, ice_shield], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet, ice_shield], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet, ice_shield], spells: [fire, ice, fir2] }
   master: { gear: [silver_armlet, cap, gloves], spells: [] }
   blade_dancer: { gear: [silver_armlet, cap, gloves], spells: [] }
   inquisitor: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -802,19 +802,19 @@ w_s19: &a_s19
   sage_hero: { gear: [mythril_sword, mythril_mail, buckler, cap, silver_gauntlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   mystic_warrior: { gear: [mythril_sword, mythril_mail, buckler, cap, silver_gauntlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s20: &a_s20
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
-  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -833,19 +833,19 @@ w_s20: &a_s20
   bard: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   scholar_hero: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   rune_knight: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
-  death_knight_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  dragoon: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  abyssal_knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
+  death_knight_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  dragoon: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  abyssal_knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  ninja: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   master: { gear: [silver_armlet, cap, gloves], spells: [] }
   blade_dancer: { gear: [silver_armlet, cap, gloves], spells: [] }
   inquisitor: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -865,19 +865,19 @@ w_s20: &a_s20
   sage_hero: { gear: [mythril_sword, mythril_mail, buckler, cap, silver_gauntlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   mystic_warrior: { gear: [mythril_sword, mythril_mail, buckler, cap, silver_gauntlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s21: &a_s21
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet], spells: [] }
-  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [rune_knife, gold_armlet], spells: [] }
-  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [rune_knife, gold_armlet], spells: [] }
-  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [rune_knife, gold_armlet], spells: [] }
-  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [rune_knife, gold_armlet], spells: [] }
-  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [rune_knife, gold_armlet], spells: [] }
-  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [rune_knife, gold_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  thief: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  fencer: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
+  ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -896,19 +896,19 @@ w_s21: &a_s21
   bard: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   scholar_hero: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   rune_knight: { gear: [mythril_sword, mythril_mail, buckler, cap, gloves], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
-  death_knight_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  dragoon: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  abyssal_knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, gold_armlet], spells: [fire, ice, fir2] }
+  death_knight_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  dragoon: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  abyssal_knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  ninja: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   master: { gear: [silver_armlet, cap, gloves], spells: [] }
   blade_dancer: { gear: [silver_armlet, cap, gloves], spells: [] }
   inquisitor: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -994,19 +994,19 @@ w_gaia: &a_gaia
   mystic_warrior: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_lufenia: *a_gaia
 w_s23: &a_s23
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet], spells: [] }
-  thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], spells: [] }
-  aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], spells: [] }
-  fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], spells: [] }
-  arquebusier: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], spells: [] }
-  hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], spells: [] }
-  ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, ice_shield], spells: [] }
+  thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [dragon_sword], spells: [] }
+  aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [dragon_sword], spells: [] }
+  fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [dragon_sword], spells: [] }
+  arquebusier: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [dragon_sword], spells: [] }
+  hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [dragon_sword], spells: [] }
+  ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [dragon_sword], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1025,19 +1025,19 @@ w_s23: &a_s23
   bard: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   scholar_hero: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   rune_knight: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
-  death_knight_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  dragoon: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  abyssal_knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword], spells: [fire, ice, fir2] }
+  death_knight_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  dragoon: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  abyssal_knight: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, opal_armlet, opal_helm, ice_shield], spells: [cure, cure2] }
+  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1057,13 +1057,13 @@ w_s23: &a_s23
   sage_hero: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   mystic_warrior: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s24: &a_s24
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
   thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, opal_armlet], spells: [] }
   aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, opal_armlet], spells: [] }
   fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, opal_armlet], spells: [] }
@@ -1078,10 +1078,10 @@ w_s24: &a_s24
   white_mage: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
   clockmaker: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
   cleric: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  black_mage: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [power_staff], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
-  gravity_adept: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [power_staff], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
-  warlock: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [power_staff], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
-  shaman: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [power_staff], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
+  black_mage: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [mage_staff], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
+  gravity_adept: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [mage_staff], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
+  warlock: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [mage_staff], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
+  shaman: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [mage_staff], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
   red_mage: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   automaton: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   apothecary: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
@@ -1095,12 +1095,12 @@ w_s24: &a_s24
   valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, diamond_armlet], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, diamond_armlet], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, diamond_armlet], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, diamond_armlet], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, diamond_armlet], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, diamond_armlet], spells: [fire, ice, fir2] }
+  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, light_axe, ice_shield], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, light_axe, ice_shield], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, light_axe, ice_shield], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, light_axe, ice_shield], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, light_axe, ice_shield], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, light_axe, ice_shield], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1122,13 +1122,13 @@ w_s24: &a_s24
 w_s25: *a_s24
 w_s26: *a_s24
 w_s27: &a_s27
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
   thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
   aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
   fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
@@ -1160,12 +1160,12 @@ w_s27: &a_s27
   valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [fire, ice, fir2] }
+  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1185,19 +1185,19 @@ w_s27: &a_s27
   sage_hero: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   mystic_warrior: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [flame_sword], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s28: &a_s28
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet], spells: [] }
-  thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  arquebusier: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield], spells: [] }
+  thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  arquebusier: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1223,20 +1223,20 @@ w_s28: &a_s28
   valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armlet], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armlet], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armlet], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armlet], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armlet], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [defender, diamond_armlet], spells: [fire, ice, fir2] }
+  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   summoner: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
-  white_wizard: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  chronomancer: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  paladin: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  white_wizard: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  chronomancer: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  paladin: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
   black_wizard: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
   void_walker: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
   necromancer: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
@@ -1248,19 +1248,19 @@ w_s28: &a_s28
   sage_hero: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [ice_brand, opal_armlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   mystic_warrior: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [ice_brand, opal_armlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s29: &a_s29
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [] }
-  thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  arquebusier: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet, flame_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet, flame_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet, flame_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet, flame_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet, flame_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet, flame_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet, flame_shield], spells: [] }
+  thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  arquebusier: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1286,20 +1286,20 @@ w_s29: &a_s29
   valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, ice, fir2] }
+  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   summoner: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
-  white_wizard: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  chronomancer: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  paladin: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  white_wizard: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  chronomancer: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  paladin: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
   black_wizard: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
   void_walker: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
   necromancer: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
@@ -1311,27 +1311,27 @@ w_s29: &a_s29
   sage_hero: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [defender, opal_armlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   mystic_warrior: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [defender, opal_armlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
 w_s30: &a_s30
-  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet], spells: [] }
-  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet], spells: [] }
-  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet], spells: [] }
-  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet], spells: [] }
-  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet], spells: [] }
-  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet], spells: [] }
-  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet], spells: [] }
-  thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  arquebusier: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
-  ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
+  dark_fighter_hero: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet, flame_shield], spells: [] }
+  landsknecht: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet, flame_shield], spells: [] }
+  warrior: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet, flame_shield], spells: [] }
+  diver: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet, flame_shield], spells: [] }
+  shieldmaiden: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet, flame_shield], spells: [] }
+  legionnaire: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet, flame_shield], spells: [] }
+  barbarian: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armlet, flame_shield], spells: [] }
+  thief: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  aeronaut: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  fencer: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  arquebusier: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
+  ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   tinker: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   beastmaster: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
-  white_mage: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  clockmaker: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  cleric: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  white_mage: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  clockmaker: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  cleric: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
   black_mage: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [rune_knife, opal_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
   gravity_adept: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [rune_knife, opal_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
   warlock: { gear: [mythril_knife, gold_armlet, cap, pro_ring], found: [rune_knife, opal_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
@@ -1349,24 +1349,24 @@ w_s30: &a_s30
   valkyrie: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   centurion: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
   berserker: { gear: [silver_axe, mythril_armor, mythril_shield, mythril_helm, pro_ring], found: [masamune, diamond_armor, aegis_shield, diamond_helm], spells: [cure, cure2] }
-  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [fire, ice, fir2] }
-  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [fire, ice, fir2] }
-  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [fire, ice, fir2] }
-  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [fire, ice, fir2] }
-  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [fire, ice, fir2] }
-  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [sun_blade, diamond_armlet], spells: [fire, ice, fir2] }
+  ninja: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  sky_captain: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  duelist: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  rifleman: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
+  samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   summoner: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
-  white_wizard: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  chronomancer: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  paladin: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
-  black_wizard: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
-  void_walker: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
-  necromancer: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
-  druid: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [dragon_claw, diamond_armlet], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
+  white_wizard: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  chronomancer: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  paladin: { gear: [mythril_hammer, gold_armlet, cap, pro_ring], found: [thor_hammer, diamond_armlet, procape], spells: [cure, ruse, invs, cure2, heal, pure, cure3, life] }
+  black_wizard: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [dragon_claw, diamond_armlet, procape], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
+  void_walker: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [dragon_claw, diamond_armlet, procape], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
+  necromancer: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [dragon_claw, diamond_armlet, procape], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
+  druid: { gear: [cat_claw, gold_armlet, cap, pro_ring], found: [dragon_claw, diamond_armlet, procape], spells: [fire, lit, slep, ice, fir2, lit2, fast, ice2] }
   red_wizard: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [defender, opal_armlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   android: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [defender, opal_armlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }
   plague_doctor: { gear: [mythril_sword, gold_armlet, buckler, cap, pro_ring], found: [defender, opal_armlet], spells: [cure, fire, ice, cure2, fir2, fast, cure3] }

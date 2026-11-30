@@ -187,7 +187,7 @@ for x in (16, 24):
 f3.wall([["banner"]], 8, 3)
 f3.npcs += [
     chest("niche_west_gauntlet", "iron_gauntlet", "an Iron Gauntlet", 12, 19),
-    chest("niche_east", "ether", "an Ether", 22, 19),
+    chest("niche_east_staff", "heal_staff", "a Heal Staff", 22, 19),   # pass CG-2 (C9): FF1's Ordeals 3F
     chest("landing", "aegis_shield", "an Aegis Shield", 34, 10),
     # the keeper of the trial, a robed mummy, kneels before the dragon's bones; talking to it starts the fight
     {"id": "trial_guardian", "sprite": "old_man", "tint": "#a89a78", "x": 8, "y": 10, "hideIf": WON,

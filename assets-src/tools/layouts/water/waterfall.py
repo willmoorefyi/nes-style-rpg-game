@@ -77,8 +77,8 @@ def build() -> Room:
     g.carve(4, 6, 5, 10)                         # the passage up from the spray hall ...
     g.carve(4, 4, 7, 5)                          # ... and in at the vault's west door
     g.carve(8, 3, 21, 7)                         # the vault
-    for x, y in ((26, 31), (36, 37), (12, 28), (40, 21), (44, 18), (36, 10)):
-        g.carve(x, y, x, y)                      # the chest nooks in the halls' walls
+    for x, y in ((26, 31), (36, 37), (12, 28), (40, 21), (44, 18), (36, 10), (41, 21)):
+        g.carve(x, y, x, y)                      # the chest nooks in the halls' walls (41, 21: pass CG-2, the Ribbon)
     g.faces()
     r.npcs.append(dict(AUTOMATON))
     r.npcs += [
@@ -88,6 +88,7 @@ def build() -> Room:
         chest("drip", "cabin", "a Cabin", 40, 21),
         chest("east_knife", "rune_knife", "a Rune Knife", 44, 18),
         chest("spray", "hi_potion", "a Hi-Potion", 36, 10),
+        chest("drip_ribbon", "ribbon", "a Ribbon", 41, 21),   # pass CG-2: FF1's Waterfall Ribbon
     ]
     r.deco([["map_table_l", "map_table_r"]], 10, 4)          # the automaton's workbench
     r.deco([["lectern"]], 18, 4)

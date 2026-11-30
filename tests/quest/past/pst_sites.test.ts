@@ -96,7 +96,8 @@ describe('PST: the time gate in the act-1 temple (S29)', () => {
   it('Garland\'s room keeps its act-1 NPCs and battle; the keeper and the gate are the only additions', () => {
     expect(temple.npcs.map((n) => n.id).filter((id) => !id.startsWith('chest_'))).toEqual(['garland', 'captive_princess', 'hour_keeper']);
     expect(new Set((temple.scriptedEncounters ?? []).map((e) => e.flag))).toEqual(new Set(['GARLAND_DEFEATED']));
-    expect((temple.keyItemGates ?? []).length).toBe(1);
+    // the time gate, plus pass CG-2's Mystic Key room door (FF1's Were / Rune Sword treasury)
+    expect((temple.keyItemGates ?? []).map((g) => g.requiredItem ?? 'flags').sort()).toEqual(['lute', 'mystic_key']);
   });
 });
 

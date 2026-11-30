@@ -31,7 +31,7 @@ describe('Temple of Fiends ground (TF-1)', () => {
       if ('WFx'.includes(ch)) expect(ok, `(${x}, ${y}) is a wall`).toBe(false);
       if (ok) open++;
     }));
-    expect(open).toBe(593);
+    expect(open).toBe(598);   // pass CG-2: + FF1's Mystic Key treasury (4 cells) and its door
   });
 });
 

@@ -4,6 +4,7 @@ import type { BakedMapArtQuestFields, EncounterZoneQuestFields, MapDataQuestFiel
   SaveDataQuestFields } from './quest.js';
 export * from './quest.js';
 import type { AmbientEffect } from './ambient.js';
+import type { ClassicClassFields, ClassicNpcFields, ClassicSpellFields } from './classic.js';
 export * from './ambient.js';
 
 export interface Scene {
@@ -35,7 +36,7 @@ export interface StatBlock {
   luck: number;
 }
 
-export interface CharacterClassData {
+export interface CharacterClassData extends ClassicClassFields {
   id: string;
   name: string;
   /** Short label for tight UI (the party-creation slot strip), e.g. WAR, WHM; missing means the full name. */
@@ -178,7 +179,7 @@ export interface ShopData {
 export type SpellType = 'white' | 'black';
 export type SpellTargeting = 'single' | 'all' | 'self' | 'single_ally' | 'all_allies';
 
-export interface SpellData {
+export interface SpellData extends ClassicSpellFields {
   id: string;
   name: string;
   level: number;
@@ -202,7 +203,7 @@ export interface ConditionalDialog {
   text: string[];
 }
 
-export interface MapNPC extends MapNPCQuestFields {
+export interface MapNPC extends MapNPCQuestFields, ClassicNpcFields {
   id: string;
   x: number;
   y: number;

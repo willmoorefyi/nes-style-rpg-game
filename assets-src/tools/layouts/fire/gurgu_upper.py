@@ -96,6 +96,7 @@ for x, y0, y1 in [(18, 2, 10), (30, 2, 10), (46, 2, 10)]:
 for x, y0, y1 in [(14, 25, 31), (30, 25, 31), (46, 25, 31)]:
     g.carve(x, y0, x, y1)                        # three south side cuts (blind)
 g.carve(2, 17, 3, 17)                            # a blind notch in the west bend
+g.carve(52, 2, 52, 10)                           # a fourth north side cut (pass CG-2: the Giant Sword)
 g.faces(2)
 b2.stairs_up(55, 4, "gurgu-b1", "down")
 b2.stairs_up(6, 4, "gurgu-b1", "west")
@@ -111,6 +112,7 @@ b2.npcs += [
     chest("gallery_north_mid", "potion", "a Potion", 30, 2),                 # pass S1 (S1-4c): FF1's size, more chests
     chest("gallery_south_mid", "phoenix_down", "a Phoenix Down", 30, 31),
     chest("gallery_bend", "soft", "a Soft", 2, 17),
+    chest("gallery_giant_sword", "giant_sword", "a Giant Sword", 52, 2),   # pass CG-2: FF1's Gurgu Giant Sword
 ]
 b2.write("Gurgu Volcano B2: the upper lava gallery, a hairpin west and back east; four lava streams, each with one "
          "stone ford, cross it.",

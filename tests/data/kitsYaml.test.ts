@@ -63,6 +63,6 @@ describe('pass W balance helpers (QUEST_PLAN 4.4: bossWinRate, floorRun)', () =>
 
   it('the upgraded party equips the late kits', () => {
     expect(makeParty(30, 'w_s28', true, UPGRADED_PARTY).map((c) => c.getEquipped('weapon')?.id))
-      .toEqual(['dragon_claw', 'defender', 'thor_hammer', 'cat_claw']);   // pass EQ: FF1 jobs, rank ATK, hit, crit
+      .toEqual(['dragon_claw', 'katana', 'thor_hammer', 'cat_claw']);   // pass EQ: FF1 jobs, rank ATK, hit, crit; CG-2: the Ninja's Sky Castle Katana
   });
 });

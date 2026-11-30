@@ -36,7 +36,10 @@ CHESTS = [("chest_potion", "potion", "CHEST_TOF_POTION", "a Potion", 3, 4),
           ("chest_antidote", "antidote", "CHEST_TOF_ANTIDOTE", "an Antidote", 35, 4),
           ("chest_heal", "potion", "CHEST_TOF_HEAL", "a Potion", 40, 4),
           ("chest_cap", "cap", "CHEST_TOF_CAP", "a Cap", 1, 20),
-          ("chest_rapier", "rapier", "CHEST_TOF_RAPIER", "a Rapier", 42, 20)]
+          ("chest_rapier", "rapier", "CHEST_TOF_RAPIER", "a Rapier", 42, 20),
+          # pass CG-2: FF1's Mystic Key room (the Were and Rune swords), a locked treasury off the north gallery
+          ("chest_were_sword", "were_sword", "CHEST_TOF_WERE_SWORD", "a Were Sword", 13, 11),
+          ("chest_rune_sword", "rune_sword", "CHEST_TOF_RUNE_SWORD", "a Rune Sword", 16, 11)]
 
 
 def carve(r: Room) -> None:
@@ -52,6 +55,8 @@ def carve(r: Room) -> None:
                            (20, 25, 23, 28),                        # its doorway passage (Garland's row 25)
                            (DOOR[0], 32, DOOR[1], H - 1)):          # the entry corridor to the south door
         g.carve(x0, y0, x1, y1, "-")
+    g.carve(13, 11, 16, 11, "-")                                    # the locked treasury (pass CG-2) ...
+    g.carve(14, 12, 14, 12, "-")                                    # ... and its barred door to the north gallery
     g.carve(GATE[0], GATE[1] - 1, GATE[0], GATE[1] - 1, "-")        # the keeper's niche
     for y in range(19, H):                                          # the causeway: door -> altar
         g.carve(20, y, 23, y, "_") if 25 <= y <= 31 else None
@@ -118,8 +123,11 @@ def extra() -> dict:
                 {"condition": "EARTH_CRYSTAL_LIT", "text": [
                     "The old man in the corner shakes his head. 'Not while any of the four lights is dark, and not without the princess's song.'"]},
                 {"text": ["The air in this corner is cold and still, and the floor stones are worn into a shallow ring."]}]}
+    # pass CG-2: the treasury's barred door, FF1's Mystic Key room
+    treasury = {"x": 14, "y": 12, "requiredItem": "mystic_key", "permanent": False,
+                "message": "A door of black iron bars the alcove. Its lock is of curious, unrusted make."}
     return {"contrast": [{"a": "W", "b": "-", "min": 0.2}, {"a": "W", "b": "_", "min": 0.2}],
-            "scriptedEncounters": enc, "keyItemGates": [gate], "battleBackgrounds": {"default": "temple"},
+            "scriptedEncounters": enc, "keyItemGates": [gate, treasury], "battleBackgrounds": {"default": "temple"},
             "canSave": False, "music": "dungeon"}
 
 

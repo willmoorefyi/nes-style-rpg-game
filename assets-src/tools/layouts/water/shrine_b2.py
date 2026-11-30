@@ -53,8 +53,8 @@ def build() -> Floor:
         chest("b2_cell_w", "phoenix_down", "a Phoenix Down", 13, 2),
         chest("b2_cell_e", "opal_armlet", "an Opal Armlet", 23, 2),
         chest("b2_chapter_power", "power_gauntlet", "a Power Gauntlet", 24, 27),
-        chest("b2_infirmary", "hi_potion", "a Hi-Potion", 42, 10),                   # S1-4e
-        chest("b2_ossuary", "phoenix_down", "a Phoenix Down", 12, 38),
+        chest("b2_infirmary_axe", "light_axe", "a Light Axe", 42, 10),               # pass CG-2 (C13): FF1's Sea Shrine B2
+        chest("b2_ossuary_staff", "mage_staff", "a Mage Staff", 12, 38),   # pass CG-2 (C14)
         chest("b2_refectory", "cabin", "a Cabin", 2, 29),
         {"id": "wat_d_brother", "sprite": "mage", "tint": "#6f9aa6", "x": 13, "y": 26, "dialog": talk(
             ["A drowned brother of the shrine reads at the chapter table. The pages do not turn; the water turns them.",

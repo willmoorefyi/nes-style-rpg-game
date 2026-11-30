@@ -26,8 +26,8 @@ describe('w_wat_d: the Drowned Sovereign (S24, kit w_s24)', () => {
     expect(r).toBeLessThanOrEqual(0.8);
   });
 
-  it('fighter Lv26 wins at most 45 % (S1-5 42, restored from the EQ INTENT 65: EQ 59.75, was 36.3)', () => {
-    expect(bossWinRate(FIGHT, 26, 'w_s24', 'fighter', N, opts)).toBeLessThanOrEqual(0.45);
+  it('fighter Lv26 wins at most 51 % (CG-2 47.25: the Light Axe, Mage Staff, Ice Shield; was 45, S1-5 42; EQ 59.75, was 36.3)', () => {
+    expect(bossWinRate(FIGHT, 26, 'w_s24', 'fighter', N, opts)).toBeLessThanOrEqual(0.51);
   });
 
   it('fighter Lv32, above the band, wins >= 85 % (S1-5 96.25; EQ 99.25, was 91.5)', () => {

@@ -52,6 +52,7 @@ describe('nonLoadBearing cells', () => {
     expect(cells.sort()).toEqual([
       `S0 npc ${garland.x},${garland.y}`, `S0 transition ${stair.x},${stair.y}`,
       `S29 gate ${gate.x},${gate.y}`, `S29 npc ${keeper.x},${keeper.y}`,
+      'S0 gate 14,12',   // pass CG-2: the Mystic Key room's door (optional loot)
     ].sort());
     // S30's `--stage` entry is the `time_gate` arrival below the gate, as the comment in quest.yaml says
     const s30 = quest.stages.find((s) => s.id === 'S30')!.entry!;

@@ -217,6 +217,16 @@ export function validateMapData(data: unknown): MapData {
       assertString(`MapData.npcs[${i}].cutscene.onceFlag`, c.onceFlag);
       if (c.requiredFlag !== undefined) assertString(`MapData.npcs[${i}].cutscene.requiredFlag`, c.requiredFlag);
     }
+    // pass CG-2: a guarded chest (monster-in-a-box) — a non-empty enemy list, only on a chest
+    if (n.guard !== undefined) {
+      assertArray(`MapData.npcs[${i}].guard`, n.guard);
+      const g = n.guard as unknown[];
+      if (g.length === 0) throw new ValidationError(`MapData.npcs[${i}].guard: must name at least one enemy`);
+      g.forEach((e, j) => assertString(`MapData.npcs[${i}].guard[${j}]`, e));
+      if (typeof n.chestItem !== 'string' || typeof n.chestFlag !== 'string') {
+        throw new ValidationError(`MapData.npcs[${i}].guard: only a chest (chestItem + chestFlag) may have a guard`);
+      }
+    }
   });
   
   // Validate each transition

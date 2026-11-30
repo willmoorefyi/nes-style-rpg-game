@@ -46,6 +46,8 @@ stages:
       - {map: cornelia-castle-2f, kind: npc, at: [21, 8], stage: S0, element: "cornelia-castle-2f npc king needs PRINCESS_RESCUED removed", reason: "stage scope: the King's line to the builders is S1's; the full run catches it"}
       - {map: cornelia-castle-2f, kind: npc, at: [22, 8], stage: S0, element: "cornelia-castle-2f npc princess needs PRINCESS_RESCUED removed", reason: "stage scope: the princess's gift waits for S0's own rescue; the full run catches it"}
       - {map: temple-of-fiends, kind: transition, at: [17, 18], stage: S0, element: "temple-of-fiends transition to past-temple-1 flags removed", reason: "stage scope: the stair to the past is S29's; the full run catches it"}
+      # pass CG-2 (docs/CLASSIC_GAPS_PLAN.md 5): FF1's Mystic Key room, optional loot only
+      - {map: temple-of-fiends, kind: gate, at: [14, 12], reason: "the Mystic Key room holds optional loot (the Were and Rune Swords, FF1's)"}
     status: built
   # === A1-O (pass W: owned by A1-O) ===
   - id: S1

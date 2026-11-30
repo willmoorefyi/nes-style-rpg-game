@@ -45,8 +45,8 @@ const stairs = (m: MapData, target: string, entrance?: string): string[] => m.tr
 const reaches = (seen: Set<string>, cells: string[]): boolean => cells.some((c) => seen.has(c));
 
 describe('FIR-D1: Gurgu Volcano (S15)', () => {
-  it('chests 7 / 7 / 10 / 10 / 5, each flag CHEST_FIR_D1_; EXIT to fir_volcano; B5 no save; the staged backdrops', () => {
-    expect(FLOORS.map((m) => chests(m).length)).toEqual([7, 7, 10, 10, 5]);
+  it('chests 7 / 8 / 10 / 11 / 6 (pass CG-2: + the Giant Sword, Flame Shield, Flame Armor), each flag CHEST_FIR_D1_; EXIT to fir_volcano; B5 no save; the staged backdrops', () => {
+    expect(FLOORS.map((m) => chests(m).length)).toEqual([7, 8, 10, 11, 6]);
     for (const m of FLOORS) {
       for (const c of chests(m)) expect(c.chestFlag, c.id).toMatch(/^CHEST_FIR_D1_/);
       expect(m.exit).toEqual({ map: 'overworld', entrance: 'fir_volcano' });

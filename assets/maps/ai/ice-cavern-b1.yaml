@@ -80,13 +80,13 @@ npcs:
   chestItem: potion
   chestFlag: CHEST_FIR_D2_B1_NOTCH
   dialog: [You found a Potion!]
-- id: chest_fir_d2_b1_pocket_east
+- id: chest_fir_d2_b1_pocket_east_shield
   sprite: chest
   x: 46
   y: 8
-  chestItem: hi_potion
-  chestFlag: CHEST_FIR_D2_B1_POCKET_EAST
-  dialog: [You found a Hi-Potion!]
+  chestItem: ice_shield
+  chestFlag: CHEST_FIR_D2_B1_POCKET_EAST_SHIELD
+  dialog: [You found an Ice Shield!]
 - id: fir_d2_cutter
   sprite: farmer
   tint: '#c8dcec'

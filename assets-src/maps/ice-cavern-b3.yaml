@@ -230,13 +230,14 @@ npcs:
   chestItem: silver_gauntlet
   chestFlag: CHEST_FIR_D2_B3_NICHE_GAUNTLET
   dialog: [You found a Silver Gauntlet!]
-- id: chest_fir_d2_b3_landing
+- id: chest_fir_d2_b3_landing_armor
   sprite: chest
   x: 10
   y: 41
-  chestItem: hi_potion
-  chestFlag: CHEST_FIR_D2_B3_LANDING
-  dialog: [You found a Hi-Potion!]
+  chestItem: ice_armor
+  chestFlag: CHEST_FIR_D2_B3_LANDING_ARMOR
+  dialog: [You found Ice Armor!]
+  guard: [white_dragon]
 - id: fir_d2_stone
   sprite: chest
   tint: '#b8d8ff'

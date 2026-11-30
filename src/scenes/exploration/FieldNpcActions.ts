@@ -2,7 +2,7 @@ import type { Game } from '../../core/Game.js';
 import type { MapData, MapNPC, ScriptedEncounter } from '../../types/index.js';
 import type { NPC } from '../../entities/NPC.js';
 import type { DialogManager } from '../../systems/DialogManager.js';
-import { dueEncounterWhere, npcOutcome, type FieldState, type NpcOutcome } from '../../systems/fieldRules.js';
+import { dueEncounterWhere, guardFlagOf, npcOutcome, type FieldState, type NpcOutcome } from '../../systems/fieldRules.js';
 import { ClassRegistry } from '../../data/ClassRegistry.js';
 import { upgradeParty } from '../../systems/ClassUpgradeSystem.js';
 import { clinicQuote, DEFAULT_CLINIC_PRICE } from '../../systems/clinic.js';
@@ -98,17 +98,17 @@ export class FieldNpcActions {
     const { game, dialog } = this.host;
     const out = this.outcome(npc);
     if (npc.chestItem && npc.chestFlag) {
-      if (!out.give) dialog.start(out.dialog);
-      else if (!game.inventory.canAdd(out.give)) {
-        // E1: a full bag leaves the chest closed for later
-        dialog.start([foundText(out.give), leftBehindText(out.give)]);
-      } else {
-        game.inventory.add(out.give, 1);
-        for (const f of out.setFlags) game.gameFlags.set(f);
-        npc.setOpened();
-        // the chest's own line ("You found a Potion!", U9), else the shared wording
-        dialog.start(out.dialog.length > 0 ? out.dialog : [foundText(out.give)]);
+      if (!out.give) {
+        dialog.start(out.dialog);
+        return true;
       }
+      // pass CG-2: a monster-in-a-box fights before it opens (run allowed; loot only after the victory)
+      const guard = this.def(npc).guard;
+      if (guard && guard.length > 0 && !game.gameFlags.has(guardFlagOf(npc.chestFlag))) {
+        this.startGuardFight(npc, guard, guardFlagOf(npc.chestFlag));
+        return true;
+      }
+      this.openChest(npc, out, (lines) => dialog.start(lines));
       return true;
     }
     if (npc.dialog.length > 0) {
@@ -128,6 +128,40 @@ export class FieldNpcActions {
     if (!fight) return false;
     this.host.startEncounter(fight);
     return true;
+  }
+
+  /** Open a reached chest: the bag limit (E1), the item, the flags, the open sprite and the found line. */
+  private openChest(npc: NPC, out: NpcOutcome, show: (lines: string[]) => void): void {
+    const { game } = this.host;
+    if (!out.give) return;
+    if (!game.inventory.canAdd(out.give)) {
+      // E1: a full bag leaves the chest closed for later
+      show([foundText(out.give), leftBehindText(out.give)]);
+      return;
+    }
+    game.inventory.add(out.give, 1);
+    for (const f of out.setFlags) game.gameFlags.set(f);
+    npc.setOpened();
+    // the chest's own line ("You found a Potion!", U9), else the shared wording
+    show(out.dialog.length > 0 ? out.dialog : [foundText(out.give)]);
+  }
+
+  /**
+   * pass CG-2: a monster-in-a-box. Opening starts the guard fight (run allowed, as FF1's); the victory sets the
+   * guard flag (`BattleTrigger`'s boss-flag path) and the loot is granted at once, its line queued behind any
+   * level-up lines. An escape or a defeat leaves the chest closed; once the guard flag is set it never re-fights.
+   */
+  private startGuardFight(npc: NPC, guard: string[], flag: string): void {
+    const { game, dialog } = this.host;
+    const onEnd = (): void => {
+      game.events.off('battleEnd', onEnd);
+      // the exploration scene's battleEnd handler ran first (registered earlier), so a victory has set the flag
+      if (!game.gameFlags.has(flag)) return;   // escaped or fell: the chest stays closed
+      this.openChest(npc, this.outcome(npc), (lines) => dialog.enqueue(lines));
+    };
+    game.events.on('battleEnd', onEnd);
+    this.host.startEncounter({ x: npc.tileX, y: npc.tileY, enemyIds: [...guard], flag, isBoss: false,
+      message: 'Monsters guard the chest!' });
   }
 
   /** After the dialog closed: run the pending NPC's action. Returns whether there was one. */

@@ -36,9 +36,9 @@ describe('WAT-O: the waterfall cave', () => {
     expect(script.steps.some((s) => /twin/i.test(s.text ?? ''))).toBe(true);
   });
 
-  it('its six chests hold the Ether, the Rune Knife (pass EQ C5) and S1-4e\'s four consumables, no key item', () => {
+  it('its seven chests hold the Ether, the Rune Knife (pass EQ C5), the Ribbon (pass CG-2) and S1-4e\'s four consumables, no key item', () => {
     const chests = cave.npcs.filter((n) => n.chestItem);
-    expect(chests.map((c) => c.chestItem).sort()).toEqual(['cabin', 'ether', 'hi_potion', 'hi_potion', 'phoenix_down', 'rune_knife']);
+    expect(chests.map((c) => c.chestItem).sort()).toEqual(['cabin', 'ether', 'hi_potion', 'hi_potion', 'phoenix_down', 'ribbon', 'rune_knife']);
   });
 
   it('rolls FF1\'s dungeon chance 8/256 on the Onrac coast\'s roster (pass S1-4e, D-S2)', () => {

@@ -193,13 +193,13 @@ npcs:
   chestItem: iron_gauntlet
   chestFlag: CHEST_ORD_O_NICHE_WEST_GAUNTLET
   dialog: [You found an Iron Gauntlet!]
-- id: chest_niche_east
+- id: chest_niche_east_staff
   sprite: chest
   x: 22
   y: 19
-  chestItem: ether
-  chestFlag: CHEST_ORD_O_NICHE_EAST
-  dialog: [You found an Ether!]
+  chestItem: heal_staff
+  chestFlag: CHEST_ORD_O_NICHE_EAST_STAFF
+  dialog: [You found a Heal Staff!]
 - id: chest_landing
   sprite: chest
   x: 34

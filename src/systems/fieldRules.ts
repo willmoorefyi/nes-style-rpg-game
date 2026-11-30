@@ -19,7 +19,8 @@ import { canonOf, isStep } from './worldWrap.js';
 
 export type { FieldMode } from '../types/index.js';
 export {
-  conditionMet, dueEncounterWhere, flagsMet, npcCutsceneFor, npcOutcome, tradeTermsMet, type NpcOutcome, type NpcTake,
+  conditionMet, dueEncounterWhere, flagsMet, guardFlagOf, npcCutsceneFor, npcOutcome, tradeTermsMet, type NpcOutcome,
+  type NpcTake,
 } from './fieldRulesNpc.js';
 
 export interface FieldState {

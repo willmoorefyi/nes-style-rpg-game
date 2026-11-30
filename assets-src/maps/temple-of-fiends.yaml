@@ -35,10 +35,10 @@ ground: |
   WW-----%--WWWWWWWWWWWWWWWWWWWWWWWW--------WW
   WW-%--%---WWWWWWWWWWWWWWWWWWWWWWWW--------WW
   WW--------WWWWWWWWWWWWWWWWWWWWWWWW-----%--WW
-  WW--------WWWWWWWWWWWWWWWWWWWWWWWW--------WW
-  WWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWW
-  WWWWWWF--FFFFFFFFFFFFFFFFFFFFFFFFFF--FWWWWWW
-  WWWWWWF--FFFFFFFFFFFFFFFFFFFFFFFFFF--FWWWWWW
+  WW--------WWWFFFFWWWWWWWWWWWWWWWWW--------WW
+  WWWWWWW--WWWWFFFFWWWWWWWWWWWWWWWWWW--WWWWWWW
+  WWWWWWF--FFFF----FFFFFFFFFFFFFFFFFF--FWWWWWW
+  WWWWWWF--FFFFF-FFFFFFFFFFFFFFFFFFFF--FWWWWWW
   WWWWWW------------------%-------------WWWWWW
   WWWWWW---%---------------%----%%------WWWWWW
   WWWWWW----%-------%---------------%---WWWWWW
@@ -210,6 +210,20 @@ npcs:
   sprite: chest
   x: 42
   y: 20
+- chestFlag: CHEST_TOF_WERE_SWORD
+  chestItem: were_sword
+  dialog: [You found a Were Sword!]
+  id: chest_were_sword
+  sprite: chest
+  x: 13
+  y: 11
+- chestFlag: CHEST_TOF_RUNE_SWORD
+  chestItem: rune_sword
+  dialog: [You found a Rune Sword!]
+  id: chest_rune_sword
+  sprite: chest
+  x: 16
+  y: 11
 - id: garland
   sprite: garland_npc
   x: 21
@@ -294,4 +308,6 @@ keyItemGates:
   - condition: EARTH_CRYSTAL_LIT
     text: ['The old man in the corner shakes his head. ''Not while any of the four lights is dark, and not without the princess''s song.''']
   - text: ['The air in this corner is cold and still, and the floor stones are worn into a shallow ring.']
+- {x: 14, y: 12, requiredItem: mystic_key, permanent: false, message: 'A door of black iron bars the alcove. Its lock is of curious, unrusted
+    make.'}
 battleBackgrounds: {default: temple}

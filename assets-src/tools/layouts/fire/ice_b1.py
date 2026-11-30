@@ -76,7 +76,7 @@ def build() -> Floor:
         chest("b1_pocket", "cabin", "a Cabin", 7, 37),
         chest("b1_alcove", "soft", "a Soft", 12, 4),                 # pass S1 (S1-4c): FF1's size, more chests
         chest("b1_notch", "potion", "a Potion", 43, 11),
-        chest("b1_pocket_east", "hi_potion", "a Hi-Potion", 46, 8),
+        chest("b1_pocket_east_shield", "ice_shield", "an Ice Shield", 46, 8),   # pass CG-2 (C7): FF1's Ice Cave B1
         {"id": "fir_d2_cutter", "sprite": "farmer", "tint": "#c8dcec", "x": 18, "y": 33, "dialog": talk(
             (DONE, ["Ice-cutter Brannoc: The cold has gone out of the deep ice. You did that, didn't you? The whole "
                     "cavern sighed an hour ago, like a sleeper turning over."]),

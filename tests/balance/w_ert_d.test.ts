@@ -25,8 +25,8 @@ describe('w_ert_d: the Vampire and his mummies (S11, kit w_s11)', () => {
     expect(r).toBeLessThanOrEqual(0.95);
   });
 
-  it('sensible Lv12 wins at most 60 % (S1-5 50; EQ 22, was 50.8)', () => {
-    expect(bossWinRate(VAMPIRE, 12, 'w_s11', 'sensible', N)).toBeLessThanOrEqual(0.6);
+  it('sensible Lv12 wins at most 67 % (CG-2 63.75: the Thief\'s Dragon Sword; was 60, S1-5 50; EQ 22, was 50.8)', () => {
+    expect(bossWinRate(VAMPIRE, 12, 'w_s11', 'sensible', N)).toBeLessThanOrEqual(0.67);
   });
 
   it('sensible Lv16, the band top, wins >= 85 % (S1-5 93.75, restored from the EQ INTENT 70: EQ 77.75, was 90.5)', () => {
@@ -41,8 +41,8 @@ describe('w_ert_d: the Rime Sovereign and the earth elementals (S13, kit w_s13)'
     expect(r).toBeLessThanOrEqual(0.8);
   });
 
-  it('sensible Lv15 wins at most 45 % (S1-5 39; EQ 24.75, was 14.8)', () => {
-    expect(bossWinRate(LICH, 15, 'w_s13', 'sensible', N)).toBeLessThanOrEqual(0.45);
+  it('sensible Lv15 wins at most 54 % (CG-2 50.75: the Thief\'s Dragon Sword; was 45, S1-5 39; EQ 24.75, was 14.8)', () => {
+    expect(bossWinRate(LICH, 15, 'w_s13', 'sensible', N)).toBeLessThanOrEqual(0.54);
   });
 
   it('sensible Lv19, the band top, wins >= 85 % (S1-5 90.25, restored from the EQ INTENT 65: EQ 70.5, was 91.3)', () => {

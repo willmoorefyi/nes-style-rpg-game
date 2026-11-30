@@ -65,20 +65,20 @@ npcs:
   chestItem: power_gauntlet
   chestFlag: CHEST_WAT_D_B2_CHAPTER_POWER
   dialog: [You found a Power Gauntlet!]
-- id: chest_wat_d_b2_infirmary
+- id: chest_wat_d_b2_infirmary_axe
   sprite: chest
   x: 42
   y: 10
-  chestItem: hi_potion
-  chestFlag: CHEST_WAT_D_B2_INFIRMARY
-  dialog: [You found a Hi-Potion!]
-- id: chest_wat_d_b2_ossuary
+  chestItem: light_axe
+  chestFlag: CHEST_WAT_D_B2_INFIRMARY_AXE
+  dialog: [You found a Light Axe!]
+- id: chest_wat_d_b2_ossuary_staff
   sprite: chest
   x: 12
   y: 38
-  chestItem: phoenix_down
-  chestFlag: CHEST_WAT_D_B2_OSSUARY
-  dialog: [You found a Phoenix Down!]
+  chestItem: mage_staff
+  chestFlag: CHEST_WAT_D_B2_OSSUARY_STAFF
+  dialog: [You found a Mage Staff!]
 - id: chest_wat_d_b2_refectory
   sprite: chest
   x: 2

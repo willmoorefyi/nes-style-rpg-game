@@ -22,8 +22,8 @@ describe('w_fir_d2: the eye of the Ice Cavern (S16, kit w_s16)', () => {
     expect(r).toBeLessThanOrEqual(0.9);
   });
 
-  it('sensible Lv20 wins at most 64 % (S1-5 60.75, restored from the EQ INTENT 70: EQ 66.75, was 60.3)', () => {
-    expect(bossWinRate(FIGHT, 20, 'w_s16', 'sensible', N)).toBeLessThanOrEqual(0.64);
+  it('sensible Lv20 wins at most 73 % (CG-2 70: the Ice Shield and Dragon Sword; was 64, S1-5 60.75; EQ 66.75, was 60.3)', () => {
+    expect(bossWinRate(FIGHT, 20, 'w_s16', 'sensible', N)).toBeLessThanOrEqual(0.73);
   });
 
   it('sensible Lv24, the band top, wins >= 85 % (S1-5 89.5; EQ 92.5, was 88.8)', () => {

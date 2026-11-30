@@ -152,6 +152,10 @@ def build() -> Path:
             ("ether", "an Ether", 39, 14))):
         r.npcs.append({"id": f"chest_ert_o_hall_{i + 1}", "sprite": "chest", "x": x, "y": y, "chestItem": item,
                        "chestFlag": f"CHEST_ERT_O_HALL_{i + 1}", "dialog": [f"You found {label}!"]})
+    # pass CG-2: FF1's Dragon Sword (NES: the Dwarf Cave's Mystic Key room; here the strongroom's back wall)
+    r.npcs.append({"id": "chest_ert_o_hall_dragon_sword", "sprite": "chest", "x": 40, "y": 14,
+                   "chestItem": "dragon_sword", "chestFlag": "CHEST_ERT_O_HALL_DRAGON_SWORD",
+                   "dialog": ["You found a Dragon Sword!"]})
     r.transitions += [{"x": x, "y": 43, "targetMap": "overworld", "targetEntrance": "ert_dwarf"} for x in (38, 39)]
     return r.write(NOTE, {"arrival": [38, 42]}, kits=KITS, mats=MATS, trim=None,
                    quiet={"encounterChance": 0, "encounters": []}, script="earth/dwarf.py",   # pass S1: none (FF1)

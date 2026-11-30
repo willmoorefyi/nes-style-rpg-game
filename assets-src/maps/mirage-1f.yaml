@@ -243,13 +243,13 @@ npcs:
   chestItem: diamond_helm
   chestFlag: CHEST_WND_D1_WELL
   dialog: [You found a Diamond Helm!]
-- id: chest_store_north
+- id: chest_store_north_helmet
   sprite: chest
   x: 40
   y: 12
-  chestItem: hi_potion
-  chestFlag: CHEST_WND_D1_STORE_NORTH
-  dialog: [You found a Hi-Potion!]
+  chestItem: heal_helmet
+  chestFlag: CHEST_WND_D1_STORE_NORTH_HELMET
+  dialog: [You found a Heal Helmet!]
 - id: chest_store_south
   sprite: chest
   x: 40
