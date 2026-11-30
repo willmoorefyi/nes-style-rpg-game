@@ -432,3 +432,38 @@ not reduce land; the bays (R4) remove about 120 cells from 33,126.
   there; the test now asserts it is not dry-flanked.
 - **D-W3-10 (land, a geometry figure).** Land 33,016 (was 33,126), inside [33,000, 40,000]: no `LAND_TARGET` change
   and no continent grown. W4's bays (about 120 cells) will take it under 33,000: W4 grows the mainland first (R3).
+
+**PT3-W4 (R4 + Rev 2.1, harbours), 2026-11-30.** `worldgen/harbour.py` stamps the table `layouts/world_harbours.py`
+right after `stamps.docks`; `berths` gated (`worldgen/gates_berths.py`).
+- **D-W4-1 (a table, not a search).** Each harbour is a record relative to its dock's stamped cell (bay rectangle,
+  mouth side, pier cells, canonical berth, the paved side walls): 3 wide and 4 deep everywhere, a 2-cell pier from the
+  head, the quay the head row (corners included) plus the two side-wall cells nearest the head (Crescent: the south
+  side only, its north wall is the town icon's bottom row); a side-wall cell that is Water or lake is paved so the
+  bay is closed; rock is never paved. A record that would touch a kept cell, a site or its door, a pinned route or
+  the canal raises. "Carved toward the town" holds for Elfheim, the dwarves and Pravoka; Crescent's bay is carved
+  west into the beach south of its icon (the town stands 2 cells from the old dock), Melmond's west into the pond
+  north of the old dock (the bay takes the pond's north half; a bay further north made dwarf - melmond 95 < 99, one
+  further south put Melmond's gate 17 > 12 steps from the dock), and the Frost Shore's east toward the Rime Gorge's
+  mouth with its north wall on the tarn (a south bay split the shore's walk in two).
+- **D-W4-2 (the canonical berth moves).** A dock's (x, y) is its bay's canonical berth beside the head quay (Pravoka's
+  under the town's gate, one west of pass S1's dock); `berths` are the bay's other Water cells 4-adjacent to the quay
+  or the pier. The spots of kind `dock` follow (they are resolved from the dock); `pre-s1-sites.yaml` is untouched.
+  The old dock posts of ELF (`world_nw.dock_post`) and EARTH (`POST_OFF`) are gone: every harbour has two mooring posts
+  (non-blocking, on the water) at the ends of its mouth and, where a 3x2 box of open water fits within 4 cells of the
+  mouth, a moored fishing boat (non-blocking); Pravoka's two posts (act 1's pins) moved to its mouth's ends.
+- **D-W4-3 (land, a geometry decision).** The bays took land to 32,954 (< 33,000). The mainland `a1_ext` is grown one
+  step: its `grow` knob 6.5 (the preset) -> 7.5 (one cell of polygon growth; 7.0 gave 32,980). Land 33,005;
+  `LAND_TARGET` unchanged. (Growing act 1's two IsleFields changed nothing; WATER's IsleField would have worked but is
+  not the mainland; ELF's continent at 8.5 failed `straits`.)
+- **D-W4-4 (checks that read the dock).** `straits` measures a harbour's ship lane from the cell just off its mouth's
+  middle (`r["lane"]`; the bay, 3 wide with its pier, is narrower than a 3-cell lane by design; that cell is where the
+  dock's cove met the sea before R4); act 1's road-stub check counts the quay cells as marks (a quay is no road stub).
+  The composer adds every harbour cell to the content hooks' taken cells (EARTH's inlet tidy had filled the dwarves'
+  mouth and turned the bay into a lake), and the dwarves' bay sits one cell east so its mouth is 3 wide.
+- **D-W4-5 (exemptions).** Each harbour's quay cells beside its bay are exempt (added after the ring, at most 20 per
+  dock); every harbour cell is frozen against the jogs.
+- **D-W4-6 (owners).** A harbour's cells belong to its dock's region, and Pravoka's (act 1's hand harbour) claims its
+  whole kept rectangle for a1 (`owners.claim`): the bay changed the neck's landmass, so FIRE's field took three
+  walkable cells beside Pravoka's quay, and FIRE's `fir_ashlands` zone there raised the pirate stage to L4.0 with 0.63
+  wipes per run in `questCurve.test.ts` (S4's gold to +15.3 %). With the claim the zones round Pravoka are pass S1's
+  but the bay (now `a1_aldi`): no guardrail was relaxed and no grind re-fit (`grind-fit --check` OK).

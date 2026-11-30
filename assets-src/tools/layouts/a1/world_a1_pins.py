@@ -39,10 +39,11 @@ OBJECTS = [
     {"type": "deco", "name": "pravoka", "parts": [["town_pravoka_icon_0_0", "town_pravoka_icon_0_1", "town_pravoka_icon_0_2"], ["town_pravoka_icon_1_0", "town_pravoka_icon_1_1", "town_pravoka_icon_1_2"], ["town_pravoka_icon_2_0", "town_pravoka_icon_2_1", "town_pravoka_icon_2_2"]], "x": 57, "y": -13, "walk_cells": [[1, 2]], "collide": "alpha", "on_water": True},
     {"type": "deco", "name": "lighthouse", "parts": [["lighthouse_icon_0_0", "lighthouse_icon_0_1"], ["lighthouse_icon_1_0", "lighthouse_icon_1_1"], ["lighthouse_icon_2_0", "lighthouse_icon_2_1"]], "x": 65, "y": -15, "collide": "alpha"},
     {"type": "deco", "name": "cairn", "parts": [["boulder"]], "x": 53, "y": -15},
-    # PT-4 (docs/PLAYTEST_ELFHEIM_PLAN.md): Pravoka's berth, marked by two mooring posts in the water either side of
-    # the dock (non-blocking: the ship sails past them), beside the plank quay of TEMPLATE (rel (58, -9), (58, -8); pass S1)
-    {"type": "deco", "name": "pravoka_mooring", "parts": [["dock_post_icon_0_0"]], "x": 59, "y": -10, "on_water": True, "block": False},
-    {"type": "deco", "name": "pravoka_mooring", "parts": [["dock_post_icon_0_0"]], "x": 59, "y": -8, "on_water": True, "block": False},
+    # PT-4 (docs/PLAYTEST_ELFHEIM_PLAN.md): Pravoka's berth, marked by two mooring posts in the water (non-blocking:
+    # the ship sails past them); since PT3 R4 (docs/PLAYTEST_PT3_PLAN.md item 7) at the two ends of the harbour's mouth
+    # on the channel (x 59), as every harbour's posts (`world_harbours.content`)
+    {"type": "deco", "name": "pravoka_mooring", "parts": [["dock_post_icon_0_0"]], "x": 59, "y": -9, "on_water": True, "block": False},
+    {"type": "deco", "name": "pravoka_mooring", "parts": [["dock_post_icon_0_0"]], "x": 59, "y": -7, "on_water": True, "block": False},
 ]
 INSPECT = [
     {"x": 22, "y": -4, "text": ["Here lies Erdrick."]},
@@ -56,17 +57,21 @@ NPCS = [
     {"id": "bridge_worker_e", "sprite": "villager", "x": 3, "y": -14, "showIf": "INTRO_COMPLETE", "dialog": [{"condition": "BRIDGE_BUILT", "text": ["We worked by lantern three nights running. The King wanted you on your way.", "They say a harbour town lies east of the mainland's hills, under a lighthouse."]}, {"text": ["The King's orders: the north bridge before the harvest. Mind the scaffolding!"]}]},
 ]
 VEHICLES = [
-    {"type": "ship", "x": 59, "y": -9, "requiredFlag": "BIKKE_DEFEATED"},
+    {"type": "ship", "x": 58, "y": -9, "requiredFlag": "BIKKE_DEFEATED"},
 ]
-SPOTS = {"a1_s_cornelia": {"at": (0, 0), "kind": "land"}, "a1_s_temple": {"at": (-22, -39), "kind": "land"}, "a1_s_temple_road": {"at": (-22, -36), "kind": "land"}, "a1_s_bridge": {"at": (1, -13), "kind": "land"}, "a1_s_bridge_foot": {"at": (1, -14), "kind": "land"}, "a1_s_north_shore": {"at": (1, -19), "kind": "land"}, "a1_s_east": {"at": (20, -1), "kind": "land"}, "a1_s_matoya": {"at": (16, -45), "kind": "land"}, "a1_s_pravoka": {"at": (58, -10), "kind": "land"}, "a1_s_pravoka_ship": {"at": (59, -9), "kind": "dock"}, "a1_s_airship": {"at": (1, 0), "kind": "landing"}, "a1_s_airship_se": {"at": (2, 1), "kind": "landing"}, "a1_s_temple_airship": {"at": (-16, -33), "kind": "landing"}}
+SPOTS = {"a1_s_cornelia": {"at": (0, 0), "kind": "land"}, "a1_s_temple": {"at": (-22, -39), "kind": "land"}, "a1_s_temple_road": {"at": (-22, -36), "kind": "land"}, "a1_s_bridge": {"at": (1, -13), "kind": "land"}, "a1_s_bridge_foot": {"at": (1, -14), "kind": "land"}, "a1_s_north_shore": {"at": (1, -19), "kind": "land"}, "a1_s_east": {"at": (20, -1), "kind": "land"}, "a1_s_matoya": {"at": (16, -45), "kind": "land"}, "a1_s_pravoka": {"at": (58, -10), "kind": "land"}, "a1_s_pravoka_ship": {"at": (58, -9), "kind": "dock"}, "a1_s_pravoka_berth": {"at": (56, -9), "kind": "dock"}, "a1_s_airship": {"at": (1, 0), "kind": "landing"}, "a1_s_airship_se": {"at": (2, 1), "kind": "landing"}, "a1_s_temple_airship": {"at": (-16, -33), "kind": "landing"}}
 BRIDGE_PATCH = [(1, -17), (2, -17), (1, -16), (2, -16), (1, -15), (2, -15)]
 BRIDGE_GATE = (1, -15)
 BRIDGE_FOOT = (1, -14)
 NORTH_SHORE = (1, -19)
 JETTY = [(0, 7), (0, 8), (0, 9)]
 ALDI_SEED = (0, 10)
-PRAVOKA_DOCK = (59, -9)
-PRAVOKA_QUAY = [(58, -9), (58, -8)]      # PT-4: the plank quay beside the dock (TEMPLATE `=`)
+# PT3 R4: Pravoka's harbour (TEMPLATE, by hand; `world_harbours.HARBOURS`): the bay x 55-58, y -9..-7 open east on
+# the channel, the cobble quay round its head (x 54) and along the town's waterfront (y -10), the plank pier
+# PRAVOKA_QUAY into it from the head, the canonical berth PRAVOKA_DOCK under the town's gate (was (59, -9), its old
+# plank quay (58, -9), (58, -8) is bay now); (58, -6) is rock, the scarp's end, so the bay is closed on the south
+PRAVOKA_DOCK = (58, -9)
+PRAVOKA_QUAY = [(55, -8), (56, -8)]      # PT-4's plank quay; since PT3 R4 the harbour's pier (TEMPLATE `=`)
 CITY_ICON = [(-2, -4), (-2, -3), (-2, -2), (-2, -1), (-1, -4), (-1, -3), (-1, -2), (-1, -1), (0, -4), (0, -3), (0, -2), (0, -1), (1, -4), (1, -3), (1, -2), (1, -1), (2, -4), (2, -3), (2, -2), (2, -1)]
 PRAVOKA_ICON = [(57, -13), (57, -12), (57, -11), (58, -13), (58, -12), (58, -11), (59, -13), (59, -12), (59, -11)]
 TEMPLE_ICON = [(-23, -41), (-23, -40), (-22, -41), (-22, -40), (-21, -41), (-21, -40)]
@@ -152,11 +157,11 @@ TEMPLATE = (
     "                ##############.....,...fff###########################################mmmm.mmmoooooomm    ",
     "                ######################################mm#############################mmmm.mmmoooooo#     ",
     "                #####################################mmmm############################mmmm....oooooo#     ",
-    "                ####################################..≈≈mm###########################.mmm....oooooo#     ",
-    "                ####################################..≈≈≈mm##########################.......=oooooo#     ",
-    "                ################,,,,,###############..rrmmm##########################.......=oooooo#     ",
-    "               ###############.,,.,...,###...######..rrrmmmm#########################.......ooooooo#     ",
-    "               ##############.,,..,....,##...######..rrrmmmmm########################.mmmmmmooooooo#     ",
+    "                ####################################..≈≈mm###########################.mm:::..oooooo#     ",
+    "                ####################################..≈≈≈mm##########################...:oooooooooo#     ",
+    "                ################,,,,,###############..rrmmm##########################...:==oooooooo#     ",
+    "               ###############.,,.,...,###...######..rrrmmmm#########################...:oooooooooo#     ",
+    "               ##############.,,..,....,##...######..rrrmmmmm########################.mmmmmmmoooooo#     ",
     "               ##############,,...,.≈≈..##...#####..rrrmmmmmm#########################mmmmmm             ",
     "              ##############.,..≈≈,≈≈...,########..rrrr.....m###############################             ",
     "              ##############.,..≈..rr...,########..rr...,...m###############################             ",

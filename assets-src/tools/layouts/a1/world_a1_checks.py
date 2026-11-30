@@ -54,7 +54,8 @@ def stubs(g: np.ndarray, marks: list) -> list[tuple[int, int]]:
 
 def marks(meta: dict, trans: list[dict], gates: list[dict]) -> list[tuple[int, int]]:
     out = [(t["x"], t["y"]) for t in trans] + [(k["x"], k["y"]) for k in gates]
-    return out + [tuple(c) for c in meta["entrances"].values()] + [W(P.TOMB_END)]
+    harbour = [tuple(c) for r in meta.get("harbours") or () for c in r["quay"]]   # PT3 R4: a quay is no road stub
+    return out + [tuple(c) for c in meta["entrances"].values()] + [W(P.TOMB_END)] + harbour
 
 
 def pin_errors(g: np.ndarray, meta: dict) -> list[str]:

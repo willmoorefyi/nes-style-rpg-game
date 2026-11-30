@@ -2,13 +2,15 @@
 
 - R2: a ford planted on dry grass (no water on either pair of flanks) fails `fords`;
 - R3: a straight 2x20 rock rectangle planted on open grass fails `ranges` (its straight edges and its one width),
-  and the composed world's ranges pass.
+  and the composed world's ranges pass;
+- R4 (Rev 2.1): a dock berth facing another walking component fails `berths` (a synthetic two-island strait), the
+  same dock with its berth on its own island passes, and the composed world's berths pass.
 """
 from __future__ import annotations
 
 import numpy as np
 
-from worldgen import gates_fords, gates_ranges
+from worldgen import gates_berths, gates_fords, gates_ranges
 
 
 def _open(g: np.ndarray, w: int, h: int) -> tuple[int, int]:
@@ -35,3 +37,17 @@ def pt3_cases(g, meta, case) -> None:
     r = gates_ranges.ranges(h, zone, routes)
     case(f"ranges: the world's ranges pass; a straight 2x20 rectangle at ({x + 1}, {y + 1}) fails (edges and width)",
          ok and not r["ok"] and any(e["len"] == 20 for e in r["edges"]) and bool(r["widths"]), f"{r['why'][:1]}")
+    berth_case(g, meta, case)
+
+
+def berth_case(g, meta, case) -> None:
+    """R4: two islands across a 3-wide strait; dock d's canonical berth beside the west one."""
+    h = np.full((7, 9), "o")
+    h[2:5, 0:3], h[2:5, 6:9] = ".", "."
+    m = {"canal": [], "bridge": [], "docks": [{"id": "d", "x": 3, "y": 3, "berths": [[5, 3]]}]}
+    bad = gates_berths.berths(h, m, [], [])
+    m["docks"][0]["berths"] = [[3, 2]]
+    good = gates_berths.berths(h, m, [], [])
+    world = gates_berths.berths(g, meta, [], [])
+    case("berths: a berth facing another walking component fails; on its own island passes; the world passes",
+         not bad["ok"] and good["ok"] and world["ok"], f"{bad['why'][:1]} {world['why'][:1]}")

@@ -8,7 +8,7 @@ EARTH content (`world_earth.py`, `earth/world_earth_sites.py`) ported onto the g
   gate, the copse in the art's empty top-right cell (OW-2), and the seeded copses, bushes and stones round it
   (`world_dress.scatter`, today's seed);
 - the windmill on the rise north-west of Melmond, the rotted shrine in the badlands south-east of the Cavern (its
-  south row inspected, today's text), the dwarves' mooring post by the landing; each placed at today's offset from
+  south row inspected, today's text); each placed at today's offset from
   its site on the nearest cells that fit;
 - the canal patch dressing: the stone-banked water (`art_ground: "~"`) and a culvert arch over each mouth (FX-D, R);
 - the zones, same ids and rosters as today (`world_earth_sites.TABLES`, `NAMES`): `ert_isthmus` (the dwarves'
@@ -54,7 +54,7 @@ MOUTHS = {"ert_dwarf": 1, "ert_giant": 0, "ert_giant_west": 1, "ert_sarda": 1, "
 # art's south wall, then west under the wall to the giant's east mouth, and south-west to the Cavern's mouth
 SIGN_OFF = (-1, 2)                               # QW: the signpost south-west of the gate, above the track
 ROAD_CHAINS = (("ert_melmond", (0, 3)), ((0, 3), (-8, 3), "ert_giant"), ((0, 3), "ert_earth_cave"))
-WINDMILL_OFF, SHRINE_OFF, POST_OFF = (-7, -9), (5, 5), (-1, 2)   # today's offsets from Melmond, the Cavern, the dock
+WINDMILL_OFF, SHRINE_OFF = (-7, -9), (5, 5)   # today's offsets from Melmond, the Cavern
 
 
 def _door(ents: dict, doors: dict, e: str) -> tuple[int, int]:
@@ -111,11 +111,7 @@ def objects(g: np.ndarray, ents: dict, doors: dict, docks: dict, taken: set) -> 
     sx, sy = _fit(g, (cx + SHRINE_OFF[0], cy + SHRINE_OFF[1]), 2, 2, taken, shrine_ok)
     out.append(_deco("shrine", sx, sy, collide="alpha"))
     insp += [{"x": sx + i, "y": sy + 1, "text": list(T.SHRINE_TEXT)} for i in (0, 1)]
-    ddx, ddy = docks["ert_dwarf"]
-    shore = lambda x, y: g[y, x] not in BLOCK and g[y, x] != "=" and any(  # noqa: E731
-        g[y + b, x + a] == "o" for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-    px, py = _fit(g, (ddx + POST_OFF[0], ddy + POST_OFF[1]), 1, 1, {(ddx, ddy)}, shore, reach=4)
-    out.append(_deco("dock_post", px, py, collide="alpha"))
+    # PT3 R4: the dwarves' mooring posts are their harbour's (`world_harbours.content`)
     return out, insp
 
 

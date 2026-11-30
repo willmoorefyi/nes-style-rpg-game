@@ -95,7 +95,9 @@ def spots() -> list[SpotDef]:
 def spec() -> RegionSpec:
     return RegionSpec(
         region="a1",
-        continents=[Continent("a1_ext", "a1", EXT_A1, fjord=1.0), Continent("a1_duergar_east", "a1", DUERGAR_EAST)],
+        # PT3 R4 (D-W4-3): the mainland grown one step (1 cell, preset 6.5 -> 7.5) for the harbours' bays (land >= 33,000)
+        continents=[Continent("a1_ext", "a1", EXT_A1, fjord=1.0, knobs={"grow": 7.5}),
+                    Continent("a1_duergar_east", "a1", DUERGAR_EAST)],
         ridges=list(RIDGES),
         barriers=[Barrier("spine", tuple(P.SPINE), base=1.6, rn=0.8, warped=False)],
         ranges=[S.Range(n, tuple(tuple(ln) for ln in lines)) for n, lines in P.A1_RANGES.items()],   # PT3 R3

@@ -21,6 +21,7 @@ const map = parse(readFileSync(join(root, 'assets/maps/ai/overworld.yaml'), 'utf
 const raw = parse(readFileSync(join(root, 'assets-src/maps/overworld.yaml'), 'utf-8')) as {
   ground: string; objects: Array<{ type: string; x: number; y: number; parts?: Array<Array<string | null>> }>;
   regions?: Record<string, { land?: Array<[number, number, number, number]> }>;
+  world?: { harbours?: Array<{ quay: [number, number][]; pier: [number, number][] }> };
 };
 const source = raw;
 const ground = raw.ground.trimEnd().split('\n');
@@ -123,7 +124,9 @@ const passW = (parse(readFileSync(join(root, 'tests/fixtures/passW/overworld.yam
   .ground.trimEnd().split('\n');
 const eastBridge: Cell[] = [];
 for (let y = 99; y <= 122; y++) for (let x = 100; x <= 118; x++) if (passW[y][x] === '=') eastBridge.push([x + 54, y + 44]);
-const roadCell = (x: number, y: number) => terrain(x, y) === ROAD || terrain(x, y) === BRIDGE;
+/** PT3 R4: a harbour's cobble quay and plank pier compile to road and bridge, but are no part of the road network */
+const harbourCells = new Set((raw.world?.harbours ?? []).flatMap((h) => [...h.quay, ...h.pier]).map(([x, y]) => `${x},${y}`));
+const roadCell = (x: number, y: number) => (terrain(x, y) === ROAD || terrain(x, y) === BRIDGE) && !harbourCells.has(`${x},${y}`);
 /** The pier's end: the one inspect cell that talks of the pier (on the water just off the jetty). */
 const pier = (): Cell => {
   const e = (map.inspect ?? []).filter((i) => (i.text as string[]).some((l) => /pier/i.test(l)));

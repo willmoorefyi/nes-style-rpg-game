@@ -79,6 +79,10 @@ export function validateQuestMapFields(m: Obj): void {
   list('MapData.docks', m.docks, (p, d) => {
     want(`${p}.id`, d.id, 'string'); want(`${p}.x`, d.x, 'number'); want(`${p}.y`, d.y, 'number');
     want(`${p}.basin`, d.basin, 'string');
+    if (d.berths !== undefined) {           // PT3 R4: a harbour's other berths
+      want(`${p}.berths`, d.berths, 'array');
+      (d.berths as unknown[]).forEach((c, i) => cell(`${p}.berths[${i}]`, c));
+    }
   });
   list('MapData.patches', m.patches, (p, d) => {
     want(`${p}.id`, d.id, 'string'); want(`${p}.flag`, d.flag, 'string'); want(`${p}.terrain`, d.terrain, 'number');

@@ -27,13 +27,14 @@ import numpy as np  # noqa: E402
 import world_balance  # noqa: E402
 import world_checks as WC2  # noqa: E402
 import world_content as RC  # noqa: E402
+import world_harbours as WH  # noqa: E402
 import world_specs  # noqa: E402
 import world_source as SRC  # noqa: E402
 from a1 import world_a1_checks as A1C  # noqa: E402
 from a1 import world_a1_pins as P  # noqa: E402
 from world_api import (BARRIERS, CANOE_BARRIERS, DOCKS_ALLOWED, EXEMPT_CAP, G2_MIN, LAND_TARGET,  # noqa: E402
                           NORTH_REGIONS, REGIONS, SEA_CLASS, SEAM_MARGIN, TAIGA_MIN)
-from worldgen import (bundle, compose, gates, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_ranges,  # noqa: E402
+from worldgen import (bundle, compose, gates, gates_berths, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_ranges,  # noqa: E402
                       gates_reach, gates_route, gates_wrap,
                       hikes, metrics, owners, prewalk, spots)
 from world_specs.common import hike  # noqa: E402
@@ -41,7 +42,7 @@ from worldgen import spec as S  # noqa: E402
 
 CHECKS = ("world", "basins", "docks", "walls", "barriers", "routes", "north", "landings", "straits", "prewalk", "act1",
           "walks", "detours", "pins", "coverage", "canoe_gates", "gorges", "relations", "duergar_south", "hikes",
-          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches", "fords", "ranges")  # ranges: PT3 R3; fords: PT3 R2; ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
+          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches", "fords", "ranges", "berths")  # berths: PT3 R4 (Rev 2.1); ranges: PT3 R3; fords: PT3 R2; ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
                                          # declared records only; taiga_share: NW2-T (D-NW2-8)
 
 
@@ -50,18 +51,19 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
     raster (`regions.<r>.raster`, 3.4) and the walls' and barriers' minimal cuts (`world.cuts`, 3.8)."""
     b = bundle.merge(world_specs.load())
     door_off, ent_map = SRC.doors()
-    g, meta = compose.compose(b, preset, seed, door_off, REGIONS, tuple(P.ENTRANCES))
+    g, meta = compose.compose(b, preset, seed, door_off, REGIONS, tuple(P.ENTRANCES), WH.HARBOURS)  # PT3 R4
     meta["ford_exempt"] = ford_exempt(meta)
     trans = SRC.transitions(b.sites)
     blocked = {(t["x"], t["y"]) for t in trans} | {(k["x"], k["y"]) for k in SRC.gates()}
     blocked |= {tuple(v) for v in meta["entrances"].values()}
     docks = {d["id"]: (d["x"], d["y"]) for d in meta["docks"]}
     # NW-R: each region's own content, in REGIONS order (it may stamp its own cells first; world_content)
-    rc = RC.merge(g, meta, RC.Ctx(door_off, b, trans, frozenset(blocked | set(docks.values()))))
+    harb = {tuple(c) for r in meta["harbours"] for c in r["cells"]}   # PT3 R4: no region edits a harbour
+    rc = RC.merge(g, meta, RC.Ctx(door_off, b, trans, frozenset(blocked | set(docks.values()) | harb)))
     sdefs = {d.name: d for d in b.spots}              # NW2 (7): the hike pass, after the content, before the spots
     hk = hikes.apply(g, meta, b, hike(), {r.site: spots.target(sdefs[r.landing], b.sites, docks) for r in b.hikes})
     objs, insp = SRC.act1_content(meta["keep"])
-    objs, insp = objs + rc["objects"], insp + rc["inspect"]
+    objs, insp = objs + rc["objects"] + WH.content(g, meta, set(blocked)), insp + rc["inspect"]   # PT3 R4: harbours
     people = {(n["x"], n["y"]) for n in rc["npcs"]}
     sp, sp_err = spots.resolve(g, b.spots, b.sites, docks, blocked, SRC.covered(objs) | people)
     doc = SRC.document(g, meta, trans, objs, insp, sp, rc)
@@ -107,12 +109,13 @@ def run_checks(g, meta, b, doc, ent_map, sp, sp_err, blocked) -> dict:
             "wrap": gates_wrap.wrap_check(g, meta, SEAM_MARGIN),   # WR: the torus (docs/WORLD_WRAP_PLAN.md 6.1)
             "ff1_legs": gates_ff1.ff1_legs(g, meta, doc["transitions"]),
             "approaches": gates_route.approaches(g, meta, b, doc["transitions"]),   # pass S1 5.3.5 (D-S13)
-            "fords": gates_fords.fords(g, meta), "ranges": gates_ranges.ranges(g, meta["range_zone"], gates_ranges.route_cells(meta))}
+            "fords": gates_fords.fords(g, meta), "ranges": gates_ranges.ranges(g, meta["range_zone"], gates_ranges.route_cells(meta)),
+            "berths": gates_berths.berths(g, meta, doc["transitions"], SRC.gates())}
 
 
 def ford_exempt(meta: dict) -> list[tuple[int, int]]:
     """PT3 R2: the `=` cells the `fords` line exempts, sorted: the act-1 bridge patch, jetty, footbridges and Pravoka's
-    quay (pins), and the harbour piers the stamp lists in `meta["piers"]` (R4)."""
+    quay (pins: since R4 its pier), and the harbour piers the stamp lists in `meta["piers"]` (R4)."""
     pins = P.BRIDGE_PATCH + P.JETTY + P.FOOTBRIDGE + [P.CITY_FOOTBRIDGE] + P.PRAVOKA_QUAY
     return sorted({tuple(int(v) for v in S.world(q)) for q in pins} | {tuple(c) for c in meta["piers"]})
 

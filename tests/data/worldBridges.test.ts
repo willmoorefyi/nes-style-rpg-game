@@ -98,16 +98,20 @@ describe("PT-4: Pravoka's berth is marked (docs/PLAYTEST_ELFHEIM_PLAN.md)", () =
   const g = WorldGrid.of(src, { bridge: true });
   const dock = (src.docks ?? []).find((d) => d.id === 'a1_pravoka')!;
 
-  it('a plank quay runs along the shore beside the dock, a pier between the arrival and the sea', () => {
+  // PT3 R4 (docs/PLAYTEST_PT3_PLAN.md item 7): the berth is the harbour bay's canonical one, under the town's gate;
+  // PT-4's plank quay became the harbour's pier, from the head quay into the bay (two cells west of the berth, a row
+  // down), and the posts mark the two ends of the bay's mouth on the channel
+  it('a plank pier runs from the harbour quay into the bay beside the berth', () => {
     expect(g.water(dock.x, dock.y)).toBe(true);
-    expect([[-1, 0], [-1, 1]].map(([dx, dy]) => g.at(dock.x + dx, dock.y + dy))).toEqual(['=', '=']);
-    const comp = bridges(g).find((c) => c.some((q) => q.x === dock.x - 1 && q.y === dock.y))!;
+    expect([[-3, 1], [-2, 1]].map(([dx, dy]) => g.at(dock.x + dx, dock.y + dy))).toEqual(['=', '=']);
+    expect(g.at(dock.x - 4, dock.y + 1)).toBe(':');
+    const comp = bridges(g).find((c) => c.some((q) => q.x === dock.x - 2 && q.y === dock.y + 1))!;
     expect(classify(g, comp)).toBe('pier');
   });
 
-  it('two mooring posts stand in the water either side of the berth, letting the ship through', () => {
+  it('two mooring posts stand in the water at the ends of the bay\'s mouth, letting the ship through', () => {
     const posts = src.objects.filter((o) => o.name === 'pravoka_mooring');
-    expect(posts.map((o) => [o.x - dock.x, o.y - dock.y]).sort()).toEqual([[0, -1], [0, 1]]);
+    expect(posts.map((o) => [o.x - dock.x, o.y - dock.y]).sort()).toEqual([[1, 0], [1, 2]]);
     for (const o of posts) {
       expect(o).toMatchObject({ on_water: true, block: false, parts: [['dock_post_icon_0_0']] });
       expect(g.water(o.x, o.y)).toBe(true);

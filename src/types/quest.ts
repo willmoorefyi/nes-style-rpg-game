@@ -34,6 +34,9 @@ export interface Dock {
   y: number;
   /** The basin the dock lies in (the composer's basin seeds, `world.basins`: `aldi` or `ocean`). */
   basin: string;
+  /** PT3 R4: the harbour's other berths (Water cells along its quay and pier); (x, y) is the canonical berth, where
+   *  the ship is parked and every verifier reader looks. Only the disembark rule reads these (fieldRules.dockFor). */
+  berths?: [number, number][];
 }
 
 /** Cells that hurt each living member by `damage` per walking step, never below 1 HP (W1-B). */

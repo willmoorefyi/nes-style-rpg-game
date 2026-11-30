@@ -241,7 +241,7 @@ def _lane(h, a, b) -> bool:
 
 def straits(g, meta) -> dict:
     """All on but the canal (the canal's lane with it on): each WORLD 2.6 ship lane is >= 3 Water cells wide."""
-    D = {d["id"]: d for d in meta["docks"]}
+    D = {d["id"]: d for d in meta["docks"]} | {r["dock"]: r["lane"] for r in meta.get("harbours") or ()}  # PT3 R4
     hs = {False: with_patches(g, meta, True, False), True: with_patches(g, meta, True, True)}
     res = {name: _lane(hs[canal], D[a], D[b]) for name, a, b, canal in STRAITS}
     why = [f"lane {n} ({a} {cells(meta, [(D[a]['x'], D[a]['y'])])} to {b}) is under {STRAIT_W} Water cells wide"
