@@ -378,6 +378,9 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
   model's tours and explorations ignore gates, so no stage's figures moved.
 - D-PT3R-23: `nonLoadBearing` rows added: cornelia-castle [40, 23] (S0), western-keep-2f [4, 5] and [29, 5] (S6),
   marsh-cave-b3 [26, 17] (S5), dwarf-hall [38, 17] and [38, 18] (S10). The Elfheim door is load-bearing (GT-10).
+- Gates at b3f40d7a: `quest --strict --mutate --jobs 4`: 123 jobs on 4 workers, wall 2524 s, cache stored
+  e07da04a604a, `mutations: OK (68 gate rows; 120 elements, each removal reported)`, none uncaught; `quest --strict`
+  OK (937,959 states); `travel` 80 / 80; `grind-fit --check` OK; `test:fast` 530 files (2 failures fixed above).
 - Scenarios: `pt3_castle_treasury` (+ `_key`), `pt3_marsh_b3_room` (+ `_key`), `pt3_elfheim_vault_key`,
   `pt3_keep_niches_key`, `pt3_dwarf_strongroom_key`.
 
