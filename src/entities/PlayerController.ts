@@ -57,6 +57,8 @@ export class PlayerController {
   /** The Walk speed boost (src/core/Boosts.ts): multiplies the step speed on foot, by ship and by canoe; never the
    *  airship's, which has its own fixed speed (AirshipMode.AIRSHIP_SPEED; user ruling 2026-11-22). */
   speedBoost = 1;
+  /** PT3-R1 (no bounce): asked before a step starts; true refuses it in place (the hero only turns to face the cell). */
+  moveGuard: ((to: { x: number; y: number }) => boolean) | null = null;
 
   constructor(config: PlayerControllerConfig) {
     this.tileX = config.startX;
@@ -137,7 +139,7 @@ export class PlayerController {
       this.animation.setDirection(dir);
       const { dx, dy } = DIRECTION_VECTORS[dir];
       const next = this.collisionMap.wrapCell(this.tileX + dx, this.tileY + dy); // WR: canonical (null off a flat map)
-      if (next && this.canMoveTo(next.x, next.y)) {
+      if (next && this.canMoveTo(next.x, next.y) && !this.moveGuard?.(next)) {
         this.targetX = this.tileX + dx;
         this.targetY = this.tileY + dy;
         this.state = 'moving';

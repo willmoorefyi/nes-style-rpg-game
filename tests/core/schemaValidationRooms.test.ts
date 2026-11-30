@@ -51,7 +51,7 @@ describe('validateRooms', () => {
 
   it('refuses overlapping rooms and duplicate ids', () => {
     expect(check([ok, { id: 'b', rects: [[3, 2, 4, 2]], doors: [{ x: 4, y: 3 }] }])).toThrow(/overlap/);
-    expect(check([ok, { id: 'b', rects: [[7, 1, 8, 2]], doors: [{ x: 2, y: 3 }] }])).toThrow(/overlap/);
+    expect(check([ok, { id: 'b', rects: [[0, 4, 4, 4]], doors: [{ x: 2, y: 3 }] }])).toThrow(/overlap/);
     expect(check([ok, { ...ok, rects: [[7, 1, 8, 2]], doors: [{ x: 7, y: 3 }] }])).toThrow(/duplicate/);
   });
 

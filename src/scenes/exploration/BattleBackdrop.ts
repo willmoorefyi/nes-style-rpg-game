@@ -1,4 +1,7 @@
 import type { MapData } from '../../types/index.js';
+import { TerrainType } from '../../types/index.js';
+import type { CollisionMap } from '../../rendering/CollisionMap.js';
+import { battleBackgroundPath } from '../../rendering/BattleBackground.js';
 import type { TilePos } from './FieldTiles.js';
 
 /** A map's `battleBackgrounds` table (possibly missing). */
@@ -44,4 +47,14 @@ export function battleBackdropId(
     if (id) return id;
   }
   return (terrain && cfg.terrain?.[terrain]) || cfg.default;
+}
+
+/** The staged background path for a battle the field starts at `pos` (ExplorationScene): the terrain from the
+ *  collision map, the zone from `zoneAt`, then battleBackdropId; undefined when the map has no table. */
+export function fieldBattleBackground(cfg: BattleBackdropConfig, collision: CollisionMap | null, pos: TilePos | null,
+  zoneAt: (x: number, y: number) => string | null): string | undefined {
+  const terrainAt = (x: number, y: number): string | undefined =>
+    collision ? TerrainType[collision.getTerrainType(x, y)] : undefined;
+  const id = battleBackdropId(cfg, pos, terrainAt, pos ? zoneAt(pos.x, pos.y) : null);
+  return id ? battleBackgroundPath(id) : undefined;
 }

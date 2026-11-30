@@ -92,7 +92,7 @@ describe('FieldRooms (the view)', () => {
     const { chest, guard, ambient } = setup();
     expect(chest.sprite.visible).toBe(false);
     expect(guard.sprite.visible).toBe(true);
-    const hidden = ambient.setHidden.mock.calls.at(-1)![0] as (x: number, y: number) => boolean;
+    const hidden = ambient.setHidden.mock.calls.slice(-1)[0][0] as (x: number, y: number) => boolean;
     expect(hidden(2, 2)).toBe(true);                  // a flame inside the room is hidden from outside
     expect(hidden(9, 5)).toBe(false);
   });
@@ -109,7 +109,7 @@ describe('FieldRooms (the view)', () => {
     expect(rooms.maskZIndex).toBeGreaterThan(aboveZIndex(map()));
     expect(chest.sprite.visible).toBe(true);
     expect(guard.sprite.visible).toBe(false);
-    const hidden = ambient.setHidden.mock.calls.at(-1)![0] as (x: number, y: number) => boolean;
+    const hidden = ambient.setHidden.mock.calls.slice(-1)[0][0] as (x: number, y: number) => boolean;
     expect(hidden(9, 5)).toBe(true);
     expect(hidden(4, 3)).toBe(false);
   });

@@ -31,8 +31,9 @@ function makeGame() {
   return game;
 }
 
-let start: ReturnType<typeof vi.spyOn>;
-beforeEach(() => { start = vi.spyOn(DialogManager.prototype, 'start').mockImplementation(() => {}); });
+const spyStart = () => vi.spyOn(DialogManager.prototype, 'start').mockImplementation(() => {});
+let start: ReturnType<typeof spyStart>;
+beforeEach(() => { start = spyStart(); });
 afterEach(() => { vi.restoreAllMocks(); });
 
 async function scene() {

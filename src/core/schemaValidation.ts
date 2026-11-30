@@ -5,6 +5,7 @@ import { validateEnemyAttack } from './schemaValidationFx.js';
 import { validateEnemyRoster } from './enemyRosterValidation.js';
 import { validateQuestMapFields } from './schemaValidationQuest.js';
 import { validateAmbient } from './schemaValidationAmbient.js';
+import { validateRooms } from './schemaValidationRooms.js';
 
 export class ValidationError extends Error {
   constructor(message: string) {
@@ -288,7 +289,7 @@ export function validateMapData(data: unknown): MapData {
   }
   validateQuestMapFields(data);
   if (data.ambient !== undefined) validateAmbient(data.ambient, data.width as number, data.height as number);
-  
+  if (data.rooms !== undefined) validateRooms(data.rooms, data.width as number, data.height as number, data.collision as number[]);
   return data as unknown as MapData;
 }
 

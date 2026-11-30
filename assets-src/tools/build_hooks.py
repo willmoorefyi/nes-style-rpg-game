@@ -10,6 +10,7 @@ W1-0b declared the four signatures; W1-C1 calls them from `build_map.py`; W1-C2 
   patched map round the patch, so no seam at its edge), into
   `<out_dir>/<map_id>/patch_<pid>.png`. The image covers the bounding box of the patch's cells, from its top-left
   cell, and is opaque exactly on the patch cells. It must run after `build_map.write`, which clears the folder;
+- `bake_rooms` (PT3-R1) writes each room's roof overlay and its doors' frames (`rooms_bake.py`), after `bake_patches`;
 - `region_checks` runs a world region's own map checks (`map_checks_region.py`) on its raster; with `region` None
   nothing (the world-level checks are the composer's, `layouts/world.py`; sealed edges, art coverage and the
   unreachable cells are map_checks.run's, on the compiled map);
@@ -48,6 +49,9 @@ def passthrough(src: dict, out: dict) -> None:
             out[k] = src[k]
     if src.get("ambient"):
         out["ambient"] = ambient(src["ambient"], out["width"], out["height"])
+    if src.get("rooms"):                              # PT3-R1: rooms with doors (rooms_bake.py)
+        import rooms_bake  # noqa: PLC0415
+        rooms_bake.passthrough(src, out)
     patches = src.get("patches") or []
     if not patches:
         return
@@ -137,6 +141,15 @@ def bake_patches(map_id: str, src: dict, grid: "Grid", kit: "Kit", out_dir: Path
         written.append(path.resolve().relative_to(BM.ROOT).as_posix() if path.resolve().is_relative_to(BM.ROOT)
                        else path.resolve().as_posix())
     return written
+
+
+def bake_rooms(map_id: str, src: dict, kit: "Kit", out_dir: Path) -> list[str]:
+    """PT3-R1: each room's roof overlay and its doors' frames (rooms_bake.bake); [] for a map without rooms. Runs
+    after `build_map.write` cleared the folder, like `bake_patches`."""
+    if not src.get("rooms"):
+        return []
+    import rooms_bake  # noqa: PLC0415
+    return rooms_bake.bake(map_id, src, kit, out_dir)
 
 
 def patch_errors(src: dict, out_dir: Path) -> list[str]:
