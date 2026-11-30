@@ -12,6 +12,21 @@ export interface TickSubject {
   setHp(hp: number): void;
   /** Message suffix when poison kills ("defeated!" for enemies, "fell!" for the party). */
   fallText: string;
+  /** A party member: the NES hero recovery rolls (pass CG-1, N4). */
+  isParty?: boolean;
+}
+
+/** Pass CG-1 (N4; DIS `Battle_PlayerTryUnstun`): a paralysed hero recovers with 25 % on each of its turns. */
+export const HERO_UNSTUN_CHANCE = 0.25;
+
+/**
+ * Whether a helpless actor shakes it off after its lost turn. Heroes use the NES rolls (DIS `Battle_PlayerTryWakeup`,
+ * `TryUnstun`): asleep, wakes if rand(0..80) < max HP; paralysed, 25 %. Enemies keep the current-HP roll (the NES
+ * enemy sleep always wakes at once, a bug: D-CG2).
+ */
+function recovers(s: TickSubject, rng: () => number): boolean {
+  if (!s.isParty) return rollWake(s.getHp(), rng);
+  return s.tracker.has('sleep') ? rollWake(s.maxHp, rng) : rng() < HERO_UNSTUN_CHANCE;
 }
 
 /**
@@ -61,7 +76,7 @@ export function startTurn(s: TickSubject, rng: () => number, say: (text: string)
   if (result.skipTurn) {
     const helpless = s.tracker.isHelpless();
     say(`${s.name} is ${s.tracker.has('sleep') ? 'asleep' : 'stunned'}!`);
-    if (helpless && rollWake(s.getHp(), rng)) {
+    if (helpless && recovers(s, rng)) {
       s.tracker.remove('sleep');
       s.tracker.remove('stun');
       say(`${s.name} wakes up!`);

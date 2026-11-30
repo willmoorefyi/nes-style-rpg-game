@@ -1,5 +1,8 @@
 export type StatusEffect = 'poison' | 'stun' | 'sleep' | 'blind' | 'silence' | 'death' | 'stone' | 'fear';
 
+/** The ailments that outlast a battle, by FF1's priority (DIS `lut_AilmentIbToOb`). */
+export const OUT_OF_BATTLE: readonly StatusEffect[] = ['death', 'stone', 'poison'];
+
 export class StatusTracker {
   private effects = new Map<StatusEffect, number>();
 
@@ -22,6 +25,23 @@ export class StatusTracker {
 
   clear(): void {
     this.effects.clear();
+  }
+
+  /**
+   * Pass CG-1 (NES FF1, DIS `ConvertIBAilmentToOB`): out of battle a character holds one ailment, dead > stone >
+   * poison; sleep, paralysis, mute, dark, fear and confusion end with the battle. `knockedOut` (0 HP) counts as dead,
+   * so such a member keeps no other ailment. Called at battle end and on save load only (a mid-battle dispel calls
+   * `Character.clearBattleState`, which leaves ailments alone).
+   */
+  leaveBattle(knockedOut = false): void {
+    if (knockedOut) {
+      this.effects.delete('stone');
+      this.effects.delete('poison');
+    }
+    const kept = OUT_OF_BATTLE.find((e) => this.effects.has(e));
+    const duration = kept ? this.effects.get(kept)! : 0;
+    this.effects.clear();
+    if (kept) this.effects.set(kept, duration);
   }
 
   getAll(): Array<{ effect: StatusEffect; remainingTurns: number }> {

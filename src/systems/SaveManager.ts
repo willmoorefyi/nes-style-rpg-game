@@ -165,8 +165,10 @@ export class SaveManager {
       }
       const { data, vehicles, moved } = resetSave({ ...retired.data,
         vehicles: v1 ? [] : savedVehicles(stored.vehicles) });
+      const party = PartyManager.fromJSON(data.party);
+      for (const m of party.all) m.statusTracker.leaveBattle(m.currentHp <= 0);   // pass CG-1: a pre-CG save never loads asleep
       return {
-        party: PartyManager.fromJSON(data.party),
+        party,
         inventory: Inventory.fromJSON(data.inventory),
         flags: GameFlags.fromJSON(data.flags),
         currentMap: data.currentMap,

@@ -453,7 +453,7 @@ export class BattleStateMachine {
         getHp: () => enemy.currentHp, setHp: (hp) => setEnemyHp(enemy, hp) } : null;
     }
     const char = this.getPartyMember(id);
-    return char ? { name: char.name, maxHp: char.maxHp, tracker: char.statusTracker, fallText: 'fell!',
+    return char ? { name: char.name, maxHp: char.maxHp, tracker: char.statusTracker, fallText: 'fell!', isParty: true,
       getHp: () => char.currentHp, setHp: (hp) => { char.currentHp = hp; } } : null;
   }
 
@@ -511,6 +511,8 @@ export class BattleStateMachine {
       this.messages.push({ text: 'Invalid target.' });
       return;
     }
+    const user = this.getPartyMember(cmd.actorId);   // pass CG-1: MUTE blocks Item (NES FF1)
+    if (user?.statusTracker.has('silence')) return void this.messages.push({ text: `${user.name} is silenced!` });
     const result = ItemEffects.applyItemEffect(cmd.itemId, target, this.inventory);
     // battle lines end in "!" (B4): "W.MAG recovers 30 HP!", "FGHTR is revived!"
     this.messages.push({ text: /[.!?]$/.test(result.message) ? result.message : `${result.message}!` });
@@ -569,5 +571,6 @@ export class BattleStateMachine {
       if (outcome === 'defeat') this.messages = [{ text: 'Game Over...' }];
     }
     for (const char of this.party) char.clearBattleState();
+    for (const char of this.party) char.statusTracker.leaveBattle(char.currentHp <= 0);   // pass CG-1 (NES)
   }
 }

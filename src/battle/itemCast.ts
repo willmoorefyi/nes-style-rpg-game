@@ -29,14 +29,15 @@ export function wornCastCommand(actorId: string, item: ItemData, spell: SpellDat
 type Say = (text: string) => void;
 
 /**
- * Whether silence stops this cast (B8: a silenced caster loses the turn and spends nothing). An item cast is never
- * stopped by silence (FF1), but stops when the actor no longer wears the item.
+ * Whether silence stops this cast (B8: a silenced caster loses the turn and spends nothing). Pass CG-1 (NES FF1, MECH:
+ * "MUTE status prevents Item and Drink as well"): an item cast is stopped by silence too, and by the actor no longer
+ * wearing the item.
  */
 export function silenceStops(caster: Character | EnemyInstance, name: string, cmd: BattleCommand, isEnemy: boolean, say: Say): boolean {
   if (!isEnemy && cmd.viaItem) {
     const worn = wornSpellItems(caster as Character).some((i) => i.id === cmd.viaItem);
     if (!worn) say(`${name} no longer wears the ${ItemRegistry.getItem(cmd.viaItem)?.name ?? cmd.viaItem}!`);
-    return !worn;
+    if (!worn) return true;
   }
   const status = isEnemy ? (caster as EnemyInstance).status : (caster as Character).statusTracker;
   if (!status.has('silence')) return false;

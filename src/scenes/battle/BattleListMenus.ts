@@ -38,6 +38,7 @@ const battleUsable = (id: string): boolean => ItemRegistry.getItem(id)?.type ===
  * actor wears an item that casts a spell (pass EQ 7.3).
  */
 export function canOpenItems(inventory: Inventory | undefined, reserved: (id: string) => number, actor?: Character): boolean {
+  if (actor?.statusTracker.has('silence')) return false;   // pass CG-1: MUTE blocks the Item command (NES FF1)
   if (actor && wornSpellItems(actor).length > 0) return true;
   return !!inventory && inventory.getAll().some(e => e.quantity - reserved(e.itemId) > 0 && battleUsable(e.itemId));
 }
