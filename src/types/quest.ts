@@ -73,6 +73,8 @@ export interface MapWorld {
   basins?: Record<string, CellXY>;
   /** The composer's wall and barrier cuts by name (the mutation rows GT-13 / GT-35). */
   cuts?: Record<string, CellXY[]>;
+  /** PT3 R2: the bridge cells the composer's `fords` line exempts (pinned bridges, jetty, quay, harbour piers). */
+  fordExempt?: CellXY[];
 }
 
 /** The kinds of a spot: a walkable cell, a Water cell (a parked ship), a cell the airship lands on. */

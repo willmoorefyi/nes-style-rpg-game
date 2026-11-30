@@ -18,7 +18,8 @@ document), and every exported cut opens the leak its gate prevents.
   it (a stage's own entrances as starts) and fails the corrected prewalk with `S4 elf_elfheim` and a blocking cell;
 - `world.cuts`: each wall's cut opened to Water joins aldi and ocean; each barrier's opened to grass joins its seeds;
 - pass S1: `ff1_legs` fails an enforced leg outside its window; `approaches` fails a missed window, the wrong side and
-  a barrier that does not force the detour (checks 1, 3, 4 of STEPS_FF1_PLAN 5.3.5).
+  a barrier that does not force the detour (checks 1, 3, 4 of STEPS_FF1_PLAN 5.3.5);
+- PT3 R2: a ford planted on dry grass (no water on either pair of flanks) fails `fords`.
 """
 from __future__ import annotations
 
@@ -31,7 +32,7 @@ import numpy as np
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(TOOLS / "layouts"))
-from worldgen import bundle, gates, gates_canoe, gates_hike, gates_reach, prewalk  # noqa: E402
+from worldgen import bundle, gates, gates_canoe, gates_fords, gates_hike, gates_reach, prewalk  # noqa: E402
 from worldgen.geom import raster_line  # noqa: E402
 from world_api import CANOE_BARRIERS, DOCKS_ALLOWED, NORTH_REGIONS  # noqa: E402
 
@@ -234,6 +235,11 @@ def nw2_cases(g, meta, b, doc, ent_map, case) -> None:
     case("a `spot:` barrier seed resolves (crescent_ring from fir_s_crescent holds on foot, with a cut)",
          r["ok"] and not r["crescent_ring_foot"] and bool(r["cuts"]["crescent_ring"]),
          f"cut {len(r['cuts']['crescent_ring'])}")
+    dry = (g == ".") & np.logical_and.reduce([np.roll(g, s, a) == "." for s in (1, -1) for a in (0, 1)])
+    (y, x), h = map(int, np.argwhere(dry)[0]), g.copy()  # PT3 R2: a ford planted on dry grass fails `fords`
+    h[y, x] = "="
+    r = gates_fords.fords(h, meta)
+    case(f"fords: a dry-flanked ford at ({x}, {y}) fails", not r["ok"] and r["bad"] == [(x, y)], f"{r['why'][:1]}")
     from worldgen.selftest_route import approach_cases, ff1_case
     ff1_case(g, meta, doc, case)
     approach_cases(g, meta, b, doc, case)

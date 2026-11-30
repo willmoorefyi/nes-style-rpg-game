@@ -6,8 +6,8 @@ accumulation exceeds `a_r` (below mountain height, outside the banned walls, pin
 the diagonal fix-up (the canoe moves orthogonally); pits deeper than `d_l` become lakes. The pinned canoe routes are
 laid by the composer over the result; `tarns` ends a river that reaches neither the sea nor a lake. `fords`: an
 unpinned river crossing a walking corridor gets a ford (a straight bridge `=` of at most 3 river cells with walkable
-land at both ends, across the stream near the corridor's centre line: `crossing`, PT-1) at most `max_fords` times;
-any further crossing is cut to grass. NW-0's pilot
+land at both ends and river on every flank, across the stream near the corridor's centre line: `crossing`, PT-1,
+PT3 R2) at most `max_fords` times; any further crossing, and one with no such run, is cut to grass. NW-0's pilot
 math, unchanged.
 """
 from __future__ import annotations
@@ -117,9 +117,10 @@ MAX_SPAN = 3                                 # the longest ford (cells of river 
 
 def crossing(grid: np.ndarray, comp: list, line: list) -> list[tuple[int, int]]:
     """PT-1 (docs/PLAYTEST_ELFHEIM_PLAN.md): the ford of one crossing, a straight run of the crossing's river cells
-    (at most MAX_SPAN) whose two ends are walkable land, so it joins two shores. Preferred: every flank cell river (a
-    bridge across the stream, not along it or over its mouth), then the shortest, then the nearest the corridor's line,
-    then (y, x, axis). No such run: [] (no ford; the river stays, the corridor walks round it or prewalk fails)."""
+    (at most MAX_SPAN) whose two ends are walkable land, so it joins two shores, and (PT3 R2, docs/PLAYTEST_PT3_PLAN.md)
+    whose every flank cell is river or lake (a bridge across the stream, not along it, over its mouth or over its dry
+    tail: the old fallback to a dry-flanked run made the bridge to nowhere at (164, 133)). Preferred: the shortest,
+    then the nearest the corridor's line, then (y, x, axis). No such run: [] (`fords` fills the crossing as grass)."""
     h, w = grid.shape
     cs = set(comp)
 
@@ -138,17 +139,20 @@ def crossing(grid: np.ndarray, comp: list, line: list) -> list[tuple[int, int]]:
             if not run or len(run) > MAX_SPAN or not ok(x - dx, y - dy) or not ok(*c):
                 continue
             flanks = [(qx + dy * s, qy + dx * s) for qx, qy in run for s in (-1, 1)]
-            wet = all(0 <= fx < w and 0 <= fy < h and grid[fy, fx] in WET for fx, fy in flanks)
+            if not all(0 <= fx < w and 0 <= fy < h and grid[fy, fx] in WET for fx, fy in flanks):
+                continue                             # PT3 R2: a dry flank is no ford
             near = min(abs(qx - lx) + abs(qy - ly) for qx, qy in run for lx, ly in line)
-            key = (not wet, len(run), near, y, x, ax)
+            key = (len(run), near, y, x, ax)
             if best is None or key < best[0]:
                 best = (key, run)
     return best[1] if best else []
 
 
 def fords(grid: np.ndarray, corridors: dict, routes_cells: list, keep: np.ndarray, limits: dict | None = None):
-    """2.4 rule 4b on `grid` (in place). Returns ({corridor: [ford cells]}, the number of crossings cut)."""
-    out, cut = {}, 0
+    """2.4 rule 4b on `grid` (in place). Returns ({corridor: [ford cells]}, the number of crossings cut, how many of
+    those had no wet-flanked run). A crossing past `max_fords`, or one with no wet-flanked run (PT3 R2: a river's dry
+    tail), is cut: its river cells inside the corridor band become grass `.`."""
+    out, cut, dry = {}, 0, 0
     pinned = set(routes_cells)
     for name, cells in corridors.items():
         max_fords = (limits or {}).get(name, 2)
@@ -171,13 +175,15 @@ def fords(grid: np.ndarray, corridors: dict, routes_cells: list, keep: np.ndarra
         crossings.sort(key=len)
         fl = []
         for i, comp in enumerate(crossings):
-            if i < max_fords:
-                for q in crossing(grid, comp, cells):
+            run = crossing(grid, comp, cells) if i < max_fords else []
+            if run:
+                for q in run:
                     grid[q[1], q[0]] = "="
                     fl.append(q)
             else:
                 cut += 1
+                dry += i < max_fords
                 for q in comp:
                     grid[q[1], q[0]] = "."
         out[name] = fl
-    return out, cut
+    return out, cut, dry

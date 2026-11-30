@@ -33,15 +33,15 @@ from a1 import world_a1_checks as A1C  # noqa: E402
 from a1 import world_a1_pins as P  # noqa: E402
 from world_api import (BARRIERS, CANOE_BARRIERS, DOCKS_ALLOWED, EXEMPT_CAP, G2_MIN, LAND_TARGET,  # noqa: E402
                           NORTH_REGIONS, REGIONS, SEA_CLASS, SEAM_MARGIN, TAIGA_MIN)
-from worldgen import (bundle, compose, gates, gates_canoe, gates_ff1, gates_hike, gates_reach, gates_route,  # noqa: E402
-                      gates_wrap,
+from worldgen import (bundle, compose, gates, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_reach,  # noqa: E402
+                      gates_route, gates_wrap,
                       hikes, metrics, owners, prewalk, spots)
 from world_specs.common import hike  # noqa: E402
 from worldgen import spec as S  # noqa: E402
 
 CHECKS = ("world", "basins", "docks", "walls", "barriers", "routes", "north", "landings", "straits", "prewalk", "act1",
           "walks", "detours", "pins", "coverage", "canoe_gates", "gorges", "relations", "duergar_south", "hikes",
-          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches")  # ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
+          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches", "fords")  # fords: PT3 R2; ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
                                          # declared records only; taiga_share: NW2-T (D-NW2-8)
 
 
@@ -51,6 +51,7 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
     b = bundle.merge(world_specs.load())
     door_off, ent_map = SRC.doors()
     g, meta = compose.compose(b, preset, seed, door_off, REGIONS, tuple(P.ENTRANCES))
+    meta["ford_exempt"] = ford_exempt(meta)
     trans = SRC.transitions(b.sites)
     blocked = {(t["x"], t["y"]) for t in trans} | {(k["x"], k["y"]) for k in SRC.gates()}
     blocked |= {tuple(v) for v in meta["entrances"].values()}
@@ -72,6 +73,7 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
         ch["hikes"]["note"] += "; converted " + ", ".join(f"{s} {v['converted']}" for s, v in hk.items())
     ch["coverage"] = RC.coverage(g, meta, doc.get("encounterZones") or [], rc["zones_of"], rc["fallback"])
     doc["world"]["cuts"] = {**ch["walls"]["cuts"], **ch["barriers"]["cuts"]}
+    doc["world"]["fordExempt"] = [list(c) for c in meta["ford_exempt"]]   # PT3 R2: worldFords.test.ts reads it
     return g, meta, b, doc, ch
 
 
@@ -104,7 +106,15 @@ def run_checks(g, meta, b, doc, ent_map, sp, sp_err, blocked) -> dict:
             "taiga_share": metrics.taiga_share(g, meta["region"], REGIONS, NORTH_REGIONS, TAIGA_MIN),
             "wrap": gates_wrap.wrap_check(g, meta, SEAM_MARGIN),   # WR: the torus (docs/WORLD_WRAP_PLAN.md 6.1)
             "ff1_legs": gates_ff1.ff1_legs(g, meta, doc["transitions"]),
-            "approaches": gates_route.approaches(g, meta, b, doc["transitions"])}   # pass S1 5.3.5 (D-S13)
+            "approaches": gates_route.approaches(g, meta, b, doc["transitions"]),   # pass S1 5.3.5 (D-S13)
+            "fords": gates_fords.fords(g, meta)}
+
+
+def ford_exempt(meta: dict) -> list[tuple[int, int]]:
+    """PT3 R2: the `=` cells the `fords` line exempts, sorted: the act-1 bridge patch, jetty, footbridges and Pravoka's
+    quay (pins), and the harbour piers the stamp lists in `meta["piers"]` (R4)."""
+    pins = P.BRIDGE_PATCH + P.JETTY + P.FOOTBRIDGE + [P.CITY_FOOTBRIDGE] + P.PRAVOKA_QUAY
+    return sorted({tuple(int(v) for v in S.world(q)) for q in pins} | {tuple(c) for c in meta["piers"]})
 
 
 def figures(g, meta, ch) -> dict:
@@ -114,7 +124,7 @@ def figures(g, meta, ch) -> dict:
             "shares_pct_of_land": metrics.shares(g),
             "coast_index_by_region": metrics.region_index(g, meta["region"], REGIONS),
             "exempt_cells": int(meta["exempt"].sum()), "jogs": meta["jogs"], "tarns": meta["tarns"],
-            "ford_cuts": meta["ford_cuts"],
+            "ford_cuts": meta["ford_cuts"], "ford_dry": meta["ford_dry"],
             "fords": {k: v for k, v in meta["fords"].items() if v}, "checks": ch,
             "kept_rects_on_chunk_lines": metrics.kept_rect_edges(_kept_rects()), "anchors": anchor_table(meta)}
 
@@ -151,7 +161,7 @@ def gate_lines(fig: dict) -> list[str]:
             f"kept: {'FAIL' if fig['kept_rects_on_chunk_lines'] else 'OK'} (no kept rectangle with an edge on a "
             f"chunk line; {fig['kept_rects_on_chunk_lines']})",
             f"jogs: {j}{' (WARNING: over 100, a spec has a straight edge)' if j > 100 else ''}; "
-            f"tarns: {fig['tarns']}; ford cuts: {fig['ford_cuts']}"]
+            f"tarns: {fig['tarns']}; ford cuts: {fig['ford_cuts']} ({fig['ford_dry']} dry tails)"]
 
 
 def _ok_note(k: str, v: dict) -> str:

@@ -6,7 +6,7 @@
 2. a ridge becomes a range with foothills: mountain along the ridgeline only, high ground beside it;
 3. every river reaches the sea or a lake;
 4. a pinned canoe route connects its ends;
-5. a river across a corridor gets a ford (and past `max_fords`, a cut);
+5. a river across a corridor gets a ford (and past `max_fords`, a cut); PT3 R2: over a river's dry tail, a cut;
 6. locality (2.5): editing one continent changes the land field only within its box plus a 24-cell margin;
 6b. NW2's `cold` climate hint is local (it raises the cold field inside 1.5 radii only);
 7. determinism (G-NW5): the composer v2's source is byte-identical under PYTHONHASHSEED 0 and 1;
@@ -97,7 +97,7 @@ def case_fords() -> str:
     for x in (4, 9, 14):
         grid[:, x] = "r"
     corr = {"c": [(x, 10) for x in range(1, 19)]}
-    fl, cut = hydro.fords(grid, corr, [], np.zeros((20, 20), bool))
+    fl, cut, _dry = hydro.fords(grid, corr, [], np.zeros((20, 20), bool))
     assert len(fl["c"]) == 2 and cut == 1 and all(grid[10, x] == "=" for x, _ in fl["c"]), (fl, cut)
     assert sum(grid[10, x] == "." for x in (4, 9, 14)) == 1, "the third crossing is cut to grass"
     return "fords: 3 crossings -> 2 fords on the centre line, 1 cut"
@@ -113,13 +113,25 @@ def case_ford_bend() -> str:
         grid[6, x] = "r"                     # ... and turns east along the corridor's row
     grid[7, 6:13] = "m"                      # rock on its south bank: no span east of the bend
     corr = {"c": [(x, 6) for x in range(1, 12)]}
-    fl, cut = hydro.fords(grid, corr, [], np.zeros((14, 14), bool))
+    fl, cut, _dry = hydro.fords(grid, corr, [], np.zeros((14, 14), bool))
     assert cut == 0 and len(fl["c"]) == 1, (fl, cut)
     (x, y), = fl["c"]
     assert grid[y, x - 1] not in "rm=" and grid[y, x + 1] not in "rm=" or \
         grid[y - 1, x] not in "rm=o" and grid[y + 1, x] not in "rm=o", ("a ford with a dry end", fl)
     assert (x, y) == (5, 5), fl                # across the south-flowing stream, one cell above the bend
     return "ford_bend: a corridor down a river's bend -> one ford across the stream, none along it"
+
+
+def case_ford_dry() -> str:
+    """PT3 R2: a corridor over a river's dry tail (the stream ends in the corridor's band, so no run has river on both
+    flanks) gets no ford; the tail inside the band is filled as grass and counted as a cut (a dry one)."""
+    grid = np.full((12, 12), ".")
+    grid[5, 0:6] = "r"                       # a stream from the west that ends under the corridor (x 5) ...
+    grid[4, 4] = grid[6, 4] = "m"            # ... between two rocks: no span across it one cell back either
+    corr = {"c": [(5, y) for y in range(1, 11)]}
+    fl, cut, dry = hydro.fords(grid, corr, [], np.zeros((12, 12), bool))
+    assert fl["c"] == [] and cut == dry == 1 and (grid[5, 4:6] == ".").all() and grid[5, 3] == "r", (fl, cut, dry)
+    return "ford_dry: a corridor over a river's dry tail -> no ford, the tail filled as grass"
 
 
 def case_locality() -> str:
@@ -179,7 +191,8 @@ def case_b(fig: dict) -> str:
             f"G2 (coast index >= {G2_MIN})": r32["G2_index"] >= G2_MIN,
             "G3 (no chunk-line class run over 6)": r32["G3_fail_runs_gt6"] == 0 and r["G3_fail_runs_gt6"] == 0,
             f"land in [{lo}, {hi}]": lo <= r32["land"] <= hi,
-            f"exempt <= {EXEMPT_CAP}": fig["exempt_cells"] <= EXEMPT_CAP, "no ford cut": fig["ford_cuts"] == 0}
+            f"exempt <= {EXEMPT_CAP}": fig["exempt_cells"] <= EXEMPT_CAP,
+            "no ford cut (PT3 R2: but the dry tails)": fig["ford_cuts"] == fig["ford_dry"]}
     bad = [k for k, v in want.items() if not v] + [k for k, v in fig["checks"].items() if not v["ok"]]
     assert not bad, bad
     return f"preset B: NW-0's gates hold on the merged world (land {r32['land']}, index {r32['G2_index']}, " \
@@ -197,8 +210,9 @@ def main() -> int:
     g, m = compose.compose(synthetic(ridges=[RIDGE], routes={"R-test": ROUTE},
                                      corridors=[Corridor("c", ((-55, -40), (15, -40)))]))
     g0, meta, _b, _doc, ch = world.build()
-    cases = [case_square, lambda: case_ridge(g, m), lambda: case_rivers(g), lambda: case_route(g, m), case_fords, case_ford_bend,
-             case_locality, case_cold, case_determinism, case_scale, lambda: case_b(world.figures(g0, meta, ch))]
+    cases = [case_square, lambda: case_ridge(g, m), lambda: case_rivers(g), lambda: case_route(g, m), case_fords,
+             case_ford_bend, case_ford_dry, case_locality, case_cold, case_determinism, case_scale,
+             lambda: case_b(world.figures(g0, meta, ch))]
     for c in cases:
         try:
             print("OK", c())

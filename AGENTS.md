@@ -370,7 +370,7 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   `detours`, `pins`, `coverage` (every walkable / canoe cell in a zone of its owner region; act 1's fields are the map
   default), NW2's `canoe_gates`, `gorges`, `relations`, `duergar_south`, `hikes`, `dock_towns` and `taiga_share`
   (below), pass S1's `ff1_legs` (each leg of `ff1-travel.yaml` on the source's ground, `worldgen/gates_ff1.py`) and
-  `approaches` (the route rules, below), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
+  `approaches` (the route rules, below), PT3's `fords` (`worldgen/gates_fords.py`: every `=` cell has water on both flanks of its crossing, but the `world.fordExempt` cells (the act-1 bridge patch, jetty, footbridges, Pravoka's quay, the harbour piers of `meta["piers"]`); `hydro.crossing` bridges a river only where every flank is river, else the crossing is filled as grass, a `dry tail` ford cut; `tests/data/worldFords.test.ts`), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
   chunk line), land (in [33,000, 40,000] since pass S1, D-S11; 33,126 at S1-3), the exemptions (cap 600; 440) and the
   jogs. A failure names its rule, region and cells. Selftests: `python3 -I
   assets-src/tools/worldgen/selftest.py` (synthetic specs, locality, determinism, NW-0's gates on the world) and

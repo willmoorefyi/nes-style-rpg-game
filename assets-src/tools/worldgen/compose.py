@@ -97,7 +97,7 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
         exempt[y, x] = True
     docks = stamps.docks(g, exempt, b, sh["hard"], sh["keep"])
     limits = {c.name: c.max_fords for c in b.corridors}
-    fl, cut = hydro.fords(g, corr, [c for v in routes.values() for c in v], sh["keep"], limits)
+    fl, cut, dry_cut = hydro.fords(g, corr, [c for v in routes.values() for c in v], sh["keep"], limits)
     for cells in fl.values():
         for x, y in cells:
             exempt[y, x] = True
@@ -115,9 +115,10 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
     tarns = hydro.tarns(g, elev, frozen | dry)    # pass S1: no pit lake (tarn) in a dry disc either
     region = owners.owners(sh, g, b, regions)
     meta = dict(entrances={e: [int(x), int(y)] for e, (x, y) in b.sites.items()}, docks=docks, routes=routes,
-                corridors=corr, fords=fl, ford_cuts=cut, canal=canal, bridge=list(t.bridge), exempt=exempt,
+                corridors=corr, fords=fl, ford_cuts=cut, ford_dry=dry_cut, canal=canal, bridge=list(t.bridge),
+                exempt=exempt,
                 region=region, regions=regions, roads_ok=roads_ok, elev=elev, cold=cold, walls=sh["walls"],
                 barriers=sh["barriers"], keep=sh["keep"], wall_masks=sh["wall_masks"], inner=sh["inner"],
                 sealed=sealed, jogs=jogs, tarns=tarns, hard=sh["hard"], seeds={"aldi": t.seed_cell, "ocean": (2, 2)},
-                frozen=frozen, ledges=list(b.ledges), gen_s=time.time() - t0)
+                frozen=frozen, ledges=list(b.ledges), piers=[], gen_s=time.time() - t0)   # piers: PT3 R4's stamp
     return g, meta

@@ -155,8 +155,9 @@ def _act1(world_specs, P) -> str:
 
 
 # every S.world / S.poly call outside act 1's modules, with its form (pass S1: `_k` = a scaled non-act-1 offset)
-UNSCALED = {   # call sites that convert act-1 offsets (never scaled) or are the transform itself
-    "layouts/world_source.py": 2, "layouts/world.py": 2, "worldgen/compose.py": 4, "worldgen/relief.py": 3,
+UNSCALED = {   # call sites that convert act-1 offsets (never scaled) or are the transform itself (PT3 R2: world.py's
+    # ford_exempt converts the act-1 bridge pins)
+    "layouts/world_source.py": 2, "layouts/world.py": 3, "worldgen/compose.py": 4, "worldgen/relief.py": 3,
     "worldgen/shape.py": 10, "worldgen/gorges.py": 1, "worldgen/climate.py": 1, "worldgen/stamps.py": 4,
     "worldgen/owners.py": 1, "layouts/world_specs/a1.py": 10, "worldgen/gates_route.py": 5,
 }
