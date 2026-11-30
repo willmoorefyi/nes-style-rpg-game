@@ -7,7 +7,7 @@ import { OVERLAY_GLYPHS, STATUS_OVERLAYS } from '../../src/scenes/battle/fx/stat
 import { STATUS_POSTURES } from '../../src/types/fxData.js';
 import { loadStatusVisuals } from '../helpers/statusVisuals.js';
 
-const STATUS_EFFECTS = ['poison', 'stun', 'sleep', 'blind', 'silence', 'death', 'stone', 'fear'] as const;
+const STATUS_EFFECTS = ['poison', 'stun', 'sleep', 'blind', 'silence', 'death', 'stone', 'fear', 'confuse'] as const;   // CG-9: + confuse
 const VISUALS = loadStatusVisuals();
 const RAW = (parse(readFileSync(resolve(__dirname, '../../assets/data/status-visuals.yaml'), 'utf8')) as { statuses: object }).statuses;
 const ATLAS = JSON.parse(readFileSync(resolve(__dirname, '../../assets/sprites/battle-fx.json'), 'utf8')) as { glyphs: Record<string, unknown> };
@@ -31,9 +31,9 @@ describe('status-visuals.yaml', () => {
     expect(VISUALS.death).toBeUndefined();
   });
 
-  it('reserved entries (frozen, confuse) are not StatusEffects', () => {
+  it('reserved entries (frozen; confuse is real since pass CG-9) are not StatusEffects', () => {
     const reserved = Object.entries(VISUALS).filter(([, v]) => v.reserved).map(([s]) => s);
-    expect(reserved.sort()).toEqual(['confuse', 'frozen']);
+    expect(reserved.sort()).toEqual(['frozen']);
     for (const s of reserved) expect(STATUS_EFFECTS as readonly string[]).not.toContain(s);
   });
 
@@ -51,7 +51,7 @@ describe('status-visuals.yaml', () => {
 
   it('the table follows the plan: sleep and stun daze, stone stone, fear trembles; the icon priority order', () => {
     expect([VISUALS.sleep.posture, VISUALS.stun.posture, VISUALS.stone.posture, VISUALS.fear.posture]).toEqual(['daze', 'daze', 'stone', 'tremble']);
-    expect(Object.keys(VISUALS).filter((s) => !VISUALS[s].reserved)).toEqual(['stone', 'stun', 'sleep', 'fear', 'silence', 'blind', 'poison']);
+    expect(Object.keys(VISUALS).filter((s) => !VISUALS[s].reserved)).toEqual(['stone', 'stun', 'sleep', 'fear', 'silence', 'blind', 'poison', 'confuse']);
     expect(VISUALS.poison.tint).toBe(0xc8ffc8);
     expect(VISUALS.fear.tint).toBe(0xd8e4ff);
     expect(VISUALS.frozen.tint).toBe(0x9cc8ff);

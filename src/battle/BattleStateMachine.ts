@@ -1,3 +1,4 @@
+import { castConfusedFire, confusedCommand } from './confusion.js';
 import { openingLine, runAlwaysSucceeds, skipsEnemyTurns, type Opening } from './openingRound.js';
 import type { Character } from '../entities/Character.js';
 import type { EnemyData, SpellData } from '../types/index.js';
@@ -298,6 +299,7 @@ export class BattleStateMachine {
 
     // Generate enemy commands using AI behavior or default random targeting
     for (const enemy of skipsEnemyTurns(this.opening, this.turnNumber) ? [] : this.livingEnemies) {   // CG-4
+      if (enemy.status.has('confuse')) { this.commands.push(confusedCommand(enemy, this.livingEnemies, this.rng, (text) => this.messages.push({ text }))); continue; }   // CG-9
       if (enemy.aiBehavior) {
         const cmd = enemy.aiBehavior.selectAction(
           enemy, this.party, this.livingEnemies, this.turnNumber, this.rng
@@ -483,6 +485,8 @@ export class BattleStateMachine {
       return;
     }
 
+    if (cmd.confused) return castConfusedFire({ enemies: this.enemies, spell: this.spells.find((s) => s.id === 'fire'), rng: this.rng,
+      say: (text) => this.messages.push({ text }), damage: (e) => this._damageEvents.push(e) }, cmd);   // CG-9
     if (cmd.type === 'magic' && cmd.spellId) {
       this.spellExecutor.execute(cmd, isEnemy);
       return;

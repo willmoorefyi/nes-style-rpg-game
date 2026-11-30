@@ -11,6 +11,8 @@ export interface BattleCommand {
   skip?: boolean;
   /** A `magic` command cast by this worn item (FF1 item use, pass EQ 7.3: free, not stopped by silence). */
   viaItem?: string;
+  /** Pass CG-9: a confused enemy's FIRE on its own side (confusion.ts). */
+  confused?: boolean;
 }
 
 export function createSpellCommand(actorId: string, targetId: string | undefined, spellId: string): BattleCommand {

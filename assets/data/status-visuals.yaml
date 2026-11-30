@@ -61,8 +61,7 @@ statuses:
     tint: 0x9cc8ff
     icon: icon_frozen
     tag: FRZN
-  confuse:
-    reserved: true
+  confuse:   # pass CG-9: CONF's confusion (on the NES only enemies are ever confused)
     overlay: confuse
     icon: icon_confuse
     tag: CONF

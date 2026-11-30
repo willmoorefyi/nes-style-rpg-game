@@ -487,12 +487,12 @@
   level: 4
   type: black
   learnBy: [ninja, red_mage, red_wizard, black_mage, black_wizard]   # pass CG-7: NES FF1's list (facts §4)
-  effect: status_stun
+  effect: status_confuse   # pass CG-9: NES CONF confuses (it inflicted paralysis before)
   targeting: all
   description: Confuse all enemies
   power: 0
   element: none
-  accuracy: 48
+  accuracy: 64   # pass CG-9: NES (MECH)
 - id: ice2
   name: ICE2
   level: 4

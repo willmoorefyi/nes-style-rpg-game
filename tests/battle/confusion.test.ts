@@ -67,7 +67,7 @@ describe('CG-9: CONF and confusion (NES)', () => {
     b.submitCommand({ type: 'fight', actorId: 'party_0', skip: true });
     b.executeRound();
     const text = b.currentMessages.map((m) => m.text).join(' | ');
-    expect(text).toMatch(/Goblin casts FIRE/);
+    expect(text).toMatch(/Goblin( [A-Z])? casts FIRE/);
     expect(hero.currentHp).toBe(hero.maxHp);
   });
 

@@ -35,11 +35,11 @@ function magicDefenseOf(t: SpellTarget): number {
  * covers poison and stone; `death` covers death. `earth` and `time` block nothing yet (no spell uses them).
  */
 const PROTECT_OF_STATUS: Record<StatusEffect, ProtectCategory> = {
-  sleep: 'status', stun: 'status', blind: 'status', silence: 'status', fear: 'status',
+  sleep: 'status', stun: 'status', blind: 'status', silence: 'status', fear: 'status', confuse: 'status',
   poison: 'poison_stone', stone: 'poison_stone', death: 'death',
 };
 const PROTECT_OF_EFFECT: Record<string, ProtectCategory> = { debuff_speed: 'status', debuff_morale: 'status' };
-const PROTECT_OF_SPELL: Record<string, ProtectCategory> = { conf: 'status' };
+const PROTECT_OF_SPELL: Record<string, ProtectCategory> = {};   // pass CG-9: CONF is status_confuse
 
 /** The protection category a status, debuff or morale spell is blocked by (null: nothing blocks it, e.g. LOCK). */
 export function protectCategoryOf(spell: SpellData): ProtectCategory | null {

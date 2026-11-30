@@ -143,6 +143,7 @@ byEffect:
   resist_lightning: resist_lightning
   status_sleep: inflict_sleep
   status_stun: inflict_stun
+  status_confuse: inflict_stun   # pass CG-9: CONF's burst, as before
   status_blind: inflict_blind
   status_silence: inflict_silence
   status_poison: inflict_poison

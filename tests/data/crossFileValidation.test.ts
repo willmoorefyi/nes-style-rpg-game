@@ -74,7 +74,7 @@ const validElements = new Set([
   'fire', 'ice', 'lightning', 'earth', 'holy', 'dark', 'water', 'wind', 'none',
 ]);
 const validStatusEffects = new Set([
-  'poison', 'stun', 'sleep', 'blind', 'silence', 'death', 'stone',
+  'poison', 'stun', 'sleep', 'blind', 'silence', 'death', 'stone', 'confuse',   // CG-9: + confuse
 ]);
 
 /** Every enemy id a formation can roll. */

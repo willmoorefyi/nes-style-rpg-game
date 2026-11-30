@@ -1,4 +1,4 @@
-export type StatusEffect = 'poison' | 'stun' | 'sleep' | 'blind' | 'silence' | 'death' | 'stone' | 'fear';
+export type StatusEffect = 'poison' | 'stun' | 'sleep' | 'blind' | 'silence' | 'death' | 'stone' | 'fear' | 'confuse';
 
 /** The ailments that outlast a battle, by FF1's priority (DIS `lut_AilmentIbToOb`). */
 export const OUT_OF_BATTLE: readonly StatusEffect[] = ['death', 'stone', 'poison'];
