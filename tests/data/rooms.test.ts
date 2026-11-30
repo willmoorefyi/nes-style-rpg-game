@@ -12,7 +12,7 @@ import type { MapData } from '../../src/types/index.js';
 import { roomAt } from '../../src/scenes/exploration/roomState.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const BUILT = ['L1'];
+const BUILT = ['L1', 'U1', 'U2', 'U3', 'U4'];   // PT3-R1: the Temple of Fiends
 
 interface Row { id: string; map: string; rects: number[][]; doors: number[][]; locked: boolean; chests: string[] }
 

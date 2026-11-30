@@ -327,6 +327,33 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - D-PT3R-9: rows may be added by D3 only for a chamber found while building that matches an FF1 room; each added row is
   logged here.
 
+**R-D1 decisions (PT3-R1, the mechanism).**
+- D-PT3R-10 (door art): no approved castle-kit plain door exists (the town house door sits in cream plaster), so the
+  door frames are the approved AR dungeon props at half size (2x2 cells -> 1, box-filtered, binary alpha, 15-bit):
+  `door_iron` (the iron door: a locked door, a key-item gate on its cell), `door_plain` (the bar gate: an unlocked
+  door) and `door_open` (the portcullis' open arch, shown while someone stands in the door). Baked per map by
+  `assets-src/tools/rooms_bake.py` into `assets/maps/ai/<id>/door_<part>.png`; no AI call, no new art.
+- D-PT3R-11 (roof and inside view): a roof covers the room's rect cells and the wall-face cells `F` straight above
+  each rect column (its back wall), drawn as the map's wall top `W` in the map's own pixel frame (a raster compile
+  like a patch overlay). The inside view shows the rects, the doors, up to 3 unwalkable rows above each rect (the back
+  wall) and every unwalkable cell 8-adjacent to those (`roomState.shownCells`); every other cell is black.
+- D-PT3R-12 (what hides): NPCs, wanderers, chests and ambient flames show only in the hero's region (the same room,
+  or outside every room): from outside a room its contents are hidden as well as roofed (Rev 2.1).
+- D-PT3R-13 (no bounce): `PlayerController.moveGuard` asks `FieldGateRefusal.refuse` (on `fieldRules.gateRefusal`)
+  before a step starts; the message shows once per press (a frame with no direction held ends the press). The old
+  step-back stays as a safety net for a refusal found after a move; no gate reaches it.
+- D-PT3R-14 (ceilings): `ExplorationScene.ts` 579 lines (ceiling 590 unchanged): `cleanupTempScenes` moved to
+  `NpcPresence.ts` and the battle backdrop lookup to `BattleBackdrop.fieldBattleBackground`; `types/index.ts` 441
+  (`RoomDef` lives in `types/rooms.ts`).
+- D-PT3R-15: the temple's four corner rooms (U1-U4) are built in R-D1 with its treasury (L1); the carve is unchanged,
+  so its `ff1-travel.yaml` figures are too. The treasury gate's line now says "the treasury" (was "the alcove").
+- D-PT3R-16: `tests/data/piranha.test.ts` failed `tsc` on mainline (`x` possibly undefined, CG-10); fixed (`x?.id`) so
+  `npm run build` passes.
+- D-PT3R-17: `rooms_bake.py` joins the compiler closure (`LAZY_IMPORTS`), so the world's `build.compiler` digest
+  changes and its `--check-determinism --changed` falls back to the full check at integration (as `pt3-world` does).
+- Known limit: a deco's above-layer art inside a room is drawn over its roof (the above layer sorts over the roof);
+  none of the R-D1 rooms has one.
+
 ### R2. The stray ford (S2)
 - **`hydro.crossing`** returns a run only when every flank cell is in WET. With none, `fords()` fills that crossing's
   river cells inside the corridor band as `.` and counts it in `cut`. The old fallback goes.

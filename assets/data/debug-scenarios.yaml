@@ -379,6 +379,39 @@
   items: { potion: 3 }
   gold: 100
   enemies: []
+# PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1): the Temple of Fiends' treasury, FF1's Mystic Key room. `pt3_temple_room`
+# stands before its locked door without the key (up: "Locked", no bounce); `_key` holds the key (walk in: the roof
+# lifts, the outside goes black); `_inside` loads inside the room (the inside view at once).
+- id: pt3_temple_room
+  name: PT3 - Temple treasury, locked (no key)
+  mode: field
+  map: temple-of-fiends
+  spawn: [14, 13]
+  party:
+    - { class: warrior, name: WAR, level: 9, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_temple_room_key
+  name: PT3 - Temple treasury, with the Mystic Key
+  mode: field
+  map: temple-of-fiends
+  spawn: [14, 13]
+  party:
+    - { class: warrior, name: WAR, level: 9, equipment: [iron_sword, chain_mail], spells: [] }
+  items: { mystic_key: 1 }
+  gold: 100
+  enemies: []
+- id: pt3_temple_room_inside
+  name: PT3 - Temple treasury, loaded inside
+  mode: field
+  map: temple-of-fiends
+  spawn: [15, 11]
+  party:
+    - { class: warrior, name: WAR, level: 9, equipment: [iron_sword, chain_mail], spells: [] }
+  items: { mystic_key: 1 }
+  gold: 100
+  enemies: []
 - id: r_temple_party
   name: R - Lv2 start kit at the temple entry (B9)
   mode: field
