@@ -364,6 +364,9 @@ scriptedEncounters:
   postVictoryCutscene: elf_d_crown
   message: As your hand closes on the crown, the braziers gutter out. Three hunched shapes unfold from the fog behind the bier, tentacles where
     their mouths should be, eyes like lamps.
+keyItemGates:
+- {x: 26, y: 17, requiredItem: mystic_key, permanent: false, message: 'An iron door seals the barrow''s vault. Its lock is of a curious make,
+    and no rust has touched it.'}
 hazards:
 - id: elf_d_peat_b3
   rects:
@@ -372,3 +375,12 @@ hazards:
 ambient:
 - {kind: flame, prop: wall_torch, x: 52, y: 4}
 - {kind: flame, prop: mushrooms_glow, x: 10, y: 5}
+rooms:
+- id: vault
+  rects:
+  - [23, 12, 29, 15]
+  - [30, 13, 31, 14]
+  - [32, 4, 37, 14]
+  - [26, 16, 26, 16]
+  doors:
+  - {x: 26, y: 17}

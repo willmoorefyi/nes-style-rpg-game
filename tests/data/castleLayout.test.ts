@@ -218,11 +218,11 @@ describe('the castle rooms have a purpose (CA-7)', () => {
     expect(guard?.dialog.flatMap((d) => (typeof d === 'string' ? [d] : d.text)).join(' ')).toMatch(/tower/);
   });
 
-  it('the treasury has the gold heap at (36, 22) and the crown on its cushion at (38, 22) (T6h)', () => {
+  it('the treasury has the gold heap at (36, 22) and the crown on its cushion at (40, 19), in the vault (T6h, PT3-R2)', () => {
     const objs = source('cornelia-castle').objects ?? [];
     const at = (part: string) => objs.filter((o) => (o.parts ?? []).flat().includes(part)).map((o) => [o.x, o.y]);
     expect(at('gold_heap')).toEqual([[36, 22]]);
-    expect(at('crown_cushion')).toEqual([[38, 22]]);
+    expect(at('crown_cushion')).toEqual([[40, 19]]);
     expect(at('globe')).toEqual([[38, 12]]);                              // in the library
     const col = new CollisionMap(f1);
     for (const [x, y] of [[36, 22], [38, 22]]) expect(col.isWalkable(x, y, walk), `(${x}, ${y}) is solid`).toBe(false);

@@ -354,6 +354,33 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - Known limit: a deco's above-layer art inside a room is drawn over its roof (the above layer sorts over the roof);
   none of the R-D1 rooms has one.
 
+**R-D2 decisions (PT3-R2, the other Mystic Key rooms L2-L7).**
+- D-PT3R-18 (Elfheim): the vault room is carved as D-PT3R-6 says, but the stair down is a 2x2 stairwell whose lower row
+  is solid, so it stands at (21-22, 6-7) (the walkable top row (21, 6), (22, 6) leads down) and the `vault` arrival is
+  (21, 5), above it; the north-east pillar (19, 8) is dropped (its cell is the new wall). The living gate (permanent,
+  `ELF_T_VAULT_OPEN`, its message now "the vault's door") moved from the two stair cells to the door (20, 9). Because a
+  permanent gate on a plain cell is a verifier event (not a key check on a transition), S9's `walk` gains its first
+  step `elfheim-castle:gate:ELF_T_VAULT_OPEN` (quest.yaml's S9 `walk`, the one edit outside `nonLoadBearing`; a real
+  fix: the replay failed "not available" without it). `elf_t_town.test.ts` now pins the gate on the vault room's
+  door and the stair inside the room.
+- D-PT3R-19 (Cornelia): the vault is carved as D-PT3R-5 (`castle_rooms.carve_vault`, before `faces()`); its chests move
+  to (39, 19) and (41, 19), the crown cushion to (40, 19) between them (`castleLayout.test.ts` updated), the crate and
+  barrel of the old (41, 19-20) to (39, 21) and (41, 21). `castle.py` 343 lines (ceiling 360).
+- D-PT3R-20 (Marsh B3): the room's passage (26, 16) joins its rects, and the door is (26, 17), the passage's foot in
+  the lower face row beside the corridor (as Cornelia's), not (26, 16); the `nonLoadBearing` row is at [26, 17].
+- D-PT3R-21 (gear, guardrail): `gold_armlet` left `found` in `w_s6` (= `w_s7`, `w_s8`; 7 rows), kept from `w_s9` on.
+  `kitSources.test.ts` now counts a chest in a locked room only once the stage or an ancestor grants the door's key.
+  Astos at L11 with `w_s6` fell from 72.75 % to 59.5 % (`tests/balance/w_elf_o.test.ts`): the bound 65-85 % is
+  re-baselined to 56-85 % (3 points under the measured value; the standing guardrail rule). L9 <= 50 % and L13 >=
+  85 % still hold; `grind-fit --check` OK; `quest --strict` (d) astos L10.6 [10, 13].
+- D-PT3R-22 (travel): `travelDungeon` already measures in the late state (every key item held), so the clear tours
+  cross the locked doors with the key (D-PT3R-8) with no code change; `npm run travel` 80 / 80 in window. The curve
+  model's tours and explorations ignore gates, so no stage's figures moved.
+- D-PT3R-23: `nonLoadBearing` rows added: cornelia-castle [40, 23] (S0), western-keep-2f [4, 5] and [29, 5] (S6),
+  marsh-cave-b3 [26, 17] (S5), dwarf-hall [38, 17] and [38, 18] (S10). The Elfheim door is load-bearing (GT-10).
+- Scenarios: `pt3_castle_treasury` (+ `_key`), `pt3_marsh_b3_room` (+ `_key`), `pt3_elfheim_vault_key`,
+  `pt3_keep_niches_key`, `pt3_dwarf_strongroom_key`.
+
 ### R2. The stray ford (S2)
 - **`hydro.crossing`** returns a run only when every flank cell is in WET. With none, `fords()` fills that crossing's
   river cells inside the corridor band as `.` and counts it in `cut`. The old fallback goes.

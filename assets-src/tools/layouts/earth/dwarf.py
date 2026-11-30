@@ -157,10 +157,16 @@ def build() -> Path:
                    "chestItem": "dragon_sword", "chestFlag": "CHEST_ERT_O_HALL_DRAGON_SWORD",
                    "dialog": ["You found a Dragon Sword!"]})
     r.transitions += [{"x": x, "y": 43, "targetMap": "overworld", "targetEntrance": "ert_dwarf"} for x in (38, 39)]
+    # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L7): FF1's big locked room, the strongroom behind a double Mystic Key
+    # door at the end of its passage from the hall
+    r.room("strongroom", [(39, 14, 42, 21)], [(38, 17), (38, 18)])
+    doors = [Room.door_gate(38, y, "An iron door bars the strongroom. Its lock is of a make even the dwarves cannot "
+                                   "pick.") for y in (17, 18)]
     return r.write(NOTE, {"arrival": [38, 42]}, kits=KITS, mats=MATS, trim=None,
                    quiet={"encounterChance": 0, "encounters": []}, script="earth/dwarf.py",   # pass S1: none (FF1)
                    legend=LEGEND, music="town", extra={
                        "no_static_chokepoints": True, "no_unreachable_walkable": True, "unreachable_ok": staff,
+                       "keyItemGates": doors,
                        "contrast": [{"a": "W", "b": "-", "min": 0.2}],
                        "exit": {"map": "overworld", "entrance": "ert_dwarf"}})
 

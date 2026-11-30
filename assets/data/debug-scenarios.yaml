@@ -412,6 +412,78 @@
   items: { mystic_key: 1 }
   gold: 100
   enemies: []
+# PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L2-L7): the other Mystic Key rooms. Each stands before its locked door
+# (without the key: "Locked", no bounce; `_key`: walk in).
+- id: pt3_castle_treasury
+  name: PT3 - Cornelia royal vault, locked (no key)
+  mode: field
+  map: cornelia-castle
+  spawn: [40, 24]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_castle_treasury_key
+  name: PT3 - Cornelia royal vault, with the Mystic Key
+  mode: field
+  map: cornelia-castle
+  spawn: [40, 24]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: { mystic_key: 1 }
+  gold: 100
+  enemies: []
+- id: pt3_marsh_b3_room
+  name: PT3 - Marsh Cave B3 vault, locked (no key)
+  mode: field
+  map: marsh-cave-b3
+  spawn: [26, 18]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: pt3_marsh_b3_room_key
+  name: PT3 - Marsh Cave B3 vault, with the Mystic Key
+  mode: field
+  map: marsh-cave-b3
+  spawn: [26, 18]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: { mystic_key: 1 }
+  gold: 100
+  enemies: []
+- id: pt3_elfheim_vault_key
+  name: PT3 - Elfheim castle vault room, with the Mystic Key
+  mode: field
+  map: elfheim-castle
+  spawn: [20, 10]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: { mystic_key: 1 }
+  gold: 100
+  enemies: []
+- id: pt3_keep_niches_key
+  name: PT3 - Western Keep 2F reliquary, with the Mystic Key
+  mode: field
+  map: western-keep-2f
+  spawn: [4, 6]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: { mystic_key: 1 }
+  gold: 100
+  enemies: []
+- id: pt3_dwarf_strongroom_key
+  name: PT3 - Dwarf strongroom, with the Mystic Key
+  mode: field
+  map: dwarf-hall
+  spawn: [36, 17]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: { mystic_key: 1 }
+  gold: 100
+  enemies: []
 - id: r_temple_party
   name: R - Lv2 start kit at the temple entry (B9)
   mode: field

@@ -379,13 +379,13 @@ w_s5: &a_s5
   scholar_hero: { gear: [mythril_sword, chain_mail, cap, gloves], spells: [cure, fire, ice, cure2, fir2] }
   rune_knight: { gear: [mythril_sword, chain_mail, cap, gloves], spells: [cure, fire, ice, cure2, fir2] }
 w_s6: &a_s6
-  dark_fighter_hero: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm], spells: [] }
-  landsknecht: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm], spells: [] }
-  warrior: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm], spells: [] }
-  diver: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm], spells: [] }
-  shieldmaiden: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm], spells: [] }
-  legionnaire: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm], spells: [] }
-  barbarian: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [gold_armlet, mythril_helm], spells: [] }
+  dark_fighter_hero: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [mythril_helm], spells: [] }
+  landsknecht: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [mythril_helm], spells: [] }
+  warrior: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [mythril_helm], spells: [] }
+  diver: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [mythril_helm], spells: [] }
+  shieldmaiden: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [mythril_helm], spells: [] }
+  legionnaire: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [mythril_helm], spells: [] }
+  barbarian: { gear: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], found: [mythril_helm], spells: [] }
   thief: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   aeronaut: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   fencer: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }

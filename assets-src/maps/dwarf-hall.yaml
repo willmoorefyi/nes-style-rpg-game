@@ -461,6 +461,18 @@ unreachable_ok:
 - [35, 6]
 - [36, 6]
 - [37, 6]
+keyItemGates:
+- {x: 38, y: 17, requiredItem: mystic_key, permanent: false, message: An iron door bars the strongroom. Its lock is of a make even the dwarves
+    cannot pick.}
+- {x: 38, y: 18, requiredItem: mystic_key, permanent: false, message: An iron door bars the strongroom. Its lock is of a make even the dwarves
+    cannot pick.}
 contrast:
 - {a: W, b: '-', min: 0.2}
 exit: {map: overworld, entrance: ert_dwarf}
+rooms:
+- id: strongroom
+  rects:
+  - [39, 14, 42, 21]
+  doors:
+  - {x: 38, y: 17}
+  - {x: 38, y: 18}

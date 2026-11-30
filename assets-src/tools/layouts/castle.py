@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Room as BaseRoom  # noqa: E402
-from castle_rooms import dress_barracks, dress_treasury  # noqa: E402
+from castle_rooms import VAULT_GATE, carve_vault, dress_barracks, dress_treasury  # noqa: E402
 
 KITS = ["castle", "interior", "town"]
 CASTLE_MATS = {"floor_stone": "marble", "in_wall_face": "castle_wall_in",
@@ -50,6 +50,7 @@ for y0 in (12, 25):                      # doorways from the hall into the wings
     g.carve(30, y0, 31, y0 + 1)
 g.carve(9, 16, 10, 18, "_")              # barracks <-> banquet hall
 g.carve(36, 16, 37, 18)                  # library <-> treasury
+carve_vault(g)                           # PT3-R2: the treasury's locked vault (castle_rooms.py)
 g.carve(21, 9, 22, 33, "+")              # the royal runner, out through the main door
 for y0 in (12, 25):                      # cross runners to the side doors
     g.carve(12, y0, 31, y0 + 1, "+")
@@ -137,9 +138,9 @@ f1.npcs += [
     {"id": "gallery_scholar", "sprite": "old_man", "x": 20, "y": 3,
      "dialog": ["These shelves hold the chronicles of Cornelia, back to the sailors who founded it.",
                 "The old charts show a bridge to the north since long before my time. A winter storm took it."]},
-    {"id": "chest_treasury_cabin", "sprite": "chest", "x": 35, "y": 24, "chestItem": "cabin",
+    {"id": "chest_treasury_cabin", "sprite": "chest", "x": 39, "y": 19, "chestItem": "cabin",      # PT3-R2: in the vault
      "chestFlag": "CHEST_CORNELIA_TREASURY_1", "dialog": ["You found a Cabin!"]},
-    {"id": "chest_treasury_phoenix", "sprite": "chest", "x": 37, "y": 24, "chestItem": "phoenix_down",
+    {"id": "chest_treasury_phoenix", "sprite": "chest", "x": 41, "y": 19, "chestItem": "phoenix_down",
      "chestFlag": "CHEST_CORNELIA_TREASURY_2", "dialog": ["You found a Phoenix Down!"]},
     {"id": "treasury_guard", "sprite": "guard", "x": 34, "y": 23,        # M13: not in front of the gold heap
      # ST-9: the default holds before the audience with the King (there is no "met the King" flag)
@@ -151,7 +152,7 @@ f1.npcs += [
 f1.transitions += [{"x": x, "y": 33, "targetMap": "cornelia", "targetEntrance": "castle"} for x in (21, 22)]
 f1.write("Cornelia Castle 1F: grand hall (stairs up to the throne room), barracks, banquet hall, library and its"
          " reading gallery, treasury (stairs down to the cellar).",
-         {"gate": [21, 31], "stairs": [21, 9], "cellar": [39, 27]})
+         {"gate": [21, 31], "stairs": [21, 9], "cellar": [39, 27]}, extra={"keyItemGates": [VAULT_GATE]})
 
 
 # ════════════════════════════ 2F: the throne room ════════════════════════════
