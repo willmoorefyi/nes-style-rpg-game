@@ -1,7 +1,7 @@
 # The bestiary (docs/BESTIARY_PLAN.md 3.4). Stats come from enemies.yaml; this file holds the mode, the loop timing,
 # the habitat scan, the backgrounds and every label and template the bestiary shows (ASCII only: the NES font).
 mode: all                    # all | seen (seen: enemies not met yet list as "???")
-order: data                  # data: by the spec number `num` (enemies.yaml order without one); hook for name | level later
+order: data                  # data: by the spec number `num` (enemies.yaml order, all 128); hook for name | level later
 listRows: 6
 habitats:
   maps: manifest             # every compiled map of assets/maps/ai/index.yaml is scanned (QUEST_PLAN 4.4)
@@ -17,7 +17,7 @@ backgrounds:
     scorpion: desert, shadow: marsh, green_slime: marsh, crawler: marsh, gray_ooze: marsh, bloodbones: marsh,
     piscodemon: marsh, gargoyle: abandoned_castle, astos: abandoned_castle, wraith: cave, anaconda: swamp,
     lesser_tiger: forest, minotaur: cave, hill_gigas: cave, earth_elemental: cave, wight: cave, ochre_jelly: cave,
-    ogre_mage: cave, sphinx: desert, ankheg: cave, crocodile: river, white_crocodile: river, ochu: swamp, neochu: swamp,
+    ogre_mage: cave, sphinx: desert, ankheg: cave, piranha: river, crocodile: river, white_crocodile: river, ochu: swamp, neochu: swamp,
     horned_devil: cave, pyrolisk: cave, fire_elemental: cave, fire_hydra: cave, lava_worm: cave, hellhound: cave,
     fire_lizard: cave, fire_gigas: cave, ashen_queen: evil_temple, white_dragon: cave, winter_wolf: cave,
     mindflayer: cave, ice_gigas: cave, specter: cave, remorazz: cave, dark_wizard: cave, evil_eye: cave,

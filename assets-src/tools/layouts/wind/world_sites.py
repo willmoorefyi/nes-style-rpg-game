@@ -71,7 +71,8 @@ SEA = [{"groups": [_g("sahagin_prince", 2, 4)], "weight": 3},
        {"groups": [_g("deepeyes", 1)], "weight": 1}]
 # the lake cells no walking zone holds (a tarn walled in by mountains, reached by canoe): FX-C P2-01
 TARNS = [{"groups": [_g("red_piranha", 2, 4)], "weight": 4},
-         {"groups": [_g("crocodile", 1, 2)], "weight": 3}]
+         {"groups": [_g("crocodile", 1, 2)], "weight": 3},
+         {"groups": [_g("piranha", 2, 4)], "weight": 2}]   # classic pass: a school of the silver kin (051; NES 0-4 Caribes, D-CG19)
 ZONES = [  # (id, habitat name, root entrance cell, table, battle backdrop overrides)
     ("wnd_highlands", "Gaia Highlands", GAIA_GATE, HIGHLANDS, {"terrain": {"forest": "forest"}}),
     ("wnd_mirage_sands", "Mirage Sands", MIRAGE_GATE, SANDS, {"default": "desert", "terrain": {"forest": "forest"}}),

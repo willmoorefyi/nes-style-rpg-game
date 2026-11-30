@@ -245,7 +245,7 @@ Body = the rig recipe (section 5). Base imgs = Gemini images without retries. Th
 | 048 | Sphinx | `sphinx` | large | quadruped | B | 1 | tawny lion body, feathered eagle wings, stern human face with a striped headdress |
 | 049 | Rime Sovereign | `lich` | boss | biped | - | 0 | existing: frost knight-king, ice glaive (records 049 and 124) |
 | 050 | Ankheg | `ankheg` | large | arthropod | B | 1 | armoured rust-brown centipede rearing up, huge mandibles, dripping venom |
-| 051 | Piranha | `piranha` | small | swimmer | B | 1 | **cut (user, 2026-11-15):** no sprite, enemy or bestiary entry for now. Was: small silver-green piranha, underbite of needle teeth |
+| 051 | Piranha | `piranha` | small | swimmer | B | 1 | **cut (user, 2026-11-15)**, then **filled by the classic pass (2026-11-29)** as a `red_piranha` palette-swap variant (monsters.yaml `variants`, hue 150 / sat 0.22 / val 1.1, 0 images): silver-green, in `enemies.yaml` (num 51, bestiary `river`), placed in `wat_streams` / `fir_rivers` / `wnd_tarns`. The own-sprite Gemini spec (R156-R159) stays retired |
 | 052 | Red Piranha | `red_piranha` | small | swimmer | B | 1 | larger blood-red armour-plated piranha, bony head plate, spiny fins. **Approved R288** (fix pass 2: FW-C re-cut of the R282 raw, hurt lifted 8 px, 0 images); in the atlas and `enemies.yaml` (num 52, bestiary `ocean`, not placed) since G4; rigged and locked in G3d ("float2", SHIP WITH NITS), in the atlas since G6 |
 | 053 | Crocodile | `crocodile` | large | quadruped | B | 1 | dark green crocodile, open jaws, ridged back, low sprawl |
 | 054 | White Crocodile | `white_crocodile` | large | quadruped | B | 1 | pale albino crocodile, pink eyes, barnacle-crusted back, larger |

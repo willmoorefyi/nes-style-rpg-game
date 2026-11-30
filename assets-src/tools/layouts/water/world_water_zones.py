@@ -10,7 +10,8 @@ def _g(enemy: str, lo: int, hi: int | None = None) -> dict:
 
 STREAMS = [{"groups": [_g("red_piranha", 2, 4)], "weight": 4},
            {"groups": [_g("crocodile", 1, 2)], "weight": 3},
-           {"groups": [_g("crocodile", 1), _g("red_piranha", 1, 3)], "weight": 2}]
+           {"groups": [_g("crocodile", 1), _g("red_piranha", 1, 3)], "weight": 2},
+           {"groups": [_g("piranha", 2, 4)], "weight": 2}]   # classic pass: a school of the silver kin (051; NES 0-4 Caribes, D-CG19)
 DUNE_TABLE = [{"groups": [_g("desert_baretta", 2, 3)], "weight": 4},
               {"groups": [_g("manticore", 1, 2)], "weight": 3},
               {"groups": [_g("sand_worm", 1)], "weight": 2},

@@ -169,7 +169,10 @@ describe('FIRE on the NW world (NW-R FIRE; fir_o_world)', () => {
     for (const z of fire) {
       expect(z.name, z.id).toBe(old.get(z.id)!.name);
       expect(z.modes, z.id).toEqual(old.get(z.id)!.modes);
-      expect((z as unknown as { encounters: unknown }).encounters, z.id).toEqual((old.get(z.id) as unknown as { encounters: unknown }).encounters);
+      // pass CG-10: the rivers also roll FF1's Piranha (CARIBE); the frozen pass-W fixture predates it
+      const enc = (z as unknown as { encounters: Array<{ groups: Array<{ id: string }> }> }).encounters
+        .filter((e) => !e.groups.some((g) => g.id === 'piranha'));
+      expect(enc, z.id).toEqual((old.get(z.id) as unknown as { encounters: unknown }).encounters);
     }
     expect(Object.keys(src.battleBackgrounds.zones).filter((k) => k.startsWith('fir_')).sort())   // FIRE's (NW-RINT)
       .toEqual(['fir_aldi', 'fir_ashlands', 'fir_desert', 'fir_rivers', 'fir_sea', 'fir_tundra']);

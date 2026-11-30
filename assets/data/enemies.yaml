@@ -1294,6 +1294,29 @@
   sprite: ankheg
   attack: melee
   size: large
+- id: piranha
+  name: Piranha
+  num: 51
+  surprise: 30   # pass CG-4 / CG-10: NES formation 65 (Caribes, Gators, Ochu) (D-CG18)
+  description: "A small silver-green river fish, all underbite and needle teeth. One is a nuisance; a school strips a swimmer to the bone."
+  stats:   # pass CG-10: NES CARIBE (facts section 11; D-CG14)
+    hp: 92
+    strength: 18
+    agility: 17
+    intelligence: 1
+    vitality: 2
+    luck: 5
+    attack: 22
+    defense: 0
+    magicDefense: 68
+    accuracy: 23
+    evade: 72
+  xpReward: 240
+  goldReward: 20
+  sprite: piranha
+  attack: melee
+  elementalProfile: {weaknesses: [lightning], resistances: [fire, earth], immunities: [], absorbs: []}
+  size: small
 - id: red_piranha
   name: Red Piranha
   num: 52

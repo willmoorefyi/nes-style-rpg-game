@@ -1411,26 +1411,6 @@
   face: its plated head with small black eyes and huge mandibles is readable
   extra_negative: wings, a stinger tail, pincers, soft pale skin, a rear-up taller than the box
   seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R152): the attack mandible sliced, a rear-up hurt; 1235 (R153): the hurt turned around, the attack tail sliced
-- id: piranha
-  # "Piranha" (051): a small biting fish (distinct from the red piranha: small, silver-green)
-  size: small
-  floating: true
-  body: swimmer
-  prompt: >-
-    a small round silver-green fish seen from the side, a deep round body, an orange belly, a big underbite of small
-    pointed white teeth, a small red eye, small fins and a forked tail; it hovers horizontally, nothing touches the
-    ground, no water drawn; in every cell it floats at the same height in its box with clear empty space below it
-  attack: >-
-    darting forward toward the heroes, the jaws gaping wide, the body level and horizontal, the same size as in the
-    idle cell and at the same height, its belly and lowest fin no lower than in the idle cell (no leap, no diagonal),
-    the head well inside the middle cell
-  hurt: >-
-    knocked back, the body bent into a gentle curve while staying horizontal, the same size and at the same height as
-    in the idle cell, its belly and tail no lower than in the idle cell, the jaws clenched
-  face: its red eye and the toothy underbite are readable
-  extra_negative: water, bubbles, splashes, motion lines, streaks, armour plates, spines, legs, a vertical body
-  # DEFERRED (ROSTER_LOG R159): 3 of 3 attempts used; 1236 (R158) refused again (PROHIBITED_CONTENT)
-  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R156): no image (PROHIBITED_CONTENT); 1235 (R157): attack and hurt drawn lower, sliced by the shared offset
 - id: red_piranha
   # "Red Piranha" (052): larger, deep red and plated. Swimmer wording after the R156/R158/R160 refusals (ROSTER_LOG
   # batch B): the accepted R157 / shark R100 phrasing, no "belly ... no lower" or "same size" clause, plus the
@@ -1457,6 +1437,11 @@
   face: its yellow eye under the bony head plate and the heavy jutting lower jaw are readable
   extra_negative: water, bubbles, splashes, motion lines, streaks, silver scales, green scales, red colour, legs, a vertical body, an eyeball body
   seeds: [1236, 1235, 1234]   # 1234 (ROSTER_LOG R160) and 1235 (R277): no image (PROHIBITED_CONTENT); 1236: the orchestrator's final attempt, bronze / rust, no "teeth" or "fierce" (R282: accepted, the hurt sliced on the bottom row). DEFERRED (R283): 3 of 3 used; R282 can be re-cut offline (0 images) once the framework clamps per-frame floating offsets
+  variants:
+    # "Piranha" (051, classic pass): the silver kin, a palette swap of the red piranha (no extra images). Its own
+    # Gemini spec (silver-green, ROSTER_LOG R156-R159) was refused 3 of 3 times (PROHIBITED_CONTENT) and cut on
+    # 2026-11-15 (ROSTER_PLAN 051); the swap fills slot 051. Cold silver with a faint green cast.
+    - {id: piranha, hue: 150, sat: 0.22, val: 1.1}
 - id: crocodile
   # "Crocodile" (053): a dark green crocodile (distinct from the white crocodile)
   size: large
