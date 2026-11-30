@@ -424,6 +424,41 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - Scenarios: `pt3_sea_shrine_b2_room`, `pt3_marsh_b2_room`, `pt3_sky_castle_room`,
   `pt3_past_temple_room` (each + `_inside`); screenshots `22`-`31` in `~/temp/ff-game/playtest2/rooms/`.
 
+### PT3-R result (branch `pt3-rooms`, R-D0 to R-D4)
+- **Commits.** R-D0 `112968e4` (the room table); R-D1 `639de9db` (failing first), `4377942a` (the mechanism),
+  `0ae7769d` (the temple); R-D2 `e03ef07a`, `b3f40d7a`, `ddc865ea`, `991479aa` (the Mystic Key rooms, the review);
+  R-D3 `531c7847`, `530810f5`, `39f89594`, `a60219e1` (the unlocked rooms, the reviews); R-D4 (this: the doors pack,
+  AGENTS.md, this section). Rebased onto `pt3-beds`' B0 `64cdb658`.
+- **Rooms: 42 on 23 maps, 7 locked, 35 open** (the R1 table): temple-of-fiends 5, cornelia-castle 1,
+  cornelia-castle-2f 4, elfheim-castle 1, western-keep-2f 2, marsh-cave-b1 1, marsh-cave-b2 1, marsh-cave-b3 3,
+  dwarf-hall 1, cavern-earth-b2 1, cavern-earth-b3 2, cavern-earth-b5 1, ice-cavern-b3 1, waterfall-cave 1,
+  sea-shrine-b2 4, sea-shrine-b5 2, sky-castle-1f 2, sky-castle-2f 1, sky-castle-3f 3, sky-castle-4f 1,
+  past-temple-1 1, past-temple-2 2, past-temple-4 1. Locked: the temple treasury (L1), Cornelia's royal vault (L2,
+  re-carved), the Elfheim vault room (L3, re-carved, load-bearing: S9), the keep 2F reliquary and armoury (L4, L5),
+  Marsh B3's vault with the embalmers' room (L6), the Dwarf strongroom's double door (L7). Not placed: see the table
+  (U19 dropped, D-PT3R-31).
+- **Mechanism.** `MapData.rooms` + `schemaValidationRooms.ts`; `rooms_bake.py` (roofs, door frames from the AR iron
+  door / bar gate / raised portcullis; no new art, no AI call); `FieldRooms.ts` / `roomState.ts` (roof outside, black
+  mask inside, hidden outside contents, door frames, load inside, the head over the mask in a north door); no bounce
+  through `fieldRules.gateRefusal` (`FieldGateRefusal`, `PlayerController.moveGuard`) for every gate.
+- **Gates.** `quest --strict --mutate --jobs 4` (R-D2, the only `nonLoadBearing` / gate change): 123 jobs on 4
+  workers, wall 2524 s, cache stored e07da04a604a, 68 gate rows and 120 elements, none uncaught; `quest --strict` OK
+  (937,959 states); `npm run travel` 80 / 80 in window (no dungeon figure moved: no dungeon re-carved); `grind-fit
+  --check` OK; every edited layout script re-run clean, every changed map `--check-determinism` OK; `npm run build`
+  OK; `test:fast` 530 files, 13,032 tests, all passing (R-D4).
+- **Guardrail relaxed (standing rule).** Astos at L11: the win-rate bound 65-85 % re-baselined to 56-85 % (measured
+  59.5 %) after `gold_armlet` left `w_s6` .. `w_s8`'s `found` (D-PT3R-7, -21).
+- **Outside `nonLoadBearing`.** One `quest.yaml` edit: S9's walk opens the Elfheim vault's living gate first, the gate
+  having moved from the stair to the room's door (D-PT3R-18).
+- **For the integrator.** `rooms_bake.py` changes the compiler closure digest, so `--check-determinism --changed`
+  falls back to the full check (D-PT3R-17). The piranha.test.ts tsc fix (D-PT3R-16) is byte-equal to mainline's
+  `11fc9f28`. AGENTS.md: rooms, doors, the no-bounce rule, the AR prop count 315, the `pt3_*` previews.
+- **Doors pack (R7).** `~/temp/ff-game/pt3_packs/doors/` (`reference.png` / `_x2`, `render_canvas.png` / `_x4`,
+  `prompt.txt`, `README.md`, `manifest.json`): 9 dungeon families x {closed, open, locked, side closed, side open},
+  the side frames for doors in east / west walls (D-PT3R-25); built offline with Pillow, no AI call.
+- **Left.** The per-dungeon door art (the pack); side-door frames until then use the front-facing art; above-layer
+  deco art inside a room would draw over its roof (no built room has any).
+
 ### R2. The stray ford (S2)
 - **`hydro.crossing`** returns a run only when every flank cell is in WET. With none, `fords()` fills that crossing's
   river cells inside the corridor band as `.` and counts it in `cut`. The old fallback goes.
