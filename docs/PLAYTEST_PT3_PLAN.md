@@ -381,6 +381,18 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - Gates at b3f40d7a: `quest --strict --mutate --jobs 4`: 123 jobs on 4 workers, wall 2524 s, cache stored
   e07da04a604a, `mutations: OK (68 gate rows; 120 elements, each removal reported)`, none uncaught; `quest --strict`
   OK (937,959 states); `travel` 80 / 80; `grind-fit --check` OK; `test:fast` 530 files (2 failures fixed above).
+- D-PT3R-24 (integrator review of `15_marsh_b3_inside.png`): the cobbles at the top right and the right edge are the
+  room's own cells, not a leak: L6 is one locked room of three rects, and the shot shows its embalmers' room
+  [32, 4, 37, 14] (up past the view's top) and the join [30, 13, 31, 14]; its east wall (x 38-39) lies just past the
+  view's right edge, so the floor seems to run off-screen. No rect takes in a corridor or hall, and the mask misses
+  no cell: `fieldRooms.test.ts` now checks every view cell from inside (masked unless the room's or its walls'), the
+  margin past the map on every side, and every built room on its compiled map (no walkable cell outside the room
+  shows; every rect cell shows). No code change.
+- D-PT3R-25 (browser check of the Elfheim vault, the keep niches, the Dwarf strongroom): all read right (roof and
+  door from outside, black outside from inside). The keep 2F's AR `iron_door` dressing at (2, 4), a fake door two
+  cells from the reliquary's real one, is dropped from `props_ar_maps.DRESS` (315 AR props on 43 maps now). The
+  strongroom's doors are side doors (D-PT3R-3) drawn with the front-facing door art; the doors pack (R-D4) should
+  add a side-door frame.
 - Scenarios: `pt3_castle_treasury` (+ `_key`), `pt3_marsh_b3_room` (+ `_key`), `pt3_elfheim_vault_key`,
   `pt3_keep_niches_key`, `pt3_dwarf_strongroom_key`.
 

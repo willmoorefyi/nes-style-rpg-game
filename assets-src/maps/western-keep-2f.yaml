@@ -170,13 +170,6 @@ objects:
 - {type: flowers, x: 17, y: 21}
 - type: deco
   parts:
-  - [ar_iron_door_0_0, ar_iron_door_0_1]
-  - [ar_iron_door_1_0, ar_iron_door_1_1]
-  x: 2
-  y: 4
-  on_wall: true
-- type: deco
-  parts:
   - [ar_candelabra_0_0]
   - [ar_candelabra_1_0]
   x: 31

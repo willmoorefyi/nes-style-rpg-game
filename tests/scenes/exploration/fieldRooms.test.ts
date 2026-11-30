@@ -13,6 +13,10 @@ import { aboveZIndex } from '../../../src/rendering/BakedMapRenderer.js';
 import { TILE_SIZE } from '../../../src/core/LayoutConstants.js';
 import type { RoomDef } from '../../../src/types/index.js';
 import { createMapData } from '../../helpers/testUtils.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { parse } from 'yaml';
+import { CollisionMap } from '../../../src/rendering/CollisionMap.js';
+import type { MapData } from '../../../src/types/index.js';
 
 /**
  * 12x10: wall everywhere but the vault's floor [2, 2, 5, 3], its door (3, 4) and the corridor row y 5 (x 1-10).
@@ -167,4 +171,57 @@ describe('FieldAmbient.setHidden', () => {
     amb.setHidden(null);
     expect(amb.sources.map((s) => s.root.visible)).toEqual([true, true]);
   });
+});
+
+describe('FieldRooms: the mask covers everything but the room (integrator review, R-D2)', () => {
+  const VIEW = { w: 20, h: 11 };                        // the 2x field view in cells (AGENTS.md: 20x11)
+  const inRoom = (r: RoomDef, x: number, y: number) => roomAt([r], { x, y })?.id === r.id;
+
+  it('inside: every cell of the view not in the room\'s rects / doors is masked or an unwalkable wall cell the view shows, out to the view\'s edges and past the map (the margin)', () => {
+    const world = new Container();
+    const fr = new FieldRooms();
+    fr.setMap(map(), world, textures(), walkable, { setHidden: vi.fn() });
+    fr.update({ x: 3, y: 3 }, [{ x: 3, y: 3 }], []);
+    const shown = shownCells(vault, W, H, walkable);
+    for (let y = 3 - VIEW.h; y <= 3 + VIEW.h; y++) {
+      for (let x = 3 - VIEW.w; x <= 3 + VIEW.w; x++) {
+        const onMap = x >= 0 && y >= 0 && x < W && y < H;
+        if (!onMap) continue;
+        if (walkable(x, y) && !inRoom(vault, x, y)) expect(fr.masked(x, y), `${x},${y}`).toBe(true);
+        expect(fr.masked(x, y), `${x},${y}`).toBe(!shown.has(y * W + x));
+      }
+    }
+    // past the map: the mask's margin reaches beyond half a view on every side
+    const g = world.children.find((c) => c.zIndex === fr.maskZIndex && c.visible)!;
+    const b = g.getLocalBounds();
+    expect(b.x).toBeLessThanOrEqual(-VIEW.w * TILE_SIZE);
+    expect(b.y).toBeLessThanOrEqual(-VIEW.h * TILE_SIZE);
+    expect(b.x + b.width).toBeGreaterThanOrEqual((W + VIEW.w) * TILE_SIZE);
+    expect(b.y + b.height).toBeGreaterThanOrEqual((H + VIEW.h) * TILE_SIZE);
+  });
+
+  // every room built so far, on its compiled map: from inside, no walkable cell outside the room shows, and the walkable
+  // cells that show are exactly the room's rects and doors (no corridor or hall leaks in through the walls)
+  const maps = readdirSync('assets/maps/ai').filter((f) => f.endsWith('.yaml') && f !== 'index.yaml')
+    .map((f) => parse(readFileSync(`assets/maps/ai/${f}`, 'utf-8')) as MapData).filter((m) => (m.rooms ?? []).length);
+  it('there are built rooms to check', () => expect(maps.length).toBeGreaterThan(0));
+  for (const m of maps) {
+    for (const r of m.rooms!) {
+      it(`${m.id} ${r.id}: inside, only the room's own walkable cells show`, () => {
+        const col = new CollisionMap(m);
+        const walk = (x: number, y: number) => col.isWalkable(x, y);
+        const shown = shownCells(r, m.width, m.height, walk);
+        const leaks: string[] = [];
+        for (const i of shown) {
+          const x = i % m.width;
+          const y = Math.floor(i / m.width);
+          if (walk(x, y) && !inRoom(r, x, y)) leaks.push(`${x},${y}`);
+        }
+        expect(leaks).toEqual([]);
+        for (const [x0, y0, x1, y1] of r.rects) {
+          for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) expect(shown.has(y * m.width + x), `${x},${y}`).toBe(true);
+        }
+      });
+    }
+  }
 });

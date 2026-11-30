@@ -16,7 +16,7 @@ DRESS: dict[str, list[tuple[str, int, int]]] = {
     "western-keep-1f": [("portcullis_closed", 7, 4), ("bookshelf_ruined", 31, 13), ("standing_torch", 19, 13),
         ("brazier_tall", 3, 13), ("cage_hanging", 26, 5), ("wall_torch", 17, 4), ("wall_torch", 11, 16),
         ("wall_torch", 33, 4), ("cobweb", 25, 16), ("barrels", 17, 26)],
-    "western-keep-2f": [("iron_door", 2, 4), ("candelabra", 31, 5), ("standing_torch", 22, 4), ("wall_torch", 11, 3),
+    "western-keep-2f": [("candelabra", 31, 5), ("standing_torch", 22, 4), ("wall_torch", 11, 3),
         ("wall_torch", 8, 12), ("wall_chains", 23, 12), ("cage_floor", 6, 21), ("barrels", 27, 21)],
     "cavern-earth-b1": [("crystal_tall", 4, 2), ("stalagmite", 42, 2), ("wall_torch", 21, 12), ("cobweb", 38, 17),
         ("mine_cart_ore", 30, 29), ("crystal_cluster", 6, 7), ("bone_pile", 21, 29), ("barrels", 41, 7)],
