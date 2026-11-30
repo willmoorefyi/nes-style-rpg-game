@@ -16,10 +16,10 @@ import { loadRealRegistries } from '../helpers/realData.js';
 import { testEnemy } from '../helpers/testUtils.js';
 
 const hero = (...wear: string[]): Character => {
-  const c = new Character({ name: 'FGHTR', classData: ClassRegistry.getClass('warrior')!, level: 10 });
+  const c = new Character({ name: 'FGHTR', classData: ClassRegistry.getClass('knight')!, level: 10 });
   for (const id of wear) {
     const it = ItemRegistry.getItem(id)!;
-    c.equip(it.slot ?? 'armor', it);
+    expect(c.equip(it.slot ?? 'armor', it), id).not.toBe(false);
   }
   return c;
 };

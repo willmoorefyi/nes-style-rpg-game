@@ -10,7 +10,7 @@
 export const PROTECT_CATEGORIES = ['status', 'poison_stone', 'death', 'earth', 'time'] as const;
 export type ProtectCategory = (typeof PROTECT_CATEGORIES)[number];
 
-/** The on-hit statuses the spec lists ("Can inflict ..."); display only until E-F2. */
+/** The on-hit statuses the spec lists ("Can inflict ..."); rolled per connecting hit since pass CG-3 (attackStatus.ts). */
 export const ATTACK_STATUSES = ['poison', 'stun', 'sleep', 'blind', 'stone', 'death'] as const;
 export type AttackStatus = (typeof ATTACK_STATUSES)[number];
 

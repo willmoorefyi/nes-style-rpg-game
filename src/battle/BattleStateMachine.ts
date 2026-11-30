@@ -540,7 +540,7 @@ export class BattleStateMachine {
 
     if (this.livingEnemies.length === 0) {
       this.finish('victory');
-    } else if (this.livingParty.length === 0) {
+    } else if (this.livingParty.every((c) => c.statusTracker.has('stone'))) {   // pass CG-3: all fallen or stone (NES)
       this.finish('defeat');
     } else {
       this._state = 'command_select';

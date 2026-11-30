@@ -59,14 +59,14 @@ function member(cls: string, xp: number, kit: string, i: number): Character {
 const level = (party: Character[]): number => party.reduce((s, c) => s + fractionalLevel(c.xp), 0) / party.length;
 
 function rest(party: Character[]): void {
-  for (const c of party) { c.currentHp = c.maxHp; c.restoreAllCharges(); }
+  for (const c of party) { c.currentHp = c.maxHp; c.restoreAllCharges(); c.statusTracker.clear(); }   // the inn (CG-3)
 }
 
 function needsInn(party: Character[]): boolean {
   const hp = party.reduce((s, c) => s + Math.max(0, c.currentHp), 0);
   const max = party.reduce((s, c) => s + c.maxHp, 0);
   const wm = party[2];
-  return party.some((c) => c.currentHp <= 0) || hp < 0.45 * max
+  return party.some((c) => c.currentHp <= 0 || c.statusTracker.has('stone')) || hp < 0.45 * max
     || (!wm.hasCharges(1) && party.some((c) => c.currentHp < 0.5 * c.maxHp));
 }
 

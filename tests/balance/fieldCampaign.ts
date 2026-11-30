@@ -89,7 +89,7 @@ export function campaign(seed: number, opts: CampaignOptions = {}): Campaign {
   const inn = (atL2 = false): void => {
     inns++;
     gold -= Math.min(gold, innPrice);
-    for (const c of party) { c.currentHp = c.maxHp; c.restoreAllCharges(); }
+    for (const c of party) { c.currentHp = c.maxHp; c.restoreAllCharges(); c.statusTracker.clear(); }   // the inn (CG-3)
     if (!atL2 || !opts.noShopBeforeL2) shop();
   };
   for (const [zone, count] of opts.schedule ?? SCHEDULE) {
@@ -112,7 +112,7 @@ export function campaign(seed: number, opts: CampaignOptions = {}): Campaign {
       const hp = party.reduce((s, c) => s + Math.max(0, c.currentHp), 0);
       const max = party.reduce((s, c) => s + c.maxHp, 0);
       const wm = party[PARTY.indexOf('white_mage')];
-      if (party.some((c) => c.currentHp <= 0) || hp < 0.45 * max
+      if (party.some((c) => c.currentHp <= 0 || c.statusTracker.has('stone')) || hp < 0.45 * max
         || (!wm.hasCharges(1) && party.some((c) => c.currentHp < 0.5 * c.maxHp))) inn(newL2);
       if (newL2) goldAtL2 = gold;
     }

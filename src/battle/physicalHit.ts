@@ -4,6 +4,7 @@ import type { DamageEvent, EnemyInstance } from './BattleStateMachine.js';
 import { attackLine, resolveEnemyAttack, resolvePartyAttack } from './PhysicalAttack.js';
 import { setEnemyHp } from './enemyHp.js';
 import { executeSlam } from './slamAttack.js';
+import { applyAttackStatus } from './attackStatus.js';
 
 /**
  * The physical hits of a battle (docs/CHAOS_FORMS_PLAN.md 2.2 item 8, A3): a party member's Fight and an enemy's
@@ -61,5 +62,6 @@ export function executeEnemyAttack(deps: PhysicalHitDeps, enemyId: string, targe
   hero.currentHp = hero.currentHp - result.damage;
   deps.say(attackLine(enemy.displayName, hero.name, result));
   deps.damage({ targetId, damage: result.damage, isHeal: false, isCrit: result.critical });
-  if (hero.currentHp <= 0) deps.say(`${hero.name} fell!`);
+  if (hero.currentHp <= 0) return deps.say(`${hero.name} fell!`);
+  applyAttackStatus(enemy, hero, result.hitsLanded, deps.rng, deps.say);   // pass CG-3: FF1's touch statuses
 }

@@ -45,7 +45,7 @@ describe('w_ert_d: the Rime Sovereign and the earth elementals (S13, kit w_s13)'
     expect(bossWinRate(LICH, 15, 'w_s13', 'sensible', N)).toBeLessThanOrEqual(0.54);
   });
 
-  it('sensible Lv19, the band top, wins >= 85 % (S1-5 90.25, restored from the EQ INTENT 65: EQ 70.5, was 91.3)', () => {
-    expect(bossWinRate(LICH, 19, 'w_s13', 'sensible', N)).toBeGreaterThanOrEqual(0.85);
+  it('sensible Lv19, the band top, wins >= 80 % (CG-3 83.75: the Rime Sovereign\'s paralysing touch; was 85, S1-5 90.25; EQ 70.5, was 91.3)', () => {
+    expect(bossWinRate(LICH, 19, 'w_s13', 'sensible', N)).toBeGreaterThanOrEqual(0.80);
   });
 });
