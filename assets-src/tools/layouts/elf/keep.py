@@ -121,7 +121,9 @@ f1.npcs += [
     {"id": "courtier_vell", "sprite": "burgher", "tint": "#b7a46a", "x": 15, "y": 19,
      "dialog": talk(["The king rode south-west to the fens and came back laughing at nothing.",
                      "He lost his crown there, he says. He will see no one who comes without it."],
-                    ["The man on the throne was never our king. I bowed to him for a season. I won't forget it."],
+                    ["The man on the throne was never our king. I bowed to him for a season. I won't forget it.",
+                     # PT3-B4: the herb chain's pointer from the keep to Matoya (the eye Astos drops)
+                     "That crystal eye he hoarded... the witch Matoya, in her cave north of Cornelia, lost one."],
                     ["The king rode south-west to the fens and has not been seen since.",
                      "They say he lost his crown there. Until it is found, the throne upstairs stays empty."])},
     {"id": "chapel_keeper", "sprite": "villager_f", "x": 27, "y": 20,
@@ -182,7 +184,7 @@ f2.npcs += [
      "dialog": [
          {"condition": "item:crown", "text": ["King: My crown! You found it in the fens. Give it here, faithful ones."]},
          {"text": ["King: You come before your king with empty hands?",
-                   "My crown was lost in the fens to the south-west, when the marsh swallowed my escort.",
+                   "My crown was lost in the Marsh Cave, in the fens to the south-west, when the marsh swallowed my escort.",
                    "Bring it to me, and the keep will remember you."]}]},
     {"id": "astos", "sprite": "king", "tint": "#9a86c4", "x": 14, "y": 7, "showIf": "ELF_O_CROWN_GIVEN",
      "hideIf": "ASTOS_DEFEATED",
