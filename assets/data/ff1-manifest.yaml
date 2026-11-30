@@ -1,0 +1,1363 @@
+# The canonical NES FF1 content (pass CG, docs/CLASSIC_GAPS_PLAN.md 3): every equippable, consumable, key item,
+# spell, bestiary enemy and music track of FF1, mapped to this game's ids. tests/data/ff1Manifest.test.ts fails on any
+# row with neither `game` nor an allowed `pending`, so absent FF1 content cannot go unnoticed.
+# Sources (each fact cited in ~/temp/ff-game/classic-gaps/ff1_facts.md):
+#   MECH  GameFAQs NES FF1 mechanics FAQ 57009 (anomie, Paulygon): spells, learn lists, charges, item effects
+#   DIS   Entroper/FF1Disassembly (Disch): the music tracks (lut_VehicleMusic, lut_TilesetMusicTrack)
+#   FAN   finalfantasy.fandom.com "Bestiary (Final Fantasy)": the Pixel Remaster numbering 1..128
+#   REF   ~/temp/ff-game/shops/ff1_equipment_reference.yaml (fandom, StrategyWiki, RPGClassics): the 80 equippables
+gear:
+- ff1: small_dagger
+  nes: Small Dagger
+  slot: weapon
+  game: small_knife
+- ff1: large_dagger
+  nes: Large Dagger
+  slot: weapon
+  game: large_dagger
+- ff1: silver_knife
+  nes: Silver Knife
+  slot: weapon
+  game: mythril_knife
+- ff1: catclaw
+  nes: CatClaw
+  slot: weapon
+  game: cat_claw
+- ff1: rapier
+  nes: Rapier
+  slot: weapon
+  game: rapier
+- ff1: scimitar
+  nes: Scimitar
+  slot: weapon
+  game: scimitar
+- ff1: sabre
+  nes: Sabre
+  slot: weapon
+  game: sabre
+- ff1: short_sword
+  nes: Short Sword
+  slot: weapon
+  game: short_sword
+- ff1: falchon
+  nes: Falchon
+  slot: weapon
+  game: falchion
+- ff1: were_sword
+  nes: Were Sword
+  slot: weapon
+- ff1: rune_sword
+  nes: Rune Sword
+  slot: weapon
+- ff1: dragon_sword
+  nes: Dragon Sword
+  slot: weapon
+- ff1: coral_sword
+  nes: Coral Sword
+  slot: weapon
+  game: coral_sword
+- ff1: long_sword
+  nes: Long Sword
+  slot: weapon
+  game: long_sword
+- ff1: giant_sword
+  nes: Giant Sword
+  slot: weapon
+- ff1: bane_sword
+  nes: Bane Sword
+  slot: weapon
+- ff1: silver_sword
+  nes: Silver Sword
+  slot: weapon
+  game: mythril_sword
+- ff1: vorpal
+  nes: Vorpal
+  slot: weapon
+  game: vorpal_sword
+- ff1: flame_sword
+  nes: Flame Sword
+  slot: weapon
+  game: flame_sword
+- ff1: ice_sword
+  nes: Ice Sword
+  slot: weapon
+  game: ice_brand
+- ff1: defense
+  nes: Defense
+  slot: weapon
+  game: defender
+- ff1: sun_sword
+  nes: Sun Sword
+  slot: weapon
+  game: sun_blade
+- ff1: katana
+  nes: Katana
+  slot: weapon
+- ff1: xcalber
+  nes: Xcalber
+  slot: weapon
+  game: excalibur
+- ff1: masmune
+  nes: Masmune
+  slot: weapon
+  game: masamune
+- ff1: wooden_nunchuck
+  nes: Wooden Nunchuck
+  slot: weapon
+  game: wooden_nunchaku
+- ff1: iron_nunchuck
+  nes: Iron Nunchuck
+  slot: weapon
+  game: iron_nunchaku
+- ff1: hand_axe
+  nes: Hand Axe
+  slot: weapon
+  game: hand_axe
+- ff1: great_axe
+  nes: Great Axe
+  slot: weapon
+  game: great_axe
+- ff1: silver_axe
+  nes: Silver Axe
+  slot: weapon
+  game: silver_axe
+- ff1: light_axe
+  nes: Light Axe
+  slot: weapon
+- ff1: iron_hammer
+  nes: Iron Hammer
+  slot: weapon
+  game: hammer
+- ff1: silver_hammer
+  nes: Silver Hammer
+  slot: weapon
+  game: mythril_hammer
+- ff1: thors_hammer
+  nes: Thor's Hammer
+  slot: weapon
+  game: thor_hammer
+- ff1: wooden_staff
+  nes: Wooden Staff
+  slot: weapon
+  game: staff
+- ff1: power_staff
+  nes: Power Staff
+  slot: weapon
+  game: power_staff
+- ff1: iron_staff
+  nes: Iron Staff
+  slot: weapon
+  game: iron_staff
+- ff1: heal_staff
+  nes: Heal Staff
+  slot: weapon
+- ff1: mage_staff
+  nes: Mage Staff
+  slot: weapon
+- ff1: wizard_staff
+  nes: Wizard Staff
+  slot: weapon
+  game: wizard_staff
+- ff1: cloth
+  nes: Cloth
+  slot: armor
+  game: cloth
+- ff1: wooden_armor
+  nes: Wooden Armor
+  slot: armor
+  game:
+  - leather_armor
+  - wooden_armor
+- ff1: chain_armor
+  nes: Chain Armor
+  slot: armor
+  game: chain_mail
+- ff1: iron_armor
+  nes: Iron Armor
+  slot: armor
+  game: iron_armor
+- ff1: steel_armor
+  nes: Steel Armor
+  slot: armor
+  game: mythril_armor
+- ff1: silver_armor
+  nes: Silver Armor
+  slot: armor
+  game: mythril_mail
+- ff1: flame_armor
+  nes: Flame Armor
+  slot: armor
+- ff1: ice_armor
+  nes: Ice Armor
+  slot: armor
+- ff1: opal_armor
+  nes: Opal Armor
+  slot: armor
+  game:
+  - opal_armor
+  - diamond_armor
+- ff1: dragon_armor
+  nes: Dragon Armor
+  slot: armor
+  game: dragon_armor
+- ff1: white_shirt
+  nes: White Shirt
+  slot: armor
+  game: white_robe
+- ff1: black_shirt
+  nes: Black Shirt
+  slot: armor
+  game: black_robe
+- ff1: copper_bracelet
+  nes: Copper Bracelet
+  slot: armor
+  game: copper_bracelet
+- ff1: silver_bracelet
+  nes: Silver Bracelet
+  slot: armor
+  game: silver_armlet
+- ff1: gold_bracelet
+  nes: Gold Bracelet
+  slot: armor
+  game: gold_armlet
+- ff1: opal_bracelet
+  nes: Opal Bracelet
+  slot: armor
+  game:
+  - opal_armlet
+  - diamond_armlet
+- ff1: wooden_shield
+  nes: Wooden Shield
+  slot: shield
+  game: wooden_shield
+- ff1: buckler
+  nes: Buckler
+  slot: shield
+  game: buckler
+- ff1: iron_shield
+  nes: Iron Shield
+  slot: shield
+  game: iron_shield
+- ff1: silver_shield
+  nes: Silver Shield
+  slot: shield
+  game: mythril_shield
+- ff1: flame_shield
+  nes: Flame Shield
+  slot: shield
+- ff1: ice_shield
+  nes: Ice Shield
+  slot: shield
+- ff1: opal_shield
+  nes: Opal Shield
+  slot: shield
+  game: diamond_shield
+- ff1: aegis_shield
+  nes: Aegis Shield
+  slot: shield
+  game: aegis_shield
+- ff1: procape
+  nes: ProCape
+  slot: shield
+- ff1: cap
+  nes: Cap
+  slot: helmet
+  game: cap
+- ff1: wooden_helmet
+  nes: Wooden Helmet
+  slot: helmet
+  game: iron_helm
+- ff1: iron_helmet
+  nes: Iron Helmet
+  slot: helmet
+  game: great_helm
+- ff1: silver_helmet
+  nes: Silver Helmet
+  slot: helmet
+  game: mythril_helm
+- ff1: opal_helmet
+  nes: Opal Helmet
+  slot: helmet
+  game:
+  - opal_helm
+  - diamond_helm
+- ff1: heal_helmet
+  nes: Heal Helmet
+  slot: helmet
+- ff1: ribbon
+  nes: Ribbon
+  slot: helmet
+- ff1: gloves
+  nes: Gloves
+  slot: hands
+  game: gloves
+- ff1: copper_gauntlet
+  nes: Copper Gauntlet
+  slot: hands
+  game: copper_gauntlet
+- ff1: iron_gauntlet
+  nes: Iron Gauntlet
+  slot: hands
+  game: iron_gauntlet
+- ff1: silver_gauntlet
+  nes: Silver Gauntlet
+  slot: hands
+  game: silver_gauntlet
+- ff1: zeus_gauntlet
+  nes: Zeus Gauntlet
+  slot: hands
+  game: zeus_gauntlet
+- ff1: power_gauntlet
+  nes: Power Gauntlet
+  slot: hands
+  game: power_gauntlet
+- ff1: opal_gauntlet
+  nes: Opal Gauntlet
+  slot: hands
+  game: opal_gauntlet
+- ff1: proring
+  nes: ProRing
+  slot: hands
+  game: pro_ring
+consumables:
+- nes: Heal
+  game: potion
+- nes: Pure
+  game: antidote
+- nes: Soft
+  game: soft
+- nes: Tent
+  game: tent
+- nes: Cabin
+  game: cabin
+- nes: House
+  game: house
+keyItems:
+- nes: Lute
+  game: lute
+- nes: Crown
+  game: crown
+- nes: Crystal
+  game: crystal_eye
+- nes: Herb
+  game: herb
+- nes: Key
+  game: mystic_key
+- nes: TNT
+  game: tnt
+- nes: Adamant
+  game: adamant
+- nes: Slab
+  game: slab
+- nes: Ruby
+  game: ruby
+- nes: Rod
+  game: rod
+- nes: Floater
+  game: levistone
+- nes: Chime
+  game: chime
+- nes: Tail
+  game: ordeal_seal
+- nes: Cube
+  game: cube
+- nes: Bottle
+  game: fairy_bottle
+- nes: Oxyale
+  game: oxyale
+- nes: Canoe
+  game: canoe
+spells:
+- ff1: CURE
+  level: 1
+  school: white
+  game: cure
+  learnBy:
+  - knight
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: HARM
+  level: 1
+  school: white
+  game: harm
+  learnBy:
+  - white_mage
+  - white_wizard
+- ff1: FOG
+  level: 1
+  school: white
+  game: fog
+  learnBy:
+  - knight
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: RUSE
+  level: 1
+  school: white
+  game: ruse
+  learnBy:
+  - knight
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: FIRE
+  level: 1
+  school: black
+  game: fire
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: SLEP
+  level: 1
+  school: black
+  game: slep
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: LOCK
+  level: 1
+  school: black
+  game: lock
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: LIT
+  level: 1
+  school: black
+  game: lit
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: LAMP
+  level: 2
+  school: white
+  game: lamp
+  learnBy:
+  - knight
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: MUTE
+  level: 2
+  school: white
+  game: mute
+  learnBy:
+  - knight
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: ALIT
+  level: 2
+  school: white
+  game: alit
+  learnBy:
+  - knight
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: INVS
+  level: 2
+  school: white
+  game: invs
+  learnBy:
+  - knight
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: ICE
+  level: 2
+  school: black
+  game: ice
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: DARK
+  level: 2
+  school: black
+  game: dark
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: TMPR
+  level: 2
+  school: black
+  game: tmpr
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: SLOW
+  level: 2
+  school: black
+  game: slow
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: CUR2
+  level: 3
+  school: white
+  game: cure2
+  learnBy:
+  - knight
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: HRM2
+  level: 3
+  school: white
+  game: hrm2
+  learnBy:
+  - white_mage
+  - white_wizard
+- ff1: AFIR
+  level: 3
+  school: white
+  game: afir
+  learnBy:
+  - knight
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: HEAL
+  level: 3
+  school: white
+  game: heal
+  learnBy:
+  - white_mage
+  - white_wizard
+- ff1: FIR2
+  level: 3
+  school: black
+  game: fir2
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: HOLD
+  level: 3
+  school: black
+  game: hold
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: LIT2
+  level: 3
+  school: black
+  game: lit2
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: LOK2
+  level: 3
+  school: black
+  game: lok2
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: PURE
+  level: 4
+  school: white
+  game: pure
+  learnBy:
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: FEAR
+  level: 4
+  school: white
+  game: fear
+  learnBy:
+  - white_mage
+  - white_wizard
+- ff1: AICE
+  level: 4
+  school: white
+  game: aice
+  learnBy:
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: AMUT
+  level: 4
+  school: white
+  game: amut
+  learnBy:
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: SLP2
+  level: 4
+  school: black
+  game: slp2
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: FAST
+  level: 4
+  school: black
+  game: fast
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: CONF
+  level: 4
+  school: black
+  game: conf
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: ICE2
+  level: 4
+  school: black
+  game: ice2
+  learnBy:
+  - ninja
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: CUR3
+  level: 5
+  school: white
+  game: cure3
+  learnBy:
+  - red_mage
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: LIFE
+  level: 5
+  school: white
+  game: life
+  learnBy:
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: HRM3
+  level: 5
+  school: white
+  game: hrm3
+  learnBy:
+  - white_mage
+  - white_wizard
+- ff1: HEL2
+  level: 5
+  school: white
+  game: hel2
+  learnBy:
+  - white_mage
+  - white_wizard
+- ff1: FIR3
+  level: 5
+  school: black
+  game: fir3
+  learnBy:
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: BANE
+  level: 5
+  school: black
+  game: bane
+  learnBy:
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: WARP
+  level: 5
+  school: black
+  game: warp
+  learnBy:
+  - red_wizard
+  - black_wizard
+- ff1: SLO2
+  level: 5
+  school: black
+  game: slo2
+  learnBy:
+  - red_mage
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: SOFT
+  level: 6
+  school: white
+  game: soft
+  learnBy:
+  - white_mage
+  - white_wizard
+- ff1: EXIT
+  level: 6
+  school: white
+  game: exit
+  learnBy:
+  - red_wizard
+  - white_wizard
+- ff1: FOG2
+  level: 6
+  school: white
+  game: fog2
+  learnBy:
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: INV2
+  level: 6
+  school: white
+  game: inv2
+  learnBy:
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: LIT3
+  level: 6
+  school: black
+  game: lit3
+  learnBy:
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: RUB
+  level: 6
+  school: black
+  game: rub
+  learnBy:
+  - black_mage
+  - black_wizard
+- ff1: QAKE
+  level: 6
+  school: black
+  game: qake
+  learnBy:
+  - black_mage
+  - black_wizard
+- ff1: STUN
+  level: 6
+  school: black
+  game: stun
+  learnBy:
+  - black_mage
+  - black_wizard
+- ff1: CUR4
+  level: 7
+  school: white
+  game: cur4
+  learnBy:
+  - white_wizard
+- ff1: HRM4
+  level: 7
+  school: white
+  game: hrm4
+  learnBy:
+  - white_wizard
+- ff1: ARUB
+  level: 7
+  school: white
+  game: arub
+  learnBy:
+  - red_wizard
+  - white_mage
+  - white_wizard
+- ff1: HEL3
+  level: 7
+  school: white
+  game: hel3
+  learnBy:
+  - white_mage
+  - white_wizard
+- ff1: ICE3
+  level: 7
+  school: black
+  game: ice3
+  learnBy:
+  - red_wizard
+  - black_mage
+  - black_wizard
+- ff1: BRAK
+  level: 7
+  school: black
+  game: brak
+  learnBy:
+  - black_wizard
+- ff1: SABR
+  level: 7
+  school: black
+  game: sabr
+  learnBy:
+  - black_wizard
+- ff1: BLND
+  level: 7
+  school: black
+  game: blnd
+  learnBy:
+  - black_mage
+  - black_wizard
+- ff1: LIF2
+  level: 8
+  school: white
+  game: lif2
+  learnBy:
+  - white_wizard
+- ff1: FADE
+  level: 8
+  school: white
+  game: fade
+  learnBy:
+  - white_wizard
+- ff1: WALL
+  level: 8
+  school: white
+  game: wall
+  learnBy:
+  - white_wizard
+- ff1: XFER
+  level: 8
+  school: white
+  game: xfer
+  learnBy:
+  - white_wizard
+- ff1: NUKE
+  level: 8
+  school: black
+  game: nuke
+  learnBy:
+  - black_wizard
+- ff1: STOP
+  level: 8
+  school: black
+  game: stop
+  learnBy:
+  - black_wizard
+- ff1: ZAP!
+  level: 8
+  school: black
+  game: zap
+  learnBy:
+  - black_wizard
+- ff1: XXXX
+  level: 8
+  school: black
+  game: xxxx
+  learnBy:
+  - black_wizard
+enemies:
+- num: 1
+  name: Goblin
+  game: goblin
+- num: 2
+  name: Goblin Guard
+  game: gr_imp
+- num: 3
+  name: Wolf
+  game: wolf
+- num: 4
+  name: Crazy Horse
+  game: crazy_horse
+- num: 5
+  name: Skeleton
+  game: skeleton
+- num: 6
+  name: Black Widow
+  game: black_widow
+- num: 7
+  name: Gigas Worm
+  game: gigas_worm
+- num: 8
+  name: Warg Wolf
+  game: gr_wolf
+- num: 9
+  name: Werewolf
+  game: werewolf
+- num: 10
+  name: Zombie
+  game: zombie
+- num: 11
+  name: Ghoul
+  game: ghoul
+- num: 12
+  name: Garland
+  game: garland
+- num: 13
+  name: Cobra
+  game: cobra
+- num: 14
+  name: Ogre
+  game: ogre
+- num: 15
+  name: Ogre Chief
+  game: ogre_chief
+- num: 16
+  name: Lizard
+  game: lizard
+- num: 17
+  name: Pirate
+  game: pirate
+- num: 18
+  name: Sahagin
+  game: sahagin
+- num: 19
+  name: Sahagin Chief
+  game: sahagin_chief
+- num: 20
+  name: Buccaneer
+  game: buccaneer
+- num: 21
+  name: Shark
+  game: shark
+- num: 22
+  name: Bigeyes
+  game: bigeyes
+- num: 23
+  name: Tarantula
+  game: tarantula
+- num: 24
+  name: Ghast
+  game: ghast
+- num: 25
+  name: Scorpion
+  game: scorpion
+- num: 26
+  name: Shadow
+  game: shadow
+- num: 27
+  name: Green Slime
+  game: green_slime
+- num: 28
+  name: Crawler
+  game: crawler
+- num: 29
+  name: Gray Ooze
+  game: gray_ooze
+- num: 30
+  name: Gargoyle
+  game: gargoyle
+- num: 31
+  name: Bloodbones
+  game: bloodbones
+- num: 32
+  name: Piscodemon
+  game: piscodemon
+- num: 33
+  name: Astos
+  game: astos
+- num: 34
+  name: Mummy
+  game: mummy
+- num: 35
+  name: Wraith
+  game: wraith
+- num: 36
+  name: Anaconda
+  game: anaconda
+- num: 37
+  name: Hyenadon
+  game: hyenadon
+- num: 38
+  name: Lesser Tiger
+  game: lesser_tiger
+- num: 39
+  name: Minotaur
+  game: minotaur
+- num: 40
+  name: Hill Gigas
+  game: hill_gigas
+- num: 41
+  name: Earth Elemental
+  game: earth_elemental
+- num: 42
+  name: Troll
+  game: troll
+- num: 43
+  name: Wight
+  game: wight
+- num: 44
+  name: Ochre Jelly
+  game: ochre_jelly
+- num: 45
+  name: Cockatrice
+  game: cockatrice
+- num: 46
+  name: Vampire
+  game: vampire
+- num: 47
+  name: Ogre Mage
+  game: ogre_mage
+- num: 48
+  name: Sphinx
+  game: sphinx
+- num: 49
+  name: Lich
+  game: lich
+- num: 50
+  name: Ankheg
+  game: ankheg
+- num: 51
+  name: Piranha
+- num: 52
+  name: Red Piranha
+  game: red_piranha
+- num: 53
+  name: Crocodile
+  game: crocodile
+- num: 54
+  name: White Croc
+  game: white_crocodile
+- num: 55
+  name: Ochu
+  game: ochu
+- num: 56
+  name: Neochu
+  game: neochu
+- num: 57
+  name: Hydra
+  game: hydra
+- num: 58
+  name: Horned Devil
+  game: horned_devil
+- num: 59
+  name: Pyrolisk
+  game: pyrolisk
+- num: 60
+  name: Fire Elemental
+  game: fire_elemental
+- num: 61
+  name: Fire Hydra
+  game: fire_hydra
+- num: 62
+  name: Lava Worm
+  game: lava_worm
+- num: 63
+  name: Hellhound
+  game: hellhound
+- num: 64
+  name: Fire Lizard
+  game: fire_lizard
+- num: 65
+  name: Fire Gigas
+  game: fire_gigas
+- num: 66
+  name: Red Dragon
+  game: dragon
+- num: 67
+  name: Marilith
+  game: ashen_queen
+- num: 68
+  name: White Dragon
+  game: white_dragon
+- num: 69
+  name: Winter Wolf
+  game: winter_wolf
+- num: 70
+  name: Mindflayer
+  game: mindflayer
+- num: 71
+  name: Ice Gigas
+  game: ice_gigas
+- num: 72
+  name: Specter
+  game: specter
+- num: 73
+  name: Remorazz
+  game: remorazz
+- num: 74
+  name: Dark Wizard
+  game: dark_wizard
+- num: 75
+  name: Evil Eye
+  game: evil_eye
+- num: 76
+  name: Desert Baretta
+  game: desert_baretta
+- num: 77
+  name: Sabertooth
+  game: sabertooth
+- num: 78
+  name: Wyvern
+  game: wyvern
+- num: 79
+  name: Wyrm
+  game: wyrm
+- num: 80
+  name: Manticore
+  game: manticore
+- num: 81
+  name: Baretta
+  game: baretta
+- num: 82
+  name: Basilisk
+  game: basilisk
+- num: 83
+  name: Allosaurus
+  game: allosaurus
+- num: 84
+  name: Weretiger
+  game: weretiger
+- num: 85
+  name: Sand Worm
+  game: sand_worm
+- num: 86
+  name: Minotaur Zombie
+  game: minotaur_zombie
+- num: 87
+  name: King Mummy
+  game: king_mummy
+- num: 88
+  name: Medusa
+  game: medusa
+- num: 89
+  name: Rakshasa
+  game: rakshasa
+- num: 90
+  name: Clay Golem
+  game: clay_golem
+- num: 91
+  name: Nightmare
+  game: nightmare
+- num: 92
+  name: Dragon Zombie
+  game: dragon_zombie
+- num: 93
+  name: Sahagin Prince
+  game: sahagin_prince
+- num: 94
+  name: White Shark
+  game: white_shark
+- num: 95
+  name: Deepeyes
+  game: deepeyes
+- num: 96
+  name: Sea Snake
+  game: sea_snake
+- num: 97
+  name: Sea Scorpion
+  game: sea_scorpion
+- num: 98
+  name: Sea Troll
+  game: sea_troll
+- num: 99
+  name: Ghost
+  game: ghost
+- num: 100
+  name: Water Elemental
+  game: water_elemental
+- num: 101
+  name: Water Naga
+  game: water_naga
+- num: 102
+  name: Kraken
+  game: drowned_sovereign
+- num: 103
+  name: Tyrannosaur
+  game: tyrannosaur
+- num: 104
+  name: Black Knight
+  game: black_knight
+- num: 105
+  name: Chimera
+  game: chimera
+- num: 106
+  name: Guardian
+  game: guardian
+- num: 107
+  name: Blue Dragon
+  game: blue_dragon
+- num: 108
+  name: Green Dragon
+  game: green_dragon
+- num: 109
+  name: Stone Golem
+  game: stone_golem
+- num: 110
+  name: Air Elemental
+  game: air_elemental
+- num: 111
+  name: Spirit Naga
+  game: spirit_naga
+- num: 112
+  name: Death Knight
+  game: death_knight
+- num: 113
+  name: Earth Medusa
+  game: earth_medusa
+- num: 114
+  name: Black Flan
+  game: black_flan
+- num: 115
+  name: Soldier
+  game: soldier
+- num: 116
+  name: Vampire Lord
+  game: vampire_lord
+- num: 117
+  name: Dark Fighter
+  game: dark_fighter
+- num: 118
+  name: Warmech
+  game: warmech
+- num: 119
+  name: Tiamat
+  game: hollow_seraph
+- num: 120
+  name: Rhyos
+  game: rhyos
+- num: 121
+  name: Death Eye
+  game: death_eye
+- num: 122
+  name: Purple Worm
+  game: purple_worm
+- num: 123
+  name: Iron Golem
+  game: iron_golem
+- num: 124
+  name: Lich (2nd)
+  game: lich_2
+- num: 125
+  name: Marilith (2nd)
+  game: ashen_queen_2
+- num: 126
+  name: Kraken (2nd)
+  game: drowned_sovereign_2
+- num: 127
+  name: Tiamat (2nd)
+  game: hollow_seraph_2
+- num: 128
+  name: Chaos
+  game: chaos
+music:
+- nes: $41
+  title: Prelude
+  uses: title screen, party creation
+  game: title
+- nes: $42
+  title: Opening Theme
+  uses: the bridge scene
+- nes: $43
+  title: Ending Theme
+  uses: the ending
+- nes: $44
+  title: Main Theme
+  uses: world map on foot and by canoe
+  game: overworld
+- nes: $45
+  title: Ship
+  uses: world map by ship
+- nes: $46
+  title: Airship
+  uses: world map by airship
+- nes: $47
+  title: Town
+  uses: the 8 towns
+  game: town
+- nes: $48
+  title: Cornelia Castle
+  uses: the castles and the Castle of Ordeals
+- nes: $49
+  title: Gurgu Volcano
+  uses: Earth Cave, Gurgu Volcano, Titan's Tunnel
+- nes: $4A
+  title: Matoya's Cave
+  uses: Ice Cave, Waterfall, Dwarf Cave, Matoya, Sarda, Cardia, Bahamut
+- nes: $4B
+  title: Dungeon
+  uses: Marsh Cave, Mirage Tower
+  game: dungeon
+- nes: $4C
+  title: Temple of Chaos
+  uses: Temple of Fiends, Sea Shrine
+- nes: $4D
+  title: Floating Castle
+  uses: Sky Castle
+- nes: $4E
+  title: Sunken Shrine
+  uses: Temple of Fiends of the past
+- nes: $4F
+  title: Shop
+  uses: shops, inns, clinics
+  game: shop
+- nes: $50
+  title: Battle Scene
+  uses: every battle
+  game: battle
+- nes: $51
+  title: Menu Screen
+  uses: the field menu
+- nes: $52
+  title: Dead Music
+  uses: game over
+  game: gameover
+- nes: $53
+  title: Victory
+  uses: victory fanfare
+  game: victory
+- nes: $54
+  title: Key item fanfare
+  uses: a jingle
+  shared: none
+  reason: a jingle (D-CG16)
+- nes: $56
+  title: Save Music
+  uses: a jingle
+  shared: none
+  reason: a jingle (D-CG16)
+- nes: $57
+  title: Recovery jingle
+  uses: a jingle
+  shared: none
+  reason: a jingle (D-CG16)
