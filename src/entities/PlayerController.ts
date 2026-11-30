@@ -158,6 +158,8 @@ export class PlayerController {
     return true;
   }
 
+  private overMask: number | null = null;     // PT3-R3: setOverMask
+
   private updateSpritePosition(): void {
     const srcX = this.tileX * TILE_SIZE;
     const srcY = this.tileY * TILE_SIZE;
@@ -166,7 +168,15 @@ export class PlayerController {
     this.animation.sprite.x = srcX + (dstX - srcX) * this.moveProgress;
     this.animation.sprite.y = srcY + (dstY - srcY) * this.moveProgress + this.spriteOffsetY;
     // Sort by the feet so characters lower on screen draw over those behind them.
-    this.animation.sprite.zIndex = this.animation.sprite.y + this.frameHeight;
+    this.animation.sprite.zIndex = this.overMask ?? this.animation.sprite.y + this.frameHeight;
+  }
+
+  /** PT3-R3: a zIndex over a room's black mask while the hero stands in a north door (FieldRooms.headZ), or null to
+   *  sort by the feet again. */
+  setOverMask(z: number | null): void {
+    if (z === this.overMask) return;
+    this.overMask = z;
+    this.updateSpritePosition();
   }
 
   setPosition(x: number, y: number): void {

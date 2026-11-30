@@ -116,6 +116,13 @@ export class FieldRooms {
   roofSprite(id: string): Sprite | undefined { return this.roofs.get(id); }
   doorSprite(x: number, y: number): Sprite | undefined { return this.doors.get(`${x},${y}`)?.sprite; }
   doorState(x: number, y: number): 'open' | 'closed' { return this.doors.get(`${x},${y}`)?.isOpen ? 'open' : 'closed'; }
+  /** PT3-R3 (D-PT3R-26): the zIndex that lifts a character over the black mask while it stands in a door whose cell
+   *  above is masked (a north door: the two-tile sprite's head would be cut off by the black), else null. */
+  headZ(cells: readonly { x: number; y: number }[]): number | null {
+    if (!this.maskVisible) return null;
+    const lifted = cells.some((c) => this.doors.has(`${c.x},${c.y}`) && !this.masked(c.x, c.y) && this.masked(c.x, c.y - 1));
+    return lifted ? this.maskZIndex + 1 : null;
+  }
   /** Whether the cell is under the black mask now. */
   masked(x: number, y: number): boolean {
     if (this.current === null || !this.map) return false;

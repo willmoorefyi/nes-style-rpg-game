@@ -200,6 +200,31 @@ describe('FieldRooms: the mask covers everything but the room (integrator review
     expect(b.y + b.height).toBeGreaterThanOrEqual((H + VIEW.h) * TILE_SIZE);
   });
 
+  it('PT3-R3: a hero in a north door is lifted over the mask (its head overhangs a black cell); elsewhere not', () => {
+    // 8x8: the corridor y 1 (x 1-6), the door (3, 2) in the room's top wall, the room [2, 3, 5, 5]
+    const NW = 8;
+    const open = new Set<string>(['3,2']);
+    for (let x = 1; x <= 6; x++) open.add(`${x},1`);
+    for (let x = 2; x <= 5; x++) for (let y = 3; y <= 5; y++) open.add(`${x},${y}`);
+    const walk = (x: number, y: number) => open.has(`${x},${y}`);
+    const cellRoom: RoomDef = { id: 'cell', rects: [[2, 3, 5, 5]],
+      doors: [{ x: 3, y: 2, doorArt: { closed: 'door_plain', open: 'door_open' } }], roof: [2, 3, 5, 5] };
+    const m = createMapData({ id: 'north-door', width: NW, height: NW, rooms: [cellRoom],
+      collision: Array.from({ length: NW * NW }, (_, i) => (walk(i % NW, Math.floor(i / NW)) ? 4 : 1)),
+      art: { tile: 48, chunk: 16, below: ['b.png'], above: [null], roofs: { cell: 'roof_cell.png' },
+        doors: { door_plain: 'door_plain.png', door_open: 'door_open.png' } } });
+    const fr = new FieldRooms();
+    fr.setMap(m, new Container(), { roofs: { cell: Texture.WHITE }, doors: { door_plain: Texture.WHITE, door_open: Texture.EMPTY } },
+      walk, { setHidden: vi.fn() });
+    fr.update({ x: 3, y: 1 }, [], []);
+    expect(fr.headZ([{ x: 3, y: 1 }])).toBeNull();                   // outside: no mask
+    fr.update({ x: 3, y: 2 }, [{ x: 3, y: 2 }], []);
+    expect(fr.masked(3, 1)).toBe(true);
+    expect(fr.headZ([{ x: 3, y: 2 }])).toBe(fr.maskZIndex + 1);     // in the north door: over the black
+    fr.update({ x: 3, y: 4 }, [], []);
+    expect(fr.headZ([{ x: 3, y: 4 }])).toBeNull();                   // in the room: sorted by the feet again
+  });
+
   // every room built so far, on its compiled map: from inside, no walkable cell outside the room shows, and the walkable
   // cells that show are exactly the room's rects and doors (no corridor or hall leaks in through the walls)
   const maps = readdirSync('assets/maps/ai').filter((f) => f.endsWith('.yaml') && f !== 'index.yaml')

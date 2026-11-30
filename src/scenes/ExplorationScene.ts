@@ -458,6 +458,7 @@ export class ExplorationScene implements Scene {
     this.player.setNPCPositions(this.npcs.map(n => ({ x: n.tileX, y: n.tileY })));
     recordPlayer(this.game, this.player);
     this.rooms.update({ x: this.player.gridX, y: this.player.gridY }, [this.player.targetTile], this.npcs);
+    this.player.setOverMask(this.rooms.headZ([{ x: this.player.gridX, y: this.player.gridY }]));
     const hit = this.npcInteraction.interact();
     if (hit?.kind === 'inspect') {
       this.dialogManager.start(hit.lines);
