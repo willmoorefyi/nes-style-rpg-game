@@ -135,3 +135,227 @@ voyage stages (S2, S4, S10, S14, ...); under the standing rule, any guardrail th
   - then fast-forward `mainline` and push.
 - **No stops.** Balance guardrails never stop the build (the standing rule); every relaxed guardrail is reported at the
   end.
+
+---
+
+## Rev 2 (Momus round 1: REJECT 2/5; every required and suggested fix answered here; this section binds over the above)
+
+### R0. Branch order, ownership and merge rules (fixes 10, S3)
+- **Order: `pt3-beds` -> `pt3-rooms` -> `pt3-world`.** Each branch is cut from the previous one's head once that head
+  passes its own gates, so later branches inherit the earlier ones and merges are fast-forwards.
+  - `pt3-beds` owns the `castle.py` extraction: move the barracks and treasury helpers into `layouts/castle_rooms.py`,
+    leaving `castle.py` <= 360 lines, behaviour-neutral (byte-equal output) and committed first.
+- **Shared files.**
+  - `common.py` `Room`: beds add `long_bed()` (below); rooms add `room()` / `door()`.
+  - `quest.yaml`: rooms edits only `nonLoadBearing`; world edits only the `grind` values.
+- **Generated files are never hand-merged.** Re-run every layout script, `world.py` and the compile at each step:
+  `git diff --exit-code assets assets-src/maps` after a rerun.
+- **Integration expectations.**
+  - The massif changes more than `PAINT_LIMIT` (160) chunks, so the compile falls back to the full compile and the full
+    `--check-determinism` (about 7 min, 13 GB).
+  - The mutation cache will miss (about 23 min live). Planned, not a failure.
+
+### R1. Rooms with doors (fixes 5, 6, 7, 8)
+**Data and contracts.**
+- **`MapData.rooms?: RoomDef[]`** (`src/types/index.ts`), with `RoomDef = {id, rects: [x0,y0,x1,y1][], doors: {x, y}[]}`.
+  - Validator: `src/core/schemaValidationRooms.ts`. It checks that rects are on the map, doors sit on a rect's border
+    or the cell just outside it, doors are walkable, and rooms don't overlap.
+  - The compiler copies `rooms` (`build_hooks.rooms`) and bakes one roof overlay PNG per room into
+    `assets/maps/ai/<id>/roof_<room>.png`. The roof art is the map kit's wall-top material, the same one its walls use.
+- **Locked doors.** A door with a lock is a `keyItemGates` entry on the same cell (`requiredItem: mystic_key`,
+  `permanent: false`). The room itself carries no lock field.
+- **The door cell counts as inside.** Standing in the doorway shows the room.
+
+**Runtime view** (`src/scenes/exploration/FieldRooms.ts`, pure state in `roomState.ts`).
+- **Outside a room:** its roof sprite is drawn in a new `roofLayer` above the characters and below `aboveContainer`'s
+  above-art, so pillars and arches still overlap the roof.
+- **Inside (the hero's cell in a room's rects or doors):**
+  - the roof hides;
+  - a black mask covers every cell not in the room, drawn above the characters and the above layer, below the HUD and
+    dialog;
+  - NPCs, wanderers, chests and ambient flames/glows whose cell is outside the room are hidden while the mask shows (by
+    cell, through `FieldAmbient` and the NPC container's visibility).
+- **On load:** the state is computed from the loaded cell, so a save loaded inside a room shows the inside view.
+- **Door frames:** a door cell shows its closed door art (a deco), swapped for its open art while the hero or an NPC
+  stands on it. This needs a new `doorArt: {closed, open}` on `RoomDef.doors[i]`, two kit parts, and a runtime sprite
+  swap in `FieldRooms`. Chests stay where they are.
+- **No mode 7** (dungeons and castles only). The world map has no rooms.
+
+**No-bounce** (`src/scenes/ExplorationScene.ts` ~463-474).
+- A shut gate is tested before the move starts: `fieldRules.canEnter(from, to)` returns the gate. The player turns to
+  face it, the move never starts, the gate message shows, and `step.setFlags` does not run (it only ran on `ok`).
+- Game rules are unchanged, and the verifier is untouched (it already treats a refused `fieldStep` as no move).
+- Tests updated to the in-place refusal: `tests/scenes/Act1Blockers.test.ts`, `tests/scenes/ExplorationScene*.test.ts`,
+  plus any test that asserts `setPosition(stepOrigin)`.
+- New test `tests/scenes/gateNoBounce.test.ts`: the hero's cell never changes and the message shows exactly once.
+
+**D0: the room table comes first.**
+- The rooms agent's first commit is `docs/PLAYTEST_PT3_PLAN.md` section R1 table, one row per room. Columns: map id,
+  room rects, door cells, locked (Y/N), chests inside (ids; moved: Y/N), the `nonLoadBearing` ref when locked and
+  optional, and the FF1 source (NES map and room).
+- It is derived from FF1's maps (the public disassembly / FAQ maps, facts only) against our layout of each map. Scope:
+  - Mystic Key rooms: Temple of Fiends, Cornelia Castle, Elfheim castle vault, Western Keep, Marsh Cave B3, the
+    Dwarves' strongroom.
+  - Unlocked door rooms that FF1 has on maps we built: Marsh Cave B2/B3, Sea Shrine B1-B5, Sky Castle 1F-5F, Temple
+    of the Past 1-5, and Cornelia/Elfheim castle side rooms.
+- **A room is placed only where our layout has a matching enclosed space.** If it would need a re-carve that changes
+  `ff1-travel.yaml` figures, those figures must stay in window: no chest removed, cells >= 0.8x.
+- **Gear check.** For every chest newly behind the Mystic Key, check `kitSources.test.ts` (`found` gear) and the curve.
+  If a kit's `found` item moves behind the key before its stage has the key, take it out of that kit's `found` and log
+  it.
+
+**Tests and gates (pt3-rooms).**
+- Failing first:
+  - `tests/core/schemaValidationRooms.test.ts`;
+  - `tests/scenes/exploration/fieldRooms.test.ts`: roof shown and hidden, mask cells, outside NPCs and flames hidden,
+    load inside a room;
+  - `tests/data/rooms.test.ts`: every row of the R1 table is present in the compiled maps with its doors, and locked
+    rows carry a mystic_key gate;
+  - `gateNoBounce.test.ts`.
+- Commands:
+  - `npm run build`, `npm run test:fast`;
+  - every edited layout script, `build_map.py <id>` and `--check-determinism <id>`;
+  - `npm run quest -- --strict`;
+  - `npm run quest -- --strict --mutate --jobs 6` (it edits `nonLoadBearing`; no element may be left uncaught);
+  - `npm run travel` (every dungeon in window).
+- Previews: `?mute=1&scenario=pt3_temple_room` (outside and inside the treasury), `pt3_castle_treasury`,
+  `pt3_marsh_b3_room`, `pt3_sea_shrine_room`.
+
+### R2. The stray ford (S2)
+- **`hydro.crossing`** returns a run only when every flank cell is in WET. With none, `fords()` fills that crossing's
+  river cells inside the corridor band as `.` and counts it in `cut`. The old fallback goes.
+- **New gate `fords`** (`worldgen/gates_fords.py`, a line in `world.py`): every `=` cell has water on both flanks of
+  its crossing axis.
+  - Exempt: the pinned act-1 bridge patch (`BRIDGE_PATCH`), `JETTY`, `FOOTBRIDGE`, `CITY_FOOTBRIDGE`, `PRAVOKA_QUAY`,
+    and the R4 harbour piers (listed by the stamp in `meta["piers"]`).
+  - Its fixture in `selftest_gates.py` puts one dry-flanked `=` in and must fail.
+- **Test** `tests/data/worldFords.test.ts` re-checks the committed source, and (164,133) is not `=`.
+
+### R3. Natural ranges (fixes 3, 4)
+**Fixed parameters** (`worldgen/massif.py`, called from `relief.py`; seed `1987 ^ 0x4D41`).
+- The centreline is warped by 2-octave value noise (amplitude 1.5 cells, wavelength 14). The core is 2 cells,
+  impassable, always.
+- Flanks add 0-3 cells per side by noise (wavelength 18; 40 % of the length gets 0). Spurs: one every 12-20 cells,
+  3-6 long, 1 wide, at 45-80 deg.
+- Ends taper over 3 cells into scattered peaks at density 0.5.
+- Foothill skirts are forest `f` at 35 % within 1 cell of a flank, on grass only.
+- Never painted: the keep mask (roads, corridors, sites, doors, docks, spots, pins), `KEEP_RECTS`, water.
+
+**Act 1.** `A1_WALLS` rects are replaced by polylines `A1_RANGES` through the same corridors:
+- Matoya's three-sided box becomes a horseshoe of cliffs, open to the south (its door side, FF1's approach unchanged);
+- the north-shore ridge keeps its pass at x 15-20.
+
+`A1_WALLS` is read only by `world_specs/a1.py`; no test or `passW` fixture compares it, so its tests (`a1Pins`) are
+unaffected.
+
+**Margins.**
+- Walks: Pravoka -> Matoya is 100 (floor 92.65); Cornelia -> Matoya 86 (ceiling 95.45). Every `ff1_legs` and travel
+  window is kept.
+- **Fallback when a window, approach or walk fails:** shrink the flanks to 0 along the failing route's cells in steps
+  of 1 (spurs first), never the core, never moving a corridor. If it still fails, report it as a defect, never relax it.
+
+**Gate `ranges`** (`worldgen/gates_ranges.py`): no straight mountain edge run (a boundary between `m` and non-`m`
+along one row or column) over 8 cells, and no range of uniform width over 10 cells. Its selftest fixture is a straight
+2x20 rectangle and must fail.
+
+**Land.** Land counts every non-water cell (mountain and quay included). The massif turns land into mountain but does
+not reduce land; the bays (R4) remove about 120 cells from 33,126.
+- If it falls below 33,000, the mainland's `IsleField` / continent radius in its region spec is grown first (one
+  step).
+- Else `LAND_TARGET`'s floor is re-baselined to the measured value minus 100. That is a world-size bound, not a defect,
+  and is logged.
+
+**Tests.**
+- `world.py --check` must pass every line (`ranges`, `fords`, `approaches`, `ff1_legs`, `barriers`, `walks`, `act1`,
+  land, G-NW1..3).
+- `python3 -I assets-src/tools/worldgen/selftest.py`, `selftest_gates.py`, `selftest_route.py`.
+- `npm run travel`, `npm run quest -- --strict`, `tests/data/worldGates.test.ts`, `tests/quest/**`.
+- The full determinism check.
+
+### R4. Harbours (fixes 2, S4)
+- **Data stays compatible.** A dock stays `{id, x, y, basin}`; `(x, y)` is the canonical berth, where the ship is
+  parked and every reader already looks. New optional `berths: [x, y][]` holds the other water cells along the quay.
+  - Only `fieldRulesVehicles` (the disembark test) and `fieldRules.dockFor` read `berths`. `dockFor(cell)` matches the
+    canonical berth or any berth.
+  - After landing from any berth, the ship is parked at the berth it left from. That cell is open water in the same
+    basin, so no reader breaks.
+  - The verifier's dock readers (`questExits`, `questGeo`, `questTravel`, `questMutate*`, `questResetNw2`,
+    `travelMeasure`, `questSpots`, `map_checks_spots`) keep using `(x, y)`, which stays a correct conservative model. A
+    later pass may teach them berths.
+- **Saves.** No `SAVE_VERSION` bump. A saved ship on a cell the bay turned into land or quay is handled by
+  `worldRevalidate`'s existing "ship off open water -> open dock" rule; its new test
+  `tests/systems/harbourRevalidate.test.ts` covers that case. `pre-s1-sites.yaml` is untouched (ids unchanged).
+- **Stamp `worldgen/harbour.py`** (per dock, after `stamps.docks`):
+  - a bay 3-5 wide, 4-6 deep, carved toward the town;
+  - a cobble quay (`=`-free walkable `:` ground with `art_ground` cobble) round its head;
+  - a 1-wide plank pier of 2-3 cells into it;
+  - `dock_post` decos;
+  - a `fishing_boat` where 3x2 fits.
+- **Never touched:** `KEEP_RECTS`, the `dock_towns` gate paths, roads, and other docks' channels.
+- Quay edges are added to the exemption list, at most 20 per dock (120 total; 440 + 120 = 560 <= 600).
+- **Pravoka**, inside `KEEP_RECTS["pravoka"]`, is edited in the act-1 template by hand (`world_a1_pins.py`) to the same
+  pattern, and its pins (`a1Pins.test.ts`: dock cell, `pravoka_mooring`) are updated in the same commit.
+- **Tests.**
+  - Failing first: `tests/data/harbours.test.ts` (each of the 6 docks has a bay of >= 9 water cells enclosed on 3
+    sides, a quay, >= 2 berths, a pier) and `tests/systems/fieldRulesBerths.test.ts` (land from every berth, the ship
+    parks at that berth).
+  - Gates: `docks`, `dock_towns` (each gate <= 12), the ship legs in `npm run travel`, `dockTowns.test.ts`,
+    `worldRevalidate.test.ts`.
+- Preview: `?mute=1&scenario=pt3_harbour_pravoka` (the ship at a berth).
+
+### R5. Sea rate 6/256 (fix 11)
+- `world_balance.py`: the ship constant 3 -> 6.
+- The figures to update in the same commit:
+  - `ff1-travel.yaml`'s per-map chance notes, if they list it;
+  - AGENTS.md's "by ship 3" / "3 for a `modes: [ship]` zone" lines;
+  - D-S2's note (`docs/STEPS_FF1_PLAN.md`, a dated amendment).
+- **Grind re-fit.**
+  - Run `npm run grind-fit -- --estimate` with the trace. The stages refit are the ones whose witness has ship-mode
+    steps; that list is printed and written into the plan's result.
+  - Refit them with `--fit <those>`.
+- **The base stays.** `docs/steps_ff1_base.json` is the target (level and gold per boss), so the refit must bring every
+  stage back within +-0.5 level / +-15 % gold. A stage that cannot (grind floor 1.0 already) is logged under the
+  standing rule.
+- **Test.** `tests/data/encounterChance.test.ts` or the existing `ff1Travel.test.ts` asserts that every ship zone is 6.
+
+### R6. Beds and the prince (fix 9, S1)
+- **Script `assets-src/gen/bed_long.py`** (`--check` rebuilds byte for byte): reads `approved/interior/furniture.png`
+  (never edited) and writes `approved/interior/bed_long.{png,json}`.
+  - Parts `bed_long_top` / `bed_long_bottom`, 48x96, the blanket rows repeated whole to about 88 px.
+  - Variant `bed_long_prince`: `elf_prince`'s approved down-stand head (its top rows) composited onto the pillow, the
+    blanket drawn over the rest.
+  - The json records the source sha256s.
+- **`Room.long_bed(x, y)`** places it and blocks both cells. It replaces every `tall("bed", ...)` (48 calls).
+  - Rooms where the compiler's reachability or `no_unreachable_walkable` check then fails get the bed moved within the
+    room, listed in the commit message.
+  - `TALL_TOP["bed"]` goes.
+- **The prince is a deco, not an NPC on the bed.**
+  - The chamber places `bed_long_prince` as a deco while `PRINCE_AWAKE` is unset and a plain `bed_long` once it is.
+    Decos have no flags, so this uses a two-cell map patch pair (`patches` with `flag: PRINCE_AWAKE`, the existing
+    flag-driven overlay, `art` only, ground unchanged).
+  - The sleeping NPC `elfheim_prince` becomes an invisible talk target: `sprite: none`, on the bed's top cell, with the
+    bed blocking both cells.
+    - `sprite: none` is a new NPC option: no sprite drawn, talk only. It is validated and tested
+      (`tests/systems/npcNoSprite.test.ts`).
+    - The player talks to it from a cell beside the bed.
+  - `elfheim_prince_awake` stands beside the bed on a free cell.
+- **Hint audit.** Each step of the herb chain has a pointer line; a test `tests/data/herbChainHints.test.ts` checks each
+  by map and NPC id:
+  - the crown -> `elfheim` (an Elfheim NPC naming the Western Keep's king and his crown);
+  - the keep king (asks for the crown from the Marsh Cave);
+  - the eye -> Matoya (Matoya: "my crystal eye was stolen");
+  - Matoya's herb -> the prince (the chamber nurse);
+  - each missing line added to its layout script.
+- **Tests.** `python3 -I assets-src/gen/bed_long.py --check`, `tests/data/longBeds.test.ts` (no `bed_top` left on any
+  map; every `bed_long` blocks 2 cells), the Elfheim chamber map's compile.
+- Preview: `?mute=1&scenario=pt3_prince_asleep` / `pt3_prince_awake`.
+
+### R7. Packs (user ruling: art now, packs later)
+- `~/temp/ff-game/pt3_packs/{beds,doors,harbour}/` (reference sheet, `prompt.txt`, README), made by `pt3-beds`
+  (beds), `pt3-rooms` (doors) and `pt3-world` (harbour).
+- No AI calls.
+
+### R8. Integration (one batch, `int-pt3`)
+- AGENTS.md's six steps, plus `npm run travel` and `npm run grind-fit -- --check docs/steps_ff1_base.json`.
+- A browser pass over every R1-R6 preview, screenshots in `~/temp/ff-game/playtest2/`.
+- Then fast-forward `mainline`, switch the main checkout, and push.
