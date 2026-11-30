@@ -237,8 +237,8 @@ npcs:
   dialog:
   - condition: item:crown
     text: ['King: My crown! You found it in the fens. Give it here, faithful ones.']
-  - text: ['King: You come before your king with empty hands?', 'My crown was lost in the fens to the south-west, when the marsh swallowed my
-        escort.', 'Bring it to me, and the keep will remember you.']
+  - text: ['King: You come before your king with empty hands?', 'My crown was lost in the Marsh Cave, in the fens to the south-west, when the
+        marsh swallowed my escort.', 'Bring it to me, and the keep will remember you.']
 - id: astos
   sprite: king
   tint: '#9a86c4'

@@ -766,3 +766,30 @@ any later edit that removes land (a new bay, a wider gorge, a lake) must grow la
 - The verifier still models only each dock's canonical berth; the other berths are the field's (`dockFor`), kept
   equivalent by the gated `berths` line and its TS twin, not by the state search.
 - Gates for the integrator (R8): `--mutate`, `--from-reset` and `test:full` were not run on this branch.
+
+## PT3-B result (branch `pt3-beds`)
+- **B0** `64cdb658`: `castle.py`'s barracks and treasury dressing moved to `layouts/castle_rooms.py`
+  (`dress_barracks`, `dress_treasury`); `castle.py` 342 lines (ceiling 360, now pinned in `fileCeilings.test.ts`),
+  the generated castle sources byte-equal.
+- **B1** `71ba9a91`: `gen/bed_long.py` (`--check`), `approved/interior/bed_long.{png,json}`: the approved bed's
+  blanket band (rows 62-76) lengthened 15 -> 45 rows by whole-row repeats, 88 px in the 48x96 footprint; the prince
+  variant with `elf_prince`'s down-stand head on the pillow. No AI call. Review previews in
+  `~/temp/ff-game/playtest2/beds/`.
+- **B2** `99abdd1d`: `Room.long_bed(x, y)` blocks both cells; the 48 `tall("bed", ...)` calls (85 beds, 42 maps)
+  replaced, `TALL_TOP["bed"]` removed. Beds moved (`no_unreachable_walkable`): `lufenia-inn` (3, 3) -> (2, 3) and
+  (9, 3) -> (10, 3); `onrac-inn` (9, 6) -> (10, 6). `castleLayout` / `corneliaLayout` tests now pin the 2-cell rule.
+- **B3** `8da6376e`: the chamber's bier became `bed_long_prince` at (7, 3)-(7, 4) between the orbs (moved to (5, 3) /
+  (9, 3)); the `PRINCE_AWAKE` patch `elf_prince_bed` (plain bed art, terrain Wall: both cells block set and unset);
+  `sprite: none` NPCs (talk only, validated, `npcNoSprite.test.ts`); `elfheim_prince` invisible on the bed's head
+  cell, talked to from `PRINCE_TALK` (6, 3); the woken prince at (8, 3); the prince's eyes redrawn closed; scenarios
+  `pt3_prince_asleep` / `pt3_prince_awake` with the new scenario key `facing`; S8 `nonLoadBearing` lists the art-only
+  bed patch. Browser screenshots in `~/temp/ff-game/playtest2/beds/`.
+- **B4**: the herb-chain audit (`tests/data/herbChainHints.test.ts`, by map, NPC id and dialog condition). Every step
+  had a line but two: the keep king now names the Marsh Cave (`western-keep-2f` `false_king`), and the keep courtier
+  (`western-keep-1f` `courtier_vell`, after `ASTOS_DEFEATED`) points the crystal eye to Matoya. Elfheim
+  (`elfheim_marsh_hint`, `elfheim_matoya_hint`), Matoya and the chamber nurse already pointed on.
+- **B5**: the ChatGPT beds pack `~/temp/ff-game/pt3_packs/beds/` (reference sheet on the 240x96 render grid: single
+  bed, double bed 96x96, sick bed, the prince asleep; `prompt.txt`, `README.md`, `manifest.json`, `returned/`); no AI
+  call; no importer yet (a later pass). AGENTS.md notes: beds, `sprite: none`, the `pt3_*` scenarios and `facing`.
+- **Decisions.** The double and sick beds exist only as pack guides; no map uses them yet. No balance guardrail
+  tripped.

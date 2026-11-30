@@ -330,7 +330,8 @@ npcs:
   y: 19
   dialog:
   - condition: ASTOS_DEFEATED
-    text: [The man on the throne was never our king. I bowed to him for a season. I won't forget it.]
+    text: [The man on the throne was never our king. I bowed to him for a season. I won't forget it., 'That crystal eye he hoarded... the witch
+        Matoya, in her cave north of Cornelia, lost one.']
   - condition: MARSH_GUARD_DEFEATED
     text: [The king rode south-west to the fens and came back laughing at nothing., 'He lost his crown there, he says. He will see no one who
         comes without it.']
