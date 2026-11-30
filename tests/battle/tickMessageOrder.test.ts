@@ -120,10 +120,10 @@ describe('re-test A: poison resolves after the action', () => {
 
   it('a sleeper that is poisoned: the asleep line, then the poison (the turn is spent either way)', () => {
     const war = hero('WAR', 'warrior', 99);
-    war.currentHp = 39; // too low to wake (rand(0..80) = 40 at rng 0.5)
+    war.currentHp = 39; // pass CG-1 (NES): a hero's wake roll is rand(0..80) < max HP, so at rng 0.5 (40) it wakes
     war.statusTracker.apply('sleep');
     const texts = firstAction(war, [hero('THF', 'thief', 1)], (id) => ({ type: 'fight', actorId: id, targetId: 'enemy_0', skip: true }));
-    expect(texts).toEqual(['WAR is asleep!', expect.stringMatching(POISON)]);
+    expect(texts).toEqual(['WAR is asleep!', 'WAR wakes up!', expect.stringMatching(POISON)]);
     expect(war.currentHp).toBe(39 - Math.floor(war.maxHp * 0.05));
   });
 });

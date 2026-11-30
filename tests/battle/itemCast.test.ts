@@ -1,7 +1,7 @@
 /**
  * Pass EQ 7.3 (docs/EQUIP_FF1_PLAN.md): FF1 item use. A worn item with a `battleSpell` is listed in the battle Item
  * command as "<name> (worn)" (even with no consumable in the bag), and its use casts the spell for free: no charge,
- * not stopped by silence, the item stays worn. An item in the bag but not worn is not listed.
+ * the item stays worn. Pass CG-1 (NES FF1, MECH): silence stops it. An item in the bag but not worn is not listed.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -68,14 +68,22 @@ describe('EQ 7.3: worn items cast their spell', () => {
     expect(wornSpellItems(kn)).toEqual([]);
   });
 
-  it('using it casts LIT2 on every enemy, spends no charge and keeps the gauntlet worn, even silenced', () => {
+  it('CG-1: a silenced wearer cannot use it ("is silenced!"), as MUTE blocks Item on the NES', () => {
     const kn = knightWith('zeus_gauntlet');
     kn.statusTracker.apply('silence', 99);
+    expect(canOpenItems(new Inventory(), () => 0, kn)).toBe(false);
+    const b = useWorn(kn, 'zeus_gauntlet');
+    const text = b.currentMessages.map((m) => m.text).join(' | ');
+    expect(text).toContain('KNGHT is silenced!');
+    expect(text).not.toContain('uses the Zeus Gauntlet');
+  });
+
+  it('using it casts LIT2 on every enemy, spends no charge and keeps the gauntlet worn', () => {
+    const kn = knightWith('zeus_gauntlet');
     const charges = [1, 2, 3].map((l) => kn.getSpellCharges(l));
     const b = useWorn(kn, 'zeus_gauntlet');
     const text = b.currentMessages.map((m) => m.text).join(' | ');
     expect(text).toContain('KNGHT uses the Zeus Gauntlet: LIT2!');
-    expect(text).not.toContain('is silenced');
     expect(b.livingEnemies.length === 0 || b.livingEnemies.every((e) => e.currentHp < e.data.stats.hp)).toBe(true);
     expect([1, 2, 3].map((l) => kn.getSpellCharges(l))).toEqual(charges);
     expect(kn.getEquipped('hands')?.id).toBe('zeus_gauntlet');
