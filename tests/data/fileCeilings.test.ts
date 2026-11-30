@@ -17,6 +17,8 @@ const CEILINGS: [string, number][] = [
   // FieldVehicles.ts and FieldNpcActions.ts (W1-A and W1-B never edit it)
   ['src/types/index.ts', 442],
   ['src/scenes/ExplorationScene.ts', 590],
+  // PT3-B0: the castle layout script (its barracks and treasury dressing moved to layouts/castle_rooms.py)
+  ['assets-src/tools/layouts/castle.py', 360],
 ];
 
 const NEW_FILES = [
@@ -52,6 +54,8 @@ const NEW_FILES = [
   'src/scenes/exploration/fieldMusic.ts', 'src/types/classic.ts', 'assets-src/audio/songs_travel.py',
   'assets-src/audio/songs_caves.py', 'assets-src/audio/songs_halls.py', 'assets-src/audio/songs_heights.py',
   'assets-src/audio/songs_story.py',
+  // PT3-B0: castle.py's barracks and treasury dressing
+  'assets-src/tools/layouts/castle_rooms.py',
 ];
 
 describe('file-size ceilings', () => {
