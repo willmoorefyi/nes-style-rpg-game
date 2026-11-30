@@ -228,9 +228,3 @@ inspect:
       into the rock beside it.]
 ambient:
 - {kind: flame, prop: candelabra, x: 27, y: 5}
-rooms:
-- id: elder_room
-  rects:
-  - [15, 10, 18, 12]
-  doors:
-  - {x: 16, y: 9}

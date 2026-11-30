@@ -14,7 +14,7 @@ import { roomAt } from '../../src/scenes/exploration/roomState.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BUILT = ['L1', 'U1', 'U2', 'U3', 'U4',    // PT3-R1: the Temple of Fiends
   'L2', 'L3', 'L4', 'L5', 'L6', 'L7',              // PT3-R2: the other Mystic Key rooms
-  ...Array.from({ length: 32 }, (_, i) => `U${i + 5}`)];   // PT3-R3: FF1's unlocked door rooms (U5-U36)
+  ...Array.from({ length: 32 }, (_, i) => `U${i + 5}`).filter((id) => id !== 'U19')];   // PT3-R3: U5-U36 (U19 dropped, D-PT3R-31)
 
 interface Row { id: string; map: string; rects: number[][]; doors: number[][]; locked: boolean; chests: string[] }
 
@@ -38,8 +38,9 @@ const compiled = (id: string): MapData => parse(readFileSync(join(root, `assets/
 describe('the R1 room table', () => {
   const rows = tableRows();
 
-  it('is in the plan: 43 rows, ids unique, every built id a row', () => {
-    expect(rows.length).toBe(43);
+  it('is in the plan: 42 rows, ids unique, every built id a row, U19 gone (D-PT3R-31)', () => {
+    expect(rows.length).toBe(42);
+    expect(rows.map((r) => r.id)).not.toContain('U19');
     expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
     for (const id of BUILT) expect(rows.map((r) => r.id)).toContain(id);
   });

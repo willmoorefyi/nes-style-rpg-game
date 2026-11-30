@@ -232,6 +232,25 @@ describe('FieldRooms: the mask covers everything but the room (integrator review
   it('there are built rooms to check', () => expect(maps.length).toBeGreaterThan(0));
   for (const m of maps) {
     for (const r of m.rooms!) {
+      it(`${m.id} ${r.id}: in each doorway the roof is hidden and no room or door cell is masked (D-PT3R-32)`, () => {
+        const col = new CollisionMap(m);
+        const fr = new FieldRooms();
+        const tex = { roofs: Object.fromEntries(m.rooms!.map((x) => [x.id, Texture.WHITE])),
+          doors: Object.fromEntries(Object.keys(m.art?.doors ?? {}).map((k) => [k, Texture.WHITE])) };
+        fr.setMap(m, new Container(), tex, (x, y) => col.isWalkable(x, y), { setHidden: vi.fn() });
+        for (const d of r.doors) {
+          fr.update({ x: d.x, y: d.y }, [{ x: d.x, y: d.y }], []);
+          expect(fr.inside, `door ${d.x},${d.y}`).toBe(r.id);
+          expect(fr.roofVisible(r.id), `door ${d.x},${d.y}`).toBe(false);
+          const lit: string[] = [];
+          for (const [x0, y0, x1, y1] of r.rects) {
+            for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (fr.masked(x, y)) lit.push(`${x},${y}`);
+          }
+          for (const o of r.doors) if (fr.masked(o.x, o.y)) lit.push(`door ${o.x},${o.y}`);
+          expect(lit, `standing in ${d.x},${d.y}`).toEqual([]);
+        }
+      });
+
       it(`${m.id} ${r.id}: inside, only the room's own walkable cells show`, () => {
         const col = new CollisionMap(m);
         const walk = (x: number, y: number) => col.isWalkable(x, y);

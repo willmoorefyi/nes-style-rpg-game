@@ -71,8 +71,6 @@ def build() -> Floor:
             "A young mermaid hums to the lagoon and does not stop for you. The water ripples in time with her."], [
             "The young mermaid is singing louder now, and the lagoon sings back."]),
     ]
-    # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U19): FF1's door rooms, unlocked
-    f.room("elder_room", [(15, 10, 18, 12)], [(16, 9)])
     return f
 
 

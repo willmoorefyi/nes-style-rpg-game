@@ -245,7 +245,7 @@ Cave B3 3, Dwarf Cave's big locked room 9).**
 | L6 | marsh-cave-b3 | vault and embalmers' room | [23,12,29,15], [30,13,31,14], [32,4,37,14], [26,16,26,16] | (26,17) | Y | chest_elf_d_b3_vault (N) | at [26,17] (S5) | Marsh Cave B3, the locked door at the bottom (3 chests) |
 | L7 | dwarf-hall | strongroom | [39,14,42,21] | (38,17), (38,18) | Y | chest_ert_o_hall_1 .. _10, chest_ert_o_hall_dragon_sword (N) | at [38,17], [38,18] (S10) | Dwarf Cave, the big locked room (9 chests, the Dragon Sword) |
 
-**FF1's unlocked door rooms (36 rooms on 18 maps).** FF1 has door rooms in the Temple of Fiends, Corneria Castle,
+**FF1's unlocked door rooms (35 rooms on 17 maps; U19 dropped, D-PT3R-31).** FF1 has door rooms in the Temple of Fiends, Corneria Castle,
 Marsh Cave B1-B3, the Earth Cave, the Ice Cave, the Waterfall, the Sea Shrine, the Sky Castle 1F-4F and the Temple of
 Fiends revisited (the fiends' rooms); Gurgu, the Mirage Tower and the Castle of Ordeals have none (open floors), so
 their chambers stay open.
@@ -270,7 +270,6 @@ their chambers stay open.
 | U16 | cavern-earth-b5 | lich's hall | [9,3,22,13], [23,4,26,8] | (18,14), (19,14) | - (the Lich, the altar shade) | Earth Cave B5, the Lich's room |
 | U17 | ice-cavern-b3 | landing room | [2,38,10,41] | (11,39), (11,40) | chest_fir_d2_b3_landing_armor | Ice Cave B3, the Ice Armor's room |
 | U18 | waterfall-cave | vault (the automaton) | [8,3,21,7] | (7,4), (7,5) | - (the automaton) | the Waterfall's robot room |
-| U19 | sea-shrine-b1 | elder's room | [15,10,18,12] | (16,9) | - (the elder) | Sea Shrine's rooms |
 | U20 | sea-shrine-b2 | chapter house | [11,25,24,27] | (17,24), (18,24), (22,28), (23,28) | chest_wat_d_b2_chapter_power | Sea Shrine 2's rooms |
 | U21 | sea-shrine-b2 | ossuary | [12,31,33,36], [12,37,12,38] | (22,30), (23,30) | chest_wat_d_b2_ossuary_staff | as U20 (Mage Staff) |
 | U22 | sea-shrine-b2 | infirmary | [38,12,45,30], [42,10,42,11] | (37,21), (37,22) | chest_wat_d_b2_infirmary_axe | as U20 (Light Axe) |
@@ -289,13 +288,13 @@ their chambers stay open.
 | U35 | past-temple-2 | cross's east room | [38,17,41,26], [30,19,37,24] | (33,25) | chest_cross_east_katana | ToF revisited, Kary's floor (Katana) |
 | U36 | past-temple-4 | well room | [14,16,19,21] | (14,15), (15,15) | - (the seraph; 2 stair cells) | ToF revisited, Tiamat's room |
 
-**Total: 43 rooms on 24 maps** (7 locked, 36 open): temple-of-fiends 5, cornelia-castle 1, cornelia-castle-2f 4,
+**Total: 42 rooms on 23 maps** (7 locked, 35 open; U19, Sea Shrine B1's elder's islet, dropped by D-PT3R-31): temple-of-fiends 5, cornelia-castle 1, cornelia-castle-2f 4,
 elfheim-castle 1, western-keep-2f 2, marsh-cave-b1 1, marsh-cave-b2 1, marsh-cave-b3 3, dwarf-hall 1, cavern-earth-b2 1,
-cavern-earth-b3 2, cavern-earth-b5 1, ice-cavern-b3 1, waterfall-cave 1, sea-shrine-b1 1, sea-shrine-b2 4,
+cavern-earth-b3 2, cavern-earth-b5 1, ice-cavern-b3 1, waterfall-cave 1, sea-shrine-b2 4,
 sea-shrine-b5 2, sky-castle-1f 2, sky-castle-2f 1, sky-castle-3f 3, sky-castle-4f 1, past-temple-1 1, past-temple-2 2,
 past-temple-4 1.
 
-**Not placed (no matching enclosed space; no re-carve):** Sea Shrine B3 / B4 (their halls are the route, each joined
+**Not placed (no matching enclosed space; no re-carve):** Sea Shrine B1's elder's islet (U19, dropped by D-PT3R-31: an islet in the lagoon with no walls), Sea Shrine B3 / B4 (their halls are the route, each joined
 on two or more sides; only 1-wide niches hang off them), Sky Castle 5F (FF1's has none), Temple of the Past 3 / 5 (route
 halls), Earth Cave B1 / B4 and Ice Cave B1 / B2 (their chambers hold the stairs or the route, and FF1's rooms there do
 not match a chamber of ours), Elfheim castle's side rooms (the hall is one room; the chamber is `pt3-beds`'), Cornelia
@@ -398,7 +397,7 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 
 **R-D3 decisions (PT3-R3, FF1's unlocked door rooms U5-U36).**
 - D-PT3R-26: all 32 unlocked rows are built as tabled (rects and doors unchanged; no carve, no chest moved, no row
-  added or dropped), so the room table is complete: 43 rooms on 24 maps (7 locked, 36 open). Each script calls
+  added or dropped), so the room table is complete (43 rooms on 24 maps, 42 on 23 after D-PT3R-31). Each script calls
   `room()` before it writes (the caverns before `write_floor`); Cornelia 2F's four through
   `castle_rooms.side_rooms_2f` (`castle.py` 344 lines). The doors are the bar gate (`door_plain`) / open arch. No
   dungeon's cells, chests or tours changed: `npm run travel` 80 / 80 in window, no figure moved.
@@ -410,11 +409,19 @@ Dwarves' forge, drafting room and store (homes, not FF1 rooms).
 - D-PT3R-28 (`28_sky_castle_outside`): the Sky Castle's wall top `W` is open sky, so its roofs read as empty sky with
   doors over the void. A floor with rooms now writes `roof_ground: F` (the parapet's masonry, `sky_common.py`), so a
   room reads as a building from outside.
-- D-PT3R-29: Sea Shrine B1's elder's room (U19) is an islet in the lagoon with no walls; from inside, the lagoon round
-  it shows as its walls (the shown-cells rule, D-PT3R-11). Kept: it reads as a hut on the water from outside.
+- D-PT3R-29: superseded by D-PT3R-31.
 - D-PT3R-30: no gate and no `nonLoadBearing` row changed (unlocked rooms), so `--mutate` was not re-run; the R-D2 run
   stands.
-- Scenarios: `pt3_sea_shrine_room`, `pt3_sea_shrine_b2_room`, `pt3_marsh_b2_room`, `pt3_sky_castle_room`,
+- D-PT3R-31 (integrator review of `22_sea_shrine_outside`): U19, Sea Shrine B1's elder's room, is dropped. It is an
+  islet of 3 rows in the lagoon with no walls, so its roof was a flat dark block on the water that read as a hole, and
+  inside the water showed as its walls; a walled hut would need the whole islet for its walls (no floor left for the
+  elder), and FF1's mermaid floor is an open floor. The table row is removed (42 rooms on 23 maps) and the islet stays
+  open; `rooms.test.ts` expects 42 rows and builds U5-U36 but U19.
+- D-PT3R-32 (integrator review of `25_sea_shrine_b2_doorway`): the "dim" chapter house is its own floor art, not a
+  fade: the source paints the room in `+` (kelp-dark floor: the `carpet` material at shade 0.62, since pass W), darker
+  than the corridor's `-` flagstone; standing on a door cell the roof is hidden and no room, door or back-wall cell is
+  masked (a new `fieldRooms.test.ts` case on the compiled chapter house). The art is unchanged.
+- Scenarios: `pt3_sea_shrine_b2_room`, `pt3_marsh_b2_room`, `pt3_sky_castle_room`,
   `pt3_past_temple_room` (each + `_inside`); screenshots `22`-`31` in `~/temp/ff-game/playtest2/rooms/`.
 
 ### R2. The stray ford (S2)

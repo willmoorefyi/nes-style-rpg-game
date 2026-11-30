@@ -484,26 +484,6 @@
   items: { mystic_key: 1 }
   gold: 100
   enemies: []
-- id: pt3_sea_shrine_room
-  name: "PT3 - Sea Shrine B1 elder's room, outside, at its door"
-  mode: field
-  map: sea-shrine-b1
-  spawn: [16, 8]
-  party:
-    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
-  items: {}
-  gold: 100
-  enemies: []
-- id: pt3_sea_shrine_room_inside
-  name: "PT3 - Sea Shrine B1 elder's room, inside"
-  mode: field
-  map: sea-shrine-b1
-  spawn: [17, 11]
-  party:
-    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
-  items: {}
-  gold: 100
-  enemies: []
 - id: pt3_sea_shrine_b2_room
   name: "PT3 - Sea Shrine B2 chapter house, outside, at its door"
   mode: field
