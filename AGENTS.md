@@ -449,8 +449,8 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   place needs a spot in its region's spec. Tests read places by spot or record (`tests/helpers/worldSpots.ts`:
   `spot(map, name)`, `worldSize(map)`), never by a literal world cell.
 - **Encounter chances (pass S1, D-S6).** `layouts/world_balance.py` no longer scales anything (pass NW's step-mean
-  factors and their `CAP` are retired): `apply` writes FF1's `encounterChance` on the world source and every zone, 3
-  for a `modes: [ship]` zone, else 10 (the world default 10); no `encounterRate` is left on the world. The balance
+  factors and their `CAP` are retired): `apply` writes FF1's `encounterChance` on the world source and every zone, 6
+  for a `modes: [ship]` zone (PT3 R5, user ruling 2026-11-30: FF1's 3 doubled), else 10 (the world default 10); no `encounterRate` is left on the world. The balance
   levers are each stage's `grind` and the geometry (see "Steps and encounters (pass S1)").
 - **The verifier** (`src/progression/`, CLI `scripts/quest-verify.ts`): a state search over flags, key items,
   vehicles and places, firing the field rules the game runs (`src/systems/fieldRules.ts`). Proofs (a) order, (b) no
@@ -726,7 +726,7 @@ end-of-pass findings report.
   countdown, no minimum gap. `encounterChance` (integer 0-255) sits on `MapData` and `EncounterZone`; the legacy
   `encounterRate` ({min, max}) is read only for legacy sources (the frozen fixtures, the 1x `assets/maps/*.yaml` world
   and temple) as `p = 1 / mean`; a map or zone gives one or the other (`encounterValidation.ts`).
-- **The chances (table 4.3).** World on foot and by canoe 10, by ship 3 (`modes: [ship]` zones), airship 0; dungeon
+- **The chances (table 4.3).** World on foot and by canoe 10, by ship 6 (`modes: [ship]` zones; FF1's 3 until PT3 R5, ruled 2026-11-30), airship 0; dungeon
   floors 8 (the Giant's tunnel and the Waterfall cave got tables, D-S2); the Sky Castle 5F 24; the Temple of the Past
   9 / 10 / 11 / 12 / 8 (floors 1-5); Cardia Deep's warrens 8 (D-S9); 0 in every town, castle, house, shop, the Western
   Keep, Matoya's, the Sage's and the Dwarves' caves, Sea Shrine B1 and the shrine of Chaos (since S1-5 every map has

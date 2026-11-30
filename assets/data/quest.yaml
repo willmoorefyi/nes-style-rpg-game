@@ -96,7 +96,7 @@ stages:
     kit: w_s7
     maps: []
     zones: []
-    grind: 1.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 1.0 -> 1.5
+    grind: 1.0    # PT3 R5: the sea at 6/256 re-fit 1.5 -> 1.0 (the grind floor); pass S1-3: FF1's world (scale, chances, routes) re-fit 1.0 -> 1.5
     walk: [matoya-cave:npc:matoya]
     entry: {map: overworld, at: a1_s_matoya}
     basins: {}
@@ -191,7 +191,7 @@ stages:
     kit: w_s8
     maps: [elfheim-castle, elfheim-castle-chamber]
     zones: []
-    grind: 1.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 1.0 -> 1.5
+    grind: 2.0    # PT3 R5: the sea at 6/256 re-fit 1.5 -> 2.0; pass S1-3: FF1's world (scale, chances, routes) re-fit 1.0 -> 1.5
     # the sleeping prince takes the herb (his cutscene elf_prince_wakes gives the Mystic Key, PRINCE_AWAKE)
     walk: ["elfheim-castle-chamber:npc:elfheim_prince"]
     entry: {map: overworld, at: elf_s_elfheim, mode: walking, vehicles: [{type: ship, map: overworld, at: elf_s_port_ship}]}
@@ -230,7 +230,7 @@ stages:
     kit: w_s5
     maps: [marsh-cave-*]
     zones: [overworld:elf_fen]
-    grind: 5.5    # pass S1-4a: the Marsh Cave at FF1's size, explored by its tour (exploreTour), re-fit 2.0 -> 5.5
+    grind: 5.0    # PT3 R5: the sea at 6/256 re-fit 5.5 -> 5.0; pass S1-4a: the Marsh Cave at FF1's size, explored by its tour (exploreTour), re-fit 2.0 -> 5.5
     # S5 needs the ship (it is what carries the party to Elfland), so the proofs start where S2 leaves it: on foot on
     # Pravoka's quay, the ship at the `a1_pravoka` dock (withheld, Elfland is out of reach). Then across the Aldi, down
     # B1's west stair and B2's stair to the barrow, and the bier (the guard's fight; `elf_d_crown` gives the crown)
@@ -255,7 +255,7 @@ stages:
     kit: w_s10
     maps: [dwarf-hall]
     zones: [overworld:ert_isthmus, overworld:ert_aldi, overworld:ert_sea, overworld:a1_north_sea, overworld:elf_sea]
-    grind: 16.0    # pass S1-4b: re-fit with the dwarf hall's re-layout 16.5 -> 16.0; S1-3: FF1's world (scale, chances, routes) re-fit 6.0 -> 16.5
+    grind: 11.0    # PT3 R5: the sea at 6/256 re-fit 16.0 -> 11.0; pass S1-4b: re-fit with the dwarf hall's re-layout 16.5 -> 16.0; S1-3: FF1's world (scale, chances, routes) re-fit 6.0 -> 16.5
     # on foot at the hall's mouth, the ship moored at the dwarves' landing cove (the `ert_dwarf` dock)
     entry: {map: overworld, at: ert_s_dwarf, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_dwarf_ship}]}
     walk: [overworld:warp:dwarf-hall, dwarf-hall:npc:ert_nerrick]
@@ -419,7 +419,7 @@ stages:
     kit: w_s14
     maps: [crescent, crescent-*]
     zones: [overworld:fir_lakeshore, overworld:fir_rivers, overworld:fir_aldi, overworld:fir_sea]
-    grind: 12.5    # pass S1-3: FF1's world (scale, chances, routes) re-fit 6.0 -> 12.5
+    grind: 11.5    # PT3 R5: the sea at 6/256 re-fit 12.5 -> 11.5; pass S1-3: FF1's world (scale, chances, routes) re-fit 6.0 -> 12.5
     # into Crescent by its land gate, south over the causeway to the Circle, and the elder (crescent-circle (13, 8)),
     # whose cutscene fir_sages_canoe (requiredFlags EARTH_CRYSTAL_LIT, onceFlag CANOE_GIVEN) gives the canoe
     walk: ["overworld:board:ship", "overworld:warp:crescent", "crescent:warp:crescent-circle", "crescent-circle:npc:sage_elder"]

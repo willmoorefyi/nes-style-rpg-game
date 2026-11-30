@@ -258,7 +258,7 @@ exempt:
   maps: [cardia-deep]
   why: pass CD village (D-S9)
 chances:
-  world: {walking: 10, canoe: 10, ship: 3}
+  world: {walking: 10, canoe: 10, ship: 6}    # ship: FF1's 3 doubled (PT3 R5, user ruling 2026-11-30)
   maps: {cardia-deep: 8, cavern-earth-b1: 8, cavern-earth-b2: 8, cavern-earth-b3: 8, cavern-earth-b4: 8, cavern-earth-b5: 8,
     citadel-1f: 8, citadel-2f: 8, citadel-3f: 8, dwarf-hall: 0, giant-tunnel: 8, gurgu-b1: 8, gurgu-b2: 8, gurgu-b3: 8,
     gurgu-b4: 8, gurgu-b5: 8, ice-cavern-b1: 8, ice-cavern-b2: 8, ice-cavern-b3: 8, marsh-cave-b1: 8, marsh-cave-b2: 8,

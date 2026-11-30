@@ -1879,7 +1879,7 @@ encounterZones:
   - groups:
     - {id: shark, min: 1, max: 1}
     weight: 1
-  encounterChance: 3
+  encounterChance: 6
 - id: a1_north_sea
   name: Northern Sea
   modes: [ship]
@@ -2044,7 +2044,7 @@ encounterZones:
     - {id: sahagin_chief, min: 1, max: 1}
     - {id: sahagin, min: 2, max: 3}
     weight: 2
-  encounterChance: 3
+  encounterChance: 6
 - id: elf_keep_moor
   name: Keep Moor
   rects:
@@ -2567,7 +2567,7 @@ encounterZones:
     - {id: bigeyes, min: 1, max: 1}
     - {id: sahagin, min: 0, max: 2}
     weight: 1
-  encounterChance: 3
+  encounterChance: 6
 - id: elf_sea
   name: Southern Sea
   modes: [ship]
@@ -2772,7 +2772,7 @@ encounterZones:
   - groups:
     - {id: bigeyes, min: 1, max: 2}
     weight: 1
-  encounterChance: 3
+  encounterChance: 6
 - id: ert_isthmus
   name: Duergar Isthmus
   rects:
@@ -3395,7 +3395,7 @@ encounterZones:
     - {id: bigeyes, min: 2, max: 4}
     weight: 1
   modes: [ship]
-  encounterChance: 3
+  encounterChance: 6
 - id: ert_sea
   name: Western Sea
   rects:
@@ -3788,7 +3788,7 @@ encounterZones:
     - {id: buccaneer, min: 3, max: 5}
     weight: 3
   modes: [ship]
-  encounterChance: 3
+  encounterChance: 6
 - id: fir_lakeshore
   name: Crescent Shore
   modes: [walking]
@@ -4590,7 +4590,7 @@ encounterZones:
   - groups:
     - {id: bigeyes, min: 2, max: 4}
     weight: 1
-  encounterChance: 3
+  encounterChance: 6
 - id: fir_sea
   name: Southern Seas
   modes: [ship]
@@ -4901,7 +4901,7 @@ encounterZones:
   - groups:
     - {id: bigeyes, min: 3, max: 5}
     weight: 2
-  encounterChance: 3
+  encounterChance: 6
 - id: ord_heath
   name: Citadel Heath
   modes: [walking, canoe]
@@ -5422,7 +5422,7 @@ encounterZones:
   - groups:
     - {id: sea_snake, min: 1, max: 2}
     weight: 2
-  encounterChance: 3
+  encounterChance: 6
 - id: wat_streams
   name: Waterfall River
   modes: [canoe]
@@ -6354,7 +6354,7 @@ encounterZones:
     - {id: deepeyes, min: 1, max: 1}
     - {id: sahagin_prince, min: 1, max: 2}
     weight: 2
-  encounterChance: 3
+  encounterChance: 6
 - id: wnd_highlands
   name: Gaia Highlands
   rects:
@@ -6980,7 +6980,7 @@ encounterZones:
   - groups:
     - {id: deepeyes, min: 1, max: 1}
     weight: 1
-  encounterChance: 3
+  encounterChance: 6
 camp: true
 wrap: true
 docks:
