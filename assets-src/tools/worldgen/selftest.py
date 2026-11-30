@@ -10,6 +10,7 @@
 6. locality (2.5): editing one continent changes the land field only within its box plus a 24-cell margin;
 6b. NW2's `cold` climate hint is local (it raises the cold field inside 1.5 radii only);
 7. determinism (G-NW5): the composer v2's source is byte-identical under PYTHONHASHSEED 0 and 1;
+7b. PT3: a second compose in one process is independent of the first (the shared Template is not mutated);
 8b. pass S1's scale (`selftest_scale.py`: the field table, exactly-once scaling at k 2, act 1 never scaled, the
    plain-caller allowlist);
 8. preset B at seed 1987 meets NW-0's gates (G-NW1-3, the land band, the exemption cap, no ford cut) and every
@@ -183,6 +184,24 @@ def case_determinism() -> str:
     return "determinism: the source is identical under PYTHONHASHSEED 0 and 1 and equals the committed one"
 
 
+def case_twice(b) -> str:
+    """PT3 (W5 review): two composes of the same merged spec in one process (after `world.build`'s) give the same
+    ground, docks and named cells, and leave the shared Template's `named` as loaded (the ranges' cells go to
+    meta["named"] only)."""
+    import world
+    import world_specs
+    from worldgen import bundle
+    fresh = bundle.merge(world_specs.load()).template.named
+    args = (S.PRESET, S.SEED, world.SRC.doors()[0], world.REGIONS, tuple(world.P.ENTRANCES), world.WH.HARBOURS)
+    g0, meta0 = compose.compose(b, *args)
+    g1, meta1 = compose.compose(b, *args)
+    assert (g1 == g0).all(), "the second compose's ground differs"
+    assert meta1["docks"] == meta0["docks"] and meta1["named"] == meta0["named"], "docks or named cells differ"
+    assert b.template.named == fresh, "compose mutated Template.named"
+    assert all(r.name in meta1["named"] for r in b.ranges), "a range's cells are missing from meta['named']"
+    return f"compose twice: the same ground, docks and named cells ({len(meta1['named'])} names); Template.named intact"
+
+
 def case_b(fig: dict) -> str:
     from world_api import EXEMPT_CAP, G2_MIN, LAND_TARGET
     r, r32 = fig["gates"], fig["gates_rev32"]
@@ -209,9 +228,10 @@ def main() -> int:
     fails = 0
     g, m = compose.compose(synthetic(ridges=[RIDGE], routes={"R-test": ROUTE},
                                      corridors=[Corridor("c", ((-55, -40), (15, -40)))]))
-    g0, meta, _b, _doc, ch = world.build()
+    g0, meta, b0, _doc, ch = world.build()
     cases = [case_square, lambda: case_ridge(g, m), lambda: case_rivers(g), lambda: case_route(g, m), case_fords,
              case_ford_bend, case_ford_dry, case_locality, case_cold, case_determinism, case_scale,
+             lambda: case_twice(b0),
              lambda: case_b(world.figures(g0, meta, ch))]
     for c in cases:
         try:

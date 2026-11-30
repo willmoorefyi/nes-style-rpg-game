@@ -46,10 +46,18 @@ def _check(h: np.ndarray, docks: list[dict], banned: set, label: str) -> list[st
     return why
 
 
-def berths(g: np.ndarray, meta: dict, transitions: list, gates: list) -> dict:
-    """The `berths` line, over meta["docks"] (x, y and `berths`)."""
+def patch_cells(meta: dict, patches: list | None = None) -> set:
+    """Every patch cell: of the source's patch records `patches` (`doc["patches"]`, as the TS twin reads them), else
+    of every patch the composer's meta carries (the bridge and the canal)."""
+    if patches is None:
+        patches = [{"cells": meta["bridge"]}, {"cells": meta["canal"]}]
+    return {tuple(int(v) for v in c) for p in patches for c in p["cells"]}
+
+
+def berths(g: np.ndarray, meta: dict, transitions: list, gates: list, patches: list | None = None) -> dict:
+    """The `berths` line, over meta["docks"] (x, y and `berths`); `patches`: the source's patch records."""
     banned = {(t["x"], t["y"]) for t in transitions} | {(k["x"], k["y"]) for k in gates}
-    banned |= {tuple(c) for c in list(meta["canal"]) + list(meta["bridge"])}
+    banned |= patch_cells(meta, patches)
     why = []
     for label, on in (("patches off", False), ("patches on", True)):
         why += _check(with_patches(g, meta, on, on), meta["docks"], banned, label)

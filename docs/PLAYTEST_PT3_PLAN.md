@@ -467,3 +467,99 @@ right after `stamps.docks`; `berths` gated (`worldgen/gates_berths.py`).
   walkable cells beside Pravoka's quay, and FIRE's `fir_ashlands` zone there raised the pirate stage to L4.0 with 0.63
   wipes per run in `questCurve.test.ts` (S4's gold to +15.3 %). With the claim the zones round Pravoka are pass S1's
   but the bay (now `a1_aldi`): no guardrail was relaxed and no grind re-fit (`grind-fit --check` OK).
+
+**PT3-W5 (close-out: the code review's fixes), 2026-11-30.** Output-neutral: the world source and the compiled world
+are byte-identical to W4's.
+- **D-W5-1 (the harbour guard on ranges).** The stamp now also refuses to carve a bay or pave Water in a wall line,
+  barrier ridge, massif cell or gorge bank (`rock`, passed beside the kept-cell mask). A dry land cell there may still
+  be paved (grass to cobble changes no walking, canoe or ship component): the full mask as written in the review
+  raised on ert_dwarf's quay cell (95, 116), a grass cell in `duergar_range`'s band, which the quay paves to no
+  effect. Pravoka's `hand` exception (its quay paved over KEEP_RECTS' kept cells) is named in `harbour.py`'s doc.
+- **D-W5-2 (no shared Template mutation).** The ranges' cells (an `Approach`'s barriers) go to a local copy,
+  `meta["named"]`, which `gates_route.feature_mask` reads; `Template.named` stays as loaded, so two composes in one
+  process are independent (`selftest.py`'s `compose twice` case).
+- **D-W5-3 (`berths`' banned cells).** Built from the source's patch records (`doc["patches"]`, as the TS twin reads
+  them), else every patch the meta carries; the same cells today (the bridge and the canal).
+- Tests: `harbourRevalidate.test.ts` checks all six quays (the Frost Shore's from its shore spot) and that every
+  harbour is listed; `worldFords.test.ts` drops a redundant branch.
+
+## PT3-W result
+
+Branch `pt3-world`, 2026-11-30: items 2 (the stray ford), 3 (natural ranges), 4 (the sea rate) and 7 (harbours) of
+this plan, under Rev 2 / Rev 2.1. Items 1 and 5 + 6 (rooms, beds) are the other branch's.
+
+**Commits.** W1 `46c5693c` (R2: the stray ford, `fords` gated), W2 `f42d1c68` (R5: the sea rate 3 -> 6/256, the grind
+re-fit), W3 `cb634a67` (R3: `worldgen/massif.py`, `A1_RANGES`, `ranges` gated), W4 `6e039a35` (R4: harbours,
+`berths` gated), W5 (this close-out: the review's fixes, this section, AGENTS.md).
+
+**World figures (W5).** Every `world.py` line OK. Land **33,005** (S1-3 33,126; W3 33,016), the exemptions 465 of the
+cap 600 (S1-3 440; the harbours' quay edges 31: a1_pravoka 4, elf_port 6, ert_dwarf 4, ert_melmond 7, fir_crescent 4,
+fir_ice 6, each <= 20). `fords`: 26 bridge cells, 20 exempt, all wet-flanked; ford cuts 2 (both dry tails). `ranges`:
+5,802 range mountain cells, no straight edge over 8, no width run over 10 (3 outside cells reported). Coast index 31.2,
+longest non-exempt coast run 6, jogs 54.
+
+| Dock | Berths (canonical incl.) | Canonical berth | Town gate (`dock_towns`, <= 12) |
+|---|---|---|---|
+| a1_pravoka | 6 | (204, 146) | (Pravoka: on foot from Cornelia) |
+| elf_port | 5 | (131, 209) | elfheim 6 |
+| ert_dwarf | 5 | (96, 114) | dwarf 4 |
+| ert_melmond | 6 | (71, 161) | melmond 10 |
+| fir_crescent | 5 | (216, 213) | crescent 2 |
+| fir_ice | 5 | (210, 110) | (the Ice Cavern: canoe only) |
+
+**Act-1 walks** (`walks`, FF1 within 0.85-1.15x): Cornelia - temple 68 (FF1 65, 55-75), Cornelia - Pravoka 105 (104,
+88-120), Cornelia - Matoya 88 (83, 71-95), Pravoka - Matoya 102 (109, 93-125).
+
+**`npm run travel`**: 80 rows, 80 in window, 0 enforced out.
+
+| Leg | FF1 | Window | Game | | Leg | FF1 | Window | Game |
+|---|---|---|---|---|---|---|---|---|
+| cornelia-temple | 65 | 55-75 | 68 | | dwarf-melmond | 116 | 99-133 | 101 |
+| cornelia-pravoka | 104 | 88-120 | 105 | | melmond-earth_cave | 67 | 57-77 | 65 |
+| cornelia-matoya | 83 | 71-95 | 88 | | melmond-giant_east | 57 | 48-66 | 56 |
+| pravoka-matoya | 109 | 93-125 | 102 | | giant_west-sarda | 43 | 37-49 | 42 |
+| pravoka-elfheim | 156 | 133-179 | 147 | | melmond-crescent | 214 | 182-246 | 196 (exempt) |
+| elfheim-marsh | 102 | 87-117 | 99 | | crescent-volcano | 118 | 100-136 | 123 |
+| elfheim-keep | 77 | 65-89 | 78 | | crescent-ice | 229 | 195-263 | 260 |
+| elfheim-dwarf | 155 | 132-178 | 143 | | onrac-waterfall | 59 | 50-68 | 62 |
+
+| Dungeon | Cells (FF1 / game) | Chests | Story (window) | Clear (window) |
+|---|---|---|---|---|
+| temple_of_fiends | 591 / 586 | 6 / 8 | 11 (2-14) | 210 (156-212) |
+| matoya_cave | 182 / 153 | 3 / 3 | 23 (16-28) | 39 (28-40) |
+| western_keep | 511 / 803 | 3 / 4 | 25 (17-29) | 220 (193-261) |
+| marsh_cave | 3638 / 3238 | 18 / 18 | 167 (140-190) | 733 (665-899) |
+| dwarf_hall | 465 / 719 | 10 / 11 | 67 (59-79) | 119 (108-146) |
+| earth_cave_vampire | 1443 / 1527 | 16 / 18 | 233 (200-270) | 699 (639-865) |
+| earth_cave_lich | 2680 / 2561 | 24 / 28 | 406 (368-498) | 1065 (905-1225) |
+| giant_tunnel | 107 / 265 | 4 / 4 | 32 (25-37) | 70 (56-76) |
+| sage_cave | 155 / 151 | 0 / 0 | 45 (41-55) | 51 (41-55) |
+| gurgu | 3502 / 3178 | 37 / 42 | 358 (302-408) | 1120 (929-1257) |
+| ice_cavern | 1271 / 1704 | 16 / 15 | 274 (236-320) | 477 (377-509) |
+| citadel | 854 / 1342 | 10 / 10 | 176 (149-201) | 323 (251-339) |
+| waterfall_cave | 1069 / 957 | 6 / 7 | 167 (144-194) | 175 (146-198) |
+| sea_shrine | 4197 / 3718 | 32 / 32 | 316 (308-416) | 1242 (985-1333) |
+| mirage_sky | 5144 / 4390 | 52 / 49 | 325 (292-394) | 1217 (916-1240) |
+| temple_of_the_past | 4695 / 3874 | 7 / 20 | 572 (475-643) | 916 (793-1073) |
+
+No dungeon map changed on this branch; the dungeon rows are pass S1's.
+
+**The W2 grind re-fit** (the stages whose curve witness has ship steps: S5, S7, S8, S10, S11, S14, S16, S17):
+S5 5.5 -> 5.0, S7 1.5 -> 1.0 (the grind floor, logged: L10.83 against the base 10.86, in window), S8 1.5 -> 2.0,
+S10 16.0 -> 11.0, S14 12.5 -> 11.5; S11 4.0, S16 2.5, S17 1.5 kept. `grind-fit --check` OK after W2 and at every later
+tranche (W4's harbours needed no re-fit).
+
+**Guardrails.** None relaxed or re-baselined. The only standing-rule log line is S7 at the grind floor 1.0.
+
+**LAND_TARGET.** Unchanged ([33,000, 40,000]); no decision was needed. W4's bays took land to 32,954, and the mainland
+`a1_ext` was grown one step (`grow` 6.5 -> 7.5, D-W4-3) for 33,005. **The margin is thin: 5 cells above the floor**;
+any later edit that removes land (a new bay, a wider gorge, a lake) must grow land first or face the floor.
+
+**Known limitations.**
+- FIRE's gorge rivers (R-volcano, R-ice) are still straight: they are pinned raster routes (NW2), and the massif pass
+  only warps their banks' outer edges (D-W3-2).
+- NW's generated `Ridge` / `Cone` mountains get no massif and are not gated by `ranges` (reported only, D-W3-1).
+- `W_east`'s minimal water cut fell 8 -> 4 with the massifs (the floor is 3): one more narrowing there fails `walls`.
+- The verifier still models only each dock's canonical berth; the other berths are the field's (`dockFor`), kept
+  equivalent by the gated `berths` line and its TS twin, not by the state search.
+- Gates for the integrator (R8): `--mutate`, `--from-reset` and `test:full` were not run on this branch.

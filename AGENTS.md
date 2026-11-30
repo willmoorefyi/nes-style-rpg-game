@@ -310,7 +310,8 @@ Re-running every layout script must leave `git diff --exit-code assets-src/maps`
 Plans: `docs/NATURAL_WORLD_PLAN.md` (pass NW, rev 3.2; every tranche's result in its sections 11-16) and its edits
 `docs/NW2_EDITS_PLAN.md` (pass NW2, rev 3: the gorges, Mount Duergar, the dock audit, the northern hikes, taiga, save
 v5; the tranche results and the INT result at its end), on `docs/WORLD_PLAN.md` (pass W: the progression S0-S31, the
-gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
+gates, the verifier proofs) and `docs/QUEST_PLAN.md`. Pass PT3's world work (the stray ford, natural ranges, the
+sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_PLAN.md`.
 
 - **Size.** The world map `overworld` is 256x256 cells (`layouts/world_api.py`: `WORLD_W`, `WORLD_H`, `CHUNK` 16, so
   256 chunks), one whole-world generator, no region boxes and no act-1 frame (NW-5 removed `A1_ORIGIN`,
@@ -345,7 +346,7 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   point **Cornelia-relative** (world = CORNELIA_NW + rel; pass W's cell + (54, 44)), and `a1/world_a1_checks.py` its
   promises (the bridge the only way off the peninsula, the tomb only over the east footbridge, Pravoka's channel, 2
   key-item gates, the walks at FF1's steps: `FF1_WALKS` 65 / 104 / 83 / 109 within 0.85-1.15x, measured 68 / 111 / 86 /
-  100 at S1-3; D-S3 replaced pass W's walks). Act 1's encounter tables stay in
+  100 at S1-3, 68 / 105 / 88 / 102 at PT3-W; D-S3 replaced pass W's walks). Act 1's encounter tables stay in
   `overworld_zones.py` (the fields, the map default) and `a1/world_a1_zones.py`; its zones' cells are
   `a1/world_a1_nw.py`'s.
 - **Regions** (`world_api.REGIONS`; prefix): `a1`, `elf`, `ert` (EARTH), `fir`, `ord`, `wat`, `wnd`. A region owns
@@ -370,11 +371,14 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   `detours`, `pins`, `coverage` (every walkable / canoe cell in a zone of its owner region; act 1's fields are the map
   default), NW2's `canoe_gates`, `gorges`, `relations`, `duergar_south`, `hikes`, `dock_towns` and `taiga_share`
   (below), pass S1's `ff1_legs` (each leg of `ff1-travel.yaml` on the source's ground, `worldgen/gates_ff1.py`) and
-  `approaches` (the route rules, below), PT3's `fords` (`worldgen/gates_fords.py`: every `=` cell has water on both flanks of its crossing, but the `world.fordExempt` cells (the act-1 bridge patch, jetty, footbridges, Pravoka's quay, the harbour piers of `meta["piers"]`); `hydro.crossing` bridges a river only where every flank is river, else the crossing is filled as grass, a `dry tail` ford cut; `tests/data/worldFords.test.ts`), PT3's `ranges` (`worldgen/gates_ranges.py`: over every range's cells, `meta["range_zone"]`, no straight `m` / non-`m` edge along a row or column over 8 cells (edges facing a pinned route's river exempt) and no range of one width over 10 cells; `tests/data/worldRanges.test.ts` checks act 1's mainland), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
-  chunk line), land (in [33,000, 40,000] since pass S1, D-S11; 33,126 at S1-3), the exemptions (cap 600; 440) and the
-  jogs. A failure names its rule, region and cells. Selftests: `python3 -I
-  assets-src/tools/worldgen/selftest.py` (synthetic specs, locality, determinism, NW-0's gates on the world) and
-  `selftest_gates.py` (each check fails on its mutated fixture). Snow `n` and taiga `t` (TerrainType 13 / 12; D-NW9, D-NW2-4):
+  `approaches` (the route rules, below), PT3's `fords` (`worldgen/gates_fords.py`: every `=` cell has water on both flanks of its crossing, but the `world.fordExempt` cells (the act-1 bridge patch, jetty, footbridges, Pravoka's quay, the harbour piers of `meta["piers"]`); `hydro.crossing` bridges a river only where every flank is river, else the crossing is filled as grass, a `dry tail` ford cut; `tests/data/worldFords.test.ts`), PT3's `ranges` (`worldgen/gates_ranges.py`: over every range's cells, `meta["range_zone"]`, no straight `m` / non-`m` edge along a row or column over 8 cells (edges facing a pinned route's river exempt) and no range of one width over 10 cells; `tests/data/worldRanges.test.ts` checks act 1's mainland), PT3's `berths` (`worldgen/gates_berths.py`, below), then G-NW1 (no straight coast run over 6), G-NW2 (coast index >= 30), G-NW3 (no land-class run over 6 on a
+  chunk line), land (in [33,000, 40,000] since pass S1, D-S11; 33,126 at S1-3; 33,005 at PT3-W, 5 above the floor), the
+  exemptions (cap 600; 440 at S1-3, 465 at PT3-W) and the jogs. A failure names its rule, region and cells. Selftests:
+  `python3 -I assets-src/tools/worldgen/selftest.py` (synthetic specs, locality, determinism, two composes in one
+  process independent (the shared `Template` is never mutated: act 1's walls and the ranges' cells, an `Approach`'s
+  barriers, are `meta["named"]`), NW-0's gates on the world) and `selftest_gates.py` (each check fails on its mutated
+  fixture; PT3's `fords`, `ranges` and `berths` fixtures in `selftest_pt3.py`; `selftest_route.py`, the
+  `approaches` cases, also runs on its own). Snow `n` and taiga `t` (TerrainType 13 / 12; D-NW9, D-NW2-4):
   walkable (taiga at forest's speed), no ship or canoe, the airship lands on grass only (`fieldRulesVehicles.ts`).
   NW2-T: taiga where `cold > T_TAIGA` (0.25, `worldgen/climate.py`) plus `cold` hints (WATER, WIND); `world.py`'s
   `taiga_share` gates it at >= 30 % of WATER / ORDEAL / WIND walkable non-snow land (`TAIGA_MIN`). Art (AR-T2): the
@@ -393,6 +397,29 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
   floor stay kept in `TEMPLATE`, `A1_WALLS`); an `Approach` names them like any barrier. The fallback for a failing
   window, approach, walk or track is a `spec.Shrink(line, points, steps)` (flanks narrower, no spur, core untouched;
   in use: `ert_giant_spur` along Melmond's track, `bank:R-ice` along the Frost Shore's walk, Matoya's hollow); decisions D-W3-1..10 in the plan's "PT3 decisions log".
+- **Harbours (PT3 R4, `docs/PLAYTEST_PT3_PLAN.md` item 7, Rev 2.1 "R4 berth invariant").** Every dock has a harbour:
+  `worldgen/harbour.py` stamps the table `layouts/world_harbours.py` (`HARBOURS`, one `Harbour` record per dock,
+  relative to its stamped cell) right after `stamps.docks`: a 3x4 bay of Water carved into the coast, open on the sea
+  by a short mouth, a cobble quay `:` round its head (and the side-wall cells nearest it), a 2-cell plank pier `=`
+  (`meta["piers"]`, exempt from `fords`). A record that would touch a kept cell, a site or its door, a pinned route or
+  the canal, or carve a bay / pave Water in a wall line, massif or gorge bank, raises (the table is fixed). Pravoka's
+  (`hand`) is drawn in act 1's template (`a1/world_a1_pins.py`, inside `KEEP_RECTS`); only its quay is paved. A
+  dock stays `{id, x, y, basin}`: (x, y) is now the bay's **canonical berth** beside the head quay (where the ship is
+  parked and every verifier reader looks; spots of kind `dock` follow), and the optional `berths` (`Dock.berths`,
+  `src/types/quest.ts`, schema in `schemaValidationQuest.ts`) are the bay's other Water cells beside the quay or the
+  pier. Only `fieldRules.dockFor` reads `berths`: the ship disembarks from any berth and stays parked there. The
+  gated `berths` line (`worldgen/gates_berths.py`; TS twin `tests/systems/fieldRulesBerths.test.ts`) keeps the
+  verifier's canonical-only model honest: with the patches off and on, each berth is in its canonical berth's ship
+  component and faces only the canonical berth's walking component, never a gate, transition or patch cell (the
+  source's patch records). Berths per dock at PT3-W: a1_pravoka 6, elf_port 5, ert_dwarf 5, ert_melmond 6,
+  fir_crescent 5, fir_ice 5 (canonical included). Dressing (`world_harbours.content`): a non-blocking mooring post at
+  each end of a mouth and a moored fishing boat where a 3x2 box of open water fits (not by elf_port; Pravoka has the
+  brig). A harbour's cells are its dock's region (`owners.claim`; Pravoka's kept rectangle is a1's), its quay edges
+  beside the bay exempt (at most 20 per dock), every cell frozen against the jogs; `straits` measures a harbour's
+  lane from just off its mouth (`r["lane"]`). Saves: no `SAVE_VERSION` change (a ship on a paved cell moves to the
+  canonical berth by `worldRevalidate`'s rule 1). Tests: `tests/data/harbours.test.ts`,
+  `tests/systems/fieldRulesBerths.test.ts`, `tests/systems/harbourRevalidate.test.ts` (all six quays). Preview:
+  `?mute=1&scenario=pt3_harbour_pravoka` (the brig at a quay berth, `a1_s_pravoka_berth`). Decisions D-W4-1..6.
 - **NW2 geography (`docs/NW2_EDITS_PLAN.md` 4-7; the checks run only over the records the specs declare: `Gorge`,
   `Hike`, `Relation`, the barrier seeds).**
   - **Gorges (D-NW2-2, -3).** Gurgu `fir_volcano` (177, 203) is reached only by canoe from Crescent's dock: Crescent
@@ -410,8 +437,8 @@ gates, the verifier proofs) and `docs/QUEST_PLAN.md`.
     apart with the canal patch off. The old south isthmus is empty EARTH land; its cove is closed. S4's and S10's dock
     `nonLoadBearing` entries are gone (both docks are load-bearing); GT-42 proves the range (proof (e)).
   - **Dock audit (R4).** `dock_towns`: each town that needs a dock (no airship by its `bandStage`, its gate not on foot
-    from Cornelia) has one in a basin the ship reaches then, its gate within 12 steps: elfheim `elf_port` 9, dwarf
-    `ert_dwarf` 7, melmond `ert_melmond` 3, crescent `fir_crescent` 1.
+    from Cornelia) has one in a basin the ship reaches then, its gate within 12 steps (PT3-W, from the harbours' canonical
+    berths): elfheim `elf_port` 6, dwarf `ert_dwarf` 4, melmond `ert_melmond` 10, crescent `fir_crescent` 2.
   - **Hikes (R5, D-NW2-1/9/12).** Five northern sites have no landing within K 25 steps (foot+canoe) and one within
     U 50 in their mode (`world-anchors.yaml` `hike:`, read by both sides): Onrac and the caravan share the south-coast
     meadow (`wat_s_onrac_airship` (53, 85), `wat_s_caravan_airship` (52, 85); d 27 / 34 and 26 / 35), the waterfall the

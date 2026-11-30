@@ -114,7 +114,8 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
         g[y, x] = "."
         exempt[y, x] = True
     docks = stamps.docks(g, exempt, b, sh["hard"], sh["keep"])
-    hb = harbour.harbours(g, docks, harbours, _harbour_banned(sh["keep"], b, doors, rmask, canal))   # PT3 R4
+    rock = relief.walls_all(sh) | mm | bank  # the wall lines, massifs and gorge banks: no bay carved, no water paved
+    hb = harbour.harbours(g, docks, harbours, _harbour_banned(sh["keep"], b, doors, rmask, canal), rock)   # PT3 R4
     for r in hb:                             # an act-1 harbour claims its kept rectangle for a1 (owners.claim)
         bx, by = r["berth"]
         r["claim"] = [(x, y) for x0, y0, x1, y1 in t.keep_rects if r["hand"] and x0 <= bx <= x1 and y0 <= by <= y1
@@ -138,9 +139,10 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
     jogs = finish.jog(g, exempt, sh["keep"], frozen, sh["cores"])
     sealed += finish.seal(g, gap, seeds)
     tarns = hydro.tarns(g, elev, frozen | dry)    # pass S1: no pit lake (tarn) in a dry disc either
+    named = dict(t.named)                    # a local copy: the shared Template is never mutated (repeat composes)
     for r in b.ranges:                       # PT3 R3: a massif-only range's cells, an Approach's barrier
-        t.named[r.name] = sorted(set(t.named.get(r.name, [])) |   # ... with its kept cells, if any
-                                 {(int(x), int(y)) for y, x in np.argwhere(mass[r.name] & (g == "m"))})
+        named[r.name] = sorted(set(named.get(r.name, [])) |       # ... with its kept cells, if any
+                               {(int(x), int(y)) for y, x in np.argwhere(mass[r.name] & (g == "m"))})
     region = owners.claim(owners.owners(sh, g, b, regions), hb, regions)   # PT3 R4: a harbour is its dock's
     meta = dict(entrances={e: [int(x), int(y)] for e, (x, y) in b.sites.items()}, docks=docks, routes=routes,
                 corridors=corr, fords=fl, ford_cuts=cut, ford_dry=dry_cut, canal=canal, bridge=list(t.bridge),
@@ -149,7 +151,8 @@ def compose(b: RegionSpec, preset: S.Preset = S.PRESET, seed: int = S.SEED, door
                 barriers=relief.with_massif(sh["barriers"], mass), keep=sh["keep"], wall_masks=sh["wall_masks"],
                 inner=sh["inner"],
                 sealed=sealed, jogs=jogs, tarns=tarns, hard=sh["hard"], seeds={"aldi": t.seed_cell, "ocean": (2, 2)},
-                frozen=frozen, ledges=list(b.ledges), piers=[c for r in hb for c in r["pier"]], harbours=hb, massif=mm, massif_skirt=skirt,
+                frozen=frozen, ledges=list(b.ledges), named=named,   # named: act 1's walls and the ranges (R3)
+                piers=[c for r in hb for c in r["pier"]], harbours=hb, massif=mm, massif_skirt=skirt,
                 range_zone=mm | bank | relief.walls_all(sh),   # PT3 R3: the `ranges` gate's cells
                 gen_s=time.time() - t0)   # piers, harbours: PT3 R4's stamp
     return g, meta

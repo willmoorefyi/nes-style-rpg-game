@@ -39,12 +39,15 @@ def side(path) -> str | None:
     return "N" if dy > 0 else "S"
 
 
-def feature_mask(b, name: str, shape) -> np.ndarray | None:
+def feature_mask(b, name: str, shape, named: dict | None = None) -> np.ndarray | None:
     """The cells within reach of the named feature of the merged spec `b` (None: no such feature); act 1's kept walls
-    (`Template.named`) are their own cells and their 4-neighbours."""
-    if b.template is not None and name in b.template.named:
+    and ranges (`named`: the composer's `meta["named"]`, else `Template.named`) are their own cells and their
+    4-neighbours."""
+    if named is None:
+        named = b.template.named if b.template is not None else {}
+    if name in named:
         m = np.zeros(shape, bool)
-        for x, y in b.template.named[name]:
+        for x, y in named[name]:
             m[y, x] = True
         return m | np.roll(m, 1, 0) | np.roll(m, -1, 0) | np.roll(m, 1, 1) | np.roll(m, -1, 1)
     for br in b.barriers:
@@ -107,7 +110,7 @@ def approaches(g, meta, b, transitions, targets: dict | None = None) -> dict:
         elif n is not None:
             m = np.zeros(g.shape, bool)
             for nm in ap.barrier:
-                fm = feature_mask(b, nm, g.shape)
+                fm = feature_mask(b, nm, g.shape, meta.get("named"))
                 if fm is None:
                     why.append(f"approach {ap.leg}: no feature named {nm!r}")
                     continue

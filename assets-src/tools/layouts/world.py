@@ -109,8 +109,9 @@ def run_checks(g, meta, b, doc, ent_map, sp, sp_err, blocked) -> dict:
             "wrap": gates_wrap.wrap_check(g, meta, SEAM_MARGIN),   # WR: the torus (docs/WORLD_WRAP_PLAN.md 6.1)
             "ff1_legs": gates_ff1.ff1_legs(g, meta, doc["transitions"]),
             "approaches": gates_route.approaches(g, meta, b, doc["transitions"]),   # pass S1 5.3.5 (D-S13)
-            "fords": gates_fords.fords(g, meta), "ranges": gates_ranges.ranges(g, meta["range_zone"], gates_ranges.route_cells(meta)),
-            "berths": gates_berths.berths(g, meta, doc["transitions"], SRC.gates())}
+            "fords": gates_fords.fords(g, meta),
+            "ranges": gates_ranges.ranges(g, meta["range_zone"], gates_ranges.route_cells(meta)),
+            "berths": gates_berths.berths(g, meta, doc["transitions"], SRC.gates(), doc["patches"])}
 
 
 def ford_exempt(meta: dict) -> list[tuple[int, int]]:

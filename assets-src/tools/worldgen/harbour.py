@@ -14,8 +14,12 @@ A `Harbour` record (the table is `layouts/world_harbours.py`) is drawn relative 
 An act-1 harbour (`hand`, Pravoka's inside KEEP_RECTS) is drawn by hand in act 1's template: the stamp carves nothing
 there (the bay and the pier are the template's) and only paves its quay (the composer keeps no template road char).
 
-Never touched: a kept cell (act 1's template, KEEP_RECTS), a site or its door, a pinned route, the canal; a record
-that would touch one raises ValueError (the table is fixed, the world deterministic). The quay cells beside the bay
+Never touched: a kept cell (act 1's template, KEEP_RECTS), a site or its door, a pinned route, the canal; and in the
+`rock` mask (the wall lines and barrier ridges, the massif cells, the gorge banks) no bay is carved and no Water is
+paved, so a harbour never changes what crosses a range, a wall or a gorge (a dry land cell there may still be paved:
+it stays walkable). A record that would do either raises ValueError (the table is fixed, the world deterministic).
+The one exception is the act-1 `hand` harbour (Pravoka's, inside KEEP_RECTS): its quay is paved over the kept
+template cells unguarded (`stamp`), as the template's bay and pier are its own. The quay cells beside the bay
 are the harbour's exemptions (`exempt`, at most EXEMPT_MAX per dock); every harbour cell is frozen against the jogs.
 """
 from __future__ import annotations
@@ -66,16 +70,19 @@ def geometry(h: Harbour, d: Cell) -> dict:
 
 def _guard(h: Harbour, c: Cell, banned: np.ndarray, why: str) -> None:
     if banned[c[1], c[0]]:
-        raise ValueError(f"harbour {h.dock}: {why} cell {c} is kept (template, site, door, route or canal)")
+        raise ValueError(f"harbour {h.dock}: {why} cell {c} is kept (template, site, door, route or canal; or a "
+                         "wall, massif or gorge bank cell)")
 
 
-def stamp(g: np.ndarray, h: Harbour, d: Cell, banned: np.ndarray) -> dict:
-    """Draw one harbour on `g` in place (an act-1 one: its quay only); returns its record."""
+def stamp(g: np.ndarray, h: Harbour, d: Cell, banned: np.ndarray, rock: np.ndarray | None = None) -> dict:
+    """Draw one harbour on `g` in place (an act-1 one: its quay only); returns its record. `rock`: the cells where
+    no bay is carved and no Water paved (see the module doc; None: none)."""
     geo = geometry(h, d)
     pier = set(geo["pier"])
+    hard = banned if rock is None else banned | rock
     if not h.hand:
         for c in geo["bay"] + geo["mouth"]:
-            _guard(h, c, banned, "bay")
+            _guard(h, c, hard, "bay")
             g[c[1], c[0]] = "=" if c in pier else "o"
     # the quay (an act-1 harbour's too: its template keeps no road char `:`, so it is paved here, unguarded)
     paved = set(geo["head"])
@@ -87,7 +94,7 @@ def stamp(g: np.ndarray, h: Harbour, d: Cell, banned: np.ndarray) -> dict:
         if g[c[1], c[0]] == "m":
             continue
         if not h.hand:
-            _guard(h, c, banned, "quay")
+            _guard(h, c, hard if g[c[1], c[0]] in "o≈r" else banned, "quay")   # Water paved: as a bay
         g[c[1], c[0]] = ":"
     rim = geo["head"] + [c for cs in geo["sides"].values() for c in cs]
     quay = sorted({c for c in rim if g[c[1], c[0]] == ":"}, key=lambda q: (q[1], q[0]))
@@ -112,16 +119,17 @@ def _lane_end(mouth: list[Cell], side: str) -> dict:
     return {"x": int(x + dx), "y": int(y + dy)}
 
 
-def harbours(g: np.ndarray, docks: list[dict], table: tuple[Harbour, ...], banned: np.ndarray) -> list[dict]:
+def harbours(g: np.ndarray, docks: list[dict], table: tuple[Harbour, ...], banned: np.ndarray,
+             rock: np.ndarray | None = None) -> list[dict]:
     """Stamp every record of `table` whose dock is in `docks` (meta["docks"], edited in place: x, y become the
-    canonical berth, `berths` the others); returns the records in table order."""
+    canonical berth, `berths` the others); returns the records in table order. `rock`: see `stamp`."""
     by_id = {d["id"]: d for d in docks}
     out = []
     for h in table:
         d = by_id.get(h.dock)
         if d is None:
             continue
-        r = stamp(g, h, (d["x"], d["y"]), banned)
+        r = stamp(g, h, (d["x"], d["y"]), banned, rock)
         d["x"], d["y"] = (int(v) for v in r["berth"])
         d["berths"] = [[int(x), int(y)] for x, y in r["berths"] if (x, y) != r["berth"]]
         out.append(r)
