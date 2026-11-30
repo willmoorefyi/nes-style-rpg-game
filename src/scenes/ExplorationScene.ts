@@ -142,7 +142,8 @@ export class ExplorationScene implements Scene {
       setPaused: (p) => { this.paused = p; }, redraw: () => this.redraw(),
       viewReady: () => (this.tilemap as { ready?(): Promise<void> } | null)?.ready?.() ?? Promise.resolve(),
     });
-    this.encounterSystem.setOnEncounter((enemies) => this.battleTrigger.triggerBattle(enemies, undefined, this.battleBackground()));
+    this.encounterSystem.setOnEncounter((enemies) => this.battleTrigger.triggerBattle(enemies, undefined, this.battleBackground(),
+      undefined, undefined, { random: true }));   // pass CG-4: a random battle may open with an ambush
   }
 
   /** Game.restoreState / resetState replace the flags (load, retry, new game): the vehicles rebind on every enter. */

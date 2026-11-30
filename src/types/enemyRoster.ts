@@ -46,6 +46,8 @@ export interface EnemySpecial {
 
 /** The roster fields of an enemy entry (all optional; the act-1 data predates them). */
 export interface EnemyRosterFields {
+  /** Pass CG-4: the NES formation surprise rate of the groups it leads (default 4; openingRound.ts, D-CG8). */
+  surprise?: number;
   /** The spec number 1-128: the bestiary number and order. */
   num?: number;
   /** The 14 pre-roster entries keep their tuned numbers (D4) and are exempt from the derived-stat rules. */

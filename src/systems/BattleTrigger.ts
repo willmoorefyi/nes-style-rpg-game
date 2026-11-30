@@ -10,6 +10,7 @@ import { battleArt, monsterSpriteKey } from '../rendering/BattleArt.js';
 import { formChain } from '../battle/bossForms.js';
 import type { BattleConfig } from '../battle/BattleStateMachine.js';
 import { battleBoosts } from '../core/Boosts.js';
+import { openingFor } from '../battle/openingRound.js';
 
 /** Loads the monster atlas pages a formation needs (BattleArt; tests inject their own). Never rejects. */
 export interface MonsterArtPreload {
@@ -40,6 +41,8 @@ export interface TriggerOptions {
   onEnd?: (data: BattleOutcomeData) => void;
   /** Debug scenarios (CHAOS_FIX_PLAN C6-12b): start HP per enemy index, as fractions of the pool. */
   enemyHp?: Record<number, number>;
+  /** Pass CG-4: a random encounter, which may open with an ambush or a first strike (openingRound.ts). */
+  random?: boolean;
 }
 
 /** A battle scene that counts the rounds that reached execution (for `TriggerOptions.onEnd`). */
@@ -87,7 +90,7 @@ export class BattleTrigger {
     const forms = formChain(enemies, [...this.enemyDataCache.values()]);
     this.watchForms();
 
-    const { onEnd, enemyHp } = options;
+    const { onEnd, enemyHp, random } = options;
     // Game Over > Retry Battle puts the game back exactly as it is now (a caller-ended battle never retries)
     this.game.battleRetry = onEnd ? null : captureBattleSnapshot(this.game, { enemyIds, bossConfig, background, enemyAi });
     this.onBattleTriggered?.();
@@ -99,11 +102,14 @@ export class BattleTrigger {
     await this.art.ensure(enemies.map(monsterSpriteKey));
     // audio: the battle scene plays the battle and victory tracks itself (IN-1)
     const deps: BattleSceneDeps = { input: this.game.input, events: this.game.events, audio: this.game.audio };
-    const sceneConfig: BattleSceneConfig & Pick<BattleConfig, 'enemyHp'> = {
+    const canRun = bossConfig?.canRun ?? forms.length === 0;   // no Run from a form chain (CHAOS_FIX_PLAN C6-14, D-C7-6)
+    const leader = party[0]?.stats;
+    const sceneConfig: BattleSceneConfig & Pick<BattleConfig, 'enemyHp' | 'opening'> = {
       party,
       enemies,
       inventory: this.game.inventory,
-      canRun: bossConfig?.canRun ?? forms.length === 0,   // no Run from a form chain (CHAOS_FIX_PLAN C6-14, D-C7-6)
+      canRun,
+      opening: openingFor(!!random && !bossConfig && !onEnd, canRun, leader, enemies, Math.random),
       spells,
       background,
       enemyAi,

@@ -34,6 +34,8 @@ export interface BattleSceneConfig {
   forms?: EnemyData[];
   /** The player's boosts (src/core/Boosts.ts): rewards and escape go to the battle logic, `speed` scales the scene. */
   boosts?: BattleBoosts;
+  /** Pass CG-4: an ambush or a first strike, passed on to the battle logic (openingRound.ts). */
+  opening?: import('../../battle/openingRound.js').Opening;
 }
 
 /** Weighted actions an enemy may take, keyed by enemy id (e.g. make a boss cast). */

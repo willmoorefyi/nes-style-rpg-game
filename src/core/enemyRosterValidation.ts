@@ -108,6 +108,8 @@ export function validateEnemyRoster(data: Record<string, unknown>): void {
   if (data.protect !== undefined) oneOfList(id, 'protect', data.protect, PROTECT_CATEGORIES);
   if (data.statusWeak !== undefined) oneOfList(id, 'statusWeak', data.statusWeak, PROTECT_CATEGORIES);
   if (data.attackStatus !== undefined) oneOfList(id, 'attackStatus', data.attackStatus, ATTACK_STATUSES);
+  const s = data.surprise;   // pass CG-4: the NES formation surprise rate
+  if (s !== undefined && !(typeof s === 'number' && Number.isInteger(s) && s >= 0 && s <= 100)) fail(id, 'surprise', 'an integer from 0 to 100', s);
   if (data.spells !== undefined) {
     if (!Array.isArray(data.spells)) fail(id, 'spells', 'a list of spell codes', data.spells);
     data.spells.forEach((s: unknown, i: number) => {

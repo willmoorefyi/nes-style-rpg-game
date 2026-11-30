@@ -163,6 +163,7 @@
 - id: troll
   name: Troll
   num: 42
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   tuned: true                # D4: keeps its tuned numbers
   description: "A long-armed beast of the hills that strikes three times in a blink. It fears only fire."
   stats:
@@ -402,6 +403,7 @@
 - id: black_widow
   name: Black Widow
   num: 6
+  surprise: 55   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A glossy black spider the size of a hound, marked with a red hourglass. For all the tales, its bite carries no venom."
   stats:
     hp: 28
@@ -445,6 +447,7 @@
 - id: werewolf
   name: Werewolf
   num: 9
+  surprise: 33   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A man by day who runs with the wolves by night. Its bite carries a sickness that festers in the blood."
   attackStatus: [poison]
   stats:
@@ -709,6 +712,7 @@
 - id: tarantula
   name: Tarantula
   num: 23
+  surprise: 55   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A hairy brown spider as broad as a cart wheel. Its fangs drip a venom that burns in the veins."
   attackStatus: [poison]
   stats:
@@ -758,6 +762,7 @@
 - id: scorpion
   name: Scorpion
   num: 25
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A sand-yellow scorpion with raised pincers. It strikes twice, and its arched tail carries poison."
   attackStatus: [poison]
   stats:
@@ -781,6 +786,7 @@
 - id: shadow
   name: Shadow
   num: 26
+  surprise: 90   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "The drifting shade of one who drowned in the marsh, more smoke than shape. Its cold touch steals the sight."
   protect: [status, poison_stone, death, earth]
   attackStatus: [blind]
@@ -925,6 +931,7 @@
 - id: piscodemon
   name: Piscodemon
   num: 32
+  surprise: 33   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A hunched deep-sea horror with an octopus head, six face tentacles and glowing yellow eyes. It guards the marsh's sunken treasure."
   protect: [status, poison_stone]
   stats:
@@ -1069,6 +1076,7 @@
 - id: lesser_tiger
   name: Lesser Tiger
   num: 38
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "An orange striped tiger that waits in the long grass. Its first pounce often lands where it hurts most."
   stats:
     hp: 132
@@ -1092,6 +1100,7 @@
 - id: minotaur
   name: Minotaur
   num: 39
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A bull-headed giant with a double axe, the lord of a labyrinth no one remembers building."
   stats:
     hp: 164
@@ -1209,6 +1218,7 @@
 - id: ogre_mage
   name: Ogre Mage
   num: 47
+  surprise: 55   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A blue-skinned ogre who learned sorcery in the deep caves. It blinds and binds before it bludgeons."
   protect: [earth]
   spells: [ruse, dark, slep, hold, ice2]
@@ -1309,6 +1319,7 @@
 - id: crocodile
   name: Crocodile
   num: 53
+  surprise: 30   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A dark green crocodile that lies still in the river shallows, then strikes twice in a blink."
   protect: [earth]
   stats:
@@ -1361,6 +1372,7 @@
 - id: ochu
   name: Ochu
   num: 55
+  surprise: 33   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A carnivorous plant with a toothy maw, rooted in the swamp. Its lashing vines carry a sickening poison."
   protect: [earth]
   attackStatus: [poison]
@@ -1387,6 +1399,7 @@
 - id: neochu
   name: Neochu
   num: 56
+  surprise: 33   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A thorned black ochu grown huge on the swamp's dead. Its two maws and spiked vines are thick with poison."
   attackStatus: [poison]
   stats:
@@ -1410,6 +1423,7 @@
 - id: hydra
   name: Hydra
   num: 57
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A three-headed serpent-beast on four legs. Strike down one head and the other two still bite."
   stats:
     hp: 212
@@ -1516,6 +1530,7 @@
 - id: fire_hydra
   name: Fire Hydra
   num: 61
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A crimson three-headed hydra with magma-cracked scales. All three heads breathe fire together."
   specials: [{id: cremate, rate: 0.5}]
   stats:
@@ -1566,6 +1581,7 @@
 - id: hellhound
   name: Hellhound
   num: 63
+  surprise: 55   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A two-headed black hound with burning eyes and manes of embers. Its breath scorches a whole party."
   specials: [{id: scorch, rate: 0.5}]
   stats:
@@ -1833,6 +1849,7 @@
 - id: dark_wizard
   name: Dark Wizard
   num: 74
+  surprise: 75   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A horned sorcerer in a tattered midnight-blue hood, green eyes burning in the shadow. The skull on his staff glows with the spells that kill."
   spells: [rub, lit3, fir3, bane, slo2, stun]
   stats:
@@ -1921,6 +1938,7 @@
 - id: sabertooth
   name: Sabertooth
   num: 77
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A tan sabre-toothed cat with fangs like daggers. Its bite finds the vital spot more often than not."
   stats:
     hp: 200
@@ -2037,6 +2055,7 @@
 - id: basilisk
   name: Basilisk
   num: 82
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A low six-legged lizard with a crowned crest. Meet its gleaming eyes and your flesh turns to stone."
   specials: [{id: glance, rate: 0.5}]
   stats:
@@ -2082,6 +2101,7 @@
 - id: weretiger
   name: Weretiger
   num: 84
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A tiger-man who walks upright in a leather kilt. Its curved claws carry a poison that festers."
   attackStatus: [poison]
   stats:
@@ -2180,6 +2200,7 @@
 - id: medusa
   name: Medusa
   num: 88
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A serpent-tailed woman crowned with living snakes. Her bite poisons, and her glance turns heroes to stone."
   attackStatus: [poison]
   specials: [{id: glance, rate: 0.5}]
@@ -2464,6 +2485,7 @@
 - id: sea_troll
   name: Sea Troll
   num: 98
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A hunched troll of the tide pools, crusted with barnacles, with kelp for hair. Lightning drives it back."
   protect: [earth]
   stats:
@@ -2875,6 +2897,7 @@
 - id: earth_medusa
   name: Earth Medusa
   num: 113
+  surprise: 27   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A medusa of living rock with a crown of stone snakes. A flurry of small blows numbs; her glance petrifies."
   protect: [earth]
   attackStatus: [stun]
@@ -2986,6 +3009,7 @@
 - id: dark_fighter
   name: Dark Fighter
   num: 117
+  surprise: 75   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "A warrior-mage in dark half-plate and a hooded tabard. She heals herself, shields herself and strips your wards."
   spells: [wall, xfer, hel3, fog2, inv2, cur4, hel2, cure3]
   stats:
@@ -3015,6 +3039,7 @@
 - id: warmech
   name: Warmech
   num: 118
+  surprise: 75   # pass CG-4: NES formation surprise rate (D-CG18)
   description: "An ancient war machine that still patrols the bridge of the sky fortress. Few who meet it walk away."
   protect: [status, poison_stone, death, earth]
   specials: [{id: nuclear, rate: 0.25}]

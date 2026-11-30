@@ -1,3 +1,4 @@
+import { openingLine, runAlwaysSucceeds, skipsEnemyTurns, type Opening } from './openingRound.js';
 import type { Character } from '../entities/Character.js';
 import type { EnemyData, SpellData } from '../types/index.js';
 import type { Inventory } from '../entities/Inventory.js';
@@ -54,6 +55,7 @@ export interface BattleConfig {
   enemyHp?: Record<number, number>; // debug scenarios: start HP per enemy index, fractions of the pool (applyStartHp)
   /** The player's boosts (src/core/Boosts.ts): reward multipliers and the sure escape; missing means none. */
   boosts?: Pick<BattleBoosts, 'gold' | 'xp' | 'alwaysEscape'>;
+  opening?: Opening;   // pass CG-4: an ambush or a first strike (openingRound.ts); missing = normal
 }
 
 export interface BattleResult {
@@ -132,6 +134,7 @@ export class BattleStateMachine {
   private inventory: Inventory | undefined;
   private canRun: boolean;
   private boosts: Pick<BattleBoosts, 'gold' | 'xp' | 'alwaysEscape'>;
+  private readonly opening: Opening;
   private turnNumber = 0;
   private bossPatterns: Map<string, BossPattern>;
   private spellExecutor: SpellExecutor;
@@ -151,6 +154,7 @@ export class BattleStateMachine {
     this.rng = rng;
     this.canRun = config.canRun ?? true;
     this.boosts = config.boosts ?? { gold: 1, xp: 1, alwaysEscape: false };
+    this.opening = config.opening ?? 'normal';
     this.bossPatterns = config.bossPatterns ?? new Map();
     this.spells = config.spells ?? [];
     this.targets = {
@@ -227,7 +231,8 @@ export class BattleStateMachine {
 
   startBattle(): void {
     this._state = 'intro';
-    this.messages = [{ text: `${this.enemies.map(e => e.displayName).join(', ')} appeared!` }];
+    const line = openingLine(this.opening);
+    this.messages = [{ text: `${this.enemies.map(e => e.displayName).join(', ')} appeared!${line ? ` ${line}` : ''}` }];
   }
 
   advanceFromIntro(): void {
@@ -237,6 +242,8 @@ export class BattleStateMachine {
     this.commands = [];
     this.messages = [];
     this.skipHelplessMembers();
+    for (let id = this.currentCommandActorId; this.opening === 'surprised' && id && this._state === 'command_select';
+      id = this.currentCommandActorId) this.submitCommand({ type: 'fight', actorId: id, skip: true });   // CG-4: ambushed
   }
 
   submitCommand(command: BattleCommand): boolean {
@@ -290,7 +297,7 @@ export class BattleStateMachine {
     }
 
     // Generate enemy commands using AI behavior or default random targeting
-    for (const enemy of this.livingEnemies) {
+    for (const enemy of skipsEnemyTurns(this.opening, this.turnNumber) ? [] : this.livingEnemies) {   // CG-4
       if (enemy.aiBehavior) {
         const cmd = enemy.aiBehavior.selectAction(
           enemy, this.party, this.livingEnemies, this.turnNumber, this.rng
@@ -465,7 +472,7 @@ export class BattleStateMachine {
       }
       // FF1: the acting member's luck and level decide (enemies never run)
       const runner = this.getPartyMember(cmd.actorId);
-      const chance = this.boosts.alwaysEscape ? 1   // Escape boost: only `canRun` (above) still blocks
+      const chance = this.boosts.alwaysEscape || runAlwaysSucceeds(this.opening, this.turnNumber) ? 1   // Escape boost / CG-4
         : runner ? calculateRunChance(runner.stats.luck, runner.level, this.livingEnemies.length) : 0;
       if (chance >= 1 || this.rng() < chance) {
         this.messages.push({ text: 'Escaped!' });
