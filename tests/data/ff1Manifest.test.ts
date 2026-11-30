@@ -27,7 +27,7 @@ const ENEMIES = read<Array<{ id: string; num?: number }>>('assets/data/enemies.y
 const MUSIC = (JSON.parse(readFileSync('assets/data/audio-manifest.json', 'utf-8')) as { music: Record<string, string> }).music;
 
 /** The tranches whose FF1 content may still be missing; each tranche removes its id (CG-11: none). */
-const PENDING_ALLOWED = new Set<string>(['CG-5', 'CG-10']);
+const PENDING_ALLOWED = new Set<string>(['CG-10']);
 
 /** The game's gear without an FF1 counterpart (EQ 3.3 retunes and the kept extras). */
 const NON_FF1 = ['iron_sword', 'robe', 'rune_knife', 'dragon_claw'];

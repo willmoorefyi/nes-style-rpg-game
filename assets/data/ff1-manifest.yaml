@@ -1305,11 +1305,11 @@ music:
 - nes: $42
   title: Opening Theme
   uses: the bridge scene
-  pending: CG-5
+  game: opening
 - nes: $43
   title: Ending Theme
   uses: the ending
-  pending: CG-5
+  game: ending
 - nes: $44
   title: Main Theme
   uses: world map on foot and by canoe
@@ -1317,11 +1317,11 @@ music:
 - nes: $45
   title: Ship
   uses: world map by ship
-  pending: CG-5
+  game: ship
 - nes: $46
   title: Airship
   uses: world map by airship
-  pending: CG-5
+  game: airship
 - nes: $47
   title: Town
   uses: the 8 towns
@@ -1329,15 +1329,15 @@ music:
 - nes: $48
   title: Cornelia Castle
   uses: the castles and the Castle of Ordeals
-  pending: CG-5
+  game: castle
 - nes: $49
   title: Gurgu Volcano
   uses: Earth Cave, Gurgu Volcano, Titan's Tunnel
-  pending: CG-5
+  game: volcano
 - nes: $4A
   title: Matoya's Cave
   uses: Ice Cave, Waterfall, Dwarf Cave, Matoya, Sarda, Cardia, Bahamut
-  pending: CG-5
+  game: cave
 - nes: $4B
   title: Dungeon
   uses: Marsh Cave, Mirage Tower
@@ -1345,15 +1345,15 @@ music:
 - nes: $4C
   title: Temple of Chaos
   uses: Temple of Fiends, Sea Shrine
-  pending: CG-5
+  game: temple
 - nes: $4D
   title: Floating Castle
   uses: Sky Castle
-  pending: CG-5
+  game: sky
 - nes: $4E
   title: Sunken Shrine
   uses: Temple of Fiends of the past
-  pending: CG-5
+  game: past
 - nes: $4F
   title: Shop
   uses: shops, inns, clinics
@@ -1365,7 +1365,7 @@ music:
 - nes: $51
   title: Menu Screen
   uses: the field menu
-  pending: CG-5
+  game: menu
 - nes: $52
   title: Dead Music
   uses: game over
