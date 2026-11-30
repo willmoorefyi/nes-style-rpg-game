@@ -82,6 +82,23 @@ class WallLine:
 
 
 @dataclass(frozen=True)
+class Range:
+    """PT3 R3: a mountain range drawn only by the massif pass (`massif.py`), Cornelia-relative polylines (act 1's
+    former kept walls, `A1_RANGES`); an `Approach` may name it as its barrier (its painted cells)."""
+    name: str
+    lines: tuple[tuple[Point, ...], ...]
+
+
+@dataclass(frozen=True)
+class Shrink:
+    """PT3 R3's fallback (a window, approach, walk or track failing): massif line `line`'s flanks `steps` cells
+    narrower, and no spur, within 1 cell of the polyline (the failing route's cells); its core is never touched."""
+    line: str
+    points: tuple[Point, ...]
+    steps: int = 1
+
+
+@dataclass(frozen=True)
 class Pass:
     """A low point on a ridge (2.4 rule 3): the canal saddle on the hogback."""
     at: Point

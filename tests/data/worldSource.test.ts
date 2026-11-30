@@ -56,7 +56,8 @@ describe('the NW world source (NW-2)', () => {
   it('is 256 x 256 of legend chars, with sea all round', () => {
     expect(g).toHaveLength(N);
     expect(g.every((r) => r.length === N)).toBe(true);
-    expect(new Set(g.flat())).toEqual(new Set(['o', '.', 'f', 'm', 's', 'w', 't', 'n', 'r', '≈', ',', '=']));
+    // PT3 R4: + `:`, the harbours' cobble quays
+    expect(new Set(g.flat())).toEqual(new Set(['o', '.', 'f', 'm', 's', 'w', 't', 'n', 'r', '≈', ',', '=', ':']));
     for (let i = 0; i < N; i++) expect([g[0][i], g[N - 1][i], g[i][0], g[i][N - 1]]).toEqual(['o', 'o', 'o', 'o']);
   });
 
@@ -101,7 +102,7 @@ describe('the NW world source (NW-2)', () => {
       else if (s.kind === 'dock') expect(c, name).toBe('o');
       else expect(['.', 't'], name).toContain(c);
     }
-    expect(Object.keys(src.spots)).toHaveLength(52);        // WR: + the four seam spots (fir_s_seam_e, elf_s_seam_s, wat_s_seam_nw, wnd_s_seam_landing); NW2-W: + wat_s_waterfall_airship; NW2-F: + fir_s_ice_ship, fir_s_ice_shore; CD-W: + ord_s_{north,east,stack,west}_airship
+    expect(Object.keys(src.spots)).toHaveLength(53);        // PT3 R4: + a1_s_pravoka_berth; WR: + the four seam spots (fir_s_seam_e, elf_s_seam_s, wat_s_seam_nw, wnd_s_seam_landing); NW2-W: + wat_s_waterfall_airship; NW2-F: + fir_s_ice_ship, fir_s_ice_shore; CD-W: + ord_s_{north,east,stack,west}_airship
     for (const d of src.docks) expect(g[d.y][d.x], d.id).toBe('o');
     expect(src.docks.map((d) => d.id).sort()).toEqual(['a1_pravoka', 'elf_port', 'ert_dwarf', 'ert_melmond', 'fir_crescent',
       'fir_ice']);

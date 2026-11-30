@@ -220,8 +220,9 @@ describe('Pravoka: services, flags and the site (B2, 4.0.1)', () => {
     const dx = gx - site.gate[0], dy = gy - site.gate[1];
     const door = ow.transitions.find((t) => t.targetMap === 'pravoka')!;
     expect([door.x, door.y, door.targetEntrance]).toEqual([site.door[0] + dx, site.door[1] + dy, 'gate']);
-    const dock = { ...site.dock, x: site.dock.x + dx, y: site.dock.y + dy };
-    expect((ow.docks ?? []).find((d) => d.id === site.dock.id)).toEqual(dock);
+    // PT3 R4: the canonical berth is one west of the site file's dock, in the harbour's bay (its other berths beside)
+    const dock = { ...site.dock, x: site.dock.x + dx - 1, y: site.dock.y + dy };
+    expect((ow.docks ?? []).find((d) => d.id === site.dock.id)).toMatchObject(dock);
     const ship = (ow.vehicles ?? []).find((v) => v.type === 'ship')!;
     expect(ship).toMatchObject({ x: dock.x, y: dock.y, requiredFlag: 'BIKKE_DEFEATED' });
     expect(site.spawn).toMatchObject({ x: site.dock.x, y: site.dock.y });

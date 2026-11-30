@@ -141,7 +141,7 @@ def shape(b: RegionSpec, p: S.Preset, seed: int) -> dict:
     land = np.where(keep, keepch != "o", land)           # act 1's kept cells: today's land / water exactly
     return dict(land=land, field=f2, cont=cont, keep=keep, keepch=keepch, walls=walls & ~chan & ~fjord,
                 wall_masks=wall_masks, hard=hard, cores=cores, inner=inner, wall_cores=wall_cores, barriers=barriers,
-                sea=sea, rn=rn, coastn=coastn, wx=wx, wy=wy)
+                sea=sea, rn=rn, coastn=coastn, wx=wx, wy=wy, lw=lw, detail=detail)   # lw, detail: PT3 R3's massif
 
 
 def tidy_land(land: np.ndarray, pinned: np.ndarray, seeds: list, min_island: int = 8):

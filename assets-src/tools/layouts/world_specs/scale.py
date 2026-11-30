@@ -43,14 +43,15 @@ FIELDS: dict[str, dict[str, str]] = {
     "Hike": {"site": "keep", "landing": "keep", "fill": "keep"},
     "Relation": {"a": "keep", "b": "keep", "kind": "keep", "value": "dist", "deg": "keep"},
     "Apart": {"name": "keep", "a": "keep", "b": "keep", "canal": "keep"},
+    "Shrink": {"line": "keep", "points": "pts", "steps": "keep"},
     "Approach": {"leg": "keep", "site": "keep", "start": "keep", "modes": "keep", "side": "keep",
                  "ff1_steps": "keep", "ff1_detour": "keep", "barrier": "keep", "about": "keep"},
 }
 LISTS = ("continents", "ridges", "barriers", "walls", "passes", "cones", "sea_lines", "sea_discs", "inland_seas",
          "lakes", "isles", "climate", "docks", "corridors", "roads", "spots", "gorges", "hikes", "relations", "apart",
-         "approaches", "dry")
+         "approaches", "dry", "shrinks")
 PLAIN = ("region", "sites", "towns", "dock_links", "isle_sites", "north", "ledges", "barrier_seeds", "links",
-         "template")
+         "template", "ranges")     # ranges (PT3 R3): act 1's only, never scaled
 
 
 # 5.3.1 "the seam": every scaled continent polygon is clamped to [SEAM_MARGIN + 2, W - SEAM_MARGIN - 3] on both axes

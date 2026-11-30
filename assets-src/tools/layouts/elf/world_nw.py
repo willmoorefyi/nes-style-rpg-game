@@ -12,7 +12,7 @@ offset (today's, `world_specs/today_doors.py`), never at a fixed cell.
   place of today's moat, so its door (the stair foot) has one way out, south to its arrival.
 - The Marsh Cave: the 2x2 cave mouth, its door the bottom-right cell; a dead tree closes the door's east side.
 - The waystone (a broken elven pillar, 1x2, with today's inspect text) beside the king's road, about a third of the
-  way from Elfheim to the Keep; the dock post on the harbour quay beside `elf_port`; ten dead trees in the fens.
+  way from Elfheim to the Keep; (the port's mooring posts are its harbour's since PT3 R4); ten dead trees in the fens.
 - The king's road (`elf/world_nw_road.py`): routed by A* (2.4 rule 8) from Elfheim's gate to the Keep's arrival and
   from Elfheim's gate to the Marsh Cave's, after the icons are stamped (so it never runs under one); its tips are the
   three entrance cells (`road_check.no_stubs`).
@@ -116,19 +116,6 @@ def waystone(p: Place, path: list[tuple[int, int]], road: set) -> None:
     raise ValueError("elf: no open cell for the waystone beside the king's road")
 
 
-def dock_post(p: Place, dock: dict, avoid: set) -> None:
-    """The post on an open land cell beside the dock's landing (never the landing itself)."""
-    x, y = dock["x"], dock["y"]
-    land = [(x + dx, y + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)) if p.g[y + dy, x + dx] not in BLOCK]
-    for lx, ly in land:
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)):
-            c = (lx + dx, ly + dy)
-            if c not in land and c not in avoid and p.g[c[1], c[0]] in ".s," and _safe(p, c, avoid | set(land)):
-                p.deco(*c, [["dock_post_icon_0_0"]], collide="alpha")
-                return
-    raise ValueError("elf: no cell for the dock post by elf_port")
-
-
 def _safe(p: Place, c: tuple[int, int], keep: set) -> bool:
     """Blocking c leaves every walkable 8-neighbour of it 4-connected to the others around c (a local cut test)."""
     x, y = c
@@ -166,7 +153,6 @@ def content(g: np.ndarray, meta: dict, doors: dict) -> dict:
     elfheim(p, ents["elf_elfheim"], door["elf_elfheim"], sides)
     keep(p, door["elf_keep"])
     marsh(p, door["elf_marsh"])
-    port = next(d for d in meta["docks"] if d["id"] == "elf_port")
     keep_road = RD.route(p.g, p.blocked, ents["elf_elfheim"], ents["elf_keep"])
     marsh_road = RD.route(p.g, p.blocked, ents["elf_elfheim"], ents["elf_marsh"])
     errors = [f"elf: the king's road to {e} cannot be routed" for e, r in (("elf_keep", keep_road),
@@ -176,7 +162,7 @@ def content(g: np.ndarray, meta: dict, doors: dict) -> dict:
     road = set(keep_road or []) | set(marsh_road or []) | {c for r in side_roads for c in (r or [])}
     if keep_road:
         waystone(p, keep_road, road)
-    dock_post(p, port, road | set(ents.values()))
+    # PT3 R4: the port's mooring posts are its harbour's (`world_harbours.content`)
     dead_trees(p, ents["elf_marsh"], road | set(door.values()))
     tidy(p, meta)
     zones, owner = Z.zones(g, meta)

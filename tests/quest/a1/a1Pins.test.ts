@@ -34,6 +34,10 @@ const SPOT_OF: Record<string, string> = { a1_s_temple: 'temple', a1_s_temple_roa
   a1_s_pravoka: 'a1_pravoka', a1_s_pravoka_ship: 'a1_pravoka' };
 const OBJ_OF: Record<string, XY> = { temple: [-9, -31], matoya_cave: [34, -10], pravoka: [19, 0], cairn: [19, 0] };
 const mv = (c: XY, d: XY = [0, 0]): XY => [c[0] + d[0], c[1] + d[1]];
+/** PT3 R4 (docs/PLAYTEST_PT3_PLAN.md item 7): Pravoka's canonical berth (the dock, the brig's spawn and its spot)
+ * moved one west into the harbour's bay, under the town's gate; `a1_s_pravoka_berth` is a new spot (a bay berth). */
+const PT3_BERTH: XY = [-1, 0];
+const NEW_SPOTS = new Set(['a1_s_pravoka_berth']);
 
 describe('act 1 pins (NW-3, 3.6.2)', () => {
 
@@ -49,13 +53,14 @@ describe('act 1 pins (NW-3, 3.6.2)', () => {
     expect((nw.keyItemGates ?? []).map((k) => [k.x, k.y])).toEqual((today.keyItemGates ?? []).map((k) => pin([k.x, k.y])));
     expect(patch.cells).toEqual(todayPatch.cells.map(pin));
     const dock = (s: typeof nw) => s.docks.find((d) => d.id === 'a1_pravoka')!;
-    expect([dock(nw).x, dock(nw).y]).toEqual(mv(pin([dock(today).x, dock(today).y]), S1_MOVED.a1_pravoka));
+    expect([dock(nw).x, dock(nw).y]).toEqual(mv(mv(pin([dock(today).x, dock(today).y]), S1_MOVED.a1_pravoka), PT3_BERTH));
     expect(nw.world.basins.aldi).toEqual(pin(today.world.basins.aldi));
     // a landing spot may be resolved to the nearest grass cell (spots.resolve): the temple's moves 1 off the road
-    const spots = (s: typeof nw) => Object.entries(s.spots).filter(([k]) => k.startsWith('a1_s_'));
+    const spots = (s: typeof nw) => Object.entries(s.spots).filter(([k]) => k.startsWith('a1_s_') && !NEW_SPOTS.has(k));
     expect(spots(nw).map(([k]) => k)).toEqual(spots(today).map(([k]) => k));
     for (const [k, v] of spots(today)) {
-      const [x, y] = mv(pin(v.at), S1_MOVED[SPOT_OF[k]]), [nx, ny] = nw.spots[k].at;
+      const [x, y] = mv(mv(pin(v.at), S1_MOVED[SPOT_OF[k]]), k === 'a1_s_pravoka_ship' ? PT3_BERTH : [0, 0]);
+      const [nx, ny] = nw.spots[k].at;
       const d = Math.abs(nx - x) + Math.abs(ny - y);
       if (k === 'a1_s_temple_airship') expect(Math.abs(nx - E.temple[0]) + Math.abs(ny - E.temple[1])).toBeLessThan(16);
       else if (v.kind === 'landing') expect(d, k).toBeLessThanOrEqual(2);
@@ -67,14 +72,15 @@ describe('act 1 pins (NW-3, 3.6.2)', () => {
   it('every placed act-1 object, inspect cell and NPC is today\'s, moved by (54, 44) (and by S1 for the moved sites)', () => {
     const was = (list: { x: number; y: number; name?: string; type?: string }[] | undefined) => new Set((list ?? [])
       .filter((o) => inAct1([o.x, o.y]))
-      .map((o) => key(mv(pin([o.x, o.y]), OBJ_OF[o.name ?? ''] ?? (o.type === 'ship' ? S1_MOVED.a1_pravoka
+      .map((o) => key(mv(pin([o.x, o.y]), OBJ_OF[o.name ?? ''] ?? (o.type === 'ship' ? mv(S1_MOVED.a1_pravoka, PT3_BERTH)
         : (o as { text?: string[] }).text?.[0]?.startsWith('Travellers') ? OBJ_OF.cairn : [0, 0])))));
     for (const [name, now, then] of [['objects', nw.objects, today.objects], ['inspect', nw.inspect, today.inspect],
       ['npcs', nw.npcs, today.npcs], ['vehicles', nw.vehicles, today.vehicles]] as const) {
       // (the lighthouse is placed anew, NW-RINT: its own test below)
       // (and PT-4's mooring posts at Pravoka's dock, docs/PLAYTEST_ELFHEIM_PLAN.md)
       const mine = (now ?? []).filter((o) => act1Cell([o.x, o.y])
-        && !['lighthouse', 'pravoka_mooring'].includes((o as { name?: string }).name ?? ''));
+        && !['lighthouse', 'pravoka_mooring'].includes((o as { name?: string }).name ?? '')
+        && !((o as { name?: string }).name ?? '').startsWith('harbour_'));   // PT3 R4: the harbours' dressing
       expect(mine.length, name).toBeGreaterThan(0);
       for (const o of mine) expect(was(then).has(key([o.x, o.y])), `${name} at (${o.x}, ${o.y})`).toBe(true);
     }

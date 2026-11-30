@@ -131,7 +131,7 @@ describe('NW-R EARTH on the NW world', () => {
     }
   });
 
-  it("today's EARTH landmarks are placed: five cave mouths over their doors, Melmond's icon, the windmill, the shrine, the post", () => {
+  it("today's EARTH landmarks are placed: five cave mouths over their doors, Melmond's icon, the windmill, the shrine", () => {
     const doors = nw.transitions.filter((t) => ['dwarf-hall', 'giant-tunnel', 'sage-cave', 'cavern-earth-b1'].includes(t.targetMap));
     const mouths = nw.objects.filter((o) => o.parts?.[0]?.[0] === 'cave_mouth_icon_0_0');
     for (const d of doors) {
@@ -142,10 +142,14 @@ describe('NW-R EARTH on the NW world', () => {
     const door = nw.transitions.find((t) => t.targetMap === 'melmond')!;
     expect([mel.x + mel.walk_cells![0][0], mel.y + mel.walk_cells![0][1]]).toEqual([door.x, door.y]);
     expect(mel.parts!.length).toBe(3);
-    for (const name of ['windmill_icon_0_0', 'shrine_icon_0_0', 'dock_post_icon_0_0']) {
-      // EARTH's own (NW-RINT: on its raster; ELF's port has a mooring post too)
+    for (const name of ['windmill_icon_0_0', 'shrine_icon_0_0']) {
+      // EARTH's own (NW-RINT: on its raster)
       expect(nw.objects.filter((o) => o.parts?.[0]?.[0] === name && inRects(raster('earth'), o.x, o.y)), name)
         .toHaveLength(1);
+    }
+    // PT3 R4: the dwarves' lone mooring post is gone; each EARTH harbour has two at its mouth (harbours.test.ts)
+    for (const dock of ['ert_dwarf', 'ert_melmond']) {
+      expect(nw.objects.filter((o) => (o as { name?: string }).name === `harbour_post_${dock}`), dock).toHaveLength(2);
     }
     const shrine = nw.objects.find((o) => o.parts?.[0]?.[0] === 'shrine_icon_0_0')!;
     const text = today.inspect.find((i) => i.text[0].startsWith('A shrine to the earth'))!.text;

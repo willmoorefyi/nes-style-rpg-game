@@ -52,8 +52,8 @@ function mode(path: string, value: unknown): void {
   }
 }
 
-/** `MapData.world`: the composer's `basins` (name -> cell) and `cuts` (name -> cells); pass W's act-1 `frames` are
- *  gone (NW-5, docs/NATURAL_WORLD_PLAN.md 3.6.5) and no longer checked. */
+/** `MapData.world`: the composer's `basins` (name -> cell), `cuts` (name -> cells) and `fordExempt` (cells, PT3 R2);
+ *  pass W's act-1 `frames` are gone (NW-5, docs/NATURAL_WORLD_PLAN.md 3.6.5) and no longer checked. */
 function validateWorld(w: unknown): void {
   want('MapData.world', w, 'object');
   const world = w as Obj;
@@ -68,6 +68,10 @@ function validateWorld(w: unknown): void {
       (cs as unknown[]).forEach((c, i) => cell(`MapData.world.cuts.${k}[${i}]`, c));
     }
   }
+  if (world.fordExempt !== undefined) {
+    want('MapData.world.fordExempt', world.fordExempt, 'array');
+    (world.fordExempt as unknown[]).forEach((c, i) => cell(`MapData.world.fordExempt[${i}]`, c));
+  }
 }
 
 /** The pass W fields of a map (all optional; their owners implement them). */
@@ -75,6 +79,10 @@ export function validateQuestMapFields(m: Obj): void {
   list('MapData.docks', m.docks, (p, d) => {
     want(`${p}.id`, d.id, 'string'); want(`${p}.x`, d.x, 'number'); want(`${p}.y`, d.y, 'number');
     want(`${p}.basin`, d.basin, 'string');
+    if (d.berths !== undefined) {           // PT3 R4: a harbour's other berths
+      want(`${p}.berths`, d.berths, 'array');
+      (d.berths as unknown[]).forEach((c, i) => cell(`${p}.berths[${i}]`, c));
+    }
   });
   list('MapData.patches', m.patches, (p, d) => {
     want(`${p}.id`, d.id, 'string'); want(`${p}.flag`, d.flag, 'string'); want(`${p}.terrain`, d.terrain, 'number');

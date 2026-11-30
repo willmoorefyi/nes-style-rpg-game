@@ -154,9 +154,11 @@ export function canLand(map: MapData, cell: Cell, state: FieldState): boolean {
   return state.mode === 'airship' && vehicleCanLand(cellReader(map, state), cell);
 }
 
-/** The dock on the cell, or null (docks are W1-A's; act 1 has none). */
+/** The dock on the cell, or null (docks are W1-A's): its canonical berth (x, y) or, since PT3 R4, any of its
+ *  harbour's `berths`. The ship lands from any berth and is parked at the berth it left from (vehiclesAfterStep). */
 export function dockFor(map: MapData, cell: Cell): Dock | null {
-  return map.docks?.find((d) => d.x === cell.x && d.y === cell.y) ?? null;
+  return map.docks?.find((d) => (d.x === cell.x && d.y === cell.y)
+    || (d.berths ?? []).some(([x, y]) => x === cell.x && y === cell.y)) ?? null;
 }
 
 /** Whether a transition can be taken now (requiredFlag / requiredFlags). */

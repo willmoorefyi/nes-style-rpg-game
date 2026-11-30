@@ -114,6 +114,13 @@ def reach_roots(g: np.ndarray, ents: dict, cover: set) -> list:
     return roots
 
 
+def _harbour(r: dict) -> dict:
+    """PT3 R4: a harbour's record in the source (`world.harbours`): its bay rectangle, mouth side and cells."""
+    cl = lambda cs: [[int(x), int(y)] for x, y in cs]  # noqa: E731
+    return {"dock": r["dock"], "rect": [int(v) for v in r["rect"]], "mouth": r["mouth"], "bay": cl(r["bay"]),
+            "quay": cl(r["quay"]), "pier": cl(r["pier"]), "berths": cl(r["berths"])}
+
+
 def document(g: np.ndarray, meta: dict, trans: list, objs: list, insp: list, spots: dict, rc: dict) -> dict:
     """`rc`: the regions' own content (`world_content.merge`, NW-R): its NPCs, vehicles, ambient, hazards,
     zones, backdrops, patch dressing and road islands join act 1's (its objects and inspect cells are in `objs` and
@@ -136,7 +143,8 @@ def document(g: np.ndarray, meta: dict, trans: list, objs: list, insp: list, spo
                     {"id": "canal", "flag": "CANAL_OPEN", "ground": "o", "cells": [list(c) for c in meta["canal"]],
                      **pex.get("canal", {})}],
         "docks": meta["docks"], "spots": spots,
-        "world": {"basins": {k: list(v) for k, v in meta["seeds"].items()}},
+        "world": {"basins": {k: list(v) for k, v in meta["seeds"].items()},
+                  "harbours": [_harbour(r) for r in meta.get("harbours") or ()]},   # PT3 R4: harbours.test.ts
     }
     if rc["road_islands"]:                   # a region's own road network (on its own land) is not a stray one
         doc["road_check"]["islands_ok"] = [list(c) for c in rc["road_islands"]]

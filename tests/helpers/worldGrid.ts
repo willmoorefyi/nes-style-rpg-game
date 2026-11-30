@@ -15,7 +15,7 @@ export interface WorldSource extends Pick<MapData, 'id' | 'spots' | 'entrances' 
   ground: string;
   patches: { id: string; flag: string; ground: string; cells: [number, number][] }[];
   transitions: { x: number; y: number; targetMap: string }[];
-  world: { basins: Record<string, [number, number]> };
+  world: { basins: Record<string, [number, number]>; fordExempt?: [number, number][] };
 }
 
 export function loadWorldSource(path = 'assets-src/maps/overworld.yaml'): WorldSource {

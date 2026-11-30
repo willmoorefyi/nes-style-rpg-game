@@ -39,10 +39,11 @@ OBJECTS = [
     {"type": "deco", "name": "pravoka", "parts": [["town_pravoka_icon_0_0", "town_pravoka_icon_0_1", "town_pravoka_icon_0_2"], ["town_pravoka_icon_1_0", "town_pravoka_icon_1_1", "town_pravoka_icon_1_2"], ["town_pravoka_icon_2_0", "town_pravoka_icon_2_1", "town_pravoka_icon_2_2"]], "x": 57, "y": -13, "walk_cells": [[1, 2]], "collide": "alpha", "on_water": True},
     {"type": "deco", "name": "lighthouse", "parts": [["lighthouse_icon_0_0", "lighthouse_icon_0_1"], ["lighthouse_icon_1_0", "lighthouse_icon_1_1"], ["lighthouse_icon_2_0", "lighthouse_icon_2_1"]], "x": 65, "y": -15, "collide": "alpha"},
     {"type": "deco", "name": "cairn", "parts": [["boulder"]], "x": 53, "y": -15},
-    # PT-4 (docs/PLAYTEST_ELFHEIM_PLAN.md): Pravoka's berth, marked by two mooring posts in the water either side of
-    # the dock (non-blocking: the ship sails past them), beside the plank quay of TEMPLATE (rel (58, -9), (58, -8); pass S1)
-    {"type": "deco", "name": "pravoka_mooring", "parts": [["dock_post_icon_0_0"]], "x": 59, "y": -10, "on_water": True, "block": False},
-    {"type": "deco", "name": "pravoka_mooring", "parts": [["dock_post_icon_0_0"]], "x": 59, "y": -8, "on_water": True, "block": False},
+    # PT-4 (docs/PLAYTEST_ELFHEIM_PLAN.md): Pravoka's berth, marked by two mooring posts in the water (non-blocking:
+    # the ship sails past them); since PT3 R4 (docs/PLAYTEST_PT3_PLAN.md item 7) at the two ends of the harbour's mouth
+    # on the channel (x 59), as every harbour's posts (`world_harbours.content`)
+    {"type": "deco", "name": "pravoka_mooring", "parts": [["dock_post_icon_0_0"]], "x": 59, "y": -9, "on_water": True, "block": False},
+    {"type": "deco", "name": "pravoka_mooring", "parts": [["dock_post_icon_0_0"]], "x": 59, "y": -7, "on_water": True, "block": False},
 ]
 INSPECT = [
     {"x": 22, "y": -4, "text": ["Here lies Erdrick."]},
@@ -56,17 +57,21 @@ NPCS = [
     {"id": "bridge_worker_e", "sprite": "villager", "x": 3, "y": -14, "showIf": "INTRO_COMPLETE", "dialog": [{"condition": "BRIDGE_BUILT", "text": ["We worked by lantern three nights running. The King wanted you on your way.", "They say a harbour town lies east of the mainland's hills, under a lighthouse."]}, {"text": ["The King's orders: the north bridge before the harvest. Mind the scaffolding!"]}]},
 ]
 VEHICLES = [
-    {"type": "ship", "x": 59, "y": -9, "requiredFlag": "BIKKE_DEFEATED"},
+    {"type": "ship", "x": 58, "y": -9, "requiredFlag": "BIKKE_DEFEATED"},
 ]
-SPOTS = {"a1_s_cornelia": {"at": (0, 0), "kind": "land"}, "a1_s_temple": {"at": (-22, -39), "kind": "land"}, "a1_s_temple_road": {"at": (-22, -36), "kind": "land"}, "a1_s_bridge": {"at": (1, -13), "kind": "land"}, "a1_s_bridge_foot": {"at": (1, -14), "kind": "land"}, "a1_s_north_shore": {"at": (1, -19), "kind": "land"}, "a1_s_east": {"at": (20, -1), "kind": "land"}, "a1_s_matoya": {"at": (16, -45), "kind": "land"}, "a1_s_pravoka": {"at": (58, -10), "kind": "land"}, "a1_s_pravoka_ship": {"at": (59, -9), "kind": "dock"}, "a1_s_airship": {"at": (1, 0), "kind": "landing"}, "a1_s_airship_se": {"at": (2, 1), "kind": "landing"}, "a1_s_temple_airship": {"at": (-16, -33), "kind": "landing"}}
+SPOTS = {"a1_s_cornelia": {"at": (0, 0), "kind": "land"}, "a1_s_temple": {"at": (-22, -39), "kind": "land"}, "a1_s_temple_road": {"at": (-22, -36), "kind": "land"}, "a1_s_bridge": {"at": (1, -13), "kind": "land"}, "a1_s_bridge_foot": {"at": (1, -14), "kind": "land"}, "a1_s_north_shore": {"at": (1, -19), "kind": "land"}, "a1_s_east": {"at": (20, -1), "kind": "land"}, "a1_s_matoya": {"at": (16, -45), "kind": "land"}, "a1_s_pravoka": {"at": (58, -10), "kind": "land"}, "a1_s_pravoka_ship": {"at": (58, -9), "kind": "dock"}, "a1_s_pravoka_berth": {"at": (56, -9), "kind": "dock"}, "a1_s_airship": {"at": (1, 0), "kind": "landing"}, "a1_s_airship_se": {"at": (2, 1), "kind": "landing"}, "a1_s_temple_airship": {"at": (-16, -33), "kind": "landing"}}
 BRIDGE_PATCH = [(1, -17), (2, -17), (1, -16), (2, -16), (1, -15), (2, -15)]
 BRIDGE_GATE = (1, -15)
 BRIDGE_FOOT = (1, -14)
 NORTH_SHORE = (1, -19)
 JETTY = [(0, 7), (0, 8), (0, 9)]
 ALDI_SEED = (0, 10)
-PRAVOKA_DOCK = (59, -9)
-PRAVOKA_QUAY = [(58, -9), (58, -8)]      # PT-4: the plank quay beside the dock (TEMPLATE `=`)
+# PT3 R4: Pravoka's harbour (TEMPLATE, by hand; `world_harbours.HARBOURS`): the bay x 55-58, y -9..-7 open east on
+# the channel, the cobble quay round its head (x 54) and along the town's waterfront (y -10), the plank pier
+# PRAVOKA_QUAY into it from the head, the canonical berth PRAVOKA_DOCK under the town's gate (was (59, -9), its old
+# plank quay (58, -9), (58, -8) is bay now); (58, -6) is rock, the scarp's end, so the bay is closed on the south
+PRAVOKA_DOCK = (58, -9)
+PRAVOKA_QUAY = [(55, -8), (56, -8)]      # PT-4's plank quay; since PT3 R4 the harbour's pier (TEMPLATE `=`)
 CITY_ICON = [(-2, -4), (-2, -3), (-2, -2), (-2, -1), (-1, -4), (-1, -3), (-1, -2), (-1, -1), (0, -4), (0, -3), (0, -2), (0, -1), (1, -4), (1, -3), (1, -2), (1, -1), (2, -4), (2, -3), (2, -2), (2, -1)]
 PRAVOKA_ICON = [(57, -13), (57, -12), (57, -11), (58, -13), (58, -12), (58, -11), (59, -13), (59, -12), (59, -11)]
 TEMPLE_ICON = [(-23, -41), (-23, -40), (-22, -41), (-22, -40), (-21, -41), (-21, -40)]
@@ -80,13 +85,26 @@ CHANNEL = (59, -16, 63, -1)
 SOUND_LINE = [(-4, -16.4), (1, -16.2), (6, -17.5), (11, -18.5), (13, -19)]   # pass S1: its west part is the temple arm's land
 SPINE = [(14.8, -19.5), (17, -16), (20, -12.4), (23.5, -9.5), (27, -6.5), (29, -3.4), (31.2, -0.6)]
 ROADS = [[(0, -4), (0, -5), (0, -10), (1, -10), (1, -14)], [(-5, -2), (-5, -5), (-2, -8), (3, -8), (6, -5), (6, 1), (3, 4), (0, 4)], [(-2, -2), (-3, -2), (-4, -2)], [(-6, -5), (-10, -8), (-12, -16), (-16, -26), (-20, -32), (-22, -35), (-22, -39)], [(2, -2), (3, -2), (5, -2)], [(7, -2), (16, -2), (19, -2), (20, -2), (22, -2), (22, -3)], [(0, -1), (0, 0), (0, 6)], [(0, 1), (-1, 1), (-2, 1)]]
-# pass S1 (5.3.5): act 1's kept walls in TEMPLATE (rel x0, y0, x1, y1), the barriers of its FF1 approaches: the north
-# shore ridge (its pass at x 15-20, the junction of FF1's three mainland ways), the vale's north wall (rounded at its
-# east end), Matoya's cliffs (her cave entered from the south), the spur (Cornelia - Pravoka rounds its foot)
-A1_WALLS = {"a1_north_shore_ridge": [(-4, -28, 14, -27), (21, -28, 70, -27)], "a1_vale_wall": [(-4, -34, 25, -33)],
-            "a1_matoya_cliffs": [(12, -52, 13, -39), (19, -52, 20, -39), (12, -53, 20, -52)],
-            "a1_spur": [(34, -26, 35, -6)], "a1_pravoka_scarp": [(52, -6, 57, -5)],
-            "a1_temple_hollow": [(-27, -46, -16, -34)]}
+# pass S1 (5.3.5): act 1's kept walls in TEMPLATE (rel x0, y0, x1, y1), the barriers of its FF1 approaches; since PT3
+# R3 only Pravoka's scarp (inside the kept harbour rectangle) and the temple hollow's floor (8 cells: its entry from
+# the south-west is the temple corridor's detour, which a massif, never painted on the corridor, would open) are kept
+A1_WALLS = {"a1_pravoka_scarp": [(52, -6, 57, -5)], "a1_temple_hollow": [(-23, -35, -16, -34)]}
+# PT3 R3 (docs/PLAYTEST_PT3_PLAN.md item 3): the other walls are natural ranges drawn by the massif pass
+# (`worldgen/massif.py`) along these rel polylines, through pass S1's corridors (a line's point is the middle of its
+# old rectangle; an end at the channel or the sea runs into the water, so the core meets it): the north shore ridge
+# (its pass at x 15-20, the junction of FF1's three mainland ways), the vale's north wall (rounded at its east end),
+# Matoya's cliffs (a horseshoe open to the south, her cave entered from the south), the spur (Cornelia - Pravoka
+# rounds its foot) and the temple hollow's east wall (onto its kept floor)
+A1_RANGES = {
+    "a1_north_shore_ridge": [[(-6.5, -27), (0, -27.8), (6, -26.6), (11, -27.4), (14.5, -27)],
+                             [(21.5, -27), (27, -26.4), (33, -27.6), (40, -26.8), (47, -27.8), (54, -26.6),
+                              (61, -27.5), (66, -26.8), (71.5, -27.2)]],
+    "a1_vale_wall": [[(-6.5, -33), (1, -33.8), (8, -32.6), (14, -33.6), (19, -32.4), (23, -33.6), (25.5, -33)]],
+    "a1_matoya_cliffs": [[(13, -38.5), (12.6, -43), (13.2, -48), (13.8, -51.2), (16.5, -52.4), (19.2, -51.4),
+                          (20.2, -47), (19.6, -42.5), (20, -38.5)]],
+    "a1_spur": [[(35, -27.5), (35.6, -21), (34.4, -15), (35.4, -9.5), (35, -5.5)]],
+    "a1_temple_hollow": [[(-16, -46.5), (-15.6, -42), (-16.4, -38), (-16, -34.5)]],
+}
 KEEP_RECTS = {"bridge": (-4, -22, 7, -13), "pravoka": (51, -16, 63, -6), "jetty": (-1, 3, 2, 11)}
 # pass S1 (D-S3): FF1's act-1 walks (assets/data/ff1-travel.yaml, table 4.1): (from, to, FF1 steps), arrival to door
 FF1_WALKS = {"cornelia south gate -> temple door": ("cornelia", "temple", 65), "cornelia south gate -> pravoka gate": ("cornelia", "a1_pravoka", 104), "cornelia south gate -> matoya door": ("cornelia", "a1_matoya", 83), "pravoka gate -> matoya door": ("a1_pravoka", "a1_matoya", 109)}
@@ -96,54 +114,54 @@ TEMPLATE = (
     "                           oooo                                                                          ",
     "                           ooo                                                                           ",
     "   #######################oooo #####################################################                     ",
-    "   ########################ooo ###############mmmmmmmmm#############################                     ",
-    "   ########################oooo###############mmmmmmmmm#############################                     ",
-    "   ########################ooo ###############mm#####mm#############################                     ",
-    "   #######################oooo ###############mm#####mm#############################                     ",
-    "   #######################oooo ###############mm##.##mm#############################                     ",
-    "   ########################ooo ###############mm.mmmmmm#############################                     ",
-    "   ########################oooo###############mm.mmmmmm#############################                     ",
-    "   ##############mm########oooo###############mm.m.mmmm#############################                     ",
-    "   ##############mm########ooo ###############mm.....mm#############################                     ",
-    "   ####   mmmms##mm########ooo ###############mmf...fmm#############################                     ",
-    "   ####  mmmmmmf#mm#######oooo ###############mm##f##mm#############################                     ",
-    "   #### ommmmmmmfmm########ooo ###############mm#####mm#############################                     ",
-    "   #####..mmmmm..mm########oooo###############mm#####mm#############################                     ",
-    "   #####.....mm..mm########ooo ###############mm#####mm#############################                     ",
-    "   #####....,....mm#######oooo################mm#####mm#############################                     ",
-    "   #####....,,...mm########ooo######################################################                     ",
-    "   ######....,,.#mm########oooo#####################################################                     ",
-    "   #######....,##mm########oooo#####################################################                     ",
+    "   ########################ooo #####################################################                     ",
+    "   ########################oooo#####################################################                     ",
+    "   ########################ooo #####################################################                     ",
+    "   #######################oooo #####################################################                     ",
+    "   #######################oooo ###################.#################################                     ",
+    "   ########################ooo #################.mmmm###############################                     ",
+    "   ########################oooo#################.mmmm###############################                     ",
+    "   ########################oooo#################.m.mm###############################                     ",
+    "   ########################ooo #################.....###############################                     ",
+    "   ####   mmmms############ooo #################f...f###############################                     ",
+    "   ####  mmmmmmf##########oooo ###################f#################################                     ",
+    "   #### ommmmmmmf##########ooo #####################################################                     ",
+    "   #####..mmmmm..##########oooo#####################################################                     ",
+    "   #####.....mm..##########ooo #####################################################                     ",
+    "   #####....,....#########oooo######################################################                     ",
+    "   #####....,,...##########ooo######################################################                     ",
+    "   ######....,,.###########oooo#####################################################                     ",
+    "   #######....,############oooo#####################################################                     ",
     "   ########mmmmmmmm########ooo######################################################                     ",
-    "   ########mmmmmmmm#######oooommmmmmmmmmmmmmmmmmmmmmmmmmmmmm########################                     ",
-    "   ########################ooommmmmmmmmmmmmmmmmmmmmmmmmmmmmm########################                     ",
+    "   ########mmmmmmmm#######oooo######################################################                     ",
+    "   ########################ooo######################################################                     ",
     "   ########################oooo#####################################################                     ",
     "   ########################ooo######################################################                     ",
     "   #######################oooo######################################################################     ",
     "   #######################oooo######################################################################     ",
-    "   ########################ooommmmmmmmmmmmmmmmmmm######mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
-    "###########################ooommmmmmmmmmmmmmmmmmm######mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
-    "###########################oooo#####################################mm##############################     ",
-    "###########################ooo######################################mm##############################     ",
-    "###########################ooo######################################mm##############################     ",
-    "##########################oooo######################################mm##############################     ",
-    "###########################ooofffff.......##########################mm##############################     ",
-    "###########################oooo...........##########################mm##############################     ",
-    "###########################ooooo.........o##########################mm##############################     ",
-    "##########################ooooooo.....oooo##########################mm##############################     ",
-    "###########################oooooooo==ooooo##########################mm##############################     ",
-    "###########################ooooooooooooooo##########################mm###################          #     ",
-    "###########################ooooooooooooooo##########################mm###############fmmmoooooooooo#     ",
-    "###########################ooo.oooo==oooo.##########################mm###############fmmmoooooooooomm    ",
-    "##############################.oo..,...oof##########################mm###############.....mmmoooooomm    ",
-    "                ##############.....,...fff##########################mm###############mmmm.mmmoooooomm    ",
-    "                ######################################mm############mm###############mmmm.mmmoooooo#     ",
-    "                #####################################mmmm###########mm###############mmmm....oooooo#     ",
-    "                ####################################..≈≈mm##########mm###############.mmm....oooooo#     ",
-    "                ####################################..≈≈≈mm#########mm###############.......=oooooo#     ",
-    "                ################,,,,,###############..rrmmm#########mm###############.......=oooooo#     ",
-    "               ###############.,,.,...,###...######..rrrmmmm########mm###############.......ooooooo#     ",
-    "               ##############.,,..,....,##...######..rrrmmmmm#######mm###############.mmmmmmooooooo#     ",
+    "   ########################ooo###########################################################################",
+    "###########################ooo###########################################################################",
+    "###########################oooo#####################################################################     ",
+    "###########################ooo######################################################################     ",
+    "###########################ooo######################################################################     ",
+    "##########################oooo######################################################################     ",
+    "###########################ooofffff.......##########################################################     ",
+    "###########################oooo...........##########################################################     ",
+    "###########################ooooo.........o##########################################################     ",
+    "##########################ooooooo.....oooo##########################################################     ",
+    "###########################oooooooo==ooooo##########################################################     ",
+    "###########################ooooooooooooooo###############################################          #     ",
+    "###########################ooooooooooooooo###########################################fmmmoooooooooo#     ",
+    "###########################ooo.oooo==oooo.###########################################fmmmoooooooooomm    ",
+    "##############################.oo..,...oof###########################################.....mmmoooooomm    ",
+    "                ##############.....,...fff###########################################mmmm.mmmoooooomm    ",
+    "                ######################################mm#############################mmmm.mmmoooooo#     ",
+    "                #####################################mmmm############################mmmm....oooooo#     ",
+    "                ####################################..≈≈mm###########################.mm:::..oooooo#     ",
+    "                ####################################..≈≈≈mm##########################...:oooooooooo#     ",
+    "                ################,,,,,###############..rrmmm##########################...:==oooooooo#     ",
+    "               ###############.,,.,...,###...######..rrrmmmm#########################...:oooooooooo#     ",
+    "               ##############.,,..,....,##...######..rrrmmmmm########################.mmmmmmmoooooo#     ",
     "               ##############,,...,.≈≈..##...#####..rrrmmmmmm#########################mmmmmm             ",
     "              ##############.,..≈≈,≈≈...,########..rrrr.....m###############################             ",
     "              ##############.,..≈..rr...,########..rr...,...m###############################             ",

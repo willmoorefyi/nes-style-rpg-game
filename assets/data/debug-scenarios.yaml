@@ -4196,4 +4196,24 @@
   party: *elf_t_party
   items: { lute: 1, mystic_key: 1, potion: 3, hi_potion: 2 }
   gold: 1200
+# PT3 R4 (docs/PLAYTEST_PT3_PLAN.md item 7): Pravoka's harbour, the brig parked at a berth of the bay that is not the
+# canonical one (a1_s_pravoka_berth, by the waterfront quay); the party at the gate two cells east. Walk west along
+# the quay, step onto the ship, sail a berth or two and land from any berth beside the quay or the pier: the ship
+# stays parked at the berth it left from
+- id: pt3_harbour_pravoka
+  name: PT3 - Pravoka's harbour, the brig at a quay berth
+  mode: field
+  map: overworld
+  entrance: a1_pravoka
+  fieldMode: walking
+  vehicles:
+    - { type: ship, map: overworld, at: a1_s_pravoka_berth }
+  flags: [GOT_LUTE, GARLAND_DEFEATED, PRINCESS_RESCUED, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED]
+  party:
+    - { class: warrior, name: WAR, level: 8, equipment: [long_sword, chain_mail, wooden_shield, cap], spells: [] }
+    - { class: thief, name: THF, level: 8, equipment: [rapier, leather_armor], spells: [] }
+    - { class: white_mage, name: WHM, level: 8, equipment: [hammer, cloth], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: BLM, level: 8, equipment: [staff, cloth], spells: [{ id: fire, level: 1 }] }
+  items: { potion: 5 }
+  gold: 500
   enemies: []

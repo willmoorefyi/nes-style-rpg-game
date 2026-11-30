@@ -34,6 +34,9 @@ export interface Dock {
   y: number;
   /** The basin the dock lies in (the composer's basin seeds, `world.basins`: `aldi` or `ocean`). */
   basin: string;
+  /** PT3 R4: the harbour's other berths (Water cells along its quay and pier); (x, y) is the canonical berth, where
+   *  the ship is parked and every verifier reader looks. Only the disembark rule reads these (fieldRules.dockFor). */
+  berths?: [number, number][];
 }
 
 /** Cells that hurt each living member by `damage` per walking step, never below 1 HP (W1-B). */
@@ -73,6 +76,8 @@ export interface MapWorld {
   basins?: Record<string, CellXY>;
   /** The composer's wall and barrier cuts by name (the mutation rows GT-13 / GT-35). */
   cuts?: Record<string, CellXY[]>;
+  /** PT3 R2: the bridge cells the composer's `fords` line exempts (pinned bridges, jetty, quay, harbour piers). */
+  fordExempt?: CellXY[];
 }
 
 /** The kinds of a spot: a walkable cell, a Water cell (a parked ship), a cell the airship lands on. */

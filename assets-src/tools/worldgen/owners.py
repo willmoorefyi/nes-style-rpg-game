@@ -62,6 +62,17 @@ def owners(sh: dict, g: np.ndarray, b: RegionSpec, regions: tuple[str, ...]) -> 
     return _sea(region, land, len(regions))
 
 
+def claim(region: np.ndarray, harbours: list[dict], regions: tuple[str, ...]) -> np.ndarray:
+    """PT3 R4: every cell of a harbour (bay, mouth, quay, walls; an act-1 harbour's whole kept rectangle, `claim`)
+    belongs to its dock's region (by the dock id's prefix): Pravoka's harbour stands on FIRE's field at the neck,
+    and its walk would leave act 1's zones for FIRE's (the bay changed the neck's landmass)."""
+    for r in harbours:
+        k = regions.index(_site_region(r["dock"]))
+        for x, y in list(r["cells"]) + list(r.get("claim") or ()):
+            region[y, x] = k
+    return region
+
+
 def _site_region(entrance: str) -> str:
     """A site's region from its entrance prefix (world_api.PREFIXES); act 1's legacy names are a1's."""
     by_prefix = {v: k for k, v in PREFIXES.items()}
