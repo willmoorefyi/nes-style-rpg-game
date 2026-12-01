@@ -80,7 +80,7 @@ def cut(sid: str, rec: dict | None = None, gen: Path = HERE) -> tuple[Image.Imag
     figs, pal = MU.quantize([resample(rc, mm, s) for rc, mm, _ in cells], 1.0)
     hop = rec.get("walk") == "hop"
     out = np.zeros((3 * GH, 3 * GW, 4), np.uint8)
-    lifts, offs = [], []
+    lifts, offs, trims = [], [], []
     for r in range(3):
         ground = cells[3 * r][2][1] + cells[3 * r][1].shape[0] - 3      # the stand's lowest row in the source
         for c in range(3):
@@ -97,8 +97,18 @@ def cut(sid: str, rec: dict | None = None, gen: Path = HERE) -> tuple[Image.Imag
             else:
                 tx = int(round(ref - upper_cx(f)))
             ty = FOOT - lift - ys.max()
+            # CFP (2026-12-01): the selective outline may ink one px outside a figure drawn to the full MAX_W; px the
+            # importer added (outside the render's own silhouette) that fall past the 1 px side margin are trimmed
+            # (logged); the render's own px are never cut
+            src = cells[3 * r + c][1]
+            over = ((xs + tx < 1) | (xs + tx > GW - 2)) & ~src[ys, xs]
+            if over.any() and not (((xs + tx < 1) | (xs + tx > GW - 2)) & src[ys, xs]).any():
+                f = f.copy()
+                f[ys[over], xs[over], 3] = 0
+                trims.append([ROWS[r], FRAMES[c], int(over.sum())])
+                ys, xs = np.where(f[..., 3] > 0)
             if xs.max() - xs.min() + 1 > MAX_W or xs.min() + tx < 1 or xs.max() + tx > GW - 2 or ys.min() + ty < 0:
-                raise SystemExit(f"{sid}: {ROWS[r]} {FRAMES[c]} does not fit the 48 x 96 cell (1 px side margin)")
+                raise SystemExit(f"{sid}: {ROWS[r]} {FRAMES[c]} does not fit the 48 x 96 cell (1 px side margin; w {xs.max() - xs.min() + 1}, x {xs.min() + tx}..{xs.max() + tx}, top {ys.min() + ty}, on_grid {on_grid})")
             out[r * GH + ty + ys, c * GW + tx + xs] = f[ys, xs]
             lifts.append(lift)
             offs.append((int(tx), int(ty)))
@@ -106,7 +116,8 @@ def cut(sid: str, rec: dict | None = None, gen: Path = HERE) -> tuple[Image.Imag
     info = {"source_size": list(img.size), "source_colours": int(len(np.unique(src[m][:, :3], axis=0))),
             "background": bg, **pinfo, "band": rec["band"], "heights": hs, "scale": s, "scale_why": why,
             "colours": int(len(np.unique(out[out[..., 3] > 0][:, :3], axis=0))),
-            "palette": [[int(v) for v in c] for c in pal], "offsets": offs, **({"lift": lifts} if hop else {})}
+            "palette": [[int(v) for v in c] for c in pal], "offsets": offs, **({"lift": lifts} if hop else {}),
+            **({"trimmed_outline": trims} if trims else {})}
     return Image.fromarray(out), info
 
 

@@ -5,6 +5,7 @@
  * column; and, until the user renders their field sheets, the field atlas aliases them to monk / master.
  */
 import { describe, expect, it } from 'vitest';
+import { expectFieldArt } from '../helpers/fieldArt.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { readRgbaPng, type RgbaImage } from '../helpers/pngAlpha.js';
@@ -92,10 +93,8 @@ describe('pass CB: witch_hunter / inquisitor battle art', () => {
     });
   }
 
-  it('field art: TEMPORARY aliases witch_hunter -> monk, inquisitor -> master (no own field sheet yet), 1x looks exist', () => {
-    expect(field.aliases).toMatchObject({ witch_hunter: 'monk', inquisitor: 'master' });
-    expect(field.sheets.witch_hunter).toEqual(field.sheets.monk);
-    expect(field.sheets.inquisitor).toEqual(field.sheets.master);
+  it('field art: its own walk sheet or the TEMPORARY stand-in (witch_hunter -> monk, inquisitor -> master), 1x looks exist', () => {
+    expectFieldArt(field, { witch_hunter: 'monk', inquisitor: 'master' });
     for (const cid of PAIR) expect(legacy.sheets[cid], cid).toBeDefined();
   });
 

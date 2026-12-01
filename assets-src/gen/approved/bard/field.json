@@ -1,0 +1,100 @@
+{
+  "character": "bard",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/bard/field_2026-11-30.png",
+    "sha256": "bcd7103e278a786751e5a1a6580abd13456d806398d8914d83b40fb3bd7155e3"
+  },
+  "recipe": "field_user.yaml#bard",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-11-30",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/bard",
+    "poses_reference.png": "c8d62b54601dd846c85971bfe2c8b1294d726815eea30da5e306e8afaadf59f5"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 14,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 14,
+    "offsets": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-01",
+  "approved": "2026-12-01",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

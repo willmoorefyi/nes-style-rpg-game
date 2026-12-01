@@ -303,3 +303,94 @@ diver:
   source_name: diver_overworld.png
   approved: "2026-11-30"
   user_review: "the diver walk sheet from the CFP pack; processed on request"
+aeronaut:
+  file: user_art/aeronaut/field_2026-11-30.png
+  sha256: 51aa46c68e3747286362f5b7e39ed4dcff0585f2faf8f6750e39debd88a71050
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-11-30"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/aeronaut
+    poses_reference.png: e74c036946741c1bedf0d90a4ae2fd7a4fb7e8baac896ab2bf24428623db7720
+  source_name: aeronaut_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+automaton:
+  file: user_art/automaton/field_2026-11-30.png
+  sha256: 0ea64e991321271730678ebe6a8fc36d62006e3e62cafb793b43a507bbe0bcc8
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-11-30"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/automaton
+    poses_reference.png: c8d62b54601dd846c85971bfe2c8b1294d726815eea30da5e306e8afaadf59f5
+  source_name: automaton_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+android:
+  file: user_art/android/field_2026-11-30.png
+  sha256: c370f890dd590991ceb5acd50fda7e30f3800635abe5e6bdc65dcaaad1130c8e
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-11-30"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/android
+    poses_reference.png: c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b
+  source_name: android_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+barbarian:
+  file: user_art/barbarian/field_2026-11-30.png
+  sha256: 4cdd50daf9558282f33e1fbd77cf4a9d4821cd7dddb4309e01b37eb367d7c427
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-11-30"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/barbarian
+    poses_reference.png: c773013826ee9fb88a6a0dc18679e5fff848a3f77500f116a8d8b9d3e9831dd5
+  source_name: barbarian_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+berserker:
+  file: user_art/berserker/field_2026-11-30.png
+  sha256: ccb33400da8e15e6f1daf39814a8e419378ad3cf522845ab2100d5a732e311ce
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-11-30"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/berserker
+    poses_reference.png: c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b
+  source_name: berserker_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+bard:
+  file: user_art/bard/field_2026-11-30.png
+  sha256: bcd7103e278a786751e5a1a6580abd13456d806398d8914d83b40fb3bd7155e3
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-11-30"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/bard
+    poses_reference.png: c8d62b54601dd846c85971bfe2c8b1294d726815eea30da5e306e8afaadf59f5
+  source_name: bard_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+virtuoso:
+  file: user_art/virtuoso/field_2026-11-30.png
+  sha256: 7b94f6be6482354082d94805b0b1e699afc0673bd6793dfadb32b37940a1d903
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-11-30"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/virtuoso
+    poses_reference.png: c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b
+  source_name: virtuoso_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"

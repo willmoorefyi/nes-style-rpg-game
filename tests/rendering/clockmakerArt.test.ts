@@ -5,6 +5,7 @@
  * column; and, until the user renders their field sheets, the field atlas aliases them to white_mage / white_wizard.
  */
 import { describe, expect, it } from 'vitest';
+import { expectFieldArt } from '../helpers/fieldArt.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { readRgbaPng, type RgbaImage } from '../helpers/pngAlpha.js';
@@ -92,10 +93,8 @@ describe('pass CB: clockmaker / chronomancer battle art', () => {
     });
   }
 
-  it('field art: TEMPORARY aliases clockmaker -> white_mage, chronomancer -> white_wizard (no own field sheet yet), 1x looks exist', () => {
-    expect(field.aliases).toMatchObject({ clockmaker: 'white_mage', chronomancer: 'white_wizard' });
-    expect(field.sheets.clockmaker).toEqual(field.sheets.white_mage);
-    expect(field.sheets.chronomancer).toEqual(field.sheets.white_wizard);
+  it('field art: its own walk sheet or the TEMPORARY stand-in (clockmaker -> white_mage, chronomancer -> white_wizard), 1x looks exist', () => {
+    expectFieldArt(field, { clockmaker: 'white_mage', chronomancer: 'white_wizard' });
     for (const cid of PAIR) expect(legacy.sheets[cid], cid).toBeDefined();
   });
 

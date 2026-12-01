@@ -1,0 +1,107 @@
+{
+  "character": "android",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/android/field_2026-11-30.png",
+    "sha256": "c370f890dd590991ceb5acd50fda7e30f3800635abe5e6bdc65dcaaad1130c8e"
+  },
+  "recipe": "field_user.yaml#android",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-11-30",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/android",
+    "poses_reference.png": "c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      86,
+      87,
+      86
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ]
+    ],
+    "trimmed_outline": [
+      [
+        "up",
+        "step_left",
+        1
+      ]
+    ]
+  },
+  "imported": "2026-12-01",
+  "approved": "2026-12-01",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

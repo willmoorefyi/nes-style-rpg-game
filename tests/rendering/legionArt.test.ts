@@ -5,6 +5,7 @@
  * column; and, until the user renders their field sheets, the field atlas aliases them to warrior / knight.
  */
 import { describe, expect, it } from 'vitest';
+import { expectFieldArt } from '../helpers/fieldArt.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { readRgbaPng, type RgbaImage } from '../helpers/pngAlpha.js';
@@ -85,10 +86,8 @@ describe('pass CB: legionnaire / centurion battle art', () => {
     });
   }
 
-  it('field art: TEMPORARY aliases legionnaire -> warrior, centurion -> knight (no own field sheet yet), 1x looks exist', () => {
-    expect(field.aliases).toMatchObject({ legionnaire: 'warrior', centurion: 'knight' });
-    expect(field.sheets.legionnaire).toEqual(field.sheets.warrior);
-    expect(field.sheets.centurion).toEqual(field.sheets.knight);
+  it('field art: its own walk sheet or the TEMPORARY stand-in (legionnaire -> warrior, centurion -> knight), 1x looks exist', () => {
+    expectFieldArt(field, { legionnaire: 'warrior', centurion: 'knight' });
     for (const cid of PAIR) expect(legacy.sheets[cid], cid).toBeDefined();
   });
 });
