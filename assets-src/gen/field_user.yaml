@@ -394,3 +394,42 @@ virtuoso:
   source_name: virtuoso_overworld.png
   approved: "2026-12-01"
   user_review: "class walk sheet from the CFP pack; imported on request"
+sky_captain:
+  file: user_art/sky_captain/field_2026-12-01.png
+  sha256: 9666648a452fc5fcb84bfba64b91eabc50a18e3c6a11cdd840f0a98b4fc4474a
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/sky_captain
+    poses_reference.png: 32b68927744ad1422bc8b2ec2fc752e7c84aba26f867a625d0b16bc5e53305d1
+  source_name: sky_captain_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+apothecary:
+  file: user_art/apothecary/field_2026-12-01.png
+  sha256: 827457adb084a11db7aa835e8a129c8b770068c8a508521866c99dd86a7aa48f
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/apothecary
+    poses_reference.png: c8d62b54601dd846c85971bfe2c8b1294d726815eea30da5e306e8afaadf59f5
+  source_name: apothecary_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+plague_doctor:
+  file: user_art/plague_doctor/field_2026-12-01.png
+  sha256: 8afb2825293bb9c45bdfde5df736a34500e91ee98141fd8c94b4b49c5480b196
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/plague_doctor
+    poses_reference.png: c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b
+  source_name: plague_doctor_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"

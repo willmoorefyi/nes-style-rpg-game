@@ -30,8 +30,6 @@ shieldmaiden: warrior # temporary until the user renders the shieldmaiden's fiel
 valkyrie: knight      # temporary until the user renders the valkyrie's field walk sheet
 fencer: thief   # temporary until the user renders the fencer's field walk sheet
 duelist: ninja   # temporary until the user renders the duelist's field walk sheet
-apothecary: red_mage   # temporary until the user renders the apothecary's field walk sheet
-plague_doctor: red_wizard   # temporary until the user renders the plague doctor's field walk sheet
 tinker: monk   # temporary until the user renders the tinker's field walk sheet
 machinist: master   # temporary until the user renders the machinist's field walk sheet
 clockmaker: white_mage   # temporary until the user renders the clockmaker's field walk sheet
@@ -40,7 +38,6 @@ witch_hunter: monk   # temporary until the user renders the witch hunter's field
 inquisitor: master   # temporary until the user renders the inquisitor's field walk sheet
 dancer_hero: monk   # temporary until the user renders the dancer's field walk sheet
 blade_dancer: master   # temporary until the user renders the blade dancer's field walk sheet
-sky_captain: ninja   # temporary until the user renders the sky captain's field walk sheet
 gravity_adept: black_mage   # temporary until the user renders the gravity adept's field walk sheet
 void_walker: black_wizard   # temporary until the user renders the void walker's field walk sheet
 jester: monk   # temporary until the user renders the jester's field walk sheet
