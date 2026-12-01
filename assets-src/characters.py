@@ -868,7 +868,15 @@ ROSTER: dict[str, Look] = {
     "automaton": Look(hair=None, hair_style="bald", outfit="armor", cloth=(26, 20, 8), trim=(11, 6, 3),
                       pants=(22, 16, 6), boots=(18, 12, 5), gear="helm", gear_color=(26, 20, 8), shadow_face=True,
                       weapon="spear", weapon_color=(26, 20, 8), cape=(8, 10, 4)),
+    # pass CB (plan 11-18): the jester in blue-and-gold motley with a two-pointed jester's hat (a pointed hat at 1x)
+    # and a marotte; the harlequin in black and white with a magenta-lined cape and a cane (no 1x domino mask exists)
+    "jester": Look(hair=(8, 5, 4), hair_style="short", outfit="tunic", cloth=(7, 10, 24), trim=(28, 22, 7),
+                   pants=(28, 22, 7), boots=(6, 8, 20), gear="witch", gear_color=(7, 10, 24), weapon="rod",
+                   weapon_color=(28, 22, 7)),
     # Upgraded classes
+    "harlequin": Look(hair=(5, 4, 4), hair_style="short", outfit="coat", cloth=(4, 4, 5), trim=(29, 29, 30),
+                      pants=(26, 26, 28), boots=(3, 3, 4), gear="witch", gear_color=(6, 6, 7),
+                      weapon="cane", weapon_color=(3, 3, 4), cape=(18, 3, 13)),
     "android": Look(skin=_skin((12, 12, 11), (16, 16, 15), (20, 20, 19), (24, 24, 23), (28, 28, 27), (31, 31, 30)),
                     hair=None, hair_style="bald", outfit="tunic", cloth=(29, 29, 28), trim=(20, 29, 0),
                     pants=(26, 26, 24), boots=(7, 7, 7), gear="hood", gear_color=(4, 9, 4), weapon="spear",

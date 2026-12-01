@@ -1,0 +1,278 @@
+{
+  "character": "harlequin",
+  "backend": "user",
+  "tool": "assets-src/gen/hero_user.py",
+  "source": {
+    "file": "user_art/jester/battle_2026-11-27.png",
+    "sha256": "c68f0d57bf609c27ce1c466d7dfe40641f7b7fd05f3301ac560f2fb6a9edf76e"
+  },
+  "recipe": "hero_user.yaml#jester_harlequin",
+  "row": 1,
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-11-27",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_pack",
+    "prompt.txt": "538c4fc4ff88cbba9537d0eab81654b1c87360704cc2d20e0a1b7ee7f80a909a",
+    "class_reference_native_560x160.png": "de12f2fbb4a878a6f034dea877dcf2a315e5d07eb4019a3ff7ab7f6a154c46bd"
+  },
+  "source_name": "jester_harlequin_sprite_sheet.png",
+  "grid": [
+    80,
+    80
+  ],
+  "bottom_row": 76,
+  "faces": "left",
+  "imported": "2026-11-30",
+  "approved": "2026-11-30",
+  "user_review": "jester / harlequin: an exact data copy of the monk / master with the user's battle sheet (the brief as relayed by the main session; delivered as final; the juggling balls, the stars, the confetti, the pink magic outline, the flying and fanned cards, the cane and the dropped marotte and balls kept as rendered)",
+  "route": "CB: user-rendered hero class sheet (house palette map, no AI call)",
+  "sheet": "battle",
+  "layout": [
+    3,
+    2
+  ],
+  "poses": [
+    "ready",
+    "attack",
+    "cast",
+    "hurt",
+    "down",
+    "victory"
+  ],
+  "cut": {
+    "colours": 16,
+    "palette": [
+      [
+        [
+          21,
+          19,
+          29
+        ],
+        [
+          6,
+          4,
+          10
+        ]
+      ],
+      [
+        [
+          43,
+          36,
+          53
+        ],
+        [
+          41,
+          33,
+          49
+        ]
+      ],
+      [
+        [
+          66,
+          62,
+          76
+        ],
+        [
+          66,
+          66,
+          74
+        ]
+      ],
+      [
+        [
+          94,
+          20,
+          63
+        ],
+        [
+          90,
+          16,
+          66
+        ]
+      ],
+      [
+        [
+          101,
+          101,
+          117
+        ],
+        [
+          99,
+          99,
+          115
+        ]
+      ],
+      [
+        [
+          118,
+          80,
+          45
+        ],
+        [
+          115,
+          82,
+          41
+        ]
+      ],
+      [
+        [
+          150,
+          89,
+          65
+        ],
+        [
+          148,
+          90,
+          66
+        ]
+      ],
+      [
+        [
+          150,
+          152,
+          168
+        ],
+        [
+          148,
+          148,
+          165
+        ]
+      ],
+      [
+        [
+          158,
+          27,
+          104
+        ],
+        [
+          156,
+          24,
+          107
+        ]
+      ],
+      [
+        [
+          202,
+          206,
+          216
+        ],
+        [
+          206,
+          206,
+          214
+        ]
+      ],
+      [
+        [
+          210,
+          141,
+          103
+        ],
+        [
+          214,
+          140,
+          107
+        ]
+      ],
+      [
+        [
+          212,
+          165,
+          87
+        ],
+        [
+          214,
+          165,
+          90
+        ]
+      ],
+      [
+        [
+          228,
+          54,
+          172
+        ],
+        [
+          231,
+          57,
+          173
+        ]
+      ],
+      [
+        [
+          243,
+          184,
+          144
+        ],
+        [
+          247,
+          181,
+          148
+        ]
+      ],
+      [
+        [
+          252,
+          248,
+          243
+        ],
+        [
+          255,
+          247,
+          247
+        ]
+      ],
+      [
+        [
+          255,
+          145,
+          223
+        ],
+        [
+          255,
+          148,
+          222
+        ]
+      ]
+    ],
+    "boxes": {
+      "ready": [
+        15,
+        6,
+        63,
+        76
+      ],
+      "attack": [
+        1,
+        9,
+        78,
+        76
+      ],
+      "cast": [
+        9,
+        0,
+        70,
+        76
+      ],
+      "hurt": [
+        8,
+        9,
+        70,
+        76
+      ],
+      "down": [
+        8,
+        51,
+        71,
+        76
+      ],
+      "victory": [
+        9,
+        0,
+        70,
+        76
+      ]
+    }
+  }
+}

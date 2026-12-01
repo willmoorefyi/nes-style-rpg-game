@@ -858,3 +858,30 @@ over the hood; cast_gather swung the far forearm out over the cape), round 3 **A
 at ready's angle with the hand only; cast_gather is ready with the head bob, so the shield arm pops at cast_rise as the
 keys draw it). No frame aliased. The automaton's kneel key is under its reported band (49 against 51-61; reported,
 not a gate).
+
+### 19.3 Jester / harlequin result (2026-11-30, branch class-jester from mainline 361ebe02)
+
+Exact copies of monk -> master with `copyOf`: `jester` (JST, default name JESTR) -> `harlequin` (HRL); plain ids (no
+NPC sprite or class uses either word). The user's ChatGPT render (`~/temp/heroes/jester_harlequin_sprite_sheet.png`,
+560 x 160, binary alpha, 16 colours per row, every pose facing left, all feet on row 76) is tracked byte for byte at
+`gen/user_art/jester/battle_2026-11-27.png`; the importer took it unchanged (`palette: rows`). On page 4 after the
+android (`battle_pages.yaml`'s second overflow list; 14 rows, 2880 x 2240; its earlier 12 rows and pages 0-3
+byte-identical). Equipment by `copyOf` (no `usableBy` rows); kits.yaml rows equal the monk's / master's (31 / 11).
+Field alias monk / master (temporary); walk-sheet pack entries (the marotte upright in the hand; the harlequin's cane
+and card fan); 1x Looks (no 1x domino mask exists, so the harlequin's is left off: the 1x `mask` is a lower-face mask).
+
+Kept as rendered: the juggling balls (READY), the stars (ATTACK), the confetti and the pink swirl (jester CAST), the
+dropped marotte and balls (jester DOWN, KNEEL), the fanned and thrown cards with their streaks, the pink magic outline
+and the orbiting cards (harlequin CAST), the dropped cards (harlequin KNEEL). `fx_colours` (A6): the jester's
+(214, 57, 165) and the harlequin's (231, 57, 173) pinks (also the jester's cheek and a ball, the harlequin's card
+pips). Rigs: joints marked on 8x gridded cells, key-based tweaks (each in-between = its key plus a small offset; arm
+moves that would rotate a held prop are whole-arm translations), `part_boxes` that hold the floating pieces on the torso
+(the balls, stars, confetti, swirl, outline figure, cards in flight) or on the hand that carries them (the marotte, the
+cane, the card fan), and `torso_colors` for the harlequin's magenta cape lining. Review rounds (own image review of the
+strips and GIFs in `~/temp/ff-game/class_pack/jester/`): r1 the wind-ups cut the juggling balls and atk_mid folded the
+marotte over the face (forearm rotation) -> balls on the torso, atk_mid a whole-arm shift; r2 a stars box clipped the
+marotte head and the swirl's tip split off in cast_rise -> boxes narrowed; r3 the harlequin's card fan sheared in the
+wind-ups and cast_gather -> the fan boxed to the far forearm and the arm translated whole; r4 clean. Jester kneel
+bridge `width: false` (the width squash stretched the balls in kneel_in1). No frame aliased. The harlequin's cast
+in-betweens carry 6 ring px where the pink card orbit line meets a white card edge (A6's both-neighbours rule),
+allowed in `jesterArt.test.ts`. Both kneel keys are 52 rows (band 52-62).

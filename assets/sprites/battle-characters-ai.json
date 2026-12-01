@@ -585,6 +585,16 @@
       "row": 11,
       "page": 4,
       "inbetweens": true
+    },
+    "jester": {
+      "row": 12,
+      "page": 4,
+      "inbetweens": true
+    },
+    "harlequin": {
+      "row": 13,
+      "page": 4,
+      "inbetweens": true
     }
   },
   "pages": [
@@ -611,7 +621,7 @@
     {
       "file": "battle-characters-ai-4.png",
       "w": 2880,
-      "h": 1920
+      "h": 2240
     }
   ]
 }

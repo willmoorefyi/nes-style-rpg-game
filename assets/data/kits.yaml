@@ -27,6 +27,7 @@ start:
   hunter: { gear: [rapier, leather_armor], spells: [] }
   ronin: { gear: [rapier, leather_armor], spells: [] }
   monk: { gear: [wooden_nunchaku, cloth], spells: [] }
+  jester: { gear: [wooden_nunchaku, cloth], spells: [] }
   dancer_hero: { gear: [wooden_nunchaku, cloth], spells: [] }
   witch_hunter: { gear: [wooden_nunchaku, cloth], spells: [] }
   tinker: { gear: [wooden_nunchaku, cloth], spells: [] }
@@ -59,6 +60,7 @@ lv2:
   hunter: { gear: [rapier, leather_armor], spells: [] }
   ronin: { gear: [rapier, leather_armor], spells: [] }
   monk: { gear: [wooden_nunchaku, cloth], spells: [] }
+  jester: { gear: [wooden_nunchaku, cloth], spells: [] }
   dancer_hero: { gear: [wooden_nunchaku, cloth], spells: [] }
   witch_hunter: { gear: [wooden_nunchaku, cloth], spells: [] }
   tinker: { gear: [wooden_nunchaku, cloth], spells: [] }
@@ -91,6 +93,7 @@ arrive:
   hunter: { gear: [rapier, leather_armor], spells: [] }
   ronin: { gear: [rapier, leather_armor], spells: [] }
   monk: { gear: [wooden_nunchaku, cloth], spells: [] }
+  jester: { gear: [wooden_nunchaku, cloth], spells: [] }
   dancer_hero: { gear: [wooden_nunchaku, cloth], spells: [] }
   witch_hunter: { gear: [wooden_nunchaku, cloth], spells: [] }
   tinker: { gear: [wooden_nunchaku, cloth], spells: [] }
@@ -123,6 +126,7 @@ full:
   hunter: { gear: [rapier, leather_armor], spells: [] }
   ronin: { gear: [rapier, leather_armor], spells: [] }
   monk: { gear: [wooden_nunchaku, leather_armor], spells: [] }
+  jester: { gear: [wooden_nunchaku, leather_armor], spells: [] }
   dancer_hero: { gear: [wooden_nunchaku, leather_armor], spells: [] }
   witch_hunter: { gear: [wooden_nunchaku, leather_armor], spells: [] }
   tinker: { gear: [wooden_nunchaku, leather_armor], spells: [] }
@@ -155,6 +159,7 @@ naked:
   hunter: { gear: [], spells: [] }
   ronin: { gear: [], spells: [] }
   monk: { gear: [], spells: [] }
+  jester: { gear: [], spells: [] }
   dancer_hero: { gear: [], spells: [] }
   witch_hunter: { gear: [], spells: [] }
   tinker: { gear: [], spells: [] }
@@ -197,6 +202,7 @@ w_s1: &a_s1
   hunter: { gear: [rapier, leather_armor], found: [cap], spells: [] }
   ronin: { gear: [rapier, leather_armor], found: [cap], spells: [] }
   monk: { gear: [wooden_nunchaku, leather_armor], spells: [] }
+  jester: { gear: [wooden_nunchaku, leather_armor], spells: [] }
   dancer_hero: { gear: [wooden_nunchaku, leather_armor], spells: [] }
   witch_hunter: { gear: [wooden_nunchaku, leather_armor], spells: [] }
   tinker: { gear: [wooden_nunchaku, leather_armor], spells: [] }
@@ -230,6 +236,7 @@ w_pravoka: &a_pravoka
   hunter: { gear: [scimitar, leather_armor, gloves], spells: [] }
   ronin: { gear: [scimitar, leather_armor, gloves], spells: [] }
   monk: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
+  jester: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
   dancer_hero: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
   witch_hunter: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
   tinker: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
@@ -263,6 +270,7 @@ w_s3: &a_s3
   hunter: { gear: [scimitar, leather_armor, gloves], found: [cap], spells: [] }
   ronin: { gear: [scimitar, leather_armor, gloves], found: [cap], spells: [] }
   monk: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
+  jester: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
   dancer_hero: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
   witch_hunter: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
   tinker: { gear: [wooden_nunchaku, leather_armor, gloves], spells: [] }
@@ -296,6 +304,7 @@ w_elfheim: &a_elfheim
   hunter: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   ronin: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   monk: { gear: [copper_bracelet, cap, gloves], spells: [] }
+  jester: { gear: [copper_bracelet, cap, gloves], spells: [] }
   dancer_hero: { gear: [copper_bracelet, cap, gloves], spells: [] }
   witch_hunter: { gear: [copper_bracelet, cap, gloves], spells: [] }
   tinker: { gear: [copper_bracelet, cap, gloves], spells: [] }
@@ -329,6 +338,7 @@ w_s4: &a_s4
   hunter: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   ronin: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   monk: { gear: [iron_nunchaku, copper_bracelet, cap, gloves], spells: [] }
+  jester: { gear: [iron_nunchaku, copper_bracelet, cap, gloves], spells: [] }
   dancer_hero: { gear: [iron_nunchaku, copper_bracelet, cap, gloves], spells: [] }
   witch_hunter: { gear: [iron_nunchaku, copper_bracelet, cap, gloves], spells: [] }
   tinker: { gear: [iron_nunchaku, copper_bracelet, cap, gloves], spells: [] }
@@ -361,6 +371,7 @@ w_s5: &a_s5
   hunter: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   ronin: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   monk: { gear: [copper_bracelet, cap, gloves], spells: [] }
+  jester: { gear: [copper_bracelet, cap, gloves], spells: [] }
   dancer_hero: { gear: [copper_bracelet, cap, gloves], spells: [] }
   witch_hunter: { gear: [copper_bracelet, cap, gloves], spells: [] }
   tinker: { gear: [copper_bracelet, cap, gloves], spells: [] }
@@ -393,6 +404,7 @@ w_s6: &a_s6
   hunter: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   ronin: { gear: [sabre, copper_bracelet, cap, gloves], spells: [] }
   monk: { gear: [copper_bracelet, cap, gloves], spells: [] }
+  jester: { gear: [copper_bracelet, cap, gloves], spells: [] }
   dancer_hero: { gear: [copper_bracelet, cap, gloves], spells: [] }
   witch_hunter: { gear: [copper_bracelet, cap, gloves], spells: [] }
   tinker: { gear: [copper_bracelet, cap, gloves], spells: [] }
@@ -427,6 +439,7 @@ w_s9: &a_s9
   hunter: { gear: [sabre, copper_bracelet, cap, gloves], found: [rune_sword], spells: [] }
   ronin: { gear: [sabre, copper_bracelet, cap, gloves], found: [rune_sword], spells: [] }
   monk: { gear: [copper_bracelet, cap, gloves], spells: [] }
+  jester: { gear: [copper_bracelet, cap, gloves], spells: [] }
   dancer_hero: { gear: [copper_bracelet, cap, gloves], spells: [] }
   witch_hunter: { gear: [copper_bracelet, cap, gloves], spells: [] }
   tinker: { gear: [copper_bracelet, cap, gloves], spells: [] }
@@ -461,6 +474,7 @@ w_melmond: &a_melmond
   hunter: { gear: [falchion, silver_armlet, cap, gloves], spells: [] }
   ronin: { gear: [falchion, silver_armlet, cap, gloves], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -493,6 +507,7 @@ w_s11: &a_s11
   hunter: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   ronin: { gear: [falchion, silver_armlet, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -528,6 +543,7 @@ w_crescent: &a_crescent
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -560,6 +576,7 @@ w_s14: &a_s14
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -592,6 +609,7 @@ w_s15: &a_s15
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -624,6 +642,7 @@ w_s16: &a_s16
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -658,6 +677,7 @@ w_onrac: &a_onrac
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -689,6 +709,7 @@ w_onrac: &a_onrac
   ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [fire, ice, fir2] }
   master: { gear: [silver_armlet, cap, gloves], spells: [] }
+  harlequin: { gear: [silver_armlet, cap, gloves], spells: [] }
   blade_dancer: { gear: [silver_armlet, cap, gloves], spells: [] }
   inquisitor: { gear: [silver_armlet, cap, gloves], spells: [] }
   machinist: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -721,6 +742,7 @@ w_s18: &a_s18
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -753,6 +775,7 @@ w_s19: &a_s19
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [opal_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -784,6 +807,7 @@ w_s19: &a_s19
   ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet, ice_shield], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, opal_armlet, ice_shield], spells: [fire, ice, fir2] }
   master: { gear: [silver_armlet, cap, gloves], spells: [] }
+  harlequin: { gear: [silver_armlet, cap, gloves], spells: [] }
   blade_dancer: { gear: [silver_armlet, cap, gloves], spells: [] }
   inquisitor: { gear: [silver_armlet, cap, gloves], spells: [] }
   machinist: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -816,6 +840,7 @@ w_s20: &a_s20
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -847,6 +872,7 @@ w_s20: &a_s20
   ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   master: { gear: [silver_armlet, cap, gloves], spells: [] }
+  harlequin: { gear: [silver_armlet, cap, gloves], spells: [] }
   blade_dancer: { gear: [silver_armlet, cap, gloves], spells: [] }
   inquisitor: { gear: [silver_armlet, cap, gloves], spells: [] }
   machinist: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -879,6 +905,7 @@ w_s21: &a_s21
   hunter: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   ronin: { gear: [falchion, silver_armlet, buckler, cap, gloves], found: [gold_armlet, dragon_sword], spells: [] }
   monk: { gear: [silver_armlet, cap, gloves], spells: [] }
+  jester: { gear: [silver_armlet, cap, gloves], spells: [] }
   dancer_hero: { gear: [silver_armlet, cap, gloves], spells: [] }
   witch_hunter: { gear: [silver_armlet, cap, gloves], spells: [] }
   tinker: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -910,6 +937,7 @@ w_s21: &a_s21
   ranger: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, iron_armor, mythril_shield, mythril_helm, silver_gauntlet], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   master: { gear: [silver_armlet, cap, gloves], spells: [] }
+  harlequin: { gear: [silver_armlet, cap, gloves], spells: [] }
   blade_dancer: { gear: [silver_armlet, cap, gloves], spells: [] }
   inquisitor: { gear: [silver_armlet, cap, gloves], spells: [] }
   machinist: { gear: [silver_armlet, cap, gloves], spells: [] }
@@ -944,6 +972,7 @@ w_gaia: &a_gaia
   hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], spells: [] }
   ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], spells: [] }
+  jester: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   tinker: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -975,6 +1004,7 @@ w_gaia: &a_gaia
   ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], spells: [] }
+  harlequin: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1008,6 +1038,7 @@ w_s23: &a_s23
   hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [dragon_sword], spells: [] }
   ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [dragon_sword], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], spells: [] }
+  jester: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   tinker: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1039,6 +1070,7 @@ w_s23: &a_s23
   ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [flame_sword, ice_armor], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], spells: [] }
+  harlequin: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1071,6 +1103,7 @@ w_s24: &a_s24
   hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, opal_armlet], spells: [] }
   ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, opal_armlet], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], spells: [] }
+  jester: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   tinker: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1102,6 +1135,7 @@ w_s24: &a_s24
   ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, light_axe, ice_shield], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, light_axe, ice_shield], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], spells: [] }
+  harlequin: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1136,6 +1170,7 @@ w_s27: &a_s27
   hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
   ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], spells: [] }
+  jester: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], spells: [] }
   tinker: { gear: [gold_armlet, cap, pro_ring], spells: [] }
@@ -1167,6 +1202,7 @@ w_s27: &a_s27
   ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [ice_brand, diamond_armlet, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
+  harlequin: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1199,6 +1235,7 @@ w_s28: &a_s28
   hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
+  jester: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   tinker: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1230,6 +1267,7 @@ w_s28: &a_s28
   ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, ice_shield, heal_helmet], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
+  harlequin: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1262,6 +1300,7 @@ w_s29: &a_s29
   hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
+  jester: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   tinker: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1293,6 +1332,7 @@ w_s29: &a_s29
   ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
+  harlequin: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1325,6 +1365,7 @@ w_s30: &a_s30
   hunter: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   ronin: { gear: [falchion, gold_armlet, buckler, cap, pro_ring], found: [coral_sword, diamond_armlet, procape], spells: [] }
   monk: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
+  jester: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   dancer_hero: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   witch_hunter: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   tinker: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
@@ -1356,6 +1397,7 @@ w_s30: &a_s30
   ranger: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
   samurai: { gear: [silver_axe, gold_armlet, mythril_shield, mythril_helm, pro_ring], found: [diamond_armlet, katana, flame_shield, heal_helmet], spells: [fire, ice, fir2] }
   master: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
+  harlequin: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   blade_dancer: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   inquisitor: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }
   machinist: { gear: [gold_armlet, cap, pro_ring], found: [opal_armlet], spells: [] }

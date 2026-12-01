@@ -487,3 +487,20 @@ automaton_android:
   source_name: automaton_android_560x160.png
   approved: "2026-11-27"
   user_review: "automaton / android: an exact data copy of the red mage / red wizard with the user's battle sheet (the brief as relayed by the main session; delivered as final; the steam puff, the lime sparks, the flying spring and gear, the hexagon shield and the wind-up key kept as rendered)"
+jester_harlequin:
+  file: user_art/jester/battle_2026-11-27.png
+  sha256: c68f0d57bf609c27ce1c466d7dfe40641f7b7fd05f3301ac560f2fb6a9edf76e
+  rows: [jester, harlequin]
+  columns: [ready, attack, cast, hurt, down, victory, kneel]
+  faces: left
+  palette: rows                  # 16 colours per row (docs/CLASS_BARBARIAN_PLAN.md 11)
+  tool: ChatGPT (interactive)
+  rendered: "2026-11-27"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_pack
+    prompt.txt: 538c4fc4ff88cbba9537d0eab81654b1c87360704cc2d20e0a1b7ee7f80a909a
+    class_reference_native_560x160.png: de12f2fbb4a878a6f034dea877dcf2a315e5d07eb4019a3ff7ab7f6a154c46bd
+  source_name: jester_harlequin_sprite_sheet.png
+  approved: "2026-11-30"
+  user_review: "jester / harlequin: an exact data copy of the monk / master with the user's battle sheet (the brief as relayed by the main session; delivered as final; the juggling balls, the stars, the confetti, the pink magic outline, the flying and fanned cards, the cane and the dropped marotte and balls kept as rendered)"

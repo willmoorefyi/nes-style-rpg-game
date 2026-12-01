@@ -420,12 +420,20 @@
       "x": 672,
       "y": 0
     },
+    "harlequin": {
+      "x": 1008,
+      "y": 3840
+    },
     "hunter": {
       "x": 336,
       "y": 6144
     },
     "inquisitor": {
       "x": 336,
+      "y": 4224
+    },
+    "jester": {
+      "x": 672,
       "y": 4224
     },
     "landsknecht": {
@@ -549,8 +557,10 @@
     "duelist": "ninja",
     "fencer": "thief",
     "gravity_adept": "black_mage",
+    "harlequin": "master",
     "hunter": "thief",
     "inquisitor": "master",
+    "jester": "monk",
     "landsknecht": "warrior",
     "legionnaire": "warrior",
     "machinist": "master",

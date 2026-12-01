@@ -50,3 +50,5 @@ gravity_adept: black_mage   # temporary until the user renders the gravity adept
 void_walker: black_wizard   # temporary until the user renders the void walker's field walk sheet
 automaton: red_mage    # temporary until the user renders the automaton's field walk sheet
 android: red_wizard    # temporary until the user renders the android's field walk sheet
+jester: monk   # temporary until the user renders the jester's field walk sheet
+harlequin: master   # temporary until the user renders the harlequin's field walk sheet

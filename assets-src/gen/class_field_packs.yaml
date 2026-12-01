@@ -1077,3 +1077,48 @@ death_knight_hero:
     point above the ankle; in the back view the sword is in the same hand and the cape fills the back; in the side view
     facing left it is held low in front of the body. The other hand is empty and swings with the walk. The sword touches
     the hand and stays inside the 48 x 96 cell; the cape stays inside the 46 px width
+
+jester:
+  name: Jester
+  tier: base
+  partner: harlequin
+  battle_sheet: user_art/jester/battle_2026-11-27.png
+  row: 0
+  cell: [80, 80]
+  body_box: null
+  poses: [ready, victory]
+  weapon_view: null
+  stand_in: monk
+  look: >-
+    a young court jester, about 20, slim and nimble: dark curly hair under a two-pointed jester's hat, one point royal
+    blue and one gold, a small gold bell on each tip; a cheerful face with a small pink cheek mark; a white ruffled
+    collar; a fitted motley doublet of blue and gold diamonds and puffed blue-and-gold striped breeches; white stockings;
+    blue pointed shoes curled up at the toes with gold trim. Colours: royal blue, gold, white, dark hair, warm skin, a
+    touch of pink
+  carry: >-
+    the marotte (a short stick topped with a small carved jester's head in blue and gold) is held upright in his left
+    hand (the hand toward the viewer's right in the front view), its head level with the shoulder; the juggling balls
+    are not shown in the field. The other hand is empty and swings with the walk. The marotte touches the hand and
+    stays inside the 46 px width and the 48 x 96 cell; the hat bells stay under the 92 px cap
+
+harlequin:
+  name: Harlequin
+  tier: enhanced
+  partner: jester
+  battle_sheet: user_art/jester/battle_2026-11-27.png
+  row: 1
+  cell: [80, 80]
+  body_box: null
+  poses: [ready, victory]
+  weapon_view: null
+  stand_in: master
+  look: >-
+    the jester promoted, about 30, taller and theatrical: dark hair under a black-and-grey two-pointed harlequin hat
+    with small silver bells; a white domino mask over the eyes, a faint shadow of stubble on the jaw; a white ruffled
+    collar; a black-and-white diamond harlequin suit, a black tailcoat and a long black cape lined in deep magenta;
+    white gloves; black heeled boots. Colours: black, white, greys, deep magenta, a bright pink accent, warm skin
+  carry: >-
+    the thin black cane with a silver handle is held in his right hand (the hand toward the viewer's left in the front
+    view), its tip touching the ground beside the foot as he walks; a small fan of three playing cards (white with pink
+    pips) is held in the other hand at the chest. The cape hangs behind. Everything touches a hand or the body and
+    stays inside the 46 px width and the 48 x 96 cell

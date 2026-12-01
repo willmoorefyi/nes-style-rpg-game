@@ -29,8 +29,8 @@ function users(dir: string): string[] {
 }
 
 describe('PT: hero sheets are for the party', () => {
-  it('reads the 62 hero classes from classes.yaml (the class batch: + barbarian, landsknecht, dark_fighter_hero, legionnaire, hunter, cleric, ronin, shaman, berserker, dragoon, death_knight_hero, centurion, ranger, paladin, samurai, druid, beastmaster, summoner, warlock, necromancer, rune_knight, mystic_warrior, scholar_hero, sage_hero, arquebusier, rifleman, shieldmaiden, valkyrie, bard, virtuoso, fencer, duelist, apothecary, plague_doctor, tinker, machinist, clockmaker, chronomancer, witch_hunter, inquisitor, diver, abyssal_knight, dancer_hero, blade_dancer, aeronaut, sky_captain, gravity_adept, void_walker, automaton, android)', () => {
-    expect(classes).toHaveLength(62);
+  it('reads the 64 hero classes from classes.yaml (the class batch: + barbarian, landsknecht, dark_fighter_hero, legionnaire, hunter, cleric, ronin, shaman, berserker, dragoon, death_knight_hero, centurion, ranger, paladin, samurai, druid, beastmaster, summoner, warlock, necromancer, rune_knight, mystic_warrior, scholar_hero, sage_hero, arquebusier, rifleman, shieldmaiden, valkyrie, bard, virtuoso, fencer, duelist, apothecary, plague_doctor, tinker, machinist, clockmaker, chronomancer, witch_hunter, inquisitor, diver, abyssal_knight, dancer_hero, blade_dancer, aeronaut, sky_captain, gravity_adept, void_walker, automaton, android, jester, harlequin)', () => {
+    expect(classes).toHaveLength(64);
   });
 
   for (const dir of ['assets-src/maps', 'assets/maps/ai']) {

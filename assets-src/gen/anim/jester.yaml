@@ -1,0 +1,28 @@
+# Puppet animation joints for the jester (assets-src/gen/puppet.py; pass CB, docs/CLASS_BARBARIAN_PLAN.md 5, 11-16).
+# Native px on approved/jester/battle.png cells (80x80, the user's render, every pose faces left; n = near / viewer-side
+# limb, f = far limb). The marotte rides with the hand that holds it (far in READY / CAST, near in ATTACK); the juggling balls with the near hand; the stars, the confetti and the pink swirl ride with the torso, so they hold still while the arms move.
+# part_boxes ([x0, y0, x1, y1), half-open): pixels that ride with one part. Marked on 8x gridded cells.
+robed: false
+attack_hand: n
+cast_hand: n
+keep_specks: true   # plan 13 (A3): the detached pieces of the render survive the cut
+fx_colours: [[214, 57, 165]]   # plan 16 (A6): the pink magic swirl and confetti, drawn without ink (also the cheek blush and a ball)
+front_far_arm: {ready: true, attack: true, cast: true}
+battle:
+  ready:
+    {neck: [40, 30], crown: [40, 8], chest: [40, 38], hip: [40, 50], sh_n: [33, 36], el_n: [27, 37], hand_n: [20, 31], sh_f: [48, 36], el_f: [52, 42], hand_f: [55, 42], hip_n: [34, 50], knee_n: [26, 55], foot_n: [28, 68], hip_f: [44, 52], knee_f: [43, 62], foot_f: [44, 74], cape_behind: false, part_boxes: {torso: [[12, 12, 30, 27]]}}
+  attack:
+    {neck: [46, 46], crown: [38, 22], chest: [48, 50], hip: [50, 58], sh_n: [42, 50], el_n: [34, 51], hand_n: [28, 51], sh_f: [56, 44], el_f: [66, 45], hand_f: [74, 46], hip_n: [42, 60], knee_n: [36, 66], foot_n: [30, 74], hip_f: [58, 60], knee_f: [66, 66], foot_f: [72, 74], cape_behind: false, part_boxes: {farm_n: [[10, 42, 24, 58]], torso: [[8, 33, 19, 42], [0, 42, 10, 54]]}}
+  cast:
+    {neck: [38, 34], crown: [40, 16], chest: [38, 42], hip: [38, 54], sh_n: [30, 38], el_n: [24, 30], hand_n: [19, 23], sh_f: [48, 40], el_f: [52, 46], hand_f: [54, 46], hip_n: [32, 56], knee_n: [30, 64], foot_n: [26, 74], hip_f: [44, 56], knee_f: [47, 64], foot_f: [51, 74], cape_behind: false, part_boxes: {torso: [[0, 0, 80, 19], [10, 30, 16, 35], [17, 37, 22, 41], [12, 42, 17, 47], [17, 48, 22, 53]]}}
+# tweaks: each in-between is its source key plus a small offset (key + delta - the generic target).
+tweaks:
+  idle_b: {neck: [0.0, 0.0], crown: [0.0, 0.0], chest: [0.0, 0.0], hip: [0.0, 0.0], sh_n: [0.0, 0.0], el_n: [0.0, 0.0], hand_n: [0.0, 0.0], sh_f: [0.0, 0.0], el_f: [0.0, 0.0], hand_f: [0.0, 0.0], hip_n: [0.0, 0.0], knee_n: [0.0, 0.5], foot_n: [0.0, 0.0], hip_f: [0.0, 0.0], knee_f: [0.0, 0.5], foot_f: [0.0, 0.0]}
+  atk_wind1: {neck: [0.0, 0.0], crown: [0.0, 0.0], chest: [0.0, 0.0], hip: [1.0, 0.0], sh_n: [1.0, 0.0], el_n: [-8.0, -7.0], hand_n: [-9.0, -12.0], sh_f: [0.0, 0.0], el_f: [0.0, 0.0], hand_f: [0.0, 0.0], hip_n: [1.0, 0.0], knee_n: [0.5, 0.0], foot_n: [0.0, 0.0], hip_f: [1.0, 0.0], knee_f: [0.5, 0.0], foot_f: [0.0, 0.0]}
+  atk_wind2: {neck: [0.0, -1.0], crown: [0.0, -1.0], chest: [0.0, -1.0], hip: [0.0, -1.0], sh_n: [0.0, -1.0], el_n: [-10.0, -7.0], hand_n: [-10.0, -13.0], sh_f: [0.0, -1.0], el_f: [1.0, -1.0], hand_f: [2.0, -1.0], hip_n: [0.0, -1.0], knee_n: [1.0, -1.5], foot_n: [0.0, 0.0], hip_f: [0.0, -1.0], knee_f: [0.0, -1.5], foot_f: [0.0, 0.0]}
+  atk_mid: {neck: [3.8, 6.3], crown: [0.2, 5.4], chest: [4.7, 4.5], hip: [5.6, 2.7], sh_n: [8.15, 5.4], el_n: [1.85, 1.8], hand_n: [1.4, 1.35], sh_f: [4.7, 2.7], el_f: [7.4, 0.45], hand_f: [9.65, 0.9], hip_n: [4.7, 3.6], knee_n: [5.5, 4.05], foot_n: [0.9, 2.7], hip_f: [7.4, 2.7], knee_f: [10.9, 0.9], foot_f: [12.6, 0.0]}
+  atk_follow: {neck: [0.5, 4.0], crown: [-1.5, 3.5], chest: [1.0, 3.0], hip: [1.5, 2.0], sh_n: [1.25, 3.5], el_n: [-3.0, -3.0], hand_n: [-5.0, -5.0], sh_f: [1.0, 2.0], el_f: [2.5, 0.75], hand_f: [3.75, 1.0], hip_n: [1.0, 2.5], knee_n: [2.0, 2.75], foot_n: [0.5, 1.5], hip_f: [2.5, 2.0], knee_f: [5.25, 1.0], foot_f: [7.0, 0.0]}
+  cast_gather: {neck: [0.0, 0.0], crown: [0.0, 0.0], chest: [0.0, 0.0], hip: [0.0, 0.0], sh_n: [0.0, 0.0], el_n: [-1.0, -4.0], hand_n: [-14.0, -18.0], sh_f: [0.0, 0.0], el_f: [2.0, -2.0], hand_f: [14.0, -2.0], hip_n: [0.0, 0.0], knee_n: [0.0, 0.5], foot_n: [0.0, 0.0], hip_f: [0.0, 0.0], knee_f: [0.0, 0.5], foot_f: [0.0, 0.0]}
+  cast_rise: {neck: [-1.0, 3.0], crown: [0.0, 5.0], chest: [-1.0, 3.0], hip: [-1.0, 3.0], sh_n: [-1.5, 2.0], el_n: [-0.5, 0.5], hand_n: [1.5, 3.0], sh_f: [0.0, 3.0], el_f: [0.0, 3.0], hand_f: [-0.5, 3.0], hip_n: [-1.0, 4.0], knee_n: [2.0, 5.0], foot_n: [-1.0, 3.0], hip_f: [0.0, 3.0], knee_f: [2.0, 1.5], foot_f: [3.5, 0.0]}
+  cast_release: {neck: [1.0, 0.0], crown: [0.0, 0.0], chest: [0.0, 0.0], hip: [0.0, 0.0], sh_n: [0.0, 0.0], el_n: [-1.0, 2.0], hand_n: [0.0, 4.0], sh_f: [0.0, 0.0], el_f: [0.0, 0.0], hand_f: [0.0, 0.0], hip_n: [0.0, 0.0], knee_n: [0.0, 0.0], foot_n: [0.0, 0.0], hip_f: [0.0, 0.0], knee_f: [0.0, 0.0], foot_f: [0.0, 0.0]}
+kneel: {source: user, bridge: {keep_top: 0.42, keep_bot: 0.2, width: false}}   # the width squash stretched the juggling balls

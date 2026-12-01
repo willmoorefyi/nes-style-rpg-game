@@ -1,0 +1,28 @@
+# Puppet animation joints for the harlequin (assets-src/gen/puppet.py; pass CB, docs/CLASS_BARBARIAN_PLAN.md 5, 11-16).
+# Native px on approved/harlequin/battle.png cells (80x80, the user's render, every pose faces left; n = near / viewer-side
+# limb, f = far limb). The cane rides with the near forearm (READY), the fanned cards with the far hand; the thrown cards and their streaks (ATTACK) and the pink magic outline and the cards above (CAST) ride with the torso, so they hold still while the arms move.
+# part_boxes ([x0, y0, x1, y1), half-open): pixels that ride with one part. Marked on 8x gridded cells.
+robed: false
+attack_hand: n
+cast_hand: n
+keep_specks: true   # plan 13 (A3): the detached pieces of the render survive the cut
+fx_colours: [[231, 57, 173]]   # plan 16 (A6): the pink magic outline and the card streaks, drawn without ink (also the card pips)
+front_far_arm: {ready: true, attack: true, cast: true}
+battle:
+  ready:
+    {torso_colors: [[90, 16, 66], [156, 24, 107]], neck: [40, 28], crown: [42, 8], chest: [40, 36], hip: [40, 50], sh_n: [32, 34], el_n: [26, 38], hand_n: [20, 43], sh_f: [48, 34], el_f: [52, 40], hand_f: [55, 28], hip_n: [36, 52], knee_n: [36, 62], foot_n: [35, 75], hip_f: [42, 52], knee_f: [40, 64], foot_f: [38, 74], part_boxes: {farm_n: [[15, 40, 22, 77]], farm_f: [[49, 19, 64, 33]]}}
+  attack:
+    {torso_colors: [[90, 16, 66], [156, 24, 107]], neck: [44, 32], crown: [44, 12], chest: [46, 40], hip: [48, 54], sh_n: [38, 36], el_n: [30, 35], hand_n: [20, 36], sh_f: [58, 38], el_f: [66, 42], hand_f: [74, 42], hip_n: [42, 58], knee_n: [32, 66], foot_n: [24, 74], hip_f: [56, 58], knee_f: [64, 64], foot_f: [72, 74], part_boxes: {torso: [[0, 22, 15, 50], [15, 42, 20, 50], [15, 24, 20, 31]]}}
+  cast:
+    {torso_colors: [[90, 16, 66], [156, 24, 107]], neck: [48, 30], crown: [52, 14], chest: [46, 38], hip: [44, 54], sh_n: [40, 32], el_n: [36, 24], hand_n: [32, 16], sh_f: [54, 40], el_f: [60, 46], hand_f: [68, 46], hip_n: [38, 58], knee_n: [36, 66], foot_n: [34, 75], hip_f: [50, 58], knee_f: [52, 66], foot_f: [54, 75], part_boxes: {torso: [[0, 0, 66, 13], [0, 13, 24, 72]]}}
+# tweaks: each in-between is its source key plus a small offset (key + delta - the generic target).
+tweaks:
+  idle_b: {neck: [0.0, 0.0], crown: [0.0, 0.0], chest: [0.0, 0.0], hip: [0.0, 0.0], sh_n: [0.0, 0.0], el_n: [0.0, 0.0], hand_n: [0.0, 0.0], sh_f: [0.0, 0.0], el_f: [0.0, 0.0], hand_f: [0.0, 0.0], hip_n: [0.0, 0.0], knee_n: [0.0, 0.5], foot_n: [0.0, 0.0], hip_f: [0.0, 0.0], knee_f: [0.0, 0.5], foot_f: [0.0, 0.0]}
+  atk_wind1: {neck: [0.0, 0.0], crown: [0.0, 0.0], chest: [0.0, 0.0], hip: [1.0, 0.0], sh_n: [1.0, 0.0], el_n: [-9.0, -5.0], hand_n: [-10.0, 0.0], sh_f: [0.0, -1.0], el_f: [0.0, -1.0], hand_f: [0.0, -1.0], hip_n: [1.0, 0.0], knee_n: [0.5, 0.0], foot_n: [0.0, 0.0], hip_f: [1.0, 0.0], knee_f: [0.5, 0.0], foot_f: [0.0, 0.0]}
+  atk_wind2: {neck: [-1.0, -1.0], crown: [-1.0, -1.0], chest: [-1.0, -1.0], hip: [-1.0, -1.0], sh_n: [-1.0, -1.0], el_n: [-13.0, -6.0], hand_n: [-14.0, -2.0], sh_f: [-1.0, -3.0], el_f: [-1.0, -3.0], hand_f: [-1.0, -3.0], hip_n: [-1.0, -1.0], knee_n: [0.5, -1.5], foot_n: [0.0, 0.0], hip_f: [-1.0, -1.0], knee_f: [-0.5, -1.5], foot_f: [0.0, 0.0]}
+  atk_mid: {neck: [2.9, 0.9], crown: [2.0, 0.9], chest: [3.8, 0.9], hip: [4.7, 0.9], sh_n: [6.8, 0.0], el_n: [0.5, -4.5], hand_n: [-1.75, -4.5], sh_f: [5.6, 0.9], el_f: [7.4, 0.0], hand_f: [9.65, 5.4], hip_n: [3.8, 1.8], knee_n: [-0.8, 0.9], foot_n: [-4.95, -0.45], hip_f: [7.4, 1.8], knee_f: [11.35, -0.9], foot_f: [15.3, 0.0]}
+  atk_follow: {neck: [0.0, 1.0], crown: [-0.5, 1.0], chest: [0.5, 1.0], hip: [1.0, 1.0], sh_n: [0.5, 0.5], el_n: [-3.0, -3.0], hand_n: [-5.0, -5.0], sh_f: [1.5, 1.0], el_f: [2.5, 0.5], hand_f: [3.75, 3.5], hip_n: [0.5, 1.5], knee_n: [-1.5, 1.0], foot_n: [-2.75, -0.25], hip_f: [2.5, 1.5], knee_f: [5.5, 0.0], foot_f: [8.5, 0.0]}
+  cast_gather: {neck: [0.0, 0.0], crown: [0.0, 0.0], chest: [0.0, 0.0], hip: [0.0, 0.0], sh_n: [0.0, 0.0], el_n: [-1.0, -2.0], hand_n: [-14.0, 0.0], sh_f: [0.0, -2.0], el_f: [2.0, -4.0], hand_f: [14.0, -16.0], hip_n: [0.0, 0.0], knee_n: [0.0, 0.5], foot_n: [0.0, 0.0], hip_f: [0.0, 0.0], knee_f: [0.0, 0.5], foot_f: [0.0, 0.0]}
+  cast_rise: {neck: [4.0, 1.0], crown: [5.0, 3.0], chest: [3.0, 1.0], hip: [2.0, 2.0], sh_n: [4.0, -1.0], el_n: [6.0, -4.0], hand_n: [8.0, -7.5], sh_f: [3.0, 3.0], el_f: [4.0, 3.0], hand_f: [6.5, 9.0], hip_n: [1.0, 3.0], knee_n: [0.0, 2.0], foot_n: [-0.5, 0.0], hip_f: [4.0, 3.0], knee_f: [6.0, 1.0], foot_f: [8.0, 0.5]}
+  cast_release: {neck: [1.0, 0.0], crown: [0.0, 0.0], chest: [0.0, 0.0], hip: [0.0, 0.0], sh_n: [0.0, 0.0], el_n: [-1.0, 2.0], hand_n: [0.0, 4.0], sh_f: [0.0, 0.0], el_f: [0.0, 0.0], hand_f: [0.0, 0.0], hip_n: [0.0, 0.0], knee_n: [0.0, 0.0], foot_n: [0.0, 0.0], hip_f: [0.0, 0.0], knee_f: [0.0, 0.0], foot_f: [0.0, 0.0]}
+kneel: {source: user, bridge: {keep_top: 0.42, keep_bot: 0.2}}
