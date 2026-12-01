@@ -1028,3 +1028,52 @@ android:
     view), its foot near the ground beside the foot and its blade level with the hood, never above the 92 px cap; in
     the back view the spear is in the same hand; in the side view facing left it is held in front of the body, upright.
     The spear touches the hand and stays inside the 48 x 96 cell
+
+dark_fighter_hero:
+  name: Dark Fighter
+  tier: base
+  partner: death_knight_hero
+  battle_sheet: user_art/dark_fighter_hero/battle_2026-11-26.png
+  row: 0
+  cell: [80, 80]
+  body_box: null
+  poses: [ready, victory]
+  weapon_view: null
+  stand_in: warrior
+  look: >-
+    a grim young mercenary of the dark, lean and wary, athletic: a blackened-steel mail hauberk to mid-thigh over mail
+    chausses, dark leather gloves, rounded black shoulder plates, black elbow and knee cops and a narrow black
+    breastplate; a dark close helm with a Y-shaped slit that is pure black inside (no eyes, no face); a black belt and a
+    dark violet-grey sash knotted at the hip with a short trailing end; dark boots with black plate toes; no shield.
+    Colours: black, charcoal, gunmetal blue-grey highlights, a muted dark violet-grey
+  carry: >-
+    the dark longsword (a straight gunmetal blade with a faint violet sheen, a black cross guard) is held in his right
+    hand (the hand toward the viewer's left in the front view), point down, the blade along the leg and its point above
+    the ankle; in the back view the sword is in the same hand; in the side view facing left it is held low in front of
+    the body, point down. The free hand is empty and swings with the walk. The sword touches the hand and stays inside
+    the 48 x 96 cell
+
+death_knight_hero:
+  name: Death Knight
+  tier: enhanced
+  partner: dark_fighter_hero
+  battle_sheet: user_art/dark_fighter_hero/battle_2026-11-26.png
+  row: 1
+  cell: [80, 80]
+  body_box: null
+  poses: [ready, victory]
+  weapon_view: null
+  stand_in: knight
+  look: >-
+    the dark fighter promoted, about 30, now a fully evil knight, heavier and taller-standing: full black plate from head
+    to toe; a horned great helm, two horns curving up and forward from the temples (kept short so the figure stays
+    within 92 px), a narrow visor slit showing only two small glowing violet eye points; layered spiked pauldrons; a
+    sculpted breastplate with a dark purple thorned-crescent sigil; plated gauntlets, tassets, greaves and pointed
+    sabatons; a long tattered cape to the ankles, black outside with a deep purple lining. Colours: black, charcoal,
+    gunmetal highlights, deep purple, small violet glows
+  carry: >-
+    the bastard sword (a broad black blade with purple runes and a purple edge line, a heavy spiked cross guard) rests
+    point down in his right hand (the hand toward the viewer's left in the front view), the blade along the leg and its
+    point above the ankle; in the back view the sword is in the same hand and the cape fills the back; in the side view
+    facing left it is held low in front of the body. The other hand is empty and swings with the walk. The sword touches
+    the hand and stays inside the 48 x 96 cell; the cape stays inside the 46 px width
