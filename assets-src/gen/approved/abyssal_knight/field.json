@@ -1,0 +1,100 @@
+{
+  "character": "abyssal_knight",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/abyssal_knight/field_2026-11-30.png",
+    "sha256": "837f46bae5f35e40428b4dcd10d9e009c192f2d1401d60d8772f32bcaa3c8141"
+  },
+  "recipe": "field_user.yaml#abyssal_knight",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-11-30",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/abyssal_knight",
+    "poses_reference.png": "c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        -1,
+        2
+      ],
+      [
+        -1,
+        2
+      ],
+      [
+        -1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "imported": "2026-11-30",
+  "approved": "2026-11-30",
+  "user_review": "the first class walk sheet from the CFP pack; processed on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

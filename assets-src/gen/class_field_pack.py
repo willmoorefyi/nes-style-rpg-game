@@ -31,7 +31,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "class_field_packs.yaml"
-TEMPLATE = HERE / "class_field_pack_prompt.txt"
+TEMPLATE = HERE / "class_field_pack_prompt.txt"           # a fresh chat: the three images attached together
+TEMPLATE_SESSION = HERE / "class_field_pack_prompt_session.txt"   # user ruling 2026-11-30: one running ChatGPT session,
+#   only the new design_reference.png attached, poses_reference.png / walk_reference.png still in the chat
 APPROVED = HERE / "approved"
 OUT = Path.home() / "temp/ff-game/class_field_packs"
 GW, GH, FOOT = 48, 96, 93
@@ -255,8 +257,10 @@ def prompt(cid: str, e: dict, entries: dict, defaults: dict, template: Path = TE
                  f"here." if enhanced else "")
     partner_attach = (f" Its right-hand panel shows the same person before promotion, the {p['name'].upper()}, for the "
                       f"face and build only." if enhanced else "")
+    partner_session = (f" If you drew the {p['name'].upper()} earlier in this chat, keep that sheet's face, build and "
+                       f"proportions." if enhanced else "")
     return template.read_text().format(
-        attach_count="three", NAME=e["name"].upper(), look=e["look"].strip().rstrip("."),
+        attach_count="three", NAME=e["name"].upper(), Name=e["name"], partner_session=partner_session, look=e["look"].strip().rstrip("."),
         carry=e["carry"].strip().rstrip("."), promotion=promotion, partner_attach=partner_attach,
         height=defaults["height"], head_row=FOOT + 1 - defaults["height"], max_height=defaults["max_height"],
         max_width=defaults["max_width"])
@@ -272,11 +276,12 @@ def readme(cid: str, e: dict, entries: dict, defaults: dict) -> str:
                  f"keep the face, build and proportions.\"\n")
     return f"""# {cid} ({e['name']}, {e['tier']} class; pair {e['partner']}) - field walk-sheet pack (pass CFP)
 
-1. Open a new ChatGPT image chat and attach, in this order:
-   1. `design_reference.png` - who to draw (the {e['name']}'s battle poses{', the weapon cell' if e['weapon_view'] else ''}{', and the ' + p['name'] + ' before promotion' if e['tier'] == 'enhanced' else ''})
-   2. `poses_reference.png` - the layout, size and poses (an existing hero, `{e['stand_in']}`; not its design)
-   3. `walk_reference.png` - the foot alternation (copy the timing only)
-2. Paste the whole of `prompt.txt`.
+1. In your running ChatGPT session (the one that already has `poses_reference.png` and `walk_reference.png`), attach
+   only this pack's `design_reference.png` - who to draw (the {e['name']}'s battle poses{', the weapon cell' if e['weapon_view'] else ''}{', and the ' + p['name'] + ' before promotion' if e['tier'] == 'enhanced' else ''}) -
+   and paste the whole of `prompt.txt`.
+2. In a fresh chat instead, attach, in this order, `design_reference.png`, `poses_reference.png` (the layout, size and
+   poses: an existing hero, `{e['stand_in']}`; not its design) and `walk_reference.png` (the foot alternation), and paste
+   `prompt_new_chat.txt`.
 3. Save the result as `~/temp/{cid}_field_sheet.png`.
 {extra}
 Check before handing it back (`grid_guide.png` shows the lines; do not attach it, ChatGPT copies guide lines):
@@ -309,8 +314,9 @@ ChatGPT packs for the overworld (field) walking sheets of the hero classes that 
 Built offline by `assets-src/gen/class_field_pack.py` from `assets-src/gen/class_field_packs.yaml` (no AI call). Plan:
 `docs/CLASS_FIELD_PACKS_PLAN.md`.
 
-For each pack: attach `design_reference.png`, `poses_reference.png`, `walk_reference.png` in that order, paste
-`prompt.txt`, save the result under the name below and hand it back for `assets-src/gen/field_user.py` (each pack's
+For each pack: in the running ChatGPT session attach only its `design_reference.png` and paste `prompt.txt` (a fresh
+chat: attach `design_reference.png`, `poses_reference.png`, `walk_reference.png` in that order and paste
+`prompt_new_chat.txt`), save the result under the name below and hand it back for `assets-src/gen/field_user.py` (each pack's
 README lists the import steps).
 
 | pack | class | tier | pair | pose reference (stand-in) | save as |
@@ -387,7 +393,8 @@ def build(ids: list[str], out: Path, data: Path = DATA, template: Path = TEMPLAT
         save(stand, d / "poses_native_144x288.png")
         save(walk, d / "walk_reference.png")
         save(grid_guide(stand, defaults), d / "grid_guide.png")
-        (d / "prompt.txt").write_text(prompt(c, e, entries, defaults, template))
+        (d / "prompt.txt").write_text(prompt(c, e, entries, defaults, TEMPLATE_SESSION if template == TEMPLATE else template))
+        (d / "prompt_new_chat.txt").write_text(prompt(c, e, entries, defaults, template))
         (d / "README.md").write_text(readme(c, e, entries, defaults))
         written.append(d)
     (out / "README.md").write_text(index(entries, list(entries)))

@@ -2,7 +2,7 @@
  * Pass CB (docs/CLASS_BARBARIAN_PLAN.md 3, 4, 6, 9): the user-rendered diver / abyssal_knight battle art (plan 11-13) in the
  * committed atlases. Each class has a battle row with every pose column; its key cells are the approved cells as
  * imported (no mirror: the render faces left); every key's feet are on row 76; the kneel key is the user's KNEEL
- * column; and, until the user renders their field sheets, the field atlas aliases them to warrior / knight.
+ * column; and their own user-rendered field walk sheets (pass CFP, 2026-11-30).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -92,10 +92,11 @@ describe('pass CB: diver / abyssal_knight battle art', () => {
     });
   }
 
-  it('field art: TEMPORARY aliases diver -> warrior, abyssal_knight -> knight (no own field sheet yet), 1x looks exist', () => {
-    expect(field.aliases).toMatchObject({ diver: 'warrior', abyssal_knight: 'knight' });
-    expect(field.sheets.diver).toEqual(field.sheets.warrior);
-    expect(field.sheets.abyssal_knight).toEqual(field.sheets.knight);
+  it('field art: their own user-rendered walk sheets (pass CFP, 2026-11-30; the warrior / knight aliases dropped), 1x looks exist', () => {
+    expect(field.aliases?.diver).toBeUndefined();
+    expect(field.aliases?.abyssal_knight).toBeUndefined();
+    expect(field.sheets.diver).not.toEqual(field.sheets.warrior);
+    expect(field.sheets.abyssal_knight).not.toEqual(field.sheets.knight);
     for (const cid of PAIR) expect(legacy.sheets[cid], cid).toBeDefined();
   });
 
