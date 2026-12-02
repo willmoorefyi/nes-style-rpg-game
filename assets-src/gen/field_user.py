@@ -101,7 +101,8 @@ def cut(sid: str, rec: dict | None = None, gen: Path = HERE) -> tuple[Image.Imag
             # importer added (outside the render's own silhouette) that fall past the 1 px side margin are trimmed
             # (logged); the render's own px are never cut
             src = cells[3 * r + c][1]
-            over = ((xs + tx < 1) | (xs + tx > GW - 2)) & ~src[ys, xs]
+            same = src.shape == f.shape[:2]                     # s = 1.0: the frame and the render's mask align
+            over = (((xs + tx < 1) | (xs + tx > GW - 2)) & ~src[ys, xs]) if same else np.zeros(len(xs), bool)
             if over.any() and not (((xs + tx < 1) | (xs + tx > GW - 2)) & src[ys, xs]).any():
                 f = f.copy()
                 f[ys[over], xs[over], 3] = 0
