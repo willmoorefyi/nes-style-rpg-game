@@ -1,0 +1,30 @@
+# Piranha (051, NES CARIBE; EF-H 2026-12-02): the user-rendered sheet (approved/piranha/monster_small.png, backend:
+# user, 100x80 cells, feet row 76, floating: true; idle 52 rows, a silver fish with an orange belly and a
+# needle-toothed underbite). Until 2026-12-02 slot 051 was a palette swap of the red piranha and played its frames;
+# no rig of its own existed, so nothing was retired. body: floating (rig_floating.py), judged by the float band.
+# As the red piranha's (its recipe): the scaled body is one rigid mass, so every in-between is a pure translation of
+# its pixel-source key (moves: []); the jaws open and the tail flicks up only at the key switches.
+sprite: piranha
+body: floating
+facing: right
+sampler: nearest
+breath: true
+keyframes:
+  idle:   {core: [55, 51], base: [55, 76], neck: [80, 45], crown: [84, 34]}
+  attack: {core: [58, 51], base: [58, 77], neck: [84, 44], crown: [88, 33]}
+  hurt:   {core: [55, 54], base: [55, 77], neck: [78, 52], crown: [82, 42]}
+frames:                         # idle-sourced frames shift by -round(d/2), key-sourced ones by d - round(d/2)
+  atk_wind1: {moves: [], t: 0.0, dx: -1, dy: 1}    # backs off and sinks, coiling for the dart (the tail 1 px clear
+  atk_wind2: {moves: [], t: 0.0, dx: -2, dy: 1}    # of the cell's left border at -2)
+  atk_mid: {moves: [], t: 0.0, dx: -1}             # the gaping jaws darting in onto the key, 1 back (the key's snout
+  atk_follow: {moves: [], t: 1.0, dx: 0}           # is 2 px from the right border)
+  atk_recover: {moves: [], t: 0.0, dx: 1}          # the idle 1 on, toward the dart
+  hurt_in1: {moves: [], t: 0.0, dx: -2}            # knocked back 2
+  hurt_in2: {moves: [], t: 0.0, dx: 1, dy: -1}     # the tail-up flinch arriving 1 px off the key
+  daze: {moves: [], t: 0.0, dy: 1}                 # sinks 1 / 2 px (the whole fish)
+  daze_b: {moves: [], t: 0.0, dy: 2}
+holds: []
+# pass KT: the approved kneel key (approved/piranha/kneel.png, the user sheet's 4th pose, the rolled daze) and the
+# bridge frames (kneel_bridge.py)
+kneel:
+  source: ai

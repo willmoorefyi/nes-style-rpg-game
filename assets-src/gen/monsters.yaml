@@ -1437,11 +1437,26 @@
   face: its yellow eye under the bony head plate and the heavy jutting lower jaw are readable
   extra_negative: water, bubbles, splashes, motion lines, streaks, silver scales, green scales, red colour, legs, a vertical body, an eyeball body
   seeds: [1236, 1235, 1234]   # 1234 (ROSTER_LOG R160) and 1235 (R277): no image (PROHIBITED_CONTENT); 1236: the orchestrator's final attempt, bronze / rust, no "teeth" or "fierce" (R282: accepted, the hurt sliced on the bottom row). DEFERRED (R283): 3 of 3 used; R282 can be re-cut offline (0 images) once the framework clamps per-frame floating offsets
-  variants:
-    # "Piranha" (051, classic pass): the silver kin, a palette swap of the red piranha (no extra images). Its own
-    # Gemini spec (silver-green, ROSTER_LOG R156-R159) was refused 3 of 3 times (PROHIBITED_CONTENT) and cut on
-    # 2026-11-15 (ROSTER_PLAN 051); the swap fills slot 051. Cold silver with a faint green cast.
-    - {id: piranha, hue: 150, sat: 0.22, val: 1.1}
+  # (the classic pass's `piranha` palette swap, 051, left on 2026-12-02: the Piranha is its own user-rendered sheet)
+- id: piranha
+  # "Piranha" (051, NES CARIBE; pass CG-10). Its Gemini spec (silver-green, ROSTER_LOG R156-R159) was refused 3 of 3
+  # times (PROHIBITED_CONTENT) and cut on 2026-11-15 (ROSTER_PLAN 051); from CG-10 to 2026-12-02 slot 051 was a
+  # palette swap of the red piranha ({id: piranha, hue: 150, sat: 0.22, val: 1.1}, no images).
+  # EF-H (docs/ENEMY_FEEDBACK_PLAN.md EF-H, 2026-12-02): the user rendered this sprite sheet themselves (ChatGPT,
+  # interactive, from the reference pack ~/temp/ff-game/classic-gaps/piranha_pack/) and it is the approved design:
+  # gen/user_art/piranha/ (tracked, sha256 in gen/monster_user.yaml), imported by gen/monster_user.py at s = 1.0 with
+  # the house palette, placed as a floater (EF-H amendment B); approved/piranha/*.json say `backend: user`. No AI
+  # request is made for it; the fields below describe the render.
+  size: small
+  floating: true
+  body: swimmer
+  prompt: >-
+    a small piranha seen from the side, silver-grey scales with a faint green cast over the back and flanks, an orange
+    belly, a red eye, a blunt head with a needle-toothed underbite, a forked tail, small dorsal and lower fins; it
+    hovers horizontally, nothing touches the ground, no water drawn
+  attack: darting forward toward the heroes, the jaws gaping wide on rows of needle teeth
+  hurt: knocked back, the tail flung up and the head dipped, the eye shut
+  face: its red eye and needle-toothed underbite are readable
 - id: crocodile
   # "Crocodile" (053): a dark green crocodile (distinct from the white crocodile)
   size: large

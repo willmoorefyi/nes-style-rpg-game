@@ -130,3 +130,5 @@ evil_eye: {scale: 2, tex: 2, smooth: [despur, edges]}
 white_dragon: {scale: 2, tex: 2, smooth: [despur, edges]}
 king_mummy: {scale: 2, tex: 2, smooth: [despur, edges]}
 rakshasa: {scale: 2, tex: 2, smooth: [despur, edges]}
+piranha: {scale: 2, tex: 2, smooth: [despur, edges]}   # EF-H 2026-12-02: the user's render (standing smoothing rule)
+red_piranha: {scale: 2.5, tex: 2.5}   # EF-H 2026-12-02 (int-ef2's rule, open for the user's veto): the tougher kin (172 HP > the piranha's 92) grown so the user-rendered piranha reads as the smaller silver kin (idle 2411 vs 2833 native px); Scale2x only, its approved sheet untouched

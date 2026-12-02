@@ -290,11 +290,11 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
       }
     });
 
-    it('palette-swap variants: only the classic pass\'s piranha (051, on red_piranha); every other enemy is its own drawn sprite (roster pass R)', () => {
+    it('no palette-swap variants: every enemy is its own drawn sprite (roster pass R; the piranha, 051, the user\'s render since 2026-12-02)', () => {
       const specs = parse(readFileSync(join(assets, '../assets-src/gen/monsters.yaml'), 'utf-8')) as
         Array<{ id: string; variants?: Array<{ id: string }> }>;
-      expect(specs.flatMap((m) => (m.variants ?? []).map((v) => v.id))).toEqual(['piranha']);
-      expect(specs.find((m) => m.id === 'red_piranha')?.variants?.map((v) => v.id)).toEqual(['piranha']);
+      expect(specs.flatMap((m) => (m.variants ?? []).map((v) => v.id))).toEqual([]);
+      expect(specs.find((m) => m.id === 'piranha')).toBeTruthy();
       for (const id of ['gr_imp', 'gr_wolf']) expect(specs.some((m) => m.id === id), id).toBe(true);
     });
 

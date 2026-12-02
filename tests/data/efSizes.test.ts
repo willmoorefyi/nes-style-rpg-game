@@ -61,11 +61,11 @@ function formations(): string[][] {
 }
 
 describe('EF-A hi-res sheets in the atlas', () => {
-  it('the atlas matches gen/monster_scale.yaml: scale and texScale per sheet (52 hi-res sheets; EF-H: dark_wizard, pirate, vampire, vampire_lord; batch 2: fire_hydra, fire_lizard, black_knight; batch 3: + buccaneer, dark_fighter, dragon_zombie, evil_eye, white_dragon)', () => {
+  it('the atlas matches gen/monster_scale.yaml: scale and texScale per sheet (55 hi-res sheets; EF-H: dark_wizard, pirate, vampire, vampire_lord; batch 2: fire_hydra, fire_lizard, black_knight; batch 3: + buccaneer, dark_fighter, dragon_zombie, evil_eye, white_dragon)', () => {
     // the scale-3 B2 sheets (shark, hydra) are at tex 1 with despur only (A4's budget
     // fallback); int-ef2 (user ruling 2026-11-24): blue_dragon and green_dragon at tex 3; ef-horse: crazy_horse at
     // tex 2 (the EF smoothing rule)
-    expect(hires.length).toBe(53);   // EF-H batch 2: fire_hydra tex 1 -> 2; batch 3: buccaneer, dark_fighter new, dragon_zombie, evil_eye and white_dragon tex 1 -> 2
+    expect(hires.length).toBe(55);   // EF-H 2026-12-02: piranha (new, tex 2) and red_piranha (2.5, tex 2.5); EF-H batch 2: fire_hydra tex 1 -> 2; batch 3: buccaneer, dark_fighter new, dragon_zombie, evil_eye and white_dragon tex 1 -> 2
     expect(['blue_dragon', 'green_dragon'].map((s) => texOf(table[s]))).toEqual([2, 2]);   // EF-H batch 3: the user's renders at tex 2
     for (const [s, e] of Object.entries(table)) {
       expect([atlas.sheets[s].scale, atlas.sheets[s].texScale ?? 1], s).toEqual([scaleOf(e), texOf(e)]);
@@ -163,5 +163,16 @@ describe('EF-H batch 3 sibling heights (the user renders at scale 2)', () => {
   it('medusa and earth_medusa stand equally tall; death_knight at least as tall as black_knight (the batch-2 inversion gone)', () => {
     expect(screenH('earth_medusa')).toBe(screenH('medusa'));
     expect(screenH('death_knight')).toBeGreaterThanOrEqual(screenH('black_knight'));
+  });
+});
+
+describe('EF-H 2026-12-02: the piranha (051, the user render) and its red kin', () => {
+  it('the red piranha (2.5) reads larger than the piranha (2) by screen height and opaque idle area', () => {
+    expect(scaleOf(table.piranha)).toBe(2);
+    expect(texOf(table.piranha)).toBe(2);
+    expect(scaleOf(table.red_piranha)).toBe(2.5);
+    expect(screenH('red_piranha')).toBeGreaterThan(screenH('piranha'));
+    const w = (s: string): number => { const b = idleBoxOf(s); return (b[2] - b[0] + 1) * (atlas.sheets[s].scale ?? atlas.scale); };
+    expect(w('red_piranha')).toBeGreaterThan(w('piranha'));
   });
 });

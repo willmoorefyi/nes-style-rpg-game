@@ -45,7 +45,7 @@ describe('bestiary model: order and numbering', () => {
     const nums = entries.map((e) => Number(e.label.slice(0, 3)));
     expect(nums).toEqual(Array.from({ length: 128 }, (_, i) => i + 1));
     for (const e of entries) expect(e.label, e.id).toBe(`${String(e.enemy.num).padStart(3, '0')} ${e.enemy.name}`);
-    // 050 Ankheg is followed by 051 Piranha (the silver kin, a red_piranha palette swap), then 052 Red Piranha
+    // 050 Ankheg is followed by 051 Piranha (the silver kin, the user's render), then 052 Red Piranha
     const ankheg = entries.findIndex((e) => e.id === 'ankheg');
     expect(entries[ankheg + 1].label).toBe('051 Piranha');
     expect(titleCount(entries[ankheg + 1], entries.length, data)).toBe('051 Piranha  51/128');

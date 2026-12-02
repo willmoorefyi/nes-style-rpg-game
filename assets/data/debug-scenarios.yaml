@@ -1183,6 +1183,17 @@
   gold: 100
   enemies: [pirate, vampire, vampire_lord, goblin, ogre]
   background: assets/backgrounds/grassland.webp
+- id: ef_user_piranha
+  name: EF-H - the user-rendered piranha (051) school beside its red kin
+  party:
+    - { class: knight, name: KNGT, level: 30, equipment: [], spells: [] }
+    - { class: ninja, name: NINJ, level: 30, equipment: [], spells: [] }
+    - { class: master, name: MSTR, level: 30, equipment: [], spells: [] }
+    - { class: red_wizard, name: RDWZ, level: 30, equipment: [], spells: [] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [piranha, piranha, piranha, red_piranha, red_piranha]
+  background: assets/backgrounds/river.webp
 - id: ef_user_fire_hydra
   name: EF-H batch 2 - user-rendered fire_hydra (tall frame), fire_lizard and black_knight beside the goblin
   party:

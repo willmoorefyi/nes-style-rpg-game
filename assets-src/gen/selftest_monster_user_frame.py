@@ -85,8 +85,9 @@ def _shipped(check: Callable[[bool, str], None]) -> None:
             have = json.loads((p.parent / f"{name}.json").read_text())
             same.append({k: v for k, v in have.items() if k != "approved"} == json.loads(json.dumps(
                 {k: v for k, v in m.items() if k != "approved"})) and U.check(have) is None)
-        check(all(same) and info.get("frame", "large") == have_m.get("frame", "large"),
-              f"EF-H B {sid}: its jsons recomputed equal (but for approved), frame {have_m.get('frame', 'large')}, "
+        size = rec.get("size", "large")           # a json without `frame` was cut in its size's own frame (piranha: small)
+        check(all(same) and info.get("frame", size) == have_m.get("frame", size),
+              f"EF-H B {sid}: its jsons recomputed equal (but for approved), frame {have_m.get('frame', size)}, "
               f"re-imported byte for byte ({same})")
     check(len(metas) >= 14, f"EF-H B: every shipped user sheet checked ({len(metas)})")
 

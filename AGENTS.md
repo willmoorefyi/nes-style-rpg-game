@@ -908,7 +908,11 @@ The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; M
   - The cutscene step `{type: music, track}` plays a track until the cutscene ends.
   - The field menu plays `menu`, and the end card plays `ending`.
   - The 11 new songs are `assets-src/audio/songs_{travel,caves,halls,heights,story}.py`.
-- **Piranha.** Bestiary 51 (NES CARIBE) is a `red_piranha` palette swap until the user's render arrives. Its pack is
+- **Piranha.** Bestiary 51 (NES CARIBE) is the user's own ChatGPT render since 2026-12-02 (EF-H:
+  `gen/user_art/piranha/`, recipe in `gen/monster_user.yaml`, a small floating sheet, rig `anim/monsters/piranha.yaml`
+  with `kneel: {source: ai}`, `monster_scale.yaml` `{scale: 2, tex: 2, smooth: [despur, edges]}`); the red_piranha
+  palette swap is gone and `monsters.yaml` has no variants left. So the silver piranha reads as the smaller kin, the
+  red piranha is shown at 2.5 (Scale2x, its sheet untouched; open for the user's veto). Its pack was
   `~/temp/ff-game/classic-gaps/piranha_pack/`.
 
 ### Boosts (pass CHT)

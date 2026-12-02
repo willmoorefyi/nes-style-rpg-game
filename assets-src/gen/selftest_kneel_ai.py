@@ -195,9 +195,9 @@ def _coverage(check) -> None:
         KT.coverage()
     from gen import kneel_ai_data as D
     n = len(D.heroes())                                # pass CB: 14 hero class files (12 + barbarian / berserker)
-    m = re.search(r"monsters (\d+)/123 \(ai (\d+), user (\d+), derived (\d+), alias (\d+)\)", out.getvalue())
+    m = re.search(r"monsters (\d+)/124 \(ai (\d+), user (\d+), derived (\d+), alias (\d+)\)", out.getvalue())
     h = re.search(rf"heroes (\d+)/{n} \(ai (\d+), user (\d+), derived (\d+), alias (\d+)\)", out.getvalue())
-    check(bool(m and h) and sum(map(int, m.groups()[1:])) == 123 and sum(map(int, h.groups()[1:])) == n,
+    check(bool(m and h) and sum(map(int, m.groups()[1:])) == 124 and sum(map(int, h.groups()[1:])) == n,
           f"coverage: G3 format with user keys ({out.getvalue().splitlines()[:1]})")
 
 

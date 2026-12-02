@@ -603,6 +603,12 @@ The adopted classic-piranha work:
 
 No art is generated.
 
+**Result (2026-12-02, branch `ef-piranha`):** the user's render (`~/temp/chatgpt enemies/piranha_battle_sprite_sheet.png`,
+576x88, idle / attack / hurt / kneel) is the approved Piranha: imported by `monster_user.py` (s = 1.0, small frame
+100x80, floating, the hurt lifted 3 px to the bottom margin; 40 -> 16 colours, mean error 16.6), its own
+`monsters.yaml` entry (`size: small`, `floating: true`, `body: swimmer`), a translation-only rig on red_piranha's
+recipe, locked; the variant is dropped. The red piranha is shown at 2.5 so it stays the bigger kin (see AGENTS.md).
+
 **The world:**
 
 - `world.py` is re-run for the overworld zone tables, then the world is **always compiled**: `build_map.py overworld`,

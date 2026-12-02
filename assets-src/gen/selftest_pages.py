@@ -104,7 +104,11 @@ EF_H = ("dark_wizard", "pirate", "vampire", "vampire_lord",
         "fire_hydra", "fire_lizard", "black_knight",   # EF-H batch 2 (fire_hydra in the tall frame, EF-H amendment A)
         "chimera", "buccaneer", "blue_dragon", "dark_fighter", "death_knight", "dragon_zombie",
         "medusa", "earth_medusa", "green_dragon",
-        "evil_eye", "white_dragon", "king_mummy", "rakshasa")   # EF-H batch 3 (chimera, blue / green_dragon, dragon_zombie, evil_eye in the tall frame)
+        "evil_eye", "white_dragon", "king_mummy", "rakshasa",   # EF-H batch 3 (chimera, blue / green_dragon, dragon_zombie, evil_eye in the tall frame)
+        "piranha")   # EF-H 2026-12-02 (the small frame, floating)
+# EF-H 2026-12-02 (int-ef2's rule, open for the user's veto): the red piranha (Gemini) at 2.5, Scale2x only, so the
+# user-rendered piranha reads as its smaller kin
+EF_KIN = {"red_piranha": 2.5}
 # int-ef2 (user ruling 2026-11-24): blue_dragon / green_dragon take tex 3 after all, the other four stay at the fallback
 EF_FALLBACK = ("shark", "hydra")   # EF-H batch 3: white_dragon at tex 2 (the user render)
 # int-ef2 (user ruling 2026-11-24, "grow the tougher enemies"): the B1 sheets off 2.5, each the smallest multiple of
@@ -138,8 +142,9 @@ def run_scale(check: Callable[[bool, str], None]) -> None:
     b3 = all(real[s]["tex"] == (1 if s in EF_FALLBACK else real[s]["scale"]) for s in EF_B3) and all(
         real[s]["smooth"] == ["despur", "edges"] for s in EF_B3)   # int-ef2 B4 round 2
     hires = sorted(s for s, v in real.items() if v["tex"] != 1)
-    check(len(set(EF_B1)) == 25 and dicts == set(EF_B1 + EF_B2 + EF_B3 + EF_F + EF_H) and b1 and b2 and b3
-          and len(hires) == 53,
+    kin = all(real[s]["scale"] == v == real[s]["tex"] and not real[s]["smooth"] for s, v in EF_KIN.items())
+    check(len(set(EF_B1)) == 25 and dicts == set(EF_B1 + EF_B2 + EF_B3 + EF_F + EF_H) | set(EF_KIN) and b1 and b2
+          and b3 and kin and len(hires) == 55,
           f"EF-B: the dict entries are B1 (22 at 2.5, EF_GROW's 3 above), B2 (despur) and B3, the two fallback "
           f"scale-3 ones at tex 1 "
           f"({len(dicts)} entries, {len(hires)} hi-res)")

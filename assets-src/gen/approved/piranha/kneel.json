@@ -1,0 +1,27 @@
+{
+  "character": "piranha",
+  "sheet": "kneel",
+  "backend": "user",
+  "source": "user_art/piranha/sheet_2026-12-02.png",
+  "sha256": "3ed60f7d3f2502d70979af8a653761ffe5f266b200c0ff1623d26d9a973fa808",
+  "recipe": "monster_user.yaml#piranha",
+  "tool": "ChatGPT (interactive)",
+  "rendered": "2026-12-02",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/classic-gaps/piranha_pack/",
+    "current_x2_sha256": "9d59518968577bd845f8a9d1f21c3dc440216535f1c5f41c0c5fd1da86c2d3fb",
+    "poses_reference_sha256": "0bbb5786b5804c64583ca6d4b171fafeb2c913de0554766510684c1f22f17132",
+    "prompt_sha256": "d03cf59c7c11cd6a28a0916238716faef56087af5ed080ee8b06b436c44b46d5"
+  },
+  "approved": "2026-12-02",
+  "grid": [
+    100,
+    80
+  ],
+  "bottom_row": 76,
+  "foot_row": 76,
+  "settings": {
+    "route": "EF-H: the user sheet's 4th pose in the idle's cell (monster_user.py)"
+  }
+}

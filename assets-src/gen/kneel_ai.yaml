@@ -474,6 +474,10 @@ sprites:
     heads: [head]
     robed: true
     weapons: [staff_r]
+  piranha:
+    fill: 0.91
+    heads: [head]
+    weapons: []
   pirate:
     fill: 0.625
     heads: [head]
