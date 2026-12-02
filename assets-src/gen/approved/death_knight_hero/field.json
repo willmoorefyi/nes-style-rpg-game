@@ -1,0 +1,100 @@
+{
+  "character": "death_knight_hero",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/death_knight_hero/field_2026-12-01.png",
+    "sha256": "7d516a0aec63f1f0ff058441ae59f13920ec02e674adbc1acf1ff25ff7329cf1"
+  },
+  "recipe": "field_user.yaml#death_knight_hero",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-01",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/death_knight_hero",
+    "poses_reference.png": "c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 14,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 13,
+    "offsets": [
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-01",
+  "approved": "2026-12-01",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

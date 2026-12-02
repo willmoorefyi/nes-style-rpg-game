@@ -5,6 +5,7 @@
  * fitting its window, its field art aliased, and surviving a save round trip.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
+import { expectFieldArt } from '../helpers/fieldArt.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { Character } from '../../src/entities/Character.js';
@@ -99,10 +100,8 @@ describe('pass CL: landsknecht / dragoon are a shallow copy of warrior / knight'
     expect(pad + 8 * LINE_HEIGHT + h * ATLAS.scale).toBeLessThanOrEqual(800);
   });
 
-  it('field art: TEMPORARY aliases landsknecht -> warrior, dragoon -> knight; 1x looks exist (D-CL10)', () => {
-    expect(FIELD.aliases).toMatchObject({ landsknecht: 'warrior', dragoon: 'knight' });
-    expect(FIELD.sheets.landsknecht).toEqual(FIELD.sheets.warrior);
-    expect(FIELD.sheets.dragoon).toEqual(FIELD.sheets.knight);
+  it('field art: its own walk sheet or the TEMPORARY stand-in (landsknecht -> warrior, dragoon -> knight); 1x looks exist (D-CL10)', () => {
+    expectFieldArt(FIELD, { landsknecht: 'warrior', dragoon: 'knight' });
     expect(LEGACY.sheets.landsknecht).toBeDefined();
     expect(LEGACY.sheets.dragoon).toBeDefined();
   });

@@ -5,6 +5,7 @@
  * fitting its window, its field art aliased, and surviving a save round trip.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
+import { expectFieldArt } from '../helpers/fieldArt.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { Character } from '../../src/entities/Character.js';
@@ -99,10 +100,8 @@ describe('pass CD-K: dark_fighter_hero / death_knight_hero are a shallow copy of
     expect(pad + 8 * LINE_HEIGHT + h * ATLAS.scale).toBeLessThanOrEqual(800);
   });
 
-  it('field art: TEMPORARY aliases dark_fighter_hero -> warrior, death_knight_hero -> knight; 1x looks exist (D-DK7)', () => {
-    expect(FIELD.aliases).toMatchObject({ dark_fighter_hero: 'warrior', death_knight_hero: 'knight' });
-    expect(FIELD.sheets.dark_fighter_hero).toEqual(FIELD.sheets.warrior);
-    expect(FIELD.sheets.death_knight_hero).toEqual(FIELD.sheets.knight);
+  it('field art: its own walk sheet or the TEMPORARY stand-in (dark_fighter_hero -> warrior, death_knight_hero -> knight); 1x looks exist (D-DK7)', () => {
+    expectFieldArt(FIELD, { dark_fighter_hero: 'warrior', death_knight_hero: 'knight' });
     expect(LEGACY.sheets.dark_fighter_hero).toBeDefined();
     expect(LEGACY.sheets.death_knight_hero).toBeDefined();
   });

@@ -1,0 +1,112 @@
+{
+  "character": "beastmaster",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/beastmaster/field_2026-12-01.png",
+    "sha256": "b2312420ca76907d0b5d25b3984dbd7207fd86ab56d90a1efa1e1a579ed16078"
+  },
+  "recipe": "field_user.yaml#beastmaster",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-01",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/beastmaster",
+    "poses_reference.png": "3b2e2857e28793bd5a8167fa6c7f974282933f538b79f801e716f7de6bfb6a5c"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "trimmed_outline": [
+      [
+        "down",
+        "step_left",
+        1
+      ],
+      [
+        "down",
+        "step_right",
+        1
+      ]
+    ]
+  },
+  "imported": "2026-12-01",
+  "approved": "2026-12-01",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}
