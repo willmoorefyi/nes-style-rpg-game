@@ -1,0 +1,100 @@
+{
+  "character": "hunter",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/hunter/field_2026-12-01.png",
+    "sha256": "96ff456bdabf9e8a6af46e1a85a8de8665023dc24bc7fedcf25b0f5905fbec52"
+  },
+  "recipe": "field_user.yaml#hunter",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-01",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/hunter",
+    "poses_reference.png": "e74c036946741c1bedf0d90a4ae2fd7a4fb7e8baac896ab2bf24428623db7720"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-01",
+  "approved": "2026-12-01",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

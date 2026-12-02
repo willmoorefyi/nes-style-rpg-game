@@ -641,3 +641,146 @@ dragoon:
   source_name: dragoon_overworld.png
   approved: "2026-12-01"
   user_review: "class walk sheet from the CFP pack; imported on request"
+druid:
+  file: user_art/druid/field_2026-12-01.png
+  sha256: bbefb9b5593b8f6328ee169d3f66a861dae9b96d8fbda8b3e792da096b21eebb
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/druid
+    poses_reference.png: 2b8f027aba52fec62a210e852dcf4cda69097f7a90cb3a94b6c9131d2f3b7c77
+  source_name: druid_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+duelist:
+  file: user_art/duelist/field_2026-12-01.png
+  sha256: adb23791c80ab20ada20e49f7eddd100e1148af85bb169f6c6e7e6abc5119b6b
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/duelist
+    poses_reference.png: 32b68927744ad1422bc8b2ec2fc752e7c84aba26f867a625d0b16bc5e53305d1
+  source_name: duelist_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+fencer:
+  file: user_art/fencer/field_2026-12-01.png
+  sha256: 7314f8eb5e0f1e9aee424a7bb18d31dd78f185eba3b753183002f5473fd84a1a
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/fencer
+    poses_reference.png: e74c036946741c1bedf0d90a4ae2fd7a4fb7e8baac896ab2bf24428623db7720
+  source_name: fencer_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+gravity_adept:
+  file: user_art/gravity_adept/field_2026-12-01.png
+  sha256: dac6ab36d7d90b7f567f0d0fd2156a5bfcb3d0b7ec9904cc4579a07fe3601860
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/gravity_adept
+    poses_reference.png: fbf90fcac92dc6958b48d7f827df95f31a762f63c93470517c7f0106bac9e68e
+  source_name: gravity_adept_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+harlequin:
+  file: user_art/harlequin/field_2026-12-01.png
+  sha256: e2e595aff11504bd44e0a3f73a991f312bccdff45748d8138b204b4c43362965
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/harlequin
+    poses_reference.png: 468318ce0fef5212345f600a8f310a814abcc542c24dbeaa6050d673e22f6122
+  source_name: harlequin_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+hunter:
+  file: user_art/hunter/field_2026-12-01.png
+  sha256: 96ff456bdabf9e8a6af46e1a85a8de8665023dc24bc7fedcf25b0f5905fbec52
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/hunter
+    poses_reference.png: e74c036946741c1bedf0d90a4ae2fd7a4fb7e8baac896ab2bf24428623db7720
+  source_name: hunter_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+jester:
+  file: user_art/jester/field_2026-12-01.png
+  sha256: 166f50aa05b2cfa60224b67c9516c653fb5a7d03266b94c102b96c5943ca5610
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/jester
+    poses_reference.png: 3b2e2857e28793bd5a8167fa6c7f974282933f538b79f801e716f7de6bfb6a5c
+  source_name: jester_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+ranger:
+  file: user_art/ranger/field_2026-12-01.png
+  sha256: 3e578bfecebbd83aaaf4d97dfa89871d48d315907b961e05e6bda36320c81f3b
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/ranger
+    poses_reference.png: 32b68927744ad1422bc8b2ec2fc752e7c84aba26f867a625d0b16bc5e53305d1
+  source_name: ranger_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+shaman:
+  file: user_art/shaman/field_2026-12-01.png
+  sha256: 367acb429541ee73cf36e1e2c81e0dc35fa031cbf46d6d883b6dd268a84aa22f
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/shaman
+    poses_reference.png: fbf90fcac92dc6958b48d7f827df95f31a762f63c93470517c7f0106bac9e68e
+  source_name: shaman_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+void_walker:
+  file: user_art/void_walker/field_2026-12-01.png
+  sha256: bbdbb0568f40eddf24575c4deb546e7f0e2b502fbeca14efbf0195d84a18be55
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/void_walker
+    poses_reference.png: 2b8f027aba52fec62a210e852dcf4cda69097f7a90cb3a94b6c9131d2f3b7c77
+  source_name: void_walker_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+witch_hunter:
+  file: user_art/witch_hunter/field_2026-12-01.png
+  sha256: a533d7f0d515998b6764116db33cd2a0032701e15039392058885ded5addc755
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-01"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/witch_hunter
+    poses_reference.png: 3b2e2857e28793bd5a8167fa6c7f974282933f538b79f801e716f7de6bfb6a5c
+  source_name: witch_hunter_overworld.png
+  approved: "2026-12-01"
+  user_review: "class walk sheet from the CFP pack; imported on request"

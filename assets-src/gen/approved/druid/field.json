@@ -1,0 +1,100 @@
+{
+  "character": "druid",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/druid/field_2026-12-01.png",
+    "sha256": "bbefb9b5593b8f6328ee169d3f66a861dae9b96d8fbda8b3e792da096b21eebb"
+  },
+  "recipe": "field_user.yaml#druid",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-01",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/druid",
+    "poses_reference.png": "2b8f027aba52fec62a210e852dcf4cda69097f7a90cb3a94b6c9131d2f3b7c77"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-01",
+  "approved": "2026-12-01",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

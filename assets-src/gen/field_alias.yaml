@@ -2,12 +2,8 @@
 # its own yet; build_assets.build_field_ai gives it its target's block in characters-ai.json (no pixel copy: the
 # atlas image is unchanged) and records the pair under `aliases`. Drop the entry when the user's field sheet
 # (3 x 3 of 48 x 96, the NPC pack format) is approved: an alias with its own approved field sheet is refused.
-hunter: thief        # temporary until the user renders the hunter's field walk sheet
-ranger: ninja        # temporary until the user renders the ranger's field walk sheet
 ronin: thief         # temporary until the user renders the ronin's field walk sheet
 samurai: ninja       # temporary until the user renders the samurai's field walk sheet
-shaman: black_mage   # temporary until the user renders the shaman's field walk sheet
-druid: black_wizard  # temporary until the user renders the druid's field walk sheet
 warlock: black_mage  # temporary until the user renders the warlock's field walk sheet
 necromancer: black_wizard # temporary until the user renders the necromancer's field walk sheet
 rune_knight: red_mage # temporary until the user renders the rune knight's field walk sheet
@@ -16,13 +12,6 @@ scholar_hero: red_mage # temporary until the user renders the scholar's field wa
 sage_hero: red_wizard  # temporary until the user renders the sage's field walk sheet
 shieldmaiden: warrior # temporary until the user renders the shieldmaiden's field walk sheet
 valkyrie: knight      # temporary until the user renders the valkyrie's field walk sheet
-fencer: thief   # temporary until the user renders the fencer's field walk sheet
-duelist: ninja   # temporary until the user renders the duelist's field walk sheet
 tinker: monk   # temporary until the user renders the tinker's field walk sheet
 machinist: master   # temporary until the user renders the machinist's field walk sheet
-witch_hunter: monk   # temporary until the user renders the witch hunter's field walk sheet
 inquisitor: master   # temporary until the user renders the inquisitor's field walk sheet
-gravity_adept: black_mage   # temporary until the user renders the gravity adept's field walk sheet
-void_walker: black_wizard   # temporary until the user renders the void walker's field walk sheet
-jester: monk   # temporary until the user renders the jester's field walk sheet
-harlequin: master   # temporary until the user renders the harlequin's field walk sheet
