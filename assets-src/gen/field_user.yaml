@@ -875,3 +875,55 @@ inquisitor:
   source_name: inquisitor_overworld.png
   approved: "2026-12-02"
   user_review: "class walk sheet from the CFP pack; imported on request"
+ronin:
+  file: user_art/ronin/field_2026-12-02.png
+  sha256: 1e2b69af096de48ca8d31af2a1f79c0ff4ee2d9e3ad74136ca40af084e427e7a
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/ronin
+    poses_reference.png: e74c036946741c1bedf0d90a4ae2fd7a4fb7e8baac896ab2bf24428623db7720
+  source_name: ronin_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+sage_hero:
+  file: user_art/sage_hero/field_2026-12-02.png
+  sha256: 795626f0100c7bac3c07390a48fbe44e9167c1665ca827a338481ec7295d4618
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/sage_hero
+    poses_reference.png: c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b
+  source_name: sage_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+samurai:
+  file: user_art/samurai/field_2026-12-02.png
+  sha256: 3012c06dc6e8f83d43fb9bd4ac10e3470334269af05d0dbb6973564e204623d8
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/samurai
+    poses_reference.png: 32b68927744ad1422bc8b2ec2fc752e7c84aba26f867a625d0b16bc5e53305d1
+  source_name: samurai_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+scholar_hero:
+  file: user_art/scholar_hero/field_2026-12-02.png
+  sha256: 09e749edd5eba57c6487d49ea0abe95d14ba47defa345dc9e345ca6d18ceaf0c
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/scholar_hero
+    poses_reference.png: c8d62b54601dd846c85971bfe2c8b1294d726815eea30da5e306e8afaadf59f5
+  source_name: scholar_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"

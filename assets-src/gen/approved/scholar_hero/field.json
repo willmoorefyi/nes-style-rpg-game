@@ -1,0 +1,100 @@
+{
+  "character": "scholar_hero",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/scholar_hero/field_2026-12-02.png",
+    "sha256": "09e749edd5eba57c6487d49ea0abe95d14ba47defa345dc9e345ca6d18ceaf0c"
+  },
+  "recipe": "field_user.yaml#scholar_hero",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-02",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/scholar_hero",
+    "poses_reference.png": "c8d62b54601dd846c85971bfe2c8b1294d726815eea30da5e306e8afaadf59f5"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-02",
+  "approved": "2026-12-02",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

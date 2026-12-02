@@ -1,0 +1,100 @@
+{
+  "character": "samurai",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/samurai/field_2026-12-02.png",
+    "sha256": "3012c06dc6e8f83d43fb9bd4ac10e3470334269af05d0dbb6973564e204623d8"
+  },
+  "recipe": "field_user.yaml#samurai",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-02",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/samurai",
+    "poses_reference.png": "32b68927744ad1422bc8b2ec2fc752e7c84aba26f867a625d0b16bc5e53305d1"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-02",
+  "approved": "2026-12-02",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}
