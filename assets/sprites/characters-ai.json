@@ -456,86 +456,82 @@
       "x": 336,
       "y": 9984
     },
-    "sky_captain": {
+    "shieldmaiden": {
       "x": 672,
+      "y": 9984
+    },
+    "sky_captain": {
+      "x": 1008,
       "y": 9984
     },
     "summoner": {
-      "x": 1008,
-      "y": 9984
+      "x": 0,
+      "y": 10368
     },
     "thief": {
-      "x": 0,
+      "x": 336,
       "y": 10368
     },
     "tinker": {
-      "x": 336,
+      "x": 672,
       "y": 10368
     },
     "townsman": {
-      "x": 672,
-      "y": 10368
-    },
-    "vendor_f": {
       "x": 1008,
       "y": 10368
     },
-    "villager": {
+    "valkyrie": {
       "x": 0,
+      "y": 10752
+    },
+    "vendor_f": {
+      "x": 336,
+      "y": 10752
+    },
+    "villager": {
+      "x": 672,
       "y": 10752
     },
     "villager_f": {
-      "x": 336,
+      "x": 1008,
       "y": 10752
     },
     "virtuoso": {
-      "x": 672,
-      "y": 10752
+      "x": 0,
+      "y": 11136
     },
     "void_walker": {
-      "x": 1008,
-      "y": 10752
+      "x": 336,
+      "y": 11136
     },
     "warlock": {
-      "x": 0,
+      "x": 672,
       "y": 11136
     },
     "warrior": {
-      "x": 336,
-      "y": 11136
-    },
-    "white_mage": {
-      "x": 672,
-      "y": 11136
-    },
-    "white_wizard": {
       "x": 1008,
       "y": 11136
     },
-    "witch_hunter": {
+    "white_mage": {
       "x": 0,
       "y": 11520
     },
-    "young_woman": {
+    "white_wizard": {
       "x": 336,
       "y": 11520
     },
-    "chest": {
+    "witch_hunter": {
       "x": 672,
       "y": 11520
     },
-    "shieldmaiden": {
-      "x": 336,
-      "y": 11136
+    "young_woman": {
+      "x": 1008,
+      "y": 11520
     },
-    "valkyrie": {
-      "x": 336,
-      "y": 6144
+    "chest": {
+      "x": 0,
+      "y": 11904
     }
   },
-  "fallbacks": {},
-  "aliases": {
-    "shieldmaiden": "warrior",
-    "valkyrie": "knight"
-  }
+  "fallbacks": {}
 }

@@ -12,7 +12,7 @@ import { parse } from 'yaml';
 type Recipe = { file: string; sha256: string; band: string; approved?: string };
 const recipes = parse(readFileSync('assets-src/gen/field_user.yaml', 'utf-8')) as Record<string, Recipe>;
 const classIds = new Set((parse(readFileSync('assets/data/classes.yaml', 'utf-8')) as { id: string }[]).map((c) => c.id));
-const aliasFile = parse(readFileSync('assets-src/gen/field_alias.yaml', 'utf-8')) as Record<string, string>;
+const aliasFile = (parse(readFileSync('assets-src/gen/field_alias.yaml', 'utf-8')) ?? {}) as Record<string, string>;   // comments only once every class has its sheet
 const atlas = JSON.parse(readFileSync('assets/sprites/characters-ai.json', 'utf-8')) as {
   sheets: Record<string, unknown>; aliases?: Record<string, string> };
 const CLASS_SHEETS = Object.keys(recipes).filter((id) => classIds.has(id));

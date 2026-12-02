@@ -927,3 +927,29 @@ scholar_hero:
   source_name: scholar_overworld.png
   approved: "2026-12-02"
   user_review: "class walk sheet from the CFP pack; imported on request"
+shieldmaiden:
+  file: user_art/shieldmaiden/field_2026-12-02.png
+  sha256: 4037cfc9477b3745aa264472524d563386bc92db0799260c18225ce57c405ef6
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/shieldmaiden
+    poses_reference.png: c773013826ee9fb88a6a0dc18679e5fff848a3f77500f116a8d8b9d3e9831dd5
+  source_name: shieldmaiden_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+valkyrie:
+  file: user_art/valkyrie/field_2026-12-02.png
+  sha256: 2800e02c34db8450be54820cde8951c9d6cf20b51a14d0bf38752953080108db
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/valkyrie
+    poses_reference.png: c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b
+  source_name: valkyrie_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
