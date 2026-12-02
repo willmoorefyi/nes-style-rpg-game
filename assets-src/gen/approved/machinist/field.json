@@ -1,0 +1,100 @@
+{
+  "character": "machinist",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/machinist/field_2026-12-02.png",
+    "sha256": "e86eb121e158209c5f3e300d347ddaeb11297b55d4e4739bebf9c80bafdaed88"
+  },
+  "recipe": "field_user.yaml#machinist",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-02",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/machinist",
+    "poses_reference.png": "468318ce0fef5212345f600a8f310a814abcc542c24dbeaa6050d673e22f6122"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-02",
+  "approved": "2026-12-02",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

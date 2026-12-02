@@ -1,0 +1,100 @@
+{
+  "character": "mystic_warrior",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/mystic_warrior/field_2026-12-02.png",
+    "sha256": "ee52b06ac2a1cade376c60fb19fb041c2a42ae8bbbfebeffff2a67cc9572cf31"
+  },
+  "recipe": "field_user.yaml#mystic_warrior",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-02",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/mystic_warrior",
+    "poses_reference.png": "c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-02",
+  "approved": "2026-12-02",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

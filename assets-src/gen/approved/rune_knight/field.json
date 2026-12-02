@@ -1,0 +1,100 @@
+{
+  "character": "rune_knight",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/rune_knight/field_2026-12-02.png",
+    "sha256": "09f325ec65f3d7d6dfa7aa647e21096a79a0d864832d7b4884c1527310f089eb"
+  },
+  "recipe": "field_user.yaml#rune_knight",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-02",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/class_field_packs/rune_knight",
+    "poses_reference.png": "c8d62b54601dd846c85971bfe2c8b1294d726815eea30da5e306e8afaadf59f5"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-02",
+  "approved": "2026-12-02",
+  "user_review": "class walk sheet from the CFP pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

@@ -280,273 +280,266 @@
       "x": 336,
       "y": 5760
     },
-    "jester": {
+    "inquisitor": {
       "x": 672,
+      "y": 5760
+    },
+    "jester": {
+      "x": 1008,
       "y": 5760
     },
     "king": {
-      "x": 1008,
-      "y": 5760
+      "x": 0,
+      "y": 6144
     },
     "knight": {
-      "x": 0,
+      "x": 336,
       "y": 6144
     },
     "labourer": {
-      "x": 336,
+      "x": 672,
       "y": 6144
     },
     "landsknecht": {
-      "x": 672,
+      "x": 1008,
       "y": 6144
     },
     "legionnaire": {
-      "x": 1008,
-      "y": 6144
+      "x": 0,
+      "y": 6528
     },
     "luf_citizen_f": {
-      "x": 0,
+      "x": 336,
       "y": 6528
     },
     "luf_citizen_m": {
-      "x": 336,
+      "x": 672,
       "y": 6528
     },
     "luf_senator": {
-      "x": 672,
-      "y": 6528
-    },
-    "mage": {
       "x": 1008,
       "y": 6528
-    },
-    "master": {
-      "x": 0,
-      "y": 6912
-    },
-    "merchant": {
-      "x": 336,
-      "y": 6912
-    },
-    "mermaid": {
-      "x": 672,
-      "y": 6912
-    },
-    "monk": {
-      "x": 1008,
-      "y": 6912
-    },
-    "ninja": {
-      "x": 0,
-      "y": 7296
-    },
-    "old_man": {
-      "x": 336,
-      "y": 7296
-    },
-    "old_woman": {
-      "x": 672,
-      "y": 7296
-    },
-    "paladin": {
-      "x": 1008,
-      "y": 7296
-    },
-    "pilgrim": {
-      "x": 0,
-      "y": 7680
-    },
-    "pirate_crew": {
-      "x": 336,
-      "y": 7680
-    },
-    "plague_doctor": {
-      "x": 672,
-      "y": 7680
-    },
-    "princess": {
-      "x": 1008,
-      "y": 7680
-    },
-    "ranger": {
-      "x": 0,
-      "y": 8064
-    },
-    "red_mage": {
-      "x": 336,
-      "y": 8064
-    },
-    "red_wizard": {
-      "x": 672,
-      "y": 8064
-    },
-    "rifleman": {
-      "x": 1008,
-      "y": 8064
-    },
-    "robot_ancient": {
-      "x": 0,
-      "y": 8448
-    },
-    "robot_sentry": {
-      "x": 336,
-      "y": 8448
-    },
-    "sage_earth": {
-      "x": 672,
-      "y": 8448
-    },
-    "sage_flame": {
-      "x": 1008,
-      "y": 8448
-    },
-    "sage_star": {
-      "x": 0,
-      "y": 8832
-    },
-    "sailor": {
-      "x": 336,
-      "y": 8832
-    },
-    "scholar": {
-      "x": 672,
-      "y": 8832
-    },
-    "sea_captain": {
-      "x": 1008,
-      "y": 8832
-    },
-    "shaman": {
-      "x": 0,
-      "y": 9216
-    },
-    "sky_captain": {
-      "x": 336,
-      "y": 9216
-    },
-    "summoner": {
-      "x": 672,
-      "y": 9216
-    },
-    "thief": {
-      "x": 1008,
-      "y": 9216
-    },
-    "townsman": {
-      "x": 0,
-      "y": 9600
-    },
-    "vendor_f": {
-      "x": 336,
-      "y": 9600
-    },
-    "villager": {
-      "x": 672,
-      "y": 9600
-    },
-    "villager_f": {
-      "x": 1008,
-      "y": 9600
-    },
-    "virtuoso": {
-      "x": 0,
-      "y": 9984
-    },
-    "void_walker": {
-      "x": 336,
-      "y": 9984
-    },
-    "warrior": {
-      "x": 672,
-      "y": 9984
-    },
-    "white_mage": {
-      "x": 1008,
-      "y": 9984
-    },
-    "white_wizard": {
-      "x": 0,
-      "y": 10368
-    },
-    "witch_hunter": {
-      "x": 336,
-      "y": 10368
-    },
-    "young_woman": {
-      "x": 672,
-      "y": 10368
-    },
-    "chest": {
-      "x": 1008,
-      "y": 10368
-    },
-    "inquisitor": {
-      "x": 0,
-      "y": 6912
     },
     "machinist": {
       "x": 0,
       "y": 6912
     },
-    "mystic_warrior": {
-      "x": 672,
-      "y": 8064
-    },
-    "necromancer": {
-      "x": 0,
-      "y": 1152
-    },
-    "ronin": {
-      "x": 1008,
-      "y": 9216
-    },
-    "rune_knight": {
+    "mage": {
       "x": 336,
-      "y": 8064
+      "y": 6912
     },
-    "sage_hero": {
+    "master": {
       "x": 672,
-      "y": 8064
+      "y": 6912
     },
-    "samurai": {
-      "x": 0,
-      "y": 7296
-    },
-    "scholar_hero": {
-      "x": 336,
-      "y": 8064
-    },
-    "shieldmaiden": {
-      "x": 672,
-      "y": 9984
-    },
-    "tinker": {
+    "merchant": {
       "x": 1008,
       "y": 6912
     },
-    "valkyrie": {
+    "mermaid": {
       "x": 0,
-      "y": 6144
+      "y": 7296
+    },
+    "monk": {
+      "x": 336,
+      "y": 7296
+    },
+    "mystic_warrior": {
+      "x": 672,
+      "y": 7296
+    },
+    "necromancer": {
+      "x": 1008,
+      "y": 7296
+    },
+    "ninja": {
+      "x": 0,
+      "y": 7680
+    },
+    "old_man": {
+      "x": 336,
+      "y": 7680
+    },
+    "old_woman": {
+      "x": 672,
+      "y": 7680
+    },
+    "paladin": {
+      "x": 1008,
+      "y": 7680
+    },
+    "pilgrim": {
+      "x": 0,
+      "y": 8064
+    },
+    "pirate_crew": {
+      "x": 336,
+      "y": 8064
+    },
+    "plague_doctor": {
+      "x": 672,
+      "y": 8064
+    },
+    "princess": {
+      "x": 1008,
+      "y": 8064
+    },
+    "ranger": {
+      "x": 0,
+      "y": 8448
+    },
+    "red_mage": {
+      "x": 336,
+      "y": 8448
+    },
+    "red_wizard": {
+      "x": 672,
+      "y": 8448
+    },
+    "rifleman": {
+      "x": 1008,
+      "y": 8448
+    },
+    "robot_ancient": {
+      "x": 0,
+      "y": 8832
+    },
+    "robot_sentry": {
+      "x": 336,
+      "y": 8832
+    },
+    "rune_knight": {
+      "x": 672,
+      "y": 8832
+    },
+    "sage_earth": {
+      "x": 1008,
+      "y": 8832
+    },
+    "sage_flame": {
+      "x": 0,
+      "y": 9216
+    },
+    "sage_star": {
+      "x": 336,
+      "y": 9216
+    },
+    "sailor": {
+      "x": 672,
+      "y": 9216
+    },
+    "scholar": {
+      "x": 1008,
+      "y": 9216
+    },
+    "sea_captain": {
+      "x": 0,
+      "y": 9600
+    },
+    "shaman": {
+      "x": 336,
+      "y": 9600
+    },
+    "sky_captain": {
+      "x": 672,
+      "y": 9600
+    },
+    "summoner": {
+      "x": 1008,
+      "y": 9600
+    },
+    "thief": {
+      "x": 0,
+      "y": 9984
+    },
+    "tinker": {
+      "x": 336,
+      "y": 9984
+    },
+    "townsman": {
+      "x": 672,
+      "y": 9984
+    },
+    "vendor_f": {
+      "x": 1008,
+      "y": 9984
+    },
+    "villager": {
+      "x": 0,
+      "y": 10368
+    },
+    "villager_f": {
+      "x": 336,
+      "y": 10368
+    },
+    "virtuoso": {
+      "x": 672,
+      "y": 10368
+    },
+    "void_walker": {
+      "x": 1008,
+      "y": 10368
     },
     "warlock": {
+      "x": 0,
+      "y": 10752
+    },
+    "warrior": {
+      "x": 336,
+      "y": 10752
+    },
+    "white_mage": {
+      "x": 672,
+      "y": 10752
+    },
+    "white_wizard": {
       "x": 1008,
-      "y": 768
+      "y": 10752
+    },
+    "witch_hunter": {
+      "x": 0,
+      "y": 11136
+    },
+    "young_woman": {
+      "x": 336,
+      "y": 11136
+    },
+    "chest": {
+      "x": 672,
+      "y": 11136
+    },
+    "ronin": {
+      "x": 0,
+      "y": 9984
+    },
+    "sage_hero": {
+      "x": 672,
+      "y": 8448
+    },
+    "samurai": {
+      "x": 0,
+      "y": 7680
+    },
+    "scholar_hero": {
+      "x": 336,
+      "y": 8448
+    },
+    "shieldmaiden": {
+      "x": 336,
+      "y": 10752
+    },
+    "valkyrie": {
+      "x": 336,
+      "y": 6144
     }
   },
   "fallbacks": {},
   "aliases": {
-    "inquisitor": "master",
-    "machinist": "master",
-    "mystic_warrior": "red_wizard",
-    "necromancer": "black_wizard",
     "ronin": "thief",
-    "rune_knight": "red_mage",
     "sage_hero": "red_wizard",
     "samurai": "ninja",
     "scholar_hero": "red_mage",
     "shieldmaiden": "warrior",
-    "tinker": "monk",
-    "valkyrie": "knight",
-    "warlock": "black_mage"
+    "valkyrie": "knight"
   }
 }

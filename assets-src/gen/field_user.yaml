@@ -784,3 +784,94 @@ witch_hunter:
   source_name: witch_hunter_overworld.png
   approved: "2026-12-01"
   user_review: "class walk sheet from the CFP pack; imported on request"
+machinist:
+  file: user_art/machinist/field_2026-12-02.png
+  sha256: e86eb121e158209c5f3e300d347ddaeb11297b55d4e4739bebf9c80bafdaed88
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/machinist
+    poses_reference.png: 468318ce0fef5212345f600a8f310a814abcc542c24dbeaa6050d673e22f6122
+  source_name: machinist_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+mystic_warrior:
+  file: user_art/mystic_warrior/field_2026-12-02.png
+  sha256: ee52b06ac2a1cade376c60fb19fb041c2a42ae8bbbfebeffff2a67cc9572cf31
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/mystic_warrior
+    poses_reference.png: c07d8c865745be60c26b424d2168568f797cc9f5a864dcdb943ce57923258f8b
+  source_name: mystic_warrior_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+necromancer:
+  file: user_art/necromancer/field_2026-12-02.png
+  sha256: 56a41eeb75ea2119353800eb8e7d1b706093156b22d35bc0e48afd32e3af532f
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/necromancer
+    poses_reference.png: 2b8f027aba52fec62a210e852dcf4cda69097f7a90cb3a94b6c9131d2f3b7c77
+  source_name: necromancer_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+rune_knight:
+  file: user_art/rune_knight/field_2026-12-02.png
+  sha256: 09f325ec65f3d7d6dfa7aa647e21096a79a0d864832d7b4884c1527310f089eb
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/rune_knight
+    poses_reference.png: c8d62b54601dd846c85971bfe2c8b1294d726815eea30da5e306e8afaadf59f5
+  source_name: rune_knight_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+tinker:
+  file: user_art/tinker/field_2026-12-02.png
+  sha256: 556d8fb4b7bc06835ff7bceb519eddccbec810335ed19f5ad3d2aff91027a857
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/tinker
+    poses_reference.png: 3b2e2857e28793bd5a8167fa6c7f974282933f538b79f801e716f7de6bfb6a5c
+  source_name: tinker_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+warlock:
+  file: user_art/warlock/field_2026-12-02.png
+  sha256: 9fad6372c31eb139d070e38055ad2e86570ce6d38bd69a4c601c61a801f5fa82
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/warlock
+    poses_reference.png: fbf90fcac92dc6958b48d7f827df95f31a762f63c93470517c7f0106bac9e68e
+  source_name: warlock_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"
+inquisitor:
+  file: user_art/inquisitor/field_2026-12-02.png
+  sha256: 55a3a82fae68f45606cdad834474af9b0fb9f9e7784cfa1713f0f576d4384c34
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-02"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/class_field_packs/inquisitor
+    poses_reference.png: 468318ce0fef5212345f600a8f310a814abcc542c24dbeaa6050d673e22f6122
+  source_name: inquisitor_overworld.png
+  approved: "2026-12-02"
+  user_review: "class walk sheet from the CFP pack; imported on request"

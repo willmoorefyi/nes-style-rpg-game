@@ -4,14 +4,7 @@
 # (3 x 3 of 48 x 96, the NPC pack format) is approved: an alias with its own approved field sheet is refused.
 ronin: thief         # temporary until the user renders the ronin's field walk sheet
 samurai: ninja       # temporary until the user renders the samurai's field walk sheet
-warlock: black_mage  # temporary until the user renders the warlock's field walk sheet
-necromancer: black_wizard # temporary until the user renders the necromancer's field walk sheet
-rune_knight: red_mage # temporary until the user renders the rune knight's field walk sheet
-mystic_warrior: red_wizard # temporary until the user renders the mystic warrior's field walk sheet
 scholar_hero: red_mage # temporary until the user renders the scholar's field walk sheet
 sage_hero: red_wizard  # temporary until the user renders the sage's field walk sheet
 shieldmaiden: warrior # temporary until the user renders the shieldmaiden's field walk sheet
 valkyrie: knight      # temporary until the user renders the valkyrie's field walk sheet
-tinker: monk   # temporary until the user renders the tinker's field walk sheet
-machinist: master   # temporary until the user renders the machinist's field walk sheet
-inquisitor: master   # temporary until the user renders the inquisitor's field walk sheet
