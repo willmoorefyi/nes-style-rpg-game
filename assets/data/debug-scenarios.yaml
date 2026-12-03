@@ -474,6 +474,17 @@
   items: { mystic_key: 1 }
   gold: 100
   enemies: []
+- id: pt3_keep_ruin
+  name: KEEP - Western Keep 2F, the ruined throne room (the false king on his throne)
+  mode: field
+  map: western-keep-2f
+  spawn: [16, 13]
+  flags: [MARSH_GUARD_DEFEATED]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: pt3_dwarf_strongroom_key
   name: PT3 - Dwarf strongroom, with the Mystic Key
   mode: field

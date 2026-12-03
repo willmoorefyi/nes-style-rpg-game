@@ -20,14 +20,14 @@ entrances:
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 1,
-  1, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8,
+  1, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8,
   8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1,
-  8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1,
-  1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1,
-  1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 8,
-  8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1,
-  1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1,
+  8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1,
+  1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1,
+  1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 8,
+  8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1,
+  1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1,
   1, 1, 1, 1, 1, 1, 8, 1, 8, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
@@ -67,22 +67,6 @@ npcs:
   showIf: ELF_O_CROWN_GIVEN
   hideIf: ASTOS_DEFEATED
   dialog: [The crowned figure's eyes have gone black from lid to lid., 'Astos: You brought my crown home. Now kneel, and let me see how loyal subjects die.']
-- id: mirror_king
-  sprite: king
-  tint: '#cfd8e8'
-  x: 20
-  y: 7
-  hideIf: ASTOS_DEFEATED
-  dialog: [The second king lifts his hand a breath after you lift yours., 'It is a pane of old elven glass, set in a throne. There is no one in it.']
-- id: page_ilse
-  sprite: villager_f
-  tint: '#c7b28f'
-  x: 16
-  y: 20
-  dialog:
-  - condition: ASTOS_DEFEATED
-    text: [The stone sentinels are only stone now. I swept the ash from the dais myself.]
-  - text: [The king sits on the left throne. The right one only copies him., He says the stone sentinels on the plinths are loyal. I think they are listening.]
 transitions:
 - {x: 3, y: 20, targetMap: western-keep-1f, targetEntrance: up}
 - {x: 4, y: 20, targetMap: western-keep-1f, targetEntrance: up}
@@ -94,7 +78,7 @@ name: Western Keep 2F
 music: dungeon
 encounterChance: 0
 encounters: []
-battleBackgrounds: {default: palace}
+battleBackgrounds: {default: abandoned_castle}
 canSave: false
 scriptedEncounters:
 - x: 14
@@ -105,27 +89,16 @@ scriptedEncounters:
   requiredFlags: [MARSH_GUARD_DEFEATED, ELF_O_CROWN_GIVEN]
   isBoss: true
   postVictoryCutscene: elf_astos_unmasked
-  message: 'His face runs like wet wax, and the stone sentinels on the plinths stir and spread wings. Astos: The crown, and the keep, and now your lives. A fair trade!'
+  message: 'His face runs like wet wax, and the stone gargoyles on the plinths stir and spread wings. Astos: The crown, and the keep, and now your lives. A fair trade!'
 keyItemGates:
 - {x: 4, y: 5, requiredItem: mystic_key, permanent: false, message: 'An iron door shuts the niche. Its lock is of a curious make, finer than the keep''s.'}
 - {x: 29, y: 5, requiredItem: mystic_key, permanent: false, message: 'An iron door shuts the niche. Its lock is of a curious make, finer than the keep''s.'}
+inspect:
+- x: 20
+  y: 6
+  text: ['A second throne, cold grey stone. Its velvet has rotted to threads and its back is split.', The dust on the seat lies unbroken. No one has sat here in an age.]
 exit: {map: overworld, entrance: elf_keep}
 ambient:
-- kind: flame
-  x: 31
-  y: 5
-  ox: 24
-  oy: 21
-  style: fire
-  glow: 26
-  foot: 6
-  mask:
-    dx: -10
-    dy: -11
-    rows: ['.........11.........', '.........11.........', '.........11.........', '.........11.........', '..........1.........', '....................', '....................', '....................',
-      .1................11, 11................11, 11................11, 1..................1, '....................', '....................', '....................', '....................', '....................',
-      '....................', '..........1.........', '....................', '....................', '..........11........']
-    tongue: true
 - kind: flame
   x: 22
   y: 4
@@ -149,20 +122,6 @@ ambient:
   style: fire
   glow: 40
   foot: 3
-  mask:
-    dx: -7
-    dy: -10
-    rows: ['......1.......', '......1.......', '.......13.....', '.......113....', '......1111....', '.....11113....', '....11113.....', '...111313.....', '...113311.....', ..311.3111...., '...33.3111....',
-      ..133.3331...., ..133..3331..., .1333..33311.., 1133....3331.., 133......333.., 333......3331., '..............', '..............', '.............1']
-    tongue: true
-- kind: flame
-  x: 8
-  y: 12
-  ox: 24
-  oy: 16
-  style: fire
-  glow: 40
-  foot: 12
   mask:
     dx: -7
     dy: -10

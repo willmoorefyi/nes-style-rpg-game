@@ -91,20 +91,20 @@ describe('P1-1-06 and P3-07: gifts use the shared pickup line as their own messa
   });
 });
 
-describe('P1-1-07: the Western Keep 1F courtiers match the empty throne before the Marsh Cave', () => {
-  it.each(['gate_warden', 'courtier_vell', 'guard_sorrel'])('%s', (id) => {
-    const before = say('western-keep-1f', id);
-    const seated = say('western-keep-1f', id, 'MARSH_GUARD_DEFEATED');
-    const after = say('western-keep-1f', id, 'MARSH_GUARD_DEFEATED', 'ASTOS_DEFEATED');
-    expect(before).not.toBe(seated);
-    expect(before).not.toMatch(/not left his chair|laughing|laughter/);
-    expect(seated).not.toBe(after);
+// P1-1-07 checked the 1F courtiers' lines against the empty throne. KEEP (playtest 2026-12-03): the Western Keep is
+// a ruin whose only residents are Astos (and, to come, bats), so the courtiers are gone; the empty throne is still
+// shown: no one sits it before the Marsh Cave's guard falls.
+describe('P1-1-07 / KEEP: the Western Keep is a ruin, its throne empty before the Marsh Cave', () => {
+  it('1F holds no one but its chests; 2F only its chests, the false king and Astos', () => {
+    const people = (map: string) => npcs(map).filter((n) => !n.chestItem).map((n) => n.id).sort();
+    expect(people('western-keep-1f')).toEqual([]);
+    expect(people('western-keep-2f')).toEqual(['astos', 'false_king']);
   });
 
-  it('the seated king is still the one the 1F lines describe, and the empty throne is acknowledged', () => {
-    expect(say('western-keep-1f', 'gate_warden')).toMatch(/chair empty/);
-    expect(say('western-keep-1f', 'gate_warden', 'MARSH_GUARD_DEFEATED')).toMatch(/not left his chair/);
-    expect(say('western-keep-1f', 'courtier_vell', 'MARSH_GUARD_DEFEATED')).toMatch(/without it/);
+  it('the false king sits the throne only once the Marsh Cave guard has fallen', () => {
+    const king = npcs('western-keep-2f').find((n) => n.id === 'false_king')!;
+    expect(king.showIf).toBe('MARSH_GUARD_DEFEATED');
+    expect(say('western-keep-2f', 'false_king', 'MARSH_GUARD_DEFEATED')).toMatch(/crown/);
   });
 });
 

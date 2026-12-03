@@ -2,18 +2,33 @@
 
   python3 -I assets-src/tools/layouts/elf/keep.py && python3 -I assets-src/tools/build_map.py western-keep-1f western-keep-2f
 
-  western-keep-1f  the courtyard between two wings; a hall of mirrors across the north joins the wings' stair rooms,
-                   so 1F is one loop (courtyard, west wing, mirror hall, east wing); two dead-end store passages;
-                   the grand stair in the courtyard's north wall climbs straight to the throne room (pass S1)
-  western-keep-2f  the false king's throne room between two galleries, each reached by its own stair from 1F; two
-                   thrones, two kings: one is the real false king, the other his reflection
+  western-keep-1f  the courtyard between two wings; a long hall across the north joins the wings' stair rooms, so 1F
+                   is one loop (courtyard, west wing, long hall, east wing); two dead-end store passages; the grand
+                   stair in the courtyard's north wall climbs straight to the throne room (pass S1)
+  western-keep-2f  the throne room between two galleries, each reached by its own stair from 1F; the false king on the
+                   one whole throne, the second throne beside it broken and empty
+
+KEEP (playtest 2026-12-03, "the western keep is a ruined castle where the only residents are bats and Astos
+himself"): the keep is a ruin. No courtier, guard, steward or page lives here any more (the six 1F / 2F residents and
+the mirror king are gone); its only people are the false king and Astos (one NPC each, on one cell: the boss set-up
+below). The floors are cracked and dim, heaped with fallen masonry (`%`, the warm temple rubble), the pillars broken
+and toppled, the furniture tipped over, the walls hung with cobwebs and chains; the torches are dead but by the
+throne. The walkable layout, the routes, the stairs, the four chests and the two Mystic Key niches are as they were
+(the travel figures of ff1-travel.yaml's `western_keep` stay in window): the rubble is walkable floor, and every
+blocking piece stands off the ways, in corners and against walls.
+
+Bats (to come: the user will render a bat field sheet; no bat sprite exists yet, so nothing here names one): they
+will hang in 2-4 spots, the courtyard (about (20, 19) on 1F), the long hall (about (18, 8)) and the two 2F galleries
+(about (4, 12) and (29, 12)).
 
 Pass S1 (S1-4a, docs/STEPS_FF1_PLAN.md 4.2): FF1's keep has no random battles (chance 0), and its story route (gate
 to the king) is about 23 steps: the grand stair gives that route; the wings, galleries and chests stay for the clear.
 
 The false king asks for the crown from the Marsh Cave (he is on his throne once the Marsh Cave's guard has fallen).
 His cutscene `elf_o_crown_taken` takes it, pays the party off with an Ether and sets ELF_O_CROWN_GIVEN; then Astos
-stands in his place, and talking to him starts the fight (astos and his three gargoyle sentinels). His postVictoryCutscene `elf_astos_unmasked` gives the crystal eye (D-W14).
+stands in his place, and talking to him starts the fight (astos and his three gargoyle sentinels). His
+postVictoryCutscene `elf_astos_unmasked` gives the crystal eye (D-W14) and points to Matoya (the herb chain, PT3-B4;
+the pointer was a 1F courtier's line before KEEP).
 """
 from __future__ import annotations
 
@@ -23,22 +38,27 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import Room as BaseRoom  # noqa: E402
 
-KITS = ["castle", "interior", "town"]
-MATS = {"floor_stone": {"from": "ar_marble", "shade": 0.78}, "in_wall_face": {"from": "castle_wall_in", "shade": 0.8},
-        "in_wall_top": {"from": "slate", "shade": 0.42}, "floor": {"from": "floor", "shade": 0.7}}
-TRIM = [120, 150, 110]                        # tarnished elven green-gold
-LEGEND = "legend: W wall top  F wall face  - flagstone  _ wood floor  + mirror-hall runner  % rubble"
-NOTE = ("Concept: an elven border keep taken by a dark elf in the king's shape, whose courtiers half-know it.\n"
-        "Distinct: a hall of mirrors that loops the two wings together; twin stairs that each reach their own "
-        "gallery; a throne room with two thrones and two kings, one of them a reflection; gargoyle sentinels on "
-        "the dais that wake with the false king.\n"
+KITS = ["castle", "interior", "town", "temple"]          # temple: the broken pillars and the fallen columns
+# KEEP: a ruin's materials: the flags cracked, moss in the joints, the wood floors rotten, the runners faded, the walls
+# grimed, fallen masonry `%`
+MATS = {"floor_stone": {"from": "ar_temple_floor", "shade": 0.78, "sat": 0.7},
+        "in_wall_face": {"from": "castle_wall_in", "shade": 0.56, "sat": 0.7},
+        "in_wall_top": {"from": "slate", "shade": 0.36}, "floor": {"from": "ar_wood_floor", "shade": 0.5, "sat": 0.6},
+        "carpet": {"from": "carpet", "shade": 0.5, "sat": 0.55},
+        "rubble": {"from": "ar_temple_rubble", "shade": 0.66, "sat": 0.6}}
+TRIM = [92, 104, 84]                          # tarnished elven green-gold, gone dull
+LEGEND = "legend: W wall top  F wall face  - flagstone  _ wood floor  + faded runner  % fallen masonry (walkable)"
+NOTE = ("Concept: an elven border keep fallen to ruin, taken by a dark elf who sits its one whole throne in the "
+        "king's shape; bats and dust are its only other tenants.\n"
+        "Distinct: a long hall that loops the two wings together; twin stairs that each reach their own gallery; a "
+        "throne room with a whole throne and a broken one; gargoyle sentinels on the plinths that wake with the "
+        "false king.\n"
         "Topology: 1F -> 2F (twin stairs from the two wings, so 1F's loop closes through 2F too; the grand stair "
         "from the courtyard to the throne room) -> 2F boss.")
 # pass S1 (S1-4a, user ruling D-S2 2026-11-28): FF1's keep has no random battles, chance 0
-QUIET = {"encounterChance": 0, "encounters": [], "battleBackgrounds": {"default": "palace"},
+QUIET = {"encounterChance": 0, "encounters": [], "battleBackgrounds": {"default": "abandoned_castle"},
          "no_static_chokepoints": True, "no_unreachable_walkable": True}
 EXIT = {"map": "overworld", "entrance": "elf_keep"}
-SUSPECT = "ASTOS_DEFEATED"
 
 
 class Room(BaseRoom):
@@ -47,32 +67,38 @@ class Room(BaseRoom):
                              legend=LEGEND, music="dungeon", extra={"exit": EXIT, **(extra or {})})
 
 
-def talk(before: list[str], after: list[str], away: list[str] | None = None) -> list[dict]:
-    """A courtier's lines: `after` once the false king has fallen; `before` once he sits the throne (the marsh guard
-    is down and the crown is on its way); `away` (the default) while the throne is still empty."""
-    lines = [{"condition": SUSPECT, "text": after}]
-    if away:
-        lines += [{"condition": "MARSH_GUARD_DEFEATED", "text": before}, {"text": away}]
-    else:
-        lines.append({"text": before})
-    return lines
-
-
 def chest(cid: str, item: str, label: str, x: int, y: int) -> dict:
     return {"id": f"chest_{cid}", "sprite": "chest", "x": x, "y": y, "chestItem": item,
             "chestFlag": f"CHEST_ELF_O_{cid.upper()}", "dialog": [f"You found {label}!"]}
 
 
-# ════════════════════════════ 1F: courtyard, wings, the hall of mirrors ════════════════════════════
+def rubble(g, cells, keep=()) -> None:
+    """Fallen masonry (`%`, walkable) on the floor cells of `cells`, never on `keep` (stair feet, chests)."""
+    for x, y in cells:
+        if (x, y) not in keep and g[x, y] in "-_+":
+            g.set(x, y, "%")
+
+
+def broken_pillar(room, x, y) -> None:
+    """A pillar snapped at mid-height (the temple's broken column, 1x2, in the keep's pale stone)."""
+    room.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], x, y, style="pale_stone", collide="alpha")
+
+
+def fallen(room, x, y) -> None:
+    """A toppled column lying east-west over two floor cells (blocks both)."""
+    room.deco([["fallen_l", "fallen_r"]], x, y, style="pale_stone")
+
+
+# ════════════════════════════ 1F: courtyard, wings, the long hall ════════════════════════════
 f1 = Room("western-keep-1f", "Western Keep 1F", 36, 31)
 g = f1.g
-g.carve(11, 6, 24, 9, "+")               # the hall of mirrors (north), a runner down its length
+g.carve(11, 6, 24, 9, "+")               # the long hall (north), a faded runner down its length
 g.carve(2, 6, 9, 11)                     # the west stair room
 g.carve(26, 6, 33, 11)                   # the east stair room
-g.carve(10, 7, 10, 8, "+")               # mirror hall <-> west stair room
-g.carve(25, 7, 25, 8, "+")               # mirror hall <-> east stair room
-g.carve(2, 14, 9, 23, "_")               # the west wing: the guard hall
-g.carve(26, 14, 33, 23)                  # the east wing: the chapel
+g.carve(10, 7, 10, 8, "+")               # long hall <-> west stair room
+g.carve(25, 7, 25, 8, "+")               # long hall <-> east stair room
+g.carve(2, 14, 9, 23, "_")               # the west wing: the old guard hall
+g.carve(26, 14, 33, 23)                  # the east wing: the old chapel
 g.carve(5, 12, 6, 13)                    # west stair room <-> guard hall
 g.carve(29, 12, 30, 13)                  # east stair room <-> chapel
 g.carve(12, 14, 23, 23)                  # the courtyard
@@ -82,65 +108,42 @@ g.carve(16, 24, 19, 28)                  # the gatehouse passage
 g.carve(17, 29, 18, 30)                  # the gate, out to the moor
 g.carve(3, 24, 3, 27, "_")               # the west store passage (a dead end)
 g.carve(32, 24, 32, 27)                  # the east store passage (a dead end)
-for x, y in [(14, 15), (15, 15), (21, 21), (20, 22), (13, 22), (22, 16)]:
-    g.set(x, y, "%")                     # the courtyard's broken flags
+KEEP1 = {(4, 5), (5, 5), (30, 5), (31, 5), (15, 13), (16, 13), (15, 14), (17, 28), (3, 27), (32, 27)}
+# the fallen masonry: heaps along the walls, under the broken pillars and where the runner has torn
+rubble(g, [(14, 15), (15, 15), (13, 16), (21, 21), (20, 22), (21, 22), (13, 22), (14, 22), (22, 16), (22, 15),
+           (12, 17), (12, 18), (23, 19), (23, 20), (16, 24), (19, 24), (19, 25), (16, 28), (19, 28),
+           (11, 6), (12, 6), (24, 6), (24, 9), (23, 9), (17, 9), (18, 9),
+           (2, 6), (3, 6), (2, 7), (9, 11), (8, 11), (33, 6), (33, 7), (26, 11), (27, 11),
+           (2, 15), (2, 16), (9, 20), (9, 21), (4, 23), (33, 15), (33, 16), (26, 19), (26, 20), (31, 23),
+           (15, 7), (16, 7), (16, 8), (20, 6), (21, 6), (21, 7), (22, 14), (12, 23), (13, 23), (33, 10), (2, 11)], KEEP1)
 g.faces(2)
 f1.stairs_up(4, 4, "western-keep-2f", "arrival")          # the west wing's stair
 f1.stairs_up(30, 4, "western-keep-2f", "arrival_east")    # the east wing's stair
 f1.stairs_up(15, 12, "western-keep-2f", "arrival_centre")  # the grand stair, straight up to the throne room
 f1.transitions += [{"x": x, "y": 30, "targetMap": "overworld", "targetEntrance": "elf_keep"} for x in (17, 18)]
-for x in (12, 15, 18, 21, 24):           # the mirrors: tall panes between banners on the hall's north face
+for x in (12, 18, 24):                   # the hall's tall windows, the panes between them long gone to cobwebs
     f1.wall([["arch_window_top"], ["arch_window_bottom"]], x, 4)
-for x in (14, 20):
-    f1.wall([["banner"]], x, 4)
-for x in (13, 23):
-    f1.wall([["torch"]], x, 4)
-for (x, y) in [(12, 14), (23, 14), (12, 22), (23, 22)]:
-    f1.pillar(x, y)
-f1.statue(17, 13 + 1)                    # a toppled king's statue faces the gate
-f1.deco([["urn"]], 16, 24)
-f1.deco([["urn"]], 19, 24)
-for x in (2, 9):
-    f1.deco([["weapon_rack"]], x, 14)
-f1.deco([["table"]], 5, 18)
+f1.pillar(12, 14)                        # of the courtyard's four pillars two still stand
+f1.pillar(23, 22)
+broken_pillar(f1, 23, 14)
+broken_pillar(f1, 12, 22)
+fallen(f1, 19, 15)                       # the king's statue is gone; a column lies across the flags before the gate
+fallen(f1, 13, 20)
+f1.deco([["crate"]], 2, 14)              # the guard hall: an empty rack, a lone stand, the stores broken open
+f1.deco([["weapon_rack"]], 9, 14)
 f1.deco([["armor_stand"]], 8, 21)
-f1.wall([["tapestry"]], 28, 12)
+fallen(f1, 5, 19)
+f1.wall([["tapestry"]], 28, 12)          # the chapel: a faded tapestry, the lectern, a toppled column
 f1.deco([["lectern"]], 29, 15)
-f1.deco([["plant"]], 26, 14)
-f1.deco([["plant"]], 33, 14)
+fallen(f1, 27, 21)
+broken_pillar(f1, 2, 8)                  # the stair rooms' corner columns, snapped
+broken_pillar(f1, 33, 8)
 f1.npcs += [
     chest("courier", "phoenix_down", "a Phoenix Down", 3, 27),
     chest("chapel", "ether", "an Ether", 32, 27),
-    {"id": "gate_warden", "sprite": "guard", "tint": "#8fb08a", "x": 19, "y": 26,
-     "dialog": talk(["The keep is open to the king's subjects. Both wings climb to the throne; take whichever stair "
-                     "you like.", "The king has not left his chair since he came back from the fens."],
-                    ["I held this gate for a stranger in a borrowed face. I will hold it better for the true heir."],
-                    ["The keep is open to the king's subjects. Both wings climb to the throne room; take whichever "
-                     "stair you like.", "You will find the chair empty. The king rode to the fens and has not "
-                     "come back."])},
-    {"id": "courtier_vell", "sprite": "burgher", "tint": "#b7a46a", "x": 15, "y": 19,
-     "dialog": talk(["The king rode south-west to the fens and came back laughing at nothing.",
-                     "He lost his crown there, he says. He will see no one who comes without it."],
-                    ["The man on the throne was never our king. I bowed to him for a season. I won't forget it.",
-                     # PT3-B4: the herb chain's pointer from the keep to Matoya (the eye Astos drops)
-                     "That crystal eye he hoarded... the witch Matoya, in her cave north of Cornelia, lost one."],
-                    ["The king rode south-west to the fens and has not been seen since.",
-                     "They say he lost his crown there. Until it is found, the throne upstairs stays empty."])},
-    {"id": "chapel_keeper", "sprite": "villager_f", "x": 27, "y": 20,
-     "dialog": talk(["The candles bend toward the stairs at night, as if something up there drinks the air.",
-                     "If you go to the Marsh Cave, keep to the boardwalks. The peat burns the careless."],
-                    ["The candles burn straight again. Whatever sat upstairs was not of the elves."])},
-    {"id": "mirror_steward", "sprite": "old_man", "x": 18, "y": 8,
-     "dialog": talk(["Count the kings in the throne room, travellers. Then count their shadows.",
-                     "These mirrors were hung to show the old lords their faces. Lately they show other things."],
-                    ["The mirrors show only us again. I may even polish them."])},
-    {"id": "guard_sorrel", "sprite": "guard", "tint": "#7fa07a", "x": 6, "y": 16,
-     "dialog": talk(["We drill for a war the king won't name. He sends no orders, only laughter down the stairs."],
-                    ["No more drills. The elves of Elfheim will want word of this keep."],
-                    ["We drill for a war nobody has named. The king left no orders when he rode out."])},
 ]
-f1.write("Western Keep 1F: the courtyard between the guard hall and the chapel; the hall of mirrors joins the two "
-         "stair rooms.\n" + NOTE,
+f1.write("Western Keep 1F: the ruined courtyard between the old guard hall and the chapel; the long hall joins the "
+         "two stair rooms.\n" + NOTE,
          {"arrival": [17, 28], "up": [4, 6], "up_east": [30, 6], "up_centre": [15, 14]}, extra={"canSave": False})
 
 # ════════════════════════════ 2F: the galleries and the throne room ════════════════════════════
@@ -155,22 +158,33 @@ g.carve(23, 14, 25, 15)                  # east gallery <-> throne room
 g.carve(4, 3, 4, 5, "_")                 # the west gallery's reliquary niche (a dead end)
 g.carve(29, 3, 29, 5, "_")               # the east gallery's armoury niche (a dead end)
 g.carve(15, 18, 18, 21)                  # the antechamber below the throne room (its south end is a dead end)
+KEEP2 = {(3, 20), (4, 20), (29, 20), (30, 20), (16, 11), (17, 11), (3, 19), (29, 19), (16, 13), (14, 7), (14, 8),
+         (4, 3), (4, 4), (4, 5), (29, 3), (29, 4), (29, 5)}
+rubble(g, [(19, 7), (20, 7), (21, 7), (21, 8), (22, 6), (22, 7), (20, 16), (21, 16), (21, 17), (19, 17),
+           (11, 16), (11, 17), (12, 17), (11, 6), (11, 7), (2, 6), (2, 7), (7, 10), (7, 11), (2, 16), (2, 17),
+           (6, 22), (7, 22), (26, 7), (31, 9), (31, 10), (26, 15), (26, 16), (31, 21), (31, 22), (15, 21), (18, 18)],
+       KEEP2)
 g.faces(2)
 f2.stairs_down(3, 20, "western-keep-1f", "up")            # back to the west wing
 f2.stairs_down(29, 20, "western-keep-1f", "up_east")      # back to the east wing
 f2.stairs_down(16, 11, "western-keep-1f", "up_centre")    # the grand stair, down to the courtyard
 f2.deco([["throne_0_0", "throne_0_1"], ["throne_1_0", "throne_1_1"]], 13, 5, fit=True)    # the false king's throne
-f2.deco([["throne_0_0", "throne_0_1"], ["throne_1_0", "throne_1_1"]], 19, 5, fit=True)    # its mirror image
+# the second throne: cold grey stone, its velvet rotted away, a column fallen across its foot (inspect: its seat)
+f2.deco([["throne_0_0", "throne_0_1"], ["throne_1_0", "throne_1_1"]], 19, 5, fit=True, style="slate")
 for x in (12, 21):
     f2.wall([["arch_window_top"], ["arch_window_bottom"]], x, 3)
 for x in (16, 17):
-    f2.wall([["banner"]], x, 3)
+    f2.wall([["banner"]], x, 3)            # the only banners left hang behind the false king's chair
 for (x, y) in [(11, 9), (22, 9), (11, 13), (22, 13)]:
-    f2.statue(x, y)                      # the gargoyle sentinels' plinths
-for (x, y) in [(13, 16), (20, 16)]:
-    f2.pillar(x, y)
-f2.deco([["gold_heap"]], 7, 6)
-f2.deco([["crown_cushion"]], 26, 6)
+    f2.deco([["fiend_statue_top"], ["fiend_statue_bottom"]], x, y)    # the gargoyle sentinels on their plinths
+f2.pillar(13, 16)
+broken_pillar(f2, 20, 16)
+f2.deco([["gold_heap"]], 7, 6)             # Astos's hoard in the west gallery
+f2.deco([["crate"]], 26, 6)                # the east gallery's stores, long since looted
+fallen(f2, 3, 13)                          # the galleries' fallen columns
+fallen(f2, 29, 9)
+broken_pillar(f2, 7, 17)
+broken_pillar(f2, 26, 17)
 f2.npcs += [
     chest("reliquary", "gold_armlet", "a Gold Armlet", 4, 3),
     chest("armoury", "hi_potion", "a Hi-Potion", 29, 3),
@@ -190,28 +204,23 @@ f2.npcs += [
      "hideIf": "ASTOS_DEFEATED",
      "dialog": ["The crowned figure's eyes have gone black from lid to lid.",
                 "Astos: You brought my crown home. Now kneel, and let me see how loyal subjects die."]},
-    {"id": "mirror_king", "sprite": "king", "tint": "#cfd8e8", "x": 20, "y": 7, "hideIf": "ASTOS_DEFEATED",
-     "dialog": ["The second king lifts his hand a breath after you lift yours.",
-                "It is a pane of old elven glass, set in a throne. There is no one in it."]},
-    {"id": "page_ilse", "sprite": "villager_f", "tint": "#c7b28f", "x": 16, "y": 20,
-     "dialog": talk(["The king sits on the left throne. The right one only copies him.",
-                     "He says the stone sentinels on the plinths are loyal. I think they are listening."],
-                    ["The stone sentinels are only stone now. I swept the ash from the dais myself."])},
 ]
-f2.objects.append({"type": "flowers", "x": 17, "y": 21})
+SECOND_THRONE = [{"x": 20, "y": 6, "text": [
+    "A second throne, cold grey stone. Its velvet has rotted to threads and its back is split.",
+    "The dust on the seat lies unbroken. No one has sat here in an age."]}]
 # PT3-R2 (docs/PLAYTEST_PT3_PLAN.md R1 table L4, L5): FF1's locked room, as the two niches behind Mystic Key doors
 f2.room("reliquary", [(4, 3, 4, 4)], [(4, 5)])
 f2.room("armoury", [(29, 3, 29, 4)], [(29, 5)])
 KEEP_DOORS = [Room.door_gate(x, 5, "An iron door shuts the niche. Its lock is of a curious make, finer than the keep's.")
               for x in (4, 29)]
-f2.write("Western Keep 2F: the throne room between the west and east galleries; the false king waits on the left "
-         "throne.\n" + NOTE,
+f2.write("Western Keep 2F: the ruined throne room between the west and east galleries; the false king waits on the "
+         "one whole throne.\n" + NOTE,
          {"arrival": [3, 19], "arrival_east": [29, 19], "arrival_centre": [16, 13], "boss": [14, 8]},
-         extra={"canSave": False, "keyItemGates": KEEP_DOORS,
+         extra={"canSave": False, "keyItemGates": KEEP_DOORS, "inspect": SECOND_THRONE,
                 "scriptedEncounters": [{
                     "x": 14, "y": 7, "npc": "astos", "enemyIds": ["astos", "gargoyle", "gargoyle", "gargoyle"],
                     "flag": "ASTOS_DEFEATED", "requiredFlags": ["MARSH_GUARD_DEFEATED", "ELF_O_CROWN_GIVEN"],
                     "isBoss": True, "postVictoryCutscene": "elf_astos_unmasked",
-                    "message": "His face runs like wet wax, and the stone sentinels on the plinths stir and spread wings. "
+                    "message": "His face runs like wet wax, and the stone gargoyles on the plinths stir and spread wings. "
                                "Astos: The crown, and the keep, and now your lives. A fair trade!"}]})
 print("western-keep-1f, western-keep-2f written")

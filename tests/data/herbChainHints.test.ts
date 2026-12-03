@@ -1,7 +1,10 @@
 /**
  * PT3-B4 (docs/PLAYTEST_PT3_PLAN.md R6, "Hint audit"): every step of the herb chain has a pointer line, on the
  * compiled maps: the crown (Marsh Cave) -> the Western Keep's king -> the crystal eye -> Matoya -> the herb -> the
- * sleeping prince. Each line is found by map, NPC id and dialog condition (`default` = the unconditioned entry).
+ * sleeping prince. Each line is found by map, NPC id and dialog condition (`default` = the unconditioned entry), or
+ * in a cutscene's dialog steps. KEEP (playtest 2026-12-03): the Western Keep is a ruin with no residents, so the
+ * keep's pointers are the false king's own line (the crown) and Astos's postVictoryCutscene (the eye -> Matoya), no
+ * longer a 1F courtier's.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -10,6 +13,8 @@ import { parse } from 'yaml';
 type Dialog = { condition?: string; text: string[] };
 type Npc = { id: string; dialog?: Dialog[]; requiredItem?: string };
 const DIR = 'assets/maps/ai';
+const CUTSCENES = parse(readFileSync('assets/data/cutscenes.yaml', 'utf-8')) as Array<{
+  id: string; steps: Array<{ type: string; text?: string }> }>;
 
 function npc(map: string, id: string): Npc {
   const npcs = (parse(readFileSync(`${DIR}/${map}.yaml`, 'utf-8')) as { npcs?: Npc[] }).npcs ?? [];
@@ -25,13 +30,18 @@ function line(map: string, id: string, condition: string): string {
   return entry.text.join(' ');
 }
 
+/** the dialog steps of one cutscene, joined */
+function scene(id: string): string {
+  const found = CUTSCENES.find((c) => c.id === id);
+  if (!found) throw new Error(`no cutscene ${id}`);
+  return found.steps.filter((s) => s.type === 'dialog').map((s) => s.text ?? '').join(' ');
+}
+
 /** [step, map, npc, condition, the patterns its line must hold] */
 const HINTS: [string, string, string, string, RegExp[]][] = [
   ['the crown -> the keep (Elfheim)', 'elfheim', 'elfheim_marsh_hint', 'default', [/Western Keep/, /crown/, /Marsh Cave/]],
   ['the crown found -> the keep (Elfheim)', 'elfheim', 'elfheim_marsh_hint', 'MARSH_GUARD_DEFEATED', [/Western Keep/]],
   ['the keep king asks for the crown', 'western-keep-2f', 'false_king', 'default', [/crown/, /Marsh Cave/]],
-  ['the keep courtier: the crown', 'western-keep-1f', 'courtier_vell', 'default', [/crown/]],
-  ['the eye -> Matoya (the keep)', 'western-keep-1f', 'courtier_vell', 'ASTOS_DEFEATED', [/eye/, /Matoya/]],
   ['the eye -> Matoya (Elfheim)', 'elfheim', 'elfheim_matoya_hint', 'item:crystal_eye', [/eye/, /Matoya/]],
   ['Matoya: her crystal eye was stolen', 'matoya-cave', 'matoya', 'default', [/eye/, /thief|stole/]],
   ['Matoya: the herb -> the prince', 'matoya-cave', 'matoya', 'A1_O_HERB_GIVEN', [/prince/, /herb/]],
@@ -45,6 +55,13 @@ describe('PT3-B4: the herb chain has a pointer at every step', () => {
       for (const p of patterns) expect(text, `${map}:${id} ${condition}`).toMatch(p);
     });
   }
+
+  it('the eye -> Matoya (the keep): Astos\'s postVictoryCutscene names the eye and Matoya', () => {
+    const text = scene('elf_astos_unmasked');
+    expect(text).toMatch(/eye/);
+    expect(text).toMatch(/Matoya/);
+    expect(text).toMatch(/north of Cornelia/);
+  });
 
   it('each hand-over takes its item (crown, eye, herb)', () => {
     expect(npc('western-keep-2f', 'false_king').requiredItem).toBe('crown');

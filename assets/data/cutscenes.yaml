@@ -186,15 +186,17 @@
     - type: dialog
       text: "The false king's borrowed face slides off like a wet mask. Beneath it, a dark elf crumbles into ash."
     - type: dialog
-      text: "The stone sentinels fall still, and the second throne's glass shows only an empty chair."
+      text: "The stone gargoyles crack and fall still on their plinths. Dust settles over the empty, broken throne beside his."
     - type: set_flag
       flag: ASTOS_DEFEATED
     - type: give_item
       item: crystal_eye
     - type: dialog
       text: "In the ash lies a crystal, cold and clear as an eye. Whoever it was stolen from must be blind without it."
+    # PT3-B4, KEEP (playtest 2026-12-03): the herb chain's pointer from the keep to Matoya (a 1F courtier's line
+    # until the keep became a ruin with no residents)
     - type: dialog
-      text: "A witch keeps a cave in the forests north of Cornelia's bridge. Her stolen sight may be what this is."
+      text: "A crystal eye... The witch Matoya, in her cave north of Cornelia, lost one. Her stolen sight may be what this is."
 # === end ELF-O ===
 # === ELF-T (pass W: owned by ELF-T) ===
 # S8 (docs/WORLD_PLAN.md 4.2): the sleeping prince in elfheim-castle-chamber, behind `requiredItem: herb` (GT-9).
