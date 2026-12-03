@@ -813,6 +813,20 @@
   items: {}
   gold: 100
   enemies: []
+- id: qol_leader
+  name: QOL leader - Cornelia with four members (field menu > Leader)
+  mode: field
+  map: cornelia
+  entrance: castle
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE]
+  party:
+    - { class: warrior, name: FGHTR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+    - { class: thief, name: THIEF, level: 5, equipment: [rapier, leather_armor], spells: [] }
+    - { class: white_mage, name: W.MAG, level: 5, equipment: [hammer, cloth], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: B.MAG, level: 5, equipment: [small_knife, cloth], spells: [{ id: fire, level: 1 }] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: r_town_after_intro
   name: R - Cornelia after the intro (T5)
   mode: field

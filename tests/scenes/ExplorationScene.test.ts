@@ -345,6 +345,35 @@ describe('U5: the field sprite is the first living member', () => {
   });
 });
 
+describe('QOL leader: the chosen field leader re-skins the hero on resume', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  it('a chosen leader takes the sprite at once (same tile), without a reorder; fallen, the first living leads', async () => {
+    const getArt = vi.spyOn(PlaceholderTextures.prototype, 'getPlayerArt');
+    const stone = { has: () => false };   // no status
+    const warrior = { name: 'FGHTR', classData: { id: 'warrior' }, currentHp: 30, maxHp: 30, statusTracker: stone };
+    const thief = { name: 'THIEF', classData: { id: 'thief' }, currentHp: 20, maxHp: 20, statusTracker: stone };
+    const map = createMapData({ id: 'town', width: 10, height: 10 });
+    const game0 = createMockGame(map);
+    game0.party.get.mockImplementation((i: number) => [warrior, thief][i] ?? null);
+    game0.party.all = [warrior, thief];
+    const game = { ...game0, events: new EventBus(), currentMapId: 'town', playerPosition: { x: 3, y: 4 } };
+    const scene = new ExplorationScene(game as unknown as Game);
+    await scene.enter();
+    expect(getArt).toHaveBeenLastCalledWith('warrior');
+    (game.party as { fieldLeader?: unknown }).fieldLeader = thief;   // field menu > Leader
+    scene.onPause();
+    scene.onResume();
+    expect(getArt).toHaveBeenLastCalledWith('thief');
+    expect(game.playerPosition).toEqual({ x: 3, y: 4 });
+    expect(game0.party.all).toEqual([warrior, thief]);             // the order is untouched
+    thief.currentHp = 0;
+    scene.onPause();
+    scene.onResume();
+    expect(getArt).toHaveBeenLastCalledWith('warrior');
+  });
+});
+
 describe('U12: mashing confirm after a dialog closes does not talk again', () => {
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 

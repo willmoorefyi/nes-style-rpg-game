@@ -68,6 +68,10 @@ window.onunhandledrejection = (e) => showError(`Unhandled: ${e.reason}`);
     const { FieldOrderScene } = await import('./scenes/FieldOrderScene.js');
     return new FieldOrderScene(game);
   });
+  game.scenes.registerLazy('fieldLeader', async () => {
+    const { FieldLeaderScene } = await import('./scenes/FieldLeaderScene.js');
+    return new FieldLeaderScene(game);
+  });
   game.scenes.registerLazy('saveMenu', async () => {
     const { SaveScene } = await import('./scenes/SaveScene.js');
     return new SaveScene(game);

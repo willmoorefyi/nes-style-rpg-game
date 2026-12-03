@@ -8,6 +8,8 @@ export const STARTING_GOLD = 400;
 export class PartyManager {
   private members: Character[] = [];
   private _gold = 0;
+  /** The member the player chose to lead on the field (QOL leader); null = the default rule (the first living). */
+  private _fieldLeader: Character | null = null;
   readonly maxSize = 4;
 
   add(character: Character): boolean {
@@ -18,7 +20,9 @@ export class PartyManager {
 
   remove(index: number): Character | null {
     if (index < 0 || index >= this.members.length) return null;
-    return this.members.splice(index, 1)[0];
+    const [gone] = this.members.splice(index, 1);
+    if (gone === this._fieldLeader) this._fieldLeader = null;
+    return gone;
   }
 
   get(index: number): Character | null {
@@ -32,6 +36,20 @@ export class PartyManager {
     if (i < 0 || j < 0 || i >= this.members.length || j >= this.members.length) return false;
     [this.members[i], this.members[j]] = [this.members[j], this.members[i]];
     return true;
+  }
+
+  /**
+   * The chosen field leader (QOL leader): a member reference, not a slot, so a later reorder keeps the same hero in
+   * front on the field without moving them in the party. Null when none is chosen (the first living member leads).
+   */
+  get fieldLeader(): Character | null {
+    return this._fieldLeader && this.members.includes(this._fieldLeader) ? this._fieldLeader : null;
+  }
+
+  /** Choose member `index` as the field leader (its slot is unchanged); an index off the party clears the choice. */
+  setFieldLeader(index: number): boolean {
+    this._fieldLeader = this.members[index] ?? null;
+    return this._fieldLeader !== null;
   }
 
   get gold(): number { return this._gold; }
@@ -50,17 +68,28 @@ export class PartyManager {
     return living.map(m => m.addXp(share));
   }
 
+  /** `fieldLeader` (the chosen leader's slot) only when one is chosen, so older saves and snapshots look the same. */
   toJSON(): object {
-    return { members: this.members.map(m => m.toJSON()), gold: this._gold };
+    const json: { members: CharacterSaveData[]; gold: number; fieldLeader?: number } =
+      { members: this.members.map(m => m.toJSON()), gold: this._gold };
+    const lead = this.fieldLeader;
+    if (lead) json.fieldLeader = this.members.indexOf(lead);
+    return json;
   }
 
-  static fromJSON(data: { members: CharacterSaveData[]; gold: number }): PartyManager {
+  /** A missing or invalid `fieldLeader` (a save from before QOL leader) loads with none chosen. */
+  static fromJSON(data: { members: CharacterSaveData[]; gold: number; fieldLeader?: number }): PartyManager {
     const party = new PartyManager();
     for (const memberData of data.members) {
       const char = Character.fromJSON(memberData);
       if (char) party.members.push(char);
     }
     party._gold = data.gold;
+    // a member that failed to load shifts the slots, so the index is only trusted when every member loaded
+    const lead = data.fieldLeader;
+    if (typeof lead === 'number' && Number.isInteger(lead) && party.members.length === data.members.length) {
+      party.setFieldLeader(lead);
+    }
     return party;
   }
 }
