@@ -591,6 +591,7 @@ objects:
   x: 17
   y: 36
   collide: alpha
+  alpha_min: 0.1
 - type: deco
   parts:
   - [gai_shrine_0_0]

@@ -781,6 +781,27 @@
   items: {}
   gold: 100
   enemies: []
+- id: qol_wb_fountain
+  name: QOL walk-behind - Cornelia's market fountain (step down behind its spout)
+  mode: field
+  map: cornelia
+  spawn: [24, 41]
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE]
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: qol_wb_pillar
+  name: QOL walk-behind - Cornelia Castle 1F pillar (step down behind its capital)
+  mode: field
+  map: cornelia-castle
+  spawn: [16, 14]
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: r_town_rescued
   name: R - Cornelia after the rescue (T5, T6, M1, M7, M9)
   mode: field

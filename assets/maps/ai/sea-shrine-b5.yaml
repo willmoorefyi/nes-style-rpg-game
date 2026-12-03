@@ -10,7 +10,7 @@ art:
   below: [assets/maps/ai/sea-shrine-b5/below_0_0.png, assets/maps/ai/sea-shrine-b5/below_0_1.png, assets/maps/ai/sea-shrine-b5/below_0_2.png, assets/maps/ai/sea-shrine-b5/below_1_0.png, assets/maps/ai/sea-shrine-b5/below_1_1.png,
     assets/maps/ai/sea-shrine-b5/below_1_2.png, assets/maps/ai/sea-shrine-b5/below_2_0.png, assets/maps/ai/sea-shrine-b5/below_2_1.png, assets/maps/ai/sea-shrine-b5/below_2_2.png, assets/maps/ai/sea-shrine-b5/below_3_0.png,
     assets/maps/ai/sea-shrine-b5/below_3_1.png, assets/maps/ai/sea-shrine-b5/below_3_2.png]
-  above: [null, null, null, null, null, null, null, null, null, null, null, null]
+  above: [assets/maps/ai/sea-shrine-b5/above_0_0.png, assets/maps/ai/sea-shrine-b5/above_0_1.png, null, null, null, null, null, null, null, null, null, null]
   roofs: {south_vestibule: assets/maps/ai/sea-shrine-b5/roof_south_vestibule.png, west_vestibule: assets/maps/ai/sea-shrine-b5/roof_west_vestibule.png}
   doors: {door_open: assets/maps/ai/sea-shrine-b5/door_open.png, door_plain: assets/maps/ai/sea-shrine-b5/door_plain.png}
 entrances:
@@ -20,7 +20,7 @@ entrances:
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 8, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 1, 8, 8, 8, 1, 1, 8, 8, 8, 1, 8, 8, 1, 8,
+  1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 1, 8, 8, 8, 1, 1, 8, 8, 8, 1, 8, 8, 1, 8,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1,

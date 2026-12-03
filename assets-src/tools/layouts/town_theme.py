@@ -54,7 +54,7 @@ TOWNS: dict[str, dict] = {
                   decos=[("onr_netrack", 1, 2, 22, 11, ALPHA), ("onr_shells", 1, 1, 11, 25, ALPHA),
                          ("onr_lantern", 1, 2, 36, 19, ALPHA), ("onr_lantern", 1, 2, 16, 21, ALPHA)]),
     "gaia": dict(theme="gai_turf", walls=["gai_turf", "gai_turf_sand", "gai_turf_slate"],
-                 decos=[("gai_kite", 2, 3, 7, 25, ALPHA), ("gai_flagpole", 1, 3, 17, 36, ALPHA),
+                 decos=[("gai_kite", 2, 3, 7, 25, ALPHA), ("gai_flagpole", 1, 3, 17, 36, {**ALPHA, "alpha_min": 0.1}),
                         ("gai_shrine", 1, 2, 14, 6, ALPHA)]),
 }
 
