@@ -66,3 +66,64 @@ export function opaqueBounds(img: RgbaImage, x0: number, y0: number, w: number, 
   }
   return r < 0 ? null : [l, t, r + 1, b + 1];
 }
+
+/**
+ * The alpha channel of a non-interlaced 8-bit PNG, RGBA (colour type 6) or palette-indexed (colour type 3, alpha from
+ * its tRNS chunk, 1-8 bits per index; what build_map.save_chunk writes for the map chunks), row-major, one byte
+ * per pixel.
+ */
+export function readPngAlpha(path: string): { width: number; height: number; alpha: Uint8Array } {
+  const buf = readFileSync(path);
+  let off = 8;
+  let width = 0, height = 0, colour = 0, depth = 8;
+  let trns: Uint8Array = new Uint8Array(0);
+  const idat: Buffer[] = [];
+  while (off < buf.length) {
+    const len = buf.readUInt32BE(off);
+    const type = buf.toString('ascii', off + 4, off + 8);
+    const body = buf.subarray(off + 8, off + 8 + len);
+    if (type === 'IHDR') {
+      width = body.readUInt32BE(0);
+      height = body.readUInt32BE(4);
+      depth = body[8];
+      colour = body[9];
+      if (body[12] !== 0 || !((colour === 6 && depth === 8) || (colour === 3 && [1, 2, 4, 8].includes(depth)))) {
+        throw new Error(`readPngAlpha: ${path} is not a non-interlaced 8-bit RGBA or indexed PNG`);
+      }
+    } else if (type === 'tRNS') trns = new Uint8Array(body);
+    else if (type === 'IDAT') idat.push(body);
+    else if (type === 'IEND') break;
+    off += 12 + len;
+  }
+  const bpp = colour === 6 ? 4 : 1;                 // filter step in bytes (1 for sub-byte indices)
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = colour === 6 ? width * 4 : Math.ceil((width * depth) / 8);
+  const data = new Uint8Array(stride * height);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    const src = y * (stride + 1) + 1;
+    const dst = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const v = raw[src + x];
+      const a = x >= bpp ? data[dst + x - bpp] : 0;
+      const b = y > 0 ? data[dst - stride + x] : 0;
+      const c = x >= bpp && y > 0 ? data[dst - stride + x - bpp] : 0;
+      const pred = filter === 0 ? 0 : filter === 1 ? a : filter === 2 ? b : filter === 3 ? (a + b) >> 1 : paeth(a, b, c);
+      data[dst + x] = (v + pred) & 0xff;
+    }
+  }
+  const alpha = new Uint8Array(width * height);
+  const per = 8 / depth, mask = (1 << depth) - 1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (colour === 6) {
+        alpha[y * width + x] = data[y * stride + x * 4 + 3];
+        continue;
+      }
+      const byte = data[y * stride + Math.floor(x / per)];
+      const idx = (byte >> ((per - 1 - (x % per)) * depth)) & mask;
+      alpha[y * width + x] = idx < trns.length ? trns[idx] : 255;
+    }
+  }
+  return { width, height, alpha };
+}
