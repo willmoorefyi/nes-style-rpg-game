@@ -188,7 +188,7 @@ ground: |
   oooooooooooos....................mmmmmrr........,.mmmssss.mmmmmmmssssssooooooooooooooooo.mmmmmmmmmmmmmmoos...oo...ooooooooooooooofffoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooommmmmmmmmmmmmmmmmmmmmmmmmm...........ooooooo
   oooooooooooss....................mmmmmr.........,.mmsssssssmmmmmmmsssssoooooooooooooo..mmmmmmrmmmmmmmmmmms.......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooommmmmmmmmmmmmmmmmmmmmmmmmmf..........ooooooo
   ooooooooooooo....................mmmmmrrr.......,sssssssssss.smmmmmssssooooooooooooorr.mmrrrrr.mmmmmmmmmmm......oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooofooooooooooooooooooooooommmmmmmmmmmmmmmmmmmmmmmmmm..........oooooooo
-  ooooooooooooo......mmm...........mmmmmmmr.......,sssssssssmmmsssmmmsss..ooooooooooo..rmmrr.....mmmmmmmmmmm......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooff.ssooooooooooooooooooommmmmmmmmmrrrrrrrrrrmmmmmm..........oooooooo
+  ooooooooooooo......mmm...........mmmmmmmr.......,sssssssssmmmsssmmmsss..ooooooooooo..rmmrr.......mmmmmmmmm......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooff.ssooooooooooooooooooommmmmmmmmmrrrrrrrrrrmmmmmm..........oooooooo
   ooooooooooooo......mmmmm.........mmmmmmmr.......,sssssssssmsmsssmmmss..ooooooooooo...rrrr..........m.mmmmmm.......ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooffffsoooooooooooooooooommmmmmmmmmmrmmmmmmmmrmmmmmmf.........oooooooo
   ooooooooooooo.......mmmm.........mmmmmmmrr......,ssssssssss,sssssmmms..ooooooooooo............,,,,,...mmmmmm....mm..oooooofoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooofffsoooooooooooooooooo.mmmmmmmmmmrmmmmmmmmrmmmmmm..........oooooooo
   ooooooooooooo........mmm........mmmmmmmmmrr.....,,,,,,,,,,,,sssssmmss...ooooooooos............,.......mmmmmmmmmmmmm..ooffff...ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooofffoooooooooooooooooommmmmmmmmmmmrmmmmmmmmrmmmmm............ooooooo
@@ -677,15 +677,6 @@ objects:
   - [western_keep_icon_2_0, western_keep_icon_2_1]
   walk_cells:
   - [1, 2]
-  collide: alpha
-- type: deco
-  x: 95
-  y: 176
-  style: slate
-  parts:
-  - [tower_icon_0_0, tower_icon_0_1]
-  - [tower_icon_1_0, tower_icon_1_1]
-  - [tower_icon_2_0, tower_icon_2_1]
   collide: alpha
 - type: deco
   name: marsh_cave
@@ -3596,6 +3587,7 @@ encounterZones:
   - [102, 174, 102, 174]
   - [93, 176, 93, 176]
   - [91, 177, 94, 177]
+  - [95, 178, 96, 178]
   - [97, 179, 97, 179]
   encounters:
   - groups:

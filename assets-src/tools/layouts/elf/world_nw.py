@@ -7,9 +7,10 @@ offset (today's, `world_specs/today_doors.py`), never at a fixed cell.
 
 - Elfheim: the approved 3x3 icon `town_elfheim` (LM4-INT) under its gate, the door its top-middle walk cell, hedge
   clumps in the two sky corners (OW-2: the door is entered from its gate only).
-- The Western Keep: the approved 2x3 icon `western_keep` (LM5-INT) with its slate watchtower (2x3) to the west, both
-  on a rock crag: the keep's top two rows and the tower stand on rock, and a rock column east of the keep takes the
-  place of today's moat, so its door (the stair foot) has one way out, south to its arrival.
+- The Western Keep: the approved 2x3 icon `western_keep` (LM5-INT) alone on a rock crag (the slate watchtower that
+  stood west of it was dropped at the 2026-12-03 playtest: a second tower you could not enter): the keep's top two
+  rows stand on rock, and a rock column east of the keep takes the place of today's moat, so its door (the stair
+  foot) has one way out, south to its arrival.
 - The Marsh Cave: the 2x2 cave mouth, its door the bottom-right cell; a dead tree closes the door's east side.
 - The waystone (a broken elven pillar, 1x2, with today's inspect text) beside the king's road, about a third of the
   way from Elfheim to the Keep; (the port's mooring posts are its harbour's since PT3 R4); ten dead trees in the fens.
@@ -80,15 +81,12 @@ def elfheim(p: Place, gate: tuple[int, int], door: tuple[int, int], sides: tuple
 
 def keep(p: Place, door: tuple[int, int]) -> None:
     kx, ky = door[0] - (OLD.KEEP_W - 1), door[1] - (OLD.KEEP_H - 1)
-    tx, ty = kx - 2, ky - 1
     crag = [(kx + i, ky + j) for i in range(OLD.KEEP_W) for j in range(OLD.KEEP_H - 1)]
-    crag += [(tx + i, ty + j) for i in range(2) for j in range(3)]
     crag += [(kx + OLD.KEEP_W, ky + j) for j in range(OLD.KEEP_H)]          # the rock column where the moat was
     p.stamp(crag, "m")
     p.stamp([(kx, ky + OLD.KEEP_H - 1), door, (door[0], door[1] + 1)], ".")
     p.deco(kx, ky, _parts("western_keep"), walk=((door[0] - kx, door[1] - ky),), name="western_keep",
            collide="alpha")
-    p.deco(tx, ty, [[f"tower_icon_{r}_{c}" for c in range(2)] for r in range(3)], style="slate", collide="alpha")
 
 
 def marsh(p: Place, door: tuple[int, int]) -> None:

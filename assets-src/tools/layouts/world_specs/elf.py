@@ -8,7 +8,7 @@ Design note (NW-R ELF).
   the volcanic land; the marsh lies in the south-west delta, a lobed fen round three wet hints, with two firths
   biting into the south coast and an archipelago of grass isles off it (the second archipelago of 0.1).
 - Sites (world-anchors.yaml targets, no nudge): Elfheim's gate (132, 196) on the harbour plain south of `elf_port`,
-  its approved 3x3 icon below the gate; the Western Keep (105, 176) on its crag with the slate watchtower; the
+  its approved 3x3 icon below the gate; the Western Keep (105, 176) alone on its crag; the
   Marsh Cave (98, 220) in the fen. The king's road runs from Elfheim's gate north-west by the harbour bay, round the
   fells and up the arm to the Keep, with a branch south-west through the fen to the cave; the waystone stands
   beside it a third of the way to the Keep. Content: `elf/world_nw.py`; zones: `elf/world_nw_zones.py` (today's ids
