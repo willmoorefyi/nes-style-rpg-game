@@ -4,11 +4,12 @@ import type { Game } from '../core/Game.js';
 import { Window } from '../ui/Window.js';
 import { HelpWindow } from '../ui/HelpWindow.js';
 import { Menu, type MenuItem } from '../ui/Menu.js';
-import { PartyPanel } from '../ui/PartyPanel.js';
+import { PartyPanel, type PartyRowData } from '../ui/PartyPanel.js';
 import { NES_FONT } from '../ui/NESFont.js';
 import type { ExplorationScene } from './ExplorationScene.js';
 import { wrapText } from '../ui/textUtils.js';
 import { boostSummary } from '../core/Boosts.js';
+import { fieldLeadMember } from './exploration/FieldPlayer.js';
 import { SCREEN_MARGIN, FONT_SIZE, MENU_LINE_HEIGHT, WINDOW_PADDING, LINE_HEIGHT, CHAR_WIDTH } from '../core/LayoutConstants.js';
 
 /** MS-7 layout (fix plan T6 revision 12): left pane x 24 w 360, party pane x 408 w 1488, rows 168 px; the shared
@@ -24,6 +25,7 @@ const COMMANDS: ReadonlyArray<MenuItem & { help: string }> = [
   { label: 'Equip', value: 'equip', help: 'Change weapons and armour.' },
   { label: 'Status', value: 'status', help: 'Look at a member\'s stats, spells and gear.' },
   { label: 'Order', value: 'order', help: 'Change the marching order.' },
+  { label: 'Leader', value: 'leader', help: 'Choose who leads on the field, without changing the order.' },
   { label: 'Bestiary', value: 'bestiary', help: 'Look up the monsters: stats, weaknesses and moves.' },
   { label: 'Save', value: 'save', help: 'Record your journey.' },
   { label: 'Load', value: 'load', help: 'Resume a saved journey.' },
@@ -116,9 +118,12 @@ export class FieldMenuScene implements Scene {
 
   exit(): void {}
 
+  /** The party rows as drawn (the LEADER mark included). */
+  get partyRows(): readonly PartyRowData[] { return this.partyPanel.rows; }
+
   /** The party rows, gold and time as they are now. */
   private refresh(): void {
-    this.partyPanel.refresh(this.game.party.all);
+    this.partyPanel.refresh(this.game.party.all, fieldLeadMember(this.game.party));   // QOL leader: the LEADER mark
     this.partyPanel.setBoostTag(boostSummary(this.game.boosts));   // back from Boosts: the indicator follows
     this.goldText.text = `${this.game.party.gold} G`;
     this.timeText.text = formatPlayTime(this.game.playTime);
@@ -148,6 +153,9 @@ export class FieldMenuScene implements Scene {
         break;
       case 'order':
         this.game.scenes.push('fieldOrder');
+        break;
+      case 'leader':
+        this.game.scenes.push('fieldLeader');
         break;
       case 'bestiary':
         this.game.scenes.push('bestiary');

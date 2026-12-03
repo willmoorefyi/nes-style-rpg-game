@@ -426,7 +426,7 @@ export interface CharacterSaveData {
 
 export interface SaveData extends SaveDataQuestFields {
   version: number;
-  party: { members: CharacterSaveData[]; gold: number };
+  party: { members: CharacterSaveData[]; gold: number; fieldLeader?: number };   // fieldLeader: QOL leader
   inventory: Array<{ itemId: string; quantity: number }>;
   flags: Record<string, boolean | number | string>;
   currentMap: string;

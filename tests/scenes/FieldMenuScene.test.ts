@@ -174,9 +174,9 @@ describe('FieldMenuScene', () => {
 });
 
 describe('Fh: the Bestiary row (docs/BESTIARY_PLAN.md BS-1)', () => {
-  const ROWS = ['Items', 'Magic', 'Equip', 'Status', 'Order', 'Bestiary', 'Save', 'Load', 'Cheats', 'Config'];
+  const ROWS = ['Items', 'Magic', 'Equip', 'Status', 'Order', 'Leader', 'Bestiary', 'Save', 'Load', 'Cheats', 'Config'];
 
-  it('the rows read Items, Magic, Equip, Status, Order, Bestiary, Save, Load, Cheats, Config', () => {
+  it('the rows read Items, Magic, Equip, Status, Order, Leader (QOL leader), Bestiary, Save, Load, Cheats, Config', () => {
     const scene = new FieldMenuScene(createMockGameForMenu() as unknown as Game);
     scene.enter();
     expect(visibleLabels(scene.container).filter((l) => ROWS.includes(l))).toEqual(ROWS);
@@ -186,7 +186,7 @@ describe('Fh: the Bestiary row (docs/BESTIARY_PLAN.md BS-1)', () => {
     const game = createMockGameForMenu();
     const scene = new FieldMenuScene(game as unknown as Game);
     scene.enter();
-    for (let i = 0; i < 5; i++) game.input.tap('down', () => scene.update(1));
+    for (let i = 0; i < 6; i++) game.input.tap('down', () => scene.update(1));
     game.input.tap('confirm', () => scene.update(1));
     expect(game.scenes.push).toHaveBeenCalledWith('bestiary');
     game.input.tap('down', () => scene.update(1));     // Save
@@ -202,5 +202,29 @@ describe('Fh: the Bestiary row (docs/BESTIARY_PLAN.md BS-1)', () => {
     game.input.tap('down', () => scene.update(1));     // wraps to Items
     game.input.tap('confirm', () => scene.update(1));
     expect(game.scenes.push).toHaveBeenLastCalledWith('itemMenu');
+  });
+});
+
+describe('QOL leader: the Leader row and the LEADER mark', () => {
+  it('selecting Leader (after Order) pushes the Leader screen', () => {
+    const game = createMockGameForMenu();
+    const scene = new FieldMenuScene(game as unknown as Game);
+    scene.enter();
+    for (let i = 0; i < 5; i++) game.input.tap('down', () => scene.update(1));
+    game.input.tap('confirm', () => scene.update(1));
+    expect(game.scenes.push).toHaveBeenLastCalledWith('fieldLeader');
+  });
+
+  it('the party pane marks the member who leads on the field, and follows a new choice on resume', () => {
+    const party = fullParty();
+    const scene = new FieldMenuScene(createMockGameForMenu(true, party) as unknown as Game);
+    scene.enter();
+    expect(visibleLabels(scene.container).filter((l) => l === 'LEADER')).toHaveLength(1);
+    const rows = () => scene.partyRows;
+    expect(rows().find((r) => r.leader)?.name).toBe('FGHTR');
+    party.setFieldLeader(3);
+    scene.onResume();
+    expect(rows().find((r) => r.leader)?.name).toBe('BLACK');
+    expect(visibleLabels(scene.container).filter((l) => l === 'LEADER')).toHaveLength(1);
   });
 });

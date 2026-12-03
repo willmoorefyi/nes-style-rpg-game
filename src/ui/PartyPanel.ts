@@ -13,6 +13,8 @@ const LINE_GAP = 40;
 const BAR_HEIGHT = 16;
 /** The boost indicator's colour (src/core/Boosts.ts `boostSummary`). */
 export const BOOST_TAG_COLOUR = 0xf8d878;
+/** The mark on the member who leads on the field (QOL leader; the field menu's party rows and the Leader screen). */
+export const LEADER_MARK = 'LEADER';
 
 /** What one party row shows (MS-7). Strings are complete labels, ready to draw. */
 export interface PartyRowData {
@@ -27,10 +29,12 @@ export interface PartyRowData {
   /** Per-level spell charges, e.g. "L1 2/2 L2 1/1"; empty for members with no spell levels. */
   charges: string;
   fallen: boolean;
+  /** The member the field sprite shows (QOL leader): `LEADER` at the row's right. */
+  leader: boolean;
 }
 
 /** The row data for one member: full name, class, Lv, HP, charges (levels with max > 0), status and XP to next. */
-export function partyRowData(member: Character): PartyRowData {
+export function partyRowData(member: Character, leader = false): PartyRowData {
   const fallen = member.currentHp <= 0;
   const statuses = member.statusTracker.getAll().map((s) => s.effect.toUpperCase());
   if (fallen && statuses.length === 0) statuses.push('FALLEN');
@@ -49,6 +53,7 @@ export function partyRowData(member: Character): PartyRowData {
     status: statuses.join(' '),
     charges: charges.join(' '),
     fallen,
+    leader,
   };
 }
 
@@ -89,9 +94,10 @@ export class PartyPanel extends Window {
   /** The rows drawn by the last refresh. */
   get rows(): readonly PartyRowData[] { return this.data; }
 
-  refresh(members: readonly Character[]): void {
+  /** `lead`: the member marked `LEADER` (the field menu passes `fieldLeadMember`); none when omitted. */
+  refresh(members: readonly Character[], lead: Character | null = null): void {
     for (const child of this.rowsContainer.removeChildren()) child.destroy();
-    this.data = members.map(partyRowData);
+    this.data = members.map((m) => partyRowData(m, m === lead));
     this.data.forEach((row, i) => this.rowsContainer.addChild(this.drawRow(row, i * this.rowHeight)));
   }
 
@@ -112,6 +118,12 @@ export class PartyPanel extends Window {
     text(row.hp, 0, 1);
     text(row.status, col(32), 1);
     if (row.charges) text(row.charges, 0, 2);
+    if (row.leader) {   // right-aligned on the first line, in the boost tag's gold
+      const tag = new BitmapText({ text: LEADER_MARK, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: BOOST_TAG_COLOUR } });
+      tag.anchor.set(1, 0);
+      tag.position.set(this.contentWidth, 0);
+      c.addChild(tag);
+    }
     const barX = col(14), barW = col(16), barY = LINE_GAP + (FONT_SIZE - BAR_HEIGHT) / 2;
     const bar = new Graphics().rect(barX, barY, barW, BAR_HEIGHT).fill(0x000040);
     if (row.hpRatio > 0) {

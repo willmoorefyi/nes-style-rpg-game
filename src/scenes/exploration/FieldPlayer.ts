@@ -4,6 +4,8 @@ import type { PlaceholderTextures } from '../../rendering/PlaceholderTextures.js
 import type { Direction } from '../../rendering/SpriteAnimation.js';
 import type { MovementMode } from '../../entities/MovementMode.js';
 import { PlayerController } from '../../entities/PlayerController.js';
+import type { Character } from '../../entities/Character.js';
+import type { PartyManager } from '../../entities/PartyManager.js';
 
 /** The field hero and the class whose art it wears (the party leader's when it was built). */
 export interface FieldPlayer {
@@ -12,12 +14,18 @@ export interface FieldPlayer {
 }
 
 /**
- * The class id the field sprite wears: the first living member's, as in FF1 (U5); member 0's when all are down,
- * a warrior when the party is empty.
+ * The member the field sprite shows (QOL leader): the chosen `party.fieldLeader` while they live and are not stone;
+ * else, as in FF1 (U5), the first living member; member 0 when all are down; null for an empty party.
  */
+export function fieldLeadMember(party: Pick<PartyManager, 'all' | 'get'> & Partial<Pick<PartyManager, 'fieldLeader'>>): Character | null {
+  const chosen = party.fieldLeader;
+  if (chosen && chosen.currentHp > 0 && !chosen.statusTracker.has('stone')) return chosen;
+  return party.all.find((m) => m.currentHp > 0) ?? party.get(0);
+}
+
+/** The class id the field sprite wears: `fieldLeadMember`'s, a warrior when the party is empty. */
 export function leaderClassId(game: Pick<Game, 'party'>): string {
-  const lead = game.party.all.find((m) => m.currentHp > 0) ?? game.party.get(0);
-  return lead?.classData.id ?? 'warrior';
+  return fieldLeadMember(game.party)?.classData.id ?? 'warrior';
 }
 
 /** Record the hero's tile and facing on the game (save/load, and the battle snapshot for Retry / Return to Field). */
