@@ -347,6 +347,18 @@ objects:
   x: 22
   y: 17
 npcs:
+- id: keep_bat_courtyard
+  sprite: bat
+  x: 20
+  y: 19
+  wander: true
+  dialog: [Eek! Eek!, The bat wheels once round your head and flits up into the broken arches.]
+- id: keep_bat_hall
+  sprite: bat
+  x: 18
+  y: 8
+  wander: true
+  dialog: [Skree!, 'It hangs from a rusted chain, folds its wings, and watches you with two red pinpricks.']
 - id: chest_courier
   sprite: chest
   x: 3

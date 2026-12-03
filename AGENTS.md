@@ -726,6 +726,12 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   | w_lm5_mermaids`.
 - No placeholder NPCs left: the fairy (`sprite: fairy`, Gaia's spring) and the sea-shrine mermaids (`sprite:
   mermaid`, all four on `sea-shrine-b1`, the elder included) have their own sheets, untinted.
+- **The Western Keep's bats (2026-12-03).** The keep is FF1's ruin: no residents but the false king / Astos and four
+  wandering bats (`elf/keep.py` `bat()`, two per floor). Their sheet `bat` is the user's ChatGPT render (pack
+  `~/temp/ff-game/playtest/art/packs/bat/`), imported by `gen/field_user.py` with `band: bat` (20-32 px) and the
+  recipe key `hover: true`: each frame keeps its drawn height in its cell (a flier, never on row 93; it needs an on-grid
+  render at s = 1.0), with `walk: hop` (it flaps through its three frames). 1x Look: `characters.bat_cell`. Test:
+  `tests/data/keepBats.test.ts`.
 - **AR NPC sheets (AR-N, AR-N2; user rulings 2026-11-21).** 11 more field sheets from AR Stability
   control-structure renders (purpose `ar_npc`), re-cut offline by `npc_field_cut.py` (`--check` rebuilds all 13 with
   the fairy and the mermaid; `--only id[,id]`; `--raw DIR` writes each sheet before and after its edits): Lufenia's

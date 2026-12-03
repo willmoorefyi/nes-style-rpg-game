@@ -1,0 +1,112 @@
+{
+  "character": "bat",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/bat/field_2026-12-03.png",
+    "sha256": "700029dc0cafdb9d673873abae150826011c5c037b2bd89d20b6ae9aed898681"
+  },
+  "recipe": "field_user.yaml#bat",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-03",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/playtest/art/packs/bat",
+    "poses_reference.png": "ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "walk": "hop",
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 14,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "bat",
+    "heights": [
+      23,
+      25,
+      28,
+      23,
+      25,
+      28,
+      24,
+      27,
+      28
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 14,
+    "offsets": [
+      [
+        0,
+        32
+      ],
+      [
+        4,
+        30
+      ],
+      [
+        5,
+        33
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        4,
+        29
+      ],
+      [
+        5,
+        33
+      ],
+      [
+        5,
+        31
+      ],
+      [
+        6,
+        26
+      ],
+      [
+        6,
+        32
+      ]
+    ],
+    "lift": [
+      0,
+      0,
+      -6,
+      0,
+      1,
+      -6,
+      0,
+      2,
+      -5
+    ]
+  },
+  "imported": "2026-12-03",
+  "approved": "2026-12-03",
+  "user_review": "the Western Keep's bats (playtest 2026-12-03); imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

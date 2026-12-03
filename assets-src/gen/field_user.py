@@ -36,7 +36,7 @@ GW, GH, FOOT = 48, 96, 93
 ROWS, FRAMES = ("down", "up", "left"), ("stand", "step_left", "step_right")
 MAX_W = 46
 # drawn height bands (lo, hi, target) of the stand frames (plan 3.3)
-BANDS = {"adult": (84, 92, 88), "old": (80, 88, 84), "child": (50, 58, 54), "broom": (56, 72, 64)}
+BANDS = {"adult": (84, 92, 88), "old": (80, 88, 84), "child": (50, 58, 54), "broom": (56, 72, 64), "bat": (20, 32, 26)}
 
 
 def recipe(sid: str, path: Path | None = None) -> dict:
@@ -79,6 +79,9 @@ def cut(sid: str, rec: dict | None = None, gen: Path = HERE) -> tuple[Image.Imag
     s, why = scale(hs[0::3], rec["band"])
     figs, pal = MU.quantize([resample(rc, mm, s) for rc, mm, _ in cells], 1.0)
     hop = rec.get("walk") == "hop"
+    hover = bool(rec.get("hover"))
+    if hover and not (on_grid and s == 1.0):
+        raise SystemExit(f"{sid}: hover needs a render on the 3 x 3 grid at its own size")
     out = np.zeros((3 * GH, 3 * GW, 4), np.uint8)
     lifts, offs, trims = [], [], []
     for r in range(3):
@@ -97,6 +100,8 @@ def cut(sid: str, rec: dict | None = None, gen: Path = HERE) -> tuple[Image.Imag
             else:
                 tx = int(round(ref - upper_cx(f)))
             ty = FOOT - lift - ys.max()
+            if hover:                                      # 2026-12-03, the keep's bats: a flier keeps its drawn height
+                ty = cells[3 * r + c][2][1] - r * GH
             # CFP (2026-12-01): the selective outline may ink one px outside a figure drawn to the full MAX_W; px the
             # importer added (outside the render's own silhouette) that fall past the 1 px side margin are trimmed
             # (logged); the render's own px are never cut

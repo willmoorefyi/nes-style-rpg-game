@@ -95,8 +95,11 @@ describe('P1-1-06 and P3-07: gifts use the shared pickup line as their own messa
 // a ruin whose only residents are Astos (and, to come, bats), so the courtiers are gone; the empty throne is still
 // shown: no one sits it before the Marsh Cave's guard falls.
 describe('P1-1-07 / KEEP: the Western Keep is a ruin, its throne empty before the Marsh Cave', () => {
-  it('1F holds no one but its chests; 2F only its chests, the false king and Astos', () => {
-    const people = (map: string) => npcs(map).filter((n) => !n.chestItem).map((n) => n.id).sort();
+  it('1F holds no one but its chests and bats; 2F only its chests, bats, the false king and Astos', () => {
+    // FF1's Northwest Castle: bats and Astos, nobody else (the user's cave bat sheet, 2026-12-03)
+    const people = (map: string) => npcs(map).filter((n) => !n.chestItem && n.sprite !== 'bat').map((n) => n.id).sort();
+    expect(npcs('western-keep-1f').filter((n) => n.sprite === 'bat').length).toBe(2);
+    expect(npcs('western-keep-2f').filter((n) => n.sprite === 'bat').length).toBe(2);
     expect(people('western-keep-1f')).toEqual([]);
     expect(people('western-keep-2f')).toEqual(['astos', 'false_king']);
   });

@@ -17,9 +17,8 @@ throne. The walkable layout, the routes, the stairs, the four chests and the two
 (the travel figures of ff1-travel.yaml's `western_keep` stay in window): the rubble is walkable floor, and every
 blocking piece stands off the ways, in corners and against walls.
 
-Bats (to come: the user will render a bat field sheet; no bat sprite exists yet, so nothing here names one): they
-will hang in 2-4 spots, the courtyard (about (20, 19) on 1F), the long hall (about (18, 8)) and the two 2F galleries
-(about (4, 12) and (29, 12)).
+Bats (the user's cave bat field sheet `bat`, 2026-12-03; it hovers and flaps instead of walking): four flit about the
+ruin, the courtyard (20, 19) and the long hall (18, 8) on 1F, the two galleries (4, 12) and (29, 12) on 2F.
 
 Pass S1 (S1-4a, docs/STEPS_FF1_PLAN.md 4.2): FF1's keep has no random battles (chance 0), and its story route (gate
 to the king) is about 23 steps: the grand stair gives that route; the wings, galleries and chests stay for the clear.
@@ -138,7 +137,22 @@ f1.deco([["lectern"]], 29, 15)
 fallen(f1, 27, 21)
 broken_pillar(f1, 2, 8)                  # the stair rooms' corner columns, snapped
 broken_pillar(f1, 33, 8)
+BAT_LINES = {                              # every NPC says its own lines (tests/data/actOneDialog.test.ts, CT-10)
+    "courtyard": ["Eek! Eek!", "The bat wheels once round your head and flits up into the broken arches."],
+    "hall": ["Skree!", "It hangs from a rusted chain, folds its wings, and watches you with two red pinpricks."],
+    "west_gallery": ["Chit-chit-chit...", "A bat darts out of a cobweb, scattering dust over the rotten floorboards."],
+    "east_gallery": ["Eeeee!", "The bat swoops low over the toppled armour racks and is gone into the dark."],
+}
+
+
+def bat(bid: str, x: int, y: int) -> dict:
+    """One of the keep's bats: it wanders and only squeaks (FF1's Northwest Castle has bats and Astos, nobody else)."""
+    return {"id": f"keep_bat_{bid}", "sprite": "bat", "x": x, "y": y, "wander": True, "dialog": BAT_LINES[bid]}
+
+
 f1.npcs += [
+    bat("courtyard", 20, 19),
+    bat("hall", 18, 8),
     chest("courier", "phoenix_down", "a Phoenix Down", 3, 27),
     chest("chapel", "ether", "an Ether", 32, 27),
 ]
@@ -186,6 +200,8 @@ fallen(f2, 29, 9)
 broken_pillar(f2, 7, 17)
 broken_pillar(f2, 26, 17)
 f2.npcs += [
+    bat("west_gallery", 4, 12),
+    bat("east_gallery", 29, 12),
     chest("reliquary", "gold_armlet", "a Gold Armlet", 4, 3),
     chest("armoury", "hi_potion", "a Hi-Potion", 29, 3),
     # the false king takes the crown (his cutscene `elf_o_crown_taken`, behind the crown, takes it and sets

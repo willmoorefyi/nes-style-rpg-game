@@ -296,6 +296,18 @@ objects:
   x: 18
   y: 20
 npcs:
+- id: keep_bat_west_gallery
+  sprite: bat
+  x: 4
+  y: 12
+  wander: true
+  dialog: [Chit-chit-chit..., 'A bat darts out of a cobweb, scattering dust over the rotten floorboards.']
+- id: keep_bat_east_gallery
+  sprite: bat
+  x: 29
+  y: 12
+  wander: true
+  dialog: [Eeeee!, The bat swoops low over the toppled armour racks and is gone into the dark.]
 - id: chest_reliquary
   sprite: chest
   x: 4

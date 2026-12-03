@@ -15,7 +15,9 @@ const recipes = parse(readFileSync('assets-src/gen/field_user.yaml', 'utf-8')) a
 // the hero classes' walk sheets (pass CFP) share field_user.yaml; this file covers the NPC sheets, the classes are
 // tests/data/classFieldSheets.test.ts's
 const CLASS_IDS = new Set((parse(readFileSync('assets/data/classes.yaml', 'utf-8')) as { id: string }[]).map((c) => c.id));
-const IDS = Object.keys(recipes).filter((id) => !CLASS_IDS.has(id));
+// NPC sheets imported after the PT batch have their own tests: the keep's bat (it hovers; tests/data/keepBats.test.ts)
+const LATER_NPCS = new Set(['bat']);
+const IDS = Object.keys(recipes).filter((id) => !CLASS_IDS.has(id) && !LATER_NPCS.has(id));
 const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${id}/field.json`, 'utf-8')) as {
   backend: string; source: { file: string; sha256: string }; grid: number[]; bottom_row: number; rows: string[];
   frames: string[]; flip_rows: string[]; walk?: string; cut: { lift?: number[] }; approved: string | null;

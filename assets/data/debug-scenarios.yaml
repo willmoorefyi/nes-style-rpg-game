@@ -485,6 +485,16 @@
   items: {}
   gold: 100
   enemies: []
+- id: keep_bats
+  name: KEEP - Western Keep 1F courtyard, the bats (the user's cave bat, 2026-12-03)
+  mode: field
+  map: western-keep-1f
+  spawn: [20, 22]
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: pt3_dwarf_strongroom_key
   name: PT3 - Dwarf strongroom, with the Mystic Key
   mode: field

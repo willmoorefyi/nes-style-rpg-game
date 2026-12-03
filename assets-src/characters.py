@@ -703,6 +703,11 @@ def build_block(look: Look) -> Image.Image:
         for col, open_ in enumerate((False, True)):
             block.paste(chest_cell(open_).img, (col * CELL_W, 0))
         return block
+    if look.prop == "bat":                               # 2026-12-03: the Western Keep's bats (1x), a flap per frame
+        for row in range(4):
+            for col in range(3):
+                block.paste(bat_cell(col).img, (col * CELL_W, row * CELL_H))
+        return block
     if look.prop == "broom":                             # pass PT: Matoya's broom (1x), a hop in frame 1
         for row in range(4):
             for col in range(3):
@@ -732,6 +737,23 @@ def broom_cell(hop: bool) -> Canvas:
     cv.rect(7, 12 + dy, 8, 23 + dy, wood[BASE]); cv.rect(7, 12 + dy, 7, 23 + dy, wood[LT])
     box(cv, 4, 24 + dy, 11, 30 + dy, straw)
     cv.rect(5, 25 + dy, 10, 25 + dy, shade_ramp(22, 5, 5)[BASE])
+    return _finish(cv)
+
+
+def bat_cell(flap: int) -> Canvas:
+    """A cave bat hovering mid-cell (the 1x Look of the `bat` field sheet): wings level (0), up (1) or down (2)."""
+    cv = new()
+    fur, wing = shade_ramp(12, 6, 8), shade_ramp(14, 11, 17)
+    y = 12 if flap == 1 else 13
+    box(cv, 6, y, 9, y + 4, fur)                         # the body
+    cv.set(6, y - 1, fur[BASE]); cv.set(9, y - 1, fur[BASE])     # the ears
+    cv.set(7, y + 1, P.c15(31, 4, 4)); cv.set(8, y + 1, P.c15(31, 4, 4))   # the red eyes
+    tips = {0: (y + 1, y + 1), 1: (y - 3, y - 1), 2: (y + 5, y + 3)}[flap]
+    for side in (-1, 1):
+        x0 = 5 if side < 0 else 10
+        for i in range(4):
+            x = x0 + side * i
+            cv.rect(x, min(tips[1], y + 1) if i < 2 else tips[0], x, y + 2, wing[BASE if i % 2 else MD])
     return _finish(cv)
 
 
@@ -1083,4 +1105,5 @@ ROSTER: dict[str, Look] = {
     "elf_prince": Look(hair=(30, 30, 30), hair_style="long", outfit="coat", cloth=(5, 14, 9), trim=(24, 25, 28),
                        pants=(28, 28, 28), gear="crown", gear_color=(24, 25, 28), cape=(20, 24, 22)),
     "broom": Look(hair=None, prop="broom"),
+    "bat": Look(hair=None, prop="bat"),                  # 2026-12-03: the Western Keep's cave bats
 }

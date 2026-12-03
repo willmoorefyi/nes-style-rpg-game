@@ -953,3 +953,18 @@ valkyrie:
   source_name: valkyrie_overworld.png
   approved: "2026-12-02"
   user_review: "class walk sheet from the CFP pack; imported on request"
+bat:
+  file: user_art/bat/field_2026-12-03.png
+  sha256: 700029dc0cafdb9d673873abae150826011c5c037b2bd89d20b6ae9aed898681
+  band: bat
+  walk: hop
+  hover: true
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-03"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/playtest/art/packs/bat
+    poses_reference.png: ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e
+  source_name: cave_bat_overworld.png
+  approved: "2026-12-03"
+  user_review: "the Western Keep's bats (playtest 2026-12-03); imported on request"
