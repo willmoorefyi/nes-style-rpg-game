@@ -8,6 +8,7 @@ Battle art (party, monsters) is the AI-generated 2x art built from assets-src/ge
 docs/ART_MONSTERS_PLAN.md); battle backgrounds are staged once by assets-src/tools/stage_backgrounds.py.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -257,6 +258,9 @@ def field_rows() -> dict[str, dict]:
     return chars
 
 
+MAX_TEX_SIDE = 16384   # WebGL MAX_TEXTURE_SIZE on Apple GPUs (and the common desktop floor); a bigger texture fails to upload
+
+
 def field_aliases(have: set[str], path: Path | None = None) -> dict[str, str]:
     """Pass CB (docs/CLASS_BARBARIAN_PLAN.md 6): the temporary field aliases of gen/field_alias.yaml {alias: target};
     refused when the alias has its own approved field sheet or the target has none."""
@@ -284,8 +288,11 @@ def build_field_ai() -> None:
     first = next(iter(next(iter(chars.values())).values()))[0]
     gw, gh = first["grid"]
     ncol = len(PU.WALK_COLS)
-    per_row = 4
     blocks = list(chars.items())
+    # 2026-12-02: the atlas grew 4 blocks wide to 2688 x 24576 (past WebGL's MAX_TEXTURE_SIZE of 16384 on Apple GPUs:
+    # every field sprite drew as a black box). The blocks per row now follow the count, so the scaled atlas stays
+    # near square (each side under MAX_TEX_SIDE); the runtime reads each sheet's origin from the json.
+    per_row = max(4, math.ceil(math.sqrt(len(blocks) * (gh * 4) / (gw * ncol))))
     atlas = Image.new("RGBA", (gw * ncol * per_row, gh * 4 * ((len(blocks) + per_row - 1) // per_row)), (0, 0, 0, 0))
     sheets, fallbacks = {}, {}
     for n, (cid, dirs) in enumerate(blocks):
@@ -316,7 +323,10 @@ def build_field_ai() -> None:
     aliases = field_aliases(set(sheets))
     for alias, target in aliases.items():              # pass CB: a class without its own field sheet yet
         sheets[alias] = dict(sheets[target])
-    scaled(atlas, AI_SCALE).save(out / "characters-ai.png")
+    big = scaled(atlas, AI_SCALE)
+    if max(big.size) > MAX_TEX_SIDE:
+        raise SystemExit(f"field_ai: the atlas would be {big.size[0]} x {big.size[1]}, over {MAX_TEX_SIDE} px a side")
+    big.save(out / "characters-ai.png")
     (out / "characters-ai.json").write_text(json.dumps({
         "cell": [gw, gh], "cols": ncol, "rows": 4, "fieldScale": AI_SCALE, "footRow": first["bottom_row"],
         "columns": PU.WALK_COLS, "walkSequence": PU.WALK_SEQUENCE, "walkPhases": PU.WALK_PHASES,
