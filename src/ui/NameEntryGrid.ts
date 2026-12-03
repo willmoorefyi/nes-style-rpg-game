@@ -1,5 +1,5 @@
 import { Container, BitmapText } from 'pixi.js';
-import type { InputManager } from '../core/InputManager.js';
+import type { InputManager, TypedKey } from '../core/InputManager.js';
 import type { EventBus } from '../core/EventBus.js';
 import { NES_FONT } from './NESFont.js';
 import { uiEventBus } from './uiSounds.js';
@@ -15,8 +15,8 @@ const BACK = 'Back';
 const END = 'End';
 /** Back and End are each drawn three letter cells wide. */
 const WIDE_CELLS = 3;
-/** The help line under the grid (U7). */
-export const NAME_GRID_HELP = 'Z: type   X: delete   Choose End when done.';
+/** The help line under the grid (U7; QOL names: typing). */
+export const NAME_GRID_HELP = 'Type a name, Enter when done.   Arrows + Space: pick a key.';
 
 /** Trim, keep only `[A-Za-z0-9 .-]`, cap at 6 characters; an empty name means `fallback`. */
 export function normalizeName(raw: string, fallback: string): string {
@@ -44,7 +44,17 @@ export interface NameEntryGridConfig {
   y?: number;
 }
 
-/** FF-style letter grid: A-Z, a-z, 0-9, `.`, `-`, space, then Back / End. */
+/**
+ * FF-style letter grid: A-Z, a-z, 0-9, `.`, `-`, space, then Back / End.
+ *
+ * Two ways in (QOL names, 2026-12-03). **Typing:** a typed character the grid has is entered (case as typed; others
+ * are ignored) and the cursor jumps to its key; Backspace deletes (and stops at an empty name); Escape is cancel
+ * (delete, or leave the grid when empty); Enter finishes the name as End does. A typed key's own action is spent
+ * (`InputManager.consumeKey`), so Z and X type letters instead of confirming or deleting. **The grid:** the arrows
+ * move the cursor; after an arrow move Enter and Space pick the highlighted key (End finishes there) until the
+ * next typed character; before any arrow move Space types a space. The cursor starts on End, so a first Enter
+ * accepts the default either way. Confirm / cancel actions that come from no typed key keep their old meaning.
+ */
 export class NameEntryGrid extends Container {
   private readonly rows: string[][];
   private row: number;
@@ -52,6 +62,10 @@ export class NameEntryGrid extends Container {
   private entered: string;
   /** True until the player edits: the first letter typed replaces the pre-filled default. */
   private pristine = true;
+  /** The last input was an arrow move: Enter and Space pick the highlighted key instead of finishing / typing. */
+  private navigating = false;
+  /** onDone or onExit has run: later keys of the same frame are ignored. */
+  private closed = false;
   private readonly config: NameEntryGridConfig;
   private readonly nameText: BitmapText;
   private readonly cursorText: BitmapText;
@@ -86,6 +100,11 @@ export class NameEntryGrid extends Container {
   get cursorCell(): string { return this.rows[this.row][this.col]; }
 
   update(input: InputManager): void {
+    for (const t of input.typedKeys()) {
+      if (this.closed) return;
+      if (this.typeKey(t)) input.consumeKey(t.code);
+    }
+    if (this.closed) return;
     if (input.isJustPressed('up')) this.move(-1, 0);
     else if (input.isJustPressed('down')) this.move(1, 0);
     else if (input.isJustPressed('left')) this.move(0, -1);
@@ -97,10 +116,30 @@ export class NameEntryGrid extends Container {
     }
   }
 
+  /** Handle one typed key; true when it is the grid's (its action must not fire too), even if it changed nothing. */
+  private typeKey(t: TypedKey): boolean {
+    if (t.key === 'Enter') { this.press(this.navigating ? this.cursorCell : END); return true; }
+    if (t.key === 'Escape') { this.bus?.emit('cursorCancel', {}); this.backspace(); return true; }
+    if (t.key === 'Backspace') {
+      // a held Backspace repeats: it stops at an empty name instead of leaving the grid
+      if (this.entered.length > 0) { this.bus?.emit('cursorCancel', {}); this.backspace(); }
+      return true;
+    }
+    if (t.key === ' ' && this.navigating) { this.press(this.cursorCell); return true; }
+    if (!ALLOWED.has(t.key)) return false;
+    this.navigating = false;
+    const at = LETTERS.indexOf(t.key);
+    this.row = Math.floor(at / COLUMNS);
+    this.col = at % COLUMNS;
+    this.press(t.key);
+    return true;
+  }
+
   /** The config's bus, else the game's UI bus (cursor sounds, I3). */
   private get bus(): EventBus | undefined { return this.config.eventBus ?? uiEventBus(); }
 
   private move(dRow: number, dCol: number): void {
+    this.navigating = true;
     const n = this.rows.length;
     const bottom = n - 1;
     if (dRow !== 0) {
@@ -119,6 +158,7 @@ export class NameEntryGrid extends Container {
   private press(cell: string): void {
     this.bus?.emit('cursorSelect', {});
     if (cell === END) {
+      this.closed = true;
       this.config.onDone(normalizeName(this.entered, this.config.defaultName));
       return;
     }
@@ -130,7 +170,7 @@ export class NameEntryGrid extends Container {
 
   /** Delete a letter, or leave the grid when the name is already empty. */
   private backspace(): void {
-    if (this.entered.length === 0) { this.config.onExit(); return; }
+    if (this.entered.length === 0) { this.closed = true; this.config.onExit(); return; }
     this.pristine = false;
     this.entered = this.entered.slice(0, -1);
     this.redraw();

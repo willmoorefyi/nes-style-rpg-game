@@ -67,6 +67,9 @@ export function tapInput() {
   return {
     isPressed: vi.fn(() => false),
     isJustPressed: vi.fn((a: InputAction) => a === pressed),
+    // no keyboard text: the name grid takes the action path (QOL names)
+    typedKeys: vi.fn(() => []),
+    consumeKey: vi.fn(),
     tap(action: InputAction, update: () => void): void {
       pressed = action;
       update();
