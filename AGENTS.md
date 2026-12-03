@@ -1182,6 +1182,8 @@ Stability-on-Bedrock calls (pass C: the Chaos colossus masters via `gen/colossus
 
 The title screen shows a **Debug** option in dev mode (`npm run dev`). It loads pre-configured battle scenarios from `assets/data/debug-scenarios.yaml` for rapid testing.
 
+**Title > Debug** opens the debug menu (`src/scenes/debugMenu/DebugMenuScene.ts`, lazy `debugMenu`, dev-gated so production drops it; QOL debug, user request 2026-12-03): a scrolling list whose first row, **Battle sandbox**, opens `debugSandbox` as before, then every scenario of `debug-scenarios.yaml` in file order, each its `name` (cut to 100 chars with an ellipsis) behind a `FIELD` / `BATTLE` tag; the help lines under the list show the selected scenario's id, mode and full name. Up / down move (wrapping, held keys repeat), left / right page by 10 (stopping at an end; from the end row they wrap), confirm runs the scenario through `DebugScenarioLoader.run` (the `?scenario=` path: a battle is pushed over the menu and comes back to it, a field scenario switches to the field), cancel goes back to the title. The last picked row is kept for the page load (`debugMenuSession`), so reopening Debug lands on it. The list, paging and name fit are pure (`debugMenuModel.ts`). `?scenario=<id>` and `?sandbox=<level>` bypass the list unchanged. Tests: `tests/scenes/debugMenu/`, `tests/scenes/TitleScene.test.ts`.
+
 ### How to Add a New Debug Scenario
 
 1. Open `assets/data/debug-scenarios.yaml`
@@ -1211,7 +1213,7 @@ The title screen shows a **Debug** option in dev mode (`npm run dev`). It loads 
   enemies: [garland]        # enemy IDs from enemies.yaml
 ```
 
-3. Selecting Debug runs the first scenario; pick another with `?scenario=<id>` in the dev URL (e.g. `http://localhost:5173/?scenario=knight_party`). Add `&art=ai` to preview approved AI battle art
+3. Pick it from the Debug menu's list, or open it directly with `?scenario=<id>` in the dev URL (Debug then runs it without the list; an unknown id runs the first scenario) (e.g. `http://localhost:5173/?scenario=knight_party`). Add `&art=ai` to preview approved AI battle art
 4. Class IDs must match `assets/data/classes.yaml`, item IDs must match `assets/data/items.yaml`, spell IDs must match `assets/data/spells.yaml`, enemy IDs must match `assets/data/enemies.yaml`
 5. Run `npm run test:fast` to verify cross-file references are valid
 
@@ -1227,6 +1229,7 @@ Scenario families (see the comments in `assets/data/debug-scenarios.yaml`; field
 | `assets/data/debug-scenarios.yaml` | Scenario definitions |
 | `src/systems/DebugScenarioLoader.ts` | Loads YAML, builds party, triggers battle |
 | `src/scenes/TitleScene.ts` | Debug menu item (dev mode only) |
+| `src/scenes/debugMenu/DebugMenuScene.ts`, `debugMenuModel.ts` | The debug menu: the sandbox and every scenario to pick from |
 
 ---
 

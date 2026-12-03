@@ -242,7 +242,7 @@ describe('TitleScene: Continue opens Load without the "lost" warning (U6, U revi
   });
 });
 
-describe('Fg: Debug opens the battle sandbox; ?scenario= still runs that scenario (§3.8)', () => {
+describe('Fg / QOL debug: Debug opens the debug menu; ?scenario= still runs that scenario (§3.8)', () => {
   /** Down to Debug (New Game, Continue, Debug), then confirm: one action per update. */
   async function pickDebug(search: string) {
     window.history.replaceState({}, '', `/${search}`);
@@ -260,11 +260,12 @@ describe('Fg: Debug opens the battle sandbox; ?scenario= still runs that scenari
 
   afterEach(() => { window.history.replaceState({}, '', '/'); vi.restoreAllMocks(); });
 
-  it('without ?scenario= Debug pushes debugSandbox (old: it ran the first scenario)', async () => {
+  it('without ?scenario= Debug pushes debugMenu (QOL debug; old: debugSandbox, before that the first scenario)', async () => {
     const { DebugScenarioLoader } = await import('../../src/systems/DebugScenarioLoader.js');
     const load = vi.spyOn(DebugScenarioLoader.prototype, 'loadScenarios').mockResolvedValue([]);
     const game = await pickDebug('?mute=1');
-    expect(game.scenes.push).toHaveBeenCalledWith('debugSandbox');
+    expect(game.scenes.push).toHaveBeenCalledWith('debugMenu');
+    expect(game.scenes.push).not.toHaveBeenCalledWith('debugSandbox');
     expect(load).not.toHaveBeenCalled();
   });
 
@@ -278,6 +279,7 @@ describe('Fg: Debug opens the battle sandbox; ?scenario= still runs that scenari
     expect(run).toHaveBeenCalledTimes(1);
     expect(run.mock.calls[0][0].id).toBe('r_menus');
     expect(game.scenes.push).not.toHaveBeenCalledWith('debugSandbox');
+    expect(game.scenes.push).not.toHaveBeenCalledWith('debugMenu');
   });
 
   it('?sandbox= pushes debugSandbox on the first enter with no press, once per page load (old: it needed Debug)', async () => {
@@ -291,6 +293,7 @@ describe('Fg: Debug opens the battle sandbox; ?scenario= still runs that scenari
     scene.enter();
     await new Promise((r) => setTimeout(r, 0));
     expect(game.scenes.push).toHaveBeenCalledWith('debugSandbox');
+    expect(game.scenes.push).not.toHaveBeenCalledWith('debugMenu');   // QOL debug: the deep link skips the list
     scene.onResume();
     scene.exit();
     scene.enter(); // Title from the sandbox: the title stays
