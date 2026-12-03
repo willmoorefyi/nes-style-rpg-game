@@ -71,7 +71,7 @@ export class TitleScene implements Scene {
     menuWindow.addChild(this.menu);
     this.container.addChild(menuWindow);
     if (takeBestiaryDeepLink()) this.onSelect('bestiary');   // ?bestiary=<id> (dev), once per page load
-    else if (takeSandboxDeepLink()) this.onSelect('debug');   // ?sandbox=<level> (dev): the sandbox starts its fight
+    else if (takeSandboxDeepLink()) this.onSelect('sandbox');   // ?sandbox=<level> (dev): the sandbox starts its fight
   }
 
   update(_dt: number): void {
@@ -96,12 +96,15 @@ export class TitleScene implements Scene {
         .catch(failed('Failed to open the load menu:'));
     } else if (value === 'bestiary') {
       Promise.resolve(this.game.scenes.push('bestiary')).catch(failed('Failed to open the bestiary:'));
+    } else if (import.meta.env.DEV && value === 'sandbox') {
+      // the ?sandbox= deep link opens the battle sandbox directly (docs/FEEDBACK_PLAN_2026-11-14.md §3.8)
+      Promise.resolve(this.game.scenes.push('debugSandbox')).catch(failed('Failed to open the debug sandbox:'));
     } else if (import.meta.env.DEV && value === 'debug') {
       // dev only (the gate lets Vite drop the debug chunks from production): ?scenario=<id> runs that scenario as
-      // before; otherwise Debug opens the battle sandbox (docs/FEEDBACK_PLAN_2026-11-14.md §3.8)
+      // before; otherwise Debug opens the debug menu (QOL debug: the sandbox, then every scenario to pick from)
       const search = typeof location === 'undefined' ? '' : location.search;
       if (!new URLSearchParams(search).has('scenario')) {
-        Promise.resolve(this.game.scenes.push('debugSandbox')).catch(failed('Failed to open the debug sandbox:'));
+        Promise.resolve(this.game.scenes.push('debugMenu')).catch(failed('Failed to open the debug menu:'));
         return;
       }
       import('../systems/DebugScenarioLoader.js').then(({ DebugScenarioLoader, pickScenario }) => {

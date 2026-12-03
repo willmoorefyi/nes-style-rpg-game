@@ -89,6 +89,10 @@ window.onunhandledrejection = (e) => showError(`Unhandled: ${e.reason}`);
     return new BestiaryScene(game);
   });
   if (import.meta.env.DEV) {
+    game.scenes.registerLazy('debugMenu', async () => {
+      const { DebugMenuScene } = await import('./scenes/debugMenu/DebugMenuScene.js');
+      return new DebugMenuScene(game);
+    });
     game.scenes.registerLazy('debugSandbox', async () => {
       const { DebugSandboxScene } = await import('./scenes/debugSandbox/DebugSandboxScene.js');
       return new DebugSandboxScene(game);
