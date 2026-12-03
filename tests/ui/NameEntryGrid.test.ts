@@ -5,7 +5,7 @@ import { visibleLabels } from '../helpers/realData.js';
 describe('U7: the name grid help line', () => {
   it('shows under the grid', () => {
     const g = new NameEntryGrid({ defaultName: 'FGHTR', onDone: () => {}, onExit: () => {} });
-    expect(NAME_GRID_HELP).toBe('Z: type   X: delete   Choose End when done.');
+    expect(NAME_GRID_HELP).toBe('Type a name, Enter when done.   Arrows + Space: pick a key.');
     expect(g.help).toBe(NAME_GRID_HELP);
     expect(visibleLabels(g)).toContain(NAME_GRID_HELP);
   });

@@ -848,6 +848,10 @@ Cutscenes are scripts in `assets/data/cutscenes.yaml`, played by `CutsceneManage
 - **cutscene end:** field cutscene dialog steps take confirm at once (`holdOff: false`); the 24-frame confirm hold-off comes once when the cutscene ends.
 - **controls hint (FX-R, P3-R1):** the first-run hint over the field (`ControlsHint`, until `ff1_controlsSeen` is stored) is dismissed by any key and the key still acts on that frame; it used to swallow the first press of a fresh browser (the airship did not land on the first confirm).
 
+### Typed text (QOL names)
+
+`InputManager.typedKeys()` lists the text keys pressed since the last `update()` (printable `e.key` characters as typed, plus Backspace / Enter / Escape; key repeat kept; Ctrl / Meta / Alt chords, IME composition and a key whose action is held off left out; emptied by `update()` and `holdOff()`). A reader that acts on one calls `consumeKey(code)`, which spends that key's action for the frame. No other scene reads them, so every other scene behaves as before. The party-creation name grid (`src/ui/NameEntryGrid.ts`) is the one reader: a typed character the grid has is entered (case kept, others ignored; the cursor jumps to its key), Backspace deletes (stopping at an empty name), Escape is cancel (delete, or back to the class menu when empty), Enter finishes the name as End does; Z and X type letters there and never confirm / cancel. The arrows still move the cursor, and after an arrow move Enter and Space pick the highlighted key until the next typed character. Test mocks of the input need `typedKeys: () => []` and `consumeKey` (`tapInput` has them). Tests: `tests/core/InputManagerTyping.test.ts`, `tests/ui/NameEntryTyping.test.ts`, `tests/scenes/PartyCreationTyping.test.ts`.
+
 ### Field engine notes (FX-C)
 
 - **The wrap (WR):** on a wrapped map `PlayerController` steps to an unwrapped drawn target (-1 or W) and normalises
