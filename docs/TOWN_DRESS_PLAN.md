@@ -83,17 +83,21 @@ follow the walk-behind rule: their family is listed in `tools/walk_behind.py` `F
 ## 3. Budget and the generation route
 
 - **No Gemini, no OpenAI.** Only Stability on Bedrock (Stable Image Ultra), which the user ruled free.
-- `assets-src/gen/budget.json` gets a live `bedrock` block, pass `TD`, cap 120: `td_onrac` 50, `td_gaia` 50,
-  `reserve` 20. Up to 3 tries per prop (a re-roll changes the seed or the wording).
-- The paid calls run only from the main checkout (`bedrock.invoke` refuses a linked worktree). The scratch driver
-  `gen/town_dress_gen.py` imports the main checkout's `gen/bedrock` and points its `BUDGET` at this branch's
-  `budget.json`, so the gate (paid, main checkout, pass cap, per-purpose caps, ledger row before the first try) runs
-  unchanged. The renders land in the main checkout's untracked cache and its ledger. They are copied to this branch
-  and committed (`git add -f` for the cache files). The main checkout's ledger is then restored with
-  `git checkout -- assets-src/gen/cache/bedrock_ledger.jsonl`, and nothing else there changes.
-- Review: every render as a x4 contact sheet in `~/temp/ff-game/playtest2/town_dress/review/`. A prop is kept only
-  when it reads clearly at 96 screen px and matches its theme's palette and building language. The picks and the
-  rejects are logged in section 5.
+- **As run (user ruling 2026-12-04, mid-pass):** "I don't need to track a ledger for Bedrock image calls as those are
+  functionally free for me." The guard was relaxed in its own commit ("GEN: Bedrock image calls are unledgered and
+  uncapped"). `bedrock.invoke` needs only `paid=True` and runs from any checkout, with no budget block, no cap and no
+  ledger row. The render's sidecar records its provenance, and so does each approved prop (model, seed,
+  `prompt_sha256`, `cache_key`, `render_sha256`), checked by `bedrock.provenance_ok`. The BR ledger is frozen
+  history. So pass TD has **no** budget.json block. The plan's pass TD (cap 120) was dropped before any commit, and
+  the 41 calls made before the ruling from the main checkout were taken out of its ledger again
+  (`git checkout -- assets-src/gen/cache/bedrock_ledger.jsonl`). Their renders were copied here; untracked copies stay
+  in the main checkout's cache.
+- The driver is `gen/town_dress_gen.py` (`run <tag ...>`, `list`); the prompts and picks are `gen/town_dress_spec.py`;
+  the cutter is `gen/town_dress_cut.py` (`--check`, `--native DIR`, `--review DIR [tags] [--tol N --rim N --pocket N]`).
+  The renders the sheet reads are committed (`git add -f`).
+- Review: every render as a x4 contact sheet in `~/temp/ff-game/playtest2/town_dress/review/`: every variant on grey
+  and on grass, beside the raw render. A prop is kept only when it reads clearly at 96 screen px and matches its
+  theme's palette and building language. Up to 3 tries per prop.
 
 ## 4. Dressing and gates
 
@@ -109,4 +113,37 @@ follow the walk-behind rule: their family is listed in `tools/walk_behind.py` `F
 
 ## 5. Log
 
-(Filled in as the pass runs.)
+**Calls.** 41 Stable Image Ultra requests: 39 renders and 2 refused by Stability's prompt filter (`gai_ropecoil`,
+`gai_ropecoil_2`, most likely the word "hemp"). Round 1: 32 renders, one per prop. Round 2: 7 re-rolls plus the 2
+filtered rope prompts. No Gemini, no OpenAI.
+
+**Picks** (render tag, variant #, cells; `gen/town_dress_spec.py` SPEC):
+- Onrac (16): codrack #5 2x1 (planned 2x2; the frame is wide and low), netpile_2 #3 (round 1's read as a heap of
+  potatoes), crabpots #1, ropecoil #0, anchor #0, buoys #0, figurehead_2 #0 (round 1 drew a nude figure with no tail),
+  whalebone_2 #3 (round 1's two jaw bones did not meet), fishstall #0 2x2, shrine #1 1x1 (planned 1x2; squat),
+  tarpot #2, bollard #2, rowboat #1 2x1, fishbasket #1, kelpbarrel #2, oars #3 1x2 (an oar post, not a rack).
+- Gaia (15): cairn #1, chimes_2 #2 (round 1's frame came apart), vane #1, windsock #1, heather #0, drystone #1 2x1,
+  skep #2, wool_2 #3 (white fleece on white: cut with tol 12, pocket 0, both new cut options), spinwheel #0,
+  ropecoil_3 #3, millstone_2 #0 (round 1 drew sacks and urns, no millstone), barometer #0 1x2, trough #2 2x1,
+  flagline #0 2x1, herbs #3.
+- **Dropped:** `gai_kiterack`. After two tries the kites float free of the rail (round 1 drew pennant frames). The
+  approved AR-W2 kite tower `gai_kite` already carries the motif. Gaia ships 15 props.
+
+**Cut.** `approved/town/props_td.{png,json}`: 31 props, 768x288, 32 colours, 15-bit (bit-replicated, as props_ar),
+binary alpha. `prop_cut.objects` gained a `pocket` option (default 6, so props_ar rebuilds unchanged).
+
+**Placement.** `layouts/town_dress.py` places each prop as a `collide: alpha` deco with `alpha_min` 0.05. At the
+default 0.25 the poles, posts and flag lines (10-20 % of a cell) were walk-through. The per-town tables are
+`water/town_onrac_dress.py` and `wind/town_gaia_dress.py`, by intent.
+- **Onrac: 70 placements.** The cod-drying ground replaces the two fence racks. Also the north tar yard, the fish
+  market by Bell Square, the figurehead and the pilgrim shrines at the lane corners, the quay yards, the shingle
+  beside both piers, and the dry dock walkways.
+- **Gaia: 71 placements.** The beekeeper's skeps replace the two crates. Also the court's instruments, the spinner's
+  wheel and fleece, the healer's herbs, the shepherd's trough and wool, millstones by the mills, the ropemaker's
+  rope, and cairns, heather, dry-stone walls, flag lines, chimes and windsocks on every terrace and lip.
+- Elfheim, for comparison: about 90 pieces other than its trees and 522 hedge cells.
+
+The compiler caught and I fixed these on the way: props on house ridge rows (walkable roof rows), pier planks (no
+object may stand on a bridge), a fir's crown and the AR-W2 shells; and five sealed pockets (`no_unreachable_walkable`)
+behind the windmill, the beekeeper's nook, the fold's strip, column 33 by the gorge and (48, 38). Tall props
+(figurehead, oars, whale-bone arch, fish stall, chimes, vane, windsock, barometer) are walk-behind families.

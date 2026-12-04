@@ -826,6 +826,8 @@ pieces, Crescent's canals) before it writes its source. `build_map.styled()` loo
 modular terracotta roof every house width can use, gold-ribbed domed villas, the rotunda inn; `clean` repaints SD3.5's
 wall cracks, `town_theme_clean.py`).
 
+**Town dress (pass TD, `docs/TOWN_DRESS_PLAN.md`).** Onrac and Gaia carry their own static props in their themes: 16 + 15 Stable Image Ultra props (Onrac: cod racks, nets, crab pots, anchors, buoys, a mermaid figurehead, a whale-bone arch, a fish stall, pilgrim shrines, tar kettles, bollards, rowboats ...; Gaia: cairns, chimes, vanes, windsocks, heather, dry-stone walls, skeps, fleece, a spinning wheel, rope, millstones, a barometer, a trough, flag lines, herbs) in `gen/approved/town/props_td.{png,json}` (cells `td_<id>_<r>_<c>`; prompts and picks `gen/town_dress_spec.py`, driver `gen/town_dress_gen.py`, cutter `gen/town_dress_cut.py --check`), placed by `layouts/town_dress.py` (`collide: alpha`, `alpha_min` 0.05) from the tables `water/town_onrac_dress.py` / `wind/town_gaia_dress.py`; tall ones are walk-behind families. Previews `?mute=1&scenario=td_onrac | td_gaia`. Test: `tests/data/townDress.test.ts`.
+
 **Cardia Deep (pass CD).** The dragon great village under the Cardia isles has its own approved brief,
 `docs/DRAGON_CITY_BRIEF.md` (concept, palette, architecture, districts, set pieces, NPC dress), with its concept art in
 `docs/art/cardia/` and its implementation plan `docs/CARDIA_PLAN.md`. Its cells are the `dragon` sheet of
