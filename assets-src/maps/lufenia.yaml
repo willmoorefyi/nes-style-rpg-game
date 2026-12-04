@@ -622,14 +622,13 @@ npcs:
         onto a stone slab. Was it you who brought it back?']
   - text: [Emmerai! Lun dosk paravi.]
 - id: lufenia_shepherd
-  sprite: farmer
+  sprite: luf_citizen_m
   x: 6
   y: 20
   dialog:
   - condition: LUFENIAN_LEARNED
     text: [The mesa goats graze the moor below the domes. They do not like the silence any more than we do.]
   - text: ['Sorr tal''iquen, avesh mor.']
-  tint: '#dfe6f5'
   wander: true
 - id: lufenia_bellwright
   sprite: luf_citizen_m
@@ -671,7 +670,7 @@ npcs:
         been the same: keep the chime, keep the letters, and wait.']
   - text: ['Silv''en dorai, mok tessaral.']
 - id: lufenia_orator
-  sprite: townsman
+  sprite: luf_citizen_m
   x: 17
   y: 28
   dialog:
@@ -679,7 +678,6 @@ npcs:
     text: [I speak from the rostrum on feast days. Lately nobody comes; there is nothing to feast., Our makers wrote that the wind is a promise
         kept. Somebody up there has stopped keeping it.]
   - text: ['Brae lunith? Ohm, ohm sevai.']
-  tint: '#dfe6f5'
 - id: lufenia_copyist
   sprite: luf_citizen_f
   x: 10
@@ -690,7 +688,7 @@ npcs:
         so that no one who comes after has to begin again.']
   - text: ['Taliss''qor, veneth um.']
 - id: lufenia_skyglass_keeper
-  sprite: scholar
+  sprite: luf_citizen_m
   x: 45
   y: 8
   dialog:
@@ -698,9 +696,8 @@ npcs:
     text: [From this edge I watched a brass ship lift out of the far sands and turn toward the north., 'Our songs say the makers'' hulls had brass
         keels and sails that never needed wind. Was it yours?']
   - text: ['Nyr ossaleth, dru kai.']
-  tint: '#dfe6f5'
 - id: lufenia_terrace_wife
-  sprite: villager_f
+  sprite: luf_citizen_f
   x: 39
   y: 20
   dialog:
@@ -708,10 +705,9 @@ npcs:
     text: [We built our houses in steps so every family can see the sky over the next roof., My husband says the castle comes closer every year.
         I say the air is only clearer with the wind gone.]
   - text: [Fen'dral... fen'dral omir.]
-  tint: '#dfe6f5'
   wander: true
 - id: lufenia_aqueduct_tender
-  sprite: labourer
+  sprite: luf_citizen_m
   x: 25
   y: 22
   dialog:
@@ -719,9 +715,8 @@ npcs:
     text: ['The aqueduct carries light, not water. Our makers drew it down from the sky to warm the mesa.', Since the wind died the channel has
         dimmed to a thread. I polish its stones anyway.]
   - text: ['Corru vey, sallen tiq.']
-  tint: '#dfe6f5'
 - id: lufenia_stonecutter
-  sprite: villager
+  sprite: luf_citizen_m
   x: 43
   y: 34
   dialog:
@@ -729,9 +724,8 @@ npcs:
     text: ['I cut the steps of the terraces. Every stair on the mesa is mine, or my father''s, or his father''s.', 'The makers left one stair
         I could never cut: the beam of light at the top of the Mirage Tower.']
   - text: [Ilvass! Rhun dar'em.]
-  tint: '#dfe6f5'
 - id: lufenia_mother
-  sprite: young_woman
+  sprite: luf_citizen_f
   x: 20
   y: 30
   dialog:
@@ -739,7 +733,6 @@ npcs:
     text: ['My son wants to fly. I tell him our people did once, and came down again for a reason.', Nobody remembers the reason now. Only the
         coming down.]
   - text: ['Pehl osso, mira vanth.']
-  tint: '#dfe6f5'
 inspect:
 - x: 25
   y: 39
