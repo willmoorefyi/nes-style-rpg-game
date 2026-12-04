@@ -31,8 +31,8 @@ describe('designNotes: the pass W maps', () => {
   const rows = canonRows();
   const built = rows.filter((r) => isBuilt(r.id));
 
-  it('the canon lists every pass W map id (136; pass CD: bahamut-cave and -lair retired into cardia-deep)', () => {
-    expect(rows.length).toBe(136);
+  it('the canon lists every pass W map id (135; pass CD: bahamut-cave and -lair retired into cardia-deep; playtest 2026-12-03: crescent-circle into crescent\'s grove)', () => {
+    expect(rows.length).toBe(135);
   });
 
   it(`every built map has its design note (${built.length} built, ${rows.length - built.length} stubs pending)`, () => {

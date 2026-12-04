@@ -4,16 +4,15 @@ Every line is original. Read by `town_crescent.py`.
 - Most lines move with the story in three steps: before EARTH_CRYSTAL_LIT the town talks of the rot in the earth that
   the sages are watching; once the earth crystal shines again, of fire under the south and frost in its hollow; once
   the elder has given the canoe (CANOE_GIVEN), of the party's canoe and the rivers it opens.
-- Two hint NPCs (`*_hint`): the ferryman at the causeway names the sages, the geologist at the landing names the
+- Two hint NPCs (`*_hint`): the old ferryman on the lakeside names the sages, the geologist at the landing names the
   volcano.
 """
 from __future__ import annotations
 
 CANOE, LIT = "CANOE_GIVEN", "EARTH_CRYSTAL_LIT"
 
-# the land gate, the causeway head and the landing stage: wanderers stay out of the way in
-NO_WANDER = ([[x, y] for x in range(0, 6) for y in (17, 18)] + [[x, y] for x in range(18, 22) for y in range(34, 46)]
-             + [[x, y] for x in range(45, 51) for y in (17, 18)])
+# the land gate and the landing stage: wanderers stay out of the way in (the grove lane: town_crescent.py)
+NO_WANDER = [[x, y] for x in range(0, 6) for y in (17, 18)] + [[x, y] for x in range(45, 51) for y in (17, 18)]
 
 
 def said(canoe: list[str], lit: list[str], before: list[str]) -> list[dict]:
@@ -29,12 +28,12 @@ def npcs() -> list[dict]:
     return [
         # ── the hint NPCs (4.0.1) ──
         npc("ferryman_hint", "old_man", 22, 37, said(
-            ["The sages gave you their canoe? Then you'll not need my ferry, nor the causeway, nor my advice.",
+            ["The sages gave you their canoe? Then you'll not need my ferry, nor my advice.",
              "Mind you, I'll give the advice anyway: rivers bite. Paddle with your eyes open."],
             ["The sages have been on their feet all week, they say. Something stirred in their stones.",
-             "Walk the causeway south and ask them yourselves. They answer warriors before they answer me."],
-            ["Out on the islet sit the sages, twelve of them, in a ring of standing stones.",
-             "The causeway starts here. Walk it to the end and you'll find them, if they let themselves be found."]),
+             "Go up the lane off the Star Walk, through the gap in the north wall, and ask them in their grove. They answer warriors before they answer me."],
+            ["In the grove past the north wall stand the sages, twelve of them, in a ring among the trees.",
+             "Up from the Star Walk, through the gap between the turrets. You'll find them, if they let themselves be found."]),
             tint="#8ca0b4"),
         npc("geologist_hint", "scholar", 46, 18, said(
             ["A canoe! Take it down the south river and you'll reach the foot of Gurgu, the volcano.",
@@ -47,7 +46,7 @@ def npcs() -> list[dict]:
         npc("gate_warden", "guard", 4, 18, said(
             ["Off on the water, are you? The town will miss its most interesting visitors in a decade."],
             ["The harbour boats say the earth stopped trembling under Melmond. Your doing? The sages will want you."],
-            ["Welcome to Crescent Lake. We've no wall: the terraces and the water keep us, and the scholars keep quiet."]),
+            ["Welcome to Crescent Lake. Our only wall is the north one, round the sages' grove: the terraces and the water keep the rest."]),
             tint="#7890a8"),
         npc("fisher", "sailor", 49, 17, said(
             ["Your canoe went out past the landing this morning. Light as a leaf, that boat. Sages build well."],
@@ -58,7 +57,7 @@ def npcs() -> list[dict]:
             ["Hot winds off the south, cold ones off the hollow. My lenses fog both ways."],
             ["Lenses, spectacles, burning glasses. A town of readers is a town of squinters."])),
         # ── the Star Terrace ──
-        npc("apprentice", "mage", 30, 8, said(
+        npc("apprentice", "mage", 38, 9, said(   # off the grove lane's foot
             ["The master says your canoe's track on the lake is the brightest thing she saw all night. She was joking."],
             ["We turned the big tube south last night. The volcano's glow lit the clouds from beneath."],
             ["The astronomer charts the stars, and I chart the astronomer's moods. Both turn slowly."]), tint="#b4a0c8"),
@@ -90,7 +89,7 @@ def npcs() -> list[dict]:
         npc("pilgrim_a", "pilgrim", 38, 22, said(
             ["I walked here to see the Circle. I've stayed to see what the four of you do next."],
             ["Pilgrims come from every coast to the hostel now. The sages say the world is turning."],
-            ["I walked three months to sit by the Circle. They let me sit on the causeway. It's a start."])),
+            ["I walked three months to sit by the Circle. They let me sit at the edge of their grove. It's a start."])),
         npc("pilgrim_b", "old_woman", 42, 21, said(
             ["Go well on the water. I'll pray for the rivers to be kind to your canoe."],
             ["I prayed at the stones for the earth, and the earth answered. Now I pray about the fire."],

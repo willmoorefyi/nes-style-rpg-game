@@ -61,11 +61,11 @@ export const TOWN_TARGETS: readonly TownTarget[] = [
       + '`ert_melmond_bloom` turns the dead ground green on EARTH_CRYSTAL_LIT',
   },
   {
-    id: 'crescent', owner: 'FIR-T', map: 'crescent', size: [54, 46], houses: 9, interiors: 6, outdoorNpcs: 16,
+    id: 'crescent', owner: 'FIR-T', map: 'crescent', size: [54, 64], houses: 9, interiors: 6, outdoorNpcs: 16,
     interiorNpcs: 12, hints: { count: 2, keywords: ['sages', 'volcano'] },
     reactive: { min: 4, flag: 'CANOE_GIVEN' }, shops: five('crescent'), inn: 300, clinic: true,
-    character: "a scholars' town on terraces above the crescent water: boathouses, an observatory, the Circle's "
-      + 'stone ring on a lake islet (reached by a causeway)',
+    character: "a scholars' town on terraces above the crescent water: boathouses, an observatory, and "
+      + "through a gap in the north wall the Sages' Grove, where the twelve sages stand in a ring in the woods",
   },
   {
     id: 'onrac', owner: 'WAT-T', map: 'onrac', size: [50, 44], houses: 8, interiors: 6, outdoorNpcs: 14,
@@ -104,5 +104,4 @@ export const SITE_TARGETS: readonly { map: string; owner: string; npcs: number; 
   { map: 'caravan-camp', owner: 'WAT-O', npcs: 5, note: 'including the trader' },
   { map: 'cardia-deep', owner: 'ORD-O', npcs: 24,
     note: 'the dragon great village: Bahamut, the six of the old lair and the villagers' },
-  { map: 'crescent-circle', owner: 'FIR-T', npcs: 12, note: 'the Circle of Sages, Lukahn included' },
 ];

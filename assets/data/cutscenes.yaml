@@ -436,7 +436,7 @@
       text: "The airship settles on the grass at the desert's edge. Step aboard and press to rise; it lands only on open grass."
 # === end FIR-O ===
 # === FIR-T (pass W: owned by FIR-T) ===
-# S14: the elder of the Circle (crescent-circle, npc sage_elder; requiredFlags EARTH_CRYSTAL_LIT, onceFlag
+# S14: the elder of the Circle (crescent's Sages' Grove, npc sage_elder; requiredFlags EARTH_CRYSTAL_LIT, onceFlag
 # CANOE_GIVEN) gives the sages' canoe once the earth crystal shines again.
 - id: fir_sages_canoe
   steps:
@@ -445,7 +445,7 @@
     - type: dialog
       text: "Elder: \"Two rivers leave this lake, and no road crosses the mountains that ring it. Our fathers kept a boat for the day the rivers would be needed.\""
     - type: dialog
-      text: "Two novices carry a slim canoe of pale wood up from the islet's shore and lay it at your feet."
+      text: "Two novices carry a slim canoe of pale wood out from among the trees and lay it at your feet."
     - type: give_item
       item: canoe
       announce: true

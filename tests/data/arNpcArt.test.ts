@@ -74,7 +74,7 @@ describe('AR: where the maps place them', () => {
     const lair = Object.fromEntries(npcs('cardia-deep').filter((n) => n.id.startsWith('dragon_')).map((n) => [n.id, n.sprite]));
     expect(lair).toEqual({ dragon_ember: 'dragon_guard', dragon_storm: 'dragon_guard', dragon_moss: 'dragon_elder',
       dragon_frost: 'dragon_elder', dragon_tide: 'dragon_youth', dragon_ash: 'dragon_youth' });
-    const circle = npcs('crescent-circle');
+    const circle = npcs('crescent').filter((n) => n.id.startsWith('sage_'));
     for (const [id, s] of [['sage_east', 'sage_star'], ['sage_moss', 'sage_earth'], ['sage_ash', 'sage_flame']]) {
       const n = circle.find((x) => x.id === id)!;
       expect([n.sprite, n.tint], id).toEqual([s, undefined]);
