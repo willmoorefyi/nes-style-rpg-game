@@ -1,0 +1,58 @@
+/**
+ * LANDMARKS (user ruling 2026-12-03, from an FF1 landmark survey): Elfheim's graveyard (Link's grave, an Erdrick
+ * nod), Matoya's backwards broom, Queen Jane beside the King, Melmond's fallen-in houses and Lufenia's written words
+ * (unreadable until LUFENIAN_LEARNED). Read from the compiled maps the game plays (assets/maps/ai).
+ */
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import { CollisionMap } from '../../src/rendering/CollisionMap.js';
+import { WalkingMode } from '../../src/entities/WalkingMode.js';
+import { resolveNPCDialog, type ConditionalDialog, type MapData } from '../../src/types/index.js';
+
+const walk = new WalkingMode();
+const mapOf = (id: string) => parse(readFileSync(`assets/maps/ai/${id}.yaml`, 'utf-8')) as MapData;
+type Inspect = { x: number; y: number; text: string[] | ConditionalDialog[] };
+const inspects = (m: MapData) => ((m as unknown as { inspect?: Inspect[] }).inspect ?? []);
+const read = (i: Inspect, flags: string[] = []) => resolveNPCDialog(i.text, (f) => flags.includes(f));
+
+/** Cells reachable on foot from the map's first entrance, NPC cells blocked. */
+function reachable(m: MapData): Set<string> {
+  const col = new CollisionMap(m);
+  const npcs = new Set(m.npcs.map((n) => `${n.x},${n.y}`));
+  const start = Object.values(m.entrances ?? {})[0] as [number, number];
+  const seen = new Set([`${start[0]},${start[1]}`]);
+  const queue = [start];
+  while (queue.length) {
+    const [x, y] = queue.shift()!;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const k = `${x + dx},${y + dy}`;
+      if (seen.has(k) || npcs.has(k) || !col.isWalkable(x + dx, y + dy, walk)) continue;
+      seen.add(k);
+      queue.push([x + dx, y + dy]);
+    }
+  }
+  return seen;
+}
+const besideReachable = (seen: Set<string>, x: number, y: number) =>
+  [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has(`${x + dx},${y + dy}`));
+
+describe('LANDMARKS: the Elfheim graveyard', () => {
+  const m = mapOf('elfheim');
+  const col = new CollisionMap(m);
+  const graves = inspects(m).filter((i) => i.y <= 12);
+  it('six graves on the rise, each solid and read from a cell the gate reaches', () => {
+    const seen = reachable(m);
+    expect(graves).toHaveLength(6);
+    for (const g of graves) {
+      expect(col.isWalkable(g.x, g.y, walk), `(${g.x}, ${g.y})`).toBe(false);
+      expect(besideReachable(seen, g.x, g.y), `(${g.x}, ${g.y})`).toBe(true);
+    }
+  });
+  it("one reads FF1's \"Here lies Link\", one points to Erdrick's tomb east of Cornelia", () => {
+    const lines = graves.map((g) => read(g).join(' '));
+    expect(lines).toContain('Here lies Link.');
+    expect(lines.filter((l) => /Erdrick/.test(l) && /east of Cornelia/.test(l))).toHaveLength(1);
+    expect(new Set(lines).size).toBe(lines.length);
+  });
+});

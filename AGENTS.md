@@ -832,6 +832,11 @@ wall cracks, `town_theme_clean.py`).
 `town_theme_spec.py` (`theme_dragon`: `drg_*` set pieces, the `drg_wall` / `drg_floor` materials; cut option
 `bg_passes` for a two-tone backdrop) and the `drake_brazier` prop (`props_ar`, purpose `ar_dragon`).
 
+### Town landmarks (LANDMARKS, user ruling 2026-12-03)
+
+FF1 landmark nods, all on generated sources (test: `tests/data/townLandmarks.test.ts`; previews `?mute=1&scenario=lm_elf_graves`):
+- **Elfheim's graveyard** (`elf/town_elfheim.py` `GRAVES`): six pale-stone markers (Melmond's `mel_cross` / `mel_stone`, style `pale_stone`) on the rise east of the castle apron, a dirt path and an elf lamp; inspect cells "Here lies Link.", an Erdrick nod pointing to his tomb east of Cornelia, four elven epitaphs.
+
 ### New Cutscene
 
 Cutscenes are scripts in `assets/data/cutscenes.yaml`, played by `CutsceneManager` (`src/systems/`) through injected `CutsceneDeps`.

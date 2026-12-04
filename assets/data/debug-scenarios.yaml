@@ -4299,3 +4299,16 @@
   gold: 0
   enemies: [goblin, goblin, wolf]
   background: assets/backgrounds/forest.webp
+# LANDMARKS (user ruling 2026-12-03): the elf graveyard, Matoya's backwards broom, Queen Jane, Melmond's ruins,
+# Lufenia's written words (before / after LUFENIAN_LEARNED)
+- id: lm_elf_graves
+  name: LANDMARKS - Elfheim's graveyard (Link's grave to the left)
+  mode: field
+  map: elfheim
+  spawn: [39, 9]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
