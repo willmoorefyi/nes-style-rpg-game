@@ -41,12 +41,12 @@ RECORD = ("approved", "purpose")   # pass CD (docs/CARDIA_PLAN.md 6.1): options 
 from gen.prop_spec import FLAME, HUES, SPEC, SPLIT  # noqa: E402,F401
 
 
-def objects(raw, tol=30, rim=4, min_frac=0.004, join=3, split=0):
+def objects(raw, tol=30, rim=4, min_frac=0.004, join=3, split=0, pocket=6):
     """The figures of a render (AR-P's cut, byte for byte): flood the white background, clean the sticker rim, join
     nearby pieces at 1/4 scale, keep components of at least min_frac; reading order (rows of ~1/4 image)."""
     rgb = np.asarray(raw.convert("RGB"))
     fg = ~flood_bg(rgb, tol)
-    fg = LP.clean(rgb, fg, rim=rim, pocket=6, pocket_min=238)
+    fg = LP.clean(rgb, fg, rim=rim, pocket=pocket, pocket_min=238)
     if split:
         W = fg.shape[1]; out = []
         for k in range(split):

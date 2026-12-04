@@ -273,7 +273,7 @@ def test_style_lock() -> None:
         if meta.get("backend") == "bedrock" or meta.get("vehicle"):   # LM-INT .. LM5-INT: Stability renders re-cut offline
             from gen import selftest_roster as SRo
             check(SRo.bedrock_ok(meta, GEN.CACHE), f"{meta['character']} {meta['sheet']}: Bedrock keys "
-                                                   f"{SRo.bedrock_keys(meta)} BR-ledgered and cached")
+                                                   f"{SRo.bedrock_keys(meta)} BR-ledgered or provenance-checked, and cached")
             continue
         if meta.get("backend") == "user" and meta.get("sheet") not in KNEEL_SHEETS:   # EF-H / PT: a user-rendered sheet
             from gen import field_user as FU
