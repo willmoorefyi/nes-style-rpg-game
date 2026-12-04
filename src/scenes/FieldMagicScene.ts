@@ -105,6 +105,7 @@ export class FieldMagicScene implements Scene {
     const caster = this.game.party.get(idx);
     if (!caster || isFallen(caster)) return;
     this.spells = caster.getLearnedSpells()
+      .sort((a, b) => SpellRegistry.compare(a.spellId, b.spellId))       // QOL 2026-12-03: by level, then FF1's order
       .map(({ spellId, level }) => ({ spell: SpellRegistry.getSpell(spellId), level }))
       .filter((e): e is FieldSpell => e.spell != null && isFieldSpell(e.spell));
     if (this.spells.length === 0) {
@@ -123,7 +124,7 @@ export class FieldMagicScene implements Scene {
     if (this.spellMenu) this.spellWindow.removeChild(this.spellMenu);
     const items: MenuItem[] = this.spells.map(({ spell, level }) => {
       const charges = caster.getSpellCharges(level);
-      return { label: `${spell.name} (${charges})`, value: spell.id, enabled: charges > 0 };
+      return { label: `L${level} ${spell.name} (${charges})`, value: spell.id, enabled: charges > 0 };
     });
     this.spellMenu = new Menu({
       items,

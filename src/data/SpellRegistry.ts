@@ -22,6 +22,23 @@ export class SpellRegistry {
     return Array.from(this.spells.values()).filter(s => s.level === level);
   }
 
+  /**
+   * The list order of spells (QOL 2026-12-03): by level, then by spells.yaml's order within the level (FF1's slot
+   * order: the white spells, then the black); an id the registry doesn't know sorts last. Used by every spell list.
+   */
+  static compare(a: string, b: string): number {
+    const sa = this.spells.get(a), sb = this.spells.get(b);
+    if (!sa || !sb) return (sa ? 0 : 1) - (sb ? 0 : 1);
+    if (sa.level !== sb.level) return sa.level - sb.level;
+    const ids = Array.from(this.spells.keys());
+    return ids.indexOf(a) - ids.indexOf(b);
+  }
+
+  /** Spell ids in list order (see compare). */
+  static sortIds(ids: readonly string[]): string[] {
+    return [...ids].sort((a, b) => this.compare(a, b));
+  }
+
   static getByType(type: SpellType): SpellData[] {
     return Array.from(this.spells.values()).filter(s => s.type === type);
   }

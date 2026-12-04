@@ -61,7 +61,7 @@ export function spellLines(c: Character): string[] {
   const out: string[] = [];
   for (let lv = 1; lv <= SPELL_LEVELS; lv++) {
     const max = c.getMaxCharges(lv);
-    const names = c.getSpellsAtLevel(lv).map((id) => SpellRegistry.getSpell(id)?.name ?? id);
+    const names = SpellRegistry.sortIds(c.getSpellsAtLevel(lv)).map((id) => SpellRegistry.getSpell(id)?.name ?? id);
     if (max === 0 && names.length === 0) continue;
     out.push(` L${lv} ${c.getSpellCharges(lv)}/${max}  ${names.length > 0 ? names.join(', ') : '-'}`);
   }

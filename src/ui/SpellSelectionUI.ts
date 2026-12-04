@@ -1,3 +1,4 @@
+import { SpellRegistry } from '../data/SpellRegistry.js';
 import { Container } from 'pixi.js';
 import type { SpellData } from '../types/index.js';
 import type { Character } from '../entities/Character.js';
@@ -93,7 +94,7 @@ export class SpellSelectionUI extends Container {
 
   private showSpellMenu(): void {
     const { character, spells, contentX, contentY, eventBus } = this.config;
-    const spellIds = character.getSpellsAtLevel(this.currentLevel);
+    const spellIds = SpellRegistry.sortIds(character.getSpellsAtLevel(this.currentLevel));   // FF1's order within a level
     // every row carries its level's charges after the name ("CURE  2"), whether or not a level step came first (U13)
     const charges = `  ${character.getSpellCharges(this.currentLevel)}`;
     const items: MenuItem[] = spellIds.map(id => {

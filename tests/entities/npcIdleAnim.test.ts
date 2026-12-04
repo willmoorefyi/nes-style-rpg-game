@@ -7,7 +7,7 @@ import { Texture } from 'pixi.js';
 import { NPC, type NPCData } from '../../src/entities/NPC.js';
 
 const frames = [0, 1, 2, 3].map((row) => [0, 1, 2, 3, 4, 5, 6].map((col) => ({ row, col }) as unknown as Texture));
-const data: NPCData = { id: 'bat', x: 3, y: 3, dialog: ['Eek!'] };
+const data: NPCData = { id: 'bat', x: 3, y: 3, sprite: 'bat', dialog: ['Eek!'] };
 const art = { frames, frameHeight: 96, walkSequence: [0, 1, 2, 3, 4, 5, 6], walkPhases: 3 };
 const seen = (npc: NPC, frames: number) => {
   const cols = new Set<number>();
