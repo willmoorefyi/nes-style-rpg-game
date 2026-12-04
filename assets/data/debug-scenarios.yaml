@@ -4323,3 +4323,84 @@
   gold: 0
   enemies: [goblin, goblin, wolf]
   background: assets/backgrounds/forest.webp
+# LANDMARKS (user ruling 2026-12-03): the elf graveyard, Matoya's backwards broom, Queen Jane, Melmond's ruins,
+# Lufenia's written words (before / after LUFENIAN_LEARNED)
+- id: lm_elf_graves
+  name: LANDMARKS - Elfheim's graveyard (Link's grave to the left)
+  mode: field
+  map: elfheim
+  spawn: [39, 9]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_matoya_broom
+  name: LANDMARKS - Matoya's cave, the backwards broom
+  mode: field
+  map: matoya-cave
+  spawn: [16, 10]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_queen
+  name: LANDMARKS - Queen Jane beside the King (princess captive)
+  mode: field
+  map: cornelia-castle-2f
+  spawn: [20, 9]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_queen_rescued
+  name: LANDMARKS - Queen Jane after the rescue
+  mode: field
+  map: cornelia-castle-2f
+  spawn: [20, 9]
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED]
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_melmond_ruins
+  name: LANDMARKS - Melmond's fallen-in houses
+  mode: field
+  map: melmond
+  spawn: [30, 5]
+  facing: right
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_lufenia_signs
+  name: LANDMARKS - Lufenia's gate sign (unreadable)
+  mode: field
+  map: lufenia
+  spawn: [18, 27]
+  facing: right
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_lufenia_read
+  name: LANDMARKS - Lufenia's gate sign (LUFENIAN_LEARNED)
+  mode: field
+  map: lufenia
+  spawn: [18, 27]
+  facing: right
+  flags: [LUFENIAN_LEARNED]
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []

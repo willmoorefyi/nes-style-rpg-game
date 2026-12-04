@@ -31,7 +31,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 8, 1, 1,
   0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 8, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 1, 1, 8, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
-  1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
@@ -161,3 +161,24 @@ music: town
 encounterChance: 0
 encounters: []
 canSave: true
+inspect:
+- x: 19
+  y: 27
+  text:
+  - condition: LUFENIAN_LEARNED
+    text: [LUFENIA. The mesa of the sky-folk., 'Walk softly in the star-court: the orrery is counting.']
+  - text: [The letters are Lufenian. You cannot read them., Tiel. Ka'vel emmerai hesh ka'vel doru., 'Oss''en ae''lun lai ka''vel miradh: ka''vel doru oss''en ka''vel.']
+- x: 17
+  y: 15
+  text:
+  - condition: LUFENIAN_LEARNED
+    text: ['The plate beneath the orrery reads: THE FOUR LIGHTS. EARTH, FIRE, WATER, WIND.', 'As they turn, so turns the world. Set in their courses by the makers, six hundred years past.']
+  - text: [The letters are Lufenian. You cannot read them., 'Ka''vel doloth lai ka''vel doru an''dur: Ka''vel Restal An''dur. Sarrin, Marrun, Uvo, Mennath.', 'Lun iveth sae''qat, paravi an-sorai ka''vel
+        paravi. Ven lai quessa ei restal ka''vel restal, iveth lo an-myrr kal.']
+- x: 13
+  y: 14
+  text:
+  - condition: LUFENIAN_LEARNED
+    text: ['An armillary lectern. Its brass rings are fixed on one night of the year:', the night the makers' boat of light came down to the mesa.]
+  - text: [The letters are Lufenian. You cannot read them., 'Hru doru tal''qessen. Hru ei vey kal vasso mor miradh sor hesh ka''vel restal:', ka'vel sor ka'vel restal' sedd hesh sedd tunnemar marrun pell'e
+        ka'vel emmerai.]

@@ -22,14 +22,14 @@ ground: |
   ....................................................
   ....................................................
   ....................................................
-  ....................................................
-  ....................................................
-  ....................................................
-  ....................................................
-  ....................................................
-  ....................................................
-  ................::::::::::::::::::::................
-  ................::::::::::::::::::::................
+  .........................................,..........
+  .........................................,..........
+  .........................................,..........
+  .........................................,..........
+  .........................................,..........
+  .........................................,..........
+  ................::::::::::::::::::::.....,..........
+  ................::::::::::::::::::::,,,,,,..........
   .........................::.........................
   .........................::.........................
   .........................::.........................
@@ -549,14 +549,6 @@ objects:
   - [oak_0_0, oak_0_1]
   - [oak_1_0, oak_1_1]
   - [oak_2_0, oak_2_1]
-  x: 41
-  y: 7
-  above_rows: 1
-- type: deco
-  parts:
-  - [oak_0_0, oak_0_1]
-  - [oak_1_0, oak_1_1]
-  - [oak_2_0, oak_2_1]
   x: 44
   y: 3
   above_rows: 1
@@ -740,6 +732,67 @@ objects:
 - {type: well, x: 22, y: 26}
 - {type: bench, x: 34, y: 38}
 - {type: bench, x: 12, y: 38}
+- type: deco
+  parts:
+  - [mel_stone_0_0]
+  x: 39
+  y: 8
+  collide: alpha
+  style: pale_stone
+- type: deco
+  parts:
+  - [mel_cross_0_0]
+  x: 40
+  y: 8
+  collide: alpha
+  style: pale_stone
+- type: deco
+  parts:
+  - [mel_stone_0_0]
+  x: 42
+  y: 8
+  collide: alpha
+  style: pale_stone
+- type: deco
+  parts:
+  - [mel_cross_0_0]
+  x: 43
+  y: 8
+  collide: alpha
+  style: pale_stone
+- type: deco
+  parts:
+  - [mel_stone_0_0]
+  x: 40
+  y: 10
+  collide: alpha
+  style: pale_stone
+- type: deco
+  parts:
+  - [mel_stone_0_0]
+  x: 42
+  y: 10
+  collide: alpha
+  style: pale_stone
+- type: deco
+  parts:
+  - [elf_lamp_0_0]
+  - [elf_lamp_1_0]
+  x: 41
+  y: 5
+  collide: alpha
+- {type: flowers, x: 39, y: 10}
+- {type: flowers, x: 43, y: 10}
+- type: deco
+  parts:
+  - [topiary]
+  x: 38
+  y: 8
+- type: deco
+  parts:
+  - [topiary]
+  x: 44
+  y: 8
 - {type: signpost, x: 27, y: 46}
 - type: deco
   parts:
@@ -3390,6 +3443,24 @@ inspect:
   text: ['The sign reads: "ELFHEIM. Walk softly; the hedges listen."', 'North up the high street: the lanes to the shops and houses, then the
       castle on the rise.', The north lane runs on through the west and east gates., 'The magic shops: west along the south lane, then down to
       the magic lane. The inn stands east of the street.']
+- x: 39
+  y: 8
+  text: [Here lies Link.]
+- x: 40
+  y: 8
+  text: ['In memory of Erdrick, friend of the elves.', 'His bones rest in the tomb east of Cornelia, over the river''s footbridge.']
+- x: 42
+  y: 8
+  text: ['Aerendil, who sang the hedges up from seed. They still keep her tune.']
+- x: 43
+  y: 8
+  text: ['Here sleeps Thalanor, the prince''s first tutor. "Wake him gently."']
+- x: 40
+  y: 10
+  text: [Lirael Leafwarden. She went west after the dark elf and came home on a bier.]
+- x: 42
+  y: 10
+  text: [A nameless stone. Fresh lilies lie at its foot every morning.]
 transitions:
 - {x: 25, y: 49, targetMap: overworld, targetEntrance: elf_elfheim}
 - {x: 26, y: 49, targetMap: overworld, targetEntrance: elf_elfheim}

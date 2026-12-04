@@ -109,7 +109,7 @@ for x in (CX - 1, CX + 2):
     lamp(x, 17)
 
 # ── the wooded rise: oaks round the castle ──
-for (x, y) in [(4, 4), (8, 6), (12, 3), (13, 9), (5, 10), (37, 4), (41, 7), (44, 3), (36, 10), (44, 11)]:
+for (x, y) in [(4, 4), (8, 6), (12, 3), (13, 9), (5, 10), (37, 4), (44, 3), (36, 10), (44, 11)]:
     oak(x, y)
 for (x, y) in [(9, 12), (16, 5), (34, 6), (40, 13), (47, 9), (3, 14)]:
     fir(x, y)
@@ -135,6 +135,26 @@ for (x, y) in [(23, 32), (28, 32), (23, 45), (28, 45)]:
 obj(type="well", x=22, y=26)
 obj(type="bench", x=34, y=38)
 obj(type="bench", x=12, y=38)
+
+# ── LANDMARKS (user ruling 2026-12-03): the elf graveyard on the quiet east of the rise, a path off the apron ──
+g.rect(36, 14, 41, 14, ",", only=ROAD)                    # east along the apron's foot ...
+g.rect(41, 7, 41, 13, ",", only=ROAD)                     # ... and north between the graves to the lamp
+GRAVES = [  # (x, y, part, epitaph); pale-stone markers, the elves' own (the Melmond cross and stone, recoloured)
+    (39, 8, "mel_stone", ["Here lies Link."]),
+    (40, 8, "mel_cross", ["In memory of Erdrick, friend of the elves.",
+                          "His bones rest in the tomb east of Cornelia, over the river's footbridge."]),
+    (42, 8, "mel_stone", ["Aerendil, who sang the hedges up from seed. They still keep her tune."]),
+    (43, 8, "mel_cross", ["Here sleeps Thalanor, the prince's first tutor. \"Wake him gently.\""]),
+    (40, 10, "mel_stone", ["Lirael Leafwarden. She went west after the dark elf and came home on a bier."]),
+    (42, 10, "mel_stone", ["A nameless stone. Fresh lilies lie at its foot every morning."]),
+]
+for (x, y, part, _) in GRAVES:
+    deco([[f"{part}_0_0"]], x, y, collide="alpha", style="pale_stone")
+deco([["elf_lamp_0_0"], ["elf_lamp_1_0"]], 41, 5, collide="alpha")   # the lamp at the path's head
+for (x, y) in [(39, 10), (43, 10)]:
+    obj(type="flowers", x=x, y=y)
+for x in (38, 44):
+    deco([["topiary"]], x, 8)                             # clipped yews at the rows' ends
 SIGNPOST = (CX + 2, 46)
 obj(type="signpost", x=SIGNPOST[0], y=SIGNPOST[1])
 INSPECT = [{"x": SIGNPOST[0], "y": SIGNPOST[1], "text": [
@@ -142,7 +162,7 @@ INSPECT = [{"x": SIGNPOST[0], "y": SIGNPOST[1], "text": [
     "North up the high street: the lanes to the shops and houses, then the castle on the rise.",
     "The north lane runs on through the west and east gates.",
     "The magic shops: west along the south lane, then down to the magic lane. The inn stands east of the street.",
-]}]
+]}] + [{"x": x, "y": y, "text": text} for (x, y, _, text) in GRAVES]
 
 # ── the ring of living hedges: every cell outside the ring is hedge (round bushes on the bastion bends) ──
 roads = {(x, y) for y in range(H) for x in range(W) if g[x, y] in ":,=~"}

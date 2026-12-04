@@ -832,6 +832,15 @@ wall cracks, `town_theme_clean.py`).
 `town_theme_spec.py` (`theme_dragon`: `drg_*` set pieces, the `drg_wall` / `drg_floor` materials; cut option
 `bg_passes` for a two-tone backdrop) and the `drake_brazier` prop (`props_ar`, purpose `ar_dragon`).
 
+### Town landmarks (LANDMARKS, user ruling 2026-12-03)
+
+FF1 landmark nods, all on generated sources (test: `tests/data/townLandmarks.test.ts`; previews `?mute=1&scenario=lm_elf_graves | lm_matoya_broom | lm_queen | lm_queen_rescued | lm_melmond_ruins | lm_lufenia_signs | lm_lufenia_read`):
+- **Elfheim's graveyard** (`elf/town_elfheim.py` `GRAVES`): six pale-stone markers (Melmond's `mel_cross` / `mel_stone`, style `pale_stone`) on the rise east of the castle apron, a dirt path and an elf lamp; inspect cells "Here lies Link.", an Erdrick nod pointing to his tomb east of Cornelia, four elven epitaphs.
+- **Matoya's backwards broom** (`a1/matoya.py` `backwards`): `broom_2` says a true world-map hint spelt backwards (the wrap; after the herb, the airship's grass-only landing). There is no world-map key in this game, so no broom mentions one.
+- **Queen Jane** (`castle_rooms.py` `QUEEN`, Cornelia Castle 2F (20, 8), west of the King; the plant there is gone and the dais pillars are `behind_rows: 0`): lines for the captive princess, the rescue, the intro's end, the bridge, Bikke's ship and the airship. **No queen sheet yet:** she uses `sprite: princess` with tint `#aab8f0`; the ChatGPT pack is `~/temp/ff-game/playtest/art/packs/queen/` (render saved as `~/temp/heroes/overworld/queen_overworld.png`). After the import (`gen/field_user.py`) the swap is one line in `QUEEN`: `"sprite": "queen"`, tint dropped.
+- **Melmond's ruins** (`earth/town_melmond.py` `RUINS`): two new fallen-in houses (5x4 footprints at (31, 3) and (36, 21); back wall and side stubs in `@mel_siege_rot` walls, boulders, a tipped barrel, a crate; no door, no interior) with an inspect line each; every house with an interior stays.
+- **Lufenia's written words** (`wind/lufenia_people.py` `landmarks` / `in_tongue`): the gate sign (19, 27), the orrery (17, 15) and a lectern (13, 14) read in the old tongue (each word swapped for one of `TONGUE`'s, deterministic) until `LUFENIAN_LEARNED`, plain afterwards.
+
 ### New Cutscene
 
 Cutscenes are scripts in `assets/data/cutscenes.yaml`, played by `CutsceneManager` (`src/systems/`) through injected `CutsceneDeps`.

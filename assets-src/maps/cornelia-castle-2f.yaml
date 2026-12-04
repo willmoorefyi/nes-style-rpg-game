@@ -142,6 +142,7 @@ objects:
   x: 19
   y: 6
   fit: true
+  behind_rows: 0
 - type: deco
   parts:
   - [pillar_top]
@@ -149,6 +150,7 @@ objects:
   x: 24
   y: 6
   fit: true
+  behind_rows: 0
 - type: deco
   parts:
   - [pillar_top]
@@ -249,11 +251,6 @@ objects:
   parts:
   - [plant]
   x: 19
-  y: 8
-- type: deco
-  parts:
-  - [plant]
-  x: 20
   y: 8
 - type: deco
   parts:
@@ -475,6 +472,29 @@ objects:
   x: 40
   y: 23
 npcs:
+- id: queen
+  sprite: princess
+  tint: '#aab8f0'
+  x: 20
+  y: 8
+  dialog:
+  - condition: AIRSHIP_RAISED
+    text: ['Queen Jane: The watch on the tower swears an airship crossed the moon last night.', 'If that was you, wave next time. Liora has been
+        on the battlements every evening since.']
+  - condition: BIKKE_DEFEATED
+    text: ['Queen Jane: Pravoka writes that its pirates sail for you now. I did laugh, I confess.', 'Liora wants to go to sea at once. I have
+        told her: not until you bring the ship home.']
+  - condition: BRIDGE_BUILT
+    text: ['Queen Jane: The bridge is whole again. From my window I watch the carts go north.', 'Wherever the road takes you, there is a place
+        at our table when it brings you back.']
+  - condition: INTRO_COMPLETE
+    text: ['Queen Jane: The builders sing on their way to the river. It is good to hear singing again.', 'Liora sleeps through the night now.
+        So, at last, does the King.']
+  - condition: PRINCESS_RESCUED
+    text: ['Queen Jane: My daughter, home! Warriors of Light, you have given a mother back her child.', 'Go to the King. He will keep his word
+        to you, and I will see that he keeps it gladly.']
+  - text: ['I am Jane, Queen of Cornelia. Forgive me; I have not been myself since Garland came.', He took Liora in the night. She is all the
+        light this castle has., 'Bring my daughter home, Warriors of Light. I beg it as a mother, not a queen.']
 - id: king
   sprite: king
   x: 21

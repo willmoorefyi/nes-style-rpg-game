@@ -73,8 +73,8 @@ npcs:
   wander: true
   dialog:
   - condition: A1_O_HERB_GIVEN
-    text: ['Swish! The broom has found the dust under the bed at last, and it is thorough about it.']
-  - text: [Swish. Swish. The broom knocks against a jar labelled EYE OF NEWT (NOT THAT EYE).]
+    text: ['The broom mutters: ".esle erehwon dna ssarg no nwod stes pihsria eht ,dniM !niaga sees ssertsim ehT"']
+  - text: ['The broom mutters: ".edis raf eht no kcab emoc uoy dna pam eht fo egde yna ffo ylf ro lias :dnuor si dlrow ehT"']
 - id: broom_3
   sprite: broom
   x: 19

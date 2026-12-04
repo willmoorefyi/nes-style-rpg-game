@@ -53,6 +53,12 @@ def broom(n: int, x: int, y: int, before: str, after: str) -> dict:
             "dialog": [{"condition": SEEN, "text": [after]}, {"text": [before]}]}
 
 
+def backwards(hint: str) -> str:
+    """LANDMARKS (user ruling 2026-12-03): FF1's broom that talks backwards. The hint is true of this game's world map
+    (the torus of pass WR; the airship's grass-only landing, fieldRulesVehicles.ts), spelt from its last letter."""
+    return f"The broom mutters: \"{hint[::-1]}\""
+
+
 def build() -> Path:
     r = Room("matoya-cave", "Matoya's Cave", W, H)
     g = r.g
@@ -92,8 +98,9 @@ def build() -> Path:
     r.npcs += [
         broom(1, 5 + OX, 8, "The broom sweeps a circle round your feet, then sweeps the circle again, a little smaller.",
               "The broom stands to attention. Somewhere in its bristles, it is very pleased."),
-        broom(2, 12 + OX, 9, "Swish. Swish. The broom knocks against a jar labelled EYE OF NEWT (NOT THAT EYE).",
-              "Swish! The broom has found the dust under the bed at last, and it is thorough about it."),
+        broom(2, 12 + OX, 9, backwards("The world is round: sail or fly off any edge of the map and you come "
+                                       "back on the far side."),
+              backwards("The mistress sees again! Mind, the airship sets down on grass and nowhere else.")),
         broom(3, 15 + OX, 7, "The broom leans close, as if to whisper. The mistress hasn't seen a thing in weeks, it seems to say.",
               "The broom is dancing. There is no other word for it."),
     ]
