@@ -29,6 +29,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 
 from gen import bedrock as B  # noqa: E402
 from gen import landmark_pix as LP  # noqa: E402
+from gen import town_dress_net as NET  # noqa: E402
 from gen.prop_cut import objects  # noqa: E402
 from gen.town_dress_spec import CELLS, RENDERS, SPEC, request  # noqa: E402
 
@@ -56,7 +57,10 @@ def cut(tag: str, n: int, size: tuple[int, int], o: dict, figures=None) -> tuple
     part = objs[n]
     if o.get("clean"):
         part = LP.clean(rgb, part, **o["clean"])
-    return LP.pix(size, rgb, part, fill=o.get("fill", 0.9))
+    im, fig = LP.pix(size, rgb, part, fill=o.get("fill", 0.9))
+    if o.get("net"):                                  # pass TDN: the net drawn in code on the cut frame
+        im = NET.draw(im, o["net"])
+    return im, fig
 
 
 def build() -> tuple[Image.Image, dict]:
@@ -89,10 +93,12 @@ def build() -> tuple[Image.Image, dict]:
                           "prompt_sha256": hashlib.sha256(body["prompt"].encode()).hexdigest(),
                           "render_sha256": hashlib.sha256((B.CACHE / f"{key}.png").read_bytes()).hexdigest(),
                           "cut": {"mode": "flood", "tol": 30, "rim": 4, "pocket": 6, "join": 3,
-                                  **{k: v for k, v in o.items() if k != "fill"}},   # tol / rim override
+                                  **{k: v for k, v in o.items() if k not in ("fill", "net")}},   # tol / rim override
                           "pixelize": {"fill": o.get("fill", 0.9), "colors": 14, "seed": 0, "sharpen": 1.0,
                                        "outline": "selective", "apron": 0.0},
                           "fig_px": fig, "at": [r0, cx]}
+            if o.get("net"):                          # pass TDN: the code-drawn net and its settings
+                props[pid]["mesh"] = {"tool": "assets-src/gen/town_dress_net.py", **o["net"]}
             cx += w
     meta = {"kit": "town", "sheet": "props_td", "backend": "bedrock", "tool": "assets-src/gen/town_dress_cut.py",
             "approved": APPROVED, "tile": T, "cells": cells, "materials": {}, "props": props,

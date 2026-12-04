@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 143,
+  "prompt": "Game sprite sheet on a pure white background: four different variations of a tall square wooden net drying frame: two tall upright dark weathered driftwood posts as tall as the frame is wide, a long straight crossbar lashed across their tops with rope, round orange cork floats tied in a row along the crossbar, the space under the crossbar completely empty down to the ground, a little heap of folded brown net at the foot of the right post, arranged in a two by two grid with wide empty white space between them, each one isolated like a sticker cut out, none touching. 16-bit SNES JRPG cold northern fishing harbour town map prop sprites, detailed pixel art, three-quarter top-down view, light from the top left, dark outline, rich colours, a palette of whitewash, pale coral pink, sea-glass teal, weathered dark driftwood brown, tarred black and tidal sand, no floor, no ground, no grass, no cast shadow, no text",
+  "prompt_sha256": "74cd590e9b02c6dfccd7c3f0831d696ef64f6a234fadca22cb98d2d8dde16e5e",
+  "purpose": "td_onrac",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "622750c1c933b3f73ecc5cb9b39edfdfc6d20e364641668c3bab010ff39f5d0b"
+}

@@ -9,8 +9,8 @@
     [
       "td_onr_codrack_0_0",
       "td_onr_codrack_0_1",
-      "td_onr_netpile_0_0",
-      "td_onr_netpile_0_1",
+      "td_onr_netframe_0_0",
+      "td_onr_netframe_0_1",
       "td_onr_crabpots_0_0",
       "td_onr_ropecoil_0_0",
       "td_onr_anchor_0_0",
@@ -27,8 +27,8 @@
     [
       null,
       null,
-      null,
-      null,
+      "td_onr_netframe_1_0",
+      "td_onr_netframe_1_1",
       null,
       null,
       null,
@@ -154,19 +154,19 @@
         0
       ]
     },
-    "onr_netpile": {
-      "tag": "onr_netpile_5",
-      "cache_key": "f2de214eba330be659849ba4",
-      "object": 2,
+    "onr_netframe": {
+      "tag": "onr_netframe",
+      "cache_key": "4c4118a5b46ea3b59fc570b7",
+      "object": 0,
       "cells": [
         2,
-        1
+        2
       ],
       "town": "td_onrac",
       "model": "ultra",
-      "seed": 137,
-      "prompt_sha256": "68cb74ad38fecb723daa92d02ae16c76109100be4e1617f4409463b6d6a91f44",
-      "render_sha256": "d4c761cb1000063f2a90736d67be87907cb7fe035966c310393414b89e846ac5",
+      "seed": 141,
+      "prompt_sha256": "a2a85baeeb4c72109a5875d27de13edf7cc3d198f77a227c8bdccdb5040a8ac8",
+      "render_sha256": "8746128ed19b0f32afa82cd5d66ed87e5d5af7727ba814156fda6da8d65ee17f",
       "cut": {
         "mode": "flood",
         "tol": 30,
@@ -183,13 +183,94 @@
         "apron": 0.0
       },
       "fig_px": [
-        53,
-        43
+        87,
+        79
       ],
       "at": [
         0,
         2
-      ]
+      ],
+      "mesh": {
+        "tool": "assets-src/gen/town_dress_net.py",
+        "pitch": [
+          4,
+          6
+        ],
+        "x0": 30,
+        "x1": 76,
+        "top": 36,
+        "depth": 34,
+        "sag": 8,
+        "ties": 8,
+        "ragged": 2,
+        "seed": 7,
+        "cord": [
+          181,
+          90,
+          24
+        ],
+        "light": [
+          247,
+          148,
+          41
+        ],
+        "dark": [
+          90,
+          41,
+          16
+        ],
+        "min_run": 3,
+        "erase": [
+          [
+            34,
+            36,
+            72,
+            58
+          ],
+          [
+            0,
+            86,
+            21,
+            95
+          ],
+          [
+            36,
+            80,
+            69,
+            95
+          ],
+          [
+            86,
+            84,
+            95,
+            95
+          ],
+          [
+            0,
+            91,
+            95,
+            95
+          ]
+        ],
+        "mend": [
+          [
+            31,
+            33,
+            37,
+            57,
+            60,
+            4
+          ],
+          [
+            72,
+            74,
+            37,
+            57,
+            60,
+            4
+          ]
+        ]
+      }
     },
     "onr_crabpots": {
       "tag": "onr_crabpots",

@@ -176,3 +176,24 @@ opt-outs are listed there with their reasons; the survey of what opened is
 `~/temp/ff-game/playtest2/town_dress/walkbehind_default.md`). Most TD props already walked behind (they were listed);
 the default adds the thrones, the sea shrine's bookshelves, the windmills' and the bell tower's middle rows, the
 Lufenia aqueducts, Melmond's barricade and the elf tree's trunk row.
+
+## 7. Pass TDN: the net hung to dry (user ruling 2026-12-04)
+
+The user: `onr_netpile` "still kind of looks like a disaster". It is replaced by **`onr_netframe`** (2x2), a net
+hung to dry on a frame, built as a hybrid. **The frame** is a Stable Image Ultra render on Bedrock (no Gemini /
+OpenAI): `onr_netframe` #0 (two weathered driftwood posts, a crossbar strung with orange cork floats, a net bundle at
+the right post's foot); `_2` (clean but wide and low, half a 2x2) and `_3` (posts too tall over a low bar) were not
+picked. **The net** is drawn in code by `gen/town_dress_net.py`, called by the cutter on the cut frame (`SPEC`
+option `net`, settings `town_dress_spec.NETFRAME`, recorded in the sheet json as the prop's `mesh`): the cloth the
+render drew between the posts and the ground shadow are erased and the post edges they touched mended; a 1-px
+diamond lattice (4 x 6 px cells, Bresenham strands between knots, so every strand stays connected) hangs from a head
+rope under the floats, bowing 8 px at the middle, with a ragged foot (seeded); orange-brown cord, the '/' strands
+lit in the floats' orange, the foot in the bundle's dark brown (all three from the frame's own palette, checked); the
+net lies behind every frame pixel and the ground shows through its holes (binary alpha). Pitch, sag and colours
+were picked from x4 / x2 review sheets (pitch 3 read as cloth, 6 x 8 as loose string; the darker brown cord was lost
+on grass), `~/temp/ff-game/playtest2/town_dress/review/net/`. `town_dress_cut.py --check` rebuilds it byte for byte.
+
+The old pick (`onr_netpile_5` #2) is archived in `gen/approved/_retired/props_td_v2/` (the sheet before TDN and its
+native cut) and `town_dress_spec.RETIRED_V2`. Placements (`water/town_onrac_dress.py`): six heaps became three
+frames, each base row where a heap stood or beside the racks: between the cod racks (8, 15), the west quay yard
+(17, 24) and the east quay yard (30, 25; the fish basket there went); Onrac places 65 TD props.

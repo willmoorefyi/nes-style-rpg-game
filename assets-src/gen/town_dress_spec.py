@@ -8,7 +8,8 @@ in the town's approved palette and building language (docs/TOWN_THEMES.md sectio
 
 SPEC: the picks, cut by gen/town_dress_cut.py into approved/town/props_td: id -> (render tag, object # in reading
 order, (cells w, h), cut options). Options: fill (the figure's share of its box, landmark_pix.pix), clean (extra
-landmark_pix.clean keywords). Cells are named td_<id>_<r>_<c>.
+landmark_pix.clean keywords), net (pass TDN: a fishing net drawn in code on the cut frame,
+gen/town_dress_net.py). Cells are named td_<id>_<r>_<c>.
 """
 from __future__ import annotations
 
@@ -171,11 +172,42 @@ RENDERS.update({
 CELLS.update({"onr_buoys": (1, 1), "onr_netpile": (2, 1), "gai_ropecoil": (1, 1), "gai_vane": (1, 2),
               "onr_shrine": (2, 2)})
 
+RENDERS.update({
+    # ── pass TDN (user ruling 2026-12-04): onr_netpile "still kind of looks like a disaster": a net hung to dry on a
+    # frame, a hybrid: Stability renders the empty frame only, gen/town_dress_net.py draws the net curtain in code ──
+    "onr_netframe": (ON, 141, "an empty wooden net drying frame: two upright weathered grey-brown driftwood posts "
+                     "joined at the top by one straight horizontal crossbar, a row of round orange cork floats "
+                     "strung along the crossbar, nothing hanging below the bar, open empty space between the posts, "
+                     "a small folded bundle of brown net at the foot of one post, wide"),
+    "onr_netframe_2": (ON, 142, "a simple wide wooden frame like a goal: two sturdy upright dark driftwood posts with "
+                       "a long straight crossbar resting on top, round orange cork floats tied in a row along the "
+                       "crossbar, the space under the crossbar completely empty, a little heap of folded net at the "
+                       "foot of the right post, wide and square"),
+    # _2 #0 is clean but wide and low (it filled half of a 2x2): the same frame, square, the posts tall
+    "onr_netframe_3": (ON, 143, "a tall square wooden net drying frame: two tall upright dark weathered driftwood "
+                       "posts as tall as the frame is wide, a long straight crossbar lashed across their tops with "
+                       "rope, round orange cork floats tied in a row along the crossbar, the space under the "
+                       "crossbar completely empty down to the ground, a little heap of folded brown net at the foot "
+                       "of the right post"),
+})
+CELLS.update({"onr_netframe": (2, 2)})
+
+# pass TDN: the net of onr_netframe, drawn by gen/town_dress_net.py on the cut frame (native px of the 96x96 cut;
+# review sheets in ~/temp/ff-game/playtest2/town_dress/review/net/). The render drew a white cloth between the posts
+# (erased with the ground shadow; the post edges it touched are mended from rows 60-63); the curtain hangs from a
+# head rope under the cork floats, 4 x 6 px diamonds, an 8 px belly, a ragged foot; orange-brown cord, the '/'
+# strands lit in the floats' orange, the foot in the bundle's dark brown (all three from the frame's palette)
+NETFRAME = {"pitch": [4, 6], "x0": 30, "x1": 76, "top": 36, "depth": 34, "sag": 8, "ties": 8, "ragged": 2, "seed": 7,
+            "cord": [181, 90, 24], "light": [247, 148, 41], "dark": [90, 41, 16], "min_run": 3,
+            "erase": [[34, 36, 72, 58], [0, 86, 21, 95], [36, 80, 69, 95], [86, 84, 95, 95], [0, 91, 95, 95]],
+            "mend": [[31, 33, 37, 57, 60, 4], [72, 74, 37, 57, 60, 4]]}
+
 # id: (render tag, object #, (cells w, h), cut options)     filled in from the review (docs/TOWN_DRESS_PLAN.md 5)
 SPEC: dict[str, tuple[str, int, tuple[int, int], dict]] = {
     # Onrac
     "onr_codrack": ("onr_codrack", 5, (2, 1), {}),          # the tan split cod; 2x1 reads better than the planned 2x2
-    "onr_netpile": ("onr_netpile_5", 2, (2, 1), {}),        # TDR: a wide heap of net, cork floats on its rope
+    # TDN: the net hung to dry on a frame (it replaced onr_netpile): the render's frame, the net drawn in code
+    "onr_netframe": ("onr_netframe", 0, (2, 2), {"net": NETFRAME}),
     "onr_crabpots": ("onr_crabpots", 1, (1, 1), {}),
     "onr_ropecoil": ("onr_ropecoil", 0, (1, 1), {}),
     "onr_anchor": ("onr_anchor", 0, (1, 1), {}),
@@ -217,4 +249,11 @@ RETIRED: dict[str, tuple[str, int, tuple[int, int], dict, str]] = {
     "gai_ropecoil": ("gai_ropecoil_3", 3, (1, 1), {}, "a bare post with a scrap of rope"),
     "gai_vane": ("gai_vane", 1, (1, 2), {}, "the arrow too small: it read as a pole"),
     "onr_shrine": ("onr_shrine", 1, (1, 1), {}, "fine but tiny next to the fish stall and the arch"),
+}
+
+# pass TDN (user ruling 2026-12-04: the net pile "still kind of looks like a disaster"): TDR's net heap, replaced by
+# onr_netframe and archived with the sheet it was cut into in approved/_retired/props_td_v2/ (props_td.{png,json},
+# native/onr_netpile.png; docs/RETIRED_SPRITES.md)
+RETIRED_V2: dict[str, tuple[str, int, tuple[int, int], dict, str]] = {
+    "onr_netpile": ("onr_netpile_5", 2, (2, 1), {}, "still kind of looks like a disaster"),
 }

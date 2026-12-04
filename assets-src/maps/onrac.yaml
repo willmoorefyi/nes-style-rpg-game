@@ -510,6 +510,14 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
+  - [td_onr_netframe_0_0, td_onr_netframe_0_1]
+  - [td_onr_netframe_1_0, td_onr_netframe_1_1]
+  x: 8
+  y: 15
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
   - [td_onr_fishbasket_0_0]
   x: 4
   y: 18
@@ -581,13 +589,6 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
-  x: 9
-  y: 3
-  collide: alpha
-  alpha_min: 0.05
-- type: deco
-  parts:
   - [td_onr_whalebone_0_0, td_onr_whalebone_0_1]
   - [td_onr_whalebone_1_0, td_onr_whalebone_1_1]
   x: 27
@@ -613,13 +614,6 @@ objects:
   - [td_onr_crabpots_0_0]
   x: 37
   y: 7
-  collide: alpha
-  alpha_min: 0.05
-- type: deco
-  parts:
-  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
-  x: 30
-  y: 3
   collide: alpha
   alpha_min: 0.05
 - type: deco
@@ -707,9 +701,10 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
+  - [td_onr_netframe_0_0, td_onr_netframe_0_1]
+  - [td_onr_netframe_1_0, td_onr_netframe_1_1]
   x: 17
-  y: 25
+  y: 24
   collide: alpha
   alpha_min: 0.05
 - type: deco
@@ -742,9 +737,10 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
+  - [td_onr_netframe_0_0, td_onr_netframe_0_1]
+  - [td_onr_netframe_1_0, td_onr_netframe_1_1]
   x: 30
-  y: 26
+  y: 25
   collide: alpha
   alpha_min: 0.05
 - type: deco
@@ -898,13 +894,6 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
-  x: 48
-  y: 31
-  collide: alpha
-  alpha_min: 0.05
-- type: deco
-  parts:
   - [td_onr_buoys_0_0]
   x: 46
   y: 17
@@ -943,20 +932,6 @@ objects:
   - [td_onr_codrack_0_0, td_onr_codrack_0_1]
   x: 40
   y: 15
-  collide: alpha
-  alpha_min: 0.05
-- type: deco
-  parts:
-  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
-  x: 36
-  y: 17
-  collide: alpha
-  alpha_min: 0.05
-- type: deco
-  parts:
-  - [td_onr_fishbasket_0_0]
-  x: 30
-  y: 25
   collide: alpha
   alpha_min: 0.05
 - type: deco

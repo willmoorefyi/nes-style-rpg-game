@@ -157,8 +157,9 @@ art (F5 is the rig's `raise: false`; no archive).
 | `red_wizard_kneel_v1` | `red_wizard` | derived kneel (kneel, kneel_b, kneel_in1, kneel_in2), rig + lock |
 | `white_wizard_kneel_v1` | `white_wizard` | derived kneel (kneel, kneel_b, kneel_in1, kneel_in2), rig + lock |
 
-## Town props (pass TDR)
+## Town props (passes TDR, TDN)
 
 | Archive | Replaced in | What | Why |
 |---|---|---|---|
 | `assets-src/gen/approved/_retired/props_td_v1/` | `approved/town/props_td.{png,json}` | the TD sheet before TDR (byte copies) and `native/<id>.png` of the five old picks: `onr_buoys`, `onr_netpile`, `gai_ropecoil`, `gai_vane`, `onr_shrine`; their render tags and cut in `gen/town_dress_spec.py` `RETIRED` | user playtest ruling 2026-12-04: each did not read at game scale (lamp post, dark blob, bare post, pole, too small) |
+| `assets-src/gen/approved/_retired/props_td_v2/` | `approved/town/props_td.{png,json}` | the TD sheet before TDN (byte copies) and `native/onr_netpile.png`, TDR's net heap (`onr_netpile_5` #2); its tag and cut in `gen/town_dress_spec.py` `RETIRED_V2` | user ruling 2026-12-04: "still kind of looks like a disaster"; replaced by `onr_netframe`, a net hung on a frame (docs/TOWN_DRESS_PLAN.md 7) |
