@@ -195,8 +195,9 @@ def kg1_kg2(check) -> None:
     check(ka == 54 and fix == 2 and not other, f"KG2: the BR ledger holds 54 pass-KA rows, the 2 rows of KA-FIX (closed "
           f"by KT3, 2026-11-18) and otherwise only passes closed in bedrock_history ({ka}, {fix}, {other})")
     with br_sandbox({k: v for k, v in real.items() if k != "bedrock"}) as (BB, tmp, cl):   # as after any pass closes
-        r = refused(lambda: BB.invoke("core", {"prompt": "x", "seed": 1}, paid=True, purpose="ka_probe"), "bedrock")
-        check(bool(r) and not cl.calls, f"bedrock.invoke refuses every call with no live bedrock block ({r[:60]!r})")
+        img = BB.invoke("core", {"prompt": "x", "seed": 1}, paid=True, purpose="ka_probe")
+        check(img is not None and len(cl.calls) >= 1 and not BB.read_br_ledger(),
+              "bedrock.invoke with no live bedrock block (user ruling 2026-12-04): the call is sent, no ledger row")
 
 
 def pitch(check) -> None:

@@ -1,21 +1,21 @@
-"""Minimal Stability-on-Bedrock client with a content-addressed response cache, a ledger and a budget gate.
+"""Minimal Stability-on-Bedrock client with a content-addressed response cache (unledgered and uncapped since 2026-12-04).
 
 Every request body is hashed; the decoded PNG is stored under assets-src/gen/cache/<hash>.png.
 Re-running with the same prompt, seed and guide image is free and returns identical pixels,
 which is what makes the pipeline repeatable.
 
-The gate lives inside `invoke` itself (docs/CHAOS_FORMS_PLAN.md 5.1, R23, A6), so no caller can bypass it:
-  - a cache hit returns before any check and is not logged;
-  - otherwise the call is refused unless `paid=True`, from a linked git worktree (paid calls only come from the main
-    checkout), without a `bedrock` block in budget.json, for a `purpose` not in its `per_purpose_caps` (`reserve`
-    needs a note: `reserve:<reason>`), at the pass cap or at the purpose's cap;
-  - one row per logical request, {event: request, ts, tool, model, purpose, seed, key, pass}, is appended to the BR
-    ledger cache/bedrock_ledger.jsonl (tracked in git) **before the first try**; a {event: result, key, ok, served |
-    error} record follows it (`served` = the model id that answered, with or without the `us.` prefix). A failure
-    counts as spent;
-  - B7 (docs/CHAOS_FORMS_PLAN.md 18.9): the `reserve` only takes calls costing <= budget.json's `reserve_max_usd`
-    ($0.08) by the COST_USD estimate of the model, so no upscale comes from the reserve; a model without an estimate
-    is refused for the reserve (fail-closed).
+User ruling 2026-12-04: Bedrock image calls are functionally free, so they are **unledgered and uncapped**:
+  - a cache hit returns before any check;
+  - an uncached call needs only the explicit opt-in `paid=True` (so a selftest or an offline tool never sends one by
+    accident); it may run from any checkout, a linked worktree included, under any `purpose` (or none), with no
+    budget block, no cap and no ledger row;
+  - its provenance is the render's own sidecar, cache/<key>.json: model, seed, prompt, the sha256 of the prompt, the
+    purpose and the model id that served it, plus the png's sha256. An approved sheet records the same per render
+    (model, seed, prompt sha256, cache key, render sha256), and the gen selftests check it against the cached render.
+The BR ledger cache/bedrock_ledger.jsonl is **frozen history**: the closed passes C .. EF6 were gated by it (pass cap,
+per-purpose caps, a row before the first try, main checkout only, the B7 reserve rule) and their approved sheets are
+still checked against it. That gate (`gate`) runs only while budget.json carries a live `bedrock` block, which no pass
+adds any more; the closed passes' selftests sandbox one to keep their tooling honest.
 """
 from __future__ import annotations
 
@@ -190,14 +190,29 @@ def gate(model: str, body: dict, key: str, *, paid: bool, purpose: str) -> dict:
             "model": model, "purpose": purpose, "seed": body.get("seed"), "key": key, "pass": br["pass"]}
 
 
-def invoke(model: str, body: dict, *, paid: bool, purpose: str,
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def live_block() -> dict | None:
+    """budget.json's live `bedrock` block, or None (the normal case since the 2026-12-04 ruling: no gate)."""
+    budget = json.loads(BUDGET.read_text()) if BUDGET.exists() else {}
+    br = budget.get("bedrock")
+    return br if isinstance(br, dict) else None
+
+
+def invoke(model: str, body: dict, *, paid: bool, purpose: str | None = None,
            model_ids: tuple[str, ...] | None = None) -> Image.Image:
     CACHE.mkdir(exist_ok=True)
     key = cache_key(model, body)
     path = CACHE / f"{key}.png"
     if path.exists():
         return Image.open(path).convert("RGBA")
-    _append(gate(model, body, key, paid=paid, purpose=purpose))       # before the first try: a failure is spent
+    if not paid:
+        raise SystemExit(f"refused: an uncached Bedrock request ({model}, {purpose}) needs paid=True (--paid)")
+    gated = live_block() is not None              # a legacy ledgered pass only (frozen since 2026-12-04)
+    if gated:
+        _append(gate(model, body, key, paid=paid, purpose=purpose or ""))   # before the first try: a failure is spent
     ids = model_ids or (MODELS[model], MODELS[model].removeprefix("us."))
     last: Exception | None = None
     errs: list[str] = []                                           # every id's error (diagnosis)
@@ -218,9 +233,28 @@ def invoke(model: str, body: dict, *, paid: bool, purpose: str,
             raise RuntimeError(f"{model} finished with {reasons[0]} (content filter or error)")
         img = Image.open(io.BytesIO(base64.b64decode(out["images"][0]))).convert("RGBA")
     except BaseException as err:
-        _append({"event": "result", "key": key, "ok": False, "error": str(err)[:300]})
+        if gated:
+            _append({"event": "result", "key": key, "ok": False, "error": str(err)[:300]})
         raise
     img.save(path)
-    (CACHE / f"{key}.json").write_text(json.dumps({"model": model, "seed": body.get("seed"), "prompt": body.get("prompt")}, indent=2))
-    _append({"event": "result", "key": key, "ok": True, "served": mid})
+    side = {"model": model, "seed": body.get("seed"), "prompt": body.get("prompt")}
+    if not gated:                                  # the render's own provenance (no ledger row)
+        side.update({"prompt_sha256": hashlib.sha256(str(body.get("prompt")).encode()).hexdigest(),
+                     "purpose": purpose, "served": mid, "render_sha256": _sha(path)})
+    (CACHE / f"{key}.json").write_text(json.dumps(side, indent=2))
+    if gated:
+        _append({"event": "result", "key": key, "ok": True, "served": mid})
     return img
+
+
+def provenance_ok(rec: dict, cache: Path | None = None) -> bool:
+    """An unledgered render recorded by an approved sheet (model, seed, prompt_sha256, cache_key, render_sha256): its
+    cached png has that sha256 and its sidecar names the same model, seed and prompt hash."""
+    cache = cache or CACHE
+    key = rec.get("cache_key")
+    png, js = cache / f"{key}.png", cache / f"{key}.json"
+    if not key or not png.is_file() or _sha(png) != rec.get("render_sha256"):
+        return False
+    side = json.loads(js.read_text()) if js.is_file() else {}
+    sha = side.get("prompt_sha256") or hashlib.sha256(str(side.get("prompt")).encode()).hexdigest()
+    return (side.get("model"), side.get("seed"), sha) == (rec.get("model"), rec.get("seed"), rec.get("prompt_sha256"))

@@ -211,10 +211,18 @@ def _guard(check) -> None:
     with sandbox(real) as (B, tmp, cl):
         _seed_ledger(B, _fake_rows("v0", PURPOSE_CAPS["v0"], pass_name="B"))
         check(B.invoke("core", body, paid=True, purpose="v0") is not None, "invoke: rows of another pass do not count")
-    no_block = {k: v for k, v in real.items() if k != "bedrock"}
-    with sandbox(no_block) as (B, tmp, cl):
-        r = _refused(lambda: B.invoke("core", body, paid=True, purpose="v0"), "bedrock")
-        check(bool(r) and not cl.calls, f"invoke: fail-closed without a budget.json bedrock block ({r[:80]!r})")
+    no_block = {k: v for k, v in real.items() if k != "bedrock"}   # user ruling 2026-12-04: unledgered, uncapped
+    with sandbox(no_block, linked=True) as (B, tmp, cl):
+        r = _refused(lambda: B.invoke("core", body, paid=False), "paid")
+        img = B.invoke("core", body, paid=True)
+        key = B.cache_key("core", body)
+        side = json.loads((B.CACHE / f"{key}.json").read_text())
+        rec = {"cache_key": key, "model": "core", "seed": 7, "prompt_sha256": side.get("prompt_sha256"),
+               "render_sha256": side.get("render_sha256")}
+        check(bool(r) and img is not None and len(cl.calls) == 1 and not _rows(B) and side.get("served") == cl.calls[-1]
+              and B.provenance_ok(rec) and not B.provenance_ok({**rec, "render_sha256": "0" * 64}),
+              "invoke without a live bedrock block: still needs paid=True; then sent from a linked worktree under no "
+              "purpose, no ledger row, the sidecar records the provenance that provenance_ok checks")
 
 
 def _generate_paths(check) -> None:

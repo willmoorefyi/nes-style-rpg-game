@@ -199,7 +199,12 @@ def bedrock_ok(meta: dict, cache: Path, ledger: list[dict] | None = None) -> boo
     rows = B.read_br_ledger() if ledger is None else ledger
     asked = {r.get("key") for r in rows if r.get("event") in ("request", "result")}
     keys = bedrock_keys(meta)
-    return bool(keys) and all(k in asked and (cache / f"{k}.png").is_file() for k in keys)
+    # user ruling 2026-12-04: a render made since is unledgered; the sheet records its provenance (model, seed,
+    # prompt_sha256, cache_key, render_sha256), checked against the cached render instead of the frozen ledger
+    recs = {r["cache_key"]: r for r in [*(meta.get("landmarks") or {}).values(), *(meta.get("props") or {}).values(),
+                                        *(meta.get("sources") or [])] if r.get("render_sha256")}
+    return bool(keys) and all(B.provenance_ok(recs[k], cache) if k in recs else
+                              (k in asked and (cache / f"{k}.png").is_file()) for k in keys)
 
 
 def kneel_ok(meta: dict, ledger: list[dict], br_ledger: list[dict], gen: Path) -> str | None:
