@@ -4323,3 +4323,26 @@
   items: {}
   gold: 100
   enemies: []
+- id: lm_queen
+  name: LANDMARKS - Queen Jane beside the King (princess captive)
+  mode: field
+  map: cornelia-castle-2f
+  spawn: [20, 9]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_queen_rescued
+  name: LANDMARKS - Queen Jane after the rescue
+  mode: field
+  map: cornelia-castle-2f
+  spawn: [20, 9]
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED]
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []

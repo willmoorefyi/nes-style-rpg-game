@@ -834,9 +834,10 @@ wall cracks, `town_theme_clean.py`).
 
 ### Town landmarks (LANDMARKS, user ruling 2026-12-03)
 
-FF1 landmark nods, all on generated sources (test: `tests/data/townLandmarks.test.ts`; previews `?mute=1&scenario=lm_elf_graves | lm_matoya_broom`):
+FF1 landmark nods, all on generated sources (test: `tests/data/townLandmarks.test.ts`; previews `?mute=1&scenario=lm_elf_graves | lm_matoya_broom | lm_queen | lm_queen_rescued`):
 - **Elfheim's graveyard** (`elf/town_elfheim.py` `GRAVES`): six pale-stone markers (Melmond's `mel_cross` / `mel_stone`, style `pale_stone`) on the rise east of the castle apron, a dirt path and an elf lamp; inspect cells "Here lies Link.", an Erdrick nod pointing to his tomb east of Cornelia, four elven epitaphs.
 - **Matoya's backwards broom** (`a1/matoya.py` `backwards`): `broom_2` says a true world-map hint spelt backwards (the wrap; after the herb, the airship's grass-only landing). There is no world-map key in this game, so no broom mentions one.
+- **Queen Jane** (`castle_rooms.py` `QUEEN`, Cornelia Castle 2F (20, 8), west of the King; the plant there is gone and the dais pillars are `behind_rows: 0`): lines for the captive princess, the rescue, the intro's end, the bridge, Bikke's ship and the airship. **No queen sheet yet:** she uses `sprite: princess` with tint `#aab8f0`; the ChatGPT pack is `~/temp/ff-game/playtest/art/packs/queen/` (render saved as `~/temp/heroes/overworld/queen_overworld.png`). After the import (`gen/field_user.py`) the swap is one line in `QUEEN`: `"sprite": "queen"`, tint dropped.
 
 ### New Cutscene
 

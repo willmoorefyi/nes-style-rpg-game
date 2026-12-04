@@ -269,9 +269,10 @@ describe('U18: the throne dais (2F)', () => {
   const npc = (id: string) => map.npcs.find((n) => n.id === id)!;
   const king = npc('king');
   const princess = npc('princess');
-  /** Reachable cells from throne_return with the King and the (rescued) princess standing. */
+  const queen = npc('queen');                  // LANDMARKS: Queen Jane, on the dais's front west of the King
+  /** Reachable cells from throne_return with the King, the queen and the (rescued) princess standing. */
   function reachable(): Set<string> {
-    const blocked = new Set([`${king.x},${king.y}`, `${princess.x},${princess.y}`]);
+    const blocked = new Set([`${king.x},${king.y}`, `${princess.x},${princess.y}`, `${queen.x},${queen.y}`]);
     const [sx, sy] = map.entrances!.throne_return as [number, number];
     const seen = new Set([`${sx},${sy}`]);
     const queue: Array<[number, number]> = [[sx, sy]];
@@ -286,6 +287,12 @@ describe('U18: the throne dais (2F)', () => {
     }
     return seen;
   }
+
+  it('Queen Jane stands west of the King, always there, talked to from the cell south of her (LANDMARKS)', () => {
+    expect([queen.x, queen.y]).toEqual([20, 8]);
+    expect(queen.showIf).toBeUndefined();
+    expect(reachable().has(`${queen.x},${queen.y + 1}`)).toBe(true);
+  });
 
   it('the princess stands beside her father, talked to from the cell south of her', () => {
     expect([king.x, king.y]).toEqual([21, 8]);
@@ -305,7 +312,7 @@ describe('U18: the throne dais (2F)', () => {
     }
     for (let x = 19; x <= 24; x++) {
       for (const y of [6, 7, 8]) {
-        if (y === 8 && (x === king.x || x === princess.x)) continue;
+        if (y === 8 && (x === king.x || x === princess.x || x === queen.x)) continue;
         expect(seen.has(`${x},${y}`), `dais cell (${x}, ${y})`).toBe(false);
       }
     }

@@ -72,3 +72,17 @@ describe("LANDMARKS: Matoya's backwards broom", () => {
     for (const id of ['broom_1', 'broom_3']) expect(says(id, [])[0]).toMatch(/^The broom /);
   });
 });
+
+describe('LANDMARKS: Queen Jane', () => {
+  const queen = mapOf('cornelia-castle-2f').npcs.find((n) => n.id === 'queen')!;
+  const says = (flags: string[]) => resolveNPCDialog(queen.dialog, (f) => flags.includes(f)).join(' ');
+  it('stands beside the King with a line for every story state, each one hers', () => {
+    expect([queen.x, queen.y]).toEqual([20, 8]);
+    const states = [[], ['PRINCESS_RESCUED'], ['PRINCESS_RESCUED', 'INTRO_COMPLETE'], ['INTRO_COMPLETE', 'BRIDGE_BUILT'],
+      ['BRIDGE_BUILT', 'BIKKE_DEFEATED'], ['BIKKE_DEFEATED', 'AIRSHIP_RAISED']];
+    const lines = states.map(says);
+    expect(new Set(lines).size).toBe(states.length);
+    expect(lines[0]).toMatch(/Garland/);
+    expect(lines[1]).toMatch(/home/);
+  });
+});

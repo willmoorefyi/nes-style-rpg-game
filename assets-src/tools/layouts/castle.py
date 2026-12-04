@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import Room as BaseRoom  # noqa: E402
-from castle_rooms import VAULT_GATE, carve_vault, dress_barracks, dress_treasury, side_rooms_2f  # noqa: E402
+from castle_rooms import QUEEN, VAULT_GATE, carve_vault, dress_barracks, dress_treasury, side_rooms_2f  # noqa: E402
 
 KITS = ["castle", "interior", "town"]
 CASTLE_MATS = {"floor_stone": "marble", "in_wall_face": "castle_wall_in",
@@ -183,14 +183,14 @@ for x in (13, 16, 27, 30):
 for x, parts in [(x, [["flag_top"], ["flag_bottom"]]) for x in (19, 24)] + [(x, [["torch"]]) for x in (18, 25)] + [
         (x, [["banner"]]) for x in (20, 23)]:
     f2.wall(parts, x, 4)
-for x in (19, 24):                       # U18: pillars close the dais's back corners, plants (below) its front
-    f2.pillar(x, 6)
+for x in (19, 24):                       # U18: pillars close the dais's back corners, plants / the queen its front
+    f2.deco([["pillar_top"], ["pillar_bottom"]], x, 6, fit=True, behind_rows=0)   # solid (LANDMARKS: (20, 8) open)
 for y in (9, 13, 17):
     f2.pillar(15, y)
     f2.pillar(28, y)
 for (x, y) in [(13, 24), (30, 24), (13, 14), (30, 14)]:
     f2.statue(x, y)
-for (x, y) in [(12, 6), (31, 6), (12, 25), (31, 25), (18, 25), (25, 25), (19, 8), (20, 8), (23, 8), (24, 8)]:
+for (x, y) in [(12, 6), (31, 6), (12, 25), (31, 25), (18, 25), (25, 25), (19, 8), (23, 8), (24, 8)]:
     f2.deco([["plant"]], x, y)
 # the princess's chamber
 f2.long_bed(2, 6)
@@ -230,7 +230,7 @@ f2.wall([["tapestry"]], 40, 16)
 for (x, y) in [(34, 21), (34, 23), (40, 21), (40, 23)]:
     f2.deco([["stone_bench"]], x, y)
 
-f2.npcs += [
+f2.npcs += [QUEEN,                        # LANDMARKS: Queen Jane beside the King (castle_rooms.py)
     {"id": "king", "sprite": "king", "x": 21, "y": 8,
      # first match wins: INTRO_COMPLETE must come before PRINCESS_RESCUED
      "dialog": [{"condition": "BRIDGE_BUILT",
