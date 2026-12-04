@@ -147,3 +147,32 @@ The compiler caught and I fixed these on the way: props on house ridge rows (wal
 object may stand on a bridge), a fir's crown and the AR-W2 shells; and five sealed pockets (`no_unreachable_walkable`)
 behind the windmill, the beekeeper's nook, the fold's strip, column 33 by the gorge and (48, 38). Tall props
 (figurehead, oars, whale-bone arch, fish stall, chimes, vane, windsock, barometer) are walk-behind families.
+
+## 6. Pass TDR: five re-rolls and walk-behind by default (user ruling 2026-12-04)
+
+**Re-rolls** (Stable Image Ultra on Bedrock only, no Gemini / OpenAI; every candidate reviewed at x4, contact sheets
+in `~/temp/ff-game/playtest2/town_dress/review/reroll/`, `_contact_old_new.png` old against new). 17 requests, 16
+renders and 1 refused by the prompt filter (`gai_ropecoil_5`: "rope hanging from a peg", most likely; reworded as
+`gai_ropecoil_6`):
+
+| prop | feedback | tries | pick | cells |
+|------|----------|-------|------|-------|
+| `onr_buoys` | read as a small lamp post | `_2` (single big striped spheres), `_3` | `onr_buoys_3` #0: red, white and red buoys roped round a stump | 1x1 |
+| `onr_netpile` | a small dark blob, the net did not read | `_3` (a soil mound under a net cone), `_4` (joined drying frames, mesh lost), `_5`, `_6` (net sacks) | `onr_netpile_5` #2: a wide heap of netting, its mesh in the folds, orange cork floats on its edge rope | 2x1 |
+| `gai_ropecoil` | a bare post with a scrap of rope | `_4`, `_5` (filtered), `_6` (a post, the coil lost) | `gai_ropecoil_4` #0: a big spiralled coil of pale rope on a low wooden stand | 1x1 |
+| `gai_vane` | the arrow too small: a pole | `_2` (rooster, long pole), `_3` (came apart), `_4` | `gai_vane_4` #0: a big rooster on a bold arrow, the N E S W cross, a short post on fieldstone | 1x2 |
+| `onr_shrine` | fine but tiny | `_2` (bell arches, doors), `_3` | `onr_shrine_3` #0: a whitewashed shrine under a sea-green tiled roof, a bronze bell, stone steps | 2x2 |
+
+The old picks are archived (never deleted): `gen/town_dress_spec.py` `RETIRED` (tag, object, cells, feedback) and
+`gen/approved/_retired/props_td_v1/` (the sheet before TDR and each old prop at native size); their renders stay
+in the tracked cache. Placements: the netpile grew to 2x1 and the shrine to 2x2, so `water/town_onrac_dress.py`
+moved two net heaps (one off the shipwright's wall, one off the lamp) and keeps three shrines (Bell Square's lane,
+the market lane, the east lip) where four 1x1 ones stood; the healer's corner has no 2x2 room. Onrac places 69 TD
+props.
+
+**Walk-behind by default.** `tools/walk_behind.py` no longer lists the families that walk behind: every deco two or
+more rows tall on a non-world map walks behind all its rows but the base (its `EXCEPT` and `ROWS` tables and the
+opt-outs are listed there with their reasons; the survey of what opened is
+`~/temp/ff-game/playtest2/town_dress/walkbehind_default.md`). Most TD props already walked behind (they were listed);
+the default adds the thrones, the sea shrine's bookshelves, the windmills' and the bell tower's middle rows, the
+Lufenia aqueducts, Melmond's barricade and the elf tree's trunk row.

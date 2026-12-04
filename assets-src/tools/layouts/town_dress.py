@@ -3,8 +3,8 @@
 The props are the cells td_<id>_<r>_<c> of assets-src/gen/approved/town/props_td (gen/town_dress_cut.py), static
 `collide: alpha` decos: a prop blocks only the cells its art covers, from 5 % of a cell (`alpha_min` 0.05: the poles,
 posts and flag lines cover 10-20 % of their cells and would be walked through at the default 25 %). Their sizes are
-read from the sheet's json, so a re-cut that changes a prop's cells moves its parts with it. Props two cells tall stand behind their top row (the
-walk-behind rule: their families are listed in tools/walk_behind.py FAMILY_ROWS).
+read from the sheet's json, so a re-cut that changes a prop's cells moves its parts with it. Props two or more cells tall stand behind all but their
+base row (the walk-behind default of tools/walk_behind.py).
 
     import town_dress as TD
     TD.place(doc, [("onr_anchor", 20, 4), ...])      # after town_theme.apply, before write_map

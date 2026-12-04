@@ -1,9 +1,12 @@
 /**
- * QOL walk-behind (2026-12-03, assets-src/tools/walk_behind.py): the upper rows of a tall prop (a pillar's capital,
- * a statue's head, a fountain's spout, a lamp head, a well's roof, a town set piece's crown) are drawn over
- * characters and walkable, like a house's ridge row; the base blocks. A top cell set against a wall, on an NPC /
- * inspect / transition cell, in a sealed pocket or one that would open a way through stays blocked and drawn under
- * characters. The checks read the map sources for the placements and the compiled maps (collision, above chunks).
+ * QOL walk-behind (2026-12-03, assets-src/tools/walk_behind.py; the default since pass TDR, user ruling 2026-12-04):
+ * every standing object two or more rows tall on a non-world map (a pillar's capital, a statue's head, a fountain's
+ * spout, a lamp head, a well's roof, a stall's awning, a town prop's top) has its upper rows (all but its base row)
+ * drawn over characters and walkable, like a house's ridge row; the base blocks. The exceptions are walk_behind.py's
+ * EXCEPT (flat or not standing, each with a reason) and ROWS (a building's facade: fewer rows), `behind_rows: 0`
+ * opts out. A top cell set against a wall, on an NPC / inspect / transition cell, in a sealed pocket or one that
+ * would open a way through stays blocked and drawn under characters. The checks read the map sources for the
+ * placements and the compiled maps (collision, above chunks).
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -15,23 +18,27 @@ import type { MapData } from '../../src/types/index.js';
 import { readPngAlpha } from '../helpers/pngAlpha.js';
 
 interface Obj { type: string; parts?: Array<Array<string | null>>; x: number; y: number; behind_rows?: number;
-  [k: string]: unknown }
-interface Source { id: string; objects?: Obj[] }
+  block?: boolean; [k: string]: unknown }
+interface Source { id: string; objects?: Obj[]; regions?: unknown; world?: unknown; terrain?: string }
 
 const SRC = 'assets-src/maps';
 const OUT = 'assets/maps/ai';
-/** the surveyed kinds and their walk-behind rows (walk_behind.FAMILY_ROWS) */
-const ROWS: Record<string, number> = {
-  pillar: 1, statue: 1, tpillar: 1, tpillar_broken: 1, fiend_statue: 1, fountain: 1,
-  drg_pillar: 1, drg_statue: 1, drg_statue_big: 1, drg_perch: 1, dwf_pillar: 1, dwf_king: 1,
-  cor_well: 1, cor_haycart: 1, cor_hall: 1, elf_lamp: 1, elf_moongate: 1, elf_tree: 2,
-  cre_wellhead: 1, luf_pylon: 1, luf_legionary: 1, luf_forum: 2, onr_lantern: 1, onr_netrack: 1,
-  gai_shrine: 1, gai_kite: 2, stall: 1, tower: 1, windmill_icon: 1, dome_icon: 1,
-  bell_tower_icon: 1, lighthouse_icon: 2, tent_icon: 1,
-};
+const WB_PY = readFileSync('assets-src/tools/walk_behind.py', 'utf-8');
+/** the keys of a top-level python dict literal of walk_behind.py */
+function pyDict(name: string): Map<string, string> {
+  const m = new RegExp(`^${name} = \\{\\n([\\s\\S]*?)^\\}`, 'm').exec(WB_PY);
+  if (!m) throw new Error(`walk_behind.py: no ${name}`);
+  return new Map([...m[1].matchAll(/^\s+"([a-z0-9_]+)":\s*([^,#\n]+)/gm)].map((g) => [g[1], g[2].trim()]));
+}
+/** the families that are not standing (no default), with their reasons */
+const EXCEPT = pyDict('EXCEPT');
+/** the buildings walking behind fewer rows than h - 1 */
+const ROWS = new Map([...pyDict('ROWS')].map(([k, v]) => [k, Number(v)]));
 const OWN_LAYERS = ['above', 'above_rows', 'walkable_rows', 'on_wall', 'on_water', 'passage', 'waterline', 'offset'];
 /** top rows the cut leaves empty (nothing drawn there, so nothing to stand behind): walkable, drawn above nothing */
-const EMPTY_TOP: Record<string, number[]> = { elf_tree: [0] };
+const EMPTY_TOP: Record<string, number[]> = { elf_tree: [0], pra_stall: [0], gai_flagpole: [0, 1] };
+/** single top cells (row,col) the cut leaves empty: the aqueduct's right pier ends below its top row */
+const EMPTY_CELL: Record<string, string[]> = { luf_aqueduct: ['0,2'] };
 const FOUNTAIN = [['fountain_00', 'fountain_01'], ['fountain_10', 'fountain_11']];
 
 function familyOf(o: Obj): string | null {
@@ -43,17 +50,23 @@ function familyOf(o: Obj): string | null {
 }
 
 interface Placement { map: string; fam: string; o: Obj; rows: number; parts: Array<Array<string | null>> }
-const placements: Placement[] = readdirSync(SRC)
-  .filter((f) => f.endsWith('.yaml') && f !== 'overworld.yaml')
+/** every standing object of 2+ rows on a non-world map, with the walk-behind rows the default gives it */
+const tall: Placement[] = readdirSync(SRC)
+  .filter((f) => f.endsWith('.yaml'))
   .flatMap((f) => {
     const s = parse(readFileSync(join(SRC, f), 'utf-8')) as Source;
+    if (s.regions || s.world || s.terrain === 'organic') return [];
     return (s.objects ?? []).flatMap((o) => {
       const fam = familyOf(o);
-      if (!fam || !(fam in ROWS) || OWN_LAYERS.some((k) => o[k])) return [];
-      const rows = o.behind_rows ?? ROWS[fam];
-      return rows ? [{ map: s.id, fam, o, rows, parts: o.type === 'fountain' ? FOUNTAIN : o.parts! }] : [];
+      if (o.type === 'fountain') return [{ map: s.id, fam: 'fountain', o, rows: o.behind_rows ?? 1, parts: FOUNTAIN }];
+      if (o.type !== 'deco' || !o.parts || o.parts.length < 2 || o.block === false) return [];
+      if (OWN_LAYERS.some((k) => o[k])) return [];
+      if (fam && EXCEPT.has(fam) && o.behind_rows === undefined) return [];
+      const rows = o.behind_rows ?? (fam && ROWS.has(fam) ? ROWS.get(fam)! : o.parts.length - 1);
+      return [{ map: s.id, fam: fam ?? 'mixed', o, rows, parts: o.parts }];
     });
   });
+const placements = tall.filter((p) => p.rows > 0);
 
 const walk = new WalkingMode();
 const compiled = new Map<string, { m: MapData; col: CollisionMap; above: (x: number, y: number) => boolean }>();
@@ -87,7 +100,28 @@ function mapOf(id: string) {
 
 describe('QOL walk-behind: tall props', () => {
   it('finds the surveyed placements', () => {
-    expect(placements.length).toBeGreaterThanOrEqual(250);
+    expect(placements.length).toBeGreaterThanOrEqual(300);
+  });
+
+  it('every standing object of 2+ rows without an opt-out walks behind all but its base row', () => {
+    // (failing first: before TDR only the families of a listed table did; the TD props blocked on every row)
+    const solid = tall.filter((p) => p.rows === 0 && p.o.behind_rows !== 0).map((p) => `${p.map} ${p.fam}`);
+    expect(solid).toEqual([]);
+    const notAll = tall.filter((p) => p.rows > 0 && p.rows < p.parts.length - 1 && !ROWS.has(p.fam)
+      && p.o.behind_rows === undefined).map((p) => `${p.map} ${p.fam}`);
+    expect(notAll).toEqual([]);
+    // the default reaches the compiled maps: some upper cell of every such object is walkable unless the safety
+    // checks kept all of them solid (counted below), and the pass-TD props open theirs
+    const td = placements.filter((p) => p.fam.startsWith('td_'));
+    expect(td.length).toBeGreaterThanOrEqual(20);
+    const shut = td.filter((p) => !p.parts.slice(0, p.rows).some((row, j) => row.some((_, i) =>
+      mapOf(p.map).col.isWalkable(p.o.x + i, p.o.y + j, walk)))).map((p) => `${p.map} ${p.fam} (${p.o.x}, ${p.o.y})`);
+    expect(shut.length, shut.join('; ')).toBeLessThanOrEqual(Math.floor(td.length / 4));
+  });
+
+  it('every exception names its reason', () => {
+    expect(EXCEPT.size).toBeGreaterThan(0);
+    for (const [fam, why] of EXCEPT) expect(why.length, fam).toBeGreaterThan(10);
   });
 
   it('a top cell is walkable exactly when it is drawn over characters, and the cell below its art blocks', () => {
@@ -95,11 +129,13 @@ describe('QOL walk-behind: tall props', () => {
     for (const { map, fam, o, rows, parts } of placements) {
       const { col, above } = mapOf(map);
       for (let j = 0; j < rows; j++) {
-        parts[j].forEach((_, i) => {
+        parts[j].forEach((n, i) => {
+          if (!n && o.collide !== 'alpha') return;     // an empty part on open ground: not the prop's cell
           const x = o.x + i, y = o.y + j, at = `${map} ${fam} (${o.x}, ${o.y}) cell (${x}, ${y})`;
           const open = col.isWalkable(x, y, walk), over = above(x, y);
-          if (open !== over && !(open && EMPTY_TOP[fam]?.includes(j))) bad.push(`${at}: walkable ${open}, drawn above ${over}`);
-          if (open && j === rows - 1 && col.isWalkable(x, y + 1, walk)) bad.push(`${at}: the base cell below is walkable`);
+          const empty = !!(EMPTY_TOP[fam]?.includes(j) || EMPTY_CELL[fam]?.includes(`${j},${i}`));
+          if (open !== over && !(open && empty)) bad.push(`${at}: walkable ${open}, drawn above ${over}`);
+          if (open && !empty && j === rows - 1 && col.isWalkable(x, y + 1, walk)) bad.push(`${at}: the base cell below is walkable`);
         });
       }
       // the base rows are never drawn over characters

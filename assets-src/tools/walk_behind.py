@@ -1,19 +1,28 @@
-"""QOL walk-behind (2026-12-03): the upper rows of a tall prop (a pillar's capital, a statue's head, a fountain's spout,
-a lamp head, a well's roof, a set piece's crown) are drawn over characters and stay walkable, so the player can step
-behind them the way they step behind a house's ridge row; the base rows block.
+"""QOL walk-behind (2026-12-03; the default since pass TDR, user ruling 2026-12-04): "any standing sprite that is
+multiple rows tall should allow the main character to walk 'behind' it on the 2nd+ row (similar to how a house
+works)". The upper rows of a standing object (a pillar's capital, a statue's head, a fountain's spout, a lamp head, a
+well's roof, a stall's awning, a set piece's crown) are drawn over characters and stay walkable, so the player can
+step behind them the way they step behind a house's ridge row; the base row blocks.
 
-A deco takes `behind_rows: k` (its top k rows) explicitly, or by default from FAMILY_ROWS when its parts belong to
-a listed family (`<family>_top` / `<family>_bottom`, or the grid cells `<family>_<r>_<c>`) and it sets none of the
-options that already decide its layers (above, above_rows, walkable_rows, on_wall, on_water, passage, waterline,
-offset); `behind_rows: 0` keeps a listed prop solid. A `fountain` object takes 1 (its spout row; the basin blocks).
-World maps (the overworld) take no default.
+Every deco two or more rows tall on a non-world map walks behind all its rows but the last (`behind_rows` h - 1) by
+default, unless
+  - it sets `behind_rows: k` itself (`behind_rows: 0` keeps it solid: the explicit opt-out);
+  - it sets one of the options that already decide its layers or move its art off its cells (OWN_LAYERS: above,
+    above_rows, walkable_rows, on_wall, on_water, passage, waterline, offset);
+  - it is `block: false` (already walkable art: flat by design, a rug, a sky ring, a bridge gap);
+  - its family is in EXCEPT (not "standing": flat furniture seen from above, floes, vehicles wider than tall ...,
+    each with its reason), or in ROWS (a building whose lower rows are its facade: the house rule, its top row only).
+A `fountain` object takes 1 (its spout row; the basin blocks). World maps (the overworld) take no default: every
+object there is a landmark symbol drawn at map scale (the towns, castles, caves, towers, the ruin's pillars), which
+the town-icon exception covers; an explicit `behind_rows` still works there.
 
 A cell of the top k rows walks behind only when (resolve, then settle):
   - its ground is walkable (a prop set against a wall keeps that cell solid and drawn under characters);
   - it is not an NPC, inspect, entrance or transition cell (nothing is hidden behind art);
   - it is reachable on foot from the map's entrances once every candidate is open (an unreachable pocket behind a
     prop stays blocked, never exempted from no_unreachable_walkable);
-  - opening it joins no cells that are far apart (settle: no way through a wall, a sealed dais or a gate).
+  - opening it joins no cells that are far apart (settle: no way through a wall, a sealed dais or a gate, no new
+    shortcut between areas).
 Every other cell of those rows blocks and is drawn under characters as before. A base cell right under a walk-behind
 cell with art blocks too (a character standing in front must not have its head drawn under the capital).
 """
@@ -21,25 +30,27 @@ from __future__ import annotations
 
 import re
 
-# family -> walk-behind rows (the rows of the art that read as height, not as floor-level structure)
-FAMILY_ROWS = {
-    # 1x2 columns and statues (common.Room.pillar / statue, the temple's and the fiends' pieces)
-    "pillar": 1, "statue": 1, "tpillar": 1, "tpillar_broken": 1, "fiend_statue": 1,
-    # pass CD's Cardia Deep and the dwarves' hall
-    "drg_pillar": 1, "drg_pillar_slim": 1, "drg_statue": 1, "drg_statue_big": 1, "drg_perch": 1,
-    "dwf_pillar": 1, "dwf_pillar_slim": 1, "dwf_king": 1,
-    # AR-W2 / AR-W3 town set pieces (layouts/town_theme.py)
-    # (pra_stall's and gai_flagpole's cuts leave their upper rows empty: nothing to stand behind)
-    "cor_well": 1, "cor_haycart": 1, "cor_hall": 1, "elf_lamp": 1, "elf_moongate": 1, "elf_tree": 2,
-    "cre_wellhead": 1, "luf_pylon": 1, "luf_legionary": 1, "luf_forum": 2, "onr_lantern": 1, "onr_netrack": 1,
-    "gai_shrine": 1, "gai_glass": 1, "gai_kite": 2,
-    # pass TD's town props (gen/approved/town/props_td, layouts/town_dress.py): the tall ones and the two 2x2 pieces
-    "td_onr_figurehead": 1, "td_onr_oars": 1, "td_onr_whalebone": 1, "td_onr_fishstall": 1, "td_gai_chimes": 1,
-    "td_gai_vane": 1, "td_gai_windsock": 1, "td_gai_barometer": 1,
-    # town stalls and the landmark icons standing in towns (a roof / sails / lantern row, like a house's ridge)
-    "stall": 1, "tower": 1, "windmill_icon": 1, "dome_icon": 1, "bell_tower_icon": 1, "lighthouse_icon": 2,
-    "tent_icon": 1,
+# family -> walk-behind rows where fewer than h - 1 (a building's facade rows block, as a house's walls do)
+ROWS = {
+    "cor_hall": 1,          # Cornelia's market hall: a roofed building; its arcade row is the hall's front (house rule)
 }
+# families that are not "standing" in the walk-behind sense: no default (an explicit behind_rows still applies)
+EXCEPT = {
+    "bed_long": "a bed seen from above: flat furniture, its top row is the pillow end on the floor",
+    "bed_long_prince": "a bed seen from above: flat furniture",
+    "drg_nest": "a dragon's nest seen from above: a flat ring of straw and eggs on the floor",
+    "dwf_cart": "a mine cart wider than it is tall: a low vehicle on its rails, nothing to stand behind",
+    "ice_floe_icon": "ice floes lying flat on the water",
+    "cave_mouth_icon": "a cave mouth set into a rock face: an entrance in the ground, not a standing object",
+}
+# the families listed by the QOL table before the default (kept as documentation: each now takes h - 1)
+LISTED_BEFORE_TDR = (
+    "pillar", "statue", "tpillar", "tpillar_broken", "fiend_statue", "drg_pillar", "drg_pillar_slim", "drg_statue",
+    "drg_statue_big", "drg_perch", "dwf_pillar", "dwf_pillar_slim", "dwf_king", "cor_well", "cor_haycart", "elf_lamp",
+    "elf_moongate", "elf_tree", "cre_wellhead", "luf_pylon", "luf_legionary", "luf_forum", "onr_lantern",
+    "onr_netrack", "gai_shrine", "gai_glass", "gai_kite", "stall", "tower", "windmill_icon", "dome_icon",
+    "bell_tower_icon", "lighthouse_icon", "tent_icon",
+)
 # options that already decide a deco's layers or move its art off its cells: no default there
 OWN_LAYERS = ("above", "above_rows", "walkable_rows", "on_wall", "on_water", "passage", "waterline", "offset")
 FOUNTAIN = [["fountain_00", "fountain_01"], ["fountain_10", "fountain_11"]]
@@ -70,10 +81,11 @@ def rows_of(o: dict, world: bool) -> int:
             clash = [key for key in OWN_LAYERS if o.get(key)] if k else []
             if clash:
                 raise ValueError(f"deco at ({o['x']}, {o['y']}): behind_rows with {', '.join(clash)}")
-        elif world or any(o.get(key) for key in OWN_LAYERS):
+        elif world or h < 2 or o.get("block") is False or any(o.get(key) for key in OWN_LAYERS):
             return 0
         else:
-            k = FAMILY_ROWS.get(family(o["parts"]) or "", 0)
+            fam = family(o["parts"]) or ""
+            k = 0 if fam in EXCEPT else ROWS.get(fam, h - 1)
     else:
         return 0
     if not isinstance(k, int) or not 0 <= k < h:

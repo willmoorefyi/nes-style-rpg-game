@@ -1618,6 +1618,14 @@ def selftest() -> None:
                   "objects": [{"type": "deco", "x": 6, "y": 2, "parts": col, "fit": True}], "unreachable_ok": [[6, 1]]}
     pc = compile_map(pocket_src, kit, check_interiors=False)
     assert pc.collision[2, 6] == WALL and not pc.behind
+    # pass TDR: walk-behind is the default for any standing deco of 2+ rows (here a bookshelf, never listed), all
+    # but its base row; a bed (walk_behind.EXCEPT: flat furniture) and a `block: false` deco stay as they were
+    shelf = [["bookshelf_top"], ["bookshelf_bottom"]]
+    dflt = compile_map({**house, "objects": [{"type": "deco", "x": 7, "y": 2, "parts": shelf},
+                                             {"type": "deco", "x": 1, "y": 3, "parts": [["bed_long_top"], ["bed_long_bottom"]]}]},
+                       kit, check_interiors=False)
+    assert dflt.collision[2, 7] == GRASS and dflt.collision[3, 7] == WALL and (7, 2) in dflt.behind
+    assert dflt.collision[3, 1] == WALL and (1, 3) not in dflt.behind
     ok += 1
     # CA-2: a house door on a town map zooms (effect: door); the same door on an overworld-kit map fades
     shop = {**house, "objects": [{**house["objects"][0], "enter": {"map": "x", "entrance": "door"}}]}

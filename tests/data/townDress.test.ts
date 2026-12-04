@@ -3,7 +3,7 @@
  * assets-src/gen/approved/town/props_td.{png,json} (re-cut by assets-src/gen/town_dress_cut.py) holds at least 10 new
  * props per town; each prop's render is recorded by its provenance (unledgered Bedrock calls, user ruling 2026-12-04)
  * and matches the cached render byte for byte; each town places its own props densely, never on a door, transition,
- * NPC or inspect cell; the tall props walk behind their top row (tools/walk_behind.py FAMILY_ROWS).
+ * NPC or inspect cell; the tall props walk behind all but their base row (the tools/walk_behind.py default).
  */
 import { describe, it, expect } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -70,10 +70,13 @@ describe('pass TD: the new town props', () => {
     }
   });
 
-  it('lists every prop two or more cells tall as a walk-behind family', () => {
+  it('leaves every prop two or more cells tall to the walk-behind default (none excepted or cut short)', () => {
+    // pass TDR: walk-behind is the default for every standing object of 2+ rows (tools/walk_behind.py); no TD
+    // prop may be listed in its EXCEPT or ROWS tables
     const wb = readFileSync('assets-src/tools/walk_behind.py', 'utf-8');
+    const tables = /^EXCEPT = \{[\s\S]*?^\}/m.exec(wb)![0] + /^ROWS = \{[\s\S]*?^\}/m.exec(wb)![0];
     for (const [id, p] of Object.entries(sheet.props)) {
-      if (p.cells[1] >= 2) expect(wb.includes(`"td_${id}": 1`), id).toBe(true);
+      if (p.cells[1] >= 2) expect(tables.includes(`"td_${id}"`), id).toBe(false);
     }
   });
 });
