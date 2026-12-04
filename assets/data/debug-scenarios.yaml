@@ -3447,7 +3447,7 @@
   name: "AR - Lufenia (the citizens and the senator)"
   mode: field
   map: lufenia
-  spawn: [9, 16]
+  spawn: [9, 15]
   party:
     - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
   items: {}
@@ -4385,7 +4385,7 @@
   name: LANDMARKS - Lufenia's gate sign (unreadable)
   mode: field
   map: lufenia
-  spawn: [18, 27]
+  spawn: [24, 39]
   facing: right
   party:
     - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
@@ -4396,11 +4396,67 @@
   name: LANDMARKS - Lufenia's gate sign (LUFENIAN_LEARNED)
   mode: field
   map: lufenia
-  spawn: [18, 27]
+  spawn: [24, 39]
   facing: right
   flags: [LUFENIAN_LEARNED]
   party:
     - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+# LUFENIA (user ruling 2026-12-04): the grown town's quarters and its four new homes (LUFENIAN_LEARNED: plain speech)
+- id: w_luf_forum
+  name: LUFENIA - the senate forum (the fountain plate, the tribune)
+  mode: field
+  map: lufenia
+  spawn: [23, 29]
+  facing: up
+  flags: [LUFENIAN_LEARNED]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: w_luf_terraces
+  name: LUFENIA - the terraces (the healer, the black magic shop, the terrace house)
+  mode: field
+  map: lufenia
+  spawn: [33, 20]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: w_luf_skywatch
+  name: LUFENIA - the sky-watch garden and the sky-glass
+  mode: field
+  map: lufenia
+  spawn: [43, 6]
+  facing: up
+  flags: [LUFENIAN_LEARNED]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: w_luf_scholars
+  name: LUFENIA - the scholars' quarter (the Hall of Copies, the stargazer)
+  mode: field
+  map: lufenia
+  spawn: [11, 14]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: w_luf_archive
+  name: LUFENIA - the Hall of Copies (inside)
+  mode: field
+  map: lufenia-house-archive
+  spawn: [6, 7]
+  flags: [LUFENIAN_LEARNED]
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
   items: {}
   gold: 100
   enemies: []

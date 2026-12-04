@@ -82,9 +82,10 @@ export const TOWN_TARGETS: readonly TownTarget[] = [
       + 'court at the top',
   },
   {
-    id: 'lufenia', owner: 'WND-O', map: 'lufenia', size: [36, 32], houses: 4, interiors: 3, outdoorNpcs: 10,
-    interiorNpcs: 5, hints: { count: 2, keywords: ['Mirage', 'cube'] },
-    reactive: { min: 6, flag: 'LUFENIAN_LEARNED' }, shops: ['lufenia_white', 'lufenia_black'], inn: 900,
+    // LUFENIA (user ruling 2026-12-04): grown from 36x32 / 3 homes / 12 people to a town on a par with Elfheim
+    id: 'lufenia', owner: 'WND-O', map: 'lufenia', size: [48, 44], houses: 12, interiors: 7, outdoorNpcs: 18,
+    interiorNpcs: 14, hints: { count: 2, keywords: ['Mirage', 'cube'] },
+    reactive: { min: 24, flag: 'LUFENIAN_LEARNED' }, shops: ['lufenia_white', 'lufenia_black'], inn: 900,
     clinic: true,
     character: 'a sky-folk village of pale domes on a mesa, its people speaking a lost tongue; brass instruments '
       + 'point at the sky (unreadable speech becomes plain speech on LUFENIAN_LEARNED)',

@@ -103,8 +103,8 @@ describe("LANDMARKS: Melmond's fallen-in houses", () => {
 
 describe("LANDMARKS: Lufenia's written words", () => {
   const written = inspects(mapOf('lufenia'));
-  it('the gate sign, the orrery and a lectern are Lufenian until LUFENIAN_LEARNED, plain afterwards', () => {
-    expect(written.map((w) => [w.x, w.y])).toEqual([[19, 27], [17, 15], [13, 14]]);
+  it('the gate sign, the orrery, a lectern, the forum plate and the sky-glass are Lufenian until LUFENIAN_LEARNED', () => {
+    expect(written.map((w) => [w.x, w.y])).toEqual([[25, 39], [23, 15], [18, 13], [23, 28], [43, 5]]);
     for (const w of written) {
       const before = read(w), after = read(w, ['LUFENIAN_LEARNED']);
       expect(before[0]).toBe('The letters are Lufenian. You cannot read them.');

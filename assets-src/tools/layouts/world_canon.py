@@ -158,7 +158,8 @@ room("sea-shrine-b5", "WAT-D", "floor", f"{_SEA} B5", (("arrival", "from sea-shr
      ("overworld", "wat_onrac"), (("arrival", "sea-shrine-b4", "down"),), False)
 
 # ── WIND (4.7) ──
-town("lufenia", "WND-O", "Lufenia", "wnd_lufenia", ("stargazer", "elder", "healer"), shops=SHOPS[3:])
+town("lufenia", "WND-O", "Lufenia", "wnd_lufenia",          # LUFENIA (2026-12-04): four more homes
+     ("stargazer", "elder", "healer", "archive", "senator", "terrace", "skywatch"), shops=SHOPS[3:])
 town("gaia", "WND-T", "Gaia", "wnd_gaia", ("windmiller", "ropemaker", "spinner", "healer", "beekeeper", "shepherd"),
      extra=(("spring", "the top terrace, the way to the dry spring", "gaia-spring", "arrival"),))
 room("gaia-spring", "WND-T", "site", "Gaia Spring", (("arrival", "from gaia's top terrace"),), ("gaia", "spring"))

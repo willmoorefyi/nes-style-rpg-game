@@ -282,7 +282,8 @@ sheets are split into separate figures first (`cut.split`).
   - light-pylon lamps;
   - an aqueduct carrying an energy channel;
   - today's dome decos stay.
-- **Ground:** marble paving with cyan inlay (a material remap of cobble plus a line overlay; to do).
+- **Ground:** marble paving: since LUFENIA (2026-12-04) the town's `cobble` is the Sky Castle's pale sky-marble
+  (`materials` of its `town_theme.py` row: `ar_marble`, hue 15, sat 0.6, shade 1.05); the cyan inlay is still to do.
 - **Interior accents:** holo-lecterns (the existing lectern and globe fit).
 - **NPC dress:** white tunics with gold trim, cyan visors.
 - **Candidates:** `luf_house` (modules @luf_marble; tint `_azure`), `luf_inn` (a small domed rotunda, a good
@@ -311,7 +312,9 @@ sheets are split into separate figures first (`cut.split`).
     `luf_citizen_m`, `luf_citizen_f` and `luf_senator`. Bedrock: 16 `ar_towns` calls (6 at strength 0.7, which
     still cracked, 10 at 0.55-0.6); the raw renders and the scratch guides are in `~/temp/ff-game/ar/towns/lufenia2/`.
   - The tech accents came through thinner than hoped (the cyan orb finials, the drum's light band and the door
-    lintels; the cornice strip is mostly lost at 48 px). The ground is still the shared cobble.
+    lintels; the cornice strip is mostly lost at 48 px). The ground was the shared cobble until LUFENIA.
+  - LUFENIA (2026-12-04): the town grew to 48x44 with the same pieces: the 5x5 villas `luf_villa_m5` / `_t5` (the
+    sky-watch lodge, the senator's villa), modular terrace houses, six pylons, four legionaries and two aqueducts.
 
 ## 8. Onrac: a tidal pilgrim harbour (APPROVED: the main concept)
 
