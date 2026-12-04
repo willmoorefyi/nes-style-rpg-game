@@ -4424,6 +4424,9 @@
   facing: down
   party:
     - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 # LUFENIA (user ruling 2026-12-04): the grown town's quarters and its four new homes (LUFENIAN_LEARNED: plain speech)
 - id: w_luf_forum
   name: LUFENIA - the senate forum (the fountain plate, the tribune)
