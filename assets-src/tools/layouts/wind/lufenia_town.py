@@ -76,6 +76,10 @@ for x, y in [(8, 27), (6, 26), (30, 27), (32, 22), (3, 22), (32, 9), (3, 10)]:
     if g[x, y] == "." and g[x, y - 1] == ".":
         fir(x, y)
 
+SIGN = (19, 27)                                   # LANDMARKS: the gate sign, by the road inside the cut
+obj(type="signpost", x=SIGN[0], y=SIGN[1])
+INSPECT = lufenia_people.landmarks(SIGN, (17, 15), (13, 14))   # the sign, the orrery, the south-west lectern
+
 npcs = lufenia_people.outdoor()
 doc = {
     "id": "lufenia",
@@ -85,6 +89,7 @@ doc = {
     "entrances": {"gate": [GATE_X, 29]},
     "objects": town.objects,
     "npcs": npcs,
+    "inspect": INSPECT,
     "transitions": [{"x": x, "y": H - 1, "targetMap": "overworld", "targetEntrance": "wnd_lufenia"}
                     for x in (GATE_X, GATE_X + 1)],
     "encounterChance": 0,

@@ -175,6 +175,7 @@ objects:
 - {type: tree, x: 3, y: 22}
 - {type: tree, x: 32, y: 9}
 - {type: tree, x: 3, y: 10}
+- {type: signpost, x: 19, y: 27}
 - type: deco
   parts:
   - [luf_cupola_0_0, luf_cupola_0_1]
@@ -343,6 +344,29 @@ npcs:
     text: [Moon-lilies only open in a breeze. Mine have been shut since spring.]
   - text: [Uvo... uvo restal ka'nem.]
   wander: true
+inspect:
+- x: 19
+  y: 27
+  text:
+  - condition: LUFENIAN_LEARNED
+    text: [LUFENIA. The mesa of the sky-folk., 'Walk softly in the star-court: the orrery is counting.']
+  - text: [The letters are Lufenian. You cannot read them., Tiel. Ka'vel emmerai hesh ka'vel doru., 'Oss''en ae''lun lai ka''vel miradh: ka''vel
+        doru oss''en ka''vel.']
+- x: 17
+  y: 15
+  text:
+  - condition: LUFENIAN_LEARNED
+    text: ['The plate beneath the orrery reads: THE FOUR LIGHTS. EARTH, FIRE, WATER, WIND.', 'As they turn, so turns the world. Set in their courses
+        by the makers, six hundred years past.']
+  - text: [The letters are Lufenian. You cannot read them., 'Ka''vel doloth lai ka''vel doru an''dur: Ka''vel Restal An''dur. Sarrin, Marrun,
+        Uvo, Mennath.', 'Lun iveth sae''qat, paravi an-sorai ka''vel paravi. Ven lai quessa ei restal ka''vel restal, iveth lo an-myrr kal.']
+- x: 13
+  y: 14
+  text:
+  - condition: LUFENIAN_LEARNED
+    text: ['An armillary lectern. Its brass rings are fixed on one night of the year:', the night the makers' boat of light came down to the mesa.]
+  - text: [The letters are Lufenian. You cannot read them., 'Hru doru tal''qessen. Hru ei vey kal vasso mor miradh sor hesh ka''vel restal:',
+      ka'vel sor ka'vel restal' sedd hesh sedd tunnemar marrun pell'e ka'vel emmerai.]
 transitions:
 - {x: 17, y: 31, targetMap: overworld, targetEntrance: wnd_lufenia}
 - {x: 18, y: 31, targetMap: overworld, targetEntrance: wnd_lufenia}

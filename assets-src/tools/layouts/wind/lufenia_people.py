@@ -74,3 +74,40 @@ def outdoor() -> list[dict]:
         npc("lufenia_gardener", "luf_citizen_f", 28, 25, talk([
             "Moon-lilies only open in a breeze. Mine have been shut since spring."], 11), wander=True),
     ]
+
+
+# LANDMARKS (user ruling 2026-12-03): the town's written words (the gate sign, the orrery's plate, a lectern) read as
+# the old tongue until LUFENIAN_LEARNED, plain afterwards. The script is TONGUE's own words: each plain word becomes
+# one of them, picked by its letters (no hash(): the source must not depend on PYTHONHASHSEED), punctuation kept.
+_WORDS = sorted({w.strip(".,!?").lower() for p in TONGUE for w in p.split() if w.strip(".,!?")})
+
+
+def in_tongue(plain: str) -> str:
+    out = []
+    for word in plain.split():
+        core = word.strip(".,!?:;\"'")
+        if not core:
+            out.append(word)
+            continue
+        w = _WORDS[(sum(ord(c) * (i + 1) for i, c in enumerate(core.lower())) + len(core)) % len(_WORDS)]
+        w = w.capitalize() if core[0].isupper() else w
+        out.append(word.replace(core, w, 1))
+    return " ".join(out)
+
+
+def written(x: int, y: int, lines: list[str]) -> dict:
+    """An inspect cell whose text is Lufenian script until the party can read it."""
+    return {"x": x, "y": y, "text": [{"condition": LEARNED, "text": lines},
+                                     {"text": ["The letters are Lufenian. You cannot read them.",
+                                               *[in_tongue(t) for t in lines]]}]}
+
+
+def landmarks(sign: tuple[int, int], orrery: tuple[int, int], lectern: tuple[int, int]) -> list[dict]:
+    return [
+        written(*sign, ["LUFENIA. The mesa of the sky-folk.",
+                        "Walk softly in the star-court: the orrery is counting."]),
+        written(*orrery, ["The plate beneath the orrery reads: THE FOUR LIGHTS. EARTH, FIRE, WATER, WIND.",
+                          "As they turn, so turns the world. Set in their courses by the makers, six hundred years past."]),
+        written(*lectern, ["An armillary lectern. Its brass rings are fixed on one night of the year:",
+                           "the night the makers' boat of light came down to the mesa."]),
+    ]

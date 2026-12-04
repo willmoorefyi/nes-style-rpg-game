@@ -4346,3 +4346,37 @@
   items: {}
   gold: 100
   enemies: []
+- id: lm_melmond_ruins
+  name: LANDMARKS - Melmond's fallen-in houses
+  mode: field
+  map: melmond
+  spawn: [30, 5]
+  facing: right
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_lufenia_signs
+  name: LANDMARKS - Lufenia's gate sign (unreadable)
+  mode: field
+  map: lufenia
+  spawn: [18, 27]
+  facing: right
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: lm_lufenia_read
+  name: LANDMARKS - Lufenia's gate sign (LUFENIAN_LEARNED)
+  mode: field
+  map: lufenia
+  spawn: [18, 27]
+  facing: right
+  flags: [LUFENIAN_LEARNED]
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []

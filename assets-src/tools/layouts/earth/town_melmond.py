@@ -42,7 +42,7 @@ Distinct: a stone quay running out into the strait as the only way in; the great
 dry well at its foot; the millpond shrunk to a small pool among withered reeds; grey vine rows on the north-west
 slope; a shut-up farmstead with a farewell note tacked to its wall; the plots and the green turn green with fresh crops when the Earth crystal is lit.
 Topology: one outdoor map, the quay (gate) in the east -> harbour road -> green; 5 houses with interiors (unne,
-miller, vintner, ploughman, healer), the shut-up farmstead, 5 shops and the inn open off three lanes; no stairs."""
+miller, vintner, ploughman, healer), the shut-up farmstead, two fallen-in ruins, 5 shops and the inn open off three lanes; no stairs."""
 
 g = Grid(W, H, ",")                              # cracked dirt everywhere: the town's dead ground
 
@@ -127,6 +127,28 @@ for (slug, x, y, h, st, roof, wall, ch, sign) in HOMES:
 BOARDED = dict(x=12, y=8, h=4)                   # the shut-up farmstead: no door, a note (inspect) on its front
 obj(type="house", w=5, windows=[1, 3], roof="brown", wall="rose", **BOARDED)
 
+# ── LANDMARKS (user ruling 2026-12-03): two houses fallen in, roofless shells (no door, no interior; every house
+# with an interior, Dr. Unne's and every shop stand). Each RUIN is a 5x4 house footprint from its top-left: the back
+# wall still up, the side walls in stubs, the front down to rubble, the roof gone (no door, no way inside) ──
+RUINS = [(31, 3), (36, 21)]
+RUIN_TEXT = [  # inspected at each ruin's west wall stub (dx 0, dy 2)
+    ["Only the back wall stands. The roof came down in the first winter of the rot, and the rot ate the beams.",
+     "The family went south to Pravoka. No one has had a letter."],
+    ["Fallen stone and grey, crumbling timber. Someone has chalked on the last wall: GONE TO THE QUAY.",
+     "The chalk is old. There has not been a ship for the quay in a long while."]]
+ROT = "@mel_siege_rot"
+RUIN_PLAN = [  # (dx, dy, part); the back wall is broken through at dx 2, the front wall is down to rubble
+    (0, 0, "wall_up_l" + ROT), (1, 0, "wall_up_plain" + ROT), (3, 0, "wall_up_window" + ROT), (4, 0, "wall_up_r" + ROT),
+    (0, 1, "wall_lo_l" + ROT), (1, 1, "wall_lo_plain" + ROT), (3, 1, "wall_lo_plain" + ROT), (4, 1, "wall_lo_r" + ROT),
+    (0, 2, "wall_lo_l" + ROT), (1, 2, "boulder"), (3, 2, "ar_barrel_tipped_0_0"), (4, 2, "wall_lo_r" + ROT),
+    (0, 3, "boulder"), (1, 3, "crate"), (4, 3, "boulder")]
+for (rx, ry) in RUINS:
+    for (dx, dy, part) in RUIN_PLAN:
+        if part == "crate":
+            obj(type="crate", x=rx + dx, y=ry + dy)
+        else:
+            deco([[part]], rx + dx, ry + dy, **({} if "@" in part else {"collide": "alpha"}))
+
 # ── the green: the great dead oak, the dry well, an empty stall, benches, the signpost ──
 dead_oak(19, 15)
 obj(type="well", x=21, y=17)
@@ -180,7 +202,7 @@ for (x, y) in [(22, 33), (28, 33), (22, 37), (28, 37), (10, 13), (16, 13), (34, 
 INSPECT = [
     {"x": BOARDED["x"] + 2, "y": BOARDED["y"] + BOARDED["h"] - 1, "text": P.BOARDED_TEXT},
     {"x": SIGNPOST[0], "y": SIGNPOST[1], "text": P.SIGNPOST_TEXT},
-]
+] + [{"x": rx, "y": ry + 2, "text": t} for (rx, ry), t in zip(RUINS, RUIN_TEXT)]
 
 # ── the bloom (EARTH_CRYSTAL_LIT): the plots and the lawn turn to grass, fresh crops replace the withered ones and
 # flowers come up on the lawn. Art only: every cell of the patch is walkable before and after (the crops never block).

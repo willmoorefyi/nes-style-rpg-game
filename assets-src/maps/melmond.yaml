@@ -5,7 +5,7 @@
 # dry well at its foot; the millpond shrunk to a small pool among withered reeds; grey vine rows on the north-west
 # slope; a shut-up farmstead with a farewell note tacked to its wall; the plots and the green turn green with fresh crops when the Earth crystal is lit.
 # Topology: one outdoor map, the quay (gate) in the east -> harbour road -> green; 5 houses with interiors (unne,
-# miller, vintner, ploughman, healer), the shut-up farmstead, 5 shops and the inn open off three lanes; no stairs.
+# miller, vintner, ploughman, healer), the shut-up farmstead, two fallen-in ruins, 5 shops and the inn open off three lanes; no stairs.
 # ground legend: , cracked dirt  : cobble  ~ water (the millpond)  s shingle  o the strait  m grey hills
 id: melmond
 name: Melmond
@@ -212,6 +212,156 @@ objects:
   x: 12
   y: 8
   h: 4
+- type: deco
+  parts:
+  - [wall_up_l@mel_siege_rot]
+  x: 31
+  y: 3
+- type: deco
+  parts:
+  - [wall_up_plain@mel_siege_rot]
+  x: 32
+  y: 3
+- type: deco
+  parts:
+  - [wall_up_window@mel_siege_rot]
+  x: 34
+  y: 3
+- type: deco
+  parts:
+  - [wall_up_r@mel_siege_rot]
+  x: 35
+  y: 3
+- type: deco
+  parts:
+  - [wall_lo_l@mel_siege_rot]
+  x: 31
+  y: 4
+- type: deco
+  parts:
+  - [wall_lo_plain@mel_siege_rot]
+  x: 32
+  y: 4
+- type: deco
+  parts:
+  - [wall_lo_plain@mel_siege_rot]
+  x: 34
+  y: 4
+- type: deco
+  parts:
+  - [wall_lo_r@mel_siege_rot]
+  x: 35
+  y: 4
+- type: deco
+  parts:
+  - [wall_lo_l@mel_siege_rot]
+  x: 31
+  y: 5
+- type: deco
+  parts:
+  - [boulder]
+  x: 32
+  y: 5
+  collide: alpha
+- type: deco
+  parts:
+  - [ar_barrel_tipped_0_0]
+  x: 34
+  y: 5
+  collide: alpha
+- type: deco
+  parts:
+  - [wall_lo_r@mel_siege_rot]
+  x: 35
+  y: 5
+- type: deco
+  parts:
+  - [boulder]
+  x: 31
+  y: 6
+  collide: alpha
+- {type: crate, x: 32, y: 6}
+- type: deco
+  parts:
+  - [boulder]
+  x: 35
+  y: 6
+  collide: alpha
+- type: deco
+  parts:
+  - [wall_up_l@mel_siege_rot]
+  x: 36
+  y: 21
+- type: deco
+  parts:
+  - [wall_up_plain@mel_siege_rot]
+  x: 37
+  y: 21
+- type: deco
+  parts:
+  - [wall_up_window@mel_siege_rot]
+  x: 39
+  y: 21
+- type: deco
+  parts:
+  - [wall_up_r@mel_siege_rot]
+  x: 40
+  y: 21
+- type: deco
+  parts:
+  - [wall_lo_l@mel_siege_rot]
+  x: 36
+  y: 22
+- type: deco
+  parts:
+  - [wall_lo_plain@mel_siege_rot]
+  x: 37
+  y: 22
+- type: deco
+  parts:
+  - [wall_lo_plain@mel_siege_rot]
+  x: 39
+  y: 22
+- type: deco
+  parts:
+  - [wall_lo_r@mel_siege_rot]
+  x: 40
+  y: 22
+- type: deco
+  parts:
+  - [wall_lo_l@mel_siege_rot]
+  x: 36
+  y: 23
+- type: deco
+  parts:
+  - [boulder]
+  x: 37
+  y: 23
+  collide: alpha
+- type: deco
+  parts:
+  - [ar_barrel_tipped_0_0]
+  x: 39
+  y: 23
+  collide: alpha
+- type: deco
+  parts:
+  - [wall_lo_r@mel_siege_rot]
+  x: 40
+  y: 23
+- type: deco
+  parts:
+  - [boulder]
+  x: 36
+  y: 24
+  collide: alpha
+- {type: crate, x: 37, y: 24}
+- type: deco
+  parts:
+  - [boulder]
+  x: 40
+  y: 24
+  collide: alpha
 - type: deco
   parts:
   - [oak_0_0, oak_0_1]
@@ -1238,6 +1388,14 @@ inspect:
   y: 18
   text: ['The sign reads: "MELMOND. Harbour road east to the quay."', 'Under it, in fresh chalk: "Hill lane north: the Doctor, the mill. Field
       lane south: the Inn, the healer."']
+- x: 31
+  y: 5
+  text: ['Only the back wall stands. The roof came down in the first winter of the rot, and the rot ate the beams.', The family went south to
+      Pravoka. No one has had a letter.]
+- x: 36
+  y: 23
+  text: ['Fallen stone and grey, crumbling timber. Someone has chalked on the last wall: GONE TO THE QUAY.', The chalk is old. There has not been
+      a ship for the quay in a long while.]
 transitions:
 - {x: 45, y: 19, targetMap: overworld, targetEntrance: ert_melmond}
 - {x: 45, y: 20, targetMap: overworld, targetEntrance: ert_melmond}

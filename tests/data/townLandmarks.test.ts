@@ -86,3 +86,34 @@ describe('LANDMARKS: Queen Jane', () => {
     expect(lines[1]).toMatch(/home/);
   });
 });
+
+describe("LANDMARKS: Melmond's fallen-in houses", () => {
+  const m = mapOf('melmond');
+  const ruins = inspects(m).filter((i) => /wall/.test(read(i).join(' ')) && (i.x === 31 || i.x === 36));
+  it('two roofless ruins, each with its own inspect line and no way in', () => {
+    expect(ruins).toHaveLength(2);
+    const seen = reachable(m);
+    for (const r of ruins) {
+      expect(besideReachable(seen, r.x, r.y)).toBe(true);
+      // no transition anywhere in the ruin's 5x4 footprint
+      for (const t of m.transitions) expect(t.x >= r.x && t.x < r.x + 5 && t.y >= r.y - 2 && t.y < r.y + 2).toBe(false);
+    }
+  });
+});
+
+describe("LANDMARKS: Lufenia's written words", () => {
+  const written = inspects(mapOf('lufenia'));
+  it('the gate sign, the orrery and a lectern are Lufenian until LUFENIAN_LEARNED, plain afterwards', () => {
+    expect(written.map((w) => [w.x, w.y])).toEqual([[19, 27], [17, 15], [13, 14]]);
+    for (const w of written) {
+      const before = read(w), after = read(w, ['LUFENIAN_LEARNED']);
+      expect(before[0]).toBe('The letters are Lufenian. You cannot read them.');
+      expect(before.length).toBe(after.length + 1);
+      after.forEach((line, i) => {
+        expect(before[i + 1]).not.toBe(line);
+        expect(before[i + 1].split(' ').length).toBe(line.split(' ').length);   // word for word
+      });
+    }
+    expect(read(written[0], ['LUFENIAN_LEARNED'])[0]).toMatch(/^LUFENIA\./);
+  });
+});
