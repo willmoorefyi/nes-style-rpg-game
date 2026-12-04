@@ -320,6 +320,8 @@ def build_field_ai() -> None:
         for r, d in enumerate(["down", "up", "left", "right"]):
             atlas.paste(rows[d], (bx, by + r * gh))
         sheets[cid] = {"x": bx, "y": by}
+        if any(m.get("idle") == "flap" for m, _ in dirs.values()):   # 2026-12-03: the bats flap while standing
+            sheets[cid]["idle"] = "flap"
     aliases = field_aliases(set(sheets))
     for alias, target in aliases.items():              # pass CB: a class without its own field sheet yet
         sheets[alias] = dict(sheets[target])

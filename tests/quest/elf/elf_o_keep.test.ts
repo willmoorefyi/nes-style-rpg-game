@@ -23,8 +23,11 @@ const state = (flags: string[], items: string[] = []): FieldState => ({ flags: n
 const talk = (id: string, s: FieldState) => npcOutcome(npc(id), s, f2.scriptedEncounters ?? []);
 
 describe('ELF-O: the Western Keep', () => {
-  it('before the Marsh Cave guard falls the throne is empty; without the crown the false king only asks for it', () => {
-    expect(talk('false_king', state([])).present).toBe(false);
+  it('the false king sits his throne from the start (FF1); without the crown he only asks for it', () => {
+    const before = talk('false_king', state([]));                     // 2026-12-03: seated before the Marsh Cave too
+    expect(before.present).toBe(true);
+    expect(before.cutscene).toBeUndefined();
+    expect(before.dialog.join(' ')).toMatch(/Marsh Cave/);
     const asks = talk('false_king', state(['MARSH_GUARD_DEFEATED']));
     expect(asks.present).toBe(true);
     expect(asks.cutscene).toBeUndefined();

@@ -23,7 +23,7 @@ ruin, the courtyard (20, 19) and the long hall (18, 8) on 1F, the two galleries 
 Pass S1 (S1-4a, docs/STEPS_FF1_PLAN.md 4.2): FF1's keep has no random battles (chance 0), and its story route (gate
 to the king) is about 23 steps: the grand stair gives that route; the wings, galleries and chests stay for the clear.
 
-The false king asks for the crown from the Marsh Cave (he is on his throne once the Marsh Cave's guard has fallen).
+The false king asks for the crown from the Marsh Cave (he sits his throne from the start, as in FF1; 2026-12-03, before that he appeared only once the Marsh Cave's guard had fallen).
 His cutscene `elf_o_crown_taken` takes it, pays the party off with an Ether and sets ELF_O_CROWN_GIVEN; then Astos
 stands in his place, and talking to him starts the fight (astos and his three gargoyle sentinels). His
 postVictoryCutscene `elf_astos_unmasked` gives the crystal eye (D-W14) and points to Matoya (the herb chain, PT3-B4;
@@ -209,8 +209,8 @@ f2.npcs += [
     # NPC must not be talkable before its stage's needs hold (the verifier's no-skip proof counts a talkable boss as
     # reached), hence two NPCs on one cell; and the take is a cutscene, so the false king stays a quest event even
     # with his crown requirement removed (mutation GT-7).
-    {"id": "false_king", "sprite": "king", "x": 14, "y": 7, "showIf": "MARSH_GUARD_DEFEATED", "hideIf": "ELF_O_CROWN_GIVEN",
-     "requiredItem": "crown", "cutscene": {"id": "elf_o_crown_taken", "onceFlag": "ELF_O_CROWN_GIVEN"},
+    {"id": "false_king", "sprite": "king", "x": 14, "y": 7, "hideIf": "ELF_O_CROWN_GIVEN",   # on his throne from the start, as in FF1 (2026-12-03)
+     "requiredItem": "crown", "cutscene": {"id": "elf_o_crown_taken", "requiredFlag": "MARSH_GUARD_DEFEATED", "onceFlag": "ELF_O_CROWN_GIVEN"},
      "dialog": [
          {"condition": "item:crown", "text": ["King: My crown! You found it in the fens. Give it here, faithful ones."]},
          {"text": ["King: You come before your king with empty hands?",

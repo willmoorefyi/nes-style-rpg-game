@@ -959,6 +959,7 @@ bat:
   band: bat
   walk: hop
   hover: true
+  idle: flap
   tool: ChatGPT (interactive)
   rendered: "2026-12-03"
   author: user

@@ -16,7 +16,7 @@ export interface CharacterAtlasMeta {
   rows: number;
   fieldScale: number;
   rowNames: string[];
-  sheets: Record<string, { x: number; y: number }>;
+  sheets: Record<string, { x: number; y: number; idle?: string }>;
   /** Walk columns played while moving, e.g. [1, 0, 2, 0] (legacy, the default) or [1..6] (2x art). */
   walkSequence?: number[];
   /** Walk frames shown per tile moved (2 for the 3-column legacy sheets, 3 for the 7-column 2x sheets). */
@@ -217,7 +217,7 @@ export class CharacterAtlas {
     }
     const scale = TILE_SIZE / fw;
     return { frames, frameHeight: fh * scale, scale, walkSequence: src.meta.walkSequence ?? LEGACY_WALK,
-      walkPhases: src.meta.walkPhases ?? 2 };
+      walkPhases: src.meta.walkPhases ?? 2, ...(o.idle === 'flap' ? { idleAnim: true } : {}) };
   }
 
   /** Battle poses (left-facing) in BATTLE_POSES order, or null when this class has no battle art (placeholder). */

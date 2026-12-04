@@ -326,10 +326,9 @@ npcs:
   sprite: king
   x: 14
   y: 7
-  showIf: MARSH_GUARD_DEFEATED
   hideIf: ELF_O_CROWN_GIVEN
   requiredItem: crown
-  cutscene: {id: elf_o_crown_taken, onceFlag: ELF_O_CROWN_GIVEN}
+  cutscene: {id: elf_o_crown_taken, requiredFlag: MARSH_GUARD_DEFEATED, onceFlag: ELF_O_CROWN_GIVEN}
   dialog:
   - condition: item:crown
     text: ['King: My crown! You found it in the fens. Give it here, faithful ones.']

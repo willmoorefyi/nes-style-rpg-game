@@ -32,6 +32,7 @@
   ],
   "flip_rows": [],
   "walk": "hop",
+  "idle": "flap",
   "cut": {
     "source_size": [
       144,

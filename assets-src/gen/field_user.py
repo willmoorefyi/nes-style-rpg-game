@@ -133,6 +133,7 @@ def meta_of(sid: str, rec: dict, info: dict, today: str) -> dict:
             "rendered_in": rec.get("tool", "ChatGPT (interactive)"), "rendered": str(rec.get("rendered")),
             "author": rec.get("author", "user"), "refs": rec.get("refs"), "grid": [GW, GH], "bottom_row": FOOT,
             "rows": list(ROWS), "frames": list(FRAMES), "flip_rows": [], **({"walk": rec["walk"]} if rec.get("walk") else {}),
+            **({"idle": rec["idle"]} if rec.get("idle") else {}),
             "cut": {k: v for k, v in info.items() if k != "palette"}, "imported": today,
             "approved": rec.get("approved"), "user_review": rec.get("user_review"), "route": "PT: user-rendered field sheet (house quantizer, no AI call)"}
 

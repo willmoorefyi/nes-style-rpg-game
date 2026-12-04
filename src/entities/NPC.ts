@@ -52,12 +52,16 @@ export interface NPCFrames {
   /** Walk columns and frames per tile (default: the legacy [1, 0, 2, 0], 2 per tile). */
   walkSequence?: number[];
   walkPhases?: number;
+  /** The sheet animates while standing (the keep's bats keep flapping; the atlas sheet's `idle: flap`). */
+  idleAnim?: boolean;
 }
 
 const FACE_ROW = { down: 0, up: 1, left: 2, right: 3 } as const;
 const WALK_CYCLE = [1, 0, 2, 0];
 /** Chest art: the closed lid is column 0 of the first row, the opened chest column 1 (characters.py chest_cell). */
 const CHEST_OPEN_COL = 1;
+/** Frames per wander step (~300 ms at 60 fps); an idle flap runs at the same pace. */
+const WALK_FRAMES = 18;
 /** An opened chest with no opened frame is drawn dimmed instead. */
 export const OPENED_CHEST_TINT = 0x707070;
 
@@ -81,6 +85,8 @@ export class NPC {
   readonly spawn: { readonly x: number; readonly y: number };
   private readonly rng: () => number;
   private stepsTaken = 0;
+  /** Frames spent standing, for an `idleAnim` sheet's flap. */
+  private idleTime = 0;
   private wanderTimer: number = 0;
   private wanderInterval: number = 120;
   private isMoving: boolean = false;
@@ -162,6 +168,14 @@ export class NPC {
 
   get facingDirection(): 'down' | 'up' | 'left' | 'right' { return this.facing; }
 
+  /** An `idleAnim` sheet cycles its walk frames in place at walking pace (one step per WALK_FRAMES), as FF1's bats do. */
+  private idleFlap(dt: number): void {
+    this.idleTime += dt;
+    const step = Math.floor(this.idleTime / WALK_FRAMES);
+    const seq = this.art?.walkSequence ?? WALK_CYCLE;
+    this.showFrame(seq[walkCycleIndex(step, (this.idleTime % WALK_FRAMES) / WALK_FRAMES, this.art?.walkPhases ?? 2) % seq.length]);
+  }
+
   private showFrame(col: number): void {
     const row = this.art?.frames[FACE_ROW[this.facing]];
     if (row) this.sprite.texture = row[col] ?? row[0];
@@ -172,12 +186,13 @@ export class NPC {
    * `hold` is set (the player is right beside the NPC) no new step starts, though a step under way finishes.
    */
   update(dt: number, canStepTo: (x: number, y: number) => boolean, hold = false): void {
+    if (this.art?.idleAnim && !this.isMoving && !this.talkOnly) this.idleFlap(dt);
     if (!this.wander) return;
 
     if (this.isMoving) {
       // Animate sprite from old position to new position (~300ms = ~18 frames at 60fps)
       this.moveProgress += dt;
-      const t = Math.min(this.moveProgress / 18, 1);
+      const t = Math.min(this.moveProgress / WALK_FRAMES, 1);
       this.sprite.x = (this.moveFromX + (this.tileX - this.moveFromX) * t) * TILE_SIZE;
       this.sprite.y = (this.moveFromY + (this.tileY - this.moveFromY) * t) * TILE_SIZE + this.offsetY;
       this.updateDepth();
