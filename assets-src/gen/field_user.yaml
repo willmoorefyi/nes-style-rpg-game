@@ -969,3 +969,55 @@ bat:
   source_name: cave_bat_overworld.png
   approved: "2026-12-03"
   user_review: "the Western Keep's bats (playtest 2026-12-03); imported on request"
+luf_scholar:
+  file: user_art/luf_scholar/field_2026-12-04.png
+  sha256: 6d216fe2cbd817ae00b89e14499294ca905fad4f75ba3b8d72fdf0d57d5c070b
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-04"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/playtest/art/packs/luf_scholar
+    poses_reference.png: ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e
+  source_name: lufenian_scholar_overworld.png
+  approved: "2026-12-04"
+  user_review: "NPC field sheet from its pack; imported on request"
+luf_youth:
+  file: user_art/luf_youth/field_2026-12-04.png
+  sha256: ab06a0bee3f853ca6d4bb3a75d2259135b569166f3befd03363b429eee9fa89f
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-04"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/playtest/art/packs/luf_youth
+    poses_reference.png: ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e
+  source_name: lufenian_apprentice_overworld.png
+  approved: "2026-12-04"
+  user_review: "NPC field sheet from its pack; imported on request"
+luf_matron:
+  file: user_art/luf_matron/field_2026-12-04.png
+  sha256: 1e84f2ee2ee42b6dbad0f3d882445ce66fb2f0b9154ceaca03f8029894af62f6
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-04"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/playtest/art/packs/luf_matron
+    poses_reference.png: ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e
+  source_name: lufenian_matron_overworld.png
+  approved: "2026-12-04"
+  user_review: "NPC field sheet from its pack; imported on request"
+queen:
+  file: user_art/queen/field_2026-12-04.png
+  sha256: 8c299583f9588110349a3f6673500de09185e96618a089ef11337394a15ac94b
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-04"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/playtest/art/packs/queen
+    poses_reference.png: ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e
+  source_name: queen_jane_overworld.png
+  approved: "2026-12-04"
+  user_review: "NPC field sheet from its pack; imported on request"

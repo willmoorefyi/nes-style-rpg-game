@@ -1,0 +1,101 @@
+{
+  "character": "queen",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/queen/field_2026-12-04.png",
+    "sha256": "8c299583f9588110349a3f6673500de09185e96618a089ef11337394a15ac94b"
+  },
+  "recipe": "field_user.yaml#queen",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-04",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/playtest/art/packs/queen",
+    "poses_reference.png": "ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      290
+    ],
+    "source_colours": 14,
+    "background": "alpha",
+    "pitch": null,
+    "pitch_conf": 0.057,
+    "band": "adult",
+    "heights": [
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 14,
+    "offsets": [
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "imported": "2026-12-04",
+  "approved": "2026-12-04",
+  "user_review": "NPC field sheet from its pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

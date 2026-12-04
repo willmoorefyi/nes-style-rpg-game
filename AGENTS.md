@@ -734,6 +734,10 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   recipe key `hover: true`: each frame keeps its drawn height in its cell (a flier, never on row 93; it needs an on-grid
   render at s = 1.0), with `walk: hop` (it flaps through its three frames). 1x Look: `characters.bat_cell`. Test:
   `tests/data/keepBats.test.ts`.
+- **NPC sheets of 2026-12-04.** The user's ChatGPT field sheets `luf_scholar`, `luf_youth` (the apprentice) and
+  `luf_matron` (packs `~/temp/ff-game/playtest/art/packs/luf_*`) share Lufenia's people out with `luf_citizen_m` / `_f` and
+  `luf_senator` (no sheet on more than 3 of a town's people, the PT-5 rule), and `queen` is Queen Jane. Test:
+  `tests/data/npcSheets202612.test.ts`. The 1x legacy atlas `characters.png` is laid out near square like the 2x one.
 - **AR NPC sheets (AR-N, AR-N2; user rulings 2026-11-21).** 11 more field sheets from AR Stability
   control-structure renders (purpose `ar_npc`), re-cut offline by `npc_field_cut.py` (`--check` rebuilds all 13 with
   the fairy and the mermaid; `--only id[,id]`; `--raw DIR` writes each sheet before and after its edits): Lufenia's
@@ -839,7 +843,7 @@ wall cracks, `town_theme_clean.py`).
 FF1 landmark nods, all on generated sources (test: `tests/data/townLandmarks.test.ts`; previews `?mute=1&scenario=lm_elf_graves | lm_matoya_broom | lm_queen | lm_queen_rescued | lm_melmond_ruins | lm_lufenia_signs | lm_lufenia_read`):
 - **Elfheim's graveyard** (`elf/town_elfheim.py` `GRAVES`): six pale-stone markers (Melmond's `mel_cross` / `mel_stone`, style `pale_stone`) on the rise east of the castle apron, a dirt path and an elf lamp; inspect cells "Here lies Link.", an Erdrick nod pointing to his tomb east of Cornelia, four elven epitaphs.
 - **Matoya's backwards broom** (`a1/matoya.py` `backwards`): `broom_2` says a true world-map hint spelt backwards (the wrap; after the herb, the airship's grass-only landing). There is no world-map key in this game, so no broom mentions one.
-- **Queen Jane** (`castle_rooms.py` `QUEEN`, Cornelia Castle 2F (20, 8), west of the King; the plant there is gone and the dais pillars are `behind_rows: 0`): lines for the captive princess, the rescue, the intro's end, the bridge, Bikke's ship and the airship. **No queen sheet yet:** she uses `sprite: princess` with tint `#aab8f0`; the ChatGPT pack is `~/temp/ff-game/playtest/art/packs/queen/` (render saved as `~/temp/heroes/overworld/queen_overworld.png`). After the import (`gen/field_user.py`) the swap is one line in `QUEEN`: `"sprite": "queen"`, tint dropped.
+- **Queen Jane** (`castle_rooms.py` `QUEEN`, Cornelia Castle 2F (20, 8), west of the King; the plant there is gone and the dais pillars are `behind_rows: 0`): lines for the captive princess, the rescue, the intro's end, the bridge, Bikke's ship and the airship. She wears her own sheet `queen` (the user's ChatGPT render, imported 2026-12-04 by `gen/field_user.py`, untinted).
 - **Melmond's ruins** (`earth/town_melmond.py` `RUINS`): two new fallen-in houses (5x4 footprints at (31, 3) and (36, 21); back wall and side stubs in `@mel_siege_rot` walls, boulders, a tipped barrel, a crate; no door, no interior) with an inspect line each; every house with an interior stays.
 - **Lufenia's written words** (`wind/lufenia_people.py` `landmarks` / `in_tongue`): the gate sign (19, 27), the orrery (17, 15) and a lectern (13, 14) read in the old tongue (each word swapped for one of `TONGUE`'s, deterministic) until `LUFENIAN_LEARNED`, plain afterwards.
 

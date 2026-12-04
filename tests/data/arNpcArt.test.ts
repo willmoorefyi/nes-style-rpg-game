@@ -64,7 +64,7 @@ describe('AR: where the maps place them', () => {
     const want: [string, string, string][] = [
       ['lufenia', 'lufenia_orrery_tender', 'luf_senator'], ['lufenia', 'lufenia_archivist', 'luf_senator'],
       ['lufenia', 'lufenia_lens_grinder', 'luf_citizen_m'], ['lufenia', 'lufenia_watcher', 'luf_citizen_m'],
-      ['lufenia', 'lufenia_weaver', 'luf_citizen_f'], ['lufenia', 'lufenia_gardener', 'luf_citizen_f'],
+      ['lufenia', 'lufenia_weaver', 'luf_citizen_f'], ['lufenia', 'lufenia_gardener', 'luf_matron'],
       ['lufenia-house-elder', 'lufenia_elder', 'luf_senator'], ['lufenia-house-elder', 'lufenia_attendant', 'luf_citizen_f'],
       ['lufenia-house-healer', 'lufenia_patient', 'luf_citizen_m']];
     for (const [m, id, s] of want) expect([sprite(m, id)?.sprite, sprite(m, id)?.tint], id).toEqual([s, undefined]);

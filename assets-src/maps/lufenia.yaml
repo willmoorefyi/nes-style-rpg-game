@@ -622,7 +622,7 @@ npcs:
         onto a stone slab. Was it you who brought it back?']
   - text: [Emmerai! Lun dosk paravi.]
 - id: lufenia_shepherd
-  sprite: luf_citizen_m
+  sprite: luf_youth
   x: 6
   y: 20
   dialog:
@@ -650,7 +650,7 @@ npcs:
     text: [I keep the tally of falling stars. Last month there were none. None at all., The sky is waiting for something. Perhaps for you.]
   - text: ['Pell''e an-myrr, sathi.']
 - id: lufenia_gardener
-  sprite: luf_citizen_f
+  sprite: luf_matron
   x: 15
   y: 36
   dialog:
@@ -670,7 +670,7 @@ npcs:
         been the same: keep the chime, keep the letters, and wait.']
   - text: ['Silv''en dorai, mok tessaral.']
 - id: lufenia_orator
-  sprite: luf_citizen_m
+  sprite: luf_scholar
   x: 17
   y: 28
   dialog:
@@ -679,7 +679,7 @@ npcs:
         kept. Somebody up there has stopped keeping it.]
   - text: ['Brae lunith? Ohm, ohm sevai.']
 - id: lufenia_copyist
-  sprite: luf_citizen_f
+  sprite: luf_matron
   x: 10
   y: 14
   dialog:
@@ -688,7 +688,7 @@ npcs:
         so that no one who comes after has to begin again.']
   - text: ['Taliss''qor, veneth um.']
 - id: lufenia_skyglass_keeper
-  sprite: luf_citizen_m
+  sprite: luf_scholar
   x: 45
   y: 8
   dialog:
@@ -707,7 +707,7 @@ npcs:
   - text: [Fen'dral... fen'dral omir.]
   wander: true
 - id: lufenia_aqueduct_tender
-  sprite: luf_citizen_m
+  sprite: luf_youth
   x: 25
   y: 22
   dialog:
@@ -716,7 +716,7 @@ npcs:
         dimmed to a thread. I polish its stones anyway.]
   - text: ['Corru vey, sallen tiq.']
 - id: lufenia_stonecutter
-  sprite: luf_citizen_m
+  sprite: luf_youth
   x: 43
   y: 34
   dialog:

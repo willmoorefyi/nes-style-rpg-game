@@ -1,0 +1,100 @@
+{
+  "character": "luf_scholar",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/luf_scholar/field_2026-12-04.png",
+    "sha256": "6d216fe2cbd817ae00b89e14499294ca905fad4f75ba3b8d72fdf0d57d5c070b"
+  },
+  "recipe": "field_user.yaml#luf_scholar",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-04",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/playtest/art/packs/luf_scholar",
+    "poses_reference.png": "ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 15,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 15,
+    "offsets": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-04",
+  "approved": "2026-12-04",
+  "user_review": "NPC field sheet from its pack; imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}
