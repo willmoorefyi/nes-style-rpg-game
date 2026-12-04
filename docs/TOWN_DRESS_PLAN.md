@@ -1,0 +1,112 @@
+# Town dress: Onrac and Gaia (pass TD)
+
+User ruling 2026-12-04: Onrac (50x44, 31 decos) and Gaia (52x46, 46 decos) are large enough but sparsely dressed next
+to Elfheim and Crescent. "Don't just recycle whatever decorations exist for Onrac and Gaia. Create thematically
+appropriate decorations; if necessary use Bedrock to generate new static sprites that fit the theme. Do NOT use paid
+image generation tools (Gemini, OpenAI) for this pass."
+
+The themes are the approved ones of `docs/TOWN_THEMES.md` (concept art in `docs/art/town_themes/<town>/`):
+- **Onrac** (section 8): the whitewashed coral-stone tidal pilgrim harbour. In the layout it is also a cold fishing
+  port with cod racks, a tar yard, a shingle quay and two plank piers. Palette: whitewash, coral pink, sea glass
+  teal, dark stilt wood, tidal sand.
+- **Gaia** (section 9): the turf-roof fieldstone wind town of weather-watchers, on four terraces in the snow. It has
+  prayer flags, kites, storm glass, a wind shrine and windmills that do not turn. Palette: grey fieldstone, turf
+  green, shutter blue, the five flag colours, brass and heather.
+
+## 1. Inventory before TD
+
+| Town | Objects | Buildings | Dressing | Themed pieces (AR-W2) |
+|------|---------|-----------|----------|------------------------|
+| Onrac | 69 | 14 | 55 (31 decos: firs, boulders, dock posts, boats, tower; plus barrels, crates, benches, fences, a well) | `onr_netrack`, `onr_shells`, `onr_lantern` x2 |
+| Gaia | 92 | 13 | 79 (46 decos: windmills, pines, crops, tufts; plus bushes, barrels, crates, fences) | `gai_kite`, `gai_flagpole`, `gai_shrine` (`gai_glass` cut but unused) |
+| Elfheim | 639 | 13 | 626 (522 hedge cells, 15 oaks, 11 trees; about 90 other pieces) | |
+
+So the comparison that matters is Elfheim's dressing other than trees and hedge lines: about 90 pieces. The target is
+about 60-90 new placements per town, using the new props first.
+
+**Kept:** every building, NPC, door, sign, inspect cell, transition, key-item gate, the landmark decos (bell tower,
+submarine, fishing boat, dock posts, windmills, grotto mouth), the AR-W2 set pieces (`onr_*`, `gai_*`) and the
+generic pieces already placed (snowy firs and pines, boulders, crops, tufts, wells, benches, lamps, signposts, the
+fold's fence). Onrac's two generic fence "cod racks" are replaced by the new cod-drying racks. The beekeeper's two
+crates are replaced by the new skep hives. Nothing else is removed.
+
+## 2. The new props (static sprites, Stability on Bedrock)
+
+Each prop is one Stable Image Ultra render of a 2x2 grid of four variations on white, the AR-P prop method. The best
+variant is picked and cut offline at 48 px per cell: a 15-bit k-means palette, binary alpha, a selective outline and
+bottom alignment (`gen/landmark_pix.pix`, the cutter `gen/prop_cut.objects`). Cells are `td_<id>_<r>_<c>` in
+`assets-src/gen/approved/town/props_td.{png,json}`, which every `town` kit loads. Props two or more cells tall
+follow the walk-behind rule: their family is listed in `tools/walk_behind.py` `FAMILY_ROWS`.
+
+### Onrac (16)
+
+| id | cells | what | placement intent |
+|----|-------|------|------------------|
+| `td_onr_codrack` | 2x2 | timber drying frame hung with split cod | Salt Row's drying ground (replaces the fence racks) |
+| `td_onr_netpile` | 1x1 | heap of fishing net with cork floats | quay edge, by the netmender and the net store |
+| `td_onr_crabpots` | 1x1 | stacked wicker crab and lobster pots | piers' heads and the quay |
+| `td_onr_ropecoil` | 1x1 | coil of tarred rope | quay, piers, the dry dock walkways |
+| `td_onr_anchor` | 1x1 | big iron anchor on its side, barnacled | quay corners, the dry dock |
+| `td_onr_buoys` | 1x1 | painted teal and white floats on a pole | pier heads |
+| `td_onr_figurehead` | 1x2 | carved mermaid figurehead on a coral-stone plinth | Bell Square, facing the sea |
+| `td_onr_whalebone` | 2x2 | whale-jaw arch of bleached bone | the drying ground, a yard landmark |
+| `td_onr_fishstall` | 2x2 | fish market stall, teal and white awning, fish on ice | the quay market by the square |
+| `td_onr_shrine` | 1x2 | whitewashed pilgrim wayside shrine, sea-glass shell, candles | lane corners facing the bay |
+| `td_onr_tarpot` | 1x1 | black tar kettle on a stone hearth | the north tar yard |
+| `td_onr_bollard` | 1x1 | iron mooring bollard with a rope | the quay's sea edge |
+| `td_onr_rowboat` | 2x1 | upturned rowing boat on trestles | the shingle and the yards |
+| `td_onr_fishbasket` | 1x1 | wicker baskets of silver fish | by the stall, doors, the quay |
+| `td_onr_kelpbarrel` | 1x1 | barrel of dried kelp | the smoker's and the stores' doors |
+| `td_onr_oars` | 1x2 | rack of oars and a boat hook | house walls by the quay |
+
+### Gaia (16)
+
+| id | cells | what | placement intent |
+|----|-------|------|------------------|
+| `td_gai_cairn` | 1x1 | stacked fieldstone cairn with a small cloth flag | terrace lips and the court |
+| `td_gai_chimes` | 1x2 | wooden frame hung with brass wind chimes | by doors and on the lips |
+| `td_gai_vane` | 1x2 | brass cup anemometer on a post | the court, the wind-reader's house |
+| `td_gai_windsock` | 1x2 | striped red and white windsock on a pole | terrace ends, the footbridges' sides |
+| `td_gai_heather` | 1x1 | fieldstone planter of purple heather | lanes and doors |
+| `td_gai_drystone` | 2x1 | dry-stone wall piece with a turf cap | terrace lips |
+| `td_gai_skep` | 1x1 | straw skep beehives on a stand | the beekeeper's yard (replaces the crates) |
+| `td_gai_wool` | 1x1 | bales of fleece in a basket | the shepherd's fold, the spinner's door |
+| `td_gai_spinwheel` | 1x1 | wooden spinning wheel | the spinner's door |
+| `td_gai_kiterack` | 1x2 | A-frame rack with colourful diamond kites | the kite tower, the mill terrace |
+| `td_gai_ropecoil` | 1x1 | coils of hemp rope on a peg stand | the ropemaker's yard |
+| `td_gai_millstone` | 1x1 | spare millstone and flour sacks | the windmills and the windmiller |
+| `td_gai_barometer` | 1x2 | stone pedestal with a brass storm dial | the court, the weather-watchers' lanes |
+| `td_gai_trough` | 2x1 | timber water trough and hay | the fold |
+| `td_gai_flagline` | 2x1 | short line of five-colour prayer flags on two posts | terrace lips, the court |
+| `td_gai_herbs` | 1x1 | herb bed with a drying rack | the healer's |
+
+## 3. Budget and the generation route
+
+- **No Gemini, no OpenAI.** Only Stability on Bedrock (Stable Image Ultra), which the user ruled free.
+- `assets-src/gen/budget.json` gets a live `bedrock` block, pass `TD`, cap 120: `td_onrac` 50, `td_gaia` 50,
+  `reserve` 20. Up to 3 tries per prop (a re-roll changes the seed or the wording).
+- The paid calls run only from the main checkout (`bedrock.invoke` refuses a linked worktree). The scratch driver
+  `gen/town_dress_gen.py` imports the main checkout's `gen/bedrock` and points its `BUDGET` at this branch's
+  `budget.json`, so the gate (paid, main checkout, pass cap, per-purpose caps, ledger row before the first try) runs
+  unchanged. The renders land in the main checkout's untracked cache and its ledger. They are copied to this branch
+  and committed (`git add -f` for the cache files). The main checkout's ledger is then restored with
+  `git checkout -- assets-src/gen/cache/bedrock_ledger.jsonl`, and nothing else there changes.
+- Review: every render as a x4 contact sheet in `~/temp/ff-game/playtest2/town_dress/review/`. A prop is kept only
+  when it reads clearly at 96 screen px and matches its theme's palette and building language. The picks and the
+  rejects are logged in section 5.
+
+## 4. Dressing and gates
+
+- Placements: market corners, the harbour edge, gardens, along the lanes and by doors. Never on a door cell or its
+  approach, a shop counter, a transition, an inspect cell's only approach, an NPC's route chokepoint or a stair or
+  bridge. `no_static_chokepoints` and `no_unreachable_walkable` stay on. Every placement is checked by the
+  compiler's map checks.
+- Look: `build_map.py --preview` before and after, plus a browser walk of both towns (dev server 127.0.0.1:5198,
+  `?mute=1`). Screenshots go to `~/temp/ff-game/playtest2/town_dress/`.
+- Gates: `town_dress_cut.py --check`, `python3 -I assets-src/gen/selftest.py`, the layout scripts re-run clean twice,
+  `build_map.py` + `--check-determinism onrac gaia`, `npm run build`, `npm run test:fast`, `npm run quest --
+  --strict`, `npm run travel`. Test: `tests/data/townDress.test.ts`.
+
+## 5. Log
+
+(Filled in as the pass runs.)
