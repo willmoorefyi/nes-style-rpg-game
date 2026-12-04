@@ -61,8 +61,8 @@ def side_rooms_2f(f2) -> None:
 
 # LANDMARKS (user ruling 2026-12-03): FF1's Queen Jane, beside the King on the dais (the plant at (20, 8) gives way).
 # No queen field sheet yet: the princess's sheet with a regal tint stands in; the ChatGPT pack is
-# ~/temp/ff-game/playtest/art/packs/queen/, and its import is a one-line swap here (sprite "queen", tint dropped).
-QUEEN = {"id": "queen", "sprite": "princess", "tint": "#aab8f0", "x": 20, "y": 8,
+# ~/temp/ff-game/playtest/art/packs/queen/; imported 2026-12-04 (the user's ChatGPT sheet `queen`).
+QUEEN = {"id": "queen", "sprite": "queen", "x": 20, "y": 8,
          "dialog": [{"condition": "AIRSHIP_RAISED",
                      "text": ["Queen Jane: The watch on the tower swears an airship crossed the moon last night.",
                               "If that was you, wave next time. Liora has been on the battlements every evening since."]},

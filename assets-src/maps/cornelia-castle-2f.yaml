@@ -473,8 +473,7 @@ objects:
   y: 23
 npcs:
 - id: queen
-  sprite: princess
-  tint: '#aab8f0'
+  sprite: queen
   x: 20
   y: 8
   dialog:

@@ -16,7 +16,7 @@ const recipes = parse(readFileSync('assets-src/gen/field_user.yaml', 'utf-8')) a
 // tests/data/classFieldSheets.test.ts's
 const CLASS_IDS = new Set((parse(readFileSync('assets/data/classes.yaml', 'utf-8')) as { id: string }[]).map((c) => c.id));
 // NPC sheets imported after the PT batch have their own tests: the keep's bat (it hovers; tests/data/keepBats.test.ts)
-const LATER_NPCS = new Set(['bat']);
+const LATER_NPCS = new Set(['bat', 'luf_scholar', 'luf_youth', 'luf_matron', 'queen']);
 const IDS = Object.keys(recipes).filter((id) => !CLASS_IDS.has(id) && !LATER_NPCS.has(id));
 const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${id}/field.json`, 'utf-8')) as {
   backend: string; source: { file: string; sha256: string }; grid: number[]; bottom_row: number; rows: string[];
@@ -121,9 +121,7 @@ const allMaps = readdirSync(MAPS).filter((f) => f.endsWith('.yaml') && f !== 'in
 /** plan 5.5: the outdoor town maps and the uniform sheets exempt from the per-town cap */
 const TOWNS = ['cornelia', 'pravoka', 'elfheim', 'melmond', 'crescent', 'onrac', 'gaia', 'lufenia'];
 const UNIFORMS = new Set(['guard', 'elf_guard', 'dwarf_guard', 'pirate_crew']);
-// User ruling 2026-12-04, TEMPORARY: Lufenia's sky-folk citizen sheets count as its uniform until the user's extra
-// Lufenian citizen sheets are imported (packs ~/temp/ff-game/playtest/art/packs/luf_*); drop this then.
-const TOWN_UNIFORMS: Record<string, Set<string>> = { lufenia: new Set(['luf_citizen_m', 'luf_citizen_f']) };
+
 
 describe('PT-5: where the maps place the new sheets', () => {
   it.each(IDS)('%s: placed at least once, and approved by the user', (id) => {
@@ -136,7 +134,7 @@ describe('PT-5: where the maps place the new sheets', () => {
   it.each(TOWNS)('%s: no sheet but the uniforms on more than 3 of its people', (town) => {
     const count = new Map<string, number>();
     for (const n of mapNpcs(town)) count.set(n.sprite, (count.get(n.sprite) ?? 0) + 1);
-    const over = [...count].filter(([s, k]) => !UNIFORMS.has(s) && !TOWN_UNIFORMS[town]?.has(s) && k > 3);
+    const over = [...count].filter(([s, k]) => !UNIFORMS.has(s) && k > 3);
     expect(over).toEqual([]);
   });
 

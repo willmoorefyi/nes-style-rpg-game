@@ -9,7 +9,7 @@ from __future__ import annotations
 
 LEARNED, CHIME = "LUFENIAN_LEARNED", "CHIME_GIVEN"
 TINT = "#dfe6f5"                                 # the sky-folk's pale robes over the stock sheets (QUEST 4.2 tint)
-OWN = {"luf_citizen_m", "luf_citizen_f", "luf_senator", "boy"}   # AR / PT: sheets drawn in their own colours: no tint
+OWN = {"luf_citizen_m", "luf_citizen_f", "luf_senator", "luf_scholar", "luf_youth", "luf_matron", "boy"}   # AR / PT: sheets drawn in their own colours: no tint
 
 # the old tongue: a few fixed phrases, never real words (one per speaker, so the town sounds like many voices)
 TONGUE = [
@@ -67,7 +67,7 @@ def outdoor() -> list[dict]:
         npc("lufenia_archivist", "luf_senator", 14, 14, talk([
             "Every word we write is copied twice, once in stone and once in the stars' order.",
             "When Melmond's doctor came he copied our alphabet onto a stone slab. Was it you who brought it back?"], 7)),
-        npc("lufenia_shepherd", "luf_citizen_m", 6, 20, talk([
+        npc("lufenia_shepherd", "luf_youth", 6, 20, talk([
             "The mesa goats graze the moor below the domes. They do not like the silence any more than we do."], 8),
             wander=True),
         npc("lufenia_bellwright", "luf_citizen_m", 33, 38, talk([
@@ -77,32 +77,31 @@ def outdoor() -> list[dict]:
         npc("lufenia_watcher", "luf_citizen_m", 35, 8, talk([
             "I keep the tally of falling stars. Last month there were none. None at all.",
             "The sky is waiting for something. Perhaps for you."], 10)),
-        npc("lufenia_gardener", "luf_citizen_f", 15, 36, talk([
+        npc("lufenia_gardener", "luf_matron", 15, 36, talk([
             "Moon-lilies only open in a breeze. Mine have been shut since spring."], 11), wander=True),
-        # LUFENIA (2026-12-04): the forum, the scholars' lane, the sky-watch and the terraces. User ruling 2026-12-04:
-        # every Lufenian wears the sky-folk sheets, which the PT-5 variety guard treats as Lufenia's uniform until the
-        # user's extra citizen sheets arrive (packs in ~/temp/ff-game/playtest/art/packs/luf_*), then they share out
+        # LUFENIA (2026-12-04): the forum, the scholars' lane, the sky-watch and the terraces; every Lufenian wears a
+        # sky-folk sheet: the two citizens, the senator and the user's scholar, apprentice and matron (2026-12-04)
         npc("lufenia_tribune", "luf_senator", 26, 25, talk([
             "The senate sits on this forum in the open, as our makers did, so the wind can hear every vote.",
             "For six hundred years the vote has been the same: keep the chime, keep the letters, and wait."], 16,
             ["The senate voted again this morning. For the first time in six hundred years, it voted to hope."])),
-        npc("lufenia_orator", "luf_citizen_m", 17, 28, talk([
+        npc("lufenia_orator", "luf_scholar", 17, 28, talk([
             "I speak from the rostrum on feast days. Lately nobody comes; there is nothing to feast.",
             "Our makers wrote that the wind is a promise kept. Somebody up there has stopped keeping it."], 17)),
-        npc("lufenia_copyist", "luf_citizen_f", 10, 14, talk([
+        npc("lufenia_copyist", "luf_matron", 10, 14, talk([
             "I copy the star charts twice, once on vellum and once on stone. The vellum is for the living.",
             "The stone goes into the Hall of Copies, so that no one who comes after has to begin again."], 18)),
-        npc("lufenia_skyglass_keeper", "luf_citizen_m", 45, 8, talk([
+        npc("lufenia_skyglass_keeper", "luf_scholar", 45, 8, talk([
             "From this edge I watched a brass ship lift out of the far sands and turn toward the north.",
             "Our songs say the makers' hulls had brass keels and sails that never needed wind. Was it yours?"], 19)),
         npc("lufenia_terrace_wife", "luf_citizen_f", 39, 20, talk([
             "We built our houses in steps so every family can see the sky over the next roof.",
             "My husband says the castle comes closer every year. I say the air is only clearer with the wind gone."], 20),
             wander=True),
-        npc("lufenia_aqueduct_tender", "luf_citizen_m", 25, 22, talk([
+        npc("lufenia_aqueduct_tender", "luf_youth", 25, 22, talk([
             "The aqueduct carries light, not water. Our makers drew it down from the sky to warm the mesa.",
             "Since the wind died the channel has dimmed to a thread. I polish its stones anyway."], 21)),
-        npc("lufenia_stonecutter", "luf_citizen_m", 43, 34, talk([
+        npc("lufenia_stonecutter", "luf_youth", 43, 34, talk([
             "I cut the steps of the terraces. Every stair on the mesa is mine, or my father's, or his father's.",
             "The makers left one stair I could never cut: the beam of light at the top of the Mirage Tower."], 22)),
         npc("lufenia_mother", "luf_citizen_f", 20, 30, talk([

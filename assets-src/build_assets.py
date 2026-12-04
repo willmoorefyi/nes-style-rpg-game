@@ -42,11 +42,16 @@ def build_characters() -> None:
     out.mkdir(parents=True, exist_ok=True)
     ids = list(characters.ROSTER)
     bw, bh = characters.CELL_W * characters.BLOCK_COLS, characters.CELL_H * characters.BLOCK_ROWS
-    rows = (len(ids) + ATLAS_BLOCKS_PER_ROW - 1) // ATLAS_BLOCKS_PER_ROW
-    atlas = Image.new("RGBA", (bw * ATLAS_BLOCKS_PER_ROW, bh * rows), (0, 0, 0, 0))
+    # 2026-12-04: as the 2x field atlas (2026-12-02), the blocks per row follow the count so the scaled atlas stays
+    # near square and under MAX_TEX_SIDE; the runtime reads each sheet's origin from the json
+    per_row = max(ATLAS_BLOCKS_PER_ROW, math.ceil(math.sqrt(len(ids) * bh / bw)))
+    rows = (len(ids) + per_row - 1) // per_row
+    atlas = Image.new("RGBA", (bw * per_row, bh * rows), (0, 0, 0, 0))
+    if max(atlas.size) * FIELD_SCALE > MAX_TEX_SIDE:
+        raise SystemExit(f"characters: the atlas would be over {MAX_TEX_SIDE} px a side")
     index: dict[str, dict[str, int]] = {}
     for n, cid in enumerate(ids):
-        x, y = (n % ATLAS_BLOCKS_PER_ROW) * bw, (n // ATLAS_BLOCKS_PER_ROW) * bh
+        x, y = (n % per_row) * bw, (n // per_row) * bh
         atlas.paste(characters.build_block(characters.ROSTER[cid]), (x, y))
         index[cid] = {"x": x, "y": y}
     scaled(atlas, FIELD_SCALE).save(out / "characters.png")
