@@ -12,10 +12,14 @@ export interface RetiredTarget {
   location: string;
 }
 
-/** Bahamut's cave and lair became Cardia Deep, the dragon great village: the cave its Sea Gate, the lair its Court. */
+/**
+ * Bahamut's cave and lair became Cardia Deep, the dragon great village: the cave its Sea Gate, the lair its Court.
+ * The Circle of Sages' islet (crescent-circle) became the Sages' Grove inside Crescent Lake (playtest 2026-12-03).
+ */
 export const RETIRED_MAPS: Readonly<Record<string, RetiredTarget>> = {
   'bahamut-cave': { map: 'cardia-deep', entrance: 'bahamut_gate', location: 'Cardia Deep' },
   'bahamut-lair': { map: 'cardia-deep', entrance: 'court', location: 'Cardia Deep' },
+  'crescent-circle': { map: 'crescent', entrance: 'grove', location: 'Crescent Lake' },
 };
 
 /** The save moved out of a retired map (on foot, at its target's entrance), or unchanged with `entrance` null. */

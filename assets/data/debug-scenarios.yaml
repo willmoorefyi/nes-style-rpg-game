@@ -2359,7 +2359,7 @@
 # === FIR-T (pass W: owned by FIR-T) ===
 # S14 (docs/WORLD_PLAN.md 5.3, 6.5): the party at Crescent's land gate (overworld fir_crescent) with the band-low
 # level 17, the previous band's kit (w_s13, B4), every flag through S13 and the lute, and the ship moored at the
-# fir_crescent dock. `_start`: walk the causeway to the Circle and talk to the elder (CANOE_GIVEN, the canoe), then
+# fir_crescent dock. `_start`: up the grove lane through the north wall to the Circle and talk to the elder (CANOE_GIVEN, the canoe), then
 # step onto the lake east of the town (mode canoe). `_early` is the classic early visit right after the canal (S10's
 # grants, level 13, the B3 kit w_s10, no EARTH_CRYSTAL_LIT): the shops are open at B5 prices and the elder says the
 # earth must heal first.
@@ -3484,12 +3484,36 @@
   gold: 100
   enemies: []
 - id: w_ar_circle
-  name: "AR - the Circle of Sages (star, earth and flame sages)"
+  name: "AR - the Circle of Sages in Crescent's grove (star, earth and flame sages)"
   mode: field
-  map: crescent-circle
-  spawn: [12, 11]
+  map: crescent
+  spawn: [30, 16]
   party:
     - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+# playtest 2026-12-03: Crescent Lake's Sages' Grove. `w_cre_lane`: on the Star Walk at the foot of the grove lane (its
+# signpost), the wall's gap and the turrets just north; `w_cre_grove`: in the grove before the elder with the earth
+# crystal lit (talk to him: fir_sages_canoe gives the canoe).
+- id: w_cre_lane
+  name: "CRESCENT - the Star Walk at the grove lane's foot"
+  mode: field
+  map: crescent
+  spawn: [30, 27]
+  party:
+    - { class: warrior, name: WAR, level: 20, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: w_cre_grove
+  name: "CRESCENT - before the elder in the Sages' Grove (earth crystal lit)"
+  mode: field
+  map: crescent
+  spawn: [30, 15]
+  flags: [EARTH_CRYSTAL_LIT]
+  party:
+    - { class: warrior, name: WAR, level: 20, equipment: [iron_sword, chain_mail], spells: [] }
   items: {}
   gold: 100
   enemies: []

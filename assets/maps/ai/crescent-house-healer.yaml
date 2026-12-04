@@ -37,7 +37,7 @@ npcs:
   y: 4
   dialog:
   - condition: CANOE_GIVEN
-    text: ['Up tomorrow, the healer says. I''ll walk the causeway to thank the sages, then straight back to bed.']
+    text: ['Up tomorrow, the healer says. I''ll walk up to the grove to thank the sages, then straight back to bed.']
   - condition: EARTH_CRYSTAL_LIT
     text: [I can feel my feet again! I didn't know they'd gone until they came back.]
   - text: ['Don''t mind me. I''m just lying here being grey. It''s very restful, the grey.']

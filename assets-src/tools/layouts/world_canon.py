@@ -47,14 +47,16 @@ def _add(row: MapRow) -> None:
 
 
 def town(tid: str, owner: str, title: str, anchor: str, houses: tuple[str, ...], shops=SHOPS,
-         extra: tuple[tuple[str, str, str, str], ...] = ()) -> None:
+         extra: tuple[tuple[str, str, str, str], ...] = (), places: tuple[tuple[str, str], ...] = ()) -> None:
     """A town, its houses `<tid>-house-<slug>`, its shops and its inn; `extra` adds (entrance, purpose, map, map
-    entrance) links from the town to rooms listed separately (a castle, a circle, a spring, a dry dock)."""
+    entrance) links from the town to rooms listed separately (a castle, a spring, a dry dock); `places` adds
+    (entrance, purpose) entrances inside the town itself (Crescent's grove)."""
     rooms = [(f"house_{slug}", f"{tid}-house-{slug}", "house", f"{title} {slug.title()} House") for slug in houses]
     rooms += [(ent, f"{tid}-{part}", "shop", f"{title} {label}") for ent, part, label in shops]
     rooms.append(("inn", f"{tid}-inn", "inn", f"{title} Inn"))
     ents = [("gate", f"land gate, arrival from the overworld ({anchor})")]
     ents += [(ent, f"in front of {mid}'s door") for ent, mid, _, _ in rooms] + [(e, p) for e, p, _, _ in extra]
+    ents += list(places)
     links = [(ent, mid, "door") for ent, mid, _, _ in rooms] + [(e, m, me) for e, _, m, me in extra]
     _add(MapRow(tid, owner, "town", title, tuple(ents), ("overworld", anchor), True, tuple(links)))
     for ent, mid, kind, label in rooms:
@@ -114,9 +116,9 @@ floors([f"cavern-earth-b{i}" for i in range(1, 6)], "ERT-D", "Cavern of Earth", 
 # ── FIRE (4.4) ──
 town("crescent", "FIR-T", "Crescent Lake", "fir_crescent",
      ("astronomer", "boatwright", "archivist", "healer", "potter", "tutor"),
-     extra=(("circle", "the causeway's end, the way to the Circle of Sages", "crescent-circle", "arrival"),))
-room("crescent-circle", "FIR-T", "site", "Circle of Sages", (("arrival", "from crescent's causeway"),),
-     ("crescent", "circle"))
+     places=(("grove", "the Sages' Grove, inside the north wall's gap (retired crescent-circle's saves)"),))
+# playtest 2026-12-03: the Circle of Sages moved into the town's grove; crescent-circle retired
+# (src/systems/retiredMaps.ts)
 floors([f"gurgu-b{i}" for i in range(1, 6)], "FIR-D1", "Gurgu Volcano", "fir_volcano", bosses=(5,))
 floors([f"ice-cavern-b{i}" for i in (1, 2, 3)], "FIR-D2", "Ice Cavern", "fir_ice", bosses=(3,))
 

@@ -60,7 +60,7 @@ def build() -> list[Path]:
         ["The fevers from the south have stopped. Now we get burns from people who walked too near the volcano."],
         ["Every patient this month has the same grey fever. The healer calls it earth-sickness."]))
     r.npc("patient", "villager", 2, 4, said(
-        ["Up tomorrow, the healer says. I'll walk the causeway to thank the sages, then straight back to bed."],
+        ["Up tomorrow, the healer says. I'll walk up to the grove to thank the sages, then straight back to bed."],
         ["I can feel my feet again! I didn't know they'd gone until they came back."],
         ["Don't mind me. I'm just lying here being grey. It's very restful, the grey."]))
     out.append(r.save(note("the healer's house below the Sea Road: one long infirmary where the healer tends the "

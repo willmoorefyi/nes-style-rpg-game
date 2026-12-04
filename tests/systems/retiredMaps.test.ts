@@ -98,6 +98,18 @@ describe('retiredMaps: the Bahamut maps live on in Cardia Deep', () => {
     expect([d.reset, d.currentMap, d.entrance]).toEqual([true, 'overworld', null]);
   });
 
+  it('a v5 save in the retired crescent-circle loads in Crescent Lake\'s grove, by the twelve sages', () => {
+    save(5, 'crescent-circle', [], ['BIKKE_DEFEATED', 'CANAL_OPEN', 'EARTH_CRYSTAL_LIT']);
+    const d = SaveManager.load(0)!;
+    expect([d.currentMap, d.entrance, d.reset]).toEqual(['crescent', 'grove', false]);
+    expect(relocateRetired(save(5, 'crescent-circle', [])).data).toMatchObject({ currentMap: 'crescent', mode: 'walking', location: 'Crescent Lake' });
+    const town = mapOf('crescent')!;
+    const [gx, gy] = town.entrances!.grove;
+    const elder = town.npcs.find((n) => n.id === 'sage_elder')!;
+    expect(Math.abs(elder.x - gx) + Math.abs(elder.y - gy)).toBeLessThanOrEqual(3);
+    expect(town.npcs.filter((n) => n.id.startsWith('sage_'))).toHaveLength(12);
+  });
+
   it('a save in cardia-deep loads as it was', () => {
     save(5, 'cardia-deep', [airship()]);
     const d = SaveManager.load(0)!;

@@ -11,8 +11,13 @@ water, each held up by a band of rock with stone stairs cut through it:
 - the Market Terrace (middle): the Sea Road comes in from the land gate on the west and runs east to a landing stage
   on the lake; the five shops and the inn line its north side, the healer's house (the clinic), the potter, a
   scriptorium and the pilgrims' hostel its south side;
-- the Lakeside (south, lowest): a lawn in the bowl of the shore, the boatwright's yard, two boathouses on piles, and
-  at its southern tip the causeway that crosses the water to the Circle of Sages (`crescent-circle`).
+- the Lakeside (south, lowest): a lawn in the bowl of the shore, the boatwright's yard, two boathouses on piles.
+North of the Star Terrace a town wall closes the headland; a gap in it, flanked by two turrets at the head of a worn
+lane from the Star Walk (signposted), opens into the Sages' Grove: a hollow in the crags filled with dense woods round
+a clearing where the twelve sages of the Circle stand in a ring (FF1's circle in the forest; playtest 2026-12-03). The
+grove replaced the islet map `crescent-circle` (retired: src/systems/retiredMaps.ts); its sages are in
+`town_crescent_circle.py`.
+The town is laid out in its own frame (the old 54x46 map) and moved down GROVE_H rows under the grove at the end.
 The people and their lines are in `town_crescent_people.py`, the interiors in `town_crescent_rooms.py`.
 """
 from __future__ import annotations
@@ -31,6 +36,7 @@ from town_common import TURRET, Outdoor, flag  # noqa: E402
 import town_theme as THEME  # noqa: E402
 import town_crescent_people as PEOPLE  # noqa: E402
 import town_crescent_site as SITE  # noqa: E402
+import town_crescent_circle as CIRCLE  # noqa: E402
 
 W, H = 54, 46
 CENTRE, SHORE, FAR = (20, 12), 27, 38               # the inner shore is a circle arc about CENTRE: the crescent
@@ -52,13 +58,15 @@ for y in range(H):
         elif d >= SHORE:
             g.set(x, y, "~")
 
-# ── the frame: the headland's crags on the north and the west, the land gate on the Sea Road ──
+# ── the frame: the town wall on the north (its gap to the grove), the crags on the west, the land gate ──
 GATE_ROWS = (17, 18)
-g.rect(0, 0, W - 1, 1, "m", only=".")
+GROVE_GAP = (30, 31)                                 # the gap in the north wall, at the head of the grove lane
+g.rect(0, 0, 1, 1, "m", only=".")
+g.rect(2, 0, W - 1, 1, "#", only=".")                # the town wall (the lake ends it on the east)
+g.rect(GROVE_GAP[0], 0, GROVE_GAP[1], 1, ",")        # the gap: the worn path goes through it
 g.rect(0, 2, 1, H - 1, "m", only=".")
 g.rect(0, GATE_ROWS[0], 1, GATE_ROWS[1], ":")
-for (x0, x1) in [(2, 3), (21, 23), (30, 31)]:          # the crag foot is ragged under the north wall
-    g.rect(x0, 2, x1, 2, "m")
+g.rect(2, 2, 3, 2, "m")                              # the crags' foot at the wall's west end
 
 # ── the terrace walls: two bands of rock across the headland, cut by stone stairs ──
 CLIFFS = {(10, 11): [(21, 22), (45, 46)], (24, 25): [(9, 10), (29, 30)]}
@@ -83,8 +91,7 @@ for y in range(26, 39):                              # the lakeside path: a dirt
             g.set(x, y, ",")
 g.rect(9, 26, 10, 35, ",", only=".")                 # the path down from the west stair to the shore
 g.rect(29, 26, 30, 36, ",", only=".")                # and from the east stair
-CAUSEWAY = (19, 39, 20, H - 1)
-g.rect(*CAUSEWAY, "=", only="~")                     # the causeway to the Circle's islet (off the south edge)
+g.rect(GROVE_GAP[0], 2, GROVE_GAP[1], 7, ",", only=".")   # the grove lane, from the Star Walk up to the wall's gap
 YARD = (3, 30, 8, 31)
 g.rect(*YARD, ",", only=".")                         # the boatwright's yard
 SLIP = (40, 28, 44, 28)
@@ -140,7 +147,7 @@ shut("boathouse_south", 33, 33, 4, "brown", "plaster", [3], door=None, on_water=
 obj(type="fountain", x=23, y=13)
 for (x, y) in [(22, 16), (26, 16)]:
     obj(type="bench", x=x, y=y)
-for (x, y) in [(9, 6), (16, 6), (31, 6), (2, 15), (20, 15), (28, 15), (39, 15), (12, 21), (31, 21), (39, 21)]:
+for (x, y) in [(9, 6), (16, 6), (32, 6), (2, 15), (20, 15), (28, 15), (39, 15), (12, 21), (31, 21), (39, 21)]:
     lamp(x, y)
 for (x, y) in [(15, 4), (22, 4), (29, 4), (42, 6), (44, 4), (41, 3)]:
     fir(x, y)
@@ -168,13 +175,16 @@ for (x, y) in [(16, 31), (24, 31), (17, 36), (22, 36)]:
     obj(type="bench", x=x, y=y)
 for (x, y) in [(11, 31), (27, 34)]:
     obj(type="bush", x=x, y=y)
-SIGNPOST = (2, 19)
+SIGNPOST, GROVE_SIGN = (2, 19), (29, 7)
 obj(type="signpost", x=SIGNPOST[0], y=SIGNPOST[1])
+obj(type="signpost", x=GROVE_SIGN[0], y=GROVE_SIGN[1])      # at the grove lane's foot on the Star Walk
 LANE_ENDS = [[44, 23], [2, 23], [2, 8], [46, 8], [43, 26], [44, 28]]   # lane, walk and boardwalk ends
 INSPECT = [
     {"x": SIGNPOST[0], "y": SIGNPOST[1], "text": [
         "The sign reads: \"CRESCENT LAKE. Quiet on the terraces, please: scholars at work.\"",
-        "Below, in smaller letters: \"The Circle receives visitors at the causeway. Knock on nothing.\""]},
+        "Below, in smaller letters: \"The Circle receives visitors in the grove, through the north gate. Knock on nothing.\""]},
+    {"x": GROVE_SIGN[0], "y": GROVE_SIGN[1], "text": [
+        "The sign points up the lane: \"THE SAGES' GROVE. Through the gap in the wall. Walk softly under the trees.\""]},
     {"x": 35, "y": 7, "text": [
         "The observatory hall is locked. A brass plate says the astronomer keeps the only key.",
         "Through the shutters you glimpse a long tube of brass aimed at the sky."]},
@@ -187,13 +197,12 @@ doc = {
     "name": "Crescent Lake",
     "kits": ["town", "castle", "overworld"],
     "music": "town",
-    "entrances": {"gate": [3, GATE_ROWS[0]], "circle": [CAUSEWAY[0], H - 2]},
+    "entrances": {"gate": [3, GATE_ROWS[0]]},
     "objects": town.objects,
     "npcs": PEOPLE.npcs(),
     "inspect": INSPECT,
-    "edge_exits": {"west": {"targetMap": "overworld", "targetEntrance": SITE.ANCHOR},
-                   "south": {"targetMap": "crescent-circle", "targetEntrance": "arrival"}},
-    "noWander": PEOPLE.NO_WANDER,
+    "edge_exits": {"west": {"targetMap": "overworld", "targetEntrance": SITE.ANCHOR}},
+    "noWander": PEOPLE.NO_WANDER + [[x, y] for x in GROVE_GAP for y in range(0, 8)],
     "road_check": {"materials": ["cobble", "dirt"], "ends": LANE_ENDS},
     "no_static_chokepoints": True,
     "no_unreachable_walkable": True,
@@ -202,12 +211,36 @@ doc = {
 }
 HEADER = """GENERATED by assets-src/tools/layouts/fire/town_crescent.py - edit the script, not this file.
 Concept: a scholars' town on a headland above a crescent lake: three terraces held up by bands of rock step down from
-  the observatory to the water, and a causeway crosses the lake to the Circle of Sages on its islet.
+  the observatory to the water, and through a gap in the north wall the Sages' Grove, where the Circle stands.
 Distinct: the town's terraces are cut by rock bands with stone stairs instead of walls; the lake wraps the town in a
   crescent with its far bank showing across the water; an observatory hall with a telescope tower on the top terrace;
-  boathouses on piles and a landing stage at the Sea Road's end; a causeway that leaves the map to the sages' islet.
+  boathouses on piles and a landing stage at the Sea Road's end; a turreted gap in the north wall onto dense woods
+  round a clearing where twelve sages stand in a ring about an urn of lake water.
 Topology: one map, no stairs to other floors: the west land gate -> the Sea Road on the middle terrace; stone stairs
-  north to the Star Terrace and south to the Lakeside; the causeway south to the Circle (crescent-circle). No boss.
-ground legend: . grass  : cobble  , dirt  ~ water  = planks  m rock"""
+  north to the Star Terrace and south to the Lakeside; the grove lane north through the wall's gap to the Circle
+  (the elder's canoe, cutscene fir_sages_canoe). No boss.
+ground legend: . grass  : cobble  , dirt  ~ water  = planks  m rock  # wall  f forest floor"""
 THEME.apply(doc, "crescent", g)               # AR-W2: the approved town theme (docs/TOWN_THEMES.md)
-print(write_map(SITE.TOWN, HEADER, doc, g.text()))
+
+# ── the Sages' Grove (town_crescent_circle.py): the town moves down GROVE_H rows, the grove takes the rows above ──
+DY = CIRCLE.GROVE_H
+big = Grid(W, H + DY, ".")
+for y in range(H):
+    for x in range(W):
+        big.set(x, y + DY, g[x, y])
+for o in doc["objects"]:
+    o["y"] += DY
+for n in doc["npcs"]:
+    n["y"] += DY
+for c in doc["inspect"]:
+    c["y"] += DY
+doc["entrances"] = {k: [x, y + DY] for k, (x, y) in doc["entrances"].items()}
+doc["noWander"] = [[x, y + DY] for x, y in doc["noWander"]] + CIRCLE.no_wander()
+doc["road_check"]["ends"] = [[x, y + DY] for x, y in LANE_ENDS] + [CIRCLE.ROAD_END]
+CIRCLE.ground(big)
+grove = Outdoor()
+CIRCLE.place(big, grove.obj, grove.deco, grove.oak, grove.fir, TURRET)
+doc["objects"] += grove.objects
+doc["npcs"] += CIRCLE.npcs()
+doc["entrances"]["grove"] = list(CIRCLE.ARRIVAL)
+print(write_map(SITE.TOWN, HEADER, doc, big.text()))
