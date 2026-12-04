@@ -121,6 +121,9 @@ const allMaps = readdirSync(MAPS).filter((f) => f.endsWith('.yaml') && f !== 'in
 /** plan 5.5: the outdoor town maps and the uniform sheets exempt from the per-town cap */
 const TOWNS = ['cornelia', 'pravoka', 'elfheim', 'melmond', 'crescent', 'onrac', 'gaia', 'lufenia'];
 const UNIFORMS = new Set(['guard', 'elf_guard', 'dwarf_guard', 'pirate_crew']);
+// User ruling 2026-12-04, TEMPORARY: Lufenia's sky-folk citizen sheets count as its uniform until the user's extra
+// Lufenian citizen sheets are imported (packs ~/temp/ff-game/playtest/art/packs/luf_*); drop this then.
+const TOWN_UNIFORMS: Record<string, Set<string>> = { lufenia: new Set(['luf_citizen_m', 'luf_citizen_f']) };
 
 describe('PT-5: where the maps place the new sheets', () => {
   it.each(IDS)('%s: placed at least once, and approved by the user', (id) => {
@@ -133,7 +136,7 @@ describe('PT-5: where the maps place the new sheets', () => {
   it.each(TOWNS)('%s: no sheet but the uniforms on more than 3 of its people', (town) => {
     const count = new Map<string, number>();
     for (const n of mapNpcs(town)) count.set(n.sprite, (count.get(n.sprite) ?? 0) + 1);
-    const over = [...count].filter(([s, k]) => !UNIFORMS.has(s) && k > 3);
+    const over = [...count].filter(([s, k]) => !UNIFORMS.has(s) && !TOWN_UNIFORMS[town]?.has(s) && k > 3);
     expect(over).toEqual([]);
   });
 

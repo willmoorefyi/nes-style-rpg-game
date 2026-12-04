@@ -100,7 +100,9 @@ const compiled = (id: string): TownMap | null => {
 };
 
 describe('townStandard: the counting rule', () => {
-  const t = TOWN_TARGETS.find((x) => x.id === 'lufenia')!;
+  // a fixed row (Lufenia's before LUFENIA grew it), so the rule's fixture does not follow the live targets
+  const t: TownTarget = { ...TOWN_TARGETS.find((x) => x.id === 'lufenia')!, houses: 4, interiors: 3, outdoorNpcs: 10,
+    interiorNpcs: 5, reactive: { min: 6, flag: 'LUFENIAN_LEARNED' } };
   const npc = (id: string, extra: Partial<TownNpc> = {}): TownNpc => ({ id, dialog: ['...'], ...extra });
   const town = (outdoor: number): Record<string, TownMap> => ({
     lufenia: { id: 'lufenia', transitions: ['lufenia-house-a', 'lufenia-house-b', 'lufenia-house-c', 'lufenia-white-magic', 'lufenia-black-magic', 'lufenia-inn']

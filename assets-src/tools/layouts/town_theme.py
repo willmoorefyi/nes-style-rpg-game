@@ -43,13 +43,20 @@ TOWNS: dict[str, dict] = {
                      decos=[("cre_wellhead", 1, 2, 11, 33, ALPHA), ("cre_gondola", 2, 2, 8, 10, WATER),
                             ("cre_gondola2", 1, 2, 35, 24, WATER), ("cre_gondola", 2, 2, 16, 24, WATER)],
                      materials={"bridge_v": "cre_bridge_v"}),
-    "lufenia": dict(theme="luf_roman", walls=["luf_roman", "luf_roman_azure", "luf_roman"],   # AR-W3
+    "lufenia": dict(theme="luf_roman", walls=["luf_roman", "luf_roman_azure", "luf_roman"],   # AR-W3, LUFENIA
                     swaps={"house_stargazer": ("luf_villa_m4", 5, 4, 2), "house_healer": ("luf_villa_t4", 5, 4, 2),
-                           "white_magic": ("luf_villa_t4", 5, 4, 2), "black_magic": ("luf_villa_m4", 5, 4, 2)},
-                    decos=[("luf_cupola", 2, 1, 17, 4, ALPHA),         # the dome cap behind the elder hall's ridge
-                           ("luf_forum", 2, 3, 11, 19, ALPHA), ("luf_pylon", 1, 2, 12, 10, ALPHA),
-                           ("luf_pylon", 1, 2, 24, 18, ALPHA), ("luf_legionary", 1, 2, 4, 25, ALPHA),
-                           ("luf_legionary", 1, 2, 21, 11, ALPHA), ("luf_aqueduct", 3, 2, 28, 5, ALPHA)]),
+                           "white_magic": ("luf_villa_t4", 5, 4, 2), "black_magic": ("luf_villa_m4", 5, 4, 2),
+                           "house_skywatch": ("luf_villa_m5", 5, 5, 2), "house_senator": ("luf_villa_t5", 5, 5, 2)},
+                    decos=[("luf_cupola", 2, 1, 23, 4, ALPHA),         # the dome cap behind the elder hall's ridge
+                           ("luf_forum", 2, 3, 23, 26, ALPHA),         # the forum fountain on the gate road
+                           ("luf_pylon", 1, 2, 15, 24, ALPHA), ("luf_pylon", 1, 2, 32, 24, ALPHA),
+                           ("luf_pylon", 1, 2, 15, 30, ALPHA), ("luf_pylon", 1, 2, 32, 30, ALPHA),
+                           ("luf_pylon", 1, 2, 22, 10, ALPHA), ("luf_pylon", 1, 2, 25, 10, ALPHA),
+                           ("luf_legionary", 1, 2, 19, 26, ALPHA), ("luf_legionary", 1, 2, 28, 26, ALPHA),
+                           ("luf_legionary", 1, 2, 22, 32, ALPHA), ("luf_legionary", 1, 2, 25, 32, ALPHA),
+                           ("luf_aqueduct", 3, 2, 27, 21, ALPHA), ("luf_aqueduct", 3, 2, 3, 17, ALPHA)],
+                    # LUFENIA: the streets paved in the makers' pale sky-marble (the Sky Castle's walks, sky_common)
+                    materials={"cobble": {"from": "ar_marble", "hue": 15, "sat": 0.6, "shade": 1.05}}),
     "onrac": dict(theme="onr_coral", walls=["onr_coral", "onr_coral_pink", "onr_coral_sea"],
                   decos=[("onr_netrack", 1, 2, 22, 11, ALPHA), ("onr_shells", 1, 1, 11, 25, ALPHA),
                          ("onr_lantern", 1, 2, 36, 19, ALPHA), ("onr_lantern", 1, 2, 16, 21, ALPHA)]),
