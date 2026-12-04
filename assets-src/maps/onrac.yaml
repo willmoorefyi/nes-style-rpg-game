@@ -286,12 +286,6 @@ objects:
   x: 35
   y: 15
   above_rows: 1
-- type: fence
-  from: [4, 16]
-  to: [8, 16]
-- type: fence
-  from: [10, 16]
-  to: [14, 16]
 - {type: barrel, x: 16, y: 16}
 - {type: crate, x: 16, y: 17}
 - {type: barrel, x: 17, y: 18}
@@ -486,6 +480,503 @@ objects:
   x: 16
   y: 21
   collide: alpha
+- type: deco
+  parts:
+  - [td_onr_codrack_0_0, td_onr_codrack_0_1]
+  x: 4
+  y: 16
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_codrack_0_0, td_onr_codrack_0_1]
+  x: 6
+  y: 16
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_codrack_0_0, td_onr_codrack_0_1]
+  x: 10
+  y: 16
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_codrack_0_0, td_onr_codrack_0_1]
+  x: 12
+  y: 16
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_fishbasket_0_0]
+  x: 4
+  y: 18
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_fishbasket_0_0]
+  x: 14
+  y: 18
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_kelpbarrel_0_0]
+  x: 15
+  y: 17
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_tarpot_0_0]
+  x: 7
+  y: 6
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_tarpot_0_0]
+  x: 18
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_kelpbarrel_0_0]
+  x: 10
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_ropecoil_0_0]
+  x: 14
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_rowboat_0_0, td_onr_rowboat_0_1]
+  x: 5
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_anchor_0_0]
+  x: 20
+  y: 4
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_oars_0_0]
+  - [td_onr_oars_1_0]
+  x: 18
+  y: 3
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_netpile_0_0]
+  x: 9
+  y: 3
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_whalebone_0_0, td_onr_whalebone_0_1]
+  - [td_onr_whalebone_1_0, td_onr_whalebone_1_1]
+  x: 27
+  y: 4
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_tarpot_0_0]
+  x: 33
+  y: 6
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_rowboat_0_0, td_onr_rowboat_0_1]
+  x: 41
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_crabpots_0_0]
+  x: 37
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_netpile_0_0]
+  x: 30
+  y: 3
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_oars_0_0]
+  - [td_onr_oars_1_0]
+  x: 45
+  y: 4
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_kelpbarrel_0_0]
+  x: 25
+  y: 8
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_fishstall_0_0, td_onr_fishstall_0_1]
+  - [td_onr_fishstall_1_0, td_onr_fishstall_1_1]
+  x: 31
+  y: 16
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_fishbasket_0_0]
+  x: 33
+  y: 17
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_fishbasket_0_0]
+  x: 34
+  y: 18
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_anchor_0_0]
+  x: 37
+  y: 18
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_buoys_0_0]
+  x: 36
+  y: 16
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_figurehead_0_0]
+  - [td_onr_figurehead_1_0]
+  x: 29
+  y: 20
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_shrine_0_0]
+  x: 25
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_shrine_0_0]
+  x: 4
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_shrine_0_0]
+  x: 26
+  y: 15
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_shrine_0_0]
+  x: 46
+  y: 9
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_netpile_0_0]
+  x: 17
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_crabpots_0_0]
+  x: 12
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_crabpots_0_0]
+  x: 13
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_ropecoil_0_0]
+  x: 20
+  y: 26
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_kelpbarrel_0_0]
+  x: 9
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_netpile_0_0]
+  x: 28
+  y: 26
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_crabpots_0_0]
+  x: 34
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_oars_0_0]
+  - [td_onr_oars_1_0]
+  x: 22
+  y: 26
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_rowboat_0_0, td_onr_rowboat_0_1]
+  x: 3
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_rowboat_0_0, td_onr_rowboat_0_1]
+  x: 34
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_bollard_0_0]
+  x: 11
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_bollard_0_0]
+  x: 14
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_bollard_0_0]
+  x: 28
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_bollard_0_0]
+  x: 31
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_crabpots_0_0]
+  x: 16
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_crabpots_0_0]
+  x: 26
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_ropecoil_0_0]
+  x: 8
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_anchor_0_0]
+  x: 24
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_buoys_0_0]
+  x: 10
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_buoys_0_0]
+  x: 32
+  y: 33
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_ropecoil_0_0]
+  x: 46
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_anchor_0_0]
+  x: 46
+  y: 28
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_bollard_0_0]
+  x: 44
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_bollard_0_0]
+  x: 44
+  y: 31
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_ropecoil_0_0]
+  x: 35
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_oars_0_0]
+  - [td_onr_oars_1_0]
+  x: 35
+  y: 30
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_kelpbarrel_0_0]
+  x: 48
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_netpile_0_0]
+  x: 48
+  y: 31
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_buoys_0_0]
+  x: 46
+  y: 17
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_crabpots_0_0]
+  x: 36
+  y: 3
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_ropecoil_0_0]
+  x: 40
+  y: 5
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_kelpbarrel_0_0]
+  x: 44
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_codrack_0_0, td_onr_codrack_0_1]
+  x: 10
+  y: 4
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_codrack_0_0, td_onr_codrack_0_1]
+  x: 40
+  y: 15
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_netpile_0_0]
+  x: 38
+  y: 17
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_fishbasket_0_0]
+  x: 30
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_ropecoil_0_0]
+  x: 32
+  y: 27
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_onr_codrack_0_0, td_onr_codrack_0_1]
+  x: 6
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
 npcs:
 - id: onrac_gate_watch
   sprite: guard

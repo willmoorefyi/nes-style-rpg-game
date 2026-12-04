@@ -4404,3 +4404,26 @@
   items: {}
   gold: 100
   enemies: []
+# === TD (pass TD, docs/TOWN_DRESS_PLAN.md): walk the newly dressed towns ===
+- id: td_onrac
+  name: TOWNDRESS - Onrac's harbour props (Bell Square)
+  mode: field
+  map: onrac
+  spawn: [24, 18]
+  facing: down
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: td_gaia
+  name: TOWNDRESS - Gaia's weather-watchers' props (the loom terrace)
+  mode: field
+  map: gaia
+  spawn: [20, 20]
+  facing: down
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []

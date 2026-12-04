@@ -33,6 +33,9 @@ FAMILY_ROWS = {
     "cor_well": 1, "cor_haycart": 1, "cor_hall": 1, "elf_lamp": 1, "elf_moongate": 1, "elf_tree": 2,
     "cre_wellhead": 1, "luf_pylon": 1, "luf_legionary": 1, "luf_forum": 2, "onr_lantern": 1, "onr_netrack": 1,
     "gai_shrine": 1, "gai_glass": 1, "gai_kite": 2,
+    # pass TD's town props (gen/approved/town/props_td, layouts/town_dress.py): the tall ones and the two 2x2 pieces
+    "td_onr_figurehead": 1, "td_onr_oars": 1, "td_onr_whalebone": 1, "td_onr_fishstall": 1, "td_gai_chimes": 1,
+    "td_gai_vane": 1, "td_gai_windsock": 1, "td_gai_barometer": 1,
     # town stalls and the landmark icons standing in towns (a roof / sails / lantern row, like a house's ridge)
     "stall": 1, "tower": 1, "windmill_icon": 1, "dome_icon": 1, "bell_tower_icon": 1, "lighthouse_icon": 2,
     "tent_icon": 1,

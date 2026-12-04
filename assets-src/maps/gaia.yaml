@@ -3,7 +3,7 @@
 # and windmills standing still on every one; the dry spring court at the top.
 # Distinct: footbridges over the gorge on every terrace; rock stairs on both sides above the gate terrace, then east, then west;
 # a dry channel of pale sand running from the grotto mouth down through the spring court; a
-# shepherd's empty fold on the loom terrace; crates of hive frames by the beekeeper's door; a weather-vane arrow on a post in the court; a
+# shepherd's empty fold on the loom terrace; straw skep hives by the beekeeper's door; a weather-vane arrow on a post in the court; a
 # well-head on the lip of the gorge where the town hauls its water up from the torrent.
 # Topology: one outdoor map, the gate in the south -> four terraces joined by 4 rock stairs and 4 footbridges -> the
 # spring court and the grotto (gaia-spring); 6 houses, 5 shops and the inn open off the terrace lanes; no stairs
@@ -305,8 +305,6 @@ objects:
 - {type: flowers, x: 15, y: 4}
 - {type: flowers, x: 40, y: 6}
 - {type: well, x: 35, y: 39}
-- {type: crate, x: 22, y: 18}
-- {type: crate, x: 23, y: 18}
 - type: fence
   from: [42, 14]
   to: [46, 14]
@@ -599,6 +597,515 @@ objects:
   x: 14
   y: 6
   collide: alpha
+- type: deco
+  parts:
+  - [td_gai_barometer_0_0]
+  - [td_gai_barometer_1_0]
+  x: 13
+  y: 5
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_vane_0_0]
+  - [td_gai_vane_1_0]
+  x: 33
+  y: 4
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 11
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_chimes_0_0]
+  - [td_gai_chimes_1_0]
+  x: 35
+  y: 5
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_flagline_0_0, td_gai_flagline_0_1]
+  x: 22
+  y: 10
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_flagline_0_0, td_gai_flagline_0_1]
+  x: 27
+  y: 10
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 19
+  y: 10
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 40
+  y: 10
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 14
+  y: 4
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_skep_0_0]
+  x: 22
+  y: 18
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_skep_0_0]
+  x: 23
+  y: 18
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_spinwheel_0_0]
+  x: 15
+  y: 17
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_wool_0_0]
+  x: 21
+  y: 16
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_herbs_0_0]
+  x: 11
+  y: 17
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_herbs_0_0]
+  x: 4
+  y: 17
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_trough_0_0, td_gai_trough_0_1]
+  x: 39
+  y: 14
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_wool_0_0]
+  x: 41
+  y: 14
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_windsock_0_0]
+  - [td_gai_windsock_1_0]
+  x: 36
+  y: 16
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 12
+  y: 21
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 29
+  y: 21
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 17
+  y: 21
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 42
+  y: 21
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 7
+  y: 13
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_flagline_0_0, td_gai_flagline_0_1]
+  x: 25
+  y: 13
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 36
+  y: 13
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_chimes_0_0]
+  - [td_gai_chimes_1_0]
+  x: 23
+  y: 15
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_millstone_0_0]
+  x: 9
+  y: 27
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_millstone_0_0]
+  x: 17
+  y: 28
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_ropecoil_0_0]
+  x: 23
+  y: 28
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 30
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_barometer_0_0]
+  - [td_gai_barometer_1_0]
+  x: 32
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 29
+  y: 29
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_windsock_0_0]
+  - [td_gai_windsock_1_0]
+  x: 37
+  y: 25
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_chimes_0_0]
+  - [td_gai_chimes_1_0]
+  x: 48
+  y: 27
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_flagline_0_0, td_gai_flagline_0_1]
+  x: 12
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 20
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 12
+  y: 32
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 17
+  y: 32
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 40
+  y: 32
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_flagline_0_0, td_gai_flagline_0_1]
+  x: 14
+  y: 35
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_chimes_0_0]
+  - [td_gai_chimes_1_0]
+  x: 19
+  y: 35
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 31
+  y: 35
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 14
+  y: 38
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_windsock_0_0]
+  - [td_gai_windsock_1_0]
+  x: 47
+  y: 38
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 46
+  y: 36
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 27
+  y: 35
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_windsock_0_0]
+  - [td_gai_windsock_1_0]
+  x: 35
+  y: 37
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_chimes_0_0]
+  - [td_gai_chimes_1_0]
+  x: 16
+  y: 3
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 33
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 38
+  y: 7
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 41
+  y: 10
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 14
+  y: 13
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 18
+  y: 13
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 30
+  y: 13
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_flagline_0_0, td_gai_flagline_0_1]
+  x: 9
+  y: 13
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 5
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 16
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 21
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_flagline_0_0, td_gai_flagline_0_1]
+  x: 24
+  y: 24
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_herbs_0_0]
+  x: 33
+  y: 28
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_wool_0_0]
+  x: 29
+  y: 26
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 38
+  y: 28
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 10
+  y: 35
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 24
+  y: 35
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_flagline_0_0, td_gai_flagline_0_1]
+  x: 20
+  y: 35
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 46
+  y: 38
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 19
+  y: 38
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_herbs_0_0]
+  x: 15
+  y: 37
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_cairn_0_0]
+  x: 11
+  y: 44
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_heather_0_0]
+  x: 22
+  y: 44
+  collide: alpha
+  alpha_min: 0.05
+- type: deco
+  parts:
+  - [td_gai_drystone_0_0, td_gai_drystone_0_1]
+  x: 25
+  y: 44
+  collide: alpha
+  alpha_min: 0.05
 npcs:
 - id: gaia_gate_warden
   sprite: guard
