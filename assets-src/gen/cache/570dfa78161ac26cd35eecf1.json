@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 231,
+  "prompt": "Game sprite sheet on a pure white background: four different variations of a big thick coil of pale twisted rope wound in a neat spiral, resting on a low round wooden stand of grey weathered planks, the rope coil large and clearly spiralled, arranged in a two by two grid with wide empty white space between them, each one isolated like a sticker cut out, none touching. 16-bit SNES JRPG highland wind town map prop sprites, detailed pixel art, three-quarter top-down view, light from the top left, dark outline, rich colours, a palette of grey fieldstone, mossy turf green, shutter blue, polished brass, heather purple and red, yellow, green, blue and white cloth, no floor, no ground, no grass, no cast shadow, no text",
+  "prompt_sha256": "7681388c39ea85c6d5323e62535e5c3aeca2fcb6aa2464a9aea85c317fd9ac96",
+  "purpose": "td_gaia",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "523d9271def9be0c7e5e961f5525fd25e78b189eb9b2501cb764e36654bd4600"
+}

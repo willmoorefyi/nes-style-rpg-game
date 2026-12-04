@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 237,
+  "prompt": "Game sprite sheet on a pure white background: four different variations of a big brass rooster weather vane with a bold arrow under it and a cross with large letters N, E, S and W, mounted on a short stubby wooden post on a small fieldstone base, the post no taller than the vane itself, the rooster and arrow big and bold, compact, arranged in a two by two grid with wide empty white space between them, each one isolated like a sticker cut out, none touching. 16-bit SNES JRPG highland wind town map prop sprites, detailed pixel art, three-quarter top-down view, light from the top left, dark outline, rich colours, a palette of grey fieldstone, mossy turf green, shutter blue, polished brass, heather purple and red, yellow, green, blue and white cloth, no floor, no ground, no grass, no cast shadow, no text",
+  "prompt_sha256": "d08b7adfe80d4f2a1956492f9f749cf54a5f99142f39122573b2204d5105090e",
+  "purpose": "td_gaia",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "1db2b30e88526f55554b168c89a556a3b40b472555fe6ec7104be35560e58954"
+}

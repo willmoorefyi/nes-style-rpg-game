@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 132,
+  "prompt": "Game sprite sheet on a pure white background: four different variations of a short thick wooden stump with a rope hung with three big round fishing buoys painted bright red, white and sea-glass teal, the buoys large and round, the stump short and low, arranged in a two by two grid with wide empty white space between them, each one isolated like a sticker cut out, none touching. 16-bit SNES JRPG cold northern fishing harbour town map prop sprites, detailed pixel art, three-quarter top-down view, light from the top left, dark outline, rich colours, a palette of whitewash, pale coral pink, sea-glass teal, weathered dark driftwood brown, tarred black and tidal sand, no floor, no ground, no grass, no cast shadow, no text",
+  "prompt_sha256": "843f5c2c230c34575a09aab52fc195c0eeb67121668629a31eabbf3bb77c2757",
+  "purpose": "td_onrac",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "588659f33dc216815393c497e12f640d18bfbd4df8697994e8f8f2799f8aaae0"
+}

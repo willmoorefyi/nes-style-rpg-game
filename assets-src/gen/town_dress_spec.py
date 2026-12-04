@@ -121,19 +121,69 @@ RENDERS.update({
     "gai_wool_2": (GA, 127, "a big woven wicker basket heaped with fluffy oatmeal brown and grey sheep fleece wool"),
 })
 
+RENDERS.update({
+    # ── pass TDR (user ruling 2026-12-04): re-rolls of five props from the playtest feedback ──
+    # onr_buoys read as a small lamp post: unmistakable round fishing buoys, red / white and teal
+    "onr_buoys_2": (ON, 131, "a heap of big round and oval fishing buoys piled on the ground, painted with bright red "
+                    "and white stripes and sea-glass teal, a loop of rope through them, fat chunky round shapes"),
+    "onr_buoys_3": (ON, 132, "a short thick wooden stump with a rope hung with three big round fishing buoys painted "
+                    "bright red, white and sea-glass teal, the buoys large and round, the stump short and low"),
+    # onr_netpile was a small dark blob: a clear heap of net with visible mesh and cork floats, up to 2 cells wide
+    "onr_netpile_3": (ON, 133, "a wide low heap of light brown fishing net piled on the ground, the square knotted "
+                      "mesh and its holes clearly visible, a row of round orange cork floats along the net's edge, "
+                      "wide and low"),
+    "onr_netpile_4": (ON, 134, "a fishing net draped over a low wooden sawhorse to dry, the big diamond mesh clearly "
+                      "visible in light tan cord, round orange cork floats strung along its top rope, wide and low"),
+    # round 2: _3 drew a soil mound under a cone of net, _4 drew joined drying frames whose fine mesh pixelized away
+    "onr_netpile_5": (ON, 137, "a soft loose pile of dark brown fishing net folded on itself on the ground, made of "
+                      "thick cord with very large coarse square mesh holes you can see through, a few round orange "
+                      "cork floats tied along its edge rope, only net, no stones, no soil, wide and low"),
+    "onr_netpile_6": (ON, 138, "a heaped fishing net of thick tarred dark cord with big open diamond mesh, piled in "
+                      "loose folds like a blanket, round cream and orange cork floats along its rim, a small coil of "
+                      "rope on top, the net only, wide and low"),
+    # gai_ropecoil was a bare post with a scrap of rope: a big clear rope coil (never the word for the fibre: the
+    # filter refused it twice)
+    "gai_ropecoil_4": (GA, 231, "a big thick coil of pale twisted rope wound in a neat spiral, resting on a low round "
+                       "wooden stand of grey weathered planks, the rope coil large and clearly spiralled"),
+    "gai_ropecoil_5": (GA, 232, "a wooden post with an iron pulley wheel at its top and a big coil of pale twisted "
+                       "rope hanging from a peg on the post, the coil large, round and clearly spiralled"),  # filtered
+    "gai_ropecoil_6": (GA, 236, "a ropemaker's wooden winch post with an iron pulley wheel at its top and a big "
+                       "spool wound with thick pale twisted rope fixed beside it, the rope coil large and round"),
+    # gai_vane read as a pole: a short post under a big bold vane with N E S W
+    "gai_vane_2": (GA, 233, "a big bold brass weather vane: a large rooster standing on a long arrow above a cross "
+                   "of arms ending in the letters N, E, S and W, all on a short wooden post, the vane much wider "
+                   "than the post and as big as the post is tall"),
+    "gai_vane_3": (GA, 234, "a big brass weather vane with a wide bold arrow and a large tail fin above a cross "
+                   "marked with big letters N, E, S and W, on a short fieldstone base and a short post, the vane "
+                   "large and the post short"),
+    # round 2: _2's rooster reads but its pole is still long; _3 split apart
+    "gai_vane_4": (GA, 237, "a big brass rooster weather vane with a bold arrow under it and a cross with large "
+                   "letters N, E, S and W, mounted on a short stubby wooden post on a small fieldstone base, the "
+                   "post no taller than the vane itself, the rooster and arrow big and bold, compact"),
+    # onr_shrine was fine but tiny: a larger whitewashed sea shrine with a bell or a shell, steps and a lantern
+    "onr_shrine_2": (ON, 135, "a whitewashed coral-stone seaside pilgrim shrine as tall as a doorway, a small bronze "
+                     "bell hanging in an arched bell-cote on its top, a big teal scallop shell in its arched niche, "
+                     "two stone steps in front and a little iron lantern on a post beside it"),
+    "onr_shrine_3": (ON, 136, "a whitewashed coral-stone sea chapel shrine, a pointed sea-green tiled roof with a "
+                     "bronze bell under it, a large carved scallop shell over an arched niche with candles, stone "
+                     "steps at its foot and a hanging lantern, a chunky square shrine"),
+})
+CELLS.update({"onr_buoys": (1, 1), "onr_netpile": (2, 1), "gai_ropecoil": (1, 1), "gai_vane": (1, 2),
+              "onr_shrine": (2, 2)})
+
 # id: (render tag, object #, (cells w, h), cut options)     filled in from the review (docs/TOWN_DRESS_PLAN.md 5)
 SPEC: dict[str, tuple[str, int, tuple[int, int], dict]] = {
     # Onrac
     "onr_codrack": ("onr_codrack", 5, (2, 1), {}),          # the tan split cod; 2x1 reads better than the planned 2x2
-    "onr_netpile": ("onr_netpile_2", 3, (1, 1), {}),
+    "onr_netpile": ("onr_netpile_5", 2, (2, 1), {}),        # TDR: a wide heap of net, cork floats on its rope
     "onr_crabpots": ("onr_crabpots", 1, (1, 1), {}),
     "onr_ropecoil": ("onr_ropecoil", 0, (1, 1), {}),
     "onr_anchor": ("onr_anchor", 0, (1, 1), {}),
-    "onr_buoys": ("onr_buoys", 0, (1, 1), {}),
+    "onr_buoys": ("onr_buoys_3", 0, (1, 1), {}),            # TDR: red / white buoys on a stump
     "onr_figurehead": ("onr_figurehead_2", 0, (1, 2), {}),
     "onr_whalebone": ("onr_whalebone_2", 3, (2, 2), {}),
     "onr_fishstall": ("onr_fishstall", 0, (2, 2), {}),
-    "onr_shrine": ("onr_shrine", 1, (1, 1), {}),            # squat: 1x1 instead of the planned 1x2
+    "onr_shrine": ("onr_shrine_3", 0, (2, 2), {}),          # TDR: the sea shrine, teal roof, bell, steps
     "onr_tarpot": ("onr_tarpot", 2, (1, 1), {}),
     "onr_bollard": ("onr_bollard", 2, (1, 1), {}),
     "onr_rowboat": ("onr_rowboat", 1, (2, 1), {}),
@@ -143,17 +193,28 @@ SPEC: dict[str, tuple[str, int, tuple[int, int], dict]] = {
     # Gaia
     "gai_cairn": ("gai_cairn", 1, (1, 1), {}),
     "gai_chimes": ("gai_chimes_2", 2, (1, 2), {}),
-    "gai_vane": ("gai_vane", 1, (1, 2), {}),
+    "gai_vane": ("gai_vane_4", 0, (1, 2), {}),              # TDR: a big rooster vane, N E S W, a short post
     "gai_windsock": ("gai_windsock", 1, (1, 2), {}),
     "gai_heather": ("gai_heather", 0, (1, 1), {}),
     "gai_drystone": ("gai_drystone", 1, (2, 1), {}),
     "gai_skep": ("gai_skep", 2, (1, 1), {}),
     "gai_wool": ("gai_wool_2", 3, (1, 1), {"tol": 12, "pocket": 0}),   # white fleece on white: keep its pockets
     "gai_spinwheel": ("gai_spinwheel", 0, (1, 1), {}),
-    "gai_ropecoil": ("gai_ropecoil_3", 3, (1, 1), {}),
+    "gai_ropecoil": ("gai_ropecoil_4", 0, (1, 1), {}),      # TDR: a big rope coil on a low stand
     "gai_millstone": ("gai_millstone_2", 0, (1, 1), {}),
     "gai_barometer": ("gai_barometer", 0, (1, 2), {}),
     "gai_trough": ("gai_trough", 2, (2, 1), {}),
     "gai_flagline": ("gai_flagline", 0, (2, 1), {}),
     "gai_herbs": ("gai_herbs", 3, (1, 1), {}),
+}
+
+# pass TDR (user ruling 2026-12-04): the picks the re-rolls replaced, archived with the sheet they were cut into in
+# approved/_retired/props_td_v1/ (props_td.{png,json}, native/<id>.png; docs/RETIRED_SPRITES.md); their renders stay
+# in the cache (git-tracked). id: (render tag, object #, (cells w, h), cut options, the user's feedback)
+RETIRED: dict[str, tuple[str, int, tuple[int, int], dict, str]] = {
+    "onr_buoys": ("onr_buoys", 0, (1, 1), {}, "read as a small lamp post"),
+    "onr_netpile": ("onr_netpile_2", 3, (1, 1), {}, "a small dark blob; the net did not read"),
+    "gai_ropecoil": ("gai_ropecoil_3", 3, (1, 1), {}, "a bare post with a scrap of rope"),
+    "gai_vane": ("gai_vane", 1, (1, 2), {}, "the arrow too small: it read as a pole"),
+    "onr_shrine": ("onr_shrine", 1, (1, 1), {}, "fine but tiny next to the fish stall and the arch"),
 }

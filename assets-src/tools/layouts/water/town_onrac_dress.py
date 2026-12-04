@@ -17,12 +17,13 @@ TAR_YARD = [("onr_tarpot", 7, 6), ("onr_tarpot", 18, 7), ("onr_kelpbarrel", 10, 
 # the fish market by Bell Square: the stall, its baskets and an anchor by the inn yard
 MARKET = [("onr_fishstall", 31, 16), ("onr_fishbasket", 33, 17), ("onr_fishbasket", 34, 18), ("onr_anchor", 37, 18),
           ("onr_buoys", 36, 16)]
-# Bell Square and the lane corners: the mermaid figurehead faces the sea; pilgrim shrines at the corners
-SHRINES = [("onr_figurehead", 29, 20), ("onr_shrine", 25, 25), ("onr_shrine", 4, 25), ("onr_shrine", 26, 15),
+# Bell Square and the lane corners: the mermaid figurehead faces the sea; pilgrim shrines at the corners (TDR: the
+# shrine grew to 2x2, so three stand where four 1x1 ones did; the healer's corner had no room)
+SHRINES = [("onr_figurehead", 29, 20), ("onr_shrine", 27, 25), ("onr_shrine", 26, 15),
            ("onr_shrine", 46, 9)]
 # the quay yards above the shingle: nets, pots and rope by the netmender's, the stores and the tanner's
 QUAY_YARD = [("onr_netpile", 17, 25), ("onr_crabpots", 12, 25), ("onr_crabpots", 13, 25), ("onr_ropecoil", 20, 26),
-             ("onr_kelpbarrel", 9, 25), ("onr_netpile", 28, 26), ("onr_crabpots", 34, 25), ("onr_oars", 22, 26)]
+             ("onr_kelpbarrel", 9, 25), ("onr_netpile", 30, 26), ("onr_crabpots", 34, 25), ("onr_oars", 22, 26)]
 # the shingle: boats hauled out, bollards and buoys beside both piers, pots and rope
 SHORE = [("onr_rowboat", 3, 33), ("onr_rowboat", 34, 33), ("onr_bollard", 11, 33), ("onr_bollard", 14, 33),
          ("onr_bollard", 28, 33), ("onr_bollard", 31, 33), ("onr_crabpots", 16, 33), ("onr_crabpots", 26, 33),
@@ -34,7 +35,7 @@ DRY_DOCK = [("onr_ropecoil", 46, 24), ("onr_anchor", 46, 28), ("onr_bollard", 44
 
 # round 2 (review of the first compile): the open grass of the east tar yard, the market lawn and the quay yards
 MORE = [("onr_crabpots", 36, 3), ("onr_ropecoil", 40, 5), ("onr_kelpbarrel", 44, 7), ("onr_codrack", 10, 4),
-        ("onr_codrack", 40, 15), ("onr_netpile", 38, 17), ("onr_fishbasket", 30, 25), ("onr_ropecoil", 32, 27),
+        ("onr_codrack", 40, 15), ("onr_netpile", 36, 17), ("onr_fishbasket", 30, 25), ("onr_ropecoil", 32, 27),
         ("onr_codrack", 6, 25)]
 
 ROWS = DRYING + TAR_YARD + MARKET + SHRINES + QUAY_YARD + SHORE + DRY_DOCK + MORE

@@ -10,6 +10,7 @@
       "td_onr_codrack_0_0",
       "td_onr_codrack_0_1",
       "td_onr_netpile_0_0",
+      "td_onr_netpile_0_1",
       "td_onr_crabpots_0_0",
       "td_onr_ropecoil_0_0",
       "td_onr_anchor_0_0",
@@ -20,11 +21,11 @@
       "td_onr_fishstall_0_0",
       "td_onr_fishstall_0_1",
       "td_onr_shrine_0_0",
-      "td_onr_tarpot_0_0",
-      "td_onr_bollard_0_0",
-      null
+      "td_onr_shrine_0_1",
+      "td_onr_tarpot_0_0"
     ],
     [
+      null,
       null,
       null,
       null,
@@ -37,12 +38,12 @@
       "td_onr_whalebone_1_1",
       "td_onr_fishstall_1_0",
       "td_onr_fishstall_1_1",
-      null,
-      null,
-      null,
+      "td_onr_shrine_1_0",
+      "td_onr_shrine_1_1",
       null
     ],
     [
+      "td_onr_bollard_0_0",
       "td_onr_rowboat_0_0",
       "td_onr_rowboat_0_1",
       "td_onr_fishbasket_0_0",
@@ -57,10 +58,10 @@
       "td_gai_drystone_0_1",
       "td_gai_skep_0_0",
       "td_gai_wool_0_0",
-      "td_gai_spinwheel_0_0",
-      "td_gai_ropecoil_0_0"
+      "td_gai_spinwheel_0_0"
     ],
     [
+      null,
       null,
       null,
       null,
@@ -75,10 +76,10 @@
       null,
       null,
       null,
-      null,
       null
     ],
     [
+      "td_gai_ropecoil_0_0",
       "td_gai_millstone_0_0",
       "td_gai_barometer_0_0",
       "td_gai_trough_0_0",
@@ -93,13 +94,12 @@
       null,
       null,
       null,
-      null,
       null
     ],
     [
       null,
-      "td_gai_barometer_1_0",
       null,
+      "td_gai_barometer_1_0",
       null,
       null,
       null,
@@ -155,18 +155,18 @@
       ]
     },
     "onr_netpile": {
-      "tag": "onr_netpile_2",
-      "cache_key": "8fd11b2f803598fa4d357a32",
-      "object": 3,
+      "tag": "onr_netpile_5",
+      "cache_key": "f2de214eba330be659849ba4",
+      "object": 2,
       "cells": [
-        1,
+        2,
         1
       ],
       "town": "td_onrac",
       "model": "ultra",
-      "seed": 122,
-      "prompt_sha256": "da42ab07f8dab46a4dd5e454ee22887bf7a0bb0dedfb995eea0f0144754ad8eb",
-      "render_sha256": "24313b7b1e4b8b93363902a13987dfd775c24b09e56b2b6f1be1a173260bcd08",
+      "seed": 137,
+      "prompt_sha256": "68cb74ad38fecb723daa92d02ae16c76109100be4e1617f4409463b6d6a91f44",
+      "render_sha256": "d4c761cb1000063f2a90736d67be87907cb7fe035966c310393414b89e846ac5",
       "cut": {
         "mode": "flood",
         "tol": 30,
@@ -183,8 +183,8 @@
         "apron": 0.0
       },
       "fig_px": [
-        43,
-        36
+        53,
+        43
       ],
       "at": [
         0,
@@ -225,7 +225,7 @@
       ],
       "at": [
         0,
-        3
+        4
       ]
     },
     "onr_ropecoil": {
@@ -262,7 +262,7 @@
       ],
       "at": [
         0,
-        4
+        5
       ]
     },
     "onr_anchor": {
@@ -299,12 +299,12 @@
       ],
       "at": [
         0,
-        5
+        6
       ]
     },
     "onr_buoys": {
-      "tag": "onr_buoys",
-      "cache_key": "a71f1aad3bb6a575cc6547d1",
+      "tag": "onr_buoys_3",
+      "cache_key": "f99a549e2a3476928381aa43",
       "object": 0,
       "cells": [
         1,
@@ -312,9 +312,9 @@
       ],
       "town": "td_onrac",
       "model": "ultra",
-      "seed": 106,
-      "prompt_sha256": "f7de04e8e883a7db56f31b5d4e47a3df4d3cb16da1c1eb4a3f1c48009553e02d",
-      "render_sha256": "581fdb684441bda14842182d94c6e10c3138df1321e8e06b1cfd4bafd60dc5e0",
+      "seed": 132,
+      "prompt_sha256": "843f5c2c230c34575a09aab52fc195c0eeb67121668629a31eabbf3bb77c2757",
+      "render_sha256": "588659f33dc216815393c497e12f640d18bfbd4df8697994e8f8f2799f8aaae0",
       "cut": {
         "mode": "flood",
         "tol": 30,
@@ -331,12 +331,12 @@
         "apron": 0.0
       },
       "fig_px": [
-        15,
+        42,
         43
       ],
       "at": [
         0,
-        6
+        7
       ]
     },
     "onr_figurehead": {
@@ -373,7 +373,7 @@
       ],
       "at": [
         0,
-        7
+        8
       ]
     },
     "onr_whalebone": {
@@ -410,7 +410,7 @@
       ],
       "at": [
         0,
-        8
+        9
       ]
     },
     "onr_fishstall": {
@@ -447,22 +447,22 @@
       ],
       "at": [
         0,
-        10
+        11
       ]
     },
     "onr_shrine": {
-      "tag": "onr_shrine",
-      "cache_key": "72c9e30e5b08fb83280db02d",
-      "object": 1,
+      "tag": "onr_shrine_3",
+      "cache_key": "16554fb1ef505985b31b6203",
+      "object": 0,
       "cells": [
-        1,
-        1
+        2,
+        2
       ],
       "town": "td_onrac",
       "model": "ultra",
-      "seed": 110,
-      "prompt_sha256": "08bc61150936544a5d806dc19a3faba65918637f669510a5c0ddc88b6d04a187",
-      "render_sha256": "230a98bfa3554a50936e29f9178b9c500e197aa13818e36528865733df8a4fae",
+      "seed": 136,
+      "prompt_sha256": "025ad1a96c0a840c1a3804f19090c5715dce33781c5649ff00e0b6a17a3da9a1",
+      "render_sha256": "d1e3190ed6f678038680ca65791ec9856754da4353561fae8dea0f3ef01339c9",
       "cut": {
         "mode": "flood",
         "tol": 30,
@@ -479,12 +479,12 @@
         "apron": 0.0
       },
       "fig_px": [
-        43,
-        41
+        79,
+        87
       ],
       "at": [
         0,
-        12
+        13
       ]
     },
     "onr_tarpot": {
@@ -521,7 +521,7 @@
       ],
       "at": [
         0,
-        13
+        15
       ]
     },
     "onr_bollard": {
@@ -557,8 +557,8 @@
         24
       ],
       "at": [
-        0,
-        14
+        2,
+        0
       ]
     },
     "onr_rowboat": {
@@ -595,7 +595,7 @@
       ],
       "at": [
         2,
-        0
+        1
       ]
     },
     "onr_fishbasket": {
@@ -632,7 +632,7 @@
       ],
       "at": [
         2,
-        2
+        3
       ]
     },
     "onr_kelpbarrel": {
@@ -669,7 +669,7 @@
       ],
       "at": [
         2,
-        3
+        4
       ]
     },
     "onr_oars": {
@@ -706,7 +706,7 @@
       ],
       "at": [
         2,
-        4
+        5
       ]
     },
     "gai_cairn": {
@@ -743,7 +743,7 @@
       ],
       "at": [
         2,
-        5
+        6
       ]
     },
     "gai_chimes": {
@@ -780,22 +780,22 @@
       ],
       "at": [
         2,
-        6
+        7
       ]
     },
     "gai_vane": {
-      "tag": "gai_vane",
-      "cache_key": "6c855911c55f024edd5caf47",
-      "object": 1,
+      "tag": "gai_vane_4",
+      "cache_key": "601023d11bc19534aa95fadf",
+      "object": 0,
       "cells": [
         1,
         2
       ],
       "town": "td_gaia",
       "model": "ultra",
-      "seed": 203,
-      "prompt_sha256": "f9e53c1806519f1e3b6bc9d01089ba6d662c1471284d60eef830bdc5916d6fc7",
-      "render_sha256": "aa3c6e78d8164aac0b01770455dd9f7254ddd9fab2a9bc4e4cd2ce7d806c8c0e",
+      "seed": 237,
+      "prompt_sha256": "d08b7adfe80d4f2a1956492f9f749cf54a5f99142f39122573b2204d5105090e",
+      "render_sha256": "1db2b30e88526f55554b168c89a556a3b40b472555fe6ec7104be35560e58954",
       "cut": {
         "mode": "flood",
         "tol": 30,
@@ -812,12 +812,12 @@
         "apron": 0.0
       },
       "fig_px": [
-        23,
-        87
+        43,
+        61
       ],
       "at": [
         2,
-        7
+        8
       ]
     },
     "gai_windsock": {
@@ -854,7 +854,7 @@
       ],
       "at": [
         2,
-        8
+        9
       ]
     },
     "gai_heather": {
@@ -891,7 +891,7 @@
       ],
       "at": [
         2,
-        9
+        10
       ]
     },
     "gai_drystone": {
@@ -928,7 +928,7 @@
       ],
       "at": [
         2,
-        10
+        11
       ]
     },
     "gai_skep": {
@@ -965,7 +965,7 @@
       ],
       "at": [
         2,
-        12
+        13
       ]
     },
     "gai_wool": {
@@ -1002,7 +1002,7 @@
       ],
       "at": [
         2,
-        13
+        14
       ]
     },
     "gai_spinwheel": {
@@ -1039,22 +1039,22 @@
       ],
       "at": [
         2,
-        14
+        15
       ]
     },
     "gai_ropecoil": {
-      "tag": "gai_ropecoil_3",
-      "cache_key": "faf246a5fffec814efc5c8ac",
-      "object": 3,
+      "tag": "gai_ropecoil_4",
+      "cache_key": "570dfa78161ac26cd35eecf1",
+      "object": 0,
       "cells": [
         1,
         1
       ],
       "town": "td_gaia",
       "model": "ultra",
-      "seed": 218,
-      "prompt_sha256": "b80bcece5d16b2969ff5a740f11863279d6f41e48eb5a9ec3d85a8789c433403",
-      "render_sha256": "739eda50e44d86c0d31579b4a51e9d2d0eb006fe3e6af77ae46f0112775df003",
+      "seed": 231,
+      "prompt_sha256": "7681388c39ea85c6d5323e62535e5c3aeca2fcb6aa2464a9aea85c317fd9ac96",
+      "render_sha256": "523d9271def9be0c7e5e961f5525fd25e78b189eb9b2501cb764e36654bd4600",
       "cut": {
         "mode": "flood",
         "tol": 30,
@@ -1071,12 +1071,12 @@
         "apron": 0.0
       },
       "fig_px": [
-        23,
+        41,
         43
       ],
       "at": [
-        2,
-        15
+        4,
+        0
       ]
     },
     "gai_millstone": {
@@ -1113,7 +1113,7 @@
       ],
       "at": [
         4,
-        0
+        1
       ]
     },
     "gai_barometer": {
@@ -1150,7 +1150,7 @@
       ],
       "at": [
         4,
-        1
+        2
       ]
     },
     "gai_trough": {
@@ -1187,7 +1187,7 @@
       ],
       "at": [
         4,
-        2
+        3
       ]
     },
     "gai_flagline": {
@@ -1224,7 +1224,7 @@
       ],
       "at": [
         4,
-        4
+        5
       ]
     },
     "gai_herbs": {
@@ -1261,7 +1261,7 @@
       ],
       "at": [
         4,
-        6
+        7
       ]
     }
   },

@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 136,
+  "prompt": "Game sprite sheet on a pure white background: four different variations of a whitewashed coral-stone sea chapel shrine, a pointed sea-green tiled roof with a bronze bell under it, a large carved scallop shell over an arched niche with candles, stone steps at its foot and a hanging lantern, a chunky square shrine, arranged in a two by two grid with wide empty white space between them, each one isolated like a sticker cut out, none touching. 16-bit SNES JRPG cold northern fishing harbour town map prop sprites, detailed pixel art, three-quarter top-down view, light from the top left, dark outline, rich colours, a palette of whitewash, pale coral pink, sea-glass teal, weathered dark driftwood brown, tarred black and tidal sand, no floor, no ground, no grass, no cast shadow, no text",
+  "prompt_sha256": "025ad1a96c0a840c1a3804f19090c5715dce33781c5649ff00e0b6a17a3da9a1",
+  "purpose": "td_onrac",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "d1e3190ed6f678038680ca65791ec9856754da4353561fae8dea0f3ef01339c9"
+}

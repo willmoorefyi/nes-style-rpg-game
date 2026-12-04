@@ -581,7 +581,7 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0]
+  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
   x: 9
   y: 3
   collide: alpha
@@ -617,7 +617,7 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0]
+  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
   x: 30
   y: 3
   collide: alpha
@@ -683,35 +683,31 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_shrine_0_0]
-  x: 25
+  - [td_onr_shrine_0_0, td_onr_shrine_0_1]
+  - [td_onr_shrine_1_0, td_onr_shrine_1_1]
+  x: 27
   y: 25
   collide: alpha
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_shrine_0_0]
-  x: 4
-  y: 25
-  collide: alpha
-  alpha_min: 0.05
-- type: deco
-  parts:
-  - [td_onr_shrine_0_0]
+  - [td_onr_shrine_0_0, td_onr_shrine_0_1]
+  - [td_onr_shrine_1_0, td_onr_shrine_1_1]
   x: 26
   y: 15
   collide: alpha
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_shrine_0_0]
+  - [td_onr_shrine_0_0, td_onr_shrine_0_1]
+  - [td_onr_shrine_1_0, td_onr_shrine_1_1]
   x: 46
   y: 9
   collide: alpha
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0]
+  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
   x: 17
   y: 25
   collide: alpha
@@ -746,8 +742,8 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0]
-  x: 28
+  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
+  x: 30
   y: 26
   collide: alpha
   alpha_min: 0.05
@@ -902,7 +898,7 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0]
+  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
   x: 48
   y: 31
   collide: alpha
@@ -951,8 +947,8 @@ objects:
   alpha_min: 0.05
 - type: deco
   parts:
-  - [td_onr_netpile_0_0]
-  x: 38
+  - [td_onr_netpile_0_0, td_onr_netpile_0_1]
+  x: 36
   y: 17
   collide: alpha
   alpha_min: 0.05
