@@ -56,3 +56,19 @@ describe('LANDMARKS: the Elfheim graveyard', () => {
     expect(new Set(lines).size).toBe(lines.length);
   });
 });
+
+describe("LANDMARKS: Matoya's backwards broom", () => {
+  const brooms = mapOf('matoya-cave').npcs.filter((n) => n.id.startsWith('broom_'));
+  const says = (id: string, flags: string[]) => resolveNPCDialog(brooms.find((b) => b.id === id)!.dialog, (f) => flags.includes(f));
+  it('broom 2 speaks a true world-map hint backwards, before and after Matoya sees; the others speak forwards', () => {
+    for (const flags of [[], ['A1_O_HERB_GIVEN']]) {
+      const line = says('broom_2', flags)[0];
+      const quoted = line.match(/"(.*)"/)![1];
+      const forward = [...quoted].reverse().join('');
+      expect(forward).toMatch(/^The /);
+      expect(forward).toMatch(/\.$/);
+    }
+    expect([...says('broom_2', []).join('').match(/"(.*)"/)![1]].reverse().join('')).toMatch(/far side/);
+    for (const id of ['broom_1', 'broom_3']) expect(says(id, [])[0]).toMatch(/^The broom /);
+  });
+});

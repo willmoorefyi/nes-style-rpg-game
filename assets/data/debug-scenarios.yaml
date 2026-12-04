@@ -4312,3 +4312,14 @@
   items: {}
   gold: 100
   enemies: []
+- id: lm_matoya_broom
+  name: LANDMARKS - Matoya's cave, the backwards broom
+  mode: field
+  map: matoya-cave
+  spawn: [16, 10]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
