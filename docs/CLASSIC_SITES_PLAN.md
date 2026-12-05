@@ -691,3 +691,46 @@ All are confirmed and applied. Nothing is rebutted.
 | N4 | The tower is a distinct squat beacon tower, so two lighthouses do not stand in view. A `beacon_tower` icon is added to pack `cs1` | 7.1 site 3, 9.2 |
 | N5 | Site 19's `needs: oxyale` is dropped, since S23 grants it | 4.3 |
 | N6 | `MapLoader` leaves the `FieldFlags` group. It reads only `showIf` and `hideIf`, so it stays on `game.gameFlags` | 3.3 |
+
+## 17. CS-0/CS-1 implementation log
+
+Branch `cs-1` (from `mainline` 484e6e41). Each entry is a place where the code asked for a smaller change than the plan
+text, or a call the plan left to the builder; the plan's intent is kept.
+
+| Id | Decision | Reason |
+|----|----------|--------|
+| CS-L1 | The causeway patch is `a1_cs03_causeway`, not `cs03_causeway` | `world.py`'s `world` check requires a region prefix on every world patch id |
+| CS-L2 | B1's consumable cap is 75, not 60 (sites.yaml `bands`) | At 60 the B1 pool holds only the Potion; 75 adds FF1's early Antidote and Tent. A balance call (standing rule) |
+| CS-L3 | A band's fight pool (`site_tables.band_pool`, `siteTables.test.ts`) also holds the stages before it and the world map's default table | S1 has no table of its own and S3's is the mainland's; the first band's skeletons and wolves come from S0 and the fields. A site may field the weaker kin of its band |
+| CS-L4 | Site 1's door is one stair cell at rel (23, -3), under the altar's east half; its arrival is the tomb's road end (22, -3); spot `a1_s_crypt` there | The act-1 pin (25, -4) is the tomb chest's cell, and the tomb's east flowers (24, -3) leave no free 2x2. The chest (25, -4) keeps its only talk cell (25, -3) |
+| CS-L5 | Site 2's ruin stands on the meadow under Pravoka's north cliffs at the head of Lantern Street (`a1/town_pravoka_row.py`, house at (13, 2)), not on the south lane | The cooper's lane has no free lot (the cooper's and the cottage's houses, the buttress, the fish market). The named entrance is `pravoka_row`; the site's arrival is `door`, as every house interior |
+| CS-L6 | The cove islet is 18 cells (rel x 51-55, y 6-9) stamped as kept act-1 template cells with a ring of kept open water and the causeway's three Water cells (`world_specs/a1.grids`) | Kept cells are copied as is, so the islet and the causeway's water are exact and the generator changes only 33 cells round them. Its walkable cells fall to act 1's map default (fields) table, so `coverage` holds. Side effect: 31 walkable cells of the Aldi spit south-west of it changed owner from FIRE to A1 (coverage a1 7,899 -> 7,930, fire 9,055 -> 9,024), so they roll the fields' table instead of FIRE's |
+| CS-L7 | The causeway needs no `fordExempt` entry (settled in CS-1-W, 7.2 item 6) | `gates_fords.py` reads the base ground, where the causeway's cells are Water; the patch's Bridge cells are never in it |
+| CS-L8 | A boulder beside the tower's door and one beside the cove mouth's door (`cs03_tower_stone`, `cs03_cove_stone`) | The two doors lie in chunks FIRE's raster shares, whose `warp_leaves` option wants one walkable non-warp neighbour per transition |
+| CS-L9 | Site maps place their AR props by `props_ar.place` in their own scripts, not through `props_ar_maps.DRESS` | One table per map in its own script; `arProps.test.ts`'s dressed-dungeon list is a fixed list of pass AR maps, left unchanged |
+| CS-L10 | `FieldFlags` (3.3, D-CS17) is deferred to CS-6 (M11) | CS-0 has no derived flag, so every reader already sees the right flags through `game.gameFlags` (patches and collision read it live). `FieldSites.ts` holds the lever outcome and the sequence progress; `ExplorationScene.ts` grew 3 lines (583 of 590) |
+| CS-L11 | S2' is implemented (every state with sequence progress is reloaded with none), but its RED fixture waits for M11 | No CS-0 counter can block a cell: a sequence's progress gates only its own flag, which is saved. The fixture lands with the tide and the timers |
+| CS-L12 | The `CS-W` row is one gate-table row over every `worldElements` patch, stages S1-S3 (the built sites' band); later waves widen its stages | The gate table is static; its `find` reads sites.yaml |
+| CS-L13 | `owned_files` moved from `world.py` to `world_source.py` | `world.py` must stay under 250 lines (questCeilings); the two new check lines and the sites step needed the room |
+| CS-L14 | A site's "last chest" is its final non-boss chest (on its deepest map), the boss chest the chest behind the boss | Plan 5 rule 2; `siteTreasure.test.ts` re-derives both in sites.yaml map order |
+| CS-L15 | Every boss is a cell-triggered scripted encounter on the one cell every path to its boss chest crosses (a passage, a gap, a plank bridge) | Classic bosses cannot be walked round; the solver reaches the boss flag there |
+| CS-L16 | A `setFlag` lever shows `onText` on its pull (else `text`); `MapSequence` gained `text`, the lines shown when it completes | Feedback for the lever and the plate; the plan names `onText` only for toggles |
+| CS-L17 | The compiler accepts M2's inspect keys (`map_checks.INSPECT_KEYS`) and passes `sequences` through (`build_hooks.passthrough`) | Needed by the site maps; the compiler closure changed, so the world compile repainted every chunk once |
+| CS-L18 | The tower uses the shared `tower_icon` (2x3) as its placeholder, not a 3x4 icon | The 3x4 `beacon_tower` is in the art pack (`~/temp/ff-game/cs1_art_pack/README.md`); the placement keeps room for it |
+| CS-L19 | `overworldLayout.test.ts` OW-2 (every act-1 world door has one walkable non-warp neighbour) covers act 1's own doors; the site doors keep the `sites` line's rules | The crypt stair stands in the tomb's three-cell nook between its road end and its flowers (both pins). The tower, the cove mouth and the den keep one way in anyway (a boulder or a bush beside the door) |
+| CS-L20 | The bestiary lists the site maps after the main game's (`bestiaryHabitats.habitatMapIds`) | The manifest is alphabetical and every site id starts `a1-`; an enemy's first habitat (its bestiary backdrop) stays the main game's place |
+| CS-L21 | Proof (c)'s DEADGATE check does not count a `worldElements` flag as dead | It is set inside its site map, which the verifier skips; the solver proves the lever reachable and the CS-W row proves the world with the flag set |
+
+### CS-0/CS-1 result
+
+- Sites 1-4 built: 11 maps, 24 chests (6, 5, 7, 6), four world doors and one town door; `npm run sites`: every site
+  OK (4,029, 3,060, 7,428 and 2,224 states).
+- World: land 33,005 -> 33,017 (the islet); every `world.py` line OK, `sites` and `sites_basins` included; the
+  compile (the compiler closure changed: every chunk repainted, 10 chunk files changed) is deterministic
+  (`--check-determinism --changed` fell back to the full check: 11 min 42 s) and the Mode 7 atlas too.
+- Verifier: `npm run quest -- --strict` OK in 2 min 49 s; proof (c) 894,638 states (mainline 894,110: +528, the
+  islet's own walking component and its airship landing, as 4.2 item 4 predicts for wave 1). `npm run travel` 80 rows
+  in window; `npm run grind-fit -- --check docs/steps_ff1_base.json` OK (sites are off the witness path).
+- `npm run quest -- --strict --mutate --jobs 4`: OK, 125 jobs on 4 workers, wall 2,094 s (37 min 54 s, shared with
+  the determinism check), cache stored 82a6a10eb3f1; the `CS-W` row (the causeway forced on) holds: no proof changes.
+- `npm run build` and `npm run test:fast` (576 files, 13,795 tests) pass.

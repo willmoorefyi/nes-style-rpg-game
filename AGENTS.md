@@ -819,6 +819,46 @@ end-of-pass findings report.
   route or an enemy reward, re-fit the stages it touches and log any stage left at the grind floor 1.0 or outside its
   window (the balance-guardrails rule under Test Patterns).
 
+### Classic sites (pass CS, `docs/CLASSIC_SITES_PLAN.md`)
+
+28 optional Classic dungeons from the Remix atlas (`docs/REMIX_ATLAS_PLAN.md`), built in waves by region; the plan's
+"CS-0/CS-1 implementation log" records the build's decisions.
+- **Data.** `assets/data/sites.yaml` is the one source (D-CS3): the treasure bands, and per site its maps (each with a
+  band), every door (`kind: world | town`, the entrance its way out arrives at, `reachNeeds`), `worldElements` (a site
+  patch on a non-site map, with its `pocket`), `needs`, `shortcuts`, the boss flag, the chest count, the Remix anchors
+  (named entrances `cs<nn>_anchor_<role>`) and `tableExceptions`. Validated by `src/core/schemaValidationSites.ts`.
+- **Ids (D-CS2).** Site `cs<nn>`; map ids `<rp>-<slug>[-bN | -Nf | -N]` (`rp` in a1 elf ert fir ord wat wnd, never a
+  stage or town glob); flags `CS<nn>_<NAME>` / `CHEST_CS<nn>_<NAME>` (`GameFlags.SITE_FLAG`, known to `isKnownFlag`),
+  the boss `CS<nn>_BOSS`; a site map sets only its own site's flags and gives no key or verifier-read item (D-CS21).
+- **Mechanics** (pure rules in `src/systems/fieldRulesSites.ts`, scene side `src/scenes/exploration/FieldSites.ts`,
+  types `src/types/sites.ts`, allowed on site maps only, D-CS18): M1 gold chests (`MapNPC.chestGold`, `goldFoundText`),
+  M2 levers on inspect cells (`setFlag | clearFlag | toggleFlag`, `requiredFlag`, `blockedText`, `onText`, `offText`,
+  `once`; `GameFlags.delete`), M3 plates and ordered stones (`MapData.sequences`, progress in memory), M4 one-way drops
+  and M8 same-map transitions (layout only), M13 a world patch set from inside a site (the beacon causeway). Later
+  waves add their mechanics at their start (D-CS7).
+- **Verifier scope (plan 4).** `src/progression/questSites.ts` loads sites.yaml (in the mutation-cache fingerprint);
+  `buildQuestWorld` leaves the site maps out of `QuestWorld.maps` (they are `siteMaps`), so a door into one is a dead
+  end. Each `worldElements` entry is a `CS-W` row (questMutateRows.ts, inverted polarity: forced on, a new failure
+  fails the run); `questMutateGeneric.siteExcuse` is the excuse rule. Tests: `tests/progression/siteScope.test.ts`.
+- **The solver.** `src/sites/siteSolver.ts` (outside the verifier's closure; loader `siteLoad.ts`), `npm run sites`:
+  S1 every chest, boss and anchor from each door, S2 / S2' a way out (no EXIT spell) from every state and from its
+  reload, S3 transitions, S4 every site flag read is load-bearing or a `shortcut`, S5 floors reach a door. Tests:
+  `tests/sites/` (one per site, plus `siteSolver.test.ts`'s fixtures).
+- **Layouts.** `assets-src/tools/layouts/sites/` (`site_floor.SiteFloor`, `site_loot` the seeded treasure draw,
+  `site_tables` the band pools, `site_ids`, `world_pin`); a site's floor scripts live in its region directory
+  (A1: `a1/crypt_b1.py`, `crypt_b2.py`, `rotting_row.py`, `rotting_row_b1.py`, `lighthouse.py` (three floors),
+  `cove_b1.py`, `cove_b2.py`, `hollow.py`, `hollow_b1.py`, shared `a1/cs_a1_common.py`). A1's world doors, icons, spots,
+  the cove islet and the causeway patch are `a1/world_a1_sites.py` (never `world_a1_pins.py`); Pravoka's ruin is
+  `a1/town_pravoka_row.py`. World checks: `world.py`'s `sites` and `sites_basins` lines (`worldgen/gates_sites.py`,
+  `selftest_sites.py`), TS twin `tests/data/siteWorld.test.ts`. Other tests: `tests/data/sites.test.ts`,
+  `siteTreasure.test.ts`, `siteFlagsItems.test.ts`, `siteTables.test.ts`, `worldPatchBeacon.test.ts`.
+- **Every site map**: `encounterChance` 8 (0 quiet), FF1's five-row table, `canSave`, no `camp`, an `exit`, its door
+  as the ground floor's first transition, an `ff1-travel.yaml` `exempt` row and `chances.maps` entry.
+- **Wave results.** CS-1 (A1, sites 1-4): 11 maps, 24 chests; land 33,017; see the plan's implementation log.
+- Previews (`?mute=1&scenario=...`): `cs0_gold`, `cs0_lever`, `cs0_stones`, `cs0_maze`; `cs_01_crypt`, `cs_01_boss`,
+  `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`.
+  Art pack (placeholders until it arrives): `~/temp/ff-game/cs1_art_pack/README.md`.
+
 ### Town themes (AR-W2)
 
 **The reference for any future town art is `docs/TOWN_THEMES.md` with its concept art in `docs/art/town_themes/<town>/`**
