@@ -13,6 +13,7 @@
     "validate": "npx tsx scripts/validate-content.ts",
     "quest": "NODE_OPTIONS=--max-old-space-size=8192 vite-node scripts/quest-verify.ts",
     "travel": "NODE_OPTIONS=--max-old-space-size=8192 vite-node scripts/travel-report.ts",
+    "sites": "vite-node scripts/sites-solve.ts",
     "grind-fit": "NODE_OPTIONS=--max-old-space-size=8192 vite-node scripts/grind-fit.ts",
     "assets": "python3 -I assets-src/build_assets.py"
   },

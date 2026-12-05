@@ -1,7 +1,7 @@
 import type { EncounterOdds } from '../systems/encounterChance.js';
 import { Container } from 'pixi.js';
-import type { BakedMapArtQuestFields, EncounterZoneQuestFields, MapDataQuestFields, MapNPCQuestFields, RequiredFlagsField,
-  SaveDataQuestFields } from './quest.js';
+import type { BakedMapArtQuestFields, EncounterZoneQuestFields, MapDataQuestFields, MapInspectSiteFields, MapNPCQuestFields,
+  RequiredFlagsField, SaveDataQuestFields } from './quest.js';
 export * from './quest.js';
 import type { AmbientEffect } from './ambient.js'; import type { BakedRoomArt, MapDataRoomFields } from './rooms.js';
 import type { ClassicClassFields, ClassicNpcFields, ClassicSpellFields } from './classic.js';
@@ -354,7 +354,7 @@ export interface MapData extends MapDataQuestFields, EncounterOdds, MapDataRoomF
 }
 
 /** An inspectable map cell; `text` resolves like NPC dialog (plain lines, or conditional entries). */
-export interface MapInspectCell {
+export interface MapInspectCell extends MapInspectSiteFields {
   x: number;
   y: number;
   text: string[] | ConditionalDialog[];

@@ -1,0 +1,119 @@
+/**
+ * Pass CS (docs/CLASSIC_SITES_PLAN.md 3.1, 3.2 G3): the map, NPC and inspect fields of the Classic sites. `MapData`
+ * and `MapNPC` take them through `MapDataQuestFields` / `MapNPCQuestFields` (types/quest.ts); `MapInspectCell`
+ * extends `MapInspectSiteFields` in place (types/index.ts). The fields are allowed only on the maps `sites.yaml`
+ * lists (D-CS18, `schemaValidationSites.ts`). Later waves add their mechanics' fields here (D-CS7).
+ */
+import type { CellXY } from './quest.js';
+
+/** M3: step plates and ordered stones. A plate is a sequence of one cell. */
+export interface MapSequence {
+  id: string;
+  /** The cells in the order they must be stepped on; a wrong one resets the progress. */
+  cells: CellXY[];
+  /** The flag the final cell sets. */
+  flag: string;
+  /** Lines shown when the final cell sets the flag ("Something clicks under your feet."). */
+  text?: string[];
+}
+
+/** The site fields of `MapData` (CS-0: M3's sequences). */
+export interface MapDataSiteFields {
+  sequences?: MapSequence[];
+}
+
+/** The site fields of `MapNPC` (CS-0: M1's gold chests). */
+export interface MapNPCSiteFields {
+  /** M1: a chest of gold (with `chestFlag`, no `chestItem`): the party gains this much gold once. */
+  chestGold?: number;
+}
+
+/** The site fields of an inspect cell (M2: levers and toggles). At most one of `setFlag`, `clearFlag`, `toggleFlag`. */
+export interface MapInspectSiteFields {
+  setFlag?: string;
+  clearFlag?: string;
+  toggleFlag?: string;
+  /** The lever works only while this flag is set; else `blockedText` shows and no flag changes. */
+  requiredFlag?: string;
+  blockedText?: string[];
+  /** A toggle's lines once it is set / cleared (else `text`). */
+  onText?: string[];
+  offText?: string[];
+  /** A second pull shows `text` and changes nothing (a `setFlag` lever that stays down). */
+  once?: boolean;
+}
+
+/** The site-only field names (D-CS18): a map not in `sites.yaml` may carry none of them. */
+export const SITE_MAP_FIELDS = ['sequences'] as const;
+export const SITE_NPC_FIELDS = ['chestGold'] as const;
+export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'blockedText', 'onText',
+  'offText', 'once'] as const;
+
+/** `assets/data/sites.yaml` (D-CS3): one map of a site, with its treasure band. */
+export interface SiteMap {
+  id: string;
+  band: string;
+}
+
+/** A door into a site: a world transition (`kind: world`, on `overworld`) or a town one (`kind: town`). */
+export interface SiteDoor {
+  kind: 'world' | 'town';
+  /** The map the door stands on, and the entrance there that the site's way out arrives at. */
+  map: string;
+  entrance: string;
+  /** The world door's spot (a world door only). */
+  spot?: string;
+  /** The site map and entrance the door leads to. */
+  target: string;
+  targetEntrance: string;
+  /** The site flags the party needs to reach this door from outside (site 3's islet: CS03_BEACON). */
+  reachNeeds?: string[];
+}
+
+/** A site's element on a non-site map (plan 4.2 item 1): forced on, the verifier's proofs must hold. */
+export interface SiteWorldElement {
+  kind: 'patch';
+  id: string;
+  map: string;
+  flag: string;
+  /** The Water cells the element may cut off from the ship lanes (dead-end water). */
+  pocket?: [number, number][];
+}
+
+/** An encounter-table enemy outside its band's tables, with the reason (siteTables.test.ts). */
+export interface SiteTableException {
+  enemy: string;
+  reason: string;
+}
+
+export interface SiteData {
+  id: string;
+  number: number;
+  name: string;
+  region: string;
+  band: string;
+  maps: SiteMap[];
+  doors: SiteDoor[];
+  worldElements?: SiteWorldElement[];
+  needs?: string[];
+  shortcuts?: string[];
+  /** The boss's flag (`CS<nn>_BOSS`). */
+  boss: string;
+  chests: number;
+  /** The named Remix anchor entrances (`cs<nn>_anchor_<role>`, D-CS11), each on one of the site's maps. */
+  anchors?: string[];
+  tableExceptions?: SiteTableException[];
+}
+
+/** A treasure and fight band (plan 5): its stages and caps. */
+export interface SiteBand {
+  stages: string[];
+  gold: [number, number];
+  gearCap: number;
+  consumableCap: number;
+}
+
+export interface SitesData {
+  bands?: Record<string, SiteBand>;
+  sites: SiteData[];
+}

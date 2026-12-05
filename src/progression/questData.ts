@@ -6,11 +6,12 @@
  */
 import { join } from 'node:path';
 import { validateQuestData } from '../core/schemaValidationQuest.js';
-import type { MapData, QuestData, QuestStage } from '../types/index.js';
+import type { MapData, QuestData, QuestStage, SitesData } from '../types/index.js';
 import type { QuestPlace } from './questTypes.js';
 import { loadMaps } from './questMaps.js';
 import { InputLog, type InputRecord } from './questInputs.js';
 import { resolveQuestPlaces } from './questSpots.js';
+import { loadSites, siteMapIds } from './questSites.js';
 
 /** The cutscene step fields the model reads (CutsceneManager's step, as plain data). */
 export interface QuestCutStep {
@@ -51,6 +52,8 @@ export interface QuestWorldInput {
   start?: QuestStart;
   /** The world map's id: a place there counts as "back on the world map" for proof (c). */
   worldMap?: string;
+  /** Pass CS (docs/CLASSIC_SITES_PLAN.md 4.1): sites.yaml; its maps are left out of `maps`. */
+  sites?: SitesData;
 }
 
 /** Why a stage is optional: declared in quest.yaml, or derived (off the goal's `after` closure, only optional stages
@@ -75,6 +78,9 @@ export interface QuestWorld {
   missingMaps: string[];
   /** The files `loadQuestWorld` read or probed (docs/TEST_SPEED_PLAN.md 3); absent for a world built in memory. */
   inputs?: readonly InputRecord[];
+  /** Pass CS: sites.yaml, and the site maps skipped (plan 4.1: never in `maps`). */
+  sites: SitesData;
+  siteMaps: ReadonlyMap<string, MapData>;
 }
 
 /**
@@ -169,7 +175,10 @@ function referencedMaps(maps: ReadonlyMap<string, MapData>, cutscenes: ReadonlyM
 
 /** The verifier's world from parsed data (pure). */
 export function buildQuestWorld(input: QuestWorldInput): QuestWorld {
-  const maps = new Map(input.maps.map((m) => [m.id, m]));
+  const sites = input.sites ?? { sites: [] };
+  const skip = siteMapIds(sites);                // pass CS 4.1: the verifier never walks a site map
+  const maps = new Map(input.maps.filter((m) => !skip.has(m.id)).map((m) => [m.id, m]));
+  const siteMaps = new Map(input.maps.filter((m) => skip.has(m.id)).map((m) => [m.id, m]));
   const quest = resolveQuestPlaces(validateQuestData(input.quest), maps);
   for (const g of quest.exploreTour ?? []) {   // pass S1 (D-S5): every exploreTour glob names a map
     if (![...maps.keys()].some((id) => globMatch(id, g))) throw new Error(`quest.exploreTour: ${g} matches no map`);
@@ -186,7 +195,7 @@ export function buildQuestWorld(input: QuestWorldInput): QuestWorld {
   const stages = new Map(quest.stages.map((s) => [s.id, s]));
   const goalStage = quest.stages.find((s) => s.grants.flags.includes(quest.goal))?.id ?? null;
   const start = input.start ?? NEW_GAME_START;
-  const missingMaps = [...referencedMaps(maps, cutscenes)].filter((id) => !maps.has(id)).sort();
+  const missingMaps = [...referencedMaps(maps, cutscenes)].filter((id) => !maps.has(id) && !skip.has(id)).sort();
   return {
     quest, maps, cutscenes, keyItems, consumed,
     start: resolveStart(start, maps),
@@ -195,7 +204,7 @@ export function buildQuestWorld(input: QuestWorldInput): QuestWorld {
     worldMap: input.worldMap ?? 'overworld',
     stages, goalStage,
     optional: optionalStages(stages, goalStage),
-    missingMaps,
+    missingMaps, sites, siteMaps,
   };
 }
 
@@ -224,6 +233,7 @@ export function loadQuestWorld(opts: LoadOptions = {}): QuestWorld {
     items: (log.read(join(data, 'items.yaml')) as QuestItemRecord[]) ?? [],
     start: opts.start,
     worldMap: opts.worldMap,
+    sites: loadSites(root, log),
   });
   return { ...world, inputs: log.records() };
 }

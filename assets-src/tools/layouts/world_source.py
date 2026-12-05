@@ -17,7 +17,10 @@ import yaml
 from a1 import world_a1_pins as P
 from world_specs import later_doors as LD
 from world_specs import today_doors as TD
+from world_api import REGIONS
+from worldgen import owners
 from worldgen import spec as S
+from worldgen import gates as G
 from worldgen.gates import BLOCK
 from worldgen.geom import components, flood
 
@@ -172,3 +175,13 @@ def write(g: np.ndarray, doc: dict, path: Path = OUT) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(f"# {line}\n" for line in HEADER.strip().split("\n")) + body)
     return path
+
+
+def owned_files(meta: dict, doc: dict, r: str) -> list[str]:
+    """`world.py --owned-chunks <r>`: the chunk files of r's raster (what `build_map.py --region r` writes, besides the
+    chunks whose digests changed), row-major, then the patch overlays whose first cell r owns."""
+    out = []
+    for cx, cy in owners.owned_chunks(meta["region"], REGIONS.index(r)):
+        out += [f"assets/maps/ai/overworld/below_{cy}_{cx}.png", f"assets/maps/ai/overworld/above_{cy}_{cx}.png"]
+    return out + [f"assets/maps/ai/overworld/patch_{p['id']}.png" for p in doc["patches"]
+                  if G.owner(meta, *p["cells"][0]) == r]

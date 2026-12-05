@@ -5,6 +5,8 @@
  * implement them (W1-A vehicles and save, W1-B NPC and field rules, W1-C1 / W1-C2 the compiler, W1-H the verifier).
  */
 import type { VehicleType } from './index.js';
+import type { MapDataSiteFields, MapNPCSiteFields } from './sites.js';
+export * from './sites.js';
 
 /** A cell as [x, y]. */
 export type CellXY = [number, number];
@@ -91,7 +93,7 @@ export interface MapSpot {
 }
 
 /** The fields pass W adds to `MapData`. */
-export interface MapDataQuestFields {
+export interface MapDataQuestFields extends MapDataSiteFields {
   docks?: Dock[];
   patches?: MapPatch[];
   hazards?: Hazard[];
@@ -102,7 +104,7 @@ export interface MapDataQuestFields {
 }
 
 /** The fields pass W adds to `MapNPC` (trades GAP-3, tint, class upgrade GAP-8, takeGold GAP-15, clinic GAP-16). */
-export interface MapNPCQuestFields {
+export interface MapNPCQuestFields extends MapNPCSiteFields {
   /** Item the trade needs (`npcOutcome`). */
   requiredItem?: string;
   /** The trade takes `requiredItem` when true. */
