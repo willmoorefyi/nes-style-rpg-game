@@ -436,8 +436,10 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
     canoe's 0.5 rate counted, so `fir_rivers` is capped at 0.75); `canoe_gates`: neither site on foot from any start,
     both by foot+canoe, `fir_ice` not without its dock.
   - **Mount Duergar (R3).** The dwarves `ert_dwarf` moved north of the canal into the mainland's west lobe
-    (100, 121); its Aldi dock `ert_dwarf` moved too (106, 121). `duergar_range` (x about 108-114, y 96-117, the north
-    coast to the Aldi) walls the lobe off from Matoya on foot and canoe; `duergar_south` proves the lobe and the keep
+    (door (92, 114), spot `ert_s_dwarf` (92, 115)); its Aldi dock `ert_dwarf` is the harbour east of it (canonical
+    berth (96, 114), berths (97, 114), (98, 115), (96, 116), (97, 116), the bay's mouth east; PT3-W4). `duergar_range`
+    (a massif since PT3-W3 on the centreline x about 109-112, y 95-122, `earth.DUERGAR_RANGE`, the north coast to the
+    Aldi) walls the lobe off from Matoya on foot and canoe; `duergar_south` proves the lobe and the keep
     apart with the canal patch off. The old south isthmus is empty EARTH land; its cove is closed. S4's and S10's dock
     `nonLoadBearing` entries are gone (both docks are load-bearing); GT-42 proves the range (proof (e)).
   - **Dock audit (R4).** `dock_towns`: each town that needs a dock (no airship by its `bandStage`, its gate not on foot

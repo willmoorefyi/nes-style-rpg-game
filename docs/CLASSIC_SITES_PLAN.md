@@ -1,0 +1,693 @@
+# CS: the Classic sites, 28 optional dungeons from the Remix atlas (plan, rev 3.1)
+
+Base: `mainline` fb06785d. Request: the user, 2026-12-05 ("implement the site cohort now, in Classic first"). Source of the
+sites: `docs/REMIX_ATLAS_PLAN.md` (D-AT1 to D-AT24, the 28 sites of its section 4). Planning only: this document edits no
+game code, data or map, and nothing is committed with it. The atlas plan states what the sites are for. This plan states
+how to build them in Classic mode, so that the same maps later become the stage settings of the Remix side quests.
+
+Rev 2 answered the first Momus review (`~/temp/ff-game/cs_plan_review_r1.md`). Rev 3 answered the second
+(`~/temp/ff-game/cs_plan_review_r2.md`). Rev 3.1 applies the third review's six should-fixes and six nits
+(`~/temp/ff-game/cs_plan_review_r3.md`, verdict OKAY). The answers are in sections 14 ("Rev 2: review response"),
+15 ("Rev 3: review response") and 16 ("Rev 3.1: review response"). The three places where rev 2 departs from the atlas
+(sites 3, 12 and 21) are marked "atlas amendment" and carry a question for the user (Q13 to Q15).
+
+## 0. Summary and success criteria
+
+1. All 28 sites exist as optional Classic dungeons on the one shared world map. Each is reached from a world door (or a
+   town door) with the vehicle its stage band owns, holds fights drawn from the enemies of its band, a plain boss from an
+   existing enemy record, and chests of deterministic, level-appropriate FF1 items and gold.
+2. Classic stays FF1-faithful. No new item, spell, class, shop row or dock. `ff1Shops`, `ff1Manifest`, `obtainability` and
+   `kitSources` stay green. Every new map has an `encounterChance` and an `ff1-travel.yaml` exemption.
+3. The sites are off the witness path of the progression verifier, and nothing a site can set is invisible to it. Site maps
+   are skipped by the verifier. Every site element on a non-site map (the beacon causeway, the town and world doors) is
+   modelled: it is forced on and proofs (a), (b), (c) and (h) must still hold. A new per-site solver proves each site solvable
+   from every one of its doors, from a fresh load and from a reloaded save, with no soft-lock. A site map can set or clear
+   only its own site's `CS` flags and can give no key item or item the main game reads (D-CS21). The state count of
+   `npm run quest -- --strict` is re-measured and logged at every wave and is never a fixed number. The component check of
+   7.2 rule 2 keeps doors and icons from splitting a component, so the count is expected unchanged in waves 2, 3, 4 and 6.
+   Waves 1, 5 and 7 add land with grass (the islet, the stack, the platform and the isle), and each new walking component
+   gets its own airship landing exit (`questExits.ts:44-56`), so they raise the count by design from S17 on and re-baseline it.
+4. Every site carries stable Remix hooks: a site id `cs01` to `cs28`, a flag prefix `CS<nn>_`, a map id prefix and named
+   anchor cells where the Remix tasks will stand.
+5. The world checks hold at every wave: `world.py` exits 0, land stays at or above 33,000 (33,005 at the base, and it only
+   rises), the chunk compile is deterministic, and the Mode 7 atlas is rebuilt.
+6. Seven waves, by region, A1 first. The user plays each wave before the next one starts.
+
+Out of scope (later Remix passes): circuits, guilds, Remix NPCs and tasks, signature-foe unlocks, the mode flag, chapels,
+family tags, the N-wide UI and the quest journal. Art for them is not requested here.
+
+## 1. Baseline (read at fb06785d, re-checked for rev 2)
+
+| Fact | Where | Consequence |
+|------|-------|-------------|
+| Gates, inspect cells, patches, scripted encounters and showIf NPCs are read by `src/systems/fieldRules.ts` (`fieldStep`, `canEnter`, `gateCheck`, `patchedTerrain`, `transitionOpen`, `dueEncounter`). The verifier fires the same functions | `fieldRules.ts`, `fieldRulesNpc.ts` | New mechanics are pure rules in this family, called by the scene and by the solver |
+| A permanent gate with a `flag` and no requirement returns `setFlags`, but `crossFileValidation` refuses a gate with neither `requiredItem` nor a required flag, and accepts only flags that `isKnownFlag` knows | `tests/data/crossFileValidation.test.ts:345-350`, `src/core/GameFlags.ts:57-63` | A step plate does not exist today as a gate. Plates are `sequences` of length 1 (M3). CS flags need G6 |
+| `GameFlags` has `set`, `get`, `has` and no delete. A patch applies only while its flag is set | `src/core/GameFlags.ts:61-93`, `fieldRules.ts:53-61` | A toggle needs `GameFlags.delete` (M2) |
+| `MapInspectCell` is `{x, y, text}`. `inspectAt` returns lines only | `types/index.ts`, `FieldInspect.ts` | A lever needs new fields (M2) |
+| `npcOutcome` gives a chest only when `chestItem && chestFlag`. A gift needs an item or a take. No gold chest exists | `fieldRulesNpc.ts:84-92` | Gold chests (M1). A carried object comes from a lever, not from a chest with no item |
+| Marsh Cave B2 east drops one-way to B3 | `elf/marsh_b1.py` NOTE | Drops need layout only (M4) |
+| `wayOutSearch` is a breadth-first search over open transitions until one targets a world entrance. It runs only for saves that are relocated or revalidated (a v6 save loads as saved) | `worldRevalidate.ts:62-77`, `loadRevalidate.ts:58` | Every site map has a path to an exit. "First transition" is kept only as a cheap invariant (D-CS12) |
+| A same-map transition reloads the map in the scene | `FieldTransition.ts:74` | Lost woods are a site map. No world-map ring (D-CS14) |
+| `MapData.hazards` (damage per step, never below 1 HP) exist | `types/quest.ts` | Gaze corridors are hazard rects with cover outside them |
+| The submarine is an `oxyale` gate plus a transition from Onrac's dry dock | `quest.yaml` S24, WORLD_PLAN 4 | The Galleon follows the same pattern (D-AT19) |
+| The catalog and the generic mutation suite read every loaded map. A stage's `nonLoadBearing` excuses an uncaught element. A dock element has `reads: []`. A patch element reads its flag | `questCatalog.ts:48-74`, `questMutateGeneric.ts:27-37,71-82` | Scope and excuse rules of section 4 |
+| A transition cell is a flood stop in `questPlaces`. With site maps skipped, its door is a dead end | `questPlaces.ts:61-66,121-125` | All doors of a site must share one world component (section 4.2) |
+| Every dock has a harbour (a bay of at least 3x4 Water carved into land). `harbours.test.ts` pins six docks. Land is 33,005 against 33,000 | `worldgen/harbour.py:1-5`, `world_harbours.py:20-27`, `tests/data/harbours.test.ts:46-47` | No new docks (D-CS13) |
+| The buried hull rises at S17: `fir_hull_hatch` has `hideIf: AIRSHIP_RAISED`, and the cutscene says it rises into the open sky | `assets/maps/ai/overworld.yaml:1146-1153`, `cutscenes.yaml:409-424` | Site 12 cannot be inside that hull after S17 (D-CS15) |
+| The Pravoka lighthouse icon stands on rock on W_east's west face with Water on its west side. Its door would be in a wall line | `a1/world_a1_nw.py:38-39,126-131` | The lighthouse is not a world door (D-CS13) |
+| The spot `fir_s_hull` exists (221, 235) | `assets-src/maps/overworld.yaml:1523`, `world_specs/fire.py:124` | New spot names are `*_s_<slug>` with a check against `sites` collisions |
+| Ceilings: `types/index.ts` 441 of 442, `ExplorationScene.ts` 580 of 590, `schemaValidation.ts` 399. `questCeilings` lists explicit files and the region directories | `tests/data/fileCeilings.test.ts:18-19`, `questCeilings.test.ts:21-44` | New fields live in `types/sites.ts` and new files. Every new directory is added to `questCeilings` (G7) |
+| `designNotes.test.ts` checks only the 139 pass W canon rows | `tests/quest/designNotes.test.ts:36-46` | `sites.test.ts` runs the NOTE check on the site maps |
+| Dungeon floor chance is 8/256 in every region constant | layouts | Site floors take 8, quiet maps 0 |
+| Scene flag readers: `MapLoader` (NPC presence), the NPC presence poll (`ExplorationScene.ts:269-282`), the inspect check (`:333`), flag writes on a step (`:479`), cutscene flags (`:239`), `FieldVehicles.ts:79,99,135`, `FieldBankHint.ts:24`, `BattleTrigger`, `PlayerController`/`CollisionMap`, the patch overlay (`BakedMapRenderer.ts:126-130`), `fieldStateOf` | the files named | Derived flags are restricted to the readers of 3.3 (D-CS22) |
+| `flagsSetByMap` lists the flags a map sets: chests, gifts, scripted encounters, cutscene flags | `questCatalog.ts:194-208` | D-CS21 tests site maps with it |
+| Item types are `weapon` (43), `armor` (45), `consumable` (9) and `key` (17). Price 0 or under 10 and not for sale: `masamune`, `dragon_armor`, `excalibur`, `ribbon`. `small_knife` and `staff` (price 5) are shop items | `assets/data/items.yaml` | The treasure rule of section 5 |
+
+## 2. Decisions
+
+| Id | Decision | Reason |
+|----|----------|--------|
+| D-CS1 | Classic only. The maps are built to be the Remix stage settings, so no Classic-only shortcut is taken in a layout. | User, 2026-12-05 |
+| D-CS2 | Ids. Site `cs<nn>`. Map ids `<rp>-<slug>` for one floor and `<rp>-<slug>-b<N>` (below ground), `-<N>f` (towers and castles) or `-<N>` (decks, levels and numbered halls) for several, `<rp>` in `a1 elf ert fir ord wat wnd`. Flags match `^(CHEST_)?CS\d\d_[A-Z0-9_]+$`: `CS<nn>_<NAME>` for mechanics, `CHEST_CS<nn>_<NAME>` for chests, `CS<nn>_BOSS` for the boss. World spots `<prefix>_s_<slug>` with `_airship` or `_landing` suffixes, for world doors and landings only. A town door is a named entrance in the town map, never a spot. A site map id never matches a pass W town glob (`pravoka-*`, `elfheim-*`, `onrac-*` and the like), and a test checks it | Stable names for the Remix passes |
+| D-CS3 | `assets/data/sites.yaml` is the one data source: per site its id, number, name, region, maps (each with its band), every door (`doors`: kind `world` or `town`, its entrance, and `reachNeeds`, the flags the party needs to reach that door), the world elements (`worldElements`, and for a patch its `pocket`: the cells it may cut off from the ship lanes), approach, stage band, `needs` (per site: the flags and items held at the start of the solver beyond the band's grants), `shortcuts` (flags that gate nothing), boss, chest count. The composer, the verifier, the solver, the tests and the Remix overlay read it | One place, like `world-anchors.yaml` |
+| D-CS4 | Treasure is fixed at build time from a seeded band table (section 5) | Reproducible maps, no save field |
+| D-CS5 | The verifier scope has three rules (section 4): site maps are skipped, every site element on a non-site map is forced on and proofs must hold, and all doors of a site share one world component. A per-site solver proves the inside. One optional stage per site is rejected (it puts every site flag into the search state) | Review B1, B2 |
+| D-CS6 | No `SAVE_VERSION` bump. Persistent site state is a flag. Timers, tides, crack marks, sequence progress and herd placement live in memory per map and reset on every map load and save load. The solver proves exits from a fresh load and from a reloaded save (S2') | Review B6 |
+| D-CS7 | Mechanics are built just in time. CS-0 holds the shared groundwork. Each wave starts with its own mechanics tranche | Cheaper |
+| D-CS8 | Bosses are existing enemy records (a formation of one to three). A stat-scaled variant is added to `enemies.yaml` only when no record fits, with a note. All rosters and bosses in 7.1 are placeholders. `site_tables.py` derives each table from the stage tables of the band, with thematic swaps listed in `sites.yaml` as exceptions with reasons (CS-B measures) | Review S8 |
+| D-CS9 | Light beams (Castle Nocturne) and gaze corridors (Basilisk Mire) are layout and flags: toggle levers open a door by `requiredFlags`, and hazard rects have cover outside them. Beam drawing is a later art pass | No beam tracer, no line-of-sight engine |
+| D-CS10 | The hermit's islet (site 18) is a one-room hut with its hermit and one chest | Atlas site 18 |
+| D-CS11 | Remix anchors are named entrances in each map (`cs<nn>_anchor_<role>`) | No new schema |
+| D-CS12 | Every site map has `canSave: true`, no `camp`, and an `exit` (the EXIT spell works in dungeons, as `marsh-cave-b2.yaml:314`). Every floor has a path to a floor with a world or town door, and the solver checks it without using the EXIT spell. The first transition of the ground floor is its door | `wayOutSearch` (review N1, N2) |
+| D-CS13 | No new docks and no new harbours. Land only rises. **Atlas amendment (Q13):** site 3 has two world doors. The first is a stamped lighthouse tower on shore land beside Pravoka (not rock, outside the wall lines), open from the start. It holds the beacon lever, the lighthouse floors and a stair down to the cove. The second is the cove cave mouth on a small islet that a causeway patch (`CS03_BEACON`, set by the lever) joins to the shore. The existing lighthouse icon stays scenery. Site 21's lagoon is reached on foot along Onrac's coast, in place of by ship to a berth | Review B5, S10 |
+| D-CS14 | Site 26's whiteout is a site map (`wat-hrimfell-approach`, a field of cairns with wrong-turn transitions inside it). No world-map ring | Review S12 |
+| D-CS15 | **Atlas amendment (Q14):** site 12 is the Sand-Keel, a second, older wreck half-buried beside the hull, open from S14 for the whole game. The hull itself rises at S17 as the story says and stays scenery | Review S11 |
+| D-CS16 | Toggles use `GameFlags.delete`. A lever toggles one compartment flag. A compartment with two states has a patch on its flag, so its base terrain is the other state. Patches of different flags may overlap, and the last in the list wins (the existing rule) | Review S2 |
+| D-CS17 | `FieldFlags` (section 3.3) is the one flag view: game flags plus derived flags. Every flag reader in the scene uses it | Review S3 |
+| D-CS18 | Site-only fields (`chestGold`, inspect effects, `sequences`, `conveyors`, `slick`, `gusts`, `cracks`, `dark`, `timers`, `tide`, `placements`) are allowed only on maps listed in `sites.yaml`. A validator rule and a RED test enforce it | Review S7 |
+| D-CS19 | Site 10 has a hatch in each of Melmond's two ruined houses, both leading to `ert-undercroft-b1`, as the atlas says (cellars under both ruins) | Review N8 |
+| D-CS20 | Floor counts follow the atlas rows. Where a row is below D-AT7's tier counts, 7.3 lists the exception and the reason. Sites 20, 21 and 27 grow to four maps each to meet tier 3 | Review S14 |
+| D-CS21 | A site map sets or clears only flags matching `SITE_FLAG` **with its own site number** (`CS<nn>_` and `CHEST_CS<nn>_` for site nn, so no site depends on another's flags), and gives (chest, gift, guard, cutscene `give_item`) no item of `type: key` and no item in `catalog.readItems`. `flagsSetByMap`, the inspect and sequence effects, `clearFlag` and `toggleFlag` targets and cutscene flags of every site map are tested, with RED fixtures (`CANAL_OPEN` set by a lever, a key-item gift) | Review N-B2: the verifier cannot see a site map |
+| D-CS22 | A derived flag (`tide.highFlag`, `timers[].litFlag`) and a timer `startFlag` may appear only in patches, gates, transitions, `dark.lightFlag` and inspect `requiredFlag`, never in `showIf`, `hideIf`, cutscene conditions, vehicles or battle code. A validator rule and a RED test enforce it | Review S2: the scene readers outside 3.3 never see derived flags |
+
+## 3. Engine mechanics (tranche CS-0 and the wave tranches)
+
+Rule path for every row: a pure function in `src/systems/fieldRulesSites.ts` (new, listed in `questCeilings`), called by the
+scene and by the solver. State comes in as `FieldState` plus the in-memory inputs of D-CS6. The verifier's witness search
+never reaches these rules, because site maps are skipped. A row marked "exists" needs only layout and a test.
+
+### 3.1 The mechanics
+
+| # | Mechanic | Today | Spec and home | Save | Tests and preview | First wave |
+|---|----------|-------|---------------|------|-------------------|------------|
+| M1 | Gold chests | New | `MapNPC.chestGold: number` beside `chestFlag` (type in `types/sites.ts`). `npcOutcome` returns `gold` when `chestGold && chestFlag`. `FieldNpcActions` adds it and shows the line from `goldFoundText` in `pickupText.ts`. Opened chests say "Already opened." as today | flag | `tests/systems/chestGold.test.ts`. Scenario `cs0_gold` | CS-1 |
+| M2 | Levers and toggles | New | `MapInspectCell` gains `MapInspectSiteFields`: `setFlag`, `clearFlag`, `toggleFlag` (one at most), `requiredFlag`, `blockedText` (lines shown when `requiredFlag` is unmet and no flag changes), `onText` and `offText` (the result lines for a toggle that is now set or cleared, else `text`), and `once` (a second pull shows `text` and changes no flag). `inspectOutcome(map, cell, state) -> {lines, setFlags, clearFlags}` is pure. `GameFlags.delete(key)` is new. `FieldInspect.ts` applies the result. The patch overlay and collision read the flag live, so a pull repaints the map (D-CS16). The source of carried objects: `CS07_TORCH`, `CS09_CHARGES` and the lamps are `setFlag` levers placed at a torch rack, a powder cache and a lamp stand, each with its own text | flags | `tests/systems/inspectOutcome.test.ts`, `tests/core/GameFlagsDelete.test.ts`. Scenario `cs0_lever` | CS-1 |
+| M3 | Step plates and ordered stones | New, built in CS-0 with M1 and M2 (plates are needed by wave 1). (A gate-based plate does not pass `crossFileValidation`) | `MapData.sequences: [{id, cells, flag}]` (a plate is a sequence of length 1), and `sequenceStep(map, progress, cell) -> {progress, setFlags}`. Progress is an in-memory index. A wrong stone resets it to 0. The final stone sets `flag` | flag on success | `tests/systems/sequenceStep.test.ts`. Scenario `cs0_stones` | CS-1 (a plate at site 1), CS-2 (ordered stones, site 6) |
+| M4 | One-way drops | Exists | Layout: a pit transition with no return door. The solver treats it as a one-way edge | none | `tests/sites/oneWay.test.ts` | CS-1 (site 4) |
+| M5 | Forced movement: rails, ice, gusts | New | `MapData.conveyors: [{id, path, requiredFlag?}]`, `slick: rects`, `gusts: [{rects, dir, cells, requiredFlag?}]`. Pure `forcedPath(map, from, dir, state) -> Cell[]`. A rail is boarded by stepping onto `path[0]` in any direction, and runs once to `path[last]` (it does not run back, and the far end has a second conveyor if a return is wanted). Ice: stepping onto a `slick` cell from any side slides in the step's direction until the next cell is blocked or off the slick. A gust: stepping onto a gust rect pushes `cells` cells along `dir`, stopping at a blocked cell. `StepResult.forced` carries the path, and each cell of it is a real step for the rules in order: gates and plates (`sequences`) apply, a hazard cell damages once, a transition cell on the path ends the slide and is taken, a crack cell cracks as a normal step, and **no random encounter rolls during a forced path** (one roll at its end). A scripted encounter cell ends the path and starts the fight. `PlayerController` plays the path with input held off | none | `tests/systems/forcedPath.test.ts`, `tests/entities/playerForced.test.ts`. Scenarios `cs0_rails`, `cs0_ice`, `cs0_gust` | Rails CS-3, ice CS-4, gusts CS-5 |
+| M6 | Water-level and sand-flow compartments | Patches exist. Toggles come with M2 | Layout: one patch per compartment flag (D-CS16). A test proves a map's patches of different flags never strand a chest or the exit in any combination (the solver's flag search covers it) | flags | `tests/sites/patchStates.test.ts`. Scenario `cs0_water` | CS-3 (site 28) |
+| M7 | Dark rooms with a carried light | New | `MapData.dark: {rects or all, lightFlag, radius, radiusUnlit}` and `FieldDark.ts`, an overlay on the pattern of `FieldRooms`. It reads `FieldFlags`. It does not change walking | flag | `tests/scenes/exploration/fieldDark.test.ts`. Scenario `cs0_dark` | CS-2 (site 5) |
+| M8 | Conditional transitions: lost woods, mirage doors | Exists (a transition with `requiredFlag(s)`) | Lost woods: a site map with wrong-turn cells that are transitions to the same map's start entrance (the scene reloads the map, which is cheap for a site map, `FieldTransition.ts:74`). Mirage doors: a transition and a patch on one flag. A spike test in CS-0 proves a same-map transition works in the scene and in the solver | none | `tests/sites/lostWoods.test.ts`. Scenario `cs0_maze` | Woods CS-4, mirage CS-6 |
+| M9 | Cracking floors | New | `MapData.cracks: [{cells, drop: {map, entrance}}]` and `crackStep(map, cell, cracked) -> {cracked, fall?}`. The first step marks the cell and the second falls. The solver models a crack cell as a may-fall edge, so its state does not hold 2^n crack sets. A map has at most 6 crack cells (a test, and sites 17 and 27 are designed within it) | none | `tests/systems/crackStep.test.ts`. Scenario `cs0_crack` | CS-5 (site 17), CS-7 (site 27) |
+| M10 | NPCs that move on map entry | New | `MapNPC.placements: [[x, y], ...]`. The chosen placement is written into the map copy that the rules and `staticNpcAt` see. The choice is a seeded index that advances per entry (`mapEntryCount`, in memory). A placement that equals the hero's loaded cell is skipped for the next one. A static test proves every placement leaves the route open | none | `tests/systems/npcPlacements.test.ts`. Scenario `cs0_herd` | CS-7 (site 27) |
+| M11 | Derived flags: timers and tides | New | `derivedFlags(map, counters) -> Set<string>`. `MapData.tide {period, highFlag}`: high while `floor(steps / period)` is odd. `MapData.timers [{id, startFlag, litFlag, steps}]`: `litFlag` is derived while fewer than `steps` steps have passed since a lever set `startFlag`. `startFlag` is **not** saved. `FieldFlags.set` sends any flag named by a map's `timers[].startFlag` to the per-map counters and never to `gameFlags`, and a test saves after lighting the flame and finds no `startFlag` in the save. A reload clears it and the flame is out. Setting a timer's `startFlag` through `FieldFlags.set` **always resets that timer's counter**, even when the flag is already set, so pulling the brazier again relights the flame. A lever that sets a `startFlag` may not carry `once` (the validator refuses it), and `derivedFlags.test.ts` covers the relight. Counters belong to one map: a flame does not cross floors (D-CS6) | none | `tests/systems/derivedFlags.test.ts`. Scenarios `cs0_tide`, `cs0_flame` | CS-6 |
+| M12 | Linked multi-entrance sites | Exists (Cardia Deep) | Layout: several doors in `later_doors.DOORS` into one hub map, `requiredFlag` on linked transitions, patches on the same flags | flags | `tests/sites/linked.test.ts` | CS-7 (site 22) |
+| M13 | A world patch opened from inside a map | Exists (the canal) | The lever of M2 sets `CS03_BEACON`. The world source gains the causeway patch (water cells to Bridge). The patch is a listed world element: it is forced on in the verifier (section 4.2) and exempt-listed in `fordExempt` | flag | `tests/data/worldPatchBeacon.test.ts` | CS-1 (site 3) |
+| M14 | Locked doors and rooms, inscriptions after a flag, showIf and hideIf NPCs, monster-in-a-box chests, scripted boss encounters | Exist | Layout only | none | Existing tests | CS-1 on |
+
+### 3.2 Groundwork shared by every wave (CS-0)
+
+| Item | Content |
+|------|---------|
+| G1 | `assets/data/sites.yaml`, its validator `src/core/schemaValidationSites.ts`, and the loader and scope helper `src/progression/questSites.ts` (small, inside the verifier's closure and logged in `InputLog`) |
+| G2 | `layouts/sites/`: `site_floor.py` (a `SiteFloor(Room)` like `marsh_common.Floor`), `site_tables.py` (`band_pool(stage)` reads the compiled stage tables), `site_loot.py`, `site_ids.py`, `world_pin.py`. Each at most 250 lines |
+| G3 | The schema additions, in `types/sites.ts` (`MapDataSiteFields`, `MapNPCSiteFields`, `MapInspectSiteFields`). `MapData` and `MapNPC` take them through `MapDataQuestFields` and `MapNPCQuestFields` in `types/quest.ts`. `MapInspectCell` has no such parent, so its `extends` is edited in place at `types/index.ts:357` and the name added to the import on line 6, so the file stays at 441 lines and the validator `schemaValidationSites.ts` (one call line in `schemaValidation.ts`, which is 399 lines and an existing exception) |
+| G4 | `world.py`'s `sites` line, `sites_basins` line and their TS twin `tests/data/siteWorld.test.ts` (section 7.2) |
+| G5 | The solver module (`src/sites/siteSolver.ts`, outside the verifier's closure), `scripts/sites-solve.ts` and `npm run sites` |
+| G6 | `GameFlags.ts`: an exported `SITE_FLAG = /^(CHEST_)?CS\d\d_[A-Z0-9_]+$/` and `isKnownFlag` accepts it. `GameFlags.delete`. `tests/progression/questFlags.test.ts` is checked for a prefix list. Gates on site maps may name CS flags. No data change in `crossFileValidation` is needed, because plates are no longer gates |
+| G7 | `tests/data/questCeilings.test.ts`: `FILES` adds `layouts/sites`, `src/systems/fieldRulesSites.ts`, `src/types/sites.ts`, `src/core/schemaValidationSites.ts`, `src/scenes/exploration/FieldSites.ts`, `FieldDark.ts`, `src/sites/siteSolver.ts` and `scripts/sites-solve.ts` (`src/progression/questSites.ts` is already under `src/progression`). `fileCeilings.test.ts` NEW_FILES lists the new `src` files |
+| G8 | The same-map transition spike of M8 |
+| G9 | AGENTS.md: a "Classic sites (pass CS)" section (sites.yaml, the solver, the new map fields, flag names) in CS-0 and one line per wave result (review N9) |
+
+CS-0 ends when G1 to G9 and M1, M2, M3, M4 and M13 pass their tests, because wave CS-1 needs exactly those. Later mechanics land
+at the start of the wave that needs them (D-CS7).
+
+### 3.3 Flag views and scene wiring (D-CS17)
+
+The scene reads flags in many places (section 1). Derived flags are restricted by D-CS22 to patches, gates, transitions,
+`dark.lightFlag` and inspect `requiredFlag`, so only these readers must see them: `PlayerController` and
+`CollisionMap` (walking), the baked map renderer's patch overlay, `fieldStateOf` (gates and transitions), the inspect check
+(`ExplorationScene.ts:333`) with `FieldInspect` and `FieldNpcActions`, and the flag writes on a step (`:479`). The NPC
+presence poll, cutscene flags, `FieldVehicles`, `FieldBankHint` and battle code keep reading `game.gameFlags`, and the
+validator keeps derived flags out of what they read. `MapLoader`'s NPC presence filter reads only `showIf` and `hideIf`, so it is harmless and stays on `game.gameFlags`. Today each of the first group reads `game.gameFlags` through a
+`hasFlag` closure. `FieldSites.ts` (beside `FieldRooms.ts`, new) owns the per-map counters and
+builds one `FieldFlags` view (`has(f)`, `set(f)`, `delete(f)`, backed by `game.gameFlags` plus `derivedFlags`). The scene
+passes `fieldFlags` to the readers of the first group in place of the closures. `ExplorationScene.ts` gains at most 6 lines (580 of
+590). If it needs more, the wiring moves into `FieldSites.ts` first. A test builds a tide map and asserts that the art
+patch, the collision and the rules agree on every step of a full tide.
+
+## 4. The verifier and the solver (CS-V, inside CS-0)
+
+### 4.1 Scope (site maps)
+
+`sites.yaml` lists each site's map globs. `questCatalog.buildCatalog`, `questMutateGeneric.genericElements`, the place
+expansion and `stageOfMap` skip those maps. `loadMaps` still loads them for schema, assets and the compiler. A transition
+into a site map is not followed by the place expansion. `stageOfMap` needs no change, since site maps match no stage glob
+(D-CS2 tests it).
+
+**What a site map may set (D-CS21).** The skip is safe only if site maps cannot reach the main game's state. A test over
+every site map takes `flagsSetByMap`, the inspect `setFlag`, `clearFlag` and `toggleFlag` targets, the `sequences` flags,
+the cutscene flags (`postVictoryCutscene`, NPC cutscenes) and the boss flags, and requires each to match `SITE_FLAG`. It
+also requires that no chest, gift, guard or cutscene `give_item` gives an item of `type: key` or an item in
+`catalog.readItems`. RED fixtures: a lever that sets `CANAL_OPEN`, a lever that clears a story flag, a hermit that gives a
+key item.
+
+### 4.2 World elements, doors and the excuse rule
+
+1. **Forced on, proofs hold (review B1).** Every element a site puts on a non-site map is listed in `sites.yaml`
+   `worldElements` (the beacon causeway patch, any other CS patch or door flag). For each, the verifier runs proofs (a), (b),
+   (c) and (h) with the element forced on (the mutation machinery already forces patches on). The result must equal the base
+   result. This inverts the mutation polarity: for a CS element a *caught* result (the element opens a shortcut) **fails the
+   run**, and an uncaught result is the pass. It is a new row family `CS-W` in `questMutateRows.ts`. `world.py`'s
+   `sites_basins` line, with each CS patch on and the canal patch off, requires the ship rule below, that the walking
+   components change only by the site's own join, and that `straits` and act 1's Pravoka channel promise hold with the patch on. The causeway is Bridge cells (the ship sails
+   Water only, `fieldRulesVehicles.ts:27`), so it may cut ship lanes. The measurable form: with a CS patch on, the Water
+   cells that a ship reaches from each dock and berth equal the set with the patch off, minus the patch cells and minus the
+   `pocket` set listed for that element in `sites.yaml` (the dead-end water between the shore and the islet). No dock, berth or
+   `straits` lane lies in a `pocket`.
+2. **One world component (review B2, round 2 N-B1, N4).** `sites.yaml` lists every door of a site, world and town. The
+   `sites` line and `siteWorld.test.ts` require all doors of a site to lie in one walking (or walk+canoe) component of the
+   world (or of their town map) **with the site's own `worldElements` on**, for every stage from the band's first stage on.
+   The join is then proved safe by the forced-on `CS-W` row of item 1. Each door is also reachable **with the elements
+   off** except doors that `sites.yaml` marks `reachNeeds: [<flag>]` (site 3's islet door needs `CS03_BEACON`). At least one door
+   of every site is reachable with the elements off, so a site can always be entered. Site 3: the shore tower is open from the
+   start and holds the lever, so the beacon is set from the shore side. Site 10's two Melmond hatches share `melmond`'s
+   component. Cairnmoor's four doors share one.
+3. **The excuse rule (review B3).** `nonLoadBearingFor` excuses an element only when one of these holds: it lies on a site map,
+   it is a transition whose target is a site map (a site door, including a story-flag-gated one), it is listed in
+   `worldElements`, or its reads are non-empty and each matches `SITE_FLAG`. An element with empty reads (a dock) is never
+   excused by the CS rule. A RED fixture proves an ordinary dock removal is not excused, and a second proves a site door with
+   `requiredFlag: CANAL_OPEN` is excused.
+4. **Structure tests, and the state count (reviews S1, round 2 S1).** The fast tier asserts structure: no CS flag in
+   `relevantFlags` or `mapFlags` of a non-site map except `worldElements`, no exit into a site map, no site map in the
+   catalog. Every door and icon of a site is also a flood stop in `questPlaces`. The `sites` line therefore compares the
+   walking (and walk+canoe) component labelling of a map without the site's doors and objects with the labelling with them,
+   ignoring the door and object cells themselves, and requires the two to be equal. It runs for the world and for each town
+   map that gains a hatch. The exact state count (`npm run quest -- --strict`, about 2 minutes) is **re-measured and
+   logged at every wave** and is never a fixed number. It is expected unchanged in waves 2, 3, 4 and 6. Waves 1, 5 and 7
+   add walking components with grass, each of which gets its own airship landing exit (`questExits.ts:44-56`), so they raise
+   it by design and re-baseline it. The wave result states the figure, the witness path and the grind-fit windows.
+5. **Cache.** CS-V changes verifier code, so `--mutate` refills (about 16 minutes), and every wave adds map files, so each
+   merge batch is a cache miss (about 23 minutes for the world tier). Each CS-n-W that adds a world element runs
+   `npm run quest -- --strict --mutate` once (AGENTS.md allows it for elements) and the evidence goes in the wave result.
+
+### 4.3 The solver (`src/sites/siteSolver.ts`, `npm run sites`)
+
+- **Start state.** The ancestors' grants of the band stage, read straight from `quest.yaml` (`ancestorsOf`,
+  `questData.ts:98`), plus the site's `needs` in `sites.yaml` and, for each door, its `reachNeeds` (site 3's islet door: `CS03_BEACON`). Site 19 needs nothing extra, since `oxyale` is a grant of its band stage S23. The
+  solver builds no `QuestModel` (`assumedState` in `questSearch.ts:70` needs a full catalog and place index). No site needs a
+  flag from another site: each dark site has its own lamp lever.
+- **State.** (map, cell, the `SITE_FLAG` flags the site's maps read, the in-memory counters). Chest flags are not state. The
+  counters are reduced to finite ranges: tide steps modulo twice the period, timer steps capped at `steps`, the placement
+  index modulo the number of placements, sequence progress below its length. A site holds at most a few hundred flag states.
+- **Checks.** (S1) every chest, the boss and every anchor cell are reachable from each door whose `reachNeeds` hold. (S2)
+  From every reachable state an exit is reachable without the EXIT spell. (S2') The same for the reloaded version of each
+  state: the same map, cell and flags with counters at their initial values. A reloaded state whose cell the initial
+  counters make blocked must still have a neighbour that leads out. (S3) Every transition names an existing map and
+  entrance. (S4) Each `SITE_FLAG` flag a site map reads is load-bearing for a chest, an anchor, the boss or the way to an
+  exit, or it is listed in `shortcuts`. Other flags a map reads (site 24's `LUFENIAN_LEARNED`, for text only) are outside S4.
+  (S5) Every floor has a path to a floor with a door.
+- **Drops and cracks.** One-way drops are edges. A crack cell is a may-fall edge, not a state bit (M9).
+- **Split.** `questSites.ts` (the loader) is in the mutation-cache fingerprint through the verifier. The solver is not
+  imported by any verifier entry, so a solver edit costs no cache refill.
+- **Tests.** `tests/sites/<site>.test.ts` runs the solver for each site (a second each, in the fast tier). `npm run sites`
+  prints one line per site.
+
+## 5. The treasure rule (Classic)
+
+FF1 items and gold only (D-AT9), fixed at build time (D-CS4).
+
+**Rank.** A gear item's tier is its **shop tier**: the `kitSources` `TOWN_BAND` of the first town whose shop sells it
+(0 Cornelia, 1 Pravoka, 2 Elfheim and Dwarf, 3 Melmond, 4 Crescent, 5 Onrac, 6 Gaia, 7 Lufenia). Price is not used, because it
+ranks badly (`cat_claw` at 65,000 outranks `pro_ring`). A consumable's cap is its price, and consumables stay in the pool.
+**Bars.** The draw never gives an item that is any of: `type: key` (17 items), in `catalog.readItems`, granted by a stage or a
+cutscene `give_item`, or a **unique**: an item that no shop sells (every FF1 chest-only item already sits in a stage chest, and
+`masamune`, `dragon_armor`, `excalibur` and `ribbon` are priceless rarities). So the gear pool is shop gear. `small_knife` and
+`staff` (price 5) are shop items. There is no book or scroll class in `items.yaml` (the types are weapon, armor, consumable
+and key). A test derives the bar list and the tiers from the data, so they are exact.
+
+| Band | Stages | Whole-party level | Gold per gold chest | Gear tier cap (draw: cap or cap - 1. Boss chest: cap + 1) | Consumable cap (price) |
+|------|--------|-------------------|---------------------|-------------------------------|------------------------|
+| B1 | S1-S3 | 2-6 | 60-250 | 1 | 60 |
+| B2 | S4-S6 | 5-13 | 150-600 | 2 | 150 |
+| B3 | S7-S10 | 10-14 | 250-900 | 2 | 150 |
+| B4 | S11-S14 | 13-20 | 500-1,600 | 3 | 400 |
+| B5 | S15-S19 | 21-27 | 900-3,000 | 4 | 1,000 |
+| B6 | S20-S23 | 25-29 | 1,500-5,000 | 5 | 2,000 |
+| B7 | S24-S29 | 27-35 | 2,500-9,000 | 6 | 5,000 |
+
+The boss chest tier is `min(cap + 1, 7)`. Each band's pool is pinned by `siteTreasure.test.ts`: the test lists the item count of
+every tier the band draws from and requires **at least 3 items per tier used**, measured in CS-0 before CS-1 draws a chest. A
+tier with fewer than 3 shop items widens the draw to the tier below it, and the test records which tiers did.
+
+Gold ranges target FF1's chest-gold sizes and are set in CS-B (Q5). **One band per map** (`sites.yaml` `maps[].band`): a
+site that spans two bands gives its upper floors the lower band and its deep floors the higher one (sites 3, 12, 13, 22).
+The draw (`site_loot.py`):
+
+1. The seed is `sha256("CS|<site id>|<chest id>")`, independent of `PYTHONHASHSEED` and script order.
+2. 55 % of chests give gold, 30 % a consumable, 15 % gear. A gear draw takes tier cap or cap - 1 (equal odds). A site's last
+   chest is gear. The boss chest is gear of tier `min(cap + 1, 7)`.
+3. The gear pool of a map's band is the unbarred shop gear of tier cap or cap - 1.
+4. The result is written into the map source as `chestItem` or `chestGold` with its `CHEST_CS<nn>_<NAME>` flag. The layout
+   script prints the table, and a test re-derives it.
+
+| Test | Why it holds |
+|------|--------------|
+| `ff1Shops`, `ff1Manifest` | No shop, item or manifest row changes |
+| `obtainability` | Chests only add sources of existing items |
+| `kitSources` | It reads the chests of stage maps and their ancestors (`kitSources.test.ts:83-90`). Site maps belong to no stage |
+| Price walls (f) and gold bounds (d3) | They read the curve's gold, not chests |
+| New `siteTreasure.test.ts` | Every chest item exists, is in its band pool, is not barred, is reproducible, and is under the count and gold caps |
+
+## 6. The common site recipe
+
+| Part | Rule |
+|------|------|
+| Maps | One script per floor, `layouts/<region>/<slug>[_bN].py`, each using `SiteFloor` and under 250 lines. The script header names the map, the site id and the stage. Each has the NOTE (Concept, Distinct, Topology). `sites.test.ts` runs the same NOTE check as `designNotes.test.ts` on every site map |
+| Size | Tier 1 floors 36x28 to 48x36. Tier 2 48x40 to 64x48. Tier 3 56x48 to 72x56. FF1's own dungeons run 2,900 to 4,700 cells. Exceptions in 7.3 |
+| Kit and art | Existing kits (`temple`, `castle`, `interior`, `town`) with the `ar_` floors by `materials` and AR props through `props_ar_maps.DRESS` (each entry updates `arProps.test.ts`). New props only as section 9 lists |
+| Encounters | `encounterChance: 8` on floors, 0 on quiet halls. A table of five rows (weights 3,2,2,2,1) from `site_tables.py`. Deep floors may be tuned in CS-B (Q7) |
+| Boss | A scripted encounter on the boss cell (or a guarded chest, `MapNPC.guard`), `isBoss: true`, flag `CS<nn>_BOSS`. Run is decided by `BattleTrigger`'s boss rule, as for other bosses. A chest of the boss band's cap plus one stands behind it |
+| Chests | The counts of 7.1 are the rule (about 1 per 400 to 800 cells of floor area, below FF1's density because several floors are corridors). `siteTreasure.test.ts` pins each site's count to its row. Placed at dead ends and behind mechanics, never on a route cell the solver needs |
+| Mechanics | Named in each row. Every mechanic cell has an inspect line that hints at it |
+| Inspect flavour | 3 to 8 inspect cells per map, two lines each, in the repo's plain style, no Remix wording |
+| Remix hooks | `entrances: {cs<nn>_anchor_<role>: [x, y]}` for each role in the atlas section 5 table. No NPC is placed |
+| Exit | Each map has `exit: {map, entrance}` and the ground floor's first transition is its door (D-CS12) |
+| Scenario | `cs_<nn>_<slug>` in `debug-scenarios.yaml`: a field start at the door, a party of the band's level with the stage kit and potions, and `cs_<nn>_boss` before the boss |
+
+## 7. The 28 sites
+
+Regions use the world's own names. "Door" means the world transition or the town transition into the first floor. Approach
+vehicles come from the stage that opens them: on foot (S1), the ship at Pravoka's dock (S2), the canoe and northern docks
+(S14), the airship (S17), the `oxyale` gate (S23, D-AT19). Pins and spots are chosen in each wave's CS-n-W step on the composed
+ground (section 7.2): the hints name a landmark and a direction, not a cell. Fight rosters are **placeholders** (D-CS8): the
+list names a theme. The final tables come from `band_pool(stage)`.
+
+### 7.1 The sites
+
+Chests: count and band. Stages in the atlas order. A door "on rock" is an object notching a wall edge the way `_mouth` does
+(7.2 rule 4).
+
+#### A1 (wave CS-1)
+
+| # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
+|---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
+| 1 | `a1-erdrick-crypt-b1`, `-b2` (44x36, 40x32) | `a1/crypt_b1.py`, `crypt_b2.py` | The tomb east of Cornelia over the east footbridge (act-1 pin, Cornelia-relative (25, -4)). The door is the cell beside the tomb. On foot. Spot `a1_s_crypt` | Undead of the first band (`skeleton`, `zombie`, `ghoul` from act 1's zones, `wolf`). Boss: `ghoul` with two `zombie` | 6, B1 | Levers (M2) open two crypt doors, a plate (M3, length 1). Anchors `cs01_anchor_bard`, `cs01_anchor_warlock` |
+| 2 | `a1-rotting-row` (36x28), `a1-rotting-row-b1` (36x28) | `a1/rotting_row.py`, `rotting_row_b1.py` | In Pravoka town: a ruined house on the south lane (`a1/town_pravoka_row.py`). A town door: the named entrance `pravoka_row` in the `pravoka` map | `gr_imp`, `skeleton`, `wolf`. Boss: `wight` | 5, B1 | A false wall (M2 lever and a patch). Anchor `cs02_anchor_warlock`. Classic shows an empty ruin |
+| 3 | `a1-lighthouse-1f`, `-2f`, `-3f` (36x28 each), `a1-cove-b1`, `-b2` (44x32, 40x30) | `a1/lighthouse.py`, `cove_b1.py`, `cove_b2.py` | **Atlas amendment (Q13).** Two world doors. (1) A stamped beacon tower (a squat signal tower with a brazier, a new `beacon_tower` icon, so two tall lighthouses do not stand in view of the old icon) on shore land beside Pravoka (not rock, outside every wall line and `KEEP_RECTS` mask), open from the start. Spot `a1_s_lighthouse`, entrance an `extra` site. (2) The cove cave mouth on a small islet in the Aldi (about 12 cells of new land) that a causeway of Bridge cells, a patch on `CS03_BEACON`, joins to the shore across a dead-end pocket. The islet's cells enter as an unscaled act-1 shape input **before ownership and zones** (an extra `land` record in `world_specs/a1.py`, kept clear of `CHANNEL` (59, -16, 63, -1) and of `KEEP_RECTS`), so it gets an owner (`a1`) and an `a1` encounter zone (`coverage` holds). The tower and mouth objects are placed by `a1/world_a1_sites.py` through `world.py`'s content step beside `WH.content` (`world.py:65-66`), because `act1_content` drops act-1 objects outside the kept cells (`world_source.py:67-75`) and `world_a1_pins.py` is data. The act-1 promises it keeps are Pravoka's channel, `walks` and `act1`. CS-1-W also settles whether `gates_fords.py` needs the causeway in `fordExempt`. Spot `a1_s_cove`. On foot | `pirate`, `buccaneer`, `sahagin`, `bigeyes`. Boss: `buccaneer` with two `pirate` | 7, B1 | The lever on the top lighthouse floor lights the beacon and sets `CS03_BEACON` (M2, M13). A stair joins the lighthouse base to `cove-b1`. The islet door is a second way in. Anchors `cs03_anchor_dancer`, `cs03_anchor_chest_scroll` |
+| 4 | `a1-howling-hollow` (48x36), `a1-howling-hollow-b1` (40x30) | `a1/hollow.py`, `hollow_b1.py` | A forest den at the forest edge west of Cornelia. On foot. Spot `a1_s_hollow` | Beasts of the first band. Boss: `gr_wolf` with two `wolf` | 6, B1 | One-way drops (M4). Anchor `cs04_anchor_beastmaster` |
+
+#### ELF (wave CS-2)
+
+| # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
+|---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
+| 5 | `elf-royal-barrow-b1`, `-b2`, `-b3` (44x36, 48x38, 44x36) | `elf/barrow_b1.py` to `barrow_b3.py` | A hatch in Elfheim's graveyard (`elf/town_elfheim_barrow.py`). A town door: the named entrance `elfheim_barrow` in the `elfheim` map | Undead of S4-S7. Boss: `mummy` with `wight` | 9, B2 | Dark halls with a carried lamp (M7, lamp lever `CS05_LAMP`). Anchor `cs05_anchor_bard` |
+| 6 | `elf-moonwell` (52x40), `elf-moonwell-b1` (36x28) | `elf/moonwell.py`, `moonwell_b1.py` | A stone ring on the fells south-east of Elfheim. On foot. Spot `elf_s_moonwell` | Forest beasts and stone guardians. Boss: two `gargoyle` | 5, B2 | Ordered stones (M3). Anchor `cs06_anchor_shaman` |
+| 7 | `elf-webwood` (56x44), `elf-webwood-b1` (40x32) | `elf/webwood.py`, `webwood_b1.py` | A thicket in the south-west delta, west of the marsh road. On foot. Spot `elf_s_webwood` | Insects. Boss: `tarantula` with two `black_widow` | 7, B3 | Webs burned: a lever needing `CS07_TORCH` (M2, torch lever at a rack). Anchors `cs07_anchor_apothecary`, `cs07_anchor_beastmaster` |
+| 8 | `elf-gloam-b1`, `-b2`, `-b3` (48x38, 44x34, 40x32) | `elf/gloam_b1.py` to `gloam_b3.py` | A cave mouth at the foot of the cliff behind the Western Keep's crag (on rock, rule 4). On foot. Spot `elf_s_gloam` | Undead and winged things of S6-S9. Boss: `wraith` with two `shadow` | 8, B3 | Shafts and one-way drops (M4). **One mechanic** (the lamp is not used here, review S14). Anchors `cs08_anchor_ninja`, `cs08_anchor_necromancer` |
+
+#### EARTH (wave CS-3)
+
+| # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
+|---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
+| 9 | `ert-deepmine-b1` to `-b4` (56x44, 52x42, 52x42, 48x40) | `earth/deepmine_b1.py` to `deepmine_b4.py` | The mine mouth on the east face of Mount Duergar's lobe (on rock, rule 4), on the road from the dwarf hall. On foot after the ship reaches the dwarf quay. Spot `ert_s_deepmine` | Miners' dead and golems. Boss: `clay_golem` | 12, B4 | Mine-cart rails (M5). Blast levers needing `CS09_CHARGES` (M2, a powder cache lever). Anchors `cs09_anchor_tinker`, `cs09_anchor_ninja`, `cs09_anchor_summoner` |
+| 10 | `ert-undercroft-b1`, `-b2` (44x34, 48x38) | `earth/undercroft_b1.py`, `undercroft_b2.py` | A hatch in **each** of Melmond's two ruined houses (`RUINS`, `earth/town_melmond_undercroft.py`), both into `-b1` (D-CS19). Town doors: the named entrances `melmond_undercroft_a` and `_b` in the `melmond` map, in one component (4.2 item 2) | Plague dead. Boss: `dark_wizard` with two `ghoul` | 8, B4 | Rot mist cleared at fonts (M2, patches). Anchor `cs10_anchor_warlock` |
+| 11 | `ert-basilisk-mire` (60x46), `ert-basilisk-temple` (44x36) | `earth/mire.py`, `mire_temple.py` | A fen south of the giant's tunnel's east mouth. On foot. Spot `ert_s_mire` | Reptiles and gazers. Boss: `basilisk` | 8, B4 | Gaze corridors: hazard rects with cover alcoves (damage 2). Anchors `cs11_anchor_druid`, `cs11_anchor_beastmaster` |
+| 28 | `ert-millrace-b1` to `-b3` (48x38, 52x40, 44x34) | `earth/millrace_b1.py` to `millrace_b3.py` | A culvert in the canal's north bank by Mount Duergar's lobe, beside the dwarf quay. On foot. Spot `ert_s_millrace`. No flag gate | Water and cave things. Boss: two `hyenadon` (Gravemaw) | 8, B4 | Lock gates (M2 toggles, M6). One-way drops (M4). Anchors `cs28_anchor_beastmaster`, `cs28_anchor_dancer` |
+
+#### FIRE (wave CS-4)
+
+| # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
+|---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
+| 12 | `fir-sand-keel-1` to `-3` (48x36, 48x36, 44x34) | `fire/keel_1.py` to `keel_3.py` | **Atlas amendment (Q14).** The Sand-Keel: an older wreck half-buried in the desert beside the hull (stamped icon, door on its flank, open from S14). On foot from the Crescent road. Spot `fir_s_sandkeel` (the spot `fir_s_hull` stays the hull's) | Desert things. Boss: `sand_worm` (the Antlion) | 9, B4 and B5 | Sand-flow rooms: a valve lever (M2 toggle, M6). Anchor `cs12_anchor_aeronaut` |
+| 13 | `fir-mistwood` (64x48), `fir-shadow-glen` (44x34) | `fire/mistwood.py`, `shadow_glen.py` | A wood on the fire continent's forest. On foot, canoe from S14. Spot `fir_s_mistwood` | Woodland beasts. Boss: `weretiger` with two `werewolf` | 8, B4 and B5 | Lost woods (M8) inside the `fir-mistwood` map. Anchors `cs13_anchor_ninja_guild`, `cs13_anchor_dancer` |
+| 14 | `fir-ember-shrine-b1`, `-b2` (52x40, 48x38) | `fire/ember_b1.py`, `ember_b2.py` | A side vent below the volcano, entered from the ground below the rock face (on rock, rule 4). On foot. Spot `fir_s_ember` | Fire things. Boss: `fire_elemental` | 9, B5 | Lava channels switched by sluice levers (M2 toggles, M6). Anchors `cs14_anchor_summoner`, `cs14_anchor_shaman` |
+| 15 | `fir-frost-shrine-b1`, `-b2` (48x38, 44x36) | `fire/frost_b1.py`, `frost_b2.py` | By the Rime Hollow on the Frost Shore tundra. By ship to the existing `fir_ice` dock, then on foot. Spot `fir_s_frost` | Cold things. Boss: `white_dragon` | 8, B5 | Sliding ice floors (M5). Anchor `cs15_anchor_summoner` |
+
+#### ORDEAL (wave CS-5)
+
+| # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
+|---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
+| 16 | `ord-stormspire-1` to `-4` (36x30 each) | `ordeal/stormspire_1.py` to `stormspire_4.py` | A sea stack, new stamped land with a landing meadow `ord_s_stormspire_airship`, at least 4 cells from the seam. Airship only (S17) | Winged things. Boss: `air_elemental` (a placeholder, CS-B) | 10, B5 | Outside ledges and gusts (M5). Anchors `cs16_anchor_summoner`, `cs16_anchor_aeronaut` |
+| 17 | `ord-roc-eyrie-b1`, `-b2` (48x38, 44x36) | `ordeal/eyrie_b1.py`, `eyrie_b2.py` | A nest on the Ordeal range's crag (on rock, rule 4) with a stamped landing meadow `ord_s_eyrie_airship`. Airship only | Winged things. Boss: `wyvern` with `manticore` | 8, B5 | Collapsing nest floors (M9, at most 6 crack cells). Anchors `cs17_anchor_beastmaster`, `cs17_anchor_druid` |
+| 18 | `ord-hermit-hut` (20x16) | `ordeal/hermit_hut.py` | The existing hut on the Cardia hermit's islet (`hermit_hut` icon). Airship only. Spot `ord_s_hermit` | none (quiet) | 1, B5 | A hermit NPC and one chest (D-CS10). Anchor `cs18_anchor_ninja` |
+
+#### WATER (wave CS-6)
+
+| # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
+|---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
+| 19 | `wat-galleon-1` to `-4` (52x38, 52x38, 48x36, 44x34) | `water/galleon_1.py` to `galleon_4.py` | A second transition from Onrac's dry dock behind the same `oxyale` gate as the Sea Shrine. S23 on (D-AT19). A town door | Sea things. Boss: `water_naga` | 12, B6 | Flood and drain compartments (M2 toggles, M6). Anchors `cs19_anchor_beastmaster`, `cs19_anchor_apothecary` |
+| 20 | `wat-lost-oasis`, `-ruin-b1`, `-ruin-b2`, `-vault` (60x46, 48x38, 44x34, 40x30) | `water/oasis.py`, `oasis_b1.py` to `oasis_vault.py` | A desert ruin by the caravan camp (the hike rule keeps airship landings 25 steps away, so the party walks in). On foot. Spot `wat_s_oasis` | Desert things. Boss: `sphinx` | 11, B6 | Mirage doors (M8: a transition and a patch on `CS20_MIRAGE`, set by a lever at the well). Anchors `cs20_anchor_druid`, `cs20_anchor_beastmaster`, `cs20_anchor_ninja` |
+| 21 | `wat-lagoon`, `-grotto-b1`, `-grotto-b2`, `-shrine` (52x40, 44x34, 44x34, 40x30) | `water/lagoon.py`, `lagoon_g1.py` to `lagoon_shrine.py` | **Atlas amendment (Q15).** A hidden lagoon in the cliffs of Onrac's coast, on foot (not by ship). Spot `wat_s_lagoon` | Water things. Boss: `sahagin_prince` with two `sahagin_chief` | 9, B6 | Step-count tides (M11, per map: the tide belongs to `wat-lagoon`). Anchors `cs21_anchor_dancer`, `cs21_anchor_bard` |
+| 26 | `wat-hrimfell-approach`, `-1`, `-2`, `-3` (48x40, 56x44, 52x40, 48x38) and `wat-hrimfell-barrow` (36x30) | `water/hrimfell_approach.py`, `hrimfell_1.py` to `hrimfell_3.py`, `hrimfell_barrow.py` | The snowfield north of Onrac's spine above the waterfall's taiga valley (the hike rule keeps landings 25 steps away, so the party walks in). The door is a cairn at the snowfield's edge into the approach map. On foot. Spot `wat_s_hrimfell` | Cold things. Boss: `ice_gigas` | 13, B6 | Whiteout approach: a site map of cairns with wrong-turn cells (M8). Ice-sealed doors open while a flame burns (M11, per map: the braziers and the doors share `hrimfell-2`). Anchors `cs26_anchor_summoner`, `cs26_anchor_bard`, `cs26_anchor_apothecary` |
+
+#### WIND (wave CS-7)
+
+| # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
+|---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
+| 22 | `wnd-cairnmoor-b1`, `-b2`, `-b3` (hub 52x40, 44x34, 44x34) | `wind/cairnmoor_b1.py` to `cairnmoor_b3.py` | Four small barrow mouths on Gaia's moors, each a world door into the hub `-b1` (M12). All four lie in one walking component. Spots `wnd_s_cairn_1` to `_4` | Undead of S23-S26. Boss: `death_knight` | 11, B6 and B7 | Linked entrances (M12). Anchors `cs22_anchor_necromancer`, `cs22_anchor_warlock` |
+| 23 | `wnd-windworks-1` to `-4` (52x40 each) | `wind/windworks_1.py` to `windworks_4.py` | A derelict sky-dock platform above Gaia (new land) with a landing `wnd_s_windworks_airship`. Airship only | Machines and winged things. Boss: `iron_golem`. (`warmech` stays out) | 12, B7 | Wind turbines turn bridges (M2 toggles, M6). Anchors `cs23_anchor_aeronaut` (two) |
+| 24 | `wnd-star-vaults-b1` to `-b3` (44x34, 48x36, 44x34) | `wind/vaults_b1.py` to `vaults_b3.py` | A stair under Lufenia's observatory (`wind/lufenia_vaults.py`). A town door | Guardians. Boss: `deepeyes` | 10, B7 | Inscriptions: conditional inspect text on `LUFENIAN_LEARNED` (exists). Anchor `cs24_anchor_books` |
+| 25 | `wnd-nocturne-1f` to `-6f` (48x40 each) | `wind/nocturne_1f.py` to `nocturne_6f.py` | A ruined castle on a new northern isle (new land, at least 4 cells from the seam, landing `wnd_s_nocturne_airship`). Airship only | Undead of S26-S29. Boss: `vampire_lord` | 16, B7 | Mirror levers (M2 toggles, `requiredFlags`, D-CS9). Anchor `cs25_anchor_necromancer` |
+| 27 | `wnd-tusk-barrens`, `-cave-b1`, `-cave-b2`, `-calving` (64x50, 48x38, 44x34, 40x30) | `wind/barrens.py`, `barrens_c1.py` to `barrens_calving.py` | The east lobe's taiga by Lufenia, round a frozen lake (landings are 25 steps from Lufenia by the hike rule, so the party walks in). On foot. Spot `wnd_s_barrens` | Cold things. Boss: `hill_gigas` with `sabertooth` | 13, B7 | Thin ice (M9, at most 6 crack cells) drops to the cave. Herd NPCs (M10, in `wnd-tusk-barrens`). Anchors `cs27_anchor_beastmaster`, `cs27_anchor_druid`, `cs27_anchor_shaman` |
+
+Totals at this draft: 85 maps (each floor is a map) and 249 chests. Totals are re-counted in each wave's result.
+
+### 7.2 World placement (every wave)
+
+1. **Pin.** Add the site to `assets/data/sites.yaml`. For A1, add objects, doors, spots and approach to a new
+   `a1/world_a1_sites.py` (Cornelia-relative, unscaled, imported by `world.py`'s content step beside `WH.content` and never added
+   to `P.OBJECTS`, so `tests/quest/a1/a1Pins` and `a1Sites`, which compare act 1 with the frozen pass-W fixtures, are unchanged and
+   run in CS-1-W to confirm. `world_a1_pins.py` is a data module at 204 of 250 lines. Any act-1 land a site needs, such as
+   site 3's islet, is an extra `land` input in `world_specs/a1.py` before ownership). For another region, each world door's entrance is an `extra` site in the region's `sites(region, extra=...)`
+   call (`world_specs/common.py:43-58`), which is scaled by `world_k` and is **never a `world-anchors.yaml` anchor**, so
+   proof (g)'s geography fit does not change. Its spot is a `SpotDef` relative to that entrance (offsets are site-relative and
+   never scaled), and its door is a row of `later_doors.DOORS` (`(entrance, offset, targetMap, targetEntrance)`). The object
+   is placed in a new `<region>/world_sites_cs.py` called by the region's content hook (the `_mouth` pattern). Town doors
+   are named entrances in the town map and need none of this. No new record type is added to `worldgen/bundle.py`, so
+   `scale.FIELDS` needs no entry. `layouts/sites/world_pin.py` picks the nearest cell of the wanted ground to the hint with
+   the `_boulders` rule for open ground, and the rock-door rule below for a rock face.
+2. **The `sites` and `sites_basins` lines** (`worldgen/gates_sites.py`, selftest `worldgen/selftest_sites.py`). `sites`: every
+   door is on its region's land and reachable in its band's mode from the stage's start. "Reachable" for a site on foot in an
+   airship band (20, 21, 26, 27) means that the door's walking component holds a grass landing cell within U 50 steps (the
+   hike cap). All doors of a site share one component with the site's own elements on (4.2 item 2). The component
+   labelling of each affected map is equal with and without the site's doors and objects (4.2 item 4). A site's spot names are unique
+   (the existing `fir_s_hull` is respected). An airship-only door has a grass landing within 12 steps. `sites_basins`:
+   section 4.2 item 1. TS twin: `tests/data/siteWorld.test.ts` over `tests/helpers/worldGrid.ts`.
+3. **Land.** No dock, no harbour. Sites 3, 16, 23 and 25 stamp new land (an islet, a stack, a platform, an isle), so land
+   only rises. Each stamp keeps G-NW1 (no straight coast run over 6), G-NW2 (coast index at least 30) and G-NW3, and sits at
+   least 4 cells from a seam (`wrap`). The wave result states the land figure.
+4. **Rock doors and crag meadows.** A door on rock (sites 8, 9, 14, 17) is a cave-mouth object whose art covers rock cells.
+   Unlike `_mouth` (`world_ordeal_nw.py:96-104`, which writes walkable ground into rock), the site's object writes **no
+   ground** inside a wall line, massif, barrier or gorge-bank mask. The door cell is an existing walkable cell beside the
+   face, outside every mask, and the object's art is drawn over rock. A landing meadow (site 17) is stamped outside the
+   masks. `walls`, `barriers` and `ranges` must print unchanged minimal cuts.
+5. **Hike sites.** Sites 20, 26 and 27 stand near hike sites (the caravan, the waterfall, Lufenia), where NW2's `hikes` rule
+   removes grass landings within 25 steps. Those sites are reached on foot from a landing outside that ring. The doors lie at
+   least 12 steps from any hike site's own cell, and no landing meadow is added for them.
+6. **Checks to watch** (the real `world.py` lines): `world`, `basins`, `docks`, `walls`, `barriers`, `routes`, `north`,
+   `landings`, `straits`, `prewalk`, `act1`, `walks`, `detours`, `pins`, `coverage`, `canoe_gates`, `gorges`, `relations`,
+   `duergar_south`, `hikes`, `dock_towns`, `taiga_share`, `ff1_legs`, `approaches`, `fords`, `ranges`, `berths`, G-NW1 to
+   G-NW3, `land`, `exemptions`, `jogs` and `wrap`. Whether the causeway needs a `fordExempt` entry is settled in CS-1-W against `gates_fords.py`.
+7. **Compile.** `python3 -I assets-src/tools/layouts/world.py`, `python3 -I assets-src/tools/build_map.py overworld` (the
+   world-compile lock, about 4 minutes and 15 GB), `build_map.py --check-determinism --changed overworld`,
+   `mode7_atlas.py --check-determinism overworld`, and `git diff --exit-code assets assets-src/maps` after re-running every
+   layout script. Chunk digest mode repaints only changed chunks (at most 160).
+8. **Pinned counts.** `worldSource.test.ts`'s spot count (53 now) is replaced by 53 plus the world-door spots and landing spots
+   that `sites.yaml` lists (town doors add none), so later waves do not edit a literal. `arProps`, `townLandmarks`, `townThemes` and `townDress` (site 19 edits `onrac`) are
+   updated in the wave that touches them. The pass-W fixtures stay frozen.
+
+### 7.3 Tier exceptions (D-CS20)
+
+| Site | Exception to D-AT7 | Reason |
+|------|--------------------|--------|
+| 3 | Tier 1 has 5 maps and the lighthouse floors are 36x28 | The atlas gives a 3-floor tower and a 2-floor cave. The floors are small and each is simple |
+| 5, 8 | Three floors in S4-S9 | The atlas rows. Each has one mechanic (site 8 lost its lamp) |
+| 18 | One map, no fights | The atlas says a teacher's hut |
+| 20, 21, 27 | Four maps each (rev 1 had two) | Tier 3 needs 4 to 6 |
+
+## 8. Gates and Classic fidelity (every wave)
+
+| Gate | Rule |
+|------|------|
+| `encounterChance` | Each floor 8 and quiet maps 0. `ff1Travel.test.ts` requires it. Deep floors may be tuned in CS-B |
+| `ff1-travel.yaml` | Each site's maps get a `chances.maps` entry and an `exempt:` entry with the reason "CS site cs<nn>". No dungeon row is needed (Cardia Deep has none) |
+| Verifier | `npm run quest -- --strict`: the state count is re-measured and logged every wave, expected unchanged in waves 2, 3, 4 and 6 and raised by design in waves 1, 5 and 7 (4.2 item 4). `npm run sites` passes every built site. `CS-W` rows hold |
+| Grind fit | `npm run grind-fit -- --check docs/steps_ff1_base.json` (each stage within its window). Sites are off the witness path. D-AT17 is a later curve-model change |
+| World | `world.py` exits 0 with the lines of 7.2. Land at or above 33,000 and rising. The compile and determinism checks pass |
+| Treasure | `siteTreasure.test.ts` |
+| Assets | `assetCoverage.test.ts` (only existing NPC sprites), `build_map.py` checks (`no_unreachable_walkable`, `no_static_chokepoints` with reach roots for floors joined by drops) |
+| Files | Every new `.py` under 250 lines (G7 makes `questCeilings` find them). `fileCeilings` for new `src` files |
+| Pins | `sites.test.ts` (NOTE check), `arProps`, `townLandmarks`, `townThemes`, `townDress`, `worldSource` |
+| Saves | No `SAVE_VERSION` change. A save inside any site map loads in place. The solver's S2 and S2' |
+| Docs | AGENTS.md section (G9) updated per wave |
+
+## 9. Waves
+
+Every wave has three tranches, then a playtest.
+
+- **CS-n-M** the wave's mechanics (section 3), with their tests and scenarios.
+- **CS-n-W** world: section 7.2 for the wave's sites. It runs `--mutate` once when it adds a world element (4.2).
+- **CS-n-S** sites: the maps, treasure, bosses, inspect text, scenarios, `sites.yaml`, travel exemptions and tests.
+
+Gate commands at the end of each tranche (AGENTS.md): `npm run build`, `npm run test:fast`, the tests of what was touched,
+`npm run quest -- --strict`, `npm run sites`, `npm run travel`, `npm run grind-fit -- --check docs/steps_ff1_base.json`, and
+for the world the 7.2 compile commands. Per map: `python3 -I assets-src/tools/layouts/<script>.py`, then
+`python3 -I assets-src/tools/build_map.py <map ids>`. An agent does not run `--from-reset`, `test:full` or the full
+determinism check.
+
+Art asks use the user's ChatGPT route: we prepare a pack at `~/temp/ff-game/cs/packs/<wave>/` (prompts, guide sheets, target
+sizes), the user renders, we import with the existing cutters. No AI call is planned. Until the art arrives the maps use
+code-drawn placeholders and existing AR props, so a wave does not wait on art (Q8).
+
+### 9.1 CS-0 and CS-V (before wave 1)
+
+- Scope: G1 to G9, M1, M2, M3, M4, M13 and the M8 spike, the verifier scope and the solver (section 4).
+- Acceptance: `sites.yaml` loads. `chestGold`, inspect effects and `GameFlags.delete` work in the scene and the solver. A test
+  site added and removed leaves the catalog unchanged. `--mutate` reports no new uncaught element, the RED fixtures fail as
+  they should (an ordinary dock, a site door with a story flag). A fixture with a soft-lock fails S2, and a fixture whose
+  reload blocks the hero fails S2'.
+- Scenarios: `cs0_gold`, `cs0_lever`, `cs0_maze`. Add `&mute=1`.
+- Playtest: pull a lever and see the patch repaint, toggle it back, open a gold chest, take a same-map transition.
+- Art: lever, wall switch, a gold chest look (AR props first).
+
+### 9.2 CS-1: A1 (sites 1 to 4)
+
+- Mechanics: M2, M3 (a plate), M4, M13, all built in CS-0. CS-1 starts only after Q13 is answered.
+- Acceptance: sites 1, 3 and 4 are on the world with `sites` passing on foot. Site 3's shore tower is enterable with the patch off and its lever sets the beacon. Site 2 is a door from Pravoka. The causeway patch
+  passes `world.py` with the patch off and on, `sites_basins` and the `CS-W` row (forced on, proofs unchanged). The tomb text
+  and its east-footbridge-only approach (`tests/data/overworldLayout.test.ts`) hold. Land rises by the islet. Each `npm run sites`
+  line is OK.
+- Scenarios: `cs_01_crypt`, `cs_02_row`, `cs_03_cove`, `cs_04_hollow` and `_boss` variants, party level 3 to 6 with the S1 to S3 kit.
+- Playtest: the crypt levers and plate, the false wall, lighting the beacon and crossing the causeway, the lighthouse floors,
+  the hollow's drops and the way up, each boss and chest, contents fit level 3 to 6, a save and load inside each site.
+- Art asks (pack `cs1`): crypt door and lever, a sarcophagus, a false-wall crack, a beacon lamp (unlit and lit), a beacon tower
+  icon (3x4 cells, distinct from the LM4 lighthouse), a causeway tile, crates, a den's hanging bones.
+
+### 9.3 CS-2: ELF (sites 5 to 8)
+
+- Mechanics: M7, M3 (ordered stones), M2 with `requiredFlag`.
+- Acceptance: as 9.2 for four sites. The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
+  unchanged. Site 5's hatch edits the graveyard and `townLandmarks` is updated.
+- Scenarios: `cs_05_barrow`, `cs_06_moonwell`, `cs_07_webwood`, `cs_08_gloam`, `cs0_dark`, `cs0_stones`.
+- Playtest: the lamp lever, a dark hall lit and unlit, the stones in order and out of order, burning webs, the Gloam drops.
+- Art asks (pack `cs2`): a lamp stand, lit stones, a well, web patches, a bier.
+
+### 9.4 CS-3: EARTH (sites 9, 10, 11, 28)
+
+- Mechanics: M5 rails, M6.
+- Acceptance: a rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
+  Melmond's two hatches pass `townLandmarks`. Gaze hazards leave cover reachable.
+- Scenarios: `cs_09_deepmine`, `cs_10_undercroft`, `cs_11_mire`, `cs_28_millrace`, `cs0_rails`, `cs0_water`.
+- Playtest: the cart ride, blasting a tunnel, rot fonts, the gaze corridor, the lock gates, and that S10's walk now has places to fight.
+- Art asks (pack `cs3`): a mine cart and rails, a powder cache, a rot mist overlay, fonts, a basilisk statue, lock gates, a culvert.
+
+### 9.5 CS-4: FIRE (sites 12 to 15)
+
+- Mechanics: M8 lost woods, M5 ice, M2 toggles, M6. CS-4 starts only after Q14 is answered.
+- Acceptance: one right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
+  holds. The Sand-Keel stays open after `AIRSHIP_RAISED` and the hull's story is unchanged. `fir_s_hull` is untouched.
+- Scenarios: `cs_12_sandkeel`, `cs_13_mistwood`, `cs_14_ember`, `cs_15_frost`, `cs0_ice`.
+- Playtest: the valve and sand flow, the maze, sluices, ice slides and escaping a bad slide, entering the Sand-Keel before and after S17.
+- Art asks (pack `cs4`): a half-buried wreck icon, sand-flow tiles and a valve, mist trees, lava channels and sluice gates, an ice slick tile.
+
+### 9.6 CS-5: ORDEAL (sites 16 to 18)
+
+- Mechanics: M5 gusts, M9.
+- Acceptance: two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
+  chest. A crack's drop lands where an exit is reachable (S2 and S2').
+- Scenarios: `cs_16_stormspire`, `cs_17_eyrie`, `cs_18_hermit`, `cs0_gust`, `cs0_crack`.
+- Playtest: the ledge and the gust, nest floors giving way, the hut.
+- Art asks (pack `cs5`): a sea stack icon, a nest icon, gust streaks, a cracked nest tile.
+
+### 9.7 CS-6: WATER (sites 19, 20, 21, 26)
+
+- Mechanics: M11 (tide and flame), M8 mirage doors. CS-6 starts only after Q15 and Q16 are answered (CS-7 after Q16).
+- Acceptance: the Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
+  flame timer opens the doors, and if it goes out (a timeout or a reload) the party can relight at the start brazier. The
+  approach map has a way back to the door from every cell.
+- Scenarios: `cs_19_galleon`, `cs_20_oasis`, `cs_21_lagoon`, `cs_26_hrimfell`, `cs0_tide`, `cs0_flame`.
+- Playtest: flood and drain, mirage doors, the tide by steps, the cairn line, carrying the flame within one floor.
+- Art asks (pack `cs6`): flooded decks and valve wheels, mirage doors, tide pools, snow cairns, a brazier, an ice-sealed door.
+
+### 9.8 CS-7: WIND (sites 22, 23, 24, 25, 27)
+
+- Mechanics: M10, M9 thin ice, M12, mirror toggles.
+- Acceptance: Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
+  the Nocturne isle add land. The Star Vaults inscriptions follow `LUFENIAN_LEARNED`. No herd placement closes the route or
+  covers a loaded hero cell.
+- Scenarios: `cs_22_cairnmoor`, `cs_23_windworks`, `cs_24_vaults`, `cs_25_nocturne`, `cs_27_barrens`, `cs0_herd`.
+- Playtest: linked barrows, turbine bridges, the mirror levers, thin ice and the cave under it, the herd.
+- Art asks (pack `cs7`): a barrow mouth, a turbine and bridge, an observatory vault, mirrors, a mammoth field sprite, a thin-ice tile and its crack.
+
+### 9.9 CS-B: the balance pass
+
+Measure each boss and table with the existing battle simulators (`tests/helpers/battlePolicies.ts`) at the band's party level.
+Bosses sit at about the band's top level (Q6). A trip follows the standing balance-guardrail rule: re-baseline, log, report.
+Deep floors may take a higher chance than 8 if the user asks (Q7). A boss swaps for a closer record if the typical policy's win
+rate falls outside 60 to 95 %.
+
+## 10. Tests
+
+| Tier | Test | What it holds |
+|------|------|---------------|
+| fast | `tests/sites/<site>.test.ts` (28) | The solver result S1 to S5 and S2' for the site, the chest list equals the seeded draw |
+| fast | `tests/data/sites.test.ts` | `sites.yaml` is valid, ids and flags follow D-CS2, doors are listed, the NOTE check on site maps, site-only fields appear only on site maps (D-CS18, with a RED fixture) |
+| fast | `tests/data/siteTreasure.test.ts` | Section 5, and each site's chest count equals its 7.1 row |
+| fast | `tests/data/siteFlagsItems.test.ts` | D-CS21 and D-CS22 with their RED fixtures: only `SITE_FLAG` flags set or cleared, no key or `readItems` item given, derived flags only in allowed readers |
+| fast | `tests/data/siteTables.test.ts` | Every table enemy is in a zone or floor table of a stage of the site's band, or is a listed exception with a reason |
+| fast | `tests/data/siteWorld.test.ts` | The `sites` and `sites_basins` twin, per wave |
+| fast | `tests/progression/siteScope.test.ts` | Structure of 4.2 item 4, the excuse rule and its RED fixtures |
+| fast | Mechanic tests of section 3 and `tests/scenes/siteScenarios.test.ts` | One file per M row, every `cs_*` scenario starts on its cell |
+| world tier | `questMutateWorld` | Re-runs through the cache after CS-V. The integrator runs it |
+
+## 11. Merge batches and worktrees
+
+Work in worktrees under `ff-game/.claude/worktrees/`. One branch per wave (`cs-1` to `cs-7`) and one for CS-0, cut from
+`mainline`. The integrator merges each as a batch on `int-cs<n>`: merge, re-run `world.py` and the layouts, full-compile the
+world if it changed, `build_map.py --check-determinism --changed --base <batch base> overworld`,
+`mode7_atlas.py --check-determinism overworld`, `git diff --exit-code assets assets-src/maps`, `npm run build`,
+`npm run test:fast`, `npm run quest -- --strict --mutate --jobs 6`, `npm run quest -- --strict --only c --from-reset`,
+`npm run test:full`, then fast-forward `mainline` and move the main checkout. Every wave is a mutation-cache miss (about 23
+minutes for the world tier). A wave that fails is dropped from the batch.
+
+## 12. Risks
+
+| # | Risk | Plan |
+|---|------|------|
+| R1 | A site flag or element reaches the verifier unmodelled | Section 4: scope, forced-on `CS-W` rows, one-component doors, the excuse rule with RED fixtures |
+| R2 | Land sits 5 above its floor | No docks. Stamps only add land. The `land` line runs at every wave |
+| R3 | Seven world compiles and seven cache misses | Chunk digest mode, one compile per wave, the integrator's batch rules |
+| R4 | Pinned counts and notes fail in several tests per wave | Each tranche updates its pins in the same commit |
+| R5 | A drop, crack, tide or timer soft-locks a fresh load or a reloaded save | S2 and S2' over the counters |
+| R6 | Sites make the main bosses easy | Optional. Caps by band. Reported in CS-B |
+| R7 | A same-map transition fails in the scene | The CS-0 spike decides. The fallback is a two-map maze |
+| R8 | Derived flags disagree between art, collision and rules | `FieldFlags` (3.3) and its tide test |
+| R9 | Art load | Placeholders first, a pack per wave |
+| R10 | Treasure beats a kit's found gear | `kitSources` reads stage maps only. `siteTreasure.test.ts` caps rank |
+| R11 | Edits to Pravoka, Elfheim, Melmond, Lufenia and Onrac maps disturb pinned town tests | A small helper file per town. The tests change with the wave |
+| R12 | Boss records do not match the band | CS-B measures and swaps |
+| R13 | The three atlas amendments (sites 3, 12, 21) change settled content | Q13 to Q15. Each has a default and costs nothing to reverse before CS-1 |
+
+## 13. Open questions for the user
+
+Answers 1 to 16 were accepted by the user on 2026-12-05 as recommended.
+
+| # | Question | Answer | Status |
+|---|----------|--------------------|--------|
+| Q1 | Treasure is build-time seeded (D-CS4) in place of runtime random | Yes | Accepted (user, 2026-12-05) |
+| Q2 | `sites.yaml` plus a per-site solver (D-CS5) in place of one optional stage per site | Yes | Accepted (user, 2026-12-05) |
+| Q3 | Site 18 is a hut with one chest and no fights (D-CS10) | Yes | Accepted (user, 2026-12-05) |
+| Q4 | Mirror beams and gaze corridors are layout and flags in Classic (D-CS9) | Yes | Accepted (user, 2026-12-05) |
+| Q5 | Gold chest sizes follow FF1's own chest gold | Yes | Accepted (user, 2026-12-05) |
+| Q6 | Site bosses sit at about the band's top level | Yes | Accepted (user, 2026-12-05) |
+| Q7 | Encounter chance is 8/256 on site floors, and deep floors are tunable in the balance pass | Yes | Accepted (user, 2026-12-05) |
+| Q8 | Each wave ships with placeholder art, and the pack art follows | Yes | Accepted (user, 2026-12-05) |
+| Q9 | Plain Classic text, no Remix hints | Yes | Accepted (user, 2026-12-05) |
+| Q10 | The Galleon's door is a second transition from Onrac's dry dock behind the `oxyale` gate | Yes | Accepted (user, 2026-12-05) |
+| Q11 | Waves follow the atlas order inside a region | Yes | Accepted (user, 2026-12-05) |
+| Q12 | A recorded autowalk regression from the solver's path comes later | Yes | Accepted (user, 2026-12-05) |
+| Q13 | **New. Entry condition of CS-1.** Site 3: with no new docks possible, the site has a shore tower holding the lever and an islet cove joined by a beacon causeway. The existing lighthouse icon stays scenery. Accept this change from "reef passage by ship"? | Yes. The alternative is a new harbour (7 docks, the harbours test, about 20 cells of land added first) | Accepted (user, 2026-12-05) |
+| Q14 | **New. Entry condition of CS-4.** Site 12: the hull rises at S17, so the site is the Sand-Keel, a second wreck beside it, open from S14. Accept? | Yes. The alternative is closing the site at S17, which breaks D-AT4 | Accepted (user, 2026-12-05) |
+| Q15 | **New. Entry condition of CS-6.** Site 21: the lagoon is reached on foot along Onrac's coast, in place of by ship to a berth. Accept? | Yes | Accepted (user, 2026-12-05) |
+| Q16 | **New. Entry condition of CS-6 (sites 20, 21) and CS-7 (site 27).** Sites 20, 21 and 27 grow to four maps each to meet tier 3 (D-CS20). Accept the extra maps, or lower the tier? | Accept | Accepted (user, 2026-12-05) |
+
+## 14. Rev 2: review response
+
+Each finding was checked against the code before the fix. Every blocking finding was confirmed. Rev 2 rebuts only part of
+one finding (S8, the `ghoul` row) and part of one nit (N1, the rule is kept).
+
+| Id | Fix or rebuttal | Plan section |
+|----|-----------------|--------------|
+| B1 | Confirmed (`questMutateGeneric.ts:34`, `questCatalog.ts:72`). Fix: every CS element on a non-site map is forced on and proofs (a), (b), (c), (h) must hold. A caught CS element fails the run (`CS-W` rows). New `sites_basins` line with the beacon on and the canal off | 4.2 items 1, 7.2 item 2, 9.2 |
+| B2 | Confirmed (`questPlaces.ts:61-66`). Fix: `sites.yaml` lists every door. `sites` line and `siteWorld.test.ts` require one world component per band stage. Site 3 has one world door | D-CS3, 4.2 item 2, 7.2 |
+| B3 | Confirmed (`questMutateGeneric.ts:35-37`). Fix: a four-way excuse rule (site map, door into a site map, `worldElements`, non-empty CS reads). RED fixtures for a dock and a story-flag site door | 4.2 item 3, 9.1, 10 |
+| B4 | Confirmed (`crossFileValidation.test.ts:345-350`, `GameFlags.ts:57-63`). Fix: G6 adds the `SITE_FLAG` regex to `isKnownFlag`. Gate-based plates are dropped: plates are `sequences` of length 1. The baseline row is corrected. No data change in the test | 1, 3.1 M3, 3.2 G6 |
+| B5 | Confirmed (`harbour.py:1-5`, `harbours.test.ts:46-47`). Fix: no new docks. Site 3 is an islet with a causeway patch, site 21 is reached on foot. Land only rises through stamps. Asked as Q13 and Q15 | D-CS13, 7.1, 7.2 item 3 |
+| B6 | Confirmed (D-CS6 and D-CS12 vs the solver). Fix: S2' over reloaded states, per-map counters, the herd skips the hero's cell, `startFlag` is not saved, Hrimfell's flame and doors share `hrimfell-2` | 3.1 M10 M11, 4.3, 7.1 sites 21 and 26 |
+| S1 | Confirmed (`questExits.ts:44-56`, count only in AGENTS.md). Fix: structure tests in the fast tier, the exact count as a tranche gate, re-baselined by waves that add ground | 0 item 3, 4.2 item 4, 8 |
+| S2 | Confirmed (`GameFlags.ts:61-93`). Fix: `GameFlags.delete`, toggles by flag, one patch per compartment flag | D-CS16, 3.1 M2 M6 |
+| S3 | Confirmed (`MapLoader.ts:71-82`, `PlayerController.ts:156`, `BakedMapRenderer.ts:126-130`). Fix: `FieldFlags` and `FieldSites.ts`, with a tide agreement test | D-CS17, 3.3 |
+| S4 | Confirmed (`fileCeilings.test.ts:18-19`, `questCeilings.test.ts:21-44`). Fix: site fields in `types/sites.ts` extended by `quest.ts` with in-place import edits (index.ts stays 441), `schemaValidationSites.ts`, `FieldSites.ts`, G7 adds the files to `questCeilings` and `fileCeilings` | 3.2 G3 G7, 3.3 |
+| S5 | Confirmed. Fix: M2 field names and behaviour, M5 per-cell rules, boarding and no rolls during a path, M9 may-fall edge and a 6-cell cap, M10 map-copy write, M11 `startFlag` not saved, carried objects from levers | 3.1 |
+| S6 | Confirmed. Fix: start state, state reduction, S4 restated, EXIT specified and ignored by S2, solver split from the loader | 4.3, D-CS12 |
+| S7 | Confirmed. Fix: D-CS18 validator rule and RED test | D-CS18, 10 |
+| S8 | Confirmed for `air_elemental`, `mindflayer`, `cockatrice` and `lesser_tiger` (layouts grep: only sky, ice, earth caverns and earth world sites). Partly rebutted for `ghoul`: act 1's world zones use it (`a1/world_a1_zones.py:18`), so site 1 keeps it. `shadow` is out of band. Fix: rosters are placeholders by theme, tables come from `band_pool(stage)`, and `siteTables.test.ts` enforces it | D-CS8, 7.1, 10 |
+| S9 | Confirmed. Fix: rank is the price tier, the bar list is derived from data (key, books, `readItems`, grants, stage chests), one band per map in `sites.yaml` | 5 |
+| S10 | Confirmed (`world_a1_nw.py:126-131`, `fir_s_hull`). Fix: rock-door rule, sites 20, 26, 27 reached on foot with no landing meadow, the real `world.py` check list, no new record type so `scale.FIELDS` is untouched, spot count derived, the lighthouse is no door | 7.1, 7.2 |
+| S11 | Confirmed (`overworld.yaml:1146-1153`, `cutscenes.yaml:409-424`). Fix: the Sand-Keel, a second wreck open from S14. Asked as Q14 | D-CS15, 7.1 site 12 |
+| S12 | Confirmed (`FieldTransition.ts:74`). Fix: the whiteout is the site map `wat-hrimfell-approach` | D-CS14, 7.1 site 26 |
+| S13 | Confirmed (`designNotes.test.ts:36-46`). Fix: `sites.test.ts` runs the NOTE check on site maps | 6, 10 |
+| S14 | Confirmed. Fix: site 8 drops the lamp, the lighthouse floors are 36x28, sites 20, 21 and 27 grow to four maps, and 7.3 lists each exception with its reason. Asked as Q16 | D-CS20, 7.3 |
+| S15 | Confirmed. Fix: `--mutate` required in each CS-n-W that adds a world element, and the cache miss noted | 4.2 item 5, 9, 11, R3 |
+| N1 | Partly accepted: `wayOutSearch` is any-open-transition BFS and runs only for relocated saves. The text now says so. The "first transition is the door" rule is kept as a cheap invariant | 1, D-CS12 |
+| N2 | Accepted: S5 is "every floor has a path to a floor with a door" | 4.3 |
+| N3 | Accepted: the `canRun` claim is removed and run follows `BattleTrigger`'s boss rule | 6 |
+| N4 | Accepted: D-CS2 adds a glob-collision test, and `stageOfMap` needs no change | D-CS2, 4.1 |
+| N5 | Accepted: the dungeon row is dropped from the travel gate | 8 |
+| N6 | Accepted: Cairnmoor's doors lead into the hub `-b1` | 7.1 site 22 |
+| N7 | Accepted: `onrac` pins (`townThemes`, `townDress`) listed | 7.2 item 8, R11 |
+| N8 | Accepted: decision D-CS19, a hatch in each ruin | D-CS19 |
+| N9 | Accepted: G9 updates AGENTS.md, and each wave result adds a line | 3.2 G9, 8 |
+| N10 | Accepted: one regex, `SITE_FLAG`, in D-CS2, G6 and the validator | D-CS2, 3.2 |
+
+## 15. Rev 3: review response
+
+Each finding of the second review was checked against the code or data before the fix. Both blocking findings and every
+should-fix were confirmed. No finding is rebutted. The two round-1 rebuttals (`ghoul`, N1) were upheld by the reviewer.
+
+| Id | Fix | Plan section |
+|----|-----|--------------|
+| N-B1 | Confirmed (`fieldRules.ts:53-61`: a patch applies only while its flag is set, and the lever was behind the islet door). Site 3 gets a shore-side tower door, open from the start, holding the beacon lever, the lighthouse floors and a stair to the cove, plus the islet cove door. The one-component rule is restated with the site's own world elements on, proved safe by the forced-on `CS-W` row. At least one door of every site is reachable with elements off. The solver start state includes `reachNeeds` per door | D-CS13, 4.2 item 2, 4.3, 7.1 site 3, 9.2 |
+| N-B2 | Confirmed (`questCatalog.ts:194-208`). D-CS21 and a test over `flagsSetByMap`, inspect `setFlag`, `clearFlag`, `toggleFlag`, sequence, cutscene and boss flags: all must match `SITE_FLAG`. No site map gives a key item or a `catalog.readItems` item. RED fixtures for `CANAL_OPEN`, a story-flag clear and a key-item gift | D-CS21, 4.1, 10 |
+| S1 | Confirmed (`questPlaces.ts:121-125`, `_boulders` cannot place a rock door). The `sites` line forbids a door or object on an articulation point of its map's walk graph, town maps included. The count is re-measured and logged every wave, expected unchanged | 0, 4.2 item 4, 7.2 item 2 |
+| S2 | Confirmed (`ExplorationScene.ts:239,269-282,333,479`, `FieldVehicles.ts:79,99,135`, `FieldBankHint.ts:24`). Took the cheaper route: D-CS22 restricts derived flags to patches, gates, transitions, `dark.lightFlag` and inspect `requiredFlag`, with a validator rule and RED test. 3.3 lists the readers that do need `FieldFlags` | D-CS22, 1, 3.3 |
+| S3 | Confirmed (item types are weapon, armor, consumable, key. `masamune`, `dragon_armor`, `excalibur` price 0, `ribbon` price 2). The "already placed" bar applies only to unique items no shop sells. Consumables stay in the pool. Priceless rarities are barred by a derived rule. The book clause is dropped. The boss chest caps at rank 6 | 1, 5 |
+| S4 | Confirmed (`later_doors.py:7-12,38-48`, `common.py:43-58`). Each world door's entrance is an `extra` site in the region's `sites(...)` call, never an anchor. Its spot is a `SpotDef` relative to it | 7.2 item 1 |
+| S5 | Confirmed (`fieldRulesVehicles.ts:27`). `sites_basins` is defined: ship components of `aldi` and `ocean` unchanged except the patch cells, walking components change only by the site's join, `straits` and Pravoka's channel hold with the patch on. The causeway crosses a dead-end pocket only | 4.2 item 1 |
+| S6 | Confirmed. `FieldFlags.set` sends a timer's `startFlag` to the per-map counters and never to `gameFlags`. A test saves after lighting the flame and finds no `startFlag` | 3.1 M11 |
+| S7 | Confirmed (`world_ordeal_nw.py:96-104` writes walkable ground into rock). A rock door's object writes no ground inside a wall, massif, barrier or gorge-bank mask. Landing meadows sit outside the masks. `walls`, `barriers` and `ranges` show unchanged cuts | 7.2 item 4 |
+| S8 | Confirmed (spots exist only on the world map). Town doors are named entrances. The spot count is 53 plus world-door and landing spots | D-CS2, 7.1 sites 2, 5, 10, 7.2 item 8 |
+| S9 | Confirmed (`assumedState` is `questSearch.ts:70` and needs a `QuestModel`). S4 is scoped to `SITE_FLAG` flags. The counters have modular bounds. The start state reads the ancestors' grants from `quest.yaml` | 4.3 |
+| S10 | Confirmed. M3 moves into CS-0 and its scope line | 3.1 M3, 3.2, 9.1 |
+| S11 | Confirmed. The 7.1 counts are the rule, and `siteTreasure.test.ts` pins each count. The density line is replaced | 6, 10 |
+| N1 | Confirmed (`types/index.ts:6,314,357`). `MapData` and `MapNPC` take the site fields through the quest-field parents. `MapInspectCell`'s `extends` is edited in place, so the file stays at 441 lines | 3.2 G3 |
+| N2 | `siteSolver.ts` and `sites-solve.ts` are added to the `questCeilings` list | 3.2 G7 |
+| N3 | D-CS2 allows `-<N>` for decks and numbered halls | D-CS2 |
+| N4 | The one-component rule covers town doors | 4.2 item 2 |
+| N5 | Settled in CS-1-W against `gates_fords.py`, not asserted | 7.2 item 6 |
+| N6 | Q13 gates CS-1, Q14 CS-4, Q15 CS-6, Q16 CS-6 and CS-7 | 9.2, 9.5, 9.7, 13 |
+| N7 | The islet is an unscaled act-1 stamp in `a1/world_a1_sites.py`, keeping Pravoka's channel, `walks` and `act1` | 7.1 site 3 |
+| N8 | "Reachable" for on-foot sites in airship bands means a grass landing within U 50 steps of the door's component | 7.2 item 2 |
+| N9 | The 6-crack-cell cap is recorded in sites 17 and 27 | 7.1 |
+
+## 16. Rev 3.1: review response
+
+Round 3 returned OKAY (4 of 5) with six should-fixes and six nits. Each was checked against the code or data (the act-1
+filter at `world_source.py:67-75`, `world.py:65-66`, `CHANNEL` and `KEEP_RECTS` in `world_a1_pins.py`, `questExits.ts:44-56`).
+All are confirmed and applied. Nothing is rebutted.
+
+| Id | Fix | Plan section |
+|----|-----|--------------|
+| S1 | Gear tier is the shop tier (`TOWN_BAND` of the first town that sells it), not price. A draw takes cap or cap - 1, the boss chest cap + 1 (up to 7). `siteTreasure.test.ts` pins each band's pool and requires at least 3 items per tier used, measured in CS-0 before CS-1 | 5 |
+| S2 | Site 3's islet enters as an unscaled act-1 shape input before ownership and zones (an extra `land` record in `world_specs/a1.py`, clear of `CHANNEL` and `KEEP_RECTS`), with an `a1` encounter zone. Its objects are placed by `a1/world_a1_sites.py` through `world.py`'s content step beside `WH.content`, not `act1_content` or the data module `world_a1_pins.py`. `a1Pins` and `a1Sites` stay unchanged because sites are never added to `P.OBJECTS`, and CS-1-W runs them | 7.1 site 3, 7.2 item 1 |
+| S3 | The cut-vertex rule is a before-and-after comparison of the walking and walk+canoe component labelling of the world and of each town map, with the site's doors and objects added and their own cells ignored | 4.2 item 4, 7.2 item 2 |
+| S4 | The state count is re-measured and logged every wave and is never fixed. Expected unchanged in waves 2, 3, 4 and 6, and raised by design in waves 1, 5 and 7 (one airship landing per walking component). Sections 0, 4.2 and 8 agree | 0, 4.2 item 4, 8 |
+| S5 | `sites_basins` has a measurable form: ship-reachable Water cells from each dock and berth equal the patch-off set, minus the patch cells and the element's listed `pocket`. No dock, berth or `straits` lane lies in a pocket | 4.2 item 1, D-CS3 |
+| S6 | Setting a timer's `startFlag` always resets its counter, and a lever that sets one may not be `once`. `derivedFlags.test.ts` covers relighting | 3.1 M11 |
+| N1 | Chest density is "about 1 per 400 to 800 cells of floor area" | 6 |
+| N2 | D-CS21 restricts each site's maps to its own `CS<nn>_` and `CHEST_CS<nn>_` flags | D-CS21 |
+| N3 | `needs` (per site) and `reachNeeds` (per door) are separate fields | D-CS3, 4.2 item 2, 4.3 |
+| N4 | The tower is a distinct squat beacon tower, so two lighthouses do not stand in view. A `beacon_tower` icon is added to pack `cs1` | 7.1 site 3, 9.2 |
+| N5 | Site 19's `needs: oxyale` is dropped, since S23 grants it | 4.3 |
+| N6 | `MapLoader` leaves the `FieldFlags` group. It reads only `showIf` and `hideIf`, so it stays on `game.gameFlags` | 3.3 |
