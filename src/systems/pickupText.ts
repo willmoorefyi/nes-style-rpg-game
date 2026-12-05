@@ -32,6 +32,11 @@ export function foundText(itemId: string): string {
   return `You found ${itemPhrase(itemId)}!`;
 }
 
+/** Pass CS M1: a gold chest's line, "You found 120 G!" */
+export function goldFoundText(gold: number): string {
+  return `You found ${gold} G!`;
+}
+
 /** "You received a Potion!", "You received the Lute!" */
 export function receivedText(itemId: string): string {
   return `You received ${itemPhrase(itemId)}!`;
