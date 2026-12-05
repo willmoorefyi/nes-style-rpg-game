@@ -528,6 +528,20 @@ objects:
 - {type: bush, x: 38, y: 11}
 - {type: bush, x: 43, y: 8}
 - {type: signpost, x: 2, y: 33}
+- type: house
+  name: pravoka_row
+  x: 13
+  y: 2
+  w: 5
+  h: 4
+  door: 2
+  windows: []
+  storeys: 1
+  roof: pra_tar
+  wall: pra_tar_red
+  enter: {map: a1-rotting-row, entrance: door}
+- {type: crate, x: 12, y: 5}
+- {type: crate, x: 18, y: 5}
 - type: deco
   parts:
   - [pra_stall_0_0, pra_stall_0_1]
@@ -715,6 +729,10 @@ inspect:
   - condition: BIKKE_DEFEATED
     text: ['The brig rides at her mooring, swept and ready. She is yours now.']
   - text: ['A black-hulled brig, low and fast. A cutlass is nailed to her bowsprit.']
+- x: 14
+  y: 5
+  text: ['The house on the cliff lane stands empty. Its roof has fallen in at the back, and the shutters hang loose.', 'The neighbours call the
+      lane Rotting Row. Nobody has lived here since the fever, they say.']
 scriptedEncounters:
 - x: 40
   y: 33

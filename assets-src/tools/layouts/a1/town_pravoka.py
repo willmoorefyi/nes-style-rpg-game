@@ -26,6 +26,7 @@ from town_common import Outdoor  # noqa: E402
 import town_theme as THEME  # noqa: E402
 import town_pravoka_people as PEOPLE  # noqa: E402
 import town_pravoka_site as SITE  # noqa: E402
+import town_pravoka_row as ROW  # noqa: E402
 
 W, H = 48, 44
 g = Grid(W, H, ".")
@@ -171,6 +172,7 @@ INSPECT = [
         {"text": ["A black-hulled brig, low and fast. A cutlass is nailed to her bowsprit."]}]},
 ]
 
+INSPECT += ROW.add(obj, deco)                # pass CS-1: the ruin over site 2, Rotting Row (town_pravoka_row.py)
 doc = {
     "id": SITE.TOWN,
     "name": "Pravoka",
