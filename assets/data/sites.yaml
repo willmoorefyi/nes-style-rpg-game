@@ -1,0 +1,106 @@
+# The Classic sites (pass CS, docs/CLASSIC_SITES_PLAN.md D-CS3): the one data source the composer, the verifier, the
+# site solver (`npm run sites`), the tests and the later Remix overlay read. Per site: its id and number, its maps
+# (each with its treasure band), every door (world or town: the entrance its way out arrives at, the site map and
+# entrance it leads to, and `reachNeeds`, the site flags the party needs to reach that door), its elements on non-site
+# maps (`worldElements`, forced on by the verifier's CS-W rows), `needs` (held at the solver's start beyond the band's
+# grants), `shortcuts` (flags that gate nothing), its boss flag, its chest count, its Remix anchors (named entrances,
+# D-CS11) and the table enemies outside its band's tables, with reasons (siteTables.test.ts).
+#
+# The bands (plan 5): the stages each spans, the gold per gold chest, the gear tier cap (a draw takes cap or cap - 1,
+# the boss chest cap + 1) and the consumable price cap. CS-L2: B1's consumable cap is 75 (not 60), so the band draws
+# FF1's early Antidotes and Tents as well as Potions.
+bands:
+  B1: {stages: [S1, S2, S3], gold: [60, 250], gearCap: 1, consumableCap: 75}
+  B2: {stages: [S4, S5, S6], gold: [150, 600], gearCap: 2, consumableCap: 150}
+  B3: {stages: [S7, S8, S9, S10], gold: [250, 900], gearCap: 2, consumableCap: 150}
+  B4: {stages: [S11, S12, S13, S14], gold: [500, 1600], gearCap: 3, consumableCap: 400}
+  B5: {stages: [S15, S16, S17, S18, S19], gold: [900, 3000], gearCap: 4, consumableCap: 1000}
+  B6: {stages: [S20, S21, S22, S23], gold: [1500, 5000], gearCap: 5, consumableCap: 2000}
+  B7: {stages: [S24, S25, S26, S27, S28, S29], gold: [2500, 9000], gearCap: 6, consumableCap: 5000}
+
+sites:
+  - id: cs01
+    number: 1
+    name: Erdrick's Crypt
+    region: a1
+    band: B1
+    maps:
+      - {id: a1-erdrick-crypt-b1, band: B1}
+      - {id: a1-erdrick-crypt-b2, band: B1}
+    doors:
+      - {kind: world, map: overworld, entrance: a1_crypt, spot: a1_s_crypt, target: a1-erdrick-crypt-b1,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    boss: CS01_BOSS
+    chests: 6
+    anchors: [cs01_anchor_bard, cs01_anchor_warlock]
+    tableExceptions: []
+
+  - id: cs02
+    number: 2
+    name: Rotting Row
+    region: a1
+    band: B1
+    maps:
+      - {id: a1-rotting-row, band: B1}
+      - {id: a1-rotting-row-b1, band: B1}
+    doors:
+      - {kind: town, map: pravoka, entrance: pravoka_row, target: a1-rotting-row, targetEntrance: door, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    boss: CS02_BOSS
+    chests: 5
+    anchors: [cs02_anchor_warlock]
+    tableExceptions: []
+
+  - id: cs03
+    number: 3
+    name: The Beacon Tower and Smugglers' Cove
+    region: a1
+    band: B1
+    maps:
+      - {id: a1-lighthouse-1f, band: B1}
+      - {id: a1-lighthouse-2f, band: B1}
+      - {id: a1-lighthouse-3f, band: B1}
+      - {id: a1-cove-b1, band: B1}
+      - {id: a1-cove-b2, band: B1}
+    doors:
+      - {kind: world, map: overworld, entrance: a1_lighthouse, spot: a1_s_lighthouse, target: a1-lighthouse-1f,
+         targetEntrance: arrival, reachNeeds: []}
+      - {kind: world, map: overworld, entrance: a1_cove, spot: a1_s_cove, target: a1-cove-b1, targetEntrance: islet,
+         reachNeeds: [CS03_BEACON]}
+    # M13: the causeway to the cove islet, Bridge while the beacon burns; it crosses open water, so it cuts off none
+    worldElements:
+      - {kind: patch, id: a1_cs03_causeway, map: overworld, flag: CS03_BEACON, pocket: []}
+    needs: []
+    shortcuts: []
+    boss: CS03_BOSS
+    chests: 7
+    anchors: [cs03_anchor_dancer, cs03_anchor_chest_scroll]
+    tableExceptions:
+      - {enemy: pirate, reason: "Bikke's deserters: his crew, met in Pravoka at S2 (a scripted fight, not a table)"}
+      - {enemy: buccaneer, reason: "Bikke's deserters; the Aldi's table from S4, here one at a time in the deep cave"}
+      - {enemy: sahagin, reason: "the cove opens on the Aldi; its sea things are the Aldi table's (S4)"}
+      - {enemy: bigeyes, reason: "the cove opens on the Aldi; its sea things are the Aldi table's (S4)"}
+
+  - id: cs04
+    number: 4
+    name: Howling Hollow
+    region: a1
+    band: B1
+    maps:
+      - {id: a1-howling-hollow, band: B1}
+      - {id: a1-howling-hollow-b1, band: B1}
+    doors:
+      - {kind: world, map: overworld, entrance: a1_hollow, spot: a1_s_hollow, target: a1-howling-hollow,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    boss: CS04_BOSS
+    chests: 6
+    anchors: [cs04_anchor_beastmaster]
+    tableExceptions: []

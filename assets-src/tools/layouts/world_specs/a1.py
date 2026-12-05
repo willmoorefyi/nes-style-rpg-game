@@ -16,6 +16,7 @@ from __future__ import annotations
 import numpy as np
 
 from a1 import world_a1_pins as P
+from a1 import world_a1_sites as CSA1
 from world_api import CORNELIA_NW, WORLD_W
 
 from worldgen import spec as S
@@ -68,6 +69,11 @@ def grids(n: int = WORLD_W) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
             land[y, x] = c not in " o"
             if c not in " #":
                 keep[y, x], keepch[y, x] = True, c
+    # pass CS-1 (docs/CLASSIC_SITES_PLAN.md 7.1 site 3): the cove islet, its causeway water and a ring of open water,
+    # an unscaled act-1 shape input before ownership and zones (a1/world_a1_sites.py)
+    for (rx, ry), c in CSA1.keep_cells().items():
+        x, y = S.world((rx, ry))
+        land[y, x], keep[y, x], keepch[y, x] = c != "o", True, c
     return land, keep, keepch
 
 
@@ -89,7 +95,7 @@ def template() -> Template:
 
 def spots() -> list[SpotDef]:
     """Act 1's spots (absolute world cells)."""
-    return [SpotDef(k, "", S.world(v["at"]), v["kind"]) for k, v in P.SPOTS.items()]
+    return [SpotDef(k, "", S.world(v["at"]), v["kind"]) for k, v in {**P.SPOTS, **CSA1.SPOTS}.items()]   # + pass CS-1's
 
 
 def spec() -> RegionSpec:

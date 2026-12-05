@@ -34,7 +34,8 @@ describe('bestiary habitats (compiled maps)', () => {
 
   it('pins the habitat strings', async () => {
     const h = await realHabitats();
-    const text = (id: string) => habitatText(h.get(id), data);
+    // pass CS: the Classic site maps come after the main game's (habitatMapIds), so the pins below read the main maps
+    const text = (id: string) => habitatText(h.get(id)?.filter((x) => !/^(a1|elf|ert|fir|ord|wat|wnd)-/.test(x.mapId)), data);
     expect(text('goblin')).toBe('World Map');
     expect(text('wolf')).toBe('World Map');
     expect(text('gr_imp')).toBe('World Map, Temple of Fiends');

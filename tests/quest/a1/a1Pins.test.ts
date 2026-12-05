@@ -37,7 +37,12 @@ const mv = (c: XY, d: XY = [0, 0]): XY => [c[0] + d[0], c[1] + d[1]];
 /** PT3 R4 (docs/PLAYTEST_PT3_PLAN.md item 7): Pravoka's canonical berth (the dock, the brig's spawn and its spot)
  * moved one west into the harbour's bay, under the town's gate; `a1_s_pravoka_berth` is a new spot (a bay berth). */
 const PT3_BERTH: XY = [-1, 0];
-const NEW_SPOTS = new Set(['a1_s_pravoka_berth']);
+/** Pass CS-1 (docs/CLASSIC_SITES_PLAN.md 7.2 item 1): act 1's Classic sites are placed by `a1/world_a1_sites.py`, not
+ * the pins: their spots, their icons (`cs*` names) and the beacon tower's inspect cell are not pass W's. */
+const CS_SPOTS = ['a1_s_crypt', 'a1_s_lighthouse', 'a1_s_cove', 'a1_s_hollow'];
+const isSite = (o: { name?: string; text?: unknown }): boolean => (o.name ?? '').startsWith('cs')
+  || JSON.stringify(o.text ?? '').includes('A squat signal tower');
+const NEW_SPOTS = new Set(['a1_s_pravoka_berth', ...CS_SPOTS]);
 
 describe('act 1 pins (NW-3, 3.6.2)', () => {
 
@@ -80,7 +85,8 @@ describe('act 1 pins (NW-3, 3.6.2)', () => {
       // (and PT-4's mooring posts at Pravoka's dock, docs/PLAYTEST_ELFHEIM_PLAN.md)
       const mine = (now ?? []).filter((o) => act1Cell([o.x, o.y])
         && !['lighthouse', 'pravoka_mooring'].includes((o as { name?: string }).name ?? '')
-        && !((o as { name?: string }).name ?? '').startsWith('harbour_'));   // PT3 R4: the harbours' dressing
+        && !((o as { name?: string }).name ?? '').startsWith('harbour_')   // PT3 R4: the harbours' dressing
+        && !isSite(o as { name?: string; text?: unknown }));                 // pass CS-1: the sites' icons
       expect(mine.length, name).toBeGreaterThan(0);
       for (const o of mine) expect(was(then).has(key([o.x, o.y])), `${name} at (${o.x}, ${o.y})`).toBe(true);
     }
@@ -111,7 +117,7 @@ describe('act 1 pins (NW-3, 3.6.2)', () => {
     const dock = nw.docks.find((d) => d.id === 'a1_pravoka')!;
     expect(at([dock.x, dock.y])).toBe('o');
     const boulders = (nw.objects ?? []).filter((o) => JSON.stringify(o).includes('"boulder"') && o.name !== 'cairn'
-      && act1Cell([o.x, o.y]));             // act 1's (NW-R: the other regions' dressing has boulders too)
+      && act1Cell([o.x, o.y]) && !isSite(o));             // act 1's (NW-R: the other regions' dressing has boulders too)
     expect(boulders).toHaveLength(3);
     for (const b of boulders) expect(at([b.x, b.y]), `boulder (${b.x}, ${b.y})`).toBe('.');
     // the city's moat ponds and its stream under the town are today's cells
