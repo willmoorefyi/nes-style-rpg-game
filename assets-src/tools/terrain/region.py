@@ -89,30 +89,68 @@ def _anchor(o: dict) -> tuple[int, int] | None:
     return None
 
 
-def compiler_digest(kit) -> str:
-    """The compiler's code (the files of `compiler_closure`), the runtime versions and the kit art it paints with
-    (parts, materials, which are approved)."""
+def compiler_digest(kit, reads: list[str] | None = None) -> str:
+    """The compiler's code (the files of `compiler_closure`), the runtime versions and the kit art it paints with.
+    OWA-D: with `reads` (the compile's recorded art lookups, `build.art_reads`) only that art: each "part:<n>" /
+    "mat:<n>" as present-or-absent plus its pixels, each "ok:<n>" as approved or not; so a change to a kit image the
+    map never looks at (a town prop on the world map) leaves the digest alone. Without `reads` (a map compiled
+    before OWA-D, or a compile that walked a whole table) every part and material of the kit, as before."""
+    if getattr(kit, "reads", None) is not None:
+        kit = kit.untracked()                          # hashing must not record reads of its own
     h = hashlib.sha256()
     for rel in compiler_closure():
         h.update(rel.encode() + b"\0" + (REPO / rel).read_bytes() + b"\0")
     h.update(json.dumps(runtime_versions(), sort_keys=True).encode())
+    if reads is not None:
+        h.update(b"art-reads\0")
+        for entry in sorted(set(reads)):
+            kind, name = entry.split(":", 1)
+            table = {"part": kit.parts, "mat": kit.materials}.get(kind)
+            if kind == "ok":
+                h.update(f"ok {name} {name in kit.approved}".encode())
+            elif table is None:
+                raise ValueError(f"compiler_digest: unknown art read {entry!r}")
+            elif name not in table:
+                h.update(f"{kind} {name} absent".encode())
+            elif kind == "part":
+                im = table[name]
+                h.update(f"part {name} {im.mode} {im.size}".encode() + im.tobytes())
+            else:
+                arr = table[name]
+                h.update(f"mat {name} {arr.shape}".encode() + arr.tobytes())
+        return h.hexdigest()[:16]
     for name in sorted(n for n in kit.parts if "@" not in n):
         im = kit.parts[name]
         h.update(f"part {name} {im.mode} {im.size}".encode() + im.tobytes())
     for name in sorted(kit.materials):
-        a = kit.materials[name]
-        h.update(f"mat {name} {a.shape}".encode() + a.tobytes())
+        arr = kit.materials[name]
+        h.update(f"mat {name} {arr.shape}".encode() + arr.tobytes())
     h.update(" ".join(sorted(kit.approved)).encode())
     return h.hexdigest()[:16]
 
 
-def digests(src: dict, kit, wid: int, hgt: int, footprint=None) -> dict:
+def art_reads(kit) -> list[str] | None:
+    """The recorded art lookups of a tracked kit, sorted; None when untracked or when the compile walked a table."""
+    log = getattr(kit, "reads", None)
+    return None if log is None or log.all else sorted(log.names)
+
+
+def reads_of(doc: dict | None) -> list[str] | None:
+    """A compiled map's recorded art lookups (`build.art_reads`), or None (compiled before OWA-D)."""
+    b = (doc or {}).get("build")
+    return list(b["art_reads"]) if isinstance(b, dict) and isinstance(b.get("art_reads"), list) else None
+
+
+def digests(src: dict, kit, wid: int, hgt: int, footprint=None, reads: list[str] | None = None) -> dict:
     """`build: {compiler, boxes: {region: digest}, runtime}` for a map with regions (recorded in the compiled map); in
     chunk-digest mode (`chunked`) `build: {compiler, chunks: {"col,row": digest}, runtime}` (`footprint`:
     build_map's)."""
     if chunked(src):
-        return {"compiler": compiler_digest(kit), "chunks": chunk_digests(src, wid, hgt, footprint),
-                "runtime": runtime_versions()}
+        out = {"compiler": compiler_digest(kit, reads), "chunks": chunk_digests(src, wid, hgt, footprint),
+               "runtime": runtime_versions()}
+        if reads is not None:
+            out["art_reads"] = sorted(set(reads))
+        return out
     regions = regions_of(src, wid, hgt) or {}
     rows = src["ground"].rstrip("\n").split("\n")
     paint = json.dumps({k: src.get(k) for k in PAINT_KEYS}, sort_keys=True)
@@ -129,7 +167,10 @@ def digests(src: dict, kit, wid: int, hgt: int, footprint=None) -> dict:
                 h.update(rows[y][x0:x1 + 1].encode() + b"\n")
         h.update(json.dumps(objs.get(name, []) + objs.get(None, []), sort_keys=True).encode())
         boxes[name] = h.hexdigest()[:16]
-    return {"compiler": compiler_digest(kit), "boxes": boxes, "runtime": runtime_versions()}
+    out = {"compiler": compiler_digest(kit, reads), "boxes": boxes, "runtime": runtime_versions()}
+    if reads is not None:
+        out["art_reads"] = sorted(set(reads))
+    return out
 
 
 def check_base(base: dict | None, new: dict, region: str, wid: int, hgt: int) -> set[tuple[int, int]]:

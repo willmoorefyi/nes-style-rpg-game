@@ -137,8 +137,8 @@ def selftest() -> int:
         assert [r.split(":")[0].split(" >=")[0] for r in reasons] == [
             "compiler files changed since " + rev[:12]] * 3 + [f"painted {res.painted}", "--full"], reasons
         assert "fake_compiler.py" in reasons[0] and "fake_new.py" in reasons[1] and "fake_gone.py" in reasons[2], reasons
-        cur = R.digests(edited, kit, 64, 48, B.footprint)
         doc = yaml.safe_load(DC.git(root, "show", f"{rev}:assets/maps/ai/{MID}.yaml").stdout)
+        cur = R.digests(edited, kit, 64, 48, B.footprint, R.reads_of(doc))    # OWA-D: over the base's art reads
         pure = {
             "no build.chunks": {**doc, "build": {"compiler": doc["build"]["compiler"]}},
             "the base is 32": {**doc, "width": 32},

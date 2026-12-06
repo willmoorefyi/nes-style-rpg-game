@@ -466,7 +466,7 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   `build` also holds `runtime` (Python, Pillow, numpy) and `compiler`, the digest of the **compiler closure**
   (`terrain/closure.py`: every module under `assets-src/` a compile loads, with the lazily imported ones of
   `LAZY_IMPORTS`; a compile that loads a module outside the pre-compile closure fails, so add it there), the runtime
-  and the kit art.
+  and the kit art. Since OWA-D the kit art in that digest is only the art the compile **looked at**: `kit.Kit.track()` records every part / material / approved lookup (found or not) and the compiled map stores them as `build.art_reads`; `compiler_digest(kit, reads)` hashes just those, so a town-kit image the world never reads (TDU's props) no longer marks the world stale. A compile that walks a whole kit table falls back to hashing the whole kit and prints where (`art reads: a compile walked ...`). `art_reads_selftest.py` (in `build_map.py --selftest`) proves the reads complete: the organic selftest world and four real maps recompile byte for byte with a kit cut down to their recorded names. A new memo over kit art must key on everything it looks up (see `terrain/peaks.py`).
 - **Terrain painting (AR-T2).** `tools/terrain/` paints the organic ground from the AR sheet (`kit.AR_SHEET`;
   `ecotone.tex_name` prefers `ar_<m>`, then the kit's own, then a fallback such as `beach` -> sand, so placeholder
   kits still compile). The partition is unchanged except the clamped cell core, now a disc of `CORE_R` 9 px
