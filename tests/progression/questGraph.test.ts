@@ -208,7 +208,7 @@ describe('questGraph: the CLI', () => {
 describe('questGraph: the import rule', () => {
   // QUEST 4.5: field semantics come only from fieldRules.ts (plus the data types, validators and ExperienceTable)
   const ALLOWED = [/^\.\/quest\w+\.js$/, /^\.\.\/systems\/fieldRules\.js$/, /^\.\.\/types\/index\.js$/,
-    /^\.\.\/entities\/ExperienceTable\.js$/, /^\.\.\/core\/schemaValidation(Quest)?\.js$/, /^node:/, /^yaml$/,
+    /^\.\.\/entities\/ExperienceTable\.js$/, /^\.\.\/core\/schemaValidation(Quest|Sites)?\.js$/, /^node:/, /^yaml$/,
     // NW-5 (docs/NATURAL_WORLD_PLAN.md 5.3): `--from-reset` (questReset.ts) runs the game's own pure resetVehicles
     /^\.\.\/systems\/worldReset\.js$/,
     // NW2-S (docs/NW2_EDITS_PLAN.md 12): `--from-reset`'s relocated v4 saves (questResetNw2.ts) run the game's own
@@ -218,7 +218,10 @@ describe('questGraph: the import rule', () => {
     /^\.\.\/systems\/worldWrap\.js$/,
     // S1-0 (docs/STEPS_FF1_PLAN.md 3.2): the FF1 travel measurers (travelMeasure.ts, travelDungeon.ts) are verifier
     // siblings; they import only quest* modules, fieldRules, worldWrap and the types
-    /^\.\/travel\w+\.js$/];
+    /^\.\/travel\w+\.js$/,
+    // CS-0 (docs/CLASSIC_SITES_PLAN.md): sites.yaml's validator (schemaValidationSites above) and the site flag
+    // pattern SITE_FLAG (questSites.ts, questMutateGeneric.ts); GameFlags.ts imports nothing and holds flag names only
+    /^\.\.\/core\/GameFlags\.js$/];
 
   it('src/progression imports nothing else', () => {
     const dir = 'src/progression';
