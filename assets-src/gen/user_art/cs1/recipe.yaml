@@ -1,0 +1,30 @@
+# CS-1 art pack (docs/CLASSIC_SITES_PLAN.md 9.2, pack cs1): the user's ChatGPT renders, 2026-12-05.
+# Each piece: its render file and sha256, its size in cells (48 native px each) and an optional pad (l, t, r, b px)
+# the cutter (gen/cs1_art_cut.py) adds round it before cutting (the ruined house: its door moved onto a cell).
+tool: ChatGPT
+date: '2026-12-05'
+key: [255, 0, 255]
+pieces:
+  beacon_lamp_lit: {file: beacon_lamp_lit.png, sha256: cb53846fc42eb2ce97b132c41c9fb5aa0761b14f56285bdfcbce1d6e191e956b, cells: [1, 2]}
+  beacon_lamp_unlit: {file: beacon_lamp_unlit.png, sha256: e4cdc881f580aca41f5a69526e72f209a578b2a4d710cd34653d390e01fa23ea, cells: [1, 2]}
+  beacon_tower: {file: beacon_tower.png, sha256: dafcfc35bfe7c7f9e83d6ee809bb09f31ab5419582053ed2c5be7b860899e85d, cells: [3, 4]}
+  beacon_tower_lit: {file: beacon_tower_lit.png, sha256: 3ec5eeaba0136130439d4cb5d5c841d441b804e6c4b9e72996a3488253aed4b4, cells: [3, 4]}
+  causeway_tile: {file: causeway_tile.png, sha256: 0e267792fa12be1ed02ac6bf4ae46b1de6279613199fe4b6c8508a605d893755, cells: [1, 1]}
+  cove_cave_mouth: {file: cove_cave_mouth.png, sha256: 073136a6d13bbb88f3956b322778d4bddbedef523cbb6fd4ab12d5b1477d09ab, cells: [2, 2]}
+  crypt_door_eye_closed: {file: crypt_door_eye_closed.png, sha256: 66f424ecd38974081a6e5a6af2ad6a871f964eef3663034f05110311c40a31fd, cells: [1, 1]}
+  crypt_door_lion_closed: {file: crypt_door_lion_closed.png, sha256: 9f06f8d412edeef1ef35a386c421b5c3bd614f25b539628f084d2d84067b35ab, cells: [1, 1]}
+  crypt_door_open: {file: crypt_door_open.png, sha256: a3003dca06798d68299bd5abc0f958428b1ba6753d4644361224ff14743056d3, cells: [1, 1]}
+  crypt_stair: {file: crypt_stair.png, sha256: 7c4267776cca7811f907d677108f80d582020b932f54b62df3a0335daa40ce85, cells: [1, 1]}
+  den_mouth: {file: den_mouth.png, sha256: d76822f221a10a31abe03c8a2c1721d84f0e6002e94b4766c0a30beefc694fe4, cells: [2, 2]}
+  false_wall_cracked: {file: false_wall_cracked.png, sha256: 6802dbd0b3639fafb675af27323e80d3ad156cbb12c654a92654a857c117cfaf, cells: [1, 1]}
+  false_wall_open: {file: false_wall_open.png, sha256: 9f5d6a506a680fd0b00aec57790fab1e57cd19c7f68e0c64ff19da9da91baca9, cells: [1, 1]}
+  fishing_net_coil: {file: fishing_net_coil.png, sha256: 0c198544305152774e027ce764a532dc4a2923c1b29badc0568c9f8c61e26069, cells: [1, 1]}
+  hanging_bones: {file: hanging_bones.png, sha256: 0624f1018f788130f2c64368fec523a7eea14d93fc812b3855edd59b15d31c67, cells: [1, 2]}
+  pressure_plate_raised: {file: pressure_plate_raised.png, sha256: fd0f762112c0ef40cd1b91f021ce3cf501f92ecbd5321030687ac55a0987fef8, cells: [1, 1]}
+  pressure_plate_sunk: {file: pressure_plate_sunk.png, sha256: 0b947bf9738a55b4eb93513e4af292275b2cc7825f774d0a9c5645cfaaf9317f, cells: [1, 1]}
+  ruined_house_pravoka: {file: ruined_house_pravoka.png, sha256: 7a7847710e6f1a33b4d95217a8530d1caad839322dbd36b0a54e3fd1fbec3b97, cells: [6, 4], pad: [24, 0, 24, 0]}
+  rum_keg: {file: rum_keg.png, sha256: 0e6b624b864cce06497f76463c027b98a6681384ae5ad5c2ea8c4b694f2470d9, cells: [1, 1]}
+  sarcophagus: {file: sarcophagus.png, sha256: bea088a0d56a02a5073a39269fe7674d907584c2ff5283fd86cdd2721b6c6767, cells: [1, 2]}
+  smuggler_crates: {file: smuggler_crates.png, sha256: 85f7cbfdc1efbfdf8d739473ed75422bdea4cf0eb9123e1bcb4bf6ecbab01c25, cells: [1, 1]}
+  wall_lever_down: {file: wall_lever_down.png, sha256: bc81051c7b2bcac0c725a9a441b538f98c63e2877d3b5394d9f45016b520e8eb, cells: [1, 2]}
+  wall_lever_up: {file: wall_lever_up.png, sha256: 4e39fdc3ed6a9de4c8527b4fbfecd346315366eb891e5350b1f9ae9775238720, cells: [1, 2]}

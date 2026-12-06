@@ -1,0 +1,407 @@
+{
+ "kit": "town",
+ "sheet": "cs1_sites",
+ "backend": "user",
+ "tool": "assets-src/gen/cs1_art_cut.py",
+ "approved": "2026-12-05",
+ "source": "gen/user_art/cs1/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "cs1_beacon_lamp_lit_0_0",
+   "cs1_beacon_lamp_unlit_0_0",
+   "cs1_beacon_tower_0_0",
+   "cs1_beacon_tower_0_1",
+   "cs1_beacon_tower_0_2",
+   "cs1_beacon_tower_lit_0_0",
+   "cs1_beacon_tower_lit_0_1",
+   "cs1_beacon_tower_lit_0_2",
+   "cs1_causeway_tile_0_0",
+   "cs1_cove_cave_mouth_0_0",
+   "cs1_cove_cave_mouth_0_1",
+   "cs1_crypt_door_eye_closed_0_0"
+  ],
+  [
+   "cs1_beacon_lamp_lit_1_0",
+   "cs1_beacon_lamp_unlit_1_0",
+   "cs1_beacon_tower_1_0",
+   "cs1_beacon_tower_1_1",
+   "cs1_beacon_tower_1_2",
+   "cs1_beacon_tower_lit_1_0",
+   "cs1_beacon_tower_lit_1_1",
+   "cs1_beacon_tower_lit_1_2",
+   "",
+   "cs1_cove_cave_mouth_1_0",
+   "cs1_cove_cave_mouth_1_1",
+   ""
+  ],
+  [
+   "",
+   "",
+   "cs1_beacon_tower_2_0",
+   "cs1_beacon_tower_2_1",
+   "cs1_beacon_tower_2_2",
+   "cs1_beacon_tower_lit_2_0",
+   "cs1_beacon_tower_lit_2_1",
+   "cs1_beacon_tower_lit_2_2",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "cs1_beacon_tower_3_0",
+   "cs1_beacon_tower_3_1",
+   "cs1_beacon_tower_3_2",
+   "cs1_beacon_tower_lit_3_0",
+   "cs1_beacon_tower_lit_3_1",
+   "cs1_beacon_tower_lit_3_2",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs1_crypt_door_lion_closed_0_0",
+   "cs1_crypt_door_open_0_0",
+   "cs1_crypt_stair_0_0",
+   "cs1_den_mouth_0_0",
+   "cs1_den_mouth_0_1",
+   "cs1_false_wall_cracked_0_0",
+   "cs1_false_wall_open_0_0",
+   "cs1_fishing_net_coil_0_0",
+   "cs1_hanging_bones_0_0",
+   "cs1_pressure_plate_raised_0_0",
+   "cs1_pressure_plate_sunk_0_0",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "cs1_den_mouth_1_0",
+   "cs1_den_mouth_1_1",
+   "",
+   "",
+   "",
+   "cs1_hanging_bones_1_0",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs1_ruined_house_pravoka_0_0",
+   "cs1_ruined_house_pravoka_0_1",
+   "cs1_ruined_house_pravoka_0_2",
+   "cs1_ruined_house_pravoka_0_3",
+   "cs1_ruined_house_pravoka_0_4",
+   "cs1_ruined_house_pravoka_0_5",
+   "cs1_rum_keg_0_0",
+   "cs1_sarcophagus_0_0",
+   "cs1_smuggler_crates_0_0",
+   "cs1_wall_lever_down_0_0",
+   "cs1_wall_lever_up_0_0",
+   ""
+  ],
+  [
+   "cs1_ruined_house_pravoka_1_0",
+   "cs1_ruined_house_pravoka_1_1",
+   "cs1_ruined_house_pravoka_1_2",
+   "cs1_ruined_house_pravoka_1_3",
+   "cs1_ruined_house_pravoka_1_4",
+   "cs1_ruined_house_pravoka_1_5",
+   "",
+   "cs1_sarcophagus_1_0",
+   "",
+   "cs1_wall_lever_down_1_0",
+   "cs1_wall_lever_up_1_0",
+   ""
+  ],
+  [
+   "cs1_ruined_house_pravoka_2_0",
+   "cs1_ruined_house_pravoka_2_1",
+   "cs1_ruined_house_pravoka_2_2",
+   "cs1_ruined_house_pravoka_2_3",
+   "cs1_ruined_house_pravoka_2_4",
+   "cs1_ruined_house_pravoka_2_5",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs1_ruined_house_pravoka_3_0",
+   "cs1_ruined_house_pravoka_3_1",
+   "cs1_ruined_house_pravoka_3_2",
+   "cs1_ruined_house_pravoka_3_3",
+   "cs1_ruined_house_pravoka_3_4",
+   "cs1_ruined_house_pravoka_3_5",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "beacon_lamp_lit": {
+   "at": [
+    0,
+    0
+   ],
+   "cells": [
+    1,
+    2
+   ],
+   "sha256": "cb53846fc42eb2ce97b132c41c9fb5aa0761b14f56285bdfcbce1d6e191e956b"
+  },
+  "beacon_lamp_unlit": {
+   "at": [
+    1,
+    0
+   ],
+   "cells": [
+    1,
+    2
+   ],
+   "sha256": "e4cdc881f580aca41f5a69526e72f209a578b2a4d710cd34653d390e01fa23ea"
+  },
+  "beacon_tower": {
+   "at": [
+    2,
+    0
+   ],
+   "cells": [
+    3,
+    4
+   ],
+   "sha256": "dafcfc35bfe7c7f9e83d6ee809bb09f31ab5419582053ed2c5be7b860899e85d"
+  },
+  "beacon_tower_lit": {
+   "at": [
+    5,
+    0
+   ],
+   "cells": [
+    3,
+    4
+   ],
+   "sha256": "3ec5eeaba0136130439d4cb5d5c841d441b804e6c4b9e72996a3488253aed4b4"
+  },
+  "causeway_tile": {
+   "at": [
+    8,
+    0
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "0e267792fa12be1ed02ac6bf4ae46b1de6279613199fe4b6c8508a605d893755"
+  },
+  "cove_cave_mouth": {
+   "at": [
+    9,
+    0
+   ],
+   "cells": [
+    2,
+    2
+   ],
+   "sha256": "073136a6d13bbb88f3956b322778d4bddbedef523cbb6fd4ab12d5b1477d09ab"
+  },
+  "crypt_door_eye_closed": {
+   "at": [
+    11,
+    0
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "66f424ecd38974081a6e5a6af2ad6a871f964eef3663034f05110311c40a31fd"
+  },
+  "crypt_door_lion_closed": {
+   "at": [
+    0,
+    4
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "9f06f8d412edeef1ef35a386c421b5c3bd614f25b539628f084d2d84067b35ab"
+  },
+  "crypt_door_open": {
+   "at": [
+    1,
+    4
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "a3003dca06798d68299bd5abc0f958428b1ba6753d4644361224ff14743056d3"
+  },
+  "crypt_stair": {
+   "at": [
+    2,
+    4
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "7c4267776cca7811f907d677108f80d582020b932f54b62df3a0335daa40ce85"
+  },
+  "den_mouth": {
+   "at": [
+    3,
+    4
+   ],
+   "cells": [
+    2,
+    2
+   ],
+   "sha256": "d76822f221a10a31abe03c8a2c1721d84f0e6002e94b4766c0a30beefc694fe4"
+  },
+  "false_wall_cracked": {
+   "at": [
+    5,
+    4
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "6802dbd0b3639fafb675af27323e80d3ad156cbb12c654a92654a857c117cfaf"
+  },
+  "false_wall_open": {
+   "at": [
+    6,
+    4
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "9f5d6a506a680fd0b00aec57790fab1e57cd19c7f68e0c64ff19da9da91baca9"
+  },
+  "fishing_net_coil": {
+   "at": [
+    7,
+    4
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "0c198544305152774e027ce764a532dc4a2923c1b29badc0568c9f8c61e26069"
+  },
+  "hanging_bones": {
+   "at": [
+    8,
+    4
+   ],
+   "cells": [
+    1,
+    2
+   ],
+   "sha256": "0624f1018f788130f2c64368fec523a7eea14d93fc812b3855edd59b15d31c67"
+  },
+  "pressure_plate_raised": {
+   "at": [
+    9,
+    4
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "fd0f762112c0ef40cd1b91f021ce3cf501f92ecbd5321030687ac55a0987fef8"
+  },
+  "pressure_plate_sunk": {
+   "at": [
+    10,
+    4
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "0b947bf9738a55b4eb93513e4af292275b2cc7825f774d0a9c5645cfaaf9317f"
+  },
+  "ruined_house_pravoka": {
+   "at": [
+    0,
+    6
+   ],
+   "cells": [
+    6,
+    4
+   ],
+   "sha256": "7a7847710e6f1a33b4d95217a8530d1caad839322dbd36b0a54e3fd1fbec3b97"
+  },
+  "rum_keg": {
+   "at": [
+    6,
+    6
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "0e6b624b864cce06497f76463c027b98a6681384ae5ad5c2ea8c4b694f2470d9"
+  },
+  "sarcophagus": {
+   "at": [
+    7,
+    6
+   ],
+   "cells": [
+    1,
+    2
+   ],
+   "sha256": "bea088a0d56a02a5073a39269fe7674d907584c2ff5283fd86cdd2721b6c6767"
+  },
+  "smuggler_crates": {
+   "at": [
+    8,
+    6
+   ],
+   "cells": [
+    1,
+    1
+   ],
+   "sha256": "85f7cbfdc1efbfdf8d739473ed75422bdea4cf0eb9123e1bcb4bf6ecbab01c25"
+  },
+  "wall_lever_down": {
+   "at": [
+    9,
+    6
+   ],
+   "cells": [
+    1,
+    2
+   ],
+   "sha256": "bc81051c7b2bcac0c725a9a441b538f98c63e2877d3b5394d9f45016b520e8eb"
+  },
+  "wall_lever_up": {
+   "at": [
+    10,
+    6
+   ],
+   "cells": [
+    1,
+    2
+   ],
+   "sha256": "4e39fdc3ed6a9de4c8527b4fbfecd346315366eb891e5350b1f9ae9775238720"
+  }
+ },
+ "note": "CS-1 art pack (pass CS): the user's ChatGPT renders, keyed on exact magenta, 15-bit colour"
+}
