@@ -277,6 +277,27 @@ inspect:
   y: 12
   text: ['Skulls are stacked in the niches by the hundred, each with a name scratched on its brow.', Some of the niches are empty. Their skulls
       are somewhere else now.]
+- x: 10
+  y: 25
+  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+- x: 18
+  y: 25
+  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+- x: 22
+  y: 25
+  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+- x: 26
+  y: 25
+  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+- x: 12
+  y: 29
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+- x: 20
+  y: 29
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+- x: 28
+  y: 29
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
 patches:
 - id: cs01_door_a
   flag: CS01_DOOR_A

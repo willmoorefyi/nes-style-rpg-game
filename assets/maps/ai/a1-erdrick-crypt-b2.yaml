@@ -103,6 +103,18 @@ inspect:
 - x: 7
   y: 22
   text: ['A row of urns stands along the wall, sealed with wax and lead.', One urn's seal has been broken and pressed shut again.]
+- x: 10
+  y: 19
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+- x: 28
+  y: 19
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+- x: 10
+  y: 27
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+- x: 28
+  y: 27
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
 exit: {map: overworld, entrance: a1_crypt}
 sequences:
 - id: cs01_plate
