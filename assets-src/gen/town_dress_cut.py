@@ -30,6 +30,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 from gen import bedrock as B  # noqa: E402
 from gen import landmark_pix as LP  # noqa: E402
 from gen import town_dress_net as NET  # noqa: E402
+from gen import town_dress_user as TDU  # noqa: E402
 from gen.prop_cut import objects  # noqa: E402
 from gen.town_dress_spec import CELLS, RENDERS, SPEC, request  # noqa: E402
 
@@ -75,13 +76,23 @@ def build() -> tuple[Image.Image, dict]:
     sheet = Image.new("RGBA", (SHEET_W * T, len(shelves) * sh * T), (0, 0, 0, 0))
     cells: list[list[str | None]] = [[None] * SHEET_W for _ in range(len(shelves) * sh)]
     props = {}
+    user = TDU.frames()                               # pass TDU: the user's ChatGPT renders replace every Bedrock pick
     for si, shelf in enumerate(shelves):
         cx = 0
         for pid in shelf:
             tag, n, size, o = SPEC[pid]
-            im, fig = cut(tag, n, size, o)
             w, h = size
             r0 = si * sh
+            if pid in user:
+                sheet.alpha_composite(user[pid]["frame"], (cx * T, r0 * T))
+                for r in range(h):
+                    for c in range(w):
+                        cells[r0 + r][cx + c] = f"{PREFIX}{pid}_{r}_{c}"
+                props[pid] = {"tag": pid, "cells": list(size), "town": RENDERS[tag][0], **TDU.record(pid, user[pid]),
+                              "at": [r0, cx]}
+                cx += w
+                continue
+            im, fig = cut(tag, n, size, o)
             sheet.alpha_composite(im, (cx * T, r0 * T))
             for r in range(h):
                 for c in range(w):
@@ -100,12 +111,17 @@ def build() -> tuple[Image.Image, dict]:
             if o.get("net"):                          # pass TDN: the code-drawn net and its settings
                 props[pid]["mesh"] = {"tool": "assets-src/gen/town_dress_net.py", **o["net"]}
             cx += w
-    meta = {"kit": "town", "sheet": "props_td", "backend": "bedrock", "tool": "assets-src/gen/town_dress_cut.py",
-            "approved": APPROVED, "tile": T, "cells": cells, "materials": {}, "props": props,
+    every_user = all(p.get("source") == "user" for p in props.values())
+    meta = {"kit": "town", "sheet": "props_td", "backend": "user" if every_user else "bedrock",
+            "tool": "assets-src/gen/town_dress_cut.py",
+            "approved": TDU.APPROVED if every_user else APPROVED, "tile": T, "cells": cells, "materials": {},
+            "props": props,
             "note": ("Pass TD (docs/TOWN_DRESS_PLAN.md; user ruling 2026-12-04): new static town props for Onrac and "
                      "Gaia in their approved themes (docs/TOWN_THEMES.md 8, 9), Stable Image Ultra renders (2x2 "
                      "variant grids on white) re-cut offline from the render cache; unledgered renders (user ruling "
-                     "2026-12-04), provenance per prop; no Gemini, no OpenAI")}
+                     "2026-12-04), provenance per prop; no Gemini, no OpenAI. Pass TDU (user ruling 2026-12-06): every "
+                     "prop is now the user's own ChatGPT render (gen/user_art/props_td/, gen/town_dress_user.py), "
+                     "decoded on its exact pixel grid; the Bedrock sheet is archived in approved/_retired/props_td_v3")}
     return sheet, meta
 
 

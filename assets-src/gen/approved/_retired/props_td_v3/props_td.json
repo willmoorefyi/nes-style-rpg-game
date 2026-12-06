@@ -1,0 +1,1350 @@
+{
+  "kit": "town",
+  "sheet": "props_td",
+  "backend": "bedrock",
+  "tool": "assets-src/gen/town_dress_cut.py",
+  "approved": "2026-12-04",
+  "tile": 48,
+  "cells": [
+    [
+      "td_onr_codrack_0_0",
+      "td_onr_codrack_0_1",
+      "td_onr_netframe_0_0",
+      "td_onr_netframe_0_1",
+      "td_onr_crabpots_0_0",
+      "td_onr_ropecoil_0_0",
+      "td_onr_anchor_0_0",
+      "td_onr_buoys_0_0",
+      "td_onr_figurehead_0_0",
+      "td_onr_whalebone_0_0",
+      "td_onr_whalebone_0_1",
+      "td_onr_fishstall_0_0",
+      "td_onr_fishstall_0_1",
+      "td_onr_shrine_0_0",
+      "td_onr_shrine_0_1",
+      "td_onr_tarpot_0_0"
+    ],
+    [
+      null,
+      null,
+      "td_onr_netframe_1_0",
+      "td_onr_netframe_1_1",
+      null,
+      null,
+      null,
+      null,
+      "td_onr_figurehead_1_0",
+      "td_onr_whalebone_1_0",
+      "td_onr_whalebone_1_1",
+      "td_onr_fishstall_1_0",
+      "td_onr_fishstall_1_1",
+      "td_onr_shrine_1_0",
+      "td_onr_shrine_1_1",
+      null
+    ],
+    [
+      "td_onr_bollard_0_0",
+      "td_onr_rowboat_0_0",
+      "td_onr_rowboat_0_1",
+      "td_onr_fishbasket_0_0",
+      "td_onr_kelpbarrel_0_0",
+      "td_onr_oars_0_0",
+      "td_gai_cairn_0_0",
+      "td_gai_chimes_0_0",
+      "td_gai_vane_0_0",
+      "td_gai_windsock_0_0",
+      "td_gai_heather_0_0",
+      "td_gai_drystone_0_0",
+      "td_gai_drystone_0_1",
+      "td_gai_skep_0_0",
+      "td_gai_wool_0_0",
+      "td_gai_spinwheel_0_0"
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "td_onr_oars_1_0",
+      null,
+      "td_gai_chimes_1_0",
+      "td_gai_vane_1_0",
+      "td_gai_windsock_1_0",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "td_gai_ropecoil_0_0",
+      "td_gai_millstone_0_0",
+      "td_gai_barometer_0_0",
+      "td_gai_trough_0_0",
+      "td_gai_trough_0_1",
+      "td_gai_flagline_0_0",
+      "td_gai_flagline_0_1",
+      "td_gai_herbs_0_0",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      "td_gai_barometer_1_0",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "materials": {},
+  "props": {
+    "onr_codrack": {
+      "tag": "onr_codrack",
+      "cache_key": "83cd25f95c42b89a1530fbd1",
+      "object": 5,
+      "cells": [
+        2,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 101,
+      "prompt_sha256": "bdeee8a5ddfa26306ecd9b0fd6809cfed73b5f3205d67738027957fb2a4ad7ea",
+      "render_sha256": "8e49e1f7bb8685d3b00c57c915bed22f6ae18039abe3782cf7d7556dcbd912ee",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        74,
+        43
+      ],
+      "at": [
+        0,
+        0
+      ]
+    },
+    "onr_netframe": {
+      "tag": "onr_netframe",
+      "cache_key": "4c4118a5b46ea3b59fc570b7",
+      "object": 0,
+      "cells": [
+        2,
+        2
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 141,
+      "prompt_sha256": "a2a85baeeb4c72109a5875d27de13edf7cc3d198f77a227c8bdccdb5040a8ac8",
+      "render_sha256": "8746128ed19b0f32afa82cd5d66ed87e5d5af7727ba814156fda6da8d65ee17f",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        87,
+        79
+      ],
+      "at": [
+        0,
+        2
+      ],
+      "mesh": {
+        "tool": "assets-src/gen/town_dress_net.py",
+        "pitch": [
+          4,
+          6
+        ],
+        "x0": 30,
+        "x1": 76,
+        "top": 36,
+        "depth": 34,
+        "sag": 8,
+        "ties": 8,
+        "ragged": 2,
+        "seed": 7,
+        "cord": [
+          181,
+          90,
+          24
+        ],
+        "light": [
+          247,
+          148,
+          41
+        ],
+        "dark": [
+          90,
+          41,
+          16
+        ],
+        "min_run": 3,
+        "erase": [
+          [
+            34,
+            36,
+            72,
+            58
+          ],
+          [
+            0,
+            86,
+            21,
+            95
+          ],
+          [
+            36,
+            80,
+            69,
+            95
+          ],
+          [
+            86,
+            84,
+            95,
+            95
+          ],
+          [
+            0,
+            91,
+            95,
+            95
+          ]
+        ],
+        "mend": [
+          [
+            31,
+            33,
+            37,
+            57,
+            60,
+            4
+          ],
+          [
+            72,
+            74,
+            37,
+            57,
+            60,
+            4
+          ]
+        ]
+      }
+    },
+    "onr_crabpots": {
+      "tag": "onr_crabpots",
+      "cache_key": "1ce58c934058c5b476d67113",
+      "object": 1,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 103,
+      "prompt_sha256": "34be6b361eebc40ab110f4b1c92ce2dac8bf3ab92c84320de2d9f41ce5edf43b",
+      "render_sha256": "5efd5c78383c325b5d82e31308698c8231e227073bdb8a7a39d03b31a64a8354",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        42,
+        43
+      ],
+      "at": [
+        0,
+        4
+      ]
+    },
+    "onr_ropecoil": {
+      "tag": "onr_ropecoil",
+      "cache_key": "c64bffcaf1602bf7ee9f5da7",
+      "object": 0,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 104,
+      "prompt_sha256": "d13be056b88c2b31307e9d9ea1f398f0d4aaafeef159fac42ff9bd83d52a6f45",
+      "render_sha256": "43759eb2f8799457f289e63675e0b1c8d1bf45b6d08f555f8b2573fc2201636a",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        43
+      ],
+      "at": [
+        0,
+        5
+      ]
+    },
+    "onr_anchor": {
+      "tag": "onr_anchor",
+      "cache_key": "abe39da0ea3a00add560f6ef",
+      "object": 0,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 105,
+      "prompt_sha256": "592ddceadba7abbde5413172cc2d0393d8dc53bfa9f7894a2c5b17d830245901",
+      "render_sha256": "85e6ca513b001beb4432f983dda671c77f07a75de5887910ba1a0400690c8970",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        34,
+        43
+      ],
+      "at": [
+        0,
+        6
+      ]
+    },
+    "onr_buoys": {
+      "tag": "onr_buoys_3",
+      "cache_key": "f99a549e2a3476928381aa43",
+      "object": 0,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 132,
+      "prompt_sha256": "843f5c2c230c34575a09aab52fc195c0eeb67121668629a31eabbf3bb77c2757",
+      "render_sha256": "588659f33dc216815393c497e12f640d18bfbd4df8697994e8f8f2799f8aaae0",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        42,
+        43
+      ],
+      "at": [
+        0,
+        7
+      ]
+    },
+    "onr_figurehead": {
+      "tag": "onr_figurehead_2",
+      "cache_key": "83918121adc8bf6399ed7d9f",
+      "object": 0,
+      "cells": [
+        1,
+        2
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 121,
+      "prompt_sha256": "33285915ba4e1d66db2a2a37c0a0974d4f8c7558ce4246e363ea65f89486b6ff",
+      "render_sha256": "3cb017e34c1b70a0a8c10e2b358834cc3cb461e73b80b7e5d4911688e83b5f58",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        21,
+        87
+      ],
+      "at": [
+        0,
+        8
+      ]
+    },
+    "onr_whalebone": {
+      "tag": "onr_whalebone_2",
+      "cache_key": "ebb5e73374e64dfc2584f8f8",
+      "object": 3,
+      "cells": [
+        2,
+        2
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 123,
+      "prompt_sha256": "511026f997ccdc1f8cbf497782a01d4921cd37b9ba057161d8391803c906cc19",
+      "render_sha256": "2ec447ee5c2d74bfb752e67b07f23d55fbe1a175b510eeaa3d201ec7946b18fe",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        87,
+        76
+      ],
+      "at": [
+        0,
+        9
+      ]
+    },
+    "onr_fishstall": {
+      "tag": "onr_fishstall",
+      "cache_key": "2c74cccc833721a3791c9f22",
+      "object": 0,
+      "cells": [
+        2,
+        2
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 109,
+      "prompt_sha256": "e67e72fc455cd2d1e7c90fc46e4df4a25d1554b03700dc614da7495cd5563c22",
+      "render_sha256": "02dcc02de41d00748fd51a150e0556f7c9853820252425c025a1e2f5bc2231f5",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        87,
+        83
+      ],
+      "at": [
+        0,
+        11
+      ]
+    },
+    "onr_shrine": {
+      "tag": "onr_shrine_3",
+      "cache_key": "16554fb1ef505985b31b6203",
+      "object": 0,
+      "cells": [
+        2,
+        2
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 136,
+      "prompt_sha256": "025ad1a96c0a840c1a3804f19090c5715dce33781c5649ff00e0b6a17a3da9a1",
+      "render_sha256": "d1e3190ed6f678038680ca65791ec9856754da4353561fae8dea0f3ef01339c9",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        79,
+        87
+      ],
+      "at": [
+        0,
+        13
+      ]
+    },
+    "onr_tarpot": {
+      "tag": "onr_tarpot",
+      "cache_key": "550467187f690380a10d88ff",
+      "object": 2,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 111,
+      "prompt_sha256": "67fe5a2515082ad82a5de96de9202c09ebfa0c626d76b39ef23324ba5ce1f054",
+      "render_sha256": "81f2cf8b58b0e9bba8870739559c325f35095d4d72d6c8f7f799f732eeddae0a",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        36,
+        43
+      ],
+      "at": [
+        0,
+        15
+      ]
+    },
+    "onr_bollard": {
+      "tag": "onr_bollard",
+      "cache_key": "117c53e5825447e2d7dee6a1",
+      "object": 2,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 112,
+      "prompt_sha256": "7d11ca16a5849a71bdc8186be1056f0e93ae64f957542153dcab068b9988ac03",
+      "render_sha256": "db23ba5fc105d76d452b3e00c9c7b80542d2bb6d83d64f05e067d9792f968328",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        24
+      ],
+      "at": [
+        2,
+        0
+      ]
+    },
+    "onr_rowboat": {
+      "tag": "onr_rowboat",
+      "cache_key": "9a13cc9fcc6a2c8990cb2fb4",
+      "object": 1,
+      "cells": [
+        2,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 113,
+      "prompt_sha256": "cba5bfe061407d73e9cdb6386aa6293d0367cb32bf0b183cd7d7371d63e26054",
+      "render_sha256": "23adb58f7c6cd5c2fbfe60331ce8b04e55af70a897d7b09d0fd1e7bbe5b8b2ed",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        87,
+        26
+      ],
+      "at": [
+        2,
+        1
+      ]
+    },
+    "onr_fishbasket": {
+      "tag": "onr_fishbasket",
+      "cache_key": "f8128bc69e1f6ed1e9f9dfd8",
+      "object": 1,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 114,
+      "prompt_sha256": "c887e4c7ccf453782f8930897bcfe9148d405a0fab321a8f92304fe37c1d31bb",
+      "render_sha256": "68844542269356da3dff8185461141c423ddf1fc42b92e1951a016fca7de3a5e",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        40
+      ],
+      "at": [
+        2,
+        3
+      ]
+    },
+    "onr_kelpbarrel": {
+      "tag": "onr_kelpbarrel",
+      "cache_key": "35c6ac0a934f5c8aa8318e09",
+      "object": 2,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 115,
+      "prompt_sha256": "3c6f6a9886d94b54d73ebfbcec8703a9d050f92408fdc6bc9041a12d8fd69011",
+      "render_sha256": "15fce8913ba0a11077d6ac4d4dec63155e08d585a94ecf232f55be3d226b010e",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        38,
+        43
+      ],
+      "at": [
+        2,
+        4
+      ]
+    },
+    "onr_oars": {
+      "tag": "onr_oars",
+      "cache_key": "78d6f404df70046d8ccb3cfc",
+      "object": 3,
+      "cells": [
+        1,
+        2
+      ],
+      "town": "td_onrac",
+      "model": "ultra",
+      "seed": 116,
+      "prompt_sha256": "f8525848f4b71ef63b265fde4d86678a7d92fd4627689963caa1ffba60504f22",
+      "render_sha256": "152f31cb99cf9c79429f7717df852ff31c82e189bc7123353288352399b8d91b",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        17,
+        87
+      ],
+      "at": [
+        2,
+        5
+      ]
+    },
+    "gai_cairn": {
+      "tag": "gai_cairn",
+      "cache_key": "d5f74906a2e7fb937f3afe82",
+      "object": 1,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 201,
+      "prompt_sha256": "3b6a51b26bd23b4aa2ce770734ea6154fe09106def08e8789c5119da9dd43540",
+      "render_sha256": "ca64436ad2b76b6b849f05ef091e43b012b3d171d110376fc81a4260e68b28c5",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        43
+      ],
+      "at": [
+        2,
+        6
+      ]
+    },
+    "gai_chimes": {
+      "tag": "gai_chimes_2",
+      "cache_key": "e553217b820d610fea9c5feb",
+      "object": 2,
+      "cells": [
+        1,
+        2
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 124,
+      "prompt_sha256": "7030d13bec8b1cc21fcd1a60dcfc0ecc0d516da1bf25836abaee4ee26560dcc6",
+      "render_sha256": "0b1ae2fdaae1f103b7e96b30f3787e68403ac692412d5b307a6f686f19c5601e",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        25,
+        87
+      ],
+      "at": [
+        2,
+        7
+      ]
+    },
+    "gai_vane": {
+      "tag": "gai_vane_4",
+      "cache_key": "601023d11bc19534aa95fadf",
+      "object": 0,
+      "cells": [
+        1,
+        2
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 237,
+      "prompt_sha256": "d08b7adfe80d4f2a1956492f9f749cf54a5f99142f39122573b2204d5105090e",
+      "render_sha256": "1db2b30e88526f55554b168c89a556a3b40b472555fe6ec7104be35560e58954",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        61
+      ],
+      "at": [
+        2,
+        8
+      ]
+    },
+    "gai_windsock": {
+      "tag": "gai_windsock",
+      "cache_key": "87ce6236eebb105380a31970",
+      "object": 1,
+      "cells": [
+        1,
+        2
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 204,
+      "prompt_sha256": "b15b2836b8ee7dae0ca6e56b6394cea6203043090f0ab484154e729fa48df76e",
+      "render_sha256": "e18a9317fc8edb90f357e30d245bc28eecb9ab2b2344873a75f1ea3fb9f85af1",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        16,
+        87
+      ],
+      "at": [
+        2,
+        9
+      ]
+    },
+    "gai_heather": {
+      "tag": "gai_heather",
+      "cache_key": "545cfcbbd67fa008d1ae8b05",
+      "object": 0,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 205,
+      "prompt_sha256": "90633847ebd9049e31d8e234d5ac903b7c3e12456274782bd9474020068f6f49",
+      "render_sha256": "01f3a1b093e3debea765ed319e048e72b4217a896e37246a9d25390861d6f835",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        36,
+        43
+      ],
+      "at": [
+        2,
+        10
+      ]
+    },
+    "gai_drystone": {
+      "tag": "gai_drystone",
+      "cache_key": "4abdb7c11465ca2645775c75",
+      "object": 1,
+      "cells": [
+        2,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 206,
+      "prompt_sha256": "cfbd2a4d022496222a864505740b5bd1e3c7349c8d545617c85b9debe9d9337e",
+      "render_sha256": "ffa53ce7a3c5d37f3ce917f705ce4bf63814ada281c00c22acbefb57d2bc78ad",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        87,
+        41
+      ],
+      "at": [
+        2,
+        11
+      ]
+    },
+    "gai_skep": {
+      "tag": "gai_skep",
+      "cache_key": "eb5a10f46c1659b46140a1b2",
+      "object": 2,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 207,
+      "prompt_sha256": "9d19542616b5d414e42d3e4a418a3ffac08f1a25b32a9a9c1ec6c1690b86c537",
+      "render_sha256": "0871b50b4cc9993455b42130623badfdfbe9c35db9097dab9b977afa78e1d00a",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        34
+      ],
+      "at": [
+        2,
+        13
+      ]
+    },
+    "gai_wool": {
+      "tag": "gai_wool_2",
+      "cache_key": "7bb2bbe97233aa8acd62e50a",
+      "object": 3,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 127,
+      "prompt_sha256": "8551043a2bc8ce4fcefd6950e1516fa69cebf340bf8b6d2088c7eea9952c386c",
+      "render_sha256": "ecf1c05c623d63110f3a9efc7ec7ff7aca96cf314ed7d25fe9463ab571977e91",
+      "cut": {
+        "mode": "flood",
+        "tol": 12,
+        "rim": 4,
+        "pocket": 0,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        39
+      ],
+      "at": [
+        2,
+        14
+      ]
+    },
+    "gai_spinwheel": {
+      "tag": "gai_spinwheel",
+      "cache_key": "b9d94854d3cc38f42788d593",
+      "object": 0,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 209,
+      "prompt_sha256": "b019338a23c3e11b3d7432df3896db380105fec42a6b022bf52a3e8e81e6737e",
+      "render_sha256": "5e241f79ff1eec5e6e55ac2d7ac7f88128477fb1bb3ebe296ed3baaec8ada719",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        32,
+        43
+      ],
+      "at": [
+        2,
+        15
+      ]
+    },
+    "gai_ropecoil": {
+      "tag": "gai_ropecoil_4",
+      "cache_key": "570dfa78161ac26cd35eecf1",
+      "object": 0,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 231,
+      "prompt_sha256": "7681388c39ea85c6d5323e62535e5c3aeca2fcb6aa2464a9aea85c317fd9ac96",
+      "render_sha256": "523d9271def9be0c7e5e961f5525fd25e78b189eb9b2501cb764e36654bd4600",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        41,
+        43
+      ],
+      "at": [
+        4,
+        0
+      ]
+    },
+    "gai_millstone": {
+      "tag": "gai_millstone_2",
+      "cache_key": "b554c703d9b1535e93e02aff",
+      "object": 0,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 126,
+      "prompt_sha256": "512f1f2b2c03a5a6d67c554bf795bb9ce5eb6f105040ee14fcc9694399255cfb",
+      "render_sha256": "1c9f81775a4d008911ee43b5239d96c3e00164b9b3cc8f6cd47bba41ae9e6ec8",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        39
+      ],
+      "at": [
+        4,
+        1
+      ]
+    },
+    "gai_barometer": {
+      "tag": "gai_barometer",
+      "cache_key": "cb69b53a28b8d9ca1a9302c1",
+      "object": 0,
+      "cells": [
+        1,
+        2
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 213,
+      "prompt_sha256": "5938989f0872ee799e78d3aeb9a2a6dc0f58bc58a1b5b9fad57bae024d53f2c4",
+      "render_sha256": "28e4fed6860503d7036bc3f66fa3796f1472c3b3560b10ab88a6710de6393da1",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        20,
+        87
+      ],
+      "at": [
+        4,
+        2
+      ]
+    },
+    "gai_trough": {
+      "tag": "gai_trough",
+      "cache_key": "43ec6a74030e1401f58132c8",
+      "object": 2,
+      "cells": [
+        2,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 214,
+      "prompt_sha256": "31d4e97b4e05c52588d6da9dd4188222458d020b733681a2c260abc2ef954e63",
+      "render_sha256": "71e541e485f8df4c8c35c17a20d63b3ab8c318408992ba6b8ac29b1172ff86de",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        87,
+        32
+      ],
+      "at": [
+        4,
+        3
+      ]
+    },
+    "gai_flagline": {
+      "tag": "gai_flagline",
+      "cache_key": "d95bcf9fca61c68e05aa7c85",
+      "object": 0,
+      "cells": [
+        2,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 215,
+      "prompt_sha256": "ed0d6804b2bcf2d9103807d6f136915c5e9ff097d6fa50c6818635c57c079936",
+      "render_sha256": "273e6182c3ab0706101e300f0d31b2d61ba3da0ab7c4159884be83ff84fb85d0",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        87,
+        36
+      ],
+      "at": [
+        4,
+        5
+      ]
+    },
+    "gai_herbs": {
+      "tag": "gai_herbs",
+      "cache_key": "a363e363250a9e6dbbc5551e",
+      "object": 3,
+      "cells": [
+        1,
+        1
+      ],
+      "town": "td_gaia",
+      "model": "ultra",
+      "seed": 216,
+      "prompt_sha256": "a0c4da4e2f0237e23b64e314e6fced5aa731854db15c3cfcf17f428818f69995",
+      "render_sha256": "8e1e2c405bcd3d03a7fdebd6f5789c7c4d37c2bf3a7ab08583506dc87a15cdf6",
+      "cut": {
+        "mode": "flood",
+        "tol": 30,
+        "rim": 4,
+        "pocket": 6,
+        "join": 3
+      },
+      "pixelize": {
+        "fill": 0.9,
+        "colors": 14,
+        "seed": 0,
+        "sharpen": 1.0,
+        "outline": "selective",
+        "apron": 0.0
+      },
+      "fig_px": [
+        43,
+        36
+      ],
+      "at": [
+        4,
+        7
+      ]
+    }
+  },
+  "note": "Pass TD (docs/TOWN_DRESS_PLAN.md; user ruling 2026-12-04): new static town props for Onrac and Gaia in their approved themes (docs/TOWN_THEMES.md 8, 9), Stable Image Ultra renders (2x2 variant grids on white) re-cut offline from the render cache; unledgered renders (user ruling 2026-12-04), provenance per prop; no Gemini, no OpenAI"
+}

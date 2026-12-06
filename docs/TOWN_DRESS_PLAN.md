@@ -197,3 +197,18 @@ The old pick (`onr_netpile_5` #2) is archived in `gen/approved/_retired/props_td
 native cut) and `town_dress_spec.RETIRED_V2`. Placements (`water/town_onrac_dress.py`): six heaps became three
 frames, each base row where a heap stood or beside the racks: between the cod racks (8, 15), the west quay yard
 (17, 24) and the east quay yard (30, 25; the fish basket there went); Onrac places 65 TD props.
+
+## 8. Pass TDU: the user's own renders (user ruling 2026-12-06)
+
+The user re-rendered all 31 props in ChatGPT from six prop-sheet packs (`~/temp/ff-game/prop_packs/`: per sheet a
+numbered collage of the Bedrock props in the wanted layout, the town's concept board and an in-game screenshot; one
+prompt per sheet, 4-8 props each, on flat #FF00FF) and judged each a better fit for a 16-bit RPG. The renders are
+tracked in `gen/user_art/props_td/<pack>.png` and decoded by `gen/town_dress_user.py`: the sheets came back as true
+pixel art on an exact grid (6, 4 or 8 screen px per art px, every block one colour) at the game's own scale, so each
+prop is read off its grid without resampling (15-bit snap, binary alpha), centred in its footprint with its base on
+the second-last row like the Bedrock cut; a sheet whose piece count differs from its layout, a non-uniform block or a
+figure over its footprint is refused. Art sizes: 1x1 props 36-47 px, 2x2 90 px, 1x2 42-44 x 84-88, 2x1 84-88 x 42-44;
+26-34 colours each (the Bedrock cut used 14). `town_dress_cut.py` builds the same sheet layout and cell names from
+them (`backend: user`; `--check` and the gen selftest re-import every render byte for byte), so no map changed. The
+Bedrock sheet is archived in `gen/approved/_retired/props_td_v3/`; `SPEC` keeps its picks (the layout and history).
+

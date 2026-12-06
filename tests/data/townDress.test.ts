@@ -1,8 +1,9 @@
 /**
  * Pass TD (docs/TOWN_DRESS_PLAN.md): the new static town props of Onrac and Gaia. The sheet
  * assets-src/gen/approved/town/props_td.{png,json} (re-cut by assets-src/gen/town_dress_cut.py) holds at least 10 new
- * props per town; each prop's render is recorded by its provenance (unledgered Bedrock calls, user ruling 2026-12-04)
- * and matches the cached render byte for byte; each town places its own props densely, never on a door, transition,
+ * props per town; since pass TDU (user ruling 2026-12-06) every prop is the user's own ChatGPT render, tracked in
+ * assets-src/gen/user_art/props_td/ and recorded by its sha256 (the Bedrock sheet is archived in
+ * approved/_retired/props_td_v3); each town places its own props densely, never on a door, transition,
  * NPC or inspect cell; the tall props walk behind all but their base row (the tools/walk_behind.py default).
  */
 import { describe, it, expect } from 'vitest';
@@ -10,8 +11,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
-interface Prop { tag: string; cache_key: string; cells: [number, number]; town: string; model: string; seed: number;
-  prompt_sha256: string; render_sha256: string }
+interface Prop { tag: string; cells: [number, number]; town: string; source: string; file: string; sha256: string;
+  pitch: number; art_px: [number, number] }
 interface Sheet { kit: string; backend: string; cells: (string | null)[][]; props: Record<string, Prop> }
 interface Obj { type: string; x: number; y: number; parts?: (string | null)[][]; collide?: string; alpha_min?: number }
 interface Cell { x: number; y: number }
@@ -26,18 +27,19 @@ const propOf = (o: Obj) => (o.parts?.[0]?.[0] ?? '').replace(/^td_/, '').replace
 const sha = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
 
 describe('pass TD: the new town props', () => {
-  it('is a town-kit Bedrock sheet with at least 10 props per town, each render matching its recorded provenance', () => {
+  it('is a town-kit user sheet with at least 10 props per town, each from a tracked render matching its sha256', () => {
     expect(sheet.kit).toBe('town');
-    expect(sheet.backend).toBe('bedrock');
+    expect(sheet.backend).toBe('user');
     for (const [, label] of TOWNS) {
       expect(Object.values(sheet.props).filter((p) => p.town === label).length, label).toBeGreaterThanOrEqual(10);
     }
     for (const [id, p] of Object.entries(sheet.props)) {
-      expect(p.model, id).toBe('ultra');
-      expect(p.prompt_sha256, id).toMatch(/^[0-9a-f]{64}$/);
-      const png = `assets-src/gen/cache/${p.cache_key}.png`;
-      expect(existsSync(png), `${id}: ${png}`).toBe(true);
-      expect(sha(png), id).toBe(p.render_sha256);
+      expect(p.source, id).toBe('user');
+      expect(p.file, id).toMatch(/^assets-src\/gen\/user_art\/props_td\/[a-z_]+\.png$/);
+      expect(existsSync(p.file), `${id}: ${p.file}`).toBe(true);
+      expect(sha(p.file), id).toBe(p.sha256);
+      expect(p.art_px[0], id).toBeLessThanOrEqual(p.cells[0] * 48);
+      expect(p.art_px[1], id).toBeLessThan(p.cells[1] * 48);
       for (let r = 0; r < p.cells[1]; r++) for (let c = 0; c < p.cells[0]; c++) {
         expect(cells.has(`td_${id}_${r}_${c}`), `td_${id}_${r}_${c}`).toBe(true);
       }
