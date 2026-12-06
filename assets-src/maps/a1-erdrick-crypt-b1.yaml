@@ -292,6 +292,26 @@ patches:
   - [34, 27]
   - [35, 27]
   - [36, 27]
+- id: cs01_door_a_face
+  flag: CS01_DOOR_A
+  ground: F
+  cells:
+  - [27, 7]
+  - [28, 7]
+  - [29, 7]
+  - [27, 8]
+  - [28, 8]
+  - [29, 8]
+- id: cs01_door_b_face
+  flag: CS01_DOOR_B
+  ground: F
+  cells:
+  - [34, 25]
+  - [35, 25]
+  - [36, 25]
+  - [34, 26]
+  - [35, 26]
+  - [36, 26]
 ambient:
 - {kind: flame, prop: wall_torch, x: 18, y: 4}
 - {kind: flame, prop: wall_torch, x: 25, y: 4}

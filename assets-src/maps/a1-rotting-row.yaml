@@ -182,3 +182,13 @@ patches:
   - [9, 8]
   - [10, 8]
   - [11, 8]
+- id: cs02_false_wall_face
+  flag: CS02_FALSE_WALL
+  ground: F
+  cells:
+  - [9, 6]
+  - [10, 6]
+  - [11, 6]
+  - [9, 7]
+  - [10, 7]
+  - [11, 7]

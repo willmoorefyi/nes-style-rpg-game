@@ -4544,6 +4544,39 @@
   items: { lute: 1, potion: 6, antidote: 2 }
   gold: 600
   enemies: []
+- id: cs_01_door_a
+  name: CS-1 site 1 - the east slab sunk (crypt B1; the passage into the east wing)
+  mode: field
+  map: a1-erdrick-crypt-b1
+  spawn: [24, 9]
+  facing: right
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS01_DOOR_A]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_01_door_b
+  name: CS-1 site 1 - the south slab sunk (crypt B1; the passage to the stair room)
+  mode: field
+  map: a1-erdrick-crypt-b1
+  spawn: [31, 27]
+  facing: right
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS01_DOOR_A, CS01_DOOR_B]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_02_wall
+  name: CS-1 site 2 - the false wall open (Rotting Row's back room)
+  mode: field
+  map: a1-rotting-row
+  spawn: [13, 8]
+  facing: left
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS02_FALSE_WALL]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
 - id: cs_01_boss
   name: CS-1 site 1 - before the Grave Warden (crypt B2, the passage open)
   mode: field

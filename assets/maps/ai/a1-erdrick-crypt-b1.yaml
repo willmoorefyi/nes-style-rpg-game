@@ -11,7 +11,8 @@ art:
     assets/maps/ai/a1-erdrick-crypt-b1/below_1_1.png, assets/maps/ai/a1-erdrick-crypt-b1/below_1_2.png, assets/maps/ai/a1-erdrick-crypt-b1/below_2_0.png, assets/maps/ai/a1-erdrick-crypt-b1/below_2_1.png,
     assets/maps/ai/a1-erdrick-crypt-b1/below_2_2.png]
   above: [null, null, null, assets/maps/ai/a1-erdrick-crypt-b1/above_1_0.png, assets/maps/ai/a1-erdrick-crypt-b1/above_1_1.png, null, null, null, null]
-  patches: {cs01_door_a: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_a.png, cs01_door_b: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_b.png}
+  patches: {cs01_door_a: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_a.png, cs01_door_b: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_b.png, cs01_door_a_face: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_a_face.png,
+    cs01_door_b_face: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_b_face.png}
 entrances:
   arrival: [21, 6]
   from_b2: [38, 27]
@@ -176,3 +177,23 @@ patches:
   - [35, 27]
   - [36, 27]
   terrain: 8
+- id: cs01_door_a_face
+  flag: CS01_DOOR_A
+  cells:
+  - [27, 7]
+  - [28, 7]
+  - [29, 7]
+  - [27, 8]
+  - [28, 8]
+  - [29, 8]
+  terrain: 1
+- id: cs01_door_b_face
+  flag: CS01_DOOR_B
+  cells:
+  - [34, 25]
+  - [35, 25]
+  - [36, 25]
+  - [34, 26]
+  - [35, 26]
+  - [36, 26]
+  terrain: 1

@@ -25,6 +25,7 @@ CAVE = {"floor_stone": {"from": "ar_cave"}, "rubble": {"from": "ar_temple_rubble
         "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
         "in_wall_face": {"from": "temple_wall_face", "hue": -170, "sat": 1.3, "shade": 1.0},
         "floor": {"from": "ar_dirt", "shade": 0.8}, "water": {"from": "water", "shade": 0.7}}
+FLOORS = "-_%+="                            # the ground chars that open a wall (a floor-opening patch)
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 
@@ -57,6 +58,30 @@ class SiteFloor(Room):
         self.encounters_.append({"x": x, "y": y, "enemyIds": enemies, "flag": f"CS{self.n:02d}_BOSS", "isBoss": True,
                                  "message": message})
 
+    def opening_faces(self) -> list[dict]:
+        """CS-1 fix: each floor-opening patch's companion face patch. An opened cell shows the wall above it as a
+        2-row face, as `Grid.faces(2)` would have made it had the passage been carved: on the grid with the patch
+        applied, up to 2 wall tops (`W`) above each opened cell become faces (`F`), stopping at a non-`W` cell. The
+        face cells are a second patch on the same flag (`<pid>_face`, ground `F`, a wall like `W`, so collision is
+        unchanged)."""
+        out = []
+        for p in self.patches:
+            if p.get("ground") not in FLOORS or p["id"].endswith("_face"):
+                continue
+            opened = [row[:] for row in self.g.g]
+            for x, y in p["cells"]:
+                opened[y][x] = p["ground"]
+            faces = []
+            for x, y in p["cells"]:
+                for k in (1, 2):
+                    if y - k < 0 or opened[y - k][x] != "W":
+                        break
+                    faces.append([x, y - k])
+            if faces:
+                out.append({"id": f"{p['id']}_face", "flag": p["flag"], "ground": "F",
+                            "cells": sorted(faces, key=lambda c: (c[1], c[0]))})
+        return out
+
     def write_floor(self, header: str, entrances: dict, *, table: list[dict] | None, roots: list | None = None,
                     backdrop: str = "temple", extra: dict | None = None, music: str = "dungeon"):
         """`table`: the floor's five rows (None: a quiet map, chance 0). `roots`: the entrances (names or cells) the
@@ -65,6 +90,8 @@ class SiteFloor(Room):
                  "battleBackgrounds": {"default": backdrop},
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
         doc = {"exit": self.exit, **(extra or {})}
+        self.patches = [p for p in self.patches if not p["id"].endswith("_face")]
+        self.patches += self.opening_faces()
         for k, v in (("inspect", self.inspect), ("patches", self.patches), ("sequences", self.sequences),
                      ("scriptedEncounters", self.encounters_), ("keyItemGates", self.gates)):
             if v:
