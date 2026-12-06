@@ -1,9 +1,9 @@
 {
   "kit": "overworld",
   "sheet": "landmarks_lm",
-  "backend": "bedrock",
+  "backend": "user",
   "tool": "assets-src/gen/landmark_cut.py",
-  "approved": "2026-11-19",
+  "approved": "2026-12-06",
   "tile": 48,
   "cells": [
     [
@@ -118,454 +118,306 @@
   "materials": {},
   "landmarks": {
     "volcano": {
-      "tag": "volcano_ultra_b_21",
-      "cache_key": "3a63033a49d65f324f852e74",
+      "tag": "volcano",
       "cells": [
         3,
         2
       ],
-      "model": "ultra",
-      "seed": 21,
-      "pass": "LM",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 24,
-        "smoke_y": 0.115
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.15
-      },
-      "post": null,
-      "fig_px": [
-        127,
-        88
+      "source": "user",
+      "pack": "ow_wide",
+      "file": "assets-src/gen/user_art/landmarks/ow_wide.png",
+      "sha256": "df208b87fac7a0ff389c3416ead9391ca7912f526897d32928344d66ebef07ac",
+      "index": 0,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        135,
+        90
       ],
-      "approved": "2026-11-19",
-      "note": "LM-INT: the grey smoke over the crater is cut (smoke_y); the engine draws it (ambient smoke)",
+      "approved": "2026-12-06",
+      "note": "OWA: the user's render has no smoke; the engine draws it (ambient smoke, re-anchored on its crater)",
       "at": [
         0,
         0
       ]
     },
     "buried_hull": {
-      "tag": "buried_hull_ultra_d_42",
-      "cache_key": "f0dad187220beca2c6552a2a",
+      "tag": "buried_hull",
       "cells": [
         3,
         2
       ],
-      "model": "ultra",
-      "seed": 42,
-      "pass": "LM",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 6,
-        "pocket": 5
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.3
-      },
-      "post": null,
-      "fig_px": [
-        133,
-        80
+      "source": "user",
+      "pack": "ow_wide",
+      "file": "assets-src/gen/user_art/landmarks/ow_wide.png",
+      "sha256": "df208b87fac7a0ff389c3416ead9391ca7912f526897d32928344d66ebef07ac",
+      "index": 1,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        135,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         0,
         3
       ]
     },
     "windmill": {
-      "tag": "windmill_ultra_a_13",
-      "cache_key": "dea2cc1542d91963ac1dc564",
+      "tag": "windmill",
       "cells": [
         2,
         3
       ],
-      "nobg_key": "dc870bfdf2a1c4953d5e8bae",
-      "model": "ultra",
-      "seed": 13,
-      "pass": "LM",
-      "cut": {
-        "mode": "remove_bg",
-        "tol": 28,
-        "soft_y": 0.76,
-        "soft_alpha": 24
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 18,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.1,
-        "edge_light": 0.2
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        117
+      "source": "user",
+      "pack": "ow_tall_a",
+      "file": "assets-src/gen/user_art/landmarks/ow_tall_a.png",
+      "sha256": "6960a4a6705a0d2eafb8e792dffb6382a790f9dc9f8987468884b317a1449e96",
+      "index": 0,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        135
       ],
-      "approved": "2026-11-19",
-      "note": "LM-INT: re-cut with its grass, path and bushes base, kept solid (soft_y alpha > soft_alpha, closed, holes filled); no outline round the bottom apron",
+      "approved": "2026-12-06",
       "at": [
         0,
         6
       ]
     },
     "cave_mouth": {
-      "tag": "cave_mouth_ultra_a_12",
-      "cache_key": "f463c668b21b92774d2feea3",
+      "tag": "cave_mouth",
       "cells": [
         2,
         2
       ],
-      "nobg_key": "321117058fb19abaace7f1f9",
-      "model": "ultra",
-      "seed": 12,
-      "pass": "LM",
-      "cut": {
-        "mode": "remove_bg",
-        "tol": 28
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.15
-      },
-      "post": "taupe",
-      "fig_px": [
-        88,
-        77
+      "source": "user",
+      "pack": "ow_square",
+      "file": "assets-src/gen/user_art/landmarks/ow_square.png",
+      "sha256": "54e07831ff1ffe70a2e03a22d76b38f8e3f88ee5d9135d247fe11f3ea4519305",
+      "index": 0,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
+      "note": "OWA: the opening centred at the bottom (13 caves place it, some with a -24 px offset)",
       "at": [
         0,
         8
       ]
     },
     "tower": {
-      "tag": "tower_ultra_a_3",
-      "cache_key": "80b1727353dc2fc7c3af6bf1",
+      "tag": "tower",
       "cells": [
         2,
         3
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "green_y": 0.85
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        73,
-        133
+      "source": "user",
+      "pack": "ow_tall_a",
+      "file": "assets-src/gen/user_art/landmarks/ow_tall_a.png",
+      "sha256": "6960a4a6705a0d2eafb8e792dffb6382a790f9dc9f8987468884b317a1449e96",
+      "index": 2,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        135
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         0,
         10
       ]
     },
     "shrine": {
-      "tag": "shrine_ultra_a_3",
-      "cache_key": "b3a0652919f92bc6660074d4",
+      "tag": "shrine",
       "cells": [
         2,
         2
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "green_y": 0.6
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.15
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        73
+      "source": "user",
+      "pack": "ow_square",
+      "file": "assets-src/gen/user_art/landmarks/ow_square.png",
+      "sha256": "54e07831ff1ffe70a2e03a22d76b38f8e3f88ee5d9135d247fe11f3ea4519305",
+      "index": 1,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         0,
         12
       ]
     },
     "dock_post": {
-      "tag": "dock_post_ultra_a_3",
-      "cache_key": "bd1f501d587eae6660ade39b",
+      "tag": "dock_post",
       "cells": [
         1,
         1
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 3
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.15
-      },
-      "post": null,
-      "fig_px": [
-        28,
-        44
+      "source": "user",
+      "pack": "ow_wide",
+      "file": "assets-src/gen/user_art/landmarks/ow_wide.png",
+      "sha256": "df208b87fac7a0ff389c3416ead9391ca7912f526897d32928344d66ebef07ac",
+      "index": 2,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        35,
+        45
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         0,
         14
       ]
     },
     "sky_ring": {
-      "tag": "sky_ring_ultra_b_4",
-      "cache_key": "ae6cc0fa83fbbf2a377f630d",
+      "tag": "sky_ring",
       "cells": [
         2,
         2
       ],
-      "model": "ultra",
-      "seed": 4,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "pocket": 7,
-        "green_y": 0.7
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.1
-      },
-      "post": null,
-      "fig_px": [
-        84,
-        88
+      "source": "user",
+      "pack": "ow_square",
+      "file": "assets-src/gen/user_art/landmarks/ow_square.png",
+      "sha256": "54e07831ff1ffe70a2e03a22d76b38f8e3f88ee5d9135d247fe11f3ea4519305",
+      "index": 2,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         3,
         0
       ]
     },
     "ice_floe": {
-      "tag": "ice_floe_ultra_a_1",
-      "cache_key": "eeddd7fe1e2492076ea6636f",
+      "tag": "ice_floe",
       "cells": [
         2,
         2
       ],
-      "model": "ultra",
-      "seed": 1,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        69
+      "source": "user",
+      "pack": "ow_square",
+      "file": "assets-src/gen/user_art/landmarks/ow_square.png",
+      "sha256": "54e07831ff1ffe70a2e03a22d76b38f8e3f88ee5d9135d247fe11f3ea4519305",
+      "index": 3,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         3,
         2
       ]
     },
     "waterfall": {
-      "tag": "waterfall_ultra_b_3",
-      "cache_key": "992db99b04bffd7790c25e53",
+      "tag": "waterfall",
       "cells": [
         2,
         3
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.1
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        114
+      "source": "user",
+      "pack": "ow_tall_b",
+      "file": "assets-src/gen/user_art/landmarks/ow_tall_b.png",
+      "sha256": "2b906425a7db25cf91f910adca8c406fe8b0edcae2c8d13e4b5ab28c0f86fd93",
+      "index": 2,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        135
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         3,
         4
       ]
     },
     "tent": {
-      "tag": "tent_ultra_a_1",
-      "cache_key": "9f0bb0baf937c583bd57120c",
+      "tag": "tent",
       "cells": [
         2,
         2
       ],
-      "model": "ultra",
-      "seed": 1,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "green_y": 0.8
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.1
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        68
+      "source": "user",
+      "pack": "ow_square",
+      "file": "assets-src/gen/user_art/landmarks/ow_square.png",
+      "sha256": "54e07831ff1ffe70a2e03a22d76b38f8e3f88ee5d9135d247fe11f3ea4519305",
+      "index": 4,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         3,
         6
       ]
     },
     "dome": {
-      "tag": "dome_ultra_a_2",
-      "cache_key": "a1c7267523a085f1ec616fa4",
+      "tag": "dome",
       "cells": [
         2,
         2
       ],
-      "model": "ultra",
-      "seed": 2,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "green_y": 0.78
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        69
+      "source": "user",
+      "pack": "ow_square",
+      "file": "assets-src/gen/user_art/landmarks/ow_square.png",
+      "sha256": "54e07831ff1ffe70a2e03a22d76b38f8e3f88ee5d9135d247fe11f3ea4519305",
+      "index": 5,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         3,
         8
       ]
     },
     "tuft": {
-      "tag": "tuft_ultra_a_2",
-      "cache_key": "e1212c7b0403dcc3b0784843",
+      "tag": "tuft",
       "cells": [
         1,
         1
       ],
-      "model": "ultra",
-      "seed": 2,
-      "pass": "LM2",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 3
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        44,
-        27
+      "source": "user",
+      "pack": "ow_wide",
+      "file": "assets-src/gen/user_art/landmarks/ow_wide.png",
+      "sha256": "df208b87fac7a0ff389c3416ead9391ca7912f526897d32928344d66ebef07ac",
+      "index": 3,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        45,
+        32
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         3,
         10
       ]
     }
   },
-  "note": "LM-INT: the user's picks of passes LM / LM2 (Stability Ultra renders, the cave mouth and the windmill through remove_bg), re-cut offline from the render cache"
+  "note": "LM-INT: the user's picks of passes LM / LM2 (Stability Ultra renders, the cave mouth and the windmill through remove_bg), re-cut offline from the render cache. Pass OWA (user ruling 2026-12-06): every icon is now the user's own ChatGPT render (gen/user_art/landmarks/, gen/landmark_user.py), decoded on its exact pixel grid; the Bedrock sheet is archived in approved/_retired/landmarks_lm_v1"
 }

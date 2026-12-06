@@ -1,21 +1,30 @@
 /**
- * LM-INT / LM4-INT: the approved Bedrock landmark sheets (assets-src/gen/approved/overworld/landmarks_lm.json and
- * landmarks_lm4.json, re-cut by assets-src/gen/landmark_cut.py from the render cache), their placement on the world
- * and town maps, and the volcano's ambient smoke on the world map.
+ * LM-INT / LM4-INT: the landmark sheets (assets-src/gen/approved/overworld/landmarks_lm{,4,5}.json, built by
+ * assets-src/gen/landmark_cut.py), their placement on the world and town maps, and the volcano's ambient smoke on the
+ * world map. Since pass OWA (user ruling 2026-12-06) every icon is the user's own ChatGPT render
+ * (gen/user_art/landmarks/, gen/landmark_user.py); the Bedrock picks' history is checked on their archived sheets
+ * (approved/_retired/landmarks_lm*_v1).
  */
 import { describe, it, expect } from 'vitest';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { validateMapData } from '../../src/core/schemaValidation.js';
 
 interface Entry { tag: string; cache_key: string; nobg_key?: string; model: string; seed: number; pass: string;
   cells: [number, number]; at: [number, number]; approved: string; cut: object; pixelize: object }
+interface UserEntry { source: string; file: string; sha256: string; art_px: [number, number] }
 interface Sheet { tile: number; cells: (string | null)[][]; landmarks: Record<string, Entry> }
 
 const read = (n: string) => JSON.parse(readFileSync(`assets-src/gen/approved/overworld/${n}.json`, 'utf-8')) as Sheet;
+const retired = (n: string) =>
+  JSON.parse(readFileSync(`assets-src/gen/approved/_retired/${n}_v1/${n}.json`, 'utf-8')) as Sheet;
 const sheet = read('landmarks_lm');
 const sheet4 = read('landmarks_lm4');
 const sheet5 = read('landmarks_lm5');
+const old1 = retired('landmarks_lm');
+const old4 = retired('landmarks_lm4');
+const old5 = retired('landmarks_lm5');
 const ledger = readFileSync('assets-src/gen/cache/bedrock_ledger.jsonl', 'utf-8').trim().split('\n')
   .map((l) => JSON.parse(l) as { event: string; key?: string; pass?: string });
 const PICKS: Record<string, string> = {
@@ -36,9 +45,9 @@ const PICKS4: Record<string, [string, number, number]> = {
 };
 
 describe('the approved landmark sheet', () => {
-  it('holds the user\'s picks, each from a ledgered LM / LM2 render', () => {
-    expect(Object.fromEntries(Object.entries(sheet.landmarks).map(([n, e]) => [n, e.tag]))).toEqual(PICKS);
-    for (const [name, e] of Object.entries(sheet.landmarks)) {
+  it('the archived Bedrock sheet held the user\'s LM / LM2 picks, each from a ledgered render', () => {
+    expect(Object.fromEntries(Object.entries(old1.landmarks).map(([n, e]) => [n, e.tag]))).toEqual(PICKS);
+    for (const [name, e] of Object.entries(old1.landmarks)) {
       const row = ledger.find((r) => r.event === 'request' && r.key === e.cache_key);
       expect(row, `${name}: ${e.cache_key} in the BR ledger`).toBeDefined();
       expect(['LM', 'LM2']).toContain(row!.pass);
@@ -46,14 +55,14 @@ describe('the approved landmark sheet', () => {
       expect(e.approved).toBe('2026-11-19');
       if (e.nobg_key) expect(ledger.some((r) => r.key === e.nobg_key), `${name}: remove_bg key`).toBe(true);
     }
-    expect(sheet.landmarks.windmill.nobg_key).toBeDefined();
-    expect(sheet.landmarks.cave_mouth.nobg_key).toBeDefined();
+    expect(old1.landmarks.windmill.nobg_key).toBeDefined();
+    expect(old1.landmarks.cave_mouth.nobg_key).toBeDefined();
   });
 
-  it('LM4: holds the user\'s LM4 picks at their sizes, each from a ledgered LM4 render', () => {
-    expect(Object.fromEntries(Object.entries(sheet4.landmarks).map(([n, e]) => [n, [e.tag, ...e.cells]])))
+  it('LM4: the archived Bedrock sheet held the LM4 picks at their sizes, each from a ledgered LM4 render', () => {
+    expect(Object.fromEntries(Object.entries(old4.landmarks).map(([n, e]) => [n, [e.tag, ...e.cells]])))
       .toEqual(PICKS4);
-    for (const [name, e] of Object.entries(sheet4.landmarks)) {
+    for (const [name, e] of Object.entries(old4.landmarks)) {
       const row = ledger.find((r) => r.event === 'request' && r.key === e.cache_key);
       expect(row, `${name}: ${e.cache_key} in the BR ledger`).toBeDefined();
       expect(row!.pass).toBe('LM4');
@@ -61,7 +70,21 @@ describe('the approved landmark sheet', () => {
       expect(e.approved).toBe('2026-11-19');
       if (e.nobg_key) expect(ledger.some((r) => r.key === e.nobg_key), `${name}: remove_bg key`).toBe(true);
     }
-    expect(sheet4.landmarks.fishing_boat.nobg_key).toBeDefined();
+    expect(old4.landmarks.fishing_boat.nobg_key).toBeDefined();
+  });
+
+  it('OWA: every icon is the user\'s render, tracked and matching its sha256, at the Bedrock pick\'s size', () => {
+    const sha = (f: string) => createHash('sha256').update(readFileSync(f)).digest('hex');
+    for (const [now, was] of [[sheet, old1], [sheet4, old4], [sheet5, old5]] as const) {
+      expect(Object.keys(now.landmarks).sort()).toEqual(Object.keys(was.landmarks).sort());
+      for (const [name, e] of Object.entries(now.landmarks) as [string, Entry & UserEntry][]) {
+        expect([e.source, e.approved], name).toEqual(['user', '2026-12-06']);
+        expect(e.cells, name).toEqual(was.landmarks[name].cells);
+        expect(e.file, name).toMatch(/^assets-src\/gen\/user_art\/landmarks\/ow_[a-z_]+\.png$/);
+        expect(sha(e.file), name).toBe(e.sha256);
+        expect(e.art_px[0] <= e.cells[0] * 48 && e.art_px[1] < e.cells[1] * 48, name).toBe(true);
+      }
+    }
   });
 
   it('names every cell <name>_icon_<r>_<c> at its landmark\'s place, 48 px, no name in both sheets', () => {
@@ -137,9 +160,9 @@ describe('LM4-INT: the LM4 art at its sites', () => {
   });
 
   it('LM5-INT: the keep and the citadel have their own icons, doors and anchors', () => {
-    expect(Object.fromEntries(Object.entries(sheet5.landmarks).map(([n, e]) => [n, [e.tag, ...e.cells]]))).toEqual({
+    expect(Object.fromEntries(Object.entries(old5.landmarks).map(([n, e]) => [n, [e.tag, ...e.cells]]))).toEqual({
       western_keep: ['western_keep_ultra_a_3', 2, 3], citadel: ['citadel_ultra_a_2', 3, 3] });
-    for (const [name, e] of Object.entries(sheet5.landmarks)) {
+    for (const [name, e] of Object.entries(old5.landmarks)) {
       const row = ledger.find((r) => r.event === 'request' && r.key === e.cache_key);
       expect(row?.pass, `${name}: ${e.cache_key} an LM5 render`).toBe('LM5');
       expect([e.pass, e.approved]).toEqual(['LM5', '2026-11-19']);
@@ -206,7 +229,7 @@ describe('the volcano smokes', () => {
 
   it('one smoke source on the volcano icon\'s top middle cell, in the source and the compiled map', () => {
     const v = src.objects.find((o) => o.name === 'volcano')!;
-    expect(src.ambient).toEqual([{ kind: 'smoke', x: v.x + 1, y: v.y, ox: 26, oy: 12 }]);
+    expect(src.ambient).toEqual([{ kind: 'smoke', x: v.x + 1, y: v.y, ox: 28, oy: 18 }]);
     expect(compiled.ambient).toEqual(src.ambient);
     expect(validateMapData(compiled).ambient).toHaveLength(1);
   });

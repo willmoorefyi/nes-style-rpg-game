@@ -1928,7 +1928,7 @@ encounters:
   - {id: wolf, min: 2, max: 4}
   weight: 1
 ambient:
-- {kind: smoke, x: 182, y: 196, ox: 26, oy: 12}
+- {kind: smoke, x: 182, y: 196, ox: 28, oy: 18}
 hazards:
 - id: fir_ash_vents
   damage: 1

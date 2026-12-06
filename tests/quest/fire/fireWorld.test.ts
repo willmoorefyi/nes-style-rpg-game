@@ -226,7 +226,7 @@ describe('FIRE on the NW world (NW-R FIRE; fir_o_world)', () => {
       expect([o.x + i, o.y + j], name).toEqual([t.x, t.y]);
     }
     const v = icon('volcano');
-    expect(src.ambient).toContainEqual({ kind: 'smoke', x: v.x + 1, y: v.y, ox: 26, oy: 12 });
+    expect(src.ambient).toContainEqual({ kind: 'smoke', x: v.x + 1, y: v.y, ox: 28, oy: 18 });   // OWA: the user icon's crater
     const cave = icon('cave_mouth');
     expect([g[cave.y][cave.x], g[cave.y][cave.x + 1]]).toEqual(['m', 'm']);     // cut into a rock ledge
     expect(src.objects.filter((o) => o.name === 'standing_stones')).toHaveLength(1);

@@ -53,9 +53,10 @@ def backdrops() -> dict:
     return {z: bg for z, (_n, _m, _t, bg) in ZONES.items() if bg}
 
 
-# LM-INT: the approved volcano icon has no smoke; the engine loops it from the crater, art px (26, 12) of the icon's
-# top middle cell
-SMOKE_AT = (1, 0, 26, 12)                # (dx, dy) from the icon's top-left, then the art px (ox, oy)
+# LM-INT: the approved volcano icon has no smoke; the engine loops it from the crater, art px (28, 18) of the icon's
+# top middle cell (OWA: the middle of the user icon's lava pool, rows 14-23, columns 60-91 of the icon; it was
+# (26, 12) on the Bedrock icon)
+SMOKE_AT = (1, 0, 28, 18)                # (dx, dy) from the icon's top-left, then the art px (ox, oy)
 
 
 def hull_npc(x: int, y: int) -> dict:
