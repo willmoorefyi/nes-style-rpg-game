@@ -92,7 +92,10 @@ SNOW = "snow"                                    # the snow recolour of the tree
 
 def windmill(x: int, y: int, alpha: bool = True) -> None:   # (x, y) the sails' top-left; 2x3, blocks where its
     # art is (LM-INT: the approved sails leave the top row mostly sky); `alpha` False blocks the whole box
-    deco([[f"windmill_icon_{r}_{c}" for c in range(2)] for r in range(3)], x, y, **({"collide": "alpha"} if alpha else {}))
+    # OWA: the user's windmill draws fuller sails (35 % of each sails-row cell, the Bedrock one 9-12 %); alpha_min 0.4
+    # keeps that row open as it was (the tower rows, 58-64 %, still block), so the lanes behind the mills stay joined
+    deco([[f"windmill_icon_{r}_{c}" for c in range(2)] for r in range(3)], x, y,
+         **({"collide": "alpha", "alpha_min": 0.4} if alpha else {}))
 
 
 def pine(x: int, y: int) -> None:                # a snowy fir; (x, y) the trunk
