@@ -27,7 +27,7 @@ const ATLAS = JSON.parse(readFileSync('assets/sprites/monsters-ai.json', 'utf-8'
 const RAMPS: Record<string, string[]> = {
   grave_warden: ['#847363', '#94846b', '#a5947b', '#b5a58c', '#c6b59c', '#5a4a4a', '#735a5a'],   // wrappings + their bands
   fever_wight: ['#524239', '#635242', '#312129'],                                                // the tabard
-  deserter_mate: ['#392931', '#292121', '#524242'],                                              // the breeches
+  deserter_mate: ['#421021', '#730829', '#bd104a'],                                              // the pirate's coat
   grey_alpha: ['#290831', '#212121', '#292929', '#313131', '#5a4a42'],                           // the fur, 5 steps
 };
 

@@ -3447,24 +3447,24 @@
       },
       "anim": true,
       "holds": [],
-      "lungePx": 25,
+      "lungePx": 24,
       "hasRaise": false,
-      "opaqueRight": 96,
+      "opaqueRight": 92,
       "head": [
-        70,
-        38
+        64,
+        42
       ],
       "idleBox": [
-        32,
-        38,
-        96,
+        35,
+        42,
+        92,
         122
       ],
-      "travelTop": 34,
-      "lungeRight": 109,
+      "travelTop": 42,
+      "lungeRight": 114,
       "homeX": [
-        15,
-        101
+        29,
+        97
       ],
       "sequence_version": 1,
       "page": 33,

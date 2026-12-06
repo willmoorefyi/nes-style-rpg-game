@@ -3688,7 +3688,7 @@
 - id: deserter_mate
   name: Deserter Mate
   num: 131
-  baseEnemy: buccaneer
+  baseEnemy: pirate
   tuned: true
   description: "Bikke's first mate, who ran with the captain's strongbox and a crew of cutthroats. He still waits for a ship to carry it."
   protect: [earth]

@@ -58,6 +58,11 @@
   hurt: thrown back from a blow, the head snapped back, the cutlass raised across the body, the free hand splayed
   kneel: down on one knee, the coat pooled behind, leaning on the cutlass planted point down
   seeds: [1234]
+  variants:
+    # the Deserter Mate (131, pass CS site boss, user rulings 2026-12-06: option A+C on the pirate, so he reads as the
+    # first mate over his two pirate escorts): the crimson coat ramp to a near-black officer's coat, the gold trim kept
+    - id: deserter_mate
+      map: {"#421021": "#101018", "#730829": "#212129", "#bd104a": "#424252"}
 - id: mummy
   size: small
   prompt_rev: 2     # approved with the legacy sprite as design reference; keeps its cache key
@@ -980,11 +985,6 @@
   face: his bearded face with an eye patch under the red bandana is readable
   extra_negative: a tricorn hat, a coat, a cutlass, a sword, a pistol, a parrot
   seeds: [1234]
-  variants:
-    # the Deserter Mate (131, pass CS site boss, user ruling 2026-12-06 option A+C): the dark breeches ramp to
-    # crimson (his shirt and bandana are red already)
-    - id: deserter_mate
-      map: {"#392931": "#631829", "#292121": "#421021", "#524242": "#842939"}
 - id: shark
   # "Shark" (021): a sea predator; a swimmer drawn without water (plan 4.3)
   size: large

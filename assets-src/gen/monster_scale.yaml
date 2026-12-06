@@ -135,8 +135,8 @@ red_piranha: {scale: 2.5, tex: 2.5}   # EF-H 2026-12-02 (int-ef2's rule, open fo
 # Pass CS site bosses (docs/CLASSIC_SITES_PLAN.md D-CS8, CS-L30; user ruling 2026-12-06, option A+C): each boss's palette
 # variant (monsters.yaml `variants`) about 1.2x its base enemy, at the nearest valid 0.05 step that keeps the base's
 # layout tier (exactly 3 would leave the tier rule, so 2.95 for the 2.5 bases), with the EF smoothing rule (despur and a
-# Scale2x texture at tex = scale; the mate keeps the buccaneer's `edges`).
+# Scale2x texture at tex = scale; the mate keeps the pirate's `edges`).
 grave_warden: {scale: 2.95, tex: 2.95, smooth: [despur]}    # 1.18x the mummy's 2.5
 fever_wight: {scale: 2.4, tex: 2.4, smooth: [despur]}       # 1.2x the wight's 2
-deserter_mate: {scale: 2.4, tex: 2.4, smooth: [despur, edges]}   # 1.2x the buccaneer's 2
+deserter_mate: {scale: 2.4, tex: 2.4, smooth: [despur, edges]}   # 1.2x the pirate's 2 (its `edges` kept)
 grey_alpha: {scale: 2.95, tex: 2.95, smooth: [despur]}      # 1.18x the gr_wolf's 2.5
