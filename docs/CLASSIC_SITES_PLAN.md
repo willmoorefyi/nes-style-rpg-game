@@ -467,7 +467,8 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 - Acceptance: sites 1, 3 and 4 are on the world with `sites` passing on foot. Site 3's shore tower is enterable with the patch off and its lever sets the beacon. Site 2 is a door from Pravoka. The causeway patch
   passes `world.py` with the patch off and on, `sites_basins` and the `CS-W` row (forced on, proofs unchanged). The tomb text
   and its east-footbridge-only approach (`tests/data/overworldLayout.test.ts`) hold. Land rises by the islet. Each `npm run sites`
-  line is OK.
+  line is OK. Every site passes the site quality checklist Q1-Q10 ("Site quality checklist" in section 17), audited in a
+  per-site table.
 - Scenarios: `cs_01_crypt`, `cs_02_row`, `cs_03_cove`, `cs_04_hollow` and `_boss` variants, party level 3 to 6 with the S1 to S3 kit.
 - Playtest: the crypt levers and plate, the false wall, lighting the beacon and crossing the causeway, the lighthouse floors,
   the hollow's drops and the way up, each boss and chest, contents fit level 3 to 6, a save and load inside each site.
@@ -477,7 +478,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.3 CS-2: ELF (sites 5 to 8)
 
 - Mechanics: M7, M3 (ordered stones), M2 with `requiredFlag`.
-- Acceptance: as 9.2 for four sites. The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
+- Acceptance: as 9.2 for four sites (the Q1-Q10 checklist included). The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
   unchanged. Site 5's hatch edits the graveyard and `townLandmarks` is updated.
 - Scenarios: `cs_05_barrow`, `cs_06_moonwell`, `cs_07_webwood`, `cs_08_gloam`, `cs0_dark`, `cs0_stones`.
 - Playtest: the lamp lever, a dark hall lit and unlit, the stones in order and out of order, burning webs, the Gloam drops.
@@ -486,7 +487,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.4 CS-3: EARTH (sites 9, 10, 11, 28)
 
 - Mechanics: M5 rails, M6.
-- Acceptance: a rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). A rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
   Melmond's two hatches pass `townLandmarks`. Gaze hazards leave cover reachable.
 - Scenarios: `cs_09_deepmine`, `cs_10_undercroft`, `cs_11_mire`, `cs_28_millrace`, `cs0_rails`, `cs0_water`.
 - Playtest: the cart ride, blasting a tunnel, rot fonts, the gaze corridor, the lock gates, and that S10's walk now has places to fight.
@@ -495,7 +496,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.5 CS-4: FIRE (sites 12 to 15)
 
 - Mechanics: M8 lost woods, M5 ice, M2 toggles, M6. CS-4 starts only after Q14 is answered.
-- Acceptance: one right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). One right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
   holds. The Sand-Keel stays open after `AIRSHIP_RAISED` and the hull's story is unchanged. `fir_s_hull` is untouched.
 - Scenarios: `cs_12_sandkeel`, `cs_13_mistwood`, `cs_14_ember`, `cs_15_frost`, `cs0_ice`.
 - Playtest: the valve and sand flow, the maze, sluices, ice slides and escaping a bad slide, entering the Sand-Keel before and after S17.
@@ -504,7 +505,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.6 CS-5: ORDEAL (sites 16 to 18)
 
 - Mechanics: M5 gusts, M9.
-- Acceptance: two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). Two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
   chest. A crack's drop lands where an exit is reachable (S2 and S2').
 - Scenarios: `cs_16_stormspire`, `cs_17_eyrie`, `cs_18_hermit`, `cs0_gust`, `cs0_crack`.
 - Playtest: the ledge and the gust, nest floors giving way, the hut.
@@ -513,7 +514,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.7 CS-6: WATER (sites 19, 20, 21, 26)
 
 - Mechanics: M11 (tide and flame), M8 mirage doors. CS-6 starts only after Q15 and Q16 are answered (CS-7 after Q16).
-- Acceptance: the Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). The Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
   flame timer opens the doors, and if it goes out (a timeout or a reload) the party can relight at the start brazier. The
   approach map has a way back to the door from every cell.
 - Scenarios: `cs_19_galleon`, `cs_20_oasis`, `cs_21_lagoon`, `cs_26_hrimfell`, `cs0_tide`, `cs0_flame`.
@@ -523,7 +524,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.8 CS-7: WIND (sites 22, 23, 24, 25, 27)
 
 - Mechanics: M10, M9 thin ice, M12, mirror toggles.
-- Acceptance: Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
   the Nocturne isle add land. The Star Vaults inscriptions follow `LUFENIAN_LEARNED`. No herd placement closes the route or
   covers a loaded hero cell.
 - Scenarios: `cs_22_cairnmoor`, `cs_23_windworks`, `cs_24_vaults`, `cs_25_nocturne`, `cs_27_barrens`, `cs0_herd`.
@@ -739,7 +740,10 @@ within a few cells of the first mechanic, and a town NPC or sign points to a rou
 **Q4** every mechanic is needed (no bypass); **Q5** a boss message announces a real boss record; **Q6** the materials
 fit the place; **Q7** every grave answers when inspected; **Q8** the flavour text tells the site's story; **Q9** a
 fresh-save walkthrough in the browser from the town or world door to the boss and out works with no site flag preset
-by the scenario, and EXIT, save and load work inside. Screenshots: `~/temp/ff-game/cs1/fix/<site>/`.
+by the scenario, and EXIT, save and load work inside; **Q10** (user ruling 2026-12-06) the boss looks like a boss: its own
+numbered bestiary entry (129 onward, `baseEnemy` for art reuse), the A+C look (one or two ramps recoloured, 15-bit, about
+1.2x scale; no aura, no full-body tint), and its escorts read as visibly lesser than it. Screenshots:
+`~/temp/ff-game/cs1/fix/<site>/` (Q10: `~/temp/ff-game/cs1/boss_look/final/`).
 
 | Rule | cs01 Erdrick's Crypt | cs02 Rotting Row | cs03 Beacon Tower and Smugglers' Cove | cs04 Howling Hollow |
 |------|------|------|------|------|
@@ -752,6 +756,7 @@ by the scenario, and EXIT, save and load work inside. Screenshots: `~/temp/ff-ga
 | Q7 | fixed: all 12 graves answer (8 on B1, one the bard's own; 4 on B2); 0 cells skipped | pass: no graves | pass: no graves | pass: no graves |
 | Q8 | fixed: the bard's grave names the singer of Erdrick's tale | pass: the ledgers and the hearth tell the fever's story | fixed: the fallen keepers' stair, the grotto's view of the islet, the keeper's log | pass |
 | Q9 | pass: world door -> two levers -> B2 -> plate -> Grave Warden -> chest -> out; EXIT, save, load OK | pass: Pravoka's door -> loose stone -> B1 -> Fever Wight -> chest -> back up -> out; EXIT (to Pravoka), save, load OK | pass: Pravoka (both NPCs) -> world (no causeway) -> sign -> tower -> grotto -> 3F lamp -> world (lit tower, causeway) -> islet -> cove B1, B2 -> Deserter Mate -> chest -> out on the islet; EXIT from B2 and 3F, save, load OK | pass: world door -> fox run (loops back) -> north den -> pit drop -> B1 -> Grey Alpha -> chest -> root ramp to the ledge -> out; EXIT, save, load OK |
+| Q10 | fixed: 129 Grave Warden, moss-green wrappings at 2.95 over two plain zombies (7ec1a5e7, a9a10673) | fixed: 130 Fever Wight, sickly yellow-green tabard at 2.4 over two skeletons (7ec1a5e7, a9a10673) | fixed: 131 Deserter Mate, a pirate variant in a near-black officer's coat with gold trim at 2.4 over two crimson-coated pirates (7ec1a5e7, a9a10673, 44659a84) | fixed: 132 Grey Alpha, 5-step silver fur at 2.95 over two plain wolves (7ec1a5e7, a9a10673) |
 
 ### CS-0/CS-1 result
 
@@ -769,7 +774,8 @@ by the scenario, and EXIT, save and load work inside. Screenshots: `~/temp/ff-ga
 
 ### CS-1 fix result (user playtest 2026-12-05)
 
-- Fixes CS-L22 .. CS-L28 and the site quality checklist above; every Q1-Q9 row passes or is fixed.
+- Fixes CS-L22 .. CS-L30 and the site quality checklist above; every Q1-Q10 row passes or is fixed. Every later wave
+  (CS-2 .. CS-7) is accepted against the same Q1-Q10 checklist, one audit table per wave.
 - `npm run sites`: every site OK (4,029, 3,040, 5,098 and 2,222 states; site 3 now 6 maps, 2 doors).
 - `world.py`: every line OK (`sites`, `sites_basins` included); the world compile, `--check-determinism --changed
   overworld` (fell back to the full check: the compiler digest changed) and the Mode 7 atlas are deterministic; the
