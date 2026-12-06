@@ -55,8 +55,8 @@ describe('roster stats: the pre-roster entries (D4)', () => {
   });
 
   it('only the pre-roster entries (and lich_2, scaled from the tuned lich) are tuned', () => {
-    // pass CS: the site bosses (`bossOf`) keep their own tuned numbers too
-    expect(enemies.filter((e) => e.tuned && !e.bossOf).map((e) => e.id).sort()).toEqual([...Object.keys(PRE_ROSTER), 'lich_2'].sort());
+    // pass CS: the site bosses (`baseEnemy`) keep their own tuned numbers too
+    expect(enemies.filter((e) => e.tuned && !e.baseEnemy).map((e) => e.id).sort()).toEqual([...Object.keys(PRE_ROSTER), 'lich_2'].sort());
     expect(enemies.find((e) => e.id === 'lich_2')?.stats.agility).toBe(enemies.find((e) => e.id === 'lich')?.stats.agility);
   });
 

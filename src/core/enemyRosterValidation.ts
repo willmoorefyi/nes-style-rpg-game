@@ -6,7 +6,7 @@
 import { ATTACK_STATUSES, PROTECT_CATEGORIES } from '../types/enemyRoster.js';
 import { ValidationError } from './schemaValidation.js';
 
-/** The spec has 128 records (001-128). */
+/** The spec has 128 records (001-128); the site bosses (pass CS) are numbered from 129. */
 export const MAX_ENEMY_NUM = 128;
 
 const kind = (v: unknown): string => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v);
@@ -61,9 +61,11 @@ function validateForms(id: string, data: Record<string, unknown>): void {
     if (data[key] !== undefined && (typeof data[key] !== 'string' || data[key] === '')) fail(id, key, 'an id', data[key]);
   }
   if (data.formOf !== undefined && data.num !== undefined) fail(id, 'num', 'no num on a form record (formOf)', data.num);
-  if (data.bossOf !== undefined) {   // pass CS: a site boss (a sub-entry under its ordinary enemy)
-    if (typeof data.bossOf !== 'string' || data.bossOf === '') fail(id, 'bossOf', 'an enemy id', data.bossOf);
-    if (data.num !== undefined) fail(id, 'num', 'no num on a site boss (bossOf)', data.num);
+  if (data.baseEnemy !== undefined) {   // pass CS: a site boss, numbered after FF1's 128 (user ruling 2026-12-06)
+    if (typeof data.baseEnemy !== 'string' || data.baseEnemy === '') fail(id, 'baseEnemy', 'an enemy id', data.baseEnemy);
+    if (!(typeof data.num === 'number' && Number.isInteger(data.num) && data.num > MAX_ENEMY_NUM && data.num <= 999)) {
+      fail(id, 'num', `a site boss (baseEnemy) number from ${MAX_ENEMY_NUM + 1} to 999`, data.num);
+    }
   }
   if (data.colossusVariant !== undefined) {
     const v = data.colossusVariant;
@@ -96,7 +98,9 @@ function validateSpecials(id: string, value: unknown): void {
 export function validateEnemyRoster(data: Record<string, unknown>): void {
   const id = typeof data.id === 'string' ? data.id : '?';
   const num = data.num;
-  if (num !== undefined && !(typeof num === 'number' && Number.isInteger(num) && num >= 1 && num <= MAX_ENEMY_NUM)) {
+  // FF1's spec numbers 1-128; a site boss (`baseEnemy`, validateForms) is numbered after them
+  if (num !== undefined && data.baseEnemy === undefined
+    && !(typeof num === 'number' && Number.isInteger(num) && num >= 1 && num <= MAX_ENEMY_NUM)) {
     fail(id, 'num', `an integer from 1 to ${MAX_ENEMY_NUM}`, num);
   }
   if (data.tuned !== undefined && typeof data.tuned !== 'boolean') fail(id, 'tuned', 'true or false', data.tuned);

@@ -1090,7 +1090,7 @@ one shared HP pool (**20000**, user ruling U-3, which overrides D-U3's 6000 and 
   the first round start, then the next hit reaches i3), `chaos_final` F3 at 0.26; each reaches its interlude within 2
   rounds.
 - **Bestiary:** the three form records are sub-entries listed right after "128 Chaos", in chain order ("128 Chaos
-  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (127). F4 is not an
+  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (132: FF1's 128 plus pass CS's site bosses, 129 Grave Warden .. 132 Grey Alpha, each its own entry on its `baseEnemy`'s art, `docs/CLASSIC_SITES_PLAN.md` D-CS8). F4 is not an
   entry: it is the Horizon entry's last pages (F3 stats, info, lore, then F4 stats and info, title "128 Chaos (Core)",
   preview `colossus/chaos_horizon_core/preview.png`). In `mode: seen` a sub-entry and the F4 pages show `???` until
   `SEEN:<id>` is set at the swap. All four stand on the `rim` background, and a form phase's line reads "At 70% HP

@@ -521,10 +521,13 @@ describe('Cross-file validation: roster fields (num, protect, spells, ai, rematc
     for (const e of roster) expect(() => validateEnemyData(e), e.id).not.toThrow();
   });
 
-  it('num is unique and from 1 to 128', () => {
+  it('num is unique, from 1 to 128, and a site boss (baseEnemy) numbers on from 129 in enemies.yaml order', () => {
     const nums = roster.filter((e) => e.num !== undefined).map((e) => e.num!);
     expect(new Set(nums).size).toBe(nums.length);
-    for (const n of nums) expect(n >= 1 && n <= 128, String(n)).toBe(true);
+    for (const e of roster.filter((x) => x.num !== undefined && !x.baseEnemy)) expect(e.num! >= 1 && e.num! <= 128, e.id).toBe(true);
+    const bosses = roster.filter((e) => e.baseEnemy);
+    expect(bosses.map((e) => e.num)).toEqual(bosses.map((_, i) => 129 + i));
+    for (const e of bosses) expect(roster.find((x) => x.id === e.baseEnemy)?.num, e.id).toBeLessThanOrEqual(128);
   });
 
   // CHAOS_FORMS_PLAN 2.2 item 9: a `slam` action (F3 / F4) has no spell; every magic action names one

@@ -85,17 +85,14 @@ function setup(opts: { missing?: string[] } = {}) {
 const statsText = (scene: BestiaryScene): string => scene.stats!.shown.join('\n');
 /** The real list order (by spec number) and its places, so the walks follow enemies.yaml as it grows. */
 // CHAOS_FORMS_PLAN R11: the boss form records (`formOf`, no num) are not top-level entries
-// pass CS: a site boss (`bossOf`, no num) is a sub-entry under its ordinary enemy too
-const ORDER = read<Array<{ id: string; num: number; formOf?: string; bossOf?: string }>>('assets/data/enemies.yaml').filter((e) => !e.formOf && !e.bossOf)
+// pass CS: a site boss (`baseEnemy`) is its own entry, numbered after Chaos (user ruling 2026-12-06)
+const ORDER = read<Array<{ id: string; num: number; formOf?: string }>>('assets/data/enemies.yaml').filter((e) => !e.formOf)
   .sort((a, b) => a.num - b.num).map((e) => e.id);
-/** The list's places: each entry followed by its site bosses (pass CS: `bossOf` sub-entries shift the places after them). */
-const BOSSES = read<Array<{ id: string; bossOf?: string }>>('assets/data/enemies.yaml').filter((e) => e.bossOf);
-const LIST = ORDER.flatMap((id) => [id, ...BOSSES.filter((b) => b.bossOf === id).map((b) => b.id)]);
-const place = (id: string): number => LIST.indexOf(id);
+/** The list's places up to 128 Chaos (its form sub-entries follow it). */
+const place = (id: string): number => ORDER.indexOf(id);
 /** The list's length: ORDER plus one sub-entry per form art (CHAOS_FIX_PLAN 3: Chaos (Orrery), Chaos (Horizon); F4 is a page). */
 const LISTED = ORDER.length + new Set(read<Array<{ formOf?: string; colossus?: string }>>('assets/data/enemies.yaml')
-  .filter((e) => e.formOf).map((e) => e.colossus)).size
-  + read<Array<{ bossOf?: string }>>('assets/data/enemies.yaml').filter((e) => e.bossOf).length;
+  .filter((e) => e.formOf).map((e) => e.colossus)).size;
 /** Down `n` times from the current entry. */
 const downs = (tap: (a: InputAction) => void, n: number): void => { for (let i = 0; i < n; i++) tap('down'); };
 const descendants = (c: Container): number => c.children.reduce((n, ch) => n + 1 + descendants(ch), 0);
