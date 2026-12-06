@@ -86,6 +86,11 @@ objects:
   x: 26
   y: 6
   on_wall: true
+- type: deco
+  parts:
+  - [lectern]
+  x: 21
+  y: 14
 npcs:
 - id: cs03_chest_lamp_room
   sprite: chest
@@ -131,6 +136,10 @@ inspect:
   once: true
   onText: ['You pull the plug. Oil gushes into the brazier, and the beacon catches with a roar.', 'Far below, the sea draws back from a line of
       old stones: a causeway to the islet.']
+- x: 21
+  y: 14
+  text: ['The keeper''s log lies open on its stand. The last line reads: "Pulled the plug, lit the beacon."', '"The old road showed by the islet
+      before the first watch was out."']
 - x: 8
   y: 7
   text: [Through the gallery windows the Aldi lies grey under the clouds., 'A small islet sits off the shore below the tower, a dark cave mouth

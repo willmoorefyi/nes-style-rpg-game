@@ -32,6 +32,11 @@ GRAVES = {
     "ar_sealed_coffin": ["A coffin bound shut with bands of iron.", "Whoever lies inside was not meant to come out."],
 }
 FLOORS = "-_%+="                            # the ground chars that open a wall (a floor-opening patch)
+# CS-1 fix: a ruined town house (Rotting Row's ground floor): the interior kit's wood floor and plaster walls, rotted
+HOUSE_KITS = ["interior", "town", "castle", "temple"]
+HOUSE = {"floor": {"from": "floor", "shade": 0.72, "sat": 0.7}, "in_wall_face": {"from": "in_wall_face", "shade": 0.75, "sat": 0.8},
+         "in_wall_top": {"from": "in_wall_top", "shade": 0.6}, "rubble": {"from": "ar_temple_rubble", "shade": 0.85},
+         "floor_stone": {"from": "ar_dirt", "shade": 0.75}, "carpet": {"from": "carpet", "shade": 0.5, "sat": 0.6}}
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 
@@ -39,9 +44,9 @@ class SiteFloor(Room):
     """A site map: an Interior grid of solid wall, rooms carved out by the script."""
 
     def __init__(self, n: int, map_id: str, name: str, w: int, h: int, *, script: str, mats: dict | None = None,
-                 exit_to: tuple[str, str]):
+                 exit_to: tuple[str, str], kits: list[str] | None = None):
         super().__init__(map_id, name, w, h)
-        self.n, self.script, self.mats = n, script, mats or CRYPT
+        self.n, self.script, self.mats, self.kits = n, script, mats or CRYPT, kits or KITS
         self.exit = {"map": exit_to[0], "entrance": exit_to[1]}
         self.inspect: list[dict] = []
         self.patches: list[dict] = []
@@ -136,5 +141,5 @@ class SiteFloor(Room):
                      ("scriptedEncounters", self.encounters_), ("keyItemGates", self.gates)):
             if v:
                 doc[k] = v
-        return self.write(header, entrances, kits=KITS, mats=self.mats, trim=None, quiet=quiet, script=self.script,
+        return self.write(header, entrances, kits=self.kits, mats=self.mats, trim=None, quiet=quiet, script=self.script,
                           legend=LEGEND, music=music, extra=doc)

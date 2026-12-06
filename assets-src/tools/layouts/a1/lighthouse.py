@@ -114,6 +114,9 @@ def lamp_room() -> tuple[SiteFloor, dict]:
         "setFlag": BEACON, "once": True,
         "onText": ["You pull the plug. Oil gushes into the brazier, and the beacon catches with a roar.",
                    "Far below, the sea draws back from a line of old stones: a causeway to the islet."]})
+    f.deco([["lectern"]], 21, 14)
+    f.look(21, 14, "The keeper's log lies open on its stand. The last line reads: \"Pulled the plug, lit the beacon.\"",
+           "\"The old road showed by the islet before the first watch was out.\"")
     f.look(8, 7, "Through the gallery windows the Aldi lies grey under the clouds.",
            "A small islet sits off the shore below the tower, a dark cave mouth in its side.")
     f.look(27, 7, "Scratched in the window frame: \"When the light burns, the old road rises.\"",

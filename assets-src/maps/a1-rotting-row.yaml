@@ -7,56 +7,62 @@
 id: a1-rotting-row
 name: Rotting Row
 kits:
-- temple
-- castle
 - interior
 - town
+- castle
+- temple
 music: dungeon
 materials:
-  floor_stone:
-    from: ar_temple_floor_cool
-    shade: 1.1
-  rubble:
-    from: ar_temple_rubble_cool
-    shade: 1.1
-  in_wall_top:
-    from: temple_wall_top
-    shade: 0.3
-  in_wall_face:
-    from: temple_wall_face
-    shade: 0.95
   floor:
-    from: cobble
+    from: floor
+    shade: 0.72
+    sat: 0.7
+  in_wall_face:
+    from: in_wall_face
+    shade: 0.75
+    sat: 0.8
+  in_wall_top:
+    from: in_wall_top
     shade: 0.6
+  rubble:
+    from: ar_temple_rubble
+    shade: 0.85
+  floor_stone:
+    from: ar_dirt
+    shade: 0.75
+  carpet:
+    from: carpet
+    shade: 0.5
+    sat: 0.6
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWFFFFFFWWWFFFFFFFFFFFFWWWWWWWWWWWW
   WWWFFFFFFWWWFFFFFFFFFFFFWWWWWWWWWWWW
-  WWW------WWW------------WWWWWWWWWWWW
-  WWW------WWW------------WWWWWWWWWWWW
-  WWW------WWW------------WWWWWWWWWWWW
-  WWW------WWW------------WWWWWWWWWWWW
-  WWW------WWW------------WWWWWWWWWWWW
-  WWW------WWW------------WWWWWWWWWWWW
-  WWW------WWW------------WWWWWWWWWWWW
-  WWW------WWW------------WWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
-  WWWFFFFFFFWWFFFFF--FFFFFWWFFFFFFFWWW
-  WWWFFFFFFFWWFFFFF--FFFFFWWFFFFFFFWWW
-  WWW-------WW------------WW-------WWW
-  WWW-------WW----------%-WW-------WWW
-  WWW-------FF--%%--------FF-------WWW
-  WWW-------FF--%---------FF-------WWW
-  WWW------------------------------WWW
-  WWW-------WW----%-------WW-------WWW
-  WWW-------WW--------%%--WW-------WWW
-  WWW-------WW---------%--WW-------WWW
-  WWW-------WW-%----------WW-------WWW
-  WWW-------WW------------WW-------WWW
-  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
+  WWW______WWW_%__________WWWWWWWWWWWW
+  WWW______WWW____________WWWWWWWWWWWW
+  WWW______WWW____________WWWWWWWWWWWW
+  WWW______WWW____________WWWWWWWWWWWW
+  WWW______WWW____________WWWWWWWWWWWW
+  WWW______WWW____________WWWWWWWWWWWW
+  WWW______WWW____________WWWWWWWWWWWW
+  WWW______WWW____________WWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWW__WWWWWWWWWWWWWWWWW
+  WWWFFFFFFFWWFFFFF__FFFFFWWFFFFFFFWWW
+  WWWFFFFFFFWWFFFFF__FFFFFWWFFFFFFFWWW
+  WWW-------WW____________WW_______WWW
+  WWW-------WW__________%_WW_______WWW
+  WWW-------FF__%%________FF_______WWW
+  WWW-------FF__%_________FF_______WWW
+  WWW-------_______________________WWW
+  WWW-------WW____%_______WW_______WWW
+  WWW-------WW________%%__WW_______WWW
+  WWW-------WW_________%__WW_______WWW
+  WWW-------WW_%__________WW_______WWW
+  WWW-------WW____________WW_______WWW
+  WWWWWWWWWWWWWWWWW__WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWW__WWWWWWWWWWWWWWWWW
 entrances:
   door: [17, 26]
   from_b1: [6, 9]
@@ -68,6 +74,46 @@ objects:
   x: 4
   y: 9
   walkable_rows: [0]
+- type: deco
+  parts:
+  - [wall_slit]
+  x: 13
+  y: 4
+  on_wall: true
+- type: deco
+  parts:
+  - [wall_slit]
+  x: 7
+  y: 4
+  on_wall: true
+- type: deco
+  parts:
+  - [fireplace_0_0, fireplace_0_1]
+  - [fireplace_1_0, fireplace_1_1]
+  x: 5
+  y: 14
+  on_wall: true
+- type: deco
+  parts:
+  - [table]
+  x: 15
+  y: 22
+- type: deco
+  parts:
+  - [table]
+  x: 19
+  y: 19
+- type: deco
+  parts:
+  - [desk]
+  x: 30
+  y: 21
+- type: deco
+  parts:
+  - [bed_long_top]
+  - [bed_long_bottom]
+  x: 29
+  y: 18
 - type: deco
   parts:
   - [ar_barrel_tipped_0_0]
@@ -153,7 +199,7 @@ exit: {map: pravoka, entrance: pravoka_row}
 inspect:
 - x: 13
   y: 4
-  text: [One stone in the back wall sits loose in its mortar., 'Press it?']
+  text: ['One stone in the back wall sits loose in its mortar, chips of it on the floor below.', 'Press it?']
   toggleFlag: CS02_FALSE_WALL
   onText: ['You press the loose stone. With a scrape, a section of the wall swings aside.']
   offText: ['You press the stone again, and the wall swings back into place.']
@@ -163,12 +209,23 @@ inspect:
   toggleFlag: CS02_FALSE_WALL
   onText: ['You press the loose stone. With a scrape, a section of the wall swings aside.']
   offText: ['You press the stone again, and the wall swings back into place.']
+- x: 11
+  y: 8
+  text:
+  - condition: CS02_FALSE_WALL
+    text: [A section of the west wall stands swung aside on a hidden pivot.]
+  - text: [Cold air seeps through the cracks of the west wall here. It sounds hollow when knocked., 'There must be a way to open it. The loose
+        stone in the corner, perhaps.']
+- x: 3
+  y: 4
+  text: [Scrape marks on the floor run from the east wall of this little room to the stair., The loose stone by the gap works the wall from this
+      side too.]
 - x: 16
   y: 15
-  text: [Rain has come through the broken roof for years. Moss grows on the flags of the hall., Through the hole above you see Pravoka's gulls
-      wheeling over the cliff.]
-- x: 2
-  y: 20
+  text: [Rain has come through the broken roof for years. Moss grows between the rotten floorboards., Through the hole above you see Pravoka's
+      gulls wheeling over the cliff.]
+- x: 4
+  y: 15
   text: [The kitchen hearth is cold and choked with ash. A pot still hangs over it., Whatever was in it has long since turned to dust.]
 - x: 33
   y: 20
@@ -177,7 +234,7 @@ inspect:
 patches:
 - id: cs02_false_wall
   flag: CS02_FALSE_WALL
-  ground: '-'
+  ground: _
   cells:
   - [9, 8]
   - [10, 8]

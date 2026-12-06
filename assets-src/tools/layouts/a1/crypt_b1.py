@@ -75,6 +75,10 @@ def build() -> SiteFloor:
             {"condition": FB, "text": ["The slab is gone into the floor. Steps lead down beyond it."]},
             {"text": ["Another slab, carved with a sleeping lion.", "Cold air breathes through the crack under it."]}]},
     ]
+    f.look(10, 5, "A carving over the niches shows a hand pulling a lever down, and a stone door opening far away.",
+           "Under it: \"The keepers' way.\"")
+    f.look(32, 5, "The same carved hand over a second lever. Beneath it a lion sleeps.",
+           "The lion's slab, you guess, lies somewhere to the south.")
     f.look(19, 5, "Words are cut over the stair: \"Here sleep those who walked with Erdrick.\"",
            "Below, in smaller letters: \"Disturb them not, and they will not disturb you.\"")
     f.look(14, 25, "The lid of this coffin bears a sword and a shepherd's crook.",

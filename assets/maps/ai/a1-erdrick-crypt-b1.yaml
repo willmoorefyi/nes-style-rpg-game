@@ -123,6 +123,12 @@ inspect:
   - condition: CS01_DOOR_B
     text: [The slab is gone into the floor. Steps lead down beyond it.]
   - text: ['Another slab, carved with a sleeping lion.', Cold air breathes through the crack under it.]
+- x: 10
+  y: 5
+  text: ['A carving over the niches shows a hand pulling a lever down, and a stone door opening far away.', 'Under it: "The keepers'' way."']
+- x: 32
+  y: 5
+  text: [The same carved hand over a second lever. Beneath it a lion sleeps., 'The lion''s slab, you guess, lies somewhere to the south.']
 - x: 19
   y: 5
   text: ['Words are cut over the stair: "Here sleep those who walked with Erdrick."', 'Below, in smaller letters: "Disturb them not, and they will not disturb you."']
