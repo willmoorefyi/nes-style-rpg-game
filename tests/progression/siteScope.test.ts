@@ -23,7 +23,7 @@ const el = (over: Partial<MutElement>): MutElement => ({ map: 'overworld', kind:
 describe('site maps are outside the verifier (4.1)', () => {
   it('no site map is in the world; every one is loaded as a site map', () => {
     const ids = world.sites.sites.flatMap((s) => s.maps.map((m) => m.id));
-    expect(ids.length).toBe(11);
+    expect(ids.length).toBe(12);
     for (const id of ids) {
       expect(world.maps.has(id)).toBe(false);
       expect(world.siteMaps.has(id)).toBe(true);

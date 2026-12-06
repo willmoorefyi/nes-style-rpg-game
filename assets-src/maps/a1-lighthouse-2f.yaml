@@ -2,7 +2,7 @@
 # Beacon Tower 2F: the old signal tower by Pravoka.
 # Concept: the keepers' quarters of the signal tower, left in haste when the pirates came.
 # Distinct: a bunk room of overturned cots; a chart room with the Aldi's soundings on the wall; a stair wound round the tower's core.
-# Topology: 1F (the shore door) -> the stair up to 2F and the stair down to the cove B1; 2F -> 3F; 3F's brazier lights the beacon (the causeway to the islet); the cove B1 -> its islet door and B2 (the boss).
+# Topology: 1F (the shore door) -> the stair up to 2F and the stair down to the grotto (a ledge over the cove's water, a dead end); 2F -> 3F; 3F's brazier lights the beacon (the causeway to the islet); the cove B1 is entered only from its islet door -> B2 (the boss).
 # legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: a1-lighthouse-2f
 name: Beacon Tower 2F

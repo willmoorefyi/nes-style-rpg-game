@@ -2,7 +2,7 @@
 # Beacon Tower 3F: the old signal tower by Pravoka.
 # Concept: the lamp room at the top of the signal tower, where the great brazier was lit to guide ships into Pravoka.
 # Distinct: a brazier on a raised floor in the middle of the room; a gallery of windows on the Aldi; the lever that feeds the brazier its oil.
-# Topology: 1F (the shore door) -> the stair up to 2F and the stair down to the cove B1; 2F -> 3F; 3F's brazier lights the beacon (the causeway to the islet); the cove B1 -> its islet door and B2 (the boss).
+# Topology: 1F (the shore door) -> the stair up to 2F and the stair down to the grotto (a ledge over the cove's water, a dead end); 2F -> 3F; 3F's brazier lights the beacon (the causeway to the islet); the cove B1 is entered only from its islet door -> B2 (the boss).
 # legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: a1-lighthouse-3f
 name: Beacon Tower 3F
@@ -69,11 +69,11 @@ objects:
   walkable_rows: [0]
 - type: deco
   parts:
-  - [ar_brazier_tall_0_0]
-  - [ar_brazier_tall_1_0]
+  - [cs1_beacon_lamp_unlit_0_0]
+  - [cs1_beacon_lamp_unlit_1_0]
   x: 17
   y: 13
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_cobweb_0_0]
@@ -147,5 +147,21 @@ inspect:
 - x: 27
   y: 7
   text: ['Scratched in the window frame: "When the light burns, the old road rises."', 'Under it, in another hand: "So does the tide. Don''t dawdle."']
+patches:
+- id: cs03_beacon_fire
+  flag: CS03_BEACON
+  ground: +
+  cells:
+  - [17, 13]
+  - [17, 14]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs1_beacon_lamp_lit_0_0]
+    - [cs1_beacon_lamp_lit_1_0]
+    x: 17
+    y: 13
+    behind_rows: 0
 ambient:
-- {kind: flame, prop: brazier_tall, x: 17, y: 13}
+- {kind: flame, x: 17, y: 13, ox: 23, oy: 22, style: fire, glow: 40, requiredFlag: CS03_BEACON}

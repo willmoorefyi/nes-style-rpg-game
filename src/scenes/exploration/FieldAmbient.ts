@@ -24,6 +24,9 @@ export class FieldAmbient {
   private cells: { x: number; y: number }[] = [];
   private lights: FlameLight[] = [];
   private ms = 0;
+  /** The cells PT3-R1's rooms hide (null: none), and the live flags a `requiredFlag` light reads (CS-1 fix). */
+  private hidden: ((x: number, y: number) => boolean) | null = null;
+  private hasFlag: (flag: string) => boolean = () => false;
 
   constructor(private readonly style: SmokeStyle = VOLCANO_SMOKE) {}
 
@@ -49,12 +52,19 @@ export class FieldAmbient {
       this.columns.push(column);
       this.cells.push({ x: e.x, y: e.y });
     }
+    this.setHidden(null);
     this.draw();
+  }
+
+  /** CS-1 fix: the live flags, for the lights that burn only while their `requiredFlag` is set. */
+  setFlagSource(hasFlag: (flag: string) => boolean): void {
+    this.hasFlag = hasFlag;
   }
 
   /** `dt` in frames (the game ticker's deltaTime). */
   update(dt: number): void {
     if (!this.columns.length && !this.lights.length) return;
+    if (this.lights.some((l) => l.effect.requiredFlag)) this.setHidden(this.hidden);   // a beacon lit this frame
     this.ms = (this.ms + dt * MS_PER_FRAME) % (this.style.periodMs * FLAME_LOOP_MS);   // a multiple of both loops
     this.draw();
   }
@@ -76,9 +86,11 @@ export class FieldAmbient {
   /** PT3-R1 (FieldRooms): hide the effects on the cells `hidden` names (a room's outside, or its inside from outside);
    *  null shows them all. */
   setHidden(hidden: ((x: number, y: number) => boolean) | null): void {
+    this.hidden = hidden;
     this.columns.forEach((c, i) => { c.root.visible = !hidden?.(this.cells[i].x, this.cells[i].y); });
     for (const l of this.lights) {
-      const show = !hidden?.(l.effect.x, l.effect.y);
+      const lit = !l.effect.requiredFlag || this.hasFlag(l.effect.requiredFlag);
+      const show = lit && !hidden?.(l.effect.x, l.effect.y);
       for (const n of l.nodes) n.visible = show;
     }
   }

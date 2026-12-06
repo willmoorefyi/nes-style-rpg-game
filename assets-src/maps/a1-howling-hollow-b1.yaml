@@ -116,6 +116,34 @@ objects:
   y: 26
 - type: deco
   parts:
+  - [cs1_hanging_bones_0_0]
+  - [cs1_hanging_bones_1_0]
+  x: 6
+  y: 3
+  on_wall: true
+- type: deco
+  parts:
+  - [cs1_hanging_bones_0_0]
+  - [cs1_hanging_bones_1_0]
+  x: 30
+  y: 3
+  on_wall: true
+- type: deco
+  parts:
+  - [cs1_hanging_bones_0_0]
+  - [cs1_hanging_bones_1_0]
+  x: 16
+  y: 14
+  on_wall: true
+- type: deco
+  parts:
+  - [cs1_hanging_bones_0_0]
+  - [cs1_hanging_bones_1_0]
+  x: 22
+  y: 14
+  on_wall: true
+- type: deco
+  parts:
   - [ar_stalagmite_0_0]
   - [ar_stalagmite_1_0]
   x: 22

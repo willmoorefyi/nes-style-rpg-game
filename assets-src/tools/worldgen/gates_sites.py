@@ -31,8 +31,9 @@ def load(path: Path = SITES_FILE) -> dict:
 
 def _patched(h: np.ndarray, patch: dict) -> np.ndarray:
     out = h.copy()
+    ch = {9: "=", 1: "m", 0: "."}.get(patch.get("terrain"), patch.get("ground", "="))   # an explicit terrain wins
     for x, y in patch["cells"]:
-        out[y, x] = patch.get("ground", "=")
+        out[y, x] = ch
     return out
 
 

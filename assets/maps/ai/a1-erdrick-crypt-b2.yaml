@@ -10,7 +10,7 @@ art:
   below: [assets/maps/ai/a1-erdrick-crypt-b2/below_0_0.png, assets/maps/ai/a1-erdrick-crypt-b2/below_0_1.png, assets/maps/ai/a1-erdrick-crypt-b2/below_0_2.png, assets/maps/ai/a1-erdrick-crypt-b2/below_1_0.png,
     assets/maps/ai/a1-erdrick-crypt-b2/below_1_1.png, assets/maps/ai/a1-erdrick-crypt-b2/below_1_2.png]
   above: [null, null, null, assets/maps/ai/a1-erdrick-crypt-b2/above_1_0.png, assets/maps/ai/a1-erdrick-crypt-b2/above_1_1.png, null]
-  patches: {cs01_passage: assets/maps/ai/a1-erdrick-crypt-b2/patch_cs01_passage.png}
+  patches: {cs01_passage: assets/maps/ai/a1-erdrick-crypt-b2/patch_cs01_passage.png, cs01_plate_sunk: assets/maps/ai/a1-erdrick-crypt-b2/patch_cs01_plate_sunk.png}
 entrances:
   arrival: [19, 5]
   bier_hall: [19, 20]
@@ -160,4 +160,9 @@ patches:
   - [19, 13]
   - [19, 14]
   - [19, 15]
+  terrain: 8
+- id: cs01_plate_sunk
+  flag: CS01_PLATE
+  cells:
+  - [4, 13]
   terrain: 8

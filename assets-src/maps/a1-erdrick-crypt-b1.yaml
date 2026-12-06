@@ -88,36 +88,36 @@ objects:
   walkable_rows: [0]
 - type: deco
   parts:
-  - [ar_stone_coffin_0_0]
-  - [ar_stone_coffin_1_0]
+  - [cs1_sarcophagus_0_0]
+  - [cs1_sarcophagus_1_0]
   x: 10
   y: 24
   above_rows: 1
 - type: deco
   parts:
-  - [ar_stone_coffin_0_0]
-  - [ar_stone_coffin_1_0]
+  - [cs1_sarcophagus_0_0]
+  - [cs1_sarcophagus_1_0]
   x: 14
   y: 24
   above_rows: 1
 - type: deco
   parts:
-  - [ar_stone_coffin_0_0]
-  - [ar_stone_coffin_1_0]
+  - [cs1_sarcophagus_0_0]
+  - [cs1_sarcophagus_1_0]
   x: 18
   y: 24
   above_rows: 1
 - type: deco
   parts:
-  - [ar_stone_coffin_0_0]
-  - [ar_stone_coffin_1_0]
+  - [cs1_sarcophagus_0_0]
+  - [cs1_sarcophagus_1_0]
   x: 22
   y: 24
   above_rows: 1
 - type: deco
   parts:
-  - [ar_stone_coffin_0_0]
-  - [ar_stone_coffin_1_0]
+  - [cs1_sarcophagus_0_0]
+  - [cs1_sarcophagus_1_0]
   x: 26
   y: 24
   above_rows: 1
@@ -144,15 +144,15 @@ objects:
   above_rows: 1
 - type: deco
   parts:
-  - [ar_wall_chains_0_0]
-  - [ar_wall_chains_1_0]
+  - [cs1_wall_lever_up_0_0]
+  - [cs1_wall_lever_up_1_0]
   x: 8
   y: 4
   on_wall: true
 - type: deco
   parts:
-  - [ar_wall_chains_0_0]
-  - [ar_wall_chains_1_0]
+  - [cs1_wall_lever_up_0_0]
+  - [cs1_wall_lever_up_1_0]
   x: 35
   y: 4
   on_wall: true
@@ -183,6 +183,18 @@ objects:
   - [ar_wall_torch_0_0]
   x: 25
   y: 4
+  on_wall: true
+- type: deco
+  parts:
+  - [cs1_crypt_door_eye_closed_0_0]
+  x: 28
+  y: 9
+  on_wall: true
+- type: deco
+  parts:
+  - [cs1_crypt_door_lion_closed_0_0]
+  x: 35
+  y: 27
   on_wall: true
 npcs:
 - id: cs01_chest_ossuary
@@ -278,23 +290,23 @@ inspect:
       will not disturb you."']
 - x: 14
   y: 25
-  text: [The lid of this coffin bears a sword and a shepherd's crook., 'Fresh scratches run round its edge, from the inside.']
+  text: ['This lid bears a lute and a laurel: the bard who sang of Erdrick lies here.', 'Fresh scratches run round its edge, from the inside.']
 - x: 2
   y: 12
   text: ['Skulls are stacked in the niches by the hundred, each with a name scratched on its brow.', Some of the niches are empty. Their skulls
       are somewhere else now.]
 - x: 10
   y: 25
-  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 18
   y: 25
-  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 22
   y: 25
-  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 26
   y: 25
-  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 12
   y: 29
   text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
@@ -305,6 +317,36 @@ inspect:
   y: 29
   text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
 patches:
+- id: cs01_lever_a
+  flag: CS01_DOOR_A
+  ground: F
+  cells:
+  - [8, 4]
+  - [8, 5]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs1_wall_lever_down_0_0]
+    - [cs1_wall_lever_down_1_0]
+    x: 8
+    y: 4
+    on_wall: true
+- id: cs01_lever_b
+  flag: CS01_DOOR_B
+  ground: F
+  cells:
+  - [35, 4]
+  - [35, 5]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs1_wall_lever_down_0_0]
+    - [cs1_wall_lever_down_1_0]
+    x: 35
+    y: 4
+    on_wall: true
 - id: cs01_door_a
   flag: CS01_DOOR_A
   ground: '-'
@@ -329,6 +371,13 @@ patches:
   - [27, 8]
   - [28, 8]
   - [29, 8]
+  objects:
+  - type: deco
+    parts:
+    - [cs1_crypt_door_open_0_0]
+    x: 28
+    y: 8
+    on_wall: true
 - id: cs01_door_b_face
   flag: CS01_DOOR_B
   ground: F
@@ -339,6 +388,13 @@ patches:
   - [34, 26]
   - [35, 26]
   - [36, 26]
+  objects:
+  - type: deco
+    parts:
+    - [cs1_crypt_door_open_0_0]
+    x: 35
+    y: 26
+    on_wall: true
 ambient:
 - {kind: flame, prop: wall_torch, x: 18, y: 4}
 - {kind: flame, prop: wall_torch, x: 25, y: 4}

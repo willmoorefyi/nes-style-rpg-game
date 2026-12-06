@@ -76,6 +76,12 @@ objects:
   walkable_rows: [1]
 - type: deco
   parts:
+  - [cs1_pressure_plate_raised_0_0]
+  x: 4
+  y: 13
+  block: false
+- type: deco
+  parts:
   - [altar_l, altar_r]
   x: 19
   y: 24
@@ -221,6 +227,18 @@ patches:
   - [19, 13]
   - [19, 14]
   - [19, 15]
+- id: cs01_plate_sunk
+  flag: CS01_PLATE
+  ground: +
+  cells:
+  - [4, 13]
+  objects:
+  - type: deco
+    parts:
+    - [cs1_pressure_plate_sunk_0_0]
+    x: 4
+    y: 13
+    block: false
 sequences:
 - id: cs01_plate
   cells:

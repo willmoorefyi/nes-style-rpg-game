@@ -477,7 +477,7 @@ entrances:
   wnd_mirage: [190, 54]
   wnd_lufenia: [230, 92]
   a1_crypt: [168, 152]
-  a1_lighthouse: [199, 154]
+  a1_lighthouse: [200, 154]
   a1_cove: [200, 164]
   a1_hollow: [131, 154]
 transitions:
@@ -515,7 +515,7 @@ transitions:
 - {x: 129, y: 213, targetMap: elfheim, targetEntrance: west_gate}
 - {x: 131, y: 213, targetMap: elfheim, targetEntrance: east_gate}
 - {x: 169, y: 152, targetMap: a1-erdrick-crypt-b1, targetEntrance: arrival}
-- {x: 199, y: 153, targetMap: a1-lighthouse-1f, targetEntrance: arrival}
+- {x: 200, y: 153, targetMap: a1-lighthouse-1f, targetEntrance: arrival}
 - {x: 200, y: 163, targetMap: a1-cove-b1, targetEntrance: islet}
 - {x: 131, y: 153, targetMap: a1-howling-hollow, targetEntrance: arrival}
 keyItemGates:
@@ -1240,7 +1240,7 @@ objects:
 - type: deco
   name: cs01_crypt_stair
   parts:
-  - [stairwell_0_0]
+  - [cs1_crypt_stair_0_0]
   x: 169
   y: 152
   walk_cells:
@@ -1248,19 +1248,19 @@ objects:
 - type: deco
   name: cs03_beacon_tower
   parts:
-  - [tower_icon_0_0, tower_icon_0_1]
-  - [tower_icon_1_0, tower_icon_1_1]
-  - [tower_icon_2_0, tower_icon_2_1]
+  - [cs1_beacon_tower_0_0, cs1_beacon_tower_0_1, cs1_beacon_tower_0_2]
+  - [cs1_beacon_tower_1_0, cs1_beacon_tower_1_1, cs1_beacon_tower_1_2]
+  - [cs1_beacon_tower_2_0, cs1_beacon_tower_2_1, cs1_beacon_tower_2_2]
+  - [cs1_beacon_tower_3_0, cs1_beacon_tower_3_1, cs1_beacon_tower_3_2]
   x: 199
-  y: 151
-  collide: alpha
-  walk_cells:
-  - [0, 2]
+  y: 150
+  walk_cells: &id004
+  - [1, 3]
 - type: deco
   name: cs03_cove_mouth
   parts:
-  - [cave_mouth_icon_0_0, cave_mouth_icon_0_1]
-  - [cave_mouth_icon_1_0, cave_mouth_icon_1_1]
+  - [cs1_cove_cave_mouth_0_0, cs1_cove_cave_mouth_0_1]
+  - [cs1_cove_cave_mouth_1_0, cs1_cove_cave_mouth_1_1]
   x: 200
   y: 162
   offset: [-24, 0]
@@ -1269,20 +1269,19 @@ objects:
 - type: deco
   name: cs04_hollow_mouth
   parts:
-  - [cave_mouth_icon_0_0, cave_mouth_icon_0_1]
-  - [cave_mouth_icon_1_0, cave_mouth_icon_1_1]
+  - [cs1_den_mouth_0_0, cs1_den_mouth_0_1]
+  - [cs1_den_mouth_1_0, cs1_den_mouth_1_1]
   x: 131
   y: 152
   offset: [-24, 0]
   walk_cells:
   - [0, 1]
 - type: deco
-  name: cs03_tower_stone
+  name: cs03_tower_sign
   parts:
-  - [boulder]
+  - [signpost]
   x: 198
   y: 153
-  collide: alpha
 - type: deco
   name: cs04_hollow_bush
   parts:
@@ -1342,8 +1341,12 @@ inspect:
 - x: 196
   y: 56
   text: ['Half a bronze dial juts from the sand, its numbers worn smooth.', 'Its shadow-pin points at the tower, though the sun is behind you.']
-- x: 200
-  y: 151
+- x: 198
+  y: 153
+  text: ['The sign reads: "PRAVOKA LIGHT. Keep the fire, keep the fleet."', 'Scratched under it: "When the light burns, the old road rises to
+      the islet."']
+- x: 201
+  y: 153
   text: ['A squat signal tower of tarred stone, its brazier cage black with old soot.', Pravoka's fishers say the beacon has not burned since
       the pirates came.]
 npcs:
@@ -1455,11 +1458,64 @@ patches:
     on_water: true
 - id: a1_cs03_causeway
   flag: CS03_BEACON
-  ground: '='
+  ground: o
+  terrain: 9
   cells:
   - [199, 158]
   - [199, 159]
   - [199, 160]
+  objects:
+  - type: deco
+    parts:
+    - [cs1_causeway_tile_0_0]
+    x: 199
+    y: 158
+    on_water: true
+    block: false
+  - type: deco
+    parts:
+    - [cs1_causeway_tile_0_0]
+    x: 199
+    y: 159
+    on_water: true
+    block: false
+  - type: deco
+    parts:
+    - [cs1_causeway_tile_0_0]
+    x: 199
+    y: 160
+    on_water: true
+    block: false
+- id: a1_cs03_beacon_lit
+  flag: CS03_BEACON
+  ground: m
+  terrain: 1
+  cells:
+  - [199, 150]
+  - [200, 150]
+  - [201, 150]
+  objects:
+  - &id005
+    type: deco
+    name: cs03_beacon_tower
+    parts:
+    - [cs1_beacon_tower_lit_0_0, cs1_beacon_tower_lit_0_1, cs1_beacon_tower_lit_0_2]
+    - [cs1_beacon_tower_lit_1_0, cs1_beacon_tower_lit_1_1, cs1_beacon_tower_lit_1_2]
+    - [cs1_beacon_tower_lit_2_0, cs1_beacon_tower_lit_2_1, cs1_beacon_tower_lit_2_2]
+    - [cs1_beacon_tower_lit_3_0, cs1_beacon_tower_lit_3_1, cs1_beacon_tower_lit_3_2]
+    x: 199
+    y: 150
+    walk_cells: *id004
+- id: a1_cs03_beacon_lit_mid
+  flag: CS03_BEACON
+  ground: .
+  terrain: 1
+  cells:
+  - [199, 151]
+  - [200, 151]
+  - [201, 151]
+  objects:
+  - *id005
 docks:
 - id: a1_pravoka
   x: 204
@@ -1564,7 +1620,7 @@ spots:
     at: [168, 152]
     kind: land
   a1_s_lighthouse:
-    at: [199, 154]
+    at: [200, 154]
     kind: land
   a1_s_cove:
     at: [200, 164]
@@ -2023,6 +2079,7 @@ encounters:
   weight: 1
 ambient:
 - {kind: smoke, x: 182, y: 196, ox: 26, oy: 12}
+- {kind: flame, x: 200, y: 150, ox: 26, oy: 34, style: fire, glow: 48, requiredFlag: CS03_BEACON}
 hazards:
 - id: fir_ash_vents
   damage: 1

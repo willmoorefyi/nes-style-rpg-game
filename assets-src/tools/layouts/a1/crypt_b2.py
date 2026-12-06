@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CRYPT, CRYPT_B2, OUT, SiteFloor, chest, place, table_lines  # noqa: E402
+from cs_a1_common import CRYPT, CRYPT_B2, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 1
 NOTE = ("Concept: the crypt's lower vault, where Erdrick's own companions lie round an empty bier kept for the hero "
@@ -39,6 +39,9 @@ def build() -> SiteFloor:
     g.faces(2)
     f.stairs_up(19, 3, "a1-erdrick-crypt-b1", "from_b2")
     f.patch("cs01_passage", FP, PASSAGE)
+    f.deco(art("pressure_plate_raised"), *PLATE, block=False)      # CS-1 art: raised, then sunk (a patch on its flag)
+    f.patch("cs01_plate_sunk", FP, [PLATE], ground="+",
+            objects=[{"type": "deco", "parts": art("pressure_plate_sunk"), "x": PLATE[0], "y": PLATE[1], "block": False}])
     f.sequences.append({"id": "cs01_plate", "cells": [list(PLATE)], "flag": FP,
                         "text": ["The stone sinks under your feet with a dull click.",
                                  "Far off, something heavy slides aside."]})

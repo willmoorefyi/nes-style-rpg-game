@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from props_ar import place  # noqa: E402,F401
-from sites.site_floor import CAVE, CRYPT, HOUSE, HOUSE_KITS, SiteFloor  # noqa: E402,F401
+from sites.site_floor import CAVE, CRYPT, HOUSE, HOUSE_KITS, SiteFloor, art  # noqa: E402,F401
 from sites.site_loot import chest_npc, table_lines  # noqa: E402,F401
 from sites.site_tables import table  # noqa: E402
 

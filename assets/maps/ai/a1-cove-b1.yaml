@@ -12,11 +12,11 @@ art:
   above: [null, null, null, assets/maps/ai/a1-cove-b1/above_1_0.png, assets/maps/ai/a1-cove-b1/above_1_1.png, null]
 entrances:
   islet: [34, 4]
-  arrival: [8, 5]
+  fallen_stair: [12, 8]
   from_b2: [35, 25]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1,
   1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
@@ -54,8 +54,6 @@ npcs:
 transitions:
 - {x: 34, y: 3, targetMap: overworld, targetEntrance: a1_cove}
 - {x: 35, y: 3, targetMap: overworld, targetEntrance: a1_cove}
-- {x: 8, y: 4, targetMap: a1-lighthouse-1f, targetEntrance: from_cove}
-- {x: 9, y: 4, targetMap: a1-lighthouse-1f, targetEntrance: from_cove}
 - {x: 36, y: 25, targetMap: a1-cove-b2, targetEntrance: arrival}
 - {x: 37, y: 25, targetMap: a1-cove-b2, targetEntrance: arrival}
 name: Smugglers' Cove B1
@@ -81,6 +79,9 @@ encounters:
 battleBackgrounds: {default: shoreline}
 canSave: true
 inspect:
+- x: 8
+  y: 4
+  text: [The keepers' old stair up to the tower has fallen in. Rock and rubble choke it to the roof., The only way in or out now is the islet's mouth.]
 - x: 22
   y: 17
   text: ['The plank bridge is new rope and old wood, lashed to iron rings in the rock.', 'Someone crosses here often, and carries something heavy.']
@@ -90,7 +91,7 @@ inspect:
 - x: 34
   y: 3
   text: [Steps climb to a cave mouth. Daylight and the cries of gulls come down them., 'The islet offshore, you guess, below the tower.']
-exit: {map: overworld, entrance: a1_lighthouse}
+exit: {map: overworld, entrance: a1_cove}
 ambient:
 - kind: flame
   x: 32

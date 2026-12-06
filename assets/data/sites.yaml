@@ -65,6 +65,7 @@ sites:
       - {id: a1-lighthouse-1f, band: B1}
       - {id: a1-lighthouse-2f, band: B1}
       - {id: a1-lighthouse-3f, band: B1}
+      - {id: a1-lighthouse-grotto, band: B1}
       - {id: a1-cove-b1, band: B1}
       - {id: a1-cove-b2, band: B1}
     doors:
@@ -75,6 +76,9 @@ sites:
     # M13: the causeway to the cove islet, Bridge while the beacon burns; it crosses open water, so it cuts off none
     worldElements:
       - {kind: patch, id: a1_cs03_causeway, map: overworld, flag: CS03_BEACON, pocket: []}
+      # CS-1 fix: the tower's lit render on its top two rows (art only: they stay solid)
+      - {kind: patch, id: a1_cs03_beacon_lit, map: overworld, flag: CS03_BEACON, pocket: []}
+      - {kind: patch, id: a1_cs03_beacon_lit_mid, map: overworld, flag: CS03_BEACON, pocket: []}
     needs: []
     shortcuts: []
     boss: CS03_BOSS

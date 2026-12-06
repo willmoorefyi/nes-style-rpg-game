@@ -61,6 +61,9 @@ ground: |
   mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm~~~~~~~~~~~~~mmmm
 entrances:
   gate: [3, 34]
+  pravoka_row: [14, 6]
+transitions:
+- {x: 14, y: 5, targetMap: a1-rotting-row, targetEntrance: door, effect: door}
 objects:
 - type: house
   w: 5
@@ -528,20 +531,23 @@ objects:
 - {type: bush, x: 38, y: 11}
 - {type: bush, x: 43, y: 8}
 - {type: signpost, x: 2, y: 33}
-- type: house
-  name: pravoka_row
-  x: 13
+- type: deco
+  parts:
+  - [cs1_ruined_house_pravoka_0_0, cs1_ruined_house_pravoka_0_1, cs1_ruined_house_pravoka_0_2, cs1_ruined_house_pravoka_0_3, cs1_ruined_house_pravoka_0_4,
+    cs1_ruined_house_pravoka_0_5]
+  - [cs1_ruined_house_pravoka_1_0, cs1_ruined_house_pravoka_1_1, cs1_ruined_house_pravoka_1_2, cs1_ruined_house_pravoka_1_3, cs1_ruined_house_pravoka_1_4,
+    cs1_ruined_house_pravoka_1_5]
+  - [cs1_ruined_house_pravoka_2_0, cs1_ruined_house_pravoka_2_1, cs1_ruined_house_pravoka_2_2, cs1_ruined_house_pravoka_2_3, cs1_ruined_house_pravoka_2_4,
+    cs1_ruined_house_pravoka_2_5]
+  - [cs1_ruined_house_pravoka_3_0, cs1_ruined_house_pravoka_3_1, cs1_ruined_house_pravoka_3_2, cs1_ruined_house_pravoka_3_3, cs1_ruined_house_pravoka_3_4,
+    cs1_ruined_house_pravoka_3_5]
+  x: 12
   y: 2
-  w: 5
-  h: 4
-  door: 2
-  windows: []
-  storeys: 1
-  roof: pra_tar
-  wall: pra_tar_red
-  enter: {map: a1-rotting-row, entrance: door}
-- {type: crate, x: 12, y: 5}
-- {type: crate, x: 18, y: 5}
+  walk_cells:
+  - [2, 3]
+  collide: alpha
+  behind_rows: 0
+- {type: crate, x: 19, y: 5}
 - type: deco
   parts:
   - [pra_stall_0_0, pra_stall_0_1]
@@ -715,6 +721,29 @@ npcs:
     text: ['Look there: the lighthouse will burn again tonight. Ships will find the fjord.']
   - text: [From this bench you can see the whole fjord. Not one sail on it. Not since the brig came.]
   showIf: BIKKE_DEFEATED
+- id: cs03_lamplighter
+  sprite: old_man
+  x: 20
+  y: 4
+  showIf: BIKKE_DEFEATED
+  dialog:
+  - condition: CS03_BEACON
+    text: ['Old Wick: You lit her! I saw the glow from my window and wept like a child.', Mind the causeway below the tower. The sea only gives
+        it back while the fire burns.]
+  - text: ['Old Wick: I kept the signal tower on the shore below the harbour, forty years.', 'Its beacon has been dark since the pirates came.
+        When it burned, the sea drew back from an old causeway out to the little islet.', 'Smugglers'' work, that islet. There''s a cave in it,
+        and nothing good inside.']
+- id: cs03_netmender
+  sprite: vendor_f
+  x: 22
+  y: 37
+  showIf: BIKKE_DEFEATED
+  dialog:
+  - condition: CS03_BEACON
+    text: ['Netta: The old light is burning! My grandmother said it would, when someone brave came along.', They say the stones out to the islet
+        are dry again. Don't let the tide catch you on them.]
+  - text: ['Netta: See the squat tower south of the harbour, past the scarp? The old Pravoka light.', 'Grandmother said its brazier is still up
+        top, waiting for oil and a spark.', 'When it burned, a road of stones rose out of the sea to the islet. The pirates keep that islet now.']
 inspect:
 - x: 2
   y: 33
@@ -729,7 +758,7 @@ inspect:
   - condition: BIKKE_DEFEATED
     text: ['The brig rides at her mooring, swept and ready. She is yours now.']
   - text: ['A black-hulled brig, low and fast. A cutlass is nailed to her bowsprit.']
-- x: 14
+- x: 13
   y: 5
   text: ['The house on the cliff lane stands empty. Its roof has fallen in at the back, and the shutters hang loose.', 'The neighbours call the
       lane Rotting Row. Nobody has lived here since the fever, they say.']

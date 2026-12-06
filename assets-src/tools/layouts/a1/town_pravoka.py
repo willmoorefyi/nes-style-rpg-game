@@ -27,6 +27,7 @@ import town_theme as THEME  # noqa: E402
 import town_pravoka_people as PEOPLE  # noqa: E402
 import town_pravoka_site as SITE  # noqa: E402
 import town_pravoka_row as ROW  # noqa: E402
+import town_pravoka_beacon as BEACON  # noqa: E402
 
 W, H = 48, 44
 g = Grid(W, H, ".")
@@ -178,9 +179,10 @@ doc = {
     "name": "Pravoka",
     "kits": ["town", "overworld"],
     "music": "town",
-    "entrances": {"gate": [3, GATE_ROWS[0]]},
+    "entrances": {"gate": [3, GATE_ROWS[0]], **ROW.door()[0]},
+    "transitions": ROW.door()[1],                     # pass CS-1: the ruin's door into Rotting Row
     "objects": town.objects,
-    "npcs": PEOPLE.npcs(),
+    "npcs": PEOPLE.npcs() + BEACON.npcs(),           # + pass CS-1's clues to the beacon tower
     "inspect": INSPECT,
     "scriptedEncounters": [PEOPLE.CAPTAIN_FIGHT],
     "keyItemGates": GATES,

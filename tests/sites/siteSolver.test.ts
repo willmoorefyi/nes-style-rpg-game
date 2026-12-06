@@ -73,6 +73,20 @@ describe('the site solver', () => {
     expect(solveSite(site([s], { shortcuts: ['CS99_LEVER'] })).failures).toEqual([]);
   });
 
+  it('CS-1 fix: out through a door, the party re-enters at another door whose reachNeeds it now holds', () => {
+    const tower = map('a1-t', ROOM, { entrances: { arrival: [1, 1] }, transitions: [t(1, 3, 'overworld', 'door')],
+      inspect: [{ x: 5, y: 0, text: ['A brazier.'], setFlag: 'CS99_BEACON', once: true }], patches: [] });
+    const cove = map('a1-t-b1', ROOM, { entrances: { islet: [1, 1] }, transitions: [t(1, 3, 'overworld', 'islet')], scriptedEncounters: [boss],
+      npcs: [{ id: 'c', x: 5, y: 3, sprite: 'chest', dialog: [], chestGold: 10, chestFlag: 'CHEST_CS99_A' }] });
+    const input = site([tower, cove], { doors: [
+      { kind: 'world', map: 'overworld', entrance: 'door', target: 'a1-t', targetEntrance: 'arrival' },
+      { kind: 'world', map: 'overworld', entrance: 'islet', target: 'a1-t-b1', targetEntrance: 'islet', reachNeeds: ['CS99_BEACON'] }] });
+    input.outsideEntrances = () => new Set(['door', 'islet']);
+    expect(solveSite(input).failures).toEqual([]);                // the tower door reaches the cove's chest and boss
+    const noLever = { ...input, maps: new Map([['a1-t', { ...tower, inspect: [] }], ['a1-t-b1', cove]]) };
+    expect(solveSite(noLever).checks.S1).toContain('door overworld:door: chest:CHEST_CS99_A unreachable');
+  });
+
   it('RED S3: a stair to a missing entrance', () => {
     const a = map('a1-t', ROOM, { entrances: { arrival: [1, 1] }, scriptedEncounters: [boss],
       transitions: [t(1, 3, 'overworld', 'door'), t(5, 1, 'overworld', 'nowhere')] });

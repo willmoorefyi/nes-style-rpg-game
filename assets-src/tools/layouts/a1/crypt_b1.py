@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CRYPT, CRYPT_B1, OUT, SiteFloor, chest, place, table_lines  # noqa: E402
+from cs_a1_common import CRYPT, CRYPT_B1, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 1
 NOTE = ("Concept: the burial crypt dug under Erdrick's tomb by the first settlers of Cornelia, where his companions "
@@ -46,19 +46,27 @@ def build() -> SiteFloor:
     f.stairs_up(21, 4, OUT, "a1_crypt")
     f.deco([["stairwell_0_0", "stairwell_0_1"], ["stairwell_1_0", "stairwell_1_1"]], 39, 27, walkable_rows=[0])
     f.transitions += [{"x": x, "y": 27, "targetMap": "a1-erdrick-crypt-b2", "targetEntrance": "arrival"} for x in (39, 40)]
-    for x in (10, 14, 18, 22, 26):
-        place(f, "stone_coffin", x, 24)
+    for x in (10, 14, 18, 22, 26):             # CS-1 art: the pack's sarcophagi (their lids over the floor behind)
+        f.deco(art("sarcophagus", 1, 2), x, 24, above_rows=1)
     for x in (12, 20, 28):
         place(f, "sealed_coffin", x, 28)
-    place(f, "wall_chains", LEVER_A[0], LEVER_A[1] - 1)
-    place(f, "wall_chains", LEVER_B[0], LEVER_B[1] - 1)
+    for (lx, ly), flag, pid in ((LEVER_A, FA, "cs01_lever_a"), (LEVER_B, FB, "cs01_lever_b")):
+        f.wall(art("wall_lever_up", 1, 2), lx, ly - 1)     # CS-1 art: up, then down once pulled (a patch on its flag)
+        f.patch(pid, flag, [(lx, ly - 1), (lx, ly)], ground="F", terrain=1,
+                objects=[{"type": "deco", "parts": art("wall_lever_down", 1, 2), "x": lx, "y": ly - 1, "on_wall": True}])
     place(f, "bone_pile", 3, 10)
     place(f, "skull", 11, 7)
     place(f, "cobweb", 40, 4)
     place(f, "wall_torch", 18, 4)
     place(f, "wall_torch", 25, 4)
-    f.patch("cs01_door_a", FA, DOOR_A)
-    f.patch("cs01_door_b", FB, DOOR_B)
+    # CS-1 art: the carved slabs in their arches (the eye, the lion), sunk once their levers are pulled: the open arch
+    # is drawn on the face the opening uncovers
+    for door, flag, pid, slab in ((DOOR_A, FA, "cs01_door_a", "crypt_door_eye_closed"),
+                                  (DOOR_B, FB, "cs01_door_b", "crypt_door_lion_closed")):
+        mx, my = door[1]
+        f.deco(art(slab), mx, my, on_wall=True)
+        f.patch(pid, flag, door, face_objects=[{"type": "deco", "parts": art("crypt_door_open"), "x": mx, "y": my - 1,
+                                                 "on_wall": True}])
     f.inspect += [
         {"x": LEVER_A[0], "y": LEVER_A[1], **lever(FA, [
             "A rusted lever is set into the ossuary wall under a carved hand.",
@@ -81,7 +89,7 @@ def build() -> SiteFloor:
            "The lion's slab, you guess, lies somewhere to the south.")
     f.look(19, 5, "Words are cut over the stair: \"Here sleep those who walked with Erdrick.\"",
            "Below, in smaller letters: \"Disturb them not, and they will not disturb you.\"")
-    f.look(14, 25, "The lid of this coffin bears a sword and a shepherd's crook.",
+    f.look(14, 25, "This lid bears a lute and a laurel: the bard who sang of Erdrick lies here.",
            "Fresh scratches run round its edge, from the inside.")
     f.look(2, 12, "Skulls are stacked in the niches by the hundred, each with a name scratched on its brow.",
            "Some of the niches are empty. Their skulls are somewhere else now.")

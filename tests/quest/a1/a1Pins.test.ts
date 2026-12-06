@@ -41,7 +41,7 @@ const PT3_BERTH: XY = [-1, 0];
  * the pins: their spots, their icons (`cs*` names) and the beacon tower's inspect cell are not pass W's. */
 const CS_SPOTS = ['a1_s_crypt', 'a1_s_lighthouse', 'a1_s_cove', 'a1_s_hollow'];
 const isSite = (o: { name?: string; text?: unknown }): boolean => (o.name ?? '').startsWith('cs')
-  || JSON.stringify(o.text ?? '').includes('A squat signal tower');
+  || ['A squat signal tower', 'PRAVOKA LIGHT'].some((t) => JSON.stringify(o.text ?? '').includes(t));
 const NEW_SPOTS = new Set(['a1_s_pravoka_berth', ...CS_SPOTS]);
 
 describe('act 1 pins (NW-3, 3.6.2)', () => {

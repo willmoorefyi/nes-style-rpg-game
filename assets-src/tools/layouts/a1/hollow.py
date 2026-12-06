@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import HOLLOW, OUT, SiteFloor, chest, place, table_lines  # noqa: E402
+from cs_a1_common import HOLLOW, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 4
 DEN = {"floor_stone": {"from": "ar_dirt", "shade": 0.85}, "rubble": {"from": "ar_temple_rubble_cool", "shade": 0.9},
@@ -49,6 +49,8 @@ def build() -> SiteFloor:
     for x, y in ((18, 30), (29, 31), (8, 25), (25, 14), (40, 12)):
         place(f, "bone_pile", x, y)
     place(f, "skull", 21, 16)
+    for x in (18, 27, 36, 42):                     # CS-1 art: bones strung on the roots of the den walls
+        f.wall(art("hanging_bones", 1, 2), x, 3)
     place(f, "skeleton_slumped", 44, 9)
     f.look(18, 9, "The floor here has fallen in. A black pit drops away among the roots.",
            "You hear water far below, and something padding.")

@@ -28,10 +28,16 @@ CAVE = {"floor_stone": {"from": "ar_cave"}, "rubble": {"from": "ar_temple_rubble
 # CS-1 fix: the grave props a site map's inspect cells default to (one shared response per kind); a prop with its own
 # inspect cell keeps it
 GRAVES = {
+    "cs1_sarcophagus": ["A stone sarcophagus, its lid carved with a sword and a shepherd's crook.", "The name on it has worn away."],
     "ar_stone_coffin": ["A stone coffin, its lid carved with a sleeping figure.", "The name on it has worn away."],
     "ar_sealed_coffin": ["A coffin bound shut with bands of iron.", "Whoever lies inside was not meant to come out."],
 }
-FLOORS = "-_%+="                            # the ground chars that open a wall (a floor-opening patch)
+FLOORS = "-_%+="
+
+
+def art(piece: str, w: int = 1, h: int = 1) -> list[list[str]]:
+    """The parts grid of a CS-1 pack piece (gen/approved/town/cs1_sites: `cs1_<piece>_<r>_<c>`)."""
+    return [[f"cs1_{piece}_{r}_{c}" for c in range(w)] for r in range(h)]                            # the ground chars that open a wall (a floor-opening patch)
 # CS-1 fix: a ruined town house (Rotting Row's ground floor): the interior kit's wood floor and plaster walls, rotted
 HOUSE_KITS = ["interior", "town", "castle", "temple"]
 HOUSE = {"floor": {"from": "floor", "shade": 0.72, "sat": 0.7}, "in_wall_face": {"from": "in_wall_face", "shade": 0.75, "sat": 0.8},
@@ -53,14 +59,20 @@ class SiteFloor(Room):
         self.sequences: list[dict] = []
         self.encounters_: list[dict] = []
         self.gates: list[dict] = []
+        self.face_objects: dict[str, list] = {}
 
     def look(self, x: int, y: int, *lines: str, **lever) -> None:
         """An inspect cell (two plain lines, the repo's style); `lever` adds M2's fields."""
         self.inspect.append({"x": x, "y": y, "text": list(lines), **lever})
 
-    def patch(self, pid: str, flag: str, cells: list[tuple[int, int]], ground: str = "-", objects: list | None = None) -> None:
-        """A terrain patch while `flag` is set (a crypt door, a false wall): its cells take `ground`."""
+    def patch(self, pid: str, flag: str, cells: list[tuple[int, int]], ground: str = "-", objects: list | None = None,
+              terrain: int | None = None, face_objects: list | None = None) -> None:
+        """A terrain patch while `flag` is set (a crypt door, a false wall): its cells take `ground`. `terrain` (a
+        TerrainType) keeps a solid cell solid under a repainted prop (a beacon lit: CS-1 fix)."""
         rec = {"id": pid, "flag": flag, "ground": ground, "cells": [list(c) for c in cells]}
+        if terrain is not None:
+            rec["terrain"] = terrain
+        self.face_objects[pid] = list(face_objects or [])   # drawn on the opening's faces (an open slab, CS-1 art)
         if objects:
             rec["objects"] = objects
         self.patches.append(rec)
@@ -77,7 +89,7 @@ class SiteFloor(Room):
         unchanged)."""
         out = []
         for p in self.patches:
-            if p.get("ground") not in FLOORS or p["id"].endswith("_face"):
+            if p.get("ground") not in FLOORS or p["id"].endswith("_face") or "terrain" in p:
                 continue
             opened = [row[:] for row in self.g.g]
             for x, y in p["cells"]:
@@ -89,8 +101,11 @@ class SiteFloor(Room):
                         break
                     faces.append([x, y - k])
             if faces:
-                out.append({"id": f"{p['id']}_face", "flag": p["flag"], "ground": "F",
-                            "cells": sorted(faces, key=lambda c: (c[1], c[0]))})
+                rec = {"id": f"{p['id']}_face", "flag": p["flag"], "ground": "F",
+                       "cells": sorted(faces, key=lambda c: (c[1], c[0]))}
+                if self.face_objects.get(p["id"]):
+                    rec["objects"] = self.face_objects[p["id"]]
+                out.append(rec)
         return out
 
     def grave_looks(self) -> tuple[list[dict], list[tuple[int, int]]]:

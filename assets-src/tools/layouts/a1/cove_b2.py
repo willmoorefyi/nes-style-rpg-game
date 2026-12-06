@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CAVE, COVE, OUT, SiteFloor, chest, place, table_lines  # noqa: E402
+from cs_a1_common import CAVE, COVE, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 3
 NOTE = ("Concept: the deserters' hidden dock, where men who ran from Captain Bikke with a share of his plunder wait "
@@ -26,7 +26,7 @@ BRIDGE_X = 18
 
 def build() -> SiteFloor:
     f = SiteFloor(N, "a1-cove-b2", "Smugglers' Cove B2", W, H, script="a1/cove_b2.py", mats=CAVE,
-                  exit_to=(OUT, "a1_lighthouse"))
+                  exit_to=(OUT, "a1_cove"))
     g = f.g
     for r in ((12, 5, 23, 10), (17, 11, 18, 12), (3, 13, 36, 26)):
         g.carve(*r, "-")
@@ -36,8 +36,9 @@ def build() -> SiteFloor:
         g.set(x, y, "%")
     g.faces(2)
     f.stairs_up(17, 3, "a1-cove-b1", "from_b2")
-    for x, y in ((30, 22), (31, 22), (32, 23)):
-        place(f, "barrels", x, y)
+    for (x, y), what in (((30, 22), "smuggler_crates"), ((31, 22), "rum_keg"), ((32, 23), "smuggler_crates"),
+                         ((24, 24), "fishing_net_coil")):
+        f.deco(art(what), x, y)                    # CS-1 art: the deserters' plunder
     place(f, "cage_floor", 5, 24)
     place(f, "barrel_tipped", 22, 23)
     place(f, "wall_torch", 14, 3)

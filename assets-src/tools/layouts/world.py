@@ -72,7 +72,7 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
     people = {(n["x"], n["y"]) for n in rc["npcs"]}
     sp, sp_err = spots.resolve(g, b.spots, b.sites, docks, blocked, SRC.covered(objs) | people)
     doc = SRC.document(g, meta, trans, objs, insp, sp, rc)
-    doc["patches"].append(CSA1.patch())              # pass CS-1 (M13): the beacon causeway
+    doc["patches"] += CSA1.patches(); doc["ambient"] = [*(doc.get("ambient") or []), *CSA1.ambient()]   # pass CS-1
     world_balance.apply(doc)                         # NW-5: the step-mean scaling (4.4)
     doc["regions"] = {r: {"raster": [list(x) for x in owners.raster(meta["region"], i)], **rc["regions"].get(r, {})}
                       for i, r in enumerate(REGIONS)}

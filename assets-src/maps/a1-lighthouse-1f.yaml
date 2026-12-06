@@ -2,7 +2,7 @@
 # Beacon Tower 1F: the old signal tower by Pravoka.
 # Concept: the base of Pravoka's old signal tower, its storerooms stripped by Bikke's deserters, who use the stair under it to reach their cave.
 # Distinct: a round hall under the stair; a cellar room with a stair down into the rock; a powder store.
-# Topology: 1F (the shore door) -> the stair up to 2F and the stair down to the cove B1; 2F -> 3F; 3F's brazier lights the beacon (the causeway to the islet); the cove B1 -> its islet door and B2 (the boss).
+# Topology: 1F (the shore door) -> the stair up to 2F and the stair down to the grotto (a ledge over the cove's water, a dead end); 2F -> 3F; 3F's brazier lights the beacon (the causeway to the islet); the cove B1 is entered only from its islet door -> B2 (the boss).
 # legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: a1-lighthouse-1f
 name: Beacon Tower 1F
@@ -122,8 +122,8 @@ transitions:
 - {x: 18, y: 27, targetMap: overworld, targetEntrance: a1_lighthouse}
 - {x: 17, y: 5, targetMap: a1-lighthouse-2f, targetEntrance: from_1f}
 - {x: 18, y: 5, targetMap: a1-lighthouse-2f, targetEntrance: from_1f}
-- {x: 3, y: 21, targetMap: a1-cove-b1, targetEntrance: arrival}
-- {x: 4, y: 21, targetMap: a1-cove-b1, targetEntrance: arrival}
+- {x: 3, y: 21, targetMap: a1-lighthouse-grotto, targetEntrance: arrival}
+- {x: 4, y: 21, targetMap: a1-lighthouse-grotto, targetEntrance: arrival}
 encounterChance: 8
 encounters:
 - groups:
@@ -154,7 +154,7 @@ inspect:
       under it.]
 - x: 1
   y: 20
-  text: [Steps cut in the rock go down into the dark. Salt air comes up them., Fresh boot prints run both ways in the sand on the steps.]
+  text: [Steps cut in the rock go down into the dark. Salt air comes up them., 'The keepers'' old stair, down to the sea grotto under the tower.']
 - x: 34
   y: 20
   text: [The powder store is empty but for a smell of brimstone., Whoever emptied it took the barrels to sea.]

@@ -338,7 +338,7 @@ export class ExplorationScene implements Scene {
     this.mapTransition.setTransitions(mapData.transitions);
     this.vehicles.setMap(mapData);
     this.flight.setMap(mapData);
-    this.ambient.setMap(mapData, this.worldContainer);
+    this.ambient.setFlagSource((f) => this.game.gameFlags.has(f)); this.ambient.setMap(mapData, this.worldContainer);
     this.rooms.setMap(mapData, this.worldContainer, tilemap.roomTextures ?? null, (x, y) => collisionMap.isWalkable(x, y, this.walkingMode), this.ambient);
     this.camera.update();
     tilemap.render();

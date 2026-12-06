@@ -1,12 +1,13 @@
 /**
- * CS-1 fix (docs/CLASSIC_SITES_PLAN.md, implementation log CS-L24): every grave prop on a site map (the AR stone
- * coffin and sealed coffin) answers when inspected. A grave without its own inspect cell gets its kind's one shared
+ * CS-1 fix (docs/CLASSIC_SITES_PLAN.md, implementation log CS-L24): every grave prop on a site map (the CS-1 pack's
+ * sarcophagus, the AR stone coffin and sealed coffin) answers when inspected. A grave without its own inspect cell gets its kind's one shared
  * line (`layouts/sites/site_floor.GRAVES`) on its foot cell; a special grave keeps its own text.
  */
 import { describe, expect, it } from 'vitest';
 import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
 
-const KINDS: Record<string, string> = { ar_stone_coffin: 'A stone coffin, its lid carved with a sleeping figure.',
+const KINDS: Record<string, string> = { cs1_sarcophagus: 'A stone sarcophagus, its lid carved with a sword',
+  ar_stone_coffin: 'A stone coffin, its lid carved with a sleeping figure.',
   ar_sealed_coffin: 'A coffin bound shut with bands of iron.' };
 type Obj = { x: number; y: number; parts?: (string | null)[][] };
 
@@ -30,6 +31,6 @@ describe('site graves answer when inspected', () => {
     const all = ['a1-erdrick-crypt-b1', 'a1-erdrick-crypt-b2'].flatMap((id) => compiled(id).inspect ?? []);
     const plain = all.filter((c) => Object.values(KINDS).some((t) => JSON.stringify(c.text).includes(t)));
     expect(plain).toHaveLength(11);
-    expect(all.some((c) => JSON.stringify(c.text).includes('sword and a shepherd'))).toBe(true);
+    expect(all.some((c) => JSON.stringify(c.text).includes('the bard who sang of Erdrick'))).toBe(true);
   });
 });

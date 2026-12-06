@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import DEN as DEN_TABLE, OUT, SiteFloor, chest, place, table_lines  # noqa: E402
+from cs_a1_common import DEN as DEN_TABLE, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 from hollow import DEN as MATS  # noqa: E402
 
 N = 4
@@ -40,6 +40,8 @@ def build() -> SiteFloor:
     for x, y in ((6, 9), (30, 10), (10, 18), (28, 20), (15, 26), (23, 25)):
         place(f, "bone_pile", x, y)
     place(f, "skull", 17, 26)
+    for x in (6, 30, 16, 22):                      # CS-1 art: the warrens' strung bones
+        f.wall(art("hanging_bones", 1, 2), x, 3 if x in (6, 30) else 14)
     place(f, "stalagmite", 22, 17)
     f.boss(19, 23, ["grey_alpha", "wolf", "wolf"],
            "A grey wolf the size of a pony rises from the bones, its pack at its flanks: the Grey Alpha.")

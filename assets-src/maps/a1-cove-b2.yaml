@@ -79,19 +79,24 @@ objects:
   walkable_rows: [1]
 - type: deco
   parts:
-  - [ar_barrels_0_0]
+  - [cs1_smuggler_crates_0_0]
   x: 30
   y: 22
 - type: deco
   parts:
-  - [ar_barrels_0_0]
+  - [cs1_rum_keg_0_0]
   x: 31
   y: 22
 - type: deco
   parts:
-  - [ar_barrels_0_0]
+  - [cs1_smuggler_crates_0_0]
   x: 32
   y: 23
+- type: deco
+  parts:
+  - [cs1_fishing_net_coil_0_0]
+  x: 24
+  y: 24
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
@@ -154,7 +159,7 @@ battleBackgrounds: {default: shoreline}
 no_unreachable_walkable:
   reach_roots: [south_bank]
 canSave: true
-exit: {map: overworld, entrance: a1_lighthouse}
+exit: {map: overworld, entrance: a1_cove}
 inspect:
 - x: 17
   y: 16

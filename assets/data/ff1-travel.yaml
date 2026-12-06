@@ -265,7 +265,7 @@ exempt:
   maps: [a1-rotting-row, a1-rotting-row-b1]
   why: CS site cs02
 - id: cs03
-  maps: [a1-lighthouse-1f, a1-lighthouse-2f, a1-lighthouse-3f, a1-cove-b1, a1-cove-b2]
+  maps: [a1-lighthouse-1f, a1-lighthouse-2f, a1-lighthouse-3f, a1-lighthouse-grotto, a1-cove-b1, a1-cove-b2]
   why: CS site cs03
 - id: cs04
   maps: [a1-howling-hollow, a1-howling-hollow-b1]
@@ -280,5 +280,5 @@ chances:
     sea-shrine-b4: 8, sea-shrine-b5: 8, sky-castle-1f: 8, sky-castle-2f: 8, sky-castle-3f: 8, sky-castle-4f: 8, sky-castle-5f: 24,
     temple-of-fiends: 8, waterfall-cave: 8, western-keep-1f: 0, western-keep-2f: 0,
     a1-erdrick-crypt-b1: 8, a1-erdrick-crypt-b2: 8, a1-rotting-row: 8, a1-rotting-row-b1: 8, a1-lighthouse-1f: 8,
-    a1-lighthouse-2f: 8, a1-lighthouse-3f: 8, a1-cove-b1: 8, a1-cove-b2: 8, a1-howling-hollow: 8, a1-howling-hollow-b1: 8}
+    a1-lighthouse-2f: 8, a1-lighthouse-3f: 8, a1-lighthouse-grotto: 0, a1-cove-b1: 8, a1-cove-b2: 8, a1-howling-hollow: 8, a1-howling-hollow-b1: 8}
   enforce: true    # S1-5

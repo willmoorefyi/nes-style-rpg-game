@@ -4,6 +4,9 @@
  * cell, the site's own flags, the sequence progress). Steps come from `fieldRules.fieldStep`, levers from
  * `fieldRulesSites.inspectOutcome` and plates from `sequenceStep`, the rules the game runs.
  *
+ * A way out through a door re-enters the site at any of its other doors whose `reachNeeds` the state holds (CS-1 fix:
+ * the beacon tower's lever raises the causeway to the cove's islet door).
+ *
  * Checks: (S1) every chest, the boss and every anchor reachable from each door; (S2) from every reachable state a
  * way out of the site (a transition to a non-site map), without the EXIT spell; (S2') the same from each state
  * reloaded (its in-memory counters at their initial values); (S3) every transition names an existing map and
@@ -99,7 +102,15 @@ class Graph {
       let flags = this.withFlags(s, r.setFlags, []);
       if (r.transition) {
         const a = arrival(this.input.maps, r.transition);
-        if (!this.input.maps.has(r.transition.targetMap)) out.push(EXIT);
+        if (!this.input.maps.has(r.transition.targetMap)) {
+          out.push(EXIT);
+          // CS-1 fix: out on the world (or the town), the party may walk to any other door of the site whose
+          // `reachNeeds` it now holds (the doors share one component with the site's elements on: world.py's `sites`)
+          for (const d of this.input.site.doors) {
+            const e = this.input.maps.get(d.target)?.entrances?.[d.targetEntrance];
+            if (e && (d.reachNeeds ?? []).every((f) => flags.includes(f))) out.push({ map: d.target, x: e[0], y: e[1], flags, progress: [] });
+          }
+        }
         else if (a) out.push({ ...a, flags, progress: [] });  // a new map: no sequence started (D-CS6)
         continue;
       }
@@ -199,7 +210,7 @@ export function solveSite(input: SiteSolverInput): SiteSolverResult {
     for (const f of siteReadFlags(input.maps)) {
       if (shortcuts.has(f)) continue;
       const probe = new Graph({ ...input, forbid: new Set([f]) });
-      probe.explore(perDoor.flatMap((d) => (d.state ? [d.state] : [])));
+      probe.explore(perDoor.flatMap((d) => (d.state && !d.state.flags.includes(f) ? [d.state] : [])));   // a door that needs f is shut
       const lost = want.filter((t) => !probe.reached.has(t));
       const out = probe.good();
       const stuck = [...probe.nodes.keys()].some((k) => !out.has(k));

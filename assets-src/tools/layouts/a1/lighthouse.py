@@ -14,13 +14,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CRYPT, OUT, TOWER, SiteFloor, chest, place, table_lines  # noqa: E402
+from cs_a1_common import CRYPT, OUT, TOWER, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 3
 BEACON = f"CS{N:02d}_BEACON"
 W, H = 36, 28
-TOPOLOGY = ("Topology: 1F (the shore door) -> the stair up to 2F and the stair down to the cove B1; 2F -> 3F; 3F's "
-            "brazier lights the beacon (the causeway to the islet); the cove B1 -> its islet door and B2 (the boss).")
+TOPOLOGY = ("Topology: 1F (the shore door) -> the stair up to 2F and the stair down to the grotto (a ledge over the "
+            "cove's water, a dead end); 2F -> 3F; 3F's brazier lights the beacon (the causeway to the islet); the cove "
+            "B1 is entered only from its islet door -> B2 (the boss).")
 NOTES = {
     "1f": ("Concept: the base of Pravoka's old signal tower, its storerooms stripped by Bikke's deserters, who use the "
            "stair under it to reach their cave.\n"
@@ -56,7 +57,7 @@ def base() -> tuple[SiteFloor, dict]:
     g.faces(2)
     f.transitions += [{"x": x, "y": H - 1, "targetMap": OUT, "targetEntrance": "a1_lighthouse"} for x in (17, 18)]
     f.stairs_up(17, 4, "a1-lighthouse-2f", "from_1f")
-    stairwell(f, 3, 21, "a1-cove-b1", "arrival")
+    stairwell(f, 3, 21, "a1-lighthouse-grotto", "arrival")   # CS-1 fix: the grotto, not the cove
     for x, y in ((29, 16), (30, 16), (12, 15)):
         place(f, "barrels", x, y)
     place(f, "barrel_tipped", 23, 24)
@@ -65,7 +66,7 @@ def base() -> tuple[SiteFloor, dict]:
     f.look(16, 13, "A painted board hangs over the arch: \"PRAVOKA LIGHT. Keep the fire, keep the fleet.\"",
            "Someone has carved a skull and crossed cutlasses under it.")
     f.look(1, 20, "Steps cut in the rock go down into the dark. Salt air comes up them.",
-           "Fresh boot prints run both ways in the sand on the steps.")
+           "The keepers' old stair, down to the sea grotto under the tower.")
     f.look(34, 20, "The powder store is empty but for a smell of brimstone.", "Whoever emptied it took the barrels to sea.")
     f.npcs += [chest(N, "powder_store", 33, 17)]
     return f, {"arrival": [17, H - 2], "from_2f": [19, 6], "from_cove": [5, 21]}
@@ -104,7 +105,13 @@ def lamp_room() -> tuple[SiteFloor, dict]:
     g.rect(15, 12, 20, 16, "+")             # the raised floor round the brazier
     g.faces(2)
     stairwell(f, 17, 23, "a1-lighthouse-2f", "from_3f")
-    place(f, "brazier_tall", 17, 13)
+    # CS-1 fix: the brazier stands cold and grey until the beacon is lit; then the patch repaints it lit and its flame
+    # light burns (the flame ambient on CS03_BEACON)
+    f.deco(art("beacon_lamp_unlit", 1, 2), 17, 13, behind_rows=0)   # CS-1 art: all below, so the patch repaints it whole
+    f.patch("cs03_beacon_fire", BEACON, [(17, 13), (17, 14)], ground="+", terrain=1,
+            objects=[{"type": "deco", "parts": art("beacon_lamp_lit", 1, 2), "x": 17, "y": 13, "behind_rows": 0}])
+    f.ambient.append({"kind": "flame", "x": 17, "y": 13, "ox": 23, "oy": 22, "style": "fire", "glow": 40,
+                      "requiredFlag": BEACON})
     place(f, "cobweb", 9, 6)
     place(f, "cobweb", 26, 6)
     f.inspect.append({"x": 17, "y": 14, "text": [

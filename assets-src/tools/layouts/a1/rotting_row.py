@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import HOUSE, HOUSE_KITS, ROW_1, SiteFloor, chest, place, table_lines  # noqa: E402
+from cs_a1_common import HOUSE, HOUSE_KITS, ROW_1, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 2
 NOTE = ("Concept: a merchant's house on Pravoka's cliff lane, shut up after a fever took the family, its roof fallen "
@@ -47,7 +47,9 @@ def build() -> SiteFloor:
     f.transitions += [{"x": x, "y": H - 1, "targetMap": "pravoka", "targetEntrance": "pravoka_row"} for x in (17, 18)]
     f.deco([["stairwell_0_0", "stairwell_0_1"], ["stairwell_1_0", "stairwell_1_1"]], 4, 9, walkable_rows=[0])
     f.transitions += [{"x": x, "y": 9, "targetMap": "a1-rotting-row-b1", "targetEntrance": "arrival"} for x in (4, 5)]
-    f.patch("cs02_false_wall", FW, WALL, ground="_")
+    f.deco(art("false_wall_cracked"), *WALL[1], on_wall=True)                     # CS-1 art: the cracked false wall, then swung open
+    f.patch("cs02_false_wall", FW, WALL, ground="_", face_objects=[
+        {"type": "deco", "parts": art("false_wall_open"), "x": WALL[1][0], "y": WALL[1][1] - 1, "on_wall": True}])
     f.inspect += [{"x": 13, "y": 4, **stone(["One stone in the back wall sits loose in its mortar, chips of it on the "
                                              "floor below.", "Press it?"])},
                   {"x": 7, "y": 4, **stone(["The same loose stone, on this side of the wall.", "Press it?"])},
@@ -55,8 +57,8 @@ def build() -> SiteFloor:
                       {"condition": FW, "text": ["A section of the west wall stands swung aside on a hidden pivot."]},
                       {"text": ["Cold air seeps through the cracks of the west wall here. It sounds hollow when knocked.",
                                 "There must be a way to open it. The loose stone in the corner, perhaps."]}]}]
-    for x, y in ((13, 3), (7, 3)):           # CS-1 fix: the loose stones, drawn (a dark crack in the wall face)
-        f.wall([["wall_slit"]], x, y + 1)
+    for x, y in ((13, 3), (7, 3)):           # CS-1 fix: the loose stones, drawn (the pack's cracked stone)
+        f.wall(art("false_wall_cracked"), x, y + 1)
     f.deco([["fireplace_0_0", "fireplace_0_1"], ["fireplace_1_0", "fireplace_1_1"]], 5, 14, on_wall=True)
     for x, y in ((15, 22), (19, 19)):
         f.deco([["table"]], x, y)

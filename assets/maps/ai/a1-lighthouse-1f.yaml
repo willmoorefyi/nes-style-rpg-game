@@ -43,8 +43,8 @@ transitions:
 - {x: 18, y: 27, targetMap: overworld, targetEntrance: a1_lighthouse}
 - {x: 17, y: 5, targetMap: a1-lighthouse-2f, targetEntrance: from_1f}
 - {x: 18, y: 5, targetMap: a1-lighthouse-2f, targetEntrance: from_1f}
-- {x: 3, y: 21, targetMap: a1-cove-b1, targetEntrance: arrival}
-- {x: 4, y: 21, targetMap: a1-cove-b1, targetEntrance: arrival}
+- {x: 3, y: 21, targetMap: a1-lighthouse-grotto, targetEntrance: arrival}
+- {x: 4, y: 21, targetMap: a1-lighthouse-grotto, targetEntrance: arrival}
 name: Beacon Tower 1F
 music: dungeon
 encounterChance: 8
@@ -73,7 +73,7 @@ inspect:
   text: ['A painted board hangs over the arch: "PRAVOKA LIGHT. Keep the fire, keep the fleet."', Someone has carved a skull and crossed cutlasses under it.]
 - x: 1
   y: 20
-  text: [Steps cut in the rock go down into the dark. Salt air comes up them., Fresh boot prints run both ways in the sand on the steps.]
+  text: [Steps cut in the rock go down into the dark. Salt air comes up them., 'The keepers'' old stair, down to the sea grotto under the tower.']
 - x: 34
   y: 20
   text: [The powder store is empty but for a smell of brimstone., Whoever emptied it took the barrels to sea.]

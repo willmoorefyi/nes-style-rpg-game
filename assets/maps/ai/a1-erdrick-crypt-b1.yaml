@@ -11,8 +11,8 @@ art:
     assets/maps/ai/a1-erdrick-crypt-b1/below_1_1.png, assets/maps/ai/a1-erdrick-crypt-b1/below_1_2.png, assets/maps/ai/a1-erdrick-crypt-b1/below_2_0.png, assets/maps/ai/a1-erdrick-crypt-b1/below_2_1.png,
     assets/maps/ai/a1-erdrick-crypt-b1/below_2_2.png]
   above: [null, null, null, assets/maps/ai/a1-erdrick-crypt-b1/above_1_0.png, assets/maps/ai/a1-erdrick-crypt-b1/above_1_1.png, null, null, null, null]
-  patches: {cs01_door_a: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_a.png, cs01_door_b: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_b.png, cs01_door_a_face: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_a_face.png,
-    cs01_door_b_face: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_b_face.png}
+  patches: {cs01_lever_a: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_lever_a.png, cs01_lever_b: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_lever_b.png, cs01_door_a: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_a.png,
+    cs01_door_b: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_b.png, cs01_door_a_face: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_a_face.png, cs01_door_b_face: assets/maps/ai/a1-erdrick-crypt-b1/patch_cs01_door_b_face.png}
 entrances:
   arrival: [21, 6]
   from_b2: [38, 27]
@@ -134,22 +134,22 @@ inspect:
   text: ['Words are cut over the stair: "Here sleep those who walked with Erdrick."', 'Below, in smaller letters: "Disturb them not, and they will not disturb you."']
 - x: 14
   y: 25
-  text: [The lid of this coffin bears a sword and a shepherd's crook., 'Fresh scratches run round its edge, from the inside.']
+  text: ['This lid bears a lute and a laurel: the bard who sang of Erdrick lies here.', 'Fresh scratches run round its edge, from the inside.']
 - x: 2
   y: 12
   text: ['Skulls are stacked in the niches by the hundred, each with a name scratched on its brow.', Some of the niches are empty. Their skulls are somewhere else now.]
 - x: 10
   y: 25
-  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 18
   y: 25
-  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 22
   y: 25
-  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 26
   y: 25
-  text: ['A stone coffin, its lid carved with a sleeping figure.', The name on it has worn away.]
+  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 12
   y: 29
   text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
@@ -190,6 +190,18 @@ ambient:
       ..133.3331...., ..133..3331..., .1333..33311.., 1133....3331.., 133......333.., 333......3331., '..............', '..............', '.............1']
     tongue: true
 patches:
+- id: cs01_lever_a
+  flag: CS01_DOOR_A
+  cells:
+  - [8, 4]
+  - [8, 5]
+  terrain: 1
+- id: cs01_lever_b
+  flag: CS01_DOOR_B
+  cells:
+  - [35, 4]
+  - [35, 5]
+  terrain: 1
 - id: cs01_door_a
   flag: CS01_DOOR_A
   cells:
