@@ -770,7 +770,7 @@ objects:
   x: 69
   y: 151
   parts:
-  - [town_melmond_icon_0_0, town_melmond_icon_0_1, town_melmond_icon_0_2, tree_clump]
+  - [tree_clump, town_melmond_icon_0_1, town_melmond_icon_0_2, tree_clump]
   - [town_melmond_icon_1_0, town_melmond_icon_1_1, town_melmond_icon_1_2, town_melmond_icon_1_3]
   - [town_melmond_icon_2_0, town_melmond_icon_2_1, town_melmond_icon_2_2, town_melmond_icon_2_3]
   walk_cells:
