@@ -776,6 +776,7 @@ objects:
   walk_cells:
   - [3, 1]
   collide: alpha
+  alpha_min: 0.2
 - type: deco
   parts:
   - [tree_clump]

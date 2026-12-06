@@ -38,6 +38,25 @@ PACKS: dict[str, tuple[str, int, list[str]]] = {
                ['town_melmond', 'town_onrac', 'town_gaia', 'lufenia']),
 }
 PACK_OF = {n: (pack, i) for pack, (_, _, ids) in PACKS.items() for i, n in enumerate(ids)}
+NOTES = {   # pass OWA: what the game still does around a user icon
+    "volcano": "OWA: the user's render has no smoke; the engine draws it (ambient smoke, re-anchored on its crater)",
+    "brig": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
+    "submarine": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
+    "fishing_boat": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
+    "cave_mouth": "OWA: the opening centred at the bottom (13 caves place it, some with a -24 px offset)",
+}
+
+
+_ONCE: dict[str, dict] | None = None
+
+
+def frames_once(sizes: dict[str, tuple[int, int]]) -> dict[str, dict]:
+    """frames(), decoded once per process (landmark_cut builds three sheets from them)."""
+    global _ONCE
+    if _ONCE is None:
+        _ONCE = frames(sizes)
+    return _ONCE
+
 
 
 def frames(sizes: dict[str, tuple[int, int]]) -> dict[str, dict]:

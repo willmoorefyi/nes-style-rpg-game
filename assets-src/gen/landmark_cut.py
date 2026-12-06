@@ -119,15 +119,6 @@ NOTES = {
 }
 
 
-NOTES_OWA = {   # pass OWA: what the game still does around a user icon
-    "volcano": "OWA: the user's render has no smoke; the engine draws it (ambient smoke, re-anchored on its crater)",
-    "brig": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
-    "submarine": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
-    "fishing_boat": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
-    "cave_mouth": "OWA: the opening centred at the bottom (13 caves place it, some with a -24 px offset)",
-}
-
-
 def _cached(key: str) -> Image.Image:
     path = B.CACHE / f"{key}.png"
     if not path.is_file():
@@ -163,15 +154,8 @@ def icon(name: str, spec: dict = SPEC, approved: str = APPROVED) -> tuple[Image.
 
 
 def _user_icons() -> dict[str, dict]:
-    """Pass OWA: the user's ChatGPT frames of every icon (gen/landmark_user.py), decoded once per process."""
-    global _USER
-    if _USER is None:
-        sizes = {n: v[2] for sp in (SPEC, SPEC4, SPEC5) for n, v in sp.items()}
-        _USER = LU.frames(sizes)
-    return _USER
-
-
-_USER: dict[str, dict] | None = None
+    """Pass OWA: the user's frames of every icon, decoded once per process (gen/landmark_user.py)."""
+    return LU.frames_once({n: v[2] for sp in (SPEC, SPEC4, SPEC5) for n, v in sp.items()})
 
 
 def build(spec: dict = SPEC, sheet_name: str = "landmarks_lm", approved: str = APPROVED,
@@ -181,8 +165,8 @@ def build(spec: dict = SPEC, sheet_name: str = "landmarks_lm", approved: str = A
     for n in spec:
         if n in user:                                  # pass OWA: the user's render replaces the Bedrock pick
             m = {"tag": n, "cells": list(spec[n][2]), **LU.record(n, user[n]), "approved": LU.APPROVED}
-            if n in NOTES_OWA:
-                m["note"] = NOTES_OWA[n]
+            if n in LU.NOTES:
+                m["note"] = LU.NOTES[n]
             icons[n] = (user[n]["frame"], m)
         else:
             icons[n] = icon(n, spec, approved)

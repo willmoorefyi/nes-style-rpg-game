@@ -134,7 +134,7 @@ def melmond(g: np.ndarray, ents: dict, doors: dict) -> list[dict]:
     taken = set(icon) | {gate, (gx, gy - 1), (gx, gy + 1), (gx + 1, gy), (gx - 1, gy)}
     walk = lambda c: g[c[1], c[0]] == "."  # noqa: E731
     return [{"type": "deco", "name": "melmond", "x": tx, "y": ty, "parts": parts, "walk_cells": [[col, row]],
-             "collide": "alpha"},
+             "collide": "alpha", "alpha_min": 0.2},   # OWA: the wall end under the door is 24 % art; it must block
             *scatter(icon, taken, T.DRESS_SEED, ring_of(icon), walk, door_sides(door, icon, taken), gate)]
 
 
