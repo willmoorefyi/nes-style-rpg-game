@@ -186,6 +186,9 @@ def user_check(meta: dict) -> str | None:
         return HU.check(meta)
     if meta.get("sheet") == "field":
         return check(meta)
+    if meta.get("tool") == "assets-src/gen/town_dress_cut.py":   # pass TDU: Onrac's and Gaia's props
+        from gen import town_dress_user as TDU
+        return TDU.check(meta)
     from gen import monster_user as MU
     return MU.check(meta)
 
