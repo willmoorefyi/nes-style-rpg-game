@@ -84,12 +84,23 @@ def build() -> tuple[bytes, str]:
     return buf.getvalue(), json.dumps(meta, indent=1) + "\n"
 
 
+def check(_meta: dict | None = None) -> str | None:
+    """The style-lock check (field_user.user_check): None when the renders re-cut to the committed sheet byte for byte."""
+    try:
+        png, meta = build()
+    except SystemExit as e:
+        return str(e)
+    if OUT.with_suffix(".png").read_bytes() != png or OUT.with_suffix(".json").read_text() != meta:
+        return "cs1_sites: the committed sheet differs from the re-cut renders (re-run gen/cs1_art_cut.py)"
+    return None
+
+
 def main(argv: list[str]) -> int:
-    png, meta = build()
     if "--check" in argv:
-        ok = OUT.with_suffix(".png").read_bytes() == png and OUT.with_suffix(".json").read_text() == meta
-        print(f"cs1_art_cut: {'OK' if ok else 'FAIL (the committed sheet differs; re-run the cutter)'}")
-        return 0 if ok else 1
+        why = check()
+        print(f"cs1_art_cut: {why or 'OK'}")
+        return 1 if why else 0
+    png, meta = build()
     OUT.with_suffix(".png").write_bytes(png)
     OUT.with_suffix(".json").write_text(meta)
     print(OUT.with_suffix(".png"))
