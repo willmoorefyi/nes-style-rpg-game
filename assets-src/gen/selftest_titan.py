@@ -216,9 +216,10 @@ def _pages(check) -> None:
     g1, at1 = _real_groups({"chaos"})
     early = [s for s, v in sheets.items() if v["page"] <= 1]
     moved = [s for s in early if at1[s] != at0[s]]
-    last = max(p for p, _ in at1.values())
-    check(not moved and dict(g1).get("titan") == ["chaos"] and at1["chaos"][0] == last - (0 if not dict(g1).get("other")
-          else 1), f"FW-T: chaos switching to size titan moves no cell of pages 0-1 ({moved}) and gets its own page")
+    # its own page: no other sheet shares chaos's page (pass CS: the `other` group after it may span several pages)
+    alone = all(pg != at1["chaos"][0] for s, (pg, _) in at1.items() if s != "chaos")
+    check(not moved and dict(g1).get("titan") == ["chaos"] and alone,
+          f"FW-T: chaos switching to size titan moves no cell of pages 0-1 ({moved}) and gets its own page")
 
 
 def _boss_keys(check) -> None:

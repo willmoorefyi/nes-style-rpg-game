@@ -68,6 +68,11 @@
   hurt: knocked back and doubled over, head lolling, loose bandages whipping around it
   face: only two glowing orange eyes show in a dark gap between the bandages, readable in every cell
   seeds: [1234]
+  variants:
+    # the Grave Warden (129, pass CS site boss, user ruling 2026-12-06 option A+C): the tan wrappings and their dark
+    # bands to grave-moss green (two ramps)
+    - id: grave_warden
+      map: {"#847363": "#5a7342", "#94846b": "#6b844a", "#a5947b": "#849c5a", "#b5a58c": "#9cb573", "#c6b59c": "#b5c68c", "#5a4a4a": "#293929", "#735a5a": "#395231"}
 - id: cockatrice
   size: small
   prompt_rev: 2     # approved with the legacy sprite as design reference; keeps its cache key
@@ -815,6 +820,11 @@
   face: its scarred muzzle with red eyes and heavy fangs is readable
   extra_negative: grey fur, white fur, a collar, a rider
   seeds: [1234]
+  variants:
+    # the Grey Alpha (132, pass CS site boss, user ruling 2026-12-06 option A+C): the black fur to a 5-step
+    # silver-grey ramp (the purple rim, the three greys and the brown highlight), so the fur keeps its shading
+    - id: grey_alpha
+      map: {"#290831": "#525a6b", "#212121": "#636b7b", "#292929": "#7b8494", "#313131": "#a5adbd", "#5a4a42": "#ced6de"}
 - id: werewolf
   # "Werewolf" (009): a humanoid wolf whose bite poisons
   size: small
@@ -970,6 +980,11 @@
   face: his bearded face with an eye patch under the red bandana is readable
   extra_negative: a tricorn hat, a coat, a cutlass, a sword, a pistol, a parrot
   seeds: [1234]
+  variants:
+    # the Deserter Mate (131, pass CS site boss, user ruling 2026-12-06 option A+C): the dark breeches ramp to
+    # crimson (his shirt and bandana are red already)
+    - id: deserter_mate
+      map: {"#392931": "#631829", "#292121": "#421021", "#524242": "#842939"}
 - id: shark
   # "Shark" (021): a sea predator; a swimmer drawn without water (plan 4.3)
   size: large
@@ -1333,6 +1348,11 @@
   face: its withered pale grey face with two bright white eye lights inside the open helm is readable in every cell
   extra_negative: a shield, a cape, bare bones, a skull without flesh, horns, a second sword, a curved blade, a closed visor
   seeds: [1235, 1234]   # 1234 (ROSTER_LOG R144): the face unreadable, the sword curved and the helm gone in the hurt
+  variants:
+    # the Fever Wight (130, pass CS site boss, user ruling 2026-12-06 option A+C): the brown tabard ramp to a sickly
+    # yellow-green (one ramp; its rust specks on the blade follow it)
+    - id: fever_wight
+      map: {"#524239": "#7b8429", "#635242": "#8c9431", "#312129": "#424a18"}
 - id: ochre_jelly
   # "Ochre Jelly" (044): stacked lumpy jelly (distinct from the slime, ooze and flan)
   size: small

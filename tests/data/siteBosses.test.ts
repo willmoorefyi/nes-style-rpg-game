@@ -1,7 +1,7 @@
 /**
  * Pass CS (docs/CLASSIC_SITES_PLAN.md D-CS8, user ruling 2026-12-05): every site boss is a real boss. The boss fight
- * of each site leads with a named site-boss record (`baseEnemy` an ordinary FF1 enemy, whose sprite and size it wears
- * for now, `tuned`, a description, boss phases), the encounter is `isBoss` (boss music, no Run as the game's other
+ * of each site leads with a named site-boss record (`baseEnemy` an ordinary FF1 enemy, on a palette variant of its
+ * sprite at about 1.2x and its size, `tuned`, a description, boss phases), the encounter is `isBoss` (boss music, no Run as the game's other
  * bosses) and its message names the boss. User ruling 2026-12-06: each site boss is its own top-level bestiary entry
  * numbered after Chaos in site order (129 Grave Warden .. 132 Grey Alpha), with its own deep link and SEEN flag.
  */
@@ -17,6 +17,7 @@ import { compiled, SITES } from '../helpers/sitesRepo.js';
 
 const ENEMIES = parse(readFileSync('assets/data/enemies.yaml', 'utf-8')) as EnemyData[];
 const byId = new Map(ENEMIES.map((e) => [e.id, e]));
+const SPECS = parse(readFileSync('assets-src/gen/monsters.yaml', 'utf-8')) as Array<{ id: string; variants?: Array<{ id: string }> }>;
 const DATA = validateBestiary(parse(readFileSync('assets/data/bestiary.yaml', 'utf-8')));
 
 describe('site bosses (D-CS8)', () => {
@@ -30,7 +31,10 @@ describe('site bosses (D-CS8)', () => {
       expect(boss.baseEnemy, boss.id).toBeDefined();
       const base = byId.get(boss.baseEnemy!)!;
       expect(base.num).toBeLessThanOrEqual(128);
-      expect([boss.sprite, boss.size]).toEqual([base.sprite, base.size]);   // the base's art until its own lands
+      // option A+C (user ruling 2026-12-06): its own sheet, a palette variant of the base's sprite (siteBossLook.test.ts)
+      const variants = SPECS.find((m) => m.id === base.sprite)?.variants?.map((v) => v.id) ?? [];
+      expect(variants, `${boss.sprite} is a variant of ${base.sprite}`).toContain(boss.sprite);
+      expect(boss.size).toBe(base.size);
       expect(boss.num).toBe(128 + SITES.sites.indexOf(s) + 1);
       expect(boss.tuned).toBe(true);
       expect(boss.description?.length).toBeGreaterThan(20);

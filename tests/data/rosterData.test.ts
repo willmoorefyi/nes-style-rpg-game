@@ -91,7 +91,7 @@ describe('roster data: coverage and numbering', () => {
     // user's 26 sheets plus six greater siblings at 2.5, excepted by list; int-ef2: stone_golem, iron_golem and
     // sea_troll grown past 2.5 (EF_GROW)
     const scaleOf = (e: EnemyData): number => atlas.sheets[e.sprite ?? e.id].scale ?? atlas.scale;
-    for (const e of enemies) {
+    for (const e of enemies.filter((x) => !x.baseEnemy)) {   // pass CS's site bosses: siteBossLook.test.ts (about 1.2x their base)
       const want = EF_B1.includes(e.sprite ?? e.id) ? EF_GROW[e.sprite ?? e.id] ?? 2.5
         : (e.sprite ?? e.id) in EF_KIN ? EF_KIN[e.sprite ?? e.id]
         : EF_H_TALL.includes(e.sprite ?? e.id) ? 2

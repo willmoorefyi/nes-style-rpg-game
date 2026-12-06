@@ -3613,8 +3613,9 @@
   resist: earth
   size: boss
 # === pass CS: the Classic site bosses (docs/CLASSIC_SITES_PLAN.md D-CS8, user ruling 2026-12-05) ===
-# A site boss is a named, stat-scaled variant of an ordinary enemy (`baseEnemy`, whose sprite and size it wears for
-# now; the field stays when it gets its own art), tuned to its band's top level, and keeps its own numbers (`tuned`).
+# A site boss is a named, stat-scaled variant of an ordinary enemy (`baseEnemy`), tuned to its band's top level, and
+# keeps its own numbers (`tuned`). It wears its own sheet: a palette variant of the base's sprite at about 1.2x
+# (gen/monsters.yaml `variants`, gen/monster_scale.yaml; user ruling 2026-12-06, option A+C), the base's size kept.
 # It is its own top-level bestiary entry numbered after Chaos, in site order: 129, 130, ... (user ruling 2026-12-06). A1, band B1
 # (S1-S3, the curve's party at about level 6). CS-1 fix sim (the w_s3 kit, 3 potions, sensible play, 400
 # seeds): each wins about 85-95 % at level 6 and 55-75 % at level 5 (CS-L23).
@@ -3640,7 +3641,7 @@
     evade: 12
   xpReward: 420
   goldReward: 300
-  sprite: mummy
+  sprite: grave_warden
   attack: melee
   weakness: fire
   resist: ice
@@ -3673,7 +3674,7 @@
     evade: 36
   xpReward: 400
   goldReward: 450
-  sprite: wight
+  sprite: fever_wight
   attack: melee
   weakness: fire
   resist: ice
@@ -3706,7 +3707,7 @@
     evade: 24
   xpReward: 400
   goldReward: 600
-  sprite: buccaneer
+  sprite: deserter_mate
   attack: melee
   size: large
   bossPhases:
@@ -3735,7 +3736,7 @@
     evade: 40
   xpReward: 380
   goldReward: 200
-  sprite: gr_wolf
+  sprite: grey_alpha
   attack: melee
   family: were
   bossPhases:

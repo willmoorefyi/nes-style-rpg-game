@@ -109,6 +109,9 @@ EF_H = ("dark_wizard", "pirate", "vampire", "vampire_lord",
 # EF-H 2026-12-02 (int-ef2's rule, open for the user's veto): the red piranha (Gemini) at 2.5, Scale2x only, so the
 # user-rendered piranha reads as its smaller kin
 EF_KIN = {"red_piranha": 2.5}
+# pass CS (user ruling 2026-12-06, option A+C): the four site-boss palette variants at about 1.2x their base, despur
+# and a Scale2x texture (the standing rule; the mate keeps the buccaneer's `edges`)
+EF_CS = {"grave_warden": 2.95, "fever_wight": 2.4, "deserter_mate": 2.4, "grey_alpha": 2.95}
 # int-ef2 (user ruling 2026-11-24): blue_dragon / green_dragon take tex 3 after all, the other four stay at the fallback
 EF_FALLBACK = ("shark", "hydra")   # EF-H batch 3: white_dragon at tex 2 (the user render)
 # int-ef2 (user ruling 2026-11-24, "grow the tougher enemies"): the B1 sheets off 2.5, each the smallest multiple of
@@ -143,8 +146,9 @@ def run_scale(check: Callable[[bool, str], None]) -> None:
         real[s]["smooth"] == ["despur", "edges"] for s in EF_B3)   # int-ef2 B4 round 2
     hires = sorted(s for s, v in real.items() if v["tex"] != 1)
     kin = all(real[s]["scale"] == v == real[s]["tex"] and not real[s]["smooth"] for s, v in EF_KIN.items())
-    check(len(set(EF_B1)) == 25 and dicts == set(EF_B1 + EF_B2 + EF_B3 + EF_F + EF_H) | set(EF_KIN) and b1 and b2
-          and b3 and kin and len(hires) == 55,
+    cs = all(real[s]["scale"] == v == real[s]["tex"] and "despur" in real[s]["smooth"] for s, v in EF_CS.items())
+    check(len(set(EF_B1)) == 25 and dicts == set(EF_B1 + EF_B2 + EF_B3 + EF_F + EF_H) | set(EF_KIN) | set(EF_CS)
+          and b1 and b2 and b3 and kin and cs and len(hires) == 59,
           f"EF-B: the dict entries are B1 (22 at 2.5, EF_GROW's 3 above), B2 (despur) and B3, the two fallback "
           f"scale-3 ones at tex 1 "
           f"({len(dicts)} entries, {len(hires)} hi-res)")
