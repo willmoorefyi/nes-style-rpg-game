@@ -218,10 +218,10 @@ sequences:
 scriptedEncounters:
 - x: 19
   y: 16
-  enemyIds: [ghoul, zombie, zombie]
+  enemyIds: [grave_warden, zombie, zombie]
   flag: CS01_BOSS
   isBoss: true
-  message: 'A shape in a rotted surcoat rises from the bier hall''s dust: the Grave Warden, and its dead about it.'
+  message: 'A tall shape in grave linen rises from the bier hall''s dust: the Grave Warden, and its dead about it.'
 ambient:
 - {kind: flame, prop: wall_torch, x: 16, y: 3}
 - {kind: flame, prop: wall_torch, x: 23, y: 3}

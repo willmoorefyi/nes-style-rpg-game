@@ -86,10 +86,10 @@ canSave: true
 scriptedEncounters:
 - x: 19
   y: 16
-  enemyIds: [ghoul, zombie, zombie]
+  enemyIds: [grave_warden, zombie, zombie]
   flag: CS01_BOSS
   isBoss: true
-  message: 'A shape in a rotted surcoat rises from the bier hall''s dust: the Grave Warden, and its dead about it.'
+  message: 'A tall shape in grave linen rises from the bier hall''s dust: the Grave Warden, and its dead about it.'
 inspect:
 - x: 4
   y: 12

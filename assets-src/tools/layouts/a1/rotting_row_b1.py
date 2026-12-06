@@ -42,7 +42,8 @@ def build() -> SiteFloor:
     place(f, "candelabra", 21, 18)
     place(f, "wall_chains", 10, 13)
     place(f, "cobweb", 28, 13)
-    f.boss(17, 23, ["wight"], "A cold draught snuffs the candles. Something that was once a man steps out of the alcove.")
+    f.boss(17, 23, ["fever_wight", "skeleton", "skeleton"],
+           "A cold draught snuffs the candles. The merchant who brought the fever home steps out of the alcove: the Fever Wight.")
     f.look(17, 19, "A black stone altar, ringed with candle stubs and old wax.", "Signs are scratched round its base. You cannot read them, and are glad.")
     f.look(5, 4, "Crates of rotten cloth, branded with the merchant's mark.", "The fever came in with the cloth, the town says.")
     f.look(29, 4, "Shelves of empty jars, every stopper pulled.", "A smell of vinegar and something sweeter hangs about them.")

@@ -184,10 +184,10 @@ inspect:
 scriptedEncounters:
 - x: 17
   y: 23
-  enemyIds: [wight]
+  enemyIds: [fever_wight, skeleton, skeleton]
   flag: CS02_BOSS
   isBoss: true
-  message: A cold draught snuffs the candles. Something that was once a man steps out of the alcove.
+  message: 'A cold draught snuffs the candles. The merchant who brought the fever home steps out of the alcove: the Fever Wight.'
 ambient:
 - {kind: flame, prop: candelabra, x: 14, y: 18}
 - {kind: flame, prop: candelabra, x: 21, y: 18}

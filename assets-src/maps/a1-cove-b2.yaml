@@ -171,10 +171,11 @@ inspect:
 scriptedEncounters:
 - x: 18
   y: 17
-  enemyIds: [buccaneer, pirate, pirate]
+  enemyIds: [deserter_mate, pirate, pirate]
   flag: CS03_BOSS
   isBoss: true
-  message: A scarred mate with a boarding axe steps onto the planks. "Bikke sent you, did he? Then Bikke can have you back in pieces!"
+  message: Bikke's runaway first mate, the Deserter Mate, steps onto the planks with his boarding axe. "Bikke sent you, did he? Then Bikke can
+    have you back in pieces!"
 ambient:
 - {kind: flame, prop: wall_torch, x: 14, y: 3}
 - {kind: flame, prop: wall_torch, x: 21, y: 3}

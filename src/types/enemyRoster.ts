@@ -54,6 +54,10 @@ export interface EnemyRosterFields {
   tuned?: boolean;
   /** A fiend rematch (D1): the first battle's enemy id. Its name ends in " II" and it shares that sprite. */
   rematchOf?: string;
+  /** Pass CS (docs/CLASSIC_SITES_PLAN.md D-CS8, user ruling 2026-12-05): a site boss, a named stat-scaled variant of
+   *  this ordinary enemy on its sprite. No `num`: the bestiary lists it as a sub-entry under that enemy, sharing its
+   *  number (like a boss form), and the title total counts top-level entries only. */
+  bossOf?: string;
   /** One or two in-world lines for the bestiary's Info page (ASCII). */
   description?: string;
   protect?: ProtectCategory[];

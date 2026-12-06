@@ -3612,3 +3612,129 @@
   # one resistance: the legacy field (the 7.1 convention; no resistance to the four elements, 3.3)
   resist: earth
   size: boss
+# === pass CS: the Classic site bosses (docs/CLASSIC_SITES_PLAN.md D-CS8, user ruling 2026-12-05) ===
+# A site boss is a named, stat-scaled variant of an ordinary enemy (`bossOf`, its sprite and size), tuned to its band's
+# top level; it has no num (the bestiary lists it under that enemy) and keeps its own numbers (`tuned`). A1, band B1
+# (S1-S3, the curve's party at about level 6). CS-1 fix sim (the w_s3 kit, 3 potions, sensible play, 400
+# seeds): each wins about 85-95 % at level 6 and 55-75 % at level 5 (CS-L23).
+- id: grave_warden
+  name: Grave Warden
+  bossOf: mummy
+  tuned: true
+  description: "The first keeper of Erdrick's crypt, wound in grave linen and still walking his rounds. He does not let the dead leave."
+  protect: [status, poison_stone, death]
+  stats:
+    hp: 600
+    strength: 14
+    agility: 8
+    intelligence: 1
+    vitality: 10
+    luck: 5
+    attack: 25
+    defense: 12
+    magicDefense: 40
+    accuracy: 15
+    hits: 2
+    evade: 12
+  xpReward: 420
+  goldReward: 300
+  sprite: mummy
+  attack: melee
+  weakness: fire
+  resist: ice
+  family: undead
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Grave Warden's linen falls away, and its blows quicken!
+    hits: 3
+- id: fever_wight
+  name: Fever Wight
+  bossOf: wight
+  tuned: true
+  description: "The merchant who brought the fever home in his own cloth, kept from rest by the curse of every name he outlived."
+  protect: [status, poison_stone, death]
+  attackStatus: [poison]
+  stats:
+    hp: 650
+    strength: 16
+    agility: 12
+    intelligence: 1
+    vitality: 8
+    luck: 5
+    attack: 26
+    defense: 12
+    magicDefense: 46
+    accuracy: 14
+    hits: 1
+    evade: 36
+  xpReward: 400
+  goldReward: 450
+  sprite: wight
+  attack: melee
+  weakness: fire
+  resist: ice
+  family: undead
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Fever Wight burns with a sickly heat!
+    hits: 2
+- id: deserter_mate
+  name: Deserter Mate
+  bossOf: buccaneer
+  tuned: true
+  description: "Bikke's first mate, who ran with the captain's strongbox and a crew of cutthroats. He still waits for a ship to carry it."
+  protect: [earth]
+  stats:
+    hp: 600
+    strength: 14
+    agility: 10
+    intelligence: 1
+    vitality: 8
+    luck: 5
+    attack: 25
+    defense: 10
+    magicDefense: 38
+    accuracy: 15
+    hits: 2
+    evade: 24
+  xpReward: 400
+  goldReward: 600
+  sprite: buccaneer
+  attack: melee
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The mate swings his boarding axe in a wild arc!
+    hits: 3
+- id: grey_alpha
+  name: Grey Alpha
+  bossOf: gr_wolf
+  tuned: true
+  description: "The pack leader of Howling Hollow, grey at the muzzle and scarred from a hundred hunts. It drags its kills down into the warrens."
+  stats:
+    hp: 580
+    strength: 10
+    agility: 20
+    intelligence: 1
+    vitality: 6
+    luck: 5
+    attack: 24
+    defense: 6
+    magicDefense: 46
+    accuracy: 20
+    hits: 2
+    evade: 40
+  xpReward: 380
+  goldReward: 200
+  sprite: gr_wolf
+  attack: melee
+  family: were
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Grey Alpha howls, and the pack answers!
+    hits: 3

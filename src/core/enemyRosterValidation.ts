@@ -61,6 +61,10 @@ function validateForms(id: string, data: Record<string, unknown>): void {
     if (data[key] !== undefined && (typeof data[key] !== 'string' || data[key] === '')) fail(id, key, 'an id', data[key]);
   }
   if (data.formOf !== undefined && data.num !== undefined) fail(id, 'num', 'no num on a form record (formOf)', data.num);
+  if (data.bossOf !== undefined) {   // pass CS: a site boss (a sub-entry under its ordinary enemy)
+    if (typeof data.bossOf !== 'string' || data.bossOf === '') fail(id, 'bossOf', 'an enemy id', data.bossOf);
+    if (data.num !== undefined) fail(id, 'num', 'no num on a site boss (bossOf)', data.num);
+  }
   if (data.colossusVariant !== undefined) {
     const v = data.colossusVariant;
     if (kind(v) !== 'object' || !Object.values(v as object).every((f) => typeof f === 'string' && f !== '')) {

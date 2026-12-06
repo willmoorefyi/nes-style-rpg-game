@@ -189,7 +189,7 @@ inspect:
 scriptedEncounters:
 - x: 19
   y: 23
-  enemyIds: [gr_wolf, wolf, wolf]
+  enemyIds: [grey_alpha, wolf, wolf]
   flag: CS04_BOSS
   isBoss: true
-  message: A grey wolf the size of a pony rises from the bones, its pack at its flanks.
+  message: 'A grey wolf the size of a pony rises from the bones, its pack at its flanks: the Grey Alpha.'

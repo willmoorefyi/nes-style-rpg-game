@@ -26,9 +26,10 @@ describe('bestiary Weak / Resist spacing (V8 F9)', () => {
     const data = validateBestiary(read<unknown>('assets/data/bestiary.yaml'));
     const entries = buildEntries(enemies, data, new Map(), () => true);
     // CHAOS_FORMS_PLAN R11: the 3 boss form records (`formOf`) are not top-level entries; their pages must fit too
-    const forms = enemies.filter((e) => e.formOf);
-    expect([entries.length, forms.length]).toEqual([enemies.length - 3, 3]);
-    const formEntries = buildEntries(forms.map((e) => ({ ...e, formOf: undefined })), data, new Map(), () => true);
+    const forms = enemies.filter((e) => e.formOf || e.bossOf);   // pass CS: and the site bosses (`bossOf`)
+    const bosses = enemies.filter((e) => e.bossOf).length;
+    expect([entries.length, forms.length]).toEqual([enemies.length - 3 - bosses, 3 + bosses]);
+    const formEntries = buildEntries(forms.map((e) => ({ ...e, formOf: undefined, bossOf: undefined })), data, new Map(), () => true);
     for (const e of [...entries, ...formEntries]) expect(statLines(e, data).length, e.id).toBeLessThanOrEqual(STAT_LINES);
     expect(warn.mock.calls.filter((c) => String(c[0]).startsWith('Bestiary:'))).toEqual([]);
     warn.mockRestore();

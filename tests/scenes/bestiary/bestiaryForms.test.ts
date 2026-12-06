@@ -129,7 +129,7 @@ describe('C7: the form sub-entries wired on the real data', () => {
     const entries = list();
     const at = entries.findIndex((e) => e.id === 'chaos');
     expect(entries.slice(at, at + 3).map((e) => e.label)).toEqual(['128 Chaos', '128 Chaos (Orrery)', '128 Chaos (Horizon)']);
-    expect(entries).toHaveLength(130);
+    expect(entries).toHaveLength(134);              // pass CS: + the 4 A1 site bosses (`bossOf` sub-entries)
     expect(listedCount(entries)).toBe(128);
     expect(titleCount(entries[at + 1], listedCount(entries), data)).toBe('128 Chaos (Orrery)  128/128');
     expect(titleCount(entries[at + 2], listedCount(entries), data)).toBe('128 Chaos (Horizon)  128/128');

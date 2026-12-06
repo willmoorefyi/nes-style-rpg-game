@@ -15,9 +15,18 @@ export function formOfId(e: EnemyData | object): string | null {
   return typeof v === 'string' && v.length > 0 ? v : null;
 }
 
-/** The enemies that are top-level bestiary entries (form records filtered out, R11). */
+/** Pass CS: the ordinary enemy a site boss (`bossOf`) is a named variant of, or null. */
+export function bossOfId(e: EnemyData | object): string | null {
+  const v = 'bossOf' in e ? e.bossOf : undefined;
+  return typeof v === 'string' && v.length > 0 ? v : null;
+}
+
+/** A record listed under another entry (a boss form, a site boss), never on its own. */
+export const isSubRecord = (e: EnemyData | object): boolean => formOfId(e) !== null || bossOfId(e) !== null;
+
+/** The enemies that are top-level bestiary entries (form records and site bosses filtered out, R11, pass CS). */
 export function topLevel(enemies: readonly EnemyData[]): EnemyData[] {
-  return enemies.filter((e) => formOfId(e) === null);
+  return enemies.filter((e) => !isSubRecord(e));
 }
 
 /** The form chain from `rootId`, following each record's form-bearing boss phase (in threshold order). */
@@ -77,8 +86,19 @@ export function withFormSubEntries(entries: readonly BestiaryEntry[], enemies: r
     const more = formPages(e.id, enemies).slice(1).map((f) => formEntry(root, f, data, isSeen, title));
     return more.length > 0 ? { ...e, pages: more } : e;
   };
-  return entries.flatMap((root) => [paged(root, root), ...formSubEntries(root, enemies, data, isSeen, title).map((s) => paged(root, s))]);
+  return entries.flatMap((root) => [paged(root, root), ...formSubEntries(root, enemies, data, isSeen, title).map((s) => paged(root, s)),
+    ...siteBossEntries(root, enemies, data, isSeen)]);
+}
+
+/** Pass CS: the site bosses of a root entry (`bossOf`), each "<num> <name>" under it, in enemies.yaml order. */
+function siteBossEntries(root: BestiaryEntry, enemies: readonly EnemyData[], data: BestiaryData,
+  isSeen: (id: string) => boolean): BestiaryEntry[] {
+  return enemies.filter((e) => bossOfId(e) === root.id).map((enemy) => {
+    const seen = data.mode === 'all' || isSeen(enemy.id);
+    return { id: enemy.id, enemy, index: root.index, seen, boss: seen, habitats: root.habitats,
+      label: fill(data, 'entry', { num: root.label.split(' ')[0], name: seen ? enemy.name : data.labels.unknown }) };
+  });
 }
 
 /** The title bar's total: the top-level entries only (127, not 129; D-C7-10). */
-export const listedCount = (entries: readonly BestiaryEntry[]): number => entries.filter((e) => formOfId(e.enemy) === null).length;
+export const listedCount = (entries: readonly BestiaryEntry[]): number => entries.filter((e) => !isSubRecord(e.enemy)).length;

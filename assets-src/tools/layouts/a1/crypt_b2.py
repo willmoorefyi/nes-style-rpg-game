@@ -50,8 +50,8 @@ def build() -> SiteFloor:
     place(f, "wall_torch", 16, 3)
     place(f, "wall_torch", 23, 3)
     place(f, "cobweb", 4, 3)
-    f.boss(19, 16, ["ghoul", "zombie", "zombie"],
-           "A shape in a rotted surcoat rises from the bier hall's dust: the Grave Warden, and its dead about it.")
+    f.boss(19, 16, ["grave_warden", "zombie", "zombie"],
+           "A tall shape in grave linen rises from the bier hall's dust: the Grave Warden, and its dead about it.")
     f.look(4, 12, "A worn stone plate is set into the floor here, polished by the feet of mourners.",
            "It sits a finger's breadth higher than the flags round it.")
     f.look(19, 11, *("The south wall of the antechamber is one smooth slab, without a joint or a handle.",

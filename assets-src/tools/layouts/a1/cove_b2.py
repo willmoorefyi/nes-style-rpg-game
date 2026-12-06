@@ -42,8 +42,8 @@ def build() -> SiteFloor:
     place(f, "barrel_tipped", 22, 23)
     place(f, "wall_torch", 14, 3)
     place(f, "wall_torch", 21, 3)
-    f.boss(BRIDGE_X, 17, ["buccaneer", "pirate", "pirate"],
-           "A scarred mate with a boarding axe steps onto the planks. \"Bikke sent you, did he? Then Bikke can have you back in pieces!\"")
+    f.boss(BRIDGE_X, 17, ["deserter_mate", "pirate", "pirate"],
+           "Bikke's runaway first mate, the Deserter Mate, steps onto the planks with his boarding axe. \"Bikke sent you, did he? Then Bikke can have you back in pieces!\"")
     f.look(BRIDGE_X - 1, 16, "The bridge is one plank wide. Whoever holds the far end holds the cave.",
            "Notches are cut in the post beside it, one for every day of waiting.")
     f.look(5, 23, "An iron cage, its door hanging open. A scrap of bright silk is caught in the bars.",

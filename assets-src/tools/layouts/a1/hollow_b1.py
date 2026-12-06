@@ -41,7 +41,8 @@ def build() -> SiteFloor:
         place(f, "bone_pile", x, y)
     place(f, "skull", 17, 26)
     place(f, "stalagmite", 22, 17)
-    f.boss(19, 23, ["gr_wolf", "wolf", "wolf"], "A grey wolf the size of a pony rises from the bones, its pack at its flanks.")
+    f.boss(19, 23, ["grey_alpha", "wolf", "wolf"],
+           "A grey wolf the size of a pony rises from the bones, its pack at its flanks: the Grey Alpha.")
     f.look(18, 3, "Roots as thick as ropes climb the chamber wall to a gap of daylight above.",
            "It is a hard climb, but it leads back up to the den.")
     f.look(2, 9, "You landed hard in loose earth and old fur. The pit above is far out of reach.",
