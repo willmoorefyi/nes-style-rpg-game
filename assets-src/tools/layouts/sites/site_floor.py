@@ -27,10 +27,11 @@ CRYPT = {"floor_stone": {"from": "ar_temple_floor_cool", "shade": 1.1},
          "in_wall_face": {"from": "temple_wall_face", "shade": 0.95},
          "floor": {"from": "cobble", "shade": 0.6}, "carpet": {"from": "ar_temple_floor_cool", "shade": 0.85}}
 CELLAR = dict(CRYPT)
-CAVE = {"floor_stone": {"from": "ar_cave"}, "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.1},
-        "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
-        "in_wall_face": {"from": "temple_wall_face", "hue": -170, "sat": 1.3, "shade": 1.0},
-        "floor": {"from": "ar_dirt", "shade": 0.8}, "carpet": {"from": "ar_cave", "shade": 0.6}, "water": {"from": "water", "shade": 0.7}}
+# CS-2 fix: the sea cave on its matched texture set (07_sea_cave, gen/approved/town/cs2_textures)
+CAVE = {"floor_stone": {"from": "cs2t_sea_cave_floor"}, "rubble": {"from": "cs2t_sea_cave_floor"},
+        "in_wall_top": {"from": "cs2t_sea_cave_ceiling"}, "in_wall_face": {"from": "cs2t_sea_cave_face"},
+        "floor": {"from": "cs2t_sea_cave_ground2"}, "carpet": {"from": "cs2t_sea_cave_floor", "shade": 0.6},
+        "water": {"from": "cs2t_sea_cave_water"}}
 # a signal tower: warm dressed flags (not the crypt's cold slate), tarred stone walls, a lighter raised dais (`+`)
 TOWER = {"floor_stone": {"from": "ar_temple_floor", "shade": 0.95}, "rubble": {"from": "ar_temple_rubble", "shade": 0.95},
          "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},

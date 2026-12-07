@@ -966,6 +966,18 @@ needed). Misfits for the review: ground 2 is 9 luma from the floor and of the sa
 shows; the floor and the ceiling are both mid violet, so the rooms read weakly against the ceiling; the face's courses
 do not repeat every 48 px (correlation 0.01) and its 1-row cut joins at 3.9 (wanted 1.5).
 
+The seventh set, the sea cave's (`07_sea_cave`, with water), dresses A1's Smugglers' Cove and the Beacon grotto
+(`a1-cove-b1`, `-b2`, `a1-lighthouse-grotto`): the rock ceiling, the barnacled rock face, the shingle floor (`-`), the
+sand ground 2 (`_`, soft-blended), the surf water (E2's `surf` foam takes its colour from the render's own surf lines)
+and the rubble decals. Its record: set palette 32; the face's left-right seam was smoothed on the coordinator's word
+(recipe `smooth_x: [face]`; the coordinator measured 1.42 on its own cut, this importer's majority cut 1.12; after the
+repair 1.02); the floor was repaired on x (1.26 to 0.74); ceiling 1.06 / 1.20, ground 2 1.02 / 1.20, water 1.22 / 1.19;
+the face's courses repeat (correlation 0.97), its 1-row cut joins at 2.0. The repair (`cs2_tex_ops.repair_x`, also the
+cavern ceiling's y repair) now takes the tile rolled by half only in a 24 px zone at each edge, joined along min-error
+seams, so just a narrow strip of the tile shows twice. Misfits for the review: the ceiling and the face are the same
+brown rock, so the face reads weakly under it; the floor and ground 2 are 5 luma apart (the shingle-to-sand band is
+read by its texture, not its value).
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below

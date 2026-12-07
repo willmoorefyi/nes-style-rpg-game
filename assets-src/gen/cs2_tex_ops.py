@@ -167,21 +167,23 @@ def _seam(e: np.ndarray) -> np.ndarray:
 
 def repair_x(t: np.ndarray, o: int = 24) -> tuple[np.ndarray, int]:
     """A size-keeping wrap repair on x: B, the tile rolled by half its width, wraps seamlessly (its edge columns are
-    the tile's two middle ones); the result is B by the edges and the tile itself in the middle, joined along a
-    min-error seam inside an `o`-px zone at a quarter and at three quarters of the width. Px are copied, never mixed
-    (the palette is kept). Kept only when it beats the tile as it is; returns (tile, o, 0 when kept)."""
+    the tile's two middle ones). The result keeps the tile and takes B only in an `o`-px zone at each edge, joined to
+    the tile along a min-error seam, so only a narrow strip of the tile's middle shows twice. Px are copied, never
+    mixed (the palette is kept). Kept only when it beats the tile as it is; returns (tile, o, 0 when kept)."""
     W = t.shape[1]
     B = np.roll(t, W // 2, axis=1)
-    out = B.copy()
-    for c, a_right in ((W // 4, True), (3 * W // 4, False)):
-        z0 = c - o // 2
+    out = t.copy()
+    for z0, b_left in ((0, True), (W - o, False)):
         za, zb = t[:, z0:z0 + o], B[:, z0:z0 + o]
-        xs = _seam(((za[..., :3].astype(np.float64) - zb[..., :3]) ** 2).sum(2))
+        cost = ((za[..., :3].astype(np.float64) - zb[..., :3]) ** 2).sum(2)
+        if b_left:                                            # the seam must leave B at column 0 and the tile at o
+            cost[:, 0] += 1e12
+        else:
+            cost[:, -1] += 1e12
+        xs = _seam(cost)
         right = np.arange(o)[None, :] >= xs[:, None]
-        pick_a = right if a_right else ~right
-        out[:, z0:z0 + o] = np.where(pick_a[..., None], za, zb)
-    lo, hi = (W // 4 - o // 2 + o, 3 * W // 4 - o // 2)
-    out[:, lo:hi] = t[:, lo:hi]
+        pick_b = ~right if b_left else right
+        out[:, z0:z0 + o] = np.where(pick_b[..., None], zb, za)
     if seam_ratio(out, 1) < seam_ratio(t, 1):
         return out, o
     return t, 0

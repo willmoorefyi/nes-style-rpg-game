@@ -60,6 +60,16 @@
   [],
   [],
   [],
+  [],
+  [
+   "cs2t_sea_cave_rubble_a_0_0",
+   "cs2t_sea_cave_rubble_b_0_0",
+   "cs2t_sea_cave_rubble_c_0_0",
+   "cs2t_sea_cave_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
   []
  ],
  "kit": "town",
@@ -169,6 +179,36 @@
   "cs2t_hollow_ground2": [
    576,
    1008,
+   192,
+   192
+  ],
+  "cs2t_sea_cave_ceiling": [
+   0,
+   1488,
+   192,
+   192
+  ],
+  "cs2t_sea_cave_face": [
+   192,
+   1488,
+   192,
+   96
+  ],
+  "cs2t_sea_cave_floor": [
+   384,
+   1488,
+   192,
+   192
+  ],
+  "cs2t_sea_cave_ground2": [
+   576,
+   1488,
+   192,
+   192
+  ],
+  "cs2t_sea_cave_water": [
+   768,
+   1488,
    192,
    192
   ],
@@ -839,7 +879,7 @@
     "ceiling191_face0": 1.13,
     "courses_corr": 0.013,
     "face7_face56": 3.898,
-    "face_ceiling_shared": 9,
+    "face_ceiling_shared": 10,
     "floor_ground2_dluma": 8.59
    },
    "date": "2026-12-07",
@@ -848,8 +888,8 @@
    "pieces": {
     "ceiling": {
      "band_x": 2.32,
-     "band_y": 1.1,
-     "colours": 9,
+     "band_y": 1.31,
+     "colours": 10,
      "despeckled": 40,
      "extent": [
       28.0,
@@ -864,7 +904,7 @@
       "overlap": 24
      },
      "seam_x": 1.028,
-     "seam_y": 1.074
+     "seam_y": 1.165
     },
     "face": {
      "band_x": 6.84,
@@ -962,6 +1002,144 @@
    "place": "cavern",
    "scale": 1.0,
    "sha256": "2063d2aea5958c1c610cd42ec10a87c309081981d0a7871c85d5c7887c5f87ed",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "07_sea_cave": {
+   "checks": {
+    "ceiling0_face0": 0.438,
+    "ceiling191_face0": 0.949,
+    "courses_corr": 0.973,
+    "face7_face56": 2.016,
+    "face_ceiling_shared": 12,
+    "floor_ground2_dluma": 5.37
+   },
+   "date": "2026-12-07",
+   "file": "07_sea_cave.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 0.42,
+     "band_y": 2.88,
+     "colours": 12,
+     "despeckled": 165,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.055,
+     "seam_y": 1.204
+    },
+    "face": {
+     "band_x": 3.37,
+     "colours": 16,
+     "despeckled": 64,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.121,
+      "overlap": 24
+     },
+     "seam_x": 1.021
+    },
+    "floor": {
+     "band_x": 5.07,
+     "band_y": 4.88,
+     "colours": 11,
+     "despeckled": 129,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.264,
+      "overlap": 24
+     },
+     "seam_x": 0.742,
+     "seam_y": 1.213
+    },
+    "ground2": {
+     "band_x": 0.32,
+     "band_y": 6.59,
+     "colours": 10,
+     "despeckled": 193,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.021,
+     "seam_y": 1.2
+    },
+    "rubble_a": {
+     "despeckled": 3,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 3,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 1.15,
+     "band_y": 14.47,
+     "colours": 6,
+     "despeckled": 52,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.223,
+     "seam_y": 1.189
+    }
+   },
+   "place": "sea_cave",
+   "scale": 1.0,
+   "sha256": "80a00fb75aecbf6df0634d70aa515c9474a85fb105b55ba3305e76ac0f14e43b",
    "source_size": [
     1536,
     1024
