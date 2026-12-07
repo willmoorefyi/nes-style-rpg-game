@@ -1,245 +1,27 @@
 {
   "character": "dwarf_nerrick",
   "sheet": "field",
-  "backend": "bedrock",
-  "model": "structure",
-  "seed": 1,
-  "cache_key": "f0c00f47ec6ac0f38a4cbb0a",
-  "pass": "AR",
-  "approved": "2026-11-22",
-  "tool": "assets-src/gen/npc_field_cut.py",
-  "sources": [
-    {
-      "alias": "s",
-      "tag": "dw_foreman_s50_1",
-      "cache_key": "f0c00f47ec6ac0f38a4cbb0a",
-      "model": "structure",
-      "seed": 1,
-      "pass": "AR",
-      "render_rows": 3,
-      "cut": {
-        "holes": 20
-      }
-    },
-    {
-      "alias": "b",
-      "tag": "dw_foreman_b65_1",
-      "cache_key": "5b9c8d81752f1eea46d2951a",
-      "model": "structure",
-      "seed": 1,
-      "pass": "AR",
-      "render_rows": 1,
-      "cut": {
-        "holes": 20,
-        "scale": 1.0
-      }
-    }
-  ],
-  "cut": {
-    "flood_tol": 14,
-    "erode": 7,
-    "resample": "box",
-    "sharpen": "unsharp 1/60/2",
-    "alpha": 170,
-    "colors": 16,
-    "kmeans_seed": 0,
-    "outline": "selective 1 px",
-    "scale": 1.0,
-    "hole_min_px": 400
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/dwarf_nerrick/field_2026-12-07.png",
+    "sha256": "90072a19c9c2d891c729dc8cff1c8d615c0486d9cd6b491f5824ca7747c5949c"
   },
-  "cells": [
-    [
-      [
-        "s",
-        0,
-        false
-      ],
-      [
-        "s",
-        1,
-        false
-      ],
-      [
-        "s",
-        2,
-        false
-      ]
-    ],
-    [
-      [
-        "b",
-        0,
-        false
-      ],
-      [
-        "b",
-        1,
-        false
-      ],
-      [
-        "b",
-        2,
-        false
-      ]
-    ],
-    [
-      [
-        "s",
-        6,
-        false
-      ],
-      [
-        "s",
-        7,
-        false
-      ],
-      [
-        "s",
-        8,
-        false
-      ]
-    ]
-  ],
-  "shifts": {
-    "1": [
-      [
-        110,
-        40,
-        30,
-        0.75,
-        0.75
-      ]
-    ]
+  "recipe": "field_user.yaml#dwarf_nerrick",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-07",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/npc_packs/npc_dwarf_trader__dwarf_nerrick",
+    "render": "dwarf_trader_nerrick_sprite_sheet.png",
+    "render_sha256": "a910d295a50fb3523663a10be7fb3538980f7b0733d9839bae5975b6b9fb782f",
+    "half": "right"
   },
-  "edits": [
-    {
-      "op": "ramp",
-      "why": "the back strip's cap -> the front's tan hat",
-      "cells": [
-        [
-          1,
-          0
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          2
-        ]
-      ],
-      "map": {
-        "#103939": "#181008",
-        "#424221": "#b57342"
-      }
-    },
-    {
-      "op": "ramp",
-      "why": "the yellow lumps at the back strip's hat brim -> the hat's browns",
-      "cells": [
-        [
-          1,
-          0
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          2
-        ]
-      ],
-      "map": {
-        "#efa529": "#b57342"
-      }
-    },
-    {
-      "op": "ramp",
-      "why": "the back strip's yellow left hand -> the front's skin",
-      "cells": [
-        [
-          1,
-          0
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          2
-        ]
-      ],
-      "map": {
-        "#efa529": "#f7b594"
-      }
-    },
-    {
-      "op": "ramp",
-      "why": "the back strip's yellow right hand -> the front's skin",
-      "cells": [
-        [
-          1,
-          0
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          2
-        ]
-      ],
-      "map": {
-        "#efa529": "#f7b594"
-      }
-    },
-    {
-      "op": "ramp",
-      "why": "the back strip's olive tunic -> the front's brown leather vest",
-      "cells": [
-        [
-          1,
-          0
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          2
-        ]
-      ],
-      "map": {
-        "#424221": "#181008",
-        "#6b5a31": "#b57342"
-      }
-    }
-  ],
-  "figure_px": [
-    65,
-    65,
-    65,
-    69,
-    69,
-    68,
-    69,
-    70,
-    69
-  ],
   "grid": [
     48,
     96
   ],
   "bottom_row": 93,
-  "layout": [
-    3,
-    3
-  ],
   "rows": [
     "down",
     "up",
@@ -250,8 +32,98 @@
     "step_left",
     "step_right"
   ],
-  "flip_rows": [
-    "left"
-  ],
-  "note": "DW dwarf_nerrick (Nerrick, the canal foreman): front s50_1 row 0 and side row 2 (dw_foreman guide: farmer squashed + beard hint, 0.5, seed 1; wide-brimmed hat, leather vest, white sleeves); back strip b65_1 (0.65, the stocky build; its green shifted to brown, then the cap ramped to the hat's tan, the brim lumps to the hat's browns, the hands to skin, the tunic to the vest's brown)"
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 16,
+    "background": "magenta",
+    "pitch": 1.0,
+    "band": "dwarf",
+    "heights": [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 16,
+    "offsets": [
+      [
+        -1,
+        21
+      ],
+      [
+        -1,
+        22
+      ],
+      [
+        -1,
+        22
+      ],
+      [
+        -1,
+        22
+      ],
+      [
+        -1,
+        22
+      ],
+      [
+        0,
+        22
+      ],
+      [
+        -1,
+        22
+      ],
+      [
+        -1,
+        21
+      ],
+      [
+        -1,
+        22
+      ]
+    ],
+    "trimmed_outline": [
+      [
+        "down",
+        "stand",
+        3
+      ],
+      [
+        "down",
+        "step_right",
+        7
+      ],
+      [
+        "up",
+        "stand",
+        13
+      ],
+      [
+        "left",
+        "stand",
+        2
+      ],
+      [
+        "left",
+        "step_right",
+        1
+      ]
+    ]
+  },
+  "imported": "2026-12-07",
+  "approved": "2026-12-07",
+  "user_review": "NPC field sheet from its pack (two per image); validated and imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
 }

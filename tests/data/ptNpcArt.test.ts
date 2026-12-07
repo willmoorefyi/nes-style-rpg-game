@@ -10,12 +10,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 
-type Recipe = { file: string; sha256: string; band: 'adult' | 'old' | 'child' | 'broom'; walk?: string };
+type Recipe = { file: string; sha256: string; band: 'adult' | 'old' | 'child' | 'broom' | 'dwarf' | 'small' | 'tall';
+  walk?: string };
 const recipes = parse(readFileSync('assets-src/gen/field_user.yaml', 'utf-8')) as Record<string, Recipe>;
 // the hero classes' walk sheets (pass CFP) share field_user.yaml; this file covers the NPC sheets, the classes are
 // tests/data/classFieldSheets.test.ts's
 const CLASS_IDS = new Set((parse(readFileSync('assets/data/classes.yaml', 'utf-8')) as { id: string }[]).map((c) => c.id));
 // NPC sheets imported after the PT batch have their own tests: the keep's bat (it hovers; tests/data/keepBats.test.ts)
+// NPU (user ruling 2026-12-07): the 26 Bedrock NPC sheets redrawn by the user in ChatGPT (two per image)
+const NPU = ['bahamut', 'dr_unne', 'dragon_elder', 'dragon_guard', 'dragon_hatchling', 'dragon_matron', 'dragon_sage', 'dragon_youth', 'dwarf_child', 'dwarf_elder', 'dwarf_guard', 'dwarf_miner', 'dwarf_nerrick', 'dwarf_smith', 'dwarf_trader', 'dwarf_woman', 'fairy', 'luf_citizen_f', 'luf_citizen_m', 'luf_senator', 'mermaid', 'robot_ancient', 'robot_sentry', 'sage_earth', 'sage_flame', 'sage_star'];
 const LATER_NPCS = new Set(['bat', 'luf_scholar', 'luf_youth', 'luf_matron', 'queen']);
 const IDS = Object.keys(recipes).filter((id) => !CLASS_IDS.has(id) && !LATER_NPCS.has(id));
 const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${id}/field.json`, 'utf-8')) as {
@@ -25,7 +28,8 @@ const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${
 const atlas = JSON.parse(readFileSync('assets/sprites/characters-ai.json', 'utf-8')) as {
   sheets: Record<string, { x: number; y: number }>; cell: number[]; cols: number; fieldScale: number };
 const legacy = JSON.parse(readFileSync('assets/sprites/characters.json', 'utf-8')) as { sheets: Record<string, unknown> };
-const BANDS = { adult: [84, 92], old: [80, 88], child: [50, 58], broom: [56, 72] } as const;
+const BANDS = { adult: [84, 92], old: [80, 88], child: [50, 58], broom: [56, 72], dwarf: [64, 74], small: [58, 68],
+  tall: [86, 95] } as const;   // NPU (2026-12-07): the dwarves, the hatchling and fairy, the dragon-kin
 /** PX.OUTLINE, the house outline colour (assets-src/gen/pixelize.py): the one colour off the 15-bit grid */
 const OUTLINE = [6, 4, 10];
 
@@ -43,10 +47,10 @@ function cell(id: string, r: number, c: number): number[][] {
 }
 
 describe('PT: the user-rendered field sheets', () => {
-  it('there are 21 recipes (12 townsfolk, 7 elves, the broom, the dancer)', () => {
-    expect(IDS.sort()).toEqual(['boy', 'broom', 'dancer', 'elf_child', 'elf_elder', 'elf_guard', 'elf_mage', 'elf_man',
-      'elf_prince', 'elf_woman', 'girl', 'healer', 'labourer', 'old_woman', 'pilgrim', 'pirate_crew', 'sailor', 'scholar',
-      'sea_captain', 'townsman', 'young_woman']);
+  it('there are 47 recipes (PT: 12 townsfolk, 7 elves, the broom, the dancer; NPU: the 26 former Bedrock NPCs)', () => {
+    expect(IDS.sort()).toEqual([...NPU, 'boy', 'broom', 'dancer', 'elf_child', 'elf_elder', 'elf_guard', 'elf_mage',
+      'elf_man', 'elf_prince', 'elf_woman', 'girl', 'healer', 'labourer', 'old_woman', 'pilgrim', 'pirate_crew', 'sailor',
+      'scholar', 'sea_captain', 'townsman', 'young_woman'].sort());
   });
 
   it.each(IDS)('%s: backend user, its tracked render matches the recorded sha256', (id) => {
@@ -109,7 +113,7 @@ describe('PT: the user-rendered field sheets', () => {
 
   it.each(IDS)('%s: in the 2x field atlas and the 1x legacy atlas (its Look)', (id) => {
     expect(atlas.sheets[id]).toBeDefined();
-    expect(legacy.sheets[id]).toBeDefined();
+    if (!['fairy', 'mermaid'].includes(id)) expect(legacy.sheets[id]).toBeDefined();   // LM5's two never had a 1x Look
   });
 });
 
@@ -127,7 +131,7 @@ describe('PT-5: where the maps place the new sheets', () => {
   it.each(IDS)('%s: placed at least once, and approved by the user', (id) => {
     expect(allMaps.some((m) => mapNpcs(m).some((n) => n.sprite === id)), id).toBe(true);
     const m = meta(id);
-    expect(m.approved).toBe('2026-11-26');
+    expect(m.approved).toBe(NPU.includes(id) ? '2026-12-07' : '2026-11-26');
     expect(m.user_review).toBeTruthy();
   });
 

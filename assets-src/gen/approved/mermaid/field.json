@@ -1,87 +1,27 @@
 {
   "character": "mermaid",
   "sheet": "field",
-  "backend": "bedrock",
-  "model": "structure",
-  "seed": 1,
-  "cache_key": "8b6fc3f777b5f682a1d0dd75",
-  "pass": "LM5",
-  "approved": "2026-11-19",
-  "tool": "assets-src/gen/npc_field_cut.py",
-  "sources": [
-    {
-      "tag": "mermaid_structure_stail60_1",
-      "cache_key": "8b6fc3f777b5f682a1d0dd75",
-      "model": "structure",
-      "seed": 1,
-      "pass": "LM5",
-      "render_rows": 3,
-      "row": 0
-    },
-    {
-      "tag": "mermaid_structure_btail60_2",
-      "cache_key": "29148efc7c6f4be2535f594a",
-      "model": "structure",
-      "seed": 2,
-      "pass": "LM5",
-      "render_rows": 1,
-      "row": 0
-    },
-    {
-      "tag": "mermaid_structure_stail60_1",
-      "cache_key": "8b6fc3f777b5f682a1d0dd75",
-      "model": "structure",
-      "seed": 1,
-      "pass": "LM5",
-      "render_rows": 3,
-      "row": 2
-    }
-  ],
-  "cut": {
-    "flood_tol": 14,
-    "erode": 7,
-    "resample": "box",
-    "sharpen": "unsharp 1/60/2",
-    "alpha": 170,
-    "colors": 16,
-    "kmeans_seed": 0,
-    "outline": "selective 1 px",
-    "scale": 1.0
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/mermaid/field_2026-12-07.png",
+    "sha256": "7509fa50f57f790478e9ba1328689eb2842be592a61a90e2b377802d0c84334d"
   },
-  "post": {
-    "recolor_up": {
-      "#082118": "#082121",
-      "#102118": "#082121",
-      "#102918": "#082921",
-      "#102921": "#082921",
-      "#106b4a": "#08736b",
-      "#182929": "#082921",
-      "#183129": "#103139",
-      "#213131": "#103139",
-      "#21945a": "#088c7b",
-      "#39b56b": "#10ad84"
-    }
+  "recipe": "field_user.yaml#mermaid",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-07",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/npc_packs/npc_sage_flame__mermaid",
+    "render": "flame_sage_and_sea_shrine_mermaid_sprite_sheet.png",
+    "render_sha256": "6d5a2116d0f19ba54c73837a6829628651f157d296879049eab79ba61268eeb6",
+    "half": "right"
   },
-  "figure_px": [
-    85,
-    85,
-    85,
-    92,
-    92,
-    92,
-    90,
-    90,
-    90
-  ],
   "grid": [
     48,
     96
   ],
   "bottom_row": 93,
-  "layout": [
-    3,
-    3
-  ],
   "rows": [
     "down",
     "up",
@@ -92,8 +32,71 @@
     "step_left",
     "step_right"
   ],
-  "flip_rows": [
-    "left"
-  ],
-  "note": "LM5 mermaid_A (tail guide, control strength 0.6, seed 1: down and side; the back row from the back-strip render btail60_2, seed 2); LM5-INT: the back row's greens remapped onto the down / side teal ramp (nearest value)"
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 16,
+    "background": "magenta",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 16,
+    "offsets": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  "imported": "2026-12-07",
+  "approved": "2026-12-07",
+  "user_review": "NPC field sheet from its pack (two per image); validated and imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
 }

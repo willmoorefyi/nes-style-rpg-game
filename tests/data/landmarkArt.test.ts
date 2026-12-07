@@ -193,7 +193,9 @@ describe('LM4-INT: the LM4 art at its sites', () => {
 describe('LM5-INT: the fairy and the mermaids have their own field sheets', () => {
   type Npc = { id: string; sprite: string; tint?: string };
   const npcs = (m: string) => (parse(readFileSync(`assets-src/maps/${m}.yaml`, 'utf-8')) as { npcs: Npc[] }).npcs;
-  const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${id}/field.json`, 'utf-8')) as {
+  // NPU (user ruling 2026-12-07): these sheets are now the user's ChatGPT renders (tests/data/ptNpcArt.test.ts checks
+  // the live ones); the Bedrock picks' history below is checked on their archives, approved/_retired/<id>_v1
+  const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/_retired/${id}_v1/field.json`, 'utf-8')) as {
     backend: string; pass: string; approved: string; grid: number[]; bottom_row: number; figure_px: number[];
     sources: { cache_key: string; pass: string }[] };
 

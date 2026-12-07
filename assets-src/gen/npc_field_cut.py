@@ -294,6 +294,9 @@ def main(argv: list[str]) -> int:
         before, im, meta = sheet(cid)
         text = json.dumps(meta, indent=2) + "\n"
         out = HERE / "approved" / cid / "field"
+        if json.loads(out.with_suffix(".json").read_text()).get("backend") == "user":   # pass NPU: the live sheet is
+            out = HERE / "approved" / "_retired" / f"{cid}_v1" / "field"                   # the user's; this cut is its
+                                                                                           # archived Bedrock sheet
         if "--raw" in argv:
             d = Path(argv[argv.index("--raw") + 1]); d.mkdir(parents=True, exist_ok=True)
             before.save(d / f"{cid}_before_post.png")

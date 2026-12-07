@@ -9,7 +9,9 @@ import { parse } from 'yaml';
 type Npc = { id: string; sprite: string; tint?: string; wander?: boolean; action?: string; cutscene?: unknown;
   showIf?: string; hideIf?: string; chestItem?: string; requiredItem?: string; takeItem?: string; setFlag?: string };
 const npcs = (m: string) => (parse(readFileSync(`assets/maps/ai/${m}.yaml`, 'utf-8')) as { npcs: Npc[] }).npcs;
-const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${id}/field.json`, 'utf-8')) as {
+// NPU (user ruling 2026-12-07): these sheets are now the user's ChatGPT renders (tests/data/ptNpcArt.test.ts checks
+// the live ones); the Bedrock picks' history below is checked on their archives, approved/_retired/<id>_v1
+const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/_retired/${id}_v1/field.json`, 'utf-8')) as {
   backend: string; pass: string; approved: string; grid: number[]; bottom_row: number; figure_px: number[];
   sources: { cache_key: string; pass: string }[]; edits: { op: string }[]; cells: [string, number, boolean][][] };
 const ledger = readFileSync('assets-src/gen/cache/bedrock_ledger.jsonl', 'utf-8').trim().split('\n')

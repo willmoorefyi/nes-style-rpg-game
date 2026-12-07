@@ -1,130 +1,27 @@
 {
   "character": "luf_citizen_m",
   "sheet": "field",
-  "backend": "bedrock",
-  "model": "structure",
-  "seed": 1,
-  "cache_key": "46e38ffec5b8574939ba3cf8",
-  "pass": "AR",
-  "approved": "2026-11-21",
-  "tool": "assets-src/gen/npc_field_cut.py",
-  "sources": [
-    {
-      "alias": "s45_1",
-      "tag": "luf_citizen_m_s45_1",
-      "cache_key": "46e38ffec5b8574939ba3cf8",
-      "model": "structure",
-      "seed": 1,
-      "pass": "AR",
-      "render_rows": 3
-    },
-    {
-      "alias": "b45_1",
-      "tag": "luf_citizen_m_b45_1_old_man_up",
-      "cache_key": "fce7e199b7f31c34e8e087ff",
-      "model": "structure",
-      "seed": 1,
-      "pass": "AR",
-      "render_rows": 1
-    }
-  ],
-  "cut": {
-    "flood_tol": 14,
-    "erode": 7,
-    "resample": "box",
-    "sharpen": "unsharp 1/60/2",
-    "alpha": 170,
-    "colors": 16,
-    "kmeans_seed": 0,
-    "outline": "selective 1 px",
-    "scale": 1.0,
-    "hole_min_px": 400
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/luf_citizen_m/field_2026-12-07.png",
+    "sha256": "480d7908721c95ba4ac8841ebeeaeecb993291dffd63a6513fe254b5133c6ef4"
   },
-  "cells": [
-    [
-      [
-        "s45_1",
-        0,
-        false
-      ],
-      [
-        "s45_1",
-        1,
-        false
-      ],
-      [
-        "s45_1",
-        2,
-        false
-      ]
-    ],
-    [
-      [
-        "b45_1",
-        0,
-        false
-      ],
-      [
-        "b45_1",
-        2,
-        false
-      ],
-      [
-        "b45_1",
-        2,
-        true
-      ]
-    ],
-    [
-      [
-        "s45_1",
-        6,
-        false
-      ],
-      [
-        "s45_1",
-        7,
-        false
-      ],
-      [
-        "s45_1",
-        8,
-        false
-      ]
-    ]
-  ],
-  "shifts": {
-    "1": [
-      [
-        212,
-        30,
-        190,
-        1.5,
-        1.3
-      ]
-    ]
+  "recipe": "field_user.yaml#luf_citizen_m",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-07",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/npc_packs/npc_luf_citizen_m__luf_citizen_f",
+    "render": "lufenian_citizens_sprite_sheet.png",
+    "render_sha256": "a494d673d8b5a64e3ac8a3695491fe834499c4bc755a7db3b73a7164d4145a1a",
+    "half": "left"
   },
-  "edits": [],
-  "figure_px": [
-    92,
-    91,
-    91,
-    93,
-    93,
-    93,
-    92,
-    91,
-    90
-  ],
   "grid": [
     48,
     96
   ],
   "bottom_row": 93,
-  "layout": [
-    3,
-    3
-  ],
   "rows": [
     "down",
     "up",
@@ -135,8 +32,71 @@
     "step_left",
     "step_right"
   ],
-  "flip_rows": [
-    "left"
-  ],
-  "note": "AR-N luf_citizen_m A: s45_1 down + side (old_man guide, 0.45, seed 1); back = strip b45_1 cells 0, 2 + 2 mirrored, its blue shifted to the teal (hue 212 -> 190, sat x1.5, val x1.3)"
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 16,
+    "background": "magenta",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 16,
+    "offsets": [
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "imported": "2026-12-07",
+  "approved": "2026-12-07",
+  "user_review": "NPC field sheet from its pack (two per image); validated and imported on request",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
 }

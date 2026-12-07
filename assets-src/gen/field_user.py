@@ -36,7 +36,8 @@ GW, GH, FOOT = 48, 96, 93
 ROWS, FRAMES = ("down", "up", "left"), ("stand", "step_left", "step_right")
 MAX_W = 46
 # drawn height bands (lo, hi, target) of the stand frames (plan 3.3)
-BANDS = {"adult": (84, 92, 88), "old": (80, 88, 84), "child": (50, 58, 54), "broom": (56, 72, 64), "bat": (20, 32, 26)}
+BANDS = {"adult": (84, 92, 88), "old": (80, 88, 84), "child": (50, 58, 54), "broom": (56, 72, 64), "bat": (20, 32, 26),
+         "dwarf": (64, 74, 70), "small": (58, 68, 63), "tall": (86, 95, 90)}   # NPU: the dwarves, hatchling + fairy, dragon-kin
 
 
 def recipe(sid: str, path: Path | None = None) -> dict:

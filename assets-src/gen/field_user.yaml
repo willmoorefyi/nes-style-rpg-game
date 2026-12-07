@@ -1021,3 +1021,396 @@ queen:
   source_name: queen_jane_overworld.png
   approved: "2026-12-04"
   user_review: "NPC field sheet from its pack; imported on request"
+
+# pass NPU (user ruling 2026-12-07): the 26 Bedrock NPC field sheets redrawn by the user in ChatGPT, two per image
+# (packs ~/temp/ff-game/npc_packs/<pack>/); each half cut from the 336 x 288 render at x 0-143 / 192-335
+bahamut:
+  file: user_art/bahamut/field_2026-12-07.png
+  sha256: 77f4fc1a26908314de4e32fc25ecbf8424e1e01fcced97c870668b880ec08402
+  band: tall
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_bahamut__dragon_elder
+    render: bahamut_dragon_kin_elder_sprite_sheet.png
+    render_sha256: 5a5020228f715d0780cdd695a14e7d8caf9990702a136f687b5caf1c98347318
+    half: left
+  source_name: bahamut_dragon_kin_elder_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dragon_elder:
+  file: user_art/dragon_elder/field_2026-12-07.png
+  sha256: ae40e1ae05433840c5a117a97dba10806d940d3ef613833fbb2cc15ea5ebdce1
+  band: tall
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_bahamut__dragon_elder
+    render: bahamut_dragon_kin_elder_sprite_sheet.png
+    render_sha256: 5a5020228f715d0780cdd695a14e7d8caf9990702a136f687b5caf1c98347318
+    half: right
+  source_name: bahamut_dragon_kin_elder_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dragon_guard:
+  file: user_art/dragon_guard/field_2026-12-07.png
+  sha256: 674f0bb096d4c247b429c29f4c9e8ba51dd473ff62ca50ad1bf392dc8f7191a7
+  band: tall
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dragon_guard__dragon_youth
+    render: dragon_kin_guard_and_youth_sprite_sheet.png
+    render_sha256: 83b8c94d711c95d089d0ddbfb5577aa8e9d38b70eed0907e2d0dcd65b1de8932
+    half: left
+  source_name: dragon_kin_guard_and_youth_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dragon_youth:
+  file: user_art/dragon_youth/field_2026-12-07.png
+  sha256: 41ea9b44f31ceb7884f5698c77d8d9cf8a9e0a2b32406e4bc0292a47361a9720
+  band: tall
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dragon_guard__dragon_youth
+    render: dragon_kin_guard_and_youth_sprite_sheet.png
+    render_sha256: 83b8c94d711c95d089d0ddbfb5577aa8e9d38b70eed0907e2d0dcd65b1de8932
+    half: right
+  source_name: dragon_kin_guard_and_youth_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dragon_hatchling:
+  file: user_art/dragon_hatchling/field_2026-12-07.png
+  sha256: 3d278dac933e0988cb7446ceb4a72f6502bd14863f2a9f66bb6ecca5a227d90c
+  band: small
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dragon_hatchling__fairy
+    render: dragon_hatchling_and_spring_fairy_sprite_sheet.png
+    render_sha256: 06352b295f0dae5cfc33e6f80df37f9d5d8a396922e72529d813eb2780cf8909
+    half: left
+  source_name: dragon_hatchling_and_spring_fairy_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+fairy:
+  file: user_art/fairy/field_2026-12-07.png
+  sha256: e2282be35b00d8bf0a231e955fe3ce5ab44179607f2039a8645aef25eef83536
+  band: small
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dragon_hatchling__fairy
+    render: dragon_hatchling_and_spring_fairy_sprite_sheet.png
+    render_sha256: 06352b295f0dae5cfc33e6f80df37f9d5d8a396922e72529d813eb2780cf8909
+    half: right
+  source_name: dragon_hatchling_and_spring_fairy_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dragon_matron:
+  file: user_art/dragon_matron/field_2026-12-07.png
+  sha256: f6593873642f472667589946a081c72ef27431e4644396886147a21eacc811ad
+  band: tall
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dragon_matron__dragon_sage
+    render: dragon_kin_matron_and_sage_sprite_sheet.png
+    render_sha256: bc957a0657c0d0e4ae570aee0ec30c0511e424500558960d2c02a9b2e324705e
+    half: left
+  source_name: dragon_kin_matron_and_sage_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dragon_sage:
+  file: user_art/dragon_sage/field_2026-12-07.png
+  sha256: 331a0cb5840999330542aabd59f5a6c61b3b29a3418ef561989236d3ce7cde00
+  band: tall
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dragon_matron__dragon_sage
+    render: dragon_kin_matron_and_sage_sprite_sheet.png
+    render_sha256: bc957a0657c0d0e4ae570aee0ec30c0511e424500558960d2c02a9b2e324705e
+    half: right
+  source_name: dragon_kin_matron_and_sage_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dwarf_elder:
+  file: user_art/dwarf_elder/field_2026-12-07.png
+  sha256: 271c5e06009597211aa7a9c0ad24a86a4d0e5eb2bfe4fc47e07d841bcea1e307
+  band: dwarf
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dwarf_elder__dwarf_guard
+    render: dwarf_elder_guard_sprite_sheet.png
+    render_sha256: e77ac4e1857e2401eeb31a1678476ff564b47302addb2270a7cc897296b5ced2
+    half: left
+  source_name: dwarf_elder_guard_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dwarf_guard:
+  file: user_art/dwarf_guard/field_2026-12-07.png
+  sha256: 57dfc15f7dc591e8a07b7ad550c789ded633990d87addc9b87a1649813323bf2
+  band: dwarf
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dwarf_elder__dwarf_guard
+    render: dwarf_elder_guard_sprite_sheet.png
+    render_sha256: e77ac4e1857e2401eeb31a1678476ff564b47302addb2270a7cc897296b5ced2
+    half: right
+  source_name: dwarf_elder_guard_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dwarf_miner:
+  file: user_art/dwarf_miner/field_2026-12-07.png
+  sha256: b1071a05beda2d651c1ce8dd19ae96aa156e87b86c469981176d941af5c49dca
+  band: dwarf
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dwarf_miner__dwarf_smith
+    render: dwarf_npc_sprite_sheet.png
+    render_sha256: 914f7b7c6341e20de522da13a15ffab092506bc70897f3691a4c3420b0e8155e
+    half: left
+  source_name: dwarf_npc_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dwarf_smith:
+  file: user_art/dwarf_smith/field_2026-12-07.png
+  sha256: 0b8018a14032565ce37a7bc5dcf3cdf557d2414567793b55b058d7b978b7c9c4
+  band: dwarf
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dwarf_miner__dwarf_smith
+    render: dwarf_npc_sprite_sheet.png
+    render_sha256: 914f7b7c6341e20de522da13a15ffab092506bc70897f3691a4c3420b0e8155e
+    half: right
+  source_name: dwarf_npc_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dwarf_trader:
+  file: user_art/dwarf_trader/field_2026-12-07.png
+  sha256: dfe6e16cfccb33f4102998ada6888921bd3ffbb2799969914da1a441d45a52ff
+  band: dwarf
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dwarf_trader__dwarf_nerrick
+    render: dwarf_trader_nerrick_sprite_sheet.png
+    render_sha256: a910d295a50fb3523663a10be7fb3538980f7b0733d9839bae5975b6b9fb782f
+    half: left
+  source_name: dwarf_trader_nerrick_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dwarf_nerrick:
+  file: user_art/dwarf_nerrick/field_2026-12-07.png
+  sha256: 90072a19c9c2d891c729dc8cff1c8d615c0486d9cd6b491f5824ca7747c5949c
+  band: dwarf
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dwarf_trader__dwarf_nerrick
+    render: dwarf_trader_nerrick_sprite_sheet.png
+    render_sha256: a910d295a50fb3523663a10be7fb3538980f7b0733d9839bae5975b6b9fb782f
+    half: right
+  source_name: dwarf_trader_nerrick_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dwarf_woman:
+  file: user_art/dwarf_woman/field_2026-12-07.png
+  sha256: dce441e39a0fa0d64c27858ac3e00f1db7c0ee56ef5845eb032cd71f095c48e0
+  band: dwarf
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dwarf_woman__dwarf_child
+    render: dwarf_woman_child_sprite_sheet.png
+    render_sha256: 2a10cd5012ea9fec84618804e89069013f7495891a7042db9d969976fb786991
+    half: left
+  source_name: dwarf_woman_child_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dwarf_child:
+  file: user_art/dwarf_child/field_2026-12-07.png
+  sha256: 7a42f476b5f600a3bba686fb8e691bd4bedc8fe6c982ef1c7e7c2e75a35a78b4
+  band: child
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_dwarf_woman__dwarf_child
+    render: dwarf_woman_child_sprite_sheet.png
+    render_sha256: 2a10cd5012ea9fec84618804e89069013f7495891a7042db9d969976fb786991
+    half: right
+  source_name: dwarf_woman_child_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+luf_citizen_m:
+  file: user_art/luf_citizen_m/field_2026-12-07.png
+  sha256: 480d7908721c95ba4ac8841ebeeaeecb993291dffd63a6513fe254b5133c6ef4
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_luf_citizen_m__luf_citizen_f
+    render: lufenian_citizens_sprite_sheet.png
+    render_sha256: a494d673d8b5a64e3ac8a3695491fe834499c4bc755a7db3b73a7164d4145a1a
+    half: left
+  source_name: lufenian_citizens_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+luf_citizen_f:
+  file: user_art/luf_citizen_f/field_2026-12-07.png
+  sha256: 3ecddc1a682878efacc41ee84474e30ba17d34eff64cb67c97ec59aa784e45ee
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_luf_citizen_m__luf_citizen_f
+    render: lufenian_citizens_sprite_sheet.png
+    render_sha256: a494d673d8b5a64e3ac8a3695491fe834499c4bc755a7db3b73a7164d4145a1a
+    half: right
+  source_name: lufenian_citizens_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+luf_senator:
+  file: user_art/luf_senator/field_2026-12-07.png
+  sha256: fa2924b5a329d92bab0e5ac69188d142f4a9cafb92f4c47013496e95adcc62a8
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_luf_senator__dr_unne
+    render: lufenian_senator_and_dr_unne_sprite_sheet.png
+    render_sha256: d19c6a58a60bfc08324d6fdfd08e3bca9b000e129bc8ef7b64d138ce7d7ffcf3
+    half: left
+  source_name: lufenian_senator_and_dr_unne_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+dr_unne:
+  file: user_art/dr_unne/field_2026-12-07.png
+  sha256: 4cf1a1a962497a0bf0a95fe5917fa1311de7e8615c3061da4e6c5d42adaff2fa
+  band: old
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_luf_senator__dr_unne
+    render: lufenian_senator_and_dr_unne_sprite_sheet.png
+    render_sha256: d19c6a58a60bfc08324d6fdfd08e3bca9b000e129bc8ef7b64d138ce7d7ffcf3
+    half: right
+  source_name: lufenian_senator_and_dr_unne_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+robot_ancient:
+  file: user_art/robot_ancient/field_2026-12-07.png
+  sha256: abd45686a3710e9b5e83860679ede67b6204e75630169882e955fc974af78bf2
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_robot_ancient__robot_sentry
+    render: sky_castle_robots_sprite_sheet.png
+    render_sha256: 0ba819b4f02d500e5e04cd845e7f8aa1440c72154120a62001f150c84a2a66ab
+    half: left
+  source_name: sky_castle_robots_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+robot_sentry:
+  file: user_art/robot_sentry/field_2026-12-07.png
+  sha256: b392e34dc00b45ece6c455116ff076fdb9668bf40efa705e2f1196bf39413bef
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_robot_ancient__robot_sentry
+    render: sky_castle_robots_sprite_sheet.png
+    render_sha256: 0ba819b4f02d500e5e04cd845e7f8aa1440c72154120a62001f150c84a2a66ab
+    half: right
+  source_name: sky_castle_robots_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+sage_flame:
+  file: user_art/sage_flame/field_2026-12-07.png
+  sha256: 9a7ad0dfeff4ce5b3660af134a541dcc60f0a8b597eb1e1fef043385281c6df7
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_sage_flame__mermaid
+    render: flame_sage_and_sea_shrine_mermaid_sprite_sheet.png
+    render_sha256: 6d5a2116d0f19ba54c73837a6829628651f157d296879049eab79ba61268eeb6
+    half: left
+  source_name: flame_sage_and_sea_shrine_mermaid_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+mermaid:
+  file: user_art/mermaid/field_2026-12-07.png
+  sha256: 7509fa50f57f790478e9ba1328689eb2842be592a61a90e2b377802d0c84334d
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_sage_flame__mermaid
+    render: flame_sage_and_sea_shrine_mermaid_sprite_sheet.png
+    render_sha256: 6d5a2116d0f19ba54c73837a6829628651f157d296879049eab79ba61268eeb6
+    half: right
+  source_name: flame_sage_and_sea_shrine_mermaid_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+sage_star:
+  file: user_art/sage_star/field_2026-12-07.png
+  sha256: 11598a2829987e8d5281880d1075fd4c18016269b64a33dcb30ee439329d8135
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_sage_star__sage_earth
+    render: star_sage_and_earth_sage_sprite_sheet.png
+    render_sha256: 8cd202913bb9e67ea43d95e006bcef59e9b2f0f17b0fe9d8719807a489e6c299
+    half: left
+  source_name: star_sage_and_earth_sage_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+sage_earth:
+  file: user_art/sage_earth/field_2026-12-07.png
+  sha256: be58f9de165f4dc4822ff910a77284b9044824d5e349ea5998fae24ac551ee09
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/npc_packs/npc_sage_star__sage_earth
+    render: star_sage_and_earth_sage_sprite_sheet.png
+    render_sha256: 8cd202913bb9e67ea43d95e006bcef59e9b2f0f17b0fe9d8719807a489e6c299
+    half: right
+  source_name: star_sage_and_earth_sage_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
