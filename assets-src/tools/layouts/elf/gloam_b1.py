@@ -90,9 +90,9 @@ def build() -> SiteFloor:
     # the bats keep to the dead ends (the chute cave, the bat cave's east end): the way from the passage to the Rim
     # through the bat cave is `noWander`, so a wandering bat never plugs it
     f.npcs += [{"id": "cs08_bat_rim", "sprite": "bat", "x": 12, "y": 18, "wander": True,
-                "dialog": ["The bat squeaks and flits off into the dark."]},
+                "dialog": ["The bat squeaks and flits off up the chute."]},
                {"id": "cs08_bat_cave", "sprite": "bat", "x": 43, "y": 17, "wander": True,
-                "dialog": ["The bat squeaks and flits off into the dark."]},
+                "dialog": ["The bat squeaks and flits off to its roost."]},
                chest(N, "gaolers_post", 41, 8), chest(N, "bat_cave", 43, 16)]
     return f
 

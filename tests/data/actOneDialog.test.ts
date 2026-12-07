@@ -26,7 +26,7 @@ const STATES: Record<string, string[]> = {
 };
 const FLAG_SETS = Object.values(STATES);
 const say = (n: MapNPC, flags: string[]): string[] => resolveNPCDialog(n.dialog, (f) => flags.includes(f));
-const talkers = npcs.filter(({ npc: n }) => !n.chestItem);
+const talkers = npcs.filter(({ npc: n }) => !n.chestItem && !n.chestGold);   // pass CS: a gold chest (M1) is a chest too
 
 describe('act-1 dialog (CT-10)', () => {
   it('reads every NPC of the act-1 maps', () => {

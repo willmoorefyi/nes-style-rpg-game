@@ -240,13 +240,13 @@ npcs:
   x: 12
   y: 18
   wander: true
-  dialog: [The bat squeaks and flits off into the dark.]
+  dialog: [The bat squeaks and flits off up the chute.]
 - id: cs08_bat_cave
   sprite: bat
   x: 43
   y: 17
   wander: true
-  dialog: [The bat squeaks and flits off into the dark.]
+  dialog: [The bat squeaks and flits off to its roost.]
 - id: cs08_chest_gaolers_post
   sprite: chest
   x: 41

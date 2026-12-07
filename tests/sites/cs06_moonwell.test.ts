@@ -48,7 +48,7 @@ describe('site cs06', () => {
       expect(stepAll(p).flags, p.join()).toEqual([]);
     }
     const reset = stepAll([0, 1, 3]);
-    expect(reset.lines.at(-1)).toBe(walk.resetText![0]);
+    expect(reset.lines[reset.lines.length - 1]).toBe(walk.resetText![0]);
   });
 
   it('the well down needs CS06_WELL (its gate and its transitions)', () => {
