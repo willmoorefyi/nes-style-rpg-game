@@ -16,6 +16,8 @@ npm run test:world   # The heavy tier alone (tests/tiers.ts): the real-world mut
 npm test             # = test:full (unchanged meaning: all tests)
 npm run travel       # pass S1: every leg and dungeon of assets/data/ff1-travel.yaml against FF1's steps (seconds)
 npm run grind-fit -- --check docs/steps_ff1_base.json   # pass S1: every stage within ±0.5 level / ±15 % gold of the base
+npm run sites        # pass CS: the per-site solver (S1-S6) over every Classic site of assets/data/sites.yaml (seconds)
+npm run sites:walk   # CS-1L (L8): the fresh-save browser walkthrough of every site (its own dev server on 5199, Playwright; about a minute a site; not in vitest)
 ```
 
 **Always run `npm run build` and `npm run test:fast` after making changes**, plus the tests of what you touched; both must pass clean before any work is considered complete. After a change to world or quest data (maps, layouts, `quest.yaml`), `src/progression/**` or the field rules, run `npm run quest -- --strict` (every proof, about 2 min). `--mutate`, `--from-reset`, `npm run test:full` and the full determinism check are the integrator's, once per merge batch (TS, `docs/TEST_SPEED_PLAN.md` 7.1); an agent may run `npm run quest -- --strict --mutate` (parallel, about 16 min) when it edits a gate-table row or `nonLoadBearing`, and its result lands in the shared mutation cache. Times: measured at TST on this machine (14 cores) with `--maxWorkers=2`, see "Test tiers" under Testing.
@@ -824,7 +826,8 @@ end-of-pass findings report.
 28 optional Classic dungeons from the Remix atlas (`docs/REMIX_ATLAS_PLAN.md`), built in waves by region; the plan's
 "CS-0/CS-1 implementation log" records the build's decisions.
 - **Data.** `assets/data/sites.yaml` is the one source (D-CS3): the treasure bands, and per site its maps (each with a
-  band), every door (`kind: world | town`, the entrance its way out arrives at, `reachNeeds`), `worldElements` (a site
+  band and, CS-1L, its `place` type), every door (`kind: world | town`, the entrance its way out arrives at,
+  `reachNeeds`), `clues` (CS-1L, L5), `worldElements` (a site
   patch on a non-site map, with its `pocket`), `needs`, `shortcuts`, the boss flag, the chest count, the Remix anchors
   (named entrances `cs<nn>_anchor_<role>`) and `tableExceptions`. Validated by `src/core/schemaValidationSites.ts`.
 - **Ids (D-CS2).** Site `cs<nn>`; map ids `<rp>-<slug>[-bN | -Nf | -N]` (`rp` in a1 elf ert fir ord wat wnd, never a
@@ -842,7 +845,8 @@ end-of-pass findings report.
   fails the run); `questMutateGeneric.siteExcuse` is the excuse rule. Tests: `tests/progression/siteScope.test.ts`.
 - **The solver.** `src/sites/siteSolver.ts` (outside the verifier's closure; loader `siteLoad.ts`), `npm run sites`:
   S1 every chest, boss and anchor from each door, S2 / S2' a way out (no EXIT spell) from every state and from its
-  reload, S3 transitions, S4 every site flag read is load-bearing or a `shortcut`, S5 floors reach a door. Tests:
+  reload, S3 transitions, S4 every site flag read is load-bearing or a `shortcut`, S5 floors reach a door, S6 (L3,
+  below) every mechanic is a real gate; the state graph is `siteGraph.ts`. Tests:
   `tests/sites/` (one per site, plus `siteSolver.test.ts`'s fixtures).
 - **Layouts.** `assets-src/tools/layouts/sites/` (`site_floor.SiteFloor`, `site_loot` the seeded treasure draw,
   `site_tables` the band pools, `site_ids`, `world_pin`); a site's floor scripts live in its region directory
@@ -854,7 +858,38 @@ end-of-pass findings report.
   `siteTreasure.test.ts`, `siteFlagsItems.test.ts`, `siteTables.test.ts`, `worldPatchBeacon.test.ts`.
 - **Every site map**: `encounterChance` 8 (0 quiet), FF1's five-row table, `canSave`, no `camp`, an `exit`, its door
   as the ground floor's first transition, an `ff1-travel.yaml` `exempt` row and `chances.maps` entry.
+- **The CS-1 lessons' checks (CS-1L, plan 18 and 9.2a; run them in every wave).**
+  - **L1** every interactive prop answers: `layouts/sites/site_props.json` gives each interactive prop kind (graves,
+    coffins, levers, stones, plates, braziers, barrels, kegs, shelves, crates, doors, stands, altars, cages ...) one
+    shared line; `SiteFloor.prop_looks` puts it on the foot of every such prop without its own inspect cell (on one of
+    its cells, or a blocked cell beside it). A new interactive kind needs an entry. Test `tests/data/siteProps.test.ts`.
+  - **L3** gates are real gates: the solver's S6 (`src/sites/siteGates.ts`) holds every mechanic's flag (a lever's
+    `setFlag` / `toggleFlag`, a sequence's `flag`) off and fails when it gates nothing (no cell, chest, boss or way out
+    lost) or when one of its gates (cells it opens, a transition or a door's `reachNeeds` on it) is bypassed. Part of
+    `npm run sites`; fixtures `tests/sites/siteGates.test.ts`.
+  - **L4** every flag-driven prop (lever, plate, patch prop, lamp) has off and on art: `src/sites/statePairs.ts`,
+    `npm run sites:pairs [-- --missing] [--only cs01]` prints the table for the wave's art pack brief (L6). Test
+    `tests/data/siteStatePairs.test.ts`. A missing pair gets a code-made placeholder (A1: Rotting Row's pressed stones,
+    the cracked stone `style: ashen`) and a row in the user's next pack (`~/temp/ff-game/cs1l/art_needed.md`).
+  - **L5** a site with `worldElements` lists `clues` in sites.yaml (`{map, npc | near: <spot or entrance>, from?,
+    says}`): one speaks from the band's start, one stands in a town, each speaks on its flags; and a hint stands
+    within 6 cells of the first mechanic on the walkthrough route (and, in `siteMechanicsVisible.test.ts`, of every
+    lever, plate and drop). Test `tests/data/siteClues.test.ts`.
+  - **L8** the fresh-save browser walkthrough: `npm run sites:walk [-- --only cs01,cs03] [--port 5199] [--url URL]
+    [--shots DIR]` (`scripts/sites-walk.ts`, `sitesWalkBrowser.ts`; not a vitest test, about a minute a site). It
+    starts its own dev server on port 5199 (never 5173) unless `--url` names one, and needs Playwright's Chromium (the
+    project's `playwright` if installed, else `PLAYWRIGHT_MODULE`, else the npx cache; `npx playwright install
+    chromium` once; `CHROME_PATH` overrides the browser). Per site: the door scenario (a field start at the door with
+    no site flag, checked), the party raised and random fights off, then the solver's witness route
+    (`src/sites/siteRoute.ts`, `tests/sites/siteRoute.test.ts`) key by key, each step checked: in at the door, every
+    lever and plate, the boss fight; save in slot 1, reload the page, load from the title, same cell and flags; the
+    route out through a door; back in and EXIT lands on the map's `exit`. One line per site; exit 1 on a failure.
+  - **L10** materials by place type: every sites.yaml map names its `place` (crypt, cellar, house, tower, sea_cave,
+    den ...), `SiteFloor(place=...)` takes that type's materials and kits (`site_floor.PLACES`), and
+    `layouts/sites/site_places.json` lists the floors, walls and props each type may use. Test
+    `tests/data/siteMaterials.test.ts`.
 - **Wave results.** CS-1 (A1, sites 1-4): 11 maps, 24 chests; land 33,017; see the plan's implementation log.
+  CS-1L: the lessons' checks above, run on A1; the fixes they forced are the plan's "CS-1L result".
 - Previews (`?mute=1&scenario=...`): `cs0_gold`, `cs0_lever`, `cs0_stones`, `cs0_maze`; `cs_01_crypt`, `cs_01_boss`,
   `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`.
   Art pack (placeholders until it arrives): `~/temp/ff-game/cs1_art_pack/README.md`.
