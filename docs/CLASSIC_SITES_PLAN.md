@@ -930,6 +930,17 @@ multiplies its colours by 1.5 (recipe `value: {water: 1.5}`, recorded in the she
 face's courses do not repeat every 48 px (correlation -0.51) and its 1-row cut joins poorly (3.2); the face's and the
 ceiling's outer columns are 19 and 11 luma off their means (the band rule wants 6), their wrap seams pass.
 
+The third set, the well cave's (`03_well_cave`, with water), dresses the cave under the Moonwell (`elf-moonwell-b1`):
+ceiling, the dry rock face, the cave floor (`-`), the flagstone ground 2 (`_`), the lake and the rubble decals. Its
+record: set palette 20 (the render itself is low in colours: floor 6, ceiling 8, water 6), wrap seams x / y ceiling
+0.92 / 0.81, face 0.81, floor 0.88 / 0.84, ground 2 0.66 / 0.09, water 0.00 / 0.30 (flat navy with sparse glints; no
+repair). Logged lift: the lake read close to a void on the review sheet, so its colours are multiplied by 1.35 (recipe
+`value: {water: 1.35}`); with the code shore and glints it reads as water. Misfits for the review: the face's courses do
+not repeat every 48 px (correlation 0.09) and its 1-row cut joins badly (18.5: the face's top rows are the ceiling's
+dark rock, its row 56 pale stone), so 1-row faces show a hard step; the floor's and ground 2's top / bottom two rows are
+11-12 luma off their means (the band rule wants 6); the floor's dark blotches give a faint 4-cell repeat in the widest
+hall (the lake shore row), soft enough to leave.
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below

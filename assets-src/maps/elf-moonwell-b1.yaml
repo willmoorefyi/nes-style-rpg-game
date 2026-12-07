@@ -14,23 +14,20 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: cs2_wellcave_floor
+    from: cs2t_well_cave_floor
   floor:
-    from: cs2_wellcave_floor
-    shade: 0.85
+    from: cs2t_well_cave_ground2
   carpet:
-    from: cs2_wellcave_floor
+    from: cs2t_well_cave_floor
     shade: 0.6
   in_wall_face:
-    from: cs2_wellcave_wall_face
+    from: cs2t_well_cave_face
   rubble:
-    from: ar_temple_rubble_cool
-    shade: 1.2
+    from: cs2t_well_cave_floor
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.35
+    from: cs2t_well_cave_ceiling
   water:
-    from: water_calm
+    from: cs2t_well_cave_water
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -175,7 +172,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: elf_moonwell}
 face_phase: band_top
-edge_blend: {kerb: true, soft: false, foam: glint, ground2: _}
+edge_blend: {kerb: true, soft: false, foam: glint, ground2: _, rubble: cs2t_well_cave_rubble}
 inspect:
 - x: 15
   y: 17

@@ -66,7 +66,7 @@ HOUSE = {"floor": {"from": "floor", "shade": 0.72, "sat": 0.7}, "in_wall_face": 
          "floor_stone": {"from": "ar_dirt", "shade": 0.75}, "carpet": {"from": "carpet", "shade": 0.5, "sat": 0.6}}
 # CS-2: the ELF place types on the CS-2 pack's textures (gen/approved/town/cs2_sites `materials`, cs2_art_cut.py: the
 # user-approved Bedrock textures, one file each, swappable); the rubble and the wall tops stay tinted AR materials
-# CS-2 fix: the barrow and the grove on their matched texture sets (the user's ChatGPT render, gen/approved/town/cs2_textures,
+# CS-2 fix: the barrow, the grove and the well cave on their matched texture sets (the user's ChatGPT render, gen/approved/town/cs2_textures,
 # gen/cs2_tex_cut.py): ceiling, face, floor, ground 2 and the rubble decals; every edge is made in code from them
 BARROW = {"floor_stone": {"from": "cs2t_barrow_floor"}, "floor": {"from": "cs2t_barrow_floor", "shade": 0.85},
           "carpet": {"from": "cs2t_barrow_ground2"}, "in_wall_face": {"from": "cs2t_barrow_face"},
@@ -75,10 +75,10 @@ GROVE = {"floor_stone": {"from": "cs2t_grove_floor"}, "floor": {"from": "cs2t_gr
          "carpet": {"from": "cs2t_grove_floor", "shade": 0.8}, "in_wall_face": {"from": "cs2t_grove_face"},
          "rubble": {"from": "cs2t_grove_floor"}, "in_wall_top": {"from": "cs2t_grove_ceiling"},
          "water": {"from": "cs2t_grove_water"}}
-WELL_CAVE = {"floor_stone": {"from": "cs2_wellcave_floor"}, "floor": {"from": "cs2_wellcave_floor", "shade": 0.85},
-             "carpet": {"from": "cs2_wellcave_floor", "shade": 0.6}, "in_wall_face": {"from": "cs2_wellcave_wall_face"},
-             "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.2}, "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
-             "water": {"from": "water_calm"}}
+WELL_CAVE = {"floor_stone": {"from": "cs2t_well_cave_floor"}, "floor": {"from": "cs2t_well_cave_ground2"},
+             "carpet": {"from": "cs2t_well_cave_floor", "shade": 0.6}, "in_wall_face": {"from": "cs2t_well_cave_face"},
+             "rubble": {"from": "cs2t_well_cave_floor"}, "in_wall_top": {"from": "cs2t_well_cave_ceiling"},
+             "water": {"from": "cs2t_well_cave_water"}}
 THICKET = {"floor_stone": {"from": "cs2_webwood_floor"}, "floor": {"from": "cs2_webwood_floor", "shade": 1.25},
            "carpet": {"from": "cs2_webwood_floor", "shade": 0.6}, "in_wall_top": {"from": "cs2_webwood_canopy"},
            "in_wall_face": {"from": "cs2_webwood_trunk_face"}, "rubble": {"from": "ar_temple_rubble_cool", "shade": 0.8},

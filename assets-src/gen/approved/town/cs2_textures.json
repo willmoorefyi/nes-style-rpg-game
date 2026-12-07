@@ -20,6 +20,16 @@
   [],
   [],
   [],
+  [],
+  [
+   "cs2t_well_cave_rubble_a_0_0",
+   "cs2t_well_cave_rubble_b_0_0",
+   "cs2t_well_cave_rubble_c_0_0",
+   "cs2t_well_cave_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
   []
  ],
  "kit": "town",
@@ -75,6 +85,36 @@
   "cs2t_grove_water": [
    768,
    288,
+   192,
+   192
+  ],
+  "cs2t_well_cave_ceiling": [
+   0,
+   528,
+   192,
+   192
+  ],
+  "cs2t_well_cave_face": [
+   192,
+   528,
+   192,
+   96
+  ],
+  "cs2t_well_cave_floor": [
+   384,
+   528,
+   192,
+   192
+  ],
+  "cs2t_well_cave_ground2": [
+   576,
+   528,
+   192,
+   192
+  ],
+  "cs2t_well_cave_water": [
+   768,
+   528,
    192,
    192
   ]
@@ -321,6 +361,137 @@
    "place": "grove",
    "scale": 1.0,
    "sha256": "60bb6d16717117e46c81c6e24655176e7389f7cf50c7cdef96d04b1be224b313",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "03_well_cave": {
+   "checks": {
+    "ceiling0_face0": 0.026,
+    "ceiling191_face0": 0.473,
+    "courses_corr": 0.089,
+    "face7_face56": 18.488,
+    "face_ceiling_shared": 8,
+    "floor_ground2_dluma": 0.41
+   },
+   "date": "2026-12-07",
+   "file": "03_well_cave.png",
+   "palette": 22,
+   "pieces": {
+    "ceiling": {
+     "band_x": 2.85,
+     "band_y": 0.55,
+     "colours": 8,
+     "despeckled": 40,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.916,
+     "seam_y": 0.809
+    },
+    "face": {
+     "band_x": 12.8,
+     "colours": 15,
+     "despeckled": 29,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.806
+    },
+    "floor": {
+     "band_x": 1.83,
+     "band_y": 11.27,
+     "colours": 6,
+     "despeckled": 41,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.877,
+     "seam_y": 0.838
+    },
+    "ground2": {
+     "band_x": 0.61,
+     "band_y": 11.76,
+     "colours": 7,
+     "despeckled": 186,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.655,
+     "seam_y": 0.092
+    },
+    "rubble_a": {
+     "despeckled": 2,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 3,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 0.72,
+     "band_y": 2.8,
+     "colours": 6,
+     "despeckled": 0,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.0,
+     "seam_y": 0.3,
+     "value": 1.35
+    }
+   },
+   "place": "well_cave",
+   "scale": 1.0,
+   "sha256": "e68a59b67c5d9aa7435d7368a24707296862a18af10e7eb0a44a690aa4fd9ba5",
    "source_size": [
     1536,
     1024
