@@ -33,8 +33,8 @@ describe('SPU: the user set pieces', () => {
       const cells = new Set(s.cells.flat().filter((c): c is string => !!c));
       for (const [id, p] of Object.entries(s.user ?? {})) {
         const mine = [...cells].filter((c) => new RegExp(`^${id}_\\d+_\\d+$`).test(c));
-        const w = Math.max(...mine.map((c) => Number(c.split('_').at(-1)))) + 1;
-        const h = Math.max(...mine.map((c) => Number(c.split('_').at(-2)))) + 1;
+        const w = Math.max(...mine.map((c) => Number(c.split('_').slice(-1)[0]))) + 1;
+        const h = Math.max(...mine.map((c) => Number(c.split('_').slice(-2)[0]))) + 1;
         expect(mine.length, `${f} ${id}`).toBe(w * h);
         expect(p.art_px[0] <= w * 48 && p.art_px[1] < h * 48, `${f} ${id}`).toBe(true);
       }
