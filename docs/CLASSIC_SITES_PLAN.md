@@ -985,6 +985,14 @@ with the face; the floor and the bedding are 1 luma apart (the band reads by the
 do not repeat every 48 px (correlation 0.24) and its 1-row cut joins at 4.7. With this set every Classic place type
 but the crypt, the cellar, the house and the tower (A1's, on AR materials) has its own matched set.
 
+Mainline (6a31035a: OWA's landmark icons, SPU's town set pieces, DPU's dungeon props, OWA-D) is merged into cs-2-fix
+(a merge, not a rebase). Only compiled outputs conflicted (54 chunk, atlas and yaml files); every map and the world
+were recompiled from the merged sources, and every gate re-run. The consistency audit's clashes (the beacon tower
+large beside Pravoka and the OWA lighthouse, the Gloam mouth's hard rectangular cut beside the Western Keep, the crypt
+stair reading as a boulder, the Webwood thicket lost in its forest, A1's crypt / cellar / house / tower still on AR
+materials beside the eight matched sets, a stray flame-mask px left of the DPU wall torch) are listed for the user's
+next pack; none was a placement or scale fault to fix here.
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below
