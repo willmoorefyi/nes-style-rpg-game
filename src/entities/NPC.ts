@@ -13,6 +13,8 @@ export interface NPCData {
   action?: string;
   chestItem?: string;
   chestFlag?: string;
+  /** Pass CS M1: a gold chest's gold. */
+  chestGold?: number;
   wander?: boolean;
   giftItem?: string;
   giftFlag?: string;
@@ -75,6 +77,7 @@ export class NPC {
   readonly action?: string;
   readonly chestItem?: string;
   readonly chestFlag?: string;
+  readonly chestGold?: number;
   readonly giftItem?: string;
   readonly giftFlag?: string;
   readonly cutscene?: NPCCutscene;
@@ -110,6 +113,7 @@ export class NPC {
     this.action = data.action;
     this.chestItem = data.chestItem;
     this.chestFlag = data.chestFlag;
+    this.chestGold = data.chestGold;
     this.giftItem = data.giftItem;
     this.giftFlag = data.giftFlag;
     this.cutscene = data.cutscene;
@@ -133,8 +137,8 @@ export class NPC {
     this.sprite.zIndex = this.sprite.y + (this.art?.frameHeight ?? TILE_SIZE);
   }
 
-  /** A treasure chest (it has a chest item): it never turns and shows as opened once looted. */
-  get isChest(): boolean { return this.chestItem !== undefined; }
+  /** A treasure chest (a chest item, or gold: pass CS M1): it never turns and shows as opened once looted. */
+  get isChest(): boolean { return this.chestItem !== undefined || this.chestGold !== undefined; }
 
   get opened(): boolean { return this.openedChest; }
 

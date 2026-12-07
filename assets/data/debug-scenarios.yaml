@@ -4483,3 +4483,192 @@
   items: {}
   gold: 100
   enemies: []
+# === pass CS (docs/CLASSIC_SITES_PLAN.md 9.1, 9.2): the CS-0 mechanics and the A1 sites (CS-1) ===
+# A band-B1 party (S1-S3, level 5) with the act-1 kit. cs0_*: the mechanics on the A1 site maps; cs_<nn>_*: each site's
+# world or town door, and `_boss` just before its boss.
+- id: cs0_gold
+  name: CS-0 M1 - a gold chest (Erdrick's Crypt B1, east wing; the slab already open)
+  mode: field
+  map: a1-erdrick-crypt-b1
+  spawn: [39, 15]
+  facing: down
+  flags: &cs1_flags [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT]
+  party: &cs1_party
+    - { class: warrior, name: WAR, level: 5, equipment: [rapier, chain_mail, wooden_shield, cap], spells: [] }
+    - { class: thief, name: THF, level: 5, equipment: [rapier, leather_armor, cap], spells: [] }
+    - { class: white_mage, name: WHM, level: 5, equipment: [hammer, cloth, cap], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }] }
+    - { class: black_mage, name: BLM, level: 5, equipment: [small_knife, cloth, cap], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }] }
+  items: { lute: 1, potion: 6, antidote: 2 }
+  gold: 600
+  enemies: []
+- id: cs0_lever
+  name: CS-0 M2 - a toggle lever and its patch (Rotting Row's loose stone; press it twice)
+  mode: field
+  map: a1-rotting-row
+  spawn: [13, 5]
+  facing: up
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs0_stones
+  name: CS-0 M3 - a step plate (Erdrick's Crypt B2; step left onto the worn plate)
+  mode: field
+  map: a1-erdrick-crypt-b2
+  spawn: [5, 13]
+  facing: left
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs0_maze
+  name: CS-0 M8 spike - a same-map transition (Howling Hollow's fox run; step left)
+  mode: field
+  map: a1-howling-hollow
+  spawn: [5, 21]
+  facing: left
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_01_crypt
+  name: CS-1 site 1 - Erdrick's Crypt (the stair by the tomb)
+  mode: field
+  map: overworld
+  spot: a1_s_crypt
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6, antidote: 2 }
+  gold: 600
+  enemies: []
+- id: cs_01_door_a
+  name: CS-1 site 1 - the east slab sunk (crypt B1; the passage into the east wing)
+  mode: field
+  map: a1-erdrick-crypt-b1
+  spawn: [24, 9]
+  facing: right
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS01_DOOR_A]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_01_door_b
+  name: CS-1 site 1 - the south slab sunk (crypt B1; the passage to the stair room)
+  mode: field
+  map: a1-erdrick-crypt-b1
+  spawn: [31, 27]
+  facing: right
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS01_DOOR_A, CS01_DOOR_B]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_02_wall
+  name: CS-1 site 2 - the false wall open (Rotting Row's back room)
+  mode: field
+  map: a1-rotting-row
+  spawn: [13, 8]
+  facing: left
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS02_FALSE_WALL]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_01_boss
+  name: CS-1 site 1 - before the Grave Warden (crypt B2, the passage open)
+  mode: field
+  map: a1-erdrick-crypt-b2
+  spawn: [19, 10]
+  facing: down
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS01_DOOR_A, CS01_DOOR_B, CS01_PLATE]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_02_row
+  name: CS-1 site 2 - Rotting Row (the ruin on Pravoka's cliff lane)
+  mode: field
+  map: pravoka
+  entrance: pravoka_row
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_02_boss
+  name: CS-1 site 2 - before the wight (Rotting Row's cellar)
+  mode: field
+  map: a1-rotting-row-b1
+  spawn: [17, 21]
+  facing: down
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_03_cove
+  name: CS-1 site 3 - the beacon tower by Pravoka (its door)
+  mode: field
+  map: overworld
+  spot: a1_s_lighthouse
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_03_beacon
+  name: CS-1 site 3 - the beacon's brazier (tower 3F; pull the plug)
+  mode: field
+  map: a1-lighthouse-3f
+  spawn: [17, 15]
+  facing: up
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_03_causeway
+  name: CS-1 site 3 - the causeway raised (the beacon lit; walk south to the islet)
+  mode: field
+  map: overworld
+  spot: a1_s_lighthouse
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS03_BEACON]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_03_boss
+  name: CS-1 site 3 - before the deserters' mate (cove B2, at the plank bridge)
+  mode: field
+  map: a1-cove-b2
+  spawn: [18, 15]
+  facing: down
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_04_hollow
+  name: CS-1 site 4 - Howling Hollow (the den mouth in the woods west of Cornelia)
+  mode: field
+  map: overworld
+  spot: a1_s_hollow
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_04_boss
+  name: CS-1 site 4 - before the grey alpha (the warrens, at the bone den's gap)
+  mode: field
+  map: a1-howling-hollow-b1
+  spawn: [19, 21]
+  facing: down
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []

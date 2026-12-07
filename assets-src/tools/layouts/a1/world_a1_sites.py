@@ -1,0 +1,125 @@
+"""Act 1's Classic sites on the world map (docs/CLASSIC_SITES_PLAN.md 7.1 A1, 7.2 item 1; pass CS-1).
+
+Every cell is Cornelia-relative (world = CORNELIA_NW + rel), unscaled, like `world_a1_pins.py`, which stays the
+frozen pass-W data module (the sites are never added to its OBJECTS, so `a1Pins` and `a1Sites` are unchanged).
+`world.py` places this module's doors, objects, spots and the causeway patch through its content step, beside the
+harbours' (`world_a1_sites.content`), and `world_specs/a1.grids` stamps the cove islet (`ISLET`, with its causeway
+water and a ring of open water) into act 1's template as kept cells, before ownership and zones, so the islet is a1's
+land and its walkable cells fall to act 1's map default table (`coverage`).
+
+- Site 1, Erdrick's Crypt: a stair cell in the tomb's clearing, one cell east of the tomb's road end, under the
+  altar's east half (the east pocket, so the tomb's promise holds: reached only over the east footbridge).
+- Site 3, the beacon tower and the cove: the squat signal tower on the grass south of Pravoka's scarp, below the
+  harbour (outside the kept rectangle, the channel and the scarp); the cove's cave mouth on an islet in the Aldi
+  three cells off the shore below the tower, joined to it by the causeway patch `a1_cs03_causeway` on CS03_BEACON (three
+  Bridge cells across open water: no water is cut off, so the element's pocket is empty).
+- Site 4, Howling Hollow: a den mouth in the clearing of the forest west of Cornelia's west road.
+"""
+from __future__ import annotations
+
+from worldgen import spec as S
+
+# the doors: entrance (the arrival when the party leaves the site) and transition cells, rel
+ENTRANCES = {"a1_crypt": (22, -3), "a1_lighthouse": (54, -1), "a1_cove": (54, 9), "a1_hollow": (-15, -1)}
+TRANSITIONS = [
+    {"x": 23, "y": -3, "targetMap": "a1-erdrick-crypt-b1", "targetEntrance": "arrival"},
+    {"x": 54, "y": -2, "targetMap": "a1-lighthouse-1f", "targetEntrance": "arrival"},
+    {"x": 54, "y": 8, "targetMap": "a1-cove-b1", "targetEntrance": "islet"},
+    {"x": -15, "y": -2, "targetMap": "a1-howling-hollow", "targetEntrance": "arrival"},
+]
+# the art: the user's CS-1 pack (gen/approved/town/cs1_sites, gen/cs1_art_cut.py); `art` names a piece's parts grid
+def art(piece: str, w: int, h: int) -> list[list[str]]:
+    return [[f"cs1_{piece}_{r}_{c}" for c in range(w)] for r in range(h)]
+
+
+
+OBJECTS = [
+    # one cell between the tomb's road end and its east flowers (the clearing has no free 2x2)
+    {"type": "deco", "name": "cs01_crypt_stair", "parts": art("crypt_stair", 1, 1), "x": 23, "y": -3, "walk_cells": [[0, 0]]},
+    # the squat signal tower, 3x4, its top row on the scarp's rock; every cell blocks but the door (bottom middle)
+    {"type": "deco", "name": "cs03_beacon_tower", "parts": art("beacon_tower", 3, 4), "x": 53, "y": -5, "walk_cells": [[1, 3]]},
+    {"type": "deco", "name": "cs03_cove_mouth", "parts": art("cove_cave_mouth", 2, 2), "x": 54, "y": 7, "offset": [-24, 0],
+     "walk_cells": [[0, 1]]},
+    {"type": "deco", "name": "cs04_hollow_mouth", "parts": art("den_mouth", 2, 2), "x": -15, "y": -3, "offset": [-24, 0],
+     "walk_cells": [[0, 1]]},
+    # the two doors on the shore and the islet keep one way in (the warp_leaves rule of the chunks they share with FIRE)
+    {"type": "deco", "name": "cs03_tower_sign", "parts": [["signpost"]], "x": 52, "y": -2},   # CS-1 fix: the town's clue
+    {"type": "deco", "name": "cs04_hollow_bush", "parts": [["bush"]], "x": -16, "y": -2},
+    {"type": "deco", "name": "cs03_cove_stone", "parts": [["boulder"]], "x": 53, "y": 8, "collide": "alpha"},
+]
+INSPECT = [
+    {"x": 52, "y": -2, "text": ["The sign reads: \"PRAVOKA LIGHT. Keep the fire, keep the fleet.\"",
+                                "Scratched under it: \"When the light burns, the old road rises to the islet.\""]},
+    {"x": 55, "y": -2, "text": ["A squat signal tower of tarred stone, its brazier cage black with old soot.",
+                                "Pravoka's fishers say the beacon has not burned since the pirates came."]},
+]
+SPOTS = {"a1_s_crypt": {"at": (22, -3), "kind": "land"}, "a1_s_lighthouse": {"at": (54, -1), "kind": "land"},
+         "a1_s_cove": {"at": (54, 9), "kind": "land"}, "a1_s_hollow": {"at": (-15, -1), "kind": "land"}}
+# the cove islet (18 cells), the shore cell the causeway leaves from and the causeway's three Water cells
+ISLET = [(x, 6) for x in range(52, 56)] + [(x, y) for y in (7, 8) for x in range(51, 56)] + [(x, 9) for x in range(52, 56)]
+SHORE = (53, 2)
+CAUSEWAY = [(53, 3), (53, 4), (53, 5)]
+CAUSEWAY_FLAG = "CS03_BEACON"
+
+
+def ring() -> list[tuple[int, int]]:
+    """The open water kept round the islet and the causeway (rows south of the shore only)."""
+    body = set(ISLET) | set(CAUSEWAY)
+    out = {(x + dx, y + dy) for x, y in body for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    return sorted(c for c in out - body if c[1] > SHORE[1])
+
+
+def keep_cells() -> dict[tuple[int, int], str]:
+    """rel cell -> kept template char: the islet grass, the shore sand, the causeway and ring water."""
+    out = {c: "o" for c in ring() + CAUSEWAY}
+    out.update({c: "." for c in ISLET})
+    out[SHORE] = "s"
+    return out
+
+
+def _w(c) -> tuple[int, int]:
+    return tuple(int(v) for v in S.world(c))
+
+
+def entrances() -> dict[str, list[int]]:
+    return {e: list(_w(c)) for e, c in ENTRANCES.items()}
+
+
+def transitions() -> list[dict]:
+    return [{**t, "x": _w((t["x"], t["y"]))[0], "y": _w((t["x"], t["y"]))[1]} for t in TRANSITIONS]
+
+
+def patches() -> list[dict]:
+    """The causeway patch (M13): Bridge while the beacon burns, drawn with the pack's causeway stones; and (CS-1 fix)
+    the tower lit, its top two rows repainted with the lit render (the cage burning). Both keep the walking: the
+    causeway is the Bridge the verifier models, the tower's rows stay solid (wall, as the icon blocks them)."""
+    tower = next(o for o in OBJECTS if o["name"] == "cs03_beacon_tower")
+    tx, ty = _w((tower["x"], tower["y"]))
+    lit = {**tower, "parts": art("beacon_tower_lit", 3, 4), "x": tx, "y": ty}
+    stones = [{"type": "deco", "parts": art("causeway_tile", 1, 1), "x": _w(c)[0], "y": _w(c)[1], "on_water": True,
+               "block": False} for c in CAUSEWAY]
+    # the causeway's art is the sea under the pack's stepping stones (ground `o`), its terrain Bridge (9)
+    return [{"id": "a1_cs03_causeway", "flag": CAUSEWAY_FLAG, "ground": "o", "terrain": 9,
+             "cells": [list(_w(c)) for c in CAUSEWAY], "objects": stones},
+            {"id": "a1_cs03_beacon_lit", "flag": CAUSEWAY_FLAG, "ground": "m", "terrain": 1,
+             "cells": [[tx + i, ty] for i in range(3)], "objects": [lit]},
+            {"id": "a1_cs03_beacon_lit_mid", "flag": CAUSEWAY_FLAG, "ground": ".", "terrain": 1,
+             "cells": [[tx + i, ty + 1] for i in range(3)], "objects": [lit]}]
+
+
+def ambient() -> list[dict]:
+    """CS-1 fix: the tower's beacon burns on the world map once lit, a fire glow over its roof (a prop-less flame light
+    on CS03_BEACON; FieldAmbient draws it only while the flag is set)."""
+    tower = next(o for o in OBJECTS if o["name"] == "cs03_beacon_tower")
+    tx, ty = _w((tower["x"], tower["y"]))
+    return [{"kind": "flame", "x": tx + 1, "y": ty, "ox": 26, "oy": 34, "style": "fire", "glow": 48,
+             "requiredFlag": CAUSEWAY_FLAG}]
+
+
+def content(g) -> dict:
+    """The sites' objects and inspect cells at their world cells; every door cell is checked walkable."""
+    objs = [{**o, "x": _w((o["x"], o["y"]))[0], "y": _w((o["x"], o["y"]))[1]} for o in OBJECTS]
+    insp = [{**i, "x": _w((i["x"], i["y"]))[0], "y": _w((i["x"], i["y"]))[1]} for i in INSPECT]
+    errors = [f"site door {e} at {_w(c)} is {g[_w(c)[1], _w(c)[0]]!r}" for e, c in ENTRANCES.items()
+              if g[_w(c)[1], _w(c)[0]] in "omWr≈"]
+    return {"objects": objs, "inspect": insp, "errors": errors}

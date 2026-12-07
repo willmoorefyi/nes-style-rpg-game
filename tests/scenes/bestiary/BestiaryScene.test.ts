@@ -85,8 +85,10 @@ function setup(opts: { missing?: string[] } = {}) {
 const statsText = (scene: BestiaryScene): string => scene.stats!.shown.join('\n');
 /** The real list order (by spec number) and its places, so the walks follow enemies.yaml as it grows. */
 // CHAOS_FORMS_PLAN R11: the boss form records (`formOf`, no num) are not top-level entries
+// pass CS: a site boss (`baseEnemy`) is its own entry, numbered after Chaos (user ruling 2026-12-06)
 const ORDER = read<Array<{ id: string; num: number; formOf?: string }>>('assets/data/enemies.yaml').filter((e) => !e.formOf)
   .sort((a, b) => a.num - b.num).map((e) => e.id);
+/** The list's places up to 128 Chaos (its form sub-entries follow it). */
 const place = (id: string): number => ORDER.indexOf(id);
 /** The list's length: ORDER plus one sub-entry per form art (CHAOS_FIX_PLAN 3: Chaos (Orrery), Chaos (Horizon); F4 is a page). */
 const LISTED = ORDER.length + new Set(read<Array<{ formOf?: string; colossus?: string }>>('assets/data/enemies.yaml')
@@ -239,7 +241,7 @@ describe('BestiaryScene', () => {
     expect(scene.panelPage).toBe(0);
     expect(statsText(scene)).toContain('HP         8');
     downs(tap, place('lich'));                      // 049 Rime Sovereign
-    expect(visibleLabels(scene.container)).toContain(`049 Rime Sovereign  ${place('lich') + 1}/${ORDER.length}`);
+    expect(visibleLabels(scene.container)).toContain(`049 Rime Sovereign  ${ORDER.indexOf('lich') + 1}/${ORDER.length}`);
     tap('start');
     expect(scene.stats!.shown[0]).toBe('Info');
     expect(statsText(scene)).toContain('On hit     Paralysis');

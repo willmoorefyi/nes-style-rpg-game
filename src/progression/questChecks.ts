@@ -1,6 +1,7 @@
 /**
  * Proofs (b) no skip and (c) no soft-lock (docs/QUEST_PLAN.md 5.2, with docs/WORLD_PLAN.md 6.0's `milestones`).
  */
+import { worldElements } from './questSites.js';
 import type { QuestStage } from '../types/index.js';
 import type { ProofFailure, ProofResult, QuestState } from './questTypes.js';
 import { ancestorsOf, globMatch } from './questData.js';
@@ -124,9 +125,12 @@ export function proofSoftlocks(ctx: QuestContext): ProofResult {
     sat.items.forEach((x) => everItems.add(x));
   }
   const own = (by: string): boolean => !ctx.stage || ctx.checked[0].maps.some((m) => globMatch(by.split(':')[0], m));
+  // pass CS (docs/CLASSIC_SITES_PLAN.md 4.2): a site element's flag is set inside its site map, which the verifier
+  // skips; the site solver proves it settable and the CS-W row proves the world with it set
+  const siteSet = new Set(worldElements(ctx.world.sites).map((e) => e.flag));
   for (const [f, by] of cat.readFlags) {
     const readers = by.filter(own);
-    if (readers.length && !everFlags.has(f)) failures.push(fail('c', 'DEADGATE', `DEADGATE flag ${f} (read by ${readers.join(', ')}) is never set`));
+    if (readers.length && !everFlags.has(f) && !siteSet.has(f)) failures.push(fail('c', 'DEADGATE', `DEADGATE flag ${f} (read by ${readers.join(', ')}) is never set`));
   }
   for (const [it, by] of cat.readItems) {
     const readers = by.filter(own);

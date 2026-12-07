@@ -6,7 +6,7 @@ import { dueEncounterWhere, guardFlagOf, npcOutcome, type FieldState, type NpcOu
 import { ClassRegistry } from '../../data/ClassRegistry.js';
 import { upgradeParty } from '../../systems/ClassUpgradeSystem.js';
 import { clinicQuote, DEFAULT_CLINIC_PRICE } from '../../systems/clinic.js';
-import { foundText, leftBehindText, receivedText, cantCarryText, itemPhrase } from '../../systems/pickupText.js';
+import { foundText, goldFoundText, leftBehindText, receivedText, cantCarryText, itemPhrase } from '../../systems/pickupText.js';
 import { ClinicScene } from '../ClinicScene.js';
 import { PurchaseScene } from '../PurchaseScene.js';
 import { openShopScene } from './FieldSystems.js';
@@ -20,13 +20,15 @@ export interface NpcActionHost {
   playCutscene: (id: string) => Promise<void>;
   /** Show the encounter's message, then start its battle. */
   startEncounter: (encounter: ScriptedEncounter) => void;
+  /** Pass CS M1: the party's gold changed (a gold chest), for the HUD. */
+  goldChanged?: () => void;
 }
 
 /** The map-data view of an NPC built from the entity, for an NPC the map data doesn't list (it is present). */
 function npcDef(npc: NPC): MapNPC {
   return {
     id: npc.id, x: npc.tileX, y: npc.tileY, sprite: '', dialog: npc.dialog, shopId: npc.shopId, action: npc.action,
-    chestItem: npc.chestItem, chestFlag: npc.chestFlag, giftItem: npc.giftItem, giftFlag: npc.giftFlag,
+    chestItem: npc.chestItem, chestFlag: npc.chestFlag, chestGold: npc.chestGold, giftItem: npc.giftItem, giftFlag: npc.giftFlag,
     cutscene: npc.cutscene, wander: npc.wander,
   };
 }
@@ -97,8 +99,8 @@ export class FieldNpcActions {
   talk(npc: NPC): boolean {
     const { game, dialog } = this.host;
     const out = this.outcome(npc);
-    if (npc.chestItem && npc.chestFlag) {
-      if (!out.give) {
+    if ((npc.chestItem || npc.chestGold !== undefined) && npc.chestFlag) {
+      if (!out.give && out.gold === undefined) {
         dialog.start(out.dialog);
         return true;
       }
@@ -133,6 +135,14 @@ export class FieldNpcActions {
   /** Open a reached chest: the bag limit (E1), the item, the flags, the open sprite and the found line. */
   private openChest(npc: NPC, out: NpcOutcome, show: (lines: string[]) => void): void {
     const { game } = this.host;
+    if (out.gold !== undefined) {   // pass CS M1: a gold chest never meets the bag limit
+      game.party.addGold(out.gold);
+      this.host.goldChanged?.();
+      for (const f of out.setFlags) game.gameFlags.set(f);
+      npc.setOpened();
+      show(out.dialog.length > 0 ? out.dialog : [goldFoundText(out.gold)]);
+      return;
+    }
     if (!out.give) return;
     if (!game.inventory.canAdd(out.give)) {
       // E1: a full bag leaves the chest closed for later

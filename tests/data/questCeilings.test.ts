@@ -40,6 +40,10 @@ const FILES = [
   ...walk(join(LAYOUTS, 'world_specs'), (n) => n.endsWith('.py')),
   // WR (docs/WORLD_WRAP_PLAN.md 6.2): the compile check of the wrapped world's seam
   'assets-src/tools/map_checks_wrap.py',
+  // pass CS (docs/CLASSIC_SITES_PLAN.md 3.2 G7): the site helpers, rules, types, validators, scene wiring and solver
+  ...walk(join(LAYOUTS, 'sites'), (n) => n.endsWith('.py')),
+  'src/systems/fieldRulesSites.ts', 'src/types/sites.ts', 'src/core/schemaValidationSites.ts',
+  'src/scenes/exploration/FieldSites.ts', ...walk('src/sites', (n) => n.endsWith('.ts')), 'scripts/sites-solve.ts',
 ];
 
 describe('pass W file-size ceilings', () => {

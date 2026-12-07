@@ -8,6 +8,7 @@ import type { ProofId } from './questTypes.js';
 import type { QuestContext } from './questProofs.js';
 import type { MutElement } from './questMutateOps.js';
 import { flagsOf } from './questMutateOps.js';
+import { worldElements } from './questSites.js';
 import {
   canoeCut, cellFlagNeeds, cutOpen, docks, flagNeeds, gatesRemoved, grantsAny, itemNeeds, keeperShowIf, npcRemoved, patchOn,
   spawnNeeds, townOpensAfter, vehicleTrigger,
@@ -33,6 +34,8 @@ export interface GateRow {
   nlb?: string;
   /** GT-18: a probe, not a mutation; it passes when the later milestone stays unreachable. */
   probe?: { stage: string };
+  /** Pass CS `CS-W`: a site's element on a non-site map, forced on; a new failure fails the run (questMutate.runSiteRow). */
+  siteElement?: true;
 }
 
 const skip = (...s: string[]): Expect[] => s.map((id) => ({ proof: 'b', prefix: `SKIP ${id} ` }));
@@ -132,4 +135,9 @@ export const GATE_ROWS: GateRow[] = [
   { row: 'GT-43', stages: ['S16'], element: 'the ridge ice_neck (FIRE)', mutation: 'open its minimal walkable cut',
     find: (c) => cutOpen(c, 'ice_neck', TerrainType.Grass), expect: [],
     nlb: 'the tip becomes walkable from Crescent\'s shore, so the fir_ice dock is redundant; S16 still needs the canoe' },
+  // pass CS (docs/CLASSIC_SITES_PLAN.md 4.2 item 1): every site element of sites.yaml on a non-site map, forced on from
+  // the start; the proofs must not change (inverted polarity). Its stages are the bands the built sites open in
+  { row: 'CS-W', stages: ['S1', 'S2', 'S3'], element: 'each site element on a non-site map (sites.yaml worldElements)',
+    mutation: 'force on from the start', siteElement: true, expect: [],
+    find: (c) => worldElements(c.world.sites).flatMap((e) => patchOn(c, e.id)) },
 ];

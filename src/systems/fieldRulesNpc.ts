@@ -37,6 +37,8 @@ export interface NpcOutcome {
   /** What the trade takes, set only together with the trade's gift or flag. */
   take?: NpcTake;
   give?: string;
+  /** Pass CS M1: the gold a gold chest (`chestGold`) gives, once. */
+  gold?: number;
   setFlags: string[];
   cutscene?: string;
   /** The `flag` of the scripted encounter talking starts (`ScriptedEncounter.npc`, B1). */
@@ -84,6 +86,10 @@ export function npcOutcome(npc: MapNPC, state: FieldState, encounters: readonly 
   if (npc.chestItem && npc.chestFlag) {
     if (has(npc.chestFlag)) return { present: true, dialog: ['Already opened.'], setFlags: [] };
     return { present: true, dialog, give: npc.chestItem, setFlags: [npc.chestFlag] };
+  }
+  if (npc.chestGold !== undefined && npc.chestFlag) {       // pass CS M1: a gold chest
+    if (has(npc.chestFlag)) return { present: true, dialog: ['Already opened.'], setFlags: [] };
+    return { present: true, dialog, gold: npc.chestGold, setFlags: [npc.chestFlag] };
   }
   const out: NpcOutcome = { present: true, dialog, setFlags: [] };
   const terms = tradeTermsMet(npc, state);

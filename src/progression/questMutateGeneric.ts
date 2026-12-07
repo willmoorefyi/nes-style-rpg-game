@@ -6,6 +6,9 @@
  */
 import type { QuestContext } from './questProofs.js';
 import { stageOfMap } from './questCatalog.js';
+import { SITE_FLAG } from '../core/GameFlags.js';
+import { siteMapIds, worldElements } from './questSites.js';
+import type { QuestWorld } from './questData.js';
 import {
   dropFlagAt, dropItemAt, editMap, flagsOf, forcePatch, npcDropFlag, type MutElement,
 } from './questMutateOps.js';
@@ -89,4 +92,25 @@ export function pendingReason(ctx: QuestContext, el: MutElement): string | null 
   const by = ctx.world.quest.stages.find((s) => s.status === 'pending'
     && [...s.grants.flags, ...s.grants.items, ...s.grants.vehicles].some((g) => reads.includes(g)));
   return by ? `pending: ${by.id} (which gives ${reads.join(', ')}) not built` : null;
+}
+
+/**
+ * Pass CS (docs/CLASSIC_SITES_PLAN.md 4.2 item 3): the excuse rule of the site elements. An uncaught element is
+ * excused when it lies on a site map, is a transition into a site map (a site door, a story-flag-gated one too), is a
+ * listed `worldElements` entry, or reads only site flags (and at least one). An element with empty reads (a dock) is
+ * never excused by this rule.
+ */
+export function siteExcuse(world: Pick<QuestWorld, 'sites' | 'maps'>, el: MutElement): string | null {
+  const sites = siteMapIds(world.sites);
+  if (sites.has(el.map)) return `CS: on the site map ${el.map}`;
+  if (el.kind === 'transition') {
+    const t = world.maps.get(el.map)?.transitions.find((x) => x.x === el.at[0] && x.y === el.at[1]);
+    if (t && sites.has(t.targetMap)) return `CS: a door into the site map ${t.targetMap}`;
+  }
+  if (el.kind === 'patch' && worldElements(world.sites).some((e) => e.map === el.map && el.label.includes(`patch ${e.id} `))) {
+    return `CS: a listed site element on ${el.map}`;
+  }
+  const reads = el.reads ?? [];
+  if (reads.length > 0 && reads.every((r) => SITE_FLAG.test(r))) return `CS: reads only site flags (${reads.join(', ')})`;
+  return null;
 }

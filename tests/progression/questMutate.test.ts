@@ -45,7 +45,7 @@ describe('questMutate: the mini world is clean', () => {
 
   it('every gate-table row is present, and every element has a result', () => {
     const ids = [...new Set(GATE_ROWS.map((r) => r.row))];
-    expect(ids).toHaveLength(42);
+    expect(ids).toHaveLength(43);                // pass CS: + CS-W (the site elements, forced on)
     expect(ids).toContain('GT-5b');
     for (const id of ids) expect(byRow(id).length, id).toBeGreaterThan(0);
   });

@@ -32,17 +32,19 @@ import world_specs  # noqa: E402
 import world_source as SRC  # noqa: E402
 from a1 import world_a1_checks as A1C  # noqa: E402
 from a1 import world_a1_pins as P  # noqa: E402
+from a1 import world_a1_sites as CSA1  # noqa: E402
 from world_api import (BARRIERS, CANOE_BARRIERS, DOCKS_ALLOWED, EXEMPT_CAP, G2_MIN, LAND_TARGET,  # noqa: E402
                           NORTH_REGIONS, REGIONS, SEA_CLASS, SEAM_MARGIN, TAIGA_MIN)
 from worldgen import (bundle, compose, gates, gates_berths, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_ranges,  # noqa: E402
-                      gates_reach, gates_route, gates_wrap,
+                      gates_reach, gates_route, gates_sites, gates_wrap,
                       hikes, metrics, owners, prewalk, spots)
 from world_specs.common import hike  # noqa: E402
 from worldgen import spec as S  # noqa: E402
 
 CHECKS = ("world", "basins", "docks", "walls", "barriers", "routes", "north", "landings", "straits", "prewalk", "act1",
           "walks", "detours", "pins", "coverage", "canoe_gates", "gorges", "relations", "duergar_south", "hikes",
-          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches", "fords", "ranges", "berths")  # berths: PT3 R4 (Rev 2.1); ranges: PT3 R3; fords: PT3 R2; ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
+          "dock_towns", "taiga_share", "wrap", "ff1_legs", "approaches", "fords", "ranges", "berths", "sites",
+          "sites_basins")  # sites, sites_basins: pass CS (worldgen/gates_sites.py); berths: PT3 R4 (Rev 2.1); ranges: PT3 R3; fords: PT3 R2; ff1_legs: pass S1 (STEPS_FF1_PLAN 3.3); dock_towns and the five before it: NW2 (docs/NW2_EDITS_PLAN.md 8), over
                                          # declared records only; taiga_share: NW2-T (D-NW2-8)
 
 
@@ -53,7 +55,8 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
     door_off, ent_map = SRC.doors()
     g, meta = compose.compose(b, preset, seed, door_off, REGIONS, tuple(P.ENTRANCES), WH.HARBOURS)  # PT3 R4
     meta["ford_exempt"] = ford_exempt(meta)
-    trans = SRC.transitions(b.sites)
+    meta["entrances"].update(CSA1.entrances())      # pass CS-1: act 1's site doors (a1/world_a1_sites.py)
+    trans = SRC.transitions(b.sites) + CSA1.transitions()
     blocked = {(t["x"], t["y"]) for t in trans} | {(k["x"], k["y"]) for k in SRC.gates()}
     blocked |= {tuple(v) for v in meta["entrances"].values()}
     docks = {d["id"]: (d["x"], d["y"]) for d in meta["docks"]}
@@ -64,9 +67,12 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
     hk = hikes.apply(g, meta, b, hike(), {r.site: spots.target(sdefs[r.landing], b.sites, docks) for r in b.hikes})
     objs, insp = SRC.act1_content(meta["keep"])
     objs, insp = objs + rc["objects"] + WH.content(g, meta, set(blocked)), insp + rc["inspect"]   # PT3 R4: harbours
+    cs = CSA1.content(g)                             # pass CS-1: the sites' icons and the tower's inspect cell
+    objs, insp, rc["errors"] = objs + cs["objects"], insp + cs["inspect"], rc["errors"] + cs["errors"]
     people = {(n["x"], n["y"]) for n in rc["npcs"]}
     sp, sp_err = spots.resolve(g, b.spots, b.sites, docks, blocked, SRC.covered(objs) | people)
     doc = SRC.document(g, meta, trans, objs, insp, sp, rc)
+    doc["patches"] += CSA1.patches(); doc["ambient"] = [*(doc.get("ambient") or []), *CSA1.ambient()]   # pass CS-1
     world_balance.apply(doc)                         # NW-5: the step-mean scaling (4.4)
     doc["regions"] = {r: {"raster": [list(x) for x in owners.raster(meta["region"], i)], **rc["regions"].get(r, {})}
                       for i, r in enumerate(REGIONS)}
@@ -87,7 +93,7 @@ def run_checks(g, meta, b, doc, ent_map, sp, sp_err, blocked) -> dict:
     doors = np.zeros(g.shape, bool)                    # no cut runs through a door or an arrival (INT-W2c)
     for x, y in blocked:
         doors[y, x] = True
-    taken = set(blocked) | {(n["x"], n["y"]) for n in doc.get("npcs") or []}
+    taken, cs = set(blocked) | {(n["x"], n["y"]) for n in doc.get("npcs") or []}, gates_sites.load()   # cs: sites.yaml
     werr, wsum = WC2.check(g, meta, doc, tuple(P.ENTRANCES))
     return {"world": {"ok": not werr, "why": werr, "summary": wsum},
             "basins": gates.basins(g, meta), "docks": gates.docks(g, meta, DOCKS_ALLOWED),
@@ -111,7 +117,8 @@ def run_checks(g, meta, b, doc, ent_map, sp, sp_err, blocked) -> dict:
             "approaches": gates_route.approaches(g, meta, b, doc["transitions"]),   # pass S1 5.3.5 (D-S13)
             "fords": gates_fords.fords(g, meta),
             "ranges": gates_ranges.ranges(g, meta["range_zone"], gates_ranges.route_cells(meta)),
-            "berths": gates_berths.berths(g, meta, doc["transitions"], SRC.gates(), doc["patches"])}
+            "berths": gates_berths.berths(g, meta, doc["transitions"], SRC.gates(), doc["patches"]),
+            "sites": gates_sites.sites(g, meta, doc, cs), "sites_basins": gates_sites.sites_basins(g, meta, doc, cs)}
 
 
 def ford_exempt(meta: dict) -> list[tuple[int, int]]:
@@ -206,23 +213,13 @@ def _brief(v: dict) -> str:
     return json.dumps({a: b for a, b in v.items() if a != "ok"}, default=str)[:400]
 
 
-def owned_files(meta: dict, doc: dict, r: str) -> list[str]:
-    """`--owned-chunks <r>`: the chunk files of r's raster (what `build_map.py --region r` writes, besides the chunks
-    whose digests changed), row-major, then the patch overlays whose first cell r owns (as world.py prints them)."""
-    out = []
-    for cx, cy in owners.owned_chunks(meta["region"], REGIONS.index(r)):
-        out += [f"assets/maps/ai/overworld/below_{cy}_{cx}.png", f"assets/maps/ai/overworld/above_{cy}_{cx}.png"]
-    return out + [f"assets/maps/ai/overworld/patch_{p['id']}.png" for p in doc["patches"]
-                  if gates.owner(meta, *p["cells"][0]) == r]
-
-
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--owned-chunks"]:
         if len(argv) != 2 or argv[1] not in REGIONS:
             print(f"usage: world.py --owned-chunks <{'|'.join(REGIONS)}>", file=sys.stderr)
             return 2
         _g, meta, _b, doc, _ch = build()
-        print("\n".join(owned_files(meta, doc, argv[1])))
+        print("\n".join(SRC.owned_files(meta, doc, argv[1])))
         return 0
     g, meta, _b, doc, ch = build()
     fig = figures(g, meta, ch)

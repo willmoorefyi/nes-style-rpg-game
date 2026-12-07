@@ -47,6 +47,8 @@ export interface FlameEffect {
   /** The map row characters sort with (the prop's foot): a hero south of it is drawn over the flame. */
   foot: number;
   mask?: FlameMask;
+  /** CS-1 fix: the light burns only while this flag is set (a beacon lit by a lever); missing: always. */
+  requiredFlag?: string;
 }
 
 export type AmbientEffect = SmokeEffect | FlameEffect;

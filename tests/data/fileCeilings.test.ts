@@ -59,6 +59,9 @@ const NEW_FILES = [
   // PT3-R1: rooms with doors and the no-bounce gate refusal
   'src/types/rooms.ts', 'src/core/schemaValidationRooms.ts', 'src/scenes/exploration/roomState.ts',
   'src/scenes/exploration/FieldRooms.ts', 'src/scenes/exploration/FieldGateRefusal.ts', 'assets-src/tools/rooms_bake.py',
+  // pass CS (docs/CLASSIC_SITES_PLAN.md 3.2 G7): the Classic sites' new source files
+  'src/types/sites.ts', 'src/core/schemaValidationSites.ts', 'src/systems/fieldRulesSites.ts',
+  'src/scenes/exploration/FieldSites.ts', 'src/sites/siteSolver.ts', 'src/sites/siteLoad.ts', 'src/sites/siteChecks.ts',
 ];
 
 describe('file-size ceilings', () => {

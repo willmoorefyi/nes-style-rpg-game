@@ -48,7 +48,8 @@ describe('roster data: coverage and numbering', () => {
   });
 
   // CHAOS_FORMS_PLAN R11: a boss form record (`formOf`) has no num; it is listed under its root, never on its own
-  const numbered = enemies.filter((e) => !e.formOf);
+  // pass CS: the site bosses (`baseEnemy`) are numbered after FF1's 128 (user ruling 2026-12-06), checked in crossFileValidation
+  const numbered = enemies.filter((e) => !e.formOf && !e.baseEnemy);
 
   it('the formOf filter excludes exactly the 3 Chaos form records, and none of them has a num', () => {
     expect(enemies.filter((e) => e.formOf).map((e) => [e.id, e.num])).toEqual([
@@ -59,7 +60,7 @@ describe('roster data: coverage and numbering', () => {
     const nums = numbered.map((e) => e.num);
     expect(nums.every((n) => Number.isInteger(n) && n! >= 1 && n! <= 128)).toBe(true);
     expect(new Set(nums).size).toBe(nums.length);
-    for (const e of roster.filter((x) => !x.rematchOf && !x.formOf)) expect(e.sprite, e.id).toBe(e.id);
+    for (const e of roster.filter((x) => !x.rematchOf && !x.formOf && !x.baseEnemy)) expect(e.sprite, e.id).toBe(e.id);
   });
 
   it('the nums are contiguous: every spec number from 1 to 128 is filled, no vacancy (the classic pass filled 051 Piranha)', () => {
@@ -90,7 +91,7 @@ describe('roster data: coverage and numbering', () => {
     // user's 26 sheets plus six greater siblings at 2.5, excepted by list; int-ef2: stone_golem, iron_golem and
     // sea_troll grown past 2.5 (EF_GROW)
     const scaleOf = (e: EnemyData): number => atlas.sheets[e.sprite ?? e.id].scale ?? atlas.scale;
-    for (const e of enemies) {
+    for (const e of enemies.filter((x) => !x.baseEnemy)) {   // pass CS's site bosses: siteBossLook.test.ts (about 1.2x their base)
       const want = EF_B1.includes(e.sprite ?? e.id) ? EF_GROW[e.sprite ?? e.id] ?? 2.5
         : (e.sprite ?? e.id) in EF_KIN ? EF_KIN[e.sprite ?? e.id]
         : EF_H_TALL.includes(e.sprite ?? e.id) ? 2

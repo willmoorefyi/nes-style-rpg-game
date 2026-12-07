@@ -34,7 +34,12 @@ const idsOf = (entries: readonly EncounterEntry[] | undefined): Set<string> => {
 
 /** The map ids the habitat scan reads: `habitats.maps`, or every compiled map when it is `manifest` (QUEST_PLAN 4.4). */
 export async function habitatMapIds(data: BestiaryData, manifest: () => Promise<string[]>): Promise<string[]> {
-  return data.habitats.maps === 'manifest' ? manifest() : data.habitats.maps;
+  if (data.habitats.maps !== 'manifest') return data.habitats.maps;
+  // pass CS: the optional Classic site maps (ids `<region>-<slug>`, D-CS2) come last, so an enemy's first habitat
+  // (its bestiary backdrop) stays the main game's place
+  const ids = await manifest();
+  const site = (id: string): boolean => /^(a1|elf|ert|fir|ord|wat|wnd)-/.test(id);
+  return [...ids.filter((id) => !site(id)), ...ids.filter(site)];
 }
 
 /** Every enemy's habitats, per map in `maps` order. */

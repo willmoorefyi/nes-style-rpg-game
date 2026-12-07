@@ -16,7 +16,7 @@ import { ancestorsOf, globMatch, type QuestWorld } from './questData.js';
 import { Baseline, prefixStage, serialSource, stageSkips, type CheckKey, type RunSource } from './questMutateCheck.js';
 import { GATE_ROWS, type GateRow } from './questMutateRows.js';
 import type { MutElement } from './questMutateOps.js';
-import { genericElements, nonLoadBearingFor, pendingReason } from './questMutateGeneric.js';
+import { genericElements, nonLoadBearingFor, pendingReason, siteExcuse } from './questMutateGeneric.js';
 
 /** A context on a mutated world, with the base context's options and late data. */
 export function mutatedContext(ctx: QuestContext, w: QuestWorld): QuestContext {
@@ -82,6 +82,7 @@ export function elementsById(ctx: QuestContext): Map<string, MutElement> {
 
 /** `id`: the element's place in the base world's mutation list (Baseline.freshFor). */
 function runRow(ctx: QuestContext, base: Baseline, row: GateRow, el: MutElement, id: string): MutationResult {
+  if (row.siteElement) return runSiteRow(ctx, base, row, el, id);
   const stages = rowStages(row);
   const keys: CheckKey[] = row.nlb ? [{ proof: 'a' }, ...stages.map((s) => ({ proof: 'b' as const, stage: s })), { proof: 'e' }]
     : keysFor(row);
@@ -116,6 +117,19 @@ function runRow(ctx: QuestContext, base: Baseline, row: GateRow, el: MutElement,
   return out;
 }
 
+/**
+ * Pass CS (docs/CLASSIC_SITES_PLAN.md 4.2 item 1): a `CS-W` row inverts the polarity. The site element is forced on
+ * and proofs (a), (b) of every built stage, (c) and (h) must equal the base: a new failure (the element opens a
+ * shortcut) fails the run, and no new failure is the pass (reported as non-load-bearing by design).
+ */
+function runSiteRow(ctx: QuestContext, base: Baseline, row: GateRow, el: MutElement, id: string): MutationResult {
+  const built = ctx.checked.filter((s) => s.status === 'built').map((s) => s.id);
+  const keys: CheckKey[] = [{ proof: 'a' }, ...built.map((s) => ({ proof: 'b' as const, stage: s })), { proof: 'c' }, { proof: 'h' }];
+  const fresh = base.freshFor(id, () => mutatedContext(ctx, el.apply(ctx.world)), keys);
+  const out: MutationResult = { row: row.row, element: `${row.element}: ${el.label}`, mutation: row.mutation, caught: false, failures: fresh };
+  return fresh.length ? out : { ...out, nonLoadBearing: 'CS-W: forced on, the proofs are unchanged (CLASSIC_SITES 4.2 item 1)' };
+}
+
 /** The gate-table rows only (questMutate.test.ts asserts each by name). */
 export function runGateRows(ctx: QuestContext, only?: ReadonlySet<string>, source: RunSource = serialSource): MutationResult[] {
   const base = new Baseline(ctx, source);
@@ -125,6 +139,11 @@ export function runGateRows(ctx: QuestContext, only?: ReadonlySet<string>, sourc
     if (ctx.stage && !row.stages.includes(ctx.stage)) continue;
     if (row.probe) { out.push(probe(ctx, row)); continue; }
     const els = row.find(ctx);
+    if (!els.length && row.siteElement) {      // pass CS: a world with no site element has nothing to prove
+      out.push({ row: row.row, element: row.element, mutation: row.mutation, caught: false, failures: [],
+        nonLoadBearing: 'CS-W: no site element on a non-site map' });
+      continue;
+    }
     if (!els.length) {
       const pend = rowStages(row).filter((s) => ctx.world.stages.get(s)?.status !== 'built');
       out.push({ row: row.row, element: row.element, mutation: row.mutation, caught: false, failures: [],
@@ -154,7 +173,7 @@ export function runGeneric(ctx: QuestContext, named: ReadonlySet<string>, source
     const fresh: ProofFailure[] = base.freshFor(genericId(i, el), () => mutatedContext(ctx, el.apply(ctx.world)), keys);
     const r: MutationResult = { row: `G ${el.map}`, element: el.label, mutation: 'remove', caught: fresh.length > 0, failures: fresh };
     if (!r.caught) {
-      const reason = nonLoadBearingFor(ctx, el) ?? pendingReason(ctx, el);
+      const reason = nonLoadBearingFor(ctx, el) ?? pendingReason(ctx, el) ?? siteExcuse(ctx.world, el);
       if (reason) r.nonLoadBearing = reason;
     }
     out.push(r);

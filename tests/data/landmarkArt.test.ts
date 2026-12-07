@@ -229,8 +229,10 @@ describe('the volcano smokes', () => {
 
   it('one smoke source on the volcano icon\'s top middle cell, in the source and the compiled map', () => {
     const v = src.objects.find((o) => o.name === 'volcano')!;
-    expect(src.ambient).toEqual([{ kind: 'smoke', x: v.x + 1, y: v.y, ox: 28, oy: 18 }]);
-    expect(compiled.ambient).toEqual(src.ambient);
-    expect(validateMapData(compiled).ambient).toHaveLength(1);
+    // (CS-1 fix: the world also carries the Pravoka Light's flag-lit flame, so only the smoke entries are compared)
+    const smoke = (a: unknown) => (a as { kind: string }[]).filter((e) => e.kind === 'smoke');
+    expect(smoke(src.ambient)).toEqual([{ kind: 'smoke', x: v.x + 1, y: v.y, ox: 28, oy: 18 }]);
+    expect(smoke(compiled.ambient)).toEqual(smoke(src.ambient));
+    expect(smoke(validateMapData(compiled).ambient)).toHaveLength(1);
   });
 });

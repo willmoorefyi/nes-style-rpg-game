@@ -177,7 +177,7 @@ def check(meta: dict, gen: Path | None = None) -> str | None:
 def user_check(meta: dict) -> str | None:
     """The style-lock dispatch of a `backend: user` approved json (selftest.py, selftest_roster.py; plan 4.1): a
     vehicle frame -> vehicle_user.check, a hero battle / kneel sheet (pass CB) -> hero_user.check, a field sheet ->
-    check above, every other user sheet (EF-H monsters and kneels) -> monster_user.check."""
+    check above, the CS-1 site pack -> cs1_art_cut.check, every other user sheet (EF-H monsters and kneels) -> monster_user.check."""
     if meta.get("vehicle"):                              # the ship's end views (gen/vehicle_user.py)
         from gen import vehicle_user as VU
         return VU.check(meta)
@@ -189,6 +189,9 @@ def user_check(meta: dict) -> str | None:
     if meta.get("tool") == "assets-src/gen/landmark_cut.py":     # pass OWA: the world-map icons
         from gen import landmark_user as LU
         return LU.check(meta)
+    if meta.get("tool") == "assets-src/gen/cs1_art_cut.py":   # pass CS: the CS-1 site art pack (town kit)
+        from gen import cs1_art_cut as CS
+        return CS.check(meta)
     if meta.get("tool") == "assets-src/gen/town_dress_cut.py":   # pass TDU: Onrac's and Gaia's props
         from gen import town_dress_user as TDU
         return TDU.check(meta)

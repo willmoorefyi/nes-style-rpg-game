@@ -15,9 +15,13 @@ export function formOfId(e: EnemyData | object): string | null {
   return typeof v === 'string' && v.length > 0 ? v : null;
 }
 
+/** A record listed under another entry (a boss form), never on its own. A site boss (pass CS, `baseEnemy`) is its own
+ *  top-level entry since the user ruling of 2026-12-06. */
+export const isSubRecord = (e: EnemyData | object): boolean => formOfId(e) !== null;
+
 /** The enemies that are top-level bestiary entries (form records filtered out, R11). */
 export function topLevel(enemies: readonly EnemyData[]): EnemyData[] {
-  return enemies.filter((e) => formOfId(e) === null);
+  return enemies.filter((e) => !isSubRecord(e));
 }
 
 /** The form chain from `rootId`, following each record's form-bearing boss phase (in threshold order). */
@@ -80,5 +84,5 @@ export function withFormSubEntries(entries: readonly BestiaryEntry[], enemies: r
   return entries.flatMap((root) => [paged(root, root), ...formSubEntries(root, enemies, data, isSeen, title).map((s) => paged(root, s))]);
 }
 
-/** The title bar's total: the top-level entries only (127, not 129; D-C7-10). */
-export const listedCount = (entries: readonly BestiaryEntry[]): number => entries.filter((e) => formOfId(e.enemy) === null).length;
+/** The title bar's total: the top-level entries only (D-C7-10; FF1's 128 plus the site bosses, pass CS). */
+export const listedCount = (entries: readonly BestiaryEntry[]): number => entries.filter((e) => !isSubRecord(e.enemy)).length;

@@ -158,7 +158,7 @@ describe('large crowds pack by their home art (defect 2)', () => {
 
   it('nine of every tier-L sheet whose home art is <= 236 screen px wide lay out at scale factor 1 (26 sheets, re-measured at V8 W4)', () => {
     const large = [...new Set(enemyData.filter((e) => e.size === 'large').map((e) => monsterSpriteKey(e)))];
-    const s = large.filter((k) => atlas.sheets[k] && sheetScale(k) !== 2.5 && homeWidth(k) * sheetScale(k) <= 236);
+    const s = large.filter((k) => atlas.sheets[k] && !(sheetScale(k) > 2 && sheetScale(k) !== 3) && homeWidth(k) * sheetScale(k) <= 236);
     // 46 at fix pass 2 G4 (45 at F5 + white_shark; 118 art px at scale 2); V4 (REDESIGN_PLAN 2.6): the 20 of them now
     // `huge` (tier H) leave the large class: 26. bigeyes joins the large class at scale 3 but its home art is 87 x 3 =
     // 261 screen px, so it is not in this set (nine bigeyes: the next case). V6: the pass-V guardian (128 cell, home art
@@ -170,6 +170,8 @@ describe('large crowds pack by their home art (defect 2)', () => {
     // EF-H batch 2: the user-rendered black_knight (small at 2.5 -> large at 2, home art <= 236 px) joins: 20
     // EF-H batch 3: buccaneer, dark_fighter, death_knight, medusa, earth_medusa, king_mummy and rakshasa (small -> large
     // at 2, the user's renders) join: 27
+    // pass CS: the Deserter Mate (the buccaneer's variant at the tier scale 2.4, laid out as `huge`) stays out, as the
+    // 2.5 larges do (the filter is the tier rule, isTierScale): 27
     expect(s.length).toBe(27);
     for (const sheet of s) {
       const id = enemyData.find((e) => e.size === 'large' && monsterSpriteKey(e) === sheet)!.id;
@@ -256,7 +258,7 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
 
   it('every box of every real formation (golden and rescaled) and of 1,000 seeded random formations has a whole screen scale', () => {
     const TIER = new Set(Object.values(atlas.sheets).map((v) => v.scale ?? atlas.scale).filter((v) => !Number.isInteger(v)));
-    expect([...TIER].sort()).toEqual([2.5, 2.7, 2.8, 3.3]);
+    expect([...TIER].sort()).toEqual([2.4, 2.5, 2.7, 2.8, 2.95, 3.3]);   // pass CS: the site-boss variants at 2.4 / 2.95
     const golden = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '__golden__/layout_f1.json'), 'utf-8')) as
       { cases: { enemies: string[]; inputs: EnemyBoxInput[] }[] };
     const formations: EnemyBoxInput[][] = golden.cases.flatMap((c) => [c.inputs, c.enemies.map(rescaled)]);

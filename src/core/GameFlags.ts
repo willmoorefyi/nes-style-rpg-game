@@ -57,9 +57,13 @@ export const STORY_FLAGS = {
 /** Region prefixes of local flags (WORLD 3.1): `<prefix>...` and chests `CHEST_<prefix>...`. */
 export const LOCAL_FLAG_PREFIXES = ['A1_', 'ELF_', 'ERT_', 'FIR_', 'ORD_', 'WAT_', 'WND_', 'PST_'] as const;
 
-/** A story flag, or a region-local flag (`ELF_T_...`, `CHEST_ERT_D_...`). */
+/** Pass CS (docs/CLASSIC_SITES_PLAN.md D-CS2, G6): a Classic site's flag, `CS<nn>_<NAME>` or `CHEST_CS<nn>_<NAME>`. */
+export const SITE_FLAG = /^(CHEST_)?CS\d\d_[A-Z0-9_]+$/;
+
+/** A story flag, a region-local flag (`ELF_T_...`, `CHEST_ERT_D_...`) or a site flag (`CS01_LEVER_A`). */
 export function isKnownFlag(flag: string): boolean {
   if ((Object.values(STORY_FLAGS) as string[]).includes(flag)) return true;
+  if (SITE_FLAG.test(flag)) return true;
   const local = flag.startsWith('CHEST_') ? flag.slice('CHEST_'.length) : flag;
   return LOCAL_FLAG_PREFIXES.some((p) => local.startsWith(p) && local.length > p.length);
 }
@@ -76,6 +80,11 @@ export class GameFlags {
 
   has(key: string): boolean {
     return this.flags.has(key);
+  }
+
+  /** Clears a flag (pass CS M2: a toggle lever); true when it was set. */
+  delete(key: string): boolean {
+    return this.flags.delete(key);
   }
 
   getAll(): Record<string, boolean | number | string> {

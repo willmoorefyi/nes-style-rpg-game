@@ -55,6 +55,10 @@ from map_checks_util import _cells, _is_int, _touches, _unreachable  # noqa: F40
 from map_graph import (BLOCKED, COUNTER, DIRS, MOUNTAIN, RIVER, WALL, WATER, Cell, articulation_points,  # noqa: F401
                        components, distances, edge_cells, reach, static_npc_cells, talkable, walkable)
 
+# an inspect cell's keys: its text, and pass CS's lever fields (src/types/sites.ts MapInspectSiteFields, M2)
+INSPECT_KEYS = frozenset({"x", "y", "text", "setFlag", "clearFlag", "toggleFlag", "requiredFlag", "blockedText", "onText",
+                          "offText", "once"})
+
 # ground that is art by itself when blocked (walls, water, mountains); anything else needs object art over it
 SOLID_GROUND = frozenset({"wall", "water", "mountain", "river", "ocean", "lake", "counter", "in_wall_top",
                           "in_wall_face", "void", "culvert"})
@@ -86,8 +90,8 @@ def run(src: dict, c, seen: set[Cell]) -> list[str]:
                 and all(isinstance(s, str) for s in t["text"]) and isinstance(t.get("condition", ""), str) for t in text)):
             errors.append(f"inspect {n} at ({x}, {y}): text must be all strings or all {{text: [..], condition?}}"
                           " entries (no other keys)")
-        if set(e) - {"x", "y", "text"}:
-            errors.append(f"inspect {n} at ({x}, {y}) has unknown keys {sorted(set(e) - {'x', 'y', 'text'})}")
+        if set(e) - INSPECT_KEYS:
+            errors.append(f"inspect {n} at ({x}, {y}) has unknown keys {sorted(set(e) - INSPECT_KEYS)}")
         if not (isinstance(x, int) and isinstance(y, int) and 0 <= x < c.width and 0 <= y < c.height):
             errors.append(f"inspect {n} at ({x}, {y}) is off the map")
         elif not any((x + dx, y + dy) in seen for dx, dy in DIRS):

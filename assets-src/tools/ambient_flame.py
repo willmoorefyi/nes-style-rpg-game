@@ -15,7 +15,7 @@ from pathlib import Path
 import kit_props as KP
 
 STYLES = ("fire", "purple", "green", "cyan", "lamp")
-KEYS = {"kind", "x", "y", "ox", "oy", "style", "prop", "glow"}
+KEYS = {"kind", "x", "y", "ox", "oy", "style", "prop", "glow", "requiredFlag"}   # requiredFlag: CS-1 fix (a lit beacon)
 T = 48
 APPROVED = Path(__file__).resolve().parents[1] / "gen" / "approved"
 
@@ -32,7 +32,8 @@ def flame_entry(i: int, e: dict, width: int, height: int, approved_dir: Path = A
                 or not (0 <= ox < T and 0 <= oy < T and 8 <= glow <= 64):
             raise ValueError(f"ambient[{i}]: a flame without a prop needs style ({'|'.join(STYLES)}), ox / oy in "
                              f"0-47 and glow in 8-64, got {e!r}")
-        return {"kind": "flame", "x": x, "y": y, "ox": ox, "oy": oy, "style": e["style"], "glow": glow, "foot": y}
+        return {"kind": "flame", "x": x, "y": y, "ox": ox, "oy": oy, "style": e["style"], "glow": glow, "foot": y,
+                **({"requiredFlag": e["requiredFlag"]} if e.get("requiredFlag") else {})}
     props = KP.meta(approved_dir)
     p = props.get(e["prop"])
     if p is None or "flame" not in p:
@@ -48,6 +49,9 @@ def flame_entry(i: int, e: dict, width: int, height: int, approved_dir: Path = A
     w, h = p["cells"]
     if not (x + w <= width and y + h <= height):
         raise ValueError(f"ambient[{i}]: prop {e['prop']} at ({x}, {y}) runs off the map")
-    return {"kind": "flame", "x": x + cx // T, "y": y + cy // T, "ox": cx % T, "oy": cy % T, "style": style,
-            "glow": f["glow"], "foot": y + h - 1,
-            "mask": {"dx": f["x"] - cx, "dy": f["y"] - cy, "rows": list(f["rows"]), "tongue": f["tongue"]}}
+    out = {"kind": "flame", "x": x + cx // T, "y": y + cy // T, "ox": cx % T, "oy": cy % T, "style": style,
+           "glow": f["glow"], "foot": y + h - 1,
+           "mask": {"dx": f["x"] - cx, "dy": f["y"] - cy, "rows": list(f["rows"]), "tongue": f["tongue"]}}
+    if e.get("requiredFlag"):
+        out["requiredFlag"] = e["requiredFlag"]
+    return out

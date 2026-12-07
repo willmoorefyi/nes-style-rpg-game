@@ -31,7 +31,7 @@ import { ControlsHint } from '../ui/ControlsHint.js';
 import { FadeOverlay } from '../rendering/FadeOverlay.js';
 import { EndCard } from './exploration/EndCard.js';
 import { BattleFlashEffect } from './exploration/BattleFlashEffect.js';
-import { inspectAt } from './exploration/FieldInspect.js';
+import { FieldSites } from './exploration/FieldSites.js';
 import { FieldVehicles, fieldModeOf } from './exploration/FieldVehicles.js';
 import { FieldNpcActions } from './exploration/FieldNpcActions.js';
 import { FieldAmbient } from './exploration/FieldAmbient.js';
@@ -78,6 +78,7 @@ export class ExplorationScene implements Scene {
   private vehicles: FieldVehicles;
   private ambient = new FieldAmbient(); // the volcano's smoke (LM-INT)
   private rooms = new FieldRooms(); // PT3-R1: rooms with doors (roofs, the inside mask)
+  private sites = new FieldSites(() => this.game.gameFlags); // pass CS: levers (M2) and sequences (M3)
   private gates: FieldGateRefusal; // PT3-R1: a shut gate refuses the step in place
   private npcActions: FieldNpcActions;
   private flight: FlightView; // the Mode 7 airship view (docs/MODE7_PLAN.md)
@@ -120,7 +121,7 @@ export class ExplorationScene implements Scene {
     this.mapLoader = new MapLoader(game.data, this.placeholders);
     this.vehicles = new FieldVehicles(game, this.worldContainer);
     this.npcActions = new FieldNpcActions({ game, dialog: this.dialogManager, map: () => this.currentMapData,
-      playCutscene: (id) => this.playCutscene(id), startEncounter: (e) => this.triggerScriptedEncounter(e) });
+      playCutscene: (id) => this.playCutscene(id), startEncounter: (e) => this.triggerScriptedEncounter(e), goldChanged: () => this.fieldHUD.setGold(game.party.gold) });
     this.battleTrigger = new BattleTrigger(game);
     this.gates = new FieldGateRefusal({ map: () => this.currentMapData, say: (m) => this.dialogManager.start([m]), input: game.input,
       hero: () => this.player && { x: this.player.gridX, y: this.player.gridY, state: this.vehicles.fieldState(fieldModeOf(this.player.currentMode)) } });
@@ -330,13 +331,14 @@ export class ExplorationScene implements Scene {
     this.npcInteraction.setNPCs(npcs);
     this.adoptPlayer(createFieldPlayer(this.game, this.placeholders, collisionMap, mapData.width > 1 ? 1 : 0, mapData.height > 1 ? 1 : 0));
     this.npcInteraction.setCounterCheck((x, y) => collisionMap.isCounter(x, y));
-    this.npcInteraction.setInspectCheck((x, y) => inspectAt(mapData, x, y, (f) => this.game.gameFlags.has(f)));
+    this.sites.setMap(mapData);
+    this.npcInteraction.setInspectCheck((x, y) => this.sites.inspect(x, y)); // pass CS M2: a lever's flags apply here
     this.npcInteraction.setInput(this.game.input);
     this.npcInteraction.setMap(mapData);
     this.mapTransition.setTransitions(mapData.transitions);
     this.vehicles.setMap(mapData);
     this.flight.setMap(mapData);
-    this.ambient.setMap(mapData, this.worldContainer);
+    this.ambient.setFlagSource((f) => this.game.gameFlags.has(f)); this.ambient.setMap(mapData, this.worldContainer);
     this.rooms.setMap(mapData, this.worldContainer, tilemap.roomTextures ?? null, (x, y) => collisionMap.isWalkable(x, y, this.walkingMode), this.ambient);
     this.camera.update();
     tilemap.render();
@@ -484,6 +486,7 @@ export class ExplorationScene implements Scene {
       }
       this.vehicles.afterStep(this.player, this.stepOrigin, step); // boarding, canoe, docks (W1-A)
       if (step.hazard) hazardStep(this.container, this.game.party.all, step.hazard); // lava, peat (W1-B)
+      const plate = step.transition ? [] : this.sites.afterStep(here.x, here.y); if (plate.length) this.dialogManager.start(plate); // pass CS M3
       stepPoison(this.game.party.all, this.game.currentMapId === 'overworld', fieldModeOf(this.player.currentMode));   // CG-6
       if (step.transition) {
         this.fieldTransition.run(step.transition).catch((e) => console.error('Map transition failed:', e));

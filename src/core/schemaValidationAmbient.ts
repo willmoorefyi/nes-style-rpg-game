@@ -4,7 +4,7 @@ import { AMBIENT_CELL_PX, AMBIENT_KINDS, FLAME_STYLES } from '../types/ambient.j
 
 const KEYS: Record<string, Set<string>> = {
   smoke: new Set(['kind', 'x', 'y', 'ox', 'oy']),
-  flame: new Set(['kind', 'x', 'y', 'ox', 'oy', 'style', 'glow', 'foot', 'mask']),
+  flame: new Set(['kind', 'x', 'y', 'ox', 'oy', 'style', 'glow', 'foot', 'mask', 'requiredFlag']),
 };
 const MASK_KEYS = new Set(['dx', 'dy', 'rows', 'tongue']);
 
@@ -55,5 +55,6 @@ export function validateAmbient(value: unknown, width: number, height: number): 
     int(`${path}.glow`, o.glow, 8, 65);
     int(`${path}.foot`, o.foot, 0, height);
     if (o.mask !== undefined) validateMask(`${path}.mask`, o.mask);
+    if (o.requiredFlag !== undefined && typeof o.requiredFlag !== 'string') throw new ValidationError(`${path}.requiredFlag: expected string`);
   });
 }

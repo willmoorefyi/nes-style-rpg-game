@@ -266,7 +266,9 @@ describe('overworld layout (T3c)', () => {
   it('OW-2: every gate is a doorway with exactly one walkable non-warp neighbour, and no arrival is a warp', () => {
     expect(cityWarps.length).toBe(4);
     const warps = new Set(map.transitions.map((t) => key(t.x, t.y)));
-    for (const t of map.transitions) {
+    // pass CS (CS-L19): a Classic site's door keeps its own rules (world.py's `sites` line); the crypt stair stands in
+    // the tomb's three-cell nook between its road end and its flowers
+    for (const t of map.transitions.filter((x) => !x.targetMap.startsWith('a1-'))) {
       const out = DIRS.filter(([dx, dy]) => col.isWalkable(t.x + dx, t.y + dy, walking) && !warps.has(key(t.x + dx, t.y + dy)));
       expect(out.length, `${t.targetMap}.${t.targetEntrance} at (${t.x},${t.y})`).toBe(1);
     }

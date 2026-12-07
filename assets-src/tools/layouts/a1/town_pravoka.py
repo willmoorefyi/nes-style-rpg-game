@@ -26,6 +26,8 @@ from town_common import Outdoor  # noqa: E402
 import town_theme as THEME  # noqa: E402
 import town_pravoka_people as PEOPLE  # noqa: E402
 import town_pravoka_site as SITE  # noqa: E402
+import town_pravoka_row as ROW  # noqa: E402
+import town_pravoka_beacon as BEACON  # noqa: E402
 
 W, H = 48, 44
 g = Grid(W, H, ".")
@@ -171,14 +173,16 @@ INSPECT = [
         {"text": ["A black-hulled brig, low and fast. A cutlass is nailed to her bowsprit."]}]},
 ]
 
+INSPECT += ROW.add(obj, deco)                # pass CS-1: the ruin over site 2, Rotting Row (town_pravoka_row.py)
 doc = {
     "id": SITE.TOWN,
     "name": "Pravoka",
     "kits": ["town", "overworld"],
     "music": "town",
-    "entrances": {"gate": [3, GATE_ROWS[0]]},
+    "entrances": {"gate": [3, GATE_ROWS[0]], **ROW.door()[0]},
+    "transitions": ROW.door()[1],                     # pass CS-1: the ruin's door into Rotting Row
     "objects": town.objects,
-    "npcs": PEOPLE.npcs(),
+    "npcs": PEOPLE.npcs() + BEACON.npcs(),           # + pass CS-1's clues to the beacon tower
     "inspect": INSPECT,
     "scriptedEncounters": [PEOPLE.CAPTAIN_FIGHT],
     "keyItemGates": GATES,

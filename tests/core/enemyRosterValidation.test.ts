@@ -23,6 +23,13 @@ describe('enemy roster fields: schema', () => {
     for (const num of [0, 129, 1.5, '7']) bad({ num }, /num/);
   });
 
+  it('a site boss (baseEnemy, pass CS): an enemy id and a num from 129 (user ruling 2026-12-06)', () => {
+    ok({ baseEnemy: 'goblin', num: 129 });
+    ok({ baseEnemy: 'goblin', num: 140 });
+    for (const num of [undefined, 128, 1, 129.5, 1000]) bad({ baseEnemy: 'goblin', num }, /num/);
+    bad({ baseEnemy: '', num: 129 }, /baseEnemy/);
+  });
+
   it('protect / statusWeak / attackStatus: known values, no duplicates', () => {
     bad({ protect: ['sleep'] }, /protect\[0\]/);
     bad({ protect: 'status' }, /protect/);

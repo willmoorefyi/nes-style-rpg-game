@@ -1,0 +1,71 @@
+/**
+ * Pass CS (docs/CLASSIC_SITES_PLAN.md D-CS8, user ruling 2026-12-05): every site boss is a real boss. The boss fight
+ * of each site leads with a named site-boss record (`baseEnemy` an ordinary FF1 enemy, on a palette variant of its
+ * sprite at about 1.2x and its size, `tuned`, a description, boss phases), the encounter is `isBoss` (boss music, no Run as the game's other
+ * bosses) and its message names the boss. User ruling 2026-12-06: each site boss is its own top-level bestiary entry
+ * numbered after Chaos in site order (129 Grave Warden .. 132 Grey Alpha), with its own deep link and SEEN flag.
+ */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import type { EnemyData } from '../../src/types/index.js';
+import { validateBestiary } from '../../src/core/bestiaryValidation.js';
+import { buildEntries } from '../../src/scenes/bestiary/bestiaryModel.js';
+import { listedCount, withFormSubEntries } from '../../src/scenes/bestiary/bestiaryForms.js';
+import { linkTarget } from '../../src/scenes/bestiary/bestiaryInfo.js';
+import { compiled, SITES } from '../helpers/sitesRepo.js';
+
+const ENEMIES = parse(readFileSync('assets/data/enemies.yaml', 'utf-8')) as EnemyData[];
+const byId = new Map(ENEMIES.map((e) => [e.id, e]));
+const SPECS = parse(readFileSync('assets-src/gen/monsters.yaml', 'utf-8')) as Array<{ id: string; variants?: Array<{ id: string }> }>;
+const DATA = validateBestiary(parse(readFileSync('assets/data/bestiary.yaml', 'utf-8')));
+
+describe('site bosses (D-CS8)', () => {
+  for (const s of SITES.sites) {
+    it(`${s.id}: a named boss record leads the boss fight, and the message names it`, () => {
+      const fights = s.maps.flatMap((m) => compiled(m.id).scriptedEncounters ?? []).filter((e) => e.flag === s.boss);
+      expect(fights).toHaveLength(1);
+      const [fight] = fights;
+      expect(fight.isBoss).toBe(true);
+      const boss = byId.get(fight.enemyIds[0])!;
+      expect(boss.baseEnemy, boss.id).toBeDefined();
+      const base = byId.get(boss.baseEnemy!)!;
+      expect(base.num).toBeLessThanOrEqual(128);
+      // option A+C (user ruling 2026-12-06): its own sheet, a palette variant of the base's sprite (siteBossLook.test.ts)
+      const variants = SPECS.find((m) => m.id === base.sprite)?.variants?.map((v) => v.id) ?? [];
+      expect(variants, `${boss.sprite} is a variant of ${base.sprite}`).toContain(boss.sprite);
+      expect(boss.size).toBe(base.size);
+      expect(boss.num).toBe(128 + SITES.sites.indexOf(s) + 1);
+      expect(boss.tuned).toBe(true);
+      expect(boss.description?.length).toBeGreaterThan(20);
+      expect(boss.bossPhases?.length).toBeGreaterThan(0);
+      expect(boss.stats.hp).toBeGreaterThan(base.stats.hp * 4);
+      expect(fight.message).toContain(boss.name);
+      for (const id of fight.enemyIds.slice(1)) expect(byId.get(id)?.baseEnemy, `${id} is a plain escort`).toBeUndefined();
+    });
+  }
+
+  it('the bestiary lists each site boss as its own entry after Chaos (129 on, site order); the total is 132', () => {
+    const entries = withFormSubEntries(buildEntries(ENEMIES, DATA, new Map(), () => true), ENEMIES, DATA, () => true);
+    const bosses = ENEMIES.filter((e) => e.baseEnemy);
+    const chaos = entries.findIndex((e) => e.id === 'chaos');
+    expect(entries.slice(chaos + 3).map((e) => e.id)).toEqual(bosses.map((e) => e.id));
+    expect(entries.slice(chaos + 3).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha']);
+    for (const boss of bosses) {
+      const at = entries.findIndex((e) => e.id === boss.id);
+      expect(entries[at].boss, boss.id).toBe(true);
+      expect(entries[at].index, boss.id).toBe(boss.num! - 1);
+      expect(linkTarget(entries, boss.id, DATA), boss.id).toEqual({ index: at, page: 0 });   // ?bestiary=<id>
+    }
+    expect(listedCount(entries)).toBe(132);
+  });
+
+  it('mode: seen hides a site boss until its own SEEN flag, whatever its base enemy shows', () => {
+    const seenData = { ...DATA, mode: 'seen' as const };
+    const isSeen = (id: string): boolean => id === 'mummy';
+    const entries = withFormSubEntries(buildEntries(ENEMIES, seenData, new Map(), isSeen), ENEMIES, seenData, isSeen);
+    expect(entries.find((e) => e.id === 'grave_warden')).toMatchObject({ seen: false, boss: false, label: `129 ${DATA.labels.unknown}` });
+    const later = buildEntries(ENEMIES, seenData, new Map(), (id) => id === 'grave_warden');
+    expect(later.find((e) => e.id === 'grave_warden')).toMatchObject({ seen: true, boss: true, label: '129 Grave Warden' });
+  });
+});

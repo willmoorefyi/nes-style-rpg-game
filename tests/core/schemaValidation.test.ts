@@ -107,7 +107,8 @@ describe('schemaValidation', () => {
       const bad = (inspect: unknown, re: RegExp) => expect(() => validateMapData({ ...validMap, inspect })).toThrow(re);
       // a misspelt condition key would otherwise become an unconditional line
       bad([{ x: 1, y: 1, text: [{ requiredFlag: 'F', text: ['x'] }] }], /unknown keys requiredFlag/);
-      bad([{ x: 1, y: 1, text: ['x'], requiredFlag: 'F' }], /unknown keys requiredFlag/);
+      bad([{ x: 1, y: 1, text: ['x'], requiredFlag: 'F' }], /requiredFlag only on a lever/);   // pass CS M2: a lever's field
+      bad([{ x: 1, y: 1, text: ['x'], flagz: 'F' }], /unknown keys flagz/);
       ok([{ x: 1, y: 0, text: ['Here lies Erdrick.'] }]);
       ok([{ x: 0, y: 1, text: [{ condition: 'F', text: ['Later.'] }, { text: ['Now.'] }] }]);
       bad({ x: 1, y: 0, text: ['a'] }, /MapData.inspect: expected array/);

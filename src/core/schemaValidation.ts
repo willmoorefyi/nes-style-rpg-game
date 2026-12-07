@@ -6,6 +6,7 @@ import { validateEnemyRoster } from './enemyRosterValidation.js';
 import { validateQuestMapFields } from './schemaValidationQuest.js';
 import { validateAmbient } from './schemaValidationAmbient.js';
 import { validateRooms } from './schemaValidationRooms.js';
+import { validateMapSiteFields } from './schemaValidationSites.js'; import { SITE_INSPECT_FIELDS } from '../types/sites.js';
 
 export class ValidationError extends Error {
   constructor(message: string) {
@@ -138,7 +139,7 @@ function validateInspect(value: unknown, width: number, height: number): void {
     if (cell.x < 0 || cell.y < 0 || cell.x >= width || cell.y >= height) {
       throw new ValidationError(`${path}: cell (${cell.x}, ${cell.y}) is outside the ${width}x${height} map`);
     }
-    const extra = Object.keys(cell).filter((k) => !['x', 'y', 'text'].includes(k));
+    const extra = Object.keys(cell).filter((k) => !['x', 'y', 'text', ...SITE_INSPECT_FIELDS].includes(k));
     if (extra.length) throw new ValidationError(`${path}: unknown keys ${extra.join(', ')}`);
     const text = cell.text;
     assertArray(`${path}.text`, text);
@@ -294,6 +295,7 @@ export function validateMapData(data: unknown): MapData {
   validateQuestMapFields(data);
   if (data.ambient !== undefined) validateAmbient(data.ambient, data.width as number, data.height as number);
   if (data.rooms !== undefined) validateRooms(data.rooms, data.width as number, data.height as number, data.collision as number[]);
+  validateMapSiteFields(data, data.width as number, data.height as number); // pass CS (types/sites.ts)
   return data as unknown as MapData;
 }
 

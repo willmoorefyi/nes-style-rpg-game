@@ -67,7 +67,7 @@ export function travelRows(ctx: QuestContext, t: TravelTargets, only?: Set<strin
 export function chanceMismatches(ctx: QuestContext, t: TravelTargets): string[] {
   const out: string[] = [];
   for (const [id, want] of Object.entries(t.chances.maps)) {
-    const m = ctx.world.maps.get(id) as ({ encounterChance?: number } & object) | undefined;
+    const m = (ctx.world.maps.get(id) ?? ctx.world.siteMaps.get(id)) as ({ encounterChance?: number } & object) | undefined;   // pass CS: site maps too
     if (!m) { out.push(`${id}: no such map`); continue; }
     if (m.encounterChance !== want) out.push(`${id}: encounterChance ${m.encounterChance ?? 'missing'}, want ${want}`);
   }

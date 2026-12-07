@@ -23,7 +23,11 @@ const read = <T>(f: string): T => parse(readFileSync(f, 'utf-8')) as T;
 const M = read<Manifest>('assets/data/ff1-manifest.yaml');
 const ITEMS = read<Array<{ id: string; type: string; slot?: string }>>('assets/data/items.yaml');
 const SPELLS = read<Array<{ id: string; level: number; type: string }>>('assets/data/spells.yaml');
-const ENEMIES = read<Array<{ id: string; num?: number }>>('assets/data/enemies.yaml');
+const ENEMIES = read<Array<{ id: string; num?: number; formOf?: string; baseEnemy?: string }>>('assets/data/enemies.yaml');
+/** The enemies without a bestiary number: Chaos's form records. */
+const NON_FF1_ENEMIES = ['chaos_orrery', 'chaos_horizon', 'chaos_horizon_core'];
+/** Pass CS's site bosses (D-CS8), numbered after FF1's 128 in site order (user ruling 2026-12-06). */
+const SITE_BOSSES = ['grave_warden', 'fever_wight', 'deserter_mate', 'grey_alpha'];
 const MUSIC = (JSON.parse(readFileSync('assets/data/audio-manifest.json', 'utf-8')) as { music: Record<string, string> }).music;
 
 /** The tranches whose FF1 content may still be missing; each tranche removes its id (CG-11: none). */
@@ -81,6 +85,14 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
     const row = M.enemies.find((e) => ids(e).includes(id))!;
     return ENEMIES.find((e) => e.id === id)?.num === row.num;
   }));
+  it('every enemy without an FF1 number is a listed non-FF1 record: a boss form (formOf) or a site boss (baseEnemy, 129 on) of an FF1 enemy', () => {
+    expect(ENEMIES.filter((e) => e.num === undefined).map((e) => e.id).sort()).toEqual([...NON_FF1_ENEMIES].sort());
+    expect(ENEMIES.filter((e) => (e.num ?? 0) > 128).map((e) => [e.id, e.num])).toEqual(SITE_BOSSES.map((id, i) => [id, 129 + i]));
+    for (const e of ENEMIES.filter((x) => x.baseEnemy)) {
+      expect(SITE_BOSSES, e.id).toContain(e.id);
+      expect(ENEMIES.find((x) => x.id === e.baseEnemy)?.num, e.id).toBeLessThanOrEqual(128);
+    }
+  });
   it('every FF1 music track is a track', () => present(M.music, (id) => id in MUSIC));
 
   it('the mapped gear agrees with the EQ tables (ff1Tables GEAR names the same ff1 key)', () => {

@@ -74,7 +74,7 @@ family tags, the N-wide UI and the quest journal. Art for them is not requested 
 | D-CS5 | The verifier scope has three rules (section 4): site maps are skipped, every site element on a non-site map is forced on and proofs must hold, and all doors of a site share one world component. A per-site solver proves the inside. One optional stage per site is rejected (it puts every site flag into the search state) | Review B1, B2 |
 | D-CS6 | No `SAVE_VERSION` bump. Persistent site state is a flag. Timers, tides, crack marks, sequence progress and herd placement live in memory per map and reset on every map load and save load. The solver proves exits from a fresh load and from a reloaded save (S2') | Review B6 |
 | D-CS7 | Mechanics are built just in time. CS-0 holds the shared groundwork. Each wave starts with its own mechanics tranche | Cheaper |
-| D-CS8 | Bosses are existing enemy records (a formation of one to three). A stat-scaled variant is added to `enemies.yaml` only when no record fits, with a note. All rosters and bosses in 7.1 are placeholders. `site_tables.py` derives each table from the stage tables of the band, with thematic swaps listed in `sites.yaml` as exceptions with reasons (CS-B measures) | Review S8 |
+| D-CS8 | **Every site boss is a real boss (user rulings 2026-12-05, 2026-12-06; playtest of site 1: a boss message before a plain fight).** The boss fight leads with a named site-boss record in `enemies.yaml`, built from this template: `id` (snake case), `name`, `baseEnemy: <the ordinary FF1 enemy it is a variant of>`, `tuned: true`, its own `num` after Chaos in site order (user ruling 2026-12-06: its own top-level bestiary entry, 129 Grave Warden, 130 Fever Wight, 131 Deserter Mate, 132 Grey Alpha; later waves continue the sequence; the title total counts them; FF1's 001-128 are unchanged), its own `sprite`, a palette variant of the base's sheet at about 1.2x its scale (CS-L30; `baseEnemy` stays when it gets its own art, so no data churn), the base's `size`, a one- or two-line `description`, its base's `protect` / `weakness` / `resist` / `family`, one `bossPhases` entry (a message and one more hit at 50 % HP), stats at about the band's top level (D-CS-Q6: the band's curve party wins about 85-95 % with sensible play at the top level and 55-75 % one level below, measured by a seeded sim and logged), xp and gold above the band's ordinary enemies. One or two plain band enemies may escort it. The encounter is `isBoss` (boss music, the game's boss rules) and its message names the boss. Ordinary tables stay placeholders by theme (`site_tables.py`, the band's stages, exceptions with reasons in `sites.yaml`; CS-B measures) | Review S8; user rulings 2026-12-05, 2026-12-06 |
 | D-CS9 | Light beams (Castle Nocturne) and gaze corridors (Basilisk Mire) are layout and flags: toggle levers open a door by `requiredFlags`, and hazard rects have cover outside them. Beam drawing is a later art pass | No beam tracer, no line-of-sight engine |
 | D-CS10 | The hermit's islet (site 18) is a one-room hut with its hermit and one chest | Atlas site 18 |
 | D-CS11 | Remix anchors are named entrances in each map (`cs<nn>_anchor_<role>`) | No new schema |
@@ -302,10 +302,10 @@ Chests: count and band. Stages in the atlas order. A door "on rock" is an object
 
 | # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
 |---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
-| 1 | `a1-erdrick-crypt-b1`, `-b2` (44x36, 40x32) | `a1/crypt_b1.py`, `crypt_b2.py` | The tomb east of Cornelia over the east footbridge (act-1 pin, Cornelia-relative (25, -4)). The door is the cell beside the tomb. On foot. Spot `a1_s_crypt` | Undead of the first band (`skeleton`, `zombie`, `ghoul` from act 1's zones, `wolf`). Boss: `ghoul` with two `zombie` | 6, B1 | Levers (M2) open two crypt doors, a plate (M3, length 1). Anchors `cs01_anchor_bard`, `cs01_anchor_warlock` |
-| 2 | `a1-rotting-row` (36x28), `a1-rotting-row-b1` (36x28) | `a1/rotting_row.py`, `rotting_row_b1.py` | In Pravoka town: a ruined house on the south lane (`a1/town_pravoka_row.py`). A town door: the named entrance `pravoka_row` in the `pravoka` map | `gr_imp`, `skeleton`, `wolf`. Boss: `wight` | 5, B1 | A false wall (M2 lever and a patch). Anchor `cs02_anchor_warlock`. Classic shows an empty ruin |
-| 3 | `a1-lighthouse-1f`, `-2f`, `-3f` (36x28 each), `a1-cove-b1`, `-b2` (44x32, 40x30) | `a1/lighthouse.py`, `cove_b1.py`, `cove_b2.py` | **Atlas amendment (Q13).** Two world doors. (1) A stamped beacon tower (a squat signal tower with a brazier, a new `beacon_tower` icon, so two tall lighthouses do not stand in view of the old icon) on shore land beside Pravoka (not rock, outside every wall line and `KEEP_RECTS` mask), open from the start. Spot `a1_s_lighthouse`, entrance an `extra` site. (2) The cove cave mouth on a small islet in the Aldi (about 12 cells of new land) that a causeway of Bridge cells, a patch on `CS03_BEACON`, joins to the shore across a dead-end pocket. The islet's cells enter as an unscaled act-1 shape input **before ownership and zones** (an extra `land` record in `world_specs/a1.py`, kept clear of `CHANNEL` (59, -16, 63, -1) and of `KEEP_RECTS`), so it gets an owner (`a1`) and an `a1` encounter zone (`coverage` holds). The tower and mouth objects are placed by `a1/world_a1_sites.py` through `world.py`'s content step beside `WH.content` (`world.py:65-66`), because `act1_content` drops act-1 objects outside the kept cells (`world_source.py:67-75`) and `world_a1_pins.py` is data. The act-1 promises it keeps are Pravoka's channel, `walks` and `act1`. CS-1-W also settles whether `gates_fords.py` needs the causeway in `fordExempt`. Spot `a1_s_cove`. On foot | `pirate`, `buccaneer`, `sahagin`, `bigeyes`. Boss: `buccaneer` with two `pirate` | 7, B1 | The lever on the top lighthouse floor lights the beacon and sets `CS03_BEACON` (M2, M13). A stair joins the lighthouse base to `cove-b1`. The islet door is a second way in. Anchors `cs03_anchor_dancer`, `cs03_anchor_chest_scroll` |
-| 4 | `a1-howling-hollow` (48x36), `a1-howling-hollow-b1` (40x30) | `a1/hollow.py`, `hollow_b1.py` | A forest den at the forest edge west of Cornelia. On foot. Spot `a1_s_hollow` | Beasts of the first band. Boss: `gr_wolf` with two `wolf` | 6, B1 | One-way drops (M4). Anchor `cs04_anchor_beastmaster` |
+| 1 | `a1-erdrick-crypt-b1`, `-b2` (44x36, 40x32) | `a1/crypt_b1.py`, `crypt_b2.py` | The tomb east of Cornelia over the east footbridge (act-1 pin, Cornelia-relative (25, -4)). The door is the cell beside the tomb. On foot. Spot `a1_s_crypt` | Undead of the first band (`skeleton`, `zombie`, `ghoul` from act 1's zones, `wolf`). Boss: `grave_warden` (Grave Warden, on the mummy) with two `zombie` | 6, B1 | Levers (M2) open two crypt doors, a plate (M3, length 1). Anchors `cs01_anchor_bard`, `cs01_anchor_warlock` |
+| 2 | `a1-rotting-row` (36x28), `a1-rotting-row-b1` (36x28) | `a1/rotting_row.py`, `rotting_row_b1.py` | In Pravoka town: a ruined house on the south lane (`a1/town_pravoka_row.py`). A town door: the named entrance `pravoka_row` in the `pravoka` map | `gr_imp`, `skeleton`, `wolf`. Boss: `fever_wight` (Fever Wight) with two `skeleton` | 5, B1 | A false wall (M2 lever and a patch). Anchor `cs02_anchor_warlock`. Classic shows an empty ruin |
+| 3 | `a1-lighthouse-1f`, `-2f`, `-3f` (36x28 each), `a1-lighthouse-grotto` (30x20, quiet), `a1-cove-b1`, `-b2` (44x32, 40x30) | `a1/lighthouse.py`, `lighthouse_grotto.py`, `cove_b1.py`, `cove_b2.py` | **Atlas amendment (Q13).** Two world doors. (1) A stamped beacon tower (a squat signal tower with a brazier, a new `beacon_tower` icon, so two tall lighthouses do not stand in view of the old icon) on shore land beside Pravoka (not rock, outside every wall line and `KEEP_RECTS` mask), open from the start. Spot `a1_s_lighthouse`, entrance an `extra` site. (2) The cove cave mouth on a small islet in the Aldi (about 12 cells of new land) that a causeway of Bridge cells, a patch on `CS03_BEACON`, joins to the shore across a dead-end pocket. The islet's cells enter as an unscaled act-1 shape input **before ownership and zones** (an extra `land` record in `world_specs/a1.py`, kept clear of `CHANNEL` (59, -16, 63, -1) and of `KEEP_RECTS`), so it gets an owner (`a1`) and an `a1` encounter zone (`coverage` holds). The tower and mouth objects are placed by `a1/world_a1_sites.py` through `world.py`'s content step beside `WH.content` (`world.py:65-66`), because `act1_content` drops act-1 objects outside the kept cells (`world_source.py:67-75`) and `world_a1_pins.py` is data. The act-1 promises it keeps are Pravoka's channel, `walks` and `act1`. CS-1-W also settles whether `gates_fords.py` needs the causeway in `fordExempt`. Spot `a1_s_cove`. On foot | `pirate`, `buccaneer`, `sahagin`, `bigeyes`. Boss: `deserter_mate` (Deserter Mate) with two `pirate` | 7, B1 | The brazier on the top lighthouse floor (drawn cold, then lit with its flame light) lights the beacon and sets `CS03_BEACON` (M2, M13); the tower's icon burns too. **Coordinator ruling 2026-12-05 (CS-L26):** the tower's stair down reaches only a sea-grotto ledge that looks across the cove's water at the islet and its cave mouth; the cove is entered only from the islet door, so the causeway is the way in. Pravoka's lamplighter and net-mender and a sign at the tower door point to it. Anchors `cs03_anchor_dancer`, `cs03_anchor_chest_scroll` |
+| 4 | `a1-howling-hollow` (48x36), `a1-howling-hollow-b1` (40x30) | `a1/hollow.py`, `hollow_b1.py` | A forest den at the forest edge west of Cornelia. On foot. Spot `a1_s_hollow` | Beasts of the first band. Boss: `grey_alpha` (Grey Alpha) with two `wolf` | 6, B1 | One-way drops (M4). Anchor `cs04_anchor_beastmaster` |
 
 #### ELF (wave CS-2)
 
@@ -467,7 +467,8 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 - Acceptance: sites 1, 3 and 4 are on the world with `sites` passing on foot. Site 3's shore tower is enterable with the patch off and its lever sets the beacon. Site 2 is a door from Pravoka. The causeway patch
   passes `world.py` with the patch off and on, `sites_basins` and the `CS-W` row (forced on, proofs unchanged). The tomb text
   and its east-footbridge-only approach (`tests/data/overworldLayout.test.ts`) hold. Land rises by the islet. Each `npm run sites`
-  line is OK.
+  line is OK. Every site passes the site quality checklist Q1-Q10 ("Site quality checklist" in section 17), audited in a
+  per-site table.
 - Scenarios: `cs_01_crypt`, `cs_02_row`, `cs_03_cove`, `cs_04_hollow` and `_boss` variants, party level 3 to 6 with the S1 to S3 kit.
 - Playtest: the crypt levers and plate, the false wall, lighting the beacon and crossing the causeway, the lighthouse floors,
   the hollow's drops and the way up, each boss and chest, contents fit level 3 to 6, a save and load inside each site.
@@ -477,7 +478,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.3 CS-2: ELF (sites 5 to 8)
 
 - Mechanics: M7, M3 (ordered stones), M2 with `requiredFlag`.
-- Acceptance: as 9.2 for four sites. The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
+- Acceptance: as 9.2 for four sites (the Q1-Q10 checklist included). The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
   unchanged. Site 5's hatch edits the graveyard and `townLandmarks` is updated.
 - Scenarios: `cs_05_barrow`, `cs_06_moonwell`, `cs_07_webwood`, `cs_08_gloam`, `cs0_dark`, `cs0_stones`.
 - Playtest: the lamp lever, a dark hall lit and unlit, the stones in order and out of order, burning webs, the Gloam drops.
@@ -486,7 +487,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.4 CS-3: EARTH (sites 9, 10, 11, 28)
 
 - Mechanics: M5 rails, M6.
-- Acceptance: a rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). A rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
   Melmond's two hatches pass `townLandmarks`. Gaze hazards leave cover reachable.
 - Scenarios: `cs_09_deepmine`, `cs_10_undercroft`, `cs_11_mire`, `cs_28_millrace`, `cs0_rails`, `cs0_water`.
 - Playtest: the cart ride, blasting a tunnel, rot fonts, the gaze corridor, the lock gates, and that S10's walk now has places to fight.
@@ -495,7 +496,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.5 CS-4: FIRE (sites 12 to 15)
 
 - Mechanics: M8 lost woods, M5 ice, M2 toggles, M6. CS-4 starts only after Q14 is answered.
-- Acceptance: one right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). One right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
   holds. The Sand-Keel stays open after `AIRSHIP_RAISED` and the hull's story is unchanged. `fir_s_hull` is untouched.
 - Scenarios: `cs_12_sandkeel`, `cs_13_mistwood`, `cs_14_ember`, `cs_15_frost`, `cs0_ice`.
 - Playtest: the valve and sand flow, the maze, sluices, ice slides and escaping a bad slide, entering the Sand-Keel before and after S17.
@@ -504,7 +505,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.6 CS-5: ORDEAL (sites 16 to 18)
 
 - Mechanics: M5 gusts, M9.
-- Acceptance: two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). Two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
   chest. A crack's drop lands where an exit is reachable (S2 and S2').
 - Scenarios: `cs_16_stormspire`, `cs_17_eyrie`, `cs_18_hermit`, `cs0_gust`, `cs0_crack`.
 - Playtest: the ledge and the gust, nest floors giving way, the hut.
@@ -513,7 +514,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.7 CS-6: WATER (sites 19, 20, 21, 26)
 
 - Mechanics: M11 (tide and flame), M8 mirage doors. CS-6 starts only after Q15 and Q16 are answered (CS-7 after Q16).
-- Acceptance: the Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). The Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
   flame timer opens the doors, and if it goes out (a timeout or a reload) the party can relight at the start brazier. The
   approach map has a way back to the door from every cell.
 - Scenarios: `cs_19_galleon`, `cs_20_oasis`, `cs_21_lagoon`, `cs_26_hrimfell`, `cs0_tide`, `cs0_flame`.
@@ -523,7 +524,7 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 ### 9.8 CS-7: WIND (sites 22, 23, 24, 25, 27)
 
 - Mechanics: M10, M9 thin ice, M12, mirror toggles.
-- Acceptance: Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
   the Nocturne isle add land. The Star Vaults inscriptions follow `LUFENIAN_LEARNED`. No herd placement closes the route or
   covers a loaded hero cell.
 - Scenarios: `cs_22_cairnmoor`, `cs_23_windworks`, `cs_24_vaults`, `cs_25_nocturne`, `cs_27_barrens`, `cs0_herd`.
@@ -691,3 +692,97 @@ All are confirmed and applied. Nothing is rebutted.
 | N4 | The tower is a distinct squat beacon tower, so two lighthouses do not stand in view. A `beacon_tower` icon is added to pack `cs1` | 7.1 site 3, 9.2 |
 | N5 | Site 19's `needs: oxyale` is dropped, since S23 grants it | 4.3 |
 | N6 | `MapLoader` leaves the `FieldFlags` group. It reads only `showIf` and `hideIf`, so it stays on `game.gameFlags` | 3.3 |
+
+## 17. CS-0/CS-1 implementation log
+
+Branch `cs-1` (from `mainline` 484e6e41). Each entry is a place where the code asked for a smaller change than the plan
+text, or a call the plan left to the builder; the plan's intent is kept.
+
+| Id | Decision | Reason |
+|----|----------|--------|
+| CS-L1 | The causeway patch is `a1_cs03_causeway`, not `cs03_causeway` | `world.py`'s `world` check requires a region prefix on every world patch id |
+| CS-L2 | B1's consumable cap is 75, not 60 (sites.yaml `bands`) | At 60 the B1 pool holds only the Potion; 75 adds FF1's early Antidote and Tent. A balance call (standing rule) |
+| CS-L3 | A band's fight pool (`site_tables.band_pool`, `siteTables.test.ts`) also holds the stages before it and the world map's default table | S1 has no table of its own and S3's is the mainland's; the first band's skeletons and wolves come from S0 and the fields. A site may field the weaker kin of its band |
+| CS-L4 | Site 1's door is one stair cell at rel (23, -3), under the altar's east half; its arrival is the tomb's road end (22, -3); spot `a1_s_crypt` there | The act-1 pin (25, -4) is the tomb chest's cell, and the tomb's east flowers (24, -3) leave no free 2x2. The chest (25, -4) keeps its only talk cell (25, -3) |
+| CS-L5 | Site 2's ruin stands on the meadow under Pravoka's north cliffs at the head of Lantern Street (`a1/town_pravoka_row.py`, house at (13, 2)), not on the south lane | The cooper's lane has no free lot (the cooper's and the cottage's houses, the buttress, the fish market). The named entrance is `pravoka_row`; the site's arrival is `door`, as every house interior |
+| CS-L6 | The cove islet is 18 cells (rel x 51-55, y 6-9) stamped as kept act-1 template cells with a ring of kept open water and the causeway's three Water cells (`world_specs/a1.grids`) | Kept cells are copied as is, so the islet and the causeway's water are exact and the generator changes only 33 cells round them. Its walkable cells fall to act 1's map default (fields) table, so `coverage` holds. Side effect: 31 walkable cells of the Aldi spit south-west of it changed owner from FIRE to A1 (coverage a1 7,899 -> 7,930, fire 9,055 -> 9,024), so they roll the fields' table instead of FIRE's |
+| CS-L7 | The causeway needs no `fordExempt` entry (settled in CS-1-W, 7.2 item 6) | `gates_fords.py` reads the base ground, where the causeway's cells are Water; the patch's Bridge cells are never in it |
+| CS-L8 | A boulder beside the tower's door and one beside the cove mouth's door (`cs03_tower_stone`, `cs03_cove_stone`) | The two doors lie in chunks FIRE's raster shares, whose `warp_leaves` option wants one walkable non-warp neighbour per transition |
+| CS-L9 | Site maps place their AR props by `props_ar.place` in their own scripts, not through `props_ar_maps.DRESS` | One table per map in its own script; `arProps.test.ts`'s dressed-dungeon list is a fixed list of pass AR maps, left unchanged |
+| CS-L10 | `FieldFlags` (3.3, D-CS17) is deferred to CS-6 (M11) | CS-0 has no derived flag, so every reader already sees the right flags through `game.gameFlags` (patches and collision read it live). `FieldSites.ts` holds the lever outcome and the sequence progress; `ExplorationScene.ts` grew 3 lines (583 of 590) |
+| CS-L11 | S2' is implemented (every state with sequence progress is reloaded with none), but its RED fixture waits for M11 | No CS-0 counter can block a cell: a sequence's progress gates only its own flag, which is saved. The fixture lands with the tide and the timers |
+| CS-L12 | The `CS-W` row is one gate-table row over every `worldElements` patch, stages S1-S3 (the built sites' band); later waves widen its stages | The gate table is static; its `find` reads sites.yaml |
+| CS-L13 | `owned_files` moved from `world.py` to `world_source.py` | `world.py` must stay under 250 lines (questCeilings); the two new check lines and the sites step needed the room |
+| CS-L14 | A site's "last chest" is its final non-boss chest (on its deepest map), the boss chest the chest behind the boss | Plan 5 rule 2; `siteTreasure.test.ts` re-derives both in sites.yaml map order |
+| CS-L15 | Every boss is a cell-triggered scripted encounter on the one cell every path to its boss chest crosses (a passage, a gap, a plank bridge) | Classic bosses cannot be walked round; the solver reaches the boss flag there |
+| CS-L16 | A `setFlag` lever shows `onText` on its pull (else `text`); `MapSequence` gained `text`, the lines shown when it completes | Feedback for the lever and the plate; the plan names `onText` only for toggles |
+| CS-L17 | The compiler accepts M2's inspect keys (`map_checks.INSPECT_KEYS`) and passes `sequences` through (`build_hooks.passthrough`) | Needed by the site maps; the compiler closure changed, so the world compile repainted every chunk once |
+| CS-L18 | The tower uses the shared `tower_icon` (2x3) as its placeholder, not a 3x4 icon | The 3x4 `beacon_tower` is in the art pack (`~/temp/ff-game/cs1_art_pack/README.md`); the placement keeps room for it |
+| CS-L19 | `overworldLayout.test.ts` OW-2 (every act-1 world door has one walkable non-warp neighbour) covers act 1's own doors; the site doors keep the `sites` line's rules | The crypt stair stands in the tomb's three-cell nook between its road end and its flowers (both pins). The tower, the cove mouth and the den keep one way in anyway (a boulder or a bush beside the door) |
+| CS-L20 | The bestiary lists the site maps after the main game's (`bestiaryHabitats.habitatMapIds`) | The manifest is alphabetical and every site id starts `a1-`; an enemy's first habitat (its bestiary backdrop) stays the main game's place |
+| CS-L21 | Proof (c)'s DEADGATE check does not count a `worldElements` flag as dead | It is set inside its site map, which the verifier skips; the solver proves the lever reachable and the CS-W row proves the world with the flag set |
+
+| CS-L22 | An opened wall shows its faces: `SiteFloor` adds to every floor-opening patch a companion `<id>_face` patch on the same flag, the wall tops `faces(2)` would turn to faces on the opened grid, drawn `F` and solid as before (`tests/data/siteOpenings.test.ts`) | User playtest 2026-12-05: "the wall opens but the side wall doesn't display, so it just looks like a hole" |
+| CS-L23 | The four A1 site bosses are site-boss records (`baseEnemy`, D-CS8's template; `bossOf` until CS-L29): Grave Warden (mummy, hp 600, attack 25), Fever Wight (wight, 650 / 26), Deserter Mate (buccaneer, pirate since CS-L30; 600 / 25), Grey Alpha (gr_wolf, 580 / 24), each with two escorts. A seeded sim (400 seeds, the w_s3 kit, 3 potions) gives 86-92 % at level 6 sensible, 58-68 % at level 5 | User ruling 2026-12-05 |
+| CS-L24 | Every grave prop of a site map answers: `SiteFloor.GRAVES` gives the pack's sarcophagus, the AR stone coffin and sealed coffin one shared line per kind on the prop's foot; a grave with its own inspect cell keeps it (`siteGraves.test.ts`). The non-site maps' coffins (Marsh Cave B1-B3, Cavern of Earth B4, the Temple of the Past 1, 3, 5) have no inspect text and Melmond's 3 crosses none; Elfheim's 6 graves have their own. They are left as they are (reported) | User playtest 2026-12-05 |
+| CS-L25 | Every lever, loose stone and plate of a site map is drawn (on or beside an object; a plate on its own ground or object) and has a hint within 6 cells (`siteMechanicsVisible.test.ts`). Rotting Row's ground floor is a ruined town house (the interior kit's rotten floorboards and plaster, the hearth, tables, a bed, the counting-room desk), its cellar stays a dungeon; its fights are kept (vermin and the restless dead in a ruin) | User playtest 2026-12-05 (site 2) |
+| CS-L26 | Site 3: the tower's stair leads to a quiet sea-grotto ledge (`a1-lighthouse-grotto`) over the cove's water, the cove's keepers' stair has fallen in, and the cove is entered only from the islet. The solver re-enters a site at any of its doors whose `reachNeeds` the state holds after a way out (sound by the `sites` line's one-component rule) | Coordinator design ruling 2026-12-05 ("the causeway must not be bypassed") |
+| CS-L27 | A flame light may carry `requiredFlag` (it burns only while set; `FieldAmbient.setFlagSource`, `ambient_flame.py`): the beacon's lamp in the lamp room and the glow on the tower's icon. The lamp is drawn cold until `CS03_BEACON` (the pack's unlit / lit lamp, a patch on the flag) | User playtest 2026-12-05 (site 3) |
+| CS-L28 | The CS-1 art pack (the user's 23 ChatGPT renders, 2026-12-05) is the approved art: `gen/user_art/cs1/` (recipe: file, sha256, cells, pad), cut by `gen/cs1_art_cut.py` (`--check`) into `gen/approved/town/cs1_sites` (exact-magenta key, binary alpha, 15-bit colour). The ruined house is padded 24 px each side (6x4 cells) so its door sits on a cell. State pairs are patches on their flags: levers up / down, slabs closed / open (on the uncovered face), plate raised / sunk, false wall cracked / open, lamp unlit / lit, tower unlit / lit | User delivery 2026-12-05 |
+| CS-L29 | The site bosses are their own bestiary entries: `bossOf` is renamed `baseEnemy` (the FF1 enemy a boss is a variant of and whose art it wears for now), each boss has `num` 129-132 in site order (`enemyRosterValidation`: a `baseEnemy` record needs a num from 129 to 999, every other num stays 1-128), and the bestiary lists it after 128 Chaos with its own deep link (`?bestiary=grave_warden`) and SEEN flag; the title total is 132 (`siteBosses.test.ts`, `bestiaryModel.test.ts`, `ff1Manifest.test.ts`). The distinct look is CS-L30 | User ruling 2026-12-06 |
+| CS-L30 | The site-boss look is option A+C (the user's pick from the review sheet `~/temp/ff-game/cs1/boss_look/`, 2026-12-06): a `monsters.yaml` palette variant of the base's sprite per boss (sprite = the boss id) at about 1.2x the base's display scale, with despur and a Scale2x texture (the EF rule). Grave Warden: the mummy's tan wrappings (5 steps) and their two dark bands to grave-moss green, 2.95 (1.18x). Fever Wight: the wight's brown tabard (3 steps) to a sickly yellow-green, 2.4 (1.2x). Deserter Mate: a variant of the pirate (user ruling 2026-12-06, so he reads as the first mate over his two pirate escorts; `baseEnemy: pirate`, the buccaneer-based variant removed before it shipped): the pirate's crimson coat ramp (3 steps) to a near-black officer's coat with the gold trim kept, 2.4 (1.2x, `edges` kept). Grey Alpha: the gr_wolf's black fur to a 5-step silver ramp (the purple rim, three greys, the brown highlight), 2.95 (1.18x). Exactly 3 would leave the tier layout rule, so the 2.5 bases go to 2.95. The atlas grows by 2 pages (35, 23 extra; `MAX_EXTRA_PAGES` 22 -> 23, GPU worst unchanged at 93.0 MB); each boss fight with its two escorts passes `formationFits` (`siteBossLook.test.ts`). The boss and its base lay out in different tiers, so a mixed fight puts them in separate columns | User ruling 2026-12-06 |
+
+### Site quality checklist (user playtest 2026-12-05)
+
+Every A1 site audited against the user's playtest rules after the CS-1 fix round. The rules: **Q1** an opening looks
+like a passage (its faces drawn); **Q2** every mechanic is drawn and its state change is drawn; **Q3** a hint stands
+within a few cells of the first mechanic, and a town NPC or sign points to a route that starts outside the site;
+**Q4** every mechanic is needed (no bypass); **Q5** a boss message announces a real boss record; **Q6** the materials
+fit the place; **Q7** every grave answers when inspected; **Q8** the flavour text tells the site's story; **Q9** a
+fresh-save walkthrough in the browser from the town or world door to the boss and out works with no site flag preset
+by the scenario, and EXIT, save and load work inside; **Q10** (user ruling 2026-12-06) the boss looks like a boss: its own
+numbered bestiary entry (129 onward, `baseEnemy` for art reuse), the A+C look (one or two ramps recoloured, 15-bit, about
+1.2x scale; no aura, no full-body tint), and its escorts read as visibly lesser than it. Screenshots:
+`~/temp/ff-game/cs1/fix/<site>/` (Q10: `~/temp/ff-game/cs1/boss_look/final/`).
+
+| Rule | cs01 Erdrick's Crypt | cs02 Rotting Row | cs03 Beacon Tower and Smugglers' Cove | cs04 Howling Hollow |
+|------|------|------|------|------|
+| Q1 | fixed: the two slabs and the plate's passage open onto drawn faces (`<id>_face`, CS-L22) | fixed: the false wall opens onto its face and the pack's open wall art | pass: the causeway is drawn tiles on water; no wall opening | pass: the pits are drawn holes; no wall opening |
+| Q2 | fixed: levers up / down, eye and lion slabs closed / open, plate raised / sunk (pack art, patches on the flags) | fixed: both loose stones drawn cracked (the pack's false wall), open after | fixed: the lamp cold / burning with its flame light, the world tower dark / lit with a glow, the causeway absent / drawn | pass: pits and the fox run drawn; no switch |
+| Q3 | fixed: hint inspects beside lever A (10, 5) and lever B (32, 5) and by the plate; the crypt stair is a visible world door by Erdrick's tomb (no town clue needed) | fixed: hints at (3, 4) and on the stone's wall (11, 8); the site is a town door in Pravoka | fixed: the lamp room's keeper's log (21, 14); Pravoka's lamplighter (Old Wick) and net-mender (Netta), after `BIKKE_DEFEATED`; the sign at the tower door | pass: the pit's look line (18, 9) and the fox run's (3, 21); the den is a visible world door |
+| Q4 | pass: the solver's S4 probe needs each lever and the plate | pass: the solver needs the false wall | fixed: the tower stair reaches only the grotto ledge and the cove's keepers' stair has fallen in, so the causeway (the beacon) is the only way in (CS-L26) | pass, note: the fox run's loop is a convenience back to the mouth; the pits are the only way into B1 |
+| Q5 | fixed: the Grave Warden (`grave_warden`, mummy) with two zombies | fixed: the Fever Wight (`fever_wight`, wight) with two skeletons | fixed: the Deserter Mate (`deserter_mate`, a pirate variant since CS-L30) with two pirates | fixed: the Grey Alpha (`grey_alpha`, gr_wolf) with two wolves |
+| Q6 | fixed: the pack's sarcophagi replace the stone coffins; crypt stone | fixed: the ground floor is a ruined town house (rotten boards, plaster, hearth, tables, bed, desk; the pack's ruined house in Pravoka); the cellar stays a dungeon, its fights kept | fixed: the cove's smugglers' crates, rum kegs and net coils; the grotto is wet rock | fixed: the pack's den mouth and hanging bones |
+| Q7 | fixed: all 12 graves answer (8 on B1, one the bard's own; 4 on B2); 0 cells skipped | pass: no graves | pass: no graves | pass: no graves |
+| Q8 | fixed: the bard's grave names the singer of Erdrick's tale | pass: the ledgers and the hearth tell the fever's story | fixed: the fallen keepers' stair, the grotto's view of the islet, the keeper's log | pass |
+| Q9 | pass: world door -> two levers -> B2 -> plate -> Grave Warden -> chest -> out; EXIT, save, load OK | pass: Pravoka's door -> loose stone -> B1 -> Fever Wight -> chest -> back up -> out; EXIT (to Pravoka), save, load OK | pass: Pravoka (both NPCs) -> world (no causeway) -> sign -> tower -> grotto -> 3F lamp -> world (lit tower, causeway) -> islet -> cove B1, B2 -> Deserter Mate -> chest -> out on the islet; EXIT from B2 and 3F, save, load OK | pass: world door -> fox run (loops back) -> north den -> pit drop -> B1 -> Grey Alpha -> chest -> root ramp to the ledge -> out; EXIT, save, load OK |
+| Q10 | fixed: 129 Grave Warden, moss-green wrappings at 2.95 over two plain zombies (7ec1a5e7, a9a10673) | fixed: 130 Fever Wight, sickly yellow-green tabard at 2.4 over two skeletons (7ec1a5e7, a9a10673) | fixed: 131 Deserter Mate, a pirate variant in a near-black officer's coat with gold trim at 2.4 over two crimson-coated pirates (7ec1a5e7, a9a10673, 44659a84) | fixed: 132 Grey Alpha, 5-step silver fur at 2.95 over two plain wolves (7ec1a5e7, a9a10673) |
+
+### CS-0/CS-1 result
+
+- Sites 1-4 built: 11 maps, 24 chests (6, 5, 7, 6), four world doors and one town door; `npm run sites`: every site
+  OK (4,029, 3,060, 7,428 and 2,224 states).
+- World: land 33,005 -> 33,017 (the islet); every `world.py` line OK, `sites` and `sites_basins` included; the
+  compile (the compiler closure changed: every chunk repainted, 10 chunk files changed) is deterministic
+  (`--check-determinism --changed` fell back to the full check: 11 min 42 s) and the Mode 7 atlas too.
+- Verifier: `npm run quest -- --strict` OK in 2 min 49 s; proof (c) 894,638 states (mainline 894,110: +528, the
+  islet's own walking component and its airship landing, as 4.2 item 4 predicts for wave 1). `npm run travel` 80 rows
+  in window; `npm run grind-fit -- --check docs/steps_ff1_base.json` OK (sites are off the witness path).
+- `npm run quest -- --strict --mutate --jobs 4`: OK, 125 jobs on 4 workers, wall 2,094 s (37 min 54 s, shared with
+  the determinism check), cache stored 82a6a10eb3f1; the `CS-W` row (the causeway forced on) holds: no proof changes.
+- `npm run build` and `npm run test:fast` (576 files, 13,795 tests) pass.
+
+### CS-1 fix result (user playtest 2026-12-05)
+
+- Fixes CS-L22 .. CS-L30 and the site quality checklist above; every Q1-Q10 row passes or is fixed. Every later wave
+  (CS-2 .. CS-7) is accepted against the same Q1-Q10 checklist, one audit table per wave.
+- `npm run sites`: every site OK (4,029, 3,040, 5,098 and 2,222 states; site 3 now 6 maps, 2 doors).
+- `world.py`: every line OK (`sites`, `sites_basins` included); the world compile, `--check-determinism --changed
+  overworld` (fell back to the full check: the compiler digest changed) and the Mode 7 atlas are deterministic; the
+  12 site maps and Pravoka are deterministic and every layout script leaves `assets-src/maps` unchanged.
+- `npm run quest -- --strict` OK in 3 min 3 s, proof (c) 894,638 states (unchanged). `--strict --mutate --jobs 4` OK: 127 jobs on 4 workers, wall 2,134 s, cache stored 316354b30176; the three `CS-W` rows (causeway, lit tower, its middle row forced on) hold.
+- `npm run travel` 80 rows in window; `grind-fit --check` OK; `npm run build`; `npm run test:fast` 581 files,
+  13,879 tests; `gen/cs1_art_cut.py --check` and the gen selftests (the style lock re-cuts the pack) OK.
+- Boss sim (400 seeds, the w_s3 kit, 3 potions, sensible play): Grave Warden 89.8 / 64.3 / 31.5 % at L6 / 5 / 4,
+  Fever Wight 91.5 / 58.5 / 28.0, Deserter Mate 91.3 / 58.0 / 34.8, Grey Alpha 86.0 / 68.0 / 41.3 (careless play
+  at L6: 45-62 %).

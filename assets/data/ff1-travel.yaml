@@ -257,6 +257,19 @@ exempt:
 - id: cardia_deep
   maps: [cardia-deep]
   why: pass CD village (D-S9)
+# pass CS (docs/CLASSIC_SITES_PLAN.md 8): the Classic sites, optional dungeons FF1 does not have
+- id: cs01
+  maps: [a1-erdrick-crypt-b1, a1-erdrick-crypt-b2]
+  why: CS site cs01
+- id: cs02
+  maps: [a1-rotting-row, a1-rotting-row-b1]
+  why: CS site cs02
+- id: cs03
+  maps: [a1-lighthouse-1f, a1-lighthouse-2f, a1-lighthouse-3f, a1-lighthouse-grotto, a1-cove-b1, a1-cove-b2]
+  why: CS site cs03
+- id: cs04
+  maps: [a1-howling-hollow, a1-howling-hollow-b1]
+  why: CS site cs04
 chances:
   world: {walking: 10, canoe: 10, ship: 6}    # ship: FF1's 3 doubled (PT3 R5, user ruling 2026-11-30)
   maps: {cardia-deep: 8, cavern-earth-b1: 8, cavern-earth-b2: 8, cavern-earth-b3: 8, cavern-earth-b4: 8, cavern-earth-b5: 8,
@@ -265,5 +278,7 @@ chances:
     marsh-cave-b3: 8, matoya-cave: 0, mirage-1f: 8, mirage-2f: 8, mirage-3f: 8, past-chaos: 0, past-temple-1: 9, past-temple-2: 10,
     past-temple-3: 11, past-temple-4: 12, past-temple-5: 8, sage-cave: 0, sea-shrine-b1: 0, sea-shrine-b2: 8, sea-shrine-b3: 8,
     sea-shrine-b4: 8, sea-shrine-b5: 8, sky-castle-1f: 8, sky-castle-2f: 8, sky-castle-3f: 8, sky-castle-4f: 8, sky-castle-5f: 24,
-    temple-of-fiends: 8, waterfall-cave: 8, western-keep-1f: 0, western-keep-2f: 0}
+    temple-of-fiends: 8, waterfall-cave: 8, western-keep-1f: 0, western-keep-2f: 0,
+    a1-erdrick-crypt-b1: 8, a1-erdrick-crypt-b2: 8, a1-rotting-row: 8, a1-rotting-row-b1: 8, a1-lighthouse-1f: 8,
+    a1-lighthouse-2f: 8, a1-lighthouse-3f: 8, a1-lighthouse-grotto: 0, a1-cove-b1: 8, a1-cove-b2: 8, a1-howling-hollow: 8, a1-howling-hollow-b1: 8}
   enforce: true    # S1-5

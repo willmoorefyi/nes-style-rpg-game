@@ -28,27 +28,30 @@ afterEach(() => { vi.restoreAllMocks(); });
 
 describe('bestiary model: order and numbering', () => {
   it('lists every enemy by its spec number (ROSTER_PLAN 7.3), 001 Goblin ... 049 Rime Sovereign, 066 Red Dragon', () => {
-    // CHAOS_FORMS_PLAN R11: the boss form records (`formOf`, no num) are not top-level entries
+    // CHAOS_FORMS_PLAN R11: the boss form records (`formOf`, no num) are not top-level entries; pass CS's site bosses are
     expect(entries.map((e) => e.id)).toEqual(enemies.filter((e) => !e.formOf).sort((a, b) => a.num! - b.num!).map((e) => e.id));
     expect(enemies.filter((e) => e.formOf).map((e) => e.id)).toEqual(['chaos_orrery', 'chaos_horizon', 'chaos_horizon_core']);
     expect(entries[0].label).toBe('001 Goblin');
     expect(byId('lich').label).toBe('049 Rime Sovereign');
     expect(byId('dragon').label).toBe('066 Red Dragon');
     expect(byId('lich_2').label).toBe('124 Rime Sovereign II');
-    expect(entries[entries.length - 1].label).toBe('128 Chaos');
-    // 1-128 are all listed (the classic pass filled 051 Piranha), so the list place equals num everywhere
-    expect(titleCount(byId('garland'), entries.length, data)).toBe('012 Garland  12/128');
-    expect(titleCount(byId('lich'), entries.length, data)).toBe('049 Rime Sovereign  49/128');
+    expect(byId('chaos').label).toBe('128 Chaos');
+    // pass CS (user ruling 2026-12-06): the site bosses follow Chaos as their own entries, in site order
+    expect(entries.slice(128).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha']);
+    // 1-132 are all listed (the classic pass filled 051 Piranha), so the list place equals num everywhere
+    expect(titleCount(byId('garland'), entries.length, data)).toBe('012 Garland  12/132');
+    expect(titleCount(byId('lich'), entries.length, data)).toBe('049 Rime Sovereign  49/132');
+    expect(titleCount(byId('grave_warden'), entries.length, data)).toBe('129 Grave Warden  129/132');
   });
 
-  it('the real numbering: every num from 001 to 128 exactly once, in order (the classic pass closed the 051 gap)', () => {
+  it('the real numbering: every num from 001 to 132 exactly once, in order (FF1 128, then the site bosses)', () => {
     const nums = entries.map((e) => Number(e.label.slice(0, 3)));
-    expect(nums).toEqual(Array.from({ length: 128 }, (_, i) => i + 1));
+    expect(nums).toEqual(Array.from({ length: 132 }, (_, i) => i + 1));
     for (const e of entries) expect(e.label, e.id).toBe(`${String(e.enemy.num).padStart(3, '0')} ${e.enemy.name}`);
     // 050 Ankheg is followed by 051 Piranha (the silver kin, the user's render), then 052 Red Piranha
     const ankheg = entries.findIndex((e) => e.id === 'ankheg');
     expect(entries[ankheg + 1].label).toBe('051 Piranha');
-    expect(titleCount(entries[ankheg + 1], entries.length, data)).toBe('051 Piranha  51/128');
+    expect(titleCount(entries[ankheg + 1], entries.length, data)).toBe('051 Piranha  51/132');
     expect(entries[ankheg + 2].label).toBe('052 Red Piranha');
   });
 
