@@ -28,11 +28,17 @@ describe('sites.yaml (G1, D-CS3)', () => {
     bad.sites[0].needs = ['CS03_BEACON'];
     expect(() => validateSitesData(bad)).toThrow(/another site's flags/);
     const twice = structuredClone(base);
-    (twice.sites[1].maps as unknown[]).push({ id: 'a1-erdrick-crypt-b1', band: 'B1' });
+    (twice.sites[1].maps as unknown[]).push({ id: 'a1-erdrick-crypt-b1', band: 'B1', place: 'crypt' });
     expect(() => validateSitesData(twice)).toThrow(/listed twice/);
     const id = structuredClone(base);
     id.sites[0].id = 'site1';
     expect(() => validateSitesData(id)).toThrow(/cs<nn>/);
+    const place = structuredClone(base);
+    delete (place.sites[0].maps as Record<string, unknown>[])[0].place;
+    expect(() => validateSitesData(place)).toThrow(/place type/);                  // CS-1L (L10)
+    const clue = structuredClone(base);
+    clue.sites[2].clues = [{ map: 'pravoka', says: 'beacon' }];
+    expect(() => validateSitesData(clue)).toThrow(/npc or near/);                  // CS-1L (L5)
   });
 
   it('D-CS2: no site map id matches a stage or town glob of quest.yaml', () => {

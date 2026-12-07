@@ -1,0 +1,106 @@
+/**
+ * CS-1L, lesson L3 (docs/CLASSIC_SITES_PLAN.md 18): gates are real gates. For every flag a site mechanic sets (a
+ * lever's `setFlag` or `toggleFlag`, a plate's or an ordered sequence's `flag`) the solver compares the search with
+ * the flag held off (`forbid`) against the full search, and fails (check S6):
+ *
+ * - **gates nothing**: holding the flag off loses no chest, boss, anchor or way out, and no cell beyond the gate's
+ *   own cells;
+ * - **bypassed**: one of the flag's gates still has every reachable side reachable with the flag held off. A gate is
+ *   a group of cells (4-connected) that the flag makes walkable (a patch, a key-item gate on the flag) or a
+ *   transition that needs the flag, and its sides are its walkable neighbours outside the group; a door whose
+ *   `reachNeeds` holds the flag is a gate whose far side is its arrival.
+ *
+ * A flag listed in the site's `shortcuts` gates nothing by design and is not checked.
+ */
+import { canEnter, type FieldState } from '../systems/fieldRules.js';
+import { SITE_FLAG } from '../core/GameFlags.js';
+import type { MapData } from '../types/index.js';
+import { DIRS, doorStarts, SiteGraph, type SiteSolverInput } from './siteGraph.js';
+
+/** The flags the site's mechanics set (levers, toggles, plates and sequences). */
+export function mechanicFlags(maps: ReadonlyMap<string, MapData>): string[] {
+  const out = new Set<string>();
+  for (const m of maps.values()) {
+    for (const c of m.inspect ?? []) for (const f of [c.setFlag, c.toggleFlag]) if (f && SITE_FLAG.test(f)) out.add(f);
+    for (const s of m.sequences ?? []) if (SITE_FLAG.test(s.flag)) out.add(s.flag);
+  }
+  return [...out].sort();
+}
+
+const cellKey = (map: string, x: number, y: number): string => `${map}:${x},${y}`;
+
+/** The cells of `map` that `flag` opens: enterable on foot with it, not without (the other flags as `held`). */
+function openedCells(map: MapData, flag: string, held: ReadonlySet<string>, items: ReadonlySet<string>): Array<[number, number]> {
+  const state = (flags: Set<string>): FieldState => ({ flags, items, mode: 'walking', vehicles: [] });
+  const on = state(new Set([...held, flag]));
+  const off = state(new Set([...held].filter((f) => f !== flag)));
+  const cand = new Map<string, [number, number]>();
+  for (const p of map.patches ?? []) if (p.flag === flag) for (const [x, y] of p.cells) cand.set(`${x},${y}`, [x, y]);
+  for (const g of map.keyItemGates ?? []) {
+    if (g.requiredFlag === flag || (g.requiredFlags ?? []).includes(flag)) cand.set(`${g.x},${g.y}`, [g.x, g.y]);
+  }
+  return [...cand.values()].filter(([x, y]) => canEnter(map, { x, y }, 'walking', on) && !canEnter(map, { x, y }, 'walking', off));
+}
+
+/** 4-connected groups of cells. */
+function groups(cells: Array<[number, number]>): Array<Array<[number, number]>> {
+  const left = new Map(cells.map((c) => [`${c[0]},${c[1]}`, c]));
+  const out: Array<Array<[number, number]>> = [];
+  for (const [k, c] of [...left]) {
+    if (!left.has(k)) continue;
+    left.delete(k);
+    const g: Array<[number, number]> = [c];
+    for (let i = 0; i < g.length; i++) {
+      for (const [dx, dy] of DIRS) {
+        const nk = `${g[i][0] + dx},${g[i][1] + dy}`;
+        const n = left.get(nk);
+        if (n) { left.delete(nk); g.push(n); }
+      }
+    }
+    out.push(g);
+  }
+  return out;
+}
+
+/** S6 for one site: the failures (empty when every mechanic's flag is a real gate). */
+export function s6(input: SiteSolverInput, full: SiteGraph): string[] {
+  const out: string[] = [];
+  const shortcuts = new Set(input.site.shortcuts ?? []);
+  const onCells = full.cells();
+  const starts = doorStarts(input);
+  const allFlags = new Set([...input.flags, ...mechanicFlags(input.maps)]);
+  for (const f of mechanicFlags(input.maps)) {
+    if (shortcuts.has(f)) continue;
+    const probe = new SiteGraph({ ...input, forbid: new Set([f]) });
+    probe.explore(starts.flatMap((d) => (d.state && !d.state.flags.includes(f) ? [d.state] : [])));
+    const offCells = probe.cells();
+    const gates: Array<{ name: string; cells: Set<string>; sides: string[] }> = [];
+    for (const m of input.maps.values()) {
+      for (const g of groups(openedCells(m, f, allFlags, new Set(input.items)))) {
+        const own = new Set(g.map(([x, y]) => cellKey(m.id, x, y)));
+        const sides = g.flatMap(([x, y]) => DIRS.map(([dx, dy]) => cellKey(m.id, x + dx, y + dy))).filter((c) => !own.has(c) && onCells.has(c));
+        gates.push({ name: `${m.id} (${g[0][0]},${g[0][1]})`, cells: own, sides: [...new Set(sides)] });
+      }
+      for (const t of m.transitions) {
+        if (t.requiredFlag !== f && !(t.requiredFlags ?? []).includes(f)) continue;
+        const sides = DIRS.map(([dx, dy]) => cellKey(m.id, t.x + dx, t.y + dy)).filter((c) => onCells.has(c));
+        gates.push({ name: `${m.id} transition (${t.x},${t.y})`, cells: new Set([cellKey(m.id, t.x, t.y)]), sides });
+      }
+    }
+    input.site.doors.forEach((d) => {
+      const e = input.maps.get(d.target)?.entrances?.[d.targetEntrance];
+      if (e && (d.reachNeeds ?? []).includes(f)) gates.push({ name: `door ${d.map}:${d.entrance}`, cells: new Set(), sides: [cellKey(d.target, e[0], e[1])] });
+    });
+    const gateCells = new Set(gates.flatMap((g) => [...g.cells]));
+    const lostCells = [...onCells].filter((c) => !offCells.has(c) && !gateCells.has(c));
+    const lostTargets = [...full.reached].filter((t) => !probe.reached.has(t));
+    if (!lostCells.length && !lostTargets.length) {
+      out.push(`${f} gates nothing (no cell, chest, boss or way out is lost with it held off)`);
+      continue;
+    }
+    for (const g of gates) {
+      if (g.sides.length && g.sides.every((c) => offCells.has(c))) out.push(`${f}: the gate at ${g.name} is bypassed (every side is reached with ${f} held off)`);
+    }
+  }
+  return out;
+}

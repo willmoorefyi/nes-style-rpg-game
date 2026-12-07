@@ -108,6 +108,7 @@ function site(path: string, v: unknown, nums: Set<number>): SiteData {
     const mo = object(`${path}.maps[${j}]`, m);
     if (typeof mo.id !== 'string' || !MAP_ID.test(mo.id)) throw new ValidationError(`${path}.maps[${j}].id: expected <rp>-<slug>`);
     if (typeof mo.band !== 'string') throw new ValidationError(`${path}.maps[${j}].band: expected string`);
+    if (typeof mo.place !== 'string' || !/^[a-z_]+$/.test(mo.place)) throw new ValidationError(`${path}.maps[${j}].place: expected a place type`);
   });
   if (!Array.isArray(o.doors) || o.doors.length === 0) throw new ValidationError(`${path}.doors: expected at least one door`);
   o.doors.forEach((d: unknown, j) => door(`${path}.doors[${j}]`, d));
@@ -124,6 +125,13 @@ function site(path: string, v: unknown, nums: Set<number>): SiteData {
   const bad = flags.filter((f) => SITE_FLAG.test(f) && !own(f));
   if (bad.length) throw new ValidationError(`${path}: another site's flags ${bad.join(', ')} (D-CS21)`);
   if (!isInt(o.chests) || o.chests < 0) throw new ValidationError(`${path}.chests: expected a count`);
+  for (const [j, c] of (Array.isArray(o.clues) ? o.clues : o.clues === undefined ? [] : [null]).entries()) {
+    const co = object(`${path}.clues[${j}]`, c);
+    if (typeof co.map !== 'string' || typeof co.says !== 'string' || (typeof co.npc === 'string') === (typeof co.near === 'string')) {
+      throw new ValidationError(`${path}.clues[${j}]: expected {map, npc or near, says, from?}`);
+    }
+    strings(`${path}.clues[${j}].from`, co.from ?? []);
+  }
   return o as unknown as SiteData;
 }
 

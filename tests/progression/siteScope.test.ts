@@ -47,7 +47,7 @@ describe('site maps are outside the verifier (4.1)', () => {
     const base = buildQuestWorld({ ...input, maps, sites: { sites: [] } });
     const fake: MapData = { ...world.siteMaps.get('a1-erdrick-crypt-b1')!, id: 'a1-test-site' };
     const added = buildQuestWorld({ ...input, maps: [...maps, fake], sites: { sites: [{ ...world.sites.sites[0], id: 'cs99', number: 99,
-      maps: [{ id: 'a1-test-site', band: 'B1' }] }] } });
+      maps: [{ id: 'a1-test-site', band: 'B1', place: 'crypt' }] }] } });
     const ids = (w: QuestWorld): string[] => buildCatalog(w).events.map((e) => e.id).sort();
     expect(ids(added)).toEqual(ids(base));
   });

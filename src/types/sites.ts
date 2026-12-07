@@ -53,6 +53,9 @@ export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requi
 export interface SiteMap {
   id: string;
   band: string;
+  /** CS-1L (L10): the place type (crypt, house, cellar, tower, sea_cave, den, ...); its materials and props come from
+   *  that type's list (`layouts/sites/site_places.json`, siteMaterials.test.ts). */
+  place: string;
 }
 
 /** A door into a site: a world transition (`kind: world`, on `overworld`) or a town one (`kind: town`). */
@@ -86,6 +89,17 @@ export interface SiteTableException {
   reason: string;
 }
 
+/** CS-1L (L5): a clue to a site whose route starts outside it (a world element): an NPC's line (`npc`, an id on
+ *  `map`) or an inspect cell (a sign) within 3 cells of the spot or entrance `near`, whose text names `says` while
+ *  the band's start flags and `from` are held and the site's own flags are not. */
+export interface SiteClue {
+  map: string;
+  npc?: string;
+  near?: string;
+  from?: string[];
+  says: string;
+}
+
 export interface SiteData {
   id: string;
   number: number;
@@ -103,6 +117,8 @@ export interface SiteData {
   /** The named Remix anchor entrances (`cs<nn>_anchor_<role>`, D-CS11), each on one of the site's maps. */
   anchors?: string[];
   tableExceptions?: SiteTableException[];
+  /** CS-1L (L5): the clues outside the site (required when it has world elements). */
+  clues?: SiteClue[];
 }
 
 /** A treasure and fight band (plan 5): its stages and caps. */
