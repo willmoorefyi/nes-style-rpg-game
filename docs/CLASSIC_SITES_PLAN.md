@@ -922,6 +922,14 @@ review: the face's courses do not repeat every 48 px (edge-profile correlation 0
 poorly (face row 7 against row 56, 3.8, wanted 1.5), so a 1-row face shows a visible step; the face's outer two columns
 are 11 luma off its mean (the band rule wants 6), though its wrap seam passes.
 
+The second set, the grove's (`02_grove`, with water), dresses the Moonwell grove (`elf-moonwell`): ceiling, face, the
+grass floor (`-`), the flagstone ground 2 (`_`), the pool and its rubble decals. Its record: set palette 32, wrap seams
+x / y ceiling 0.98 / 0.48, face 0.79, floor 1.19 / 1.16, ground 2 0.63 / 0.94, water 1.05 / 0.30 (no repair). Logged
+lift: the water was near black (5 colours) and read as a hole beside the code shore on the review sheet, so the import
+multiplies its colours by 1.5 (recipe `value: {water: 1.5}`, recorded in the sheet's json). Misfits for the review: the
+face's courses do not repeat every 48 px (correlation -0.51) and its 1-row cut joins poorly (3.2); the face's and the
+ceiling's outer columns are 19 and 11 luma off their means (the band rule wants 6), their wrap seams pass.
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below

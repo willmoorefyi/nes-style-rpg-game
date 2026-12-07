@@ -4741,6 +4741,28 @@
   items: { lute: 1, potion: 8, antidote: 3 }
   gold: 1500
   enemies: []
+- id: cs_06_stream
+  name: CS-2 site 6 - the Moonwell grove at the stream (its matched texture set; the code shore)
+  mode: field
+  map: elf-moonwell
+  spawn: [25, 24]
+  facing: up
+  flags: *cs2_b2_flags
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs_06_ring
+  name: CS-2 site 6 - the Moonwell grove's ring (its matched texture set)
+  mode: field
+  map: elf-moonwell
+  spawn: [25, 11]
+  facing: up
+  flags: *cs2_b2_flags
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
 - id: cs0_moonstones
   name: CS-2 M3 - the ordered stones (the Moon Ring's gap; dark, crescent, half, gibbous, full)
   mode: field

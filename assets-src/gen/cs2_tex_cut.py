@@ -12,7 +12,9 @@ grid). The ceiling and the face are one drawn block, cut as 192 x 288 and split,
 to the ceiling. Textures: a magenta px is a defect, filled by its neighbours. Overlays (the rubble): opaque where at
 least half the render px are not magenta, despilled. Then 15-bit colour, the whole set quantised to 32 colours and each
 piece to 16, single px despeckled (wrapping on the tiling axes), each tiling axis's wrap seam measured and repaired
-when over 1.25 (x only; a face is never repaired on y), and the join checks of 6.4 recorded. Textures go in as sheet
+when over 1.25 (x only; a face is never repaired on y), and the join checks of 6.4 recorded. A set's recipe
+`value: {piece: f}` multiplies a piece's colours by f before the 15-bit snap (logged in the sheet's json): the grove's
+near-black pool read as a hole beside the code shore (the coordinator's rule 2026-12-07). Textures go in as sheet
 `materials` (`cs2t_<place>_<piece>`), the rubble decals as cells (`cs2t_<place>_rubble_a_0_0` ...); a set is one band
 of the sheet (a cell row, then its textures side by side), so a later set adds a band.
 """
@@ -82,6 +84,9 @@ def cut_set(rec: dict) -> tuple[dict[str, np.ndarray], dict]:
             a = O.majority(rgb, ext, p["size"])
             info["pieces"][n] = {"extent": [round(v, 1) for v in ext], "method": "majority"}
         out[n] = a
+    for n, f in (rec.get("value") or {}).items():           # a logged lift (a piece too dark for its role)
+        out[n][..., :3] = np.clip(out[n][..., :3].astype(np.float64) * f, 0, 255).astype(np.uint8)
+        info["pieces"][n]["value"] = f
     for n, a in out.items():
         a[..., :3] = O.snap15(a[..., :3])
         if by[n]["role"] == "texture":

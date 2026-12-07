@@ -10,6 +10,16 @@
   [],
   [],
   [],
+  [],
+  [
+   "cs2t_grove_rubble_a_0_0",
+   "cs2t_grove_rubble_b_0_0",
+   "cs2t_grove_rubble_c_0_0",
+   "cs2t_grove_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
   []
  ],
  "kit": "town",
@@ -35,6 +45,36 @@
   "cs2t_barrow_ground2": [
    576,
    48,
+   192,
+   192
+  ],
+  "cs2t_grove_ceiling": [
+   0,
+   288,
+   192,
+   192
+  ],
+  "cs2t_grove_face": [
+   192,
+   288,
+   192,
+   96
+  ],
+  "cs2t_grove_floor": [
+   384,
+   288,
+   192,
+   192
+  ],
+  "cs2t_grove_ground2": [
+   576,
+   288,
+   192,
+   192
+  ],
+  "cs2t_grove_water": [
+   768,
+   288,
    192,
    192
   ]
@@ -150,6 +190,137 @@
    "place": "barrow",
    "scale": 1.0,
    "sha256": "f19e6e6a5e4f3b3d2acf99dff281b631386bd1e55c1914e6d1d9ed929d6f88f2",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "02_grove": {
+   "checks": {
+    "ceiling0_face0": 0.024,
+    "ceiling191_face0": 0.286,
+    "courses_corr": -0.506,
+    "face7_face56": 3.194,
+    "face_ceiling_shared": 15,
+    "floor_ground2_dluma": 18.16
+   },
+   "date": "2026-12-07",
+   "file": "02_grove.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 11.24,
+     "band_y": 8.06,
+     "colours": 16,
+     "despeckled": 21,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.993,
+     "seam_y": 0.449
+    },
+    "face": {
+     "band_x": 18.75,
+     "colours": 16,
+     "despeckled": 7,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.803
+    },
+    "floor": {
+     "band_x": 3.99,
+     "band_y": 2.86,
+     "colours": 16,
+     "despeckled": 108,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.137,
+     "seam_y": 1.074
+    },
+    "ground2": {
+     "band_x": 4.82,
+     "band_y": 1.42,
+     "colours": 11,
+     "despeckled": 213,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.448,
+     "seam_y": 0.671
+    },
+    "rubble_a": {
+     "despeckled": 1,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 3,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 0.29,
+     "band_y": 3.22,
+     "colours": 5,
+     "despeckled": 2,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.048,
+     "seam_y": 0.301,
+     "value": 1.5
+    }
+   },
+   "place": "grove",
+   "scale": 1.0,
+   "sha256": "60bb6d16717117e46c81c6e24655176e7389f7cf50c7cdef96d04b1be224b313",
    "source_size": [
     1536,
     1024
