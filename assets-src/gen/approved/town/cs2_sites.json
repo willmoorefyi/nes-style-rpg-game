@@ -292,7 +292,7 @@
     1536,
     1024
    ],
-   "method": "majority x3.708"
+   "method": "majority x3.708; set on its foot (7 px down)"
   },
   "barrow_warden_statue": {
    "at": [
@@ -368,7 +368,7 @@
     1536,
     1024
    ],
-   "method": "majority x3.125"
+   "method": "majority x3.125; set on its foot (9 px down)"
   },
   "brood_web_burned": {
    "at": [
@@ -753,7 +753,7 @@
     1536,
     1024
    ],
-   "method": "majority x4.167"
+   "method": "majority x4.167; set on its foot (9 px down)"
   },
   "king_bier": {
    "at": [
@@ -1428,7 +1428,7 @@
     1536,
     1024
    ],
-   "method": "majority x3.125"
+   "method": "majority x3.125; set on its foot (14 px down)"
   },
   "woodcutters_board": {
    "at": [

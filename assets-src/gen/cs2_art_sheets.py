@@ -18,6 +18,8 @@ PAIRS = {"lamp_stand_full": "lamp_stand_taken", "lamp_seam_closed": "lamp_seam_o
          "moonstones_dormant": "moonstones_awake", "moonstep_plain": "moonstep_lit", "moonwell_sealed": "moonwell_open",
          "torch_rack_full": "torch_rack_taken", "web_whole": "web_burned", "great_web_whole": "great_web_burned",
          "brood_web_whole": "brood_web_burned", "elven_sconce_cold": "elven_sconce_lit"}
+# floor props drawn high in their box: set on the cell's foot (2 px margin), as the house cutter's bottom alignment
+FOOT = {"barrow_mound", "brood_nest", "woodcutter_tent", "guano_heap"}
 NEAR = 40        # max per-channel difference that counts as "the same pixel, redrawn" (5 steps of 15-bit)
 SHIFT = 4        # the realignment search, native px
 
@@ -172,6 +174,12 @@ def sheet_pieces(recipe: dict, src, cells_of, approved) -> dict[str, tuple[np.nd
             if not masks[b["n"]].any():
                 raise SystemExit(f"{sid} box {b['n']} ({b['piece']}): no blob")
             arr, method = native(rgb, masks[b["n"]], b["box"], cw, ch)
+            if b["piece"] in FOOT:
+                rows = np.nonzero(arr[..., 3].any(1))[0]
+                drop = arr.shape[0] - 3 - int(rows.max())
+                if drop > 0:
+                    arr = np.concatenate([np.zeros((drop, *arr.shape[1:]), np.uint8), arr[:-drop]])
+                    method += f"; set on its foot ({drop} px down)"
             out[("_ref_" if ref else "") + b["piece"]] = (arr, {"source": "render", "cells": [cw, ch], "sheet": sid, "box": b["n"],
                                      "sha256": rec["sha256"], "size": [rgb.shape[1], rgb.shape[0]], "method": method})
     pairs = dict(PAIRS)
