@@ -29,6 +29,13 @@ const RAMPS: Record<string, string[]> = {
   fever_wight: ['#524239', '#635242', '#312129'],                                                // the tabard
   deserter_mate: ['#421021', '#730829', '#bd104a'],                                              // the pirate's coat
   grey_alpha: ['#290831', '#212121', '#292929', '#313131', '#5a4a42'],                           // the fur, 5 steps
+  // CS-2 (the ELF sites; user rulings 2026-12-06)
+  barrow_king: ['#312129', '#524239', '#635242', '#949494', '#a5a5a5'],                          // the tabard + the light greys
+  moon_sentinel: ['#292939', '#39424a', '#4a525a', '#5a5a63', '#636b6b', '#737b7b', '#848c8c', '#949494', '#a5ada5',
+    '#de8c39'],                                                                                  // the stone, 9 steps + the eyes
+  broodmother: ['#734231', '#8c5239', '#944221', '#9c6339', '#bd6b39', '#ce8c5a', '#291818', '#422121', '#4a2929',
+    '#633931'],                                                                                  // the fur + the dark browns
+  gloam_gaoler: ['#182942', '#29394a', '#394a63', '#4a5a73', '#5a6b84', '#6b8c9c', '#84a5bd', '#9cc6d6'],   // the robes
 };
 
 const BOSSES = ENEMIES.filter((e) => e.baseEnemy);
@@ -59,7 +66,7 @@ function idleColours(id: string): Set<string> {
 }
 
 describe('site-boss looks (option A+C)', () => {
-  it('the four A1 site bosses each have a look', () => {
+  it('the eight site bosses (A1 and ELF) each have a look', () => {
     expect(BOSSES.map((e) => e.id).sort()).toEqual(Object.keys(RAMPS).sort());
   });
 
@@ -82,7 +89,7 @@ describe('site-boss looks (option A+C)', () => {
       expect([...idleColours(boss.sprite!)].sort()).toEqual([...want].sort());
     });
 
-    it(`${boss.id}: about 1.2x ${base.sprite} (a 0.05 step), smoothed by the EF rule`, () => {
+    it(`${boss.id}: at least 1.15x ${base.sprite} (a 0.05 step), smoothed by the EF rule`, () => {
       const v = SCALES[boss.sprite!];
       expect(typeof v).toBe('object');
       const e = v as Exclude<Scale, number>;
@@ -90,7 +97,8 @@ describe('site-boss looks (option A+C)', () => {
       expect(e.smooth).toContain('despur');
       const k = e.scale / scaleOf(base.sprite!);
       expect(k).toBeGreaterThanOrEqual(1.15);
-      expect(k).toBeLessThanOrEqual(1.25);
+      expect(k).toBeLessThanOrEqual(1.8);             // CS-2 ruling: big enough to read above its escorts, not a fixed 1.2x
+      expect(Math.round(e.scale * 20)).toBeCloseTo(e.scale * 20, 6);
       expect(e.scale).not.toBe(3);                    // exactly 3 would leave the tier layout rule
       expect(ATLAS.sheets[boss.sprite!]).toMatchObject({ scale: e.scale, texScale: e.tex, cell: ATLAS.sheets[base.sprite!].cell });
     });
@@ -103,6 +111,20 @@ describe('site-boss looks (option A+C)', () => {
     for (const f of fights) {
       expect(f.enemyIds).toHaveLength(3);
       expect(formationFits(f.enemyIds.map(layoutInput)), f.enemyIds.join(', ')).toBe(true);
+    }
+  });
+
+  it('each boss reads above its escorts: its idle stands at least 10 % taller on screen than the tallest escort (CS-2 ruling)', () => {
+    const tall = (id: string): number => {
+      const sprite = ENEMIES.find((e) => e.id === id)!.sprite!;
+      const box = (ATLAS.sheets[sprite] as Sheet & { idleBox: [number, number, number, number] }).idleBox;
+      return (box[3] - box[1] + 1) * scaleOf(sprite);
+    };
+    const fights = SITES.sites.flatMap((site) => site.maps.flatMap((m) => compiled(m.id).scriptedEncounters ?? [])
+      .filter((f) => f.flag === site.boss));
+    for (const f of fights) {
+      const [boss, ...escorts] = f.enemyIds;
+      expect(tall(boss), `${boss} over ${escorts.join(', ')}`).toBeGreaterThanOrEqual(1.1 * Math.max(...escorts.map(tall)));
     }
   });
 });

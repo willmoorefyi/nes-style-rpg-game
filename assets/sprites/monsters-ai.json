@@ -194,14 +194,26 @@
     },
     {
       "file": "monsters-ai-33.png",
-      "w": 1880,
-      "h": 1829,
+      "w": 2040,
+      "h": 1992,
       "filter": "linear"
     },
     {
       "file": "monsters-ai-34.png",
-      "w": 2040,
+      "w": 1770,
+      "h": 1770,
+      "filter": "linear"
+    },
+    {
+      "file": "monsters-ai-35.png",
+      "w": 2026,
       "h": 1584,
+      "filter": "linear"
+    },
+    {
+      "file": "monsters-ai-36.png",
+      "w": 1770,
+      "h": 885,
       "filter": "linear"
     }
   ],
@@ -949,6 +961,109 @@
       "sequence_version": 1,
       "page": 17
     },
+    "barrow_king": {
+      "cell": [
+        80,
+        80
+      ],
+      "footRow": 76,
+      "floating": false,
+      "frames": {
+        "idle": [
+          20,
+          20
+        ],
+        "idle_b": [
+          120,
+          20
+        ],
+        "atk_wind1": [
+          220,
+          20
+        ],
+        "atk_wind2": [
+          320,
+          20
+        ],
+        "atk_mid": [
+          420,
+          20
+        ],
+        "attack": [
+          520,
+          20
+        ],
+        "atk_follow": [
+          20,
+          120
+        ],
+        "atk_recover": [
+          120,
+          120
+        ],
+        "hurt_in1": [
+          220,
+          120
+        ],
+        "hurt_in2": [
+          320,
+          120
+        ],
+        "hurt": [
+          420,
+          120
+        ],
+        "daze": [
+          520,
+          120
+        ],
+        "daze_b": [
+          20,
+          220
+        ],
+        "kneel_in1": [
+          120,
+          220
+        ],
+        "kneel_in2": [
+          220,
+          220
+        ],
+        "kneel": [
+          320,
+          220
+        ],
+        "kneel_b": [
+          420,
+          220
+        ]
+      },
+      "anim": true,
+      "holds": [],
+      "lungePx": 24,
+      "hasRaise": false,
+      "opaqueRight": 67,
+      "head": [
+        40,
+        4
+      ],
+      "idleBox": [
+        19,
+        4,
+        67,
+        76
+      ],
+      "travelTop": 4,
+      "lungeRight": 67,
+      "homeX": [
+        2,
+        77
+      ],
+      "sequence_version": 1,
+      "page": 34,
+      "scale": 2.95,
+      "texScale": 2.95
+    },
     "basilisk": {
       "cell": [
         106,
@@ -1665,6 +1780,109 @@
       "page": 25,
       "scale": 2,
       "texScale": 2
+    },
+    "broodmother": {
+      "cell": [
+        104,
+        80
+      ],
+      "footRow": 76,
+      "floating": false,
+      "frames": {
+        "idle": [
+          300,
+          370
+        ],
+        "idle_b": [
+          405,
+          370
+        ],
+        "atk_wind1": [
+          510,
+          370
+        ],
+        "atk_wind2": [
+          615,
+          370
+        ],
+        "atk_mid": [
+          720,
+          370
+        ],
+        "attack": [
+          5,
+          495
+        ],
+        "atk_follow": [
+          110,
+          495
+        ],
+        "atk_recover": [
+          215,
+          495
+        ],
+        "hurt_in1": [
+          320,
+          495
+        ],
+        "hurt_in2": [
+          425,
+          495
+        ],
+        "hurt": [
+          530,
+          495
+        ],
+        "daze": [
+          635,
+          495
+        ],
+        "daze_b": [
+          740,
+          495
+        ],
+        "kneel_in1": [
+          5,
+          580
+        ],
+        "kneel_in2": [
+          110,
+          580
+        ],
+        "kneel": [
+          215,
+          580
+        ],
+        "kneel_b": [
+          320,
+          580
+        ]
+      },
+      "anim": true,
+      "holds": [],
+      "lungePx": 29,
+      "hasRaise": false,
+      "opaqueRight": 99,
+      "head": [
+        39,
+        25
+      ],
+      "idleBox": [
+        4,
+        25,
+        99,
+        76
+      ],
+      "travelTop": 25,
+      "lungeRight": 100,
+      "homeX": [
+        4,
+        99
+      ],
+      "sequence_version": 1,
+      "page": 35,
+      "scale": 2.4,
+      "texScale": 2.4
     },
     "buccaneer": {
       "cell": [
@@ -4137,72 +4355,72 @@
       "floating": false,
       "frames": {
         "idle": [
-          300,
-          370
+          240,
+          635
         ],
         "idle_b": [
-          385,
-          370
+          325,
+          635
         ],
         "atk_wind1": [
-          470,
-          370
+          410,
+          635
         ],
         "atk_wind2": [
-          555,
-          370
+          495,
+          635
         ],
         "atk_mid": [
-          640,
-          370
+          580,
+          635
         ],
         "attack": [
-          725,
-          370
+          665,
+          635
         ],
         "atk_follow": [
-          5,
-          495
+          750,
+          635
         ],
         "atk_recover": [
-          90,
-          495
+          5,
+          750
         ],
         "hurt_in1": [
-          175,
-          495
+          90,
+          750
         ],
         "hurt_in2": [
-          260,
-          495
+          175,
+          750
         ],
         "hurt": [
-          345,
-          495
+          260,
+          750
         ],
         "daze": [
-          430,
-          495
+          345,
+          750
         ],
         "daze_b": [
-          515,
-          495
+          430,
+          750
         ],
         "kneel_in1": [
-          600,
-          495
+          515,
+          750
         ],
         "kneel_in2": [
-          685,
-          495
+          600,
+          750
         ],
         "kneel": [
-          770,
-          495
+          685,
+          750
         ],
         "kneel_b": [
-          5,
-          580
+          770,
+          750
         ]
       },
       "anim": true,
@@ -4227,7 +4445,7 @@
         77
       ],
       "sequence_version": 1,
-      "page": 34,
+      "page": 33,
       "scale": 2.4,
       "texScale": 2.4
     },
@@ -5295,6 +5513,110 @@
       "sequence_version": 1,
       "page": 7
     },
+    "gloam_gaoler": {
+      "cell": [
+        80,
+        80
+      ],
+      "footRow": 76,
+      "floating": true,
+      "frames": {
+        "idle": [
+          450,
+          182
+        ],
+        "idle_b": [
+          2,
+          270
+        ],
+        "atk_wind1": [
+          84,
+          270
+        ],
+        "atk_wind2": [
+          166,
+          270
+        ],
+        "atk_mid": [
+          248,
+          270
+        ],
+        "attack": [
+          330,
+          270
+        ],
+        "atk_follow": [
+          412,
+          270
+        ],
+        "atk_recover": [
+          494,
+          270
+        ],
+        "hurt_in1": [
+          2,
+          352
+        ],
+        "hurt_in2": [
+          84,
+          352
+        ],
+        "hurt": [
+          166,
+          352
+        ],
+        "daze": [
+          248,
+          352
+        ],
+        "daze_b": [
+          330,
+          352
+        ],
+        "kneel_in1": [
+          412,
+          352
+        ],
+        "kneel_in2": [
+          494,
+          352
+        ],
+        "kneel": [
+          2,
+          434
+        ],
+        "kneel_b": [
+          84,
+          434
+        ]
+      },
+      "anim": true,
+      "holds": [],
+      "lungePx": 24,
+      "hasRaise": false,
+      "opaqueRight": 58,
+      "head": [
+        39,
+        5
+      ],
+      "idleBox": [
+        24,
+        5,
+        58,
+        76
+      ],
+      "travelTop": 5,
+      "lungeRight": 74,
+      "homeX": [
+        11,
+        64
+      ],
+      "sequence_version": 1,
+      "page": 33,
+      "scale": 3.5,
+      "texScale": 3.5,
+      "kneelSink": 6
+    },
     "goblin": {
       "cell": [
         80,
@@ -5611,72 +5933,72 @@
       "floating": false,
       "frames": {
         "idle": [
-          540,
+          520,
           220
         ],
         "idle_b": [
           20,
-          340
+          320
         ],
         "atk_wind1": [
           120,
-          340
+          320
         ],
         "atk_wind2": [
           220,
-          340
+          320
         ],
         "atk_mid": [
           320,
-          340
+          320
         ],
         "attack": [
           420,
-          340
+          320
         ],
         "atk_follow": [
           520,
-          340
+          320
         ],
         "atk_recover": [
           20,
-          440
+          420
         ],
         "hurt_in1": [
           120,
-          440
+          420
         ],
         "hurt_in2": [
           220,
-          440
+          420
         ],
         "hurt": [
           320,
-          440
+          420
         ],
         "daze": [
           420,
-          440
+          420
         ],
         "daze_b": [
           520,
-          440
+          420
         ],
         "kneel_in1": [
           20,
-          540
+          520
         ],
         "kneel_in2": [
           120,
-          540
+          520
         ],
         "kneel": [
           220,
-          540
+          520
         ],
         "kneel_b": [
           320,
-          540
+          520
         ]
       },
       "anim": true,
@@ -5701,7 +6023,7 @@
         66
       ],
       "sequence_version": 1,
-      "page": 33,
+      "page": 34,
       "scale": 2.95,
       "texScale": 2.95
     },
@@ -6109,7 +6431,7 @@
         90
       ],
       "sequence_version": 1,
-      "page": 34,
+      "page": 35,
       "scale": 2.95,
       "texScale": 2.95
     },
@@ -8118,6 +8440,109 @@
       "sequence_version": 1,
       "page": 17,
       "scale": 3
+    },
+    "moon_sentinel": {
+      "cell": [
+        80,
+        80
+      ],
+      "footRow": 76,
+      "floating": false,
+      "frames": {
+        "idle": [
+          20,
+          20
+        ],
+        "idle_b": [
+          120,
+          20
+        ],
+        "atk_wind1": [
+          220,
+          20
+        ],
+        "atk_wind2": [
+          320,
+          20
+        ],
+        "atk_mid": [
+          420,
+          20
+        ],
+        "attack": [
+          520,
+          20
+        ],
+        "atk_follow": [
+          20,
+          120
+        ],
+        "atk_recover": [
+          120,
+          120
+        ],
+        "hurt_in1": [
+          220,
+          120
+        ],
+        "hurt_in2": [
+          320,
+          120
+        ],
+        "hurt": [
+          420,
+          120
+        ],
+        "daze": [
+          520,
+          120
+        ],
+        "daze_b": [
+          20,
+          220
+        ],
+        "kneel_in1": [
+          120,
+          220
+        ],
+        "kneel_in2": [
+          220,
+          220
+        ],
+        "kneel": [
+          320,
+          220
+        ],
+        "kneel_b": [
+          420,
+          220
+        ]
+      },
+      "anim": true,
+      "holds": [],
+      "lungePx": 24,
+      "hasRaise": false,
+      "opaqueRight": 66,
+      "head": [
+        37,
+        8
+      ],
+      "idleBox": [
+        13,
+        8,
+        66,
+        76
+      ],
+      "travelTop": 3,
+      "lungeRight": 71,
+      "homeX": [
+        6,
+        71
+      ],
+      "sequence_version": 1,
+      "page": 36,
+      "scale": 2.95,
+      "texScale": 2.95
     },
     "mummy": {
       "cell": [

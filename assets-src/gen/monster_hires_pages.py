@@ -23,7 +23,7 @@ from gen.anim_rules import MAX_PAGE
 from gen.monster_hires import unit
 
 GUTTER = 1
-MAX_EXTRA_PAGES = 23               # EF-A/B 14 + EF-D chaos spill 1 + int-ef2 2 (blue / green_dragon at tex 3, user ruling 2026-11-24) + ef-horse 1 (crazy_horse tex 2, the EF smoothing rule) + EF-H batch 2 1 (fire_hydra tex 2 in the tall frame, the user's instruction 2026-11-25; EF-H amendment A D-A3) + EF-H batch 3 3 (thirteen user renders at tex 2, the user's instruction 2026-11-25: {scale: 2, tex: 2, smooth: [despur, edges]}; GPU worst 93.0 MB of 128; open for the user's veto) + pass CS 1 (the four site-boss variants at 2.4 / 2.95, the user's pick A+C 2026-12-06; 23 extra, GPU worst still 93.0 MB)
+MAX_EXTRA_PAGES = 25               # EF-A/B 14 + EF-D chaos spill 1 + int-ef2 2 (blue / green_dragon at tex 3, user ruling 2026-11-24) + ef-horse 1 (crazy_horse tex 2, the EF smoothing rule) + EF-H batch 2 1 (fire_hydra tex 2 in the tall frame, the user's instruction 2026-11-25; EF-H amendment A D-A3) + EF-H batch 3 3 (thirteen user renders at tex 2, the user's instruction 2026-11-25: {scale: 2, tex: 2, smooth: [despur, edges]}; GPU worst 93.0 MB of 128; open for the user's veto) + pass CS 1 (the four site-boss variants at 2.4 / 2.95, the user's pick A+C 2026-12-06; 23 extra, GPU worst still 93.0 MB) + pass CS-2 2 (the four ELF site bosses at 2.95 / 2.95 / 2.4 / 3.5; 25 extra, GPU worst still 93.0 MB)
 BASE_PAGES = 12                    # the atlas pages before EF (3ba8aa91): `extra` = pages - BASE_PAGES
 PAGE_BYTES = 2048 * 2048 * 4
 MAX_GPU_BYTES = 8 * PAGE_BYTES

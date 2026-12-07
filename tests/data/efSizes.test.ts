@@ -61,11 +61,11 @@ function formations(): string[][] {
 }
 
 describe('EF-A hi-res sheets in the atlas', () => {
-  it('the atlas matches gen/monster_scale.yaml: scale and texScale per sheet (59 hi-res sheets with the four pass CS site bosses; EF-H: dark_wizard, pirate, vampire, vampire_lord; batch 2: fire_hydra, fire_lizard, black_knight; batch 3: + buccaneer, dark_fighter, dragon_zombie, evil_eye, white_dragon)', () => {
+  it('the atlas matches gen/monster_scale.yaml: scale and texScale per sheet (63 hi-res sheets with the eight pass CS site bosses; EF-H: dark_wizard, pirate, vampire, vampire_lord; batch 2: fire_hydra, fire_lizard, black_knight; batch 3: + buccaneer, dark_fighter, dragon_zombie, evil_eye, white_dragon)', () => {
     // the scale-3 B2 sheets (shark, hydra) are at tex 1 with despur only (A4's budget
     // fallback); int-ef2 (user ruling 2026-11-24): blue_dragon and green_dragon at tex 3; ef-horse: crazy_horse at
     // tex 2 (the EF smoothing rule)
-    expect(hires.length).toBe(59);   // pass CS: + the four site-boss variants (2.4 / 2.95, user ruling 2026-12-06)
+    expect(hires.length).toBe(63);   // pass CS: + the four site-boss variants (2.4 / 2.95, user ruling 2026-12-06); CS-2: + four (2.95 / 2.95 / 2.4 / 3.5)
     // EF-H 2026-12-02: piranha (new, tex 2) and red_piranha (2.5, tex 2.5); EF-H batch 2: fire_hydra tex 1 -> 2; batch 3: buccaneer, dark_fighter new, dragon_zombie, evil_eye and white_dragon tex 1 -> 2
     expect(['blue_dragon', 'green_dragon'].map((s) => texOf(table[s]))).toEqual([2, 2]);   // EF-H batch 3: the user's renders at tex 2
     for (const [s, e] of Object.entries(table)) {

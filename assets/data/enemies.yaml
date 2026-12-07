@@ -3771,7 +3771,7 @@
     evade: 30
   xpReward: 1100
   goldReward: 650
-  sprite: wight
+  sprite: barrow_king
   attack: melee
   weakness: fire
   resist: ice
@@ -3804,7 +3804,7 @@
     evade: 40
   xpReward: 1200
   goldReward: 700
-  sprite: gargoyle
+  sprite: moon_sentinel
   attack: melee
   family: magical
   size: small
@@ -3835,7 +3835,7 @@
     evade: 26
   xpReward: 1400
   goldReward: 800
-  sprite: tarantula
+  sprite: broodmother
   attack: melee
   size: small
   bossPhases:
@@ -3866,7 +3866,7 @@
     evade: 70
   xpReward: 1400
   goldReward: 800
-  sprite: wraith
+  sprite: gloam_gaoler
   attack: melee
   weakness: fire
   resist: ice
