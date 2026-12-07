@@ -3744,3 +3744,136 @@
     patternId: aggressive
     message: The Grey Alpha howls, and the pack answers!
     hits: 3
+# Pass CS-2 site bosses (the ELF sites 5-8, the user-approved design sheets ~/temp/ff-game/cs2/design/ with the user's
+# rulings 2026-12-06): 133-136 in site order, each a palette variant of its base (A+C) shown big enough to read above
+# its escorts. Band B2 (sites 5, 6) and B3 (sites 7, 8); targets by the graduated levels L11 / L12 / L13 / L13
+# (ruling Q1). Measured by the seeded sim (the plan's CS-2 result).
+- id: barrow_king
+  name: Barrow King
+  num: 133
+  baseEnemy: wight
+  tuned: true
+  description: "The first king of Elfheim, wound in silver grave-silk and crowned with tarnished gold. His lamp went out, and he woke."
+  protect: [status, poison_stone, death]
+  attackStatus: [stun]
+  stats:
+    hp: 980
+    strength: 20
+    agility: 10
+    intelligence: 1
+    vitality: 12
+    luck: 5
+    attack: 28
+    defense: 16
+    magicDefense: 50
+    accuracy: 18
+    hits: 2
+    evade: 30
+  xpReward: 1100
+  goldReward: 650
+  sprite: wight
+  attack: melee
+  weakness: fire
+  resist: ice
+  family: undead
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Barrow King's grave-silk tears away, and his blade quickens!
+    hits: 3
+- id: moon_sentinel
+  name: Moon Sentinel
+  num: 134
+  baseEnemy: gargoyle
+  tuned: true
+  description: "A gargoyle of moonstone, carved by the grove circle to keep their well. It no longer remembers whom it keeps it for."
+  protect: [earth]
+  stats:
+    hp: 1700
+    strength: 14
+    agility: 16
+    intelligence: 1
+    vitality: 8
+    luck: 5
+    attack: 27
+    defense: 14
+    magicDefense: 60
+    accuracy: 22
+    hits: 4
+    evade: 40
+  xpReward: 1200
+  goldReward: 700
+  sprite: gargoyle
+  attack: melee
+  family: magical
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Moonlight floods the Sentinel's eyes, and it strikes faster!
+    hits: 5
+- id: broodmother
+  name: Broodmother
+  num: 135
+  baseEnemy: tarantula
+  tuned: true
+  description: "A pale spider as broad as a cart, mother of every web in the wood. Her silk holds what is left of the woodcutters."
+  attackStatus: [poison]
+  stats:
+    hp: 1800
+    strength: 16
+    agility: 12
+    intelligence: 1
+    vitality: 10
+    luck: 5
+    attack: 31
+    defense: 16
+    magicDefense: 50
+    accuracy: 20
+    hits: 3
+    evade: 26
+  xpReward: 1400
+  goldReward: 800
+  sprite: tarantula
+  attack: melee
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Broodmother rears up and spits venom!
+    hits: 4
+- id: gloam_gaoler
+  name: Gloam Gaoler
+  num: 136
+  baseEnemy: wraith
+  tuned: true
+  description: "The Western Keep's last gaoler, bound in the chains of his office. He still keeps his cells, though his prisoners are only bones."
+  protect: [status, poison_stone, death, earth]
+  attackStatus: [stun]
+  stats:
+    hp: 1280
+    strength: 20
+    agility: 22
+    intelligence: 1
+    vitality: 6
+    luck: 5
+    attack: 30
+    defense: 8
+    magicDefense: 60
+    accuracy: 24
+    hits: 2
+    evade: 70
+  xpReward: 1400
+  goldReward: 800
+  sprite: wraith
+  attack: melee
+  weakness: fire
+  resist: ice
+  family: undead
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Gaoler's chains whip loose, and he strikes faster!
+    hits: 3

@@ -8,7 +8,9 @@
  * - **bypassed**: one of the flag's gates still has every reachable side reachable with the flag held off. A gate is
  *   a group of cells (4-connected) that the flag makes walkable (a patch, a key-item gate on the flag) or a
  *   transition that needs the flag, and its sides are its walkable neighbours outside the group; a door whose
- *   `reachNeeds` holds the flag is a gate whose far side is its arrival.
+ *   `reachNeeds` holds the flag is a gate whose far side is its arrival. CS-2: a transition into another of the
+ *   site's maps (a well, a hole) is a doorway, not a passage: its near side is always reached, so its side is its
+ *   arrival (likewise a cell group holding such a transition).
  *
  * A flag listed in the site's `shortcuts` gates nothing by design and is not checked.
  */
@@ -76,14 +78,23 @@ export function s6(input: SiteSolverInput, full: SiteGraph): string[] {
     const offCells = probe.cells();
     const gates: Array<{ name: string; cells: Set<string>; sides: string[] }> = [];
     for (const m of input.maps.values()) {
+      /** The arrival cell of a transition into another site map (a doorway down), or null. */
+      const arrival = (x: number, y: number): string | null => {
+        const t = m.transitions.find((u) => u.x === x && u.y === y && u.targetMap !== m.id && input.maps.has(u.targetMap));
+        const e = t?.targetEntrance !== undefined ? input.maps.get(t.targetMap)?.entrances?.[t.targetEntrance] : undefined;
+        return t && e ? cellKey(t.targetMap, e[0], e[1]) : null;
+      };
       for (const g of groups(openedCells(m, f, allFlags, new Set(input.items)))) {
         const own = new Set(g.map(([x, y]) => cellKey(m.id, x, y)));
-        const sides = g.flatMap(([x, y]) => DIRS.map(([dx, dy]) => cellKey(m.id, x + dx, y + dy))).filter((c) => !own.has(c) && onCells.has(c));
+        const doorways = g.map(([x, y]) => arrival(x, y)).filter((c): c is string => c !== null);
+        const sides = doorways.length ? doorways
+          : g.flatMap(([x, y]) => DIRS.map(([dx, dy]) => cellKey(m.id, x + dx, y + dy))).filter((c) => !own.has(c) && onCells.has(c));
         gates.push({ name: `${m.id} (${g[0][0]},${g[0][1]})`, cells: own, sides: [...new Set(sides)] });
       }
       for (const t of m.transitions) {
         if (t.requiredFlag !== f && !(t.requiredFlags ?? []).includes(f)) continue;
-        const sides = DIRS.map(([dx, dy]) => cellKey(m.id, t.x + dx, t.y + dy)).filter((c) => onCells.has(c));
+        const far = arrival(t.x, t.y);
+        const sides = far ? [far] : DIRS.map(([dx, dy]) => cellKey(m.id, t.x + dx, t.y + dy)).filter((c) => onCells.has(c));
         gates.push({ name: `${m.id} transition (${t.x},${t.y})`, cells: new Set([cellKey(m.id, t.x, t.y)]), sides });
       }
     }

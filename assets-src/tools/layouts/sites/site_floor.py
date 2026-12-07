@@ -65,19 +65,21 @@ HOUSE = {"floor": {"from": "floor", "shade": 0.72, "sat": 0.7}, "in_wall_face": 
 # CS-2 (the ELF sites' design sheets; placeholders until the pack's materials 59-71 arrive): the elven barrow's pale
 # moonstone with green in its joints, the birch grove and its well cave, the webbed wood and the hollow under its oak,
 # the Gloam's violet-grey rock
-BARROW = {"floor_stone": {"from": "ar_temple_floor_cool", "hue": 40, "sat": 1.3, "shade": 1.15},
-          "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.1}, "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
-          "in_wall_face": {"from": "temple_wall_face", "hue": 60, "sat": 0.5, "shade": 1.1},
-          "floor": {"from": "ar_temple_floor_cool", "hue": 40, "sat": 1.1, "shade": 0.9},
-          "carpet": {"from": "ar_temple_floor_cool", "hue": 40, "sat": 1.2, "shade": 1.35}}
+BARROW = {"floor_stone": {"from": "ar_temple_floor_cool", "hue": -40, "sat": 0.6, "shade": 1.5},
+          "rubble": {"from": "ar_temple_rubble_cool", "hue": -40, "sat": 0.6, "shade": 1.3},
+          "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
+          "in_wall_face": {"from": "temple_wall_face", "hue": -60, "sat": 0.6, "shade": 1.35},
+          "floor": {"from": "ar_temple_floor_cool", "hue": -40, "sat": 0.6, "shade": 1.2},
+          "carpet": {"from": "ar_temple_floor_cool", "hue": -40, "sat": 0.5, "shade": 1.75}}
 GROVE = {"floor_stone": {"from": "ar_grass", "hue": 12, "shade": 1.05}, "floor": {"from": "ar_temple_floor", "shade": 0.75, "sat": 0.7},
          "rubble": {"from": "ar_temple_rubble", "shade": 0.9}, "in_wall_top": {"from": "ar_forest", "hue": 15, "sat": 0.8, "shade": 1.1},
-         "in_wall_face": {"from": "temple_wall_face", "hue": 30, "sat": 0.4, "shade": 1.2},
+         "in_wall_face": {"from": "ar_forest", "hue": 15, "sat": 0.7, "shade": 0.7},
          "carpet": {"from": "ar_grass", "hue": 12, "shade": 0.8}, "water": {"from": "water_calm"}}
-WELL_CAVE = {"floor_stone": {"from": "ar_cave", "hue": -60, "sat": 0.7, "shade": 1.15}, "floor": {"from": "ar_cave", "hue": -60, "shade": 0.9},
-             "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.0}, "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
-             "in_wall_face": {"from": "temple_wall_face", "hue": -150, "sat": 0.9, "shade": 1.15},
-             "carpet": {"from": "ar_cave", "hue": -60, "shade": 0.6}, "water": {"from": "water_calm"}}
+WELL_CAVE = {"floor_stone": {"from": "ar_cave", "hue": 175, "sat": 0.6, "shade": 1.3},
+             "floor": {"from": "ar_cave", "hue": 175, "sat": 0.6, "shade": 1.05},
+             "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.2}, "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
+             "in_wall_face": {"from": "temple_wall_face", "sat": 0.8, "shade": 1.3},
+             "carpet": {"from": "ar_cave", "hue": 175, "sat": 0.5, "shade": 0.7}, "water": {"from": "water_calm"}}
 THICKET = {"floor_stone": {"from": "ar_dirt", "shade": 0.7}, "floor": {"from": "ar_dirt", "shade": 0.95, "sat": 0.8},
            "rubble": {"from": "ar_temple_rubble_cool", "shade": 0.8},
            "in_wall_top": {"from": "ar_forest", "sat": 0.35, "shade": 0.6},
@@ -87,10 +89,12 @@ HOLLOW = {"floor_stone": {"from": "ar_wood_floor", "shade": 0.6}, "floor": {"fro
           "rubble": {"from": "ar_temple_rubble_cool", "shade": 0.8}, "in_wall_top": {"from": "ar_forest", "sat": 0.4, "shade": 0.45},
           "in_wall_face": {"from": "temple_wall_face", "hue": -165, "sat": 1.1, "shade": 0.7},
           "carpet": {"from": "ar_wood_floor", "shade": 0.4}}
-CAVERN = {"floor_stone": {"from": "ar_cave", "hue": 80, "sat": 0.6, "shade": 0.85}, "floor": {"from": "ar_cave", "hue": 80, "shade": 0.7},
-          "rubble": {"from": "ar_temple_rubble_cool", "shade": 0.9}, "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
-          "in_wall_face": {"from": "temple_wall_face", "hue": 110, "sat": 0.5, "shade": 0.85},
-          "carpet": {"from": "ar_cave", "hue": 80, "shade": 0.4}, "water": {"from": "water_calm", "shade": 0.6}}
+CAVERN = {"floor_stone": {"from": "ar_cave", "hue": -120, "sat": 0.6, "shade": 0.85},
+          "floor": {"from": "ar_cave", "hue": -120, "sat": 0.6, "shade": 0.7},
+          "rubble": {"from": "ar_temple_rubble_cool", "hue": 60, "sat": 0.7, "shade": 0.9},
+          "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
+          "in_wall_face": {"from": "temple_wall_face", "hue": 60, "sat": 0.8, "shade": 0.8},
+          "carpet": {"from": "ar_cave", "hue": -120, "sat": 0.5, "shade": 0.4}, "water": {"from": "water_calm", "shade": 0.6}}
 PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
           "sea_cave": (CAVE, KITS), "den": (DEN, KITS), "barrow": (BARROW, KITS), "grove": (GROVE, KITS),
           "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS)}

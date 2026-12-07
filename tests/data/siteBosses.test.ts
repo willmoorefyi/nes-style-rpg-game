@@ -3,7 +3,7 @@
  * of each site leads with a named site-boss record (`baseEnemy` an ordinary FF1 enemy, on a palette variant of its
  * sprite at about 1.2x and its size, `tuned`, a description, boss phases), the encounter is `isBoss` (boss music, no Run as the game's other
  * bosses) and its message names the boss. User ruling 2026-12-06: each site boss is its own top-level bestiary entry
- * numbered after Chaos in site order (129 Grave Warden .. 132 Grey Alpha), with its own deep link and SEEN flag.
+ * numbered after Chaos in site order (129 Grave Warden .. 136 Gloam Gaoler), with its own deep link and SEEN flag.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -45,19 +45,19 @@ describe('site bosses (D-CS8)', () => {
     });
   }
 
-  it('the bestiary lists each site boss as its own entry after Chaos (129 on, site order); the total is 132', () => {
+  it('the bestiary lists each site boss as its own entry after Chaos (129 on, site order); the total is 136', () => {
     const entries = withFormSubEntries(buildEntries(ENEMIES, DATA, new Map(), () => true), ENEMIES, DATA, () => true);
     const bosses = ENEMIES.filter((e) => e.baseEnemy);
     const chaos = entries.findIndex((e) => e.id === 'chaos');
     expect(entries.slice(chaos + 3).map((e) => e.id)).toEqual(bosses.map((e) => e.id));
-    expect(entries.slice(chaos + 3).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha']);
+    expect(entries.slice(chaos + 3).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha', '133 Barrow King', '134 Moon Sentinel', '135 Broodmother', '136 Gloam Gaoler']);
     for (const boss of bosses) {
       const at = entries.findIndex((e) => e.id === boss.id);
       expect(entries[at].boss, boss.id).toBe(true);
       expect(entries[at].index, boss.id).toBe(boss.num! - 1);
       expect(linkTarget(entries, boss.id, DATA), boss.id).toEqual({ index: at, page: 0 });   // ?bestiary=<id>
     }
-    expect(listedCount(entries)).toBe(132);
+    expect(listedCount(entries)).toBe(136);
   });
 
   it('mode: seen hides a site boss until its own SEEN flag, whatever its base enemy shows', () => {

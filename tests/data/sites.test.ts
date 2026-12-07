@@ -18,7 +18,7 @@ const GLOBS = [...QUEST.stages.flatMap((s) => s.maps), ...QUEST.towns.flatMap((t
 
 describe('sites.yaml (G1, D-CS3)', () => {
   it('validates, with unique numbered ids and its bands', () => {
-    expect(SITES.sites.map((s) => s.id)).toEqual(['cs01', 'cs02', 'cs03', 'cs04']);
+    expect(SITES.sites.map((s) => s.id)).toEqual(['cs01', 'cs02', 'cs03', 'cs04', 'cs05', 'cs06', 'cs07', 'cs08']);
     expect(Object.keys(SITES.bands ?? {})).toEqual(['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7']);
   });
 

@@ -115,3 +115,95 @@ sites:
     chests: 6
     anchors: [cs04_anchor_beastmaster]
     tableExceptions: []
+
+  # CS-2 (ELF, sites 5-8; the user-approved design sheets ~/temp/ff-game/cs2/design/, rulings 2026-12-06)
+  - id: cs05
+    number: 5
+    name: The Elfheim Royal Barrow
+    region: elf
+    band: B2
+    maps:
+      - {id: elf-royal-barrow-b1, band: B2, place: barrow}
+      - {id: elf-royal-barrow-b2, band: B2, place: barrow}
+      - {id: elf-royal-barrow-b3, band: B2, place: barrow}
+    doors:
+      - {kind: town, map: elfheim, entrance: elfheim_barrow, target: elf-royal-barrow-b1, targetEntrance: arrival,
+         reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    boss: CS05_BOSS
+    chests: 9
+    anchors: [cs05_anchor_bard]
+    # L5 (no world element, so optional; one per ELF site, user ruling 2026-12-06): the lamplighter and the mound's sign
+    clues:
+      - {map: elfheim, npc: elfheim_lamplighter, says: "take a lamp"}
+      - {map: elfheim, near: elfheim_barrow, says: "Bear the hedges' light"}
+    tableExceptions: []
+
+  - id: cs06
+    number: 6
+    name: The Moonwell Circle
+    region: elf
+    band: B2
+    maps:
+      - {id: elf-moonwell, band: B2, place: grove}
+      - {id: elf-moonwell-b1, band: B2, place: well_cave}
+    doors:
+      - {kind: world, map: overworld, entrance: elf_moonwell, spot: elf_s_moonwell, target: elf-moonwell,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    boss: CS06_BOSS
+    chests: 5
+    anchors: [cs06_anchor_shaman]
+    clues:
+      - {map: elfheim, npc: elfheim_elder, says: "as the moon walks"}
+      - {map: overworld, near: elf_s_moonwell, says: "standing stones"}
+    tableExceptions: []
+
+  - id: cs07
+    number: 7
+    name: Webwood
+    region: elf
+    band: B3
+    maps:
+      - {id: elf-webwood, band: B3, place: thicket}
+      - {id: elf-webwood-b1, band: B3, place: hollow}
+    doors:
+      - {kind: world, map: overworld, entrance: elf_webwood, spot: elf_s_webwood, target: elf-webwood,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    boss: CS07_BOSS
+    chests: 7
+    anchors: [cs07_anchor_apothecary, cs07_anchor_beastmaster]
+    clues:
+      - {map: elfheim, npc: elfheim_gardener, says: "woodcutters' camp"}
+      - {map: overworld, near: elf_s_webwood, says: "sheeted grey with web"}
+    tableExceptions: []
+
+  - id: cs08
+    number: 8
+    name: The Gloam Caverns
+    region: elf
+    band: B3
+    maps:
+      - {id: elf-gloam-b1, band: B3, place: cavern}
+      - {id: elf-gloam-b2, band: B3, place: cavern}
+      - {id: elf-gloam-b3, band: B3, place: cavern}
+    doors:
+      - {kind: world, map: overworld, entrance: elf_gloam, spot: elf_s_gloam, target: elf-gloam-b1,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    boss: CS08_BOSS
+    chests: 8
+    anchors: [cs08_anchor_ninja, cs08_anchor_necromancer]
+    clues:
+      - {map: elfheim, npc: elfheim_scout, says: "the Gloam"}
+      - {map: overworld, near: elf_s_gloam, says: "smell of bats"}
+    tableExceptions: []
