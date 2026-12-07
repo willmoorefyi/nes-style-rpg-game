@@ -777,6 +777,7 @@ text, or a call the plan left to the builder; the plan's intent is kept.
 | CS-L48 | The ELF boss stats, tuned by the seeded sim (400 seeds, 3 potions; w_s6 kit for sites 5-6, w_s7 for 7-8; balance calls under the standing rule): Barrow King hp 980, attack 28, hits 2 (3 at 50 %); Moon Sentinel hp 1,700, attack 27, hits 4 (5); Broodmother hp 1,800, attack 31, hits 3 (4); Gloam Gaoler hp 1,280, attack 30, hits 2 (3) | D-CS8's 85-95 % / 55-75 % bands; the sheets' first stats gave 69 % / 100 % / 100 % / 89 % at the band tops |
 | CS-L49 | The monster atlas's extra-page cap rises 23 -> 25 (`monster_hires_pages.MAX_EXTRA_PAGES`): the four ELF variants' hi-res sheets fill two more pages; the GPU worst case stays 93.0 MB of 128 | As CS-L30 |
 | CS-L50 | Site 5 keeps `PRINCE_AWAKE` as a text condition only (the king's bier); site 7's brood ambush is a non-boss scripted fight (`CS07_BROOD`, three black widows and a tarantula) on the nursery's first cell past the brood web | The sheets (S4 reads site flags only; M14 exists) |
+| CS-L51 | The CS-2 renders arrived during the wave (coordinator 2026-12-07) and are imported: the user's 7 ChatGPT sheets (1536 x 1024 on exact magenta, laid out by the pack's `guides/layout.json`) are tracked in `gen/user_art/cs2/` with a recipe (file, sha256, sheet, box, source size, method). `gen/cs2_art_cut.py` (`--add-sheets`, `--add-textures`, `--check`; `cs2_art_sheets.py`, `cs2_art_add.py`) gives every 8-connected blob to the guide box it overlaps most, samples it at the box's scale (its size over the piece's footprint, 3.0-4.2 render px a native px) with the majority 15-bit colour per native px, binary alpha, then realigns each ON frame to its OFF (the best shift, the OFF's pixel wherever they differ by at most 40 a channel; changed shares 7-73 %, the burned webs highest). The A1 leftover's pressed stone is its change against the sheet's copy of the CS-1 wall (s2 box 9, a reference) laid onto CS-1's `false_wall_cracked` (2.4 % changed); Rotting Row draws it. Four floor props drawn high are set on their foot. The 13 textures are the user-approved Bedrock pieces (s8 approved; s9 the baseline), one file each with their render sidecars, swappable by file; the six place types use them (`site_floor.PLACES`, `site_places.json`). The mound now blocks every cell but its door. Fit notes: `~/temp/ff-game/cs2/art/README.md` | Coordinator 2026-12-07; the brief's names, sizes and pairs made it a drop-in |
 
 ### Site quality checklist (user playtest 2026-12-05)
 
@@ -868,6 +869,14 @@ Gates: `npm run build` OK; `npm run test:fast` 588 files, 13,966 tests (379 s at
   overworld` deterministic; the 10 site maps and Elfheim deterministic; every layout script re-run leaves
   `assets-src/maps` unchanged. `npm run build` OK; `npm run test:fast` 593 files, 14,405 tests (after the fixes);
   the gen selftest ALL PASSED (the style lock rebuilds `cs2_sites`).
+- After the art import (CS-L51) the gates were run again: `npm run build` OK; `npm run test:fast` 593 files, 14,405
+  tests; `npm run sites` every site OK (states unchanged); `npm run sites:walk` all 8 OK; `npm run quest -- --strict` OK,
+  894,638 states; `--strict --mutate --jobs 4` OK (127 jobs, wall 2,471 s, cache stored 08c03574e25c); the world
+  recompiled (7 chunk files changed: the three icons) and `--check-determinism --changed --base cs-1l overworld`
+  deterministic (full check, 11 min 30 s), the Mode 7 atlas deterministic; the touched site maps, Elfheim and Rotting
+  Row deterministic; every layout script re-run leaves `assets-src/maps` unchanged; `npm run travel` 80 rows in window;
+  `grind-fit --check` OK; `cs2_art_cut.py --check` OK and the gen selftest ALL PASSED (the style lock re-imports the
+  sheets byte for byte).
 - Boss sim (400 seeds, 3 potions, sensible / careless; w_s6 kit for sites 5-6, w_s7 for 7-8), band top / one below /
   two below: Barrow King (L11) 86.8 / 71.5 / 52.0 %, careless 56.3 %; Moon Sentinel (L12) 88.5 / 56.0 / 41.0 %,
   careless 61.8 % (two gargoyles kept); Broodmother (L13) 85.8 / 72.0 / 30.5 %, careless 50.0 %; Gloam Gaoler (L13) 86.0
@@ -884,12 +893,12 @@ Gates: `npm run build` OK; `npm run test:fast` 588 files, 13,966 tests (379 s at
 | Q3 / L5 | pass: the chapel carving by the stand, a glyph by each seam, the antechamber inscription; the Elfheim lamplighter and the mound's sign (`siteClues`) | pass: the lintel 4 cells from the first step, each stone's phase line, the tablet; the elder and the grove's look cell | pass: the woodcutters' board at the track web, the campfire by the rack; the gardener and the thicket's look cell | pass: the ledger by the Gullet, a marker per shaft, a line per landing and rope; the scout and the cleft's look cell |
 | Q4 / L3 | pass: S6 holds CS05_LAMP and every seam as gates, none bypassed | pass: CS06_WELL gates the whole cave (S6, after CS-L43) | pass: the torch and every web gate, none bypassed (tree walls are wall ground, `behind_rows: 0` by the webs) | pass: no flags; the structural drop test (Gullet and Last Drop needed, pockets apart, ropes one way, RED two-way rope) |
 | Q5 / L2 | pass: 133 Barrow King with two ghasts | pass: 134 Moon Sentinel with two gargoyles | pass: 135 Broodmother with two black widows | pass: 136 Gloam Gaoler with two shadows |
-| Q6 / L10 | pass: `barrow` (pale moonstone placeholder) | pass: `grove`, `well_cave` | pass: `thicket`, `hollow` | pass: `cavern` |
+| Q6 / L10 | pass: `barrow` on the pack's moonstone floor and wall face | pass: `grove`, `well_cave` on the pack's textures | pass: `thicket`, `hollow` on the pack's textures (the floor busy: a swap candidate) | pass: `cavern` on the pack's textures (the wall face masonry: a swap candidate) |
 | Q7 / L1 | pass: every bier, sarcophagus, niche, sconce and goods answers (`siteProps`) | pass: stones, steps, well, tablet, watchstone, pool | pass: tents, block, campfire, cocoons, board, oak, webwort, nest | pass: roosts, guano, chute, desk, markers, landings, ropes |
 | Q8 | pass: Lirael's bier, the fox lid, the king's empty bier (reads PRINCE_AWAKE as text only) | pass: the circle's shrine seats, the causeway's first stone | pass: the scorched stump, the tent pole's tally | pass: the chute's bones, the torn cell door, the rusted keys |
 | Q9 / L8 | pass: `sites:walk` from Elfheim's mound, 4 levers, boss, out; EXIT, save, load | pass: from the world grove, five steps, boss, out | pass: from the world thicket, torch, 3 webs, boss, out | pass: from the world cleft, the Gullet, the Last Drop, boss, the rope and the jump out |
 | Q10 / L2 | open for the user: 2.95 (216 px) over 175 px ghasts; silver-blue silk, gold crown and sword | open for the user: 2.95, moonstone and cyan eyes | open for the user: 2.4, ash-white over two black widows | open for the user: 3.5 (252 px) over 190 px shadows, the top valid step |
-| L6 / L7 | the pack brief and the sheets came first; the renders have not arrived (placeholders, drop-in cutter, CS-L45) | as cs05 | as cs05 | as cs05 |
+| L6 / L7 | the pack brief and the sheets came first; the renders arrived mid-wave and are imported (CS-L51) | as cs05 | as cs05 | as cs05 |
 | L9 | sim and one real fight (CS-2 result) | sim | sim | sim |
 | L12 | the playtest runs on `cs-2` | | | |
 

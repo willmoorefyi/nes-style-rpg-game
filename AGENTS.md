@@ -895,12 +895,14 @@ end-of-pass findings report.
     den ...), `SiteFloor(place=...)` takes that type's materials and kits (`site_floor.PLACES`), and
     `layouts/sites/site_places.json` lists the floors, walls and props each type may use. Test
     `tests/data/siteMaterials.test.ts`.
-- **Art (CS-2).** The CS-2 pack (`~/temp/ff-game/cs2_art_pack/README.md`) is cut by
-  `python3 -I assets-src/gen/cs2_art_cut.py` (`--add DIR` records the renders found in DIR in
-  `gen/user_art/cs2/recipe.yaml`; `--check`; `--selftest`) into `gen/approved/town/cs2_sites` (cells
+- **Art (CS-2).** The CS-2 pack (`~/temp/ff-game/cs2_art_pack/README.md`; the user's 7 ChatGPT sheets and 13 Bedrock
+  textures, imported 2026-12-07, CS-L51) is cut by `python3 -I assets-src/gen/cs2_art_cut.py` (`--add-sheets DIR
+  LAYOUT` records the sheets with the guide's boxes, each blob to the box it overlaps most and each ON realigned to its
+  OFF; `--add-textures DIR SIDECARS` the textures, one file each, swappable; `--add DIR` single renders; `--check`;
+  `--selftest`; recipe `gen/user_art/cs2/recipe.yaml`) into `gen/approved/town/cs2_sites` (cells
   `cs2_<piece>_<r>_<c>`): a render of any size is keyed on magenta and brought to native px by the majority colour per
-  native pixel (never rejected for its size), 15-bit, binary alpha; every piece without a render is a code-drawn
-  placeholder (`gen/cs2_placeholder*.py`) at the brief's size and name, so an import is a drop-in.
+  native pixel (never rejected for its size), 15-bit, binary alpha, its place-type textures as the sheet's `materials`
+  (`cs2_barrow_floor` ...); a piece without a render falls back to its code-drawn placeholder (`gen/cs2_placeholder*.py`).
 - **Boss looks.** A site boss reads above its escorts (user ruling 2026-12-06, CS-L47): at least about 1.15x its
   base's scale and 10 % taller on screen than its tallest escort, not a fixed 1.2x (`siteBossLook.test.ts`).
 - **Wave results.** CS-1 (A1, sites 1-4): 11 maps, 24 chests; land 33,017; see the plan's implementation log.
