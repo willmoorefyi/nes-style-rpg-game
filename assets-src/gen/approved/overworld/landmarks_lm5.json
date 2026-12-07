@@ -1,9 +1,9 @@
 {
   "kit": "overworld",
   "sheet": "landmarks_lm5",
-  "backend": "bedrock",
+  "backend": "user",
   "tool": "assets-src/gen/landmark_cut.py",
-  "approved": "2026-11-19",
+  "approved": "2026-12-06",
   "tile": 48,
   "cells": [
     [
@@ -64,83 +64,51 @@
   "materials": {},
   "landmarks": {
     "western_keep": {
-      "tag": "western_keep_ultra_a_3",
-      "cache_key": "225fa61b7ed0c64c9476ea2b",
+      "tag": "western_keep",
       "cells": [
         2,
         3
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM5",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "oval": [
-          0.52,
-          0.42,
-          0.44,
-          0.16
-        ],
-        "oval_top": 0.45,
-        "solid_y": 0.45
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.3
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        110
+      "source": "user",
+      "pack": "ow_tall_a",
+      "file": "assets-src/gen/user_art/landmarks/ow_tall_a.png",
+      "sha256": "6960a4a6705a0d2eafb8e792dffb6382a790f9dc9f8987468884b317a1449e96",
+      "index": 1,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        135
       ],
-      "approved": "2026-11-19",
-      "note": "LM5-INT: re-cut (user ruling 2026-11-19: LM5's cut left ragged stair rocks floating on the grass): the cliff the keep stands on is kept down to a wide, flat oval below the stair foot (oval from oval_top), closed and with its holes filled (solid_y), so the keep sits on one solid rock plinth; no outline round the bottom 30 % (apron), so the plinth melts into the ground; the oval also cuts the painted sea below the cliff",
+      "approved": "2026-12-06",
       "at": [
         0,
         0
       ]
     },
     "citadel": {
-      "tag": "citadel_ultra_a_2",
-      "cache_key": "2228347213a6e8586d02598e",
+      "tag": "citadel",
       "cells": [
         3,
         3
       ],
-      "model": "ultra",
-      "seed": 2,
-      "pass": "LM5",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.97,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.1
-      },
-      "post": null,
-      "fig_px": [
-        140,
-        136
+      "source": "user",
+      "pack": "ow_towns_a",
+      "file": "assets-src/gen/user_art/landmarks/ow_towns_a.png",
+      "sha256": "6addaa949d6a275541e6a67383a3d3e747a5fa23e186f650aad0a35bf01378c0",
+      "index": 3,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        135,
+        135
       ],
-      "approved": "2026-11-19",
-      "note": "LM5: approved as LM5 reviewed it (rim 4; fill 0.97, apron 0.1)",
+      "approved": "2026-12-06",
       "at": [
         0,
         2
       ]
     }
   },
-  "note": "LM5-INT: the user's picks of pass LM5 (Stability Ultra renders), re-cut offline from the render cache: the Western Keep (on a solid rock plinth) and the Citadel of Trials; before, both were the shared castle icon"
+  "note": "LM5-INT: the user's picks of pass LM5 (Stability Ultra renders), re-cut offline from the render cache: the Western Keep (on a solid rock plinth) and the Citadel of Trials; before, both were the shared castle icon. Pass OWA (user ruling 2026-12-06): every icon is now the user's own ChatGPT render (gen/user_art/landmarks/, gen/landmark_user.py), decoded on its exact pixel grid; the Bedrock sheet is archived in approved/_retired/landmarks_lm5_v1"
 }

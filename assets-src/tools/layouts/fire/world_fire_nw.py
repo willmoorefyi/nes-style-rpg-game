@@ -155,7 +155,8 @@ def objects(g, meta, trans) -> tuple[list[dict], dict]:
     at = _stamp_icons(g, meta, e, doors)
     stones = _promontory(g, meta)
     dx = doors["fir_crescent"][0] - at["town"][0]
-    out = [_deco("town_crescent", *at["town"], walk_cells=[[dx, 1]], collide="alpha") | {"name": "crescent_icon"},
+    out = [_deco("town_crescent", *at["town"], walk_cells=[[dx, 1]], collide="alpha")
+           | {"name": "crescent_icon", "alpha_min": 0.1},   # OWA: the user icon's top corners are 13 / 23 % art; they block
            _deco("volcano", *at["volcano"], walk_cells=[[1, 1]], collide="alpha"),
            _deco("cave_mouth", *at["cave"], walk_cells=[[1, 1]], style="snow"),
            _deco("buried_hull", *at["hull"], collide="alpha"),

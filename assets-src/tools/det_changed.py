@@ -207,9 +207,9 @@ def check_changed(BM, mid: str, rev: str | None = None, full: bool = False, seri
     rows = src["ground"].rstrip("\n").split("\n")
     wid, hgt = len(rows[0]), len(rows)
     kit = BM.load_map_kit(src)
-    current = R.digests(src, kit, wid, hgt, BM.footprint)
     folder = (out_dir / mid).resolve().relative_to(root.resolve()).as_posix()
     base = base_doc(root, rev, f"{folder}.yaml")
+    current = R.digests(src, kit, wid, hgt, BM.footprint, R.reads_of(base))   # OWA-D: the base's art reads
     cc_root, cc_files = closure or (R.REPO, R.compiler_closure())
     cc_changed = closure_changes(cc_root, rev, cc_files) if R.chunked(src) else []
     reason = fallback_reason(src, base, current, wid, hgt, cc_changed, full, rev)
@@ -233,6 +233,8 @@ def check_changed(BM, mid: str, rev: str | None = None, full: bool = False, seri
              for k in sorted(set(a) & set(b)) for f in ("below", "above", "collision") if a[k][f] != b[k][f]]
     if not errs:
         doc = yaml.safe_load((out_dir / f"{mid}.yaml").read_text())
+        if R.reads_of(doc) != R.reads_of(base):        # OWA-D: the tree's map digested over its own art reads
+            current = R.digests(src, kit, wid, hgt, BM.footprint, R.reads_of(doc))
         errs += compare_files(doc, current, out_dir, mid, runs[SEEDS[0]], BM.T, BM.CHUNK)
         errs += [f"{f}: changed since {rev[:12]} but its chunk digest did not (run --full)"
                  for f in unchanged_files(root, rev, folder, changed)]

@@ -293,7 +293,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "luf_props",
@@ -304,7 +305,8 @@
    "use": "props luf_pylon 1x2",
    "cut": {
     "rim": 4
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "luf_props2",
@@ -315,8 +317,81 @@
    "use": "props luf_legionary 1x2, luf_aqueduct 3x2",
    "cut": {
     "rim": 4
-   }
+   },
+   "superseded": "user"
   }
  ],
- "note": "AR-W2: the user's approved town theme of lufenia (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of lufenia (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "luf_aqueduct": {
+   "source": "user",
+   "pack": "sp_lufenia_onrac",
+   "file": "assets-src/gen/user_art/setpieces/sp_lufenia_onrac.png",
+   "sha256": "b8c91c67b8dc8a6c66bf8179b953fe81986ae83f6cdf4bc05b5628c144b95eb4",
+   "index": 0,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    114,
+    76
+   ],
+   "approved": "2026-12-06"
+  },
+  "luf_cupola": {
+   "source": "user",
+   "pack": "sp_lufenia_onrac",
+   "file": "assets-src/gen/user_art/setpieces/sp_lufenia_onrac.png",
+   "sha256": "b8c91c67b8dc8a6c66bf8179b953fe81986ae83f6cdf4bc05b5628c144b95eb4",
+   "index": 4,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    77,
+    39
+   ],
+   "approved": "2026-12-06"
+  },
+  "luf_forum": {
+   "source": "user",
+   "pack": "sp_lufenia_onrac",
+   "file": "assets-src/gen/user_art/setpieces/sp_lufenia_onrac.png",
+   "sha256": "b8c91c67b8dc8a6c66bf8179b953fe81986ae83f6cdf4bc05b5628c144b95eb4",
+   "index": 1,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    76,
+    116
+   ],
+   "approved": "2026-12-06"
+  },
+  "luf_legionary": {
+   "source": "user",
+   "pack": "sp_lufenia_onrac",
+   "file": "assets-src/gen/user_art/setpieces/sp_lufenia_onrac.png",
+   "sha256": "b8c91c67b8dc8a6c66bf8179b953fe81986ae83f6cdf4bc05b5628c144b95eb4",
+   "index": 2,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    35,
+    76
+   ],
+   "approved": "2026-12-06"
+  },
+  "luf_pylon": {
+   "source": "user",
+   "pack": "sp_lufenia_onrac",
+   "file": "assets-src/gen/user_art/setpieces/sp_lufenia_onrac.png",
+   "sha256": "b8c91c67b8dc8a6c66bf8179b953fe81986ae83f6cdf4bc05b5628c144b95eb4",
+   "index": 3,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    24,
+    76
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }

@@ -791,12 +791,13 @@ objects:
   x: 69
   y: 151
   parts:
-  - [town_melmond_icon_0_0, town_melmond_icon_0_1, town_melmond_icon_0_2, tree_clump]
+  - [tree_clump, town_melmond_icon_0_1, town_melmond_icon_0_2, tree_clump]
   - [town_melmond_icon_1_0, town_melmond_icon_1_1, town_melmond_icon_1_2, town_melmond_icon_1_3]
   - [town_melmond_icon_2_0, town_melmond_icon_2_1, town_melmond_icon_2_2, town_melmond_icon_2_3]
   walk_cells:
   - [3, 1]
   collide: alpha
+  alpha_min: 0.2
 - type: deco
   parts:
   - [tree_clump]
@@ -870,6 +871,7 @@ objects:
   walk_cells:
   - [0, 1]
   collide: alpha
+  alpha_min: 0.1
 - type: deco
   name: volcano
   parts:
@@ -2158,7 +2160,7 @@ encounters:
   - {id: wolf, min: 2, max: 4}
   weight: 1
 ambient:
-- {kind: smoke, x: 182, y: 196, ox: 26, oy: 12}
+- {kind: smoke, x: 182, y: 196, ox: 28, oy: 18}
 - {kind: flame, x: 200, y: 150, ox: 26, oy: 34, style: fire, glow: 48, requiredFlag: CS03_BEACON}
 hazards:
 - id: fir_ash_vents

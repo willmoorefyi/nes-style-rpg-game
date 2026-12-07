@@ -29,6 +29,7 @@ from PIL import Image  # noqa: E402
 
 from gen import bedrock as B  # noqa: E402
 from gen import landmark_pix as LP  # noqa: E402
+from gen import landmark_user as LU  # noqa: E402
 
 T = 48
 OUT = HERE / "approved" / "overworld" / "landmarks_lm"
@@ -152,9 +153,23 @@ def icon(name: str, spec: dict = SPEC, approved: str = APPROVED) -> tuple[Image.
     return im, meta
 
 
+def _user_icons() -> dict[str, dict]:
+    """Pass OWA: the user's frames of every icon, decoded once per process (gen/landmark_user.py)."""
+    return LU.frames_once({n: v[2] for sp in (SPEC, SPEC4, SPEC5) for n, v in sp.items()})
+
+
 def build(spec: dict = SPEC, sheet_name: str = "landmarks_lm", approved: str = APPROVED,
           note: str | None = None) -> tuple[Image.Image, dict]:
-    icons = {n: icon(n, spec, approved) for n in spec}
+    user = _user_icons()
+    icons = {}
+    for n in spec:
+        if n in user:                                  # pass OWA: the user's render replaces the Bedrock pick
+            m = {"tag": n, "cells": list(spec[n][2]), **LU.record(n, user[n]), "approved": LU.APPROVED}
+            if n in LU.NOTES:
+                m["note"] = LU.NOTES[n]
+            icons[n] = (user[n]["frame"], m)
+        else:
+            icons[n] = icon(n, spec, approved)
     shelves: list[list[str]] = [[]]
     used = 0
     for n in spec:                                   # shelf packing: rows of SHEET_W cells, each 3 cells high
@@ -178,10 +193,16 @@ def build(spec: dict = SPEC, sheet_name: str = "landmarks_lm", approved: str = A
                     cells[r0 + r][cx + c] = f"{n}_icon_{r}_{c}"
             land[n] = {**meta, "at": [r0, cx]}
             cx += w
-    meta = {"kit": "overworld", "sheet": sheet_name, "backend": "bedrock", "tool": "assets-src/gen/landmark_cut.py",
-            "approved": approved, "tile": T, "cells": cells, "materials": {}, "landmarks": land,
-            "note": note or ("LM-INT: the user's picks of passes LM / LM2 (Stability Ultra renders, the cave mouth "
-                             "and the windmill through remove_bg), re-cut offline from the render cache")}
+    every_user = all(v.get("source") == "user" for v in land.values())
+    note = note or ("LM-INT: the user's picks of passes LM / LM2 (Stability Ultra renders, the cave mouth and the "
+                    "windmill through remove_bg), re-cut offline from the render cache")
+    if every_user:
+        note += (". Pass OWA (user ruling 2026-12-06): every icon is now the user's own ChatGPT render "
+                 "(gen/user_art/landmarks/, gen/landmark_user.py), decoded on its exact pixel grid; the Bedrock "
+                 f"sheet is archived in approved/_retired/{sheet_name}_v1")
+    meta = {"kit": "overworld", "sheet": sheet_name, "backend": "user" if every_user else "bedrock",
+            "tool": "assets-src/gen/landmark_cut.py", "approved": LU.APPROVED if every_user else approved,
+            "tile": T, "cells": cells, "materials": {}, "landmarks": land, "note": note}
     return sheet, meta
 
 

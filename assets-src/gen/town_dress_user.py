@@ -18,13 +18,12 @@ only the sheet's layout); `check` re-imports every render and rebuilds the commi
 """
 from __future__ import annotations
 
-import hashlib
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-from gen.landmark_pix import components, snap15
+from gen import user_grid as UG
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "user_art" / "props_td"
@@ -52,74 +51,13 @@ PACKS: dict[str, tuple[str, int, list[str]]] = {
 PACK_OF = {pid: (pack, i) for pack, (_, _, ids) in PACKS.items() for i, pid in enumerate(ids)}
 
 
-def _pitch(a: np.ndarray) -> int:
-    runs = []
-    for y in range(0, a.shape[0], 3):
-        idx = np.flatnonzero(np.any(np.diff(a[y], axis=0) != 0, axis=1))
-        runs.append(np.diff(idx))
-    h = np.bincount(np.concatenate(runs))
-    return int(np.argmax(h[2:]) + 2)
-
-
-def _phase(edges: np.ndarray, p: int) -> int:
-    return int(np.argmax(np.bincount(edges % p, minlength=p)))
-
-
 def decode(pack: str) -> dict[str, dict]:
-    """pack -> {prop id: {"frame": RGBA footprint image, "pitch", "art_px": [w, h], "index"}}; raises on a defect."""
-    sha, nrows, ids = PACKS[pack]
-    path = ART / f"{pack}.png"
-    data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != sha:
-        raise SystemExit(f"town_dress_user: {path} does not match its recorded sha256")
-    a = np.asarray(Image.open(path).convert("RGB")).astype(np.int32)
-    fg = ~np.all(a == KEY, axis=2)
-    lab, n = components(fg)
-    if n != len(ids):
-        raise SystemExit(f"town_dress_user: {pack} has {n} pieces, its layout {len(ids)}")
-    band = a.shape[0] / nrows
-    figs = []
-    for i in range(1, n + 1):
-        ys, xs = np.nonzero(lab == i)
-        figs.append((int((ys.min() + ys.max()) / 2 // band), int(xs.min()), i, ys, xs))
-    figs.sort(key=lambda f: (f[0], f[1]))
-    p = _pitch(a)
+    """pack -> {prop id: {"frame": RGBA footprint image, "pitch", "art_px": [w, h], "index"}}; raises on a defect
+    (gen/user_grid.py; a prop over its footprint is refused, not shrunk)."""
     from gen.town_dress_spec import SPEC
-    out = {}
-    for k, (pid, (_, _, i, ys, xs)) in enumerate(zip(ids, figs)):
-        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-        sub = a[y0:y1, x0:x1]
-        ex = np.nonzero(np.any(np.diff(sub, axis=1) != 0, axis=2))[1] + 1 + x0
-        ey = np.nonzero(np.any(np.diff(sub, axis=0) != 0, axis=2))[0] + 1 + y0
-        fx, fy = _phase(ex, p), _phase(ey, p)
-        bx0 = x0 - ((x0 - fx) % p)                     # the block grid's first column / row at or before the figure
-        by0 = y0 - ((y0 - fy) % p)
-        cols = np.arange(bx0, x1, p)
-        rows = np.arange(by0, y1, p)
-        m = lab == i
-        art = np.zeros((len(rows), len(cols), 4), np.uint8)
-        for r, yy in enumerate(rows):
-            for c, xx in enumerate(cols):
-                blk, bm = a[yy:yy + p, xx:xx + p], m[yy:yy + p, xx:xx + p]
-                if not bm.any():
-                    continue
-                if not bm.all() or (blk != blk[0, 0]).any():
-                    raise SystemExit(f"town_dress_user: {pack} {pid}: block at ({xx}, {yy}) is not one colour")
-                art[r, c, :3] = snap15(blk[0, 0].astype(np.float32)[None])[0]
-                art[r, c, 3] = 255
-        al = art[..., 3] > 0                           # trim to the figure
-        rr, cc = np.nonzero(al)
-        art = art[rr.min():rr.max() + 1, cc.min():cc.max() + 1]
-        h, w = art.shape[:2]
-        cw, ch = SPEC[pid][2]
-        W, H = cw * T, ch * T
-        if w > W or h > H - 1:
-            raise SystemExit(f"town_dress_user: {pack} {pid}: {w}x{h} art px over its {W}x{H} footprint")
-        frame = np.zeros((H, W, 4), np.uint8)
-        ox, oy = (W - w) // 2, H - 1 - h
-        frame[oy:oy + h, ox:ox + w] = art
-        out[pid] = {"frame": Image.fromarray(frame, "RGBA"), "pitch": p, "art_px": [w, h], "index": k}
-    return out
+    sha, nrows, ids = PACKS[pack]
+    got = UG.decode(ART / f"{pack}.png", sha, nrows, [(pid, SPEC[pid][2]) for pid in ids], tag="town_dress_user")
+    return {pid: {k: v for k, v in f.items() if k != "shrink"} for pid, f in got.items()}
 
 
 def frames() -> dict[str, dict]:

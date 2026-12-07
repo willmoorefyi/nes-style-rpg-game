@@ -178,7 +178,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "mel_props",
@@ -189,8 +190,67 @@
    "use": "props mel_cross 1x1, mel_stone 1x1, mel_brazier 1x1",
    "cut": {
     "rim": 4
-   }
+   },
+   "superseded": "user"
   }
  ],
- "note": "AR-W2: the user's approved town theme of melmond (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of melmond (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "mel_barricade": {
+   "source": "user",
+   "pack": "sp_melmond_pravoka",
+   "file": "assets-src/gen/user_art/setpieces/sp_melmond_pravoka.png",
+   "sha256": "c0d9292dd905b441a69df7fe152080656c67f88eb0d1d4fe4705bbf276149c4e",
+   "index": 0,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    115,
+    76
+   ],
+   "approved": "2026-12-06"
+  },
+  "mel_brazier": {
+   "source": "user",
+   "pack": "sp_melmond_pravoka",
+   "file": "assets-src/gen/user_art/setpieces/sp_melmond_pravoka.png",
+   "sha256": "c0d9292dd905b441a69df7fe152080656c67f88eb0d1d4fe4705bbf276149c4e",
+   "index": 1,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    35,
+    38
+   ],
+   "approved": "2026-12-06"
+  },
+  "mel_cross": {
+   "source": "user",
+   "pack": "sp_melmond_pravoka",
+   "file": "assets-src/gen/user_art/setpieces/sp_melmond_pravoka.png",
+   "sha256": "c0d9292dd905b441a69df7fe152080656c67f88eb0d1d4fe4705bbf276149c4e",
+   "index": 2,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    34,
+    38
+   ],
+   "approved": "2026-12-06"
+  },
+  "mel_stone": {
+   "source": "user",
+   "pack": "sp_melmond_pravoka",
+   "file": "assets-src/gen/user_art/setpieces/sp_melmond_pravoka.png",
+   "sha256": "c0d9292dd905b441a69df7fe152080656c67f88eb0d1d4fe4705bbf276149c4e",
+   "index": 3,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    36,
+    38
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }

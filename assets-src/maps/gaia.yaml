@@ -235,6 +235,7 @@ objects:
   x: 4
   y: 37
   collide: alpha
+  alpha_min: 0.4
 - type: deco
   parts:
   - [windmill_icon_0_0, windmill_icon_0_1]
@@ -243,6 +244,7 @@ objects:
   x: 33
   y: 36
   collide: alpha
+  alpha_min: 0.4
 - type: deco
   parts:
   - [windmill_icon_0_0, windmill_icon_0_1]
@@ -251,6 +253,7 @@ objects:
   x: 15
   y: 26
   collide: alpha
+  alpha_min: 0.4
 - type: deco
   parts:
   - [windmill_icon_0_0, windmill_icon_0_1]
@@ -259,6 +262,7 @@ objects:
   x: 21
   y: 13
   collide: alpha
+  alpha_min: 0.4
 - type: deco
   parts:
   - [windmill_icon_0_0, windmill_icon_0_1]
@@ -267,6 +271,7 @@ objects:
   x: 10
   y: 4
   collide: alpha
+  alpha_min: 0.4
 - type: deco
   parts:
   - [windmill_icon_0_0, windmill_icon_0_1]

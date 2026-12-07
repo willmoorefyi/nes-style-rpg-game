@@ -373,12 +373,126 @@ def placeholder_material(name: str, size: int = 96) -> np.ndarray:
     return np.clip(img, 0, 255).astype(np.uint8)
 
 
+class ArtReads:
+    """OWA-D: the kit art one compile looked at. `names` holds "part:<n>", "mat:<n>" and "ok:<n>" (an `approved`
+    membership) for every lookup, found or not (an absent name changes the output too); `all` is set when the
+    compile walked a whole table (iteration), and then the digest falls back to the whole kit."""
+
+    def __init__(self) -> None:
+        self.names: set[str] = set()
+        self.all = False
+        self.where = ""                  # the first walk's caller (file:line), reported by the compile
+
+    def walked(self) -> None:
+        if not self.all:
+            import traceback
+            fr = [f for f in traceback.extract_stack()[:-3] if not f.filename.endswith("kit.py")]
+            self.where = f"{Path(fr[-1].filename).name}:{fr[-1].lineno}" if fr else "?"
+        self.all = True
+
+
+class _Tracked(dict):
+    """A kit table that records each lookup in its ArtReads (dict subclass: `[]`, `get`, `in` and iteration are
+    recorded; plain dict methods that bypass them are not used by the compiler: the art-reads selftest proves the
+    recorded set is complete by recompiling with every other name removed)."""
+    kind = ""
+    log: ArtReads | None = None
+
+    def _rec(self, k) -> None:
+        if self.log is not None:
+            self.log.names.add(f"{self.kind}:{k}")
+
+    def _walk(self) -> None:
+        if self.log is not None:
+            self.log.walked()
+
+    def __getitem__(self, k):
+        self._rec(k); return super().__getitem__(k)
+
+    def get(self, k, d=None):
+        self._rec(k); return super().get(k, d)
+
+    def __contains__(self, k):
+        self._rec(k); return super().__contains__(k)
+
+    def __iter__(self):
+        self._walk(); return super().__iter__()
+
+    def keys(self):
+        self._walk(); return super().keys()
+
+    def items(self):
+        self._walk(); return super().items()
+
+    def values(self):
+        self._walk(); return super().values()
+
+    def copy(self):
+        """A copy that keeps recording into the same log (no walk: the copy is made below the recorder)."""
+        out = _Tracked(dict.items(self))
+        out.kind, out.log = self.kind, self.log
+        return out
+
+    def __setitem__(self, k, v):
+        # a compile adds derived art (`name@style` variants) and may overwrite: remember the table as loaded, so the
+        # digest (Kit.untracked) always sees the kit a fresh process loads
+        orig = self.__dict__.setdefault("_orig", {})
+        if k not in orig:
+            orig[k] = dict.get(self, k, _ABSENT)
+        super().__setitem__(k, v)
+
+    def loaded(self) -> dict:
+        """The table as it was when tracking began (entries added during the compile left out)."""
+        out = dict(dict.items(self))
+        for k, v in self.__dict__.get("_orig", {}).items():
+            if v is _ABSENT:
+                out.pop(k, None)
+            else:
+                out[k] = v
+        return out
+
+
+_ABSENT = object()
+
+
+class _TrackedSet(set):
+    log: ArtReads | None = None
+
+    def __contains__(self, k):
+        if self.log is not None:
+            self.log.names.add(f"ok:{k}")
+        return super().__contains__(k)
+
+    def __iter__(self):
+        if self.log is not None:
+            self.log.walked()
+        return super().__iter__()
+
+
 @dataclass
 class Kit:
     id: str
     parts: dict[str, Image.Image] = field(default_factory=dict)
     materials: dict[str, np.ndarray] = field(default_factory=dict)
     approved: set[str] = field(default_factory=set)   # part / material names that come from approved art
+    reads: ArtReads | None = None                     # OWA-D: set by track()
+
+    def track(self) -> ArtReads:
+        """Record every art lookup from now on (a compile calls this once its kit is loaded)."""
+        log = ArtReads()
+        parts, mats = _Tracked(self.parts), _Tracked(self.materials)
+        parts.kind, mats.kind = "part", "mat"
+        ok = _TrackedSet(self.approved)
+        parts.log = mats.log = ok.log = log
+        self.parts, self.materials, self.approved, self.reads = parts, mats, ok, log
+        return log
+
+    def untracked(self) -> "Kit":
+        """The same art as plain tables (the digest reads through this, so hashing records nothing)."""
+        parts = self.parts.loaded() if isinstance(self.parts, _Tracked) else dict(dict.items(self.parts))
+        mats = self.materials.loaded() if isinstance(self.materials, _Tracked) else dict(dict.items(self.materials))
+        return Kit(self.id, parts, mats,
+                   set().union(set.copy(self.approved) if isinstance(self.approved, set) else self.approved))
 
     def part(self, name: str) -> Image.Image:
         if name not in self.parts:

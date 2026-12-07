@@ -58,6 +58,7 @@ def variants(kit: K.Kit) -> dict[str, tuple[np.ndarray, tuple[int, int]]]:
     and 0.5 / 0.6 boulders (holes filled)."""
     peak = kit.part("peak")
     key = peak.tobytes() + (kit.parts["boulder"].tobytes() if "boulder" in kit.parts else b"")
+    key += b"|approved" if "boulder" in kit.approved else b"|placeholder"   # the boulder variants need it (OWA-D)
     if key in _VARIANTS:
         return _VARIANTS[key]
     out = {}

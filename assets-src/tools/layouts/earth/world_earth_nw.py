@@ -5,7 +5,8 @@ EARTH content (`world_earth.py`, `earth/world_earth_sites.py`) ported onto the g
 - the five cave mouths (the dwarf hall, both giant's tunnel mouths, Sarda's cave, the Cavern of Earth): today's 2x2
   `cave_mouth` decos, each with its door as the walk cell (the same column of the mouth as today);
 - Melmond: the approved 4x3 `town_melmond` icon (LM4-INT) over its box, the door its walk cell [3, 1] west of the
-  gate, the copse in the art's empty top-right cell (OW-2), and the seeded copses, bushes and stones round it
+  gate, the copse in the art's empty top-right cell (OW-2) and, since OWA, its top-left cell, and the seeded copses,
+  bushes and stones round it
   (`world_dress.scatter`, today's seed);
 - the windmill on the rise north-west of Melmond, the rotted shrine in the badlands south-east of the Cavern (its
   south row inspected, today's text); each placed at today's offset from
@@ -127,11 +128,13 @@ def melmond(g: np.ndarray, ents: dict, doors: dict) -> list[dict]:
             g[y, x] = "."
     parts = [list(r) for r in kit.landmark_parts("town_melmond")]
     parts[row - 1][col] = "tree_clump"
+    parts[0][0] = "tree_clump"           # OWA: the user icon's walls fill the top row's middle cells (48 / 40 % art,
+                                         # blocked), which would seal its near-empty top-left cell: a copse there too
     gx, gy = gate
     taken = set(icon) | {gate, (gx, gy - 1), (gx, gy + 1), (gx + 1, gy), (gx - 1, gy)}
     walk = lambda c: g[c[1], c[0]] == "."  # noqa: E731
     return [{"type": "deco", "name": "melmond", "x": tx, "y": ty, "parts": parts, "walk_cells": [[col, row]],
-             "collide": "alpha"},
+             "collide": "alpha", "alpha_min": 0.2},   # OWA: the wall end under the door is 24 % art; it must block
             *scatter(icon, taken, T.DRESS_SEED, ring_of(icon), walk, door_sides(door, icon, taken), gate)]
 
 

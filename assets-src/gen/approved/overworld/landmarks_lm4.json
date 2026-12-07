@@ -1,9 +1,9 @@
 {
   "kit": "overworld",
   "sheet": "landmarks_lm4",
-  "backend": "bedrock",
+  "backend": "user",
   "tool": "assets-src/gen/landmark_cut.py",
-  "approved": "2026-11-19",
+  "approved": "2026-12-06",
   "tile": 48,
   "cells": [
     [
@@ -226,554 +226,353 @@
   "materials": {},
   "landmarks": {
     "town_melmond": {
-      "tag": "town_melmond_ultra_a_1",
-      "cache_key": "709c3c99c3b59268d8f2c9b4",
+      "tag": "town_melmond",
       "cells": [
         4,
         3
       ],
-      "model": "ultra",
-      "seed": 1,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "oval": [
-          0.51,
-          0.52,
-          0.43,
-          0.37
-        ],
-        "oval_top": 0.4,
-        "drop": [
-          [
-            0.0,
-            0.3,
-            0.085,
-            0.5
-          ]
-        ]
-      },
-      "pixelize": {
-        "fill": 0.97,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.12,
-        "hfill": 0.82
-      },
-      "post": null,
-      "fig_px": [
-        175,
-        118
+      "source": "user",
+      "pack": "ow_towns_b",
+      "file": "assets-src/gen/user_art/landmarks/ow_towns_b.png",
+      "sha256": "cfc4b9882981a85cbcc3909d560fe0368d5c3f6799910c9414e5fa882854710a",
+      "index": 0,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        180,
+        135
       ],
-      "approved": "2026-11-19",
-      "note": "WL: the render's ground runs off its left and right edges and ends in a flat cliff slab, so the icon was flat-cut on three sides; the ground outside an oval round the walls (oval, below oval_top) and a grass tuft at the left edge (drop) are cut away: the whole ring on a thin lip, scaled to 0.82 of the box height (hfill) so the top row stays mostly sky (its middle cells stay walkable behind the walls, under the 25 % alpha_min)",
+      "approved": "2026-12-06",
       "at": [
         0,
         0
       ]
     },
     "town_onrac": {
-      "tag": "town_onrac_ultra_a_2",
-      "cache_key": "d495d457c76fb08d332861f9",
+      "tag": "town_onrac",
       "cells": [
         5,
         3
       ],
-      "model": "ultra",
-      "seed": 2,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.97,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        233,
-        130
+      "source": "user",
+      "pack": "ow_towns_b",
+      "file": "assets-src/gen/user_art/landmarks/ow_towns_b.png",
+      "sha256": "cfc4b9882981a85cbcc3909d560fe0368d5c3f6799910c9414e5fa882854710a",
+      "index": 1,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        225,
+        135
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         0,
         4
       ]
     },
     "town_pravoka": {
-      "tag": "town_pravoka_ultra_a_3",
-      "cache_key": "44ff0df3838561d243ffe09b",
+      "tag": "town_pravoka",
       "cells": [
         3,
         3
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "sea_y": 0.45,
-        "drop": [
-          [
-            0.0,
-            0.735,
-            0.49,
-            1.0
-          ],
-          [
-            0.0,
-            0.69,
-            0.39,
-            0.735
-          ]
-        ]
-      },
-      "pixelize": {
-        "fill": 0.97,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.12
-      },
-      "post": null,
-      "fig_px": [
-        140,
-        105
+      "source": "user",
+      "pack": "ow_towns_a",
+      "file": "assets-src/gen/user_art/landmarks/ow_towns_a.png",
+      "sha256": "6addaa949d6a275541e6a67383a3d3e747a5fa23e186f650aad0a35bf01378c0",
+      "index": 0,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        135,
+        135
       ],
-      "approved": "2026-11-19",
-      "note": "LM4-INT: re-cut bigger (3x3, user ruling 2026-11-19; LM4 reviewed it at 2x2): the painted sea round the walls (sea_y) and the pier with its boat (drop) are cut away, the rock footing kept; WL: the drop keeps the rocks left of the gate (no flat-cut notch), a pier stub stays under it",
+      "approved": "2026-12-06",
       "at": [
         0,
         9
       ]
     },
     "town_elfheim": {
-      "tag": "town_elfheim_ultra_a_3",
-      "cache_key": "89d203e1f452094af4fde9dc",
+      "tag": "town_elfheim",
       "cells": [
         3,
         3
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.97,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.12
-      },
-      "post": null,
-      "fig_px": [
-        140,
-        129
+      "source": "user",
+      "pack": "ow_towns_a",
+      "file": "assets-src/gen/user_art/landmarks/ow_towns_a.png",
+      "sha256": "6addaa949d6a275541e6a67383a3d3e747a5fa23e186f650aad0a35bf01378c0",
+      "index": 1,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        135,
+        135
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         0,
         12
       ]
     },
     "town_crescent": {
-      "tag": "town_crescent_ultra_b_4",
-      "cache_key": "62c1d000e031f2dcdca68c18",
+      "tag": "town_crescent",
       "cells": [
         3,
         3
       ],
-      "model": "ultra",
-      "seed": 4,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "oval": [
-          0.5,
-          0.52,
-          0.47,
-          0.43
-        ],
-        "oval_top": 0.45
-      },
-      "pixelize": {
-        "fill": 0.97,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.12
-      },
-      "post": null,
-      "fig_px": [
-        140,
-        133
+      "source": "user",
+      "pack": "ow_towns_a",
+      "file": "assets-src/gen/user_art/landmarks/ow_towns_a.png",
+      "sha256": "6addaa949d6a275541e6a67383a3d3e747a5fa23e186f650aad0a35bf01378c0",
+      "index": 2,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        135,
+        135
       ],
-      "approved": "2026-11-19",
-      "note": "WL: the render's ground runs off its left and right edges (flat-cut sides); cut to an oval lip",
+      "approved": "2026-12-06",
       "at": [
         3,
         0
       ]
     },
     "town_gaia": {
-      "tag": "town_gaia_ultra_a_3",
-      "cache_key": "47fb9c70bf664d435f608910",
+      "tag": "town_gaia",
       "cells": [
         3,
         2
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.97,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.12
-      },
-      "post": null,
-      "fig_px": [
-        140,
-        80
+      "source": "user",
+      "pack": "ow_towns_b",
+      "file": "assets-src/gen/user_art/landmarks/ow_towns_b.png",
+      "sha256": "cfc4b9882981a85cbcc3909d560fe0368d5c3f6799910c9414e5fa882854710a",
+      "index": 2,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        135,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         3,
         3
       ]
     },
     "lufenia": {
-      "tag": "lufenia_ultra_a_3",
-      "cache_key": "d3fecf9be5789401cb7e4668",
+      "tag": "lufenia",
       "cells": [
         4,
         2
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.97,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.1
-      },
-      "post": null,
-      "fig_px": [
-        186,
-        91
+      "source": "user",
+      "pack": "ow_towns_b",
+      "file": "assets-src/gen/user_art/landmarks/ow_towns_b.png",
+      "sha256": "cfc4b9882981a85cbcc3909d560fe0368d5c3f6799910c9414e5fa882854710a",
+      "index": 3,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        180,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         3,
         6
       ]
     },
     "brig": {
-      "tag": "brig_ultra_b_4",
-      "cache_key": "58f156f5112d6d559d3c676c",
+      "tag": "brig",
       "cells": [
         4,
         3
       ],
-      "model": "ultra",
-      "seed": 4,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4,
-        "base_y": 0.9
-      },
-      "pixelize": {
-        "fill": 0.95,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        182,
-        134
+      "source": "user",
+      "pack": "ow_boats",
+      "file": "assets-src/gen/user_art/landmarks/ow_boats.png",
+      "sha256": "a7a15ac5e95638bc0c9a06ef31b0a6c1d628a0d9e4fa1228ee042bf98ba8d533",
+      "index": 0,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        180,
+        135
       ],
-      "approved": "2026-11-19",
-      "note": "WL: the render's painted foam under the keel is cut (base_y); the map draws the hull into the water (deco waterline, tools/waterline.py)",
+      "approved": "2026-12-06",
+      "note": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
       "at": [
         3,
         10
       ]
     },
     "submarine": {
-      "tag": "submarine_ultra_b_6",
-      "cache_key": "739cea1ec20fc8eb089366ce",
+      "tag": "submarine",
       "cells": [
         4,
         2
       ],
-      "model": "ultra",
-      "seed": 6,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.95,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        182,
-        85
+      "source": "user",
+      "pack": "ow_boats",
+      "file": "assets-src/gen/user_art/landmarks/ow_boats.png",
+      "sha256": "a7a15ac5e95638bc0c9a06ef31b0a6c1d628a0d9e4fa1228ee042bf98ba8d533",
+      "index": 1,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        180,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
+      "note": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
       "at": [
         6,
         0
       ]
     },
     "fishing_boat": {
-      "tag": "fishing_boat_ultra_a_3",
-      "cache_key": "db9e0440ec808448a0ea3778",
+      "tag": "fishing_boat",
       "cells": [
         3,
         2
       ],
-      "nobg_key": "2597a2c1c2b85771187fce11",
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM4",
-      "cut": {
-        "mode": "remove_bg",
-        "tol": 28
-      },
-      "pixelize": {
-        "fill": 0.95,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        137,
-        85
+      "source": "user",
+      "pack": "ow_boats",
+      "file": "assets-src/gen/user_art/landmarks/ow_boats.png",
+      "sha256": "a7a15ac5e95638bc0c9a06ef31b0a6c1d628a0d9e4fa1228ee042bf98ba8d533",
+      "index": 2,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        135,
+        90
       ],
-      "approved": "2026-11-19",
-      "note": "LM4: through remove_bg (it drops the render's white reflection on the water)",
+      "approved": "2026-12-06",
+      "note": "OWA: drawn with its whole hull; the map draws the lower hull into the water (deco waterline)",
       "at": [
         6,
         4
       ]
     },
     "bell_tower": {
-      "tag": "bell_tower_ultra_a_2",
-      "cache_key": "7427f3aca030b3112ef6454a",
+      "tag": "bell_tower",
       "cells": [
         2,
         3
       ],
-      "model": "ultra",
-      "seed": 2,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective"
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        133
+      "source": "user",
+      "pack": "ow_tall_b",
+      "file": "assets-src/gen/user_art/landmarks/ow_tall_b.png",
+      "sha256": "2b906425a7db25cf91f910adca8c406fe8b0edcae2c8d13e4b5ab28c0f86fd93",
+      "index": 0,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        135
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         6,
         7
       ]
     },
     "lighthouse": {
-      "tag": "lighthouse_ultra_a_3",
-      "cache_key": "03de232e07f7214f74e33a7e",
+      "tag": "lighthouse",
       "cells": [
         2,
         3
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.1
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        131
+      "source": "user",
+      "pack": "ow_tall_a",
+      "file": "assets-src/gen/user_art/landmarks/ow_tall_a.png",
+      "sha256": "6960a4a6705a0d2eafb8e792dffb6382a790f9dc9f8987468884b317a1449e96",
+      "index": 3,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        135
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         6,
         9
       ]
     },
     "mirage_tower": {
-      "tag": "mirage_tower_ultra_a_1",
-      "cache_key": "a3d09bb1fd1c99cb0159a424",
+      "tag": "mirage_tower",
       "cells": [
         2,
         3
       ],
-      "model": "ultra",
-      "seed": 1,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.1
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        121
+      "source": "user",
+      "pack": "ow_tall_b",
+      "file": "assets-src/gen/user_art/landmarks/ow_tall_b.png",
+      "sha256": "2b906425a7db25cf91f910adca8c406fe8b0edcae2c8d13e4b5ab28c0f86fd93",
+      "index": 1,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        135
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         6,
         11
       ]
     },
     "standing_stones": {
-      "tag": "standing_stones_ultra_a_1",
-      "cache_key": "4dedbe1adec5f94c29966260",
+      "tag": "standing_stones",
       "cells": [
         2,
         2
       ],
-      "model": "ultra",
-      "seed": 1,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.2
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        69
+      "source": "user",
+      "pack": "ow_square",
+      "file": "assets-src/gen/user_art/landmarks/ow_square.png",
+      "sha256": "54e07831ff1ffe70a2e03a22d76b38f8e3f88ee5d9135d247fe11f3ea4519305",
+      "index": 6,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         6,
         13
       ]
     },
     "hermit_hut": {
-      "tag": "hermit_hut_ultra_a_3",
-      "cache_key": "a6c7cb7e75cc2b60f63cf20e",
+      "tag": "hermit_hut",
       "cells": [
         2,
         2
       ],
-      "model": "ultra",
-      "seed": 3,
-      "pass": "LM4",
-      "cut": {
-        "mode": "flood",
-        "tol": 28,
-        "rim": 4
-      },
-      "pixelize": {
-        "fill": 0.92,
-        "colors": 14,
-        "seed": 0,
-        "sharpen": 1.0,
-        "outline": "selective",
-        "apron": 0.15
-      },
-      "post": null,
-      "fig_px": [
-        88,
-        76
+      "source": "user",
+      "pack": "ow_square",
+      "file": "assets-src/gen/user_art/landmarks/ow_square.png",
+      "sha256": "54e07831ff1ffe70a2e03a22d76b38f8e3f88ee5d9135d247fe11f3ea4519305",
+      "index": 7,
+      "pitch": 3,
+      "shrink": 1,
+      "art_px": [
+        90,
+        90
       ],
-      "approved": "2026-11-19",
+      "approved": "2026-12-06",
       "at": [
         9,
         0
       ]
     }
   },
-  "note": "LM4-INT: the user's picks of pass LM4 (Stability Ultra renders, the fishing boat through remove_bg), re-cut offline from the render cache: the town icons of Melmond, Onrac, Pravoka, Elfheim, Crescent and Gaia, Lufenia's icon, the brig, submarine and fishing boat, and the bell tower, lighthouse, Mirage Tower, standing stones and hermit's hut"
+  "note": "LM4-INT: the user's picks of pass LM4 (Stability Ultra renders, the fishing boat through remove_bg), re-cut offline from the render cache: the town icons of Melmond, Onrac, Pravoka, Elfheim, Crescent and Gaia, Lufenia's icon, the brig, submarine and fishing boat, and the bell tower, lighthouse, Mirage Tower, standing stones and hermit's hut. Pass OWA (user ruling 2026-12-06): every icon is now the user's own ChatGPT render (gen/user_art/landmarks/, gen/landmark_user.py), decoded on its exact pixel grid; the Bedrock sheet is archived in approved/_retired/landmarks_lm4_v1"
 }

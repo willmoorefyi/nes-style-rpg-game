@@ -4,6 +4,7 @@
  * (assets-src/tools/layouts/props_ar_maps.py through common.Room.write) and their compiled flame lights.
  */
 import { describe, it, expect } from 'vitest';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { validateMapData } from '../../src/core/schemaValidation.js';
@@ -15,6 +16,9 @@ interface Prop { tag: string; cache_key: string; pass: string; model: string; se
 interface Sheet { tile: number; backend: string; cells: (string | null)[][]; props: Record<string, Prop> }
 
 const sheet = JSON.parse(readFileSync('assets-src/gen/approved/dungeon/props_ar.json', 'utf-8')) as Sheet;
+// pass DPU (user ruling 2026-12-07): every prop is now the user's ChatGPT render; the Bedrock picks' history is
+// checked on the archived sheet
+const old = JSON.parse(readFileSync('assets-src/gen/approved/_retired/props_ar_v1/props_ar.json', 'utf-8')) as Sheet;
 const ledger = readFileSync('assets-src/gen/cache/bedrock_ledger.jsonl', 'utf-8').trim().split('\n')
   .map((l) => JSON.parse(l) as { event: string; key?: string; pass?: string; purpose?: string });
 
@@ -54,11 +58,11 @@ const propOf = (o: Obj): string | null => {
 };
 
 describe('the AR dungeon-prop sheet', () => {
-  it('holds exactly the usable set of the rulings, each from a ledgered AR ar_props render', () => {
-    expect(Object.keys(sheet.props).sort())
+  it('the archived Bedrock sheet held exactly the usable set of the rulings, each from a ledgered AR render', () => {
+    expect(Object.keys(old.props).sort())
       .toEqual([...STRONG, ...WEAK, ...Object.keys(REROLLED), ...Object.keys(LATER)].sort());
-    expect(sheet.backend).toBe('bedrock');
-    for (const [id, p] of Object.entries(sheet.props)) {
+    expect(old.backend).toBe('bedrock');
+    for (const [id, p] of Object.entries(old.props)) {
       const row = ledger.find((r) => r.event === 'request' && r.key === p.cache_key);
       expect(row, `${id}: ${p.cache_key} in the BR ledger`).toBeDefined();
       expect(row!.pass).toBe('AR');
@@ -66,7 +70,18 @@ describe('the AR dungeon-prop sheet', () => {
       expect(p.pass).toBe('AR');                       // ar_dragon is a pass AR purpose too
       expect(p.approved).toBe(id in LATER ? LATER[id].approved : '2026-11-21');
     }
-    for (const [id, tag] of Object.entries(REROLLED)) expect(sheet.props[id].tag).toBe(tag);
+    for (const [id, tag] of Object.entries(REROLLED)) expect(old.props[id].tag).toBe(tag);
+  });
+
+  it('DPU: holds the same props as the user\'s renders, tracked and matching their sha256, at the same sizes', () => {
+    expect(sheet.backend).toBe('user');
+    expect(Object.keys(sheet.props).sort()).toEqual(Object.keys(old.props).sort());
+    for (const [id, p] of Object.entries(sheet.props) as [string, Prop & { source: string; file: string;
+      sha256: string }][]) {
+      expect([p.source, p.approved, p.place], id).toEqual(['user', '2026-12-07', old.props[id].place]);
+      expect(p.cells, id).toEqual(old.props[id].cells);
+      expect(createHash('sha256').update(readFileSync(p.file)).digest('hex'), id).toBe(p.sha256);
+    }
   });
 
   it('names its cells ar_<id>_<r>_<c> at each prop\'s place, the wall props marked', () => {

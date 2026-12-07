@@ -180,7 +180,8 @@
    "use": "props cre_gondola 2x2, cre_gondola2 1x2, cre_wellhead 1x2",
    "cut": {
     "rim": 4
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cre_chimney",
@@ -208,5 +209,49 @@
    ]
   }
  ],
- "note": "AR-W2: the user's approved town theme of crescent (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of crescent (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "cre_gondola": {
+   "source": "user",
+   "pack": "sp_cornelia_crescent",
+   "file": "assets-src/gen/user_art/setpieces/sp_cornelia_crescent.png",
+   "sha256": "08a1e252a30f65cb4aedf86b5fb00ff184534577c4e60551d02db16f23eb7708",
+   "index": 3,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    90,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "cre_gondola2": {
+   "source": "user",
+   "pack": "sp_cornelia_crescent",
+   "file": "assets-src/gen/user_art/setpieces/sp_cornelia_crescent.png",
+   "sha256": "08a1e252a30f65cb4aedf86b5fb00ff184534577c4e60551d02db16f23eb7708",
+   "index": 4,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    45,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "cre_wellhead": {
+   "source": "user",
+   "pack": "sp_cornelia_crescent",
+   "file": "assets-src/gen/user_art/setpieces/sp_cornelia_crescent.png",
+   "sha256": "08a1e252a30f65cb4aedf86b5fb00ff184534577c4e60551d02db16f23eb7708",
+   "index": 5,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    45,
+    90
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }

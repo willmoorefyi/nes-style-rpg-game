@@ -50,7 +50,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "dwf_cart",
@@ -65,7 +66,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "dwf_props",
@@ -93,5 +95,77 @@
    ]
   }
  ],
- "note": "AR-W2: the user's approved town theme of dwarf (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of dwarf (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "dwf_anvil": {
+   "source": "user",
+   "pack": "sp_dwarf",
+   "file": "assets-src/gen/user_art/setpieces/sp_dwarf.png",
+   "sha256": "fbb85d957adcc8a75fdb446ef257368af96fc8a7aa10331ffe8e4fa3e951e9b5",
+   "index": 4,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    45,
+    45
+   ],
+   "approved": "2026-12-06"
+  },
+  "dwf_cart": {
+   "source": "user",
+   "pack": "sp_dwarf",
+   "file": "assets-src/gen/user_art/setpieces/sp_dwarf.png",
+   "sha256": "fbb85d957adcc8a75fdb446ef257368af96fc8a7aa10331ffe8e4fa3e951e9b5",
+   "index": 1,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    90,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "dwf_forge": {
+   "source": "user",
+   "pack": "sp_dwarf",
+   "file": "assets-src/gen/user_art/setpieces/sp_dwarf.png",
+   "sha256": "fbb85d957adcc8a75fdb446ef257368af96fc8a7aa10331ffe8e4fa3e951e9b5",
+   "index": 0,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    90,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "dwf_king": {
+   "source": "user",
+   "pack": "sp_dwarf",
+   "file": "assets-src/gen/user_art/setpieces/sp_dwarf.png",
+   "sha256": "fbb85d957adcc8a75fdb446ef257368af96fc8a7aa10331ffe8e4fa3e951e9b5",
+   "index": 2,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    45,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "dwf_pillar": {
+   "source": "user",
+   "pack": "sp_dwarf",
+   "file": "assets-src/gen/user_art/setpieces/sp_dwarf.png",
+   "sha256": "fbb85d957adcc8a75fdb446ef257368af96fc8a7aa10331ffe8e4fa3e951e9b5",
+   "index": 3,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    45,
+    90
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }
