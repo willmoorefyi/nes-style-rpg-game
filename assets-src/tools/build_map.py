@@ -583,10 +583,10 @@ def _raster(src: dict, kit: K.Kit, grid, owner: dict, objects: list[dict], seed:
                 band = (depth >= 3) & (depth <= 5)
                 below[band] = (below[band].astype(np.float32) * 0.3 + gold * 0.7).astype(np.uint8)
                 _shade(below, (depth >= 1) & (depth <= 2), 0.45)
-            elif name in ("carpet", "in_wall_top", "in_wall_face") and not (name == "carpet" and src.get("edge_blend")):
+            elif name in ("carpet", "in_wall_top", "in_wall_face") and not src.get("edge_blend"):
                 _shade(below, _edge_of(px), 0.55)
-        if src.get("edge_blend"):                          # CS-2 fix L19: dithered borders between floor materials
-            SP.blend_floors(below, mat, kit, T)
+        if src.get("edge_blend"):                          # CS-2 fix L19: the site edges, made in code
+            SP.site_edges(below, mat, kit, T)
 
         canvas = Image.fromarray(below).convert("RGBA")
         del below
