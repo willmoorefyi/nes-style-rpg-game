@@ -13,11 +13,11 @@ GRID = ["WWWWWWWWWW",
         "W________W",
         "W__++++__W",
         "W__++++__W",
-        "W________W",
+        "W_______%W",
         "WWWWW~~~WW",
-        "W____~~~_W",
+        "W%%__~~~_W",
         "WWWWWWWWWW"]
-NAMES = {"W": "in_wall_top", "F": "in_wall_face", "_": "floor", "+": "carpet", "~": "water"}
+NAMES = {"W": "in_wall_top", "F": "in_wall_face", "_": "floor", "+": "carpet", "~": "water", "%": "rubble"}
 
 
 def _tex(seed: int, base: int) -> np.ndarray:
@@ -29,6 +29,10 @@ class Kit:
     def __init__(self):
         self.materials = {"floor": _tex(1, 120), "floor_stone": _tex(2, 96), "carpet": _tex(3, 160),
                           "water": _tex(4, 40), "in_wall_top": _tex(5, 16), "in_wall_face": _tex(6, 64)}
+        from PIL import Image
+        blob = np.zeros((48, 48, 4), np.uint8)
+        blob[16:32, 12:36] = (255, 0, 0, 255)
+        self.parts = {f"rub_{n}_0_{c}": Image.fromarray(blob) for n, c in (("a", 0), ("b", 0), ("c", 0), ("c", 1))}
 
     def material(self, n):
         return self.materials[n]
@@ -46,7 +50,7 @@ def _paint(opts: dict, y0: int = 0, x0: int = 0, T: int = 48):
         below = np.zeros((H, W, 3), np.uint8)
         for n in NAMES.values():
             m = np.repeat(np.repeat(mat == n, T, 0), T, 1)
-            src = kit.material("water" if n == "water" else "floor_stone" if n == "floor" else n)
+            src = kit.material("water" if n == "water" else "floor_stone" if n in ("floor", "rubble") else n)
             below[m] = F.tile_at(src, H, W)[m]
         base = below.copy()
         SP.site_edges(below, mat, kit, T, {"id": "selftest", "edge_blend": opts}, tops, x0, y0)
@@ -56,8 +60,8 @@ def _paint(opts: dict, y0: int = 0, x0: int = 0, T: int = 48):
 def selftest() -> list[str]:
     bad = []
     T = 48
-    for opts in ({"ground2": "+", "kerb": True}, {"ground2": "+", "soft": True, "foam": "glint"},
-                 {"ground2": "+", "foam": "surf"}):
+    for opts in ({"ground2": "+", "kerb": True, "rubble": "rub"}, {"ground2": "+", "soft": True, "foam": "glint"},
+                 {"ground2": "+", "foam": "surf", "rubble": "rub"}):
         base, out = _paint(opts)
         diff = (base != out).any(2)
         v = out[diff].astype(int)
@@ -69,6 +73,10 @@ def selftest() -> list[str]:
                   "E2 shore at the pool": cell(6, 7).any(),
                   "E4 shadow under the face": cell(4, 2)[:3].any(),
                   "E6 face end beside the side wall": cell(1, 1)[:, :6].any()}
+        if opts.get("rubble"):
+            red = lambda x, y: (out[y * T:(y + 1) * T, x * T:(x + 1) * T] == (255, 0, 0)).all(2).sum()   # noqa: E731
+            checks["E7 decal on a lone rubble cell"] = red(8, 5) == 16 * 24
+            checks["E7 the wide decal over the rubble pair"] = red(1, 7) + red(2, 7) == 2 * 16 * 24
         bad += [f"{opts}: no {k}" for k, ok in checks.items() if not ok]
         if cell(8, 4)[8:-8, 8:-8].any():
             bad.append(f"{opts}: a floor cell far from every edge changed")

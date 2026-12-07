@@ -192,6 +192,9 @@ def user_check(meta: dict) -> str | None:
     if meta.get("tool") == "assets-src/gen/cs2_art_cut.py":   # pass CS-2: the CS-2 pack (renders and placeholders)
         from gen import cs2_art_cut as CS2
         return CS2.check(meta)
+    if meta.get("tool") == "assets-src/gen/cs2_tex_cut.py":   # CS-2 fix: the matched texture sets
+        from gen import cs2_tex_cut as CT
+        return CT.check(meta)
     if meta.get("tool") == "assets-src/gen/town_dress_cut.py":   # pass TDU: Onrac's and Gaia's props
         from gen import town_dress_user as TDU
         return TDU.check(meta)

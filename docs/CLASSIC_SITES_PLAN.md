@@ -913,6 +913,15 @@ between ground materials (L19); L4 was checked on the data only (L20). The CS-2 
 keyed out (a tolerance of 60 a channel). The birch sprite is listed for the art re-stage (item 8): placed on open
 grass, it reads as a thin pale stick with a small crown and no shadow, the sprite's own drawing, not its placement.
 
+The first matched texture set, the barrow's (`01_barrow`, the user's ChatGPT render, 2026-12-07), is imported by
+`gen/cs2_tex_cut.py` into `gen/approved/town/cs2_textures`; the barrow's three floors take its ceiling, face, floor and
+ground 2, and E7 lays its three rubble decals. Its record: set palette 25 colours (each texture 15-16), wrap seams x / y
+ceiling 1.02 / 0.98, face 1.12, floor 0.24 / 0.61, ground 2 0.80 / 1.04 (no repair needed); the join checks: ceiling to
+face 0.61, floor and ground 2 mean luma 20 apart, 11 colours shared by face and ceiling. Two misfits for the user's
+review: the face's courses do not repeat every 48 px (edge-profile correlation 0.26, wanted 0.6) and its 1-row cut joins
+poorly (face row 7 against row 56, 3.8, wanted 1.5), so a 1-row face shows a visible step; the face's outer two columns
+are 11 luma off its mean (the band rule wants 6), though its wrap seam passes.
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below

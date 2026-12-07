@@ -82,7 +82,7 @@ def band_face(tex: np.ndarray, cells: np.ndarray, H: int, W: int, tops: dict, wx
 def site_edges(below: np.ndarray, mat: np.ndarray, kit, T: int, src: dict, tops: dict | None, wx0: int, wy0: int) -> None:
     """L19 (the user's ruling 2026-12-07; the spec "Edges in code"): after the full-cell paint of a site map, the edges
     made in code from the loaded textures, in the spec's order: water full-cell, E1 the ground-2 band, E2 the shore, E3
-    a wall's foot in water, E4 the floor shadows, E5 the ceiling rims, E6 the face ends (site_edges.py,
+    a wall's foot in water, E4 the floor shadows, E7 the rubble decals, E5 the ceiling rims, E6 the face ends (site_edges.py,
     site_edges_walls.py). `src["edge_blend"]` holds the place type's `ground2`, `kerb`, `soft` and `foam`."""
     opts = src.get("edge_blend") if isinstance(src.get("edge_blend"), dict) else {}
     H, W = below.shape[:2]
@@ -100,6 +100,7 @@ def site_edges(below: np.ndarray, mat: np.ndarray, kit, T: int, src: dict, tops:
     E.e2_shore(below, k, tex, st, opts, seed)
     E.e3_foot(below, k, st)
     EW.e4_shadows(below, k)
+    EW.e7_rubble(below, k, kit, opts, mat, wx0, wy0, str(src.get("id", "")))
     EW.e5_rims(below, k, st, tex)
     bottom = np.full(mat.shape, -1, np.int32)
     for (gx, gy), (top, n) in (tops or {}).items():

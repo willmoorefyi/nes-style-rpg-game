@@ -1,0 +1,163 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "cs2t_barrow_rubble_a_0_0",
+   "cs2t_barrow_rubble_b_0_0",
+   "cs2t_barrow_rubble_c_0_0",
+   "cs2t_barrow_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "cs2t_barrow_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "cs2t_barrow_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "cs2t_barrow_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "cs2t_barrow_ground2": [
+   576,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "CS-2 fix: the user's matched texture sets (ChatGPT), one band per place type; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "01_barrow": {
+   "checks": {
+    "ceiling0_face0": 0.114,
+    "ceiling191_face0": 0.61,
+    "courses_corr": 0.264,
+    "face7_face56": 3.839,
+    "face_ceiling_shared": 11,
+    "floor_ground2_dluma": 20.33
+   },
+   "date": "2026-12-07",
+   "file": "01_barrow.png",
+   "palette": 25,
+   "pieces": {
+    "ceiling": {
+     "band_x": 3.04,
+     "band_y": 6.91,
+     "colours": 16,
+     "despeckled": 94,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.02,
+     "seam_y": 0.984
+    },
+    "face": {
+     "band_x": 11.16,
+     "colours": 16,
+     "despeckled": 35,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.115
+    },
+    "floor": {
+     "band_x": 8.49,
+     "band_y": 4.6,
+     "colours": 16,
+     "despeckled": 76,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.26,
+     "seam_y": 0.608
+    },
+    "ground2": {
+     "band_x": 3.8,
+     "band_y": 4.58,
+     "colours": 16,
+     "despeckled": 115,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.793,
+     "seam_y": 1.048
+    },
+    "rubble_a": {
+     "despeckled": 2,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 4,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 2,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "barrow",
+   "scale": 1.0,
+   "sha256": "f19e6e6a5e4f3b3d2acf99dff281b631386bd1e55c1914e6d1d9ed929d6f88f2",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cs2_textures",
+ "source": "gen/user_art/cs2tex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

@@ -4709,6 +4709,28 @@
   items: { lute: 1, potion: 8 }
   gold: 1500
   enemies: []
+- id: cs_05_b1
+  name: CS-2 site 5 - Royal Barrow B1, the lamp lit (its matched texture set and code edges, the gallery below the stair)
+  mode: field
+  map: elf-royal-barrow-b1
+  spawn: [20, 9]
+  facing: down
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, CS05_LAMP]
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs_05_b2
+  name: CS-2 site 5 - Royal Barrow B2, the arrival hall (its matched texture set and code edges)
+  mode: field
+  map: elf-royal-barrow-b2
+  spawn: [37, 22]
+  facing: down
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, CS05_LAMP]
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
 - id: cs_06_moonwell
   name: CS-2 site 6 - the Moonwell Circle (the birch grove on the heath south-east of Elfheim)
   mode: field

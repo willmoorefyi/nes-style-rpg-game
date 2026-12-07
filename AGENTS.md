@@ -903,6 +903,15 @@ end-of-pass findings report.
   `cs2_<piece>_<r>_<c>`): a render of any size is keyed on magenta and brought to native px by the majority colour per
   native pixel (never rejected for its size), 15-bit, binary alpha, its place-type textures as the sheet's `materials`
   (`cs2_barrow_floor` ...); a piece without a render falls back to its code-drawn placeholder (`gen/cs2_placeholder*.py`).
+- **Matched texture sets (CS-2 fix, the user's ruling 2026-12-07).** One set per place type (brief
+  `~/temp/ff-game/cs2_texture_pack/README.md`; each pack's `layout.json`): the user's ChatGPT render is recorded by
+  `python3 -I assets-src/gen/cs2_tex_cut.py --add PACK_DIR RENDER` (recipe `gen/user_art/cs2tex/recipe.yaml`, sha256 and
+  the layout) and cut by `cs2_tex_cut.py` (`--check`; steps in `cs2_tex_ops.py`: majority colour per native px, the
+  ceiling + face block cut together, 15-bit, the set quantised to 32 colours and each texture to 16, despeckle, the
+  wrap seam measured and repaired on x over 1.25, the join checks recorded) into `gen/approved/town/cs2_textures`
+  (one band per set: materials `cs2t_<place>_<piece>`, the rubble decals as cells `cs2t_<place>_rubble_a_0_0` ...).
+  The place type's row in `site_floor.PLACES` takes them and its `edges.rubble` names the decals (E7). First: the
+  barrow (`01_barrow`). Test: `tests/data/siteTextures.test.ts`.
 - **Construction rules (CS-2 fix, lessons L13-L20).** `SiteFloor.write_floor` applies `layouts/sites/site_rules.py`:
   every prop kind is `lying` / `floor` / `standing` (`site_props.json` `poses`; a lying prop blocks every cell, nothing
   walks behind a prop on the ground, an unclassified kind stops the build), flag-driven props are drawn whole below

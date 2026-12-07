@@ -1,7 +1,9 @@
-"""The site edges made in code, part 2 (CS-2 fix, lesson L19; ~/temp/ff-game/cs2_texture_pack/README.md 5, E4-E6):
-the floor shadows of the walls, the ceiling rims and corners, the face ends and the side-wall joins, computed per px
+"""The site edges made in code, part 2 (CS-2 fix, lesson L19; ~/temp/ff-game/cs2_texture_pack/README.md 5, E4-E7):
+the floor shadows of the walls, the ceiling rims and corners, the face ends and the side-wall joins, the rubble decals, computed per px
 from the ceiling's and the face's own colours (site_edges.py holds E1-E3 and the shared helpers)."""
 from __future__ import annotations
+
+import zlib
 
 import numpy as np
 
@@ -88,3 +90,36 @@ def e6_face_ends(below, k: Ctx, st: dict, run_bottom: np.ndarray) -> None:
         for d, p in JOIN.items():
             mm = join & (kk == d) & (k.bay < p)
             below[mm] = snap15(below[mm].astype(np.float32) * 0.6)
+
+
+def e7_rubble(below, k: Ctx, kit, opts: dict, mat: np.ndarray, wx0: int, wy0: int, map_id: str) -> None:
+    """E7: a rubble decal on each rubble cell (the set's `rubble_a` / `_b`, or `rubble_c` over two cells side by side),
+    picked and offset by crc32 of the map and the global cell, opaque px only. Runs pair left to right from the run's
+    start (a site map is one window; a patch window's ring is a whole chunk, wider than any run)."""
+    pre = opts.get("rubble")
+    parts = getattr(kit, "parts", {})
+    if not pre or f"{pre}_a_0_0" not in parts or f"{pre}_b_0_0" not in parts:
+        return
+    T = k.T
+    dec = {n: np.asarray(parts[f"{pre}_{n}_0_0"].convert("RGBA")) for n in ("a", "b")}
+    if f"{pre}_c_0_0" in parts and f"{pre}_c_0_1" in parts:
+        dec["c"] = np.concatenate([np.asarray(parts[f"{pre}_c_0_{i}"].convert("RGBA")) for i in (0, 1)], axis=1)
+    rub = mat == "rubble"
+    for y, row in enumerate(rub):
+        taken = np.zeros(len(row), bool)
+        for x in np.nonzero(row)[0]:
+            if taken[x]:
+                continue
+            h = zlib.crc32(f"{map_id}:{x + wx0}:{y + wy0}".encode())
+            if "c" in dec and x + 1 < len(row) and row[x + 1]:
+                d, w = dec["c"], 2
+                taken[x + 1] = True
+            else:
+                d, w = dec["a" if h % 2 == 0 else "b"], 1
+            dh, dw = d.shape[:2]
+            ys, xs = np.nonzero(d[..., 3])
+            if not len(xs):
+                continue
+            dx = int(np.clip((h >> 4) % 9 - 4, -xs.min(), w * T - 1 - xs.max()))
+            dy = int(np.clip((h >> 8) % 5 - 2, -ys.min(), T - 1 - ys.max()))
+            below[y * T + dy + ys, x * T + dx + xs] = d[ys, xs, :3]
