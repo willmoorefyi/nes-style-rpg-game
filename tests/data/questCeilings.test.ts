@@ -44,6 +44,8 @@ const FILES = [
   ...walk(join(LAYOUTS, 'sites'), (n) => n.endsWith('.py')),
   'src/systems/fieldRulesSites.ts', 'src/types/sites.ts', 'src/core/schemaValidationSites.ts',
   'src/scenes/exploration/FieldSites.ts', ...walk('src/sites', (n) => n.endsWith('.ts')), 'scripts/sites-solve.ts',
+  // CS-1L: the state-pair lister and the browser walkthrough (L4, L8)
+  'scripts/sites-pairs.ts', 'scripts/sites-walk.ts', 'scripts/sitesWalkBrowser.ts',
 ];
 
 describe('pass W file-size ceilings', () => {
