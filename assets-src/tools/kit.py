@@ -433,6 +433,27 @@ class _Tracked(dict):
         out.kind, out.log = self.kind, self.log
         return out
 
+    def __setitem__(self, k, v):
+        # a compile adds derived art (`name@style` variants) and may overwrite: remember the table as loaded, so the
+        # digest (Kit.untracked) always sees the kit a fresh process loads
+        orig = self.__dict__.setdefault("_orig", {})
+        if k not in orig:
+            orig[k] = dict.get(self, k, _ABSENT)
+        super().__setitem__(k, v)
+
+    def loaded(self) -> dict:
+        """The table as it was when tracking began (entries added during the compile left out)."""
+        out = dict(dict.items(self))
+        for k, v in self.__dict__.get("_orig", {}).items():
+            if v is _ABSENT:
+                out.pop(k, None)
+            else:
+                out[k] = v
+        return out
+
+
+_ABSENT = object()
+
 
 class _TrackedSet(set):
     log: ArtReads | None = None
@@ -468,7 +489,9 @@ class Kit:
 
     def untracked(self) -> "Kit":
         """The same art as plain tables (the digest reads through this, so hashing records nothing)."""
-        return Kit(self.id, dict(dict.items(self.parts)), dict(dict.items(self.materials)),
+        parts = self.parts.loaded() if isinstance(self.parts, _Tracked) else dict(dict.items(self.parts))
+        mats = self.materials.loaded() if isinstance(self.materials, _Tracked) else dict(dict.items(self.materials))
+        return Kit(self.id, parts, mats,
                    set().union(set.copy(self.approved) if isinstance(self.approved, set) else self.approved))
 
     def part(self, name: str) -> Image.Image:

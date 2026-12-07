@@ -9,14 +9,15 @@ them is right.
 2. The digest: changing a kit image the map never reads leaves `compiler_digest(kit, reads)` alone; changing one
    it reads, or removing it, changes it; and a compile that walks a whole table falls back to the whole kit.
 
-Run by `build_map.py --selftest` (the organic NW selftest world and four real maps: a town, a castle, two dungeons).
+Run by `build_map.py --selftest` (the organic NW selftest world and five real maps: two towns, a castle, two
+dungeons; Elfheim's recoloured `style` decos add `name@style` parts during its compile, which the digest must not see).
 """
 from __future__ import annotations
 
 import yaml
 from PIL import Image
 
-REAL = ("onrac", "cornelia-castle", "temple-of-fiends", "sea-shrine-b2")
+REAL = ("onrac", "cornelia-castle", "temple-of-fiends", "sea-shrine-b2", "elfheim")   # elfheim: `style` decos
 
 
 def _cut(kit, reads: list[str]):
@@ -41,6 +42,8 @@ def _complete(B, R, src: dict) -> int:
     again = B.load_map_kit(src, track=True)                    # a memo hit in the same process must still record
     B.compile_map(src, again)
     assert R.art_reads(again) == reads, f"{src['id']}: a second compile in this process records other reads"
+    assert R.compiler_digest(kit, reads) == R.compiler_digest(B.load_map_kit(src), reads), \
+        f"{src['id']}: the digest after its compile differs from a fresh process's (art the compile added leaked in)"
     extra = set(R.art_reads(cut) or ["walked"]) - set(reads)    # a subset: a short-circuit may skip a check
     assert not extra, f"{src['id']}: the cut kit's compile reads names the first did not: {sorted(extra)}"
     return len(reads)
@@ -76,5 +79,9 @@ def selftest() -> int:
     walked = B.load_map_kit(src, track=True)
     list(walked.parts)
     assert R.art_reads(walked) is None, "a walked table still reports art reads"
-    print(f"art digest: OK (unread {unread} ignored; read {read} changed or removed counts; a walk falls back)")
+    fresh = B.load_map_kit(src)                       # the digest written after a compile (derived `@style` parts
+    assert R.compiler_digest(fresh, reads) == base, \
+        "the digest after a compile differs from a fresh process's (art added during the compile leaked into it)"
+    print(f"art digest: OK (unread {unread} ignored; read {read} changed or removed counts; a walk falls back; "
+          "a fresh process recomputes the compile's digest)")
     return 2
