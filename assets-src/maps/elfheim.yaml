@@ -803,7 +803,6 @@ objects:
   y: 2
   walk_cells:
   - [1, 1]
-  collide: alpha
   behind_rows: 0
 - type: deco
   parts:

@@ -28,7 +28,7 @@ def add(g, obj, deco, road: str) -> list[dict]:
         g.set(x, y, ",", only=road)
     x, y = MOUND
     deco([[f"cs2_barrow_mound_{r}_{c}" for c in range(3)] for r in range(2)], x, y, walk_cells=[[1, 1]],
-         collide="alpha", behind_rows=0)    # a tomb: no walk-behind over its crown
+         behind_rows=0)    # a tomb: every cell but the door blocks, no walk-behind over its crown
     deco([["mel_stone_0_0"]], SIGN[0], SIGN[1], collide="alpha", style="pale_stone")   # the barrow's marker stone
     return INSPECT
 
