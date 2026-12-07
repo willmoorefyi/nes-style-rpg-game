@@ -178,7 +178,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "gai_props",
@@ -192,5 +193,49 @@
    }
   }
  ],
- "note": "AR-W2: the user's approved town theme of gaia (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of gaia (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "gai_flagpole": {
+   "source": "user",
+   "pack": "sp_elfheim_gaia",
+   "file": "assets-src/gen/user_art/setpieces/sp_elfheim_gaia.png",
+   "sha256": "19648b92971bd92f5c6af43a8f0021946b624c816ae2df956dfa056e83206c77",
+   "index": 5,
+   "pitch": 2,
+   "shrink": 1,
+   "art_px": [
+    45,
+    135
+   ],
+   "approved": "2026-12-06"
+  },
+  "gai_kite": {
+   "source": "user",
+   "pack": "sp_elfheim_gaia",
+   "file": "assets-src/gen/user_art/setpieces/sp_elfheim_gaia.png",
+   "sha256": "19648b92971bd92f5c6af43a8f0021946b624c816ae2df956dfa056e83206c77",
+   "index": 4,
+   "pitch": 2,
+   "shrink": 1,
+   "art_px": [
+    90,
+    135
+   ],
+   "approved": "2026-12-06"
+  },
+  "gai_shrine": {
+   "source": "user",
+   "pack": "sp_elfheim_gaia",
+   "file": "assets-src/gen/user_art/setpieces/sp_elfheim_gaia.png",
+   "sha256": "19648b92971bd92f5c6af43a8f0021946b624c816ae2df956dfa056e83206c77",
+   "index": 6,
+   "pitch": 2,
+   "shrink": 1,
+   "art_px": [
+    45,
+    90
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }

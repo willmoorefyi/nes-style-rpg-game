@@ -175,8 +175,53 @@
    "use": "props onr_netrack 1x2, onr_shells 1x1, onr_lantern 1x2",
    "cut": {
     "rim": 4
-   }
+   },
+   "superseded": "user"
   }
  ],
- "note": "AR-W2: the user's approved town theme of onrac (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of onrac (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "onr_lantern": {
+   "source": "user",
+   "pack": "sp_lufenia_onrac",
+   "file": "assets-src/gen/user_art/setpieces/sp_lufenia_onrac.png",
+   "sha256": "b8c91c67b8dc8a6c66bf8179b953fe81986ae83f6cdf4bc05b5628c144b95eb4",
+   "index": 5,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    36,
+    76
+   ],
+   "approved": "2026-12-06"
+  },
+  "onr_netrack": {
+   "source": "user",
+   "pack": "sp_lufenia_onrac",
+   "file": "assets-src/gen/user_art/setpieces/sp_lufenia_onrac.png",
+   "sha256": "b8c91c67b8dc8a6c66bf8179b953fe81986ae83f6cdf4bc05b5628c144b95eb4",
+   "index": 6,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    37,
+    76
+   ],
+   "approved": "2026-12-06"
+  },
+  "onr_shells": {
+   "source": "user",
+   "pack": "sp_lufenia_onrac",
+   "file": "assets-src/gen/user_art/setpieces/sp_lufenia_onrac.png",
+   "sha256": "b8c91c67b8dc8a6c66bf8179b953fe81986ae83f6cdf4bc05b5628c144b95eb4",
+   "index": 7,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    38,
+    29
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }

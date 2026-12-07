@@ -92,7 +92,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cd_statue",
@@ -107,7 +108,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cd_pillar2",
@@ -124,7 +126,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cd_pillar",
@@ -154,7 +157,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cd_throne",
@@ -169,7 +173,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cd_nest",
@@ -184,14 +189,15 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cd_hoard5",
    "cache_key": "21cba926731fee82978261b4",
-   "model": null,
-   "seed": null,
-   "pass": null,
+   "model": "ultra",
+   "seed": 234,
+   "pass": "AR",
    "use": "sprite drg_hoard 2x1",
    "cut": {
     "rim": 4,
@@ -201,14 +207,15 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cd_perch2",
    "cache_key": "1ca97ad9948aad26fb283226",
-   "model": null,
-   "seed": null,
-   "pass": null,
+   "model": "ultra",
+   "seed": 233,
+   "pass": "AR",
    "use": "sprite drg_perch 1x2",
    "cut": {
     "rim": 4
@@ -216,7 +223,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "cd_wall2",
@@ -247,5 +255,119 @@
    ]
   }
  ],
- "note": "AR-W2: the user's approved town theme of dragon (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of dragon (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "drg_arch": {
+   "source": "user",
+   "pack": "sp_cardia",
+   "file": "assets-src/gen/user_art/setpieces/sp_cardia.png",
+   "sha256": "cbe7d0644ae65428cff3780d448caa2dca31da773b7213efc40bd563a294e64d",
+   "index": 0,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    180,
+    135
+   ],
+   "approved": "2026-12-06"
+  },
+  "drg_hoard": {
+   "source": "user",
+   "pack": "sp_cardia",
+   "file": "assets-src/gen/user_art/setpieces/sp_cardia.png",
+   "sha256": "cbe7d0644ae65428cff3780d448caa2dca31da773b7213efc40bd563a294e64d",
+   "index": 4,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    90,
+    45
+   ],
+   "approved": "2026-12-06"
+  },
+  "drg_nest": {
+   "source": "user",
+   "pack": "sp_cardia",
+   "file": "assets-src/gen/user_art/setpieces/sp_cardia.png",
+   "sha256": "cbe7d0644ae65428cff3780d448caa2dca31da773b7213efc40bd563a294e64d",
+   "index": 3,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    90,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "drg_perch": {
+   "source": "user",
+   "pack": "sp_cardia",
+   "file": "assets-src/gen/user_art/setpieces/sp_cardia.png",
+   "sha256": "cbe7d0644ae65428cff3780d448caa2dca31da773b7213efc40bd563a294e64d",
+   "index": 5,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    45,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "drg_pillar": {
+   "source": "user",
+   "pack": "sp_cardia",
+   "file": "assets-src/gen/user_art/setpieces/sp_cardia.png",
+   "sha256": "cbe7d0644ae65428cff3780d448caa2dca31da773b7213efc40bd563a294e64d",
+   "index": 6,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    45,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "drg_statue": {
+   "source": "user",
+   "pack": "sp_cardia",
+   "file": "assets-src/gen/user_art/setpieces/sp_cardia.png",
+   "sha256": "cbe7d0644ae65428cff3780d448caa2dca31da773b7213efc40bd563a294e64d",
+   "index": 7,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    45,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "drg_statue_big": {
+   "source": "user",
+   "pack": "sp_cardia",
+   "file": "assets-src/gen/user_art/setpieces/sp_cardia.png",
+   "sha256": "cbe7d0644ae65428cff3780d448caa2dca31da773b7213efc40bd563a294e64d",
+   "index": 2,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    90,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "drg_throne": {
+   "source": "user",
+   "pack": "sp_cardia",
+   "file": "assets-src/gen/user_art/setpieces/sp_cardia.png",
+   "sha256": "cbe7d0644ae65428cff3780d448caa2dca31da773b7213efc40bd563a294e64d",
+   "index": 1,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    135,
+    135
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }

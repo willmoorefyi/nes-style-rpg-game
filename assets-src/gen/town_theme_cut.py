@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -126,8 +127,31 @@ def cut_town(town: str) -> tuple[dict[str, Image.Image], dict[str, np.ndarray], 
     return cells, mats, src
 
 
+def _user(cells: dict[str, Image.Image], src: list[dict]) -> dict[str, dict]:
+    """Pass SPU: every set piece of this sheet the user re-rendered (gen/setpiece_user.py) takes its frame's cells;
+    the Bedrock sources that only fed replaced pieces are marked `superseded`. Returns the sheet's `user` records."""
+    from gen import setpiece_user as SU
+    sizes = {m.group(1) for n in cells if (m := re.match(r"(.*)_\d+_\d+$", n)) and m.group(1) in SU.PACK_OF}
+    if not sizes:
+        return {}
+    fr = SU.frames()
+    out = {}
+    for name in sorted(sizes):
+        f = fr[name]
+        for k in [k for k in cells if re.fullmatch(rf"{re.escape(name)}_\d+_\d+", k)]:
+            del cells[k]
+        cells |= _whole(f["frame"], name)
+        out[name] = SU.record(name, f)
+    for s_ in src:
+        used = re.findall(r"([a-z_0-9]+) \d+x\d+", s_["use"]) if s_["use"].startswith(("sprite", "props")) else []
+        if used and all(u in out for u in used):
+            s_["superseded"] = "user"
+    return out
+
+
 def build(town: str) -> tuple[Image.Image, dict]:
     cells, mats, src = cut_town(town)
+    user = _user(cells, src)
     names = sorted(cells)
     rows = (len(names) + COLS - 1) // COLS
     mat_h = 2 * T if mats else 0
@@ -145,6 +169,8 @@ def build(town: str) -> tuple[Image.Image, dict]:
             "approved": TOWNS[town].get("approved", APPROVED), "theme": TOWNS[town].get("theme"), "tints": sorted(TOWNS[town].get("tints", {})),
             "roofs": [r for r in [(TOWNS[town].get("house") or (0, 0, 0, {}))[3].get("flat_roof")] if r],
             "tile": T, "cells": grid, "materials": mat_box, "sources": src, "note": NOTE.format(town=town)}
+    if user:                                           # pass SPU: the user's set pieces on this sheet
+        meta["user"] = user
     return sheet, meta
 
 

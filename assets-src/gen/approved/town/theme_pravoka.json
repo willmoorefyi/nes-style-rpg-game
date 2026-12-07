@@ -294,8 +294,39 @@
    "use": "props pra_stall 2x2, pra_cargo 2x1",
    "cut": {
     "rim": 4
-   }
+   },
+   "superseded": "user"
   }
  ],
- "note": "AR-W2: the user's approved town theme of pravoka (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of pravoka (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "pra_cargo": {
+   "source": "user",
+   "pack": "sp_melmond_pravoka",
+   "file": "assets-src/gen/user_art/setpieces/sp_melmond_pravoka.png",
+   "sha256": "c0d9292dd905b441a69df7fe152080656c67f88eb0d1d4fe4705bbf276149c4e",
+   "index": 5,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    77,
+    38
+   ],
+   "approved": "2026-12-06"
+  },
+  "pra_stall": {
+   "source": "user",
+   "pack": "sp_melmond_pravoka",
+   "file": "assets-src/gen/user_art/setpieces/sp_melmond_pravoka.png",
+   "sha256": "c0d9292dd905b441a69df7fe152080656c67f88eb0d1d4fe4705bbf276149c4e",
+   "index": 4,
+   "pitch": 3,
+   "shrink": 1,
+   "art_px": [
+    77,
+    61
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }

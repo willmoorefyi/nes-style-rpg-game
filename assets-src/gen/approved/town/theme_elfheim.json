@@ -197,7 +197,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "elf_props",
@@ -208,7 +209,8 @@
    "use": "props elf_lamp 1x2, elf_pool 2x1",
    "cut": {
     "rim": 4
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "elf_props2",
@@ -219,8 +221,67 @@
    "use": "props elf_moongate 2x2",
    "cut": {
     "rim": 4
-   }
+   },
+   "superseded": "user"
   }
  ],
- "note": "AR-W2: the user's approved town theme of elfheim (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache"
+ "note": "AR-W2: the user's approved town theme of elfheim (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
+ "user": {
+  "elf_lamp": {
+   "source": "user",
+   "pack": "sp_elfheim_gaia",
+   "file": "assets-src/gen/user_art/setpieces/sp_elfheim_gaia.png",
+   "sha256": "19648b92971bd92f5c6af43a8f0021946b624c816ae2df956dfa056e83206c77",
+   "index": 2,
+   "pitch": 2,
+   "shrink": 1,
+   "art_px": [
+    27,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "elf_moongate": {
+   "source": "user",
+   "pack": "sp_elfheim_gaia",
+   "file": "assets-src/gen/user_art/setpieces/sp_elfheim_gaia.png",
+   "sha256": "19648b92971bd92f5c6af43a8f0021946b624c816ae2df956dfa056e83206c77",
+   "index": 1,
+   "pitch": 2,
+   "shrink": 1,
+   "art_px": [
+    90,
+    90
+   ],
+   "approved": "2026-12-06"
+  },
+  "elf_pool": {
+   "source": "user",
+   "pack": "sp_elfheim_gaia",
+   "file": "assets-src/gen/user_art/setpieces/sp_elfheim_gaia.png",
+   "sha256": "19648b92971bd92f5c6af43a8f0021946b624c816ae2df956dfa056e83206c77",
+   "index": 3,
+   "pitch": 2,
+   "shrink": 1,
+   "art_px": [
+    90,
+    45
+   ],
+   "approved": "2026-12-06"
+  },
+  "elf_tree": {
+   "source": "user",
+   "pack": "sp_elfheim_gaia",
+   "file": "assets-src/gen/user_art/setpieces/sp_elfheim_gaia.png",
+   "sha256": "19648b92971bd92f5c6af43a8f0021946b624c816ae2df956dfa056e83206c77",
+   "index": 0,
+   "pitch": 2,
+   "shrink": 1,
+   "art_px": [
+    135,
+    180
+   ],
+   "approved": "2026-12-06"
+  }
+ }
 }
