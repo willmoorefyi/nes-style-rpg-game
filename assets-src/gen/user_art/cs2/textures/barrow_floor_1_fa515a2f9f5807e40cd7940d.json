@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5201,
+  "prompt": "Seamless tileable texture, large well fitted pale moonstone flagstones with dark green moss in the joints and a faint leaf pattern worn into some flags, seen from directly above, 16-bit SNES JRPG dungeon floor tile, detailed pixel art, flat colour ramps, light from the top left, a palette of pale moonstone grey-white, dark green moss, even detail spread evenly across the whole image with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "f1e72b6d478a00f669dd7d3d75aecb5599d8968dddcefe4faf4f915dd6a62006",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "1e6412eedbc773264b7de073b430be1d679cbab80c58519eb8c254c5ef4a4798"
+}

@@ -1,0 +1,697 @@
+# CS-2 art pack (docs/CLASSIC_SITES_PLAN.md 9.3): the user's ChatGPT sheets and the place-type textures; gen/cs2_art_cut.py
+date: '2026-12-07'
+key:
+- 255
+- 0
+- 255
+pieces: {}
+sheets:
+  s1_icons:
+    boxes:
+    - box:
+      - 44
+      - 44
+      - 534
+      - 356
+      n: 1
+      piece: barrow_mound
+    - box:
+      - 622
+      - 44
+      - 534
+      - 534
+      n: 2
+      piece: moonwell_grove
+    - box:
+      - 44
+      - 622
+      - 356
+      - 356
+      n: 3
+      piece: webwood_thicket
+    - box:
+      - 444
+      - 622
+      - 356
+      - 356
+      n: 4
+      piece: gloam_mouth
+    cell_px: 178
+    file: s1_icons.png
+    guide:
+    - 1536
+    - 1024
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    sha256: 4f27f6ae7446afd7577712b2bb7e0392cdfa4f2de756f70745efeacdff37e008
+    source_size:
+    - 1536
+    - 1024
+  s2_barrow_pairs:
+    boxes:
+    - box:
+      - 50
+      - 50
+      - 200
+      - 400
+      n: 1
+      piece: lamp_stand_full
+    - box:
+      - 300
+      - 50
+      - 200
+      - 400
+      n: 2
+      piece: lamp_stand_taken
+    - box:
+      - 550
+      - 50
+      - 400
+      - 400
+      n: 3
+      piece: king_door_closed
+    - box:
+      - 1000
+      - 50
+      - 400
+      - 400
+      n: 4
+      piece: king_door_open
+    - box:
+      - 50
+      - 500
+      - 200
+      - 200
+      n: 5
+      piece: lamp_seam_closed
+    - box:
+      - 300
+      - 500
+      - 200
+      - 200
+      n: 6
+      piece: lamp_seam_open
+    - box:
+      - 550
+      - 500
+      - 200
+      - 200
+      n: 7
+      piece: elven_sconce_cold
+    - box:
+      - 800
+      - 500
+      - 200
+      - 200
+      n: 8
+      piece: elven_sconce_lit
+    - box:
+      - 1050
+      - 500
+      - 200
+      - 200
+      n: 9
+      piece: false_wall_cracked_copy
+    - box:
+      - 50
+      - 750
+      - 200
+      - 200
+      n: 10
+      piece: false_wall_stone_pressed
+    cell_px: 200
+    file: s2_barrow_pairs.png
+    guide:
+    - 1536
+    - 1024
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    reference:
+    - false_wall_cracked_copy
+    sha256: 6ff2fd56c1b382cfbed96d057b2f68ad7e7f465168987d3b808a31e910c25982
+    source_size:
+    - 1536
+    - 1024
+  s3_moonwell_pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 730
+      - 292
+      n: 1
+      piece: moonstones_dormant
+    - box:
+      - 36
+      - 364
+      - 730
+      - 292
+      n: 2
+      piece: moonstones_awake
+    - box:
+      - 802
+      - 364
+      - 292
+      - 292
+      n: 3
+      piece: moonwell_sealed
+    - box:
+      - 1130
+      - 364
+      - 292
+      - 292
+      n: 4
+      piece: moonwell_open
+    - box:
+      - 36
+      - 692
+      - 146
+      - 146
+      n: 5
+      piece: moonstep_plain
+    - box:
+      - 218
+      - 692
+      - 146
+      - 146
+      n: 6
+      piece: moonstep_lit
+    - box:
+      - 400
+      - 692
+      - 146
+      - 292
+      n: 7
+      piece: sunstone
+    cell_px: 146
+    file: s3_moonwell_pairs.png
+    guide:
+    - 1536
+    - 1024
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    sha256: 5a7d9929df9a186169117d687c0ba7bc2f95036fa24b5d66faed1af13e15b278
+    source_size:
+    - 1536
+    - 1024
+  s4_webwood_pairs:
+    boxes:
+    - box:
+      - 50
+      - 50
+      - 200
+      - 400
+      n: 1
+      piece: torch_rack_full
+    - box:
+      - 300
+      - 50
+      - 200
+      - 400
+      n: 2
+      piece: torch_rack_taken
+    - box:
+      - 550
+      - 50
+      - 200
+      - 400
+      n: 3
+      piece: brood_web_whole
+    - box:
+      - 800
+      - 50
+      - 200
+      - 400
+      n: 4
+      piece: brood_web_burned
+    - box:
+      - 1050
+      - 50
+      - 400
+      - 400
+      n: 5
+      piece: great_web_whole
+    - box:
+      - 50
+      - 500
+      - 400
+      - 400
+      n: 6
+      piece: great_web_burned
+    - box:
+      - 500
+      - 500
+      - 200
+      - 200
+      n: 7
+      piece: web_whole
+    - box:
+      - 750
+      - 500
+      - 200
+      - 200
+      n: 8
+      piece: web_burned
+    cell_px: 200
+    file: s4_webwood_pairs.png
+    guide:
+    - 1536
+    - 1024
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    sha256: 74f810391bbf7eb8c989fd87c7228b4e516eb79bd31a76b05d7f697451106ebd
+    source_size:
+    - 1536
+    - 1024
+  s5_elven_props:
+    boxes:
+    - box:
+      - 42
+      - 42
+      - 340
+      - 340
+      n: 1
+      piece: king_bier
+    - box:
+      - 424
+      - 42
+      - 340
+      - 340
+      n: 2
+      piece: moon_tablet
+    - box:
+      - 806
+      - 42
+      - 340
+      - 340
+      n: 3
+      piece: moon_pool
+    - box:
+      - 42
+      - 424
+      - 340
+      - 170
+      n: 4
+      piece: fallen_watchstone
+    - box:
+      - 424
+      - 424
+      - 170
+      - 340
+      n: 5
+      piece: elven_bier
+    - box:
+      - 636
+      - 424
+      - 170
+      - 340
+      n: 6
+      piece: elven_sarcophagus
+    - box:
+      - 848
+      - 424
+      - 170
+      - 340
+      n: 7
+      piece: grave_niches
+    - box:
+      - 1060
+      - 424
+      - 170
+      - 340
+      n: 8
+      piece: barrow_warden_statue
+    - box:
+      - 1272
+      - 424
+      - 170
+      - 340
+      n: 9
+      piece: birch_tree
+    - box:
+      - 42
+      - 806
+      - 170
+      - 170
+      n: 10
+      piece: grave_goods
+    cell_px: 170
+    file: s5_elven_props.png
+    guide:
+    - 1536
+    - 1024
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    sha256: d6b942fb18454db901744f0dfd3f10ef9438ed2e58f84afdabac4652a0c73cae
+    source_size:
+    - 1536
+    - 1024
+  s6_webwood_props:
+    boxes:
+    - box:
+      - 37
+      - 37
+      - 600
+      - 600
+      n: 1
+      piece: great_oak
+    - box:
+      - 674
+      - 37
+      - 300
+      - 300
+      n: 2
+      piece: woodcutter_tent
+    - box:
+      - 1011
+      - 37
+      - 300
+      - 300
+      n: 3
+      piece: brood_nest
+    - box:
+      - 1348
+      - 37
+      - 150
+      - 300
+      n: 4
+      piece: cocoon
+    - box:
+      - 37
+      - 674
+      - 150
+      - 300
+      n: 5
+      piece: woodcutters_board
+    - box:
+      - 224
+      - 674
+      - 150
+      - 150
+      n: 6
+      piece: chopping_block
+    - box:
+      - 411
+      - 674
+      - 150
+      - 150
+      n: 7
+      piece: cold_campfire
+    - box:
+      - 598
+      - 674
+      - 150
+      - 150
+      n: 8
+      piece: webwort
+    - box:
+      - 785
+      - 674
+      - 150
+      - 150
+      n: 9
+      piece: root_steps_down
+    - box:
+      - 972
+      - 674
+      - 150
+      - 150
+      n: 10
+      piece: root_steps_up
+    cell_px: 150
+    file: s6_webwood_props.png
+    guide:
+    - 1536
+    - 1024
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    sha256: dcddb2049f771d1c17a9b7e766a4196915e6b0eb071870504c74a363d0b1a96e
+    source_size:
+    - 1536
+    - 1024
+  s7_gloam_props:
+    boxes:
+    - box:
+      - 50
+      - 50
+      - 400
+      - 400
+      n: 1
+      piece: shaft_great
+    - box:
+      - 500
+      - 50
+      - 200
+      - 400
+      n: 2
+      piece: rope_ladder
+    - box:
+      - 750
+      - 50
+      - 200
+      - 400
+      n: 3
+      piece: prison_chute
+    - box:
+      - 1000
+      - 50
+      - 200
+      - 200
+      n: 4
+      piece: shaft_small
+    - box:
+      - 1250
+      - 50
+      - 200
+      - 200
+      n: 5
+      piece: shaft_landing
+    - box:
+      - 50
+      - 500
+      - 200
+      - 200
+      n: 6
+      piece: rope_top
+    - box:
+      - 300
+      - 500
+      - 200
+      - 200
+      n: 7
+      piece: bat_roost
+    - box:
+      - 550
+      - 500
+      - 200
+      - 200
+      n: 8
+      piece: guano_heap
+    - box:
+      - 800
+      - 500
+      - 200
+      - 200
+      n: 9
+      piece: shaft_marker
+    - box:
+      - 1050
+      - 500
+      - 200
+      - 200
+      n: 10
+      piece: gaoler_desk
+    cell_px: 200
+    file: s7_gloam_props.png
+    guide:
+    - 1536
+    - 1024
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    sha256: a399b5f54299a2492b95d0fcdf96a79151bbed50c76972f3f68872ee676c76c8
+    source_size:
+    - 1536
+    - 1024
+textures:
+  barrow_floor:
+    file: textures/barrow_floor.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/barrow_floor_1_fa515a2f9f5807e40cd7940d.json
+      model: ultra
+      render_sha256: 1e6412eedbc773264b7de073b430be1d679cbab80c58519eb8c254c5ef4a4798
+      seed: 5201
+    sha256: 1896e6f2335074855657ff08b29b757f34985d667455355caa849cdb0f8aebec
+  barrow_wall_face:
+    file: textures/barrow_wall_face.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/barrow_wall_face_1_14c2dcba73f64a6e9ef5fa30.json
+      model: ultra
+      render_sha256: 516776a977c23485d24458c5339f0c3c0f093fcfd24288f312948a4e61dd06ff
+      seed: 5221
+    sha256: d84940704b345fee2ff271f0c12f231acf664d498942c93ce9bc9cbbdf6fc754
+  gloam_floor:
+    file: textures/gloam_floor.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/gloam_floor_1_aa611c8aaed07ad122592846.json
+      model: ultra
+      render_sha256: 4a973116264411f52705102369660a02b488d4c67a535c18193c7d150ed8996d
+      seed: 5401
+    - file: textures/gloam_floor_2_e0bc58de2504b629b7011311.json
+      model: ultra
+      render_sha256: df0150197b5b4a5164dbd4cec7ad98f360dd53a78ffedf5274033d7ecbb80e8e
+      seed: 5402
+    - file: textures/gloam_floor_3_be68217e99c3b5aa68e1c145.json
+      model: ultra
+      render_sha256: d3134ad39606a83073c5b06e58c68611c32ed537f5627d001a407fd89bdc2e8c
+      seed: 5403
+    sha256: dbb92e7e2060693a953f980b2db4fa39c9b4069df3b197cb6078d392903cf086
+  gloam_wall_face:
+    file: textures/gloam_wall_face.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/gloam_wall_face_1_06a55ee65b9d61f74470776b.json
+      model: ultra
+      render_sha256: f333070add802753b05e147fe7364faabe9cf71e21c334a8d292d6acf911d466
+      seed: 5421
+    - file: textures/gloam_wall_face_2_8700fe107e2429b8b34c2b90.json
+      model: ultra
+      render_sha256: 1dba000c8674ac931e1dfe7c1dd133d7815b3ceac07f40a6968fc3eff4bbb815
+      seed: 5422
+    - file: textures/gloam_wall_face_3_8e2e0cf6ef7e139c7a321f1d.json
+      model: ultra
+      render_sha256: b5b612caa713142aa326c910fdc9edc35cdd002239a5e55124db2d5fbc72dc55
+      seed: 5423
+    sha256: 1893665a30e94381f3cb843fd3195c69216cc912f45dcbe4dc7afeca3df39bd3
+  grove_floor:
+    file: textures/grove_floor.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/grove_floor_1_39bd54582c2fcb80393a6bab.json
+      model: ultra
+      render_sha256: 90266ca53bd4b91798ba22ed4fde56ccdb94ec368585bd9784674581d14f60d7
+      seed: 5481
+    - file: textures/grove_floor_2_aede79f2e81d9bbdaee405ae.json
+      model: ultra
+      render_sha256: a352d469eb2964eea46219a2c9ef48883fd76fec4572d7e44849d76ad44fceb0
+      seed: 5482
+    sha256: 91827536304f7b875339cb490ffa13f954e2fec1668b993a29fe02483924bce1
+  grove_trunk_face:
+    file: textures/grove_trunk_face.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/grove_trunk_face_1_daf51bda1dc6ef2b1808818e.json
+      model: ultra
+      render_sha256: b7b18aeda9ab84a0dc4fe2d2ae16991d0322e7b88e523e6cac4dc74921a4ea38
+      seed: 5491
+    - file: textures/grove_trunk_face_2_73fb0071ade8f0750dcd41d3.json
+      model: ultra
+      render_sha256: 1e8b2e9acfbe57d63b07491695c681634e87f72f09c5b52a4c384311a42f3a1c
+      seed: 5492
+    sha256: 5baa7e192ef9ad2504baa22436fbbf610ccea0dddd5ebf0e36a06791a38c841d
+  heartwood_floor:
+    file: textures/heartwood_floor.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/heartwood_floor_1_920855828a4eaa6cc2e3d8a1.json
+      model: ultra
+      render_sha256: 5cc8921a585983cd92b880b00b87f28d42ea508fba76b695111ebfb3dac115f7
+      seed: 5511
+    - file: textures/heartwood_floor_2_179ec2e8f0e8c4ca31ac79cc.json
+      model: ultra
+      render_sha256: 024b206e62ec24104e3992eaa50b505d819076f52b8c03d85911fe9482237c91
+      seed: 5512
+    - file: textures/heartwood_floor_3_f2d8c5424ae39e014262da1d.json
+      model: ultra
+      render_sha256: ea8859bf8bd277fda6ed7ba4950f46d54e530395f98dc78cf61df3b2b8836247
+      seed: 5513
+    sha256: eb5e336b3e3eab9d500d60c70a68a98a099aa89d35c05b3a55a1e5799bb5f4d1
+  heartwood_wall_face:
+    file: textures/heartwood_wall_face.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/heartwood_wall_face_1_887e6d2711d86290162e044b.json
+      model: ultra
+      render_sha256: f099f32c8766d68182e27f1afe532894a7906f1a3c7d0a80f43bb9a44532eb2f
+      seed: 5521
+    - file: textures/heartwood_wall_face_2_f5b284e350f8cf887e71b5cd.json
+      model: ultra
+      render_sha256: bd10854758672f245ecc82e5fb1f2df23d651b802c13f5cc9abef4bff45b8915
+      seed: 5522
+    - file: textures/heartwood_wall_face_3_3a0a9905a4519d062dd7101f.json
+      model: ultra
+      render_sha256: 7daef3ced157b5e232e5e44296e64cd2594c74744f2b631942052d1c415351a5
+      seed: 5523
+    - file: textures/heartwood_wall_face_4_e4b66a39e26c311946a1dc6c.json
+      model: ultra
+      render_sha256: 5a3f11668851f3dccb5328fabfcb24f911899cd5827cea91c84a4e862f18038e
+      seed: 5524
+    sha256: b58f201561edb61d9830ecd54ce605aaf5f7016b96474b0c1b72b1a9307928c5
+  webwood_canopy:
+    file: textures/webwood_canopy.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/webwood_canopy_1_0c684e4f3e0406927b8d64e2.json
+      model: ultra
+      render_sha256: 9d279cb9ea5c6d9e67b33fafc9602c06d938259a7150978c326358e809064c19
+      seed: 5841
+    sha256: eb232f6b7590ed9be3d11f3dc2c04569493fc4fe1feed79dfdb1ee0433d3ede5
+  webwood_floor:
+    file: textures/webwood_floor.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/webwood_floor_1_4fc5deef109a81ffa585b885.json
+      model: ultra
+      render_sha256: 50dcf6112381e90a06c4e5d5b85afc45daf81d9ea6e0ca1d91acf327eb8f956d
+      seed: 5851
+    sha256: 89896024d6427681db780006aa2ae669a1e954b23cc3741cafff7f01674e0fa8
+  webwood_trunk_face:
+    file: textures/webwood_trunk_face.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/webwood_trunk_face_1_1f94a136cf95531faca27c83.json
+      model: ultra
+      render_sha256: 65df6161f4c03b94483df1e3537248c77e24252972d65a032de97c40bb32e623
+      seed: 5871
+    - file: textures/webwood_trunk_face_2_6606a30965599bd35931a21d.json
+      model: ultra
+      render_sha256: 2ed1285288ebcfc5acc27ec321a7785dcd49c61c9c06ad0ad3cbf93c03bc60d2
+      seed: 5872
+    - file: textures/webwood_trunk_face_3_e37705989a66673ea8457f02.json
+      model: ultra
+      render_sha256: aaa034da898a53d1f3aee7188f2e453c96f7a34b5cfd2971418aa0bb15b75c0a
+      seed: 5873
+    - file: textures/webwood_trunk_face_4_b2cf8efc2dc09bdb93c6219f.json
+      model: ultra
+      render_sha256: eb462ebb50a6837cb611ac6c59c925d7bf1e234882f6314deef514fb0fdc5a6f
+      seed: 5874
+    sha256: 8fa36791ada740a4cc0d1e80bb92f5de871d4d575cc255ef64d8b8648b818d24
+  wellcave_floor:
+    file: textures/wellcave_floor.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/wellcave_floor_1_bf38513dbdad153b87996616.json
+      model: ultra
+      render_sha256: 44b230a7b97590bbedfb3cc3bf94d87709517326adb8c4421c47720e567b0364
+      seed: 5891
+    - file: textures/wellcave_floor_2_10c4aad59080978d964ea21b.json
+      model: ultra
+      render_sha256: 883a4044a768c6906add4ae139e09e938ab2238b598faa581a498b03e2d3be81
+      seed: 5892
+    sha256: ca315f3dbb837ff4a6d5f719e42c37af240ab517bebeecb323abce0e75324e75
+  wellcave_wall_face:
+    file: textures/wellcave_wall_face.png
+    origin: bedrock (Stability on Bedrock; user-approved 2026-12-06/07)
+    provenance:
+    - file: textures/wellcave_wall_face_1_c16e506eb8e4ab638a016607.json
+      model: ultra
+      render_sha256: 354fd718f406b8fb5acc459eaf7cd0f397c494c94b35d2e09dbd670bc1a5e362
+      seed: 5901
+    - file: textures/wellcave_wall_face_2_448d88c313148ba19e34d31f.json
+      model: ultra
+      render_sha256: 5391a6caf095d14ceebb560c9a15466063b95c1fd5c624d4dfc5443d4c55ce68
+      seed: 5902
+    sha256: 6a6684b260dc88e57b5b28632e64965a4fe4c6276010af92e93180abb04afad7
+tool: ChatGPT

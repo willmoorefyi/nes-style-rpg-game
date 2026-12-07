@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5841,
+  "prompt": "Seamless tileable texture, dark tangled tree crowns seen from above with sheets of grey-white spider web stretched between them, seen from directly above, 16-bit SNES JRPG dungeon floor tile, detailed pixel art, flat colour ramps, light from the top left, a palette of very dark green and black-brown leaves, grey-white spider silk, even detail spread evenly across the whole image with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "87be60acb749466569e566372bc9d5ac87a05528fe8bd26373ed6370746e4e15",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "9d279cb9ea5c6d9e67b33fafc9602c06d938259a7150978c326358e809064c19"
+}

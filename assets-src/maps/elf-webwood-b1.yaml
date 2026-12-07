@@ -14,11 +14,15 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_wood_floor
-    shade: 0.6
+    from: cs2_heartwood_floor
   floor:
-    from: ar_dirt
-    shade: 0.7
+    from: cs2_heartwood_floor
+    shade: 0.8
+  carpet:
+    from: cs2_heartwood_floor
+    shade: 0.55
+  in_wall_face:
+    from: cs2_heartwood_wall_face
   rubble:
     from: ar_temple_rubble_cool
     shade: 0.8
@@ -26,14 +30,6 @@ materials:
     from: ar_forest
     sat: 0.4
     shade: 0.45
-  in_wall_face:
-    from: temple_wall_face
-    hue: -165
-    sat: 1.1
-    shade: 0.7
-  carpet:
-    from: ar_wood_floor
-    shade: 0.4
 ground: |
   WWWWWWWWWWWWWWWWFFFFFWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWFFFFFWWFFFFFFFFFFFWWWWWW

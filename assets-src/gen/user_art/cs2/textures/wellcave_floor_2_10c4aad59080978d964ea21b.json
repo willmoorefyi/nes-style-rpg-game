@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5892,
+  "prompt": "Seamless tileable texture, natural uneven pale blue-grey wet limestone cave rock floor, mostly bare rock with a few small shallow puddles catching a cool light, no tiles, organic, seen from directly above, 16-bit SNES JRPG dungeon floor tile, detailed pixel art, flat colour ramps, light from the top left, a palette of pale blue-grey limestone, cool cyan highlights, even detail spread evenly across the whole image with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "ee31006bbe7ec680b49cde1d1dc04b80d566f8fde08f1d0532ef9347bd26db4c",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "883a4044a768c6906add4ae139e09e938ab2238b598faa581a498b03e2d3be81"
+}

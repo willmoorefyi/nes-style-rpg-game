@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5851,
+  "prompt": "Seamless tileable texture, dark brown leaf litter over tangled roots, a few grey spider web threads lying on it and small pale fungi, seen from directly above, 16-bit SNES JRPG dungeon floor tile, detailed pixel art, flat colour ramps, light from the top left, a palette of dark brown leaf litter, root brown, grey-white thread, pale fungus, even detail spread evenly across the whole image with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "c8e154f9a7b2dfb548e24790b3e10b89c5b0e405582308ae911dcbdc7f7b071c",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "50dcf6112381e90a06c4e5d5b85afc45daf81d9ea6e0ca1d91acf327eb8f956d"
+}

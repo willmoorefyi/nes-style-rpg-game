@@ -142,3 +142,74 @@ def realign(off: np.ndarray, on: np.ndarray) -> tuple[np.ndarray, float, tuple[i
     changed = (a != b) | (a & b & np.any(off[..., :3] != sh[..., :3], axis=-1))
     union = int((a | b).sum()) or 1
     return sh, float(changed.sum()) / union, shift
+
+
+def cs1_piece(name: str, approved) -> np.ndarray:
+    """A CS-1 pack piece as RGBA (the OFF frame of the A1 leftover: false_wall_cracked)."""
+    import json
+    from PIL import Image
+    meta = json.loads((approved / "town" / "cs1_sites.json").read_text())
+    (x, y), (cw, ch) = meta["pieces"][name]["at"], meta["pieces"][name]["cells"]
+    sheet = np.asarray(Image.open(approved / "town" / "cs1_sites.png").convert("RGBA"))
+    return sheet[y * T:(y + ch) * T, x * T:(x + cw) * T].copy()
+
+
+def sheet_pieces(recipe: dict, src, cells_of, approved) -> dict[str, tuple[np.ndarray, dict]]:
+    """Every piece the recipe's sheets hold: name -> (RGBA at native size, its record), the pairs realigned."""
+    import hashlib
+    import io
+    from PIL import Image
+    out: dict[str, tuple[np.ndarray, dict]] = {}
+    for sid, rec in sorted((recipe.get("sheets") or {}).items()):
+        data = (src / rec["file"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != rec["sha256"]:
+            raise SystemExit(f"{sid}: {rec['file']} does not match its recipe sha256")
+        rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB"))
+        masks = assign(rgb, rec["boxes"])
+        for b in rec["boxes"]:
+            ref = b["piece"] in (rec.get("reference") or ())    # a reference box (s2's copy of the CS-1 false wall)
+            cw, ch = (1, 1) if ref else cells_of(b["piece"])
+            if not masks[b["n"]].any():
+                raise SystemExit(f"{sid} box {b['n']} ({b['piece']}): no blob")
+            arr, method = native(rgb, masks[b["n"]], b["box"], cw, ch)
+            out[("_ref_" if ref else "") + b["piece"]] = (arr, {"source": "render", "cells": [cw, ch], "sheet": sid, "box": b["n"],
+                                     "sha256": rec["sha256"], "size": [rgb.shape[1], rgb.shape[0]], "method": method})
+    pairs = dict(PAIRS)
+    if "false_wall_stone_pressed" in out and "_ref_false_wall_cracked_copy" in out:
+        # the A1 leftover: the pressed stone is the user's change against their own copy of the CS-1 wall, so only the
+        # pixels where it differs from that copy (after the best shift) are laid onto the CS-1 piece itself
+        base = cs1_piece("false_wall_cracked", approved)
+        pressed, _, shift = realign(out["_ref_false_wall_cracked_copy"][0], out["false_wall_stone_pressed"][0])
+        refc = out["_ref_false_wall_cracked_copy"][0]
+        a, b = refc[..., 3] > 0, pressed[..., 3] > 0
+        delta = (a != b) | (a & b & np.any(refc[..., :3] != pressed[..., :3], axis=-1))
+        merged = base.copy()
+        merged[delta] = pressed[delta]
+        out["false_wall_stone_pressed"] = (merged, {**out["false_wall_stone_pressed"][1], "pair": "cs1 false_wall_cracked",
+                                                    "changed": round(float(delta.sum()) / (48 * 48), 4),
+                                                    "shift": list(shift), "method": out["false_wall_stone_pressed"][1]["method"]
+                                                    + "; the change against the sheet's copy laid onto the CS-1 piece"})
+    out.pop("_ref_false_wall_cracked_copy", None)
+    for off, on in pairs.items():
+        if off in out and on in out:
+            arr, share, shift = realign(out[off][0], out[on][0])
+            out[on] = (arr, {**out[on][1], "pair": off.lstrip("_").replace("cs1_", "cs1 "),
+                             "changed": round(share, 4), "shift": list(shift)})
+    return out
+
+
+def textures(recipe: dict, src) -> dict[str, tuple[np.ndarray, dict]]:
+    """The recipe's place-type textures (floors 192 x 192, wall faces 192 x 96): name -> (RGB, record); each a file
+    of its own, so one can be swapped by replacing its file and re-recording it."""
+    import hashlib
+    from PIL import Image
+    out = {}
+    for name, rec in sorted((recipe.get("textures") or {}).items()):
+        data = (src / rec["file"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != rec["sha256"]:
+            raise SystemExit(f"texture {name}: {rec['file']} does not match its recipe sha256")
+        rgb = np.asarray(Image.open(src / rec["file"]).convert("RGB"))
+        if rgb.shape[1] != 192 or rgb.shape[0] not in (96, 192):
+            raise SystemExit(f"texture {name}: {rgb.shape[1]}x{rgb.shape[0]}, not 192 x 192 or 192 x 96")
+        out[name] = (snap15(rgb.astype(np.float32)), {k: rec[k] for k in rec if k != "file"} | {"file": rec["file"]})
+    return out

@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5522,
+  "prompt": "Seamless horizontally tileable texture of a dungeon wall face seen straight from the front, the inside of a giant hollow tree: living brown wood grain curving round in flowing lines, with roots, cracks and dark knots, no planks, no stone, no bricks, organic wood, 16-bit SNES JRPG dungeon wall tile, detailed pixel art, flat colour ramps, light from the top left, a palette of warm brown living wood grain, dark knots, even detail across the whole width with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "5d002dbcd287826e7fba25701b188ad8357e48917dfc0bf165974c410447a2ee",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "bd10854758672f245ecc82e5fb1f2df23d651b802c13f5cc9abef4bff45b8915"
+}

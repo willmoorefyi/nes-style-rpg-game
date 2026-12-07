@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5402,
+  "prompt": "Seamless tileable texture, a natural uneven dark grey-violet cave rock floor dusted with pale cream guano specks and a few loose pebbles, no tiles, no flagstones, no grid, organic rock, seen from directly above, 16-bit SNES JRPG dungeon floor tile, detailed pixel art, flat colour ramps, light from the top left, a palette of dark grey-violet rock, pale cream specks, even detail spread evenly across the whole image with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "b2adaeae15990eacac2aee2e6ed794367f59869e9f5eca259522ba3427d0ddb0",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "df0150197b5b4a5164dbd4cec7ad98f360dd53a78ffedf5274033d7ecbb80e8e"
+}

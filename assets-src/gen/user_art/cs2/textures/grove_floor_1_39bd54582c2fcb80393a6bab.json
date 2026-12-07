@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5481,
+  "prompt": "Seamless tileable texture, short moss and clover with scattered fallen birch leaves and a few tiny white flowers, seen from directly above, 16-bit SNES JRPG dungeon floor tile, detailed pixel art, flat colour ramps, light from the top left, a palette of cool pale moss green, clover green, pale birch-leaf yellow, white, even detail spread evenly across the whole image with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "5beecc97144da22e014d489b49099dac6ccc8a625dc7edc68b8b61b6fcc70149",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "90266ca53bd4b91798ba22ed4fde56ccdb94ec368585bd9784674581d14f60d7"
+}

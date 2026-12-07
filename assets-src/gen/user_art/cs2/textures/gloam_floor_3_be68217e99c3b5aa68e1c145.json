@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5403,
+  "prompt": "Close-up seamless tileable texture, rough natural dark grey-violet cave rock surface with bumps and small cracks, dusted with tiny pale cream guano specks and a few pebbles, 16-bit SNES JRPG pixel art, flat colour ramps, light from the top left, a palette of dark grey-violet rock, pale cream specks, even detail everywhere, fills the whole frame, no border, no text",
+  "prompt_sha256": "77878d765ed1f2b17a1328934dc29ca663cb78170003cf8d62fedc66b24459dd",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "d3134ad39606a83073c5b06e58c68611c32ed537f5627d001a407fd89bdc2e8c"
+}

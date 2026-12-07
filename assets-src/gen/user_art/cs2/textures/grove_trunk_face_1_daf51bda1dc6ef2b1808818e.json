@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5491,
+  "prompt": "Seamless horizontally tileable texture of a dungeon wall face seen straight from the front, a dense wall of white birch tree trunks and undergrowth, dark gaps between the trunks, ferns along the bottom, 16-bit SNES JRPG dungeon wall tile, detailed pixel art, flat colour ramps, light from the top left, a palette of white birch bark, black bark marks, dark green gaps, fern green, even detail across the whole width with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "7c3c434b3c1e4af31dac025862349b5084c57510a917440adee334f1618c5e24",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "b7b18aeda9ab84a0dc4fe2d2ae16991d0322e7b88e523e6cac4dc74921a4ea38"
+}

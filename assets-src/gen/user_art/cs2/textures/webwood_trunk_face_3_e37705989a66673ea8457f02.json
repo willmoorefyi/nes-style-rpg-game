@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5873,
+  "prompt": "Close-up seamless tileable texture, many black twisted gnarled tree trunks packed side by side, draped with grey-white spider web strands, dark shadow between them, 16-bit SNES JRPG pixel art, flat colour ramps, light from the top left, a palette of black-brown twisted bark, grey-white silk, even detail everywhere, fills the whole frame, no border, no text",
+  "prompt_sha256": "f913a0f8320b79464ddac4d72f1b821928554ead81ee9cefd98faf4a9502e843",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "aaa034da898a53d1f3aee7188f2e453c96f7a34b5cfd2971418aa0bb15b75c0a"
+}

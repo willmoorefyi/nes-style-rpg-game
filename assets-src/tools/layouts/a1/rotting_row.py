@@ -59,11 +59,11 @@ def build() -> SiteFloor:
                                 "There must be a way to open it. The loose stone in the corner, perhaps."]}]}]
     for i, (x, y) in enumerate(((13, 3), (7, 3))):   # CS-1 fix: the loose stones, drawn (the pack's cracked stone)
         f.wall(art("false_wall_cracked"), x, y + 1)
-        # CS-1L (L4): pressed in while the wall stands open; a code-made placeholder (the stone in shadow, `ashen`)
-        # until the user's pack has a "loose stone pressed" render (~/temp/ff-game/cs1l/art_needed.md)
+        # CS-1L (L4): pressed in while the wall stands open; CS-2: the user's render (the CS-2 pack's
+        # false_wall_stone_pressed, the change laid onto the CS-1 piece)
         f.patch(f"cs02_stone_pressed_{i}", FW, [(x, y + 1)], ground="F", terrain=1,
-                objects=[{"type": "deco", "parts": art("false_wall_cracked"), "x": x, "y": y + 1, "on_wall": True,
-                          "style": "ashen"}])
+                objects=[{"type": "deco", "parts": art("false_wall_stone_pressed", pack="cs2"), "x": x, "y": y + 1,
+                          "on_wall": True}])
     f.deco([["fireplace_0_0", "fireplace_0_1"], ["fireplace_1_0", "fireplace_1_1"]], 5, 14, on_wall=True)
     for x, y in ((15, 22), (19, 19)):
         f.deco([["table"]], x, y)

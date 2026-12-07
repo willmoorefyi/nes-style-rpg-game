@@ -32,6 +32,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from gen.cs2_placeholder_pieces import PIECES, RENDER_ONLY, draw  # noqa: E402
+from gen import cs2_art_sheets as SH  # noqa: E402
 
 SRC = HERE / "user_art" / "cs2"
 RECIPE = SRC / "recipe.yaml"
@@ -99,21 +100,34 @@ def piece(name: str, rec: dict | None, tol: int) -> tuple[np.ndarray, dict]:
                  "method": method}
 
 
+def cells_of(name: str) -> tuple[int, int]:
+    return (PIECES.get(name) or (*RENDER_ONLY[name], None))[:2]
+
+
 def build() -> tuple[bytes, str]:
     r = recipe()
     recs = r.get("pieces") or {}
     tol = int(r.get("key_tol", 48))
-    names = sorted(set(PIECES) | {n for n in RENDER_ONLY if n in recs})
-    pieces = {n: piece(n, recs.get(n), tol) for n in names}
-    shelves_y, x, y, shelf_h, place = 0, 0, 0, 0, {}
+    from_sheets = SH.sheet_pieces(r, SRC, cells_of, HERE / "approved")
+    names = sorted(set(PIECES) | {n for n in RENDER_ONLY if n in recs or n in from_sheets})
+    pieces = {n: from_sheets[n] if n in from_sheets else piece(n, recs.get(n), tol) for n in names}
+    x, y, shelf_h, place = 0, 0, 0, {}
     for n, (im, _) in pieces.items():
         cw, ch = im.shape[1] // T, im.shape[0] // T
         if x + cw > COLS:
             y, x, shelf_h = y + shelf_h, 0, 0
         place[n] = (x, y)
         x, shelf_h = x + cw, max(shelf_h, ch)
-    rows = y + shelf_h + shelves_y
-    sheet = np.zeros((rows * T, COLS * T, 4), np.uint8)
+    rows = y + shelf_h
+    tex = SH.textures(r, SRC)                               # the place-type textures, 3 a row below the pieces
+    tex_at, tx, ty, th = {}, 0, rows * T, 0
+    for n, (im, _) in tex.items():
+        if tx + im.shape[1] > COLS * T:
+            tx, ty, th = 0, ty + th, 0
+        tex_at[n] = [tx, ty, im.shape[1], im.shape[0]]
+        tx, th = tx + im.shape[1], max(th, im.shape[0])
+    height = max(rows * T, ty + th)
+    sheet = np.zeros((height, COLS * T, 4), np.uint8)
     cells = [["" for _ in range(COLS)] for _ in range(rows)]
     for n, (im, _) in pieces.items():
         px, py = place[n]
@@ -121,13 +135,19 @@ def build() -> tuple[bytes, str]:
         for rr in range(im.shape[0] // T):
             for cc in range(im.shape[1] // T):
                 cells[py + rr][px + cc] = f"cs2_{n}_{rr}_{cc}"
+    for n, (im, _) in tex.items():
+        x0, y0, w, h = tex_at[n]
+        sheet[y0:y0 + h, x0:x0 + w, :3] = im
+        sheet[y0:y0 + h, x0:x0 + w, 3] = 255
     buf = io.BytesIO()
     Image.fromarray(sheet).save(buf, "PNG", optimize=True)
-    renders = sum(1 for _, m in pieces.values() if m["source"] == "render")
+    renders = sum(1 for _, m in pieces.values() if m["source"] == "render") + len(tex)
     meta = {"kit": "town", "sheet": "cs2_sites", "backend": "user" if renders else "offline",
             "tool": "assets-src/gen/cs2_art_cut.py", "approved": r.get("date", "2026-12-06"),
             "source": "gen/user_art/cs2/recipe.yaml", "tile": T, "cells": cells,
             "pieces": {n: {"at": list(place[n]), **m} for n, (_, m) in pieces.items()},
+            "materials": {f"cs2_{n}": tex_at[n] for n in tex},
+            "textures": {f"cs2_{n}": m for n, (_, m) in tex.items()},
             "note": f"CS-2 art pack (pass CS): {renders} of {len(pieces)} pieces are the user's renders, the rest "
                     "code-drawn placeholders (gen/cs2_placeholder_pieces.py) until their renders arrive"}
     return buf.getvalue(), json.dumps(meta, indent=1) + "\n"
@@ -146,7 +166,6 @@ def check(_meta: dict | None = None) -> str | None:
 
 
 def check_ok() -> bool:
-    """selftest_roster.offline_ok's form (a `backend: offline` sheet: True when it rebuilds)."""
     return check() is None
 
 
@@ -206,6 +225,16 @@ def main(argv: list[str]) -> int:
         why = check()
         print(f"cs2_art_cut: {why or 'OK'}")
         return 1 if why else 0
+    from gen import cs2_art_add as ADD                      # the recorders (they import this module)
+    if "--add-sheets" in argv:
+        i = argv.index("--add-sheets")
+        got = ADD.add_sheets(Path(argv[i + 1]), Path(argv[i + 2]), argv[i + 3] if len(argv) > i + 3 else "2026-12-07")
+        print(f"cs2_art_cut: recorded {len(got)} sheets: {', '.join(got)}")
+    if "--add-textures" in argv:
+        i = argv.index("--add-textures")
+        side = Path(argv[i + 2]) if len(argv) > i + 2 and not argv[i + 2].startswith("--") else None
+        got = ADD.add_textures(Path(argv[i + 1]), side, "bedrock (Stability on Bedrock; user-approved 2026-12-06/07)")
+        print(f"cs2_art_cut: recorded {len(got)} textures: {', '.join(got)}")
     if "--add" in argv:
         i = argv.index("--add")
         got = add(Path(argv[i + 1]), argv[i + 2] if len(argv) > i + 2 else "2026-12-06")

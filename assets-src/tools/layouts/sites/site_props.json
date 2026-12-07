@@ -6,7 +6,7 @@
     "sealed_coffin": {"parts": ["ar_sealed_coffin"], "text": ["A coffin bound shut with bands of iron.", "Whoever lies inside was not meant to come out."]},
     "lever": {"parts": ["cs1_wall_lever_up", "cs1_wall_lever_down"], "text": ["A lever is set into the wall.", "It is rusted fast and will not move."]},
     "plate": {"parts": ["cs1_pressure_plate_raised", "cs1_pressure_plate_sunk"], "text": ["A worn stone plate is set into the floor.", "It does not move under your weight."]},
-    "cracked_wall": {"parts": ["cs1_false_wall_cracked", "cs1_false_wall_open"], "text": ["The stone here is cracked and its mortar crumbles.", "It sounds solid when you knock on it."]},
+    "cracked_wall": {"parts": ["cs1_false_wall_cracked", "cs1_false_wall_open", "cs2_false_wall_stone_pressed"], "text": ["The stone here is cracked and its mortar crumbles.", "It sounds solid when you knock on it."]},
     "slab": {"parts": ["cs1_crypt_door_eye_closed", "cs1_crypt_door_lion_closed", "cs1_crypt_door_open"], "text": ["A carved stone slab fills the arch.", "No hand could move it."]},
     "cold_brazier": {"parts": ["cs1_beacon_lamp_unlit", "cs1_beacon_lamp_lit"], "text": ["An iron brazier in a cage of bars, its bowl full of old ash.", "It has not burned in years."]},
     "brazier": {"parts": ["ar_brazier_tall", "ar_fiend_brazier", "ar_sun_brazier", "ar_drake_brazier"], "text": ["A brazier burns on its iron stand.", "The heat of it warms your face."]},

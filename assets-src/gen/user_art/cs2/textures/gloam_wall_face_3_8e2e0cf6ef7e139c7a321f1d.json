@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5423,
+  "prompt": "Close-up seamless tileable texture, rough natural dark violet-grey limestone rock surface with vertical pale flowstone streaks and dark stains, 16-bit SNES JRPG pixel art, flat colour ramps, light from the top left, a palette of dark violet-grey limestone, pale flowstone streaks, even detail everywhere, fills the whole frame, no border, no text",
+  "prompt_sha256": "9ce179e910c2670d6b0ca70e54690d7d0430906d90c82bd53461ce8af4f571d2",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "b5b612caa713142aa326c910fdc9edc35cdd002239a5e55124db2d5fbc72dc55"
+}
