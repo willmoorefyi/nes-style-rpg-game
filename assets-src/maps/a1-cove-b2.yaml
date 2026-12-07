@@ -29,6 +29,9 @@ materials:
   floor:
     from: ar_dirt
     shade: 0.8
+  carpet:
+    from: ar_cave
+    shade: 0.6
   water:
     from: water
     shade: 0.7
@@ -173,6 +176,21 @@ inspect:
   y: 25
   text: ['A cold fire ringed with stones. The deserters'' last meal was fish, by the bones.', A tally of shares is scratched in the rock beside
       it. Every name but one is crossed out.]
+- x: 30
+  y: 22
+  text: [Crates stacked high and lashed with rope., 'They are nailed shut, and too heavy to shift.']
+- x: 31
+  y: 22
+  text: ['A small keg, its bung hammered in tight.', It smells strongly of rum.]
+- x: 32
+  y: 23
+  text: [Crates stacked high and lashed with rope., 'They are nailed shut, and too heavy to shift.']
+- x: 5
+  y: 24
+  text: ['An iron cage, its door hanging open.', It is empty.]
+- x: 22
+  y: 23
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 scriptedEncounters:
 - x: 18
   y: 17

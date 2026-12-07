@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CRYPT, CRYPT_B1, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
+from cs_a1_common import CRYPT_B1, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 1
 NOTE = ("Concept: the burial crypt dug under Erdrick's tomb by the first settlers of Cornelia, where his companions "
@@ -34,7 +34,7 @@ def lever(flag: str, before: list[str], after: list[str], pulled: list[str]) -> 
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-erdrick-crypt-b1", "Erdrick's Crypt B1", W, H, script="a1/crypt_b1.py", mats=CRYPT,
+    f = SiteFloor(N, "a1-erdrick-crypt-b1", "Erdrick's Crypt B1", W, H, script="a1/crypt_b1.py", place="crypt",
                   exit_to=(OUT, "a1_crypt"))
     g = f.g
     for x0, y0, x1, y1 in ((17, 6, 26, 12), (14, 9, 16, 9), (3, 6, 13, 17), (7, 18, 8, 21), (6, 22, 33, 31),

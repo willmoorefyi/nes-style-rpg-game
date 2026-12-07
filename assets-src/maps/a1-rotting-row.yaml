@@ -237,6 +237,21 @@ inspect:
   y: 20
   text: ['A ledger lies open on the counting room floor, its last page a list of names.', 'Each name has been struck through but one, and that
       one has been scratched out.']
+- x: 30
+  y: 21
+  text: ['A writing desk, its drawers pulled out and emptied.', Ink has dried to a crust in its well.]
+- x: 4
+  y: 17
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 8
+  y: 17
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 31
+  y: 24
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 28
+  y: 17
+  text: ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
 patches:
 - id: cs02_false_wall
   flag: CS02_FALSE_WALL
@@ -245,6 +260,34 @@ patches:
   - [9, 8]
   - [10, 8]
   - [11, 8]
+- id: cs02_stone_pressed_0
+  flag: CS02_FALSE_WALL
+  ground: F
+  cells:
+  - [13, 4]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs1_false_wall_cracked_0_0]
+    x: 13
+    y: 4
+    on_wall: true
+    style: ashen
+- id: cs02_stone_pressed_1
+  flag: CS02_FALSE_WALL
+  ground: F
+  cells:
+  - [7, 4]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs1_false_wall_cracked_0_0]
+    x: 7
+    y: 4
+    on_wall: true
+    style: ashen
 - id: cs02_false_wall_face
   flag: CS02_FALSE_WALL
   ground: F

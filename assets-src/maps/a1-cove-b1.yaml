@@ -29,6 +29,9 @@ materials:
   floor:
     from: ar_dirt
     shade: 0.8
+  carpet:
+    from: ar_cave
+    shade: 0.6
   water:
     from: water
     shade: 0.7
@@ -184,5 +187,11 @@ inspect:
 - x: 34
   y: 3
   text: [Steps climb to a cave mouth. Daylight and the cries of gulls come down them., 'The islet offshore, you guess, below the tower.']
+- x: 10
+  y: 6
+  text: [Crates stacked high and lashed with rope., 'They are nailed shut, and too heavy to shift.']
+- x: 11
+  y: 6
+  text: ['A small keg, its bung hammered in tight.', It smells strongly of rum.]
 ambient:
 - {kind: flame, prop: wall_torch, x: 32, y: 2}

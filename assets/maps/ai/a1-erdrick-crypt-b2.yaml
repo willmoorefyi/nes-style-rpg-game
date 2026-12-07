@@ -92,8 +92,11 @@ scriptedEncounters:
   message: 'A tall shape in grave linen rises from the bier hall''s dust: the Grave Warden, and its dead about it.'
 inspect:
 - x: 4
-  y: 12
-  text: ['A worn stone plate is set into the floor here, polished by the feet of mourners.', It sits a finger's breadth higher than the flags round it.]
+  y: 13
+  text:
+  - condition: CS01_PLATE
+    text: [The worn plate has sunk flush with the floor., 'Somewhere to the east, the way is open.']
+  - text: ['A worn stone plate is set into the floor here, polished by the feet of mourners.', It sits a finger's breadth higher than the flags round it.]
 - x: 19
   y: 11
   text: ['The south wall of the antechamber is one smooth slab, without a joint or a handle.', 'Dust lies thick along its foot, except in one clean line.']

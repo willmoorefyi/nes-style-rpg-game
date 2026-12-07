@@ -86,6 +86,9 @@ inspect:
 - x: 18
   y: 9
   text: [The floor here has fallen in. A black pit drops away among the roots., 'You hear water far below, and something padding.']
+- x: 29
+  y: 9
+  text: ['A second pit gapes in the floor here, its rim crumbling into the dark.', Loose earth trickles over the edge. Whatever falls in will not climb back out this way.]
 - x: 3
   y: 21
   text: ['A fox run, worn smooth, tunnels away under the roots.', It seems to curl back toward the den mouth.]

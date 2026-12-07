@@ -4,7 +4,8 @@
 # entrance it leads to, and `reachNeeds`, the site flags the party needs to reach that door), its elements on non-site
 # maps (`worldElements`, forced on by the verifier's CS-W rows), `needs` (held at the solver's start beyond the band's
 # grants), `shortcuts` (flags that gate nothing), its boss flag, its chest count, its Remix anchors (named entrances,
-# D-CS11) and the table enemies outside its band's tables, with reasons (siteTables.test.ts).
+# D-CS11), the table enemies outside its band's tables, with reasons (siteTables.test.ts), and (CS-1L) each map's place
+# type (L10, `layouts/sites/site_places.json`) and the clues outside a site with world elements (L5).
 #
 # The bands (plan 5): the stages each spans, the gold per gold chest, the gear tier cap (a draw takes cap or cap - 1,
 # the boss chest cap + 1) and the consumable price cap. CS-L2: B1's consumable cap is 75 (not 60), so the band draws
@@ -25,8 +26,8 @@ sites:
     region: a1
     band: B1
     maps:
-      - {id: a1-erdrick-crypt-b1, band: B1}
-      - {id: a1-erdrick-crypt-b2, band: B1}
+      - {id: a1-erdrick-crypt-b1, band: B1, place: crypt}
+      - {id: a1-erdrick-crypt-b2, band: B1, place: crypt}
     doors:
       - {kind: world, map: overworld, entrance: a1_crypt, spot: a1_s_crypt, target: a1-erdrick-crypt-b1,
          targetEntrance: arrival, reachNeeds: []}
@@ -44,8 +45,8 @@ sites:
     region: a1
     band: B1
     maps:
-      - {id: a1-rotting-row, band: B1}
-      - {id: a1-rotting-row-b1, band: B1}
+      - {id: a1-rotting-row, band: B1, place: house}
+      - {id: a1-rotting-row-b1, band: B1, place: cellar}
     doors:
       - {kind: town, map: pravoka, entrance: pravoka_row, target: a1-rotting-row, targetEntrance: door, reachNeeds: []}
     worldElements: []
@@ -62,12 +63,12 @@ sites:
     region: a1
     band: B1
     maps:
-      - {id: a1-lighthouse-1f, band: B1}
-      - {id: a1-lighthouse-2f, band: B1}
-      - {id: a1-lighthouse-3f, band: B1}
-      - {id: a1-lighthouse-grotto, band: B1}
-      - {id: a1-cove-b1, band: B1}
-      - {id: a1-cove-b2, band: B1}
+      - {id: a1-lighthouse-1f, band: B1, place: tower}
+      - {id: a1-lighthouse-2f, band: B1, place: tower}
+      - {id: a1-lighthouse-3f, band: B1, place: tower}
+      - {id: a1-lighthouse-grotto, band: B1, place: sea_cave}
+      - {id: a1-cove-b1, band: B1, place: sea_cave}
+      - {id: a1-cove-b2, band: B1, place: sea_cave}
     doors:
       - {kind: world, map: overworld, entrance: a1_lighthouse, spot: a1_s_lighthouse, target: a1-lighthouse-1f,
          targetEntrance: arrival, reachNeeds: []}
@@ -84,6 +85,12 @@ sites:
     boss: CS03_BOSS
     chests: 7
     anchors: [cs03_anchor_dancer, cs03_anchor_chest_scroll]
+    # CS-1L (L5): the clues to the beacon outside the site: the tower's sign (from the start) and Pravoka's
+    # lamplighter and net-mender (back in town once Bikke is beaten, S2)
+    clues:
+      - {map: overworld, near: a1_s_lighthouse, says: "When the light burns, the old road rises"}
+      - {map: pravoka, npc: cs03_lamplighter, from: [BIKKE_DEFEATED], says: "old causeway"}
+      - {map: pravoka, npc: cs03_netmender, from: [BIKKE_DEFEATED], says: "a road of stones rose out of the sea"}
     tableExceptions:
       - {enemy: pirate, reason: "Bikke's deserters: his crew, met in Pravoka at S2 (a scripted fight, not a table)"}
       - {enemy: buccaneer, reason: "Bikke's deserters; the Aldi's table from S4, here one at a time in the deep cave"}
@@ -96,8 +103,8 @@ sites:
     region: a1
     band: B1
     maps:
-      - {id: a1-howling-hollow, band: B1}
-      - {id: a1-howling-hollow-b1, band: B1}
+      - {id: a1-howling-hollow, band: B1, place: den}
+      - {id: a1-howling-hollow-b1, band: B1, place: den}
     doors:
       - {kind: world, map: overworld, entrance: a1_hollow, spot: a1_s_hollow, target: a1-howling-hollow,
          targetEntrance: arrival, reachNeeds: []}

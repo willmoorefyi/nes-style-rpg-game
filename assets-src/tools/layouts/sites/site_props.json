@@ -1,0 +1,30 @@
+{
+  "note": "CS-1L, lesson L1 (docs/CLASSIC_SITES_PLAN.md 18): every interactive prop kind of the site kits (the CS-1 pack's cs1_* pieces, the AR props, the interior pieces the sites use) and its one shared default inspect line. layouts/sites/site_floor.SiteFloor.prop_looks puts the line on the foot of every such prop that has no inspect cell of its own (on one of its cells, or on a blocked cell beside it); a special prop keeps its own text. tests/data/siteProps.test.ts checks that every interactive kind has an entry here and that no interactive prop on a site map is silent. A kind's parts are the object's first part name without its _<row>_<col> suffix.",
+  "kinds": {
+    "sarcophagus": {"parts": ["cs1_sarcophagus"], "text": ["A stone sarcophagus, its lid carved with a sword and a shepherd's crook.", "The name on it has worn away."]},
+    "stone_coffin": {"parts": ["ar_stone_coffin"], "text": ["A stone coffin, its lid carved with a sleeping figure.", "The name on it has worn away."]},
+    "sealed_coffin": {"parts": ["ar_sealed_coffin"], "text": ["A coffin bound shut with bands of iron.", "Whoever lies inside was not meant to come out."]},
+    "lever": {"parts": ["cs1_wall_lever_up", "cs1_wall_lever_down"], "text": ["A lever is set into the wall.", "It is rusted fast and will not move."]},
+    "plate": {"parts": ["cs1_pressure_plate_raised", "cs1_pressure_plate_sunk"], "text": ["A worn stone plate is set into the floor.", "It does not move under your weight."]},
+    "cracked_wall": {"parts": ["cs1_false_wall_cracked", "cs1_false_wall_open"], "text": ["The stone here is cracked and its mortar crumbles.", "It sounds solid when you knock on it."]},
+    "slab": {"parts": ["cs1_crypt_door_eye_closed", "cs1_crypt_door_lion_closed", "cs1_crypt_door_open"], "text": ["A carved stone slab fills the arch.", "No hand could move it."]},
+    "cold_brazier": {"parts": ["cs1_beacon_lamp_unlit", "cs1_beacon_lamp_lit"], "text": ["An iron brazier in a cage of bars, its bowl full of old ash.", "It has not burned in years."]},
+    "brazier": {"parts": ["ar_brazier_tall", "ar_fiend_brazier", "ar_sun_brazier", "ar_drake_brazier"], "text": ["A brazier burns on its iron stand.", "The heat of it warms your face."]},
+    "lantern": {"parts": ["ar_bog_lantern"], "text": ["A lantern hangs from a crooked pole.", "Its flame burns without smoke."]},
+    "barrels": {"parts": ["ar_barrels"], "text": ["Old barrels, their staves split and their hoops rusted.", "Whatever they held has long since leaked away."]},
+    "barrel_tipped": {"parts": ["ar_barrel_tipped"], "text": ["A barrel lies on its side, its lid stove in.", "It is empty."]},
+    "keg": {"parts": ["cs1_rum_keg"], "text": ["A small keg, its bung hammered in tight.", "It smells strongly of rum."]},
+    "crates": {"parts": ["cs1_smuggler_crates"], "text": ["Crates stacked high and lashed with rope.", "They are nailed shut, and too heavy to shift."]},
+    "bookshelf": {"parts": ["ar_bookshelf_ruined"], "text": ["A shelf of books swollen with damp, their spines split.", "Nothing on it can still be read."]},
+    "lectern": {"parts": ["lectern"], "text": ["A wooden reading stand.", "Whatever lay on it is gone."]},
+    "desk": {"parts": ["desk"], "text": ["A writing desk, its drawers pulled out and emptied.", "Ink has dried to a crust in its well."]},
+    "altar": {"parts": ["altar_l", "altar_r", "ar_clam_altar"], "text": ["A stone altar, worn smooth by old offerings.", "Nothing is left on it."]},
+    "cage": {"parts": ["ar_cage_floor", "ar_cage_hanging"], "text": ["An iron cage, its door hanging open.", "It is empty."]},
+    "cauldron": {"parts": ["ar_cauldron_brew", "ar_cauldron_fire"], "text": ["A black iron cauldron.", "Something thick bubbles in it. You leave it be."]},
+    "portcullis": {"parts": ["ar_portcullis_closed", "ar_portcullis_open"], "text": ["An iron portcullis.", "It will not lift by hand."]},
+    "iron_door": {"parts": ["ar_iron_door"], "text": ["An iron door, studded and bolted.", "It is shut fast."]},
+    "bar_gate": {"parts": ["ar_bar_gate"], "text": ["A gate of iron bars.", "It is locked."]},
+    "mine_cart": {"parts": ["ar_mine_cart_gold", "ar_mine_cart_ore"], "text": ["A mine cart on its rails, heaped with rock.", "It is far too heavy to push."]},
+    "urn": {"parts": ["ar_sand_urn"], "text": ["A tall urn, half buried in sand.", "Its mouth is sealed with wax."]}
+  }
+}

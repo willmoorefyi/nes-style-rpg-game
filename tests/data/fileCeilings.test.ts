@@ -62,6 +62,8 @@ const NEW_FILES = [
   // pass CS (docs/CLASSIC_SITES_PLAN.md 3.2 G7): the Classic sites' new source files
   'src/types/sites.ts', 'src/core/schemaValidationSites.ts', 'src/systems/fieldRulesSites.ts',
   'src/scenes/exploration/FieldSites.ts', 'src/sites/siteSolver.ts', 'src/sites/siteLoad.ts', 'src/sites/siteChecks.ts',
+  // CS-1L (docs/CLASSIC_SITES_PLAN.md 9.2a): the lessons' checks (L3 gates, L4 state pairs, L8 routes) and the graph
+  'src/sites/siteGraph.ts', 'src/sites/siteGates.ts', 'src/sites/siteRoute.ts', 'src/sites/statePairs.ts',
 ];
 
 describe('file-size ceilings', () => {

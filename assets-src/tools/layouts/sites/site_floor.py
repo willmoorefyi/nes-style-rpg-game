@@ -7,6 +7,8 @@ the reachability roots of floors split by doors, drops or levers. Chests come fr
 """
 from __future__ import annotations
 
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -16,22 +18,39 @@ from common import Room  # noqa: E402
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
+# CS-1L (lesson L10): the materials of each place type (site_places.json lists what each type may use; sites.yaml
+# names every map's type; siteMaterials.test.ts). Every ground a site floor draws (- _ + % W F) has its entry.
 CRYPT = {"floor_stone": {"from": "ar_temple_floor_cool", "shade": 1.1},
          "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.1},
          "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
          "in_wall_face": {"from": "temple_wall_face", "shade": 0.95},
-         "floor": {"from": "cobble", "shade": 0.6}}
+         "floor": {"from": "cobble", "shade": 0.6}, "carpet": {"from": "ar_temple_floor_cool", "shade": 0.85}}
+CELLAR = dict(CRYPT)
 CAVE = {"floor_stone": {"from": "ar_cave"}, "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.1},
         "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
         "in_wall_face": {"from": "temple_wall_face", "hue": -170, "sat": 1.3, "shade": 1.0},
-        "floor": {"from": "ar_dirt", "shade": 0.8}, "water": {"from": "water", "shade": 0.7}}
-# CS-1 fix: the grave props a site map's inspect cells default to (one shared response per kind); a prop with its own
-# inspect cell keeps it
-GRAVES = {
-    "cs1_sarcophagus": ["A stone sarcophagus, its lid carved with a sword and a shepherd's crook.", "The name on it has worn away."],
-    "ar_stone_coffin": ["A stone coffin, its lid carved with a sleeping figure.", "The name on it has worn away."],
-    "ar_sealed_coffin": ["A coffin bound shut with bands of iron.", "Whoever lies inside was not meant to come out."],
-}
+        "floor": {"from": "ar_dirt", "shade": 0.8}, "carpet": {"from": "ar_cave", "shade": 0.6}, "water": {"from": "water", "shade": 0.7}}
+# a signal tower: warm dressed flags (not the crypt's cold slate), tarred stone walls, a lighter raised dais (`+`)
+TOWER = {"floor_stone": {"from": "ar_temple_floor", "shade": 0.95}, "rubble": {"from": "ar_temple_rubble", "shade": 0.95},
+         "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
+         "in_wall_face": {"from": "temple_wall_face", "hue": 20, "sat": 0.6, "shade": 0.8},
+         "floor": {"from": "ar_wood_floor", "shade": 0.8}, "carpet": {"from": "ar_temple_floor", "shade": 1.15}}
+DEN = {"floor_stone": {"from": "ar_dirt", "shade": 0.85}, "rubble": {"from": "ar_temple_rubble_cool", "shade": 0.9},
+       "in_wall_top": {"from": "ar_forest", "shade": 0.55}, "in_wall_face": {"from": "temple_wall_face", "hue": -150,
+                                                                          "sat": 0.9, "shade": 0.8},
+       "carpet": {"from": "ar_cave", "shade": 0.25}, "floor": {"from": "ar_dirt", "shade": 0.7}}
+# CS-1L (lesson L1; CS-1 fix CS-L24 for the graves): every interactive prop kind's one shared default inspect line
+# (site_props.json); a prop with an inspect cell of its own keeps it
+PROPS = json.loads((Path(__file__).with_name("site_props.json")).read_text())["kinds"]
+PROP_KIND = {part: kind for kind, rec in PROPS.items() for part in rec["parts"]}
+
+
+def prop_kind(obj: dict) -> str | None:
+    """The interactive kind of a placed object (its first part, without the `_<row>_<col>` suffix), or None."""
+    first = next((p for row in (obj.get("parts") or []) for p in row if p), None)
+    return PROP_KIND.get(re.sub(r"(_\d+)+$", "", first)) if first else None
+
+
 FLOORS = "-_%+="
 
 
@@ -43,16 +62,19 @@ HOUSE_KITS = ["interior", "town", "castle", "temple"]
 HOUSE = {"floor": {"from": "floor", "shade": 0.72, "sat": 0.7}, "in_wall_face": {"from": "in_wall_face", "shade": 0.75, "sat": 0.8},
          "in_wall_top": {"from": "in_wall_top", "shade": 0.6}, "rubble": {"from": "ar_temple_rubble", "shade": 0.85},
          "floor_stone": {"from": "ar_dirt", "shade": 0.75}, "carpet": {"from": "carpet", "shade": 0.5, "sat": 0.6}}
+PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
+          "sea_cave": (CAVE, KITS), "den": (DEN, KITS)}
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 
 class SiteFloor(Room):
     """A site map: an Interior grid of solid wall, rooms carved out by the script."""
 
-    def __init__(self, n: int, map_id: str, name: str, w: int, h: int, *, script: str, mats: dict | None = None,
-                 exit_to: tuple[str, str], kits: list[str] | None = None):
+    def __init__(self, n: int, map_id: str, name: str, w: int, h: int, *, script: str, place: str,
+                 exit_to: tuple[str, str]):
         super().__init__(map_id, name, w, h)
-        self.n, self.script, self.mats, self.kits = n, script, mats or CRYPT, kits or KITS
+        self.n, self.script, self.place = n, script, place
+        self.mats, self.kits = PLACES[place]     # CS-1L (L10): the place type picks the materials and the kits
         self.exit = {"map": exit_to[0], "entrance": exit_to[1]}
         self.inspect: list[dict] = []
         self.patches: list[dict] = []
@@ -108,10 +130,13 @@ class SiteFloor(Room):
                 out.append(rec)
         return out
 
-    def grave_looks(self) -> tuple[list[dict], list[tuple[int, int]]]:
-        """CS-1 fix: a default inspect cell on the foot of every grave prop (`GRAVES`) that has none of its own, and the
-        grave cells skipped for having no walkable 4-neighbour (the compiler's rule for an inspect cell)."""
-        have = {(c["x"], c["y"]) for c in self.inspect}
+    def prop_looks(self) -> tuple[list[dict], list[tuple[int, int]]]:
+        """CS-1L (L1): a default inspect cell (its kind's line, `PROPS`) on the foot of every interactive prop that has
+        none of its own (an inspect cell on one of its cells, or on a blocked cell beside it), else on another of its
+        cells with a free walkable 4-neighbour; and the props skipped for having none (the compiler's rule for an
+        inspect cell; siteProps.test.ts then fails)."""
+        own = {(c["x"], c["y"]) for c in self.inspect}
+        have = set(own)
         taken = {(n["x"], n["y"]) for n in self.npcs}
         for o in self.objects:
             parts = o.get("parts") or [[None]]
@@ -119,23 +144,25 @@ class SiteFloor(Room):
                 for i, part in enumerate(row):
                     if part and j >= (o.get("above_rows") or 0) and o.get("block") is not False:
                         taken.add((o["x"] + i, o["y"] + j))
+        walk = lambda x, y: self.g.inside(x, y) and self.g[x, y] in FLOORS and (x, y) not in taken  # noqa: E731
         out, skipped = [], []
         for o in self.objects:
-            parts = o.get("parts") or [[None]]
-            kind = next((k for k in GRAVES if (parts[0][0] or "").startswith(k + "_")), None)
+            kind = prop_kind(o)
             if kind is None:
                 continue
-            cells = {(o["x"] + i, o["y"] + j) for j, r in enumerate(parts) for i, _ in enumerate(r)}
-            if cells & have:
+            parts = o.get("parts") or [[None]]
+            cells = [(o["x"] + i, o["y"] + j) for j, r in enumerate(parts) for i, p in enumerate(r) if p]
+            beside = {(x + dx, y + dy) for x, y in cells for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1))}
+            if set(cells) & own or any(c in own and not walk(*c) for c in beside - set(cells)):
                 continue
-            fx, fy = o["x"], o["y"] + len(parts) - 1
-            near = [(fx + dx, fy + dy) for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1))
-                    if self.g.inside(fx + dx, fy + dy) and self.g[fx + dx, fy + dy] in FLOORS and (fx + dx, fy + dy) not in taken]
-            if not near:
-                skipped.append((fx, fy))
+            foot = [c for c in cells if c[1] == max(y for _, y in cells)]
+            spot = next((c for c in foot + [c for c in cells if c not in foot]
+                         if any(walk(c[0] + dx, c[1] + dy) for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1)))), None)
+            if spot is None or spot in have:
+                skipped.append(cells[-1])
                 continue
-            out.append({"x": fx, "y": fy, "text": list(GRAVES[kind])})
-            have |= cells
+            out.append({"x": spot[0], "y": spot[1], "text": list(PROPS[kind]["text"])})
+            have.add(spot)
         return out, skipped
 
     def write_floor(self, header: str, entrances: dict, *, table: list[dict] | None, roots: list | None = None,
@@ -148,10 +175,10 @@ class SiteFloor(Room):
         doc = {"exit": self.exit, **(extra or {})}
         self.patches = [p for p in self.patches if not p["id"].endswith("_face")]
         self.patches += self.opening_faces()
-        graves, skipped = self.grave_looks()
-        self.inspect = self.inspect + graves
+        props, skipped = self.prop_looks()
+        self.inspect = self.inspect + props
         if skipped:
-            print(f"{self.id}: grave props without a walkable neighbour (no default inspect): {skipped}")
+            print(f"{self.id}: interactive props without a walkable neighbour (no default inspect): {skipped}")
         for k, v in (("inspect", self.inspect), ("patches", self.patches), ("sequences", self.sequences),
                      ("scriptedEncounters", self.encounters_), ("keyItemGates", self.gates)):
             if v:

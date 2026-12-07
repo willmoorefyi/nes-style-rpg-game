@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CRYPT, CRYPT_B2, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
+from cs_a1_common import CRYPT_B2, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 1
 NOTE = ("Concept: the crypt's lower vault, where Erdrick's own companions lie round an empty bier kept for the hero "
@@ -27,7 +27,7 @@ FP = f"CS{N:02d}_PLATE"
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-erdrick-crypt-b2", "Erdrick's Crypt B2", W, H, script="a1/crypt_b2.py", mats=CRYPT,
+    f = SiteFloor(N, "a1-erdrick-crypt-b2", "Erdrick's Crypt B2", W, H, script="a1/crypt_b2.py", place="crypt",
                   exit_to=(OUT, "a1_crypt"))
     g = f.g
     for x0, y0, x1, y1 in ((15, 5, 24, 10), (12, 7, 14, 7), (3, 5, 11, 14), (25, 8, 27, 8), (28, 5, 36, 12),
@@ -55,8 +55,10 @@ def build() -> SiteFloor:
     place(f, "cobweb", 4, 3)
     f.boss(19, 16, ["grave_warden", "zombie", "zombie"],
            "A tall shape in grave linen rises from the bier hall's dust: the Grave Warden, and its dead about it.")
-    f.look(4, 12, "A worn stone plate is set into the floor here, polished by the feet of mourners.",
-           "It sits a finger's breadth higher than the flags round it.")
+    f.inspect.append({"x": PLATE[0], "y": PLATE[1], "text": [   # CS-1L (L1): the plate answers, raised or sunk
+        {"condition": FP, "text": ["The worn plate has sunk flush with the floor.", "Somewhere to the east, the way is open."]},
+        {"text": ["A worn stone plate is set into the floor here, polished by the feet of mourners.",
+                  "It sits a finger's breadth higher than the flags round it."]}]})
     f.look(19, 11, *("The south wall of the antechamber is one smooth slab, without a joint or a handle.",
                      "Dust lies thick along its foot, except in one clean line."))
     f.look(19, 24, "The bier is empty. A plain sword is carved on its lid, and a name worn away.",

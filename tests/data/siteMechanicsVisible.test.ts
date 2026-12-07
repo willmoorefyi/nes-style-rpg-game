@@ -3,7 +3,8 @@
  * is drawn, and each mechanic has a hint near it. A lever (an inspect cell with `setFlag`, `clearFlag` or
  * `toggleFlag`) stands on or beside a placed object's cell; a plate (a sequence cell) is a drawn cell, a distinct
  * ground (`+`) or an object; and within 6 cells of each lever or plate an inspect cell without a flag effect (or the
- * lever's own text) says what it is.
+ * lever's own text) says what it is. CS-1L (L5): a drop (a transition into a site map on a cell with no stair drawn:
+ * a pit, a burrow) is a mechanic too, and needs its hint.
  */
 import { describe, expect, it } from 'vitest';
 import { SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
@@ -28,7 +29,12 @@ describe('site mechanics are visible and hinted', () => {
       }
       const plates = ((src.sequences as { cells: [number, number][] }[] | undefined) ?? []).flatMap((s) => s.cells);
       for (const [x, y] of plates) expect(rows[y][x] === '+' || objCells.has(`${x},${y}`), `plate at (${x}, ${y}) is drawn`).toBe(true);
-      const mechanics = [...levers, ...plates.map(([x, y]) => ({ x, y }))];
+      const stairs = new Set(((src.objects as Obj[]) ?? []).filter((o) => /^(stairs|stairwell)/.test(String(o.parts?.[0]?.[0] ?? '')))
+        .flatMap((o) => (o.parts ?? []).flatMap((r, j) => r.map((p, i) => (p ? `${o.x + i},${o.y + j}` : '')))));
+      const drops = ((src.transitions as { x: number; y: number; targetMap: string }[] | undefined) ?? [])
+        .filter((t) => SITE_MAP_IDS.has(t.targetMap) && !stairs.has(`${t.x},${t.y}`));
+      for (const d of drops) expect(rows[d.y][d.x] === '+' || objCells.has(`${d.x},${d.y}`), `drop at (${d.x}, ${d.y}) is drawn`).toBe(true);
+      const mechanics = [...levers, ...plates.map(([x, y]) => ({ x, y })), ...drops];
       const hints = insp.filter((c) => !(c.setFlag || c.clearFlag || c.toggleFlag));
       for (const m of mechanics) expect(hints.some((h) => near(h, m, 6)), `a hint near (${m.x}, ${m.y})`).toBe(true);
     });

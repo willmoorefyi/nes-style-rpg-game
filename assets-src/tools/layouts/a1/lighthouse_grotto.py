@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CAVE, OUT, SiteFloor, place, table_lines  # noqa: E402
+from cs_a1_common import OUT, SiteFloor, place, table_lines  # noqa: E402
 
 N = 3
 NOTE = ("Concept: the sea grotto under Pravoka's signal tower, where the keepers once kept a boat to row out to the "
@@ -27,7 +27,7 @@ ISLET = [(x, y) for y in (13, 14, 15) for x in range(11, 19)]
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-lighthouse-grotto", "Beacon Tower Grotto", W, H, script="a1/lighthouse_grotto.py", mats=CAVE,
+    f = SiteFloor(N, "a1-lighthouse-grotto", "Beacon Tower Grotto", W, H, script="a1/lighthouse_grotto.py", place="sea_cave",
                   exit_to=(OUT, "a1_lighthouse"))
     g = f.g
     g.carve(4, 4, 25, 8, "-")                    # the ledge

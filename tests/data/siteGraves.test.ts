@@ -1,7 +1,7 @@
 /**
  * CS-1 fix (docs/CLASSIC_SITES_PLAN.md, implementation log CS-L24): every grave prop on a site map (the CS-1 pack's
  * sarcophagus, the AR stone coffin and sealed coffin) answers when inspected. A grave without its own inspect cell gets its kind's one shared
- * line (`layouts/sites/site_floor.GRAVES`) on its foot cell; a special grave keeps its own text.
+ * line (`layouts/sites/site_props.json`, CS-1L: every interactive prop kind, siteProps.test.ts) on its foot cell; a special grave keeps its own text.
  */
 import { describe, expect, it } from 'vitest';
 import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';

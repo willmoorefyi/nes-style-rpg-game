@@ -29,6 +29,9 @@ materials:
   floor:
     from: ar_dirt
     shade: 0.8
+  carpet:
+    from: ar_cave
+    shade: 0.6
   water:
     from: water
     shade: 0.7

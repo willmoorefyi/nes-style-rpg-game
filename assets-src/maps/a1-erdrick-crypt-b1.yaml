@@ -28,6 +28,9 @@ materials:
   floor:
     from: cobble
     shade: 0.6
+  carpet:
+    from: ar_temple_floor_cool
+    shade: 0.85
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW

@@ -14,7 +14,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_a1_common import DEN as DEN_TABLE, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
-from hollow import DEN as MATS  # noqa: E402
 
 N = 4
 NOTE = ("Concept: the warrens under Howling Hollow, where the pack sleeps among the bones of what it has dragged "
@@ -27,7 +26,7 @@ W, H = 40, 30
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-howling-hollow-b1", "Howling Hollow B1", W, H, script="a1/hollow_b1.py", mats=MATS,
+    f = SiteFloor(N, "a1-howling-hollow-b1", "Howling Hollow B1", W, H, script="a1/hollow_b1.py", place="den",
                   exit_to=(OUT, "a1_hollow"))
     g = f.g
     for r in ((3, 5, 13, 14), (26, 5, 36, 14), (15, 4, 24, 8), (14, 6, 14, 6), (25, 6, 25, 6), (19, 9, 19, 15),

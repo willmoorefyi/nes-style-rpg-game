@@ -10,7 +10,8 @@ art:
   below: [assets/maps/ai/a1-rotting-row/below_0_0.png, assets/maps/ai/a1-rotting-row/below_0_1.png, assets/maps/ai/a1-rotting-row/below_0_2.png, assets/maps/ai/a1-rotting-row/below_1_0.png, assets/maps/ai/a1-rotting-row/below_1_1.png,
     assets/maps/ai/a1-rotting-row/below_1_2.png]
   above: [null, null, null, null, assets/maps/ai/a1-rotting-row/above_1_1.png, null]
-  patches: {cs02_false_wall: assets/maps/ai/a1-rotting-row/patch_cs02_false_wall.png, cs02_false_wall_face: assets/maps/ai/a1-rotting-row/patch_cs02_false_wall_face.png}
+  patches: {cs02_false_wall: assets/maps/ai/a1-rotting-row/patch_cs02_false_wall.png, cs02_stone_pressed_0: assets/maps/ai/a1-rotting-row/patch_cs02_stone_pressed_0.png, cs02_stone_pressed_1: assets/maps/ai/a1-rotting-row/patch_cs02_stone_pressed_1.png,
+    cs02_false_wall_face: assets/maps/ai/a1-rotting-row/patch_cs02_false_wall_face.png}
 entrances:
   door: [17, 26]
   from_b1: [6, 9]
@@ -103,6 +104,21 @@ inspect:
 - x: 33
   y: 20
   text: ['A ledger lies open on the counting room floor, its last page a list of names.', 'Each name has been struck through but one, and that one has been scratched out.']
+- x: 30
+  y: 21
+  text: ['A writing desk, its drawers pulled out and emptied.', Ink has dried to a crust in its well.]
+- x: 4
+  y: 17
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 8
+  y: 17
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 31
+  y: 24
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 28
+  y: 17
+  text: ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
 exit: {map: pravoka, entrance: pravoka_row}
 patches:
 - id: cs02_false_wall
@@ -112,6 +128,16 @@ patches:
   - [10, 8]
   - [11, 8]
   terrain: 8
+- id: cs02_stone_pressed_0
+  flag: CS02_FALSE_WALL
+  cells:
+  - [13, 4]
+  terrain: 1
+- id: cs02_stone_pressed_1
+  flag: CS02_FALSE_WALL
+  cells:
+  - [7, 4]
+  terrain: 1
 - id: cs02_false_wall_face
   flag: CS02_FALSE_WALL
   cells:

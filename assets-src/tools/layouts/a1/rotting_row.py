@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import HOUSE, HOUSE_KITS, ROW_1, SiteFloor, art, chest, place, table_lines  # noqa: E402
+from cs_a1_common import ROW_1, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 2
 NOTE = ("Concept: a merchant's house on Pravoka's cliff lane, shut up after a fever took the family, its roof fallen "
@@ -33,7 +33,7 @@ def stone(text: list[str]) -> dict:
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-rotting-row", "Rotting Row", W, H, script="a1/rotting_row.py", mats=HOUSE, kits=HOUSE_KITS,
+    f = SiteFloor(N, "a1-rotting-row", "Rotting Row", W, H, script="a1/rotting_row.py", place="house",
                   exit_to=("pravoka", "pravoka_row"))
     g = f.g
     for x0, y0, x1, y1 in ((12, 16, 23, 25), (17, 26, 18, H - 1), (3, 16, 9, 25), (10, 20, 11, 20),
@@ -57,8 +57,13 @@ def build() -> SiteFloor:
                       {"condition": FW, "text": ["A section of the west wall stands swung aside on a hidden pivot."]},
                       {"text": ["Cold air seeps through the cracks of the west wall here. It sounds hollow when knocked.",
                                 "There must be a way to open it. The loose stone in the corner, perhaps."]}]}]
-    for x, y in ((13, 3), (7, 3)):           # CS-1 fix: the loose stones, drawn (the pack's cracked stone)
+    for i, (x, y) in enumerate(((13, 3), (7, 3))):   # CS-1 fix: the loose stones, drawn (the pack's cracked stone)
         f.wall(art("false_wall_cracked"), x, y + 1)
+        # CS-1L (L4): pressed in while the wall stands open; a code-made placeholder (the stone in shadow, `ashen`)
+        # until the user's pack has a "loose stone pressed" render (~/temp/ff-game/cs1l/art_needed.md)
+        f.patch(f"cs02_stone_pressed_{i}", FW, [(x, y + 1)], ground="F", terrain=1,
+                objects=[{"type": "deco", "parts": art("false_wall_cracked"), "x": x, "y": y + 1, "on_wall": True,
+                          "style": "ashen"}])
     f.deco([["fireplace_0_0", "fireplace_0_1"], ["fireplace_1_0", "fireplace_1_1"]], 5, 14, on_wall=True)
     for x, y in ((15, 22), (19, 19)):
         f.deco([["table"]], x, y)

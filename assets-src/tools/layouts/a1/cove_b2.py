@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CAVE, COVE, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
+from cs_a1_common import COVE, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 3
 NOTE = ("Concept: the deserters' hidden dock, where men who ran from Captain Bikke with a share of his plunder wait "
@@ -25,7 +25,7 @@ BRIDGE_X = 18
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-cove-b2", "Smugglers' Cove B2", W, H, script="a1/cove_b2.py", mats=CAVE,
+    f = SiteFloor(N, "a1-cove-b2", "Smugglers' Cove B2", W, H, script="a1/cove_b2.py", place="sea_cave",
                   exit_to=(OUT, "a1_cove"))
     g = f.g
     for r in ((12, 5, 23, 10), (17, 11, 18, 12), (3, 13, 36, 26)):

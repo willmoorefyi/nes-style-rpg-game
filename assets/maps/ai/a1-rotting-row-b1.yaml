@@ -94,6 +94,18 @@ inspect:
 - x: 29
   y: 4
   text: ['Shelves of empty jars, every stopper pulled.', A smell of vinegar and something sweeter hangs about them.]
+- x: 3
+  y: 10
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 7
+  y: 6
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 26
+  y: 6
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 30
+  y: 6
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 exit: {map: pravoka, entrance: pravoka_row}
 ambient:
 - kind: flame

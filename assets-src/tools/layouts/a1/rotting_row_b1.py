@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CRYPT, ROW_B1, SiteFloor, chest, place, table_lines  # noqa: E402
+from cs_a1_common import ROW_B1, SiteFloor, chest, place, table_lines  # noqa: E402
 
 N = 2
 NOTE = ("Concept: the cellar the merchant dug under his house to hide what he traded in, later used by whoever "
@@ -25,7 +25,7 @@ W, H = 36, 28
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-rotting-row-b1", "Rotting Row Cellar", W, H, script="a1/rotting_row_b1.py", mats=CRYPT,
+    f = SiteFloor(N, "a1-rotting-row-b1", "Rotting Row Cellar", W, H, script="a1/rotting_row_b1.py", place="cellar",
                   exit_to=("pravoka", "pravoka_row"))
     g = f.g
     for x0, y0, x1, y1 in ((14, 5, 21, 10), (17, 11, 18, 14), (6, 15, 29, 22), (2, 5, 8, 11), (9, 8, 13, 8),

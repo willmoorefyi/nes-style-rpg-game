@@ -16,10 +16,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_a1_common import HOLLOW, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 4
-DEN = {"floor_stone": {"from": "ar_dirt", "shade": 0.85}, "rubble": {"from": "ar_temple_rubble_cool", "shade": 0.9},
-       "in_wall_top": {"from": "ar_forest", "shade": 0.55}, "in_wall_face": {"from": "temple_wall_face", "hue": -150,
-                                                                          "sat": 0.9, "shade": 0.8},
-       "carpet": {"from": "ar_cave", "shade": 0.25}, "floor": {"from": "ar_dirt", "shade": 0.7}}
 NOTE = ("Concept: a great wolf den dug among the roots of the forest west of Cornelia, its floor so riddled with "
         "burrows that parts of it have fallen into the warrens below.\n"
         "Distinct: a den mouth of packed earth and bones; a fox run that loops back to the mouth; two pits in the north "
@@ -31,7 +27,7 @@ PITS = [((19, 9), "drop_west"), ((28, 9), "drop_east")]
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-howling-hollow", "Howling Hollow", W, H, script="a1/hollow.py", mats=DEN,
+    f = SiteFloor(N, "a1-howling-hollow", "Howling Hollow", W, H, script="a1/hollow.py", place="den",
                   exit_to=(OUT, "a1_hollow"))
     g = f.g
     for r in ((16, 26, 31, 33), (23, 34, 24, H - 1), (3, 20, 13, 30), (14, 28, 15, 28), (16, 5, 31, 18),
@@ -54,6 +50,8 @@ def build() -> SiteFloor:
     place(f, "skeleton_slumped", 44, 9)
     f.look(18, 9, "The floor here has fallen in. A black pit drops away among the roots.",
            "You hear water far below, and something padding.")
+    f.look(29, 9, "A second pit gapes in the floor here, its rim crumbling into the dark.",   # CS-1L (L5): the east pit's hint
+           "Loose earth trickles over the edge. Whatever falls in will not climb back out this way.")
     f.look(3, 21, "A fox run, worn smooth, tunnels away under the roots.", "It seems to curl back toward the den mouth.")
     f.look(23, 25, "Claw marks score the earth walls, higher than a man can reach.", "Whatever leads this pack is no common wolf.")
     f.look(45, 10, "From the ledge you look down on the north den. Its pits are black mouths in the floor.",

@@ -14,20 +14,25 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    shade: 1.1
+    from: ar_temple_floor
+    shade: 0.95
   rubble:
-    from: ar_temple_rubble_cool
-    shade: 1.1
+    from: ar_temple_rubble
+    shade: 0.95
   in_wall_top:
     from: temple_wall_top
     shade: 0.3
   in_wall_face:
     from: temple_wall_face
-    shade: 0.95
+    hue: 20
+    sat: 0.6
+    shade: 0.8
   floor:
-    from: cobble
-    shade: 0.6
+    from: ar_wood_floor
+    shade: 0.8
+  carpet:
+    from: ar_temple_floor
+    shade: 1.15
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -152,6 +157,15 @@ inspect:
 - x: 17
   y: 21
   text: ['The stair winds round the tower''s core, worn hollow in the middle of each step.', 'Up: the lamp room. Down: the base.']
+- x: 3
+  y: 10
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 5
+  y: 10
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 30
+  y: 9
+  text: ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
 ambient:
 - {kind: flame, prop: wall_torch, x: 12, y: 6}
 - {kind: flame, prop: wall_torch, x: 23, y: 6}
