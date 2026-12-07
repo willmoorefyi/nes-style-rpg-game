@@ -1,0 +1,907 @@
+{
+ "kit": "town",
+ "sheet": "cs2_sites",
+ "backend": "offline",
+ "tool": "assets-src/gen/cs2_art_cut.py",
+ "approved": "2026-12-06",
+ "source": "gen/user_art/cs2/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "cs2_barrow_mound_0_0",
+   "cs2_barrow_mound_0_1",
+   "cs2_barrow_mound_0_2",
+   "cs2_barrow_warden_statue_0_0",
+   "cs2_bat_roost_0_0",
+   "cs2_birch_tree_0_0",
+   "cs2_brood_nest_0_0",
+   "cs2_brood_nest_0_1",
+   "cs2_brood_web_burned_0_0",
+   "cs2_brood_web_whole_0_0",
+   "cs2_chopping_block_0_0",
+   "cs2_cocoon_0_0"
+  ],
+  [
+   "cs2_barrow_mound_1_0",
+   "cs2_barrow_mound_1_1",
+   "cs2_barrow_mound_1_2",
+   "cs2_barrow_warden_statue_1_0",
+   "",
+   "cs2_birch_tree_1_0",
+   "cs2_brood_nest_1_0",
+   "cs2_brood_nest_1_1",
+   "cs2_brood_web_burned_1_0",
+   "cs2_brood_web_whole_1_0",
+   "",
+   "cs2_cocoon_1_0"
+  ],
+  [
+   "cs2_cold_campfire_0_0",
+   "cs2_elven_bier_0_0",
+   "cs2_elven_sarcophagus_0_0",
+   "cs2_elven_sconce_cold_0_0",
+   "cs2_elven_sconce_lit_0_0",
+   "cs2_fallen_watchstone_0_0",
+   "cs2_fallen_watchstone_0_1",
+   "cs2_gaoler_desk_0_0",
+   "cs2_gloam_mouth_0_0",
+   "cs2_gloam_mouth_0_1",
+   "cs2_grave_goods_0_0",
+   "cs2_grave_niches_0_0"
+  ],
+  [
+   "",
+   "cs2_elven_bier_1_0",
+   "cs2_elven_sarcophagus_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs2_gloam_mouth_1_0",
+   "cs2_gloam_mouth_1_1",
+   "",
+   "cs2_grave_niches_1_0"
+  ],
+  [
+   "cs2_great_oak_0_0",
+   "cs2_great_oak_0_1",
+   "cs2_great_oak_0_2",
+   "cs2_great_oak_0_3",
+   "cs2_great_web_burned_0_0",
+   "cs2_great_web_burned_0_1",
+   "cs2_great_web_whole_0_0",
+   "cs2_great_web_whole_0_1",
+   "cs2_guano_heap_0_0",
+   "cs2_king_bier_0_0",
+   "cs2_king_bier_0_1",
+   ""
+  ],
+  [
+   "cs2_great_oak_1_0",
+   "cs2_great_oak_1_1",
+   "cs2_great_oak_1_2",
+   "cs2_great_oak_1_3",
+   "cs2_great_web_burned_1_0",
+   "cs2_great_web_burned_1_1",
+   "cs2_great_web_whole_1_0",
+   "cs2_great_web_whole_1_1",
+   "",
+   "cs2_king_bier_1_0",
+   "cs2_king_bier_1_1",
+   ""
+  ],
+  [
+   "cs2_great_oak_2_0",
+   "cs2_great_oak_2_1",
+   "cs2_great_oak_2_2",
+   "cs2_great_oak_2_3",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs2_great_oak_3_0",
+   "cs2_great_oak_3_1",
+   "cs2_great_oak_3_2",
+   "cs2_great_oak_3_3",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs2_king_door_closed_0_0",
+   "cs2_king_door_closed_0_1",
+   "cs2_king_door_open_0_0",
+   "cs2_king_door_open_0_1",
+   "cs2_lamp_seam_closed_0_0",
+   "cs2_lamp_seam_open_0_0",
+   "cs2_lamp_stand_full_0_0",
+   "cs2_lamp_stand_taken_0_0",
+   "cs2_moon_pool_0_0",
+   "cs2_moon_pool_0_1",
+   "cs2_moon_tablet_0_0",
+   "cs2_moon_tablet_0_1"
+  ],
+  [
+   "cs2_king_door_closed_1_0",
+   "cs2_king_door_closed_1_1",
+   "cs2_king_door_open_1_0",
+   "cs2_king_door_open_1_1",
+   "",
+   "",
+   "cs2_lamp_stand_full_1_0",
+   "cs2_lamp_stand_taken_1_0",
+   "cs2_moon_pool_1_0",
+   "cs2_moon_pool_1_1",
+   "cs2_moon_tablet_1_0",
+   "cs2_moon_tablet_1_1"
+  ],
+  [
+   "cs2_moonstep_lit_0_0",
+   "cs2_moonstep_plain_0_0",
+   "cs2_moonstones_awake_0_0",
+   "cs2_moonstones_awake_0_1",
+   "cs2_moonstones_awake_0_2",
+   "cs2_moonstones_awake_0_3",
+   "cs2_moonstones_awake_0_4",
+   "cs2_moonstones_dormant_0_0",
+   "cs2_moonstones_dormant_0_1",
+   "cs2_moonstones_dormant_0_2",
+   "cs2_moonstones_dormant_0_3",
+   "cs2_moonstones_dormant_0_4"
+  ],
+  [
+   "",
+   "",
+   "cs2_moonstones_awake_1_0",
+   "cs2_moonstones_awake_1_1",
+   "cs2_moonstones_awake_1_2",
+   "cs2_moonstones_awake_1_3",
+   "cs2_moonstones_awake_1_4",
+   "cs2_moonstones_dormant_1_0",
+   "cs2_moonstones_dormant_1_1",
+   "cs2_moonstones_dormant_1_2",
+   "cs2_moonstones_dormant_1_3",
+   "cs2_moonstones_dormant_1_4"
+  ],
+  [
+   "cs2_moonwell_grove_0_0",
+   "cs2_moonwell_grove_0_1",
+   "cs2_moonwell_grove_0_2",
+   "cs2_moonwell_open_0_0",
+   "cs2_moonwell_open_0_1",
+   "cs2_moonwell_sealed_0_0",
+   "cs2_moonwell_sealed_0_1",
+   "cs2_prison_chute_0_0",
+   "cs2_root_steps_down_0_0",
+   "cs2_root_steps_up_0_0",
+   "cs2_rope_ladder_0_0",
+   "cs2_rope_top_0_0"
+  ],
+  [
+   "cs2_moonwell_grove_1_0",
+   "cs2_moonwell_grove_1_1",
+   "cs2_moonwell_grove_1_2",
+   "cs2_moonwell_open_1_0",
+   "cs2_moonwell_open_1_1",
+   "cs2_moonwell_sealed_1_0",
+   "cs2_moonwell_sealed_1_1",
+   "cs2_prison_chute_1_0",
+   "",
+   "",
+   "cs2_rope_ladder_1_0",
+   ""
+  ],
+  [
+   "cs2_moonwell_grove_2_0",
+   "cs2_moonwell_grove_2_1",
+   "cs2_moonwell_grove_2_2",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs2_shaft_great_0_0",
+   "cs2_shaft_great_0_1",
+   "cs2_shaft_landing_0_0",
+   "cs2_shaft_marker_0_0",
+   "cs2_shaft_small_0_0",
+   "cs2_sunstone_0_0",
+   "cs2_torch_rack_full_0_0",
+   "cs2_torch_rack_taken_0_0",
+   "cs2_web_burned_0_0",
+   "cs2_web_whole_0_0",
+   "cs2_webwood_thicket_0_0",
+   "cs2_webwood_thicket_0_1"
+  ],
+  [
+   "cs2_shaft_great_1_0",
+   "cs2_shaft_great_1_1",
+   "",
+   "",
+   "",
+   "cs2_sunstone_1_0",
+   "cs2_torch_rack_full_1_0",
+   "cs2_torch_rack_taken_1_0",
+   "",
+   "",
+   "cs2_webwood_thicket_1_0",
+   "cs2_webwood_thicket_1_1"
+  ],
+  [
+   "cs2_webwort_0_0",
+   "cs2_woodcutter_tent_0_0",
+   "cs2_woodcutter_tent_0_1",
+   "cs2_woodcutters_board_0_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "cs2_woodcutter_tent_1_0",
+   "cs2_woodcutter_tent_1_1",
+   "cs2_woodcutters_board_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "barrow_mound": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    3,
+    2
+   ]
+  },
+  "barrow_warden_statue": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "bat_roost": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "birch_tree": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "brood_nest": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "brood_web_burned": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "brood_web_whole": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "chopping_block": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "cocoon": {
+   "at": [
+    11,
+    0
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "cold_campfire": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "elven_bier": {
+   "at": [
+    1,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "elven_sarcophagus": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "elven_sconce_cold": {
+   "at": [
+    3,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "elven_sconce_lit": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "fallen_watchstone": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    1
+   ]
+  },
+  "gaoler_desk": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "gloam_mouth": {
+   "at": [
+    8,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "grave_goods": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "grave_niches": {
+   "at": [
+    11,
+    2
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "great_oak": {
+   "at": [
+    0,
+    4
+   ],
+   "source": "placeholder",
+   "cells": [
+    4,
+    4
+   ]
+  },
+  "great_web_burned": {
+   "at": [
+    4,
+    4
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "great_web_whole": {
+   "at": [
+    6,
+    4
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "guano_heap": {
+   "at": [
+    8,
+    4
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "king_bier": {
+   "at": [
+    9,
+    4
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "king_door_closed": {
+   "at": [
+    0,
+    8
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "king_door_open": {
+   "at": [
+    2,
+    8
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "lamp_seam_closed": {
+   "at": [
+    4,
+    8
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "lamp_seam_open": {
+   "at": [
+    5,
+    8
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "lamp_stand_full": {
+   "at": [
+    6,
+    8
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "lamp_stand_taken": {
+   "at": [
+    7,
+    8
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "moon_pool": {
+   "at": [
+    8,
+    8
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "moon_tablet": {
+   "at": [
+    10,
+    8
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "moonstep_lit": {
+   "at": [
+    0,
+    10
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "moonstep_plain": {
+   "at": [
+    1,
+    10
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "moonstones_awake": {
+   "at": [
+    2,
+    10
+   ],
+   "source": "placeholder",
+   "cells": [
+    5,
+    2
+   ]
+  },
+  "moonstones_dormant": {
+   "at": [
+    7,
+    10
+   ],
+   "source": "placeholder",
+   "cells": [
+    5,
+    2
+   ]
+  },
+  "moonwell_grove": {
+   "at": [
+    0,
+    12
+   ],
+   "source": "placeholder",
+   "cells": [
+    3,
+    3
+   ]
+  },
+  "moonwell_open": {
+   "at": [
+    3,
+    12
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "moonwell_sealed": {
+   "at": [
+    5,
+    12
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "prison_chute": {
+   "at": [
+    7,
+    12
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "root_steps_down": {
+   "at": [
+    8,
+    12
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "root_steps_up": {
+   "at": [
+    9,
+    12
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "rope_ladder": {
+   "at": [
+    10,
+    12
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "rope_top": {
+   "at": [
+    11,
+    12
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "shaft_great": {
+   "at": [
+    0,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "shaft_landing": {
+   "at": [
+    2,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "shaft_marker": {
+   "at": [
+    3,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "shaft_small": {
+   "at": [
+    4,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "sunstone": {
+   "at": [
+    5,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "torch_rack_full": {
+   "at": [
+    6,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "torch_rack_taken": {
+   "at": [
+    7,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  },
+  "web_burned": {
+   "at": [
+    8,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "web_whole": {
+   "at": [
+    9,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "webwood_thicket": {
+   "at": [
+    10,
+    15
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "webwort": {
+   "at": [
+    0,
+    17
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    1
+   ]
+  },
+  "woodcutter_tent": {
+   "at": [
+    1,
+    17
+   ],
+   "source": "placeholder",
+   "cells": [
+    2,
+    2
+   ]
+  },
+  "woodcutters_board": {
+   "at": [
+    3,
+    17
+   ],
+   "source": "placeholder",
+   "cells": [
+    1,
+    2
+   ]
+  }
+ },
+ "note": "CS-2 art pack (pass CS): 0 of 57 pieces are the user's renders, the rest code-drawn placeholders (gen/cs2_placeholder_pieces.py) until their renders arrive"
+}

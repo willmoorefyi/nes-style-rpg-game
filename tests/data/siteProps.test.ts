@@ -10,8 +10,9 @@ import { describe, expect, it } from 'vitest';
 import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
 
 /** What counts as interactive (the user's list: graves, coffins, levers, stones, plates, braziers, barrels, shelves,
- *  crates and doors; plus the stands, altars, cages and urns a player would try). */
-const INTERACTIVE = /coffin|sarcophag|lever|false_wall|plate|brazier|lamp|lantern|barrel|keg|shelf|crate|door|portcullis|bar_gate|lectern|desk|altar|cage|cauldron|urn|mine_cart/;
+ *  crates and doors; plus the stands, altars, cages and urns a player would try; CS-2: the ELF sites' biers, niches,
+ *  sconces, moonstones, wells, webs, nests, ropes, roosts and the like). */
+const INTERACTIVE = /coffin|sarcophag|lever|false_wall|plate|brazier|lamp|lantern|barrel|keg|shelf|crate|door|portcullis|bar_gate|lectern|desk|altar|cage|cauldron|urn|mine_cart|bier|niche|sconce|grave_goods|statue|seam|moonstone|sunstone|moonstep|moonwell_sealed|moonwell_open|tablet|watchstone|moon_pool|tent|chopping|campfire|cocoon|_board|web_whole|web_burned|great_web|brood_web|great_oak|webwort|nest|rack|shaft_landing|rope|roost|guano|marker|chute/;
 const FLOORS = '-_%+=';
 
 type Obj = { x: number; y: number; parts?: (string | null)[][]; above_rows?: number; block?: boolean };
@@ -58,8 +59,9 @@ function silent(src: Src, inspect: Cell[]): string[] {
 
 const sheetKinds = (): string[] => {
   const cs1 = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/town/cs1_sites.json', 'utf-8')).pieces as object);
+  const cs2 = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/town/cs2_sites.json', 'utf-8')).pieces as object);
   const ar = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/dungeon/props_ar.json', 'utf-8')).props as object);
-  return [...cs1.map((p) => `cs1_${p}`), ...ar.map((p) => `ar_${p}`)];
+  return [...cs1.map((p) => `cs1_${p}`), ...cs2.map((p) => `cs2_${p}`), ...ar.map((p) => `ar_${p}`)];
 };
 
 describe('L1: every interactive prop answers', () => {

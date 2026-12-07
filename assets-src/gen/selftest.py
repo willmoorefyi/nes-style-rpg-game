@@ -499,6 +499,10 @@ def test_monster_anim() -> None:
     print("roster fix pass measurements (FW-M: fixmeasure.py reproduces the fix plan's RED numbers)")
     from gen import selftest_fixmeasure as SFM
     SFM.run_fixmeasure(check)
+    print("CS-2 pack import (renders of any size to native px by majority colour, magenta keyed; placeholders)")
+    from gen import cs2_art_cut as CS2
+    for why in CS2.selftest() or [None]:
+        check(why is None, f"cs2_art_cut: {why or 'x1, x2, x3.7, x4 renders re-cut pixel for pixel; a fitted render foot down'}")
     print("titan band (FW-T: 300 cell / feet 292, fail-closed cut, probe, approve, titan page group)")
     from gen import selftest_titan as STi
     STi.run_titan(check)
