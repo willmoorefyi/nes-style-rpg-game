@@ -30,6 +30,16 @@
   [],
   [],
   [],
+  [],
+  [
+   "cs2t_thicket_rubble_a_0_0",
+   "cs2t_thicket_rubble_b_0_0",
+   "cs2t_thicket_rubble_c_0_0",
+   "cs2t_thicket_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
   []
  ],
  "kit": "town",
@@ -85,6 +95,30 @@
   "cs2t_grove_water": [
    768,
    288,
+   192,
+   192
+  ],
+  "cs2t_thicket_ceiling": [
+   0,
+   768,
+   192,
+   192
+  ],
+  "cs2t_thicket_face": [
+   192,
+   768,
+   192,
+   96
+  ],
+  "cs2t_thicket_floor": [
+   384,
+   768,
+   192,
+   192
+  ],
+  "cs2t_thicket_ground2": [
+   576,
+   768,
    192,
    192
   ],
@@ -492,6 +526,120 @@
    "place": "well_cave",
    "scale": 1.0,
    "sha256": "e68a59b67c5d9aa7435d7368a24707296862a18af10e7eb0a44a690aa4fd9ba5",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "04_thicket": {
+   "checks": {
+    "ceiling0_face0": 0.208,
+    "ceiling191_face0": 1.195,
+    "courses_corr": 0.399,
+    "face7_face56": 2.433,
+    "face_ceiling_shared": 9,
+    "floor_ground2_dluma": 12.95
+   },
+   "date": "2026-12-07",
+   "file": "04_thicket.png",
+   "palette": 30,
+   "pieces": {
+    "ceiling": {
+     "band_x": 3.55,
+     "band_y": 7.71,
+     "colours": 16,
+     "despeckled": 51,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.21,
+     "seam_y": 1.212
+    },
+    "face": {
+     "band_x": 1.26,
+     "colours": 16,
+     "despeckled": 24,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.055
+    },
+    "floor": {
+     "band_x": 4.96,
+     "band_y": 2.61,
+     "colours": 16,
+     "despeckled": 67,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.101,
+     "seam_y": 1.109
+    },
+    "ground2": {
+     "band_x": 1.97,
+     "band_y": 2.03,
+     "colours": 9,
+     "despeckled": 321,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.207,
+     "seam_y": 1.13
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 2,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "thicket",
+   "scale": 1.0,
+   "sha256": "01b117544d75d32f53ab184a8328b56c3d47f1c5f85cd6d4ec2cc4b5491ab8a4",
    "source_size": [
     1536,
     1024

@@ -941,6 +941,14 @@ dark rock, its row 56 pale stone), so 1-row faces show a hard step; the floor's 
 11-12 luma off their means (the band rule wants 6); the floor's dark blotches give a faint 4-cell repeat in the widest
 hall (the lake shore row), soft enough to leave.
 
+The fourth set, the thicket's (`04_thicket`, the user's track-fix render: ground 2 redrawn without the plaid banding),
+dresses Webwood's thicket (`elf-webwood`): canopy ceiling, the root-tangle face, the leaf-litter floor (`-`), the dirt
+track (`_`, soft-blended) and the rubble decals (branches, a log); its pools keep the calm water. Its record: set palette
+30, wrap seams x / y ceiling 1.21 / 1.21, face 1.06, floor 1.10 / 1.11, ground 2 1.21 / 1.13 (no repair; ground 2
+despeckled 321 px, 9 colours left); joins: ceiling to face 1.20, floor and ground 2 13 luma apart. Misfits for the
+review: the face's courses do not repeat every 48 px (correlation 0.40) and its 1-row cut joins at 2.4 (wanted 1.5); the
+ceiling's top / bottom rows are 8 luma off its mean.
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below
