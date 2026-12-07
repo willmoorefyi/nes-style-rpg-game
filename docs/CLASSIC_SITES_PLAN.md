@@ -949,6 +949,14 @@ despeckled 321 px, 9 colours left); joins: ceiling to face 1.20, floor and groun
 review: the face's courses do not repeat every 48 px (correlation 0.40) and its 1-row cut joins at 2.4 (wanted 1.5); the
 ceiling's top / bottom rows are 8 luma off its mean.
 
+The fifth set, the hollow's (`05_hollow`), dresses the heartwood under Webwood (`elf-webwood-b1`): the root-mass ceiling,
+the trunk face, the root floor (`-`), the silk ground 2 (`_`, soft-blended) and the rubble decals. Its record: set
+palette 30, wrap seams x / y ceiling 1.12 / 1.16, face 1.08, floor 1.12 / 1.23, ground 2 1.09 / 1.03 (no repair); the
+face's courses repeat (correlation 0.81) but its 1-row cut joins at 3.4 (wanted 1.5). Misfits for the review: the floor
+and the ceiling are both brown root tangles of about the same value, so in game the rooms read weakly against the
+ceiling (the code rim and the face are what separate them); the floor's big root clumps repeat every 4 cells, visible
+in the largest room (the cocoon hall) though the rooms are small.
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below
