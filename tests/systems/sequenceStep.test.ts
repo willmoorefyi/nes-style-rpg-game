@@ -30,4 +30,17 @@ describe('sequenceStep (M3)', () => {
     expect(sequenceStep({ sequences: [plate] }, new Map(), { x: 4, y: 13 }, new Set(['CS01_PLATE'])).setFlags).toEqual([]);
     expect(sequenceStep({ sequences: [stones] }, new Map(), { x: 9, y: 9 }, none).progress.size).toBe(0);
   });
+
+  it('CS-2: stepText on each correct step, resetText when a wrong cell undoes progress (and stepText again on the first)', () => {
+    const moon: MapSequence = { ...stones, stepText: ['Hum.'], resetText: ['Silent.'] };
+    const seq = { sequences: [moon] };
+    const one = sequenceStep(seq, new Map(), { x: 1, y: 1 }, none);
+    expect(one.lines).toEqual(['Hum.']);
+    expect(sequenceStep(seq, new Map(), { x: 2, y: 1 }, none).lines).toEqual([]);   // nothing to undo: silent
+    const two = sequenceStep(seq, one.progress, { x: 2, y: 1 }, none);
+    expect(two.lines).toEqual(['Hum.']);
+    expect(sequenceStep(seq, two.progress, { x: 2, y: 1 }, none).lines).toEqual(['Silent.']);
+    expect(sequenceStep(seq, two.progress, { x: 1, y: 1 }, none).lines).toEqual(['Silent.', 'Hum.']);
+    expect(sequenceStep({ sequences: [{ ...moon, text: ['Done.'] }] }, two.progress, { x: 3, y: 1 }, none).lines).toEqual(['Done.']);
+  });
 });

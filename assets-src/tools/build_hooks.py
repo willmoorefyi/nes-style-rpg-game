@@ -44,7 +44,7 @@ def passthrough(src: dict, out: dict) -> None:
     """Copy the quest fields of a map source into its compiled map: `docks`, `patches`, `hazards`, `exit`, `world`
     (the composer's `basins` and `cuts`) and `spots` (NW-1: the named places of
     quest.yaml, the scenarios and the cutscenes). `out` is the compiled map document, changed in place."""
-    for k in ("docks", "hazards", "exit", "world", "spots", "sequences"):   # sequences: pass CS M3
+    for k in ("docks", "hazards", "exit", "world", "spots", "sequences", "dark"):   # pass CS: M3 sequences, M7 dark
         if src.get(k) is not None:
             out[k] = src[k]
     if src.get("ambient"):

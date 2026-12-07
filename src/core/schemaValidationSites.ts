@@ -42,6 +42,26 @@ function inspectFields(path: string, c: Rec): void {
   if (leverOnly.length && effects.length === 0) throw new ValidationError(`${path}: ${leverOnly.join(', ')} only on a lever (setFlag, clearFlag or toggleFlag)`);
 }
 
+/** M7: the dark's areas (on the map), its light flag and its two radii (whole cells, the lit one at least the unlit). */
+function darkField(o: Rec, width: number, height: number): void {
+  if (typeof o.lightFlag !== 'string') throw new ValidationError('MapData.dark.lightFlag: expected string');
+  for (const k of ['radius', 'radiusUnlit']) {
+    if (!isInt(o[k]) || (o[k] as number) < 0) throw new ValidationError(`MapData.dark.${k}: expected a whole number >= 0`);
+  }
+  if ((o.radius as number) < (o.radiusUnlit as number)) throw new ValidationError('MapData.dark: radius below radiusUnlit');
+  if (o.all !== undefined && o.all !== true) throw new ValidationError('MapData.dark.all: expected true');
+  if ((o.all === true) === (o.rects !== undefined)) throw new ValidationError('MapData.dark: exactly one of rects, all');
+  if (o.rects === undefined) return;
+  if (!Array.isArray(o.rects) || o.rects.length === 0) throw new ValidationError('MapData.dark.rects: expected [[x0, y0, x1, y1], ...]');
+  o.rects.forEach((r: unknown, i) => {
+    if (!Array.isArray(r) || r.length !== 4 || !r.every(isInt)) throw new ValidationError(`MapData.dark.rects[${i}]: expected [x0, y0, x1, y1]`);
+    const [x0, y0, x1, y1] = r as number[];
+    cell(`MapData.dark.rects[${i}]`, [x0, y0], width, height);
+    cell(`MapData.dark.rects[${i}]`, [x1, y1], width, height);
+    if (x1 < x0 || y1 < y0) throw new ValidationError(`MapData.dark.rects[${i}]: an empty rect`);
+  });
+}
+
 /** The site fields of one map's raw data (shapes only; `validateMapData` calls it). */
 export function validateMapSiteFields(data: Rec, width: number, height: number): void {
   if (data.sequences !== undefined) {
@@ -55,9 +75,10 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
       if (typeof o.flag !== 'string') throw new ValidationError(`${path}.flag: expected string`);
       if (!Array.isArray(o.cells) || o.cells.length === 0) throw new ValidationError(`${path}.cells: expected [[x, y], ...]`);
       o.cells.forEach((c: unknown, j) => cell(`${path}.cells[${j}]`, c, width, height));
-      if (o.text !== undefined) strings(`${path}.text`, o.text);
+      for (const k of ['text', 'stepText', 'resetText']) if (o[k] !== undefined) strings(`${path}.${k}`, o[k]);
     });
   }
+  if (data.dark !== undefined) darkField(object('MapData.dark', data.dark), width, height);
   (Array.isArray(data.npcs) ? data.npcs : []).forEach((n: unknown, i) => {
     const o = object(`MapData.npcs[${i}]`, n);
     if (o.chestGold === undefined) return;

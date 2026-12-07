@@ -3,11 +3,14 @@
  * at an inspect cell applies its lever's flags (`fieldRulesSites.inspectOutcome`) to the game flags, so a patch on
  * that flag repaints and changes the collision at once (the patch overlay and `CollisionMap` read the flags live).
  * M3: each finished step advances the map's sequences; their progress lives here, in memory, and resets on every map
- * load (D-CS6). Later waves add their per-map counters here (M11's derived flags).
+ * load (D-CS6). M7 (CS-2): the dark halls' overlay (`FieldDark`), redrawn as the hero moves. Later waves add their
+ * per-map counters here (M11's derived flags).
  */
+import type { Container } from 'pixi.js';
 import type { GameFlags } from '../../core/GameFlags.js';
 import type { MapData } from '../../types/index.js';
 import { inspectOutcome, sequenceStep, type SequenceProgress } from '../../systems/fieldRulesSites.js';
+import { FieldDark } from './FieldDark.js';
 
 /** The flags as a plain set (the pure rules take sets). */
 function flagSet(flags: GameFlags): Set<string> {
@@ -17,13 +20,26 @@ function flagSet(flags: GameFlags): Set<string> {
 export class FieldSites {
   private map: MapData | null = null;
   private progress: SequenceProgress = new Map();
+  /** M7: the dark overlay of the current map (none when it has no `dark`). */
+  readonly dark = new FieldDark();
 
   constructor(private readonly flags: () => GameFlags) {}
 
-  /** A new map: no sequence has been started on it. */
-  setMap(map: MapData | null): void {
+  /** A new map: no sequence has been started on it; its dark (if any) is drawn in `world`. */
+  setMap(map: MapData | null, world: Container | null = null): void {
     this.map = map;
     this.progress = new Map();
+    this.dark.setMap(map, world);
+  }
+
+  /** Each field frame: the dark follows the hero's cell and the light flag. */
+  update(x: number, y: number): void {
+    if (this.dark.visible) this.dark.update(x, y, flagSet(this.flags()));
+  }
+
+  clear(): void {
+    this.dark.clear();
+    this.map = null;
   }
 
   /** The lines of the inspect cell at (x, y), after applying its lever's flags; null when there is none. */

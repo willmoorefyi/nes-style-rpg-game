@@ -15,11 +15,28 @@ export interface MapSequence {
   flag: string;
   /** Lines shown when the final cell sets the flag ("Something clicks under your feet."). */
   text?: string[];
+  /** CS-2 (site 6): lines shown on each correct step that does not complete it ("The stone hums."). */
+  stepText?: string[];
+  /** CS-2: lines shown when a wrong cell resets progress already made ("The hum dies away."). */
+  resetText?: string[];
 }
 
-/** The site fields of `MapData` (CS-0: M3's sequences). */
+/** M7 (CS-2): dark halls with a carried light. Inside `rects` (or the whole map with `all`), only the cells within
+ *  the light's radius of the hero are drawn; `radius` while `lightFlag` is set, else `radiusUnlit`. Drawing only: the
+ *  dark never changes walking. */
+export interface MapDark {
+  /** The dark areas, inclusive [x0, y0, x1, y1]; absent with `all`. */
+  rects?: [number, number, number, number][];
+  all?: boolean;
+  lightFlag: string;
+  radius: number;
+  radiusUnlit: number;
+}
+
+/** The site fields of `MapData` (CS-0: M3's sequences; CS-2: M7's dark). */
 export interface MapDataSiteFields {
   sequences?: MapSequence[];
+  dark?: MapDark;
 }
 
 /** The site fields of `MapNPC` (CS-0: M1's gold chests). */
@@ -44,7 +61,7 @@ export interface MapInspectSiteFields {
 }
 
 /** The site-only field names (D-CS18): a map not in `sites.yaml` may carry none of them. */
-export const SITE_MAP_FIELDS = ['sequences'] as const;
+export const SITE_MAP_FIELDS = ['sequences', 'dark'] as const;
 export const SITE_NPC_FIELDS = ['chestGold'] as const;
 export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'blockedText', 'onText',
   'offText', 'once'] as const;
