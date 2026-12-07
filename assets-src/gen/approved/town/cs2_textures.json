@@ -70,6 +70,16 @@
   [],
   [],
   [],
+  [],
+  [
+   "cs2t_den_rubble_a_0_0",
+   "cs2t_den_rubble_b_0_0",
+   "cs2t_den_rubble_c_0_0",
+   "cs2t_den_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
   []
  ],
  "kit": "town",
@@ -125,6 +135,30 @@
   "cs2t_cavern_water": [
    768,
    1248,
+   192,
+   192
+  ],
+  "cs2t_den_ceiling": [
+   0,
+   1728,
+   192,
+   192
+  ],
+  "cs2t_den_face": [
+   192,
+   1728,
+   192,
+   96
+  ],
+  "cs2t_den_floor": [
+   384,
+   1728,
+   192,
+   192
+  ],
+  "cs2t_den_ground2": [
+   576,
+   1728,
    192,
    192
   ],
@@ -1140,6 +1174,120 @@
    "place": "sea_cave",
    "scale": 1.0,
    "sha256": "80a00fb75aecbf6df0634d70aa515c9474a85fb105b55ba3305e76ac0f14e43b",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "08_den": {
+   "checks": {
+    "ceiling0_face0": 0.184,
+    "ceiling191_face0": 0.733,
+    "courses_corr": 0.237,
+    "face7_face56": 4.711,
+    "face_ceiling_shared": 3,
+    "floor_ground2_dluma": 0.87
+   },
+   "date": "2026-12-07",
+   "file": "08_den.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 0.93,
+     "band_y": 4.95,
+     "colours": 6,
+     "despeckled": 57,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.175,
+     "seam_y": 1.093
+    },
+    "face": {
+     "band_x": 1.96,
+     "colours": 16,
+     "despeckled": 20,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.039
+    },
+    "floor": {
+     "band_x": 2.43,
+     "band_y": 4.83,
+     "colours": 12,
+     "despeckled": 44,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.993,
+     "seam_y": 0.839
+    },
+    "ground2": {
+     "band_x": 1.56,
+     "band_y": 3.24,
+     "colours": 15,
+     "despeckled": 43,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.003,
+     "seam_y": 1.039
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 2,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "den",
+   "scale": 1.0,
+   "sha256": "8103da6fea1ab37d82a2fc610cf3c536a6bd83df6153f891d000c1fa88ad7fb4",
    "source_size": [
     1536,
     1024

@@ -977,6 +977,14 @@ seams, so just a narrow strip of the tile shows twice. Misfits for the review: t
 brown rock, so the face reads weakly under it; the floor and ground 2 are 5 luma apart (the shingle-to-sand band is
 read by its texture, not its value).
 
+The eighth set, the den's (`08_den`), dresses A1's Howling Hollow (`a1-howling-hollow`, `-b1`): the forest canopy
+ceiling, the rooted earth-bank face, the den floor (`-`), the bone-strewn bedding (`+`, soft-blended) and the rubble
+decals. Its record: set palette 32, wrap seams x / y ceiling 1.18 / 1.09, face 1.04, floor 0.99 / 0.84, ground 2
+1.00 / 1.04 (no repair). Misfits for the review: the canopy has only 6 colours after the set quantise and shares only 3
+with the face; the floor and the bedding are 1 luma apart (the band reads by the bedding's straw); the face's courses
+do not repeat every 48 px (correlation 0.24) and its 1-row cut joins at 4.7. With this set every Classic place type
+but the crypt, the cellar, the house and the tower (A1's, on AR materials) has its own matched set.
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below

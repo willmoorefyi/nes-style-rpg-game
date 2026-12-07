@@ -1211,3 +1211,164 @@ sets:
     - 1536
     - 1024
     tool: ChatGPT (the user's render)
+  08_den:
+    date: '2026-12-07'
+    file: 08_den.png
+    layout:
+      cell: 48
+      edges:
+        kerb: false
+        soft: true
+      ground2_char: +
+      guide_px_per_native_px: 1.75
+      maps: a1-howling-hollow, a1-howling-hollow-b1
+      pack: 08_den
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_den_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_den_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_den_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_den_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_den_rubble_a
+        n: 5
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_den_rubble_b
+        n: 6
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_den_rubble_c
+        n: 7
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: den
+      render_size:
+      - 1536
+      - 1024
+      water: false
+    sha256: 8103da6fea1ab37d82a2fc610cf3c536a6bd83df6153f891d000c1fa88ad7fb4
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)

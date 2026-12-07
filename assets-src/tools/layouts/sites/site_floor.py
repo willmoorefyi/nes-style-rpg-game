@@ -37,10 +37,10 @@ TOWER = {"floor_stone": {"from": "ar_temple_floor", "shade": 0.95}, "rubble": {"
          "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
          "in_wall_face": {"from": "temple_wall_face", "hue": 20, "sat": 0.6, "shade": 0.8},
          "floor": {"from": "ar_wood_floor", "shade": 0.8}, "carpet": {"from": "ar_temple_floor", "shade": 1.15}}
-DEN = {"floor_stone": {"from": "ar_dirt", "shade": 0.85}, "rubble": {"from": "ar_temple_rubble_cool", "shade": 0.9},
-       "in_wall_top": {"from": "ar_forest", "shade": 0.55}, "in_wall_face": {"from": "temple_wall_face", "hue": -150,
-                                                                          "sat": 0.9, "shade": 0.8},
-       "carpet": {"from": "ar_cave", "shade": 0.25}, "floor": {"from": "ar_dirt", "shade": 0.7}}
+# CS-2 fix: the den on its matched texture set (08_den): the canopy, the earth bank, the floor, the bedding (`+`)
+DEN = {"floor_stone": {"from": "cs2t_den_floor"}, "rubble": {"from": "cs2t_den_floor"},
+       "in_wall_top": {"from": "cs2t_den_ceiling"}, "in_wall_face": {"from": "cs2t_den_face"},
+       "carpet": {"from": "cs2t_den_ground2"}, "floor": {"from": "cs2t_den_floor", "shade": 0.85}}
 # CS-1L (lesson L1; CS-1 fix CS-L24 for the graves): every interactive prop kind's one shared default inspect line
 # (site_props.json); a prop with an inspect cell of its own keeps it
 PROPS = json.loads((Path(__file__).with_name("site_props.json")).read_text())["kinds"]
