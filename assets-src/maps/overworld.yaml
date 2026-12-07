@@ -314,6 +314,9 @@ no_unreachable_walkable:
   - a1_lighthouse
   - a1_cove
   - a1_hollow
+  - elf_moonwell
+  - elf_webwood
+  - elf_gloam
   - [216, 4]
   - [235, 6]
   - [229, 7]
@@ -427,7 +430,7 @@ no_unreachable_walkable:
 unreachable_ok: [north_shore, a1_matoya, a1_pravoka, elf_keep, elf_elfheim, elf_marsh, elf_elfheim_west, elf_elfheim_east, ert_dwarf, ert_melmond,
   ert_earth_cave, ert_giant, ert_sarda, ert_giant_west, fir_crescent, fir_volcano, fir_ice, fir_desert, ord_citadel, ord_bahamut, ord_meadow,
   ord_isle_hermit, ord_isle_north, ord_isle_stack, ord_isle_west, ord_isle_east, wat_onrac, wat_waterfall, wat_caravan, wnd_gaia, wnd_mirage,
-  wnd_lufenia, a1_lighthouse, a1_cove]
+  wnd_lufenia, a1_lighthouse, a1_cove, elf_moonwell, elf_webwood, elf_gloam]
 road_check:
   materials: [dirt]
   ends:
@@ -480,6 +483,9 @@ entrances:
   a1_lighthouse: [200, 154]
   a1_cove: [200, 164]
   a1_hollow: [131, 154]
+  elf_moonwell: [142, 221]
+  elf_webwood: [83, 207]
+  elf_gloam: [95, 179]
 transitions:
 - {x: 146, y: 151, targetMap: cornelia, targetEntrance: castle}
 - {x: 144, y: 153, targetMap: cornelia, targetEntrance: west_gate}
@@ -518,6 +524,9 @@ transitions:
 - {x: 200, y: 153, targetMap: a1-lighthouse-1f, targetEntrance: arrival}
 - {x: 200, y: 163, targetMap: a1-cove-b1, targetEntrance: islet}
 - {x: 131, y: 153, targetMap: a1-howling-hollow, targetEntrance: arrival}
+- {x: 142, y: 220, targetMap: elf-moonwell, targetEntrance: arrival}
+- {x: 83, y: 206, targetMap: elf-webwood, targetEntrance: arrival}
+- {x: 95, y: 178, targetMap: elf-gloam-b1, targetEntrance: arrival}
 keyItemGates:
 - id: a1_bridge_gate_w
   x: 147
@@ -1295,6 +1304,59 @@ objects:
   x: 199
   y: 163
   collide: alpha
+- type: deco
+  name: cs06_moonwell_grove
+  parts:
+  - [cs2_moonwell_grove_0_0, cs2_moonwell_grove_0_1, cs2_moonwell_grove_0_2]
+  - [cs2_moonwell_grove_1_0, cs2_moonwell_grove_1_1, cs2_moonwell_grove_1_2]
+  - [cs2_moonwell_grove_2_0, cs2_moonwell_grove_2_1, cs2_moonwell_grove_2_2]
+  x: 141
+  y: 218
+  walk_cells:
+  - [1, 2]
+- type: deco
+  name: cs07_webwood_thicket
+  parts:
+  - [cs2_webwood_thicket_0_0, cs2_webwood_thicket_0_1]
+  - [cs2_webwood_thicket_1_0, cs2_webwood_thicket_1_1]
+  x: 82
+  y: 205
+  walk_cells:
+  - [1, 1]
+- type: deco
+  name: cs07_webwood_bush
+  parts:
+  - [bush]
+  x: 84
+  y: 206
+- type: deco
+  name: cs08_gloam_mouth
+  parts:
+  - [cs2_gloam_mouth_0_0, cs2_gloam_mouth_0_1]
+  - [cs2_gloam_mouth_1_0, cs2_gloam_mouth_1_1]
+  x: 95
+  y: 176
+- type: deco
+  name: cs08_gloam_stone_w
+  parts:
+  - [boulder]
+  x: 94
+  y: 178
+  collide: alpha
+- type: deco
+  name: cs08_gloam_stone_e
+  parts:
+  - [boulder]
+  x: 96
+  y: 178
+  collide: alpha
+- type: deco
+  name: cs08_gloam_stone_n
+  parts:
+  - [boulder]
+  x: 94
+  y: 177
+  collide: alpha
 inspect:
 - x: 168
   y: 151
@@ -1349,6 +1411,15 @@ inspect:
   y: 153
   text: ['A squat signal tower of tarred stone, its brazier cage black with old soot.', Pravoka's fishers say the beacon has not burned since
       the pirates came.]
+- x: 141
+  y: 220
+  text: ['A ring of birches. Through the trunks you glimpse standing stones,', and water shining between them.]
+- x: 82
+  y: 206
+  text: ['Dark trees, their crowns sheeted grey with web.', A cart track runs into the gloom under them.]
+- x: 94
+  y: 178
+  text: [A narrow cleft in the crag., Cold air and the smell of bats breathe out of it.]
 npcs:
 - id: chest_tomb
   sprite: chest
@@ -1640,6 +1711,15 @@ spots:
   elf_s_seam_s:
     at: [100, 253]
     kind: dock
+  elf_s_moonwell:
+    at: [142, 221]
+    kind: land
+  elf_s_webwood:
+    at: [83, 207]
+    kind: land
+  elf_s_gloam:
+    at: [95, 179]
+    kind: land
   ert_s_dwarf:
     at: [92, 115]
     kind: land

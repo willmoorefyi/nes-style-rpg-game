@@ -33,6 +33,8 @@ import world_source as SRC  # noqa: E402
 from a1 import world_a1_checks as A1C  # noqa: E402
 from a1 import world_a1_pins as P  # noqa: E402
 from a1 import world_a1_sites as CSA1  # noqa: E402
+from elf import world_sites_cs as CSELF  # noqa: E402
+CSW = (CSA1, CSELF)       # pass CS: the Classic sites' world doors, by region (a1/world_a1_sites.py, elf/world_sites_cs.py)
 from world_api import (BARRIERS, CANOE_BARRIERS, DOCKS_ALLOWED, EXEMPT_CAP, G2_MIN, LAND_TARGET,  # noqa: E402
                           NORTH_REGIONS, REGIONS, SEA_CLASS, SEAM_MARGIN, TAIGA_MIN)
 from worldgen import (bundle, compose, gates, gates_berths, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_ranges,  # noqa: E402
@@ -55,8 +57,8 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
     door_off, ent_map = SRC.doors()
     g, meta = compose.compose(b, preset, seed, door_off, REGIONS, tuple(P.ENTRANCES), WH.HARBOURS)  # PT3 R4
     meta["ford_exempt"] = ford_exempt(meta)
-    meta["entrances"].update(CSA1.entrances())      # pass CS-1: act 1's site doors (a1/world_a1_sites.py)
-    trans = SRC.transitions(b.sites) + CSA1.transitions()
+    meta["entrances"].update({e: c for m in CSW for e, c in m.entrances().items()})   # pass CS: the site doors
+    trans = SRC.transitions(b.sites) + [t for m in CSW for t in m.transitions()]
     blocked = {(t["x"], t["y"]) for t in trans} | {(k["x"], k["y"]) for k in SRC.gates()}
     blocked |= {tuple(v) for v in meta["entrances"].values()}
     docks = {d["id"]: (d["x"], d["y"]) for d in meta["docks"]}
@@ -67,12 +69,13 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
     hk = hikes.apply(g, meta, b, hike(), {r.site: spots.target(sdefs[r.landing], b.sites, docks) for r in b.hikes})
     objs, insp = SRC.act1_content(meta["keep"])
     objs, insp = objs + rc["objects"] + WH.content(g, meta, set(blocked)), insp + rc["inspect"]   # PT3 R4: harbours
-    cs = CSA1.content(g)                             # pass CS-1: the sites' icons and the tower's inspect cell
-    objs, insp, rc["errors"] = objs + cs["objects"], insp + cs["inspect"], rc["errors"] + cs["errors"]
+    for cs in (m.content(g) for m in CSW):            # pass CS: the sites' icons, door stones and look cells
+        objs, insp, rc["errors"] = objs + cs["objects"], insp + cs["inspect"], rc["errors"] + cs["errors"]
     people = {(n["x"], n["y"]) for n in rc["npcs"]}
     sp, sp_err = spots.resolve(g, b.spots, b.sites, docks, blocked, SRC.covered(objs) | people)
     doc = SRC.document(g, meta, trans, objs, insp, sp, rc)
-    doc["patches"] += CSA1.patches(); doc["ambient"] = [*(doc.get("ambient") or []), *CSA1.ambient()]   # pass CS-1
+    doc["patches"] += [p for m in CSW for p in m.patches()]   # pass CS-1: the causeway and the lit tower
+    doc["ambient"] = [*(doc.get("ambient") or []), *(a for m in CSW for a in m.ambient())]
     world_balance.apply(doc)                         # NW-5: the step-mean scaling (4.4)
     doc["regions"] = {r: {"raster": [list(x) for x in owners.raster(meta["region"], i)], **rc["regions"].get(r, {})}
                       for i, r in enumerate(REGIONS)}

@@ -40,7 +40,7 @@ const besideReachable = (seen: Set<string>, x: number, y: number) =>
 describe('LANDMARKS: the Elfheim graveyard', () => {
   const m = mapOf('elfheim');
   const col = new CollisionMap(m);
-  const graves = inspects(m).filter((i) => i.y <= 12);
+  const graves = inspects(m).filter((i) => i.y >= 7 && i.y <= 12);      // the rows north of the apron (CS-2: the barrow's above)
   it('six graves on the rise, each solid and read from a cell the gate reaches', () => {
     const seen = reachable(m);
     expect(graves).toHaveLength(6);
@@ -54,6 +54,21 @@ describe('LANDMARKS: the Elfheim graveyard', () => {
     expect(lines).toContain('Here lies Link.');
     expect(lines.filter((l) => /Erdrick/.test(l) && /east of Cornelia/.test(l))).toHaveLength(1);
     expect(new Set(lines).size).toBe(lines.length);
+  });
+});
+
+describe('LANDMARKS: the Royal Barrow mound (pass CS-2, site 5)', () => {
+  const m = mapOf('elfheim');
+  it('a mound at the head of the grave path, north of the lamp: its door leads into the barrow, its entrance and sign reached', () => {
+    const seen = reachable(m);
+    const [ex, ey] = m.entrances!.elfheim_barrow;
+    expect(seen.has(`${ex},${ey}`)).toBe(true);
+    const door = m.transitions.find((t) => t.targetMap === 'elf-royal-barrow-b1');
+    expect(door).toMatchObject({ x: ex, y: ey - 1, targetEntrance: 'arrival' });
+    const sign = inspects(m).find((i) => read(i).join(' ').includes("Bear the hedges' light"))!;
+    expect(Math.max(Math.abs(sign.x - ex), Math.abs(sign.y - ey))).toBeLessThanOrEqual(3);
+    expect(besideReachable(seen, sign.x, sign.y)).toBe(true);
+    expect(m.transitions[0].targetMap).toBe('overworld');                    // the south gate stays the first way out
   });
 });
 

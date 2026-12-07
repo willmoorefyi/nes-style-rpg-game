@@ -16,6 +16,7 @@ entrances:
   gate: [25, 46]
   west_gate: [2, 23]
   east_gate: [49, 23]
+  elfheim_barrow: [41, 4]
   north_gate: [25, 13]
   weapon_shop: [21, 23]
   armor_shop: [30, 23]
@@ -31,11 +32,11 @@ entrances:
   inn: [30, 39]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1,
-  1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
-  0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 8, 1, 1, 1, 0, 0, 0, 0, 1,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8,
+  1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 8, 8, 8, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1,
+  1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 8, 0, 8, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 8, 1, 8, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
+  0, 0, 0, 0, 0, 8, 8, 8, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 8, 1, 1, 1, 0, 0, 0, 0, 1,
   1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 8, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 8, 0,
@@ -133,8 +134,10 @@ npcs:
   y: 18
   dialog:
   - condition: PRINCE_AWAKE
-    text: ['My garden''s gone to seed while I wasn''t looking. Funny how nothing matters, and then everything does.']
-  - text: ['Sleepwort, wake-me-not, goldenroot... I grew them all for the prince. Not one did anything.']
+    text: ['My garden''s gone to seed while I wasn''t looking. Funny how nothing matters, and then everything does.', 'My best webwort came from the woodcutters'' camp in the west wood, past the marsh road.',
+      'Then webs as thick as rope came up from the delta, and the camp went quiet.']
+  - text: ['Sleepwort, wake-me-not, goldenroot... I grew them all for the prince. Not one did anything.', 'My best webwort came from the woodcutters'' camp in the west wood, past the marsh road.', 'Then
+        webs as thick as rope came up from the delta, and the camp went quiet.']
 - id: elfheim_hedge_trimmer
   sprite: elf_man
   x: 46
@@ -173,7 +176,8 @@ npcs:
   x: 28
   y: 41
   dialog:
-  - text: [I light the street lamps at dusk and put them out at dawn. Some nights I forget which is which.]
+  - text: [I light the street lamps at dusk and put them out at dawn. Some nights I forget which is which., 'The old kings sleep in the barrow under the rise, past the graves. Their lamps went out the night
+        the prince fell asleep.', 'If you go down, take a lamp from the mourners'' stand. Nothing else gives light in that dark.']
   wander: true
 - id: elfheim_trader
   sprite: merchant
@@ -190,8 +194,10 @@ npcs:
   y: 39
   dialog:
   - condition: PRINCE_AWAKE
-    text: ['The harps are back in the hall. I''m too old to dance, but I tap my stick.']
-  - text: ['When I was young, the castle''s lamps burned all night and the hall rang with harps.', 'Since the curse they burn all night still, but no one plays. We keep a light so he can find his way back.']
+    text: ['The harps are back in the hall. I''m too old to dance, but I tap my stick.', 'On the heath past the south gate stands the moon ring. My grandmother walked its stones as the moon walks, from
+        her dark to her fullness, and the well opened for her.']
+  - text: ['When I was young, the castle''s lamps burned all night and the hall rang with harps.', 'Since the curse they burn all night still, but no one plays. We keep a light so he can find his way back.',
+      'On the heath past the south gate stands the moon ring. My grandmother walked its stones as the moon walks, from her dark to her fullness, and the well opened for her.']
 - id: elfheim_dwarf_peddler
   sprite: dwarf_trader
   x: 44
@@ -207,10 +213,13 @@ npcs:
   y: 9
   dialog:
   - condition: PRINCE_AWAKE
-    text: [The prince wants a report on every road in Elfland. I'm off to ride them.]
+    text: [The prince wants a report on every road in Elfland. I'm off to ride them., 'Under the keep''s crag, west of its door, there''s a cleft the soldiers called the Gloam. They dropped their prisoners
+        down its shafts.', 'Every shaft lands somewhere else, they say, and none climbs back the way it fell.']
   - condition: ASTOS_DEFEATED
-    text: [So the king at the keep was a mask over Astos. I watched that window every day and never saw through it.]
-  - text: ['I ride the Keep Moor up the long arm. The keep''s soldiers wave at me, but their king never comes out.']
+    text: [So the king at the keep was a mask over Astos. I watched that window every day and never saw through it., 'Under the keep''s crag, west of its door, there''s a cleft the soldiers called the Gloam.
+        They dropped their prisoners down its shafts.', 'Every shaft lands somewhere else, they say, and none climbs back the way it fell.']
+  - text: ['I ride the Keep Moor up the long arm. The keep''s soldiers wave at me, but their king never comes out.', 'Under the keep''s crag, west of its door, there''s a cleft the soldiers called the Gloam.
+        They dropped their prisoners down its shafts.', 'Every shaft lands somewhere else, they say, and none climbs back the way it fell.']
 - id: elfheim_minstrel
   sprite: elf_mage
   x: 31
@@ -243,6 +252,7 @@ transitions:
 - {x: 0, y: 24, targetMap: overworld, targetEntrance: elf_elfheim_west}
 - {x: 51, y: 23, targetMap: overworld, targetEntrance: elf_elfheim_east}
 - {x: 51, y: 24, targetMap: overworld, targetEntrance: elf_elfheim_east}
+- {x: 41, y: 3, targetMap: elf-royal-barrow-b1, targetEntrance: arrival}
 - {x: 25, y: 12, targetMap: elfheim-castle, targetEntrance: gate}
 - {x: 21, y: 22, targetMap: elfheim-weapon-shop, targetEntrance: door, effect: door}
 - {x: 30, y: 22, targetMap: elfheim-armor-shop, targetEntrance: door, effect: door}
@@ -284,3 +294,9 @@ inspect:
 - x: 42
   y: 10
   text: [A nameless stone. Fresh lilies lie at its foot every morning.]
+- x: 39
+  y: 4
+  text: ['The stone reads: "THE ROYAL BARROW. Here sleep the kings of Elfheim."', '"Bear the hedges'' light, or do not go down."']
+- x: 40
+  y: 3
+  text: ['A low green barrow edged with pale moonstone kerbs, older than the hedges.', Dark steps go down under a leaf-shaped arch.]
