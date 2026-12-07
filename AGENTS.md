@@ -907,7 +907,7 @@ end-of-pass findings report.
   every prop kind is `lying` / `floor` / `standing` (`site_props.json` `poses`; a lying prop blocks every cell, nothing
   walks behind a prop on the ground, an unclassified kind stops the build), flag-driven props are drawn whole below
   (`behind_rows: 0`), a multi-cell prop answers from any side, no wall face without a wall top above it; every site
-  source sets `face_phase: band_top` and `edge_blend: true` (`tools/site_paint.py`: faces phased and fitted from each
+  source sets `face_phase: band_top` and `edge_blend: <its place type's edges>` (`site_places.json`; `tools/site_paint.py`, `site_edges*.py`: faces phased and fitted from each
   run's top; every exact-fit edge made in code from the loaded textures: floor borders, shore, wall foot in water,
   ceiling rims, face ends); a secret door is a seam on the real wall
   (`gen/cs2_art_sheets.SECRET`). `sites:walk` also diffs every flag-driven prop on screen when its flag is set.

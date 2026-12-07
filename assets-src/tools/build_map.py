@@ -542,9 +542,7 @@ def _raster(src: dict, kit: K.Kit, grid, owner: dict, objects: list[dict], seed:
                                    if 0 <= y + dy < hgt and 0 <= x + dx < wid and grid[y + dy][x + dx] in SOFT)
                     below[sl][out] = _cell_tex(kit, most_common_soft(near), x, y)[out]
             below[pw] = _tile(kit.material("water"), H, W)[pw]
-            if src.get("edge_blend"):                      # CS-2 fix L19: a wet bank and foam, not a stone rim
-                SP.bank(below, pw & ~square, _erode_depth)
-            rim = pw & ~square & (_erode_depth(pw, RIM + 1) <= RIM) & (not src.get("edge_blend"))
+            rim = pw & ~square & (_erode_depth(pw, RIM + 1) <= RIM) & (not src.get("edge_blend"))   # L19: site_edges
             below[rim] = _tile(kit.material("rim"), H, W)[rim]
             _shade(below, _edge_of(rim) & ~_edge_of(pw), 0.55)     # inner line of the rim
             _shade(below, rim & _edge_of(pw), 0.75)
@@ -586,7 +584,7 @@ def _raster(src: dict, kit: K.Kit, grid, owner: dict, objects: list[dict], seed:
             elif name in ("carpet", "in_wall_top", "in_wall_face") and not src.get("edge_blend"):
                 _shade(below, _edge_of(px), 0.55)
         if src.get("edge_blend"):                          # CS-2 fix L19: the site edges, made in code
-            SP.site_edges(below, mat, kit, T)
+            SP.site_edges(below, mat, kit, T, src, tops, wx0, wy0)
 
         canvas = Image.fromarray(below).convert("RGBA")
         del below

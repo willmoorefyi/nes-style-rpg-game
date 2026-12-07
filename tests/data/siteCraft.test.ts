@@ -6,8 +6,8 @@
  * - L15 a flag-driven prop is drawn whole on the below layer: nothing of the above layer over a patch's cells;
  * - L16 a multi-cell interactive prop answers from any walkable cell facing one of its cells;
  * - L17 every wall face has a wall top directly above it (with every patch on too);
- * - L18, L19 every site map is painted with the face phase from each run's top and the floor and water edges blended
- *   (the painter's own selftest, `site_paint.py`, checks the pixels).
+ * - L18, L19 every site map is painted with the face phase from each run's top and its place type's edges made in code
+ *   (E1-E6; the painter's own selftests, `site_paint.py` and `site_edges_selftest.py`, check the pixels).
  * Each rule has a RED fixture.
  */
 import { execFileSync } from 'node:child_process';
@@ -20,9 +20,12 @@ import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
 
 type Obj = { type?: string; x: number; y: number; parts?: (string | null)[][]; behind_rows?: number; above_rows?: number; on_wall?: boolean };
 type Patch = { id: string; flag: string; cells: [number, number][]; ground?: string; objects?: Obj[] };
-type Src = { ground: string; objects?: Obj[]; patches?: Patch[]; face_phase?: string; edge_blend?: boolean };
+type Edges = { ground2: string; kerb?: boolean; soft?: boolean; foam?: string };
+type Src = { ground: string; objects?: Obj[]; patches?: Patch[]; face_phase?: string; edge_blend?: Edges };
 const PROPS = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_props.json', 'utf-8')) as
   { kinds: Record<string, { parts: string[] }>; poses: Record<string, 'lying' | 'floor' | 'standing'> };
+const EDGES = Object.values((JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_places.json', 'utf-8')) as
+  { types: Record<string, { edges: Edges }> }).types).map((t) => t.edges);
 const SHEET = JSON.parse(readFileSync('assets-src/gen/approved/town/cs2_sites.json', 'utf-8')) as
   { pieces: Record<string, { at: [number, number]; cells: [number, number] }> };
 const IDS = [...SITE_MAP_IDS].sort();
@@ -97,7 +100,7 @@ describe('CS-2 fix: the site construction rules', () => {
       expect(faceErrors(src.ground)).toEqual([]);
       expect(faceErrors(patched(src))).toEqual([]);
       expect(src.face_phase).toBe('band_top');
-      expect(src.edge_blend).toBe(true);
+      expect(EDGES).toContainEqual(src.edge_blend);      // its place type's edge options (L19)
     });
 
     it(`${id}: lying props block every cell; multi-cell props answer from every side; no above art over a patch`, () => {
@@ -148,7 +151,7 @@ describe('CS-2 fix: the site construction rules', () => {
     expect(faceErrors('WWW\nFFF\n---\n')).toEqual([]);
   });
 
-  it('L18, L19: the site painter keeps its pixel rules (run phase, border band, bank and foam)', () => {
+  it('L18, L19: the site painter keeps its pixel rules (run phase, face cut, E1-E6 in place, 15-bit, window-equal)', () => {
     expect(execFileSync('python3', ['-I', 'assets-src/tools/site_paint.py'], { encoding: 'utf-8' })).toContain('OK');
   });
 });

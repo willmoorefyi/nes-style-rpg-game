@@ -281,7 +281,7 @@ no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: elf_moonwell}
 face_phase: band_top
-edge_blend: true
+edge_blend: {kerb: true, soft: false, foam: glint, ground2: _}
 inspect:
 - x: 30
   y: 3

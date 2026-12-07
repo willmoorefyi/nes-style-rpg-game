@@ -43,6 +43,7 @@ DEN = {"floor_stone": {"from": "ar_dirt", "shade": 0.85}, "rubble": {"from": "ar
 # CS-1L (lesson L1; CS-1 fix CS-L24 for the graves): every interactive prop kind's one shared default inspect line
 # (site_props.json); a prop with an inspect cell of its own keeps it
 PROPS = json.loads((Path(__file__).with_name("site_props.json")).read_text())["kinds"]
+EDGES = {t: rec["edges"] for t, rec in json.loads((Path(__file__).with_name("site_places.json")).read_text())["types"].items()}
 PROP_KIND = {part: kind for kind, rec in PROPS.items() for part in rec["parts"]}
 
 
@@ -201,7 +202,7 @@ class SiteFloor(Room):
         quiet = {"encounterChance": CHANCE if table else 0, **({"encounters": table} if table else {}),
                  "battleBackgrounds": {"default": backdrop},
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
-        doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": True, **(extra or {})}   # L18, L19
+        doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": EDGES[self.place], **(extra or {})}   # L18, L19
         RULES.fix_faces(self.g)                                                  # CS-2 fix: L17
         self.patches = [p for p in self.patches if not p["id"].endswith("_face")]
         RULES.poses(self.objects + [o for p in self.patches for o in p.get("objects") or []], self.id)   # L14

@@ -383,7 +383,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: elfheim, entrance: elfheim_barrow}
 face_phase: band_top
-edge_blend: true
+edge_blend: {kerb: true, soft: false, ground2: +}
 dark: {lightFlag: CS05_LAMP, radius: 4, radiusUnlit: 1, all: true}
 inspect:
 - x: 12

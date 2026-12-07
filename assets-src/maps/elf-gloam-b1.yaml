@@ -300,7 +300,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: elf_gloam}
 face_phase: band_top
-edge_blend: true
+edge_blend: {kerb: false, soft: true, foam: glint, ground2: +}
 noWander:
 - [26, 15]
 - [27, 15]

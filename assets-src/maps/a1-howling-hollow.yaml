@@ -189,7 +189,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: a1_hollow}
 face_phase: band_top
-edge_blend: true
+edge_blend: {kerb: false, soft: true, ground2: +}
 inspect:
 - x: 18
   y: 9

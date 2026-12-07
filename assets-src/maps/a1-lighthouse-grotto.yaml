@@ -101,7 +101,7 @@ no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: a1_lighthouse}
 face_phase: band_top
-edge_blend: true
+edge_blend: {kerb: false, soft: true, foam: surf, ground2: _}
 unreachable_ok:
 - [11, 13]
 - [12, 13]

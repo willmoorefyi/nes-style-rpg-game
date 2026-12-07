@@ -254,7 +254,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: a1_crypt}
 face_phase: band_top
-edge_blend: true
+edge_blend: {ground2: _, kerb: false, soft: false}
 inspect:
 - x: 8
   y: 5
