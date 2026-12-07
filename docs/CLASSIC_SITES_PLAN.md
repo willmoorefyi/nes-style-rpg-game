@@ -434,7 +434,11 @@ Totals at this draft: 85 maps (each floor is a map) and 249 chests. Totals are r
 
 ## 9. Waves
 
-Every wave has three tranches, then a playtest.
+Every wave has a start step, three tranches, then a playtest. The start step (CS-1 lessons L6 and L7, section 18) comes
+before any build work: (1) Write the wave's ChatGPT art pack brief, with every state pair, and hand it to the user so the
+renders can arrive while the wave is built. (2) Write one design sheet per site (route, each mechanic and what it gates, the
+hint, the boss and its look, the materials) and get the user's approval. (3) Only then start the tranches. Every wave's
+acceptance includes the site quality checklist Q1-Q10 and the lessons L1-L12 (section 18), audited in one table per wave.
 
 - **CS-n-M** the wave's mechanics (section 3), with their tests and scenarios.
 - **CS-n-W** world: section 7.2 for the wave's sites. It runs `--mutate` once when it adds a world element (4.2).
@@ -475,10 +479,27 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 - Art asks (pack `cs1`): crypt door and lever, a sarcophagus, a false-wall crack, a beacon lamp (unlit and lit), a beacon tower
   icon (3x4 cells, distinct from the LM4 lighthouse), a causeway tile, crates, a den's hanging bones.
 
+### 9.2a CS-1L (between CS-1 and CS-2)
+
+- Scope: build the enforcement for L1, L3, L4, L5, L8 and L10 (section 18), run it on the four A1 sites, and fix whatever
+  it catches. No new site and no new mechanic. L2, L11 and the figures of L9 are already enforced or reported by CS-1's fix
+  round and are only re-run. L6, L7, L9 and L12 are process steps and need no tranche work.
+- Work: the shared prop-kind default lines and the "no silent interactive prop" test (L1). The solver's gate check (L3).
+  The state-pair test and the art brief lister (L4). The town-clue test (L5). The fresh-save browser walkthrough script,
+  one run per site (L8, Q12 brought forward). The place-type field in `sites.yaml` and its material test (L10).
+- Acceptance: the L1, L3, L4, L5 and L10 checks pass on sites 1 to 4, each with a RED fixture that fails as it should. The L8
+  script plays all four A1 sites from the door to the boss and out with no scenario-set flags, and EXIT, save and load pass
+  inside each. Every fix the checks force is listed in the CS-1L result with the check that caught it. The usual gates
+  hold: `npm run build`, `npm run test:fast`, `npm run quest -- --strict`, `npm run sites`, `npm run travel`,
+  `npm run grind-fit -- --check docs/steps_ff1_base.json`.
+- Playtest: the user plays the four A1 sites again on the branch (L12) and answers for what the checks cannot see.
+- Art asks: none, unless a state pair found missing needs a render.
+
 ### 9.3 CS-2: ELF (sites 5 to 8)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M7, M3 (ordered stones), M2 with `requiredFlag`.
-- Acceptance: as 9.2 for four sites (the Q1-Q10 checklist included). The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
+- Acceptance: as 9.2 for four sites (the Q1-Q10 checklist and L1-L12 included). The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
   unchanged. Site 5's hatch edits the graveyard and `townLandmarks` is updated.
 - Scenarios: `cs_05_barrow`, `cs_06_moonwell`, `cs_07_webwood`, `cs_08_gloam`, `cs0_dark`, `cs0_stones`.
 - Playtest: the lamp lever, a dark hall lit and unlit, the stones in order and out of order, burning webs, the Gloam drops.
@@ -486,8 +507,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.4 CS-3: EARTH (sites 9, 10, 11, 28)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M5 rails, M6.
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). A rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). A rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
   Melmond's two hatches pass `townLandmarks`. Gaze hazards leave cover reachable.
 - Scenarios: `cs_09_deepmine`, `cs_10_undercroft`, `cs_11_mire`, `cs_28_millrace`, `cs0_rails`, `cs0_water`.
 - Playtest: the cart ride, blasting a tunnel, rot fonts, the gaze corridor, the lock gates, and that S10's walk now has places to fight.
@@ -495,8 +517,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.5 CS-4: FIRE (sites 12 to 15)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M8 lost woods, M5 ice, M2 toggles, M6. CS-4 starts only after Q14 is answered.
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). One right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). One right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
   holds. The Sand-Keel stays open after `AIRSHIP_RAISED` and the hull's story is unchanged. `fir_s_hull` is untouched.
 - Scenarios: `cs_12_sandkeel`, `cs_13_mistwood`, `cs_14_ember`, `cs_15_frost`, `cs0_ice`.
 - Playtest: the valve and sand flow, the maze, sluices, ice slides and escaping a bad slide, entering the Sand-Keel before and after S17.
@@ -504,8 +527,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.6 CS-5: ORDEAL (sites 16 to 18)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M5 gusts, M9.
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). Two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). Two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
   chest. A crack's drop lands where an exit is reachable (S2 and S2').
 - Scenarios: `cs_16_stormspire`, `cs_17_eyrie`, `cs_18_hermit`, `cs0_gust`, `cs0_crack`.
 - Playtest: the ledge and the gust, nest floors giving way, the hut.
@@ -513,8 +537,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.7 CS-6: WATER (sites 19, 20, 21, 26)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M11 (tide and flame), M8 mirage doors. CS-6 starts only after Q15 and Q16 are answered (CS-7 after Q16).
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). The Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). The Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
   flame timer opens the doors, and if it goes out (a timeout or a reload) the party can relight at the start brazier. The
   approach map has a way back to the door from every cell.
 - Scenarios: `cs_19_galleon`, `cs_20_oasis`, `cs_21_lagoon`, `cs_26_hrimfell`, `cs0_tide`, `cs0_flame`.
@@ -523,8 +548,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.8 CS-7: WIND (sites 22, 23, 24, 25, 27)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M10, M9 thin ice, M12, mirror toggles.
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
   the Nocturne isle add land. The Star Vaults inscriptions follow `LUFENIAN_LEARNED`. No herd placement closes the route or
   covers a loaded hero cell.
 - Scenarios: `cs_22_cairnmoor`, `cs_23_windworks`, `cs_24_vaults`, `cs_25_nocturne`, `cs_27_barrens`, `cs0_herd`.
@@ -597,7 +623,7 @@ Answers 1 to 16 were accepted by the user on 2026-12-05 as recommended.
 | Q9 | Plain Classic text, no Remix hints | Yes | Accepted (user, 2026-12-05) |
 | Q10 | The Galleon's door is a second transition from Onrac's dry dock behind the `oxyale` gate | Yes | Accepted (user, 2026-12-05) |
 | Q11 | Waves follow the atlas order inside a region | Yes | Accepted (user, 2026-12-05) |
-| Q12 | A recorded autowalk regression from the solver's path comes later | Yes | Accepted (user, 2026-12-05) |
+| Q12 | A recorded autowalk regression from the solver's path comes later | Yes | Accepted (user, 2026-12-05). Brought forward to CS-1L by lesson L8 (2026-12-06) |
 | Q13 | **New. Entry condition of CS-1.** Site 3: with no new docks possible, the site has a shore tower holding the lever and an islet cove joined by a beacon causeway. The existing lighthouse icon stays scenery. Accept this change from "reef passage by ship"? | Yes. The alternative is a new harbour (7 docks, the harbours test, about 20 cells of land added first) | Accepted (user, 2026-12-05) |
 | Q14 | **New. Entry condition of CS-4.** Site 12: the hull rises at S17, so the site is the Sand-Keel, a second wreck beside it, open from S14. Accept? | Yes. The alternative is closing the site at S17, which breaks D-AT4 | Accepted (user, 2026-12-05) |
 | Q15 | **New. Entry condition of CS-6.** Site 21: the lagoon is reached on foot along Onrac's coast, in place of by ship to a berth. Accept? | Yes | Accepted (user, 2026-12-05) |
@@ -786,3 +812,35 @@ numbered bestiary entry (129 onward, `baseEnemy` for art reuse), the A+C look (o
 - Boss sim (400 seeds, the w_s3 kit, 3 potions, sensible play): Grave Warden 89.8 / 64.3 / 31.5 % at L6 / 5 / 4,
   Fever Wight 91.5 / 58.5 / 28.0, Deserter Mate 91.3 / 58.0 / 34.8, Grey Alpha 86.0 / 68.0 / 41.3 (careless play
   at L6: 45-62 %).
+
+## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
+
+The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below
+is now a rule for every later wave. A lesson has four parts: the rule, the incident that taught it, how it is enforced
+(an automated check or a process step), and the rows of the site quality checklist it extends (section 17). Q1-Q10 stay as
+they are. L1-L12 are added to them, and every wave's acceptance names both (section 9). The user approved these lessons on
+2026-12-06. The tranche that builds the missing enforcement is CS-1L (9.2a). Related decisions: D-CS8 (boss records), CS-L22
+to CS-L30 (the fix round).
+
+| Id | Rule | Incident | Enforcement | Extends |
+|----|------|----------|-------------|---------|
+| L1 | Every interactive thing answers when inspected: graves, coffins, levers, stones, plates, braziers, barrels, shelves, crates and doors. Each prop kind has one shared default line, and a special or unique one has its own text | The crypt's graves said nothing (CS-L24 fixed the graves only) | Test: every interactive prop kind in the site kits has a default line, and no interactive prop on a site map is silent | Q7 (graves become every interactive prop), Q8 |
+| L2 | Mini-boss rules. Each boss is a named boss record with its own bestiary number. A1 took 129 to 132, so later waves continue from 133. `baseEnemy` names the art it reuses. It has the A+C look: one or two ramps recoloured, 15-bit, about 1.2x scale, no aura, no full-body tint. Its escorts are visibly lesser. The user sees a review sheet before any new boss look is wired in | The boss message led into a plain fight, the sub-entry bestiary, and the Deserter Mate flanked by grander-looking pirates (CS-L23, CS-L29, CS-L30) | Test (`siteBosses.test.ts`, `siteBossLook.test.ts`): number, `baseEnemy`, variant sheet and scale band. Process: the review sheet step | Q5, Q10 |
+| L3 | Gates are real gates. For every flag a site mechanic sets (lever, plate, beacon, slab, false wall), the per-site solver proves that the area behind it cannot be reached with that flag held off, and that the mechanic gates at least one cell, chest or exit. A mechanic that gates nothing fails the build | The tower stair reached the cove without the beacon causeway (CS-L26) | A new solver check (4.3), run on every site, with a RED fixture of a mechanic that gates nothing and one of a bypassed gate | Q4 |
+| L4 | Every flag-driven prop has drawn on and off art | The beacon brazier never changed, and the levers and plates were bare tiles (CS-L25, CS-L27, CS-L28) | Test: every lever, plate, patch prop and lamp has a state pair. Each wave's art pack brief lists every pair | Q2 |
+| L5 | A site whose route starts outside (a world element, a beacon) gets a town clue: an NPC line or a sign. Every site has a hint by its first mechanic | The beacon was "complex otherwise": nothing told the player to light it | Test: each site with a world element names its clue in `sites.yaml`, and the clue's NPC or sign exists and speaks on the right flags. A hint within 6 cells of the first mechanic (`siteMechanicsVisible.test.ts`) stays | Q3 |
+| L6 | The art pack comes first. Each wave's ChatGPT pack brief is written at the start of the wave, before the build, so the user can render while it is built. The brief format worked well and stays: exact cell sizes, a magenta background and state pairs | The CS-1 art arrived after the build, so the props were wired twice (CS-L28) | Process: the first step of every wave (section 9). The brief is a deliverable of the wave start, and the lister of L4 builds its state-pair table | Q2 |
+| L7 | The user approves a design sheet per site before it is built: its route, each mechanic and what it gates, the hint, the boss and its look, the materials | The beacon's design flaw got past the plan and three Momus reviews, and the user caught it at once (CS-L26) | Process: the second step of every wave. No build tranche starts for a site without its approved sheet | Q4, Q5, Q6 |
+| L8 | Automated fresh-save walkthroughs. A browser script plays each site from its door to its boss and back out, with no scenario-set flags, and checks EXIT and save and load inside. This brings the deferred Q12 (autowalk regression) forward to CS-1L. It runs in every wave | The preview scenarios pre-set flags and hid real bugs | The script (one run per site, results in the wave's audit table). It replaces the hand-run Q9 audit | Q9 |
+| L9 | Bosses are tested in the real game, not only simulated. Report the simulated win rate at the band's top level, one below and two below, plus a careless-play rate. Add one real fight at the level a walkthrough party actually reaches | The simulation gave 91 % at level 6, yet a level-8 walkthrough party nearly wiped against the Deserter Mate | Process, with the figures in each wave's report (the CS-1 fix result shows the sim format). D-CS8's 85-95 % and 55-75 % bands stay the sim targets | Q10 |
+| L10 | Materials are chosen by place type: house, cave, crypt, ruin, mine, shrine and so on. Each site map names its place type, and the helpers pick its materials | Rotting Row's house floor looked like a dungeon (CS-L25) | Test: every site map in `sites.yaml` has a place type, and its floor, wall and prop materials come from that type's list | Q6 |
+| L11 | Openings are always carved passages, made by the shared helper that adds wall faces | Opened slabs looked like holes (CS-L22) | Already fixed in CS-1. `siteOpenings.test.ts` checks it and stays | Q1 |
+| L12 | Playtest workflow. The user's dev server runs the branch under test. Fixes go on a separate branch so their play is not disturbed, and the merge happens once they are happy | A workflow rule from the playtest round, with no single fault behind it | Process: the integrator keeps the user's server on the playtest branch until the user says to merge (section 11) | none |
+
+### 18.1 Where each lesson lands
+
+| Lesson | Built in | Re-run in every wave |
+|--------|----------|----------------------|
+| L1, L3, L4, L5, L8, L10 | CS-1L | Yes, as part of `npm run sites` and the test tier |
+| L2, L11 | CS-1 and its fix round | Yes |
+| L6, L7, L9, L12 | Process only | Yes, at wave start (L6, L7) and in the wave report (L9, L12) |
