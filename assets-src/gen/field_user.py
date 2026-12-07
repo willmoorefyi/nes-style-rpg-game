@@ -186,6 +186,9 @@ def user_check(meta: dict) -> str | None:
         return HU.check(meta)
     if meta.get("sheet") == "field":
         return check(meta)
+    if meta.get("tool") == "assets-src/gen/prop_cut.py":         # pass DPU: the dungeon props
+        from gen import dungeon_user as DU
+        return DU.check(meta)
     if meta.get("tool") == "assets-src/gen/landmark_cut.py":     # pass OWA: the world-map icons
         from gen import landmark_user as LU
         return LU.check(meta)

@@ -107,6 +107,17 @@ def flame(pid: str, im: Image.Image) -> dict | None:
 
 def prop(pid: str, ledger: dict) -> tuple[Image.Image, dict]:
     tag, key, n, size, place, o = SPEC[pid]
+    from gen import dungeon_user as DU                 # pass DPU: the user's render replaces the Bedrock pick
+    user = DU.frames({k: v[3] for k, v in SPEC.items()})
+    if pid in user:
+        im = user[pid]["frame"]
+        meta = {"tag": pid, "cells": list(size), "place": place, **DU.record(pid, user[pid])}
+        if "purpose" in o:
+            meta["purpose"] = o["purpose"]
+        fl = flame(pid, im)                            # the flame mask, re-derived from the new art
+        if fl:
+            meta["flame"] = fl
+        return im, meta
     rgb, objs = objects(_cached(key), split=SPLIT.get(tag, 0))
     part = objs[n]
     if o.get("clean"):
@@ -155,11 +166,16 @@ def build() -> tuple[Image.Image, dict]:
                     cells[r0 + r][cx + c] = f"ar_{pid}_{r}_{c}"
             props[pid] = {**meta, "at": [r0, cx]}
             cx += w
-    meta = {"kit": "dungeon", "sheet": "props_ar", "backend": "bedrock", "tool": "assets-src/gen/prop_cut.py",
-            "approved": APPROVED, "tile": T, "cells": cells, "materials": {}, "props": props,
+    every_user = all(p.get("source") == "user" for p in props.values())
+    meta = {"kit": "dungeon", "sheet": "props_ar", "backend": "user" if every_user else "bedrock",
+            "tool": "assets-src/gen/prop_cut.py", "approved": "2026-12-07" if every_user else APPROVED, "tile": T,
+            "cells": cells, "materials": {}, "props": props,
             "note": ("AR-P2: the dungeon props of art pass AR (Stability Ultra renders, 2x2 variant grids, purpose "
                      "ar_props), re-cut offline from the render cache: AR-P's usable picks plus the AR-P2 re-rolls of "
-                     "the wall torch (a sconce on stone) and the cobweb (thick threads); user rulings 2026-11-21")}
+                     "the wall torch (a sconce on stone) and the cobweb (thick threads); user rulings 2026-11-21. "
+                     "Pass DPU (user ruling 2026-12-07): every prop is now the user's own ChatGPT render "
+                     "(gen/user_art/dungeon/, gen/dungeon_user.py), decoded on its exact pixel grid, its flame mask "
+                     "re-derived from it; the Bedrock sheet is approved/_retired/props_ar_v1")}
     return sheet, meta
 
 

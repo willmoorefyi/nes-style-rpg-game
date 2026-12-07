@@ -4,8 +4,8 @@ A sheet is flat #FF00FF with one 8-connected figure per sprite, in reading order
 pitch is the commonest colour-run length of the sheet, its phase per figure the commonest edge column / row mod the
 pitch; every block must be one colour (nothing is guessed), and its colour, snapped to 15 bits, is one art px
 (alpha binary, the figure's own mask). The figure is placed in its footprint (cells x 48 px) centred, its bottom on
-the second-last row (the Bedrock cuts' `bottom_pad` 1). A figure larger than its footprint is reduced by the
-smallest integer factor that fits (whole k x k blocks, each taking its majority opaque colour; `shrink` records k);
+the second-last row (the Bedrock cuts' `bottom_pad` 1), or on the last row when it is the footprint's full height
+(pass DPU). A figure larger than its footprint is reduced by the smallest integer factor that fits (whole k x k blocks, each taking its majority opaque colour; `shrink` records k);
 `shrink=False` refuses it instead.
 """
 from __future__ import annotations
@@ -94,8 +94,8 @@ def decode(path: Path, sha: str, rows: int, sizes: list[tuple[str, tuple[int, in
         art = art[rr.min():rr.max() + 1, cc.min():cc.max() + 1]
         W, H = cw * T, ch * T
         kf = 1
-        while art.shape[1] / kf > W or art.shape[0] / kf > H - 1:
-            kf += 1
+        while art.shape[1] / kf > W or art.shape[0] / kf > H:     # a figure the footprint's full height sits on
+            kf += 1                                                  # its bottom row (no pad); only a bigger one shrinks
         if kf > 1:
             if not shrink:
                 raise SystemExit(f"{tag}: {path.name} {pid}: {art.shape[1]}x{art.shape[0]} art px over its {W}x{H} "
@@ -105,7 +105,7 @@ def decode(path: Path, sha: str, rows: int, sizes: list[tuple[str, tuple[int, in
             art = art[rr.min():rr.max() + 1, cc.min():cc.max() + 1]
         h, w = art.shape[:2]
         frame = np.zeros((H, W, 4), np.uint8)
-        ox, oy = (W - w) // 2, H - 1 - h
+        ox, oy = (W - w) // 2, H - min(1, H - h) - h
         frame[oy:oy + h, ox:ox + w] = art
         out[pid] = {"frame": Image.fromarray(frame, "RGBA"), "pitch": p, "art_px": [w, h], "index": k, "shrink": kf}
     return out
