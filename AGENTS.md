@@ -1028,6 +1028,10 @@ steps live in the pure `src/core/Boosts.ts` (no PixiJS); the values are `Game.bo
 
 `GameOverScene` offers **Retry Battle** and **Return to Field** (both restore the pre-battle snapshot `game.battleRetry`; Return to Field puts the party where the fight began with no battle queued), then Load Game and Title. With no snapshot only the last two show. `retryAdvice()` (`src/systems/BattleRetry.ts`) calls the party weak when anyone was fallen or under 25 % HP; then a hint shows and the cursor starts on Return to Field.
 
+### Escape run (RUN-AWAY, `docs/RUN_AWAY.md`)
+
+A successful Run plays the escape run before the end prompt (UI state `escaping`): the living, non-stone heroes turn (a horizontal mirror of the ready pose about the body box; the atlas has no right-facing or run frames) and scurry off the right edge nearly together with a quick bob and dust (user ruling 2026-12-07: the later games' scurry, not FF1's turn only). Pure timing `src/scenes/battle/runAwayChoreography.ts`, view `RunAwayView.ts`; on the scene's `dt` (the Battle speed boost scales it), confirm skips it, capped at `RUN_MAX_FRAMES`; a failed Run is unchanged and `src/battle/` is untouched. Preview `?mute=1&scenario=run_away` (a scenario may set `boosts`, e.g. `{ alwaysEscape: true }`). Tests: `tests/scenes/battle/runAwayChoreography.test.ts`, `runAwayScene.test.ts`.
+
 ### Boss Forms and the Chaos Fight (pass C)
 
 Chaos is a four-form fight (`docs/CHAOS_FORMS_PLAN.md`, rulings D-U2/D-U3; C7 fix round `docs/CHAOS_FIX_PLAN.md`):

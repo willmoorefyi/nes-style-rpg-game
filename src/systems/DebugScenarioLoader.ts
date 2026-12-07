@@ -6,6 +6,7 @@ import { applyDebugParty, isStatus, type DebugMember } from './debugParty.js';
 import type { FieldMode, MapData, ParkedVehicle, VehicleState } from '../types/index.js';
 import type { Direction } from '../rendering/SpriteAnimation.js';
 import { fieldMapLoader } from './fieldTravel.js';
+import { parseBoosts, type Boosts } from '../core/Boosts.js';
 
 export interface DebugScenario {
   id: string;
@@ -36,6 +37,8 @@ export interface DebugScenario {
    *  a spot (`at`, NW-1), resolved to its cell when the scenario starts. */
   vehicles?: ParkedVehicle[];
   fieldMode?: FieldMode;
+  /** Boosts for a battle scenario (src/core/Boosts.ts), e.g. `{ alwaysEscape: true }` (run_away); the rest default. */
+  boosts?: Partial<Boosts>;
 }
 
 /** Choose a scenario by `?scenario=<id>` (dev URLs); falls back to the first scenario. */
@@ -128,6 +131,7 @@ export class DebugScenarioLoader {
 
   async applyAndBattle(scenario: DebugScenario): Promise<void> {
     this.applyParty(scenario);
+    if (scenario.boosts) this.game.boosts = parseBoosts(scenario.boosts);
     const trigger = new BattleTrigger(this.game);
     // no field scene listens over the title: end this battle here, once (victory / escape: pop back to the title;
     // defeat: Game Over, which offers Load and Title only as there is no map to retry on) (S6)
