@@ -12,7 +12,7 @@ grid). The ceiling and the face are one drawn block, cut as 192 x 288 and split,
 to the ceiling. Textures: a magenta px is a defect, filled by its neighbours. Overlays (the rubble): opaque where at
 least half the render px are not magenta, despilled. Then 15-bit colour, the whole set quantised to 32 colours and each
 piece to 16, single px despeckled (wrapping on the tiling axes), each tiling axis's wrap seam measured and repaired
-when over 1.25 (x only; a face is never repaired on y), and the join checks of 6.4 recorded. A set's recipe
+when over 1.25 (a face is never repaired on y), and the join checks of 6.4 recorded. A set's recipe
 `value: {piece: f}` multiplies a piece's colours by f before the 15-bit snap (logged in the sheet's json): the grove's
 near-black pool read as a hole beside the code shore (the coordinator's rule 2026-12-07). Textures go in as sheet
 `materials` (`cs2t_<place>_<piece>`), the rubble decals as cells (`cs2t_<place>_rubble_a_0_0` ...); a set is one band
@@ -100,9 +100,14 @@ def cut_set(rec: dict) -> tuple[dict[str, np.ndarray], dict]:
         rx = O.seam_ratio(a, 1)
         if rx > SEAM_MAX:
             a[:], strip = O.repair_x(a)
-            rep["repair_x"] = {"before": round(rx, 3), "strip_end": strip}
+            rep["repair_x"] = {"before": round(rx, 3), "overlap": strip}
         rep["seam_x"] = round(O.seam_ratio(a, 1), 3)
         rep["band_x"] = round(O.band(a, 1), 2)
+        if "y" in p["tiling"] and n != "face" and O.seam_ratio(a, 0) > SEAM_MAX:   # never a face on y
+            ry = O.seam_ratio(a, 0)
+            t, strip = O.repair_x(np.ascontiguousarray(a.transpose(1, 0, 2)))
+            a[:] = t.transpose(1, 0, 2)
+            rep["repair_y"] = {"before": round(ry, 3), "overlap": strip}
         if "y" in p["tiling"]:
             rep["seam_y"] = round(O.seam_ratio(a, 0), 3)
             rep["band_y"] = round(O.band(a, 0), 2)

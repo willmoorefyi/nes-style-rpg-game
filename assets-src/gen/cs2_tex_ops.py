@@ -165,24 +165,26 @@ def _seam(e: np.ndarray) -> np.ndarray:
     return xs
 
 
-def repair_x(t: np.ndarray, o: int = 16) -> tuple[np.ndarray, int]:
-    """A size-keeping wrap repair on x: the last `o` columns are joined, along a min-error seam, to a strip of the tile
-    whose next column best matches column 0, so the tile runs on into its own start. Px are copied, never mixed (the
-    palette is kept). Returns (tile, the strip's end column)."""
-    a = t[..., :3].astype(np.float64)
-    H, W = a.shape[:2]
-    col0 = a[:, 0]
-    best, s = None, o
-    for e in range(o + 1, W - o):
-        cost = np.abs(a[:, e] - col0).sum() + np.abs(a[:, e - o:e] - a[:, W - o:W]).sum() * 0.25
-        if best is None or cost < best:
-            best, s = cost, e
-    strip = t[:, s - o:s]
-    xs = _seam(((t[:, W - o:W, :3].astype(np.float64) - strip[..., :3]) ** 2).sum(2))
-    m = np.arange(o)[None, :] >= xs[:, None]                   # right of the seam: the strip
-    out = t.copy()
-    out[:, W - o:W] = np.where(m[..., None], strip, t[:, W - o:W])
-    return out, s
+def repair_x(t: np.ndarray, o: int = 24) -> tuple[np.ndarray, int]:
+    """A size-keeping wrap repair on x: B, the tile rolled by half its width, wraps seamlessly (its edge columns are
+    the tile's two middle ones); the result is B by the edges and the tile itself in the middle, joined along a
+    min-error seam inside an `o`-px zone at a quarter and at three quarters of the width. Px are copied, never mixed
+    (the palette is kept). Kept only when it beats the tile as it is; returns (tile, o, 0 when kept)."""
+    W = t.shape[1]
+    B = np.roll(t, W // 2, axis=1)
+    out = B.copy()
+    for c, a_right in ((W // 4, True), (3 * W // 4, False)):
+        z0 = c - o // 2
+        za, zb = t[:, z0:z0 + o], B[:, z0:z0 + o]
+        xs = _seam(((za[..., :3].astype(np.float64) - zb[..., :3]) ** 2).sum(2))
+        right = np.arange(o)[None, :] >= xs[:, None]
+        pick_a = right if a_right else ~right
+        out[:, z0:z0 + o] = np.where(pick_a[..., None], za, zb)
+    lo, hi = (W // 4 - o // 2 + o, 3 * W // 4 - o // 2)
+    out[:, lo:hi] = t[:, lo:hi]
+    if seam_ratio(out, 1) < seam_ratio(t, 1):
+        return out, o
+    return t, 0
 
 
 def join_ratio(a_row: np.ndarray, b_row: np.ndarray, t: np.ndarray) -> float:

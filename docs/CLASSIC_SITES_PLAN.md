@@ -957,6 +957,15 @@ and the ceiling are both brown root tangles of about the same value, so in game 
 ceiling (the code rim and the face are what separate them); the floor's big root clumps repeat every 4 cells, visible
 in the largest room (the cocoon hall) though the rooms are small.
 
+The sixth set, the cavern's (`06_cavern`, the user's water-fix render, with water), dresses the Gloam Caverns
+(`elf-gloam-b1` to `-b3`): the rock ceiling, the crystal-column face, the cave floor (`-`), ground 2 (`+`), the
+violet-blue pool and the rubble decals. Its record: set palette 32, wrap seams x / y ceiling 1.03 / 1.07 (repaired on y
+from 1.32: the importer's repair joins the tile to itself rolled by half along min-error seams, px copied; the ceiling
+now repeats its halves a little), face 0.97, floor 1.17 / 0.85, ground 2 1.07 / 0.93, water 1.04 / 1.17 (no lift
+needed). Misfits for the review: ground 2 is 9 luma from the floor and of the same look, so the soft E1 band hardly
+shows; the floor and the ceiling are both mid violet, so the rooms read weakly against the ceiling; the face's courses
+do not repeat every 48 px (correlation 0.01) and its 1-row cut joins at 3.9 (wanted 1.5).
+
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 
 The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below

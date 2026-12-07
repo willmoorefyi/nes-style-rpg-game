@@ -50,6 +50,16 @@
   [],
   [],
   [],
+  [],
+  [
+   "cs2t_cavern_rubble_a_0_0",
+   "cs2t_cavern_rubble_b_0_0",
+   "cs2t_cavern_rubble_c_0_0",
+   "cs2t_cavern_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
   []
  ],
  "kit": "town",
@@ -75,6 +85,36 @@
   "cs2t_barrow_ground2": [
    576,
    48,
+   192,
+   192
+  ],
+  "cs2t_cavern_ceiling": [
+   0,
+   1248,
+   192,
+   192
+  ],
+  "cs2t_cavern_face": [
+   192,
+   1248,
+   192,
+   96
+  ],
+  "cs2t_cavern_floor": [
+   384,
+   1248,
+   192,
+   192
+  ],
+  "cs2t_cavern_ground2": [
+   576,
+   1248,
+   192,
+   192
+  ],
+  "cs2t_cavern_water": [
+   768,
+   1248,
    192,
    192
   ],
@@ -788,6 +828,140 @@
    "place": "hollow",
    "scale": 1.0,
    "sha256": "ef41a94fd7be3eadbc482dd3726d48f284289c2607eee16bbb53d6a3e14d838e",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "06_cavern": {
+   "checks": {
+    "ceiling0_face0": 1.275,
+    "ceiling191_face0": 1.13,
+    "courses_corr": 0.013,
+    "face7_face56": 3.898,
+    "face_ceiling_shared": 9,
+    "floor_ground2_dluma": 8.59
+   },
+   "date": "2026-12-07",
+   "file": "06_cavern.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 2.32,
+     "band_y": 1.1,
+     "colours": 9,
+     "despeckled": 40,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_y": {
+      "before": 1.322,
+      "overlap": 24
+     },
+     "seam_x": 1.028,
+     "seam_y": 1.074
+    },
+    "face": {
+     "band_x": 6.84,
+     "colours": 16,
+     "despeckled": 43,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.973
+    },
+    "floor": {
+     "band_x": 0.17,
+     "band_y": 1.38,
+     "colours": 16,
+     "despeckled": 142,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.173,
+     "seam_y": 0.852
+    },
+    "ground2": {
+     "band_x": 1.3,
+     "band_y": 0.76,
+     "colours": 13,
+     "despeckled": 56,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.07,
+     "seam_y": 0.925
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 2,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 8,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 0.46,
+     "band_y": 0.42,
+     "colours": 9,
+     "despeckled": 6,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.036,
+     "seam_y": 1.167
+    }
+   },
+   "place": "cavern",
+   "scale": 1.0,
+   "sha256": "2063d2aea5958c1c610cd42ec10a87c309081981d0a7871c85d5c7887c5f87ed",
    "source_size": [
     1536,
     1024
