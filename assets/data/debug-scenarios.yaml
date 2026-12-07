@@ -4809,3 +4809,32 @@
   items: { lute: 1, potion: 8, antidote: 3 }
   gold: 2000
   enemies: []
+# CS-2 boss looks (the review sheet, ~/temp/ff-game/cs2/boss_look/): each boss fight with its escorts on its backdrop
+- id: cs_05_fight
+  name: CS-2 site 5 - the Barrow King and his two ghasts (battle, L11)
+  party: *cs2_b2_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [barrow_king, ghast, ghast]
+  background: assets/backgrounds/temple.webp
+- id: cs_06_fight
+  name: CS-2 site 6 - the Moon Sentinel and two gargoyles (battle, L12)
+  party: *cs2_b2_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [moon_sentinel, gargoyle, gargoyle]
+  background: assets/backgrounds/cave.webp
+- id: cs_07_fight
+  name: CS-2 site 7 - the Broodmother and two black widows (battle, L13)
+  party: *cs2_b3_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [broodmother, black_widow, black_widow]
+  background: assets/backgrounds/dark_forest.webp
+- id: cs_08_fight
+  name: CS-2 site 8 - the Gloam Gaoler and two shadows (battle, L13)
+  party: *cs2_b3_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [gloam_gaoler, shadow, shadow]
+  background: assets/backgrounds/cave.webp

@@ -97,7 +97,8 @@ async function play(page: Page, step: RouteStep, repo: SiteRepo, site: SiteData)
   } else if (a.kind === 'step') {
     const before = s;
     s = await walkKeys(page, [KEY[`${a.dx},${a.dy}`]]);
-    if (step.to.map !== before.map || s.map !== before.map) {
+    const jump = before.cell !== null && Math.abs(step.to.x - before.cell.x) + Math.abs(step.to.y - before.cell.y) !== 1;
+    if (step.to.map !== before.map || s.map !== before.map || jump) {   // CS-2: a same-map transition reloads the map
       s = await until(page, (n) => n.map === step.to.map && n.scene === 'exploration' && n.cell !== null
         && n.cell.x === step.to.x && n.cell.y === step.to.y, 8000);
       await until(page, () => false, 300);

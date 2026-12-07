@@ -38,6 +38,7 @@ SHAFTS = [
 ]
 ROPE_TOPS = {"g_throat": 4, "g_well": 9, "g_chimney": 14, "g_gullet": 19, "g_gaoler": 24}
 JUMP = (31, 3)
+NO_WANDER = [[x, y] for y in range(15, 19) for x in range(26, 42)] + [[x, y] for y in (13, 14) for x in (40, 41)]
 
 
 def build() -> SiteFloor:
@@ -86,9 +87,11 @@ def build() -> SiteFloor:
     place(f, "skeleton_slumped", 14, 30)
     place(f, "stalagmite", 36, 17)
     place(f, "cobweb", 7, 5)
-    f.npcs += [{"id": "cs08_bat_rim", "sprite": "bat", "x": 40, "y": 10, "wander": True,
+    # the bats keep to the dead ends (the chute cave, the bat cave's east end): the way from the passage to the Rim
+    # through the bat cave is `noWander`, so a wandering bat never plugs it
+    f.npcs += [{"id": "cs08_bat_rim", "sprite": "bat", "x": 12, "y": 18, "wander": True,
                 "dialog": ["The bat squeaks and flits off into the dark."]},
-               {"id": "cs08_bat_cave", "sprite": "bat", "x": 33, "y": 17, "wander": True,
+               {"id": "cs08_bat_cave", "sprite": "bat", "x": 43, "y": 17, "wander": True,
                 "dialog": ["The bat squeaks and flits off into the dark."]},
                chest(N, "gaolers_post", 41, 8), chest(N, "bat_cave", 43, 16)]
     return f
@@ -100,7 +103,7 @@ def main() -> None:
     ents = {"arrival": [20, H - 2], "from_gallery": [21, 33], "cs08_anchor_ninja": [26, 10],
             **{name: [x, 3] for name, x in ROPE_TOPS.items()}}
     print(f.write_floor("The Gloam B1: the Rim, its four shafts and the gaolers' gallery.\n" + NOTE, ents,
-                        table=GLOAM_B1, roots=["g_throat"], backdrop="cave"))
+                        table=GLOAM_B1, roots=["g_throat"], backdrop="cave", extra={"noWander": NO_WANDER}))
 
 
 if __name__ == "__main__":
