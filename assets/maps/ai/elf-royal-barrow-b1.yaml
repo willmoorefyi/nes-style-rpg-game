@@ -10,7 +10,7 @@ art:
   below: [assets/maps/ai/elf-royal-barrow-b1/below_0_0.png, assets/maps/ai/elf-royal-barrow-b1/below_0_1.png, assets/maps/ai/elf-royal-barrow-b1/below_0_2.png, assets/maps/ai/elf-royal-barrow-b1/below_1_0.png,
     assets/maps/ai/elf-royal-barrow-b1/below_1_1.png, assets/maps/ai/elf-royal-barrow-b1/below_1_2.png, assets/maps/ai/elf-royal-barrow-b1/below_2_0.png, assets/maps/ai/elf-royal-barrow-b1/below_2_1.png,
     assets/maps/ai/elf-royal-barrow-b1/below_2_2.png]
-  above: [null, null, null, assets/maps/ai/elf-royal-barrow-b1/above_1_0.png, null, assets/maps/ai/elf-royal-barrow-b1/above_1_2.png, null, null, null]
+  above: [null, null, null, null, null, null, null, null, null]
   patches: {cs05_seam_gallery: assets/maps/ai/elf-royal-barrow-b1/patch_cs05_seam_gallery.png, cs05_lamp_taken: assets/maps/ai/elf-royal-barrow-b1/patch_cs05_lamp_taken.png}
 entrances:
   arrival: [20, 4]
@@ -26,8 +26,8 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1,
@@ -35,7 +35,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8,
   8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -112,19 +112,19 @@ inspect:
   text: [A stone bench for mourners stands below. Wax from a thousand candles has run over its edge., The candles burned out long ago.]
 - x: 9
   y: 17
-  text: [This lid bears a small sleeping fox among the leaves., 'Cut round its edge: "He slept lightly, and woke for his people."']
+  text: &id005 [This lid bears a small sleeping fox among the leaves., 'Cut round its edge: "He slept lightly, and woke for his people."']
 - x: 35
   y: 17
-  text: ['Lirael Leafwarden lies here, a broken bow on her breast.', She went west after the dark elf and came home on a bier.]
+  text: &id008 ['Lirael Leafwarden lies here, a broken bow on her breast.', She went west after the dark elf and came home on a bier.]
 - x: 12
   y: 30
-  text:
+  text: &id010
   - condition: CS05_LAMP
     text: [One hook on the stand is empty. Its lamp is in your hand.]
   - text: ['Elven lamps hang on a silver stand, their glass the green of young leaves.']
   setFlag: CS05_LAMP
   once: true
-  onText: [Elven lamps hang on a silver stand. One still holds a little light., 'You lift the lamp from its hook. Green light spills over the floor, and the dark draws back.']
+  onText: &id011 [Elven lamps hang on a silver stand. One still holds a little light., 'You lift the lamp from its hook. Green light spills over the floor, and the dark draws back.']
 - x: 14
   y: 27
   text: ['Carved on the wall: an elf holds a lamp up to a blank wall,', 'and in the wall, where the light falls, a door.']
@@ -148,10 +148,10 @@ inspect:
   text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
 - x: 17
   y: 9
-  text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
+  text: &id002 ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
 - x: 24
   y: 9
-  text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
+  text: &id003 ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
 - x: 28
   y: 9
   text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
@@ -169,19 +169,49 @@ inspect:
   text: ['An elven wall lamp, its green glass dark.', It has not burned since the night the prince fell asleep.]
 - x: 6
   y: 17
-  text: ['A moonstone sarcophagus, its lid carved with leaves and a slim crown.', The name on it has been worn smooth by many hands.]
+  text: &id004 ['A moonstone sarcophagus, its lid carved with leaves and a slim crown.', The name on it has been worn smooth by many hands.]
 - x: 12
   y: 17
-  text: ['A moonstone sarcophagus, its lid carved with leaves and a slim crown.', The name on it has been worn smooth by many hands.]
+  text: &id006 ['A moonstone sarcophagus, its lid carved with leaves and a slim crown.', The name on it has been worn smooth by many hands.]
 - x: 32
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id007 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 38
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id009 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 16
   y: 27
   text: [An elven lamp burns on the wall with a still green flame., It gives no heat at all.]
+- x: 17
+  y: 8
+  text: *id002
+- x: 24
+  y: 8
+  text: *id003
+- x: 6
+  y: 16
+  text: *id004
+- x: 9
+  y: 16
+  text: *id005
+- x: 12
+  y: 16
+  text: *id006
+- x: 32
+  y: 16
+  text: *id007
+- x: 35
+  y: 16
+  text: *id008
+- x: 38
+  y: 16
+  text: *id009
+- x: 12
+  y: 29
+  text: *id010
+  setFlag: CS05_LAMP
+  once: true
+  onText: *id011
 exit: {map: elfheim, entrance: elfheim_barrow}
 dark:
   lightFlag: CS05_LAMP

@@ -36,14 +36,14 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWFFFFFFFWWFFFFFFFFFF--FFFFFFFFFFFFWFFFFFFFFFFFFFWWWWW
-  WWWWFFFFFFFFWFFFFFFFFFFFFFFFFFFFFFFFFWFFFFFFFFFFFFFWWWWW
+  WWWWFFFFFFFFWFFFFFFFFFFWWFFFFFFFFFFFFWFFFFFFFFFFFFFWWWWW
   WWWW-------FW--------------------%---W-------------WWWWW
   WWWW--------W------------------------W-------------WWWWW
   WWWW-------WW--%---------------------W-------------WWWWW
   WWWW--%----WW------------------------W----------%--WWWWW
   WWWWWWWWWWWWWWWWWWWWWWW-----WWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWF-FWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWFFWFFWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWF___FWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWFFFFFFFFFFFFF_____WWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWFFFFFFFFFFFFFFFFFF_____WWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -58,7 +58,7 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWW________---------WWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWW________---------WWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWW________---------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWFFFFFFFFFFFFFF____----%----WWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWFFFFFFFFFFWWWW____----%----WWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWFFFFFFFFFFFFFF____---------WWWWWWWWWWWWWWW
   WWWWWWWWWWWWWW---------_________WWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWW---------_________WWWWWWWWWWWWWWWWWWWWWWWW
@@ -66,7 +66,7 @@ ground: |
   WWWWWWWWWWWWWW---------WWWWW____FFFFFFFFFFFWWWWWWWWWWWWW
   WWWWWWWWWWWWWW---------WWWWW_______________WWWWWWWWWWWWW
   WWWWWWWWWWWWWW------%--WWWWW_______________FFFFWWWWWWWWW
-  WWWWWWWWWWWWWW---------WWWWWWWF____________FFFFWWWWWWWWW
+  WWWWWWWWWWWWWW---------WWWWWWWW____________FFFFWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWF________________WWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-----------W_____WWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-----------W_____WWWWWWWWW
@@ -123,6 +123,7 @@ objects:
   - [cs2_torch_rack_full_1_0]
   x: 7
   y: 17
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_woodcutter_tent_0_0, cs2_woodcutter_tent_0_1]
@@ -140,6 +141,7 @@ objects:
   - [cs2_cold_campfire_0_0]
   x: 9
   y: 18
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_chopping_block_0_0]
@@ -157,6 +159,7 @@ objects:
   - [cs2_cold_campfire_0_0]
   x: 28
   y: 7
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_cocoon_0_0]
@@ -197,36 +200,43 @@ objects:
   - [ar_bone_pile_0_0]
   x: 40
   y: 8
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 6
   y: 7
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 19
   y: 31
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 34
   y: 38
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 38
   y: 25
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 47
   y: 5
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
   x: 15
   y: 33
+  behind_rows: 0
 npcs:
 - id: cs07_chest_camp
   sprite: chest
@@ -277,10 +287,12 @@ no_unreachable_walkable:
   reach_roots: [clearing, glade, nursery, hollow]
 canSave: true
 exit: {map: overworld, entrance: elf_webwood}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 22
   y: 4
-  text: ['The great oak of the wood, too old and too broad to fell.', Its bark is grey with web up to the crown.]
+  text: &id005 ['The great oak of the wood, too old and too broad to fell.', Its bark is grey with web up to the crown.]
 - x: 23
   y: 4
   text:
@@ -351,20 +363,21 @@ inspect:
   y: 18
   setFlag: CS07_TORCH
   once: true
-  text:
+  text: &id006
   - condition: CS07_TORCH
     text: [Only the rotten torches are left in the rack.]
   - text: [A rack of pitch torches by the cold fire. Three are black with damp. One is still dry., 'Take it?']
-  onText: ['You light the torch from your tinderbox. It spits and roars, and the webs nearby curl from the heat.']
+  onText: &id007 ['You light the torch from your tinderbox. It spits and roars, and the webs nearby curl from the heat.']
 - x: 9
   y: 18
   text: [A ring of stones and cold ash. Charred torch ends lie in it., The woodcutters fought back with fire.]
 - x: 12
   y: 17
-  text: ['Cut into the tent pole: a tally of days, eleven marks, then nothing.', 'A woodcutter''s tent, its flap stitched to the ground with web.']
+  text: &id008 ['Cut into the tent pole: a tally of days, eleven marks, then nothing.', 'A woodcutter''s tent, its flap stitched to the ground
+      with web.']
 - x: 27
   y: 13
-  text: ['A woodcutters'' board, half webbed over. An arrow points west: CAMP.', 'Under it, in a hurried hand: KEEP A TORCH LIT.']
+  text: &id010 ['A woodcutters'' board, half webbed over. An arrow points west: CAMP.', 'Under it, in a hurried hand: KEEP A TORCH LIT.']
 - x: 28
   y: 7
   text: [A stump burned black. Torch ends lie round it in a ring., The woodcutters made their stand here.]
@@ -376,25 +389,58 @@ inspect:
   text: [A cart track runs north into the gloom under the webbed trees., Ruts are cut deep in the mud. No cart has passed in a long while.]
 - x: 5
   y: 17
-  text: ['A woodcutter''s tent, its flap stitched to the ground with web.', 'Inside: a bedroll, and a pair of boots with no one in them.']
+  text: &id009 ['A woodcutter''s tent, its flap stitched to the ground with web.', 'Inside: a bedroll, and a pair of boots with no one in them.']
 - x: 13
   y: 19
   text: [An axe is still sunk in the block. Threads bind its handle., Someone left in a hurry.]
 - x: 41
   y: 6
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id011 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 45
   y: 7
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id012 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 8
   y: 6
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id013 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 17
   y: 29
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id014 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 35
   y: 23
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id015 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+- x: 25
+  y: 4
+  text: *id005
+- x: 7
+  y: 17
+  setFlag: CS07_TORCH
+  once: true
+  text: *id006
+  onText: *id007
+- x: 11
+  y: 17
+  text: *id008
+- x: 6
+  y: 17
+  text: *id009
+- x: 27
+  y: 12
+  text: *id010
+- x: 41
+  y: 5
+  text: *id011
+- x: 45
+  y: 6
+  text: *id012
+- x: 8
+  y: 5
+  text: *id013
+- x: 17
+  y: 28
+  text: *id014
+- x: 35
+  y: 22
+  text: *id015
 patches:
 - id: cs07_great_web
   flag: CS07_GREAT_WEB
@@ -413,6 +459,7 @@ patches:
     x: 23
     y: 3
     block: false
+    behind_rows: 0
 - id: cs07_web_track
   flag: CS07_WEB_TRACK
   ground: '-'
@@ -451,6 +498,7 @@ patches:
     x: 12
     y: 6
     block: false
+    behind_rows: 0
 - id: cs07_torch_rack
   flag: CS07_TORCH
   ground: '-'
@@ -465,6 +513,7 @@ patches:
     - [cs2_torch_rack_taken_1_0]
     x: 7
     y: 17
+    behind_rows: 0
 - id: cs07_web_glade_face
   flag: CS07_WEB_GLADE
   ground: F

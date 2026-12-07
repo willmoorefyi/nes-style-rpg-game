@@ -81,24 +81,28 @@ objects:
   x: 5
   y: 4
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_landing_0_0]
   x: 18
   y: 4
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_landing_0_0]
   x: 31
   y: 4
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_landing_0_0]
   x: 20
   y: 19
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_ladder_0_0]
@@ -137,6 +141,7 @@ objects:
   x: 8
   y: 26
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_bat_roost_0_0]
@@ -148,26 +153,31 @@ objects:
   - [cs2_guano_heap_0_0]
   x: 9
   y: 7
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_guano_heap_0_0]
   x: 30
   y: 24
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_guano_heap_0_0]
   x: 12
   y: 18
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 16
   y: 27
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 35
   y: 7
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_stalagmite_0_0]
@@ -246,6 +256,8 @@ no_unreachable_walkable:
   reach_roots: [throat, well, chimney, gullet]
 canSave: true
 exit: {map: overworld, entrance: elf_gloam}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 9
   y: 2

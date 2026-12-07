@@ -45,7 +45,7 @@ const FILES = [
   'src/systems/fieldRulesSites.ts', 'src/types/sites.ts', 'src/core/schemaValidationSites.ts',
   'src/scenes/exploration/FieldSites.ts', 'src/scenes/exploration/FieldDark.ts', ...walk('src/sites', (n) => n.endsWith('.ts')), 'scripts/sites-solve.ts',
   // CS-1L: the state-pair lister and the browser walkthrough (L4, L8)
-  'scripts/sites-pairs.ts', 'scripts/sites-walk.ts', 'scripts/sitesWalkBrowser.ts',
+  'scripts/sites-pairs.ts', 'scripts/sites-walk.ts', 'scripts/sitesWalkBrowser.ts', 'scripts/sitesWalkState.ts',
 ];
 
 describe('pass W file-size ceilings', () => {

@@ -55,7 +55,7 @@ ground: |
   WWWWWW------------------------WWWWWW
   WWWWWW--%---------------------WWWWWW
   WWWWWW------------------------WWWWWW
-  WWWWWWWWWWWWWWFFF-FFFFWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWFFF-FFFFWWWWWWWWWWWWWW
   WWWWWWWWWWWWWW--------WWWWWWWWWWWWWW
   WWWWWWWWWWWWWW--------WWWWWWWWWWWWWW
@@ -94,11 +94,13 @@ objects:
   - [ar_barrel_tipped_0_0]
   x: 26
   y: 6
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrel_tipped_0_0]
   x: 30
   y: 6
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_candelabra_0_0]
@@ -174,10 +176,13 @@ no_unreachable_walkable:
   reach_roots: [alcove]
 canSave: true
 exit: {map: pravoka, entrance: pravoka_row}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 17
   y: 19
-  text: ['A black stone altar, ringed with candle stubs and old wax.', 'Signs are scratched round its base. You cannot read them, and are glad.']
+  text: &id001 ['A black stone altar, ringed with candle stubs and old wax.', 'Signs are scratched round its base. You cannot read them, and are
+      glad.']
 - x: 5
   y: 4
   text: ['Crates of rotten cloth, branded with the merchant''s mark.', 'The fever came in with the cloth, the town says.']
@@ -196,6 +201,9 @@ inspect:
 - x: 30
   y: 6
   text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 18
+  y: 19
+  text: *id001
 scriptedEncounters:
 - x: 17
   y: 23

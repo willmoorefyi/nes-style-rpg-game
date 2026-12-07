@@ -30,7 +30,7 @@ describe('site graves answer when inspected', () => {
   it('Erdrick\'s Crypt: 12 graves (8 on B1, 4 on B2), one with its own text', () => {
     const all = ['a1-erdrick-crypt-b1', 'a1-erdrick-crypt-b2'].flatMap((id) => compiled(id).inspect ?? []);
     const plain = all.filter((c) => Object.values(KINDS).some((t) => JSON.stringify(c.text).includes(t)));
-    expect(plain).toHaveLength(11);
+    expect(plain).toHaveLength(22);             // CS-2 fix (L16): each two-cell grave answers on both its cells
     expect(all.some((c) => JSON.stringify(c.text).includes('the bard who sang of Erdrick'))).toBe(true);
   });
 });

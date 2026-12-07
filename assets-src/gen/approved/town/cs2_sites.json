@@ -835,7 +835,7 @@
     1536,
     1024
    ],
-   "method": "majority x4.167"
+   "method": "majority x4.167; a secret door: its seam only, on barrow_wall_face"
   },
   "lamp_seam_open": {
    "at": [
@@ -854,7 +854,7 @@
     1536,
     1024
    ],
-   "method": "majority x4.167",
+   "method": "majority x4.167; a secret door: its doorway only, on barrow_wall_face",
    "pair": "lamp_seam_closed",
    "changed": 0.2807,
    "shift": [

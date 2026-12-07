@@ -16,7 +16,8 @@ function paeth(a: number, b: number, c: number): number {
 export function readRgbaPng(path: string): RgbaImage {
   const buf = readFileSync(path);
   let off = 8;
-  let width = 0, height = 0;
+  let width = 0, height = 0, bpp = 4;
+  let plte: Buffer | null = null, trns: Buffer | null = null;
   const idat: Buffer[] = [];
   while (off < buf.length) {
     const len = buf.readUInt32BE(off);
@@ -26,15 +27,18 @@ export function readRgbaPng(path: string): RgbaImage {
       width = body.readUInt32BE(0);
       height = body.readUInt32BE(4);
       const [depth, colour, , , interlace] = [body[8], body[9], body[10], body[11], body[12]];
-      if (depth !== 8 || colour !== 6 || interlace !== 0) {
+      bpp = colour === 2 ? 3 : colour === 3 ? 1 : 4;   // CS-2 fix: RGB (screenshots) and palette (map chunks) too
+      if (depth !== 8 || ![2, 3, 6].includes(colour) || interlace !== 0) {
         throw new Error(`readRgbaPng: ${path} is not 8-bit non-interlaced RGBA (depth ${depth}, colour ${colour}, interlace ${interlace})`);
       }
     } else if (type === 'IDAT') idat.push(body);
+    else if (type === 'PLTE') plte = body;
+    else if (type === 'tRNS') trns = body;
     else if (type === 'IEND') break;
     off += 12 + len;
   }
   const raw = inflateSync(Buffer.concat(idat));
-  const stride = width * 4;
+  const stride = width * bpp;
   const data = new Uint8Array(stride * height);
   for (let y = 0; y < height; y++) {
     const filter = raw[y * (stride + 1)];
@@ -42,14 +46,25 @@ export function readRgbaPng(path: string): RgbaImage {
     const dst = y * stride;
     for (let x = 0; x < stride; x++) {
       const v = raw[src + x];
-      const a = x >= 4 ? data[dst + x - 4] : 0;
+      const a = x >= bpp ? data[dst + x - bpp] : 0;
       const b = y > 0 ? data[dst - stride + x] : 0;
-      const c = x >= 4 && y > 0 ? data[dst - stride + x - 4] : 0;
+      const c = x >= bpp && y > 0 ? data[dst - stride + x - bpp] : 0;
       const pred = filter === 0 ? 0 : filter === 1 ? a : filter === 2 ? b : filter === 3 ? (a + b) >> 1 : paeth(a, b, c);
       data[dst + x] = (v + pred) & 0xff;
     }
   }
-  return { width, height, data };
+  if (bpp === 4) return { width, height, data };
+  const rgba = new Uint8Array(width * height * 4);
+  if (bpp === 1) {
+    for (let i = 0; i < data.length; i++) {
+      const k = data[i];
+      rgba[i * 4] = plte![k * 3]; rgba[i * 4 + 1] = plte![k * 3 + 1]; rgba[i * 4 + 2] = plte![k * 3 + 2];
+      rgba[i * 4 + 3] = trns && k < trns.length ? trns[k] : 255;
+    }
+    return { width, height, data: rgba };
+  }
+  for (let i = 0, j = 0; i < data.length; i += 3, j += 4) { rgba[j] = data[i]; rgba[j + 1] = data[i + 1]; rgba[j + 2] = data[i + 2]; rgba[j + 3] = 255; }
+  return { width, height, data: rgba };
 }
 
 /** Bounding box [left, top, right, bottom) of the pixels with alpha > 0 inside a cell, relative to the cell; null if empty. */

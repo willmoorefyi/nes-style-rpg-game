@@ -35,7 +35,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8,
@@ -117,7 +117,7 @@ scriptedEncounters:
 inspect:
 - x: 22
   y: 4
-  text: ['The great oak of the wood, too old and too broad to fell.', Its bark is grey with web up to the crown.]
+  text: &id005 ['The great oak of the wood, too old and too broad to fell.', Its bark is grey with web up to the crown.]
 - x: 23
   y: 4
   text:
@@ -188,20 +188,20 @@ inspect:
   y: 18
   setFlag: CS07_TORCH
   once: true
-  text:
+  text: &id006
   - condition: CS07_TORCH
     text: [Only the rotten torches are left in the rack.]
   - text: [A rack of pitch torches by the cold fire. Three are black with damp. One is still dry., 'Take it?']
-  onText: ['You light the torch from your tinderbox. It spits and roars, and the webs nearby curl from the heat.']
+  onText: &id007 ['You light the torch from your tinderbox. It spits and roars, and the webs nearby curl from the heat.']
 - x: 9
   y: 18
   text: [A ring of stones and cold ash. Charred torch ends lie in it., The woodcutters fought back with fire.]
 - x: 12
   y: 17
-  text: ['Cut into the tent pole: a tally of days, eleven marks, then nothing.', 'A woodcutter''s tent, its flap stitched to the ground with web.']
+  text: &id008 ['Cut into the tent pole: a tally of days, eleven marks, then nothing.', 'A woodcutter''s tent, its flap stitched to the ground with web.']
 - x: 27
   y: 13
-  text: ['A woodcutters'' board, half webbed over. An arrow points west: CAMP.', 'Under it, in a hurried hand: KEEP A TORCH LIT.']
+  text: &id010 ['A woodcutters'' board, half webbed over. An arrow points west: CAMP.', 'Under it, in a hurried hand: KEEP A TORCH LIT.']
 - x: 28
   y: 7
   text: [A stump burned black. Torch ends lie round it in a ring., The woodcutters made their stand here.]
@@ -213,25 +213,58 @@ inspect:
   text: [A cart track runs north into the gloom under the webbed trees., Ruts are cut deep in the mud. No cart has passed in a long while.]
 - x: 5
   y: 17
-  text: ['A woodcutter''s tent, its flap stitched to the ground with web.', 'Inside: a bedroll, and a pair of boots with no one in them.']
+  text: &id009 ['A woodcutter''s tent, its flap stitched to the ground with web.', 'Inside: a bedroll, and a pair of boots with no one in them.']
 - x: 13
   y: 19
   text: [An axe is still sunk in the block. Threads bind its handle., Someone left in a hurry.]
 - x: 41
   y: 6
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id011 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 45
   y: 7
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id012 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 8
   y: 6
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id013 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 17
   y: 29
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id014 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 35
   y: 23
-  text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+  text: &id015 ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+- x: 25
+  y: 4
+  text: *id005
+- x: 7
+  y: 17
+  setFlag: CS07_TORCH
+  once: true
+  text: *id006
+  onText: *id007
+- x: 11
+  y: 17
+  text: *id008
+- x: 6
+  y: 17
+  text: *id009
+- x: 27
+  y: 12
+  text: *id010
+- x: 41
+  y: 5
+  text: *id011
+- x: 45
+  y: 6
+  text: *id012
+- x: 8
+  y: 5
+  text: *id013
+- x: 17
+  y: 28
+  text: *id014
+- x: 35
+  y: 22
+  text: *id015
 exit: {map: overworld, entrance: elf_webwood}
 ambient:
 - kind: flame

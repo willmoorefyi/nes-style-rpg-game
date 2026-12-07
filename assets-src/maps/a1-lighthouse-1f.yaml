@@ -46,7 +46,7 @@ ground: |
   WWWWWWWWWWWW------------WWWWWWWWWWWW
   WWWWWWWWWWWW------------WWWWWWWWWWWW
   WWWWWWWWWWWW------------WWWWWWWWWWWW
-  WWWWWWWWWWFFFFFFF--FFFFFFFWWWWWWWWWW
+  WWWWWWWWWWFFWWWWW--WWWWWFFWWWWWWWWWW
   WWFFFFFFWWFFFFFFF--FFFFFFFWWFFFFFFWW
   WWFFFFFFWW----------------WWFFFFFFWW
   WW------WW--------------%-WW------WW
@@ -82,6 +82,7 @@ objects:
   x: 3
   y: 21
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrels_0_0]
@@ -102,6 +103,7 @@ objects:
   - [ar_barrel_tipped_0_0]
   x: 23
   y: 24
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
@@ -152,6 +154,8 @@ no_unreachable_walkable:
   reach_roots: [from_2f, from_cove]
 canSave: true
 exit: {map: overworld, entrance: a1_lighthouse}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 16
   y: 13

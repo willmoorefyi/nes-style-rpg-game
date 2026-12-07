@@ -9,7 +9,7 @@ art:
   chunk: 16
   below: [assets/maps/ai/elf-webwood-b1/below_0_0.png, assets/maps/ai/elf-webwood-b1/below_0_1.png, assets/maps/ai/elf-webwood-b1/below_0_2.png, assets/maps/ai/elf-webwood-b1/below_1_0.png, assets/maps/ai/elf-webwood-b1/below_1_1.png,
     assets/maps/ai/elf-webwood-b1/below_1_2.png]
-  above: [null, assets/maps/ai/elf-webwood-b1/above_0_1.png, null, assets/maps/ai/elf-webwood-b1/above_1_0.png, assets/maps/ai/elf-webwood-b1/above_1_1.png, null]
+  above: [null, assets/maps/ai/elf-webwood-b1/above_0_1.png, null, null, assets/maps/ai/elf-webwood-b1/above_1_1.png, null]
   patches: {cs07_web_hollow: assets/maps/ai/elf-webwood-b1/patch_cs07_web_hollow.png, cs07_web_nest: assets/maps/ai/elf-webwood-b1/patch_cs07_web_nest.png, cs07_web_hollow_face: assets/maps/ai/elf-webwood-b1/patch_cs07_web_hollow_face.png}
 entrances:
   arrival: [18, 3]
@@ -28,7 +28,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8,
   8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -137,13 +137,22 @@ inspect:
   text: [A tunnel bored by roots runs west into the dark., 'Bones lie in it, still in woodcutters'' boots.']
 - x: 15
   y: 18
-  text: ['A nest of silk and small bones, wider than a cart.', Scraps of a woodcutter's coat are woven into it.]
+  text: &id005 ['A nest of silk and small bones, wider than a cart.', Scraps of a woodcutter's coat are woven into it.]
 - x: 30
   y: 9
   text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
 - x: 22
   y: 17
   text: ['A long bundle of web hangs from a branch, the size of a man.', You do not open it.]
+- x: 15
+  y: 17
+  text: *id005
+- x: 16
+  y: 17
+  text: *id005
+- x: 16
+  y: 18
+  text: *id005
 exit: {map: overworld, entrance: elf_webwood}
 ambient:
 - kind: flame

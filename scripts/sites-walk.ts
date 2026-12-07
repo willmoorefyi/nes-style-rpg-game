@@ -19,6 +19,7 @@ import { SITE_FLAG } from '../src/core/GameFlags.js';
 import { loadSiteRepo, solverInput, type SiteRepo } from '../src/sites/siteLoad.js';
 import { siteRoute, type RouteStep } from '../src/sites/siteRoute.js';
 import type { MapData, SiteData } from '../src/types/index.js';
+import { StateDiff } from './sitesWalkState.js';
 import { castExit, loadSlot1, now, openBrowser, ready, saveSlot1, settle, tap, title, until, walkBoosts, type FieldNow, type Page } from './sitesWalkBrowser.js';
 
 const args = process.argv.slice(2);
@@ -158,10 +159,12 @@ async function walkSite(page: Page, base: string, repo: SiteRepo, site: SiteData
   s = await until(page, (n) => n.map === route.start.map && n.cell?.x === route.start.x && n.cell?.y === route.start.y, 8000);
   if (s.map !== route.start.map) throw new WalkError(`the door did not lead to ${route.start.map}`);
   let mechanics = 0;
+  const diff = new StateDiff(site.maps.map((m) => m.id), siteFlags(await now(page)));   // CS-2 fix: L4 in play
   for (const step of route.toBoss) {
-    await play(page, step, repo, site);
+    await diff.play(page, step.to.flags, () => play(page, step, repo, site));
     if (step.act.kind === 'use') { mechanics++; await shot(page, site.id, `0${mechanics}_mechanic`); }
   }
+  if (diff.same.length) throw new WalkError(`flag-driven props unchanged on screen when their flag was set: ${diff.same.join('; ')}`);
   await shot(page, site.id, '10_boss_beaten');
   const inside = await now(page);
   await saveSlot1(page);
@@ -199,7 +202,8 @@ async function walkSite(page: Page, base: string, repo: SiteRepo, site: SiteData
   await shot(page, site.id, '13_exit');
   log(`  ${site.id}: ${scenario}; in at ${d.map}:${d.entrance}; ${route.toBoss.length} steps to the boss (${mechanics} levers pulled); `
     + `save/load at ${inside.map} (${inside.cell?.x},${inside.cell?.y}); ${route.toExit.length} steps out to ${exitT.targetMap}; `
-    + `EXIT from ${inAgain.map} -> ${exitTo.map}:${exitTo.entrance}`);
+    + `EXIT from ${inAgain.map} -> ${exitTo.map}:${exitTo.entrance}; state diff: ${diff.changed} props changed`
+    + (diff.unseen.length ? `, ${diff.unseen.length} off screen (${diff.unseen.join('; ')})` : ''));
   return 'OK';
 }
 

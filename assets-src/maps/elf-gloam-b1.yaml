@@ -35,7 +35,7 @@ materials:
     from: water_calm
     shade: 0.6
 ground: |
-  WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWWWWW
   WW------------------------------WWWWWWWWWWWWWWWW
   WW-----------------------------+WWWWWWWWWWWWWWWW
@@ -48,7 +48,7 @@ ground: |
   WWWWWWW--------------------------------------WWW
   WWWWWWW--------------------------------------WWW
   WWWWWWW-%------------------------------------WWW
-  WWWWWWWWWWW---WWWWWWWWWWWWFFFFFFFFFFFFFF--FFFWWW
+  WWWWWWWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
   WWWWWWWWWFF---FFFFWWWWWWWWFFFFFFFFFFFFFF--FFFWWW
   WWWWWWWWWFF---FFFFWWWWWWWW-------------------WWW
   WWWWWWWWW---------WWWWWWWW-------------------WWW
@@ -89,18 +89,21 @@ objects:
   x: 10
   y: 9
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_small_0_0]
   x: 16
   y: 9
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_small_0_0]
   x: 22
   y: 9
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_great_0_0, cs2_shaft_great_0_1]
@@ -108,31 +111,37 @@ objects:
   x: 29
   y: 9
   walkable_rows: [0, 1]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 4
   y: 2
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 9
   y: 2
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 14
   y: 2
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 19
   y: 2
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 24
   y: 2
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_marker_0_0]
@@ -186,31 +195,37 @@ objects:
   - [cs2_guano_heap_0_0]
   x: 43
   y: 12
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_guano_heap_0_0]
   x: 27
   y: 18
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_guano_heap_0_0]
   x: 16
   y: 20
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 9
   y: 17
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 17
   y: 31
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skeleton_slumped_0_0]
   x: 14
   y: 30
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_stalagmite_0_0]
@@ -284,6 +299,8 @@ no_unreachable_walkable:
   reach_roots: [g_throat]
 canSave: true
 exit: {map: overworld, entrance: elf_gloam}
+face_phase: band_top
+edge_blend: true
 noWander:
 - [26, 15]
 - [27, 15]

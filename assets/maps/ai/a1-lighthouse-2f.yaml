@@ -82,7 +82,10 @@ inspect:
   text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 - x: 30
   y: 9
-  text: ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+  text: &id001 ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+- x: 31
+  y: 9
+  text: *id001
 exit: {map: overworld, entrance: a1_lighthouse}
 ambient:
 - kind: flame

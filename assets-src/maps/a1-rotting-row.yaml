@@ -74,6 +74,7 @@ objects:
   x: 4
   y: 9
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_false_wall_cracked_0_0]
@@ -120,16 +121,19 @@ objects:
   - [bed_long_bottom]
   x: 29
   y: 18
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrel_tipped_0_0]
   x: 4
   y: 17
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrel_tipped_0_0]
   x: 8
   y: 17
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrels_0_0]
@@ -159,6 +163,7 @@ objects:
   - [ar_skeleton_slumped_0_0]
   x: 3
   y: 12
+  behind_rows: 0
 npcs:
 - id: cs02_chest_kitchen
   sprite: chest
@@ -202,6 +207,8 @@ no_unreachable_walkable:
   reach_roots: [from_b1]
 canSave: true
 exit: {map: pravoka, entrance: pravoka_row}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 13
   y: 4
@@ -251,7 +258,10 @@ inspect:
   text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
 - x: 28
   y: 17
-  text: ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+  text: &id001 ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+- x: 29
+  y: 17
+  text: *id001
 patches:
 - id: cs02_false_wall
   flag: CS02_FALSE_WALL

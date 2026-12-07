@@ -9,7 +9,7 @@ art:
   chunk: 16
   below: [assets/maps/ai/elf-moonwell-b1/below_0_0.png, assets/maps/ai/elf-moonwell-b1/below_0_1.png, assets/maps/ai/elf-moonwell-b1/below_0_2.png, assets/maps/ai/elf-moonwell-b1/below_1_0.png, assets/maps/ai/elf-moonwell-b1/below_1_1.png,
     assets/maps/ai/elf-moonwell-b1/below_1_2.png]
-  above: [assets/maps/ai/elf-moonwell-b1/above_0_0.png, null, assets/maps/ai/elf-moonwell-b1/above_0_2.png, null, assets/maps/ai/elf-moonwell-b1/above_1_1.png, null]
+  above: [assets/maps/ai/elf-moonwell-b1/above_0_0.png, null, assets/maps/ai/elf-moonwell-b1/above_0_2.png, null, null, null]
 entrances:
   arrival: [16, 4]
   island: [16, 20]
@@ -26,7 +26,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 8, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11,
   11, 11, 11, 11, 11, 11, 11, 8, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11,
   11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 8, 1, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1,
+  8, 1, 1, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 8, 1, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11,
   11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
@@ -102,7 +102,16 @@ inspect:
   text: ['Moss grows thick round the pool, starred with small white flowers.', 'Footprints have worn a ring in it, round and round the water.']
 - x: 17
   y: 22
-  text: [A pool that glows like moonlight., Its water is cold and sweet. Your heart slows as you drink.]
+  text: &id001 [A pool that glows like moonlight., Its water is cold and sweet. Your heart slows as you drink.]
+- x: 17
+  y: 21
+  text: *id001
+- x: 18
+  y: 21
+  text: *id001
+- x: 18
+  y: 22
+  text: *id001
 exit: {map: overworld, entrance: elf_moonwell}
 ambient:
 - kind: flame

@@ -108,7 +108,8 @@ def build() -> tuple[bytes, str]:
     r = recipe()
     recs = r.get("pieces") or {}
     tol = int(r.get("key_tol", 48))
-    from_sheets = SH.sheet_pieces(r, SRC, cells_of, HERE / "approved")
+    walls = {n: im for n, (im, _) in SH.textures(r, SRC).items()}
+    from_sheets = SH.sheet_pieces(r, SRC, cells_of, HERE / "approved", walls)
     names = sorted(set(PIECES) | {n for n in RENDER_ONLY if n in recs or n in from_sheets})
     pieces = {n: from_sheets[n] if n in from_sheets else piece(n, recs.get(n), tol) for n in names}
     x, y, shelf_h, place = 0, 0, 0, {}
@@ -154,7 +155,6 @@ def build() -> tuple[bytes, str]:
 
 
 def check(_meta: dict | None = None) -> str | None:
-    """The style-lock check (selftest: backend offline / user): None when the sheet rebuilds byte for byte."""
     try:
         png, meta = build()
     except SystemExit as e:

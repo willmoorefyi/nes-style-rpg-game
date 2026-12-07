@@ -87,7 +87,7 @@ scriptedEncounters:
 inspect:
 - x: 17
   y: 19
-  text: ['A black stone altar, ringed with candle stubs and old wax.', 'Signs are scratched round its base. You cannot read them, and are glad.']
+  text: &id001 ['A black stone altar, ringed with candle stubs and old wax.', 'Signs are scratched round its base. You cannot read them, and are glad.']
 - x: 5
   y: 4
   text: ['Crates of rotten cloth, branded with the merchant''s mark.', 'The fever came in with the cloth, the town says.']
@@ -106,6 +106,9 @@ inspect:
 - x: 30
   y: 6
   text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 18
+  y: 19
+  text: *id001
 exit: {map: pravoka, entrance: pravoka_row}
 ambient:
 - kind: flame

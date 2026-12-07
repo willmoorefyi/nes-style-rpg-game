@@ -72,6 +72,7 @@ objects:
   x: 17
   y: 23
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_beacon_lamp_unlit_0_0]
@@ -129,18 +130,20 @@ battleBackgrounds: {default: temple}
 no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: a1_lighthouse}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 17
   y: 14
-  text:
+  text: &id001
   - condition: CS03_BEACON
     text: [The beacon roars in its cage. Its light runs out over the Aldi to the islet below., 'On the shore, a causeway of old stones has risen
         out of the shallows.']
   - text: ['The great brazier is cold, its oil pipe stopped with a wooden plug.', 'Pull the plug and light it?']
   setFlag: CS03_BEACON
   once: true
-  onText: ['You pull the plug. Oil gushes into the brazier, and the beacon catches with a roar.', 'Far below, the sea draws back from a line of
-      old stones: a causeway to the islet.']
+  onText: &id002 ['You pull the plug. Oil gushes into the brazier, and the beacon catches with a roar.', 'Far below, the sea draws back from a
+      line of old stones: a causeway to the islet.']
 - x: 21
   y: 14
   text: ['The keeper''s log lies open on its stand. The last line reads: "Pulled the plug, lit the beacon."', '"The old road showed by the islet
@@ -152,6 +155,12 @@ inspect:
 - x: 27
   y: 7
   text: ['Scratched in the window frame: "When the light burns, the old road rises."', 'Under it, in another hand: "So does the tide. Don''t dawdle."']
+- x: 17
+  y: 13
+  text: *id001
+  setFlag: CS03_BEACON
+  once: true
+  onText: *id002
 patches:
 - id: cs03_beacon_fire
   flag: CS03_BEACON

@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from common import Room  # noqa: E402
+from sites import site_rules as RULES  # noqa: E402
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
@@ -145,7 +146,8 @@ class SiteFloor(Room):
             faces = []
             for x, y in p["cells"]:
                 for k in (1, 2):
-                    if y - k < 0 or opened[y - k][x] != "W":
+                    # CS-2 fix (L17): a face keeps a wall top directly above it
+                    if y - k - 1 < 0 or opened[y - k][x] != "W" or opened[y - k - 1][x] != "W":
                         break
                     faces.append([x, y - k])
             if faces:
@@ -171,6 +173,7 @@ class SiteFloor(Room):
                     if part and j >= (o.get("above_rows") or 0) and o.get("block") is not False:
                         taken.add((o["x"] + i, o["y"] + j))
         walk = lambda x, y: self.g.inside(x, y) and self.g[x, y] in FLOORS and (x, y) not in taken  # noqa: E731
+        self._walk = walk
         out, skipped = [], []
         for o in self.objects:
             kind = prop_kind(o)
@@ -198,11 +201,15 @@ class SiteFloor(Room):
         quiet = {"encounterChance": CHANCE if table else 0, **({"encounters": table} if table else {}),
                  "battleBackgrounds": {"default": backdrop},
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
-        doc = {"exit": self.exit, **(extra or {})}
+        doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": True, **(extra or {})}   # L18, L19
+        RULES.fix_faces(self.g)                                                  # CS-2 fix: L17
         self.patches = [p for p in self.patches if not p["id"].endswith("_face")]
+        RULES.poses(self.objects + [o for p in self.patches for o in p.get("objects") or []], self.id)   # L14
+        RULES.solid_states(self.objects, self.patches)                           # L15
         self.patches += self.opening_faces()
         props, skipped = self.prop_looks()
         self.inspect = self.inspect + props
+        self.inspect += RULES.spread_looks(self.objects, self.inspect, self._walk)   # L16
         if skipped:
             print(f"{self.id}: interactive props without a walkable neighbour (no default inspect): {skipped}")
         for k, v in (("inspect", self.inspect), ("patches", self.patches), ("sequences", self.sequences),

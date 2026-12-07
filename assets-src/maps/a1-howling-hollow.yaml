@@ -79,31 +79,37 @@ objects:
   - [ar_bone_pile_0_0]
   x: 18
   y: 30
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 29
   y: 31
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 8
   y: 25
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 25
   y: 14
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 40
   y: 12
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 21
   y: 16
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_hanging_bones_0_0]
@@ -137,6 +143,7 @@ objects:
   - [ar_skeleton_slumped_0_0]
   x: 44
   y: 9
+  behind_rows: 0
 npcs:
 - id: cs04_chest_west_run
   sprite: chest
@@ -181,6 +188,8 @@ no_unreachable_walkable:
   reach_roots: [ledge]
 canSave: true
 exit: {map: overworld, entrance: a1_hollow}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 18
   y: 9

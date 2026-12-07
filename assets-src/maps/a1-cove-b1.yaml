@@ -49,7 +49,7 @@ ground: |
   WWWW----------WWWWWWWWWWWWWWWW----------WWWW
   WWWW-%--------WWWWWWWWWWWWWWWWWWWWW--WWWWWWW
   WWWW----------FFFFFFFFFFFFFFFFFFFFF--FFFWWWW
-  WWWWFFFF--FFFFFFFFFFFFFFFFFFFFFFFFF--FFFWWWW
+  WWWWWWWW--WWWWFFFFFFFFFFFFFFFFFFFFF--FFFWWWW
   WWWW------------------------------------WWWW
   WWWW--%---------------------------------WWWW
   WWWW-----------------------%------------WWWW
@@ -88,6 +88,7 @@ objects:
   x: 36
   y: 25
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_smuggler_crates_0_0]
@@ -103,6 +104,7 @@ objects:
   - [cs1_fishing_net_coil_0_0]
   x: 31
   y: 5
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_stalagmite_0_0]
@@ -172,6 +174,8 @@ no_unreachable_walkable:
   reach_roots: [fallen_stair, from_b2]
 canSave: true
 exit: {map: overworld, entrance: a1_cove}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 8
   y: 4
@@ -186,12 +190,15 @@ inspect:
       roof.]
 - x: 34
   y: 3
-  text: [Steps climb to a cave mouth. Daylight and the cries of gulls come down them., 'The islet offshore, you guess, below the tower.']
+  text: &id001 [Steps climb to a cave mouth. Daylight and the cries of gulls come down them., 'The islet offshore, you guess, below the tower.']
 - x: 10
   y: 6
   text: [Crates stacked high and lashed with rope., 'They are nailed shut, and too heavy to shift.']
 - x: 11
   y: 6
   text: ['A small keg, its bung hammered in tight.', It smells strongly of rum.]
+- x: 35
+  y: 3
+  text: *id001
 ambient:
 - {kind: flame, prop: wall_torch, x: 32, y: 2}

@@ -20,6 +20,11 @@ PAIRS = {"lamp_stand_full": "lamp_stand_taken", "lamp_seam_closed": "lamp_seam_o
          "brood_web_whole": "brood_web_burned", "elven_sconce_cold": "elven_sconce_lit"}
 # floor props drawn high in their box: set on the cell's foot (2 px margin), as the house cutter's bottom alignment
 FOOT = {"barrow_mound", "brood_nest", "woodcutter_tent", "guano_heap"}
+# CS-2 fix (L13): secret doors drawn on the real wall: OFF piece -> (ON piece, the wall-face texture they sit on). The
+# ON becomes an overlay of only its doorway (the pixels that differ from the OFF), the OFF only the doorway's seam (its
+# outline, in the wall texture's darkest colour), so the map's own wall face shows through at its own texture phase
+SECRET = {"lamp_seam_closed": ("lamp_seam_open", "barrow_wall_face")}
+KEY_TOL = 60     # ChatGPT's anti-aliased magenta fringe: within this of (255, 0, 255) on every channel is background
 NEAR = 40        # max per-channel difference that counts as "the same pixel, redrawn" (5 steps of 15-bit)
 SHIFT = 4        # the realignment search, native px
 
@@ -71,7 +76,7 @@ def label8(fg: np.ndarray) -> tuple[np.ndarray, int]:
 
 def assign(rgb: np.ndarray, boxes: list[dict]) -> dict[int, np.ndarray]:
     """Box number -> the mask of the blobs that overlap it most (blobs touching no box are dropped)."""
-    fg = ~np.all(rgb.astype(np.int32) == KEY, axis=2)
+    fg = ~np.all(np.abs(rgb.astype(np.int32) - KEY) <= KEY_TOL, axis=2)     # CS-2 fix: the fringe is background
     lab, n = label8(fg)
     inbox = np.zeros(rgb.shape[:2], np.int32)
     for b in boxes:
@@ -156,7 +161,27 @@ def cs1_piece(name: str, approved) -> np.ndarray:
     return sheet[y * T:(y + ch) * T, x * T:(x + cw) * T].copy()
 
 
-def sheet_pieces(recipe: dict, src, cells_of, approved) -> dict[str, tuple[np.ndarray, dict]]:
+def secret(off: np.ndarray, on: np.ndarray, wall: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """L13: (the seam overlay, the doorway overlay) of a secret door whose OFF / ON renders are `off` / `on` (aligned)."""
+    door = (off[..., 3] > 0) != (on[..., 3] > 0)
+    door |= (on[..., 3] > 0) & np.any(np.abs(off[..., :3].astype(int) - on[..., :3]) > NEAR, axis=-1)
+    opened = np.zeros_like(on)
+    opened[door] = on[door]
+    p = np.pad(door, 1)
+    inner = p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+    rows = np.nonzero(door.any(1))[0]
+    edge = door & ~inner
+    if len(rows):
+        edge[rows.max()] = False                      # no seam along the floor
+    flat = wall.reshape(-1, 3)
+    dark = flat[np.argmin(flat.astype(int).sum(1))]
+    seam = np.zeros_like(off)
+    seam[edge, :3] = dark
+    seam[edge, 3] = 255
+    return seam, opened
+
+
+def sheet_pieces(recipe: dict, src, cells_of, approved, walls: dict | None = None) -> dict[str, tuple[np.ndarray, dict]]:
     """Every piece the recipe's sheets hold: name -> (RGBA at native size, its record), the pairs realigned."""
     import hashlib
     import io
@@ -203,6 +228,11 @@ def sheet_pieces(recipe: dict, src, cells_of, approved) -> dict[str, tuple[np.nd
             arr, share, shift = realign(out[off][0], out[on][0])
             out[on] = (arr, {**out[on][1], "pair": off.lstrip("_").replace("cs1_", "cs1 "),
                              "changed": round(share, 4), "shift": list(shift)})
+    for off, (on, wall) in SECRET.items():
+        if off in out and on in out and walls and wall in walls:
+            seam, opened = secret(out[off][0], out[on][0], walls[wall])
+            out[off] = (seam, {**out[off][1], "method": out[off][1]["method"] + f"; a secret door: its seam only, on {wall}"})
+            out[on] = (opened, {**out[on][1], "method": out[on][1]["method"] + f"; a secret door: its doorway only, on {wall}"})
     return out
 
 

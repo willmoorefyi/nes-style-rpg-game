@@ -47,7 +47,7 @@ ground: |
   WWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
   WWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
   WWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
-  WWWFFFFFFFFFFFFFF--FFFFFFFFFFFFFFFFFFWWW
+  WWWFFFFFFFFFWWWWW--WWWWWFFFFFFFFFFFFFWWW
   WWWFFFFFFFFFFFFFF--FFFFFFFFFFFFFFFFFFWWW
   WWW----------------------------------WWW
   WWW------------------------------%---WWW
@@ -100,6 +100,7 @@ objects:
   - [cs1_fishing_net_coil_0_0]
   x: 24
   y: 24
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
@@ -110,6 +111,7 @@ objects:
   - [ar_barrel_tipped_0_0]
   x: 22
   y: 23
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
@@ -163,6 +165,8 @@ no_unreachable_walkable:
   reach_roots: [south_bank]
 canSave: true
 exit: {map: overworld, entrance: a1_cove}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 17
   y: 16

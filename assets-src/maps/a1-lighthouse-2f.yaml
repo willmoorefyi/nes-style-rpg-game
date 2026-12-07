@@ -54,7 +54,7 @@ ground: |
   WW------WW----------------WW------WW
   WW-%----WW----------------WW------WW
   WW------WW----------------WW------WW
-  WWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWW
   WWWWWWWWWWWWW----------WWWWWWWWWWWWW
   WWWWWWWWWWWWW----------WWWWWWWWWWWWW
@@ -73,6 +73,7 @@ objects:
   x: 17
   y: 24
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
@@ -86,11 +87,13 @@ objects:
   - [ar_barrel_tipped_0_0]
   x: 3
   y: 10
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrel_tipped_0_0]
   x: 5
   y: 10
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bookshelf_ruined_0_0, ar_bookshelf_ruined_0_1]
@@ -146,6 +149,8 @@ no_unreachable_walkable:
   reach_roots: [from_3f]
 canSave: true
 exit: {map: overworld, entrance: a1_lighthouse}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 34
   y: 14
@@ -165,7 +170,10 @@ inspect:
   text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 - x: 30
   y: 9
-  text: ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+  text: &id001 ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+- x: 31
+  y: 9
+  text: *id001
 ambient:
 - {kind: flame, prop: wall_torch, x: 12, y: 6}
 - {kind: flame, prop: wall_torch, x: 23, y: 6}

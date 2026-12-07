@@ -39,16 +39,16 @@ ground: |
   WWWWWWWWFFFFFW-------FFFFFFF-----FWW
   WWWWWWWWFFFFFW-------FFFFFFF------WW
   WWWWWWWW-----W--------------------WW
-  WWWWWWWW-----FF------WWWWWWW------WW
-  WWWWWWWW-----FFF--FWWWWWWWWW-%----WW
+  WWWWWWWW-----FW------WWWWWWW------WW
+  WWWWWWWW-----FFW--WWWWWWWWWW-%----WW
   WWWWWWWW-%---------WWWWWWWWW------WW
-  WWWWWWWWW----FFFF--WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWFFFFF--WWWWWWWWWWWWWWWWW
+  WWWWWWWWW----WWWW--WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWFFFF--WWWWWWWWWWWWWWWWW
   WWWWWWWWWWWW-------WWWWWWWWWWWWWWWWW
   WWWWWWFFFFFF-%-----FFFFFFFFFFFFWWWWW
-  WWWWWWFFFFFFFFFFF--FFFFFFFFFFFFWWWWW
+  WWWWWWFFFFFFWWWWW--FFFFFFFFFFFFWWWWW
   WWWWWF--------------%----------FWWWW
-  WWWWWF------------------------FFWWWW
+  WWWWWF------------------------WFWWWW
   WWWWW≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWW
   WWWWW≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWW
   WWWWW≈≈≈≈≈≈≈------------≈≈≈≈≈≈≈≈WWWW
@@ -79,6 +79,7 @@ objects:
   - [cs2_moon_pool_1_0, cs2_moon_pool_1_1]
   x: 17
   y: 21
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_crystal_cluster_0_0]
@@ -118,11 +119,13 @@ objects:
   - [ar_mushrooms_glow_0_0]
   x: 12
   y: 22
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
   x: 22
   y: 20
+  behind_rows: 0
 npcs:
 - id: cs06_chest_drip_grotto
   sprite: chest
@@ -171,6 +174,8 @@ no_unreachable_walkable:
   reach_roots: [island]
 canSave: true
 exit: {map: overworld, entrance: elf_moonwell}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 15
   y: 17
@@ -191,7 +196,16 @@ inspect:
   text: ['Moss grows thick round the pool, starred with small white flowers.', 'Footprints have worn a ring in it, round and round the water.']
 - x: 17
   y: 22
-  text: [A pool that glows like moonlight., Its water is cold and sweet. Your heart slows as you drink.]
+  text: &id001 [A pool that glows like moonlight., Its water is cold and sweet. Your heart slows as you drink.]
+- x: 17
+  y: 21
+  text: *id001
+- x: 18
+  y: 21
+  text: *id001
+- x: 18
+  y: 22
+  text: *id001
 scriptedEncounters:
 - x: 16
   y: 18

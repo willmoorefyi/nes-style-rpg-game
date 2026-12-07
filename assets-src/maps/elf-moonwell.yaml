@@ -35,7 +35,7 @@ materials:
   water:
     from: water_calm
 ground: |
-  WWWWWWWWWWWWWWWWWWFFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWFF-------------------FFWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWW-----------------------WWWWWWWWWWWWW
@@ -58,12 +58,12 @@ ground: |
   WWWWWWWWWWWWWW-----------__-----------WWWWWWWWWWWWWW
   WWWWWWWWWWWWWW-----------__-----------WWWWWWWWWWWWWW
   WWWWWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈≈__≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWW
+  WWWWWWWWWWWWWW-----------__---WW------WWWWWWWWWWWWWW
   WWWWWWWWWWWWWW-----------__---FF------WWWWWWWWWWWWWW
-  WWWWWWWWWWWWWW-----------__---FF------WWWWWWWWWWWWWW
-  WWWWWWWWWWWWWW----FF-----__-----------WWWWWWWWWWWWWW
+  WWWWWWWWWWWWWW----WW-----__-----------WWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWW--FF-----__---------%-WWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWW---------__-------WWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWFFFF_____FFFFWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWW_____WWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWFFFF_____FFFFWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWFF-------------WWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWFF-----------%-WWWWWWWWWWWWWWWWWWWWW
@@ -120,30 +120,35 @@ objects:
   x: 30
   y: 4
   block: false
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_moonstep_plain_0_0]
   x: 31
   y: 8
   block: false
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_moonstep_plain_0_0]
   x: 20
   y: 8
   block: false
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_moonstep_plain_0_0]
   x: 34
   y: 5
   block: false
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_moonstep_plain_0_0]
   x: 22
   y: 4
   block: false
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_sunstone_0_0]
@@ -158,6 +163,7 @@ objects:
   x: 25
   y: 5
   block: false
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_ruin_column_rune_0_0]
@@ -176,6 +182,7 @@ objects:
   - [cs2_fallen_watchstone_0_0, cs2_fallen_watchstone_0_1]
   x: 41
   y: 12
+  behind_rows: 0
 - type: deco
   parts:
   - [cs2_birch_tree_0_0]
@@ -216,16 +223,19 @@ objects:
   - [ar_mushrooms_glow_0_0]
   x: 18
   y: 20
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
   x: 33
   y: 26
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
   x: 27
   y: 32
+  behind_rows: 0
 npcs:
 - id: cs06_chest_shrine
   sprite: chest
@@ -270,48 +280,50 @@ battleBackgrounds: {default: forest}
 no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: elf_moonwell}
+face_phase: band_top
+edge_blend: true
 inspect:
 - x: 30
   y: 3
-  text:
+  text: &id001
   - condition: CS06_WELL
     text: ['The carving glows with a still, white light.']
   - text: ['A standing stone carved with an empty ring: the moon''s dark.', 'A flat stone lies at its foot, worn hollow by feet.']
 - x: 32
   y: 7
-  text:
+  text: &id002
   - condition: CS06_WELL
     text: ['The carving glows with a still, white light.']
   - text: [A standing stone carved with a thin crescent moon., 'A flat stone lies at its foot, worn hollow by feet.']
 - x: 19
   y: 7
-  text:
+  text: &id003
   - condition: CS06_WELL
     text: ['The carving glows with a still, white light.']
   - text: ['A standing stone carved with a half moon, its right side lit.', 'A flat stone lies at its foot, worn hollow by feet.']
 - x: 35
   y: 5
-  text:
+  text: &id004
   - condition: CS06_WELL
     text: ['The carving glows with a still, white light.']
   - text: ['A standing stone carved with a gibbous moon, nearly round.', 'A flat stone lies at its foot, worn hollow by feet.']
 - x: 22
   y: 3
-  text:
+  text: &id005
   - condition: CS06_WELL
     text: ['The carving glows with a still, white light.']
   - text: ['A standing stone carved with a full moon, a filled disc.', 'A flat stone lies at its foot, worn hollow by feet.']
 - x: 17
   y: 5
-  text: ['This stone bears a sun, not a moon.', 'No flat stone lies at its foot, and the grass round it grows wild.']
+  text: &id006 ['This stone bears a sun, not a moon.', 'No flat stone lies at its foot, and the grass round it grows wild.']
 - x: 28
   y: 8
   text: ['A lintel stone stands at the ring''s gap, carved with a line of moons from dark to full.', 'Under them, in worn letters: "Walk as the
       Lady walks."']
 - x: 9
   y: 13
-  text: ['An old tablet of the grove circle. Five moons are carved across it: the dark moon, a thin crescent, the half, the gibbous, the full.',
-    'Beneath: "From her dark to her fullness the Lady walks, and the well wakes to her steps."']
+  text: &id007 ['An old tablet of the grove circle. Five moons are carved across it: the dark moon, a thin crescent, the half, the gibbous, the
+      full.', 'Beneath: "From her dark to her fullness the Lady walks, and the well wakes to her steps."']
 - x: 13
   y: 12
   text: ['Moss-grown seats circle the tablet. Twelve of them, and one more set apart.', 'The grove circle met here, and their eldest sat alone.']
@@ -333,7 +345,31 @@ inspect:
   text: [A stone well brimming with still water., 'A full moon shines in it, though the sky above is not night.']
 - x: 41
   y: 12
-  text: ['A standing stone lies toppled in the grass, its moon carving turned to the sky.', Its foot is cracked clean through.]
+  text: &id008 ['A standing stone lies toppled in the grass, its moon carving turned to the sky.', Its foot is cracked clean through.]
+- x: 30
+  y: 2
+  text: *id001
+- x: 32
+  y: 6
+  text: *id002
+- x: 19
+  y: 6
+  text: *id003
+- x: 35
+  y: 4
+  text: *id004
+- x: 22
+  y: 2
+  text: *id005
+- x: 17
+  y: 4
+  text: *id006
+- x: 10
+  y: 13
+  text: *id007
+- x: 42
+  y: 12
+  text: *id008
 patches:
 - id: cs06_stone_0
   flag: CS06_WELL
@@ -422,6 +458,7 @@ patches:
     x: 30
     y: 4
     block: false
+    behind_rows: 0
 - id: cs06_step_1
   flag: CS06_WELL
   ground: '-'
@@ -434,6 +471,7 @@ patches:
     x: 31
     y: 8
     block: false
+    behind_rows: 0
 - id: cs06_step_2
   flag: CS06_WELL
   ground: '-'
@@ -446,6 +484,7 @@ patches:
     x: 20
     y: 8
     block: false
+    behind_rows: 0
 - id: cs06_step_3
   flag: CS06_WELL
   ground: '-'
@@ -458,6 +497,7 @@ patches:
     x: 34
     y: 5
     block: false
+    behind_rows: 0
 - id: cs06_step_4
   flag: CS06_WELL
   ground: '-'
@@ -470,6 +510,7 @@ patches:
     x: 22
     y: 4
     block: false
+    behind_rows: 0
 - id: cs06_well_open
   flag: CS06_WELL
   ground: '-'
@@ -486,6 +527,7 @@ patches:
     x: 25
     y: 5
     block: false
+    behind_rows: 0
 sequences:
 - id: cs06_moon_walk
   cells:
@@ -504,7 +546,7 @@ keyItemGates:
   y: 5
   requiredFlag: CS06_WELL
   permanent: false
-  message: &id001
+  message: &id009
   - condition: CS06_WELL
     text: [The water has sunk away. Steps wind down the well's side into the dark.]
   - text: ['A stone well brimming with still water. A full moon shines in it, though the sky above is not night.', The water is too deep and cold
@@ -513,17 +555,17 @@ keyItemGates:
   y: 5
   requiredFlag: CS06_WELL
   permanent: false
-  message: *id001
+  message: *id009
 - x: 25
   y: 6
   requiredFlag: CS06_WELL
   permanent: false
-  message: *id001
+  message: *id009
 - x: 26
   y: 6
   requiredFlag: CS06_WELL
   permanent: false
-  message: *id001
+  message: *id009
 ambient:
 - {kind: flame, prop: mushrooms_glow, x: 18, y: 20}
 - {kind: flame, prop: mushrooms_glow, x: 33, y: 26}

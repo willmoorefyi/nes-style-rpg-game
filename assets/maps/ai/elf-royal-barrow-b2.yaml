@@ -10,7 +10,7 @@ art:
   below: [assets/maps/ai/elf-royal-barrow-b2/below_0_0.png, assets/maps/ai/elf-royal-barrow-b2/below_0_1.png, assets/maps/ai/elf-royal-barrow-b2/below_0_2.png, assets/maps/ai/elf-royal-barrow-b2/below_1_0.png,
     assets/maps/ai/elf-royal-barrow-b2/below_1_1.png, assets/maps/ai/elf-royal-barrow-b2/below_1_2.png, assets/maps/ai/elf-royal-barrow-b2/below_2_0.png, assets/maps/ai/elf-royal-barrow-b2/below_2_1.png,
     assets/maps/ai/elf-royal-barrow-b2/below_2_2.png]
-  above: [null, null, null, assets/maps/ai/elf-royal-barrow-b2/above_1_0.png, assets/maps/ai/elf-royal-barrow-b2/above_1_1.png, null, null, null, null]
+  above: [null, null, null, null, null, null, null, null, null]
   patches: {cs05_seam_vault: assets/maps/ai/elf-royal-barrow-b2/patch_cs05_seam_vault.png, cs05_seam_sleepers: assets/maps/ai/elf-royal-barrow-b2/patch_cs05_seam_sleepers.png}
 entrances:
   arrival: [37, 22]
@@ -28,11 +28,11 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1,
   8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 8, 8, 1, 8, 8,
+  1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 8, 8, 1, 8, 8,
   1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 8, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
@@ -140,52 +140,52 @@ inspect:
   text: ['A harp is carved over this little crypt, and under it a line of verse.', '"Sing them home, and they will sleep."']
 - x: 10
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id002 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 13
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id003 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 16
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id004 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 19
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id005 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 22
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id006 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 25
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id007 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 28
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id008 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 31
   y: 17
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id009 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 10
   y: 22
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id010 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 13
   y: 22
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id011 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 16
   y: 22
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id012 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 19
   y: 22
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id013 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 22
   y: 22
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id014 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 25
   y: 22
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id015 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 28
   y: 22
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id016 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 31
   y: 22
-  text: [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
+  text: &id017 [An elf lies on a moonstone bier under a shroud of silver leaves., 'The face beneath is calm, as if only sleeping.']
 - x: 15
   y: 13
   text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
@@ -209,19 +209,82 @@ inspect:
   text: ['A small silver harp and two urns, left for the dead.', One string of the harp is still taut.]
 - x: 12
   y: 28
-  text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
+  text: &id018 ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
 - x: 16
   y: 28
-  text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
+  text: &id019 ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
 - x: 24
   y: 28
-  text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
+  text: &id020 ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
 - x: 28
   y: 28
-  text: ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
+  text: &id021 ['Niches cut in the wall, each with a shrouded form and a silver cup.', The cups are dry.]
 - x: 3
   y: 19
-  text: ['A moonstone sarcophagus, its lid carved with leaves and a slim crown.', The name on it has been worn smooth by many hands.]
+  text: &id022 ['A moonstone sarcophagus, its lid carved with leaves and a slim crown.', The name on it has been worn smooth by many hands.]
+- x: 10
+  y: 16
+  text: *id002
+- x: 13
+  y: 16
+  text: *id003
+- x: 16
+  y: 16
+  text: *id004
+- x: 19
+  y: 16
+  text: *id005
+- x: 22
+  y: 16
+  text: *id006
+- x: 25
+  y: 16
+  text: *id007
+- x: 28
+  y: 16
+  text: *id008
+- x: 31
+  y: 16
+  text: *id009
+- x: 10
+  y: 21
+  text: *id010
+- x: 13
+  y: 21
+  text: *id011
+- x: 16
+  y: 21
+  text: *id012
+- x: 19
+  y: 21
+  text: *id013
+- x: 22
+  y: 21
+  text: *id014
+- x: 25
+  y: 21
+  text: *id015
+- x: 28
+  y: 21
+  text: *id016
+- x: 31
+  y: 21
+  text: *id017
+- x: 12
+  y: 27
+  text: *id018
+- x: 16
+  y: 27
+  text: *id019
+- x: 24
+  y: 27
+  text: *id020
+- x: 28
+  y: 27
+  text: *id021
+- x: 3
+  y: 18
+  text: *id022
 exit: {map: elfheim, entrance: elfheim_barrow}
 dark: {lightFlag: CS05_LAMP, radius: 4, radiusUnlit: 1, all: true}
 patches:
