@@ -20,7 +20,7 @@ import { loadSiteRepo, solverInput, type SiteRepo } from '../src/sites/siteLoad.
 import { siteRoute, type RouteStep } from '../src/sites/siteRoute.js';
 import type { MapData, SiteData } from '../src/types/index.js';
 import { StateDiff } from './sitesWalkState.js';
-import { castExit, loadSlot1, now, openBrowser, ready, saveSlot1, settle, tap, title, until, walkBoosts, type FieldNow, type Page } from './sitesWalkBrowser.js';
+import { castExit, loadSlot1, now, openBrowser, ready, saveSlot1, settle, settleFlags, tap, title, until, walkBoosts, type FieldNow, type Page } from './sitesWalkBrowser.js';
 
 const args = process.argv.slice(2);
 const opt = (k: string): string | undefined => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -124,6 +124,7 @@ async function play(page: Page, step: RouteStep, repo: SiteRepo, site: SiteData)
     s = (await settle(page)) ?? s;
   }
   const want = step.to;
+  if (!want.flags.every((f) => s.flags.includes(f))) s = await settleFlags(page, want.flags);   // a fight still starting
   const okCell = s.map === want.map && s.cell?.x === want.x && s.cell?.y === want.y;
   const shown = displayFlags(repo, site);
   const okFlags = want.flags.every((f) => s.flags.includes(f))

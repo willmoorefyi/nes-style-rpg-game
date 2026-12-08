@@ -76,11 +76,16 @@ export interface FieldNow {
   dialog: boolean;
 }
 
-/** The field as the game sees it (the hero's grid cell, the scene, the flags, an open dialog). */
+/** The field as the game sees it (the hero's grid cell, the scene, the flags, an open dialog). `dialog` also holds
+ *  while a fight is starting: BattleTrigger awaits the formation's art pages before it pushes the battle, and in that
+ *  gap the field shows no dialog and no battle, only the battle flash (int-cs2: settle returned there, before the
+ *  boss fight, and the walk failed at random on the boss flag). */
 export const now = (page: Page): Promise<FieldNow> => page.evaluate<FieldNow>(`(() => {
   const g = window.__game, sc = g.scenes.currentScene, p = sc && sc.player;
+  const starting = !!(sc && sc.battleFlash && sc.battleFlash.active);
   return { map: g.currentMapId, scene: g.scenes.currentName, cell: p ? { x: p.gridX, y: p.gridY } : null,
-    flags: Object.keys(g.gameFlags.getAll()), dialog: !!(sc && sc.dialogManager && sc.dialogManager.isActive) };
+    flags: Object.keys(g.gameFlags.getAll()),
+    dialog: starting || !!(sc && sc.dialogManager && sc.dialogManager.isActive) };
 })()`);
 
 const sleep = (page: Page, ms: number): Promise<void> => page.waitForTimeout(ms);
@@ -113,6 +118,14 @@ export async function settle(page: Page, ms = 90000): Promise<FieldNow | null> {
     await page.keyboard.press('Enter');
     await sleep(page, 220);
   }
+}
+
+/** After a step whose flags are not set yet: a fight may still be starting (BattleTrigger awaits the formation's art
+ *  pages before it pushes the battle, and the field is free meanwhile). Waits up to 10 s for the flags, a dialog or
+ *  the fight, then pages through it (int-cs2: settle had returned in that gap and the boss flag missed at random). */
+export async function settleFlags(page: Page, flags: string[]): Promise<FieldNow> {
+  const n = await until(page, (m) => m.scene !== 'exploration' || m.dialog || flags.every((f) => m.flags.includes(f)), 10000);
+  return n.scene === 'exploration' && !n.dialog ? n : (await settle(page)) ?? n;
 }
 
 /** Waits for the game to boot to its title screen. */
