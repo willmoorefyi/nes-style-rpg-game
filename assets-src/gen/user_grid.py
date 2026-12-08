@@ -52,7 +52,7 @@ def _reduce(art: np.ndarray, k: int) -> np.ndarray:
 
 
 def decode(path: Path, sha: str, rows: int, sizes: list[tuple[str, tuple[int, int]]], shrink: bool = False,
-           tag: str = "user_grid") -> dict[str, dict]:
+           tag: str = "user_grid", pitch: int | None = None, speck: int = 0) -> dict[str, dict]:
     """{id: {"frame": RGBA footprint image, "pitch", "art_px": [w, h], "index", "shrink"}} for the sheet at path,
     whose figures are `sizes` (id, (cells w, h)) in reading order; raises SystemExit on any defect."""
     data = path.read_bytes()
@@ -61,6 +61,11 @@ def decode(path: Path, sha: str, rows: int, sizes: list[tuple[str, tuple[int, in
     a = np.asarray(Image.open(path).convert("RGB")).astype(np.int32)
     fg = ~np.all(a == KEY, axis=2)
     lab, n = components(fg)
+    if speck:                                          # BDU: drop stray pieces under `speck` px (a 1 px fleck)
+        for i in range(1, n + 1):
+            if (lab == i).sum() < speck:
+                fg &= lab != i
+        lab, n = components(fg)
     if n != len(sizes):
         raise SystemExit(f"{tag}: {path.name} has {n} pieces, its layout {len(sizes)}")
     band = a.shape[0] / rows
@@ -69,7 +74,7 @@ def decode(path: Path, sha: str, rows: int, sizes: list[tuple[str, tuple[int, in
         ys, xs = np.nonzero(lab == i)
         figs.append((int((ys.min() + ys.max()) / 2 // band), int(xs.min()), i, ys, xs))
     figs.sort(key=lambda f: (f[0], f[1]))
-    p = pitch_of(a)
+    p = pitch or pitch_of(a)                            # BDU: a sheet drawn at native size states pitch 1
     out = {}
     for k, ((pid, (cw, ch)), (_, _, i, ys, xs)) in enumerate(zip(sizes, figs)):
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1

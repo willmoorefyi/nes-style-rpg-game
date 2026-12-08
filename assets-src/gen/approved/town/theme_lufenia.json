@@ -392,6 +392,62 @@
     76
    ],
    "approved": "2026-12-06"
+  },
+  "luf_villa_m4": {
+   "source": "user",
+   "pack": "bldg-cornelia-lufenia-v2",
+   "file": "assets-src/gen/user_art/setpieces/bldg-cornelia-lufenia-v2.png",
+   "sha256": "884394bd3a37ba8d814097d6224ef278af82906817c24a0b4d3c1b23dc53ec58",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_villa_m5": {
+   "source": "user",
+   "pack": "bldg-cornelia-lufenia-v2",
+   "file": "assets-src/gen/user_art/setpieces/bldg-cornelia-lufenia-v2.png",
+   "sha256": "884394bd3a37ba8d814097d6224ef278af82906817c24a0b4d3c1b23dc53ec58",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_villa_t4": {
+   "source": "user",
+   "pack": "bldg-cornelia-lufenia-v2",
+   "file": "assets-src/gen/user_art/setpieces/bldg-cornelia-lufenia-v2.png",
+   "sha256": "884394bd3a37ba8d814097d6224ef278af82906817c24a0b4d3c1b23dc53ec58",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_villa_t5": {
+   "source": "user",
+   "pack": "bldg-cornelia-lufenia-v2",
+   "file": "assets-src/gen/user_art/setpieces/bldg-cornelia-lufenia-v2.png",
+   "sha256": "884394bd3a37ba8d814097d6224ef278af82906817c24a0b4d3c1b23dc53ec58",
+   "index": 4,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
   }
  }
 }

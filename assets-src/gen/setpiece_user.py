@@ -33,9 +33,18 @@ PACKS: dict[str, tuple[str, int, list[str]]] = {
                         ['luf_aqueduct', 'luf_forum', 'luf_legionary', 'luf_pylon', 'luf_cupola', 'onr_lantern', 'onr_netrack', 'onr_shells']),
     "sp_melmond_pravoka": ("c0d9292dd905b441a69df7fe152080656c67f88eb0d1d4fe4705bbf276149c4e", 2,
                           ['mel_barricade', 'mel_brazier', 'mel_cross', 'mel_stone', 'pra_stall', 'pra_cargo']),
+    # pass BDU (user ruling 2026-12-08): the buildings with doors, the re-rolled "design fresh" v2 renders through the
+    # Drive exchange (jobs bldg-cornelia-lufenia-v2, bldg-pravoka-v2), drawn at native size (pitch 1)
+    "bldg-cornelia-lufenia-v2": ("884394bd3a37ba8d814097d6224ef278af82906817c24a0b4d3c1b23dc53ec58", 1,
+                                 ['cor_hall', 'luf_villa_m4', 'luf_villa_t4', 'luf_villa_m5', 'luf_villa_t5']),
+    "bldg-pravoka-v2": ("f1de50b52d12f610931d39dcaad87e4bef300fdb9f0e8c88ac6df4dc5feb420a", 1,
+                        ['pra_house_a4', 'pra_house_a5', 'pra_tavern']),
 }
+NATIVE = {"bldg-cornelia-lufenia-v2", "bldg-pravoka-v2"}   # BDU: pitch 1, a 1 px fleck dropped
 PACK_OF = {n: (pack, i) for pack, (_, _, ids) in PACKS.items() for i, n in enumerate(ids)}
 SIZES: dict[str, tuple[int, int]] = {   # piece -> (cells w, h), its footprint in its theme sheet
+    "cor_hall": (4, 4), "luf_villa_m4": (5, 4), "luf_villa_t4": (5, 4), "luf_villa_m5": (5, 5), "luf_villa_t5": (5, 5),
+    "pra_house_a4": (5, 4), "pra_house_a5": (5, 5), "pra_tavern": (5, 4),
     "cor_board": (2, 1),
     "cor_haycart": (2, 2),
     "cor_well": (2, 2),
@@ -86,8 +95,9 @@ def frames() -> dict[str, dict]:
     if _ONCE is None:
         out = {}
         for pack, (sha, rows, ids) in PACKS.items():
-            out.update(UG.decode(ART / f"{pack}.png", sha, rows, [(n, SIZES[n]) for n in ids], shrink=True,
-                                 tag="setpiece_user"))
+            native = pack in NATIVE
+            out.update(UG.decode(ART / f"{pack}.png", sha, rows, [(n, SIZES[n]) for n in ids], shrink=not native,
+                                 tag="setpiece_user", pitch=1 if native else None, speck=24 if native else 0))
         _ONCE = out
     return _ONCE
 
@@ -96,4 +106,4 @@ def record(name: str, f: dict) -> dict:
     pack, _ = PACK_OF[name]
     return {"source": "user", "pack": pack, "file": f"assets-src/gen/user_art/setpieces/{pack}.png",
             "sha256": PACKS[pack][0], "index": f["index"], "pitch": f["pitch"], "shrink": f["shrink"],
-            "art_px": f["art_px"], "approved": APPROVED}
+            "art_px": f["art_px"], "approved": "2026-12-08" if pack in NATIVE else APPROVED}

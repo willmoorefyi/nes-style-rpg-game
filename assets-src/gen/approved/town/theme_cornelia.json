@@ -224,6 +224,20 @@
    ],
    "approved": "2026-12-06"
   },
+  "cor_hall": {
+   "source": "user",
+   "pack": "bldg-cornelia-lufenia-v2",
+   "file": "assets-src/gen/user_art/setpieces/bldg-cornelia-lufenia-v2.png",
+   "sha256": "884394bd3a37ba8d814097d6224ef278af82906817c24a0b4d3c1b23dc53ec58",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    192,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
   "cor_haycart": {
    "source": "user",
    "pack": "sp_cornelia_crescent",
