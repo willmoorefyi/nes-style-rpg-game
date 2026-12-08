@@ -65,45 +65,36 @@ entrances:
 transitions:
 - {x: 14, y: 5, targetMap: a1-rotting-row, targetEntrance: door, effect: door}
 objects:
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: &id001 [1, 3]
   name: house_netmaker
   x: 3
   y: 10
   h: 4
-  storeys: 1
-  roof: pra_tar
-  wall: pra_tar
-  chimney: 1
   enter: {map: pravoka-house-netmaker, entrance: door}
-- type: house
+  prefab: pra_h_netmaker
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: house_chandler
   x: 8
   y: 9
   h: 5
-  storeys: 2
-  roof: pra_tar
-  wall: pra_tar_drift
-  chimney: 3
   enter: {map: pravoka-house-chandler, entrance: door}
-- type: house
+  prefab: pra_h_chandler
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: weapon_shop
   x: 17
   y: 9
   h: 5
-  storeys: 2
-  roof: pra_tar
-  wall: pra_tar_red
-  sign: weapon
   enter: {map: pravoka-weapon-shop, entrance: door}
+  prefab: pra_h_weapon_shop
+  ridge_rows: 1
 - type: prefab
   w: 5
   door: 2
@@ -114,47 +105,36 @@ objects:
   enter: {map: pravoka-house-harbormaster, entrance: door}
   prefab: pra_house_a5
   ridge_rows: 1
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: white_magic
   x: 3
   y: 19
   h: 5
-  storeys: 2
-  roof: pra_tar
-  wall: pra_tar
-  sign: white_magic
   enter: {map: pravoka-white-magic, entrance: door}
-- type: house
+  prefab: pra_h_white_magic
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: black_magic
   x: 8
   y: 19
   h: 5
-  storeys: 2
-  roof: pra_tar
-  wall: pra_tar_red
-  sign: black_magic
-  chimney: 3
   enter: {map: pravoka-black-magic, entrance: door}
-- type: house
+  prefab: pra_h_black_magic
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: item_shop
   x: 17
   y: 20
   h: 4
-  storeys: 1
-  roof: pra_tar
-  wall: pra_tar_drift
-  sign: item
-  chimney: 3
   enter: {map: pravoka-item-shop, entrance: door}
+  prefab: pra_h_item_shop
+  ridge_rows: 1
 - type: prefab
   prefab: inn_pra_tar
   name: inn
@@ -163,34 +143,27 @@ objects:
   w: 4
   h: 5
   door: 2
-  sign: inn
   enter: {map: pravoka-inn, entrance: door}
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: armor_shop
   x: 3
   y: 29
   h: 5
-  storeys: 2
-  roof: pra_tar
-  wall: pra_tar
-  sign: armor
-  chimney: 1
   enter: {map: pravoka-armor-shop, entrance: door}
-- type: house
+  prefab: pra_h_armor_shop
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: [1]
   name: house_loft
   x: 8
   y: 30
   h: 4
-  storeys: 1
-  roof: pra_tar
-  wall: pra_tar
   enter: {map: pravoka-house-loft, entrance: door}
+  prefab: pra_h_loft
+  ridge_rows: 1
 - type: prefab
   w: 5
   door: 3
@@ -211,57 +184,48 @@ objects:
   enter: {map: pravoka-house-cooper, entrance: door}
   prefab: pra_house_a4
   ridge_rows: 1
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: []
   name: house_cottage
   x: 8
   y: 36
   h: 4
-  storeys: 1
-  roof: pra_tar
-  wall: pra_tar_red
   enter: {map: pravoka-house-cottage, entrance: door}
-- type: house
+  prefab: pra_h_cottage
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   on_water: true
   name: house_warehouse
   x: 31
   y: 15
   h: 4
-  storeys: 1
-  roof: pra_tar
-  wall: pra_tar_red
   enter: {map: pravoka-house-warehouse, entrance: door}
-- type: house
+  prefab: pra_h_warehouse
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   on_water: true
   name: house_storehouse
   x: 37
   y: 15
   h: 4
-  storeys: 1
-  roof: pra_tar
-  wall: pra_tar_red
   enter: {map: pravoka-house-storehouse, entrance: door}
-- type: house
+  prefab: pra_h_storehouse
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: house_lighthouse
   x: 38
   y: 2
   h: 4
-  storeys: 1
-  roof: pra_tar
-  wall: pra_tar
-  chimney: 3
   enter: {map: pravoka-house-lighthouse, entrance: door}
+  prefab: pra_h_lighthouse
+  ridge_rows: 1
 - type: deco
   parts:
   - [lighthouse_icon_0_0, lighthouse_icon_0_1]
@@ -368,17 +332,17 @@ objects:
 - {type: crate, x: 28, y: 36}
 - {type: crate, x: 28, y: 37}
 - type: deco
-  parts: &id002
+  parts: &id001
   - [stall_0_0, stall_0_1]
   - [stall_1_0, stall_1_1]
   x: 18
   y: 38
 - type: deco
-  parts: *id002
+  parts: *id001
   x: 22
   y: 38
 - type: deco
-  parts: *id002
+  parts: *id001
   x: 25
   y: 40
 - {type: well, x: 17, y: 40}

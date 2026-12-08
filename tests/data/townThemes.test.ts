@@ -22,6 +22,8 @@ const styles = new Set(sheets.flatMap((s) => (s.theme ? [s.theme, ...s.tints, ..
 const prefixes = new Set([...cells].filter((c) => /_\d+_\d+$/.test(c)).map((c) => c.replace(/_\d+_\d+$/, '')));
 const ledger = new Set(readFileSync('assets-src/gen/cache/bedrock_ledger.jsonl', 'utf-8').trim().split('\n')
   .map((l) => JSON.parse(l) as { event: string; key?: string }).filter((r) => r.event === 'request').map((r) => r.key));
+// PVU (2026-12-08): every Pravoka house is a bespoke building prefab, so it has no modular house left
+const BESPOKE = new Set(['pravoka']);
 const TOWNS = ['cornelia', 'pravoka', 'elfheim', 'melmond', 'crescent', 'lufenia', 'onrac', 'gaia'];
 const src = (id: string) => parse(readFileSync(`assets-src/maps/${id}.yaml`, 'utf-8')) as
   { objects: Obj[]; materials?: Record<string, unknown> };
@@ -39,7 +41,8 @@ describe('the town themes', () => {
 
   it.each(TOWNS)('%s: every house is themed and every theme style it uses has approved cells', (id) => {
     const houses = src(id).objects.filter((o) => o.type === 'house');
-    expect(houses.length).toBeGreaterThan(0);
+    if (BESPOKE.has(id)) expect(houses).toHaveLength(0);
+    else expect(houses.length).toBeGreaterThan(0);
     for (const o of houses) {
       expect(styles.has(o.roof ?? ''), `${id} ${o.name} roof ${o.roof}`).toBe(true);
       expect(styles.has(o.wall ?? ''), `${id} ${o.name} wall ${o.wall}`).toBe(true);

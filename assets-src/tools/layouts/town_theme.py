@@ -30,7 +30,16 @@ TOWNS: dict[str, dict] = {
                     decos=[("pra_stall", 2, 2, 23, 31, ALPHA), ("pra_cargo", 2, 1, 17, 18, ALPHA),
                            ("pra_stall", 2, 2, 21, 4, ALPHA)],
                     swaps={"pirates_den": ("pra_tavern", 5, 4, 3), "house_harbormaster": ("pra_house_a5", 5, 5, 2),
-                           "house_cooper": ("pra_house_a4", 5, 4, 2)}),
+                           "house_cooper": ("pra_house_a4", 5, 4, 2),
+                           # PVU (user ruling 2026-12-08): every other house a bespoke building; a shop's art draws
+                           # its own picture sign, so the pasted sign is dropped
+                           **{f"house_{n}": (f"pra_h_{n}", 5, h, 2) for n, h in (
+                               ("chandler", 5), ("netmaker", 4), ("lighthouse", 4), ("loft", 4), ("cottage", 4),
+                               ("warehouse", 4), ("storehouse", 4))},
+                           **{n: (f"pra_h_{n}", 5, h, 2, "no_sign") for n, h in (
+                               ("weapon_shop", 5), ("white_magic", 5), ("black_magic", 5), ("armor_shop", 5),
+                               ("item_shop", 4))}},
+                    inn_no_sign=True),   # PVU: the inn's art draws its own tankard sign
     "elfheim": dict(theme="elf_moon", walls=["elf_moon", "elf_moon_jade", "elf_moon_lilac"],
                     decos=[("elf_tree", 3, 4, 37, 28, ALPHA), ("elf_moongate", 2, 2, 39, 34, ALPHA),
                            ("elf_pool", 2, 1, 31, 40, ALPHA), ("elf_lamp", 1, 2, 16, 24, ALPHA),
@@ -85,7 +94,9 @@ def apply(doc: dict, town: str, grid=None) -> dict:
         if o["type"] == "house":
             swap = (t.get("swaps") or {}).get(o.get("name"))
             if swap:
-                prefab, w, h, door = swap
+                prefab, w, h, door = swap[:4]
+                if "no_sign" in swap[4:]:            # PVU: the bespoke art draws its own sign
+                    o.pop("sign", None)
                 assert (o["w"], o["h"]) == (w, h), f"{town}: {o.get('name')} is not {w}x{h}"
                 for k in HOUSE_KEYS:
                     o.pop(k, None)
@@ -99,6 +110,8 @@ def apply(doc: dict, town: str, grid=None) -> dict:
             o["wall"] = walls[WALL_SLOT.get(o.get("wall"), 0)]
         elif o["type"] == "prefab" and o.get("prefab") == "inn":
             o["prefab"] = f"inn_{theme}"
+            if t.get("inn_no_sign"):
+                o.pop("sign", None)
     drop = set(t.get("drop", []))
     doc["objects"] = [o for o in doc["objects"] if (o["type"], o.get("x"), o.get("y")) not in drop]
     for name, w, h, x, y, extra in t["decos"]:

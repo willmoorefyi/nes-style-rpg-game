@@ -127,11 +127,12 @@ def cut_town(town: str) -> tuple[dict[str, Image.Image], dict[str, np.ndarray], 
     return cells, mats, src
 
 
-def _user(cells: dict[str, Image.Image], src: list[dict]) -> dict[str, dict]:
+def _user(cells: dict[str, Image.Image], src: list[dict], town: str = "") -> dict[str, dict]:
     """Pass SPU: every set piece of this sheet the user re-rendered (gen/setpiece_user.py) takes its frame's cells;
     the Bedrock sources that only fed replaced pieces are marked `superseded`. Returns the sheet's `user` records."""
     from gen import setpiece_user as SU
     sizes = {m.group(1) for n in cells if (m := re.match(r"(.*)_\d+_\d+$", n)) and m.group(1) in SU.PACK_OF}
+    sizes |= set(SU.NEW_IN.get(town, []))             # PVU: bespoke buildings with no Bedrock cell, added here
     if not sizes:
         return {}
     fr = SU.frames()
@@ -151,7 +152,7 @@ def _user(cells: dict[str, Image.Image], src: list[dict]) -> dict[str, dict]:
 
 def build(town: str) -> tuple[Image.Image, dict]:
     cells, mats, src = cut_town(town)
-    user = _user(cells, src)
+    user = _user(cells, src, town)
     names = sorted(cells)
     rows = (len(names) + COLS - 1) // COLS
     mat_h = 2 * T if mats else 0

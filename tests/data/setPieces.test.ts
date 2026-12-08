@@ -18,13 +18,13 @@ const sheets = readdirSync(DIR).filter((f) => /^theme_.*\.json$/.test(f))
 const sha = (f: string) => createHash('sha256').update(readFileSync(f)).digest('hex');
 
 describe('SPU: the user set pieces', () => {
-  it('48 pieces across the theme sheets (SPU 40, BDU the 8 buildings), each from a tracked render matching its sha256', () => {
+  it('61 pieces across the theme sheets (SPU 40, BDU the 8 buildings, PVU the 12 Pravoka houses and its inn), each from a tracked render matching its sha256', () => {
     const all = sheets.flatMap(([, s]) => Object.entries(s.user ?? {}));
-    expect(all).toHaveLength(48);
+    expect(all).toHaveLength(61);
     for (const [id, p] of all) {
       expect(p.source, id).toBe('user');
       expect(['2026-12-06', '2026-12-08'], id).toContain(p.approved);
-      expect(p.file, id).toMatch(/^assets-src\/gen\/user_art\/setpieces\/(sp_[a-z_]+|bldg-[a-z-]+-v2)\.png$/);
+      expect(p.file, id).toMatch(/^assets-src\/gen\/user_art\/setpieces\/(sp_[a-z_]+|bldg-[a-z-]+-v2|pravoka-houses-[abc]|pravoka-inn)\.png$/);
       expect(existsSync(p.file) && sha(p.file) === p.sha256, id).toBe(true);
     }
   });

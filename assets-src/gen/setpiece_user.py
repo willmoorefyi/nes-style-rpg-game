@@ -39,12 +39,36 @@ PACKS: dict[str, tuple[str, int, list[str]]] = {
                                  ['cor_hall', 'luf_villa_m4', 'luf_villa_t4', 'luf_villa_m5', 'luf_villa_t5']),
     "bldg-pravoka-v2": ("f1de50b52d12f610931d39dcaad87e4bef300fdb9f0e8c88ac6df4dc5feb420a", 1,
                         ['pra_house_a4', 'pra_house_a5', 'pra_tavern']),
+    # pass PVU (user ruling 2026-12-08): Pravoka's twelve modular houses as bespoke buildings ("design fresh", four per
+    # Drive job), new cells pra_h_<house> in theme_pravoka (town_theme.py swaps them in)
+    "pravoka-houses-a": ("a39590c862fd1981ce3199b744c5730db94599d28c60e35ba57c4712fda1c3a1", 1,
+                        ['pra_h_chandler', 'pra_h_weapon_shop', 'pra_h_white_magic', 'pra_h_black_magic']),
+    "pravoka-houses-b": ("ae8e685693e9b859acd5218e7172dc121186c0368febb6de13661ac8c3655cb2", 1,
+                        ['pra_h_armor_shop', 'pra_h_netmaker', 'pra_h_item_shop', 'pra_h_lighthouse']),
+    "pravoka-houses-c": ("cb0ef34f23ff5b5bcc88f6487c3919cbf83fad404fb6dbb69dd774e3aed7f7ce", 1,
+                        ['pra_h_loft', 'pra_h_cottage', 'pra_h_warehouse', 'pra_h_storehouse']),
+    "pravoka-inn": ("281642f1066ff766e92a965dfde71ee339564a323fd3c2be15d8c0dcfaea1bf1", 1, ['inn_pra_tar']),   # PVU: the inn, over its Bedrock prefab cells
 }
-NATIVE = {"bldg-cornelia-lufenia-v2", "bldg-pravoka-v2"}   # BDU: pitch 1, a 1 px fleck dropped
+NATIVE = {"bldg-cornelia-lufenia-v2", "bldg-pravoka-v2", "pravoka-houses-a", "pravoka-houses-b", "pravoka-houses-c", "pravoka-inn"}
+NEW_IN = {"pravoka": [f"pra_h_{n}" for n in ("chandler", "weapon_shop", "white_magic", "black_magic", "armor_shop",
+                                             "netmaker", "item_shop", "lighthouse", "loft", "cottage", "warehouse",
+                                             "storehouse")]}   # pieces with no cell yet: added to their town's sheet   # BDU: pitch 1, a 1 px fleck dropped
 PACK_OF = {n: (pack, i) for pack, (_, _, ids) in PACKS.items() for i, n in enumerate(ids)}
 SIZES: dict[str, tuple[int, int]] = {   # piece -> (cells w, h), its footprint in its theme sheet
     "cor_hall": (4, 4), "luf_villa_m4": (5, 4), "luf_villa_t4": (5, 4), "luf_villa_m5": (5, 5), "luf_villa_t5": (5, 5),
-    "pra_house_a4": (5, 4), "pra_house_a5": (5, 5), "pra_tavern": (5, 4),
+    "pra_house_a4": (5, 4), "pra_house_a5": (5, 5), "pra_tavern": (5, 4), "inn_pra_tar": (4, 5),
+    "pra_h_chandler": (5, 5),
+    "pra_h_weapon_shop": (5, 5),
+    "pra_h_white_magic": (5, 5),
+    "pra_h_black_magic": (5, 5),
+    "pra_h_armor_shop": (5, 5),
+    "pra_h_netmaker": (5, 4),
+    "pra_h_item_shop": (5, 4),
+    "pra_h_lighthouse": (5, 4),
+    "pra_h_loft": (5, 4),
+    "pra_h_cottage": (5, 4),
+    "pra_h_warehouse": (5, 4),
+    "pra_h_storehouse": (5, 4),
     "cor_board": (2, 1),
     "cor_haycart": (2, 2),
     "cor_well": (2, 2),
