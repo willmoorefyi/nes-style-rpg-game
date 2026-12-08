@@ -1083,6 +1083,21 @@
   enemies: [goblin, goblin, goblin]
   background: assets/backgrounds/grassland.webp
 
+# The escape run (docs/RUN_AWAY.md): pick Run with anyone and the party turns and runs off the right edge (the
+# Escape boost makes it certain; B.MAG starts fallen and stays behind). Open with ?mute=1&scenario=run_away.
+- id: run_away
+  name: Run away - Run succeeds, the living turn and run off the right edge, the fallen B.MAG stays
+  party:
+    - { class: warrior, name: FGHTR, level: 5, equipment: [rapier, leather_armor, wooden_shield], spells: [] }
+    - { class: thief, name: THIEF, level: 5, equipment: [rapier, leather_armor], spells: [] }
+    - { class: white_mage, name: W.MAG, level: 5, equipment: [hammer, cloth], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: B.MAG, level: 5, hp: 0, equipment: [small_knife, cloth], spells: [{ id: fire, level: 1 }] }
+  items: {}
+  gold: 100
+  enemies: [goblin]
+  boosts: { alwaysEscape: true }
+  background: assets/backgrounds/grassland.webp
+
 # Enemy animation review (docs/ENEMY_ANIM_PLAN.md 7). Open with ?mute=1&scenario=<id>, plus &enemyAnim=loop (every
 # enemy cycles attack / hurt / cast) or &enemyAnim=step (`.` / `,` step one frame; &slow=N slows the loop).
 - id: anim_goblin

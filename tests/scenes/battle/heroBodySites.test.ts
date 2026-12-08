@@ -18,6 +18,7 @@ const ALLOW: Record<string, [number, string]> = {
   'src/scenes/battle/AiEnemyView.ts': [2, 'enemy only: places the enemy sprites'],
   'src/scenes/battle/BattleEffects.ts': [4, 'elementFlash: the whole frame flashes (lance included), or a placeholder box'],
   'src/scenes/battle/BattleFieldTargeting.ts': [2, 'iconRowTop: enemy only (the target label)'],
+  'src/scenes/battle/RunAwayView.ts': [8, 'the escape run moves the whole sprite; the mirror axis and the dust point come from heroLocalBox (getLocalBounds only for an unregistered sprite)'],
   'src/scenes/battle/actionNumbers.ts': [4, 'iconRowBottom: enemy only (heroes pass null)'],
   'src/scenes/battle/floatingNumbers.ts': [3, 'a box given by the caller (BattleEffects passes heroRect)'],
   'src/scenes/battle/formChangeView.ts': [1, 'colossus interlude only'],

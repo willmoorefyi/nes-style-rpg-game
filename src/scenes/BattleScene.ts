@@ -23,6 +23,7 @@ import { ActiveHeroMarker } from './battle/ActiveHeroMarker.js';
 import { enemyAnimPreview } from './battle/enemyAnimPreview.js';
 import { kneelPreview } from './battle/kneelPreview.js';
 import { FormChangeView } from './battle/formChangeView.js';
+import { RunAwayView } from './battle/RunAwayView.js';
 import { BATTLE_MESSAGE_FONT, BATTLE_MESSAGE_LINE, BATTLE_MESSAGE_HEIGHT, STRIP_Y, STRIP_HEIGHT, ENEMY_WINDOW, COMMAND_WINDOW,
   FLOAT_OUTLINE } from './battle/BattleSceneTypes.js';
 
@@ -66,6 +67,8 @@ export class BattleScene implements Scene {
   private devClock: BattleDevClock | null = null;
   // K4: Turn list in commandWindow during execution
   private turnListContainer = new Container();
+  /** FF1's escape: the party turns and runs off the right edge before the end prompt (RunAwayView.ts). */
+  private runAway!: RunAwayView;
 
   constructor(deps: BattleSceneDeps, config: BattleSceneConfig & Pick<BattleConfig, 'enemyHp'>) {
     this.deps = deps;
@@ -121,6 +124,7 @@ export class BattleScene implements Scene {
     this.display.createEnemySprites();
     this.display.createPartySprites();
     this.display.updatePartyDisplay();
+    this.runAway = new RunAwayView(this.display, this.battle, this.layers.fx.spell);
     const emit = (event: 'cursorMove' | 'cursorSelect' | 'cursorCancel' | 'battleHit' | 'battleMiss' | 'spellCast') => this.deps.events.emit(event, {});
     this.targeting = new BattleFieldTargeting(this.layers.hud, this.battle, this.display, this.deps.input, emit);
     this.animation = new BattleAnimationController(
@@ -266,6 +270,10 @@ export class BattleScene implements Scene {
       case 'notice':
         this.noticeTimer -= dt;
         if (this.noticeTimer <= 0 || skip) this.closeNotice();
+        break;
+
+      case 'escaping':   // confirm skips the run; it always ends (RUN_MAX_FRAMES)
+        if (this.runAway.update(dt, this.deps.input.isJustPressed('confirm'))) this.checkBattleEnd();
         break;
 
       case 'end':
@@ -480,8 +488,9 @@ export class BattleScene implements Scene {
         this.display.setVictory();
         this.deps.audio?.playMusic('victory', false);
       }
-      // the escape line was already shown with the action; go straight to the end screen
-      if (this.battle.outcome === 'escaped') this.checkBattleEnd(); else this.showMessages();
+      // the escape line was already shown with the action: the party runs off, then the end screen
+      if (this.battle.outcome !== 'escaped') this.showMessages();
+      else if (this.runAway.start()) { this.activeHero.hide(); this.uiState = 'escaping'; } else this.checkBattleEnd();
     } else {
       this.startCommandPhase();
     }

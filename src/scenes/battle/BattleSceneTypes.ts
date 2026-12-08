@@ -65,4 +65,4 @@ export const ENEMY_WINDOW = { x: 0, width: 560 } as const;
 export const COMMAND_WINDOW = { x: 560, width: 340 } as const;
 export const PARTY_PANEL = { x: 900, width: 1020 } as const;
 
-export type UIState ='intro' | 'command' | 'target' | 'executing' | 'message' | 'end' | 'spell_ui' | 'item_ui' | 'animating' | 'notice';
+export type UIState ='intro' | 'command' | 'target' | 'executing' | 'message' | 'escaping' | 'end' | 'spell_ui' | 'item_ui' | 'animating' | 'notice';
