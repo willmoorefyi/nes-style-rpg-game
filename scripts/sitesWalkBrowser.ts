@@ -120,9 +120,9 @@ export async function settle(page: Page, ms = 90000): Promise<FieldNow | null> {
   }
 }
 
-/** After a step whose flags are not set yet: a fight may still be starting (BattleTrigger awaits the formation's art
- *  pages before it pushes the battle, and the field is free meanwhile). Waits up to 10 s for the flags, a dialog or
- *  the fight, then pages through it (int-cs2: settle had returned in that gap and the boss flag missed at random). */
+/** After a step whose flags are not set yet: a fight may still be running past settle's timeout (a lost boss fight
+ *  and its Retry), or still starting (BattleTrigger awaits the formation's art pages before it pushes the battle, and
+ *  the field is free meanwhile). Waits up to 10 s for the flags, a dialog or the fight, then pages through it. */
 export async function settleFlags(page: Page, flags: string[]): Promise<FieldNow> {
   const n = await until(page, (m) => m.scene !== 'exploration' || m.dialog || flags.every((f) => m.flags.includes(f)), 10000);
   return n.scene === 'exploration' && !n.dialog ? n : (await settle(page)) ?? n;
@@ -151,10 +151,11 @@ export async function title(page: Page, row: 'debug' | 'continue'): Promise<void
   await page.keyboard.press('Enter');
 }
 
-/** Raises the party and turns random fights off (the walk tests the route, not the balance; L9 is the fight test). */
+/** Raises the party and turns random fights off (the walk tests the route, not the balance; L9 is the fight test).
+ *  150000 XP (about L23; int-cs2): at 40000 (L15) the Barrow King's stun touch wiped the party in 2 of 4 walks. */
 export const walkBoosts = (page: Page): Promise<void> => page.evaluate<void>(`(() => {
   const g = window.__game; g.boosts.encounters = 0; g.boosts.battleSpeed = 4;
-  for (const c of g.party.all) { c.addXp(40000); c.currentHp = c.maxHp ?? c.currentHp; }
+  for (const c of g.party.all) { c.addXp(150000); c.currentHp = c.maxHp ?? c.currentHp; }
 })()`);
 
 /** Saves in slot 1 through the save menu (overwriting asks: Yes), back to the field. */
