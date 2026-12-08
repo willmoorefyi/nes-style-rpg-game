@@ -18,12 +18,13 @@ const sheets = readdirSync(DIR).filter((f) => /^theme_.*\.json$/.test(f))
 const sha = (f: string) => createHash('sha256').update(readFileSync(f)).digest('hex');
 
 describe('SPU: the user set pieces', () => {
-  it('40 pieces across the theme sheets, each from a tracked render matching its sha256', () => {
+  it('48 pieces across the theme sheets (SPU 40, BDU the 8 buildings), each from a tracked render matching its sha256', () => {
     const all = sheets.flatMap(([, s]) => Object.entries(s.user ?? {}));
-    expect(all).toHaveLength(40);
+    expect(all).toHaveLength(48);
     for (const [id, p] of all) {
-      expect([p.source, p.approved], id).toEqual(['user', '2026-12-06']);
-      expect(p.file, id).toMatch(/^assets-src\/gen\/user_art\/setpieces\/sp_[a-z_]+\.png$/);
+      expect(p.source, id).toBe('user');
+      expect(['2026-12-06', '2026-12-08'], id).toContain(p.approved);
+      expect(p.file, id).toMatch(/^assets-src\/gen\/user_art\/setpieces\/(sp_[a-z_]+|bldg-[a-z-]+-v2)\.png$/);
       expect(existsSync(p.file) && sha(p.file) === p.sha256, id).toBe(true);
     }
   });
@@ -36,7 +37,7 @@ describe('SPU: the user set pieces', () => {
         const w = Math.max(...mine.map((c) => Number(c.split('_').slice(-1)[0]))) + 1;
         const h = Math.max(...mine.map((c) => Number(c.split('_').slice(-2)[0]))) + 1;
         expect(mine.length, `${f} ${id}`).toBe(w * h);
-        expect(p.art_px[0] <= w * 48 && p.art_px[1] < h * 48, `${f} ${id}`).toBe(true);
+        expect(p.art_px[0] <= w * 48 && p.art_px[1] <= h * 48, `${f} ${id}`).toBe(true);   // BDU: a full-height building fits
       }
     }
   });

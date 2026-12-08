@@ -283,7 +283,8 @@
    "pixelize": {
     "fill": 0.95,
     "colors": 16
-   }
+   },
+   "superseded": "user"
   },
   {
    "id": "pra_stalls",
@@ -314,6 +315,34 @@
    ],
    "approved": "2026-12-06"
   },
+  "pra_house_a4": {
+   "source": "user",
+   "pack": "bldg-pravoka-v2",
+   "file": "assets-src/gen/user_art/setpieces/bldg-pravoka-v2.png",
+   "sha256": "f1de50b52d12f610931d39dcaad87e4bef300fdb9f0e8c88ac6df4dc5feb420a",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "pra_house_a5": {
+   "source": "user",
+   "pack": "bldg-pravoka-v2",
+   "file": "assets-src/gen/user_art/setpieces/bldg-pravoka-v2.png",
+   "sha256": "f1de50b52d12f610931d39dcaad87e4bef300fdb9f0e8c88ac6df4dc5feb420a",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
   "pra_stall": {
    "source": "user",
    "pack": "sp_melmond_pravoka",
@@ -327,6 +356,20 @@
     61
    ],
    "approved": "2026-12-06"
+  },
+  "pra_tavern": {
+   "source": "user",
+   "pack": "bldg-pravoka-v2",
+   "file": "assets-src/gen/user_art/setpieces/bldg-pravoka-v2.png",
+   "sha256": "f1de50b52d12f610931d39dcaad87e4bef300fdb9f0e8c88ac6df4dc5feb420a",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
   }
  }
 }
