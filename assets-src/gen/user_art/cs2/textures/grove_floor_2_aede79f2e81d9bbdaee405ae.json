@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5482,
+  "prompt": "Seamless tileable texture, a soft natural carpet of short pale cool green moss and small clover leaves, scattered small fallen yellow birch leaves and a few tiny white flowers, no stones, no tiles, no grid, organic and irregular, seen from directly above, 16-bit SNES JRPG dungeon floor tile, detailed pixel art, flat colour ramps, light from the top left, a palette of cool pale moss green, clover green, pale birch-leaf yellow, white, even detail spread evenly across the whole image with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "b79f1941d5104ced3f61c93bfecf962ae373cd5c079387fee7018aa201dfa877",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "a352d469eb2964eea46219a2c9ef48883fd76fec4572d7e44849d76ad44fceb0"
+}

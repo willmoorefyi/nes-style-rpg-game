@@ -17,7 +17,7 @@ materials:
     from: ar_temple_floor_cool
     shade: 1.1
   rubble:
-    from: ar_temple_rubble_cool
+    from: ar_temple_floor_cool
     shade: 1.1
   in_wall_top:
     from: temple_wall_top
@@ -28,6 +28,9 @@ materials:
   floor:
     from: cobble
     shade: 0.6
+  carpet:
+    from: ar_temple_floor_cool
+    shade: 0.85
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -86,62 +89,63 @@ objects:
   x: 39
   y: 27
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_sarcophagus_0_0]
   - [cs1_sarcophagus_1_0]
   x: 10
   y: 24
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_sarcophagus_0_0]
   - [cs1_sarcophagus_1_0]
   x: 14
   y: 24
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_sarcophagus_0_0]
   - [cs1_sarcophagus_1_0]
   x: 18
   y: 24
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_sarcophagus_0_0]
   - [cs1_sarcophagus_1_0]
   x: 22
   y: 24
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_sarcophagus_0_0]
   - [cs1_sarcophagus_1_0]
   x: 26
   y: 24
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_sealed_coffin_0_0]
   - [ar_sealed_coffin_1_0]
   x: 12
   y: 28
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_sealed_coffin_0_0]
   - [ar_sealed_coffin_1_0]
   x: 20
   y: 28
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_sealed_coffin_0_0]
   - [ar_sealed_coffin_1_0]
   x: 28
   y: 28
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_wall_lever_up_0_0]
@@ -161,11 +165,13 @@ objects:
   - [ar_bone_pile_0_0]
   x: 3
   y: 10
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 11
   y: 7
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_cobweb_0_0]
@@ -247,6 +253,8 @@ no_unreachable_walkable:
   reach_roots: [east_wing, from_b2]
 canSave: true
 exit: {map: overworld, entrance: a1_crypt}
+face_phase: band_top
+edge_blend: {ground2: _, kerb: false, soft: false, rubble: cs2t_barrow_rubble}
 inspect:
 - x: 8
   y: 5
@@ -290,32 +298,56 @@ inspect:
       will not disturb you."']
 - x: 14
   y: 25
-  text: ['This lid bears a lute and a laurel: the bard who sang of Erdrick lies here.', 'Fresh scratches run round its edge, from the inside.']
+  text: &id002 ['This lid bears a lute and a laurel: the bard who sang of Erdrick lies here.', 'Fresh scratches run round its edge, from the inside.']
 - x: 2
   y: 12
   text: ['Skulls are stacked in the niches by the hundred, each with a name scratched on its brow.', Some of the niches are empty. Their skulls
       are somewhere else now.]
 - x: 10
   y: 25
-  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
+  text: &id001 ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 18
   y: 25
-  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
+  text: &id003 ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 22
   y: 25
-  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
+  text: &id004 ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 26
   y: 25
-  text: ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
+  text: &id005 ['A stone sarcophagus, its lid carved with a sword and a shepherd''s crook.', The name on it has worn away.]
 - x: 12
   y: 29
-  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+  text: &id006 [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
 - x: 20
   y: 29
-  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+  text: &id007 [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
 - x: 28
   y: 29
-  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+  text: &id008 [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+- x: 10
+  y: 24
+  text: *id001
+- x: 14
+  y: 24
+  text: *id002
+- x: 18
+  y: 24
+  text: *id003
+- x: 22
+  y: 24
+  text: *id004
+- x: 26
+  y: 24
+  text: *id005
+- x: 12
+  y: 28
+  text: *id006
+- x: 20
+  y: 28
+  text: *id007
+- x: 28
+  y: 28
+  text: *id008
 patches:
 - id: cs01_lever_a
   flag: CS01_DOOR_A

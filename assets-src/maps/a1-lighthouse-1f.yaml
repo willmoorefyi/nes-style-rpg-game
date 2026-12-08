@@ -14,20 +14,25 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    shade: 1.1
+    from: ar_temple_floor
+    shade: 0.95
   rubble:
-    from: ar_temple_rubble_cool
-    shade: 1.1
+    from: ar_temple_floor
+    shade: 0.95
   in_wall_top:
     from: temple_wall_top
     shade: 0.3
   in_wall_face:
     from: temple_wall_face
-    shade: 0.95
+    hue: 20
+    sat: 0.6
+    shade: 0.8
   floor:
-    from: cobble
-    shade: 0.6
+    from: ar_wood_floor
+    shade: 0.8
+  carpet:
+    from: ar_temple_floor
+    shade: 1.15
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -40,7 +45,7 @@ ground: |
   WWWWWWWWWWWW------------WWWWWWWWWWWW
   WWWWWWWWWWWW------------WWWWWWWWWWWW
   WWWWWWWWWWWW------------WWWWWWWWWWWW
-  WWWWWWWWWWWW------------WWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
   WWWWWWWWWWFFFFFFF--FFFFFFFWWWWWWWWWW
   WWFFFFFFWWFFFFFFF--FFFFFFFWWFFFFFFWW
   WWFFFFFFWW----------------WWFFFFFFWW
@@ -77,6 +82,7 @@ objects:
   x: 3
   y: 21
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrels_0_0]
@@ -97,6 +103,7 @@ objects:
   - [ar_barrel_tipped_0_0]
   x: 23
   y: 24
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
@@ -147,6 +154,8 @@ no_unreachable_walkable:
   reach_roots: [from_2f, from_cove]
 canSave: true
 exit: {map: overworld, entrance: a1_lighthouse}
+face_phase: band_top
+edge_blend: {ground2: _, kerb: false, soft: false, rubble: cs2t_barrow_rubble}
 inspect:
 - x: 16
   y: 13
@@ -158,6 +167,18 @@ inspect:
 - x: 34
   y: 20
   text: [The powder store is empty but for a smell of brimstone., Whoever emptied it took the barrels to sea.]
+- x: 29
+  y: 16
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 30
+  y: 16
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 12
+  y: 15
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 23
+  y: 24
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 ambient:
 - {kind: flame, prop: wall_torch, x: 14, y: 12}
 - {kind: flame, prop: wall_torch, x: 21, y: 12}

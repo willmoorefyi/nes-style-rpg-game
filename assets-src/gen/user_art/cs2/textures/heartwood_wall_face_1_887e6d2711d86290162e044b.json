@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5521,
+  "prompt": "Seamless horizontally tileable texture of a dungeon wall face seen straight from the front, living wood grain curving round, with roots, cracks and knots, 16-bit SNES JRPG dungeon wall tile, detailed pixel art, flat colour ramps, light from the top left, a palette of warm brown living wood grain, dark knots, even detail across the whole width with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "abdd41d5dd668d4ea02237e3587313a682c8dea599a426694df7c4136d5e165c",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "f099f32c8766d68182e27f1afe532894a7906f1a3c7d0a80f43bb9a44532eb2f"
+}

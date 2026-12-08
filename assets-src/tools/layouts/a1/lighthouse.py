@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CRYPT, OUT, TOWER, SiteFloor, art, chest, place, table_lines  # noqa: E402
+from cs_a1_common import OUT, TOWER, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 3
 BEACON = f"CS{N:02d}_BEACON"
@@ -37,7 +37,7 @@ NOTES = {
 
 
 def floor(level: str, name: str) -> SiteFloor:
-    return SiteFloor(N, f"a1-lighthouse-{level}", name, W, H, script="a1/lighthouse.py", mats=CRYPT,
+    return SiteFloor(N, f"a1-lighthouse-{level}", name, W, H, script="a1/lighthouse.py", place="tower",
                      exit_to=(OUT, "a1_lighthouse"))
 
 

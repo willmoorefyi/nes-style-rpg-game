@@ -1,0 +1,1374 @@
+note: 'CS-2 fix: the user''s matched texture sets; gen/cs2_tex_cut.py cuts them (README 6 of the pack brief)'
+sets:
+  01_barrow:
+    date: '2026-12-07'
+    file: 01_barrow.png
+    layout:
+      cell: 48
+      edges:
+        kerb: true
+        soft: false
+      ground2_char: +
+      guide_px_per_native_px: 1.75
+      maps: elf-royal-barrow-b1, -b2, -b3
+      pack: 01_barrow
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_barrow_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_barrow_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_barrow_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_barrow_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_barrow_rubble_a
+        n: 5
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_barrow_rubble_b
+        n: 6
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_barrow_rubble_c
+        n: 7
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: barrow
+      render_size:
+      - 1536
+      - 1024
+      water: false
+    sha256: f19e6e6a5e4f3b3d2acf99dff281b631386bd1e55c1914e6d1d9ed929d6f88f2
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  02_grove:
+    date: '2026-12-07'
+    file: 02_grove.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      maps: elf-moonwell
+      pack: 02_grove
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_grove_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_grove_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_grove_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_grove_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs2t_grove_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_grove_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_grove_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_grove_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: grove
+      render_size:
+      - 1536
+      - 1024
+      water: a still, dark blue-green woodland pool, almost black in the middle, with faint pale reflections; no waves, no
+        foam
+    sha256: 60bb6d16717117e46c81c6e24655176e7389f7cf50c7cdef96d04b1be224b313
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+    value:
+      water: 1.5
+  03_well_cave:
+    date: '2026-12-07'
+    file: 03_well_cave.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      maps: elf-moonwell-b1
+      pack: 03_well_cave
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_well_cave_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_well_cave_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_well_cave_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_well_cave_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs2t_well_cave_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_well_cave_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_well_cave_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_well_cave_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: well_cave
+      render_size:
+      - 1536
+      - 1024
+      water: 'the still black-blue underground lake, the same water as inside the moon well: very dark blue, a few small cyan
+        glints; no waves, no foam, no flow'
+    sha256: e68a59b67c5d9aa7435d7368a24707296862a18af10e7eb0a44a690aa4fd9ba5
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+    value:
+      water: 1.35
+  04_thicket:
+    date: '2026-12-07'
+    file: 04_thicket.png
+    layout:
+      cell: 48
+      edges:
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      maps: elf-webwood
+      pack: 04_thicket
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_thicket_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_thicket_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_thicket_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_thicket_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_thicket_rubble_a
+        n: 5
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_thicket_rubble_b
+        n: 6
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_thicket_rubble_c
+        n: 7
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: thicket
+      render_size:
+      - 1536
+      - 1024
+      water: false
+    sha256: 01b117544d75d32f53ab184a8328b56c3d47f1c5f85cd6d4ec2cc4b5491ab8a4
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  05_hollow:
+    date: '2026-12-07'
+    file: 05_hollow.png
+    layout:
+      cell: 48
+      edges:
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      maps: elf-webwood-b1
+      pack: 05_hollow
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_hollow_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_hollow_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_hollow_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_hollow_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_hollow_rubble_a
+        n: 5
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_hollow_rubble_b
+        n: 6
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_hollow_rubble_c
+        n: 7
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: hollow
+      render_size:
+      - 1536
+      - 1024
+      water: false
+    sha256: ef41a94fd7be3eadbc482dd3726d48f284289c2607eee16bbb53d6a3e14d838e
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  06_cavern:
+    date: '2026-12-07'
+    file: 06_cavern.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: false
+        soft: true
+      ground2_char: +
+      guide_px_per_native_px: 1.75
+      maps: elf-gloam-b1, -b2, -b3
+      pack: 06_cavern
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_cavern_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_cavern_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_cavern_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_cavern_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs2t_cavern_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_cavern_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_cavern_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_cavern_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: cavern
+      render_size:
+      - 1536
+      - 1024
+      water: a still black-violet underground pool with a few pale glints; no waves, no foam
+    sha256: 2063d2aea5958c1c610cd42ec10a87c309081981d0a7871c85d5c7887c5f87ed
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  07_sea_cave:
+    date: '2026-12-07'
+    file: 07_sea_cave.png
+    layout:
+      cell: 48
+      edges:
+        foam: surf
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      maps: a1-cove-b1, a1-cove-b2, a1-lighthouse-grotto
+      pack: 07_sea_cave
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_sea_cave_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_sea_cave_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_sea_cave_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_sea_cave_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs2t_sea_cave_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_sea_cave_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_sea_cave_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_sea_cave_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: sea_cave
+      render_size:
+      - 1536
+      - 1024
+      water: 'sea water inside the cave: deep teal with gentle swell lines; a little foam is fine here'
+    sha256: 80a00fb75aecbf6df0634d70aa515c9474a85fb105b55ba3305e76ac0f14e43b
+    smooth_x:
+    - face
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  08_den:
+    date: '2026-12-07'
+    file: 08_den.png
+    layout:
+      cell: 48
+      edges:
+        kerb: false
+        soft: true
+      ground2_char: +
+      guide_px_per_native_px: 1.75
+      maps: a1-howling-hollow, a1-howling-hollow-b1
+      pack: 08_den
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs2t_den_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs2t_den_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs2t_den_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs2t_den_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs2t_den_rubble_a
+        n: 5
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs2t_den_rubble_b
+        n: 6
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs2t_den_rubble_c
+        n: 7
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: den
+      render_size:
+      - 1536
+      - 1024
+      water: false
+    sha256: 8103da6fea1ab37d82a2fc610cf3c536a6bd83df6153f891d000c1fa88ad7fb4
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)

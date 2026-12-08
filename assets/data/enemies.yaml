@@ -3617,8 +3617,10 @@
 # keeps its own numbers (`tuned`). It wears its own sheet: a palette variant of the base's sprite at about 1.2x
 # (gen/monsters.yaml `variants`, gen/monster_scale.yaml; user ruling 2026-12-06, option A+C), the base's size kept.
 # It is its own top-level bestiary entry numbered after Chaos, in site order: 129, 130, ... (user ruling 2026-12-06). A1, band B1
-# (S1-S3, the curve's party at about level 6). CS-1 fix sim (the w_s3 kit, 3 potions, sensible play, 400
-# seeds): each wins about 85-95 % at level 6 and 55-75 % at level 5 (CS-L23).
+# (S1-S3). CS-2 fix2 (the user's playtest round 3: the Grey Alpha "crazy difficult" for the level-5 scenario party;
+# lesson L29): retuned against the scenario party (WAR / THF / WHM / BLM, 6 potions, sensible play, 400 seeds) so a careful
+# party wins about 80 % at the site's `bossLevel` (sites.yaml): the Grave Warden at L3 (its crypt is 25 steps from
+# Cornelia, nearer than the temple), the Fever Wight, the Deserter Mate and the Grey Alpha at L5 (Pravoka's distance).
 - id: grave_warden
   name: Grave Warden
   num: 129
@@ -3627,13 +3629,13 @@
   description: "The first keeper of Erdrick's crypt, wound in grave linen and still walking his rounds. He does not let the dead leave."
   protect: [status, poison_stone, death]
   stats:
-    hp: 600
+    hp: 330
     strength: 14
     agility: 8
     intelligence: 1
     vitality: 10
     luck: 5
-    attack: 25
+    attack: 15
     defense: 12
     magicDefense: 40
     accuracy: 15
@@ -3660,13 +3662,13 @@
   protect: [status, poison_stone, death]
   attackStatus: [poison]
   stats:
-    hp: 650
+    hp: 500
     strength: 16
     agility: 12
     intelligence: 1
     vitality: 8
     luck: 5
-    attack: 26
+    attack: 18
     defense: 12
     magicDefense: 46
     accuracy: 14
@@ -3693,13 +3695,13 @@
   description: "Bikke's first mate, who ran with the captain's strongbox and a crew of cutthroats. He still waits for a ship to carry it."
   protect: [earth]
   stats:
-    hp: 600
+    hp: 450
     strength: 14
     agility: 10
     intelligence: 1
     vitality: 8
     luck: 5
-    attack: 25
+    attack: 18
     defense: 10
     magicDefense: 38
     accuracy: 15
@@ -3722,13 +3724,13 @@
   tuned: true
   description: "The pack leader of Howling Hollow, grey at the muzzle and scarred from a hundred hunts. It drags its kills down into the warrens."
   stats:
-    hp: 580
+    hp: 430
     strength: 10
     agility: 20
     intelligence: 1
     vitality: 6
     luck: 5
-    attack: 24
+    attack: 18
     defense: 6
     magicDefense: 46
     accuracy: 20
@@ -3743,4 +3745,137 @@
   - hpThreshold: 0.5
     patternId: aggressive
     message: The Grey Alpha howls, and the pack answers!
+    hits: 3
+# Pass CS-2 site bosses (the ELF sites 5-8, the user-approved design sheets ~/temp/ff-game/cs2/design/ with the user's
+# rulings 2026-12-06): 133-136 in site order, each a palette variant of its base (A+C) shown big enough to read above
+# its escorts. Band B2 (sites 5, 6) and B3 (sites 7, 8); targets by the graduated levels L11 / L12 / L13 / L13
+# (ruling Q1). Measured by the seeded sim (the plan's CS-2 result).
+- id: barrow_king
+  name: Barrow King
+  num: 133
+  baseEnemy: wight
+  tuned: true
+  description: "The first king of Elfheim, wound in silver grave-silk and crowned with tarnished gold. His lamp went out, and he woke."
+  protect: [status, poison_stone, death]
+  attackStatus: [stun]
+  stats:
+    hp: 980
+    strength: 20
+    agility: 10
+    intelligence: 1
+    vitality: 12
+    luck: 5
+    attack: 28
+    defense: 16
+    magicDefense: 50
+    accuracy: 18
+    hits: 2
+    evade: 30
+  xpReward: 1100
+  goldReward: 650
+  sprite: barrow_king
+  attack: melee
+  weakness: fire
+  resist: ice
+  family: undead
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Barrow King's grave-silk tears away, and his blade quickens!
+    hits: 3
+- id: moon_sentinel
+  name: Moon Sentinel
+  num: 134
+  baseEnemy: gargoyle
+  tuned: true
+  description: "A gargoyle of moonstone, carved by the grove circle to keep their well. It no longer remembers whom it keeps it for."
+  protect: [earth]
+  stats:
+    hp: 1700
+    strength: 14
+    agility: 16
+    intelligence: 1
+    vitality: 8
+    luck: 5
+    attack: 27
+    defense: 14
+    magicDefense: 60
+    accuracy: 22
+    hits: 4
+    evade: 40
+  xpReward: 1200
+  goldReward: 700
+  sprite: moon_sentinel
+  attack: melee
+  family: magical
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Moonlight floods the Sentinel's eyes, and it strikes faster!
+    hits: 5
+- id: broodmother
+  name: Broodmother
+  num: 135
+  baseEnemy: tarantula
+  tuned: true
+  description: "A pale spider as broad as a cart, mother of every web in the wood. Her silk holds what is left of the woodcutters."
+  attackStatus: [poison]
+  stats:
+    hp: 1800
+    strength: 16
+    agility: 12
+    intelligence: 1
+    vitality: 10
+    luck: 5
+    attack: 31
+    defense: 16
+    magicDefense: 50
+    accuracy: 20
+    hits: 3
+    evade: 26
+  xpReward: 1400
+  goldReward: 800
+  sprite: broodmother
+  attack: melee
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Broodmother rears up and spits venom!
+    hits: 4
+- id: gloam_gaoler
+  name: Gloam Gaoler
+  num: 136
+  baseEnemy: wraith
+  tuned: true
+  description: "The Western Keep's last gaoler, bound in the chains of his office. He still keeps his cells, though his prisoners are only bones."
+  protect: [status, poison_stone, death, earth]
+  attackStatus: [stun]
+  stats:
+    hp: 1280
+    strength: 20
+    agility: 22
+    intelligence: 1
+    vitality: 6
+    luck: 5
+    attack: 30
+    defense: 8
+    magicDefense: 60
+    accuracy: 24
+    hits: 2
+    evade: 70
+  xpReward: 1400
+  goldReward: 800
+  sprite: gloam_gaoler
+  attack: melee
+  weakness: fire
+  resist: ice
+  family: undead
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Gaoler's chains whip loose, and he strikes faster!
     hits: 3

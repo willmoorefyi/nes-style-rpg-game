@@ -53,6 +53,7 @@ export function siteReadFlags(maps: ReadonlyMap<string, MapData>): string[] {
   const out = new Set<string>();
   const add = (f: string | undefined): void => { if (f && SITE_FLAG.test(f)) out.add(f); };
   const flagged = (o: { requiredFlag?: string; requiredFlags?: string[] }): void => { add(o.requiredFlag); (o.requiredFlags ?? []).forEach(add); };
+  const display = new Set([...maps.values()].flatMap((m) => (m.sequences ?? []).flatMap((q) => q.stepFlags ?? [])));
   for (const m of maps.values()) {
     (m.keyItemGates ?? []).forEach(flagged);
     m.transitions.forEach(flagged);
@@ -61,6 +62,6 @@ export function siteReadFlags(maps: ReadonlyMap<string, MapData>): string[] {
     m.npcs.forEach((n) => { add(n.showIf); add(n.hideIf); });
     (m.inspect ?? []).forEach((c) => add(c.requiredFlag));
   }
-  return [...out].sort();
+  return [...out].filter((f) => !display.has(f)).sort();     // CS-2 fix2 (L26): a lit stone's flag is drawing only
 }
 

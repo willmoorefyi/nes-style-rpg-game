@@ -162,7 +162,8 @@ def approved_metas(root: Path) -> list[Path]:
     return sorted(root.glob("*/*.json"))
 
 
-OFFLINE_TOOLS = {"assets-src/gen/bed_long.py": "gen.bed_long"}   # PT3-B1: sheets built offline from approved art
+OFFLINE_TOOLS = {"assets-src/gen/bed_long.py": "gen.bed_long",   # PT3-B1: sheets built offline from approved art
+                 "assets-src/gen/cs2_art_cut.py": "gen.cs2_art_cut"}   # CS-2: the pack's code-drawn placeholders
 
 
 def offline_ok(meta: dict) -> str | None:
@@ -172,7 +173,8 @@ def offline_ok(meta: dict) -> str | None:
     if mod is None:
         return f"backend offline with an unknown tool {meta.get('tool')!r}"
     import importlib
-    return None if importlib.import_module(mod).check() else f"{meta['tool']} --check: the committed sheet differs"
+    m = importlib.import_module(mod)
+    return None if getattr(m, "check_ok", m.check)() else f"{meta['tool']} --check: the committed sheet differs"
 
 
 def revived_ok(meta: dict, cache: Path) -> bool:

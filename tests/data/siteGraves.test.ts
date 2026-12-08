@@ -1,7 +1,7 @@
 /**
  * CS-1 fix (docs/CLASSIC_SITES_PLAN.md, implementation log CS-L24): every grave prop on a site map (the CS-1 pack's
  * sarcophagus, the AR stone coffin and sealed coffin) answers when inspected. A grave without its own inspect cell gets its kind's one shared
- * line (`layouts/sites/site_floor.GRAVES`) on its foot cell; a special grave keeps its own text.
+ * line (`layouts/sites/site_props.json`, CS-1L: every interactive prop kind, siteProps.test.ts) on its foot cell; a special grave keeps its own text.
  */
 import { describe, expect, it } from 'vitest';
 import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
@@ -30,7 +30,7 @@ describe('site graves answer when inspected', () => {
   it('Erdrick\'s Crypt: 12 graves (8 on B1, 4 on B2), one with its own text', () => {
     const all = ['a1-erdrick-crypt-b1', 'a1-erdrick-crypt-b2'].flatMap((id) => compiled(id).inspect ?? []);
     const plain = all.filter((c) => Object.values(KINDS).some((t) => JSON.stringify(c.text).includes(t)));
-    expect(plain).toHaveLength(11);
+    expect(plain).toHaveLength(22);             // CS-2 fix (L16): each two-cell grave answers on both its cells
     expect(all.some((c) => JSON.stringify(c.text).includes('the bard who sang of Erdrick'))).toBe(true);
   });
 });

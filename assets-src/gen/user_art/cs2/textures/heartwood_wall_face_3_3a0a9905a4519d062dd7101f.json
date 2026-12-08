@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5523,
+  "prompt": "Close-up seamless tileable texture, living brown wood grain of a giant tree trunk, flowing curved grain lines, small cracks, dark knots and thin roots, 16-bit SNES JRPG pixel art, flat colour ramps, light from the top left, a palette of warm brown living wood grain, dark knots, even detail everywhere, fills the whole frame, no border, no text",
+  "prompt_sha256": "7b878a3eceb0f2d5327af2fb250442ba39953cef47f02b3a8cb6c8f88d589277",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "7daef3ced157b5e232e5e44296e64cd2594c74744f2b631942052d1c415351a5"
+}

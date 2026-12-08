@@ -1083,6 +1083,21 @@
   enemies: [goblin, goblin, goblin]
   background: assets/backgrounds/grassland.webp
 
+# The escape run (docs/RUN_AWAY.md): pick Run with anyone and the party turns and runs off the right edge (the
+# Escape boost makes it certain; B.MAG starts fallen and stays behind). Open with ?mute=1&scenario=run_away.
+- id: run_away
+  name: Run away - Run succeeds, the living turn and run off the right edge, the fallen B.MAG stays
+  party:
+    - { class: warrior, name: FGHTR, level: 5, equipment: [rapier, leather_armor, wooden_shield], spells: [] }
+    - { class: thief, name: THIEF, level: 5, equipment: [rapier, leather_armor], spells: [] }
+    - { class: white_mage, name: W.MAG, level: 5, equipment: [hammer, cloth], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: B.MAG, level: 5, hp: 0, equipment: [small_knife, cloth], spells: [{ id: fire, level: 1 }] }
+  items: {}
+  gold: 100
+  enemies: [goblin]
+  boosts: { alwaysEscape: true }
+  background: assets/backgrounds/grassland.webp
+
 # Enemy animation review (docs/ENEMY_ANIM_PLAN.md 7). Open with ?mute=1&scenario=<id>, plus &enemyAnim=loop (every
 # enemy cycles attack / hurt / cast) or &enemyAnim=step (`.` / `,` step one frame; &slow=N slows the loop).
 - id: anim_goblin
@@ -4523,17 +4538,6 @@
   items: { lute: 1, potion: 6 }
   gold: 600
   enemies: []
-- id: cs0_maze
-  name: CS-0 M8 spike - a same-map transition (Howling Hollow's fox run; step left)
-  mode: field
-  map: a1-howling-hollow
-  spawn: [5, 21]
-  facing: left
-  flags: *cs1_flags
-  party: *cs1_party
-  items: { lute: 1, potion: 6 }
-  gold: 600
-  enemies: []
 - id: cs_01_crypt
   name: CS-1 site 1 - Erdrick's Crypt (the stair by the tomb)
   mode: field
@@ -4672,3 +4676,235 @@
   items: { lute: 1, potion: 6 }
   gold: 600
   enemies: []
+# pass CS-2 (docs/CLASSIC_SITES_PLAN.md 9.3): the ELF sites 5-8; B2 parties at the band's L11, B3 at L13 with the S5 kit
+- id: cs_05_barrow
+  name: CS-2 site 5 - the Elfheim Royal Barrow (the barrow mound at the head of Elfheim's grave path)
+  mode: field
+  map: elfheim
+  entrance: elfheim_barrow
+  flags: &cs2_b2_flags [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED]
+  party: &cs2_b2_party
+    - { class: warrior, name: WAR, level: 11, equipment: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], spells: [] }
+    - { class: thief, name: THF, level: 11, equipment: [sabre, copper_bracelet, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 11, equipment: [hammer, copper_bracelet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 11, equipment: [large_dagger, copper_bracelet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }] }
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 1500
+  enemies: []
+- id: cs_05_boss
+  name: CS-2 site 5 - before the Barrow King (B3, the vestibule under the king's hall)
+  mode: field
+  map: elf-royal-barrow-b3
+  spawn: [21, 9]
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, CS05_LAMP, CS05_SEAM_GALLERY, CS05_SEAM_SLEEPERS, CS05_KING_DOOR]
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 1500
+  enemies: []
+- id: cs0_dark
+  name: CS-2 M7 - the dark (Royal Barrow B1's stair corridor, no lamp; the chapel's light ahead)
+  mode: field
+  map: elf-royal-barrow-b1
+  spawn: [9, 25]
+  facing: down
+  flags: *cs2_b2_flags
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs_05_b1
+  name: CS-2 site 5 - Royal Barrow B1, the lamp lit (its matched texture set and code edges, the gallery below the stair)
+  mode: field
+  map: elf-royal-barrow-b1
+  spawn: [20, 9]
+  facing: down
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, CS05_LAMP]
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs_05_b2
+  name: CS-2 site 5 - Royal Barrow B2, the arrival hall (its matched texture set and code edges)
+  mode: field
+  map: elf-royal-barrow-b2
+  spawn: [37, 22]
+  facing: down
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, CS05_LAMP]
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs_06_moonwell
+  name: CS-2 site 6 - the Moonwell Circle (the birch grove on the heath south-east of Elfheim)
+  mode: field
+  map: overworld
+  spot: elf_s_moonwell
+  flags: *cs2_b2_flags
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 1500
+  enemies: []
+- id: cs_06_stream
+  name: CS-2 site 6 - the Moonwell grove at the stream (its matched texture set; the code shore)
+  mode: field
+  map: elf-moonwell
+  spawn: [25, 24]
+  facing: up
+  flags: *cs2_b2_flags
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs_06_ring
+  name: CS-2 site 6 - the Moonwell grove's ring (its matched texture set)
+  mode: field
+  map: elf-moonwell
+  spawn: [25, 11]
+  facing: up
+  flags: *cs2_b2_flags
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs0_moonstones
+  name: CS-2 M3 - the ordered stones (the Moon Ring's gap; dark, crescent, half, gibbous, full)
+  mode: field
+  map: elf-moonwell
+  spawn: [25, 10]
+  facing: up
+  flags: *cs2_b2_flags
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs_06_boss
+  name: CS-2 site 6 - before the Moon Sentinel (the well cave's stepping stones)
+  mode: field
+  map: elf-moonwell-b1
+  spawn: [16, 16]
+  facing: down
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, CS06_WELL]
+  party: *cs2_b2_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 1500
+  enemies: []
+- id: cs_07_webwood
+  name: CS-2 site 7 - Webwood (the webbed thicket in the wood west of the marsh road)
+  mode: field
+  map: overworld
+  spot: elf_s_webwood
+  flags: &cs2_b3_flags [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED]
+  party: &cs2_b3_party
+    - { class: warrior, name: WAR, level: 13, equipment: [mythril_sword, iron_armor, iron_shield, iron_helm, gloves], spells: [] }
+    - { class: thief, name: THF, level: 13, equipment: [sabre, copper_bracelet, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 13, equipment: [hammer, copper_bracelet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 13, equipment: [large_dagger, copper_bracelet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }] }
+  items: { lute: 1, crystal_eye: 1, potion: 8, antidote: 3 }
+  gold: 2000
+  enemies: []
+- id: cs_07_web
+  name: CS-2 site 7 - the track web (Webwood; the woodcutters' board beside it points west)
+  mode: field
+  map: elf-webwood
+  spawn: [25, 12]
+  facing: up
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 2000
+  enemies: []
+- id: cs_07_boss
+  name: CS-2 site 7 - before the Broodmother (the hollow's nest passage)
+  mode: field
+  map: elf-webwood-b1
+  spawn: [18, 15]
+  facing: down
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, CS07_TORCH, CS07_WEB_NEST]
+  party: *cs2_b3_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 2000
+  enemies: []
+- id: cs_08_gloam
+  name: CS-2 site 8 - the Gloam Caverns (the cleft in the crag west of the Western Keep)
+  mode: field
+  map: overworld
+  spot: elf_s_gloam
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 2000
+  enemies: []
+- id: cs_08_rim
+  name: CS-2 site 8 - the Rim (Gloam B1, the gaolers' ledger by the four shafts)
+  mode: field
+  map: elf-gloam-b1
+  spawn: [34, 12]
+  facing: up
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 2000
+  enemies: []
+- id: cs0_maze
+  name: CS-0 M8 - a same-map one-way transition (the Gloam B1's gaolers' chute; step left off its polished lip)
+  mode: field
+  map: elf-gloam-b1
+  spawn: [33, 26]
+  facing: left
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_08_pool
+  name: CS-2 site 8 - the Gloam B2, the Well's dripping pool (the cavern set's water and its shimmer)
+  mode: field
+  map: elf-gloam-b2
+  spawn: [18, 4]
+  facing: down
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { potion: 8 }
+  gold: 1500
+  enemies: []
+- id: cs_08_boss
+  name: CS-2 site 8 - before the Gloam Gaoler (B3, the row of cells)
+  mode: field
+  map: elf-gloam-b3
+  spawn: [19, 12]
+  facing: down
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 2000
+  enemies: []
+# CS-2 boss looks (the review sheet, ~/temp/ff-game/cs2/boss_look/): each boss fight with its escorts on its backdrop
+- id: cs_05_fight
+  name: CS-2 site 5 - the Barrow King and his two ghasts (battle, L11)
+  party: *cs2_b2_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [barrow_king, ghast, ghast]
+  background: assets/backgrounds/temple.webp
+- id: cs_06_fight
+  name: CS-2 site 6 - the Moon Sentinel and two gargoyles (battle, L12)
+  party: *cs2_b2_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [moon_sentinel, gargoyle, gargoyle]
+  background: assets/backgrounds/cave.webp
+- id: cs_07_fight
+  name: CS-2 site 7 - the Broodmother and two black widows (battle, L13)
+  party: *cs2_b3_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [broodmother, black_widow, black_widow]
+  background: assets/backgrounds/dark_forest.webp
+- id: cs_08_fight
+  name: CS-2 site 8 - the Gloam Gaoler and two shadows (battle, L13)
+  party: *cs2_b3_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [gloam_gaoler, shadow, shadow]
+  background: assets/backgrounds/cave.webp

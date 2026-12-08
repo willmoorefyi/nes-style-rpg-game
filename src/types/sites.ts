@@ -15,11 +15,41 @@ export interface MapSequence {
   flag: string;
   /** Lines shown when the final cell sets the flag ("Something clicks under your feet."). */
   text?: string[];
+  /** CS-2 (site 6): lines shown on each correct step that does not complete it ("The stone hums."). */
+  stepText?: string[];
+  /** CS-2: lines shown when a wrong cell resets progress already made ("The hum dies away."). */
+  resetText?: string[];
+  /** CS-2 fix2 (L26): one display flag per cell, set while that cell is stepped on in order (each moon stone lit as it
+   *  is stepped, all dark again on a reset, all set once solved), so a patch per cell can draw the progress. Drawing
+   *  only: they gate nothing, and a map load clears them with the in-memory progress. */
+  stepFlags?: string[];
 }
 
-/** The site fields of `MapData` (CS-0: M3's sequences). */
+/** M7 (CS-2): dark halls with a carried light. Inside `rects` (or the whole map with `all`), only the cells within
+ *  the light's radius of the hero are drawn; `radius` while `lightFlag` is set, else `radiusUnlit`. Drawing only: the
+ *  dark never changes walking. */
+export interface MapDark {
+  /** The dark areas, inclusive [x0, y0, x1, y1]; absent with `all`. */
+  rects?: [number, number, number, number][];
+  all?: boolean;
+  lightFlag: string;
+  radius: number;
+  radiusUnlit: number;
+}
+
+/** CS-2 fix2 (L28): a site map's water effect, written by the map compiler (never in a source): the water cells as
+ *  inclusive runs [y, x0, x1], and the ripple and glint colours (0xRRGGBB, 15-bit) from the loaded water texture. */
+export interface MapWater {
+  rows: [number, number, number][];
+  ripple: number;
+  glint: number;
+}
+
+/** The site fields of `MapData` (CS-0: M3's sequences; CS-2: M7's dark; CS-2 fix2: the water). */
 export interface MapDataSiteFields {
   sequences?: MapSequence[];
+  dark?: MapDark;
+  water?: MapWater;
 }
 
 /** The site fields of `MapNPC` (CS-0: M1's gold chests). */
@@ -44,7 +74,7 @@ export interface MapInspectSiteFields {
 }
 
 /** The site-only field names (D-CS18): a map not in `sites.yaml` may carry none of them. */
-export const SITE_MAP_FIELDS = ['sequences'] as const;
+export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water'] as const;
 export const SITE_NPC_FIELDS = ['chestGold'] as const;
 export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'blockedText', 'onText',
   'offText', 'once'] as const;
@@ -53,6 +83,9 @@ export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requi
 export interface SiteMap {
   id: string;
   band: string;
+  /** CS-1L (L10): the place type (crypt, house, cellar, tower, sea_cave, den, ...); its materials and props come from
+   *  that type's list (`layouts/sites/site_places.json`, siteMaterials.test.ts). */
+  place: string;
 }
 
 /** A door into a site: a world transition (`kind: world`, on `overworld`) or a town one (`kind: town`). */
@@ -86,6 +119,17 @@ export interface SiteTableException {
   reason: string;
 }
 
+/** CS-1L (L5): a clue to a site whose route starts outside it (a world element): an NPC's line (`npc`, an id on
+ *  `map`) or an inspect cell (a sign) within 3 cells of the spot or entrance `near`, whose text names `says` while
+ *  the band's start flags and `from` are held and the site's own flags are not. */
+export interface SiteClue {
+  map: string;
+  npc?: string;
+  near?: string;
+  from?: string[];
+  says: string;
+}
+
 export interface SiteData {
   id: string;
   number: number;
@@ -103,6 +147,11 @@ export interface SiteData {
   /** The named Remix anchor entrances (`cs<nn>_anchor_<role>`, D-CS11), each on one of the site's maps. */
   anchors?: string[];
   tableExceptions?: SiteTableException[];
+  /** CS-1L (L5): the clues outside the site (required when it has world elements). */
+  clues?: SiteClue[];
+  /** CS-2 fix2 (L29): the party level at which a careful party beats the boss about 80 % of the time (the boss sim);
+   *  it must suit the door's distance from the start (siteDistance.test.ts). */
+  bossLevel?: number;
 }
 
 /** A treasure and fight band (plan 5): its stages and caps. */

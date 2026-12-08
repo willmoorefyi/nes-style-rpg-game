@@ -7,52 +7,105 @@ the reachability roots of floors split by doors, drops or levers. Chests come fr
 """
 from __future__ import annotations
 
+import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from common import Room  # noqa: E402
+from sites import site_rules as RULES
+from sites import site_walls as WALLS  # noqa: E402
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
+# CS-1L (lesson L10): the materials of each place type (site_places.json lists what each type may use; sites.yaml
+# names every map's type; siteMaterials.test.ts). Every ground a site floor draws (- _ + % W F) has its entry.
 CRYPT = {"floor_stone": {"from": "ar_temple_floor_cool", "shade": 1.1},
-         "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.1},
+         "rubble": {"from": "ar_temple_floor_cool", "shade": 1.1},          # L21: the floor, E7 lays the rubble
          "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
          "in_wall_face": {"from": "temple_wall_face", "shade": 0.95},
-         "floor": {"from": "cobble", "shade": 0.6}}
-CAVE = {"floor_stone": {"from": "ar_cave"}, "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.1},
-        "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
-        "in_wall_face": {"from": "temple_wall_face", "hue": -170, "sat": 1.3, "shade": 1.0},
-        "floor": {"from": "ar_dirt", "shade": 0.8}, "water": {"from": "water", "shade": 0.7}}
-# CS-1 fix: the grave props a site map's inspect cells default to (one shared response per kind); a prop with its own
-# inspect cell keeps it
-GRAVES = {
-    "cs1_sarcophagus": ["A stone sarcophagus, its lid carved with a sword and a shepherd's crook.", "The name on it has worn away."],
-    "ar_stone_coffin": ["A stone coffin, its lid carved with a sleeping figure.", "The name on it has worn away."],
-    "ar_sealed_coffin": ["A coffin bound shut with bands of iron.", "Whoever lies inside was not meant to come out."],
-}
+         "floor": {"from": "cobble", "shade": 0.6}, "carpet": {"from": "ar_temple_floor_cool", "shade": 0.85}}
+CELLAR = dict(CRYPT)
+# CS-2 fix: the sea cave on its matched texture set (07_sea_cave, gen/approved/town/cs2_textures)
+CAVE = {"floor_stone": {"from": "cs2t_sea_cave_floor"}, "rubble": {"from": "cs2t_sea_cave_floor"},
+        "in_wall_top": {"from": "cs2t_sea_cave_ceiling"}, "in_wall_face": {"from": "cs2t_sea_cave_face"},
+        "floor": {"from": "cs2t_sea_cave_ground2"}, "carpet": {"from": "cs2t_sea_cave_floor", "shade": 0.6},
+        "water": {"from": "cs2t_sea_cave_water"}}
+# a signal tower: warm dressed flags (not the crypt's cold slate), tarred stone walls, a lighter raised dais (`+`)
+TOWER = {"floor_stone": {"from": "ar_temple_floor", "shade": 0.95}, "rubble": {"from": "ar_temple_floor", "shade": 0.95},
+         "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
+         "in_wall_face": {"from": "temple_wall_face", "hue": 20, "sat": 0.6, "shade": 0.8},
+         "floor": {"from": "ar_wood_floor", "shade": 0.8}, "carpet": {"from": "ar_temple_floor", "shade": 1.15}}
+# CS-2 fix: the den on its matched texture set (08_den): the canopy, the earth bank, the floor, the bedding (`+`)
+DEN = {"floor_stone": {"from": "cs2t_den_floor"}, "rubble": {"from": "cs2t_den_floor"},
+       "in_wall_top": {"from": "cs2t_den_ceiling"}, "in_wall_face": {"from": "cs2t_den_face"},
+       "carpet": {"from": "cs2t_den_ground2"}, "floor": {"from": "cs2t_den_floor", "shade": 0.85}}
+# CS-1L (lesson L1; CS-1 fix CS-L24 for the graves): every interactive prop kind's one shared default inspect line
+# (site_props.json); a prop with an inspect cell of its own keeps it
+PROPS = json.loads((Path(__file__).with_name("site_props.json")).read_text())["kinds"]
+EDGES = {t: rec["edges"] for t, rec in json.loads((Path(__file__).with_name("site_places.json")).read_text())["types"].items()}
+PROP_KIND = {part: kind for kind, rec in PROPS.items() for part in rec["parts"]}
+
+
+def prop_kind(obj: dict) -> str | None:
+    """The interactive kind of a placed object (its first part, without the `_<row>_<col>` suffix), or None."""
+    first = next((p for row in (obj.get("parts") or []) for p in row if p), None)
+    return PROP_KIND.get(re.sub(r"(_\d+)+$", "", first)) if first else None
+
+
 FLOORS = "-_%+="
 
 
-def art(piece: str, w: int = 1, h: int = 1) -> list[list[str]]:
-    """The parts grid of a CS-1 pack piece (gen/approved/town/cs1_sites: `cs1_<piece>_<r>_<c>`)."""
-    return [[f"cs1_{piece}_{r}_{c}" for c in range(w)] for r in range(h)]                            # the ground chars that open a wall (a floor-opening patch)
+def art(piece: str, w: int = 1, h: int = 1, pack: str = "cs1") -> list[list[str]]:
+    """The parts grid of a pack piece (gen/approved/town/cs1_sites, cs2_sites: `<pack>_<piece>_<r>_<c>`)."""
+    return [[f"{pack}_{piece}_{r}_{c}" for c in range(w)] for r in range(h)]                            # the ground chars that open a wall (a floor-opening patch)
 # CS-1 fix: a ruined town house (Rotting Row's ground floor): the interior kit's wood floor and plaster walls, rotted
 HOUSE_KITS = ["interior", "town", "castle", "temple"]
 HOUSE = {"floor": {"from": "floor", "shade": 0.72, "sat": 0.7}, "in_wall_face": {"from": "in_wall_face", "shade": 0.75, "sat": 0.8},
-         "in_wall_top": {"from": "in_wall_top", "shade": 0.6}, "rubble": {"from": "ar_temple_rubble", "shade": 0.85},
+         "in_wall_top": {"from": "in_wall_top", "shade": 0.6}, "rubble": {"from": "floor", "shade": 0.72, "sat": 0.7},
          "floor_stone": {"from": "ar_dirt", "shade": 0.75}, "carpet": {"from": "carpet", "shade": 0.5, "sat": 0.6}}
+# CS-2: the ELF place types on the CS-2 pack's textures (gen/approved/town/cs2_sites `materials`, cs2_art_cut.py: the
+# user-approved Bedrock textures, one file each, swappable); the rubble and the wall tops stay tinted AR materials
+# CS-2 fix: the barrow, the grove, the well cave, the thicket, the hollow and the cavern on their matched texture sets (the user's ChatGPT render, gen/approved/town/cs2_textures,
+# gen/cs2_tex_cut.py): ceiling, face, floor, ground 2 and the rubble decals; every edge is made in code from them
+BARROW = {"floor_stone": {"from": "cs2t_barrow_floor"}, "floor": {"from": "cs2t_barrow_floor", "shade": 0.85},
+          "carpet": {"from": "cs2t_barrow_ground2"}, "in_wall_face": {"from": "cs2t_barrow_face"},
+          "rubble": {"from": "cs2t_barrow_floor"}, "in_wall_top": {"from": "cs2t_barrow_ceiling"}}
+GROVE = {"floor_stone": {"from": "cs2t_grove_floor"}, "floor": {"from": "cs2t_grove_ground2"},
+         "carpet": {"from": "cs2t_grove_floor", "shade": 0.8}, "in_wall_face": {"from": "cs2t_grove_face"},
+         "rubble": {"from": "cs2t_grove_floor"}, "in_wall_top": {"from": "cs2t_grove_ceiling"},
+         "water": {"from": "cs2t_grove_water"}}
+WELL_CAVE = {"floor_stone": {"from": "cs2t_well_cave_floor"}, "floor": {"from": "cs2t_well_cave_ground2"},
+             "carpet": {"from": "cs2t_well_cave_floor", "shade": 0.6}, "in_wall_face": {"from": "cs2t_well_cave_face"},
+             "rubble": {"from": "cs2t_well_cave_floor"}, "in_wall_top": {"from": "cs2t_well_cave_ceiling"},
+             "water": {"from": "cs2t_well_cave_water"}}
+THICKET = {"floor_stone": {"from": "cs2t_thicket_floor"}, "floor": {"from": "cs2t_thicket_ground2"},
+           "carpet": {"from": "cs2t_thicket_floor", "shade": 0.6}, "in_wall_top": {"from": "cs2t_thicket_ceiling"},
+           "in_wall_face": {"from": "cs2t_thicket_face"}, "rubble": {"from": "cs2t_thicket_floor"},
+           "water": {"from": "water_calm", "shade": 0.7}}
+HOLLOW = {"floor_stone": {"from": "cs2t_hollow_floor"}, "floor": {"from": "cs2t_hollow_ground2"},
+          "carpet": {"from": "cs2t_hollow_floor", "shade": 0.55}, "in_wall_face": {"from": "cs2t_hollow_face"},
+          "rubble": {"from": "cs2t_hollow_floor"}, "in_wall_top": {"from": "cs2t_hollow_ceiling"}}
+CAVERN = {"floor_stone": {"from": "cs2t_cavern_floor"}, "floor": {"from": "cs2t_cavern_floor", "shade": 0.8},
+          "carpet": {"from": "cs2t_cavern_ground2"}, "in_wall_face": {"from": "cs2t_cavern_face"},
+          "rubble": {"from": "cs2t_cavern_floor"}, "in_wall_top": {"from": "cs2t_cavern_ceiling"},
+          "water": {"from": "cs2t_cavern_water"}}
+PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
+          "sea_cave": (CAVE, KITS), "den": (DEN, KITS), "barrow": (BARROW, KITS), "grove": (GROVE, KITS),
+          "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS)}
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 
 class SiteFloor(Room):
     """A site map: an Interior grid of solid wall, rooms carved out by the script."""
 
-    def __init__(self, n: int, map_id: str, name: str, w: int, h: int, *, script: str, mats: dict | None = None,
-                 exit_to: tuple[str, str], kits: list[str] | None = None):
+    def __init__(self, n: int, map_id: str, name: str, w: int, h: int, *, script: str, place: str,
+                 exit_to: tuple[str, str]):
         super().__init__(map_id, name, w, h)
-        self.n, self.script, self.mats, self.kits = n, script, mats or CRYPT, kits or KITS
+        self.n, self.script, self.place = n, script, place
+        self.mats, self.kits = PLACES[place]     # CS-1L (L10): the place type picks the materials and the kits
         self.exit = {"map": exit_to[0], "entrance": exit_to[1]}
         self.inspect: list[dict] = []
         self.patches: list[dict] = []
@@ -97,7 +150,8 @@ class SiteFloor(Room):
             faces = []
             for x, y in p["cells"]:
                 for k in (1, 2):
-                    if y - k < 0 or opened[y - k][x] != "W":
+                    # CS-2 fix (L17): a face keeps a wall top directly above it
+                    if y - k - 1 < 0 or opened[y - k][x] != "W" or opened[y - k - 1][x] != "W":
                         break
                     faces.append([x, y - k])
             if faces:
@@ -108,10 +162,13 @@ class SiteFloor(Room):
                 out.append(rec)
         return out
 
-    def grave_looks(self) -> tuple[list[dict], list[tuple[int, int]]]:
-        """CS-1 fix: a default inspect cell on the foot of every grave prop (`GRAVES`) that has none of its own, and the
-        grave cells skipped for having no walkable 4-neighbour (the compiler's rule for an inspect cell)."""
-        have = {(c["x"], c["y"]) for c in self.inspect}
+    def prop_looks(self) -> tuple[list[dict], list[tuple[int, int]]]:
+        """CS-1L (L1): a default inspect cell (its kind's line, `PROPS`) on the foot of every interactive prop that has
+        none of its own (an inspect cell on one of its cells, or on a blocked cell beside it), else on another of its
+        cells with a free walkable 4-neighbour; and the props skipped for having none (the compiler's rule for an
+        inspect cell; siteProps.test.ts then fails)."""
+        own = {(c["x"], c["y"]) for c in self.inspect}
+        have = set(own)
         taken = {(n["x"], n["y"]) for n in self.npcs}
         for o in self.objects:
             parts = o.get("parts") or [[None]]
@@ -119,39 +176,54 @@ class SiteFloor(Room):
                 for i, part in enumerate(row):
                     if part and j >= (o.get("above_rows") or 0) and o.get("block") is not False:
                         taken.add((o["x"] + i, o["y"] + j))
+        walk = lambda x, y: self.g.inside(x, y) and self.g[x, y] in FLOORS and (x, y) not in taken  # noqa: E731
+        self._walk = walk
         out, skipped = [], []
         for o in self.objects:
-            parts = o.get("parts") or [[None]]
-            kind = next((k for k in GRAVES if (parts[0][0] or "").startswith(k + "_")), None)
+            kind = prop_kind(o)
             if kind is None:
                 continue
-            cells = {(o["x"] + i, o["y"] + j) for j, r in enumerate(parts) for i, _ in enumerate(r)}
-            if cells & have:
+            parts = o.get("parts") or [[None]]
+            cells = [(o["x"] + i, o["y"] + j) for j, r in enumerate(parts) for i, p in enumerate(r) if p]
+            beside = {(x + dx, y + dy) for x, y in cells for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1))}
+            if set(cells) & own or any(c in own and not walk(*c) for c in beside - set(cells)):
                 continue
-            fx, fy = o["x"], o["y"] + len(parts) - 1
-            near = [(fx + dx, fy + dy) for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1))
-                    if self.g.inside(fx + dx, fy + dy) and self.g[fx + dx, fy + dy] in FLOORS and (fx + dx, fy + dy) not in taken]
-            if not near:
-                skipped.append((fx, fy))
+            foot = [c for c in cells if c[1] == max(y for _, y in cells)]
+            spot = next((c for c in foot + [c for c in cells if c not in foot]
+                         if any(walk(c[0] + dx, c[1] + dy) for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1)))), None)
+            if spot is None or spot in have:
+                skipped.append(cells[-1])
                 continue
-            out.append({"x": fx, "y": fy, "text": list(GRAVES[kind])})
-            have |= cells
+            out.append({"x": spot[0], "y": spot[1], "text": list(PROPS[kind]["text"])})
+            have.add(spot)
         return out, skipped
 
     def write_floor(self, header: str, entrances: dict, *, table: list[dict] | None, roots: list | None = None,
                     backdrop: str = "temple", extra: dict | None = None, music: str = "dungeon"):
         """`table`: the floor's five rows (None: a quiet map, chance 0). `roots`: the entrances (names or cells) the
         compiler's reachability check also starts from (areas behind levers and drops; the solver proves them)."""
+        RULES.fix_faces(self.g)                                                  # CS-2 fix: L17
+        extra = dict(extra or {})
+        if (k := WALLS.top_deficit(self.g)):                                     # CS-2 fix2: L23
+            WALLS.pad_top(self, k, entrances, extra)
+            roots = [[r[0], r[1] + k] if isinstance(r, list) else r for r in roots or []] or None
+            print(f"{self.id}: {k} wall row(s) added on top (L23); every place moved down {k}")
         quiet = {"encounterChance": CHANCE if table else 0, **({"encounters": table} if table else {}),
                  "battleBackgrounds": {"default": backdrop},
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
-        doc = {"exit": self.exit, **(extra or {})}
+        doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": EDGES[self.place], **extra}   # L18, L19
+        bad = WALLS.thicken(self, entrances)                                     # CS-2 fix2: L23, L25
+        if bad:
+            raise SystemExit(f"{self.id}: walls too thin to hold a 2-row face, and no free row to grow into: {bad}")
         self.patches = [p for p in self.patches if not p["id"].endswith("_face")]
+        RULES.poses(self.objects + [o for p in self.patches for o in p.get("objects") or []], self.id)   # L14
+        RULES.solid_states(self.objects, self.patches)                           # L15
         self.patches += self.opening_faces()
-        graves, skipped = self.grave_looks()
-        self.inspect = self.inspect + graves
+        props, skipped = self.prop_looks()
+        self.inspect = self.inspect + props
+        self.inspect += RULES.spread_looks(self.objects, self.inspect, self._walk)   # L16
         if skipped:
-            print(f"{self.id}: grave props without a walkable neighbour (no default inspect): {skipped}")
+            print(f"{self.id}: interactive props without a walkable neighbour (no default inspect): {skipped}")
         for k, v in (("inspect", self.inspect), ("patches", self.patches), ("sequences", self.sequences),
                      ("scriptedEncounters", self.encounters_), ("keyItemGates", self.gates)):
             if v:

@@ -14,24 +14,20 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_cave
+    from: cs2t_sea_cave_floor
   rubble:
-    from: ar_temple_rubble_cool
-    shade: 1.1
+    from: cs2t_sea_cave_floor
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.35
+    from: cs2t_sea_cave_ceiling
   in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 1.3
-    shade: 1.0
+    from: cs2t_sea_cave_face
   floor:
-    from: ar_dirt
-    shade: 0.8
+    from: cs2t_sea_cave_ground2
+  carpet:
+    from: cs2t_sea_cave_floor
+    shade: 0.6
   water:
-    from: water
-    shade: 0.7
+    from: cs2t_sea_cave_water
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -43,7 +39,7 @@ ground: |
   WWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
   WWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
   WWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWW
   WWWFFFFFFFFFFFFFF--FFFFFFFFFFFFFFFFFFWWW
   WWWFFFFFFFFFFFFFF--FFFFFFFFFFFFFFFFFFWWW
   WWW----------------------------------WWW
@@ -97,6 +93,7 @@ objects:
   - [cs1_fishing_net_coil_0_0]
   x: 24
   y: 24
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
@@ -107,6 +104,7 @@ objects:
   - [ar_barrel_tipped_0_0]
   x: 22
   y: 23
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
@@ -160,6 +158,8 @@ no_unreachable_walkable:
   reach_roots: [south_bank]
 canSave: true
 exit: {map: overworld, entrance: a1_cove}
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, foam: surf, ground2: _, rubble: cs2t_sea_cave_rubble}
 inspect:
 - x: 17
   y: 16
@@ -173,6 +173,21 @@ inspect:
   y: 25
   text: ['A cold fire ringed with stones. The deserters'' last meal was fish, by the bones.', A tally of shares is scratched in the rock beside
       it. Every name but one is crossed out.]
+- x: 30
+  y: 22
+  text: [Crates stacked high and lashed with rope., 'They are nailed shut, and too heavy to shift.']
+- x: 31
+  y: 22
+  text: ['A small keg, its bung hammered in tight.', It smells strongly of rum.]
+- x: 32
+  y: 23
+  text: [Crates stacked high and lashed with rope., 'They are nailed shut, and too heavy to shift.']
+- x: 5
+  y: 24
+  text: ['An iron cage, its door hanging open.', It is empty.]
+- x: 22
+  y: 23
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 scriptedEncounters:
 - x: 18
   y: 17

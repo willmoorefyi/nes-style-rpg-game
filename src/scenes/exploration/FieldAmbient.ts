@@ -4,7 +4,8 @@
  * pick of the SMOKE experiment), drawn in art px (48 per cell) scaled to the field tile, so they keep the field art's
  * pixel size; their motion is the pure `smokeState` (smoke/smokeMotion.ts, no PixiJS).
  * `flame` (AR-P2): a lit prop's light, flame/FlameLight.ts (the flicker of its flame pixels and a dithered glow; the
- * pure motion is flame/flameMotion.ts).
+ * pure motion is flame/flameMotion.ts). CS-2 fix2 (L28): a site map's `water`, water/WaterShimmer.ts (drifting ripple
+ * lines and glints over every water cell; the pure motion is water/waterMotion.ts).
  */
 import type { Container } from 'pixi.js';
 import type { MapData } from '../../types/index.js';
@@ -15,6 +16,8 @@ import { VOLCANO_SMOKE, type SmokeStyle } from './smoke/smokeStyles.js';
 import { SmokeColumn } from './smoke/SmokeColumn.js';
 import { FlameLight } from './flame/FlameLight.js';
 import { FLAME_LOOP_MS } from './flame/flameMotion.js';
+import { WaterShimmer } from './water/WaterShimmer.js';
+import { WATER_FRAMES, WATER_FRAME_MS } from './water/waterMotion.js';
 
 const MS_PER_FRAME = 1000 / 60;
 
@@ -23,6 +26,7 @@ export class FieldAmbient {
   /** Each smoke column's cell (PT3-R1: FieldRooms hides the effects outside the hero's room). */
   private cells: { x: number; y: number }[] = [];
   private lights: FlameLight[] = [];
+  private water: WaterShimmer | null = null;
   private ms = 0;
   /** The cells PT3-R1's rooms hide (null: none), and the live flags a `requiredFlag` light reads (CS-1 fix). */
   private hidden: ((x: number, y: number) => boolean) | null = null;
@@ -34,6 +38,10 @@ export class FieldAmbient {
   setMap(map: MapData, world: Container, tilePx: number = TILE_SIZE): void {
     this.clear();
     const px = tilePx / AMBIENT_CELL_PX;
+    if (map.water) {
+      this.water = new WaterShimmer(map.water, tilePx);
+      for (const n of this.water.nodes) world.addChild(n);
+    }
     for (const e of map.ambient ?? []) {
       if (e.kind === 'flame') {
         const light = new FlameLight(e, tilePx);
@@ -63,14 +71,20 @@ export class FieldAmbient {
 
   /** `dt` in frames (the game ticker's deltaTime). */
   update(dt: number): void {
-    if (!this.columns.length && !this.lights.length) return;
+    if (!this.columns.length && !this.lights.length && !this.water) return;
     if (this.lights.some((l) => l.effect.requiredFlag)) this.setHidden(this.hidden);   // a beacon lit this frame
-    this.ms = (this.ms + dt * MS_PER_FRAME) % (this.style.periodMs * FLAME_LOOP_MS);   // a multiple of both loops
+    // a multiple of every loop (the smoke's, the flame's and the water's)
+    this.ms = (this.ms + dt * MS_PER_FRAME) % (this.style.periodMs * FLAME_LOOP_MS * WATER_FRAMES * WATER_FRAME_MS);
     this.draw();
   }
 
   get count(): number {
     return this.columns.length + this.lights.length;
+  }
+
+  /** The water effect (null on a map without water; for tests and probes). */
+  get shimmer(): WaterShimmer | null {
+    return this.water;
   }
 
   /** The prop lights (read-only; for tests and probes). */
@@ -98,6 +112,8 @@ export class FieldAmbient {
   clear(): void {
     for (const c of this.columns) c.destroy();
     for (const l of this.lights) l.destroy();
+    this.water?.destroy();
+    this.water = null;
     this.columns = [];
     this.cells = [];
     this.lights = [];
@@ -106,5 +122,6 @@ export class FieldAmbient {
   private draw(): void {
     for (const c of this.columns) c.draw(this.ms);
     for (const l of this.lights) l.draw(this.ms);
+    this.water?.draw(this.ms);
   }
 }

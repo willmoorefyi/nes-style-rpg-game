@@ -1035,6 +1035,12 @@
   face: a small cluster of shiny black eyes on the front of the head and the two large fangs are readable in every cell
   extra_negative: a glossy body, an hourglass mark, a web, more than eight legs
   seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R102): a rear-up attack; 1235 (R103): the idle touches the cell top
+  variants:
+    # the Broodmother (135, pass CS-2 site boss): the orange-brown fur to ash-white silk, the dark browns to venom
+    # violet-black (two ramps): a ghost-pale mother over two black daughters
+    - id: broodmother
+      map: {"#734231": "#5a635a", "#8c5239": "#737b73", "#944221": "#848c84", "#9c6339": "#a5ada5", "#bd6b39": "#c6cec6", "#ce8c5a": "#e7efe7", "#291818": "#211029", "#422121": "#311839", "#4a2929": "#422152", "#633931": "#52296b"}
+
 - id: ghast
   # "Ghast" (024): a tougher ghoul-like undead in a shroud, long arms (distinct from the zombie and the ghoul)
   size: small
@@ -1157,6 +1163,12 @@
   face: its snarling stone face with glowing orange eyes and fangs is readable
   extra_negative: red skin, a trident, a pedestal, feathers, a weapon, a third wing, a cape, flying stone chips
   seeds: [1235, 1234]   # 1234 (ROSTER_LOG R123): the attack claws sliced at the raw's one-third line, one wing in the hurt
+  variants:
+    # the Moon Sentinel (134, pass CS-2 site boss): the nine stone greys to moonstone white-blue, the orange eyes to
+    # moon cyan (two ramps)
+    - id: moon_sentinel
+      map: {"#292939": "#21314a", "#39424a": "#31425a", "#4a525a": "#42526b", "#5a5a63": "#52637b", "#636b6b": "#63738c", "#737b7b": "#7b8ca5", "#848c8c": "#94a5bd", "#949494": "#a5b5ce", "#a5ada5": "#c6d6e7", "#de8c39": "#9cefff"}
+
 - id: bloodbones
   # "Bloodbones" (031): a heavily strengthened skeleton (distinct from the skeleton: larger, breastplate, two blades)
   size: small
@@ -1204,6 +1216,11 @@
   face: a dark hood opening with two cold blue lights, no other face
   extra_negative: legs, feet, a skull face, a scythe, a weapon, a lantern, black smoke silhouette
   seeds: [1234]
+  variants:
+    # the Gloam Gaoler (136, pass CS-2 site boss): the eight blue robes to dusk violet ("gloam"), his rust chains kept
+    - id: gloam_gaoler
+      map: {"#182942": "#211831", "#29394a": "#312942", "#394a63": "#42395a", "#4a5a73": "#524a6b", "#5a6b84": "#635a84", "#6b8c9c": "#7b739c", "#84a5bd": "#9c94b5", "#9cc6d6": "#bdb5d6"}
+
 - id: anaconda
   # "Anaconda" (036): a large constrictor (no hood: distinct from the cobra)
   size: large
@@ -1353,6 +1370,11 @@
     # yellow-green (one ramp; its rust specks on the blade follow it)
     - id: fever_wight
       map: {"#524239": "#7b8429", "#635242": "#8c9431", "#312129": "#424a18"}
+    # the Barrow King (133, pass CS-2 site boss, user ruling 2026-12-06: a wight variant, not a second mummy): the
+    # tabard to silver-blue grave-silk and the light greys (hood crown, sword gleam, trim) to tarnished elven gold
+    - id: barrow_king
+      map: {"#312129": "#424a63", "#524239": "#737b9c", "#635242": "#a5adc6", "#949494": "#9c7b39", "#a5a5a5": "#c6a552"}
+
 - id: ochre_jelly
   # "Ochre Jelly" (044): stacked lumpy jelly (distinct from the slime, ooze and flan)
   size: small

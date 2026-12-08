@@ -37,21 +37,21 @@ describe('bestiary model: order and numbering', () => {
     expect(byId('lich_2').label).toBe('124 Rime Sovereign II');
     expect(byId('chaos').label).toBe('128 Chaos');
     // pass CS (user ruling 2026-12-06): the site bosses follow Chaos as their own entries, in site order
-    expect(entries.slice(128).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha']);
-    // 1-132 are all listed (the classic pass filled 051 Piranha), so the list place equals num everywhere
-    expect(titleCount(byId('garland'), entries.length, data)).toBe('012 Garland  12/132');
-    expect(titleCount(byId('lich'), entries.length, data)).toBe('049 Rime Sovereign  49/132');
-    expect(titleCount(byId('grave_warden'), entries.length, data)).toBe('129 Grave Warden  129/132');
+    expect(entries.slice(128).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha', '133 Barrow King', '134 Moon Sentinel', '135 Broodmother', '136 Gloam Gaoler']);
+    // 1-136 are all listed (the classic pass filled 051 Piranha), so the list place equals num everywhere
+    expect(titleCount(byId('garland'), entries.length, data)).toBe('012 Garland  12/136');
+    expect(titleCount(byId('lich'), entries.length, data)).toBe('049 Rime Sovereign  49/136');
+    expect(titleCount(byId('grave_warden'), entries.length, data)).toBe('129 Grave Warden  129/136');
   });
 
-  it('the real numbering: every num from 001 to 132 exactly once, in order (FF1 128, then the site bosses)', () => {
+  it('the real numbering: every num from 001 to 136 exactly once, in order (FF1 128, then the site bosses)', () => {
     const nums = entries.map((e) => Number(e.label.slice(0, 3)));
-    expect(nums).toEqual(Array.from({ length: 132 }, (_, i) => i + 1));
+    expect(nums).toEqual(Array.from({ length: 136 }, (_, i) => i + 1));
     for (const e of entries) expect(e.label, e.id).toBe(`${String(e.enemy.num).padStart(3, '0')} ${e.enemy.name}`);
     // 050 Ankheg is followed by 051 Piranha (the silver kin, the user's render), then 052 Red Piranha
     const ankheg = entries.findIndex((e) => e.id === 'ankheg');
     expect(entries[ankheg + 1].label).toBe('051 Piranha');
-    expect(titleCount(entries[ankheg + 1], entries.length, data)).toBe('051 Piranha  51/132');
+    expect(titleCount(entries[ankheg + 1], entries.length, data)).toBe('051 Piranha  51/136');
     expect(entries[ankheg + 2].label).toBe('052 Red Piranha');
   });
 

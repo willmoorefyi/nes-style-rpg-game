@@ -140,3 +140,7 @@ grave_warden: {scale: 2.95, tex: 2.95, smooth: [despur]}    # 1.18x the mummy's 
 fever_wight: {scale: 2.4, tex: 2.4, smooth: [despur]}       # 1.2x the wight's 2
 deserter_mate: {scale: 2.4, tex: 2.4, smooth: [despur, edges]}   # 1.2x the pirate's 2 (its `edges` kept)
 grey_alpha: {scale: 2.95, tex: 2.95, smooth: [despur]}      # 1.18x the gr_wolf's 2.5
+barrow_king: {scale: 2.95, tex: 2.95, smooth: [despur]}      # 1.48x the wight's 2: above the Fever Wight (2.4) and his ghasts (175 px)
+moon_sentinel: {scale: 2.95, tex: 2.95, smooth: [despur]}    # 1.18x the gargoyle's 2.5
+broodmother: {scale: 2.4, tex: 2.4, smooth: [despur]}        # 1.2x the tarantula's 2
+gloam_gaoler: {scale: 3.5, tex: 3.5, smooth: [despur]}       # 1.75x the wraith's 2: 252 px, clearly above his 190 px shadows (ruling 2026-12-06)

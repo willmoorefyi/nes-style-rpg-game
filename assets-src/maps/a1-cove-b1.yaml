@@ -14,24 +14,20 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_cave
+    from: cs2t_sea_cave_floor
   rubble:
-    from: ar_temple_rubble_cool
-    shade: 1.1
+    from: cs2t_sea_cave_floor
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.35
+    from: cs2t_sea_cave_ceiling
   in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 1.3
-    shade: 1.0
+    from: cs2t_sea_cave_face
   floor:
-    from: ar_dirt
-    shade: 0.8
+    from: cs2t_sea_cave_ground2
+  carpet:
+    from: cs2t_sea_cave_floor
+    shade: 0.6
   water:
-    from: water
-    shade: 0.7
+    from: cs2t_sea_cave_water
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -44,8 +40,8 @@ ground: |
   WWWW----------WWWWWWWWWWWWWWWW----------WWWW
   WWWW----------WWWWWWWWWWWWWWWW-%--------WWWW
   WWWW----------WWWWWWWWWWWWWWWW----------WWWW
-  WWWW-%--------WWWWWWWWWWWWWWWWWWWWW--WWWWWWW
-  WWWW----------FFFFFFFFFFFFFFFFFFFFF--FFFWWWW
+  WWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWW
+  WWWWFFFF--FFFFFFFFFFFFFFFFFFFFFFFFF--FFFWWWW
   WWWWFFFF--FFFFFFFFFFFFFFFFFFFFFFFFF--FFFWWWW
   WWWW------------------------------------WWWW
   WWWW--%---------------------------------WWWW
@@ -85,6 +81,7 @@ objects:
   x: 36
   y: 25
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_smuggler_crates_0_0]
@@ -100,6 +97,7 @@ objects:
   - [cs1_fishing_net_coil_0_0]
   x: 31
   y: 5
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_stalagmite_0_0]
@@ -169,6 +167,8 @@ no_unreachable_walkable:
   reach_roots: [fallen_stair, from_b2]
 canSave: true
 exit: {map: overworld, entrance: a1_cove}
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, foam: surf, ground2: _, rubble: cs2t_sea_cave_rubble}
 inspect:
 - x: 8
   y: 4
@@ -183,6 +183,15 @@ inspect:
       roof.]
 - x: 34
   y: 3
-  text: [Steps climb to a cave mouth. Daylight and the cries of gulls come down them., 'The islet offshore, you guess, below the tower.']
+  text: &id001 [Steps climb to a cave mouth. Daylight and the cries of gulls come down them., 'The islet offshore, you guess, below the tower.']
+- x: 10
+  y: 6
+  text: [Crates stacked high and lashed with rope., 'They are nailed shut, and too heavy to shift.']
+- x: 11
+  y: 6
+  text: ['A small keg, its bung hammered in tight.', It smells strongly of rum.]
+- x: 35
+  y: 3
+  text: *id001
 ambient:
 - {kind: flame, prop: wall_torch, x: 32, y: 2}

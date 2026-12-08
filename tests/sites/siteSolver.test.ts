@@ -18,7 +18,7 @@ const t = (x: number, y: number, targetMap: string, targetEntrance: string): Map
   ({ x, y, targetMap, targetEntrance });
 const ROOM = ['#######', '#.....#', '#.....#', '#.....#', '#######'];
 const site = (maps: MapData[], over: Partial<SiteData> = {}): SiteSolverInput => ({
-  site: { id: 'cs99', number: 99, name: 'Test', region: 'a1', band: 'B1', maps: maps.map((m) => ({ id: m.id, band: 'B1' })),
+  site: { id: 'cs99', number: 99, name: 'Test', region: 'a1', band: 'B1', maps: maps.map((m) => ({ id: m.id, band: 'B1', place: 'crypt' })),
     doors: [{ kind: 'world', map: 'overworld', entrance: 'door', target: maps[0].id, targetEntrance: 'arrival' }],
     boss: 'CS99_BOSS', chests: 0, ...over },
   maps: new Map(maps.map((m) => [m.id, m])), flags: [], items: [],

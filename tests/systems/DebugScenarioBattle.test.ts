@@ -50,6 +50,15 @@ describe('S6: a debug battle ends back on the title', () => {
     expect(game.scenes.switchTo).not.toHaveBeenCalled();
   });
 
+  it('run_away: the scenario boosts (a certain escape) are set before the battle starts', async () => {
+    const game = fakeGame() as ReturnType<typeof fakeGame> & { boosts?: unknown };
+    const scenarios = parse(readFileSync('assets/data/debug-scenarios.yaml', 'utf8')) as DebugScenario[];
+    const runAway = scenarios.find(s => s.id === 'run_away')!;
+    await new DebugScenarioLoader(game as unknown as Game).run({ ...runAway, party: [] });
+    expect(game.boosts).toMatchObject({ alwaysEscape: true, gold: 1, xp: 1 });
+    expect(runAway.enemies).toEqual(['goblin']);
+  });
+
   it('defeat opens Game Over', async () => {
     const game = fakeGame();
     await new DebugScenarioLoader(game as unknown as Game).run(battle);

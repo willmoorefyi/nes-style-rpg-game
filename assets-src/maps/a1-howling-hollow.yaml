@@ -14,25 +14,18 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_dirt
-    shade: 0.85
+    from: cs2t_den_floor
   rubble:
-    from: ar_temple_rubble_cool
-    shade: 0.9
+    from: cs2t_den_floor
   in_wall_top:
-    from: ar_forest
-    shade: 0.55
+    from: cs2t_den_ceiling
   in_wall_face:
-    from: temple_wall_face
-    hue: -150
-    sat: 0.9
-    shade: 0.8
+    from: cs2t_den_face
   carpet:
-    from: ar_cave
-    shade: 0.25
+    from: cs2t_den_ground2
   floor:
-    from: ar_dirt
-    shade: 0.7
+    from: cs2t_den_floor
+    shade: 0.85
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -43,7 +36,7 @@ ground: |
   WWWWWWWWWWWWWWWW-%--------------WW-%---------WWW
   WWWWWWWWWWWWWWWW----------------WW-----------WWW
   WWWWWWWWWWWWWWWW----------------FF-----------WWW
-  WWWWWWWWWWWWWWWW---+--------+---FF-----------WWW
+  WWWWWWWWWWWWWWWW----------------FF-----------WWW
   WWWWWWWWWWWWWWWW-----------------------------WWW
   WWWWWWWWWWWWWWWW----------------WW-----------WWW
   WWWWWWWWWWWWWWWW----------------WW-----------WWW
@@ -55,7 +48,7 @@ ground: |
   WWWFFFFFFFFFFFWW----------------WWWWWWWWWWWWWWWW
   WWWFFFFFFFFFFFWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
   WWW-----------WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
-  WWW-+---------WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
+  WWW-----------WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
   WWW---------%-WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
   WWW-----------WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
   WWW-----------WWFFFFFFF--FFFFFFFWWWWWWWWWWWWWWWW
@@ -76,34 +69,54 @@ entrances:
 objects:
 - type: deco
   parts:
+  - [cs2_shaft_small_0_0]
+  x: 19
+  y: 9
+  walkable_rows: [0]
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs2_shaft_small_0_0]
+  x: 28
+  y: 9
+  walkable_rows: [0]
+  behind_rows: 0
+- type: deco
+  parts:
   - [ar_bone_pile_0_0]
   x: 18
   y: 30
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 29
   y: 31
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 8
   y: 25
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 25
   y: 14
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 40
   y: 12
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 21
   y: 16
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_hanging_bones_0_0]
@@ -137,6 +150,7 @@ objects:
   - [ar_skeleton_slumped_0_0]
   x: 44
   y: 9
+  behind_rows: 0
 npcs:
 - id: cs04_chest_west_run
   sprite: chest
@@ -157,7 +171,6 @@ transitions:
 - {x: 24, y: 35, targetMap: overworld, targetEntrance: a1_hollow}
 - {x: 19, y: 9, targetMap: a1-howling-hollow-b1, targetEntrance: drop_west}
 - {x: 28, y: 9, targetMap: a1-howling-hollow-b1, targetEntrance: drop_east}
-- {x: 4, y: 21, targetMap: a1-howling-hollow, targetEntrance: arrival}
 encounterChance: 8
 encounters:
 - groups:
@@ -181,13 +194,19 @@ no_unreachable_walkable:
   reach_roots: [ledge]
 canSave: true
 exit: {map: overworld, entrance: a1_hollow}
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, ground2: +, rubble: cs2t_den_rubble}
 inspect:
 - x: 18
   y: 9
   text: [The floor here has fallen in. A black pit drops away among the roots., 'You hear water far below, and something padding.']
+- x: 29
+  y: 9
+  text: ['A second pit gapes in the floor here, its rim crumbling into the dark.', Loose earth trickles over the edge. Whatever falls in will
+      not climb back out this way.]
 - x: 3
   y: 21
-  text: ['A fox run, worn smooth, tunnels away under the roots.', It seems to curl back toward the den mouth.]
+  text: ['A fox run, worn smooth, tunnels away under the roots.', It is far too narrow for you to follow.]
 - x: 23
   y: 25
   text: ['Claw marks score the earth walls, higher than a man can reach.', Whatever leads this pack is no common wolf.]

@@ -1,0 +1,49 @@
+/**
+ * CS-1L, lesson L8 (docs/CLASSIC_SITES_PLAN.md 18): the solver's witness route through a site, for the fresh-save
+ * browser walkthrough (`npm run sites:walk`, scripts/sites-walk.ts). From the first door that needs no site flag, the
+ * shortest route (BFS) to the boss, then from the state after the boss the shortest route to a way out of the site.
+ * Each step is the solver's own action: a step in a direction (onto a stair, a plate or the boss cell too), a lever
+ * pulled in a direction, or a walk outside from a way out to another door (the browser plans that walk on the map
+ * the door stands on).
+ */
+import { doorStarts, SiteGraph, type SiteAction, type SiteSolverInput, type SiteState } from './siteGraph.js';
+
+export interface RouteStep {
+  act: SiteAction;
+  /** The state the action reaches (for an exit: the cell of the way out, on its map, with the flags held). */
+  to: SiteState;
+}
+
+export interface SiteRoute {
+  /** The door the walk starts at (index into `site.doors`). */
+  door: number;
+  start: SiteState;
+  /** Start -> the boss (its last step starts the boss fight). */
+  toBoss: RouteStep[];
+  /** The state after the boss -> a way out (its last step is onto the way out's transition). */
+  toExit: RouteStep[];
+}
+
+/** The witness route, or a reason when there is none (the solver's S1 / S2 then fail too). */
+export function siteRoute(input: SiteSolverInput): SiteRoute | string {
+  const starts = doorStarts(input);
+  const door = starts.findIndex((d) => d.state && d.state.flags.length === 0);
+  if (door < 0) return 'no door needs no site flag';
+  const start = starts[door].state!;
+  const g = new SiteGraph(input);
+  g.explore([start]);
+  const boss = [...g.nodes.entries()].find(([, s]) => s.flags.includes(input.site.boss));
+  if (!boss) return `the boss (${input.site.boss}) is not reached from ${starts[door].door}`;
+  const toBoss = g.routeTo(boss[0]).map(({ act, state }) => ({ act, to: state }));
+  const after = new SiteGraph(input);
+  after.explore([boss[1]]);
+  const exit = [...after.exits.entries()][0];
+  if (!exit) return `no way out after the boss at ${boss[1].map} (${boss[1].x},${boss[1].y})`;
+  const [, { from, act }] = exit;
+  const last = after.nodes.get(from)!;
+  const toExit = after.routeTo(from).map(({ act: a, state }) => ({ act: a, to: state }));
+  const dx = act.kind === 'step' ? act.dx : 0;
+  const dy = act.kind === 'step' ? act.dy : 0;
+  toExit.push({ act, to: { ...last, x: last.x + dx, y: last.y + dy } });
+  return { door, start, toBoss, toExit };
+}

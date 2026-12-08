@@ -22,8 +22,31 @@ def npc(nid: str, sprite: str, x: int, y: int, dialog: list, tint: str | None = 
     return {"id": nid, "sprite": sprite, "x": x, "y": y, "dialog": dialog, **({"tint": tint} if tint else {}), **kw}
 
 
+# pass CS-2 (lesson L5, user ruling 2026-12-06: an Elfheim line per ELF site): each line is added to every branch
+CS_CLUES = {
+    "elfheim_lamplighter": ["The old kings sleep in the barrow under the rise, past the graves. Their lamps went out the "
+                            "night the prince fell asleep.",
+                            "If you go down, take a lamp from the mourners' stand. Nothing else gives light in that dark."],
+    "elfheim_elder": ["On the heath past the south gate stands the moon ring. My grandmother walked its stones as the moon "
+                      "walks, from her dark to her fullness, and the well opened for her."],
+    "elfheim_gardener": ["My best webwort came from the woodcutters' camp in the west wood, past the marsh road.",
+                         "Then webs as thick as rope came up from the delta, and the camp went quiet."],
+    "elfheim_scout": ["Under the keep's crag, west of its door, there's a cleft the soldiers called the Gloam. They dropped "
+                      "their prisoners down its shafts.",
+                      "Every shaft lands somewhere else, they say, and none climbs back the way it fell."],
+}
+
+
 def outdoor() -> list[dict]:
-    """The outdoor people (none is a keeper). Coordinates are elfheim.yaml cells (layouts/elf/town_elfheim.py)."""
+    """The outdoor people (none is a keeper), with the CS-2 site clues. Coordinates are elfheim.yaml cells."""
+    out = _outdoor()
+    for n in out:
+        for branch in n["dialog"] if n["id"] in CS_CLUES else ():
+            branch["text"] = [*branch["text"], *CS_CLUES[n["id"]]]
+    return out
+
+
+def _outdoor() -> list[dict]:
     return [
         npc("elfheim_gate_warden", "elf_guard", 23, 45, talk(
             ["A ship out of the Aldi, and humans on it. The hedge let you in, so I will too. Welcome to Elfheim.",

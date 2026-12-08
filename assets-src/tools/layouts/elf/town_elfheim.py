@@ -22,6 +22,7 @@ from common import Grid, polygon_mask, write_map  # noqa: E402
 from town_common import TURRET, Outdoor, flag, win  # noqa: E402
 import town_theme as THEME  # noqa: E402
 import town_elfheim_people as people  # noqa: E402
+import town_elfheim_barrow as BARROW  # noqa: E402
 
 W, H = 52, 50
 CX = 25                                          # the high street, x 25-26; the castle door column
@@ -163,6 +164,7 @@ INSPECT = [{"x": SIGNPOST[0], "y": SIGNPOST[1], "text": [
     "The north lane runs on through the west and east gates.",
     "The magic shops: west along the south lane, then down to the magic lane. The inn stands east of the street.",
 ]}] + [{"x": x, "y": y, "text": text} for (x, y, _, text) in GRAVES]
+INSPECT += BARROW.add(g, obj, deco, ROAD)     # pass CS-2: the barrow mound over site 5 (town_elfheim_barrow.py)
 
 # ── the ring of living hedges: every cell outside the ring is hedge (round bushes on the bastion bends) ──
 roads = {(x, y) for y in range(H) for x in range(W) if g[x, y] in ":,=~"}
@@ -182,13 +184,13 @@ doc = {
     "name": "Elfheim",
     "kits": ["town", "castle"],
     "music": "town",
-    "entrances": {"gate": [CX, 46], "west_gate": [2, SIDE_ROWS[0]], "east_gate": [W - 3, SIDE_ROWS[0]]},
+    "entrances": {"gate": [CX, 46], "west_gate": [2, SIDE_ROWS[0]], "east_gate": [W - 3, SIDE_ROWS[0]], **BARROW.door()[0]},
     "objects": town.objects,
     "npcs": people.outdoor(),
     "inspect": INSPECT,
     "transitions": [{"x": x, "y": H - 1, "targetMap": "overworld", "targetEntrance": "elf_elfheim"} for x in (CX, CX + 1)]
     + [{"x": x, "y": y, "targetMap": "overworld", "targetEntrance": f"elf_elfheim_{side}"}
-       for side, x in (("west", 0), ("east", W - 1)) for y in SIDE_ROWS],
+       for side, x in (("west", 0), ("east", W - 1)) for y in SIDE_ROWS] + BARROW.door()[1],
     "encounterChance": 0,
     "encounters": [],
     "canSave": True,

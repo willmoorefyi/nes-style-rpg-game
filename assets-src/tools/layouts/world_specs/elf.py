@@ -29,6 +29,7 @@ from worldgen.bundle import (Approach, Barrier, ClimateHint, Continent, Corridor
 
 from .common import sites
 from .scale import at, moved
+from elf import world_sites_cs as CSELF  # pass CS-2: the site doors
 
 
 def A(*pts) -> tuple:
@@ -97,7 +98,9 @@ def spec() -> RegionSpec:
         spots=[SpotDef("elf_s_keep", "elf_keep", (0, 0), "land"),
                SpotDef("elf_s_elfheim", "elf_elfheim", (0, 0), "land"),
                SpotDef("elf_s_port_ship", "dock:elf_port", (0, 0), "dock"),
-               SpotDef("elf_s_seam_s", "elf_elfheim", (-30, 38), "dock")],     # WR: at sea by the south seam (world (100, 253))
+               SpotDef("elf_s_seam_s", "elf_elfheim", (-30, 38), "dock"),
+               # pass CS-2: the Classic site doors (world cells, elf/world_sites_cs.py)
+               *(SpotDef(k, "", at, "land") for k, at in CSELF.SPOTS.items())],     # WR: at sea by the south seam (world (100, 253))
     )
 
 

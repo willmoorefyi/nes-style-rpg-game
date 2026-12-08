@@ -25,8 +25,9 @@ materials:
     from: in_wall_top
     shade: 0.6
   rubble:
-    from: ar_temple_rubble
-    shade: 0.85
+    from: floor
+    shade: 0.72
+    sat: 0.7
   floor_stone:
     from: ar_dirt
     shade: 0.75
@@ -74,6 +75,7 @@ objects:
   x: 4
   y: 9
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [cs1_false_wall_cracked_0_0]
@@ -120,16 +122,19 @@ objects:
   - [bed_long_bottom]
   x: 29
   y: 18
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrel_tipped_0_0]
   x: 4
   y: 17
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrel_tipped_0_0]
   x: 8
   y: 17
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrels_0_0]
@@ -159,6 +164,7 @@ objects:
   - [ar_skeleton_slumped_0_0]
   x: 3
   y: 12
+  behind_rows: 0
 npcs:
 - id: cs02_chest_kitchen
   sprite: chest
@@ -202,6 +208,8 @@ no_unreachable_walkable:
   reach_roots: [from_b1]
 canSave: true
 exit: {map: pravoka, entrance: pravoka_row}
+face_phase: band_top
+edge_blend: {ground2: _, kerb: false, soft: false, rubble: cs2t_barrow_rubble}
 inspect:
 - x: 13
   y: 4
@@ -237,6 +245,24 @@ inspect:
   y: 20
   text: ['A ledger lies open on the counting room floor, its last page a list of names.', 'Each name has been struck through but one, and that
       one has been scratched out.']
+- x: 30
+  y: 21
+  text: ['A writing desk, its drawers pulled out and emptied.', Ink has dried to a crust in its well.]
+- x: 4
+  y: 17
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 8
+  y: 17
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 31
+  y: 24
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 28
+  y: 17
+  text: &id001 ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+- x: 29
+  y: 17
+  text: *id001
 patches:
 - id: cs02_false_wall
   flag: CS02_FALSE_WALL
@@ -245,6 +271,32 @@ patches:
   - [9, 8]
   - [10, 8]
   - [11, 8]
+- id: cs02_stone_pressed_0
+  flag: CS02_FALSE_WALL
+  ground: F
+  cells:
+  - [13, 4]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs2_false_wall_stone_pressed_0_0]
+    x: 13
+    y: 4
+    on_wall: true
+- id: cs02_stone_pressed_1
+  flag: CS02_FALSE_WALL
+  ground: F
+  cells:
+  - [7, 4]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs2_false_wall_stone_pressed_0_0]
+    x: 7
+    y: 4
+    on_wall: true
 - id: cs02_false_wall_face
   flag: CS02_FALSE_WALL
   ground: F
@@ -255,10 +307,3 @@ patches:
   - [9, 7]
   - [10, 7]
   - [11, 7]
-  objects:
-  - type: deco
-    parts:
-    - [cs1_false_wall_open_0_0]
-    x: 10
-    y: 7
-    on_wall: true

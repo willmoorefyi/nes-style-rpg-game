@@ -258,7 +258,7 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
 
   it('every box of every real formation (golden and rescaled) and of 1,000 seeded random formations has a whole screen scale', () => {
     const TIER = new Set(Object.values(atlas.sheets).map((v) => v.scale ?? atlas.scale).filter((v) => !Number.isInteger(v)));
-    expect([...TIER].sort()).toEqual([2.4, 2.5, 2.7, 2.8, 2.95, 3.3]);   // pass CS: the site-boss variants at 2.4 / 2.95
+    expect([...TIER].sort()).toEqual([2.4, 2.5, 2.7, 2.8, 2.95, 3.3, 3.5]);   // pass CS: the site-boss variants at 2.4 / 2.95; CS-2: the Gloam Gaoler at 3.5
     const golden = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '__golden__/layout_f1.json'), 'utf-8')) as
       { cases: { enemies: string[]; inputs: EnemyBoxInput[] }[] };
     const formations: EnemyBoxInput[][] = golden.cases.flatMap((c) => [c.inputs, c.enemies.map(rescaled)]);

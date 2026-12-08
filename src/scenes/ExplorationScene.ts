@@ -331,7 +331,7 @@ export class ExplorationScene implements Scene {
     this.npcInteraction.setNPCs(npcs);
     this.adoptPlayer(createFieldPlayer(this.game, this.placeholders, collisionMap, mapData.width > 1 ? 1 : 0, mapData.height > 1 ? 1 : 0));
     this.npcInteraction.setCounterCheck((x, y) => collisionMap.isCounter(x, y));
-    this.sites.setMap(mapData);
+    this.sites.setMap(mapData, this.worldContainer); // pass CS: M7's dark overlay is drawn in the world
     this.npcInteraction.setInspectCheck((x, y) => this.sites.inspect(x, y)); // pass CS M2: a lever's flags apply here
     this.npcInteraction.setInput(this.game.input);
     this.npcInteraction.setMap(mapData);
@@ -460,6 +460,7 @@ export class ExplorationScene implements Scene {
     this.player.setNPCPositions(this.npcs.map(n => ({ x: n.tileX, y: n.tileY })));
     recordPlayer(this.game, this.player);
     this.rooms.update({ x: this.player.gridX, y: this.player.gridY }, [this.player.targetTile], this.npcs);
+    this.sites.update(this.player.gridX, this.player.gridY); // pass CS M7: the dark follows the hero
     this.player.setOverMask(this.rooms.headZ([{ x: this.player.gridX, y: this.player.gridY }]));
     const hit = this.npcInteraction.interact();
     if (hit?.kind === 'inspect') {
@@ -530,7 +531,7 @@ export class ExplorationScene implements Scene {
     this.game.events.off('battleEnd', this.handleBattleEnd);
     this.game.events.off('showDialog', this.handleShowDialog);
     this.ambient.clear();
-    this.rooms.clear();
+    this.rooms.clear(); this.sites.clear();
     this.flight.clear();
     this.worldContainer.removeChildren();
   }

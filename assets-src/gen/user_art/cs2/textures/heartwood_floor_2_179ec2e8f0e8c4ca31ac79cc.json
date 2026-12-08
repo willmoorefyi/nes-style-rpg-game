@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5512,
+  "prompt": "Close-up seamless tileable texture, packed dark brown earth floor laced with thick twisting tree roots crossing it, a little pale sawdust-like rot and a few thin grey threads, organic, no stones, no tiles, no blocks, 16-bit SNES JRPG pixel art, flat colour ramps, light from the top left, a palette of packed brown earth, root brown, pale sawdust beige, even detail everywhere, fills the whole frame, no border, no text",
+  "prompt_sha256": "c41178a01d1d03ded381f387f47c123a2d8d19c031e607443479e5b52357a266",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "024b206e62ec24104e3992eaa50b505d819076f52b8c03d85911fe9482237c91"
+}

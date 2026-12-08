@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5221,
+  "prompt": "Seamless horizontally tileable texture of a dungeon wall face seen straight from the front, dressed pale moonstone stone blocks laced with fine pale roots coming through the joints from above, a fringe of ivy along the top edge, 16-bit SNES JRPG dungeon wall tile, detailed pixel art, flat colour ramps, light from the top left, a palette of pale moonstone grey-white, ivy green, pale root beige, even detail across the whole width with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "c402c3e57a136b494ec2d542c7fcd85a087a587547f78707e73fc33416e90fd1",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "516776a977c23485d24458c5339f0c3c0f093fcfd24288f312948a4e61dd06ff"
+}

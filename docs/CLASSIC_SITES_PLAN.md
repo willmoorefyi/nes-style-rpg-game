@@ -74,7 +74,7 @@ family tags, the N-wide UI and the quest journal. Art for them is not requested 
 | D-CS5 | The verifier scope has three rules (section 4): site maps are skipped, every site element on a non-site map is forced on and proofs must hold, and all doors of a site share one world component. A per-site solver proves the inside. One optional stage per site is rejected (it puts every site flag into the search state) | Review B1, B2 |
 | D-CS6 | No `SAVE_VERSION` bump. Persistent site state is a flag. Timers, tides, crack marks, sequence progress and herd placement live in memory per map and reset on every map load and save load. The solver proves exits from a fresh load and from a reloaded save (S2') | Review B6 |
 | D-CS7 | Mechanics are built just in time. CS-0 holds the shared groundwork. Each wave starts with its own mechanics tranche | Cheaper |
-| D-CS8 | **Every site boss is a real boss (user rulings 2026-12-05, 2026-12-06; playtest of site 1: a boss message before a plain fight).** The boss fight leads with a named site-boss record in `enemies.yaml`, built from this template: `id` (snake case), `name`, `baseEnemy: <the ordinary FF1 enemy it is a variant of>`, `tuned: true`, its own `num` after Chaos in site order (user ruling 2026-12-06: its own top-level bestiary entry, 129 Grave Warden, 130 Fever Wight, 131 Deserter Mate, 132 Grey Alpha; later waves continue the sequence; the title total counts them; FF1's 001-128 are unchanged), its own `sprite`, a palette variant of the base's sheet at about 1.2x its scale (CS-L30; `baseEnemy` stays when it gets its own art, so no data churn), the base's `size`, a one- or two-line `description`, its base's `protect` / `weakness` / `resist` / `family`, one `bossPhases` entry (a message and one more hit at 50 % HP), stats at about the band's top level (D-CS-Q6: the band's curve party wins about 85-95 % with sensible play at the top level and 55-75 % one level below, measured by a seeded sim and logged), xp and gold above the band's ordinary enemies. One or two plain band enemies may escort it. The encounter is `isBoss` (boss music, the game's boss rules) and its message names the boss. Ordinary tables stay placeholders by theme (`site_tables.py`, the band's stages, exceptions with reasons in `sites.yaml`; CS-B measures) | Review S8; user rulings 2026-12-05, 2026-12-06 |
+| D-CS8 | **Every site boss is a real boss (user rulings 2026-12-05, 2026-12-06; playtest of site 1: a boss message before a plain fight).** The boss fight leads with a named site-boss record in `enemies.yaml`, built from this template: `id` (snake case), `name`, `baseEnemy: <the ordinary FF1 enemy it is a variant of>`, `tuned: true`, its own `num` after Chaos in site order (user ruling 2026-12-06: its own top-level bestiary entry, 129 Grave Warden, 130 Fever Wight, 131 Deserter Mate, 132 Grey Alpha; later waves continue the sequence; the title total counts them; FF1's 001-128 are unchanged), its own `sprite`, a palette variant of the base's sheet at a scale big enough to read above its escorts (CS-L30's about 1.2x for A1; user ruling 2026-12-06, CS-L47: not every boss needs the same ~1.2x, the rule is at least about 1.15x its base and at least 10 % taller on screen than its tallest escort, at a valid 0.05 step; `baseEnemy` stays when it gets its own art, so no data churn), the base's `size`, a one- or two-line `description`, its base's `protect` / `weakness` / `resist` / `family`, one `bossPhases` entry (a message and one more hit at 50 % HP), stats at about the band's top level (D-CS-Q6: the band's curve party wins about 85-95 % with sensible play at the top level and 55-75 % one level below, measured by a seeded sim and logged), xp and gold above the band's ordinary enemies. One or two plain band enemies may escort it. The encounter is `isBoss` (boss music, the game's boss rules) and its message names the boss. Ordinary tables stay placeholders by theme (`site_tables.py`, the band's stages, exceptions with reasons in `sites.yaml`; CS-B measures) | Review S8; user rulings 2026-12-05, 2026-12-06 |
 | D-CS9 | Light beams (Castle Nocturne) and gaze corridors (Basilisk Mire) are layout and flags: toggle levers open a door by `requiredFlags`, and hazard rects have cover outside them. Beam drawing is a later art pass | No beam tracer, no line-of-sight engine |
 | D-CS10 | The hermit's islet (site 18) is a one-room hut with its hermit and one chest | Atlas site 18 |
 | D-CS11 | Remix anchors are named entrances in each map (`cs<nn>_anchor_<role>`) | No new schema |
@@ -311,10 +311,10 @@ Chests: count and band. Stages in the atlas order. A door "on rock" is an object
 
 | # | Map ids and floors | Script | World placement and approach | Fights (theme) and boss | Chests | Mechanics, hooks |
 |---|--------------------|--------|-------------------------------|-------------------------|--------|------------------|
-| 5 | `elf-royal-barrow-b1`, `-b2`, `-b3` (44x36, 48x38, 44x36) | `elf/barrow_b1.py` to `barrow_b3.py` | A hatch in Elfheim's graveyard (`elf/town_elfheim_barrow.py`). A town door: the named entrance `elfheim_barrow` in the `elfheim` map | Undead of S4-S7. Boss: `mummy` with `wight` | 9, B2 | Dark halls with a carried lamp (M7, lamp lever `CS05_LAMP`). Anchor `cs05_anchor_bard` |
-| 6 | `elf-moonwell` (52x40), `elf-moonwell-b1` (36x28) | `elf/moonwell.py`, `moonwell_b1.py` | A stone ring on the fells south-east of Elfheim. On foot. Spot `elf_s_moonwell` | Forest beasts and stone guardians. Boss: two `gargoyle` | 5, B2 | Ordered stones (M3). Anchor `cs06_anchor_shaman` |
-| 7 | `elf-webwood` (56x44), `elf-webwood-b1` (40x32) | `elf/webwood.py`, `webwood_b1.py` | A thicket in the south-west delta, west of the marsh road. On foot. Spot `elf_s_webwood` | Insects. Boss: `tarantula` with two `black_widow` | 7, B3 | Webs burned: a lever needing `CS07_TORCH` (M2, torch lever at a rack). Anchors `cs07_anchor_apothecary`, `cs07_anchor_beastmaster` |
-| 8 | `elf-gloam-b1`, `-b2`, `-b3` (48x38, 44x34, 40x32) | `elf/gloam_b1.py` to `gloam_b3.py` | A cave mouth at the foot of the cliff behind the Western Keep's crag (on rock, rule 4). On foot. Spot `elf_s_gloam` | Undead and winged things of S6-S9. Boss: `wraith` with two `shadow` | 8, B3 | Shafts and one-way drops (M4). **One mechanic** (the lamp is not used here, review S14). Anchors `cs08_anchor_ninja`, `cs08_anchor_necromancer` |
+| 5 | `elf-royal-barrow-b1`, `-b2`, `-b3` (44x36, 48x38, 44x36) | `elf/barrow_b1.py` to `barrow_b3.py` | A hatch in Elfheim's graveyard (`elf/town_elfheim_barrow.py`). A town door: the named entrance `elfheim_barrow` in the `elfheim` map | Undead of S4-S7. Boss: `barrow_king` (133 Barrow King, a `wight` variant, CS-L47) with two `ghast` | 9, B2 | Dark halls with a carried lamp (M7, lamp lever `CS05_LAMP`). Anchor `cs05_anchor_bard` |
+| 6 | `elf-moonwell` (52x40), `elf-moonwell-b1` (36x28) | `elf/moonwell.py`, `moonwell_b1.py` | A stone ring on the fells south-east of Elfheim. On foot. Spot `elf_s_moonwell` | Forest beasts and stone guardians. Boss: `moon_sentinel` (134, a `gargoyle` variant) with two `gargoyle` | 5, B2 | Ordered stones (M3). Anchor `cs06_anchor_shaman` |
+| 7 | `elf-webwood` (56x44), `elf-webwood-b1` (40x32) | `elf/webwood.py`, `webwood_b1.py` | A thicket in the south-west delta, west of the marsh road. On foot. Spot `elf_s_webwood` | Insects. Boss: `broodmother` (135, a `tarantula` variant) with two `black_widow` | 7, B3 | Webs burned: a lever needing `CS07_TORCH` (M2, torch lever at a rack). Anchors `cs07_anchor_apothecary`, `cs07_anchor_beastmaster` |
+| 8 | `elf-gloam-b1`, `-b2`, `-b3` (48x38, 44x34, 40x32) | `elf/gloam_b1.py` to `gloam_b3.py` | A cave mouth at the foot of the cliff behind the Western Keep's crag (on rock, rule 4). On foot. Spot `elf_s_gloam` | Undead and winged things of S6-S9. Boss: `gloam_gaoler` (136 Gloam Gaoler, a `wraith` variant at 3.5) with two `shadow` | 8, B3 | Shafts and one-way drops (M4). **One mechanic** (the lamp is not used here, review S14). Anchors `cs08_anchor_ninja`, `cs08_anchor_necromancer` |
 
 #### EARTH (wave CS-3)
 
@@ -434,7 +434,11 @@ Totals at this draft: 85 maps (each floor is a map) and 249 chests. Totals are r
 
 ## 9. Waves
 
-Every wave has three tranches, then a playtest.
+Every wave has a start step, three tranches, then a playtest. The start step (CS-1 lessons L6 and L7, section 18) comes
+before any build work: (1) Write the wave's ChatGPT art pack brief, with every state pair, and hand it to the user so the
+renders can arrive while the wave is built. (2) Write one design sheet per site (route, each mechanic and what it gates, the
+hint, the boss and its look, the materials) and get the user's approval. (3) Only then start the tranches. Every wave's
+acceptance includes the site quality checklist Q1-Q10 and the lessons L1-L12 (section 18), audited in one table per wave.
 
 - **CS-n-M** the wave's mechanics (section 3), with their tests and scenarios.
 - **CS-n-W** world: section 7.2 for the wave's sites. It runs `--mutate` once when it adds a world element (4.2).
@@ -475,10 +479,27 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 - Art asks (pack `cs1`): crypt door and lever, a sarcophagus, a false-wall crack, a beacon lamp (unlit and lit), a beacon tower
   icon (3x4 cells, distinct from the LM4 lighthouse), a causeway tile, crates, a den's hanging bones.
 
+### 9.2a CS-1L (between CS-1 and CS-2)
+
+- Scope: build the enforcement for L1, L3, L4, L5, L8 and L10 (section 18), run it on the four A1 sites, and fix whatever
+  it catches. No new site and no new mechanic. L2, L11 and the figures of L9 are already enforced or reported by CS-1's fix
+  round and are only re-run. L6, L7, L9 and L12 are process steps and need no tranche work.
+- Work: the shared prop-kind default lines and the "no silent interactive prop" test (L1). The solver's gate check (L3).
+  The state-pair test and the art brief lister (L4). The town-clue test (L5). The fresh-save browser walkthrough script,
+  one run per site (L8, Q12 brought forward). The place-type field in `sites.yaml` and its material test (L10).
+- Acceptance: the L1, L3, L4, L5 and L10 checks pass on sites 1 to 4, each with a RED fixture that fails as it should. The L8
+  script plays all four A1 sites from the door to the boss and out with no scenario-set flags, and EXIT, save and load pass
+  inside each. Every fix the checks force is listed in the CS-1L result with the check that caught it. The usual gates
+  hold: `npm run build`, `npm run test:fast`, `npm run quest -- --strict`, `npm run sites`, `npm run travel`,
+  `npm run grind-fit -- --check docs/steps_ff1_base.json`.
+- Playtest: the user plays the four A1 sites again on the branch (L12) and answers for what the checks cannot see.
+- Art asks: none, unless a state pair found missing needs a render.
+
 ### 9.3 CS-2: ELF (sites 5 to 8)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M7, M3 (ordered stones), M2 with `requiredFlag`.
-- Acceptance: as 9.2 for four sites (the Q1-Q10 checklist included). The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
+- Acceptance: as 9.2 for four sites (the Q1-Q10 checklist and L1-L12 included). The dark overlay shows radius 4 with the lamp and 1 without. The keep's approaches are
   unchanged. Site 5's hatch edits the graveyard and `townLandmarks` is updated.
 - Scenarios: `cs_05_barrow`, `cs_06_moonwell`, `cs_07_webwood`, `cs_08_gloam`, `cs0_dark`, `cs0_stones`.
 - Playtest: the lamp lever, a dark hall lit and unlit, the stones in order and out of order, burning webs, the Gloam drops.
@@ -486,8 +507,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.4 CS-3: EARTH (sites 9, 10, 11, 28)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M5 rails, M6.
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). A rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). A rail carries the party along its path with no encounter roll during it. A toggle lever leaves no trapped state.
   Melmond's two hatches pass `townLandmarks`. Gaze hazards leave cover reachable.
 - Scenarios: `cs_09_deepmine`, `cs_10_undercroft`, `cs_11_mire`, `cs_28_millrace`, `cs0_rails`, `cs0_water`.
 - Playtest: the cart ride, blasting a tunnel, rot fonts, the gaze corridor, the lock gates, and that S10's walk now has places to fight.
@@ -495,8 +517,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.5 CS-4: FIRE (sites 12 to 15)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M8 lost woods, M5 ice, M2 toggles, M6. CS-4 starts only after Q14 is answered.
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). One right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). One right path through the maze and every wrong cell returns to the start. Ice slides stop at blockers and S2
   holds. The Sand-Keel stays open after `AIRSHIP_RAISED` and the hull's story is unchanged. `fir_s_hull` is untouched.
 - Scenarios: `cs_12_sandkeel`, `cs_13_mistwood`, `cs_14_ember`, `cs_15_frost`, `cs0_ice`.
 - Playtest: the valve and sand flow, the maze, sluices, ice slides and escaping a bad slide, entering the Sand-Keel before and after S17.
@@ -504,8 +527,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.6 CS-5: ORDEAL (sites 16 to 18)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M5 gusts, M9.
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). Two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). Two airship-only places have a stamped landing within 12 steps of the door. Land rises. The hut is quiet with one
   chest. A crack's drop lands where an exit is reachable (S2 and S2').
 - Scenarios: `cs_16_stormspire`, `cs_17_eyrie`, `cs_18_hermit`, `cs0_gust`, `cs0_crack`.
 - Playtest: the ledge and the gust, nest floors giving way, the hut.
@@ -513,8 +537,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.7 CS-6: WATER (sites 19, 20, 21, 26)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M11 (tide and flame), M8 mirage doors. CS-6 starts only after Q15 and Q16 are answered (CS-7 after Q16).
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). The Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). The Galleon opens only with the `oxyale` (S23). The tide cycles by steps and S2 and S2' hold in both states. The
   flame timer opens the doors, and if it goes out (a timeout or a reload) the party can relight at the start brazier. The
   approach map has a way back to the door from every cell.
 - Scenarios: `cs_19_galleon`, `cs_20_oasis`, `cs_21_lagoon`, `cs_26_hrimfell`, `cs0_tide`, `cs0_flame`.
@@ -523,8 +548,9 @@ code-drawn placeholders and existing AR props, so a wave does not wait on art (Q
 
 ### 9.8 CS-7: WIND (sites 22, 23, 24, 25, 27)
 
+- Start (before any build): the art pack brief (L6), then the design sheets approved by the user (L7), then the build.
 - Mechanics: M10, M9 thin ice, M12, mirror toggles.
-- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17). Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
+- Acceptance: every site passes the site quality checklist Q1-Q10 (section 17) and the lessons L1-L12 (section 18). Cairnmoor's four doors lead into one hub and the linked flags work in either order. The Windworks platform and
   the Nocturne isle add land. The Star Vaults inscriptions follow `LUFENIAN_LEARNED`. No herd placement closes the route or
   covers a loaded hero cell.
 - Scenarios: `cs_22_cairnmoor`, `cs_23_windworks`, `cs_24_vaults`, `cs_25_nocturne`, `cs_27_barrens`, `cs0_herd`.
@@ -597,7 +623,7 @@ Answers 1 to 16 were accepted by the user on 2026-12-05 as recommended.
 | Q9 | Plain Classic text, no Remix hints | Yes | Accepted (user, 2026-12-05) |
 | Q10 | The Galleon's door is a second transition from Onrac's dry dock behind the `oxyale` gate | Yes | Accepted (user, 2026-12-05) |
 | Q11 | Waves follow the atlas order inside a region | Yes | Accepted (user, 2026-12-05) |
-| Q12 | A recorded autowalk regression from the solver's path comes later | Yes | Accepted (user, 2026-12-05) |
+| Q12 | A recorded autowalk regression from the solver's path comes later | Yes | Accepted (user, 2026-12-05). Brought forward to CS-1L by lesson L8 (2026-12-06) |
 | Q13 | **New. Entry condition of CS-1.** Site 3: with no new docks possible, the site has a shore tower holding the lever and an islet cove joined by a beacon causeway. The existing lighthouse icon stays scenery. Accept this change from "reef passage by ship"? | Yes. The alternative is a new harbour (7 docks, the harbours test, about 20 cells of land added first) | Accepted (user, 2026-12-05) |
 | Q14 | **New. Entry condition of CS-4.** Site 12: the hull rises at S17, so the site is the Sand-Keel, a second wreck beside it, open from S14. Accept? | Yes. The alternative is closing the site at S17, which breaks D-AT4 | Accepted (user, 2026-12-05) |
 | Q15 | **New. Entry condition of CS-6.** Site 21: the lagoon is reached on foot along Onrac's coast, in place of by ship to a berth. Accept? | Yes | Accepted (user, 2026-12-05) |
@@ -731,6 +757,27 @@ text, or a call the plan left to the builder; the plan's intent is kept.
 | CS-L28 | The CS-1 art pack (the user's 23 ChatGPT renders, 2026-12-05) is the approved art: `gen/user_art/cs1/` (recipe: file, sha256, cells, pad), cut by `gen/cs1_art_cut.py` (`--check`) into `gen/approved/town/cs1_sites` (exact-magenta key, binary alpha, 15-bit colour). The ruined house is padded 24 px each side (6x4 cells) so its door sits on a cell. State pairs are patches on their flags: levers up / down, slabs closed / open (on the uncovered face), plate raised / sunk, false wall cracked / open, lamp unlit / lit, tower unlit / lit | User delivery 2026-12-05 |
 | CS-L29 | The site bosses are their own bestiary entries: `bossOf` is renamed `baseEnemy` (the FF1 enemy a boss is a variant of and whose art it wears for now), each boss has `num` 129-132 in site order (`enemyRosterValidation`: a `baseEnemy` record needs a num from 129 to 999, every other num stays 1-128), and the bestiary lists it after 128 Chaos with its own deep link (`?bestiary=grave_warden`) and SEEN flag; the title total is 132 (`siteBosses.test.ts`, `bestiaryModel.test.ts`, `ff1Manifest.test.ts`). The distinct look is CS-L30 | User ruling 2026-12-06 |
 | CS-L30 | The site-boss look is option A+C (the user's pick from the review sheet `~/temp/ff-game/cs1/boss_look/`, 2026-12-06): a `monsters.yaml` palette variant of the base's sprite per boss (sprite = the boss id) at about 1.2x the base's display scale, with despur and a Scale2x texture (the EF rule). Grave Warden: the mummy's tan wrappings (5 steps) and their two dark bands to grave-moss green, 2.95 (1.18x). Fever Wight: the wight's brown tabard (3 steps) to a sickly yellow-green, 2.4 (1.2x). Deserter Mate: a variant of the pirate (user ruling 2026-12-06, so he reads as the first mate over his two pirate escorts; `baseEnemy: pirate`, the buccaneer-based variant removed before it shipped): the pirate's crimson coat ramp (3 steps) to a near-black officer's coat with the gold trim kept, 2.4 (1.2x, `edges` kept). Grey Alpha: the gr_wolf's black fur to a 5-step silver ramp (the purple rim, three greys, the brown highlight), 2.95 (1.18x). Exactly 3 would leave the tier layout rule, so the 2.5 bases go to 2.95. The atlas grows by 2 pages (35, 23 extra; `MAX_EXTRA_PAGES` 22 -> 23, GPU worst unchanged at 93.0 MB); each boss fight with its two escorts passes `formationFits` (`siteBossLook.test.ts`). The boss and its base lay out in different tiers, so a mixed fight puts them in separate columns | User ruling 2026-12-06 |
+| CS-L31 | CS-1L (branch `cs-1l`): L1's table is `layouts/sites/site_props.json` (26 interactive kinds, one shared line each; read by `SiteFloor.prop_looks` and `siteProps.test.ts`), not the old `site_floor.GRAVES`. A prop has its own line when an inspect cell stands on one of its cells or on a blocked cell beside it (a slab's arch, the false wall's end); the default goes on its foot, else on another of its cells with a free walkable neighbour. "Interactive" is the test's own pattern list (the user's list plus stands, desks, altars, cages, cauldrons, urns, mine carts), applied to the CS-1 pack's pieces, every AR prop and every prop a site map places, so a new kind fails until it has a line | One shared table for the layout helper and the test (L1) |
+| CS-L32 | L3 is the solver's check S6 (`src/sites/siteGates.ts`), over every flag a site mechanic sets (a lever's `setFlag` / `toggleFlag`, a sequence's `flag`; not boss or chest flags). With the flag held off (the S4 probe's `forbid`) it must lose a chest, the boss, an anchor, a way out or a cell beyond the gate's own cells, else "gates nothing"; and none of its gates may be bypassed: a gate is a 4-connected group of cells the flag opens (enterable with it, not without: patches and key-item gates), a transition that needs it, or a door whose `reachNeeds` holds it, and it is bypassed when every reachable side of it is reached with the flag held off. A flag in `shortcuts` is not checked. The state graph moved to `src/sites/siteGraph.ts` (with BFS parents and action labels for L8's route) | The plan's wording ("the area behind it unreachable with the flag off") made measurable |
+| CS-L33 | L4 reads the map sources (`src/sites/statePairs.ts`; the placed objects are not in the compiled maps): a flag-driven prop is a lever's prop (on or beside its cell), a plate's prop, a placed object under a patch, or the prop under a flame that needs a flag; its on art is an object a patch on the same flag draws on or next to it. `npm run sites:pairs` lists them for the art brief (L6); the gate is `siteStatePairs.test.ts`. A missing pair gets a code-made placeholder: Rotting Row's two loose stones (a toggle) now show pressed in while the wall stands open, as the pack's cracked stone recoloured dark (`style: ashen`, patches `cs02_stone_pressed_0` / `_1`), listed for the next ChatGPT pack in `~/temp/ff-game/cs1l/art_needed.md` | No AI art (the user's ChatGPT route) |
+| CS-L34 | L5's clues are `sites.yaml` `clues: [{map, npc \| near, from?, says}]`, validated by `schemaValidationSites.ts`. A clue speaks when, with the band's start flags plus its `from` (granted by a stage of the band) and none of the site's own flags, its NPC is present and its resolved line contains `says`, or an inspect cell within 3 cells (Chebyshev) of the spot or entrance `near` says it. A site with world elements needs one clue speaking from the band's start and one in a town (not the world, not a site map): site 3's are the tower sign (S1 on) and Old Wick and Netta in Pravoka (from S2, `BIKKE_DEFEATED`). "The first mechanic" is the first lever pulled, plate stepped on or drop taken on the solver's walkthrough route; `siteMechanicsVisible.test.ts` now also counts drops (an intra-site transition on a cell with no stair drawn) as mechanics | Sites.yaml names the clue, the test proves it speaks |
+| CS-L35 | L8's walkthrough is `npm run sites:walk` (`scripts/sites-walk.ts`, `scripts/sitesWalkBrowser.ts`), outside vitest. Playwright is not a project dependency: the script finds it (the project's, `PLAYWRIGHT_MODULE`, the npx cache) and the Chromium Playwright installed (`CHROME_PATH` overrides). It starts its own Vite server on 5199 (never the user's 5173). "No scenario-set flags": it starts from the site's door scenario (`cs_<nn>_*`, found by its map and spot or entrance) after clearing the browser's storage, and fails when that scenario or the game holds a site flag at the start; the story flags of the band (the scenario's) stay. It raises the party (40,000 XP each) and sets the Encounters boost Off and battle speed x4, so it tests the route and the rules, not the fights (L9 is the real-fight check). EXIT is cast through `fieldTravel` (the field menu's code path), and the save and load go through the real save menu and the title's Continue after a page reload | The plan asks for the route, EXIT and save / load; the battles are L9's |
+| CS-L36 | L10's place types are in `sites.yaml` (`maps[].place`: crypt, cellar, house, tower, sea_cave, den) and `layouts/sites/site_places.json` (per type: the floor and wall materials and the props it may use, plus the common stairs, torches and cobwebs). `SiteFloor(place=...)` takes its materials and kits from `site_floor.PLACES` (the scripts no longer pass `mats=`). Every interior ground a map draws (`_ - + % W F`) must have an explicit material on its type's list. Found and fixed: the beacon tower's three floors were built from the crypt's cold slate (now `TOWER`: warm dressed flags, tarred walls, a lighter raised dais under the brazier), and the crypt B2's plate cell and the lamp room's dais drew the kit's default carpet (now the type's own stone, `CRYPT.carpet`, `TOWER.carpet`) | User playtest: Rotting Row's house floor looked like a dungeon (CS-L25) |
+| CS-L37 | Fixes the checks forced on A1 (CS-1L result): L1 gave 23 silent props their kind's line (cove B1 2, cove B2 5, tower 1F 4, 2F 3, Rotting Row 5, its cellar 4: barrels, kegs, crates, the cage, the shelf, the desk) and moved crypt B2's plate hint onto the plate itself with a sunk / raised text (a default "it does not move" there would have contradicted the mechanic); L4 the loose stones' pair (CS-L33); L5 a hint by Howling Hollow's east pit (it had none within 6 cells); L10 the tower's materials and the two carpets (CS-L36). L3 found no fault on A1 (every flag is a real gate since CS-L26); its RED fixtures replay the CS-1 incident | |
+| CS-L38 | CS-2's world doors are pinned by hand on the composed ground, as act 1's (`elf/world_sites_cs.py`: entrances and transitions added after the compose, icons, door stones and look cells in `world.py`'s content step, spots as absolute `SpotDef`s in `world_specs/elf.py`), not `extra` composer sites with `later_doors` rows (7.2 item 1) | A composer site stamps a grass clearing round its cell (`worldgen/stamps.sites`, `CLEAR_R`); at the Gloam it would cut the keep's crag, and elsewhere change land. No ground changes: land stays 33,017, `world.py` is unchanged but for the shared `CSW` loop (249 lines) |
+| CS-L39 | The `sites` line (and `siteWorld.test.ts`) reaches a door in its band's mode: on foot, plus, for a band whose first stage owns the ship (every band after B1), by sea from Pravoka's dock to every dock and berth of its water (the canal shut) and on foot from there | 7.2 item 2 ("reachable in its band's mode"); CS-1 had on foot only, and ELF lies over the Aldi |
+| CS-L40 | The Gloam's door (95, 178) is ELF land (index Q11 confirmed, no fallback); three boulders round it (west, east and the grass nook behind the west one, which it would cut off) leave it one walkable neighbour (`warp_leaves`), entered from the south off the keep's road; the Webwood door has a bush on its east side; the Moonwell's door is the icon's bottom-middle cell | `warp_leaves` wants exactly one; the `sites` line's labelling check caught the cut-off nook |
+| CS-L41 | M7 (`MapData.dark`, `fieldRulesSites.darkView`, `FieldDark.ts` owned by `FieldSites`): a round light (a cell is lit within radius + 0.5 of the hero's), a one-cell half-dark rim past it, drawn over the characters and the above layer, below the HUD; radius 4 with `lightFlag`, else `radiusUnlit` (1). Drawing only. `ExplorationScene.ts` +1 line (584 of 590) | Plan 3.1 M7 |
+| CS-L42 | M3's sequences take optional `stepText` (each correct step that does not complete it) and `resetText` (a wrong cell that undoes progress; then `stepText` when that cell is the first) | User ruling 2026-12-06 (index Q3); the solver ignores lines |
+| CS-L43 | S6 treats a transition into another of the site's maps (a well, a hole, a stair) as a doorway: its far side is its arrival, so a gate holding one is bypassed only when that arrival is reached with the flag off | Site 6's well: its near side is always reached, so the old rule called every well cell bypassed |
+| CS-L44 | Site 6's well is four floor cells under `keyItemGates` on `CS06_WELL` with transitions that need the flag (and a patch drawing the open well), not Water under a patch | The compiler refuses a transition on a blocked cell |
+| CS-L45 | The CS-2 pack is cut by `gen/cs2_art_cut.py` into `approved/town/cs2_sites`: a render of any size, keyed on magenta, brought to native px by the majority colour per native pixel (the coordinator's rule 2026-12-06; never rejected for size; a render of other proportions fitted foot down), 15-bit, binary alpha, recorded with its sha256, source size and method; every piece with no render is a deterministic code-drawn placeholder (`cs2_placeholder*.py`) at the brief's size, name and state pair, so an import is a drop-in (`backend: offline` while no render is in, then `user`) | The brief's pieces, L4 and L6 |
+| CS-L46 | The six place types' materials are tinted AR materials until the pack's 59-71 arrive (barrow: the cool slate turned pale green-grey; well cave: blue-grey cave; cavern: violet cave; grove: grass with forest walls, also its faces; thicket and hollow: dark dirt, wood and forest) | L10; the sheets' placeholder column |
+| CS-L47 | User rulings on the sheets (2026-12-06): (1) the Barrow King is a `wight` variant (not a second mummy after the Grave Warden): its tabard to silver-blue grave-silk and its light greys (the hood's crown, the sword's gleam, the trim) to tarnished gold, at 2.95 (1.48x the wight; the Fever Wight is 2.4), so 215 px on screen; his escorts are two `ghast` (the band's ghoul kin, three stunning hits each, 175 px), not wights, which would match him; (2) the Gloam Gaoler keeps the planned two `shadow` and is scaled until it reads above them: 3.5 (1.75x the wraith, the top valid step; 252 px against the shadows' 190), a tier scale (it lays out as `medium`); the rule is now "big enough to read above its escorts" (D-CS8's template, Q10, L2; `siteBossLook.test.ts` pins at least 1.15x the base and 10 % taller than the tallest escort); (3) as recommended: boss levels L11 / L12 / L13 / L13; site 5's seams are the lamp's mechanic; site 6's stones speak per step and per reset; the Gloam Gaoler name in Classic (the Bat King is Remix's); a structural drop test for site 8 now (`tests/sites/cs08_gloam.test.ts`), S6 widened in CS-3; an Elfheim NPC line and a sign per site; the placements (site 8's door confirmed ELF land); site 6 starts with two gargoyles (kept: 88.5 % at its band top); 3 wandering bats in the Gloam; site 5's door a barrow mound; the six place types | User rulings 2026-12-06 |
+| CS-L48 | The ELF boss stats, tuned by the seeded sim (400 seeds, 3 potions; w_s6 kit for sites 5-6, w_s7 for 7-8; balance calls under the standing rule): Barrow King hp 980, attack 28, hits 2 (3 at 50 %); Moon Sentinel hp 1,700, attack 27, hits 4 (5); Broodmother hp 1,800, attack 31, hits 3 (4); Gloam Gaoler hp 1,280, attack 30, hits 2 (3) | D-CS8's 85-95 % / 55-75 % bands; the sheets' first stats gave 69 % / 100 % / 100 % / 89 % at the band tops |
+| CS-L49 | The monster atlas's extra-page cap rises 23 -> 25 (`monster_hires_pages.MAX_EXTRA_PAGES`): the four ELF variants' hi-res sheets fill two more pages; the GPU worst case stays 93.0 MB of 128 | As CS-L30 |
+| CS-L50 | Site 5 keeps `PRINCE_AWAKE` as a text condition only (the king's bier); site 7's brood ambush is a non-boss scripted fight (`CS07_BROOD`, three black widows and a tarantula) on the nursery's first cell past the brood web | The sheets (S4 reads site flags only; M14 exists) |
+| CS-L51 | The CS-2 renders arrived during the wave (coordinator 2026-12-07) and are imported: the user's 7 ChatGPT sheets (1536 x 1024 on exact magenta, laid out by the pack's `guides/layout.json`) are tracked in `gen/user_art/cs2/` with a recipe (file, sha256, sheet, box, source size, method). `gen/cs2_art_cut.py` (`--add-sheets`, `--add-textures`, `--check`; `cs2_art_sheets.py`, `cs2_art_add.py`) gives every 8-connected blob to the guide box it overlaps most, samples it at the box's scale (its size over the piece's footprint, 3.0-4.2 render px a native px) with the majority 15-bit colour per native px, binary alpha, then realigns each ON frame to its OFF (the best shift, the OFF's pixel wherever they differ by at most 40 a channel; changed shares 7-73 %, the burned webs highest). The A1 leftover's pressed stone is its change against the sheet's copy of the CS-1 wall (s2 box 9, a reference) laid onto CS-1's `false_wall_cracked` (2.4 % changed); Rotting Row draws it. Four floor props drawn high are set on their foot. The 13 textures are the user-approved Bedrock pieces (s8 approved; s9 the baseline), one file each with their render sidecars, swappable by file; the six place types use them (`site_floor.PLACES`, `site_places.json`). The mound now blocks every cell but its door. Fit notes: `~/temp/ff-game/cs2/art/README.md` | Coordinator 2026-12-07; the brief's names, sizes and pairs made it a drop-in |
 
 ### Site quality checklist (user playtest 2026-12-05)
 
@@ -741,8 +788,9 @@ within a few cells of the first mechanic, and a town NPC or sign points to a rou
 fit the place; **Q7** every grave answers when inspected; **Q8** the flavour text tells the site's story; **Q9** a
 fresh-save walkthrough in the browser from the town or world door to the boss and out works with no site flag preset
 by the scenario, and EXIT, save and load work inside; **Q10** (user ruling 2026-12-06) the boss looks like a boss: its own
-numbered bestiary entry (129 onward, `baseEnemy` for art reuse), the A+C look (one or two ramps recoloured, 15-bit, about
-1.2x scale; no aura, no full-body tint), and its escorts read as visibly lesser than it. Screenshots:
+numbered bestiary entry (129 onward, `baseEnemy` for art reuse), the A+C look (one or two ramps recoloured, 15-bit, a
+scale big enough to read above its escorts (CS-2 ruling, CS-L47: at least about 1.15x its base and 10 % taller on screen than
+its tallest escort, not a fixed 1.2x); no aura, no full-body tint), and its escorts read as visibly lesser than it. Screenshots:
 `~/temp/ff-game/cs1/fix/<site>/` (Q10: `~/temp/ff-game/cs1/boss_look/final/`).
 
 | Rule | cs01 Erdrick's Crypt | cs02 Rotting Row | cs03 Beacon Tower and Smugglers' Cove | cs04 Howling Hollow |
@@ -786,3 +834,211 @@ numbered bestiary entry (129 onward, `baseEnemy` for art reuse), the A+C look (o
 - Boss sim (400 seeds, the w_s3 kit, 3 potions, sensible play): Grave Warden 89.8 / 64.3 / 31.5 % at L6 / 5 / 4,
   Fever Wight 91.5 / 58.5 / 28.0, Deserter Mate 91.3 / 58.0 / 34.8, Grey Alpha 86.0 / 68.0 / 41.3 (careless play
   at L6: 45-62 %).
+
+### CS-1L result (branch `cs-1l`)
+
+| Check | Built | Found on A1, and the fix |
+|-------|-------|--------------------------|
+| L1 | `layouts/sites/site_props.json`, `SiteFloor.prop_looks`, `tests/data/siteProps.test.ts` (RED: a silent barrel, an unlisted kind) | 23 silent props on 6 maps (cove B1 2, cove B2 5, tower 1F 4, 2F 3, Rotting Row 5, its cellar 4) now say their kind's line; crypt B2's plate hint moved onto the plate with a raised / sunk text (CS-L31, CS-L37) |
+| L3 | solver check S6, `src/sites/siteGates.ts`, `tests/sites/siteGates.test.ts` (RED: the CS-1 incident, a bypassed slab, a plate that gates nothing) | no fault: every A1 mechanic flag gates something and no gate is bypassed (CS-L32) |
+| L4 | `src/sites/statePairs.ts`, `npm run sites:pairs`, `tests/data/siteStatePairs.test.ts` (RED: a fixed lever, a bare plate, a cold lamp) | 10 pairs, 2 missing: Rotting Row's loose stones; a code-made pressed placeholder (`style: ashen`) until the user's render (`~/temp/ff-game/cs1l/art_needed.md`, CS-L33) |
+| L5 | `sites.yaml` `clues`, `tests/data/siteClues.test.ts` (RED: no clue, a clue on a flag the band never grants, a mute NPC); drops count as mechanics in `siteMechanicsVisible.test.ts` | site 3's sign (from S1) and Old Wick and Netta (from S2) speak; Howling Hollow's east pit had no hint within 6 cells: one added (CS-L34) |
+| L8 | `npm run sites:walk` (`scripts/sites-walk.ts`, `sitesWalkBrowser.ts`), route `src/sites/siteRoute.ts` (`tests/sites/siteRoute.test.ts`) | all four OK: cs01 186 steps in (2 levers, the plate), 77 out, 92 s; cs02 58 / 52, 59 s; cs03 162 (the lamp, out to the islet door) / 63, 88 s; cs04 58 (the pit) / 63, 59 s; save / load at the boss cell and EXIT pass in each (CS-L35) |
+| L10 | `sites.yaml` `maps[].place`, `layouts/sites/site_places.json`, `SiteFloor(place=)`, `tests/data/siteMaterials.test.ts` (RED: crypt slate in a house, a sarcophagus in a tower, an unknown type) | the beacon tower's 3 floors used the crypt's materials: now `TOWER`; crypt B2's plate cell and the lamp room's dais drew the kit's default carpet: now their type's stone (CS-L36) |
+
+Gates: `npm run build` OK; `npm run test:fast` 588 files, 13,966 tests (379 s at 2 workers on a loaded machine; an earlier run with the default workers passed every test but tripped the 90 s file guard on the untouched `questLate.test.ts`, 96 s at a load average of 46, 38 s alone); `npm run sites` every site OK (4,029, 3,040, 5,098, 2,222 states); `npm run quest -- --strict` OK, proof (c) 894,638 states (unchanged); `npm run travel` 80 rows in window; `grind-fit --check` OK; the 12 site maps' `--check-determinism` and a re-run of every A1 site script leave `assets-src/maps` unchanged. No world change (no world compile), no `--mutate` (no element changed).
+
+### CS-2 result (branch `cs-2`, ELF sites 5-8)
+
+- Built from the user-approved design sheets (`~/temp/ff-game/cs2/design/`, rulings 2026-12-06: CS-L47): 10 maps, 29
+  chests (9, 5, 7, 8), three world doors (the Moonwell grove, the Webwood thicket, the Gloam cleft; spots
+  `elf_s_moonwell`, `elf_s_webwood`, `elf_s_gloam`) and one town door (Elfheim's barrow mound, `elfheim_barrow`).
+  Mechanics: M7 (the dark, CS-L41) and M3's per-step lines (CS-L42); M2 with `requiredFlag` for the seams and the webs;
+  M4 and M8 for the Gloam. Bosses 133-136 (CS-L47, CS-L48), the review sheet `~/temp/ff-game/cs2/boss_look/`.
+- `npm run sites`: every site OK (cs05 10,524, cs06 4,044, cs07 31,036, cs08 2,498 states; A1 unchanged). S6 passes
+  every ELF flag (after CS-L43); site 8 has no flag and its drops are pinned by `tests/sites/cs08_gloam.test.ts` (Q7).
+- `npm run sites:walk`: all 8 OK (cs05 196 steps in, 4 levers, 100 out; cs06 107 / 48; cs07 115, 4 levers / 72; cs08 84
+  / 19; save / load at the boss and EXIT in each).
+- World: `world.py` every line OK (`sites`: 8 sites, 7 world doors, 14 icons, no split); land 33,017 (unchanged);
+  the compile repainted 6 chunks (the compiler closure changed with `build_hooks.py`'s `dark` passthrough).
+- Verifier: `npm run quest -- --strict` OK in 2 min 49 s, proof (c) 894,638 states (unchanged, as 4.2 item 4 expects
+  for a wave with no world element). `npm run travel` 80 rows in window; `grind-fit --check` OK.
+- `npm run quest -- --strict --mutate --jobs 4`: OK, 127 jobs on 4 workers, wall 2,186 s, cache stored 499b4790493c; the
+  three `CS-W` rows hold. `build_map.py --check-determinism --changed --base cs-1l overworld` deterministic (fell back to
+  the full check: the compiler digest changed; 19 min 55 s on a loaded machine); `mode7_atlas.py --check-determinism
+  overworld` deterministic; the 10 site maps and Elfheim deterministic; every layout script re-run leaves
+  `assets-src/maps` unchanged. `npm run build` OK; `npm run test:fast` 593 files, 14,405 tests (after the fixes);
+  the gen selftest ALL PASSED (the style lock rebuilds `cs2_sites`).
+- After the art import (CS-L51) the gates were run again: `npm run build` OK; `npm run test:fast` 593 files, 14,405
+  tests; `npm run sites` every site OK (states unchanged); `npm run sites:walk` all 8 OK; `npm run quest -- --strict` OK,
+  894,638 states; `--strict --mutate --jobs 4` OK (127 jobs, wall 2,471 s, cache stored 08c03574e25c); the world
+  recompiled (7 chunk files changed: the three icons) and `--check-determinism --changed --base cs-1l overworld`
+  deterministic (full check, 11 min 30 s), the Mode 7 atlas deterministic; the touched site maps, Elfheim and Rotting
+  Row deterministic; every layout script re-run leaves `assets-src/maps` unchanged; `npm run travel` 80 rows in window;
+  `grind-fit --check` OK; `cs2_art_cut.py --check` OK and the gen selftest ALL PASSED (the style lock re-imports the
+  sheets byte for byte).
+- Boss sim (400 seeds, 3 potions, sensible / careless; w_s6 kit for sites 5-6, w_s7 for 7-8), band top / one below /
+  two below: Barrow King (L11) 86.8 / 71.5 / 52.0 %, careless 56.3 %; Moon Sentinel (L12) 88.5 / 56.0 / 41.0 %,
+  careless 61.8 % (two gargoyles kept); Broodmother (L13) 85.8 / 72.0 / 30.5 %, careless 50.0 %; Gloam Gaoler (L13) 86.0
+  / 73.8 / 41.5 %, careless 70.0 %. Real fight (L9): the Barrow King at L10 (the curve's party meets S4-S7 at L8.6-10.9),
+  careless play in the browser: the party fell in about five rounds (the ghasts' stun on the white mage). Reported, not
+  re-tuned: the bosses are tuned to the ruled levels (L11-L13), above the curve's walk-in level.
+
+### CS-2 site quality checklist (Q1-Q10, L1-L12)
+
+| Rule | cs05 Royal Barrow | cs06 Moonwell Circle | cs07 Webwood | cs08 Gloam Caverns |
+|------|------|------|------|------|
+| Q1 / L11 | pass: the four seams and the king's door open onto drawn faces (`_face` patches; `siteOpenings`) | pass: the well opens as stair art; no wall opening | pass: burned webs are floor art in gaps; no wall opening | pass: the shafts are drawn holes; no wall opening |
+| Q2 / L4 | pass: lamp stand full / taken, seams closed / open, king's door closed / open, the light 1 / 4 (`sites:pairs`: 0 missing of 33 in the wave and A1) | pass: stones dormant / awake, steps plain / lit, well sealed / open | pass: rack full / taken, each web whole / burned, the great web and the brood web | pass: no flag-driven prop; holes, landings, ropes and rope tops drawn |
+| Q3 / L5 | pass: the chapel carving by the stand, a glyph by each seam, the antechamber inscription; the Elfheim lamplighter and the mound's sign (`siteClues`) | pass: the lintel 4 cells from the first step, each stone's phase line, the tablet; the elder and the grove's look cell | pass: the woodcutters' board at the track web, the campfire by the rack; the gardener and the thicket's look cell | pass: the ledger by the Gullet, a marker per shaft, a line per landing and rope; the scout and the cleft's look cell |
+| Q4 / L3 | pass: S6 holds CS05_LAMP and every seam as gates, none bypassed | pass: CS06_WELL gates the whole cave (S6, after CS-L43) | pass: the torch and every web gate, none bypassed (tree walls are wall ground, `behind_rows: 0` by the webs) | pass: no flags; the structural drop test (Gullet and Last Drop needed, pockets apart, ropes one way, RED two-way rope) |
+| Q5 / L2 | pass: 133 Barrow King with two ghasts | pass: 134 Moon Sentinel with two gargoyles | pass: 135 Broodmother with two black widows | pass: 136 Gloam Gaoler with two shadows |
+| Q6 / L10 | pass: `barrow` on the pack's moonstone floor and wall face | pass: `grove`, `well_cave` on the pack's textures | pass: `thicket`, `hollow` on the pack's textures (the floor busy: a swap candidate) | pass: `cavern` on the pack's textures (the wall face masonry: a swap candidate) |
+| Q7 / L1 | pass: every bier, sarcophagus, niche, sconce and goods answers (`siteProps`) | pass: stones, steps, well, tablet, watchstone, pool | pass: tents, block, campfire, cocoons, board, oak, webwort, nest | pass: roosts, guano, chute, desk, markers, landings, ropes |
+| Q8 | pass: Lirael's bier, the fox lid, the king's empty bier (reads PRINCE_AWAKE as text only) | pass: the circle's shrine seats, the causeway's first stone | pass: the scorched stump, the tent pole's tally | pass: the chute's bones, the torn cell door, the rusted keys |
+| Q9 / L8 | pass: `sites:walk` from Elfheim's mound, 4 levers, boss, out; EXIT, save, load | pass: from the world grove, five steps, boss, out | pass: from the world thicket, torch, 3 webs, boss, out | pass: from the world cleft, the Gullet, the Last Drop, boss, the rope and the jump out |
+| Q10 / L2 | open for the user: 2.95 (216 px) over 175 px ghasts; silver-blue silk, gold crown and sword | open for the user: 2.95, moonstone and cyan eyes | open for the user: 2.4, ash-white over two black widows | open for the user: 3.5 (252 px) over 190 px shadows, the top valid step |
+| L6 / L7 | the pack brief and the sheets came first; the renders arrived mid-wave and are imported (CS-L51) | as cs05 | as cs05 | as cs05 |
+| L9 | sim and one real fight (CS-2 result) | sim | sim | sim |
+| L12 | the playtest runs on `cs-2` | | | |
+
+### CS-2 fix result (branch `cs-2-fix`, the user's playtest of sites 5 and 6, 2026-12-07)
+
+Lessons L13-L20 (section 18), applied by the site helpers to all 8 sites. Causes: the hidden seams were the render's own
+wall (L13); lying props took the default walk-behind (L14); the moonstones' and the lamp stand's ON art was hidden by
+their OFF top rows on the above layer, and the patch objects lost their top rows the same way (L15; the lamp stand's
+patch drew only its bottom half); the moon pool's one inspect cell (L16); `faces(2)` turned both rows of a two-row wall
+between halls into faces (L17); the compiler anchored face textures at each run's bottom (L18); no edge treatment
+between ground materials (L19); L4 was checked on the data only (L20). The CS-2 pack's anti-aliased magenta fringe is
+keyed out (a tolerance of 60 a channel). The birch sprite is listed for the art re-stage (item 8): placed on open
+grass, it reads as a thin pale stick with a small crown and no shadow, the sprite's own drawing, not its placement.
+
+The first matched texture set, the barrow's (`01_barrow`, the user's ChatGPT render, 2026-12-07), is imported by
+`gen/cs2_tex_cut.py` into `gen/approved/town/cs2_textures`; the barrow's three floors take its ceiling, face, floor and
+ground 2, and E7 lays its three rubble decals. Its record: set palette 25 colours (each texture 15-16), wrap seams x / y
+ceiling 1.02 / 0.98, face 1.12, floor 0.24 / 0.61, ground 2 0.80 / 1.04 (no repair needed); the join checks: ceiling to
+face 0.61, floor and ground 2 mean luma 20 apart, 11 colours shared by face and ceiling. Two misfits for the user's
+review: the face's courses do not repeat every 48 px (edge-profile correlation 0.26, wanted 0.6) and its 1-row cut joins
+poorly (face row 7 against row 56, 3.8, wanted 1.5), so a 1-row face shows a visible step; the face's outer two columns
+are 11 luma off its mean (the band rule wants 6), though its wrap seam passes.
+
+The second set, the grove's (`02_grove`, with water), dresses the Moonwell grove (`elf-moonwell`): ceiling, face, the
+grass floor (`-`), the flagstone ground 2 (`_`), the pool and its rubble decals. Its record: set palette 32, wrap seams
+x / y ceiling 0.98 / 0.48, face 0.79, floor 1.19 / 1.16, ground 2 0.63 / 0.94, water 1.05 / 0.30 (no repair). Logged
+lift: the water was near black (5 colours) and read as a hole beside the code shore on the review sheet, so the import
+multiplies its colours by 1.5 (recipe `value: {water: 1.5}`, recorded in the sheet's json). Misfits for the review: the
+face's courses do not repeat every 48 px (correlation -0.51) and its 1-row cut joins poorly (3.2); the face's and the
+ceiling's outer columns are 19 and 11 luma off their means (the band rule wants 6), their wrap seams pass.
+
+The third set, the well cave's (`03_well_cave`, with water), dresses the cave under the Moonwell (`elf-moonwell-b1`):
+ceiling, the dry rock face, the cave floor (`-`), the flagstone ground 2 (`_`), the lake and the rubble decals. Its
+record: set palette 20 (the render itself is low in colours: floor 6, ceiling 8, water 6), wrap seams x / y ceiling
+0.92 / 0.81, face 0.81, floor 0.88 / 0.84, ground 2 0.66 / 0.09, water 0.00 / 0.30 (flat navy with sparse glints; no
+repair). Logged lift: the lake read close to a void on the review sheet, so its colours are multiplied by 1.35 (recipe
+`value: {water: 1.35}`); with the code shore and glints it reads as water. Misfits for the review: the face's courses do
+not repeat every 48 px (correlation 0.09) and its 1-row cut joins badly (18.5: the face's top rows are the ceiling's
+dark rock, its row 56 pale stone), so 1-row faces show a hard step; the floor's and ground 2's top / bottom two rows are
+11-12 luma off their means (the band rule wants 6); the floor's dark blotches give a faint 4-cell repeat in the widest
+hall (the lake shore row), soft enough to leave.
+
+The fourth set, the thicket's (`04_thicket`, the user's track-fix render: ground 2 redrawn without the plaid banding),
+dresses Webwood's thicket (`elf-webwood`): canopy ceiling, the root-tangle face, the leaf-litter floor (`-`), the dirt
+track (`_`, soft-blended) and the rubble decals (branches, a log); its pools keep the calm water. Its record: set palette
+30, wrap seams x / y ceiling 1.21 / 1.21, face 1.06, floor 1.10 / 1.11, ground 2 1.21 / 1.13 (no repair; ground 2
+despeckled 321 px, 9 colours left); joins: ceiling to face 1.20, floor and ground 2 13 luma apart. Misfits for the
+review: the face's courses do not repeat every 48 px (correlation 0.40) and its 1-row cut joins at 2.4 (wanted 1.5); the
+ceiling's top / bottom rows are 8 luma off its mean.
+
+The fifth set, the hollow's (`05_hollow`), dresses the heartwood under Webwood (`elf-webwood-b1`): the root-mass ceiling,
+the trunk face, the root floor (`-`), the silk ground 2 (`_`, soft-blended) and the rubble decals. Its record: set
+palette 30, wrap seams x / y ceiling 1.12 / 1.16, face 1.08, floor 1.12 / 1.23, ground 2 1.09 / 1.03 (no repair); the
+face's courses repeat (correlation 0.81) but its 1-row cut joins at 3.4 (wanted 1.5). Misfits for the review: the floor
+and the ceiling are both brown root tangles of about the same value, so in game the rooms read weakly against the
+ceiling (the code rim and the face are what separate them); the floor's big root clumps repeat every 4 cells, visible
+in the largest room (the cocoon hall) though the rooms are small.
+
+The sixth set, the cavern's (`06_cavern`, the user's water-fix render, with water), dresses the Gloam Caverns
+(`elf-gloam-b1` to `-b3`): the rock ceiling, the crystal-column face, the cave floor (`-`), ground 2 (`+`), the
+violet-blue pool and the rubble decals. Its record: set palette 32, wrap seams x / y ceiling 1.03 / 1.17 (repaired on y
+from 1.32: the importer's repair, see the sea cave below), face 0.97, floor 1.17 / 0.85, ground 2 1.07 / 0.93, water 1.04 / 1.17 (no lift
+needed). Misfits for the review: ground 2 is 9 luma from the floor and of the same look, so the soft E1 band hardly
+shows; the floor and the ceiling are both mid violet, so the rooms read weakly against the ceiling; the face's courses
+do not repeat every 48 px (correlation 0.01) and its 1-row cut joins at 3.9 (wanted 1.5).
+
+The seventh set, the sea cave's (`07_sea_cave`, with water), dresses A1's Smugglers' Cove and the Beacon grotto
+(`a1-cove-b1`, `-b2`, `a1-lighthouse-grotto`): the rock ceiling, the barnacled rock face, the shingle floor (`-`), the
+sand ground 2 (`_`, soft-blended), the surf water (E2's `surf` foam takes its colour from the render's own surf lines)
+and the rubble decals. Its record: set palette 32; the face's left-right seam was smoothed on the coordinator's word
+(recipe `smooth_x: [face]`; the coordinator measured 1.42 on its own cut, this importer's majority cut 1.12; after the
+repair 1.02); the floor was repaired on x (1.26 to 0.74); ceiling 1.06 / 1.20, ground 2 1.02 / 1.20, water 1.22 / 1.19;
+the face's courses repeat (correlation 0.97), its 1-row cut joins at 2.0. The repair (`cs2_tex_ops.repair_x`, also the
+cavern ceiling's y repair) now takes the tile rolled by half only in a 24 px zone at each edge, joined along min-error
+seams, so just a narrow strip of the tile shows twice. Misfits for the review: the ceiling and the face are the same
+brown rock, so the face reads weakly under it; the floor and ground 2 are 5 luma apart (the shingle-to-sand band is
+read by its texture, not its value).
+
+The eighth set, the den's (`08_den`), dresses A1's Howling Hollow (`a1-howling-hollow`, `-b1`): the forest canopy
+ceiling, the rooted earth-bank face, the den floor (`-`), the bone-strewn bedding (`+`, soft-blended) and the rubble
+decals. Its record: set palette 32, wrap seams x / y ceiling 1.18 / 1.09, face 1.04, floor 0.99 / 0.84, ground 2
+1.00 / 1.04 (no repair). Misfits for the review: the canopy has only 6 colours after the set quantise and shares only 3
+with the face; the floor and the bedding are 1 luma apart (the band reads by the bedding's straw); the face's courses
+do not repeat every 48 px (correlation 0.24) and its 1-row cut joins at 4.7. With this set every Classic place type
+but the crypt, the cellar, the house and the tower (A1's, on AR materials) has its own matched set.
+
+Mainline (6a31035a: OWA's landmark icons, SPU's town set pieces, DPU's dungeon props, OWA-D) is merged into cs-2-fix
+(a merge, not a rebase). Only compiled outputs conflicted (54 chunk, atlas and yaml files); every map and the world
+were recompiled from the merged sources, and every gate re-run. The consistency audit's clashes (the beacon tower
+large beside Pravoka and the OWA lighthouse, the Gloam mouth's hard rectangular cut beside the Western Keep, the crypt
+stair reading as a boulder, the Webwood thicket lost in its forest, A1's crypt / cellar / house / tower still on AR
+materials beside the eight matched sets, a stray flame-mask px left of the DPU wall torch) are listed for the user's
+next pack; none was a placement or scale fault to fix here.
+
+## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
+
+The user played the four A1 sites and found faults the plan, three Momus reviews and the tests had not. Each lesson below
+is now a rule for every later wave. A lesson has four parts: the rule, the incident that taught it, how it is enforced
+(an automated check or a process step), and the rows of the site quality checklist it extends (section 17). Q1-Q10 stay as
+they are. L1-L12 are added to them, and every wave's acceptance names both (section 9). The user approved these lessons on
+2026-12-06. The tranche that builds the missing enforcement is CS-1L (9.2a). Related decisions: D-CS8 (boss records), CS-L22
+to CS-L30 (the fix round).
+
+| Id | Rule | Incident | Enforcement | Extends |
+|----|------|----------|-------------|---------|
+| L1 | Every interactive thing answers when inspected: graves, coffins, levers, stones, plates, braziers, barrels, shelves, crates and doors. Each prop kind has one shared default line, and a special or unique one has its own text | The crypt's graves said nothing (CS-L24 fixed the graves only) | Test: every interactive prop kind in the site kits has a default line, and no interactive prop on a site map is silent | Q7 (graves become every interactive prop), Q8 |
+| L2 | Mini-boss rules. Each boss is a named boss record with its own bestiary number. A1 took 129 to 132, so later waves continue from 133. `baseEnemy` names the art it reuses. It has the A+C look: one or two ramps recoloured, 15-bit, a scale big enough to read above its escorts (about 1.2x in A1; CS-2 ruling CS-L47), no aura, no full-body tint. Its escorts are visibly lesser. The user sees a review sheet before any new boss look is wired in | The boss message led into a plain fight, the sub-entry bestiary, and the Deserter Mate flanked by grander-looking pirates (CS-L23, CS-L29, CS-L30) | Test (`siteBosses.test.ts`, `siteBossLook.test.ts`): number, `baseEnemy`, variant sheet and scale band. Process: the review sheet step | Q5, Q10 |
+| L3 | Gates are real gates. For every flag a site mechanic sets (lever, plate, beacon, slab, false wall), the per-site solver proves that the area behind it cannot be reached with that flag held off, and that the mechanic gates at least one cell, chest or exit. A mechanic that gates nothing fails the build | The tower stair reached the cove without the beacon causeway (CS-L26) | A new solver check (4.3), run on every site, with a RED fixture of a mechanic that gates nothing and one of a bypassed gate | Q4 |
+| L4 | Every flag-driven prop has drawn on and off art | The beacon brazier never changed, and the levers and plates were bare tiles (CS-L25, CS-L27, CS-L28) | Test: every lever, plate, patch prop and lamp has a state pair. Each wave's art pack brief lists every pair | Q2 |
+| L5 | A site whose route starts outside (a world element, a beacon) gets a town clue: an NPC line or a sign. Every site has a hint by its first mechanic | The beacon was "complex otherwise": nothing told the player to light it | Test: each site with a world element names its clue in `sites.yaml`, and the clue's NPC or sign exists and speaks on the right flags. A hint within 6 cells of the first mechanic (`siteMechanicsVisible.test.ts`) stays | Q3 |
+| L6 | The art pack comes first. Each wave's ChatGPT pack brief is written at the start of the wave, before the build, so the user can render while it is built. The brief format worked well and stays: exact cell sizes, a magenta background and state pairs | The CS-1 art arrived after the build, so the props were wired twice (CS-L28) | Process: the first step of every wave (section 9). The brief is a deliverable of the wave start, and the lister of L4 builds its state-pair table | Q2 |
+| L7 | The user approves a design sheet per site before it is built: its route, each mechanic and what it gates, the hint, the boss and its look, the materials | The beacon's design flaw got past the plan and three Momus reviews, and the user caught it at once (CS-L26) | Process: the second step of every wave. No build tranche starts for a site without its approved sheet | Q4, Q5, Q6 |
+| L8 | Automated fresh-save walkthroughs. A browser script plays each site from its door to its boss and back out, with no scenario-set flags, and checks EXIT and save and load inside. This brings the deferred Q12 (autowalk regression) forward to CS-1L. It runs in every wave | The preview scenarios pre-set flags and hid real bugs | The script (one run per site, results in the wave's audit table). It replaces the hand-run Q9 audit | Q9 |
+| L9 | Bosses are tested in the real game, not only simulated. Report the simulated win rate at the band's top level, one below and two below, plus a careless-play rate. Add one real fight at the level a walkthrough party actually reaches | The simulation gave 91 % at level 6, yet a level-8 walkthrough party nearly wiped against the Deserter Mate | Process, with the figures in each wave's report (the CS-1 fix result shows the sim format). D-CS8's 85-95 % and 55-75 % bands stay the sim targets | Q10 |
+| L10 | Materials are chosen by place type: house, cave, crypt, ruin, mine, shrine and so on. Each site map names its place type, and the helpers pick its materials | Rotting Row's house floor looked like a dungeon (CS-L25) | Test: every site map in `sites.yaml` has a place type, and its floor, wall and prop materials come from that type's list | Q6 |
+| L11 | Openings are always carved passages, made by the shared helper that adds wall faces | Opened slabs looked like holes (CS-L22) | Already fixed in CS-1. `siteOpenings.test.ts` checks it and stays | Q1 |
+| L12 | Playtest workflow. The user's dev server runs the branch under test. Fixes go on a separate branch so their play is not disturbed, and the merge happens once they are happy | A workflow rule from the playtest round, with no single fault behind it | Process: the integrator keeps the user's server on the playtest branch until the user says to merge (section 11) | none |
+| L13 | A secret door is drawn on the real wall: its closed state is the wall face itself at its own texture phase with only the seam drawn on it, its open state the same wall round the doorway | The barrow's hidden seams were the render's own stone wall, bluer and smaller than the barrow's wall face, so every "hidden" door showed as a different tile (user playtest of site 5, 2026-12-07) | `gen/cs2_art_sheets.SECRET`: the closed piece is cut to the outline of the doorway (the pixels the ON render changes), in the wall texture's darkest colour; the open piece to the doorway only. Test: `siteCraft.test.ts` (the closed piece under 12 % opaque, the open under 60 %) | Q1, Q2 |
+| L14 | Lying props block every cell and nothing walks behind them; floor props (plates, stairs, shafts, landings) are walked on, never behind; only standing props (statues, lamps, poles, stalls, tents) let the hero walk behind their upper rows | The moonwell, the biers and the sarcophagi could be walked behind like a pillar ("only the sprites that stand up ... should allow the hero to walk behind the upper section") | `site_props.json` `poses` classifies every prop kind a site map places; `site_rules.poses` applies it in `SiteFloor.write_floor`, and an unclassified kind stops the build. Test: `siteCraft.test.ts` (every placed kind classified, every lying prop's cells blocked in the compiled map, nothing on the ground walked behind; RED: an unclassified kind, a coffin walked behind) | Q6 |
+| L15 | A flag-driven prop is drawn whole on the below layer, so its patch shows the whole ON frame | The moonstones and the lamp stand did not visibly change: a standing prop's top row sits on the above layer (walk-behind), drawn OFF over the below-layer patch, and the patch's own object lost its top row the same way; at the fifth step three stones were also off screen and the dialog box covered the ring | `site_rules.solid_states` (every prop under a patch's cells, and every patch object, `behind_rows: 0`). Test: `siteCraft.test.ts` (no above-layer art over any patch cell) | Q2 |
+| L16 | A multi-cell interactive prop answers from any walkable cell facing any of its cells | The moon pool answered only from its bottom-left corner | `site_rules.spread_looks` copies a prop's inspect text onto its other faced cells (a standing prop's base row only, its walk-behind rows stay walkable). Test: `siteCraft.test.ts` | Q7 |
+| L17 | A wall face has a wall top directly above it, never floor or the map's edge | Faces ran up against floor directly north of them in the Moonwell and the barrow halls (walls two rows thick between two halls) | `site_rules.fix_faces` turns such a run's top face cell into wall top; the opening faces (CS-L22) keep a wall top above them. Test: `siteCraft.test.ts` (every face cell with every patch off and on; RED: a face under floor) | Q1 |
+| L18 | Wall-face textures are phased from the top of each face run, so a wall's faces join along its straight top edge where the floor steps by a row; a run's height is fitted (the cap on top, the foot at the bottom, the courses between repeated: a 1-row run keeps cap and foot, a longer one never repeats the cap) | Faces offset by one row did not join (the compiler anchored each column's texture at its run's bottom) | Source option `face_phase: band_top`, set by every site floor (`tools/site_paint.band_face`). Test: `site_paint.py` selftest (run by `siteCraft.test.ts`) and every site source sets the option | Q6 |
+| L19 | Every edge that must fit exactly is made in code from the place type's big pieces (user ruling 2026-12-07; the packs give only ceiling, wall face, floor, ground 2, water and rubble): the floor / ground-2 band, the shore, a wall's foot in water, the ceiling rims and corners, the face ends and the face-meets-side-wall seam | Pavement-to-grass and floor-to-water edges clashed with no transition; water was a soft mask under square floors | Source option `edge_blend: {ground2, kerb, soft, foam}`, the place type's `edges` in `layouts/sites/site_places.json` (from the texture pack's layout.json); `tools/site_paint.site_edges` runs after the full-cell paint, in the spec's order (`~/temp/ff-game/cs2_texture_pack/README.md` 5): water full-cell; E1 the floor / ground-2 cross-fade (chamfer distance + value-noise jitter, Bayer 4x4 in global phase; kerbed sets a raised slab with lit, shaded and cast edges); E2 shallows, the north shores' bank face, a shadow lip, the lit land lip, glint or surf foam; E3 a face's wet band, waterline, mirrored reflection and ripple; E4 contact and east shadows; E5 a 6 px ceiling rim (lit north / west, shaded east, outer line, outer corners chamfered, inner corners joined); E6 face end bands, the cap corner and the side-wall join (`tools/site_edges.py`, `site_edges_walls.py`). The face cut follows spec 5.1 (cap, courses repeated every 48 px, foot). Every colour comes from the loaded textures' own stats, every written px is 15-bit, so the new sets drop in by file. Test: `site_paint.py` and `site_edges_selftest.py` (E1-E6 present, 15-bit, cells far from edges untouched, a window offset by 2 cells byte-equal), run by `siteCraft.test.ts`, which also checks every source carries its type's edges | Q6 |
+| L20 | Every flag-driven prop visibly changes in play when its flag is set | The moonstones' state change went unseen in the playtest although the data had both frames (L4 checks data, not the screen) | `npm run sites:walk` grabs the screen before and after each route step that sets a site flag and compares every prop of that flag cell by cell (the hero's cells left out); a prop seen and unchanged fails the walk, one off screen is reported (`scripts/sitesWalkState.ts`) | Q2, Q9 |
+| L21 | No odd cell: a cell of a second ground with none of its kind beside it is under a prop, and a rubble cell is painted as the floor it lies in with a rubble decal (E7) | Rotting Row's cellar and the beacon tower showed random tiles: the A1 types' rubble was its own AR tile, and Howling Hollow's pits were bare bedding cells | The A1 types' rubble is their floor material with the barrow set's decals until theirs come (`site_places.json` `edges.rubble`); the pits are drawn (`cs2_shaft_small`). Test: `siteCraft2.test.ts` `oddCells` (RED fixture) | Q2 |
+| L22 | An opened secret door (a lamp seam, a false wall) is a carved passage: the floor, the faces rule and the edges, nothing left in the opening | A black half-door stayed in the Royal Barrow's opened seam (the seam's open overlay) | `barrow_common.seam` and Rotting Row's false wall draw no open object; L4's pair takes the passage itself as the ON art (`statePairs.onArt`). Test: `siteCraft2.test.ts`, `siteStatePairs.test.ts` | Q2 |
+| L23 | No face run is a single row: every wall over a floor is a wall top over a 2-row face | The Moonwell's 1-row trunk faces looked squashed (and the 1-row cut showed a step) | `sites/site_walls.thicken` (from `SiteFloor.write_floor`) grows each thin stack to three rows, up into the room north when that row is free, else down (its wall props, looks and lights moved with the face), else down pushing what stands on the eaten row; `pad_top` adds wall rows on top of a floor whose top rooms start on its third row; a run that can grow neither way stops the build. Test: `siteCraft2.test.ts` `wallFaults` (patches off and on) | Q2 |
+| L24 | A wall prop belongs to one face of one wall: it is reached and inspected only from the side it faces; the wall behind and beside it is solid (user correction 2026-12-08; wall props keep their height) | The Royal Barrow B2's niches stood on a 2-row wall with the hall above it, so they were reached from both sides | The thin walls are thickened (L23), so the niches have wall behind them; the woodcutters' board moved off a face end. Test: `siteCraft2.test.ts` `wallPropFaults` (every on-wall prop's wall cells: walkable neighbours below its foot only; doors, seams and webs across a way exempt) | Q2 |
+| L25 | No wall top stands on the floor with no face below it, unless a prop is drawn over it | The Moonwell cave had ceiling tiles in its floor | L23's thickening gives every such block its face rows; the Moonwell cave was re-carved with 3-row walls and its corner rocks are stalagmites. Test: `siteCraft2.test.ts` `wallFaults` | Q2 |
+| L26 | A sequence's progress is drawn: each step lit as it is taken in order, all dark again on a reset, all lit once solved | The moon stones did not light as they were stepped on | `MapSequence.stepFlags` (one display flag per cell, set and cleared by `sequenceStep`, cleared on a map load; never a gate: S4 skips them) and a patch per stone and step. The walk's state diff now reads the game's own flags (it diffed only the solver route's, which never carries a display flag, so the per-step state could not be checked), and a display flag must light a prop on the screen. Test: `sequenceStep.test.ts`, `sites:walk` (`N steps lit`) | Q2, L20 |
+| L27 | No unexplained teleport: every transition has a visible, physically sensible connection, and a one-way one has a cue | The Gloam's gallery jumped to the entrance passage 22 rows away; Howling Hollow's fox run warped to its mouth | The Gloam's gaolers' chute, a worn channel along the crag's east wall to a polished lip over the passage (one way, with a look at each end); the fox run is too narrow to follow; the pits are drawn holes. Test: `siteCraft2.test.ts` `teleports` (an inside transition is drawn or has a cue) | Q4 |
+| L28 | Site water looks like water: ripple lines drift and glints twinkle over every water cell, from the loaded water texture's colours | The pools read as flat colour | The compiler writes `MapData.water` (its cells, two 15-bit colours); `water/WaterShimmer.ts` draws it from shared per-frame GraphicsContexts (48 frames of 90 ms), allocating nothing per frame. Test: `water.test.ts` | Q2 |
+| L29 | A site's difficulty matches its distance from the start: its boss level (80 % for a careful party) is no higher than the level the story's own bosses set at that walk from Cornelia | Howling Hollow's Grey Alpha, 18 steps from Cornelia, was "crazy difficult" for the level-5 party | `sites.yaml` `bossLevel`; the A1 bosses retuned on the scenario party; the Hollow moved past the temple's distance. Test: `tests/sites/siteDistance.test.ts` (RED: the old spot) | Q5, Q10 |
+
+### 18.1 Where each lesson lands
+
+| Lesson | Built in | Re-run in every wave |
+|--------|----------|----------------------|
+| L1, L3, L4, L5, L8, L10 | CS-1L | Yes, as part of `npm run sites` and the test tier |
+| L2, L11 | CS-1 and its fix round | Yes |
+| L6, L7, L9, L12 | Process only | Yes, at wave start (L6, L7) and in the wave report (L9, L12) |
+| L13-L20 | CS-2 fix (the user's playtest of sites 5 and 6, 2026-12-07) | Yes: the site helpers apply them, `siteCraft.test.ts` and `sites:walk` check them |

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_a1_common import CAVE, COVE, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
+from cs_a1_common import COVE, OUT, SiteFloor, art, chest, place, table_lines  # noqa: E402
 
 N = 3
 NOTE = ("Concept: a sea cave under Pravoka's signal tower, its keepers' stair up to the tower long fallen in, open to "
@@ -25,7 +25,7 @@ W, H = 44, 32
 
 
 def build() -> SiteFloor:
-    f = SiteFloor(N, "a1-cove-b1", "Smugglers' Cove B1", W, H, script="a1/cove_b1.py", mats=CAVE,
+    f = SiteFloor(N, "a1-cove-b1", "Smugglers' Cove B1", W, H, script="a1/cove_b1.py", place="sea_cave",
                   exit_to=(OUT, "a1_cove"))
     g = f.g
     for r in ((4, 5, 13, 12), (8, 13, 9, 13), (30, 4, 39, 10), (35, 11, 36, 13), (4, 14, 39, 27)):

@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5872,
+  "prompt": "Seamless horizontally tileable texture of a dungeon wall face seen straight from the front, a dense wall of black twisted gnarled tree trunks close together, hung with grey-white spider webs, tangled roots along the bottom, dark shadow between the trunks, no stone, no bricks, only trees, 16-bit SNES JRPG dungeon wall tile, detailed pixel art, flat colour ramps, light from the top left, a palette of black-brown twisted bark, grey-white silk, even detail across the whole width with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "e5db1d6012569bffae522a7d752b0b3fb7aa962b822775411fa1efa7f9f9d3e6",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "2ed1285288ebcfc5acc27ec321a7785dcd49c61c9c06ad0ad3cbf93c03bc60d2"
+}

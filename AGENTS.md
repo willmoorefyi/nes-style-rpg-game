@@ -16,6 +16,8 @@ npm run test:world   # The heavy tier alone (tests/tiers.ts): the real-world mut
 npm test             # = test:full (unchanged meaning: all tests)
 npm run travel       # pass S1: every leg and dungeon of assets/data/ff1-travel.yaml against FF1's steps (seconds)
 npm run grind-fit -- --check docs/steps_ff1_base.json   # pass S1: every stage within ±0.5 level / ±15 % gold of the base
+npm run sites        # pass CS: the per-site solver (S1-S6) over every Classic site of assets/data/sites.yaml (seconds)
+npm run sites:walk   # CS-1L (L8): the fresh-save browser walkthrough of every site (its own dev server on 5199, Playwright; about a minute a site; not in vitest)
 ```
 
 **Always run `npm run build` and `npm run test:fast` after making changes**, plus the tests of what you touched; both must pass clean before any work is considered complete. After a change to world or quest data (maps, layouts, `quest.yaml`), `src/progression/**` or the field rules, run `npm run quest -- --strict` (every proof, about 2 min). `--mutate`, `--from-reset`, `npm run test:full` and the full determinism check are the integrator's, once per merge batch (TS, `docs/TEST_SPEED_PLAN.md` 7.1); an agent may run `npm run quest -- --strict --mutate` (parallel, about 16 min) when it edits a gate-table row or `nonLoadBearing`, and its result lands in the shared mutation cache. Times: measured at TST on this machine (14 cores) with `--maxWorkers=2`, see "Test tiers" under Testing.
@@ -828,7 +830,8 @@ end-of-pass findings report.
 28 optional Classic dungeons from the Remix atlas (`docs/REMIX_ATLAS_PLAN.md`), built in waves by region; the plan's
 "CS-0/CS-1 implementation log" records the build's decisions.
 - **Data.** `assets/data/sites.yaml` is the one source (D-CS3): the treasure bands, and per site its maps (each with a
-  band), every door (`kind: world | town`, the entrance its way out arrives at, `reachNeeds`), `worldElements` (a site
+  band and, CS-1L, its `place` type), every door (`kind: world | town`, the entrance its way out arrives at,
+  `reachNeeds`), `clues` (CS-1L, L5), `worldElements` (a site
   patch on a non-site map, with its `pocket`), `needs`, `shortcuts`, the boss flag, the chest count, the Remix anchors
   (named entrances `cs<nn>_anchor_<role>`) and `tableExceptions`. Validated by `src/core/schemaValidationSites.ts`.
 - **Ids (D-CS2).** Site `cs<nn>`; map ids `<rp>-<slug>[-bN | -Nf | -N]` (`rp` in a1 elf ert fir ord wat wnd, never a
@@ -838,30 +841,108 @@ end-of-pass findings report.
   types `src/types/sites.ts`, allowed on site maps only, D-CS18): M1 gold chests (`MapNPC.chestGold`, `goldFoundText`),
   M2 levers on inspect cells (`setFlag | clearFlag | toggleFlag`, `requiredFlag`, `blockedText`, `onText`, `offText`,
   `once`; `GameFlags.delete`), M3 plates and ordered stones (`MapData.sequences`, progress in memory), M4 one-way drops
-  and M8 same-map transitions (layout only), M13 a world patch set from inside a site (the beacon causeway). Later
-  waves add their mechanics at their start (D-CS7).
+  and M8 same-map transitions (layout only), M13 a world patch set from inside a site (the beacon causeway); CS-2: M7
+  dark halls (`MapData.dark: {rects | all, lightFlag, radius, radiusUnlit}`, the pure `darkView`, the overlay
+  `src/scenes/exploration/FieldDark.ts` owned by `FieldSites`: a round light, radius 4 with the lamp and 1 without,
+  drawing only) and a sequence's `stepText` / `resetText` (a line per correct step and per reset). Later waves add
+  their mechanics at their start (D-CS7).
 - **Verifier scope (plan 4).** `src/progression/questSites.ts` loads sites.yaml (in the mutation-cache fingerprint);
   `buildQuestWorld` leaves the site maps out of `QuestWorld.maps` (they are `siteMaps`), so a door into one is a dead
   end. Each `worldElements` entry is a `CS-W` row (questMutateRows.ts, inverted polarity: forced on, a new failure
   fails the run); `questMutateGeneric.siteExcuse` is the excuse rule. Tests: `tests/progression/siteScope.test.ts`.
 - **The solver.** `src/sites/siteSolver.ts` (outside the verifier's closure; loader `siteLoad.ts`), `npm run sites`:
   S1 every chest, boss and anchor from each door, S2 / S2' a way out (no EXIT spell) from every state and from its
-  reload, S3 transitions, S4 every site flag read is load-bearing or a `shortcut`, S5 floors reach a door. Tests:
+  reload, S3 transitions, S4 every site flag read is load-bearing or a `shortcut`, S5 floors reach a door, S6 (L3,
+  below) every mechanic is a real gate; the state graph is `siteGraph.ts`. Tests:
   `tests/sites/` (one per site, plus `siteSolver.test.ts`'s fixtures).
 - **Layouts.** `assets-src/tools/layouts/sites/` (`site_floor.SiteFloor`, `site_loot` the seeded treasure draw,
   `site_tables` the band pools, `site_ids`, `world_pin`); a site's floor scripts live in its region directory
   (A1: `a1/crypt_b1.py`, `crypt_b2.py`, `rotting_row.py`, `rotting_row_b1.py`, `lighthouse.py` (three floors),
   `cove_b1.py`, `cove_b2.py`, `hollow.py`, `hollow_b1.py`, shared `a1/cs_a1_common.py`). A1's world doors, icons, spots,
   the cove islet and the causeway patch are `a1/world_a1_sites.py` (never `world_a1_pins.py`); Pravoka's ruin is
-  `a1/town_pravoka_row.py`. World checks: `world.py`'s `sites` and `sites_basins` lines (`worldgen/gates_sites.py`,
+  `a1/town_pravoka_row.py`. ELF (CS-2): `elf/barrow_b1.py` .. `barrow_b3.py` (+ `barrow_common.py`), `moonwell.py`,
+  `moonwell_b1.py`, `webwood.py`, `webwood_b1.py`, `gloam_b1.py` .. `gloam_b3.py`, shared `elf/cs_elf_common.py`;
+  the world doors (hand-pinned, no ground stamped, CS-L38) `elf/world_sites_cs.py`, joined to act 1's in `world.py`'s
+  `CSW`; Elfheim's barrow mound `elf/town_elfheim_barrow.py`; the Elfheim clue lines `town_elfheim_people.CS_CLUES`.
+  The `sites` line reaches a ship band's doors by sea from Pravoka's dock (CS-L39). World checks: `world.py`'s `sites` and `sites_basins` lines (`worldgen/gates_sites.py`,
   `selftest_sites.py`), TS twin `tests/data/siteWorld.test.ts`. Other tests: `tests/data/sites.test.ts`,
   `siteTreasure.test.ts`, `siteFlagsItems.test.ts`, `siteTables.test.ts`, `worldPatchBeacon.test.ts`.
 - **Every site map**: `encounterChance` 8 (0 quiet), FF1's five-row table, `canSave`, no `camp`, an `exit`, its door
   as the ground floor's first transition, an `ff1-travel.yaml` `exempt` row and `chances.maps` entry.
+- **The CS-1 lessons' checks (CS-1L, plan 18 and 9.2a; run them in every wave).**
+  - **L1** every interactive prop answers: `layouts/sites/site_props.json` gives each interactive prop kind (graves,
+    coffins, levers, stones, plates, braziers, barrels, kegs, shelves, crates, doors, stands, altars, cages ...) one
+    shared line; `SiteFloor.prop_looks` puts it on the foot of every such prop without its own inspect cell (on one of
+    its cells, or a blocked cell beside it). A new interactive kind needs an entry. Test `tests/data/siteProps.test.ts`.
+  - **L3** gates are real gates: the solver's S6 (`src/sites/siteGates.ts`) holds every mechanic's flag (a lever's
+    `setFlag` / `toggleFlag`, a sequence's `flag`) off and fails when it gates nothing (no cell, chest, boss or way out
+    lost) or when one of its gates (cells it opens, a transition or a door's `reachNeeds` on it) is bypassed. Part of
+    `npm run sites`; fixtures `tests/sites/siteGates.test.ts`.
+  - **L4** every flag-driven prop (lever, plate, patch prop, lamp) has off and on art: `src/sites/statePairs.ts`,
+    `npm run sites:pairs [-- --missing] [--only cs01]` prints the table for the wave's art pack brief (L6). Test
+    `tests/data/siteStatePairs.test.ts`. A missing pair gets a code-made placeholder (A1: Rotting Row's pressed stones,
+    the cracked stone `style: ashen`) and a row in the user's next pack (`~/temp/ff-game/cs1l/art_needed.md`).
+  - **L5** a site with `worldElements` lists `clues` in sites.yaml (`{map, npc | near: <spot or entrance>, from?,
+    says}`): one speaks from the band's start, one stands in a town, each speaks on its flags; and a hint stands
+    within 6 cells of the first mechanic on the walkthrough route (and, in `siteMechanicsVisible.test.ts`, of every
+    lever, plate and drop). Test `tests/data/siteClues.test.ts`.
+  - **L8** the fresh-save browser walkthrough: `npm run sites:walk [-- --only cs01,cs03] [--port 5199] [--url URL]
+    [--shots DIR]` (`scripts/sites-walk.ts`, `sitesWalkBrowser.ts`; not a vitest test, about a minute a site). It
+    starts its own dev server on port 5199 (never 5173) unless `--url` names one, and needs Playwright's Chromium (the
+    project's `playwright` if installed, else `PLAYWRIGHT_MODULE`, else the npx cache; `npx playwright install
+    chromium` once; `CHROME_PATH` overrides the browser). Per site: the door scenario (a field start at the door with
+    no site flag, checked), the party raised and random fights off, then the solver's witness route
+    (`src/sites/siteRoute.ts`, `tests/sites/siteRoute.test.ts`) key by key, each step checked: in at the door, every
+    lever and plate, the boss fight; save in slot 1, reload the page, load from the title, same cell and flags; the
+    route out through a door; back in and EXIT lands on the map's `exit`. One line per site; exit 1 on a failure.
+  - **L10** materials by place type: every sites.yaml map names its `place` (crypt, cellar, house, tower, sea_cave,
+    den ...), `SiteFloor(place=...)` takes that type's materials and kits (`site_floor.PLACES`), and
+    `layouts/sites/site_places.json` lists the floors, walls and props each type may use. Test
+    `tests/data/siteMaterials.test.ts`.
+- **Art (CS-2).** The CS-2 pack (`~/temp/ff-game/cs2_art_pack/README.md`; the user's 7 ChatGPT sheets and 13 Bedrock
+  textures, imported 2026-12-07, CS-L51) is cut by `python3 -I assets-src/gen/cs2_art_cut.py` (`--add-sheets DIR
+  LAYOUT` records the sheets with the guide's boxes, each blob to the box it overlaps most and each ON realigned to its
+  OFF; `--add-textures DIR SIDECARS` the textures, one file each, swappable; `--add DIR` single renders; `--check`;
+  `--selftest`; recipe `gen/user_art/cs2/recipe.yaml`) into `gen/approved/town/cs2_sites` (cells
+  `cs2_<piece>_<r>_<c>`): a render of any size is keyed on magenta and brought to native px by the majority colour per
+  native pixel (never rejected for its size), 15-bit, binary alpha, its place-type textures as the sheet's `materials`
+  (`cs2_barrow_floor` ...); a piece without a render falls back to its code-drawn placeholder (`gen/cs2_placeholder*.py`).
+- **Matched texture sets (CS-2 fix, the user's ruling 2026-12-07).** One set per place type (brief
+  `~/temp/ff-game/cs2_texture_pack/README.md`; each pack's `layout.json`): the user's ChatGPT render is recorded by
+  `python3 -I assets-src/gen/cs2_tex_cut.py --add PACK_DIR RENDER` (recipe `gen/user_art/cs2tex/recipe.yaml`, sha256 and
+  the layout) and cut by `cs2_tex_cut.py` (`--check`; steps in `cs2_tex_ops.py`: majority colour per native px, the
+  ceiling + face block cut together, 15-bit, the set quantised to 32 colours and each texture to 16, despeckle, the
+  wrap seam measured and repaired on x over 1.25, the join checks recorded) into `gen/approved/town/cs2_textures`
+  (one band per set: materials `cs2t_<place>_<piece>`, the rubble decals as cells `cs2t_<place>_rubble_a_0_0` ...).
+  The place type's row in `site_floor.PLACES` takes them and its `edges.rubble` names the decals (E7). First: the
+  barrow (`01_barrow`). Test: `tests/data/siteTextures.test.ts`.
+- **Construction rules (CS-2 fix, lessons L13-L20).** `SiteFloor.write_floor` applies `layouts/sites/site_rules.py`:
+  every prop kind is `lying` / `floor` / `standing` (`site_props.json` `poses`; a lying prop blocks every cell, nothing
+  walks behind a prop on the ground, an unclassified kind stops the build), flag-driven props are drawn whole below
+  (`behind_rows: 0`), a multi-cell prop answers from any side, no wall face without a wall top above it; every site
+  source sets `face_phase: band_top` and `edge_blend: <its place type's edges>` (`site_places.json`; `tools/site_paint.py`, `site_edges*.py`: faces phased and fitted from each
+  run's top; every exact-fit edge made in code from the loaded textures: floor borders, shore, wall foot in water,
+  ceiling rims, face ends); a secret door is a seam on the real wall
+  (`gen/cs2_art_sheets.SECRET`). `sites:walk` also diffs every flag-driven prop on screen when its flag is set.
+  Test: `tests/data/siteCraft.test.ts`.
+- **Construction rules, round 3 (CS-2 fix2, lessons L21-L29).** `SiteFloor.write_floor` also runs
+  `layouts/sites/site_walls.py`: every wall over a floor is a wall top over a 2-row face (no 1-row face, no loose wall
+  top: thin stacks grow up, else down; `pad_top` adds wall rows over top rooms; a stack that cannot grow stops the
+  build). A wall prop belongs to one face (reached only from below its foot); a rubble cell is its floor plus an E7
+  decal; an opened secret door is a bare carved passage; no transition without art or a cue (the Gloam's gaolers'
+  chute replaced the gallery jump). A sequence's `stepFlags` light each stone as it is stepped (display only); site
+  water shimmers (`MapData.water`, written by the compiler, `src/scenes/exploration/water/`); `sites.yaml` `bossLevel`
+  must suit the door's walk from Cornelia (`tests/sites/siteDistance.test.ts`). Tests: `tests/data/siteCraft2.test.ts`,
+  `tests/scenes/exploration/water.test.ts`; `sites:walk` diffs the game's own flags and counts the steps lit.
+- **Boss looks.** A site boss reads above its escorts (user ruling 2026-12-06, CS-L47): at least about 1.15x its
+  base's scale and 10 % taller on screen than its tallest escort, not a fixed 1.2x (`siteBossLook.test.ts`).
 - **Wave results.** CS-1 (A1, sites 1-4): 11 maps, 24 chests; land 33,017; see the plan's implementation log.
+  CS-1L: the lessons' checks above, run on A1; the fixes they forced are the plan's "CS-1L result". CS-2 (ELF, sites
+  5-8): 10 maps, 29 chests, 3 world doors and 1 town door, bosses 133-136; land unchanged; the plan's "CS-2 result".
 - Previews (`?mute=1&scenario=...`): `cs0_gold`, `cs0_lever`, `cs0_stones`, `cs0_maze`; `cs_01_crypt`, `cs_01_boss`,
-  `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`.
-  Art pack (placeholders until it arrives): `~/temp/ff-game/cs1_art_pack/README.md`.
+  `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`;
+  CS-2: `cs0_dark`, `cs0_moonstones`, `cs_05_barrow`, `cs_05_boss`, `cs_06_moonwell`, `cs_06_boss`, `cs_07_webwood`,
+  `cs_07_web`, `cs_07_boss`, `cs_08_gloam`, `cs_08_rim`, `cs_08_boss` and the battles `cs_05_fight` .. `cs_08_fight`.
 
 ### Town themes (AR-W2)
 
@@ -1031,6 +1112,10 @@ steps live in the pure `src/core/Boosts.ts` (no PixiJS); the values are `Game.bo
 
 `GameOverScene` offers **Retry Battle** and **Return to Field** (both restore the pre-battle snapshot `game.battleRetry`; Return to Field puts the party where the fight began with no battle queued), then Load Game and Title. With no snapshot only the last two show. `retryAdvice()` (`src/systems/BattleRetry.ts`) calls the party weak when anyone was fallen or under 25 % HP; then a hint shows and the cursor starts on Return to Field.
 
+### Escape run (RUN-AWAY, `docs/RUN_AWAY.md`)
+
+A successful Run plays the escape run before the end prompt (UI state `escaping`): the living, non-stone heroes turn (a horizontal mirror of the ready pose about the body box; the atlas has no right-facing or run frames) and scurry off the right edge nearly together with a quick bob and dust (user ruling 2026-12-07: the later games' scurry, not FF1's turn only). Pure timing `src/scenes/battle/runAwayChoreography.ts`, view `RunAwayView.ts`; on the scene's `dt` (the Battle speed boost scales it), confirm skips it, capped at `RUN_MAX_FRAMES`; a failed Run is unchanged and `src/battle/` is untouched. Preview `?mute=1&scenario=run_away` (a scenario may set `boosts`, e.g. `{ alwaysEscape: true }`). Tests: `tests/scenes/battle/runAwayChoreography.test.ts`, `runAwayScene.test.ts`.
+
 ### Boss Forms and the Chaos Fight (pass C)
 
 Chaos is a four-form fight (`docs/CHAOS_FORMS_PLAN.md`, rulings D-U2/D-U3; C7 fix round `docs/CHAOS_FIX_PLAN.md`):
@@ -1094,7 +1179,7 @@ one shared HP pool (**20000**, user ruling U-3, which overrides D-U3's 6000 and 
   the first round start, then the next hit reaches i3), `chaos_final` F3 at 0.26; each reaches its interlude within 2
   rounds.
 - **Bestiary:** the three form records are sub-entries listed right after "128 Chaos", in chain order ("128 Chaos
-  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (132: FF1's 128 plus pass CS's site bosses, 129 Grave Warden .. 132 Grey Alpha, each its own entry, `docs/CLASSIC_SITES_PLAN.md` D-CS8). **Site-boss looks (CS-L30, user ruling 2026-12-06, option A+C):** each site boss (`baseEnemy`) wears its own sheet, a `monsters.yaml` palette `variant` of its base's sprite (one or two ramps, 15-bit) at about 1.2x the base's scale in `monster_scale.yaml` (2.4 for a scale-2 base, 2.95 for a 2.5 one: exactly 3 would leave the tier layout rule), smoothed by the EF rule; `tests/data/siteBossLook.test.ts` pins the ramps, the scales and each boss fight's `formationFits`. F4 is not an
+  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (136: FF1's 128 plus pass CS's site bosses, 129 Grave Warden .. 136 Gloam Gaoler, each its own entry, `docs/CLASSIC_SITES_PLAN.md` D-CS8). **Site-boss looks (CS-L30, user ruling 2026-12-06, option A+C):** each site boss (`baseEnemy`) wears its own sheet, a `monsters.yaml` palette `variant` of its base's sprite (one or two ramps, 15-bit) at a scale in `monster_scale.yaml` big enough to read above its escorts (A1 about 1.2x: 2.4 for a scale-2 base, 2.95 for a 2.5 one, exactly 3 would leave the tier layout rule; CS-2's Barrow King 2.95 and Gloam Gaoler 3.5 on scale-2 bases, CS-L47), smoothed by the EF rule; `tests/data/siteBossLook.test.ts` pins the ramps, the scales, each boss's height over its escorts and each boss fight's `formationFits`. F4 is not an
   entry: it is the Horizon entry's last pages (F3 stats, info, lore, then F4 stats and info, title "128 Chaos (Core)",
   preview `colossus/chaos_horizon_core/preview.png`). In `mode: seen` a sub-entry and the F4 pages show `???` until
   `SEEN:<id>` is set at the swap. All four stand on the `rim` background, and a form phase's line reads "At 70% HP

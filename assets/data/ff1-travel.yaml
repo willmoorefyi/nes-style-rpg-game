@@ -270,6 +270,18 @@ exempt:
 - id: cs04
   maps: [a1-howling-hollow, a1-howling-hollow-b1]
   why: CS site cs04
+- id: cs05
+  maps: [elf-royal-barrow-b1, elf-royal-barrow-b2, elf-royal-barrow-b3]
+  why: CS site cs05
+- id: cs06
+  maps: [elf-moonwell, elf-moonwell-b1]
+  why: CS site cs06
+- id: cs07
+  maps: [elf-webwood, elf-webwood-b1]
+  why: CS site cs07
+- id: cs08
+  maps: [elf-gloam-b1, elf-gloam-b2, elf-gloam-b3]
+  why: CS site cs08
 chances:
   world: {walking: 10, canoe: 10, ship: 6}    # ship: FF1's 3 doubled (PT3 R5, user ruling 2026-11-30)
   maps: {cardia-deep: 8, cavern-earth-b1: 8, cavern-earth-b2: 8, cavern-earth-b3: 8, cavern-earth-b4: 8, cavern-earth-b5: 8,
@@ -280,5 +292,7 @@ chances:
     sea-shrine-b4: 8, sea-shrine-b5: 8, sky-castle-1f: 8, sky-castle-2f: 8, sky-castle-3f: 8, sky-castle-4f: 8, sky-castle-5f: 24,
     temple-of-fiends: 8, waterfall-cave: 8, western-keep-1f: 0, western-keep-2f: 0,
     a1-erdrick-crypt-b1: 8, a1-erdrick-crypt-b2: 8, a1-rotting-row: 8, a1-rotting-row-b1: 8, a1-lighthouse-1f: 8,
-    a1-lighthouse-2f: 8, a1-lighthouse-3f: 8, a1-lighthouse-grotto: 0, a1-cove-b1: 8, a1-cove-b2: 8, a1-howling-hollow: 8, a1-howling-hollow-b1: 8}
+    a1-lighthouse-2f: 8, a1-lighthouse-3f: 8, a1-lighthouse-grotto: 0, a1-cove-b1: 8, a1-cove-b2: 8, a1-howling-hollow: 8, a1-howling-hollow-b1: 8,
+    elf-royal-barrow-b1: 8, elf-royal-barrow-b2: 8, elf-royal-barrow-b3: 8, elf-moonwell: 8, elf-moonwell-b1: 8, elf-webwood: 8,
+    elf-webwood-b1: 8, elf-gloam-b1: 8, elf-gloam-b2: 8, elf-gloam-b3: 8}
   enforce: true    # S1-5

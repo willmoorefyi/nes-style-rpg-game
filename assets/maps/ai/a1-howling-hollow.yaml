@@ -59,7 +59,6 @@ transitions:
 - {x: 24, y: 35, targetMap: overworld, targetEntrance: a1_hollow}
 - {x: 19, y: 9, targetMap: a1-howling-hollow-b1, targetEntrance: drop_west}
 - {x: 28, y: 9, targetMap: a1-howling-hollow-b1, targetEntrance: drop_east}
-- {x: 4, y: 21, targetMap: a1-howling-hollow, targetEntrance: arrival}
 name: Howling Hollow
 music: dungeon
 encounterChance: 8
@@ -86,9 +85,12 @@ inspect:
 - x: 18
   y: 9
   text: [The floor here has fallen in. A black pit drops away among the roots., 'You hear water far below, and something padding.']
+- x: 29
+  y: 9
+  text: ['A second pit gapes in the floor here, its rim crumbling into the dark.', Loose earth trickles over the edge. Whatever falls in will not climb back out this way.]
 - x: 3
   y: 21
-  text: ['A fox run, worn smooth, tunnels away under the roots.', It seems to curl back toward the den mouth.]
+  text: ['A fox run, worn smooth, tunnels away under the roots.', It is far too narrow for you to follow.]
 - x: 23
   y: 25
   text: ['Claw marks score the earth walls, higher than a man can reach.', Whatever leads this pack is no common wolf.]

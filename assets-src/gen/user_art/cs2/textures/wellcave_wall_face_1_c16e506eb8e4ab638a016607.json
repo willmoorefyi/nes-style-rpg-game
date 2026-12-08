@@ -1,0 +1,9 @@
+{
+  "model": "ultra",
+  "seed": 5901,
+  "prompt": "Seamless horizontally tileable texture of a dungeon wall face seen straight from the front, pale limestone cave wall with dripping flowstone curtains and a blue sheen, 16-bit SNES JRPG dungeon wall tile, detailed pixel art, flat colour ramps, light from the top left, a palette of pale limestone, pale blue sheen, white flowstone, even detail across the whole width with no single standout feature, fills the whole frame edge to edge, no border, no text",
+  "prompt_sha256": "9cb1ff072a6b1d30b030a2744f8a5e4f0915677c13a3dbe223f13fc1af3246e8",
+  "purpose": "cs2_art_bedrock_first_pass",
+  "served": "stability.stable-image-ultra-v1:1",
+  "render_sha256": "354fd718f406b8fb5acc459eaf7cd0f397c494c94b35d2e09dbd670bc1a5e362"
+}

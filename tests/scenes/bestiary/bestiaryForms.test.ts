@@ -125,14 +125,14 @@ describe('C7: the form sub-entries wired on the real data', () => {
   const flat = (lines: { left: string; right?: string }[]): string =>
     lines.map((l) => `${l.left} ${l.right ?? ''}`.replace(/\s+/g, ' ').trim()).join('\n');
 
-  it('lists Chaos (Orrery) and Chaos (Horizon) right after 128 Chaos; the title total is 132 (top-level only)', () => {
+  it('lists Chaos (Orrery) and Chaos (Horizon) right after 128 Chaos; the title total is 136 (top-level only)', () => {
     const entries = list();
     const at = entries.findIndex((e) => e.id === 'chaos');
     expect(entries.slice(at, at + 3).map((e) => e.label)).toEqual(['128 Chaos', '128 Chaos (Orrery)', '128 Chaos (Horizon)']);
-    expect(entries).toHaveLength(134);              // pass CS: + the 4 A1 site bosses (their own entries, 129-132)
-    expect(listedCount(entries)).toBe(132);
-    expect(titleCount(entries[at + 1], listedCount(entries), data)).toBe('128 Chaos (Orrery)  128/132');
-    expect(titleCount(entries[at + 2], listedCount(entries), data)).toBe('128 Chaos (Horizon)  128/132');
+    expect(entries).toHaveLength(138);              // pass CS: + the 8 site bosses (their own entries, 129-136)
+    expect(listedCount(entries)).toBe(136);
+    expect(titleCount(entries[at + 1], listedCount(entries), data)).toBe('128 Chaos (Orrery)  128/136');
+    expect(titleCount(entries[at + 2], listedCount(entries), data)).toBe('128 Chaos (Horizon)  128/136');
     expect(entries[at + 3].label).toBe('129 Grave Warden');
   });
 
