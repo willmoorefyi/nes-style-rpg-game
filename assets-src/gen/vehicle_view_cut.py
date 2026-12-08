@@ -32,6 +32,10 @@ from gen.pixelize import components, flood_bg  # noqa: E402
 from gen.vehicle_view_edit import SIZES, anchor_of, d7, drawn, edit, gates, keel_x, outline  # noqa: E402
 
 OUT = HERE / "approved" / "vehicles"
+# pass ASU (user ruling 2026-12-07): the live airship is the user's render (gen/airship_user.py); this cutter now
+# rebuilds its archived Bedrock frames, approved/_retired/airship_v1 (b_7 included)
+if json.loads((OUT / "airship.json").read_text()).get("backend") == "user":
+    OUT = HERE / "approved" / "_retired" / "airship_v1"
 B7_PATH = OUT / "airship.png"
 TOL, MIN_PIECE, POCKET, ALPHA, UNSHARP = 30, 0.03, 150, 110, (1, 72, 2)
 APPROVED = "2026-11-22"

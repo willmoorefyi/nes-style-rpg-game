@@ -1,38 +1,35 @@
 {
   "vehicle": "airship",
-  "pass": "LM2",
-  "source_native": "airship_ultra_b_7.png",
-  "tag": "airship_ultra_b_7",
-  "model": "stability.stable-image-ultra-v1:1",
-  "model_alias": "ultra",
-  "variant": "b",
-  "seed": 7,
-  "cache_key": "69e3567ec103ea54407cc0e7",
-  "purpose": "vehicle_gen",
-  "aspect": "3:2",
-  "prompt": "Single game sprite on a pure white background: pixel art of an original steampunk airship, its bow pointing right: a wooden boat hull with brass trim and round portholes hangs under a large elongated cream canvas balloon envelope, joined to it by many taut ropes; a big brass propeller at the stern, two small spinning rotors on outriggers, two short black smokestacks on deck. One isolated vehicle only, like a sticker cut out, nothing around it, empty white space on every side. 16-bit SNES JRPG field vehicle sprite, detailed pixel art, three-quarter side view facing right, light from the top left, dark outline, flying, no ground, no shadow, no people",
-  "negative_prompt": "environment, surrounding terrain, other mountains, landscape, scenery, text, letters, label, watermark, signature, multiple objects, horizon, sky, background details, ground plane, frame, border, people, blurry, photo, photorealistic, 3d render, named airship, logo, livery, characters",
-  "pipeline": "landmark_pilot round2 scripts: lmpix2.cutout (flood background) + lmpix.pix (palette, 48 px per cell)",
+  "frame": "airship",
+  "pass": "ASU",
+  "backend": "user",
+  "view": "side (b_7), flying right",
+  "source": {
+    "file": "user_art/airship_views/sheet_2026-12-07.png",
+    "sha256": "1e1e8bb52085d4efdd50286e24fd782d8cb4dc8d295db19a81c46865b735c0f8"
+  },
+  "recipe": "airship_user.yaml#airship_views",
+  "rendered_in": "ChatGPT (through the user's Google Drive exchange)",
+  "rendered": "2026-12-07",
+  "author": "user",
+  "tool": "assets-src/gen/airship_user.py",
+  "cell": [
+    0,
+    208
+  ],
   "cut_settings": {
-    "cut": {
-      "rim": 4,
-      "pocket": 5
-    },
-    "pix": {
-      "fill": 0.98
-    },
-    "size_cells": [
-      4,
-      2
-    ]
+    "background": "magenta, exact",
+    "snap": "15-bit, then the render's shared set",
+    "palette_size": 23,
+    "outline": "1 px, the darkest colour"
   },
   "native_size": [
     192,
     96
   ],
-  "mirrored": true,
-  "facing_found": "native: hull prow and balloon nose point left; mirrored to face right",
+  "d7": 9.8325,
   "faces": "right",
-  "approved": "2026-11-19",
-  "user_review": "user pick from the round-2 review sheet (airship.png PICK)"
+  "mirrored": false,
+  "approved": "2026-12-07",
+  "user_review": "proceed with the airship (user, 2026-12-07); validated: every view at its target size, one piece each"
 }

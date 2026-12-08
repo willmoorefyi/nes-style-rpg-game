@@ -1,60 +1,39 @@
 {
   "vehicle": "airship",
   "frame": "airship_front_turn",
-  "pass": "AR",
-  "view": "turn in-between, side -> front (yaw 125)",
-  "tag": "front30y125_st0.6_7",
-  "cache_key": "8a1a3e1e1ae4fb54e81e6f14",
-  "model": "style_transfer",
-  "seed": 7,
-  "purpose": "ar_airship",
-  "proxy": {
-    "yaw": 125,
-    "elevation": 30,
-    "guide_sha256": "b410a58a3e11a981"
+  "pass": "ASU",
+  "backend": "user",
+  "view": "between the side and the front view, the nose right and a little down",
+  "source": {
+    "file": "user_art/airship_views/sheet_2026-12-07.png",
+    "sha256": "1e1e8bb52085d4efdd50286e24fd782d8cb4dc8d295db19a81c46865b735c0f8"
   },
-  "tool": "assets-src/gen/vehicle_view_cut.py",
+  "recipe": "airship_user.yaml#airship_views",
+  "rendered_in": "ChatGPT (through the user's Google Drive exchange)",
+  "rendered": "2026-12-07",
+  "author": "user",
+  "tool": "assets-src/gen/airship_user.py",
+  "cell": [
+    464,
+    608
+  ],
   "cut_settings": {
-    "flood_tol": 30,
-    "min_piece": 0.03,
-    "pocket_px": 150,
-    "match": "b_7 mean / std per channel",
-    "resample": "box",
-    "width": 128,
-    "unsharp": [
-      1,
-      72,
-      2
-    ],
-    "snap": "b_7 colour set, argmin",
-    "alpha": 110,
-    "outline": "1 px, b_7's darkest colour"
-  },
-  "edits": {
-    "seam_boost": {
-      "delta": 60,
-      "px": 169
-    },
-    "highlight": {
-      "px": 844
-    },
-    "trim_plumb": {
-      "below_row": 102,
-      "px": 2
-    },
-    "pixels": 14
+    "background": "magenta, exact",
+    "snap": "15-bit, then the render's shared set",
+    "palette_size": 23,
+    "outline": "1 px, the darkest colour"
   },
   "native_size": [
-    128,
-    104
+    126,
+    102
   ],
-  "anchor": [
-    0.3893,
-    1.0
-  ],
-  "d7": 13.7979,
+  "d7": 9.8325,
   "faces": "right",
   "mirrored": false,
-  "approved": "2026-11-22",
-  "review": "self-approved by the AV-1 implementer under the integrator's R6 ruling (2026-11-22); review sheet airship_views/av1/; the user may veto (T-2 reopens)"
+  "approved": "2026-12-07",
+  "user_review": "proceed with the airship (user, 2026-12-07); validated: every view at its target size, one piece each",
+  "anchor": [
+    0.4095,
+    1.0
+  ]
 }

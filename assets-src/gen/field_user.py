@@ -179,6 +179,9 @@ def user_check(meta: dict) -> str | None:
     """The style-lock dispatch of a `backend: user` approved json (selftest.py, selftest_roster.py; plan 4.1): a
     vehicle frame -> vehicle_user.check, a hero battle / kneel sheet (pass CB) -> hero_user.check, a field sheet ->
     check above, the CS-1 site pack -> cs1_art_cut.check, every other user sheet (EF-H monsters and kneels) -> monster_user.check."""
+    if meta.get("vehicle") == "airship":                 # pass ASU: the airship's five frames (gen/airship_user.py)
+        from gen import airship_user as AU
+        return AU.check(meta)
     if meta.get("vehicle"):                              # the ship's end views (gen/vehicle_user.py)
         from gen import vehicle_user as VU
         return VU.check(meta)

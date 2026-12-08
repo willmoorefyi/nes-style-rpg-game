@@ -1,0 +1,13 @@
+# Pass ASU (user ruling 2026-12-07): the user-rendered airship, all five frames, imported by gen/airship_user.py.
+# The tracked render (relative to assets-src/gen/, with its sha256) and its provenance.
+airship_views:
+  file: user_art/airship_views/sheet_2026-12-07.png
+  sha256: 1e1e8bb52085d4efdd50286e24fd782d8cb4dc8d295db19a81c46865b735c0f8
+  tool: ChatGPT (through the user's Google Drive exchange)
+  rendered: "2026-12-07"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/airship_pack
+  source_name: airship_sprite_sheet.png
+  approved: "2026-12-07"
+  user_review: "proceed with the airship (user, 2026-12-07); validated: every view at its target size, one piece each"

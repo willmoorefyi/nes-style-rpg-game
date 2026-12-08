@@ -95,11 +95,16 @@ describe('vehicle art: the sheet contract (assets-src/vehicles.py)', () => {
 
   it('the approved art faces right: the sources that faced left were mirrored, the keel sits left of the bow', () => {
     for (const v of ['ship', 'airship', 'canoe'] as const) {
-      const j = JSON.parse(readFileSync(`assets-src/gen/approved/vehicles/${v}.json`, 'utf-8'));
-      expect(j.faces).toBe('right');
+      // pass ASU (user ruling 2026-12-07): the airship is the user's render, drawn facing right (nothing mirrored);
+      // its LM2 frame is archived in approved/_retired/airship_v1
+      const live = JSON.parse(readFileSync(`assets-src/gen/approved/vehicles/${v}.json`, 'utf-8'));
+      const j = v === 'airship'
+        ? JSON.parse(readFileSync('assets-src/gen/approved/_retired/airship_v1/airship.json', 'utf-8')) : live;
+      expect(live.faces).toBe('right');
       expect(j.mirrored).toBe(v !== 'canoe');
       expect(j.pass).toBe('LM2');
       expect(j.approved).toBe('2026-11-19');
+      if (v === 'airship') expect([live.backend, live.pass, live.mirrored]).toEqual(['user', 'ASU', false]);
     }
     expect(META.frames.ship.anchor[0]).toBeLessThan(0.5);     // the bowsprit reaches out to the right
   });
@@ -229,7 +234,7 @@ describe('vehicle art: the airship views (docs/AIRSHIP_VIEWS_PLAN.md)', () => {
       expect(Math.abs(f.h - sizes[name][1]), name).toBeLessThanOrEqual(3);
       const j = JSON.parse(readFileSync(`assets-src/gen/approved/vehicles/${name}.json`, 'utf-8'));
       expect(f.anchor, name).toEqual([j.anchor[0], 1]);
-      expect(j.review, name).toMatch(/R6/);
+      expect([j.backend, j.pass], name).toEqual(['user', 'ASU']);   // pass ASU: the user's render (AR's R6 archived)
     }
   });
 
