@@ -4771,7 +4771,7 @@
   name: CS-2 M3 - the ordered stones (the Moon Ring's gap; dark, crescent, half, gibbous, full)
   mode: field
   map: elf-moonwell
-  spawn: [25, 9]
+  spawn: [25, 10]
   facing: up
   flags: *cs2_b2_flags
   party: *cs2_b2_party
@@ -4818,7 +4818,7 @@
   name: CS-2 site 7 - before the Broodmother (the hollow's nest passage)
   mode: field
   map: elf-webwood-b1
-  spawn: [18, 14]
+  spawn: [18, 15]
   facing: down
   flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, CS07_TORCH, CS07_WEB_NEST]
   party: *cs2_b3_party
@@ -4839,7 +4839,7 @@
   name: CS-2 site 8 - the Rim (Gloam B1, the gaolers' ledger by the four shafts)
   mode: field
   map: elf-gloam-b1
-  spawn: [34, 11]
+  spawn: [34, 12]
   facing: up
   flags: *cs2_b3_flags
   party: *cs2_b3_party
@@ -4872,7 +4872,7 @@
   name: CS-2 site 8 - before the Gloam Gaoler (B3, the row of cells)
   mode: field
   map: elf-gloam-b3
-  spawn: [19, 10]
+  spawn: [19, 12]
   facing: down
   flags: *cs2_b3_flags
   party: *cs2_b3_party
