@@ -125,7 +125,7 @@ for (slug, x, y, h, st, roof, wall, ch, sign) in HOMES:
         **({"sign": sign} if sign else {}), **({"chimney": ch} if ch is not None else {}),
         enter={"map": f"melmond-house-{slug}", "entrance": "door"})
 BOARDED = dict(x=12, y=8, h=4)                   # the shut-up farmstead: no door, a note (inspect) on its front
-obj(type="house", w=5, windows=[1, 3], roof="brown", wall="rose", **BOARDED)
+obj(type="house", name="house_boarded", w=5, windows=[1, 3], roof="brown", wall="rose", **BOARDED)
 
 # ── LANDMARKS (user ruling 2026-12-03): two houses fallen in, roofless shells (no door, no interior; every house
 # with an interior, Dr. Unne's and every shop stand). Each RUIN is a 5x4 house footprint from its top-left: the back

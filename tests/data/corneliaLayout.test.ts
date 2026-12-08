@@ -389,16 +389,14 @@ describe('Cornelia second pass (R4a)', () => {
   });
 
   it('the tavern and the shrine hang their signs (M7)', () => {
-    const signs = new Map((town.objects ?? []).filter((o) => o.type === 'house')
-      .map((o) => [o.name, (o as Obj & { sign?: string }).sign] as const));
-    expect(signs.get('house_tavern')).toBe('tavern');
-    expect(signs.get('house_shrine')).toBe('shrine');
-    const sheet = JSON.parse(readFileSync(join(root, 'assets-src/gen/approved/town/gates.json'), 'utf-8')) as
-      { cells: Array<Array<string | null>> };
-    expect(sheet.cells.flat()).toEqual(expect.arrayContaining(['sign_tavern', 'sign_shrine']));
-    // the other homes stay unsigned
-    expect([...signs].filter(([n, s]) => s && n !== 'house_tavern' && n !== 'house_shrine' && n?.startsWith('house_')))
-      .toEqual([]);
+    // town-houses (2026-12-08): every Cornelia house is a bespoke prefab whose art draws its own sign (the tavern's
+    // tankard, the shrine's), so no pasted sign object is left; the other homes are unsigned in their art
+    const houses = (town.objects ?? []).filter((o) => o.name?.startsWith('house_'));
+    expect(houses.filter((o) => o.type === 'house')).toEqual([]);
+    const prefab = new Map(houses.map((o) => [o.name, (o as Obj & { prefab?: string }).prefab] as const));
+    expect(prefab.get('house_tavern')).toBe('cor_h_tavern');
+    expect(prefab.get('house_shrine')).toBe('cor_h_shrine');
+    expect(houses.filter((o) => (o as Obj & { sign?: string }).sign)).toEqual([]);
   });
 
   it('no NPC sprite is overused, and the roles have fitting sprites (M8)', () => {

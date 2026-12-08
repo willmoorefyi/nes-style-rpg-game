@@ -22,8 +22,8 @@ const styles = new Set(sheets.flatMap((s) => (s.theme ? [s.theme, ...s.tints, ..
 const prefixes = new Set([...cells].filter((c) => /_\d+_\d+$/.test(c)).map((c) => c.replace(/_\d+_\d+$/, '')));
 const ledger = new Set(readFileSync('assets-src/gen/cache/bedrock_ledger.jsonl', 'utf-8').trim().split('\n')
   .map((l) => JSON.parse(l) as { event: string; key?: string }).filter((r) => r.event === 'request').map((r) => r.key));
-// PVU (2026-12-08): every Pravoka house is a bespoke building prefab, so it has no modular house left
-const BESPOKE = new Set(['pravoka']);
+// PVU / town-houses (2026-12-08): every house of these towns is a bespoke building prefab, no modular house left
+const BESPOKE = new Set(['pravoka', 'cornelia', 'elfheim', 'melmond', 'crescent', 'onrac', 'gaia', 'lufenia']);
 const TOWNS = ['cornelia', 'pravoka', 'elfheim', 'melmond', 'crescent', 'lufenia', 'onrac', 'gaia'];
 const src = (id: string) => parse(readFileSync(`assets-src/maps/${id}.yaml`, 'utf-8')) as
   { objects: Obj[]; materials?: Record<string, unknown> };

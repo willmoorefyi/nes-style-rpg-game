@@ -50,6 +50,224 @@
   [
    "luf_forum_2_0",
    "luf_forum_2_1",
+   "luf_h_archive_0_0",
+   "luf_h_archive_0_1",
+   "luf_h_archive_0_2",
+   "luf_h_archive_0_3",
+   "luf_h_archive_0_4",
+   "luf_h_archive_0_5",
+   "luf_h_archive_0_6",
+   "luf_h_archive_1_0",
+   "luf_h_archive_1_1",
+   "luf_h_archive_1_2",
+   "luf_h_archive_1_3",
+   "luf_h_archive_1_4",
+   "luf_h_archive_1_5",
+   "luf_h_archive_1_6"
+  ],
+  [
+   "luf_h_archive_2_0",
+   "luf_h_archive_2_1",
+   "luf_h_archive_2_2",
+   "luf_h_archive_2_3",
+   "luf_h_archive_2_4",
+   "luf_h_archive_2_5",
+   "luf_h_archive_2_6",
+   "luf_h_archive_3_0",
+   "luf_h_archive_3_1",
+   "luf_h_archive_3_2",
+   "luf_h_archive_3_3",
+   "luf_h_archive_3_4",
+   "luf_h_archive_3_5",
+   "luf_h_archive_3_6",
+   "luf_h_archive_4_0",
+   "luf_h_archive_4_1"
+  ],
+  [
+   "luf_h_archive_4_2",
+   "luf_h_archive_4_3",
+   "luf_h_archive_4_4",
+   "luf_h_archive_4_5",
+   "luf_h_archive_4_6",
+   "luf_h_elder_0_0",
+   "luf_h_elder_0_1",
+   "luf_h_elder_0_2",
+   "luf_h_elder_0_3",
+   "luf_h_elder_0_4",
+   "luf_h_elder_0_5",
+   "luf_h_elder_0_6",
+   "luf_h_elder_0_7",
+   "luf_h_elder_1_0",
+   "luf_h_elder_1_1",
+   "luf_h_elder_1_2"
+  ],
+  [
+   "luf_h_elder_1_3",
+   "luf_h_elder_1_4",
+   "luf_h_elder_1_5",
+   "luf_h_elder_1_6",
+   "luf_h_elder_1_7",
+   "luf_h_elder_2_0",
+   "luf_h_elder_2_1",
+   "luf_h_elder_2_2",
+   "luf_h_elder_2_3",
+   "luf_h_elder_2_4",
+   "luf_h_elder_2_5",
+   "luf_h_elder_2_6",
+   "luf_h_elder_2_7",
+   "luf_h_elder_3_0",
+   "luf_h_elder_3_1",
+   "luf_h_elder_3_2"
+  ],
+  [
+   "luf_h_elder_3_3",
+   "luf_h_elder_3_4",
+   "luf_h_elder_3_5",
+   "luf_h_elder_3_6",
+   "luf_h_elder_3_7",
+   "luf_h_elder_4_0",
+   "luf_h_elder_4_1",
+   "luf_h_elder_4_2",
+   "luf_h_elder_4_3",
+   "luf_h_elder_4_4",
+   "luf_h_elder_4_5",
+   "luf_h_elder_4_6",
+   "luf_h_elder_4_7",
+   "luf_h_row_lower_e_0_0",
+   "luf_h_row_lower_e_0_1",
+   "luf_h_row_lower_e_0_2"
+  ],
+  [
+   "luf_h_row_lower_e_0_3",
+   "luf_h_row_lower_e_0_4",
+   "luf_h_row_lower_e_0_5",
+   "luf_h_row_lower_e_1_0",
+   "luf_h_row_lower_e_1_1",
+   "luf_h_row_lower_e_1_2",
+   "luf_h_row_lower_e_1_3",
+   "luf_h_row_lower_e_1_4",
+   "luf_h_row_lower_e_1_5",
+   "luf_h_row_lower_e_2_0",
+   "luf_h_row_lower_e_2_1",
+   "luf_h_row_lower_e_2_2",
+   "luf_h_row_lower_e_2_3",
+   "luf_h_row_lower_e_2_4",
+   "luf_h_row_lower_e_2_5",
+   "luf_h_row_lower_e_3_0"
+  ],
+  [
+   "luf_h_row_lower_e_3_1",
+   "luf_h_row_lower_e_3_2",
+   "luf_h_row_lower_e_3_3",
+   "luf_h_row_lower_e_3_4",
+   "luf_h_row_lower_e_3_5",
+   "luf_h_row_lower_w_0_0",
+   "luf_h_row_lower_w_0_1",
+   "luf_h_row_lower_w_0_2",
+   "luf_h_row_lower_w_0_3",
+   "luf_h_row_lower_w_0_4",
+   "luf_h_row_lower_w_1_0",
+   "luf_h_row_lower_w_1_1",
+   "luf_h_row_lower_w_1_2",
+   "luf_h_row_lower_w_1_3",
+   "luf_h_row_lower_w_1_4",
+   "luf_h_row_lower_w_2_0"
+  ],
+  [
+   "luf_h_row_lower_w_2_1",
+   "luf_h_row_lower_w_2_2",
+   "luf_h_row_lower_w_2_3",
+   "luf_h_row_lower_w_2_4",
+   "luf_h_row_lower_w_3_0",
+   "luf_h_row_lower_w_3_1",
+   "luf_h_row_lower_w_3_2",
+   "luf_h_row_lower_w_3_3",
+   "luf_h_row_lower_w_3_4",
+   "luf_h_row_lower_w_4_0",
+   "luf_h_row_lower_w_4_1",
+   "luf_h_row_lower_w_4_2",
+   "luf_h_row_lower_w_4_3",
+   "luf_h_row_lower_w_4_4",
+   "luf_h_row_middle_0_0",
+   "luf_h_row_middle_0_1"
+  ],
+  [
+   "luf_h_row_middle_0_2",
+   "luf_h_row_middle_0_3",
+   "luf_h_row_middle_0_4",
+   "luf_h_row_middle_1_0",
+   "luf_h_row_middle_1_1",
+   "luf_h_row_middle_1_2",
+   "luf_h_row_middle_1_3",
+   "luf_h_row_middle_1_4",
+   "luf_h_row_middle_2_0",
+   "luf_h_row_middle_2_1",
+   "luf_h_row_middle_2_2",
+   "luf_h_row_middle_2_3",
+   "luf_h_row_middle_2_4",
+   "luf_h_row_middle_3_0",
+   "luf_h_row_middle_3_1",
+   "luf_h_row_middle_3_2"
+  ],
+  [
+   "luf_h_row_middle_3_3",
+   "luf_h_row_middle_3_4",
+   "luf_h_row_west_0_0",
+   "luf_h_row_west_0_1",
+   "luf_h_row_west_0_2",
+   "luf_h_row_west_0_3",
+   "luf_h_row_west_0_4",
+   "luf_h_row_west_1_0",
+   "luf_h_row_west_1_1",
+   "luf_h_row_west_1_2",
+   "luf_h_row_west_1_3",
+   "luf_h_row_west_1_4",
+   "luf_h_row_west_2_0",
+   "luf_h_row_west_2_1",
+   "luf_h_row_west_2_2",
+   "luf_h_row_west_2_3"
+  ],
+  [
+   "luf_h_row_west_2_4",
+   "luf_h_row_west_3_0",
+   "luf_h_row_west_3_1",
+   "luf_h_row_west_3_2",
+   "luf_h_row_west_3_3",
+   "luf_h_row_west_3_4",
+   "luf_h_terrace_0_0",
+   "luf_h_terrace_0_1",
+   "luf_h_terrace_0_2",
+   "luf_h_terrace_0_3",
+   "luf_h_terrace_0_4",
+   "luf_h_terrace_0_5",
+   "luf_h_terrace_1_0",
+   "luf_h_terrace_1_1",
+   "luf_h_terrace_1_2",
+   "luf_h_terrace_1_3"
+  ],
+  [
+   "luf_h_terrace_1_4",
+   "luf_h_terrace_1_5",
+   "luf_h_terrace_2_0",
+   "luf_h_terrace_2_1",
+   "luf_h_terrace_2_2",
+   "luf_h_terrace_2_3",
+   "luf_h_terrace_2_4",
+   "luf_h_terrace_2_5",
+   "luf_h_terrace_3_0",
+   "luf_h_terrace_3_1",
+   "luf_h_terrace_3_2",
+   "luf_h_terrace_3_3",
+   "luf_h_terrace_3_4",
+   "luf_h_terrace_3_5",
+   "luf_h_terrace_4_0",
+   "luf_h_terrace_4_1"
+  ],
+  [
+   "luf_h_terrace_4_2",
+   "luf_h_terrace_4_3",
+   "luf_h_terrace_4_4",
+   "luf_h_terrace_4_5",
    "luf_legionary_0_0",
    "luf_legionary_1_0",
    "luf_pylon_0_0",
@@ -61,11 +279,11 @@
    "luf_villa_m4_0_4",
    "luf_villa_m4_1_0",
    "luf_villa_m4_1_1",
-   "luf_villa_m4_1_2",
-   "luf_villa_m4_1_3",
-   "luf_villa_m4_1_4"
+   "luf_villa_m4_1_2"
   ],
   [
+   "luf_villa_m4_1_3",
+   "luf_villa_m4_1_4",
    "luf_villa_m4_2_0",
    "luf_villa_m4_2_1",
    "luf_villa_m4_2_2",
@@ -79,11 +297,11 @@
    "luf_villa_m5_0_0",
    "luf_villa_m5_0_1",
    "luf_villa_m5_0_2",
-   "luf_villa_m5_0_3",
-   "luf_villa_m5_0_4",
-   "luf_villa_m5_1_0"
+   "luf_villa_m5_0_3"
   ],
   [
+   "luf_villa_m5_0_4",
+   "luf_villa_m5_1_0",
    "luf_villa_m5_1_1",
    "luf_villa_m5_1_2",
    "luf_villa_m5_1_3",
@@ -97,11 +315,11 @@
    "luf_villa_m5_3_1",
    "luf_villa_m5_3_2",
    "luf_villa_m5_3_3",
-   "luf_villa_m5_3_4",
-   "luf_villa_m5_4_0",
-   "luf_villa_m5_4_1"
+   "luf_villa_m5_3_4"
   ],
   [
+   "luf_villa_m5_4_0",
+   "luf_villa_m5_4_1",
    "luf_villa_m5_4_2",
    "luf_villa_m5_4_3",
    "luf_villa_m5_4_4",
@@ -115,11 +333,11 @@
    "luf_villa_t4_1_2",
    "luf_villa_t4_1_3",
    "luf_villa_t4_1_4",
-   "luf_villa_t4_2_0",
-   "luf_villa_t4_2_1",
-   "luf_villa_t4_2_2"
+   "luf_villa_t4_2_0"
   ],
   [
+   "luf_villa_t4_2_1",
+   "luf_villa_t4_2_2",
    "luf_villa_t4_2_3",
    "luf_villa_t4_2_4",
    "luf_villa_t4_3_0",
@@ -133,11 +351,11 @@
    "luf_villa_t5_0_3",
    "luf_villa_t5_0_4",
    "luf_villa_t5_1_0",
-   "luf_villa_t5_1_1",
-   "luf_villa_t5_1_2",
-   "luf_villa_t5_1_3"
+   "luf_villa_t5_1_1"
   ],
   [
+   "luf_villa_t5_1_2",
+   "luf_villa_t5_1_3",
    "luf_villa_t5_1_4",
    "luf_villa_t5_2_0",
    "luf_villa_t5_2_1",
@@ -151,11 +369,11 @@
    "luf_villa_t5_3_4",
    "luf_villa_t5_4_0",
    "luf_villa_t5_4_1",
-   "luf_villa_t5_4_2",
-   "luf_villa_t5_4_3",
-   "luf_villa_t5_4_4"
+   "luf_villa_t5_4_2"
   ],
   [
+   "luf_villa_t5_4_3",
+   "luf_villa_t5_4_4",
    "roof_eave_l@luf_roman",
    "roof_eave_m@luf_roman",
    "roof_eave_r@luf_roman",
@@ -169,11 +387,11 @@
    "wall_door_bottom@luf_roman_azure",
    "wall_door_top@luf_roman",
    "wall_door_top@luf_roman_azure",
-   "wall_lo_l@luf_roman",
-   "wall_lo_l@luf_roman_azure",
-   "wall_lo_plain@luf_roman"
+   "wall_lo_l@luf_roman"
   ],
   [
+   "wall_lo_l@luf_roman_azure",
+   "wall_lo_plain@luf_roman",
    "wall_lo_plain@luf_roman_azure",
    "wall_lo_r@luf_roman",
    "wall_lo_r@luf_roman_azure",
@@ -187,16 +405,14 @@
    "wall_up2_window@luf_roman_azure",
    "wall_up_l@luf_roman",
    "wall_up_l@luf_roman_azure",
-   "wall_up_plain@luf_roman",
-   "wall_up_plain@luf_roman_azure",
-   "wall_up_r@luf_roman"
+   "wall_up_plain@luf_roman"
   ],
   [
+   "wall_up_plain@luf_roman_azure",
+   "wall_up_r@luf_roman",
    "wall_up_r@luf_roman_azure",
    "wall_up_window@luf_roman",
    "wall_up_window@luf_roman_azure",
-   null,
-   null,
    null,
    null,
    null,
@@ -323,6 +539,20 @@
  ],
  "note": "AR-W2: the user's approved town theme of lufenia (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
  "user": {
+  "inn_luf_roman": {
+   "source": "user",
+   "pack": "lufenia-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/lufenia-houses-a.png",
+   "sha256": "ab5291430b758ecc630b440990a29afae9c83a60b6799d6e63c595fd87859a3c",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    192,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
   "luf_aqueduct": {
    "source": "user",
    "pack": "sp_lufenia_onrac",
@@ -364,6 +594,104 @@
     116
    ],
    "approved": "2026-12-06"
+  },
+  "luf_h_archive": {
+   "source": "user",
+   "pack": "lufenia-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/lufenia-houses-a.png",
+   "sha256": "ab5291430b758ecc630b440990a29afae9c83a60b6799d6e63c595fd87859a3c",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    336,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_h_elder": {
+   "source": "user",
+   "pack": "lufenia-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/lufenia-houses-a.png",
+   "sha256": "ab5291430b758ecc630b440990a29afae9c83a60b6799d6e63c595fd87859a3c",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    384,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_h_row_lower_e": {
+   "source": "user",
+   "pack": "lufenia-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/lufenia-houses-b.png",
+   "sha256": "f43f9e6489e3a651a2f2c2ccb92baeb6cd5c60c394ce301981510f9c3e750ecf",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    288,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_h_row_lower_w": {
+   "source": "user",
+   "pack": "lufenia-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/lufenia-houses-b.png",
+   "sha256": "f43f9e6489e3a651a2f2c2ccb92baeb6cd5c60c394ce301981510f9c3e750ecf",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_h_row_middle": {
+   "source": "user",
+   "pack": "lufenia-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/lufenia-houses-b.png",
+   "sha256": "f43f9e6489e3a651a2f2c2ccb92baeb6cd5c60c394ce301981510f9c3e750ecf",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_h_row_west": {
+   "source": "user",
+   "pack": "lufenia-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/lufenia-houses-b.png",
+   "sha256": "f43f9e6489e3a651a2f2c2ccb92baeb6cd5c60c394ce301981510f9c3e750ecf",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "luf_h_terrace": {
+   "source": "user",
+   "pack": "lufenia-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/lufenia-houses-a.png",
+   "sha256": "ab5291430b758ecc630b440990a29afae9c83a60b6799d6e63c595fd87859a3c",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    288,
+    240
+   ],
+   "approved": "2026-12-08"
   },
   "luf_legionary": {
    "source": "user",

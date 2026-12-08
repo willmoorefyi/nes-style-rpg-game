@@ -15,6 +15,383 @@
   [
    "cor_board_0_0",
    "cor_board_0_1",
+   "cor_h_apprentice_0_0",
+   "cor_h_apprentice_0_1",
+   "cor_h_apprentice_0_2",
+   "cor_h_apprentice_0_3",
+   "cor_h_apprentice_0_4",
+   "cor_h_apprentice_1_0",
+   "cor_h_apprentice_1_1",
+   "cor_h_apprentice_1_2",
+   "cor_h_apprentice_1_3",
+   "cor_h_apprentice_1_4",
+   "cor_h_apprentice_2_0",
+   "cor_h_apprentice_2_1",
+   "cor_h_apprentice_2_2",
+   "cor_h_apprentice_2_3"
+  ],
+  [
+   "cor_h_apprentice_2_4",
+   "cor_h_apprentice_3_0",
+   "cor_h_apprentice_3_1",
+   "cor_h_apprentice_3_2",
+   "cor_h_apprentice_3_3",
+   "cor_h_apprentice_3_4",
+   "cor_h_armor_shop_0_0",
+   "cor_h_armor_shop_0_1",
+   "cor_h_armor_shop_0_2",
+   "cor_h_armor_shop_0_3",
+   "cor_h_armor_shop_0_4",
+   "cor_h_armor_shop_1_0",
+   "cor_h_armor_shop_1_1",
+   "cor_h_armor_shop_1_2",
+   "cor_h_armor_shop_1_3",
+   "cor_h_armor_shop_1_4"
+  ],
+  [
+   "cor_h_armor_shop_2_0",
+   "cor_h_armor_shop_2_1",
+   "cor_h_armor_shop_2_2",
+   "cor_h_armor_shop_2_3",
+   "cor_h_armor_shop_2_4",
+   "cor_h_armor_shop_3_0",
+   "cor_h_armor_shop_3_1",
+   "cor_h_armor_shop_3_2",
+   "cor_h_armor_shop_3_3",
+   "cor_h_armor_shop_3_4",
+   "cor_h_armor_shop_4_0",
+   "cor_h_armor_shop_4_1",
+   "cor_h_armor_shop_4_2",
+   "cor_h_armor_shop_4_3",
+   "cor_h_armor_shop_4_4",
+   "cor_h_black_magic_0_0"
+  ],
+  [
+   "cor_h_black_magic_0_1",
+   "cor_h_black_magic_0_2",
+   "cor_h_black_magic_0_3",
+   "cor_h_black_magic_0_4",
+   "cor_h_black_magic_1_0",
+   "cor_h_black_magic_1_1",
+   "cor_h_black_magic_1_2",
+   "cor_h_black_magic_1_3",
+   "cor_h_black_magic_1_4",
+   "cor_h_black_magic_2_0",
+   "cor_h_black_magic_2_1",
+   "cor_h_black_magic_2_2",
+   "cor_h_black_magic_2_3",
+   "cor_h_black_magic_2_4",
+   "cor_h_black_magic_3_0",
+   "cor_h_black_magic_3_1"
+  ],
+  [
+   "cor_h_black_magic_3_2",
+   "cor_h_black_magic_3_3",
+   "cor_h_black_magic_3_4",
+   "cor_h_black_magic_4_0",
+   "cor_h_black_magic_4_1",
+   "cor_h_black_magic_4_2",
+   "cor_h_black_magic_4_3",
+   "cor_h_black_magic_4_4",
+   "cor_h_family_0_0",
+   "cor_h_family_0_1",
+   "cor_h_family_0_2",
+   "cor_h_family_0_3",
+   "cor_h_family_0_4",
+   "cor_h_family_1_0",
+   "cor_h_family_1_1",
+   "cor_h_family_1_2"
+  ],
+  [
+   "cor_h_family_1_3",
+   "cor_h_family_1_4",
+   "cor_h_family_2_0",
+   "cor_h_family_2_1",
+   "cor_h_family_2_2",
+   "cor_h_family_2_3",
+   "cor_h_family_2_4",
+   "cor_h_family_3_0",
+   "cor_h_family_3_1",
+   "cor_h_family_3_2",
+   "cor_h_family_3_3",
+   "cor_h_family_3_4",
+   "cor_h_farm_0_0",
+   "cor_h_farm_0_1",
+   "cor_h_farm_0_2",
+   "cor_h_farm_0_3"
+  ],
+  [
+   "cor_h_farm_0_4",
+   "cor_h_farm_1_0",
+   "cor_h_farm_1_1",
+   "cor_h_farm_1_2",
+   "cor_h_farm_1_3",
+   "cor_h_farm_1_4",
+   "cor_h_farm_2_0",
+   "cor_h_farm_2_1",
+   "cor_h_farm_2_2",
+   "cor_h_farm_2_3",
+   "cor_h_farm_2_4",
+   "cor_h_farm_3_0",
+   "cor_h_farm_3_1",
+   "cor_h_farm_3_2",
+   "cor_h_farm_3_3",
+   "cor_h_farm_3_4"
+  ],
+  [
+   "cor_h_fisher_0_0",
+   "cor_h_fisher_0_1",
+   "cor_h_fisher_0_2",
+   "cor_h_fisher_0_3",
+   "cor_h_fisher_0_4",
+   "cor_h_fisher_1_0",
+   "cor_h_fisher_1_1",
+   "cor_h_fisher_1_2",
+   "cor_h_fisher_1_3",
+   "cor_h_fisher_1_4",
+   "cor_h_fisher_2_0",
+   "cor_h_fisher_2_1",
+   "cor_h_fisher_2_2",
+   "cor_h_fisher_2_3",
+   "cor_h_fisher_2_4",
+   "cor_h_fisher_3_0"
+  ],
+  [
+   "cor_h_fisher_3_1",
+   "cor_h_fisher_3_2",
+   "cor_h_fisher_3_3",
+   "cor_h_fisher_3_4",
+   "cor_h_gardener_0_0",
+   "cor_h_gardener_0_1",
+   "cor_h_gardener_0_2",
+   "cor_h_gardener_0_3",
+   "cor_h_gardener_0_4",
+   "cor_h_gardener_1_0",
+   "cor_h_gardener_1_1",
+   "cor_h_gardener_1_2",
+   "cor_h_gardener_1_3",
+   "cor_h_gardener_1_4",
+   "cor_h_gardener_2_0",
+   "cor_h_gardener_2_1"
+  ],
+  [
+   "cor_h_gardener_2_2",
+   "cor_h_gardener_2_3",
+   "cor_h_gardener_2_4",
+   "cor_h_gardener_3_0",
+   "cor_h_gardener_3_1",
+   "cor_h_gardener_3_2",
+   "cor_h_gardener_3_3",
+   "cor_h_gardener_3_4",
+   "cor_h_item_shop_0_0",
+   "cor_h_item_shop_0_1",
+   "cor_h_item_shop_0_2",
+   "cor_h_item_shop_0_3",
+   "cor_h_item_shop_0_4",
+   "cor_h_item_shop_1_0",
+   "cor_h_item_shop_1_1",
+   "cor_h_item_shop_1_2"
+  ],
+  [
+   "cor_h_item_shop_1_3",
+   "cor_h_item_shop_1_4",
+   "cor_h_item_shop_2_0",
+   "cor_h_item_shop_2_1",
+   "cor_h_item_shop_2_2",
+   "cor_h_item_shop_2_3",
+   "cor_h_item_shop_2_4",
+   "cor_h_item_shop_3_0",
+   "cor_h_item_shop_3_1",
+   "cor_h_item_shop_3_2",
+   "cor_h_item_shop_3_3",
+   "cor_h_item_shop_3_4",
+   "cor_h_knight_0_0",
+   "cor_h_knight_0_1",
+   "cor_h_knight_0_2",
+   "cor_h_knight_0_3"
+  ],
+  [
+   "cor_h_knight_0_4",
+   "cor_h_knight_1_0",
+   "cor_h_knight_1_1",
+   "cor_h_knight_1_2",
+   "cor_h_knight_1_3",
+   "cor_h_knight_1_4",
+   "cor_h_knight_2_0",
+   "cor_h_knight_2_1",
+   "cor_h_knight_2_2",
+   "cor_h_knight_2_3",
+   "cor_h_knight_2_4",
+   "cor_h_knight_3_0",
+   "cor_h_knight_3_1",
+   "cor_h_knight_3_2",
+   "cor_h_knight_3_3",
+   "cor_h_knight_3_4"
+  ],
+  [
+   "cor_h_knight_4_0",
+   "cor_h_knight_4_1",
+   "cor_h_knight_4_2",
+   "cor_h_knight_4_3",
+   "cor_h_knight_4_4",
+   "cor_h_scholar_0_0",
+   "cor_h_scholar_0_1",
+   "cor_h_scholar_0_2",
+   "cor_h_scholar_0_3",
+   "cor_h_scholar_0_4",
+   "cor_h_scholar_1_0",
+   "cor_h_scholar_1_1",
+   "cor_h_scholar_1_2",
+   "cor_h_scholar_1_3",
+   "cor_h_scholar_1_4",
+   "cor_h_scholar_2_0"
+  ],
+  [
+   "cor_h_scholar_2_1",
+   "cor_h_scholar_2_2",
+   "cor_h_scholar_2_3",
+   "cor_h_scholar_2_4",
+   "cor_h_scholar_3_0",
+   "cor_h_scholar_3_1",
+   "cor_h_scholar_3_2",
+   "cor_h_scholar_3_3",
+   "cor_h_scholar_3_4",
+   "cor_h_scholar_4_0",
+   "cor_h_scholar_4_1",
+   "cor_h_scholar_4_2",
+   "cor_h_scholar_4_3",
+   "cor_h_scholar_4_4",
+   "cor_h_shrine_0_0",
+   "cor_h_shrine_0_1"
+  ],
+  [
+   "cor_h_shrine_0_2",
+   "cor_h_shrine_0_3",
+   "cor_h_shrine_0_4",
+   "cor_h_shrine_1_0",
+   "cor_h_shrine_1_1",
+   "cor_h_shrine_1_2",
+   "cor_h_shrine_1_3",
+   "cor_h_shrine_1_4",
+   "cor_h_shrine_2_0",
+   "cor_h_shrine_2_1",
+   "cor_h_shrine_2_2",
+   "cor_h_shrine_2_3",
+   "cor_h_shrine_2_4",
+   "cor_h_shrine_3_0",
+   "cor_h_shrine_3_1",
+   "cor_h_shrine_3_2"
+  ],
+  [
+   "cor_h_shrine_3_3",
+   "cor_h_shrine_3_4",
+   "cor_h_shrine_4_0",
+   "cor_h_shrine_4_1",
+   "cor_h_shrine_4_2",
+   "cor_h_shrine_4_3",
+   "cor_h_shrine_4_4",
+   "cor_h_tavern_0_0",
+   "cor_h_tavern_0_1",
+   "cor_h_tavern_0_2",
+   "cor_h_tavern_0_3",
+   "cor_h_tavern_0_4",
+   "cor_h_tavern_1_0",
+   "cor_h_tavern_1_1",
+   "cor_h_tavern_1_2",
+   "cor_h_tavern_1_3"
+  ],
+  [
+   "cor_h_tavern_1_4",
+   "cor_h_tavern_2_0",
+   "cor_h_tavern_2_1",
+   "cor_h_tavern_2_2",
+   "cor_h_tavern_2_3",
+   "cor_h_tavern_2_4",
+   "cor_h_tavern_3_0",
+   "cor_h_tavern_3_1",
+   "cor_h_tavern_3_2",
+   "cor_h_tavern_3_3",
+   "cor_h_tavern_3_4",
+   "cor_h_weapon_shop_0_0",
+   "cor_h_weapon_shop_0_1",
+   "cor_h_weapon_shop_0_2",
+   "cor_h_weapon_shop_0_3",
+   "cor_h_weapon_shop_0_4"
+  ],
+  [
+   "cor_h_weapon_shop_1_0",
+   "cor_h_weapon_shop_1_1",
+   "cor_h_weapon_shop_1_2",
+   "cor_h_weapon_shop_1_3",
+   "cor_h_weapon_shop_1_4",
+   "cor_h_weapon_shop_2_0",
+   "cor_h_weapon_shop_2_1",
+   "cor_h_weapon_shop_2_2",
+   "cor_h_weapon_shop_2_3",
+   "cor_h_weapon_shop_2_4",
+   "cor_h_weapon_shop_3_0",
+   "cor_h_weapon_shop_3_1",
+   "cor_h_weapon_shop_3_2",
+   "cor_h_weapon_shop_3_3",
+   "cor_h_weapon_shop_3_4",
+   "cor_h_weapon_shop_4_0"
+  ],
+  [
+   "cor_h_weapon_shop_4_1",
+   "cor_h_weapon_shop_4_2",
+   "cor_h_weapon_shop_4_3",
+   "cor_h_weapon_shop_4_4",
+   "cor_h_weaver_0_0",
+   "cor_h_weaver_0_1",
+   "cor_h_weaver_0_2",
+   "cor_h_weaver_0_3",
+   "cor_h_weaver_0_4",
+   "cor_h_weaver_1_0",
+   "cor_h_weaver_1_1",
+   "cor_h_weaver_1_2",
+   "cor_h_weaver_1_3",
+   "cor_h_weaver_1_4",
+   "cor_h_weaver_2_0",
+   "cor_h_weaver_2_1"
+  ],
+  [
+   "cor_h_weaver_2_2",
+   "cor_h_weaver_2_3",
+   "cor_h_weaver_2_4",
+   "cor_h_weaver_3_0",
+   "cor_h_weaver_3_1",
+   "cor_h_weaver_3_2",
+   "cor_h_weaver_3_3",
+   "cor_h_weaver_3_4",
+   "cor_h_white_magic_0_0",
+   "cor_h_white_magic_0_1",
+   "cor_h_white_magic_0_2",
+   "cor_h_white_magic_0_3",
+   "cor_h_white_magic_0_4",
+   "cor_h_white_magic_1_0",
+   "cor_h_white_magic_1_1",
+   "cor_h_white_magic_1_2"
+  ],
+  [
+   "cor_h_white_magic_1_3",
+   "cor_h_white_magic_1_4",
+   "cor_h_white_magic_2_0",
+   "cor_h_white_magic_2_1",
+   "cor_h_white_magic_2_2",
+   "cor_h_white_magic_2_3",
+   "cor_h_white_magic_2_4",
+   "cor_h_white_magic_3_0",
+   "cor_h_white_magic_3_1",
+   "cor_h_white_magic_3_2",
+   "cor_h_white_magic_3_3",
+   "cor_h_white_magic_3_4",
+   "cor_h_white_magic_4_0",
+   "cor_h_white_magic_4_1",
+   "cor_h_white_magic_4_2",
+   "cor_h_white_magic_4_3"
+  ],
+  [
+   "cor_h_white_magic_4_4",
    "cor_hall_0_0",
    "cor_hall_0_1",
    "cor_hall_0_2",
@@ -28,10 +405,10 @@
    "cor_hall_2_2",
    "cor_hall_2_3",
    "cor_hall_3_0",
-   "cor_hall_3_1"
+   "cor_hall_3_1",
+   "cor_hall_3_2"
   ],
   [
-   "cor_hall_3_2",
    "cor_hall_3_3",
    "cor_haycart_0_0",
    "cor_haycart_0_1",
@@ -46,10 +423,10 @@
    "cor_well_1_0",
    "cor_well_1_1",
    "inn_cor_timber_0_0",
-   "inn_cor_timber_0_1"
+   "inn_cor_timber_0_1",
+   "inn_cor_timber_0_2"
   ],
   [
-   "inn_cor_timber_0_2",
    "inn_cor_timber_0_3",
    "inn_cor_timber_1_0",
    "inn_cor_timber_1_1",
@@ -64,10 +441,10 @@
    "inn_cor_timber_3_2",
    "inn_cor_timber_3_3",
    "inn_cor_timber_4_0",
-   "inn_cor_timber_4_1"
+   "inn_cor_timber_4_1",
+   "inn_cor_timber_4_2"
   ],
   [
-   "inn_cor_timber_4_2",
    "inn_cor_timber_4_3",
    "roof_eave_l@cor_timber",
    "roof_eave_m@cor_timber",
@@ -82,10 +459,10 @@
    "wall_door_bottom@cor_timber_ochre",
    "wall_door_bottom@cor_timber_rose",
    "wall_door_top@cor_timber",
-   "wall_door_top@cor_timber_ochre"
+   "wall_door_top@cor_timber_ochre",
+   "wall_door_top@cor_timber_rose"
   ],
   [
-   "wall_door_top@cor_timber_rose",
    "wall_lo_l@cor_timber",
    "wall_lo_l@cor_timber_ochre",
    "wall_lo_l@cor_timber_rose",
@@ -100,10 +477,10 @@
    "wall_lo_r@cor_timber_rose_ochre",
    "wall_up2_l@cor_timber",
    "wall_up2_l@cor_timber_ochre",
-   "wall_up2_l@cor_timber_rose"
+   "wall_up2_l@cor_timber_rose",
+   "wall_up2_l@cor_timber_rose_ochre"
   ],
   [
-   "wall_up2_l@cor_timber_rose_ochre",
    "wall_up2_plain@cor_timber",
    "wall_up2_plain@cor_timber_ochre",
    "wall_up2_plain@cor_timber_rose",
@@ -118,10 +495,10 @@
    "wall_up2_window@cor_timber_rose_ochre",
    "wall_up_l@cor_timber",
    "wall_up_l@cor_timber_ochre",
-   "wall_up_l@cor_timber_rose"
+   "wall_up_l@cor_timber_rose",
+   "wall_up_l@cor_timber_rose_ochre"
   ],
   [
-   "wall_up_l@cor_timber_rose_ochre",
    "wall_up_plain@cor_timber",
    "wall_up_plain@cor_timber_ochre",
    "wall_up_plain@cor_timber_rose",
@@ -134,6 +511,7 @@
    "wall_up_window@cor_timber_ochre",
    "wall_up_window@cor_timber_rose",
    "wall_up_window@cor_timber_rose_ochre",
+   null,
    null,
    null,
    null
@@ -224,6 +602,216 @@
    ],
    "approved": "2026-12-06"
   },
+  "cor_h_apprentice": {
+   "source": "user",
+   "pack": "cornelia-houses-d",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-d.png",
+   "sha256": "a2d487128eca0e986a3175cc18b30ee4cd3904930fd8bcfc6cf07883aa5dab45",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_armor_shop": {
+   "source": "user",
+   "pack": "cornelia-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-a.png",
+   "sha256": "f223fc909508e49e669f5555e813f3951639508b073a5389b64be3462a03965a",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_black_magic": {
+   "source": "user",
+   "pack": "cornelia-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-a.png",
+   "sha256": "f223fc909508e49e669f5555e813f3951639508b073a5389b64be3462a03965a",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_family": {
+   "source": "user",
+   "pack": "cornelia-houses-d",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-d.png",
+   "sha256": "a2d487128eca0e986a3175cc18b30ee4cd3904930fd8bcfc6cf07883aa5dab45",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_farm": {
+   "source": "user",
+   "pack": "cornelia-houses-c",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-c.png",
+   "sha256": "35f6e74fa8d64815ba5f9cbc4d239235f7b2337c372ddf80704758db064969ab",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_fisher": {
+   "source": "user",
+   "pack": "cornelia-houses-c",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-c.png",
+   "sha256": "35f6e74fa8d64815ba5f9cbc4d239235f7b2337c372ddf80704758db064969ab",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_gardener": {
+   "source": "user",
+   "pack": "cornelia-houses-d",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-d.png",
+   "sha256": "a2d487128eca0e986a3175cc18b30ee4cd3904930fd8bcfc6cf07883aa5dab45",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_item_shop": {
+   "source": "user",
+   "pack": "cornelia-houses-c",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-c.png",
+   "sha256": "35f6e74fa8d64815ba5f9cbc4d239235f7b2337c372ddf80704758db064969ab",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_knight": {
+   "source": "user",
+   "pack": "cornelia-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-b.png",
+   "sha256": "bd9c139fa4e2b5efcdb7e2752ea0e69d22b0ff4e8918a9edc4cb3d0fc33a00dc",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_scholar": {
+   "source": "user",
+   "pack": "cornelia-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-b.png",
+   "sha256": "bd9c139fa4e2b5efcdb7e2752ea0e69d22b0ff4e8918a9edc4cb3d0fc33a00dc",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_shrine": {
+   "source": "user",
+   "pack": "cornelia-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-b.png",
+   "sha256": "bd9c139fa4e2b5efcdb7e2752ea0e69d22b0ff4e8918a9edc4cb3d0fc33a00dc",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_tavern": {
+   "source": "user",
+   "pack": "cornelia-houses-c",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-c.png",
+   "sha256": "35f6e74fa8d64815ba5f9cbc4d239235f7b2337c372ddf80704758db064969ab",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_weapon_shop": {
+   "source": "user",
+   "pack": "cornelia-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-a.png",
+   "sha256": "f223fc909508e49e669f5555e813f3951639508b073a5389b64be3462a03965a",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_weaver": {
+   "source": "user",
+   "pack": "cornelia-houses-d",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-d.png",
+   "sha256": "a2d487128eca0e986a3175cc18b30ee4cd3904930fd8bcfc6cf07883aa5dab45",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "cor_h_white_magic": {
+   "source": "user",
+   "pack": "cornelia-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-a.png",
+   "sha256": "f223fc909508e49e669f5555e813f3951639508b073a5389b64be3462a03965a",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
   "cor_hall": {
    "source": "user",
    "pack": "bldg-cornelia-lufenia-v2",
@@ -265,6 +853,20 @@
     90
    ],
    "approved": "2026-12-06"
+  },
+  "inn_cor_timber": {
+   "source": "user",
+   "pack": "cornelia-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/cornelia-houses-b.png",
+   "sha256": "bd9c139fa4e2b5efcdb7e2752ea0e69d22b0ff4e8918a9edc4cb3d0fc33a00dc",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    192,
+    240
+   ],
+   "approved": "2026-12-08"
   }
  }
 }

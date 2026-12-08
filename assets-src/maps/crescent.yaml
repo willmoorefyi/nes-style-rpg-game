@@ -87,115 +87,75 @@ entrances:
   gate: [3, 35]
   grove: [30, 16]
 objects:
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: &id001 [1, 3]
   name: house_tutor
   x: 4
   y: 21
   h: 5
-  storeys: 2
-  roof: cre_venice
-  wall: cre_venice
-  chimney: 3
   enter: {map: crescent-house-tutor, entrance: door}
-- type: house
+  prefab: cre_h_tutor
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: house_archivist
   x: 10
   y: 21
   h: 5
-  storeys: 2
-  roof: cre_venice
-  wall: cre_venice_sienna
-  chimney: 1
   enter: {map: crescent-house-archivist, entrance: door}
-- type: house
+  prefab: cre_h_archivist
+  ridge_rows: 1
+- {type: prefab, w: 5, door: 2, name: reading_room, x: 17, y: 22, h: 4, prefab: cre_h_reading_room, ridge_rows: 1}
+- type: prefab
   w: 5
   door: 2
-  windows: [1, 2, 3]
-  name: reading_room
-  x: 17
-  y: 22
-  h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice
-- type: house
-  w: 5
-  door: 2
-  windows: *id001
   name: house_astronomer
   x: 24
   y: 22
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice
-  chimney: 3
   enter: {map: crescent-house-astronomer, entrance: door}
-- type: house
-  w: 5
-  door: 2
-  windows: [1, 3]
-  name: observatory
-  x: 33
-  y: 21
-  h: 5
-  storeys: 2
-  roof: cre_venice
-  wall: cre_venice_sienna
+  prefab: cre_h_astronomer
+  ridge_rows: 1
+- {type: prefab, w: 5, door: 2, name: observatory, x: 33, y: 21, h: 5, prefab: cre_h_observatory, ridge_rows: 1}
 - type: deco
-  parts: &id002
+  parts: &id001
   - [tower_0_0, tower_0_1]
   - [tower_1_0, tower_1_1]
   - [tower_2_0, tower_2_1]
   x: 38
   y: 20
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: weapon_shop
   x: 3
   y: 31
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice_sienna
-  sign: weapon
   enter: {map: crescent-weapon-shop, entrance: door}
-- type: house
+  prefab: cre_h_weapon_shop
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: armor_shop
   x: 9
   y: 31
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice
-  sign: armor
-  chimney: 1
   enter: {map: crescent-armor-shop, entrance: door}
-- type: house
+  prefab: cre_h_armor_shop
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: item_shop
   x: 15
   y: 31
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice_ochre
-  sign: item
-  chimney: 3
   enter: {map: crescent-item-shop, entrance: door}
+  prefab: cre_h_item_shop
+  ridge_rows: 1
 - type: prefab
   prefab: inn_cre_venice
   name: inn
@@ -204,120 +164,61 @@ objects:
   w: 4
   h: 5
   door: 2
-  sign: inn
   enter: {map: crescent-inn, entrance: door}
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: white_magic
   x: 34
   y: 31
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice
-  sign: white_magic
   enter: {map: crescent-white-magic, entrance: door}
-- type: house
+  prefab: cre_h_white_magic
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: black_magic
   x: 40
   y: 31
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice_sienna
-  sign: black_magic
-  chimney: 3
   enter: {map: crescent-black-magic, entrance: door}
-- type: house
+  prefab: cre_h_black_magic
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: house_healer
   x: 3
   y: 37
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice
-  chimney: 1
   enter: {map: crescent-house-healer, entrance: door}
-- type: house
+  prefab: cre_h_healer
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id001
   name: house_potter
   x: 13
   y: 37
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice_ochre
-  chimney: 3
   enter: {map: crescent-house-potter, entrance: door}
-- type: house
+  prefab: cre_h_potter
+  ridge_rows: 1
+- {type: prefab, w: 5, door: 2, name: scriptorium, x: 19, y: 37, h: 4, prefab: cre_h_scriptorium, ridge_rows: 1}
+- {type: prefab, w: 5, door: 2, name: pilgrims_hostel, x: 33, y: 37, h: 4, prefab: cre_h_pilgrims_hostel, ridge_rows: 1}
+- type: prefab
   w: 5
   door: 2
-  windows: [1, 3]
-  name: scriptorium
-  x: 19
-  y: 37
-  h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice
-- type: house
-  w: 5
-  door: 2
-  windows: [1, 2, 3]
-  name: pilgrims_hostel
-  x: 33
-  y: 37
-  h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice
-- type: house
-  w: 5
-  door: 2
-  windows: *id001
   name: house_boatwright
   x: 4
   y: 44
   h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice_ochre
-  chimney: 3
   enter: {map: crescent-house-boatwright, entrance: door}
-- type: house
-  w: 5
-  door: null
-  windows: [1, 3]
-  name: boathouse_east
-  x: 40
-  y: 46
-  h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice_sienna
-  on_water: true
-- type: house
-  w: 5
-  door: null
-  windows: [3]
-  name: boathouse_south
-  x: 33
-  y: 51
-  h: 4
-  storeys: 1
-  roof: cre_venice
-  wall: cre_venice
-  on_water: true
+  prefab: cre_h_boatwright
+  ridge_rows: 1
+- {type: prefab, w: 5, name: boathouse_east, x: 40, y: 46, h: 4, on_water: true, prefab: cre_h_boathouse_east, ridge_rows: 1}
+- {type: prefab, w: 5, name: boathouse_south, x: 33, y: 51, h: 4, on_water: true, prefab: cre_h_boathouse_south, ridge_rows: 1}
 - {type: fountain, x: 23, y: 31}
 - {type: bench, x: 22, y: 34}
 - {type: bench, x: 26, y: 34}
@@ -641,12 +542,12 @@ objects:
   x: 30
   y: 9
 - type: deco
-  parts: *id002
+  parts: *id001
   x: 28
   y: 17
   on_wall: true
 - type: deco
-  parts: *id002
+  parts: *id001
   x: 32
   y: 17
   on_wall: true

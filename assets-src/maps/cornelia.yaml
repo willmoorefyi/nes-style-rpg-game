@@ -542,71 +542,56 @@ objects:
 - {type: tree, x: 54, y: 7}
 - {type: tree, x: 56, y: 22}
 - {type: tree, x: 53, y: 5}
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: &id002 [1, 3]
   name: weapon_shop
   x: 20
   y: 33
   h: 5
-  storeys: 2
-  roof: cor_timber
-  wall: cor_timber
-  sign: weapon
   enter: {map: cornelia-weapon-shop, entrance: door}
-- type: house
+  prefab: cor_h_weapon_shop
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: armor_shop
   x: 36
   y: 33
   h: 5
-  storeys: 2
-  roof: cor_timber
-  wall: cor_timber
-  sign: armor
   enter: {map: cornelia-armor-shop, entrance: door}
-- type: house
+  prefab: cor_h_armor_shop
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: item_shop
   x: 42
   y: 40
   h: 4
-  roof: cor_timber
-  wall: cor_timber_ochre
-  sign: item
-  chimney: 3
   enter: {map: cornelia-item-shop, entrance: door}
-- type: house
+  prefab: cor_h_item_shop
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: white_magic
   x: 4
   y: 49
   h: 5
-  storeys: 2
-  roof: cor_timber
-  wall: cor_timber
-  sign: white_magic
   enter: {map: cornelia-white-magic, entrance: door}
-- type: house
+  prefab: cor_h_white_magic
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: black_magic
   x: 11
   y: 49
   h: 5
-  storeys: 2
-  roof: cor_timber
-  wall: cor_timber_rose
-  sign: black_magic
   enter: {map: cornelia-black-magic, entrance: door}
+  prefab: cor_h_black_magic
+  ridge_rows: 1
 - type: prefab
   prefab: inn_cor_timber
   name: inn
@@ -615,136 +600,107 @@ objects:
   w: 4
   h: 5
   door: 2
-  sign: inn
   enter: {map: cornelia-inn, entrance: door}
-- type: house
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_scholar
   x: 44
   y: 32
   h: 5
-  storeys: 2
-  roof: cor_timber
-  wall: cor_timber
-  chimney: 1
   enter: {map: cornelia-house-scholar, entrance: door}
-- type: house
+  prefab: cor_h_scholar
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_fisher
   x: 50
   y: 34
   h: 4
-  storeys: 1
-  roof: cor_timber
-  wall: cor_timber
   enter: {map: cornelia-house-fisher, entrance: door}
-- type: house
+  prefab: cor_h_fisher
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_farm
   x: 48
   y: 46
   h: 4
-  storeys: 1
-  roof: cor_timber
-  wall: cor_timber_ochre
-  chimney: 3
   enter: {map: cornelia-house-farm, entrance: door}
-- type: house
+  prefab: cor_h_farm
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_knight
   x: 42
   y: 52
   h: 5
-  storeys: 2
-  roof: cor_timber
-  wall: cor_timber
-  chimney: 3
   enter: {map: cornelia-house-knight, entrance: door}
-- type: house
+  prefab: cor_h_knight
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_weaver
   x: 48
   y: 53
   h: 4
-  storeys: 1
-  roof: cor_timber
-  wall: cor_timber_rose
   enter: {map: cornelia-house-weaver, entrance: door}
-- type: house
+  prefab: cor_h_weaver
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_gardener
   x: 13
   y: 33
   h: 4
-  storeys: 1
-  roof: cor_timber
-  wall: cor_timber
-  chimney: 1
   enter: {map: cornelia-house-gardener, entrance: door}
-- type: house
+  prefab: cor_h_gardener
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_family
   x: 12
   y: 60
   h: 4
-  storeys: 1
-  roof: cor_timber
-  wall: cor_timber
   enter: {map: cornelia-house-family, entrance: door}
-- type: house
+  prefab: cor_h_family
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_apprentice
   x: 4
   y: 38
   h: 4
-  storeys: 1
-  roof: cor_timber
-  wall: cor_timber
-  chimney: 3
   enter: {map: cornelia-house-apprentice, entrance: door}
-- type: house
+  prefab: cor_h_apprentice
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_tavern
   x: 44
   y: 57
   h: 4
-  storeys: 1
-  roof: cor_timber
-  wall: cor_timber_ochre
-  sign: tavern
-  chimney: 1
   enter: {map: cornelia-house-tavern, entrance: door}
-- type: house
+  prefab: cor_h_tavern
+  ridge_rows: 1
+- type: prefab
   w: 5
   door: 2
-  windows: *id002
   name: house_shrine
   x: 33
   y: 58
   h: 5
-  storeys: 2
-  roof: cor_timber
-  wall: cor_timber_rose
-  sign: shrine
   enter: {map: cornelia-house-shrine, entrance: door}
+  prefab: cor_h_shrine
+  ridge_rows: 1
 - type: deco
   parts:
   - [statue_top]
@@ -756,25 +712,25 @@ objects:
 - {type: fountain, x: 24, y: 42}
 - {type: fountain, x: 35, y: 42}
 - type: deco
-  parts: &id003
+  parts: &id002
   - [stall_0_0, stall_0_1]
   - [stall_1_0, stall_1_1]
   x: 23
   y: 39
 - type: deco
-  parts: *id003
+  parts: *id002
   x: 26
   y: 39
 - type: deco
-  parts: *id003
+  parts: *id002
   x: 33
   y: 39
 - type: deco
-  parts: *id003
+  parts: *id002
   x: 36
   y: 39
 - type: deco
-  parts: *id003
+  parts: *id002
   x: 36
   y: 46
 - type: deco

@@ -130,7 +130,7 @@ obj(**HOUSE, name="house_beekeeper", x=24, y=15, h=4, roof="brown", wall="ochre"
 obj(**HOUSE, name="house_shepherd", x=37, y=15, h=4, roof="green", wall="stone", chimney=1,
     enter={"map": "gaia-house-shepherd", "entrance": "door"})
 SHUTTERED = dict(x=29, y=14, h=5)                # the wind-reader's tall house, shut: no door, a note on its front
-obj(type="house", w=4, windows=[1, 2], storeys=2, roof="slate", wall="white", **SHUTTERED)
+obj(type="house", name="house_windreader", w=4, windows=[1, 2], storeys=2, roof="slate", wall="white", **SHUTTERED)
 
 # ── the stilled windmills: two on the gate terrace, one each on the mill and loom terraces, two in the court ──
 for (x, y) in [(4, 37), (33, 36), (15, 26), (21, 13), (10, 4)]:

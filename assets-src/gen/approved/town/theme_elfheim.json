@@ -13,12 +13,294 @@
  "tile": 48,
  "cells": [
   [
+   "elf_h_armor_shop_0_0",
+   "elf_h_armor_shop_0_1",
+   "elf_h_armor_shop_0_2",
+   "elf_h_armor_shop_0_3",
+   "elf_h_armor_shop_0_4",
+   "elf_h_armor_shop_1_0",
+   "elf_h_armor_shop_1_1",
+   "elf_h_armor_shop_1_2",
+   "elf_h_armor_shop_1_3",
+   "elf_h_armor_shop_1_4",
+   "elf_h_armor_shop_2_0",
+   "elf_h_armor_shop_2_1",
+   "elf_h_armor_shop_2_2",
+   "elf_h_armor_shop_2_3",
+   "elf_h_armor_shop_2_4",
+   "elf_h_armor_shop_3_0"
+  ],
+  [
+   "elf_h_armor_shop_3_1",
+   "elf_h_armor_shop_3_2",
+   "elf_h_armor_shop_3_3",
+   "elf_h_armor_shop_3_4",
+   "elf_h_armor_shop_4_0",
+   "elf_h_armor_shop_4_1",
+   "elf_h_armor_shop_4_2",
+   "elf_h_armor_shop_4_3",
+   "elf_h_armor_shop_4_4",
+   "elf_h_bard_0_0",
+   "elf_h_bard_0_1",
+   "elf_h_bard_0_2",
+   "elf_h_bard_0_3",
+   "elf_h_bard_0_4",
+   "elf_h_bard_1_0",
+   "elf_h_bard_1_1"
+  ],
+  [
+   "elf_h_bard_1_2",
+   "elf_h_bard_1_3",
+   "elf_h_bard_1_4",
+   "elf_h_bard_2_0",
+   "elf_h_bard_2_1",
+   "elf_h_bard_2_2",
+   "elf_h_bard_2_3",
+   "elf_h_bard_2_4",
+   "elf_h_bard_3_0",
+   "elf_h_bard_3_1",
+   "elf_h_bard_3_2",
+   "elf_h_bard_3_3",
+   "elf_h_bard_3_4",
+   "elf_h_black_magic_0_0",
+   "elf_h_black_magic_0_1",
+   "elf_h_black_magic_0_2"
+  ],
+  [
+   "elf_h_black_magic_0_3",
+   "elf_h_black_magic_0_4",
+   "elf_h_black_magic_1_0",
+   "elf_h_black_magic_1_1",
+   "elf_h_black_magic_1_2",
+   "elf_h_black_magic_1_3",
+   "elf_h_black_magic_1_4",
+   "elf_h_black_magic_2_0",
+   "elf_h_black_magic_2_1",
+   "elf_h_black_magic_2_2",
+   "elf_h_black_magic_2_3",
+   "elf_h_black_magic_2_4",
+   "elf_h_black_magic_3_0",
+   "elf_h_black_magic_3_1",
+   "elf_h_black_magic_3_2",
+   "elf_h_black_magic_3_3"
+  ],
+  [
+   "elf_h_black_magic_3_4",
+   "elf_h_black_magic_4_0",
+   "elf_h_black_magic_4_1",
+   "elf_h_black_magic_4_2",
+   "elf_h_black_magic_4_3",
+   "elf_h_black_magic_4_4",
+   "elf_h_bowyer_0_0",
+   "elf_h_bowyer_0_1",
+   "elf_h_bowyer_0_2",
+   "elf_h_bowyer_0_3",
+   "elf_h_bowyer_0_4",
+   "elf_h_bowyer_1_0",
+   "elf_h_bowyer_1_1",
+   "elf_h_bowyer_1_2",
+   "elf_h_bowyer_1_3",
+   "elf_h_bowyer_1_4"
+  ],
+  [
+   "elf_h_bowyer_2_0",
+   "elf_h_bowyer_2_1",
+   "elf_h_bowyer_2_2",
+   "elf_h_bowyer_2_3",
+   "elf_h_bowyer_2_4",
+   "elf_h_bowyer_3_0",
+   "elf_h_bowyer_3_1",
+   "elf_h_bowyer_3_2",
+   "elf_h_bowyer_3_3",
+   "elf_h_bowyer_3_4",
+   "elf_h_healer_0_0",
+   "elf_h_healer_0_1",
+   "elf_h_healer_0_2",
+   "elf_h_healer_0_3",
+   "elf_h_healer_0_4",
+   "elf_h_healer_1_0"
+  ],
+  [
+   "elf_h_healer_1_1",
+   "elf_h_healer_1_2",
+   "elf_h_healer_1_3",
+   "elf_h_healer_1_4",
+   "elf_h_healer_2_0",
+   "elf_h_healer_2_1",
+   "elf_h_healer_2_2",
+   "elf_h_healer_2_3",
+   "elf_h_healer_2_4",
+   "elf_h_healer_3_0",
+   "elf_h_healer_3_1",
+   "elf_h_healer_3_2",
+   "elf_h_healer_3_3",
+   "elf_h_healer_3_4",
+   "elf_h_herbalist_0_0",
+   "elf_h_herbalist_0_1"
+  ],
+  [
+   "elf_h_herbalist_0_2",
+   "elf_h_herbalist_0_3",
+   "elf_h_herbalist_0_4",
+   "elf_h_herbalist_1_0",
+   "elf_h_herbalist_1_1",
+   "elf_h_herbalist_1_2",
+   "elf_h_herbalist_1_3",
+   "elf_h_herbalist_1_4",
+   "elf_h_herbalist_2_0",
+   "elf_h_herbalist_2_1",
+   "elf_h_herbalist_2_2",
+   "elf_h_herbalist_2_3",
+   "elf_h_herbalist_2_4",
+   "elf_h_herbalist_3_0",
+   "elf_h_herbalist_3_1",
+   "elf_h_herbalist_3_2"
+  ],
+  [
+   "elf_h_herbalist_3_3",
+   "elf_h_herbalist_3_4",
+   "elf_h_item_shop_0_0",
+   "elf_h_item_shop_0_1",
+   "elf_h_item_shop_0_2",
+   "elf_h_item_shop_0_3",
+   "elf_h_item_shop_0_4",
+   "elf_h_item_shop_1_0",
+   "elf_h_item_shop_1_1",
+   "elf_h_item_shop_1_2",
+   "elf_h_item_shop_1_3",
+   "elf_h_item_shop_1_4",
+   "elf_h_item_shop_2_0",
+   "elf_h_item_shop_2_1",
+   "elf_h_item_shop_2_2",
+   "elf_h_item_shop_2_3"
+  ],
+  [
+   "elf_h_item_shop_2_4",
+   "elf_h_item_shop_3_0",
+   "elf_h_item_shop_3_1",
+   "elf_h_item_shop_3_2",
+   "elf_h_item_shop_3_3",
+   "elf_h_item_shop_3_4",
+   "elf_h_item_shop_4_0",
+   "elf_h_item_shop_4_1",
+   "elf_h_item_shop_4_2",
+   "elf_h_item_shop_4_3",
+   "elf_h_item_shop_4_4",
+   "elf_h_scribe_0_0",
+   "elf_h_scribe_0_1",
+   "elf_h_scribe_0_2",
+   "elf_h_scribe_0_3",
+   "elf_h_scribe_0_4"
+  ],
+  [
+   "elf_h_scribe_1_0",
+   "elf_h_scribe_1_1",
+   "elf_h_scribe_1_2",
+   "elf_h_scribe_1_3",
+   "elf_h_scribe_1_4",
+   "elf_h_scribe_2_0",
+   "elf_h_scribe_2_1",
+   "elf_h_scribe_2_2",
+   "elf_h_scribe_2_3",
+   "elf_h_scribe_2_4",
+   "elf_h_scribe_3_0",
+   "elf_h_scribe_3_1",
+   "elf_h_scribe_3_2",
+   "elf_h_scribe_3_3",
+   "elf_h_scribe_3_4",
+   "elf_h_scribe_4_0"
+  ],
+  [
+   "elf_h_scribe_4_1",
+   "elf_h_scribe_4_2",
+   "elf_h_scribe_4_3",
+   "elf_h_scribe_4_4",
+   "elf_h_warden_0_0",
+   "elf_h_warden_0_1",
+   "elf_h_warden_0_2",
+   "elf_h_warden_0_3",
+   "elf_h_warden_0_4",
+   "elf_h_warden_1_0",
+   "elf_h_warden_1_1",
+   "elf_h_warden_1_2",
+   "elf_h_warden_1_3",
+   "elf_h_warden_1_4",
+   "elf_h_warden_2_0",
+   "elf_h_warden_2_1"
+  ],
+  [
+   "elf_h_warden_2_2",
+   "elf_h_warden_2_3",
+   "elf_h_warden_2_4",
+   "elf_h_warden_3_0",
+   "elf_h_warden_3_1",
+   "elf_h_warden_3_2",
+   "elf_h_warden_3_3",
+   "elf_h_warden_3_4",
+   "elf_h_weapon_shop_0_0",
+   "elf_h_weapon_shop_0_1",
+   "elf_h_weapon_shop_0_2",
+   "elf_h_weapon_shop_0_3",
+   "elf_h_weapon_shop_0_4",
+   "elf_h_weapon_shop_1_0",
+   "elf_h_weapon_shop_1_1",
+   "elf_h_weapon_shop_1_2"
+  ],
+  [
+   "elf_h_weapon_shop_1_3",
+   "elf_h_weapon_shop_1_4",
+   "elf_h_weapon_shop_2_0",
+   "elf_h_weapon_shop_2_1",
+   "elf_h_weapon_shop_2_2",
+   "elf_h_weapon_shop_2_3",
+   "elf_h_weapon_shop_2_4",
+   "elf_h_weapon_shop_3_0",
+   "elf_h_weapon_shop_3_1",
+   "elf_h_weapon_shop_3_2",
+   "elf_h_weapon_shop_3_3",
+   "elf_h_weapon_shop_3_4",
+   "elf_h_weapon_shop_4_0",
+   "elf_h_weapon_shop_4_1",
+   "elf_h_weapon_shop_4_2",
+   "elf_h_weapon_shop_4_3"
+  ],
+  [
+   "elf_h_weapon_shop_4_4",
+   "elf_h_white_magic_0_0",
+   "elf_h_white_magic_0_1",
+   "elf_h_white_magic_0_2",
+   "elf_h_white_magic_0_3",
+   "elf_h_white_magic_0_4",
+   "elf_h_white_magic_1_0",
+   "elf_h_white_magic_1_1",
+   "elf_h_white_magic_1_2",
+   "elf_h_white_magic_1_3",
+   "elf_h_white_magic_1_4",
+   "elf_h_white_magic_2_0",
+   "elf_h_white_magic_2_1",
+   "elf_h_white_magic_2_2",
+   "elf_h_white_magic_2_3",
+   "elf_h_white_magic_2_4"
+  ],
+  [
+   "elf_h_white_magic_3_0",
+   "elf_h_white_magic_3_1",
+   "elf_h_white_magic_3_2",
+   "elf_h_white_magic_3_3",
+   "elf_h_white_magic_3_4",
+   "elf_h_white_magic_4_0",
+   "elf_h_white_magic_4_1",
+   "elf_h_white_magic_4_2",
+   "elf_h_white_magic_4_3",
+   "elf_h_white_magic_4_4",
    "elf_lamp_0_0",
    "elf_lamp_1_0",
    "elf_moongate_0_0",
    "elf_moongate_0_1",
    "elf_moongate_1_0",
-   "elf_moongate_1_1",
+   "elf_moongate_1_1"
+  ],
+  [
    "elf_pool_0_0",
    "elf_pool_0_1",
    "elf_tree_0_0",
@@ -28,15 +310,15 @@
    "elf_tree_1_1",
    "elf_tree_1_2",
    "elf_tree_2_0",
-   "elf_tree_2_1"
-  ],
-  [
+   "elf_tree_2_1",
    "elf_tree_2_2",
    "elf_tree_3_0",
    "elf_tree_3_1",
    "elf_tree_3_2",
    "inn_elf_moon_0_0",
-   "inn_elf_moon_0_1",
+   "inn_elf_moon_0_1"
+  ],
+  [
    "inn_elf_moon_0_2",
    "inn_elf_moon_0_3",
    "inn_elf_moon_1_0",
@@ -46,15 +328,15 @@
    "inn_elf_moon_2_0",
    "inn_elf_moon_2_1",
    "inn_elf_moon_2_2",
-   "inn_elf_moon_2_3"
-  ],
-  [
+   "inn_elf_moon_2_3",
    "inn_elf_moon_3_0",
    "inn_elf_moon_3_1",
    "inn_elf_moon_3_2",
    "inn_elf_moon_3_3",
    "inn_elf_moon_4_0",
-   "inn_elf_moon_4_1",
+   "inn_elf_moon_4_1"
+  ],
+  [
    "inn_elf_moon_4_2",
    "inn_elf_moon_4_3",
    "roof_eave_l@elf_moon",
@@ -64,15 +346,15 @@
    "roof_mid_m@elf_moon",
    "roof_mid_r@elf_moon",
    "roof_ridge_l@elf_moon",
-   "roof_ridge_m@elf_moon"
-  ],
-  [
+   "roof_ridge_m@elf_moon",
    "roof_ridge_r@elf_moon",
    "wall_door_bottom@elf_moon",
    "wall_door_bottom@elf_moon_jade",
    "wall_door_bottom@elf_moon_lilac",
    "wall_door_top@elf_moon",
-   "wall_door_top@elf_moon_jade",
+   "wall_door_top@elf_moon_jade"
+  ],
+  [
    "wall_door_top@elf_moon_lilac",
    "wall_lo_l@elf_moon",
    "wall_lo_l@elf_moon_jade",
@@ -82,15 +364,15 @@
    "wall_lo_plain@elf_moon_jade",
    "wall_lo_plain@elf_moon_lilac",
    "wall_lo_plain@elf_moon_lilac_jade",
-   "wall_lo_r@elf_moon"
-  ],
-  [
+   "wall_lo_r@elf_moon",
    "wall_lo_r@elf_moon_jade",
    "wall_lo_r@elf_moon_lilac",
    "wall_lo_r@elf_moon_lilac_jade",
    "wall_up2_l@elf_moon",
    "wall_up2_l@elf_moon_jade",
-   "wall_up2_l@elf_moon_lilac",
+   "wall_up2_l@elf_moon_lilac"
+  ],
+  [
    "wall_up2_l@elf_moon_lilac_jade",
    "wall_up2_plain@elf_moon",
    "wall_up2_plain@elf_moon_jade",
@@ -100,15 +382,15 @@
    "wall_up2_r@elf_moon_jade",
    "wall_up2_r@elf_moon_lilac",
    "wall_up2_r@elf_moon_lilac_jade",
-   "wall_up2_window@elf_moon"
-  ],
-  [
+   "wall_up2_window@elf_moon",
    "wall_up2_window@elf_moon_jade",
    "wall_up2_window@elf_moon_lilac",
    "wall_up2_window@elf_moon_lilac_jade",
    "wall_up_l@elf_moon",
    "wall_up_l@elf_moon_jade",
-   "wall_up_l@elf_moon_lilac",
+   "wall_up_l@elf_moon_lilac"
+  ],
+  [
    "wall_up_l@elf_moon_lilac_jade",
    "wall_up_plain@elf_moon",
    "wall_up_plain@elf_moon_jade",
@@ -118,22 +400,10 @@
    "wall_up_r@elf_moon_jade",
    "wall_up_r@elf_moon_lilac",
    "wall_up_r@elf_moon_lilac_jade",
-   "wall_up_window@elf_moon"
-  ],
-  [
+   "wall_up_window@elf_moon",
    "wall_up_window@elf_moon_jade",
    "wall_up_window@elf_moon_lilac",
    "wall_up_window@elf_moon_lilac_jade",
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
-   null,
    null,
    null,
    null
@@ -227,6 +497,160 @@
  ],
  "note": "AR-W2: the user's approved town theme of elfheim (rulings 2026-11-21, docs/TOWN_THEMES.md; concept art in docs/art/town_themes/), Stability renders (SD3.5 image-to-image on grid guides, Ultra sprites) re-cut offline from the render cache",
  "user": {
+  "elf_h_armor_shop": {
+   "source": "user",
+   "pack": "elfheim-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-a.png",
+   "sha256": "ec95436ac899b01bc6d8eabb7219410b78353c6eedd0e641c02a3e5f66c1a1d9",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_bard": {
+   "source": "user",
+   "pack": "elfheim-houses-c",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-c.png",
+   "sha256": "e0663e9d295e5b498190c109c14fb7895ae1f3c7206373273abee01a041c5543",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_black_magic": {
+   "source": "user",
+   "pack": "elfheim-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-b.png",
+   "sha256": "26f122ce8644597e992cb17b2de2722010aee15e782dfb80910a69f93eb0d9f4",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_bowyer": {
+   "source": "user",
+   "pack": "elfheim-houses-c",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-c.png",
+   "sha256": "e0663e9d295e5b498190c109c14fb7895ae1f3c7206373273abee01a041c5543",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_healer": {
+   "source": "user",
+   "pack": "elfheim-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-b.png",
+   "sha256": "26f122ce8644597e992cb17b2de2722010aee15e782dfb80910a69f93eb0d9f4",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_herbalist": {
+   "source": "user",
+   "pack": "elfheim-houses-c",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-c.png",
+   "sha256": "e0663e9d295e5b498190c109c14fb7895ae1f3c7206373273abee01a041c5543",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_item_shop": {
+   "source": "user",
+   "pack": "elfheim-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-a.png",
+   "sha256": "ec95436ac899b01bc6d8eabb7219410b78353c6eedd0e641c02a3e5f66c1a1d9",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_scribe": {
+   "source": "user",
+   "pack": "elfheim-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-b.png",
+   "sha256": "26f122ce8644597e992cb17b2de2722010aee15e782dfb80910a69f93eb0d9f4",
+   "index": 1,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_warden": {
+   "source": "user",
+   "pack": "elfheim-houses-c",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-c.png",
+   "sha256": "e0663e9d295e5b498190c109c14fb7895ae1f3c7206373273abee01a041c5543",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    192
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_weapon_shop": {
+   "source": "user",
+   "pack": "elfheim-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-a.png",
+   "sha256": "ec95436ac899b01bc6d8eabb7219410b78353c6eedd0e641c02a3e5f66c1a1d9",
+   "index": 0,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
+  "elf_h_white_magic": {
+   "source": "user",
+   "pack": "elfheim-houses-a",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-a.png",
+   "sha256": "ec95436ac899b01bc6d8eabb7219410b78353c6eedd0e641c02a3e5f66c1a1d9",
+   "index": 3,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    240,
+    240
+   ],
+   "approved": "2026-12-08"
+  },
   "elf_lamp": {
    "source": "user",
    "pack": "sp_elfheim_gaia",
@@ -282,6 +706,20 @@
     180
    ],
    "approved": "2026-12-06"
+  },
+  "inn_elf_moon": {
+   "source": "user",
+   "pack": "elfheim-houses-b",
+   "file": "assets-src/gen/user_art/setpieces/elfheim-houses-b.png",
+   "sha256": "26f122ce8644597e992cb17b2de2722010aee15e782dfb80910a69f93eb0d9f4",
+   "index": 2,
+   "pitch": 1,
+   "shrink": 1,
+   "art_px": [
+    192,
+    240
+   ],
+   "approved": "2026-12-08"
   }
  }
 }
