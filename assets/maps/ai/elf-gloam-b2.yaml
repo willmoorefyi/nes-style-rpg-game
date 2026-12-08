@@ -154,3 +154,10 @@ inspect:
   y: 18
   text: ['A heap of bat droppings, ankle-deep.', The smell is beyond words.]
 exit: {map: overworld, entrance: elf_gloam}
+water:
+  rows:
+  - [5, 19, 22]
+  - [6, 19, 22]
+  - [7, 19, 22]
+  ripple: 5393011
+  glint: 13024718

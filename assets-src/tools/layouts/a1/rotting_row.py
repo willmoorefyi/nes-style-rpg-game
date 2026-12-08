@@ -48,8 +48,7 @@ def build() -> SiteFloor:
     f.deco([["stairwell_0_0", "stairwell_0_1"], ["stairwell_1_0", "stairwell_1_1"]], 4, 9, walkable_rows=[0])
     f.transitions += [{"x": x, "y": 9, "targetMap": "a1-rotting-row-b1", "targetEntrance": "arrival"} for x in (4, 5)]
     f.deco(art("false_wall_cracked"), *WALL[1], on_wall=True)                     # CS-1 art: the cracked false wall, then swung open
-    f.patch("cs02_false_wall", FW, WALL, ground="_", face_objects=[
-        {"type": "deco", "parts": art("false_wall_open"), "x": WALL[1][0], "y": WALL[1][1] - 1, "on_wall": True}])
+    f.patch("cs02_false_wall", FW, WALL, ground="_")      # CS-2 fix2 (L22): opened, a carved passage and no more
     f.inspect += [{"x": 13, "y": 4, **stone(["One stone in the back wall sits loose in its mortar, chips of it on the "
                                              "floor below.", "Press it?"])},
                   {"x": 7, "y": 4, **stone(["The same loose stone, on this side of the wall.", "Press it?"])},

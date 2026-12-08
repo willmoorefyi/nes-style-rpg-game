@@ -17,7 +17,7 @@ materials:
     from: ar_temple_floor_cool
     shade: 1.1
   rubble:
-    from: ar_temple_rubble_cool
+    from: ar_temple_floor_cool
     shade: 1.1
   in_wall_top:
     from: temple_wall_top
@@ -45,9 +45,9 @@ ground: |
   WWW---------WWW----------WWW---------WWW
   WWW---------WWWWWWWWWWWWWWWW-----%---WWW
   WWW---------WWWWWWWWWWWWWWWW---------WWW
-  WWW-+-------WWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWW---------FFFFFFFFFFFFFFFFFFFFWWWWWWWW
-  WWWWWWWWWWWWFFFFFFFFFFFFFFFFFFFFWWWWWWWW
+  WWW-+---WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWW-----FFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWW
+  WWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWW
   WWWWWWWW------------------------WWWWWWWW
   WWWWWWWW----------------------%-WWWWWWWW
   WWWWWWWW------------------------WWWWWWWW
@@ -197,7 +197,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: a1_crypt}
 face_phase: band_top
-edge_blend: {ground2: _, kerb: false, soft: false}
+edge_blend: {ground2: _, kerb: false, soft: false, rubble: cs2t_barrow_rubble}
 inspect:
 - x: 4
   y: 13

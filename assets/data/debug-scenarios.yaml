@@ -4538,17 +4538,6 @@
   items: { lute: 1, potion: 6 }
   gold: 600
   enemies: []
-- id: cs0_maze
-  name: CS-0 M8 spike - a same-map transition (Howling Hollow's fox run; step left)
-  mode: field
-  map: a1-howling-hollow
-  spawn: [5, 21]
-  facing: left
-  flags: *cs1_flags
-  party: *cs1_party
-  items: { lute: 1, potion: 6 }
-  gold: 600
-  enemies: []
 - id: cs_01_crypt
   name: CS-1 site 1 - Erdrick's Crypt (the stair by the tomb)
   mode: field
@@ -4856,6 +4845,28 @@
   party: *cs2_b3_party
   items: { lute: 1, potion: 8, antidote: 3 }
   gold: 2000
+  enemies: []
+- id: cs0_maze
+  name: CS-0 M8 - a same-map one-way transition (the Gloam B1's gaolers' chute; step left off its polished lip)
+  mode: field
+  map: elf-gloam-b1
+  spawn: [33, 26]
+  facing: left
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_08_pool
+  name: CS-2 site 8 - the Gloam B2, the Well's dripping pool (the cavern set's water and its shimmer)
+  mode: field
+  map: elf-gloam-b2
+  spawn: [18, 4]
+  facing: down
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { potion: 8 }
+  gold: 1500
   enemies: []
 - id: cs_08_boss
   name: CS-2 site 8 - before the Gloam Gaoler (B3, the row of cells)

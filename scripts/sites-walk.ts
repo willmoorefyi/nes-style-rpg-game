@@ -31,6 +31,9 @@ const KEY: Record<string, string> = { '0,1': 'ArrowDown', '0,-1': 'ArrowUp', '-1
 const DIRS = [[0, 1], [0, -1], [-1, 0], [1, 0]] as const;
 
 class WalkError extends Error {}
+/** CS-2 fix2 (L26): the display flags of a site's sequences (a lit moon stone): the game's, never a route's. */
+const displayFlags = (repo: SiteRepo, site: { maps: { id: string }[] }): Set<string> =>
+  new Set(site.maps.flatMap((m) => (repo.map(m.id)?.sequences ?? []).flatMap((q) => q.stepFlags ?? [])));
 const siteFlags = (s: FieldNow): string[] => s.flags.filter((f) => SITE_FLAG.test(f)).sort();
 
 /** The door scenario: a field start on the door's map at its spot or entrance, with no site flag. */
@@ -122,7 +125,9 @@ async function play(page: Page, step: RouteStep, repo: SiteRepo, site: SiteData)
   }
   const want = step.to;
   const okCell = s.map === want.map && s.cell?.x === want.x && s.cell?.y === want.y;
-  const okFlags = want.flags.every((f) => s.flags.includes(f)) && siteFlags(s).every((f) => want.flags.includes(f) || f.startsWith('CHEST_'));
+  const shown = displayFlags(repo, site);
+  const okFlags = want.flags.every((f) => s.flags.includes(f))
+    && siteFlags(s).every((f) => want.flags.includes(f) || f.startsWith('CHEST_') || shown.has(f));
   if (!okCell || !okFlags) {
     throw new WalkError(`after ${a.kind} expected ${want.map} (${want.x},${want.y}) [${want.flags.join(' ')}], got ${s.map} `
       + `(${s.cell?.x},${s.cell?.y}) [${siteFlags(s).join(' ')}] in ${s.scene}`);
@@ -159,9 +164,9 @@ async function walkSite(page: Page, base: string, repo: SiteRepo, site: SiteData
   s = await until(page, (n) => n.map === route.start.map && n.cell?.x === route.start.x && n.cell?.y === route.start.y, 8000);
   if (s.map !== route.start.map) throw new WalkError(`the door did not lead to ${route.start.map}`);
   let mechanics = 0;
-  const diff = new StateDiff(site.maps.map((m) => m.id), siteFlags(await now(page)));   // CS-2 fix: L4 in play
+  const diff = new StateDiff(site.maps.map((m) => m.id), siteFlags(await now(page)), displayFlags(repo, site));   // L4, L26
   for (const step of route.toBoss) {
-    await diff.play(page, step.to.flags, () => play(page, step, repo, site));
+    for (const f of await diff.play(page, step.to.flags, () => play(page, step, repo, site))) await shot(page, site.id, `05_${f.toLowerCase()}_lit`);
     if (step.act.kind === 'use') { mechanics++; await shot(page, site.id, `0${mechanics}_mechanic`); }
   }
   if (diff.same.length) throw new WalkError(`flag-driven props unchanged on screen when their flag was set: ${diff.same.join('; ')}`);
@@ -202,7 +207,7 @@ async function walkSite(page: Page, base: string, repo: SiteRepo, site: SiteData
   await shot(page, site.id, '13_exit');
   log(`  ${site.id}: ${scenario}; in at ${d.map}:${d.entrance}; ${route.toBoss.length} steps to the boss (${mechanics} levers pulled); `
     + `save/load at ${inside.map} (${inside.cell?.x},${inside.cell?.y}); ${route.toExit.length} steps out to ${exitT.targetMap}; `
-    + `EXIT from ${inAgain.map} -> ${exitTo.map}:${exitTo.entrance}; state diff: ${diff.changed} props changed`
+    + `EXIT from ${inAgain.map} -> ${exitTo.map}:${exitTo.entrance}; state diff: ${diff.changed} props changed, ${diff.stepsLit} steps lit`
     + (diff.unseen.length ? `, ${diff.unseen.length} off screen (${diff.unseen.join('; ')})` : ''));
   return 'OK';
 }

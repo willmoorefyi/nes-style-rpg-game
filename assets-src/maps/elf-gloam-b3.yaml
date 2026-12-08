@@ -32,9 +32,11 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWFFFFFFFFFFFFWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWFFFFFFFFFFFFWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWW------------WWWWWWFFFFFWWW
-  WWWWWWWWFFFFFF----------%-FFFFFFFFFFFWWW
-  WWWWWWWWFFFFFFWWWWW-WWWWWWFFFFFF----%WWW
+  WWWWWWWWWWWWWW------------WWWWWWWWWWWWWW
+  WWWWWWWWWWWWWW----------%-WWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWW-WWWWWWWWWWWWFFFFFWWW
+  WWWWWWWWFFFFFFFFFFF-FFFFFFFFFFFFFFFFFWWW
+  WWWWWWWWFFFFFFFFFFF-FFFFFFFFFFFF----%WWW
   WWWWWWWW-----------------------------WWW
   WWWWWWWW%----------------------W-----WWW
   WWWWWWWWW-WW-WW-WWW-WWW-WW-WW-WW-----WWW
@@ -63,7 +65,7 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
   landing: [19, 3]
-  cs08_anchor_necromancer: [32, 16]
+  cs08_anchor_necromancer: [32, 18]
 objects:
 - type: deco
   parts:
@@ -76,44 +78,44 @@ objects:
   parts:
   - [ar_cage_floor_0_0]
   x: 9
-  y: 9
+  y: 11
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
   x: 12
-  y: 9
+  y: 11
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
   x: 15
-  y: 9
+  y: 11
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
   x: 23
-  y: 9
+  y: 11
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
   x: 26
-  y: 9
+  y: 11
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
   x: 29
-  y: 9
+  y: 11
 - type: deco
   parts:
   - [ar_skeleton_slumped_0_0]
   x: 17
-  y: 6
+  y: 8
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_ladder_0_0]
   - [cs2_rope_ladder_1_0]
   x: 24
-  y: 12
+  y: 14
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -121,62 +123,62 @@ objects:
   - [ar_wall_chains_0_0]
   - [ar_wall_chains_1_0]
   x: 15
-  y: 12
+  y: 14
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_chains_0_0]
   - [ar_wall_chains_1_0]
   x: 22
-  y: 12
+  y: 14
   on_wall: true
 - type: deco
   parts:
   - [cs2_bat_roost_0_0]
   x: 32
-  y: 14
+  y: 16
   on_wall: true
 - type: deco
   parts:
   - [cs2_bat_roost_0_0]
   x: 34
-  y: 14
+  y: 16
   on_wall: true
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 26
-  y: 19
+  y: 21
   behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 27
-  y: 6
+  y: 8
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_guano_heap_0_0]
   x: 35
-  y: 17
+  y: 19
   behind_rows: 0
 npcs:
 - id: cs08_chest_open_cell
   sprite: chest
   x: 35
-  y: 6
+  y: 8
   chestFlag: CHEST_CS08_OPEN_CELL
   chestItem: copper_bracelet
   dialog: [You found a Copper Bracelet!]
 - id: cs08_chest_gaoler
   sprite: chest
   x: 16
-  y: 17
+  y: 19
   chestFlag: CHEST_CS08_GAOLER
   chestItem: copper_gauntlet
   dialog: [You found a Copper Gauntlet!]
 transitions:
-- {x: 24, y: 13, targetMap: elf-gloam-b1, targetEntrance: g_gaoler}
+- {x: 24, y: 15, targetMap: elf-gloam-b1, targetEntrance: g_gaoler}
 encounterChance: 8
 encounters:
 - groups:
@@ -208,54 +210,54 @@ inspect:
   y: 3
   text: [A heap of rubble and old bones where you landed. Grey light falls from the shaft far above., There is no climbing back that way.]
 - x: 12
-  y: 8
+  y: 10
   text: ['A cell cut in the rock, its bars rusted open.', 'A name is scratched on the wall inside, over and over.']
 - x: 31
-  y: 6
+  y: 8
   text: ['This cell''s door has been torn from its hinges, from the inside.', Whatever was kept in here got out. It did not get far.]
 - x: 20
-  y: 8
+  y: 10
   text: [Chains run along the floor through the chamber's one door., 'Something drags them, slowly, somewhere on the far side.']
 - x: 24
-  y: 13
+  y: 15
   text: ['A prisoner''s rope, knotted every arm''s length, climbs to a crack in the roof.', You could climb it. Whether it would hold the way
       down is another matter.]
 - x: 14
-  y: 15
+  y: 17
   text: ['A ring of keys hangs on a nail, every key rusted solid.', The Gaoler never needed them. Nothing here ever left.]
 - x: 19
   y: 3
   text: [A heap of rubble and old bones where you landed. Grey light falls from the shaft far above., There is no climbing back that way.]
 - x: 9
-  y: 9
+  y: 11
   text: ['An iron cage, its door hanging open.', It is empty.]
 - x: 12
-  y: 9
+  y: 11
   text: ['An iron cage, its door hanging open.', It is empty.]
 - x: 15
-  y: 9
+  y: 11
   text: ['An iron cage, its door hanging open.', It is empty.]
 - x: 23
-  y: 9
+  y: 11
   text: ['An iron cage, its door hanging open.', It is empty.]
 - x: 26
-  y: 9
+  y: 11
   text: ['An iron cage, its door hanging open.', It is empty.]
 - x: 29
-  y: 9
+  y: 11
   text: ['An iron cage, its door hanging open.', It is empty.]
 - x: 32
-  y: 14
+  y: 16
   text: ['Bats hang from the rock in hundreds, wrapped in their wings.', One opens an eye at you.]
 - x: 34
-  y: 14
+  y: 16
   text: ['Bats hang from the rock in hundreds, wrapped in their wings.', One opens an eye at you.]
 - x: 35
-  y: 17
+  y: 19
   text: ['A heap of bat droppings, ankle-deep.', The smell is beyond words.]
 scriptedEncounters:
 - x: 19
-  y: 12
+  y: 14
   enemyIds: [gloam_gaoler, shadow, shadow]
   flag: CS08_BOSS
   isBoss: true

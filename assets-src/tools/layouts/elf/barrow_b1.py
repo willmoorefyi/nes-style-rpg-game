@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from barrow_common import GLYPH, LAMP, N, dark, sconce, seam  # noqa: E402
+from barrow_common import GLYPH, niche, LAMP, N, dark, sconce, seam  # noqa: E402
 from cs_elf_common import BARROW_B1, SiteFloor, chest, cs2, place, table_lines  # noqa: E402
 
 NOTE = ("Concept: the burial gallery of Elfheim's first kings under the castle rise, its lamps all gone out the night "
@@ -52,7 +52,7 @@ def build() -> SiteFloor:
            "The candles burned out long ago.")
     # the Long Dark: grave niches along the gallery's north wall, cold sconces between
     for x in (5, 9, 13, 17, 24, 28, 37):
-        f.wall(cs2("grave_niches", 1, 2), x, 8)
+        niche(f, x, 8)
     for x in (11, 26, 39):
         sconce(f, x, 9, False)
     # the tomb of the lesser kings (west, open)

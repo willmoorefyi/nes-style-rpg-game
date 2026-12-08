@@ -31,21 +31,21 @@ materials:
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWFFFFFFFWWWWWWWFFFFFWWW
   WWWWWWWWWWWWWWFFFFFFFWWWWWWWFFFFFFWW
-  WWWWWWWWFFFFFW-------FFFFFFF-----FWW
+  WWWWWWWWWWWWWWFFFFFFFWWWWWWWFFFFFFWW
   WWWWWWWWFFFFFW-------FFFFFFF------WW
-  WWWWWWWW-----W--------------------WW
-  WWWWWWWW-----FW------WWWWWWW------WW
-  WWWWWWWW-----FFW--WWWWWWWWWW-%----WW
-  WWWWWWWW-%---------WWWWWWWWW------WW
-  WWWWWWWWW----WWWW--WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWFFFF--WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWW-------WWWWWWWWWWWWWWWWW
-  WWWWWWFFFFFF-%-----FFFFFFFFFFFFWWWWW
-  WWWWWWFFFFFFWWWWW--FFFFFFFFFFFFWWWWW
-  WWWWWF--------------%----------FWWWW
-  WWWWWF------------------------WFWWWW
+  WWWWWWWWFFFFFW-------FFFFFFF------WW
+  WWWWWWWW-----F--------------------WW
+  WWWWWWWW-----F-------WWWWWWW------WW
+  WWWWWWWW-------------WWWWWWW-%----WW
+  WWWWWWWW-%---WWWW--WWWWWWWWW------WW
+  WWWWWWWW-----WWWW--WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
+  WWWWWFFFFFFFFFFFF--FFFFFFFFFFFFFWWWW
+  WWWWWFFFFFFFFFFFF--FFFFFFFFFFFFFWWWW
+  WWWWW---------------%-----------WWWW
+  WWWWW---------------------------WWWW
   WWWWW≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWW
   WWWWW≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWW
   WWWWW≈≈≈≈≈≈≈------------≈≈≈≈≈≈≈≈WWWW
@@ -110,6 +110,20 @@ objects:
   - [ar_stalagmite_1_0]
   x: 9
   y: 6
+  above_rows: 1
+- type: deco
+  parts:
+  - [ar_stalagmite_0_0]
+  - [ar_stalagmite_1_0]
+  x: 5
+  y: 15
+  above_rows: 1
+- type: deco
+  parts:
+  - [ar_stalagmite_0_0]
+  - [ar_stalagmite_1_0]
+  x: 31
+  y: 15
   above_rows: 1
 - type: deco
   parts:

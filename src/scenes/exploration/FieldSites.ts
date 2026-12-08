@@ -29,6 +29,10 @@ export class FieldSites {
   setMap(map: MapData | null, world: Container | null = null): void {
     this.map = map;
     this.progress = new Map();
+    const flags = this.flags();
+    for (const s of map?.sequences ?? []) {                 // L26: an unsolved walk's lit stones go dark with its progress
+      if (!flags.has(s.flag)) for (const f of s.stepFlags ?? []) flags.delete(f);
+    }
     this.dark.setMap(map, world);
   }
 
@@ -60,7 +64,8 @@ export class FieldSites {
     const flags = this.flags();
     const r = sequenceStep(this.map, this.progress, { x, y }, flagSet(flags));
     this.progress = r.progress;
-    for (const f of r.setFlags) flags.set(f);
+    for (const f of r.hideFlags) flags.delete(f);
+    for (const f of [...r.setFlags, ...r.showFlags]) flags.set(f);
     return r.lines;
   }
 

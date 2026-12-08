@@ -13,7 +13,7 @@ import type { MapData, MapTransition } from '../../src/types/index.js';
 
 const B1 = 'elf-gloam-b1', B2 = 'elf-gloam-b2', B3 = 'elf-gloam-b3';
 const DEEP = ['boss:CS08_BOSS', 'chest:CHEST_CS08_GAOLER', 'chest:CHEST_CS08_OPEN_CELL', 'anchor:cs08_anchor_necromancer'];
-const GALLERY_ROWS = 3;                                   // B1's gallery: rows 2-3
+const GALLERY_ROWS = 4;                                   // B1's gallery: rows 3-4 (CS-2 fix2: a wall row added on top, L23)
 
 function input(): SiteSolverInput {
   const repo = loadSiteRepo();
@@ -84,9 +84,9 @@ describe('site cs08', () => {
   it('RED: a two-way rope (the gallery back down into the Gullet\'s pocket) makes the Gullet bypassable', () => {
     const base = input();
     const two = edited(base, (m) => (m.id === B1
-      ? [...m.transitions, { x: 19, y: 3, targetMap: B2, targetEntrance: 'gullet' } as MapTransition] : m.transitions));
+      ? [...m.transitions, { x: 19, y: 4, targetMap: B2, targetEntrance: 'gullet' } as MapTransition] : m.transitions));
     const faults = dropFaults(two);
     expect(faults).toContain('boss:CS08_BOSS reached without the Gullet');
-    expect(faults.some((f) => f.startsWith('gallery cell (19, 3) leads down'))).toBe(true);
+    expect(faults.some((f) => f.startsWith('gallery cell (19, 4) leads down'))).toBe(true);
   });
 });

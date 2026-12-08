@@ -1280,6 +1280,10 @@ def write(src: dict, c: Compiled, out_dir: Path = OUT, kit: K.Kit | None = None,
         if k in src:
             doc[k] = src[k]
     HOOKS.passthrough(src, doc)
+    if src.get("edge_blend") and kit is not None and c.mat is not None:   # CS-2 fix2 (L28): a site map's water effect
+        water = SP.water_field(c.mat, map_kit(src, kit))
+        if water:
+            doc["water"] = water
     R.record_closure()                  # TS-D: what this compile loaded joins the compiler closure (and is checked)
     if kit is not None and R.regions_of(src, c.width, c.height):
         reads = R.art_reads(kit)                       # OWA-D: the art this compile looked at (a region compile

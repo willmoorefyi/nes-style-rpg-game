@@ -85,31 +85,49 @@ export function propChanged(before: Frame, after: Frame, p: StateProp): boolean 
   return seen ? false : null;
 }
 
-/** The walk's tally: before each route step that sets a site flag with props, a frame; after it, each prop compared. */
+/**
+ * The walk's tally: before each route step, a frame; after it, each prop of every flag the step set compared. The flags
+ * are the game's own (CS-2 fix2, L26: the walk used to diff only the solver route's flags, so a display flag such as a
+ * moon stone lit by its step, which no route carries, was never looked at). A display flag (a sequence's `stepFlags`)
+ * must show: at least one of its props seen and changed on the screen, else the walk fails.
+ */
 export class StateDiff {
   private readonly props: Map<string, StateProp[]>;
   private held: Set<string>;
   changed = 0;
   readonly unseen: string[] = [];
   readonly same: string[] = [];
+  /** The display flags checked step by step (the moon stones), and how many lit as stepped. */
+  stepsLit = 0;
 
-  constructor(mapIds: readonly string[], start: readonly string[]) {
+  constructor(mapIds: readonly string[], start: readonly string[], private readonly display: ReadonlySet<string> = new Set()) {
     this.props = stateProps(mapIds);
     this.held = new Set(start);
   }
 
-  async play(page: Page, flagsAfter: readonly string[], step: () => Promise<void>): Promise<void> {
-    const sets = flagsAfter.filter((f) => !this.held.has(f) && this.props.has(f));
-    const before = sets.length ? await frame(page) : null;
+  async play(page: Page, flagsAfter: readonly string[], step: () => Promise<void>): Promise<string[]> {
+    const before = await frame(page);
     await step();
-    this.held = new Set(flagsAfter);
-    if (!before) return;
     await until(page, () => false, 400);                        // the patch overlays follow the flags each frame
+    const game = await page.evaluate<string[]>('Object.keys(window.__game.gameFlags.getAll())');
+    const now = new Set([...flagsAfter, ...game]);
+    const sets = [...now].filter((f) => !this.held.has(f) && this.props.has(f));
+    this.held = now;
+    if (!sets.length) return [];
+    const shown: string[] = [];
     const after = await frame(page);
-    for (const f of sets) for (const p of this.props.get(f)!) {
-      const c = propChanged(before, after, p);
-      const tag = `${f} ${p.map} (${p.at[0]},${p.at[1]})`;
-      if (c === true) this.changed++; else if (c === null) this.unseen.push(tag); else this.same.push(tag);
+    for (const f of sets) {
+      let lit = 0;
+      for (const p of this.props.get(f)!) {
+        const c = propChanged(before, after, p);
+        const tag = `${f} ${p.map} (${p.at[0]},${p.at[1]})`;
+        if (c === true) { this.changed++; lit++; } else if (c === null) this.unseen.push(tag); else this.same.push(tag);
+      }
+      if (this.display.has(f)) {
+        if (lit) { this.stepsLit++; shown.push(f); } else this.same.push(`${f}: no prop of the step lit on the screen`);
+      }
     }
+    for (const f of [...this.held]) if (!game.includes(f) && this.display.has(f)) this.held.delete(f);   // a reset
+    return shown;
   }
 }

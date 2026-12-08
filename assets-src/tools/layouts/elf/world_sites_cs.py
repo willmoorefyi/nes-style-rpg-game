@@ -9,17 +9,17 @@ its content step, before the spots; their spots are `world_specs/elf.py`'s.
   low fells; its door the bottom-middle cell, the arrival below it.
 - Site 7, Webwood: a webbed thicket (2x2) on the east edge of the river-cut wood west of the marsh road; its door the
   bottom-right cell, the arrival below it, a bush closing its east side (warp_leaves: one way in).
-- Site 8, the Gloam Caverns: a cleft (2x2) drawn over the crag's rock west of the Western Keep (no ground written:
-  rule 4), its door the grass cell under its left column, stones on either side of it (one way in, from the
-  south) and in the grass nook behind the west one, clear of the keep's road and door.
+- Site 8, the Gloam Caverns: a cleft (2x2) drawn over the rock at the head of the tarn valley in the crag's south-east
+  arm (no ground written: rule 4; CS-2 fix2 moved it there from beside the Western Keep), its door the grass cell
+  under its left column, the tarn west of it and a stone east (one way in, up the valley from the south).
 """
 from __future__ import annotations
 
-ENTRANCES = {"elf_moonwell": (142, 221), "elf_webwood": (83, 207), "elf_gloam": (95, 179)}
+ENTRANCES = {"elf_moonwell": (142, 221), "elf_webwood": (83, 207), "elf_gloam": (104, 188)}
 TRANSITIONS = [
     {"x": 142, "y": 220, "targetMap": "elf-moonwell", "targetEntrance": "arrival"},
     {"x": 83, "y": 206, "targetMap": "elf-webwood", "targetEntrance": "arrival"},
-    {"x": 95, "y": 178, "targetMap": "elf-gloam-b1", "targetEntrance": "arrival"},
+    {"x": 104, "y": 187, "targetMap": "elf-gloam-b1", "targetEntrance": "arrival"},
 ]
 
 
@@ -34,11 +34,12 @@ OBJECTS = [
     {"type": "deco", "name": "cs07_webwood_thicket", "parts": cs2("webwood_thicket", 2, 2), "x": 82, "y": 205,
      "walk_cells": [[1, 1]]},
     {"type": "deco", "name": "cs07_webwood_bush", "parts": [["bush"]], "x": 84, "y": 206},
-    {"type": "deco", "name": "cs08_gloam_mouth", "parts": cs2("gloam_mouth", 2, 2), "x": 95, "y": 176},
-    {"type": "deco", "name": "cs08_gloam_stone_w", "parts": [["boulder"]], "x": 94, "y": 178, "collide": "alpha"},
-    {"type": "deco", "name": "cs08_gloam_stone_e", "parts": [["boulder"]], "x": 96, "y": 178, "collide": "alpha"},
-    # the grass nook north of the west stone would be cut off by it: a third stone fills it
-    {"type": "deco", "name": "cs08_gloam_stone_n", "parts": [["boulder"]], "x": 94, "y": 177, "collide": "alpha"},
+    # CS-2 fix2 (the user's playtest round 3, item 10): the cleft stands at the head of the tarn valley in the crag's
+    # south-east arm, 15 cells and a 39-step walk from the keep's door (it was 4 steps, beside the keep): the valley
+    # climbs north from the plain south of the crag past the tarn to it; the lake west of the door and the rock east
+    # of it, and a stone on the grass east of the door, leave one way in, from the south
+    {"type": "deco", "name": "cs08_gloam_mouth", "parts": cs2("gloam_mouth", 2, 2), "x": 104, "y": 185},
+    {"type": "deco", "name": "cs08_gloam_stone_e", "parts": [["boulder"]], "x": 105, "y": 187, "collide": "alpha"},
 ]
 # the clues beside each door (sites.yaml `clues`, lesson L5; user ruling 2026-12-06: a sign or look cell per site)
 INSPECT = [
@@ -46,9 +47,10 @@ INSPECT = [
                                   "and water shining between them."]},
     {"x": 82, "y": 206, "text": ["Dark trees, their crowns sheeted grey with web.",
                                  "A cart track runs into the gloom under them."]},
-    {"x": 94, "y": 178, "text": ["A narrow cleft in the crag.", "Cold air and the smell of bats breathe out of it."]},
+    {"x": 105, "y": 187, "text": ["A narrow cleft at the valley's head, under the keep's crag.",
+                                  "Cold air and the smell of bats breathe out of it."]},
 ]
-SPOTS = {"elf_s_moonwell": (142, 221), "elf_s_webwood": (83, 207), "elf_s_gloam": (95, 179)}
+SPOTS = {"elf_s_moonwell": (142, 221), "elf_s_webwood": (83, 207), "elf_s_gloam": (104, 188)}
 
 
 def entrances() -> dict[str, list[int]]:

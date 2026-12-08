@@ -2,7 +2,7 @@
 # The Gloam B1: the Rim, its four shafts and the gaolers' gallery.
 # Concept: the sinkholes under the Western Keep's crag, where the keep's gaolers dropped their prisoners down the shafts by their crimes; the keep is a ruin and the bats have the caverns now.
 # Distinct: a broad rim holed by four named shafts in a row, each with its marker; the keep's iron prison chute over a heap of bones; a high gallery of rope tops that no one climbs down.
-# Topology: the cleft -> the passage -> the Rim; four one-way shafts to B2's four pockets (only the Gullet's goes on to B3); every pocket's rope and B3's climb to the gallery, whose jump lands on the passage.
+# Topology: the cleft -> the passage -> the Rim; four one-way shafts to B2's four pockets (only the Gullet's goes on to B3); every pocket's rope and B3's climb to the gallery, whose chute slides down to the passage.
 # legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: elf-gloam-b1
 name: The Gloam B1
@@ -31,30 +31,31 @@ materials:
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWWWWW
-  WW------------------------------WWWWWWWWWWWWWWWW
-  WW-----------------------------+WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWW
-  WWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWW
-  WWWWWWW------------------------------------%-WWW
-  WWWWWWW--------------------------------------WWW
-  WWWWWWW--------------------------------------WWW
-  WWWWWWW--------------------------------------WWW
-  WWWWWWW--------------------------------------WWW
-  WWWWWWW-%------------------------------------WWW
-  WWWWWWWWWWW---WWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWW
-  WWWWWWWWWFF---FFFFWWWWWWWWFFFFFFFFFFFFFF--FFFWWW
-  WWWWWWWWWFF---FFFFWWWWWWWW-------------------WWW
-  WWWWWWWWW---------WWWWWWWW-------------------WWW
-  WWWWWWWWW---------WWWWWWWW-------------------WWW
-  WWWWWWWWW---------WWWWWWWW------------------%WWW
-  WWWWWWWWW---------WWWWWWWWWWWW--WWWWWWWWWWWWWWWW
-  WWWWWWWWW-%-------WWWWWWWWWWWW--WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWFFFFFFFFFF-%WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWFFFFFFFFFF--WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
+  WWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW
+  WW------------------------------FFFFFFFFFFFFFFFW
+  WW------------------------------+++++++++++++++W
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW+W
+  WWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW+W
+  WWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFW+W
+  WWWWWWW------------------------------------%-W+W
+  WWWWWWW--------------------------------------W+W
+  WWWWWWW--------------------------------------W+W
+  WWWWWWW--------------------------------------W+W
+  WWWWWWW--------------------------------------W+W
+  WWWWWWW-%-----------------WWWWWWWWWWWWWW-----W+W
+  WWWWWWWWWWW---WWWWWWWWWWWWFFFFFFFFFFFFFF--WWWW+W
+  WWWWWWWWWFF---FFFFWWWWWWWWFFFFFFFFFFFFFF--FFFW+W
+  WWWWWWWWWFF---FFFFWWWWWWWW----------------FFFW+W
+  WWWWWWWWW---------WWWWWWWW-------------------W+W
+  WWWWWWWWW---------WWWWWWWW-------------------W+W
+  WWWWWWWWW---------WWWWWWWW------------------%W+W
+  WWWWWWWWW---------WWWWWWWWWWWW--WWWWWWWWWWWWWW+W
+  WWWWWWWWW-%-------WWWWWWWWWWWW--WWWWWWWWWWWWWW+W
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWW+W
+  WWWWWWWWWWWWWWWWWWWWFFFFFFFFFF-%WWWWWWWWWWWWWW+W
+  WWWWWWWWWWWWWWWWWWWWFFFFFFFFFF--FFFFFFFFFFFFFF+W
+  WWWWWWWWWWWWWWWWWWWW------------FFFFFFFFFFFFFF+W
+  WWWWWWWWWWWWWWWWWWWW------------+++++++++++++++W
   WWWWWWWWWWWWWWWWWWWW------------WWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWFFFFFF--WWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -68,34 +69,34 @@ ground: |
   WWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [20, 36]
-  from_gallery: [21, 33]
-  cs08_anchor_ninja: [26, 10]
-  g_throat: [4, 3]
-  g_well: [9, 3]
-  g_chimney: [14, 3]
-  g_gullet: [19, 3]
-  g_gaoler: [24, 3]
+  arrival: [20, 37]
+  from_gallery: [31, 26]
+  cs08_anchor_ninja: [26, 11]
+  g_throat: [4, 4]
+  g_well: [9, 4]
+  g_chimney: [14, 4]
+  g_gullet: [19, 4]
+  g_gaoler: [24, 4]
 objects:
 - type: deco
   parts:
   - [cs2_shaft_small_0_0]
   x: 10
-  y: 9
+  y: 10
   walkable_rows: [0]
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_small_0_0]
   x: 16
-  y: 9
+  y: 10
   walkable_rows: [0]
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_small_0_0]
   x: 22
-  y: 9
+  y: 10
   walkable_rows: [0]
   behind_rows: 0
 - type: deco
@@ -103,174 +104,174 @@ objects:
   - [cs2_shaft_great_0_0, cs2_shaft_great_0_1]
   - [cs2_shaft_great_1_0, cs2_shaft_great_1_1]
   x: 29
-  y: 9
+  y: 10
   walkable_rows: [0, 1]
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 4
-  y: 2
+  y: 3
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 9
-  y: 2
+  y: 3
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 14
-  y: 2
+  y: 3
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 19
-  y: 2
+  y: 3
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_rope_top_0_0]
   x: 24
-  y: 2
+  y: 3
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_shaft_marker_0_0]
   x: 10
-  y: 6
+  y: 7
   on_wall: true
 - type: deco
   parts:
   - [cs2_shaft_marker_0_0]
   x: 16
-  y: 6
+  y: 7
   on_wall: true
 - type: deco
   parts:
   - [cs2_shaft_marker_0_0]
   x: 22
-  y: 6
+  y: 7
   on_wall: true
 - type: deco
   parts:
   - [cs2_shaft_marker_0_0]
   x: 29
-  y: 6
+  y: 7
   on_wall: true
 - type: deco
   parts:
   - [cs2_gaoler_desk_0_0]
   x: 34
-  y: 10
+  y: 11
 - type: deco
   parts:
   - [cs2_prison_chute_0_0]
   - [cs2_prison_chute_1_0]
   x: 15
-  y: 14
+  y: 15
   on_wall: true
 - type: deco
   parts:
   - [cs2_bat_roost_0_0]
   x: 28
-  y: 6
+  y: 7
   on_wall: true
 - type: deco
   parts:
   - [cs2_bat_roost_0_0]
   x: 38
-  y: 14
+  y: 15
   on_wall: true
 - type: deco
   parts:
   - [cs2_guano_heap_0_0]
   x: 43
-  y: 12
+  y: 13
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_guano_heap_0_0]
   x: 27
-  y: 18
+  y: 19
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_guano_heap_0_0]
   x: 16
-  y: 20
+  y: 21
   behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 9
-  y: 17
+  y: 18
   behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 17
-  y: 31
+  y: 32
   behind_rows: 0
 - type: deco
   parts:
   - [ar_skeleton_slumped_0_0]
   x: 14
-  y: 30
+  y: 31
   behind_rows: 0
 - type: deco
   parts:
   - [ar_stalagmite_0_0]
   - [ar_stalagmite_1_0]
   x: 36
-  y: 17
+  y: 18
   above_rows: 1
 - type: deco
   parts:
   - [ar_cobweb_0_0]
   x: 7
-  y: 5
+  y: 6
   on_wall: true
 npcs:
 - id: cs08_bat_rim
   sprite: bat
   x: 12
-  y: 18
+  y: 19
   wander: true
   dialog: [The bat squeaks and flits off up the chute.]
 - id: cs08_bat_cave
   sprite: bat
   x: 43
-  y: 17
+  y: 18
   wander: true
   dialog: [The bat squeaks and flits off to its roost.]
 - id: cs08_chest_gaolers_post
   sprite: chest
   x: 41
-  y: 8
+  y: 9
   chestFlag: CHEST_CS08_GAOLERS_POST
   chestGold: 290
   dialog: [You found 290 G!]
 - id: cs08_chest_bat_cave
   sprite: chest
   x: 43
-  y: 16
+  y: 17
   chestFlag: CHEST_CS08_BAT_CAVE
   chestGold: 380
   dialog: [You found 380 G!]
 transitions:
-- {x: 20, y: 37, targetMap: overworld, targetEntrance: elf_gloam}
-- {x: 21, y: 37, targetMap: overworld, targetEntrance: elf_gloam}
-- {x: 10, y: 9, targetMap: elf-gloam-b2, targetEntrance: throat}
-- {x: 16, y: 9, targetMap: elf-gloam-b2, targetEntrance: well}
-- {x: 22, y: 9, targetMap: elf-gloam-b2, targetEntrance: chimney}
-- {x: 29, y: 9, targetMap: elf-gloam-b2, targetEntrance: gullet}
+- {x: 20, y: 38, targetMap: overworld, targetEntrance: elf_gloam}
+- {x: 21, y: 38, targetMap: overworld, targetEntrance: elf_gloam}
+- {x: 10, y: 10, targetMap: elf-gloam-b2, targetEntrance: throat}
+- {x: 16, y: 10, targetMap: elf-gloam-b2, targetEntrance: well}
+- {x: 22, y: 10, targetMap: elf-gloam-b2, targetEntrance: chimney}
 - {x: 29, y: 10, targetMap: elf-gloam-b2, targetEntrance: gullet}
-- {x: 30, y: 9, targetMap: elf-gloam-b2, targetEntrance: gullet}
+- {x: 29, y: 11, targetMap: elf-gloam-b2, targetEntrance: gullet}
 - {x: 30, y: 10, targetMap: elf-gloam-b2, targetEntrance: gullet}
-- {x: 31, y: 3, targetMap: elf-gloam-b1, targetEntrance: from_gallery}
+- {x: 30, y: 11, targetMap: elf-gloam-b2, targetEntrance: gullet}
+- {x: 32, y: 26, targetMap: elf-gloam-b1, targetEntrance: from_gallery}
 encounterChance: 8
 encounters:
 - groups:
@@ -296,22 +297,6 @@ exit: {map: overworld, entrance: elf_gloam}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, foam: glint, ground2: +, rubble: cs2t_cavern_rubble}
 noWander:
-- [26, 15]
-- [27, 15]
-- [28, 15]
-- [29, 15]
-- [30, 15]
-- [31, 15]
-- [32, 15]
-- [33, 15]
-- [34, 15]
-- [35, 15]
-- [36, 15]
-- [37, 15]
-- [38, 15]
-- [39, 15]
-- [40, 15]
-- [41, 15]
 - [26, 16]
 - [27, 16]
 - [28, 16]
@@ -360,68 +345,88 @@ noWander:
 - [39, 18]
 - [40, 18]
 - [41, 18]
-- [40, 13]
-- [41, 13]
+- [26, 19]
+- [27, 19]
+- [28, 19]
+- [29, 19]
+- [30, 19]
+- [31, 19]
+- [32, 19]
+- [33, 19]
+- [34, 19]
+- [35, 19]
+- [36, 19]
+- [37, 19]
+- [38, 19]
+- [39, 19]
+- [40, 19]
+- [41, 19]
 - [40, 14]
 - [41, 14]
+- [40, 15]
+- [41, 15]
 inspect:
 - x: 10
-  y: 6
+  y: 7
   text: ['Cut into the rock: THE THROAT. A tally of marks runs under it.', A cold draught breathes up from the hole.]
 - x: 16
-  y: 6
+  y: 7
   text: ['Cut into the rock: THE WELL. A tally of marks runs under it.', You hear water far below.]
 - x: 22
-  y: 6
+  y: 7
   text: ['Cut into the rock: THE CHIMNEY. A tally of marks runs under it.', The hole is narrow and very dark.]
 - x: 29
-  y: 6
+  y: 7
   text: ['Cut into the rock: THE GULLET. Below the name another hand has scratched:', '"the long way down".']
 - x: 34
-  y: 10
+  y: 11
   text: ['A gaoler''s ledger, chained to its desk. Most pages have rotted. One survives:', '"Thieves to the Throat. Debtors to the Well. Deserters
       to the Chimney. Murderers to the Gullet, and from the Gullet to the Gaoler''s own cells."']
 - x: 15
-  y: 16
+  y: 17
   text: ['Bones lie heaped under the chute''s mouth, some still in fetters.', Whoever came down it did not walk away.]
 - x: 30
   y: 3
-  text: [The gallery ends in a drop to the passage below., 'You could jump it, but not climb back.']
+  text: ['At the gallery''s end a chute, worn smooth by the gaolers'' sacks, runs off along the wall.', 'It slopes down toward the passage far
+      below. You could slide it, but never climb back up.']
+- x: 32
+  y: 25
+  text: [Above you the gaolers' chute ends in a polished lip of stone., It is far too steep and smooth to climb.]
 - x: 12
-  y: 3
+  y: 4
   text: ['Prisoners'' ropes come up through cracks in the gallery floor, each tied to an iron ring.', Their knots are frayed almost through. None
       would hold a climb down.]
 - x: 20
-  y: 29
+  y: 30
   text: [The passage climbs into the crag. Cold air and the smell of bats come down it., 'Far above, something squeaks and flutters.']
 - x: 4
-  y: 2
+  y: 3
   text: [The rope's knots are frayed almost through., 'It held your climb, but it would not hold another.']
 - x: 9
-  y: 2
+  y: 3
   text: [The rope's knots are frayed almost through., 'It held your climb, but it would not hold another.']
 - x: 14
-  y: 2
+  y: 3
   text: [The rope's knots are frayed almost through., 'It held your climb, but it would not hold another.']
 - x: 19
-  y: 2
+  y: 3
   text: [The rope's knots are frayed almost through., 'It held your climb, but it would not hold another.']
 - x: 24
-  y: 2
+  y: 3
   text: [The rope's knots are frayed almost through., 'It held your climb, but it would not hold another.']
 - x: 15
-  y: 15
+  y: 16
   text: [A rusted iron chute comes down through the rock from somewhere above., From the Western Keep's cellars. This is where its prisoners came
       out.]
 - x: 38
-  y: 14
+  y: 15
   text: ['Bats hang from the rock in hundreds, wrapped in their wings.', One opens an eye at you.]
 - x: 43
-  y: 12
+  y: 13
   text: ['A heap of bat droppings, ankle-deep.', The smell is beyond words.]
 - x: 27
-  y: 18
+  y: 19
   text: ['A heap of bat droppings, ankle-deep.', The smell is beyond words.]
 - x: 16
-  y: 20
+  y: 21
   text: ['A heap of bat droppings, ankle-deep.', The smell is beyond words.]

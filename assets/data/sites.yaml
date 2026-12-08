@@ -34,6 +34,7 @@ sites:
     worldElements: []
     needs: []
     shortcuts: []
+    bossLevel: 3
     boss: CS01_BOSS
     chests: 6
     anchors: [cs01_anchor_bard, cs01_anchor_warlock]
@@ -52,6 +53,7 @@ sites:
     worldElements: []
     needs: []
     shortcuts: []
+    bossLevel: 5
     boss: CS02_BOSS
     chests: 5
     anchors: [cs02_anchor_warlock]
@@ -82,6 +84,7 @@ sites:
       - {kind: patch, id: a1_cs03_beacon_lit_mid, map: overworld, flag: CS03_BEACON, pocket: []}
     needs: []
     shortcuts: []
+    bossLevel: 5
     boss: CS03_BOSS
     chests: 7
     anchors: [cs03_anchor_dancer, cs03_anchor_chest_scroll]
@@ -111,6 +114,7 @@ sites:
     worldElements: []
     needs: []
     shortcuts: []
+    bossLevel: 5
     boss: CS04_BOSS
     chests: 6
     anchors: [cs04_anchor_beastmaster]
@@ -132,6 +136,7 @@ sites:
     worldElements: []
     needs: []
     shortcuts: []
+    bossLevel: 11
     boss: CS05_BOSS
     chests: 9
     anchors: [cs05_anchor_bard]
@@ -155,6 +160,7 @@ sites:
     worldElements: []
     needs: []
     shortcuts: []
+    bossLevel: 12
     boss: CS06_BOSS
     chests: 5
     anchors: [cs06_anchor_shaman]
@@ -177,6 +183,7 @@ sites:
     worldElements: []
     needs: []
     shortcuts: []
+    bossLevel: 13
     boss: CS07_BOSS
     chests: 7
     anchors: [cs07_anchor_apothecary, cs07_anchor_beastmaster]
@@ -200,6 +207,7 @@ sites:
     worldElements: []
     needs: []
     shortcuts: []
+    bossLevel: 13
     boss: CS08_BOSS
     chests: 8
     anchors: [cs08_anchor_ninja, cs08_anchor_necromancer]

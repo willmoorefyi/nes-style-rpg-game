@@ -19,6 +19,10 @@ export interface MapSequence {
   stepText?: string[];
   /** CS-2: lines shown when a wrong cell resets progress already made ("The hum dies away."). */
   resetText?: string[];
+  /** CS-2 fix2 (L26): one display flag per cell, set while that cell is stepped on in order (each moon stone lit as it
+   *  is stepped, all dark again on a reset, all set once solved), so a patch per cell can draw the progress. Drawing
+   *  only: they gate nothing, and a map load clears them with the in-memory progress. */
+  stepFlags?: string[];
 }
 
 /** M7 (CS-2): dark halls with a carried light. Inside `rects` (or the whole map with `all`), only the cells within
@@ -33,10 +37,19 @@ export interface MapDark {
   radiusUnlit: number;
 }
 
-/** The site fields of `MapData` (CS-0: M3's sequences; CS-2: M7's dark). */
+/** CS-2 fix2 (L28): a site map's water effect, written by the map compiler (never in a source): the water cells as
+ *  inclusive runs [y, x0, x1], and the ripple and glint colours (0xRRGGBB, 15-bit) from the loaded water texture. */
+export interface MapWater {
+  rows: [number, number, number][];
+  ripple: number;
+  glint: number;
+}
+
+/** The site fields of `MapData` (CS-0: M3's sequences; CS-2: M7's dark; CS-2 fix2: the water). */
 export interface MapDataSiteFields {
   sequences?: MapSequence[];
   dark?: MapDark;
+  water?: MapWater;
 }
 
 /** The site fields of `MapNPC` (CS-0: M1's gold chests). */
@@ -61,7 +74,7 @@ export interface MapInspectSiteFields {
 }
 
 /** The site-only field names (D-CS18): a map not in `sites.yaml` may carry none of them. */
-export const SITE_MAP_FIELDS = ['sequences', 'dark'] as const;
+export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water'] as const;
 export const SITE_NPC_FIELDS = ['chestGold'] as const;
 export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'blockedText', 'onText',
   'offText', 'once'] as const;
@@ -136,6 +149,9 @@ export interface SiteData {
   tableExceptions?: SiteTableException[];
   /** CS-1L (L5): the clues outside the site (required when it has world elements). */
   clues?: SiteClue[];
+  /** CS-2 fix2 (L29): the party level at which a careful party beats the boss about 80 % of the time (the boss sim);
+   *  it must suit the door's distance from the start (siteDistance.test.ts). */
+  bossLevel?: number;
 }
 
 /** A treasure and fight band (plan 5): its stages and caps. */

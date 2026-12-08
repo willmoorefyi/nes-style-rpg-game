@@ -109,6 +109,31 @@ def site_edges(below: np.ndarray, mat: np.ndarray, kit, T: int, src: dict, tops:
             bottom[y, x] = top + n - 1
     EW.e6_face_ends(below, k, st, bottom)
 
+def water_field(mat: np.ndarray, kit) -> dict | None:
+    """CS-2 fix2 (L28): the compiled `water` of a site map: its water cells as runs [y, x0, x1] and the colours of its
+    moving ripple lines (the water texture's lightest, lifted) and glints (near white over it), 15-bit, from whichever
+    water texture is loaded (the effect is runtime's: src/scenes/exploration/water/)."""
+    wet = np.isin(mat, ("water", "lake"))
+    if not wet.any() or "water" not in kit.materials:
+        return None
+    st = E.stats(kit.material("water"))
+    hex15 = lambda c: int.from_bytes(bytes(E.snap15(c).tolist()), "big")     # noqa: E731
+    rows = []
+    for y in range(wet.shape[0]):
+        x = 0
+        while x < wet.shape[1]:
+            if wet[y, x]:
+                x1 = x
+                while x1 + 1 < wet.shape[1] and wet[y, x1 + 1]:
+                    x1 += 1
+                rows.append([y, x, x1])
+                x = x1 + 1
+            else:
+                x += 1
+    return {"rows": rows, "ripple": hex15(E.mix(st["max"], st["mean"], 0.35) * 1.15),
+            "glint": hex15(E.mix(st["max"], (248, 248, 248), 0.65))}
+
+
 def selftest() -> list[str]:
     """L18 on synthetic grids: a face run's rows count from its top; the face cut of spec 5.1 (site_edges_selftest
     checks E1-E6)."""

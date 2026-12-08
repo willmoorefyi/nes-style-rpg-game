@@ -13,19 +13,20 @@ land and its walkable cells fall to act 1's map default table (`coverage`).
   harbour (outside the kept rectangle, the channel and the scarp); the cove's cave mouth on an islet in the Aldi
   three cells off the shore below the tower, joined to it by the causeway patch `a1_cs03_causeway` on CS03_BEACON (three
   Bridge cells across open water: no water is cut off, so the element's pocket is empty).
-- Site 4, Howling Hollow: a den mouth in the clearing of the forest west of Cornelia's west road.
+- Site 4, Howling Hollow: a den mouth in the copse by the tarn north of the sound (CS-2 fix2: further from Cornelia
+  than the Temple of Fiends; it was in the forest west of Cornelia's west road).
 """
 from __future__ import annotations
 
 from worldgen import spec as S
 
 # the doors: entrance (the arrival when the party leaves the site) and transition cells, rel
-ENTRANCES = {"a1_crypt": (22, -3), "a1_lighthouse": (54, -1), "a1_cove": (54, 9), "a1_hollow": (-15, -1)}
+ENTRANCES = {"a1_crypt": (22, -3), "a1_lighthouse": (54, -1), "a1_cove": (54, 9), "a1_hollow": (44, -34)}
 TRANSITIONS = [
     {"x": 23, "y": -3, "targetMap": "a1-erdrick-crypt-b1", "targetEntrance": "arrival"},
     {"x": 54, "y": -2, "targetMap": "a1-lighthouse-1f", "targetEntrance": "arrival"},
     {"x": 54, "y": 8, "targetMap": "a1-cove-b1", "targetEntrance": "islet"},
-    {"x": -15, "y": -2, "targetMap": "a1-howling-hollow", "targetEntrance": "arrival"},
+    {"x": 44, "y": -35, "targetMap": "a1-howling-hollow", "targetEntrance": "arrival"},
 ]
 # the art: the user's CS-1 pack (gen/approved/town/cs1_sites, gen/cs1_art_cut.py); `art` names a piece's parts grid
 def art(piece: str, w: int, h: int) -> list[list[str]]:
@@ -40,11 +41,13 @@ OBJECTS = [
     {"type": "deco", "name": "cs03_beacon_tower", "parts": art("beacon_tower", 3, 4), "x": 53, "y": -5, "walk_cells": [[1, 3]]},
     {"type": "deco", "name": "cs03_cove_mouth", "parts": art("cove_cave_mouth", 2, 2), "x": 54, "y": 7, "offset": [-24, 0],
      "walk_cells": [[0, 1]]},
-    {"type": "deco", "name": "cs04_hollow_mouth", "parts": art("den_mouth", 2, 2), "x": -15, "y": -3, "offset": [-24, 0],
+    # CS-2 fix2 (item 1): the den in the copse by the tarn north of the sound, 82 steps from Cornelia (the temple is 67;
+    # it was 18, in the forest west of Cornelia's west road)
+    {"type": "deco", "name": "cs04_hollow_mouth", "parts": art("den_mouth", 2, 2), "x": 44, "y": -36, "offset": [-24, 0],
      "walk_cells": [[0, 1]]},
     # the two doors on the shore and the islet keep one way in (the warp_leaves rule of the chunks they share with FIRE)
     {"type": "deco", "name": "cs03_tower_sign", "parts": [["signpost"]], "x": 52, "y": -2},   # CS-1 fix: the town's clue
-    {"type": "deco", "name": "cs04_hollow_bush", "parts": [["bush"]], "x": -16, "y": -2},
+    {"type": "deco", "name": "cs04_hollow_bush", "parts": [["bush"]], "x": 43, "y": -35},
     {"type": "deco", "name": "cs03_cove_stone", "parts": [["boulder"]], "x": 53, "y": 8, "collide": "alpha"},
 ]
 INSPECT = [
@@ -54,7 +57,7 @@ INSPECT = [
                                 "Pravoka's fishers say the beacon has not burned since the pirates came."]},
 ]
 SPOTS = {"a1_s_crypt": {"at": (22, -3), "kind": "land"}, "a1_s_lighthouse": {"at": (54, -1), "kind": "land"},
-         "a1_s_cove": {"at": (54, 9), "kind": "land"}, "a1_s_hollow": {"at": (-15, -1), "kind": "land"}}
+         "a1_s_cove": {"at": (54, 9), "kind": "land"}, "a1_s_hollow": {"at": (44, -34), "kind": "land"}}
 # the cove islet (18 cells), the shore cell the causeway leaves from and the causeway's three Water cells
 ISLET = [(x, 6) for x in range(52, 56)] + [(x, y) for y in (7, 8) for x in range(51, 56)] + [(x, 9) for x in range(52, 56)]
 SHORE = (53, 2)

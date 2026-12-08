@@ -33,7 +33,7 @@ def build() -> SiteFloor:
     f = SiteFloor(N, "elf-gloam-b3", "The Gloam B3", W, H, script="elf/gloam_b3.py", place="cavern",
                   exit_to=(OUT, "elf_gloam"))
     g = f.g
-    for r in ((14, 3, 25, 4), (19, 5, 19, 5),               # the landing hall
+    for r in ((14, 1, 25, 2), (19, 3, 19, 5),               # the landing hall (L23: a 3-row wall to the cells)
               (8, 6, 30, 7),                                 # the row of cells
               (31, 6, 31, 6), (32, 5, 36, 8),                # the open cell
               (19, 8, 19, 13),                               # the passage to the chamber's one door
@@ -41,11 +41,11 @@ def build() -> SiteFloor:
         g.carve(*r, "-")
     for x in CELLS_X:                                        # the rock-cut cells south of the row
         g.carve(x, 8, x, 9, "-")
-    for x, y in ((24, 4), (8, 7), (14, 19), (34, 19), (36, 5)):
+    for x, y in ((24, 2), (8, 7), (14, 19), (34, 19), (36, 5)):
         g.set(x, y, "%")
     g.faces(2)
-    f.deco(cs2("shaft_landing"), 19, 3, walkable_rows=[0])
-    f.look(18, 3, "A heap of rubble and old bones where you landed. Grey light falls from the shaft far above.",
+    f.deco(cs2("shaft_landing"), 19, 1, walkable_rows=[0])
+    f.look(18, 1, "A heap of rubble and old bones where you landed. Grey light falls from the shaft far above.",
            "There is no climbing back that way.")
     for x in CELLS_X:
         place(f, "cage_floor", x, 9)
@@ -73,7 +73,7 @@ def build() -> SiteFloor:
 def main() -> None:
     f = build()
     print(table_lines([n for n in f.npcs if "chestFlag" in n]))
-    ents = {"landing": [19, 3], "cs08_anchor_necromancer": [32, 16]}
+    ents = {"landing": [19, 1], "cs08_anchor_necromancer": [32, 16]}
     print(f.write_floor("The Gloam B3: the Gaoler's cells and chamber.\n" + NOTE, ents, table=GLOAM_B3,
                         roots=["landing"], backdrop="cave"))
 

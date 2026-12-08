@@ -2,7 +2,8 @@
 ~/temp/ff-game/cs2/design/site_05.md 5): the dark (M7: radius 4 with the elven lamp `CS05_LAMP`, 1 without) and the
 lamp seams, the barrow's hidden doors. A seam is a cell of the north wall's lower face (M2: an inspect lever with
 `requiredFlag: CS05_LAMP`, `once`); it opens a passage patch up through the wall, drawn closed (`cs2_lamp_seam_closed`,
-nearly the wall itself) and open (`cs2_lamp_seam_open`, the leaf door swung in: a patch object on the same flag).
+nearly the wall itself); opened, it is a passage carved through the wall (CS-2 fix2, L22: the floor, its faces and
+edges, and nothing in the opening).
 """
 from __future__ import annotations
 
@@ -35,7 +36,7 @@ def seam(f: SiteFloor, pid: str, flag: str, x: int, y_face: int, rows: int, *, k
         opened = [{"type": "deco", "parts": cs2("king_door_open", 2, 2), "x": x, "y": y_face - 1, "block": False}]
     else:
         f.wall(cs2("lamp_seam_closed"), x, y_face)
-        opened = [{"type": "deco", "parts": cs2("lamp_seam_open"), "x": x, "y": y_face, "block": False}]
+        opened = []                    # CS-2 fix2 (L22): an opened secret door is a carved passage, nothing left in it
     f.patch(pid, flag, cells, objects=opened)
     blocked, shown, pressed = lines or (SEAM_BLOCKED, [
         "In the lamp's light a hair-thin seam shows in the stone, an arch round a carved leaf.",
@@ -45,6 +46,12 @@ def seam(f: SiteFloor, pid: str, flag: str, x: int, y_face: int, rows: int, *, k
         f.inspect.append({"x": cx, "y": y_face, "text": [{"condition": flag, "text": pressed}, {"text": blocked}],
                           "requiredFlag": LAMP, "blockedText": blocked, "setFlag": flag, "once": True,
                           "onText": shown})
+
+
+def niche(f: SiteFloor, x: int, y: int) -> None:
+    """A grave niche, the user's 1x2 niche render on a wall's 2-row face (top at (x, y)). CS-2 fix2 (L24): a wall prop
+    belongs to one face of one wall, with solid wall behind it, so it is reached only from the side it faces."""
+    f.wall(cs2("grave_niches", 1, 2), x, y)
 
 
 def sconce(f: SiteFloor, x: int, y: int, lit: bool) -> None:

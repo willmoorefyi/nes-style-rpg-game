@@ -33,15 +33,13 @@ def build() -> SiteFloor:
     for r in ((16, 26, 31, 33), (23, 34, 24, H - 1), (3, 20, 13, 30), (14, 28, 15, 28), (16, 5, 31, 18),
               (23, 19, 24, 25), (34, 5, 44, 16), (32, 10, 33, 10)):
         g.carve(*r, "-")
-    for (x, y), _e in PITS:
-        g.set(x, y, "+")
-    g.set(4, 21, "+")                         # the fox run's burrow
     for x, y in ((17, 32), (30, 27), (5, 29), (12, 22), (17, 6), (30, 17), (43, 15), (35, 6)):
         g.set(x, y, "%")
     g.faces(2)
     f.transitions += [{"x": x, "y": H - 1, "targetMap": OUT, "targetEntrance": "a1_hollow"} for x in (23, 24)]
     f.transitions += [{"x": x, "y": y, "targetMap": "a1-howling-hollow-b1", "targetEntrance": e} for (x, y), e in PITS]
-    f.transitions.append({"x": 4, "y": 21, "targetMap": f.id, "targetEntrance": "arrival"})
+    for (x, y), _e in PITS:                    # CS-2 fix2 (L21, L27): each pit drawn as a hole in the floor
+        f.deco(art("shaft_small", pack="cs2"), x, y, walkable_rows=[0])
     for x, y in ((18, 30), (29, 31), (8, 25), (25, 14), (40, 12)):
         place(f, "bone_pile", x, y)
     place(f, "skull", 21, 16)
@@ -52,7 +50,8 @@ def build() -> SiteFloor:
            "You hear water far below, and something padding.")
     f.look(29, 9, "A second pit gapes in the floor here, its rim crumbling into the dark.",   # CS-1L (L5): the east pit's hint
            "Loose earth trickles over the edge. Whatever falls in will not climb back out this way.")
-    f.look(3, 21, "A fox run, worn smooth, tunnels away under the roots.", "It seems to curl back toward the den mouth.")
+    f.look(3, 21, "A fox run, worn smooth, tunnels away under the roots.",                  # CS-2 fix2 (L27): no teleport
+           "It is far too narrow for you to follow.")
     f.look(23, 25, "Claw marks score the earth walls, higher than a man can reach.", "Whatever leads this pack is no common wolf.")
     f.look(45, 10, "From the ledge you look down on the north den. Its pits are black mouths in the floor.",
            "Roots as thick as a man's arm make a rough ramp down into the dark behind you.")

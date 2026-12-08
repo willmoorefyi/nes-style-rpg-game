@@ -77,7 +77,16 @@ def build() -> SiteFloor:
         f.deco(cs2("moonstep_plain"), x, y, block=False)
         f.patch(f"cs06_step_{k}", FW, [(x, y)], objects=[{"type": "deco", "parts": cs2("moonstep_lit"), "x": x, "y": y,
                                                           "block": False}])
-    f.sequences.append({"id": "cs06_moon_walk", "cells": [list(c) for c in STEPS], "flag": FW,
+    # CS-2 fix2 (L26): each stone and its step light as the step is taken in order (a display flag per step, cleared
+    # on a reset or a map load); the walk's own flag then holds them all lit
+    lit = [f"CS{N:02d}_STONE_{k}" for k in range(len(STONES))]
+    for k, ((x, y), (sx, sy)) in enumerate(zip(STONES, STEPS)):
+        f.patch(f"cs06_lit_stone_{k}", lit[k], [(x, y), (x, y + 1)], terrain=1,
+                objects=[{"type": "deco", "parts": [[f"cs2_moonstones_awake_0_{k}"], [f"cs2_moonstones_awake_1_{k}"]],
+                          "x": x, "y": y, "behind_rows": 0}])
+        f.patch(f"cs06_lit_step_{k}", lit[k], [(sx, sy)],
+                objects=[{"type": "deco", "parts": cs2("moonstep_lit"), "x": sx, "y": sy, "block": False}])
+    f.sequences.append({"id": "cs06_moon_walk", "cells": [list(c) for c in STEPS], "flag": FW, "stepFlags": lit,
                         "text": ["The full moon's stone hums under your feet, and all five stones answer it.",
                                  "Water drains from the well with a long sigh, and steps show in its side."],
                         "stepText": ["The stone hums under your feet."],

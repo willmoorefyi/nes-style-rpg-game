@@ -29,12 +29,13 @@ materials:
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWFFFFFFFFFFFFFFWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWFFFFFFFFFFFFFFWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWW--------------WWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWW--------------WWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWW--------------WWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWW--------------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW--------------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW----WW-WWW----WWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWFF-FFFWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWFF-FFFWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWW------WWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWW------WWWWWWWWWWWWWWWWWWW
@@ -64,17 +65,17 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [15, 29]
-  vestibule: [22, 10]
-  hall: [21, 6]
-  cs05_anchor_bard: [21, 5]
+  arrival: [15, 30]
+  vestibule: [22, 11]
+  hall: [21, 7]
+  cs05_anchor_bard: [21, 6]
 objects:
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
   x: 15
-  y: 27
+  y: 28
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -82,146 +83,146 @@ objects:
   - [cs2_king_door_closed_0_0, cs2_king_door_closed_0_1]
   - [cs2_king_door_closed_1_0, cs2_king_door_closed_1_1]
   x: 21
-  y: 12
+  y: 13
   on_wall: true
 - type: deco
   parts:
   - [cs2_barrow_warden_statue_0_0]
   - [cs2_barrow_warden_statue_1_0]
   x: 19
-  y: 16
+  y: 17
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_barrow_warden_statue_0_0]
   - [cs2_barrow_warden_statue_1_0]
   x: 19
-  y: 20
+  y: 21
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_barrow_warden_statue_0_0]
   - [cs2_barrow_warden_statue_1_0]
   x: 19
-  y: 24
+  y: 25
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_barrow_warden_statue_0_0]
   - [cs2_barrow_warden_statue_1_0]
   x: 24
-  y: 16
+  y: 17
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_barrow_warden_statue_0_0]
   - [cs2_barrow_warden_statue_1_0]
   x: 24
-  y: 20
+  y: 21
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_barrow_warden_statue_0_0]
   - [cs2_barrow_warden_statue_1_0]
   x: 24
-  y: 24
+  y: 25
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_elven_sconce_cold_0_0]
   x: 17
-  y: 28
+  y: 29
   on_wall: true
 - type: deco
   parts:
   - [cs2_elven_sconce_cold_0_0]
   x: 27
-  y: 28
+  y: 29
   on_wall: true
 - type: deco
   parts:
   - [cs2_king_bier_0_0, cs2_king_bier_0_1]
   - [cs2_king_bier_1_0, cs2_king_bier_1_1]
   x: 20
-  y: 3
+  y: 4
   behind_rows: 0
 - type: deco
   parts:
   - [ar_brazier_tall_0_0]
   - [ar_brazier_tall_1_0]
   x: 16
-  y: 1
+  y: 2
   on_wall: true
 - type: deco
   parts:
   - [ar_brazier_tall_0_0]
   - [ar_brazier_tall_1_0]
   x: 27
-  y: 1
+  y: 2
   on_wall: true
 - type: deco
   parts:
   - [cs2_elven_sconce_lit_0_0]
   x: 18
-  y: 1
+  y: 2
   on_wall: true
 - type: deco
   parts:
   - [cs2_elven_sconce_lit_0_0]
   x: 25
-  y: 1
+  y: 2
   on_wall: true
 - type: deco
   parts:
   - [cs2_grave_goods_0_0]
   x: 16
-  y: 5
+  y: 6
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_elven_sarcophagus_0_0]
   - [cs2_elven_sarcophagus_1_0]
   x: 6
-  y: 22
+  y: 23
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_grave_goods_0_0]
   x: 9
-  y: 22
+  y: 23
   behind_rows: 0
 - type: deco
   parts:
   - [cs2_elven_sarcophagus_0_0]
   - [cs2_elven_sarcophagus_1_0]
   x: 33
-  y: 18
+  y: 19
   behind_rows: 0
 npcs:
 - id: cs05_chest_harpers_tomb
   sprite: chest
   x: 9
-  y: 25
+  y: 26
   chestFlag: CHEST_CS05_HARPERS_TOMB
   chestItem: tent
   dialog: [You found a Tent!]
 - id: cs05_chest_champions_tomb
   sprite: chest
   x: 36
-  y: 20
+  y: 21
   chestFlag: CHEST_CS05_CHAMPIONS_TOMB
   chestItem: short_sword
   dialog: [You found a Short Sword!]
 - id: cs05_chest_kings_hall
   sprite: chest
   x: 25
-  y: 3
+  y: 4
   chestFlag: CHEST_CS05_KINGS_HALL
   chestItem: iron_gauntlet
   dialog: [You found an Iron Gauntlet!]
 transitions:
-- {x: 15, y: 28, targetMap: elf-royal-barrow-b2, targetEntrance: from_b3}
-- {x: 16, y: 28, targetMap: elf-royal-barrow-b2, targetEntrance: from_b3}
+- {x: 15, y: 29, targetMap: elf-royal-barrow-b2, targetEntrance: from_b3}
+- {x: 16, y: 29, targetMap: elf-royal-barrow-b2, targetEntrance: from_b3}
 encounterChance: 8
 encounters:
 - groups:
@@ -253,12 +254,12 @@ dark:
   radius: 4
   radiusUnlit: 1
   rects:
-  - [0, 7, 43, 35]
-  - [0, 0, 14, 6]
-  - [29, 0, 43, 6]
+  - [0, 8, 43, 36]
+  - [0, 1, 14, 7]
+  - [29, 1, 43, 7]
 inspect:
 - x: 21
-  y: 13
+  y: 14
   text:
   - condition: CS05_KING_DOOR
     text: &id002 [The king's great door stands open.]
@@ -270,7 +271,7 @@ inspect:
   onText: &id003 ['The lamp shows a great door in the stone, carved with a tree whose roots curl into a crown.', 'You set your hands to it. The
       two leaves part. Pale blue fire burns beyond, round an empty bier.']
 - x: 22
-  y: 13
+  y: 14
   text:
   - condition: CS05_KING_DOOR
     text: *id002
@@ -281,13 +282,13 @@ inspect:
   once: true
   onText: *id003
 - x: 19
-  y: 13
+  y: 14
   text: ['A carving at eye height: a leaf, and over it a lamp.', The leaf's stem points along the wall.]
 - x: 22
-  y: 28
+  y: 29
   text: ['The processional runs north between its wardens, its runner worn pale by mourners'' feet.', At its head the wall is bare and very cold.]
 - x: 20
-  y: 3
+  y: 4
   text: &id010
   - condition: PRINCE_AWAKE
     text: ['The king''s bier is empty, its shroud of silver leaves torn on the floor.', 'Far above, the prince is awake. Perhaps the old king
@@ -295,124 +296,124 @@ inspect:
   - text: ['The king''s bier is empty, its shroud of silver leaves torn on the floor.', 'The bier is cold. Somewhere far above, the prince sleeps
         on.']
 - x: 21
-  y: 4
+  y: 5
   text: [A harp lies broken at the bier's foot., Someone once played the dirge here.]
 - x: 22
-  y: 9
+  y: 10
   text: [Two warden statues once flanked this arch. One lies shattered across the floor., Blue light falls through the arch from the hall beyond.]
 - x: 4
-  y: 21
+  y: 22
   text: ['A harper of the old court lies here, her harp laid on her breast.', Its strings have long since rotted.]
 - x: 31
-  y: 17
+  y: 18
   text: ['A champion of the first king''s guard, laid with his spear across his knees.', '"He held the gate at the king''s last battle."']
 - x: 19
-  y: 17
+  y: 18
   text: &id004 ['A moonstone warden leaning on a spear, its face worn away.', Its spear points to the floor at its feet.]
 - x: 19
-  y: 21
+  y: 22
   text: &id005 ['A moonstone warden leaning on a spear, its face worn away.', Its spear points to the floor at its feet.]
 - x: 19
-  y: 25
+  y: 26
   text: &id006 ['A moonstone warden leaning on a spear, its face worn away.', Its spear points to the floor at its feet.]
 - x: 24
-  y: 17
+  y: 18
   text: &id007 ['A moonstone warden leaning on a spear, its face worn away.', Its spear points to the floor at its feet.]
 - x: 24
-  y: 21
+  y: 22
   text: &id008 ['A moonstone warden leaning on a spear, its face worn away.', Its spear points to the floor at its feet.]
 - x: 24
-  y: 25
+  y: 26
   text: &id009 ['A moonstone warden leaning on a spear, its face worn away.', Its spear points to the floor at its feet.]
 - x: 17
-  y: 28
+  y: 29
   text: ['An elven wall lamp, its green glass dark.', It has not burned since the night the prince fell asleep.]
 - x: 27
-  y: 28
+  y: 29
   text: ['An elven wall lamp, its green glass dark.', It has not burned since the night the prince fell asleep.]
 - x: 16
-  y: 2
+  y: 3
   text: [A brazier burns on its iron stand., The heat of it warms your face.]
 - x: 27
-  y: 2
+  y: 3
   text: [A brazier burns on its iron stand., The heat of it warms your face.]
 - x: 18
-  y: 1
+  y: 2
   text: [An elven lamp burns on the wall with a still green flame., It gives no heat at all.]
 - x: 25
-  y: 1
+  y: 2
   text: [An elven lamp burns on the wall with a still green flame., It gives no heat at all.]
 - x: 16
-  y: 5
+  y: 6
   text: ['A small silver harp and two urns, left for the dead.', One string of the harp is still taut.]
 - x: 6
-  y: 23
+  y: 24
   text: &id011 ['A moonstone sarcophagus, its lid carved with leaves and a slim crown.', The name on it has been worn smooth by many hands.]
 - x: 9
-  y: 22
+  y: 23
   text: ['A small silver harp and two urns, left for the dead.', One string of the harp is still taut.]
 - x: 33
-  y: 19
+  y: 20
   text: &id012 ['A moonstone sarcophagus, its lid carved with leaves and a slim crown.', The name on it has been worn smooth by many hands.]
 - x: 19
-  y: 16
+  y: 17
   text: *id004
 - x: 19
-  y: 20
+  y: 21
   text: *id005
 - x: 19
-  y: 24
+  y: 25
   text: *id006
 - x: 24
-  y: 16
+  y: 17
   text: *id007
 - x: 24
-  y: 20
+  y: 21
   text: *id008
 - x: 24
-  y: 24
+  y: 25
   text: *id009
 - x: 21
-  y: 3
-  text: *id010
-- x: 20
   y: 4
   text: *id010
+- x: 20
+  y: 5
+  text: *id010
 - x: 6
-  y: 22
+  y: 23
   text: *id011
 - x: 33
-  y: 18
+  y: 19
   text: *id012
 patches:
 - id: cs05_king_door
   flag: CS05_KING_DOOR
   ground: '-'
   cells:
+  - [21, 14]
+  - [22, 14]
   - [21, 13]
   - [22, 13]
   - [21, 12]
   - [22, 12]
-  - [21, 11]
-  - [22, 11]
   objects:
   - type: deco
     parts:
     - [cs2_king_door_open_0_0, cs2_king_door_open_0_1]
     - [cs2_king_door_open_1_0, cs2_king_door_open_1_1]
     x: 21
-    y: 12
+    y: 13
     block: false
     behind_rows: 0
 scriptedEncounters:
 - x: 21
-  y: 8
+  y: 9
   enemyIds: [barrow_king, ghast, ghast]
   flag: CS05_BOSS
   isBoss: true
   message: The Barrow King rises before his empty bier!
 ambient:
-- {kind: flame, prop: brazier_tall, x: 16, y: 1, style: cyan}
-- {kind: flame, prop: brazier_tall, x: 27, y: 1, style: cyan}
-- {kind: flame, x: 18, y: 1, ox: 24, oy: 26, style: green, glow: 40}
-- {kind: flame, x: 25, y: 1, ox: 24, oy: 26, style: green, glow: 40}
+- {kind: flame, prop: brazier_tall, x: 16, y: 2, style: cyan}
+- {kind: flame, prop: brazier_tall, x: 27, y: 2, style: cyan}
+- {kind: flame, x: 18, y: 2, ox: 24, oy: 26, style: green, glow: 40}
+- {kind: flame, x: 25, y: 2, ox: 24, oy: 26, style: green, glow: 40}

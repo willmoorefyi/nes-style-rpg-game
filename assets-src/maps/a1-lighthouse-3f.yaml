@@ -17,7 +17,7 @@ materials:
     from: ar_temple_floor
     shade: 0.95
   rubble:
-    from: ar_temple_rubble
+    from: ar_temple_floor
     shade: 0.95
   in_wall_top:
     from: temple_wall_top
@@ -131,7 +131,7 @@ no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: a1_lighthouse}
 face_phase: band_top
-edge_blend: {ground2: _, kerb: false, soft: false}
+edge_blend: {ground2: _, kerb: false, soft: false, rubble: cs2t_barrow_rubble}
 inspect:
 - x: 17
   y: 14

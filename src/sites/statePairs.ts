@@ -26,7 +26,7 @@ export interface SourceMap {
   objects?: SourceObject[];
   inspect?: Array<{ x: number; y: number; setFlag?: string; clearFlag?: string; toggleFlag?: string }>;
   sequences?: Array<{ id: string; cells: [number, number][]; flag: string }>;
-  patches?: Array<{ id: string; flag: string; cells: [number, number][]; objects?: SourceObject[] }>;
+  patches?: Array<{ id: string; flag: string; cells: [number, number][]; ground?: string; objects?: SourceObject[] }>;
   ambient?: Array<{ kind: string; x: number; y: number; requiredFlag?: string }>;
 }
 
@@ -55,11 +55,18 @@ function drawn(o: SourceObject): Cells {
 const near = (a: Cells, b: Cells, d: number): boolean =>
   a.some(([x, y]) => b.some(([u, v]) => Math.max(Math.abs(x - u), Math.abs(y - v)) <= d));
 
-/** The on art for a prop at `cells` on `flag`: a patch object on that flag on or beside the cells. */
+/**
+ * The on art for a prop at `cells` on `flag`: a patch object on that flag on or beside the cells, or (CS-2 fix2, L22)
+ * the passage itself, when a patch on that flag turns the prop's cells to floor (an opened secret door is a carved
+ * passage with nothing left in it).
+ */
 function onArt(src: SourceMap, flag: string, cells: Cells): string | null {
   for (const p of src.patches ?? []) {
     if (p.flag !== flag) continue;
     for (const o of p.objects ?? []) if (near(drawn(o), cells, 1)) return partKind(o);
+  }
+  for (const p of src.patches ?? []) {
+    if (p.flag === flag && '-_+%='.includes(p.ground ?? '') && near(p.cells, cells, 0)) return 'passage';
   }
   return null;
 }

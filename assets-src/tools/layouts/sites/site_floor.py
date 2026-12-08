@@ -15,14 +15,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from common import Room  # noqa: E402
-from sites import site_rules as RULES  # noqa: E402
+from sites import site_rules as RULES
+from sites import site_walls as WALLS  # noqa: E402
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
 # CS-1L (lesson L10): the materials of each place type (site_places.json lists what each type may use; sites.yaml
 # names every map's type; siteMaterials.test.ts). Every ground a site floor draws (- _ + % W F) has its entry.
 CRYPT = {"floor_stone": {"from": "ar_temple_floor_cool", "shade": 1.1},
-         "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.1},
+         "rubble": {"from": "ar_temple_floor_cool", "shade": 1.1},          # L21: the floor, E7 lays the rubble
          "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
          "in_wall_face": {"from": "temple_wall_face", "shade": 0.95},
          "floor": {"from": "cobble", "shade": 0.6}, "carpet": {"from": "ar_temple_floor_cool", "shade": 0.85}}
@@ -33,7 +34,7 @@ CAVE = {"floor_stone": {"from": "cs2t_sea_cave_floor"}, "rubble": {"from": "cs2t
         "floor": {"from": "cs2t_sea_cave_ground2"}, "carpet": {"from": "cs2t_sea_cave_floor", "shade": 0.6},
         "water": {"from": "cs2t_sea_cave_water"}}
 # a signal tower: warm dressed flags (not the crypt's cold slate), tarred stone walls, a lighter raised dais (`+`)
-TOWER = {"floor_stone": {"from": "ar_temple_floor", "shade": 0.95}, "rubble": {"from": "ar_temple_rubble", "shade": 0.95},
+TOWER = {"floor_stone": {"from": "ar_temple_floor", "shade": 0.95}, "rubble": {"from": "ar_temple_floor", "shade": 0.95},
          "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
          "in_wall_face": {"from": "temple_wall_face", "hue": 20, "sat": 0.6, "shade": 0.8},
          "floor": {"from": "ar_wood_floor", "shade": 0.8}, "carpet": {"from": "ar_temple_floor", "shade": 1.15}}
@@ -63,7 +64,7 @@ def art(piece: str, w: int = 1, h: int = 1, pack: str = "cs1") -> list[list[str]
 # CS-1 fix: a ruined town house (Rotting Row's ground floor): the interior kit's wood floor and plaster walls, rotted
 HOUSE_KITS = ["interior", "town", "castle", "temple"]
 HOUSE = {"floor": {"from": "floor", "shade": 0.72, "sat": 0.7}, "in_wall_face": {"from": "in_wall_face", "shade": 0.75, "sat": 0.8},
-         "in_wall_top": {"from": "in_wall_top", "shade": 0.6}, "rubble": {"from": "ar_temple_rubble", "shade": 0.85},
+         "in_wall_top": {"from": "in_wall_top", "shade": 0.6}, "rubble": {"from": "floor", "shade": 0.72, "sat": 0.7},
          "floor_stone": {"from": "ar_dirt", "shade": 0.75}, "carpet": {"from": "carpet", "shade": 0.5, "sat": 0.6}}
 # CS-2: the ELF place types on the CS-2 pack's textures (gen/approved/town/cs2_sites `materials`, cs2_art_cut.py: the
 # user-approved Bedrock textures, one file each, swappable); the rubble and the wall tops stay tinted AR materials
@@ -201,11 +202,19 @@ class SiteFloor(Room):
                     backdrop: str = "temple", extra: dict | None = None, music: str = "dungeon"):
         """`table`: the floor's five rows (None: a quiet map, chance 0). `roots`: the entrances (names or cells) the
         compiler's reachability check also starts from (areas behind levers and drops; the solver proves them)."""
+        RULES.fix_faces(self.g)                                                  # CS-2 fix: L17
+        extra = dict(extra or {})
+        if (k := WALLS.top_deficit(self.g)):                                     # CS-2 fix2: L23
+            WALLS.pad_top(self, k, entrances, extra)
+            roots = [[r[0], r[1] + k] if isinstance(r, list) else r for r in roots or []] or None
+            print(f"{self.id}: {k} wall row(s) added on top (L23); every place moved down {k}")
         quiet = {"encounterChance": CHANCE if table else 0, **({"encounters": table} if table else {}),
                  "battleBackgrounds": {"default": backdrop},
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
-        doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": EDGES[self.place], **(extra or {})}   # L18, L19
-        RULES.fix_faces(self.g)                                                  # CS-2 fix: L17
+        doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": EDGES[self.place], **extra}   # L18, L19
+        bad = WALLS.thicken(self, entrances)                                     # CS-2 fix2: L23, L25
+        if bad:
+            raise SystemExit(f"{self.id}: walls too thin to hold a 2-row face, and no free row to grow into: {bad}")
         self.patches = [p for p in self.patches if not p["id"].endswith("_face")]
         RULES.poses(self.objects + [o for p in self.patches for o in p.get("objects") or []], self.id)   # L14
         RULES.solid_states(self.objects, self.patches)                           # L15

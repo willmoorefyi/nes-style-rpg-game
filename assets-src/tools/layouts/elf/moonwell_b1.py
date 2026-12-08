@@ -30,23 +30,25 @@ def build() -> SiteFloor:
     f = SiteFloor(N, "elf-moonwell-b1", "The Moonwell Circle B1", W, H, script="elf/moonwell_b1.py", place="well_cave",
                   exit_to=(OUT, "elf_moonwell"))
     g = f.g
-    for r in ((14, 4, 20, 7), (21, 6, 27, 6), (28, 4, 33, 9), (8, 6, 12, 10), (13, 9, 18, 9), (16, 8, 17, 8), (17, 10, 18, 14),
-              (12, 12, 16, 13), (5, 15, 31, 25)):
+    # CS-2 fix2 (L23, L25): every wall between two floors is three rows (a wall top over a 2-row face) and no wall top
+    # stands loose in a floor: the shaft room reaches down to the ledge cave's door, one passage drops to the lake
+    for r in ((14, 4, 20, 8), (21, 6, 27, 6), (28, 4, 33, 9), (8, 6, 12, 10), (13, 8, 13, 8), (17, 9, 18, 14),
+              (5, 15, 31, 25)):
         g.carve(*r, "-")
     g.rect(5, 17, 31, 25, "≈")                                # the still lake
     for x0, y0, x1, y1 in ((12, 19, 23, 24), (11, 21, 11, 23), (24, 20, 24, 22)):
         g.rect(x0, y0, x1, y1, "-")                           # the island
     g.rect(16, 17, 16, 18, "_")                               # the stepping stones
-    for x, y in ((5, 15), (5, 16), (31, 15), (30, 16), (31, 16), (5, 25), (31, 25), (14, 7), (33, 4), (8, 10)):
-        g.set(x, y, "W")
-    for x, y in ((29, 8), (9, 9), (20, 15), (13, 13)):
+    for x, y in ((5, 25), (31, 25)):
+        g.set(x, y, "W")                                      # the lake's rocky ends (in the water, under the wall)
+    for x, y in ((29, 8), (9, 9), (20, 15)):
         g.set(x, y, "%")
     g.faces(2)
     f.stairs_up(16, 2, "elf-moonwell", "well")
     f.deco(cs2("moon_pool", 2, 2), 17, 21)
     for x, y in ((30, 5), (6, 16), (26, 16), (15, 6)):
         place(f, "crystal_cluster", x, y)
-    for x, y in ((33, 6), (9, 6)):
+    for x, y in ((33, 6), (9, 6), (5, 15), (31, 15)):         # the lake hall's corner rocks are stalagmites (L25)
         place(f, "stalagmite", x, y)
     for x, y in ((12, 22), (22, 20)):
         place(f, "mushrooms_glow", x, y)

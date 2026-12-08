@@ -76,9 +76,16 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
       if (!Array.isArray(o.cells) || o.cells.length === 0) throw new ValidationError(`${path}.cells: expected [[x, y], ...]`);
       o.cells.forEach((c: unknown, j) => cell(`${path}.cells[${j}]`, c, width, height));
       for (const k of ['text', 'stepText', 'resetText']) if (o[k] !== undefined) strings(`${path}.${k}`, o[k]);
+      if (o.stepFlags !== undefined) {                         // CS-2 fix2 (L26): one display flag per cell
+        strings(`${path}.stepFlags`, o.stepFlags);
+        if ((o.stepFlags as string[]).length !== o.cells.length) {
+          throw new ValidationError(`${path}.stepFlags: expected one flag per cell (${o.cells.length})`);
+        }
+      }
     });
   }
   if (data.dark !== undefined) darkField(object('MapData.dark', data.dark), width, height);
+  if (data.water !== undefined) waterField(object('MapData.water', data.water), width, height);
   (Array.isArray(data.npcs) ? data.npcs : []).forEach((n: unknown, i) => {
     const o = object(`MapData.npcs[${i}]`, n);
     if (o.chestGold === undefined) return;
@@ -88,6 +95,22 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
     }
   });
   (Array.isArray(data.inspect) ? data.inspect : []).forEach((c: unknown, i) => inspectFields(`MapData.inspect[${i}]`, object(`MapData.inspect[${i}]`, c)));
+}
+
+/** CS-2 fix2 (L28): the compiled water effect: runs [y, x0, x1] on the map, two 15-bit colours. */
+function waterField(o: Record<string, unknown>, width: number, height: number): void {
+  if (!Array.isArray(o.rows) || !o.rows.length) throw new ValidationError('MapData.water.rows: expected [[y, x0, x1], ...]');
+  o.rows.forEach((r: unknown, i) => {
+    if (!Array.isArray(r) || r.length !== 3 || !r.every(isInt) || r[0] < 0 || r[0] >= height || r[1] < 0 || r[1] > r[2] || r[2] >= width) {
+      throw new ValidationError(`MapData.water.rows[${i}]: expected [y, x0, x1] on the ${width}x${height} map`);
+    }
+  });
+  for (const k of ['ripple', 'glint']) {
+    const v = o[k];
+    if (!isInt(v) || v < 0 || v > 0xffffff || ((v >> 16) & 7) !== ((v >> 21) & 7) || ((v >> 8) & 7) !== ((v >> 13) & 7) || (v & 7) !== ((v >> 5) & 7)) {
+      throw new ValidationError(`MapData.water.${k}: expected a 15-bit colour 0xRRGGBB`);
+    }
+  }
 }
 
 /** D-CS18: the site-only fields a map carries (empty for a map without them). */
@@ -146,6 +169,9 @@ function site(path: string, v: unknown, nums: Set<number>): SiteData {
   const bad = flags.filter((f) => SITE_FLAG.test(f) && !own(f));
   if (bad.length) throw new ValidationError(`${path}: another site's flags ${bad.join(', ')} (D-CS21)`);
   if (!isInt(o.chests) || o.chests < 0) throw new ValidationError(`${path}.chests: expected a count`);
+  if (o.bossLevel !== undefined && (!isInt(o.bossLevel) || o.bossLevel < 1 || o.bossLevel > 99)) {
+    throw new ValidationError(`${path}.bossLevel: expected a level 1-99`);
+  }
   for (const [j, c] of (Array.isArray(o.clues) ? o.clues : o.clues === undefined ? [] : [null]).entries()) {
     const co = object(`${path}.clues[${j}]`, c);
     if (typeof co.map !== 'string' || typeof co.says !== 'string' || (typeof co.npc === 'string') === (typeof co.near === 'string')) {

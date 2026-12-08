@@ -923,6 +923,15 @@ end-of-pass findings report.
   ceiling rims, face ends); a secret door is a seam on the real wall
   (`gen/cs2_art_sheets.SECRET`). `sites:walk` also diffs every flag-driven prop on screen when its flag is set.
   Test: `tests/data/siteCraft.test.ts`.
+- **Construction rules, round 3 (CS-2 fix2, lessons L21-L29).** `SiteFloor.write_floor` also runs
+  `layouts/sites/site_walls.py`: every wall over a floor is a wall top over a 2-row face (no 1-row face, no loose wall
+  top: thin stacks grow up, else down; `pad_top` adds wall rows over top rooms; a stack that cannot grow stops the
+  build). A wall prop belongs to one face (reached only from below its foot); a rubble cell is its floor plus an E7
+  decal; an opened secret door is a bare carved passage; no transition without art or a cue (the Gloam's gaolers'
+  chute replaced the gallery jump). A sequence's `stepFlags` light each stone as it is stepped (display only); site
+  water shimmers (`MapData.water`, written by the compiler, `src/scenes/exploration/water/`); `sites.yaml` `bossLevel`
+  must suit the door's walk from Cornelia (`tests/sites/siteDistance.test.ts`). Tests: `tests/data/siteCraft2.test.ts`,
+  `tests/scenes/exploration/water.test.ts`; `sites:walk` diffs the game's own flags and counts the steps lit.
 - **Boss looks.** A site boss reads above its escorts (user ruling 2026-12-06, CS-L47): at least about 1.15x its
   base's scale and 10 % taller on screen than its tallest escort, not a fixed 1.2x (`siteBossLook.test.ts`).
 - **Wave results.** CS-1 (A1, sites 1-4): 11 maps, 24 chests; land 33,017; see the plan's implementation log.

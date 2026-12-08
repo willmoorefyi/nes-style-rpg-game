@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from barrow_common import GLYPH, N, dark, sconce, seam  # noqa: E402
+from barrow_common import GLYPH, niche, N, dark, sconce, seam  # noqa: E402
 from cs_elf_common import BARROW_B2, SiteFloor, chest, cs2, place, table_lines  # noqa: E402
 
 NOTE = ("Concept: the Hall of Sleepers, where Elfheim's honoured dead lie on moonstone biers under shrouds of silver "
@@ -48,7 +48,7 @@ def build() -> SiteFloor:
         for x in range(10, 32, 3):
             f.deco(cs2("elven_bier", 1, 2), x, y)
     for x in (15, 19, 30):
-        f.wall(cs2("grave_niches", 1, 2), x, 12)
+        niche(f, x, 12)
     for x in (17, 22):
         sconce(f, x, 13, False)
     f.look(20, 13, "The names of the sleepers are cut along the wall in a long silver line.",
@@ -65,7 +65,7 @@ def build() -> SiteFloor:
            "Scratches on the floor run toward the hall, as if something was dragged.")
     # the low gallery south of the hall (open): more niches, the bones of those who had no bier
     for x in (12, 16, 24, 28):
-        f.wall(cs2("grave_niches", 1, 2), x, 27)
+        niche(f, x, 27)
     for x, y in ((11, 32), (22, 31), (29, 30)):
         place(f, "bone_pile", x, y)
     f.look(18, 28, "A low gallery of niches for the barrow's servants and guards.",

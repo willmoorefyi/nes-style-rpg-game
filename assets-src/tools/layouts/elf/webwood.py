@@ -54,7 +54,7 @@ def build() -> SiteFloor:
     f = SiteFloor(N, "elf-webwood", "Webwood", W, H, script="elf/webwood.py", place="thicket",
                   exit_to=(OUT, "elf_webwood"))
     g = f.g
-    for r in ((4, 5, 10, 8), (11, 6, 11, 6), (13, 5, 36, 8), (38, 5, 50, 8), (23, 9, 27, 9), (25, 10, 25, 10), (23, 3, 24, 3),
+    for r in ((4, 5, 10, 8), (11, 6, 11, 6), (13, 5, 36, 8), (38, 5, 50, 8), (25, 9, 25, 10), (23, 3, 24, 3),
               (10, 15, 22, 16), (5, 16, 15, 20), (32, 22, 40, 27), (14, 28, 22, 34), (30, 36, 40, 40)):
         g.carve(*r, "-")
     for r in ((24, 12, 26, 12), (23, 13, 27, 21), (24, 22, 31, 25), (28, 26, 31, 33), (23, 28, 28, 30),
@@ -113,8 +113,10 @@ def build() -> SiteFloor:
     f.look(12, 17, "Cut into the tent pole: a tally of days, eleven marks, then nothing.",
            "A woodcutter's tent, its flap stitched to the ground with web.")
     # the board by the track web (the hint), the scorched stump in the clearing, cocoons and bones
-    f.deco(cs2("woodcutters_board", 1, 2), 27, 12, on_wall=True)
-    f.look(27, 13, "A woodcutters' board, half webbed over. An arrow points west: CAMP.",
+    f.deco(cs2("woodcutters_board", 1, 2), 21, 13, on_wall=True)   # CS-2 fix2 (L24): on the track's own west wall
+    f.look(24, 11, "The track ends in a wall of web, thick as felt.",                 # CS-2 fix2: the web's hint
+           "Charred strands cling at its edges, where someone once tried a torch.")
+    f.look(21, 14, "A woodcutters' board, half webbed over. An arrow points west: CAMP.",
            "Under it, in a hurried hand: KEEP A TORCH LIT.")
     f.deco(cs2("cold_campfire"), 28, 7)
     f.look(28, 7, "A stump burned black. Torch ends lie round it in a ring.", "The woodcutters made their stand here.")

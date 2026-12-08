@@ -55,6 +55,9 @@ export type SequenceProgress = ReadonlyMap<string, number>;
 export interface SequenceStep {
   progress: Map<string, number>;
   setFlags: string[];
+  /** CS-2 fix2 (L26): the display flags of the sequences' progress, to set and to clear (drawing only). */
+  showFlags: string[];
+  hideFlags: string[];
   /** The `text` of each sequence this step completes. */
   lines: string[];
 }
@@ -68,13 +71,15 @@ export interface SequenceStep {
  */
 export function sequenceStep(map: Pick<MapData, 'sequences'>, progress: SequenceProgress, cell: Cell,
   flags: ReadonlySet<string>): SequenceStep {
-  const out: SequenceStep = { progress: new Map(progress), setFlags: [], lines: [] };
+  const out: SequenceStep = { progress: new Map(progress), setFlags: [], showFlags: [], hideFlags: [], lines: [] };
   for (const s of map.sequences ?? []) {
     if (flags.has(s.flag)) continue;
     const i = s.cells.findIndex(([x, y]) => x === cell.x && y === cell.y);
     if (i < 0) continue;
     const at = out.progress.get(s.id) ?? 0;
     const next = i === at ? at + 1 : (i === 0 ? 1 : 0);
+    const shown = next >= s.cells.length ? s.cells.length : next;
+    (s.stepFlags ?? []).forEach((f, k) => (k < shown ? out.showFlags : out.hideFlags).push(f));
     if (next >= s.cells.length) {
       out.progress.set(s.id, 0);
       out.setFlags.push(s.flag);

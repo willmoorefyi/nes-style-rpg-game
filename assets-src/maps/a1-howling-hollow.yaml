@@ -36,7 +36,7 @@ ground: |
   WWWWWWWWWWWWWWWW-%--------------WW-%---------WWW
   WWWWWWWWWWWWWWWW----------------WW-----------WWW
   WWWWWWWWWWWWWWWW----------------FF-----------WWW
-  WWWWWWWWWWWWWWWW---+--------+---FF-----------WWW
+  WWWWWWWWWWWWWWWW----------------FF-----------WWW
   WWWWWWWWWWWWWWWW-----------------------------WWW
   WWWWWWWWWWWWWWWW----------------WW-----------WWW
   WWWWWWWWWWWWWWWW----------------WW-----------WWW
@@ -48,7 +48,7 @@ ground: |
   WWWFFFFFFFFFFFWW----------------WWWWWWWWWWWWWWWW
   WWWFFFFFFFFFFFWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
   WWW-----------WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
-  WWW-+---------WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
+  WWW-----------WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
   WWW---------%-WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
   WWW-----------WWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWW
   WWW-----------WWFFFFFFF--FFFFFFFWWWWWWWWWWWWWWWW
@@ -67,6 +67,20 @@ entrances:
   arrival: [23, 34]
   ledge: [38, 6]
 objects:
+- type: deco
+  parts:
+  - [cs2_shaft_small_0_0]
+  x: 19
+  y: 9
+  walkable_rows: [0]
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs2_shaft_small_0_0]
+  x: 28
+  y: 9
+  walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
@@ -157,7 +171,6 @@ transitions:
 - {x: 24, y: 35, targetMap: overworld, targetEntrance: a1_hollow}
 - {x: 19, y: 9, targetMap: a1-howling-hollow-b1, targetEntrance: drop_west}
 - {x: 28, y: 9, targetMap: a1-howling-hollow-b1, targetEntrance: drop_east}
-- {x: 4, y: 21, targetMap: a1-howling-hollow, targetEntrance: arrival}
 encounterChance: 8
 encounters:
 - groups:
@@ -193,7 +206,7 @@ inspect:
       not climb back out this way.]
 - x: 3
   y: 21
-  text: ['A fox run, worn smooth, tunnels away under the roots.', It seems to curl back toward the den mouth.]
+  text: ['A fox run, worn smooth, tunnels away under the roots.', It is far too narrow for you to follow.]
 - x: 23
   y: 25
   text: ['Claw marks score the earth walls, higher than a man can reach.', Whatever leads this pack is no common wolf.]

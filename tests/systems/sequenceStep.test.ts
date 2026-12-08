@@ -43,4 +43,20 @@ describe('sequenceStep (M3)', () => {
     expect(sequenceStep(seq, two.progress, { x: 1, y: 1 }, none).lines).toEqual(['Silent.', 'Hum.']);
     expect(sequenceStep({ sequences: [{ ...moon, text: ['Done.'] }] }, two.progress, { x: 3, y: 1 }, none).lines).toEqual(['Done.']);
   });
+
+  it('CS-2 fix2 (L26): the step flags show the progress, one lit per correct step, none after a reset, all once solved', () => {
+    const lit: MapSequence = { ...stones, stepFlags: ['S0', 'S1', 'S2'] };
+    const seq = { sequences: [lit] };
+    const one = sequenceStep(seq, new Map(), { x: 1, y: 1 }, none);
+    expect([one.showFlags, one.hideFlags]).toEqual([['S0'], ['S1', 'S2']]);
+    const two = sequenceStep(seq, one.progress, { x: 2, y: 1 }, none);
+    expect(two.showFlags).toEqual(['S0', 'S1']);
+    const reset = sequenceStep(seq, two.progress, { x: 3, y: 2 }, none);     // outside: nothing changes
+    expect(reset.showFlags).toEqual([]);
+    const wrong = sequenceStep(seq, two.progress, { x: 2, y: 1 }, none);
+    expect([wrong.showFlags, wrong.hideFlags]).toEqual([[], ['S0', 'S1', 'S2']]);
+    const done = sequenceStep(seq, two.progress, { x: 3, y: 1 }, none);
+    expect([done.setFlags, done.showFlags]).toEqual([['CS06_STONES'], ['S0', 'S1', 'S2']]);
+    expect(one.setFlags).toEqual([]);                              // display only: the solver's flags never change
+  });
 });
