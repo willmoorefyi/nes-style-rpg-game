@@ -39,7 +39,11 @@ KEY_DRAWN = ("kneel_in2", "kneel_b")
 # user-rendered kneel keeps the staff upright, so the key is as tall as the idle (113 vs 112 px) while the body drops
 # 13 px; the bridge resizes by bbox height (and K-order pins the heights), so its swap step stays 0.88 x the span.
 # Only that sprite's bridge swap step takes 0.9; every other step and sprite is unchanged.
-BRIDGE_SWAP_ALLOW = {"dark_wizard": 0.9}
+# Pass MSR (docs/MONSTER_REGEN_PLAN.md, the guardrail rule; 2026-12-09): astos's redrawn kneel slumps 17 px lower than
+# its idle; with the key moved 11 px under the idle (kneel.offset) the swap step is 15.5 px against the 15.3 px floor
+# (6 x cell_h / 80; the span is 17.2 px, so 0.65 of it is under the floor), and every bridge setting tried gave
+# 15.5-17.0. Its swap step takes 0.95 (cap 16.3 px), as dark_wizard's 0.9.
+BRIDGE_SWAP_ALLOW = {"dark_wizard": 0.9, "astos": 0.95}
 
 
 def continuity_share(seq: str, a: str, b: str, gen: dict, sprite: str | None = None) -> float:

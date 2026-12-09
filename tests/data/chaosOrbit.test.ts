@@ -21,25 +21,29 @@ const atlas = JSON.parse(readFileSync(join(root, 'assets/sprites/monsters-ai.jso
 const chaos = atlas.sheets.chaos;
 const rig = parse(readFileSync(join(root, 'assets-src/gen/anim/monsters/chaos.yaml'), 'utf-8')) as
   { orbit?: { steps: number; centre: [number, number]; rx: number; ry: number; parts: Record<string, { r: number }> } };
+/** Pass MSR (docs/MONSTER_REGEN_PLAN.md K6): the redrawn Sovereign's idle key starts at row 24 (was 6), its orbit on
+ *  the drawn rig (gen/monster_drawn_orbit.py). */
+const IDLE_TOP = 24;
 const enemy = (parse(readFileSync(join(root, 'assets/data/enemies.yaml'), 'utf-8')) as { id: string; size?: EnemySizeClass }[])
   .find((e) => e.id === 'chaos');
 
 describe('EF-D chaos idle orbit', () => {
-  it('the rig orbits 16 steps on an ellipse inside the cell and below the idle key\'s opaque top (row 6)', () => {
+  it('the rig orbits 16 steps on an ellipse inside the cell and below the idle key\'s opaque top (row 24 since MSR)', () => {
     const o = rig.orbit!;
     expect(o.steps).toBe(16);
     expect(o.steps).toBeLessThanOrEqual(ORBIT_MAX);
     const r = Math.max(...Object.values(o.parts).map((p) => p.r));
-    expect(o.centre[1] - o.ry - r).toBeGreaterThanOrEqual(6);
+    expect(o.centre[1] - o.ry - r).toBeGreaterThanOrEqual(IDLE_TOP - 2);   // the circles' bound (the pale mask is colour-limited); its drawn px never above the top (monster_orbit refuses that)
     expect(o.centre[0] - o.rx - r).toBeGreaterThan(0);
     expect(o.centre[0] + o.rx + r).toBeLessThan(chaos.cell[0] - 1);
   });
 
   it('chaos keeps its travelTop, idle box, home and the titan layout class (scale 3 boss)', () => {
-    expect(chaos.travelTop).toBe(6);
-    expect(chaos.idleBox).toEqual([8, 6, 191, 192]);
-    expect(chaos.homeX).toEqual([8, 191]);
-    expect(chaos.lungeRight).toBe(192);
+    // MSR: the redrawn sheet's anchors (re-measured; were 6, [8, 6, 191, 192], [8, 191], 192)
+    expect(chaos.travelTop).toBe(15);
+    expect(chaos.idleBox).toEqual([20, IDLE_TOP, 179, 192]);
+    expect(chaos.homeX).toEqual([16, 179]);
+    expect(chaos.lungeRight).toBe(197);
     expect(enemy?.size).toBe('boss');
     expect(layoutSizeOfArt(enemy?.size, { ...chaos, scale: chaos.scale ?? atlas.scale })).toBe('titan');
   });

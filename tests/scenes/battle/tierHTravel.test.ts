@@ -82,7 +82,10 @@ describe('EF-H amendment A: the tall-frame user sheets at scale 2 (fire_hydra; b
   it.each(['fire_hydra', 'blue_dragon', 'green_dragon', 'white_dragon', 'dragon_zombie', 'evil_eye'])(
     '%s alone and two of it: whole-px positions, screen scale 2, every frame under the clear line', (id) => {
       const f = atlasFrames(id)!;
-      expect([enemyById(id).size, atlas.sheets[id].scale, f.scale, f.cell[1]]).toEqual(['huge', 2, 2, 200]);
+      // pass MSR L10 / L23: fire_hydra and the three dragons are cropped to their art; dragon_zombie and evil_eye keep
+      // the user tall frame
+      const rows: Record<string, number> = { fire_hydra: 142, blue_dragon: 152, green_dragon: 161, white_dragon: 154 };
+      expect([enemyById(id).size, atlas.sheets[id].scale, f.scale, f.cell[1]]).toEqual(['huge', 2, 2, rows[id] ?? 200]);
       for (const layout of [[huge(id)], [huge(id), huge(id)]]) {
         const b = battle(layout);
         const screen = b.sprites.map((s) => (s.scale.x * f.scale) / f.artScale);

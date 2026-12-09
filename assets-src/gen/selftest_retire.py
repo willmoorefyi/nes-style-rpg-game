@@ -29,6 +29,7 @@ ROOT = HERE.parent.parent
 # the pass-V ids (budget.json only_ids; dragon is the orchestrator's V3 addition)
 REDESIGNED = ("crazy_horse", "piscodemon", "black_knight", "guardian", "vampire", "hollow_seraph", "chaos", "dragon")
 SEED = "goblin"                          # the fixture sprite foo is a byte copy of it (sheet, rig, lock)
+SEED_ARCHIVE = "goblin_v1"               # pass MSR (plan L14): the pre-MSR goblin (a Gemini sheet + joint rig) is the seed
 
 
 def _refused(fn: Callable[[], object], *words: str) -> bool:
@@ -60,16 +61,16 @@ def make_fixture(gen: Path) -> None:
     (gen / "approved" / "foo").mkdir(parents=True)
     (gen / "anim" / "monsters").mkdir(parents=True)
     (gen / "cache").mkdir()
-    src = HERE / "approved" / SEED
+    src = HERE / "approved" / "_retired" / SEED_ARCHIVE
     for p in sorted(src.glob("monster_*.png")):
         shutil.copy2(p, gen / "approved" / "foo" / p.name)
         meta = json.loads(p.with_suffix(".json").read_text())
         (gen / "approved" / "foo" / f"{p.stem}.json").write_text(json.dumps({**meta, "character": "foo"}, indent=2) + "\n")
     if (src / "kneel.png").exists():      # pass KT: the seed rig's `kneel: {source: ai}` reads approved/<id>/kneel.png
         shutil.copy2(src / "kneel.png", gen / "approved" / "foo" / "kneel.png")
-    rig = (HERE / "anim" / "monsters" / f"{SEED}.yaml").read_text()
+    rig = (HERE / "anim" / "monsters" / "_retired" / f"{SEED_ARCHIVE}.yaml").read_text()
     (gen / "anim" / "monsters" / "foo.yaml").write_text(re.sub(r"^sprite: \S+$", "sprite: foo", rig, count=1, flags=re.M))
-    shutil.copy2(HERE / "anim" / "monsters" / f"{SEED}.lock.json", gen / "anim" / "monsters" / "foo.lock.json")
+    shutil.copy2(HERE / "anim" / "monsters" / "_retired" / f"{SEED_ARCHIVE}.lock.json", gen / "anim" / "monsters" / "foo.lock.json")
     block = RT.entry_block((HERE / "monsters.yaml").read_text(), SEED)
     (gen / "monsters.yaml").write_text("# fixture\n" + block.replace(f"- id: {SEED}", "- id: foo", 1)
                                        + "- id: other\n  size: small\n  prompt: x\n")
@@ -366,10 +367,16 @@ def _real_tree(check) -> None:
     from gen.selftest_passv import ONLY_IDS
     tree = RT.Tree()
     check(list(REDESIGNED) == ONLY_IDS, f"real tree: REDESIGNED is pass V's only_ids ({REDESIGNED})")
+    def keyed(d: Path) -> list[Path]:                     # pass KA: kneel.json records gemini_cache_keys instead
+        return [j for j in sorted(d.glob("*.json")) if "cache_key" in json.loads(j.read_text())]
+
+    def pass_v_jsons(sid: str) -> list[Path]:
+        # pass MSR: a redrawn id's approved sheets are user renders (no cache key); pass V's sheets are its newest
+        # archive that records cache keys
+        own = keyed(HERE / "approved" / sid)
+        return own or next((k for a in reversed(RT.archives_of(tree, sid)) if (k := keyed(a))), [])
     keys = [HERE / "cache" / f"{json.loads(j.read_text())['cache_key']}.{e}"
-            for i in REDESIGNED for j in sorted((HERE / "approved" / i).glob("*.json"))
-            if "cache_key" in json.loads(j.read_text())    # pass KA: kneel.json records gemini_cache_keys instead
-            for e in ("png", "json")]
+            for i in REDESIGNED for j in pass_v_jsons(i) for e in ("png", "json")]
     check(bool(keys) and _tracked(keys), f"real tree: the cache files of the {len(REDESIGNED)} redesigned ids' approved sheets are "
                                          f"git-tracked ({len(keys)} files)")
     done = []

@@ -1,36 +1,37 @@
 {
   "character": "bloodbones",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "cbf96cb703dfb59c",
-    "skel": "a211177b48aa8eca",
-    "ref": "24d9a05433527e41"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/bloodbones/msr_2026-12-09.png",
+      "sha256": "c9494f68f8e9ae613ebb655f1fbbd7f71cbe815dad92d14a9d0786e47e40d8cd",
+      "job": "msr-bloodbones-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#bloodbones",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-bloodbones-fix1",
+    "refs": {
+      "1_this_monster.png": "9ffc930f2490f9070ef7284867091ca9f6174ef4a67f53a2b8a594d2452ea31b",
+      "2_layout_guide.png": "26543244f91066e5a55af21b27a82bc0819740d077f82f7494b2abdc5232ab1d",
+      "prompt.txt": "cc232a7c48fad996a87057abe34188d5bd230a6e07a5f5bc9228efa2da3da513"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    80,
+    94,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "j0": "FAIL A-grey, A-hist, A-adj",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "7611d9150244c8d5691c2bbf"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

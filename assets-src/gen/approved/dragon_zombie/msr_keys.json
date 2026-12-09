@@ -1,0 +1,88 @@
+{
+  "character": "dragon_zombie",
+  "sheet": "msr_keys",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "add",
+  "sources": [
+    {
+      "file": "user_art/dragon_zombie/msr_2026-12-09.png",
+      "sha256": "eabcb519bb7ab537234967cc5bbb684117120e4da33b33d0c34dff0ca52fb446",
+      "job": "msr-dragon-zombie"
+    },
+    {
+      "file": "user_art/dragon_zombie/msr_2026-12-09_b.png",
+      "sha256": "a9a6c463f13bdbf9195e24290e5769d4120eeb95ba84671d3961ff4327a6c758",
+      "job": "msr-dragon-zombie-b"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#dragon_zombie",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "7e8d217399b78364b7d2a142076b7586521ba36025568a35a847e65c7de03494",
+      "2_layout_guide.png": "089db3ef15f10da6140170ff9e7e9dfbe49414836efde1581ef7db3dabc5015c",
+      "prompt.txt": "15de50fbe8b9f9b7939951403d2180d8286004eecfde88497c32f779c2b480b5"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-dragon-zombie",
+    "refs": {
+      "1_this_monster.png": "7e8d217399b78364b7d2a142076b7586521ba36025568a35a847e65c7de03494",
+      "2_layout_guide.png": "2c9fa1bb1042c1e922baa31cefea76721af1452e99e919a53eb0e67143a7afdd",
+      "prompt.txt": "d9341eeaf737c1ca0e0b4744c62a1eb95c2e8edf1ff43cd787340934439318ff"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    210,
+    200
+  ],
+  "bottom_row": 192,
+  "layout": [
+    4,
+    1
+  ],
+  "poses": [
+    "wind",
+    "swing",
+    "follow",
+    "charge"
+  ],
+  "route": "MSR G-A: new keys drawn to match the approved EF-H sheet",
+  "cut": {
+    "k": 2.2155,
+    "k_why": "G-A: the keep idle at the approved idle's height",
+    "native_heights": {
+      "wind": 153,
+      "swing": 120,
+      "follow": 93,
+      "charge": 105
+    },
+    "palette_de": 0.0,
+    "pieces": {
+      "msr-dragon-zombie": {
+        "pieces": {
+          "ATTACK": 1,
+          "FOLLOW": 1,
+          "IDLE": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      },
+      "msr-dragon-zombie-b": {
+        "pieces": {
+          "CHARGE": 2,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1
+        },
+        "specks": 1,
+        "outside": []
+      }
+    }
+  }
+}

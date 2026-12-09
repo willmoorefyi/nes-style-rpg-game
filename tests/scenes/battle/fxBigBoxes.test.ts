@@ -6,7 +6,7 @@
  * bound (their impact points are checked through the anchors).
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -93,7 +93,11 @@ function drawsOf(e: FxEffect, target: FxBox, actor: FxBox): FxDraw[][] {
   return out;
 }
 const digest = (v: unknown): string => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
-const GOLDEN = JSON.parse(readFileSync(join(root, 'tests/scenes/battle/__golden__/fx_small_boxes_v8.json'), 'utf-8')) as Record<string, string>;
+// pass MSR re-baseline: the boxes come from the redrawn goblin / ogre / hill_gigas sheets, so the fingerprints were
+// rewritten (FX_GOLDEN_WRITE=1 npx vitest run tests/scenes/battle/fxBigBoxes.test.ts); the y >= 124 bound is unchanged
+const GOLDEN_FILE = join(root, 'tests/scenes/battle/__golden__/fx_small_boxes_msr.json');
+const WRITE = process.env.FX_GOLDEN_WRITE === '1';
+const GOLDEN = (WRITE ? {} : JSON.parse(readFileSync(GOLDEN_FILE, 'utf-8'))) as Record<string, string>;
 const SMALL: [string, () => FxBox][] = [['goblin', () => bodyOf('goblin')], ['ogre', () => bodyOf('ogre')],
   ['hill_gigas', () => bodyOf('hill_gigas')], ['hero', () => heroBody]];
 
@@ -108,7 +112,10 @@ describe('rise on big boxes, byte-identical on the rest (V8 F7)', () => {
     const target = box();
     const actor = target === heroBody ? bodyOf('goblin') : heroBody;
     const draws = drawsOf(e, target, actor);
-    expect(digest(draws), name).toBe(GOLDEN[name]);
+    if (WRITE) {
+      GOLDEN[name] = digest(draws);
+      writeFileSync(GOLDEN_FILE, `${JSON.stringify(GOLDEN, Object.keys(GOLDEN).sort(), 2)}\n`);
+    } else expect(digest(draws), name).toBe(GOLDEN[name]);
     if (SKY_KINDS.has(e.kind)) return;
     for (const d of draws.flat()) expect(d.y, name).toBeGreaterThanOrEqual(TRAVEL_CLEAR_Y);
   });

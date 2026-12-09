@@ -161,5 +161,7 @@ def run_m2_red(check: Callable[[bool, str], None]) -> None:
 
 
 def run_fixmeasure(check: Callable[[bool, str], None]) -> None:
-    for fn in (run_unit, run_red, run_m2_unit, run_m2_red):
-        fn(check)
+    from gen.selftest_efix import pre_msr_tree            # pass MSR L14: the fix plans' numbers are the pre-MSR art's
+    with pre_msr_tree():
+        for fn in (run_unit, run_red, run_m2_unit, run_m2_red):
+            fn(check)

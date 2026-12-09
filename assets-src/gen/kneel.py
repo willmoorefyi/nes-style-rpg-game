@@ -47,9 +47,9 @@ def block(cfg: dict) -> dict:
         raise ValueError(f"rig {cfg.get('sprite')}: unknown kneel keys {bad} ({', '.join(BLOCK_KEYS)})")
     if b.get("prop_cap") is not None and not 0 < float(b["prop_cap"]) <= PROP_CAP_MAX:
         raise ValueError(f"rig {cfg.get('sprite')}: kneel prop_cap {b['prop_cap']!r} is not in (0, {PROP_CAP_MAX:g}]")
-    if b.get("source", "derived") not in ("derived", "ai"):
-        raise ValueError(f"rig {cfg.get('sprite')}: kneel source {b['source']!r} is not derived or ai")
-    if b.get("source") == "ai" and set(b) - set(AI_KEYS):
+    if b.get("source", "derived") not in ("derived", "ai", "user"):
+        raise ValueError(f"rig {cfg.get('sprite')}: kneel source {b['source']!r} is not derived, ai or user")
+    if b.get("source") in ("ai", "user") and set(b) - set(AI_KEYS):
         raise ValueError(f"rig {cfg.get('sprite')}: kneel source ai refuses {sorted(set(b) - set(AI_KEYS))}")
     if b.get("sampler", "nearest") not in ("nearest", "rotsprite"):
         raise ValueError(f"rig {cfg.get('sprite')}: kneel sampler {b['sampler']!r} is not nearest or rotsprite")
@@ -152,7 +152,9 @@ def derive(sid: str, cfg: dict, kfs: dict[str, Image.Image], meta: dict) -> dict
 
 
 def is_ai(cfg: dict | None) -> bool:
-    return opted(cfg) and block(cfg).get("source") == "ai"
+    """A drawn kneel key (pass KT `source: ai`, or pass MSR `source: user`: the user's drawn KNEEL in
+    approved/<id>/kneel.png, bridged the same way)."""
+    return opted(cfg) and block(cfg).get("source") in ("ai", "user")
 
 
 def ai_key(sid: str, cfg: dict, kfs: dict[str, Image.Image]) -> np.ndarray:

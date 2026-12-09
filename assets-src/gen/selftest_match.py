@@ -97,7 +97,14 @@ def _with(char: dict, **opts) -> dict:
     return ch
 
 
-def run_match(check: Callable[[bool, str], None]) -> None:
+def run_match(check) -> None:
+    """Pass MSR L14: on the pre-MSR approved tree (selftest_efix.pre_msr_tree), whose boss pose sheets these pin."""
+    from gen.selftest_efix import pre_msr_tree
+    with pre_msr_tree():
+        _run_match_live(check)
+
+
+def _run_match_live(check: Callable[[bool, str], None]) -> None:
     from gen import generate as GEN
     from gen import monster as M
     from gen import pixelize as PX
@@ -199,7 +206,7 @@ def run_match(check: Callable[[bool, str], None]) -> None:
     print(f"  info R328 re-cut: {json.dumps({'height': h1, 'rows': [t1, b1], 'scale': info.get('scale'), 'match': mt, 'pieces': p1, 'colours': rep.get('colours'), 'edges_ok': rep.get('edges_ok'), 'fit': info.get('fit')})}")
 
     # inside the band and the idle: byte-identical with the option
-    idle_meta = json.loads((GEN.HERE / "approved" / "hollow_seraph" / "boss_idle.json").read_text())
+    idle_meta = json.loads((GEN.APPROVED / "hollow_seraph" / "boss_idle.json").read_text())
     iraw = Image.open(GEN.CACHE / f"{idle_meta['cache_key']}.png").convert("RGBA")
     i0, _ = _cut(iraw, "boss_idle", sera, idle_meta["seed"])
     i1, iinfo = _cut(iraw, "boss_idle", opt, idle_meta["seed"])
@@ -233,7 +240,7 @@ def run_match(check: Callable[[bool, str], None]) -> None:
         (Path(td) / f"{key}.png").write_bytes(raw_b)
         got = GEN.recut_source(opt, sheet, seed, raw_b, Path(td))
         check(got[:2] == (key, True), f"match: --repixelize reports the R328 re-cut approvable {got}")
-    metas = {f"{p.parent.name}/{p.stem}": json.loads(p.read_text()) for p in sorted((GEN.HERE / "approved").glob("*/*.json"))}
+    metas = {f"{p.parent.name}/{p.stem}": json.loads(p.read_text()) for p in sorted(GEN.APPROVED.glob("*/*.json"))}
     moved = []
     for sid, meta in sorted(metas.items()):
         if not meta.get("sheet", "").startswith(("monster_", "boss_")) or meta.get("revived_from") \

@@ -1,0 +1,15 @@
+# Pass MSR key rule (docs/MONSTER_REGEN_PLAN.md 2.1-2.3): the lists that decide each monster sprite's drawn keys.
+# Read by gen/msr_keys.py (keys_for, the Drive job builder and selftest_msr.py) and by tests/data/msrSheets.test.ts,
+# which applies the same rule to every MSR-approved sheet. The rule, per sprite (its enemies.yaml records are those
+# whose `sprite`, else `id`, is the sprite):
+#   IDLE, ATTACK, HURT, KNEEL always; WIND unless the sprite is in monster_user.yaml (G-A); CAST when a record has
+#   `spells`; SPECIAL when a record has `specials`; CHARGE for `strong`; WIND, SWING, FOLLOW for `main_bosses` and
+#   `site_bases`; RAISE when a record has `attackAnim: heavy`; the keys in `order`. A G-A sprite's IDLE, ATTACK, HURT
+#   and KNEEL already exist (its EF-H sheet): only its other keys are drawn.
+order: [IDLE, WIND, RAISE, SWING, ATTACK, FOLLOW, CAST, SPECIAL, CHARGE, HURT, KNEEL]
+existing_ga: [IDLE, ATTACK, HURT, KNEEL]
+main_bosses: [garland, lich, ashen_queen, drowned_sovereign, hollow_seraph, astos, warmech, death_eye, chaos,
+              piscodemon, vampire, evil_eye, dragon_zombie]
+site_bases: [pirate, mummy, gr_wolf, tarantula, gargoyle, wraith, hyenadon, wight, dark_wizard, basilisk, clay_golem]
+strong_extra: [dragon, blue_dragon, green_dragon, white_dragon, hydra, fire_hydra, hill_gigas, fire_gigas, ice_gigas,
+               tyrannosaur, iron_golem, sand_worm, purple_worm]

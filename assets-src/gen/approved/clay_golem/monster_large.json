@@ -1,26 +1,96 @@
 {
   "character": "clay_golem",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1234,
-  "cache_key": "e07b1fcba8028935d7f19234",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/clay_golem/msr_2026-12-09.png",
+      "sha256": "622c7266a72704df40406f1fe3433b43e444d7d44e4ddd0264971255b6b08525",
+      "job": "msr-clay-golem"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#clay_golem",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-clay-golem",
+    "refs": {
+      "1_this_monster.png": "389b064f0d33ddb61df8de68d5ef2916a829dda20a9785c119a06c947adf5dcb",
+      "2_layout_guide.png": "304829dc1b5c4006578f32764c97e934b47233996612121b258ee3a33e80bfba",
+      "prompt.txt": "34fc985bb9b5ae56c1fdfe0fcf54573886dad222eb10aa86e0017592422b2d34"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    132,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    8,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "swing",
+    "follow",
+    "cast",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.0513,
+    "k_why": "match_height (idle 97.6 px at the guide scale, parent 117)",
+    "native_heights": {
+      "idle": 105,
+      "wind": 114,
+      "swing": 104,
+      "attack": 97,
+      "follow": 92,
+      "cast": 116,
+      "charge": 94,
+      "hurt": 108,
+      "kneel": 89
+    },
+    "anchors": [
+      39.77,
+      40.82,
+      42.55,
+      35.49,
+      23.72,
+      38.97,
+      33.68,
+      41.92,
+      38.56
+    ],
+    "anchor_x": 44.77,
+    "palette_de": 4.06,
+    "pieces": {
+      "msr-clay-golem": {
+        "pieces": {
+          "ATTACK": 2,
+          "CAST": 1,
+          "CHARGE": 1,
+          "FOLLOW": 2,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

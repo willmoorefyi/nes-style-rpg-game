@@ -1,4 +1,5 @@
 sprite: dragon_zombie
+mode: hybrid   # pass MSR G-A: the joint rig for its sequences, the drawn MSR keys for the new ones (gen/monster_drawn.py)
 # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H amendment A): the user-rendered sheet (approved/dragon_zombie/
 # monster_large.png, backend: user, the tall frame: 210x200 cells, feet row 192, the idle 114 rows). The old rig is
 # archived as anim/monsters/_retired/dragon_zombie_v1.yaml. Translation-first (NEW_MONSTER_GUIDE.md hard sheets: the

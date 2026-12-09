@@ -1,0 +1,62 @@
+{
+  "character": "rakshasa",
+  "sheet": "msr_keys",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "add",
+  "sources": [
+    {
+      "file": "user_art/rakshasa/msr_2026-12-09.png",
+      "sha256": "5db00a281ba8f09908fa31ed1907a28814b27d943678792f9d55cc8f8644ef05",
+      "job": "msr-rakshasa"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#rakshasa",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-rakshasa",
+    "refs": {
+      "1_this_monster.png": "935ef824692e49899843ec51b6d5520fd4b07ac7621629ad1ffc98854299ed1d",
+      "2_layout_guide.png": "ba452282aeaa6a48e4d8351b676a2d94a53d0767990e36463b54f96c9338c6de",
+      "prompt.txt": "18c48980159d7235f80360f6a19cd1f3f42925bfa3d0cfcae90af3f9a2eaed44"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    128,
+    128
+  ],
+  "bottom_row": 122,
+  "layout": [
+    1,
+    1
+  ],
+  "poses": [
+    "cast"
+  ],
+  "route": "MSR G-A: new keys drawn to match the approved EF-H sheet",
+  "cut": {
+    "k": 3.4516,
+    "k_why": "G-A: the keep idle at the approved idle's height",
+    "native_heights": {
+      "cast": 87
+    },
+    "palette_de": 0.0,
+    "pieces": {
+      "msr-rakshasa": {
+        "pieces": {
+          "ATTACK": 1,
+          "CAST": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
+}

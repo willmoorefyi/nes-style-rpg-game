@@ -1,27 +1,92 @@
 {
   "character": "hyenadon",
   "sheet": "monster_small",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1236,
-  "cache_key": "f3c25a309ad1a8c8cb8ab7f7",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/hyenadon/msr_2026-12-09.png",
+      "sha256": "a097192fcd77a668073123a77d07a68e7c8cbcb9503514abc0b7c00c9775eb48",
+      "job": "msr-hyenadon"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#hyenadon",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-hyenadon",
+    "refs": {
+      "1_this_monster.png": "c62bdd36699ea82bdea541e138a3e34e5581aad767f42767824bff48f61441f0",
+      "2_layout_guide.png": "4e58bb0ab661832f8ac7ef9f88f8545c7463e0c5d74a1a58d83b118f4a0da5cc",
+      "prompt.txt": "31eab81366c9a2d58924faf160bc9b9f85ad077f80658bec3fc5eab1d52a7ea4"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
     116,
     80
   ],
   "bottom_row": 76,
   "layout": [
-    3,
+    7,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "small",
   "floating": false,
   "flip_frames": [],
-  "note": "ROSTER_LOG R131"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "swing",
+    "follow",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.0948,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 60,
+      "wind": 68,
+      "swing": 63,
+      "attack": 54,
+      "follow": 51,
+      "charge": 52,
+      "hurt": 68,
+      "kneel": 44
+    },
+    "anchors": [
+      40.78,
+      58.83,
+      29.72,
+      41.71,
+      43.23,
+      53.05,
+      42.45,
+      42.32
+    ],
+    "anchor_x": 60.78,
+    "palette_de": 3.2,
+    "pieces": {
+      "msr-hyenadon": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "FOLLOW": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

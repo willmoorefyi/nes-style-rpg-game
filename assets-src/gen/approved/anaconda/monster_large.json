@@ -1,27 +1,80 @@
 {
   "character": "anaconda",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1234,
-  "cache_key": "8d92fa586bc2460c7947885f",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/anaconda/msr_2026-12-09.png",
+      "sha256": "5d2432f590b9a1b46a53a76d5597124e786e1a7513f258f7687d27f174f1145c",
+      "job": "msr-anaconda"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#anaconda",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-anaconda",
+    "refs": {
+      "1_this_monster.png": "474d3d889bc75e922332d7824ccd3b859c0ee1cd8320ce6ac50fc98a2c3c66dc",
+      "2_layout_guide.png": "42ec99af9e51153792f5014c4973b7a07198fde624cceda0e974751aa554d48a",
+      "prompt.txt": "9ea32c9d3ba9904c7aa38670e7344631340e620d7aeb32ad59567d8deeab95f1"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    140,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    4,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
   "flip_frames": [],
-  "note": "ROSTER_LOG R128"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.4531,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 105,
+      "wind": 109,
+      "attack": 82,
+      "hurt": 105,
+      "kneel": 82
+    },
+    "anchors": [
+      50.13,
+      44.25,
+      54.0,
+      47.71,
+      56.23
+    ],
+    "anchor_x": 58.13,
+    "palette_de": 3.77,
+    "pieces": {
+      "msr-anaconda": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

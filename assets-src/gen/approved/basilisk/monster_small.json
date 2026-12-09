@@ -1,26 +1,96 @@
 {
   "character": "basilisk",
   "sheet": "monster_small",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1235,
-  "cache_key": "30f03884bfeb75cc8a70b48c",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/basilisk/msr_2026-12-09.png",
+      "sha256": "c87363de4b7d7a5cf6e567d29c4a82484fb44275993df2c4cb0fc0d214e21aa4",
+      "job": "msr-basilisk"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#basilisk",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-basilisk",
+    "refs": {
+      "1_this_monster.png": "22cd25578f8c89529518e5afb4073dd79b076b01fefcb683f0d8e09811be9562",
+      "2_layout_guide.png": "71914e8d89c8a218fd47063779e4e5cc4ccd64e4a7835f1497350ce29b39fb8d",
+      "prompt.txt": "db3473fac0f0204e07f5409ffdeb80f5e9ab41fa794c08b21909c390f758f1f2"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    106,
+    120,
     80
   ],
   "bottom_row": 76,
   "layout": [
-    3,
+    8,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "small",
   "floating": false,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "swing",
+    "follow",
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.6717,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 47,
+      "wind": 62,
+      "swing": 54,
+      "attack": 45,
+      "follow": 36,
+      "special": 51,
+      "charge": 40,
+      "hurt": 57,
+      "kneel": 33
+    },
+    "anchors": [
+      39.08,
+      36.81,
+      26.6,
+      37.96,
+      30.47,
+      41.71,
+      39.9,
+      44.2,
+      50.12
+    ],
+    "anchor_x": 52.08,
+    "palette_de": 4.85,
+    "pieces": {
+      "msr-basilisk": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "FOLLOW": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

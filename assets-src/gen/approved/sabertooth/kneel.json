@@ -1,36 +1,37 @@
 {
   "character": "sabertooth",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "63f1e36a9fb077a0",
-    "skel": "364c0ab9423b608a",
-    "ref": "2fedab870348104e"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/sabertooth/msr_2026-12-09.png",
+      "sha256": "6ca62e43aabb9a5082cd88b6d4aaea26a11342f4f596a3481b6ce2e30c802a9d",
+      "job": "msr-sabertooth"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#sabertooth",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-sabertooth",
+    "refs": {
+      "1_this_monster.png": "38d73cc8e4817ac5b327f6993e0d5fe1c9968ef21b499708f38afd5554bb95bf",
+      "2_layout_guide.png": "77907ac60de513901faee13fb1c72fcfeade647877332a017cf2c15756f3383f",
+      "prompt.txt": "df68a33723fc1174456fee12e1243dc3577a79ee51d62c0412953fa377f6eff8"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
     182,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-hist, A-outline, K-ground",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "d54a578d7faa4a4c86c70e5f"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

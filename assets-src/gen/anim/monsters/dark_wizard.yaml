@@ -1,4 +1,5 @@
 sprite: dark_wizard
+mode: hybrid   # pass MSR G-A: the joint rig for its sequences, the drawn MSR keys for the new ones (gen/monster_drawn.py)
 # EF-H (docs/ENEMY_FEEDBACK_PLAN.md EF-H): the user-rendered sheet (approved/dark_wizard/monster_large.png,
 # backend: user; 170x128 cells). The star-robed rig is archived as anim/monsters/_retired/dark_wizard_v1.yaml.
 # A robed caster: the robe is the torso with the hip at its hem (ogre_mage's recipe), the staff a prop; the three

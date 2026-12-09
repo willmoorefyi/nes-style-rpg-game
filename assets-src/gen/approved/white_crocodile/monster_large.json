@@ -1,27 +1,80 @@
 {
   "character": "white_crocodile",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1236,
-  "cache_key": "001b367eeb4763cdbd0c0c8d",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/white_crocodile/msr_2026-12-09.png",
+      "sha256": "9356ce44059c051dda8321f7220744c4efd6d611fe7126aa0918f1a46e67f903",
+      "job": "msr-white-crocodile"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#white_crocodile",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-white-crocodile",
+    "refs": {
+      "1_this_monster.png": "fb1dac101dea91d84d239ff42b3915ccb1fde3fbb302c3fc84b905b14916e631",
+      "2_layout_guide.png": "061d1b35b1660050a54baf9fe87455e37be4e9ec482584258b4c015684f895de",
+      "prompt.txt": "85fc4a1e73d95fcb75e56cbf9e0e30fbe313fef201288d9c36366649b70cf6a7"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    174,
+    194,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    4,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
   "flip_frames": [],
-  "note": "ROSTER_LOG R165"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.7111,
+    "k_why": "match_height (idle 65.6 px at the guide scale, parent 75)",
+    "native_heights": {
+      "idle": 68,
+      "wind": 96,
+      "attack": 93,
+      "hurt": 98,
+      "kneel": 64
+    },
+    "anchors": [
+      69.0,
+      101.56,
+      65.52,
+      59.04,
+      57.32
+    ],
+    "anchor_x": 103.0,
+    "palette_de": 4.28,
+    "pieces": {
+      "msr-white-crocodile": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

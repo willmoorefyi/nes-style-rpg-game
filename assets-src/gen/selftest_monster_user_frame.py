@@ -71,7 +71,8 @@ def _shipped(check: Callable[[bool, str], None]) -> None:
     import yaml
     recipes = yaml.safe_load(U.RECIPES.read_text()) or {}
     metas = sorted(p for p in (U.HERE / "approved").glob("*/monster_*.json")
-                   if json.loads(p.read_text()).get("backend") == "user")
+                   if json.loads(p.read_text()).get("backend") == "user"
+                   and not json.loads(p.read_text()).get("msr"))   # pass MSR sheets: monster_sheet.py check re-imports them
     for p in metas:
         sid, have_m = p.parent.name, json.loads(p.read_text())
         if sid not in recipes:

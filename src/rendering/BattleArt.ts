@@ -5,6 +5,7 @@ import { monsterAnchors, type MonsterAnchors } from './monsterAnchors.js';
 import { measureOpaqueBox } from './measureOpaque.js';
 import { texLen, texPos } from './texPx.js';
 import { BOSS_FRAMES, lungePx, resolveFrame, type MonsterFrame, type MonsterKeyframe } from '../scenes/battle/enemyChoreography.js';
+import { extraTextures, type ExtraTextures } from './monsterExtraFrames.js';
 
 const MONSTER_DIR = 'assets/sprites/', MONSTER_ATLAS = `${MONSTER_DIR}monsters-ai`;
 
@@ -55,6 +56,7 @@ export interface MonsterAtlasMeta {
 export interface MonsterFrames extends MonsterAnchors {
   /** One texture per frame name; a missing frame shows its source keyframe (a boss-less cast shows attack). */
   textures: Record<MonsterFrame, Texture>;
+  extra?: ExtraTextures<Texture>;   // MSR's CHARGE / SPECIAL frames (no battle code plays them; the bestiary does)
   idle: Texture;
   attack: Texture;
   /** Spell stance; the attack frame when the monster has none. */
@@ -167,10 +169,7 @@ export class BattleArt {
     const ts = entry.texScale ?? this.meta.texScale ?? this.meta.scale;   // EF-A5: a hi-res sheet's own texScale
     const [w, h] = entry.cell;
     const cache = new Map<string, Texture>();
-    const slice = (name: MonsterFrame): Texture => {
-      // the FRAME_FALLBACK chain (e.g. daze → hurt_in1 → idle), then attack
-      const found = resolveFrame(name, (f) => !!entry.frames[f]);
-      const [x, y] = (found && entry.frames[found]) || entry.frames.attack;
+    const at = ([x, y]: [number, number]): Texture => {
       const key = `${x},${y}`;
       let t = cache.get(key);
       if (!t) {
@@ -179,8 +178,12 @@ export class BattleArt {
       }
       return t;
     };
+    const slice = (name: MonsterFrame): Texture => {   // the FRAME_FALLBACK chain (daze → hurt_in1 → idle), then attack
+      const found = resolveFrame(name, (f) => !!entry.frames[f]); return at((found && entry.frames[found]) || entry.frames.attack);
+    };
     const textures = Object.fromEntries(BOSS_FRAMES.map((n) => [n, slice(n)])) as Record<MonsterFrame, Texture>;
     const key = (k: MonsterKeyframe): Texture => textures[k];
+    const extra = extraTextures(entry.frames, at);
     const anchors = monsterAnchors(entry);
     const measured = entry.opaqueRight === undefined || !anchors.idleBox
       ? this.measureIdle(sprite, tex, entry.frames.idle, entry.cell, ts) : null;
@@ -188,7 +191,7 @@ export class BattleArt {
     // TS-2: the sheet's own screen scale (FW-S `scale: 3`, docs/REDESIGN_PLAN.md 2.4); its lunge (screen px at the
     // atlas scale) is scaled here once, so the attack plan, the pose controller and the bestiary read the same value
     const s = entry.scale ?? this.meta.scale;
-    return { textures, idle: key('idle'), attack: key('attack'), cast: key('cast'), hurt: key('hurt'), scale: s,
+    return { textures, ...(extra ? { extra } : {}), idle: key('idle'), attack: key('attack'), cast: key('cast'), hurt: key('hurt'), scale: s,
       artScale: s / ts, cell: [w, h], footRow: entry.footRow, floating: entry.floating, hasCast: !!entry.frames.cast,
       hasRaise: !!entry.frames.attack_raise, lungePx: (lungePx(entry) * s) / this.meta.scale, anim: !!entry.anim,
       opaqueRight: entry.opaqueRight ?? (measured ? measured[2] + 1 : w),

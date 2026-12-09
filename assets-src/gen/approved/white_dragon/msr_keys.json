@@ -1,0 +1,65 @@
+{
+  "character": "white_dragon",
+  "sheet": "msr_keys",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "add",
+  "sources": [
+    {
+      "file": "user_art/white_dragon/msr_2026-12-09.png",
+      "sha256": "36db1ef6c0417966d84ed29a13892989f60bb26cf660360569af0b34f682b54c",
+      "job": "msr-white-dragon"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#white_dragon",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-white-dragon",
+    "refs": {
+      "1_this_monster.png": "ebb64dd87cb0545a213897e2bfd5c43c2752c0e701ff05b2020dd2b0a94c18bd",
+      "2_layout_guide.png": "63af1db0a267a2396da5145d72157e75306ed8b1c0699a073ddc291dc99fac16",
+      "prompt.txt": "98d71beff1345578b01e35007b82352df2df51b0dfdec6b9acec2d5418f3896c"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    238,
+    200
+  ],
+  "bottom_row": 192,
+  "layout": [
+    2,
+    1
+  ],
+  "poses": [
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-A: new keys drawn to match the approved EF-H sheet",
+  "cut": {
+    "k": 2.0342,
+    "k_why": "G-A: the keep idle at the approved idle's height",
+    "native_heights": {
+      "special": 146,
+      "charge": 128
+    },
+    "palette_de": 0.0,
+    "pieces": {
+      "msr-white-dragon": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
+}

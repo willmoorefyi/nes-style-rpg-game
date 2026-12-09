@@ -1,36 +1,37 @@
 {
   "character": "winter_wolf",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "5182babc5e7fa6c1",
-    "skel": "a6c271e203add6fe",
-    "ref": "2d76ddb1908a4af2"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/winter_wolf/msr_2026-12-09.png",
+      "sha256": "a054c130558a14c754dd5a342a55ef395cd7365718c4540ad94666a7d07e0576",
+      "job": "msr-winter-wolf"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#winter_wolf",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-winter-wolf",
+    "refs": {
+      "1_this_monster.png": "e1a2ff752276bd3a00a1192ffe953de6a6459a38379177e6211f40a04d5513aa",
+      "2_layout_guide.png": "b7507fac585dc5b0f4a8033a00db53f27ac69f67df2b459012b62ef7aa32dfa7",
+      "prompt.txt": "aa4f6de8145d052fd15eb60f36076f4fe62f8c810d7e793838140e5a06307ceb"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    118,
+    132,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "j0": "FAIL A-grey, A-hist, A-outline",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "177c4aa22fa0b5deca8fb2d8"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

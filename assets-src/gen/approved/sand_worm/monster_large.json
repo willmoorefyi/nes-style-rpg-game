@@ -1,26 +1,88 @@
 {
   "character": "sand_worm",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1234,
-  "cache_key": "92b86c53a72e1635d91e4a56",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/sand_worm/msr_2026-12-09.png",
+      "sha256": "1362a17233f1209bddb8b8a281a00c5ec0a30930232cc1860c86644b250bda9a",
+      "job": "msr-sand-worm"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#sand_worm",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-sand-worm",
+    "refs": {
+      "1_this_monster.png": "280078f0350660a572985e78fd501712c827e1789542cd3a66cd48399ef562fd",
+      "2_layout_guide.png": "f8e07f41a24bb1853c0e40335fc65960c189f1a6462e8f1528a5b4d0ab496b64",
+      "prompt.txt": "75b1a11783bd4ee37f221406edccae4195c8d994f20ae0624b9c4176870b1b53"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    132,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    6,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.8047,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 102,
+      "wind": 105,
+      "attack": 75,
+      "special": 120,
+      "charge": 76,
+      "hurt": 102,
+      "kneel": 76
+    },
+    "anchors": [
+      44.21,
+      40.68,
+      45.42,
+      43.93,
+      43.98,
+      44.88,
+      43.67
+    ],
+    "anchor_x": 47.21,
+    "palette_de": 3.53,
+    "pieces": {
+      "msr-sand-worm": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

@@ -1,11 +1,11 @@
 /** assets/data/bestiary.yaml (docs/BESTIARY_PLAN.md 3.4): the bestiary's mode, layout numbers, loop timing and text. */
 
 /** The preview loop's steps, in their default order. */
-export const BESTIARY_STEPS = ['attack', 'hurt', 'cast', 'daze'] as const;
+export const BESTIARY_STEPS = ['attack', 'hurt', 'cast', 'special', 'charge', 'daze'] as const;
 export type BestiaryStep = (typeof BESTIARY_STEPS)[number];
 
 /** Caption keys: the attack is named by its kind (heavy, ranged) or plain `attack`. */
-export type BestiaryAnimLabel = 'attack' | 'heavy' | 'ranged' | 'hurt' | 'cast' | 'daze';
+export type BestiaryAnimLabel = 'attack' | 'heavy' | 'ranged' | 'hurt' | 'cast' | 'special' | 'charge' | 'daze';
 export type BestiaryAttackKind = 'melee' | 'heavy' | 'ranged';
 
 export const BESTIARY_LABEL_KEYS = ['title', 'boss', 'hp', 'attack', 'hits', 'damage', 'defense', 'magicDefense',

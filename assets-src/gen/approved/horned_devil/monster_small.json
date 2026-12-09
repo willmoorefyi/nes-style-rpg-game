@@ -1,27 +1,84 @@
 {
   "character": "horned_devil",
   "sheet": "monster_small",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1235,
-  "cache_key": "5f44238fc5b60d309256ed58",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/horned_devil/msr_2026-12-09.png",
+      "sha256": "1d5526119e877d7eb6c69338c0c5d2f5139ef7e5f4c41c386cfee30013f4b0cb",
+      "job": "msr-horned-devil"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#horned_devil",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-horned-devil",
+    "refs": {
+      "1_this_monster.png": "fd8a8212d8a574b4d12054919d797d2b60a67c96a04239932b016db138182cf4",
+      "2_layout_guide.png": "41b69247352ab85d45a00e4cf109fd974c4bfad4b15458808930a00c93e9d8da",
+      "prompt.txt": "0c68b95db045185722affc31118e47c8d96aad6510aa21979f4babeba6676fef"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    84,
+    104,
     80
   ],
   "bottom_row": 76,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "small",
   "floating": false,
   "flip_frames": [],
-  "note": "ROSTER_LOG R174"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "cast"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 5.525,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 65,
+      "wind": 75,
+      "attack": 51,
+      "cast": 75,
+      "hurt": 70,
+      "kneel": 52
+    },
+    "anchors": [
+      32.8,
+      21.17,
+      36.02,
+      38.89,
+      36.4,
+      36.72
+    ],
+    "anchor_x": 40.8,
+    "palette_de": 2.3,
+    "pieces": {
+      "msr-horned-devil": {
+        "pieces": {
+          "ATTACK": 1,
+          "CAST": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

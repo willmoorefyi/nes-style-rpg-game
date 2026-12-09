@@ -33,7 +33,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const data = validateBestiary(parse(readFileSync(join(root, 'assets/data/bestiary.yaml'), 'utf-8')));
 const [CX, CY] = panelCentre(PREVIEW_INNER);
 /** Sheets whose clamp binds, with the measured shift of the figure centre from the panel centre. */
-const CLAMPED: Record<string, { dx: number; dy: number }> = { chaos: { dx: 0, dy: -8.5 } };
+// pass MSR: the redrawn Sovereign (idle 169 art px, 507 screen px) fits the panel unclamped
+const CLAMPED: Record<string, { dx: number; dy: number }> = {};
 
 /** One enemy per sheet and attack variant (the bestiaryReach loop). */
 const variants = (() => {

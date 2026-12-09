@@ -1,26 +1,84 @@
 {
   "character": "tyrannosaur",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1234,
-  "cache_key": "5ec34f392b0d7af8f40a8330",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/tyrannosaur/msr_2026-12-09.png",
+      "sha256": "8ec6f9433e0a9009ae3f40bd3a3b7dad461f5531fed3d6100433720bdbd36f20",
+      "job": "msr-tyrannosaur"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#tyrannosaur",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-tyrannosaur",
+    "refs": {
+      "1_this_monster.png": "0c1f4ae34152ae095a35c639ad36b4b03cbaef0b11da4a33cb8c769e0065902a",
+      "2_layout_guide.png": "b7a17a9ac3074d886ebbe28a2f22b1caf61fa9f3a0f24dccc9d95ea972c6ae66",
+      "prompt.txt": "8c37efda045932100610c92942f82d7fe2c89f56bbf7d874b4e0d0ed8d6e7999"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    146,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.4531,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 97,
+      "wind": 110,
+      "attack": 82,
+      "charge": 87,
+      "hurt": 91,
+      "kneel": 70
+    },
+    "anchors": [
+      47.65,
+      37.62,
+      45.28,
+      40.53,
+      46.66,
+      56.49
+    ],
+    "anchor_x": 56.65,
+    "palette_de": 4.18,
+    "pieces": {
+      "msr-tyrannosaur": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

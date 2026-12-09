@@ -1,9 +1,7 @@
 """Hi-res monster textures (docs/ENEMY_FEEDBACK_PLAN.md EF-A, A1-A3): the per-sheet table entries of
 gen/monster_scale.yaml, the native `despur` clean-up and the Scale2x (EPX) + nearest upscaler. Pure numpy, no AI.
-
 Runs in the monsters_ai build (monster_atlas.build) **after** the frames are generated, checked and locked, so no
 approved PNG, rig or lock changes: only the atlas pages do.
-
 - `entry(sprite, value)`: one table entry -> {scale, tex, smooth}. A plain number is today's integer display scale at
   the native texture (tex 1, no smoothing); a dict is {scale: S, tex: T, smooth: [despur]} with S a multiple of
   SCALE_STEP (0.05) in [SCALE_MIN, SCALE_MAX] = [2, 3.5] (`valid_scale`; int-ef2, the user's 2026-11-24 ruling: the
@@ -204,9 +202,8 @@ def despur(a: np.ndarray, outline: tuple[int, int, int], rounds: int = DESPUR_RO
 
 
 def native_checks(post: np.ndarray, pre: np.ndarray, outline: tuple[int, int, int]) -> list[str]:
-    """The frame-level checks on a post-processed native frame against the frame it came from: binary alpha, palette
-    (pre's colours plus the outline colour), pieces / detached px, the outline second ring (+-0.08), the feet row
-    (the lowest opaque row unchanged) and clipping (nothing on the cell border)."""
+    """The checks of a post-processed native frame against its source: binary alpha, palette (pre's colours plus the
+    outline), pieces / detached px, the outline second ring (+-0.08), the feet row unchanged and clipping."""
     allowed = {tuple(int(v) for v in c) for c in pre[pre[..., 3] > 0][:, :3]} | {outline}
     out = C.binary_alpha(post) + C.palette_lock(post, allowed) + C.detached(post, pre)
     if abs(C.second_ring(post) - C.second_ring(pre)) > 0.08:
@@ -227,7 +224,11 @@ def despur_sheet(sid: str, frames: dict[str, Image.Image]) -> tuple[dict[str, Im
         area0, area1 = int((pre[..., 3] > 0).sum()), int((post[..., 3] > 0).sum())
         if area0 and abs(area1 - area0) / area0 > MAX_AREA_CHANGE:
             fails.append(f"{sid} {name}: despur changes the opaque area by {abs(area1 - area0) / area0:.1%} > 3 %")
-        fails += [f"{sid} {name}: despur: {e}" for e in native_checks(post, pre, outline)]
+        errs = native_checks(post, pre, outline)
+        if errs and all(e.startswith("new pieces under") for e in errs):   # pass MSR: a spur drop split a thin part,
+            print(f"monsters_ai: despur {sid} {name}: kept un-despurred ({errs[0]})")   # so the frame keeps its px
+            post, d, f, errs = pre.copy(), 0, 0, []
+        fails += [f"{sid} {name}: despur: {e}" for e in errs]
         dropped, filled = dropped + d, filled + f
         out[name] = Image.fromarray(post, "RGBA")
     if fails:

@@ -5,6 +5,7 @@
 # the iris or the teeth, so every in-between moves the whole sprite (moves: []) and the stalks change only at the
 # keyframe boundaries.
 sprite: evil_eye
+mode: hybrid   # pass MSR G-A: the joint rig for its sequences, the drawn MSR keys for the new ones (gen/monster_drawn.py)
 body: floating
 facing: right
 sampler: nearest

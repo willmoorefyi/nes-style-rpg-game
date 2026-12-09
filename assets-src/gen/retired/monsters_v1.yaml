@@ -637,3 +637,2138 @@
   extra_negative: a hunched pose, loose trailing bandages, a crown, a sword, a skull face, a cape, a second sceptre
   seeds: [1235, 1234]   # 1234 (ROSTER_LOG R216): the attack reaches back to the left, away from the heroes
   retired_as: king_mummy_v1
+- id: goblin
+  size: small
+  prompt_rev: 1     # approved before the action wording; keeps its cache key
+  prompt: >-
+    small hunched green goblin with long pointed ears, a big hooked nose, yellow eyes and a toothy grin, wearing a
+    ragged brown leather vest and a rope belt, bare green arms and feet, holding a short rusty dagger
+  attack: lunging forward and stabbing with the dagger held out toward the heroes
+  hurt: knocked back, flinching with eyes squeezed shut and the dagger arm thrown back
+  seeds: [1234]
+  # the gr_imp palette swap (T4 1.1) is gone: Goblin Guard has its own sheet (ROSTER_PLAN 3.1 rule 3, ROSTER_LOG R81)
+  retired_as: goblin_v1
+- id: ogre_mage
+  # "Ogre Mage" (047): a sorcerer ogre (robed, one horn, staff and ice orb; distinct from ogre and ogre_chief)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and thrust the staff with the elbows bent, so every reaching part stays well inside its own cell. Draw only
+    the parts and clothing named in the description, the same in every cell: no cape, cloak, scarf or extra cloth, and
+    no spell effects, smear, motion arc or motion lines.
+  prompt: >-
+    a big blue-skinned ogre sorcerer in a long hooded patchwork robe of dark purple and brown patches with the hood
+    down, a single short horn on its forehead, a wild white mane of hair, two small tusks, gold earrings, holding one
+    tall gnarled wooden staff topped with a pale blue ice orb in the hand on the right side of the image; the robe hem
+    above its bare blue feet; centred in its own cell, and in every cell the orb stays well below the top of the
+    grey box
+  attack: >-
+    stepping forward and leaning toward the heroes, the staff held upright in front of his chest in the same hand as
+    in the idle cell, the ice orb raised beside his head and glowing brighter, the free hand thrust forward with the
+    palm open; the whole staff and orb stay well inside the middle cell (the staff stays vertical, not pointed at the
+    cell edge)
+  hurt: >-
+    knocked back, the free hand thrown up, the staff held upright close to the body in the same hand as in the idle
+    cell
+  face: its blue ogre face with the single horn, tusks and small eyes is readable
+  extra_negative: a club, a cleaver, armour, two horns, a helmet, tan skin, grey skin, an ice beam, snowflakes
+  # approved: seed 1235 with this text (ROSTER_LOG R148, R150: best of 3); 1236 (R149: "... the staff still in the hand
+  # on the right side of the image ..., never moved to the other hand"): the orb cut by the cell top in attack and hurt
+  seeds: [1235, 1234, 1236]   # 1234 (ROSTER_LOG R147): the attack orb sliced, the hurt orb on row 1
+  retired_as: ogre_mage_v1
+- id: bigeyes
+  # "Bigeyes" (022): a fragile aquatic eye that paralyses with a gaze
+  size: small
+  floating: true
+  body: floating
+  motion: >-
+    Keep the frontal view in every cell: the big eye faces the viewer with its iris looking toward the heroes on the
+    right, never turned to a side profile; in the attack the whole body darts forward to the right, level; in the hurt
+    it is knocked back to the left and tilted back by about fifteen degrees; it always hovers, nothing touches the
+    ground; the fins and the tail fin move with the motion.
+  prompt: >-
+    a small floating eyeball creature: a round white eyeball with a big blue iris and a black pupil, red veins, two
+    small translucent blue fish fins on its sides and a short forked blue tail fin behind it; it hovers, nothing
+    touches the ground; in every cell it floats at the same height in its box with clear empty space below it
+  attack: darting forward toward the heroes, the iris staring wide, the fins swept back
+  hurt: knocked back, the eye squeezed half shut, the fins folding
+  face: the blue iris and pupil are the face; no mouth
+  extra_negative: a mouth, teeth, eyestalks, tentacles, a crown, legs
+  seeds: [1234]
+  retired_as: bigeyes_v1
+- id: garland
+  # FF1-homage knight boss; our own design (from the legacy sprite), one image per pose like the lich
+  size: boss
+  per_pose: true
+  design_ref: false
+  prompt: >-
+    a towering dark knight in heavy midnight-blue plate armour with gold trim, a full helm crowned with two large
+    curved ivory horns, two glowing red eyes in the visor slit, broad layered pauldrons, a long dark red cape, and a
+    broad steel greatsword held in both hands, standing tall and menacing
+  action_prompt: >-
+    a towering dark knight in heavy midnight-blue plate armour with gold trim, a full helm crowned with two large
+    curved ivory horns, two glowing red eyes in the visor slit, broad layered pauldrons, a long dark red cape, wielding
+    a broad steel greatsword
+  attack: >-
+    a crushing charge: he steps far forward on his front leg toward the heroes and brings the greatsword down in a huge
+    diagonal two-handed slash, torso twisted into the blow, cape flying out behind him
+  cast: >-
+    a dark spell stance: he plants the greatsword point-down in front of him with one hand and thrusts the other hand
+    high, crackling crimson energy gathering in the open palm, cape billowing upward
+  hurt: >-
+    knocked back by a heavy blow: staggering with one knee buckling, torso twisted away from the heroes, one arm thrown
+    up, the greatsword dragging low, cape flung forward
+  # pass F (docs/FEEDBACK_PLAN_2026-11-14.md 3.7): the heavy attack's raised hold; the idle already fills the cell
+  # height, so the raise must fit by crouching (same sprite size as Image 3), not by growing taller
+  attack_raise: >-
+    the wind-up of a crushing overhead blow, seen in the same three-quarter front view as Image 3 (body and helm turned
+    toward the viewer and the heroes on the right, never his back): the full-size horned helm exactly as in Image 3,
+    both large curved ivory horns, the visor slit with two glowing red eyes facing the viewer; the large layered
+    gold-trimmed pauldrons as big as in Image 3; both hands gripping the greatsword raised high above the helm, the
+    blade angled back over his shoulder, the greatsword the same length and the same broad width as in Image 3; chest
+    open toward the heroes, front foot planted forward, cape lifting behind him; he sinks into a deep crouch with both
+    knees bent so that the whole figure, horns and raised blade included, stays inside the grey box at exactly the same
+    pixel size as in Image 3 (the raised blade's tip is the highest point, well below the top of the image)
+  face: the face is hidden by the horned helm; two glowing red eyes in the visor slit are readable
+  extra_negative: a bare face, a skull, a shield, a second weapon
+  seeds: [1234]
+  sheet_seeds: {boss_attack: 1235, boss_attack_raise: 1235}   # boss_attack 1234: a stiff crouch with the guide box painted
+  # between the legs; boss_attack_raise 1234 (ACT1_LOG #28): back view, small helm, short thin sword (retry #31)
+  retired_as: garland_v1
+- id: gr_imp
+  # "Goblin Guard" (002, was a palette swap of the goblin): tougher, armoured, upright, shield and spear
+  size: small
+  body: biped
+  prompt: >-
+    stocky red-brown goblin soldier standing upright with a broad chest, a dented iron pot helm with a nose guard,
+    patched hide armour, exactly one small round wooden shield with an iron rim held in front on the side toward the
+    heroes (the right side of the image) and a short iron-tipped spear held upright in the other hand, small fierce
+    yellow eyes, thick bare legs and feet
+  attack: thrusting the spear forward at the heroes beside the one raised shield, one foot stepping forward
+  hurt: knocked back behind the one shield, the pot helm tipped over the eyes, the spear tilting back
+  face: its red-brown goblin face under the helm brim (small yellow eyes, a hooked nose, a snarl) is readable
+  extra_negative: two shields, a shield on the back, a dagger, a vest, a sword, a bow, a cape
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R80): two shields in the idle
+  retired_as: gr_imp_v1
+- id: wolf
+  size: small
+  prompt_rev: 2     # approved with the legacy sprite as design reference; keeps its cache key
+  prompt: >-
+    lean grey wolf on four legs with shaggy fur, a darker grey back, pointed ears, yellow eyes and bared white fangs
+  attack: springing through the air at the heroes, body stretched long, front paws reaching and jaws wide open to bite
+  hurt: yelping as it is knocked sideways, legs scrambling, head twisted back and ears flat
+  seeds: [1234]
+  # the gr_wolf palette swap (T4 1.1) is gone: Warg Wolf has its own sheet (ROSTER_PLAN 3.1 rule 3, ROSTER_LOG R86)
+  retired_as: wolf_v1
+- id: skeleton
+  size: small
+  prompt: >-
+    undead skeleton warrior, a full human skeleton with yellowed off-white bones, visible ribcage, spine and pelvis,
+    a skull with a toothed jaw and glowing red pinpoints in the eye sockets, a tattered dark red loincloth on a frayed
+    belt, a dented round iron shield strapped to one forearm, holding a chipped iron sword
+  attack: lunging forward on one bony leg with a big overhead sword slash, ribcage twisted into the swing
+  hurt: blasted backward, skull snapping back, bones rattling apart at the joints, sword arm flung wide
+  face: the skull's face is two glowing red eye sockets and a toothed jaw, readable in every cell
+  seeds: [1234]
+  retired_as: skeleton_v1
+- id: black_widow
+  # "Black Widow" (006): a basic spider (no poison in NES)
+  size: small
+  body: arthropod
+  prompt: >-
+    a glossy black spider seen from the side in a low wide stance, a big round shiny black abdomen with a bright red
+    hourglass mark on its side, a small head with a cluster of tiny red eyes and two short fangs, exactly eight long
+    thin jointed black legs, the two front legs raised
+  attack: lunging forward low toward the heroes, the two front legs reaching out and the fangs bared
+  hurt: knocked back, the body tipped up, the legs curling in, the front legs thrown up
+  face: a small cluster of tiny red eyes and the two fangs are readable
+  extra_negative: hair, fur, a web, a human face, more than eight legs
+  seeds: [1234]
+  retired_as: black_widow_v1
+- id: gigas_worm
+  # "Gigas Worm" (007): a large crawling worm, weak to fire
+  size: large
+  body: serpent
+  prompt: >-
+    a huge pink-grey segmented earthworm reared up in an S curve, thick glistening ringed segments with a paler band
+    near the front, a round open maw ringed with rows of small hooked teeth at the top end, the tail end coiled on the
+    ground; in every cell the raised front end and the maw stay well below the top of the grey box
+  attack: the front end lunging down toward the heroes with the toothed maw wide open, the body stretching
+  hurt: the front end recoiling back and up, the maw clenched shut, the body curling
+  face: no eyes; the round toothed maw is the readable feature
+  extra_negative: eyes, a face, legs, spikes, sand, a mound
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R84): the idle cut by the cell top
+  retired_as: gigas_worm_v1
+- id: gr_wolf
+  # "Warg Wolf" (008, was a palette swap of the wolf): bulkier, black, maned, scarred
+  size: small
+  body: quadruped
+  prompt: >-
+    a bulky heavy black warg on four legs seen from the side, much broader and heavier than a wolf, a thick bristling
+    mane of coarse fur over the shoulders and neck, a scarred muzzle with a heavy jaw and big yellowed fangs, small red
+    eyes, thick legs with big paws, a short bushy tail held low
+  attack: lunging forward low toward the heroes with the heavy jaws wide open, the mane bristling, all four paws pushing
+  hurt: knocked back, the head turned away with a yelp, the body hunched, the tail tucked
+  face: its scarred muzzle with red eyes and heavy fangs is readable
+  extra_negative: grey fur, white fur, a collar, a rider
+  seeds: [1234]
+  variants:
+    # the Grey Alpha (132, pass CS site boss, user ruling 2026-12-06 option A+C): the black fur to a 5-step
+    # silver-grey ramp (the purple rim, the three greys and the brown highlight), so the fur keeps its shading
+    - id: grey_alpha
+      map: {"#290831": "#525a6b", "#212121": "#636b7b", "#292929": "#7b8494", "#313131": "#a5adbd", "#5a4a42": "#ced6de"}
+  retired_as: gr_wolf_v1
+- id: werewolf
+  # "Werewolf" (009): a humanoid wolf whose bite poisons
+  size: small
+  body: biped
+  prompt: >-
+    an upright brown wolf-man standing on two digitigrade wolf legs, a shaggy brown fur body with a pale chest, a wolf
+    head with pointed ears and drooling fangs, long arms ending in hooked black claws, torn grey peasant trousers
+    hanging in rags below the knees
+  attack: >-
+    lunging forward and slashing with both clawed hands at the heroes, the jaws snapping; no slash trail, smear or
+    motion arc
+  hurt: knocked back, the head thrown back with a howl, the claws flung up
+  face: its wolf face with yellow eyes and drooling fangs is readable
+  extra_negative: four legs, a shirt, a weapon, a tail
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R87): a slash smear and a tail only in the attack
+  retired_as: werewolf_v1
+- id: zombie
+  # "Zombie" (010): a weak walking corpse
+  size: small
+  body: biped
+  prompt: >-
+    a shambling grey-green corpse standing upright in rotten brown peasant rags, a torn shirt and frayed trousers, bare
+    feet, one arm hanging limp at its side, the other arm reaching forward, a slack open jaw, sunken white eyes, patchy
+    thin hair
+  attack: lurching forward and grabbing at the heroes with the reaching arm, the jaw gaping, the limp arm swinging
+  hurt: jolted back, the head lolling to one side, the limp arm flopping, the body sagging
+  face: its rotting face with sunken white eyes and a slack open jaw is readable
+  extra_negative: bandages, a shroud, claws, a weapon, a crouch
+  seeds: [1234]
+  retired_as: zombie_v1
+- id: ghoul
+  # "Ghoul" (011): three hits and paralysis; crouched and clawed (distinct from the zombie)
+  size: small
+  body: biped
+  prompt: >-
+    a crouched hairless grey ghoul low on bent legs, a thin wiry body with visible ribs, long arms reaching the ground
+    with long black claws, hollow cheeks, a lipless mouth of sharp teeth, small glowing yellow eyes, pointed ears, a
+    tattered dark loincloth
+  attack: springing forward low at the heroes, both clawed hands raking out, the teeth bared
+  hurt: knocked back on its haunches, the claws thrown up in front of its face, hissing
+  face: its gaunt grey face with glowing yellow eyes and sharp teeth is readable
+  extra_negative: clothes, a shirt, a shroud, a weapon, hair, standing upright
+  seeds: [1234]
+  retired_as: ghoul_v1
+- id: cobra
+  # "Cobra" (013): a small venomous snake
+  size: small
+  body: serpent
+  prompt: >-
+    an olive-green cobra coiled on the ground with its front third raised upright, a wide spread hood with dark bands
+    and a pale eye-like marking, a cream belly with scale rings, small golden eyes and bared white fangs, a flicking
+    forked tongue
+  attack: striking forward and down at the heroes with the fangs bared and the hood flared wide
+  hurt: recoiling back and up, the hood folding, the mouth snapping shut, the coils tightening
+  face: its golden eyes and bared fangs on the hooded head are readable
+  extra_negative: legs, a second head, a rattle, a human face
+  seeds: [1234]
+  retired_as: cobra_v1
+- id: ogre_chief
+  # "Ogre Chief" (015): a better-armoured ogre leader (distinct from the ogre: iron plate, horned helm, cleaver)
+  size: large
+  body: biped
+  prompt: >-
+    a grey-skinned ogre warlord, huge and bulky, wearing riveted iron chest and shoulder plates, an iron helm with two
+    curved horns, a belt hung with small skulls over a leather kilt, iron-shod boots, holding a huge two-handed
+    cleaver with a notched blade, a jutting underbite with two tusks, small angry eyes
+  attack: swinging the cleaver down in a great overhead chop at the heroes, stepping forward, the body leaning in
+  # approved: seed 1234 with this text (ROSTER_LOG R92, R95: best of 3). 1235 (R93, "... knocked askew but still on his
+  # head ..."): armour lost, cape; 1236 (R94, + "a riveted iron breastplate covering the whole chest ... (in every
+  # cell)", a hurt "leaning far back", a cape/cloak/bare chest in the negative): the cleaver cut at the top, a cloak
+  hurt: knocked back, staggering, the helm knocked askew, the cleaver dragged low
+  face: its grey ogre face with small angry eyes and tusks under the horned helm is readable
+  extra_negative: a club, a loincloth only, tan skin, a shield
+  seeds: [1234, 1235, 1236]
+  retired_as: ogre_chief_v1
+- id: lizard
+  # "Lizard" (016): solid hide, frequent critical hits
+  size: small
+  body: quadruped
+  prompt: >-
+    a stocky green iguana-like lizard in a low sprawl seen from the side, rough pebbled green scales with darker bands,
+    a spiky dorsal crest along its back, a hanging throat dewlap, a blunt head with a golden eye, short strong legs
+    with clawed feet, a long thick tail lying on the ground
+  attack: >-
+    lunging forward low with the jaws open in a snapping bite at the heroes, the crest raised, the body stretched long
+    and low, all four feet still on the ground (no leap)
+  hurt: >-
+    flinching back low, the head turned away and pulled in, the back arching a little, the tail curling, all four feet
+    still on the ground (no rearing up)
+  face: its blunt lizard head with the golden eye and open jaws is readable
+  extra_negative: wings, a frill, fire, horns, standing upright
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R96): a leap attack and a rear-up hurt
+  retired_as: lizard_v1
+- id: sahagin
+  # "Sahagin" (018): a basic fish-man (bare, trident)
+  size: small
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and extend the arms and the trident far from the body. Draw only the parts and clothing named in the
+    description, the same in every cell: no cape, cloak, scarf or extra cloth, and no slash trail, smear,
+    motion arc or motion lines.
+  prompt: >-
+    a lean sea-green fish-man standing upright on two webbed feet, a scaly body with a pale belly, a fish head with big
+    round black eyes and a wide mouth of small teeth, a tall spiny yellow fin crest on its head and down its back,
+    webbed clawed hands holding one long bone trident in the hand on the right side of the image, no armour or clothes
+  attack: >-
+    lunging forward and stabbing the bone trident at the heroes with both hands, the fin crest raised, the same one
+    trident as in the idle cell
+  hurt: knocked back, the fin crest flattened, the mouth gaping, the trident tilted back in the same hand
+  face: its fish face with big round black eyes and a wide mouth is readable
+  extra_negative: armour, a shield, a cape, a crown, a spear, a second trident, a fish tail instead of legs, an anglerfish lure
+  seeds: [1234]
+  retired_as: sahagin_v1
+- id: sahagin_chief
+  # "Sahagin Chief" (019): coral armour, red crest, barbed spear and shell shield
+  size: small
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and extend the arms and the spear far from the body. Draw only the parts and clothing named in the
+    description, the same in every cell: no cape, cloak, scarf or extra cloth, and no slash trail, smear,
+    motion arc or motion lines.
+  prompt: >-
+    a stocky dark blue fish-man warrior wearing a few large clearly shaped plates of pink and white coral armour on the
+    chest and shoulders, a tall red fin crest on top of its head, a big fish face with large round gold eyes and a
+    heavy underbite of small teeth, clearly visible and not covered by the crest, exactly one round spiral seashell
+    shield on the arm on the right side of the image (toward the heroes) and a long barbed spear in the hand on the
+    left side of the image, webbed feet
+  attack: >-
+    stepping forward and thrusting the barbed spear past the shield toward the heroes, the spear point on the right
+    side of the image ahead of the body, the one shell shield on the same arm as in the idle cell
+  hurt: >-
+    knocked back, the shell shield on the same arm raised in front of the chest, the red crest flattened, the spear
+    tilting back
+  face: its fish face with large round gold eyes and the heavy underbite is readable in every cell
+  extra_negative: a trident, a cape, a crown, twin blades, two shields, a fish tail instead of legs, an anglerfish lure, a spear pointing away from the heroes
+  # 1234 (ROSTER_LOG R115): the spear thrust to the left (away from the heroes), the face muddy
+  seeds: [1235, 1234]
+  retired_as: sahagin_chief_v1
+- id: shark
+  # "Shark" (021): a sea predator; a swimmer drawn without water (plan 4.3)
+  size: large
+  floating: true
+  body: swimmer
+  prompt: >-
+    a slim grey shark arched in a curve as if leaping, seen from the side, a pale belly, a tall dorsal fin, a crescent
+    tail fin, small black eyes, the jaws slightly open showing rows of white teeth; no water drawn
+  attack: lunging forward toward the heroes with the jaws gaping wide, the body straightening
+  hurt: >-
+    arching its body away from the heroes in a curve while staying horizontal, at the same height as in the idle cell,
+    the jaws clenched, the tail fin whipping
+  face: its shark head with a small black eye and rows of white teeth is readable
+  extra_negative: water, waves, splashes, bubbles, water streaks, motion lines, scars, legs
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R98): a vertical hurt cut at the bottom, streaks; 1235 (R99): attack and hurt sliced at the bottom
+  retired_as: shark_v1
+- id: tarantula
+  # "Tarantula" (023): a venomous spider, stouter and hairy (distinct from the black widow)
+  size: small
+  body: arthropod
+  prompt: >-
+    a big hairy tarantula seen from the side, covered in bristly brown fur with orange bands on the legs, a stout round
+    furry abdomen, a cluster of small black eyes on its head, two large raised curved fangs, exactly eight thick hairy
+    jointed legs planted wide; in every cell the spider is low and wide, its top about a fifth of the box below the
+    top edge
+  attack: >-
+    lunging forward low toward the heroes to bite, the body pushed forward, the two front legs raised only a little,
+    the big fangs bared; the body no taller than in the idle cell
+  hurt: knocked back, the body tipped back, the legs curling in
+  face: a small cluster of shiny black eyes on the front of the head and the two large fangs are readable in every cell
+  extra_negative: a glossy body, an hourglass mark, a web, more than eight legs
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R102): a rear-up attack; 1235 (R103): the idle touches the cell top
+  variants:
+    # the Broodmother (135, pass CS-2 site boss): the orange-brown fur to ash-white silk, the dark browns to venom
+    # violet-black (two ramps): a ghost-pale mother over two black daughters
+    - id: broodmother
+      map: {"#734231": "#5a635a", "#8c5239": "#737b73", "#944221": "#848c84", "#9c6339": "#a5ada5", "#bd6b39": "#c6cec6", "#ce8c5a": "#e7efe7", "#291818": "#211029", "#422121": "#311839", "#4a2929": "#422152", "#633931": "#52296b"}
+  retired_as: tarantula_v1
+- id: ghast
+  # "Ghast" (024): a tougher ghoul-like undead in a shroud, long arms (distinct from the zombie and the ghoul)
+  size: small
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and extend the arms and the long fingers far from the body. Draw only the parts and clothing named in the
+    description, the same in every cell: no cape, cloak, scarf or extra cloth beyond the shroud strips, which swing with the
+    motion, and no slash trail, smear,
+    motion arc or motion lines.
+  prompt: >-
+    a gaunt tall purple-grey undead standing hunched in a rotting pale burial shroud hanging in strips from its
+    shoulders, very long thin arms reaching down past its knees ending in long bony fingers, a skull-like face with
+    stretched skin and two large bright green glowing eye sockets (big enough to read at sprite size), a lipless grin
+    of teeth, thin legs; in every cell the whole figure is centred in its own cell with empty space on both sides
+  attack: >-
+    lunging forward and reaching both long arms out toward the heroes, the shroud strips flying; the arms are bent at
+    the elbows so the hands stop well before the right edge of the middle cell and never cross into the next cell
+  hurt: >-
+    knocked back, both long arms flung up and back over its head away from the heroes, the head thrown back, the
+    shroud flapping
+  face: its skull-like face with two bright glowing green eyes and a lipless grin is readable in every cell
+  extra_negative: a weapon, armour, a hood, a crouch on all fours, a cape
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R118) and 1235 (R119): the green eyes lost in the cut, the attack hands crossing into the next raw cell and sliced
+  retired_as: ghast_v1
+- id: scorpion
+  # "Scorpion" (025): poisonous, two hits
+  size: small
+  body: arthropod
+  prompt: >-
+    a sand-yellow scorpion seen from the side, a segmented armoured body, two large raised pincers in front, a long
+    segmented tail arched high over its back ending in a dark curved stinger, a cluster of small dark eyes, exactly
+    eight jointed legs planted wide
+  attack: >-
+    lunging forward with the pincers snapping and the stinger itself striking forward over its back toward the
+    heroes; no venom spray, streak or motion line
+  hurt: >-
+    knocked back, still facing right with the head and pincers toward the heroes on the right and the tail over the
+    back on the left as in the idle cell, the pincers thrown up, the tail curling down
+  face: a small cluster of dark eyes and the pincers are readable
+  extra_negative: red shell, lobster claws, wings, more than eight legs
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R105): the hurt turned around; 1235 (R106): a venom streak in the attack
+  retired_as: scorpion_v1
+- id: shadow
+  # "Shadow" (026): an incorporeal undead whose touch blinds
+  size: small
+  floating: true
+  body: floating
+  prompt: >-
+    a drifting pitch-black silhouette of a man from the waist up, no legs, the lower body and the ragged edges
+    dissolving into wisps of black smoke, long thin black arms with clawed fingers, two glowing white eye points in the
+    dark head; it hovers, nothing touches the ground; in every cell it floats at the same height in its box with
+    clear empty space below it
+  attack: drifting forward and reaching a long clawed black hand out at the heroes, the smoke wisps trailing back
+  hurt: knocked back, the silhouette tearing at the edges, the arms flung up, the wisps scattering
+  face: two white eye points in the black silhouette, nothing else
+  extra_negative: a face, a mouth, clothes, a hood, chains, legs, colours other than black and grey
+  seeds: [1234]
+  retired_as: shadow_v1
+- id: green_slime
+  # "Green Slime" (027): a slime with near-impenetrable physical defence
+  size: small
+  body: blob
+  prompt: >-
+    a translucent green dome of slime resting on the ground, glossy with light highlights, small bubbles inside it and
+    a half-dissolved white bone floating inside the slime, darker green near the base
+  attack: >-
+    stretching and surging forward toward the heroes as a low leaning wave of slime, at most half again as tall as in
+    the idle cell, the same one bone inside
+  hurt: squashed flat and wide, quivering, the bubbles scattering, the same one bone inside
+  face: no face, no eyes; the readable detail is the half-dissolved bone inside
+  extra_negative: eyes, a face, a mouth, legs, puddles, drips on the ground, two bones, a skull
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R109): a tower attack with two bones
+  retired_as: green_slime_v1
+- id: crawler
+  # "Crawler" (028): many legs, eight hit attempts, paralysis
+  size: small
+  body: arthropod
+  prompt: >-
+    a pale yellowish-white segmented carrion grub seen from the side, a long plump body of ten ringed segments, many
+    short stubby legs along its underside, a ring of short wriggling pink feelers around a round mouth at the front end
+  attack: >-
+    lunging forward along the ground toward the heroes, the body stretched long, only the two front segments lifted a
+    little, the feelers spread wide around the mouth; no taller than half again its idle height
+  hurt: >-
+    knocked back, the body bunched up short and low, the front end curling down and under, the feelers clenched; no
+    taller than half again its idle height
+  face: no eyes; a ring of short feelers at the front end is readable
+  extra_negative: eyes, a face, wings, pincers, a stinger, long legs
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R111): a rear-up attack
+  retired_as: crawler_v1
+- id: gray_ooze
+  # "Gray Ooze" (029): amorphous, weak to lightning (distinct from the green slime: a flat puddle with pseudopods)
+  size: small
+  body: blob
+  prompt: >-
+    a low wide spreading grey puddle-blob resting on the ground, a dull mottled grey surface with a slight sheen, two
+    thick lumpy pseudopods raised up from its body like arms
+  attack: lashing both pseudopods forward toward the heroes, the body stretching toward them
+  hurt: the pseudopods pulled back down, the whole body flattened and rippling
+  face: no face, no eyes; the readable detail is the two raised pseudopods
+  extra_negative: eyes, a face, a mouth, bones inside, green colour, a dome shape
+  seeds: [1234]
+  retired_as: gray_ooze_v1
+- id: gargoyle
+  # "Gargoyle" (030): winged stone creature, four weak hits, earth protection
+  size: small
+  body: biped
+  motion: >-
+    The two stone bat wings stay attached behind the shoulders in every cell and spread or fold with the motion
+    (exactly two wings, as in the idle cell).
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and extend the arms and claws far from the body. Draw only the parts and clothing named in the
+    description, the same in every cell: no cape, cloak, scarf or extra cloth, and no slash trail, smear,
+    motion arc or motion lines.
+  prompt: >-
+    a crouching grey stone gargoyle on two clawed feet, cracked stone skin with chipped edges, two bat wings of stone
+    half raised behind the shoulders, two short curved horns, a snarling face with a wide fanged mouth and glowing
+    orange eyes, long arms with clawed hands, a short pointed tail; in every cell the whole figure is centred in its own cell with empty space on both sides, and its reaching claws and wings stop well before the edges of its cell
+  attack: >-
+    springing forward at the heroes with both clawed hands raking down in front of its chest, the elbows bent so the
+    claws stay well inside the middle cell, the two wings raised up behind it (exactly two wings, as in the idle cell)
+  hurt: >-
+    knocked back, both wings still visible behind the shoulders and half folded (exactly two wings, as in the idle
+    cell), cracks across its chest, the arms thrown up
+  face: its snarling stone face with glowing orange eyes and fangs is readable
+  extra_negative: red skin, a trident, a pedestal, feathers, a weapon, a third wing, a cape, flying stone chips
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R123): the attack claws sliced at the raw's one-third line, one wing in the hurt
+  variants:
+    # the Moon Sentinel (134, pass CS-2 site boss): the nine stone greys to moonstone white-blue, the orange eyes to
+    # moon cyan (two ramps)
+    - id: moon_sentinel
+      map: {"#292939": "#21314a", "#39424a": "#31425a", "#4a525a": "#42526b", "#5a5a63": "#52637b", "#636b6b": "#63738c", "#737b7b": "#7b8ca5", "#848c8c": "#94a5bd", "#949494": "#a5b5ce", "#a5ada5": "#c6d6e7", "#de8c39": "#9cefff"}
+  retired_as: gargoyle_v1
+- id: ogre
+  size: large
+  prompt_rev: 1     # approved before the action wording; keeps its cache key
+  prompt: >-
+    huge muscular tan-skinned ogre with a small crown-like crest of brown hair, small angry red eyes, two tusks, a
+    big belly, a brown loincloth with a gold belt buckle, holding a spiked wooden club
+  attack: swinging the spiked club down in a heavy overhead smash toward the heroes
+  hurt: rocking back on its heels, roaring, club arm thrown back
+  seeds: [1234]
+  retired_as: ogre_v1
+- id: bloodbones
+  # "Bloodbones" (031): a heavily strengthened skeleton (distinct from the skeleton: larger, breastplate, two blades)
+  size: small
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and extend the arms and both blades far from the body. Draw only the parts and clothing named in the
+    description, the same in every cell: no cape, cloak, scarf or extra cloth, and no slash trail, smear,
+    motion arc or motion lines.
+  prompt: >-
+    a large heavy-boned skeleton standing upright, thick bones of pale bone colour splashed with dark red blood stains,
+    a rusted iron breastplate over the ribs, a skull with two curved horns and burning red eye lights; in every cell it
+    holds exactly two notched curved blades, one in each bony hand, both blades clearly visible and apart from the
+    body: in the idle cell the blade in the hand on the left side of the image is held low and the blade in the hand
+    on the right side of the image is raised toward the heroes; in every cell the whole figure is centred in its own
+    cell with empty space on both sides, and its arms and blades stop well before the edges of its cell
+  attack: >-
+    lunging forward toward the heroes, the near arm slashing its blade down in front of the body and the far arm
+    raising its blade high behind the skull, the elbows bent so the blades stay well inside the middle cell; exactly
+    two blades, one in each hand, as in the idle cell, each one solid and clearly drawn
+  hurt: >-
+    knocked back, the horned skull thrown back, both blades flung out to the sides, still one in each hand
+  face: its horned skull with burning red eye lights is readable
+  extra_negative: a shield, a loincloth, yellow bones, a single sword, a third blade, a helmet, a cape, blurred or doubled blades
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R125): one blade in the idle, a muddle of blade streaks in the attack
+  retired_as: bloodbones_v1
+- id: mummy
+  size: small
+  prompt_rev: 2     # approved with the legacy sprite as design reference; keeps its cache key
+  prompt: >-
+    hunched mummy wrapped in dirty tan bandages with loose trailing strips, glowing orange eyes in a dark gap between
+    the wrappings, arms reaching forward
+  attack: lurching far forward, both bandaged arms stretched out to grab, loose wrappings streaming behind
+  hurt: knocked back and doubled over, head lolling, loose bandages whipping around it
+  face: only two glowing orange eyes show in a dark gap between the bandages, readable in every cell
+  seeds: [1234]
+  variants:
+    # the Grave Warden (129, pass CS site boss, user ruling 2026-12-06 option A+C): the tan wrappings and their dark
+    # bands to grave-moss green (two ramps)
+    - id: grave_warden
+      map: {"#847363": "#5a7342", "#94846b": "#6b844a", "#a5947b": "#849c5a", "#b5a58c": "#9cb573", "#c6b59c": "#b5c68c", "#5a4a4a": "#293929", "#735a5a": "#395231"}
+  retired_as: mummy_v1
+- id: wraith
+  # "Wraith" (035): an incorporeal hooded undead, chains, cold glow (distinct from the shadow: hood and chains)
+  size: small
+  floating: true
+  body: floating
+  prompt: >-
+    a hooded spectral figure with no legs, a tattered grey-blue hooded robe whose lower part fades into ragged wisps,
+    rusted iron chains wrapped twice around the torso, two thin pale grey hands with long fingers, a cold pale blue
+    glow on the robe edges; it hovers, nothing touches the ground; in every cell it floats at the same height in its
+    box with clear empty space below it, centred in its own cell
+  attack: >-
+    swooping forward toward the heroes, both thin hands reaching out with the elbows bent so the fingers stay well
+    inside the middle cell, the chains swinging, the wisps trailing back
+  hurt: knocked back, the hood thrown back a little, the hands flung up, the chains rattling, at the same height
+  face: a dark hood opening with two cold blue lights, no other face
+  extra_negative: legs, feet, a skull face, a scythe, a weapon, a lantern, black smoke silhouette
+  seeds: [1234]
+  variants:
+    # the Gloam Gaoler (136, pass CS-2 site boss): the eight blue robes to dusk violet ("gloam"), his rust chains kept
+    - id: gloam_gaoler
+      map: {"#182942": "#211831", "#29394a": "#312942", "#394a63": "#42395a", "#4a5a73": "#524a6b", "#5a6b84": "#635a84", "#6b8c9c": "#7b739c", "#84a5bd": "#9c94b5", "#9cc6d6": "#bdb5d6"}
+  retired_as: wraith_v1
+- id: anaconda
+  # "Anaconda" (036): a large constrictor (no hood: distinct from the cobra)
+  size: large
+  body: serpent
+  prompt: >-
+    a thick heavy green-brown constrictor snake in a raised coil, olive-green scales with large dark brown blotches, a
+    pale yellow belly, a broad flat head with small yellow eyes and no hood, the thick body coiled in loops on the
+    ground with the head and neck raised; in every cell the raised head stays well below the top of the grey box and
+    well inside its cell
+  attack: >-
+    the head striking forward toward the heroes with the jaws wide open, the neck stretched, the coils tightening, the
+    head well inside the middle cell
+  hurt: the head recoiling back, the jaws shut, the coils bunching up tight
+  face: its broad snake head with small yellow eyes is readable
+  extra_negative: a hood, a rattle, legs, a second head, bands of bright colour
+  seeds: [1234]
+  retired_as: anaconda_v1
+- id: hyenadon
+  # "Hyenadon" (037): a prehistoric hyena-beast with a crushing bite
+  size: small
+  body: quadruped
+  prompt: >-
+    a prehistoric hyena-beast on four legs seen from the side, drawn low and compact, a sloped back with high heavy
+    shoulders and low hips,
+    tan fur with dark brown spots, a short bristly mane along the neck, an oversized prehistoric head, much bigger than
+    a hyena's, with a massive bone-crushing jaw and big blunt teeth, small dark eyes, round ears, a short tail; in every
+    cell the bristly mane and the shoulders stay well below the top of the grey box
+  attack: >-
+    lunging forward low with the huge jaws wide open to bite the heroes, the head thrust forward, all four feet still
+    on the ground (no leap), no taller than half again its idle height; only the animal itself: no motion arc,
+    swoosh, smear or trail
+  hurt: knocked back, the head turned away with the jaws snapped shut, the back hunched, all four feet on the ground
+  face: its huge jaw and small dark eyes are readable
+  extra_negative: stripes, a mane of long hair, horns, a saddle, rearing up, a motion arc, a swoosh, a smear
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R129): a swoosh arc over the attack; 1235 (R130): the attack mane on the cell top row
+  variants:
+    # Gravemaw (140, pass CS-3 site boss): the tan fur to grave grey, the spots and brown shades to charcoal
+    - id: gravemaw
+      map: {"#6b4a31": "#4a4a52", "#ad7b5a": "#8c8c94", "#bd8c63": "#a5a5ad", "#ce9463": "#bdbdc6", "#ce9c6b": "#cecede", "#523931": "#212121", "#634239": "#292931", "#735242": "#313139", "#845a42": "#393942", "#846352": "#42424a", "#94634a": "#4a4a4a", "#9c6b52": "#52525a"}
+  retired_as: hyenadon_v1
+- id: lesser_tiger
+  # "Lesser Tiger" (038): a big cat
+  size: small
+  body: quadruped
+  prompt: >-
+    an orange tiger with black stripes and a white belly and muzzle, on four legs seen from the side, crouched low
+    ready to pounce, the long striped tail curved, green eyes, small round ears
+  attack: >-
+    lunging forward low at the heroes, the body stretched long and close to the ground, one front paw swiping out at
+    chest height with the claws out and the elbow bent, the jaws open showing the fangs, the hind feet and the other
+    front foot on the ground (no leap), no taller than its idle height, the head and the paw well inside the middle
+    cell
+  hurt: knocked back, flinching low with the ears flat and the eyes shut, the tail lashing, all four feet down
+  face: its tiger face with green eyes and fangs is readable
+  extra_negative: sabre teeth, wings, a mane, spots, rearing up, a leap
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R132): a leap attack with the raised paw sliced
+  retired_as: lesser_tiger_v1
+- id: minotaur
+  # "Minotaur" (039): a bull-headed brute with two big hits
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the axe with the elbows bent, so every reaching part stays well inside its own cell. Draw only the
+    parts and clothing named in the description, the same in every cell: no cape, cloak, scarf or extra cloth, and no
+    slash trail, smear, motion arc or motion lines.
+  prompt: >-
+    a huge muscular minotaur standing upright on hooved legs, a brown-furred bull head with two long curved horns and a
+    brass nose ring, a bare muscular chest crossed by a brown leather harness with an iron buckle, a short leather
+    kilt, holding one big double-bladed iron axe in both hands; centred in its own cell, and in every cell the horn
+    tips stay well below the top of the grey box (about a tenth of the box below its top edge)
+  attack: >-
+    stepping forward toward the heroes at the end of a downward chop: the double-bladed axe head is out in front of
+    him on the right side of the image, low at knee height, both hands on the haft, the horns lowered, the axe head
+    well inside the middle cell (not swung back behind him)
+  hurt: knocked back, the bull head thrown back with a bellow, the axe dragged low in one hand
+  face: its bull face with the nose ring, wide nostrils and angry eyes is readable
+  extra_negative: a cape, a shield, a club, a second axe, armour plates, wings, an axe swung back behind the body
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R134): the attack is a backswing away from the heroes; 1235 (R135): the idle horns cut by the cell top
+  retired_as: minotaur_v1
+- id: hill_gigas
+  # "Hill Gigas" (040): a hill giant (furs and a tree club; distinct from the fire and ice gigas)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the club with the elbows bent, so every reaching part stays well inside its own cell. Draw only the
+    parts and clothing named in the description, the same in every cell: no cape, cloak, scarf or extra cloth, and no
+    slash trail, smear, motion arc or motion lines.
+  prompt: >-
+    a ruddy-skinned hill giant with a big belly and a shaggy brown beard, a tunic of patched brown and grey furs, a
+    rope belt with a lumpy sack tied to it, bare feet, holding one huge club made from a tree trunk with stubs of
+    branches; in the idle cell the club rests on his shoulder, held close to the body in the hand on the right side
+    of the image; tall and filling the box, centred in its own cell, and the whole club stays well inside its cell in
+    every cell
+  attack: >-
+    stepping forward toward the heroes at the end of a downward smash: the club held in both hands, its head on the
+    ground just in front of his front foot, the body leaning in, the whole club well inside the middle cell (not
+    raised overhead, not reaching the cell edge)
+  hurt: >-
+    knocked back, staggering, both hands still gripping the club held up across his chest, the head thrown back
+  face: its ruddy bearded face with small eyes and a big nose is readable
+  extra_negative: armour, a helmet, horns, a cape, flames, ice, a metal weapon, a second club, a club raised overhead
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R138): an overhead wind-up attack, the club switched hands in the hurt; 1235 (R139): the club sliced at the raw cell edges, switched hands again
+  retired_as: hill_gigas_v1
+- id: earth_elemental
+  # "Earth Elemental" (041): a lumbering boulder giant (a biped, distinct from the other elementals)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the boulder arms with the elbows bent, so every reaching part stays well inside its own cell. Draw
+    only the parts named in the description, the same in every cell: no cloth, no debris flying, and no smear, motion
+    arc or motion lines.
+  prompt: >-
+    a lumbering giant made of packed brown earth and grey boulders, a hunched heavy body, huge arms ending in boulder
+    fists, short thick legs, patches of green moss and dangling roots, glowing amber cracks running through its body,
+    a blank boulder head; drawn compact and a little narrower than the grey box, the arms close to the body with the
+    fists in front of it, centred in its own cell with clear empty space on both sides in every cell
+  attack: >-
+    stepping forward and smashing both boulder fists down onto the ground just in front of its front foot, the elbows
+    bent, the fists well inside the middle cell (not reaching the cell edge)
+  hurt: >-
+    knocked back, staggering, leaning away from the heroes, both boulder arms pulled in and raised in front of its
+    chest, the elbows bent so both fists stay well inside the right cell, cracks glowing brighter
+  face: a blank boulder head with two glowing amber eye slits, no mouth or skin
+  extra_negative: a human face, skin, flames, water, a weapon, flying rocks, loose chips, a mound under it
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R141): the hurt's arm sliced at the raw's one-third line; 1235 (R142): the idle and attack fists sliced at the two-thirds line
+  retired_as: earth_elemental_v1
+- id: troll
+  size: large
+  prompt: >-
+    hulking green-skinned troll with a hunched back and a big belly, very long arms ending in clawed hands, short
+    bowed legs, warty mottled skin, a row of dark green spikes along its head and spine, small yellow eyes, a wide
+    mouth with two upward tusks, a ragged brown loincloth on a rope belt, holding a crude wooden mallet
+  attack: lunging forward on one huge leg and swinging the mallet in a wide sideways sweep, whole body twisting
+  hurt: rocked backward, hunched over with an arm thrown up to shield its face, snarling
+  seeds: [1234]
+  retired_as: troll_v1
+- id: wight
+  # "Wight" (043): an armoured undead knight (corroded mail with flesh; distinct from skeleton and bloodbones)
+  size: small
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the sword with the elbows bent, so every reaching part stays well inside its own cell. Draw only the
+    parts and clothing named in the description, the same in every cell: no cape, cloak, scarf or extra cloth, and no
+    slash trail, smear, motion arc or motion lines.
+  prompt: >-
+    an undead knight in grey steel chain mail spotted with green-brown rust and a dented open-faced iron helm with a
+    clear opening, a withered pale grey face inside it with two bright white eye lights in deep sockets clearly
+    visible, grey withered hands, holding one straight rusted longsword in the hand on the right
+    side of the image, a torn dark tabard over the mail; centred in its own cell, and the whole sword stays well
+    inside its cell in every cell
+  attack: >-
+    stepping forward toward the heroes at the end of a downward slash: the sword low in front of him in the same hand,
+    the blade well inside the middle cell (not raised overhead, not reaching the cell edge), the same one sword as in
+    the idle cell
+  hurt: >-
+    knocked back, the helmed head thrown back with the helm still on, the sword arm flung out, still holding the
+    same straight sword
+  face: its withered pale grey face with two bright white eye lights inside the open helm is readable in every cell
+  extra_negative: a shield, a cape, bare bones, a skull without flesh, horns, a second sword, a curved blade, a closed visor
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R144): the face unreadable, the sword curved and the helm gone in the hurt
+  variants:
+    # the Fever Wight (130, pass CS site boss, user ruling 2026-12-06 option A+C): the brown tabard ramp to a sickly
+    # yellow-green (one ramp; its rust specks on the blade follow it)
+    - id: fever_wight
+      map: {"#524239": "#7b8429", "#635242": "#8c9431", "#312129": "#424a18"}
+    # the Barrow King (133, pass CS-2 site boss, user ruling 2026-12-06: a wight variant, not a second mummy): the
+    # tabard to silver-blue grave-silk and the light greys (hood crown, sword gleam, trim) to tarnished elven gold
+    - id: barrow_king
+      map: {"#312129": "#424a63", "#524239": "#737b9c", "#635242": "#a5adc6", "#949494": "#9c7b39", "#a5a5a5": "#c6a552"}
+  retired_as: wight_v1
+- id: ochre_jelly
+  # "Ochre Jelly" (044): stacked lumpy jelly (distinct from the slime, ooze and flan)
+  size: small
+  body: blob
+  prompt: >-
+    a stacked lumpy mustard-yellow jelly resting on the ground, three soft glossy round lumps piled on each other, the
+    biggest at the bottom, a bright glossy sheen and a few thick drips running down its sides (attached to it)
+  attack: >-
+    the top lumps surging forward toward the heroes as a low leaning mass, at most half again as tall as in the idle
+    cell, the same three lumps
+  hurt: squashed down flat and wide, the lumps sagging into each other, quivering
+  face: no face, no eyes; the readable detail is the glossy stacked lumps
+  extra_negative: eyes, a face, a mouth, bones inside, green colour, grey colour, puddles on the ground, drips on the ground
+  seeds: [1234]
+  retired_as: ochre_jelly_v1
+- id: cockatrice
+  size: small
+  prompt_rev: 2     # approved with the legacy sprite as design reference; keeps its cache key
+  prompt: >-
+    cockatrice: a large rooster-like bird with a red comb and wattle, iridescent green and purple body feathers, a
+    teal snake-like tail, yellow beak and yellow scaly legs
+  attack: darting forward with neck fully stretched to peck, wings flared wide, tail lashing
+  hurt: tumbling backward with feathers bursting loose, wings flailing, beak open in a squawk
+  seeds: [1234]
+  retired_as: cockatrice_v1
+- id: sphinx
+  # "Sphinx" (048): lion body, eagle wings, human face
+  size: large
+  body: quadruped
+  prompt: >-
+    a sphinx on four legs seen from the side: a tawny lion body with big paws, two large feathered eagle wings folded
+    half up on its back (exactly two wings), a stern human face with a striped blue-and-gold headdress hanging to the
+    shoulders, a lion tail with a tuft; the head and wings inside the box
+  attack: >-
+    lunging forward low with one big front paw swiping at the heroes, the wings raised, the face snarling, the hind
+    feet on the ground, no taller than half again its idle height, the paw well inside the middle cell
+  hurt: knocked back, the wings flared, the head turned away, all four feet on the ground
+  face: its stern human face under the striped headdress is readable
+  extra_negative: a lion face, a mane, a beard, horns, a third wing, a rider, rearing up
+  seeds: [1234]
+  retired_as: sphinx_v1
+- id: ankheg
+  # "Ankheg" (050): an armoured burrowing centipede, venom
+  size: large
+  body: arthropod
+  prompt: >-
+    a big armoured rust-brown centipede seen from the side, a compact body of about eight overlapping shiny plates
+    (the whole centipede, tail end included, well inside its own cell with empty space on both sides), many short
+    jointed legs on the ground, the front third raised up low with a plated head, two huge curved mandibles and a drop
+    of green venom at their tips (attached), small black eyes; in every cell the raised front stays well below the top
+    of the box
+  attack: >-
+    lunging the head forward and down toward the heroes with the mandibles spread wide, the front a little lower than
+    in the idle cell (no taller than its idle height); the head and the mandible tips end well before the right edge
+    of the middle cell (not reaching the cell edge)
+  hurt: >-
+    knocked back, still facing right with the head and mandibles toward the heroes on the right and the tail on the
+    left as in the idle cell, the head pulled down and back, the mandibles clenched, the legs scrabbling; no taller
+    than its idle height (no rearing up, never turned around)
+  face: its plated head with small black eyes and huge mandibles is readable
+  extra_negative: wings, a stinger tail, pincers, soft pale skin, a rear-up taller than the box
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R152): the attack mandible sliced, a rear-up hurt; 1235 (R153): the hurt turned around, the attack tail sliced
+  retired_as: ankheg_v1
+- id: red_piranha
+  # "Red Piranha" (052): larger, deep red and plated. Swimmer wording after the R156/R158/R160 refusals (ROSTER_LOG
+  # batch B): the accepted R157 / shark R100 phrasing, no "belly ... no lower" or "same size" clause, plus the
+  # floating "idle at its lowest" motion line (water_elemental R241)
+  size: small
+  floating: true
+  body: swimmer
+  motion: >-
+    Keep the fish level and horizontal in every cell. The idle cell shows it at its lowest; in the attack and the
+    hurt it rises a little, with more empty space below it: in the attack it darts forward to the right; in the hurt
+    it is knocked back to the left with the body bent into a gentle curve; it always hovers, nothing touches the
+    ground; the fins and the tail move with the motion.
+  prompt: >-
+    a stocky deep-bodied river fish seen from the side, a tall rounded body covered in rows of hard rust-orange and
+    dark bronze scales, a thick bony bronze plate over the head, a heavy jutting lower jaw with the mouth closed, a
+    yellow eye, spiky dorsal and lower fins, a ragged forked tail; it hovers horizontally, nothing touches the ground,
+    no water drawn; in every cell it floats in the upper part of its box with clear empty space below it, centred in
+    its own cell
+  attack: >-
+    darting forward toward the heroes, the heavy lower jaw dropped open, the body level and horizontal, the head well
+    inside the middle cell
+  hurt: >-
+    knocked back, the body bent into a gentle curve while staying horizontal, the jaw closed, the spiky fins flattened
+  face: its yellow eye under the bony head plate and the heavy jutting lower jaw are readable
+  extra_negative: water, bubbles, splashes, motion lines, streaks, silver scales, green scales, red colour, legs, a vertical body, an eyeball body
+  seeds: [1236, 1235, 1234]   # 1234 (ROSTER_LOG R160) and 1235 (R277): no image (PROHIBITED_CONTENT); 1236: the orchestrator's final attempt, bronze / rust, no "teeth" or "fierce" (R282: accepted, the hurt sliced on the bottom row). DEFERRED (R283): 3 of 3 used; R282 can be re-cut offline (0 images) once the framework clamps per-frame floating offsets
+  # (the classic pass's `piranha` palette swap, 051, left on 2026-12-02: the Piranha is its own user-rendered sheet)
+  retired_as: red_piranha_v1
+- id: crocodile
+  # "Crocodile" (053): a dark green crocodile (distinct from the white crocodile)
+  size: large
+  body: quadruped
+  prompt: >-
+    a long dark green crocodile in a low sprawl seen from a three-quarter side view, the long tail curved round behind
+    it so the whole crocodile, tail included, is no wider than the grey box
+    and sits in the middle of its own cell with empty space on both sides in every cell, a ridged scaly back with rows of bumps, a pale yellow belly, long jaws open a
+    little showing jagged teeth, a yellow eye, short splayed legs with claws
+  attack: >-
+    lunging forward low with the long jaws snapping wide open at the heroes, all four feet on the ground, no taller
+    than half again its idle height, the snout well inside the middle cell
+  hurt: knocked back low, the jaws snapped shut, the head turned away, the tail thrashing, all four feet down
+  face: its long toothed jaws and yellow eye are readable
+  extra_negative: water, white scales, barnacles, wings, rearing up, standing upright
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R161): the hurt's rear sliced at the raw cell line (196 px cell)
+  retired_as: crocodile_v1
+- id: white_crocodile
+  # "White Crocodile" (054): a larger pale albino crocodile with barnacles
+  size: large
+  body: quadruped
+  prompt: >-
+    a huge pale albino crocodile, bone-white and pale pink scales, in a low sprawl seen from a three-quarter side view,
+    the thick tail curved round behind it so the whole crocodile, tail included, is no wider than the grey box
+    and sits in the middle of its own cell with empty space on both sides in every cell, clusters of grey barnacles crusted on its
+    back and tail, pink eyes, broad short heavy jaws with yellowed teeth (the snout tip well inside the cell), old
+    scars on the snout, thick splayed legs
+    with claws; heavier and broader than a common crocodile
+  attack: >-
+    lunging forward low with the broad jaws snapping wide open at the heroes, all four feet on the ground, no taller
+    than half again its idle height; the body a little shorter than in the idle cell, the tail curled up tight behind
+    the hips (not stretched back), the whole crocodile from tail tip to snout well inside the middle cell
+  hurt: >-
+    knocked back low, seen from the side as in the idle cell, the jaws snapped shut, the head pulled back, the tail
+    thrashing, all four feet down
+  face: its broad toothed jaws and pink eye are readable
+  extra_negative: water, green scales, dark scales, wings, rearing up, standing upright
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R163): the idle snout sliced, a top-down hurt; 1235 (R164): the attack tail sliced at the raw cell line
+  retired_as: white_crocodile_v1
+- id: ochu
+  # "Ochu" (055): a carnivorous plant (distinct from the neochu: green, one maw, four smooth vines)
+  size: large
+  body: rooted
+  prompt: >-
+    a carnivorous green plant monster: a big round green bulb with a wide toothy maw full of thorn-like teeth, sitting
+    on a tangled brown root mass that rests on the ground, exactly four thick green vine tentacles growing from the
+    bulb, two on each side, a few broad leaves at its base, a small pink flower on top; in every cell the whole plant
+    stays well inside its own cell
+  attack: >-
+    the bulb lunging forward with the maw gaping wide, the two front vines reaching toward the heroes and curling
+    into hooks in front of the bulb, the root mass in place on the ground, exactly four vines as in the idle cell;
+    every vine tip curls back well before the right edge of the middle cell (not reaching the cell edge)
+  hurt: >-
+    the bulb recoiling back, the maw snapped shut, the vines curling in, the root mass in place, exactly four vines as
+    in the idle cell
+  face: no eyes; the toothy maw is the readable feature
+  extra_negative: eyes, a face, legs, a pot, a second maw, a fifth vine, thorns on the vines, purple colour
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R166): the attack vines sliced at the raw cell line, five or six vines
+  retired_as: ochu_v1
+- id: neochu
+  # "Neochu" (056): a bigger purple-black thorned ochu with two maws and poison sacs
+  size: large
+  body: rooted
+  prompt: >-
+    a bigger carnivorous plant monster of purple-black flesh: two round bulbs side by side on one thick stalk, each
+    with its own wide toothy maw, sitting on a heavy dark root mass that rests on the ground, exactly four thick
+    heavy purple vine tentacles as thick as an arm, each one solid and joined to the stalk, with short sharp thorns
+    along them, swollen sickly yellow-green poison sacs on the stalk; in every cell
+    the whole plant stays well inside its own cell
+  attack: >-
+    the bulbs lunging forward with both maws gaping wide, the two front thorned vines reaching toward the heroes and
+    curling into hooks in front of the bulbs at the height of the stalk, the root mass in place, exactly four vines
+    and two maws as in the idle cell; every vine stays below the bulbs and curls back well before the right edge of
+    the middle cell (no vine raised above the bulbs, none reaching the cell edge)
+  hurt: >-
+    both bulbs recoiling back, the maws snapped shut, the thorned vines curling in, the root mass in place
+  face: no eyes; the two toothy maws are the readable feature
+  extra_negative: eyes, a face, legs, a pot, green colour, a third maw, a fifth vine, a pink flower, thin vines, loose thorns
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R168): the attack vines cut at the cell top and the raw cell line; 1235 (R169): thin broken vines, stray pieces
+  retired_as: neochu_v1
+- id: hydra
+  # "Hydra" (057): three green heads on long necks (distinct from the fire hydra)
+  size: large
+  body: quadruped
+  prompt: >-
+    a three-headed green hydra on four thick legs seen from the side, a heavy scaly green body with a pale belly,
+    exactly three long necks each ending in a horned green serpent head with yellow eyes, the three heads spread apart
+    at different heights, a thick tail; the heads inside the box; the whole creature, tail tip to snout, sits in the middle of its own cell with empty space on both sides in every cell
+  attack: >-
+    the three heads striking forward toward the heroes with the jaws open: exactly three heads as in the idle cell,
+    one high, one in the middle and one low, each on its own long neck and clearly apart from the others (three necks,
+    three heads, no more); all four feet on the ground, the heads well inside the middle cell
+  hurt: >-
+    knocked back, the three necks recoiling and twisting back, exactly three heads as in the idle cell, all four feet
+    on the ground
+  face: its three serpent heads with yellow eyes are readable
+  extra_negative: a fourth head, two heads, wings, fire, smoke, red scales, rearing up
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R171): four heads in the attack
+  retired_as: hydra_v1
+- id: horned_devil
+  # "Horned Devil" (058): a winged devil with a trident
+  size: small
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and thrust the trident with the elbows bent, so every reaching part stays well inside its own cell. The two
+    bat wings stay attached behind the shoulders in every cell (exactly two wings, as in the idle cell). Draw only the
+    parts named in the description, the same in every cell: no cape, cloak or cloth, and no smear, motion arc or
+    motion lines.
+  prompt: >-
+    a red-skinned devil standing on two hooved legs, curled black ram horns, two black bat wings half raised behind the
+    shoulders, a long thin barbed tail, two bright yellow eyes clearly visible and a fanged grin, a lean muscular body, holding one black iron
+    trident in the hand on the right side of the image; centred in its own cell
+  attack: >-
+    lunging forward and stabbing the trident steeply down toward the heroes' feet in the same hand as in the idle
+    cell, the trident angled down in front of its legs, its prongs well inside the middle cell (not reaching the cell
+    edge), the wings spread, the same one trident as in the idle cell
+  hurt: >-
+    knocked back, the wings folding, the free arm thrown up, the trident held upright close to the body in the same
+    hand as in the idle cell
+  face: its red devil face with yellow eyes and a fanged grin under the ram horns is readable
+  extra_negative: grey stone skin, feathers, a cape, fire, a sword, a third wing, a second trident
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R173): the attack trident prongs sliced at the raw cell line
+  retired_as: horned_devil_v1
+- id: pyrolisk
+  # "Pyrolisk" (059): a small fiery bird-lizard (distinct from the cockatrice and basilisk)
+  size: small
+  body: bird
+  prompt: >-
+    a small fiery bird-lizard standing on two scaly lizard legs, a body of ember-orange and red feathers with glowing
+    yellow tips, small flame-edged wings, a hooked black beak, burning yellow eyes, a long scaly lizard tail curving
+    behind it; centred in its own cell
+  attack: >-
+    darting forward with the neck stretched to peck at the heroes, the wings flared, the tail counter-swinging, the
+    beak well inside the middle cell, no taller than half again its idle height
+  hurt: knocked back, the feathers ruffled, the wings flailing, the beak open in a screech
+  face: its burning yellow eyes and hooked beak are readable
+  extra_negative: a snake tail head, a rooster comb, a crest crown, six legs, fire breath, flames outside the body
+  seeds: [1234]
+  retired_as: pyrolisk_v1
+- id: fire_elemental
+  # "Fire Elemental" (060): a living pillar of flame (floating; distinct from the other elementals)
+  size: large
+  floating: true
+  body: floating
+  motion: >-
+    Keep the figure upright and level in every cell, its lower point at the same height as in the idle cell: in the
+    attack it surges forward to the right, leaning only its upper body and arms toward the heroes; in the hurt it is
+    knocked back to the left and tilted back by about fifteen degrees; it always hovers, nothing touches the ground;
+    the flames and trailing parts move with the motion.
+  prompt: >-
+    a living pillar of flame with a molten glowing core in its chest, the fire shaped into a tall figure with two
+    flame arms, the flames orange, yellow and deep red with crisp black outlines, the lower part tapering into a
+    flickering point; it hovers, nothing touches the ground; in every cell it floats at the same height in its box
+    with clear empty space below it, well above the bottom of the box, centred in its own cell
+  attack: >-
+    surging forward toward the heroes, both flame arms reaching out with the elbows bent so they stay well inside the
+    middle cell, the flames streaming back, at the same height as in the idle cell
+  hurt: >-
+    knocked back, the flames flattened and streaming back, the arms thrown up, at the same height, still burning in the
+    same bright orange, yellow and red as in the idle cell
+  face: a fierce face formed from the flame itself (two bright yellow eyes and a dark open mouth), no human skin
+  extra_negative: skin, a human body, legs, a rock body, smoke, sparks outside the body, fireballs, a ground fire, dull brown colours
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R176): attack and hurt sliced on the bottom row; 1235 (R177): the hurt dimmed to a dull brown
+  retired_as: fire_elemental_v1
+- id: astos
+  # "Astos", the dark-elf usurper (033): death magic (RUB) and a sickle staff
+  size: boss
+  per_pose: true
+  design_ref: false
+  body: biped
+  prompt: >-
+    Astos, a regal dark-elf usurper king, tall and slender, with ash-grey skin, long straight white hair, long pointed
+    ears, sharp cruel features with narrow glowing violet eyes, and a jagged black iron crown; layered robes of deep
+    violet and black with silver trim, reaching to his shins, over thin fitted silver armour (a silver breastplate and
+    small pauldrons) with a high collar, black boots; he holds a tall black staff ending in a curved silver sickle
+    blade upright in the hand on the left side of the image, the other hand open at his side; both feet on the ground;
+    the whole figure, crown and sickle blade included, well below the top of the grey box (the crown tips about a
+    tenth of the image below the top edge); palette of ash grey, white, deep violet, black and silver
+  action_prompt: >-
+    Astos, exactly as in Image 3: the same ash-grey skin, long white hair, long pointed ears, glowing violet eyes and
+    jagged black iron crown, the same layered deep violet and black robes with silver trim over thin silver armour,
+    black boots, and the same tall black staff ending in a curved silver sickle blade
+  attack: >-
+    a sweeping sickle slash: he steps far forward toward the heroes and swings the sickle staff with both hands, the
+    staff held diagonally, its top end out in front of him toward the heroes with the curved silver sickle blade drawn
+    solid on it, the same size and shape as in Image 3; robes and white hair streaming behind him; the crown on his
+    head; no motion arc, smear or trail; at the same pixel size as in Image 3
+  cast: >-
+    casting a death curse: the staff held upright in the hand on the left side of the image as in Image 3, the other
+    hand thrust forward toward the heroes with a black death sigil (a dark rune circle edged with violet light)
+    floating just in front of the open palm and touching it; robes billowing; the crown on his head; at the same pixel
+    size as in Image 3
+  hurt: >-
+    struck hard: staggering back, the jagged crown slipping askew but still on his head, the robes flung forward, the
+    free arm thrown up, the staff still in the hand on the left side of the image as in Image 3
+  face: his ash-grey elven face with narrow glowing violet eyes and long pointed ears is readable
+  extra_negative: a shield, a second weapon, wings, a throne, a beard, a hood
+  seeds: [1234]
+  sheet_seeds: {boss_idle: 1235, boss_attack: 1235}   # boss_idle 1234 (ROSTER_LOG R42): the crown cut by the cell top;
+  # boss_attack 1234 (R44, "swings the sickle staff in a wide arc ..."): blade lost, a slash smear
+  # boss_attack 1236 (R122, orchestrator's shallow-lunge replacement, attempt 3 of 3, + a per-pose motion line without
+  # a cape): crown still 41 px below the idle, robe still spread, idle IoU 0.374 < R45's 0.415; not approved, R45 stays
+  retired_as: astos_v1
+- id: lich
+  # "the Rime Sovereign": original frost-undead knight-king boss (no legacy design reference; one image per pose)
+  size: boss
+  per_pose: true
+  design_ref: false
+  haze: true        # the mist at his feet is blended into the magenta key; clean it as background
+  prompt: >-
+    the Rime Sovereign, a towering gaunt undead knight-king in tall layered blackened-iron plate armour with frost
+    creeping over every edge, broad swept-back pauldrons shaped like frozen wings, a long tattered grey-blue mantle
+    hanging from the shoulders; no helmet: a bare cracked skull with a crown of jagged icicles growing out of the bone
+    and a thin rim of old tarnished gold, two pale cyan pinpoints of light deep in the eye sockets; he holds a long
+    two-handed glaive whose blade is clouded blue ice with faint cyan rune light running down the dark haft; cold mist
+    pools around his armoured boots and a few small ice shards hover near him; palette of blackened iron, frost white,
+    glacier blue and cyan glow with a single accent of tarnished gold
+  action_prompt: >-
+    the Rime Sovereign, a towering gaunt undead knight-king in tall layered blackened-iron plate armour with frost
+    creeping over every edge, broad swept-back pauldrons shaped like frozen wings, a long tattered grey-blue mantle
+    hanging from the shoulders; no helmet: a bare cracked skull with a crown of jagged icicles growing out of the bone
+    and a thin rim of old tarnished gold, two pale cyan pinpoints of light deep in the eye sockets; he wields a long
+    two-handed glaive whose blade is clouded blue ice with faint cyan rune light running down the dark haft; palette of
+    blackened iron, frost white, glacier blue and cyan glow with a single accent of tarnished gold
+  attack: >-
+    a ferocious lunging two-handed glaive slash: he steps far forward onto his front leg toward the heroes, back leg
+    stretched out behind, torso twisted hard into the swing, the glaive sweeping in a huge arc from high behind his
+    head down toward the heroes, mantle and pauldron edges whipping back with the motion, a short frost trail behind
+    the blade
+  cast: >-
+    a towering spell-casting stance: he rears up to full height, chest thrust out and skull tilted back, one gauntleted
+    arm thrust high overhead with a large crystal of freezing cyan magic forming above the open palm, the other arm
+    swinging the glaive out wide to the side, feet planted wide apart, mantle billowing upward in a magical wind
+  hurt: >-
+    staggered back by a heavy blow: still facing right with the chest and the skull face toward the viewer as in
+    Image 3, the whole body leaning back to the left away from the heroes, the skull head with its ice crown upright
+    on the neck and in full view, one head only, the free arm thrown out to the side (never across the face), knees
+    buckling; the glaive held the same way round as in Image 3, in the same hand, its ice blade low on the right and
+    its spearhead end up on the left, dipping toward the ground; cracks and small ice shards bursting from the chest
+    armour
+  # pass F 3.7: the heavy attack's raised hold (fits the cell by crouching, as garland's)
+  attack_raise: >-
+    the wind-up of an overhead glaive strike: both gauntlets lifting the glaive high above his crowned skull, the long
+    haft held diagonally with the blade swept back high behind his head; it is exactly the glaive of Image 3, as long as
+    in Image 3 (its dark haft nearly spans the image), with the same slim curved blade of clouded blue ice, the thin cyan
+    rune line inlaid along the blade, and the small spearhead point at its tip; no frost trail, smear or motion arc on
+    the blade. The skull face as crisp and readable as in Image 3 (cracked bone, two pale cyan eye lights, a toothed
+    jaw) and the tall crown of jagged icicles as in Image 3; mantle lifting; he sinks into a deep crouch with both knees
+    bent so that the whole figure, icicle crown and raised glaive included, stays inside the grey box at exactly the
+    same pixel size as in Image 3 (the raised blade is the highest point, well below the top of the image)
+  face: the skull face with two pale cyan eye lights and a toothed jaw is readable
+  extra_negative: a helmet or mask covering the skull, a sword, skulls on the shoulders, a throne, a second weapon
+  seeds: [1234]
+  sheet_seeds: {boss_attack_raise: 1236, boss_hurt: 1236}   # boss_hurt: pass R fix, ROSTER_FIX_PLAN defect 3 (1235, R284: glaive reversed, not a recoil). 1234 painted the guide's ground line across both boots (ACT1_LOG #29);
+  # 1235 (#30) drew a broad flat cleaver without the rune inlay or spearhead and a muddy skull (retry #32)
+  retired_as: lich_v1
+- id: mindflayer
+  # "Mindflayer" (070): a robed tentacle-faced caster
+  size: small
+  body: biped
+  motion: >-
+    Use a clear diagonal line of action through the whole body, shift the weight onto one leg, lean the torso toward
+    the heroes and reach the hands out with the elbows bent, so every reaching part stays well inside its own cell.
+    Draw only the parts and clothing named in the description, the same in every cell: no cape, cloak or extra cloth,
+    and no spell effects, smear or motion lines.
+  prompt: >-
+    a tall thin humanoid with pale lilac-mauve skin in a long black robe with dark red trim and a tall stiff black
+    collar rising behind the head like a fan, a bald domed lilac head with two white pupil-less eyes and exactly four
+    long tentacles hanging from the lower face like a beard in place of a mouth, clearly visible in every cell, long
+    thin lilac fingers; centred in its own cell with empty space on both sides
+  attack: >-
+    leaning forward toward the heroes, one thin hand reaching out with the fingers spread, the four face tentacles
+    lashing forward, exactly four tentacles as in the idle cell
+  hurt: knocked back, the head thrown back, the face tentacles curling, the hands thrown up
+  face: its domed purple head with white eyes and four face tentacles is readable
+  extra_negative: a mouth, a nose, a weapon, a staff, a hood, armour, a fifth tentacle, a cape, sparkles
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R191): monochrome purple, the face tentacles lost in the attack, no collar
+  retired_as: mindflayer_v1
+- id: ice_gigas
+  # "Ice Gigas" (071): a frost giant (distinct from hill and fire gigas)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the axe with the elbows bent, so every reaching part stays well inside its own cell. Draw only
+    the parts and clothing named in the description, the same in every cell: no cape, cloak, scarf or extra cloth, and
+    no smear, motion arc or motion lines.
+  prompt: >-
+    a huge frost giant with pale ice-blue skin, a long white beard of icicles, a mantle of white fur over the
+    shoulders, a dark blue leather kilt and fur boots, holding one big axe with a jagged blade of blue ice; in the idle
+    cell the axe rests on his shoulder close to the body; tall and filling the box, centred in its own cell, and the
+    whole axe stays well inside its cell in every cell
+  attack: >-
+    stepping forward toward the heroes at the end of a downward chop: the axe held in both hands, its ice blade on the
+    ground just in front of his front foot, the body leaning in, the whole axe well inside the middle cell (not raised
+    overhead, not reaching the cell edge)
+  hurt: >-
+    knocked back, staggering, the body leaning back to the left away from the heroes and the head thrown back, the
+    axe held exactly as in the idle cell: in the same hands, its ice blade up beside the same shoulder as in the idle
+    cell, the haft running down across his body the same way as in the idle cell, close to the body; the axe head
+    never crosses over to the other side of his body
+  face: his pale blue face with a white icicle beard and cold blue eyes is readable
+  extra_negative: fire, flames, a tree club, a hammer, a cape, horns, a helmet, snowflakes
+  seeds: [1236, 1235, 1234]   # pass R fix, ROSTER_FIX_PLAN defect 6: 1234 (ROSTER_LOG R193) swings the axe head to the left side in the hurt; 1235 (R286, the hurt pinned to the image-right shoulder): the idle put the axe on the left shoulder instead
+  retired_as: ice_gigas_v1
+- id: specter
+  # "Specter" (072): a tall robed spirit with long hands (distinct from shadow, wraith, ghost)
+  size: small
+  floating: true
+  body: floating
+  motion: >-
+    Keep the figure upright and level in every cell, its lower hem at the same height as in the idle cell: in the
+    attack it leans its upper body and long hands forward toward the heroes; in the hurt it is knocked back to the left
+    and tilted back by about fifteen degrees; it always hovers, nothing touches the ground; the robe hem and sleeves
+    move with the motion.
+  prompt: >-
+    a tall pale-blue robed spirit with no legs, a long flowing pale blue robe fading into a ragged hem, very long thin
+    pale hands with long fingers reaching from wide sleeves, a deep faceless hood; it hovers, nothing touches the
+    ground; in every cell it floats at the same height in its box with clear empty space below it, centred in its own
+    cell
+  attack: >-
+    leaning forward, both long hands reaching toward the heroes with the elbows bent so the fingers stay well inside
+    the middle cell
+  hurt: knocked back, the long hands flung up, the hood thrown back a little
+  face: a dark faceless hood opening with two small cold white lights
+  extra_negative: legs, chains, a skull, a weapon, a scythe, a lantern, black colour, a face
+  seeds: [1234]
+  retired_as: specter_v1
+- id: wyrm
+  # "Wyrm" (079): a wingless serpentine drake
+  size: large
+  body: serpent
+  prompt: >-
+    a wingless bronze serpentine drake, a long scaly bronze body coiled on the ground with the front raised in an S,
+    a horned dragon head with gold eyes, two short clawed forelegs near the head, a ridge of small spines along the
+    back; in every cell the raised head stays well below the top of the grey box and the whole wyrm sits in the
+    middle of its own cell with empty space on both sides
+  attack: >-
+    the head striking forward and down toward the heroes with the jaws open, the forelegs clawing, the coils in place
+    on the ground, the head well inside the middle cell
+  hurt: the head recoiling back and up, the jaws shut, the coils tightening
+  face: its horned dragon head with gold eyes is readable
+  extra_negative: wings, hind legs, fire breath, a hood, green scales, a rider
+  seeds: [1234]
+  retired_as: wyrm_v1
+- id: manticore
+  # "Manticore" (080): lion, bat wings, a bearded face, scorpion tail
+  size: large
+  body: quadruped
+  prompt: >-
+    a manticore on four legs seen from the side: a tawny lion body with a thick dark red mane, two dark leathery bat
+    wings half raised (exactly two wings), a bearded snarling human-like face inside the mane with sharp teeth, a
+    segmented scorpion tail arched up over its back ending in a big curved black stinger; the whole creature sits in the middle of
+    its own cell with empty space on both sides
+  attack: >-
+    lunging forward low with one front paw swiping and the scorpion tail striking forward over its back toward the
+    heroes, the wings raised, the hind feet on the ground (no leap), the paw and stinger well inside the middle cell;
+    only the animal itself: no swipe trail, smear or motion arc
+  hurt: knocked back, the wings flared, the tail curling down, all four feet on the ground
+  face: its bearded human-like face inside the red mane is readable
+  extra_negative: feathered wings, a headdress, a lion's muzzle, a third wing, two tails, rearing up, a swipe trail, a smear
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R204): a pale swipe smear under the attack paw, no stinger tip
+  retired_as: manticore_v1
+- id: baretta
+  # "Baretta" (081): a red-brown armoured burrower with shovel claws (no club tail)
+  size: large
+  body: quadruped
+  prompt: >-
+    a red-brown armoured burrowing beast on four legs seen from the side, a hunched back of overlapping spiked plates
+    like an armadillo, huge shovel-shaped front claws, a long narrow snout with small eyes, a short pointed tail; the
+    whole beast sits in the middle of its own cell with empty space on both sides
+  attack: >-
+    lunging forward and raking one huge shovel claw at the heroes at chest height with the elbow bent, the hind feet on
+    the ground (no leap), the claw well inside the middle cell
+  hurt: knocked back, curling up into its plates, the head tucked in, all four feet on the ground
+  face: its long snout with small dark eyes is readable
+  extra_negative: a club tail, sand colour, wings, horns, rearing up
+  seeds: [1234]
+  retired_as: baretta_v1
+- id: basilisk
+  # "Basilisk" (082): a six-legged crowned lizard (distinct from cockatrice and pyrolisk)
+  size: small
+  body: quadruped
+  prompt: >-
+    a low grey-green lizard seen from the side with a long low body and exactly six short clawed legs in three pairs
+    spaced evenly along the body: a front pair under the shoulders, a middle pair under the belly and a hind pair
+    under the hips, the three near-side legs clearly apart from each other and every foot on the ground; darker bands
+    on the body, a crown-like crest of pale spikes on its head, large gleaming yellow eyes, a long tail on the ground;
+    the whole lizard sits in the middle of its own cell with empty space on both sides
+  attack: >-
+    lunging forward low with the jaws open and the gleaming eyes wide toward the heroes, all six feet on the ground (no
+    leap), no taller than its idle height, the head well inside the middle cell
+  hurt: knocked back low, the eyes squeezed shut, the crest flattened, the tail curling, all six feet on the ground
+  face: its crowned lizard head with large gleaming yellow eyes is readable
+  extra_negative: four legs, eight legs, wings, feathers, a frill, orange colour, rearing up
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R208): the six legs read as four
+  variants:
+    # Stonegaze (139, pass CS-3 site boss): the body's eight grey-greens to fen black-green, the gold eyes to blood red; the white crest kept
+    - id: stonegaze
+      map: {"#313139": "#212918", "#424242": "#313921", "#4a5252": "#394229", "#52635a": "#4a5231", "#636b63": "#5a6339", "#6b7b6b": "#6b7342", "#738473": "#7b844a", "#8c9484": "#949c5a", "#7b6b31": "#7b1818", "#bda54a": "#d63131"}
+  retired_as: basilisk_v1
+- id: allosaurus
+  # "Allosaurus" (083): a two-legged predatory dinosaur
+  size: large
+  body: bird
+  prompt: >-
+    an olive-green predatory dinosaur standing on two strong legs, the body held level, a long stiff tail behind it, a
+    big head with two small brow horns above the eyes and a mouth of jagged teeth, two small three-fingered arms, a
+    paler belly and dark stripes on the back; the whole dinosaur, tail tip to snout, sits in the middle of its own cell
+    with empty space on both sides
+  attack: >-
+    snapping the head down low with the jaws wide open at the heroes, the head just above and in front of its front
+    foot (not stretched out to the cell edge), the tail raised to balance, both feet on the ground, the whole dinosaur
+    from tail tip to snout well inside the middle cell
+  hurt: >-
+    knocked back a step, still seen from the side facing right with the body level, the head pulled back a little,
+    the eyes squeezed shut and the jaws shut, both feet on the ground (not standing upright, not turned around)
+  face: its big head with brow horns, a yellow eye and jagged teeth is readable
+  extra_negative: feathers, wings, four legs, red-brown colour, a rider, rearing up vertical, a front view
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R210): the attack snout sliced at the raw cell line, an upright turned hurt
+  retired_as: allosaurus_v1
+- id: clay_golem
+  # "Clay Golem" (090): a crude reddish clay giant with a brow glyph (distinct from stone and iron golems)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the clay fists with the elbows bent, so every reaching part stays well inside its own cell. Draw
+    only the parts named in the description, the same in every cell: no cloth, no flying clay, no smear or motion lines.
+  prompt: >-
+    a crude reddish-brown clay giant, lumpy and uneven, with handprints and finger marks pressed into its body, thick
+    stubby arms with blunt clay fists, short thick legs, a round blank head with a glowing glyph on the brow and two
+    glowing eye slits; drawn compact, the arms close to the body, centred in its own cell with empty space on both
+    sides in every cell
+  attack: >-
+    stepping forward and smashing both clay fists down onto the ground just in front of its front foot, the elbows
+    bent, the fists well inside the middle cell (not reaching the cell edge)
+  hurt: >-
+    knocked back, leaning away from the heroes, both arms pulled in and raised in front of the chest, a dent in its
+    chest
+  face: a blank clay head with a glowing brow glyph and two glowing eye slits
+  extra_negative: a human face, stone blocks, metal, moss, a weapon, flying clay, a mound under it
+  seeds: [1234]
+  variants:
+    # the Deep Delver (137, pass CS-3 site boss): the clay's nine reds to the Heart's yellow ochre, its four dark shades to umber; the cream rune and eyes kept
+    - id: deep_delver
+      map: {"#733131": "#5a4218", "#7b3939": "#6b5221", "#8c4242": "#7b6329", "#9c4242": "#8c7331", "#a54a42": "#9c8439", "#b55a4a": "#ad9442", "#bd6352": "#bda552", "#c66b5a": "#c6ad63", "#e7a584": "#e7d69c", "#422129": "#291810", "#522931": "#312118", "#5a3139": "#422918", "#632931": "#4a3121"}
+  retired_as: clay_golem_v1
+- id: lava_worm
+  # "Lava Worm" (062): a black-crusted magma worm (distinct from the gigas worm: crust and magma, no pink)
+  size: large
+  body: serpent
+  prompt: >-
+    a huge worm with a black cracked rock crust over its ringed body, glowing orange-yellow magma showing through the
+    seams between the rings, reared up in an S curve with the tail end coiled on the ground, a round open maw at the
+    top end ringed with black stony teeth and glowing inside, small wisps of steam rising from its back (attached); in
+    every cell the raised front end and the maw stay well below the top of the grey box and inside its cell
+  attack: >-
+    the front end lunging down toward the heroes with the glowing maw wide open, the tail end still coiled tight in
+    place on the ground as in the idle cell, the whole worm from coil to maw well inside the middle cell (not reaching
+    the cell edges)
+  hurt: >-
+    the front end recoiling back and up, the maw clenched shut, the body curling, the magma seams still glowing as
+    brightly as in the idle cell
+  face: no eyes; the round glowing toothed maw is the readable feature
+  extra_negative: eyes, a face, legs, pink skin, sand, a mound, lava pools, fire outside the body
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R182): the attack tail sliced at the raw cell line, the hurt's seams went dark
+  retired_as: lava_worm_v1
+- id: hellhound
+  # "Hellhound" (063): a two-headed fire hound (large; distinct from wolf, warg, winter wolf)
+  size: large
+  body: quadruped
+  prompt: >-
+    a big two-headed black hound on four legs seen from the side, exactly two heads side by side on two thick necks,
+    each head with burning orange eyes and bared fangs, ember-orange manes of flickering fire along both necks and the
+    back (drawn as part of the body), a lean muscular black body, a thin whip tail with a flame tip; the whole creature, tail tip to snout, sits in the middle of its own cell with empty space on both sides in every cell
+  attack: >-
+    lunging forward low with both heads snapping at the heroes, the jaws wide open, exactly two heads as in the idle
+    cell, all four feet on the ground, no taller than half again its idle height, the heads well inside the middle cell
+  hurt: >-
+    knocked back, both heads turned away with a yelp, the fire manes flattened, exactly two heads as in the idle cell,
+    all four feet on the ground
+  face: its two hound heads with burning orange eyes and fangs are readable
+  extra_negative: a third head, one head, grey fur, white fur, wings, fire breath, flames outside the body, rearing up
+  seeds: [1234]
+  retired_as: hellhound_v1
+- id: fire_gigas
+  # "Fire Gigas" (065): a forge giant (molten skin, flaming hair, iron hammer; distinct from hill and ice gigas)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the hammer with the elbows bent, so every reaching part stays well inside its own cell. Draw only
+    the parts and clothing named in the description, the same in every cell: no cape, cloak, scarf or extra cloth, and
+    no smear, motion arc, motion lines or sparks.
+  prompt: >-
+    a huge giant with charred black-grey skin cracked with glowing orange molten veins, a mane of flaming orange hair
+    and a flaming beard (drawn as part of the head), a scorched leather smith's apron and iron bracers, holding one huge
+    iron forge hammer; in the idle cell the hammer rests on his shoulder close to the body; tall and filling the box,
+    centred in its own cell, and the whole hammer stays well inside its cell in every cell
+  attack: >-
+    stepping forward toward the heroes at the end of a downward slam: the hammer held in both hands, its head on the
+    ground just in front of his front foot, the body leaning in, the whole hammer well inside the middle cell (not
+    raised overhead, not reaching the cell edge)
+  hurt: >-
+    knocked back, staggering, both hands still gripping the hammer held up across his chest, the flaming hair
+    flattened
+  face: its charred face with glowing orange eyes inside the flaming hair is readable
+  extra_negative: furs, a tree club, ice, a cape, a sword, an anvil, flames outside the body, sparks
+  seeds: [1234]
+  retired_as: fire_gigas_v1
+- id: winter_wolf
+  # "Winter Wolf" (069): a frost wolf (distinct from wolf, warg, hellhound)
+  size: small
+  body: quadruped
+  prompt: >-
+    a white wolf on four legs seen from the side, thick white fur, a frosted pale blue mane over the neck and shoulders
+    with small icicles in it, pale blue eyes, a long bushy white tail, a faint frost mist at its muzzle drawn as a small
+    pale blue curl attached to the mouth; the whole wolf sits in the middle of its own cell with empty space on both
+    sides
+  attack: >-
+    lunging forward low with the jaws wide open to bite the heroes, all four paws on the ground (no leap), no taller
+    than half again its idle height, the head well inside the middle cell
+  hurt: >-
+    knocked back low, the head turned away with a yelp, the body hunched, the tail tucked, all four paws on the
+    ground (no rearing up), no taller than its idle height
+  face: its white wolf face with pale blue eyes and fangs is readable
+  extra_negative: grey fur, black fur, brown fur, two heads, fire, a collar, a rider, ice breath stream, rearing up
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R189): a rear-up hurt cut by the cell top
+  retired_as: winter_wolf_v1
+- id: remorazz
+  # "Remorazz" (073): a plated insect with heat-glowing back spines
+  size: large
+  body: arthropod
+  prompt: >-
+    a big segmented insect seen from the side, a long low body of pale blue-white armour plates, a row of red-hot
+    glowing orange spines along its back, a heavy plated head with small black eyes and short wide mandibles, exactly
+    six short strong jointed legs planted on the ground; the whole insect sits in the middle of its own cell with empty
+    space on both sides
+  attack: >-
+    lunging the plated head forward toward the heroes with the mandibles open, the back spines glowing brighter, the
+    body no taller than in the idle cell, the head well before the right edge of the middle cell
+  hurt: >-
+    knocked back, still facing right, the head pulled down and back, the mandibles clenched, the legs scrabbling, no
+    taller than its idle height (no rearing up, never turned around)
+  face: its plated head with small black eyes and mandibles is readable
+  extra_negative: wings, a stinger tail, pincers, fire outside the body, flames, rearing up, more than six legs
+  seeds: [1234]
+  retired_as: remorazz_v1
+- id: desert_baretta
+  # "Desert Baretta" (076): a sand ankylosaur with a club tail (distinct from the baretta)
+  size: large
+  body: quadruped
+  prompt: >-
+    a sand-coloured armoured ankylosaur on four short thick legs seen from the side, a low wide body under a domed
+    shell of tan plates studded with short spikes, a row of spikes along the sides, a small beaked head, a short thick
+    tail ending in a heavy bony club curled up behind it; the whole creature, tail club to snout, sits in the middle of
+    its own cell with empty space on both sides
+  attack: >-
+    swinging round to strike: the body twisted, the heavy club tail swung up over its back toward the heroes, all four
+    feet on the ground (no leap), the club well inside the middle cell
+  hurt: knocked back, the head pulled in under the shell, the tail dropped, all four feet on the ground
+  face: its small beaked head with a dark eye is readable
+  extra_negative: shovel claws, red-brown colour, wings, horns, rearing up, a long neck
+  seeds: [1234]
+  retired_as: desert_baretta_v1
+- id: sabertooth
+  # "Sabertooth" (077): a sabre-toothed cat (distinct from the lesser tiger)
+  size: large
+  body: quadruped
+  prompt: >-
+    a big tan sabre-toothed cat on four legs seen from the side, heavy muscular forequarters and short hind legs, a
+    short bobbed tail, sandy tan fur with faint darker spots on the legs, two huge curved white sabre fangs hanging
+    from the upper jaw, small fierce amber eyes; the whole cat sits in the middle of its own cell with empty space on
+    both sides
+  attack: >-
+    lunging forward low with the jaws gaping wide and the sabre fangs bared toward the heroes, one front paw swiping
+    at chest height with the elbow bent, the hind feet on the ground (no leap), no taller than its idle height, the
+    whole cat well inside the middle cell
+  hurt: knocked back, flinching low, the ears flat and the eyes shut, all four feet on the ground
+  face: its cat face with amber eyes and the two huge sabre fangs is readable
+  extra_negative: stripes, a mane, wings, orange fur, a long tail, rearing up, a leap
+  seeds: [1234]
+  retired_as: sabertooth_v1
+- id: wyvern
+  # "Wyvern" (078): a two-legged winged drake with a barbed stinger tail
+  size: large
+  body: bird
+  prompt: >-
+    a green wyvern standing upright like a big bird on only two strong clawed hind legs, the body tilted up, no front
+    legs or arms at all: its two large leathery green bat wings (exactly two) grow from the shoulders and fold at its
+    sides with a small claw at each wing joint, a long neck and a horned reptile head with yellow eyes, a long tail
+    ending in a big dark arrow-shaped barbed stinger curled up behind it; the whole wyvern, wing tips and tail included, sits in the middle of its own cell with
+    empty space on both sides
+  attack: >-
+    the neck stretched forward with the jaws open at the heroes and the stinger tail arched over its back, the wings
+    raised, both feet on the ground, the head and stinger well inside the middle cell
+  hurt: knocked back, the wings flared, the neck twisted back, both feet on the ground
+  face: its horned reptile head with yellow eyes is readable
+  extra_negative: front legs, four legs, a rider, fire breath, a third wing, feathers, rearing up
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R201): drawn as a four-legged dragon, no stinger barb, the tail hidden in the hurt
+  retired_as: wyvern_v1
+- id: weretiger
+  # "Weretiger" (084): an upright tiger-man (distinct from werewolf and rakshasa)
+  size: small
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and rake the claws with the elbows bent, so every reaching part stays well inside its own cell. Draw only the
+    parts and clothing named in the description, the same in every cell: no cape, cloak or extra cloth, and no slash
+    trail, smear or motion lines.
+  prompt: >-
+    an upright tiger-man standing on two digitigrade legs, orange fur with black stripes and a white chest, a tiger head
+    with green eyes and fangs, muscular arms ending in curved black claws, a brown leather kilt with a belt, a striped
+    tail; centred in its own cell with empty space on both sides
+  attack: >-
+    lunging forward and raking both clawed hands down in front of its chest at the heroes, the jaws snarling, the
+    claws well inside the middle cell
+  hurt: knocked back, the head thrown back with a roar, the claws flung up
+  face: its tiger face with green eyes and fangs is readable
+  extra_negative: a robe, a weapon, trousers, a shirt, wolf head, four legs, a cape
+  seeds: [1234]
+  retired_as: weretiger_v1
+- id: sand_worm
+  # "Sand Worm" (085): an ochre worm bursting from a sand mound (the mound is part of its body, plan 4.3)
+  size: large
+  body: serpent
+  base: a low mound of pale yellow sand around its lower body
+  prompt: >-
+    a huge ochre-yellow segmented worm bursting up from a low mound of sand, thick armoured ochre rings, the top end a
+    four-part jaw that opens like a flower into four pointed lobes ringed with teeth; in every cell the raised front end
+    stays well below the top of the grey box and the whole worm and mound sit in the middle of its own cell with empty
+    space on both sides
+  attack: >-
+    the front end lunging down toward the heroes with the four-part jaw spread wide open, the mound in place, the jaw
+    well inside the middle cell
+  hurt: the front end recoiling back and up, the four-part jaw clamped shut, the mound in place
+  face: no eyes; the four-part toothed jaw is the readable feature
+  extra_negative: eyes, a face, legs, pink skin, purple skin, lava, a separate rock, flying sand
+  seeds: [1234]
+  retired_as: sand_worm_v1
+- id: minotaur_zombie
+  # "Minotaur Zombie" (086): a rotting minotaur (distinct from the minotaur)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the cleaver with the elbows bent, so every reaching part stays well inside its own cell. Draw only
+    the parts and clothing named in the description, the same in every cell: no cape, cloak, scarf or extra cloth, and
+    no slash trail, smear or motion lines.
+  prompt: >-
+    a rotting undead minotaur, grey-green decaying hide torn open to show white ribs on one side, a bull skull head
+    with two short horns curving out to the sides, one whole and one snapped off halfway, the same two horns in every
+    cell, glowing pale green eye sockets, a tattered loincloth, holding one big rusted cleaver; in the idle cell the
+    cleaver hangs low in one hand; the horn tips well below the top of the grey box, centred in its own cell, the
+    whole cleaver well inside its cell in every cell
+  attack: >-
+    stepping forward toward the heroes at the end of a downward chop: the cleaver in both hands, its blade low in front
+    of him at knee height, the body leaning in, the whole cleaver well inside the middle cell (not raised overhead, not
+    reaching the cell edge)
+  hurt: >-
+    knocked back, the skull head thrown back, the cleaver held up across the chest in both hands
+  face: its bull skull with glowing green eye sockets and the broken horn is readable
+  extra_negative: a nose ring, a harness, brown fur, a double-bladed axe, a cape, two whole horns, long horns, a hornless skull
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R214): the idle horn cut by the cell top, the horns lost in the attack and hurt
+  retired_as: minotaur_zombie_v1
+- id: nightmare
+  # "Nightmare" (091): a black horse with a flaming mane (distinct from the crazy horse). The brief's violet flames
+  # are keyed out with the magenta background (ROSTER_LOG R222), so the flames are cold blue with cyan tips.
+  size: large
+  body: quadruped
+  prompt: >-
+    a black horse seen from the side, a lean glossy black body, a mane and tail of cold blue fire with bright cyan
+    tips (drawn as part of the body, with dark outlines), smouldering blue hooves, glowing cyan eyes; the whole horse,
+    tail tip to muzzle, sits in the middle of its own cell with empty space on both sides
+  attack: >-
+    a charging strike toward the heroes: the forelegs lifted only a little and kicking forward, the head thrust
+    forward and down with the teeth bared, the muzzle just above and in front of its front hooves, the hind hooves on
+    the ground, no rearing up, the whole horse well inside the middle cell
+  hurt: >-
+    knocked back, all four hooves on the ground (no rearing up), the head tossed up a little, one foreleg buckling,
+    the blue flame mane flattened, no taller than its idle height
+  face: the horse's head with glowing cyan eyes is readable
+  extra_negative: a rider, a saddle, a bridle, white patches, a horn, wings, orange fire, purple fire, violet, pink, magenta, rearing up
+  seeds: [1235, 1234, 1236]   # approved R223 (best of 3, R225). 1234 (R222): the violet flames keyed out, a rear-up hurt; 1236 (R224, with "the flame tail curled up close behind the hips (not streaming back), the whole horse from tail tip to muzzle well inside the middle cell" in the attack): the muzzle sliced at the raw cell line
+  retired_as: nightmare_v1
+- id: sea_scorpion
+  # "Sea Scorpion" (097): a red lobster-scorpion with crusher claws (distinct from the scorpion)
+  size: small
+  body: arthropod
+  prompt: >-
+    a red armoured lobster-scorpion seen from the side, a segmented red shell, two big heavy crusher claws held in
+    front of its head, a segmented tail arched up over its back ending in a curved stinger in every cell (the tail
+    always over the back, never lying flat behind), long thin antennae, small black eyes on stalks, exactly eight
+    jointed legs on the ground; the whole creature, claws to tail, sits in the middle of its own cell with empty
+    space on both sides
+  attack: >-
+    the body crouched low and the stinger tail struck forward over its back toward the heroes, both crusher claws
+    raised up in front of its face and pulled in close (not reaching forward), the claws and the antennae well before
+    the right edge of the middle cell; no venom spray, streak or motion line
+  hurt: >-
+    knocked back low, still facing right with the claws toward the heroes and the tail arched over the back as in the
+    idle cell, the claws pulled in, every leg on the ground, no taller than its idle height (no rearing up)
+  face: its small black stalk eyes and antennae are readable
+  extra_negative: sand-yellow shell, thin pincers, wings, more than eight legs, water, bubbles, rearing up, a flat tail
+  seeds: [1236, 1235, 1234]   # 1234 (ROSTER_LOG R234): no tail over the back in the idle, the attack claw sliced, a rear-up hurt; 1235 (R235): the attack claw sliced
+  retired_as: sea_scorpion_v1
+- id: sea_troll
+  # "Sea Troll" (098): a hunched blue-green troll with kelp hair (distinct from the troll)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and rake the webbed claws with the elbows bent, so every reaching part stays well inside its own cell. Draw
+    only the parts and clothing named in the description, the same in every cell: no cape, cloak or extra cloth, and no
+    slash trail, smear or motion lines.
+  prompt: >-
+    a hunched blue-green sea troll, long arms with webbed clawed hands, a heavy brow and a wide mouth with tusks,
+    tangled dark green kelp hair hanging over its shoulders, clusters of grey barnacles on its shoulders and back, a
+    ragged dark loincloth, webbed feet; hunched so its head and hair stay well below the top of the grey box in every
+    cell, centred in its own cell with empty space on both sides
+  attack: >-
+    lunging forward and raking both webbed claws down in front of its chest at the heroes, the elbows bent so the claws
+    stay well inside the middle cell
+  hurt: >-
+    knocked back, the head thrown back, the kelp hair flying, the arms flung out to the sides at shoulder height (not
+    above the head), the hands and hair well below the top of the grey box
+  face: its blue-green troll face with tusks under the heavy brow is readable
+  extra_negative: a weapon, a mallet, a club, green skin, water, a cape, fins on the head
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R237): the hurt's raised hand and hair cut by the cell top
+  retired_as: sea_troll_v1
+- id: tyrannosaur
+  # "Tyrannosaur" (103): a massive two-legged predator (distinct from the allosaurus: red-brown, huge head, tiny arms)
+  size: large
+  body: bird
+  motion: >-
+    Use a strong diagonal line of action through the whole body: lower the huge head and open the jaws toward the
+    heroes with the neck bent so the head stays just in front of the front foot, counter-swing the tail kept curved
+    up close behind the hips, so every part stays well inside its own cell. Both feet stay on the ground.
+  prompt: >-
+    a massive red-brown tyrannosaur standing on two thick legs seen from the side, a huge heavy head with a deep jaw
+    full of big teeth and a small orange eye, two tiny two-fingered arms, a heavy body held level, a thick tail curved
+    up behind the hips, rough red-brown scales with a paler tan throat and belly; the whole dinosaur, tail tip to snout,
+    sits in the middle of its own cell with empty space on both sides
+  attack: >-
+    snapping the huge head down low with the jaws wide open at the heroes, the head just above and in front of its
+    front foot (not stretched out to the cell edge), both feet on the ground, the whole tyrannosaur well inside the
+    middle cell
+  hurt: >-
+    knocked back a step, still seen from the side facing right with the body level, the head pulled back a little,
+    the eye squeezed shut and the jaws shut, both feet on the ground (not standing upright, not turned around)
+  face: its huge head with a small orange eye and big teeth is readable
+  extra_negative: feathers, wings, four legs, olive green colour, brow horns, stripes, a rider, standing upright, a front view
+  seeds: [1234]
+  retired_as: tyrannosaur_v1
+- id: stone_golem
+  # "Stone Golem" (109): carved grey stone blocks with runes and a lintel head (distinct from clay and iron golems)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the stone fists with the elbows bent, so every reaching part stays well inside its own cell. Draw
+    only the parts named in the description, the same in every cell: no cloth, no flying rocks, dust, smear or motion
+    lines.
+  prompt: >-
+    a giant built of square carved grey stone blocks fitted together, glowing pale blue runes cut into the chest and
+    arms, thick block arms with square stone fists, short block legs, the head a flat stone lintel beam with two
+    glowing blue rune eyes cut under it; drawn compact with the arms close to the body, tall and filling the box,
+    centred in its own cell with empty space on both sides
+  attack: >-
+    stepping forward and smashing one stone fist down onto the ground just in front of its front foot, the elbow
+    bent, the fist well inside the middle cell (not reaching the cell edge)
+  hurt: >-
+    knocked back, leaning away from the heroes, both block arms raised in front of the chest, a crack across one block
+  face: a flat stone lintel head with two glowing blue rune eyes
+  extra_negative: a human face, clay, metal, rivets, moss, a weapon, flying rocks, a mound under it
+  seeds: [1234]
+  retired_as: stone_golem_v1
+- id: rhyos
+  # "Rhyos" (120): a stone-hided chimera kin with a basilisk head, a ram head and a lion head (no wings)
+  size: large
+  body: quadruped
+  motion: >-
+    Use a clear diagonal line of action through the whole body but keep all four feet on the ground and the body low
+    (no leap, no rearing up): reach the heads toward the heroes with the necks bent so every head stays well inside
+    its own cell; the tail stays close to the body.
+  prompt: >-
+    a heavy four-legged beast seen from the side with a hide of cracked grey stone plates and exactly three different
+    heads on short thick necks from the shoulders, the same three in every cell and each clearly apart: one scaly grey
+    lizard head with a spiky crest and yellow eyes high on top, one curled-horn ram head in the middle (only one ram
+    head), and one maned grey lion head low in front; no wings, a short thick stone tail; the whole beast, tail to snout, sits in the middle of its own cell with empty space on both sides
+  attack: >-
+    lunging forward low with the lion head roaring toward the heroes, the lizard head and the ram head staying on
+    top of the shoulders exactly as in the idle cell (three heads in all, no new head), the heads above and just in front of
+    its front feet, all four feet on the ground, the whole beast well inside the middle cell; no breath
+  hurt: >-
+    knocked back, all four feet on the ground, the lion head flinching with the eyes shut, the lizard head and the
+    ram head staying on top of the shoulders exactly as in the idle cell (three heads in all, no new head), a crack
+    across the stone hide
+  face: the three heads (lizard, ram and lion) are clearly readable, the lion face with amber eyes in front
+  extra_negative: wings, a snake tail, a goat head, a dragon head, a fourth head, two ram heads, tawny fur, fire breath, rearing up, impact lines
+  seeds: [1236, 1235, 1234]   # 1234 (ROSTER_LOG R271): four heads (two rams); 1235 (R272): a fourth head in the attack and hurt
+  retired_as: rhyos_v1
+- id: ghost
+  # "Ghost" (099): a sheet-like spirit with a skull face (distinct from shadow, wraith, specter)
+  size: small
+  floating: true
+  body: floating
+  motion: >-
+    Keep the figure upright and level in every cell, its lower wisps at the same height as in the idle cell: in the
+    attack it leans forward and reaches its hands toward the heroes; in the hurt it is knocked back to the left and
+    tilted back by about fifteen degrees; it always hovers, nothing touches the ground; the wispy hem moves with the
+    motion.
+  prompt: >-
+    a wispy white sheet-like ghost with no legs, a rounded top and a ragged trailing hem, a skull-like face in the
+    sheet (dark eye hollows and a dark grinning mouth), two thin grasping white hands; it hovers, nothing touches the
+    ground; in every cell it floats at the same height in its box with clear empty space below it, centred in its own
+    cell
+  attack: >-
+    leaning forward, both grasping hands reaching toward the heroes with the elbows bent so they stay well inside the
+    middle cell, the hem streaming back
+  hurt: knocked back, the hands flung up, the sheet rippling
+  face: a skull-like face in the white wisp (dark eye hollows and a grinning mouth)
+  extra_negative: a hood, chains, legs, black colour, blue colour, a weapon, a lantern
+  seeds: [1234]
+  retired_as: ghost_v1
+- id: air_elemental
+  # "Air Elemental" (110): a whirlwind column with a stern face and debris caught in it
+  size: large
+  floating: true
+  body: floating
+  motion: >-
+    Keep the figure upright and level in every cell. The idle cell shows it at its lowest; in the attack and the hurt
+    it rises a little, so its lowest point is clearly higher than in the idle cell, with more empty space below it: in
+    the attack it leans its top and wind arms toward the heroes; in the hurt it is knocked back up and to the left and
+    tilted back by about fifteen degrees; it always hovers, nothing touches the ground; the swirl moves with the
+    motion, every streak attached to the body.
+  prompt: >-
+    a living whirlwind: a tall spinning column of pale grey-white and pale teal wind bands with crisp dark outlines,
+    wider at the top and narrowing to a twisting point below, two arms of swirling wind, a stern face formed from the
+    wind bands near the top (two hollow eyes and a frowning mouth), a few small brown rocks and leaves caught inside
+    the swirl and drawn within the wind, none flying loose; it hovers, nothing touches the ground; centred in its own
+    cell with empty space on both sides
+  attack: >-
+    the column leaning toward the heroes, both wind arms reaching out with the elbows bent so they stay well inside
+    the middle cell, the swirl spinning tighter
+  hurt: >-
+    knocked back, the column bent and fraying at the top, the arms thrown up, the same pale grey-white and teal colours
+    as in the idle cell
+  face: a stern face formed from the wind itself (two hollow eyes and a frowning mouth), no skin
+  extra_negative: skin, legs, a body, water, fire, separate rocks flying, loose streaks, lightning, a ground cloud, dust
+  seeds: [1234]
+  retired_as: air_elemental_v1
+- id: purple_worm
+  # "Purple Worm" (122): a colossal dark purple armoured worm with rows of teeth and a tail stinger
+  size: large
+  body: serpent
+  motion: >-
+    Coil and uncoil along a strong curve, strike the head toward the heroes with the front end bent so the maw stays
+    well inside its own cell, and keep the stinger tail tip on the ground beside the coils.
+  prompt: >-
+    a colossal worm of overlapping dark purple armour plates with pale lilac-grey rings between them and dark outlines,
+    reared up in an S from a heavy coil on the ground, the top end a round open maw lined with many rows of white teeth,
+    the tail tip ending in a curved black stinger resting on the ground beside the coil; in every cell the raised
+    front end stays well below the top of the grey box and the whole worm, stinger included, sits in the middle of its
+    own cell with empty space on both sides
+  attack: >-
+    the front end arched forward and down toward the heroes with the toothed maw gaping, the coil and the stinger in
+    place on the ground, the maw well inside the middle cell
+  hurt: >-
+    the front end recoiling back and up, the maw clenched shut, the coil tightening, the stinger in place
+  face: no eyes; the round maw with rows of teeth is the readable feature
+  extra_negative: eyes, a face, legs, pink skin, ochre colour, lava, sand, bright violet, magenta, a raised stinger
+  seeds: [1234]
+  retired_as: purple_worm_v1
+- id: sea_snake
+  # "Sea Snake" (096): a banded sea serpent with a paddle tail and fin crest
+  size: large
+  body: serpent
+  prompt: >-
+    a banded blue and white sea serpent coiled on the ground with the front raised in an S, bold alternating blue and
+    white bands, a fin crest along the head and neck, a flat paddle-shaped tail tip resting on the ground close beside
+    the coils in every cell (never raised or stretched out), small dark eyes, fangs; in every cell the raised head
+    stays well below the top of the grey box and the whole serpent, paddle tail included, sits in the middle of its
+    own cell with empty space on both sides
+  attack: >-
+    the head striking forward and down toward the heroes with the jaws open, the coils in place on the ground, the
+    head well inside the middle cell
+  hurt: the head recoiling back and up, the jaws shut, the fin crest flattened, the coils tightening
+  face: its snake head with small dark eyes and fangs under the fin crest is readable
+  extra_negative: water, waves, legs, a hood, wings, a rattle, green colour, a raised tail, streaks
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R232): the attack's paddle tail sliced at the raw cell line
+  retired_as: sea_snake_v1
+- id: iron_golem
+  # "Iron Golem" (123): a riveted iron golem with a furnace chest and chain-wrapped fists (distinct from clay, stone)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the iron fists with the elbows bent, so every reaching part stays well inside its own cell. Draw
+    only the parts named in the description, the same in every cell: no loose chains, sparks, smoke, smear or motion
+    lines.
+  prompt: >-
+    a huge iron golem of dark grey riveted iron plates, a barrel chest with a glowing orange furnace grate in the
+    middle, a small square head with two glowing orange eye slits, thick arms with huge iron fists wrapped tight in
+    heavy chains, thick legs; drawn compact with the arms close to the body, tall and filling the box, centred in its
+    own cell with empty space on both sides
+  attack: >-
+    stepping forward and smashing one chain-wrapped fist down onto the ground just in front of its front foot, the
+    elbow bent, the furnace glowing brighter, the fist well inside the middle cell (not reaching the cell edge)
+  hurt: >-
+    knocked back, leaning away from the heroes, both fists raised in front of the chest, the furnace flickering
+  face: a small square iron head with two glowing orange eye slits
+  extra_negative: a human face, bronze, stone blocks, clay, a blade arm, a cannon, swinging chains, loose chains, smoke, flames outside the grate
+  seeds: [1234]
+  retired_as: iron_golem_v1
+- id: ashen_queen
+  # "the Ashen Queen", Fiend of Fire: a sun priestess who entered the sacred flame and took her god's shape
+  size: boss
+  per_pose: true
+  design_ref: false
+  body: naga
+  base: the broken stone altar under her lowest coil
+  prompt: >-
+    the Ashen Queen, a towering six-armed sun priestess transformed by sacred fire; the upper body is a tall, graceful
+    humanoid torso of blackened, cracked stone-like skin with molten orange-gold light glowing through the fissures;
+    exactly six arms, three on each side: the upper pair raised holding a small radiant sun disc between them, the
+    middle pair in open blessing and offering gestures, the lower pair holding a curved ceremonial bronze blade (near
+    side) and a smoking censer on a chain (far side); a radiant crown of gold rays frames a cracked white ceremonial
+    mask; no legs: below the waist a vast serpentine tail of charcoal scales with ember-lit undersides, coiled around a
+    broken stone altar on the ground; palette of charcoal, ember orange, white-gold, bronze and ash grey
+  action_prompt: >-
+    the Ashen Queen, a towering six-armed sun priestess transformed by sacred fire, exactly as in Image 3: the tall
+    humanoid torso of blackened, cracked stone-like skin with molten orange-gold light in the fissures; exactly six
+    arms, three on each side, with the small radiant sun disc, the curved ceremonial bronze blade and the smoking censer
+    on a chain; the radiant crown of gold rays and the cracked white ceremonial mask; no legs: the vast serpentine tail
+    of charcoal scales with ember-lit undersides coiled around the broken stone altar; palette of charcoal, ember
+    orange, white-gold, bronze and ash grey
+  # approved boss_attack is seed 1234 with this text (ROSTER_LOG R2, R5: best of 3). The two retries asked for the blade
+  # leading the sweep: 1235 "the lower arm that holds the curved bronze blade in Image 3 sweeps across her body so the
+  # blade slashes far out in front of her toward the heroes ..." (R3: grey box background, four arms, props swapped);
+  # 1236 "... every prop stays in the same hand as in Image 3 ... sweeps it across the front of her body ..." (R4: an
+  # idle stance with the blade held flat across the waist, no lunge)
+  attack: >-
+    lunging forward on the coiled tail toward the heroes, the three near-side arms striking in one sweeping blow with
+    the bronze blade leading, the three far-side arms thrown back, the tail coil tightening around the altar
+  cast: >-
+    a sacred fire rite: she rises tall on the coiled tail, all six arms spread in a ritual formation, the sun disc
+    between the upper hands blazing white-gold, small sparks rising around her hands; the bronze blade stays in the
+    lower left hand and the censer in the lower right hand, as in Image 3
+  hurt: >-
+    struck hard: recoiling back over the coil, away from the heroes to the left, the crack in the mask flaring
+    brighter, the arms flung outward out of rhythm, the censer chain swinging; she still has exactly six arms, all six
+    clearly visible: three on the left side of the image (the upper one with the sun disc, the middle one open, the
+    lower one with the bronze blade) and three on the right side of the image (the upper one open, the middle one open,
+    the lower one with the censer on its chain), as in Image 3
+  # boss_attack_raise 1235 (R14) text: "... all six arms raised high overhead together, every one of the six hands
+  # lifted above the top of the radiant crown, the arms forming a tall V of three on each side ..." (a near copy of the
+  # idle); 1236 names every hand by image side (the wording that fixed the props in R8 / R10 / R21) and sinks the mask
+  attack_raise: >-
+    the wind-up of a crushing sunfire blow, in the same front view as Image 3 (torso and mask toward the viewer, never
+    her back): she sinks low into her coil, the torso lowered so that the mask sits near the middle of the image, and
+    lifts all six arms straight up above the radiant crown. On the left side of the image: the upper hand holds the sun
+    disc high above the crown, the middle hand is open above the crown, the lower hand grips the bronze blade raised
+    high above the crown. On the right side of the image: the upper hand is open above the crown, the middle hand is
+    open above the crown, the lower hand holds the censer chain up above the crown with the censer hanging from it.
+    Exactly six arms in a tall V, three on each side, all six clearly visible; the mask and crown exactly as in Image 3;
+    the tail coiled low and tight around the altar. This pose must look clearly different from Image 3: the mask much
+    lower and every hand above the crown. The whole figure, raised hands included, stays inside the grey box at exactly
+    the same pixel size as in Image 3 (the raised blade is the highest point, well below the top of the image)
+  face: the cracked white ceremonial mask with two burning slits is readable; no human face shows
+  extra_negative: legs, feet, four arms, eight arms, a second blade, a throne, wings
+  seeds: [1234]
+  sheet_seeds: {boss_cast: 1236, boss_hurt: 1235, boss_attack_raise: 1236}   # boss_cast 1234 (ROSTER_LOG R6): props swapped sides, frayed tail tip; 1235 (R7,
+  # with a long per-hand prop clause): magenta hole and fringe, five arms, muddy palette; boss_hurt 1234 (R9): five arms;
+  # 1235 (R10, approved as best of 3): pink key fringe on the smoke, forked tail tip; 1236 (R11, + "only a thin wisp
+  # of smoke from the censer"): clean but no recoil; boss_attack_raise 1234 (R13): guide box painted, arms not raised;
+  # 1235 (R14): a near copy of the idle; 1236 (R33): an exact copy of the idle. No boss_attack_raise is approved
+  # (deferred, ROSTER_LOG R34)
+  retired_as: ashen_queen_v1
+- id: sahagin_prince
+  # "Sahagin Prince" (093): a tall regal fish-man (distinct from the sahagin and the chief)
+  size: small
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and slash the blades with the elbows bent, so every reaching part stays well inside its own cell. The fin
+    cape is part of its body (fins joined to the shoulders and arms) and moves with the motion. Draw only the parts
+    named in the description, the same in every cell: no cloth cape or cloak, and no slash trail, smear or motion lines.
+  prompt: >-
+    a tall slender regal fish-man with deep indigo-blue scales and a pale silver belly, a flowing cape of long
+    sea-green fins with dark outlines joined to its shoulders and arms, a pearl circlet on its finned head, gold eyes, holding a
+    short curved blade of pink coral in each hand (exactly two blades, one in each hand); centred in its own cell with
+    empty space on both sides
+  attack: >-
+    lunging forward and slashing both coral blades down in front of its chest at the heroes, the elbows bent so the
+    blades stay well inside the middle cell, exactly two blades as in the idle cell
+  hurt: knocked back, the head thrown back, both blades flung out to the sides, still one in each hand
+  face: its regal fish face with gold eyes under the pearl circlet is readable
+  extra_negative: a trident, a spear, a shield, armour plates, a cloth cape, a crown, a third blade, an anglerfish lure, magenta, pink fins
+  seeds: [1234, 1235, 1236]   # approved R226 (best of 3, R229). 1235 (R227, + "the fin cape hangs close behind the body in every cell (never flying out behind it)", "a cape flying out behind"): pink slash smears; 1236 (R228, + the attack "with both short coral blades held crossed in front of its chest ... no slash trail, curved streak, smear or motion arc", "slash trails"): the hurt's blade sliced. Fins sea-green, not purple: bright violet is keyed out with the magenta background (ROSTER_LOG R222)
+  retired_as: sahagin_prince_v1
+- id: white_shark
+  # "White Shark" (094): a great white shark, scarred, broader and paler than the shark. Swimmer wording per the
+  # orchestrator ruling after R277 (no "fierce / teeth / bloody", the mouth slightly open). Attempt 3 follows the
+  # approved shark (R100): an arched idle (its lowest point is the low tail), a straightening attack and a horizontal
+  # hurt at the idle's height, with the default swimmer body line
+  size: large
+  floating: true
+  body: swimmer
+  prompt: >-
+    a great white shark arched in a gentle curve as if gliding down, seen from the side, a broad heavy body wider and
+    paler than a common shark, a slate-grey back and a white belly, a few old pale scars along its flank, a tall dorsal
+    fin, a crescent tail fin, a small black eye, the mouth slightly open; no water drawn; the whole shark from tail to
+    snout centred in its own cell with empty space on both sides
+  attack: >-
+    lunging forward toward the heroes, the mouth opened a little wider, the body straightening, the snout well inside
+    the middle cell
+  hurt: >-
+    arching its body away from the heroes in a curve while staying horizontal, at the same height as in the idle cell,
+    the mouth closed, the tail fin whipping
+  face: its shark head with a small black eye is readable
+  extra_negative: water, waves, splashes, bubbles, water streaks, motion lines, legs, a vertical body, red
+  seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R278): the attack a copy of the idle, the hurt sliced on the bottom row; 1235 (R279): both action cells sliced on the bottom row, a vertical hurt; 1236 (R280): both action cells sliced on the bottom row. DEFERRED (R281): 3 of 3 used, none approvable
+  retired_as: white_shark_v1
+- id: deepeyes
+  # "Deepeyes" (095): a bulbous abyssal eye with luminous tentacles (distinct from bigeyes, evil eye, death eye)
+  size: large
+  floating: true
+  body: floating
+  motion: >-
+    Keep the frontal view in every cell: the big eye faces the viewer with its iris looking toward the heroes on the
+    right, never turned to a side profile; in the attack the whole body surges forward to the right, level; in the hurt
+    it is knocked back to the left and tilted back by about fifteen degrees; it always hovers, nothing touches the
+    ground; the tentacles trail and move with the motion.
+  prompt: >-
+    a bulbous abyssal eye creature: a round dark slate-blue fleshy body that is one huge pale eye with a glowing teal
+    iris, exactly six thin dangling tentacles beneath it each ending in a small glowing teal light; it hovers, nothing
+    touches the ground; in every cell the body floats at the same height in its box with clear empty space below the
+    tentacle tips, centred in its own cell
+  attack: >-
+    surging forward toward the heroes, the iris staring wide and glowing, the same six tentacles as in the idle cell
+    (exactly six, no more) streaming back behind it to the left, the body at the same height as in the idle cell
+  hurt: >-
+    knocked back, the eye squeezed half shut, the same six tentacles as in the idle cell (exactly six, no more)
+    curling up under it, the body at the same height as in the idle cell
+  face: the big iris and pupil are the face; no mouth
+  extra_negative: a mouth, teeth, eyestalks, fins, a crown, wrappings, a seventh tentacle, eight tentacles, legs
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R230): nine tentacles in the attack, about eight in the hurt
+  retired_as: deepeyes_v1
+- id: water_elemental
+  # "Water Elemental" (100): a living wave crest with a face and arms
+  size: large
+  floating: true
+  body: floating
+  motion: >-
+    Keep the figure upright and level in every cell. The idle cell shows it at its lowest; in the attack and the hurt
+    it rises a little, so its lowest point is clearly higher than in the idle cell, with more empty space below it: in
+    the attack it surges forward and up to the right, leaning only its crest and arms toward the heroes; in the hurt
+    it is knocked back up and to the left and tilted back by about fifteen degrees; it always hovers, nothing touches
+    the ground; the water crest moves with the motion, attached to the body, with no separate drops.
+  prompt: >-
+    a living wave of blue water rising in a curling crest, the body formed of deep blue and pale aqua water with white
+    foam edges and crisp black outlines, two arms of water, a stern face formed from the water itself; it hovers,
+    nothing touches the ground; in every cell it floats at the same height in its box with clear empty space below it,
+    well above the bottom of the box, centred in its own cell
+  attack: >-
+    surging forward toward the heroes, the crest curling over and both water arms reaching out with the elbows bent so
+    they stay well inside the middle cell
+  hurt: knocked back, the crest collapsing, the arms thrown up, the same blue colours as in the idle cell
+  face: a stern face formed from the water itself (two pale eyes and a dark mouth), no human skin
+  extra_negative: skin, legs, a fish tail, a trident, separate drops, splashes outside the body, a ground puddle
+  seeds: [1235, 1234, 1236]   # approved R241 (best of 3, R243). 1234 (R240): the attack and hurt drawn lower than the idle, sliced on the bottom row; 1236 (R242, the prompt with "tall and large, filling most of the height of the grey box, with clear empty space below it" in place of "in every cell it floats at the same height in its box with clear empty space below it"): idle 83 px, a detached drop, the attack edge to edge
+  retired_as: water_elemental_v1
+- id: water_naga
+  # "Water Naga" (101): a blue-scaled naga with fin ears and a trident (large; distinct from medusa and spirit naga)
+  size: large
+  body: naga
+  prompt: >-
+    a blue-scaled naga: a muscular humanoid upper body with blue scales and a pale belly, fin-shaped ears, a fin crest
+    on the head, coral ornaments on the arms and neck, holding one gold trident in the hand on the right side of the
+    image, two arms, no legs: below the waist a long blue serpent tail coiled on the ground; in the idle cell the
+    trident is held upright close to the body; centred in its own cell with empty space on both sides, the trident
+    well below the top of the grey box
+  attack: >-
+    leaning forward over the coils toward the heroes and stabbing the trident steeply down in front of the coils in
+    the same hand as in the idle cell, the prongs well inside the middle cell (not reaching the cell edge)
+  hurt: >-
+    knocked back over the coils, the head thrown back, the trident held upright close to the body in the same hand
+  face: its blue-scaled face with fin ears and gold eyes is readable
+  extra_negative: legs, a second trident, a shield, snake hair, a hood headdress, green scales, wings
+  seeds: [1234]
+  retired_as: water_naga_v1
+- id: spirit_naga
+  # "Spirit Naga" (111): a naga sorceress with a cobra-hood headdress and a jewelled staff (large)
+  size: large
+  body: naga
+  motion: >-
+    Lean and twist the upper body above the coils along a clear diagonal, bend the elbows and keep the staff upright
+    and close to the body, so every part stays well inside its own cell; tighten or loosen the coils; the tail tip
+    stays on the ground beside the coils. Draw only the parts named in the description: no cape, no spell effects,
+    smear or motion lines.
+  prompt: >-
+    a naga sorceress: a slender humanoid upper body with dark plum-purple scales and a pale gold belly, gold armbands
+    and a jewelled gold collar, a tall cobra-hood headdress of gold and dark plum framing her stern face with green
+    eyes, two arms, holding one tall gold staff topped with a green jewel upright in the hand on the left side of the
+    image (the far hand, behind her) in every cell, no legs: below the waist a long dark plum-purple serpent tail coiled on the ground; centred in its own cell
+    with empty space on both sides, the staff top well below the top of the grey box
+  attack: >-
+    leaning forward over the coils toward the heroes, the free hand thrust forward with the fingers spread and the
+    elbow bent, the staff held upright in the same hand as in the idle cell, the green jewel glowing, both hands well
+    inside the middle cell
+  hurt: >-
+    knocked back over the coils, the head tilted back, the free hand flung up, the staff upright in the same hand
+  face: her stern face with green eyes under the cobra-hood headdress is readable
+  extra_negative: legs, a trident, a sword, snake hair, fins, wings, blue scales, green scales, bright violet, pink, spell effects, a staff in each hand
+  seeds: [1235, 1234]   # 1234 (ROSTER_LOG R258): the staff switches from the image-right hand (idle) to the image-left hand
+  retired_as: spirit_naga_v1
+- id: black_flan
+  # "Black Flan" (114): a glossy black pudding blob with a few yellow eyes (distinct from slime, ooze, jelly)
+  size: small
+  body: blob
+  motion: >-
+    Squash and stretch the whole mass: stretch it toward the heroes or flatten and bulge it, always one soft mass
+    resting on the ground, staying well inside its own cell; the same three eyes in every cell.
+  prompt: >-
+    a glossy black pudding blob resting on the ground, a rounded wobbly mound with bright white shine highlights and a
+    dark blue-grey rim light, exactly three small round yellow eyes on its front surface, no mouth; centred in its own
+    cell with empty space on both sides
+  attack: >-
+    the whole mass lunging and stretching forward toward the heroes in one soft wave, the three yellow eyes wide,
+    staying well inside the middle cell
+  hurt: >-
+    flattened and squashed down low, rippling, the three yellow eyes squeezed half shut
+  face: only three small yellow eyes on the glossy black surface, no mouth
+  extra_negative: a mouth, teeth, bones inside, green colour, grey colour, a fourth eye, arms, drips falling off, a puddle
+  seeds: [1234]
+  retired_as: black_flan_v1
+- id: soldier
+  # "Soldier" (115): a heavy bronze mechanical soldier with riveted plates and a blade arm (distinct from warmech, guardian)
+  size: large
+  body: biped
+  motion: >-
+    Use a strong diagonal line of action through the whole body, shift the weight clearly onto one leg, twist the
+    torso and swing the blade arm with the elbow bent, so every reaching part stays well inside its own cell. Draw
+    only the parts named in the description, the same in every cell: no cape, sparks, steam, smear or motion lines.
+  prompt: >-
+    a heavy humanoid mechanical soldier of riveted bronze plates, broad shoulders, a barrel-shaped chest, thick
+    jointed legs with flat metal feet, a rounded bronze helm-head with one horizontal glowing amber visor slit, the
+    right arm ending in a long broad metal blade held pointing down at its side, the left arm a three-fingered metal
+    hand; tall and filling the box, centred in its own cell with empty space on both sides, the blade well inside its
+    cell in every cell
+  attack: >-
+    stepping forward toward the heroes at the end of a downward chop: the blade arm swung down in front of him with
+    the blade tip on the ground just ahead of his front foot, the body leaning in, the whole blade well inside the
+    middle cell (not raised overhead, not reaching the cell edge)
+  hurt: >-
+    knocked back, the body leaning away from the heroes, the blade arm raised up across the chest, the visor
+    flickering
+  face: a rounded bronze helm-head with one glowing amber visor slit
+  extra_negative: a cannon, a domed head with a lens, teal plates, four legs, a shield, a cape, flesh, a face, sparks, steam
+  seeds: [1234]
+  retired_as: soldier_v1
+- id: drowned_sovereign
+  # "the Drowned Sovereign", Fiend of Water: an ancient king in impossibly flowing robes; the idle is the disguise,
+  # every action pose opens the robes on the abyssal creature beneath
+  size: boss
+  per_pose: true
+  design_ref: false
+  body: robed
+  idle_negative: tentacles, suckers, fins, fish features
+  prompt: >-
+    the Drowned Sovereign, an ancient, composed human king crowned with tarnished gold set with pearls, an aged regal
+    face with calm pale eyes and wet grey hair; he wears magnificent ceremonial robes of deep abyssal teal and
+    pearl-white with gold embroidery; the robes are impossibly long and flowing, their hems drifting outward and upward
+    as if under water and pooling wide on the ground, hiding his whole body; one pale hand extends from a wide sleeve
+    holding a coral sceptre, the other is hidden; nothing inhuman is visible
+  action_prompt: >-
+    the Drowned Sovereign, exactly as in Image 3: the same tarnished gold crown set with pearls, the aged regal face
+    with pale eyes and wet grey hair, the same impossibly long pearl-white and abyssal-teal ceremonial robes with gold
+    embroidery, their hems pooling wide on the ground, and the coral sceptre; the robes are able to part and open,
+    revealing dark teal tentacles with pale suckers beneath
+  attack: >-
+    the robes part at the front and three dark teal tentacles with pale suckers lash out far toward the heroes; the
+    crown, face and robe outline stay as in Image 3: the same deep abyssal-teal outer robe with wide sleeves over the
+    pearl-white inner robe, the hems pooling wide on the ground, at the same size as in Image 3
+  cast: >-
+    an abyssal spell: the robes open wide like a fan and six dark teal tentacles spread in a circular ritual formation
+    behind him, their tips glowing a deep abyssal blue; he raises the coral sceptre; the crown, face and robes stay as in
+    Image 3: the same deep abyssal-teal outer robe with wide sleeves over the pearl-white inner robe, the hems pooling wide on the ground, the coral-red sceptre, at the same size as in Image 3
+  hurt: >-
+    knocked back: dark teal tentacles erupt defensively from under the robe around him, face grimacing, the crown
+    tilted askew but still sitting on his head, touching it; the coral-red sceptre still in the same hand as in Image 3
+    (the hand on the right side of the image); the robes stay as in Image 3: the same deep abyssal-teal outer robe with wide sleeves over the pearl-white inner robe, the hems pooling wide on the ground, the coral-red sceptre, at the same size as in Image 3
+  attack_raise: >-
+    the wind-up of his heaviest blow, the most revealing pose, seen in the same three-quarter front view as Image 3
+    (face and crown toward the viewer and the heroes on the right, never his back): the front of the robes flung wide
+    open from the collar to the hem, showing the writhing tentacle mass inside where his body should be; a mass
+    of dark teal tentacles with pale suckers and a glimpse of something enormous folded beneath rising high behind him,
+    the coral-red sceptre raised high in the same hand as in Image 3; the crown on his head and the face exactly as in
+    Image 3 (a crisp, readable aged face in profile with pale eyes, a clear nose and brow), the abyssal-teal outer robe with wide sleeves
+    over the pearl-white inner robe as in Image 3; he sinks low into the pooled robes so that the
+    whole figure, raised tentacles included, stays inside the grey box at exactly the same pixel size as in Image 3
+    (the highest tentacle tip well below the top of the image)
+  face: the aged human face under the crown, with calm pale eyes, is readable
+  extra_negative: a second crown, a throne, a fish tail
+  seeds: [1234]
+  sheet_seeds: {boss_attack: 1236, boss_hurt: 1235, boss_attack_raise: 1235}   # boss_attack 1234 (ROSTER_LOG R16): guide ground line painted pink under the hem;
+  # 1235 (R17, the text without the robe anchor sentence): teal outer robe lost, smaller; boss_hurt 1234 (R20):
+  # the crown flew off, the sceptre switched hands; boss_attack_raise 1234 (R22): muddy face, robes closed
+  retired_as: drowned_sovereign_v1
+- id: warmech
+  # "Warmech" (118), the ancient war machine: claw melee and Nuclear (cast)
+  size: boss
+  per_pose: true
+  design_ref: false
+  body: biped
+  prompt: >-
+    Warmech, an ancient towering bipedal war machine of riveted bronze and weathered teal armour plates: two thick
+    reverse-jointed mechanical legs with clawed metal feet planted on the ground, a broad armoured hull, a small domed
+    sensor head with one glowing red lens, a glowing white-blue reactor core behind a grille in the chest, exhaust
+    vents and pipes on its back; the arm on the right side of the image is a heavy long-barrelled cannon pointing
+    forward toward the heroes, the arm on the left side of the image ends in a large three-fingered steel claw; the
+    whole machine well below the top of the grey box; palette of bronze, teal, gunmetal grey, the red lens and the
+    white-blue core light
+  action_prompt: >-
+    Warmech, exactly as in Image 3: the same riveted bronze and weathered teal war machine on two reverse-jointed
+    mechanical legs, the small domed sensor head with one red lens, the white-blue reactor core in the chest, the
+    exhaust vents, the heavy cannon arm and the three-fingered steel claw arm
+  attack: >-
+    a claw smash with a forward stomp: one clawed foot stamping far forward toward the heroes, the hull pitched
+    forward, the three-fingered steel claw arm (the arm on the left side of the image in Image 3) swung over and
+    smashing down low in front of the hull toward the heroes, the claw below the head at the end of the blow, the
+    cannon arm pulled in at the side; exactly two arms, as in Image 3: the one claw arm and the one cannon arm, and
+    two legs ending in clawed feet, no other claws; the same broad, bulky domed hull, thick legs and proportions as in
+    Image 3, seen from the same angle, at the same pixel size as in Image 3
+  cast: >-
+    charging a nuclear blast, a pose clearly different from Image 3: the two legs spread much wider apart into a low
+    braced crouch, knees bent, the hull tilted back, the cannon arm (on the right side of the image, as in Image 3)
+    raised and levelled at the heroes with its same round muzzle as in Image 3 glowing bright white, the chest core
+    blazing white-blue through the grille, the claw arm dug down to the ground behind as a brace; the glow drawn on
+    the machine itself, no beam; at the same pixel size as in Image 3
+  hurt: >-
+    damaged: small sparks bursting from the hull seams, one reverse-jointed leg buckling, the hull tilting back away
+    from the heroes, the red lens flickering, the cannon arm still on the right side of the image and the claw arm on
+    the left side, as in Image 3
+  face: no face; the domed sensor head with one glowing red lens is the readable feature
+  extra_negative: a human pilot, a person in a cockpit, wheels, tank treads, wings, a sword, more than two legs
+  seeds: [1234]
+  sheet_seeds: {boss_attack: 1236, boss_cast: 1235}   # boss_cast 1234 (R52): an idle copy, a forked muzzle; boss_attack 1234 (ROSTER_LOG R49): a slim hull, the claw raised (wind-up);
+  # 1235 (R50, + the bulk sentence): an extra claw at the front knee
+  retired_as: warmech_v1
+- id: death_eye
+  # "Death Eye" (121), the undead eye of the final dungeon: paralysis, time gaze, death magic.
+  # the floating line ("tilt the whole body along a strong diagonal ...") is replaced for every action pose by a
+  # frontal, untilted line (orchestrator, 2026-11-15, after the R38-R40 floating pause)
+  size: boss
+  per_pose: true
+  design_ref: false
+  floating: true
+  body: floating
+  motion:
+    attack: &death_eye_motion >-
+      Keep the frontal view of Image 3: the eye faces the viewer, its iris looking toward the heroes on the right, and
+      the body is not tilted or turned along a diagonal; it stays hovering, nothing touches the ground; the movement is
+      in the iris, the grave cloth strips, the bone crown and the tendrils, and trailing parts lag behind the motion.
+    cast: *death_eye_motion
+    # the untilted line froze the hurt into an idle copy (R75, pose_diff 0.01)
+    hurt: >-
+      Keep the eye facing the viewer as in Image 3, never turned to a side profile; the whole body is knocked back
+      away from the heroes, pushed to the left and tilted back by about fifteen degrees; it stays hovering, nothing
+      touches the ground; the tendrils and grave cloth strips are flung forward toward the heroes by the blow, and
+      trailing parts lag behind the motion.
+  prompt: >-
+    the Death Eye, a colossal undead eyeball hovering in the air, seen from the front, bound in strips of torn grey
+    grave cloth wrapped around it, a crown of yellowed bones and small skulls set on top, one huge sickly yellow iris
+    with a black slit pupil and bloodshot veins, the iris turned slightly toward the heroes on the right, ghostly
+    pale-violet tendrils trailing below it, their tips well above the bottom of the grey box; nothing touches the
+    ground; the whole figure, crown included, well below the top of the grey box; palette of grave grey, bone yellow,
+    sickly yellow, blood red and pale violet
+  action_prompt: >-
+    the Death Eye, exactly as in Image 3: the same colossal undead eyeball bound in torn grey grave cloth, the crown of
+    yellowed bones and small skulls, the huge sickly yellow iris with a black slit pupil, the ghostly pale-violet
+    tendrils trailing below
+  attack: >-
+    a lunging stare: the eye surging forward toward the heroes, the iris wide and the pupil narrowed, the ghostly
+    tendrils lashing out toward the heroes, the grave cloth strips streaming behind; at the same pixel size as in Image 3
+  cast: >-
+    a time gaze: the eye opened wide, the same large sickly yellow iris and black slit pupil as in Image 3, at the same
+    size and colour, with a violet clock-like glyph (a ring of thin violet marks and two clock hands) drawn in thin
+    lines on the yellow iris itself, the white of the eye around the iris solid and opaque as in Image 3; the grave
+    cloth strips lifting, the tendrils spread wide below; the eyeball at the same pixel size as in Image 3
+  hurt: >-
+    struck: the eye squeezed half shut behind its grave cloth, tilted back away from the heroes, the bone crown knocked
+    askew but still on top, the tendrils curling in
+  face: the huge yellow iris and slit pupil are the face; no mouth, no other eyes
+  extra_negative: a mouth, teeth, eyestalks, a second eye, arms, legs
+  seeds: [1234]
+  sheet_seeds: {boss_cast: 1235, boss_hurt: 1235}   # boss_hurt 1234 (R75, the untilted line): an idle copy; boss_cast 1234 (ROSTER_LOG R73, "the iris flaring bright with a violet clock-like
+  # glyph drawn inside the iris itself"): the flare keyed out as a transparent ring, the iris a detached island
+  retired_as: death_eye_v1

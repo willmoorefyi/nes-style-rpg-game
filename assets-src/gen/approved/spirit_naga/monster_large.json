@@ -1,26 +1,84 @@
 {
   "character": "spirit_naga",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1235,
-  "cache_key": "6f7e08887d7117112f1d0d24",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/spirit_naga/msr_2026-12-09.png",
+      "sha256": "139b769b100d9114f923b7e98ff54f1107e1e867338b37c2520786f9c73837df",
+      "job": "msr-spirit-naga-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#spirit_naga",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-spirit-naga",
+    "refs": {
+      "1_this_monster.png": "7e35397111316a97af278d539a1ba20f7712adbd16b4fd0b42aebe62d52b971b",
+      "2_layout_guide.png": "07ffcd0537cfaa22b5c39c1345c97103cbf848d2483dfc64ad55de8c20d5e0b3",
+      "prompt.txt": "1d74450a6d688299c2e987759499256664eba82985c2f99be87eb8596e2ed170"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    132,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "cast"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.3898,
+    "k_why": "match_height (idle 104.3 px at the guide scale, parent 118)",
+    "native_heights": {
+      "idle": 108,
+      "wind": 110,
+      "attack": 89,
+      "cast": 108,
+      "hurt": 100,
+      "kneel": 95
+    },
+    "anchors": [
+      33.27,
+      87.8,
+      44.04,
+      48.03,
+      36.23,
+      34.56
+    ],
+    "anchor_x": 89.27,
+    "palette_de": 3.83,
+    "pieces": {
+      "msr-spirit-naga-fix1": {
+        "pieces": {
+          "ATTACK": 1,
+          "CAST": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

@@ -1,4 +1,5 @@
 sprite: medusa
+mode: hybrid   # pass MSR G-A: the joint rig for its sequences, the drawn MSR keys for the new ones (gen/monster_drawn.py)
 # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H): the user-rendered sheet (approved/medusa/monster_large.png, backend:
 # user; 128x128 cells, the idle 92 px tall). The old rig is archived as anim/monsters/_retired/medusa_v1.yaml.
 # The old rig's naga recipe: the resting coil is static (pinned by its mask), the column and the upper body (head, hair

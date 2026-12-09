@@ -1,37 +1,37 @@
 {
   "character": "iron_golem",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "8a33b7d083d59360",
-    "skel": "2f38f6187fb557d2",
-    "ref": "e590ce2845f515ad",
-    "derived": "ce0a1edb28124958"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/iron_golem/msr_2026-12-09.png",
+      "sha256": "c878799d4fcb95541858524e148969542e2671de3df18fda3f5c7a217a22534a",
+      "job": "msr-iron-golem"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#iron_golem",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-iron-golem",
+    "refs": {
+      "1_this_monster.png": "98e6bfbf75cdcb5d4f4d98722b92f51a69dc8cf69cbbd9b8284813616c69b4e4",
+      "2_layout_guide.png": "f8e07f41a24bb1853c0e40335fc65960c189f1a6462e8f1528a5b4d0ab496b64",
+      "prompt.txt": "a785b6392b253f425569c0020c75e394ff1c88767d29ba3211d27c9cfc987a1c"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
     128,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-hist, A-outline",
-  "user_review": "user sheet review 2026-11-17: pilot kneel approved (J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "f2ef4cec7df7f0afdefaeb87"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

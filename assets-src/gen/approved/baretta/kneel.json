@@ -1,36 +1,37 @@
 {
   "character": "baretta",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "e8f80a0746587fa2",
-    "skel": "9b626fc40f2bf506",
-    "ref": "39083d0c5b60babd"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/baretta/msr_2026-12-09.png",
+      "sha256": "f474979d3ec53ad88e4a5d38f1c27e86b209660f9b2abe9559092978dbc090c1",
+      "job": "msr-baretta"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#baretta",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-baretta",
+    "refs": {
+      "1_this_monster.png": "8a0a12b5924f2f71aedddb4d1f419e74eee66a8e8d5f88a0b6ef5079789adf7f",
+      "2_layout_guide.png": "52c211b6039b9345ba8d725054703828f0ca686d77062c069b94a71982a3bf5b",
+      "prompt.txt": "36e243bf71642af06040a86026098ecac410e1e2509b650de7ad6360ee794aaf"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    164,
+    210,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-hist, A-outline, K-ground",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "eed43c54951dcf70bd372e15"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

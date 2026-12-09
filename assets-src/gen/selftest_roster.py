@@ -233,6 +233,11 @@ def kneel_ok(meta: dict, ledger: list[dict], br_ledger: list[dict], gen: Path) -
     if hero and user_block:
         from gen import hero_user as HU
         return HU.check(meta, gen)
+    if not hero and meta.get("tool") == "assets-src/gen/monster_sheet.py":   # pass MSR: the drawn KNEEL key
+        if not user_block:
+            return f"{rig.relative_to(gen)} has no kneel: {{source: user}}"
+        from gen import monster_sheet as MS
+        return MS.check(meta, gen)
     if not (isinstance(block, dict) and block.get("source") == "ai"):
         return f"{rig.relative_to(gen)} has no kneel: {{source: ai}}"
     if meta.get("j0") and not meta.get("user_review"):
@@ -283,7 +288,7 @@ def _approved_keys(check: Callable[[bool, str], None]) -> None:
         if meta.get("backend") == "bedrock" or meta.get("vehicle"):   # LM-INT .. LM5-INT: Bedrock cuts (landmarks, NPCs, vehicles)
             done += 1
             if not bedrock_ok(meta, GEN.CACHE):
-                bad.append(f"{cid} {meta['sheet']}: a Bedrock key not in the BR ledger or not cached")
+                bad.append(f"{cid} {meta.get('sheet', '?')}: a Bedrock key not in the BR ledger or not cached")
             continue
         char = GEN.load_character(cid)
         if meta.get("sheet") in ("kneel", "battle_kneel"):   # pass KA-G keys: kneel_ai_gem's request, not generate's

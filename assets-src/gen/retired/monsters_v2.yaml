@@ -193,3 +193,139 @@
     purple, an all-black silhouette, pure black armour
   seeds: [1235]   # 1234 (ROSTER_LOG R292): the cut armour nearly all black, the visor and horns lost
   retired_as: black_knight_v2
+- id: dragon
+  # "Red Dragon": pass V redesign (orchestrator ruling 2026-11-16: the low, wide approved pose (idle 55 px) cannot read
+  # as a size step at the rescale factor 3): the classic red fire dragon, an original design standing tall and
+  # imposing; distinct from white / blue / green dragons, wyrm and wyvern (the old sheet is archived as dragon_v1,
+  # docs/RETIRED_SPRITES.md)
+  size: large
+  body: quadruped
+  cut: {fit: headroom, top_margin: 4}   # R312: the idle 123 native px reaches row 0; shrunk to rows 5-122 (orchestrator ruling (b))
+  motion: >-
+    Keep the tall, upright stance of the idle cell in every cell: the hind legs planted, the chest high, the long neck
+    raised; the action is in the neck, the head, the forelegs and the wings, which stay folded close to the body; the
+    whole dragon stays inside its own cell and never taller than in the idle cell (no leap, no flying).
+  prompt: >-
+    a huge red dragon standing tall and imposing, seen from the side and a little from the front: planted on its two
+    thick hind legs with the chest lifted high and the forelegs raised in front of the chest with their claws curled,
+    the long neck curved forward in a deep C so the horned head is held level with the top of the folded wings (not
+    raised above them), looking down toward the heroes; crimson scales with darker red armour plating along the back, a ridged cream belly, two great bat-like
+    wings with dark red membranes folded up close behind the shoulders (their tips below the head), two backward-
+    curving ivory horns, a row of pale bone spikes from the head down the neck and back, burning yellow eyes, a long
+    tail curled on the ground behind the hind feet; the wing tips and the horn tips are the highest points and stay
+    below the top of the grey box, with empty background above them as tall as the head, and the dragon sits in the
+    middle of its own cell with empty space on both sides; palette of crimson, dark red, cream, ivory and yellow
+  attack: >-
+    striking down toward the heroes from its tall stance: the neck arching forward and down so the head with the jaws
+    open lunges low in front of its chest, the forelegs reaching forward with the claws spread, the hind legs planted,
+    the wings still folded close, a small flicker of flame drawn inside the open jaws; never taller than the idle cell;
+    the whole dragon well inside the middle cell
+  hurt: >-
+    recoiling: the neck pulled back, the head tossed to the side with the eyes shut, the forelegs drawn in against the
+    chest, the hind legs planted, the wings folded tight; a little lower than in the idle cell
+  face: the horned red head with a burning yellow eye, a clear bright spot, is readable
+  extra_negative: >-
+    flying, a leap, spread wings in open air, a rider, a breath of fire in open air, smoke, two heads, white scales,
+    blue scales, green scales, violet, purple, pink, magenta, a ground line, a floor
+  seeds: [1236]   # 1234 (ROSTER_LOG R310), 1235 (R311): the idle 126 native px, the horn tips clipped on row 0
+  retired_as: dragon_v2
+- id: chaos
+  # "Chaos" (128), the final boss. Pass V redesign (docs/REDESIGN_PLAN.md 4.2, D-V10 two arms): an ORIGINAL colossal
+  # overlord from beyond the edge of the world (no published Chaos art and no film character recreated). D-V6 ruling
+  # after G-T0 (0 of 80 cached renders reach the titan band): C2, the normal 200 px boss band, shown at display scale
+  # 3 (FW-S, monster_scale.yaml, integrator). The four-armed obsidian titan is archived as chaos_v1
+  # (docs/RETIRED_SPRITES.md). The four orbs touch the flame crown so the cutter keeps them (rev 13).
+  size: boss
+  per_pose: true
+  design_ref: false
+  body: robed
+  motion:
+    attack: &chaos_motion >-
+      Keep the frontal view of Image 3, chest and burning head toward the viewer, never turned to a side or
+      three-quarter profile; exactly two arms, the arm on the left side of the image and the arm on the right side of
+      the image, both separately visible and apart from the body, none hidden, merged or crossed; the pooled robe stays
+      on the ground in every pose; the movement is in the arms, the flame crown and the orbs.
+    cast: *chaos_motion
+    hurt: *chaos_motion
+    attack_raise: *chaos_motion
+  prompt: >-
+    Chaos, a colossal overlord from beyond the edge of the world, towering and enormous: a vast floor-length robe of
+    dark void-black cloth pools wide on the ground and hides the legs, its deep folds speckled with tiny pale points
+    like distant stars; a broad upper body in black-and-gold armour plates; exactly two huge arms in black-and-gold
+    gauntlets with long gold claws, held out low at the sides with the palms open; in place of a head, a tall crown of
+    living flame in ember orange, gold and white rises from the armoured collar around a dark empty face with two
+    blazing white eyes; four orbs of light set in a ring around the burning head, each orb touching the edge of the
+    flame crown, one frost cyan, one ember orange, one abyss teal and one storm white; the flame tips well below the
+    top of the grey box; palette of void black, gold, ember orange, white and the four orb colours
+  action_prompt: >-
+    Chaos, exactly as in Image 3: the same pooled void-black star-speckled robe hiding the legs, the black-and-gold
+    armoured upper body, exactly two huge arms with gold-clawed gauntlets, the tall crown of living flame around the
+    dark face with two blazing white eyes, and the ring of four orbs (frost cyan, ember orange, abyss teal, storm
+    white), each orb touching the edge of the flame crown
+  attack: >-
+    a crushing blow, seen in the same front view as Image 3: the upper body leaning toward the heroes on the right,
+    the arm on the right side of the image swung down in front of the body, its huge clawed gauntlet smashing down low
+    toward the heroes, the arm on the left side of the image drawn back at the hip; exactly two arms; the robe still
+    pooled on the ground; at the same pixel size as in Image 3
+  cast: >-
+    channelling the end of the world, a mirror-symmetric pose: both arms raised high with open clawed hands beside the
+    burning head, the flame crown blazing brighter but no taller than in Image 3, its tips well below the top of the
+    grey box; exactly four orbs and no fifth, the same four in the same places as in Image 3 (one above the flames,
+    one on the left side of the image and two on the right side of the image), flaring brighter; exactly two arms; at
+    the same pixel size as in Image 3
+  hurt: >-
+    struck: the upper body arched back, the flame crown guttering and bent back, both arms flung out wide with the
+    clawed hands splayed open, the robe still pooled on the ground; exactly four orbs, each drawn once, knocked a little
+    out of their places but each still close beside the flames: one pale orb above the flames, one pale orb on the left
+    side of the image, one dark teal orb and one orange orb on the right side of the image; no fifth orb, no other round
+    shape near the head;
+    exactly two arms; at the same pixel size as in Image 3
+  attack_raise: >-
+    the wind-up of a crushing blow, a mirror-symmetric pose: both arms raised high overhead, the two great gauntlets
+    pressed together into one double fist high above the flame crown, the elbows out to the sides; the upper body
+    sunk lower into the pooled robe so that the whole figure, the joined fists included, stays inside the grey box at
+    exactly the same pixel size as in Image 3; exactly two arms; the four orbs of Image 3, and only those four, sit
+    close around the flames inside the space framed by the raised arms: one pale orb low on the left of the flames,
+    one pale orb low on the right, one dark teal orb and one orange orb just above the shoulders, one on each side; no
+    other orbs or round shapes anywhere
+  face: the dark face with two blazing white eyes inside the flame crown is readable
+  extra_negative: >-
+    four arms, six arms, legs, feet, wings, a tail, horns, a second head, a weapon, purple fire, violet, pink, magenta,
+    a human face with skin, orbs floating apart from the body, a ground line
+  seeds: [1234]
+  sheet_seeds: {boss_cast: 1235, boss_hurt: 1235, boss_attack_raise: 1235}   # boss_cast 1234 (ROSTER_LOG R301): five orbs, a flame wisp on row 2; boss_hurt 1234 (R303): five orbs; boss_attack_raise 1234 (R305): six orbs, fists apart; 1235 (R306, approved best of 3): five orbs; 1236 (R307, head-copy text): one orb visible, fists apart
+  retired_as: chaos_v2
+- id: guardian
+  # "Guardian" (106): pass V redesign (docs/REDESIGN_PLAN.md 3.1): a four-legged hunter-killer war machine with scythe
+  # arms (distinct from warmech, soldier, iron_golem; the bronze hound is archived as guardian_v1,
+  # docs/RETIRED_SPRITES.md)
+  size: large
+  body: quadruped
+  motion: >-
+    Use a clear diagonal line of action through the body but keep all four legs on the ground and the body low (no
+    leap, no rearing up): swing the two scythe arms toward the heroes with the joints bent, so the blade tips stay
+    well inside its own cell. Draw only the parts named in the description, the same in every cell: no sparks in open
+    air, steam, smear or motion lines.
+  prompt: >-
+    a four-legged hunter-killer war machine seen from the side, built like a stalking predator: a long low armoured
+    body of dark gunmetal-grey plates (grey, not black) with bright steel edges, rust streaks and bolts, carried high on exactly four long segmented metal legs with
+    clawed steel feet, all four feet flat on the ground, two legs at the front and two at the back; a long angular wedge-shaped head at the front with a
+    horizontal row of three large glowing bright red sensor eyes; two long scythe-blade arms mounted at the shoulders, folded
+    forward close beside the head with the blade tips pointing forward and down; exposed pistons and cables at the
+    joints; the whole machine sits in the middle of its own cell with empty space on both sides; palette of gunmetal
+    grey, dark grey, rust orange, bright cold steel highlights and bright red sensor light
+  attack: >-
+    a scything strike toward the heroes: the body low and lunging forward on all four planted legs (no leap, no
+    rearing up), both scythe arms swung forward and down in front of the head, their tips just above the ground in
+    front of its front feet, the red eyes flaring; exactly four legs and two scythe arms, as in the idle cell; the
+    whole machine well inside the middle cell
+  hurt: >-
+    knocked back on all four legs, the body tilted back a little, the head jerked up a little, both scythe arms (two,
+    as in the idle cell, both clearly visible) pulled back close along the top of the body, small sparks drawn on the
+    joints themselves, the red eyes flickering; no taller than its idle height
+  face: the wedge head with the row of three red sensor eyes, each a clear bright spot
+  extra_negative: >-
+    a rider, a pilot, wheels, treads, a cannon, a dome head, bronze plates, teal, more than four legs, a human face,
+    sparks in open air, violet, purple, a ground line, a floor, a shadow under the feet, a single scythe arm
+  seeds: [1235]   # 1234 (ROSTER_LOG R294): a ground line drawn under the feet in every cell, one scythe in the hurt
+  retired_as: guardian_v2

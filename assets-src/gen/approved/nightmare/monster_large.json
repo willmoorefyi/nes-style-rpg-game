@@ -1,26 +1,84 @@
 {
   "character": "nightmare",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1235,
-  "cache_key": "317f1edcfa50f29f4a623133",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/nightmare/msr_2026-12-09.png",
+      "sha256": "4ff7e0c5591c3fbd66cc5806d5edbf4f09ddeeb0819d405c023a85a53bb09c59",
+      "job": "msr-nightmare"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#nightmare",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-nightmare",
+    "refs": {
+      "1_this_monster.png": "c47632ff8c08cc76e0181939854d5dfe699f3a52e534d39e60abf130f2baaf81",
+      "2_layout_guide.png": "3aba5b138941577606fefbff1615e66ba82d66120f7251c6edb27b89fd6be7f3",
+      "prompt.txt": "bdfe47749e6a6fb91c24cf47a7ac71c09406b3db5c548ab0e2bba77595356432"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    132,
+    186,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "special"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.4531,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 104,
+      "wind": 99,
+      "attack": 80,
+      "special": 117,
+      "hurt": 87,
+      "kneel": 59
+    },
+    "anchors": [
+      54.69,
+      18.72,
+      72.73,
+      34.2,
+      39.53,
+      53.34
+    ],
+    "anchor_x": 73.69,
+    "palette_de": 3.19,
+    "pieces": {
+      "msr-nightmare": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1,
+          "WIND": 2
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

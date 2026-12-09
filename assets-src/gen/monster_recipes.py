@@ -41,7 +41,10 @@ FRAME_SOURCE = {"idle_b": "idle", "atk_wind1": "idle", "atk_wind2": "idle", "atk
 FALLBACK = {**FRAME_SOURCE, "daze": "hurt_in1", "daze_b": "daze", "atk_raise_in": "atk_wind1", "atk_swing": "atk_mid",
             "atk_swing2": "atk_mid",               # a held heavy frame shows the plain attack's (as the TS chain)
             "kneel": "daze", "kneel_b": "daze_b", "kneel_in2": "daze", "kneel_in1": "idle",   # D-K7: unopted sheets
-            **{f"idle_b_o{k}": "idle_b" for k in range(ORBIT_MAX)}}   # EF-D: without its orbit frame, the breath
+            **{f"idle_b_o{k}": "idle_b" for k in range(ORBIT_MAX)},   # EF-D: without its orbit frame, the breath
+            # pass MSR (docs/MONSTER_REGEN_PLAN.md 2.4): the special and charge frames of a drawn sheet
+            "spc_wind": "atk_wind1", "special": "attack", "spc_release": "special", "spc_recover": "atk_recover",
+            "charge": "atk_wind2", "charge_b": "charge"}   # EF-D: without its orbit frame, the breath
 # runtime orders checked for continuity (monster_check.check_sprite); a pair's span is the keyframes around it
 SEQUENCES = {"attack": ["idle", "atk_wind1", "atk_wind2", "atk_mid", "attack", "atk_follow", "atk_recover", "idle"],
              "hurt": ["idle", "hurt_in1", "hurt_in2", "hurt"],

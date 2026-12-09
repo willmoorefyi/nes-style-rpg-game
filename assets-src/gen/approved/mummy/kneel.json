@@ -1,36 +1,37 @@
 {
   "character": "mummy",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "7d3707e06bd03b95",
-    "skel": "cc974f259d421543",
-    "ref": "619127b669586296"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/mummy/msr_2026-12-09.png",
+      "sha256": "6841cfd3e5b20210046dd027c61197bc947f5be7f3b3b2775b34bbc9003471fa",
+      "job": "msr-mummy"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#mummy",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-mummy",
+    "refs": {
+      "1_this_monster.png": "c8e48c0ef2e016933dbd0a6f9cc94beece7ddf8d52d98a3a7a7e0df943fd6f29",
+      "2_layout_guide.png": "c85b5937c76e7af65437b8b4f629bd5cf372f0f41ffc242db18d393531285b3a",
+      "prompt.txt": "bfc285afa9eddeb543708e0125ac491f5417e06471a52b05416329d24054fe62"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    80,
+    96,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "j0": "FAIL A-grey, A-hist",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "c2e5ee42fb034f87ae144999"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

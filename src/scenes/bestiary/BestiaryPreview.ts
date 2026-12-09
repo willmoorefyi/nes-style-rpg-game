@@ -7,7 +7,7 @@
  * the idle edge (ROSTER_FIX_PLAN 12d: death_eye's lunge touched the border). Frames are cached for the shown entry
  * only (FW-8).
  */
-import { Container, Graphics, type Texture } from 'pixi.js';
+import { Container, Graphics, Sprite, type Texture } from 'pixi.js';
 import type { EnemyData } from '../../types/index.js';
 import type { BestiaryData, BestiaryAnimLabel } from '../../types/bestiaryData.js';
 import { Window } from '../../ui/Window.js';
@@ -96,7 +96,7 @@ export class CachedArt implements MonsterArtSource {
 }
 
 function texturesOf(f: MonsterFrames | null): Set<Texture> {
-  return new Set(f ? [...Object.values(f.textures), f.idle, f.attack, f.cast, f.hurt] : []);
+  return new Set(f ? [...Object.values(f.textures), ...Object.values(f.extra ?? {}), f.idle, f.attack, f.cast, f.hurt] : []);
 }
 
 export class BestiaryPreview {
@@ -115,6 +115,8 @@ export class BestiaryPreview {
   private sprite: Container | null = null;
   private posture: Posture = 'none';
   private noArt = false;
+  /** The shown enemy's frames (the flipbook steps read their `extra`). */
+  private frames: MonsterFrames | null = null;
   private fit: Fit | null = null;
 
   constructor(parent: Container, readonly art: CachedArt, loadTexture: (path: string) => Promise<Texture>,
@@ -156,6 +158,7 @@ export class BestiaryPreview {
     this.actors.addChildAt(sprite, 0);
     const f = this.art.getMonsterFrames(monsterSpriteKey(e));
     this.noArt = !f;
+    this.frames = f;
     this.fit = null;
     if (f) {
       const feetY = sprite.y + (f.footRow + 1) * f.scale;
@@ -170,8 +173,9 @@ export class BestiaryPreview {
     }
     const label: BestiaryAnimLabel = e.attack === 'ranged' ? 'ranged' : e.attackAnim === 'heavy' ? 'heavy' : 'attack';
     this.loop.start({ hasCast: this.view.hasCast(0), hasDaze: !!f && (hasKneel(f) || f.textures.daze !== f.textures.hurt_in1),
-      hasSpells: entry.hasSpells }, label);
+      hasSpells: entry.hasSpells, hasSpecial: !!f?.extra?.special, hasCharge: !!f?.extra?.charge }, label);
     this.view.update(0, [sprite], [this.posture]);
+    this.applyFlip();
     this.refreshCaption();
   }
 
@@ -181,7 +185,15 @@ export class BestiaryPreview {
     if (!this.view || !this.sprite) return;
     this.loop.update(dt);
     this.view.update(dt, [this.sprite], [this.posture]);
+    this.applyFlip();
     this.refreshCaption();
+  }
+
+  /** A special / charge step: its drawn frame over the pose controller's (same cell, so the anchor holds). */
+  private applyFlip(): void {
+    const name = this.loop.flipFrame();
+    const tex = name ? this.frames?.extra?.[name] : undefined;
+    if (tex && this.sprite instanceof Sprite) this.sprite.texture = tex;
   }
 
   /** Z: the next animation now (queued during an attack, hurt or cast). */
@@ -214,6 +226,7 @@ export class BestiaryPreview {
 
   private clearEnemy(): void {
     this.posture = 'none';
+    this.frames = null;
     this.sprite?.destroy({ children: true, texture: false });
     this.sprite = null;
     this.view = null;

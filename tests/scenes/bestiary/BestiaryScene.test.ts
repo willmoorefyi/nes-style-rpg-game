@@ -171,7 +171,9 @@ describe('BestiaryScene', () => {
         n++;
       }
       expect(n).toBeGreaterThan(20);
-      expect(maxTravel).toBeGreaterThan(0);
+      // pass MSR: the redrawn garland's home art (hurt recoil to x 3, idle edge 197: 195 art px) is too wide to travel
+      // in the panel, so it lunges in place there, as warmech does; goblin still travels
+      if (id === 'goblin') expect(maxTravel).toBeGreaterThan(0);
     }
   });
 

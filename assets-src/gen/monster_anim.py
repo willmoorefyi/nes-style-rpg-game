@@ -47,7 +47,7 @@ def load_entries(paint: bool = True) -> list[tuple[str, dict, dict[str, Image.Im
         meta = json.loads(meta_path.read_text())
         sheet = Image.open(meta_path.with_suffix(".png")).convert("RGBA")
         cw, ch = meta["grid"]
-        frames = [sheet.crop((i * cw, 0, (i + 1) * cw, ch)) for i in range(3)]
+        frames = [sheet.crop((i * cw, 0, (i + 1) * cw, ch)) for i in range(len(meta["poses"]))]   # MSR: N keys
         for i in meta.get("flip_frames", []):
             frames[i] = frames[i].transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         entries.append((meta["character"], meta, dict(zip(meta["poses"], frames))))
@@ -79,9 +79,24 @@ def load_entries(paint: bool = True) -> list[tuple[str, dict, dict[str, Image.Im
     from gen import kneel as KN
     out = []
     for sid, meta, frames in entries:
-        cfg = load_rig(sid)                               # docs/KNEEL_PLAN.md D-K4: + the derived kneel key (opt-in)
+        cfg = load_rig(sid)
+        meta, frames = msr_keys(sid, cfg, meta, frames)  # MSR G-A: a hybrid rig's drawn keys (monster_drawn)
+        # docs/KNEEL_PLAN.md D-K4: + the derived kneel key (opt-in)
         out.append((sid, *KN.add_key(sid, cfg, *MK.apply(sid, cfg, meta, frames, paint))) if cfg else (sid, meta, frames))
     return out
+
+
+def msr_keys(sid: str, cfg: dict | None, meta: dict, frames: dict) -> tuple[dict, dict]:
+    """MSR G-A (docs/MONSTER_REGEN_PLAN.md 2.6): a `mode: hybrid` rig's sheet gains the keys of approved/<id>/msr_keys
+    (meta `msr_keys` names them); any other sheet comes back unchanged."""
+    p = APPROVED / sid / "msr_keys.json"
+    if (cfg or {}).get("mode") != "hybrid" or not p.is_file():
+        return meta, frames
+    m = json.loads(p.read_text())
+    sheet = Image.open(p.with_suffix(".png")).convert("RGBA")
+    cw, ch = m["grid"]
+    new = {n: sheet.crop((i * cw, 0, (i + 1) * cw, ch)) for i, n in enumerate(m["poses"])}
+    return {**meta, "msr_keys": list(new)}, {**frames, **new}
 
 
 def pad_keyframes(kfs: dict[str, Image.Image], meta: dict) -> tuple[dict[str, Image.Image], dict]:
@@ -216,6 +231,9 @@ def generate(sprite: str, cfg: dict, keyframes: dict[str, Image.Image], meta: di
     from gen import monster_render as MR
     from gen import rig_render as RR
     from gen import kneel as KN                           # docs/KNEEL_PLAN.md D-K5: kneel rig keyframe (opt-in)
+    from gen import monster_drawn as MD                   # pass MSR: drawn and hybrid rigs (no joints / some keys)
+    if MD.mode(cfg):
+        return MD.generate(sprite, cfg, keyframes, meta)
     cfg, keyframes, kseg = KN.prepare(sprite, cfg, keyframes, meta)
     cell = keyframes["idle"].size
     rig = R.Rig(cfg, cell)

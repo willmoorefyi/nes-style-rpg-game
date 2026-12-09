@@ -295,14 +295,23 @@ def test_style_lock() -> None:
             check("HOUSE STYLE" not in req.prompt, f"knight {meta['sheet']}: no house-style reference in its own request")
     check(kneel_keys >= 135, f"pass KA: all {kneel_keys} approved kneel keys (kneel.json, battle_kneel.json) "
                              "ledgered, reviewed and wired as `kneel: {source: ai}`")
-    gob = json.loads((HERE / "approved" / "goblin" / "kneel.json").read_text())
-    mutated = [("an unledgered key", {**gob, "gemini_cache_keys": ["0" * 24]}),
-               ("a hero's sheet name", {**gob, "sheet": "battle_kneel"}),
-               ("a J0 FAIL without a review", {k: v for k, v in gob.items() if k != "user_review"} | {"j0": "FAIL"}),
-               ("no keys", {**gob, "gemini_cache_keys": []})]
-    check(all(SRo_.kneel_ok(m, gem_ledger, br_ledger, HERE) for _, m in mutated)
-          and SRo_.kneel_ok(gob, gem_ledger, br_ledger, HERE) is None,
-          f"pass KA: the kneel check refuses {', '.join(n for n, _ in mutated)}")
+    # pass MSR: goblin's live kneel is a drawn key, so the KA fixture is its archived pass-KA key and rig (goblin_v1),
+    # seen through a temp gen root laid out as kneel_ok reads it
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "approved").mkdir()
+        (root / "anim" / "monsters").mkdir(parents=True)
+        (root / "approved" / "goblin").symlink_to(HERE / "approved" / "_retired" / "goblin_v1")
+        (root / "anim" / "monsters" / "goblin.yaml").symlink_to(HERE / "anim" / "monsters" / "_retired" / "goblin_v1.yaml")
+        gob = json.loads((root / "approved" / "goblin" / "kneel.json").read_text())
+        mutated = [("an unledgered key", {**gob, "gemini_cache_keys": ["0" * 24]}),
+                   ("a hero's sheet name", {**gob, "sheet": "battle_kneel"}),
+                   ("a J0 FAIL without a review", {k: v for k, v in gob.items() if k != "user_review"} | {"j0": "FAIL"}),
+                   ("no keys", {**gob, "gemini_cache_keys": []})]
+        check(all(SRo_.kneel_ok(m, gem_ledger, br_ledger, root) for _, m in mutated)
+              and SRo_.kneel_ok(gob, gem_ledger, br_ledger, root) is None,
+              f"pass KA: the kneel check refuses {', '.join(n for n, _ in mutated)}")
 
     def refused(fn) -> bool:
         try:
@@ -448,6 +457,13 @@ def test_approve_keeps_hand_fixes() -> None:
         check("paint" not in fresh, "a first approval has no paint")
 
 
+def _pre(fn) -> None:
+    """Pass MSR L14: a framework suite that pins jointed rigs and pre-MSR sheets runs on the pre-MSR tree."""
+    from gen.selftest_efix import pre_msr_tree
+    with pre_msr_tree():
+        fn(check)
+
+
 def test_monster_anim() -> None:
     """docs/ENEMY_ANIM_PLAN.md 6.3: every animation check RED on an injected defect, then the generator and build locks."""
     from gen import selftest_anim as SA
@@ -491,6 +507,9 @@ def test_monster_anim() -> None:
     print("retired sprites (FW-RT: retire.py archive / prune / move-rig / revive, approve gate, exclusion proof)")
     from gen import selftest_retire as SRt
     SRt.run_retire(check)
+    print("pass MSR (monster_sheet.py: format refusals, cut, approve gates, byte-for-byte check; drawn and hybrid rigs)")
+    from gen import selftest_msr as SMS
+    SMS.run_msr(check)
     print("roster pass R prompt fields (FW-9: idle_negative, body, base; every approved key unchanged)")
     SRo.run_prompts(check)
     print("FW-5 templates (biped wings, extra arm pairs, multi-head necks, preset mechanical)")
@@ -523,7 +542,7 @@ def test_monster_anim() -> None:
     SMh.run_match(check)
     print("rig option hurt_from (FW-H: hurt_from: idle builds a boss's missing hurt key from the idle; HURT_FROM_ALLOW)")
     from gen import selftest_hurtfrom as SHf
-    SHf.run_hurt_from(check)
+    _pre(SHf.run_hurt_from)
     print("pass C colossus framework (FW-C: BR ledger + gate inside bedrock.invoke, budget --check, pix, layers, glow, "
           "bake, locks, the colossus stage, approve / retire --colossus, stage_rim)")
     from gen import selftest_colossus as SCo
@@ -531,7 +550,7 @@ def test_monster_anim() -> None:
     print("monster atlas pages (FW-8: page groups, MAX_PAGE 2048, check's no-rig line; FW-A anchors, FW-R raise: false; "
           "FW-A2 idleBox; FW-S display scale)")
     from gen import selftest_pages as SP
-    SP.run_pages(check)
+    _pre(SP.run_pages)
     print("EF-A hi-res monster textures (Scale2x upscale, despur, table, hi-res pages, round trip)")
     from gen import selftest_hires as SHi
     SHi.run_hires(check)
@@ -556,13 +575,13 @@ def test_monster_anim() -> None:
     print("pass CFP class field walk-sheet packs (class_field_pack.py: crops, stand-in rows, prompt lines, refusals, determinism)")
     __import__("gen.selftest_class_field_pack", fromlist=["x"]).run_class_field_pack(check)
     print("pass K kneel (opt-in key, K-checks, variants, TS tables, kneelSink / preload, heroes)"); __import__("gen.selftest_kneel", fromlist=["x"]).run_kneel(check)  # noqa: E702,E501
-    print("pass KA AI kneel (bodies, gate, budget, guides, lists, calibration, cut, fixtures)"); __import__("gen.selftest_kneel_ai", fromlist=["x"]).run_kneel_ai(check)  # noqa: E702,E501
-    print("pass KT kneel bridge (one-source frames, seams, K-order, bridge checks, source ai)"); __import__("gen.selftest_kneel_bridge", fromlist=["x"]).run_kneel_bridge(check)  # noqa: E702,E501
+    print("pass KA AI kneel (bodies, gate, budget, guides, lists, calibration, cut, fixtures)"); _pre(__import__("gen.selftest_kneel_ai", fromlist=["x"]).run_kneel_ai)  # noqa: E702,E501
+    print("pass KT kneel bridge (one-source frames, seams, K-order, bridge checks, source ai)"); _pre(__import__("gen.selftest_kneel_bridge", fromlist=["x"]).run_kneel_bridge)  # noqa: E702,E501
     print("pass HF hero facing fix (battle.json facing_fix: figure / head mirrors, validation, joint mirror + n/f swap)"); __import__("gen.selftest_facing", fromlist=["x"]).run_facing(check)  # noqa: E702,E501
     print("EF-I review daze GIF (the in-game kneel track, constants pinned to kneelChoreography.ts, legacy strip)"); __import__("gen.selftest_review_daze", fromlist=["x"]).run_review_daze(check)  # noqa: E702,E501
-    print("pass KA-G Gemini kneel (batch tool on a fake client, arm g, guard, KG1-KG8)"); __import__("gen.selftest_gemini_batch", fromlist=["x"]).run_gemini_batch(check)  # noqa: E702,E501
-    print("EF-D idle orbit (rig `orbit`: chaos only, orbit frames and checks, mutations RED, idleOrbit, anchors)"); __import__("gen.selftest_orbit", fromlist=["x"]).run_orbit(check)  # noqa: E702,E501
-    print("EF-J kneel orbs (rig `kneel_orbs`: chaos only, the orbs fall in the bridge and rest on the ground, mutations RED)"); __import__("gen.selftest_kneel_orbs", fromlist=["x"]).run_kneel_orbs(check)  # noqa: E702,E501
+    print("pass KA-G Gemini kneel (batch tool on a fake client, arm g, guard, KG1-KG8)"); _pre(__import__("gen.selftest_gemini_batch", fromlist=["x"]).run_gemini_batch)  # noqa: E702,E501
+    print("EF-D idle orbit (rig `orbit`: chaos only, orbit frames and checks, mutations RED, idleOrbit, anchors)"); _pre(__import__("gen.selftest_orbit", fromlist=["x"]).run_orbit)  # noqa: E702,E501
+    print("EF-J kneel orbs (rig `kneel_orbs`: chaos only, the orbs fall in the bridge and rest on the ground, mutations RED)"); _pre(__import__("gen.selftest_kneel_orbs", fromlist=["x"]).run_kneel_orbs)  # noqa: E702,E501
     print("monster atlas build locks")
     SA.run_build_locks(check)
 

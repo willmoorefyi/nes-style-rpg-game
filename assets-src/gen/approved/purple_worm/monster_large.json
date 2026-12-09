@@ -1,26 +1,84 @@
 {
   "character": "purple_worm",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1234,
-  "cache_key": "be5526492374ec6ee0f08b58",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/purple_worm/msr_2026-12-09.png",
+      "sha256": "5c56f12c7a291048a6691194586d5849143c1181c9cb58b67f0563d24899c5f1",
+      "job": "msr-purple-worm"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#purple_worm",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-purple-worm",
+    "refs": {
+      "1_this_monster.png": "9e151525d0e3476ee90667b1b7d820b03dbe7dc3de06ded42c2ad6a8bb2518e3",
+      "2_layout_guide.png": "b7a17a9ac3074d886ebbe28a2f22b1caf61fa9f3a0f24dccc9d95ea972c6ae66",
+      "prompt.txt": "cea8adc055c2d9c7a240da69302f28df41d7a195d288fe93ea1e470970307336"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    140,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.4483,
+    "k_why": "match_height (idle 104.3 px at the guide scale, parent 116)",
+    "native_heights": {
+      "idle": 104,
+      "wind": 105,
+      "attack": 75,
+      "charge": 81,
+      "hurt": 99,
+      "kneel": 80
+    },
+    "anchors": [
+      38.62,
+      36.32,
+      44.08,
+      39.12,
+      43.1,
+      47.9
+    ],
+    "anchor_x": 49.62,
+    "palette_de": 3.75,
+    "pieces": {
+      "msr-purple-worm": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

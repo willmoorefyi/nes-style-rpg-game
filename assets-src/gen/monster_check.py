@@ -108,6 +108,8 @@ def frame_checks(name: str, f: dict, arrs: dict[str, np.ndarray], gen: dict[str,
 def mask_report(cfg: dict, keyframes: dict[str, Image.Image]) -> tuple[dict[str, list[str]], dict[str, dict]]:
     """F3 per keyframe: ({keyframe: fx-mask failures}, {keyframe: {part: overlap}} of the non-fx masks, report only)."""
     from gen import rig as R
+    if (cfg or {}).get("mode") == "drawn":                # pass MSR: a drawn rig has no parts or masks
+        return {}, {}
     rig = R.Rig(cfg, keyframes["idle"].size)
     kinds = {p: d["kind"] for p, d in rig.parts.items()}
     fails, overlap = {}, {}
@@ -125,6 +127,9 @@ def mask_report(cfg: dict, keyframes: dict[str, Image.Image]) -> tuple[dict[str,
 def check_sprite(sprite: str, cfg: dict, keyframes: dict[str, Image.Image], meta: dict,
                  gen: dict[str, dict] | None = None, with_lock: bool = True, efix_gates: bool = True) -> dict[str, list[str]]:
     """{frame, keyframe (F3), sequence: [failures]} for a rigged sprite (empty lists = pass)."""
+    from gen import monster_drawn as MD                   # pass MSR: a drawn / hybrid rig's 2.5 check set
+    if MD.mode(cfg):
+        return MD.check_sprite(sprite, cfg, keyframes, meta, gen, with_lock)
     gen = gen if gen is not None else MA.generate(sprite, cfg, keyframes, meta)
     arrs = {k: np.asarray(v.convert("RGBA")) for k, v in keyframes.items()}
     allowed = palette(keyframes) | {tuple(c) for c in meta.get("kf_palette", ())}   # FW-P: the approved palette
@@ -175,6 +180,7 @@ def lock_frames(gen: dict[str, dict], keyframes: dict[str, Image.Image] | None =
     m = meta or {}
     for k in sorted(set(m.get("kf_painted", [])) | set(m.get("kf_offset", [])) | set(m.get("kf_derived", {}))):
         out[f"kf:{k}"] = np.asarray(keyframes[k].convert("RGBA"))
+    out.update({f"alias:{n}": f["img"] for n, f in gen.items() if f.get("alias")})   # MSR: a drawn frame's fallback
     return out
 
 

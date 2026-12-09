@@ -1,0 +1,270 @@
+sprite: lich
+body: biped
+facing: right
+sampler: nearest
+breath: true
+planted: foot_n
+keyframes:
+  idle:
+    crown: [122, 14]
+    neck: [123, 55]
+    chest: [120, 78]
+    hip: [112, 135]
+    hip_n: [128, 140]
+    knee_n: [132, 162]
+    foot_n: [134, 182]
+    toe_n: [150, 187]
+    hip_f: [95, 140]
+    knee_f: [89, 162]
+    foot_f: [88, 182]
+    toe_f: [78, 186]
+    gh: [104, 113]
+    gt: [190, 148]
+    cv_0: [84, 96]
+    cv_1: [70, 125]
+    cv_2: [60, 152]
+    cv_3: [56, 178]
+  attack:
+    crown: [138, 58]
+    neck: [134, 100]
+    chest: [120, 115]
+    hip: [108, 150]
+    sh_n: [128, 108]
+    el_n: [142, 113]
+    hand_n: [160, 115]
+    hip_n: [125, 152]
+    knee_n: [130, 166]
+    foot_n: [133, 182]
+    toe_n: [148, 188]
+    hip_f: [95, 152]
+    knee_f: [66, 166]
+    foot_f: [42, 180]
+    toe_f: [30, 187]
+    gh: [100, 59]
+    gt: [163, 88]
+    tra: [125, 26]
+    ca_0: [100, 100]
+    ca_1: [60, 105]
+    ca_2: [12, 125]
+  hurt:                        # pass R fix (R285): one skull with its ice crown, upright and pushed forward; free arm
+    crown: [140, 26]           # thrown out to the right; mantle flung back left; glaive held low across the body as in idle
+    neck: [139, 64]
+    chest: [120, 90]
+    hip: [112, 135]
+    hip_n: [124, 142]
+    knee_n: [131, 160]
+    foot_n: [132, 182]
+    toe_n: [150, 185]
+    hip_f: [98, 142]
+    knee_f: [90, 160]
+    foot_f: [88, 184]
+    toe_f: [79, 189]
+    gh: [100, 113]
+    gt: [188, 173]
+    ch_r: [96, 66]
+    ch_0: [88, 72]
+    ch_1: [50, 80]
+    ch_2: [30, 116]
+  cast:
+    crown: [122, 52]
+    neck: [128, 80]
+    chest: [125, 100]
+    hip: [118, 140]
+    sh_n: [148, 95]
+    el_n: [160, 72]
+    hand_n: [164, 48]
+    cry: [162, 4]
+    sh_f: [105, 95]
+    el_f: [92, 106]
+    hand_f: [78, 120]
+    st: [20, 150]
+    hip_n: [140, 142]
+    knee_n: [155, 152]
+    foot_n: [160, 172]
+    toe_n: [176, 182]
+    hip_f: [100, 142]
+    knee_f: [92, 160]
+    foot_f: [90, 182]
+    toe_f: [88, 191]
+    cs_0: [105, 80]
+    cs_1: [70, 60]
+    cs_2: [35, 40]
+  attack_raise:                # pass F 3.7: the approved heavy-attack raise (#32: crouch, the full glaive raised two-handed
+    crown: [138, 72]           # over the crown, blade swept back up-left, butt spike down-right)
+    neck: [134, 104]
+    chest: [120, 118]
+    hip: [112, 146]
+    sh_n: [142, 108]
+    el_n: [130, 85]
+    hand_n: [118, 64]
+    sh_f: [108, 92]
+    el_f: [96, 76]
+    hand_f: [91, 54]
+    hip_n: [128, 148]
+    knee_n: [145, 152]
+    foot_n: [135, 180]
+    toe_n: [148, 186]
+    hip_f: [98, 148]
+    knee_f: [76, 163]
+    foot_f: [64, 181]
+    toe_f: [56, 188]
+    gh: [118, 64]
+    gt: [20, 30]
+    cr_0: [100, 96]
+    cr_1: [60, 95]
+    cr_2: [18, 110]
+parts:
+  weapon: {remove: true}
+  head: {radius: 8.0}
+  anc_g: {bone: [chest, gh], radius: 0.01}          # pixel-less: hangs the glaive grip from the chest
+  glaive: {bone: [gh, gt], radius: 1.0, in: [idle, attack, hurt, attack_raise]}
+  staff: {bone: [hand_f, st], radius: 1.0, in: [cast]}
+  trail: {kind: fx, bone: [gh, tra], radius: 1.0, in: [attack]}  # the drawn frost-arc trail
+  crystal: {kind: fx, bone: {cast: [hand_n, cry]}, radius: 1.0, in: [cast]}   # the ice crystal: rigid in the fist, grows in via frames.<f>.scale (E4)
+  cape: {kind: cloth, bone: {idle: [neck, cv_0, cv_1, cv_2, cv_3]}, radius: 4.0, width: auto}
+  wing: {bone: {attack: [ca_0, ca_1, ca_2]}, radius: 6.0}
+  drape: {bone: {hurt: [ch_r, ch_0, ch_1, ch_2]}, radius: 6.0}   # R285: own parentless root (the flung mantle must not ride the skull)
+  spread: {bone: {cast: [cs_0, cs_1, cs_2]}, radius: 6.0}
+  flare: {bone: {attack_raise: [cr_0, cr_1, cr_2]}, radius: 6.0}   # pass F: the mantle flung back in the raise
+  ft_n: {bone: [foot_n, toe_n], radius: 10.0}
+  ft_f: {bone: [foot_f, toe_f], radius: 10.0}
+z:
+  idle: [cape, thigh_f, shin_f, ft_f, torso, thigh_n, shin_n, ft_n, head, glaive]
+  attack: [wing, trail, thigh_f, shin_f, ft_f, torso, glaive, thigh_n, shin_n, ft_n, head, uarm_n, farm_n]
+  hurt: [thigh_f, shin_f, ft_f, torso, drape, thigh_n, shin_n, ft_n, head, glaive]
+  cast: [spread, uarm_f, farm_f, staff, thigh_f, shin_f, ft_f, torso, thigh_n, shin_n, ft_n, head, uarm_n, farm_n, crystal]
+  attack_raise: [flare, thigh_f, shin_f, ft_f, torso, thigh_n, shin_n, ft_n, uarm_f, farm_f, uarm_n, farm_n, glaive, head]
+masks:
+  cape:
+    idle: [[72, 98], [86, 96], [88, 110], [87, 140], [86, 160], [82, 172], [72, 170], [62, 172], [60, 182], [52, 182], [46, 165], [48, 148], [56, 128], [64, 108]]
+  wing:
+    attack: [[8, 130], [14, 112], [28, 98], [38, 84], [46, 74], [62, 76], [80, 86], [94, 92], [96, 108], [94, 120], [80, 126], [70, 130], [56, 134], [40, 128], [22, 128]]
+  drape:
+    hurt: [[6, 66], [20, 59], [45, 59], [70, 64], [88, 64], [92, 72], [90, 95], [88, 115], [86, 132], [80, 141], [60, 143], [42, 137], [32, 126], [16, 118], [17, 100], [8, 92], [5, 78]]
+  spread:
+    cast: [[33, 38], [45, 28], [70, 26], [92, 32], [112, 44], [118, 60], [112, 76], [104, 90], [94, 100], [80, 98], [60, 94], [44, 86], [36, 74], [33, 58]]
+  trail:
+    attack: [[131, 22], [100, 19], [68, 22], [62, 32], [67, 33], [77, 42], [84, 45], [87, 43], [100, 41], [119, 45], [138, 53], [148, 61], [151, 67], [151, 72], [167, 80], [171, 95], [160, 95], [154, 93], [155, 97], [175, 123], [191, 114], [194, 95], [194, 90], [187, 57], [173, 33], [164, 38], [158, 32]]
+  glaive:
+    attack_raise: [[7, 22], [30, 19], [52, 21], [62, 27], [62, 33], [118, 59], [150, 72], [186, 87], [191, 89], [192, 96], [182, 97], [150, 80], [118, 67], [60, 43], [52, 49], [44, 49], [40, 40], [25, 35], [9, 30]]
+    idle: [[5, 68], [20, 72], [40, 81], [60, 93], [82, 102], [106, 113], [124, 119], [150, 124], [175, 136], [195, 145], [192, 153], [165, 154], [140, 148], [124, 138], [122, 126], [104, 120], [80, 109], [58, 101], [38, 90], [18, 82], [6, 76]]
+    attack: [[25, 28], [50, 32], [66, 34], [76, 43], [100, 54], [125, 63], [150, 73], [166, 81], [169, 93], [160, 93], [140, 85], [115, 75], [90, 63], [76, 57], [66, 60], [58, 54], [44, 46], [28, 37]]
+    hurt: [[5, 61], [13, 61], [26, 67], [33, 73], [60, 88], [90, 104], [118, 120], [128, 127], [143, 128], [150, 142], [160, 153], [170, 161], [181, 167], [191, 171], [187, 178], [175, 179], [164, 174], [150, 164], [138, 153], [127, 147], [124, 138], [117, 128], [90, 110], [60, 94], [32, 81], [18, 81], [9, 73], [5, 67]]
+  staff:
+    cast: [[15, 150], [30, 141], [50, 129], [62, 121], [75, 116], [84, 108], [92, 111], [82, 124], [72, 136], [55, 146], [35, 153], [17, 156]]
+  crystal:
+    cast: [[143, 1], [182, 1], [184, 41], [172, 45], [152, 44], [143, 32]]
+  flare:
+    attack_raise: [[100, 91], [80, 92], [55, 91], [35, 94], [20, 102], [13, 108], [21, 111], [15, 128], [25, 131], [35, 143], [42, 149], [55, 151], [65, 159], [78, 156], [90, 131], [95, 116], [100, 101]]
+  torso:                       # R285 hurt: the free arm thrown out right and the right pauldron spike ride the body, not the skull
+    hurt: [[146, 62], [151, 42], [160, 44], [162, 64], [176, 68], [190, 72], [194, 80], [190, 89], [176, 88], [160, 84], [146, 82]]
+  head:
+    attack_raise: [[123, 71], [135, 75], [150, 81], [152, 88], [147, 107], [132, 109], [125, 97], [123, 82]]
+    idle: [[106, 6], [140, 6], [140, 32], [136, 40], [134, 57], [112, 57], [108, 40], [104, 30]]
+    attack: [[118, 58], [134, 58], [142, 60], [146, 64], [147, 70], [140, 76], [141, 86], [146, 92], [146, 100], [130, 102], [120, 90], [118, 70]]
+    hurt: [[127, 32], [133, 24], [140, 29], [147, 23], [154, 31], [153, 41], [151, 56], [147, 63], [140, 67], [132, 65], [128, 56], [126, 42]]
+    cast: [[110, 44], [140, 44], [142, 70], [136, 80], [118, 80], [110, 65]]
+frames:                        # translation-led in-betweens (no head / torso rotation); tuned with check-only sweeps
+  atk_wind1:                   # coil starts: body 1 px down, upper body 1 px forward, head pushed 3 px forward (pure translation)
+    dy: 1
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [4, 0], neck: [4, 0], chest: [1, 0], hip: [1, 0], hip_n: [1, 0], hip_f: [1, 0], gh: [1, 0], gt: [1, 0], cv_0: [1, 0], cv_1: [1, 0], cv_2: [1, 0], cv_3: [1, 0]}
+  atk_wind2:                   # coil: body 3 px down, head 6 px forward (the frame before the leap; the runtime pulls the sprite back); t -0.25 (G1: pure translation, the lerp target follows the fx-excluded attack)
+    t: -0.25
+    dy: 3
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [8, 0], neck: [8, 0], chest: [2, 0], hip: [2, 0], hip_n: [2, 0], hip_f: [2, 0], gh: [2, 0], gt: [2, 0], cv_0: [2, 0], cv_1: [2, 0], cv_2: [2, 0], cv_3: [2, 0]}
+  atk_mid:                     # the pass: attack pose with the body 8 px higher, far foot 17 px toward idle (lerp), mantle 10 deg higher
+    moves: []
+    pins: [foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [0, -8], neck: [0, -8], chest: [0, -8], hip: [0, -8], sh_n: [0, -8], el_n: [0, -8], hand_n: [0, -8], hip_n: [0, -8], hip_f: [8, -8], gh: [0, -8], gt: [0, -8], tra: [0, -8], ca_0: [0, -8], ca_1: [1, -1], ca_2: [6, 7], foot_f: [17, 0], toe_f: [17, 0], knee_f: [16, 0], foot_n: [1, 0], toe_n: [1, 0]}
+  atk_follow:                  # follow-through: trail (the whole frost arc) gone, glaive 4 deg further down, fist arm 15 deg down, body 2 px up
+    dy: -2
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    drop: [trail]
+    tweaks: {el_n: [-2, 3], hand_n: [-3, 8], gt: [-3, 4], tra: [4, 4]}
+  atk_recover:                 # settle: idle crouched 8 px, head 4 px forward and down (still leaning into the strike)
+    dy: 8
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [4, 4], neck: [4, 4]}
+  hurt_in1:                    # flinch toward the R285 hurt: body 3 px down, chest leaning 6 px forward (the hurt shoulders sit
+                               # right of idle), skull 8 forward and 5 down, mantle hem flung back ~16 deg; glaive still (a turn
+                               # tears the mantle along the old shaft line)
+    dy: 3
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [8, 5], neck: [8, 5], chest: [6, 1], cv_0: [6, 0], cv_1: [-5, -7], cv_2: [-15, -13], cv_3: [-24, -16]}
+  hurt_in2:                    # nearly recoiled: hurt chest 2 px and skull 4 px back toward idle, skull 1 up; mantle and glaive still
+    dy: 0
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [-4, -1], neck: [-4, -1], chest: [-2, 0]}
+  cast_gather:                 # gather (anticipation): idle 4 px down and 4 px forward, head bowed 2 px further, cape hem flares out 16 deg
+    dy: 4
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [7, 3], neck: [5, 1], chest: [4, 0], hip: [4, 0], hip_n: [4, 0], hip_f: [4, 0], gh: [4, 0], gt: [4, 0], cv_0: [4, 0], cv_1: [-3, -5], cv_2: [-11, -9], cv_3: [-18, -11]}
+  cast_rise:                   # rise: cast pose 4 px lower, 2 px back, arm 4 deg lower, mantle 18 deg more upright, crystal forming (55 %, scaled into the fist)
+    dy: 4
+    scale: {crystal: 0.55}
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [-2, 0], neck: [-2, 0], chest: [-2, 0], hip: [-2, 0], sh_n: [-2, 0], el_n: [0, 1], hand_n: [1, 1], cry: [1, 1], sh_f: [-2, 0], el_f: [-2, 0], hand_f: [-2, 0], st: [-2, 0], hip_n: [-2, 0], hip_f: [-2, 0], cs_0: [-2, 0], cs_1: [6, -10], cs_2: [14, -20]}
+  cast_release:                # release: cast 1 px higher, fist and crystal 2 px higher (recipe), mantle 5 deg wider
+    dy: 0
+    moves: []
+    pins: [knee_n, foot_n, toe_n, knee_f, foot_f, toe_f]
+    tweaks: {crown: [0, -1], neck: [0, -1], chest: [0, -1], hip: [0, -1], sh_n: [0, -1], el_n: [0, -2], hand_n: [0, 0], cry: [0, -2], sh_f: [0, -1], el_f: [0, -1], hand_f: [0, -1], st: [0, -1], hip_n: [0, -1], hip_f: [0, -1], cs_0: [0, -1], cs_1: [2, -4], cs_2: [4, -7]}
+  daze:                       # pass F 5a: translations only (the shared toward-hurt move tilts the skull off the collar)
+    moves: []
+  daze_b:
+    moves: []
+  atk_swing:                  # pass F 3.7 (#32 raise): the swing begins: the upper body (skull, arms, glaive) leans 3 deg
+    t: 0.35                   # forward about the hip, 2 px forward and 8 down, the glaive a further 6 deg about the near
+    moves: []                 # fist (9 deg in all); legs pinned. More turn lifts the blade's far end out of the cell top
+                              # and the bbox over the raise->attack lerp (+-10): the 190 px glaive leaves no room
+    pins: [knee_n, knee_f, foot_n, foot_f, toe_n, toe_f]
+    tweaks: {crown: [6, 9], neck: [4, 9], chest: [3, 8], sh_n: [4, 10], el_n: [5, 9], hand_n: [6, 8], sh_f: [5, 8], el_f: [5, 6], hand_f: [8, 4], gh: [6, 8], gt: [13, -6], cr_0: [5, 7], cr_1: [5, 5], hip: [0, 4], hip_n: [0, 2], hip_f: [0, 2]}
+  atk_swing2:                 # pass F 3.7: the heavy mid frame: the plain atk_mid pass with the upper body 4 px back toward
+    moves: []                 # the raise and 12 up (far knee half), the far leg 7 px toward idle; the frost trail at 60 %
+                              # (it ends at x 170, under the 196 limit, and the swing->swing2 IoU passes)
+    pins: [foot_n, toe_n, knee_f, foot_f, toe_f]
+    scale: {trail: 0.6}
+    tweaks: {crown: [-4, -12], neck: [-4, -12], chest: [-4, -12], hip: [-4, -12], sh_n: [-4, -12], el_n: [-4, -12], hand_n: [-4, -12], hip_n: [-4, -12], hip_f: [4, -12], gh: [-4, -12], gt: [-4, -12], tra: [-4, -12], ca_0: [-4, -12], ca_1: [-3, -5], ca_2: [2, 3], foot_f: [7, 0], toe_f: [7, 0], knee_f: [6, -2], foot_n: [1, 0], toe_n: [1, 0]}
+holds:
+  - {frame: atk_raise_in, reason: "the idle glaive lies low across the body, the raise holds it over the crown: a ~150 deg
+     turn no 30 deg-capped cut-out bridges in one frame; held, it shows the coiled atk_wind1 (the TS fallback too)"}
+paint:                         # outline ink in the 1-3 px cracks the translations open (head / collar, mantle / arm, drape)
+  # V.1 follow-up: atk_follow drops the trail, but the glaive mask's lower end (x 160-169, y 81-93) kept a pale nub of
+  # the trail's inner edge over the hidden shaft end (the approved attack key shows no butt spike there: the shaft
+  # vanishes under the arc). Clear it, so the shaft ends on its own ink (O5: a bare shaft).
+  - {frame: atk_follow, xy: [[160, 80], [161, 80], [162, 80], [160, 81], [161, 81], [162, 81], [163, 81], [160, 82], [161, 82], [162, 82], [163, 82], [164, 82], [160, 83], [161, 83], [162, 83], [163, 83], [164, 83], [165, 83], [160, 84], [161, 84], [162, 84], [163, 84], [164, 84], [165, 84], [160, 85], [161, 85], [162, 85], [163, 85], [164, 85], [165, 85], [166, 85], [160, 86], [161, 86], [162, 86], [163, 86], [164, 86], [165, 86], [166, 86], [161, 87], [162, 87], [163, 87], [164, 87], [165, 87], [161, 88], [162, 88], [163, 88], [164, 88], [165, 88], [166, 88], [161, 89], [162, 89], [163, 89], [164, 89], [165, 89], [166, 89], [167, 89], [161, 90], [162, 90], [163, 90], [164, 90], [165, 90], [166, 90], [167, 90], [160, 91], [161, 91], [162, 91], [163, 91], [164, 91], [165, 91], [166, 91], [158, 92], [159, 92], [160, 92], [161, 92], [162, 92], [163, 92], [164, 92], [165, 92], [166, 92], [167, 92], [159, 93], [161, 93], [162, 93], [163, 93], [164, 93], [165, 93], [166, 93], [167, 93], [168, 93], [161, 94], [162, 94], [163, 94], [164, 94], [165, 94], [166, 94], [167, 94], [168, 94], [160, 95], [161, 95], [162, 95], [163, 95], [164, 95], [165, 95], [166, 95], [167, 95], [161, 96], [162, 96], [164, 96], [165, 96], [166, 96], [159, 81], [159, 82], [160, 87], [160, 88], [160, 89], [160, 90]], rgb: null}
+  - {frame: atk_wind1, xy: [[111, 37]], rgb: [6, 4, 10]}
+  - {frame: atk_wind2, xy: [[140, 40], [114, 59], [114, 60]], rgb: [6, 4, 10]}
+  - {frame: cast_gather, xy: [[89, 117], [82, 113], [83, 113], [83, 114], [84, 114], [85, 114], [85, 115], [86, 115], [87, 115], [86, 116], [87, 116], [88, 116], [89, 116]], rgb: [6, 4, 10]}
+  - {frame: cast_release, xy: [[176, 36], [98, 94], [99, 94], [97, 95], [98, 95], [96, 96], [97, 96], [94, 97], [95, 97], [96, 97], [94, 98]], rgb: [6, 4, 10]}
+  # G1 (E4): ink on the head edge the deeper gather bow opens
+  - {frame: cast_gather, xy: [[113, 32], [113, 33], [113, 40], [113, 42], [109, 46]], rgb: [6, 4, 10]}
+  - {frame: cast_gather, xy: [[138, 42], [138, 44]], rgb: [6, 4, 10]}
+  # 2026-11-15 review (#32 raise): a seam pixel the swing opens between skirt and near thigh, a 4 px pocket in swing2
+  - {frame: atk_swing, xy: [[123, 157]], rgb: [6, 4, 10]}
+  - {frame: atk_swing2, xy: [[74, 148], [74, 149], [74, 150], [74, 151]], rgb: [6, 4, 10]}
+  # 2026-11-15 review 2: the swing2 frost arc read as torn. Left end: the detached chunk under the tip (x 79-89,
+  # y 46-48) cleared, the inner edge closed with ink at y 46, the ink specks in the core filled; right end: the
+  # splinter ticks hanging under the shaft (x 141-151, y 83-92) cleared; the haft end: the trail's pale nub and
+  # the butt piece over the hidden shaft end (x 161-171, y 78-94) cleared as in atk_follow (V.1), the shaft
+  # capped with its own ink at x 161
+  - {frame: atk_swing2, xy: [[79, 46], [80, 46], [82, 46], [83, 46], [84, 46], [85, 46], [86, 46], [87, 46], [83, 47], [84, 47], [87, 47], [88, 47], [89, 47], [82, 48], [83, 48], [143, 83], [144, 83], [145, 83], [146, 83], [143, 84], [144, 84], [145, 84], [146, 84], [147, 84], [143, 85], [144, 85], [145, 85], [146, 85], [147, 85], [148, 85], [142, 86], [143, 86], [144, 86], [145, 86], [146, 86], [147, 86], [148, 86], [149, 86], [150, 86], [151, 86], [141, 87], [142, 87], [143, 87], [144, 87], [145, 87], [146, 87], [147, 87], [148, 87], [149, 87], [150, 87], [151, 87], [142, 88], [143, 88], [145, 88], [146, 88], [147, 88], [148, 88], [149, 88], [151, 88], [145, 89], [146, 89], [147, 89], [148, 89], [144, 90], [145, 90], [146, 90], [147, 90], [144, 91], [145, 91], [146, 91], [145, 92], [162, 78], [163, 78], [164, 78], [165, 78], [166, 78], [167, 78], [168, 78], [169, 78], [170, 78], [171, 78], [162, 79], [163, 79], [164, 79], [165, 79], [166, 79], [167, 79], [168, 79], [169, 79], [170, 79], [171, 79], [162, 80], [163, 80], [164, 80], [165, 80], [166, 80], [167, 80], [168, 80], [169, 80], [170, 80], [171, 80], [162, 81], [163, 81], [164, 81], [165, 81], [166, 81], [167, 81], [168, 81], [169, 81], [170, 81], [171, 81], [162, 82], [163, 82], [164, 82], [165, 82], [166, 82], [167, 82], [168, 82], [169, 82], [170, 82], [171, 82], [162, 83], [163, 83], [164, 83], [165, 83], [166, 83], [167, 83], [168, 83], [169, 83], [170, 83], [171, 83], [162, 84], [163, 84], [164, 84], [165, 84], [166, 84], [167, 84], [168, 84], [169, 84], [170, 84], [171, 84], [162, 85], [163, 85], [164, 85], [165, 85], [166, 85], [167, 85], [168, 85], [169, 85], [170, 85], [171, 85], [162, 86], [163, 86], [164, 86], [165, 86], [166, 86], [167, 86], [168, 86], [169, 86], [170, 86], [171, 86], [162, 87], [163, 87], [164, 87], [165, 87], [166, 87], [167, 87], [168, 87], [169, 87], [170, 87], [171, 87], [162, 88], [163, 88], [164, 88], [165, 88], [166, 88], [167, 88], [168, 88], [169, 88], [170, 88], [171, 88], [162, 89], [163, 89], [164, 89], [165, 89], [166, 89], [167, 89], [168, 89], [169, 89], [170, 89], [171, 89], [162, 90], [163, 90], [164, 90], [165, 90], [166, 90], [167, 90], [168, 90], [169, 90], [170, 90], [171, 90], [162, 91], [163, 91], [164, 91], [165, 91], [166, 91], [167, 91], [168, 91], [169, 91], [170, 91], [171, 91], [162, 92], [163, 92], [164, 92], [165, 92], [166, 92], [167, 92], [168, 92], [169, 92], [170, 92], [171, 92], [162, 93], [163, 93], [164, 93], [165, 93], [166, 93], [167, 93], [168, 93], [169, 93], [170, 93], [171, 93], [162, 94], [163, 94], [164, 94], [165, 94], [166, 94], [167, 94], [168, 94], [169, 94], [170, 94], [171, 94], [160, 90], [161, 90], [161, 91], [161, 79], [161, 80]], rgb: null}
+  - {frame: atk_swing2, xy: [[88, 46], [89, 46], [161, 86]], rgb: [6, 4, 10]}
+  - {frame: atk_swing2, xy: [[84, 43], [83, 44], [86, 44], [93, 43], [93, 44], [94, 44]], rgb: [148, 173, 189]}
+  # 2026-11-15 review 2: 1 px pinholes in the ink (the collar in both daze frames, the skirt hem in daze_b)
+  - {frame: daze, xy: [[113, 47]], rgb: [6, 4, 10]}
+  - {frame: daze_b, xy: [[113, 50], [119, 167]], rgb: [6, 4, 10]}
+# pass KT (docs/KNEEL_TWEEN_PLAN.md): the approved AI kneel key (approved/<id>/kneel.png) and the bridge
+# frames (kneel_bridge.py); before pass KT this rig had no derived kneel (the D-K7 alias to daze)
+kneel:
+  source: ai

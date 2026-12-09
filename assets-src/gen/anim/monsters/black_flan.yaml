@@ -1,21 +1,6 @@
+# Pass MSR drawn rig (docs/MONSTER_REGEN_PLAN.md 2.4, gen/monster_drawn.py): every frame from the drawn
+# keys of approved/black_flan/ (whole keys, one-source bridges, the 1 px drop); no joints.
 sprite: black_flan
-body: blob
-facing: right
-sampler: nearest
-breath: true
-# A glossy pudding: the wind-up squashes, the attack surges forward and up with a trailing smear (the smear comes
-# with the attack key at the wind2 -> mid switch), the hurt flattens.
-keyframes:
-  idle:   {base: [46, 68], mid: [46, 52], top: [46, 31]}
-  attack: {base: [45, 68], mid: [58, 48], top: [62, 26]}
-  hurt:   {base: [46, 70], mid: [48, 60], top: [50, 43]}
-frames:
-  atk_wind1: {t: 0.10}          # squash in place, then coil forward toward the surge (the green_slime recipe)
-  atk_wind2: {t: 0.25, squash: {sx: 1.06, sy: 0.92}}
-  atk_mid: {t: 0.10, moves: [mid, top]}
-holds: []
-# pass KT (docs/KNEEL_TWEEN_PLAN.md): the approved AI kneel key (approved/<id>/kneel.png) and the bridge
-# frames (kneel_bridge.py); no derived kneel block to retire (it was the D-K7 alias)
+mode: drawn
 kneel:
-  source: ai
-  offset: [0, 1]
+  source: user

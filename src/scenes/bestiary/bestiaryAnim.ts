@@ -1,9 +1,11 @@
 /**
- * The bestiary preview's loop driver (docs/BESTIARY_PLAN.md 4), pure: first break, then attack, hurt, cast, daze with
- * an idle break after each. It never assumes animation lengths: a step ends when the pose controller is idle again.
+ * The bestiary preview's loop driver (docs/BESTIARY_PLAN.md 4), pure: first break, then attack, hurt, cast, special,
+ * charge, daze with an idle break after each (special / charge: timed flipbooks, bestiaryFlip.ts). It never assumes animation lengths: a step ends when the pose controller is idle again.
  * Every count runs on the dt it is given (the bestiary's dev clock: a dt of 0 never advances a break).
  */
 import { BESTIARY_STEPS, type BestiaryAnimLabel, type BestiaryStep } from '../../types/bestiaryData.js';
+import type { ExtraFrame } from '../../rendering/monsterExtraFrames.js';
+import { flipFrameAt, flipLength, type FlipStep } from './bestiaryFlip.js';
 
 /** The parts of EnemyPoseController the driver reads (enemy 0). */
 export interface LoopPoses {
@@ -21,11 +23,13 @@ export interface LoopHooks {
 }
 
 export interface LoopConfig { order: readonly BestiaryStep[]; firstBreak: number; idleBreak: number; dazeHold: number }
-export interface LoopCaps { hasCast: boolean; hasDaze: boolean; hasSpells: boolean }
+/** `hasSpecial` / `hasCharge`: the sheet has those drawn frames (MonsterFrames.extra); missing = false. */
+export interface LoopCaps { hasCast: boolean; hasDaze: boolean; hasSpells: boolean; hasSpecial?: boolean; hasCharge?: boolean }
 
 const warned = new Set<string>();
 
-/** The steps for this enemy, in `order`: cast only with a cast frame or spells, daze only with real daze frames. */
+/** The steps for this enemy, in `order`: cast only with a cast frame or spells, daze only with real daze frames,
+ *  special and charge only with their drawn frames. */
 export function steps(order: readonly string[], caps: LoopCaps): BestiaryStep[] {
   const out: BestiaryStep[] = [];
   for (const name of order) {
@@ -36,12 +40,15 @@ export function steps(order: readonly string[], caps: LoopCaps): BestiaryStep[] 
     const step = name as BestiaryStep;
     if (step === 'cast' && !caps.hasCast && !caps.hasSpells) continue;
     if (step === 'daze' && !caps.hasDaze) continue;
+    if (step === 'special' && !caps.hasSpecial) continue;
+    if (step === 'charge' && !caps.hasCharge) continue;
     out.push(step);
   }
   return out;
 }
 
-type Phase = { kind: 'break'; left: number } | { kind: 'daze'; left: number } | { kind: 'step'; step: 'attack' | 'hurt' | 'cast' };
+type Phase = { kind: 'break'; left: number } | { kind: 'daze'; left: number } | { kind: 'flip'; step: FlipStep; t: number }
+  | { kind: 'step'; step: 'attack' | 'hurt' | 'cast' };
 
 export class BestiaryLoop {
   private list: BestiaryStep[] = [];
@@ -68,7 +75,7 @@ export class BestiaryLoop {
   /** Shift: no step starts while paused (idle breathing goes on). */
   togglePause(): void { this.pausedNow = !this.pausedNow; }
 
-  /** Z: end a break or a daze now and start the next step; during an attack, hurt or cast it waits for idle. */
+  /** Z: end a break, a daze or a flipbook now and start the next step; during an attack, hurt or cast it waits. */
   skip(): void {
     if (this.phase.kind === 'step') { this.queued = true; return; }
     if (this.phase.kind === 'daze') this.hooks.setDazed(false);
@@ -78,6 +85,7 @@ export class BestiaryLoop {
   /** The caption key of the step playing, or null in a break. */
   currentLabel(): BestiaryAnimLabel | null {
     if (this.phase.kind === 'daze') return 'daze';
+    if (this.phase.kind === 'flip') return this.phase.step;
     if (this.phase.kind !== 'step') return null;
     return this.phase.step === 'attack' ? this.attackLabel : this.phase.step;
   }
@@ -85,6 +93,11 @@ export class BestiaryLoop {
   /** The step playing ('break' between steps). */
   get current(): BestiaryStep | 'break' {
     return this.phase.kind === 'break' ? 'break' : this.phase.kind === 'daze' ? 'daze' : this.phase.step;
+  }
+
+  /** The drawn frame a flipbook step shows now (the preview puts it on the sprite), else null. */
+  flipFrame(): ExtraFrame | null {
+    return this.phase.kind === 'flip' ? flipFrameAt(this.phase.step, this.phase.t) : null;
   }
 
   update(dt: number): void {
@@ -98,6 +111,10 @@ export class BestiaryLoop {
       p.left -= dt;
       if (p.left > 0) return;
       this.hooks.setDazed(false);
+      this.phase = { kind: 'break', left: this.cfg.idleBreak };
+    } else if (p.kind === 'flip') {
+      p.t += dt;
+      if (p.t < flipLength(p.step)) return;
       this.phase = { kind: 'break', left: this.cfg.idleBreak };
     }
     // the frame a step or daze ends is the break's first frame
@@ -116,6 +133,7 @@ export class BestiaryLoop {
       case 'hurt': this.poses.playHurt(0); break;
       case 'cast': this.poses.playCast(0); break;
       case 'daze': this.hooks.setDazed(true); this.phase = { kind: 'daze', left: this.cfg.dazeHold }; return;
+      case 'special': case 'charge': this.phase = { kind: 'flip', step, t: 0 }; return;
     }
     this.phase = { kind: 'step', step };
   }

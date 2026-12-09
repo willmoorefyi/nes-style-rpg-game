@@ -89,13 +89,13 @@ V6_SCALED = ("chaos",)
 V8_SCALED = ("hollow_seraph",)
 # EF-B (docs/ENEMY_FEEDBACK_PLAN.md; the user's 2026-11-24 request overrides D-V1 S1): the dict entries. B1: bigger at
 # 2.5 (the user's 26 plus six greater siblings); B2: smoothed at today's size; B3: the low-res trio.
-EF_B1 = ("gr_imp", "werewolf", "ghast", "shadow", "gargoyle", "bloodbones", "piscodemon", "mummy", "horned_devil",
+EF_B1_ALL = ("gr_imp", "werewolf", "ghast", "shadow", "gargoyle", "bloodbones", "piscodemon", "mummy", "horned_devil",
          "mindflayer", "weretiger", "sahagin_prince",
          "gr_wolf", "ogre_chief", "troll", "sphinx", "manticore", "clay_golem", "tyrannosaur", "rhyos", "iron_golem",
          "stone_golem", "sea_troll", "winter_wolf", "ogre_mage")   # EF-H batch 3: medusa, earth_medusa, king_mummy, rakshasa, death_knight, chimera left
-EF_B2 = ("black_widow", "gr_wolf", "ogre_chief", "tarantula", "shark", "ghast", "shadow", "anaconda", "hyenadon",
+EF_B2_ALL = ("black_widow", "gr_wolf", "ogre_chief", "tarantula", "shark", "ghast", "shadow", "anaconda", "hyenadon",
          "crocodile", "hydra", "lava_worm", "hellhound")   # white_dragon: the user render (EF_H)
-EF_B3 = ()   # the low-res trio are all the user's renders now: fire_lizard (EF-H batch 2), blue / green_dragon (batch 3)
+EF_B3_ALL = ()   # the low-res trio are all the user's renders now: fire_lizard (EF-H batch 2), blue / green_dragon (batch 3)
 # EF-F: the Bedrock-regenerated sheets, smoothed under the standing rule (user, 2026-11-24; NEW_MONSTER_GUIDE.md 1.4)
 EF_F = ("crazy_horse",)
 # EF-H: the user-rendered sheets (backend: user), smoothed under the same rule; dark_wizard's entry is a placeholder
@@ -114,12 +114,21 @@ EF_KIN = {"red_piranha": 2.5}
 EF_CS = {"grave_warden": 2.95, "fever_wight": 2.4, "deserter_mate": 2.4, "grey_alpha": 2.95,
          "barrow_king": 2.95, "moon_sentinel": 2.95, "broodmother": 2.4, "gloam_gaoler": 3.5,   # + CS-2
          "deep_delver": 2.9, "plague_magus": 2.4, "stonegaze": 3.5, "gravemaw": 3.5,   # + CS-3
-         "keelmaw": 2.4, "mistfang": 2.95, "cinderheart": 3.5, "rime_wyrm": 2.4}   # + CS-4
+         "keelmaw": 2.4, "mistfang": 2.95, "cinderheart": 3.25, "rime_wyrm": 2.4}   # + CS-4 (cinderheart 3.5 -> 3.4 at int-msr L25, -> 3.25 at msr-fix L26)
 # int-ef2 (user ruling 2026-11-24): blue_dragon / green_dragon take tex 3 after all, the other four stay at the fallback
 EF_FALLBACK = ("shark", "hydra")   # EF-H batch 3: white_dragon at tex 2 (the user render)
 # int-ef2 (user ruling 2026-11-24, "grow the tougher enemies"): the B1 sheets off 2.5, each the smallest multiple of
 # 0.05 that keeps it at least as tall as its lesser sibling (stone, iron >= clay; iron >= stone; sea_troll >= troll)
 EF_GROW = {"stone_golem": 2.8, "iron_golem": 3.3, "sea_troll": 2.7}
+
+
+
+def _msr_sheet(sid: str) -> bool:
+    """A sprite redrawn or extended by pass MSR (its approved sheet json says msr: true)."""
+    d = Path(__file__).resolve().parent / "approved" / sid
+    if (d / "msr_keys.json").exists():
+        return True
+    return any(json.loads(f.read_text()).get("msr") is True for f in d.glob("monster_*.json"))
 
 
 def run_scale(check: Callable[[bool, str], None]) -> None:
@@ -139,7 +148,11 @@ def run_scale(check: Callable[[bool, str], None]) -> None:
           f"FW-S: the scale-3 sheets are the 17 V4 sheets (fire_hydra at 2 since EF-H batch 2, blue / green / white_dragon, dragon_zombie, evil_eye since batch 3) + chaos (V6) + hollow_seraph (V8 N-1) ({sorted(at3)})")
     import yaml
     raw = yaml.safe_load(MAT.SCALE_TABLE.read_text())
-    dicts = {s for s, v in raw.items() if isinstance(v, dict)}
+    # MSR (docs/MONSTER_REGEN_PLAN.md L23): a redrawn sheet takes the standing EF rule (efSmoothRule.test.ts), so the
+    # EF groups below pin only the sheets MSR left alone
+    msr = {s for s in raw if _msr_sheet(s)}
+    dicts = {s for s, v in raw.items() if isinstance(v, dict)} - msr
+    EF_B1, EF_B2, EF_B3 = ([s for s in g if s not in msr] for g in (EF_B1_ALL, EF_B2_ALL, EF_B3_ALL))
     b1 = all(real[s]["scale"] == EF_GROW.get(s, 2.5) == real[s]["tex"] for s in EF_B1)
     # A4's budget fallback: the scale-3 sheets of B2 and B3 at tex 1 with despur only (EF_FALLBACK)
     # B4 round 1: shadow's despur was dropped (its smoky tatters are the design), it keeps the Scale2x texture
@@ -148,10 +161,11 @@ def run_scale(check: Callable[[bool, str], None]) -> None:
     b3 = all(real[s]["tex"] == (1 if s in EF_FALLBACK else real[s]["scale"]) for s in EF_B3) and all(
         real[s]["smooth"] == ["despur", "edges"] for s in EF_B3)   # int-ef2 B4 round 2
     hires = sorted(s for s, v in real.items() if v["tex"] != 1)
-    kin = all(real[s]["scale"] == v == real[s]["tex"] and not real[s]["smooth"] for s, v in EF_KIN.items())
+    kin = all(real[s]["scale"] == v == real[s]["tex"] and not real[s]["smooth"] for s, v in EF_KIN.items() if s not in msr)
     cs = all(real[s]["scale"] == v == real[s]["tex"] and "despur" in real[s]["smooth"] for s, v in EF_CS.items())
-    check(len(set(EF_B1)) == 25 and dicts == set(EF_B1 + EF_B2 + EF_B3 + EF_F + EF_H) | set(EF_KIN) | set(EF_CS)
-          and b1 and b2 and b3 and kin and cs and len(hires) == 71,   # + the four CS-3 and the four CS-4 site bosses
+    groups = set(EF_B1 + EF_B2 + EF_B3) | ({*EF_F, *EF_H, *EF_KIN, *EF_CS} - msr)
+    check(len(set(EF_B1_ALL)) == 25 and dicts == groups and b1 and b2 and b3 and kin and cs
+          and len(hires) == 129,   # msr-fix L26: white_shark at tex 1; MSR INT: 67 before MSR, + the four CS-4 site bosses, + the redrawn sheets' standing-rule textures
           f"EF-B: the dict entries are B1 (22 at 2.5, EF_GROW's 3 above), B2 (despur) and B3, the two fallback "
           f"scale-3 ones at tex 1 "
           f"({len(dicts)} entries, {len(hires)} hi-res)")
@@ -310,7 +324,8 @@ def run_anchors(check: Callable[[bool, str], None]) -> None:
     bad = {s: d for s, d in bad.items() if d}
     check(not bad, f"FW-A: the anchors match the constants measured at 95b31e2 / F5 {bad} (from the archive: "
                    f"{sorted(archived) or 'none'})")
-    el = sheets.get("earth_elemental", {})
+    # MSR: the redrawn earth_elemental lunges past its edge; the FW-A fact is the archived art's
+    el = have["earth_elemental"] if "earth_elemental" in archived else sheets.get("earth_elemental", {})
     check(el.get("lungeRight", 999) < el.get("opaqueRight", 0), "FW-A: earth_elemental lunges inside its idle edge (109 < 110)")
     pages = [Image.open(ATLAS_JSON.parent / p["file"]).convert("RGBA") for p in meta["pages"]]
     ranged, off, boxes = MAT.ranged_sheets(), [], []

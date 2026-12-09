@@ -1,0 +1,121 @@
+{
+  "character": "hollow_seraph",
+  "sheet": "monster_boss",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/hollow_seraph/msr_2026-12-09.png",
+      "sha256": "b54fbfd728488d69cd1958a87e99a7cea7307b53dea0a572f57bf384c54c8e39",
+      "job": "msr-hollow-seraph"
+    },
+    {
+      "file": "user_art/hollow_seraph/msr_2026-12-09_b.png",
+      "sha256": "5caac97740f52360440f7e78b9a15c272bfb6cd48ca81f42c78c1c6fc3ed3798",
+      "job": "msr-hollow-seraph-b"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#hollow_seraph",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "45cf7676dd170510022fc2032981766104e79edbfda86906da916dde1595728f",
+      "2_layout_guide.png": "7c5c8b3f3da1c1ffd68e9e519189a3a8cf8775f38ba9cbc442f68de36082f605",
+      "prompt.txt": "ff3a9f236c7f2a2ea6c1443c63df067a109536e766b1a3db8ca0b8569e7f261f"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-hollow-seraph",
+    "refs": {
+      "1_this_monster.png": "45cf7676dd170510022fc2032981766104e79edbfda86906da916dde1595728f",
+      "2_layout_guide.png": "6a824d34cfb540d7deca94a6e954bc90424aff99080fd951b7236ab607edfe00",
+      "prompt.txt": "4a2a646cda201f1f4b3a0ee77ab92237503e233733f04046ed53e1ab877590e0"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    200,
+    200
+  ],
+  "bottom_row": 192,
+  "layout": [
+    10,
+    1
+  ],
+  "size": "boss",
+  "floating": true,
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "attack_raise",
+    "swing",
+    "follow",
+    "cast",
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.1981,
+    "k_why": "match_height (idle 123.5 px at the guide scale, parent 138)",
+    "native_heights": {
+      "idle": 125,
+      "wind": 125,
+      "attack_raise": 139,
+      "swing": 134,
+      "attack": 131,
+      "follow": 124,
+      "cast": 106,
+      "special": 98,
+      "charge": 99,
+      "hurt": 94,
+      "kneel": 88
+    },
+    "anchors": [
+      71.09,
+      47.93,
+      59.93,
+      60.8,
+      77.35,
+      64.9,
+      59.79,
+      56.97,
+      46.03,
+      50.0,
+      53.73
+    ],
+    "anchor_x": 105.09,
+    "palette_de": 5.35,
+    "pieces": {
+      "msr-hollow-seraph": {
+        "pieces": {
+          "ATTACK": 2,
+          "FOLLOW": 3,
+          "IDLE": 2,
+          "RAISE": 3,
+          "SWING": 4,
+          "WIND": 3
+        },
+        "specks": 0,
+        "outside": []
+      },
+      "msr-hollow-seraph-b": {
+        "pieces": {
+          "CAST": 4,
+          "CHARGE": 2,
+          "HURT": 3,
+          "IDLE": 2,
+          "KNEEL": 1,
+          "SPECIAL": 3
+        },
+        "specks": 3,
+        "outside": []
+      }
+    }
+  }
+}

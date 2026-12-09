@@ -1,0 +1,117 @@
+{
+  "character": "death_eye",
+  "sheet": "monster_boss",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/death_eye/msr_2026-12-09.png",
+      "sha256": "679e733aecbcf095541b3426c0371f6bc4e9239877ef283c92fc80fe1764c80c",
+      "job": "msr-death-eye"
+    },
+    {
+      "file": "user_art/death_eye/msr_2026-12-09_b.png",
+      "sha256": "da425354d877247f82dac0341b377cd41aad5cc11067434fe6f957d992b24c02",
+      "job": "msr-death-eye-b"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#death_eye",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "7971f7ce527ff86f0cd189b2cb81d01e21a3467351aa05d4e5e067437f82597b",
+      "2_layout_guide.png": "3a617afea289150245d601cc2a0e03c7c70a832735b4f9247b97062b1f476d2c",
+      "prompt.txt": "092f1d46a77f3f388ef4085a98c178333f5a341debb5f6885eee6a0be4034c93"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-death-eye",
+    "refs": {
+      "1_this_monster.png": "7971f7ce527ff86f0cd189b2cb81d01e21a3467351aa05d4e5e067437f82597b",
+      "2_layout_guide.png": "ff2e5b892db494bf974622774b8cbcbbad2e879986893d6856ffd01f5650da7e",
+      "prompt.txt": "2f1a2bc6ac2e43feca920bc63ceb0cc2ac0add8d2d4695660d2dfb33e1074952"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    234,
+    200
+  ],
+  "bottom_row": 192,
+  "layout": [
+    9,
+    1
+  ],
+  "size": "boss",
+  "floating": true,
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "swing",
+    "follow",
+    "cast",
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.21,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 143,
+      "wind": 160,
+      "swing": 147,
+      "attack": 129,
+      "follow": 133,
+      "cast": 160,
+      "special": 146,
+      "charge": 130,
+      "hurt": 133,
+      "kneel": 123
+    },
+    "anchors": [
+      42.71,
+      75.3,
+      71.68,
+      58.66,
+      53.02,
+      124.76,
+      57.04,
+      65.94,
+      69.45,
+      63.68
+    ],
+    "anchor_x": 125.71,
+    "palette_de": 6.65,
+    "pieces": {
+      "msr-death-eye": {
+        "pieces": {
+          "ATTACK": 1,
+          "FOLLOW": 1,
+          "IDLE": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 3,
+        "outside": []
+      },
+      "msr-death-eye-b": {
+        "pieces": {
+          "CAST": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1
+        },
+        "specks": 3,
+        "outside": []
+      }
+    }
+  }
+}

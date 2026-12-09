@@ -194,7 +194,8 @@ def _real_groups(titans: set[str]) -> tuple[list, dict]:
         pos = sorted({tuple(p) for p in sheets[s]["frames"].values()}, key=lambda p: (p[1], p[0]))
         t = hi.get(s, 1)
         return [(math.ceil(sheets[s]["cell"][0] * t), math.ceil(sheets[s]["cell"][1] * t))] * len(pos)
-    placed = MHP.pack_all(groups, {s: cells(s) for _, ids in groups for s in ids}, hi)[1]
+    # the build's formation affinity too (int-msr: CS-4's cinderheart pulls its pyrolisks onto its page)
+    placed = MHP.pack_all(groups, {s: cells(s) for _, ids in groups for s in ids}, hi, MHP.formation_affinity())[1]
     return groups, {s: (pg, [(round(x / hi.get(s, 1)), round(y / hi.get(s, 1))) for x, y in pos])
                     for s, (pg, pos) in placed.items()}
 
@@ -223,11 +224,18 @@ def _pages(check) -> None:
 
 
 def _boss_keys(check) -> None:
+    """Pass MSR L14: on the pre-MSR approved tree (selftest_efix.pre_msr_tree), whose boss pose sheets these pin."""
+    from gen.selftest_efix import pre_msr_tree
+    with pre_msr_tree():
+        _boss_keys_live(check)
+
+
+def _boss_keys_live(check) -> None:
     """Every approved boss pose request (approved/*/boss_*.json) re-plans to its cache key (the titan band changes no
     boss guide, prompt or aspect)."""
     from gen import generate as GEN
     bad, n = [], 0
-    for p in sorted((GEN.HERE / "approved").glob("*/boss_*.json")):
+    for p in sorted(GEN.APPROVED.glob("*/boss_*.json")):
         meta = json.loads(p.read_text())
         if meta.get("revived_from"):
             continue

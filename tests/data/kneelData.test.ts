@@ -122,7 +122,7 @@ describe('pass K contracts', () => {
   it.each([
     ['src/scenes/battle/BattleAnimationController.ts', 306], ['src/scenes/battle/kneelChoreography.ts', 150],
     ['src/scenes/battle/partyPose.ts', 130], ['src/scenes/battle/enemyPoseTypes.ts', 70], ['src/scenes/battle/kneelPreview.ts', 110],
-    ['src/scenes/battle/AiEnemyView.ts', 246], ['src/rendering/BattleArt.ts', 240], ['src/rendering/CharacterAtlas.ts', 240],
+    ['src/scenes/battle/AiEnemyView.ts', 248], ['src/rendering/BattleArt.ts', 243], ['src/rendering/CharacterAtlas.ts', 240],   // MSR L21: AiEnemyView + 2 (melee edge); BattleArt + 3 (the bestiary's extra frames)
     ['src/scenes/BattleScene.ts', 594],
   ])('%s stays within its K1 budget (%i lines)', (path, max) => {
     expect(lines(path)).toBeLessThanOrEqual(max);

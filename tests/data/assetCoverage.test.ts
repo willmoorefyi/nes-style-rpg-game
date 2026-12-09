@@ -26,6 +26,8 @@ const battleAtlas = JSON.parse(readFileSync(join(assets, 'sprites/battle-charact
   poses: string[];
   sheets: Record<string, { row: number }>;
 };
+/** Pass MSR (docs/MONSTER_REGEN_PLAN.md 2.4): the CHARGE and SPECIAL keys' atlas frames, not yet MonsterFrames. */
+const MSR_FRAMES = new Set<string>(['charge', 'charge_b', 'spc_wind', 'special', 'spc_release', 'spc_recover']);
 const monsterAtlas = JSON.parse(readFileSync(join(assets, 'sprites/monsters-ai.json'), 'utf-8')) as {
   scale: number;
   texScale?: number;
@@ -235,10 +237,14 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
         const kneel = 'kneel' in e.frames;
         // EF-D: an orbit sheet (idleOrbit N) has idle_o<k> / idle_b_o<k> for k < N; every other sheet none
         const orbit = e.idleOrbit ?? 0;
-        const want = ('cast' in e.frames ? BOSS_FRAMES : MONSTER_FRAMES).filter((n) => !!e.hasRaise || !RAISE_FRAMES.has(n))
+        // pass MSR: a heavy hitter without a CAST key (garland) has the raise frames on the monster set
+        const want = [...new Set([...('cast' in e.frames ? BOSS_FRAMES : MONSTER_FRAMES), ...(e.hasRaise ? RAISE_FRAMES : [])])]
+          .filter((n) => !!e.hasRaise || !RAISE_FRAMES.has(n))
           .filter((n) => kneel || !isKneelFrame(n))
           .filter((n) => !isOrbitFrame(n) || Number(n.slice(n.lastIndexOf('o') + 1)) < orbit);
-        expect(Object.keys(e.frames).sort(), id).toEqual([...want].sort());
+        // pass MSR: the ATB-ready keys' frames (charge, special) are atlas-only until the ATB engine reads them;
+        // which sheet has them is pinned by tests/data/msrSheets.test.ts
+        expect(Object.keys(e.frames).filter((n) => !MSR_FRAMES.has(n)).sort(), id).toEqual([...want].sort());
         const t = e.texScale ?? ts;                                // EF-A4: a hi-res sheet's own texScale
         for (const [x, y] of Object.values(e.frames)) {
           expect(x * t + Math.ceil(e.cell[0] * t), id).toBeLessThanOrEqual(w);
@@ -253,7 +259,7 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
         const holds = e.holds ?? [];
         const aliased = fwqAliased(id);
         for (const n of Object.keys(e.frames) as MonsterFrame[]) {
-          if (FRAME_SOURCE[n] === n) continue;
+          if (MSR_FRAMES.has(n) || FRAME_SOURCE[n] === n) continue;   // MSR frames: msrSheets.test.ts
           if (isKneelFrame(n)) {                   // D-K7: an own rect (opted in) or the fallback chain's (kneel -> daze ...)
             const alias = e.frames[resolveFrame(FRAME_FALLBACK[n], (f) => f in e.frames && !isKneelFrame(f)) ?? 'idle'];
             const own = !Object.entries(e.frames).some(([k, r]) => !isKneelFrame(k) && r.join() === e.frames[n].join());

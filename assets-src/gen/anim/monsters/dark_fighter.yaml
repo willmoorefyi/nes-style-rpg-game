@@ -1,4 +1,5 @@
 sprite: dark_fighter
+mode: hybrid   # pass MSR G-A: the joint rig for its sequences, the drawn MSR keys for the new ones (gen/monster_drawn.py)
 # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H): the user-rendered sheet (approved/dark_fighter/monster_large.png,
 # backend: user; 128x128 cells, the idle 74 px tall). The old rig is archived as anim/monsters/_retired/dark_fighter_v1.yaml.
 # The pirate's recipe: the plate and tabard torso with the hip where the legs leave the tabard, the arms, the sword and

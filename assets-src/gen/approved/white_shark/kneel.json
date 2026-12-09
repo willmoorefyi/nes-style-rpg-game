@@ -1,36 +1,37 @@
 {
   "character": "white_shark",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "4b627ca7531870b7",
-    "skel": "417b0476643fcc40",
-    "ref": "87725e5ec29fcccf"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/white_shark/msr_2026-12-09.png",
+      "sha256": "eeb536f5a368b51ab84e2991652019b4bc13f276f5343f5dbe5bd18a39d52acf",
+      "job": "msr-white-shark-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#white_shark",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-white-shark",
+    "refs": {
+      "1_this_monster.png": "03ef02aef6737a62cc57bb65e9d6883cfab4687dd6392a98dcc56e7d5b7f52ea",
+      "2_layout_guide.png": "e7ceece6eb51b9e3a846789974e1ba5678bfe808f25720592576e78e845ae99f",
+      "prompt.txt": "4b9bcf3a8c091443c6434d747a7e9dc8690fadbb13139fda04ef99cb9e7dcf06"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    170,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-hist, A-adj",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "ed9f7a292a1de46199ee240a"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

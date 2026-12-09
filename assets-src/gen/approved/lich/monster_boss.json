@@ -1,0 +1,117 @@
+{
+  "character": "lich",
+  "sheet": "monster_boss",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/lich/msr_2026-12-09.png",
+      "sha256": "9f312ecf8e207958d1ae8ea0f4f6e5be93c3dfc07e06c9d522fc3605d36b2d8d",
+      "job": "msr-lich"
+    },
+    {
+      "file": "user_art/lich/msr_2026-12-09_b.png",
+      "sha256": "28a9d6f3ee2b26ef6433fc145ae1d46445eadb045bade9cdefb6362554dd8795",
+      "job": "msr-lich-b-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#lich",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "5182bf7bd5a5fe1cfe97b939ee2ce5283747a1ee88d39e742e3e62795f32f21f",
+      "2_layout_guide.png": "e286cf5fd19d38c18fe1fe2eaf9d58abcd542af11367d5c883eaf821f38a8613",
+      "prompt.txt": "d751694921ad7e01374055cff355dc07676569fb0b0e3da07fff4b2a8e028a06"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-lich",
+    "refs": {
+      "1_this_monster.png": "5182bf7bd5a5fe1cfe97b939ee2ce5283747a1ee88d39e742e3e62795f32f21f",
+      "2_layout_guide.png": "6a824d34cfb540d7deca94a6e954bc90424aff99080fd951b7236ab607edfe00",
+      "prompt.txt": "dbd8c9612b3c3830f767aade33093b21bf5d216729580b087abaf2a9bc76ebb0"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    240,
+    203
+  ],
+  "bottom_row": 195,
+  "layout": [
+    9,
+    1
+  ],
+  "size": "boss",
+  "floating": false,
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "attack_raise",
+    "swing",
+    "follow",
+    "cast",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.1558,
+    "k_why": "match_height (idle 161.5 px at the guide scale, parent 184)",
+    "native_heights": {
+      "idle": 166,
+      "wind": 150,
+      "attack_raise": 194,
+      "swing": 153,
+      "attack": 106,
+      "follow": 129,
+      "cast": 188,
+      "charge": 125,
+      "hurt": 152,
+      "kneel": 123
+    },
+    "anchors": [
+      81.69,
+      60.56,
+      99.68,
+      90.49,
+      83.03,
+      62.57,
+      61.14,
+      80.86,
+      77.82,
+      89.52
+    ],
+    "anchor_x": 100.69,
+    "palette_de": 4.48,
+    "pieces": {
+      "msr-lich": {
+        "pieces": {
+          "ATTACK": 1,
+          "FOLLOW": 1,
+          "IDLE": 1,
+          "RAISE": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 1,
+        "outside": []
+      },
+      "msr-lich-b-fix1": {
+        "pieces": {
+          "CAST": 2,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 3
+        },
+        "specks": 4,
+        "outside": []
+      }
+    }
+  }
+}

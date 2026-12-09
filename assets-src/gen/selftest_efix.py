@@ -4,7 +4,9 @@ roughness, F7 prop attached, the efix_gates switch, the fx allowlist (revision 3
 cast_rise (revision 4, E4)."""
 from __future__ import annotations
 
+import contextlib
 import copy
+from pathlib import Path
 import inspect
 from typing import Callable
 
@@ -206,6 +208,14 @@ def run_gates(check: Callable[[bool, str], None]) -> None:
     check(E.roughness(np.pad(np.ones((20, 20, 4), np.uint8) * 255, ((5, 5), (5, 5), (0, 0)))) == 0.0, "F6: a square is smooth")
 
 
+def _drawn(sid: str) -> bool:
+    """Pass MSR: a `mode: drawn` rig has no parts (every frame a drawn key, a bridge or a drop); its old fx parts are
+    archived with the retired rig (anim/monsters/_retired/), so the fx checks below skip it."""
+    from gen import monster_anim as MA
+    p = MA.RIGS / f"{sid}.yaml"
+    return p.is_file() and (yaml.safe_load(p.read_text()) or {}).get("mode") == "drawn"
+
+
 def run_fx_allowlist(check: Callable[[bool, str], None]) -> None:
     """Revision 3: the fx parts of the real rigs are exactly the approved list (lich crystal pending G1 / E4)."""
     from gen import monster_anim as MA
@@ -216,7 +226,7 @@ def run_fx_allowlist(check: Callable[[bool, str], None]) -> None:
         if fx:
             found[p.stem] = fx
     extra = {(s, n) for s, ns in found.items() for n in ns if n not in FX_ALLOWED.get(s, set())}
-    missing = {(s, n) for s, ns in FX_ALLOWED.items() for n in ns if n not in found.get(s, set())} - FX_PENDING
+    missing = {(s, n) for s, ns in FX_ALLOWED.items() for n in ns if n not in found.get(s, set()) and not _drawn(s)} - FX_PENDING
     check(not extra, f"fx allowlist: no kind fx part outside the approved list (orchestrator approval needed) {sorted(extra)}")
     check(not missing, f"fx allowlist: every approved fx part is declared {sorted(missing)}")
 
@@ -247,6 +257,9 @@ def lich_crystal_ratio(cfg: dict | None = None) -> tuple[int, int]:
 def run_lich_crystal(check: Callable[[bool, str], None]) -> None:
     """Revision 4 (E4, V.3): on the real lich the crystal grows in, so in cast_rise it is at most 40 % of its size
     in cast (RED with frames.cast_rise.scale.crystal at 1.0)."""
+    if _drawn("lich"):
+        print("  info E4: lich is a drawn rig (pass MSR): its crystal is drawn in the CAST key, no fx part to scale")
+        return
     rise, cast = lich_crystal_ratio()
     check(cast > 0 and rise <= 0.4 * cast, f"E4: lich crystal in cast_rise is at most 40 % of cast ({rise} / {cast} px)")
 
@@ -416,8 +429,66 @@ def run_kf_paint(check: Callable[[bool, str], None]) -> None:
           f"FW-P / FW-O: kf: lock entries exactly for the rigs with keyframe paint or key_offset (rigs {kf_rigs}, locks {kf_locks})")
 
 
+@contextlib.contextmanager
+def pre_msr_tree():
+    """Pass MSR: the framework tests below pin real rigs with joints, parts and keyframe paint (goblin, hydra, lich,
+    chimera ...). A `mode: drawn` rig has none, so they run on the world just before MSR: every drawn sprite is its
+    newest archive (approved/_retired/<id>_v<N>/ and anim/monsters/_retired/<id>_v<N>.yaml, which MSR's retire wrote),
+    every other sprite is live. Yields the swapped ids."""
+    import re
+    import tempfile
+    from gen import monster_anim as MA
+    real = MA.APPROVED, MA.RIGS
+    ret, rret = real[0] / "_retired", real[1] / "_retired"
+    with tempfile.TemporaryDirectory() as tmp:
+        appr, rigs = Path(tmp) / "approved", Path(tmp) / "rigs"
+        appr.mkdir()
+        rigs.mkdir()
+        swapped = []
+        for d in sorted(real[0].iterdir()):
+            if d.is_dir() and not d.name.startswith("_"):
+                (appr / d.name).symlink_to(d)
+        for f in sorted(real[1].glob("*.yaml")):
+            sid = f.stem
+            vs = sorted((int(m.group(1)), a) for a in ret.glob(f"{sid}_v*")
+                        if (m := re.fullmatch(re.escape(sid) + r"_v(\d+)", a.name)))
+            drawn = (yaml.safe_load(f.read_text()) or {}).get("mode") == "drawn"
+            if drawn and vs and (rret / f"{vs[-1][1].name}.yaml").exists():
+                arch = vs[-1][1]
+                (appr / sid).unlink()
+                (appr / sid).symlink_to(arch)
+                (rigs / f"{sid}.yaml").symlink_to(rret / f"{arch.name}.yaml")
+                lock = rret / f"{arch.name}.lock.json"
+                if lock.exists():
+                    (rigs / f"{sid}.lock.json").symlink_to(lock)
+                swapped.append(sid)
+            else:
+                (rigs / f.name).symlink_to(f)
+                if (real[1] / f"{sid}.lock.json").exists():
+                    (rigs / f"{sid}.lock.json").symlink_to(real[1] / f"{sid}.lock.json")
+        (rigs / "_retired").symlink_to(rret)
+        (appr / "_retired").symlink_to(ret)
+        import importlib
+        import sys
+        for m in ("generate", "kneel_ai_data", "monster_user", "puppet", "approve", "monster_sheet"):
+            importlib.import_module(f"gen.{m}")           # every module with its own APPROVED reads the swapped tree
+        own = [m for n, m in sorted(sys.modules.items()) if n.startswith("gen.") and n != "gen.monster_anim"
+               and getattr(m, "APPROVED", None) == real[0]]
+        MA.APPROVED, MA.RIGS = appr, rigs
+        for m in own:
+            m.APPROVED = appr
+        try:
+            yield swapped
+        finally:
+            MA.APPROVED, MA.RIGS = real
+            for m in own:
+                m.APPROVED = real[0]
+
+
 def run_efix(check: Callable[[bool, str], None]) -> None:
     from gen.selftest_keyoffset import run_key_offset     # FW-O (ROSTER_FIX_PLAN_2.md 4)
-    for fn in (run_f1, run_f2, run_f3_f7, run_f4, run_f5, run_gates, run_fx_allowlist, run_lich_crystal,
-               run_halo_brighten, run_kf_paint, run_key_offset, run_fwq_allowlist):
-        fn(check)
+    with pre_msr_tree() as swapped:
+        print(f"  info pass MSR: the efix framework tests run on the pre-MSR rigs of {len(swapped)} drawn sprites")
+        for fn in (run_f1, run_f2, run_f3_f7, run_f4, run_f5, run_gates, run_fx_allowlist, run_lich_crystal,
+                   run_halo_brighten, run_kf_paint, run_key_offset, run_fwq_allowlist):
+            fn(check)

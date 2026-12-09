@@ -36,10 +36,15 @@ function cellPixels(sprite: string, frame: MonsterFrame): Pixels {
   const s = ATLAS.sheets[sprite];
   const [x0, y0] = s.frames[frame]!;
   const [w, h] = s.cell;
+  const t = (s as { texScale?: number }).texScale ?? 1;
   const PNG = monsterSheetPng(sprite);          // the sheet's atlas page (FW-8)
   const data = new Uint8ClampedArray(w * h * 4);
   for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) for (let c = 0; c < 4; c++) data[(y * w + x) * 4 + c] = PNG.data[((y0 + y) * PNG.width + x0 + x) * 4 + c];
+    for (let x = 0; x < w; x++) {
+      // pass MSR: a hi-res sheet (garland since its redraw) is sampled at its texScale, one texel per native px
+      const sy = y0 + Math.floor(y * t), sx = x0 + Math.floor(x * t);
+      for (let c = 0; c < 4; c++) data[(y * w + x) * 4 + c] = PNG.data[(sy * PNG.width + sx) * 4 + c];
+    }
   }
   return { data, w, h };
 }
@@ -57,10 +62,11 @@ const art: MonsterArtSource = {
   },
 };
 
-/** The rig's weapon bone in attack_raise (art px), from assets-src/gen/anim/monsters/<id>.yaml. */
+/** The weapon's line in attack_raise (art px). Pass MSR: measured on the drawn RAISE keys (approved/<id>/monster_boss.png;
+ *  the joint rigs and their bones are retired): Garland's blade from the hilt to the point, the lich's glaive along its blade. */
 const BONES: Record<string, [[number, number], [number, number]]> = {
-  garland: [[92, 62], [171, 6]],  // blade: hand_f -> tip
-  lich: [[118, 64], [20, 30]],    // glaive: gh -> gt
+  garland: [[104, 44], [148, 3]], // blade: hilt -> point
+  lich: [[88, 6], [20, 14]],     // glaive: the crescent blade, its spine to its end
 };
 /** How far from the bone the weapon's pixels reach (Garland's blade is ~8 px wide; the lich's crescent blade ~20). */
 const WEAPON_HALF: Record<string, number> = { garland: 6, lich: 12 };
@@ -125,13 +131,13 @@ describe('re-test B: the glint is visible below the message window', () => {
 
   it('the tip stays where it is when it is clear of the window', () => {
     const px = cellPixels('garland', 'attack_raise');
-    expect(walkToRow(px, [169, 5], 0)).toEqual([169, 5]);
+    expect(walkToRow(px, [148, 3], 0)).toEqual([148, 3]);
   });
 
   it('Garland: the walk follows the blade down from the tip (every row on the blade line)', () => {
     const px = cellPixels('garland', 'attack_raise');
-    for (let row = 10; row <= 56; row += 4) {
-      const p = walkToRow(px, [169, 5], row)!;
+    for (let row = 10; row <= 40; row += 4) {   // pass MSR: the drawn blade runs from its point (row 2) to the hilt (row ~44)
+      const p = walkToRow(px, [148, 3], row)!;
       expect(p[1]).toBe(row);
       expect(distToSegment(p, BONES.garland), `row ${row}: ${p}`).toBeLessThanOrEqual(WEAPON_HALF.garland);
     }

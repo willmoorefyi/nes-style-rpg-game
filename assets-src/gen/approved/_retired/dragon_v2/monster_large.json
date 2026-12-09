@@ -1,0 +1,27 @@
+{
+  "character": "dragon",
+  "sheet": "monster_large",
+  "backend": "gemini",
+  "model": "gemini-3.1-flash-lite-image",
+  "seed": 1236,
+  "cache_key": "c45d47377fc351e4f393a835",
+  "approved": "2026-11-16",
+  "grid": [
+    128,
+    128
+  ],
+  "bottom_row": 122,
+  "layout": [
+    3,
+    1
+  ],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt"
+  ],
+  "size": "large",
+  "floating": false,
+  "flip_frames": [],
+  "note": "pass V R320: R312 re-cut with fit: headroom (0 images)"
+}

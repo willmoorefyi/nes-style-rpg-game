@@ -1,27 +1,84 @@
 {
   "character": "bigeyes",
   "sheet": "monster_small",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1234,
-  "cache_key": "f41e62dd4d8a144c5432fa96",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/bigeyes/msr_2026-12-09.png",
+      "sha256": "168a0855f75545202e307108ff7e1249004f1a233d7327870b74ef0bda40580c",
+      "job": "msr-bigeyes-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#bigeyes",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-bigeyes-fix1",
+    "refs": {
+      "1_this_monster.png": "a6ed0fa48e4d1958f0221c58861b4f6ec3e125aa27b96d0719f43c0470bc39eb",
+      "2_layout_guide.png": "b603c53b2f8de551ef09adcd437400ea64671b2b29f694f412794474443b3e2d",
+      "prompt.txt": "2541c57d416c16eb140fc9b8d2b424bc5194a152de32bdb65a203d110e7e072d"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    90,
+    96,
     80
   ],
   "bottom_row": 76,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "small",
   "floating": true,
   "flip_frames": [],
-  "note": "ROSTER_LOG R101"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "special"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 5.3926,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 50,
+      "wind": 53,
+      "attack": 48,
+      "special": 51,
+      "hurt": 54,
+      "kneel": 48
+    },
+    "anchors": [
+      43.28,
+      47.64,
+      38.53,
+      40.56,
+      40.48,
+      12.4
+    ],
+    "anchor_x": 50.28,
+    "palette_de": 6.14,
+    "pieces": {
+      "msr-bigeyes-fix1": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

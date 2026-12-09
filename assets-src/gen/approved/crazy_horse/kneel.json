@@ -1,25 +1,37 @@
 {
   "character": "crazy_horse",
   "sheet": "kneel",
-  "arm": "ef2_sd35",
-  "seed": 9804,
-  "try": 4,
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/crazy_horse/msr_2026-12-09.png",
+      "sha256": "2364cf798a13409a7e870fd1c2285de3a375fbedfeaec3441246b54e7e62ffae",
+      "job": "msr-crazy-horse"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#crazy_horse",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-crazy-horse",
+    "refs": {
+      "1_this_monster.png": "f611a1ad724f1d28b0c72629d6b95f7c4edd050f260b4d0b6b493f049fc3118d",
+      "2_layout_guide.png": "3aad63561ce811cd7a95d86b422095d29199d0df5f167a1b30eb1e30d7c0f5a5",
+      "prompt.txt": "ae28769c13209fa759fa66ad9a184894f649355a2036650eed20130db81f713c"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    162,
+    164,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "models": [
-    "stability.sd3-5-large-v1:0"
-  ],
-  "br_cache_keys": [
-    "45aaa0451649022c9708bc07"
-  ],
   "settings": {
-    "route": "EF2 kneel: SD 3.5 image-to-image from the new idle (monster_br2.py)",
-    "pass": "EF2",
-    "strength": 0.34
-  },
-  "approved": "2026-11-24"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

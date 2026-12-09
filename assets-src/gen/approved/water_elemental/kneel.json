@@ -1,36 +1,37 @@
 {
   "character": "water_elemental",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "8841f73d1718677d",
-    "skel": "f6e41d6d0cbe593a",
-    "ref": "06fae2bb255be702"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/water_elemental/msr_2026-12-09.png",
+      "sha256": "85f458206b7e233379a76f5125f35791a5da466bbcd75095219dd79bf146c71b",
+      "job": "msr-water-elemental"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#water_elemental",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-water-elemental",
+    "refs": {
+      "1_this_monster.png": "c62e1342d24c896dc4e8e7aee4a5ad57aeb0b13d71c9368481a4d52c5e7df14d",
+      "2_layout_guide.png": "42ec99af9e51153792f5014c4973b7a07198fde624cceda0e974751aa554d48a",
+      "prompt.txt": "225d93029322c07a68899d905f8905bc9ea2c1b55bf39236d9f2d38b0a0fa07f"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    130,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-hist, A-outline",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "83772dac8b083155ec68a3fd"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

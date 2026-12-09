@@ -1,36 +1,37 @@
 {
   "character": "white_crocodile",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "ba24b86cc78d37f2",
-    "skel": "8a9983e20a672f04",
-    "ref": "2c4fc034979950eb"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/white_crocodile/msr_2026-12-09.png",
+      "sha256": "9356ce44059c051dda8321f7220744c4efd6d611fe7126aa0918f1a46e67f903",
+      "job": "msr-white-crocodile"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#white_crocodile",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-white-crocodile",
+    "refs": {
+      "1_this_monster.png": "fb1dac101dea91d84d239ff42b3915ccb1fde3fbb302c3fc84b905b14916e631",
+      "2_layout_guide.png": "061d1b35b1660050a54baf9fe87455e37be4e9ec482584258b4c015684f895de",
+      "prompt.txt": "85fc4a1e73d95fcb75e56cbf9e0e30fbe313fef201288d9c36366649b70cf6a7"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    174,
+    194,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-hist, A-area",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "a286c8cbf1494b18a7e47dbb"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

@@ -1,36 +1,37 @@
 {
   "character": "ochu",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "9a32a798c2240325",
-    "skel": "a4d487ae730bdccd",
-    "ref": "7d14f80f687d9729"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/ochu/msr_2026-12-09.png",
+      "sha256": "e0896367baff51d56d10983da31e4f9292fe83ba438439df7912cfa6d70ff060",
+      "job": "msr-ochu"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#ochu",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-ochu",
+    "refs": {
+      "1_this_monster.png": "cd4bd358500040b9eb86140eb1951ce055371d8f07e333f3d8f53fc3d557b0c3",
+      "2_layout_guide.png": "42ec99af9e51153792f5014c4973b7a07198fde624cceda0e974751aa554d48a",
+      "prompt.txt": "baaa4b1cee154938a95270d65d1a7a4c8f31cc6ac0e92024c838e74010952c63"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    130,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-pal, A-hist, A-adj, A-outline",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "b6e4e53a545ab9d86a77b566"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

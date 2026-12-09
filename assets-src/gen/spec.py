@@ -30,7 +30,7 @@ PALETTE_SIZE = 14         # colours per sprite including the outline colour
 # The knight's own requests never include these, so its approved cache keys stay valid.
 HOUSE_CHARACTER = "knight"
 # Monster requests (prompt rev 3+) also send an approved monster sheet as the rendering reference (never old sprites).
-MONSTER_STYLE_REF = "assets-src/gen/approved/ogre/monster_large.png"
+MONSTER_STYLE_REF = "assets-src/gen/approved/_retired/ogre_v1/monster_large.png"   # MSR: the Gemini sheets were planned on the pre-MSR ogre (archived)
 HOUSE_REFS = {"battle": "assets-src/gen/approved/knight/battle.png",
               "field": "assets-src/gen/approved/knight/field.png"}
 CONTROL_STRENGTH = 0.75   # Bedrock structure-control only

@@ -77,7 +77,7 @@
     # the Grave Warden (129, pass CS site boss, user ruling 2026-12-06 option A+C): the tan wrappings and their dark
     # bands to grave-moss green (two ramps)
     - id: grave_warden
-      map: {"#847363": "#5a7342", "#94846b": "#6b844a", "#a5947b": "#849c5a", "#b5a58c": "#9cb573", "#c6b59c": "#b5c68c", "#5a4a4a": "#293929", "#735a5a": "#395231"}
+      map: {"#524242": "#213121", "#6b5a52": "#314a29", "#846b63": "#395a31", "#9c846b": "#6b8c42", "#b59c84": "#8cad5a", "#c6ad94": "#b5c684"}
 - id: cockatrice
   size: small
   prompt_rev: 2     # approved with the legacy sprite as design reference; keeps its cache key
@@ -829,7 +829,7 @@
     # the Grey Alpha (132, pass CS site boss, user ruling 2026-12-06 option A+C): the black fur to a 5-step
     # silver-grey ramp (the purple rim, the three greys and the brown highlight), so the fur keeps its shading
     - id: grey_alpha
-      map: {"#290831": "#525a6b", "#212121": "#636b7b", "#292929": "#7b8494", "#313131": "#a5adbd", "#5a4a42": "#ced6de"}
+      map: {"#212121": "#636b73", "#292929": "#7b8494", "#393931": "#bdc6de", "#394239": "#dee7ff", "#424239": "#dee7ff", "#736352": "#eff7ff"}
 - id: werewolf
   # "Werewolf" (009): a humanoid wolf whose bite poisons
   size: small
@@ -1039,7 +1039,7 @@
     # the Broodmother (135, pass CS-2 site boss): the orange-brown fur to ash-white silk, the dark browns to venom
     # violet-black (two ramps): a ghost-pale mother over two black daughters
     - id: broodmother
-      map: {"#734231": "#5a635a", "#8c5239": "#737b73", "#944221": "#848c84", "#9c6339": "#a5ada5", "#bd6b39": "#c6cec6", "#ce8c5a": "#e7efe7", "#291818": "#211029", "#422121": "#311839", "#4a2929": "#422152", "#633931": "#52296b"}
+      map: {"#422121": "#311839", "#522929": "#4a215a", "#6b3931": "#5a2973", "#7b4a31": "#636b63", "#8c5239": "#737b73", "#9c5a39": "#a5ada5", "#bd6b42": "#c6cec6", "#d68442": "#dee7de", "#d69c6b": "#eff7ef"}
 
 - id: ghast
   # "Ghast" (024): a tougher ghoul-like undead in a shroud, long arms (distinct from the zombie and the ghoul)
@@ -1167,7 +1167,7 @@
     # the Moon Sentinel (134, pass CS-2 site boss): the nine stone greys to moonstone white-blue, the orange eyes to
     # moon cyan (two ramps)
     - id: moon_sentinel
-      map: {"#292939": "#21314a", "#39424a": "#31425a", "#4a525a": "#42526b", "#5a5a63": "#52637b", "#636b6b": "#63738c", "#737b7b": "#7b8ca5", "#848c8c": "#94a5bd", "#949494": "#a5b5ce", "#a5ada5": "#c6d6e7", "#de8c39": "#9cefff"}
+      map: {"#313139": "#313942", "#39424a": "#31425a", "#4a5252": "#4a5263", "#5a5a63": "#52637b", "#636b6b": "#63738c", "#6b7373": "#73849c", "#848c84": "#94a5bd", "#a5ad9c": "#a5c6e7", "#adb5ad": "#cedeef", "#d6d6ce": "#deefff", "#de7321": "#8cefff", "#f7c663": "#adefff"}
 
 - id: bloodbones
   # "Bloodbones" (031): a heavily strengthened skeleton (distinct from the skeleton: larger, breastplate, two blades)
@@ -1219,7 +1219,7 @@
   variants:
     # the Gloam Gaoler (136, pass CS-2 site boss): the eight blue robes to dusk violet ("gloam"), his rust chains kept
     - id: gloam_gaoler
-      map: {"#182942": "#211831", "#29394a": "#312942", "#394a63": "#42395a", "#4a5a73": "#524a6b", "#5a6b84": "#635a84", "#6b8c9c": "#7b739c", "#84a5bd": "#9c94b5", "#9cc6d6": "#bdb5d6"}
+      map: {"#292131": "#211821", "#29394a": "#312942", "#394a63": "#42395a", "#4a5a6b": "#524a63", "#526b7b": "#5a527b", "#63738c": "#6b638c", "#6b8c9c": "#7b739c", "#84a5b5": "#9494ad", "#9cbdce": "#b5b5ce", "#b5d6ef": "#d6ceef"}
 
 - id: anaconda
   # "Anaconda" (036): a large constrictor (no hood: distinct from the cobra)
@@ -1258,7 +1258,7 @@
   variants:
     # Gravemaw (140, pass CS-3 site boss): the tan fur to grave grey, the spots and brown shades to charcoal
     - id: gravemaw
-      map: {"#6b4a31": "#4a4a52", "#ad7b5a": "#8c8c94", "#bd8c63": "#a5a5ad", "#ce9463": "#bdbdc6", "#ce9c6b": "#cecede", "#523931": "#212121", "#634239": "#292931", "#735242": "#313139", "#845a42": "#393942", "#846352": "#42424a", "#94634a": "#4a4a4a", "#9c6b52": "#52525a"}
+      map: {"#5a3931": "#212129", "#6b4a39": "#292931", "#7b5239": "#313139", "#845a42": "#393942", "#94634a": "#4a4a4a", "#a56b52": "#525263", "#b5845a": "#9c9ca5", "#c68c63": "#adadb5", "#ce8c94": "#737373", "#d6946b": "#c6c6ce"}
 - id: lesser_tiger
   # "Lesser Tiger" (038): a big cat
   size: small
@@ -1373,11 +1373,11 @@
     # the Fever Wight (130, pass CS site boss, user ruling 2026-12-06 option A+C): the brown tabard ramp to a sickly
     # yellow-green (one ramp; its rust specks on the blade follow it)
     - id: fever_wight
-      map: {"#524239": "#7b8429", "#635242": "#8c9431", "#312129": "#424a18"}
+      map: {"#181021": "#293100", "#312129": "#424a18", "#4a3131": "#6b7318", "#6b5242": "#949c21"}
     # the Barrow King (133, pass CS-2 site boss, user ruling 2026-12-06: a wight variant, not a second mummy): the
     # tabard to silver-blue grave-silk and the light greys (hood crown, sword gleam, trim) to tarnished elven gold
     - id: barrow_king
-      map: {"#312129": "#424a63", "#524239": "#737b9c", "#635242": "#a5adc6", "#949494": "#9c7b39", "#a5a5a5": "#c6a552"}
+      map: {"#181021": "#212942", "#312129": "#424a63", "#4a3131": "#636b8c", "#6b5242": "#adb5d6", "#9c9c94": "#a58439", "#b5adad": "#d6b55a"}
 
 - id: ochre_jelly
   # "Ochre Jelly" (044): stacked lumpy jelly (distinct from the slime, ooze and flan)
@@ -1770,7 +1770,7 @@
   variants:
     # Cinderheart (143, pass CS-4 site boss; CS-L69: on the Fire Gigas, the fire elemental floats and its sheet cannot be cut to one page at 3.5): the flame to white gold, the molten skin to crimson, the charred skin to obsidian
     - id: cinderheart
-      map: {"#ffa539": "#ffffef", "#ef7b21": "#fff79c", "#d65a21": "#ffde63", "#9c5239": "#9c1829", "#5a3129": "#630818", "#310808": "#310010", "#292931": "#211821", "#4a4242": "#392931", "#5a5a5a": "#4a3139", "#947b7b": "#9c7373"}
+      map: {"#292129": "#181018", "#393139": "#291821", "#421818": "#4a0010", "#524242": "#392131", "#633129": "#6b0818", "#735252": "#7b4242", "#844231": "#8c0021", "#9c7b73": "#a56363", "#a55239": "#a51829", "#b56b5a": "#b5424a", "#e76321": "#ffde63", "#e7845a": "#e73142", "#ff9439": "#ffffef"}
 # ── pass R, batch C (docs/ROSTER_PLAN.md 3.2, records 068-101). Batch-B lessons built in (ROSTER_LOG batch B status):
 # "the whole creature ... in the middle of its own cell with empty space on both sides" (the cutter splits the raw at
 # fixed thirds), props held close to the body or ending on the ground in front, quadrupeds with "no leap, no rearing
@@ -1995,7 +1995,7 @@
   variants:
     # Rime Wyrm (144, pass CS-4 site boss; CS-L69: on the Wyrm, the white dragon's 238-px sheet cannot be cut to one page at 2.4): the bronze scales to frost blue and rime white
     - id: rime_wyrm
-      map: {"#312118": "#102142", "#523131": "#18315a", "#5a3931": "#213963", "#6b4231": "#294a73", "#7b4a39": "#315a84", "#7b524a": "#39638c", "#8c5a39": "#426b94", "#946b52": "#4a7b9c", "#9c6b42": "#5a8cad", "#ad734a": "#6b94bd", "#ad7b5a": "#7ba5c6", "#c68c5a": "#94bdde", "#c69c73": "#a5cee7", "#e7ce9c": "#def7ff"}
+      map: {"#522929": "#08295a", "#633929": "#21426b", "#633931": "#18396b", "#7b4a31": "#295284", "#8c5239": "#426b94", "#a56b4a": "#6b8cb5", "#bd7b4a": "#84add6", "#ce6b5a": "#84b5de", "#d69c6b": "#a5ceef"}
 - id: manticore
   # "Manticore" (080): lion, bat wings, a bearded face, scorpion tail
   size: large
@@ -2048,7 +2048,7 @@
   variants:
     # Stonegaze (139, pass CS-3 site boss): the body's eight grey-greens to fen black-green, the gold eyes to blood red; the white crest kept
     - id: stonegaze
-      map: {"#313139": "#212918", "#424242": "#313921", "#4a5252": "#394229", "#52635a": "#4a5231", "#636b63": "#5a6339", "#6b7b6b": "#6b7342", "#738473": "#7b844a", "#8c9484": "#949c5a", "#7b6b31": "#7b1818", "#bda54a": "#d63131"}
+      map: {"#423942": "#293118", "#525a52": "#4a5229", "#6b6b63": "#5a6339", "#7b8c73": "#7b8c39", "#947b4a": "#943131", "#9c9c8c": "#9ca563", "#d6b55a": "#ef4242"}
 - id: allosaurus
   # "Allosaurus" (083): a two-legged predatory dinosaur
   size: large
@@ -2091,7 +2091,7 @@
   variants:
     # Mistfang (142, pass CS-4 site boss): the orange fur to smoke grey, the dark stripes to pale mist
     - id: mistfang
-      map: {"#e78439": "#a5a5ad", "#c67339": "#8c8c94", "#9c5231": "#6b6b7b", "#6b3929": "#4a4a5a", "#391821": "#b5c6de"}
+      map: {"#311821": "#9cadbd", "#522121": "#393942", "#6b3929": "#4a4a5a", "#944a29": "#636373", "#b55a31": "#848484", "#ce9463": "#9494a5", "#ef8c39": "#adadb5"}
 - id: sand_worm
   # "Sand Worm" (085): an ochre worm bursting from a sand mound (the mound is part of its body, plan 4.3)
   size: large
@@ -2112,7 +2112,7 @@
   variants:
     # Keelmaw (141, pass CS-4 site boss): the ochre body to a pale bone antlion shell, the maw to dark rust
     - id: keelmaw
-      map: {"#634221": "#5a5242", "#7b5221": "#736b5a", "#946b29": "#8c8473", "#ad8429": "#a59c8c", "#bd8c29": "#b5ad9c", "#c69431": "#c6bda5", "#d6ad39": "#d6cebd", "#d6b539": "#dedece", "#e7c67b": "#e7e7d6", "#f7e794": "#f7f7ef", "#ad8c63": "#948c7b", "#ffc6c6": "#c66b4a", "#4a2918": "#522108"}
+      map: {"#4a2110": "#521800", "#734a18": "#6b6352", "#845221": "#7b7363", "#9c6b21": "#948c73", "#ad7b21": "#a59c8c", "#ad844a": "#a59c8c", "#c68c29": "#bdb5a5", "#d6ad39": "#d6cebd", "#d6b563": "#d6d6c6", "#e7c673": "#e7e7d6", "#f7de8c": "#f7f7ef", "#f7e794": "#f7f7ef"}
 - id: minotaur_zombie
   # "Minotaur Zombie" (086): a rotting minotaur (distinct from the minotaur)
   size: large
@@ -2240,7 +2240,7 @@
   variants:
     # the Deep Delver (137, pass CS-3 site boss): the clay's nine reds to the Heart's yellow ochre, its four dark shades to umber; the cream rune and eyes kept
     - id: deep_delver
-      map: {"#733131": "#5a4218", "#7b3939": "#6b5221", "#8c4242": "#7b6329", "#9c4242": "#8c7331", "#a54a42": "#9c8439", "#b55a4a": "#ad9442", "#bd6352": "#bda552", "#c66b5a": "#c6ad63", "#e7a584": "#e7d69c", "#422129": "#291810", "#522931": "#312118", "#5a3139": "#422918", "#632931": "#4a3121"}
+      map: {"#310818": "#210800", "#522929": "#312118", "#633131": "#4a3129", "#733939": "#634a21", "#7b3131": "#6b5218", "#8c3939": "#7b6329", "#9c4239": "#947b31", "#a54a42": "#9c8439", "#bd5a4a": "#b59c42", "#c66b52": "#c6ad52", "#efa57b": "#efde94"}
 - id: nightmare
   # "Nightmare" (091): a black horse with a flaming mane (distinct from the crazy horse). The brief's violet flames
   # are keyed out with the magenta background (ROSTER_LOG R222), so the flames are cold blue with cyan tips.

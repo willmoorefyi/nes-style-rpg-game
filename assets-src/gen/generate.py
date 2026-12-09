@@ -224,7 +224,8 @@ def gemini_prompt(char: dict, sheet: Sheet, has_identity: bool, has_house: bool 
 
 def ref_image(ref: str) -> Image.Image:
     """An approved native sheet, 8x nearest, flattened on magenta (how references are sent to Gemini)."""
-    path = HERE.parent.parent / ref
+    pre = "assets-src/gen/approved/"           # read through APPROVED (a selftest may point it at the pre-MSR tree)
+    path = APPROVED / ref[len(pre):] if ref.startswith(pre) else HERE.parent.parent / ref
     if not path.exists():
         raise SystemExit(f"refused: reference {ref} does not exist (approve that sheet first)")
     im = Image.open(path).convert("RGBA")

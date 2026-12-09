@@ -2,6 +2,7 @@
  * BA-9 (docs/FIX_PLAN_PENINSULA.md T6e): the party melee advance reaches the target (every style, classic too), and
  * the floating number and the result line appear on the contact frame, never during the swing.
  */
+import { setMeleeEdge } from '../../../src/scenes/battle/meleeEdge.js';
 import { describe, it, expect, vi } from 'vitest';
 import { Container, Graphics } from 'pixi.js';
 import { BattleAnimationController, ANNOUNCE_FRAMES } from '../../../src/scenes/battle/BattleAnimationController.js';
@@ -268,6 +269,8 @@ describe('B11: the lunge reaches a back-column target on the real layout', () =>
     expect(front).toBeGreaterThan(0);
     const main = new Container();
     const sprites = layout.map(b => box(b.x - b.w / 2, b.feetY - b.h, b.w, b.h));
+    // pass MSR: AiEnemyView registers each monster's home-art edge (meleeEdge.ts, from homeX); the boxes take the measured one
+    for (const sp of sprites) setMeleeEdge(sp, 1 - MONSTER_OPAQUE_RIGHT_INSET / 160);
     const thief = box(PARTY_X[1], 400, 160, 160);
     main.addChild(thief, ...sprites);
     let queued = 1;
@@ -307,6 +310,8 @@ describe('U3: the melee advance meets a top-row target on its own row', () => {
   function attack(slot: number, style: AttackStyle) {
     const main = new Container();
     const sprites = layout.map(b => box(b.x - b.w / 2, b.feetY - b.h, b.w, b.h));
+    // pass MSR: AiEnemyView registers each monster's home-art edge (meleeEdge.ts, from homeX); the boxes take the measured one
+    for (const sp of sprites) setMeleeEdge(sp, 1 - MONSTER_OPAQUE_RIGHT_INSET / 160);
     const party = PARTY_X.map((x, i) => box(x, PARTY_FEET_Y[i] - 160, 160, 160));
     main.addChild(...party, ...sprites);
     let queued = 1;

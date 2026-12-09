@@ -1,27 +1,92 @@
 {
   "character": "wight",
   "sheet": "monster_small",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1235,
-  "cache_key": "1ac7102e0c99b46d8655d150",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/wight/msr_2026-12-09.png",
+      "sha256": "99922636fcf6cab3ccf725ddb3efc56b691a6c20eb30df2bbc91899c85bb542c",
+      "job": "msr-wight"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#wight",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-wight",
+    "refs": {
+      "1_this_monster.png": "42c16f08f7d3b5ca74cde3fea709e627e558660901557a7983c7ca9989deafdb",
+      "2_layout_guide.png": "c85b5937c76e7af65437b8b4f629bd5cf372f0f41ffc242db18d393531285b3a",
+      "prompt.txt": "5fc040eb340fd01e38fd48c368d2b55a4bec7791b381b606bcfdef5c6d6923c5"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    80,
+    88,
     80
   ],
   "bottom_row": 76,
   "layout": [
-    3,
+    7,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "small",
   "floating": false,
   "flip_frames": [],
-  "note": "ROSTER_LOG R145"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "swing",
+    "follow",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 4.3379,
+    "k_why": "match_height (idle 63.5 px at the guide scale, parent 73)",
+    "native_heights": {
+      "idle": 66,
+      "wind": 74,
+      "swing": 61,
+      "attack": 52,
+      "follow": 60,
+      "charge": 51,
+      "hurt": 68,
+      "kneel": 52
+    },
+    "anchors": [
+      19.4,
+      24.19,
+      27.38,
+      26.48,
+      24.78,
+      25.09,
+      23.43,
+      22.27
+    ],
+    "anchor_x": 29.4,
+    "palette_de": 2.89,
+    "pieces": {
+      "msr-wight": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "FOLLOW": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

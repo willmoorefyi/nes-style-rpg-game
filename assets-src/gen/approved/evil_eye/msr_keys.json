@@ -1,0 +1,94 @@
+{
+  "character": "evil_eye",
+  "sheet": "msr_keys",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "add",
+  "sources": [
+    {
+      "file": "user_art/evil_eye/msr_2026-12-09.png",
+      "sha256": "6c4f3327af10acd91e454e28f109985c8935ac3d7cddc034d5e4badfd6704365",
+      "job": "msr-evil-eye"
+    },
+    {
+      "file": "user_art/evil_eye/msr_2026-12-09_b.png",
+      "sha256": "57f0f382fe8062fe7f45d1dbfb7b0a722be4573c559f46d01d05e75248196b04",
+      "job": "msr-evil-eye-b"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#evil_eye",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "3a6aa4094916cbd0d56bc1b4ab85326e8dd17fc7dbb32fca77a8b668de9aa33c",
+      "2_layout_guide.png": "afb2d35027494e026309589cee8c904ec261f9756a32d4595987d13df5ae5fec",
+      "prompt.txt": "d0a876bbb5d7bd6f4d98d675e380b622cfc751aaee78e69d8e6c61301aaaf629"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-evil-eye",
+    "refs": {
+      "1_this_monster.png": "3a6aa4094916cbd0d56bc1b4ab85326e8dd17fc7dbb32fca77a8b668de9aa33c",
+      "2_layout_guide.png": "39614598a33212e80f819ee651d4bac17e5dc50728c9f175c82c4cc09a325e67",
+      "prompt.txt": "91f8c973aa7b2d54ee9ac5505be83c0cbb05a678a65a3c5be92199a87addbbbf"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    154,
+    200
+  ],
+  "bottom_row": 192,
+  "layout": [
+    6,
+    1
+  ],
+  "poses": [
+    "wind",
+    "swing",
+    "follow",
+    "cast",
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-A: new keys drawn to match the approved EF-H sheet",
+  "cut": {
+    "k": 2.2148,
+    "k_why": "G-A: the keep idle at the approved idle's height",
+    "native_heights": {
+      "wind": 161,
+      "swing": 139,
+      "follow": 127,
+      "cast": 162,
+      "special": 156,
+      "charge": 133
+    },
+    "palette_de": 0.0,
+    "pieces": {
+      "msr-evil-eye": {
+        "pieces": {
+          "ATTACK": 1,
+          "FOLLOW": 1,
+          "IDLE": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      },
+      "msr-evil-eye-b": {
+        "pieces": {
+          "CAST": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
+}

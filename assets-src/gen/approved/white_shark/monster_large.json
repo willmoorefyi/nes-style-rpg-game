@@ -1,27 +1,80 @@
 {
   "character": "white_shark",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1236,
-  "cache_key": "38351be46753975f50cd80dd",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/white_shark/msr_2026-12-09.png",
+      "sha256": "eeb536f5a368b51ab84e2991652019b4bc13f276f5343f5dbe5bd18a39d52acf",
+      "job": "msr-white-shark-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#white_shark",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-white-shark",
+    "refs": {
+      "1_this_monster.png": "03ef02aef6737a62cc57bb65e9d6883cfab4687dd6392a98dcc56e7d5b7f52ea",
+      "2_layout_guide.png": "e7ceece6eb51b9e3a846789974e1ba5678bfe808f25720592576e78e845ae99f",
+      "prompt.txt": "4b9bcf3a8c091443c6434d747a7e9dc8690fadbb13139fda04ef99cb9e7dcf06"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    170,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    4,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": true,
   "flip_frames": [],
-  "note": "pass R fix 2: FW-C re-cut of R280, 0 images"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.4531,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 58,
+      "wind": 46,
+      "attack": 48,
+      "hurt": 57,
+      "kneel": 47
+    },
+    "anchors": [
+      35.65,
+      71.26,
+      16.32,
+      56.87,
+      61.52
+    ],
+    "anchor_x": 71.65,
+    "palette_de": 3.54,
+    "pieces": {
+      "msr-white-shark-fix1": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

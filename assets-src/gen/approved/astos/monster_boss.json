@@ -1,0 +1,113 @@
+{
+  "character": "astos",
+  "sheet": "monster_boss",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/astos/msr_2026-12-09.png",
+      "sha256": "36dc343d29ad0e58f00fc3cf55eb04e702fc02be2e44a81b9ed764c392c5cb5d",
+      "job": "msr-astos"
+    },
+    {
+      "file": "user_art/astos/msr_2026-12-09_b.png",
+      "sha256": "b8db525759e6e749bc22d1879f77aa2307acb0368ae6ba3bf3cd6f49f8c07593",
+      "job": "msr-astos-b-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#astos",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "b0bc3a7a5513a261b60d52aa41371b44069d331aaef37001bf30c55d255ba23a",
+      "2_layout_guide.png": "bbce3d836c8211ae08fed635d6683b99077cf1762132f03a349356d36fa9ce8f",
+      "prompt.txt": "d1ec2c4335b8c7b50e99ff52ac2519d5971575a6b67f588f6e8f01aabe117f03"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-astos",
+    "refs": {
+      "1_this_monster.png": "b0bc3a7a5513a261b60d52aa41371b44069d331aaef37001bf30c55d255ba23a",
+      "2_layout_guide.png": "ff2e5b892db494bf974622774b8cbcbbad2e879986893d6856ffd01f5650da7e",
+      "prompt.txt": "96173d87fd4c5fee3d9812aeb3e181c2a636974ea4493112137bf4c58fa6d732"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    222,
+    204
+  ],
+  "bottom_row": 196,
+  "layout": [
+    8,
+    1
+  ],
+  "size": "boss",
+  "floating": false,
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "swing",
+    "follow",
+    "cast",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.1377,
+    "k_why": "match_height (idle 160.2 px at the guide scale, parent 184)",
+    "native_heights": {
+      "idle": 166,
+      "wind": 170,
+      "swing": 139,
+      "attack": 107,
+      "follow": 115,
+      "cast": 195,
+      "charge": 148,
+      "hurt": 157,
+      "kneel": 162
+    },
+    "anchors": [
+      52.81,
+      74.02,
+      90.53,
+      91.47,
+      85.21,
+      90.5,
+      95.15,
+      85.07,
+      57.08
+    ],
+    "anchor_x": 95.81,
+    "palette_de": 5.18,
+    "pieces": {
+      "msr-astos": {
+        "pieces": {
+          "ATTACK": 1,
+          "FOLLOW": 1,
+          "IDLE": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 7,
+        "outside": []
+      },
+      "msr-astos-b-fix1": {
+        "pieces": {
+          "CAST": 3,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1
+        },
+        "specks": 8,
+        "outside": []
+      }
+    }
+  }
+}

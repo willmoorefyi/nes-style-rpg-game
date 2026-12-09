@@ -200,7 +200,7 @@
     ivory horns, two glowing red eyes in the visor slit, broad layered pauldrons and a long dark red cape
   field_gear: a broad steel greatsword in a scabbard on his back, empty hands
   face: "a closed helm: no face is visible, only two glowing red eyes in the visor slit (front view); back views show the helm and cape."
-  identity_ref: assets-src/gen/approved/garland/boss_idle.png
+  identity_ref: assets-src/gen/approved/_retired/garland_v1/boss_idle.png   # MSR: the field sheet was planned on the Gemini idle, now archived
   seeds: [1234]
 
 # T6-art (CT-9 / UI-2): Cornelia townsfolk

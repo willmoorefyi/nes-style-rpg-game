@@ -27,7 +27,7 @@ describe('validateBestiary', () => {
     ['a negative idleBreak', (r: Record<string, unknown>) => { (r.anim as Record<string, unknown>).idleBreak = -5; },
       (d: ReturnType<typeof validateBestiary>) => d.anim.idleBreak, 60],
     ['an unknown step', (r: Record<string, unknown>) => { (r.anim as Record<string, unknown>).order = ['attack', 'dance']; },
-      (d: ReturnType<typeof validateBestiary>) => d.anim.order.join(), 'attack,hurt,cast,daze'],
+      (d: ReturnType<typeof validateBestiary>) => d.anim.order.join(), 'attack,hurt,cast,special,charge,daze'],
     ['a missing template', (r: Record<string, unknown>) => { delete (r.templates as Record<string, unknown>).titleCount; },
       (d: ReturnType<typeof validateBestiary>) => d.templates.titleCount, DEFAULT_BESTIARY.templates.titleCount],
   ])('%s logs console.error and takes the default', (_name, mutate, pick, expected) => {

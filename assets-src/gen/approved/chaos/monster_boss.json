@@ -1,0 +1,121 @@
+{
+  "character": "chaos",
+  "sheet": "monster_boss",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/chaos/msr_2026-12-09.png",
+      "sha256": "791c91f8ec3ec9e7c33a32a2388c4f9ac1c8d5ef192d5940a5923c219966734b",
+      "job": "msr-chaos"
+    },
+    {
+      "file": "user_art/chaos/msr_2026-12-09_b.png",
+      "sha256": "0d7ca42410e07288de4bcc16a328b8b80f6b3accce4d00379f76910c76b8f9c4",
+      "job": "msr-chaos-b"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#chaos",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "9264f37f805ffbc3e592423a292412ce4a1f9ab818cff244ec9648367856736e",
+      "2_layout_guide.png": "28c1115c328734d9546d6b77059b5f883407e4bff1698d3b909b4cd11ec299d9",
+      "prompt.txt": "77a1e37a3271cb1ec41ae8f02cb2637ebc18673f02d92d6477cd94e2d7521c11"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-chaos",
+    "refs": {
+      "1_this_monster.png": "9264f37f805ffbc3e592423a292412ce4a1f9ab818cff244ec9648367856736e",
+      "2_layout_guide.png": "6a824d34cfb540d7deca94a6e954bc90424aff99080fd951b7236ab607edfe00",
+      "prompt.txt": "77c184d4d8adeaac98cafc6c7384861e4f4069b7f191b80c7550acf2a306f064"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    200,
+    200
+  ],
+  "bottom_row": 192,
+  "layout": [
+    10,
+    1
+  ],
+  "size": "boss",
+  "floating": false,
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "attack_raise",
+    "swing",
+    "follow",
+    "cast",
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.139,
+    "k_why": "match_height (idle 162.9 px at the guide scale, parent 187)",
+    "native_heights": {
+      "idle": 169,
+      "wind": 162,
+      "attack_raise": 178,
+      "swing": 165,
+      "attack": 148,
+      "follow": 137,
+      "cast": 164,
+      "special": 159,
+      "charge": 148,
+      "hurt": 162,
+      "kneel": 130
+    },
+    "anchors": [
+      79.55,
+      82.58,
+      83.39,
+      75.03,
+      78.33,
+      73.88,
+      90.59,
+      79.12,
+      80.58,
+      79.79,
+      76.43
+    ],
+    "anchor_x": 97.55,
+    "palette_de": 2.53,
+    "pieces": {
+      "msr-chaos": {
+        "pieces": {
+          "ATTACK": 4,
+          "FOLLOW": 1,
+          "IDLE": 4,
+          "RAISE": 2,
+          "SWING": 3,
+          "WIND": 2
+        },
+        "specks": 3,
+        "outside": []
+      },
+      "msr-chaos-b": {
+        "pieces": {
+          "CAST": 3,
+          "CHARGE": 3,
+          "HURT": 4,
+          "IDLE": 4,
+          "KNEEL": 4,
+          "SPECIAL": 2
+        },
+        "specks": 4,
+        "outside": []
+      }
+    }
+  }
+}

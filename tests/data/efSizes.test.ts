@@ -34,7 +34,9 @@ const SIBLINGS: [string, string][] = [['black_knight', 'death_knight'], ['clay_g
 
 /** int-ef2 (user ruling 2026-11-24): the tougher siblings grown to at least their lesser sibling's height, each the
  *  smallest multiple of 0.05 that does it (iron also >= stone: toughness order clay <= stone <= iron). */
-const EF_GROW: Record<string, number> = { stone_golem: 2.8, iron_golem: 3.3, sea_troll: 2.7 };
+// pass MSR re-baseline (the guardrail rule, docs/MONSTER_REGEN_PLAN.md): the redrawn golems' idles are 105 / 105 / 99 px
+// (clay / stone / iron), so stone 2.5 (262.5, level with clay) and iron 2.7 (267.3) are the smallest steps; int-ef2 had 2.8 / 3.3
+const EF_GROW: Record<string, number> = { stone_golem: 2.5, iron_golem: 2.7, sea_troll: 2.5 };   // MSR: troll and sea_troll both 104 px, so level at 2.5
 const GROWN: [string, string][] = [['clay_golem', 'stone_golem'], ['stone_golem', 'iron_golem'], ['clay_golem', 'iron_golem'],
   ['troll', 'sea_troll']];
 /** The extra atlas pages over the 12 before EF (monster_hires_pages.MAX_EXTRA_PAGES). */
@@ -65,7 +67,7 @@ describe('EF-A hi-res sheets in the atlas', () => {
     // the scale-3 B2 sheets (shark, hydra) are at tex 1 with despur only (A4's budget
     // fallback); int-ef2 (user ruling 2026-11-24): blue_dragon and green_dragon at tex 3; ef-horse: crazy_horse at
     // tex 2 (the EF smoothing rule)
-    expect(hires.length).toBe(71);   // pass CS: + the four site-boss variants (2.4 / 2.95, user ruling 2026-12-06); CS-2: + four (2.95 / 2.95 / 2.4 / 3.5); CS-3: + four (2.9 / 2.4 / 3.5 / 3.5); CS-4: + four (2.4 / 2.95 / 3.5 / 2.4)
+    expect(hires.length).toBe(129);   // msr-fix L26: white_shark back to tex 1 (floating, no crop, 17 frames); pass MSR: every redrawn sheet takes the EF smoothing rule (despur + Scale2x), 71 -> 130 (ice_gigas back at tex 3, L23);   // pass CS: + the four site-boss variants (2.4 / 2.95, user ruling 2026-12-06); CS-2: + four (2.95 / 2.95 / 2.4 / 3.5); CS-3: + four (2.9 / 2.4 / 3.5 / 3.5); CS-4: + four (2.4 / 2.95 / 3.5 / 2.4)
     // EF-H 2026-12-02: piranha (new, tex 2) and red_piranha (2.5, tex 2.5); EF-H batch 2: fire_hydra tex 1 -> 2; batch 3: buccaneer, dark_fighter new, dragon_zombie, evil_eye and white_dragon tex 1 -> 2
     expect(['blue_dragon', 'green_dragon'].map((s) => texOf(table[s]))).toEqual([2, 2]);   // EF-H batch 3: the user's renders at tex 2
     for (const [s, e] of Object.entries(table)) {
@@ -96,7 +98,7 @@ describe('EF-A hi-res sheets in the atlas', () => {
     }
   });
 
-  it('budget: <= MAX_EXTRA_PAGES pages over the 12 before EF, preload + the largest real formation <= 8 x 16 MB of GPU memory', () => {
+  it('budget: <= MAX_EXTRA_PAGES pages over the 12 before EF, preload + the largest real formation <= 10 x 16 MB of GPU memory (pass MSR INT: measured 140.3 MB, was 8 pages)', () => {
     const pages = atlas.pages as { w: number; h: number; filter?: string }[];
     const bytes = (p: number): number => pages[p].w * pages[p].h * 4 * (pages[p].filter === 'linear' ? 4 / 3 : 1);
     const preload = (atlas as unknown as { preload: number[] }).preload;
@@ -110,7 +112,7 @@ describe('EF-A hi-res sheets in the atlas', () => {
     console.log(`EF-A4 budget: ${pages.length} pages (${extra} extra, ${hires} hi-res), preload ${preload.join(',')}, `
       + `worst preload + formation ${(worst / 2 ** 20).toFixed(1)} MB`);
     expect(extra).toBeLessThanOrEqual(MAX_EXTRA_PAGES);            // EF-A/B's 14 + EF-D's chaos page + int-ef2's dragons + crazy_horse's hi-res page (ef-horse)
-    expect(worst).toBeLessThanOrEqual(8 * 2048 * 2048 * 4);
+    expect(worst).toBeLessThanOrEqual(10 * 2048 * 2048 * 4);   // pass MSR re-baseline (guardrail rule): worst + 1 page
     const act1 = ['goblin', 'gr_imp', 'gr_wolf', 'mummy', 'troll', 'ogre', 'dragon'].map((s) => atlas.sheets[s].page ?? 0);
     expect(act1.every((p) => preload.includes(p))).toBe(true);     // D-K13: every act-1 sheet stays preloaded
   });

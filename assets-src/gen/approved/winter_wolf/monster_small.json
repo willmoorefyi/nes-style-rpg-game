@@ -1,27 +1,84 @@
 {
   "character": "winter_wolf",
   "sheet": "monster_small",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1235,
-  "cache_key": "6ef3b71b708ba9f5c79a4f47",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/winter_wolf/msr_2026-12-09.png",
+      "sha256": "a054c130558a14c754dd5a342a55ef395cd7365718c4540ad94666a7d07e0576",
+      "job": "msr-winter-wolf"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#winter_wolf",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-winter-wolf",
+    "refs": {
+      "1_this_monster.png": "e1a2ff752276bd3a00a1192ffe953de6a6459a38379177e6211f40a04d5513aa",
+      "2_layout_guide.png": "b7507fac585dc5b0f4a8033a00db53f27ac69f67df2b459012b62ef7aa32dfa7",
+      "prompt.txt": "aa4f6de8145d052fd15eb60f36076f4fe62f8c810d7e793838140e5a06307ceb"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    118,
+    132,
     80
   ],
   "bottom_row": 76,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "small",
   "floating": false,
   "flip_frames": [],
-  "note": "ROSTER_LOG R190"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "special"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 4.113,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 62,
+      "wind": 67,
+      "attack": 51,
+      "special": 60,
+      "hurt": 61,
+      "kneel": 48
+    },
+    "anchors": [
+      53.03,
+      82.27,
+      46.03,
+      43.8,
+      57.32,
+      62.85
+    ],
+    "anchor_x": 83.03,
+    "palette_de": 2.66,
+    "pieces": {
+      "msr-winter-wolf": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

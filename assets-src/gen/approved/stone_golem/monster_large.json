@@ -1,26 +1,84 @@
 {
   "character": "stone_golem",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1234,
-  "cache_key": "73e540804441e890021eb01c",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/stone_golem/msr_2026-12-09.png",
+      "sha256": "131a1d5c47a13e26c5cf3d29ca808e5686106a76c439d8b6fb664985d5c433f3",
+      "job": "msr-stone-golem"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#stone_golem",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-stone-golem",
+    "refs": {
+      "1_this_monster.png": "d060a8addbeffa6501355e43b5786af8d69aa0233e95f7497589d9d1fdba729e",
+      "2_layout_guide.png": "86514d90ff40d3c1f7128306cf4f5c490110d3d2ba7a912949c4e089df696b88",
+      "prompt.txt": "e58a221152358701656841383b919bc732bb193fe3e05f7f70dcfa873d4796ac"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    138,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "cast"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.4531,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 105,
+      "wind": 110,
+      "attack": 85,
+      "cast": 110,
+      "hurt": 104,
+      "kneel": 88
+    },
+    "anchors": [
+      47.2,
+      43.85,
+      47.5,
+      46.92,
+      55.1,
+      44.73
+    ],
+    "anchor_x": 56.2,
+    "palette_de": 3.28,
+    "pieces": {
+      "msr-stone-golem": {
+        "pieces": {
+          "ATTACK": 1,
+          "CAST": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

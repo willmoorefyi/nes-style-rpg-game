@@ -35,7 +35,7 @@ backgrounds:
     # pass C (CHAOS_FIX_PLAN C6-13): Chaos and its forms stand on the rim, the arena of the fight
     chaos_orrery: rim, chaos_horizon: rim, chaos_horizon_core: rim}
 anim:
-  order: [attack, hurt, cast, daze]
+  order: [attack, hurt, cast, special, charge, daze]   # special / charge: pass MSR's drawn stances (2026-12-09)
   firstBreak: 30
   idleBreak: 60              # frames of the bestiary clock; not scaled by the battle message speed
   dazeHold: 144
@@ -80,7 +80,8 @@ labels:
   noDescription: No description yet
   sizes: {small: Small, large: Large, huge: Huge, boss: Boss, titan: Titan}
   attackKinds: {melee: Melee, heavy: Melee (heavy), ranged: Ranged}
-  anim: {attack: Attack, heavy: Attack (heavy), ranged: Attack (ranged), hurt: Hurt, cast: Cast, daze: Dazed}
+  anim: {attack: Attack, heavy: Attack (heavy), ranged: Attack (ranged), hurt: Hurt, cast: Cast, special: Special,
+    charge: Charge (powering up), daze: Dazed}
 templates:                   # {name} placeholders, filled by the model
   entry: "{num} {name}"                      # "013 Garland"; num is 3 digits
   titleCount: "{entry}  {index}/{total}"     # "013 Garland  13/14"

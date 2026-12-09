@@ -1,37 +1,37 @@
 {
   "character": "wolf",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "f670870efec96e70",
-    "skel": "4100a27e4549d55f",
-    "ref": "4c89e538dda86050",
-    "derived": "234a95597cfac44a"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/wolf/msr_2026-12-09.png",
+      "sha256": "d1f49cea5a99f4c4d58410dd0803cf3bad9e9a37691974ff635af86ba269e762",
+      "job": "msr-wolf"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#wolf",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-wolf",
+    "refs": {
+      "1_this_monster.png": "9ec25862d579f9e4f938e580694838868ea70a9b2789690f0053f3dde1ad39ce",
+      "2_layout_guide.png": "96222ab0e34066c617c6517f9e9574ce669a5e877ea68fea75928e35e15123fa",
+      "prompt.txt": "620f8164224a77c76373fdb303b10e8ae507ac87d5e55ee7fa1892bce3733e33"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    110,
+    156,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "j0": "FAIL A-hist, A-outline",
-  "user_review": "user sheet review 2026-11-17: pilot kneel approved (J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "9c71b80fb6c31c7d1bd5d781"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

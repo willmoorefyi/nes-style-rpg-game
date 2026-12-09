@@ -1,36 +1,37 @@
 {
   "character": "sphinx",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "1b193dcb169a29f7",
-    "skel": "18fbdb081429f92c",
-    "ref": "dd72ac2ab67a8af4"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/sphinx/msr_2026-12-09.png",
+      "sha256": "b9ccf04e9fda19bcaf69a13931151253ef88d008cfc5d0e592a5c407d255bf30",
+      "job": "msr-sphinx"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#sphinx",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-sphinx",
+    "refs": {
+      "1_this_monster.png": "e01aec36ac0e3c92118e8fe9d6d5ec32de63f6f3eb41a64b6e2e0ed0197f81c7",
+      "2_layout_guide.png": "42ec99af9e51153792f5014c4973b7a07198fde624cceda0e974751aa554d48a",
+      "prompt.txt": "fdbd2a0533f413047d8cf7ff189cba9af0d40ec3151a3200fab9c734f103fa88"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
     128,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-hist, A-outline",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "6f855303a53ded845057ec99"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

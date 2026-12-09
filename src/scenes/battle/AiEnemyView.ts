@@ -2,6 +2,7 @@ import { Container, Graphics, Sprite, type Texture } from 'pixi.js';
 import type { EnemyData } from '../../types/index.js';
 import { battleArt, monsterSpriteKey, type MonsterFrames } from '../../rendering/BattleArt.js';
 import { layoutSizeOfArt, travelTopOf } from '../../rendering/monsterAnchors.js';
+import { setMeleeEdge } from './meleeEdge.js';
 import { computeEnemyLayoutAi, formationFits, type EnemyBox } from './EnemyLayoutAi.js';
 import { atlasLayout, colossusOf, formationWarning } from './formationCheck.js';
 import { EnemyActorPoses } from './colossus/enemyActorView.js';
@@ -155,6 +156,7 @@ export class AiEnemyView {
       const x = Math.round(box.x - (f.cell[0] * scale) / 2);
       const y = Math.round(box.feetY - (f.footRow + 1) * scale);
       sprite.position.set(x, y);
+      if (f.homeX) setMeleeEdge(sprite, (f.homeX[1] + 1) / f.cell[0]);   // pass MSR: melee runs to the home art
       this.base.push({ x, y });
       return sprite;
     }

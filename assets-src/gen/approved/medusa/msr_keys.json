@@ -1,0 +1,62 @@
+{
+  "character": "medusa",
+  "sheet": "msr_keys",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "add",
+  "sources": [
+    {
+      "file": "user_art/medusa/msr_2026-12-09.png",
+      "sha256": "c03ec4e64c1776a7cfc473dfaf59822c76fab679a12ffaf0a0352a2ca781990d",
+      "job": "msr-medusa"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#medusa",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-medusa",
+    "refs": {
+      "1_this_monster.png": "2730bacd4e4ea9502a1acd9c950cdefc09eeda836fc1e971b9b25f21d7343f15",
+      "2_layout_guide.png": "31a6b603f32bff0044f18809ca161562b2eee5ed9db745267f7b14e927a2a007",
+      "prompt.txt": "aff7f3794d18fd32fe9a25c98b94911c05c44cd160dee9ed39f98f295a4db97f"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    128,
+    128
+  ],
+  "bottom_row": 122,
+  "layout": [
+    1,
+    1
+  ],
+  "poses": [
+    "special"
+  ],
+  "route": "MSR G-A: new keys drawn to match the approved EF-H sheet",
+  "cut": {
+    "k": 3.4574,
+    "k_why": "G-A: the keep idle at the approved idle's height",
+    "native_heights": {
+      "special": 87
+    },
+    "palette_de": 0.0,
+    "pieces": {
+      "msr-medusa": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
+}

@@ -16,12 +16,7 @@ import { FxSource } from '../../../src/scenes/battle/fx/fxSource.js';
 import { toFxData } from '../../../src/scenes/battle/fx/fxDefs.js';
 import { validateSpellEffects } from '../../../src/core/schemaValidationFx.js';
 import { BOSS_FRAMES, type MonsterFrame } from '../../../src/scenes/battle/enemyChoreography.js';
-import { attackTable, travelAttackAt } from '../../../src/scenes/battle/enemyAttackTables.js';
-import { BATTLE_MESSAGE_HEIGHT } from '../../../src/scenes/battle/BattleSceneTypes.js';
-import { partySpritePosition } from '../../../src/scenes/battle/BattleDisplayManager.js';
 import type { Pixels } from '../../../src/scenes/battle/fx/texturePixels.js';
-import type { FxCuePoint } from '../../../src/scenes/battle/fx/index.js';
-import { monsterAnchors } from '../../../src/rendering/monsterAnchors.js';
 import type { FxAtlasMeta } from '../../../src/scenes/battle/fx/fxAtlas.js';
 import type { MonsterAtlasMeta, MonsterFrames } from '../../../src/rendering/BattleArt.js';
 import type { EnemyData } from '../../../src/types/index.js';
@@ -85,18 +80,16 @@ describe('item 4: the glint at the raised weapon tip', () => {
       expect(s.tip, id).toBeDefined();
       expect(px.data[(s.tip![1] * px.w + s.tip![0]) * 4 + 3], `${id} tip ${s.tip} on atk_wind2's art`).toBeGreaterThan(0);
     }
-    expect(noRaise).toContain('hollow_seraph'); // docs/ROSTER_FIX_PLAN.md defect 5 (D-F1, FW-R)
+    // pass MSR (docs/MONSTER_REGEN_PLAN.md 2.1): every heavy boss has a drawn RAISE key, so none of them is in noRaise
+    for (const id of ['garland', 'lich', 'hollow_seraph', 'chaos']) expect(noRaise, id).not.toContain(id);
   });
 
-  it('chaos: raise off (V8 F5), tip from atk_wind2', () => {
-    // docs/REDESIGN_FIX_PLAN.md F5 / D-O4: the heavy raise set is gone, the glint tip sits on atk_wind2's art
-    const s = ATLAS.sheets.chaos;
-    expect(rigDropsRaise('chaos')).toBe(true);
-    expect(s.frames.attack_raise).toBeUndefined();
-    for (const f of ['atk_raise_in', 'atk_raise_b', 'atk_swing', 'atk_swing2']) expect(s.frames[f as MonsterFrame], f).toBeUndefined();
-    const px = cellPixels('chaos', 'atk_wind2');
-    expect(s.tip).toBeDefined();
-    expect(px.data[(s.tip![1] * px.w + s.tip![0]) * 4 + 3], `tip ${s.tip} on atk_wind2's art`).toBeGreaterThan(0);
+  it.each(['chaos', 'hollow_seraph'])('%s: the drawn RAISE key (pass MSR; V8 F5 / D-F1 dropped it), the tip its topmost px', (id) => {
+    const sheet = ATLAS.sheets[id];
+    for (const f of ['attack_raise', 'atk_raise_in', 'atk_raise_b', 'atk_swing', 'atk_swing2']) expect(sheet.frames[f as MonsterFrame], `${id} ${f}`).toBeDefined();
+    const [mx, my] = topmost(id, sheet.frames.attack_raise!, sheet.cell);
+    expect(sheet.tip![1]).toBe(my);
+    expect(Math.abs(sheet.tip![0] - mx)).toBeLessThanOrEqual(1);
   });
 
   const frames = (tip?: [number, number]): MonsterFrames => {
@@ -150,65 +143,6 @@ describe('item 4: the glint at the raised weapon tip', () => {
     }
     expect(shown).toBe(14);
     expect(fx.active).toBe(0);
-  });
-});
-
-describe('defect 5 (D-F1): the hollow seraph heavy attack without a raise', () => {
-  const s = ATLAS.sheets.hollow_seraph;
-  /** Real atlas frames, one texture per displayed frame name (a frame the sheet lacks shows its fallback). */
-  let memo: MonsterFrames | null = null;
-  const art: MonsterArtSource = {
-    getMonsterFrames(): MonsterFrames {
-      if (memo) return memo;
-      const textures = Object.fromEntries(BOSS_FRAMES.map((n) => [n,
-        new Texture({ source: new TextureSource({ width: s.cell[0], height: s.cell[1] }) })])) as Record<MonsterFrame, Texture>;
-      memo = { textures, idle: textures.idle, attack: textures.attack, cast: textures.cast, hurt: textures.hurt, scale: ATLAS.scale,
-        artScale: ATLAS.scale / (ATLAS.texScale ?? ATLAS.scale), cell: s.cell, footRow: s.footRow, floating: s.floating,
-        hasCast: !!s.frames.cast, hasRaise: !!s.frames.attack_raise, lungePx: s.lungePx ?? 24, anim: true,
-        ...(s.tip ? { tip: s.tip } : {}), ...monsterAnchors(s) };
-      return memo;
-    },
-  };
-
-  it('the sheet has no raise frames and plays only the wind-up coil, the strike and the recover', () => {
-    expect(s.frames.attack_raise).toBeUndefined();
-    for (const f of ['atk_raise_in', 'atk_raise_b', 'atk_swing', 'atk_swing2']) expect(s.frames[f as MonsterFrame], f).toBeUndefined();
-    const o = { lunge: s.lungePx ?? 24, travel: 600, hop: 10, hasRaise: false };
-    const played = new Set(Array.from({ length: attackTable('heavy', 600).total }, (_, t) => travelAttackAt('heavy', t, o).frame));
-    expect([...played].sort()).toEqual(['atk_follow', 'atk_mid', 'atk_recover', 'atk_wind1', 'atk_wind2', 'attack', 'idle']);
-  });
-
-  it.each([0, 1, 2, 3])('attacking hero %i: the hold cue puts the glint on an opaque pixel of the frame shown, below the window', (j) => {
-    const main = new Container();
-    const layers = BattleLayers.of(main);
-    const boss = yaml<EnemyData[]>('enemies.yaml').find((e) => e.id === 'hollow_seraph')!;
-    const view = new AiEnemyView([boss], art);
-    const sprites = view.build();
-    layers.actors.addChild(...sprites);
-    const hero = new Container();
-    const p = partySpritePosition(j, { footRow: 76, scale: 2 });
-    hero.addChild(new Sprite(new Texture({ source: new TextureSource({ width: 160, height: 160 }) })));
-    hero.position.set(p.x, p.y);
-    layers.actors.addChild(hero);
-    const frames = art.getMonsterFrames('hollow_seraph')!;
-    const name = (t: Texture): string => Object.entries(frames.textures).find(([, v]) => v === t)![0];
-    let shown = '';
-    view.pixels = (t) => cellPixels('hollow_seraph', name(t) === 'attack_raise' ? 'atk_wind2' : name(t)); // BattleArt's fallback
-    view.update(1, sprites);
-    let at: FxCuePoint | undefined;
-    view.onCue = (_i, cue, _sprite, point) => { if (cue === 'hold') at = point; };
-    view.playAttack(0, hero);
-    for (let f = 0; f < 200 && !at; f++) {
-      view.update(1, sprites);
-      shown = name((sprites[0] as Sprite).texture);
-    }
-    expect(at, 'a hold cue with a point').toBeDefined();
-    expect(shown).toBe('atk_wind2');
-    const art0: [number, number] = [Math.round(at!.x * s.cell[0] - 0.5), Math.round(at!.y * s.cell[1] - 0.5)];
-    const px = cellPixels('hollow_seraph', shown);
-    expect(px.data[(art0[1] * px.w + art0[0]) * 4 + 3], `${art0} opaque in ${shown}`).toBeGreaterThan(0);
-    const b = sprites[0].getBounds();
-    expect(b.y + at!.y * b.height, 'the glint centre on screen').toBeGreaterThanOrEqual(BATTLE_MESSAGE_HEIGHT + 4);
   });
 });
 

@@ -1,26 +1,80 @@
 {
   "character": "water_elemental",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1235,
-  "cache_key": "23381c747657e6a890627d0a",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/water_elemental/msr_2026-12-09.png",
+      "sha256": "85f458206b7e233379a76f5125f35791a5da466bbcd75095219dd79bf146c71b",
+      "job": "msr-water-elemental"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#water_elemental",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-water-elemental",
+    "refs": {
+      "1_this_monster.png": "c62e1342d24c896dc4e8e7aee4a5ad57aeb0b13d71c9368481a4d52c5e7df14d",
+      "2_layout_guide.png": "42ec99af9e51153792f5014c4973b7a07198fde624cceda0e974751aa554d48a",
+      "prompt.txt": "225d93029322c07a68899d905f8905bc9ea2c1b55bf39236d9f2d38b0a0fa07f"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    130,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    4,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": true,
-  "flip_frames": []
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.6249,
+    "k_why": "match_height (idle 91.2 px at the guide scale, parent 79)",
+    "native_heights": {
+      "idle": 87,
+      "wind": 94,
+      "attack": 85,
+      "hurt": 91,
+      "kneel": 78
+    },
+    "anchors": [
+      34.96,
+      34.3,
+      43.41,
+      40.63,
+      34.9
+    ],
+    "anchor_x": 43.96,
+    "palette_de": 3.2,
+    "pieces": {
+      "msr-water-elemental": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

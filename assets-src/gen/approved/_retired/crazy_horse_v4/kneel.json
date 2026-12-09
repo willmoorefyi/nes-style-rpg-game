@@ -1,0 +1,25 @@
+{
+  "character": "crazy_horse",
+  "sheet": "kneel",
+  "arm": "ef2_sd35",
+  "seed": 9804,
+  "try": 4,
+  "grid": [
+    162,
+    128
+  ],
+  "bottom_row": 122,
+  "foot_row": 122,
+  "models": [
+    "stability.sd3-5-large-v1:0"
+  ],
+  "br_cache_keys": [
+    "45aaa0451649022c9708bc07"
+  ],
+  "settings": {
+    "route": "EF2 kneel: SD 3.5 image-to-image from the new idle (monster_br2.py)",
+    "pass": "EF2",
+    "strength": 0.34
+  },
+  "approved": "2026-11-24"
+}

@@ -4,6 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { EnemyPoseController } from '../../../src/scenes/battle/EnemyPoseController.js';
 import { BestiaryLoop, steps, type LoopCaps } from '../../../src/scenes/bestiary/bestiaryAnim.js';
+import { flipFrameAt, flipLength } from '../../../src/scenes/bestiary/bestiaryFlip.js';
 
 const CFG = { order: ['attack', 'hurt', 'cast', 'daze'] as const, firstBreak: 30, idleBreak: 60, dazeHold: 144 };
 const GOBLIN: LoopCaps = { hasCast: false, hasDaze: false, hasSpells: false };
@@ -115,5 +116,65 @@ describe('bestiary loop', () => {
     expect(r.loop.current).toBe('attack');
     r.frame();
     expect(r.poses.state(0).pose).not.toMatch(/_o\d+$/);
+  });
+});
+
+describe('bestiary loop: the drawn special and charge stances (MSR, 2026-12-10)', () => {
+  const FULL = ['attack', 'hurt', 'cast', 'special', 'charge', 'daze'] as const;
+  const DRAGON: LoopCaps = { hasCast: false, hasDaze: true, hasSpells: false, hasSpecial: true, hasCharge: true };
+
+  it('special and charge are steps only for a sheet with their frames', () => {
+    expect(steps(FULL, GARLAND)).toEqual(['attack', 'hurt', 'cast', 'daze']);
+    expect(steps(FULL, DRAGON)).toEqual(['attack', 'hurt', 'special', 'charge', 'daze']);
+    expect(steps(FULL, { ...GOBLIN, hasCharge: true })).toEqual(['attack', 'hurt', 'charge']);
+  });
+
+  it('flipbook lengths: charge pulses 4 times (96 frames), special runs wind, held special, release, recover (82)', () => {
+    expect(flipLength('charge')).toBe(96);
+    expect(flipLength('special')).toBe(82);
+    expect([0, 11, 12, 23, 24, 95, 200].map((t) => flipFrameAt('charge', t)))
+      .toEqual(['charge', 'charge', 'charge_b', 'charge_b', 'charge', 'charge_b', 'charge_b']);
+    expect([0, 13, 14, 53, 54, 67, 68, 81].map((t) => flipFrameAt('special', t)))
+      .toEqual(['spc_wind', 'spc_wind', 'special', 'special', 'spc_release', 'spc_release', 'spc_recover', 'spc_recover']);
+  });
+
+  it('the loop plays special then charge for their lengths, showing each flipbook frame, then an idle break', () => {
+    const poses = new EnemyPoseController(1);
+    poses.configure(0, { lungePx: 24, hasCast: false, heavy: false });
+    const cfg = { order: ['special', 'charge'] as const, firstBreak: 30, idleBreak: 60, dazeHold: 144 };
+    const loop = new BestiaryLoop(poses, { attack: () => undefined, setDazed: () => undefined }, cfg);
+    loop.start(DRAGON);
+    const shown: Record<string, string[]> = { special: [], charge: [] };
+    const frames: Record<string, number> = { special: 0, charge: 0 };
+    let guard = 0;
+    while (frames.charge === 0 || loop.current === 'charge') {
+      loop.update(1);
+      poses.update(1);
+      const step = loop.current;
+      if (step === 'special' || step === 'charge') {
+        frames[step]++;
+        const f = loop.flipFrame()!;
+        if (shown[step][shown[step].length - 1] !== f) shown[step].push(f);
+        expect(loop.currentLabel()).toBe(step);
+      } else expect(loop.flipFrame()).toBeNull();
+      if (++guard > 1000) throw new Error('stuck');
+    }
+    expect(frames).toEqual({ special: 82, charge: 96 });
+    expect(shown.special).toEqual(['spc_wind', 'special', 'spc_release', 'spc_recover']);
+    expect(shown.charge).toEqual(['charge', 'charge_b', 'charge', 'charge_b', 'charge', 'charge_b', 'charge', 'charge_b']);
+    expect(loop.current).toBe('break');
+  });
+
+  it('Z ends a flipbook at once; dt 0 never advances it', () => {
+    const poses = new EnemyPoseController(1);
+    const loop = new BestiaryLoop(poses, { attack: () => undefined, setDazed: () => undefined },
+      { order: ['charge', 'special'], firstBreak: 0, idleBreak: 60, dazeHold: 144 });
+    loop.start(DRAGON);
+    loop.update(1);
+    expect(loop.current).toBe('charge');
+    for (let i = 0; i < 300; i++) loop.update(0);
+    expect(loop.current).toBe('charge');
+    loop.skip();
+    expect(loop.current).toBe('special');
   });
 });

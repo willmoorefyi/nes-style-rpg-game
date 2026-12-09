@@ -1,36 +1,37 @@
 {
   "character": "skeleton",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "fd8143816c0fcc5f",
-    "skel": "ba10c53a315bb33c",
-    "ref": "b3ee696db67e2c5b"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/skeleton/msr_2026-12-09.png",
+      "sha256": "f7d978e13b7dff30ed3f4da7d17c7941c3d00e3a64e1a7e70ee1e44ccd76011c",
+      "job": "msr-skeleton"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#skeleton",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-skeleton",
+    "refs": {
+      "1_this_monster.png": "a2b11ac163ab5af69579204d853c6d0b3c41b4219cbf6da2c0373d815d8ba8c6",
+      "2_layout_guide.png": "a938594f9d9e08a9c3e4be5c654af85299005f21bef30a1f5199d298259ce4dc",
+      "prompt.txt": "c7e2f6c7cbb4d22a43eaea172edd0b48a8d4a1726ccc45eeee1f1a2e46665cd6"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    80,
+    90,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "j0": "FAIL A-pal, A-grey, A-hist",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "e6f22b0158802ff10372f693"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

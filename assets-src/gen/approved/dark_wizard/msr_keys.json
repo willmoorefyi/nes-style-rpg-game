@@ -1,0 +1,91 @@
+{
+  "character": "dark_wizard",
+  "sheet": "msr_keys",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "add",
+  "sources": [
+    {
+      "file": "user_art/dark_wizard/msr_2026-12-09.png",
+      "sha256": "7e990a79f31f676f73b55dd12d0e77d750cd1f512e70b52a1836be6aaa3da693",
+      "job": "msr-dark-wizard"
+    },
+    {
+      "file": "user_art/dark_wizard/msr_2026-12-09_b.png",
+      "sha256": "bd23d98970b356860efd5d00c3743ca74ff9031efad13348224250a0edcbd2b8",
+      "job": "msr-dark-wizard-b"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#dark_wizard",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "8c220dbcc35a2cd4137d83b12790d95e692cc352c7a790fd55d377f92b075349",
+      "2_layout_guide.png": "e92b1560543190316f1ae26719c125f8124436d7e3a1c103eae28575a0f9f157",
+      "prompt.txt": "7d50236499ebc7944ff6fc4b5139897b5c0b997a0e209ad5c48e9afe378cae3f"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-dark-wizard",
+    "refs": {
+      "1_this_monster.png": "8c220dbcc35a2cd4137d83b12790d95e692cc352c7a790fd55d377f92b075349",
+      "2_layout_guide.png": "c72ceb33c149cca6e3b7cd5ef9176da85e0115d490def68d52c8b381ec5050eb",
+      "prompt.txt": "744947a1ab72b1abbf38fdaac4ed2a6cac8c03397720e103aed9b37d59122cca"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    170,
+    128
+  ],
+  "bottom_row": 122,
+  "layout": [
+    5,
+    1
+  ],
+  "poses": [
+    "wind",
+    "swing",
+    "follow",
+    "cast",
+    "charge"
+  ],
+  "route": "MSR G-A: new keys drawn to match the approved EF-H sheet",
+  "cut": {
+    "k": 2.8571,
+    "k_why": "G-A: the keep idle at the approved idle's height",
+    "native_heights": {
+      "wind": 120,
+      "swing": 87,
+      "follow": 77,
+      "cast": 120,
+      "charge": 85
+    },
+    "palette_de": 0.0,
+    "pieces": {
+      "msr-dark-wizard": {
+        "pieces": {
+          "ATTACK": 1,
+          "FOLLOW": 1,
+          "IDLE": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 2,
+        "outside": []
+      },
+      "msr-dark-wizard-b": {
+        "pieces": {
+          "CAST": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
+}

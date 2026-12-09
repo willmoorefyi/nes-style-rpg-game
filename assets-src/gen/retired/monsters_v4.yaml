@@ -1,0 +1,20 @@
+# Retired monsters.yaml entries (v4), written by retire.py (docs/REDESIGN_PLAN.md 5). Not read by the generator.
+- id: crazy_horse
+  # "Crazy Horse" (004). EF2 (docs/ENEMY_FEEDBACK_PLAN.md EF-F, revised after the EF debrief; user 2026-11-24 "awesome"):
+  # a living, enraged war horse on a rampage, not undead: a huge black stallion with a blood-red raw face and bared
+  # teeth, scarred hide with red cuts, a wild jet-black mane and tail, a broken bridle line. Bedrock pass EF2 (SD 3.5
+  # Large): the idle by text-to-image (mirrored to face right), attack / hurt / kneel by image-to-image from the new
+  # idle (monster_br2.py, monster_br2.yaml: seeds, strengths, warps); approved/crazy_horse/*.json record the cache
+  # keys. The pass-V / V8 looks are archived as crazy_horse_v1..v3 (docs/RETIRED_SPRITES.md). The Gemini fields below
+  # are no longer used for this sprite (its sheets are Bedrock records, not re-planned).
+  size: large
+  body: quadruped
+  prompt: >-
+    a frightening mad horse on a violent rampage, a living flesh-and-blood animal: a huge muscular black stallion
+    with a blood-red raw face and bared white teeth, scars and fresh red cuts on its hide, a wild tangled jet-black
+    mane and tail, ears pinned flat, a broken leather bridle; no saddle, no rider
+  attack: lunging forward low, the head thrust out to bite, the forelegs striking forward
+  hurt: flinching from a blow, the body level, the head jerked back and up, the hind legs bracing
+  face: the blood-red face with bared white teeth and a dark eye is readable
+  seeds: [1234]
+  retired_as: crazy_horse_v4

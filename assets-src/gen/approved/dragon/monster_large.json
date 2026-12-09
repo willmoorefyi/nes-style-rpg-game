@@ -1,27 +1,88 @@
 {
   "character": "dragon",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1236,
-  "cache_key": "c45d47377fc351e4f393a835",
-  "approved": "2026-11-16",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/dragon/msr_2026-12-09.png",
+      "sha256": "39ef64a6043b54b42f089e2f1c6b31ac5090f2df64ccdc1f7f679469e6850f1b",
+      "job": "msr-dragon"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#dragon",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-dragon",
+    "refs": {
+      "1_this_monster.png": "50c067b38e8cfa86b45ec80edbff5850fb5ad35227413276285cfa140c3d7487",
+      "2_layout_guide.png": "f8e07f41a24bb1853c0e40335fc65960c189f1a6462e8f1528a5b4d0ab496b64",
+      "prompt.txt": "5a93e7bff31193d5a60211007b7df4b7404af55dcc2122f559c3241d7524ac81"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    132,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    6,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
   "flip_frames": [],
-  "note": "pass V R320: R312 re-cut with fit: headroom (0 images)"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.7401,
+    "k_why": "match_height (idle 103.8 px at the guide scale, parent 118)",
+    "native_heights": {
+      "idle": 106,
+      "wind": 111,
+      "attack": 97,
+      "special": 100,
+      "charge": 88,
+      "hurt": 90,
+      "kneel": 72
+    },
+    "anchors": [
+      44.54,
+      42.12,
+      43.56,
+      41.67,
+      39.02,
+      47.4,
+      46.1
+    ],
+    "anchor_x": 48.54,
+    "palette_de": 6.07,
+    "pieces": {
+      "msr-dragon": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1,
+          "WIND": 1
+        },
+        "specks": 2,
+        "outside": []
+      }
+    }
+  }
 }

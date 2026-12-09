@@ -11,7 +11,8 @@ afterEach(() => { vi.restoreAllMocks(); });
 const yaml = (file: string): unknown => parse(readFileSync(`assets/data/${file}`, 'utf-8'));
 
 /** Heavy from the start (ROSTER_PLAN 7.2: bosses with attack_raise); the Drowned Sovereign and the Ashen Queen only from phase 2. */
-const HEAVY = ['garland', 'lich', 'lich_2', 'hollow_seraph', 'hollow_seraph_2', 'chaos'];
+const HEAVY = ['garland', 'lich', 'lich_2', 'hollow_seraph', 'hollow_seraph_2', 'chaos',
+  'death_knight'];   // msr-fix (user feedback 2026-12-10): the death knight raises his sword overhead (a RAISE key)
 
 describe('enemy attack fields', () => {
   it('attack must be melee or ranged; attackEffect a string; attackAnim heavy; all optional', () => {

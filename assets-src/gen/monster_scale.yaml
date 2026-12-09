@@ -11,68 +11,63 @@
 # Empty: every sheet at the atlas scale 2 (the JSON has no `scale` field per sheet). The integrator fills the entries (V4).
 # V4 (docs/REDESIGN_PLAN.md 2.3, 2.4; D-V1 S1, D-V2, D-V3): 23 sheets at 3 screen px per art px.
 # tier L, small -> large (FF1 large class):
-bigeyes: 3
+bigeyes: {scale: 3, tex: 3, smooth: [despur, edges]}   # MSR (2026-12-09): redrawn sheet, EF rule
 # tier H `huge`, the user's 17 (D-V2; "all dragons" = dragon (red), white, blue, green, dragon_zombie):
 shark: {scale: 3, tex: 1, smooth: [despur]}   # EF-B2 (A4 budget fallback: despur at today's texture)
-minotaur: 3
-ochu: 3
-neochu: 3
+minotaur: {scale: 3, tex: 3, smooth: [despur, edges]}
+ochu: {scale: 3, tex: 3, smooth: [despur, edges]}
+neochu: {scale: 3, tex: 3, smooth: [despur, edges]}
 hydra: {scale: 3, tex: 1, smooth: [despur]}   # EF-B2 (A4 budget fallback: despur at today's texture)
-earth_elemental: 3
-fire_elemental: 3
-water_elemental: 3
-air_elemental: 3
-hill_gigas: 3
-fire_gigas: 3
-ice_gigas: 3
-dragon: 3
+earth_elemental: {scale: 3, tex: 3, smooth: [despur, edges]}
+fire_elemental: {scale: 3, tex: 3, smooth: [despur, edges]}
+water_elemental: {scale: 3, tex: 3, smooth: [despur, edges]}
+air_elemental: {scale: 3, tex: 3, smooth: [despur, edges]}
+hill_gigas: {scale: 3, tex: 3, smooth: [despur, edges]}
+fire_gigas: {scale: 3, tex: 3, crop: true, smooth: [despur, edges]}   # msr-fix L26: the hand-fixed redraw's WIND (127 rows) is in the 200-row tall frame; crop keeps its 19 frames on one page
+ice_gigas: {scale: 3, tex: 3, crop: true, smooth: [despur, edges]}   # pass MSR: the redraw is in the 200-row tall frame (its WIND is 122 rows); crop cuts it to its art, so it lays out at screen 3 and its 19 frames fit one page at tex 3
+dragon: {scale: 3, tex: 3, smooth: [despur, edges]}   # MSR (2026-12-09): redrawn sheet, EF rule
 # EF-B3; int-ef2 (user ruling 2026-11-24): the tex-3 texture after all. B4 round 1 (image review, ITERATE): full
 # Scale2x rounded the horn and crest points and blotched the dithered scales; round 2: `edges`, Scale2x on the
 # silhouette only, the inside nearest (blue_dragon and green_dragon: the user's renders since EF-H batch 3, below)
 # tier H siblings (D-V3), so no lesser sibling outgrows its greater one:
-white_shark: 3
-minotaur_zombie: 3
-deepeyes: 3
-# V6 (docs/REDESIGN_PLAN.md 4.2, ruling D-V6 = C2 after G-T0): the redesigned chaos, cut in the normal 200 px boss band
+white_shark: {scale: 3, tex: 1, smooth: [despur]}   # msr-fix L26: the level-swimming redraw's 170-px cells fit 15 frames a page at tex 3, not 17, and a floating sheet keeps its cell (no crop): the A4 fallback, as shark
+minotaur_zombie: {scale: 3, tex: 3, smooth: [despur, edges]}
+deepeyes: {scale: 3, tex: 3, smooth: [despur, edges]}   # V6 (docs/REDESIGN_PLAN.md 4.2, ruling D-V6 = C2 after G-T0): the redesigned chaos, cut in the normal 200 px boss band
 # (`size: boss` kept, no titan page group), shown at 3 screen px per art px so it is the largest monster on screen.
-chaos: 3
-# V8 N-1 (orchestrator ruling, docs/ROSTER_PLAYTEST.md): the regenerated hollow_seraph (200 px boss cell, idle 168 x 138
+chaos: {scale: 3, tex: 1, smooth: [despur]}   # V8 N-1 (orchestrator ruling, docs/ROSTER_PLAYTEST.md): the regenerated hollow_seraph (200 px boss cell, idle 168 x 138  # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)
 # art px) is shown at 3 screen px per art px (idle 504 x 414) so it is no longer smaller than lich / garland / warmech;
 # hollow_seraph_2 shares the sprite. `size: boss` kept; its art (471 px) fits ENEMY_AREA, so it lays out as a boss.
-hollow_seraph: 3
-
-# EF-B1 (docs/ENEMY_FEEDBACK_PLAN.md, the user's 26 plus six greater siblings): bigger at 2.5 screen px per art px,
+hollow_seraph: {scale: 3, tex: 1, smooth: [despur]}   # EF-B1 (docs/ENEMY_FEEDBACK_PLAN.md, the user's 26 plus six greater siblings): bigger at 2.5 screen px per art px,  # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)
 # drawn from a texScale-2.5 Scale2x texture. Data-`small` sheets (layout tier `medium`):
-gr_imp: {scale: 2.5, tex: 2.5}
-werewolf: {scale: 2.5, tex: 2.5}
+gr_imp: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+werewolf: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
 ghast: {scale: 2.5, tex: 2.5, smooth: [despur]}
-shadow: {scale: 2.5, tex: 2.5}   # B4 round 1: despur merged its smoky tatters into solid lobes, so Scale2x only
-gargoyle: {scale: 2.5, tex: 2.5}
-bloodbones: {scale: 2.5, tex: 2.5}
-piscodemon: {scale: 2.5, tex: 2.5}
-mummy: {scale: 2.5, tex: 2.5}
-horned_devil: {scale: 2.5, tex: 2.5}
-mindflayer: {scale: 2.5, tex: 2.5}
-weretiger: {scale: 2.5, tex: 2.5}
-sahagin_prince: {scale: 2.5, tex: 2.5}
+shadow: {scale: 2.5, tex: 2.5, smooth: [edges]}     # MSR: despur also fails its second-ring check on the redrawn hurt; B4 round 1: despur merged its smoky tatters into solid lobes, so Scale2x only
+gargoyle: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+bloodbones: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+piscodemon: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+mummy: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+horned_devil: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+mindflayer: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+weretiger: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+sahagin_prince: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
 gr_wolf: {scale: 2.5, tex: 2.5, smooth: [despur]}
 # data-`large` sheets (laid out as `huge`, capacity 1):
 ogre_chief: {scale: 2.5, tex: 2.5, smooth: [despur]}
-troll: {scale: 2.5, tex: 2.5}
-sphinx: {scale: 2.5, tex: 2.5}
-manticore: {scale: 2.5, tex: 2.5}
-clay_golem: {scale: 2.5, tex: 2.5}
-tyrannosaur: {scale: 2.5, tex: 2.5}
-rhyos: {scale: 2.5, tex: 2.5}
-# int-ef2 (user ruling 2026-11-24): the tougher golems at least as tall as clay_golem (idle 117 art px = 292.5 screen
+troll: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+sphinx: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+manticore: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+clay_golem: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+tyrannosaur: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}
+rhyos: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}   # int-ef2 (user ruling 2026-11-24): the tougher golems at least as tall as clay_golem (idle 117 art px = 292.5 screen
 # px), in toughness order clay <= stone <= iron: iron at 3.3 (90 px -> 297), stone at 2.8 below (105 px -> 294); each
 # the smallest multiple of 0.05 that meets it (iron at 3.25 would be 292.5, under stone's 294)
-iron_golem: {scale: 3.3, tex: 3.3, crop: true}   # crop: its 423-px cells fit 16 a page, not its 17 frames (monster_hires.crop_sheet)
+iron_golem: {scale: 2.7, tex: 2.7, crop: true, smooth: [despur, edges]}   # crop: its 423-px cells fit 16 a page, not its 17 frames (monster_hires.crop_sheet)   # pass MSR re-baseline (guardrail rule): the redrawn idle is 99 px, 2.7 the smallest step >= stone_golem's 262.5
 # the greater siblings (NEW_MONSTER_GUIDE.md 1.4: no lesser sibling outgrows its greater one; beyond the user's list):
-stone_golem: {scale: 2.8, tex: 2.8}   # > clay_golem < stone 200 < iron 304 HP; int-ef2: 105 px -> 294 >= clay's 292.5
-sea_troll: {scale: 2.7, tex: 2.7}   # > troll; int-ef2 (user ruling 2026-11-24): 106 px -> 286.2 >= troll's 282.5 (113 px)
-winter_wolf: {scale: 2.5, tex: 2.5}   # > gr_wolf: 92 HP > 72
-ogre_mage: {scale: 2.5, tex: 2.5}   # > ogre_chief: 144 HP > 132
+stone_golem: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}   # > clay_golem < stone 200 < iron 304 HP; int-ef2: 105 px -> 294 >= clay's 292.5   # pass MSR re-baseline (guardrail rule): the redrawn idle is 105 px, as clay_golem's, so 2.5 keeps it level
+sea_troll: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}   # > troll; int-ef2 (user ruling 2026-11-24): 106 px -> 286.2 >= troll's 282.5 (113 px)   # pass MSR re-baseline (guardrail rule): the redrawn troll and sea_troll are both 104 px, so 2.5 keeps it level
+winter_wolf: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}   # > gr_wolf: 92 HP > 72
+ogre_mage: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}   # > ogre_chief: 144 HP > 132
 # EF-B2: smoothed (`despur` and a Scale2x texture) at today's size; the scale-3 ones (shark, hydra, white_dragon) are above at tex 1 (the A4 budget fallback: despur only), the B1 ones in B1 (gr_wolf, ogre_chief, ghast, shadow):
 black_widow: {scale: 2, tex: 2, smooth: [despur]}
 tarantula: {scale: 2, tex: 2, smooth: [despur]}
@@ -102,7 +97,7 @@ vampire_lord: {scale: 2, tex: 2, smooth: [despur, edges]}
 # smoothing rule replacing the old entries): fire_hydra in the tall frame (200-row cell, idle 120 rows, about 240
 # screen px; data `huge` kept; was scale 3 tex 1), fire_lizard (idle 93 px, about 186; was tex 2 despur on 2x2-block
 # art) and black_knight (idle 94 px, about 188; was small at 2.5, now large; death_knight, 177.5 px, re-rendered later)
-fire_hydra: {scale: 2, tex: 2, smooth: [despur, edges]}
+fire_hydra: {scale: 2, tex: 2, smooth: [despur, edges], crop: true}   # MSR L10: SPECIAL and CHARGE overflow a page at the tall 224x200 cell; cropped to its 223x136 union, 28 a page
 fire_lizard: {scale: 2, tex: 2, smooth: [despur, edges]}
 black_knight: {scale: 2, tex: 2, smooth: [despur, edges]}
 # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H; the user's renders, backend: user, s = 1.0, the standing smoothing
@@ -117,21 +112,21 @@ black_knight: {scale: 2, tex: 2, smooth: [despur, edges]}
 # white_dragon in the tall frame (idle 145 rows, about 290; data `huge` kept; was scale 3 tex 1 despur, 288),
 # king_mummy (idle 92 px, about 184 >= the mummy's 182.5: the sibling rule; was 2.5, 182.5) and rakshasa (idle 93 px,
 # about 186; was 2.5, 185)
-chimera: {scale: 2, tex: 2, smooth: [despur, edges]}
-blue_dragon: {scale: 2, tex: 2, smooth: [despur, edges]}
+chimera: {scale: 2, tex: 2, smooth: [despur, edges], crop: true}   # MSR L10: its G-A keys overflow a page at the 200-row tall frame; cropped to its art
+blue_dragon: {scale: 2, tex: 2, smooth: [despur, edges], crop: true}   # MSR L10: its G-A keys overflow a page at the 200-row tall frame; cropped to its art
 dragon_zombie: {scale: 2, tex: 2, smooth: [despur, edges]}
 buccaneer: {scale: 2, tex: 2, smooth: [despur, edges]}
 dark_fighter: {scale: 2, tex: 2, smooth: [despur, edges]}
 death_knight: {scale: 2, tex: 2, smooth: [despur, edges]}
 medusa: {scale: 2, tex: 2, smooth: [despur, edges]}
 earth_medusa: {scale: 2, tex: 2, smooth: [despur, edges]}
-green_dragon: {scale: 2, tex: 2, smooth: [despur, edges]}
+green_dragon: {scale: 2, tex: 2, smooth: [despur, edges], crop: true}   # MSR L10: its G-A keys overflow a page at the 200-row tall frame; cropped to its art
 evil_eye: {scale: 2, tex: 2, smooth: [despur, edges]}
-white_dragon: {scale: 2, tex: 2, smooth: [despur, edges]}
+white_dragon: {scale: 2, tex: 2, smooth: [despur, edges], crop: true}   # MSR L10: its G-A keys overflow a page at the 200-row tall frame; cropped to its art
 king_mummy: {scale: 2, tex: 2, smooth: [despur, edges]}
 rakshasa: {scale: 2, tex: 2, smooth: [despur, edges]}
 piranha: {scale: 2, tex: 2, smooth: [despur, edges]}   # EF-H 2026-12-02: the user's render (standing smoothing rule)
-red_piranha: {scale: 2.5, tex: 2.5}   # EF-H 2026-12-02 (int-ef2's rule, open for the user's veto): the tougher kin (172 HP > the piranha's 92) grown so the user-rendered piranha reads as the smaller silver kin (idle 2411 vs 2833 native px); Scale2x only, its approved sheet untouched
+red_piranha: {scale: 2.5, tex: 2.5, smooth: [despur, edges]}   # EF-H 2026-12-02 (int-ef2's rule, open for the user's veto): the tougher kin (172 HP > the piranha's 92) grown so the user-rendered piranha reads as the smaller silver kin (idle 2411 vs 2833 native px); Scale2x only, its approved sheet untouched
 # Pass CS site bosses (docs/CLASSIC_SITES_PLAN.md D-CS8, CS-L30; user ruling 2026-12-06, option A+C): each boss's palette
 # variant (monsters.yaml `variants`) about 1.2x its base enemy, at the nearest valid 0.05 step that keeps the base's
 # layout tier (exactly 3 would leave the tier rule, so 2.95 for the 2.5 bases), with the EF smoothing rule (despur and a
@@ -151,5 +146,56 @@ gravemaw: {scale: 3.5, tex: 3.5, smooth: [despur]}           # 1.75x the hyenado
 # CS-4 (the FIRE sites; the self-approved design sheets 2026-12-09)
 keelmaw: {scale: 2.4, tex: 2.4, smooth: [despur]}            # 1.2x the sand worm's 2: 230 px over its two 136 px scorpions
 mistfang: {scale: 2.95, tex: 2.95, smooth: [despur]}         # 1.18x the weretiger's 2.5: 204 px over its two 180 px werewolves
-cinderheart: {scale: 3.5, tex: 3.5, smooth: [despur], crop: true}   # crop: its 128-px cells at 3.5 fit 16 a page, not its 17 frames; 1.17x the fire gigas's 3 (CS-L69): 427 px over its two 146 px pyrolisks
+cinderheart: {scale: 3.25, tex: 3.25, smooth: [despur], crop: true}   # msr-fix L26: on the hand-fixed fire gigas (cropped 123 x 134) 3.4 / 3.3 do not fit one page, 3.25 does: 1.08x the fire gigas's 3; crop: its 128-px cells at 3.5 fit 16 a page, not its 17 frames (CS-L69); int-msr L25: the redrawn fire gigas's 19 frames (cropped 143 x 117) fit one page at 3.4, not 3.45 / 3.5, so 1.13x the fire gigas's 3
 rime_wyrm: {scale: 2.4, tex: 2.4, smooth: [despur]}   # 1.2x the wyrm's 2 (CS-L69: not the white dragon, whose 238-px sheet fits 15 frames a page at 2.4, not 17): 235 px over its 155 px winter wolves
+# MSR (docs/MONSTER_REGEN_PLAN.md P8): every redrawn sheet gets despur + edges at tex = scale.
+goblin: {scale: 2, tex: 2, smooth: [despur, edges]}
+garland: {scale: 2, tex: 1, smooth: [despur]}   # A4 fallback: 24 frames at tex 2 need more than one 2048 page (20 fit)
+wolf: {scale: 2, tex: 2, smooth: [despur, edges]}
+skeleton: {scale: 2, tex: 2, smooth: [despur, edges]}
+gigas_worm: {scale: 2, tex: 2, smooth: [despur, edges]}
+zombie: {scale: 2, tex: 2, smooth: [despur, edges]}
+ghoul: {scale: 2, tex: 2, smooth: [despur, edges]}
+cobra: {scale: 2, tex: 2, smooth: [despur, edges]}
+lizard: {scale: 2, tex: 2, smooth: [despur, edges]}
+sahagin: {scale: 2, tex: 2, smooth: [despur, edges]}
+sahagin_chief: {scale: 2, tex: 2, smooth: [despur, edges]}
+scorpion: {scale: 2, tex: 2, smooth: [despur, edges]}
+green_slime: {scale: 2, tex: 2, smooth: [despur, edges]}
+crawler: {scale: 2, tex: 2, smooth: [despur, edges]}
+gray_ooze: {scale: 2, tex: 2, smooth: [despur, edges]}
+ogre: {scale: 2, tex: 2, smooth: [despur, edges]}
+wraith: {scale: 2, tex: 2, smooth: [despur, edges]}
+lesser_tiger: {scale: 2, tex: 2, smooth: [despur, edges]}
+wight: {scale: 2, tex: 2, smooth: [despur, edges]}
+ochre_jelly: {scale: 2, tex: 2, smooth: [despur, edges]}
+cockatrice: {scale: 2, tex: 2, smooth: [despur, edges]}
+ankheg: {scale: 2, tex: 2, smooth: [despur, edges]}
+white_crocodile: {scale: 2, tex: 2, smooth: [despur, edges]}
+pyrolisk: {scale: 2, tex: 2, smooth: [despur, edges]}
+astos: {scale: 2, tex: 1, smooth: [despur]}   # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)
+lich: {scale: 2, tex: 1, smooth: [despur]}   # pass MSR (plan D4 note, A4's fallback): the redrawn boss sheet's ~30 frames of 476x404 at tex 2 cannot share one 2048 page (a sheet never spans pages, 20 fit), crop included; despur at tex 1, the EF rule's one allowed drop
+specter: {scale: 2, tex: 2, smooth: [despur, edges]}
+wyrm: {scale: 2, tex: 2, smooth: [despur, edges]}
+baretta: {scale: 2, tex: 2, smooth: [despur, edges]}
+basilisk: {scale: 2, tex: 2, smooth: [despur, edges]}
+allosaurus: {scale: 2, tex: 2, smooth: [despur, edges]}
+remorazz: {scale: 2, tex: 2, smooth: [despur, edges]}
+desert_baretta: {scale: 2, tex: 2, smooth: [despur, edges]}
+sabertooth: {scale: 2, tex: 2, smooth: [despur, edges]}
+wyvern: {scale: 2, tex: 2, smooth: [despur, edges]}
+sand_worm: {scale: 2, tex: 2, smooth: [despur, edges]}
+nightmare: {scale: 2, tex: 2, smooth: [despur, edges]}
+sea_scorpion: {scale: 2, tex: 2, smooth: [despur, edges]}
+ghost: {scale: 2, tex: 2, smooth: [despur, edges]}
+guardian: {scale: 2, tex: 2, smooth: [despur, edges]}
+purple_worm: {scale: 2, tex: 2, smooth: [despur, edges]}
+sea_snake: {scale: 2, tex: 2, smooth: [despur, edges]}
+ashen_queen: {scale: 2, tex: 2, smooth: [despur, edges]}
+water_naga: {scale: 2, tex: 2, smooth: [despur, edges]}
+spirit_naga: {scale: 2, tex: 2, smooth: [despur, edges]}
+black_flan: {scale: 2, tex: 2, smooth: [despur, edges]}
+soldier: {scale: 2, tex: 2, smooth: [despur, edges]}
+drowned_sovereign: {scale: 2, tex: 1, smooth: [despur]}   # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)
+death_eye: {scale: 2, tex: 1, smooth: [despur]}   # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)
+warmech: {scale: 2, tex: 1, smooth: [despur]}   # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)

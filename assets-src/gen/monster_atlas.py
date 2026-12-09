@@ -2,19 +2,19 @@
 variants -> native-size (texScale 1) shelf-packed atlas pages assets/sprites/monsters-ai-<n>.png (each <= MAX_PAGE,
 2048 px a side; page groups in gen/monster_pages.py, docs/ROSTER_PLAN.md 8) and one JSON index, monsters-ai.json.
 
-JSON: {scale: 2 (screen px per art px), texScale: 1 (PNG px per art px), pages: [{file, w, h}] (file names relative
-to the JSON), sheets: {id: {cell, footRow, floating,
-frames: {name: [x, y]} (every MONSTER_FRAMES / BOSS_FRAMES name, plus RAISE_FRAMES for a sheet with attack_raise; held
-or missing frames alias along monster_recipes.FALLBACK, e.g. a held daze shows hurt_in1), anim, holds, lungePx,
-hasRaise, opaqueRight (the idle key's rightmost opaque column), head ([x, y]: the centre of the idle key's topmost
-opaque row), idleBox ([l, t, r, b]: the idle key's opaque box, inclusive; FW-A2), scale (only for a sheet listed in
-gen/monster_scale.yaml: its display scale, FW-S; EF-A: 2, 2.5 or 3; int-ef2: a multiple of 0.05 in [2, 3.5]), texScale (EF-A4: a hi-res sheet's texture px per art px;
-its frames sit on `filter: linear` pages, rects at frame * texScale), tip ([x, y]: the centre of attack_raise's topmost opaque row, the heavy attack's weapon tip; sheets with
-attack_raise only, or atk_wind2's for a rig with `raise: false`, FW-R), travelTop / lungeRight / homeX (FW-A, below),
-sequence_version, page (index into pages), kneelSink (floaters with a kneel key, docs/KNEEL_PLAN.md D-K9)}},
-preload: [the pages holding an act-1 sheet] (D-K13; BattleArt loads and pins them)}. Kneel frames are packed like any
-frame but stay out of every anchor list (D-K8); a sheet without a kneel key aliases them (monster_recipes.FALLBACK).
-
+JSON: {scale: 2 (screen px per art px), texScale: 1 (PNG px per art px), pages: [{file, w, h}] (file names relative to
+the JSON), sheets: {id: {cell, footRow, floating, frames: {name: [x, y]} (every MONSTER_FRAMES / BOSS_FRAMES name,
+plus RAISE_FRAMES for a sheet with attack_raise; held or missing frames alias along monster_recipes.FALLBACK, e.g. a
+held daze shows hurt_in1), anim, holds, lungePx, hasRaise, opaqueRight (the idle key's rightmost opaque column), head
+([x, y]: the centre of the idle key's topmost opaque row), idleBox ([l, t, r, b]: the idle key's opaque box,
+inclusive; FW-A2), scale (only for a sheet listed in gen/monster_scale.yaml: its display scale, FW-S; EF-A: 2, 2.5 or
+3; int-ef2: a multiple of 0.05 in [2, 3.5]), texScale (EF-A4: a hi-res sheet's texture px per art px; its frames sit
+on `filter: linear` pages, rects at frame * texScale), tip ([x, y]: the centre of attack_raise's topmost opaque row,
+the heavy attack's weapon tip; sheets with attack_raise only, or atk_wind2's for a rig with `raise: false`, FW-R),
+travelTop / lungeRight / homeX (FW-A, below), sequence_version, page (index into pages), kneelSink (floaters with a
+kneel key, docs/KNEEL_PLAN.md D-K9)}}, preload: [the pages holding an act-1 sheet] (D-K13; BattleArt loads and pins
+them)}. Kneel frames are packed like any frame but stay out of every anchor list (D-K8); a sheet without a kneel key
+aliases them (monster_recipes.FALLBACK).
 FW-A anchors (docs/ROSTER_FIX_PLAN.md 3; metadata only, no frame changes), native px in the cell, every extent
 inclusive (int(xs.max()), as opaqueRight), frames resolved through MA.resolve: travelTop = the min opaque row over
 TRAVEL_FRAMES; lungeRight = the max opaque column over LUNGE_FRAMES (the attack and raise frames); homeX = [min, max]
@@ -34,6 +34,7 @@ from gen import monster_anim as MA
 from gen import monster_hires as MH
 from gen import monster_hires_crop as MHC
 from gen import monster_hires_pages as MHP
+from gen import monster_drawn as MD
 from gen import monster_pages as MP
 from gen.monster_recipes import orbit_of   # EF-D (selftest_orbit reads it here)
 
@@ -48,8 +49,7 @@ HOME_FRAMES = ("idle", "idle_b", "hurt_in1", "hurt_in2", "hurt", "daze", "daze_b
 RANGED_FRAMES = ("atk_wind1", "atk_wind2", "atk_mid", "attack", "atk_follow", "atk_recover")
 ENEMIES = MA.HERE.parent.parent / "assets" / "data" / "enemies.yaml"
 SCALE_TABLE = MA.HERE / "monster_scale.yaml"
-# FW-S integer scales (D-V1 S1); EF-A1 2.5, int-ef2 any multiple of 0.05 in [2, 3.5] (docs/ENEMY_FEEDBACK_PLAN.md)
-valid_scale = MH.valid_scale
+valid_scale = MH.valid_scale   # FW-S integer scales (D-V1 S1); EF-A1 2.5, int-ef2 any multiple of 0.05 in [2, 3.5]
 
 
 def sprite_frames(sid: str, meta: dict, kfs: dict[str, Image.Image]) -> tuple[dict[str, Image.Image], list[str], bool]:
@@ -91,8 +91,7 @@ def load_scale(sprites: list[str] | set[str], path: Path | None = None) -> dict[
     table = (yaml.safe_load(path.read_text()) if path.exists() else None) or {}
     if not isinstance(table, dict):
         raise SystemExit(f"monsters_ai: {path.name} must map sprite ids to a scale ({table!r})")
-    unknown = sorted(set(table) - set(sprites))
-    if unknown:
+    if unknown := sorted(set(table) - set(sprites)):
         raise SystemExit(f"monsters_ai: {path.name}: unknown sprites {unknown}")
     return {k: MH.entry(k, v) for k, v in table.items()}
 
@@ -142,7 +141,7 @@ def sheet_meta(meta: dict, frames: dict[str, Image.Image], names: list[str], fr:
             "frames": fr, "anim": anim, "holds": holds, "lungePx": lunge, "hasRaise": "attack_raise" in frames,
             **anchors(frames["idle"]), **(tip(frames[tip_key]) if tip_key else {}),
             **travel_anchors(frames, names, ranged), "sequence_version": SEQUENCE_VERSION, "page": page,
-            **({"idleOrbit": orbit_of(frames)} if orbit_of(frames) else {})}
+            **({"idleOrbit": orbit_of(frames)} if orbit_of(frames) else {}), **MD.atlas_anchors(meta, frames)}
 
 
 def build(out: Path, scale_table: Path | None = None) -> dict:
@@ -176,11 +175,12 @@ def build(out: Path, scale_table: Path | None = None) -> dict:
     groups = MP.group_order(sorted(sprites), {s for s, v in sprites.items() if v[0].get("size") == "titan"})
     order = [sid for _, ids in groups for sid in ids]
     names_of = {s: MA.frames_for("cast" in sprites[s][1], "attack_raise" in sprites[s][1], orbit_of(sprites[s][1]))
-                for s in order}
+                + MD.extra_frames(sprites[s][1]) for s in order}   # pass MSR: special / charge frames
     items = {sid: [n for n in names_of[sid] if n in sprites[sid][1]] for sid in order}
     tex = {s: MH.hires_sheet(s, {n: sprites[s][1][n] for n in items[s]}, hi[s], "edges" in scales[s]["smooth"]) for s in hi}
     img = (lambda sid, n: tex[sid][n] if sid in tex else sprites[sid][1][n])
-    sizes, placed, linear, act1 = MHP.pack_all(groups, {s: [img(s, n).size for n in items[s]] for s in order}, hi)
+    sizes, placed, linear, act1 = MHP.pack_all(groups, {s: [img(s, n).size for n in items[s]] for s in order}, hi,
+                                               MHP.formation_affinity())
     for w, h in sizes:
         page = C.page_size(w, h)
         if page:

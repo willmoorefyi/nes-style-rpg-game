@@ -1,0 +1,82 @@
+"""sprite_lint's review strips (one PNG per flagged sheet: a row per flagged sequence, frames side by side, labelled,
+flagged frames outlined red for an error and orange for a warning) and its approved-sheet reader (`--sheet DIR`: the
+drawn keys of an approved monster or hero sheet before the atlas build)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+BG, LABEL = (58, 58, 76, 255), (235, 235, 235, 255)
+EDGE = {"error": (230, 40, 40, 255), "warn": (245, 160, 30, 255)}
+LABEL_H = 14
+
+# approved-sheet pose names -> atlas frame names (monster_sheet.py's MSR poses, the hero sheets' battle poses)
+POSE_FRAME = {"idle": "idle", "ready": "idle", "wind": "atk_wind2", "swing": "atk_mid", "attack": "attack",
+              "follow": "atk_follow", "raise": "attack_raise", "hurt": "hurt", "cast": "cast", "special": "special",
+              "charge": "charge", "kneel": "kneel", "down": "kneel"}
+
+
+def write_strip(path: Path, sid: str, frames: dict[str, np.ndarray], sequences: dict[str, list[str]],
+                flags: dict[str, list[dict]]) -> Path | None:
+    rows = [seq for seq, names in sequences.items() if any(n in flags for n in names[1:])]
+    if not rows:
+        rows = [seq for seq in sequences if any(n in flags for n in sequences[seq])][:1]
+    extra = [f for f in flags if not any(f in sequences[r] for r in rows)]
+    lines = [sequences[r] for r in rows] + ([["idle"] + extra] if extra else [])
+    if not lines:
+        return None
+    h, w = next(iter(frames.values())).shape[:2]
+    sc = 3 if h <= 128 else 2
+    cw, ch = w * sc + 4, h * sc + LABEL_H + 4
+    im = Image.new("RGBA", (cw * max(len(x) for x in lines), ch * len(lines) + LABEL_H), BG)
+    d = ImageDraw.Draw(im)
+    d.text((2, 1), sid, fill=LABEL)
+    for r, names in enumerate(lines):
+        for c, name in enumerate(names):
+            x, y = c * cw, LABEL_H + r * ch
+            fr = Image.fromarray(frames[name]).resize((w * sc, h * sc), Image.NEAREST)
+            im.alpha_composite(fr, (x + 2, y + LABEL_H + 2))
+            fl = flags.get(name, [])
+            sev = "error" if any(f["severity"] == "error" for f in fl) else ("warn" if fl else None)
+            tag = name + (" " + ",".join(sorted({f["check"] for f in fl})) if fl else "")
+            d.text((x + 3, y + 1), tag, fill=EDGE[sev] if sev else LABEL)
+            if sev:
+                d.rectangle([x + 1, y + LABEL_H + 1, x + cw - 2, y + ch - 2], outline=EDGE[sev], width=2)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.save(path)
+    return path
+
+
+def read_sheet_dir(d: Path) -> tuple[str, dict[str, np.ndarray], bool]:
+    """(id, {frame: native RGBA}, floating) from an approved sheet directory: every `<sheet>.json` with `grid`,
+    `layout` and `poses` (and a single-cell `kneel.png` / `battle_kneel.png`) next to its PNG."""
+    frames: dict[str, np.ndarray] = {}
+    floating, sid = False, d.name
+    for js in sorted(d.glob("*.json")):
+        meta = json.loads(js.read_text())
+        png = js.with_suffix(".png")
+        if not png.exists() or "grid" not in meta:
+            continue
+        sid = meta.get("character", sid)
+        floating = floating or bool(meta.get("floating"))
+        a = np.asarray(Image.open(png).convert("RGBA"))
+        gw, gh = meta["grid"]
+        poses = meta.get("poses") or (["kneel"] if "kneel" in js.stem else [])
+        cols = (meta.get("layout") or [1, 1])[0]
+        for i, pose in enumerate(poses):
+            name = POSE_FRAME.get(pose)
+            x, y = (i % cols) * gw, (i // cols) * gh
+            if name and name not in frames and y + gh <= a.shape[0] and x + gw <= a.shape[1]:
+                frames[name] = a[y:y + gh, x:x + gw].copy()
+    if "idle" not in frames:
+        raise SystemExit(f"sprite_lint: {d} has no idle / ready cell")
+    h, w = frames["idle"].shape[:2]
+    out = {}
+    for k, v in frames.items():   # pad every cell to the idle's size (bottom-centre), a kneel cell may differ
+        c = np.zeros((max(h, v.shape[0]), max(w, v.shape[1]), 4), np.uint8)
+        c[c.shape[0] - v.shape[0]:, (c.shape[1] - v.shape[1]) // 2:][:v.shape[0], :v.shape[1]] = v
+        out[k] = c[c.shape[0] - h:, (c.shape[1] - w) // 2:][:h, :w] if c.shape[:2] != (h, w) else c
+    return sid, out, floating

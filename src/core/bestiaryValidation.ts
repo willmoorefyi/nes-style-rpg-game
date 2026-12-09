@@ -23,7 +23,8 @@ export const DEFAULT_BESTIARY: BestiaryData = {
     noDescription: 'No description yet',
     sizes: { small: 'Small', large: 'Large', huge: 'Huge', boss: 'Boss', titan: 'Titan' },
     attackKinds: { melee: 'Melee', heavy: 'Melee (heavy)', ranged: 'Ranged' },
-    anim: { attack: 'Attack', heavy: 'Attack (heavy)', ranged: 'Attack (ranged)', hurt: 'Hurt', cast: 'Cast', daze: 'Dazed' },
+    anim: { attack: 'Attack', heavy: 'Attack (heavy)', ranged: 'Attack (ranged)', hurt: 'Hurt', cast: 'Cast',
+      special: 'Special', charge: 'Charge (powering up)', daze: 'Dazed' },
   },
   templates: {
     entry: '{num} {name}', titleCount: '{entry}  {index}/{total}', damage: '{min}-{max}', hits: 'x{hits}',

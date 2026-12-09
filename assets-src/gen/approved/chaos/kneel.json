@@ -1,36 +1,47 @@
 {
   "character": "chaos",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "b56bd409d060002f",
-    "skel": "7a646a8bbeb18116",
-    "ref": "98bfe9bc77bb3b84"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/chaos/msr_2026-12-09.png",
+      "sha256": "791c91f8ec3ec9e7c33a32a2388c4f9ac1c8d5ef192d5940a5923c219966734b",
+      "job": "msr-chaos"
+    },
+    {
+      "file": "user_art/chaos/msr_2026-12-09_b.png",
+      "sha256": "0d7ca42410e07288de4bcc16a328b8b80f6b3accce4d00379f76910c76b8f9c4",
+      "job": "msr-chaos-b"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#chaos",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "9264f37f805ffbc3e592423a292412ce4a1f9ab818cff244ec9648367856736e",
+      "2_layout_guide.png": "28c1115c328734d9546d6b77059b5f883407e4bff1698d3b909b4cd11ec299d9",
+      "prompt.txt": "77a1e37a3271cb1ec41ae8f02cb2637ebc18673f02d92d6477cd94e2d7521c11"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-chaos",
+    "refs": {
+      "1_this_monster.png": "9264f37f805ffbc3e592423a292412ce4a1f9ab818cff244ec9648367856736e",
+      "2_layout_guide.png": "6a824d34cfb540d7deca94a6e954bc90424aff99080fd951b7236ab607edfe00",
+      "prompt.txt": "77c184d4d8adeaac98cafc6c7384861e4f4069b7f191b80c7550acf2a306f064"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
     200,
     200
   ],
   "bottom_row": 192,
   "foot_row": 192,
-  "j0": "FAIL A-hist, A-adj, A-outline",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "874f17056c895721edfbf289"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

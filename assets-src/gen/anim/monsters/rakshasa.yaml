@@ -1,4 +1,5 @@
 sprite: rakshasa
+mode: hybrid   # pass MSR G-A: the joint rig for its sequences, the drawn MSR keys for the new ones (gen/monster_drawn.py)
 # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H): the user-rendered sheet (approved/rakshasa/monster_large.png,
 # backend: user; 128x128 cells, the idle 93 px tall). The old rig is archived as anim/monsters/_retired/rakshasa_v1.yaml.
 # The pirate's recipe: the long robe is the torso with the hip low on it, the arms and claws ride the torso (arm parts

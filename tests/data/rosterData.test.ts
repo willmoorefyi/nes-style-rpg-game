@@ -33,7 +33,7 @@ const EF_B1 = ['gr_imp', 'werewolf', 'ghast', 'shadow', 'gargoyle', 'bloodbones'
   'ogre_chief', 'troll', 'sphinx', 'manticore', 'clay_golem', 'tyrannosaur', 'rhyos', 'iron_golem',
   'stone_golem', 'sea_troll', 'winter_wolf', 'ogre_mage'];   // EF-H batch 3: medusa, earth_medusa, king_mummy, rakshasa, death_knight, chimera left (at 2)
 /** int-ef2 (user ruling 2026-11-24, "grow the tougher enemies"): the B1 sheets off 2.5 (efSizes.test.ts pins the heights). */
-const EF_GROW: Record<string, number> = { stone_golem: 2.8, iron_golem: 3.3, sea_troll: 2.7 };
+const EF_GROW: Record<string, number> = { stone_golem: 2.5, iron_golem: 2.7, sea_troll: 2.5 };   // pass MSR re-baseline (efSizes.test.ts): the redrawn golems and trolls
 /** EF-H 2026-12-02 (int-ef2's rule, open for the user's veto): the red piranha (Gemini, small) grown to 2.5 so the
  *  user-rendered piranha (051, at 2) reads as its smaller silver kin. */
 const EF_KIN: Record<string, number> = { red_piranha: 2.5 };

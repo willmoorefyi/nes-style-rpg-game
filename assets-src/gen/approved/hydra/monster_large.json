@@ -1,27 +1,84 @@
 {
   "character": "hydra",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1235,
-  "cache_key": "450972cd56b9aea27ba29598",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/hydra/msr_2026-12-09.png",
+      "sha256": "3b299abf31cbd5aaab6e83d5a4b1c50cfdc4ec56fd092220eb6eee3f433d2edc",
+      "job": "msr-hydra"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#hydra",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-hydra",
+    "refs": {
+      "1_this_monster.png": "ce50b451cfcad918d17ff7f6881d3fcc97d34ba3fa179d7bd0fcbea1c32128c6",
+      "2_layout_guide.png": "b7a17a9ac3074d886ebbe28a2f22b1caf61fa9f3a0f24dccc9d95ea972c6ae66",
+      "prompt.txt": "632255b2e087cf5b373739cf7e65ae477a7d332a05b2da31a973f53bd5daf343"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    128,
+    138,
     128
   ],
   "bottom_row": 122,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
   "flip_frames": [],
-  "note": "ROSTER_LOG R172"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.4531,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 105,
+      "wind": 107,
+      "attack": 81,
+      "charge": 84,
+      "hurt": 104,
+      "kneel": 86
+    },
+    "anchors": [
+      48.7,
+      42.77,
+      48.07,
+      30.86,
+      48.03,
+      52.72
+    ],
+    "anchor_x": 54.7,
+    "palette_de": 4.24,
+    "pieces": {
+      "msr-hydra": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

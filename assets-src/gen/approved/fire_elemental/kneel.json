@@ -1,36 +1,37 @@
 {
   "character": "fire_elemental",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "5a2bcef086442d31",
-    "skel": "cbaa4638ccbfe3ec",
-    "ref": "905d45506b8858a1"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/fire_elemental/msr_2026-12-09.png",
+      "sha256": "3841c7bd618f0304a9f80ce3d4dd1bd605f127b1b35dc79ca780fe41b4711932",
+      "job": "msr-fire-elemental"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#fire_elemental",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-fire-elemental",
+    "refs": {
+      "1_this_monster.png": "8bf52f21637a97a0efb6d39c9cb373cacbc897d82a409c9c36241a08f602bcd6",
+      "2_layout_guide.png": "42ec99af9e51153792f5014c4973b7a07198fde624cceda0e974751aa554d48a",
+      "prompt.txt": "e9175d46a5d76f1c358aae7650860b3d511f4c6e003f884963454973d8ce5d61"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
     128,
     128
   ],
   "bottom_row": 122,
   "foot_row": 122,
-  "j0": "FAIL A-hist, A-outline, K-ground",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "45bed1abbcf3f0c783cfe21e"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

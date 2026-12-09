@@ -1,36 +1,37 @@
 {
   "character": "basilisk",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "eb429c0d697a3b1a",
-    "skel": "1e240892a05fa59c",
-    "ref": "b14220c7bb85aac4"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/basilisk/msr_2026-12-09.png",
+      "sha256": "c87363de4b7d7a5cf6e567d29c4a82484fb44275993df2c4cb0fc0d214e21aa4",
+      "job": "msr-basilisk"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#basilisk",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-basilisk",
+    "refs": {
+      "1_this_monster.png": "22cd25578f8c89529518e5afb4073dd79b076b01fefcb683f0d8e09811be9562",
+      "2_layout_guide.png": "71914e8d89c8a218fd47063779e4e5cc4ccd64e4a7835f1497350ce29b39fb8d",
+      "prompt.txt": "db3473fac0f0204e07f5409ffdeb80f5e9ab41fa794c08b21909c390f758f1f2"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    106,
+    120,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "j0": "FAIL A-hist, A-outline",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "3290c3e330e293c40c69ee9f"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

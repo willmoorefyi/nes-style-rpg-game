@@ -1,4 +1,5 @@
 sprite: death_knight
+mode: hybrid   # pass MSR G-A: the joint rig for its sequences, the drawn MSR keys for the new ones (gen/monster_drawn.py)
 # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H): the user-rendered sheet (approved/death_knight/monster_large.png,
 # backend: user; 128x128 cells, the idle 98 px tall). The old rig is archived as anim/monsters/_retired/death_knight_v1.yaml.
 # The black_knight's recipe: the plate torso with the hip at the faulds, the arms, the sword and the cloak ride the

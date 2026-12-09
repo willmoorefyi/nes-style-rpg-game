@@ -73,7 +73,7 @@ def mark(sprite: str, k: int | None = None, out: Path = OUT) -> Path:
     sid, meta, kfs = next(e for e in MA.load_entries() if e[0] == sprite)
     cfg = MA.load_rig(sprite)
     k = k or (8 if kfs["idle"].width <= 84 else 4)
-    rig = R.Rig(cfg, kfs["idle"].size) if cfg else None
+    rig = R.Rig(cfg, kfs["idle"].size) if cfg and cfg.get("mode") != "drawn" else None   # MSR drawn: no joints
     tiles = []
     for name, im in kfs.items():
         z = _zoom(_on(im), k)
@@ -173,7 +173,8 @@ def review(sprite: str, out: Path = OUT) -> dict:
 def roughness(gen: dict[str, dict], kfs: dict[str, Image.Image]) -> dict[str, float]:
     """F6 (report only): edge roughness of each generated frame minus its source keyframe's (per 100 edge px)."""
     from gen import anim_efix as E
-    return {n: round(E.roughness(f["img"]) - E.roughness(np.asarray(kfs[f["src"]])), 2) for n, f in gen.items()}
+    src = lambda n: np.asarray(kfs[n]) if n in kfs else gen[n]["img"]   # MSR: a drawn frame's source may be drawn
+    return {n: round(E.roughness(f["img"]) - E.roughness(src(f["src"])), 2) for n, f in gen.items()}
 
 
 def stage(sprite: str, frames: list[Image.Image], bottom: int, out: Path) -> None:
@@ -230,6 +231,12 @@ def main(argv: list[str]) -> int:
             fails = [f"{sid} {k}: {e}" for k, v in rep.items() for e in v]
             bad += bool(fails)
             al = MA.aliased(sid, cfg)[0]                  # FW-Q: a partial rig names its aliased sequence
+            from gen import monster_drawn as MD           # pass MSR: `OK (drawn)` / `OK (hybrid)`, with any fallback
+            md = MD.mode(cfg)
+            if md and not fails:
+                alias = MD.aliases(MA.generate(sid, cfg, kfs, meta))
+                print(f"{sid}: OK ({md}{f'; alias: {alias}' if alias else ''}; {len(rep)} checks groups)")
+                continue
             print("\n".join(fails) if fails else f"{sid}: OK (aliased: {al[0]}; {len(rep)} checks groups)" if al
                   else f"{sid}: OK ({len(rep)} checks groups)")
     if rough:

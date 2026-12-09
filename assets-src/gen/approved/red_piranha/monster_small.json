@@ -1,27 +1,80 @@
 {
   "character": "red_piranha",
   "sheet": "monster_small",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1236,
-  "cache_key": "19a3bccfa97e214bd940ce6a",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/red_piranha/msr_2026-12-09.png",
+      "sha256": "cac51c81ebe73572be472c1bcd5782dc5de786fee68f30b9b7f8e106886cc6c6",
+      "job": "msr-red-piranha"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#red_piranha",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-red-piranha",
+    "refs": {
+      "1_this_monster.png": "5c81cda5dd03627a3667bae11d332a7123772cd04300e3694d74d48ffbfea188",
+      "2_layout_guide.png": "296e65a3dacdb49d268e40fbf8e91d323d797eb8d4f88dbca54c9afb923dce41",
+      "prompt.txt": "ff8f2b084d775aad4ec1f602cf547f7cd60d0aaa4d8cd3a03e8241bf88826a8f"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    88,
+    110,
     80
   ],
   "bottom_row": 76,
   "layout": [
-    3,
+    4,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "small",
   "floating": true,
   "flip_frames": [],
-  "note": "pass R fix 2: FW-C re-cut of R282, 0 images"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 5.5152,
+    "k_why": "guide scale (idle within 10 % of the parent's)",
+    "native_heights": {
+      "idle": 48,
+      "wind": 52,
+      "attack": 50,
+      "hurt": 50,
+      "kneel": 44
+    },
+    "anchors": [
+      43.9,
+      58.6,
+      55.81,
+      28.97,
+      48.2
+    ],
+    "anchor_x": 59.9,
+    "palette_de": 4.72,
+    "pieces": {
+      "msr-red-piranha": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 1,
+        "outside": []
+      }
+    }
+  }
 }

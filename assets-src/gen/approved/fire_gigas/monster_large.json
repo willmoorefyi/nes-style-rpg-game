@@ -1,27 +1,85 @@
 {
   "character": "fire_gigas",
   "sheet": "monster_large",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1234,
-  "cache_key": "cb4f6871a10213abfc146261",
-  "approved": "2026-11-15",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/fire_gigas/msr_2026-12-09.png",
+      "sha256": "0f5fbf912f01de4cfb0fcc023a10345990a14021b8d919cb2856fc6f0d6b0ab9",
+      "job": "msr-fire-gigas-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#fire_gigas",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-fire-gigas",
+    "refs": {
+      "1_this_monster.png": "993cae5e0023b75d1f742b733aaa4e31ca2f9d4e3e9643b53004fb1e61b62f15",
+      "2_layout_guide.png": "b2592e2313b80f7756e678a1be822536fe9406b16124c10b5279a256d622012c",
+      "prompt.txt": "26dbfaa29bc599b784c3599fe3bf0830da0acf0dde3910984434c44f67090212"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
     128,
-    128
+    200
   ],
-  "bottom_row": 122,
+  "bottom_row": 192,
   "layout": [
-    3,
+    5,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "large",
   "floating": false,
   "flip_frames": [],
-  "note": "ROSTER_LOG R187"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "charge"
+  ],
+  "frame": "tall",
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 3.2787,
+    "k_why": "match_height (idle 104.3 px at the guide scale, parent 122)",
+    "native_heights": {
+      "idle": 111,
+      "wind": 127,
+      "attack": 108,
+      "charge": 85,
+      "hurt": 100,
+      "kneel": 88
+    },
+    "anchors": [
+      32.21,
+      38.62,
+      44.26,
+      29.35,
+      48.96,
+      48.0
+    ],
+    "anchor_x": 53.21,
+    "palette_de": 4.19,
+    "pieces": {
+      "msr-fire-gigas-fix1": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

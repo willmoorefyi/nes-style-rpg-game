@@ -1,0 +1,113 @@
+{
+  "character": "warmech",
+  "sheet": "monster_boss",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/warmech/msr_2026-12-09.png",
+      "sha256": "1343e3fd66f9a83fd85438344d6cb2f383709ff9aa671622f52d23a036eee7de",
+      "job": "msr-warmech"
+    },
+    {
+      "file": "user_art/warmech/msr_2026-12-09_b.png",
+      "sha256": "273431a1cf51757449695e305e81a3e269d1055300f96805ff4e0ac1ad0e216d",
+      "job": "msr-warmech-b"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#warmech",
+  "provenance": {
+    "b_refs": {
+      "1_this_monster.png": "2528c09878f5bb423f6ab6d8c2844c820a16e89f74f836a42bb867a27dd125b3",
+      "2_layout_guide.png": "371a549a341313df7c6f3b01376915b473eccff30523b8210a2dd2188c8dc5a9",
+      "prompt.txt": "950e03ce5f9a9827ba1529776be2827cf33e0f7d597e8c3da1fd9867e9cc8e4e"
+    },
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-warmech",
+    "refs": {
+      "1_this_monster.png": "2528c09878f5bb423f6ab6d8c2844c820a16e89f74f836a42bb867a27dd125b3",
+      "2_layout_guide.png": "ff2e5b892db494bf974622774b8cbcbbad2e879986893d6856ffd01f5650da7e",
+      "prompt.txt": "5f1f6a550b95613eb130468163076c2ff180be68d36c20bdde066e77f240963c"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    232,
+    200
+  ],
+  "bottom_row": 192,
+  "layout": [
+    8,
+    1
+  ],
+  "size": "boss",
+  "floating": false,
+  "flip_frames": [],
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "swing",
+    "follow",
+    "special",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 2.1858,
+    "k_why": "match_height (idle 162.9 px at the guide scale, parent 183)",
+    "native_heights": {
+      "idle": 165,
+      "wind": 184,
+      "swing": 167,
+      "attack": 119,
+      "follow": 158,
+      "special": 185,
+      "charge": 137,
+      "hurt": 140,
+      "kneel": 134
+    },
+    "anchors": [
+      72.84,
+      73.8,
+      103.32,
+      76.68,
+      81.22,
+      78.5,
+      81.87,
+      82.4,
+      72.0
+    ],
+    "anchor_x": 103.84,
+    "palette_de": 4.82,
+    "pieces": {
+      "msr-warmech": {
+        "pieces": {
+          "ATTACK": 1,
+          "FOLLOW": 1,
+          "IDLE": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      },
+      "msr-warmech-b": {
+        "pieces": {
+          "CHARGE": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
+}

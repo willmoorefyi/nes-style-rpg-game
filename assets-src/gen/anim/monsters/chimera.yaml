@@ -1,4 +1,5 @@
 sprite: chimera
+mode: hybrid   # pass MSR G-A: the joint rig for its sequences, the drawn MSR keys for the new ones (gen/monster_drawn.py)
 # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H amendment A): the user-rendered sheet (approved/chimera/
 # monster_large.png, backend: user, the tall frame: 208x200 cells, feet row 192, the idle 122 rows), with exactly three
 # heads in every pose, so no FW-Q alias any more. The old rig is archived as anim/monsters/_retired/chimera_v1.yaml.

@@ -1,34 +1,37 @@
 {
   "character": "weretiger",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "4c4b678a80d21471",
-    "skel": "31f7e58587088880",
-    "ref": "219ab41633797eb9"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/weretiger/msr_2026-12-09.png",
+      "sha256": "6150e8404a1c227b1f4d285798c48644b35cedbe790baa75f208555f7765cd72",
+      "job": "msr-weretiger"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#weretiger",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-weretiger",
+    "refs": {
+      "1_this_monster.png": "6472ec5b6950e83112a9125a4239a91fa49545832ba69a2b0acc05672a74deff",
+      "2_layout_guide.png": "a938594f9d9e08a9c3e4be5c654af85299005f21bef30a1f5199d298259ce4dc",
+      "prompt.txt": "e44ac116bd9a78fe179086f1b0cd1caa35d016296c47afbf2a32a7ce1635a61b"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    80,
+    82,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "0cee86bd5b0d1ea790543340"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

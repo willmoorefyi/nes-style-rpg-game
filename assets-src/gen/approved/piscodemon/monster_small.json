@@ -1,27 +1,92 @@
 {
   "character": "piscodemon",
   "sheet": "monster_small",
-  "backend": "gemini",
-  "model": "gemini-3.1-flash-lite-image",
-  "seed": 1236,
-  "cache_key": "0ce22ed29368387b4c8a8675",
-  "approved": "2026-11-16",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/piscodemon/msr_2026-12-09.png",
+      "sha256": "7a501e7a7f3fb59b783c234a251ad4b2a2dbc61f8113981b59e44d1483cb31f2",
+      "job": "msr-piscodemon"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#piscodemon",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-piscodemon",
+    "refs": {
+      "1_this_monster.png": "30ad1e1315f42fd55c69075534066b5f5ff75009d9d7b2058337c72cfea16d18",
+      "2_layout_guide.png": "f50f831f6f65b1abdc1a179cec845538b7c20b378e3f0b1f687482f6ca76d934",
+      "prompt.txt": "46012a9f7531a3f8b43b6c3d12aa82984ffb353d2908223919d563549aa92844"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    82,
+    98,
     80
   ],
   "bottom_row": 76,
   "layout": [
-    3,
+    7,
     1
-  ],
-  "poses": [
-    "idle",
-    "attack",
-    "hurt"
   ],
   "size": "small",
   "floating": false,
   "flip_frames": [],
-  "note": "V8 F2 attempt 2 (seed 1236): R323"
+  "poses": [
+    "idle",
+    "attack",
+    "hurt",
+    "wind",
+    "swing",
+    "follow",
+    "charge"
+  ],
+  "route": "MSR G-R: ChatGPT render via Drive, imported by monster_sheet.py (house palette, no AI call)",
+  "cut": {
+    "k": 4.2009,
+    "k_why": "match_height (idle 63.0 px at the guide scale, parent 73)",
+    "native_heights": {
+      "idle": 67,
+      "wind": 70,
+      "swing": 66,
+      "attack": 59,
+      "follow": 61,
+      "charge": 58,
+      "hurt": 67,
+      "kneel": 60
+    },
+    "anchors": [
+      19.52,
+      22.36,
+      33.04,
+      25.27,
+      18.94,
+      23.98,
+      26.85,
+      22.85
+    ],
+    "anchor_x": 34.52,
+    "palette_de": 3.64,
+    "pieces": {
+      "msr-piscodemon": {
+        "pieces": {
+          "ATTACK": 1,
+          "CHARGE": 1,
+          "FOLLOW": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SWING": 1,
+          "WIND": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
 }

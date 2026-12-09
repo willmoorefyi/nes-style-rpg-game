@@ -1,0 +1,65 @@
+{
+  "character": "vampire_lord",
+  "sheet": "msr_keys",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "add",
+  "sources": [
+    {
+      "file": "user_art/vampire_lord/msr_2026-12-09.png",
+      "sha256": "354e98f4fcfba0ca62645e6816157659dab4cf3f8d1be2345b509d2aece6a8de",
+      "job": "msr-vampire-lord-fix1"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#vampire_lord",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-vampire-lord",
+    "refs": {
+      "1_this_monster.png": "a2b29ee548a034d1810c6b4fa0fa3a6754dcd1f72da4ee469f011d7d40684117",
+      "2_layout_guide.png": "e120f4e0e14195864700619bf9a8ff01debf456790e91055831d5f1233e5fb68",
+      "prompt.txt": "81f01bd3569638626b18ffae3e863da9bc934a834153f51cf8eb49d50b3faa5d"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    132,
+    128
+  ],
+  "bottom_row": 122,
+  "layout": [
+    2,
+    1
+  ],
+  "poses": [
+    "cast",
+    "special"
+  ],
+  "route": "MSR G-A: new keys drawn to match the approved EF-H sheet",
+  "cut": {
+    "k": 3.4505,
+    "k_why": "G-A: the keep idle at the approved idle's height",
+    "native_heights": {
+      "cast": 92,
+      "special": 79
+    },
+    "palette_de": 0.0,
+    "pieces": {
+      "msr-vampire-lord-fix1": {
+        "pieces": {
+          "ATTACK": 1,
+          "CAST": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
+}

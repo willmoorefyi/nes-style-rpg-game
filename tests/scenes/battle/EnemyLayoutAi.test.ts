@@ -108,7 +108,7 @@ describe('formationFits (T4c)', () => {
 /** Opaque packing (docs/ROSTER_FIX_PLAN.md defect 2): boxes from the real atlas (cell and FW-A `homeX`). */
 /** V4: the play-test crowd's shown screen scales (sheet scale x factor), measured: the 3 tier-H sheets at pass 3
  *  (factor 2/3 of scale 3), the 6 tier-L at factor 1, every one at 2 screen px per art px. */
-const CROWD_SHOWN = [2, 2, 2, 2, 2, 2, 2, 2, 2];
+const CROWD_SHOWN = [2, 2, 2, 2, 2, 2, 2, 2];   // MSR: eight (shark dropped)
 /** V4: nine bigeyes, measured: pass 3 (factor 2/3), 2 screen px per art px. */
 const BIGEYES_NINE = 2;
 describe('large crowds pack by their home art (defect 2)', () => {
@@ -142,7 +142,9 @@ describe('large crowds pack by their home art (defect 2)', () => {
     // V8: the regenerated crazy_horse (home art 126 art px) no longer fits this crowd at a whole scale (the sandbox refuses
     // it, F8); the crowd keeps its shape with nightmare in that slot. int-ef1: EF-C's ogre club tip widens its home art
     // 7 px and, beside EF-B's 2.5 troll / ogre_chief / anaconda, the nine no longer fit; wyvern takes the ogre's slot
-    const crowd = ['wyvern', 'troll', 'dragon', 'nightmare', 'gigas_worm', 'ogre_chief', 'shark', 'anaconda', 'minotaur'];
+    // MSR (docs/MONSTER_REGEN_PLAN.md L16): the redrawn sheets' wider home art no longer lets the nine fit (no single
+    // tier-L swap does); the crowd drops shark and keeps eight, dragon and minotaur its tier-H pair
+    const crowd = ['wyvern', 'troll', 'dragon', 'nightmare', 'gigas_worm', 'ogre_chief', 'anaconda', 'minotaur'];
     const out = packed(crowd);
     const shown = out.map((b, i) => sheetScale(crowd[i]) * b.scaleFactor);
     expect(shown, 'measured at V4').toEqual(CROWD_SHOWN);
@@ -172,7 +174,7 @@ describe('large crowds pack by their home art (defect 2)', () => {
     // at 2, the user's renders) join: 27
     // pass CS: the Deserter Mate (the buccaneer's variant at the tier scale 2.4, laid out as `huge`) stays out, as the
     // 2.5 larges do (the filter is the tier rule, isTierScale): 27
-    expect(s.length).toBe(27);
+    expect(s.length).toBe(26);   // MSR (L16): the redrawn sheets re-measured: 26
     for (const sheet of s) {
       const id = enemyData.find((e) => e.size === 'large' && monsterSpriteKey(e) === sheet)!.id;
       expect(packed(Array(9).fill(id)).every((b) => b.scaleFactor === 1), sheet).toBe(true);
@@ -225,7 +227,7 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
       .toEqual(['boss', 'titan', 'titan']);
     for (const id of ['hollow_seraph', 'hollow_seraph_2']) {
       expect(enemyData.find((e) => e.id === id)!.size, id).toBe('boss');
-      expect([layoutInput(id).size, layoutInput(id).scale, layoutInput(id).oy0], id).toEqual(['boss', 3, 129]);
+      expect([layoutInput(id).size, layoutInput(id).scale, layoutInput(id).oy0], id).toEqual(['boss', 3, 141]);   // MSR: the redrawn seraph's idle top, 129 -> 141
     }
     // EF-B adds 2.5 sheets and explicit scale-2 entries (smoothed sheets); the scale-3 set is unchanged
     const scaled = Object.keys(atlas.sheets).filter((s) => atlas.sheets[s].scale === 3).sort();
@@ -233,12 +235,14 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
     // EF-H amendment A: fire_hydra (the user's render in the tall frame, 222 x 200 cell) stays data `huge` at scale 2,
     // so its layout class stays `huge`; box 448 x 400 (cell 224 x 200)
     const fh = layoutInput('fire_hydra');
-    expect([fh.size, fh.scale, fh.w, fh.h]).toEqual(['huge', 2, 448, 400]);
+    expect([fh.size, fh.scale, fh.w, fh.h]).toEqual(['huge', 2, 448, 284]);   // MSR: the redraw fits a 142-row cell (was the 200-row tall frame)
     expect(layoutSizeOf('huge', 2)).toBe('huge');
     // EF-H batch 3: blue_dragon, green_dragon, dragon_zombie and evil_eye too (200-row cells at scale 2: 400 px boxes)
     for (const id of ['blue_dragon', 'green_dragon', 'white_dragon', 'dragon_zombie', 'evil_eye']) {
       const b = layoutInput(id);
-      expect([b.size, b.scale, b.h], id).toEqual(['huge', 2, 400]);
+      // pass MSR L10 / L23: the three dragons' G-A sheets are cropped to their art (152 / 161 / 154 rows)
+      const h: Record<string, number> = { blue_dragon: 304, green_dragon: 322, white_dragon: 308 };
+      expect([b.size, b.scale, b.h], id).toEqual(['huge', 2, h[id] ?? 400]);
     }
   });
   const whole = (v: number) => Math.abs(v - Math.round(v)) < 1e-9;
@@ -250,15 +254,16 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
   it('the 16 tier-H fixtures exist in the atlas at 128-144 px cells (384-432 px boxes at scale 3)', () => {
     for (const id of TIER_H) {
       const b = rescaled(id);
-      expect(b.h, id).toBe(384);
-      expect(b.w, id).toBeGreaterThanOrEqual(384);
-      expect(b.w, id).toBeLessThanOrEqual(432);
+      // MSR L23: ice_gigas's redraw is cut from the tall frame to its art: a 130-row cell, 390 px at scale 3
+      expect(b.h, id).toBe(id === 'ice_gigas' ? 390 : id === 'fire_gigas' ? 402 : 384);   // msr-fix L26: fire_gigas cropped from the tall frame to 134 rows
+      expect(b.w, id).toBeGreaterThanOrEqual(id === 'fire_gigas' ? 369 : 384);   // msr-fix L26: the cropped fire gigas is 123 px wide
+      expect(b.w, id).toBeLessThanOrEqual(510);   // msr-fix L26: the level white shark's 170-px cells (MSR L16: air_elemental 486)
     }
   });
 
   it('every box of every real formation (golden and rescaled) and of 1,000 seeded random formations has a whole screen scale', () => {
     const TIER = new Set(Object.values(atlas.sheets).map((v) => v.scale ?? atlas.scale).filter((v) => !Number.isInteger(v)));
-    expect([...TIER].sort()).toEqual([2.4, 2.5, 2.7, 2.8, 2.9, 2.95, 3.3, 3.5]);   // pass CS: the site-boss variants at 2.4 / 2.95; CS-2: the Gloam Gaoler at 3.5; CS-3: the Deep Delver at 2.9
+    expect([...TIER].sort()).toEqual([2.4, 2.5, 2.7, 2.9, 2.95, 3.25, 3.5]);   // msr-fix L26: cinderheart 3.25 (int-msr L25: 3.4); MSR (L16): stone_golem 2.5, iron_golem 2.7 (2.8 and 3.3 gone);   // pass CS: the site-boss variants at 2.4 / 2.95; CS-2: the Gloam Gaoler at 3.5; CS-3: the Deep Delver at 2.9
     const golden = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '__golden__/layout_f1.json'), 'utf-8')) as
       { cases: { enemies: string[]; inputs: EnemyBoxInput[] }[] };
     const formations: EnemyBoxInput[][] = golden.cases.flatMap((c) => [c.inputs, c.enemies.map(rescaled)]);
@@ -278,10 +283,13 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
     expect(boxes).toBeGreaterThan(4000);
   });
 
-  it('3 tier-H sheets lay out side by side at factor 1 (3 x 384 + 2 x 24 = 1200 <= 1260)', () => {
-    const out = check([rescaled('shark'), rescaled('minotaur'), rescaled('hydra')]);
+  // MSR (L16): the redrawn shark and hydra are 414 px wide (shark + minotaur + hydra 1272 > 1260 as full boxes); the
+  // trio is now minotaur 396 + fire_elemental 384 + deepeyes 384 = 1164 + 48 = 1212
+  it('3 tier-H sheets lay out side by side at factor 1 (396 + 2 x 384 + 2 x 24 = 1212 <= 1260)', () => {
+    const trio = ['minotaur', 'fire_elemental', 'deepeyes'].map(rescaled);
+    const out = check(trio);
     expect(out.map((b) => b.scaleFactor)).toEqual([1, 1, 1]);
-    expect(formationFits([rescaled('shark'), rescaled('minotaur'), rescaled('hydra')])).toBe(true);
+    expect(formationFits(trio)).toBe(true);
   });
 
   it('3 green_dragons (432 px cells) fit at factor 1 only by opaque packing', () => {
@@ -294,13 +302,18 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
     // V8: the regenerated crazy_horse (home art 126 art px) no longer fits this crowd at a whole scale (the sandbox refuses
     // it, F8); the crowd keeps its shape with nightmare in that slot. int-ef1: EF-C's ogre club tip widens its home art
     // 7 px and, beside EF-B's 2.5 troll / ogre_chief / anaconda, the nine no longer fit; wyvern takes the ogre's slot
-    const crowd = ['wyvern', 'troll', 'dragon', 'nightmare', 'gigas_worm', 'ogre_chief', 'shark', 'anaconda', 'minotaur'];
+    // MSR (docs/MONSTER_REGEN_PLAN.md L16): the redrawn sheets' wider home art no longer lets the nine fit (no single
+    // tier-L swap does); the crowd drops shark and keeps eight, dragon and minotaur its tier-H pair
+    const crowd = ['wyvern', 'troll', 'dragon', 'nightmare', 'gigas_worm', 'ogre_chief', 'anaconda', 'minotaur'];
     const inputs = crowd.map(rescaled);
     expect(screenScales(inputs).every(whole)).toBe(true);
     expect(formationFits(inputs)).toBe(true);
     const large = crowd.filter((id) => !TIER_H.includes(id));
     expect(large).toHaveLength(6);
-    expect(check(large.map(rescaled)).every((b) => b.scaleFactor === 1)).toBe(true);
+    // MSR: the redrawn cells overlap as full boxes; their opaque packing is pinned by the crowd test above
+    const six = large.map(rescaled);
+    expect(computeEnemyLayoutAi(six).every((b) => b.scaleFactor === 1)).toBe(true);
+    expect(formationFits(six)).toBe(true);
   });
 
   it('pass 3: a tier-H mix that overflows full size shows the scale-3 boxes at screen scale 2, the rest at full size', () => {

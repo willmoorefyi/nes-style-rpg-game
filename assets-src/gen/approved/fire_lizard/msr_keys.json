@@ -1,0 +1,62 @@
+{
+  "character": "fire_lizard",
+  "sheet": "msr_keys",
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "add",
+  "sources": [
+    {
+      "file": "user_art/fire_lizard/msr_2026-12-09.png",
+      "sha256": "3a6667c33b48880204fe75228691e7ad9447deb326234221ef849832745ae0cd",
+      "job": "msr-fire-lizard"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#fire_lizard",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-fire-lizard",
+    "refs": {
+      "1_this_monster.png": "6e3814b54706aa33400229634babb593ad828a5130b31c563b11080a341f0409",
+      "2_layout_guide.png": "d6ae990f33a2984263cb6e52b00a79daeb508d79be1ccfda4752a8ff2219fcd8",
+      "prompt.txt": "f8e2316482c5a3949cf77926d177231505dbf3e4089900f114fbc4a4f835c1f3"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
+  },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
+  "grid": [
+    224,
+    128
+  ],
+  "bottom_row": 122,
+  "layout": [
+    1,
+    1
+  ],
+  "poses": [
+    "special"
+  ],
+  "route": "MSR G-A: new keys drawn to match the approved EF-H sheet",
+  "cut": {
+    "k": 2.1596,
+    "k_why": "G-A: the keep idle at the approved idle's height",
+    "native_heights": {
+      "special": 98
+    },
+    "palette_de": 0.0,
+    "pieces": {
+      "msr-fire-lizard": {
+        "pieces": {
+          "ATTACK": 1,
+          "HURT": 1,
+          "IDLE": 1,
+          "KNEEL": 1,
+          "SPECIAL": 1
+        },
+        "specks": 0,
+        "outside": []
+      }
+    }
+  }
+}

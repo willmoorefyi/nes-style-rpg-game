@@ -1,36 +1,37 @@
 {
   "character": "black_widow",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "ff156664c97599d0",
-    "skel": "8d4d6247a086bf66",
-    "ref": "0ac6d089ccc11e9e"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/black_widow/msr_2026-12-09.png",
+      "sha256": "aa47c1e374803bb00b4f83e4618e56b542808030a943b270350f8328c8c521e7",
+      "job": "msr-black-widow"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#black_widow",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-black-widow",
+    "refs": {
+      "1_this_monster.png": "6ba67d4e9d2cb1a07b8b70aa7d7a620fcfbbaa550f59d4fea4e86f8eb7202efa",
+      "2_layout_guide.png": "e423368dc5d0d6fc52a6bff4dc7fa7c3e70a995b3bdefe09a8ff2c45030e8008",
+      "prompt.txt": "5b7a37ae34247bba38168c0f6267b6680c984ec41be434bcbf9dc3ae87ffd8b9"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    100,
+    116,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "j0": "FAIL A-adj, A-outline",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "8895a2ab17837391105e3017"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

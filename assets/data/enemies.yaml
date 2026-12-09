@@ -2916,6 +2916,7 @@
   goldReward: 3000
   sprite: death_knight
   attack: melee
+  attackAnim: heavy   # msr-fix (user feedback 2026-12-10): he raises his sword overhead to strike (a RAISE key)
   size: large
 - id: earth_medusa
   name: Earth Medusa

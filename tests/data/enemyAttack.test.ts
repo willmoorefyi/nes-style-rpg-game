@@ -25,9 +25,9 @@ describe('enemy attack kinds', () => {
     for (const e of ranged) expect(fx.attacks?.[e.attackEffect ?? ''], e.id).toBeDefined();
   });
 
-  it('the heavy attack: Garland, the lich and the roster bosses with a raise (ROSTER_PLAN 7.2), all melee (FB-4)', () => {
+  it('the heavy attack: Garland, the lich and the roster bosses with a raise (ROSTER_PLAN 7.2) and the death knight (msr-fix, user 2026-12-10), all melee (FB-4)', () => {
     const heavy = enemies.filter((e) => e.attackAnim === 'heavy');
-    expect(heavy.map((e) => e.id).sort()).toEqual(['chaos', 'garland', 'hollow_seraph', 'hollow_seraph_2', 'lich', 'lich_2']);
+    expect(heavy.map((e) => e.id).sort()).toEqual(['chaos', 'death_knight', 'garland', 'hollow_seraph', 'hollow_seraph_2', 'lich', 'lich_2']);
     expect(heavy.every((e) => e.attack === 'melee')).toBe(true);
   });
 

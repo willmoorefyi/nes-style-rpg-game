@@ -1,36 +1,37 @@
 {
   "character": "horned_devil",
   "sheet": "kneel",
-  "arm": "g",
-  "seed": 1234,
-  "try": 1,
-  "guide_sha": {
-    "sil": "fdfbbbf9ee369705",
-    "skel": "8bb816ed35edf0d6",
-    "ref": "2ad566b42fcaccae"
+  "backend": "user",
+  "tool": "assets-src/gen/monster_sheet.py",
+  "msr": true,
+  "mode": "redraw",
+  "sources": [
+    {
+      "file": "user_art/horned_devil/msr_2026-12-09.png",
+      "sha256": "1d5526119e877d7eb6c69338c0c5d2f5139ef7e5f4c41c386cfee30013f4b0cb",
+      "job": "msr-horned-devil"
+    }
+  ],
+  "recipe": "monster_sheet.yaml#horned_devil",
+  "provenance": {
+    "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-horned-devil",
+    "refs": {
+      "1_this_monster.png": "fd8a8212d8a574b4d12054919d797d2b60a67c96a04239932b016db138182cf4",
+      "2_layout_guide.png": "41b69247352ab85d45a00e4cf109fd974c4bfad4b15458808930a00c93e9d8da",
+      "prompt.txt": "0c68b95db045185722affc31118e47c8d96aad6510aa21979f4babeba6676fef"
+    },
+    "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
+  "rendered": "2026-12-09",
+  "author": "user (ChatGPT via the Drive pipeline)",
+  "approved": "2026-12-09",
   "grid": [
-    84,
+    104,
     80
   ],
   "bottom_row": 76,
   "foot_row": 76,
-  "j0": "FAIL A-hist, A-adj",
-  "user_review": "orchestrator batch review 2026-11-17 (user rule: regenerate only serious flaws; J0 advisory)",
-  "models": [
-    "gemini-nano-banana-2.1"
-  ],
-  "gemini_cache_keys": [
-    "0735d3c081674f2a9c4e1464"
-  ],
-  "refs": [
-    "idle",
-    "pose"
-  ],
   "settings": {
-    "model": "gemini-nano-banana-2.1",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
-  },
-  "approved": "2026-11-17"
+    "route": "MSR: the render's KNEEL key in the idle's cell (monster_sheet.py)"
+  }
 }

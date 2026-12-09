@@ -185,6 +185,9 @@ def user_check(meta: dict) -> str | None:
     if meta.get("vehicle"):                              # the ship's end views (gen/vehicle_user.py)
         from gen import vehicle_user as VU
         return VU.check(meta)
+    if meta.get("tool") == "assets-src/gen/monster_sheet.py":   # pass MSR: an N-key monster sheet, kneel or msr_keys
+        from gen import monster_sheet as MS
+        return MS.check(meta)
     if meta.get("tool") == "assets-src/gen/hero_user.py":   # pass CB: a user-rendered hero class sheet
         from gen import hero_user as HU
         return HU.check(meta)
