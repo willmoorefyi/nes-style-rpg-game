@@ -1,0 +1,236 @@
+"""The CS-3 art pack's offline cutter (docs/CLASSIC_SITES_PLAN.md 9.4, pack `cs3`; brief and verdicts
+`~/temp/ff-game/cs3_art_pack/README.md`, `RESULTS.md`; the user's ChatGPT renders, 2026-12-08).
+
+  python3 -I assets-src/gen/cs3_art_cut.py             # build gen/approved/town/cs3_sites.{png,json} and the ride sprite
+  python3 -I assets-src/gen/cs3_art_cut.py --check     # rebuild in memory; exit 1 unless the committed outputs match
+  python3 -I assets-src/gen/cs3_art_cut.py --add PACK  # record the renders PACK/selection.json picks (one per piece)
+                                                       # with their job's layout.json boxes in gen/user_art/cs3/
+  python3 -I assets-src/gen/cs3_art_cut.py --selftest
+
+The CS-2 sheet import (gen/cs2_art_sheets.py, CS-L51): per render, every 8-connected non-magenta blob (CS-2 fix's
+fringe tolerance 60) goes to the layout box it overlaps most, over all of the render's boxes; the pieces the
+selection takes from that render are sampled at their box's scale with the majority 15-bit colour per native px,
+binary alpha. A magenta-leaning fringe px (red and blue each 40 over green) left on a piece's edge is cleared, two px deep.
+Then every ON frame is realigned to its OFF (the layout's `pair_of`; both lock-gate pouring frames onto the shut
+gate). The eight code-made pieces (four rail curves, the riding cart's layers) are gen/cs3_art_make.py's. Cells
+`cs3_<piece>_<r>_<c>`; the sheet lives in `approved/town/`, so every kit list holding `town` loads it.
+The ride sprite `assets/sprites/cs3_cart_ride.{png,json}` is the riding cart's four layers for the field.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from gen import cs2_art_sheets as SH
+from gen import cs3_art_make as MK  # noqa: E402
+
+SRC = HERE / "user_art" / "cs3"
+RECIPE = SRC / "recipe.yaml"
+OUT = HERE / "approved" / "town" / "cs3_sites"
+RIDE = HERE.parents[1] / "assets" / "sprites" / "cs3_cart_ride"
+T = 48
+COLS = 12
+METHOD = ("8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's "
+          "boxes; majority 15-bit colour per native px at the box's scale; binary alpha; edge fringe cleared; "
+          "pairs realigned to their OFF")
+# per-piece cut options: the glare is a checker of greens on magenta, and the render blended its edge cells toward the
+# key (pinkish greys), so every px not green-dominant (G below R or B) is background there
+GREEN_ONLY = {"gaze_glare"}
+MADE = {"rail_curve_se", "rail_curve_sw", "rail_curve_ne", "rail_curve_nw", "cart_ride_ew_back", "cart_ride_ew_front",
+        "cart_ride_ns_back", "cart_ride_ns_front"}
+
+
+def recipe() -> dict:
+    return yaml.safe_load(RECIPE.read_text()) if RECIPE.is_file() else {"sheets": {}}
+
+
+def defringe(a: np.ndarray, peels: int = 2) -> int:
+    """Clear the magenta-leaning px (R and B each at least 40 over G, R and B >= 64: the render's anti-aliased key,
+    blended toward the art) that touch transparency, two layers deep (the CS-3 fork review: specks on the pontoons'
+    and the lanterns' edges)."""
+    n = 0
+    for _ in range(peels):
+        rgb = a[..., :3].astype(int)
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        bad = (a[..., 3] > 0) & (r - g >= 40) & (b - g >= 40) & (r >= 64) & (b >= 64)
+        clear = np.pad(a[..., 3] == 0, 1, constant_values=True)
+        edge = clear[:-2, 1:-1] | clear[2:, 1:-1] | clear[1:-1, :-2] | clear[1:-1, 2:]
+        hit = bad & edge
+        a[hit] = 0
+        n += int(hit.sum())
+    return n
+
+
+def cut() -> dict[str, tuple[np.ndarray, dict]]:
+    """Every piece: name -> (RGBA at native size, its record)."""
+    r = recipe()
+    out: dict[str, tuple[np.ndarray, dict]] = {}
+    pairs: dict[str, str] = {}
+    for sid, rec in sorted((r.get("sheets") or {}).items()):
+        data = (SRC / rec["file"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != rec["sha256"]:
+            raise SystemExit(f"cs3_art_cut: {rec['file']} does not match its recipe sha256")
+        rgb = np.asarray(Image.open(io.BytesIO(data)).convert("RGB"))
+        masks = SH.assign(rgb, rec["boxes"])
+        for b in rec["boxes"]:
+            if b["piece"] not in rec["take"]:
+                continue
+            if not masks[b["n"]].any():
+                raise SystemExit(f"cs3_art_cut: {sid} box {b['n']} ({b['piece']}): no blob")
+            arr, method = SH.native(rgb, masks[b["n"]], b["box"], *b["cells"])
+            fr = defringe(arr)
+            if b["piece"] in GREEN_ONLY:
+                c = arr[..., :3].astype(int)
+                tint = (arr[..., 3] > 0) & ((c[..., 1] < c[..., 0]) | (c[..., 1] < c[..., 2]))
+                arr[tint] = 0
+                method += f"; {int(tint.sum())} key-tinted px keyed (green only)"
+            out[b["piece"]] = (arr, {"source": "render", "cells": list(b["cells"]), "sheet": sid, "box": b["n"],
+                                     "sha256": rec["sha256"], "kind": b.get("kind"),
+                                     "method": method + (f"; {fr} fringe px cleared" if fr else "")})
+            if b.get("pair_of"):
+                pairs[b["piece"]] = b["pair_of"]
+    for on, off in sorted(pairs.items()):
+        if off in out and on in out:
+            arr, share, shift = SH.realign(out[off][0], out[on][0])
+            out[on] = (arr, {**out[on][1], "pair": off, "changed": round(share, 4), "shift": list(shift)})
+    made = {**MK.curves(out["rail_ns"][0]), **MK.rides(out["cart_parked_ew"][0], out["cart_parked_ns"][0])}
+    for n, a in made.items():
+        src = "rail_ns" if n.startswith("rail") else f"cart_parked_{n.split('_')[2]}"
+        out[n] = (a, {"source": "code", "cells": [1, 1], "from": src,
+                      "method": "gen/cs3_art_make.py: " + ("rail_ns bent round the cell corner (radii 12, 36)" if n.startswith("rail")
+                                                           else f"the parked cart's rows / columns {MK.CART[n.split('_')[2]]}")})
+    return out
+
+
+def build() -> tuple[bytes, str, bytes, str]:
+    r = recipe()
+    pieces = cut()
+    names = sorted(pieces)
+    x, y, shelf_h, place = 0, 0, 0, {}
+    for n in names:
+        cw, ch = pieces[n][1]["cells"]
+        if x + cw > COLS:
+            y, x, shelf_h = y + shelf_h, 0, 0
+        place[n] = (x, y)
+        x, shelf_h = x + cw, max(shelf_h, ch)
+    rows = y + shelf_h
+    clay = MK.clay_material(pieces["clay_sink"][0])
+    sheet = np.zeros((rows * T + 2 * T, COLS * T, 4), np.uint8)
+    sheet[rows * T:rows * T + clay.shape[0], :clay.shape[1]] = clay
+    cells = [["" for _ in range(COLS)] for _ in range(rows)]
+    for n in names:
+        im = pieces[n][0]
+        px, py = place[n]
+        sheet[py * T:py * T + im.shape[0], px * T:px * T + im.shape[1]] = im
+        for rr in range(im.shape[0] // T):
+            for cc in range(im.shape[1] // T):
+                cells[py + rr][px + cc] = f"cs3_{n}_{rr}_{cc}"
+    buf = io.BytesIO()
+    Image.fromarray(sheet).save(buf, "PNG", optimize=True)
+    renders = sum(1 for _, m in pieces.values() if m["source"] == "render")
+    meta = {"kit": "town", "sheet": "cs3_sites", "backend": "user", "tool": "assets-src/gen/cs3_art_cut.py",
+            "approved": r.get("date", "2026-12-08"), "source": "gen/user_art/cs3/recipe.yaml", "tile": T, "cells": cells,
+            "pieces": {n: {"at": list(place[n]), **pieces[n][1]} for n in names},
+            "materials": {MK.CLAY: [0, rows * T, clay.shape[1], clay.shape[0]]},
+            "material_notes": {MK.CLAY: MK.CLAY_NOTE},
+            "note": f"CS-3 art pack (pass CS): {renders} pieces from the user's ChatGPT renders, {len(MADE)} made in "
+                    "code from them (gen/cs3_art_make.py)"}
+    ride_png, ride_js = MK.ride_asset({n: a for n, (a, _) in pieces.items()})
+    return buf.getvalue(), json.dumps(meta, indent=1) + "\n", ride_png, ride_js
+
+
+def check(_meta: dict | None = None) -> str | None:
+    try:
+        png, js, rpng, rjs = build()
+    except SystemExit as e:
+        return str(e)
+    for path, b in ((OUT.with_suffix(".png"), png), (RIDE.with_suffix(".png"), rpng)):
+        if not path.is_file() or path.read_bytes() != b:
+            return f"cs3_art_cut: {path.name} differs from the rebuild (re-run gen/cs3_art_cut.py)"
+    for path, t in ((OUT.with_suffix(".json"), js), (RIDE.with_suffix(".json"), rjs)):
+        if not path.is_file() or path.read_text() != t:
+            return f"cs3_art_cut: {path.name} differs from the rebuild (re-run gen/cs3_art_cut.py)"
+    return None
+
+
+def check_ok() -> bool:
+    return check() is None
+
+
+def add(pack: Path, date: str) -> list[str]:
+    """Record every render `pack/selection.json` picks (pieces from it, its job's layout boxes) in the recipe."""
+    sel = json.loads((pack / "selection.json").read_text())
+    SRC.mkdir(parents=True, exist_ok=True)
+    r = {"tool": "ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)", "date": date,
+         "key": [255, 0, 255], "key_tol": SH.KEY_TOL, "pack": "~/temp/ff-game/cs3_art_pack", "sheets": {}}
+    for job, picks in sorted(sel.items()):
+        if job.startswith("cs3-tex-"):
+            continue
+        by: dict[str, list[str]] = {}
+        for p in picks:
+            if p["piece"] not in MADE:
+                by.setdefault(p["render"], []).append(p["piece"])
+        for render, take in sorted(by.items()):
+            folder = re.sub(r"-[0-9a-f]{12}\.png$", "", render)
+            L = json.loads((pack / "jobs" / folder / "layout.json").read_text())
+            shutil.copyfile(pack / "renders" / folder / render, SRC / render)
+            data = (SRC / render).read_bytes()
+            w, h = Image.open(io.BytesIO(data)).size
+            if [w, h] != list(L["render_size"]):
+                raise SystemExit(f"cs3_art_cut: {render} is {w}x{h}, its layout {L['render_size']}")
+            boxes = [{k: b[k] for k in ("n", "piece", "box", "cells", "kind", "pair_of") if b.get(k) is not None}
+                     for b in L["pieces"]]
+            r["sheets"][folder] = {"file": render, "sha256": hashlib.sha256(data).hexdigest(), "source_size": [w, h],
+                                   "job": folder, "guide_px_per_native_px": L.get("guide_px_per_native_px"),
+                                   "boxes": boxes, "take": sorted(take), "method": METHOD}
+    RECIPE.write_text("# CS-3 art pack (docs/CLASSIC_SITES_PLAN.md 9.4): the user's ChatGPT renders; gen/cs3_art_cut.py\n"
+                      + yaml.safe_dump(r, sort_keys=True, width=140))
+    return sorted(r["sheets"])
+
+
+def selftest() -> list[str]:
+    bad = MK.selftest()
+    a = np.zeros((4, 4, 4), np.uint8)
+    a[1:3, 1:3] = (90, 60, 40, 255)
+    a[1, 1] = (99, 0, 90, 255)
+    a[2, 2] = (24, 0, 41, 255)
+    if defringe(a) != 1 or a[1, 1, 3] or not a[2, 2, 3]:
+        bad.append("defringe: a magenta-hue edge px kept, or a dark purple outline cleared")
+    return bad
+
+
+def main(argv: list[str]) -> int:
+    if "--selftest" in argv:
+        bad = selftest()
+        print("cs3_art_cut selftest: " + ("OK" if not bad else "; ".join(bad)))
+        return 1 if bad else 0
+    if "--check" in argv:
+        why = check()
+        print(f"cs3_art_cut: {why or 'OK'}")
+        return 1 if why else 0
+    if "--add" in argv:
+        i = argv.index("--add")
+        got = add(Path(argv[i + 1]).expanduser(), argv[i + 2] if len(argv) > i + 2 else "2026-12-08")
+        print(f"cs3_art_cut: recorded {len(got)} renders: {', '.join(got)}")
+    png, js, rpng, rjs = build()
+    OUT.with_suffix(".png").write_bytes(png)
+    OUT.with_suffix(".json").write_text(js)
+    RIDE.with_suffix(".png").write_bytes(rpng)
+    RIDE.with_suffix(".json").write_text(rjs)
+    print(OUT.with_suffix(".png"), RIDE.with_suffix(".png"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

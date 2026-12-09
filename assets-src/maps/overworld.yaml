@@ -317,6 +317,9 @@ no_unreachable_walkable:
   - elf_moonwell
   - elf_webwood
   - elf_gloam
+  - ert_deepmine
+  - ert_millrace
+  - ert_mire
   - [216, 4]
   - [235, 6]
   - [229, 7]
@@ -430,7 +433,7 @@ no_unreachable_walkable:
 unreachable_ok: [north_shore, a1_matoya, a1_pravoka, elf_keep, elf_elfheim, elf_marsh, elf_elfheim_west, elf_elfheim_east, ert_dwarf, ert_melmond,
   ert_earth_cave, ert_giant, ert_sarda, ert_giant_west, fir_crescent, fir_volcano, fir_ice, fir_desert, ord_citadel, ord_bahamut, ord_meadow,
   ord_isle_hermit, ord_isle_north, ord_isle_stack, ord_isle_west, ord_isle_east, wat_onrac, wat_waterfall, wat_caravan, wnd_gaia, wnd_mirage,
-  wnd_lufenia, a1_lighthouse, a1_cove, a1_hollow, elf_moonwell, elf_webwood, elf_gloam]
+  wnd_lufenia, a1_lighthouse, a1_cove, a1_hollow, elf_moonwell, elf_webwood, elf_gloam, ert_deepmine, ert_millrace, ert_mire]
 road_check:
   materials: [dirt]
   ends:
@@ -486,6 +489,9 @@ entrances:
   elf_moonwell: [142, 221]
   elf_webwood: [83, 207]
   elf_gloam: [104, 188]
+  ert_deepmine: [99, 99]
+  ert_millrace: [87, 122]
+  ert_mire: [14, 159]
 transitions:
 - {x: 146, y: 151, targetMap: cornelia, targetEntrance: castle}
 - {x: 144, y: 153, targetMap: cornelia, targetEntrance: west_gate}
@@ -527,6 +533,9 @@ transitions:
 - {x: 142, y: 220, targetMap: elf-moonwell, targetEntrance: arrival}
 - {x: 83, y: 206, targetMap: elf-webwood, targetEntrance: arrival}
 - {x: 104, y: 187, targetMap: elf-gloam-b1, targetEntrance: arrival}
+- {x: 99, y: 98, targetMap: ert-deepmine-b1, targetEntrance: arrival, requiredFlag: CANAL_OPEN}
+- {x: 88, y: 122, targetMap: ert-millrace-b1, targetEntrance: arrival, requiredFlag: CANAL_OPEN}
+- {x: 14, y: 158, targetMap: ert-basilisk-mire, targetEntrance: arrival}
 keyItemGates:
 - id: a1_bridge_gate_w
   x: 147
@@ -1251,7 +1260,7 @@ objects:
 - type: deco
   name: cs01_crypt_stair
   parts:
-  - [cs1_crypt_stair_0_0]
+  - [cs2_crypt_stair_0_0]
   x: 169
   y: 152
   walk_cells:
@@ -1259,14 +1268,12 @@ objects:
 - type: deco
   name: cs03_beacon_tower
   parts:
-  - [cs1_beacon_tower_0_0, cs1_beacon_tower_0_1, cs1_beacon_tower_0_2]
-  - [cs1_beacon_tower_1_0, cs1_beacon_tower_1_1, cs1_beacon_tower_1_2]
-  - [cs1_beacon_tower_2_0, cs1_beacon_tower_2_1, cs1_beacon_tower_2_2]
-  - [cs1_beacon_tower_3_0, cs1_beacon_tower_3_1, cs1_beacon_tower_3_2]
-  x: 199
-  y: 150
+  - [cs2_beacon_tower_0_0]
+  - [cs2_beacon_tower_1_0]
+  x: 200
+  y: 152
   walk_cells: &id004
-  - [1, 3]
+  - [0, 1]
 - type: deco
   name: cs03_cove_mouth
   parts:
@@ -1291,8 +1298,15 @@ objects:
   name: cs03_tower_sign
   parts:
   - [signpost]
-  x: 198
+  x: 199
   y: 153
+- type: deco
+  name: cs03_tower_stone
+  parts:
+  - [boulder]
+  x: 201
+  y: 153
+  collide: alpha
 - type: deco
   name: cs04_hollow_bush
   parts:
@@ -1345,6 +1359,47 @@ objects:
   x: 105
   y: 187
   collide: alpha
+- type: deco
+  name: cs09_deepmine_mouth
+  parts:
+  - [cs3_deepmine_mouth_boarded_0_0, cs3_deepmine_mouth_boarded_0_1]
+  - [cs3_deepmine_mouth_boarded_1_0, cs3_deepmine_mouth_boarded_1_1]
+  x: 100
+  y: 98
+- type: deco
+  name: cs28_millrace_culvert
+  parts:
+  - [cs3_culvert_silted_0_0, cs3_culvert_silted_0_1]
+  - [cs3_culvert_silted_1_0, cs3_culvert_silted_1_1]
+  x: 89
+  y: 121
+- type: deco
+  name: cs11_mire_reed_gap
+  parts:
+  - [cs3_mire_reed_gap_0_0, cs3_mire_reed_gap_0_1]
+  - [cs3_mire_reed_gap_1_0, cs3_mire_reed_gap_1_1]
+  x: 14
+  y: 157
+  walk_cells:
+  - [0, 1]
+- type: deco
+  name: cs09_door_west
+  parts:
+  - [tree_clump]
+  x: 98
+  y: 98
+- type: deco
+  name: cs09_door_north
+  parts:
+  - [tree_clump]
+  x: 99
+  y: 97
+- type: deco
+  name: cs11_door_west
+  parts:
+  - [tree_clump]
+  x: 13
+  y: 158
 inspect:
 - x: 168
   y: 151
@@ -1391,12 +1446,12 @@ inspect:
 - x: 196
   y: 56
   text: ['Half a bronze dial juts from the sand, its numbers worn smooth.', 'Its shadow-pin points at the tower, though the sun is behind you.']
-- x: 198
+- x: 199
   y: 153
   text: ['The sign reads: "PRAVOKA LIGHT. Keep the fire, keep the fleet."', 'Scratched under it: "When the light burns, the old road rises to
       the islet."']
-- x: 201
-  y: 153
+- x: 200
+  y: 152
   text: ['A squat signal tower of tarred stone, its brazier cage black with old soot.', Pravoka's fishers say the beacon has not burned since
       the pirates came.]
 - x: 141
@@ -1408,6 +1463,21 @@ inspect:
 - x: 105
   y: 187
   text: ['A narrow cleft at the valley''s head, under the keep''s crag.', Cold air and the smell of bats breathe out of it.]
+- x: 100
+  y: 98
+  text:
+  - condition: CANAL_OPEN
+    text: [DUERGAR DEEPMINE. Ride the lines. Mind the blasting., The planks that barred the adit lie split on the spoil heap.]
+  - text: ['Planks nailed across the adit, and a dwarf rune: CLOSED BY ORDER OF THE HALL.']
+- x: 89
+  y: 122
+  text:
+  - condition: CANAL_OPEN
+    text: [THE MILLRACE. Low water to walk the bed. High water to cross., The grate hangs burst from its hinges; the race beyond runs dry.]
+  - text: [Silt to the arch's crown behind a rusted grate., Water trickles somewhere behind it.]
+- x: 15
+  y: 158
+  text: ['BASILISK MIRE. A fen-folk boundary stone: an open eye, and under it a closed eye.']
 npcs:
 - id: chest_tomb
   sprite: chest
@@ -1547,34 +1617,49 @@ patches:
     block: false
 - id: a1_cs03_beacon_lit
   flag: CS03_BEACON
-  ground: m
-  terrain: 1
-  cells:
-  - [199, 150]
-  - [200, 150]
-  - [201, 150]
-  objects:
-  - &id005
-    type: deco
-    name: cs03_beacon_tower
-    parts:
-    - [cs1_beacon_tower_lit_0_0, cs1_beacon_tower_lit_0_1, cs1_beacon_tower_lit_0_2]
-    - [cs1_beacon_tower_lit_1_0, cs1_beacon_tower_lit_1_1, cs1_beacon_tower_lit_1_2]
-    - [cs1_beacon_tower_lit_2_0, cs1_beacon_tower_lit_2_1, cs1_beacon_tower_lit_2_2]
-    - [cs1_beacon_tower_lit_3_0, cs1_beacon_tower_lit_3_1, cs1_beacon_tower_lit_3_2]
-    x: 199
-    y: 150
-    walk_cells: *id004
-- id: a1_cs03_beacon_lit_mid
-  flag: CS03_BEACON
   ground: .
   terrain: 1
   cells:
-  - [199, 151]
-  - [200, 151]
-  - [201, 151]
+  - [200, 152]
   objects:
-  - *id005
+  - type: deco
+    name: cs03_beacon_tower
+    parts:
+    - [cs2_beacon_tower_lit_0_0]
+    - [cs2_beacon_tower_lit_1_0]
+    x: 200
+    y: 152
+    walk_cells: *id004
+- id: ert_cs09_mouth_open
+  flag: CANAL_OPEN
+  ground: m
+  cells:
+  - [100, 98]
+  - [101, 98]
+  - [100, 99]
+  - [101, 99]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_deepmine_mouth_open_0_0, cs3_deepmine_mouth_open_0_1]
+    - [cs3_deepmine_mouth_open_1_0, cs3_deepmine_mouth_open_1_1]
+    x: 100
+    y: 98
+- id: ert_cs28_culvert_burst
+  flag: CANAL_OPEN
+  ground: m
+  cells:
+  - [89, 121]
+  - [90, 121]
+  - [89, 122]
+  - [90, 122]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_culvert_burst_0_0, cs3_culvert_burst_0_1]
+    - [cs3_culvert_burst_1_0, cs3_culvert_burst_1_1]
+    x: 89
+    y: 121
 docks:
 - id: a1_pravoka
   x: 204
@@ -1813,6 +1898,15 @@ spots:
   wnd_s_seam_landing:
     at: [251, 32]
     kind: landing
+  ert_s_deepmine:
+    at: [99, 99]
+    kind: land
+  ert_s_millrace:
+    at: [87, 122]
+    kind: land
+  ert_s_mire:
+    at: [14, 159]
+    kind: land
 world:
   basins:
     aldi: [146, 165]
@@ -2147,7 +2241,7 @@ encounters:
   weight: 1
 ambient:
 - {kind: smoke, x: 182, y: 196, ox: 28, oy: 18}
-- {kind: flame, x: 200, y: 150, ox: 26, oy: 34, style: fire, glow: 48, requiredFlag: CS03_BEACON}
+- {kind: flame, x: 200, y: 152, ox: 24, oy: 18, style: fire, glow: 48, requiredFlag: CS03_BEACON}
 hazards:
 - id: fir_ash_vents
   damage: 1

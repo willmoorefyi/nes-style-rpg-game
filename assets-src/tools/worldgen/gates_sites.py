@@ -3,7 +3,7 @@
 `sites`: every world door of `assets/data/sites.yaml` is an entrance on its region's walkable land with a transition
 into its site map; it is reached in its band's mode from Cornelia (the bridge patch on: every site band starts after
 S0; on foot, plus, CS-2, the ship from Pravoka's dock to every dock of its sea when the band's first stage owns the
-ship: ELF's sites lie over the Aldi) with the site's own world elements off, unless the door lists `reachNeeds`; at least one door of each site is so reached;
+ship: ELF's sites lie over the Aldi; CS-3, through the Giant's Tunnel between its two mouths, `PASSES`) with the site's own world elements off, unless the door lists `reachNeeds`; at least one door of each site is so reached;
 all doors of a site share one walking component with its elements on; the walking (and walk+canoe) component
 labelling of the world is the same with and without the sites' door and object cells (those cells ignored: no door
 or icon splits a component); and its spots exist with the door's entrance cell.
@@ -46,6 +46,24 @@ def ship_bands(data: dict, quest: dict | None = None) -> set[str]:
     return out
 
 
+def canal_bands(data: dict, quest: dict | None = None) -> set[str]:
+    """CS-3: the bands whose first stage has CANAL_OPEN among its ancestors' (or its own) grants: their doors are
+    reached with the canal cut (EARTH's sites, B4 on)."""
+    quest = quest or yaml.safe_load(QUEST_FILE.read_text())
+    st = {s["id"]: s for s in quest["stages"]}
+    out = set()
+    for b, rec in (data.get("bands") or {}).items():
+        seen, todo = set(), [rec["stages"][0]]
+        while todo:
+            i = todo.pop()
+            if i not in seen:
+                seen.add(i)
+                todo += list(st[i].get("after") or ())
+        if any("CANAL_OPEN" in (st[a]["grants"].get("flags") or ()) for a in seen):
+            out.add(b)
+    return out
+
+
 def ship_landfall(h: np.ndarray, meta: dict, walk: np.ndarray) -> list:
     """CS-2: the walkable cells beside every dock and berth whose water the ship reaches from Pravoka's dock."""
     home = next((d for d in meta["docks"] if d["id"] == "a1_pravoka"), None)
@@ -58,6 +76,25 @@ def ship_landfall(h: np.ndarray, meta: dict, walk: np.ndarray) -> list:
         if not sea[y, x]:
             continue
         out += [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if walk[y + dy, x + dx]]
+    return out
+
+
+# CS-3: the passes through a map between two world entrances (a walk through an interior map from one mouth to the
+# other): the Giant's Tunnel, open at S12 (TITAN_FED), the way onto the cape (site 11, the Basilisk Mire)
+PASSES = (("ert_giant", "ert_giant_west"),)
+
+
+def through(walk: np.ndarray, ents: dict, seeds: list) -> np.ndarray:
+    """The cells reached on foot from `seeds`, walking through each `PASSES` map once its mouth is reached."""
+    seeds = list(seeds)
+    out = flood(walk, seeds)
+    for _ in PASSES:
+        more = [tuple(ents[b]) for a, b in PASSES + tuple((b, a) for a, b in PASSES)
+                if a in ents and b in ents and out[ents[a][1], ents[a][0]] and not out[ents[b][1], ents[b][0]]]
+        if not more:
+            break
+        seeds += more
+        out = flood(walk, seeds)
     return out
 
 
@@ -109,9 +146,14 @@ def sites(g: np.ndarray, meta: dict, doc: dict, data: dict) -> dict:
     blocked = walk.copy()
     for x, y in cover:
         blocked[y, x] = False
-    start = flood(blocked, [tuple(ents["cornelia"])])
-    by_ship = flood(blocked, [tuple(ents["cornelia"])] + ship_landfall(on, meta, blocked))
-    ships = ship_bands(data)
+    start = through(blocked, ents, [tuple(ents["cornelia"])])
+    by_ship = through(blocked, ents, [tuple(ents["cornelia"])] + ship_landfall(on, meta, blocked))
+    ships, canals = ship_bands(data), canal_bands(data)
+    cut = gates.with_patches(g, meta, True, True)              # CS-3: the canal cut (S10 on)
+    cut_walk = gates.walk(cut)
+    for x, y in cover:
+        cut_walk[y, x] = False
+    by_canal = through(cut_walk, ents, [tuple(ents["cornelia"])] + ship_landfall(cut, meta, cut_walk))
     doors = 0
     for s in data["sites"]:
         world = [d for d in s["doors"] if d["kind"] == "world"]
@@ -139,7 +181,7 @@ def sites(g: np.ndarray, meta: dict, doc: dict, data: dict) -> dict:
                 why.append(f"{s['id']}: no transition into {d['target']} beside {d['entrance']}")
             if (doc.get("spots") or {}).get(d.get("spot"), {}).get("at") != [x, y]:
                 why.append(f"{s['id']}: spot {d.get('spot')} is not at its door {(x, y)}")
-            if (by_ship if s.get("band") in ships else start)[y, x]:
+            if (by_canal if s.get("band") in canals else by_ship if s.get("band") in ships else start)[y, x]:
                 reached += 1
             elif not d.get("reachNeeds"):
                 how = "on foot or by ship" if s.get("band") in ships else "on foot"

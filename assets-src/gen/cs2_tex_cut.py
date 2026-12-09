@@ -5,6 +5,12 @@
   python3 -I assets-src/gen/cs2_tex_cut.py --check              # rebuild in memory; exit 1 unless the sheet matches
   python3 -I assets-src/gen/cs2_tex_cut.py --add PACK_DIR RENDER  # copy a render into gen/user_art/cs2tex/ and record
                                                                 # it with its pack's layout.json in recipe.yaml
+  python3 -I assets-src/gen/cs2_tex_cut.py --pack cs3 [--check | --add PACK_DIR RENDER]   # CS-3's sets (below)
+
+CS-3 (pass CS wave 3): the EARTH place types' sets (mine, millrace, undercroft, fen, sunken_temple) are a second
+pack with its own recipe (`gen/user_art/cs3tex/`) and sheet (`gen/approved/town/cs3_textures`, materials
+`cs3t_<place>_<piece>`, one band per set, 6 textures wide: the fen adds its boardwalk `bridge`), so the CS-2 sheet's
+bytes never change; `--check` with no `--pack` checks both.
 
 Per set (a pack of the brief): the render is scaled by its width over 1536; each piece's drawn extent (the
 non-magenta bbox inside its guide rect grown by 6 %) is cut to native px by majority colour (ChatGPT drew on a 2 px
@@ -35,13 +41,28 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from gen import cs2_tex_ops as O  # noqa: E402
 
-SRC = HERE / "user_art" / "cs2tex"
-RECIPE = SRC / "recipe.yaml"
-OUT = HERE / "approved" / "town" / "cs2_textures"
 T = 48
 BAND_H = 5 * T                       # a cell row + the 192 px textures
-SHEET_W = 5 * 192
 SEAM_MAX = 1.25
+# pack -> (user art folder, sheet name, material prefix, sheet width, note)
+PACKS = {"cs2": ("cs2tex", "cs2_textures", "cs2t", 5 * 192,
+                 "CS-2 fix: the user's matched texture sets (ChatGPT), one band per place type; the edges are made "
+                 "in code from them (tools/site_edges.py)"),
+         "cs3": ("cs3tex", "cs3_textures", "cs3t", 6 * 192 + 96,     # + the fen's boardwalk turned (`_bridge_v`)
+                 "CS-3: the EARTH sites' matched texture sets (the user's ChatGPT renders, 2026-12-08), one band per "
+                 "place type; the edges are made in code from them (tools/site_edges.py)")}
+PACK = "cs2"
+
+
+def use(pack: str) -> None:
+    """Select the pack the module's paths and names refer to."""
+    global PACK, SRC, RECIPE, OUT, PREFIX, SHEET_W, NOTE
+    folder, sheet, PREFIX, SHEET_W, NOTE = PACKS[pack]
+    PACK, SRC, OUT = pack, HERE / "user_art" / folder, HERE / "approved" / "town" / sheet
+    RECIPE = SRC / "recipe.yaml"
+
+
+use("cs2")
 
 
 def recipe() -> dict:
@@ -145,7 +166,7 @@ def build() -> tuple[bytes, str]:
         row: list[str] = []
         x = 0
         for p in rec["layout"]["pieces"]:
-            a, n = pieces[p["piece"]], f"cs2t_{place}_{p['piece']}"
+            a, n = pieces[p["piece"]], f"{PREFIX}_{place}_{p['piece']}"
             if p["role"] == "overlay":
                 h, w = a.shape[:2]
                 sheet[y0:y0 + h, len(row) * T:len(row) * T + w] = a
@@ -155,43 +176,67 @@ def build() -> tuple[bytes, str]:
                 sheet[y0 + T:y0 + T + h, x:x + w] = a
                 materials[n] = [x, y0 + T, w, h]
                 x += w
+                if p["piece"] == "bridge":   # the kit draws a north-south run from `bridge_v`, the deck turned a quarter
+                    sheet[y0 + T:y0 + T + w, x:x + h] = np.transpose(a, (1, 0, 2))
+                    materials[f"{n}_v"] = [x, y0 + T, h, w]
+                    x += h
         cells += [row] + [[] for _ in range(BAND_H // T - 1)]
         meta_sets[sid] = {"place": place, "file": rec["file"], "sha256": rec["sha256"], "date": rec["date"],
                           "source_size": rec["source_size"], **info}
     buf = io.BytesIO()
     Image.fromarray(sheet).save(buf, format="PNG", optimize=True)
-    meta = {"kit": "town", "sheet": "cs2_textures", "backend": "user", "tool": "assets-src/gen/cs2_tex_cut.py",
-            "source": "gen/user_art/cs2tex/recipe.yaml", "tile": T, "cells": cells, "materials": materials,
-            "sets": meta_sets,
-            "note": "CS-2 fix: the user's matched texture sets (ChatGPT), one band per place type; the edges are made "
-                    "in code from them (tools/site_edges.py)"}
+    meta = {"kit": "town", "sheet": OUT.name, "backend": "user", "tool": "assets-src/gen/cs2_tex_cut.py",
+            "source": f"gen/user_art/{SRC.name}/recipe.yaml", "tile": T, "cells": cells, "materials": materials,
+            "sets": meta_sets, "note": NOTE}
     return buf.getvalue(), json.dumps(meta, indent=1, sort_keys=True) + "\n"
 
 
-def check(_meta: dict | None = None) -> str | None:
-    """The style-lock dispatch (field_user.user_check): None when a rebuild matches the committed sheet."""
-    png, js = build()
-    ok = OUT.with_suffix(".png").read_bytes() == png and OUT.with_suffix(".json").read_text() == js
-    return None if ok else "cs2_tex_cut --check: the committed sheet differs from a rebuild"
+def check(meta: dict | None = None) -> str | None:
+    """The style-lock dispatch (field_user.user_check): None when a rebuild matches the committed sheet (the sheet
+    `meta` names, else every pack's)."""
+    keep = PACK
+    try:
+        for pack, rec in PACKS.items():
+            if meta and meta.get("sheet") not in (None, rec[1]):
+                continue
+            use(pack)
+            png, js = build()
+            ok = OUT.with_suffix(".png").is_file() and OUT.with_suffix(".png").read_bytes() == png \
+                and OUT.with_suffix(".json").read_text() == js
+            if not ok:
+                return f"cs2_tex_cut --check: the committed {OUT.name} differs from a rebuild"
+    finally:
+        use(keep)
+    return None
 
 
 def add(pack_dir: Path, render: Path, date: str) -> str:
     L = json.loads((pack_dir / "layout.json").read_text())
     SRC.mkdir(parents=True, exist_ok=True)
-    name = f"{L['pack']}.png"
+    sid = L.get("pack") or L["job"]
+    name = f"{sid}.png"
     shutil.copyfile(render, SRC / name)
     raw = (SRC / name).read_bytes()
     w, h = Image.open(SRC / name).size
     r = recipe()
-    r.setdefault("sets", {})[L["pack"]] = {"file": name, "sha256": hashlib.sha256(raw).hexdigest(), "date": date,
+    r.setdefault("sets", {})[sid] = {"file": name, "sha256": hashlib.sha256(raw).hexdigest(), "date": date,
                                           "source_size": [w, h], "tool": "ChatGPT (the user's render)",
                                           "layout": L}
-    r["note"] = "CS-2 fix: the user's matched texture sets; gen/cs2_tex_cut.py cuts them (README 6 of the pack brief)"
+    r["note"] = ("CS-2 fix: the user's matched texture sets; gen/cs2_tex_cut.py cuts them (README 6 of the pack brief)"
+                 if PACK == "cs2" else "CS-3: the EARTH sites' matched texture sets; gen/cs2_tex_cut.py --pack cs3 cuts them")
     RECIPE.write_text(yaml.safe_dump(r, sort_keys=True, width=120))
-    return L["pack"]
+    return sid
 
 
 def main(argv: list[str]) -> int:
+    if "--pack" in argv:
+        i = argv.index("--pack")
+        use(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]
+        if argv[:1] == ["--check"]:
+            why = check({"sheet": OUT.name})
+            print(why or f"cs2_tex_cut --check ({PACK}): OK")
+            return 1 if why else 0
     if argv[:1] == ["--add"]:
         print("cs2_tex_cut: added", add(Path(argv[1]).expanduser(), Path(argv[2]).expanduser(),
                                       argv[3] if len(argv) > 3 else "2026-12-07"))

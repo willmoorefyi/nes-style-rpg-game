@@ -1,0 +1,1012 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "cs3t_fen_rubble_a_0_0",
+   "cs3t_fen_rubble_b_0_0",
+   "cs3t_fen_rubble_c_0_0",
+   "cs3t_fen_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "cs3t_millrace_rubble_a_0_0",
+   "cs3t_millrace_rubble_b_0_0",
+   "cs3t_millrace_rubble_c_0_0",
+   "cs3t_millrace_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "cs3t_mine_rubble_a_0_0",
+   "cs3t_mine_rubble_b_0_0",
+   "cs3t_mine_rubble_c_0_0",
+   "cs3t_mine_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "cs3t_sunken_temple_rubble_a_0_0",
+   "cs3t_sunken_temple_rubble_b_0_0",
+   "cs3t_sunken_temple_rubble_c_0_0",
+   "cs3t_sunken_temple_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "cs3t_undercroft_rubble_a_0_0",
+   "cs3t_undercroft_rubble_b_0_0",
+   "cs3t_undercroft_rubble_c_0_0",
+   "cs3t_undercroft_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "cs3t_fen_bridge": [
+   960,
+   48,
+   192,
+   96
+  ],
+  "cs3t_fen_bridge_v": [
+   1152,
+   48,
+   96,
+   192
+  ],
+  "cs3t_fen_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "cs3t_fen_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "cs3t_fen_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "cs3t_fen_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "cs3t_fen_water": [
+   768,
+   48,
+   192,
+   192
+  ],
+  "cs3t_millrace_ceiling": [
+   0,
+   288,
+   192,
+   192
+  ],
+  "cs3t_millrace_face": [
+   192,
+   288,
+   192,
+   96
+  ],
+  "cs3t_millrace_floor": [
+   384,
+   288,
+   192,
+   192
+  ],
+  "cs3t_millrace_ground2": [
+   576,
+   288,
+   192,
+   192
+  ],
+  "cs3t_millrace_water": [
+   768,
+   288,
+   192,
+   192
+  ],
+  "cs3t_mine_ceiling": [
+   0,
+   528,
+   192,
+   192
+  ],
+  "cs3t_mine_face": [
+   192,
+   528,
+   192,
+   96
+  ],
+  "cs3t_mine_floor": [
+   384,
+   528,
+   192,
+   192
+  ],
+  "cs3t_mine_ground2": [
+   576,
+   528,
+   192,
+   192
+  ],
+  "cs3t_sunken_temple_ceiling": [
+   0,
+   768,
+   192,
+   192
+  ],
+  "cs3t_sunken_temple_face": [
+   192,
+   768,
+   192,
+   96
+  ],
+  "cs3t_sunken_temple_floor": [
+   384,
+   768,
+   192,
+   192
+  ],
+  "cs3t_sunken_temple_ground2": [
+   576,
+   768,
+   192,
+   192
+  ],
+  "cs3t_sunken_temple_water": [
+   768,
+   768,
+   192,
+   192
+  ],
+  "cs3t_undercroft_ceiling": [
+   0,
+   1008,
+   192,
+   192
+  ],
+  "cs3t_undercroft_face": [
+   192,
+   1008,
+   192,
+   96
+  ],
+  "cs3t_undercroft_floor": [
+   384,
+   1008,
+   192,
+   192
+  ],
+  "cs3t_undercroft_ground2": [
+   576,
+   1008,
+   192,
+   192
+  ],
+  "cs3t_undercroft_water": [
+   768,
+   1008,
+   192,
+   192
+  ]
+ },
+ "note": "CS-3: the EARTH sites' matched texture sets (the user's ChatGPT renders, 2026-12-08), one band per place type; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cs3-tex-fen": {
+   "checks": {
+    "ceiling0_face0": 3.632,
+    "ceiling191_face0": 2.995,
+    "courses_corr": 0.897,
+    "face7_face56": 3.193,
+    "face_ceiling_shared": 13,
+    "floor_ground2_dluma": 18.05
+   },
+   "date": "2026-12-08",
+   "file": "cs3-tex-fen.png",
+   "palette": 32,
+   "pieces": {
+    "bridge": {
+     "band_x": 20.52,
+     "band_y": 0.6,
+     "colours": 16,
+     "despeckled": 7,
+     "extent": [
+      910.0,
+      602.0,
+      336.0,
+      168.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.753,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 3.143,
+      "overlap": 24
+     },
+     "seam_x": 0.474,
+     "seam_y": 2.05
+    },
+    "ceiling": {
+     "band_x": 3.62,
+     "band_y": 6.25,
+     "colours": 16,
+     "despeckled": 52,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.859,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.552,
+      "overlap": 24
+     },
+     "seam_x": 0.859,
+     "seam_y": 1.183
+    },
+    "face": {
+     "band_x": 18.09,
+     "colours": 16,
+     "despeckled": 2,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 3.438,
+      "overlap": 24
+     },
+     "seam_x": 2.443
+    },
+    "floor": {
+     "band_x": 1.41,
+     "band_y": 19.7,
+     "colours": 16,
+     "despeckled": 96,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.438,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.455,
+      "overlap": 0
+     },
+     "seam_x": 1.015,
+     "seam_y": 1.455
+    },
+    "ground2": {
+     "band_x": 8.28,
+     "band_y": 13.98,
+     "colours": 16,
+     "despeckled": 41,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.773,
+      "overlap": 24
+     },
+     "seam_x": 1.239,
+     "seam_y": 1.169
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 2.97,
+     "band_y": 5.08,
+     "colours": 16,
+     "despeckled": 25,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 3.432,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.236,
+      "overlap": 24
+     },
+     "seam_x": 1.225,
+     "seam_y": 1.779
+    }
+   },
+   "place": "fen",
+   "scale": 1.0,
+   "sha256": "bdd15e2c4b775bc9e950e5190b53fa583aad895c60044d4becdd51077ae7e9a2",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "cs3-tex-millrace": {
+   "checks": {
+    "ceiling0_face0": 6.083,
+    "ceiling191_face0": 5.855,
+    "courses_corr": 0.347,
+    "face7_face56": 7.528,
+    "face_ceiling_shared": 15,
+    "floor_ground2_dluma": 0.87
+   },
+   "date": "2026-12-08",
+   "file": "cs3-tex-millrace.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 8.53,
+     "band_y": 10.44,
+     "colours": 16,
+     "despeckled": 106,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_y": {
+      "before": 1.343,
+      "overlap": 24
+     },
+     "seam_x": 1.009,
+     "seam_y": 0.669
+    },
+    "face": {
+     "band_x": 7.64,
+     "colours": 16,
+     "despeckled": 10,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.777,
+      "overlap": 24
+     },
+     "seam_x": 1.084
+    },
+    "floor": {
+     "band_x": 5.4,
+     "band_y": 5.01,
+     "colours": 16,
+     "despeckled": 167,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 1.405,
+      "overlap": 0
+     },
+     "seam_x": 1.25,
+     "seam_y": 1.405
+    },
+    "ground2": {
+     "band_x": 3.11,
+     "band_y": 3.45,
+     "colours": 16,
+     "despeckled": 244,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.425,
+      "overlap": 0
+     },
+     "repair_y": {
+      "before": 1.443,
+      "overlap": 24
+     },
+     "seam_x": 1.425,
+     "seam_y": 1.146
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 0.66,
+     "band_y": 11.41,
+     "colours": 10,
+     "despeckled": 49,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 3.162,
+      "overlap": 24
+     },
+     "seam_x": 0.993,
+     "seam_y": 3.131
+    }
+   },
+   "place": "millrace",
+   "scale": 1.0,
+   "sha256": "c9227e324d675d9472dac1e2bbe46502e5e6d93b2354e81b22fedc6144762388",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "cs3-tex-mine": {
+   "checks": {
+    "ceiling0_face0": 2.752,
+    "ceiling191_face0": 2.805,
+    "courses_corr": 0.576,
+    "face7_face56": 3.565,
+    "face_ceiling_shared": 10,
+    "floor_ground2_dluma": 37.04
+   },
+   "date": "2026-12-08",
+   "file": "cs3-tex-mine.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 2.76,
+     "band_y": 7.93,
+     "colours": 16,
+     "despeckled": 135,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.595,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.013,
+      "overlap": 0
+     },
+     "seam_x": 1.367,
+     "seam_y": 2.013
+    },
+    "face": {
+     "band_x": 14.31,
+     "colours": 16,
+     "despeckled": 5,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.648,
+      "overlap": 24
+     },
+     "seam_x": 1.466
+    },
+    "floor": {
+     "band_x": 0.9,
+     "band_y": 1.88,
+     "colours": 16,
+     "despeckled": 170,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.404,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.511,
+      "overlap": 24
+     },
+     "seam_x": 1.227,
+     "seam_y": 0.911
+    },
+    "ground2": {
+     "band_x": 1.68,
+     "band_y": 1.75,
+     "colours": 16,
+     "despeckled": 205,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 1.618,
+      "overlap": 24
+     },
+     "seam_x": 1.239,
+     "seam_y": 0.983
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "mine",
+   "scale": 1.0,
+   "sha256": "fcada16365e70ba903e525ca4f9a52f99061c903fe372ac1f490c94a14fe587d",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "cs3-tex-temple": {
+   "checks": {
+    "ceiling0_face0": 3.022,
+    "ceiling191_face0": 3.31,
+    "courses_corr": 0.405,
+    "face7_face56": 2.081,
+    "face_ceiling_shared": 12,
+    "floor_ground2_dluma": 23.96
+   },
+   "date": "2026-12-08",
+   "file": "cs3-tex-temple.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 1.18,
+     "band_y": 9.23,
+     "colours": 16,
+     "despeckled": 148,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.669,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.093,
+      "overlap": 24
+     },
+     "seam_x": 1.311,
+     "seam_y": 1.427
+    },
+    "face": {
+     "band_x": 1.37,
+     "colours": 16,
+     "despeckled": 2,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.815,
+      "overlap": 24
+     },
+     "seam_x": 1.03
+    },
+    "floor": {
+     "band_x": 4.43,
+     "band_y": 7.22,
+     "colours": 16,
+     "despeckled": 135,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.543,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.987,
+      "overlap": 24
+     },
+     "seam_x": 1.318,
+     "seam_y": 0.818
+    },
+    "ground2": {
+     "band_x": 0.27,
+     "band_y": 7.73,
+     "colours": 16,
+     "despeckled": 169,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.624,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 3.473,
+      "overlap": 24
+     },
+     "seam_x": 1.072,
+     "seam_y": 2.605
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 0.78,
+     "band_y": 1.75,
+     "colours": 9,
+     "despeckled": 8,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.433,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 4.396,
+      "overlap": 24
+     },
+     "seam_x": 0.454,
+     "seam_y": 0.0,
+     "value": 1.5
+    }
+   },
+   "place": "sunken_temple",
+   "scale": 1.0,
+   "sha256": "591e422c90805d95355e7f40b0ec4990f024d58d039eaed548897a6d41818a50",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "cs3-tex-undercroft": {
+   "checks": {
+    "ceiling0_face0": 2.265,
+    "ceiling191_face0": 2.413,
+    "courses_corr": 0.717,
+    "face7_face56": 3.775,
+    "face_ceiling_shared": 15,
+    "floor_ground2_dluma": 16.69
+   },
+   "date": "2026-12-08",
+   "file": "cs3-tex-undercroft.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 1.8,
+     "band_y": 9.61,
+     "colours": 16,
+     "despeckled": 125,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.984,
+     "seam_y": 1.063
+    },
+    "face": {
+     "band_x": 2.44,
+     "colours": 16,
+     "despeckled": 6,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 2.131,
+      "overlap": 24
+     },
+     "seam_x": 1.101
+    },
+    "floor": {
+     "band_x": 8.32,
+     "band_y": 7.5,
+     "colours": 16,
+     "despeckled": 135,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.934,
+     "seam_y": 1.134
+    },
+    "ground2": {
+     "band_x": 7.32,
+     "band_y": 10.7,
+     "colours": 16,
+     "despeckled": 104,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.745,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.324,
+      "overlap": 0
+     },
+     "seam_x": 1.105,
+     "seam_y": 1.324
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 1.47,
+     "band_y": 2.48,
+     "colours": 9,
+     "despeckled": 67,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 1.632,
+      "overlap": 24
+     },
+     "seam_x": 1.16,
+     "seam_y": 0.809
+    }
+   },
+   "place": "undercroft",
+   "scale": 1.0,
+   "sha256": "d4a61ecdf8d204fd43cd4b16fb6759f3537a720048a136e9239b83ced4a6bfdf",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cs3_textures",
+ "source": "gen/user_art/cs3tex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

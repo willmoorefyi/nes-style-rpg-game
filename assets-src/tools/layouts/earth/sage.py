@@ -43,12 +43,15 @@ def build() -> Path:
     r.deco([["table"]], 11, 7)
     sarda = [
         {"condition": "ERT_O_ROD_GIVEN", "text": [
-            "Strike the seal in the Cavern with the rod. What sleeps under it is older than the rot, and colder."]},
+            "Strike the seal in the Cavern with the rod. What sleeps under it is older than the rot, and colder.",
+            "The fen-folk's wardens still watch the causeways on the wet side of the cape. Wait in their blind side till the eyes close, then go."]},
         {"condition": "VAMPIRE_DEFEATED", "text": [
             "So the thing that drank the earth's blood is dust. I felt the land breathe when it fell.",
-            "But the rot runs deeper than one beast. Listen, and take what I have kept."]},
+            "But the rot runs deeper than one beast. Listen, and take what I have kept.",
+            "The fen-folk's wardens still watch the causeways on the wet side of the cape. Wait in their blind side till the eyes close, then go."]},
         {"text": ["Go away. I have watched too many brave fools walk into the Cavern of Earth.",
-                  "Come back when the creature that drinks the land is gone, and not before."]}]
+                  "Come back when the creature that drinks the land is gone, and not before.",
+            "The fen-folk's wardens still watch the causeways on the wet side of the cape. Wait in their blind side till the eyes close, then go."]}]
     npc("ert_sarda", "sage_earth", 7, 5, sarda,
           cutscene={"id": "ert_sarda_rod", "requiredFlags": ["VAMPIRE_DEFEATED"], "onceFlag": "ERT_O_ROD_GIVEN"})
     npc("ert_sarda_pupil_a", "healer", 4, 7, [

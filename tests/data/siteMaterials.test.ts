@@ -57,12 +57,12 @@ describe('L10: materials by place type', () => {
   });
 
   it('RED: a house floored with crypt slate, a tower with a sarcophagus, an unknown type', () => {
-    const house: Src = { ground: '___\nWWW\n', materials: { floor: { from: 'ar_temple_floor_cool' }, in_wall_top: { from: 'in_wall_top' } } };
+    const house: Src = { ground: '___\nWWW\n', materials: { floor: { from: 'ar_temple_floor_cool' }, in_wall_top: { from: 'cs2t_house_ceiling' } } };
     expect(materialErrors('house', house)).toEqual(['floor from ar_temple_floor_cool is not a house floor']);
-    expect(materialErrors('house', { ...house, materials: { in_wall_top: { from: 'in_wall_top' } } })).toEqual(["floor (_) has no material of the house's"]);
-    const tower: Src = { ground: '---\n', materials: { floor_stone: { from: 'ar_temple_floor' } }, objects: [{ parts: [['cs1_sarcophagus_0_0'], ['cs1_sarcophagus_1_0']] }] };
+    expect(materialErrors('house', { ...house, materials: { in_wall_top: { from: 'cs2t_house_ceiling' } } })).toEqual(["floor (_) has no material of the house's"]);
+    const tower: Src = { ground: '---\n', materials: { floor_stone: { from: 'cs2t_tower_floor' } }, objects: [{ parts: [['cs1_sarcophagus_0_0'], ['cs1_sarcophagus_1_0']] }] };
     expect(materialErrors('tower', tower)).toEqual(['prop cs1_sarcophagus does not belong in a tower']);
-    expect(materialErrors('crypt', { ...tower, objects: [] })).toEqual(['floor_stone from ar_temple_floor is not a crypt floor']);
+    expect(materialErrors('crypt', { ...tower, objects: [] })).toEqual(['floor_stone from cs2t_tower_floor is not a crypt floor']);
     expect(materialErrors('palace', tower)).toEqual(['unknown place type palace']);
   });
 });

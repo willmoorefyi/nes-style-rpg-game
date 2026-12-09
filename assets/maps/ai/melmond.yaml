@@ -14,6 +14,8 @@ art:
   patches: {ert_melmond_bloom: assets/maps/ai/melmond/patch_ert_melmond_bloom.png}
 entrances:
   gate: [43, 19]
+  melmond_undercroft_a: [33, 6]
+  melmond_undercroft_b: [38, 24]
   weapon_shop: [32, 19]
   armor_shop: [38, 19]
   white_magic: [7, 19]
@@ -83,7 +85,7 @@ npcs:
   - condition: EARTH_CRYSTAL_LIT
     text: [My cousin came over the range through the giant's tunnel last week. Brought turnips. Turnips!]
   - text: ['West of town the range is a wall, with one tunnel through it. A giant lies across the tunnel and won''t budge.', 'He grumbles about his stomach. I''d say a giant that size only eats stones,
-        and only the red, shiny kind.']
+        and only the red, shiny kind.', 'Past the giant, on the wet side, there''s a fen the old folk carved up with stone lizards. Folk who went there came back stiff as statues, if they came back.']
 - id: melmond_well_keeper
   sprite: villager_f
   x: 22
@@ -91,7 +93,8 @@ npcs:
   dialog:
   - condition: EARTH_CRYSTAL_LIT
     text: ['Hear that? Water, down the well again! Sweet, too. I''d almost forgotten the taste.']
-  - text: ['Thirty fathoms of rope, and the bucket comes up full of grey sand. My grandfather dug this well.', 'He said it would never run dry. He also said the moon was a turnip, mind.']
+  - text: ['Thirty fathoms of rope, and the bucket comes up full of grey sand. My grandfather dug this well.', 'He said it would never run dry. He also said the moon was a turnip, mind.', The well went
+        dry the year the houses fell. My grandmother said the old fonts under the town were fed from the same spring. Now the rot comes up through the cellars instead.]
 - id: melmond_oak_child
   sprite: girl
   x: 21
@@ -187,6 +190,8 @@ npcs:
 transitions:
 - {x: 45, y: 19, targetMap: overworld, targetEntrance: ert_melmond}
 - {x: 45, y: 20, targetMap: overworld, targetEntrance: ert_melmond}
+- {x: 33, y: 5, targetMap: ert-undercroft-b1, targetEntrance: arrival}
+- {x: 38, y: 23, targetMap: ert-undercroft-b1, targetEntrance: arrival_b}
 - {x: 32, y: 18, targetMap: melmond-weapon-shop, targetEntrance: door, effect: door}
 - {x: 38, y: 18, targetMap: melmond-armor-shop, targetEntrance: door, effect: door}
 - {x: 7, y: 18, targetMap: melmond-white-magic, targetEntrance: door, effect: door}
@@ -217,6 +222,12 @@ inspect:
 - x: 36
   y: 23
   text: ['Fallen stone and grey, crumbling timber. Someone has chalked on the last wall: GONE TO THE QUAY.', The chalk is old. There has not been a ship for the quay in a long while.]
+- x: 33
+  y: 5
+  text: ['A cellar hatch, its boards furred with grey rot. A sour mist breathes up through the cracks.', A ladder goes down into the dark.]
+- x: 38
+  y: 23
+  text: ['A cellar hatch, its boards furred with grey rot. A sour mist breathes up through the cracks.', A ladder goes down into the dark.]
 patches:
 - id: ert_melmond_bloom
   flag: EARTH_CRYSTAL_LIT

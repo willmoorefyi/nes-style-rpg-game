@@ -43,13 +43,61 @@ export interface MapWater {
   rows: [number, number, number][];
   ripple: number;
   glint: number;
+  /** CS-3: the water patches (their cells wet or dry while their flags are set). */
+  patches?: MapWaterPatch[];
 }
 
-/** The site fields of `MapData` (CS-0: M3's sequences; CS-2: M7's dark; CS-2 fix2: the water). */
+/** CS-3 (M6): water cells a patch adds (`wet`) or dries up (not `wet`) while its flag is set, so the shimmer follows
+ *  the water level (a drained basin stops shimmering). Patches apply in list order; the last one set wins. */
+export interface MapWaterPatch {
+  flag: string;
+  rows: [number, number, number][];
+  wet: boolean;
+}
+
+/** CS-3 (M5): a rail line. Stepping onto `path[0]` (its parked cart) boards the first line there whose `requiredFlag`
+ *  holds; the party rides every cell to `path[last]` (a transition on the path ends the ride and is taken). Cells
+ *  after the first may block walking (rail-only: a trestle over a chasm, a line over a clay sink). `back` marks a
+ *  return line (its far end is reached on foot too, so the "rides are needed" check skips it). */
+export interface MapConveyor {
+  id: string;
+  path: [number, number][];
+  requiredFlag?: string;
+  ride?: 'cart';
+  back?: boolean;
+}
+
+/** CS-3: a warden's blink on real time (in memory, never saved; D-CS22): its eyes are shut for `shutMs` (the last
+ *  `warnMs` of it flickering), then open for `openMs`. `flag` is held while they are open (a hazard and the glare
+ *  read it); `eyesFlag` while they show open (open, and the flicker's on beats: the warden's art). */
+export interface MapBlink {
+  flag: string;
+  eyesFlag: string;
+  openMs: number;
+  shutMs: number;
+  warnMs: number;
+  phaseMs: number;
+  /** Lines shown the first time its glare hurts on a map load ("The warden's eyes burn into you."). */
+  text?: string[];
+}
+
+/** CS-3: a rot-mist bank's slow drift, drawn over its cells (`rows`, as `MapWater`) while `flag` is unset, in two
+ *  15-bit colours (0xRRGGBB). Drawing only: the bank's collision is its base terrain and a patch on `flag`. */
+export interface MapMist {
+  flag: string;
+  rows: [number, number, number][];
+  colors: [number, number];
+}
+
+/** The site fields of `MapData` (CS-0: M3's sequences; CS-2: M7's dark; CS-2 fix2: the water; CS-3: the rails, the
+ *  blinks and the mist). */
 export interface MapDataSiteFields {
   sequences?: MapSequence[];
   dark?: MapDark;
   water?: MapWater;
+  conveyors?: MapConveyor[];
+  blinks?: MapBlink[];
+  mist?: MapMist[];
 }
 
 /** The site fields of `MapNPC` (CS-0: M1's gold chests). */
@@ -74,7 +122,7 @@ export interface MapInspectSiteFields {
 }
 
 /** The site-only field names (D-CS18): a map not in `sites.yaml` may carry none of them. */
-export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water'] as const;
+export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water', 'conveyors', 'blinks', 'mist'] as const;
 export const SITE_NPC_FIELDS = ['chestGold'] as const;
 export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'blockedText', 'onText',
   'offText', 'once'] as const;

@@ -12,6 +12,7 @@
  */
 import { fieldStep, type FieldState } from '../systems/fieldRules.js';
 import { inspectOutcome, sequenceStep } from '../systems/fieldRulesSites.js';
+import { rideAt } from '../systems/fieldRulesRails.js';
 import { SITE_FLAG } from '../core/GameFlags.js';
 import type { MapData, MapTransition, SiteData } from '../types/index.js';
 
@@ -27,6 +28,8 @@ export interface SiteSolverInput {
   outsideEntrances: (mapId: string) => ReadonlySet<string> | null;
   /** S4 / S6 probes: these flags can never be set. */
   forbid?: ReadonlySet<string>;
+  /** CS-3 S6 probes: these rail lines (ids) never run (their carts stay put; a step onto one is a plain step). */
+  noLines?: ReadonlySet<string>;
 }
 
 export interface SiteState {
@@ -98,14 +101,20 @@ export class SiteGraph {
       if (inspect && (inspect.setFlags.length || inspect.clearFlags.length)) {
         out.push({ state: { ...s, flags: this.withFlags(s, inspect.setFlags, inspect.clearFlags) }, act: { kind: 'use', dx, dy } });
       }
-      const r = fieldStep(map, s, to, fs);
-      if (!r.ok) continue;
+      const r0 = fieldStep(map, s, to, fs);
+      if (!r0.ok) continue;
       const step: SiteAction = { kind: 'step', dx, dy };
-      let flags = this.withFlags(s, r.setFlags, []);
+      let flags = this.withFlags(s, r0.setFlags, []);
+      // CS-3 (M5): a step onto a parked cart rides its line to the end (a transition on it ends the ride there)
+      const ride = r0.transition ? null : rideAt(map, to, new Set([...this.input.flags, ...flags]));
+      const rode = ride && !this.input.noLines?.has(ride.line.id) ? ride : null;
+      const end = rode ? rode.cells[rode.cells.length - 1] : to;
+      const r = rode ? { ...r0, transition: rode.transition, encounter: undefined } : r0;
+      if (rode) this.reached.add(`line:${rode.line.id}`);
       if (r.transition) {
         const a = arrival(this.input.maps, r.transition);
         if (!this.input.maps.has(r.transition.targetMap)) {
-          const exit = `exit:${s.map}:${to.x},${to.y}`;
+          const exit = `exit:${s.map}:${end.x},${end.y}`;
           out.push({ exit, act: step });
           // out on the world (or the town), the party may walk to any other door of the site whose `reachNeeds` it
           // now holds (the doors share one component with the site's elements on: world.py's `sites`)
@@ -113,7 +122,7 @@ export class SiteGraph {
             const e = this.input.maps.get(d.target)?.entrances?.[d.targetEntrance];
             if (e && (d.reachNeeds ?? []).every((f) => flags.includes(f))) {
               out.push({ state: { map: d.target, x: e[0], y: e[1], flags, progress: [] },
-                act: { kind: 'outside', door: i, from: { map: s.map, x: to.x, y: to.y } } });
+                act: { kind: 'outside', door: i, from: { map: s.map, x: end.x, y: end.y } } });
             }
           });
         } else if (a) out.push({ state: { ...a, flags, progress: [] }, act: step });  // a new map: no sequence started (D-CS6)
@@ -125,7 +134,7 @@ export class SiteGraph {
       }
       const seq = sequenceStep(map, new Map(s.progress), to, new Set([...this.input.flags, ...flags]));
       flags = this.withFlags({ flags }, seq.setFlags, []);
-      out.push({ state: { map: s.map, x: to.x, y: to.y, flags, progress: [...seq.progress.entries()].filter(([, v]) => v > 0).sort() }, act: step });
+      out.push({ state: { map: s.map, x: end.x, y: end.y, flags, progress: [...seq.progress.entries()].filter(([, v]) => v > 0).sort() }, act: step });
     }
     return out;
   }

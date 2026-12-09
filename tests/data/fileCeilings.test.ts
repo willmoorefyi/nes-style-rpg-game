@@ -61,6 +61,9 @@ const NEW_FILES = [
   'src/scenes/exploration/FieldRooms.ts', 'src/scenes/exploration/FieldGateRefusal.ts', 'assets-src/tools/rooms_bake.py',
   // pass CS (docs/CLASSIC_SITES_PLAN.md 3.2 G7): the Classic sites' new source files
   'src/types/sites.ts', 'src/core/schemaValidationSites.ts', 'src/systems/fieldRulesSites.ts',
+  // CS-3-M: the rails, blinks, mist and the riding cart
+  'src/systems/fieldRulesRails.ts', 'src/core/schemaValidationRails.ts', 'src/scenes/exploration/FieldRide.ts',
+  'src/scenes/exploration/mist/mistMotion.ts', 'src/scenes/exploration/mist/MistDrift.ts',
   'src/scenes/exploration/FieldSites.ts', 'src/sites/siteSolver.ts', 'src/sites/siteLoad.ts', 'src/sites/siteChecks.ts',
   // CS-1L (docs/CLASSIC_SITES_PLAN.md 9.2a): the lessons' checks (L3 gates, L4 state pairs, L8 routes) and the graph
   'src/sites/siteGraph.ts', 'src/sites/siteGates.ts', 'src/sites/siteRoute.ts', 'src/sites/statePairs.ts',

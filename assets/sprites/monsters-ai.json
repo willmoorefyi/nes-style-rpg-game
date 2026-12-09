@@ -194,24 +194,42 @@
     },
     {
       "file": "monsters-ai-33.png",
+      "w": 2038,
+      "h": 1932,
+      "filter": "linear"
+    },
+    {
+      "file": "monsters-ai-34.png",
       "w": 2040,
       "h": 1992,
       "filter": "linear"
     },
     {
-      "file": "monsters-ai-34.png",
-      "w": 1770,
-      "h": 1770,
-      "filter": "linear"
-    },
-    {
       "file": "monsters-ai-35.png",
-      "w": 2026,
-      "h": 1584,
+      "w": 1680,
+      "h": 1568,
       "filter": "linear"
     },
     {
       "file": "monsters-ai-36.png",
+      "w": 1888,
+      "h": 2006,
+      "filter": "linear"
+    },
+    {
+      "file": "monsters-ai-37.png",
+      "w": 1890,
+      "h": 2006,
+      "filter": "linear"
+    },
+    {
+      "file": "monsters-ai-38.png",
+      "w": 1770,
+      "h": 1180,
+      "filter": "linear"
+    },
+    {
+      "file": "monsters-ai-39.png",
       "w": 1770,
       "h": 885,
       "filter": "linear"
@@ -970,72 +988,72 @@
       "floating": false,
       "frames": {
         "idle": [
-          20,
-          20
+          160,
+          400
         ],
         "idle_b": [
-          120,
-          20
+          260,
+          400
         ],
         "atk_wind1": [
-          220,
-          20
+          360,
+          400
         ],
         "atk_wind2": [
-          320,
-          20
+          460,
+          400
         ],
         "atk_mid": [
-          420,
-          20
+          560,
+          400
         ],
         "attack": [
-          520,
-          20
+          20,
+          500
         ],
         "atk_follow": [
-          20,
-          120
+          120,
+          500
         ],
         "atk_recover": [
-          120,
-          120
+          220,
+          500
         ],
         "hurt_in1": [
-          220,
-          120
+          320,
+          500
         ],
         "hurt_in2": [
-          320,
-          120
+          420,
+          500
         ],
         "hurt": [
-          420,
-          120
+          520,
+          500
         ],
         "daze": [
-          520,
-          120
+          20,
+          600
         ],
         "daze_b": [
-          20,
-          220
+          120,
+          600
         ],
         "kneel_in1": [
-          120,
-          220
+          220,
+          600
         ],
         "kneel_in2": [
-          220,
-          220
+          320,
+          600
         ],
         "kneel": [
-          320,
-          220
+          420,
+          600
         ],
         "kneel_b": [
-          420,
-          220
+          520,
+          600
         ]
       },
       "anim": true,
@@ -1060,7 +1078,7 @@
         77
       ],
       "sequence_version": 1,
-      "page": 34,
+      "page": 36,
       "scale": 2.95,
       "texScale": 2.95
     },
@@ -1790,72 +1808,72 @@
       "floating": false,
       "frames": {
         "idle": [
-          300,
-          370
+          325,
+          485
         ],
         "idle_b": [
-          405,
-          370
+          430,
+          485
         ],
         "atk_wind1": [
-          510,
-          370
+          535,
+          485
         ],
         "atk_wind2": [
-          615,
-          370
+          640,
+          485
         ],
         "atk_mid": [
-          720,
-          370
+          745,
+          485
         ],
         "attack": [
           5,
-          495
+          640
         ],
         "atk_follow": [
           110,
-          495
+          640
         ],
         "atk_recover": [
           215,
-          495
+          640
         ],
         "hurt_in1": [
           320,
-          495
+          640
         ],
         "hurt_in2": [
           425,
-          495
+          640
         ],
         "hurt": [
           530,
-          495
+          640
         ],
         "daze": [
           635,
-          495
+          640
         ],
         "daze_b": [
           740,
-          495
+          640
         ],
         "kneel_in1": [
           5,
-          580
+          725
         ],
         "kneel_in2": [
           110,
-          580
+          725
         ],
         "kneel": [
           215,
-          580
+          725
         ],
         "kneel_b": [
           320,
-          580
+          725
         ]
       },
       "anim": true,
@@ -1880,7 +1898,7 @@
         99
       ],
       "sequence_version": 1,
-      "page": 35,
+      "page": 33,
       "scale": 2.4,
       "texScale": 2.4
     },
@@ -3382,6 +3400,109 @@
       "scale": 2,
       "texScale": 2
     },
+    "deep_delver": {
+      "cell": [
+        128,
+        128
+      ],
+      "footRow": 122,
+      "floating": false,
+      "frames": {
+        "idle": [
+          10,
+          10
+        ],
+        "idle_b": [
+          140,
+          10
+        ],
+        "atk_wind1": [
+          270,
+          10
+        ],
+        "atk_wind2": [
+          400,
+          10
+        ],
+        "atk_mid": [
+          530,
+          10
+        ],
+        "attack": [
+          10,
+          140
+        ],
+        "atk_follow": [
+          140,
+          140
+        ],
+        "atk_recover": [
+          270,
+          140
+        ],
+        "hurt_in1": [
+          400,
+          140
+        ],
+        "hurt_in2": [
+          530,
+          140
+        ],
+        "hurt": [
+          10,
+          270
+        ],
+        "daze": [
+          140,
+          270
+        ],
+        "daze_b": [
+          270,
+          270
+        ],
+        "kneel_in1": [
+          400,
+          270
+        ],
+        "kneel_in2": [
+          530,
+          270
+        ],
+        "kneel": [
+          10,
+          400
+        ],
+        "kneel_b": [
+          140,
+          400
+        ]
+      },
+      "anim": true,
+      "holds": [],
+      "lungePx": 28,
+      "hasRaise": false,
+      "opaqueRight": 107,
+      "head": [
+        76,
+        6
+      ],
+      "idleBox": [
+        21,
+        6,
+        107,
+        122
+      ],
+      "travelTop": 5,
+      "lungeRight": 109,
+      "homeX": [
+        16,
+        111
+      ],
+      "sequence_version": 1,
+      "page": 33,
+      "scale": 2.9,
+      "texScale": 2.9
+    },
     "deepeyes": {
       "cell": [
         128,
@@ -3685,7 +3806,7 @@
         97
       ],
       "sequence_version": 1,
-      "page": 33,
+      "page": 34,
       "scale": 2.4,
       "texScale": 2.4
     },
@@ -4445,7 +4566,7 @@
         77
       ],
       "sequence_version": 1,
-      "page": 33,
+      "page": 34,
       "scale": 2.4,
       "texScale": 2.4
     },
@@ -5612,7 +5733,7 @@
         64
       ],
       "sequence_version": 1,
-      "page": 33,
+      "page": 34,
       "scale": 3.5,
       "texScale": 3.5,
       "kneelSink": 6
@@ -5933,72 +6054,72 @@
       "floating": false,
       "frames": {
         "idle": [
-          520,
-          220
+          260,
+          300
         ],
         "idle_b": [
-          20,
-          320
+          360,
+          300
         ],
         "atk_wind1": [
-          120,
-          320
+          460,
+          300
         ],
         "atk_wind2": [
-          220,
-          320
+          560,
+          300
         ],
         "atk_mid": [
-          320,
-          320
+          20,
+          400
         ],
         "attack": [
-          420,
-          320
+          120,
+          400
         ],
         "atk_follow": [
-          520,
-          320
+          220,
+          400
         ],
         "atk_recover": [
-          20,
-          420
+          320,
+          400
         ],
         "hurt_in1": [
-          120,
-          420
+          420,
+          400
         ],
         "hurt_in2": [
-          220,
-          420
+          520,
+          400
         ],
         "hurt": [
-          320,
-          420
+          20,
+          500
         ],
         "daze": [
-          420,
-          420
+          120,
+          500
         ],
         "daze_b": [
-          520,
-          420
+          220,
+          500
         ],
         "kneel_in1": [
-          20,
-          520
+          320,
+          500
         ],
         "kneel_in2": [
-          120,
-          520
+          420,
+          500
         ],
         "kneel": [
-          220,
-          520
+          520,
+          500
         ],
         "kneel_b": [
-          320,
-          520
+          20,
+          600
         ]
       },
       "anim": true,
@@ -6023,9 +6144,112 @@
         66
       ],
       "sequence_version": 1,
-      "page": 34,
+      "page": 37,
       "scale": 2.95,
       "texScale": 2.95
+    },
+    "gravemaw": {
+      "cell": [
+        116,
+        80
+      ],
+      "footRow": 76,
+      "floating": false,
+      "frames": {
+        "idle": [
+          2,
+          2
+        ],
+        "idle_b": [
+          120,
+          2
+        ],
+        "atk_wind1": [
+          238,
+          2
+        ],
+        "atk_wind2": [
+          356,
+          2
+        ],
+        "atk_mid": [
+          2,
+          84
+        ],
+        "attack": [
+          120,
+          84
+        ],
+        "atk_follow": [
+          238,
+          84
+        ],
+        "atk_recover": [
+          356,
+          84
+        ],
+        "hurt_in1": [
+          2,
+          166
+        ],
+        "hurt_in2": [
+          120,
+          166
+        ],
+        "hurt": [
+          238,
+          166
+        ],
+        "daze": [
+          356,
+          166
+        ],
+        "daze_b": [
+          2,
+          248
+        ],
+        "kneel_in1": [
+          120,
+          248
+        ],
+        "kneel_in2": [
+          238,
+          248
+        ],
+        "kneel": [
+          356,
+          248
+        ],
+        "kneel_b": [
+          2,
+          330
+        ]
+      },
+      "anim": true,
+      "holds": [],
+      "lungePx": 28,
+      "hasRaise": false,
+      "opaqueRight": 101,
+      "head": [
+        64,
+        17
+      ],
+      "idleBox": [
+        15,
+        17,
+        101,
+        76
+      ],
+      "travelTop": 11,
+      "lungeRight": 112,
+      "homeX": [
+        9,
+        104
+      ],
+      "sequence_version": 1,
+      "page": 36,
+      "scale": 3.5,
+      "texScale": 3.5
     },
     "gray_ooze": {
       "cell": [
@@ -6431,7 +6655,7 @@
         90
       ],
       "sequence_version": 1,
-      "page": 35,
+      "page": 38,
       "scale": 2.95,
       "texScale": 2.95
     },
@@ -8540,7 +8764,7 @@
         71
       ],
       "sequence_version": 1,
-      "page": 36,
+      "page": 39,
       "scale": 2.95,
       "texScale": 2.95
     },
@@ -9669,6 +9893,109 @@
       "page": 6,
       "scale": 2.5,
       "texScale": 2.5
+    },
+    "plague_magus": {
+      "cell": [
+        170,
+        128
+      ],
+      "footRow": 122,
+      "floating": false,
+      "frames": {
+        "idle": [
+          5,
+          5
+        ],
+        "idle_b": [
+          180,
+          5
+        ],
+        "atk_wind1": [
+          355,
+          5
+        ],
+        "atk_wind2": [
+          530,
+          5
+        ],
+        "atk_mid": [
+          5,
+          135
+        ],
+        "attack": [
+          180,
+          135
+        ],
+        "atk_follow": [
+          355,
+          135
+        ],
+        "atk_recover": [
+          530,
+          135
+        ],
+        "hurt_in1": [
+          5,
+          265
+        ],
+        "hurt_in2": [
+          180,
+          265
+        ],
+        "hurt": [
+          355,
+          265
+        ],
+        "daze": [
+          530,
+          265
+        ],
+        "daze_b": [
+          5,
+          395
+        ],
+        "kneel_in1": [
+          180,
+          395
+        ],
+        "kneel_in2": [
+          355,
+          395
+        ],
+        "kneel": [
+          530,
+          395
+        ],
+        "kneel_b": [
+          5,
+          525
+        ]
+      },
+      "anim": true,
+      "holds": [],
+      "lungePx": 27,
+      "hasRaise": false,
+      "opaqueRight": 110,
+      "head": [
+        100,
+        11
+      ],
+      "idleBox": [
+        32,
+        11,
+        110,
+        122
+      ],
+      "travelTop": 8,
+      "lungeRight": 167,
+      "homeX": [
+        29,
+        131
+      ],
+      "sequence_version": 1,
+      "page": 35,
+      "scale": 2.4,
+      "texScale": 2.4
     },
     "purple_worm": {
       "cell": [
@@ -12013,6 +12340,109 @@
       "page": 28,
       "scale": 2.8,
       "texScale": 2.8
+    },
+    "stonegaze": {
+      "cell": [
+        106,
+        80
+      ],
+      "footRow": 76,
+      "floating": false,
+      "frames": {
+        "idle": [
+          2,
+          2
+        ],
+        "idle_b": [
+          110,
+          2
+        ],
+        "atk_wind1": [
+          218,
+          2
+        ],
+        "atk_wind2": [
+          326,
+          2
+        ],
+        "atk_mid": [
+          434,
+          2
+        ],
+        "attack": [
+          2,
+          84
+        ],
+        "atk_follow": [
+          110,
+          84
+        ],
+        "atk_recover": [
+          218,
+          84
+        ],
+        "hurt_in1": [
+          326,
+          84
+        ],
+        "hurt_in2": [
+          434,
+          84
+        ],
+        "hurt": [
+          2,
+          166
+        ],
+        "daze": [
+          110,
+          166
+        ],
+        "daze_b": [
+          218,
+          166
+        ],
+        "kneel_in1": [
+          326,
+          166
+        ],
+        "kneel_in2": [
+          434,
+          166
+        ],
+        "kneel": [
+          2,
+          248
+        ],
+        "kneel_b": [
+          110,
+          248
+        ]
+      },
+      "anim": true,
+      "holds": [],
+      "lungePx": 28,
+      "hasRaise": false,
+      "opaqueRight": 95,
+      "head": [
+        78,
+        28
+      ],
+      "idleBox": [
+        6,
+        28,
+        95,
+        76
+      ],
+      "travelTop": 23,
+      "lungeRight": 103,
+      "homeX": [
+        6,
+        96
+      ],
+      "sequence_version": 1,
+      "page": 37,
+      "scale": 3.5,
+      "texScale": 3.5
     },
     "tarantula": {
       "cell": [

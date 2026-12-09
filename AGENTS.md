@@ -844,8 +844,21 @@ end-of-pass findings report.
   and M8 same-map transitions (layout only), M13 a world patch set from inside a site (the beacon causeway); CS-2: M7
   dark halls (`MapData.dark: {rects | all, lightFlag, radius, radiusUnlit}`, the pure `darkView`, the overlay
   `src/scenes/exploration/FieldDark.ts` owned by `FieldSites`: a round light, radius 4 with the lamp and 1 without,
-  drawing only) and a sequence's `stepText` / `resetText` (a line per correct step and per reset). Later waves add
-  their mechanics at their start (D-CS7).
+  drawing only) and a sequence's `stepText` / `resetText` (a line per correct step and per reset); CS-3 (CS-3-M,
+  `src/systems/fieldRulesRails.ts`, validators `src/core/schemaValidationRails.ts`): M5 rail lines
+  (`MapData.conveyors: [{id, path, requiredFlag?, ride?: cart, back?}]`: a step onto `path[0]`, the parked cart,
+  boards the first line there whose flag holds (shared boarding cells: the points); the hero rolls every cell with
+  input held (`PlayerController.ride`), rail-only cells included (a trestle over a chasm, a line over clay); a
+  transition on the path ends the ride and is taken (`FieldSites.rideDone`); one encounter roll at the end; the cart
+  drawn under and over the hero, `FieldRide.ts`, `assets/sprites/cs3_cart_ride.*`), flag-switched hazards
+  (`Hazard.requiredFlag`) on the wardens' real-time blinks (`MapData.blinks: [{flag, eyesFlag, openMs, shutMs,
+  warnMs, phaseMs, text?}]`, derived flags in `FieldSites.has`, the one flag view the patches and the collision read;
+  never saved, never a gate: S4 skips them, `siteFlagsItems.test.ts` keeps them out of gates and levers), the water
+  shimmer following its patches (`MapData.water.patches`, written by the compiler, `site_paint.water_patches`), the
+  rot mist's drift (`MapData.mist`, `src/scenes/exploration/mist/`), a 0.5 s crossfade on every lever-driven patch
+  (`BakedMapRenderer`, `PATCH_FADE_MS`). The solver rides the lines; S6 treats a flagged line as a gate and fails a
+  line whose far end is reached without riding it (`linesNeeded`, a return line `back` excepted); the compiler's
+  reachability follows rides (`map_graph.RIDES`). Later waves add their mechanics at their start (D-CS7).
 - **Verifier scope (plan 4).** `src/progression/questSites.ts` loads sites.yaml (in the mutation-cache fingerprint);
   `buildQuestWorld` leaves the site maps out of `QuestWorld.maps` (they are `siteMaps`), so a door into one is a dead
   end. Each `worldElements` entry is a `CS-W` row (questMutateRows.ts, inverted polarity: forced on, a new failure
@@ -863,7 +876,14 @@ end-of-pass findings report.
   `a1/town_pravoka_row.py`. ELF (CS-2): `elf/barrow_b1.py` .. `barrow_b3.py` (+ `barrow_common.py`), `moonwell.py`,
   `moonwell_b1.py`, `webwood.py`, `webwood_b1.py`, `gloam_b1.py` .. `gloam_b3.py`, shared `elf/cs_elf_common.py`;
   the world doors (hand-pinned, no ground stamped, CS-L38) `elf/world_sites_cs.py`, joined to act 1's in `world.py`'s
-  `CSW`; Elfheim's barrow mound `elf/town_elfheim_barrow.py`; the Elfheim clue lines `town_elfheim_people.CS_CLUES`.
+  `CSW` (since CS-3 `layouts/world_sites_all.py`). EARTH (CS-3): `earth/deepmine_b1.py` .. `_b4.py` (+
+  `deepmine_common.py`: the rail drawing, the falls, the powder cache), `millrace_b1.py` .. `_b3.py` (+
+  `millrace_common.py`: the lock chamber), `undercroft_b1.py`, `_b2.py` (+ `undercroft_common.py`: the fonts, gutters
+  and mist banks), `mire.py`, `mire_temple.py` (+ `mire_common.py`: the gaze lanes), shared `earth/cs_ert_common.py`;
+  the world doors `earth/world_sites_cs.py` (their spots added after the compose, `LATE_SPOTS`: a composer spot is a
+  kept cell that would shave the Duergar range's flank); Melmond's two hatches `earth/town_melmond_undercroft.py`. The
+  `sites` line walks through the Giant's Tunnel between its mouths (`gates_sites.PASSES`) and reaches a canal-era
+  band's doors with the canal cut (`canal_bands`); Elfheim's barrow mound `elf/town_elfheim_barrow.py`; the Elfheim clue lines `town_elfheim_people.CS_CLUES`.
   The `sites` line reaches a ship band's doors by sea from Pravoka's dock (CS-L39). World checks: `world.py`'s `sites` and `sites_basins` lines (`worldgen/gates_sites.py`,
   `selftest_sites.py`), TS twin `tests/data/siteWorld.test.ts`. Other tests: `tests/data/sites.test.ts`,
   `siteTreasure.test.ts`, `siteFlagsItems.test.ts`, `siteTables.test.ts`, `worldPatchBeacon.test.ts`.
@@ -907,6 +927,13 @@ end-of-pass findings report.
   `cs2_<piece>_<r>_<c>`): a render of any size is keyed on magenta and brought to native px by the majority colour per
   native pixel (never rejected for its size), 15-bit, binary alpha, its place-type textures as the sheet's `materials`
   (`cs2_barrow_floor` ...); a piece without a render falls back to its code-drawn placeholder (`gen/cs2_placeholder*.py`).
+  **CS art (2026-12-08, `~/temp/ff-game/cs_art_fix/README.md`):** the leftover jobs are round-2 sheets
+  (`cs2_art_cut.py --add-job PACK RENDER SHEET_ID`: the pack's `layout.json` boxes; `round: 2`, so a piece they redraw
+  replaces its earlier box, recorded as `replaces`): `r2_props` (grave goods, birch, `den_pit`), `r2_moonstones`,
+  `r2_chute` (the Gloam chute's six floor tiles, `elf/gloam_b1.chute_tiles`, kind `gaolers_chute`) and `r2_icons`
+  (the beacon tower 1x2 `cs2_beacon_tower` / `_lit`, door [0, 1] on (200, 153), its sign west and guard stone east of the
+  door; the Gloam mouth, the Webwood thicket, the crypt stair `cs2_crypt_stair`). The CS-1 3x4 tower and stair stay
+  unused in `cs1_sites`.
 - **Matched texture sets (CS-2 fix, the user's ruling 2026-12-07).** One set per place type (brief
   `~/temp/ff-game/cs2_texture_pack/README.md`; each pack's `layout.json`): the user's ChatGPT render is recorded by
   `python3 -I assets-src/gen/cs2_tex_cut.py --add PACK_DIR RENDER` (recipe `gen/user_art/cs2tex/recipe.yaml`, sha256 and
@@ -915,7 +942,9 @@ end-of-pass findings report.
   wrap seam measured and repaired on x over 1.25, the join checks recorded) into `gen/approved/town/cs2_textures`
   (one band per set: materials `cs2t_<place>_<piece>`, the rubble decals as cells `cs2t_<place>_rubble_a_0_0` ...).
   The place type's row in `site_floor.PLACES` takes them and its `edges.rubble` names the decals (E7). First: the
-  barrow (`01_barrow`). Test: `tests/data/siteTextures.test.ts`.
+  barrow (`01_barrow`); since CS art (2026-12-08) A1's crypt (`09_crypt`), cellar (`10_cellar`), house (`11_house`:
+  boards `_`, earth `-` its ground 2) and tower (`12_tower`: the brazier platform `+`) too, so every Classic place type
+  has its own set and decals. Test: `tests/data/siteTextures.test.ts`.
 - **Construction rules (CS-2 fix, lessons L13-L20).** `SiteFloor.write_floor` applies `layouts/sites/site_rules.py`:
   every prop kind is `lying` / `floor` / `standing` (`site_props.json` `poses`; a lying prop blocks every cell, nothing
   walks behind a prop on the ground, an unclassified kind stops the build), flag-driven props are drawn whole below
@@ -939,10 +968,15 @@ end-of-pass findings report.
 - **Wave results.** CS-1 (A1, sites 1-4): 11 maps, 24 chests; land 33,017; see the plan's implementation log.
   CS-1L: the lessons' checks above, run on A1; the fixes they forced are the plan's "CS-1L result". CS-2 (ELF, sites
   5-8): 10 maps, 29 chests, 3 world doors and 1 town door, bosses 133-136; land unchanged; the plan's "CS-2 result".
+  CS-3 (EARTH, sites 9, 10, 11, 28): 11 maps, 36 chests, 3 world doors (two boarded until CANAL_OPEN, their icons a
+  patch pair) and 2 town doors, bosses 137-140; land unchanged; the plan's "CS-3 result".
 - Previews (`?mute=1&scenario=...`): `cs0_gold`, `cs0_lever`, `cs0_stones`, `cs0_maze`; `cs_01_crypt`, `cs_01_boss`,
   `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`;
   CS-2: `cs0_dark`, `cs0_moonstones`, `cs_05_barrow`, `cs_05_boss`, `cs_06_moonwell`, `cs_06_boss`, `cs_07_webwood`,
-  `cs_07_web`, `cs_07_boss`, `cs_08_gloam`, `cs_08_rim`, `cs_08_boss` and the battles `cs_05_fight` .. `cs_08_fight`.
+  `cs_07_web`, `cs_07_boss`, `cs_08_gloam`, `cs_08_rim`, `cs_08_boss` and the battles `cs_05_fight` .. `cs_08_fight`;
+  CS-3: `cs0_rails`, `cs0_water`, `cs_09_deepmine`, `cs_09_points`, `cs_09_boss`, `cs_10_undercroft`, `cs_10_boss`,
+  `cs_11_mire`, `cs_11_lane`, `cs_11_boss`, `cs_28_millrace`, `cs_28_boss` and the battles `cs_09_fight`,
+  `cs_10_fight`, `cs_11_fight`, `cs_28_fight`.
 
 ### Town themes (AR-W2)
 
@@ -1179,7 +1213,7 @@ one shared HP pool (**20000**, user ruling U-3, which overrides D-U3's 6000 and 
   the first round start, then the next hit reaches i3), `chaos_final` F3 at 0.26; each reaches its interlude within 2
   rounds.
 - **Bestiary:** the three form records are sub-entries listed right after "128 Chaos", in chain order ("128 Chaos
-  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (136: FF1's 128 plus pass CS's site bosses, 129 Grave Warden .. 136 Gloam Gaoler, each its own entry, `docs/CLASSIC_SITES_PLAN.md` D-CS8). **Site-boss looks (CS-L30, user ruling 2026-12-06, option A+C):** each site boss (`baseEnemy`) wears its own sheet, a `monsters.yaml` palette `variant` of its base's sprite (one or two ramps, 15-bit) at a scale in `monster_scale.yaml` big enough to read above its escorts (A1 about 1.2x: 2.4 for a scale-2 base, 2.95 for a 2.5 one, exactly 3 would leave the tier layout rule; CS-2's Barrow King 2.95 and Gloam Gaoler 3.5 on scale-2 bases, CS-L47), smoothed by the EF rule; `tests/data/siteBossLook.test.ts` pins the ramps, the scales, each boss's height over its escorts and each boss fight's `formationFits`. F4 is not an
+  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (140: FF1's 128 plus pass CS's site bosses, 129 Grave Warden .. 140 Gravemaw, each its own entry, `docs/CLASSIC_SITES_PLAN.md` D-CS8). **Site-boss looks (CS-L30, user ruling 2026-12-06, option A+C):** each site boss (`baseEnemy`) wears its own sheet, a `monsters.yaml` palette `variant` of its base's sprite (one or two ramps, 15-bit) at a scale in `monster_scale.yaml` big enough to read above its escorts (A1 about 1.2x: 2.4 for a scale-2 base, 2.95 for a 2.5 one, exactly 3 would leave the tier layout rule; CS-2's Barrow King 2.95 and Gloam Gaoler 3.5 on scale-2 bases, CS-L47), smoothed by the EF rule; `tests/data/siteBossLook.test.ts` pins the ramps, the scales, each boss's height over its escorts and each boss fight's `formationFits`. F4 is not an
   entry: it is the Horizon entry's last pages (F3 stats, info, lore, then F4 stats and info, title "128 Chaos (Core)",
   preview `colossus/chaos_horizon_core/preview.png`). In `mode: seen` a sub-entry and the F4 pages show `???` until
   `SEEN:<id>` is set at the swap. All four stand on the `rim` background, and a form phase's line reads "At 70% HP

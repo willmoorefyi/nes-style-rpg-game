@@ -48,11 +48,17 @@ def outdoor() -> list[dict]:
             (LIT, ["My cousin came over the range through the giant's tunnel last week. Brought turnips. Turnips!"]),
             default=["West of town the range is a wall, with one tunnel through it. A giant lies across the tunnel "
                      "and won't budge.", "He grumbles about his stomach. I'd say a giant that size only eats stones, "
-                     "and only the red, shiny kind."])),
+                     "and only the red, shiny kind.",
+                     # CS-3 (site 11's clue, L5): the Basilisk Mire past the giant
+                     "Past the giant, on the wet side, there's a fen the old folk carved up with stone lizards. "
+                     "Folk who went there came back stiff as statues, if they came back."])),
         npc("melmond_well_keeper", "villager_f", 22, 17, when(
             (LIT, ["Hear that? Water, down the well again! Sweet, too. I'd almost forgotten the taste."]),
             default=["Thirty fathoms of rope, and the bucket comes up full of grey sand. My grandfather dug this well.",
-                     "He said it would never run dry. He also said the moon was a turnip, mind."])),
+                     "He said it would never run dry. He also said the moon was a turnip, mind.",
+                     # CS-3 (site 10's clue, L5): the Undercroft's fonts under the two fallen houses
+                     "The well went dry the year the houses fell. My grandmother said the old fonts under the town "
+                     "were fed from the same spring. Now the rot comes up through the cellars instead."])),
         npc("melmond_oak_child", "girl", 21, 21, when(
             (LIT, ["The old oak has a leaf! One leaf, right at the top. I'm going to name it."]),
             default=["Mum says the big tree on the green isn't dead, only sleeping. It's been sleeping a long time."]),

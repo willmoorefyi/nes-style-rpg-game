@@ -1,0 +1,63 @@
+"""The Melmond Undercroft (cs10): the fonts, their gutters and the rot mist (design sheet
+~/temp/ff-game/cs3/design/site_10.md 5; M2 `setFlag` levers, patches).
+
+A font is a wall prop facing south (1x2 on a north face, reached only from the cell below it). Turning its tap sets
+`CS10_FONT_<n>`: its patches draw the font flowing, its gutter (a stone channel on the floor, drawn from the font to
+its mist bank) wet, and the bank's cells plain floor (the mist gone, nothing left behind, L22). A bank is a floor
+area drawn under one mist prop and blocked while the font is dry; it drifts (`MapData.mist`, the ambient drift).
+"""
+from __future__ import annotations
+
+from cs_ert_common import cs3, deco_at
+
+N = 10
+MIST_COLORS = [0xadb5a5, 0x394239]          # the cut mist's own greys: a light wisp and a dark heart (15-bit)
+
+
+def _rows(cells: list[tuple[int, int]]) -> list[list[int]]:
+    out: list[list[int]] = []
+    for x, y in sorted(cells, key=lambda c: (c[1], c[0])):
+        if out and out[-1][0] == y and out[-1][2] == x - 1:
+            out[-1][2] = x
+        else:
+            out.append([y, x, x])
+    return out
+
+
+def font(f, n: int, x: int, y: int, gutter: list[tuple[int, int]], banks: list[tuple[int, int, int, int]],
+         mist: list[dict]) -> str:
+    """Font n on the face at (x, y) (its top cell; its foot at y + 1, faced from y + 2), its gutter cells in order
+    (ns / ew pieces chosen by their neighbours) and its banks (inclusive rects). Returns its flag."""
+    flag = f"CS{N}_FONT_{n}"
+    f.deco(cs3("font_dry", 1, 2), x, y, on_wall=True)
+    f.patch(f"cs10_font_{n}", flag, [(x, y), (x, y + 1)], ground="F", objects=[deco_at("font_flowing", x, y, 1, 2, on_wall=True)])
+    f.look(x, y + 1, {"condition": flag, "text": ["Clean water runs from the spout. The air round it smells of rain."]},
+           {"text": ["A stone font under a bronze spout shaped like a lily. Its basin is dry and furred with grey rot.",
+                     "A tap is set under the spout. Turn it?"]}, setFlag=flag, once=True,
+           onText=["Far off, pipes knock. Then water, clear and cold, runs from the spout into the basin and down the gutter.",
+                   "Where it runs, the mist draws back."])
+    wet = []
+    cells = set(gutter)
+    for gx, gy in gutter:
+        ew = (gx - 1, gy) in cells or (gx + 1, gy) in cells
+        ns = (gx, gy - 1) in cells or (gx, gy + 1) in cells or (gx, gy - 1) == (x, y + 1)
+        axis = "ns" if ns and not ew else "ew" if ew and not ns else "ew" if ew else "ns"
+        f.deco(cs3(f"gutter_{axis}_dry"), gx, gy, block=False)
+        wet.append(deco_at(f"gutter_{axis}_wet", gx, gy, block=False))
+    f.patch(f"cs10_gutter_{n}", flag, gutter, ground=f.g[gutter[0]], objects=wet)
+    for i, (x0, y0, x1, y1) in enumerate(banks):
+        bank = [(bx, by) for by in range(y0, y1 + 1) for bx in range(x0, x1 + 1)]
+        for c in bank:
+            f.g.set(*c, "-")
+        parts = [[f"cs3_mist_bank_{by % 2}_{bx % 2}" for bx in range(x0, x1 + 1)] for by in range(y0, y1 + 1)]
+        f.deco(parts, x0, y0, behind_rows=0)
+        f.patch(f"cs10_bank_{n}_{i}", flag, bank, ground="-")
+        mist.append({"flag": flag, "rows": _rows(bank), "colors": MIST_COLORS})
+        edge = [(bx, by) for bx, by in bank if any((bx + dx, by + dy) not in bank and f.g[bx + dx, by + dy] in "-_+%"
+                                                for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)))]
+        for bx, by in edge:                            # every face of the bank answers (and says nothing once clear)
+            f.look(bx, by, {"condition": flag, "text": []},
+                   {"text": ["Grey-green mist fills the passage from wall to wall. Its breath is sour and thick.",
+                             "You cannot go on in it."]})
+    return flag
+

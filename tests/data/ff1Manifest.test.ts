@@ -28,7 +28,7 @@ const ENEMIES = read<Array<{ id: string; num?: number; formOf?: string; baseEnem
 const NON_FF1_ENEMIES = ['chaos_orrery', 'chaos_horizon', 'chaos_horizon_core'];
 /** Pass CS's site bosses (D-CS8), numbered after FF1's 128 in site order (user ruling 2026-12-06). */
 const SITE_BOSSES = ['grave_warden', 'fever_wight', 'deserter_mate', 'grey_alpha', 'barrow_king', 'moon_sentinel', 'broodmother',
-  'gloam_gaoler'];
+  'gloam_gaoler', 'deep_delver', 'plague_magus', 'stonegaze', 'gravemaw'];
 const MUSIC = (JSON.parse(readFileSync('assets/data/audio-manifest.json', 'utf-8')) as { music: Record<string, string> }).music;
 
 /** The tranches whose FF1 content may still be missing; each tranche removes its id (CG-11: none). */

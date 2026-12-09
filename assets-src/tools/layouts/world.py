@@ -32,9 +32,7 @@ import world_specs  # noqa: E402
 import world_source as SRC  # noqa: E402
 from a1 import world_a1_checks as A1C  # noqa: E402
 from a1 import world_a1_pins as P  # noqa: E402
-from a1 import world_a1_sites as CSA1  # noqa: E402
-from elf import world_sites_cs as CSELF  # noqa: E402
-CSW = (CSA1, CSELF)       # pass CS: the Classic sites' world doors, by region (a1/world_a1_sites.py, elf/world_sites_cs.py)
+from world_sites_all import CSA1, CSW  # noqa: E402,F401  (pass CS: the Classic sites' world doors, by region)
 from world_api import (BARRIERS, CANOE_BARRIERS, DOCKS_ALLOWED, EXEMPT_CAP, G2_MIN, LAND_TARGET,  # noqa: E402
                           NORTH_REGIONS, REGIONS, SEA_CLASS, SEAM_MARGIN, TAIGA_MIN)
 from worldgen import (bundle, compose, gates, gates_berths, gates_canoe, gates_ff1, gates_fords, gates_hike, gates_ranges,  # noqa: E402
@@ -73,6 +71,7 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
         objs, insp, rc["errors"] = objs + cs["objects"], insp + cs["inspect"], rc["errors"] + cs["errors"]
     people = {(n["x"], n["y"]) for n in rc["npcs"]}
     sp, sp_err = spots.resolve(g, b.spots, b.sites, docks, blocked, SRC.covered(objs) | people)
+    sp.update({k: {"at": list(c), "kind": "land"} for m in CSW for k, c in getattr(m, "LATE_SPOTS", {}).items()})  # CS-3
     doc = SRC.document(g, meta, trans, objs, insp, sp, rc)
     doc["patches"] += [p for m in CSW for p in m.patches()]   # pass CS-1: the causeway and the lit tower
     doc["ambient"] = [*(doc.get("ambient") or []), *(a for m in CSW for a in m.ambient())]

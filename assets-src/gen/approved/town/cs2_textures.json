@@ -80,6 +80,46 @@
   [],
   [],
   [],
+  [],
+  [
+   "cs2t_crypt_rubble_a_0_0",
+   "cs2t_crypt_rubble_b_0_0",
+   "cs2t_crypt_rubble_c_0_0",
+   "cs2t_crypt_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "cs2t_cellar_rubble_a_0_0",
+   "cs2t_cellar_rubble_b_0_0",
+   "cs2t_cellar_rubble_c_0_0",
+   "cs2t_cellar_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "cs2t_house_rubble_a_0_0",
+   "cs2t_house_rubble_b_0_0",
+   "cs2t_house_rubble_c_0_0",
+   "cs2t_house_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "cs2t_tower_rubble_a_0_0",
+   "cs2t_tower_rubble_b_0_0",
+   "cs2t_tower_rubble_c_0_0",
+   "cs2t_tower_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
   []
  ],
  "kit": "town",
@@ -135,6 +175,54 @@
   "cs2t_cavern_water": [
    768,
    1248,
+   192,
+   192
+  ],
+  "cs2t_cellar_ceiling": [
+   0,
+   2208,
+   192,
+   192
+  ],
+  "cs2t_cellar_face": [
+   192,
+   2208,
+   192,
+   96
+  ],
+  "cs2t_cellar_floor": [
+   384,
+   2208,
+   192,
+   192
+  ],
+  "cs2t_cellar_ground2": [
+   576,
+   2208,
+   192,
+   192
+  ],
+  "cs2t_crypt_ceiling": [
+   0,
+   1968,
+   192,
+   192
+  ],
+  "cs2t_crypt_face": [
+   192,
+   1968,
+   192,
+   96
+  ],
+  "cs2t_crypt_floor": [
+   384,
+   1968,
+   192,
+   192
+  ],
+  "cs2t_crypt_ground2": [
+   576,
+   1968,
    192,
    192
   ],
@@ -216,6 +304,30 @@
    192,
    192
   ],
+  "cs2t_house_ceiling": [
+   0,
+   2448,
+   192,
+   192
+  ],
+  "cs2t_house_face": [
+   192,
+   2448,
+   192,
+   96
+  ],
+  "cs2t_house_floor": [
+   384,
+   2448,
+   192,
+   192
+  ],
+  "cs2t_house_ground2": [
+   576,
+   2448,
+   192,
+   192
+  ],
   "cs2t_sea_cave_ceiling": [
    0,
    1488,
@@ -267,6 +379,30 @@
   "cs2t_thicket_ground2": [
    576,
    768,
+   192,
+   192
+  ],
+  "cs2t_tower_ceiling": [
+   0,
+   2688,
+   192,
+   192
+  ],
+  "cs2t_tower_face": [
+   192,
+   2688,
+   192,
+   96
+  ],
+  "cs2t_tower_floor": [
+   384,
+   2688,
+   192,
+   192
+  ],
+  "cs2t_tower_ground2": [
+   576,
+   2688,
    192,
    192
   ],
@@ -1288,6 +1424,466 @@
    "place": "den",
    "scale": 1.0,
    "sha256": "8103da6fea1ab37d82a2fc610cf3c536a6bd83df6153f891d000c1fa88ad7fb4",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "09_crypt": {
+   "checks": {
+    "ceiling0_face0": 11.472,
+    "ceiling191_face0": 11.475,
+    "courses_corr": 0.009,
+    "face7_face56": 2.016,
+    "face_ceiling_shared": 6,
+    "floor_ground2_dluma": 8.19
+   },
+   "date": "2026-12-08",
+   "file": "09_crypt.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 2.3,
+     "band_y": 0.16,
+     "colours": 8,
+     "despeckled": 340,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.05,
+     "seam_y": 0.092
+    },
+    "face": {
+     "band_x": 15.82,
+     "colours": 16,
+     "despeckled": 3,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.112
+    },
+    "floor": {
+     "band_x": 12.02,
+     "band_y": 7.53,
+     "colours": 16,
+     "despeckled": 138,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.084,
+     "seam_y": 0.132
+    },
+    "ground2": {
+     "band_x": 4.04,
+     "band_y": 49.31,
+     "colours": 16,
+     "despeckled": 65,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 4.359,
+      "overlap": 24
+     },
+     "seam_x": 1.008,
+     "seam_y": 0.389
+    },
+    "rubble_a": {
+     "despeckled": 1,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "crypt",
+   "scale": 1.0,
+   "sha256": "9b901b6efa50183c2254e0a822f29d323294c445f4acb418b5c128ae2a1acd3b",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "10_cellar": {
+   "checks": {
+    "ceiling0_face0": 3.58,
+    "ceiling191_face0": 3.572,
+    "courses_corr": 0.576,
+    "face7_face56": 2.72,
+    "face_ceiling_shared": 11,
+    "floor_ground2_dluma": 27.86
+   },
+   "date": "2026-12-08",
+   "file": "10_cellar.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 0.12,
+     "band_y": 0.7,
+     "colours": 12,
+     "despeckled": 805,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.087,
+     "seam_y": 0.033
+    },
+    "face": {
+     "band_x": 3.92,
+     "colours": 16,
+     "despeckled": 121,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.99
+    },
+    "floor": {
+     "band_x": 6.54,
+     "band_y": 9.6,
+     "colours": 16,
+     "despeckled": 112,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.195,
+     "seam_y": 0.151
+    },
+    "ground2": {
+     "band_x": 3.73,
+     "band_y": 1.8,
+     "colours": 16,
+     "despeckled": 276,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.163,
+     "seam_y": 0.152
+    },
+    "rubble_a": {
+     "despeckled": 3,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 5,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 3,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "cellar",
+   "scale": 1.0,
+   "sha256": "853c68c727d173f9dd20bb37c69d0481481fc151b82c394aa57cfd0e2b02f1c8",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "11_house": {
+   "checks": {
+    "ceiling0_face0": 5.32,
+    "ceiling191_face0": 5.29,
+    "courses_corr": 0.454,
+    "face7_face56": 5.928,
+    "face_ceiling_shared": 13,
+    "floor_ground2_dluma": 2.64
+   },
+   "date": "2026-12-08",
+   "file": "11_house.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 0.67,
+     "band_y": 2.17,
+     "colours": 13,
+     "despeckled": 173,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.255,
+     "seam_y": 0.198
+    },
+    "face": {
+     "band_x": 8.42,
+     "colours": 16,
+     "despeckled": 43,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.094
+    },
+    "floor": {
+     "band_x": 0.76,
+     "band_y": 8.97,
+     "colours": 16,
+     "despeckled": 84,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.359,
+     "seam_y": 0.053
+    },
+    "ground2": {
+     "band_x": 2.42,
+     "band_y": 1.01,
+     "colours": 16,
+     "despeckled": 163,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.213,
+     "seam_y": 0.17
+    },
+    "rubble_a": {
+     "despeckled": 1,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 3,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "house",
+   "scale": 1.0,
+   "sha256": "c331e0a661898059d603037c8a5c8508f64854cd23a8536b0aea0fc8f496fa11",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "12_tower": {
+   "checks": {
+    "ceiling0_face0": 14.333,
+    "ceiling191_face0": 14.318,
+    "courses_corr": 0.0,
+    "face7_face56": 1.394,
+    "face_ceiling_shared": 5,
+    "floor_ground2_dluma": 35.48
+   },
+   "date": "2026-12-08",
+   "file": "12_tower.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 1.6,
+     "band_y": 1.74,
+     "colours": 8,
+     "despeckled": 148,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.154,
+     "seam_y": 0.243
+    },
+    "face": {
+     "band_x": 6.69,
+     "colours": 16,
+     "despeckled": 1,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.278
+    },
+    "floor": {
+     "band_x": 6.27,
+     "band_y": 9.13,
+     "colours": 16,
+     "despeckled": 127,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.218,
+     "seam_y": 0.254
+    },
+    "ground2": {
+     "band_x": 12.56,
+     "band_y": 11.34,
+     "colours": 16,
+     "despeckled": 4,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.161,
+     "seam_y": 0.197
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 2,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 4,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "tower",
+   "scale": 1.0,
+   "sha256": "7b2a13921cee159f0d3b859a9d057499d4cf1cffc4d27bc5b82c6ce52716b5ad",
    "source_size": [
     1536,
     1024

@@ -50,7 +50,8 @@ npcs:
   y: 7
   dialog:
   - condition: CANAL_OPEN
-    text: ['Hear that hiss? That''s the sea in my canal! Forty years of chalk, and it''s water at last.', 'Your ship can run west through the cut now. The strait is beyond, and Melmond past it.']
+    text: ['Hear that hiss? That''s the sea in my canal! Forty years of chalk, and it''s water at last.', 'Your ship can run west through the cut now. The strait is beyond, and Melmond past it.', 'That
+        blast woke my grandfather''s millrace. The culvert''s burst on the hogback''s west foot. The lock levers still work: drain a chamber to walk its bed, flood it to float the pontoons.']
   - condition: item:tnt
     text: ['Is that blasting powder? Sealed and dry, too! Give it here before I wake from this dream!']
   - text: ['Nerrick, foreman. Those are the canal plans. Forty years I''ve redrawn them, and the saddle still stands.', Picks just ring off it. Fire can't crack it. We need something that bursts the rock
@@ -104,14 +105,18 @@ npcs:
   y: 20
   dialog:
   - condition: CANAL_OPEN
-    text: [Back to honest digging now the saddle's gone. Ore doesn't fight back.]
+    text: ['The Deepmine''s north of the hall, under the range. We left the powder in the magazine and the carts on the rails.', 'The carts go where your legs can''t, but they only go one way.']
   - text: [I've broken six picks on that saddle. Six!]
   wander: true
 - id: ert_dwarf_miner_b
   sprite: dwarf_miner
   x: 25
   y: 18
-  dialog: [Mind the carts. They roll when you least expect it.]
+  dialog:
+  - condition: CANAL_OPEN
+    text: ['Did you feel that blast? Shook the whole mountain. Nerrick''s powder''s cracked open the old workings, I''d swear it: the Deepmine north of the hall, and the millrace under the hogback.', Nobody's
+        been down there in forty years.]
+  - text: [Mind the carts. They roll when you least expect it.]
   wander: true
 - id: ert_dwarf_cook
   sprite: dwarf_woman
@@ -149,7 +154,8 @@ npcs:
   y: 16
   dialog:
   - condition: CANAL_OPEN
-    text: ['From the ridge I watched the water run through. White foam, then calm. Beautiful.']
+    text: ['From the ridge I watched the water run through. White foam, then calm. Beautiful.', 'Since the canal went up, things come and go from the old mines at night. Deep things, from under the roots
+        of the mountain. If you''re going down there, go armed.']
   - text: [I keep watch on the ridge. Nothing moves on the Aldi I don't see.]
 - id: dwarf-item-keeper
   sprite: dwarf_trader

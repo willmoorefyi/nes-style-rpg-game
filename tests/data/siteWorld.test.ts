@@ -34,30 +34,47 @@ const at = (e: string): [number, number] => W.entrances![e];
 const key = ([x, y]: [number, number]): number => y * W.width + x;
 
 /** CS-2: the walkable cells beside every dock (and berth) the ship reaches from Pravoka's, Bikke beaten. */
-function landfall(): [number, number][] {
+function landfall(flags: string[] = [...BASE, 'BIKKE_DEFEATED']): [number, number][] {
   const docks = W.docks ?? [];
   const home = docks.find((d) => d.id === 'a1_pravoka')!;
-  const sea = reach([[home.x, home.y]], state([...BASE, 'BIKKE_DEFEATED'], 'ship'));
+  const sea = reach([[home.x, home.y]], state(flags, 'ship'));
   const out: [number, number][] = [];
   for (const d of docks) {
     for (const [bx, by] of [[d.x, d.y], ...(d.berths ?? [])] as [number, number][]) {
       if (!sea.has(key([bx, by]))) continue;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        if (canEnter(W, { x: bx + dx, y: by + dy }, 'walking', state(BASE))) out.push([bx + dx, by + dy]);
+        if (canEnter(W, { x: bx + dx, y: by + dy }, 'walking', state(flags))) out.push([bx + dx, by + dy]);
       }
     }
   }
   return out;
 }
+/** CS-3 (gates_sites.PASSES): the Giant's Tunnel joins its two world mouths (the way onto the cape, site 11). */
+const PASSES: [string, string][] = [['ert_giant', 'ert_giant_west']];
+function through(from: [number, number][], st: FieldState): Set<number> {
+  const seeds = [...from];
+  let seen = reach(seeds, st);
+  for (;;) {
+    const more = PASSES.flatMap(([a, b]) => [[a, b], [b, a]]).filter(([a, b]) => seen.has(key(at(a))) && !seen.has(key(at(b))))
+      .map(([, b]) => at(b));
+    if (!more.length) return seen;
+    seeds.push(...more);
+    seen = reach(seeds, st);
+  }
+}
+const CANAL_BANDS = new Set(['B4', 'B5', 'B6', 'B7']);   // every band after S10 starts with the canal cut
 const SHIP_BANDS = new Set(['B2', 'B3', 'B4', 'B5', 'B6', 'B7']);   // every band after B1 starts with the ship (S2)
 
 describe('the sites on the world (sites)', () => {
-  const walked = reach([at('cornelia')], state(BASE));
-  const sailed = reach([at('cornelia'), ...landfall()], state([...BASE, 'BIKKE_DEFEATED']));
+  const walked = through([at('cornelia')], state(BASE));
+  const sailed = through([at('cornelia'), ...landfall()], state([...BASE, 'BIKKE_DEFEATED']));
+  // CS-3 (gates_sites.canal_bands): a band after S10 has the canal cut, so the ship reaches the ocean's docks too
+  const cut = [...BASE, 'BIKKE_DEFEATED', 'CANAL_OPEN'];
+  const canal = through([at('cornelia'), ...landfall(cut)], state(cut));
   for (const s of SITES.sites) {
     const doors = s.doors.filter((d) => d.kind === 'world');
     if (!doors.length) continue;
-    const off = SHIP_BANDS.has(s.band) ? sailed : walked;
+    const off = CANAL_BANDS.has(s.band) ? canal : SHIP_BANDS.has(s.band) ? sailed : walked;
     it(`${s.id}: doors on walkable land with their spots, reached in its band's mode, one component with its flags on`, () => {
       for (const d of doors) {
         expect(canEnter(W, { x: at(d.entrance)[0], y: at(d.entrance)[1] }, 'walking', state(BASE))).toBe(true);

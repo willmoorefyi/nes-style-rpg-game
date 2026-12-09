@@ -1,0 +1,30 @@
+{
+ "cell": 48,
+ "source": "assets-src/gen/cs3_art_cut.py (cart_ride_* of gen/approved/town/cs3_sites)",
+ "frames": {
+  "ew_back": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "ew_front": [
+   48,
+   0,
+   48,
+   48
+  ],
+  "ns_back": [
+   96,
+   0,
+   48,
+   48
+  ],
+  "ns_front": [
+   144,
+   0,
+   48,
+   48
+  ]
+ }
+}

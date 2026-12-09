@@ -17,6 +17,8 @@ import { SmokeColumn } from './smoke/SmokeColumn.js';
 import { FlameLight } from './flame/FlameLight.js';
 import { FLAME_LOOP_MS } from './flame/flameMotion.js';
 import { WaterShimmer } from './water/WaterShimmer.js';
+import { MistDrift } from './mist/MistDrift.js';
+import { MIST_FRAMES, MIST_FRAME_MS } from './mist/mistMotion.js';
 import { WATER_FRAMES, WATER_FRAME_MS } from './water/waterMotion.js';
 
 const MS_PER_FRAME = 1000 / 60;
@@ -27,6 +29,7 @@ export class FieldAmbient {
   private cells: { x: number; y: number }[] = [];
   private lights: FlameLight[] = [];
   private water: WaterShimmer | null = null;
+  private mist: MistDrift | null = null;   // CS-3: the rot mist's drift
   private ms = 0;
   /** The cells PT3-R1's rooms hide (null: none), and the live flags a `requiredFlag` light reads (CS-1 fix). */
   private hidden: ((x: number, y: number) => boolean) | null = null;
@@ -40,7 +43,13 @@ export class FieldAmbient {
     const px = tilePx / AMBIENT_CELL_PX;
     if (map.water) {
       this.water = new WaterShimmer(map.water, tilePx);
+      this.water.follow(this.hasFlag);
       for (const n of this.water.nodes) world.addChild(n);
+    }
+    if (map.mist?.length) {
+      this.mist = new MistDrift(map.mist, tilePx);
+      this.mist.follow(this.hasFlag);
+      for (const n of this.mist.nodes) world.addChild(n);
     }
     for (const e of map.ambient ?? []) {
       if (e.kind === 'flame') {
@@ -71,10 +80,12 @@ export class FieldAmbient {
 
   /** `dt` in frames (the game ticker's deltaTime). */
   update(dt: number): void {
-    if (!this.columns.length && !this.lights.length && !this.water) return;
+    if (!this.columns.length && !this.lights.length && !this.water && !this.mist) return;
     if (this.lights.some((l) => l.effect.requiredFlag)) this.setHidden(this.hidden);   // a beacon lit this frame
+    this.water?.follow(this.hasFlag);                                                   // CS-3: a basin drained
+    this.mist?.follow(this.hasFlag);                                                    // CS-3: a font cleared a bank
     // a multiple of every loop (the smoke's, the flame's and the water's)
-    this.ms = (this.ms + dt * MS_PER_FRAME) % (this.style.periodMs * FLAME_LOOP_MS * WATER_FRAMES * WATER_FRAME_MS);
+    this.ms = (this.ms + dt * MS_PER_FRAME) % (this.style.periodMs * FLAME_LOOP_MS * WATER_FRAMES * WATER_FRAME_MS * MIST_FRAMES * MIST_FRAME_MS);
     this.draw();
   }
 
@@ -85,6 +96,11 @@ export class FieldAmbient {
   /** The water effect (null on a map without water; for tests and probes). */
   get shimmer(): WaterShimmer | null {
     return this.water;
+  }
+
+  /** The rot mist's drift (null on a map without mist; for tests and probes). */
+  get drift(): MistDrift | null {
+    return this.mist;
   }
 
   /** The prop lights (read-only; for tests and probes). */
@@ -114,6 +130,8 @@ export class FieldAmbient {
     for (const l of this.lights) l.destroy();
     this.water?.destroy();
     this.water = null;
+    this.mist?.destroy();
+    this.mist = null;
     this.columns = [];
     this.cells = [];
     this.lights = [];
@@ -123,5 +141,6 @@ export class FieldAmbient {
     for (const c of this.columns) c.draw(this.ms);
     for (const l of this.lights) l.draw(this.ms);
     this.water?.draw(this.ms);
+    this.mist?.draw(this.ms);
   }
 }

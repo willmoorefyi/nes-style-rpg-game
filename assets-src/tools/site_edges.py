@@ -16,7 +16,7 @@ from terrain import frame as F
 
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) + 0.5) / 16
 LAND = ("floor", "floor_stone", "carpet", "rubble")
-G2_MAT = {"_": "floor", "+": "carpet"}
+G2_MAT = {"_": "floor", "+": "carpet", "-": "floor_stone"}   # CS art: the house's ground 2 is `-` (its boards `_`)
 
 
 def snap15(c) -> np.ndarray:

@@ -69,14 +69,14 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [cs2_shaft_small_0_0]
+  - [cs2_den_pit_0_0]
   x: 19
   y: 9
   walkable_rows: [0]
   behind_rows: 0
 - type: deco
   parts:
-  - [cs2_shaft_small_0_0]
+  - [cs2_den_pit_0_0]
   x: 28
   y: 9
   walkable_rows: [0]

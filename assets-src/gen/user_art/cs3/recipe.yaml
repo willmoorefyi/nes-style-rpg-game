@@ -1,0 +1,2302 @@
+# CS-3 art pack (docs/CLASSIC_SITES_PLAN.md 9.4): the user's ChatGPT renders; gen/cs3_art_cut.py
+date: '2026-12-08'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/cs3_art_pack
+sheets:
+  cs3-deepmine-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 1
+      piece: deepmine_mouth_boarded
+    - box:
+      - 408
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 2
+      pair_of: deepmine_mouth_boarded
+      piece: deepmine_mouth_open
+    - box:
+      - 780
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: powder_cache_full
+    - box:
+      - 1152
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 4
+      pair_of: powder_cache_full
+      piece: powder_cache_taken
+    - box:
+      - 36
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 5
+      piece: cavein_whole
+    - box:
+      - 408
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 6
+      pair_of: cavein_whole
+      piece: cavein_blasted
+    - box:
+      - 780
+      - 408
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: points_lever_right
+    - box:
+      - 984
+      - 408
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 8
+      pair_of: points_lever_right
+      piece: points_lever_left
+    - box:
+      - 36
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      piece: points_right
+    - box:
+      - 240
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      pair_of: points_right
+      piece: points_left
+    file: cs3-deepmine-pairs-3deebe16460d.png
+    guide_px_per_native_px: 3.5
+    job: cs3-deepmine-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: d79f77e64e809fbee8c33099bac47e7636dcf7d0d8e804e7fc05c9643a15d038
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - cavein_blasted
+    - cavein_whole
+    - deepmine_mouth_boarded
+    - deepmine_mouth_open
+    - points_lever_left
+    - points_lever_right
+    - powder_cache_full
+    - powder_cache_taken
+  cs3-deepmine-pairs-fix2:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 1
+      piece: deepmine_mouth_boarded
+    - box:
+      - 408
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 2
+      pair_of: deepmine_mouth_boarded
+      piece: deepmine_mouth_open
+    - box:
+      - 780
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: powder_cache_full
+    - box:
+      - 1152
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 4
+      pair_of: powder_cache_full
+      piece: powder_cache_taken
+    - box:
+      - 36
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 5
+      piece: cavein_whole
+    - box:
+      - 408
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 6
+      pair_of: cavein_whole
+      piece: cavein_blasted
+    - box:
+      - 780
+      - 408
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: points_lever_right
+    - box:
+      - 984
+      - 408
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 8
+      pair_of: points_lever_right
+      piece: points_lever_left
+    - box:
+      - 36
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      piece: points_right
+    - box:
+      - 240
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      pair_of: points_right
+      piece: points_left
+    file: cs3-deepmine-pairs-fix2-8d92dc3d579c.png
+    guide_px_per_native_px: 3.5
+    job: cs3-deepmine-pairs-fix2
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 7de3e6d1803342cf7dbeb97546e5949e313f4f2c269cb89ddbe885bcba68782e
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - points_left
+    - points_right
+  cs3-deepmine-rails:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: incline_mouth
+    - box:
+      - 408
+      - 36
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: rail_signboard
+    - box:
+      - 612
+      - 36
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: ladder_to_trapdoor
+    - box:
+      - 816
+      - 36
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 4
+      piece: rail_ew
+    - box:
+      - 1020
+      - 36
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 5
+      piece: rail_ns
+    - box:
+      - 1224
+      - 36
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      piece: rail_curve_se
+    - box:
+      - 36
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      piece: rail_curve_sw
+    - box:
+      - 240
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: rail_curve_ne
+    - box:
+      - 444
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      piece: rail_curve_nw
+    - box:
+      - 648
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      piece: buffer_e
+    - box:
+      - 852
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      piece: buffer_w
+    - box:
+      - 1056
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 12
+      piece: buffer_n
+    - box:
+      - 1260
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 13
+      piece: buffer_s
+    - box:
+      - 36
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 14
+      piece: trestle_ew
+    - box:
+      - 240
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 15
+      piece: trestle_ns
+    - box:
+      - 444
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 16
+      piece: cart_parked_ew
+    - box:
+      - 648
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 17
+      piece: cart_parked_ns
+    - box:
+      - 852
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 18
+      piece: cart_ride_ew_back
+    - box:
+      - 1056
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 19
+      piece: cart_ride_ew_front
+    - box:
+      - 1260
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 20
+      piece: cart_ride_ns_back
+    - box:
+      - 36
+      - 816
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 21
+      piece: cart_ride_ns_front
+    - box:
+      - 240
+      - 816
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 22
+      piece: trapdoor_shut
+    file: cs3-deepmine-rails-d8ad47a75eed.png
+    guide_px_per_native_px: 3.5
+    job: cs3-deepmine-rails
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: eeccca2362c15887c3a38d4986998d4f2bfe58ac829838dc5990769161f8fb02
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - buffer_e
+    - buffer_n
+    - buffer_s
+    - buffer_w
+    - cart_parked_ew
+    - cart_parked_ns
+    - incline_mouth
+    - ladder_to_trapdoor
+    - rail_ns
+    - rail_signboard
+    - trapdoor_shut
+    - trestle_ew
+    - trestle_ns
+  cs3-deepmine-rails-fix2:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: incline_mouth
+    - box:
+      - 408
+      - 36
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: rail_signboard
+    - box:
+      - 612
+      - 36
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: ladder_to_trapdoor
+    - box:
+      - 816
+      - 36
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 4
+      piece: rail_ew
+    - box:
+      - 1020
+      - 36
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 5
+      piece: rail_ns
+    - box:
+      - 1224
+      - 36
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      piece: rail_curve_se
+    - box:
+      - 36
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      piece: rail_curve_sw
+    - box:
+      - 240
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: rail_curve_ne
+    - box:
+      - 444
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      piece: rail_curve_nw
+    - box:
+      - 648
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      piece: buffer_e
+    - box:
+      - 852
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      piece: buffer_w
+    - box:
+      - 1056
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 12
+      piece: buffer_n
+    - box:
+      - 1260
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 13
+      piece: buffer_s
+    - box:
+      - 36
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 14
+      piece: trestle_ew
+    - box:
+      - 240
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 15
+      piece: trestle_ns
+    - box:
+      - 444
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 16
+      piece: cart_parked_ew
+    - box:
+      - 648
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 17
+      piece: cart_parked_ns
+    - box:
+      - 852
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 18
+      piece: cart_ride_ew_back
+    - box:
+      - 1056
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 19
+      piece: cart_ride_ew_front
+    - box:
+      - 1260
+      - 612
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 20
+      piece: cart_ride_ns_back
+    - box:
+      - 36
+      - 816
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 21
+      piece: cart_ride_ns_front
+    - box:
+      - 240
+      - 816
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 22
+      piece: trapdoor_shut
+    file: cs3-deepmine-rails-fix2-e007e3db16ae.png
+    guide_px_per_native_px: 3.5
+    job: cs3-deepmine-rails-fix2
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: d02eb45116285561f908d0fa577710027a77da8ed33c76403aced40c83c086a0
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - rail_ew
+  cs3-earth-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: clay_sink
+    - box:
+      - 408
+      - 36
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: floor
+      n: 2
+      piece: spillway_chute
+    - box:
+      - 612
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 3
+      piece: spillway_foot
+    - box:
+      - 984
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 4
+      piece: sunken_barge
+    - box:
+      - 36
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 5
+      piece: pump_wheel
+    - box:
+      - 408
+      - 408
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 6
+      piece: golem_mould
+    - box:
+      - 780
+      - 408
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: rune_bench
+    - box:
+      - 1152
+      - 408
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 8
+      piece: ore_seam
+    - box:
+      - 36
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 9
+      piece: basin_rail_ew
+    - box:
+      - 240
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 10
+      piece: basin_rail_ns
+    - box:
+      - 444
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      piece: slipway_steps
+    - box:
+      - 648
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 12
+      piece: eel_trap
+    - box:
+      - 852
+      - 780
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 13
+      piece: miners_lanterns
+    file: cs3-earth-props-756df904a58c.png
+    guide_px_per_native_px: 3.5
+    job: cs3-earth-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: a7f3411d6b5445b3354e169b158c4029838396fbb8f13d3a26d4632baded5a2b
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - clay_sink
+    - eel_trap
+    - pump_wheel
+    - rune_bench
+    - slipway_steps
+    - spillway_chute
+    - spillway_foot
+  cs3-earth-props-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: clay_sink
+    - box:
+      - 408
+      - 36
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: floor
+      n: 2
+      piece: spillway_chute
+    - box:
+      - 612
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 3
+      piece: spillway_foot
+    - box:
+      - 984
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 4
+      piece: sunken_barge
+    - box:
+      - 36
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 5
+      piece: pump_wheel
+    - box:
+      - 408
+      - 408
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 6
+      piece: golem_mould
+    - box:
+      - 780
+      - 408
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: rune_bench
+    - box:
+      - 1152
+      - 408
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 8
+      piece: ore_seam
+    - box:
+      - 36
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 9
+      piece: basin_rail_ew
+    - box:
+      - 240
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 10
+      piece: basin_rail_ns
+    - box:
+      - 444
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      piece: slipway_steps
+    - box:
+      - 648
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 12
+      piece: eel_trap
+    - box:
+      - 852
+      - 780
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 13
+      piece: miners_lanterns
+    file: cs3-earth-props-fix1-510c55d4a5d2.png
+    guide_px_per_native_px: 3.5
+    job: cs3-earth-props-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: e88e4142681acb34c346c765fef331dca5d77342af16c68eebb817a20c60b89f
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - basin_rail_ew
+    - basin_rail_ns
+    - golem_mould
+    - miners_lanterns
+    - ore_seam
+    - sunken_barge
+  cs3-millrace-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 1
+      piece: culvert_silted
+    - box:
+      - 360
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 2
+      pair_of: culvert_silted
+      piece: culvert_burst
+    - box:
+      - 36
+      - 360
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 3
+      piece: lock_gate_shut
+    - box:
+      - 360
+      - 360
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      pair_of: lock_gate_shut
+      piece: lock_gate_open_a
+    - box:
+      - 684
+      - 360
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 5
+      pair_of: lock_gate_shut
+      piece: lock_gate_open_b
+    - box:
+      - 1008
+      - 360
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: capstan_drain
+    - box:
+      - 1188
+      - 360
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      pair_of: capstan_drain
+      piece: capstan_flood
+    - box:
+      - 36
+      - 684
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 8
+      piece: gauge_low
+    - box:
+      - 216
+      - 684
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 9
+      pair_of: gauge_low
+      piece: gauge_high
+    - box:
+      - 396
+      - 684
+      - 288
+      - 144
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 10
+      piece: pontoon_grounded
+    - box:
+      - 720
+      - 684
+      - 288
+      - 144
+      cells:
+      - 2
+      - 1
+      kind: floor
+      n: 11
+      pair_of: pontoon_grounded
+      piece: pontoon_afloat
+    file: cs3-millrace-pairs-05c539d1465b.png
+    guide_px_per_native_px: 3.0
+    job: cs3-millrace-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: ac709e439f477f238ea20bd9d73120c33ce4821f74b15c8f94a21a0ee1256759
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - capstan_drain
+    - capstan_flood
+    - culvert_burst
+    - culvert_silted
+    - gauge_high
+    - gauge_low
+    - lock_gate_open_a
+    - lock_gate_open_b
+    - lock_gate_shut
+  cs3-millrace-pairs-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 1
+      piece: culvert_silted
+    - box:
+      - 360
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 2
+      pair_of: culvert_silted
+      piece: culvert_burst
+    - box:
+      - 36
+      - 360
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 3
+      piece: lock_gate_shut
+    - box:
+      - 360
+      - 360
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      pair_of: lock_gate_shut
+      piece: lock_gate_open_a
+    - box:
+      - 684
+      - 360
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 5
+      pair_of: lock_gate_shut
+      piece: lock_gate_open_b
+    - box:
+      - 1008
+      - 360
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: capstan_drain
+    - box:
+      - 1188
+      - 360
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      pair_of: capstan_drain
+      piece: capstan_flood
+    - box:
+      - 36
+      - 684
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 8
+      piece: gauge_low
+    - box:
+      - 216
+      - 684
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 9
+      pair_of: gauge_low
+      piece: gauge_high
+    - box:
+      - 396
+      - 684
+      - 288
+      - 144
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 10
+      piece: pontoon_grounded
+    - box:
+      - 720
+      - 684
+      - 288
+      - 144
+      cells:
+      - 2
+      - 1
+      kind: floor
+      n: 11
+      pair_of: pontoon_grounded
+      piece: pontoon_afloat
+    file: cs3-millrace-pairs-fix1-a6782d6219bc.png
+    guide_px_per_native_px: 3.0
+    job: cs3-millrace-pairs-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 9bb4e507afdd124009915faebf8ea3705b2c8c824b88f96583482aaf1d717388
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - pontoon_afloat
+    - pontoon_grounded
+  cs3-mire:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 304
+      - 304
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 1
+      piece: mire_reed_gap
+    - box:
+      - 376
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: warden_shut
+    - box:
+      - 564
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      pair_of: warden_shut
+      piece: warden_open
+    - box:
+      - 752
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: warden_wall_shut
+    - box:
+      - 940
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      pair_of: warden_wall_shut
+      piece: warden_wall_open
+    - box:
+      - 1128
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: reed_hummock
+    - box:
+      - 1316
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: fen_stone
+    - box:
+      - 36
+      - 376
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 8
+      piece: boundary_stone
+    - box:
+      - 224
+      - 376
+      - 304
+      - 304
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 9
+      piece: temple_stair_down
+    - box:
+      - 564
+      - 376
+      - 304
+      - 304
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 10
+      piece: drowned_cart
+    - box:
+      - 904
+      - 376
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 11
+      piece: petrified_man
+    - box:
+      - 1092
+      - 376
+      - 304
+      - 304
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 12
+      piece: sunning_stone
+    - box:
+      - 36
+      - 716
+      - 152
+      - 152
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 13
+      piece: gaze_glare
+    - box:
+      - 224
+      - 716
+      - 304
+      - 152
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 14
+      piece: egg_clutch
+    - box:
+      - 564
+      - 716
+      - 152
+      - 152
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 15
+      piece: petrified_heron
+    file: cs3-mire-fbcf2a75a1ad.png
+    guide_px_per_native_px: 3.1667
+    job: cs3-mire
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 7389c155b11b3f3d0a1cfcd59dbeb10265fd38d5b075f9680b986e9a82fab9b3
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - boundary_stone
+    - drowned_cart
+    - egg_clutch
+    - fen_stone
+    - gaze_glare
+    - petrified_heron
+    - petrified_man
+    - reed_hummock
+    - sunning_stone
+    - temple_stair_down
+    - warden_open
+    - warden_shut
+  cs3-mire-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 304
+      - 304
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 1
+      piece: mire_reed_gap
+    - box:
+      - 376
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: warden_shut
+    - box:
+      - 564
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      pair_of: warden_shut
+      piece: warden_open
+    - box:
+      - 752
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: warden_wall_shut
+    - box:
+      - 940
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      pair_of: warden_wall_shut
+      piece: warden_wall_open
+    - box:
+      - 1128
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: reed_hummock
+    - box:
+      - 1316
+      - 36
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: fen_stone
+    - box:
+      - 36
+      - 376
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 8
+      piece: boundary_stone
+    - box:
+      - 224
+      - 376
+      - 304
+      - 304
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 9
+      piece: temple_stair_down
+    - box:
+      - 564
+      - 376
+      - 304
+      - 304
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 10
+      piece: drowned_cart
+    - box:
+      - 904
+      - 376
+      - 152
+      - 304
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 11
+      piece: petrified_man
+    - box:
+      - 1092
+      - 376
+      - 304
+      - 304
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 12
+      piece: sunning_stone
+    - box:
+      - 36
+      - 716
+      - 152
+      - 152
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 13
+      piece: gaze_glare
+    - box:
+      - 224
+      - 716
+      - 304
+      - 152
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 14
+      piece: egg_clutch
+    - box:
+      - 564
+      - 716
+      - 152
+      - 152
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 15
+      piece: petrified_heron
+    file: cs3-mire-fix1-cd1e9d2c3dff.png
+    guide_px_per_native_px: 3.1667
+    job: cs3-mire-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: f2fe7fe88d90272c11c886a1c169d7a9d2be2ce3df304df434b9ad7aa1ecbc93
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - mire_reed_gap
+    - warden_wall_open
+    - warden_wall_shut
+  cs3-undercroft:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: font_dry
+    - box:
+      - 248
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      pair_of: font_dry
+      piece: font_flowing
+    - box:
+      - 460
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: overlay
+      n: 3
+      piece: mist_bank
+    - box:
+      - 848
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      piece: burial_shelves
+    - box:
+      - 36
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 5
+      piece: ossuary_pit
+    - box:
+      - 424
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 6
+      piece: wine_rack
+    - box:
+      - 812
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      piece: cellar_hatch
+    - box:
+      - 1024
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: gutter_ns_dry
+    - box:
+      - 1236
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      pair_of: gutter_ns_dry
+      piece: gutter_ns_wet
+    - box:
+      - 36
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      piece: gutter_ew_dry
+    - box:
+      - 248
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      pair_of: gutter_ew_dry
+      piece: gutter_ew_wet
+    - box:
+      - 460
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 12
+      piece: alembic_table
+    - box:
+      - 848
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 13
+      piece: coal_heap
+    - box:
+      - 1060
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 14
+      piece: sexton_desk
+    file: cs3-undercroft-a479e585128b.png
+    guide_px_per_native_px: 3.6667
+    job: cs3-undercroft
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: f265631fa192d9768260e8533b3dea388d8543631f6b5c2a16623d8d13a23eeb
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - alembic_table
+    - cellar_hatch
+    - coal_heap
+    - ossuary_pit
+    - sexton_desk
+  cs3-undercroft-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: font_dry
+    - box:
+      - 248
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      pair_of: font_dry
+      piece: font_flowing
+    - box:
+      - 460
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: overlay
+      n: 3
+      piece: mist_bank
+    - box:
+      - 848
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      piece: burial_shelves
+    - box:
+      - 36
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 5
+      piece: ossuary_pit
+    - box:
+      - 424
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 6
+      piece: wine_rack
+    - box:
+      - 812
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      piece: cellar_hatch
+    - box:
+      - 1024
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: gutter_ns_dry
+    - box:
+      - 1236
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      pair_of: gutter_ns_dry
+      piece: gutter_ns_wet
+    - box:
+      - 36
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      piece: gutter_ew_dry
+    - box:
+      - 248
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      pair_of: gutter_ew_dry
+      piece: gutter_ew_wet
+    - box:
+      - 460
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 12
+      piece: alembic_table
+    - box:
+      - 848
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 13
+      piece: coal_heap
+    - box:
+      - 1060
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 14
+      piece: sexton_desk
+    file: cs3-undercroft-fix1-c3193243c05e.png
+    guide_px_per_native_px: 3.6667
+    job: cs3-undercroft-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 1b1f05f721095122910e5ed5f717f13bc8eb86c1d8cc53209d4776f3166652b6
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - burial_shelves
+    - gutter_ew_dry
+    - gutter_ew_wet
+    - gutter_ns_dry
+    - gutter_ns_wet
+    - mist_bank
+    - wine_rack
+  cs3b-undercroft-font:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: font_dry
+    - box:
+      - 248
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      pair_of: font_dry
+      piece: font_flowing
+    - box:
+      - 460
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: overlay
+      n: 3
+      piece: mist_bank
+    - box:
+      - 848
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      piece: burial_shelves
+    - box:
+      - 36
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 5
+      piece: ossuary_pit
+    - box:
+      - 424
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 6
+      piece: wine_rack
+    - box:
+      - 812
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      piece: cellar_hatch
+    - box:
+      - 1024
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: gutter_ns_dry
+    - box:
+      - 1236
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      pair_of: gutter_ns_dry
+      piece: gutter_ns_wet
+    - box:
+      - 36
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      piece: gutter_ew_dry
+    - box:
+      - 248
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      pair_of: gutter_ew_dry
+      piece: gutter_ew_wet
+    - box:
+      - 460
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 12
+      piece: alembic_table
+    - box:
+      - 848
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 13
+      piece: coal_heap
+    - box:
+      - 1060
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 14
+      piece: sexton_desk
+    file: cs3b-undercroft-font-37936348be3c.png
+    guide_px_per_native_px: 3.6667
+    job: cs3b-undercroft-font
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 6c52f20971a75a2d5cff0301567d98d7293fe482535dbae50df0c9dd6c77f9ff
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - font_dry
+    - font_flowing
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

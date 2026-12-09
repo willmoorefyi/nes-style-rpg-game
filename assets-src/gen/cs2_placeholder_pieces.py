@@ -205,8 +205,13 @@ PIECES = {
     "rope_top": (1, 1, _rope_top), "bat_roost": (1, 1, _roost), "guano_heap": (1, 1, _guano),
     "shaft_marker": (1, 1, _marker), "gaoler_desk": (1, 1, _desk), "prison_chute": (1, 2, _chute),
 }
-# the A1 leftover (piece 25): imported when its render arrives; Rotting Row keeps its code-made placeholder till then
-RENDER_ONLY = {"false_wall_stone_pressed": (1, 1)}
+# the A1 leftover (piece 25): imported when its render arrives; Rotting Row keeps its code-made placeholder till then.
+# CS art (2026-12-08, ~/temp/ff-game/cs_art_fix): the pieces new in its jobs, render-only (no placeholder): Howling
+# Hollow's den pit, the Gloam's six chute tiles, the beacon tower 1x2 OFF / ON (it replaces CS-1's 3x4 pair) and the
+# crypt stair (it replaces CS-1's)
+RENDER_ONLY = {"false_wall_stone_pressed": (1, 1), "den_pit": (1, 1), "chute_h": (1, 1), "chute_v": (1, 1),
+               "chute_corner_ws": (1, 1), "chute_head": (1, 1), "chute_corner_nw": (1, 1), "chute_lip": (1, 1),
+               "beacon_tower": (1, 2), "beacon_tower_lit": (1, 2), "crypt_stair": (1, 1)}
 
 
 def draw(name: str):

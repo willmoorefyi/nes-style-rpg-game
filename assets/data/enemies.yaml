@@ -3879,3 +3879,146 @@
     patternId: aggressive
     message: The Gaoler's chains whip loose, and he strikes faster!
     hits: 3
+# pass CS-3 (the EARTH sites 9, 10, 11 and 28; the user-approved design sheets ~/temp/ff-game/cs3/design/, 2026-12-08):
+# the site bosses 137-140, numbered in build order (sites 9, 10, 11, then 28)
+- id: deep_delver
+  name: Deep Delver
+  num: 137
+  baseEnemy: clay_golem
+  tuned: true
+  description: "The eldest of the dwarves' clay diggers, told to dig until the lode ran out. The rune on its brow still burns."
+  protect: [status, poison_stone, death]
+  attackStatus: [poison]
+  elementalProfile:
+    weaknesses: []
+    resistances: [fire, ice, lightning]
+    immunities: []
+    absorbs: []
+  spells: [fast]
+  ai:
+    rate: 0.2
+    actions: [{type: magic, spellId: fast, weight: 1}]
+  stats:
+    hp: 2950
+    strength: 30
+    agility: 6
+    intelligence: 4
+    vitality: 16
+    luck: 5
+    attack: 45
+    defense: 24
+    magicDefense: 94
+    accuracy: 30
+    hits: 1
+    evade: 10
+  xpReward: 2400
+  goldReward: 1200
+  sprite: deep_delver
+  attack: melee
+  family: magical
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Delver's rune flares white. It swings with both fists!
+    hits: 2
+- id: plague_magus
+  name: Plague Magus
+  num: 138
+  baseEnemy: dark_wizard
+  tuned: true
+  description: "A Melmond apothecary who went down to cure the rot and stayed to drink it. The mist answers to him now."
+  attackStatus: [poison]
+  spells: [fir2, lit2, slow, hold]
+  ai:
+    rate: 0.5
+    actions:
+    - {type: magic, spellId: fir2, weight: 1}
+    - {type: magic, spellId: lit2, weight: 1}
+    - {type: magic, spellId: slow, weight: 1}
+    - {type: magic, spellId: hold, weight: 1}
+  stats:
+    hp: 2200
+    strength: 16
+    agility: 18
+    intelligence: 22
+    vitality: 14
+    luck: 5
+    attack: 35
+    defense: 30
+    magicDefense: 120
+    accuracy: 26
+    hits: 2
+    evade: 60
+  xpReward: 2200
+  goldReward: 1400
+  sprite: plague_magus
+  attack: melee
+  family: magical
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Plague Magus breathes in the rot mist, and its claws come faster!
+    hits: 3
+- id: stonegaze
+  name: Stonegaze
+  num: 139
+  baseEnemy: basilisk
+  tuned: true
+  description: "The oldest basilisk of the fen, black-green and broad as a boat. The temple's court is full of what it has looked at."
+  specials: [{id: glance, rate: 0.2}]
+  stats:
+    hp: 3400
+    strength: 26
+    agility: 10
+    intelligence: 1
+    vitality: 16
+    luck: 5
+    attack: 43
+    defense: 26
+    magicDefense: 92
+    accuracy: 40
+    hits: 2
+    evade: 24
+  xpReward: 3000
+  goldReward: 1400
+  sprite: stonegaze
+  attack: melee
+  family: magical
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Stonegaze rears up, and its eyes blaze green!
+    hits: 3
+- id: gravemaw
+  name: Gravemaw
+  num: 140
+  baseEnemy: hyenadon
+  tuned: true
+  description: "A great grey-backed hyenadon that dug up through the old graves under the hogback. The dwarves named it for what it eats."
+  attackStatus: [stun]
+  stats:
+    hp: 1650
+    strength: 22
+    agility: 16
+    intelligence: 1
+    vitality: 10
+    luck: 5
+    attack: 29
+    defense: 14
+    magicDefense: 70
+    accuracy: 30
+    hits: 2
+    evade: 44
+  xpReward: 1800
+  goldReward: 950
+  sprite: gravemaw
+  attack: melee
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Gravemaw cackles and lunges, jaws wide!
+    hits: 3

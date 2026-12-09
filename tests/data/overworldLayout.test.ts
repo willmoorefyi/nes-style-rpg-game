@@ -306,7 +306,7 @@ describe('overworld layout (T3c)', () => {
   });
 
   it('OW-11: Erdrick\'s tomb can be inspected from a reachable cell, only by way of the east bridge', () => {
-    const tomb = (map.inspect ?? []).filter((e) => (e.text as string[]).some((l) => l.includes('Here lies Erdrick')));
+    const tomb = (map.inspect ?? []).filter((e) => (e.text as unknown[]).some((l) => typeof l === 'string' && l.includes('Here lies Erdrick')));   // a conditional entry (CS-3's site doors) is not the tomb
     expect(tomb.length).toBeGreaterThan(0);
     const seen = reach(start);
     const shut = reach(start, new Set(eastBridge.map((c) => key(...c))));

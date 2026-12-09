@@ -54,7 +54,15 @@ export interface BakedMapOptions {
   source?: ChunkSource;
 }
 
-interface PatchSprite { sprite: Sprite; flag: string; x0: number; y0: number; x1: number; y1: number }
+interface PatchSprite {
+  sprite: Sprite; flag: string; x0: number; y0: number; x1: number; y1: number;
+  /** CS-3 (index Q9): a lever's patch crossfades over `PATCH_FADE_MS` when its flag flips (the rules change at once). */
+  fades: boolean; on: boolean; since: number;
+}
+
+/** CS-3: the crossfade of a lever-driven patch (the lock basins filling and draining, a mist bank clearing). */
+export const PATCH_FADE_MS = 500;
+const clock = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /** Draws a map baked by assets-src/tools/build_map.py: `below` chunks under the characters, `above` chunks over them,
  *  and each patch's overlay above the below layer while its flag is set. Chunks outside the camera view are hidden.
@@ -123,10 +131,15 @@ export class BakedMapRenderer implements MapRenderer {
       const y0 = c.row * this.chunkTiles;
       c.sprite.visible = inView(x0, y0, x0 + this.chunkTiles, y0 + this.chunkTiles);
     }
+    const now = clock();
     for (const p of this.patchSprites) {
       const dx = p.sprite.x / TILE_SIZE - p.x0;
       const dy = p.sprite.y / TILE_SIZE - p.y0;
-      p.sprite.visible = (this.hasFlag?.(p.flag) ?? false) && inView(p.x0 + dx, p.y0 + dy, p.x1 + dx, p.y1 + dy);
+      const on = this.hasFlag?.(p.flag) ?? false;
+      if (on !== p.on) { p.on = on; p.since = p.fades ? now : -Infinity; }
+      const t = Math.min(1, Math.max(0, (now - p.since) / PATCH_FADE_MS));
+      p.sprite.alpha = on ? t : 1 - t;
+      p.sprite.visible = p.sprite.alpha > 0 && inView(p.x0 + dx, p.y0 + dy, p.x1 + dx, p.y1 + dy);
     }
     this.streamed?.update(chunkRect(b.startX, b.startY, b.endX, b.endY, this.chunkTiles, this.cols, this.rows, wrap),
       this.camera.x, this.camera.y);
@@ -182,6 +195,7 @@ export class BakedMapRenderer implements MapRenderer {
 
   /** The patch overlays: each PNG covers its cells' bounding box from the top-left cell (build_hooks.bake_patches). */
   private addPatches(textures: Record<string, Texture>): void {
+    const levers = new Set((this.mapData.inspect ?? []).flatMap((c) => [c.setFlag, c.clearFlag, c.toggleFlag]));
     for (const p of this.mapData.patches ?? []) {
       const tex = textures[p.id];
       if (!tex || p.cells.length === 0) continue;
@@ -195,7 +209,9 @@ export class BakedMapRenderer implements MapRenderer {
       sprite.zIndex = 1;   // over the below chunks (and their placeholders) of a streamed map
       sprite.visible = false;
       this.container.addChild(sprite);
-      this.patchSprites.push({ sprite, flag: p.flag, x0, y0, x1: Math.max(...xs) + 1, y1: Math.max(...ys) + 1 });
+      const on = this.hasFlag?.(p.flag) ?? false;
+      this.patchSprites.push({ sprite, flag: p.flag, x0, y0, x1: Math.max(...xs) + 1, y1: Math.max(...ys) + 1,
+        fades: levers.has(p.flag), on, since: -Infinity });
     }
   }
 }

@@ -24,6 +24,9 @@ export interface PlayerControllerConfig {
 
 type PlayerState = 'idle' | 'moving';
 
+/** CS-3: a cart ride's speed against a walk (tiles per walking step's time). */
+const RIDE_SPEED = 1.6;
+
 const DIRECTION_VECTORS: Record<Direction, { dx: number; dy: number }> = {
   up: { dx: 0, dy: -1 },
   down: { dx: 0, dy: 1 },
@@ -59,6 +62,10 @@ export class PlayerController {
   speedBoost = 1;
   /** PT3-R1 (no bounce): asked before a step starts; true refuses it in place (the hero only turns to face the cell). */
   moveGuard: ((to: { x: number; y: number }) => boolean) | null = null;
+  /** CS-3 (M5): the cells a rail ride still has to roll through (input held, collision ignored), and whether one is
+   *  under way (true until its last cell is reached). */
+  private rideQueue: { x: number; y: number }[] = [];
+  private rideActive = false;
 
   constructor(config: PlayerControllerConfig) {
     this.tileX = config.startX;
@@ -109,7 +116,8 @@ export class PlayerController {
         this.stepsTaken++;                       // the next tile steps with the other foot
         this.animation.setState('idle');
         this.events.emit('playerMove', { x: this.tileX, y: this.tileY });
-      } else {
+        if (this.rideActive) this.nextRideCell();
+      } else if (!this.rideActive) {
         this.animation.setWalkFrame(walkCycleIndex(this.stepsTaken, this.moveProgress, this.walkPhases));
       }
       this.updateSpritePosition();
@@ -121,6 +129,7 @@ export class PlayerController {
   /** The share of a tile walked in `dt` toward the target (the mode's terrain speed times the Walk speed boost, which
    *  the airship ignores). */
   private stepRate(dt: number): number {
+    if (this.rideActive) return (dt * 16.67) / (this.moveSpeed / RIDE_SPEED);   // a cart rolls at its own pace
     const speedMultiplier = this._currentMode.getSpeedMultiplier(this.collisionMap.getTerrainType(this.targetX, this.targetY));
     const boost = this._currentMode.id === 'airship' ? 1 : this.speedBoost;
     return (dt * 16.67) / (this.moveSpeed / Math.max(0.1, speedMultiplier * boost));
@@ -152,6 +161,27 @@ export class PlayerController {
     }
   }
 
+  /** CS-3 (M5): roll through `cells` (4-neighbours in order from the hero's tile), seated, with input held. */
+  ride(cells: readonly { x: number; y: number }[]): void {
+    this.rideQueue = [...cells];
+    this.rideActive = this.rideQueue.length > 0;
+    if (this.rideActive && this.state === 'idle') this.nextRideCell();
+  }
+
+  /** Whether a ride is under way (its last cell not reached yet). */
+  get riding(): boolean {
+    return this.rideActive && (this.state === 'moving' || this.rideQueue.length > 0);
+  }
+
+  private nextRideCell(): void {
+    const next = this.rideQueue.shift();
+    if (!next) { this.rideActive = false; return; }
+    const dx = next.x - this.tileX, dy = next.y - this.tileY;
+    this.animation.setDirection(dx > 0 ? 'right' : dx < 0 ? 'left' : dy < 0 ? 'up' : 'down');
+    [this.targetX, this.targetY, this.state, this.moveProgress] = [next.x, next.y, 'moving', 0];
+    this.updateSpritePosition();
+  }
+
   private canMoveTo(x: number, y: number): boolean {
     if (!this.collisionMap.isWalkable(x, y, this._currentMode)) return false;
     if (this.npcPositions.has(`${x},${y}`)) return false;
@@ -180,6 +210,7 @@ export class PlayerController {
   }
 
   setPosition(x: number, y: number): void {
+    [this.rideQueue, this.rideActive] = [[], false];
     this.tileX = x;
     this.tileY = y;
     this.targetX = x;

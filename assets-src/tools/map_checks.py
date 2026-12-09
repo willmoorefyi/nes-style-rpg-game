@@ -52,6 +52,7 @@ from map_checks_terrain import (CONTRAST_SAMPLE, LUMA_601, RIVER_SOURCES, _min_b
                                 _run, cell_luma, contrast_errors, contrast_pairs, ocean_inlets, road_caps)
 from map_checks_spots import spot_errors  # noqa: F401  (NW-1: spots lie on cells of their kind)
 from map_checks_util import _cells, _is_int, _touches, _unreachable  # noqa: F401
+import map_graph  # noqa: E402,F401  (CS-3: its RIDES, set by build_map.validate)
 from map_graph import (BLOCKED, COUNTER, DIRS, MOUNTAIN, RIVER, WALL, WATER, Cell, articulation_points,  # noqa: F401
                        components, distances, edge_cells, reach, static_npc_cells, talkable, walkable)
 

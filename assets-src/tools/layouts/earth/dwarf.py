@@ -100,7 +100,10 @@ def build() -> Path:
     npc = lambda i, s, x, y, d, **kw: r.npcs.append({"id": i, "sprite": s, "x": x, "y": y, "dialog": d, **kw})  # noqa: E731
     npc("ert_nerrick", "dwarf_nerrick", 21, 7, when(
         OPEN, say("Hear that hiss? That's the sea in my canal! Forty years of chalk, and it's water at last.",
-                  "Your ship can run west through the cut now. The strait is beyond, and Melmond past it."),
+                  "Your ship can run west through the cut now. The strait is beyond, and Melmond past it.",
+                  # CS-3 (site 28's clue, L5)
+                  "That blast woke my grandfather's millrace. The culvert's burst on the hogback's west foot. The lock "
+                  "levers still work: drain a chamber to walk its bed, flood it to float the pontoons."),
         say("Nerrick, foreman. Those are the canal plans. Forty years I've redrawn them, and the saddle still stands.",
             "Picks just ring off it. Fire can't crack it. We need something that bursts the rock from inside."),
         "tnt", say("Is that blasting powder? Sealed and dry, too! Give it here before I wake from this dream!")),
@@ -125,9 +128,14 @@ def build() -> Path:
         say("Across the western water is Melmond, farm country. Their fields have gone grey, I hear.",
             "We could sail there in a morning if the canal were cut.")))
     npc("ert_dwarf_miner_a", "dwarf_miner", 8, 20, when(
-        OPEN, say("Back to honest digging now the saddle's gone. Ore doesn't fight back."),
+        OPEN, say("The Deepmine's north of the hall, under the range. We left the powder in the magazine and the carts "
+                  "on the rails.", "The carts go where your legs can't, but they only go one way."),   # CS-3 (site 9)
         say("I've broken six picks on that saddle. Six!")), wander=True)
-    npc("ert_dwarf_miner_b", "dwarf_miner", 25, 18, say("Mind the carts. They roll when you least expect it."), wander=True)
+    npc("ert_dwarf_miner_b", "dwarf_miner", 25, 18, when(    # CS-3: the town clue for sites 9 and 28 (user, 2026-12-08)
+        OPEN, say("Did you feel that blast? Shook the whole mountain. Nerrick's powder's cracked open the old workings, "
+                  "I'd swear it: the Deepmine north of the hall, and the millrace under the hogback.",
+                  "Nobody's been down there in forty years."),
+        say("Mind the carts. They roll when you least expect it.")), wander=True)
     npc("ert_dwarf_cook", "dwarf_woman", 31, 24, when(
         OPEN, say("Fresh fish from the canal tonight! I'd forgotten what anything but cave mushrooms tastes like."),
         say("Mushroom stew again. Don't make that face; it's good for your beard.")))
@@ -139,7 +147,9 @@ def build() -> Path:
         OPEN, say("The landing will be busy now. I'll be checking every boat."),
         say("You came by the landing cove, or across the downs from the south? Either way, welcome.")))
     npc("ert_dwarf_lookout", "dwarf_guard", 35, 16, when(
-        OPEN, say("From the ridge I watched the water run through. White foam, then calm. Beautiful."),
+        OPEN, say("From the ridge I watched the water run through. White foam, then calm. Beautiful.",
+                  "Since the canal went up, things come and go from the old mines at night. Deep things, from under the "
+                  "roots of the mountain. If you're going down there, go armed."),   # CS-3 (sites 9 and 28)
         say("I keep watch on the ridge. Nothing moves on the Aldi I don't see.")))
     r.npcs.append({"id": "dwarf-item-keeper", "sprite": "dwarf_trader", "x": 33, "y": 6,
                    "dialog": ["Store's shut. Every rope and lamp went down the canal works."],

@@ -14,22 +14,17 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    shade: 1.1
+    from: cs2t_cellar_floor
   rubble:
-    from: ar_temple_floor_cool
-    shade: 1.1
+    from: cs2t_cellar_floor
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.3
+    from: cs2t_cellar_ceiling
   in_wall_face:
-    from: temple_wall_face
-    shade: 0.95
+    from: cs2t_cellar_face
   floor:
-    from: cobble
-    shade: 0.6
+    from: cs2t_cellar_ground2
   carpet:
-    from: ar_temple_floor_cool
+    from: cs2t_cellar_floor
     shade: 0.85
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -177,7 +172,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: pravoka, entrance: pravoka_row}
 face_phase: band_top
-edge_blend: {ground2: _, kerb: false, soft: false, rubble: cs2t_barrow_rubble}
+edge_blend: {ground2: _, kerb: false, soft: true, rubble: cs2t_cellar_rubble}
 inspect:
 - x: 17
   y: 19

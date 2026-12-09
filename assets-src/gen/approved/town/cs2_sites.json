@@ -13,13 +13,13 @@
    "cs2_barrow_mound_0_2",
    "cs2_barrow_warden_statue_0_0",
    "cs2_bat_roost_0_0",
+   "cs2_beacon_tower_0_0",
+   "cs2_beacon_tower_lit_0_0",
    "cs2_birch_tree_0_0",
    "cs2_brood_nest_0_0",
    "cs2_brood_nest_0_1",
    "cs2_brood_web_burned_0_0",
-   "cs2_brood_web_whole_0_0",
-   "cs2_chopping_block_0_0",
-   "cs2_cocoon_0_0"
+   "cs2_brood_web_whole_0_0"
   ],
   [
    "cs2_barrow_mound_1_0",
@@ -27,17 +27,43 @@
    "cs2_barrow_mound_1_2",
    "cs2_barrow_warden_statue_1_0",
    "",
+   "cs2_beacon_tower_1_0",
+   "cs2_beacon_tower_lit_1_0",
    "cs2_birch_tree_1_0",
    "cs2_brood_nest_1_0",
    "cs2_brood_nest_1_1",
    "cs2_brood_web_burned_1_0",
-   "cs2_brood_web_whole_1_0",
-   "",
-   "cs2_cocoon_1_0"
+   "cs2_brood_web_whole_1_0"
   ],
   [
+   "cs2_chopping_block_0_0",
+   "cs2_chute_corner_nw_0_0",
+   "cs2_chute_corner_ws_0_0",
+   "cs2_chute_h_0_0",
+   "cs2_chute_head_0_0",
+   "cs2_chute_lip_0_0",
+   "cs2_chute_v_0_0",
+   "cs2_cocoon_0_0",
    "cs2_cold_campfire_0_0",
-   "cs2_elven_bier_0_0",
+   "cs2_crypt_stair_0_0",
+   "cs2_den_pit_0_0",
+   "cs2_elven_bier_0_0"
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs2_cocoon_1_0",
+   "",
+   "",
+   "",
+   "cs2_elven_bier_1_0"
+  ],
+  [
    "cs2_elven_sarcophagus_0_0",
    "cs2_elven_sconce_cold_0_0",
    "cs2_elven_sconce_lit_0_0",
@@ -47,11 +73,11 @@
    "cs2_gaoler_desk_0_0",
    "cs2_gloam_mouth_0_0",
    "cs2_gloam_mouth_0_1",
-   "cs2_grave_goods_0_0"
+   "cs2_grave_goods_0_0",
+   "cs2_grave_niches_0_0",
+   ""
   ],
   [
-   "",
-   "cs2_elven_bier_1_0",
    "cs2_elven_sarcophagus_1_0",
    "",
    "",
@@ -61,10 +87,11 @@
    "",
    "cs2_gloam_mouth_1_0",
    "cs2_gloam_mouth_1_1",
+   "",
+   "cs2_grave_niches_1_0",
    ""
   ],
   [
-   "cs2_grave_niches_0_0",
    "cs2_great_oak_0_0",
    "cs2_great_oak_0_1",
    "cs2_great_oak_0_2",
@@ -75,10 +102,10 @@
    "cs2_great_web_whole_0_1",
    "cs2_guano_heap_0_0",
    "cs2_king_bier_0_0",
-   "cs2_king_bier_0_1"
+   "cs2_king_bier_0_1",
+   ""
   ],
   [
-   "cs2_grave_niches_1_0",
    "cs2_great_oak_1_0",
    "cs2_great_oak_1_1",
    "cs2_great_oak_1_2",
@@ -89,10 +116,10 @@
    "cs2_great_web_whole_1_1",
    "",
    "cs2_king_bier_1_0",
-   "cs2_king_bier_1_1"
+   "cs2_king_bier_1_1",
+   ""
   ],
   [
-   "",
    "cs2_great_oak_2_0",
    "cs2_great_oak_2_1",
    "cs2_great_oak_2_2",
@@ -103,14 +130,15 @@
    "",
    "",
    "",
+   "",
    ""
   ],
   [
-   "",
    "cs2_great_oak_3_0",
    "cs2_great_oak_3_1",
    "cs2_great_oak_3_2",
    "cs2_great_oak_3_3",
+   "",
    "",
    "",
    "",
@@ -332,7 +360,7 @@
    ],
    "method": "majority x4.167"
   },
-  "birch_tree": {
+  "beacon_tower": {
    "at": [
     5,
     0
@@ -342,18 +370,63 @@
     1,
     2
    ],
-   "sheet": "s5_elven_props",
-   "box": 9,
-   "sha256": "d6b942fb18454db901744f0dfd3f10ef9438ed2e58f84afdabac4652a0c73cae",
+   "sheet": "r2_icons",
+   "box": 1,
+   "sha256": "26f4b4151b25eae149b251b960a81224258a6e05526d3335fce3877ee09a854c",
    "size": [
     1536,
     1024
    ],
-   "method": "majority x3.542"
+   "method": "majority x4.000"
+  },
+  "beacon_tower_lit": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "r2_icons",
+   "box": 2,
+   "sha256": "26f4b4151b25eae149b251b960a81224258a6e05526d3335fce3877ee09a854c",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000",
+   "pair": "beacon_tower",
+   "changed": 0.0681,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "birch_tree": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "r2_props",
+   "box": 2,
+   "sha256": "d58781d05ba98760e0ba296e4bfd8d2b4f557be21d44b8ffc01f45ce92e4e25d",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x5.000",
+   "replaces": "s5_elven_props box 9"
   },
   "brood_nest": {
    "at": [
-    6,
+    8,
     0
    ],
    "source": "render",
@@ -372,7 +445,7 @@
   },
   "brood_web_burned": {
    "at": [
-    8,
+    10,
     0
    ],
    "source": "render",
@@ -397,7 +470,7 @@
   },
   "brood_web_whole": {
    "at": [
-    9,
+    11,
     0
    ],
    "source": "render",
@@ -416,8 +489,8 @@
   },
   "chopping_block": {
    "at": [
-    10,
-    0
+    0,
+    2
    ],
    "source": "render",
    "cells": [
@@ -433,10 +506,124 @@
    ],
    "method": "majority x3.125"
   },
+  "chute_corner_nw": {
+   "at": [
+    1,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r2_chute",
+   "box": 5,
+   "sha256": "787d141f505b5e36b0c9858942e729f52029c3ae25b6284c0cb39fdcfe54584e",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
+  "chute_corner_ws": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r2_chute",
+   "box": 3,
+   "sha256": "787d141f505b5e36b0c9858942e729f52029c3ae25b6284c0cb39fdcfe54584e",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
+  "chute_h": {
+   "at": [
+    3,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r2_chute",
+   "box": 1,
+   "sha256": "787d141f505b5e36b0c9858942e729f52029c3ae25b6284c0cb39fdcfe54584e",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
+  "chute_head": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r2_chute",
+   "box": 4,
+   "sha256": "787d141f505b5e36b0c9858942e729f52029c3ae25b6284c0cb39fdcfe54584e",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
+  "chute_lip": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r2_chute",
+   "box": 6,
+   "sha256": "787d141f505b5e36b0c9858942e729f52029c3ae25b6284c0cb39fdcfe54584e",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
+  "chute_v": {
+   "at": [
+    6,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r2_chute",
+   "box": 2,
+   "sha256": "787d141f505b5e36b0c9858942e729f52029c3ae25b6284c0cb39fdcfe54584e",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
   "cocoon": {
    "at": [
-    11,
-    0
+    7,
+    2
    ],
    "source": "render",
    "cells": [
@@ -454,7 +641,7 @@
   },
   "cold_campfire": {
    "at": [
-    0,
+    8,
     2
    ],
    "source": "render",
@@ -471,9 +658,47 @@
    ],
    "method": "majority x3.125"
   },
+  "crypt_stair": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r2_icons",
+   "box": 5,
+   "sha256": "26f4b4151b25eae149b251b960a81224258a6e05526d3335fce3877ee09a854c",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
+  "den_pit": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r2_props",
+   "box": 3,
+   "sha256": "d58781d05ba98760e0ba296e4bfd8d2b4f557be21d44b8ffc01f45ce92e4e25d",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x5.000"
+  },
   "elven_bier": {
    "at": [
-    1,
+    11,
     2
    ],
    "source": "render",
@@ -492,8 +717,8 @@
   },
   "elven_sarcophagus": {
    "at": [
-    2,
-    2
+    0,
+    4
    ],
    "source": "render",
    "cells": [
@@ -511,8 +736,8 @@
   },
   "elven_sconce_cold": {
    "at": [
-    3,
-    2
+    1,
+    4
    ],
    "source": "render",
    "cells": [
@@ -530,8 +755,8 @@
   },
   "elven_sconce_lit": {
    "at": [
-    4,
-    2
+    2,
+    4
    ],
    "source": "render",
    "cells": [
@@ -555,8 +780,8 @@
   },
   "fallen_watchstone": {
    "at": [
-    5,
-    2
+    3,
+    4
    ],
    "source": "render",
    "cells": [
@@ -574,8 +799,8 @@
   },
   "false_wall_stone_pressed": {
    "at": [
-    7,
-    2
+    5,
+    4
    ],
    "source": "render",
    "cells": [
@@ -599,8 +824,8 @@
   },
   "gaoler_desk": {
    "at": [
-    8,
-    2
+    6,
+    4
    ],
    "source": "render",
    "cells": [
@@ -618,45 +843,47 @@
   },
   "gloam_mouth": {
    "at": [
-    9,
-    2
+    7,
+    4
    ],
    "source": "render",
    "cells": [
     2,
     2
    ],
-   "sheet": "s1_icons",
-   "box": 4,
-   "sha256": "4f27f6ae7446afd7577712b2bb7e0392cdfa4f2de756f70745efeacdff37e008",
+   "sheet": "r2_icons",
+   "box": 3,
+   "sha256": "26f4b4151b25eae149b251b960a81224258a6e05526d3335fce3877ee09a854c",
    "size": [
     1536,
     1024
    ],
-   "method": "majority x3.708"
+   "method": "majority x4.000",
+   "replaces": "s1_icons box 4"
   },
   "grave_goods": {
    "at": [
-    11,
-    2
+    9,
+    4
    ],
    "source": "render",
    "cells": [
     1,
     1
    ],
-   "sheet": "s5_elven_props",
-   "box": 10,
-   "sha256": "d6b942fb18454db901744f0dfd3f10ef9438ed2e58f84afdabac4652a0c73cae",
+   "sheet": "r2_props",
+   "box": 1,
+   "sha256": "d58781d05ba98760e0ba296e4bfd8d2b4f557be21d44b8ffc01f45ce92e4e25d",
    "size": [
     1536,
     1024
    ],
-   "method": "majority x3.542"
+   "method": "majority x5.000",
+   "replaces": "s5_elven_props box 10"
   },
   "grave_niches": {
    "at": [
-    0,
+    10,
     4
    ],
    "source": "render",
@@ -675,8 +902,8 @@
   },
   "great_oak": {
    "at": [
-    1,
-    4
+    0,
+    6
    ],
    "source": "render",
    "cells": [
@@ -694,8 +921,8 @@
   },
   "great_web_burned": {
    "at": [
-    5,
-    4
+    4,
+    6
    ],
    "source": "render",
    "cells": [
@@ -719,8 +946,8 @@
   },
   "great_web_whole": {
    "at": [
-    7,
-    4
+    6,
+    6
    ],
    "source": "render",
    "cells": [
@@ -738,8 +965,8 @@
   },
   "guano_heap": {
    "at": [
-    9,
-    4
+    8,
+    6
    ],
    "source": "render",
    "cells": [
@@ -757,8 +984,8 @@
   },
   "king_bier": {
    "at": [
-    10,
-    4
+    9,
+    6
    ],
    "source": "render",
    "cells": [
@@ -777,7 +1004,7 @@
   "king_door_closed": {
    "at": [
     0,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -796,7 +1023,7 @@
   "king_door_open": {
    "at": [
     2,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -821,7 +1048,7 @@
   "lamp_seam_closed": {
    "at": [
     4,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -840,7 +1067,7 @@
   "lamp_seam_open": {
    "at": [
     5,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -865,7 +1092,7 @@
   "lamp_stand_full": {
    "at": [
     6,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -884,7 +1111,7 @@
   "lamp_stand_taken": {
    "at": [
     7,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -909,7 +1136,7 @@
   "moon_pool": {
    "at": [
     8,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -928,7 +1155,7 @@
   "moon_tablet": {
    "at": [
     10,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -947,7 +1174,7 @@
   "moonstep_lit": {
    "at": [
     0,
-    10
+    12
    ],
    "source": "render",
    "cells": [
@@ -972,7 +1199,7 @@
   "moonstep_plain": {
    "at": [
     1,
-    10
+    12
    ],
    "source": "render",
    "cells": [
@@ -991,23 +1218,24 @@
   "moonstones_awake": {
    "at": [
     2,
-    10
+    12
    ],
    "source": "render",
    "cells": [
     5,
     2
    ],
-   "sheet": "s3_moonwell_pairs",
+   "sheet": "r2_moonstones",
    "box": 2,
-   "sha256": "5a7d9929df9a186169117d687c0ba7bc2f95036fa24b5d66faed1af13e15b278",
+   "sha256": "0de8090141690037fc779fac605daf18ae93fdfe2ed0d6438ab21ba32fed7a06",
    "size": [
     1536,
     1024
    ],
-   "method": "majority x3.042",
+   "method": "majority x4.000",
+   "replaces": "s3_moonwell_pairs box 2",
    "pair": "moonstones_dormant",
-   "changed": 0.0713,
+   "changed": 0.1859,
    "shift": [
     0,
     0
@@ -1016,26 +1244,27 @@
   "moonstones_dormant": {
    "at": [
     7,
-    10
+    12
    ],
    "source": "render",
    "cells": [
     5,
     2
    ],
-   "sheet": "s3_moonwell_pairs",
+   "sheet": "r2_moonstones",
    "box": 1,
-   "sha256": "5a7d9929df9a186169117d687c0ba7bc2f95036fa24b5d66faed1af13e15b278",
+   "sha256": "0de8090141690037fc779fac605daf18ae93fdfe2ed0d6438ab21ba32fed7a06",
    "size": [
     1536,
     1024
    ],
-   "method": "majority x3.042"
+   "method": "majority x4.000",
+   "replaces": "s3_moonwell_pairs box 1"
   },
   "moonwell_grove": {
    "at": [
     0,
-    12
+    14
    ],
    "source": "render",
    "cells": [
@@ -1054,7 +1283,7 @@
   "moonwell_open": {
    "at": [
     3,
-    12
+    14
    ],
    "source": "render",
    "cells": [
@@ -1079,7 +1308,7 @@
   "moonwell_sealed": {
    "at": [
     5,
-    12
+    14
    ],
    "source": "render",
    "cells": [
@@ -1098,7 +1327,7 @@
   "prison_chute": {
    "at": [
     7,
-    12
+    14
    ],
    "source": "render",
    "cells": [
@@ -1117,7 +1346,7 @@
   "root_steps_down": {
    "at": [
     8,
-    12
+    14
    ],
    "source": "render",
    "cells": [
@@ -1136,7 +1365,7 @@
   "root_steps_up": {
    "at": [
     9,
-    12
+    14
    ],
    "source": "render",
    "cells": [
@@ -1155,7 +1384,7 @@
   "rope_ladder": {
    "at": [
     10,
-    12
+    14
    ],
    "source": "render",
    "cells": [
@@ -1174,7 +1403,7 @@
   "rope_top": {
    "at": [
     11,
-    12
+    14
    ],
    "source": "render",
    "cells": [
@@ -1193,7 +1422,7 @@
   "shaft_great": {
    "at": [
     0,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1212,7 +1441,7 @@
   "shaft_landing": {
    "at": [
     2,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1231,7 +1460,7 @@
   "shaft_marker": {
    "at": [
     3,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1250,7 +1479,7 @@
   "shaft_small": {
    "at": [
     4,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1269,7 +1498,7 @@
   "sunstone": {
    "at": [
     5,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1288,7 +1517,7 @@
   "torch_rack_full": {
    "at": [
     6,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1307,7 +1536,7 @@
   "torch_rack_taken": {
    "at": [
     7,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1332,7 +1561,7 @@
   "web_burned": {
    "at": [
     8,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1357,7 +1586,7 @@
   "web_whole": {
    "at": [
     9,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1376,26 +1605,27 @@
   "webwood_thicket": {
    "at": [
     10,
-    15
+    17
    ],
    "source": "render",
    "cells": [
     2,
     2
    ],
-   "sheet": "s1_icons",
-   "box": 3,
-   "sha256": "4f27f6ae7446afd7577712b2bb7e0392cdfa4f2de756f70745efeacdff37e008",
+   "sheet": "r2_icons",
+   "box": 4,
+   "sha256": "26f4b4151b25eae149b251b960a81224258a6e05526d3335fce3877ee09a854c",
    "size": [
     1536,
     1024
    ],
-   "method": "majority x3.708"
+   "method": "majority x4.000",
+   "replaces": "s1_icons box 3"
   },
   "webwort": {
    "at": [
     0,
-    17
+    19
    ],
    "source": "render",
    "cells": [
@@ -1414,7 +1644,7 @@
   "woodcutter_tent": {
    "at": [
     1,
-    17
+    19
    ],
    "source": "render",
    "cells": [
@@ -1433,7 +1663,7 @@
   "woodcutters_board": {
    "at": [
     3,
-    17
+    19
    ],
    "source": "render",
    "cells": [
@@ -1453,79 +1683,79 @@
  "materials": {
   "cs2_barrow_floor": [
    0,
-   912,
+   1008,
    192,
    192
   ],
   "cs2_barrow_wall_face": [
    192,
-   912,
+   1008,
    192,
    96
   ],
   "cs2_gloam_floor": [
    384,
-   912,
+   1008,
    192,
    192
   ],
   "cs2_gloam_wall_face": [
    0,
-   1104,
+   1200,
    192,
    96
   ],
   "cs2_grove_floor": [
    192,
-   1104,
+   1200,
    192,
    192
   ],
   "cs2_grove_trunk_face": [
    384,
-   1104,
+   1200,
    192,
    96
   ],
   "cs2_heartwood_floor": [
    0,
-   1296,
+   1392,
    192,
    192
   ],
   "cs2_heartwood_wall_face": [
    192,
-   1296,
+   1392,
    192,
    96
   ],
   "cs2_webwood_canopy": [
    384,
-   1296,
+   1392,
    192,
    192
   ],
   "cs2_webwood_floor": [
    0,
-   1488,
+   1584,
    192,
    192
   ],
   "cs2_webwood_trunk_face": [
    192,
-   1488,
+   1584,
    192,
    96
   ],
   "cs2_wellcave_floor": [
    384,
-   1488,
+   1584,
    192,
    192
   ],
   "cs2_wellcave_wall_face": [
    0,
-   1680,
+   1776,
    192,
    96
   ]
@@ -1797,5 +2027,5 @@
    "file": "textures/wellcave_wall_face.png"
   }
  },
- "note": "CS-2 art pack (pass CS): 71 of 58 pieces are the user's renders, the rest code-drawn placeholders (gen/cs2_placeholder_pieces.py) until their renders arrive"
+ "note": "CS-2 art pack (pass CS): 81 of 68 pieces are the user's renders, the rest code-drawn placeholders (gen/cs2_placeholder_pieces.py) until their renders arrive"
 }

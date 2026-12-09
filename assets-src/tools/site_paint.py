@@ -109,29 +109,56 @@ def site_edges(below: np.ndarray, mat: np.ndarray, kit, T: int, src: dict, tops:
             bottom[y, x] = top + n - 1
     EW.e6_face_ends(below, k, st, bottom)
 
-def water_field(mat: np.ndarray, kit) -> dict | None:
-    """CS-2 fix2 (L28): the compiled `water` of a site map: its water cells as runs [y, x0, x1] and the colours of its
-    moving ripple lines (the water texture's lightest, lifted) and glints (near white over it), 15-bit, from whichever
-    water texture is loaded (the effect is runtime's: src/scenes/exploration/water/)."""
-    wet = np.isin(mat, ("water", "lake"))
-    if not wet.any() or "water" not in kit.materials:
-        return None
-    st = E.stats(kit.material("water"))
-    hex15 = lambda c: int.from_bytes(bytes(E.snap15(c).tolist()), "big")     # noqa: E731
+def _runs(mask: np.ndarray) -> list[list[int]]:
     rows = []
-    for y in range(wet.shape[0]):
+    for y in range(mask.shape[0]):
         x = 0
-        while x < wet.shape[1]:
-            if wet[y, x]:
+        while x < mask.shape[1]:
+            if mask[y, x]:
                 x1 = x
-                while x1 + 1 < wet.shape[1] and wet[y, x1 + 1]:
+                while x1 + 1 < mask.shape[1] and mask[y, x1 + 1]:
                     x1 += 1
                 rows.append([y, x, x1])
                 x = x1 + 1
             else:
                 x += 1
-    return {"rows": rows, "ripple": hex15(E.mix(st["max"], st["mean"], 0.35) * 1.15),
-            "glint": hex15(E.mix(st["max"], (248, 248, 248), 0.65))}
+    return rows
+
+
+WET = ("water", "lake")
+
+
+def water_patches(mat: np.ndarray, patches: list[dict], legend: dict) -> list[dict]:
+    """CS-3 (M6): the water cells each patch adds (its ground water where the base is dry: `wet`) or dries up (its
+    ground dry where the base is water), so the shimmer follows the water level."""
+    out = []
+    base = np.isin(mat, WET)
+    for p in patches or []:
+        wet = legend.get(p.get("ground", "-")) in WET
+        mask = np.zeros_like(base)
+        for x, y in p["cells"]:
+            if 0 <= y < mask.shape[0] and 0 <= x < mask.shape[1] and base[y, x] != wet:
+                mask[y, x] = True
+        if mask.any():
+            out.append({"flag": p["flag"], "rows": _runs(mask), "wet": bool(wet)})
+    return out
+
+
+def water_field(mat: np.ndarray, kit, patches: list[dict] | None = None, legend: dict | None = None) -> dict | None:
+    """CS-2 fix2 (L28): the compiled `water` of a site map: its water cells as runs [y, x0, x1] and the colours of its
+    moving ripple lines (the water texture's lightest, lifted) and glints (near white over it), 15-bit, from whichever
+    water texture is loaded (the effect is runtime's: src/scenes/exploration/water/)."""
+    wet = np.isin(mat, WET)
+    flagged = water_patches(mat, patches or [], legend or {})
+    if (not wet.any() and not any(p["wet"] for p in flagged)) or "water" not in kit.materials:
+        return None
+    st = E.stats(kit.material("water"))
+    hex15 = lambda c: int.from_bytes(bytes(E.snap15(c).tolist()), "big")     # noqa: E731
+    out = {"rows": _runs(wet), "ripple": hex15(E.mix(st["max"], st["mean"], 0.35) * 1.15),
+           "glint": hex15(E.mix(st["max"], (248, 248, 248), 0.65))}
+    if flagged:
+        out["patches"] = flagged
+    return out
 
 
 def selftest() -> list[str]:

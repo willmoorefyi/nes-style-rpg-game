@@ -64,6 +64,27 @@ function groups(cells: Array<[number, number]>): Array<Array<[number, number]>> 
   return out;
 }
 
+/** CS-3 (M5, rule 4): every rail line but a return line (`back`) is needed: with it never running, its far end (the
+ *  arrival of a transition on its last cell, else that cell) is lost. A line whose far end is reached on foot (a
+ *  trestle with a deck) makes the ride pointless. */
+export function linesNeeded(input: SiteSolverInput, full: SiteGraph): string[] {
+  const out: string[] = [];
+  const starts = doorStarts(input).flatMap((d) => (d.state ? [d.state] : []));
+  for (const m of input.maps.values()) {
+    for (const c of m.conveyors ?? []) {
+      if (c.back || !full.reached.has(`line:${c.id}`)) continue;
+      const [ex, ey] = c.path[c.path.length - 1];
+      const t = m.transitions.find((u) => u.x === ex && u.y === ey && input.maps.has(u.targetMap));
+      const e = t?.targetEntrance !== undefined ? input.maps.get(t.targetMap)?.entrances?.[t.targetEntrance] : undefined;
+      const far = t && e ? cellKey(t.targetMap, e[0], e[1]) : cellKey(m.id, ex, ey);
+      const probe = new SiteGraph({ ...input, noLines: new Set([c.id]) });
+      probe.explore(starts);
+      if (probe.cells().has(far)) out.push(`line ${c.id} on ${m.id} is bypassed (its far end ${far} is reached without riding it)`);
+    }
+  }
+  return out;
+}
+
 /** S6 for one site: the failures (empty when every mechanic's flag is a real gate). */
 export function s6(input: SiteSolverInput, full: SiteGraph): string[] {
   const out: string[] = [];
@@ -90,6 +111,11 @@ export function s6(input: SiteSolverInput, full: SiteGraph): string[] {
         const sides = doorways.length ? doorways
           : g.flatMap(([x, y]) => DIRS.map(([dx, dy]) => cellKey(m.id, x + dx, y + dy))).filter((c) => !own.has(c) && onCells.has(c));
         gates.push({ name: `${m.id} (${g[0][0]},${g[0][1]})`, cells: own, sides: [...new Set(sides)] });
+      }
+      for (const c of m.conveyors ?? []) {        // CS-3: a line that needs the flag (the points) is a gate to its far end
+        if (c.requiredFlag !== f) continue;
+        const [ex, ey] = c.path[c.path.length - 1];
+        gates.push({ name: `${m.id} line ${c.id}`, cells: new Set(), sides: [arrival(ex, ey) ?? cellKey(m.id, ex, ey)] });
       }
       for (const t of m.transitions) {
         if (t.requiredFlag !== f && !(t.requiredFlags ?? []).includes(f)) continue;

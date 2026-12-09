@@ -20,7 +20,7 @@ import { loadSiteRepo, solverInput, type SiteRepo } from '../src/sites/siteLoad.
 import { siteRoute, type RouteStep } from '../src/sites/siteRoute.js';
 import type { MapData, SiteData } from '../src/types/index.js';
 import { StateDiff } from './sitesWalkState.js';
-import { castExit, loadSlot1, now, openBrowser, ready, saveSlot1, settle, settleFlags, tap, title, until, walkBoosts, type FieldNow, type Page } from './sitesWalkBrowser.js';
+import { castExit, loadSlot1, now, openBrowser, ready, saveSlot1, settle, settleFlags, tap, title, until, walkBoosts, walkHeal, type FieldNow, type Page } from './sitesWalkBrowser.js';
 
 const args = process.argv.slice(2);
 const opt = (k: string): string | undefined => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -88,9 +88,9 @@ async function walkKeys(page: Page, keys: string[]): Promise<FieldNow> {
   return s;
 }
 
-/** Plays one route step and checks the field ends where the solver says. */
+/** Plays one route step (the party healed first) and checks the field ends where the solver says. */
 async function play(page: Page, step: RouteStep, repo: SiteRepo, site: SiteData): Promise<void> {
-  let s = await now(page);
+  await walkHeal(page); let s = await now(page);                  // CS-3: a gaze lane drains HP (the walk tests routes)
   const a = step.act;
   if (a.kind === 'use') {
     await tap(page, KEY[`${a.dx},${a.dy}`]);                   // turn to the lever (its wall blocks the step)

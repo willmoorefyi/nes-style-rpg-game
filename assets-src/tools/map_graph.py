@@ -20,8 +20,17 @@ def walkable(coll: np.ndarray, x: int, y: int) -> bool:
     return 0 <= y < coll.shape[0] and 0 <= x < coll.shape[1] and int(coll[y, x]) not in BLOCKED
 
 
+# CS-3 (M5): the rail lines of the map being checked (`MapData.conveyors` paths, set by build_map.validate): a ride
+# from a reached boarding cell reaches its line's end (its middle cells may block walking), as in the game
+RIDES: list[list[Cell]] = []
+
+
 def reach(coll: np.ndarray, starts: Iterable[Iterable[int]], blocked: frozenset | set = frozenset()) -> set[Cell]:
-    """Cells reachable on foot from any start (4-connected), never entering a `blocked` cell."""
+    """Cells reachable on foot from any start (4-connected), never entering a `blocked` cell; a reached rail line's
+    first cell also reaches its last (CS-3, `RIDES`)."""
+    rides: dict[Cell, list[Cell]] = {}
+    for path in RIDES:
+        rides.setdefault(path[0], []).append(path[-1])
     seen: set[Cell] = set()
     q: deque[Cell] = deque()
     for s in starts:
@@ -31,6 +40,10 @@ def reach(coll: np.ndarray, starts: Iterable[Iterable[int]], blocked: frozenset 
             q.append(s)
     while q:
         x, y = q.popleft()
+        for end in rides.get((x, y), ()):
+            if end not in seen:
+                seen.add(end)
+                q.append(end)
         for dx, dy in DIRS:
             n = (x + dx, y + dy)
             if n not in seen and n not in blocked and walkable(coll, *n):

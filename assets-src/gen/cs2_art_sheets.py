@@ -17,7 +17,8 @@ KEY = np.array((255, 0, 255), np.int32)
 PAIRS = {"lamp_stand_full": "lamp_stand_taken", "lamp_seam_closed": "lamp_seam_open", "king_door_closed": "king_door_open",
          "moonstones_dormant": "moonstones_awake", "moonstep_plain": "moonstep_lit", "moonwell_sealed": "moonwell_open",
          "torch_rack_full": "torch_rack_taken", "web_whole": "web_burned", "great_web_whole": "great_web_burned",
-         "brood_web_whole": "brood_web_burned", "elven_sconce_cold": "elven_sconce_lit"}
+         "brood_web_whole": "brood_web_burned", "elven_sconce_cold": "elven_sconce_lit",
+         "beacon_tower": "beacon_tower_lit"}
 # floor props drawn high in their box: set on the cell's foot (2 px margin), as the house cutter's bottom alignment
 FOOT = {"barrow_mound", "brood_nest", "woodcutter_tent", "guano_heap"}
 # CS-2 fix (L13): secret doors drawn on the real wall: OFF piece -> (ON piece, the wall-face texture they sit on). The
@@ -187,7 +188,9 @@ def sheet_pieces(recipe: dict, src, cells_of, approved, walls: dict | None = Non
     import io
     from PIL import Image
     out: dict[str, tuple[np.ndarray, dict]] = {}
-    for sid, rec in sorted((recipe.get("sheets") or {}).items()):
+    # CS art (2026-12-08): a later round's sheet (`round: 2`, the cs_art_fix jobs) replaces the pieces it redraws; the
+    # earlier box stays recorded and is named in the piece's `replaces`
+    for sid, rec in sorted((recipe.get("sheets") or {}).items(), key=lambda kv: (kv[1].get("round", 1), kv[0])):
         data = (src / rec["file"]).read_bytes()
         if hashlib.sha256(data).hexdigest() != rec["sha256"]:
             raise SystemExit(f"{sid}: {rec['file']} does not match its recipe sha256")
@@ -205,8 +208,11 @@ def sheet_pieces(recipe: dict, src, cells_of, approved, walls: dict | None = Non
                 if drop > 0:
                     arr = np.concatenate([np.zeros((drop, *arr.shape[1:]), np.uint8), arr[:-drop]])
                     method += f"; set on its foot ({drop} px down)"
-            out[("_ref_" if ref else "") + b["piece"]] = (arr, {"source": "render", "cells": [cw, ch], "sheet": sid, "box": b["n"],
-                                     "sha256": rec["sha256"], "size": [rgb.shape[1], rgb.shape[0]], "method": method})
+            key = ("_ref_" if ref else "") + b["piece"]
+            prev = out.get(key)
+            out[key] = (arr, {"source": "render", "cells": [cw, ch], "sheet": sid, "box": b["n"],
+                              "sha256": rec["sha256"], "size": [rgb.shape[1], rgb.shape[0]], "method": method,
+                              **({"replaces": f"{prev[1]['sheet']} box {prev[1]['box']}"} if prev else {})})
     pairs = dict(PAIRS)
     if "false_wall_stone_pressed" in out and "_ref_false_wall_cracked_copy" in out:
         # the A1 leftover: the pressed stone is the user's change against their own copy of the CS-1 wall, so only the

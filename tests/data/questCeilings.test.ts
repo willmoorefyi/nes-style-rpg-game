@@ -42,8 +42,8 @@ const FILES = [
   'assets-src/tools/map_checks_wrap.py',
   // pass CS (docs/CLASSIC_SITES_PLAN.md 3.2 G7): the site helpers, rules, types, validators, scene wiring and solver
   ...walk(join(LAYOUTS, 'sites'), (n) => n.endsWith('.py')),
-  'src/systems/fieldRulesSites.ts', 'src/types/sites.ts', 'src/core/schemaValidationSites.ts',
-  'src/scenes/exploration/FieldSites.ts', 'src/scenes/exploration/FieldDark.ts', ...walk('src/sites', (n) => n.endsWith('.ts')), 'scripts/sites-solve.ts',
+  'src/systems/fieldRulesSites.ts', 'src/types/sites.ts', 'src/core/schemaValidationSites.ts', 'src/systems/fieldRulesRails.ts', 'src/core/schemaValidationRails.ts',
+  'src/scenes/exploration/FieldSites.ts', 'src/scenes/exploration/FieldDark.ts', 'src/scenes/exploration/FieldRide.ts', ...walk('src/sites', (n) => n.endsWith('.ts')), 'scripts/sites-solve.ts',
   // CS-1L: the state-pair lister and the browser walkthrough (L4, L8)
   'scripts/sites-pairs.ts', 'scripts/sites-walk.ts', 'scripts/sitesWalkBrowser.ts', 'scripts/sitesWalkState.ts',
 ];

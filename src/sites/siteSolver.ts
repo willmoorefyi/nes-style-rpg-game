@@ -15,7 +15,7 @@
  * mechanic's flag is a real gate (`siteGates.ts`). The state graph is `siteGraph.ts`.
  */
 import { doorStarts, keyOf, SiteGraph, type SiteSolverInput } from './siteGraph.js';
-import { s6 } from './siteGates.js';
+import { linesNeeded, s6 } from './siteGates.js';
 import { s3, s5, siteReadFlags, targets } from './siteChecks.js';
 export { siteReadFlags } from './siteChecks.js';
 export type { SiteSolverInput } from './siteGraph.js';
@@ -60,7 +60,7 @@ export function solveSite(input: SiteSolverInput): SiteSolverResult {
       const stuck = [...probe.nodes.keys()].some((k) => !out.has(k));
       if (!lost.length && !stuck) checks.S4.push(`${f} gates nothing (list it in shortcuts)`);
     }
-    checks.S6 = s6(input, graph);
+    checks.S6 = [...s6(input, graph), ...linesNeeded(input, graph)];
   }
   const failures = Object.entries(checks).flatMap(([c, fs]) => fs.map((f) => `${c} ${f}`));
   return { ok: failures.length === 0, failures, states: fresh.size, checks };

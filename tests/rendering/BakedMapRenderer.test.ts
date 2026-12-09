@@ -67,3 +67,28 @@ describe('BakedMapRenderer', () => {
     expect(() => new BakedMapRenderer(map, { below: [], above: [] })).toThrow(/no baked art/);
   });
 });
+
+describe('CS-3 (index Q9): a lever-driven patch crossfades', () => {
+  it('a lever patch fades in over PATCH_FADE_MS; a patch no lever drives switches at once', async () => {
+    const map: MapData = { ...bakedMap([]), inspect: [{ x: 1, y: 1, text: ['A capstan.'], toggleFlag: 'CS99_LOCK' }],
+      patches: [{ id: 'basin', flag: 'CS99_LOCK', cells: [[2, 2]], terrain: 1 }, { id: 'eyes', flag: 'CS99_EYES', cells: [[3, 3]], terrain: 1 }] };
+    let on = false;
+    const t = textures(map);
+    const r = new BakedMapRenderer(map, { ...t, patches: { basin: Texture.WHITE, eyes: Texture.WHITE } }, { hasFlag: () => on });
+    const cam = new Camera(new Container());
+    cam.setMapBounds(map.width, map.height);
+    cam.follow({ x: 0, y: 0 });
+    r.setCamera(cam);
+    cam.update();
+    r.render();
+    const [basin, eyes] = r.container.children.slice(-2) as Sprite[];
+    expect(basin.visible || eyes.visible).toBe(false);
+    on = true;
+    r.render();
+    expect(eyes.visible && eyes.alpha === 1).toBe(true);
+    expect(basin.alpha).toBeLessThan(0.5);
+    await new Promise((res) => setTimeout(res, 550));
+    r.render();
+    expect(basin.alpha).toBe(1);
+  });
+});

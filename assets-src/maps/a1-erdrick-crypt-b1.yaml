@@ -14,22 +14,17 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    shade: 1.1
+    from: cs2t_crypt_floor
   rubble:
-    from: ar_temple_floor_cool
-    shade: 1.1
+    from: cs2t_crypt_floor
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.3
+    from: cs2t_crypt_ceiling
   in_wall_face:
-    from: temple_wall_face
-    shade: 0.95
+    from: cs2t_crypt_face
   floor:
-    from: cobble
-    shade: 0.6
+    from: cs2t_crypt_ground2
   carpet:
-    from: ar_temple_floor_cool
+    from: cs2t_crypt_floor
     shade: 0.85
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -254,7 +249,7 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: a1_crypt}
 face_phase: band_top
-edge_blend: {ground2: _, kerb: false, soft: false, rubble: cs2t_barrow_rubble}
+edge_blend: {ground2: _, kerb: true, soft: false, rubble: cs2t_crypt_rubble}
 inspect:
 - x: 8
   y: 5

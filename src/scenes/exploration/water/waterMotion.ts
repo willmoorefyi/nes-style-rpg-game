@@ -55,3 +55,27 @@ export function glintRuns(f: number): [number, number, number][] {
 export function waterCells(rows: readonly (readonly [number, number, number])[]): [number, number][] {
   return rows.flatMap(([y, x0, x1]) => Array.from({ length: x1 - x0 + 1 }, (_, i) => [x0 + i, y] as [number, number]));
 }
+
+/** CS-3 (M6): the cells of `water` that are wet with `has` flags: the base cells, then each patch in order (a set
+ *  patch makes its cells wet or dry; the last set one wins), as `x,y` keys. */
+export function wetCells(water: { rows: readonly (readonly [number, number, number])[];
+  patches?: readonly { flag: string; rows: readonly (readonly [number, number, number])[]; wet: boolean }[] },
+has: (flag: string) => boolean): Set<string> {
+  const out = new Set(waterCells(water.rows).map(([x, y]) => `${x},${y}`));
+  for (const p of water.patches ?? []) {
+    if (!has(p.flag)) continue;
+    for (const [x, y] of waterCells(p.rows)) (p.wet ? out.add(`${x},${y}`) : out.delete(`${x},${y}`));
+  }
+  return out;
+}
+
+/** Every cell that is ever wet (the base cells and every wet patch's), as `[x, y]`. */
+export function everWetCells(water: { rows: readonly (readonly [number, number, number])[];
+  patches?: readonly { rows: readonly (readonly [number, number, number])[]; wet: boolean }[] }): [number, number][] {
+  const seen = new Set<string>();
+  const out: [number, number][] = [];
+  for (const rows of [water.rows, ...(water.patches ?? []).filter((p) => p.wet).map((p) => p.rows)]) {
+    for (const [x, y] of waterCells(rows)) if (!seen.has(`${x},${y}`)) { seen.add(`${x},${y}`); out.push([x, y]); }
+  }
+  return out;
+}

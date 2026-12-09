@@ -35,7 +35,7 @@ import { FieldSites } from './exploration/FieldSites.js';
 import { FieldVehicles, fieldModeOf } from './exploration/FieldVehicles.js';
 import { FieldNpcActions } from './exploration/FieldNpcActions.js';
 import { FieldAmbient } from './exploration/FieldAmbient.js';
-import { hazardStep } from './exploration/FieldHazard.js';
+import { GAZE_GREEN, hazardStep } from './exploration/FieldHazard.js';
 import { playFieldCutscene } from './exploration/ExplorationCutscenes.js';
 import { cleanupTempScenes, npcPresenceChanges } from './exploration/NpcPresence.js';
 import { noWanderTiles, updateWanderers } from './exploration/NpcWander.js';
@@ -78,7 +78,8 @@ export class ExplorationScene implements Scene {
   private vehicles: FieldVehicles;
   private ambient = new FieldAmbient(); // the volcano's smoke (LM-INT)
   private rooms = new FieldRooms(); // PT3-R1: rooms with doors (roofs, the inside mask)
-  private sites = new FieldSites(() => this.game.gameFlags); // pass CS: levers (M2) and sequences (M3)
+  private sites = new FieldSites(() => this.game.gameFlags, { player: () => this.player, hurt: (d) => hazardStep(this.container, this.game.party.all, d, GAZE_GREEN), // pass CS: levers (M2), sequences (M3), CS-3 rails and gaze
+    transition: (t) => { this.fieldTransition.run(t).catch((e) => console.error('Map transition failed:', e)); } });
   private gates: FieldGateRefusal; // PT3-R1: a shut gate refuses the step in place
   private npcActions: FieldNpcActions;
   private flight: FlightView; // the Mode 7 airship view (docs/MODE7_PLAN.md)
@@ -292,7 +293,7 @@ export class ExplorationScene implements Scene {
     this.game.currentMapId = mapId;
     let result;
     try {
-      result = await this.mapLoader.loadMap(mapId, (flag) => this.game.gameFlags.has(flag));
+      result = await this.mapLoader.loadMap(mapId, (flag) => this.sites.has(flag));   // CS-3: plus the blinks' derived flags
     } catch (e) {
       console.error(`Failed to load map: ${mapId}`, e);
       this.errorDisplay.show(`Failed to load map: ${mapId}`);
@@ -474,7 +475,7 @@ export class ExplorationScene implements Scene {
       this.talkingNpc = npc;
       if (this.npcActions.talk(npc)) return;
     }
-    if (wasMoving && !this.player.isMoving && this.currentMapData) {
+    if (wasMoving && !this.player.isMoving && this.currentMapData && !this.sites.rideDone()) {   // CS-3: a ride's end is FieldSites'
       // the field rules decide the step just taken: a gate, a transition, a scripted encounter (fieldRules.fieldStep)
       const here = { x: this.player.gridX, y: this.player.gridY };
       const step = fieldStep(this.currentMapData, this.stepOrigin, here,

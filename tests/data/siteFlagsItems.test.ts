@@ -56,10 +56,18 @@ type Raw = Record<string, unknown>;
 export function derivedFlagErrors(map: Raw): string[] {
   const tide = map.tide as { highFlag?: string } | undefined;
   const timers = (map.timers as { litFlag?: string; startFlag?: string }[] | undefined) ?? [];
-  const derived = new Set([tide?.highFlag, ...timers.flatMap((t) => [t.litFlag, t.startFlag])].filter((f): f is string => !!f));
+  // CS-3: a warden's blink flags (real time, never saved) may name only patches and hazards: the solver never sees
+  // them, so they may gate nothing (no gate, transition, lever need or encounter)
+  const blinks = ((map.blinks as { flag?: string; eyesFlag?: string }[] | undefined) ?? []).flatMap((b) => [b.flag, b.eyesFlag]);
+  const blink = new Set(blinks.filter((f): f is string => !!f));
+  const derived = new Set([tide?.highFlag, ...timers.flatMap((t) => [t.litFlag, t.startFlag]), ...blink].filter((f): f is string => !!f));
   if (!derived.size) return [];
-  const computed = new Set([tide?.highFlag, ...timers.map((t) => t.litFlag)].filter((f): f is string => !!f));
+  const computed = new Set([tide?.highFlag, ...timers.map((t) => t.litFlag), ...blink].filter((f): f is string => !!f));
   const out: string[] = [];
+  const needs = (o: Raw): string[] => [o.requiredFlag, ...((o.requiredFlags as string[]) ?? [])].filter((f): f is string => blink.has(f as string));
+  for (const g of (map.keyItemGates as Raw[] | undefined) ?? []) if (needs(g).length) out.push(`gate ${String(g.x)},${String(g.y)} reads a blink`);
+  for (const t of (map.transitions as Raw[] | undefined) ?? []) if (needs(t).length) out.push(`transition ${String(t.x)},${String(t.y)} reads a blink`);
+  for (const c of (map.inspect as Raw[] | undefined) ?? []) if (needs(c).length) out.push(`inspect ${String(c.x)},${String(c.y)} reads a blink`);
   for (const n of (map.npcs as Raw[] | undefined) ?? []) {
     for (const k of ['showIf', 'hideIf']) if (derived.has(n[k] as string)) out.push(`npc ${String(n.id)} ${k} ${String(n[k])}`);
     const c = n.cutscene as Raw | undefined;
@@ -101,5 +109,12 @@ describe('D-CS22: derived flags only in the readers that see them', () => {
       npcs: [{ id: 'crab', showIf: 'CS21_HIGH' }], inspect: [{ x: 1, y: 1, setFlag: 'CS26_LIT', once: true }],
       patches: [{ flag: 'CS21_HIGH' }] };
     expect(derivedFlagErrors(raw)).toEqual(['npc crab showIf CS21_HIGH', 'inspect 1,1: a timer\'s lever is once']);
+  });
+
+  it('RED (CS-3): a warden\'s blink flag gating a transition and a lever writing it', () => {
+    const raw: Raw = { blinks: [{ flag: 'CS11_GAZE_1', eyesFlag: 'CS11_EYES_1' }], hazards: [{ requiredFlag: 'CS11_GAZE_1' }],
+      patches: [{ flag: 'CS11_EYES_1' }], transitions: [{ x: 2, y: 2, requiredFlag: 'CS11_GAZE_1' }],
+      inspect: [{ x: 1, y: 1, setFlag: 'CS11_EYES_1' }] };
+    expect(derivedFlagErrors(raw)).toEqual(['transition 2,2 reads a blink', 'inspect 1,1 writes a derived flag']);
   });
 });

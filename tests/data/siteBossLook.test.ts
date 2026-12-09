@@ -36,6 +36,21 @@ const RAMPS: Record<string, string[]> = {
   broodmother: ['#734231', '#8c5239', '#944221', '#9c6339', '#bd6b39', '#ce8c5a', '#291818', '#422121', '#4a2929',
     '#633931'],                                                                                  // the fur + the dark browns
   gloam_gaoler: ['#182942', '#29394a', '#394a63', '#4a5a73', '#5a6b84', '#6b8c9c', '#84a5bd', '#9cc6d6'],   // the robes
+  // CS-3 (the EARTH sites; the user-approved design sheets 2026-12-08)
+  deep_delver: ['#733131', '#7b3939', '#8c4242', '#9c4242', '#a54a42', '#b55a4a', '#bd6352', '#c66b5a', '#e7a584',
+    '#422129', '#522931', '#5a3139', '#632931'],                                                 // the clay + its dark shades
+  plague_magus: ['#101821', '#182131', '#212939', '#293952', '#29425a', '#31526b', '#6b8429', '#737b52', '#94ad31',
+    '#9ca563', '#a5ce18'],                                                                       // the robe + the green glow
+  stonegaze: ['#313139', '#424242', '#4a5252', '#52635a', '#636b63', '#6b7b6b', '#738473', '#8c9484', '#7b6b31',
+    '#bda54a'],                                                                                  // the body + the eyes
+  gravemaw: ['#6b4a31', '#ad7b5a', '#bd8c63', '#ce9463', '#ce9c6b', '#523931', '#634239', '#735242', '#845a42',
+    '#846352', '#94634a', '#9c6b52'],                                                            // the fur + the spots
+};
+/** CS-3: each boss's fight as its design sheet names it (pinned before its site's maps exist; the map test below
+ *  then checks the compiled fights). */
+const FIGHTS: Record<string, string[]> = {
+  deep_delver: ['deep_delver', 'mummy', 'mummy'], plague_magus: ['plague_magus', 'ghoul', 'ghoul'],
+  stonegaze: ['stonegaze', 'cockatrice', 'cockatrice'], gravemaw: ['gravemaw', 'hyenadon', 'hyenadon'],
 };
 
 const BOSSES = ENEMIES.filter((e) => e.baseEnemy);
@@ -66,7 +81,7 @@ function idleColours(id: string): Set<string> {
 }
 
 describe('site-boss looks (option A+C)', () => {
-  it('the eight site bosses (A1 and ELF) each have a look', () => {
+  it('the twelve site bosses (A1, ELF and EARTH) each have a look', () => {
     expect(BOSSES.map((e) => e.id).sort()).toEqual(Object.keys(RAMPS).sort());
   });
 
@@ -107,8 +122,10 @@ describe('site-boss looks (option A+C)', () => {
   it('each boss fight (the boss and its two escorts) fits the battle area at the new scales (formationFits)', () => {
     const fights = SITES.sites.flatMap((site) => site.maps.flatMap((m) => compiled(m.id).scriptedEncounters ?? [])
       .filter((f) => f.flag === site.boss));
-    expect(fights.map((f) => f.enemyIds[0]).sort()).toEqual(BOSSES.map((e) => e.id).sort());
-    for (const f of fights) {
+    const ids = fights.map((f) => f.enemyIds[0]);
+    expect(BOSSES.map((e) => e.id).filter((b) => !ids.includes(b)).every((b) => b in FIGHTS)).toBe(true);   // CS-3: maps to come
+    for (const f of fights) if (f.enemyIds[0] in FIGHTS) expect(f.enemyIds).toEqual(FIGHTS[f.enemyIds[0]]);
+    for (const f of [...fights, ...Object.values(FIGHTS).map((enemyIds) => ({ enemyIds }))]) {
       expect(f.enemyIds).toHaveLength(3);
       expect(formationFits(f.enemyIds.map(layoutInput)), f.enemyIds.join(', ')).toBe(true);
     }
@@ -122,7 +139,7 @@ describe('site-boss looks (option A+C)', () => {
     };
     const fights = SITES.sites.flatMap((site) => site.maps.flatMap((m) => compiled(m.id).scriptedEncounters ?? [])
       .filter((f) => f.flag === site.boss));
-    for (const f of fights) {
+    for (const f of [...fights, ...Object.values(FIGHTS).map((enemyIds) => ({ enemyIds }))]) {
       const [boss, ...escorts] = f.enemyIds;
       expect(tall(boss), `${boss} over ${escorts.join(', ')}`).toBeGreaterThanOrEqual(1.1 * Math.max(...escorts.map(tall)));
     }

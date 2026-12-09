@@ -46,6 +46,8 @@ export interface Hazard {
   id: string;
   rects: [number, number, number, number][];
   damage: number;
+  /** CS-3: the hazard hurts only while this flag is held (a site warden's open eyes, a derived flag). */
+  requiredFlag?: string;
 }
 
 /** Where the field spell EXIT (`field_exit`) leads from this map (W1-B). */

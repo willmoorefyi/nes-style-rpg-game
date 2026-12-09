@@ -5,6 +5,7 @@
  * (`tests/data/sites.test.ts`).
  */
 import { ValidationError } from './schemaValidation.js';
+import { validateRailFields, waterPatches } from './schemaValidationRails.js';
 import { SITE_FLAG } from './GameFlags.js';
 import { SITE_INSPECT_FIELDS, SITE_MAP_FIELDS, SITE_NPC_FIELDS } from '../types/sites.js';
 import type { SiteBand, SiteData, SiteDoor, SiteMap, SitesData } from '../types/sites.js';
@@ -86,6 +87,7 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
   }
   if (data.dark !== undefined) darkField(object('MapData.dark', data.dark), width, height);
   if (data.water !== undefined) waterField(object('MapData.water', data.water), width, height);
+  validateRailFields(data, width, height);                  // CS-3: rails, blinks, mist
   (Array.isArray(data.npcs) ? data.npcs : []).forEach((n: unknown, i) => {
     const o = object(`MapData.npcs[${i}]`, n);
     if (o.chestGold === undefined) return;
@@ -99,12 +101,13 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
 
 /** CS-2 fix2 (L28): the compiled water effect: runs [y, x0, x1] on the map, two 15-bit colours. */
 function waterField(o: Record<string, unknown>, width: number, height: number): void {
-  if (!Array.isArray(o.rows) || !o.rows.length) throw new ValidationError('MapData.water.rows: expected [[y, x0, x1], ...]');
+  if (!Array.isArray(o.rows) || (!o.rows.length && o.patches === undefined)) throw new ValidationError('MapData.water.rows: expected [[y, x0, x1], ...]');
   o.rows.forEach((r: unknown, i) => {
     if (!Array.isArray(r) || r.length !== 3 || !r.every(isInt) || r[0] < 0 || r[0] >= height || r[1] < 0 || r[1] > r[2] || r[2] >= width) {
       throw new ValidationError(`MapData.water.rows[${i}]: expected [y, x0, x1] on the ${width}x${height} map`);
     }
   });
+  if (o.patches !== undefined) waterPatches(o.patches, width, height);   // CS-3: the water follows its patches' flags
   for (const k of ['ripple', 'glint']) {
     const v = o[k];
     if (!isInt(v) || v < 0 || v > 0xffffff || ((v >> 16) & 7) !== ((v >> 21) & 7) || ((v >> 8) & 7) !== ((v >> 13) & 7) || (v & 7) !== ((v >> 5) & 7)) {

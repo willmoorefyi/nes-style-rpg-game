@@ -274,6 +274,10 @@ stages:
       # PT3-R2 (R1 table L7): FF1's big locked room, the strongroom's double Mystic Key door
       - {map: dwarf-hall, kind: gate, at: [38, 17], reason: "PT3-R2: the strongroom holds optional loot (the Dragon Sword and ten consumables)"}
       - {map: dwarf-hall, kind: gate, at: [38, 18], reason: "PT3-R2: the strongroom holds optional loot (the Dragon Sword and ten consumables)"}
+      # CS-3 (CS-L63): the canal blast's two site-door icons; each patch swaps art only (its cells stay rock under the
+      # icon), and the doors' transitions read CANAL_OPEN themselves into site maps outside the verifier (4.1)
+      - {map: overworld, kind: patch, ref: ert_cs09_mouth_open, reason: "CS-3: the Deepmine mouth's planks gone (art only; rock either way); the door is a site door"}
+      - {map: overworld, kind: patch, ref: ert_cs28_culvert_burst, reason: "CS-3: the Millrace culvert's grate burst (art only; rock either way); the door is a site door"}
     status: built
   - id: S12
     title: "The giant's tunnel and Sarda"

@@ -38,8 +38,8 @@ def build() -> SiteFloor:
     g.faces(2)
     f.transitions += [{"x": x, "y": H - 1, "targetMap": OUT, "targetEntrance": "a1_hollow"} for x in (23, 24)]
     f.transitions += [{"x": x, "y": y, "targetMap": "a1-howling-hollow-b1", "targetEntrance": e} for (x, y), e in PITS]
-    for (x, y), _e in PITS:                    # CS-2 fix2 (L21, L27): each pit drawn as a hole in the floor
-        f.deco(art("shaft_small", pack="cs2"), x, y, walkable_rows=[0])
+    for (x, y), _e in PITS:                    # CS-2 fix2 (L21, L27): each pit drawn as a hole in the floor (CS art:
+        f.deco(art("den_pit", pack="cs2"), x, y, walkable_rows=[0])   # the den's own burrow, not the Gloam's shaft)
     for x, y in ((18, 30), (29, 31), (8, 25), (25, 14), (40, 12)):
         place(f, "bone_pile", x, y)
     place(f, "skull", 21, 16)

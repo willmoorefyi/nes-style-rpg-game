@@ -89,12 +89,15 @@ describe('quest places by name (NW-1)', () => {
       });
       r.nonLoadBearing.forEach((e, i) => {
         if (e.map !== 'overworld' || !e.ref) return;
-        const rec = e.kind === 'dock' ? ow.docks!.find((d) => d.id === e.ref) : ow.keyItemGates!.find((g) => g.id === e.ref);
+        // a patch's cell is its first (questSpots.refCell; CS-3's canal icons)
+        const patch = e.kind === 'patch' ? ow.patches!.find((q) => q.id === e.ref) : undefined;
+        const rec = patch ? { x: patch.cells[0][0], y: patch.cells[0][1] }
+          : e.kind === 'dock' ? ow.docks!.find((d) => d.id === e.ref) : ow.keyItemGates!.find((g) => g.id === e.ref);
         expect(s.nonLoadBearing[i].at, `${r.id} ${e.kind} ${e.ref}`).toEqual([rec!.x, rec!.y]);
         n++;
       });
     }
-    expect(n).toBeGreaterThanOrEqual(27 + 33 + 3);             // NW-1's 27 entries, 33 vehicles; 3 refs (NW2-E: 5 - 2)
+    expect(n).toBeGreaterThanOrEqual(27 + 33 + 5);             // NW-1's 27 entries, 33 vehicles; 5 refs (NW2-E: 5 - 2; CS-3: + 2 patches)
   });
 });
 

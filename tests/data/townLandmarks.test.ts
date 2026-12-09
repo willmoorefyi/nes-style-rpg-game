@@ -105,14 +105,15 @@ describe('LANDMARKS: Queen Jane', () => {
 describe("LANDMARKS: Melmond's fallen-in houses", () => {
   const m = mapOf('melmond');
   const ruins = inspects(m).filter((i) => /wall/.test(read(i).join(' ')) && (i.x === 31 || i.x === 36));
-  it('two roofless ruins, each with its own inspect line and no way in', () => {
+  it('two roofless ruins, each with its own inspect line, no way into a house and one cellar hatch (CS-3, D-CS19)', () => {
     expect(ruins).toHaveLength(2);
     const seen = reachable(m);
-    for (const r of ruins) {
+    ruins.forEach((r, i) => {
       expect(besideReachable(seen, r.x, r.y)).toBe(true);
-      // no transition anywhere in the ruin's 5x4 footprint
-      for (const t of m.transitions) expect(t.x >= r.x && t.x < r.x + 5 && t.y >= r.y - 2 && t.y < r.y + 2).toBe(false);
-    }
+      // no transition in the ruin's 5x4 footprint but its cellar hatch into the Undercroft (site 10)
+      const inside = m.transitions.filter((t) => t.x >= r.x && t.x < r.x + 5 && t.y >= r.y - 2 && t.y < r.y + 2);
+      expect(inside.map((t) => [t.targetMap, t.targetEntrance])).toEqual([['ert-undercroft-b1', i === 0 ? 'arrival' : 'arrival_b']]);
+    });
   });
 });
 

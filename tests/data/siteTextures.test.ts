@@ -18,8 +18,10 @@ const META = JSON.parse(readFileSync('assets-src/gen/approved/town/cs2_textures.
 const SITES = parse(readFileSync('assets/data/sites.yaml', 'utf-8')) as { sites: { maps: { id: string; place: string }[] }[] };
 
 describe('CS-2 fix: the matched texture sets', () => {
-  it('the sheet rebuilds from the tracked renders (cs2_tex_cut.py --check)', () => {
-    expect(execFileSync('python3', ['-I', 'assets-src/gen/cs2_tex_cut.py', '--check'], { encoding: 'utf-8' })).toContain('OK');
+  // int-cs3: one pack per file (the CS-3 sheet's rebuild is in siteTexturesCs3.test.ts), so the two rebuilds run in
+  // parallel workers: together they took 79 s in one file, over the fast tier's 90 s guard under load
+  it('the sheet rebuilds from the tracked renders (cs2_tex_cut.py --pack cs2 --check)', () => {
+    expect(execFileSync('python3', ['-I', 'assets-src/gen/cs2_tex_cut.py', '--pack', 'cs2', '--check'], { encoding: 'utf-8' })).toContain('OK');
   });
 
   it('every texture is 15-bit, within its colour budget, and wraps', () => {
@@ -48,7 +50,10 @@ describe('CS-2 fix: the matched texture sets', () => {
       expect(maps.length).toBeGreaterThan(0);
       for (const id of maps) {
         const m = (sourceRaw(id) as { materials: Record<string, { from: string }> }).materials;
-        for (const [mat, piece] of [['in_wall_top', 'ceiling'], ['in_wall_face', 'face'], ['floor_stone', 'floor']]) {
+        // CS art: the house pack draws its boards as `_` (floor_char) and its bare earth, ground 2, as `-`
+        const floorMat = set.place === 'house' ? ['floor', 'floor_stone'] : ['floor_stone', null];
+        if (floorMat[1]) expect(m[floorMat[1]].from, `${id} ${floorMat[1]}`).toBe(`cs2t_${set.place}_ground2`);
+        for (const [mat, piece] of [['in_wall_top', 'ceiling'], ['in_wall_face', 'face'], [floorMat[0] as string, 'floor']]) {
           expect(m[mat].from, `${id} ${mat}`).toBe(`cs2t_${set.place}_${piece}`);
         }
         expect((sourceRaw(id) as { edge_blend: { rubble?: string } }).edge_blend.rubble).toBe(`cs2t_${set.place}_rubble`);

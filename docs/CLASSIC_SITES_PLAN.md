@@ -778,6 +778,18 @@ text, or a call the plan left to the builder; the plan's intent is kept.
 | CS-L49 | The monster atlas's extra-page cap rises 23 -> 25 (`monster_hires_pages.MAX_EXTRA_PAGES`): the four ELF variants' hi-res sheets fill two more pages; the GPU worst case stays 93.0 MB of 128 | As CS-L30 |
 | CS-L50 | Site 5 keeps `PRINCE_AWAKE` as a text condition only (the king's bier); site 7's brood ambush is a non-boss scripted fight (`CS07_BROOD`, three black widows and a tarantula) on the nursery's first cell past the brood web | The sheets (S4 reads site flags only; M14 exists) |
 | CS-L51 | The CS-2 renders arrived during the wave (coordinator 2026-12-07) and are imported: the user's 7 ChatGPT sheets (1536 x 1024 on exact magenta, laid out by the pack's `guides/layout.json`) are tracked in `gen/user_art/cs2/` with a recipe (file, sha256, sheet, box, source size, method). `gen/cs2_art_cut.py` (`--add-sheets`, `--add-textures`, `--check`; `cs2_art_sheets.py`, `cs2_art_add.py`) gives every 8-connected blob to the guide box it overlaps most, samples it at the box's scale (its size over the piece's footprint, 3.0-4.2 render px a native px) with the majority 15-bit colour per native px, binary alpha, then realigns each ON frame to its OFF (the best shift, the OFF's pixel wherever they differ by at most 40 a channel; changed shares 7-73 %, the burned webs highest). The A1 leftover's pressed stone is its change against the sheet's copy of the CS-1 wall (s2 box 9, a reference) laid onto CS-1's `false_wall_cracked` (2.4 % changed); Rotting Row draws it. Four floor props drawn high are set on their foot. The 13 textures are the user-approved Bedrock pieces (s8 approved; s9 the baseline), one file each with their render sidecars, swappable by file; the six place types use them (`site_floor.PLACES`, `site_places.json`). The mound now blocks every cell but its door. Fit notes: `~/temp/ff-game/cs2/art/README.md` | Coordinator 2026-12-07; the brief's names, sizes and pairs made it a drop-in |
+| CS-L52 | CS-3-M, M5 rails (`fieldRulesRails.ts`, `schemaValidationRails.ts`): `MapData.conveyors: [{id, path, requiredFlag?, ride?: cart, back?}]`; a step onto `path[0]` boards the first line there whose flag holds (shared boarding cells: the points, a flagless line last or the validator refuses it); `PlayerController.ride` rolls every later cell at 1.6x walk with input held, rail-only cells included; `FieldSites` owns the ride (starts it in `afterStep`, ends it in `rideDone`, which takes a transition on the path: the incline) and draws the cart (`FieldRide.ts`, back layer under the hero, front over him); every line cell but the last is encounter-free (one roll at the end). `ExplorationScene.ts` grew 2 lines (583 -> 585 of 590) | Plan 3.1 M5 and index Q3; the scene wiring kept in FieldSites (3.3) |
+| CS-L53 | The wardens' blinks are the first derived flags: `MapData.blinks` (real time, `FieldSites.has` = the game flags plus the blinks', the one flag view the patch overlays and `CollisionMap` read through `MapLoader`, D-CS17 in part) and `Hazard.requiredFlag` (a hazard counts only while its flag is held; `FieldSites.afterStep` applies the glare with a green-grey flash, `GAZE_GREEN`, and the blink's line once a map load). D-CS22 widened: a blink flag may name only patches and hazards (`siteFlagsItems.test.ts`, RED: a transition on a blink, a lever writing one); S4 skips them | Index Q10 (real time), Q11; plan D-CS22 |
+| CS-L54 | M6's shimmer follows its patches (`MapData.water.patches: [{flag, rows, wet}]`, `site_paint.water_patches`; `WaterShimmer.follow`), the rot mist drifts (`MapData.mist`, `mist/MistDrift.ts`, wisps a px a frame, checker-dithered, the cut mist's own greys), and every lever-driven patch crossfades over 0.5 s (`BakedMapRenderer`, `PATCH_FADE_MS`; a blink's patches switch at once). The lever's own dialog holds the input while the fade plays, so no separate hold-off was added | Index Q4, Q9 |
+| CS-L55 | S6 widened: a line that needs a flag is a gate whose far side is its end (or its transition's arrival); `linesNeeded` fails a line (not `back`) whose far end is reached with it never running (RED: a decked trestle). The compiler's reachability follows rides too (`map_graph.RIDES`, set by `build_map.validate`): the incline's foot and the rail-only platforms are reached | Index Q3's RED fixtures |
+| CS-L56 | EARTH's world doors are pinned by hand (`earth/world_sites_cs.py`, CS-L38's pattern) and their spots are added **after** the compose (`LATE_SPOTS`, `world.py` +1 line, 248): as composer pins (`SpotDef`) they are kept cells the massifs' flanks avoid, which shaved the Duergar range (cut 7 -> 6, 10 rock cells), against rule 7.2-4. With the late spots every `world.py` line prints what mainline prints but `world` (3 entrances, 3 spots, 2 patches more) and `sites` (12 sites, 10 world doors, 15 icons); land unchanged. Deepmine: icon (100-101, 98-99) on rock, door (99, 98), 24 steps from the hall; Millrace: icon (89-90, 121-122), door (88, 122), 13 steps; Mire: icon (14-15, 157-158) on grass, door (14, 158), 24 steps from the giant's west mouth. The CS imports moved to `layouts/world_sites_all.py` | Rule 7.2-4; `world.py` at 249 lines |
+| CS-L57 | The `sites` line walks through the Giant's Tunnel between its two world mouths (`gates_sites.PASSES`) and reaches a band after S10 with the canal cut (`canal_bands`, the ship then reaching the ocean's docks); the TS twin `siteWorld.test.ts` does the same | The Mire lies past the S12 giant (index Q5); B4 starts after the blast |
+| CS-L58 | The miners' track from the hall to the Deepmine is not built: EARTH's road router keeps one network (Melmond's, `road_islands`), and a second would change the world's ground and its road checks. The mouth is 24 steps north of the hall, named by the hall's miner ("north of the hall, under the range") and by its own look cell | A deviation from site_09.md 2; reported |
+| CS-L59 | The Millrace's chambers: each lock gate stands over its chamber's upper slipway (a ledge-level cell), so the gate answers in either state; an afloat pontoon is ledge floor under its art (no prop may stand on a bridge cell); a base-HIGH chamber's pontoon is its top row, so no pocket of bed opens only with its flag (S6); the spillway's head is two gated floor cells kept out of C's water (CS-L44's pattern). The lock gate's second pouring frame (`lock_gate_open_b`) is cut but not shown: patches have no frame loop, and the basin's shimmer gives the motion | Site 28 risks |
+| CS-L60 | The Deepmine's rail-only cells: over the Gap, floor under a blocking trestle prop (no prop may stand on void); over the clay sink, the water char with the clay as its material (`cs3t_mine_clay`, the fork's), the rails `on_water`, non-blocking (the clay blocks; it glistens under the shimmer). B4's battle backdrop is `abandoned_castle`: the boss's ochre vanished on the ochre cave art (the review sheet) | Compiler rules |
+| CS-L61 | The Undercroft's banks: each bank one multi-cell mist prop over floor, blocked, with a floor patch on its font's flag (nothing left behind, L22) and a look on every face that says nothing once clear; the font chain is pinned by `cs10_undercroft.test.ts`. The Mire's lanes are tussock causeways, not boardwalks (no prop, the glare, may stand on a bridge cell); four lanes (three in the fen, the temple's hall of eyes with two wall wardens on one blink), each warden at its own phase; `basilisk` is in B4's pool, so no `tableExceptions` entry | Site 10 and 11 sheets |
+| CS-L62 | The four bosses (the boss fork; sims 400 seeds, 3 potions): Gravemaw hp 1,650, attack 29, hits 2 (3); Deep Delver hp 2,950, attack 45, hits 1 (2); Plague Magus hp 2,200, attack 35, hits 2 (3), FIR2 / LIT2 / SLOW / HOLD (its phase line speaks of its claws: a phase cannot change an AI rate); Stonegaze hp 3,400, attack 43, hits 2 (3), glance 0.2, its two cockatrices kept. The monster atlas's extra-page cap rises 25 -> 28 (`MAX_EXTRA_PAGES`; 40 pages, 67 hi-res sheets, GPU worst case 93.0 MB of 128) | D-CS8; balance calls under the standing rule |
+| CS-L63 | Two late fixes from the gates. (1) L20 in play: the fonts' pair changed only in their foot cell, the one the hero's head covers as he turns the tap, so `sites:walk` saw them unchanged; one `cs3b` Drive job (`cs3b-undercroft-font`, the user's ChatGPT via `gdrive_jobs.py`) redrew the pair with the lily spout a third of the way down the niche, so the stream runs through the font's upper cell (1.5 % of it changes, 7.1 % of the foot), recorded in `gen/user_art/cs3/recipe.yaml`; the rest of the undercroft sheet is unchanged. (2) `overworldLayout` OW-2 (every world door a doorway with one open side, act 1's doors excepted): three forest copses (`tree_clump`, no ground written) close the Deepmine door's west and north and the reed gap's west; OW-11 now skips a conditional inspect entry (the site doors' look cells) when it looks for the tomb's text. (3) `--mutate` left the two CANAL_OPEN icon patches uncaught (art only, rock either way): listed `nonLoadBearing` at S10 by `ref`, and the NW-1 ref tests (`worldSpots`, `questSpots`) read patch refs | OW-2, L20 |
 
 ### Site quality checklist (user playtest 2026-12-05)
 
@@ -992,6 +1004,128 @@ large beside Pravoka and the OWA lighthouse, the Gloam mouth's hard rectangular 
 stair reading as a boulder, the Webwood thicket lost in its forest, A1's crypt / cellar / house / tower still on AR
 materials beside the eight matched sets, a stray flame-mask px left of the DPU wall torch) are listed for the user's
 next pack; none was a placement or scale fault to fix here.
+
+### CS art import result (branch `cs-art-import`, 2026-12-08)
+
+The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive exchange; report
+`~/temp/ff-game/cs_art_fix/README.md`) is imported the CS-2 way and every piece it names is swapped in.
+
+- Textures (`gen/cs2_tex_cut.py --add`): A1's four places get matched sets: `09_crypt` (fix2), `10_cellar` (fix2),
+  `11_house` (fix1; boards `_`, bare earth `-` its ground 2, so `site_edges.G2_MAT` maps `-` to `floor_stone`) and
+  `12_tower` (fix1; the brazier platform `+`), each set palette 32, every wrap seam 0.03-1.01. The crypt's aisle
+  (ground 2) had a y seam of 4.36 on this importer's majority cut (the report measured 4.67 on its own); the
+  importer's overlap repair (`repair_y`, 24 px zone) brought it to 0.39, under 1.25, so fix2 is kept and fix1's aisle
+  is not used. Its band_y (outer rows against the mean) is 49 luma: the mortar rows of a brick course, not a seam.
+  No value lift was needed (the cellar's ceiling is near black like the barrow's; left). Join checks for the review:
+  crypt face courses correlation 0.01 (1-row join 2.0), cellar 0.58 (2.7), house 0.45 (5.9), tower 0.00 (1.4); the
+  house's floor and earth are 2.6 luma apart, so its soft band reads by texture only. Each type's `edges.rubble` is
+  now its own set's decals; no type borrows the barrow's.
+- Sprites (`gen/cs2_art_cut.py --add-job`, new): each job is a round-2 sheet (`r2_props`, `r2_moonstones`,
+  `r2_chute`, `r2_icons`); a round-2 piece replaces the earlier box it redraws (`replaces` in the sheet json). Pairs
+  realigned: beacon tower shift (0, 0), 6.8 % changed (the brazier cell only); moonstones (0, 0), 18.6 %.
+- Swaps: Howling Hollow's pits are `den_pit` (was the Gloam's `cs2_shaft_small`); the Gloam B1 chute is drawn with its
+  six tiles on the CHUTE and MOUTH cells (`gloam_b1.chute_tiles`, floor props, kind `gaolers_chute` with one line,
+  L1); the moonstones, grave goods and birches take the new renders; on the world the crypt stair (`cs2_crypt_stair`),
+  the Gloam mouth and the Webwood thicket (same footprints and doors). The beacon tower is 1x2 (was 3x4) at
+  (200, 152), door [0, 1] on the world door (200, 153); the sign moved to (199, 153) and a guard stone stands at
+  (201, 153) (warp_leaves: one way in); the tower's look is on its brazier cell; the lit patch is that one cell and
+  `a1_cs03_beacon_lit_mid` is gone (sites.yaml worldElements, so the CS-W rows changed: `--mutate` run); the flame
+  glow sits at the new brazier (art px 24, 18).
+- Gates: `npm run build` OK; `npm run test:fast` 601 files, 14,701 tests; `npm run sites` all 8 OK; `npm run
+  sites:walk` all 8 OK (cs01 2 props changed, cs02 2, cs03 1, cs06 12 with 5 steps lit); `world.py` every line OK
+  (`sites`: 8 sites, 7 world doors, 13 icons); the world recompiled (5 chunks, the atlas and the lit patch);
+  `--check-determinism --changed --base e68b6332 overworld` deterministic (full check: the compiler digest changed with
+  `site_edges.py`); `mode7_atlas.py --check-determinism` deterministic; the 12 touched site maps deterministic; every
+  layout script re-run leaves `assets-src/maps` clean; `npm run quest -- --strict` OK (899,924 states); travel 80 rows
+  in window; `grind-fit --check` OK; `cs2_tex_cut.py --check` and `cs2_art_cut.py --check` OK. L4 (`sites:pairs`: 43
+  pairs, 0 missing), L13, L14, the stray-cell (`oddCells`) and wall-prop facing (`wallPropFaults`) checks pass.
+- Misfits for the review: the den pit is drawn in about half its cell, so it reads small beside the bones; the crypt
+  and the cellar lay no ground 2 (`_`) yet, so their aisle and trodden earth are loaded but unseen; a magenta fringe
+  px beside Gloam B1's stalagmite predates this import.
+
+### CS-3 result (branch `cs-3`, EARTH sites 9, 10, 11, 28)
+
+- Built from the user-approved design sheets (`~/temp/ff-game/cs3/design/`, approved 2026-12-08): 11 maps, 36 chests
+  (Deepmine 12 on 4 floors, Undercroft 8 on 2, Mire 8 on the fen and the sunken temple, Millrace 8 on 3), three world
+  doors (the Deepmine's mine mouth and the Millrace's culvert, both boarded until `CANAL_OPEN` with boarded / open world
+  art; the Mire's reed gap past the S12 giant; spots `ert_s_deepmine`, `ert_s_millrace`, `ert_s_mire`) and two town
+  doors (a cellar hatch in each of Melmond's two ruins, `melmond_undercroft_a` / `_b`, into B1). Mechanics (CS-3-M):
+  M5 rails and the riding cart (CS-L52), the real-time blinks and flagged hazards (CS-L53), water patches, the drifting
+  rot mist and the patch crossfade (CS-L54); M2 levers for the charges, points, capstans and fonts; M4 drops. Bosses
+  137-140 (CS-L62), the review sheet `~/temp/ff-game/cs3/boss_look/`. The pack covered every piece; the eight code
+  pieces (the four rail curves, the riding cart's layers) are made by the cutter; one `cs3b` job redrew the fonts
+  (CS-L63).
+- `npm run sites`: all 12 OK (cs09 20,204, cs10 4,513, cs11 1,588, cs28 13,883 states; A1 and ELF unchanged). S6
+  passes every EARTH lever, line and font; the blinks are display flags outside S4 (D-CS22).
+- `npm run sites:walk`: all 12 OK (cs09 231 steps in, 3 levers, 257 s; cs10 124 steps in from the hatch, 4 fonts, 103 out; cs11 173 steps in, 174 out; cs28 150 steps in, 2
+  levers, 162 s; save / load at the boss and EXIT in each). The walk now heals the party before each route step
+  (`walkHeal`): the Mire's lanes left a careful-route party at 1 HP at Stonegaze.
+- World: `world.py` prints what mainline prints but `world` (3 entrances, 3 spots, 2 patches more) and `sites` (12
+  sites, 10 world doors, 18 icons: the door copses included); land unchanged, every cut unchanged (CS-L56). The compile: 427 s, 15.5 GB peak (416 s after
+  CS-L63's copses, 2 chunks and the Mode 7 atlas changed).
+- Verifier: `npm run quest -- --strict` OK, proof (c) 899,924 states, equal to mainline's at e68b6332 (no world element
+  in the wave). `--strict --mutate --jobs 4` OK: 131 jobs on 4 workers, wall 2,303 s, cache stored a2f21895e7b4,
+  every gate row and element caught once the two CANAL_OPEN icon patches were listed `nonLoadBearing` at S10 (CS-L63). `npm run travel` 80 rows in window; `grind-fit --check` OK.
+- `build_map.py --check-determinism --changed overworld` deterministic on both world compiles (each fell back to the
+  full check: the compiler digest changed; 742 s), `mode7_atlas.py --check-determinism overworld` deterministic; the 11
+  site maps and Melmond deterministic. `npm run build` OK; `npm run test:fast` 608 files, 15,224 tests; the gen selftest ALL PASSED; `cs3_art_cut.py --check` and `cs2_tex_cut.py
+  --check` OK; every layout script re-run leaves `assets-src/maps` unchanged.
+- Boss sim (400 seeds, 3 potions; boss level -2 / -1 / level / +1, careless at the level): Gravemaw (L13) 59.5 / 75.0
+  / 88.8 / 96.8 %, careless 72.0 %; Deep Delver (L14) 42.0 / 59.0 / 94.3 / 97.5 %, careless 76.0 %; Plague Magus (L14)
+  39.5 / 57.0 / 90.5 / 97.3 %, careless 66.0 %; Stonegaze (L16) 51.0 / 72.0 / 85.5 / 90.5 %, careless 49.8 %. Real fight
+  (L9): Gravemaw at L12 (one below its level; the curve meets S10 at L11.4), careless play in the browser: the party
+  fell. Reported, not re-tuned: the bosses are tuned to the ruled levels.
+
+### CS-3 site quality checklist (Q1-Q10, L1-L29)
+
+| Rule | cs28 Nerrick's Millrace | cs09 Duergar Deepmine | cs10 Melmond Undercroft | cs11 Basilisk Mire |
+|------|------|------|------|------|
+| Q1 / L11 / L22 | pass: no wall opening; the burst grate and the lock gates open as drawn art | pass: each cave-in clears to a carved passage (floor patch, faces kept) | pass: each mist bank clears to floor, nothing left (CS-L61) | pass: no opening; the temple stair is drawn art |
+| Q2 / L4 / L20 | pass: capstans, lock gates, basins LOW / HIGH, pontoons, the culvert silted / burst (`sites:pairs` 0 missing of 136) | pass: charges, cave-ins, points left / right, the mouth boarded / open | pass: fonts dry / running, gutters, mist banks | pass: wardens shut / open, the glare over each lane |
+| Q3 / L5 | pass: the hall's foreman (Nerrick) and the culvert's look cell; a plaque by the first capstan | pass: the hall's miner and the mouth's look cell; the magazine's tally by the first charge | pass: the Melmond townsfolk's line and the ruins' hatches; the plaque by font 1 and font 2 | pass: the sage's line, the reed gap's boundary stone; a look on every warden, the fowler's note, the temple's lintel |
+| Q4 / L3 | pass: S6 holds every capstan in both states, the spillway and the hatch one way | pass: S6 holds every charge and the points; `linesNeeded` proves the trestle and the clay sink rail-only | pass: the font chain, each bank gated by its font (pinned by `cs10_undercroft.test.ts`) | pass: the lanes are the only ways on (hazard, not a gate; the blinks are not S4 flags, D-CS22); `cs11_mire.test.ts` pins the cover cells |
+| Q5 / L2 | pass: 140 Gravemaw with two hyenadons | pass: 137 Deep Delver with two mummies | pass: 138 Plague Magus with two ghouls | pass: 139 Stonegaze with two cockatrices |
+| Q6 / L10 / L19 | pass: `millrace` (pack set; floor and ground 2 close in tone) | pass: `mine` (pack set; ground 2 faintly banded) | pass: `undercroft` | pass: `fen`, `sunken_temple` (floor and ceiling close greens) |
+| Q7 / L1 / L16 | pass: every capstan, gate, basin, sluice and crate answers (`siteProps`, `siteCraft`) | pass: carts, charges, points, trestles, props | pass: fonts, shelves, ossuary, desk, alembics | pass: wardens, hummocks, stones, cart, hut, eggs, stone shapes |
+| Q8 | pass: the sluice-keeper's tally, the millstones | pass: the miners' dead, the magazine ledger | pass: the sexton's ledger, the apothecary's notebook | pass: the fowler's note, the stone victims |
+| Q9 / L8 | pass: `sites:walk` from the culvert, 2 capstans, boss, out; EXIT, save, load | pass: from the mouth, 3 levers, the rides, boss, out | pass: from the ruin's hatch, the fonts, boss, out | pass: from the reed gap, the lanes, boss, out |
+| Q10 / L2 | open for the user: 3.5 (210 px) over 120 px hyenadons, grave grey and charcoal | open for the user: 2.9 (339 px) over 182 px mummies, ochre clay | open for the user: 2.4 (269 px) over 136 px ghouls, plum and plague yellow | open for the user: 3.5 (175 px) over 120 px cockatrices; reads olive, not near-black |
+| L6 / L7 | the pack brief and the sheets came first; the pack is imported (one fork) | as cs28 | as cs28 | as cs28 |
+| L9 | sim and one real fight (above) | sim | sim | sim |
+| L12 | the playtest runs on `cs-3` | | | |
+| L13 | no secret door | no secret door | no secret door | no secret door |
+| L14 / L15 | pass: lying props block, floor props walked on, flag-driven props whole below (`siteCraft`) | pass | pass | pass |
+| L17 / L18 / L23 / L24 / L25 | pass: `site_walls` and `siteCraft2` `wallFaults` on every floor | pass | pass (B2's thin walls moved) | pass (the temple's walls moved; the fen starts at y 3) |
+| L21 | pass: no odd cell; the ladder feet are two cells | pass: the clay sink is the water char with the clay material | pass: the rot crust is its own ground in bands | pass |
+| L26 | no sequence | no sequence | no sequence | no sequence |
+| L27 | pass: the spillway chute and the hatch drawn, a look at each end | pass: the incline ride is the way down, drawn rails to it | pass: stairs only | pass: stairs only |
+| L28 | pass: the basins shimmer and follow their patches (CS-L54) | pass: the clay sink glistens | n/a | pass: the fen water shimmers |
+| L29 | pass: L13 at the hall (S10's top 14) | pass: L14 | pass: L14 at Melmond | pass: L16 past the S12 giant (top 17); `siteDistance.test.ts` |
+
+### int-cs3 result (integration batch, 2026-12-08)
+
+- Cut from `mainline` at 30d72e0c (town-houses; mainline had moved past PVU's 7e1a53c2 before the cut), then
+  `cs-art-import` (clean) and `cs-3` merged in that order. Conflicts: `site_places.json` (the note: CS art's rewrite of
+  the A1 sentence plus CS-3's sentence; the cavern's chute props plus the five EARTH types), `site_props.json` (the
+  Gloam's `gaolers_chute` plus the EARTH kinds), this plan (the CS art import result, then the CS-3 result) and the
+  generated / compiled world, Melmond's two chunks and the Mode 7 atlas (taken from `cs-3`, then regenerated). The
+  cutters' `--check` (cs2_art_cut, cs2_tex_cut, cs3_art_cut) OK; every layout script re-run left `assets-src/maps`
+  unchanged; `world.py` merged both sides' world doors (the 1x2 beacon tower and the EARTH mouths); all 198 other maps
+  recompiled (4 min 55 s; only Melmond's two conflicted chunks changed); the world full-compiled in 6 min 44 s.
+- One merge fix: `tests/data/siteTextures.test.ts` rebuilt both texture packs in one file (79 s together: cs2's 12
+  sets 54 s, cs3's 5 sets 26 s) and went over the fast tier's 90 s guard (90.9 s under load, 86.7 s alone). It is
+  split by pack: the CS-3 block and its own `--pack cs3 --check` rebuild are `siteTexturesCs3.test.ts` (60.6 s and
+  26.6 s); no assertion changed.
+- Gates: `build_map.py --check-determinism --changed --base 30d72e0c overworld` deterministic (fell back to the full
+  check, the compiler digest differs; 12 min), `mode7_atlas.py --check-determinism` deterministic, `git diff
+  --exit-code assets assets-src/maps` clean; `npm run build` OK; `npm run test:fast` 608 files, 15,228 tests passed
+  (before the split; the guard tripped as above); `npm run quest -- --strict --mutate --jobs 6` OK (899,924 states;
+  70 gate rows, 127 elements; 130 jobs on 6 workers, wall 1799 s, cache stored c6bdd9db96de; 32 min 46 s);
+  `--strict --only c --from-reset` OK (195 reset states, 6,643,476 states searched; 18 min 6 s); `npm run test:full`
+  611 files, 15,261 passed and 2 skipped, cache hit c6bdd9db96de (audit 193 s), 7 min 38 s at 2 workers (a first run
+  at the default workers passed every test but tripped the guard on `questLate.test.ts`, 98.9 s of collect beside the
+  world tier: load); `npm run sites` 12 sites, 0 failing; `npm run sites:walk` 12 sites, 0 failing (30 min);
+  `npm run travel` 80 rows in window; `grind-fit --check` OK; `gen/selftest.py` ALL PASSED (24 min).
 
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 

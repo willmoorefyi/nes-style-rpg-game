@@ -8,7 +8,7 @@
 import { Graphics, GraphicsContext, type Container } from 'pixi.js';
 import type { MapWater } from '../../../types/index.js';
 import { AMBIENT_CELL_PX } from '../../../types/ambient.js';
-import { glintOffset, glintRuns, rippleRuns, waterCells, waterFrame, WATER_FRAMES } from './waterMotion.js';
+import { everWetCells, glintOffset, glintRuns, rippleRuns, waterFrame, wetCells, WATER_FRAMES } from './waterMotion.js';
 
 const cache = new Map<string, GraphicsContext[]>();
 
@@ -31,7 +31,10 @@ export class WaterShimmer {
   private readonly glintArt: GraphicsContext[];
   private readonly parity: number[] = [];
   private readonly offset: number[] = [];
+  private readonly keys: string[] = [];
   private shown = -1;
+  /** CS-3: the patch flags last applied (the shimmer follows the water level). */
+  private signature = '';
 
   constructor(readonly water: MapWater, tilePx: number) {
     const px = tilePx / AMBIENT_CELL_PX;
@@ -41,7 +44,7 @@ export class WaterShimmer {
     this.glintArt = frames(`g|${water.glint}|${px}`, (ctx, f) => {
       for (const [x, y, w] of glintRuns(f)) ctx.rect(x * px, y * px, w * px, px).fill(water.glint);
     });
-    for (const [x, y] of waterCells(water.rows)) {
+    for (const [x, y] of everWetCells(water)) {
       const r = new Graphics(this.rippleArt[y & 1][0]), g = new Graphics(this.glintArt[0]);
       for (const n of [r, g]) {
         n.position.set(x * tilePx, y * tilePx);
@@ -51,7 +54,23 @@ export class WaterShimmer {
       this.glints.push(g);
       this.parity.push(y & 1);
       this.offset.push(glintOffset(x, y));
+      this.keys.push(`${x},${y}`);
     }
+    this.follow(() => false);
+  }
+
+  /** CS-3 (M6): show the ripples only on the cells wet with `has` flags (a drained basin stops shimmering). */
+  follow(has: (flag: string) => boolean): void {
+    const sig = (this.water.patches ?? []).map((p) => (has(p.flag) ? '1' : '0')).join('');
+    if (sig === this.signature && this.signature !== '') return;
+    this.signature = sig || '-';
+    const wet = wetCells(this.water, has);
+    this.keys.forEach((k, i) => { this.ripples[i].visible = this.glints[i].visible = wet.has(k); });
+  }
+
+  /** The cells shimmering now (tests and probes). */
+  get wetCount(): number {
+    return this.ripples.filter((r) => r.visible).length;
   }
 
   /** Every node, to add to the world container. */

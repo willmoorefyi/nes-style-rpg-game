@@ -41,6 +41,15 @@ ROPE_TOPS = {"g_throat": 4, "g_well": 9, "g_chimney": 14, "g_gullet": 19, "g_gao
 JUMP = (31, 3)                                     # the gallery's east end, the head of the gaolers' chute
 CHUTE = [(32, 3, 46, 3), (46, 4, 46, 25), (33, 25, 45, 25)]   # CS-2 fix2 (L27): along the crag's wall to the passage
 MOUTH = (32, 25)                                   # its mouth, a polished lip over the passage (one way)
+
+
+def chute_tiles() -> list[tuple[int, int, str]]:
+    """Each CHUTE / MOUTH cell and its tile: the head at the gallery end, straights, a corner at each turn, the lip."""
+    (hx0, hy, hx1, _), (vx, vy0, _, vy1), (lx0, ly, lx1, _) = CHUTE
+    out = [(hx0, hy, "chute_head")] + [(x, hy, "chute_h") for x in range(hx0 + 1, hx1)]
+    out += [(hx1, hy, "chute_corner_ws")] + [(vx, y, "chute_v") for y in range(vy0, vy1)]
+    out += [(vx, vy1, "chute_corner_nw")] + [(x, ly, "chute_h") for x in range(lx0, lx1 + 1)]
+    return out + [(MOUTH[0], MOUTH[1], "chute_lip")]
 NO_WANDER = [[x, y] for y in range(15, 19) for x in range(26, 42)] + [[x, y] for y in (13, 14) for x in (40, 41)]
 
 
@@ -68,6 +77,10 @@ def build() -> SiteFloor:
     for name, x in ROPE_TOPS.items():                          # blocking rope tops: never a way down
         f.deco(cs2("rope_top"), x, 2)
     f.transitions.append({"x": MOUTH[0], "y": MOUTH[1], "targetMap": f.id, "targetEntrance": "from_gallery"})
+    # CS art (2026-12-08): the chute drawn with its six tiles (floor props, walked on): the head off the gallery, the
+    # straights, the two corners, the polished lip over the passage
+    for x, y, piece in chute_tiles():
+        f.deco(cs2(piece), x, y, block=False)
     for (x, _y), _w, _e, lines in SHAFTS:                       # the markers on the Rim's back wall
         f.wall(cs2("shaft_marker"), x, 6)
         f.look(x, 6, *lines)

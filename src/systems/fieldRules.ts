@@ -60,10 +60,11 @@ export function patchedTerrain(map: MapData, x: number, y: number, flags: Readon
   return t;
 }
 
-/** The hazard covering a cell (rects inclusive, like encounter zones), or null. */
-export function hazardAt(map: MapData, cell: Cell): Hazard | null {
-  return map.hazards?.find((h) => h.rects.some(([x0, y0, x1, y1]) => cell.x >= x0 && cell.x <= x1
-    && cell.y >= y0 && cell.y <= y1)) ?? null;
+/** The hazard covering a cell (rects inclusive, like encounter zones), or null. CS-3: a hazard with `requiredFlag`
+ *  counts only while `flags` holds it (none without flags). */
+export function hazardAt(map: MapData, cell: Cell, flags?: ReadonlySet<string>): Hazard | null {
+  return map.hazards?.find((h) => (!h.requiredFlag || flags?.has(h.requiredFlag) === true)
+    && h.rects.some(([x0, y0, x1, y1]) => cell.x >= x0 && cell.x <= x1 && cell.y >= y0 && cell.y <= y1)) ?? null;
 }
 
 /** Whether a party in `mode` may stand on terrain `t` (WalkingMode on foot; the vehicle rules otherwise). */
@@ -216,7 +217,7 @@ export function fieldStep(map: MapData, from: Cell, at: Cell, state: FieldState)
     setFlags = g.setFlags;
   }
   const ok: StepResult = { ok: true, mode, setFlags };
-  const hazard = state.mode === 'walking' ? hazardAt(map, to) : null;
+  const hazard = state.mode === 'walking' ? hazardAt(map, to, state.flags) : null;
   if (hazard && hazard.damage > 0) ok.hazard = hazard.damage;
   if (mode === 'airship') return ok; // transitions and scripted encounters are ignored while flying (QUEST 3.3)
   const transition = map.transitions.find((t) => t.x === to.x && t.y === to.y && transitionOpen(t, state));

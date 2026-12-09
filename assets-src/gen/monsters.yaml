@@ -1255,6 +1255,10 @@
   face: its huge jaw and small dark eyes are readable
   extra_negative: stripes, a mane of long hair, horns, a saddle, rearing up, a motion arc, a swoosh, a smear
   seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R129): a swoosh arc over the attack; 1235 (R130): the attack mane on the cell top row
+  variants:
+    # Gravemaw (140, pass CS-3 site boss): the tan fur to grave grey, the spots and brown shades to charcoal
+    - id: gravemaw
+      map: {"#6b4a31": "#4a4a52", "#ad7b5a": "#8c8c94", "#bd8c63": "#a5a5ad", "#ce9463": "#bdbdc6", "#ce9c6b": "#cecede", "#523931": "#212121", "#634239": "#292931", "#735242": "#313139", "#845a42": "#393942", "#846352": "#42424a", "#94634a": "#4a4a4a", "#9c6b52": "#52525a"}
 - id: lesser_tiger
   # "Lesser Tiger" (038): a big cat
   size: small
@@ -1914,6 +1918,10 @@
   kneel: >-
     collapsed to one knee, hunched low under the hood, one hand on the ground, the staff still upright in the other hand
   seeds: [1234]
+  variants:
+    # the Plague Magus (138, pass CS-3 site boss): the six robe blues to bruise plum, the staff's and hands' green glow to plague yellow
+    - id: plague_magus
+      map: {"#101821": "#180818", "#182131": "#211021", "#212939": "#312131", "#293952": "#422942", "#29425a": "#4a3152", "#31526b": "#5a3963", "#6b8429": "#846b21", "#737b52": "#7b7352", "#94ad31": "#b59c29", "#9ca563": "#a59c63", "#a5ce18": "#d6c618"}
 - id: desert_baretta
   # "Desert Baretta" (076): a sand ankylosaur with a club tail (distinct from the baretta)
   size: large
@@ -2029,6 +2037,10 @@
   face: its crowned lizard head with large gleaming yellow eyes is readable
   extra_negative: four legs, eight legs, wings, feathers, a frill, orange colour, rearing up
   seeds: [1235, 1234]   # 1234 (ROSTER_LOG R208): the six legs read as four
+  variants:
+    # Stonegaze (139, pass CS-3 site boss): the body's eight grey-greens to fen black-green, the gold eyes to blood red; the white crest kept
+    - id: stonegaze
+      map: {"#313139": "#212918", "#424242": "#313921", "#4a5252": "#394229", "#52635a": "#4a5231", "#636b63": "#5a6339", "#6b7b6b": "#6b7342", "#738473": "#7b844a", "#8c9484": "#949c5a", "#7b6b31": "#7b1818", "#bda54a": "#d63131"}
 - id: allosaurus
   # "Allosaurus" (083): a two-legged predatory dinosaur
   size: large
@@ -2209,6 +2221,10 @@
   face: a blank clay head with a glowing brow glyph and two glowing eye slits
   extra_negative: a human face, stone blocks, metal, moss, a weapon, flying clay, a mound under it
   seeds: [1234]
+  variants:
+    # the Deep Delver (137, pass CS-3 site boss): the clay's nine reds to the Heart's yellow ochre, its four dark shades to umber; the cream rune and eyes kept
+    - id: deep_delver
+      map: {"#733131": "#5a4218", "#7b3939": "#6b5221", "#8c4242": "#7b6329", "#9c4242": "#8c7331", "#a54a42": "#9c8439", "#b55a4a": "#ad9442", "#bd6352": "#bda552", "#c66b5a": "#c6ad63", "#e7a584": "#e7d69c", "#422129": "#291810", "#522931": "#312118", "#5a3139": "#422918", "#632931": "#4a3121"}
 - id: nightmare
   # "Nightmare" (091): a black horse with a flaming mane (distinct from the crazy horse). The brief's violet flames
   # are keyed out with the magenta background (ROSTER_LOG R222), so the flames are cold blue with cyan tips.

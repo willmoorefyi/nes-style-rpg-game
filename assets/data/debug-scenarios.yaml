@@ -4908,3 +4908,175 @@
   gold: 100
   enemies: [gloam_gaoler, shadow, shadow]
   background: assets/backgrounds/cave.webp
+# CS-3 boss looks (the review sheet, ~/temp/ff-game/cs3/boss_look/): each boss fight with its escorts, at its boss
+# level with its band's kit (w_s10; w_s12 past the giant) and 3 potions, as the L9 sims
+- id: cs_28_fight
+  name: CS-3 site 28 - Gravemaw and two hyenadons (battle, L13)
+  party: &cs3_l13_party
+    - { class: warrior, name: WAR, level: 13, equipment: [mythril_sword, iron_shield, gold_armlet, mythril_helm, copper_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 13, equipment: [copper_bracelet, cap, gloves, rune_sword], spells: [] }
+    - { class: white_mage, name: WHM, level: 13, equipment: [copper_bracelet, cap, gloves, power_staff], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 13, equipment: [large_dagger, copper_bracelet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [gravemaw, hyenadon, hyenadon]
+  background: assets/backgrounds/swamp_cave.webp
+- id: cs_09_fight
+  name: CS-3 site 9 - the Deep Delver and two mummies (battle, L14)
+  party: &cs3_l14_party
+    - { class: warrior, name: WAR, level: 14, equipment: [mythril_sword, iron_shield, gold_armlet, mythril_helm, copper_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 14, equipment: [copper_bracelet, cap, gloves, rune_sword], spells: [] }
+    - { class: white_mage, name: WHM, level: 14, equipment: [copper_bracelet, cap, gloves, power_staff], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }] }
+    - { class: black_mage, name: BLM, level: 14, equipment: [large_dagger, copper_bracelet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [deep_delver, mummy, mummy]
+  background: assets/backgrounds/abandoned_castle.webp   # the ochre clay reads against grey stone, not the ochre cave
+- id: cs_10_fight
+  name: CS-3 site 10 - the Plague Magus and two ghouls (battle, L14)
+  party: *cs3_l14_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [plague_magus, ghoul, ghoul]
+  background: assets/backgrounds/evil_temple.webp
+- id: cs_11_fight
+  name: CS-3 site 11 - Stonegaze and two cockatrices (battle, L16)
+  party: &cs3_l16_party
+    - { class: warrior, name: WAR, level: 16, equipment: [mythril_sword, mythril_armor, iron_shield, iron_gauntlet, mythril_helm], spells: [] }
+    - { class: thief, name: THF, level: 16, equipment: [cap, gloves, gold_armlet, dragon_sword], spells: [] }
+    - { class: white_mage, name: WHM, level: 16, equipment: [silver_armlet, cap, gloves, power_staff], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }] }
+    - { class: black_mage, name: BLM, level: 16, equipment: [large_dagger, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [stonegaze, cockatrice, cockatrice]
+  background: assets/backgrounds/swamp.webp
+# CS-3 field starts (docs/CLASSIC_SITES_PLAN.md 9.4): each site's door with no site flag set, a party of its boss level
+- id: cs_28_millrace
+  name: "CS-3 site 28 - Nerrick's Millrace (the burst culvert on the hogback's west foot)"
+  mode: field
+  map: overworld
+  spot: ert_s_millrace
+  flags: &cs3_b4_flags [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN]
+  party: *cs3_l13_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_28_boss
+  name: "CS-3 site 28 - before Gravemaw (B3, on Lock D's pontoon by the den)"
+  mode: field
+  map: ert-millrace-b3
+  spawn: [28, 4]
+  facing: right
+  flags: *cs3_b4_flags
+  party: *cs3_l13_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs0_water
+  name: "CS-3 M6 - a lock chamber (Millrace B1: the capstan; the basin fills and drains, the shimmer follows)"
+  mode: field
+  map: ert-millrace-b1
+  spawn: [12, 7]
+  facing: up
+  flags: *cs3_b4_flags
+  party: *cs3_l13_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_09_deepmine
+  name: "CS-3 site 9 - the Duergar Deepmine (the mine mouth north of the dwarf hall)"
+  mode: field
+  map: overworld
+  spot: ert_s_deepmine
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs0_rails
+  name: "CS-3 M5 - a rail ride (Deepmine B2: the trestle cart over the Gap)"
+  mode: field
+  map: ert-deepmine-b2
+  spawn: [20, 10]
+  facing: right
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_09_points
+  name: "CS-3 site 9 - the points (Deepmine B3: the junction cart and the points lever)"
+  mode: field
+  map: ert-deepmine-b3
+  spawn: [26, 11]
+  facing: up
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_09_boss
+  name: "CS-3 site 9 - before the Deep Delver (B4, under the Heart's arch)"
+  mode: field
+  map: ert-deepmine-b4
+  spawn: [23, 15]
+  facing: up
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_10_undercroft
+  name: "CS-3 site 10 - the Melmond Undercroft (the north ruin's cellar hatch)"
+  mode: field
+  map: melmond
+  entrance: melmond_undercroft_a
+  facing: up
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_10_boss
+  name: "CS-3 site 10 - before the Plague Magus (B2, under the sanctum's arch)"
+  mode: field
+  map: ert-undercroft-b2
+  spawn: [33, 27]
+  facing: down
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_11_mire
+  name: "CS-3 site 11 - the Basilisk Mire (the reed gap on the cape's lake, past the giant)"
+  mode: field
+  map: overworld
+  spot: ert_s_mire
+  flags: &cs3_b4_giant_flags [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED]
+  party: *cs3_l16_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_11_lane
+  name: "CS-3 site 11 - a gaze lane (the fen: lane 1 and its first hummock)"
+  mode: field
+  map: ert-basilisk-mire
+  spawn: [14, 37]
+  facing: right
+  flags: *cs3_b4_giant_flags
+  party: *cs3_l16_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_11_boss
+  name: "CS-3 site 11 - before Stonegaze (the temple's processional, by the court's arch)"
+  mode: field
+  map: ert-basilisk-temple
+  spawn: [21, 21]
+  facing: down
+  flags: *cs3_b4_giant_flags
+  party: *cs3_l16_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []

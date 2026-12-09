@@ -158,6 +158,11 @@ export const walkBoosts = (page: Page): Promise<void> => page.evaluate<void>(`((
   for (const c of g.party.all) { c.addXp(150000); c.currentHp = c.maxHp ?? c.currentHp; }
 })()`);
 
+/** CS-3: back to full HP before a route step (a gaze lane walked without waiting in cover leaves the party at 1 HP;
+ *  the walk tests the route and the rules, L9 the fights). */
+export const walkHeal = (page: Page): Promise<void> => page.evaluate<void>(`(() => {
+  for (const c of window.__game.party.all) if (c.currentHp > 0) c.currentHp = c.maxHp ?? c.currentHp; })()`);
+
 /** Saves in slot 1 through the save menu (overwriting asks: Yes), back to the field. */
 export async function saveSlot1(page: Page): Promise<void> {
   await page.evaluate<void>(`window.__game.scenes.push('saveMenu')`);

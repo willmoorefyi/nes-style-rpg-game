@@ -3,6 +3,7 @@
 
   python3 -I assets-src/gen/cs2_art_cut.py            # build gen/approved/town/cs2_sites.{png,json}
   python3 -I assets-src/gen/cs2_art_cut.py --check    # rebuild in memory; exit 1 unless the committed sheet matches
+  python3 -I assets-src/gen/cs2_art_cut.py --add-job PACK RENDER SHEET_ID  # a later-round job (cs_art_fix, round 2)
   python3 -I assets-src/gen/cs2_art_cut.py --add DIR  # copy DIR's renders named as the brief into gen/user_art/cs2/,
                                                       # record each in recipe.yaml (sha256, source size, method)
 
@@ -230,6 +231,11 @@ def main(argv: list[str]) -> int:
         i = argv.index("--add-sheets")
         got = ADD.add_sheets(Path(argv[i + 1]), Path(argv[i + 2]), argv[i + 3] if len(argv) > i + 3 else "2026-12-07")
         print(f"cs2_art_cut: recorded {len(got)} sheets: {', '.join(got)}")
+    if "--add-job" in argv:                                 # CS art: one cs_art_fix job (PACK RENDER SHEET_ID [DATE])
+        i = argv.index("--add-job")
+        got = ADD.add_job(Path(argv[i + 1]).expanduser(), Path(argv[i + 2]).expanduser(), argv[i + 3],
+                          argv[i + 4] if len(argv) > i + 4 and not argv[i + 4].startswith("--") else "2026-12-08")
+        print(f"cs2_art_cut: recorded job sheet {got}")
     if "--add-textures" in argv:
         i = argv.index("--add-textures")
         side = Path(argv[i + 2]) if len(argv) > i + 2 and not argv[i + 2].startswith("--") else None

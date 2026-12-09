@@ -41,6 +41,27 @@ def add_sheets(folder: Path, layout: Path, date: str) -> list[str]:
     return got
 
 
+def add_job(pack: Path, render: Path, sid: str, date: str) -> str:
+    """Record one later-round job (the cs_art_fix packs, 2026-12-08: `layout.json` = {job, size, cell_px, boxes} with
+    each box's `cells`, `pair_of`, `door`, `tiles`, `behind_rows`) as sheet `sid`, round 2: it replaces the pieces it
+    redraws (cs2_art_sheets.sheet_pieces)."""
+    import json
+    SRC.mkdir(parents=True, exist_ok=True)
+    r = recipe()
+    r.setdefault("sheets", {})
+    g = json.loads((pack / "layout.json").read_text())
+    shutil.copyfile(render, SRC / f"{sid}.png")
+    data = (SRC / f"{sid}.png").read_bytes()
+    w, h = Image.open(io.BytesIO(data)).size
+    r["sheets"][sid] = {"file": f"{sid}.png", "sha256": hashlib.sha256(data).hexdigest(), "source_size": [w, h],
+                        "guide": list(g["size"]), "cell_px": g["cell_px"], "boxes": g["boxes"], "round": 2,
+                        "job": g["job"], "render": render.name, "date": date, "tool": "ChatGPT (the user's render)",
+                        "method": "8-connected blobs to the box they overlap most; majority 15-bit colour per "
+                                  "native px at the box's scale; pairs realigned to their OFF"}
+    _write_recipe(r)
+    return sid
+
+
 def add_textures(folder: Path, sidecars: Path | None, origin: str) -> list[str]:
     """Record native place-type textures (`<name>.png`, 192 wide) with their provenance sidecars (the Bedrock renders'
     json, `<name>_*.json` in `sidecars`), copied into gen/user_art/cs2/textures/; one swaps by re-adding its file."""

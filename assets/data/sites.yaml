@@ -79,9 +79,8 @@ sites:
     # M13: the causeway to the cove islet, Bridge while the beacon burns; it crosses open water, so it cuts off none
     worldElements:
       - {kind: patch, id: a1_cs03_causeway, map: overworld, flag: CS03_BEACON, pocket: []}
-      # CS-1 fix: the tower's lit render on its top two rows (art only: they stay solid)
+      # CS-1 fix: the tower's lit render (art only: it stays solid); CS art: on the 1x2 tower's brazier cell only
       - {kind: patch, id: a1_cs03_beacon_lit, map: overworld, flag: CS03_BEACON, pocket: []}
-      - {kind: patch, id: a1_cs03_beacon_lit_mid, map: overworld, flag: CS03_BEACON, pocket: []}
     needs: []
     shortcuts: []
     bossLevel: 5
@@ -214,4 +213,100 @@ sites:
     clues:
       - {map: elfheim, npc: elfheim_scout, says: "the Gloam"}
       - {map: overworld, near: elf_s_gloam, says: "smell of bats"}
+    tableExceptions: []
+  - id: cs09
+    number: 9
+    name: The Duergar Deepmine
+    region: earth
+    band: B4
+    maps:
+      - {id: ert-deepmine-b1, band: B4, place: mine}
+      - {id: ert-deepmine-b2, band: B4, place: mine}
+      - {id: ert-deepmine-b3, band: B4, place: mine}
+      - {id: ert-deepmine-b4, band: B4, place: mine}
+    doors:
+      - {kind: world, map: overworld, entrance: ert_deepmine, spot: ert_s_deepmine, target: ert-deepmine-b1,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 14
+    boss: CS09_BOSS
+    chests: 12
+    anchors: [cs09_anchor_tinker, cs09_anchor_ninja, cs09_anchor_summoner]
+    clues:
+      - {map: dwarf-hall, npc: ert_dwarf_miner_a, from: [CANAL_OPEN], says: "carts go where your legs can't"}
+      - {map: dwarf-hall, npc: ert_dwarf_lookout, from: [CANAL_OPEN], says: "Deep things"}
+      - {map: overworld, near: ert_s_deepmine, says: "Ride the lines"}
+    tableExceptions: []
+  - id: cs10
+    number: 10
+    name: The Melmond Undercroft
+    region: earth
+    band: B4
+    maps:
+      - {id: ert-undercroft-b1, band: B4, place: undercroft}
+      - {id: ert-undercroft-b2, band: B4, place: undercroft}
+    doors:
+      - {kind: town, map: melmond, entrance: melmond_undercroft_a, target: ert-undercroft-b1, targetEntrance: arrival,
+         reachNeeds: []}
+      - {kind: town, map: melmond, entrance: melmond_undercroft_b, target: ert-undercroft-b1, targetEntrance: arrival_b,
+         reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 14
+    boss: CS10_BOSS
+    chests: 8
+    anchors: [cs10_anchor_warlock]
+    clues:
+      - {map: melmond, npc: melmond_well_keeper, says: "fed from the same spring"}
+      - {map: melmond, near: melmond_undercroft_a, says: "sour mist"}
+    tableExceptions: []
+  - id: cs11
+    number: 11
+    name: The Basilisk Mire
+    region: earth
+    band: B4
+    maps:
+      - {id: ert-basilisk-mire, band: B4, place: fen}
+      - {id: ert-basilisk-temple, band: B4, place: sunken_temple}
+    doors:
+      - {kind: world, map: overworld, entrance: ert_mire, spot: ert_s_mire, target: ert-basilisk-mire,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 16
+    boss: CS11_BOSS
+    chests: 8
+    anchors: [cs11_anchor_druid, cs11_anchor_beastmaster, cs11_anchor_beastmaster_shallows]
+    clues:
+      - {map: sage-cave, npc: ert_sarda, from: [TITAN_FED], says: "till the eyes close"}
+      - {map: melmond, npc: melmond_giant_hint, says: "stiff as statues"}
+      - {map: overworld, near: ert_s_mire, says: "a closed eye"}
+    tableExceptions: []
+  - id: cs28
+    number: 28
+    name: Nerrick's Millrace
+    region: earth
+    band: B4
+    maps:
+      - {id: ert-millrace-b1, band: B4, place: millrace}
+      - {id: ert-millrace-b2, band: B4, place: millrace}
+      - {id: ert-millrace-b3, band: B4, place: millrace}
+    doors:
+      - {kind: world, map: overworld, entrance: ert_millrace, spot: ert_s_millrace, target: ert-millrace-b1,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 13
+    boss: CS28_BOSS
+    chests: 8
+    anchors: [cs28_anchor_beastmaster, cs28_anchor_dancer]
+    clues:
+      - {map: dwarf-hall, npc: ert_nerrick, from: [CANAL_OPEN], says: "float the pontoons"}
+      - {map: dwarf-hall, npc: ert_dwarf_miner_b, from: [CANAL_OPEN], says: "cracked open the old workings"}
+      - {map: overworld, near: ert_s_millrace, says: "Low water to walk the bed"}
     tableExceptions: []

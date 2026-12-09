@@ -17,27 +17,33 @@ sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from common import Room  # noqa: E402
 from sites import site_rules as RULES
 from sites import site_walls as WALLS  # noqa: E402
+from sites.site_places_cs3 import PLACES_CS3  # noqa: E402
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
 # CS-1L (lesson L10): the materials of each place type (site_places.json lists what each type may use; sites.yaml
 # names every map's type; siteMaterials.test.ts). Every ground a site floor draws (- _ + % W F) has its entry.
-CRYPT = {"floor_stone": {"from": "ar_temple_floor_cool", "shade": 1.1},
-         "rubble": {"from": "ar_temple_floor_cool", "shade": 1.1},          # L21: the floor, E7 lays the rubble
-         "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
-         "in_wall_face": {"from": "temple_wall_face", "shade": 0.95},
-         "floor": {"from": "cobble", "shade": 0.6}, "carpet": {"from": "ar_temple_floor_cool", "shade": 0.85}}
-CELLAR = dict(CRYPT)
+# CS art (2026-12-08): A1's crypt and cellar on their matched texture sets (09_crypt, 10_cellar; the user's ChatGPT
+# renders, gen/cs2_tex_cut.py): ceiling, face, floor (`-`), ground 2 (`_`: the crypt's aisle, the cellar's trodden
+# earth) and their own rubble decals (E7), replacing the AR temple materials and the barrow's borrowed decals
+def _set(place: str, ground2: str) -> dict:
+    """A matched set's materials: `-` the floor and the ground-2 char the set's second ground (the pack's layout)."""
+    m = {"floor_stone": {"from": f"cs2t_{place}_floor"}, "rubble": {"from": f"cs2t_{place}_floor"},
+         "in_wall_top": {"from": f"cs2t_{place}_ceiling"}, "in_wall_face": {"from": f"cs2t_{place}_face"},
+         "floor": {"from": f"cs2t_{place}_floor", "shade": 0.85}, "carpet": {"from": f"cs2t_{place}_floor", "shade": 0.85}}
+    m[{"_": "floor", "+": "carpet"}[ground2]] = {"from": f"cs2t_{place}_ground2"}
+    return m
+
+
+CRYPT = _set("crypt", "_")
+CELLAR = _set("cellar", "_")
 # CS-2 fix: the sea cave on its matched texture set (07_sea_cave, gen/approved/town/cs2_textures)
 CAVE = {"floor_stone": {"from": "cs2t_sea_cave_floor"}, "rubble": {"from": "cs2t_sea_cave_floor"},
         "in_wall_top": {"from": "cs2t_sea_cave_ceiling"}, "in_wall_face": {"from": "cs2t_sea_cave_face"},
         "floor": {"from": "cs2t_sea_cave_ground2"}, "carpet": {"from": "cs2t_sea_cave_floor", "shade": 0.6},
         "water": {"from": "cs2t_sea_cave_water"}}
-# a signal tower: warm dressed flags (not the crypt's cold slate), tarred stone walls, a lighter raised dais (`+`)
-TOWER = {"floor_stone": {"from": "ar_temple_floor", "shade": 0.95}, "rubble": {"from": "ar_temple_floor", "shade": 0.95},
-         "in_wall_top": {"from": "temple_wall_top", "shade": 0.3},
-         "in_wall_face": {"from": "temple_wall_face", "hue": 20, "sat": 0.6, "shade": 0.8},
-         "floor": {"from": "ar_wood_floor", "shade": 0.8}, "carpet": {"from": "ar_temple_floor", "shade": 1.15}}
+# a signal tower on its matched set (12_tower): warm dressed flags, tarred stone walls, the brazier platform (`+`)
+TOWER = _set("tower", "+")
 # CS-2 fix: the den on its matched texture set (08_den): the canopy, the earth bank, the floor, the bedding (`+`)
 DEN = {"floor_stone": {"from": "cs2t_den_floor"}, "rubble": {"from": "cs2t_den_floor"},
        "in_wall_top": {"from": "cs2t_den_ceiling"}, "in_wall_face": {"from": "cs2t_den_face"},
@@ -63,9 +69,11 @@ def art(piece: str, w: int = 1, h: int = 1, pack: str = "cs1") -> list[list[str]
     return [[f"{pack}_{piece}_{r}_{c}" for c in range(w)] for r in range(h)]                            # the ground chars that open a wall (a floor-opening patch)
 # CS-1 fix: a ruined town house (Rotting Row's ground floor): the interior kit's wood floor and plaster walls, rotted
 HOUSE_KITS = ["interior", "town", "castle", "temple"]
-HOUSE = {"floor": {"from": "floor", "shade": 0.72, "sat": 0.7}, "in_wall_face": {"from": "in_wall_face", "shade": 0.75, "sat": 0.8},
-         "in_wall_top": {"from": "in_wall_top", "shade": 0.6}, "rubble": {"from": "floor", "shade": 0.72, "sat": 0.7},
-         "floor_stone": {"from": "ar_dirt", "shade": 0.75}, "carpet": {"from": "carpet", "shade": 0.5, "sat": 0.6}}
+# CS art (2026-12-08): on its matched set (11_house): the boards (`_`), the bare earth (`-`), fieldstone between tarred
+# posts; a rubble cell is the boards with the set's decals; the carpet stays the interior kit's, tinted
+HOUSE = {"floor": {"from": "cs2t_house_floor"}, "floor_stone": {"from": "cs2t_house_ground2"},
+         "in_wall_face": {"from": "cs2t_house_face"}, "in_wall_top": {"from": "cs2t_house_ceiling"},
+         "rubble": {"from": "cs2t_house_floor"}, "carpet": {"from": "carpet", "shade": 0.5, "sat": 0.6}}
 # CS-2: the ELF place types on the CS-2 pack's textures (gen/approved/town/cs2_sites `materials`, cs2_art_cut.py: the
 # user-approved Bedrock textures, one file each, swappable); the rubble and the wall tops stay tinted AR materials
 # CS-2 fix: the barrow, the grove, the well cave, the thicket, the hollow and the cavern on their matched texture sets (the user's ChatGPT render, gen/approved/town/cs2_textures,
@@ -94,7 +102,8 @@ CAVERN = {"floor_stone": {"from": "cs2t_cavern_floor"}, "floor": {"from": "cs2t_
           "water": {"from": "cs2t_cavern_water"}}
 PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
           "sea_cave": (CAVE, KITS), "den": (DEN, KITS), "barrow": (BARROW, KITS), "grove": (GROVE, KITS),
-          "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS)}
+          "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS),
+          **{t: (m, KITS) for t, m in PLACES_CS3.items()}}             # CS-3: mine, millrace, undercroft, fen, sunken_temple
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 

@@ -6,6 +6,262 @@ key:
 - 255
 pieces: {}
 sheets:
+  r2_chute:
+    boxes:
+    - box:
+      - 96
+      - 112
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      n: 1
+      piece: chute_h
+      tiles: x
+    - box:
+      - 576
+      - 112
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      n: 2
+      piece: chute_v
+      tiles: y
+    - box:
+      - 1056
+      - 112
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      n: 3
+      piece: chute_corner_ws
+      tiles: ''
+    - box:
+      - 96
+      - 544
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      n: 4
+      piece: chute_head
+      tiles: ''
+    - box:
+      - 576
+      - 544
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      n: 5
+      piece: chute_corner_nw
+      tiles: ''
+    - box:
+      - 1056
+      - 544
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      n: 6
+      piece: chute_lip
+      tiles: ''
+    cell_px: 192
+    date: '2026-12-08'
+    file: r2_chute.png
+    guide:
+    - 1536
+    - 1024
+    job: cs-art-chute
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    render: cs-art-chute-dc3c498d0b7f.png
+    round: 2
+    sha256: 787d141f505b5e36b0c9858942e729f52029c3ae25b6284c0cb39fdcfe54584e
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  r2_icons:
+    boxes:
+    - box:
+      - 64
+      - 72
+      - 192
+      - 384
+      cells:
+      - 1
+      - 2
+      door:
+      - - 0
+        - 1
+      n: 1
+      piece: beacon_tower
+    - box:
+      - 320
+      - 72
+      - 192
+      - 384
+      cells:
+      - 1
+      - 2
+      door:
+      - - 0
+        - 1
+      n: 2
+      pair_of: 1
+      piece: beacon_tower_lit
+    - box:
+      - 576
+      - 72
+      - 384
+      - 384
+      cells:
+      - 2
+      - 2
+      door:
+      - - 0
+        - 1
+      n: 3
+      piece: gloam_mouth
+    - box:
+      - 1056
+      - 72
+      - 384
+      - 384
+      cells:
+      - 2
+      - 2
+      door:
+      - - 1
+        - 1
+      n: 4
+      piece: webwood_thicket
+    - box:
+      - 64
+      - 600
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      door:
+      - - 0
+        - 0
+      n: 5
+      piece: crypt_stair
+    cell_px: 192
+    date: '2026-12-08'
+    file: r2_icons.png
+    guide:
+    - 1536
+    - 1024
+    job: cs-art-icons
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    render: cs-art-icons-c94e06a8d40b.png
+    round: 2
+    sha256: 26f4b4151b25eae149b251b960a81224258a6e05526d3335fce3877ee09a854c
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  r2_moonstones:
+    boxes:
+    - box:
+      - 288
+      - 64
+      - 960
+      - 384
+      cells:
+      - 5
+      - 2
+      n: 1
+      piece: moonstones_dormant
+    - box:
+      - 288
+      - 576
+      - 960
+      - 384
+      cells:
+      - 5
+      - 2
+      n: 2
+      pair_of: 1
+      piece: moonstones_awake
+    cell_px: 192
+    date: '2026-12-08'
+    file: r2_moonstones.png
+    guide:
+    - 1536
+    - 1024
+    job: cs-art-moonstones
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    render: cs-art-moonstones-e5fc6ae9b2af.png
+    round: 2
+    sha256: 0de8090141690037fc779fac605daf18ae93fdfe2ed0d6438ab21ba32fed7a06
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  r2_props:
+    boxes:
+    - box:
+      - 96
+      - 120
+      - 240
+      - 240
+      cells:
+      - 1
+      - 1
+      n: 1
+      piece: grave_goods
+    - behind_rows: 1
+      box:
+      - 480
+      - 120
+      - 240
+      - 480
+      cells:
+      - 1
+      - 2
+      n: 2
+      piece: birch_tree
+    - box:
+      - 864
+      - 120
+      - 240
+      - 240
+      cells:
+      - 1
+      - 1
+      n: 3
+      piece: den_pit
+    cell_px: 240
+    date: '2026-12-08'
+    file: r2_props.png
+    guide:
+    - 1536
+    - 1024
+    job: cs-art-props
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    render: cs-art-props-fix1-cee1826ee5f1.png
+    round: 2
+    sha256: d58781d05ba98760e0ba296e4bfd8d2b4f557be21d44b8ffc01f45ce92e4e25d
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
   s1_icons:
     boxes:
     - box:

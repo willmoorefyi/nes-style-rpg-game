@@ -91,6 +91,7 @@ export function validateQuestMapFields(m: Obj): void {
   });
   list('MapData.hazards', m.hazards, (p, d) => {
     want(`${p}.id`, d.id, 'string'); want(`${p}.damage`, d.damage, 'number'); want(`${p}.rects`, d.rects, 'array');
+    if (d.requiredFlag !== undefined) want(`${p}.requiredFlag`, d.requiredFlag, 'string');   // CS-3: a warden's glare
   });
   if (m.exit !== undefined) {
     want('MapData.exit', m.exit, 'object');
