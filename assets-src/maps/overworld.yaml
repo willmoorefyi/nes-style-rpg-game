@@ -320,6 +320,10 @@ no_unreachable_walkable:
   - ert_deepmine
   - ert_millrace
   - ert_mire
+  - fir_sandkeel
+  - fir_mistwood
+  - fir_ember
+  - fir_frost
   - [216, 4]
   - [235, 6]
   - [229, 7]
@@ -433,7 +437,8 @@ no_unreachable_walkable:
 unreachable_ok: [north_shore, a1_matoya, a1_pravoka, elf_keep, elf_elfheim, elf_marsh, elf_elfheim_west, elf_elfheim_east, ert_dwarf, ert_melmond,
   ert_earth_cave, ert_giant, ert_sarda, ert_giant_west, fir_crescent, fir_volcano, fir_ice, fir_desert, ord_citadel, ord_bahamut, ord_meadow,
   ord_isle_hermit, ord_isle_north, ord_isle_stack, ord_isle_west, ord_isle_east, wat_onrac, wat_waterfall, wat_caravan, wnd_gaia, wnd_mirage,
-  wnd_lufenia, a1_lighthouse, a1_cove, a1_hollow, elf_moonwell, elf_webwood, elf_gloam, ert_deepmine, ert_millrace, ert_mire]
+  wnd_lufenia, a1_lighthouse, a1_cove, a1_hollow, elf_moonwell, elf_webwood, elf_gloam, ert_deepmine, ert_millrace, ert_mire, fir_sandkeel, fir_mistwood,
+  fir_ember, fir_frost]
 road_check:
   materials: [dirt]
   ends:
@@ -492,6 +497,10 @@ entrances:
   ert_deepmine: [99, 99]
   ert_millrace: [87, 122]
   ert_mire: [14, 159]
+  fir_sandkeel: [219, 232]
+  fir_mistwood: [179, 219]
+  fir_ember: [201, 202]
+  fir_frost: [227, 104]
 transitions:
 - {x: 146, y: 151, targetMap: cornelia, targetEntrance: castle}
 - {x: 144, y: 153, targetMap: cornelia, targetEntrance: west_gate}
@@ -536,6 +545,10 @@ transitions:
 - {x: 99, y: 98, targetMap: ert-deepmine-b1, targetEntrance: arrival, requiredFlag: CANAL_OPEN}
 - {x: 88, y: 122, targetMap: ert-millrace-b1, targetEntrance: arrival, requiredFlag: CANAL_OPEN}
 - {x: 14, y: 158, targetMap: ert-basilisk-mire, targetEntrance: arrival}
+- {x: 219, y: 231, targetMap: fir-sand-keel-1, targetEntrance: arrival}
+- {x: 179, y: 218, targetMap: fir-mistwood, targetEntrance: arrival}
+- {x: 201, y: 201, targetMap: fir-ember-shrine-b1, targetEntrance: arrival}
+- {x: 226, y: 104, targetMap: fir-frost-shrine-b1, targetEntrance: arrival}
 keyItemGates:
 - id: a1_bridge_gate_w
   x: 147
@@ -1395,6 +1408,60 @@ objects:
   - [tree_clump]
   x: 13
   y: 158
+- type: deco
+  name: cs12_sand_keel
+  parts:
+  - [cs4_sand_keel_0_0, cs4_sand_keel_0_1, cs4_sand_keel_0_2]
+  - [cs4_sand_keel_1_0, cs4_sand_keel_1_1, cs4_sand_keel_1_2]
+  x: 217
+  y: 230
+  collide: alpha
+  alpha_min: 0.05
+  walk_cells:
+  - [2, 1]
+- type: deco
+  name: cs13_mistwood_gap
+  parts:
+  - [cs4_mistwood_gap_0_0, cs4_mistwood_gap_0_1]
+  - [cs4_mistwood_gap_1_0, cs4_mistwood_gap_1_1]
+  x: 179
+  y: 217
+  collide: alpha
+  walk_cells:
+  - [0, 1]
+- type: deco
+  name: cs14_ember_shrine
+  parts:
+  - [cs4_ember_shrine_0_0, cs4_ember_shrine_0_1]
+  - [cs4_ember_shrine_1_0, cs4_ember_shrine_1_1]
+  x: 201
+  y: 200
+  collide: alpha
+  walk_cells:
+  - [0, 1]
+- type: deco
+  name: cs15_frost_shrine
+  parts:
+  - [cs4_frost_shrine_0_0, cs4_frost_shrine_0_1]
+  - [cs4_frost_shrine_1_0, cs4_frost_shrine_1_1]
+  x: 225
+  y: 103
+  collide: alpha
+  walk_cells:
+  - [1, 1]
+- type: deco
+  name: cs12_door_east
+  parts:
+  - [boulder]
+  x: 220
+  y: 231
+  collide: alpha
+- type: deco
+  name: cs13_door_west
+  parts:
+  - [tree_clump]
+  x: 178
+  y: 218
 inspect:
 - x: 168
   y: 151
@@ -1473,6 +1540,18 @@ inspect:
 - x: 15
   y: 158
   text: ['BASILISK MIRE. A fen-folk boundary stone: an open eye, and under it a closed eye.']
+- x: 218
+  y: 231
+  text: ['A ship''s stern stands out of the sand, its gilded windows dark.', A hatch hangs open under the stern rail. Sand hisses somewhere inside.]
+- x: 180
+  y: 218
+  text: [Mist pours between two old trees and does not drift., 'A post by the path is carved with a stump, a stone, a willow and a heap of bones.']
+- x: 202
+  y: 202
+  text: ['A doorway cut in the basalt, a flame carved on its lintel. Warm air breathes out of it.']
+- x: 226
+  y: 103
+  text: [An ice portal cut in the glacier. Rime-white posts stand either side.]
 npcs:
 - id: chest_tomb
   sprite: chest
@@ -1904,6 +1983,18 @@ spots:
     kind: land
   ert_s_mire:
     at: [14, 159]
+    kind: land
+  fir_s_sandkeel:
+    at: [219, 232]
+    kind: land
+  fir_s_mistwood:
+    at: [179, 219]
+    kind: land
+  fir_s_ember:
+    at: [201, 202]
+    kind: land
+  fir_s_frost:
+    at: [227, 104]
     kind: land
 world:
   basins:

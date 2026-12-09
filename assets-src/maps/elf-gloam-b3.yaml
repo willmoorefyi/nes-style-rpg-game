@@ -205,6 +205,7 @@ canSave: true
 exit: {map: overworld, entrance: elf_gloam}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, foam: glint, ground2: +, rubble: cs2t_cavern_rubble}
+noCanoe: true
 inspect:
 - x: 18
   y: 3

@@ -503,6 +503,10 @@ def test_monster_anim() -> None:
     from gen import cs2_art_cut as CS2
     for why in CS2.selftest() or [None]:
         check(why is None, f"cs2_art_cut: {why or 'x1, x2, x3.7, x4 renders re-cut pixel for pixel; a fitted render foot down'}")
+    print("CS-4 pack import (blobs to boxes, majority native px, pairs realigned and localised to their OFF)")
+    from gen import cs4_art_cut as CS4
+    for why in CS4.selftest() or [None]:
+        check(why is None, f"cs4_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
     print("titan band (FW-T: 300 cell / feet 292, fail-closed cut, probe, approve, titan page group)")
     from gen import selftest_titan as STi
     STi.run_titan(check)

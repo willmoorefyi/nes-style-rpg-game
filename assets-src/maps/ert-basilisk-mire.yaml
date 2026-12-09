@@ -332,6 +332,7 @@ hazards:
   - [14, 5, 35, 5]
   damage: 24
   requiredFlag: CS11_GAZE_3
+noCanoe: true
 inspect:
 - x: 42
   y: 36

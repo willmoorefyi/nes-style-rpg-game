@@ -322,6 +322,7 @@ canSave: true
 exit: {map: overworld, entrance: ert_millrace}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, foam: glint, ground2: _, rubble: cs3t_millrace_rubble}
+noCanoe: true
 inspect:
 - x: 12
   y: 6

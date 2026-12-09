@@ -184,6 +184,7 @@ inspect:
   y: 28
   text: *id008
 exit: {map: overworld, entrance: a1_crypt}
+noCanoe: true
 ambient:
 - kind: flame
   x: 18

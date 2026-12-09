@@ -9,6 +9,9 @@
  * line with input held, the cart drawn with him, `FieldRide`; a transition on the line is taken at its end), and the
  * wardens' blinks on real time: their derived flags (`has`, the one flag view the patches and the collision read,
  * D-CS17) and the glare's damage on a step while a warden's eyes are open (a flagged hazard).
+ *
+ * CS-4: M5's glare ice (`fieldRulesIce.slideFrom`): a step from `from` that ends on a slick cell slides the hero on,
+ * as a ride without a cart (input held, the facing pose); a transition on the way is taken at the slide's end.
  */
 import type { Container } from 'pixi.js';
 import type { GameFlags } from '../../core/GameFlags.js';
@@ -18,6 +21,7 @@ import { TILE_SIZE } from '../../core/LayoutConstants.js';
 import { hazardAt } from '../../systems/fieldRules.js';
 import { inspectOutcome, sequenceStep, type SequenceProgress } from '../../systems/fieldRulesSites.js';
 import { blinkFlags, rideAt, rideAxis } from '../../systems/fieldRulesRails.js';
+import { slideFrom } from '../../systems/fieldRulesIce.js';
 import { FieldDark } from './FieldDark.js';
 import { FieldRide } from './FieldRide.js';
 
@@ -46,7 +50,7 @@ export class FieldSites {
   readonly dark = new FieldDark();
   /** CS-3: the riding cart. */
   readonly cart = new FieldRide();
-  private ride: { transition?: MapTransition; cart: boolean; axis: 'ew' | 'ns'; line: MapConveyor } | null = null;
+  private ride: { transition?: MapTransition; cart: boolean; axis: 'ew' | 'ns'; line?: MapConveyor } | null = null;
   private derived = new Set<string>();
   private derivedAt = -Infinity;
   private glared = new Set<string>();
@@ -109,9 +113,9 @@ export class FieldSites {
     return out.lines;
   }
 
-  /** A finished step onto (x, y): the sequences' progress, and the flag of any sequence it completes; a warden's
-   *  glare; a rail ride boarded. Returns the lines to show (empty when nothing has a line). */
-  afterStep(x: number, y: number): string[] {
+  /** A finished step onto (x, y) (from `from`): the sequences' progress, and the flag of any sequence it completes; a
+   *  warden's glare; a rail ride boarded, or a slide on glare ice. Returns the lines to show (empty when none). */
+  afterStep(x: number, y: number, from?: { x: number; y: number }): string[] {
     if (!this.map) return [];
     const flags = this.flags();
     const lines: string[] = [];
@@ -134,6 +138,13 @@ export class FieldSites {
     if (ride && p) {
       this.ride = { transition: ride.transition, cart: ride.line.ride === 'cart', axis: rideAxis({ x, y }, ride.cells[0]), line: ride.line };
       p.ride(ride.cells, ride.line.ride === 'slide' ? 'slide' : 'cart', ride.line.keepFacing ?? false);
+      return lines;
+    }
+    const slide = from && this.map.slick?.length
+      ? slideFrom(this.map, from, { x, y }, { flags: flagSet(flags), items: new Set(), mode: 'walking', vehicles: [] }) : null;
+    if (slide && p) {
+      this.ride = { transition: slide.transition, cart: false, axis: rideAxis({ x, y }, slide.cells[0]) };
+      p.ride(slide.cells, 'slide', true);
     }
     return lines;
   }
@@ -146,7 +157,7 @@ export class FieldSites {
     this.ride = null;
     this.cart.follow(null);
     if (r.transition) this.deps.transition?.(r.transition);
-    if (r.line.text && !this.glared.has(`line:${r.line.id}`)) { this.glared.add(`line:${r.line.id}`); this.deps.say?.(r.line.text); }
+    if (r.line?.text && !this.glared.has(`line:${r.line.id}`)) { this.glared.add(`line:${r.line.id}`); this.deps.say?.(r.line.text); }
     return true;
   }
 

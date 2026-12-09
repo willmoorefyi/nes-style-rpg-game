@@ -193,6 +193,7 @@ canSave: true
 exit: {map: overworld, entrance: a1_crypt}
 face_phase: band_top
 edge_blend: {ground2: _, kerb: true, soft: false, rubble: cs2t_crypt_rubble}
+noCanoe: true
 inspect:
 - x: 4
   y: 13

@@ -1,0 +1,1360 @@
+{
+ "kit": "town",
+ "sheet": "cs4_sites",
+ "backend": "user",
+ "tool": "assets-src/gen/cs4_art_cut.py",
+ "approved": "2026-12-09",
+ "source": "gen/user_art/cs4/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "cs4_aeronaut_remains_0_0",
+   "cs4_aeronaut_remains_0_1",
+   "cs4_antlion_funnel_0_0",
+   "cs4_antlion_funnel_0_1",
+   "cs4_antlion_funnel_0_2",
+   "cs4_ash_urns_0_0",
+   "cs4_ballast_board_0_0",
+   "cs4_bamboo_clump_0_0",
+   "cs4_boiler_coil_0_0",
+   "cs4_boiler_coil_0_1",
+   "cs4_bone_heap_0_0",
+   ""
+  ],
+  [
+   "",
+   "",
+   "cs4_antlion_funnel_1_0",
+   "cs4_antlion_funnel_1_1",
+   "cs4_antlion_funnel_1_2",
+   "",
+   "cs4_ballast_board_1_0",
+   "cs4_bamboo_clump_1_0",
+   "cs4_boiler_coil_1_0",
+   "cs4_boiler_coil_1_1",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "cs4_antlion_funnel_2_0",
+   "cs4_antlion_funnel_2_1",
+   "cs4_antlion_funnel_2_2",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs4_bulkhead_burst_0_0",
+   "cs4_bulkhead_burst_0_1",
+   "cs4_cargo_crates_0_0",
+   "cs4_chute_dry_0_0",
+   "cs4_chute_pouring_0_0",
+   "cs4_coal_pan_0_0",
+   "cs4_crampon_rack_0_0",
+   "cs4_cut_stump_0_0",
+   "cs4_deck_cannon_0_0",
+   "cs4_deck_cannon_0_1",
+   "cs4_ember_shrine_0_0",
+   "cs4_ember_shrine_0_1"
+  ],
+  [
+   "cs4_bulkhead_burst_1_0",
+   "cs4_bulkhead_burst_1_1",
+   "",
+   "cs4_chute_dry_1_0",
+   "cs4_chute_pouring_1_0",
+   "",
+   "cs4_crampon_rack_1_0",
+   "",
+   "",
+   "",
+   "cs4_ember_shrine_1_0",
+   "cs4_ember_shrine_1_1"
+  ],
+  [
+   "cs4_engineer_slate_0_0",
+   "cs4_fallen_hut_0_0",
+   "cs4_fallen_hut_0_1",
+   "cs4_flame_glyph_0_0",
+   "cs4_frost_shrine_0_0",
+   "cs4_frost_shrine_0_1",
+   "cs4_frozen_brazier_0_0",
+   "cs4_frozen_pilgrim_0_0",
+   "cs4_glade_sign_0_0",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs4_engineer_slate_1_0",
+   "cs4_fallen_hut_1_0",
+   "cs4_fallen_hut_1_1",
+   "cs4_flame_glyph_1_0",
+   "cs4_frost_shrine_1_0",
+   "cs4_frost_shrine_1_1",
+   "cs4_frozen_brazier_1_0",
+   "cs4_frozen_pilgrim_1_0",
+   "cs4_glade_sign_1_0",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs4_glen_dojo_0_0",
+   "cs4_glen_dojo_0_1",
+   "cs4_glen_dojo_0_2",
+   "cs4_glen_dojo_0_3",
+   "cs4_glen_gate_0_0",
+   "cs4_glen_gate_0_1",
+   "cs4_glen_gate_0_2",
+   "cs4_glen_house_a_0_0",
+   "cs4_glen_house_a_0_1",
+   "cs4_glen_house_a_0_2",
+   "",
+   ""
+  ],
+  [
+   "cs4_glen_dojo_1_0",
+   "cs4_glen_dojo_1_1",
+   "cs4_glen_dojo_1_2",
+   "cs4_glen_dojo_1_3",
+   "cs4_glen_gate_1_0",
+   "cs4_glen_gate_1_1",
+   "cs4_glen_gate_1_2",
+   "cs4_glen_house_a_1_0",
+   "cs4_glen_house_a_1_1",
+   "cs4_glen_house_a_1_2",
+   "",
+   ""
+  ],
+  [
+   "cs4_glen_dojo_2_0",
+   "cs4_glen_dojo_2_1",
+   "cs4_glen_dojo_2_2",
+   "cs4_glen_dojo_2_3",
+   "",
+   "",
+   "",
+   "cs4_glen_house_a_2_0",
+   "cs4_glen_house_a_2_1",
+   "cs4_glen_house_a_2_2",
+   "",
+   ""
+  ],
+  [
+   "cs4_glen_house_b_0_0",
+   "cs4_glen_house_b_0_1",
+   "cs4_glen_house_b_0_2",
+   "cs4_glen_storehouse_0_0",
+   "cs4_glen_storehouse_0_1",
+   "cs4_glen_storehouse_0_2",
+   "cs4_hammock_row_0_0",
+   "cs4_hammock_row_0_1",
+   "cs4_hearth_altar_0_0",
+   "cs4_hearth_altar_0_1",
+   "cs4_hearth_altar_0_2",
+   ""
+  ],
+  [
+   "cs4_glen_house_b_1_0",
+   "cs4_glen_house_b_1_1",
+   "cs4_glen_house_b_1_2",
+   "cs4_glen_storehouse_1_0",
+   "cs4_glen_storehouse_1_1",
+   "cs4_glen_storehouse_1_2",
+   "",
+   "",
+   "cs4_hearth_altar_1_0",
+   "cs4_hearth_altar_1_1",
+   "cs4_hearth_altar_1_2",
+   ""
+  ],
+  [
+   "cs4_glen_house_b_2_0",
+   "cs4_glen_house_b_2_1",
+   "cs4_glen_house_b_2_2",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs4_hollow_log_0_0",
+   "cs4_hollow_log_0_1",
+   "cs4_ice_pillar_0_0",
+   "cs4_ice_post_0_0",
+   "cs4_icicle_curtain_0_0",
+   "cs4_icicle_curtain_0_1",
+   "cs4_keel_rib_0_0",
+   "cs4_keeper_remains_0_0",
+   "cs4_keeper_remains_0_1",
+   "cs4_keeper_statue_0_0",
+   "cs4_keepers_forge_0_0",
+   "cs4_keepers_forge_0_1"
+  ],
+  [
+   "",
+   "",
+   "cs4_ice_pillar_1_0",
+   "",
+   "",
+   "",
+   "cs4_keel_rib_1_0",
+   "",
+   "",
+   "cs4_keeper_statue_1_0",
+   "cs4_keepers_forge_1_0",
+   "cs4_keepers_forge_1_1"
+  ],
+  [
+   "cs4_keepers_stele_0_0",
+   "cs4_keepers_tablet_0_0",
+   "cs4_lava_spout_0_0",
+   "cs4_mist_bank_0_0",
+   "cs4_mistwood_gap_0_0",
+   "cs4_mistwood_gap_0_1",
+   "cs4_obsidian_brazier_0_0",
+   "cs4_porthole_shaft_0_0",
+   "cs4_sand_heap_0_0",
+   "cs4_sand_keel_0_0",
+   "cs4_sand_keel_0_1",
+   "cs4_sand_keel_0_2"
+  ],
+  [
+   "cs4_keepers_stele_1_0",
+   "cs4_keepers_tablet_1_0",
+   "cs4_lava_spout_1_0",
+   "",
+   "cs4_mistwood_gap_1_0",
+   "cs4_mistwood_gap_1_1",
+   "cs4_obsidian_brazier_1_0",
+   "cs4_porthole_shaft_1_0",
+   "",
+   "cs4_sand_keel_1_0",
+   "cs4_sand_keel_1_1",
+   "cs4_sand_keel_1_2"
+  ],
+  [
+   "cs4_sluice_lowered_0_0",
+   "cs4_sluice_lowered_0_1",
+   "cs4_sluice_raised_0_0",
+   "cs4_sluice_raised_0_1",
+   "cs4_snow_bank_0_0",
+   "cs4_spirit_crystal_0_0",
+   "cs4_standing_stone_0_0",
+   "cs4_stepping_stone_0_0",
+   "cs4_stone_lantern_0_0",
+   "cs4_training_dummy_0_0",
+   "cs4_valve_aft_0_0",
+   "cs4_valve_fore_0_0"
+  ],
+  [
+   "cs4_sluice_lowered_1_0",
+   "cs4_sluice_lowered_1_1",
+   "cs4_sluice_raised_1_0",
+   "cs4_sluice_raised_1_1",
+   "",
+   "cs4_spirit_crystal_1_0",
+   "cs4_standing_stone_1_0",
+   "",
+   "cs4_stone_lantern_1_0",
+   "cs4_training_dummy_1_0",
+   "cs4_valve_aft_1_0",
+   "cs4_valve_fore_1_0"
+  ],
+  [
+   "cs4_wayside_shrine_0_0",
+   "cs4_weapon_rack_0_0",
+   "cs4_weapon_rack_0_1",
+   "cs4_weeping_willow_0_0",
+   "cs4_weeping_willow_0_1",
+   "cs4_wheel_east_0_0",
+   "cs4_wheel_west_0_0",
+   "cs4_winter_altar_0_0",
+   "cs4_winter_altar_0_1",
+   "cs4_winter_altar_0_2",
+   "cs4_wisp_lantern_0_0",
+   ""
+  ],
+  [
+   "cs4_wayside_shrine_1_0",
+   "",
+   "",
+   "cs4_weeping_willow_1_0",
+   "cs4_weeping_willow_1_1",
+   "cs4_wheel_east_1_0",
+   "cs4_wheel_west_1_0",
+   "cs4_winter_altar_1_0",
+   "cs4_winter_altar_1_1",
+   "cs4_winter_altar_1_2",
+   "cs4_wisp_lantern_1_0",
+   ""
+  ]
+ ],
+ "pieces": {
+  "aeronaut_remains": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs4-keel-props",
+   "box": 7,
+   "sha256": "2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0",
+   "kind": "lying",
+   "method": "majority x3.667; 51 fringe px cleared"
+  },
+  "antlion_funnel": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    3
+   ],
+   "sheet": "cs4-keel-props",
+   "box": 1,
+   "sha256": "2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0",
+   "kind": "floor",
+   "method": "majority x3.667; 63 fringe px cleared"
+  },
+  "ash_urns": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-ember-props",
+   "box": 7,
+   "sha256": "2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091",
+   "kind": "lying",
+   "method": "majority x4.167; 10 fringe px cleared"
+  },
+  "ballast_board": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-keel-pairs",
+   "box": 5,
+   "sha256": "cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a",
+   "kind": "standing",
+   "method": "majority x4.167; 6 fringe px cleared"
+  },
+  "bamboo_clump": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-glen-props",
+   "box": 3,
+   "sha256": "55ac6b08ce79f44a87cd984cb39c42fd833500c10946b00ca732a6483e986f71",
+   "kind": "standing",
+   "method": "majority x3.833; 45 fringe px cleared"
+  },
+  "boiler_coil": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-keel-props",
+   "box": 2,
+   "sha256": "2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0",
+   "kind": "standing",
+   "method": "majority x3.667; 18 fringe px cleared"
+  },
+  "bone_heap": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 8,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "lying",
+   "method": "majority x3.833; 34 fringe px cleared"
+  },
+  "bulkhead_burst": {
+   "at": [
+    0,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-keel-pairs",
+   "box": 6,
+   "sha256": "cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a",
+   "kind": "lying",
+   "method": "majority x4.167"
+  },
+  "cargo_crates": {
+   "at": [
+    2,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-keel-props",
+   "box": 5,
+   "sha256": "2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0",
+   "kind": "lying",
+   "method": "majority x3.667; 9 fringe px cleared"
+  },
+  "chute_dry": {
+   "at": [
+    3,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-keel-pairs",
+   "box": 4,
+   "sha256": "cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a",
+   "kind": "wall",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "chute_pouring",
+   "changed": 0.2961,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "chute_pouring": {
+   "at": [
+    4,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-keel-pairs",
+   "box": 3,
+   "sha256": "cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "coal_pan": {
+   "at": [
+    5,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-ember-props",
+   "box": 6,
+   "sha256": "2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091",
+   "kind": "lying",
+   "method": "majority x4.167; 12 fringe px cleared"
+  },
+  "crampon_rack": {
+   "at": [
+    6,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-frost",
+   "box": 7,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "wall",
+   "method": "majority x3.833"
+  },
+  "cut_stump": {
+   "at": [
+    7,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 7,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "standing",
+   "method": "majority x3.833; 15 fringe px cleared"
+  },
+  "deck_cannon": {
+   "at": [
+    8,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs4-keel-props",
+   "box": 4,
+   "sha256": "2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0",
+   "kind": "lying",
+   "method": "majority x3.667; 51 fringe px cleared"
+  },
+  "ember_shrine": {
+   "at": [
+    10,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-icons",
+   "box": 3,
+   "sha256": "4147321cfaa12bd3db146f3ed2b3a70eeb34efbd060e081c309812968c8e2e9c",
+   "kind": "icon",
+   "method": "majority x4.167; 10 fringe px cleared"
+  },
+  "engineer_slate": {
+   "at": [
+    0,
+    5
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-keel-pairs",
+   "box": 7,
+   "sha256": "cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a",
+   "kind": "standing",
+   "method": "majority x4.167; 5 fringe px cleared"
+  },
+  "fallen_hut": {
+   "at": [
+    1,
+    5
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 5,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "lying",
+   "method": "majority x3.833; 28 fringe px cleared"
+  },
+  "flame_glyph": {
+   "at": [
+    3,
+    5
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-ember-props",
+   "box": 4,
+   "sha256": "2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "frost_shrine": {
+   "at": [
+    4,
+    5
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-icons",
+   "box": 4,
+   "sha256": "4147321cfaa12bd3db146f3ed2b3a70eeb34efbd060e081c309812968c8e2e9c",
+   "kind": "icon",
+   "method": "majority x4.167; 14 fringe px cleared"
+  },
+  "frozen_brazier": {
+   "at": [
+    6,
+    5
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-frost",
+   "box": 5,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "standing",
+   "method": "majority x3.833; 25 fringe px cleared"
+  },
+  "frozen_pilgrim": {
+   "at": [
+    7,
+    5
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-frost",
+   "box": 1,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "standing",
+   "method": "majority x3.833; 9 fringe px cleared"
+  },
+  "glade_sign": {
+   "at": [
+    8,
+    5
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 3,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "standing",
+   "method": "majority x3.833; 24 fringe px cleared"
+  },
+  "glen_dojo": {
+   "at": [
+    0,
+    7
+   ],
+   "source": "render",
+   "cells": [
+    4,
+    3
+   ],
+   "sheet": "cs4-glen-buildings",
+   "box": 2,
+   "sha256": "a06e3f8f717afba5323390e70b94aa0a67be56a70c81fcda50c1c5cacb8519d6",
+   "kind": "standing",
+   "method": "majority x3.667; 9 fringe px cleared"
+  },
+  "glen_gate": {
+   "at": [
+    4,
+    7
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cs4-glen-buildings",
+   "box": 3,
+   "sha256": "a06e3f8f717afba5323390e70b94aa0a67be56a70c81fcda50c1c5cacb8519d6",
+   "kind": "standing",
+   "method": "majority x3.667; 69 fringe px cleared"
+  },
+  "glen_house_a": {
+   "at": [
+    7,
+    7
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    3
+   ],
+   "sheet": "cs4-glen-buildings",
+   "box": 1,
+   "sha256": "a06e3f8f717afba5323390e70b94aa0a67be56a70c81fcda50c1c5cacb8519d6",
+   "kind": "standing",
+   "method": "majority x3.667; 34 fringe px cleared"
+  },
+  "glen_house_b": {
+   "at": [
+    0,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    3
+   ],
+   "sheet": "cs4-glen-props",
+   "box": 1,
+   "sha256": "55ac6b08ce79f44a87cd984cb39c42fd833500c10946b00ca732a6483e986f71",
+   "kind": "standing",
+   "method": "majority x3.833; 32 fringe px cleared"
+  },
+  "glen_storehouse": {
+   "at": [
+    3,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cs4-glen-buildings",
+   "box": 4,
+   "sha256": "a06e3f8f717afba5323390e70b94aa0a67be56a70c81fcda50c1c5cacb8519d6",
+   "kind": "standing",
+   "method": "majority x3.667; 74 fringe px cleared"
+  },
+  "hammock_row": {
+   "at": [
+    6,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs4-keel-props",
+   "box": 6,
+   "sha256": "2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0",
+   "kind": "wall",
+   "method": "majority x3.667; 1 fringe px cleared"
+  },
+  "hearth_altar": {
+   "at": [
+    8,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cs4-ember-props",
+   "box": 1,
+   "sha256": "2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091",
+   "kind": "standing",
+   "method": "majority x4.167; 54 fringe px cleared"
+  },
+  "hollow_log": {
+   "at": [
+    0,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 9,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "lying",
+   "method": "majority x3.833; 16 fringe px cleared"
+  },
+  "ice_pillar": {
+   "at": [
+    2,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-frost",
+   "box": 4,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "standing",
+   "method": "majority x3.833; 8 fringe px cleared"
+  },
+  "ice_post": {
+   "at": [
+    3,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-frost",
+   "box": 8,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "standing",
+   "method": "majority x3.833; 14 fringe px cleared"
+  },
+  "icicle_curtain": {
+   "at": [
+    4,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs4-frost",
+   "box": 10,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "wall",
+   "method": "majority x3.833"
+  },
+  "keel_rib": {
+   "at": [
+    6,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-keel-props",
+   "box": 3,
+   "sha256": "2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0",
+   "kind": "standing",
+   "method": "majority x3.667; 11 fringe px cleared"
+  },
+  "keeper_remains": {
+   "at": [
+    7,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs4-ember-props",
+   "box": 8,
+   "sha256": "2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091",
+   "kind": "lying",
+   "method": "majority x4.167; 13 fringe px cleared"
+  },
+  "keeper_statue": {
+   "at": [
+    9,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-ember-props",
+   "box": 3,
+   "sha256": "2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091",
+   "kind": "standing",
+   "method": "majority x4.167; 7 fringe px cleared"
+  },
+  "keepers_forge": {
+   "at": [
+    10,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-ember-props",
+   "box": 2,
+   "sha256": "2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091",
+   "kind": "standing",
+   "method": "majority x4.167; 3 fringe px cleared"
+  },
+  "keepers_stele": {
+   "at": [
+    0,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-frost",
+   "box": 2,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "standing",
+   "method": "majority x3.833; 13 fringe px cleared"
+  },
+  "keepers_tablet": {
+   "at": [
+    1,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-ember-pairs",
+   "box": 5,
+   "sha256": "342a6158ad5c00850e9bf6f9a6024044ef66d0a20b3882e141229d3824d2c65f",
+   "kind": "standing",
+   "method": "majority x4.167; 3 fringe px cleared"
+  },
+  "lava_spout": {
+   "at": [
+    2,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-ember-pairs",
+   "box": 6,
+   "sha256": "342a6158ad5c00850e9bf6f9a6024044ef66d0a20b3882e141229d3824d2c65f",
+   "kind": "wall",
+   "method": "majority x4.167; 4 fringe px cleared"
+  },
+  "mist_bank": {
+   "at": [
+    3,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 6,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "overlay",
+   "method": "majority x3.833"
+  },
+  "mistwood_gap": {
+   "at": [
+    4,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-icons",
+   "box": 2,
+   "sha256": "4147321cfaa12bd3db146f3ed2b3a70eeb34efbd060e081c309812968c8e2e9c",
+   "kind": "icon",
+   "method": "majority x4.167; 30 fringe px cleared"
+  },
+  "obsidian_brazier": {
+   "at": [
+    6,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-ember-props",
+   "box": 5,
+   "sha256": "2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091",
+   "kind": "standing",
+   "method": "majority x4.167; 36 fringe px cleared"
+  },
+  "porthole_shaft": {
+   "at": [
+    7,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-keel-pairs",
+   "box": 8,
+   "sha256": "cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "sand_heap": {
+   "at": [
+    8,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-keel-props",
+   "box": 8,
+   "sha256": "2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0",
+   "kind": "lying",
+   "method": "majority x3.667; 20 fringe px cleared"
+  },
+  "sand_keel": {
+   "at": [
+    9,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cs4-icons",
+   "box": 1,
+   "sha256": "4147321cfaa12bd3db146f3ed2b3a70eeb34efbd060e081c309812968c8e2e9c",
+   "kind": "icon",
+   "method": "majority x4.167; 25 fringe px cleared"
+  },
+  "sluice_lowered": {
+   "at": [
+    0,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-ember-pairs",
+   "box": 2,
+   "sha256": "342a6158ad5c00850e9bf6f9a6024044ef66d0a20b3882e141229d3824d2c65f",
+   "kind": "wall",
+   "method": "majority x4.167; 1 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "sluice_raised",
+   "changed": 0.3827,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 5
+  },
+  "sluice_raised": {
+   "at": [
+    2,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-ember-pairs",
+   "box": 1,
+   "sha256": "342a6158ad5c00850e9bf6f9a6024044ef66d0a20b3882e141229d3824d2c65f",
+   "kind": "wall",
+   "method": "majority x4.167; 1 fringe px cleared"
+  },
+  "snow_bank": {
+   "at": [
+    4,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-frost",
+   "box": 9,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "lying",
+   "method": "majority x3.833; 14 fringe px cleared"
+  },
+  "spirit_crystal": {
+   "at": [
+    5,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-frost",
+   "box": 6,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "standing",
+   "method": "majority x3.833; 21 fringe px cleared"
+  },
+  "standing_stone": {
+   "at": [
+    6,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 1,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "standing",
+   "method": "majority x3.833; 9 fringe px cleared"
+  },
+  "stepping_stone": {
+   "at": [
+    7,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs4-glen-props",
+   "box": 6,
+   "sha256": "55ac6b08ce79f44a87cd984cb39c42fd833500c10946b00ca732a6483e986f71",
+   "kind": "floor",
+   "method": "majority x3.833; 5 fringe px cleared"
+  },
+  "stone_lantern": {
+   "at": [
+    8,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-glen-props",
+   "box": 2,
+   "sha256": "55ac6b08ce79f44a87cd984cb39c42fd833500c10946b00ca732a6483e986f71",
+   "kind": "standing",
+   "method": "majority x3.833; 14 fringe px cleared"
+  },
+  "training_dummy": {
+   "at": [
+    9,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-glen-props",
+   "box": 5,
+   "sha256": "55ac6b08ce79f44a87cd984cb39c42fd833500c10946b00ca732a6483e986f71",
+   "kind": "standing",
+   "method": "majority x3.833; 36 fringe px cleared"
+  },
+  "valve_aft": {
+   "at": [
+    10,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-keel-pairs",
+   "box": 2,
+   "sha256": "cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a",
+   "kind": "standing",
+   "method": "majority x4.167; 26 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "valve_fore",
+   "changed": 0.0754,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "valve_fore": {
+   "at": [
+    11,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-keel-pairs",
+   "box": 1,
+   "sha256": "cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a",
+   "kind": "standing",
+   "method": "majority x4.167; 26 fringe px cleared"
+  },
+  "wayside_shrine": {
+   "at": [
+    0,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-glen-props",
+   "box": 4,
+   "sha256": "55ac6b08ce79f44a87cd984cb39c42fd833500c10946b00ca732a6483e986f71",
+   "kind": "standing",
+   "method": "majority x3.833; 15 fringe px cleared"
+  },
+  "weapon_rack": {
+   "at": [
+    1,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs4-glen-props",
+   "box": 7,
+   "sha256": "55ac6b08ce79f44a87cd984cb39c42fd833500c10946b00ca732a6483e986f71",
+   "kind": "lying",
+   "method": "majority x3.833; 34 fringe px cleared"
+  },
+  "weeping_willow": {
+   "at": [
+    3,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 2,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "standing",
+   "method": "majority x3.833; 79 fringe px cleared"
+  },
+  "wheel_east": {
+   "at": [
+    5,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-ember-pairs",
+   "box": 4,
+   "sha256": "342a6158ad5c00850e9bf6f9a6024044ef66d0a20b3882e141229d3824d2c65f",
+   "kind": "standing",
+   "method": "majority x4.167; 6 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "wheel_west",
+   "changed": 0.0564,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "wheel_west": {
+   "at": [
+    6,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-ember-pairs",
+   "box": 3,
+   "sha256": "342a6158ad5c00850e9bf6f9a6024044ef66d0a20b3882e141229d3824d2c65f",
+   "kind": "standing",
+   "method": "majority x4.167; 6 fringe px cleared"
+  },
+  "winter_altar": {
+   "at": [
+    7,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cs4-frost",
+   "box": 3,
+   "sha256": "104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96",
+   "kind": "standing",
+   "method": "majority x3.833; 60 fringe px cleared"
+  },
+  "wisp_lantern": {
+   "at": [
+    10,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs4-mistwood",
+   "box": 4,
+   "sha256": "e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102",
+   "kind": "standing",
+   "method": "majority x3.833; 40 fringe px cleared"
+  }
+ },
+ "note": "CS-4 art pack (pass CS, the FIRE sites): 64 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
+}

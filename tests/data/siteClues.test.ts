@@ -58,7 +58,7 @@ function clueErrors(r: Pick<SiteRepo, 'sites' | 'quest' | 'map'>, site: SiteData
   return out;
 }
 
-/** The cell of the first mechanic on the walkthrough route: a lever pulled, a plate stepped on, a drop taken. */
+/** The cell of the first mechanic on the walkthrough route: a lever pulled, a plate stepped on, a drop taken, glare ice. */
 function firstMechanic(site: SiteData): { map: string; x: number; y: number } | null {
   const input = solverInput(repo, site);
   if (typeof input === 'string') throw new Error(input);
@@ -71,6 +71,8 @@ function firstMechanic(site: SiteData): { map: string; x: number; y: number } | 
       const m = input.maps.get(at.map)!;
       const cell = { x: at.x + act.dx, y: at.y + act.dy };
       if ((m.sequences ?? []).some((s) => s.cells.some(([x, y]) => x === cell.x && y === cell.y))) return { map: at.map, ...cell };
+      // CS-4 (M5): the first step onto glare ice
+      if ((m.slick ?? []).some(([x0, y0, x1, y1]) => cell.x >= x0 && cell.x <= x1 && cell.y >= y0 && cell.y <= y1)) return { map: at.map, ...cell };
       const t = m.transitions.find((x) => x.x === cell.x && x.y === cell.y);
       if (t && input.maps.has(t.targetMap) && !stairAt(at.map, cell.x, cell.y)) return { map: at.map, ...cell };
     }

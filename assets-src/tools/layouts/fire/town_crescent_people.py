@@ -4,6 +4,9 @@ Every line is original. Read by `town_crescent.py`.
 - Most lines move with the story in three steps: before EARTH_CRYSTAL_LIT the town talks of the rot in the earth that
   the sages are watching; once the earth crystal shines again, of fire under the south and frost in its hollow; once
   the elder has given the canoe (CANOE_GIVEN), of the party's canoe and the rivers it opens.
+- CS-4 (docs/CLASSIC_SITES_PLAN.md 9.5, lesson L5): four canoe lines name the FIRE Classic sites (sites.yaml
+  `clues`): the old scholar the Sand-Keel, the reader the Mistwood's rhyme, the night watcher the Ember Shrine, the
+  student the Frost Shrine.
 - Two hint NPCs (`*_hint`): the old ferryman on the lakeside names the sages, the geologist at the landing names the
   volcano.
 """
@@ -70,7 +73,9 @@ def npcs() -> list[dict]:
             ["The tutor is cross because nobody can see the volcano from the classroom. We tried."],
             ["Shh. If you're loud on the Star Walk the archivist puts your name in a book."])),
         npc("night_watcher", "old_man", 43, 8, said(
-            ["From up here I saw your canoe cross the whole lake. Like a needle through blue cloth."],
+            ["From up here I saw your canoe cross the whole lake. Like a needle through blue cloth.",
+             "Across the cinder lake from the volcano the old fire-keepers cut a shrine. They led the fire where they wished with sluice wheels.",
+             "Shut one channel, the other runs. I watch its glow move some nights."],
             ["Smoke by day in the south, a white mist in the hollow beside it. Two omens. The sages like omens in pairs."],
             ["I count the lights on the lake at night. Fewer every year. The world grows dim at the edges."])),
         # ── the Fountain Court and the Market Terrace ──
@@ -79,7 +84,9 @@ def npcs() -> list[dict]:
             ["Ever since the earth crystal shone again, the sages argue about fire. Loudly. Sages are never loud."],
             ["I came to study the stars. The sages make us study rot instead: rot in the roots, rot in the stone."])),
         npc("student_b", "young_woman", 27, 14, said(
-            ["I copied the prophecy out twelve times for my exam. Now I've seen the people in it."],
+            ["I copied the prophecy out twelve times for my exam. Now I've seen the people in it.",
+             "Past the Ice Cavern the frost-keepers cut a shrine in the glacier. They walked its glare ice in crampons,",
+             "and set stone posts where a walker should stop. My tutor says a slide there goes on until something holds you."],
             ["Fire beneath and frost beside it. I wrote that down from a sage, and now I can't stop thinking it."],
             ["The well water tastes of earth this year. Not good earth. The sour kind."]), wander=True),
         npc("gardener", "townsman", 24, 22, said(
@@ -100,11 +107,15 @@ def npcs() -> list[dict]:
             ["Father's mending every hull in the boathouse. He says the lake folk will travel again soon."],
             ["Father builds boats, but nobody buys. Where would they sail? The rivers run into the ring and stop."])),
         npc("old_scholar", "scholar", 16, 30, said(
-            ["A canoe in the right hands opens half a continent. I'd write that down if I weren't so old."],
+            ["A canoe in the right hands opens half a continent. I'd write that down if I weren't so old.",
+             "Paddle east past the desert lake and look for a ship's stern in the sand. A sky-ship, they say, the aeronauts' own.",
+             "Its holds fill with sand by valves. Fill one hold, the other empties. So the old engineers wrote."],
             ["Fire and frost, the sages say now. I liked it better when the trouble was a long way off."],
             ["Forty years I've sat on this bench thinking about the earth. It has never been this ill."])),
         npc("reader", "mage", 25, 29, said(
-            ["I'm reading about canoes. It's the town's favourite subject this week, thanks to you."],
+            ["I'm reading about canoes. It's the town's favourite subject this week, thanks to you.",
+             "And an old rhyme of the river forest south-west of the volcano, where the mist walks: stump, then stone, then willow, then bones.",
+             "Take a wrong glade and the mist turns you round, it says. Children skip to it. I don't."],
             ["A history of the volcano, two hundred pages. It erupts on page four and never stops."],
             ["A book on the blight of the earth. It's very thorough. It ends badly."]), wander=True),
         npc("child", "boy", 12, 28, said(

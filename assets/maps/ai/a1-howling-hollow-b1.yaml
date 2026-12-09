@@ -106,3 +106,4 @@ inspect:
   y: 9
   text: [The east warren smells of wet fur and blood., Gnawed bones lie in heaps along its walls.]
 exit: {map: overworld, entrance: a1_hollow}
+noCanoe: true

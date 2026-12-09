@@ -110,6 +110,7 @@ inspect:
   y: 19
   text: *id001
 exit: {map: pravoka, entrance: pravoka_row}
+noCanoe: true
 ambient:
 - kind: flame
   x: 14

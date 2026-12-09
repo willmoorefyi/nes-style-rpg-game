@@ -381,6 +381,7 @@ exit: {map: elfheim, entrance: elfheim_barrow}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, ground2: +, rubble: cs2t_barrow_rubble}
 dark: {lightFlag: CS05_LAMP, radius: 4, radiusUnlit: 1, all: true}
+noCanoe: true
 inspect:
 - x: 12
   y: 14

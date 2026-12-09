@@ -294,6 +294,18 @@ exempt:
 - id: cs28
   maps: [ert-millrace-b1, ert-millrace-b2, ert-millrace-b3]
   why: CS site cs28
+- id: cs12
+  maps: [fir-sand-keel-1, fir-sand-keel-2, fir-sand-keel-3]
+  why: CS site cs12
+- id: cs13
+  maps: [fir-mistwood, fir-shadow-glen]
+  why: CS site cs13
+- id: cs14
+  maps: [fir-ember-shrine-b1, fir-ember-shrine-b2]
+  why: CS site cs14
+- id: cs15
+  maps: [fir-frost-shrine-b1, fir-frost-shrine-b2]
+  why: CS site cs15
 chances:
   world: {walking: 10, canoe: 10, ship: 6}    # ship: FF1's 3 doubled (PT3 R5, user ruling 2026-11-30)
   maps: {cardia-deep: 8, cavern-earth-b1: 8, cavern-earth-b2: 8, cavern-earth-b3: 8, cavern-earth-b4: 8, cavern-earth-b5: 8,
@@ -308,5 +320,7 @@ chances:
     elf-royal-barrow-b1: 8, elf-royal-barrow-b2: 8, elf-royal-barrow-b3: 8, elf-moonwell: 8, elf-moonwell-b1: 8, elf-webwood: 8,
     elf-webwood-b1: 8, elf-gloam-b1: 8, elf-gloam-b2: 8, elf-gloam-b3: 8,
     ert-deepmine-b1: 8, ert-deepmine-b2: 8, ert-deepmine-b3: 8, ert-deepmine-b4: 8, ert-undercroft-b1: 8, ert-undercroft-b2: 8,
-    ert-basilisk-mire: 8, ert-basilisk-temple: 8, ert-millrace-b1: 8, ert-millrace-b2: 8, ert-millrace-b3: 8}
+    ert-basilisk-mire: 8, ert-basilisk-temple: 8, ert-millrace-b1: 8, ert-millrace-b2: 8, ert-millrace-b3: 8,
+    fir-sand-keel-1: 8, fir-sand-keel-2: 8, fir-sand-keel-3: 8, fir-mistwood: 8, fir-shadow-glen: 8, fir-ember-shrine-b1: 8,
+    fir-ember-shrine-b2: 8, fir-frost-shrine-b1: 8, fir-frost-shrine-b2: 8}
   enforce: true    # S1-5

@@ -1,0 +1,890 @@
+# CS-4 art pack (docs/CLASSIC_SITES_PLAN.md 9.5): the user's ChatGPT renders; gen/cs4_art_cut.py
+date: '2026-12-09'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/cs4_art_pack
+sheets:
+  cs4-ember-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: sluice_raised
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      pair_of: sluice_raised
+      piece: sluice_lowered
+    - box:
+      - 908
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: wheel_west
+    - box:
+      - 1144
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      pair_of: wheel_west
+      piece: wheel_east
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: keepers_tablet
+    - box:
+      - 272
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 6
+      piece: lava_spout
+    file: cs4-ember-pairs-8373a7d46cc4.png
+    guide_px_per_native_px: 4.1667
+    job: cs4-ember-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 342a6158ad5c00850e9bf6f9a6024044ef66d0a20b3882e141229d3824d2c65f
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - keepers_tablet
+    - lava_spout
+    - sluice_lowered
+    - sluice_raised
+    - wheel_east
+    - wheel_west
+  cs4-ember-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 600
+      - 400
+      cells:
+      - 3
+      - 2
+      kind: standing
+      n: 1
+      piece: hearth_altar
+    - box:
+      - 672
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 2
+      piece: keepers_forge
+    - box:
+      - 1108
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: keeper_statue
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: flame_glyph
+    - box:
+      - 272
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: obsidian_brazier
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 6
+      piece: coal_pan
+    - box:
+      - 744
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 7
+      piece: ash_urns
+    - box:
+      - 980
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 8
+      piece: keeper_remains
+    file: cs4-ember-props-2a26a53c20e2.png
+    guide_px_per_native_px: 4.1667
+    job: cs4-ember-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 2327a6b3a4dcf15e61d5398e0331119e893386a96f612fa43beb69f57d952091
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - ash_urns
+    - coal_pan
+    - flame_glyph
+    - hearth_altar
+    - keeper_remains
+    - keeper_statue
+    - keepers_forge
+    - obsidian_brazier
+  cs4-frost:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: frozen_pilgrim
+    - box:
+      - 256
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: keepers_stele
+    - box:
+      - 476
+      - 36
+      - 552
+      - 368
+      cells:
+      - 3
+      - 2
+      kind: standing
+      n: 3
+      piece: winter_altar
+    - box:
+      - 1064
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: ice_pillar
+    - box:
+      - 1284
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: frozen_brazier
+    - box:
+      - 36
+      - 440
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: spirit_crystal
+    - box:
+      - 256
+      - 440
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 7
+      piece: crampon_rack
+    - box:
+      - 476
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: ice_post
+    - box:
+      - 696
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 9
+      piece: snow_bank
+    - box:
+      - 916
+      - 440
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 10
+      piece: icicle_curtain
+    file: cs4-frost-2fb2d5283cf7.png
+    guide_px_per_native_px: 3.8333
+    job: cs4-frost
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 104261a64213cd5b5dcaf7856d21b1bb2f6d8bdfe2145745e9fee9e4c4571c96
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - crampon_rack
+    - frozen_brazier
+    - frozen_pilgrim
+    - ice_pillar
+    - ice_post
+    - icicle_curtain
+    - keepers_stele
+    - snow_bank
+    - spirit_crystal
+    - winter_altar
+  cs4-glen-buildings:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 528
+      - 528
+      cells:
+      - 3
+      - 3
+      kind: standing
+      n: 1
+      piece: glen_house_a
+    - box:
+      - 600
+      - 36
+      - 704
+      - 528
+      cells:
+      - 4
+      - 3
+      kind: standing
+      n: 2
+      piece: glen_dojo
+    - box:
+      - 36
+      - 600
+      - 528
+      - 352
+      cells:
+      - 3
+      - 2
+      kind: standing
+      n: 3
+      piece: glen_gate
+    - box:
+      - 600
+      - 600
+      - 528
+      - 352
+      cells:
+      - 3
+      - 2
+      kind: standing
+      n: 4
+      piece: glen_storehouse
+    file: cs4-glen-buildings-7df766114aac.png
+    guide_px_per_native_px: 3.6667
+    job: cs4-glen-buildings
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: a06e3f8f717afba5323390e70b94aa0a67be56a70c81fcda50c1c5cacb8519d6
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - glen_dojo
+    - glen_gate
+    - glen_house_a
+    - glen_storehouse
+  cs4-glen-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 552
+      - 552
+      cells:
+      - 3
+      - 3
+      kind: standing
+      n: 1
+      piece: glen_house_b
+    - box:
+      - 624
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: stone_lantern
+    - box:
+      - 844
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: bamboo_clump
+    - box:
+      - 1064
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: wayside_shrine
+    - box:
+      - 1284
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: training_dummy
+    - box:
+      - 36
+      - 624
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      piece: stepping_stone
+    - box:
+      - 256
+      - 624
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: weapon_rack
+    file: cs4-glen-props-aa50f5d5fa71.png
+    guide_px_per_native_px: 3.8333
+    job: cs4-glen-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 55ac6b08ce79f44a87cd984cb39c42fd833500c10946b00ca732a6483e986f71
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - bamboo_clump
+    - glen_house_b
+    - stepping_stone
+    - stone_lantern
+    - training_dummy
+    - wayside_shrine
+    - weapon_rack
+  cs4-icons:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 600
+      - 400
+      cells:
+      - 3
+      - 2
+      kind: icon
+      n: 1
+      piece: sand_keel
+    - box:
+      - 672
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 2
+      piece: mistwood_gap
+    - box:
+      - 36
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 3
+      piece: ember_shrine
+    - box:
+      - 472
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 4
+      piece: frost_shrine
+    file: cs4-icons-9c661084cdac.png
+    guide_px_per_native_px: 4.1667
+    job: cs4-icons
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 4147321cfaa12bd3db146f3ed2b3a70eeb34efbd060e081c309812968c8e2e9c
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - ember_shrine
+    - frost_shrine
+    - mistwood_gap
+    - sand_keel
+  cs4-keel-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: valve_fore
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: valve_fore
+      piece: valve_aft
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: chute_pouring
+    - box:
+      - 744
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      pair_of: chute_pouring
+      piece: chute_dry
+    - box:
+      - 980
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: ballast_board
+    - box:
+      - 36
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 6
+      piece: bulkhead_burst
+    - box:
+      - 472
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: engineer_slate
+    - box:
+      - 708
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 8
+      piece: porthole_shaft
+    file: cs4-keel-pairs-fb019c42eef5.png
+    guide_px_per_native_px: 4.1667
+    job: cs4-keel-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: cd8c3bdcd03bc0bd2fcd9f6beb05c933c96f519480f7dc05c31c53361728621a
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - ballast_board
+    - bulkhead_burst
+    - chute_dry
+    - chute_pouring
+    - engineer_slate
+    - porthole_shaft
+    - valve_aft
+    - valve_fore
+  cs4-keel-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 528
+      - 528
+      cells:
+      - 3
+      - 3
+      kind: floor
+      n: 1
+      piece: antlion_funnel
+    - box:
+      - 600
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 2
+      piece: boiler_coil
+    - box:
+      - 988
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: keel_rib
+    - box:
+      - 36
+      - 600
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 4
+      piece: deck_cannon
+    - box:
+      - 424
+      - 600
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 5
+      piece: cargo_crates
+    - box:
+      - 636
+      - 600
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 6
+      piece: hammock_row
+    - box:
+      - 1024
+      - 600
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: aeronaut_remains
+    - box:
+      - 36
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 8
+      piece: sand_heap
+    file: cs4-keel-props-2656a39489ec.png
+    guide_px_per_native_px: 3.6667
+    job: cs4-keel-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 2ea300dd49959f320ff9a59e18b9baaa0ad590355bcc1119f2d29a95b863eab0
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - aeronaut_remains
+    - antlion_funnel
+    - boiler_coil
+    - cargo_crates
+    - deck_cannon
+    - hammock_row
+    - keel_rib
+    - sand_heap
+  cs4-mistwood:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: standing_stone
+    - box:
+      - 256
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 2
+      piece: weeping_willow
+    - box:
+      - 660
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: glade_sign
+    - box:
+      - 880
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: wisp_lantern
+    - box:
+      - 1100
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 5
+      piece: fallen_hut
+    - box:
+      - 36
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 6
+      piece: mist_bank
+    - box:
+      - 256
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 7
+      piece: cut_stump
+    - box:
+      - 476
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 8
+      piece: bone_heap
+    - box:
+      - 696
+      - 440
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: hollow_log
+    file: cs4-mistwood-1aedb03b532f.png
+    guide_px_per_native_px: 3.8333
+    job: cs4-mistwood
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: e693fc9e958e709371ff44e8f368693caee9d13353260dc2a8ba0f3662101102
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - bone_heap
+    - cut_stump
+    - fallen_hut
+    - glade_sign
+    - hollow_log
+    - mist_bank
+    - standing_stone
+    - weeping_willow
+    - wisp_lantern
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

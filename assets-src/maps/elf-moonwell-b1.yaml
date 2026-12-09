@@ -187,6 +187,7 @@ canSave: true
 exit: {map: overworld, entrance: elf_moonwell}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, foam: glint, ground2: _, rubble: cs2t_well_cave_rubble}
+noCanoe: true
 inspect:
 - x: 15
   y: 17

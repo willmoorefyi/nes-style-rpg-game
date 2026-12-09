@@ -179,6 +179,7 @@ inspect:
   y: 5
   text: *id010
 exit: {map: overworld, entrance: ert_millrace}
+noCanoe: true
 patches:
 - id: cs28_a_water
   flag: CS28_LOCK_A

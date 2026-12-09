@@ -275,6 +275,7 @@ inspect:
   text: *id018
 exit: {map: elfheim, entrance: elfheim_barrow}
 dark: {lightFlag: CS05_LAMP, radius: 4, radiusUnlit: 1, all: true}
+noCanoe: true
 patches:
 - id: cs05_seam_vault
   flag: CS05_SEAM_VAULT

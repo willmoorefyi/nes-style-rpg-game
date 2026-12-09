@@ -790,6 +790,15 @@ text, or a call the plan left to the builder; the plan's intent is kept.
 | CS-L61 | The Undercroft's banks: each bank one multi-cell mist prop over floor, blocked, with a floor patch on its font's flag (nothing left behind, L22) and a look on every face that says nothing once clear; the font chain is pinned by `cs10_undercroft.test.ts`. The Mire's lanes are tussock causeways, not boardwalks (no prop, the glare, may stand on a bridge cell); four lanes (three in the fen, the temple's hall of eyes with two wall wardens on one blink), each warden at its own phase; `basilisk` is in B4's pool, so no `tableExceptions` entry | Site 10 and 11 sheets |
 | CS-L62 | The four bosses (the boss fork; sims 400 seeds, 3 potions): Gravemaw hp 1,650, attack 29, hits 2 (3); Deep Delver hp 2,950, attack 45, hits 1 (2); Plague Magus hp 2,200, attack 35, hits 2 (3), FIR2 / LIT2 / SLOW / HOLD (its phase line speaks of its claws: a phase cannot change an AI rate); Stonegaze hp 3,400, attack 43, hits 2 (3), glance 0.2, its two cockatrices kept. The monster atlas's extra-page cap rises 25 -> 28 (`MAX_EXTRA_PAGES`; 40 pages, 67 hi-res sheets, GPU worst case 93.0 MB of 128) | D-CS8; balance calls under the standing rule |
 | CS-L63 | Two late fixes from the gates. (1) L20 in play: the fonts' pair changed only in their foot cell, the one the hero's head covers as he turns the tap, so `sites:walk` saw them unchanged; one `cs3b` Drive job (`cs3b-undercroft-font`, the user's ChatGPT via `gdrive_jobs.py`) redrew the pair with the lily spout a third of the way down the niche, so the stream runs through the font's upper cell (1.5 % of it changes, 7.1 % of the foot), recorded in `gen/user_art/cs3/recipe.yaml`; the rest of the undercroft sheet is unchanged. (2) `overworldLayout` OW-2 (every world door a doorway with one open side, act 1's doors excepted): three forest copses (`tree_clump`, no ground written) close the Deepmine door's west and north and the reed gap's west; OW-11 now skips a conditional inspect entry (the site doors' look cells) when it looks for the tomb's text. (3) `--mutate` left the two CANAL_OPEN icon patches uncaught (art only, rock either way): listed `nonLoadBearing` at S10 by `ref`, and the NW-1 ref tests (`worldSpots`, `questSpots`) read patch refs | OW-2, L20 |
+| CS-L64 | CS-4 (FIRE) reach: every FIRE site lies where only the canoe goes (the Cinder lake and its rivers, the Rime Gorge), so every site's band (the world reach mode) is **B5**, the first band whose first stage (S15) owns the canoe; the first floors of sites 12 and 13 keep **B4** treasure. The `sites` world line and its TS twin take a canoe mode for those bands. The design sheets (`~/temp/ff-game/cs4/design/`) are self-approved under the user's ruling of 2026-12-09 | Rule 15, D-CS3 |
+| CS-L65 | The Frost Shrine stands in the Rime Hollow beside the Ice Cavern (the canoe's Rime Gorge), not on the Frost Shore the atlas names: the shore is open to the ship from S10, eight stages before its B5 band. Its icon is at (225, 103) on the Rime Tarn's north shore, its door (226, 104), the arrival on the snow (227, 104) (the first spot sat on rock and failed `pins`; the second placement moved, CS-L72) | Rule 15 |
+| CS-L66 | The Ember Shrine's sluices are mirrored swaps: a wheel sends the vent's lava down one of two channels and the other cools to a walkable black crust (M2 toggle + M6 patches, `cs_fir_common.swap`); B1's sluices A and B open the way on only together, B2's sluice C swaps the hearth moat and the forge channel. The Sand-Keel's valves are the same swap with sand (a hold choked or clear) | Site 12 and 14 sheets |
+| CS-L67 | M5 glare ice (`MapData.slick`, `fieldRulesIce.slideFrom`, new): a step ending on slick carries on in its direction until the next cell blocks or is not slick; the field plays it as a ride (`FieldSites`, since the int-beacon merge a `slide` ride keeping the facing). Each field was searched offline before it was drawn (every stop slides or walks back to the field's entry; B1's long hall takes 3 slides, B2's cross field and altar field 8 moves each); the solver re-proves S1, S2, S2' on the compiled maps | Site 15 sheet; S2 |
+| CS-L68 | The site bosses are numbered by build order (their records' order in `enemies.yaml`), not site order: 141 Keelmaw, 142 Mistfang, 143 Cinderheart, 144 Rime Wyrm (`siteBosses.test.ts`); the bestiary lists 144 | D-CS8 |
+| CS-L69 | Page fit: the hi-res sheets of Cinderheart (on the fire elemental, a floating sheet that cannot be cropped) and the Rime Wyrm (on the white dragon, 12 frames a page) did not fit one 2048 atlas page. Both were rebased: Cinderheart on the **fire gigas** (3.5, `crop: true`; a giant of living flame), the Rime Wyrm on the **wyrm** (2.4, frost blue); the escorts (pyrolisks, winter wolves) and the sims unchanged. `MAX_EXTRA_PAGES` 28 -> 30 (42 pages, 71 hi-res sheets, GPU worst case 93.0 MB of 128). A ramp source may be a colour of any of the base's key poses (sand_worm's #ad8c63 is in its attack, hurt and kneel only) | Site-boss rules; atlas budget |
+| CS-L70 | `MapData.noCanoe` (site maps only, every site map since CS-4, written by `SiteFloor.write_floor`): the solver's party carries the canoe from B5, and the canoe could launch on any River / Lake cell, so it paddled over the keel's sand and the shrine's lava and every valve and sluice "gated nothing" in S4 / S6; `stepMode` now refuses the canoe on such a map (the 33 earlier site maps gain the line, nothing else changes). Also: the glen gate's walk-behind top row overrode its `walk_cells` (now `behind_rows: 0`); the Sand-Keel's icon moved to (217, 230) (a boulder had sealed the dune pocket, `sites`); a look's `onText` / `offText` are lists | Engine; S4 / S6 |
+| CS-L71 | Late fixes from the site tests: a B5 boss chest draws tier 5 widened to tier 4 (the thin tier rule; `siteTreasure` now checks the pool, not the exact tier); only the site's second-last chest is `last` (three floors marked their own last chest); the keepers' two shrines share their tablet, stele and spirit crystal, the glen its mist banks and glowing mushrooms, the keel the bone heap (`site_places.json`); G0's way on and every unmarked mist exit got a mist bank and a cue (L27, L5); a brass plate by the fore valve (keel 2F); the boiler and the west glen house drawn whole (their tops stay solid) and the fallen hut and a stone lantern answer from behind (L16); glare ice counts as a route mechanic for L5. Mistfang hp 4,600 -> 4,800 (90.3 % -> 88.3 % at L20) | L5, L16, L27 |
+| CS-L72 | The Frost Shrine moved off the ice_ring cut: its first icon (220, 102) walled the cut's last cell (220, 103) and its door (221, 103) was the one hollow cell the cut opens into, so in the verifier (a site door is a dead end) GT-40's opened ring led only into the shrine and the row went uncaught in `--mutate`. The ring itself stayed closed in the game. Now the icon (225, 103), the door (226, 104) with the tarn south of it, the arrival (227, 104); the cut, land and every other line unchanged | GT-40; rule 7.2-4 |
 
 ### Site quality checklist (user playtest 2026-12-05)
 
@@ -1138,6 +1147,25 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
   cs08,cs03` OK (cs08's way out slides the chute: 86 steps to the boss, 38 out; cs03 222 / 63); `npm run quest --
   --strict` OK.
 
+### int-cs4 result (integration batch, 2026-12-09)
+
+- Cut from `mainline` at d8abd9a3 (int-beacon), then `cs-4` (9ac0dc0c) merged. `cs-4` already held d8abd9a3, so the
+  merge was clean and its tree equals `cs-4`'s. Nothing had to be fixed. The cutters' `--check` passed (cs1_art_cut,
+  cs2_art_cut, cs2_tex_cut, cs3_art_cut, cs4_art_cut, town_theme_cut). All 89 generator scripts (`world.py` included)
+  were re-run (140 s) and left `assets-src/maps` unchanged, and `world.py --check` passed. The world was not
+  recompiled: `cs-4` compiled it with the merged closure, and the determinism gate below rebuilt it byte-equal.
+- Gates: `build_map.py --check-determinism --changed --base d8abd9a3 overworld` was deterministic (it fell back to the
+  full check because the compiler digest differs; 742 s). `mode7_atlas.py --check-determinism overworld` was
+  deterministic (9 s). `git diff --exit-code assets assets-src/maps` was clean. `npm run build` OK. `npm run test:fast`
+  passed 616 files and 15,729 tests (default workers, 163 s, beside the gen selftest). `npm run quest -- --strict
+  --mutate --jobs 6` OK: 906,272 states; 70 gate rows and 127 elements; 130 jobs on 6 workers, wall 177 s, a cache hit
+  on 414839d0f17c (stored by `cs-4`, same fingerprint); 355 s in all. `--strict --only c --from-reset` OK: 195 reset
+  states, 6,706,774 states searched, 1128 s. `npm run test:full` passed 618 files, 15,761 tests and 2 skipped, a cache
+  hit on 414839d0f17c (audit 188 s), 534 s at 2 workers. `npm run sites`: 16 sites, 0 failing. `npm run sites:walk`:
+  16 sites, 0 failing (2573 s, its own server on 5199 with a scratch vite cache, beside the other gates).
+  `npm run sites:pairs`: 162 flag-driven props, 0 missing art. `npm run travel`: 80 rows, all in window.
+  `grind-fit --check` OK. `gen/selftest.py` ALL PASSED (1663 s).
+
 ### int-beacon result (integration batch, 2026-12-09)
 
 - Cut from `mainline` at 8afb2ac1 (castles), then `beacon-2x3` merged (the 2x3 beacon tower, the tower 3F light pool,
@@ -1238,6 +1266,71 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
   at the default workers passed every test but tripped the guard on `questLate.test.ts`, 98.9 s of collect beside the
   world tier: load); `npm run sites` 12 sites, 0 failing; `npm run sites:walk` 12 sites, 0 failing (30 min);
   `npm run travel` 80 rows in window; `grind-fit --check` OK; `gen/selftest.py` ALL PASSED (24 min).
+
+### CS-4 result (branch `cs-4`, FIRE sites 12-15)
+
+- Built from the design sheets `~/temp/ff-game/cs4/design/` (self-approved under the user's ruling of 2026-12-09,
+  CS-L64): 9 maps, 34 chests (the Sand-Keel 9 on 3 decks, the Mistwood and the Shadow Glen 8, the Ember Shrine 9 on 2
+  floors, the Frost Shrine 8 on 2), four world doors, every one in canoe country (band B5, CS-L64): the Sand-Keel's
+  hatch (icon (217, 230), door (219, 231), spot `fir_s_sandkeel`), the Mistwood's path (179, 218), `fir_s_mistwood`), the Ember
+  Shrine's lintel (201, 201), `fir_s_ember`) and the Frost Shrine's ice portal on the Rime Tarn's shore (226, 104),
+  `fir_s_frost`, CS-L65, CS-L72). Each door has one open side and a look cell beside it; each site has a Crescent clue
+  (`old_scholar`, `reader`, `night_watcher`, `student_b`). Mechanics: M2 toggles with M6 patches (the keel's sand
+  valves, the shrine's lava sluices, CS-L66), M8 lost woods (the Mistwood's stump, stone, willow, bones), the new M5
+  glare ice (`MapData.slick`, CS-L67) and `MapData.noCanoe` on every site map (CS-L70). Bosses 141-144 (CS-L68,
+  CS-L69); the review sheet `~/temp/ff-game/cs4/boss_look/`.
+- Art: 14 Drive jobs, all first pass, none sent back: the textures `cs4-tex-keel`, `-mistwood`, `-glen`, `-ember`,
+  `-frost` and the prop sheets `cs4-icons`, `-keel-pairs`, `-keel-props`, `-mistwood`, `-glen-buildings`,
+  `-glen-props`, `-ember-pairs`, `-ember-props`, `-frost`; cut by `cs4_art_cut.py` and `cs2_tex_cut.py --pack cs4`
+  (both `--check` byte for byte).
+- Bosses (400 seeds, a typical party at the boss level, 3 potions): 141 Keelmaw (sand_worm, 2.4, 234 px over 194;
+  escorts scorpions 138 px) L21, hp 5,200, 89.3 %; 142 Mistfang (weretiger, 2.95, 207 over 175; werewolves 183) L20, hp 4,800,
+  88.3 %; 143 Cinderheart (fire_gigas, 3.5 cropped, 427 over 366; pyrolisks 148) L23, hp 6,500, 88.8 %; 144 Rime Wyrm
+  (wyrm, 2.4, 234 over 196; winter wolves 155) L24, hp 6,200, 89.5 %. Escorts unchanged.
+- `npm run sites`: all 16 OK (cs12 14,534, cs13 2,606, cs14 5,838, cs15 1,096 states; the 12 earlier sites unchanged). `npm run sites:walk`: all 16 OK (cs12 174 steps in, 3 valves, 106 out, 209 s; cs13 80 steps in through the lost woods, 41 out, 139 s; cs14 86 steps in, 3 sluices, 72 out, 141 s; cs15 75 steps in over the ice, 79 out, 134 s after CS-L72's move; save / load at the boss and EXIT in each). `sites:pairs` 162 props, 0 missing.
+- World: `world.py` all OK; `sites: OK (16 sites, 14 world doors, 24 icons; no component split)`; land and every cut
+  unchanged; the changed chunks all FIRE's (`--owned-chunks fire`).
+- Gates on the merged tree (mainline d8abd9a3 merged in): `world.py` OK; the world full-compiled twice
+  (the keel icon's `alpha_min` changed only collision; CS-L72's move changed 2 chunks and the Mode 7 atlas); `build_map.py --check-determinism --changed --base mainline
+  overworld` deterministic (fell back to the full check: the compiler digest differs), `mode7_atlas.py
+  --check-determinism overworld` deterministic; every layout script re-run leaves `git diff --exit-code assets
+  assets-src/maps` clean; `npm run build` OK; `npm run test:fast` (2 workers) 616 files, 15,729 tests passed;
+  `npm run quest -- --strict` OK, proof (c) 906,272 states (899,924 at CS-3; the four FIRE
+  doors and their reach); `--strict --mutate --jobs 4` OK (70 gate rows, 127 elements; 130 jobs on 4 workers,
+  wall 2,490 s, cache stored 414839d0f17c; the first run left GT-40 uncaught, fixed by CS-L72); `npm run travel` 80 rows in window; `grind-fit --check` OK; `gen/selftest.py` ALL PASSED;
+  `cs4_art_cut.py`, `cs3_art_cut.py`, `cs2_art_cut.py`, `cs2_tex_cut.py --check` (cs2, cs3, cs4) OK.
+- The merge of mainline (d8abd9a3, int-beacon): one conflict in `FieldSites.ts` (the ride state: mainline's
+  `line: MapConveyor` with `slide` rides, CS-4's ice slides as a `slide` ride keeping the facing); the lighthouse and
+  Gloam sources and the world taken from mainline, then regenerated and recompiled. Fixes after it: the glen's stone
+  lantern stood on the pond (`water.test`), moved to the bank; the keel icon's top-right cell (art share 0.066) left
+  the hatch two open sides (OW-2), now blocked by `alpha_min: 0.05`; `gates_sites.py` and `site_floor.py` brought
+  back under 250 lines (`gates_sites_canoe.py` split out)
+
+### CS-4 site quality checklist (Q1-Q10, L1-L29)
+
+| Rule | cs12 The Sand-Keel | cs13 The Mistwood | cs14 The Ember Shrine | cs15 The Frost Shrine |
+|------|------|------|------|------|
+| Q1 / L11 / L22 | pass: a cleared hold is drawn sand-free deck; no wall opening | pass: no opening; every way on is a path between trees | pass: a cooled channel is drawn black crust | pass: no opening; the ice is drawn glare ice |
+| Q2 / L4 / L20 | pass: valves open / shut, holds choked / clear (`sites:pairs` 0 missing of 162) | n/a (no flag-driven prop; the lights' brazier has its pair) | pass: wheels, channels running / cooled, the hearth moat | pass: the stopping posts are fixed props (no flag) |
+| Q3 / L5 | pass: `old_scholar` in Crescent, the hatch's look; a ballast board and a brass plate by the fore valve | pass: `reader` (the order), the path's look; a look on every unmarked exit | pass: `night_watcher`, the lintel's look; the flame glyphs by the channels | pass: `student_b` (the posts), the portal's look; the keepers' tablet by the first field |
+| Q4 / L3 | pass: S6 holds every valve both ways | pass: the wrong exits loop back (M8); the glen only by the order | pass: S6 holds sluices A, B and C; B1's way on needs both A and B | pass: ice is a hazard, not a gate; S1 / S2 / S2' re-proved on the slides (CS-L67) |
+| Q5 / L2 | pass: 141 Keelmaw with two scorpions | pass: 142 Mistfang with two werewolves | pass: 143 Cinderheart with two pyrolisks | pass: 144 Rime Wyrm with two winter wolves |
+| Q6 / L10 / L19 | pass: `keel` (pack set) | pass: `mistwood`, `glen` | pass: `ember` | pass: `frost` |
+| Q7 / L1 / L16 | pass: valves, holds, crates, the bone heap answer; the boiler drawn whole | pass: stumps, stones, willow, bones, the hut, the lantern answer from behind | pass: wheels, stele, glyphs, braziers answer | pass: posts, tablet, crystals answer |
+| Q8 | pass: the aeronaut's goggles and log, the ZEPHYR plate, the child's sandal | pass: the woodcutter's hut and sign, the dojo's two ninjas | pass: the fire-keeper's tablet ("I fed the fire forty years"), the flame glyphs | pass: the frozen pilgrims and their notes, the rusted crampons |
+| Q9 / L8 | pass: `sites:walk` from the hatch, 3 valves, boss, out; EXIT, save, load | pass: from the path, the lost woods by the order, boss, out | pass: from the lintel, 3 sluices, boss, out | pass: from the portal, the slides, boss, out |
+| Q10 / L2 | open for the user: sand ochre, 234 px over 138 px scorpions | open for the user: mist grey-violet, 207 px over 183 px werewolves | open for the user: ember red, 427 px over 148 px pyrolisks | open for the user: frost blue, 234 px over 155 px winter wolves |
+| L6 / L7 | the pack brief and the sheets came first | as cs12 | as cs12 | as cs12 |
+| L9 | sim | sim | sim | sim |
+| L12 | the playtest runs on `cs-4` | | | |
+| L13 | no secret door | no secret door | no secret door | no secret door |
+| L14 / L15 | pass (`siteCraft`) | pass | pass | pass |
+| L17 / L18 / L23 / L24 / L25 | pass (`siteCraft2` `wallFaults`) | pass | pass | pass |
+| L21 | pass | pass | pass | pass |
+| L26 | no sequence | the lost-woods order is told, not a plate sequence | no sequence | no sequence |
+| L27 | pass: stairs and ladders only | pass: every exit drawn as a path, mist banks at the loops | pass: stairs only | pass: the slides are drawn ice, stairs only |
+| L28 | n/a (sand, no water) | pass: the glen pond shimmers (the lantern moved off it) | pass: the lava's `water` rows | pass: n/a (ice, not water) |
+| L29 | pass: L21 (B5) | pass: L20, the nearest to Crescent | pass: L23 by Gurgu | pass: L24 by the Ice Cavern |
 
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 

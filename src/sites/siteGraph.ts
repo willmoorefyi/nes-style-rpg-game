@@ -13,6 +13,7 @@
 import { fieldStep, type FieldState } from '../systems/fieldRules.js';
 import { inspectOutcome, sequenceStep } from '../systems/fieldRulesSites.js';
 import { rideAt } from '../systems/fieldRulesRails.js';
+import { slideFrom } from '../systems/fieldRulesIce.js';
 import { SITE_FLAG } from '../core/GameFlags.js';
 import type { MapData, MapTransition, SiteData } from '../types/index.js';
 
@@ -108,8 +109,12 @@ export class SiteGraph {
       // CS-3 (M5): a step onto a parked cart rides its line to the end (a transition on it ends the ride there)
       const ride = r0.transition ? null : rideAt(map, to, new Set([...this.input.flags, ...flags]));
       const rode = ride && !this.input.noLines?.has(ride.line.id) ? ride : null;
-      const end = rode ? rode.cells[rode.cells.length - 1] : to;
-      const r = rode ? { ...r0, transition: rode.transition, encounter: undefined } : r0;
+      // CS-4 (M5 ice): a step onto glare ice slides on to its stop (a transition on the way ends it there)
+      const slid = r0.transition || rode || !map.slick?.length ? null
+        : slideFrom(map, s, to, { ...fs, flags: new Set([...this.input.flags, ...flags]) });
+      const moved = rode ?? slid;
+      const end = moved ? moved.cells[moved.cells.length - 1] : to;
+      const r = moved ? { ...r0, transition: moved.transition, encounter: undefined } : r0;
       if (rode) this.reached.add(`line:${rode.line.id}`);
       if (r.transition) {
         const a = arrival(this.input.maps, r.transition);

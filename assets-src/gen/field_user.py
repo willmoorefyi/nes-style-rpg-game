@@ -205,6 +205,9 @@ def user_check(meta: dict) -> str | None:
     if meta.get("tool") == "assets-src/gen/cs3_art_cut.py":   # pass CS-3: the EARTH pack (renders, code-made pieces)
         from gen import cs3_art_cut as CS3
         return CS3.check(meta)
+    if meta.get("tool") == "assets-src/gen/cs4_art_cut.py":   # pass CS-4: the FIRE pack (renders only)
+        from gen import cs4_art_cut as CS4
+        return CS4.check(meta)
     if meta.get("tool") == "assets-src/gen/cs2_tex_cut.py":   # CS-2 fix, CS-3: the matched texture sets (both packs)
         from gen import cs2_tex_cut as CT
         return CT.check(meta)

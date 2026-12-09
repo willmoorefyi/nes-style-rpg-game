@@ -230,6 +230,7 @@ conveyors:
   - [47, 11]
   - [47, 10]
   ride: cart
+noCanoe: true
 patches:
 - id: cs09_charges_taken
   flag: CS09_CHARGES

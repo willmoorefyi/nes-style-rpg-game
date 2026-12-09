@@ -133,6 +133,7 @@ edge_blend:
     warm: [248, 236, 200]
     steps: 6
   rubble: cs2t_tower_rubble
+noCanoe: true
 inspect:
 - x: 17
   y: 14

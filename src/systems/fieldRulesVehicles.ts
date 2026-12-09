@@ -52,6 +52,8 @@ export interface CellReader {
   gate(c: Cell): boolean;
   /** The cell holds a transition. */
   transition(c: Cell): boolean;
+  /** CS-L70: the map refuses the canoe (MapData.noCanoe, every site map). */
+  noCanoe?: boolean;
 }
 
 /** What a step reads of the party: its mode, held items and the parked vehicles. */
@@ -82,7 +84,7 @@ export function stepMode(r: CellReader, party: VehicleParty, from: Cell, to: Cel
       const parked = parkedAt(r, party, to);
       if (parked && vehicleTerrainAllows(parked.type, t)) return parked.type;
       if (r.walkable(t)) return 'walking';
-      return party.items.has('canoe') && vehicleTerrainAllows('canoe', t) ? 'canoe' : null;
+      return party.items.has('canoe') && !r.noCanoe && vehicleTerrainAllows('canoe', t) ? 'canoe' : null;
     }
     case 'canoe':
       if (vehicleTerrainAllows('canoe', t)) return 'canoe';

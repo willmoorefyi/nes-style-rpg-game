@@ -785,6 +785,7 @@ conveyors:
   keepFacing: true
   back: true
   text: [The chute is too steep and slick to climb.]
+noCanoe: true
 inspect:
 - x: 10
   y: 7

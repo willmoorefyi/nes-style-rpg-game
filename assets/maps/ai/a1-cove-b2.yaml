@@ -107,6 +107,7 @@ inspect:
   y: 23
   text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 exit: {map: overworld, entrance: a1_cove}
+noCanoe: true
 ambient:
 - kind: flame
   x: 14

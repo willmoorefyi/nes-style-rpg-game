@@ -87,6 +87,7 @@ inspect:
   y: 9
   text: *id001
 exit: {map: overworld, entrance: a1_lighthouse}
+noCanoe: true
 ambient:
 - kind: flame
   x: 12

@@ -157,6 +157,7 @@ canSave: true
 exit: {map: overworld, entrance: ert_deepmine}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, ground2: _, rubble: cs3t_mine_rubble}
+noCanoe: true
 inspect:
 - x: 24
   y: 15

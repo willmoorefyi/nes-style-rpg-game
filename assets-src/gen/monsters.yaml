@@ -1767,6 +1767,10 @@
   face: its charred face with glowing orange eyes inside the flaming hair is readable
   extra_negative: furs, a tree club, ice, a cape, a sword, an anvil, flames outside the body, sparks
   seeds: [1234]
+  variants:
+    # Cinderheart (143, pass CS-4 site boss; CS-L69: on the Fire Gigas, the fire elemental floats and its sheet cannot be cut to one page at 3.5): the flame to white gold, the molten skin to crimson, the charred skin to obsidian
+    - id: cinderheart
+      map: {"#ffa539": "#ffffef", "#ef7b21": "#fff79c", "#d65a21": "#ffde63", "#9c5239": "#9c1829", "#5a3129": "#630818", "#310808": "#310010", "#292931": "#211821", "#4a4242": "#392931", "#5a5a5a": "#4a3139", "#947b7b": "#9c7373"}
 # ── pass R, batch C (docs/ROSTER_PLAN.md 3.2, records 068-101). Batch-B lessons built in (ROSTER_LOG batch B status):
 # "the whole creature ... in the middle of its own cell with empty space on both sides" (the cutter splits the raw at
 # fixed thirds), props held close to the body or ending on the ground in front, quadrupeds with "no leap, no rearing
@@ -1988,6 +1992,10 @@
   face: its horned dragon head with gold eyes is readable
   extra_negative: wings, hind legs, fire breath, a hood, green scales, a rider
   seeds: [1234]
+  variants:
+    # Rime Wyrm (144, pass CS-4 site boss; CS-L69: on the Wyrm, the white dragon's 238-px sheet cannot be cut to one page at 2.4): the bronze scales to frost blue and rime white
+    - id: rime_wyrm
+      map: {"#312118": "#102142", "#523131": "#18315a", "#5a3931": "#213963", "#6b4231": "#294a73", "#7b4a39": "#315a84", "#7b524a": "#39638c", "#8c5a39": "#426b94", "#946b52": "#4a7b9c", "#9c6b42": "#5a8cad", "#ad734a": "#6b94bd", "#ad7b5a": "#7ba5c6", "#c68c5a": "#94bdde", "#c69c73": "#a5cee7", "#e7ce9c": "#def7ff"}
 - id: manticore
   # "Manticore" (080): lion, bat wings, a bearded face, scorpion tail
   size: large
@@ -2080,6 +2088,10 @@
   face: its tiger face with green eyes and fangs is readable
   extra_negative: a robe, a weapon, trousers, a shirt, wolf head, four legs, a cape
   seeds: [1234]
+  variants:
+    # Mistfang (142, pass CS-4 site boss): the orange fur to smoke grey, the dark stripes to pale mist
+    - id: mistfang
+      map: {"#e78439": "#a5a5ad", "#c67339": "#8c8c94", "#9c5231": "#6b6b7b", "#6b3929": "#4a4a5a", "#391821": "#b5c6de"}
 - id: sand_worm
   # "Sand Worm" (085): an ochre worm bursting from a sand mound (the mound is part of its body, plan 4.3)
   size: large
@@ -2097,6 +2109,10 @@
   face: no eyes; the four-part toothed jaw is the readable feature
   extra_negative: eyes, a face, legs, pink skin, purple skin, lava, a separate rock, flying sand
   seeds: [1234]
+  variants:
+    # Keelmaw (141, pass CS-4 site boss): the ochre body to a pale bone antlion shell, the maw to dark rust
+    - id: keelmaw
+      map: {"#634221": "#5a5242", "#7b5221": "#736b5a", "#946b29": "#8c8473", "#ad8429": "#a59c8c", "#bd8c29": "#b5ad9c", "#c69431": "#c6bda5", "#d6ad39": "#d6cebd", "#d6b539": "#dedece", "#e7c67b": "#e7e7d6", "#f7e794": "#f7f7ef", "#ad8c63": "#948c7b", "#ffc6c6": "#c66b4a", "#4a2918": "#522108"}
 - id: minotaur_zombie
   # "Minotaur Zombie" (086): a rotting minotaur (distinct from the minotaur)
   size: large

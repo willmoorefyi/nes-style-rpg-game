@@ -5124,3 +5124,177 @@
   items: { potion: 8, soft: 3, antidote: 3 }
   gold: 3000
   enemies: []
+# CS-4 (FIRE, sites 12-15; docs/CLASSIC_SITES_PLAN.md "CS-4 result"): each boss fight at its boss level, the stage kit
+- id: cs_12_fight
+  name: CS-4 site 12 - Keelmaw and two scorpions (battle, L21)
+  party: &cs4_l21_party
+    - { class: warrior, name: WAR, level: 21, equipment: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 21, equipment: [dragon_sword, gold_armlet, buckler, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 21, equipment: [mythril_hammer, silver_armlet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 21, equipment: [power_staff, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [keelmaw, scorpion, scorpion]
+  background: assets/backgrounds/desert.webp
+- id: cs_13_fight
+  name: CS-4 site 13 - Mistfang and two werewolves (battle, L20)
+  party: &cs4_l20_party
+    - { class: warrior, name: WAR, level: 20, equipment: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 20, equipment: [dragon_sword, gold_armlet, buckler, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 20, equipment: [mythril_hammer, silver_armlet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 20, equipment: [power_staff, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [mistfang, werewolf, werewolf]
+  background: assets/backgrounds/forest.webp
+- id: cs_14_fight
+  name: CS-4 site 14 - Cinderheart and two pyrolisks (battle, L23)
+  party: &cs4_l23_party
+    - { class: warrior, name: WAR, level: 23, equipment: [sun_blade, mythril_armor, flame_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 23, equipment: [dragon_sword, gold_armlet, buckler, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 23, equipment: [mythril_hammer, silver_armlet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 23, equipment: [power_staff, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [cinderheart, pyrolisk, pyrolisk]
+  background: assets/backgrounds/magma_temple.webp
+- id: cs_15_fight
+  name: CS-4 site 15 - the Rime Wyrm and two winter wolves (battle, L24)
+  party: &cs4_l24_party
+    - { class: warrior, name: WAR, level: 24, equipment: [ice_brand, mythril_armor, ice_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 24, equipment: [dragon_sword, gold_armlet, buckler, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 24, equipment: [mythril_hammer, silver_armlet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 24, equipment: [power_staff, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [rime_wyrm, winter_wolf, winter_wolf]
+  background: assets/backgrounds/ice_cave.webp
+# CS-4 field starts: each site's door with no site flag set (the canoe given), a party of its boss level
+- id: cs_12_sandkeel
+  name: "CS-4 site 12 - the Sand Keel (the buried hull in the dunes south of Crescent)"
+  mode: field
+  map: overworld
+  spot: fir_s_sandkeel
+  flags: &cs4_fire_flags [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN]
+  party: *cs4_l21_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_12_boss
+  name: "CS-4 site 12 - before Keelmaw (the keel hold, valve D open, above the arch)"
+  mode: field
+  map: fir-sand-keel-3
+  spawn: [21, 24]
+  facing: down
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, CS12_VALVE_D]
+  party: *cs4_l21_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_13_mistwood
+  name: "CS-4 site 13 - the Mistwood (the grove on the Cinder Wall's east foot)"
+  mode: field
+  map: overworld
+  spot: fir_s_mistwood
+  flags: *cs4_fire_flags
+  party: *cs4_l20_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_13_lost
+  name: "CS-4 site 13 - the first glade (the stump marks the true way east)"
+  mode: field
+  map: fir-mistwood
+  spawn: [9, 40]
+  facing: up
+  flags: *cs4_fire_flags
+  party: *cs4_l20_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_13_glen
+  name: "CS-4 site 13 - the Shadow Glen (the hidden village, from the Mistwood's north path)"
+  mode: field
+  map: fir-shadow-glen
+  spawn: [21, 31]
+  facing: up
+  flags: *cs4_fire_flags
+  party: *cs4_l20_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_13_boss
+  name: "CS-4 site 13 - before Mistfang (the foot of the dojo's stair)"
+  mode: field
+  map: fir-shadow-glen
+  spawn: [21, 15]
+  facing: up
+  flags: *cs4_fire_flags
+  party: *cs4_l20_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_14_ember
+  name: "CS-4 site 14 - the Ember Shrine (the door in the Cinder Wall above the gorge)"
+  mode: field
+  map: overworld
+  spot: fir_s_ember
+  flags: *cs4_fire_flags
+  party: *cs4_l23_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs0_sluice
+  name: "CS-4 M2+M6 - sluice A (the Ember Shrine's entrance hall, by the wheel)"
+  mode: field
+  map: fir-ember-shrine-b1
+  spawn: [25, 32]
+  facing: up
+  flags: *cs4_fire_flags
+  party: *cs4_l23_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_14_boss
+  name: "CS-4 site 14 - before Cinderheart (the moat crusted by sluice C, at the causeway)"
+  mode: field
+  map: fir-ember-shrine-b2
+  spawn: [23, 21]
+  facing: right
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, CS14_SLUICE_A, CS14_SLUICE_B, CS14_SLUICE_C]
+  party: *cs4_l23_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_15_frost
+  name: "CS-4 site 15 - the Frost Shrine (the glacier door in the Rime Hollow)"
+  mode: field
+  map: overworld
+  spot: fir_s_frost
+  flags: *cs4_fire_flags
+  party: *cs4_l24_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs0_ice
+  name: "CS-4 M5 - sliding ice (the Frost Shrine B1's first field, at its snow edge)"
+  mode: field
+  map: fir-frost-shrine-b1
+  spawn: [26, 33]
+  facing: up
+  flags: *cs4_fire_flags
+  party: *cs4_l24_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_15_boss
+  name: "CS-4 site 15 - before the Rime Wyrm (on the ice below the dais's gap)"
+  mode: field
+  map: fir-frost-shrine-b2
+  spawn: [34, 13]
+  facing: up
+  flags: *cs4_fire_flags
+  party: *cs4_l24_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []

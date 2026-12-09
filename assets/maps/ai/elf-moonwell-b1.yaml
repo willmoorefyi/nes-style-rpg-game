@@ -113,6 +113,7 @@ inspect:
   y: 22
   text: *id001
 exit: {map: overworld, entrance: elf_moonwell}
+noCanoe: true
 ambient:
 - kind: flame
   x: 12

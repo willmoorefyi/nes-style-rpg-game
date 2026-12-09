@@ -289,6 +289,95 @@ sites:
       - {map: melmond, npc: melmond_giant_hint, says: "stiff as statues"}
       - {map: overworld, near: ert_s_mire, says: "a closed eye"}
     tableExceptions: []
+  - id: cs12
+    number: 12
+    name: The Sand-Keel
+    region: fire
+    band: B5
+    maps:
+      - {id: fir-sand-keel-1, band: B4, place: keel}
+      - {id: fir-sand-keel-2, band: B4, place: keel}
+      - {id: fir-sand-keel-3, band: B5, place: keel}
+    doors:
+      - {kind: world, map: overworld, entrance: fir_sandkeel, spot: fir_s_sandkeel, target: fir-sand-keel-1,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 21
+    boss: CS12_BOSS
+    chests: 9
+    anchors: [cs12_anchor_aeronaut]
+    clues:
+      - {map: crescent, npc: old_scholar, from: [CANOE_GIVEN], says: "Fill one hold, the other empties"}
+      - {map: overworld, near: fir_s_sandkeel, says: "gilded windows"}
+    tableExceptions: []
+  - id: cs13
+    number: 13
+    name: The Mistwood
+    region: fire
+    band: B5
+    maps:
+      - {id: fir-mistwood, band: B4, place: mistwood}
+      - {id: fir-shadow-glen, band: B5, place: glen}
+    doors:
+      - {kind: world, map: overworld, entrance: fir_mistwood, spot: fir_s_mistwood, target: fir-mistwood,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 20
+    boss: CS13_BOSS
+    chests: 8
+    anchors: [cs13_anchor_dancer, cs13_anchor_ninja_guild]
+    clues:
+      - {map: crescent, npc: reader, from: [CANOE_GIVEN], says: "stump, then stone, then willow, then bones"}
+      - {map: overworld, near: fir_s_mistwood, says: "a stump, a stone, a willow"}
+    tableExceptions: []
+  - id: cs14
+    number: 14
+    name: The Ember Shrine
+    region: fire
+    band: B5
+    maps:
+      - {id: fir-ember-shrine-b1, band: B5, place: ember}
+      - {id: fir-ember-shrine-b2, band: B5, place: ember}
+    doors:
+      - {kind: world, map: overworld, entrance: fir_ember, spot: fir_s_ember, target: fir-ember-shrine-b1,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 23
+    boss: CS14_BOSS
+    chests: 9
+    anchors: [cs14_anchor_summoner, cs14_anchor_shaman]
+    clues:
+      - {map: crescent, npc: night_watcher, from: [CANOE_GIVEN], says: "Shut one channel, the other runs"}
+      - {map: overworld, near: fir_s_ember, says: "a flame carved on its lintel"}
+    tableExceptions: []
+  - id: cs15
+    number: 15
+    name: The Frost Shrine
+    region: fire
+    band: B5
+    maps:
+      - {id: fir-frost-shrine-b1, band: B5, place: frost}
+      - {id: fir-frost-shrine-b2, band: B5, place: frost}
+    doors:
+      - {kind: world, map: overworld, entrance: fir_frost, spot: fir_s_frost, target: fir-frost-shrine-b1,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 24
+    boss: CS15_BOSS
+    chests: 8
+    anchors: [cs15_anchor_summoner]
+    clues:
+      - {map: crescent, npc: student_b, from: [CANOE_GIVEN], says: "set stone posts where a walker should stop"}
+      - {map: overworld, near: fir_s_frost, says: "An ice portal"}
+    tableExceptions: []
   - id: cs28
     number: 28
     name: Nerrick's Millrace

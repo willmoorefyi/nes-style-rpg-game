@@ -19,6 +19,8 @@ const HERO_NPC_ALLOWLIST: Record<string, string> = {
   'past-temple-4:past_hollow_seraph': 'a boss stand-in (the Hollow Seraph speaks before its fight)',
   'sky-castle-5f:hollow_seraph': 'a boss stand-in (the Hollow Seraph, sky castle)',
   'past-temple-5:past_death_eye': 'a boss stand-in (the Death Eye) before its fight',
+  'fir-shadow-glen:cs13_ninja_west': "a ninja of the Shadow Glen's guild (CS-4, site 13): really a ninja",
+  'fir-shadow-glen:cs13_ninja_east': "a ninja of the Shadow Glen's guild (CS-4, site 13): really a ninja",
 };
 
 function users(dir: string): string[] {

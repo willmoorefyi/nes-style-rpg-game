@@ -111,7 +111,9 @@ describe('the site chests (plan 5, 6)', () => {
           expect(npc.chestItem, `${npc.id}`).toBe(d.item);
           expect(barred.has(npc.chestItem!)).toBe(false);
         }
-        if (isBoss) expect(gearTier(npc.chestItem!)).toBe(Math.min(SITES.bands![band].gearCap + 1, 7));
+        // the boss tier, widened to the tier below where it is thin (B5's tier 5: CS-L71)
+        if (isBoss) expect(tierPool(Math.min(SITES.bands![band].gearCap + 1, 7))).toContain(npc.chestItem!);
+        if (isBoss) expect(gearTier(npc.chestItem!)!).toBeGreaterThanOrEqual(SITES.bands![band].gearCap);
       });
       expect(lastId).toBeGreaterThan(0);
     });

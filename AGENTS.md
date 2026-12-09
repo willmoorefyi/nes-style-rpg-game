@@ -862,7 +862,11 @@ end-of-pass findings report.
   (`BakedMapRenderer`, `PATCH_FADE_MS`). The solver rides the lines; S6 treats a flagged line as a gate and fails a
   line whose far end is reached without riding it unless some state then has no way out (`linesNeeded`, a return line
   `back` excepted; the Gloam's chute is the gallery's only way off); the compiler's
-  reachability follows rides (`map_graph.RIDES`). Later waves add their mechanics at their start (D-CS7).
+  reachability follows rides (`map_graph.RIDES`). CS-4: M5 glare ice (`MapData.slick: [x0, y0, x1, y1][]`, the pure
+  `fieldRulesIce.slideFrom`: a step ending on slick carries on in its direction until the next cell blocks or is not
+  slick; `FieldSites` plays it as a `slide` ride keeping the facing; the solver follows it) and `MapData.noCanoe`
+  (every site map, written by `SiteFloor.write_floor`: `stepMode` refuses the canoe there, so lava and sand channels
+  stay gates for a canoe-owning party; CS-L70). Later waves add their mechanics at their start (D-CS7).
 - **Verifier scope (plan 4).** `src/progression/questSites.ts` loads sites.yaml (in the mutation-cache fingerprint);
   `buildQuestWorld` leaves the site maps out of `QuestWorld.maps` (they are `siteMaps`), so a door into one is a dead
   end. Each `worldElements` entry is a `CS-W` row (questMutateRows.ts, inverted polarity: forced on, a new failure
@@ -887,7 +891,11 @@ end-of-pass findings report.
   the world doors `earth/world_sites_cs.py` (their spots added after the compose, `LATE_SPOTS`: a composer spot is a
   kept cell that would shave the Duergar range's flank); Melmond's two hatches `earth/town_melmond_undercroft.py`. The
   `sites` line walks through the Giant's Tunnel between its mouths (`gates_sites.PASSES`) and reaches a canal-era
-  band's doors with the canal cut (`canal_bands`); Elfheim's barrow mound `elf/town_elfheim_barrow.py`; the Elfheim clue lines `town_elfheim_people.CS_CLUES`.
+  band's doors with the canal cut (`canal_bands`) and a canoe band's doors by canoe (CS-L64). FIRE (CS-4):
+  `fire/keel_1.py` .. `keel_3.py`, `mistwood.py`, `shadow_glen.py`, `ember_b1.py`, `ember_b2.py`, `frost_b1.py`,
+  `frost_b2.py` (+ `frost_common.py`: the ice fields), shared `fire/cs_fir_common.py` (`swap`: an M2 toggle with its
+  M6 patch pair and its OFF / ON props; `plan`: a room from an ASCII plan); the world doors `fire/world_sites_cs.py`;
+  Crescent's clue lines `fire/town_crescent_people.py`. Elfheim's barrow mound `elf/town_elfheim_barrow.py`; the Elfheim clue lines `town_elfheim_people.CS_CLUES`.
   The `sites` line reaches a ship band's doors by sea from Pravoka's dock (CS-L39). World checks: `world.py`'s `sites` and `sites_basins` lines (`worldgen/gates_sites.py`,
   `selftest_sites.py`), TS twin `tests/data/siteWorld.test.ts`. Other tests: `tests/data/sites.test.ts`,
   `siteTreasure.test.ts`, `siteFlagsItems.test.ts`, `siteTables.test.ts`, `worldPatchBeacon.test.ts`.
@@ -974,13 +982,17 @@ end-of-pass findings report.
   5-8): 10 maps, 29 chests, 3 world doors and 1 town door, bosses 133-136; land unchanged; the plan's "CS-2 result".
   CS-3 (EARTH, sites 9, 10, 11, 28): 11 maps, 36 chests, 3 world doors (two boarded until CANAL_OPEN, their icons a
   patch pair) and 2 town doors, bosses 137-140; land unchanged; the plan's "CS-3 result".
+  CS-4 (FIRE, sites 12-15): 9 maps, 34 chests, 4 world doors (all canoe country, band B5), bosses 141-144; land
+  unchanged; the plan's "CS-4 result".
 - Previews (`?mute=1&scenario=...`): `cs0_gold`, `cs0_lever`, `cs0_stones`, `cs0_maze`; `cs_01_crypt`, `cs_01_boss`,
   `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`;
   CS-2: `cs0_dark`, `cs0_moonstones`, `cs_05_barrow`, `cs_05_boss`, `cs_06_moonwell`, `cs_06_boss`, `cs_07_webwood`,
   `cs_07_web`, `cs_07_boss`, `cs_08_gloam`, `cs_08_rim`, `cs_08_chute`, `cs_08_boss` and the battles `cs_05_fight` .. `cs_08_fight`;
   CS-3: `cs0_rails`, `cs0_water`, `cs_09_deepmine`, `cs_09_points`, `cs_09_boss`, `cs_10_undercroft`, `cs_10_boss`,
   `cs_11_mire`, `cs_11_lane`, `cs_11_boss`, `cs_28_millrace`, `cs_28_boss` and the battles `cs_09_fight`,
-  `cs_10_fight`, `cs_11_fight`, `cs_28_fight`.
+  `cs_10_fight`, `cs_11_fight`, `cs_28_fight`; CS-4: `cs0_ice`, `cs0_sluice`, `cs_12_sandkeel`, `cs_12_boss`,
+  `cs_13_mistwood`, `cs_13_lost`, `cs_13_glen`, `cs_13_boss`, `cs_14_ember`, `cs_14_boss`, `cs_15_frost`, `cs_15_boss`
+  and the battles `cs_12_fight` .. `cs_15_fight`.
 
 ### Town themes (AR-W2)
 

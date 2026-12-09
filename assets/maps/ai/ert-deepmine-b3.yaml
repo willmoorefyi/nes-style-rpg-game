@@ -312,6 +312,7 @@ conveyors:
   - [42, 12]
   ride: cart
   back: true
+noCanoe: true
 patches:
 - id: cs09_points
   flag: CS09_POINTS

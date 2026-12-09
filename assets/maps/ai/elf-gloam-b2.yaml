@@ -154,6 +154,7 @@ inspect:
   y: 18
   text: ['A heap of bat droppings, ankle-deep.', The smell is beyond words.]
 exit: {map: overworld, entrance: elf_gloam}
+noCanoe: true
 water:
   rows:
   - [5, 19, 22]

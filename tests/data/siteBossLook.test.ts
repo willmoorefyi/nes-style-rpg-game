@@ -17,7 +17,7 @@ import { compiled, SITES } from '../helpers/sitesRepo.js';
 const read = <T>(f: string): T => parse(readFileSync(f, 'utf-8')) as T;
 const ENEMIES = read<EnemyData[]>('assets/data/enemies.yaml');
 const SPECS = read<Array<{ id: string; variants?: Array<{ id: string; map?: Record<string, string> }> }>>('assets-src/gen/monsters.yaml');
-type Scale = number | { scale: number; tex: number; smooth?: string[] };
+type Scale = number | { scale: number; tex: number; smooth?: string[]; crop?: boolean };
 const SCALES = read<Record<string, Scale>>('assets-src/gen/monster_scale.yaml');
 interface Sheet { cell: [number, number]; frames: Record<string, [number, number]>; page: number; scale?: number; texScale?: number }
 const ATLAS = JSON.parse(readFileSync('assets/sprites/monsters-ai.json', 'utf-8')) as {
@@ -45,12 +45,23 @@ const RAMPS: Record<string, string[]> = {
     '#bda54a'],                                                                                  // the body + the eyes
   gravemaw: ['#6b4a31', '#ad7b5a', '#bd8c63', '#ce9463', '#ce9c6b', '#523931', '#634239', '#735242', '#845a42',
     '#846352', '#94634a', '#9c6b52'],                                                            // the fur + the spots
+  // CS-4 (the FIRE sites; the self-approved design sheets 2026-12-09)
+  keelmaw: ['#4a2918', '#634221', '#7b5221', '#946b29', '#ad8429', '#ad8c63', '#bd8c29', '#c69431', '#d6ad39',
+    '#d6b539', '#e7c67b', '#f7e794', '#ffc6c6'],                                                 // the hide + the maw
+  mistfang: ['#391821', '#6b3929', '#9c5231', '#c67339', '#e78439'],                             // the fur, 5 steps
+  cinderheart: ['#ffa539', '#ef7b21', '#d65a21', '#9c5239', '#5a3129', '#310808', '#292931', '#4a4242', '#5a5a5a',
+    '#947b7b'],                                                                                  // flame, molten + charred skin
+  rime_wyrm: ['#312118', '#523131', '#5a3931', '#6b4231', '#7b4a39', '#7b524a', '#8c5a39', '#946b52', '#9c6b42',
+    '#ad734a', '#ad7b5a', '#c68c5a', '#c69c73', '#e7ce9c'],                                      // the scales, 14 steps
 };
 /** CS-3: each boss's fight as its design sheet names it (pinned before its site's maps exist; the map test below
  *  then checks the compiled fights). */
 const FIGHTS: Record<string, string[]> = {
   deep_delver: ['deep_delver', 'mummy', 'mummy'], plague_magus: ['plague_magus', 'ghoul', 'ghoul'],
   stonegaze: ['stonegaze', 'cockatrice', 'cockatrice'], gravemaw: ['gravemaw', 'hyenadon', 'hyenadon'],
+  // CS-4
+  keelmaw: ['keelmaw', 'scorpion', 'scorpion'], mistfang: ['mistfang', 'werewolf', 'werewolf'],
+  cinderheart: ['cinderheart', 'pyrolisk', 'pyrolisk'], rime_wyrm: ['rime_wyrm', 'winter_wolf', 'winter_wolf'],
 };
 
 const BOSSES = ENEMIES.filter((e) => e.baseEnemy);
@@ -63,12 +74,12 @@ const scaleOf = (id: string): number => {
   return v === undefined ? ATLAS.scale : typeof v === 'number' ? v : v.scale;
 };
 const pages = new Map<number, ReturnType<typeof readRgbaPng>>();
-function idleColours(id: string): Set<string> {
+function idleColours(id: string, frame = 'idle'): Set<string> {
   const s = ATLAS.sheets[id];
   const t = s.texScale ?? 1;
   if (!pages.has(s.page)) pages.set(s.page, readRgbaPng(`assets/sprites/${ATLAS.pages[s.page].file}`));
   const img = pages.get(s.page)!;
-  const [fx, fy] = s.frames.idle;
+  const [fx, fy] = s.frames[frame];
   const x0 = Math.round(fx * t), y0 = Math.round(fy * t);
   const w = Math.ceil(s.cell[0] * t - 1e-9), h = Math.ceil(s.cell[1] * t - 1e-9);
   const out = new Set<string>();
@@ -81,7 +92,7 @@ function idleColours(id: string): Set<string> {
 }
 
 describe('site-boss looks (option A+C)', () => {
-  it('the twelve site bosses (A1, ELF and EARTH) each have a look', () => {
+  it('the sixteen site bosses (A1, ELF, EARTH and FIRE) each have a look', () => {
     expect(BOSSES.map((e) => e.id).sort()).toEqual(Object.keys(RAMPS).sort());
   });
 
@@ -97,10 +108,13 @@ describe('site-boss looks (option A+C)', () => {
         expect(is15(src) && is15(dst), `${src} -> ${dst}`).toBe(true);
         expect(Object.keys(map), `${dst} is not also a source (no chained swap)`).not.toContain(dst);
       }
-      const baseCols = idleColours(base.sprite!);
+      // a source colour may be one of the base's key poses only (sand_worm's #ad8c63 is in its attack, hurt and kneel)
+      const baseCols = new Set(['idle', 'attack', 'hurt', 'kneel'].filter((f) => ATLAS.sheets[base.sprite!].frames[f])
+        .flatMap((f) => [...idleColours(base.sprite!, f)]));
       for (const src of Object.keys(map)) expect(baseCols.has(src), `${src} is a colour of ${base.sprite}`).toBe(true);
-      const want = new Set([...baseCols].filter((c) => !(c in map)));
-      for (const src of Object.keys(map)) if (baseCols.has(src)) want.add(map[src]);
+      const idle = idleColours(base.sprite!);
+      const want = new Set([...idle].filter((c) => !(c in map)));
+      for (const src of Object.keys(map)) if (idle.has(src)) want.add(map[src]);
       expect([...idleColours(boss.sprite!)].sort()).toEqual([...want].sort());
     });
 
@@ -115,7 +129,14 @@ describe('site-boss looks (option A+C)', () => {
       expect(k).toBeLessThanOrEqual(1.8);             // CS-2 ruling: big enough to read above its escorts, not a fixed 1.2x
       expect(Math.round(e.scale * 20)).toBeCloseTo(e.scale * 20, 6);
       expect(e.scale).not.toBe(3);                    // exactly 3 would leave the tier layout rule
-      expect(ATLAS.sheets[boss.sprite!]).toMatchObject({ scale: e.scale, texScale: e.tex, cell: ATLAS.sheets[base.sprite!].cell });
+      const sheet = ATLAS.sheets[boss.sprite!];
+      expect(sheet).toMatchObject({ scale: e.scale, texScale: e.tex });
+      // CS-L69: a sheet too big for one 2048 page at its scale is `crop: true` (monster_hires.crop_sheet: the cell cut
+      // to its frames' union box, the bottom rows kept), so its cell is the base's or inside it
+      if (e.crop) {
+        const bc = ATLAS.sheets[base.sprite!].cell;
+        expect(sheet.cell[0] <= bc[0] && sheet.cell[1] <= bc[1], `${sheet.cell} inside ${bc}`).toBe(true);
+      } else expect(sheet.cell).toEqual(ATLAS.sheets[base.sprite!].cell);
     });
   }
 

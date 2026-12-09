@@ -253,6 +253,7 @@ blinks:
   warnMs: 500
   phaseMs: 3000
   text: *id008
+noCanoe: true
 ambient:
 - kind: flame
   x: 52

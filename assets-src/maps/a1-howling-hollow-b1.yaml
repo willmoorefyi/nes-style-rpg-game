@@ -206,6 +206,7 @@ canSave: true
 exit: {map: overworld, entrance: a1_hollow}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, ground2: +, rubble: cs2t_den_rubble}
+noCanoe: true
 inspect:
 - x: 18
   y: 3

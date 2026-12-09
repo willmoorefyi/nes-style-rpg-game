@@ -266,6 +266,7 @@ inspect:
   y: 22
   text: *id014
 exit: {map: overworld, entrance: elf_webwood}
+noCanoe: true
 ambient:
 - kind: flame
   x: 15

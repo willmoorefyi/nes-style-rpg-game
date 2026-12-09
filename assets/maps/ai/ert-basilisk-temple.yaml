@@ -163,6 +163,7 @@ blinks:
   warnMs: 500
   phaseMs: 700
   text: [The warden's eyes burn into you. Your limbs stiffen.]
+noCanoe: true
 patches:
 - id: cs11_glare_4
   flag: CS11_GAZE_4

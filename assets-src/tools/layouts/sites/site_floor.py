@@ -18,6 +18,7 @@ from common import Room  # noqa: E402
 from sites import site_rules as RULES
 from sites import site_walls as WALLS  # noqa: E402
 from sites.site_places_cs3 import PLACES_CS3  # noqa: E402
+from sites.site_places_cs4 import PLACES_CS4  # noqa: E402
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
@@ -106,7 +107,7 @@ CAVERN = {"floor_stone": {"from": "cs2t_cavern_floor"}, "floor": {"from": "cs2t_
 PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
           "sea_cave": (CAVE, KITS), "den": (DEN, KITS), "barrow": (BARROW, KITS), "grove": (GROVE, KITS),
           "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS),
-          **{t: (m, KITS) for t, m in PLACES_CS3.items()}}             # CS-3: mine, millrace, undercroft, fen, sunken_temple
+          **{t: (m, KITS) for t, m in {**PLACES_CS3, **PLACES_CS4}.items()}}   # CS-3's five EARTH types, CS-4's five FIRE
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 
@@ -227,6 +228,7 @@ class SiteFloor(Room):
                  "battleBackgrounds": {"default": backdrop},
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
         doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": EDGES[self.place], **extra}   # L18, L19
+        doc["noCanoe"] = True          # CS-L70: no canoe on a site map (its lava, sand and water are gates, not rivers)
         bad = WALLS.thicken(self, entrances)                                     # CS-2 fix2: L23, L25
         if bad:
             raise SystemExit(f"{self.id}: walls too thin to hold a 2-row face, and no free row to grow into: {bad}")

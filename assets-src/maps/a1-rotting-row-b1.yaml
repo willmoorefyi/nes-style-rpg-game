@@ -173,6 +173,7 @@ canSave: true
 exit: {map: pravoka, entrance: pravoka_row}
 face_phase: band_top
 edge_blend: {ground2: _, kerb: false, soft: true, rubble: cs2t_cellar_rubble}
+noCanoe: true
 inspect:
 - x: 17
   y: 19

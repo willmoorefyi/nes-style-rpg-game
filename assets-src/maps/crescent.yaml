@@ -3611,7 +3611,9 @@ npcs:
   y: 26
   dialog:
   - condition: CANOE_GIVEN
-    text: [From up here I saw your canoe cross the whole lake. Like a needle through blue cloth.]
+    text: [From up here I saw your canoe cross the whole lake. Like a needle through blue cloth., Across the cinder lake from the volcano the
+        old fire-keepers cut a shrine. They led the fire where they wished with sluice wheels., 'Shut one channel, the other runs. I watch its
+        glow move some nights.']
   - condition: EARTH_CRYSTAL_LIT
     text: ['Smoke by day in the south, a white mist in the hollow beside it. Two omens. The sages like omens in pairs.']
   - text: [I count the lights on the lake at night. Fewer every year. The world grows dim at the edges.]
@@ -3631,7 +3633,9 @@ npcs:
   y: 32
   dialog:
   - condition: CANOE_GIVEN
-    text: [I copied the prophecy out twelve times for my exam. Now I've seen the people in it.]
+    text: [I copied the prophecy out twelve times for my exam. Now I've seen the people in it., 'Past the Ice Cavern the frost-keepers cut a shrine
+        in the glacier. They walked its glare ice in crampons,', and set stone posts where a walker should stop. My tutor says a slide there goes
+        on until something holds you.]
   - condition: EARTH_CRYSTAL_LIT
     text: ['Fire beneath and frost beside it. I wrote that down from a sage, and now I can''t stop thinking it.']
   - text: [The well water tastes of earth this year. Not good earth. The sour kind.]
@@ -3682,7 +3686,9 @@ npcs:
   y: 48
   dialog:
   - condition: CANOE_GIVEN
-    text: [A canoe in the right hands opens half a continent. I'd write that down if I weren't so old.]
+    text: [A canoe in the right hands opens half a continent. I'd write that down if I weren't so old., 'Paddle east past the desert lake and
+        look for a ship''s stern in the sand. A sky-ship, they say, the aeronauts'' own.', 'Its holds fill with sand by valves. Fill one hold,
+        the other empties. So the old engineers wrote.']
   - condition: EARTH_CRYSTAL_LIT
     text: ['Fire and frost, the sages say now. I liked it better when the trouble was a long way off.']
   - text: [Forty years I've sat on this bench thinking about the earth. It has never been this ill.]
@@ -3692,7 +3698,9 @@ npcs:
   y: 47
   dialog:
   - condition: CANOE_GIVEN
-    text: ['I''m reading about canoes. It''s the town''s favourite subject this week, thanks to you.']
+    text: ['I''m reading about canoes. It''s the town''s favourite subject this week, thanks to you.', 'And an old rhyme of the river forest south-west
+        of the volcano, where the mist walks: stump, then stone, then willow, then bones.', 'Take a wrong glade and the mist turns you round,
+        it says. Children skip to it. I don''t.']
   - condition: EARTH_CRYSTAL_LIT
     text: ['A history of the volcano, two hundred pages. It erupts on page four and never stops.']
   - text: [A book on the blight of the earth. It's very thorough. It ends badly.]

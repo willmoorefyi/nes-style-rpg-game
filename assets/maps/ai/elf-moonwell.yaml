@@ -222,6 +222,7 @@ sequences:
   text: ['The full moon''s stone hums under your feet, and all five stones answer it.', 'Water drains from the well with a long sigh, and steps show in its side.']
   stepText: [The stone hums under your feet.]
   resetText: [The hum dies away. The stones are silent.]
+noCanoe: true
 ambient:
 - kind: flame
   x: 18

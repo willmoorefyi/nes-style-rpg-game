@@ -107,9 +107,21 @@ export function waterPatches(v: unknown, width: number, height: number): void {
   });
 }
 
-/** CS-3's map fields (shapes only). */
+/** CS-4 (M5 ice): rects [x0, y0, x1, y1] on the map, x0 <= x1, y0 <= y1. */
+function slick(v: unknown, width: number, height: number): void {
+  list('MapData.slick', v).forEach((r, i) => {
+    if (!Array.isArray(r) || r.length !== 4 || !r.every(isInt) || r[0] < 0 || r[1] < 0 || r[0] > r[2] || r[1] > r[3]
+      || r[2] >= width || r[3] >= height) {
+      throw new ValidationError(`MapData.slick[${i}]: expected [x0, y0, x1, y1] on the ${width}x${height} map`);
+    }
+  });
+}
+
+/** CS-3's map fields (shapes only), and CS-4's glare ice. */
 export function validateRailFields(data: Rec, width: number, height: number): void {
   if (data.conveyors !== undefined) conveyors(data.conveyors, width, height);
   if (data.blinks !== undefined) blinks(data.blinks);
   if (data.mist !== undefined) mist(data.mist, width, height);
+  if (data.slick !== undefined) slick(data.slick, width, height);
+  if (data.noCanoe !== undefined && data.noCanoe !== true) throw new ValidationError('MapData.noCanoe: expected true');
 }

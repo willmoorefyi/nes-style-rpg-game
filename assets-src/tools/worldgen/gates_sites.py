@@ -3,7 +3,8 @@
 `sites`: every world door of `assets/data/sites.yaml` is an entrance on its region's walkable land with a transition
 into its site map; it is reached in its band's mode from Cornelia (the bridge patch on: every site band starts after
 S0; on foot, plus, CS-2, the ship from Pravoka's dock to every dock of its sea when the band's first stage owns the
-ship: ELF's sites lie over the Aldi; CS-3, through the Giant's Tunnel between its two mouths, `PASSES`) with the site's own world elements off, unless the door lists `reachNeeds`; at least one door of each site is so reached;
+ship: ELF's sites lie over the Aldi; CS-3, through the Giant's Tunnel between its two mouths, `PASSES`; CS-4, the canoe
+on rivers and lakes when the band's first stage owns it: FIRE's sites) with the site's own world elements off, unless the door lists `reachNeeds`; at least one door of each site is so reached;
 all doors of a site share one walking component with its elements on; the walking (and walk+canoe) component
 labelling of the world is the same with and without the sites' door and object cells (those cells ignored: no door
 or icon splits a component); and its spots exist with the door's entrance cell.
@@ -22,6 +23,7 @@ import yaml
 
 from worldgen import gates
 from worldgen.geom import components, flood
+from worldgen.gates_sites_canoe import canoe_bands, canoe_cut
 
 SITES_FILE = Path(__file__).resolve().parents[3] / "assets" / "data" / "sites.yaml"
 QUEST_FILE = SITES_FILE.with_name("quest.yaml")
@@ -154,6 +156,8 @@ def sites(g: np.ndarray, meta: dict, doc: dict, data: dict) -> dict:
     for x, y in cover:
         cut_walk[y, x] = False
     by_canal = through(cut_walk, ents, [tuple(ents["cornelia"])] + ship_landfall(cut, meta, cut_walk))
+    canoes = canoe_bands(data, QUEST_FILE)                     # CS-4: walk + canoe, the canal cut (S14 on)
+    by_canoe = through(canoe_cut(cut, cover), ents, [tuple(ents["cornelia"])] + ship_landfall(cut, meta, cut_walk))
     doors = 0
     for s in data["sites"]:
         world = [d for d in s["doors"] if d["kind"] == "world"]
@@ -181,10 +185,11 @@ def sites(g: np.ndarray, meta: dict, doc: dict, data: dict) -> dict:
                 why.append(f"{s['id']}: no transition into {d['target']} beside {d['entrance']}")
             if (doc.get("spots") or {}).get(d.get("spot"), {}).get("at") != [x, y]:
                 why.append(f"{s['id']}: spot {d.get('spot')} is not at its door {(x, y)}")
-            if (by_canal if s.get("band") in canals else by_ship if s.get("band") in ships else start)[y, x]:
+            b = s.get("band")
+            if (by_canoe if b in canoes else by_canal if b in canals else by_ship if b in ships else start)[y, x]:
                 reached += 1
             elif not d.get("reachNeeds"):
-                how = "on foot or by ship" if s.get("band") in ships else "on foot"
+                how = "by canoe" if b in canoes else "on foot or by ship" if b in ships else "on foot"
                 why.append(f"{s['id']}: door {d['entrance']} is not reached {how} from Cornelia")
             comps.add(int(lab[y, x]))
         if not reached:

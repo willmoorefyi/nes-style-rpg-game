@@ -217,6 +217,7 @@ canSave: true
 exit: {map: overworld, entrance: elf_webwood}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, ground2: _, rubble: cs2t_hollow_rubble}
+noCanoe: true
 inspect:
 - x: 22
   y: 5

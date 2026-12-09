@@ -32,8 +32,9 @@ describe('scenarioSpawns: overworld field scenarios', () => {
     expect(spots).toEqual([['cs_01_crypt', 'a1_s_crypt'], ['cs_03_causeway', 'a1_s_lighthouse'], ['cs_03_cove', 'a1_s_lighthouse'],
       ['cs_04_hollow', 'a1_s_hollow'], ['cs_06_moonwell', 'elf_s_moonwell'], ['cs_07_webwood', 'elf_s_webwood'],
       ['cs_08_gloam', 'elf_s_gloam'], ['cs_09_deepmine', 'ert_s_deepmine'], ['cs_11_mire', 'ert_s_mire'],
+      ['cs_12_sandkeel', 'fir_s_sandkeel'], ['cs_13_mistwood', 'fir_s_mistwood'], ['cs_14_ember', 'fir_s_ember'], ['cs_15_frost', 'fir_s_frost'],
       ['cs_28_millrace', 'ert_s_millrace'], ['r_ow_bridge', 'a1_s_bridge'], ['r_ow_east', 'a1_s_east'], ['r_ow_temple', 'a1_s_temple_road'],
-      ['w_s16_shore', 'fir_s_ice_shore']]);   // + pass CS-1's, CS-2's and CS-3's site doors
+      ['w_s16_shore', 'fir_s_ice_shore']]);   // + pass CS-1's .. CS-4's site doors
     for (const [, name] of spots) expect(map.spots?.[name]?.kind, name).toBe('land');
   });
 

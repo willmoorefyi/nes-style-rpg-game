@@ -88,6 +88,7 @@ inspect:
   once: true
   onText: *id002
 exit: {map: overworld, entrance: a1_lighthouse}
+noCanoe: true
 ambient:
 - {kind: flame, x: 17, y: 13, ox: 23, oy: 22, style: fire, glow: 40, foot: 13, requiredFlag: CS03_BEACON}
 patches:

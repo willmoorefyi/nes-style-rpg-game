@@ -203,6 +203,8 @@ def pad_top(f, k: int, entrances: dict, extra: dict) -> None:
     dark = extra.get("dark")
     if isinstance(dark, dict) and dark.get("rects"):
         dark["rects"] = [[a, b + k, c, d + k] for a, b, c, d in dark["rects"]]
+    if extra.get("slick"):                             # CS-4: the glare ice's rects (M5)
+        extra["slick"] = [[a, b + k, c, d + k] for a, b, c, d in extra["slick"]]
     if extra.get("noWander"):
         extra["noWander"] = [[x, y + k] for x, y in extra["noWander"]]
     for c in extra.get("conveyors") or []:                  # M5's lines (the Gloam's chute, 2026-12-09)

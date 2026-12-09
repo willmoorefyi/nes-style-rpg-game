@@ -217,6 +217,7 @@ dark:
   - [19, 26, 43, 35]
   - [0, 0, 13, 7]
   - [27, 0, 43, 7]
+noCanoe: true
 ambient:
 - {kind: flame, x: 16, y: 3, ox: 24, oy: 26, style: green, glow: 40, foot: 3}
 - {kind: flame, x: 24, y: 3, ox: 24, oy: 26, style: green, glow: 40, foot: 3}

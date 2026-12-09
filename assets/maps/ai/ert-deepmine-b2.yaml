@@ -235,6 +235,7 @@ conveyors:
   - [22, 6]
   ride: cart
   back: true
+noCanoe: true
 patches:
 - id: cs09_stope_blasted
   flag: CS09_BLAST_STOPE

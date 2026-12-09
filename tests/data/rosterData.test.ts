@@ -98,7 +98,7 @@ describe('roster data: coverage and numbering', () => {
         : e.size === 'huge' || ['bigeyes', 'chaos', 'hollow_seraph'].includes(e.sprite ?? e.id) ? 3 : 2;
       expect(scaleOf(e), `${e.id} (${e.size ?? 'small'})`).toBe(want);
     }
-    expect(enemies.filter((e) => e.size === 'huge').length).toBe(22);
+    expect(enemies.filter((e) => e.size === 'huge' && !e.baseEnemy).length).toBe(22);   // a site boss keeps its base's size (Cinderheart)
     expect(byId('bigeyes').size).toBe('large');
     expect(byId('chaos').size).toBe('boss');
   });

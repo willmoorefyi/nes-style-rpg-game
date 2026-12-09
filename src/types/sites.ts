@@ -95,7 +95,7 @@ export interface MapMist {
 }
 
 /** The site fields of `MapData` (CS-0: M3's sequences; CS-2: M7's dark; CS-2 fix2: the water; CS-3: the rails, the
- *  blinks and the mist). */
+ *  blinks and the mist; CS-4: M5's glare ice, `slick`: rects [x0, y0, x1, y1] inclusive, fieldRulesIce.ts). */
 export interface MapDataSiteFields {
   sequences?: MapSequence[];
   dark?: MapDark;
@@ -103,6 +103,9 @@ export interface MapDataSiteFields {
   conveyors?: MapConveyor[];
   blinks?: MapBlink[];
   mist?: MapMist[];
+  slick?: [number, number, number, number][];
+  /** CS-L70: the canoe never launches here (every site map: its lava, sand and water are gates, not rivers). */
+  noCanoe?: true;
 }
 
 /** The site fields of `MapNPC` (CS-0: M1's gold chests). */
@@ -127,7 +130,7 @@ export interface MapInspectSiteFields {
 }
 
 /** The site-only field names (D-CS18): a map not in `sites.yaml` may carry none of them. */
-export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water', 'conveyors', 'blinks', 'mist'] as const;
+export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water', 'conveyors', 'blinks', 'mist', 'slick', 'noCanoe'] as const;
 export const SITE_NPC_FIELDS = ['chestGold'] as const;
 export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'blockedText', 'onText',
   'offText', 'once'] as const;

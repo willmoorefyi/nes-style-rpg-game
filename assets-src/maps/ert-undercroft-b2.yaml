@@ -555,6 +555,7 @@ mist:
   - [25, 33, 34]
   - [26, 33, 34]
   colors: *id001
+noCanoe: true
 inspect:
 - x: 25
   y: 2

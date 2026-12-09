@@ -179,6 +179,7 @@ canSave: true
 exit: {map: overworld, entrance: a1_cove}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, foam: surf, ground2: _, rubble: cs2t_sea_cave_rubble}
+noCanoe: true
 inspect:
 - x: 10
   y: 4

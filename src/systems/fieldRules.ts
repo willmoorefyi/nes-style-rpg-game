@@ -141,6 +141,7 @@ export function cellReader(map: MapData, state: FieldState): CellReader {
     walkable: (t) => terrainAllows('walking', t), staticNpc: (c) => staticNpcAt(map, k(c), state) !== null,
     dock: (c) => dockFor(map, k(c)) !== null, gate: (c) => gateAt(map, k(c)) !== null,
     transition: (c) => { const q = k(c); return map.transitions.some((t) => t.x === q.x && t.y === q.y); },
+    noCanoe: map.noCanoe === true,
   };
 }
 

@@ -110,3 +110,4 @@ inspect:
   y: 3
   text: *id001
 exit: {map: overworld, entrance: ert_deepmine}
+noCanoe: true

@@ -1,5 +1,6 @@
 import type { MapData } from '../../types/index.js';
 import { rideCells } from '../../systems/fieldRulesRails.js';
+import { slickCells } from '../../systems/fieldRulesIce.js';
 
 export interface TilePos {
   x: number;
@@ -18,6 +19,7 @@ export function encounterFreeTiles(map: MapData): Set<string> {
   for (const g of map.keyItemGates ?? []) tiles.add(tileKey(g.x, g.y));
   for (const e of map.scriptedEncounters ?? []) tiles.add(tileKey(e.x, e.y));
   for (const k of rideCells(map)) tiles.add(k);     // CS-3: a rail ride rolls once, at its end (M5)
+  for (const k of slickCells(map)) tiles.add(k);    // CS-4: a slide on glare ice is one move (M5 ice)
   return tiles;
 }
 

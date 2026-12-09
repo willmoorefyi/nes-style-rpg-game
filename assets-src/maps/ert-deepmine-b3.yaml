@@ -769,6 +769,7 @@ conveyors:
   - [42, 12]
   ride: cart
   back: true
+noCanoe: true
 inspect:
 - x: 26
   y: 10

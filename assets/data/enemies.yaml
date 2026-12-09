@@ -4022,3 +4022,135 @@
     patternId: aggressive
     message: Gravemaw cackles and lunges, jaws wide!
     hits: 3
+- id: keelmaw
+  name: Keelmaw
+  num: 141
+  baseEnemy: sand_worm
+  tuned: true
+  description: "A great pale antlion-worm that dug its funnel up through the keel of the buried sky-ship. It answers when the engine turns."
+  protect: [earth]
+  stats:
+    hp: 5200
+    strength: 34
+    agility: 12
+    intelligence: 1
+    vitality: 16
+    luck: 5
+    attack: 47
+    defense: 26
+    magicDefense: 104
+    accuracy: 45
+    hits: 2
+    evade: 30
+  xpReward: 3400
+  goldReward: 1800
+  sprite: keelmaw
+  attack: melee
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Keelmaw throws sand over the funnel's rim and drags at you!
+    hits: 3
+- id: mistfang
+  name: Mistfang
+  num: 142
+  baseEnemy: weretiger
+  tuned: true
+  description: "A weretiger grey as smoke that came down the ravine into the Shadow Glen and made the ninja guild's dojo its den."
+  surprise: 27
+  attackStatus: [poison]
+  stats:
+    hp: 4800
+    strength: 28
+    agility: 18
+    intelligence: 1
+    vitality: 14
+    luck: 5
+    attack: 43
+    defense: 22
+    magicDefense: 94
+    accuracy: 42
+    hits: 2
+    evade: 52
+  xpReward: 3200
+  goldReward: 1700
+  sprite: mistfang
+  attack: melee
+  family: were
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Mistfang melts into the mist and strikes from behind!
+    hits: 3
+- id: cinderheart
+  name: Cinderheart
+  num: 143
+  baseEnemy: fire_gigas
+  tuned: true
+  description: "The last of the Ember Shrine's fire-keepers, who walked into the hearth to keep its fire and was kept by it: a giant of living flame, white at its heart."
+  protect: [status, poison_stone, death, earth]
+  stats:
+    hp: 6500
+    strength: 38
+    agility: 12
+    intelligence: 1
+    vitality: 18
+    luck: 5
+    attack: 55
+    defense: 28
+    magicDefense: 130
+    accuracy: 60
+    hits: 2
+    evade: 36
+  xpReward: 3800
+  goldReward: 2000
+  sprite: cinderheart
+  attack: melee
+  weakness: ice
+  resist: fire
+  family: giant
+  size: huge
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Cinderheart flares white on the hearth!
+    hits: 3
+- id: rime_wyrm
+  name: Rime Wyrm
+  num: 144
+  baseEnemy: wyrm
+  tuned: true
+  description: "A white wyrm of the high ice that came down the glacier and coiled round the frost-keepers' altar of winter."
+  protect: [poison_stone, earth]
+  specials: [{id: blizzard, rate: 0.25}]
+  stats:
+    hp: 6200
+    strength: 40
+    agility: 22
+    intelligence: 1
+    vitality: 14
+    luck: 5
+    attack: 63
+    defense: 20
+    magicDefense: 196
+    accuracy: 48
+    hits: 2
+    evade: 60
+  xpReward: 4000
+  goldReward: 2400
+  sprite: rime_wyrm
+  attack: melee
+  elementalProfile:
+    weaknesses: [fire, lightning]
+    resistances: [ice]
+    immunities: []
+    absorbs: []
+  family: dragon
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Rime Wyrm draws the cold of the glacier into its lungs!
+    hits: 3

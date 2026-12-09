@@ -140,6 +140,7 @@ sequences:
   - [4, 13]
   flag: CS01_PLATE
   text: [The stone sinks under your feet with a dull click., 'Far off, something heavy slides aside.']
+noCanoe: true
 ambient:
 - kind: flame
   x: 16

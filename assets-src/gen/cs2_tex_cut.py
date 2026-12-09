@@ -5,7 +5,7 @@
   python3 -I assets-src/gen/cs2_tex_cut.py --check              # rebuild in memory; exit 1 unless the sheet matches
   python3 -I assets-src/gen/cs2_tex_cut.py --add PACK_DIR RENDER  # copy a render into gen/user_art/cs2tex/ and record
                                                                 # it with its pack's layout.json in recipe.yaml
-  python3 -I assets-src/gen/cs2_tex_cut.py --pack cs3 [--check | --add PACK_DIR RENDER]   # CS-3's sets (below)
+  python3 -I assets-src/gen/cs2_tex_cut.py --pack cs3|cs4 [--check | --add PACK_DIR RENDER]   # CS-3's, CS-4's sets
 
 CS-3 (pass CS wave 3): the EARTH place types' sets (mine, millrace, undercroft, fen, sunken_temple) are a second
 pack with its own recipe (`gen/user_art/cs3tex/`) and sheet (`gen/approved/town/cs3_textures`, materials
@@ -50,6 +50,9 @@ PACKS = {"cs2": ("cs2tex", "cs2_textures", "cs2t", 5 * 192,
                  "in code from them (tools/site_edges.py)"),
          "cs3": ("cs3tex", "cs3_textures", "cs3t", 6 * 192 + 96,     # + the fen's boardwalk turned (`_bridge_v`)
                  "CS-3: the EARTH sites' matched texture sets (the user's ChatGPT renders, 2026-12-08), one band per "
+                 "place type; the edges are made in code from them (tools/site_edges.py)"),
+         "cs4": ("cs4tex", "cs4_textures", "cs4t", 5 * 192,
+                 "CS-4: the FIRE sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per "
                  "place type; the edges are made in code from them (tools/site_edges.py)")}
 PACK = "cs2"
 
@@ -223,7 +226,7 @@ def add(pack_dir: Path, render: Path, date: str) -> str:
                                           "source_size": [w, h], "tool": "ChatGPT (the user's render)",
                                           "layout": L}
     r["note"] = ("CS-2 fix: the user's matched texture sets; gen/cs2_tex_cut.py cuts them (README 6 of the pack brief)"
-                 if PACK == "cs2" else "CS-3: the EARTH sites' matched texture sets; gen/cs2_tex_cut.py --pack cs3 cuts them")
+                 if PACK == "cs2" else f"{PACKS[PACK][4].split(' (')[0]}; gen/cs2_tex_cut.py --pack {PACK} cuts them")
     RECIPE.write_text(yaml.safe_dump(r, sort_keys=True, width=120))
     return sid
 

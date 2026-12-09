@@ -98,3 +98,4 @@ inspect:
   y: 10
   text: [From the ledge you look down on the north den. Its pits are black mouths in the floor., Roots as thick as a man's arm make a rough ramp down into the dark behind you.]
 exit: {map: overworld, entrance: a1_hollow}
+noCanoe: true

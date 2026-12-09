@@ -113,7 +113,8 @@ EF_KIN = {"red_piranha": 2.5}
 # and a Scale2x texture (the standing rule; the mate keeps the buccaneer's `edges`)
 EF_CS = {"grave_warden": 2.95, "fever_wight": 2.4, "deserter_mate": 2.4, "grey_alpha": 2.95,
          "barrow_king": 2.95, "moon_sentinel": 2.95, "broodmother": 2.4, "gloam_gaoler": 3.5,   # + CS-2
-         "deep_delver": 2.9, "plague_magus": 2.4, "stonegaze": 3.5, "gravemaw": 3.5}   # + CS-3
+         "deep_delver": 2.9, "plague_magus": 2.4, "stonegaze": 3.5, "gravemaw": 3.5,   # + CS-3
+         "keelmaw": 2.4, "mistfang": 2.95, "cinderheart": 3.5, "rime_wyrm": 2.4}   # + CS-4
 # int-ef2 (user ruling 2026-11-24): blue_dragon / green_dragon take tex 3 after all, the other four stay at the fallback
 EF_FALLBACK = ("shark", "hydra")   # EF-H batch 3: white_dragon at tex 2 (the user render)
 # int-ef2 (user ruling 2026-11-24, "grow the tougher enemies"): the B1 sheets off 2.5, each the smallest multiple of
@@ -150,7 +151,7 @@ def run_scale(check: Callable[[bool, str], None]) -> None:
     kin = all(real[s]["scale"] == v == real[s]["tex"] and not real[s]["smooth"] for s, v in EF_KIN.items())
     cs = all(real[s]["scale"] == v == real[s]["tex"] and "despur" in real[s]["smooth"] for s, v in EF_CS.items())
     check(len(set(EF_B1)) == 25 and dicts == set(EF_B1 + EF_B2 + EF_B3 + EF_F + EF_H) | set(EF_KIN) | set(EF_CS)
-          and b1 and b2 and b3 and kin and cs and len(hires) == 67,   # + the four CS-3 site bosses
+          and b1 and b2 and b3 and kin and cs and len(hires) == 71,   # + the four CS-3 and the four CS-4 site bosses
           f"EF-B: the dict entries are B1 (22 at 2.5, EF_GROW's 3 above), B2 (despur) and B3, the two fallback "
           f"scale-3 ones at tex 1 "
           f"({len(dicts)} entries, {len(hires)} hi-res)")

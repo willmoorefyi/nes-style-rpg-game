@@ -317,6 +317,7 @@ mist:
   - [25, 33, 34]
   - [26, 33, 34]
   colors: *id011
+noCanoe: true
 ambient:
 - kind: flame
   x: 28
