@@ -70,6 +70,56 @@ function dropFaults(base: SiteSolverInput): string[] {
   return out;
 }
 
+/** The input with B1's rail lines passed through `edit`. */
+function lines(base: SiteSolverInput, edit: (m: MapData) => MapData['conveyors']): SiteSolverInput {
+  return { ...base, maps: new Map([...base.maps].map(([id, m]) => [id, id === B1 ? { ...m, conveyors: edit(m) } : m])) };
+}
+
+describe('site cs08: the gaolers\' chute (int-beacon, user playtest 2026-12-09)', () => {
+  const base = input();
+  const b1 = base.maps.get(B1)!;
+  const chute = b1.conveyors!.find((c) => c.id === 'gaolers_chute')!;
+  const landing = b1.entrances!.from_gallery;
+  const graph = (i: SiteSolverInput, x: number, y: number): SiteGraph => {
+    const g = new SiteGraph(i);
+    g.explore([{ map: B1, x, y, flags: [], progress: [] }]);
+    return g;
+  };
+
+  it('a slide, not a walk: no same-map transition, only its head and lip are walkable, it ends below the lip', () => {
+    expect(b1.transitions.filter((t) => t.targetMap === B1)).toEqual([]);
+    expect(chute.ride).toBe('slide');
+    const walkable = chute.path.filter(([x, y]) => b1.collision[y * b1.width + x] !== 1).map(([x, y]) => `${x},${y}`);
+    const [hx, hy] = chute.path[0], [lx, ly] = chute.path[chute.path.length - 2];
+    expect(walkable).toEqual([`${hx},${hy}`, `${lx},${ly}`, `${landing[0]},${landing[1]}`]);
+    expect(chute.path[chute.path.length - 1]).toEqual(landing);
+  });
+
+  // B1 alone (no drop down, no way out): the gallery and the floor are joined only by the chute
+  const alone = edited(base, (m) => (m.id === B1 ? m.transitions.filter((t) => t.targetMap === B1) : []));
+
+  it('a one-way edge: from the gallery\'s end the chute reaches the passage; from the passage, never the gallery', () => {
+    const top = graph(alone, chute.path[0][0] - 1, chute.path[0][1]);
+    expect([...top.nodes.values()].some((s) => s.map === B1 && s.x === landing[0] && s.y === landing[1])).toBe(true);
+    const below = graph(alone, landing[0], landing[1]);
+    expect([...below.nodes.values()].some((s) => s.map === B1 && s.y <= GALLERY_ROWS)).toBe(false);
+  });
+
+  it('RED: with the lip\'s push gone the chute is climbed back to the gallery (walkable ride cells)', () => {
+    const open = lines(alone, (m) => m.conveyors!.filter((c) => c.id !== 'chute_lip_push'));
+    const climbable = { ...open, maps: new Map([...open.maps].map(([id, m]) => [id, id === B1
+      ? { ...m, collision: m.collision.map((v, i) => (chute.path.some(([x, y]) => y * m.width + x === i) ? 8 : v)) } : m])) };
+    const below = graph(climbable, landing[0], landing[1]);
+    expect([...below.nodes.values()].some((s) => s.map === B1 && s.y <= GALLERY_ROWS)).toBe(true);
+  });
+
+  it('RED: with the chute gone the gallery has no way out (S2), and the line counts as needed', () => {
+    const r = solveSite(lines(base, (m) => m.conveyors!.filter((c) => c.id !== 'gaolers_chute')));
+    expect(r.checks.S2.length).toBeGreaterThan(0);
+    expect(solveSite(base).checks.S6).toEqual([]);
+  });
+});
+
 describe('site cs08', () => {
   it('the solver finds every chest, the boss and the anchors from each door, and a way out from every state', () => {
     const r = solveSite(input());

@@ -22,6 +22,7 @@ import { wetCells } from '../../../src/scenes/exploration/water/waterMotion.js';
 import { MistDrift } from '../../../src/scenes/exploration/mist/MistDrift.js';
 import { mistPixels, MIST_FRAMES } from '../../../src/scenes/exploration/mist/mistMotion.js';
 import type { MapData, MapWater } from '../../../src/types/index.js';
+import { compiled } from '../../helpers/sitesRepo.js';
 
 // a 6x3 floor; (2,1) and (3,1) block walking (the Gap); a line boards at (1,1) and rides to (4,1)
 function map(extra: Partial<MapData> = {}): MapData {
@@ -78,6 +79,54 @@ describe('M5: the ride in the field', () => {
     sites.setMap(m);
     sites.afterStep(1, 1);
     expect(p.riding).toBe(false);
+  });
+});
+
+describe('M5: the Gloam\'s chute (int-beacon, user playtest 2026-12-09)', () => {
+  const b1 = compiled('elf-gloam-b1');
+  const at = (p: PlayerController): { x: number; y: number } => ({ x: p.gridX, y: p.gridY });
+  function onB1(x: number, y: number): { p: PlayerController; sites: FieldSites; said: string[][]; moves: string[] } {
+    const events = new EventBus();
+    const moves: string[] = [];
+    events.on('playerMove', (c: { x: number; y: number }) => moves.push(`${c.x},${c.y}`));
+    const p = new PlayerController({ startX: x, startY: y, texture: Texture.WHITE, collisionMap: new CollisionMap(b1),
+      input: new InputManager(), events, moveSpeed: 100 });
+    const said: string[][] = [];
+    const sites = new FieldSites(() => new GameFlags(), { player: () => p, say: (l) => said.push(l) });
+    sites.setMap(b1);
+    return { p, sites, said, moves };
+  }
+
+  it('a step onto the head slides the hero down the whole chute to the landing below the lip, every cell a step', () => {
+    const [head] = b1.conveyors!.find((c) => c.id === 'gaolers_chute')!.path;
+    const { p, sites, said, moves } = onB1(head[0], head[1]);
+    sites.afterStep(head[0], head[1]);
+    expect(sites.riding && p.riding).toBe(true);
+    for (let i = 0; i < 2000 && p.isMoving; i++) p.update(1);
+    expect(at(p)).toEqual({ x: b1.entrances!.from_gallery[0], y: b1.entrances!.from_gallery[1] });
+    expect(moves.length).toBe(51);                        // 50 chute cells and the lip, then the landing
+    expect(sites.rideDone()).toBe(true);
+    expect(said).toEqual([]);                              // the slide has no line
+  });
+
+  it('a step onto the lip from the passage pushes the hero straight back, facing the chute; the line once a map load', () => {
+    const [lip, landing] = b1.conveyors!.find((c) => c.id === 'chute_lip_push')!.path;
+    const { p, sites, said } = onB1(lip[0], lip[1]);
+    for (let n = 0; n < 2; n++) {
+      p.face('right');
+      sites.afterStep(lip[0], lip[1]);
+      for (let i = 0; i < 200 && p.isMoving; i++) p.update(1);
+      expect(at(p)).toEqual({ x: landing[0], y: landing[1] });
+      expect(p.direction).toBe('right');
+      sites.rideDone();
+      p.setPosition(lip[0], lip[1]);
+    }
+    expect(said).toEqual([['The chute is too steep and slick to climb.']]);
+    sites.setMap(b1);                                      // a new map load: the line again
+    sites.afterStep(lip[0], lip[1]);
+    for (let i = 0; i < 200 && p.isMoving; i++) p.update(1);
+    sites.rideDone();
+    expect(said.length).toBe(2);
   });
 });
 

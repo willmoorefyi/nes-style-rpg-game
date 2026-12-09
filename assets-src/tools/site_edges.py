@@ -2,7 +2,8 @@
 ~/temp/ff-game/cs2_texture_pack/README.md 5). A place type's set gives only its big pieces (ceiling, face, floor,
 ground 2, water); every piece that must fit exactly is computed here, per px, from those textures and the cell grid:
 E1 the floor / ground-2 band, E2 the shore, E3 a wall's foot in water, E4 the floor shadows, E5 the ceiling rims and
-corners, E6 the face ends and side-wall joins, E7 the rubble decals (site_edges_walls.py). Everything is a
+corners, E6 the face ends and side-wall joins, E7 the rubble decals (site_edges_walls.py), E8 a pool of light on
+the floor (a ground 2 drawn as the floor itself, `edge_blend.pool`). Everything is a
 function of global px (terrain.frame.CTX) and the grid, ordered-dithered by the 4x4 Bayer matrix in global phase, and
 every written px is 15-bit, so a chunk is byte-equal in any window. `site_paint.site_edges` calls `paint`.
 """
@@ -105,7 +106,7 @@ def e1_ground2(below, k: Ctx, tex: dict, st: dict, opts: dict, seed: int) -> Non
     """E1: the dithered cross-fade between the floor and ground 2 (kerbed sets: a raised slab's lit, shaded and
     shadow edges)."""
     M, R = k.c["g2"], k.c["land"]
-    if not M.any() or not (R & ~M).any():
+    if opts.get("pool") or not M.any() or not (R & ~M).any():   # a pool (E8) is the floor itself: no band
         return
     B = 3 if opts.get("kerb") else 10 if opts.get("soft") else 6
     J = 6 if opts.get("soft") else 4
@@ -200,3 +201,54 @@ def e3_foot(below, k: Ctx, st: dict) -> None:
         below[m] = np.where((k.bay[m] < 0.5)[:, None], mixd, dark)
     rip = inwater & (r == 5) & (k.bay < 0.4)
     below[rip] = lift(st["water"]["max"], 1.1)
+
+
+def pool_rects(ground, ch: str) -> list[tuple[int, int, int, int]]:
+    """E8's pools: each 4-connected run of the ground-2 char `ch` in the WHOLE map's ground (rows of chars), as its
+    bounding cells (x0, y0, x1, y1), in reading order. Taken from the full source, so every window agrees."""
+    rows = ground.split("\n") if isinstance(ground, str) else list(ground)
+    rows = [r for r in rows if r]
+    seen, out = set(), []
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ch or (x, y) in seen:
+                continue
+            stack, xs, ys = [(x, y)], [], []
+            seen.add((x, y))
+            while stack:
+                cx, cy = stack.pop()
+                xs.append(cx)
+                ys.append(cy)
+                for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                    if 0 <= ny < len(rows) and 0 <= nx < len(rows[ny]) and rows[ny][nx] == ch and (nx, ny) not in seen:
+                        seen.add((nx, ny))
+                        stack.append((nx, ny))
+            out.append((min(xs), min(ys), max(xs), max(ys)))
+    return out
+
+
+def e8_pool(below, k: Ctx, opts: dict, rects: list[tuple[int, int, int, int]]) -> None:
+    """E8 (the user's playtest of Beacon Tower 3F, 2026-12-08): a ground-2 run drawn as the floor itself under a pool
+    of light: each px of its cells lifted toward a warm white by an amount strongest at the run's centre and falling
+    to nothing at its rim (an ellipse inscribed in its box, so no border line shows), in `steps` levels ordered-dithered
+    between by the global Bayer matrix; every written px 15-bit. `opts["pool"]`: {lift (the peak share, 0-1), warm
+    (RGB), steps}."""
+    p = opts.get("pool") or {}
+    peak, steps = float(p.get("lift", 0.4)), int(p.get("steps", 6))
+    warm = np.array(p.get("warm", (248, 236, 200)), np.float32)
+    T = k.T
+    gy = (np.arange(k.H) + F.CTX.oy).astype(np.float32)[:, None] + 0.5
+    gx = (np.arange(k.W) + F.CTX.ox).astype(np.float32)[None, :] + 0.5
+    for x0, y0, x1, y1 in rects:
+        cx, cy = (x0 + x1 + 1) * T / 2, (y0 + y1 + 1) * T / 2
+        a, b = (x1 - x0 + 1) * T / 2, (y1 - y0 + 1) * T / 2
+        r = np.sqrt(((gx - cx) / a) ** 2 + ((gy - cy) / b) ** 2)
+        f = np.clip((1 - r) / 0.7, 0, 1)                   # full in the middle, nothing at the rim (r 1)
+        f = f * f * (3 - 2 * f)                           # smoothstep: a soft fall-off
+        lvl = f * steps
+        q = np.floor(lvl) + ((lvl - np.floor(lvl)) > k.bay)
+        m = k.c["g2"] & (q > 0)
+        if not m.any():
+            continue
+        t = (q[m] / steps * peak)[:, None]
+        below[m] = snap15(below[m].astype(np.float32) * (1 - t) + warm * t)

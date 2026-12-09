@@ -14,12 +14,12 @@
    "cs2_barrow_warden_statue_0_0",
    "cs2_bat_roost_0_0",
    "cs2_beacon_tower_0_0",
+   "cs2_beacon_tower_0_1",
    "cs2_beacon_tower_lit_0_0",
+   "cs2_beacon_tower_lit_0_1",
    "cs2_birch_tree_0_0",
    "cs2_brood_nest_0_0",
-   "cs2_brood_nest_0_1",
-   "cs2_brood_web_burned_0_0",
-   "cs2_brood_web_whole_0_0"
+   "cs2_brood_nest_0_1"
   ],
   [
    "cs2_barrow_mound_1_0",
@@ -28,14 +28,30 @@
    "cs2_barrow_warden_statue_1_0",
    "",
    "cs2_beacon_tower_1_0",
+   "cs2_beacon_tower_1_1",
    "cs2_beacon_tower_lit_1_0",
+   "cs2_beacon_tower_lit_1_1",
    "cs2_birch_tree_1_0",
    "cs2_brood_nest_1_0",
-   "cs2_brood_nest_1_1",
-   "cs2_brood_web_burned_1_0",
-   "cs2_brood_web_whole_1_0"
+   "cs2_brood_nest_1_1"
   ],
   [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs2_beacon_tower_2_0",
+   "cs2_beacon_tower_2_1",
+   "cs2_beacon_tower_lit_2_0",
+   "cs2_beacon_tower_lit_2_1",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs2_brood_web_burned_0_0",
+   "cs2_brood_web_whole_0_0",
    "cs2_chopping_block_0_0",
    "cs2_chute_corner_nw_0_0",
    "cs2_chute_corner_ws_0_0",
@@ -45,11 +61,11 @@
    "cs2_chute_v_0_0",
    "cs2_cocoon_0_0",
    "cs2_cold_campfire_0_0",
-   "cs2_crypt_stair_0_0",
-   "cs2_den_pit_0_0",
-   "cs2_elven_bier_0_0"
+   "cs2_crypt_stair_0_0"
   ],
   [
+   "cs2_brood_web_burned_1_0",
+   "cs2_brood_web_whole_1_0",
    "",
    "",
    "",
@@ -59,11 +75,11 @@
    "",
    "cs2_cocoon_1_0",
    "",
-   "",
-   "",
-   "cs2_elven_bier_1_0"
+   ""
   ],
   [
+   "cs2_den_pit_0_0",
+   "cs2_elven_bier_0_0",
    "cs2_elven_sarcophagus_0_0",
    "cs2_elven_sconce_cold_0_0",
    "cs2_elven_sconce_lit_0_0",
@@ -73,11 +89,11 @@
    "cs2_gaoler_desk_0_0",
    "cs2_gloam_mouth_0_0",
    "cs2_gloam_mouth_0_1",
-   "cs2_grave_goods_0_0",
-   "cs2_grave_niches_0_0",
-   ""
+   "cs2_grave_goods_0_0"
   ],
   [
+   "",
+   "cs2_elven_bier_1_0",
    "cs2_elven_sarcophagus_1_0",
    "",
    "",
@@ -87,11 +103,10 @@
    "",
    "cs2_gloam_mouth_1_0",
    "cs2_gloam_mouth_1_1",
-   "",
-   "cs2_grave_niches_1_0",
    ""
   ],
   [
+   "cs2_grave_niches_0_0",
    "cs2_great_oak_0_0",
    "cs2_great_oak_0_1",
    "cs2_great_oak_0_2",
@@ -100,12 +115,12 @@
    "cs2_great_web_burned_0_1",
    "cs2_great_web_whole_0_0",
    "cs2_great_web_whole_0_1",
-   "cs2_guano_heap_0_0",
-   "cs2_king_bier_0_0",
-   "cs2_king_bier_0_1",
+   "cs2_grotto_chain_0_0",
+   "cs2_grotto_chain_taut_0_0",
    ""
   ],
   [
+   "cs2_grave_niches_1_0",
    "cs2_great_oak_1_0",
    "cs2_great_oak_1_1",
    "cs2_great_oak_1_2",
@@ -115,11 +130,11 @@
    "cs2_great_web_whole_1_0",
    "cs2_great_web_whole_1_1",
    "",
-   "cs2_king_bier_1_0",
-   "cs2_king_bier_1_1",
+   "",
    ""
   ],
   [
+   "",
    "cs2_great_oak_2_0",
    "cs2_great_oak_2_1",
    "cs2_great_oak_2_2",
@@ -130,10 +145,10 @@
    "",
    "",
    "",
-   "",
    ""
   ],
   [
+   "",
    "cs2_great_oak_3_0",
    "cs2_great_oak_3_1",
    "cs2_great_oak_3_2",
@@ -144,159 +159,158 @@
    "",
    "",
    "",
-   "",
    ""
   ],
   [
+   "cs2_grotto_raft_0_0",
+   "cs2_grotto_raft_0_1",
+   "cs2_guano_heap_0_0",
+   "cs2_king_bier_0_0",
+   "cs2_king_bier_0_1",
    "cs2_king_door_closed_0_0",
    "cs2_king_door_closed_0_1",
    "cs2_king_door_open_0_0",
    "cs2_king_door_open_0_1",
    "cs2_lamp_seam_closed_0_0",
    "cs2_lamp_seam_open_0_0",
-   "cs2_lamp_stand_full_0_0",
-   "cs2_lamp_stand_taken_0_0",
-   "cs2_moon_pool_0_0",
-   "cs2_moon_pool_0_1",
-   "cs2_moon_tablet_0_0",
-   "cs2_moon_tablet_0_1"
+   "cs2_lamp_stand_full_0_0"
   ],
   [
+   "cs2_grotto_raft_1_0",
+   "cs2_grotto_raft_1_1",
+   "",
+   "cs2_king_bier_1_0",
+   "cs2_king_bier_1_1",
    "cs2_king_door_closed_1_0",
    "cs2_king_door_closed_1_1",
    "cs2_king_door_open_1_0",
    "cs2_king_door_open_1_1",
    "",
    "",
-   "cs2_lamp_stand_full_1_0",
-   "cs2_lamp_stand_taken_1_0",
-   "cs2_moon_pool_1_0",
-   "cs2_moon_pool_1_1",
-   "cs2_moon_tablet_1_0",
-   "cs2_moon_tablet_1_1"
+   "cs2_lamp_stand_full_1_0"
   ],
   [
+   "cs2_lamp_stand_taken_0_0",
+   "cs2_moon_pool_0_0",
+   "cs2_moon_pool_0_1",
+   "cs2_moon_tablet_0_0",
+   "cs2_moon_tablet_0_1",
    "cs2_moonstep_lit_0_0",
    "cs2_moonstep_plain_0_0",
    "cs2_moonstones_awake_0_0",
    "cs2_moonstones_awake_0_1",
    "cs2_moonstones_awake_0_2",
    "cs2_moonstones_awake_0_3",
-   "cs2_moonstones_awake_0_4",
-   "cs2_moonstones_dormant_0_0",
-   "cs2_moonstones_dormant_0_1",
-   "cs2_moonstones_dormant_0_2",
-   "cs2_moonstones_dormant_0_3",
-   "cs2_moonstones_dormant_0_4"
+   "cs2_moonstones_awake_0_4"
   ],
   [
+   "cs2_lamp_stand_taken_1_0",
+   "cs2_moon_pool_1_0",
+   "cs2_moon_pool_1_1",
+   "cs2_moon_tablet_1_0",
+   "cs2_moon_tablet_1_1",
    "",
    "",
    "cs2_moonstones_awake_1_0",
    "cs2_moonstones_awake_1_1",
    "cs2_moonstones_awake_1_2",
    "cs2_moonstones_awake_1_3",
-   "cs2_moonstones_awake_1_4",
-   "cs2_moonstones_dormant_1_0",
-   "cs2_moonstones_dormant_1_1",
-   "cs2_moonstones_dormant_1_2",
-   "cs2_moonstones_dormant_1_3",
-   "cs2_moonstones_dormant_1_4"
+   "cs2_moonstones_awake_1_4"
   ],
   [
+   "cs2_moonstones_dormant_0_0",
+   "cs2_moonstones_dormant_0_1",
+   "cs2_moonstones_dormant_0_2",
+   "cs2_moonstones_dormant_0_3",
+   "cs2_moonstones_dormant_0_4",
    "cs2_moonwell_grove_0_0",
    "cs2_moonwell_grove_0_1",
    "cs2_moonwell_grove_0_2",
    "cs2_moonwell_open_0_0",
    "cs2_moonwell_open_0_1",
    "cs2_moonwell_sealed_0_0",
-   "cs2_moonwell_sealed_0_1",
-   "cs2_prison_chute_0_0",
-   "cs2_root_steps_down_0_0",
-   "cs2_root_steps_up_0_0",
-   "cs2_rope_ladder_0_0",
-   "cs2_rope_top_0_0"
+   "cs2_moonwell_sealed_0_1"
   ],
   [
+   "cs2_moonstones_dormant_1_0",
+   "cs2_moonstones_dormant_1_1",
+   "cs2_moonstones_dormant_1_2",
+   "cs2_moonstones_dormant_1_3",
+   "cs2_moonstones_dormant_1_4",
    "cs2_moonwell_grove_1_0",
    "cs2_moonwell_grove_1_1",
    "cs2_moonwell_grove_1_2",
    "cs2_moonwell_open_1_0",
    "cs2_moonwell_open_1_1",
    "cs2_moonwell_sealed_1_0",
-   "cs2_moonwell_sealed_1_1",
-   "cs2_prison_chute_1_0",
-   "",
-   "",
-   "cs2_rope_ladder_1_0",
-   ""
+   "cs2_moonwell_sealed_1_1"
   ],
   [
+   "",
+   "",
+   "",
+   "",
+   "",
    "cs2_moonwell_grove_2_0",
    "cs2_moonwell_grove_2_1",
    "cs2_moonwell_grove_2_2",
    "",
    "",
    "",
-   "",
-   "",
-   "",
-   "",
-   "",
    ""
   ],
   [
+   "cs2_prison_chute_0_0",
+   "cs2_root_steps_down_0_0",
+   "cs2_root_steps_up_0_0",
+   "cs2_rope_ladder_0_0",
+   "cs2_rope_top_0_0",
    "cs2_shaft_great_0_0",
    "cs2_shaft_great_0_1",
    "cs2_shaft_landing_0_0",
    "cs2_shaft_marker_0_0",
    "cs2_shaft_small_0_0",
    "cs2_sunstone_0_0",
-   "cs2_torch_rack_full_0_0",
-   "cs2_torch_rack_taken_0_0",
-   "cs2_web_burned_0_0",
-   "cs2_web_whole_0_0",
-   "cs2_webwood_thicket_0_0",
-   "cs2_webwood_thicket_0_1"
+   "cs2_torch_rack_full_0_0"
   ],
   [
+   "cs2_prison_chute_1_0",
+   "",
+   "",
+   "cs2_rope_ladder_1_0",
+   "",
    "cs2_shaft_great_1_0",
    "cs2_shaft_great_1_1",
    "",
    "",
    "",
    "cs2_sunstone_1_0",
-   "cs2_torch_rack_full_1_0",
-   "cs2_torch_rack_taken_1_0",
-   "",
-   "",
-   "cs2_webwood_thicket_1_0",
-   "cs2_webwood_thicket_1_1"
+   "cs2_torch_rack_full_1_0"
   ],
   [
+   "cs2_torch_rack_taken_0_0",
+   "cs2_web_burned_0_0",
+   "cs2_web_whole_0_0",
+   "cs2_webwood_thicket_0_0",
+   "cs2_webwood_thicket_0_1",
    "cs2_webwort_0_0",
    "cs2_woodcutter_tent_0_0",
    "cs2_woodcutter_tent_0_1",
    "cs2_woodcutters_board_0_0",
    "",
    "",
-   "",
-   "",
-   "",
-   "",
-   "",
    ""
   ],
   [
+   "cs2_torch_rack_taken_1_0",
+   "",
+   "",
+   "cs2_webwood_thicket_1_0",
+   "cs2_webwood_thicket_1_1",
    "",
    "cs2_woodcutter_tent_1_0",
    "cs2_woodcutter_tent_1_1",
    "cs2_woodcutters_board_1_0",
-   "",
-   "",
-   "",
-   "",
-   "",
    "",
    "",
    ""
@@ -367,38 +381,40 @@
    ],
    "source": "render",
    "cells": [
-    1,
-    2
+    2,
+    3
    ],
-   "sheet": "r2_icons",
+   "sheet": "r3_beacon",
    "box": 1,
-   "sha256": "26f4b4151b25eae149b251b960a81224258a6e05526d3335fce3877ee09a854c",
-   "size": [
-    1536,
-    1024
-   ],
-   "method": "majority x4.000"
-  },
-  "beacon_tower_lit": {
-   "at": [
-    6,
-    0
-   ],
-   "source": "render",
-   "cells": [
-    1,
-    2
-   ],
-   "sheet": "r2_icons",
-   "box": 2,
-   "sha256": "26f4b4151b25eae149b251b960a81224258a6e05526d3335fce3877ee09a854c",
+   "sha256": "4d6ce71b7853f0d7bc047e8ec5bca68ac80082066bf05f0530402266bc20c947",
    "size": [
     1536,
     1024
    ],
    "method": "majority x4.000",
+   "replaces": "r2_icons box 1"
+  },
+  "beacon_tower_lit": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    3
+   ],
+   "sheet": "r3_beacon",
+   "box": 2,
+   "sha256": "4d6ce71b7853f0d7bc047e8ec5bca68ac80082066bf05f0530402266bc20c947",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000",
+   "replaces": "r2_icons box 2",
    "pair": "beacon_tower",
-   "changed": 0.0681,
+   "changed": 0.0926,
    "shift": [
     0,
     0
@@ -406,7 +422,7 @@
   },
   "birch_tree": {
    "at": [
-    7,
+    9,
     0
    ],
    "source": "render",
@@ -426,7 +442,7 @@
   },
   "brood_nest": {
    "at": [
-    8,
+    10,
     0
    ],
    "source": "render",
@@ -445,8 +461,8 @@
   },
   "brood_web_burned": {
    "at": [
-    10,
-    0
+    0,
+    3
    ],
    "source": "render",
    "cells": [
@@ -470,8 +486,8 @@
   },
   "brood_web_whole": {
    "at": [
-    11,
-    0
+    1,
+    3
    ],
    "source": "render",
    "cells": [
@@ -489,8 +505,8 @@
   },
   "chopping_block": {
    "at": [
-    0,
-    2
+    2,
+    3
    ],
    "source": "render",
    "cells": [
@@ -508,8 +524,8 @@
   },
   "chute_corner_nw": {
    "at": [
-    1,
-    2
+    3,
+    3
    ],
    "source": "render",
    "cells": [
@@ -527,8 +543,8 @@
   },
   "chute_corner_ws": {
    "at": [
-    2,
-    2
+    4,
+    3
    ],
    "source": "render",
    "cells": [
@@ -546,8 +562,8 @@
   },
   "chute_h": {
    "at": [
-    3,
-    2
+    5,
+    3
    ],
    "source": "render",
    "cells": [
@@ -565,8 +581,8 @@
   },
   "chute_head": {
    "at": [
-    4,
-    2
+    6,
+    3
    ],
    "source": "render",
    "cells": [
@@ -584,8 +600,8 @@
   },
   "chute_lip": {
    "at": [
-    5,
-    2
+    7,
+    3
    ],
    "source": "render",
    "cells": [
@@ -603,8 +619,8 @@
   },
   "chute_v": {
    "at": [
-    6,
-    2
+    8,
+    3
    ],
    "source": "render",
    "cells": [
@@ -622,8 +638,8 @@
   },
   "cocoon": {
    "at": [
-    7,
-    2
+    9,
+    3
    ],
    "source": "render",
    "cells": [
@@ -641,8 +657,8 @@
   },
   "cold_campfire": {
    "at": [
-    8,
-    2
+    10,
+    3
    ],
    "source": "render",
    "cells": [
@@ -660,8 +676,8 @@
   },
   "crypt_stair": {
    "at": [
-    9,
-    2
+    11,
+    3
    ],
    "source": "render",
    "cells": [
@@ -679,8 +695,8 @@
   },
   "den_pit": {
    "at": [
-    10,
-    2
+    0,
+    5
    ],
    "source": "render",
    "cells": [
@@ -698,8 +714,8 @@
   },
   "elven_bier": {
    "at": [
-    11,
-    2
+    1,
+    5
    ],
    "source": "render",
    "cells": [
@@ -717,8 +733,8 @@
   },
   "elven_sarcophagus": {
    "at": [
-    0,
-    4
+    2,
+    5
    ],
    "source": "render",
    "cells": [
@@ -736,8 +752,8 @@
   },
   "elven_sconce_cold": {
    "at": [
-    1,
-    4
+    3,
+    5
    ],
    "source": "render",
    "cells": [
@@ -755,8 +771,8 @@
   },
   "elven_sconce_lit": {
    "at": [
-    2,
-    4
+    4,
+    5
    ],
    "source": "render",
    "cells": [
@@ -780,8 +796,8 @@
   },
   "fallen_watchstone": {
    "at": [
-    3,
-    4
+    5,
+    5
    ],
    "source": "render",
    "cells": [
@@ -799,8 +815,8 @@
   },
   "false_wall_stone_pressed": {
    "at": [
-    5,
-    4
+    7,
+    5
    ],
    "source": "render",
    "cells": [
@@ -824,8 +840,8 @@
   },
   "gaoler_desk": {
    "at": [
-    6,
-    4
+    8,
+    5
    ],
    "source": "render",
    "cells": [
@@ -843,8 +859,8 @@
   },
   "gloam_mouth": {
    "at": [
-    7,
-    4
+    9,
+    5
    ],
    "source": "render",
    "cells": [
@@ -863,8 +879,8 @@
   },
   "grave_goods": {
    "at": [
-    9,
-    4
+    11,
+    5
    ],
    "source": "render",
    "cells": [
@@ -883,8 +899,8 @@
   },
   "grave_niches": {
    "at": [
-    10,
-    4
+    0,
+    7
    ],
    "source": "render",
    "cells": [
@@ -902,8 +918,8 @@
   },
   "great_oak": {
    "at": [
-    0,
-    6
+    1,
+    7
    ],
    "source": "render",
    "cells": [
@@ -921,8 +937,8 @@
   },
   "great_web_burned": {
    "at": [
-    4,
-    6
+    5,
+    7
    ],
    "source": "render",
    "cells": [
@@ -946,8 +962,8 @@
   },
   "great_web_whole": {
    "at": [
-    6,
-    6
+    7,
+    7
    ],
    "source": "render",
    "cells": [
@@ -963,10 +979,73 @@
    ],
    "method": "majority x4.167"
   },
+  "grotto_chain": {
+   "at": [
+    9,
+    7
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r3_grotto_raft",
+   "box": 1,
+   "sha256": "69cdf912eade881352703f599f8ddad0e4bc42757fa41926efffc2daa8cdd941",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
+  "grotto_chain_taut": {
+   "at": [
+    10,
+    7
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r3_grotto_raft",
+   "box": 2,
+   "sha256": "69cdf912eade881352703f599f8ddad0e4bc42757fa41926efffc2daa8cdd941",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000",
+   "pair": "grotto_chain",
+   "changed": 0.3245,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "grotto_raft": {
+   "at": [
+    0,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "r3_grotto_raft",
+   "box": 3,
+   "sha256": "69cdf912eade881352703f599f8ddad0e4bc42757fa41926efffc2daa8cdd941",
+   "size": [
+    1536,
+    1024
+   ],
+   "method": "majority x4.000"
+  },
   "guano_heap": {
    "at": [
-    8,
-    6
+    2,
+    11
    ],
    "source": "render",
    "cells": [
@@ -984,8 +1063,8 @@
   },
   "king_bier": {
    "at": [
-    9,
-    6
+    3,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1003,8 +1082,8 @@
   },
   "king_door_closed": {
    "at": [
-    0,
-    10
+    5,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1022,8 +1101,8 @@
   },
   "king_door_open": {
    "at": [
-    2,
-    10
+    7,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1047,8 +1126,8 @@
   },
   "lamp_seam_closed": {
    "at": [
-    4,
-    10
+    9,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1066,8 +1145,8 @@
   },
   "lamp_seam_open": {
    "at": [
-    5,
-    10
+    10,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1091,8 +1170,8 @@
   },
   "lamp_stand_full": {
    "at": [
-    6,
-    10
+    11,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1110,8 +1189,8 @@
   },
   "lamp_stand_taken": {
    "at": [
-    7,
-    10
+    0,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1135,8 +1214,8 @@
   },
   "moon_pool": {
    "at": [
-    8,
-    10
+    1,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1154,8 +1233,8 @@
   },
   "moon_tablet": {
    "at": [
-    10,
-    10
+    3,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1173,8 +1252,8 @@
   },
   "moonstep_lit": {
    "at": [
-    0,
-    12
+    5,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1198,8 +1277,8 @@
   },
   "moonstep_plain": {
    "at": [
-    1,
-    12
+    6,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1217,8 +1296,8 @@
   },
   "moonstones_awake": {
    "at": [
-    2,
-    12
+    7,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1243,8 +1322,8 @@
   },
   "moonstones_dormant": {
    "at": [
-    7,
-    12
+    0,
+    15
    ],
    "source": "render",
    "cells": [
@@ -1263,8 +1342,8 @@
   },
   "moonwell_grove": {
    "at": [
-    0,
-    14
+    5,
+    15
    ],
    "source": "render",
    "cells": [
@@ -1282,8 +1361,8 @@
   },
   "moonwell_open": {
    "at": [
-    3,
-    14
+    8,
+    15
    ],
    "source": "render",
    "cells": [
@@ -1307,8 +1386,8 @@
   },
   "moonwell_sealed": {
    "at": [
-    5,
-    14
+    10,
+    15
    ],
    "source": "render",
    "cells": [
@@ -1326,8 +1405,8 @@
   },
   "prison_chute": {
    "at": [
-    7,
-    14
+    0,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1345,8 +1424,8 @@
   },
   "root_steps_down": {
    "at": [
-    8,
-    14
+    1,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1364,8 +1443,8 @@
   },
   "root_steps_up": {
    "at": [
-    9,
-    14
+    2,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1383,8 +1462,8 @@
   },
   "rope_ladder": {
    "at": [
-    10,
-    14
+    3,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1402,8 +1481,8 @@
   },
   "rope_top": {
    "at": [
-    11,
-    14
+    4,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1421,8 +1500,8 @@
   },
   "shaft_great": {
    "at": [
-    0,
-    17
+    5,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1440,8 +1519,8 @@
   },
   "shaft_landing": {
    "at": [
-    2,
-    17
+    7,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1459,8 +1538,8 @@
   },
   "shaft_marker": {
    "at": [
-    3,
-    17
+    8,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1478,8 +1557,8 @@
   },
   "shaft_small": {
    "at": [
-    4,
-    17
+    9,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1497,8 +1576,8 @@
   },
   "sunstone": {
    "at": [
-    5,
-    17
+    10,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1516,8 +1595,8 @@
   },
   "torch_rack_full": {
    "at": [
-    6,
-    17
+    11,
+    18
    ],
    "source": "render",
    "cells": [
@@ -1535,8 +1614,8 @@
   },
   "torch_rack_taken": {
    "at": [
-    7,
-    17
+    0,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1560,8 +1639,8 @@
   },
   "web_burned": {
    "at": [
-    8,
-    17
+    1,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1585,8 +1664,8 @@
   },
   "web_whole": {
    "at": [
-    9,
-    17
+    2,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1604,8 +1683,8 @@
   },
   "webwood_thicket": {
    "at": [
-    10,
-    17
+    3,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1624,8 +1703,8 @@
   },
   "webwort": {
    "at": [
-    0,
-    19
+    5,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1643,8 +1722,8 @@
   },
   "woodcutter_tent": {
    "at": [
-    1,
-    19
+    6,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1662,8 +1741,8 @@
   },
   "woodcutters_board": {
    "at": [
-    3,
-    19
+    8,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1683,79 +1762,79 @@
  "materials": {
   "cs2_barrow_floor": [
    0,
-   1008,
+   1056,
    192,
    192
   ],
   "cs2_barrow_wall_face": [
    192,
-   1008,
+   1056,
    192,
    96
   ],
   "cs2_gloam_floor": [
    384,
-   1008,
+   1056,
    192,
    192
   ],
   "cs2_gloam_wall_face": [
    0,
-   1200,
+   1248,
    192,
    96
   ],
   "cs2_grove_floor": [
    192,
-   1200,
+   1248,
    192,
    192
   ],
   "cs2_grove_trunk_face": [
    384,
-   1200,
+   1248,
    192,
    96
   ],
   "cs2_heartwood_floor": [
    0,
-   1392,
+   1440,
    192,
    192
   ],
   "cs2_heartwood_wall_face": [
    192,
-   1392,
+   1440,
    192,
    96
   ],
   "cs2_webwood_canopy": [
    384,
-   1392,
+   1440,
    192,
    192
   ],
   "cs2_webwood_floor": [
    0,
-   1584,
+   1632,
    192,
    192
   ],
   "cs2_webwood_trunk_face": [
    192,
-   1584,
+   1632,
    192,
    96
   ],
   "cs2_wellcave_floor": [
    384,
-   1584,
+   1632,
    192,
    192
   ],
   "cs2_wellcave_wall_face": [
    0,
-   1776,
+   1824,
    192,
    96
   ]
@@ -2027,5 +2106,5 @@
    "file": "textures/wellcave_wall_face.png"
   }
  },
- "note": "CS-2 art pack (pass CS): 81 of 68 pieces are the user's renders, the rest code-drawn placeholders (gen/cs2_placeholder_pieces.py) until their renders arrive"
+ "note": "CS-2 art pack (pass CS): 84 of 71 pieces are the user's renders, the rest code-drawn placeholders (gen/cs2_placeholder_pieces.py) until their renders arrive"
 }

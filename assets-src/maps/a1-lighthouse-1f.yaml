@@ -25,7 +25,7 @@ materials:
     from: cs2t_tower_floor
     shade: 0.85
   carpet:
-    from: cs2t_tower_ground2
+    from: cs2t_tower_floor
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -148,7 +148,15 @@ no_unreachable_walkable:
 canSave: true
 exit: {map: overworld, entrance: a1_lighthouse}
 face_phase: band_top
-edge_blend: {ground2: +, kerb: true, soft: false, rubble: cs2t_tower_rubble}
+edge_blend:
+  ground2: +
+  kerb: false
+  soft: false
+  pool:
+    lift: 0.45
+    warm: [248, 236, 200]
+    steps: 6
+  rubble: cs2t_tower_rubble
 inspect:
 - x: 16
   y: 13

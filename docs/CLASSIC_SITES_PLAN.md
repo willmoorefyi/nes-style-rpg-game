@@ -1043,6 +1043,118 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
   and the cellar lay no ground 2 (`_`) yet, so their aisle and trodden earth are loaded but unseen; a magenta fringe
   px beside Gloam B1's stalagmite predates this import.
 
+### Beacon tower 2x3 and the 3F light pool (branch `beacon-2x3`, 2026-12-08)
+
+- The user's playtest: the CS art import's 1x2 beacon tower read far too small (the brief asked for a "SMALL" tower).
+  Ruling: 2x3, the lighthouse's footprint. One Drive job, `cs-art-beacon-2x3` (pack and review in
+  `~/temp/ff-game/cs_art_fix/beacon_2x3/`), recorded as sheet `r3_beacon`, round 3 (`cs2_art_cut.py --add-job ...
+  --round 3`; a round-2+ box cuts at its own `cells`, so `r2_icons`' 1x2 boxes stay recorded and are replaced). The
+  pair realigns at shift (0, 0), 9.3 % changed, all in the top row. The 1x2 art is in `approved/_retired/cs2_sites_v1/`.
+- Placement: `cs03_beacon_tower` 2x3 at (200, 151), `collide: alpha`, door [0, 2] on the world door (200, 153); the
+  sign stays at (199, 153) and the tower's bottom-right cell closes the east side (the guard stone is gone: one way in
+  from the south); the look is on (201, 153). The lit patch `a1_cs03_beacon_lit` is the top row (200-201, 151), the
+  flame glow at cell (200, 151), art px (45, 18). The worldElements ids are unchanged.
+- 3F (the user's second note): the brazier platform is the tower set's own floor in the floor's phase under a pool of
+  warm light, as before the import: E8 (`site_edges.e8_pool`, the tower's `edges.pool`: lift 0.45 toward
+  (248, 236, 200), 6 Bayer-dithered levels, an ellipse inscribed in the platform's box, nothing at its rim); no E1 band
+  with a pool; the set's ground 2 is kept, unused there. The pool's centre is the platform's (half a cell east of the
+  brazier, which stands at x 17 of the 15-20 platform).
+- Gates: `world.py` every line OK (`sites`: 12 sites, 10 world doors, 18 icons); the world compiled in 6 min 48 s
+  (1 chunk, the lit patch and the Mode 7 atlas changed); `--check-determinism --changed --base mainline overworld`
+  deterministic (the full check: site_edges.py changed the compiler digest; 11 min 23 s); `mode7_atlas.py
+  --check-determinism` deterministic; `a1-lighthouse-3f` deterministic (only its art changes); every touched layout
+  script re-run leaves `assets-src/maps` clean; `cs2_art_cut.py --check` OK; `site_paint.py` selftest OK (E8 case
+  added); `npm run build` OK; `npm run test:fast` 609 files, 15,229 tests passed (2 workers, 7 min 28 s); `npm run quest
+  -- --strict` OK (899,924 states); `npm run sites` 12 sites OK; `npm run sites:walk -- --only cs03` OK (162 steps in,
+  1 lever, 1 prop changed); `gen/selftest.py` ALL PASSED (24 min). `--mutate` not run (no gate row, element id or
+  `nonLoadBearing` changed: the lit patch keeps its id, only its cells).
+
+### The grotto raft (branch `beacon-2x3`, 2026-12-09)
+
+- The user's playtest: in the Beacon Tower Grotto the islet and the smugglers' cave mouth were in view but never
+  reachable. Now both banks are real places and a shortcut joins them:
+  - the grotto's islet bank (rows 11-15, x 9-20) is walkable ground; the cave mouth (17, 11) is a passage down to
+    Smugglers' Cove B1 (its door cell (17, 12), entrance `islet` (17, 13));
+  - B1's old "fallen-in" keepers' stair is a stair up (`stairs_up(8, 3)`, entrance `grotto_stair` (8, 5)) to that
+    islet bank: causeway -> the cove door -> B1 -> up onto the islet, looking back across the water at the tower
+    ledge (M8, a same-site transition with art at both ends);
+  - the water stays uncrossable from both banks.
+- The shortcut: the keepers' windlass at (13, 11) on the islet's north edge, wound from the west only (a stalagmite
+  closes its south side, so the walk sees it). It is an M2 lever: `requiredFlag: CS03_BEACON`, a `blockedText`, once,
+  `setFlag: CS03_RAFT`. Three patches on that flag:
+  - `cs03_raft_across`: the narrows (11-12, 9-10) become walkable, the raft drawn on them. The ground is rock under the
+    raft, because a placed object may not stand on a bridge cell and a wet patch would draw the shimmer over the logs.
+  - `cs03_raft_bank`: the bank where the raft lay becomes floor.
+  - `cs03_raft_chain`: the chain is shown taut.
+  From then on the ledge and the islet are one shore, a two-way shortcut tower <-> cove.
+- How the shortcut is declared and checked:
+  - `sites.yaml` `shortcuts: [CS03_RAFT]`.
+  - The cs03 test proves the raft is the only way across, the islet and the raft need the beacon, the first way onto
+    the islet is up from B1, and the raft joins both banks.
+  - `siteRoute` now routes a site with `shortcuts` through a state with them set before the boss, so `sites:walk`
+    winds the windlass and diffs its props.
+- Hints (L5): a look on each bank about the view across (the ledge's two read differently once the raft is across);
+  the keepers' marks by the cave mouth and the islet's view back, both within 6 cells of the windlass.
+- Art: Drive job `cs-art-grotto-raft` (pack and review in `~/temp/ff-game/cs_art_fix/beacon_2x3/grotto/`), recorded as
+  sheet `r3_grotto_raft`, round 3. The pieces: `grotto_chain` / `grotto_chain_taut` (a pair, realigned at shift (0, 0),
+  32 % changed) and `grotto_raft` 2x2 (one piece, on the bank and across). Previews: `?mute=1&scenario=cs_03_grotto |
+  cs_03_raft | cs_03_raft_across`.
+- Gates: both layouts re-run clean; `a1-lighthouse-grotto` and `a1-cove-b1` deterministic; `cs2_art_cut.py --check` OK;
+  no world data changed (world.py not re-run); `npm run build` OK; `npm run test:fast` 609 files, 15,242 tests passed
+  (2 workers, 510 s); `npm run sites` 12 sites OK (cs03 9,031 states); `npm run quest -- --strict` OK; `npm run
+  sites:walk -- --only cs03` OK (222 steps in, 2 levers, 3 props changed on screen, none unseen).
+
+### The gaolers' chute as a real chute (branch `beacon-2x3`, 2026-12-09)
+
+- The user's playtest ruling: the Gloam B1's gaolers' chute must act like a chute. It is now an M5 forced path
+  (`MapData.conveyors`, the CS-3 rails' machinery) with a new `ride: slide` (no cart, 2.5x a walk against a cart's
+  1.6x), in place of the old M8 same-map transition on the lip:
+  - `gaolers_chute`: a step onto the head (layout (32, 3), compiled (32, 4); the gallery's east end is one step west)
+    slides the hero, input held, along the gallery row, down the crag's wall (x 46), back west along the passage row
+    and over the lip to the landing (31, 26) below it: 52 cells, 51 real steps (`playerMove` each), about 4.5 s in the
+    browser. Rule 21 holds: the slide is drawn cell by cell over the chute tiles.
+  - `chute_lip_push`: a step onto the lip from the passage pushes the hero straight back to the landing, still
+    facing the chute (`keepFacing`, `back`); the first time on a map load the line "The chute is too steep and slick
+    to climb." (`text`, shown at the ride's end through `FieldSitesDeps.say`).
+  - The chute's cells but the head and the lip are ride-only (blocked to walking, the tiles drawn as before), so the
+    chute is never climbed or walked. No random battle rolls on the chute or the lip; one roll at the landing.
+- Engine: `PlayerController.ride(cells, 'cart' | 'slide', keepFacing)`; the validator takes `ride: slide`,
+  `keepFacing`, `text`; `site_walls.pad_top` now shifts a floor's conveyors with it (the Gloam B1 is padded one row).
+- Solver honesty: the chute is a one-way edge (gallery -> passage). `linesNeeded` (S6) now counts a line as needed
+  when, without it, some state has no way out, not only when its far end is lost (the chute's far end, the passage,
+  is walked to from the door; without the chute the gallery is stuck, S2). L1: a prop wholly on a line's ride-only
+  cells answers nothing (no hero ever stands beside it; `SiteFloor.prop_looks`, `siteProps.test.ts`); the head and
+  the lip answer, the lip with its own look.
+- Tests: `tests/systems/forcedPath.test.ts` (the slide, the push, the rolls, the validator), the new
+  `tests/entities/playerForced.test.ts` (slide speed, input held, the kept facing), `cs3Mechanics.test.ts` (the
+  compiled chute in the field, the push line once a map load), `tests/sites/cs08_gloam.test.ts` (no same-map
+  transition, only head and lip walkable, the one-way edge, RED: no push line climbs back to the gallery; RED: no
+  chute leaves the gallery stuck), `tests/sites/rails.test.ts` (a loft's only way out is needed; RED: a second exit
+  makes it pointless). Scenarios `cs_08_chute` (one step before the head) and `cs0_maze` (the push). Frames of the
+  slide and the push in `~/temp/ff-game/cs_art_fix/gloam_chute/`.
+- Gates: every site layout re-run, only `elf-gloam-b1` changed; it compiles deterministic; `git diff --exit-code`
+  clean after the compile; `npm run build` OK; `npm run test:fast` 610 files, 15,257 tests passed (2 workers, 448 s,
+  with the quest check beside it); `npm run sites` 12 sites OK (cs08 2,470 states); `npm run sites:walk -- --only
+  cs08,cs03` OK (cs08's way out slides the chute: 86 steps to the boss, 38 out; cs03 222 / 63); `npm run quest --
+  --strict` OK.
+
+### int-beacon result (integration batch, 2026-12-09)
+
+- Cut from `mainline` at 8afb2ac1 (castles), then `beacon-2x3` merged (the 2x3 beacon tower, the tower 3F light pool,
+  the grotto raft, the Gloam's chute as a real chute). No conflicts. The cutters' `--check` (cs2_art_cut, cs2_tex_cut,
+  cs3_art_cut, town_theme_cut) OK; all 80 layout scripts and `world.py` re-run, `assets-src/maps` unchanged; every map
+  recompiled (12 min 10 s): only the world's `build.compiler` digest changed (the merged compiler closure), every
+  chunk byte-equal; committed.
+- Gates: `build_map.py --check-determinism --changed --base 8afb2ac1 overworld` deterministic (fell back to the full
+  check, the compiler digest differs; 12 min); `mode7_atlas.py --check-determinism overworld` deterministic (9 s);
+  `git diff --exit-code assets assets-src/maps` clean; `npm run build` OK; `npm run test:fast` 610 files, 15,257 tests
+  passed (default workers, 157 s); `npm run quest -- --strict --mutate --jobs 6` OK (899,924 states; 70 gate rows, 127
+  elements; 130 jobs on 6 workers, wall 1876 s, cache stored 5b52a79de99a; 34 min 18 s, beside the gen selftest);
+  `--strict --only c --from-reset` OK (195 reset states, 6,643,476 states searched; 18 min 49 s); `npm run test:full`
+  612 files, 15,289 passed and 2 skipped, cache hit 5b52a79de99a (audit 194 s), 8 min 9 s at 2 workers; `npm run
+  sites` 12 sites, 0 failing; `npm run sites:walk` 12 sites, 0 failing (31 min, its own server on 5199 with a scratch
+  vite cache); `npm run travel` 80 rows in window; `grind-fit --check` OK; `gen/selftest.py` ALL PASSED (26 min).
+
 ### CS-3 result (branch `cs-3`, EARTH sites 9, 10, 11, 28)
 
 - Built from the user-approved design sheets (`~/temp/ff-game/cs3/design/`, approved 2026-12-08): 11 maps, 36 chests

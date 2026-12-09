@@ -42,8 +42,11 @@ CAVE = {"floor_stone": {"from": "cs2t_sea_cave_floor"}, "rubble": {"from": "cs2t
         "in_wall_top": {"from": "cs2t_sea_cave_ceiling"}, "in_wall_face": {"from": "cs2t_sea_cave_face"},
         "floor": {"from": "cs2t_sea_cave_ground2"}, "carpet": {"from": "cs2t_sea_cave_floor", "shade": 0.6},
         "water": {"from": "cs2t_sea_cave_water"}}
-# a signal tower on its matched set (12_tower): warm dressed flags, tarred stone walls, the brazier platform (`+`)
-TOWER = _set("tower", "+")
+# a signal tower on its matched set (12_tower): warm dressed flags, tarred stone walls, the brazier platform (`+`).
+# Beacon-2x3 (the user's playtest of 3F, 2026-12-08): the platform is the set's own floor (same stones, in the floor's
+# phase) under a pool of warm light (E8, `edges.pool` in site_places.json), as before the CS art import; the set's
+# ground 2 stays in the set, unused here
+TOWER = {**_set("tower", "+"), "carpet": {"from": "cs2t_tower_floor"}}
 # CS-2 fix: the den on its matched texture set (08_den): the canopy, the earth bank, the floor, the bedding (`+`)
 DEN = {"floor_stone": {"from": "cs2t_den_floor"}, "rubble": {"from": "cs2t_den_floor"},
        "in_wall_top": {"from": "cs2t_den_ceiling"}, "in_wall_face": {"from": "cs2t_den_face"},
@@ -171,11 +174,12 @@ class SiteFloor(Room):
                 out.append(rec)
         return out
 
-    def prop_looks(self) -> tuple[list[dict], list[tuple[int, int]]]:
+    def prop_looks(self, rails: frozenset = frozenset()) -> tuple[list[dict], list[tuple[int, int]]]:
         """CS-1L (L1): a default inspect cell (its kind's line, `PROPS`) on the foot of every interactive prop that has
         none of its own (an inspect cell on one of its cells, or on a blocked cell beside it), else on another of its
         cells with a free walkable 4-neighbour; and the props skipped for having none (the compiler's rule for an
-        inspect cell; siteProps.test.ts then fails)."""
+        inspect cell; siteProps.test.ts then fails). A prop wholly on `rails` (M5's ride-only cells) is never beside
+        the hero: it takes none."""
         own = {(c["x"], c["y"]) for c in self.inspect}
         have = set(own)
         taken = {(n["x"], n["y"]) for n in self.npcs}
@@ -194,6 +198,8 @@ class SiteFloor(Room):
                 continue
             parts = o.get("parts") or [[None]]
             cells = [(o["x"] + i, o["y"] + j) for j, r in enumerate(parts) for i, p in enumerate(r) if p]
+            if all(c in rails and c in taken for c in cells):
+                continue
             beside = {(x + dx, y + dy) for x, y in cells for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1))}
             if set(cells) & own or any(c in own and not walk(*c) for c in beside - set(cells)):
                 continue
@@ -228,7 +234,7 @@ class SiteFloor(Room):
         RULES.poses(self.objects + [o for p in self.patches for o in p.get("objects") or []], self.id)   # L14
         RULES.solid_states(self.objects, self.patches)                           # L15
         self.patches += self.opening_faces()
-        props, skipped = self.prop_looks()
+        props, skipped = self.prop_looks(frozenset(tuple(c) for r in extra.get("conveyors") or [] for c in r["path"][1:]))
         self.inspect = self.inspect + props
         self.inspect += RULES.spread_looks(self.objects, self.inspect, self._walk)   # L16
         if skipped:

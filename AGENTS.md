@@ -850,14 +850,18 @@ end-of-pass findings report.
   boards the first line there whose flag holds (shared boarding cells: the points); the hero rolls every cell with
   input held (`PlayerController.ride`), rail-only cells included (a trestle over a chasm, a line over clay); a
   transition on the path ends the ride and is taken (`FieldSites.rideDone`); one encounter roll at the end; the cart
-  drawn under and over the hero, `FieldRide.ts`, `assets/sprites/cs3_cart_ride.*`), flag-switched hazards
+  drawn under and over the hero, `FieldRide.ts`, `assets/sprites/cs3_cart_ride.*`; int-beacon: `ride: slide` is a chute,
+  no cart and faster, the Gloam B1's gaolers' chute (head to the passage below its lip, its other cells ride-only), with
+  a one-cell push line off the lip (`keepFacing`, `back`, `text` shown once a map load at the ride's end through
+  `FieldSitesDeps.say`): the chute is never climbed; preview `cs_08_chute`, `cs0_maze` the push), flag-switched hazards
   (`Hazard.requiredFlag`) on the wardens' real-time blinks (`MapData.blinks: [{flag, eyesFlag, openMs, shutMs,
   warnMs, phaseMs, text?}]`, derived flags in `FieldSites.has`, the one flag view the patches and the collision read;
   never saved, never a gate: S4 skips them, `siteFlagsItems.test.ts` keeps them out of gates and levers), the water
   shimmer following its patches (`MapData.water.patches`, written by the compiler, `site_paint.water_patches`), the
   rot mist's drift (`MapData.mist`, `src/scenes/exploration/mist/`), a 0.5 s crossfade on every lever-driven patch
   (`BakedMapRenderer`, `PATCH_FADE_MS`). The solver rides the lines; S6 treats a flagged line as a gate and fails a
-  line whose far end is reached without riding it (`linesNeeded`, a return line `back` excepted); the compiler's
+  line whose far end is reached without riding it unless some state then has no way out (`linesNeeded`, a return line
+  `back` excepted; the Gloam's chute is the gallery's only way off); the compiler's
   reachability follows rides (`map_graph.RIDES`). Later waves add their mechanics at their start (D-CS7).
 - **Verifier scope (plan 4).** `src/progression/questSites.ts` loads sites.yaml (in the mutation-cache fingerprint);
   `buildQuestWorld` leaves the site maps out of `QuestWorld.maps` (they are `siteMaps`), so a door into one is a dead
@@ -973,7 +977,7 @@ end-of-pass findings report.
 - Previews (`?mute=1&scenario=...`): `cs0_gold`, `cs0_lever`, `cs0_stones`, `cs0_maze`; `cs_01_crypt`, `cs_01_boss`,
   `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`;
   CS-2: `cs0_dark`, `cs0_moonstones`, `cs_05_barrow`, `cs_05_boss`, `cs_06_moonwell`, `cs_06_boss`, `cs_07_webwood`,
-  `cs_07_web`, `cs_07_boss`, `cs_08_gloam`, `cs_08_rim`, `cs_08_boss` and the battles `cs_05_fight` .. `cs_08_fight`;
+  `cs_07_web`, `cs_07_boss`, `cs_08_gloam`, `cs_08_rim`, `cs_08_chute`, `cs_08_boss` and the battles `cs_05_fight` .. `cs_08_fight`;
   CS-3: `cs0_rails`, `cs0_water`, `cs_09_deepmine`, `cs_09_points`, `cs_09_boss`, `cs_10_undercroft`, `cs_10_boss`,
   `cs_11_mire`, `cs_11_lane`, `cs_11_boss`, `cs_28_millrace`, `cs_28_boss` and the battles `cs_09_fight`,
   `cs_10_fight`, `cs_11_fight`, `cs_28_fight`.

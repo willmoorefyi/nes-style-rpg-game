@@ -18,7 +18,7 @@ PAIRS = {"lamp_stand_full": "lamp_stand_taken", "lamp_seam_closed": "lamp_seam_o
          "moonstones_dormant": "moonstones_awake", "moonstep_plain": "moonstep_lit", "moonwell_sealed": "moonwell_open",
          "torch_rack_full": "torch_rack_taken", "web_whole": "web_burned", "great_web_whole": "great_web_burned",
          "brood_web_whole": "brood_web_burned", "elven_sconce_cold": "elven_sconce_lit",
-         "beacon_tower": "beacon_tower_lit"}
+         "beacon_tower": "beacon_tower_lit", "grotto_chain": "grotto_chain_taut"}
 # floor props drawn high in their box: set on the cell's foot (2 px margin), as the house cutter's bottom alignment
 FOOT = {"barrow_mound", "brood_nest", "woodcutter_tent", "guano_heap"}
 # CS-2 fix (L13): secret doors drawn on the real wall: OFF piece -> (ON piece, the wall-face texture they sit on). The
@@ -198,7 +198,9 @@ def sheet_pieces(recipe: dict, src, cells_of, approved, walls: dict | None = Non
         masks = assign(rgb, rec["boxes"])
         for b in rec["boxes"]:
             ref = b["piece"] in (rec.get("reference") or ())    # a reference box (s2's copy of the CS-1 false wall)
-            cw, ch = (1, 1) if ref else cells_of(b["piece"])
+            # a later round's box names its own footprint (the beacon tower: 1x2 in r2_icons, 2x3 in r3_beacon)
+            cw, ch = (1, 1) if ref else tuple(b["cells"]) if rec.get("round", 1) >= 2 and b.get("cells") \
+                else cells_of(b["piece"])
             if not masks[b["n"]].any():
                 raise SystemExit(f"{sid} box {b['n']} ({b['piece']}): no blob")
             arr, method = native(rgb, masks[b["n"]], b["box"], cw, ch)

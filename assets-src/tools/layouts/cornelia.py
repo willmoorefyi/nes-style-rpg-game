@@ -99,12 +99,12 @@ obj(type="facade", name="castle", x=CX - 7, y=5, w=15,
            flag(1, 11), flag(13, 11)],
     door=[7, 13], enter={"map": "cornelia-castle", "entrance": "gate"})
 for x0 in (CX - 17, CX + 8):                     # wings
-    obj(type="facade", x=x0, y=10, w=10,
+    obj(type="facade", name=f"castle_wing_{'w' if x0 < CX else 'e'}", x=x0, y=10, w=10,
         bands=[{"kind": "roof", "rows": 3, "ridge": 1}, {"kind": "wall", "rows": 3}, {"kind": "battlement", "rows": 1},
                {"kind": "wall", "rows": 2}],
         parts=[*[win(c, 3) for c in (1, 4, 7)], *[{"parts": [["banner"]], "x": c, "y": 7} for c in (2, 5, 8)]])
 for x0 in (CX - 20, CX + 18):                    # end towers
-    obj(type="facade", x=x0, y=7, w=3,
+    obj(type="facade", name=f"castle_tower_{'w' if x0 < CX else 'e'}", x=x0, y=7, w=3,
         bands=[{"kind": "roof", "rows": 2, "ridge": 1}, {"kind": "wall", "rows": 5}, {"kind": "battlement", "rows": 1},
                {"kind": "wall", "rows": 4}],
         parts=[win(1, 3), win(1, 9)])

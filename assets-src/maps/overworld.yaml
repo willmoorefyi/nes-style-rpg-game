@@ -1268,12 +1268,14 @@ objects:
 - type: deco
   name: cs03_beacon_tower
   parts:
-  - [cs2_beacon_tower_0_0]
-  - [cs2_beacon_tower_1_0]
+  - [cs2_beacon_tower_0_0, cs2_beacon_tower_0_1]
+  - [cs2_beacon_tower_1_0, cs2_beacon_tower_1_1]
+  - [cs2_beacon_tower_2_0, cs2_beacon_tower_2_1]
   x: 200
-  y: 152
+  y: 151
   walk_cells: &id004
-  - [0, 1]
+  - [0, 2]
+  collide: alpha
 - type: deco
   name: cs03_cove_mouth
   parts:
@@ -1300,13 +1302,6 @@ objects:
   - [signpost]
   x: 199
   y: 153
-- type: deco
-  name: cs03_tower_stone
-  parts:
-  - [boulder]
-  x: 201
-  y: 153
-  collide: alpha
 - type: deco
   name: cs04_hollow_bush
   parts:
@@ -1450,8 +1445,8 @@ inspect:
   y: 153
   text: ['The sign reads: "PRAVOKA LIGHT. Keep the fire, keep the fleet."', 'Scratched under it: "When the light burns, the old road rises to
       the islet."']
-- x: 200
-  y: 152
+- x: 201
+  y: 153
   text: ['A squat signal tower of tarred stone, its brazier cage black with old soot.', Pravoka's fishers say the beacon has not burned since
       the pirates came.]
 - x: 141
@@ -1620,16 +1615,19 @@ patches:
   ground: .
   terrain: 1
   cells:
-  - [200, 152]
+  - [200, 151]
+  - [201, 151]
   objects:
   - type: deco
     name: cs03_beacon_tower
     parts:
-    - [cs2_beacon_tower_lit_0_0]
-    - [cs2_beacon_tower_lit_1_0]
+    - [cs2_beacon_tower_lit_0_0, cs2_beacon_tower_lit_0_1]
+    - [cs2_beacon_tower_lit_1_0, cs2_beacon_tower_lit_1_1]
+    - [cs2_beacon_tower_lit_2_0, cs2_beacon_tower_lit_2_1]
     x: 200
-    y: 152
+    y: 151
     walk_cells: *id004
+    collide: alpha
 - id: ert_cs09_mouth_open
   flag: CANAL_OPEN
   ground: m
@@ -2241,7 +2239,7 @@ encounters:
   weight: 1
 ambient:
 - {kind: smoke, x: 182, y: 196, ox: 28, oy: 18}
-- {kind: flame, x: 200, y: 152, ox: 24, oy: 18, style: fire, glow: 48, requiredFlag: CS03_BEACON}
+- {kind: flame, x: 200, y: 151, ox: 45, oy: 18, style: fire, glow: 48, requiredFlag: CS03_BEACON}
 hazards:
 - id: fir_ash_vents
   damage: 1

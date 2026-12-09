@@ -64,4 +64,22 @@ describe('M5 in the solver', () => {
     scriptedEncounters: [{ ...boss, x: 7, y: 3 }], npcs: m.npcs, inspect: m.inspect });
     expect(solveSite(input(walled)).failures).toEqual([]);
   });
+
+  it('a one-way slide is needed when it is a loft\'s only way out, though its foot is reached on foot (the Gloam\'s chute)', () => {
+    // a rope (a same-map transition at (3,4), a nook off the floor) climbs to the loft x 5-7 of row 1; the slide runs from (7,1) down the
+    // rail-only (7,2) to the floor (7,3), which the door's floor reaches on foot
+    const rows = ['##########', '#.###...##', '#.#####~##', '#........#', '###.######', '##########'];
+    const loft = (extra: MapData['transitions'] = []): MapData => {
+      const m = map(rows, { conveyors: [line('slide', [[7, 1], [7, 2], [7, 3]], { ride: 'slide' })],
+        scriptedEncounters: [{ ...boss, x: 8, y: 3 }] });
+      return { ...m, entrances: { ...m.entrances, loft: [6, 1] },
+        transitions: [...m.transitions, { x: 3, y: 4, targetMap: 'ert-t', targetEntrance: 'loft' }, ...extra] };
+    };
+    const r = solveSite(input(loft()));
+    expect(r.checks.S6).toEqual([]);
+    expect(r.checks.S2).toEqual([]);
+    // RED: a second way out of the loft (a door at (5,1)) makes the slide pointless
+    expect(solveSite(input(loft([{ x: 5, y: 1, targetMap: 'overworld', targetEntrance: 'door' }]))).checks.S6)
+      .toEqual(['line slide on ert-t is bypassed (its far end ert-t:7,3 is reached without riding it)']);
+  });
 });

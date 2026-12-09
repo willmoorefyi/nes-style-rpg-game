@@ -34,7 +34,16 @@ TOWNS: dict[str, dict] = {
                                 ("shrine", 5), ("tavern", 4))},
                             **{n: (f"cor_h_{n}", 5, h, 2, "no_sign") for n, h in (
                                 ("weapon_shop", 5), ("armor_shop", 5), ("white_magic", 5), ("black_magic", 5),
-                                ("item_shop", 4))}},
+                                ("item_shop", 4))},
+                            # castles (2026-12-08): the castle's five masses, bespoke; the keep's top corners open
+                            # variant C: the keep and end towers are drawn oversized (`overhang`), over the wings
+                            "castle": ("cor_castle_keep", 15, 14, 7,
+                                       {"open": [[i, j] for j in (1, 2, 3) for i in (*range(4), *range(11, 15))],
+                                        "overhang": [1, 1]}),
+                            **{f"castle_wing_{s}": ("cor_castle_wing" + ("_e" if s == "e" else ""), 10, 9, None)
+                               for s in "we"},
+                            **{f"castle_tower_{s}": ("cor_castle_tower" + ("_e" if s == "e" else ""), 3, 12, None,
+                                                     {"overhang": [1, 1]}) for s in "we"}},
                      inn_no_sign=True),
     "pravoka": dict(theme="pra_tar", walls=["pra_tar", "pra_tar_drift", "pra_tar_red"],
                     decos=[("pra_stall", 2, 2, 23, 31, ALPHA), ("pra_cargo", 2, 1, 17, 18, ALPHA),
@@ -55,7 +64,8 @@ TOWNS: dict[str, dict] = {
                            ("elf_pool", 2, 1, 31, 40, ALPHA), ("elf_lamp", 1, 2, 16, 24, ALPHA),
                            ("elf_lamp", 1, 2, 24, 35, ALPHA)],
                      # town-houses (2026-12-08): every house bespoke, signs drawn in the art
-                     swaps={"weapon_shop": ("elf_h_weapon_shop", 5, 5, 2, "no_sign"),
+                     swaps={"north_gate": ("elf_castle", 15, 10, 7),     # castles: the castle front, bespoke
+                            "weapon_shop": ("elf_h_weapon_shop", 5, 5, 2, "no_sign"),
                             "armor_shop": ("elf_h_armor_shop", 5, 5, 2, "no_sign"),
                             "item_shop": ("elf_h_item_shop", 5, 5, 2, "no_sign"),
                             "white_magic": ("elf_h_white_magic", 5, 5, 2, "no_sign"),
@@ -198,6 +208,20 @@ def apply(doc: dict, town: str, grid=None) -> dict:
                 continue
             o["roof"] = t.get("roof", theme)
             o["wall"] = walls[WALL_SLOT.get(o.get("wall"), 0)]
+        elif o["type"] == "facade" and (o.get("name") in (t.get("swaps") or {})):
+            # pass castles: a castle mass drawn whole; its gate stays a plain fade (`gate`), its open cells walkable
+            prefab, w, h, door, *extra = t["swaps"][o["name"]]
+            fh = sum(b["rows"] for b in o["bands"])
+            assert (o["w"], fh) == (w, h), f"{town}: {o['name']} is not {w}x{h}"
+            assert (o.get("door") or [door, h - 1]) == [door, h - 1] if door is not None else not o.get("door")
+            for k in ("bands", "parts"):
+                o.pop(k)
+            o.update({"type": "prefab", "prefab": prefab, "h": h, "ridge_rows": 1, "gate": True})
+            if door is not None:
+                o["door"] = door
+            for e in extra:
+                if isinstance(e, dict):
+                    o.update(e)
         elif o["type"] == "prefab" and o.get("prefab") == "inn":
             o["prefab"] = f"inn_{theme}"
             if t.get("inn_no_sign"):

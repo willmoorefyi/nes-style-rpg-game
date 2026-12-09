@@ -8,39 +8,79 @@ art:
   tile: 48
   chunk: 16
   below: [assets/maps/ai/a1-lighthouse-grotto/below_0_0.png, assets/maps/ai/a1-lighthouse-grotto/below_0_1.png, assets/maps/ai/a1-lighthouse-grotto/below_1_0.png, assets/maps/ai/a1-lighthouse-grotto/below_1_1.png]
-  above: [null, null, null, null]
+  above: [assets/maps/ai/a1-lighthouse-grotto/above_0_0.png, null, null, null]
+  patches: {cs03_raft_across: assets/maps/ai/a1-lighthouse-grotto/patch_cs03_raft_across.png, cs03_raft_bank: assets/maps/ai/a1-lighthouse-grotto/patch_cs03_raft_bank.png, cs03_raft_chain: assets/maps/ai/a1-lighthouse-grotto/patch_cs03_raft_chain.png}
 entrances:
   arrival: [14, 4]
+  islet: [17, 13]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
-  11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11,
-  11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 1, 1, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11,
-  11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 1, 1, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1,
-  1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
-  11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1]
+  11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 1, 1, 1, 8, 1, 1, 8, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8,
+  1, 1, 8, 8, 1, 8, 8, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11,
+  11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 npcs: []
 transitions:
 - {x: 14, y: 3, targetMap: a1-lighthouse-1f, targetEntrance: from_cove}
 - {x: 15, y: 3, targetMap: a1-lighthouse-1f, targetEntrance: from_cove}
+- {x: 17, y: 12, targetMap: a1-cove-b1, targetEntrance: grotto_stair}
 name: Beacon Tower Grotto
 music: dungeon
 encounterChance: 0
 battleBackgrounds: {default: shoreline}
 canSave: true
 inspect:
+- x: 13
+  y: 11
+  text:
+  - condition: CS03_RAFT
+    text: ['The keepers'' chain is wound tight on the windlass, the raft lying across the narrows.', 'It will stay there: the tower ledge and the islet are one shore now.']
+  - text: ['The keepers'' windlass. Its chain runs slack to the raft drawn up beside it, and on under the water', 'to an iron ring on the tower ledge. Wind it and haul the raft across?']
+  setFlag: CS03_RAFT
+  requiredFlag: CS03_BEACON
+  once: true
+  blockedText: ['The windlass will not turn. Its chain runs out under the black water, too dark to follow.', 'The keepers'' marks say: "Wind only while the beacon burns."']
+  onText: ['You wind the windlass. The chain comes up dripping and the raft slides off the bank,', 'swings round on its chain and grounds across the narrows, its far end against the tower ledge.']
 - x: 14
   y: 9
-  text: ['The ledge ends at black water. Across it lies the islet, the smugglers'' cave mouth dark in its side.', The cove lies across the water. There is no way across from here.]
+  text:
+  - condition: CS03_RAFT
+    text: ['The ledge ends at black water. Across it lies the islet, the smugglers'' cave mouth', dark in its side. The keepers' raft lies across the narrows to the west.]
+  - text: ['The ledge ends at black water. Across it lies the islet, the smugglers'' cave mouth dark in its side,', and a raft of logs drawn up on its bank. There is no way across from this side.]
+- x: 10
+  y: 9
+  text:
+  - condition: CS03_RAFT
+    text: ['The keepers'' raft lies across the narrows, grounded on the ledge, its chain taut', to the islet's windlass. The tower ledge and the islet are one shore now.]
+  - text: [Here the water is narrowest. A chain runs from the islet's windlass down under the water to a ring, in the ledge. Whoever hauled a raft across here wound it from the islet.]
 - x: 23
   y: 9
-  text: [An iron mooring ring is fixed in the rock at the water's edge. The keepers' boat is long gone., Pravoka's fishers say a causeway once rose to the islet whenever the beacon burned.]
+  text: ['An iron mooring ring is fixed in the rock at the water''s edge, its chain long rusted away.', Pravoka's fishers say a causeway once rose to the islet whenever the beacon burned.]
 - x: 4
   y: 3
   text: [Steps worn by the keepers' boots climb back to the tower., Salt has crusted the rock white.]
+- x: 10
+  y: 10
+  text: ['Across the narrows the tower ledge rises out of the water, the keepers'' stair climbing from it.', An iron ring in the ledge holds the end of a chain that runs to the windlass beside you.]
+- x: 18
+  y: 12
+  text: &id001 ['Marks are cut in the rock by the cave mouth: a raft, a chain, a winding handle.', 'Beneath them: "Haul the raft to the ledge. Wind only while the beacon burns."']
+- x: 15
+  y: 16
+  text: [The water slaps at the islet's south bank. Far off the cove's wider sea glimmers grey., The cave mouth behind you leads down into the smugglers' cove.]
+- x: 17
+  y: 11
+  text: *id001
+- x: 18
+  y: 11
+  text: *id001
+- x: 17
+  y: 12
+  text: *id001
 exit: {map: overworld, entrance: a1_lighthouse}
 ambient:
 - kind: flame
@@ -73,19 +113,49 @@ ambient:
       '.............111131111..', '.............111131111..', '.............111131111..', '.............113331111..', '...........1.113333111..', 3333333....111333331111., 33.........111333333111., 3.........11133333333111,
       3.........11133333333311, '..........11333333333311', '..........11333333333311', 1.........11333333333311, '........................', 1...........31111.......]
     tongue: true
+patches:
+- id: cs03_raft_across
+  flag: CS03_RAFT
+  cells:
+  - [11, 9]
+  - [12, 9]
+  - [11, 10]
+  - [12, 10]
+  terrain: 8
+- id: cs03_raft_bank
+  flag: CS03_RAFT
+  cells:
+  - [14, 11]
+  - [15, 11]
+  - [14, 12]
+  - [15, 12]
+  terrain: 8
+- id: cs03_raft_chain
+  flag: CS03_RAFT
+  cells:
+  - [13, 11]
+  terrain: 1
 water:
   rows:
   - [9, 2, 27]
   - [10, 2, 27]
-  - [11, 2, 27]
-  - [12, 2, 27]
-  - [13, 2, 10]
-  - [13, 19, 27]
-  - [14, 2, 10]
-  - [14, 19, 27]
-  - [15, 2, 10]
-  - [15, 19, 27]
+  - [11, 2, 9]
+  - [11, 20, 27]
+  - [12, 2, 8]
+  - [12, 21, 27]
+  - [13, 2, 8]
+  - [13, 21, 27]
+  - [14, 2, 8]
+  - [14, 21, 27]
+  - [15, 2, 9]
+  - [15, 20, 27]
   - [16, 2, 27]
   - [17, 2, 27]
   ripple: 7050372
   glint: 13557462
+  patches:
+  - flag: CS03_RAFT
+    rows:
+    - [9, 11, 12]
+    - [10, 11, 12]
+    wet: false

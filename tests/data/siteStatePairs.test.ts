@@ -20,9 +20,9 @@ describe('L4: flag-driven props have on and off art', () => {
     });
   }
 
-  it('the A1 site maps have 9 pairs (4 levers and the lamp, 2 slabs and the false wall, the plate)', () => {
+  it('the A1 site maps have 11 pairs (4 levers, the grotto windlass and the lamp, 2 slabs, the false wall and the grotto raft, the plate)', () => {
     const roles = SITES.sites.filter((s) => s.region === 'a1').flatMap((s) => s.maps.flatMap((m) => pairs(src(m.id))));
-    expect(roles.map((p) => p.role).sort()).toEqual(['lever', 'lever', 'lever', 'lever', 'lever', 'patch', 'patch', 'patch', 'plate']);
+    expect(roles.map((p) => p.role).sort()).toEqual(['lever', 'lever', 'lever', 'lever', 'lever', 'lever', 'patch', 'patch', 'patch', 'patch', 'plate']);
   });
 
   it('RED: a lever with no on art, a bare-tile plate, a cold lamp', () => {

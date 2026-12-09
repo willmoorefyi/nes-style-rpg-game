@@ -17,7 +17,8 @@ const FLOORS = '-_%+=';
 
 type Obj = { x: number; y: number; parts?: (string | null)[][]; above_rows?: number; block?: boolean };
 type Cell = { x: number; y: number };
-type Src = { ground: string; objects?: Obj[]; npcs?: Cell[]; inspect?: Cell[]; patches?: { objects?: Obj[] }[] };
+type Src = { ground: string; objects?: Obj[]; npcs?: Cell[]; inspect?: Cell[]; patches?: { objects?: Obj[] }[];
+  conveyors?: { path: [number, number][] }[] };
 
 const TABLE = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_props.json', 'utf-8')).kinds as
   Record<string, { parts: string[]; text: string[] }>;
@@ -43,6 +44,9 @@ function silent(src: Src, inspect: Cell[]): string[] {
       if (p && j >= (o.above_rows ?? 0) && o.block !== false) taken.add(`${o.x + i},${o.y + j}`);
     }));
   }
+  // a prop wholly on a line's ride-only cells (blocked, after its boarding cell: the Gloam's chute) is never beside the
+  // hero, so it answers nothing
+  const rails = new Set((src.conveyors ?? []).flatMap((c) => c.path.slice(1).map(([x, y]) => `${x},${y}`)));
   const blocked = (x: number, y: number): boolean => !FLOORS.includes(rows[y]?.[x] ?? 'W') || taken.has(`${x},${y}`);
   const out: string[] = [];
   for (const o of src.objects ?? []) {
@@ -51,6 +55,7 @@ function silent(src: Src, inspect: Cell[]): string[] {
     const cells = (o.parts ?? []).flatMap((r, j) => r.flatMap((p, i) => (p ? [[o.x + i, o.y + j] as const] : [])));
     const mine = new Set(cells.map(([x, y]) => `${x},${y}`));
     const beside = cells.flatMap(([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]] as const).filter(([x, y]) => !mine.has(`${x},${y}`));
+    if (cells.every(([x, y]) => rails.has(`${x},${y}`) && taken.has(`${x},${y}`))) continue;   // M5's ride-only cells
     if (cells.some(([x, y]) => own.has(`${x},${y}`)) || beside.some(([x, y]) => own.has(`${x},${y}`) && blocked(x, y))) continue;
     out.push(`${kind} at (${o.x}, ${o.y})`);
   }

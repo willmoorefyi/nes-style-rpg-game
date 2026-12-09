@@ -41,10 +41,11 @@ def add_sheets(folder: Path, layout: Path, date: str) -> list[str]:
     return got
 
 
-def add_job(pack: Path, render: Path, sid: str, date: str) -> str:
+def add_job(pack: Path, render: Path, sid: str, date: str, rnd: int = 2) -> str:
     """Record one later-round job (the cs_art_fix packs, 2026-12-08: `layout.json` = {job, size, cell_px, boxes} with
     each box's `cells`, `pair_of`, `door`, `tiles`, `behind_rows`) as sheet `sid`, round 2: it replaces the pieces it
-    redraws (cs2_art_sheets.sheet_pieces)."""
+    redraws (cs2_art_sheets.sheet_pieces). `rnd` 3 and up (the beacon tower at 2x3, 2026-12-08) replaces round 2's pieces
+    the same way."""
     import json
     SRC.mkdir(parents=True, exist_ok=True)
     r = recipe()
@@ -54,7 +55,7 @@ def add_job(pack: Path, render: Path, sid: str, date: str) -> str:
     data = (SRC / f"{sid}.png").read_bytes()
     w, h = Image.open(io.BytesIO(data)).size
     r["sheets"][sid] = {"file": f"{sid}.png", "sha256": hashlib.sha256(data).hexdigest(), "source_size": [w, h],
-                        "guide": list(g["size"]), "cell_px": g["cell_px"], "boxes": g["boxes"], "round": 2,
+                        "guide": list(g["size"]), "cell_px": g["cell_px"], "boxes": g["boxes"], "round": rnd,
                         "job": g["job"], "render": render.name, "date": date, "tool": "ChatGPT (the user's render)",
                         "method": "8-connected blobs to the box they overlap most; majority 15-bit colour per "
                                   "native px at the box's scale; pairs realigned to their OFF"}

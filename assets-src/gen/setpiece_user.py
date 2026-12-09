@@ -13,6 +13,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from PIL import Image
+
 from gen import user_grid as UG
 
 HERE = Path(__file__).resolve().parent
@@ -56,6 +58,9 @@ PACKS: dict[str, tuple[str, int, list[str]]] = {
     # town-houses (2026-12-08): every Elfheim house bespoke
     "elfheim-houses-a": ("ec95436ac899b01bc6d8eabb7219410b78353c6eedd0e641c02a3e5f66c1a1d9", 1, ['elf_h_weapon_shop', 'elf_h_armor_shop', 'elf_h_item_shop', 'elf_h_white_magic']),
     "elfheim-houses-b": ("26f122ce8644597e992cb17b2de2722010aee15e782dfb80910a69f93eb0d9f4", 1, ['elf_h_black_magic', 'elf_h_scribe', 'inn_elf_moon', 'elf_h_healer']),
+    # castles (2026-12-08): Elfheim's castle front, one piece; Cornelia's west tower, west wing and keep, three pieces
+    "cornelia-castle": ("91d23d4473536c249866c76af75eca01aa9afe566b674e3c59e2ef5773bcd355", 1, ['cor_castle_tower', 'cor_castle_keep', 'cor_castle_wing']),
+    "elfheim-castle": ("7868a80aa5ebccddbb1b68bda8df31f819204b8efcbf63e587fa4069a556db42", 1, ['elf_castle']),
     "elfheim-houses-c": ("e0663e9d295e5b498190c109c14fb7895ae1f3c7206373273abee01a041c5543", 1, ['elf_h_herbalist', 'elf_h_bowyer', 'elf_h_bard', 'elf_h_warden']),
     # town-houses (2026-12-08): every Melmond house bespoke
     "melmond-houses-a": ("69aa238869bdc5f660b1e1bcfb0f48a8461ef9c5bf418a7421f2957d21611609", 1, ['mel_h_weapon_shop', 'mel_h_armor_shop', 'mel_h_white_magic', 'mel_h_black_magic']),
@@ -83,19 +88,32 @@ PACKS: dict[str, tuple[str, int, list[str]]] = {
     "lufenia-houses-b": ("f43f9e6489e3a651a2f2c2ccb92baeb6cd5c60c394ce301981510f9c3e750ecf", 1, ['luf_h_row_middle', 'luf_h_row_lower_w', 'luf_h_row_lower_e', 'luf_h_row_west']),
 }
 NATIVE = {"bldg-cornelia-lufenia-v2", "bldg-pravoka-v2", "pravoka-houses-a", "pravoka-houses-b", "pravoka-houses-c", "pravoka-inn",
-          "cornelia-houses-a", "cornelia-houses-b", "cornelia-houses-c", "cornelia-houses-d", "elfheim-houses-a", "elfheim-houses-b", "elfheim-houses-c", "melmond-houses-a", "melmond-houses-b", "melmond-houses-c", "melmond-boarded", "crescent-houses-a", "crescent-houses-b", "crescent-houses-c", "crescent-houses-d", "crescent-houses-e", "onrac-houses-a", "onrac-houses-b", "onrac-houses-c", "onrac-houses-d", "gaia-houses-a", "gaia-houses-b", "gaia-houses-c", "gaia-shuttered", "lufenia-houses-a", "lufenia-houses-b"}
+          "cornelia-houses-a", "cornelia-houses-b", "cornelia-houses-c", "cornelia-houses-d", "elfheim-houses-a", "elfheim-houses-b", "elfheim-houses-c", "elfheim-castle", "cornelia-castle", "melmond-houses-a", "melmond-houses-b", "melmond-houses-c", "melmond-boarded", "crescent-houses-a", "crescent-houses-b", "crescent-houses-c", "crescent-houses-d", "crescent-houses-e", "onrac-houses-a", "onrac-houses-b", "onrac-houses-c", "onrac-houses-d", "gaia-houses-a", "gaia-houses-b", "gaia-houses-c", "gaia-shuttered", "lufenia-houses-a", "lufenia-houses-b"}
 NEW_IN = {"pravoka": [f"pra_h_{n}" for n in ("chandler", "weapon_shop", "white_magic", "black_magic", "armor_shop",
                                              "netmaker", "item_shop", "lighthouse", "loft", "cottage", "warehouse",
                                              "storehouse")],
-          "cornelia": ['cor_h_weapon_shop', 'cor_h_armor_shop', 'cor_h_white_magic', 'cor_h_black_magic', 'cor_h_scholar', 'cor_h_knight', 'cor_h_shrine', 'cor_h_item_shop', 'cor_h_tavern', 'cor_h_fisher', 'cor_h_farm', 'cor_h_weaver', 'cor_h_gardener', 'cor_h_family', 'cor_h_apprentice'],
-          "elfheim": ['elf_h_weapon_shop', 'elf_h_armor_shop', 'elf_h_item_shop', 'elf_h_white_magic', 'elf_h_black_magic', 'elf_h_scribe', 'elf_h_healer', 'elf_h_herbalist', 'elf_h_bowyer', 'elf_h_bard', 'elf_h_warden'],
+          "cornelia": ['cor_h_weapon_shop', 'cor_h_armor_shop', 'cor_h_white_magic', 'cor_h_black_magic', 'cor_h_scholar', 'cor_h_knight', 'cor_h_shrine', 'cor_h_item_shop', 'cor_h_tavern', 'cor_h_fisher', 'cor_h_farm', 'cor_h_weaver', 'cor_h_gardener', 'cor_h_family', 'cor_h_apprentice', 'cor_castle_tower', 'cor_castle_wing', 'cor_castle_keep', 'cor_castle_tower_e', 'cor_castle_wing_e'],
+          "elfheim": ['elf_h_weapon_shop', 'elf_h_armor_shop', 'elf_h_item_shop', 'elf_h_white_magic', 'elf_h_black_magic', 'elf_h_scribe', 'elf_h_healer', 'elf_h_herbalist', 'elf_h_bowyer', 'elf_h_bard', 'elf_h_warden', 'elf_castle'],
           "melmond": ['mel_h_weapon_shop', 'mel_h_armor_shop', 'mel_h_white_magic', 'mel_h_black_magic', 'mel_h_unne', 'mel_h_healer', 'mel_h_item_shop', 'mel_h_vintner', 'mel_h_miller', 'mel_h_ploughman', 'mel_h_boarded'],
           "crescent": ['cre_h_weapon_shop', 'cre_h_armor_shop', 'cre_h_item_shop', 'cre_h_white_magic', 'cre_h_black_magic', 'cre_h_healer', 'cre_h_potter', 'cre_h_boatwright', 'cre_h_tutor', 'cre_h_archivist', 'cre_h_observatory', 'cre_h_reading_room', 'cre_h_astronomer', 'cre_h_scriptorium', 'cre_h_pilgrims_hostel', 'cre_h_boathouse_east', 'cre_h_boathouse_south'],
           "onrac": ['onr_h_weapon_shop', 'onr_h_armor_shop', 'onr_h_item_shop', 'onr_h_white_magic', 'onr_h_black_magic', 'onr_h_healer', 'onr_h_bellringer', 'onr_h_netmender', 'onr_h_smoker', 'onr_h_tanner', 'onr_h_net_store', 'onr_h_salt_store', 'onr_h_shipwright'],
           "gaia": ['gai_h_weapon_shop', 'gai_h_armor_shop', 'gai_h_item_shop', 'gai_h_white_magic', 'gai_h_black_magic', 'gai_h_healer', 'gai_h_windmiller', 'gai_h_ropemaker', 'gai_h_spinner', 'gai_h_beekeeper', 'gai_h_shepherd', 'gai_h_windreader'],
           "lufenia": ['luf_h_elder', 'luf_h_archive', 'luf_h_terrace', 'luf_h_row_middle', 'luf_h_row_lower_w', 'luf_h_row_lower_e', 'luf_h_row_west']}   # pieces with no cell yet: added to their town's sheet   # BDU: pitch 1, a 1 px fleck dropped
+# castles: the east wing and tower are the west ones mirrored
+MIRROR = {"cor_castle_tower_e": "cor_castle_tower", "cor_castle_wing_e": "cor_castle_wing"}
+# castles (variant C, 2026-12-08): a pack cut at fixed boxes (canvas px of each piece's art box), not by its blobs: the
+# end tower and keep are drawn oversized (one overhang cell each side, transparent but for their flared towers) and
+# must sit exactly on their footprints; the render is ~/temp/ff-game/tools/compose_cornelia_castle.py's composite
+BOXED = {"cornelia-castle": {"cor_castle_tower": (24, 120), "cor_castle_keep": (312, 24), "cor_castle_wing": (1176, 264)}}
 PACK_OF = {n: (pack, i) for pack, (_, _, ids) in PACKS.items() for i, n in enumerate(ids)}
+PACK_OF |= {m: PACK_OF[src] for m, src in MIRROR.items()}
 SIZES: dict[str, tuple[int, int]] = {   # piece -> (cells w, h), its footprint in its theme sheet
+    "cor_castle_tower": (5, 12),
+    "cor_castle_wing": (10, 9),
+    "cor_castle_keep": (17, 14),
+    "cor_castle_tower_e": (5, 12),
+    "cor_castle_wing_e": (10, 9),
+    "elf_castle": (15, 10),
     "gai_h_windreader": (4, 5),
     "luf_h_elder": (8, 5),
     "luf_h_archive": (7, 5),
@@ -253,15 +271,46 @@ def frames() -> dict[str, dict]:
     if _ONCE is None:
         out = {}
         for pack, (sha, rows, ids) in PACKS.items():
+            if pack in BOXED:
+                out.update(_boxed(pack, sha, ids))
+                continue
             native = pack in NATIVE
             out.update(UG.decode(ART / f"{pack}.png", sha, rows, [(n, SIZES[n]) for n in ids], shrink=not native,
                                  tag="setpiece_user", pitch=1 if native else None, speck=24 if native else 0))
+        for m, src in MIRROR.items():
+            out[m] = {**out[src], "frame": out[src]["frame"].transpose(Image.Transpose.FLIP_LEFT_RIGHT)}
         _ONCE = out
     return _ONCE
+
+
+def _boxed(pack: str, sha: str, ids: list[str]) -> dict[str, dict]:
+    """BOXED: each piece's art box cut as drawn (native px; magenta keyed, near-magenta too; 15-bit)."""
+    import hashlib
+    import numpy as np
+    path = ART / f"{pack}.png"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+        raise SystemExit(f"setpiece_user: {path} does not match its recorded sha256")
+    a = np.asarray(Image.open(path).convert("RGB")).astype(np.int32)
+    out = {}
+    for k, pid in enumerate(ids):
+        (x, y), (cw, ch) = BOXED[pack][pid], SIZES[pid]
+        sub = a[y:y + ch * UG.T, x:x + cw * UG.T]
+        if sub.shape[:2] != (ch * UG.T, cw * UG.T):
+            raise SystemExit(f"setpiece_user: {pack} {pid}: its box leaves the canvas")
+        key = (sub[..., 0] > 180) & (sub[..., 2] > 180) & (sub[..., 1] < 90)
+        art = np.zeros(sub.shape[:2] + (4,), np.uint8)
+        art[..., :3] = UG.snap15(sub.reshape(-1, 3).astype(np.float32)).reshape(sub.shape)
+        art[..., 3] = np.where(key, 0, 255)
+        art[key, :3] = 0
+        rr, cc = np.nonzero(~key)
+        out[pid] = {"frame": Image.fromarray(art, "RGBA"), "pitch": 1, "index": k, "shrink": 1,
+                    "art_px": [int(cc.max() - cc.min() + 1), int(rr.max() - rr.min() + 1)]}
+    return out
 
 
 def record(name: str, f: dict) -> dict:
     pack, _ = PACK_OF[name]
     return {"source": "user", "pack": pack, "file": f"assets-src/gen/user_art/setpieces/{pack}.png",
             "sha256": PACKS[pack][0], "index": f["index"], "pitch": f["pitch"], "shrink": f["shrink"],
-            "art_px": f["art_px"], "approved": "2026-12-08" if pack in NATIVE else APPROVED}
+            "art_px": f["art_px"], "approved": "2026-12-08" if pack in NATIVE else APPROVED,
+            **({"mirror_of": MIRROR[name]} if name in MIRROR else {})}

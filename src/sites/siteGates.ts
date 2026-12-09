@@ -65,8 +65,9 @@ function groups(cells: Array<[number, number]>): Array<Array<[number, number]>> 
 }
 
 /** CS-3 (M5, rule 4): every rail line but a return line (`back`) is needed: with it never running, its far end (the
- *  arrival of a transition on its last cell, else that cell) is lost. A line whose far end is reached on foot (a
- *  trestle with a deck) makes the ride pointless. */
+ *  arrival of a transition on its last cell, else that cell) is lost, or a state is left with no way out (the Gloam's
+ *  chute, the gallery's one way off: its far end, the passage, is reached on foot from the door). A line whose far
+ *  end is reached on foot with every way out kept (a trestle with a deck) makes the ride pointless. */
 export function linesNeeded(input: SiteSolverInput, full: SiteGraph): string[] {
   const out: string[] = [];
   const starts = doorStarts(input).flatMap((d) => (d.state ? [d.state] : []));
@@ -79,7 +80,8 @@ export function linesNeeded(input: SiteSolverInput, full: SiteGraph): string[] {
       const far = t && e ? cellKey(t.targetMap, e[0], e[1]) : cellKey(m.id, ex, ey);
       const probe = new SiteGraph({ ...input, noLines: new Set([c.id]) });
       probe.explore(starts);
-      if (probe.cells().has(far)) out.push(`line ${c.id} on ${m.id} is bypassed (its far end ${far} is reached without riding it)`);
+      const good = probe.good();
+      if (probe.cells().has(far) && [...probe.nodes.keys()].every((k) => good.has(k))) out.push(`line ${c.id} on ${m.id} is bypassed (its far end ${far} is reached without riding it)`);
     }
   }
   return out;

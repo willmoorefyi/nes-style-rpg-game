@@ -665,6 +665,7 @@ def _objects(src: dict, objects, kit: K.Kit, grid, coll: np.ndarray | None, entr
     art. The two passes walk the same code, so art and collision cannot drift apart."""
     paint = canvas is not None
     door_fx = door_effect(src)
+    late: list = []                  # castles: prefab overhangs, painted over every other object
     for n, o in (objects if paint else enumerate(objects)):
         t = o["type"]
         x, y = o.get("x"), o.get("y")
@@ -732,12 +733,20 @@ def _objects(src: dict, objects, kit: K.Kit, grid, coll: np.ndarray | None, entr
             w, h, door, pf = o["w"], o["h"], o.get("door"), o["prefab"]
             ridge = o.get("ridge_rows", 1)
             dx, dy = _offset(o, n)
-            names = [[f"{pf}_{j}_{i}" for i in range(w)] for j in range(h)]
+            # castles: `overhang: [l, r]` art columns beyond the footprint (cells <prefab>_<row>_<col> count from the
+            # art's left edge), drawn over characters and over every other object; collision stays the footprint's
+            ol, orr = o.get("overhang") or (0, 0)
+            names = [[f"{pf}_{j}_{i + ol}" for i in range(w)] for j in range(h)]
             parts = [[kit.parts.get(nm) or K.placeholder_tile(nm) for nm in row] for row in names]
+            opened = {tuple(c) for c in o.get("open") or []}   # castles: cells left open ground, drawn over characters
             if paint:
                 for j in range(h):
                     for i in range(w):
-                        _paste(top if j < ridge else canvas, parts[j][i], x + i, y + j, dx, dy)
+                        _paste(top if j < ridge or (i, j) in opened else canvas, parts[j][i], x + i, y + j, dx, dy)
+                    for i in (*range(-ol, 0), *range(w, w + orr)):   # over walkable cells drawn over characters
+                        nm = f"{pf}_{j}_{i + ol}"
+                        late.append((top if [i, j] in o.get("_over_walk", []) else canvas,
+                                     kit.parts.get(nm) or K.placeholder_tile(nm), x + i, y + j, dx, dy))
                 if o.get("sign") and door is not None:
                     _paste(canvas, kit.part(f"sign_{o['sign']}"), x + door, y + o.get("sign_row", ridge))
                 continue
@@ -748,6 +757,8 @@ def _objects(src: dict, objects, kit: K.Kit, grid, coll: np.ndarray | None, entr
                         coll[y + j, x + i] = WALL
             if ridge:
                 coll[y:y + ridge, x:x + w] = [grid_terrain_row(grid, y + j, x, w) for j in range(ridge)]
+            for (i, j) in opened:
+                coll[y + j, x + i] = grid_terrain_row(grid, y + j, x + i, 1)[0]
             if door is not None:
                 coll[y + h - 1, x + door] = ROAD
                 if o.get("name"):
@@ -755,7 +766,7 @@ def _objects(src: dict, objects, kit: K.Kit, grid, coll: np.ndarray | None, entr
                 if o.get("enter"):
                     e = o["enter"]
                     transitions.append({"x": x + door, "y": y + h - 1, "targetMap": e["map"],
-                                        "targetEntrance": e["entrance"], **door_fx})
+                                        "targetEntrance": e["entrance"], **({} if o.get("gate") else door_fx)})
                     if check_interiors:
                         _check_interior_entrance(e["map"], e["entrance"])
         elif t == "facade":
@@ -854,6 +865,13 @@ def _objects(src: dict, objects, kit: K.Kit, grid, coll: np.ndarray | None, entr
                 _paste(canvas, kit.part(t), x, y)
             else:
                 coll[y, x] = WALL
+    for layer, part, cx, cy, dx, dy in late:
+        _paste(layer, part, cx, cy, dx, dy)
+    if not paint:                    # castles: which overhang cells are walkable, for the paint pass's layers
+        for o in (o for o in objects if o["type"] == "prefab" and o.get("overhang")):
+            ol, orr = o["overhang"]
+            o["_over_walk"] = [[i, j] for j in range(o["h"]) for i in (*range(-ol, 0), *range(o["w"], o["w"] + orr))
+                               if 0 <= o["x"] + i < coll.shape[1] and int(coll[o["y"] + j, o["x"] + i]) not in BLOCKED]
 
 
 def _edge_exits(src: dict, coll: np.ndarray, transitions: list[dict]) -> set[tuple[int, int]]:
@@ -1185,6 +1203,10 @@ def validate(src: dict, c: Compiled) -> None:
         for j, row in enumerate(o["parts"]):
             through |= {(o["x"] + i, o["y"] + j) for i in range(len(row))}
             walled |= {(cx, o["y"] + j) for cx in range(o["x"] + dx // T, o["x"] + len(row) + -(-dx // T))}
+    # castles: an oversized prefab (`overhang`) stands in front of what lies behind its art box: its upper art may
+    # cover walkable ground with walkable ground south of it (the player walks behind the tower's top)
+    tall = {(o["x"] + i, o["y"] + j) for o in src.get("objects") or [] if o.get("type") == "prefab" and o.get("overhang")
+            for j in range(o["h"]) for i in range(-o["overhang"][0], o["w"] + o["overhang"][1])}
     art_cells = a.reshape(c.height, T, c.width, T).any(axis=(1, 3))     # unpainted cells (--region) have none
     for y in range(c.height):
         for x in range(c.width):
@@ -1194,7 +1216,7 @@ def validate(src: dict, c: Compiled) -> None:
                 errors.append(f"above-layer art over blocked cell ({x}, {y})")
             # a walk-behind cell (walk_behind.py) may lie under a taller prop's upper art: it is behind it too
             if (y + 1 < c.height and _walkable(c, x, y + 1) and not ((x, y) in through and _walkable(c, x, y))
-                    and (x, y + 1) not in c.behind):
+                    and (x, y + 1) not in c.behind and (x, y) not in tall):
                 errors.append(f"cell ({x}, {y + 1}) below above-layer art must be blocked")
     if errors:
         raise MapError(f"{c.id}: " + "; ".join(errors))

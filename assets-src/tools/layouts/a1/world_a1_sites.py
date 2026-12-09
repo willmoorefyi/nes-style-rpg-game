@@ -38,10 +38,11 @@ def art(piece: str, w: int, h: int, pack: str = "cs1") -> list[list[str]]:
 OBJECTS = [
     # one cell between the tomb's road end and its east flowers (the clearing has no free 2x2)
     {"type": "deco", "name": "cs01_crypt_stair", "parts": art("crypt_stair", 1, 1, "cs2"), "x": 23, "y": -3, "walk_cells": [[0, 0]]},
-    # the squat signal tower, 1x2 since CS art (it was 3x4): the brazier cell over the door cell, the door on the world
-    # door (200, 153) as before; its top cell blocks
-    {"type": "deco", "name": "cs03_beacon_tower", "parts": art("beacon_tower", 1, 2, "cs2"), "x": 54, "y": -3,
-     "walk_cells": [[0, 1]]},
+    # the squat signal tower, 2x3 since the user's ruling of 2026-12-08 (the lighthouse's footprint; CS art made it 1x2,
+    # far too small): the brazier on the top row, the door its bottom-left cell [0, 2] on the world door (200, 153) as
+    # before; every other cell blocks (collide: alpha, as the lighthouse)
+    {"type": "deco", "name": "cs03_beacon_tower", "parts": art("beacon_tower", 2, 3, "cs2"), "x": 54, "y": -4,
+     "walk_cells": [[0, 2]], "collide": "alpha"},
     {"type": "deco", "name": "cs03_cove_mouth", "parts": art("cove_cave_mouth", 2, 2), "x": 54, "y": 7, "offset": [-24, 0],
      "walk_cells": [[0, 1]]},
     # CS-2 fix2 (item 1): the den in the copse by the tarn north of the sound, 82 steps from Cornelia (the temple is 67;
@@ -49,17 +50,16 @@ OBJECTS = [
     {"type": "deco", "name": "cs04_hollow_mouth", "parts": art("den_mouth", 2, 2), "x": 44, "y": -36, "offset": [-24, 0],
      "walk_cells": [[0, 1]]},
     # the two doors on the shore and the islet keep one way in (the warp_leaves rule of the chunks they share with FIRE)
-    # CS-1 fix: the town's clue; CS art: the sign west of the narrow tower's door and a guard stone east of it, so the
-    # door keeps its one way in from the south (warp_leaves), as the 3x4 tower's own cells did
+    # CS-1 fix: the town's clue; the sign west of the tower's door, the tower's own bottom-right cell east of it, so the
+    # door keeps its one way in from the south (warp_leaves; the 1x2 tower's guard stone is gone with it)
     {"type": "deco", "name": "cs03_tower_sign", "parts": [["signpost"]], "x": 53, "y": -2},
-    {"type": "deco", "name": "cs03_tower_stone", "parts": [["boulder"]], "x": 55, "y": -2, "collide": "alpha"},
     {"type": "deco", "name": "cs04_hollow_bush", "parts": [["bush"]], "x": 43, "y": -35},
     {"type": "deco", "name": "cs03_cove_stone", "parts": [["boulder"]], "x": 53, "y": 8, "collide": "alpha"},
 ]
 INSPECT = [
     {"x": 53, "y": -2, "text": ["The sign reads: \"PRAVOKA LIGHT. Keep the fire, keep the fleet.\"",
                                 "Scratched under it: \"When the light burns, the old road rises to the islet.\""]},
-    {"x": 54, "y": -3, "text": ["A squat signal tower of tarred stone, its brazier cage black with old soot.",
+    {"x": 55, "y": -2, "text": ["A squat signal tower of tarred stone, its brazier cage black with old soot.",
                                 "Pravoka's fishers say the beacon has not burned since the pirates came."]},
 ]
 SPOTS = {"a1_s_crypt": {"at": (22, -3), "kind": "land"}, "a1_s_lighthouse": {"at": (54, -1), "kind": "land"},
@@ -100,19 +100,19 @@ def transitions() -> list[dict]:
 
 def patches() -> list[dict]:
     """The causeway patch (M13): Bridge while the beacon burns, drawn with the pack's causeway stones; and (CS-1 fix)
-    the tower lit, its brazier cell repainted with the lit render (the cage burning; CS art: the ON frame differs from
-    the OFF in that cell only, so the door cell has no patch). Both keep the walking: the causeway is the Bridge the
-    verifier models, the brazier cell stays solid (wall, as the icon blocks it)."""
+    the tower lit, its top row repainted with the lit render (the cage burning; the 2x3 ON frame differs from the OFF
+    in the top row's two cells only, so the rows below have no patch). Both keep the walking: the causeway is the
+    Bridge the verifier models, the top row stays solid (wall, as the icon blocks it)."""
     tower = next(o for o in OBJECTS if o["name"] == "cs03_beacon_tower")
     tx, ty = _w((tower["x"], tower["y"]))
-    lit = {**tower, "parts": art("beacon_tower_lit", 1, 2, "cs2"), "x": tx, "y": ty}
+    lit = {**tower, "parts": art("beacon_tower_lit", 2, 3, "cs2"), "x": tx, "y": ty}
     stones = [{"type": "deco", "parts": art("causeway_tile", 1, 1), "x": _w(c)[0], "y": _w(c)[1], "on_water": True,
                "block": False} for c in CAUSEWAY]
     # the causeway's art is the sea under the pack's stepping stones (ground `o`), its terrain Bridge (9)
     return [{"id": "a1_cs03_causeway", "flag": CAUSEWAY_FLAG, "ground": "o", "terrain": 9,
              "cells": [list(_w(c)) for c in CAUSEWAY], "objects": stones},
             {"id": "a1_cs03_beacon_lit", "flag": CAUSEWAY_FLAG, "ground": ".", "terrain": 1,
-             "cells": [[tx, ty]], "objects": [lit]}]
+             "cells": [[tx, ty], [tx + 1, ty]], "objects": [lit]}]
 
 
 def ambient() -> list[dict]:
@@ -120,7 +120,8 @@ def ambient() -> list[dict]:
     on CS03_BEACON; FieldAmbient draws it only while the flag is set)."""
     tower = next(o for o in OBJECTS if o["name"] == "cs03_beacon_tower")
     tx, ty = _w((tower["x"], tower["y"]))
-    return [{"kind": "flame", "x": tx, "y": ty, "ox": 24, "oy": 18, "style": "fire", "glow": 48,
+    # the fire's core sits at the top row's middle, art px (45, 18) of the left cell (the 2x3 render's brazier)
+    return [{"kind": "flame", "x": tx, "y": ty, "ox": 45, "oy": 18, "style": "fire", "glow": 48,
              "requiredFlag": CAUSEWAY_FLAG}]
 
 

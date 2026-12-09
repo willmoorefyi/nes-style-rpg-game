@@ -83,7 +83,8 @@ def site_edges(below: np.ndarray, mat: np.ndarray, kit, T: int, src: dict, tops:
     """L19 (the user's ruling 2026-12-07; the spec "Edges in code"): after the full-cell paint of a site map, the edges
     made in code from the loaded textures, in the spec's order: water full-cell, E1 the ground-2 band, E2 the shore, E3
     a wall's foot in water, E4 the floor shadows, E7 the rubble decals, E5 the ceiling rims, E6 the face ends (site_edges.py,
-    site_edges_walls.py). `src["edge_blend"]` holds the place type's `ground2`, `kerb`, `soft` and `foam`."""
+    site_edges_walls.py), then E8 a pool of light. `src["edge_blend"]` holds the place type's `ground2`, `kerb`,
+    `soft`, `foam` and `pool`."""
     opts = src.get("edge_blend") if isinstance(src.get("edge_blend"), dict) else {}
     H, W = below.shape[:2]
     k = E.Ctx(mat, T, H, W, opts)
@@ -108,6 +109,8 @@ def site_edges(below: np.ndarray, mat: np.ndarray, kit, T: int, src: dict, tops:
         if 0 <= x < mat.shape[1] and 0 <= y < mat.shape[0]:
             bottom[y, x] = top + n - 1
     EW.e6_face_ends(below, k, st, bottom)
+    if opts.get("pool") and src.get("ground"):            # E8: the pools of light (whole-map runs of ground 2)
+        E.e8_pool(below, k, opts, E.pool_rects(src["ground"], opts.get("ground2", "_")))
 
 def _runs(mask: np.ndarray) -> list[list[int]]:
     rows = []

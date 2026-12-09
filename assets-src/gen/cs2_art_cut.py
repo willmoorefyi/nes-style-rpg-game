@@ -3,7 +3,8 @@
 
   python3 -I assets-src/gen/cs2_art_cut.py            # build gen/approved/town/cs2_sites.{png,json}
   python3 -I assets-src/gen/cs2_art_cut.py --check    # rebuild in memory; exit 1 unless the committed sheet matches
-  python3 -I assets-src/gen/cs2_art_cut.py --add-job PACK RENDER SHEET_ID  # a later-round job (cs_art_fix, round 2)
+  python3 -I assets-src/gen/cs2_art_cut.py --add-job PACK RENDER SHEET_ID  # a later-round job (cs_art_fix, round 2;
+                                                      # --round 3: the beacon tower at 2x3)
   python3 -I assets-src/gen/cs2_art_cut.py --add DIR  # copy DIR's renders named as the brief into gen/user_art/cs2/,
                                                       # record each in recipe.yaml (sha256, source size, method)
 
@@ -233,8 +234,9 @@ def main(argv: list[str]) -> int:
         print(f"cs2_art_cut: recorded {len(got)} sheets: {', '.join(got)}")
     if "--add-job" in argv:                                 # CS art: one cs_art_fix job (PACK RENDER SHEET_ID [DATE])
         i = argv.index("--add-job")
+        rnd = int(argv[argv.index("--round") + 1]) if "--round" in argv else 2
         got = ADD.add_job(Path(argv[i + 1]).expanduser(), Path(argv[i + 2]).expanduser(), argv[i + 3],
-                          argv[i + 4] if len(argv) > i + 4 and not argv[i + 4].startswith("--") else "2026-12-08")
+                          argv[i + 4] if len(argv) > i + 4 and not argv[i + 4].startswith("--") else "2026-12-08", rnd)
         print(f"cs2_art_cut: recorded job sheet {got}")
     if "--add-textures" in argv:
         i = argv.index("--add-textures")

@@ -58,13 +58,18 @@ export interface MapWaterPatch {
 /** CS-3 (M5): a rail line. Stepping onto `path[0]` (its parked cart) boards the first line there whose `requiredFlag`
  *  holds; the party rides every cell to `path[last]` (a transition on the path ends the ride and is taken). Cells
  *  after the first may block walking (rail-only: a trestle over a chasm, a line over a clay sink). `back` marks a
- *  return line (its far end is reached on foot too, so the "rides are needed" check skips it). */
+ *  return line (its far end is reached on foot too, so the "rides are needed" check skips it).
+ *  int-beacon (the Gloam's chute, user playtest 2026-12-09): `ride: slide` is a chute, slid faster and with no cart;
+ *  `keepFacing` keeps the hero's facing (pushed back off a chute's foot); `text` shows once a map load, at the ride's
+ *  end ("The chute is too steep and slick to climb."). */
 export interface MapConveyor {
   id: string;
   path: [number, number][];
   requiredFlag?: string;
-  ride?: 'cart';
+  ride?: 'cart' | 'slide';
   back?: boolean;
+  keepFacing?: boolean;
+  text?: string[];
 }
 
 /** CS-3: a warden's blink on real time (in memory, never saved; D-CS22): its eyes are shut for `shutMs` (the last

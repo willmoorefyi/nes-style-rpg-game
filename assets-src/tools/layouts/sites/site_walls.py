@@ -205,3 +205,5 @@ def pad_top(f, k: int, entrances: dict, extra: dict) -> None:
         dark["rects"] = [[a, b + k, c, d + k] for a, b, c, d in dark["rects"]]
     if extra.get("noWander"):
         extra["noWander"] = [[x, y + k] for x, y in extra["noWander"]]
+    for c in extra.get("conveyors") or []:                  # M5's lines (the Gloam's chute, 2026-12-09)
+        c["path"] = [[x, y + k] for x, y in c["path"]]

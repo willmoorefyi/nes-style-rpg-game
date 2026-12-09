@@ -262,6 +262,100 @@ sheets:
     - 1536
     - 1024
     tool: ChatGPT (the user's render)
+  r3_beacon:
+    boxes:
+    - box:
+      - 192
+      - 208
+      - 384
+      - 576
+      cells:
+      - 2
+      - 3
+      door:
+      - - 0
+        - 2
+      n: 1
+      piece: beacon_tower
+    - box:
+      - 960
+      - 208
+      - 384
+      - 576
+      cells:
+      - 2
+      - 3
+      door:
+      - - 0
+        - 2
+      n: 2
+      pair_of: 1
+      piece: beacon_tower_lit
+    cell_px: 192
+    date: '2026-12-08'
+    file: r3_beacon.png
+    guide:
+    - 1536
+    - 1024
+    job: cs-art-beacon-2x3
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    render: cs-art-beacon-2x3-b227417e64e9.png
+    round: 3
+    sha256: 4d6ce71b7853f0d7bc047e8ec5bca68ac80082066bf05f0530402266bc20c947
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  r3_grotto_raft:
+    boxes:
+    - box:
+      - 192
+      - 352
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      n: 1
+      piece: grotto_chain
+    - box:
+      - 576
+      - 352
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      n: 2
+      pair_of: 1
+      piece: grotto_chain_taut
+    - box:
+      - 960
+      - 256
+      - 384
+      - 384
+      cells:
+      - 2
+      - 2
+      n: 3
+      piece: grotto_raft
+    cell_px: 192
+    date: '2026-12-09'
+    file: r3_grotto_raft.png
+    guide:
+    - 1536
+    - 1024
+    job: cs-art-grotto-raft
+    method: 8-connected blobs to the box they overlap most; majority 15-bit colour per native px at the box's scale; pairs realigned to their
+      OFF
+    render: cs-art-grotto-raft-20d12fa07549.png
+    round: 3
+    sha256: 69cdf912eade881352703f599f8ddad0e4bc42757fa41926efffc2daa8cdd941
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
   s1_icons:
     boxes:
     - box:

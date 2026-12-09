@@ -53,7 +53,7 @@ def _paint(opts: dict, y0: int = 0, x0: int = 0, T: int = 48):
             src = kit.material("water" if n == "water" else "floor_stone" if n in ("floor", "rubble") else n)
             below[m] = F.tile_at(src, H, W)[m]
         base = below.copy()
-        SP.site_edges(below, mat, kit, T, {"id": "selftest", "edge_blend": opts}, tops, x0, y0)
+        SP.site_edges(below, mat, kit, T, {"id": "selftest", "edge_blend": opts, "ground": "\n".join(GRID)}, tops, x0, y0)
     return base, below
 
 
@@ -83,4 +83,26 @@ def selftest() -> list[str]:
         _, win = _paint(opts, 2, 2)
         if not np.array_equal(win[2 * T:5 * T, 2 * T:6 * T], out[4 * T:7 * T, 4 * T:8 * T]):
             bad.append(f"{opts}: a window offset by 2 cells paints other pixels")
+    # E8 (beacon-2x3): a pool of light over the carpet slab: no E1 band, only the slab's px lifted, brightest at its
+    # centre, its rim untouched, 15-bit, and the same px in a window offset by 2 cells
+    opts = {"ground2": "+", "pool": {"lift": 0.4, "warm": [248, 236, 200], "steps": 6}}
+    base, out = _paint(opts)
+    edges = (base != _paint({"ground2": "+"})[1]).any(2)           # what E1-E7 change without the pool
+    lifted = (base != out).any(2) & ~edges
+    slab = np.zeros(lifted.shape, bool)
+    slab[3 * T:5 * T, 3 * T:7 * T] = True
+    luma = lambda a: a.astype(np.float32).sum(2)     # noqa: E731
+    gain = luma(out) - luma(base)
+    if (lifted & ~slab).any():
+        bad.append("E8: a px outside the slab was lifted")
+    if not gain[4 * T - 8:4 * T + 8, 5 * T - 8:5 * T + 8].mean() > 3 * max(1.0, gain[3 * T:3 * T + 4, 3 * T:3 * T + 4].mean()):
+        bad.append("E8: the pool is not brightest at its centre")
+    if (gain[3 * T, 3 * T:7 * T] != 0).any():
+        bad.append("E8: the pool's rim is not untouched")
+    v = out[lifted].astype(int)
+    if not np.array_equal(((v >> 3) << 3) | (v >> 5), v):
+        bad.append("E8: a written colour off the 15-bit grid")
+    _, win = _paint(opts, 2, 2)
+    if not np.array_equal(win[1 * T:3 * T, 1 * T:5 * T], out[3 * T:5 * T, 3 * T:7 * T]):
+        bad.append("E8: a window offset by 2 cells paints other pixels")
     return bad

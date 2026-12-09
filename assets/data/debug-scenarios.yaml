@@ -4634,6 +4634,39 @@
   items: { lute: 1, potion: 6 }
   gold: 600
   enemies: []
+- id: cs_03_grotto
+  name: CS-1 site 3 - the grotto's tower ledge (beacon-2x3; the islet, its windlass and the raft across the water)
+  mode: field
+  map: a1-lighthouse-grotto
+  spawn: [12, 8]
+  facing: down
+  flags: *cs1_flags
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_03_raft
+  name: CS-1 site 3 - the grotto's islet bank (the beacon lit; wind the windlass to haul the raft across)
+  mode: field
+  map: a1-lighthouse-grotto
+  spawn: [12, 11]
+  facing: right
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS03_BEACON]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
+- id: cs_03_raft_across
+  name: CS-1 site 3 - the raft across the grotto's narrows (the shortcut open; walk north to the tower ledge)
+  mode: field
+  map: a1-lighthouse-grotto
+  spawn: [12, 12]
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, CS03_BEACON, CS03_RAFT]
+  party: *cs1_party
+  items: { lute: 1, potion: 6 }
+  gold: 600
+  enemies: []
 - id: cs_03_causeway
   name: CS-1 site 3 - the causeway raised (the beacon lit; walk south to the islet)
   mode: field
@@ -4846,12 +4879,23 @@
   items: { lute: 1, potion: 8, antidote: 3 }
   gold: 2000
   enemies: []
-- id: cs0_maze
-  name: CS-0 M8 - a same-map one-way transition (the Gloam B1's gaolers' chute; step left off its polished lip)
+- id: cs_08_chute
+  name: CS-2 site 8 - the gaolers' chute (Gloam B1, the gallery's east end; step right onto the head and slide to the passage)
   mode: field
   map: elf-gloam-b1
-  spawn: [33, 26]
-  facing: left
+  spawn: [31, 4]
+  facing: right
+  flags: *cs2_b3_flags
+  party: *cs2_b3_party
+  items: { lute: 1, potion: 8, antidote: 3 }
+  gold: 2000
+  enemies: []
+- id: cs0_maze
+  name: CS-0 M5 - a one-way chute foot (the Gloam B1's gaolers' chute; step right onto its polished lip and be pushed back)
+  mode: field
+  map: elf-gloam-b1
+  spawn: [31, 26]
+  facing: right
   flags: *cs2_b3_flags
   party: *cs2_b3_party
   items: { potion: 6 }

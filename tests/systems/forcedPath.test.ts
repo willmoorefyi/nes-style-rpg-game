@@ -80,3 +80,37 @@ describe('the wardens\' blinks (real time)', () => {
     expect(() => validateRailFields({ blinks: [{ ...b, warnMs: 3000 }] }, 4, 4)).toThrow(/warnMs/);
   });
 });
+
+describe('M5: the chute slide (int-beacon, the Gloam\'s chute, user playtest 2026-12-09)', () => {
+  // a chute boards at (0,0), slides (1,0) -> (1,1) -> (1,2) over its lip (0,2) to the landing (0,3); the lip's push
+  // line sends a step onto it straight back to the landing
+  const chute: Pick<MapData, 'conveyors' | 'transitions'> = {
+    transitions: [],
+    conveyors: [line('slide', [[0, 0], [1, 0], [1, 1], [1, 2], [0, 2], [0, 3]], { ride: 'slide' }),
+      line('push', [[0, 2], [0, 3]], { ride: 'slide', keepFacing: true, back: true, text: ['Too slick to climb.'] })],
+  };
+
+  it('a step onto the head slides the whole chute to the landing as one forced path', () => {
+    const r = rideAt(chute, { x: 0, y: 0 }, new Set());
+    expect(r?.line.id).toBe('slide');
+    expect(r?.cells).toEqual([{ x: 1, y: 0 }, { x: 1, y: 1 }, { x: 1, y: 2 }, { x: 0, y: 2 }, { x: 0, y: 3 }]);
+    expect(r?.transition).toBeUndefined();
+  });
+
+  it('a step onto the lip from below pushes straight back to the landing (one way)', () => {
+    expect(rideAt(chute, { x: 0, y: 2 }, new Set())?.cells).toEqual([{ x: 0, y: 3 }]);
+  });
+
+  it('no roll on the chute or the lip, one at the landing', () => {
+    const c = rideCells(chute);
+    expect(['0,0', '1,0', '1,1', '1,2', '0,2'].every((k) => c.has(k))).toBe(true);
+    expect(c.has('0,3')).toBe(false);
+  });
+
+  it('the validator takes a slide, its facing and its line; RED: an unknown ride, a non-boolean facing, a bad text', () => {
+    expect(() => validateRailFields({ conveyors: chute.conveyors }, 2, 4)).not.toThrow();
+    expect(() => validateRailFields({ conveyors: [line('a', [[0, 0], [1, 0]], { ride: 'sled' as 'slide' })] }, 2, 4)).toThrow(/cart or slide/);
+    expect(() => validateRailFields({ conveyors: [line('a', [[0, 0], [1, 0]], { keepFacing: 1 as unknown as boolean })] }, 2, 4)).toThrow(/keepFacing/);
+    expect(() => validateRailFields({ conveyors: [line('a', [[0, 0], [1, 0]], { text: 'no' as unknown as string[] })] }, 2, 4)).toThrow(/text/);
+  });
+});

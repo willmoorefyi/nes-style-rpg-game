@@ -71,50 +71,17 @@ entrances:
   east_gate: [49, 23]
   elfheim_barrow: [41, 4]
 objects:
-- type: facade
+- type: prefab
   name: north_gate
   x: 18
   y: 3
   w: 15
-  bands:
-  - {kind: roof, rows: 3, ridge: 1}
-  - {kind: wall, rows: 3}
-  - {kind: battlement, rows: 1}
-  - {kind: wall, rows: 3}
-  parts:
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 3
-    y: 3
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 11
-    y: 3
-  - parts:
-    - [flag_top]
-    - [flag_bottom]
-    x: 7
-    y: 3
-  - parts:
-    - [gate_0_0, gate_0_1, gate_0_2]
-    - [gate_1_0, gate_1_1, gate_1_2]
-    - [gate_2_0, gate_2_1, gate_2_2]
-    x: 6
-    y: 7
-    match: castle_face
-  - parts: &id001
-    - [tower_0_0, tower_0_1]
-    - [tower_1_0, tower_1_1]
-    - [tower_2_0, tower_2_1]
-    x: 0
-    y: 7
-  - parts: *id001
-    x: 13
-    y: 7
-  door: [7, 9]
+  door: 7
   enter: {map: elfheim-castle, entrance: gate}
+  prefab: elf_castle
+  h: 10
+  ridge_rows: 1
+  gate: true
 - type: prefab
   w: 5
   door: 2

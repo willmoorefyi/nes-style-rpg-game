@@ -79,7 +79,7 @@ export class ExplorationScene implements Scene {
   private ambient = new FieldAmbient(); // the volcano's smoke (LM-INT)
   private rooms = new FieldRooms(); // PT3-R1: rooms with doors (roofs, the inside mask)
   private sites = new FieldSites(() => this.game.gameFlags, { player: () => this.player, hurt: (d) => hazardStep(this.container, this.game.party.all, d, GAZE_GREEN), // pass CS: levers (M2), sequences (M3), CS-3 rails and gaze
-    transition: (t) => { this.fieldTransition.run(t).catch((e) => console.error('Map transition failed:', e)); } });
+    transition: (t) => { this.fieldTransition.run(t).catch((e) => console.error('Map transition failed:', e)); }, say: (l) => this.dialogManager.start(l) });
   private gates: FieldGateRefusal; // PT3-R1: a shut gate refuses the step in place
   private npcActions: FieldNpcActions;
   private flight: FlightView; // the Mode 7 airship view (docs/MODE7_PLAN.md)

@@ -8,7 +8,12 @@ a broad ledge holed by four shafts the keep's gaolers dropped their prisoners do
 Chimney and the Gullet. Each is a one-way drop (M4) to B2; only the Gullet's pocket goes on down. High above the Rim
 runs the gaolers' gallery, reached only up the prisoners' ropes from below (their tops are fast to iron rings, never
 a way down), whose one way off is the gaolers' chute, a smooth channel along the crag's east wall that slides down to the
-passage (CS-2 fix2, L27: its mouth a one-way lip over the passage; M8, a same-map one-way transition). No flags.
+passage (CS-2 fix2, L27: its mouth a one-way lip over the passage). No flags.
+
+The chute is a real chute (user playtest ruling 2026-12-09; M5's forced path, `ride: slide`): a step onto its head
+slides the hero down the whole channel, input held, to the passage below its lip (the landing, `from_gallery`); its
+cells but the head and the lip are ride-only (blocked to walking), and a step onto the lip from the passage pushes
+him straight back off it (a one-cell push line, his facing kept), the first time with a line.
 """
 from __future__ import annotations
 
@@ -41,6 +46,24 @@ ROPE_TOPS = {"g_throat": 4, "g_well": 9, "g_chimney": 14, "g_gullet": 19, "g_gao
 JUMP = (31, 3)                                     # the gallery's east end, the head of the gaolers' chute
 CHUTE = [(32, 3, 46, 3), (46, 4, 46, 25), (33, 25, 45, 25)]   # CS-2 fix2 (L27): along the crag's wall to the passage
 MOUTH = (32, 25)                                   # its mouth, a polished lip over the passage (one way)
+LANDING = (31, 25)                                 # the passage cell below the lip, where a slide ends
+CLIMB = ["The chute is too steep and slick to climb."]
+
+
+def chute_path() -> list[list[int]]:
+    """The slide from the head to the landing, cell by cell: along the gallery's row, down the wall, back west along
+    the passage's row, over the lip."""
+    (hx0, hy, hx1, _), (vx, vy0, _, vy1), (lx0, ly, lx1, _) = CHUTE
+    cells = [(x, hy) for x in range(hx0, hx1 + 1)] + [(vx, y) for y in range(vy0, vy1 + 1)]
+    cells += [(x, ly) for x in range(lx1, lx0 - 1, -1)] + [MOUTH, LANDING]
+    return [list(c) for c in cells]
+
+
+def conveyors() -> list[dict]:
+    """M5: the chute's slide, and the push back off its lip (`back`: its far end, the landing, is the passage)."""
+    return [{"id": "gaolers_chute", "path": chute_path(), "ride": "slide"},
+            {"id": "chute_lip_push", "path": [list(MOUTH), list(LANDING)], "ride": "slide", "keepFacing": True,
+             "back": True, "text": CLIMB}]
 
 
 def chute_tiles() -> list[tuple[int, int, str]]:
@@ -76,11 +99,11 @@ def build() -> SiteFloor:
         f.transitions += [{"x": x + i, "y": y + j, "targetMap": B2, "targetEntrance": ent} for i in range(w) for j in range(w)]
     for name, x in ROPE_TOPS.items():                          # blocking rope tops: never a way down
         f.deco(cs2("rope_top"), x, 2)
-    f.transitions.append({"x": MOUTH[0], "y": MOUTH[1], "targetMap": f.id, "targetEntrance": "from_gallery"})
-    # CS art (2026-12-08): the chute drawn with its six tiles (floor props, walked on): the head off the gallery, the
-    # straights, the two corners, the polished lip over the passage
+    # CS art (2026-12-08): the chute drawn with its six tiles (floor props): the head off the gallery, the straights,
+    # the two corners, the polished lip over the passage; only the head and the lip are stepped on (2026-12-09: the
+    # rest is ride-only, the slide's)
     for x, y, piece in chute_tiles():
-        f.deco(cs2(piece), x, y, block=False)
+        f.deco(cs2(piece), x, y, block=(x, y) not in (CHUTE[0][:2], MOUTH))
     for (x, _y), _w, _e, lines in SHAFTS:                       # the markers on the Rim's back wall
         f.wall(cs2("shaft_marker"), x, 6)
         f.look(x, 6, *lines)
@@ -95,6 +118,7 @@ def build() -> SiteFloor:
            "It slopes down toward the passage far below. You could slide it, but never climb back up.")
     f.look(MOUTH[0], MOUTH[1] - 1, "Above you the gaolers' chute ends in a polished lip of stone.",
            "It is far too steep and smooth to climb.")
+    f.look(*MOUTH, "The gaolers' chute ends here in a polished lip of stone.", *CLIMB)
     f.look(12, 3, "Prisoners' ropes come up through cracks in the gallery floor, each tied to an iron ring.",
            "Their knots are frayed almost through. None would hold a climb down.")
     f.look(20, 29, "The passage climbs into the crag. Cold air and the smell of bats come down it.",
@@ -124,7 +148,7 @@ def main() -> None:
     ents = {"arrival": [20, H - 2], "from_gallery": [MOUTH[0] - 1, MOUTH[1]], "cs08_anchor_ninja": [26, 10],
             **{name: [x, 3] for name, x in ROPE_TOPS.items()}}
     print(f.write_floor("The Gloam B1: the Rim, its four shafts and the gaolers' gallery.\n" + NOTE, ents,
-                        table=GLOAM_B1, roots=["g_throat"], backdrop="cave", extra={"noWander": NO_WANDER}))
+                        table=GLOAM_B1, roots=["g_throat"], backdrop="cave", extra={"noWander": NO_WANDER, "conveyors": conveyors()}))
 
 
 if __name__ == "__main__":

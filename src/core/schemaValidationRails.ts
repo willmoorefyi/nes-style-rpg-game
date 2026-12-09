@@ -54,8 +54,11 @@ function conveyors(v: unknown, width: number, height: number): void {
       if (q && Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]) !== 1) throw new ValidationError(`${path}.path[${j}]: not a 4-neighbour of the cell before`);
     });
     if (o.requiredFlag !== undefined && typeof o.requiredFlag !== 'string') throw new ValidationError(`${path}.requiredFlag: expected string`);
-    if (o.ride !== undefined && o.ride !== 'cart') throw new ValidationError(`${path}.ride: expected cart`);
-    if (o.back !== undefined && typeof o.back !== 'boolean') throw new ValidationError(`${path}.back: expected boolean`);
+    if (o.ride !== undefined && o.ride !== 'cart' && o.ride !== 'slide') throw new ValidationError(`${path}.ride: expected cart or slide`);
+    for (const k of ['back', 'keepFacing']) if (o[k] !== undefined && typeof o[k] !== 'boolean') throw new ValidationError(`${path}.${k}: expected boolean`);
+    if (o.text !== undefined && (!Array.isArray(o.text) || !o.text.every((s) => typeof s === 'string'))) {
+      throw new ValidationError(`${path}.text: expected string[]`);
+    }
     return { id: o.id, path: cells as number[][], flag: o.requiredFlag as string | undefined };
   });
   const key = (p: number[]): string => `${p[0]},${p[1]}`;

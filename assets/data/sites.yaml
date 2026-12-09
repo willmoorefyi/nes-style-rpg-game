@@ -79,10 +79,13 @@ sites:
     # M13: the causeway to the cove islet, Bridge while the beacon burns; it crosses open water, so it cuts off none
     worldElements:
       - {kind: patch, id: a1_cs03_causeway, map: overworld, flag: CS03_BEACON, pocket: []}
-      # CS-1 fix: the tower's lit render (art only: it stays solid); CS art: on the 1x2 tower's brazier cell only
+      # CS-1 fix: the tower's lit render (art only: it stays solid); on the 2x3 tower's top row (its two cells) only
       - {kind: patch, id: a1_cs03_beacon_lit, map: overworld, flag: CS03_BEACON, pocket: []}
     needs: []
-    shortcuts: []
+    # beacon-2x3: the grotto's windlass (reached only from the islet bank, i.e. up from cove B1, so after the
+    # causeway; requiredFlag CS03_BEACON) lays the keepers' raft across the narrows: the tower ledge <-> the islet
+    # bank, a two-way shortcut tower <-> cove that gates nothing else
+    shortcuts: [CS03_RAFT]
     bossLevel: 5
     boss: CS03_BOSS
     chests: 7

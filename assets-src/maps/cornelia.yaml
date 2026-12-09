@@ -126,207 +126,65 @@ noWander:
 - [11, 24]
 - [11, 25]
 objects:
-- type: facade
+- type: prefab
   name: castle
   x: 23
   y: 5
   w: 15
-  bands:
-  - {kind: roof, rows: 2, ridge: 1, x: 4, w: 7}
-  - {kind: wall, rows: 2, x: 4, w: 7}
-  - {kind: roof, rows: 3}
-  - {kind: wall, rows: 3}
-  - {kind: battlement, rows: 1}
-  - {kind: wall, rows: 3}
-  parts:
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 5
-    y: 2
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 9
-    y: 2
-  - parts:
-    - [flag_top]
-    - [flag_bottom]
-    x: 7
-    y: 2
-  - parts: &id001
-    - [tower_0_0, tower_0_1]
-    - [tower_1_0, tower_1_1]
-    - [tower_2_0, tower_2_1]
-    x: 0
-    y: 4
-  - parts: *id001
-    x: 13
-    y: 4
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 2
-    y: 7
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 4
-    y: 7
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 10
-    y: 7
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 12
-    y: 7
-  - parts:
-    - [flag_top]
-    - [flag_bottom]
-    x: 7
-    y: 7
-  - parts:
-    - [gate_0_0, gate_0_1, gate_0_2]
-    - [gate_1_0, gate_1_1, gate_1_2]
-    - [gate_2_0, gate_2_1, gate_2_2]
-    x: 6
-    y: 11
-    match: castle_face
-  - parts: *id001
-    x: 3
-    y: 11
-  - parts: *id001
-    x: 10
-    y: 11
-  - parts:
-    - [flag_top]
-    - [flag_bottom]
-    x: 1
-    y: 11
-  - parts:
-    - [flag_top]
-    - [flag_bottom]
-    x: 13
-    y: 11
-  door: [7, 13]
+  door: 7
   enter: {map: cornelia-castle, entrance: gate}
-- type: facade
-  x: 13
-  y: 10
-  w: 10
-  bands:
-  - {kind: roof, rows: 3, ridge: 1}
-  - {kind: wall, rows: 3}
-  - {kind: battlement, rows: 1}
-  - {kind: wall, rows: 2}
-  parts:
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 1
-    y: 3
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 4
-    y: 3
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 7
-    y: 3
-  - parts:
-    - [banner]
-    x: 2
-    y: 7
-  - parts:
-    - [banner]
-    x: 5
-    y: 7
-  - parts:
-    - [banner]
-    x: 8
-    y: 7
-- type: facade
-  x: 38
-  y: 10
-  w: 10
-  bands:
-  - {kind: roof, rows: 3, ridge: 1}
-  - {kind: wall, rows: 3}
-  - {kind: battlement, rows: 1}
-  - {kind: wall, rows: 2}
-  parts:
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 1
-    y: 3
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 4
-    y: 3
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 7
-    y: 3
-  - parts:
-    - [banner]
-    x: 2
-    y: 7
-  - parts:
-    - [banner]
-    x: 5
-    y: 7
-  - parts:
-    - [banner]
-    x: 8
-    y: 7
-- type: facade
+  prefab: cor_castle_keep
+  h: 14
+  ridge_rows: 1
+  gate: true
+  open:
+  - [0, 1]
+  - [1, 1]
+  - [2, 1]
+  - [3, 1]
+  - [11, 1]
+  - [12, 1]
+  - [13, 1]
+  - [14, 1]
+  - [0, 2]
+  - [1, 2]
+  - [2, 2]
+  - [3, 2]
+  - [11, 2]
+  - [12, 2]
+  - [13, 2]
+  - [14, 2]
+  - [0, 3]
+  - [1, 3]
+  - [2, 3]
+  - [3, 3]
+  - [11, 3]
+  - [12, 3]
+  - [13, 3]
+  - [14, 3]
+  overhang: [1, 1]
+- {type: prefab, name: castle_wing_w, x: 13, y: 10, w: 10, prefab: cor_castle_wing, h: 9, ridge_rows: 1, gate: true}
+- {type: prefab, name: castle_wing_e, x: 38, y: 10, w: 10, prefab: cor_castle_wing_e, h: 9, ridge_rows: 1, gate: true}
+- type: prefab
+  name: castle_tower_w
   x: 10
   y: 7
   w: 3
-  bands:
-  - {kind: roof, rows: 2, ridge: 1}
-  - {kind: wall, rows: 5}
-  - {kind: battlement, rows: 1}
-  - {kind: wall, rows: 4}
-  parts:
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 1
-    y: 3
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 1
-    y: 9
-- type: facade
+  prefab: cor_castle_tower
+  h: 12
+  ridge_rows: 1
+  gate: true
+  overhang: [1, 1]
+- type: prefab
+  name: castle_tower_e
   x: 48
   y: 7
   w: 3
-  bands:
-  - {kind: roof, rows: 2, ridge: 1}
-  - {kind: wall, rows: 5}
-  - {kind: battlement, rows: 1}
-  - {kind: wall, rows: 4}
-  parts:
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 1
-    y: 3
-  - parts:
-    - [arch_window_top]
-    - [arch_window_bottom]
-    x: 1
-    y: 9
+  prefab: cor_castle_tower_e
+  h: 12
+  ridge_rows: 1
+  gate: true
+  overhang: [1, 1]
 - type: deco
   parts:
   - [urn]
@@ -712,25 +570,25 @@ objects:
 - {type: fountain, x: 24, y: 42}
 - {type: fountain, x: 35, y: 42}
 - type: deco
-  parts: &id002
+  parts: &id001
   - [stall_0_0, stall_0_1]
   - [stall_1_0, stall_1_1]
   x: 23
   y: 39
 - type: deco
-  parts: *id002
+  parts: *id001
   x: 26
   y: 39
 - type: deco
-  parts: *id002
+  parts: *id001
   x: 33
   y: 39
 - type: deco
-  parts: *id002
+  parts: *id001
   x: 36
   y: 39
 - type: deco
-  parts: *id002
+  parts: *id001
   x: 36
   y: 46
 - type: deco
@@ -1023,92 +881,95 @@ objects:
 - {type: tree, x: 1, y: 64}
 - {type: tree, x: 58, y: 64}
 - type: deco
-  parts: *id001
+  parts: &id002
+  - [tower_0_0, tower_0_1]
+  - [tower_1_0, tower_1_1]
+  - [tower_2_0, tower_2_1]
   x: 55
   y: 2
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 56
   y: 36
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 56
   y: 58
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 1
   y: 22
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 1
   y: 33
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 4
   y: 56
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 26
   y: 66
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 33
   y: 66
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 1
   y: 41
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 1
   y: 46
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 58
   y: 41
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 58
   y: 46
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 58
   y: 21
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 58
   y: 26
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 27
   y: 30
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 32
   y: 30
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 4
   y: 0
   on_wall: true
 - type: deco
-  parts: *id001
+  parts: *id002
   x: 8
   y: 0
   on_wall: true

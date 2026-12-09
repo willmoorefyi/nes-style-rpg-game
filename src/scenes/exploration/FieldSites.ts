@@ -12,7 +12,7 @@
  */
 import type { Container } from 'pixi.js';
 import type { GameFlags } from '../../core/GameFlags.js';
-import type { MapData, MapTransition } from '../../types/index.js';
+import type { MapConveyor, MapData, MapTransition } from '../../types/index.js';
 import type { PlayerController } from '../../entities/PlayerController.js';
 import { TILE_SIZE } from '../../core/LayoutConstants.js';
 import { hazardAt } from '../../systems/fieldRules.js';
@@ -35,6 +35,8 @@ export interface FieldSitesDeps {
   hurt?: (damage: number) => void;
   /** Real time in ms (the blinks' clock). */
   now?: () => number;
+  /** A line to show (a ride's `text` at its end: the chute's push back). */
+  say?: (lines: string[]) => void;
 }
 
 export class FieldSites {
@@ -44,7 +46,7 @@ export class FieldSites {
   readonly dark = new FieldDark();
   /** CS-3: the riding cart. */
   readonly cart = new FieldRide();
-  private ride: { transition?: MapTransition; cart: boolean; axis: 'ew' | 'ns' } | null = null;
+  private ride: { transition?: MapTransition; cart: boolean; axis: 'ew' | 'ns'; line: MapConveyor } | null = null;
   private derived = new Set<string>();
   private derivedAt = -Infinity;
   private glared = new Set<string>();
@@ -130,8 +132,8 @@ export class FieldSites {
     const ride = this.map.conveyors?.length ? rideAt(this.map, { x, y }, flagSet(flags)) : null;
     const p = this.deps.player?.();
     if (ride && p) {
-      this.ride = { transition: ride.transition, cart: ride.line.ride === 'cart', axis: rideAxis({ x, y }, ride.cells[0]) };
-      p.ride(ride.cells);
+      this.ride = { transition: ride.transition, cart: ride.line.ride === 'cart', axis: rideAxis({ x, y }, ride.cells[0]), line: ride.line };
+      p.ride(ride.cells, ride.line.ride === 'slide' ? 'slide' : 'cart', ride.line.keepFacing ?? false);
     }
     return lines;
   }
@@ -144,6 +146,7 @@ export class FieldSites {
     this.ride = null;
     this.cart.follow(null);
     if (r.transition) this.deps.transition?.(r.transition);
+    if (r.line.text && !this.glared.has(`line:${r.line.id}`)) { this.glared.add(`line:${r.line.id}`); this.deps.say?.(r.line.text); }
     return true;
   }
 
