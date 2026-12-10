@@ -49,7 +49,8 @@ npcs:
   sprite: farmer
   x: 16
   y: 14
-  dialog: [Keep to the packed sand between the dunes. The soft hollows are where the worms wait., 'The beasts smell them before we do. When they stamp, we turn back.']
+  dialog: [Keep to the packed sand between the dunes. The soft hollows are where the worms wait., 'The beasts smell them before we do. When they stamp, we turn back.', 'South-east, past the rocks, there''s
+      a gateway in the sand and a dead well. We camped there once.', 'Doors shimmer in the ruin, and walk you back out into the sun. The old drovers said: draw up the well first.']
   wander: true
 - id: cook
   sprite: villager_f

@@ -45,7 +45,9 @@ def passthrough(src: dict, out: dict) -> None:
     (the composer's `basins` and `cuts`) and `spots` (NW-1: the named places of
     quest.yaml, the scenarios and the cutscenes). `out` is the compiled map document, changed in place."""
     for k in ("docks", "hazards", "exit", "world", "spots", "sequences", "dark",   # pass CS: M3 sequences, M7 dark
-              "conveyors", "blinks", "mist", "slick", "noCanoe"):               # CS-3: rails, blinks, mist; CS-4: ice, no canoe
+              "conveyors", "blinks", "mist", "slick", "noCanoe",                # CS-3: rails, blinks, mist; CS-4: ice, no canoe
+              "gusts", "cracks",                                              # CS-5: gusts, cracks
+              "tide", "timers"):                                              # CS-6: M11 tide and flames
         if src.get(k) is not None:
             out[k] = src[k]
     if src.get("ambient"):

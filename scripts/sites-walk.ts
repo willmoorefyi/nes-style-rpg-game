@@ -31,9 +31,9 @@ const KEY: Record<string, string> = { '0,1': 'ArrowDown', '0,-1': 'ArrowUp', '-1
 const DIRS = [[0, 1], [0, -1], [-1, 0], [1, 0]] as const;
 
 class WalkError extends Error {}
-/** CS-2 fix2 (L26): the display flags of a site's sequences (a lit moon stone): the game's, never a route's. */
-const displayFlags = (repo: SiteRepo, site: { maps: { id: string }[] }): Set<string> =>
-  new Set(site.maps.flatMap((m) => (repo.map(m.id)?.sequences ?? []).flatMap((q) => q.stepFlags ?? [])));
+/** CS-2 fix2 (L26): a site's display flags (a lit moon stone, CS-5's marked cracks): the game's, never a route's. */
+const displayFlags = (repo: SiteRepo, site: { maps: { id: string }[] }): Set<string> => new Set(site.maps.flatMap((m) =>
+  [...(repo.map(m.id)?.sequences ?? []).flatMap((q) => q.stepFlags ?? []), ...(repo.map(m.id)?.cracks ?? []).flatMap((k) => k.flags ?? [])]));
 const siteFlags = (s: FieldNow): string[] => s.flags.filter((f) => SITE_FLAG.test(f)).sort();
 
 /** The door scenario: a field start on the door's map at its spot or entrance, with no site flag. */
@@ -46,9 +46,9 @@ function doorScenario(site: SiteData, door: number): string {
   return String(s.id);
 }
 
-/** A walk on a map outside the site (the world, a town) to the cell `to`, planned with the game's own rules. */
-function plan(map: MapData, flags: string[], from: { x: number; y: number }, to: { x: number; y: number }): string[] {
-  const state: FieldState = { flags: new Set(flags), items: new Set(), mode: 'walking', vehicles: [] };
+/** A walk outside the site (the world, a town) to `to` by the game's rules, carrying the site's `needs` (CS-6: oxyale). */
+function plan(map: MapData, flags: string[], from: { x: number; y: number }, to: { x: number; y: number }, items: readonly string[] = []): string[] {
+  const state: FieldState = { flags: new Set(flags), items: new Set(items), mode: 'walking', vehicles: [] };
   const warps = new Set(map.transitions.map((t) => `${t.x},${t.y}`));
   const prev = new Map<string, [string, string] | null>([[`${from.x},${from.y}`, null]]);
   const queue = [[from.x, from.y]];
@@ -119,7 +119,7 @@ async function play(page: Page, step: RouteStep, repo: SiteRepo, site: SiteData)
     const here = (await settle(page))!;
     const door = map.transitions.find((t) => t.targetMap === d.target && t.targetEntrance === d.targetEntrance);
     if (!door) throw new WalkError(`no transition on ${out.map} into ${d.target}:${d.targetEntrance}`);
-    await walkKeys(page, plan(map, here.flags, here.cell!, door));
+    await walkKeys(page, plan(map, here.flags, here.cell!, door, site.needs));
     s = await until(page, (n) => n.map === step.to.map && n.cell !== null && n.cell.x === step.to.x && n.cell.y === step.to.y, 8000);
     s = (await settle(page)) ?? s;
   }
@@ -161,7 +161,7 @@ async function walkSite(page: Page, base: string, repo: SiteRepo, site: SiteData
   const d = site.doors[route.door];
   const doorMap = repo.map(d.map)!;
   const door = doorMap.transitions.find((t) => t.targetMap === d.target && t.targetEntrance === d.targetEntrance)!;
-  await walkKeys(page, plan(doorMap, s.flags, s.cell!, door));
+  await walkKeys(page, plan(doorMap, s.flags, s.cell!, door, site.needs));
   s = await until(page, (n) => n.map === route.start.map && n.cell?.x === route.start.x && n.cell?.y === route.start.y, 8000);
   if (s.map !== route.start.map) throw new WalkError(`the door did not lead to ${route.start.map}`);
   let mechanics = 0;
@@ -170,7 +170,7 @@ async function walkSite(page: Page, base: string, repo: SiteRepo, site: SiteData
     for (const f of await diff.play(page, step.to.flags, () => play(page, step, repo, site))) await shot(page, site.id, `05_${f.toLowerCase()}_lit`);
     if (step.act.kind === 'use') { mechanics++; await shot(page, site.id, `0${mechanics}_mechanic`); }
   }
-  if (diff.same.length) throw new WalkError(`flag-driven props unchanged on screen when their flag was set: ${diff.same.join('; ')}`);
+  if (diff.same.length + diff.waiting.length) throw new WalkError(`flag-driven props unchanged on screen when their flag was set: ${[...diff.same, ...diff.waiting].join('; ')}`);
   await shot(page, site.id, '10_boss_beaten');
   const inside = await now(page);
   await saveSlot1(page);

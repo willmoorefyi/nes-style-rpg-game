@@ -12,6 +12,9 @@ import { bossTag, buildEntries, statLines, titleCount, elementSummary, COLUMN_CH
   type BestiaryEntry } from '../../../src/scenes/bestiary/bestiaryModel.js';
 import type { Habitat } from '../../../src/scenes/bestiary/bestiaryHabitats.js';
 import { statusChance, statusHits } from '../../../src/battle/DamageFormula.js';
+import { siteBossNumbers } from '../../helpers/siteBossNums.js';
+
+const CS6 = ['wreck_naga', 'mirage_sphinx', 'tide_king', 'jarl_hrimgar'];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const read = <T>(f: string): T => parse(readFileSync(join(root, f), 'utf-8')) as T;
@@ -37,21 +40,25 @@ describe('bestiary model: order and numbering', () => {
     expect(byId('lich_2').label).toBe('124 Rime Sovereign II');
     expect(byId('chaos').label).toBe('128 Chaos');
     // pass CS (user ruling 2026-12-06): the site bosses follow Chaos as their own entries, in site order
-    expect(entries.slice(128).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha', '133 Barrow King', '134 Moon Sentinel', '135 Broodmother', '136 Gloam Gaoler', '137 Deep Delver', '138 Plague Magus', '139 Stonegaze', '140 Gravemaw', '141 Keelmaw', '142 Mistfang', '143 Cinderheart', '144 Rime Wyrm']);
-    // 1-144 are all listed (the classic pass filled 051 Piranha), so the list place equals num everywhere
-    expect(titleCount(byId('garland'), entries.length, data)).toBe('012 Garland  12/144');
-    expect(titleCount(byId('lich'), entries.length, data)).toBe('049 Rime Sovereign  49/144');
-    expect(titleCount(byId('grave_warden'), entries.length, data)).toBe('129 Grave Warden  129/144');
+    expect(entries.slice(128, 144).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha', '133 Barrow King', '134 Moon Sentinel', '135 Broodmother', '136 Gloam Gaoler', '137 Deep Delver', '138 Plague Magus', '139 Stonegaze', '140 Gravemaw', '141 Keelmaw', '142 Mistfang', '143 Cinderheart', '144 Rime Wyrm']);
+    // CS-6 (CS-L104): 147-150, after the numbers held for CS-5
+    expect(entries.filter((e) => CS6.includes(e.id)).map((e) => e.label)).toEqual(['147 Wreck Naga', '148 Mirage Sphinx', '149 Tide King', '150 Jarl Hrimgar']);
+    // 1-144 are all listed (the classic pass filled 051 Piranha), so the list place equals num up to there
+    const total = entries.length;
+    expect(titleCount(byId('garland'), total, data)).toBe(`012 Garland  12/${total}`);
+    expect(titleCount(byId('lich'), total, data)).toBe(`049 Rime Sovereign  49/${total}`);
+    expect(titleCount(byId('grave_warden'), total, data)).toBe(`129 Grave Warden  129/${total}`);
   });
 
-  it('the real numbering: every num from 001 to 144 exactly once, in order (FF1 128, then the site bosses)', () => {
+  it('the real numbering: every num once, in order (FF1 128, then the site bosses; the held numbers skipped until built)', () => {
     const nums = entries.map((e) => Number(e.label.slice(0, 3)));
-    expect(nums).toEqual(Array.from({ length: 144 }, (_, i) => i + 1));
+    const site = siteBossNumbers(entries.length - 128, new Set(nums));
+    expect(nums).toEqual([...Array.from({ length: 128 }, (_, i) => i + 1), ...site]);
     for (const e of entries) expect(e.label, e.id).toBe(`${String(e.enemy.num).padStart(3, '0')} ${e.enemy.name}`);
     // 050 Ankheg is followed by 051 Piranha (the silver kin, the user's render), then 052 Red Piranha
     const ankheg = entries.findIndex((e) => e.id === 'ankheg');
     expect(entries[ankheg + 1].label).toBe('051 Piranha');
-    expect(titleCount(entries[ankheg + 1], entries.length, data)).toBe('051 Piranha  51/144');
+    expect(titleCount(entries[ankheg + 1], entries.length, data)).toBe(`051 Piranha  51/${entries.length}`);
     expect(entries[ankheg + 2].label).toBe('052 Red Piranha');
   });
 

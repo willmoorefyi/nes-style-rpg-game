@@ -205,6 +205,10 @@ def pad_top(f, k: int, entrances: dict, extra: dict) -> None:
         dark["rects"] = [[a, b + k, c, d + k] for a, b, c, d in dark["rects"]]
     if extra.get("slick"):                             # CS-4: the glare ice's rects (M5)
         extra["slick"] = [[a, b + k, c, d + k] for a, b, c, d in extra["slick"]]
+    for g in extra.get("gusts") or []:                    # CS-5: the Stormspire's gusts (M5)
+        g["rects"] = [[a, b + k, c, d + k] for a, b, c, d in g["rects"]]
+    for c in extra.get("cracks") or []:                   # CS-5: the Eyrie's cracks (M9)
+        c["cells"] = [[x, y + k] for x, y in c["cells"]]
     if extra.get("noWander"):
         extra["noWander"] = [[x, y + k] for x, y in extra["noWander"]]
     for c in extra.get("conveyors") or []:                  # M5's lines (the Gloam's chute, 2026-12-09)

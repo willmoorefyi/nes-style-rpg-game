@@ -1,0 +1,1264 @@
+note: 'CS-6: the WATER sites'' matched texture sets; gen/cs2_tex_cut.py --pack cs6 cuts them'
+sets:
+  cs6-tex-coral:
+    date: '2026-12-07'
+    file: cs6-tex-coral.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs6-tex-coral
+      maps: wat-lagoon-shrine
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs6t_coral_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs6t_coral_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs6t_coral_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs6t_coral_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs6t_coral_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs6t_coral_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs6t_coral_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs6t_coral_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: coral
+      render_size:
+      - 1536
+      - 1024
+      water: a clear blue sea pool over pale coral, glowing blue-green light lines, small fish shapes; seamless both ways
+    sha256: 8b33c2aa0460f4d04266470fd57e1dcbfe9c0837aa6244dfa5848c4aa7a8b302
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs6-tex-galleon:
+    date: '2026-12-07'
+    file: cs6-tex-galleon.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs6-tex-galleon
+      maps: wat-galleon-1 .. -4
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs6t_galleon_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs6t_galleon_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs6t_galleon_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs6t_galleon_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs6t_galleon_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs6t_galleon_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs6t_galleon_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs6t_galleon_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: galleon
+      render_size:
+      - 1536
+      - 1024
+      water: 'seawater flooding a ship''s hold: dark green-blue water with slow rippling light lines and a few floating splinters;
+        seamless both ways'
+    sha256: f5dd0c3b3533ac9592d2389e046d471ba406fc84fa3e98b61c056b2f87620f9a
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs6-tex-hrimfell:
+    date: '2026-12-07'
+    file: cs6-tex-hrimfell.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs6-tex-hrimfell
+      maps: wat-hrimfell-1 .. -3
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs6t_hrimfell_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs6t_hrimfell_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs6t_hrimfell_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs6t_hrimfell_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs6t_hrimfell_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs6t_hrimfell_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs6t_hrimfell_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs6t_hrimfell_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: hrimfell
+      render_size:
+      - 1536
+      - 1024
+      water: a sheet of thick blue-green ice over black water in a sunken pit, white cracks and frozen bubbles; seamless both
+        ways
+    sha256: 5be707aa4a7c37e7d5e32b8226f3477d07e03d67c00966f7bbc9c295ae4338fe
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs6-tex-lagoon:
+    date: '2026-12-07'
+    file: cs6-tex-lagoon.png
+    layout:
+      cell: 48
+      edges:
+        foam: surf
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs6-tex-lagoon
+      maps: wat-lagoon
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs6t_lagoon_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs6t_lagoon_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs6t_lagoon_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs6t_lagoon_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs6t_lagoon_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs6t_lagoon_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs6t_lagoon_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs6t_lagoon_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: lagoon
+      render_size:
+      - 1536
+      - 1024
+      water: the lagoon's clear sea water, green over the shallows and blue in the deep, slow swell lines, a few bright glints;
+        seamless both ways
+    sha256: 8c6babfb4ebd90430fa7a2c9f38ede0f7315b857b27c2df1213b94e337a46585
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs6-tex-oasis:
+    date: '2026-12-07'
+    file: cs6-tex-oasis.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs6-tex-oasis
+      maps: wat-lost-oasis
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs6t_oasis_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs6t_oasis_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs6t_oasis_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs6t_oasis_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs6t_oasis_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs6t_oasis_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs6t_oasis_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs6t_oasis_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: oasis
+      render_size:
+      - 1536
+      - 1024
+      water: a still clear oasis pool, turquoise over pale sand, a few lily leaves and bright glints; no waves
+    sha256: 0dd23fbc080e06ac6d83d6accd7a4c36cff01dcc871ce3e9e4d65e9a72ca875a
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs6-tex-sandtomb:
+    date: '2026-12-07'
+    file: cs6-tex-sandtomb.png
+    layout:
+      cell: 48
+      edges:
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs6-tex-sandtomb
+      maps: wat-lost-oasis-ruin-b1, -b2, -vault
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs6t_sandtomb_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs6t_sandtomb_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs6t_sandtomb_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs6t_sandtomb_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs6t_sandtomb_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs6t_sandtomb_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs6t_sandtomb_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs6t_sandtomb_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: sandtomb
+      render_size:
+      - 1536
+      - 1024
+      water: loose pale sand pouring and sifting in a sunken channel like a slow river, rippled in folds; seamless both ways
+    sha256: fc32d5c307998d135260f324406031be42d9b6117b64f504da1e81d729ff48e4
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs6-tex-snowfield:
+    date: '2026-12-07'
+    file: cs6-tex-snowfield.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs6-tex-snowfield
+      maps: wat-hrimfell-approach
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs6t_snowfield_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs6t_snowfield_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs6t_snowfield_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs6t_snowfield_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs6t_snowfield_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs6t_snowfield_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs6t_snowfield_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs6t_snowfield_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: snowfield
+      render_size:
+      - 1536
+      - 1024
+      water: 'a frozen tarn: dark blue ice with white cracks and a dusting of snow; seamless both ways'
+    sha256: edf70bc7f7faeeb3c034b463fb9a8bdad1ff605e138dd880f0417aa47bb483aa
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)

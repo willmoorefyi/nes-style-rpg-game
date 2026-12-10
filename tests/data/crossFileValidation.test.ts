@@ -11,6 +11,7 @@ import { validateBestiary } from '../../src/core/bestiaryValidation.js';
 import type { EnemyData } from '../../src/types/index.js';
 import { monsterSpriteKey } from '../../src/rendering/BattleArt.js';
 import { layoutInput } from '../helpers/atlasFrames.js';
+import { siteBossNumbers } from '../helpers/siteBossNums.js';
 
 // Load all YAML data files using readFileSync (asset files, not modules)
 const __filename = fileURLToPath(import.meta.url);
@@ -526,7 +527,7 @@ describe('Cross-file validation: roster fields (num, protect, spells, ai, rematc
     expect(new Set(nums).size).toBe(nums.length);
     for (const e of roster.filter((x) => x.num !== undefined && !x.baseEnemy)) expect(e.num! >= 1 && e.num! <= 128, e.id).toBe(true);
     const bosses = roster.filter((e) => e.baseEnemy);
-    expect(bosses.map((e) => e.num)).toEqual(bosses.map((_, i) => 129 + i));
+    expect(bosses.map((e) => e.num)).toEqual(siteBossNumbers(bosses.length, new Set(bosses.map((e) => e.num!))));   // CS-L104
     for (const e of bosses) expect(roster.find((x) => x.id === e.baseEnemy)?.num, e.id).toBeLessThanOrEqual(128);
   });
 

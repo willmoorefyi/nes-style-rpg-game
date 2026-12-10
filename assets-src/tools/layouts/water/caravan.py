@@ -53,7 +53,10 @@ NPCS = [
         "Nobody walks to the waterfall. You'd need a boat light enough to carry."]),
     npc("drover", "farmer", 16, 14, [
         "Keep to the packed sand between the dunes. The soft hollows are where the worms wait.",
-        "The beasts smell them before we do. When they stamp, we turn back."], wander=True),
+        "The beasts smell them before we do. When they stamp, we turn back.",
+        "South-east, past the rocks, there's a gateway in the sand and a dead well. We camped there once.",   # CS-6 (L5)
+        "Doors shimmer in the ruin, and walk you back out into the sun. The old drovers said: draw up the well first."],
+        wander=True),
     npc("cook", "villager_f", 10, 9, [
         "Fish stew again. The spring by the trees is sweet, mind, the only sweet water for a week's walk."]),
 ]

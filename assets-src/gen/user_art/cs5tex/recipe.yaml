@@ -1,0 +1,364 @@
+note: 'CS-5: the ORDEAL sites'' matched texture sets; gen/cs2_tex_cut.py --pack cs5 cuts them'
+sets:
+  cs5-tex-eyrie:
+    date: '2026-12-09'
+    file: cs5-tex-eyrie.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs5-tex-eyrie
+      maps: ord-roc-eyrie-b1, -b2
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs5t_eyrie_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs5t_eyrie_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs5t_eyrie_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs5t_eyrie_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs5t_eyrie_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs5t_eyrie_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs5t_eyrie_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs5t_eyrie_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: eyrie
+      render_size:
+      - 1536
+      - 1024
+      water: 'a deep dark chasm in the rock: black depths with faint grey ledges and a few drifting feathers far below; seamless
+        both ways'
+    sha256: 582c61ea76e8d4024708340fe210ce98cb169f1bf8b76441960377f2c8b33660
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs5-tex-storm:
+    date: '2026-12-09'
+    file: cs5-tex-storm.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs5-tex-storm
+      maps: ord-stormspire-1 .. -4
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs5t_storm_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs5t_storm_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs5t_storm_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs5t_storm_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs5t_storm_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs5t_storm_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs5t_storm_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs5t_storm_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: storm
+      render_size:
+      - 1536
+      - 1024
+      water: 'the open air over the sea far below seen through a fallen floor: deep blue-grey sea with white foam streaks
+        and drifting cloud wisps; seamless both ways'
+    sha256: 7181921e1423adae0e4ee0cd9898d1a891c2d73a6a390c322025ef38a58974c0
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)

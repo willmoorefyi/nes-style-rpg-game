@@ -14,6 +14,7 @@ art:
 entrances:
   gate: [23, 2]
   dry_dock: [37, 27]
+  galleon: [44, 30]
   white_magic: [6, 13]
   black_magic: [12, 13]
   house_bellringer: [18, 13]
@@ -49,9 +50,9 @@ collision: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 2, 2, 2, 2, 2, 2, 8, 8, 1, 5, 5, 3, 3, 3, 8, 8, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0,
   0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 8, 8, 2, 2, 2, 2, 2, 2, 1, 8, 8, 5, 1, 3, 3, 3, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 8, 8, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 8, 8,
   8, 2, 2, 2, 1, 2, 2, 8, 8, 8, 5, 5, 3, 3, 3, 8, 8, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 8, 8, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 8, 8, 8, 9, 1, 1, 1, 1, 2, 8, 8, 8, 5, 5, 3, 3, 3, 8, 8,
-  1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 8, 8, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 8, 8, 8, 2, 2, 2, 2, 2, 2, 8, 8, 1, 5, 5, 3, 3, 3, 8, 8, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1,
-  0, 0, 8, 8, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 8, 8, 8, 2, 2, 2, 2, 2, 2, 8, 8, 8, 5, 5, 3, 3, 3, 8, 8, 1, 1, 8, 1, 1, 0, 1, 1, 8, 1, 1, 0, 1, 1, 8, 1, 1, 0, 0, 8, 8, 0, 0, 1, 1, 8, 1, 1, 1, 0, 0, 8, 8, 8,
-  2, 2, 2, 2, 2, 2, 8, 8, 8, 5, 5, 3, 3, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 2, 2, 2, 2, 2, 2, 1, 8, 8, 5, 5, 3, 3, 3, 8, 8, 8,
+  1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 8, 8, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 8, 8, 8, 2, 2, 2, 2, 2, 1, 8, 8, 1, 5, 5, 3, 3, 3, 8, 8, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1,
+  0, 0, 8, 8, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 8, 8, 8, 2, 2, 2, 2, 2, 1, 8, 8, 8, 5, 5, 3, 3, 3, 8, 8, 1, 1, 8, 1, 1, 0, 1, 1, 8, 1, 1, 0, 1, 1, 8, 1, 1, 0, 0, 8, 8, 0, 0, 1, 1, 8, 1, 1, 1, 0, 0, 8, 8, 8,
+  2, 2, 2, 2, 2, 9, 8, 8, 8, 5, 5, 3, 3, 3, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 2, 2, 2, 2, 2, 2, 1, 8, 8, 5, 5, 3, 3, 3, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 2, 2, 2, 2, 2, 2, 8, 8, 8, 5, 5, 3, 3, 3, 5, 1, 1, 5, 5, 5, 1, 5, 1, 1, 9, 9, 1, 5, 1, 5, 5, 5, 5, 5,
   5, 5, 1, 5, 1, 5, 1, 9, 9, 1, 1, 5, 1, 1, 5, 5, 2, 2, 2, 2, 2, 2, 8, 8, 8, 5, 5, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 9, 9, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 9, 9, 2, 2, 2, 2, 2, 2, 2, 2,
   2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 9, 9, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 9, 9, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
@@ -210,10 +211,32 @@ npcs:
   - condition: WATER_CRYSTAL_LIT
     text: ['My ship''s fitting out for the south. With the sea calm, I''ll be home before the ice.']
   - text: ['Stranded. My captain won''t sail past the stacks, and I won''t swim. So here I sit, eating cod.']
+- id: onrac_diver
+  sprite: labourer
+  x: 45
+  y: 28
+  dialog:
+  - text: ['I''ve been down to the old galleon under the harbour, in the bell. Her lower decks are full of the sea.', She had two pumps when she sank. Work one and the water runs into the other deck. Mind
+        which you drain., The plank by me goes to the bell. Breathe oxyale and the sea's no wall at all.]
+- id: onrac_tide_reader
+  sprite: young_woman
+  x: 27
+  y: 32
+  dialog:
+  - text: [East along the cliffs there's a lagoon in a cleft. The sea goes in and out of it fast as breathing., 'Twelve steps it''s low, twelve steps it''s high, my father said. Cross the reef when it shows,',
+      'and if it covers, stand on the rocks and count. It always comes back.']
+- id: onrac_old_whaler
+  sprite: old_man
+  x: 30
+  y: 13
+  dialog:
+  - text: ['North in the snow is Hrimfell, the giants'' hold. A white waste lies before it that turns men round.', 'Walk cairn to cairn, the old ones said. Inside, the doors are sealed with ice. Fire opens
+        them,', but a flame burns out. Keep your fire lit and keep moving.]
 transitions:
 - {x: 23, y: 0, targetMap: overworld, targetEntrance: wat_onrac}
 - {x: 24, y: 0, targetMap: overworld, targetEntrance: wat_onrac}
 - {x: 38, y: 27, targetMap: sea-shrine-b3, targetEntrance: nave}
+- {x: 43, y: 30, targetMap: wat-galleon-1, targetEntrance: arrival}
 - {x: 6, y: 12, targetMap: onrac-white-magic, targetEntrance: door, effect: door}
 - {x: 12, y: 12, targetMap: onrac-black-magic, targetEntrance: door, effect: door}
 - {x: 18, y: 12, targetMap: onrac-house-bellringer, targetEntrance: door, effect: door}
@@ -242,6 +265,12 @@ keyItemGates:
         sails."']
   - text: ['The shipwright bars the gangway: "Not without air for the deep, friend. My hull holds, your lungs won''t."', '"They say the fairies of Gaia''s spring breathe a living air, oxyale. Bring me that
         and we dive."']
+- x: 43
+  y: 30
+  requiredItem: oxyale
+  permanent: false
+  message:
+  - text: ['The old diver steadies the bell''s chain: "Down there? The bell holds air for one man and an hour."', '"You''d want air of your own. The fairies'' oxyale, if such a thing is real."']
 noWander:
 - [37, 27]
 - [38, 27]
@@ -255,3 +284,6 @@ inspect:
   y: 19
   text: [A green-black bell hangs in the tower's open arch. Its bronze is crusted with barnacles that no one has scraped., 'Letters run round its lip in a script nobody here can read. It came up in a net,
       the year the city sank.']
+- x: 43
+  y: 29
+  text: ['A diving bell of riveted iron hangs on its chain over the basin, its glass port green with weed.', 'Painted on its rim: "TO THE GALLEON."']

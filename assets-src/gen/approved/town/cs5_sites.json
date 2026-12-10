@@ -1,0 +1,955 @@
+{
+ "kit": "town",
+ "sheet": "cs5_sites",
+ "backend": "user",
+ "tool": "assets-src/gen/cs5_art_cut.py",
+ "approved": "2026-12-09",
+ "source": "gen/user_art/cs5/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "cs5_beastmaster_remains_0_0",
+   "cs5_beastmaster_remains_0_1",
+   "cs5_bone_pile_0_0",
+   "cs5_callers_tablet_0_0",
+   "cs5_cracked_column_0_0",
+   "cs5_druid_cairn_0_0",
+   "cs5_drying_line_0_0",
+   "cs5_drying_line_0_1",
+   "cs5_egg_clutch_0_0",
+   "cs5_feather_nest_0_0",
+   "cs5_fish_barrel_0_0",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "cs5_callers_tablet_1_0",
+   "cs5_cracked_column_1_0",
+   "cs5_druid_cairn_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs5_glider_wreck_0_0",
+   "cs5_glider_wreck_0_1",
+   "cs5_great_nest_rim_0_0",
+   "cs5_great_nest_rim_0_1",
+   "cs5_great_nest_rim_0_2",
+   "cs5_gust_east_0_0",
+   "cs5_gust_north_0_0",
+   "cs5_gust_south_0_0",
+   "cs5_gust_west_0_0",
+   "cs5_hut_hearth_0_0",
+   "cs5_hut_hearth_0_1",
+   "cs5_lightning_rod_0_0"
+  ],
+  [
+   "cs5_glider_wreck_1_0",
+   "cs5_glider_wreck_1_1",
+   "cs5_great_nest_rim_1_0",
+   "cs5_great_nest_rim_1_1",
+   "cs5_great_nest_rim_1_2",
+   "",
+   "",
+   "",
+   "",
+   "cs5_hut_hearth_1_0",
+   "cs5_hut_hearth_1_1",
+   "cs5_lightning_rod_1_0"
+  ],
+  [
+   "cs5_louvre_open_0_0",
+   "cs5_louvre_open_0_1",
+   "cs5_louvre_shut_0_0",
+   "cs5_louvre_shut_0_1",
+   "cs5_moss_rock_0_0",
+   "cs5_nest_crack_0_0",
+   "cs5_nest_split_0_0",
+   "cs5_net_wall_0_0",
+   "cs5_net_wall_0_1",
+   "cs5_ninja_shrine_0_0",
+   "cs5_perch_branch_0_0",
+   "cs5_perch_branch_0_1"
+  ],
+  [
+   "cs5_louvre_open_1_0",
+   "cs5_louvre_open_1_1",
+   "cs5_louvre_shut_1_0",
+   "cs5_louvre_shut_1_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs5_ninja_shrine_1_0",
+   "cs5_perch_branch_1_0",
+   "cs5_perch_branch_1_1"
+  ],
+  [
+   "cs5_rib_arch_0_0",
+   "cs5_rib_arch_0_1",
+   "cs5_roc_eyrie_0_0",
+   "cs5_roc_eyrie_0_1",
+   "cs5_roc_feather_0_0",
+   "cs5_roc_feather_0_1",
+   "cs5_rod_rack_0_0",
+   "cs5_root_ladder_0_0",
+   "cs5_sail_hammock_0_0",
+   "cs5_sail_hammock_0_1",
+   "cs5_scroll_desk_0_0",
+   "cs5_scroll_desk_0_1"
+  ],
+  [
+   "cs5_rib_arch_1_0",
+   "cs5_rib_arch_1_1",
+   "cs5_roc_eyrie_1_0",
+   "cs5_roc_eyrie_1_1",
+   "",
+   "",
+   "cs5_rod_rack_1_0",
+   "cs5_root_ladder_1_0",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs5_stick_heap_0_0",
+   "cs5_stick_heap_0_1",
+   "cs5_storm_altar_0_0",
+   "cs5_storm_altar_0_1",
+   "cs5_storm_altar_0_2",
+   "cs5_storm_banner_0_0",
+   "cs5_stormspire_0_0",
+   "cs5_stormspire_0_1",
+   "cs5_summoner_remains_0_0",
+   "cs5_summoner_remains_0_1",
+   "",
+   ""
+  ],
+  [
+   "cs5_stick_heap_1_0",
+   "cs5_stick_heap_1_1",
+   "cs5_storm_altar_1_0",
+   "cs5_storm_altar_1_1",
+   "cs5_storm_altar_1_2",
+   "cs5_storm_banner_1_0",
+   "cs5_stormspire_1_0",
+   "cs5_stormspire_1_1",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs5_stormspire_2_0",
+   "cs5_stormspire_2_1",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs5_summoning_circle_0_0",
+   "cs5_summoning_circle_0_1",
+   "cs5_summoning_circle_0_2",
+   "cs5_warning_post_0_0",
+   "cs5_weathervane_0_0",
+   "cs5_wheel_open_0_0",
+   "cs5_wheel_shut_0_0",
+   "cs5_wind_bells_0_0",
+   "cs5_wind_harp_0_0",
+   "cs5_wyvern_skull_0_0",
+   "cs5_wyvern_skull_0_1",
+   ""
+  ],
+  [
+   "cs5_summoning_circle_1_0",
+   "cs5_summoning_circle_1_1",
+   "cs5_summoning_circle_1_2",
+   "cs5_warning_post_1_0",
+   "cs5_weathervane_1_0",
+   "cs5_wheel_open_1_0",
+   "cs5_wheel_shut_1_0",
+   "cs5_wind_bells_1_0",
+   "cs5_wind_harp_1_0",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs5_summoning_circle_2_0",
+   "cs5_summoning_circle_2_1",
+   "cs5_summoning_circle_2_2",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "beastmaster_remains": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs5-eyrie-props",
+   "box": 7,
+   "sha256": "cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4",
+   "kind": "lying",
+   "method": "majority x4.167; 27 fringe px cleared"
+  },
+  "bone_pile": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-eyrie-props",
+   "box": 5,
+   "sha256": "cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4",
+   "kind": "lying",
+   "method": "majority x4.167; 27 fringe px cleared"
+  },
+  "callers_tablet": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-pairs",
+   "box": 5,
+   "sha256": "31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5",
+   "kind": "standing",
+   "method": "majority x4.167; 5 fringe px cleared"
+  },
+  "cracked_column": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 7,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "standing",
+   "method": "majority x3.000; 37 fringe px cleared"
+  },
+  "druid_cairn": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-eyrie-pairs",
+   "box": 4,
+   "sha256": "e059fc6f27cf9981ac2efe60d682f653fce8131d19ed1e47ee1c64d094329b03",
+   "kind": "standing",
+   "method": "majority x4.167; 14 fringe px cleared"
+  },
+  "drying_line": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs5-hut",
+   "box": 8,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "egg_clutch": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-eyrie-props",
+   "box": 3,
+   "sha256": "cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4",
+   "kind": "lying",
+   "method": "majority x4.167; 10 fringe px cleared"
+  },
+  "feather_nest": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 10,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "lying",
+   "method": "majority x3.000; 39 fringe px cleared"
+  },
+  "fish_barrel": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hut",
+   "box": 6,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "standing",
+   "method": "majority x4.167; 4 fringe px cleared"
+  },
+  "glider_wreck": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 4,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "lying",
+   "method": "majority x3.000; 347 fringe px cleared"
+  },
+  "great_nest_rim": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cs5-eyrie-props",
+   "box": 1,
+   "sha256": "cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4",
+   "kind": "lying",
+   "method": "majority x4.167; 38 fringe px cleared"
+  },
+  "gust_east": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-storm-pairs",
+   "box": 7,
+   "sha256": "31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5",
+   "kind": "overlay",
+   "method": "majority x4.167; 3 fringe px cleared"
+  },
+  "gust_north": {
+   "at": [
+    6,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-storm-pairs",
+   "box": 8,
+   "sha256": "31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5",
+   "kind": "overlay",
+   "method": "majority x4.167; 4 fringe px cleared; mirrored (y) from gust_south",
+   "mirror_of": "gust_south",
+   "flip": "y"
+  },
+  "gust_south": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-storm-pairs",
+   "box": 8,
+   "sha256": "31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5",
+   "kind": "overlay",
+   "method": "majority x4.167; 4 fringe px cleared"
+  },
+  "gust_west": {
+   "at": [
+    8,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-storm-pairs",
+   "box": 7,
+   "sha256": "31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5",
+   "kind": "overlay",
+   "method": "majority x4.167; 3 fringe px cleared; mirrored (x) from gust_east",
+   "mirror_of": "gust_east",
+   "flip": "x"
+  },
+  "hut_hearth": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs5-hut",
+   "box": 1,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "standing",
+   "method": "majority x4.167; 26 fringe px cleared"
+  },
+  "lightning_rod": {
+   "at": [
+    11,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 3,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "standing",
+   "method": "majority x3.000; 14 fringe px cleared"
+  },
+  "louvre_open": {
+   "at": [
+    0,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs5-storm-pairs",
+   "box": 1,
+   "sha256": "31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5",
+   "kind": "wall",
+   "method": "majority x4.167; 2 fringe px cleared"
+  },
+  "louvre_shut": {
+   "at": [
+    2,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs5-storm-pairs",
+   "box": 2,
+   "sha256": "31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5",
+   "kind": "wall",
+   "method": "majority x4.167; 2 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "louvre_open",
+   "changed": 0.298,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 5
+  },
+  "moss_rock": {
+   "at": [
+    4,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-eyrie-props",
+   "box": 8,
+   "sha256": "cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4",
+   "kind": "standing",
+   "method": "majority x4.167; 19 fringe px cleared"
+  },
+  "nest_crack": {
+   "at": [
+    5,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-eyrie-pairs",
+   "box": 5,
+   "sha256": "e059fc6f27cf9981ac2efe60d682f653fce8131d19ed1e47ee1c64d094329b03",
+   "kind": "floor",
+   "method": "majority x4.167; 6 fringe px cleared"
+  },
+  "nest_split": {
+   "at": [
+    6,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-eyrie-pairs",
+   "box": 6,
+   "sha256": "e059fc6f27cf9981ac2efe60d682f653fce8131d19ed1e47ee1c64d094329b03",
+   "kind": "floor",
+   "method": "majority x4.167; 6 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "nest_crack",
+   "changed": 0.3592,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "net_wall": {
+   "at": [
+    7,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs5-hut",
+   "box": 5,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "ninja_shrine": {
+   "at": [
+    9,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-hut",
+   "box": 4,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "standing",
+   "method": "majority x4.167; 9 fringe px cleared"
+  },
+  "perch_branch": {
+   "at": [
+    10,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs5-eyrie-props",
+   "box": 2,
+   "sha256": "cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4",
+   "kind": "standing",
+   "method": "majority x4.167; 33 fringe px cleared"
+  },
+  "rib_arch": {
+   "at": [
+    0,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs5-hut",
+   "box": 2,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "standing",
+   "method": "majority x4.167; 37 fringe px cleared"
+  },
+  "roc_eyrie": {
+   "at": [
+    2,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs5-icons",
+   "box": 2,
+   "sha256": "cfc57918ba32ace64c1d561c568b0d7af0e599051c453d01af073f5f2abff789",
+   "kind": "icon",
+   "method": "majority x4.167; 11 fringe px cleared"
+  },
+  "roc_feather": {
+   "at": [
+    4,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs5-eyrie-props",
+   "box": 4,
+   "sha256": "cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4",
+   "kind": "lying",
+   "method": "majority x4.167; 42 fringe px cleared"
+  },
+  "rod_rack": {
+   "at": [
+    6,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-hut",
+   "box": 3,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "root_ladder": {
+   "at": [
+    7,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-eyrie-pairs",
+   "box": 1,
+   "sha256": "e059fc6f27cf9981ac2efe60d682f653fce8131d19ed1e47ee1c64d094329b03",
+   "kind": "wall",
+   "method": "majority x4.167; 15 fringe px cleared"
+  },
+  "sail_hammock": {
+   "at": [
+    8,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs5-hut",
+   "box": 9,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "lying",
+   "method": "majority x4.167; 30 fringe px cleared"
+  },
+  "scroll_desk": {
+   "at": [
+    10,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs5-hut",
+   "box": 7,
+   "sha256": "92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee",
+   "kind": "lying",
+   "method": "majority x4.167; 18 fringe px cleared"
+  },
+  "stick_heap": {
+   "at": [
+    0,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs5-eyrie-pairs",
+   "box": 2,
+   "sha256": "e059fc6f27cf9981ac2efe60d682f653fce8131d19ed1e47ee1c64d094329b03",
+   "kind": "lying",
+   "method": "majority x4.167; 35 fringe px cleared"
+  },
+  "storm_altar": {
+   "at": [
+    2,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 2,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "standing",
+   "method": "majority x3.000; 95 fringe px cleared"
+  },
+  "storm_banner": {
+   "at": [
+    5,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 6,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "standing",
+   "method": "majority x3.000; 42 fringe px cleared"
+  },
+  "stormspire": {
+   "at": [
+    6,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    3
+   ],
+   "sheet": "cs5-icons",
+   "box": 1,
+   "sha256": "cfc57918ba32ace64c1d561c568b0d7af0e599051c453d01af073f5f2abff789",
+   "kind": "icon",
+   "method": "majority x4.167; 21 fringe px cleared"
+  },
+  "summoner_remains": {
+   "at": [
+    8,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 9,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "lying",
+   "method": "majority x3.000; 60 fringe px cleared"
+  },
+  "summoning_circle": {
+   "at": [
+    0,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    3
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 1,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "floor",
+   "method": "majority x3.000; 68 fringe px cleared"
+  },
+  "warning_post": {
+   "at": [
+    3,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-eyrie-pairs",
+   "box": 3,
+   "sha256": "e059fc6f27cf9981ac2efe60d682f653fce8131d19ed1e47ee1c64d094329b03",
+   "kind": "standing",
+   "method": "majority x4.167; 21 fringe px cleared"
+  },
+  "weathervane": {
+   "at": [
+    4,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 5,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "standing",
+   "method": "majority x3.000; 45 fringe px cleared"
+  },
+  "wheel_open": {
+   "at": [
+    5,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-pairs-fix1",
+   "box": 1,
+   "sha256": "a24aaed88df0573d03efe6b72448e86fefd415c07dd1b18da94a99535e56738c",
+   "kind": "standing",
+   "method": "majority x4.167; 12 fringe px cleared"
+  },
+  "wheel_shut": {
+   "at": [
+    6,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-pairs-fix1",
+   "box": 2,
+   "sha256": "a24aaed88df0573d03efe6b72448e86fefd415c07dd1b18da94a99535e56738c",
+   "kind": "standing",
+   "method": "majority x4.167; 13 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "wheel_open",
+   "changed": 0.3221,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "wind_bells": {
+   "at": [
+    7,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-pairs",
+   "box": 6,
+   "sha256": "31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5",
+   "kind": "standing",
+   "method": "majority x4.167; 49 fringe px cleared"
+  },
+  "wind_harp": {
+   "at": [
+    8,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-storm-props",
+   "box": 8,
+   "sha256": "5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60",
+   "kind": "standing",
+   "method": "majority x3.000; 53 fringe px cleared"
+  },
+  "wyvern_skull": {
+   "at": [
+    9,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs5-eyrie-props",
+   "box": 6,
+   "sha256": "cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4",
+   "kind": "lying",
+   "method": "majority x4.167; 23 fringe px cleared"
+  }
+ },
+ "note": "CS-5 art pack (pass CS, the ORDEAL sites): 45 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
+}

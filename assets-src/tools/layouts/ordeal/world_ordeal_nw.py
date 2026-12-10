@@ -26,6 +26,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import world_ordeal_data as D  # noqa: E402
+from ordeal.world_sites_cs import SPIRE_ROCK  # noqa: E402  (CS-5: the Stormspire's rock, stamped after the zones)
 from overworld_zones import row_rects  # noqa: E402
 from worldgen.geom import components  # noqa: E402
 
@@ -136,7 +137,9 @@ def _hermit(gr: _Ground, meta: dict) -> tuple[list[dict], list[dict]]:
         for i in range(2):
             gr.put(hx + i, hy + j, ".")
     text = D.HERMIT_TEXT
-    return ([D._deco("hermit_hut", hx, hy, collide="alpha")], [{"x": hx + 1, "y": hy + 1, "text": list(text)}])
+    # CS-5 (site 18, CS-L73): the hut's bottom-left cell is its door (ordeal/world_sites_cs.py), the slate beside it
+    return ([D._deco("hermit_hut", hx, hy, collide="alpha", walk_cells=[[0, 1]])],
+            [{"x": hx + 1, "y": hy + 1, "text": list(text)}])
 
 
 def _boulders(g: np.ndarray, own: np.ndarray, meta: dict, taken: set) -> list[dict]:
@@ -176,7 +179,7 @@ def zones(g: np.ndarray, own: np.ndarray, meta: dict) -> dict[str, set]:
         ch = g[y, x]
         if ch == "o":
             out["ord_sea"].add((int(x), int(y)))
-        elif ch not in BLOCK or ch in CANOE:
+        elif (ch not in BLOCK or ch in CANOE) and (int(x), int(y)) not in SPIRE_ROCK:
             out["ord_heath" if lab[y, x] == arc else "ord_isles"].add((int(x), int(y)))
     return out
 

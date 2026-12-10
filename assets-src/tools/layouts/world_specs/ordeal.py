@@ -38,6 +38,7 @@ ISLETS = {"ord_isle_hermit": (152, 70), "ord_isle_north": (151, 59), "ord_isle_s
 LOOK = ((144, 78), (141, 69), (137, 87))      # look-only islets of Cardia (Q9's default), at fixed cells
 HORSESHOE = (169, 87)                         # the bite out of Bahamut's isle: its bay, open to the east
 MEADOW = (125, 60)                            # the landing meadow below the Citadel's gate
+STORM = (156, 49)                             # CS-5 (site 16): the Stormspire's sea stack, alone in the north sea
 EXTRA = {"ord_meadow": (MEADOW[0] - CX, MEADOW[1] - CY), **{e: (x - CX, y - CY) for e, (x, y) in ISLETS.items()}}
 ISLE_R, ISLE_K = 2.8, 2.0                     # a site islet: radius, wobble (x coast noise)
 HERMIT_R = 3.4                                # the hermit's islet holds his hut
@@ -72,11 +73,13 @@ def spec() -> RegionSpec:
         sea_lines=[SeaLine(NORTH_SEA, 3.2), SeaLine(tuple(map(rel, BAY_MOUTH)), 2.5)],
         sea_discs=[SeaDisc(rel(BAY), 4.0), SeaDisc(rel(HORSESHOE), 3.0)],
         isles=[*(IsleField(rel(c), 0.0, 1, 101 + i, owner="ordeal") for i, c in enumerate(LOOK)),
-               IsleField((-40, -64), 7, 3, 109)],
+               IsleField((-40, -64), 7, 3, 109),
+               IsleField(rel(STORM), 0.0, 1, 124, owner="ordeal")],   # CS-5: the stack (radius 4.1 by its seed)
         isle_sites={**{e: (HERMIT_R if e == "ord_isle_hermit" else ISLE_R, ISLE_K) for e in ISLETS},
                     "ord_bahamut": (BAHAMUT_R, BAHAMUT_K)},
         climate=[ClimateHint("warm", rel((120, 58)), 20), ClimateHint("warm", rel((158, 80)), 20),
-                 ClimateHint("warm", rel((125, 56)), 9)],   # NW2-T: the heath round the gate stays out of the taiga
+                 ClimateHint("warm", rel((125, 56)), 9),            # NW2-T: the heath round the gate stays out of the taiga
+                 ClimateHint("warm", rel(STORM), 5)],               # CS-5: the stack's meadow (a grass landing)
         sites=sites("ordeal", extra=EXTRA),
         spots=[SpotDef("ord_s_citadel", "ord_meadow", (0, -1), "land"),
                SpotDef("ord_s_citadel_airship", "ord_meadow", (0, 0), "landing"),

@@ -866,7 +866,20 @@ end-of-pass findings report.
   `fieldRulesIce.slideFrom`: a step ending on slick carries on in its direction until the next cell blocks or is not
   slick; `FieldSites` plays it as a `slide` ride keeping the facing; the solver follows it) and `MapData.noCanoe`
   (every site map, written by `SiteFloor.write_floor`: `stepMode` refuses the canoe there, so lava and sand channels
-  stay gates for a canoe-owning party; CS-L70). Later waves add their mechanics at their start (D-CS7).
+  stay gates for a canoe-owning party; CS-L70). CS-5 (`src/systems/fieldRulesWind.ts`, validators
+  `schemaValidationWind.ts`): M5 gusts (`MapData.gusts: [{id, rects, dir, cells, requiredFlag?, calmFlag?}]`: a step
+  ending in a blowing gust pushes the party `cells` cells along `dir` as a `slide` ride, no battle roll on its cells and
+  one at its end; a wheel flag that calms one gust and is `requiredFlag` of another is a swap) and M9 cracks
+  (`MapData.cracks: [{id, cells, drop: {map, entrance}, flags?}]`, at most 6 cells a map: the first step marks a cell
+  and sets its display flag, the second drops the party to `drop`; marks clear on a new map; the solver keeps them in
+  its progress and S2 fails a drop with no way out); a world door may say `vehicle: airship` (reached by a grass
+  landing within 12 steps, `worldgen/gates_sites_air.py`); a site may have no boss (cs18). CS-6: M11 step counters
+  (`src/systems/fieldRulesTide.ts`, types `src/types/sitesTide.ts`; per map, in memory, reset on every map load):
+  `MapData.tide {period, highFlag}` (the lagoon's tide, `highFlag` while floor(steps / period) is odd) and
+  `MapData.timers [{id, startFlag, litFlag, steps}]` (Hrimfell's braziers: a lever's `startFlag` is never a game flag,
+  it restarts the timer; `litFlag` holds for `steps` steps); the solver keeps the counters (`#tide`, `#timer:<id>`) in
+  its progress list (CS-L106); a band whose first stage owns the airship (B6, B7) reaches its doors from any grass
+  landing (`gates_sites_air.air_reach`, CS-L100). Later waves add their mechanics at their start (D-CS7).
 - **Verifier scope (plan 4).** `src/progression/questSites.ts` loads sites.yaml (in the mutation-cache fingerprint);
   `buildQuestWorld` leaves the site maps out of `QuestWorld.maps` (they are `siteMaps`), so a door into one is a dead
   end. Each `worldElements` entry is a `CS-W` row (questMutateRows.ts, inverted polarity: forced on, a new failure
@@ -964,7 +977,7 @@ end-of-pass findings report.
   source sets `face_phase: band_top` and `edge_blend: <its place type's edges>` (`site_places.json`; `tools/site_paint.py`, `site_edges*.py`: faces phased and fitted from each
   run's top; every exact-fit edge made in code from the loaded textures: floor borders, shore, wall foot in water,
   ceiling rims, face ends); a secret door is a seam on the real wall
-  (`gen/cs2_art_sheets.SECRET`). `sites:walk` also diffs every flag-driven prop on screen when its flag is set.
+  (`gen/cs2_art_sheets.SECRET`). `sites:walk` also diffs every flag-driven prop on screen when its flag is set. A display prop under the hero's feet (CS-5's marked cracks) is diffed once he steps off it (CS-L82).
   Test: `tests/data/siteCraft.test.ts`.
 - **Construction rules, round 3 (CS-2 fix2, lessons L21-L29).** `SiteFloor.write_floor` also runs
   `layouts/sites/site_walls.py`: every wall over a floor is a wall top over a 2-row face (no 1-row face, no loose wall
@@ -984,6 +997,15 @@ end-of-pass findings report.
   patch pair) and 2 town doors, bosses 137-140; land unchanged; the plan's "CS-3 result".
   CS-4 (FIRE, sites 12-15): 9 maps, 34 chests, 4 world doors (all canoe country, band B5), bosses 141-144; land
   unchanged; the plan's "CS-4 result".
+  CS-5 (ORDEAL, sites 16-18): 7 maps, 19 chests, 3 airship-only world doors (the Stormspire's new sea stack, the
+  Eyrie, the hermit's hut, CS-L73), bosses 145-146 (cs18 none); place types `storm`, `eyrie`, `hut`; the plan's
+  "CS-5 result".
+  CS-6 (WATER, sites 19-21, 26): 17 maps, 45 chests, 3 world doors (airship country, band B6) and Onrac's diving-bell
+  plank (needs the Oxyale), bosses 147-150 (`tests/helpers/siteBossNums.ts`);
+  layouts `water/galleon_*.py`, `oasis*.py`, `lagoon*.py`, `hrimfell_*.py`, Onrac's `town_onrac_cs.py`, the world doors
+  `water/world_sites_cs.py`; art `gen/cs6_art_cut.py`, `cs2_tex_cut.py --pack cs6`; the plan's "CS-6 result".
+  int-cs56 merged CS-5 and CS-6: 23 sites, 22 site bosses (bestiary total 150), 135 hi-res sheets on 80 atlas pages
+  (`MAX_EXTRA_PAGES` 68); the plan's "int-cs56 result".
 - Previews (`?mute=1&scenario=...`): `cs0_gold`, `cs0_lever`, `cs0_stones`, `cs0_maze`; `cs_01_crypt`, `cs_01_boss`,
   `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`;
   CS-2: `cs0_dark`, `cs0_moonstones`, `cs_05_barrow`, `cs_05_boss`, `cs_06_moonwell`, `cs_06_boss`, `cs_07_webwood`,
@@ -992,7 +1014,10 @@ end-of-pass findings report.
   `cs_11_mire`, `cs_11_lane`, `cs_11_boss`, `cs_28_millrace`, `cs_28_boss` and the battles `cs_09_fight`,
   `cs_10_fight`, `cs_11_fight`, `cs_28_fight`; CS-4: `cs0_ice`, `cs0_sluice`, `cs_12_sandkeel`, `cs_12_boss`,
   `cs_13_mistwood`, `cs_13_lost`, `cs_13_glen`, `cs_13_boss`, `cs_14_ember`, `cs_14_boss`, `cs_15_frost`, `cs_15_boss`
-  and the battles `cs_12_fight` .. `cs_15_fight`.
+  and the battles `cs_12_fight` .. `cs_15_fight`; CS-5: `cs0_gust`, `cs0_crack`, `cs_16_stormspire`, `cs_16_boss`,
+  `cs_17_eyrie`, `cs_17_boss`, `cs_18_hermit` and the battles `cs_16_fight`, `cs_17_fight`; CS-6: `cs0_tide`,
+  `cs0_flame`, `cs_19_galleon`, `cs_19_boss`, `cs_20_oasis`, `cs_20_boss`, `cs_21_lagoon`, `cs_21_boss`,
+  `cs_26_hrimfell`, `cs_26_boss` and the battles `cs_19_fight`, `cs_20_fight`, `cs_21_fight`, `cs_26_fight`.
 
 ### Town themes (AR-W2)
 
@@ -1229,7 +1254,7 @@ one shared HP pool (**20000**, user ruling U-3, which overrides D-U3's 6000 and 
   the first round start, then the next hit reaches i3), `chaos_final` F3 at 0.26; each reaches its interlude within 2
   rounds.
 - **Bestiary:** the three form records are sub-entries listed right after "128 Chaos", in chain order ("128 Chaos
-  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (140: FF1's 128 plus pass CS's site bosses, 129 Grave Warden .. 140 Gravemaw, each its own entry, `docs/CLASSIC_SITES_PLAN.md` D-CS8). **Site-boss looks (CS-L30, user ruling 2026-12-06, option A+C):** each site boss (`baseEnemy`) wears its own sheet, a `monsters.yaml` palette `variant` of its base's sprite (one or two ramps, 15-bit) at a scale in `monster_scale.yaml` big enough to read above its escorts (A1 about 1.2x: 2.4 for a scale-2 base, 2.95 for a 2.5 one, exactly 3 would leave the tier layout rule; CS-2's Barrow King 2.95 and Gloam Gaoler 3.5 on scale-2 bases, CS-L47), smoothed by the EF rule; `tests/data/siteBossLook.test.ts` pins the ramps, the scales, each boss's height over its escorts and each boss fight's `formationFits`. F4 is not an
+  (Orrery)", "128 Chaos (Horizon)"), sharing number 128; the title total counts top-level entries only (150: FF1's 128 plus pass CS's site bosses, 129 Grave Warden .. 150 Jarl Hrimgar, each its own entry, `docs/CLASSIC_SITES_PLAN.md` D-CS8). **Site-boss looks (CS-L30, user ruling 2026-12-06, option A+C):** each site boss (`baseEnemy`) wears its own sheet, a `monsters.yaml` palette `variant` of its base's sprite (one or two ramps, 15-bit) at a scale in `monster_scale.yaml` big enough to read above its escorts (A1 about 1.2x: 2.4 for a scale-2 base, 2.95 for a 2.5 one, exactly 3 would leave the tier layout rule; CS-2's Barrow King 2.95 and Gloam Gaoler 3.5 on scale-2 bases, CS-L47), smoothed by the EF rule; `tests/data/siteBossLook.test.ts` pins the ramps, the scales, each boss's height over its escorts and each boss fight's `formationFits`. F4 is not an
   entry: it is the Horizon entry's last pages (F3 stats, info, lore, then F4 stats and info, title "128 Chaos (Core)",
   preview `colossus/chaos_horizon_core/preview.png`). In `mode: seen` a sub-entry and the F4 pages show `???` until
   `SEEN:<id>` is set at the swap. All four stand on the `rim` background, and a form phase's line reads "At 70% HP

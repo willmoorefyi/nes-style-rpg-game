@@ -5,7 +5,7 @@
   python3 -I assets-src/gen/cs2_tex_cut.py --check              # rebuild in memory; exit 1 unless the sheet matches
   python3 -I assets-src/gen/cs2_tex_cut.py --add PACK_DIR RENDER  # copy a render into gen/user_art/cs2tex/ and record
                                                                 # it with its pack's layout.json in recipe.yaml
-  python3 -I assets-src/gen/cs2_tex_cut.py --pack cs3|cs4 [--check | --add PACK_DIR RENDER]   # CS-3's, CS-4's sets
+    python3 -I assets-src/gen/cs2_tex_cut.py --pack cs3|cs4|cs5|cs6 [--check | --add PACK_DIR RENDER]   # CS-3 .. CS-6 sets
 
 CS-3 (pass CS wave 3): the EARTH place types' sets (mine, millrace, undercroft, fen, sunken_temple) are a second
 pack with its own recipe (`gen/user_art/cs3tex/`) and sheet (`gen/approved/town/cs3_textures`, materials
@@ -53,6 +53,12 @@ PACKS = {"cs2": ("cs2tex", "cs2_textures", "cs2t", 5 * 192,
                  "place type; the edges are made in code from them (tools/site_edges.py)"),
          "cs4": ("cs4tex", "cs4_textures", "cs4t", 5 * 192,
                  "CS-4: the FIRE sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per "
+                 "place type; the edges are made in code from them (tools/site_edges.py)"),
+         "cs5": ("cs5tex", "cs5_textures", "cs5t", 5 * 192,
+                 "CS-5: the ORDEAL sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per "
+                 "place type; the edges are made in code from them (tools/site_edges.py)"),
+         "cs6": ("cs6tex", "cs6_textures", "cs6t", 5 * 192,
+                 "CS-6: the WATER sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per "
                  "place type; the edges are made in code from them (tools/site_edges.py)")}
 PACK = "cs2"
 

@@ -378,6 +378,102 @@ sites:
       - {map: crescent, npc: student_b, from: [CANOE_GIVEN], says: "set stone posts where a walker should stop"}
       - {map: overworld, near: fir_s_frost, says: "An ice portal"}
     tableExceptions: []
+  - id: cs19
+    number: 19
+    name: The Drowned Galleon
+    region: water
+    band: B6
+    maps:
+      - {id: wat-galleon-1, band: B6, place: galleon}
+      - {id: wat-galleon-2, band: B6, place: galleon}
+      - {id: wat-galleon-3, band: B6, place: galleon}
+      - {id: wat-galleon-4, band: B6, place: galleon}
+    doors:
+      - {kind: town, map: onrac, entrance: galleon, target: wat-galleon-1, targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: [oxyale]
+    shortcuts: []
+    bossLevel: 28
+    boss: CS19_BOSS
+    chests: 12
+    anchors: [cs19_anchor_beastmaster, cs19_anchor_apothecary]
+    clues:
+      - {map: onrac, npc: onrac_diver, says: "two pumps"}
+      - {map: onrac, near: galleon, says: "diving bell"}
+    tableExceptions: []
+  - id: cs20
+    number: 20
+    name: The Lost Oasis
+    region: water
+    band: B6
+    maps:
+      - {id: wat-lost-oasis, band: B6, place: oasis}
+      - {id: wat-lost-oasis-ruin-b1, band: B6, place: sandtomb}
+      - {id: wat-lost-oasis-ruin-b2, band: B6, place: sandtomb}
+      - {id: wat-lost-oasis-vault, band: B6, place: sandtomb}
+    doors:
+      - {kind: world, map: overworld, entrance: wat_oasis, spot: wat_s_oasis, target: wat-lost-oasis,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 26
+    boss: CS20_BOSS
+    chests: 11
+    anchors: [cs20_anchor_druid, cs20_anchor_beastmaster, cs20_anchor_ninja]
+    clues:
+      - {map: caravan-camp, npc: drover, says: "draw up the well"}
+      - {map: overworld, near: wat_s_oasis, says: "sleeps under the sand"}
+    tableExceptions: []
+  - id: cs21
+    number: 21
+    name: The Hidden Lagoon
+    region: water
+    band: B6
+    maps:
+      - {id: wat-lagoon, band: B6, place: lagoon}
+      - {id: wat-lagoon-grotto-b1, band: B6, place: sea_cave}
+      - {id: wat-lagoon-grotto-b2, band: B6, place: sea_cave}
+      - {id: wat-lagoon-shrine, band: B6, place: coral}
+    doors:
+      - {kind: world, map: overworld, entrance: wat_lagoon, spot: wat_s_lagoon, target: wat-lagoon,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 25
+    boss: CS21_BOSS
+    chests: 9
+    anchors: [cs21_anchor_dancer, cs21_anchor_bard]
+    clues:
+      - {map: onrac, npc: onrac_tide_reader, says: "twelve steps"}
+      - {map: overworld, near: wat_s_lagoon, says: "striped where the sea comes and goes"}
+    tableExceptions: []
+  - id: cs26
+    number: 26
+    name: Hrimfell
+    region: water
+    band: B6
+    maps:
+      - {id: wat-hrimfell-approach, band: B6, place: snowfield}
+      - {id: wat-hrimfell-1, band: B6, place: hrimfell}
+      - {id: wat-hrimfell-2, band: B6, place: hrimfell}
+      - {id: wat-hrimfell-3, band: B6, place: hrimfell}
+      - {id: wat-hrimfell-barrow, band: B6, place: hrimfell}
+    doors:
+      - {kind: world, map: overworld, entrance: wat_hrimfell, spot: wat_s_hrimfell, target: wat-hrimfell-approach,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 27
+    boss: CS26_BOSS
+    chests: 13
+    anchors: [cs26_anchor_summoner, cs26_anchor_bard, cs26_anchor_apothecary]
+    clues:
+      - {map: onrac, npc: onrac_old_whaler, says: "cairn to cairn"}
+      - {map: overworld, near: wat_s_hrimfell, says: "cairn to cairn"}
+    tableExceptions: []
   - id: cs28
     number: 28
     name: Nerrick's Millrace
@@ -401,4 +497,67 @@ sites:
       - {map: dwarf-hall, npc: ert_nerrick, from: [CANAL_OPEN], says: "float the pontoons"}
       - {map: dwarf-hall, npc: ert_dwarf_miner_b, from: [CANAL_OPEN], says: "cracked open the old workings"}
       - {map: overworld, near: ert_s_millrace, says: "Low water to walk the bed"}
+    tableExceptions: []
+  - id: cs16
+    number: 16
+    name: The Stormspire
+    region: ordeal
+    band: B5
+    maps:
+      - {id: ord-stormspire-1, band: B5, place: storm}
+      - {id: ord-stormspire-2, band: B5, place: storm}
+      - {id: ord-stormspire-3, band: B5, place: storm}
+      - {id: ord-stormspire-4, band: B5, place: storm}
+    doors:
+      - {kind: world, map: overworld, entrance: ord_stormspire, spot: ord_s_stormspire, target: ord-stormspire-1,
+         targetEntrance: arrival, reachNeeds: [], vehicle: airship}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 25
+    boss: CS16_BOSS
+    chests: 10
+    anchors: [cs16_anchor_summoner, cs16_anchor_aeronaut]
+    clues:
+      - {map: cardia-deep, npc: ord_cd_flier, says: "shut the windows"}
+      - {map: overworld, near: ord_s_stormspire, says: "a shut window and a little figure standing still"}
+    tableExceptions: []
+  - id: cs17
+    number: 17
+    name: The Roc's Eyrie
+    region: ordeal
+    band: B5
+    maps:
+      - {id: ord-roc-eyrie-b1, band: B5, place: eyrie}
+      - {id: ord-roc-eyrie-b2, band: B5, place: eyrie}
+    doors:
+      - {kind: world, map: overworld, entrance: ord_eyrie, spot: ord_s_eyrie, target: ord-roc-eyrie-b1,
+         targetEntrance: arrival, reachNeeds: [], vehicle: airship}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 25
+    boss: CS17_BOSS
+    chests: 8
+    anchors: [cs17_anchor_beastmaster, cs17_anchor_druid]
+    clues:
+      - {map: cardia-deep, npc: ord_cd_roostmaster, says: "never twice on the same stick"}
+      - {map: overworld, near: ord_s_eyrie, says: "a foot on sticks, and a falling man"}
+    tableExceptions: []
+  - id: cs18
+    number: 18
+    name: The Hermit's Hut
+    region: ordeal
+    band: B5
+    maps:
+      - {id: ord-hermit-hut, band: B5, place: hut}
+    doors:
+      - {kind: world, map: overworld, entrance: ord_hermit, spot: ord_s_hermit, target: ord-hermit-hut,
+         targetEntrance: arrival, reachNeeds: [], vehicle: airship}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    chests: 1
+    anchors: [cs18_anchor_ninja]
+    clues: []
     tableExceptions: []

@@ -5,7 +5,9 @@
  * - a lever (an inspect cell that sets, clears or toggles a flag): the prop drawn on or beside its cell;
  * - a plate (a sequence cell): the prop drawn on it;
  * - a patch prop: a placed object with a drawn cell under a patch (a slab, a false wall, a lamp);
- * - a lamp: the prop at a flame ambient that burns only while its `requiredFlag` is set.
+ * - a lamp: the prop at a flame ambient that burns only while its `requiredFlag` is set;
+ * - a crack (CS-5, M9): the cracked floor drawn on each crack cell, its on art the split floor a patch on the cell's
+ *   display flag draws.
  *
  * Its pair is its off art (the placed object) and its on art (an object a patch on the same flag draws on or next to
  * the prop's cells). A mechanic with no drawn prop, or a prop with no on art, is a missing pair. `pairs` lists them
@@ -28,12 +30,15 @@ export interface SourceMap {
   sequences?: Array<{ id: string; cells: [number, number][]; flag: string }>;
   patches?: Array<{ id: string; flag: string; cells: [number, number][]; ground?: string; objects?: SourceObject[] }>;
   ambient?: Array<{ kind: string; x: number; y: number; requiredFlag?: string }>;
+  cracks?: Array<{ id: string; cells: [number, number][]; flags?: string[] }>;
+  /** CS-6 (M11): a lever setting a timer's start flag is drawn on by the timer's lit flag. */
+  timers?: Array<{ startFlag: string; litFlag: string }>;
 }
 
 export interface StatePair {
   map: string;
   /** What drives it: lever, plate, patch or lamp. */
-  role: 'lever' | 'plate' | 'patch' | 'lamp';
+  role: 'lever' | 'plate' | 'patch' | 'lamp' | 'crack';
   flag: string;
   at: [number, number];
   /** The off art (the placed object's kind), or null when the mechanic has no drawn prop. */
@@ -83,8 +88,9 @@ export function pairs(src: SourceMap): StatePair[] {
     out.push({ map: src.id, role, flag, at: [at[0], at[1]], off: o ? partKind(o) : null, on: o ? onArt(src, flag, drawn(o)) : null });
   };
   for (const c of src.inspect ?? []) {
-    const flag = c.setFlag ?? c.clearFlag ?? c.toggleFlag;
-    if (!flag) continue;
+    const set = c.setFlag ?? c.clearFlag ?? c.toggleFlag;
+    if (!set) continue;
+    const flag = (src.timers ?? []).find((m) => m.startFlag === set)?.litFlag ?? set;
     const ring: Cells = [[c.x, c.y], [c.x + 1, c.y], [c.x - 1, c.y], [c.x, c.y + 1], [c.x, c.y - 1]];
     add('lever', flag, [c.x, c.y], objs.find((o) => near(drawn(o), [[c.x, c.y]], 0)) ?? objs.find((o) => near(drawn(o), ring, 0)));
   }
@@ -93,6 +99,9 @@ export function pairs(src: SourceMap): StatePair[] {
   }
   for (const p of src.patches ?? []) {
     for (const o of objs) if (near(drawn(o), p.cells, 0)) add('patch', p.flag, [o.x, o.y], o);
+  }
+  for (const k of src.cracks ?? []) {                       // CS-5: every crack cell shows its mark
+    k.cells.forEach((cell, i) => add('crack', k.flags?.[i] ?? `${k.id}?`, cell, k.flags?.[i] ? objs.find((o) => near(drawn(o), [cell], 0)) : undefined));
   }
   for (const a of src.ambient ?? []) {
     if (!a.requiredFlag) continue;

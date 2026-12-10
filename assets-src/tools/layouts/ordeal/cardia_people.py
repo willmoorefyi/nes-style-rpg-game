@@ -44,10 +44,15 @@ def people() -> list[dict]:
             ["Hatchlings dream of flying through the clouds above the plateau. The old ones dream of quiet."],
             ["Go well. When the four lights are lit again, come and tell us how the sky looks."]),
         npc("ord_cd_roostmaster", "dragon_guard", 30, 12,
-            ["Every perch here is worn to the shape of one claw. When a dragon dies, nobody else sits there."],
-            ["You smell of the citadel's dust. The young ones will want to hear every stair of it."]),
+            ["Every perch here is worn to the shape of one claw. When a dragon dies, nobody else sits there.",
+             "An old wyvern holds the roc's eyrie in the spine now. Its nest floor is rotten: step light, and never "
+             "twice on the same stick, or you will meet it sooner than you like."],
+            ["You smell of the citadel's dust. The young ones will want to hear every stair of it.",
+             "If you go to the roc's eyrie, never twice on the same stick. The nest gives on the second step."]),
         npc("ord_cd_flier", "dragon_youth", 16, 13,
-            ["The north stair comes up under a ledge on the cold islet. We go out at dawn, before the gulls are awake."],
+            ["The north stair comes up under a ledge on the cold islet. We go out at dawn, before the gulls are awake.",
+             "Do not fly near the spire on the sea stack to the north-east. The wind in it throws you about until you "
+             "shut the windows: turn their wheels, and it lets you stand."],
             wander=True),
         # ── the Wyrmhall (crossroads) ──
         npc("ord_cd_steward", "dragon_elder", 24, 28,

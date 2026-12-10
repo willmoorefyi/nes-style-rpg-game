@@ -306,6 +306,27 @@ exempt:
 - id: cs15
   maps: [fir-frost-shrine-b1, fir-frost-shrine-b2]
   why: CS site cs15
+- id: cs16
+  maps: [ord-stormspire-1, ord-stormspire-2, ord-stormspire-3, ord-stormspire-4]
+  why: CS site cs16
+- id: cs17
+  maps: [ord-roc-eyrie-b1, ord-roc-eyrie-b2]
+  why: CS site cs17
+- id: cs18
+  maps: [ord-hermit-hut]
+  why: CS site cs18
+- id: cs19
+  maps: [wat-galleon-1, wat-galleon-2, wat-galleon-3, wat-galleon-4]
+  why: CS site cs19
+- id: cs20
+  maps: [wat-lost-oasis, wat-lost-oasis-ruin-b1, wat-lost-oasis-ruin-b2, wat-lost-oasis-vault]
+  why: CS site cs20
+- id: cs21
+  maps: [wat-lagoon, wat-lagoon-grotto-b1, wat-lagoon-grotto-b2, wat-lagoon-shrine]
+  why: CS site cs21
+- id: cs26
+  maps: [wat-hrimfell-approach, wat-hrimfell-1, wat-hrimfell-2, wat-hrimfell-3, wat-hrimfell-barrow]
+  why: CS site cs26
 chances:
   world: {walking: 10, canoe: 10, ship: 6}    # ship: FF1's 3 doubled (PT3 R5, user ruling 2026-11-30)
   maps: {cardia-deep: 8, cavern-earth-b1: 8, cavern-earth-b2: 8, cavern-earth-b3: 8, cavern-earth-b4: 8, cavern-earth-b5: 8,
@@ -322,5 +343,8 @@ chances:
     ert-deepmine-b1: 8, ert-deepmine-b2: 8, ert-deepmine-b3: 8, ert-deepmine-b4: 8, ert-undercroft-b1: 8, ert-undercroft-b2: 8,
     ert-basilisk-mire: 8, ert-basilisk-temple: 8, ert-millrace-b1: 8, ert-millrace-b2: 8, ert-millrace-b3: 8,
     fir-sand-keel-1: 8, fir-sand-keel-2: 8, fir-sand-keel-3: 8, fir-mistwood: 8, fir-shadow-glen: 8, fir-ember-shrine-b1: 8,
-    fir-ember-shrine-b2: 8, fir-frost-shrine-b1: 8, fir-frost-shrine-b2: 8}
+    fir-ember-shrine-b2: 8, fir-frost-shrine-b1: 8, fir-frost-shrine-b2: 8,
+    ord-stormspire-1: 8, ord-stormspire-2: 8, ord-stormspire-3: 8, ord-stormspire-4: 8, ord-roc-eyrie-b1: 8, ord-roc-eyrie-b2: 8,
+    ord-hermit-hut: 0,
+    wat-galleon-1: 8, wat-galleon-2: 8, wat-galleon-3: 8, wat-galleon-4: 8, wat-lost-oasis: 8, wat-lost-oasis-ruin-b1: 8, wat-lost-oasis-ruin-b2: 8, wat-lost-oasis-vault: 8, wat-lagoon: 8, wat-lagoon-grotto-b1: 8, wat-lagoon-grotto-b2: 8, wat-lagoon-shrine: 8, wat-hrimfell-approach: 8, wat-hrimfell-1: 8, wat-hrimfell-2: 8, wat-hrimfell-3: 8, wat-hrimfell-barrow: 8}
   enforce: true    # S1-5

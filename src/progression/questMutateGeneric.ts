@@ -103,7 +103,7 @@ export function pendingReason(ctx: QuestContext, el: MutElement): string | null 
 export function siteExcuse(world: Pick<QuestWorld, 'sites' | 'maps'>, el: MutElement): string | null {
   const sites = siteMapIds(world.sites);
   if (sites.has(el.map)) return `CS: on the site map ${el.map}`;
-  if (el.kind === 'transition') {
+  if (el.kind === 'transition' || el.kind === 'gate') {   // CS-6: a gate on a site door's cell (Onrac's galleon plank)
     const t = world.maps.get(el.map)?.transitions.find((x) => x.x === el.at[0] && x.y === el.at[1]);
     if (t && sites.has(t.targetMap)) return `CS: a door into the site map ${t.targetMap}`;
   }

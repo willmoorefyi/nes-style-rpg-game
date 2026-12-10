@@ -99,8 +99,10 @@ describe('ORDEAL on the NW world (NW-R)', () => {
         .toMatchObject({ targetMap: 'cardia-deep', targetEntrance: want[e] });
       expect(walkable(g[y][x]) && walkable(g[y - 1][x]), e).toBe(true);
     }
+    // CS-5 (CS-L73, the user's ruling 2026-12-09): the hermit's hut has a door, into his own site map, never Cardia
     const [hx, hy] = E.ord_isle_hermit;
-    expect(nw.transitions.some((t) => Math.abs(t.x - hx) + Math.abs(t.y - hy) <= 2), 'the hermit\'s islet has no door').toBe(false);
+    const near = nw.transitions.filter((t) => Math.abs(t.x - hx) + Math.abs(t.y - hy) <= 2);
+    expect(near.map((t) => t.targetMap), 'the hermit\'s islet: only his hut\'s door').toEqual(near.length ? ['ord-hermit-hut'] : []);
   });
 
   it('is airship-only: the arc and each islet are their own land, on ORDEAL\'s raster, with no dock', () => {
@@ -164,15 +166,19 @@ describe('ORDEAL on the NW world (NW-R)', () => {
     for (const o of mouths) expect(o.walk_cells).toEqual([[1, 1]]);
     const hut = nw.objects.find((o) => o.name === 'hermit_hut')!;
     expect(bfs(E.ord_isle_hermit, land).has(key(hut.x, hut.y)), 'the hut stands on the hermit\'s islet').toBe(true);
-    const boulders = nw.objects.filter((o) => o.parts?.[0]?.[0] === 'boulder' && inRaster('ordeal', o.x, o.y));
+    const boulders = nw.objects.filter((o) => o.parts?.[0]?.[0] === 'boulder' && inRaster('ordeal', o.x, o.y)
+      && !String(o.name ?? '').startsWith('cs'));   // CS-5: the site doors' stones (cs17_door_east, cs18_door_west) aside
     expect(boulders).toHaveLength(3);
     for (const b of boulders) expect(g[b.y][b.x], key(b.x, b.y)).toBe('.');
   });
 
   it('the hermit\'s slate is the one inspect cell of ORDEAL, next to a cell walked from his islet', () => {
     const masses = ['ord_citadel', ...ISLES].map((e) => bfs(E[e], land));
-    const slate = nw.inspect.filter((c) => masses.some((m) => m.has(key(c.x, c.y))));
+    const slate = nw.inspect.filter((c) => masses.some((m) => m.has(key(c.x, c.y))) && JSON.stringify(c.text).includes('Oddo'));
     expect(slate).toHaveLength(1);
+    // CS-5: the only other look cells on ORDEAL's land are the site doors' (the Stormspire's carving, the Eyrie's staff)
+    const others = nw.inspect.filter((c) => masses.some((m) => m.has(key(c.x, c.y))) && !JSON.stringify(c.text).includes('Oddo'));
+    expect(others.map((c) => JSON.stringify(c.text)).every((s) => /louvres|bird's skull/.test(s)), 'site look cells').toBe(true);
     const isle = bfs(E.ord_isle_hermit);
     const { x, y } = slate[0];
     expect([[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].some(([a, b]) => isle.has(key(a, b)))).toBe(true);

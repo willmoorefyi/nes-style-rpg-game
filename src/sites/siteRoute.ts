@@ -1,7 +1,7 @@
 /**
  * CS-1L, lesson L8 (docs/CLASSIC_SITES_PLAN.md 18): the solver's witness route through a site, for the fresh-save
  * browser walkthrough (`npm run sites:walk`, scripts/sites-walk.ts). From the first door that needs no site flag, the
- * shortest route (BFS) to the boss, then from the state after the boss the shortest route to a way out of the site.
+ * shortest route (BFS) to the boss (CS-5: a quiet site with no boss, to the first state beside its first chest), then from the state after the boss the shortest route to a way out of the site.
  * A site with `shortcuts` (beacon-2x3: cs03's grotto raft) takes the shortest route to a state with every shortcut
  * flag set first, then on to the boss, so the walk pulls the shortcut's lever and checks its props too.
  * Each step is the solver's own action: a step in a direction (onto a stair, a plate or the boss cell too), a lever
@@ -38,15 +38,18 @@ export function siteRoute(input: SiteSolverInput): SiteRoute | string {
   if (shortcuts.length) {
     const s = new SiteGraph(input);
     s.explore([start]);
-    const cut = [...s.nodes.entries()].find(([, n]) => shortcuts.every((f) => n.flags.includes(f)) && !n.flags.includes(input.site.boss));
+    const cut = [...s.nodes.entries()].find(([, n]) => shortcuts.every((f) => n.flags.includes(f)) && !(input.site.boss && n.flags.includes(input.site.boss)));
     if (!cut) return `the shortcuts (${shortcuts.join(' ')}) are not reached before the boss from ${starts[door].door}`;
     toBoss.push(...s.routeTo(cut[0]).map(({ act, state }) => ({ act, to: state })));
     origin = cut[1];
   }
   const g = new SiteGraph(input);
   g.explore([origin]);
-  const boss = [...g.nodes.entries()].find(([, s]) => s.flags.includes(input.site.boss));
-  if (!boss) return `the boss (${input.site.boss}) is not reached from ${starts[door].door}`;
+  const bossFlag = input.site.boss;
+  const chest = bossFlag ? null : [...input.maps.values()].flatMap((m) => m.npcs.filter((n) => n.chestFlag).map((n) => ({ m: m.id, n })))[0];
+  const boss = [...g.nodes.entries()].find(([, s]) => (bossFlag ? s.flags.includes(bossFlag)
+    : !!chest && s.map === chest.m && Math.abs(s.x - chest.n.x) + Math.abs(s.y - chest.n.y) === 1));
+  if (!boss) return bossFlag ? `the boss (${bossFlag}) is not reached from ${starts[door].door}` : `no chest reached from ${starts[door].door}`;
   toBoss.push(...g.routeTo(boss[0]).map(({ act, state }) => ({ act, to: state })));
   const after = new SiteGraph(input);
   after.explore([boss[1]]);

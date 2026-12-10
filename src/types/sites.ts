@@ -5,6 +5,7 @@
  * lists (D-CS18, `schemaValidationSites.ts`). Later waves add their mechanics' fields here (D-CS7).
  */
 import type { CellXY } from './quest.js';
+import type { MapDataTideFields } from './sitesTide.js';
 
 /** M3: step plates and ordered stones. A plate is a sequence of one cell. */
 export interface MapSequence {
@@ -94,9 +95,12 @@ export interface MapMist {
   colors: [number, number];
 }
 
+import type { MapCrack, MapGust } from './sitesWind.js';
+export type { GustDir, MapCrack, MapGust } from './sitesWind.js';
+
 /** The site fields of `MapData` (CS-0: M3's sequences; CS-2: M7's dark; CS-2 fix2: the water; CS-3: the rails, the
  *  blinks and the mist; CS-4: M5's glare ice, `slick`: rects [x0, y0, x1, y1] inclusive, fieldRulesIce.ts). */
-export interface MapDataSiteFields {
+export interface MapDataSiteFields extends MapDataTideFields {   // CS-6: M11's tide and timers (sitesTide.ts)
   sequences?: MapSequence[];
   dark?: MapDark;
   water?: MapWater;
@@ -104,6 +108,9 @@ export interface MapDataSiteFields {
   blinks?: MapBlink[];
   mist?: MapMist[];
   slick?: [number, number, number, number][];
+  /** CS-5: M5's gusts and M9's cracking floors (fieldRulesWind.ts). */
+  gusts?: MapGust[];
+  cracks?: MapCrack[];
   /** CS-L70: the canoe never launches here (every site map: its lava, sand and water are gates, not rivers). */
   noCanoe?: true;
 }
@@ -130,7 +137,7 @@ export interface MapInspectSiteFields {
 }
 
 /** The site-only field names (D-CS18): a map not in `sites.yaml` may carry none of them. */
-export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water', 'conveyors', 'blinks', 'mist', 'slick', 'noCanoe'] as const;
+export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water', 'conveyors', 'blinks', 'mist', 'slick', 'gusts', 'cracks', 'noCanoe', 'tide', 'timers'] as const;
 export const SITE_NPC_FIELDS = ['chestGold'] as const;
 export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'blockedText', 'onText',
   'offText', 'once'] as const;
@@ -157,6 +164,8 @@ export interface SiteDoor {
   targetEntrance: string;
   /** The site flags the party needs to reach this door from outside (site 3's islet: CS03_BEACON). */
   reachNeeds?: string[];
+  /** CS-5: the door is reached only by air (its landing within 12 steps, `worldgen/gates_sites_air.py`). */
+  vehicle?: 'airship';
 }
 
 /** A site's element on a non-site map (plan 4.2 item 1): forced on, the verifier's proofs must hold. */
@@ -197,8 +206,8 @@ export interface SiteData {
   worldElements?: SiteWorldElement[];
   needs?: string[];
   shortcuts?: string[];
-  /** The boss's flag (`CS<nn>_BOSS`). */
-  boss: string;
+  /** The boss's flag (`CS<nn>_BOSS`); none for a quiet site (CS-5: the hermit's hut, CS-L73). */
+  boss?: string;
   chests: number;
   /** The named Remix anchor entrances (`cs<nn>_anchor_<role>`, D-CS11), each on one of the site's maps. */
   anchors?: string[];

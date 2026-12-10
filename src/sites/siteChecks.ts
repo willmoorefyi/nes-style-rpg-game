@@ -6,11 +6,13 @@
 import { SITE_FLAG } from '../core/GameFlags.js';
 import type { MapData } from '../types/index.js';
 import { blinkFlagNames } from '../systems/fieldRulesRails.js';
+import { crackFlagNames } from '../systems/fieldRulesWind.js';
+import { derivedFlagNames } from '../systems/fieldRulesTide.js';
 import type { SiteSolverInput } from './siteSolver.js';
 
 /** Every target S1 asks for: the site's chests, its boss and its anchors. */
 export function targets(input: SiteSolverInput): string[] {
-  const out = [`boss:${input.site.boss}`];
+  const out = input.site.boss ? [`boss:${input.site.boss}`] : [];   // CS-5: a quiet site has no boss
   for (const m of input.maps.values()) {
     for (const n of m.npcs) if (n.chestFlag) out.push(`chest:${n.chestFlag}`);
     for (const name of Object.keys(m.entrances ?? {})) if (name.includes('_anchor_')) out.push(`anchor:${name}`);
@@ -55,7 +57,7 @@ export function siteReadFlags(maps: ReadonlyMap<string, MapData>): string[] {
   const add = (f: string | undefined): void => { if (f && SITE_FLAG.test(f)) out.add(f); };
   const flagged = (o: { requiredFlag?: string; requiredFlags?: string[] }): void => { add(o.requiredFlag); (o.requiredFlags ?? []).forEach(add); };
   const display = new Set([...maps.values()].flatMap((m) => [...(m.sequences ?? []).flatMap((q) => q.stepFlags ?? []),
-    ...blinkFlagNames(m)]));                                   // CS-3: a warden's blink is drawing and a hazard, no gate
+    ...blinkFlagNames(m), ...crackFlagNames(m), ...derivedFlagNames(m)]));   // CS-3: a warden's blink; CS-5: cracks; CS-6: the tide and flames (S6's)
   for (const m of maps.values()) {
     (m.keyItemGates ?? []).forEach(flagged);
     m.transitions.forEach(flagged);
@@ -64,6 +66,7 @@ export function siteReadFlags(maps: ReadonlyMap<string, MapData>): string[] {
     m.npcs.forEach((n) => { add(n.showIf); add(n.hideIf); });
     (m.inspect ?? []).forEach((c) => add(c.requiredFlag));
     (m.conveyors ?? []).forEach((c) => add(c.requiredFlag));   // CS-3: the points
+    (m.gusts ?? []).forEach((g) => { add(g.requiredFlag); add(g.calmFlag); });   // CS-5: a gust's flags (the louvres)
   }
   return [...out].filter((f) => !display.has(f)).sort();     // CS-2 fix2 (L26): a lit stone's flag is drawing only
 }

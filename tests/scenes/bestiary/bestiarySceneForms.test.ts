@@ -1,6 +1,6 @@
 /**
  * C7 test 5.4 (docs/CHAOS_FIX_PLAN.md 3; C6-3, C6-13): the bestiary scene on the real data lists the Chaos forms as
- * sub-entries under 128 Chaos, the title total counts top-level entries only (144 with pass CS's site bosses), `?bestiary=chaos_orrery | chaos_horizon | chaos_horizon_core`
+ * sub-entries under 128 Chaos, the title total counts top-level entries only (146 with pass CS's site bosses), `?bestiary=chaos_orrery | chaos_horizon | chaos_horizon_core`
  * open those stills (F4 on the Horizon entry's 4th page), C pages from F3 into F4 and back, `mode: seen` hides each form
  * until its SEEN flag, and the forms stand on the rim. The colossus art is the real colossus.json on blank textures.
  */
@@ -23,6 +23,8 @@ import { visibleLabels } from '../../helpers/realData.js';
 import { fixtureIo } from '../../helpers/colossusFixture.js';
 
 const read = <T>(f: string): T => parse(readFileSync(f, 'utf-8')) as T;
+/** The title total: every top-level entry (FF1's 128 and the site bosses; CS-6 CS-L104: 148 on `cs-6` alone). */
+const TOTAL = read<{ formOf?: string }[]>('assets/data/enemies.yaml').filter((e) => !e.formOf).length;
 const source = new TextureSource({ width: 4096, height: 4096 });
 
 /** One 80-cell sheet for every sprite (the colossus forms draw their stills, not the atlas). */
@@ -85,22 +87,22 @@ const settle = async (frame: (n?: number) => void): Promise<void> => {
 };
 
 describe('C7 5.4: the bestiary scene wires the Chaos forms', () => {
-  it('the list shows 128 Chaos, then Chaos (Orrery) and Chaos (Horizon), then 129 Grave Warden; the title total is 144', async () => {
+  it('the list shows 128 Chaos, then Chaos (Orrery) and Chaos (Horizon), then 129 Grave Warden; the title total counts every top-level entry', async () => {
     const { scene, tap } = setup({ link: 'chaos' });
     await scene.enter();
-    expect(labels(scene)).toContain('128 Chaos  128/144');
+    expect(labels(scene)).toContain(`128 Chaos  128/${TOTAL}`);
     tap('down');
-    expect(labels(scene)).toContain('128 Chaos (Orrery)  128/144');
+    expect(labels(scene)).toContain(`128 Chaos (Orrery)  128/${TOTAL}`);
     tap('down');
-    expect(labels(scene)).toContain('128 Chaos (Horizon)  128/144');
+    expect(labels(scene)).toContain(`128 Chaos (Horizon)  128/${TOTAL}`);
     tap('down');
-    expect(labels(scene)).toContain('129 Grave Warden  129/144');   // pass CS: its own entry (user ruling 2026-12-06)
+    expect(labels(scene)).toContain(`129 Grave Warden  129/${TOTAL}`);   // pass CS: its own entry (user ruling 2026-12-06)
   });
 
   it.each([
-    ['chaos_orrery', '128 Chaos (Orrery)  128/144', 0, 'colossus/chaos_orrery/preview.png'],
-    ['chaos_horizon', '128 Chaos (Horizon)  128/144', 0, 'colossus/chaos_horizon/preview.png'],
-    ['chaos_horizon_core', '128 Chaos (Core)  128/144', 2, 'colossus/chaos_horizon_core/preview.png'],
+    ['chaos_orrery', `128 Chaos (Orrery)  128/${TOTAL}`, 0, 'colossus/chaos_orrery/preview.png'],
+    ['chaos_horizon', `128 Chaos (Horizon)  128/${TOTAL}`, 0, 'colossus/chaos_horizon/preview.png'],
+    ['chaos_horizon_core', `128 Chaos (Core)  128/${TOTAL}`, 2, 'colossus/chaos_horizon_core/preview.png'],
   ])('?bestiary=%s opens its entry and page with its still on the rim', async (link, title, page, still) => {
     vi.spyOn(io, 'load');
     const { scene, frame, backgrounds } = setup({ link });
@@ -122,7 +124,7 @@ describe('C7 5.4: the bestiary scene wires the Chaos forms', () => {
     tap('start');
     tap('start');
     expect(scene.panelPage).toBe(2);
-    expect(labels(scene)).toContain('128 Chaos (Core)  128/144');
+    expect(labels(scene)).toContain(`128 Chaos (Core)  128/${TOTAL}`);
     expect(scene.stats!.shown.join('\n')).toContain('Attack     55');
     await settle(frame);
     expect(stills()[stills().length - 1]).toBe('colossus/chaos_horizon_core/preview.png');
@@ -130,7 +132,7 @@ describe('C7 5.4: the bestiary scene wires the Chaos forms', () => {
     expect(scene.stats!.shown[0]).toBe('Info');
     tap('start');
     expect(scene.panelPage).toBe(0);
-    expect(labels(scene)).toContain('128 Chaos (Horizon)  128/144');
+    expect(labels(scene)).toContain(`128 Chaos (Horizon)  128/${TOTAL}`);
     await settle(frame);
     expect(stills()[stills().length - 1]).toBe('colossus/chaos_horizon/preview.png');
   });
@@ -140,15 +142,15 @@ describe('C7 5.4: the bestiary scene wires the Chaos forms', () => {
     const { scene, frame, tap } = setup({ link: 'chaos_horizon_core', mode: 'seen', seen: ['chaos', 'chaos_orrery', 'chaos_horizon'] });
     await scene.enter();
     await settle(frame);
-    expect(labels(scene)).toContain('128 ???  128/144');
+    expect(labels(scene)).toContain(`128 ???  128/${TOTAL}`);
     expect(stills()).not.toContain('colossus/chaos_horizon_core/preview.png');
     tap('up');
-    expect(labels(scene)).toContain('128 Chaos (Orrery)  128/144');
+    expect(labels(scene)).toContain(`128 Chaos (Orrery)  128/${TOTAL}`);
     const later = setup({ link: 'chaos_horizon_core', mode: 'seen', seen: ['chaos', 'chaos_orrery', 'chaos_horizon', 'chaos_horizon_core'] });
     scene.exit();
     await later.scene.enter();
     await settle(later.frame);
-    expect(labels(later.scene)).toContain('128 Chaos (Core)  128/144');
+    expect(labels(later.scene)).toContain(`128 Chaos (Core)  128/${TOTAL}`);
     expect(stills()).toContain('colossus/chaos_horizon_core/preview.png');
   });
 });

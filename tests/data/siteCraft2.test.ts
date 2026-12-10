@@ -52,7 +52,8 @@ export function wallFaults(g: string[][], cov: Set<string>): string[] {
   const out: string[] = [];
   g.forEach((row, y) => row.forEach((c, x) => {
     const up = g[y - 1]?.[x], down = g[y + 1]?.[x];
-    if (c === 'F' && up !== 'F' && down !== 'F') out.push(`1-row face (${x}, ${y})`);
+    // CS-6 (CS-L105): a face cell drawn over by a doorway's art (the Oasis's doorways, their foot cut into the face) is its head
+    if (c === 'F' && up !== 'F' && down !== 'F' && !cov.has(`${x},${y}`)) out.push(`1-row face (${x}, ${y})`);
     if (c === 'W' && down !== undefined && OPEN.has(down) && down !== '≈' && !cov.has(`${x},${y}`)) out.push(`loose wall top (${x}, ${y})`);
   }));
   return out;

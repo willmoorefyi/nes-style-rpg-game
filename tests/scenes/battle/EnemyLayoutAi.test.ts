@@ -208,11 +208,11 @@ describe('large crowds pack by their home art (defect 2)', () => {
 describe('integer screen scales, tier H and the titan (TS-2)', () => {
   const TIER_H = ['shark', 'minotaur', 'ochu', 'neochu', 'hydra', 'earth_elemental', 'fire_elemental', 'water_elemental',
     'air_elemental', 'hill_gigas', 'fire_gigas', 'ice_gigas', 'dragon',
-    'white_shark', 'minotaur_zombie', 'deepeyes'];   // EF-H batch 3: blue / green_dragon, dragon_zombie, evil_eye at 2
+    'white_shark', 'minotaur_zombie', 'deepeyes', 'tempest'];   // CS-5 (CS-L78): the Tempest at its base's 3; EF-H batch 3: blue / green_dragon, dragon_zombie, evil_eye at 2
   /** An enemy's layout input from the real data (V4: the sheet scale and size are in the atlas and enemies.yaml). */
   const rescaled = layoutInput;
 
-  it('the 17 rescaled sheets, chaos and hollow_seraph have scale 3 in the atlas and their size in enemies.yaml; no other sheet has a scale', () => {
+  it('the 18 rescaled sheets, chaos and hollow_seraph have scale 3 in the atlas and their size in enemies.yaml; no other sheet has a scale', () => {
     for (const id of [...TIER_H, 'bigeyes']) {
       expect([layoutInput(id).size, layoutInput(id).scale], id).toEqual([id === 'bigeyes' ? 'large' : 'huge', 3]);
     }
@@ -263,7 +263,7 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
 
   it('every box of every real formation (golden and rescaled) and of 1,000 seeded random formations has a whole screen scale', () => {
     const TIER = new Set(Object.values(atlas.sheets).map((v) => v.scale ?? atlas.scale).filter((v) => !Number.isInteger(v)));
-    expect([...TIER].sort()).toEqual([2.4, 2.5, 2.7, 2.9, 2.95, 3.25, 3.5]);   // msr-fix L26: cinderheart 3.25 (int-msr L25: 3.4); MSR (L16): stone_golem 2.5, iron_golem 2.7 (2.8 and 3.3 gone);   // pass CS: the site-boss variants at 2.4 / 2.95; CS-2: the Gloam Gaoler at 3.5; CS-3: the Deep Delver at 2.9
+    expect([...TIER].sort()).toEqual([2.4, 2.5, 2.7, 2.85, 2.9, 2.95, 3.25, 3.5]);   // CS-5: Old Talon 2.85;   // msr-fix L26: cinderheart 3.25 (int-msr L25: 3.4); MSR (L16): stone_golem 2.5, iron_golem 2.7 (2.8 and 3.3 gone);   // pass CS: the site-boss variants at 2.4 / 2.95; CS-2: the Gloam Gaoler at 3.5; CS-3: the Deep Delver at 2.9
     const golden = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '__golden__/layout_f1.json'), 'utf-8')) as
       { cases: { enemies: string[]; inputs: EnemyBoxInput[] }[] };
     const formations: EnemyBoxInput[][] = golden.cases.flatMap((c) => [c.inputs, c.enemies.map(rescaled)]);

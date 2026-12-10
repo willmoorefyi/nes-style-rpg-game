@@ -33,8 +33,8 @@ ZONES = {
 
 
 HERMIT_TEXT = [
-    "A hut of driftwood and whale rib, lashed shut with tarred rope. A slate hangs on the door:",
-    "\"Gone fishing for the big one. If the dragons ask, I still owe them nothing. - Oddo\"",
+    "A hut of driftwood and whale rib, its door on a loop of tarred rope. A slate hangs beside it:",
+    "\"Back from fishing. Knock and come in, and mind the nets. If the dragons ask, I still owe them nothing. - Oddo\"",
 ]
 
 

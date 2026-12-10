@@ -4155,3 +4155,202 @@
     patternId: aggressive
     message: The Rime Wyrm draws the cold of the glacier into its lungs!
     hits: 3
+- id: tempest
+  name: Tempest
+  num: 145
+  baseEnemy: air_elemental
+  tuned: true
+  description: "The storm the Stormspire's callers raised on their altar and could not put down: a thunderhead with a face, still turning in the crown of the spire."
+  protect: [status, poison_stone, death, earth]
+  stats:
+    hp: 5500
+    strength: 42
+    agility: 29
+    intelligence: 1
+    vitality: 14
+    luck: 5
+    attack: 62
+    defense: 16
+    magicDefense: 196
+    accuracy: 60
+    hits: 2
+    evade: 72
+  xpReward: 4200
+  goldReward: 2500
+  sprite: tempest
+  attack: melee
+  family: magical
+  size: huge
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Tempest howls through the louvres and the whole spire shakes!
+    hits: 3
+- id: old_talon
+  name: Old Talon
+  num: 146
+  baseEnemy: wyvern
+  tuned: true
+  description: "An old wyvern, grey-brown with age, that drove the roc from its eyrie and sleeps in the den under the fallen nest. Its sting is older than the beastmaster's bones."
+  protect: [earth]
+  attackStatus: [poison]
+  stats:
+    hp: 6300
+    strength: 40
+    agility: 21
+    intelligence: 1
+    vitality: 14
+    luck: 5
+    attack: 63
+    defense: 20
+    magicDefense: 180
+    accuracy: 52
+    hits: 2
+    evade: 72
+  xpReward: 4200
+  goldReward: 2500
+  sprite: old_talon
+  attack: melee
+  family: dragon
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Old Talon rears over the broken nest and its stinger drips!
+    hits: 3
+# === pass CS-6 (docs/CLASSIC_SITES_PLAN.md D-CS8): the WATER site bosses, 147-150 (145-146 are CS-5's) ===
+- id: wreck_naga
+  name: Wreck Naga
+  num: 147
+  baseEnemy: water_naga
+  tuned: true
+  description: "A naga that coiled into the drowned galleon's hold when she sank and has guarded her cargo since, green with the sea's rot."
+  protect: [earth]
+  attackStatus: [poison]
+  spells: [lit2, hold, slow, lit]
+  stats:
+    hp: 7400
+    strength: 38
+    agility: 20
+    intelligence: 30
+    vitality: 14
+    luck: 5
+    attack: 62
+    defense: 22
+    magicDefense: 170
+    accuracy: 60
+    hits: 2
+    evade: 72
+  xpReward: 4400
+  goldReward: 2600
+  ai:
+    rate: 0.3
+    actions:
+    - {type: magic, spellId: lit2, weight: 2}
+    - {type: magic, spellId: hold, weight: 1}
+    - {type: magic, spellId: slow, weight: 1}
+  sprite: wreck_naga
+  attack: melee
+  weakness: lightning
+  resist: fire
+  family: aquatic
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Wreck Naga lashes the flooded hold into a whirl!
+    hits: 3
+- id: mirage_sphinx
+  name: Mirage Sphinx
+  num: 148
+  baseEnemy: sphinx
+  tuned: true
+  description: "The guardian of the oasis vault, carved of a stone that shimmers like heat on the dunes. It asks no riddle any more."
+  protect: [earth]
+  stats:
+    hp: 6200
+    strength: 40
+    agility: 26
+    intelligence: 1
+    vitality: 14
+    luck: 5
+    attack: 52
+    defense: 24
+    magicDefense: 160
+    accuracy: 60
+    hits: 3
+    evade: 80
+  xpReward: 4200
+  goldReward: 2500
+  sprite: mirage_sphinx
+  attack: melee
+  family: magical
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Mirage Sphinx blurs into three and strikes from all of them!
+    hits: 4
+- id: tide_king
+  name: Tide King
+  num: 149
+  baseEnemy: sahagin_prince
+  tuned: true
+  description: "A sahagin prince crowned with the lagoon's pearls, who rules the hidden lagoon and calls the tide his own."
+  protect: [earth]
+  stats:
+    hp: 5200
+    strength: 40
+    agility: 24
+    intelligence: 1
+    vitality: 14
+    luck: 5
+    attack: 58
+    defense: 24
+    magicDefense: 150
+    accuracy: 60
+    hits: 2
+    evade: 96
+  xpReward: 4000
+  goldReward: 2400
+  sprite: tide_king
+  attack: melee
+  weakness: lightning
+  resist: fire
+  family: aquatic
+  size: small
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Tide King raises his blades and the pool rises with them!
+    hits: 3
+- id: jarl_hrimgar
+  name: Jarl Hrimgar
+  num: 150
+  baseEnemy: ogre_chief
+  tuned: true
+  description: "The last jarl of Hrimfell's giants, laid in his barrow with his axe; the cold that kept him would not let him lie."
+  stats:
+    hp: 6800
+    strength: 48
+    agility: 14
+    intelligence: 1
+    vitality: 16
+    luck: 5
+    attack: 58
+    defense: 24
+    magicDefense: 170
+    accuracy: 76
+    hits: 2
+    evade: 48
+  xpReward: 4600
+  goldReward: 2700
+  sprite: jarl_hrimgar
+  attack: melee
+  family: giant
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Jarl Hrimgar's axe rimes white with the barrow's cold!
+    hits: 3

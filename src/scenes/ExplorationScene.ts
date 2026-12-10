@@ -309,7 +309,7 @@ export class ExplorationScene implements Scene {
     this.wanderForbidden = noWanderTiles(mapData, (x, y) => collisionMap.isWalkable(x, y, this.walkingMode));
     this.playMapMusic();
     // no random battle on a warp, gate or scripted-battle tile (EB-2)
-    this.encounterSystem.setStepFilter(encounterStepFilter(mapData));
+    this.encounterSystem.setStepFilter(this.sites.encounterFilter(encounterStepFilter(mapData)));   // CS-5: a push rolls at its end
     // the zone of a step is the one of the mode it ends in (P2-01)
     this.encounterSystem.setStepModeResolver((x, y) => this.player && this.currentMapData
       ? modeAfterStep(this.currentMapData, this.stepOrigin, { x, y },

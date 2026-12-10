@@ -34,12 +34,13 @@ const cellKey = (map: string, x: number, y: number): string => `${map}:${x},${y}
 /** The cells of `map` that `flag` opens: enterable on foot with it, not without (the other flags as `held`). */
 function openedCells(map: MapData, flag: string, held: ReadonlySet<string>, items: ReadonlySet<string>): Array<[number, number]> {
   const state = (flags: Set<string>): FieldState => ({ flags, items, mode: 'walking', vehicles: [] });
-  const on = state(new Set([...held, flag]));
-  const off = state(new Set([...held].filter((f) => f !== flag)));
+  const as = new Set([flag, ...(map.timers ?? []).filter((t) => t.startFlag === flag).map((t) => t.litFlag)]);   // CS-6: a lit flame
+  const on = state(new Set([...held, ...as]));
+  const off = state(new Set([...held].filter((f) => !as.has(f))));
   const cand = new Map<string, [number, number]>();
-  for (const p of map.patches ?? []) if (p.flag === flag) for (const [x, y] of p.cells) cand.set(`${x},${y}`, [x, y]);
+  for (const p of map.patches ?? []) if (as.has(p.flag)) for (const [x, y] of p.cells) cand.set(`${x},${y}`, [x, y]);
   for (const g of map.keyItemGates ?? []) {
-    if (g.requiredFlag === flag || (g.requiredFlags ?? []).includes(flag)) cand.set(`${g.x},${g.y}`, [g.x, g.y]);
+    if ((g.requiredFlag && as.has(g.requiredFlag)) || (g.requiredFlags ?? []).some((f) => as.has(f))) cand.set(`${g.x},${g.y}`, [g.x, g.y]);
   }
   return [...cand.values()].filter(([x, y]) => canEnter(map, { x, y }, 'walking', on) && !canEnter(map, { x, y }, 'walking', off));
 }
@@ -111,7 +112,8 @@ export function s6(input: SiteSolverInput, full: SiteGraph): string[] {
         const own = new Set(g.map(([x, y]) => cellKey(m.id, x, y)));
         const doorways = g.map(([x, y]) => arrival(x, y)).filter((c): c is string => c !== null);
         const sides = doorways.length ? doorways
-          : g.flatMap(([x, y]) => DIRS.map(([dx, dy]) => cellKey(m.id, x + dx, y + dy))).filter((c) => !own.has(c) && onCells.has(c));
+          // CS-6: a doorway beside the gate (the Oasis's true door) stands for its arrival
+          : g.flatMap(([x, y]) => DIRS.map(([dx, dy]) => arrival(x + dx, y + dy) ?? cellKey(m.id, x + dx, y + dy))).filter((c) => !own.has(c) && onCells.has(c));
         gates.push({ name: `${m.id} (${g[0][0]},${g[0][1]})`, cells: own, sides: [...new Set(sides)] });
       }
       for (const c of m.conveyors ?? []) {        // CS-3: a line that needs the flag (the points) is a gate to its far end
@@ -120,7 +122,8 @@ export function s6(input: SiteSolverInput, full: SiteGraph): string[] {
         gates.push({ name: `${m.id} line ${c.id}`, cells: new Set(), sides: [arrival(ex, ey) ?? cellKey(m.id, ex, ey)] });
       }
       for (const t of m.transitions) {
-        if (t.requiredFlag !== f && !(t.requiredFlags ?? []).includes(f)) continue;
+        const as = new Set([f, ...(m.timers ?? []).filter((u) => u.startFlag === f).map((u) => u.litFlag)]);   // CS-6
+        if (!(t.requiredFlag && as.has(t.requiredFlag)) && !(t.requiredFlags ?? []).some((r) => as.has(r))) continue;
         const far = arrival(t.x, t.y);
         const sides = far ? [far] : DIRS.map(([dx, dy]) => cellKey(m.id, t.x + dx, t.y + dy)).filter((c) => onCells.has(c));
         gates.push({ name: `${m.id} transition (${t.x},${t.y})`, cells: new Set([cellKey(m.id, t.x, t.y)]), sides });

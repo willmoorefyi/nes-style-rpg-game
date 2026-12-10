@@ -799,6 +799,24 @@ text, or a call the plan left to the builder; the plan's intent is kept.
 | CS-L70 | `MapData.noCanoe` (site maps only, every site map since CS-4, written by `SiteFloor.write_floor`): the solver's party carries the canoe from B5, and the canoe could launch on any River / Lake cell, so it paddled over the keel's sand and the shrine's lava and every valve and sluice "gated nothing" in S4 / S6; `stepMode` now refuses the canoe on such a map (the 33 earlier site maps gain the line, nothing else changes). Also: the glen gate's walk-behind top row overrode its `walk_cells` (now `behind_rows: 0`); the Sand-Keel's icon moved to (217, 230) (a boulder had sealed the dune pocket, `sites`); a look's `onText` / `offText` are lists | Engine; S4 / S6 |
 | CS-L71 | Late fixes from the site tests: a B5 boss chest draws tier 5 widened to tier 4 (the thin tier rule; `siteTreasure` now checks the pool, not the exact tier); only the site's second-last chest is `last` (three floors marked their own last chest); the keepers' two shrines share their tablet, stele and spirit crystal, the glen its mist banks and glowing mushrooms, the keel the bone heap (`site_places.json`); G0's way on and every unmarked mist exit got a mist bank and a cue (L27, L5); a brass plate by the fore valve (keel 2F); the boiler and the west glen house drawn whole (their tops stay solid) and the fallen hut and a stone lantern answer from behind (L16); glare ice counts as a route mechanic for L5. Mistfang hp 4,600 -> 4,800 (90.3 % -> 88.3 % at L20) | L5, L16, L27 |
 | CS-L72 | The Frost Shrine moved off the ice_ring cut: its first icon (220, 102) walled the cut's last cell (220, 103) and its door (221, 103) was the one hollow cell the cut opens into, so in the verifier (a site door is a dead end) GT-40's opened ring led only into the shrine and the row went uncaught in `--mutate`. The ring itself stayed closed in the game. Now the icon (225, 103), the door (226, 104) with the tarn south of it, the arrival (227, 104); the cut, land and every other line unchanged | GT-40; rule 7.2-4 |
+| CS-L73 | The Hermit's Hut gets a door (user ruling 2026-12-09, overriding Cardia's R1 for the hut only): pass CD's `hermit_hut` icon, unchanged in art and size, takes its door on the bottom-left cell (152, 55) into its own 20x16 quiet interior `ord-hermit-hut` (chance 0, no boss, one chest); his slate stays on the bottom-right cell; a driftwood heap west of the door gives it one open side (OW-2) | User ruling 2026-12-09 |
+| CS-L74 | The Eyrie stamps no meadow: its door is on the heath's grass below the spine's south face and the airship lands on that grass two steps east (`ord_s_eyrie_airship`); no ground is written in the spine's masks (rule 7.2-4, the spine's cut unchanged). The Stormspire's stack is new land (an ORDEAL `IsleField`, `STORM`, >= 4 cells from the seam) stamped with rock under the icon and a grass meadow on its south half (`ord_s_stormspire_airship`); the hut lands on its islet's own grass (`ord_s_hermit_airship`, (151, 57), added when the `sites` line found no landing within 12 steps) | Plan 7.2, 9.6 |
+| CS-L75 | The airship reach: a world door may say `vehicle: airship` (`sites.yaml`, the only value the validator takes); `world.py`'s `sites` line (`worldgen/gates_sites_air.py`) and its TS twin (`siteWorld.test.ts`) count it reached when its band owns the airship (B5 on, S17) and a grass landing spot lies within 12 steps of it on foot | Plan 7.2 item 2 |
+| CS-L76 | M5 gusts and M9 cracks (`fieldRulesWind.ts`, validators `schemaValidationWind.ts`): a gust pushes a fixed `cells` cells along `dir` (walls, props, NPCs, gates, bosses and cracks stop it in front; a transition on the way ends it and is taken); a push rolls no battle on its cells and one at its end (`FieldSites.encounterFilter`), never chains. `calmFlag` calms a gust, `requiredFlag` makes it blow only then, so one wheel flag on a calm gust and a required gust is a swap. A crack cell marks on the first step (its display flag in `flags` shows the split art, never a gate), drops on the second to `drop`; at most 6 crack cells a map; the marks live in memory and clear on a new map, in the solver its progress (`~crack:x,y`); S2 / S2' fail a drop that lands where no way out is reachable. `pad_top` shifts gusts and cracks with the floor | User ruling 2026-12-09 |
+| CS-L77 | A site may have no boss (`sites.yaml` `boss` optional; cs18): the solver, `siteBosses` and the L5 mechanic-hint check skip it; its single chest draws as a boss chest (the band's boss tier) | D-CS10 |
+| CS-L78 | The Tempest (145) keeps the air elemental's own scale 3, tex 3 (k 1.0, under D-CS8's 1.15): no hi-res scale over 3 fits its 17 frames of 162-px cells on one 2048 page, cropped or not (3.05-3.5 leave at most 15 a page; the union box is the whole cell width). It stands 276 px over its two 160 px gargoyles (1.73x). The alternative, CS-L69's rebase onto a winged base that fits, is open for the user. Old Talon (146) is the wyvern at 2.85 (k 1.43): 271 px, 1.12x its 242 px manticores. Guardrail: `siteBossLook` takes MIN_K 1 and allows scale 3 for the tempest only | D-CS8, CS-L47, CS-L69 |
+| CS-L79 | Atlas budget re-baselined (the standing guardrail rule): `MAX_EXTRA_PAGES` 63 -> 65 for the two new site-boss sheets (77 pages, GPU worst unchanged at 140.3 MB) | MSR L11 |
+| CS-L80 | Boss stats by the seeded sim (400 seeds, w_s18 kit, 3 potions, sensible / careless): Tempest hp 5,500, attack 62, evade 72, hits 2 (3 at 50 %): L23 / 24 / 25 / 26 69.8 / 82.8 / 88.0 / 93.5 %, careless at L25 81.0 %; Old Talon hp 6,300, attack 63, evade 72, hits 2 (3), poison: 67.0 / 82.3 / 90.8 / 94.5 %, careless 78.3 %. Both at bossLevel 25 | D-CS8 |
+| CS-L81 | Art: the gust streaks west and north are the east and south renders mirrored in code (`cs5_art_cut.py`); the hut is its own place type `hut` (the house texture set and the hut props); the storm and eyrie sets are `cs5t_storm_*` / `cs5t_eyrie_*` (`cs2_tex_cut.py --pack cs5`) | L10, L19 |
+| CS-L82 | `sites:walk` (L20) found two things on CS-5's first walk. (1) The wind wheels changed only on their pedestal, which the hero covers while he turns one: the top cell (the wheel) stayed the same, so the change was not seen in play. Fix: Drive job `cs5-storm-pairs-fix1` redraws both wheels so the wheel itself shows its state (a slack chain and a pennant when open, a taut chain and a red locking bar when shut). (2) A marked crack is drawn under the hero's feet, so the walk could never see it. `scripts/sitesWalkState.ts` now checks a display prop that lies wholly under the hero once he steps off it, against its cell as last seen uncovered. A prop whose map is left first is reported unseen, and one never seen again fails the walk. The split was checked by hand in the browser (`~/temp/ff-game/cs5/crack_marked_before_after.png`) | L20 |
+| CS-L100 | CS-6 (WATER) reach: every WATER site is in airship country (the north continents, the Onrac meadow), so the sites are band **B6** and the `sites` world line and its TS twin (`siteWorld.test.ts`) reach the B6 / B7 bands' doors by air: from Cornelia, plus every grass cell the airship lands on, then on foot and by canoe (`AIR_BANDS`). The design sheets (`~/temp/ff-game/cs6/design/`) are self-approved under the user's ruling of 2026-12-09 | Rule 15, D-CS3 |
+| CS-L101 | `questMutateGeneric.siteExcuse` also excuses a gate that stands on a site door's own cell (the Galleon's plank in Onrac): forcing it open only opens a door the verifier already treats as a dead end | Plan 4 |
+| CS-L102 | The Drowned Galleon's door is a town door, Onrac's diving-bell plank (44, 30), with `reachNeeds: [oxyale]` (a gate on the plank with the Oxyale; the diver's line in Onrac tells of it); the site keeps band B6 | Site 19 sheet |
+| CS-L103 | The bosses (400 seeds, a typical party at the boss level, 3 potions; one level below in brackets): 147 Wreck Naga (water_naga) L28 91.3 % (79.8 %); 148 Mirage Sphinx (sphinx, 2.9) L26 88.3 % (73.0 %); 149 Tide King (sahagin_prince) L25 91.0 % (82.5 %); 150 Jarl Hrimgar (ogre_chief, 2.9) L27 89.3 % (81.8 %). The monster atlas's extra-page cap rises 63 -> 66 (`MAX_EXTRA_PAGES`; 78 pages, 133 hi-res sheets, GPU worst case 140.3 MB), a guardrail re-baseline | D-CS8; balance calls under the standing rule |
+| CS-L104 | Bestiary numbers 145 and 146 are held for CS-5's ORDEAL bosses (built in parallel), so CS-6's are 147-150; `tests/helpers/siteBossNums.ts` (`HELD_BOSS_NUMS`, `siteBossNumbers`) skips a held number until a record takes it. On `cs-6` alone the bestiary lists 148 and has the gap; at the `cs-56` merge `HELD_BOSS_NUMS` empties | D-CS8, CS-L68 |
+| CS-L105 | The Lost Oasis's five doorways stand under their art: the foot row of each is cut into the wall face after `faces(2)`, the doorway art is an `on_wall` non-blocking deco, the true door's head cell a patch (`cs20_true_head`) on the mirage flag, so the walls rule grows no face over it. `siteCraft2`'s `wallFaults` exempts a 1-row face cell covered by an object (doorway art) | L23, L27 |
+| CS-L106 | Three solver / check rules for M11: (1) S6 counts a doorway beside a gate by its arrival cell (the true door's transition was not a side, so its gate read as bypassed); (2) `statePairs` pairs a lever whose `setFlag` is a timer's `startFlag` on that timer's `litFlag` (the braziers' ON art); (3) `siteClues`' first mechanic includes a tide patch's cell (the lagoon's fords). The counters (`#tide`, `#timer:<id>`) live in the solver state's progress list beside the sequences', so S1-S6 explore every tide phase and burn | M11, L3, L4, L5 |
+| CS-L107 | int-cs56: a gate-table row's `find` leaves out the site elements (`item()` in `questMutateRows.ts` filters by `siteExcuse`): CS-6's galleon plank in Onrac needs the oxyale, so GT-27 took it in beside the submarine gate, where `siteExcuse` never runs, and the merged `--mutate` reported it uncaught; it is now a generic element, excused by CS-L101 | Plan 4 |
 
 ### Site quality checklist (user playtest 2026-12-05)
 
@@ -1147,6 +1165,56 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
   cs08,cs03` OK (cs08's way out slides the chute: 86 steps to the boss, 38 out; cs03 222 / 63); `npm run quest --
   --strict` OK.
 
+### int-cs56 result (integration batch, 2026-12-09)
+
+- Cut as `cs-56` from e8479d31, fast-forwarded to `mainline` 46f8b425 (msr-fix + the wyvern ATTACK hotfix), then
+  `cs-5` (848426a1, ORDEAL) and `cs-6` (3cb98d7c, WATER) merged in that order: one merge-down, the integrator's gates
+  once. `cs-5` merged clean; `cs-6` had 49 conflicts.
+- Conflicts and how they were resolved (both waves kept everywhere):
+  - Generated outputs (the world source and compiled map, the Mode 7 atlas, the monster atlas pages and json) taken
+    from `cs-5`, then regenerated: `world.py` all OK, all 105 layout scripts re-run, every map recompiled (15 min 26 s),
+    `build_assets.py monsters_ai`.
+  - The airship reach: both waves added `worldgen/gates_sites_air.py` with different rules. One module now holds both:
+    CS-5's `vehicle: airship` doors (`air_door`, a grass landing within AIR_STEPS 12, the bands any of whose stages own
+    the airship) and CS-6's first-stage airship bands reached from any grass landing (`air_reach`,
+    `air_bands(..., first_only=True)`); `gates_sites.py` checks a `vehicle: airship` door first. `siteWorld.test.ts`
+    keeps both twins.
+  - The solver graph: CS-5's crack marks join CS-6's split progress (`sequenceStep(map, new Map([...seq0, ...marks]))`;
+    `~crack:` keys are sequence-side, `#` keys counters). `SITE_MAP_FIELDS`, `build_hooks`' copied fields, the
+    validators, `siteChecks`' derived flags, `statePairs`, `FieldSites`, the place types (`site_floor`, `site_places`,
+    `site_props`), the cutters (`cs2_tex_cut --pack cs5|cs6`, `field_user`, `selftest`), the world-door modules
+    (`CSW` += CSORD, CSWAT), enemies, scenarios, `ff1-travel.yaml` rows and chances: unions.
+  - Bestiary: 145 Tempest, 146 Old Talon (CS-5), 147-150 (CS-6); the title total is 150, no gap
+    (`siteBossNumbers` takes the held 145-146 now that they are built). Counts: 23 sites, 66 site maps in scope,
+    22 site bosses, 135 hi-res sheets.
+  - Two merge artefacts fixed: `gates_sites.py` and `site_floor.py` went over the 250-line ceiling
+    (`questCeilings.test.ts`) with both waves' lines; trimmed, no logic change.
+- Old Talon re-derived (the wyvern hotfix redrew its greens; 6 of the 7 old source colours were gone): the variant map is
+  now `#212921 -> #312921, #314231 -> #4a4231, #395239 -> #5a4a39, #425a42 -> #634a39, #52734a -> #735a42,
+  #638452 -> #84634a, #7b945a -> #947352, #949c6b -> #a57b5a, #a5b57b -> #ad8c6b` (each new green takes the
+  bronze-brown of the old green nearest it), all 15-bit, pinned in `siteBossLook.test.ts`. At 2.85 it stands 270.8 px
+  over its 242.5 px manticores (1.12x). `sprite_lint` on old_talon, tempest, wreck_naga, mirage_sphinx, tide_king,
+  jarl_hrimgar and wyvern: 7 sheets, 0 flagged.
+- Re-baselined (balance-guardrail rule): `MAX_EXTRA_PAGES` 68, measured (135 hi-res sheets on 73 hi-res pages, 80 in
+  all; GPU worst 140.3 MB of 160); `selftest_pages` 135 sheets, `efSizes` 135.
+- A real defect found and fixed (CS-L107): the first merged `--mutate` failed, `UNCAUGHT GT-27 the submarine gate's
+  requiredItem: oxyale`, the element being CS-6's galleon plank gate in Onrac (CS-6 had not run `--mutate`).
+- Gates (on `cs-56`): `world.py` all OK (`sites: OK (23 sites, 20 world doors, 33 icons; no component split)`, land
+  33,071). `build_map.py --check-determinism --changed --base 46f8b425 overworld` deterministic (full check, the
+  compiler digest differs; 11 min 47 s); `mode7_atlas.py --check-determinism overworld` deterministic (10 s); re-running
+  `world.py` and every layout leaves `git diff --exit-code assets assets-src/maps` clean. `npm run build` OK.
+  `npm run test:fast` 627 files, 16,808 tests passed (2 workers, 8 min 36 s). `npm run quest -- --strict --mutate
+  --jobs 6` OK: 906,800 states, 71 gate rows and 128 elements, 131 jobs on 6 workers, wall 1589 s, cache stored
+  d2d44b9e043c (29 min 32 s; the first run, before CS-L107, stored 0e28cb8b98b1). `--strict --only c --from-reset` OK:
+  195 reset states, 6,713,163 states searched (17 min 10 s). `npm run test:full` 629 files, 16,840 passed and 2 skipped, a cache hit on d2d44b9e043c (audit 423 s), 8 min 20 s at 2 workers. `npm run sites`: 23 sites, 0
+  failing. `npm run sites:walk -- --only cs16,cs17,cs18,cs19,cs20,cs21,cs26` (port 5199): 7 sites, 0 failing (20 min
+  42 s). `sites:pairs --missing`: 235 flag-driven props, 0 missing. `npm run travel`: 80 rows, 80 in window.
+  `grind-fit --check` OK. `gen/selftest.py` ALL PASSED (33 min 57 s). `--check` OK: cs1-cs6 art cutters,
+  `cs2_tex_cut --pack cs2|cs3|cs4|cs5|cs6`, `town_theme_cut`.
+- The six boss win rates were not re-measured: the merge changed no enemy record, AI or battle code (enemies.yaml is
+  the union of both waves, no line removed from either), and Old Talon's change is its colours only; the waves'
+  figures (CS-L80, CS-L103) stand.
+
 ### int-cs4 result (integration batch, 2026-12-09)
 
 - Cut from `mainline` at d8abd9a3 (int-beacon), then `cs-4` (9ac0dc0c) merged. `cs-4` already held d8abd9a3, so the
@@ -1331,6 +1399,127 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
 | L27 | pass: stairs and ladders only | pass: every exit drawn as a path, mist banks at the loops | pass: stairs only | pass: the slides are drawn ice, stairs only |
 | L28 | n/a (sand, no water) | pass: the glen pond shimmers (the lantern moved off it) | pass: the lava's `water` rows | pass: n/a (ice, not water) |
 | L29 | pass: L21 (B5) | pass: L20, the nearest to Crescent | pass: L23 by Gurgu | pass: L24 by the Ice Cavern |
+
+### CS-5 result (branch `cs-5`, ORDEAL sites 16-18)
+
+- Built from the design sheets `~/temp/ff-game/cs5/design/` (self-approved under the user's ruling of 2026-12-09): 7
+  maps, 19 chests (the Stormspire 10 on 4 floors, the Roc's Eyrie 8 on 2, the Hermit's Hut 1), three world doors, all
+  airship only (band B5, CS-L75): the Stormspire on a new sea stack north-east of Cardia's north islet (icon (156, 29),
+  door (156, 32), spot `ord_s_stormspire`, landing on its stamped meadow), the Eyrie's cave mouth on the spine's south
+  face (icon (112, 36), door (113, 38), `ord_s_eyrie`, landing on the heath, CS-L74) and the hermit's hut (door (152,
+  56), `ord_s_hermit`, CS-L73). Each door has one open side and a look cell; the clues are Cardia Deep's
+  `ord_cd_flier` ("shut the windows") and `ord_cd_roostmaster` ("never twice on the same stick"). Mechanics: the new
+  M5 gusts with wind-wheel toggles (M2 + M6 louvre patches, calm / required swaps) and M9 cracking nest floors
+  (CS-L76). Bosses 145 Tempest and 146 Old Talon (CS-L78, CS-L80); cs18 has none (CS-L77).
+- Art: 9 Drive jobs: `cs5-icons`, `-storm-pairs`, `-storm-props`, `-eyrie-pairs`, `-eyrie-props`, `-hut`,
+  `-tex-storm`, `-tex-eyrie`, then `cs5-storm-pairs-fix1` (the wind wheels, CS-L82). All are cut by `cs5_art_cut.py`
+  and `cs2_tex_cut.py --pack cs5`, and both pass `--check`. Join review of every floor and the three world icons at 2x:
+  `~/temp/ff-game/cs5/joins/`.
+- Gates on the branch: `npm run build` OK; `npm run test:fast` 619 files and 16,139 tests passed (2 workers);
+  `world.py` all OK (sites: 19 sites, 17 world doors, 28 icons; land 33,071); re-running the layouts leaves
+  `assets-src/maps` clean; `build_map.py --check-determinism --changed overworld` deterministic (it fell back to the
+  full check: the compiler digest differs); `mode7_atlas.py --check-determinism` deterministic;
+  `quest -- --strict` OK (906,800 states); `travel` 80 of 80 rows in window; `grind-fit --check` OK; `npm run sites`
+  19 sites, 0 failing; `sites:pairs --missing` 0 missing; `sites:walk --only cs16,cs17,cs18` 3 OK (after CS-L82);
+  `gen/selftest.py`, `cs5_art_cut.py --check` and `cs2_tex_cut.py --check` OK. The integrator's `--mutate`,
+  `--from-reset` and `test:full` were not run here.
+
+### CS-5 site quality checklist (Q1-Q10, L1-L29)
+
+| Rule | cs16 The Stormspire | cs17 The Roc's Eyrie | cs18 The Hermit's Hut |
+|------|------|------|------|
+| Q1 / L11 / L22 | pass: a calmed gust is drawn without its streaks; a shut louvre is drawn shut | pass: a marked crack is drawn split | n/a |
+| Q2 / L4 / L20 | pass: wheels open / shut, louvres open / shut (`sites:pairs`) | pass: nest_crack / nest_split per cell | n/a |
+| Q3 / L5 | pass: `ord_cd_flier`, the stack's look; the callers' tablet and wind bells by every wheel | pass: `ord_cd_roostmaster`, the mouth's look; the warning post by the first crack | n/a (no mechanic) |
+| Q4 / L3 | pass: S6 holds wheels A-D | pass: the drops are the only way to B2's roost and den; S2 / S2' hold every drop (the root ladder) | n/a |
+| Q5 / L2 | pass: 145 Tempest with two gargoyles | pass: 146 Old Talon with two manticores | none by design (D-CS10) |
+| Q6 / L10 / L19 | pass: `storm` (pack set) | pass: `eyrie` (pack set) | pass: `hut` |
+| Q7 / L1 / L16 | pass: wheels, tablet, bells, altar, wreck answer | pass: post, cairn, heap, nest rim, remains answer | pass: shrine, hearth, desk answer |
+| Q8 | pass: the aeronaut's glider wreck, the summoner's remains, the storm altar | pass: the beastmaster's remains, the druid's cairn, the wyvern skull | pass: Oddo, once of the Shadow Glen; the ninja shrine |
+| Q9 / L8 | pass: `sites:walk`, 4 wheels, 37 props changed (after CS-L82) | pass: `sites:walk`; the split crack checked by hand (CS-L82) | pass: `sites:walk` |
+| Q10 / L2 | open for the user: storm indigo, 276 px over 160 px gargoyles (CS-L78) | open for the user: weathered bronze-brown, 271 px over 242 px manticores | n/a |
+| L9 | sim | sim | n/a |
+| L13 | no secret door | no secret door | no secret door |
+| L27 | pass: stairs only; gusts drawn as streaks | pass: drops drawn as split nest, the root ladder drawn | pass |
+| L29 | pass: L25, airship | pass: L25, airship | pass |
+
+### CS-6 result (branch `cs-6`, WATER sites 19, 20, 21, 26)
+
+- Built from the design sheets `~/temp/ff-game/cs6/design/` (self-approved, CS-L100). It has 17 maps and 45 chests:
+  - the Drowned Galleon: 4 decks, 12 chests;
+  - the Lost Oasis: the oasis, 2 ruin floors and the vault, 11 chests;
+  - the Hidden Lagoon: the lagoon, 2 grotto floors and the shrine, 9 chests;
+  - Hrimfell: the approach, 3 hold floors and the barrow, 13 chests.
+- Doors: one town door and three world doors.
+  - The town door is Onrac's diving-bell plank (44, 30), which needs the Oxyale (CS-L102).
+  - The world doors are the oasis in the western sands (`wat_s_oasis`), the lagoon on the cliffs east of Onrac (`wat_s_lagoon`) and Hrimfell in the northern snows (`wat_s_hrimfell`). All three are band B6, reached by airship.
+  - Each door has one open side and a look cell beside it. Each site has an Onrac clue.
+- Engine: M11 step counters (`src/systems/fieldRulesTide.ts`, types `src/types/sitesTide.ts`). They are per map, in memory and reset on every map load.
+  - `MapData.tide {period, highFlag}`: the Hidden Lagoon's tide, 12 steps low and 12 high. It floods or bares the fords and the grotto's ledges through M6 patches.
+  - `MapData.timers [{id, startFlag, litFlag, steps}]`: Hrimfell's braziers. Each burns for 30 steps after its lever, and while lit it melts an ice wall.
+  - The scene (`FieldSites`) and the solver share these rules (CS-L106).
+- Other mechanics:
+  - The Lost Oasis: M8 mirage doors (the doorways of the gate court shimmer until the well's windlass sets `CS20_MIRAGE`; then four are blank wall and one is the true door), plus an M2 sun shutter that lights an M7 dark hall.
+  - The Galleon: two M2 pumps with M6 patches. Each shifts the flood from one compartment into another; the way to the hold needs both pumps thrown (`CS19_PUMP_A`, `CS19_PUMP_B`).
+  - Hrimfell: an M8 cairn whiteout on the approach.
+- Bosses 147-150 (CS-L103, CS-L104). The review sheet is `~/temp/ff-game/cs6/boss_look/`.
+- Art: 17 Drive jobs, all prefixed `cs6-`.
+  - 15 first-pass jobs: `cs6-tex-galleon`, `-tex-oasis`, `-tex-sandtomb`, `-tex-lagoon`, `-tex-coral`, `-tex-snowfield`, `-tex-hrimfell`, `cs6-icons`, `-galleon-pairs`, `-galleon-props`, `-oasis-pairs`, `-oasis-props`, `-lagoon`, `-hrimfell-pairs` and `-hrimfell-props`.
+  - 2 fix jobs: `cs6-galleon-pairs-fix1` and `cs6-hrimfell-pairs-fix1`.
+  - The art is cut by `gen/cs6_art_cut.py` and `cs2_tex_cut.py --pack cs6`. Both `--check` byte for byte.
+- `npm run sites`: all 20 OK. State counts: cs19 12,781, cs20 5,914, cs21 35,753 and cs26 about 43,907; the 16 earlier sites are unchanged. `sites:pairs`: 181 props, 0 missing.
+- Tests: `tests/sites/cs19_galleon`, `cs20_oasis`, `cs21_lagoon` and `cs26_hrimfell` (solver, forbid probes, RED cases), plus the counter rules' tests.
+- `npm run sites:walk -- --only cs19,cs20,cs21,cs26 --port 5198`: all 4 OK.
+
+  | Site | In | Levers | Out | Time | Props changed on screen |
+  |---|---|---|---|---|---|
+  | cs19 | 139 steps from the plank | 2 pumps | 141 | 243 s | 3 |
+  | cs20 | 128 | the windlass, the shutter | 119 | 183 s | 2 |
+  | cs21 | 209 (the tide) | none | 208 | 254 s | none |
+  | cs26 | 247 | 2 braziers | 224 | 344 s | none |
+
+  Every site was saved and loaded at the boss and left by EXIT. The walker now plans the way to a door with the site's `needs` in the bag (the Galleon's oxyale gate).
+  Its state diff reads game flags only. So the tide and the braziers' timers (in-memory counters) are not screen-checked by L20; their pairs are checked by `sites:pairs` and the solver.
+- World: `world.py` all OK; `sites: OK (20 sites, 17 world doors, 29 icons; no component split)`. Land and every cut are unchanged.
+- Determinism and layouts:
+  - `build_map.py --check-determinism --changed overworld`: deterministic. It fell back to the full check because the compiler digest differs.
+  - `mode7_atlas.py --check-determinism overworld`: deterministic.
+  - Every touched layout script, re-run, leaves `assets-src/maps` clean.
+- `npm run build`: OK.
+- `npm run test:fast` (2 workers): 626 files, 16,524 tests. The first run had 5 files fail: the bestiary totals, the WATER world test and the scenario spawns. Those were fixed. The rerun's only failure was the 250-line ceiling of `sites-walk.ts`, also fixed; that file was then run on its own.
+- `npm run quest -- --strict`: OK, proof (c) 906,272 states (unchanged: site maps are skipped).
+- Other checks:
+  - `npm run travel`: 80 rows in window.
+  - `grind-fit --check`: OK.
+  - `gen/selftest.py`: ALL PASSED, after EF-B's hi-res count was raised from 129 to 133 for the four bosses.
+  - `cs6_art_cut.py --check` and `cs2_tex_cut.py --check`: OK.
+  - Not run here: the integrator's `--mutate`, `--from-reset` and `test:full`.
+
+### CS-6 site quality checklist (Q1-Q10, L1-L29)
+
+| Rule | cs19 The Drowned Galleon | cs20 The Lost Oasis | cs21 The Hidden Lagoon | cs26 Hrimfell |
+|------|------|------|------|------|
+| Q1 / L11 / L22 | pass: a drained hold is drawn as a dry deck; no opening in a wall | pass: the true door is drawn as a doorway once the mirage lifts; its foot is cut into the face (CS-L105) | pass: no opening; the fords are drawn sand at low tide | pass: a melted ice wall is drawn as bare floor |
+| Q2 / L4 / L20 | pass: pumps idle / running, holds flooded / dry (`sites:pairs` 0 missing of 181) | pass: doorways shimmering / gone, shutter shut / open, the hall dark / lit | pass: water high / low over the fords and ledges | pass: braziers cold / lit (paired on the timer's lit flag, CS-L106), ice walls whole / melted |
+| Q3 / L5 | pass: the diver by Onrac's bell (the two pumps), the plank's look, the bosun's brass plate by the first pump | pass: the Onrac clue, the door's look, the sundial's rim by the well | pass: the tide reader on Onrac's quay, the tide post by the first ford ("TWELVE STEPS LOW, TWELVE STEPS HIGH") | pass: the Onrac clue, the first cairn ("CAIRN TO CAIRN"), a banner at each brazier ("FEED THE FIRE AND THE ICE GIVES WAY.") |
+| Q4 / L3 | pass: S6 holds both pumps | pass: S6 holds the mirage and the shutter; the true door counts by its arrival cell (CS-L106) | pass: the tide gates the fords at every phase (S1 / S2 / S2' over the counters) | pass: S6 holds each brazier; each wall opens only while lit |
+| Q5 / L2 | pass: 147 Wreck Naga with two sahagin | pass: 148 Mirage Sphinx with two cobras | pass: 149 Tide King with two sahagin chiefs | pass: 150 Jarl Hrimgar with two winter wolves |
+| Q6 / L10 / L19 | pass: `galleon` | pass: `oasis`, `sandtomb` | pass: `lagoon`, `sea_cave` (coral) | pass: `snowfield`, `hrimfell` |
+| Q7 / L1 / L16 | pass: pumps, cargo barrels, lanterns, the captain's desk answer | pass: the windlass, sundial, urns, rock pool and every doorway answer | pass: the tide posts, the fish idol, coral, kelp curtains and net racks answer | pass: braziers, ice walls, cairns, pelts, giants' weapons and drifts answer |
+| Q8 | pass: the captain's log ("the pumps can only shift her, not empty her"), the stencilled ladder plates | pass: the dead well that comes back, the last king's gold coffin | pass: the fish idol with fresh offerings, the webbed wet tracks, the pearl altar | pass: the gatewarden's frosted chair, the jarl's empty high seat, the frost-drawn shape on his bier |
+| Q9 / L8 | `sites:walk` (below) | as cs19 | as cs19 | as cs19 |
+| Q10 / L2 | open for the user: brine green, over sahagin | open for the user: sand gold, over cobras | open for the user: deep teal. Only modestly taller than the chiefs; the look test passes | open for the user: frost blue, over winter wolves |
+| L6 / L7 | the pack brief came first. The design sheets were written alongside the build, not before it (self-approved) | as cs19 | as cs19 | as cs19 |
+| L9 | sim (CS-L103) | sim | sim | sim |
+| L12 | the playtest runs on `cs-56` after the merge | | | |
+| L13 | no secret door | no secret door (the mirage doors are a patch pair, not a seam) | no secret door | no secret door |
+| L14 / L15 | pass (`siteCraft`) | pass | pass | pass |
+| L17 / L18 / L23 / L24 / L25 | pass (`siteCraft2` `wallFaults`; the oasis doorway exemption, CS-L105) | pass | pass | pass |
+| L21 | pass | pass | pass | pass |
+| L26 | no sequence | no sequence | no sequence (the tide is drawn by the water itself) | no sequence (each brazier's flame is the timer's state) |
+| L27 | pass: ladders and hatches only | pass: every door is a drawn doorway (`teleports`) | pass: stairs only | pass: the drop on 1F is drawn with a drift and a look |
+| L28 | pass: the flooded holds shimmer | pass: the rock pool shimmers | pass: the lagoon and the grotto pools shimmer and follow the tide patches | n/a (snow and ice) |
+| L29 | pass: L28 (S23, Oxyale) | pass: L26 | pass: L25, the nearest to Onrac | pass: L27 by the Waterfall |
 
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 

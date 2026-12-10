@@ -3,17 +3,17 @@
 `sites`: every world door of `assets/data/sites.yaml` is an entrance on its region's walkable land with a transition
 into its site map; it is reached in its band's mode from Cornelia (the bridge patch on: every site band starts after
 S0; on foot, plus, CS-2, the ship from Pravoka's dock to every dock of its sea when the band's first stage owns the
-ship: ELF's sites lie over the Aldi; CS-3, through the Giant's Tunnel between its two mouths, `PASSES`; CS-4, the canoe
-on rivers and lakes when the band's first stage owns it: FIRE's sites) with the site's own world elements off, unless the door lists `reachNeeds`; at least one door of each site is so reached;
-all doors of a site share one walking component with its elements on; the walking (and walk+canoe) component
-labelling of the world is the same with and without the sites' door and object cells (those cells ignored: no door
-or icon splits a component); and its spots exist with the door's entrance cell.
+ship: ELF's sites lie over the Aldi; CS-3, through the Giant's Tunnel between its two mouths, `PASSES`; CS-4, the
+canoe on rivers and lakes when the band's first stage owns it: FIRE's sites; CS-5, the airship to a `vehicle: airship`
+door with a landing near it: ORDEAL's; CS-6, from any grass landing when the band's first stage owns it: WATER's;
+both `gates_sites_air`) with the site's own world elements off, unless the door lists `reachNeeds`; at least one door
+of each site is so reached; all doors of a site share one walking component with its elements on; no door or icon cell
+splits a walking (or walk+canoe) component; its spots exist with the door's entrance cell.
 
 `sites_basins`: each site patch on the world (a `worldElements` patch), on with the canal off: the Water cells a ship
 reaches from each dock and berth equal the set with it off, minus its cells and its listed `pocket` (no dock, berth
 or lane in a pocket); the walking components change only by that site's own join (one merge, its doors on it); the
-ship lanes (`straits`) still hold.
-"""
+ship lanes (`straits`) still hold."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -23,6 +23,7 @@ import yaml
 
 from worldgen import gates
 from worldgen.geom import components, flood
+from worldgen.gates_sites_air import air_bands, air_door, air_reach
 from worldgen.gates_sites_canoe import canoe_bands, canoe_cut
 
 SITES_FILE = Path(__file__).resolve().parents[3] / "assets" / "data" / "sites.yaml"
@@ -146,18 +147,17 @@ def sites(g: np.ndarray, meta: dict, doc: dict, data: dict) -> dict:
     objs = [o for o in doc["objects"] if str(o.get("name", "")).startswith("cs")]
     cover = set().union(*(_cells_of(o) for o in objs)) if objs else set()
     blocked = walk.copy()
-    for x, y in cover:
-        blocked[y, x] = False
-    start = through(blocked, ents, [tuple(ents["cornelia"])])
-    by_ship = through(blocked, ents, [tuple(ents["cornelia"])] + ship_landfall(on, meta, blocked))
-    ships, canals = ship_bands(data), canal_bands(data)
     cut = gates.with_patches(g, meta, True, True)              # CS-3: the canal cut (S10 on)
     cut_walk = gates.walk(cut)
     for x, y in cover:
-        cut_walk[y, x] = False
+        blocked[y, x] = cut_walk[y, x] = False
+    start = through(blocked, ents, [tuple(ents["cornelia"])])
+    by_ship = through(blocked, ents, [tuple(ents["cornelia"])] + ship_landfall(on, meta, blocked))
+    ships, canals = ship_bands(data), canal_bands(data)
     by_canal = through(cut_walk, ents, [tuple(ents["cornelia"])] + ship_landfall(cut, meta, cut_walk))
-    canoes = canoe_bands(data, QUEST_FILE)                     # CS-4: walk + canoe, the canal cut (S14 on)
+    canoes, air_any = canoe_bands(data, QUEST_FILE), air_bands(data, QUEST_FILE)   # CS-4 walk + canoe (S14), CS-5 air (S17)
     by_canoe = through(canoe_cut(cut, cover), ents, [tuple(ents["cornelia"])] + ship_landfall(cut, meta, cut_walk))
+    airs, by_air = air_reach(data, QUEST_FILE, through, cut, cover, ents)   # CS-6: from any grass landing (S17 on)
     doors = 0
     for s in data["sites"]:
         world = [d for d in s["doors"] if d["kind"] == "world"]
@@ -167,8 +167,7 @@ def sites(g: np.ndarray, meta: dict, doc: dict, data: dict) -> dict:
         joined = gates.walk(el)
         for cx, cy in cover:
             joined[cy, cx] = False
-        reached = 0
-        comps = set()
+        reached, comps = 0, set()
         lab, _ = components(joined)
         for d in world:
             doors += 1
@@ -186,10 +185,12 @@ def sites(g: np.ndarray, meta: dict, doc: dict, data: dict) -> dict:
             if (doc.get("spots") or {}).get(d.get("spot"), {}).get("at") != [x, y]:
                 why.append(f"{s['id']}: spot {d.get('spot')} is not at its door {(x, y)}")
             b = s.get("band")
-            if (by_canoe if b in canoes else by_canal if b in canals else by_ship if b in ships else start)[y, x]:
+            if d.get("vehicle") == "airship":                  # CS-5: a landing within AIR_STEPS, the band's airship
+                reached += air_door(why, s["id"], d, b, b in air_any, on, walk, doc.get("spots") or {}, (x, y))
+            elif (by_air if b in airs else by_canoe if b in canoes else by_canal if b in canals else by_ship if b in ships else start)[y, x]:
                 reached += 1
             elif not d.get("reachNeeds"):
-                how = "by canoe" if b in canoes else "on foot or by ship" if b in ships else "on foot"
+                how = "by air" if b in airs else "by canoe" if b in canoes else "on foot or by ship" if b in ships else "on foot"
                 why.append(f"{s['id']}: door {d['entrance']} is not reached {how} from Cornelia")
             comps.add(int(lab[y, x]))
         if not reached:

@@ -1,6 +1,5 @@
-"""Pass CS (docs/CLASSIC_SITES_PLAN.md 6, G2): one floor of a Classic site, like `marsh_common.Floor`. It writes the
-site's common fields: the NOTE (Concept, Distinct, Topology) in the header, `encounterChance` 8 with a five-row table
-(0 on a quiet map), `canSave`, no `camp`, the `exit` (the EXIT spell's target, the site's door), the dungeon music and
+"""Pass CS (docs/CLASSIC_SITES_PLAN.md 6, G2): one floor of a Classic site, like `marsh_common.Floor`: the NOTE in the
+header, `encounterChance` 8 with a five-row table (0 when quiet), `canSave`, no `camp`, the `exit`, the dungeon music and
 the reachability roots of floors split by doors, drops or levers. Chests come from `site_loot.chest_npc`.
 
   python3 -I assets-src/tools/layouts/<region>/<script>.py && python3 -I assets-src/tools/build_map.py <map id>
@@ -19,14 +18,15 @@ from sites import site_rules as RULES
 from sites import site_walls as WALLS  # noqa: E402
 from sites.site_places_cs3 import PLACES_CS3  # noqa: E402
 from sites.site_places_cs4 import PLACES_CS4  # noqa: E402
+from sites.site_places_cs5 import HUT_CS5, PLACES_CS5  # noqa: E402  (CS-3 EARTH, CS-4 FIRE, CS-5 ORDEAL and the hut)
+from sites.site_places_cs6 import PLACES_CS6  # noqa: E402  (CS-6 WATER)
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
 # CS-1L (lesson L10): the materials of each place type (site_places.json lists what each type may use; sites.yaml
 # names every map's type; siteMaterials.test.ts). Every ground a site floor draws (- _ + % W F) has its entry.
-# CS art (2026-12-08): A1's crypt and cellar on their matched texture sets (09_crypt, 10_cellar; the user's ChatGPT
-# renders, gen/cs2_tex_cut.py): ceiling, face, floor (`-`), ground 2 (`_`: the crypt's aisle, the cellar's trodden
-# earth) and their own rubble decals (E7), replacing the AR temple materials and the barrow's borrowed decals
+# CS art (2026-12-08): A1's crypt and cellar on their matched texture sets (09_crypt, 10_cellar; gen/cs2_tex_cut.py):
+# ceiling, face, floor (`-`), ground 2 (`_`) and their own rubble decals (E7), replacing the AR temple materials
 def _set(place: str, ground2: str) -> dict:
     """A matched set's materials: `-` the floor and the ground-2 char the set's second ground (the pack's layout)."""
     m = {"floor_stone": {"from": f"cs2t_{place}_floor"}, "rubble": {"from": f"cs2t_{place}_floor"},
@@ -107,7 +107,7 @@ CAVERN = {"floor_stone": {"from": "cs2t_cavern_floor"}, "floor": {"from": "cs2t_
 PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
           "sea_cave": (CAVE, KITS), "den": (DEN, KITS), "barrow": (BARROW, KITS), "grove": (GROVE, KITS),
           "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS),
-          **{t: (m, KITS) for t, m in {**PLACES_CS3, **PLACES_CS4}.items()}}   # CS-3's five EARTH types, CS-4's five FIRE
+          **{t: (m, KITS) for t, m in {**PLACES_CS3, **PLACES_CS4, **PLACES_CS5, **PLACES_CS6}.items()}, "hut": (HUT_CS5, HOUSE_KITS)}
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 

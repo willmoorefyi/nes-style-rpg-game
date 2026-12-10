@@ -125,14 +125,16 @@ describe('C7: the form sub-entries wired on the real data', () => {
   const flat = (lines: { left: string; right?: string }[]): string =>
     lines.map((l) => `${l.left} ${l.right ?? ''}`.replace(/\s+/g, ' ').trim()).join('\n');
 
-  it('lists Chaos (Orrery) and Chaos (Horizon) right after 128 Chaos; the title total is 144 (top-level only)', () => {
+  it('lists Chaos (Orrery) and Chaos (Horizon) right after 128 Chaos; the title total counts top-level entries only', () => {
     const entries = list();
     const at = entries.findIndex((e) => e.id === 'chaos');
     expect(entries.slice(at, at + 3).map((e) => e.label)).toEqual(['128 Chaos', '128 Chaos (Orrery)', '128 Chaos (Horizon)']);
-    expect(entries).toHaveLength(146);              // pass CS: + the 16 site bosses (their own entries, 129-144)
-    expect(listedCount(entries)).toBe(144);
-    expect(titleCount(entries[at + 1], listedCount(entries), data)).toBe('128 Chaos (Orrery)  128/144');
-    expect(titleCount(entries[at + 2], listedCount(entries), data)).toBe('128 Chaos (Horizon)  128/144');
+    // pass CS: + the site bosses (their own entries); CS-6 (CS-L104): 148 top-level on `cs-6` alone
+    const total = real.filter((e) => !e.formOf).length;
+    expect(entries).toHaveLength(total + 2);
+    expect(listedCount(entries)).toBe(total);
+    expect(titleCount(entries[at + 1], listedCount(entries), data)).toBe(`128 Chaos (Orrery)  128/${total}`);
+    expect(titleCount(entries[at + 2], listedCount(entries), data)).toBe(`128 Chaos (Horizon)  128/${total}`);
     expect(entries[at + 3].label).toBe('129 Grave Warden');
   });
 

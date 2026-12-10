@@ -9,6 +9,7 @@ import type { QuestContext } from './questProofs.js';
 import type { MutElement } from './questMutateOps.js';
 import { flagsOf } from './questMutateOps.js';
 import { worldElements } from './questSites.js';
+import { siteExcuse } from './questMutateGeneric.js';
 import {
   canoeCut, cellFlagNeeds, cutOpen, docks, flagNeeds, gatesRemoved, grantsAny, itemNeeds, keeperShowIf, npcRemoved, patchOn,
   spawnNeeds, townOpensAfter, vehicleTrigger,
@@ -46,9 +47,11 @@ const PAST = ['PAST_LICH_DEFEATED', 'PAST_ASHEN_DEFEATED', 'PAST_DROWNED_DEFEATE
   'DEATH_EYE_DEFEATED'];
 const WALLS = ['W_west', 'W_isthmus', 'W_arm', 'W_south', 'W_east'];
 
+// int-cs56: a site element needing the item (CS-6's galleon plank in Onrac needs the oxyale) is not the row's story
+// gate: it is left to the generic elements, where `siteExcuse` excuses it (CS-L101), so GT-27 names the submarine only
 const item = (row: string, stage: string, what: string, it: string, next: string): GateRow => ({
-  row, stages: [stage], element: `${what}'s requiredItem: ${it}`, mutation: 'remove', find: (c) => itemNeeds(c, it),
-  expect: skip(next),
+  row, stages: [stage], element: `${what}'s requiredItem: ${it}`, mutation: 'remove',
+  find: (c) => itemNeeds(c, it).filter((e) => !siteExcuse(c.world, e)), expect: skip(next),
 });
 const grantNeeds = (ids: string[]) => (c: QuestContext, f: string): MutElement[] => flagNeeds(c, f, (e) => grantsAny(e, ids));
 

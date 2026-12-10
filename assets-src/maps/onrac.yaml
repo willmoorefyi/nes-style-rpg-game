@@ -52,7 +52,7 @@ ground: |
   mm::...................::..........:::=~~~~~:::ssm
   mm::...................::..........:::~~~~~~:::ssm
   mm::...................::..........:::~~~~~~:::ssm
-  mm::...................::..........:::~~~~~~:::ssm
+  mm::...................::..........:::~~~~~=:::ssm
   mm::::::::::::::::::::::::::::::::::::~~~~~~:::ssm
   mm::::::::::::::::::::::::::::::::::::~~~~~~:::ssm
   mmssssssssss==sssssssssssssss==sssssss~~~~~~:::ssm
@@ -69,6 +69,7 @@ ground: |
 entrances:
   gate: [23, 2]
   dry_dock: [37, 27]
+  galleon: [44, 30]
 objects:
 - type: prefab
   w: 5
@@ -398,6 +399,14 @@ objects:
   on_water: true
   collide: alpha
   waterline: 62
+- type: deco
+  parts:
+  - [cs6_diving_bell_0_0]
+  - [cs6_diving_bell_1_0]
+  x: 43
+  y: 28
+  on_water: true
+  collide: alpha
 - type: deco
   parts:
   - [onr_netrack_0_0]
@@ -1050,6 +1059,28 @@ npcs:
   - condition: WATER_CRYSTAL_LIT
     text: ['My ship''s fitting out for the south. With the sea calm, I''ll be home before the ice.']
   - text: ['Stranded. My captain won''t sail past the stacks, and I won''t swim. So here I sit, eating cod.']
+- id: onrac_diver
+  sprite: labourer
+  x: 45
+  y: 28
+  dialog:
+  - text: ['I''ve been down to the old galleon under the harbour, in the bell. Her lower decks are full of the sea.', She had two pumps when she
+        sank. Work one and the water runs into the other deck. Mind which you drain., The plank by me goes to the bell. Breathe oxyale and the
+        sea's no wall at all.]
+- id: onrac_tide_reader
+  sprite: young_woman
+  x: 27
+  y: 32
+  dialog:
+  - text: [East along the cliffs there's a lagoon in a cleft. The sea goes in and out of it fast as breathing., 'Twelve steps it''s low, twelve
+        steps it''s high, my father said. Cross the reef when it shows,', 'and if it covers, stand on the rocks and count. It always comes back.']
+- id: onrac_old_whaler
+  sprite: old_man
+  x: 30
+  y: 13
+  dialog:
+  - text: ['North in the snow is Hrimfell, the giants'' hold. A white waste lies before it that turns men round.', 'Walk cairn to cairn, the old
+        ones said. Inside, the doors are sealed with ice. Fire opens them,', but a flame burns out. Keep your fire lit and keep moving.]
 inspect:
 - x: 22
   y: 4
@@ -1059,6 +1090,9 @@ inspect:
   y: 19
   text: [A green-black bell hangs in the tower's open arch. Its bronze is crusted with barnacles that no one has scraped., 'Letters run round
       its lip in a script nobody here can read. It came up in a net, the year the city sank.']
+- x: 43
+  y: 29
+  text: ['A diving bell of riveted iron hangs on its chain over the basin, its glass port green with weed.', 'Painted on its rim: "TO THE GALLEON."']
 keyItemGates:
 - x: 38
   y: 27
@@ -1070,10 +1104,18 @@ keyItemGates:
         open it there. Bring me back the air of the deep, and she sails."']
   - text: ['The shipwright bars the gangway: "Not without air for the deep, friend. My hull holds, your lungs won''t."', '"They say the fairies
         of Gaia''s spring breathe a living air, oxyale. Bring me that and we dive."']
+- x: 43
+  y: 30
+  requiredItem: oxyale
+  permanent: false
+  message:
+  - text: ['The old diver steadies the bell''s chain: "Down there? The bell holds air for one man and an hour."', '"You''d want air of your own.
+        The fairies'' oxyale, if such a thing is real."']
 transitions:
 - {x: 23, y: 0, targetMap: overworld, targetEntrance: wat_onrac}
 - {x: 24, y: 0, targetMap: overworld, targetEntrance: wat_onrac}
 - {x: 38, y: 27, targetMap: sea-shrine-b3, targetEntrance: nave}
+- {x: 43, y: 30, targetMap: wat-galleon-1, targetEntrance: arrival}
 noWander:
 - [37, 27]
 - [38, 27]

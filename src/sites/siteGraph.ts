@@ -9,11 +9,20 @@
  * CS-1L: every state keeps the edge it was first reached by (its BFS parent and the action: a step, a lever pull or a
  * walk outside to another door), so `routeTo` gives a shortest witness route (the browser walkthrough's, L8), and
  * every way out is recorded by its transition cell (the gate check, L3).
+ *
+ * CS-5: a step onto a gust cell is pushed on (`gustFrom`); a crack cell's mark is kept in the state's progress
+ * (`~crack:x,y`, cleared on a new map like a sequence's), so a second step onto it drops the party (`crackStep`).
+ *
+ * CS-6 (M11): a map's tide and flame counters ride in the state's progress list (`#tide`, `#timer:<id>`,
+ * `fieldRulesTide.ts`), so a state is also its counters; a step reads the flags they derive before it and counts
+ * after it, a lever's timer start flag restarts its timer, and a new map (or a reload, S2') starts them afresh.
  */
 import { fieldStep, type FieldState } from '../systems/fieldRules.js';
 import { inspectOutcome, sequenceStep } from '../systems/fieldRulesSites.js';
 import { rideAt } from '../systems/fieldRulesRails.js';
 import { slideFrom } from '../systems/fieldRulesIce.js';
+import { crackStep, gustFrom } from '../systems/fieldRulesWind.js';
+import { counterStep, derivedFlags, splitProgress, startFlags, startTimers } from '../systems/fieldRulesTide.js';
 import { SITE_FLAG } from '../core/GameFlags.js';
 import type { MapData, MapTransition, SiteData } from '../types/index.js';
 
@@ -80,7 +89,14 @@ export class SiteGraph {
   constructor(private readonly input: SiteSolverInput) {}
 
   private fieldState(s: SiteState): FieldState {
-    return { flags: new Set([...this.input.flags, ...s.flags]), items: new Set(this.input.items), mode: 'walking', vehicles: [] };
+    const map = this.input.maps.get(s.map);
+    const derived = map?.tide || map?.timers ? derivedFlags(map, splitProgress(s.progress).counters, this.input.forbid) : [];
+    return { flags: new Set([...this.input.flags, ...s.flags, ...derived]), items: new Set(this.input.items), mode: 'walking', vehicles: [] };
+  }
+
+  /** CS-6 (M11): a progress list from the sequences' entries and the counters (sorted, zeros dropped). */
+  private static progressOf(seq: ReadonlyMap<string, number>, counters: ReadonlyMap<string, number>): [string, number][] {
+    return [...seq.entries(), ...counters.entries()].filter(([, v]) => v > 0).sort();
   }
 
   private withFlags(s: Pick<SiteState, 'flags'>, set: readonly string[], clear: readonly string[]): string[] {
@@ -96,11 +112,16 @@ export class SiteGraph {
     const map = this.input.maps.get(s.map)!;
     const fs = this.fieldState(s);
     const out: Next[] = [];
+    const { seq: seq0, counters } = splitProgress(s.progress);
+    const starts = startFlags(map);
     for (const [dx, dy] of DIRS) {
       const to = { x: s.x + dx, y: s.y + dy };
       const inspect = inspectOutcome(map, to, fs.flags);
       if (inspect && (inspect.setFlags.length || inspect.clearFlags.length)) {
-        out.push({ state: { ...s, flags: this.withFlags(s, inspect.setFlags, inspect.clearFlags) }, act: { kind: 'use', dx, dy } });
+        const lit = inspect.setFlags.filter((f) => starts.has(f) && !this.input.forbid?.has(f));   // CS-6: a timer lit
+        const progress = lit.length ? SiteGraph.progressOf(seq0, startTimers(map, counters, lit)) : s.progress;
+        out.push({ state: { ...s, flags: this.withFlags(s, inspect.setFlags.filter((f) => !starts.has(f)), inspect.clearFlags), progress },
+          act: { kind: 'use', dx, dy } });
       }
       const r0 = fieldStep(map, s, to, fs);
       if (!r0.ok) continue;
@@ -112,7 +133,9 @@ export class SiteGraph {
       // CS-4 (M5 ice): a step onto glare ice slides on to its stop (a transition on the way ends it there)
       const slid = r0.transition || rode || !map.slick?.length ? null
         : slideFrom(map, s, to, { ...fs, flags: new Set([...this.input.flags, ...flags]) });
-      const moved = rode ?? slid;
+      const pushed = r0.transition || rode || slid || !map.gusts?.length ? null
+        : gustFrom(map, to, { ...fs, flags: new Set([...this.input.flags, ...flags]) });
+      const moved = rode ?? slid ?? pushed;
       const end = moved ? moved.cells[moved.cells.length - 1] : to;
       const r = moved ? { ...r0, transition: moved.transition, encounter: undefined } : r0;
       if (rode) this.reached.add(`line:${rode.line.id}`);
@@ -137,9 +160,18 @@ export class SiteGraph {
         this.reached.add(`boss:${r.encounter.flag}`);
         flags = this.withFlags({ flags }, [r.encounter.flag], []);
       }
-      const seq = sequenceStep(map, new Map(s.progress), to, new Set([...this.input.flags, ...flags]));
+      const crack = moved || !map.cracks?.length ? null
+        : crackStep(map, to, new Set(s.progress.filter(([k]) => k.startsWith('~crack:')).map(([k]) => k)));
+      if (crack?.fall) {                                     // CS-5 (M9): the marked nest floor gives way
+        const a = arrival(this.input.maps, { x: to.x, y: to.y, targetMap: crack.fall.map, targetEntrance: crack.fall.entrance });
+        if (a) out.push({ state: { ...a, flags, progress: [] }, act: step });
+        continue;
+      }
+      const marks: [string, number][] = crack ? [...crack.marked].filter((k) => !s.progress.some(([p]) => p === k)).map((k) => [k, 1]) : [];
+      const seq = sequenceStep(map, new Map([...seq0, ...marks]), to, new Set([...this.input.flags, ...flags]));
       flags = this.withFlags({ flags }, seq.setFlags, []);
-      out.push({ state: { map: s.map, x: end.x, y: end.y, flags, progress: [...seq.progress.entries()].filter(([, v]) => v > 0).sort() }, act: step });
+      const counted = map.tide || map.timers ? counterStep(map, counters) : counters;   // CS-6: one step counted
+      out.push({ state: { map: s.map, x: end.x, y: end.y, flags, progress: SiteGraph.progressOf(seq.progress, counted) }, act: step });
     }
     return out;
   }

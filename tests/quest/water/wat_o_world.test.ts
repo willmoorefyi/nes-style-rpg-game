@@ -46,6 +46,8 @@ const canoe = (c: string): boolean => c === 'r' || c === '≈';
 const DIRS: XY[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const doors = new Set(src.transitions.map((t) => key([t.x, t.y])));
 const E = (name: string): XY => src.entrances[name];
+/** Pass CS-6: the Classic sites' world doors on WATER's land. */
+const SITE_DOORS = ['wat_oasis', 'wat_lagoon', 'wat_hrimfell'];
 const raster = src.regions.water.raster;
 const inRaster = ([x, y]: XY): boolean => raster.some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
 
@@ -113,8 +115,8 @@ describe('NW-R WATER: the anchors, the landings and no dock', () => {
     // only the north's (NW-RINT: since NW-R ORDEAL parted the Citadel's crescent from Onrac, WATER's component
     // may hold WATER's entrances alone)
     expect([...new Set(on)].every((p) => ['ord', 'wat', 'wnd'].includes(p)) && on.includes('wat')).toBe(true);
-    const mine = Object.entries(src.entrances).filter(([, c]) => continent.has(key(c))).map(([e]) => e).sort();
-    expect(mine).toEqual(['wat_caravan', 'wat_onrac', 'wat_waterfall']);
+    const mine = Object.entries(src.entrances).filter(([e, c]) => continent.has(key(c)) && !SITE_DOORS.includes(e)).map(([e]) => e).sort();
+    expect(mine).toEqual(['wat_caravan', 'wat_onrac', 'wat_waterfall']);   // + pass CS-6's site doors (SITE_DOORS)
   });
 });
 
@@ -188,7 +190,11 @@ describe('NW-R WATER: R-waterfall and the cave behind the falls (4.1; NW-4 ledge
 });
 
 describe('NW-R WATER: the doors, icons, inspect cells and sea-stacks', () => {
-  const mine = src.transitions.filter((t) => continent.has(key([t.x, t.y])));
+  // pass CS-6: the Classic sites' world doors (their own maps `wat-*`, their look cells beside them) are checked by
+  // tests/data/siteWorld.test.ts and tests/sites/; this block keeps to NW-R's three
+  const siteDoor = (c: readonly [number, number]) => SITE_DOORS.some((e) => src.entrances[e]
+    && Math.max(Math.abs(c[0] - src.entrances[e][0]), Math.abs(c[1] - src.entrances[e][1])) <= 2);
+  const mine = src.transitions.filter((t) => continent.has(key([t.x, t.y])) && !t.targetMap.startsWith('wat-'));
 
   it('the doors lead to Onrac, the waterfall cave and the caravan camp, each one step north of its entrance', () => {
     expect(mine.map((t) => `${t.targetMap}:${t.targetEntrance}`).sort())
@@ -212,8 +218,9 @@ describe('NW-R WATER: the doors, icons, inspect cells and sea-stacks', () => {
   });
 
   it('the cairn stands on the bank of R-waterfall and the post by the camp, each with a walkable neighbour', () => {
-    expect(src.inspect.filter((i) => continent.has(key([i.x, i.y])))).toHaveLength(2);
-    for (const i of src.inspect.filter((q) => continent.has(key([q.x, q.y])))) {
+    const nwr = src.inspect.filter((i) => continent.has(key([i.x, i.y])) && !siteDoor([i.x, i.y]));
+    expect(nwr).toHaveLength(2);
+    for (const i of nwr) {
       expect(DIRS.some(([dx, dy]) => walkable(at([i.x + dx, i.y + dy])) && !doors.has(key([i.x + dx, i.y + dy])))).toBe(true);
     }
     const cairn = src.inspect.find((i) => i.text[0].startsWith('A cairn'))!;

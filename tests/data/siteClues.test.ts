@@ -58,7 +58,7 @@ function clueErrors(r: Pick<SiteRepo, 'sites' | 'quest' | 'map'>, site: SiteData
   return out;
 }
 
-/** The cell of the first mechanic on the walkthrough route: a lever pulled, a plate stepped on, a drop taken, glare ice. */
+/** The cell of the first mechanic on the walkthrough route: a lever pulled, a plate stepped on, a drop taken, glare ice, a tide ford. */
 function firstMechanic(site: SiteData): { map: string; x: number; y: number } | null {
   const input = solverInput(repo, site);
   if (typeof input === 'string') throw new Error(input);
@@ -73,6 +73,12 @@ function firstMechanic(site: SiteData): { map: string; x: number; y: number } | 
       if ((m.sequences ?? []).some((s) => s.cells.some(([x, y]) => x === cell.x && y === cell.y))) return { map: at.map, ...cell };
       // CS-4 (M5): the first step onto glare ice
       if ((m.slick ?? []).some(([x0, y0, x1, y1]) => cell.x >= x0 && cell.x <= x1 && cell.y >= y0 && cell.y <= y1)) return { map: at.map, ...cell };
+      // CS-5 (M5, M9): the first step into a gust, the first step onto a crack cell
+      if ((m.gusts ?? []).some((g) => g.rects.some(([x0, y0, x1, y1]) => cell.x >= x0 && cell.x <= x1 && cell.y >= y0 && cell.y <= y1))) return { map: at.map, ...cell };
+      if ((m.cracks ?? []).some((k) => k.cells.some(([x, y]) => x === cell.x && y === cell.y))) return { map: at.map, ...cell };
+      // CS-6 (M11): the first step onto a cell the tide floods (a ford)
+      const tide = m.tide?.highFlag;
+      if (tide && (m.patches ?? []).some((p) => p.flag === tide && p.cells.some(([x, y]) => x === cell.x && y === cell.y))) return { map: at.map, ...cell };
       const t = m.transitions.find((x) => x.x === cell.x && x.y === cell.y);
       if (t && input.maps.has(t.targetMap) && !stairAt(at.map, cell.x, cell.y)) return { map: at.map, ...cell };
     }
@@ -94,6 +100,7 @@ describe('L5: clues outside the site, a hint by the first mechanic', () => {
     });
 
     it(`${site.id}: a hint stands by the first mechanic on its route`, () => {
+      if (!site.boss) return;            // CS-5 (cs18, the Hermit's Hut): a quiet room, no boss, no mechanic (CS-L77)
       const m = firstMechanic(site);
       expect(m, 'a mechanic on the route').not.toBeNull();
       const map: MapData = compiled(m!.map);

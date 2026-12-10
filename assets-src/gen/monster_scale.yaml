@@ -148,6 +148,9 @@ keelmaw: {scale: 2.4, tex: 2.4, smooth: [despur]}            # 1.2x the sand wor
 mistfang: {scale: 2.95, tex: 2.95, smooth: [despur]}         # 1.18x the weretiger's 2.5: 204 px over its two 180 px werewolves
 cinderheart: {scale: 3.25, tex: 3.25, smooth: [despur], crop: true}   # msr-fix L26: on the hand-fixed fire gigas (cropped 123 x 134) 3.4 / 3.3 do not fit one page, 3.25 does: 1.08x the fire gigas's 3; crop: its 128-px cells at 3.5 fit 16 a page, not its 17 frames (CS-L69); int-msr L25: the redrawn fire gigas's 19 frames (cropped 143 x 117) fit one page at 3.4, not 3.45 / 3.5, so 1.13x the fire gigas's 3
 rime_wyrm: {scale: 2.4, tex: 2.4, smooth: [despur]}   # 1.2x the wyrm's 2 (CS-L69: not the white dragon, whose 238-px sheet fits 15 frames a page at 2.4, not 17): 235 px over its 155 px winter wolves
+# CS-5 (the ORDEAL sites; the self-approved design sheets 2026-12-09)
+tempest: {scale: 3, tex: 3, smooth: [despur]}   # CS-L78: the air elemental's own 3 (k 1.0): 276 px, 1.73x its two 160 px gargoyles. No hi-res scale over 3 fits its 17 frames on one 2048 page (162-px cells, the union box the whole width; cropped or not, 3.05-3.5 leave 15 a page at most), so the boss keeps its base's size and reads above its escorts by them alone
+old_talon: {scale: 2.85, tex: 2.85, smooth: [despur]}   # 1.43x the wyvern's 2: 271 px, 1.12x its two 242 px manticores (CS-2 ruling: 10 % over the tallest escort)
 # MSR (docs/MONSTER_REGEN_PLAN.md P8): every redrawn sheet gets despur + edges at tex = scale.
 goblin: {scale: 2, tex: 2, smooth: [despur, edges]}
 garland: {scale: 2, tex: 1, smooth: [despur]}   # A4 fallback: 24 frames at tex 2 need more than one 2048 page (20 fit)
@@ -199,3 +202,7 @@ soldier: {scale: 2, tex: 2, smooth: [despur, edges]}
 drowned_sovereign: {scale: 2, tex: 1, smooth: [despur]}   # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)
 death_eye: {scale: 2, tex: 1, smooth: [despur]}   # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)
 warmech: {scale: 2, tex: 1, smooth: [despur]}   # pass MSR: A4's fallback (despur at tex 1), the full boss key set does not fit one 2048 hi-res page (a sheet never spans pages)
+wreck_naga: {scale: 2.4, tex: 2.4, smooth: [despur]}   # pass CS-6: 1.2x the water naga's 2 (247 px over its 132 px sahagin)
+mirage_sphinx: {scale: 2.9, tex: 2.9, smooth: [despur]}   # pass CS-6: 1.16x the sphinx's 2.5 (278 px over its 130 px cobras; at 2.95 its 17 frames of 378 px fit 16 a page, CS-L103)
+tide_king: {scale: 2.95, tex: 2.95, smooth: [despur]}   # pass CS-6: 1.18x the sahagin prince's 2.5 (192 px over its 130 px sahagin chiefs)
+jarl_hrimgar: {scale: 2.9, tex: 2.9, smooth: [despur]}   # pass CS-6: 1.16x the ogre chief's 2.5 (302 px over its 152 px winter wolves; CS-L103: not the ice gigas, whose 19 frames do not fit one page at 3.45)

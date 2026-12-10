@@ -12,6 +12,14 @@
  *
  * CS-4: M5's glare ice (`fieldRulesIce.slideFrom`): a step from `from` that ends on a slick cell slides the hero on,
  * as a ride without a cart (input held, the facing pose); a transition on the way is taken at the slide's end.
+ *
+ * CS-5: M5's gusts (`fieldRulesWind.gustFrom`) push the hero on the same way, rolling one battle at the push's end
+ * (`encounterFilter`); M9's cracks mark a nest cell on the first step (its display flag) and drop the party on the
+ * second (the marks clear on a new map).
+ *
+ * CS-6: M11's step counters (`fieldRulesTide.ts`): the tide and the flame timers of the map, in memory, reset on every
+ * map load (D-CS6); a lever's timer `startFlag` restarts its timer and never reaches the game's flags (so it is never
+ * saved); the derived flags join `has` and, through `fieldDerived`, `fieldStateOf`.
  */
 import type { Container } from 'pixi.js';
 import type { GameFlags } from '../../core/GameFlags.js';
@@ -22,8 +30,11 @@ import { hazardAt } from '../../systems/fieldRules.js';
 import { inspectOutcome, sequenceStep, type SequenceProgress } from '../../systems/fieldRulesSites.js';
 import { blinkFlags, rideAt, rideAxis } from '../../systems/fieldRulesRails.js';
 import { slideFrom } from '../../systems/fieldRulesIce.js';
+import { crackFlagNames, crackStep, gustFrom } from '../../systems/fieldRulesWind.js';
 import { FieldDark } from './FieldDark.js';
 import { FieldRide } from './FieldRide.js';
+import { counterStep, derivedFlags, startFlags, startTimers } from '../../systems/fieldRulesTide.js';
+import { setDerivedSource } from './fieldDerived.js';
 
 /** The flags as a plain set (the pure rules take sets). */
 function flagSet(flags: GameFlags): Set<string> {
@@ -50,10 +61,14 @@ export class FieldSites {
   readonly dark = new FieldDark();
   /** CS-3: the riding cart. */
   readonly cart = new FieldRide();
-  private ride: { transition?: MapTransition; cart: boolean; axis: 'ew' | 'ns'; line?: MapConveyor } | null = null;
+  private ride: { transition?: MapTransition; cart: boolean; axis: 'ew' | 'ns'; line?: MapConveyor; end?: { x: number; y: number } } | null = null;
+  /** CS-5 (M9): the crack cells marked on this map (`crackKey`). */
+  private marked = new Set<string>();
   private derived = new Set<string>();
   private derivedAt = -Infinity;
   private glared = new Set<string>();
+  /** CS-6 (M11): the map's tide and timer counters (in memory, per map). */
+  private counters = new Map<string, number>();
   private readonly now: () => number;
 
   constructor(private readonly flags: () => GameFlags, private readonly deps: FieldSitesDeps = {}) {
@@ -67,10 +82,14 @@ export class FieldSites {
     this.ride = null;
     this.glared = new Set();
     this.derivedAt = -Infinity;
+    this.counters = new Map();
     const flags = this.flags();
+    setDerivedSource(flags, map?.tide || map?.timers?.length ? () => this.stepFlags() : null);
     for (const s of map?.sequences ?? []) {                 // L26: an unsolved walk's lit stones go dark with its progress
       if (!flags.has(s.flag)) for (const f of s.stepFlags ?? []) flags.delete(f);
     }
+    this.marked = new Set();
+    for (const f of map ? crackFlagNames(map) : []) flags.delete(f);   // CS-5: the nest's marks are in memory only
     this.dark.setMap(map, world);
     this.cart.setMap(world, (map?.conveyors ?? []).some((c) => c.ride === 'cart'));
   }
@@ -78,15 +97,31 @@ export class FieldSites {
   /** CS-3 (D-CS17): the flag view of the patches and the collision: the game's flags plus the blinks' derived ones. */
   has(flag: string): boolean {
     if (this.flags().has(flag)) return true;
+    if (this.map && (this.map.tide || this.map.timers) && this.stepFlags().has(flag)) return true;   // CS-6: M11
     if (!this.map?.blinks?.length) return false;
     const t = this.now();
     if (t - this.derivedAt >= 16 || t < this.derivedAt) { this.derived = blinkFlags(this.map, t); this.derivedAt = t; }
     return this.derived.has(flag);
   }
 
+  /** CS-6 (M11): the flags the map's step counters derive now (the tide's, the lit flames'). */
+  stepFlags(): Set<string> {
+    return this.map ? derivedFlags(this.map, this.counters) : new Set();
+  }
+
+  /** The game's flags and the derived ones (what the site rules read). */
+  private allFlags(): Set<string> {
+    return new Set([...flagSet(this.flags()), ...this.stepFlags()]);
+  }
+
+  /** The step counters (tests, the walkthrough probe). */
+  get stepCounters(): ReadonlyMap<string, number> {
+    return this.counters;
+  }
+
   /** Each field frame: the dark follows the hero's cell and the light flag; the cart follows a riding hero. */
   update(x: number, y: number): void {
-    if (this.dark.visible) this.dark.update(x, y, flagSet(this.flags()));
+    if (this.dark.visible) this.dark.update(x, y, this.allFlags());
     const p = this.deps.player?.();
     if (this.ride?.cart && p?.riding) {
       const to = p.targetTile;
@@ -96,6 +131,7 @@ export class FieldSites {
   }
 
   clear(): void {
+    setDerivedSource(this.flags(), null);
     this.dark.clear();
     this.cart.clear();
     this.map = null;
@@ -106,10 +142,12 @@ export class FieldSites {
   inspect(x: number, y: number): string[] | null {
     if (!this.map) return null;
     const flags = this.flags();
-    const out = inspectOutcome(this.map, { x, y }, flagSet(flags));
+    const out = inspectOutcome(this.map, { x, y }, this.allFlags());
     if (!out) return null;
+    const starts = startFlags(this.map);                          // CS-6: a timer's start flag lights it, unsaved
+    this.counters = startTimers(this.map, this.counters, out.setFlags);
     for (const f of out.clearFlags) flags.delete(f);
-    for (const f of out.setFlags) flags.set(f);
+    for (const f of out.setFlags) if (!starts.has(f)) flags.set(f);
     return out.lines;
   }
 
@@ -119,6 +157,7 @@ export class FieldSites {
     if (!this.map) return [];
     const flags = this.flags();
     const lines: string[] = [];
+    if (this.map.tide || this.map.timers) this.counters = counterStep(this.map, this.counters);   // CS-6: M11
     if (this.map.sequences?.length) {
       const r = sequenceStep(this.map, this.progress, { x, y }, flagSet(flags));
       this.progress = r.progress;
@@ -145,8 +184,31 @@ export class FieldSites {
     if (slide && p) {
       this.ride = { transition: slide.transition, cart: false, axis: rideAxis({ x, y }, slide.cells[0]) };
       p.ride(slide.cells, 'slide', true);
+      return lines;
+    }
+    const state = { flags: flagSet(flags), items: new Set<string>(), mode: 'walking' as const, vehicles: [] };
+    const push = this.map.gusts?.length ? gustFrom(this.map, { x, y }, state) : null;
+    if (push && p) {                                         // CS-5 (M5): the wind carries the hero on
+      this.ride = { transition: push.transition, cart: false, axis: rideAxis({ x, y }, push.cells[0]), end: push.cells[push.cells.length - 1] };
+      p.ride(push.cells, 'slide', true);
+      return lines;
+    }
+    const crack = this.map.cracks?.length ? crackStep(this.map, { x, y }, this.marked) : null;
+    if (crack) {                                             // CS-5 (M9): the nest creaks, then gives way
+      this.marked = crack.marked;
+      for (const f of crack.showFlags) flags.set(f);
+      lines.push(...crack.lines);
+      if (crack.fall) this.deps.transition?.({ x, y, targetMap: crack.fall.map, targetEntrance: crack.fall.entrance });
     }
     return lines;
+  }
+
+  /** CS-5: the encounter step filter: during a gust's push only its end cell rolls (once), else `base`. */
+  encounterFilter(base: (x: number, y: number) => boolean): (x: number, y: number) => boolean {
+    return (x, y) => {
+      const end = this.ride?.end;
+      return end ? end.x === x && end.y === y : base(x, y);
+    };
   }
 
   /** At the end of a step: true when it was a ride's last cell (the scene skips its own step rules; a ride's

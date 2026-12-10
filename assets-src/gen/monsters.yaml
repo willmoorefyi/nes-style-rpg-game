@@ -900,6 +900,10 @@
   face: its grey ogre face with small angry eyes and tusks under the horned helm is readable
   extra_negative: a club, a loincloth only, tan skin, a shield
   seeds: [1234, 1235, 1236]
+  variants:
+    # Jarl Hrimgar (150, pass CS-6 site boss; CS-L103: on the Ogre Chief, the Ice Gigas's 19 frames cannot be cut to one page at 3.45): the grey hide and iron to frost blue
+    - id: jarl_hrimgar
+      map: {"#4a5252": "#314a52", "#6b7373": "#4a637b", "#7b7b84": "#52738c", "#949494": "#63849c", "#a5a59c": "#6b94ad", "#c6bdb5": "#84adce"}
 - id: lizard
   # "Lizard" (016): solid hide, frequent critical hits
   size: small
@@ -1436,6 +1440,10 @@
   face: its stern human face under the striped headdress is readable
   extra_negative: a lion face, a mane, a beard, horns, a third wing, a rider, rearing up
   seeds: [1234]
+  variants:
+    # Mirage Sphinx (148, pass CS-6 site boss): the sandstone body to a pale mirage violet
+    - id: mirage_sphinx
+      map: {"#7b4a31": "#6b527b", "#9c6b42": "#846b9c", "#b57b4a": "#9c7bb5", "#c68c5a": "#ad8cc6", "#dea56b": "#c69cde"}
 - id: ankheg
   # "Ankheg" (050): an armoured burrowing centipede, venom
   size: large
@@ -1976,6 +1984,11 @@
   face: its horned reptile head with yellow eyes is readable
   extra_negative: front legs, four legs, a rider, fire breath, a third wing, feathers, rearing up
   seeds: [1235, 1234]   # 1234 (ROSTER_LOG R201): drawn as a four-legged dragon, no stinger barb, the tail hidden in the hurt
+  variants:
+    # Old Talon (146, pass CS-5 site boss, the Roc's Eyrie): the old wyvern that took the roc's nest; the green hide to weathered bronze-brown
+    - id: old_talon
+      # int-cs56: re-derived on the msr-fix wyvern (46f8b425: its greens redrawn); each new green takes the bronze-brown of the old green nearest it, #212921 one step darker, #395239 a step between
+      map: {"#212921": "#312921", "#314231": "#4a4231", "#395239": "#5a4a39", "#425a42": "#634a39", "#52734a": "#735a42", "#638452": "#84634a", "#7b945a": "#947352", "#949c6b": "#a57b5a", "#a5b57b": "#ad8c6b"}
 - id: wyrm
   # "Wyrm" (079): a wingless serpentine drake
   size: large
@@ -2281,6 +2294,10 @@
   face: its regal fish face with gold eyes under the pearl circlet is readable
   extra_negative: a trident, a spear, a shield, armour plates, a cloth cape, a crown, a third blade, an anglerfish lure, magenta, pink fins
   seeds: [1234, 1235, 1236]   # approved R226 (best of 3, R229). 1235 (R227, + "the fin cape hangs close behind the body in every cell (never flying out behind it)", "a cape flying out behind"): pink slash smears; 1236 (R228, + the attack "with both short coral blades held crossed in front of its chest ... no slash trail, curved streak, smear or motion arc", "slash trails"): the hurt's blade sliced. Fins sea-green, not purple: bright violet is keyed out with the magenta background (ROSTER_LOG R222)
+  variants:
+    # Tide King (149, pass CS-6 site boss): the blue scales and robe to coral red
+    - id: tide_king
+      map: {"#212139": "#392118", "#31426b": "#732921", "#5a5a9c": "#a5524a", "#848cad": "#b5847b"}
 - id: white_shark
   # "White Shark" (094): a great white shark, scarred, broader and paler than the shark. Swimmer wording per the
   # orchestrator ruling after R277 (no "fierce / teeth / bloody", the mouth slightly open). Attempt 3 follows the
@@ -2450,6 +2467,10 @@
   face: its blue-scaled face with fin ears and gold eyes is readable
   extra_negative: legs, a second trident, a shield, snake hair, a hood headdress, green scales, wings
   seeds: [1234]
+  variants:
+    # Wreck Naga (147, pass CS-6 site boss): the blue scales to drowned verdigris
+    - id: wreck_naga
+      map: {"#314a7b": "#397352", "#39638c": "#428463", "#5a7b94": "#5a8c73", "#427bad": "#4a9c73", "#739cad": "#739c8c", "#4a94bd": "#52ad84", "#8cb5c6": "#8cb59c"}
 # ── pass R, batch D (docs/ROSTER_PLAN.md 3.2, records 103-123; bosses warmech and death_eye are G2). Batch B/C lessons
 # built in from the start (ROSTER_LOG batch B/C status): the whole figure in the middle of its own cell with empty
 # space on both sides (the cutter splits the raw at fixed thirds), props held upright or close to the body, reaching
@@ -2680,6 +2701,10 @@
   face: a stern face formed from the wind itself (two hollow eyes and a frowning mouth), no skin
   extra_negative: skin, legs, a body, water, fire, separate rocks flying, loose streaks, lightning, a ground cloud, dust
   seeds: [1234]
+  variants:
+    # Tempest (145, pass CS-5 site boss, the Stormspire): the storm the callers raised and could not put down; the pale teal wind to storm-cloud indigo, the top bands to pale lightning blue
+    - id: tempest
+      map: {"#526363": "#39395a", "#638484": "#39427b", "#739494": "#4a528c", "#84a5a5": "#525a94", "#94b5ad": "#636ba5", "#a5bdb5": "#737bad", "#adc6bd": "#7b84b5", "#b5cec6": "#848cbd", "#c6d6ce": "#adcee7", "#ceded6": "#b5d6ef", "#d6e7de": "#bddef7"}
 - id: spirit_naga
   # "Spirit Naga" (111): a naga sorceress with a cobra-hood headdress and a jewelled staff (large)
   size: large

@@ -6,6 +6,8 @@
  */
 import { ValidationError } from './schemaValidation.js';
 import { validateRailFields, waterPatches } from './schemaValidationRails.js';
+import { validateWindFields } from './schemaValidationWind.js';
+import { validateTideFields } from './schemaValidationTide.js';
 import { SITE_FLAG } from './GameFlags.js';
 import { SITE_INSPECT_FIELDS, SITE_MAP_FIELDS, SITE_NPC_FIELDS } from '../types/sites.js';
 import type { SiteBand, SiteData, SiteDoor, SiteMap, SitesData } from '../types/sites.js';
@@ -88,6 +90,8 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
   if (data.dark !== undefined) darkField(object('MapData.dark', data.dark), width, height);
   if (data.water !== undefined) waterField(object('MapData.water', data.water), width, height);
   validateRailFields(data, width, height);                  // CS-3: rails, blinks, mist
+  validateWindFields(data, width, height);                  // CS-5: gusts, cracks
+  validateTideFields(data);                                 // CS-6: the tide and the flames
   (Array.isArray(data.npcs) ? data.npcs : []).forEach((n: unknown, i) => {
     const o = object(`MapData.npcs[${i}]`, n);
     if (o.chestGold === undefined) return;
@@ -139,6 +143,7 @@ function door(path: string, v: unknown): SiteDoor {
   }
   if (o.spot !== undefined && typeof o.spot !== 'string') throw new ValidationError(`${path}.spot: expected string`);
   strings(`${path}.reachNeeds`, o.reachNeeds ?? []);
+  if (o.vehicle !== undefined && o.vehicle !== 'airship') throw new ValidationError(`${path}.vehicle: expected airship`);
   return o as unknown as SiteDoor;
 }
 
@@ -149,7 +154,9 @@ function site(path: string, v: unknown, nums: Set<number>): SiteData {
     throw new ValidationError(`${path}.number: expected the id's unique number`);
   }
   nums.add(o.number);
-  for (const k of ['name', 'region', 'band', 'boss']) if (typeof o[k] !== 'string') throw new ValidationError(`${path}.${k}: expected string`);
+  for (const k of ['name', 'region', 'band']) if (typeof o[k] !== 'string') throw new ValidationError(`${path}.${k}: expected string`);
+  // CS-5 (CS-L77): a site may have no boss (the Hermit's Hut, D-CS10); its route then ends at its last chest
+  if (o.boss !== undefined && typeof o.boss !== 'string') throw new ValidationError(`${path}.boss: expected string`);
   if (!Array.isArray(o.maps) || o.maps.length === 0) throw new ValidationError(`${path}.maps: expected a list`);
   o.maps.forEach((m: unknown, j) => {
     const mo = object(`${path}.maps[${j}]`, m);

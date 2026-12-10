@@ -1,0 +1,387 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "cs5t_eyrie_rubble_a_0_0",
+   "cs5t_eyrie_rubble_b_0_0",
+   "cs5t_eyrie_rubble_c_0_0",
+   "cs5t_eyrie_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "cs5t_storm_rubble_a_0_0",
+   "cs5t_storm_rubble_b_0_0",
+   "cs5t_storm_rubble_c_0_0",
+   "cs5t_storm_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "cs5t_eyrie_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "cs5t_eyrie_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "cs5t_eyrie_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "cs5t_eyrie_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "cs5t_eyrie_water": [
+   768,
+   48,
+   192,
+   192
+  ],
+  "cs5t_storm_ceiling": [
+   0,
+   288,
+   192,
+   192
+  ],
+  "cs5t_storm_face": [
+   192,
+   288,
+   192,
+   96
+  ],
+  "cs5t_storm_floor": [
+   384,
+   288,
+   192,
+   192
+  ],
+  "cs5t_storm_ground2": [
+   576,
+   288,
+   192,
+   192
+  ],
+  "cs5t_storm_water": [
+   768,
+   288,
+   192,
+   192
+  ]
+ },
+ "note": "CS-5: the ORDEAL sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per place type; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cs5-tex-eyrie": {
+   "checks": {
+    "ceiling0_face0": 4.274,
+    "ceiling191_face0": 4.596,
+    "courses_corr": 0.854,
+    "face7_face56": 1.849,
+    "face_ceiling_shared": 15,
+    "floor_ground2_dluma": 4.08
+   },
+   "date": "2026-12-09",
+   "file": "cs5-tex-eyrie.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 1.62,
+     "band_y": 14.66,
+     "colours": 16,
+     "despeckled": 225,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.463,
+      "overlap": 24
+     },
+     "seam_x": 0.81,
+     "seam_y": 1.227
+    },
+    "face": {
+     "band_x": 20.48,
+     "colours": 16,
+     "despeckled": 67,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.795
+    },
+    "floor": {
+     "band_x": 2.6,
+     "band_y": 5.6,
+     "colours": 16,
+     "despeckled": 366,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 1.27,
+      "overlap": 0
+     },
+     "seam_x": 1.003,
+     "seam_y": 1.27
+    },
+    "ground2": {
+     "band_x": 5.68,
+     "band_y": 14.9,
+     "colours": 16,
+     "despeckled": 121,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 1.702,
+      "overlap": 24
+     },
+     "seam_x": 1.224,
+     "seam_y": 1.138
+    },
+    "rubble_a": {
+     "despeckled": 1,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 3,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 4.15,
+     "band_y": 1.76,
+     "colours": 13,
+     "despeckled": 112,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.744,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.779,
+      "overlap": 24
+     },
+     "seam_x": 0.327,
+     "seam_y": 0.946
+    }
+   },
+   "place": "eyrie",
+   "scale": 1.0,
+   "sha256": "582c61ea76e8d4024708340fe210ce98cb169f1bf8b76441960377f2c8b33660",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "cs5-tex-storm": {
+   "checks": {
+    "ceiling0_face0": 2.395,
+    "ceiling191_face0": 2.527,
+    "courses_corr": 0.992,
+    "face7_face56": 2.739,
+    "face_ceiling_shared": 13,
+    "floor_ground2_dluma": 8.76
+   },
+   "date": "2026-12-09",
+   "file": "cs5-tex-storm.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 7.57,
+     "band_y": 11.11,
+     "colours": 16,
+     "despeckled": 229,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.074,
+     "seam_y": 1.072
+    },
+    "face": {
+     "band_x": 8.13,
+     "colours": 16,
+     "despeckled": 31,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.167
+    },
+    "floor": {
+     "band_x": 3.28,
+     "band_y": 1.59,
+     "colours": 16,
+     "despeckled": 233,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 1.093,
+     "seam_y": 0.782
+    },
+    "ground2": {
+     "band_x": 7.71,
+     "band_y": 4.11,
+     "colours": 16,
+     "despeckled": 150,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.458,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.285,
+      "overlap": 0
+     },
+     "seam_x": 1.13,
+     "seam_y": 1.285
+    },
+    "rubble_a": {
+     "despeckled": 3,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 4,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 8.21,
+     "band_y": 2.6,
+     "colours": 16,
+     "despeckled": 162,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.565,
+      "overlap": 24
+     },
+     "seam_x": 1.435,
+     "seam_y": 0.978
+    }
+   },
+   "place": "storm",
+   "scale": 1.0,
+   "sha256": "7181921e1423adae0e4ee0cd9898d1a891c2d73a6a390c322025ef38a58974c0",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cs5_textures",
+ "source": "gen/user_art/cs5tex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

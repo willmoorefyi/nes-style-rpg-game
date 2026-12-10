@@ -1,0 +1,980 @@
+# CS-6 art pack (docs/CLASSIC_SITES_PLAN.md 9.5): the user's ChatGPT renders; gen/cs6_art_cut.py
+date: '2026-12-09'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/cs6_art_pack
+sheets:
+  cs6-galleon-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: pump_wheel_a
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: pump_wheel_a
+      piece: pump_wheel_b
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: sea_cock_open
+    - box:
+      - 744
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      pair_of: sea_cock_open
+      piece: sea_cock_shut
+    - box:
+      - 980
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: pump_plate
+    - box:
+      - 36
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 6
+      piece: hull_breach
+    - box:
+      - 472
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 7
+      piece: bulkhead_jammed
+    - box:
+      - 908
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 8
+      piece: ship_lantern
+    file: cs6-galleon-pairs-d25a2bfc486c.png
+    guide_px_per_native_px: 4.1667
+    job: cs6-galleon-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: f5782bf6644106f28111b4d1318384c5547639aa6028493a33a915ecbdb94ac4
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - bulkhead_jammed
+    - hull_breach
+    - pump_plate
+    - pump_wheel_a
+    - pump_wheel_b
+    - sea_cock_open
+    - sea_cock_shut
+    - ship_lantern
+  cs6-galleon-pairs-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: pump_wheel_a
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: pump_wheel_a
+      piece: pump_wheel_b
+    file: cs6-galleon-pairs-fix1-663d6e868c73.png
+    guide_px_per_native_px: 4.1667
+    job: cs6-galleon-pairs-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 7868df71889feaa598ea4f34068589d9c3729a5f0f739bf593bb0d80716a8805
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - pump_wheel_a
+    - pump_wheel_b
+  cs6-galleon-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 1
+      piece: figurehead
+    - box:
+      - 472
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: ship_wheel
+    - box:
+      - 708
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: ship_anchor
+    - box:
+      - 944
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: kelp_curtain
+    - box:
+      - 36
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 5
+      piece: gun_carriage
+    - box:
+      - 472
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 6
+      piece: captains_desk
+    - box:
+      - 908
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: drowned_sailor
+    - box:
+      - 36
+      - 708
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 8
+      piece: coral_growth
+    - box:
+      - 272
+      - 708
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 9
+      piece: cargo_barrels
+    - box:
+      - 508
+      - 708
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 10
+      piece: hammocks_wet
+    file: cs6-galleon-props-d172eede4dee.png
+    guide_px_per_native_px: 4.1667
+    job: cs6-galleon-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: d321785d7534723e740a146b53f34665daf85d983f391a5cbb2236225d6d15fd
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - captains_desk
+    - cargo_barrels
+    - coral_growth
+    - drowned_sailor
+    - figurehead
+    - gun_carriage
+    - hammocks_wet
+    - kelp_curtain
+    - ship_anchor
+    - ship_wheel
+  cs6-hrimfell-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: brazier_cold
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: brazier_cold
+      piece: brazier_lit
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: ice_seal
+    - box:
+      - 744
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      piece: ice_seal_wide
+    - box:
+      - 1180
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: cairn_guide
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: runestone
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 7
+      piece: cairn_fallen
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 8
+      piece: snow_drift
+    file: cs6-hrimfell-pairs-ea1eafe3e1c7.png
+    guide_px_per_native_px: 4.1667
+    job: cs6-hrimfell-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 94502bee999ad4a2d738f760d7026b08370fa1e2b289db62d8c29b8630cab82e
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - brazier_cold
+    - brazier_lit
+    - cairn_fallen
+    - cairn_guide
+    - ice_seal
+    - ice_seal_wide
+    - runestone
+    - snow_drift
+  cs6-hrimfell-pairs-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      pair_of: ice_seal
+      piece: ice_seal_melted
+    - box:
+      - 272
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      pair_of: ice_seal_wide
+      piece: ice_seal_wide_melted
+    file: cs6-hrimfell-pairs-fix1-3a752cb0758a.png
+    guide_px_per_native_px: 4.1667
+    job: cs6-hrimfell-pairs-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 18a643353c5267762e607b99f6c61ef4eed7c0307fb17339da912d2512fab70d
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - ice_seal_melted
+    - ice_seal_wide_melted
+  cs6-hrimfell-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 528
+      - 352
+      cells:
+      - 3
+      - 2
+      kind: standing
+      n: 1
+      piece: giant_throne
+    - box:
+      - 600
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      piece: giant_weapons
+    - box:
+      - 988
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: frozen_banner
+    - box:
+      - 36
+      - 424
+      - 528
+      - 352
+      cells:
+      - 3
+      - 2
+      kind: lying
+      n: 4
+      piece: barrow_bier
+    - box:
+      - 600
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: ice_pillar_carved
+    - box:
+      - 812
+      - 424
+      - 528
+      - 176
+      cells:
+      - 3
+      - 1
+      kind: lying
+      n: 6
+      piece: long_table
+    - box:
+      - 36
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: giant_skull
+    - box:
+      - 424
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 8
+      piece: mead_barrels
+    - box:
+      - 636
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: bear_pelt
+    file: cs6-hrimfell-props-0bf74afa1cad.png
+    guide_px_per_native_px: 3.6667
+    job: cs6-hrimfell-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 8c7c42a89f53a5ddbdd72af8ef1faa4238cc6386c5f0a151431187ae85291044
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - barrow_bier
+    - bear_pelt
+    - frozen_banner
+    - giant_skull
+    - giant_throne
+    - giant_weapons
+    - ice_pillar_carved
+    - long_table
+    - mead_barrels
+  cs6-icons:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 1
+      piece: oasis_ruin
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 2
+      piece: lagoon_cleft
+    - box:
+      - 908
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 3
+      piece: hrimfell_cairn
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: diving_bell
+    file: cs6-icons-419520541b0f.png
+    guide_px_per_native_px: 4.1667
+    job: cs6-icons
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 54cd3ca7844c6d64c5cb4252eacc59d1e33624275fdf091475aba70e42151775
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - diving_bell
+    - hrimfell_cairn
+    - lagoon_cleft
+    - oasis_ruin
+  cs6-lagoon:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: tide_post
+    - box:
+      - 248
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: sahagin_idol
+    - box:
+      - 460
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: net_rack
+    - box:
+      - 848
+      - 36
+      - 528
+      - 352
+      cells:
+      - 3
+      - 2
+      kind: standing
+      n: 4
+      piece: pearl_altar
+    - box:
+      - 36
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: coral_pillar
+    - box:
+      - 248
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 6
+      piece: rock_pool
+    - box:
+      - 460
+      - 424
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: beached_skiff
+    - box:
+      - 848
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 8
+      piece: shell_heap
+    - box:
+      - 1060
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 9
+      piece: giant_clam
+    - box:
+      - 1272
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 10
+      piece: kelp_rocks
+    file: cs6-lagoon-b25d891eef69.png
+    guide_px_per_native_px: 3.6667
+    job: cs6-lagoon
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 649b4f3ec0bcf3b6760e950af8a9ed2eaaf19176d4cb7fcaf80ce73ceffc1dcb
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - beached_skiff
+    - coral_pillar
+    - giant_clam
+    - kelp_rocks
+    - net_rack
+    - pearl_altar
+    - rock_pool
+    - sahagin_idol
+    - shell_heap
+    - tide_post
+  cs6-oasis-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 1
+      piece: windlass_down
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 2
+      pair_of: windlass_down
+      piece: windlass_up
+    - box:
+      - 908
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: mirage_door
+    - box:
+      - 1144
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      pair_of: mirage_door
+      piece: mirage_gone
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      piece: true_door_hidden
+    - box:
+      - 272
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 6
+      pair_of: true_door_hidden
+      piece: true_door_open
+    - box:
+      - 508
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 7
+      piece: sun_shutter_shut
+    - box:
+      - 744
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 8
+      pair_of: sun_shutter_shut
+      piece: sun_shutter_open
+    file: cs6-oasis-pairs-065953957869.png
+    guide_px_per_native_px: 4.1667
+    job: cs6-oasis-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: ea7bb3f39d841240688978a6670ff56b1c59387173ae0a7483b1c335df81d99e
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - mirage_door
+    - mirage_gone
+    - sun_shutter_open
+    - sun_shutter_shut
+    - true_door_hidden
+    - true_door_open
+    - windlass_down
+    - windlass_up
+  cs6-oasis-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 368
+      - 552
+      cells:
+      - 2
+      - 3
+      kind: standing
+      n: 1
+      piece: date_palm
+    - box:
+      - 440
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: broken_obelisk
+    - box:
+      - 660
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: sphinx_statue
+    - box:
+      - 1064
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: lying
+      n: 4
+      piece: sarcophagus
+    - box:
+      - 1284
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      piece: scroll_niche
+    - box:
+      - 36
+      - 624
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 6
+      piece: canopic_urns
+    - box:
+      - 256
+      - 624
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: caravan_bones
+    - box:
+      - 660
+      - 624
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: sundial
+    - box:
+      - 880
+      - 624
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: fallen_column
+    file: cs6-oasis-props-8c3fb7269086.png
+    guide_px_per_native_px: 3.8333
+    job: cs6-oasis-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 4f87d9a8d8790b16e282e929a20a44f84fdaa5bf5f40b4f8eaa010bea229ba15
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - broken_obelisk
+    - canopic_urns
+    - caravan_bones
+    - date_palm
+    - fallen_column
+    - sarcophagus
+    - scroll_niche
+    - sphinx_statue
+    - sundial
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

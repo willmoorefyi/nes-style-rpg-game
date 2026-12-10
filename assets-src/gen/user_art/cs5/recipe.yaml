@@ -1,0 +1,638 @@
+# CS-5 art pack (docs/CLASSIC_SITES_PLAN.md 9.5): the user's ChatGPT renders; gen/cs5_art_cut.py
+date: '2026-12-09'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/cs5_art_pack
+sheets:
+  cs5-eyrie-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: root_ladder
+    - box:
+      - 272
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 2
+      piece: stick_heap
+    - box:
+      - 708
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: warning_post
+    - box:
+      - 944
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: druid_cairn
+    - box:
+      - 36
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 5
+      piece: nest_crack
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      pair_of: nest_crack
+      piece: nest_split
+    file: cs5-eyrie-pairs-c8e0426b2da2.png
+    guide_px_per_native_px: 4.1667
+    job: cs5-eyrie-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: e059fc6f27cf9981ac2efe60d682f653fce8131d19ed1e47ee1c64d094329b03
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - druid_cairn
+    - nest_crack
+    - nest_split
+    - root_ladder
+    - stick_heap
+    - warning_post
+  cs5-eyrie-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 600
+      - 400
+      cells:
+      - 3
+      - 2
+      kind: lying
+      n: 1
+      piece: great_nest_rim
+    - box:
+      - 672
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 2
+      piece: perch_branch
+    - box:
+      - 1108
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 3
+      piece: egg_clutch
+    - box:
+      - 36
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 4
+      piece: roc_feather
+    - box:
+      - 472
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 5
+      piece: bone_pile
+    - box:
+      - 708
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 6
+      piece: wyvern_skull
+    - box:
+      - 36
+      - 708
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: beastmaster_remains
+    - box:
+      - 472
+      - 708
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: moss_rock
+    file: cs5-eyrie-props-535206def10c.png
+    guide_px_per_native_px: 4.1667
+    job: cs5-eyrie-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: cea38ed03c20bd0aca7d4901ed6810ead7b1c3f15c983e1fe3190226d65d77a4
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - beastmaster_remains
+    - bone_pile
+    - egg_clutch
+    - great_nest_rim
+    - moss_rock
+    - perch_branch
+    - roc_feather
+    - wyvern_skull
+  cs5-hut:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 1
+      piece: hut_hearth
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 2
+      piece: rib_arch
+    - box:
+      - 908
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: rod_rack
+    - box:
+      - 1144
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: ninja_shrine
+    - box:
+      - 36
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 5
+      piece: net_wall
+    - box:
+      - 472
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 6
+      piece: fish_barrel
+    - box:
+      - 708
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: scroll_desk
+    - box:
+      - 36
+      - 708
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 8
+      piece: drying_line
+    - box:
+      - 472
+      - 708
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: sail_hammock
+    file: cs5-hut-0f79513d0b20.png
+    guide_px_per_native_px: 4.1667
+    job: cs5-hut
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 92ce6e6c86be3ba6d7f00fe315d277d1a6bbdaff46ca7992ce781f66d7a5e4ee
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - drying_line
+    - fish_barrel
+    - hut_hearth
+    - net_wall
+    - ninja_shrine
+    - rib_arch
+    - rod_rack
+    - sail_hammock
+    - scroll_desk
+  cs5-icons:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 600
+      cells:
+      - 2
+      - 3
+      kind: icon
+      n: 1
+      piece: stormspire
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 2
+      piece: roc_eyrie
+    file: cs5-icons-d0e80604206d.png
+    guide_px_per_native_px: 4.1667
+    job: cs5-icons
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: cfc57918ba32ace64c1d561c568b0d7af0e599051c453d01af073f5f2abff789
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - roc_eyrie
+    - stormspire
+  cs5-storm-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: louvre_open
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      pair_of: louvre_open
+      piece: louvre_shut
+    - box:
+      - 908
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: wheel_open
+    - box:
+      - 1144
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      pair_of: wheel_open
+      piece: wheel_shut
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: callers_tablet
+    - box:
+      - 272
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: wind_bells
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 7
+      piece: gust_east
+    - box:
+      - 744
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 8
+      piece: gust_south
+    file: cs5-storm-pairs-3cb3cd25363f.png
+    guide_px_per_native_px: 4.1667
+    job: cs5-storm-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 31551648237ee67ba203b2b5e95e9407065518cc9866f7953bdb2eca87153fe5
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - callers_tablet
+    - gust_east
+    - gust_south
+    - louvre_open
+    - louvre_shut
+    - wheel_open
+    - wheel_shut
+    - wind_bells
+  cs5-storm-pairs-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: wheel_open
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: wheel_open
+      piece: wheel_shut
+    file: cs5-storm-pairs-fix1-87eb32dad501.png
+    guide_px_per_native_px: 4.1667
+    job: cs5-storm-pairs-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: a24aaed88df0573d03efe6b72448e86fefd415c07dd1b18da94a99535e56738c
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - wheel_open
+    - wheel_shut
+  cs5-storm-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 432
+      - 432
+      cells:
+      - 3
+      - 3
+      kind: floor
+      n: 1
+      piece: summoning_circle
+    - box:
+      - 504
+      - 36
+      - 432
+      - 288
+      cells:
+      - 3
+      - 2
+      kind: standing
+      n: 2
+      piece: storm_altar
+    - box:
+      - 972
+      - 36
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: lightning_rod
+    - box:
+      - 1152
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 4
+      piece: glider_wreck
+    - box:
+      - 36
+      - 504
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: weathervane
+    - box:
+      - 216
+      - 504
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: storm_banner
+    - box:
+      - 396
+      - 504
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: cracked_column
+    - box:
+      - 576
+      - 504
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 8
+      piece: wind_harp
+    - box:
+      - 756
+      - 504
+      - 288
+      - 144
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: summoner_remains
+    - box:
+      - 1080
+      - 504
+      - 144
+      - 144
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 10
+      piece: feather_nest
+    file: cs5-storm-props-fdc85fb15078.png
+    guide_px_per_native_px: 3.0
+    job: cs5-storm-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 5105e6c7245743e50bdeaaa6d89316d51e0035945a070695bf67aa79bdd27d60
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - cracked_column
+    - feather_nest
+    - glider_wreck
+    - lightning_rod
+    - storm_altar
+    - storm_banner
+    - summoner_remains
+    - summoning_circle
+    - weathervane
+    - wind_harp
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

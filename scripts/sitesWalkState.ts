@@ -78,12 +78,21 @@ export function propChanged(before: Frame, after: Frame, p: StateProp): boolean 
     const a = cellPixels(before, c), b = cellPixels(after, c);
     if (!a || !b || a.length !== b.length) continue;
     seen++;
-    let diff = 0;
-    for (let i = 0; i < a.length; i += 3) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24) diff++;
-    if (diff / (a.length / 3) > 0.01) return true;
+    if (differs(a, b)) return true;
   }
   return seen ? false : null;
 }
+
+/** Whether two cuts of a cell differ (over 1 % of its px by more than 24 in r + g + b). */
+function differs(a: number[], b: number[]): boolean {
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 3) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24) diff++;
+  return diff / (a.length / 3) > 0.01;
+}
+
+/** CS-5: a display prop drawn on the floor the hero stands on (a marked crack is lit under his feet) is checked once
+ *  he is off it, against its cell as last seen uncovered before the flag was set. */
+interface Pending { flag: string; map: string; cells: { c: Cell; ref: number[] }[] }
 
 /**
  * The walk's tally: before each route step, a frame; after it, each prop of every flag the step set compared. The flags
@@ -105,17 +114,48 @@ export class StateDiff {
     this.held = new Set(start);
   }
 
+  private pending: Pending[] = [];
+  private readonly clear = new Map<string, number[]>();   // CS-5: a display prop's cell, as last seen uncovered
+
+  private note(f: Frame): void {
+    const hero = heroCells(f);
+    for (const [flag, ps] of this.props) {
+      if (!this.display.has(flag) || this.held.has(flag)) continue;
+      for (const p of ps) for (const c of p.cells) {
+        const px = p.map === f.map && !hero.has(`${c[0]},${c[1]}`) ? cellPixels(f, c) : null;
+        if (px) this.clear.set(`${p.map}:${c[0]},${c[1]}`, px);
+      }
+    }
+  }
+
+  private settle(after: Frame, shown: string[]): void {
+    const hero = heroCells(after);
+    this.pending = this.pending.filter((q) => {
+      if (q.map !== after.map) { this.unseen.push(`${q.flag} (left ${q.map} before it was seen)`); return false; }
+      const now = q.cells.map(({ c, ref }) => ({ ref, px: hero.has(`${c[0]},${c[1]}`) ? null : cellPixels(after, c) }));
+      if (now.every((n) => !n.px)) return true;               // still under the hero, or off the screen: wait
+      if (now.some((n) => n.px && n.px.length === n.ref.length && differs(n.ref, n.px))) { this.stepsLit++; shown.push(q.flag); }
+      else this.same.push(`${q.flag}: no prop of the step lit on the screen`);
+      return false;
+    });
+  }
+
+  /** Display flags still waiting for the hero to step off their props (reported at the end as failures). */
+  get waiting(): string[] { return this.pending.map((q) => `${q.flag}: never seen once the hero stepped off it`); }
+
   async play(page: Page, flagsAfter: readonly string[], step: () => Promise<void>): Promise<string[]> {
     const before = await frame(page);
+    this.note(before);
     await step();
     await until(page, () => false, 400);                        // the patch overlays follow the flags each frame
     const game = await page.evaluate<string[]>('Object.keys(window.__game.gameFlags.getAll())');
     const now = new Set([...flagsAfter, ...game]);
     const sets = [...now].filter((f) => !this.held.has(f) && this.props.has(f));
     this.held = now;
-    if (!sets.length) return [];
+    if (!sets.length && !this.pending.length) return [];
     const shown: string[] = [];
     const after = await frame(page);
+    this.settle(after, shown);
     for (const f of sets) {
       let lit = 0;
       for (const p of this.props.get(f)!) {
@@ -124,7 +164,14 @@ export class StateDiff {
         if (c === true) { this.changed++; lit++; } else if (c === null) this.unseen.push(tag); else this.same.push(tag);
       }
       if (this.display.has(f)) {
-        if (lit) { this.stepsLit++; shown.push(f); } else this.same.push(`${f}: no prop of the step lit on the screen`);
+        const hero = heroCells(after);
+        const under = this.props.get(f)!.filter((p) => p.map === after.map && p.cells.every((c) => hero.has(`${c[0]},${c[1]}`)));
+        const refs = under.flatMap((p) => p.cells.flatMap((c) => {
+          const ref = this.clear.get(`${p.map}:${c[0]},${c[1]}`);
+          return ref ? [{ c, ref }] : [];
+        }));
+        if (lit) { this.stepsLit++; shown.push(f); } else if (refs.length) this.pending.push({ flag: f, map: after.map, cells: refs });
+        else this.same.push(`${f}: no prop of the step lit on the screen`);
       }
     }
     for (const f of [...this.held]) if (!game.includes(f) && this.display.has(f)) this.held.delete(f);   // a reset

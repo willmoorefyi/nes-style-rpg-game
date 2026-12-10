@@ -526,6 +526,14 @@ def test_monster_anim() -> None:
     from gen import cs4_art_cut as CS4
     for why in CS4.selftest() or [None]:
         check(why is None, f"cs4_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
+    print("CS-5 pack import (the CS-4 cutter's rule; the gust decals mirrored)")
+    from gen import cs5_art_cut as CS5
+    for why in CS5.selftest() or [None]:
+        check(why is None, f"cs5_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
+    print("CS-6 pack import (the WATER sites' renders: blobs to boxes, pairs realigned to their OFF)")
+    from gen import cs6_art_cut as CS6
+    for why in CS6.selftest() or [None]:
+        check(why is None, f"cs6_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
     print("titan band (FW-T: 300 cell / feet 292, fail-closed cut, probe, approve, titan page group)")
     from gen import selftest_titan as STi
     STi.run_titan(check)

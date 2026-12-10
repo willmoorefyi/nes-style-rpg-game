@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { GEAR } from './ff1Tables.js';
+import { siteBossNumbers } from '../helpers/siteBossNums.js';
 
 interface Row { game?: string | string[]; pending?: string; shared?: string; reason?: string }
 interface GearRow extends Row { ff1: string; nes: string; slot: string }
@@ -28,7 +29,8 @@ const ENEMIES = read<Array<{ id: string; num?: number; formOf?: string; baseEnem
 const NON_FF1_ENEMIES = ['chaos_orrery', 'chaos_horizon', 'chaos_horizon_core'];
 /** Pass CS's site bosses (D-CS8), numbered after FF1's 128 (user ruling 2026-12-06; by build order since CS-4, CS-L68). */
 const SITE_BOSSES = ['grave_warden', 'fever_wight', 'deserter_mate', 'grey_alpha', 'barrow_king', 'moon_sentinel', 'broodmother',
-  'gloam_gaoler', 'deep_delver', 'plague_magus', 'stonegaze', 'gravemaw', 'keelmaw', 'mistfang', 'cinderheart', 'rime_wyrm'];
+  'gloam_gaoler', 'deep_delver', 'plague_magus', 'stonegaze', 'gravemaw', 'keelmaw', 'mistfang', 'cinderheart', 'rime_wyrm', 'tempest', 'old_talon',
+  'wreck_naga', 'mirage_sphinx', 'tide_king', 'jarl_hrimgar'];
 const MUSIC = (JSON.parse(readFileSync('assets/data/audio-manifest.json', 'utf-8')) as { music: Record<string, string> }).music;
 
 /** The tranches whose FF1 content may still be missing; each tranche removes its id (CG-11: none). */
@@ -88,7 +90,8 @@ describe('CG-0: every piece of NES FF1 content exists in the game', () => {
   }));
   it('every enemy without an FF1 number is a listed non-FF1 record: a boss form (formOf) or a site boss (baseEnemy, 129 on) of an FF1 enemy', () => {
     expect(ENEMIES.filter((e) => e.num === undefined).map((e) => e.id).sort()).toEqual([...NON_FF1_ENEMIES].sort());
-    expect(ENEMIES.filter((e) => (e.num ?? 0) > 128).map((e) => [e.id, e.num])).toEqual(SITE_BOSSES.map((id, i) => [id, 129 + i]));
+    expect(ENEMIES.filter((e) => (e.num ?? 0) > 128).map((e) => [e.id, e.num])).toEqual(
+      SITE_BOSSES.map((id, i) => [id, siteBossNumbers(SITE_BOSSES.length, new Set(ENEMIES.map((e) => e.num ?? 0)))[i]]));
     for (const e of ENEMIES.filter((x) => x.baseEnemy)) {
       expect(SITE_BOSSES, e.id).toContain(e.id);
       expect(ENEMIES.find((x) => x.id === e.baseEnemy)?.num, e.id).toBeLessThanOrEqual(128);

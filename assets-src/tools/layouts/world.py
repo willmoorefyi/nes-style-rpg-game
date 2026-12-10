@@ -72,6 +72,7 @@ def build(preset: S.Preset = S.PRESET, seed: int = S.SEED):
     people = {(n["x"], n["y"]) for n in rc["npcs"]}
     sp, sp_err = spots.resolve(g, b.spots, b.sites, docks, blocked, SRC.covered(objs) | people)
     sp.update({k: {"at": list(c), "kind": "land"} for m in CSW for k, c in getattr(m, "LATE_SPOTS", {}).items()})  # CS-3
+    sp.update({k: {"at": list(c), "kind": "landing"} for m in CSW for k, c in getattr(m, "LATE_LANDINGS", {}).items()})  # CS-5
     doc = SRC.document(g, meta, trans, objs, insp, sp, rc)
     doc["patches"] += [p for m in CSW for p in m.patches()]   # pass CS-1: the causeway and the lit tower
     doc["ambient"] = [*(doc.get("ambient") or []), *(a for m in CSW for a in m.ambient())]

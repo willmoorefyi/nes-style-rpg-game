@@ -3,12 +3,14 @@
  * `sites_basins` lines on the compiled world, through the field rules. Every world door is on walkable land with its
  * spot; the doors without `reachNeeds` are reached from Cornelia with the bridge built and every site flag off (on
  * foot; CS-2: for a band that owns the ship, also by sea from Pravoka's dock to every dock of its water, then on foot;
- * CS-4: for a band that owns the canoe, on foot and by canoe),
+ * CS-4: for a band that owns the canoe, on foot and by canoe; CS-5: an airship door, by a grass landing within 12 steps;
+ * CS-6, CS-L100: for a band that owns the airship, on foot and by canoe from every grass cell, where it may set down),
  * at least one per site; with the site's own flags on all its doors share one walking component; and the beacon
  * causeway (the only site element so far) leaves every ship-reachable Water cell but its own reachable.
  */
 import { describe, expect, it } from 'vitest';
 import { canEnter, type FieldState } from '../../src/systems/fieldRules.js';
+import { airshipTerrainLands } from '../../src/systems/fieldRulesVehicles.js';
 import { stepTo } from '../../src/systems/worldWrap.js';
 import type { FieldMode, MapData } from '../../src/types/index.js';
 import { compiled, SITES } from '../helpers/sitesRepo.js';
@@ -67,6 +69,29 @@ function through(from: [number, number][], st: FieldState, canoe = false): Set<n
 const CANAL_BANDS = new Set(['B4', 'B5', 'B6', 'B7']);   // every band after S10 starts with the canal cut
 const SHIP_BANDS = new Set(['B2', 'B3', 'B4', 'B5', 'B6', 'B7']);   // every band after B1 starts with the ship (S2)
 const CANOE_BANDS = new Set(['B5', 'B6', 'B7']);   // CS-4 (gates_sites_canoe.canoe_bands): every band after S14 has the canoe
+/** CS-5 (gates_sites_air): a door with `vehicle: airship` is reached by a grass landing spot within 12 steps of it on
+ *  foot (its band owns the airship: B5 on, S17). */
+const AIR_STEPS = 12;
+function landingNear(door: [number, number], st: FieldState): boolean {
+  const landings = new Set(Object.values(W.spots ?? {}).filter((s) => s.kind === 'landing').map((s) => key(s.at as [number, number])));
+  let ring = [key(door)];
+  const seen = new Set(ring);
+  for (let d = 0; d <= AIR_STEPS; d++) {
+    if (ring.some((k) => landings.has(k))) return true;
+    const next: number[] = [];
+    for (const k of ring) {
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const n = stepTo(W, { x: k % W.width, y: Math.floor(k / W.width) }, dx, dy);
+        if (!n || !canEnter(W, n, 'walking', st)) continue;
+        const nk = key([n.x, n.y]);
+        if (!seen.has(nk)) { seen.add(nk); next.push(nk); }
+      }
+    }
+    ring = next;
+  }
+  return false;
+}
+const AIR_BANDS = new Set(['B6', 'B7']);   // CS-6 (gates_sites_air.air_bands): every band after S17 has the airship
 
 describe('the sites on the world (sites)', () => {
   const walked = through([at('cornelia')], state(BASE));
@@ -75,15 +100,23 @@ describe('the sites on the world (sites)', () => {
   const cut = [...BASE, 'BIKKE_DEFEATED', 'CANAL_OPEN'];
   const canal = through([at('cornelia'), ...landfall(cut)], state(cut));
   const canoe = through([at('cornelia'), ...landfall(cut)], { ...state([...cut, 'CANOE_GIVEN']), items: new Set(['canoe']) }, true);
+  // CS-6: the airship sets down on any grass cell it can walk from (the canal cut, the canoe owned)
+  const canoeState = { ...state([...cut, 'CANOE_GIVEN']), items: new Set(['canoe']) };
+  const grass = (W.collision ?? []).flatMap((t, i): [number, number][] => {
+    const c = { x: i % W.width, y: Math.floor(i / W.width) };
+    return airshipTerrainLands(t) && canEnter(W, c, 'walking', canoeState) ? [[c.x, c.y]] : [];
+  });
+  const air = through([at('cornelia'), ...grass], canoeState, true);
   for (const s of SITES.sites) {
     const doors = s.doors.filter((d) => d.kind === 'world');
     if (!doors.length) continue;
-    const off = CANOE_BANDS.has(s.band) ? canoe : CANAL_BANDS.has(s.band) ? canal : SHIP_BANDS.has(s.band) ? sailed : walked;
+    const off = AIR_BANDS.has(s.band) ? air : CANOE_BANDS.has(s.band) ? canoe : CANAL_BANDS.has(s.band) ? canal : SHIP_BANDS.has(s.band) ? sailed : walked;
     it(`${s.id}: doors on walkable land with their spots, reached in its band's mode, one component with its flags on`, () => {
       for (const d of doors) {
         expect(canEnter(W, { x: at(d.entrance)[0], y: at(d.entrance)[1] }, 'walking', state(BASE))).toBe(true);
         expect(W.spots![d.spot!].at).toEqual(at(d.entrance));
-        expect(off.has(key(at(d.entrance))), `${d.entrance} with the site flags off`).toBe(!(d.reachNeeds ?? []).length);
+        const reached = d.vehicle === 'airship' ? landingNear(at(d.entrance), state(BASE)) : off.has(key(at(d.entrance)));
+        expect(reached, `${d.entrance} with the site flags off`).toBe(!(d.reachNeeds ?? []).length);
       }
       const flags = [...BASE, ...(s.worldElements ?? []).map((e) => e.flag)];
       const comp = reach([at(doors[0].entrance)], state(flags));

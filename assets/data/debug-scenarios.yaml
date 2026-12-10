@@ -5298,3 +5298,265 @@
   items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
   gold: 3000
   enemies: []
+# CS-5 (the ORDEAL sites 16-18; docs/CLASSIC_SITES_PLAN.md 9.6): the two boss fights at the boss level, then the field
+# starts: each site's door with no site flag set and the airship parked on its landing, the mechanics and the bosses
+- id: cs_16_fight
+  name: CS-5 site 16 - the Tempest and two gargoyles (battle, L25)
+  party: &cs5_l25_party
+    - { class: warrior, name: WAR, level: 25, equipment: [ice_brand, mythril_armor, ice_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 25, equipment: [dragon_sword, gold_armlet, buckler, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 25, equipment: [mythril_hammer, silver_armlet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 25, equipment: [power_staff, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [tempest, gargoyle, gargoyle]
+  background: assets/backgrounds/tower_of_babel.webp
+- id: cs_17_fight
+  name: CS-5 site 17 - Old Talon and two manticores (battle, L25)
+  party: *cs5_l25_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [old_talon, manticore, manticore]
+  background: assets/backgrounds/cave.webp
+- id: cs_16_stormspire
+  name: "CS-5 site 16 - the Stormspire (the sea stack north-east of Cardia; the airship on its meadow)"
+  mode: field
+  map: overworld
+  spot: ord_s_stormspire
+  vehicles:
+    - { type: airship, map: overworld, at: ord_s_stormspire_airship }
+  flags: *w_s18_flags
+  party: *cs5_l25_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs0_gust
+  name: "CS-5 M5 - a gust (the Stormspire 1F's west passage blows you back into the hall until wheel A shuts it)"
+  mode: field
+  map: ord-stormspire-1
+  spawn: [13, 20]
+  facing: left
+  flags: *w_s18_flags
+  party: *cs5_l25_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_16_boss
+  name: "CS-5 site 16 - before the Tempest (the Storm Crown's north hall, above the lane)"
+  mode: field
+  map: ord-stormspire-4
+  spawn: [17, 10]
+  facing: down
+  flags: *w_s18_flags
+  party: *cs5_l25_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_17_eyrie
+  name: "CS-5 site 17 - the Roc's Eyrie (the cave mouth on the spine's south face; the airship on the heath)"
+  mode: field
+  map: overworld
+  spot: ord_s_eyrie
+  vehicles:
+    - { type: airship, map: overworld, at: ord_s_eyrie_airship }
+  flags: *w_s18_flags
+  party: *cs5_l25_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs0_crack
+  name: "CS-5 M9 - a cracking nest floor (the Eyrie B1's nest; step on the split twice and you fall to B2)"
+  mode: field
+  map: ord-roc-eyrie-b1
+  spawn: [18, 11]
+  facing: up
+  flags: *w_s18_flags
+  party: *cs5_l25_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_17_boss
+  name: "CS-5 site 17 - before Old Talon (the fallen roost, at the den's mouth)"
+  mode: field
+  map: ord-roc-eyrie-b2
+  spawn: [9, 8]
+  facing: left
+  flags: *w_s18_flags
+  party: *cs5_l25_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_18_hermit
+  name: "CS-5 site 18 - the Hermit's Hut (the hermit's islet off Cardia; the airship on its grass)"
+  mode: field
+  map: overworld
+  spot: ord_s_hermit
+  vehicles:
+    - { type: airship, map: overworld, at: ord_s_hermit_airship }
+  flags: *w_s18_flags
+  party: *cs5_l25_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+# CS-6 (the WATER wave, sites 19, 20, 21, 26; band B6): the boss fights at each boss's level, the mechanics' previews
+# (M11 tide and flame timer), the sites' doors with no site flag set, and each boss's door with its levers set
+- id: cs_19_fight
+  name: CS-6 site 19 - the Wreck Naga and two sahagin (battle, L28)
+  party: &cs6_l28_party
+    - { class: warrior, name: WAR, level: 28, equipment: [ice_brand, opal_armlet, ice_shield, mythril_helm, pro_ring], spells: [] }
+    - { class: thief, name: THF, level: 28, equipment: [dragon_sword, gold_armlet, buckler, cap, pro_ring], spells: [] }
+    - { class: white_mage, name: WHM, level: 28, equipment: [mythril_hammer, gold_armlet, cap, pro_ring], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 28, equipment: [power_staff, gold_armlet, cap, pro_ring], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [wreck_naga, sahagin, sahagin]
+  background: assets/backgrounds/water_temple.webp
+- id: cs_20_fight
+  name: CS-6 site 20 - the Mirage Sphinx and two cobras (battle, L26)
+  party: &cs6_l26_party
+    - { class: warrior, name: WAR, level: 26, equipment: [ice_brand, opal_armlet, ice_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 26, equipment: [dragon_sword, gold_armlet, buckler, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 26, equipment: [mythril_hammer, silver_armlet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 26, equipment: [power_staff, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [mirage_sphinx, cobra, cobra]
+  background: assets/backgrounds/desert.webp
+- id: cs_21_fight
+  name: CS-6 site 21 - the Tide King and two sahagin chiefs (battle, L25)
+  party: &cs6_l25_party
+    - { class: warrior, name: WAR, level: 25, equipment: [ice_brand, opal_armlet, ice_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 25, equipment: [dragon_sword, gold_armlet, buckler, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 25, equipment: [mythril_hammer, silver_armlet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 25, equipment: [power_staff, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [tide_king, sahagin_chief, sahagin_chief]
+  background: assets/backgrounds/shoreline.webp
+- id: cs_26_fight
+  name: CS-6 site 26 - Jarl Hrimgar and two winter wolves (battle, L27)
+  party: &cs6_l27_party
+    - { class: warrior, name: WAR, level: 27, equipment: [ice_brand, opal_armlet, ice_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: thief, name: THF, level: 27, equipment: [dragon_sword, gold_armlet, buckler, cap, gloves], spells: [] }
+    - { class: white_mage, name: WHM, level: 27, equipment: [mythril_hammer, silver_armlet, cap, gloves], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 27, equipment: [power_staff, silver_armlet, cap, gloves], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [jarl_hrimgar, winter_wolf, winter_wolf]
+  background: assets/backgrounds/ice_cave.webp
+- id: cs0_tide
+  name: "CS-6 M11 - the lagoon tide (on the beach below ford A; twelve steps low, twelve high)"
+  mode: field
+  map: wat-lagoon
+  spawn: [25, 30]
+  facing: up
+  flags: &cs6_flags [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, FIRE_CRYSTAL_LIT, EVIL_EYE_DEFEATED, AIRSHIP_RAISED, ORDEALS_GUARD_DEFEATED, CLASS_UPGRADED, CUBE_GIVEN, FAIRY_FREED]
+  party: *cs6_l25_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs0_flame
+  name: "CS-6 M11 - the flame timer (Hrimfell hall, beside brazier 1 below the first ice seal)"
+  mode: field
+  map: wat-hrimfell-2
+  spawn: [27, 42]
+  facing: left
+  flags: *cs6_flags
+  party: *cs6_l27_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_19_galleon
+  name: "CS-6 site 19 - the Drowned Galleon (Onrac's diving-bell plank, oxyale in hand)"
+  mode: field
+  map: onrac
+  entrance: galleon
+  facing: left
+  flags: *cs6_flags
+  party: *cs6_l28_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_20_oasis
+  name: "CS-6 site 20 - the Lost Oasis (the ruin in the western sands)"
+  mode: field
+  map: overworld
+  spot: wat_s_oasis
+  fieldMode: walking
+  vehicles:
+    - { type: airship, map: overworld, at: wat_s_onrac_airship }
+  flags: *cs6_flags
+  party: *cs6_l26_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_21_lagoon
+  name: "CS-6 site 21 - the Tidewrack Lagoon (the cleft in the cliffs east of Onrac)"
+  mode: field
+  map: overworld
+  spot: wat_s_lagoon
+  fieldMode: walking
+  vehicles:
+    - { type: airship, map: overworld, at: wat_s_onrac_airship }
+  flags: *cs6_flags
+  party: *cs6_l25_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_26_hrimfell
+  name: "CS-6 site 26 - Hrimfell (the cairn on the northern snows)"
+  mode: field
+  map: overworld
+  spot: wat_s_hrimfell
+  fieldMode: walking
+  vehicles:
+    - { type: airship, map: overworld, at: wat_s_waterfall_airship }
+  flags: *cs6_flags
+  party: *cs6_l27_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_19_boss
+  name: "CS-6 site 19 - before the Wreck Naga (the hold, both pumps run dry)"
+  mode: field
+  map: wat-galleon-4
+  spawn: [19, 24]
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, FIRE_CRYSTAL_LIT, EVIL_EYE_DEFEATED, AIRSHIP_RAISED, ORDEALS_GUARD_DEFEATED, CLASS_UPGRADED, CUBE_GIVEN, FAIRY_FREED, CS19_PUMP_A, CS19_PUMP_B]
+  party: *cs6_l28_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_20_boss
+  name: "CS-6 site 20 - before the Mirage Sphinx (the vault, the mirage lifted and the sun door open)"
+  mode: field
+  map: wat-lost-oasis-vault
+  spawn: [20, 18]
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, FIRE_CRYSTAL_LIT, EVIL_EYE_DEFEATED, AIRSHIP_RAISED, ORDEALS_GUARD_DEFEATED, CLASS_UPGRADED, CUBE_GIVEN, FAIRY_FREED, CS20_MIRAGE, CS20_SHUTTER]
+  party: *cs6_l26_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_21_boss
+  name: "CS-6 site 21 - before the Tide King (the pearl shrine causeway)"
+  mode: field
+  map: wat-lagoon-shrine
+  spawn: [19, 15]
+  facing: up
+  flags: *cs6_flags
+  party: *cs6_l25_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_26_boss
+  name: "CS-6 site 26 - before Jarl Hrimgar (the barrow stair)"
+  mode: field
+  map: wat-hrimfell-barrow
+  spawn: [17, 18]
+  facing: up
+  flags: *cs6_flags
+  party: *cs6_l27_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
