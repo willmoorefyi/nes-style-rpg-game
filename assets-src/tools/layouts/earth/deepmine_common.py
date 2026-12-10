@@ -81,7 +81,7 @@ def cavein(f, name: str, x: int, y: int) -> str:
     f.deco(cs3("cavein_whole", 2, 2), x, y, behind_rows=0)
     f.patch(f"cs09_{name.lower()}_blasted", flag, cells, ground="-",
             objects=[deco_at("cavein_blasted", x, y, 2, 2, block=False)])
-    lines = dict(requiredFlag=CHARGES, setFlag=flag, once=True,
+    lines = dict(requiredFlag=CHARGES, setFlag=flag, once=True, shake=700,
                  blockedText=["The tunnel is choked with fallen rock. Drill holes have been bored into it, painted round in red.",
                               "Someone meant to blast it."],
                  onText=["You pack the holes and light the fuse, and get well back.",

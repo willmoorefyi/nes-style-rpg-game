@@ -27,13 +27,14 @@ class FormatError(SystemExit):
     """A render that breaks the plan's format rules (5 item 1): the first failure, named."""
 
 
-def figure_mask(rgb: np.ndarray, tol: float = KEY_TOL, fringe: bool = True) -> np.ndarray:
-    """The figure px: not within `tol` of magenta, and (fringe) not a magenta-tinted px within 2 px of the background
-    (an antialias blend of the key colour, PX.magenta_fringe's rule)."""
+def figure_mask(rgb: np.ndarray, tol: float = KEY_TOL, fringe: bool = True, band: int = 2) -> np.ndarray:
+    """The figure px: not within `tol` of magenta, and (fringe) not a magenta-tinted px within `band` px of the background
+    (an antialias blend of the key colour, PX.magenta_fringe's rule; a recipe's `key.band` widens it for a render whose
+    upscaled outline blends the key deeper in, msr-fix2 L27: minotaur_zombie, a figure with no purple of its own)."""
     bg = np.sqrt(((rgb.astype(np.float32) - KEY) ** 2).sum(-1)) <= tol
     fg = ~bg
     if fringe:
-        fg &= ~PX.magenta_fringe(rgb, fg)
+        fg &= ~PX.magenta_fringe(rgb, fg, band)
     return fg
 
 

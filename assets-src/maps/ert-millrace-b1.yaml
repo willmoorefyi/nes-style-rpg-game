@@ -220,14 +220,14 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_slipway_steps_0_0]
+  - [cs3_slipway_steps_e_0_0]
   x: 17
   y: 5
   block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_slipway_steps_0_0]
+  - [cs3_slipway_steps_e_0_0]
   x: 17
   y: 10
   block: false

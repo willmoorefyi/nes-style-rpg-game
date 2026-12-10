@@ -54,19 +54,19 @@ describe('site bosses (D-CS8)', () => {
     });
   }
 
-  it('the bestiary lists each site boss as its own entry after Chaos (129 on, build order); the total is 150', () => {
+  it('the bestiary lists each site boss as its own entry after Chaos (129 on, build order); the total is 155', () => {
     const entries = withFormSubEntries(buildEntries(ENEMIES, DATA, new Map(), () => true), ENEMIES, DATA, () => true);
     const bosses = ENEMIES.filter((e) => e.baseEnemy);
     const chaos = entries.findIndex((e) => e.id === 'chaos');
     expect(entries.slice(chaos + 3).map((e) => e.id)).toEqual(bosses.map((e) => e.id));
-    expect(entries.slice(chaos + 3).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha', '133 Barrow King', '134 Moon Sentinel', '135 Broodmother', '136 Gloam Gaoler', '137 Deep Delver', '138 Plague Magus', '139 Stonegaze', '140 Gravemaw', '141 Keelmaw', '142 Mistfang', '143 Cinderheart', '144 Rime Wyrm', '145 Tempest', '146 Old Talon', '147 Wreck Naga', '148 Mirage Sphinx', '149 Tide King', '150 Jarl Hrimgar']);
+    expect(entries.slice(chaos + 3).map((e) => e.label)).toEqual(['129 Grave Warden', '130 Fever Wight', '131 Deserter Mate', '132 Grey Alpha', '133 Barrow King', '134 Moon Sentinel', '135 Broodmother', '136 Gloam Gaoler', '137 Deep Delver', '138 Plague Magus', '139 Stonegaze', '140 Gravemaw', '141 Keelmaw', '142 Mistfang', '143 Cinderheart', '144 Rime Wyrm', '145 Tempest', '146 Old Talon', '147 Wreck Naga', '148 Mirage Sphinx', '149 Tide King', '150 Jarl Hrimgar', '151 Barrow Thane', '152 Gear Colossus', '153 Starseer', '154 Lord Nocturne', '155 Tusk King']);
     for (const boss of bosses) {
       const at = entries.findIndex((e) => e.id === boss.id);
       expect(entries[at].boss, boss.id).toBe(true);
       expect(entries[at].index, boss.id).toBe(128 + BUILT.indexOf(boss.id));   // its place in the list (CS-L104)
       expect(linkTarget(entries, boss.id, DATA), boss.id).toEqual({ index: at, page: 0 });   // ?bestiary=<id>
     }
-    expect(listedCount(entries)).toBe(150);
+    expect(listedCount(entries)).toBe(155);
   });
 
   it('mode: seen hides a site boss until its own SEEN flag, whatever its base enemy shows', () => {

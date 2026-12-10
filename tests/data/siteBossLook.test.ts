@@ -44,16 +44,22 @@ const RAMPS: Record<string, string[]> = {
   // CS-4 (the FIRE sites; the self-approved design sheets 2026-12-09)
   keelmaw: ['#4a2110', '#734a18', '#845221', '#9c6b21', '#ad7b21', '#ad844a', '#c68c29', '#d6ad39', '#d6b563', '#e7c673', '#f7de8c', '#f7e794'],                                                 // the hide + the maw (int-msr L25: re-derived on the redrawn base)
   mistfang: ['#311821', '#522121', '#6b3929', '#944a29', '#b55a31', '#ce9463', '#ef8c39'],                             // the fur, 5 steps (int-msr L25: re-derived on the redrawn base)
-  cinderheart: ['#292129', '#393139', '#421818', '#524242', '#633129', '#735252', '#844231', '#9c7b73', '#a55239', '#b56b5a', '#e76321', '#e7845a', '#ff9439'],                                                                                  // flame, molten + charred skin (msr-fix L26: re-derived on the hand-fixed redraw)
+  cinderheart: ['#392931', '#522121', '#634a4a', '#6b3129', '#7b635a', '#944231', '#a58484', '#ad5239', '#b53942', '#d65a21', '#d66b5a', '#f77b29', '#ff9c39'],                                                                                  // flame, molten + charred skin (msr-fix2: re-derived on the forward-hammer redraw; L26 before)
   rime_wyrm: ['#522929', '#633929', '#633931', '#7b4a31', '#8c5239', '#a56b4a', '#bd7b4a', '#ce6b5a', '#d69c6b'],                                      // the scales, 14 steps (int-msr L25: re-derived on the redrawn base)
   // CS-5 (the ORDEAL sites; the self-approved design sheets 2026-12-09)
   tempest: ['#526363', '#638484', '#739494', '#84a5a5', '#94b5ad', '#a5bdb5', '#adc6bd', '#b5cec6', '#c6d6ce', '#ceded6', '#d6e7de'],   // the wind bands, 11 steps
-  old_talon: ['#212921', '#314231', '#395239', '#425a42', '#52734a', '#638452', '#7b945a', '#949c6b', '#a5b57b'],                     // the green hide, 9 steps (int-cs56: re-derived on the msr-fix wyvern)
+  old_talon: ['#314231', '#425239', '#4a6342', '#4a6b42', '#52734a', '#638452', '#6b7b52', '#738c52', '#7b9c63', '#a5ad7b'],                     // the green hide, 10 steps (msr-fix2: re-derived on the wyvern-fix4 redraw (forearms back, HURT recoil); int-cs56 before)
   // CS-6 (the WATER sites; the self-approved design sheets 2026-12-09)
   wreck_naga: ['#314a7b', '#39638c', '#5a7b94', '#427bad', '#739cad', '#4a94bd', '#8cb5c6'],   // the scales, blue to weed green
   mirage_sphinx: ['#7b4a31', '#9c6b42', '#b57b4a', '#c68c5a', '#dea56b'],                     // the lion's hide, sand to dusk violet
   tide_king: ['#212139', '#31426b', '#5a5a9c', '#848cad'],                                     // the scales, blue to coral red
   jarl_hrimgar: ['#4a5252', '#6b7373', '#7b7b84', '#949494', '#a5a59c', '#c6bdb5'],            // the hide, grey to frost blue
+  // CS-7 (WIND)
+  barrow_thane: ['#292931', '#393942', '#525263', '#73737b', '#8c8c94', '#a5a5ad'],            // the plate, grey to barrow bronze
+  gear_colossus: ['#313131', '#42424a', '#4a4a52', '#525a5a', '#63636b', '#6b737b', '#848c8c'], // the iron, to copper
+  starseer: ['#394a5a', '#42526b', '#4a6b7b', '#528c94', '#63bdb5', '#94d6ce', '#317373'],      // the hide, teal to star violet
+  lord_nocturne: ['#310818', '#520821', '#840831', '#c60821'],                                  // the cloak, crimson to midnight blue
+  tusk_king: ['#8c5239', '#a55a42', '#ce6b52', '#de7b63', '#ef9473'],                           // the skin, to frost blue
 };
 /** CS-3: each boss's fight as its design sheet names it (pinned before its site's maps exist; the map test below
  *  then checks the compiled fights). */
@@ -68,6 +74,10 @@ const FIGHTS: Record<string, string[]> = {
   // CS-6
   wreck_naga: ['wreck_naga', 'sahagin', 'sahagin'], mirage_sphinx: ['mirage_sphinx', 'cobra', 'cobra'],
   tide_king: ['tide_king', 'sahagin_chief', 'sahagin_chief'], jarl_hrimgar: ['jarl_hrimgar', 'winter_wolf', 'winter_wolf'],
+  // CS-7
+  barrow_thane: ['barrow_thane', 'ghast', 'ghast'], gear_colossus: ['gear_colossus', 'guardian', 'guardian'],
+  starseer: ['starseer', 'bigeyes', 'bigeyes'], lord_nocturne: ['lord_nocturne', 'bloodbones', 'bloodbones'],
+  tusk_king: ['tusk_king', 'sabertooth', 'sabertooth'],
 };
 
 const BOSSES = ENEMIES.filter((e) => e.baseEnemy);
@@ -78,11 +88,15 @@ const is15 = (hex: string): boolean => [1, 3, 5].every((i) => {
 /** int-msr (standing guardrail rule, logged in docs/MONSTER_REGEN_PLAN.md L25): the redrawn fire gigas's 19 frames
  *  (146 x 128 cell, cropped to 143 x 117) fit one 2048 page at 3.4 but not at 3.45 / 3.5, so cinderheart reads at
  *  1.13x (still about 2.7x its pyrolisks' height). */
-const MIN_K: Record<string, number> = { cinderheart: 1.08, tempest: 1 };   // msr-fix L26: 3.25 on the hand-fixed fire gigas (3.4 no longer fits one page)
+/** CS-L131 (CS-7, guardrail re-baselined): the Starseer's base deepeyes is a floating sheet (no crop) already at 3;
+ *  3.15 and 3.2 overflow a 2048 page, so it reads at 3.1 (1.03x), above its bigeyes escorts by size and look. */
+const MIN_K: Record<string, number> = { cinderheart: 1, tempest: 1, starseer: 1.03 };   // msr-fix2 L27: cinderheart at its base's 3 (no hi-res scale over 3 fits one page since the forward-hammer ATTACK); L26: 3.25
 /** CS-L78 (CS-5): the Tempest keeps the air elemental's own scale 3 (its V4 layout class, as its base): no hi-res scale
  *  over 3 fits its 17 frames of 162-px cells on one 2048 page, cropped or not; it reads above its 160 px gargoyles
  *  (276 px, 1.73x) by them alone. */
-const AT_BASE_SCALE = new Set(['tempest']);
+const AT_BASE_SCALE = new Set(['tempest', 'cinderheart']);
+/** A4's fallback (despur at tex 1, an integer scale, no crop): msr-fix2 L27, cinderheart's 19 frames fit no hi-res page. */
+const TEX1_FALLBACK = new Set(['cinderheart']);
 const scaleOf = (id: string): number => {
   const v = SCALES[id];
   return v === undefined ? ATLAS.scale : typeof v === 'number' ? v : v.scale;
@@ -106,7 +120,7 @@ function idleColours(id: string, frame = 'idle'): Set<string> {
 }
 
 describe('site-boss looks (option A+C)', () => {
-  it('the twenty-two site bosses (A1, ELF, EARTH, FIRE, ORDEAL and WATER) each have a look', () => {
+  it('the twenty-seven site bosses (A1, ELF, EARTH, FIRE, ORDEAL, WATER and WIND) each have a look', () => {
     expect(BOSSES.map((e) => e.id).sort()).toEqual(Object.keys(RAMPS).sort());
   });
 
@@ -135,7 +149,7 @@ describe('site-boss looks (option A+C)', () => {
       const v = SCALES[boss.sprite!];
       expect(typeof v).toBe('object');
       const e = v as Exclude<Scale, number>;
-      expect(e.tex).toBe(e.scale);
+      expect(e.tex).toBe(TEX1_FALLBACK.has(boss.sprite!) ? 1 : e.scale);
       expect(e.smooth).toContain('despur');
       const k = e.scale / scaleOf(base.sprite!);
       expect(k).toBeGreaterThanOrEqual(MIN_K[boss.sprite!] ?? 1.15);
@@ -143,10 +157,11 @@ describe('site-boss looks (option A+C)', () => {
       expect(Math.round(e.scale * 20)).toBeCloseTo(e.scale * 20, 6);
       if (!AT_BASE_SCALE.has(boss.sprite!)) expect(e.scale).not.toBe(3);   // exactly 3 would leave the tier layout rule
       const sheet = ATLAS.sheets[boss.sprite!];
-      expect(sheet).toMatchObject({ scale: e.scale, texScale: e.tex });
+      expect(sheet).toMatchObject(TEX1_FALLBACK.has(boss.sprite!) ? { scale: e.scale } : { scale: e.scale, texScale: e.tex });
       // CS-L69: a sheet too big for one 2048 page at its scale is `crop: true` (monster_hires.crop_sheet: the cell cut
       // to its frames' union box, the bottom rows kept), so its cell is the base's or inside it
-      if (e.crop) {
+      if (TEX1_FALLBACK.has(boss.sprite!)) expect(sheet.texScale).toBeUndefined();   // the base's uncropped cell, at tex 1
+      else if (e.crop) {
         const bc = ATLAS.sheets[base.sprite!].cell;
         expect(sheet.cell[0] <= bc[0] && sheet.cell[1] <= bc[1], `${sheet.cell} inside ${bc}`).toBe(true);
       } else expect(sheet.cell).toEqual(ATLAS.sheets[base.sprite!].cell);

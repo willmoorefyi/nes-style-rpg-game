@@ -135,7 +135,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_ns_dry_0_0]
+  - [cs3_gutter_end_s_dry_0_0]
   x: 33
   y: 10
   block: false
@@ -420,7 +420,7 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_ns_wet_0_0]
+    - [cs3_gutter_end_s_wet_0_0]
     x: 33
     y: 10
     block: false

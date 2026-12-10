@@ -47,9 +47,9 @@ function cell(id: string, r: number, c: number): number[][] {
 }
 
 describe('PT: the user-rendered field sheets', () => {
-  it('there are 47 recipes (PT: 12 townsfolk, 7 elves, the broom, the dancer; NPU: the 26 former Bedrock NPCs)', () => {
+  it('there are 48 recipes (PT: 12 townsfolk, 7 elves, the broom, the dancer; NPU: the 26 former Bedrock NPCs; CS-7: the mammoth)', () => {
     expect(IDS.sort()).toEqual([...NPU, 'boy', 'broom', 'dancer', 'elf_child', 'elf_elder', 'elf_guard', 'elf_mage',
-      'elf_man', 'elf_prince', 'elf_woman', 'girl', 'healer', 'labourer', 'old_woman', 'pilgrim', 'pirate_crew', 'sailor',
+      'elf_man', 'elf_prince', 'elf_woman', 'girl', 'healer', 'labourer', 'mammoth', 'old_woman', 'pilgrim', 'pirate_crew', 'sailor',
       'scholar', 'sea_captain', 'townsman', 'young_woman'].sort());
   });
 
@@ -131,7 +131,7 @@ describe('PT-5: where the maps place the new sheets', () => {
   it.each(IDS)('%s: placed at least once, and approved by the user', (id) => {
     expect(allMaps.some((m) => mapNpcs(m).some((n) => n.sprite === id)), id).toBe(true);
     const m = meta(id);
-    expect(m.approved).toBe(NPU.includes(id) ? '2026-12-07' : '2026-11-26');
+    expect(m.approved).toBe(NPU.includes(id) ? '2026-12-07' : id === 'mammoth' ? '2026-12-10' : '2026-11-26');
     expect(m.user_review).toBeTruthy();
   });
 

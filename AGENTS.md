@@ -10,7 +10,7 @@ This document provides concrete instructions for AI agents working on this codeb
 npm install          # Install dependencies
 npm run dev          # Dev server at http://localhost:5173
 npm run build        # TypeScript check + production build (tsc && vite build)
-npm run test:fast    # Every test but the heavy tier: 425 files, 10,201 tests, about 70 s at TS with the default workers (172 s at NW2-INT with 2) (the agent's handoff check)
+npm run test:fast    # Every test but the heavy tier: 636 files at int-cs7 (635 files, 17,649 tests, 290 s with 4 workers on a loaded machine, before the siteTextures split; 70 s at TS with the default workers) (the agent's handoff check)
 npm run test:full    # Everything, both tiers: with a mutation-cache hit about 4 min (224 s at TS, 2 workers); on a miss about 23 min (the suite runs live in its pool) (the integrator's check, once per merge batch)
 npm run test:world   # The heavy tier alone (tests/tiers.ts): the real-world mutation suite through its cache (hit: the live audit, about 3 min; miss: the pool, 4 workers) and questGraph
 npm test             # = test:full (unchanged meaning: all tests)
@@ -879,7 +879,12 @@ end-of-pass findings report.
   `MapData.timers [{id, startFlag, litFlag, steps}]` (Hrimfell's braziers: a lever's `startFlag` is never a game flag,
   it restarts the timer; `litFlag` holds for `steps` steps); the solver keeps the counters (`#tide`, `#timer:<id>`) in
   its progress list (CS-L106); a band whose first stage owns the airship (B6, B7) reaches its doors from any grass
-  landing (`gates_sites_air.air_reach`, CS-L100). Later waves add their mechanics at their start (D-CS7).
+  landing (`gates_sites_air.air_reach`, CS-L100). CS-7: M10 herd NPCs (`MapNPC.placements`, its own cell first; each
+  map entry picks a seeded placement, skipping the hero's load cell and the other beasts'; `src/systems/fieldRulesHerd.ts`,
+  `FieldSites.placeHerd`; in memory, never saved; the solver blocks every placement, `siteLoad.herdBlocked`) and M12
+  linked levers (an inspect lever's `requiredFlags`, all must hold, else `blockedText`; read by the field, the solver and
+  `map_checks.INSPECT_KEYS`; Cairnmoor's capstone, Castle Nocturne's moon doors, CS-L133); a gate on a lever's own cell keeps only its open line, a conditional message that is empty while shut, and `FieldGateRefusal` refuses it silently so the press reaches the lever, CS-L138). Later waves add their
+  mechanics at their start (D-CS7).
 - **Verifier scope (plan 4).** `src/progression/questSites.ts` loads sites.yaml (in the mutation-cache fingerprint);
   `buildQuestWorld` leaves the site maps out of `QuestWorld.maps` (they are `siteMaps`), so a door into one is a dead
   end. Each `worldElements` entry is a `CS-W` row (questMutateRows.ts, inverted polarity: forced on, a new failure
@@ -990,6 +995,13 @@ end-of-pass findings report.
   `tests/scenes/exploration/water.test.ts`; `sites:walk` diffs the game's own flags and counts the steps lit.
 - **Boss looks.** A site boss reads above its escorts (user ruling 2026-12-06, CS-L47): at least about 1.15x its
   base's scale and 10 % taller on screen than its tallest escort, not a fixed 1.2x (`siteBossLook.test.ts`).
+- **Playtest fix 2026-12-09 (branch `cs-fix-1209`; the plan's "Playtest fix result", CS-L110..CS-L118).**
+  - Camera shake: a lever's `shake: <ms>` (1-2000; levers only) jolts the field camera when it acts (`src/rendering/cameraShake.ts`, pure, whole px; `Camera.shake`, the container only). The Deepmine's blasts use it.
+  - Story order: the Sand-Keel's funnel is a drop into the Keelmaw's pit (the boss after the hole).
+  - Mistwood: once `CS13_BOSS` is set, the ninjas' trail runs east out of the first clearing to the glen. It is a gate plus patches, and the boss flag is an S4 `shortcut` (`siteRoute` skips the boss flag among shortcuts).
+  - Gutters and steps: the Undercroft's gutters take their piece from their joins (`undercroft_common.gutter_piece`: T and drain ends). E-W steps are `slipway_steps_e` / `_w` (code-made, `gen/cs3_art_make.steps_ew`).
+  - Mire: each warden faces its glare (`warden_w` / `_e`).
+  - Edges: `tests/data/siteEdges.test.ts` fails on a site prop whose opaque box is a solid square with three or more straight sides (a baked square of ground). Floor, wall-face and the listed by-design pieces are exempt.
 - **Wave results.** CS-1 (A1, sites 1-4): 11 maps, 24 chests; land 33,017; see the plan's implementation log.
   CS-1L: the lessons' checks above, run on A1; the fixes they forced are the plan's "CS-1L result". CS-2 (ELF, sites
   5-8): 10 maps, 29 chests, 3 world doors and 1 town door, bosses 133-136; land unchanged; the plan's "CS-2 result".
@@ -1006,6 +1018,14 @@ end-of-pass findings report.
   `water/world_sites_cs.py`; art `gen/cs6_art_cut.py`, `cs2_tex_cut.py --pack cs6`; the plan's "CS-6 result".
   int-cs56 merged CS-5 and CS-6: 23 sites, 22 site bosses (bestiary total 150), 135 hi-res sheets on 80 atlas pages
   (`MAX_EXTRA_PAGES` 68); the plan's "int-cs56 result".
+  CS-7 (WIND, sites 22-25, 27): 20 maps, 62 chests, 7 world doors (Cairnmoor's four barrow mouths, B6; the Windworks'
+  and Castle Nocturne's new land with airship landings; the Tusk Barrens on foot from Lufenia) and Lufenia's vault stair,
+  bosses 151-155 (bestiary 155, 140 hi-res sheets, `MAX_EXTRA_PAGES` 73, CS-L131); layouts `wind/cairnmoor_*.py`,
+  `windworks_*.py`, `star_vaults.py`, `nocturne_*.py`, `tusk_*.py` (+ `cs_wnd_common.py`), the world doors
+  `wind/world_sites_cs.py`, `lufenia_vaults.py`, `town_gaia_cs.py`; art `gen/cs7_art_cut.py`, `cs2_tex_cut.py --pack
+  cs7`, the mammoth field sheet; the plan's "CS-7 result".
+  int-cs7 merged the playtest fixes (cs-fix-1209) and CS-7: all 28 sites, 27 site bosses (bestiary total 155), 140
+  hi-res sheets on 85 atlas pages (`MAX_EXTRA_PAGES` 73), 43 world-map site icons; the plan's "int-cs7 result".
 - Previews (`?mute=1&scenario=...`): `cs0_gold`, `cs0_lever`, `cs0_stones`, `cs0_maze`; `cs_01_crypt`, `cs_01_boss`,
   `cs_02_row`, `cs_02_boss`, `cs_03_cove`, `cs_03_beacon`, `cs_03_causeway`, `cs_03_boss`, `cs_04_hollow`, `cs_04_boss`;
   CS-2: `cs0_dark`, `cs0_moonstones`, `cs_05_barrow`, `cs_05_boss`, `cs_06_moonwell`, `cs_06_boss`, `cs_07_webwood`,
@@ -1017,7 +1037,9 @@ end-of-pass findings report.
   and the battles `cs_12_fight` .. `cs_15_fight`; CS-5: `cs0_gust`, `cs0_crack`, `cs_16_stormspire`, `cs_16_boss`,
   `cs_17_eyrie`, `cs_17_boss`, `cs_18_hermit` and the battles `cs_16_fight`, `cs_17_fight`; CS-6: `cs0_tide`,
   `cs0_flame`, `cs_19_galleon`, `cs_19_boss`, `cs_20_oasis`, `cs_20_boss`, `cs_21_lagoon`, `cs_21_boss`,
-  `cs_26_hrimfell`, `cs_26_boss` and the battles `cs_19_fight`, `cs_20_fight`, `cs_21_fight`, `cs_26_fight`.
+  `cs_26_hrimfell`, `cs_26_boss` and the battles `cs_19_fight`, `cs_20_fight`, `cs_21_fight`, `cs_26_fight`; CS-7:
+  `cs0_herd`, `cs_22_cairnmoor`, `cs_23_windworks`, `cs_24_vaults`, `cs_25_nocturne`, `cs_27_barrens`, `cs_22_boss` ..
+  `cs_27_boss` and the battles `cs_22_fight` .. `cs_27_fight`.
 
 ### Town themes (AR-W2)
 

@@ -46,8 +46,8 @@ def build() -> SiteFloor:
     build_lock(f, LOCK_A)
     rails(f, [(17, y) for y in range(5, 11) if y not in (5, 8, 10)] + [(26, y) for y in range(5, 11) if y != 8]
           + [(x, 11) for x in range(17, 27) if x != 21])
-    f.deco(cs3("slipway_steps"), 17, 5, block=False)
-    f.deco(cs3("slipway_steps"), 17, 10, block=False)
+    f.deco(cs3("slipway_steps_e"), 17, 5, block=False)
+    f.deco(cs3("slipway_steps_e"), 17, 10, block=False)
     f.look(16, 10, "Stone steps lead down off the ledge into the basin.", "At high water they run straight into the race.")
     # the gatehouse board, beside the capstan (the first mechanic's hint, L5)
     f.deco(cs3("rail_signboard", 1, 2), 15, 5, behind_rows=0)

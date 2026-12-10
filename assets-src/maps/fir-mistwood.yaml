@@ -63,10 +63,10 @@ ground: |
   WWWWFFFFF--FFFFFWWWWWWWWWWFFFFF--FFFFFWWWWWWWWWWFFFFF--FFFFFWWWW
   WWWW------------WWWWWWWWWW------------WWWWWWWWWW------------WWWW
   WWWW-__________-WWWWWWWWWW-__________-WWWWWWWWWW-__________-FFFW
-  WFFF-__________-FFFWWWWWWW-__________-WWWWWWWWWW-__________-FFFW
-  WFFF-__________-FFFWWWWWWW-__________-WWWWWWWWWW-__________----W
-  W----__________----WWWWWWW-__________-WWWWWWWWWW-__________----W
-  W----__________----WWWWWWW-__________-WWWWWWWWWW-__________----W
+  WFFF-__________-FFFWWWWWWW-__________-FFFWWWWWWW-__________-FFFW
+  WFFF-__________-FFFWWWWWWW-__________-FFFWWWWWWW-__________----W
+  W----__________----WWWWWWW-__________----WWWWWWW-__________----W
+  W----__________----WWWWWWW-__________----WWWWWWW-__________----W
   WWWW-__________-WWWWWWWWWW-__________-WWWWWWWWWW-__________----W
   WWWW-__________-WWWWWWWWWW-__________-WWWWWWWWWW-__________-WWWW
   WWWW-__________-WWWWWWWWWW-__________-WWWWWWWWWW-__________-WWWW
@@ -465,6 +465,30 @@ objects:
   y: 10
 - type: deco
   parts:
+  - [cs4_bamboo_clump_0_0]
+  - [cs4_bamboo_clump_1_0]
+  x: 38
+  y: 36
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs4_bamboo_clump_0_0]
+  - [cs4_bamboo_clump_1_0]
+  x: 39
+  y: 36
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs4_bamboo_clump_0_0]
+  - [cs4_bamboo_clump_1_0]
+  x: 40
+  y: 36
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
   - [cs4_glade_sign_0_0]
   - [cs4_glade_sign_1_0]
   x: 29
@@ -615,6 +639,8 @@ transitions:
 - {x: 23, y: 13, targetMap: fir-mistwood, targetEntrance: lost}
 - {x: 31, y: 20, targetMap: fir-mistwood, targetEntrance: lost}
 - {x: 32, y: 20, targetMap: fir-mistwood, targetEntrance: lost}
+- {x: 40, y: 36, targetMap: fir-shadow-glen, targetEntrance: arrival}
+- {x: 40, y: 37, targetMap: fir-shadow-glen, targetEntrance: arrival}
 encounterChance: 8
 encounters:
 - groups:
@@ -677,6 +703,12 @@ inspect:
 - x: 26
   y: 11
   text: &id002 ['A weeping willow, its long fronds hanging into the mist.', Its roots are worn smooth by passing feet.]
+- x: 37
+  y: 35
+  text:
+  - condition: CS13_BOSS
+    text: ['A ninja''s waymark beside a fresh trail, cut east through the bamboo.', '"For the glen''s friends: straight on, no rhyme."']
+  - text: ['Bamboo crowds the glade''s east side, bound with old cord.', Somebody wants it shut.]
 - x: 29
   y: 37
   text: ['A woodcutter''s sign: "LOST? THE MIST BRINGS YOU BACK HERE. MIND THE RHYME."', 'Under it, in a child''s hand: "STUMP, THEN STONE ..."
@@ -714,6 +746,60 @@ inspect:
 - x: 35
   y: 40
   text: *id003
+patches:
+- id: cs13_trail
+  flag: CS13_BOSS
+  ground: '-'
+  cells:
+  - [38, 36]
+  - [38, 37]
+  - [39, 36]
+  - [39, 37]
+  - [40, 36]
+  - [40, 37]
+  objects:
+  - type: deco
+    parts:
+    - [cs4_mist_bank_0_0]
+    x: 40
+    y: 36
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs4_mist_bank_0_0]
+    x: 40
+    y: 37
+    block: false
+    behind_rows: 0
+- id: cs13_waymark
+  flag: CS13_BOSS
+  ground: '-'
+  cells:
+  - [37, 34]
+  - [37, 35]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs4_ninja_waymark_0_0]
+    - [cs4_ninja_waymark_1_0]
+    x: 37
+    y: 34
+    behind_rows: 0
+keyItemGates:
+- x: 38
+  y: 36
+  requiredFlag: CS13_BOSS
+  permanent: false
+  message: &id004
+  - text: ['Bamboo grows here as thick as a wall, the stems bound together with old cord.', Someone on the far side keeps it so. There is no way
+        through.]
+- x: 38
+  y: 37
+  requiredFlag: CS13_BOSS
+  permanent: false
+  message: *id004
 ambient:
 - {kind: flame, prop: mushrooms_glow, x: 28, y: 40}
 - {kind: flame, prop: mushrooms_glow, x: 36, y: 34}

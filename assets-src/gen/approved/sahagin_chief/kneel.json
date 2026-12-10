@@ -7,9 +7,9 @@
   "mode": "redraw",
   "sources": [
     {
-      "file": "user_art/sahagin_chief/msr_2026-12-09.png",
-      "sha256": "9b77856968b42e6fef8b754ad8e7e26b15ba7fec1fcddbafe031cec67e1c55a9",
-      "job": "msr-sahagin-chief-fix1"
+      "file": "user_art/sahagin_chief/msr_2026-12-10.png",
+      "sha256": "730b9833906ae81032dc2a6d61ba5bb2cec741142e18ef93b62f0255a114eb9c",
+      "job": "msr-sahagin-chief-fix2"
     }
   ],
   "recipe": "monster_sheet.yaml#sahagin_chief",
@@ -17,14 +17,14 @@
     "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-sahagin-chief",
     "refs": {
       "1_this_monster.png": "6d16de6b404237267f876f7bd5e5b6fabae2ede48820b34a26a96a77a8b93809",
-      "2_layout_guide.png": "6641e010dc9479366e552737d3ae8fd5a03cd1a029a9440681b632eeb6d79af2",
-      "prompt.txt": "070398bc0f5f48fa1d7d4737d80bcbe011254cf30acd246973056029d138cfa3"
+      "2_layout_guide.png": "a3a9adbd7b0aa943df809559fd32768ed47c7926f4ed67e191217acf0d9717e2",
+      "prompt.txt": "5f4ffa7c692f13d739b84f8d647e0450ea95b9b8760aef0a19488d73ca9669a4"
     },
     "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
-  "rendered": "2026-12-09",
+  "rendered": "2026-12-10",
   "author": "user (ChatGPT via the Drive pipeline)",
-  "approved": "2026-12-09",
+  "approved": "2026-12-10",
   "grid": [
     98,
     80

@@ -1,0 +1,1272 @@
+# CS-7 art pack (docs/CLASSIC_SITES_PLAN.md 9.5): the user's ChatGPT renders; gen/cs7_art_cut.py
+date: '2026-12-10'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/cs7_art_pack
+sheets:
+  cs7-cairn-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: ward_lever
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: ward_lever
+      piece: ward_lever_on
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: ward_lamp
+    - box:
+      - 744
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      pair_of: ward_lamp
+      piece: ward_lamp_lit
+    - box:
+      - 36
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 5
+      piece: capstone_shut
+    - box:
+      - 472
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 6
+      pair_of: capstone_shut
+      piece: capstone_open
+    - box:
+      - 908
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 7
+      piece: slab_shut
+    - box:
+      - 1144
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 8
+      piece: ward_sigil
+    file: cs7-cairn-pairs-e6a60a1f6f3e.png
+    guide_px_per_native_px: 4.1667
+    job: cs7-cairn-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - capstone_open
+    - capstone_shut
+    - slab_shut
+    - ward_lamp
+    - ward_lamp_lit
+    - ward_lever
+    - ward_lever_on
+    - ward_sigil
+  cs7-cairn-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: burial_niche
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: lying
+      n: 2
+      piece: grave_slab
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: standing_stone
+    - box:
+      - 744
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: lying
+      n: 4
+      piece: effigy_bier
+    - box:
+      - 980
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 5
+      piece: thane_throne
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 6
+      piece: root_curtain
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 7
+      piece: urn_heap
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 8
+      piece: bone_heap
+    - box:
+      - 744
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: standing
+      n: 9
+      piece: grave_goods
+    - box:
+      - 1180
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 10
+      piece: peat_cairn
+    file: cs7-cairn-props-b5955cd2f312.png
+    guide_px_per_native_px: 4.1667
+    job: cs7-cairn-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - bone_heap
+    - burial_niche
+    - effigy_bier
+    - grave_goods
+    - grave_slab
+    - peat_cairn
+    - root_curtain
+    - standing_stone
+    - thane_throne
+    - urn_heap
+  cs7-icons:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 1
+      piece: cairn_mouth_n
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 2
+      piece: cairn_mouth_e
+    - box:
+      - 908
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 3
+      piece: cairn_mouth_s
+    - box:
+      - 36
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 4
+      piece: cairn_mouth_w
+    - box:
+      - 472
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: icon
+      n: 5
+      piece: barrens_gate
+    - box:
+      - 908
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 6
+      piece: vault_stair
+    file: cs7-icons-8869f638aeea.png
+    guide_px_per_native_px: 4.1667
+    job: cs7-icons
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: de88b0da08f29ff6b3cbf3dedc085e0b7301fb17b767f620aa9c753cf7c9a5fe
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - barrens_gate
+    - cairn_mouth_e
+    - cairn_mouth_n
+    - cairn_mouth_s
+    - cairn_mouth_w
+    - vault_stair
+  cs7-icons-b:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 600
+      - 600
+      cells:
+      - 3
+      - 3
+      kind: icon
+      n: 1
+      piece: windworks
+    - box:
+      - 672
+      - 36
+      - 600
+      - 600
+      cells:
+      - 3
+      - 3
+      kind: icon
+      n: 2
+      piece: nocturne
+    file: cs7-icons-b-99658873a94e.png
+    guide_px_per_native_px: 4.1667
+    job: cs7-icons-b
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 4a3b1d2c3c9a2bb83c804194384cc7a95575062269af53891e94bb2dd6b75b4f
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - nocturne
+    - windworks
+  cs7-noct-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: mirror
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: mirror
+      piece: mirror_on
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: moon_window
+    - box:
+      - 744
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: moon_door
+    - box:
+      - 980
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      pair_of: moon_door
+      piece: moon_door_half
+    - box:
+      - 1216
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 6
+      pair_of: moon_door
+      piece: moon_door_lit
+    - box:
+      - 36
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 7
+      piece: beam_ew
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 8
+      piece: beam_ns
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: overlay
+      n: 9
+      piece: rune_light
+    file: cs7-noct-pairs-e4935c0c69c5.png
+    guide_px_per_native_px: 4.1667
+    job: cs7-noct-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - beam_ew
+    - beam_ns
+    - mirror
+    - mirror_on
+    - moon_door
+    - moon_door_half
+    - moon_door_lit
+    - moon_window
+    - rune_light
+  cs7-noct-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: lying
+      n: 1
+      piece: coffin
+    - box:
+      - 248
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: candelabra
+    - box:
+      - 460
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: portrait
+    - box:
+      - 672
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: torn_banner
+    - box:
+      - 884
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 5
+      piece: fallen_chandelier
+    - box:
+      - 36
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 6
+      piece: blood_throne
+    - box:
+      - 424
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: knight_armour
+    - box:
+      - 636
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 8
+      piece: pipe_organ
+    - box:
+      - 1024
+      - 424
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: standing
+      n: 9
+      piece: rose_altar
+    - box:
+      - 36
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 10
+      piece: book_heap
+    file: cs7-noct-props-cc37edc4f52f.png
+    guide_px_per_native_px: 3.6667
+    job: cs7-noct-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - blood_throne
+    - book_heap
+    - candelabra
+    - coffin
+    - fallen_chandelier
+    - knight_armour
+    - pipe_organ
+    - portrait
+    - rose_altar
+    - torn_banner
+  cs7-tusk:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: crevasse
+    - box:
+      - 256
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: crevasse
+      piece: crevasse_rope
+    - box:
+      - 476
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: ice_ladder
+    - box:
+      - 696
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 4
+      piece: frozen_mammoth
+    - box:
+      - 1100
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 5
+      piece: hide_tent
+    - box:
+      - 36
+      - 440
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 6
+      piece: tusk_throne
+    - box:
+      - 440
+      - 440
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: ice_column
+    - box:
+      - 660
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: thin_ice
+    - box:
+      - 880
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      pair_of: thin_ice
+      piece: thin_ice_cracked
+    - box:
+      - 1100
+      - 440
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 10
+      piece: mammoth_skull
+    file: cs7-tusk-cbd199088eb4.png
+    guide_px_per_native_px: 3.8333
+    job: cs7-tusk
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - crevasse
+    - crevasse_rope
+    - frozen_mammoth
+    - hide_tent
+    - ice_column
+    - ice_ladder
+    - mammoth_skull
+    - thin_ice
+    - thin_ice_cracked
+    - tusk_throne
+  cs7-vault-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: star_lens
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: star_lens
+      piece: star_lens_lit
+    - box:
+      - 508
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 3
+      piece: vault_seal
+    - box:
+      - 944
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 4
+      piece: plate_lantern
+    - box:
+      - 1180
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 5
+      pair_of: plate_lantern
+      piece: plate_lantern_lit
+    - box:
+      - 36
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      piece: plate_wheel
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      pair_of: plate_wheel
+      piece: plate_wheel_lit
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: plate_crown
+    - box:
+      - 744
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      pair_of: plate_crown
+      piece: plate_crown_lit
+    - box:
+      - 980
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      piece: plate_serpent
+    file: cs7-vault-pairs-ecf6903909d5.png
+    guide_px_per_native_px: 4.1667
+    job: cs7-vault-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - plate_crown
+    - plate_crown_lit
+    - plate_lantern
+    - plate_lantern_lit
+    - plate_serpent
+    - plate_wheel
+    - plate_wheel_lit
+    - star_lens
+    - star_lens_lit
+    - vault_seal
+  cs7-vault-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 1
+      piece: orrery
+    - box:
+      - 440
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      piece: star_chart
+    - box:
+      - 844
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: stele
+    - box:
+      - 1064
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: telescope
+    - box:
+      - 1284
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      piece: scroll_shelf
+    - box:
+      - 36
+      - 440
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 6
+      piece: eye_well
+    - box:
+      - 440
+      - 440
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: star_brazier
+    - box:
+      - 660
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: lens_case
+    - box:
+      - 880
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 9
+      piece: astrolabe
+    - box:
+      - 1100
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 10
+      piece: broken_globe
+    file: cs7-vault-props-3ea573db51d0.png
+    guide_px_per_native_px: 3.8333
+    job: cs7-vault-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - astrolabe
+    - broken_globe
+    - eye_well
+    - lens_case
+    - orrery
+    - scroll_shelf
+    - star_brazier
+    - star_chart
+    - stele
+    - telescope
+  cs7-wind-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: turbine_lever
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: turbine_lever
+      piece: turbine_lever_on
+    - box:
+      - 508
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 3
+      piece: turbine
+    - box:
+      - 944
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      pair_of: turbine
+      piece: turbine_on
+    - box:
+      - 36
+      - 472
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 5
+      piece: gear_wall
+    - box:
+      - 472
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      piece: bridge_ew
+    - box:
+      - 708
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      piece: bridge_ns
+    - box:
+      - 944
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: bridge_pivot
+    file: cs7-wind-pairs-a9dfdc1d55f2.png
+    guide_px_per_native_px: 4.1667
+    job: cs7-wind-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - bridge_ew
+    - bridge_ns
+    - bridge_pivot
+    - gear_wall
+    - turbine
+    - turbine_lever
+    - turbine_lever_on
+    - turbine_on
+  cs7-wind-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: mooring_winch
+    - box:
+      - 248
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: signal_lamp
+    - box:
+      - 460
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: steam_pipe
+    - box:
+      - 672
+      - 36
+      - 528
+      - 352
+      cells:
+      - 3
+      - 2
+      kind: lying
+      n: 4
+      piece: airship_wreck
+    - box:
+      - 36
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 5
+      piece: golem_cradle
+    - box:
+      - 424
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 6
+      piece: tool_rack
+    - box:
+      - 636
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: wind_sock
+    - box:
+      - 848
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: cargo_crates
+    - box:
+      - 1060
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 9
+      piece: rope_coil
+    - box:
+      - 36
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: standing
+      n: 10
+      piece: blueprint_table
+    file: cs7-wind-props-4055a874132c.png
+    guide_px_per_native_px: 3.6667
+    job: cs7-wind-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - airship_wreck
+    - blueprint_table
+    - cargo_crates
+    - golem_cradle
+    - mooring_winch
+    - rope_coil
+    - signal_lamp
+    - steam_pipe
+    - tool_rack
+    - wind_sock
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

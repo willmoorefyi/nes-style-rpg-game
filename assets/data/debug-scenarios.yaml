@@ -5181,10 +5181,10 @@
   gold: 3000
   enemies: []
 - id: cs_12_boss
-  name: "CS-4 site 12 - before Keelmaw (the keel hold, valve D open, above the arch)"
+  name: "CS-4 site 12 - before Keelmaw (the pit under the hull, just down the funnel; the neck south)"
   mode: field
   map: fir-sand-keel-3
-  spawn: [21, 24]
+  spawn: [37, 21]
   facing: down
   flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, CS12_VALVE_D]
   party: *cs4_l21_party
@@ -5557,6 +5557,187 @@
   facing: up
   flags: *cs6_flags
   party: *cs6_l27_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+# CS-7 (WIND, sites 22-25 and 27; docs/CLASSIC_SITES_PLAN.md CS-7): each site's door, its boss room, its boss fight (L27) and M10's herd
+- id: cs_22_fight
+  name: CS-7 site 22 - Barrow Thane and two ghasts (battle, L27)
+  party: &cs7_l28_party
+    - { class: warrior, name: WAR, level: 28, equipment: [ice_brand, diamond_armlet, ice_shield, mythril_helm, pro_ring], spells: [] }
+    - { class: thief, name: THF, level: 28, equipment: [coral_sword, opal_armlet, buckler, cap, pro_ring], spells: [] }
+    - { class: white_mage, name: WHM, level: 28, equipment: [mythril_hammer, gold_armlet, cap, pro_ring], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 28, equipment: [power_staff, gold_armlet, cap, pro_ring], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [barrow_thane, ghast, ghast]
+  background: assets/backgrounds/evil_temple.webp
+- id: cs_23_fight
+  name: CS-7 site 23 - the Gear Colossus and two guardians (battle, L27)
+  party: &cs7_l30_party
+    - { class: warrior, name: WAR, level: 30, equipment: [ice_brand, diamond_armlet, ice_shield, mythril_helm, pro_ring], spells: [] }
+    - { class: thief, name: THF, level: 30, equipment: [coral_sword, opal_armlet, buckler, cap, pro_ring], spells: [] }
+    - { class: white_mage, name: WHM, level: 30, equipment: [mythril_hammer, gold_armlet, cap, pro_ring], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 30, equipment: [power_staff, gold_armlet, cap, pro_ring], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [gear_colossus, guardian, guardian]
+  background: assets/backgrounds/sky_palace.webp
+- id: cs_24_fight
+  name: CS-7 site 24 - the Starseer and two bigeyes (battle, L27)
+  party: *cs7_l30_party
+  items: { potion: 3 }
+  gold: 100
+  enemies: [starseer, bigeyes, bigeyes]
+  background: assets/backgrounds/palace.webp
+- id: cs_25_fight
+  name: CS-7 site 25 - Lord Nocturne and two bloodbones (battle, L27)
+  party: &cs7_l32_party
+    - { class: warrior, name: WAR, level: 32, equipment: [ice_brand, diamond_armlet, ice_shield, mythril_helm, pro_ring], spells: [] }
+    - { class: thief, name: THF, level: 32, equipment: [coral_sword, opal_armlet, buckler, cap, pro_ring], spells: [] }
+    - { class: white_mage, name: WHM, level: 32, equipment: [mythril_hammer, gold_armlet, cap, pro_ring], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 32, equipment: [power_staff, gold_armlet, cap, pro_ring], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [lord_nocturne, bloodbones, bloodbones]
+  background: assets/backgrounds/abandoned_castle.webp
+- id: cs_27_fight
+  name: CS-7 site 27 - the Tusk King and two sabertooths (battle, L27)
+  party: &cs7_l31_party
+    - { class: warrior, name: WAR, level: 31, equipment: [ice_brand, diamond_armlet, ice_shield, mythril_helm, pro_ring], spells: [] }
+    - { class: thief, name: THF, level: 31, equipment: [coral_sword, opal_armlet, buckler, cap, pro_ring], spells: [] }
+    - { class: white_mage, name: WHM, level: 31, equipment: [mythril_hammer, gold_armlet, cap, pro_ring], spells: [{ id: cure, level: 1 }, { id: ruse, level: 1 }, { id: invs, level: 2 }, { id: cure2, level: 3 }, { id: heal, level: 3 }, { id: pure, level: 4 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
+    - { class: black_mage, name: BLM, level: 31, equipment: [power_staff, gold_armlet, cap, pro_ring], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: slep, level: 1 }, { id: ice, level: 2 }, { id: fir2, level: 3 }, { id: lit2, level: 3 }, { id: fast, level: 4 }, { id: ice2, level: 4 }] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [tusk_king, sabertooth, sabertooth]
+  background: assets/backgrounds/ice_cave.webp
+- id: cs_22_cairnmoor
+  name: "CS-7 site 22 - Cairnmoor (the north barrow mouth on Gaia's moors)"
+  mode: field
+  map: overworld
+  spot: wnd_s_cairn_1
+  fieldMode: walking
+  vehicles:
+    - { type: airship, map: overworld, at: wnd_s_mirage_airship }
+  flags: &cs7_flags [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, FIRE_CRYSTAL_LIT, EVIL_EYE_DEFEATED, AIRSHIP_RAISED, ORDEALS_GUARD_DEFEATED, CLASS_UPGRADED, CUBE_GIVEN, FAIRY_FREED, WATER_CRYSTAL_LIT]
+  party: *cs7_l28_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_23_windworks
+  name: "CS-7 site 23 - the Windworks (the sky-dock's gangway, the airship on its meadow)"
+  mode: field
+  map: overworld
+  spot: wnd_s_windworks
+  fieldMode: walking
+  vehicles:
+    - { type: airship, map: overworld, at: wnd_s_windworks_airship }
+  flags: *cs7_flags
+  party: *cs7_l30_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_24_vaults
+  name: "CS-7 site 24 - the Star Vaults (Lufenia, before the vault stair)"
+  mode: field
+  map: lufenia
+  entrance: lufenia_vaults
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, FIRE_CRYSTAL_LIT, EVIL_EYE_DEFEATED, AIRSHIP_RAISED, ORDEALS_GUARD_DEFEATED, CLASS_UPGRADED, CUBE_GIVEN, FAIRY_FREED, WATER_CRYSTAL_LIT, LUFENIAN_LEARNED]
+  party: *cs7_l30_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_25_nocturne
+  name: "CS-7 site 25 - Castle Nocturne (the gate on the northern isle, the airship on its meadow)"
+  mode: field
+  map: overworld
+  spot: wnd_s_nocturne
+  fieldMode: walking
+  vehicles:
+    - { type: airship, map: overworld, at: wnd_s_nocturne_airship }
+  flags: *cs7_flags
+  party: *cs7_l32_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_27_barrens
+  name: "CS-7 site 27 - the Tusk Barrens (the tusk gate east of Lufenia)"
+  mode: field
+  map: overworld
+  spot: wnd_s_barrens
+  fieldMode: walking
+  vehicles:
+    - { type: airship, map: overworld, at: wnd_s_lufenia_airship }
+  flags: *cs7_flags
+  party: *cs7_l31_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs0_herd
+  name: "CS-7 M10 - the herd (the Tusk Barrens; leave and come back: each mammoth moves to another grazing cell)"
+  mode: field
+  map: wnd-tusk-barrens
+  spawn: [31, 41]
+  facing: up
+  flags: *cs7_flags
+  party: *cs7_l31_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_22_boss
+  name: "CS-7 site 22 - before the boss (wnd-cairnmoor-b3)"
+  mode: field
+  map: wnd-cairnmoor-b3
+  spawn: [21, 20]
+  facing: up
+  flags: *cs7_flags
+  party: *cs7_l28_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_23_boss
+  name: "CS-7 site 23 - before the boss (wnd-windworks-4)"
+  mode: field
+  map: wnd-windworks-4
+  spawn: [25, 20]
+  facing: up
+  flags: *cs7_flags
+  party: *cs7_l30_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_24_boss
+  name: "CS-7 site 24 - before the boss (wnd-star-vaults-b3)"
+  mode: field
+  map: wnd-star-vaults-b3
+  spawn: [21, 20]
+  facing: up
+  flags: *cs7_flags
+  party: *cs7_l30_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_25_boss
+  name: "CS-7 site 25 - before the boss (wnd-nocturne-6f)"
+  mode: field
+  map: wnd-nocturne-6f
+  spawn: [23, 20]
+  facing: up
+  flags: *cs7_flags
+  party: *cs7_l32_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
+- id: cs_27_boss
+  name: "CS-7 site 27 - before the boss (wnd-tusk-calving)"
+  mode: field
+  map: wnd-tusk-calving
+  spawn: [19, 18]
+  facing: up
+  flags: *cs7_flags
+  party: *cs7_l31_party
   items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
   gold: 5000
   enemies: []

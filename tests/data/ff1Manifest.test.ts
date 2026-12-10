@@ -30,7 +30,7 @@ const NON_FF1_ENEMIES = ['chaos_orrery', 'chaos_horizon', 'chaos_horizon_core'];
 /** Pass CS's site bosses (D-CS8), numbered after FF1's 128 (user ruling 2026-12-06; by build order since CS-4, CS-L68). */
 const SITE_BOSSES = ['grave_warden', 'fever_wight', 'deserter_mate', 'grey_alpha', 'barrow_king', 'moon_sentinel', 'broodmother',
   'gloam_gaoler', 'deep_delver', 'plague_magus', 'stonegaze', 'gravemaw', 'keelmaw', 'mistfang', 'cinderheart', 'rime_wyrm', 'tempest', 'old_talon',
-  'wreck_naga', 'mirage_sphinx', 'tide_king', 'jarl_hrimgar'];
+  'wreck_naga', 'mirage_sphinx', 'tide_king', 'jarl_hrimgar', 'barrow_thane', 'gear_colossus', 'starseer', 'lord_nocturne', 'tusk_king'];
 const MUSIC = (JSON.parse(readFileSync('assets/data/audio-manifest.json', 'utf-8')) as { music: Record<string, string> }).music;
 
 /** The tranches whose FF1 content may still be missing; each tranche removes its id (CG-11: none). */

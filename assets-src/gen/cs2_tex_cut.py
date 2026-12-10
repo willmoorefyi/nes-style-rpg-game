@@ -59,6 +59,9 @@ PACKS = {"cs2": ("cs2tex", "cs2_textures", "cs2t", 5 * 192,
                  "place type; the edges are made in code from them (tools/site_edges.py)"),
          "cs6": ("cs6tex", "cs6_textures", "cs6t", 5 * 192,
                  "CS-6: the WATER sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per "
+                 "place type; the edges are made in code from them (tools/site_edges.py)"),
+         "cs7": ("cs7tex", "cs7_textures", "cs7t", 5 * 192,
+                 "CS-7: the WIND sites' matched texture sets (the user's ChatGPT renders, 2026-12-10), one band per "
                  "place type; the edges are made in code from them (tools/site_edges.py)")}
 PACK = "cs2"
 

@@ -129,6 +129,7 @@ def _runs(mask: np.ndarray) -> list[list[int]]:
 
 
 WET = ("water", "lake")
+WET_TERRAIN = (2, 11)           # TerrainType Water, Lake: the collision of a cell that is still water
 
 
 def water_patches(mat: np.ndarray, patches: list[dict], legend: dict) -> list[dict]:
@@ -147,11 +148,16 @@ def water_patches(mat: np.ndarray, patches: list[dict], legend: dict) -> list[di
     return out
 
 
-def water_field(mat: np.ndarray, kit, patches: list[dict] | None = None, legend: dict | None = None) -> dict | None:
+def water_field(mat: np.ndarray, kit, patches: list[dict] | None = None, legend: dict | None = None,
+                collision: np.ndarray | None = None) -> dict | None:
     """CS-2 fix2 (L28): the compiled `water` of a site map: its water cells as runs [y, x0, x1] and the colours of its
     moving ripple lines (the water texture's lightest, lifted) and glints (near white over it), 15-bit, from whichever
-    water texture is loaded (the effect is runtime's: src/scenes/exploration/water/)."""
+    water texture is loaded (the effect is runtime's: src/scenes/exploration/water/). With `collision`, a wet cell an
+    object stands on (blocked, so not water there: a crystal outcrop in the Deepmine's clay, playtest fix 2026-12-09)
+    gets no shimmer over its art."""
     wet = np.isin(mat, WET)
+    if collision is not None:
+        wet &= np.isin(collision, WET_TERRAIN)
     flagged = water_patches(mat, patches or [], legend or {})
     if (not wet.any() and not any(p["wet"] for p in flagged)) or "water" not in kit.materials:
         return None

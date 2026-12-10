@@ -817,6 +817,28 @@ text, or a call the plan left to the builder; the plan's intent is kept.
 | CS-L105 | The Lost Oasis's five doorways stand under their art: the foot row of each is cut into the wall face after `faces(2)`, the doorway art is an `on_wall` non-blocking deco, the true door's head cell a patch (`cs20_true_head`) on the mirage flag, so the walls rule grows no face over it. `siteCraft2`'s `wallFaults` exempts a 1-row face cell covered by an object (doorway art) | L23, L27 |
 | CS-L106 | Three solver / check rules for M11: (1) S6 counts a doorway beside a gate by its arrival cell (the true door's transition was not a side, so its gate read as bypassed); (2) `statePairs` pairs a lever whose `setFlag` is a timer's `startFlag` on that timer's `litFlag` (the braziers' ON art); (3) `siteClues`' first mechanic includes a tide patch's cell (the lagoon's fords). The counters (`#tide`, `#timer:<id>`) live in the solver state's progress list beside the sequences', so S1-S6 explore every tide phase and burn | M11, L3, L4, L5 |
 | CS-L107 | int-cs56: a gate-table row's `find` leaves out the site elements (`item()` in `questMutateRows.ts` filters by `siteExcuse`): CS-6's galleon plank in Onrac needs the oxyale, so GT-27 took it in beside the submarine gate, where `siteExcuse` never runs, and the merged `--mutate` reported it uncaught; it is now a generic element, excused by CS-L101 | Plan 4 |
+| CS-L110 | Playtest fix 2026-12-09, the Sand-Keel's story order: the Keelmaw no longer stands in front of its own funnel. The keel chamber's funnel (`fire/keel_3.py`, walked on, `block: false`) is a same-map drop (M8) into a pit under the hull: the landing, a one-cell neck where the Keelmaw waits, the den with the boss chest and a knotted rope (`cs4_pit_rope`) that climbs back to the funnel's lip. So the player meets the hole first, goes down it and fights the boss at the bottom | User playtest 2026-12-09; Site 12 sheet |
+| CS-L111 | The Deepmine's world door is walked into: the 2x2 mouth stands on forest at (98, 97), its door the mouth's own bottom-right cell (99, 98, `walk_cells`), the old copses gone. Until CANAL_OPEN the boarded art shows and the door's transition needs the flag; with it the patch `ert_cs09_mouth_open` keeps the other three cells solid and `ert_cs09_mouth_door` shows the doorway without planks (art only, walkable either way; a `nonLoadBearing` row of S10) | User playtest 2026-12-09; OW-2, L20 |
+| CS-L112 | The Millrace spillway: the drain is a niche cut into lock C's south wall (`spillway_drain`, B2 (40, 12)) and the outfall an arch in B3's landing wall (`spillway_outfall` 2x2 at (7, 2)) pouring down into a stone-rimmed splash pool (`splash_pool` 2x2), so the water falls into a hole above and lands in a basin below | User playtest 2026-12-09; L13-L20 |
+| CS-L113 | The Deepmine's lines on B2 and B3 wind: each runs in from its yard through two curves, round crystal outcrops (`crystal_great`, `crystal_spire`, `on_water` on the clay) and under gold veins on the faces (`gold_vein` 2x2); the solver's witness, every chest and S6 unchanged | User playtest 2026-12-09; S1, S6 |
+| CS-L114 | The Undercroft's gutters: `undercroft_common.gutter_piece` picks each cell's piece from its joined sides, a true T where three meet and an end piece (a drain grate) at every channel end; an unknown join stops the build | User playtest 2026-12-09; L13-L20 |
+| CS-L115 | The Mistwood's way back: after Mistfang (`CS13_BOSS`) the ninjas' trail runs east out of the first clearing (G0) straight to the glen: three bamboo clumps and a `keyItemGate` on (38, 36-37) hold it shut before, the patch `cs13_trail` cuts it and `cs13_waymark` sets a ninja's waymark beside it; the glen's elder tells of it. It is an S4 `shortcut` in sites.yaml (the boss flag; `siteRoute` leaves the boss out of the shortcuts it waits for). Before: no way back but the rhyme, G0 -> G1 (E) -> G2 (N) -> G3 (W) -> G4 (N) -> the glen | User playtest 2026-12-09; S4, L5 |
+| CS-L116 | Melmond's two ruined houses (the Undercroft's town doors) are the user's ChatGPT render (`fix1209-melmond-ruins`), 5x4 as Melmond's houses, drawn cell by cell; the cellar hatch is a code-made composite of the ruin's cell (2, 2) under the approved hatch (`ruin_hatch_a` / `_b`, `gen/cs3_art_make.py`), so no square of sand shows under it | User playtest 2026-12-09; landmark size rule |
+| CS-L117 | The Mire's gaze lanes: each warden faces along its lane (`warden_w` / `_e` / front), its eyes on the lane's row or column, and the glare (one patch per ground) runs from the warden past both ends of the causeway it crosses, on the hazard's cells exactly | User playtest 2026-12-09; L3, L5 |
+| CS-L118 | Ladders and stairs match the way they are walked: the Millrace's bank steps, walked east-west, are `slipway_steps_e` / `_w` (code-made quarter turns of the approved N-S piece, `gen/cs3_art_make.steps_ew`); a sweep of every stair, ladder and rope transition on the 66 site maps found no other mismatch | User playtest 2026-12-09; L13-L20 |
+| CS-L130 | CS-7 (WIND) reach: Cairnmoor's four barrow mouths stand on the moors east of Gaia (band **B6**, the airship's country, `AIR_BANDS`); the Windworks and Castle Nocturne are new land (a sky-dock platform north of Gaia, a black isle at (165, 12), its land at least 4 cells from the north seam, `wrap` OK) with stamped landing meadows `wnd_s_windworks_airship` / `wnd_s_nocturne_airship`, airship only (**B7**); the Star Vaults are a town door in Lufenia (**B7**); the Tusk Barrens are walked in from Lufenia (**B7**, no landing within the hike rule's 25 steps). The design sheets (`~/temp/ff-game/cs7/design/site_22.md` .. `site_27.md`) are self-approved under the user's ruling of 2026-12-10. The scripts are `wind/cairnmoor_hub.py` (B1), `cairnmoor_deep.py` (B2, B3), `windworks_lower.py` (1-2), `windworks_upper.py` (3-4, + `windworks_common.py`), `star_vaults.py` (B1-B3), `nocturne_lower.py` (1F-3F), `nocturne_upper.py` (4F-6F, + `nocturne_common.py`), `tusk_barrens.py`, `tusk_caves.py` (B1, B2, the calving hall), shared `wind/cs_wnd_common.py`; the world doors `wind/world_sites_cs.py`, Lufenia's stair `wind/lufenia_vaults.py`, Gaia's clue people `wind/town_gaia_cs.py` (the table above names the planned scripts) | Rule 15, D-CS3 |
+| CS-L131 | The Starseer (153, base deepeyes) reads at 3.1, 1.03x its base: deepeyes is a floating sheet (no `crop`), and 3.15 / 3.2 overflow a 2048 page; it stands over two bigeyes, its colour (teal to star violet) and its size against them mark it (`siteBossLook` `MIN_K.starseer` 1.03, a guardrail re-baseline). The monster atlas's extra-page cap rises 68 -> 73 (`MAX_EXTRA_PAGES`; 85 pages, 78 hi-res, 140 hi-res sheets, GPU worst case 140.3 MB of 160) | D-CS8, CS-L47; standing rule |
+| CS-L132 | The bosses (400 seeds, a typical party at the boss level, 3 potions; one level below in brackets): 151 Barrow Thane (death_knight, 2.35) L28 86.8 % (77.3 %); 152 Gear Colossus (iron_golem, 3.2, cropped) L30 92.0 % (80.5 %); 153 Starseer (deepeyes, 3.1) L30 91.3 % (87.3 %); 154 Lord Nocturne (vampire_lord, 2.35) L32 92.3 % (74.5 %); 155 Tusk King (hill_gigas, 3.5, cropped) L31 90.0 % (87.0 %). Each `bossLevel` is the first level at about 89 %; the Barrow Thane (86.8 % at L28, 92.3 % at L29) keeps L28, Cairnmoor's B6 band. The Barrow Thane takes the heavy attack (`attackAnim: heavy`, as its base) | D-CS8; balance calls under the standing rule |
+| CS-L133 | M12 linked levers: an inspect lever's `requiredFlags` (all must hold; `blockedText` otherwise) is read by the field (`fieldRulesSites`), the solver (`siteGraph.inspectOutcome`) and the compiler (`map_checks.INSPECT_KEYS`). Cairnmoor's capstone answers once both ward levers are thrown, in either order; Castle Nocturne's moon doors once both mirrors of their hall are turned (the mirrors are toggles, so a turned-away mirror closes nothing already open: the door keeps its flag, `once`). A stair under a floor piece (the capstone, the vault seal) is a non-blocking 2x2 deco with a gate and a `requiredFlag` transition on its cells and an open-art patch on the flag | M2, M12, D-CS9 |
+| CS-L134 | M10 herd (`src/systems/fieldRulesHerd.ts`): `MapNPC.placements` (its own cell first); each map entry picks `(fnv1a(id) + entry) % n`, skipping a cell the hero loads onto (an entrance or the saved cell) or one another herd beast took; the entry count is in memory, never saved. The chosen cells go into the map copy the rules and the scene read. The solver blocks every placement at once (`siteLoad.herdBlocked`), so no placement can close a route; the barrens' four mammoths each have their own lines (`actOneDialog`) | M10 |
+| CS-L135 | Castle Nocturne's crag: the icon's top-right cell (167, 12) has no art (alpha collision) and no land beside it, which left one stranded walkable cell; it is rock (`CRAG`, the crag shows through the corner), exempt from the icon's ground rule. The Windworks' far landings, cut off by the folded bridges in the base state, are reach `roots` of floors 1 and 3 (their stair arrivals), so the compiler's reachability sees them | Rule 7.2-4, L22 |
+| CS-L136 | Lufenia's three CS-7 people (the stargazer, the watcher, the trapper) are visitors and speak the common tongue from the start (the clues must speak from the band's start, L5); the Star Vaults' stair look is plain text (it describes the lintel's three signs), and only the vaults' own steles are written in the old tongue through `lufenia_people.written` (plain after `LUFENIAN_LEARNED`). `townLandmarks`' written list leaves the stair out | L5, Site 24 sheet |
+| CS-L137 | Re-baselined pins (no behaviour change): `worldSource` spots + 2 (the two landings), `efSizes` hi-res sheets 135 -> 140, the bestiary 150 -> 155 entries (`siteBosses`), `ff1Manifest`'s non-FF1 enemies + 5, `enemyAttack`'s heavy list + barrow_thane, `ptNpcArt` 48 recipes (the mammoth, approved 2026-12-10) | Standing rule |
+| CS-L138 | `sites:walk` (L8) found that a lever on a gated cell (the capstone's foot, a moon door's foot) never answered: the walker (and a player) turns to it by a bump, the gate's refusal line opens a dialog, and the press closes it. A gate on a lever's own cell now keeps only its open line (a conditional message, empty while shut), and `FieldGateRefusal` says nothing for an empty message, so the bump is silent and the press reaches the lever (`tests/scenes/gateNoBounce.test.ts`); the gate's other cells keep their line. The Tusk caves' rope throw moved off the crevasse's gated foot onto the rope coil beside it | L8, L16 |
+| CS-L139 | `sites:walk` (L20) found two state changes that did not show in play: (1) the lit moon door differed from the shut one only at its moon, under the hero's head as he pushes it, so an opened moon door is now the bare passage (the door is gone; `cs7_moon_door_lit` stays on the sheet, unused); (2) the rope coil the throw is read from stayed on the floor, so the thrown coil is gone (patch `cs27_rope_coil`), while the rope hangs in the crevasse | L4, L20 |
+| CS-L140 | `test:fast` found two defects of the wave's world and maps. (1) The isles' stamp (`wind/world_sites_cs._stamp`) turned every cut-off land cell of its 14x14 window to rock, so two snow cells of the mainland east of the sky-dock (187, 14), (187, 15), still in `wnd_highlands`, became mountain; the stamp now rocks only a cut-off piece that stays inside the window (the isle's own land), and it runs in WIND's region content before the zones (`wind/world_nw.content`; idempotent, so the sites' content step re-runs it for its errors), so no rocked isle cell is left in `wnd_mirage_sands`. (2) The Tusk caves' only way up is the rope's transition (`CS27_ROPE`), thrown from inside, so `worldRevalidate`'s "every compiled map has a way out" found none with no flags; that check now also searches with the site flags of the compiled transitions (a site flag opens only its own site's doors, D-CS21; `npm run sites` S2 proves the throw from every state inside, and no v4 save can stand on a site map) | L3, D-CS21 |
+| CS-L141 | Re-baselined pins (no behaviour change): `siteScope` 86 site maps, `scenarioSpawns` + the four WIND world-door scenarios, `EnemyLayoutAi`'s tier scales + 2.35 / 3.1 / 3.2, `wnd_o_lufenia` (the vault stair's transition and entrance; the three visitors of CS-L136 are left out of "every Lufenian speaks the old tongue first" and checked to speak plainly), `schemaValidationFx`'s heavy list + barrow_thane, `gen/selftest_pages` EF-B 140 hi-res sheets with the five bosses' scales | Standing rule |
+| CS-L142 | int-cs7: the playtest fix's edge sweep (`siteEdges.test.ts`) now covers `cs7_sites`, and it caught CS-7's eye well (`cs7_eye_well`, the Star Vaults' seal) carrying its render's baked square of marble floor (fill 1.00, 4 straight sides). `gen/cs7_art_cut.py` `DISC` clears every px outside a disc of r 34.5 native px round the piece's centre (the ring's dark outline kept; the cardinal gold pins' tips beyond the ring and the floor's corner stars go with the floor); the Star Vaults B1 (the seal patch) and B3 recompiled. Not an exemption: the well is a round prop on the vaults' own floor | L13 |
 
 ### Site quality checklist (user playtest 2026-12-05)
 
@@ -1164,6 +1186,92 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
   with the quest check beside it); `npm run sites` 12 sites OK (cs08 2,470 states); `npm run sites:walk -- --only
   cs08,cs03` OK (cs08's way out slides the chute: 86 steps to the boss, 38 out; cs03 222 / 63); `npm run quest --
   --strict` OK.
+
+### int-cs7 result (integration batch, 2026-12-10)
+
+- Cut as `int-cs7` from `mainline` 5d45acf6, then `cs-fix-1209` (c92f07d8, the playtest fixes on CS-3 / CS-4, cut from
+  de712fdf) and `cs-7` (55f9bcc7, WIND) merged in that order: one batch, the integrator's gates once. `cs-fix-1209`
+  merged clean; `cs-7` had 8 conflicts. `mainline` did not move during the batch (no monster-atlas batch landed).
+- Conflicts and how they were resolved (both sides kept everywhere):
+  - Generated outputs (the compiled world, `mode7.json`, `mode7.png`, `mode7_low.png`) taken from `cs-7`, then
+    regenerated: `world.py` all OK, all 114 layout scripts re-run (sources unchanged), every map recompiled (17 min 5 s,
+    peak 14.2 GB); the compiled world now carries cs-fix-1209's walked-in Deepmine door (`ert_cs09_mouth_door`) beside
+    CS-7's WIND doors. `build_assets.py monsters_ai` re-run: the atlas byte-identical to `cs-7`'s (cs-fix-1209 touched
+    no monster file).
+  - The site lever fields: cs-fix-1209's `shake` and CS-7's `requiredFlags` (and `placements` on site NPCs) unioned in
+    `map_checks.INSPECT_KEYS`, `schemaValidationSites` (the lever-only keys) and `types/sites.ts`
+    (`SITE_INSPECT_FIELDS`, `SITE_NPC_FIELDS`).
+  - The decisions table: CS-L110..118, then CS-L130..141; the playtest-fix section before the CS-7 result.
+  - No line ceiling broke; `MAX_EXTRA_PAGES` (73) and the hi-res count (140) needed no change: the rebuild measured
+    140 hi-res sheets on 78 hi-res pages, 85 in all (73 extra), GPU worst 140.3 MB of 160.
+- A real defect found and fixed (CS-L142): the edge sweep `siteEdges.test.ts` (cs-fix-1209) extended to `cs7_sites`
+  caught `cs7_eye_well` with its render's baked floor square; re-cut with the floor keyed out (`cs7_art_cut.py` `DISC`),
+  the Star Vaults B1 / B3 recompiled. No other CS-7 piece failed it.
+- A fast-tier guard trip fixed (no assertion changed): `siteTextures.test.ts` took 90.3 s in `test:full` (52 s of it
+  the cs2 pack's rebuild); the rebuild moved to `siteTexturesCs2Rebuild.test.ts`, as int-cs3 split the CS-3 one.
+- Counts: 28 sites, 86 site maps in scope, 27 site bosses (129-155, bestiary total 155), 43 world-map site icons (CS-7
+  reported 45 on its own branch; cs-fix-1209's walked-in Deepmine mouth replaced its boarded icon pair, 2 fewer).
+- Gates (on `int-cs7`): `world.py` all OK (`sites: OK (28 sites, 27 world doors, 43 icons; no component split)`, land
+  33,113). `build_map.py --check-determinism --changed --base 5d45acf6 overworld` deterministic (full check, the
+  compiler digest differs; 11 min 28 s); `mode7_atlas.py --check-determinism overworld` deterministic (9 s); re-running
+  `world.py` and the compile leaves `git diff --exit-code assets assets-src/maps` clean. `npm run build` OK.
+  `npm run test:fast` 635 files, 17,649 tests passed (4 workers, 290 s, beside the determinism check). `npm run quest
+  -- --strict --mutate --jobs 6` OK: 907,856 states, 71 gate rows and 129 elements, 132 jobs on 6 workers, wall
+  1847 s, cache stored 162cff48cf16 (33 min 46 s; cs-fix-1209's new S10 `nonLoadBearing` row included).
+  `--strict --only c --from-reset` OK: 195 reset states, 6,723,074 states searched (18 min 31 s). `npm run test:full`:
+  the first two runs passed every test (637 files, 17,681 passed and 2 skipped, a cache hit on 162cff48cf16, audit
+  191 s) but tripped the guard above; after the split `npm run test:full` 638 files, 17,681 passed and 2 skipped, a
+  cache hit on 162cff48cf16 (audit 190 s), 9 min 49 s at 2 workers, exit 0. `npm run sites`: 28 sites, 0 failing (cs25
+  186,460, cs27 319,056 states). `npm run sites:walk` over all 28 sites (port 5199; the pre-playtest fresh-save walk):
+  28 sites, 0 failing (86 min 43 s). `sites:pairs --missing`: 270 flag-driven props, 0 missing. `npm run travel`: 80
+  rows, 80 in window. `grind-fit --check` OK. `gen/selftest.py` ALL PASSED (36 min 1 s). `--check` OK: cs1-cs7 art
+  cutters, `cs2_tex_cut --pack cs2|cs3|cs4|cs5|cs6|cs7`, `town_theme_cut`.
+- `sprite_lint` on the five new boss sheets: barrow_thane, gear_colossus and tusk_king clean (info only);
+  `starseer` (a "prop changing hands" side flag on #b5a5ef) and `lord_nocturne` (an atk_follow -> atk_recover motion
+  jump) flagged, but both are their bases' flags carried by the palette swap (deepeyes, vampire_lord flag the same
+  frames on `mainline`), not CS-7 defects. The mammoth is a field sheet; `sprite_lint` reads battle sheets only (no
+  idle cell), and `gen/selftest.py` re-imports it byte for byte.
+- No re-baseline: no balance guardrail tripped. The boss win rates were not re-measured: the merge changed no enemy
+  record, AI or battle code (cs-fix-1209 touched none); CS-7's figures (CS-L132) stand.
+
+### Playtest fix result (branch `cs-fix-1209`, 2026-12-09)
+
+The user's playtest of 2026-12-09 on six sites (14 items), then the edge sweep over every site prop (coordinator,
+2026-12-10). Decisions CS-L110..CS-L118. Before / after crops: `~/temp/ff-game/fix1209/crops/` (one per item),
+the sweep's sheets `~/temp/ff-game/fix1209/edges/`.
+
+- **Millrace (cs28).** (1) The bank steps walked east-west are `slipway_steps_e` (CS-L118); a sweep of every stair,
+  ladder and rope transition on the 66 site maps found no other mismatch. (2) The pump wheel is the user's render
+  (`fix1209-millrace`), a wheel in a stone race with no hard cut where its beam met the face. (3) The spillway drains
+  through a niche cut into lock C's south wall and pours out of an arch in B3's landing wall into a stone-rimmed
+  splash pool (CS-L112).
+- **Deepmine (cs09).** (4) The world door is the mouth's own cell, walked into from the forest (CS-L111; the patch
+  `ert_cs09_mouth_door`, a `nonLoadBearing` row of S10). (5) The blasts shake the camera (`shake` on a lever,
+  `src/rendering/cameraShake.ts`; `tests/rendering/cameraShake.test.ts`). (6) The points pieces are code-made and
+  show the thrown track. (7) B2's and B3's lines wind through two curves each, round crystal outcrops and under gold
+  veins (CS-L113); the shimmer skips a wet cell an object blocks (`site_paint.water_field`, the collision).
+- **Undercroft (cs10).** (8) Melmond's two ruined houses are the user's render (`fix1209-melmond-ruins`), 5x4 as the
+  town's houses, the hatch a composite cell (CS-L116). (9) The coal heap is the user's render on a clear background.
+  (10, 11) B2's channel has a true T and every channel end a drain grate (CS-L114).
+- **Basilisk Mire (cs11).** (12) Each warden faces along its lane, its eyes on the lane's line, the glare running past
+  both ends of the causeway on the hazard's cells (CS-L117).
+- **Sand-Keel (cs12).** (13) The funnel is a drop into the Keelmaw's pit; the boss holds the neck to its den, a rope
+  climbs back to the funnel's lip (CS-L110).
+- **Mistwood (cs13).** (14) Before: no shortcut; every return to the ninjas meant the rhyme again, G0 -> G1 (E) -> G2
+  (N) -> G3 (W) -> G4 (N) -> the glen (leaving was quick: every wrong exit leads to G0). Now the ninjas' trail runs east
+  out of G0 to the glen once `CS13_BOSS` is set, bamboo and a gate before; a waymark and the elder's line hint it; an
+  S4 `shortcut` (CS-L115). The walkthrough's way out after the boss: 41 steps.
+- **Edge sweep (CS-1..CS-6, 385 pieces).** Two scratch metrics (the opaque frame of each piece's cells, and how much
+  of each side of its opaque box the silhouette runs flush along) flagged 42 pieces; each was looked at in its map.
+  The wall-face pieces are inset panels of a face by design and read as such; the solid floor squares (the cave-in
+  plug, the ossuary pit, the bulkheads, the secret walls, the King's door) are square on purpose. One real defect left
+  after the coal heap and the pump wheel: the pit rope carried a baked square of sand and planks (my own prompt asked
+  for a wall behind it); redrawn alone on magenta by `fix1209-fire-fix1`. New test `tests/data/siteEdges.test.ts`: a
+  floor-standing or lying site prop may not be a solid square with three or more straight sides (it fails on
+  mainline's coal heap); its exemptions name their reasons.
+- **Drive jobs** (all self-approved): `fix1209-millrace`, `fix1209-deepmine`, `fix1209-melmond-ruins`,
+  `fix1209-undercroft`, `fix1209-mire`, `fix1209-fire`, `fix1209-fire-fix1`.
+- **Gates.** Every touched layout script re-runs byte for byte, and so do the 66 site maps and Melmond, recompiled. `world.py`: OK (`sites` 23 sites, 20 world doors, 31 icons, no component split). The world compile, `--check-determinism --changed overworld` (a full check: the compiler digest changed) and `mode7_atlas.py --check-determinism` all pass. `npm run build`: OK. `npm run test:fast` (2 workers): 629 files, 16,826 tests passed in 487 s. `npm run quest -- --strict`: OK. `--strict --mutate`: OK (132 jobs on 6 workers, 1845 s, a cache miss whose result is now stored as ebcacb769227). `npm run sites`: 23 sites, 0 failing. `npm run sites:walk -- --only cs09,cs10,cs11,cs12,cs13,cs28` (port 5199): 6 sites, 0 failing. `sites:pairs --missing`: 238 flag-driven props, 0 missing. `npm run travel`: 80 rows in window. `grind-fit --check`: OK. `gen/selftest.py`: ALL PASSED. `cs3_art_cut.py --check` and `cs4_art_cut.py --check`: OK.
 
 ### int-cs56 result (integration batch, 2026-12-09)
 
@@ -1520,6 +1628,84 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
 | L27 | pass: ladders and hatches only | pass: every door is a drawn doorway (`teleports`) | pass: stairs only | pass: the drop on 1F is drawn with a drift and a look |
 | L28 | pass: the flooded holds shimmer | pass: the rock pool shimmers | pass: the lagoon and the grotto pools shimmer and follow the tide patches | n/a (snow and ice) |
 | L29 | pass: L28 (S23, Oxyale) | pass: L26 | pass: L25, the nearest to Onrac | pass: L27 by the Waterfall |
+
+### CS-7 result (branch `cs-7`, WIND sites 22, 23, 24, 25, 27)
+
+- Built from the design sheets `~/temp/ff-game/cs7/design/` (self-approved, CS-L130). It has 20 maps and 62 chests:
+  - Cairnmoor: the hub and 2 deep floors, 11 chests, four barrow mouths into one hub (B6, L28);
+  - the Windworks: 4 floors of the derelict sky-dock, 12 chests (B7, L30);
+  - the Star Vaults: 3 floors under Lufenia's observatory, 10 chests (B7, L30);
+  - Castle Nocturne: 6 floors, 16 chests (B7, L32);
+  - the Tusk Barrens: the barrens, 2 cave floors and the calving hall, 13 chests (B7, L31).
+- Doors: 7 world doors and 1 town door. The world doors are the four cairn mouths east of Gaia, the Windworks and Castle Nocturne on two new isles with stamped landings (`wnd_s_windworks_airship`, `wnd_s_nocturne_airship`; Nocturne's land at least 4 cells from the north seam, `wrap` OK), and the Tusk Barrens, walked in from Lufenia. The town door is Lufenia's vault stair (`lufenia_vaults`). Clue people stand in Gaia and Lufenia (Lufenia's three are visitors who speak the common tongue, CS-L136).
+- Engine:
+  - M10 herd placements (`src/systems/fieldRulesHerd.ts`, CS-L134).
+  - M12 linked levers through an inspect lever's `requiredFlags` (field, solver, compiler; CS-L133).
+  - A gate whose message resolves empty refuses silently (`FieldGateRefusal`, CS-L138).
+  - The Tusk Barrens' thin ice is CS-5's M9 cracks (`MapData.cracks`); no new rule.
+- Bosses 151-155 (CS-L131, CS-L132): Barrow Thane 86.8 % at L28, Gear Colossus 92.0 % at L30, Starseer 91.3 % at L30, Lord Nocturne 92.3 % at L32, Tusk King 90.0 % at L31.
+- Art: 17 Drive jobs, all prefixed `cs7-`. Cut by `gen/cs7_art_cut.py` and `cs2_tex_cut.py --pack cs7`; both `--check` byte for byte.
+  - 11 prop and icon sheets: `cs7-cairn-pairs`, `-cairn-props`, `-icons`, `-icons-b`, `-noct-pairs`, `-noct-props`, `-tusk`, `-vault-pairs`, `-vault-props`, `-wind-pairs` and `-wind-props`.
+  - 5 texture sets: `cs7-tex-cairnmoor`, `-tex-windworks`, `-tex-vaults`, `-tex-nocturne` and `-tex-barrens`.
+  - The mammoth field sheet: `cs7-mammoth`.
+- `npm run sites`: all 28 sites OK. State counts: cs22 4,703, cs23 9,795, cs24 6,595, cs25 186,460 and cs27 319,056. `sites:pairs`: 267 props, 0 missing.
+- `npm run sites:walk -- --only cs22,cs23,cs24,cs25,cs27 --port 5197`: all 5 OK, after the fixes of CS-L138 and CS-L139.
+
+  | Site | In | Levers | Out | Time |
+  |---|---|---|---|---|
+  | cs22 | 101 steps | 3 | 77 | 181 s |
+  | cs23 | 145 | 2 | 135 | 210 s |
+  | cs24 | 101 | 1 (3 steps lit) | 76 | 161 s |
+  | cs25 | 317 | 6 | 219 | 347 s |
+  | cs27 | 159 | 1 | 172 | 278 s |
+
+  Every site was saved and loaded at the boss and left by EXIT. On cs27 the thin ice `CS27_THIN_4` and the barrens' rope were off screen, so L20 could not check them; `sites:pairs` and the solver still cover their pairs.
+- World: `world.py` all OK; `sites: OK (28 sites, 27 world doors, 45 icons; no component split)`; coverage OK.
+- Determinism and layouts:
+  - `build_map.py --check-determinism --changed overworld`: deterministic. It fell back to the full check because the compiler digest differs.
+  - `mode7_atlas.py --check-determinism overworld`: deterministic.
+  - Every CS-7 layout script, Lufenia, Gaia and `world.py`, re-run, leaves `assets-src/maps` clean.
+- `npm run build`: OK.
+- `npm run test:fast` (2 workers): 633 files, 17,630 tests, all pass. The first run had 7 failures in 6 files. Five were pins (CS-L141). Two were real defects (CS-L140): two snow cells of the mainland became rock, and the Tusk caves' rope-only way out failed the way-out check.
+- `npm run quest -- --strict`: OK, proof (c) 907,856 states.
+- Other checks:
+  - `npm run travel`: 80 rows in window.
+  - `grind-fit --check`: OK.
+  - `gen/selftest.py`: the EF-B count was raised to 140 hi-res sheets for the five bosses; `run_scale` then passed with 0 failures.
+  - `cs7_art_cut.py --check` and `cs2_tex_cut.py --pack cs7 --check`: OK.
+- Not run here: the integrator's `--mutate`, `--from-reset` and `test:full`. No gate-table row or `nonLoadBearing` entry was added, and no site door is behind a story gate item.
+- Weak points for the playtest:
+  - The Windworks' sky gaps (`≈`) take the water shimmer.
+  - The Starseer is only 1.03x its base (CS-L131).
+  - `cs7_moon_door_lit` art is unused (CS-L139).
+  - The Barrow Thane wins 86.8 % at L28, below the 89 % target.
+  - The Q10 boss looks are open for the user.
+
+### CS-7 site quality checklist (Q1-Q10, L1-L29)
+
+| Rule | cs22 Cairnmoor | cs23 The Windworks | cs24 The Star Vaults | cs25 Castle Nocturne | cs27 The Tusk Barrens |
+|------|------|------|------|------|------|
+| Q1 / L11 / L22 | pass: the capstone rolls aside onto a drawn stair (its open art a patch); no opening in a wall | pass: no wall opening; each bridge is drawn spanning or hanging folded | pass: the seal opens onto the eye-well's drawn stair | pass: each moon door is drawn shut in a 2-row face; open, it is the bare passage (CS-L139) | pass: the crack drops through drawn broken ice; the crevasse's rope ladder is drawn once thrown |
+| Q2 / L4 / L20 | pass: ward levers up / down, ward lamps cold / lit, capstone shut / open (`sites:pairs`) | pass: turbines still / turning, their levers STOP / GO, the bridges spanning / folded | pass: the three plates dark / lit step by step (`stepFlags`), the seal shut / open, the lens case shut / lit | pass: mirrors to the wall / to the window, the beams of moonlight drawn on the floor, moon doors shut / open (the bare passage) | pass: thin ice whole / cracked (the mark), the rope coil on the floor / gone, the crevasse bare / with its rope (CS-L139) |
+| Q3 / L5 | pass: Gaia's shepherd ("both wards"), the north mouth's look ("light both wards"), a ward sigil over each ward lever | pass: Gaia's rigger (the turbine), the door's brass plate, a rigger's table by each lever naming both bridges | pass: Lufenia's stargazer ("Lantern, Wheel, Crown"), the stair's lintel, the star chart on B1's wall; the steles in the old tongue until `LUFENIAN_LEARNED` | pass: Lufenia's watcher ("both mirrors"), the castle arch, the hall's look under the windows, the words beside each moon door | pass: Lufenia's trapper ("thin ice", the rope), the tusk arch's sign ("THIN ICE"), the skull sign on the shore |
+| Q4 / L3 | pass: S6 holds both wards and the capstone (no way down without both, either order) | pass: S6 holds each turbine; each far landing needs its bridge | pass: S6 holds the star walk and the lens; a wrong order resets the walk (the serpent is a false sign, a look only) | pass: S6 holds each mirror and each moon door | pass: the thin ice is the only way into the caves; the rope is the only way back up (S2 / S2' hold) |
+| Q5 / L2 | pass: 151 Barrow Thane with two ghasts | pass: 152 Gear Colossus with two guardians | pass: 153 Starseer with two bigeyes | pass: 154 Lord Nocturne with two bloodbones | pass: 155 Tusk King with two sabertooths |
+| Q6 / L10 / L19 | pass: `cairnmoor` | pass: `windworks` | pass: `vaults` | pass: `nocturne` | pass: `barrens`, `frost` (the caves) |
+| Q7 / L1 / L16 | pass: biers, niches, urns, slabs, cairns, the throne and every lever answer | pass: turbines, levers, winches, tables, gear walls and the wreck answer | pass: plates, steles, shelves, the orrery, globes and the telescope answer | pass: mirrors, coffins, the organ, portraits and the throne answer | pass: the tent, skulls, the frozen mammoth, the crevasse, the cracked ice and the tusk throne answer; each mammoth has its own lines |
+| Q8 | pass: the thane's effigy and empty throne, the shepherd's mark | pass: the derelict sky-dock, the golem blueprints, the wreck of a small airship | pass: the old tongue on the steles, the smashed globe, the eye of stars | pass: the moon that opens doors, the portrait gallery, the rose altar | pass: the trappers' empty camp, the old mammoth's grave, the herd that is never where it was |
+| Q9 / L8 | `sites:walk` (below) | as cs22 | as cs22 | as cs22 | as cs22 |
+| Q10 / L2 | open for the user: barrow bronze plate at 2.35 over ghasts | open for the user: copper iron at 3.2 over guardians | open for the user: star violet at 3.1, only 1.03x its base (CS-L131) | open for the user: midnight-blue cloak at 2.35 over bloodbones | open for the user: frost-blue skin at 3.5 over sabertooths |
+| L6 / L7 | the pack brief came first; the design sheets were written alongside the build (self-approved) | as cs22 | as cs22 | as cs22 | as cs22 |
+| L9 | sim (CS-L132) | sim | sim | sim | sim |
+| L12 | the playtest runs after the merge | | | | |
+| L13 | no secret door | no secret door | no secret door | no secret door | no secret door |
+| L14 / L15 | pass (`siteCraft`) | pass (the turbine blades answer, spread from their foot) | pass | pass | pass |
+| L17 / L18 / L23 / L24 / L25 | pass (`siteCraft2` `wallFaults`) | pass | pass | pass | pass |
+| L21 | pass | pass | pass | pass | pass |
+| L26 | no sequence | no sequence | pass: each plate lights as it is stepped (`stepFlags`) | no sequence | no sequence |
+| L27 | pass: four barrow stairs and the capstone's stair | pass: stairs and gangways | pass: the lintel stair, the seal's stair | pass: stairs only | pass: the drop is drawn broken ice; the way back is the drawn rope |
+| L28 | pass: B2's peat pools shimmer | the sky gaps take the water shimmer (a weak point, below) | n/a | n/a | pass: the lake's open water and the cave's meltwater shimmer |
+| L29 | pass: L28 (B6, the moors) | pass: L30 | pass: L30 | pass: L32, the deepest | pass: L31 (on foot from Lufenia) |
 
 ## 18. CS-1 lessons (user playtest round, 2026-12-05/06)
 

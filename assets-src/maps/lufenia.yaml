@@ -27,7 +27,7 @@ ground: |
   ####......................................######
   ###........................................#####
   ##..........................................####
-  #............................................###
+  #..........,,................................###
   #.................................,...........##
   #.................................,...........##
   #.................................,,,,........##
@@ -67,6 +67,7 @@ ground: |
   #######################::#######################
 entrances:
   gate: [23, 41]
+  lufenia_vaults: [11, 6]
 objects:
 - type: prefab
   name: house_elder
@@ -403,6 +404,16 @@ objects:
 - {type: signpost, x: 25, y: 39}
 - type: deco
   parts:
+  - [cs7_vault_stair_0_0, cs7_vault_stair_0_1]
+  - [cs7_vault_stair_1_0, cs7_vault_stair_1_1]
+  x: 11
+  y: 4
+  walk_cells:
+  - [0, 1]
+  - [1, 1]
+  behind_rows: 0
+- type: deco
+  parts:
   - [luf_cupola_0_0, luf_cupola_0_1]
   x: 23
   y: 4
@@ -692,6 +703,30 @@ npcs:
     text: ['My son wants to fly. I tell him our people did once, and came down again for a reason.', Nobody remembers the reason now. Only the
         coming down.]
   - text: ['Pehl osso, mira vanth.']
+- id: luf_cs24_stargazer
+  sprite: mage
+  x: 13
+  y: 6
+  dialog:
+  - text: ['I came to Lufenia for its sky. The scholars let me read their vault stair''s lintel, the one by the dome.', 'Down there the floor
+        is a star map. Step its signs in the old order: Lantern, Wheel, Crown.', The Serpent is the false sign. Step on it and the sky goes dark
+        again.]
+- id: luf_cs25_watcher
+  sprite: young_woman
+  x: 44
+  y: 6
+  dialog:
+  - text: ['From this glass you can see a black castle on an isle far to the north-west, where only an airship goes.', 'Castle Nocturne. Its doors
+        open to moonlight alone, and the moonlight comes in by mirrors.', 'Turn both mirrors of a hall to its moon door, or it stays shut. One
+        is never enough.']
+- id: luf_cs27_trapper
+  sprite: labourer
+  x: 26
+  y: 33
+  dialog:
+  - text: ['I trap the Tusk Barrens, the ice east of here where the mammoths graze. They wander; never the same place twice.', Mind the thin ice
+        by the frozen pool. It cracks and drops you into the caves under the snow., There's an old rope down there. Throw it up the crevasse and
+        you've a way back.]
 inspect:
 - x: 25
   y: 39
@@ -731,9 +766,15 @@ inspect:
         WHO BUILT IT.']
   - text: [The letters are Lufenian. You cannot read them., 'Uvo mira ventoss uvo sathi deveth, sarrin ven sallatir tiel thrim qel si dravai.',
       'Avesh dar''em an-sorai: Qel Ventoss Thrim Qel Miradh. Sevai, Omu Sevai Uvo Sorr Ae''lun.']
+- x: 11
+  y: 4
+  text: [A marble stair between two armillary posts goes down under the observatory., 'The lintel is carved in the old tongue with three signs:
+      a lantern, a wheel, a crown.']
 transitions:
 - {x: 23, y: 43, targetMap: overworld, targetEntrance: wnd_lufenia}
 - {x: 24, y: 43, targetMap: overworld, targetEntrance: wnd_lufenia}
+- {x: 11, y: 5, targetMap: wnd-star-vaults-b1, targetEntrance: arrival}
+- {x: 12, y: 5, targetMap: wnd-star-vaults-b1, targetEntrance: arrival}
 encounterChance: 0
 encounters: []
 canSave: true

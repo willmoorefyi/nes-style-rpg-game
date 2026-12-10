@@ -39,10 +39,21 @@ function inspectFields(path: string, c: Rec): void {
   for (const k of ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag']) {
     if (c[k] !== undefined && typeof c[k] !== 'string') throw new ValidationError(`${path}.${k}: expected string`);
   }
-  for (const k of ['blockedText', 'onText', 'offText']) if (c[k] !== undefined) strings(`${path}.${k}`, c[k]);
+  for (const k of ['blockedText', 'onText', 'offText', 'requiredFlags']) if (c[k] !== undefined) strings(`${path}.${k}`, c[k]);
   if (c.once !== undefined && typeof c.once !== 'boolean') throw new ValidationError(`${path}.once: expected boolean`);
-  const leverOnly = ['once', 'requiredFlag', 'blockedText', 'onText', 'offText'].filter((k) => c[k] !== undefined);
+  if (c.shake !== undefined && !(isInt(c.shake) && c.shake > 0 && c.shake <= 2000)) throw new ValidationError(`${path}.shake: expected ms in 1..2000`);
+  const leverOnly = ['once', 'requiredFlag', 'requiredFlags', 'blockedText', 'onText', 'offText', 'shake'].filter((k) => c[k] !== undefined);
   if (leverOnly.length && effects.length === 0) throw new ValidationError(`${path}: ${leverOnly.join(', ')} only on a lever (setFlag, clearFlag or toggleFlag)`);
+}
+
+/** CS-7 (M10): a herd NPC's placements: at least two cells on the map, the first its own cell; it never wanders and
+ *  is no chest (a chest must stay where its flag says). */
+function placementsField(path: string, o: Rec, width: number, height: number): void {
+  if (!Array.isArray(o.placements) || o.placements.length < 2) throw new ValidationError(`${path}.placements: expected [[x, y], ...] (2 or more)`);
+  o.placements.forEach((c: unknown, j) => cell(`${path}.placements[${j}]`, c, width, height));
+  const [x, y] = o.placements[0] as number[];
+  if (x !== o.x || y !== o.y) throw new ValidationError(`${path}.placements[0]: expected the NPC's own cell (${String(o.x)}, ${String(o.y)})`);
+  if (o.wander || o.chestFlag !== undefined) throw new ValidationError(`${path}.placements: not on a wandering NPC or a chest`);
 }
 
 /** M7: the dark's areas (on the map), its light flag and its two radii (whole cells, the lit one at least the unlit). */
@@ -94,6 +105,7 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
   validateTideFields(data);                                 // CS-6: the tide and the flames
   (Array.isArray(data.npcs) ? data.npcs : []).forEach((n: unknown, i) => {
     const o = object(`MapData.npcs[${i}]`, n);
+    if (o.placements !== undefined) placementsField(`MapData.npcs[${i}]`, o, width, height);   // CS-7: M10
     if (o.chestGold === undefined) return;
     if (!isInt(o.chestGold) || o.chestGold <= 0) throw new ValidationError(`MapData.npcs[${i}].chestGold: expected a positive integer`);
     if (typeof o.chestFlag !== 'string' || o.chestItem !== undefined) {

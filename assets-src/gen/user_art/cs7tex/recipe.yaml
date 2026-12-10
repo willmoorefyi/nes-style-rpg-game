@@ -1,0 +1,906 @@
+note: 'CS-7: the WIND sites'' matched texture sets; gen/cs2_tex_cut.py --pack cs7 cuts them'
+sets:
+  cs7-tex-barrens:
+    date: '2026-12-07'
+    file: cs7-tex-barrens.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs7-tex-barrens
+      maps: wnd-tusk-barrens
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs7t_barrens_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs7t_barrens_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs7t_barrens_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs7t_barrens_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs7t_barrens_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs7t_barrens_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs7t_barrens_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs7t_barrens_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: barrens
+      render_size:
+      - 1536
+      - 1024
+      water: open black lake water in a hole in the ice, dark blue-black with slow ripples and a few floating ice chips; seamless
+        both ways
+    sha256: f10cd6a10817a207789fcfb991d3465d2c0d417310a50010da2f6e815459f7f1
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs7-tex-cairnmoor:
+    date: '2026-12-07'
+    file: cs7-tex-cairnmoor.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: false
+        soft: true
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs7-tex-cairnmoor
+      maps: wnd-cairnmoor-b1 .. -b3
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs7t_cairnmoor_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs7t_cairnmoor_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs7t_cairnmoor_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs7t_cairnmoor_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs7t_cairnmoor_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs7t_cairnmoor_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs7t_cairnmoor_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs7t_cairnmoor_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: cairnmoor
+      render_size:
+      - 1536
+      - 1024
+      water: black peaty bog water seeping into a sunken pool, dark brown-black with faint red-brown glints and a few floating
+        moss tufts; seamless both ways
+    sha256: 41b89c57aa0367810777b0ca47ec4641cf571f0c01ab14d5619bf4f150ded107
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs7-tex-nocturne:
+    date: '2026-12-07'
+    file: cs7-tex-nocturne.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs7-tex-nocturne
+      maps: wnd-nocturne-1f .. -6f
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs7t_nocturne_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs7t_nocturne_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs7t_nocturne_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs7t_nocturne_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs7t_nocturne_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs7t_nocturne_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs7t_nocturne_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs7t_nocturne_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: nocturne
+      render_size:
+      - 1536
+      - 1024
+      water: a still dark moat of black-green water under the castle, a few pale moon glints and a drifting dead leaf; seamless
+        both ways
+    sha256: 8e0fbb9de4a19be5dcde749054c9b12e856120cbc19eb1f63cab91b1c8c675bc
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs7-tex-vaults:
+    date: '2026-12-07'
+    file: cs7-tex-vaults.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs7-tex-vaults
+      maps: wnd-star-vaults-b1 .. -b3
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs7t_vaults_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs7t_vaults_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs7t_vaults_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs7t_vaults_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs7t_vaults_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs7t_vaults_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs7t_vaults_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs7t_vaults_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: vaults
+      render_size:
+      - 1536
+      - 1024
+      water: a still black reflecting pool in a sunken basin, mirroring tiny white stars; seamless both ways
+    sha256: 2d7a06d84ec52a0b6b706d87b71a8d2f29c068d2895200f9a9602c52ee36d49e
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)
+  cs7-tex-windworks:
+    date: '2026-12-07'
+    file: cs7-tex-windworks.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: _
+      guide_px_per_native_px: 1.75
+      job: cs7-tex-windworks
+      maps: wnd-windworks-1 .. -4
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: cs7t_windworks_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: cs7t_windworks_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: cs7t_windworks_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: cs7t_windworks_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: cs7t_windworks_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: cs7t_windworks_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: cs7t_windworks_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: cs7t_windworks_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: windworks
+      render_size:
+      - 1536
+      - 1024
+      water: 'the open sky seen far below through a gap in the decks: soft white and pale blue clouds drifting over a pale
+        blue void, no ground in sight; seamless both ways'
+    sha256: 38bcef60d225ff69f1f49af1c66fff185e1a143351c5b86811ef5f2f4b82441c
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)

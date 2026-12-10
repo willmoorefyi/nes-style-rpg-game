@@ -146,7 +146,7 @@ gravemaw: {scale: 3.5, tex: 3.5, smooth: [despur]}           # 1.75x the hyenado
 # CS-4 (the FIRE sites; the self-approved design sheets 2026-12-09)
 keelmaw: {scale: 2.4, tex: 2.4, smooth: [despur]}            # 1.2x the sand worm's 2: 230 px over its two 136 px scorpions
 mistfang: {scale: 2.95, tex: 2.95, smooth: [despur]}         # 1.18x the weretiger's 2.5: 204 px over its two 180 px werewolves
-cinderheart: {scale: 3.25, tex: 3.25, smooth: [despur], crop: true}   # msr-fix L26: on the hand-fixed fire gigas (cropped 123 x 134) 3.4 / 3.3 do not fit one page, 3.25 does: 1.08x the fire gigas's 3; crop: its 128-px cells at 3.5 fit 16 a page, not its 17 frames (CS-L69); int-msr L25: the redrawn fire gigas's 19 frames (cropped 143 x 117) fit one page at 3.4, not 3.45 / 3.5, so 1.13x the fire gigas's 3
+cinderheart: {scale: 3, tex: 1, smooth: [despur]}   # msr-fix2 L27: the fire gigas's forward hammer ATTACK (user 2026-12-10) widens its cropped cell to 146 x 134; no hi-res scale over 3 fits 19 frames on one page (5 a row needs <= 2.8), so A4's fallback at its base's 3; it reads above its pyrolisk escorts. Before: L26 3.25 (3.4 at int-msr L25)
 rime_wyrm: {scale: 2.4, tex: 2.4, smooth: [despur]}   # 1.2x the wyrm's 2 (CS-L69: not the white dragon, whose 238-px sheet fits 15 frames a page at 2.4, not 17): 235 px over its 155 px winter wolves
 # CS-5 (the ORDEAL sites; the self-approved design sheets 2026-12-09)
 tempest: {scale: 3, tex: 3, smooth: [despur]}   # CS-L78: the air elemental's own 3 (k 1.0): 276 px, 1.73x its two 160 px gargoyles. No hi-res scale over 3 fits its 17 frames on one 2048 page (162-px cells, the union box the whole width; cropped or not, 3.05-3.5 leave 15 a page at most), so the boss keeps its base's size and reads above its escorts by them alone
@@ -206,3 +206,8 @@ wreck_naga: {scale: 2.4, tex: 2.4, smooth: [despur]}   # pass CS-6: 1.2x the wat
 mirage_sphinx: {scale: 2.9, tex: 2.9, smooth: [despur]}   # pass CS-6: 1.16x the sphinx's 2.5 (278 px over its 130 px cobras; at 2.95 its 17 frames of 378 px fit 16 a page, CS-L103)
 tide_king: {scale: 2.95, tex: 2.95, smooth: [despur]}   # pass CS-6: 1.18x the sahagin prince's 2.5 (192 px over its 130 px sahagin chiefs)
 jarl_hrimgar: {scale: 2.9, tex: 2.9, smooth: [despur]}   # pass CS-6: 1.16x the ogre chief's 2.5 (302 px over its 152 px winter wolves; CS-L103: not the ice gigas, whose 19 frames do not fit one page at 3.45)
+barrow_thane: {scale: 2.35, tex: 2.35, smooth: [despur]}   # pass CS-7: 1.18x the death knight's 2 (Cairnmoor, over its ghasts)
+gear_colossus: {scale: 3.2, tex: 3.2, crop: true, smooth: [despur]}   # pass CS-7: 1.19x the iron golem's 2.7 (3.2 = 16/5: a 16-px packing unit; 3.15's 63 overflowed a page) (the Windworks, over its guardians)
+starseer: {scale: 3.1, tex: 3.1, smooth: [despur]}   # pass CS-7 (CS-L131): 1.03x deepeyes' 3, the largest 0.05 step whose 21 frames of 128 px fit one 2048 page (a floating sheet cannot crop; 3.15's 63-px unit and 3.2's 16-px unit overflow); 1.96x its bigeyes (the Star Vaults)
+lord_nocturne: {scale: 2.35, tex: 2.35, smooth: [despur]}   # pass CS-7: 1.18x the vampire lord's 2 (Nocturne, over its bloodbones)
+tusk_king: {scale: 3.5, tex: 3.5, crop: true, smooth: [despur]}   # pass CS-7: 1.17x the hill gigas' 3 (cropped: 19 frames of 490 px overflowed a page) (the Tusk Barrens, over its sabertooths)

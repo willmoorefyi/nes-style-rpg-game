@@ -1,0 +1,142 @@
+{
+  "character": "mammoth",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/mammoth/field_2026-12-10.png",
+    "sha256": "7fc348fba48f70b2612b578004e744e5cb63f7038976460c8913e1e3600a4cb9"
+  },
+  "recipe": "field_user.yaml#mammoth",
+  "rendered_in": "ChatGPT (via ~/temp/ff-game/tools/gdrive_jobs.py, job cs7-mammoth)",
+  "rendered": "2026-12-10",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/cs7_art_pack/jobs/cs7-mammoth",
+    "poses_reference.png": "ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 16,
+    "background": "magenta",
+    "pitch": 1.0,
+    "band": "tall",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 16,
+    "offsets": [
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        3
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ]
+    ],
+    "trimmed_outline": [
+      [
+        "down",
+        "stand",
+        3
+      ],
+      [
+        "down",
+        "step_right",
+        3
+      ],
+      [
+        "up",
+        "stand",
+        7
+      ],
+      [
+        "up",
+        "step_left",
+        4
+      ],
+      [
+        "up",
+        "step_right",
+        8
+      ],
+      [
+        "left",
+        "stand",
+        2
+      ],
+      [
+        "left",
+        "step_left",
+        4
+      ],
+      [
+        "left",
+        "step_right",
+        1
+      ]
+    ]
+  },
+  "imported": "2026-12-10",
+  "approved": "2026-12-10",
+  "user_review": "pass CS-7: the Tusk Barrens' herd (M10); self-approved under the user's 2026-12-10 ruling",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

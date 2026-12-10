@@ -6,6 +6,10 @@ curves and two at the riding cart came back unusable, so they are made from appr
   rails at native x 12 and 36 run on the radii 36 and 12 and meet rail_ns / rail_ew at the cell edges) and at
   y = 48 t / 90 deg (so the sleepers turn radial and the ends keep rail_ns's sleeper phase). Nearest px, no new
   colour, binary alpha. SE is drawn; SW, NE and NW are its mirrors.
+- `points_left`, `points_right` (playtest fix 2026-12-09: the render's two frames were the same drawing, a stem from
+  the north splitting west and SOUTH, while the Deepmine B3 junction's lines leave north to WEST and north to EAST):
+  both curves of the junction cell, `rail_curve_nw` (LEFT) and `rail_curve_ne` (RIGHT); the line not set keeps its
+  sleepers but loses its rails' last `POINTS_GAP` px at the stem (the blades thrown away), drawn under the set one.
 - `cart_ride_<ew|ns>_back` / `_front`: the parked cart without the rails it stands on (its rows from the cart's top
   to the wheels' foot, its columns inside the body), drawn under the hero; and that piece's bottom rows (the near
   side and the wheels, from the rim down), drawn over the hero's legs.
@@ -46,6 +50,46 @@ def curves(rail_ns: np.ndarray) -> dict[str, np.ndarray]:
     se = curve_se(rail_ns)
     return {"rail_curve_se": se, "rail_curve_sw": se[:, ::-1].copy(), "rail_curve_ne": se[::-1].copy(),
             "rail_curve_nw": se[::-1, ::-1].copy()}
+
+
+# the rails' metal columns of rail_ns (native px, measured on the cut piece) and how far from the stem edge a thrown
+# line's rails stop
+RAIL_COLS = (range(8, 17), range(32, 40))
+POINTS_GAP = 16
+
+
+def points(rail_ns: np.ndarray) -> dict[str, np.ndarray]:
+    """The points tile in its two states: `points_left` joins north to west, `points_right` north to east."""
+    thrown = rail_ns.copy()
+    for cols in RAIL_COLS:
+        thrown[T - POINTS_GAP:, cols.start:cols.stop, 3] = 0     # rail_ns's bottom rows are a bent curve's stem end
+    full, cut = curves(rail_ns), curves(thrown)
+    out = {}
+    for name, on, off in (("points_left", "rail_curve_nw", "rail_curve_ne"), ("points_right", "rail_curve_ne", "rail_curve_nw")):
+        a = cut[off].copy()
+        top = full[on][..., 3] > 0
+        a[top] = full[on][top]
+        out[name] = a
+    return out
+
+
+def steps_ew(steps_ns: np.ndarray) -> dict[str, np.ndarray]:
+    """The slipway steps for a ledge beside a bed east or west of it (playtest fix 2026-12-09, CS-L118): the approved
+    north-south piece (its treads lit on their north nosing, so it descends south) turned a quarter, so `slipway_steps_e`
+    descends east (nosings on the west) and `slipway_steps_w` west. Same px, same palette."""
+    return {"slipway_steps_e": np.rot90(steps_ns, 1).copy(), "slipway_steps_w": np.rot90(steps_ns, -1).copy()}
+
+
+def ruin_hatches(ruins: dict[str, np.ndarray], hatch: np.ndarray) -> dict[str, np.ndarray]:
+    """The Undercroft's cellar hatch set into each Melmond ruin's courtyard floor (playtest fix 2026-12-09, CS-L116): the
+    ruin's cell (2, 2) with the hatch drawn over it, so the hatch cell keeps the ruin's flags round the boards."""
+    out = {}
+    for name, ruin in ruins.items():
+        cell = ruin[2 * T:3 * T, 2 * T:3 * T].copy()
+        on = hatch[..., 3] > 0
+        cell[on] = hatch[on]
+        out[name.replace("melmond_ruin", "ruin_hatch")] = cell
+    return out
 
 
 def ride(cart: np.ndarray, way: str) -> tuple[np.ndarray, np.ndarray]:

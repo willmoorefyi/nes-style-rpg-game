@@ -7,9 +7,9 @@
   "mode": "redraw",
   "sources": [
     {
-      "file": "user_art/wyvern/msr_2026-12-09.png",
-      "sha256": "e3c3c23d1cb8bfeee1aac967289d83ffe957ed38217b78e3fb86071bc48e0b89",
-      "job": "msr-wyvern-fix2"
+      "file": "user_art/wyvern/msr_2026-12-10.png",
+      "sha256": "477fdda19c8e68e5ad9d9b3d07ad39e38693524b9c34aa2897968627920803e2",
+      "job": "msr-wyvern-fix4"
     }
   ],
   "recipe": "monster_sheet.yaml#wyvern",
@@ -17,16 +17,16 @@
     "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-wyvern",
     "refs": {
       "1_this_monster.png": "5312dbaff45a356c3b345b7cf8b036b67c618d9a1023cade12b7876147b269e3",
-      "2_layout_guide.png": "83c87d03c42590cabe0a31d6c1b9012e83a6c7c072eca4c75f03c2b047157abe",
-      "prompt.txt": "f3928853dea799e3a44fc040b091c7f9769d7a29f7cd401f73d678474dd2c315"
+      "2_layout_guide.png": "3f09141f535666271a4992fc219ad190e603b54872c5f3404df69b9736e52c8f",
+      "prompt.txt": "e21be4c70d1c42bb5d2b629ccbdc6d635939379bc2b19623f9db51c8bdabc262"
     },
     "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
-  "rendered": "2026-12-09",
+  "rendered": "2026-12-10",
   "author": "user (ChatGPT via the Drive pipeline)",
-  "approved": "2026-12-09",
+  "approved": "2026-12-10",
   "grid": [
-    158,
+    140,
     128
   ],
   "bottom_row": 122,

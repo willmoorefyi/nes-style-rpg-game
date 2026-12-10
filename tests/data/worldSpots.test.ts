@@ -84,7 +84,8 @@ describe('world spots (NW-1)', () => {
       .map((n) => ({ ...n, stage: s.id })));
     expect(refs.map((n) => `${n.stage} ${n.kind} ${n.ref}`)).toEqual([
       'S0 gate a1_bridge_gate_w', 'S0 gate a1_bridge_gate_e', 'S2 dock a1_pravoka',   // NW2-E: no S4 / S10 dock
-      'S10 patch ert_cs09_mouth_open', 'S10 patch ert_cs28_culvert_burst',             // CS-3: the canal's site-door icons
+      'S10 patch ert_cs09_mouth_open', 'S10 patch ert_cs09_mouth_door',                 // CS-3 / CS-L111: the canal's
+      'S10 patch ert_cs28_culvert_burst',                                               // site-door icons
     ]);
     for (const n of refs) {
       expect(n.at, `${n.stage}: no cell`).toBeUndefined();

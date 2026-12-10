@@ -3,7 +3,9 @@
  * browser walkthrough (`npm run sites:walk`, scripts/sites-walk.ts). From the first door that needs no site flag, the
  * shortest route (BFS) to the boss (CS-5: a quiet site with no boss, to the first state beside its first chest), then from the state after the boss the shortest route to a way out of the site.
  * A site with `shortcuts` (beacon-2x3: cs03's grotto raft) takes the shortest route to a state with every shortcut
- * flag set first, then on to the boss, so the walk pulls the shortcut's lever and checks its props too.
+ * flag set first, then on to the boss, so the walk pulls the shortcut's lever and checks its props too. A shortcut that
+ * is the boss flag itself (cs13's ninjas' trail, opened by Mistfang's fall: playtest fix 2026-12-09) is set by the
+ * boss fight, so it takes no detour.
  * Each step is the solver's own action: a step in a direction (onto a stair, a plate or the boss cell too), a lever
  * pulled in a direction, or a walk outside from a way out to another door (the browser plans that walk on the map
  * the door stands on).
@@ -32,7 +34,7 @@ export function siteRoute(input: SiteSolverInput): SiteRoute | string {
   const door = starts.findIndex((d) => d.state && d.state.flags.length === 0);
   if (door < 0) return 'no door needs no site flag';
   const start = starts[door].state!;
-  const shortcuts = input.site.shortcuts ?? [];
+  const shortcuts = (input.site.shortcuts ?? []).filter((f) => f !== input.site.boss);
   const toBoss: RouteStep[] = [];
   let origin = start;
   if (shortcuts.length) {

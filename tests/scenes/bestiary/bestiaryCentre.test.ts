@@ -76,7 +76,9 @@ describe('the bestiary centres the idle figure in the preview panel (TS-1)', () 
     expect(bound.length > 0, `${sheet} clamped: ${bound.join()}`).toBe(sheet in CLAMPED);
     // the feet line stays on the battle plain
     const f = atlasFrames(sheet)!;
-    const feet = preview.enemySprite!.getGlobalPosition().y + (f.footRow + 1) * f.scale;
+    // screen px per native px as drawn (figureCentre's scale: a tex-1 sheet's sprite carries its own factor)
+    const px = (preview.enemySprite!.scale.x / f.artScale) * f.scale;
+    const feet = preview.enemySprite!.getGlobalPosition().y + (f.footRow + 1) * px;
     expect(feet).toBeGreaterThanOrEqual(BESTIARY_PLAIN.min);
     expect(feet).toBeLessThanOrEqual(BESTIARY_PLAIN.max);
     preview.destroy();

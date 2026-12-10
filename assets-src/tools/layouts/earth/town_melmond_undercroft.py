@@ -13,9 +13,10 @@ HATCH_LINES = ["A cellar hatch, its boards furred with grey rot. A sour mist bre
 def hatches(ruins: list[tuple[int, int]]) -> dict:
     """The hatches' objects, transitions, entrances and look cells, by ruin (north first)."""
     out = {"objects": [], "transitions": [], "entrances": {}, "inspect": []}
-    for (rx, ry), (name, arrival) in zip(ruins, (("melmond_undercroft_a", "arrival"), ("melmond_undercroft_b", "arrival_b"))):
-        hx, hy = rx + 2, ry + 2
-        out["objects"].append({"type": "deco", "parts": [["cs3_cellar_hatch_0_0"]], "x": hx, "y": hy, "block": False})
+    for (rx, ry), (name, arrival), art in zip(ruins, (("melmond_undercroft_a", "arrival"), ("melmond_undercroft_b", "arrival_b")),
+                                             ("cs3_ruin_hatch_a_0_0", "cs3_ruin_hatch_b_0_0")):
+        hx, hy = rx + 2, ry + 2                        # the hatch set into the ruin's courtyard floor (CS-L116)
+        out["objects"].append({"type": "deco", "parts": [[art]], "x": hx, "y": hy, "block": False})
         out["transitions"].append({"x": hx, "y": hy, "targetMap": "ert-undercroft-b1", "targetEntrance": arrival})
         out["entrances"][name] = [hx, hy + 1]
         out["inspect"].append({"x": hx, "y": hy, "text": list(HATCH_LINES)})

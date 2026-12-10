@@ -125,7 +125,12 @@ describe('worldRevalidate: rule 2, a party inside a map', () => {
 
   it(`every compiled map has a way out within ${WAY_OUT_MAX_MAPS} maps`, () => {
     const ids = parse(readFileSync('assets/maps/ai/index.yaml', 'utf-8')) as string[];
-    const none = ids.filter((id) => id !== 'overworld' && !wayOutSync(id, new Set(), map));
+    // CS-7 (CS-L140): a site map whose way out is opened from inside by its own site's flag (Tusk Barrens' rope, thrown
+    // up the crevasse from the cave) is searched with the site flags of the transitions; `npm run sites` S2 proves the flag
+    // is set from every state inside, and no v4 save can stand on a site map
+    const site = new Set(ids.flatMap((k) => (map(k)?.transitions ?? []).map((t) => t.requiredFlag ?? ''))
+      .filter((f) => /^CS\d\d_/.test(f)));   // site flags open only their own site's transitions (D-CS21)
+    const none = ids.filter((id) => id !== 'overworld' && !wayOutSync(id, new Set(), map) && !wayOutSync(id, site, map));
     expect(none).toEqual([]);
   });
 });

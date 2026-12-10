@@ -3042,13 +3042,13 @@ fire_gigas:
     pack: /Users/wlmmoor/temp/ff-game/msr/packs/msr-fire-gigas
     refs:
       1_this_monster.png: 993cae5e0023b75d1f742b733aaa4e31ca2f9d4e3e9643b53004fb1e61b62f15
-      2_layout_guide.png: b2592e2313b80f7756e678a1be822536fe9406b16124c10b5279a256d622012c
-      prompt.txt: 26dbfaa29bc599b784c3599fe3bf0830da0acf0dde3910984434c44f67090212
+      2_layout_guide.png: fb22ee5cf6752d8169d13a0abe8872fdc5faba301ea5979211df7322b66e7c69
+      prompt.txt: 5f81e96f22e5368b1ea469878e96ad525ec42a42e897d050f8453b9cacd017c1
     tool: ChatGPT via Drive (gdrive_jobs.py)
-  rendered: '2026-12-09'
+  rendered: '2026-12-10'
   renders:
-  - file: user_art/fire_gigas/msr_2026-12-09.png
-    job: msr-fire-gigas-fix1
+  - file: user_art/fire_gigas/msr_2026-12-10.png
+    job: msr-fire-gigas-fix2
     layout:
       all_keys:
       - IDLE
@@ -3095,11 +3095,12 @@ fire_gigas:
       - 128
       - 128
       existing: []
-      fix_of: msr-fire-gigas-8d4dac1de236.png
+      fix_of: msr-fire-gigas-fix1-af0d29fc39fb.png
       floating: false
       foot: 122
       kept:
       - IDLE
+      - WIND
       - CHARGE
       - HURT
       - KNEEL
@@ -3113,7 +3114,7 @@ fire_gigas:
       part: ''
       scale: 3.453125
       sprite: fire_gigas
-    sha256: 0f5fbf912f01de4cfb0fcc023a10345990a14021b8d919cb2856fc6f0d6b0ab9
+    sha256: b410b720ac7a7251ce37c4eb72184e932afaa98289ed079104108a71c45ea6f8
 fire_hydra:
   author: user (ChatGPT via the Drive pipeline)
   mode: add
@@ -5592,6 +5593,8 @@ minotaur:
       sprite: minotaur
     sha256: a6dd3fdf145dab614c876bec45dd26f6a34d87abe46750701341ad9869ac6cd0
 minotaur_zombie:
+  # msr-fix2 L27: the fix3 render's outline blends the key 3-6 render px in (11 dark-magenta native px); no purple in the design
+  key: {band: 6}
   author: user (ChatGPT via the Drive pipeline)
   mode: redraw
   parent: minotaur_zombie_v1
@@ -5599,13 +5602,13 @@ minotaur_zombie:
     pack: /Users/wlmmoor/temp/ff-game/msr/packs/msr-minotaur-zombie
     refs:
       1_this_monster.png: c520f6bfb44bf156382b2ea0b20781f808f4adf92d353ecda239aec918a37267
-      2_layout_guide.png: d306675d4b24ea0c38b80c9856eb9ed77a0d885d8b3a1856ca6840d0406f45a2
-      prompt.txt: f38f3c46d9c037280780e87c1d60e245db0a0f62661d6ece09bb8973b78d218e
+      2_layout_guide.png: 90a08ba945575737930e9db9718c9cc83a92f21d3f5ae0140ed0e2da055195fe
+      prompt.txt: f0f1d249f51f9f71506eafe8b865fc495aed8760c512f92bc86e8567e57db165
     tool: ChatGPT via Drive (gdrive_jobs.py)
-  rendered: '2026-12-09'
+  rendered: '2026-12-10'
   renders:
-  - file: user_art/minotaur_zombie/msr_2026-12-09.png
-    job: msr-minotaur-zombie-fix1
+  - file: user_art/minotaur_zombie/msr_2026-12-10.png
+    job: msr-minotaur-zombie-fix3
     layout:
       all_keys:
       - IDLE
@@ -5646,7 +5649,7 @@ minotaur_zombie:
       - 128
       - 128
       existing: []
-      fix_of: msr-minotaur-zombie-cff126e746f3.png
+      fix_of: msr-minotaur-zombie-fix2-53867cffabe7.png
       floating: false
       foot: 122
       kept:
@@ -5663,7 +5666,7 @@ minotaur_zombie:
       part: ''
       scale: 3.453125
       sprite: minotaur_zombie
-    sha256: f1172ee4cdac24e5a95a083d0c60c0ec3d042fe89977c4a76f44bc2dd53824b9
+    sha256: 1b2c80250b4c3b96f3aa3da9091c983d0215a7bccb1e13b75602f437c83df903
 mummy:
   author: user (ChatGPT via the Drive pipeline)
   mode: redraw
@@ -7004,13 +7007,13 @@ sahagin_chief:
     pack: /Users/wlmmoor/temp/ff-game/msr/packs/msr-sahagin-chief
     refs:
       1_this_monster.png: 6d16de6b404237267f876f7bd5e5b6fabae2ede48820b34a26a96a77a8b93809
-      2_layout_guide.png: 6641e010dc9479366e552737d3ae8fd5a03cd1a029a9440681b632eeb6d79af2
-      prompt.txt: 070398bc0f5f48fa1d7d4737d80bcbe011254cf30acd246973056029d138cfa3
+      2_layout_guide.png: a3a9adbd7b0aa943df809559fd32768ed47c7926f4ed67e191217acf0d9717e2
+      prompt.txt: 5f4ffa7c692f13d739b84f8d647e0450ea95b9b8760aef0a19488d73ca9669a4
     tool: ChatGPT via Drive (gdrive_jobs.py)
-  rendered: '2026-12-09'
+  rendered: '2026-12-10'
   renders:
-  - file: user_art/sahagin_chief/msr_2026-12-09.png
-    job: msr-sahagin-chief-fix1
+  - file: user_art/sahagin_chief/msr_2026-12-10.png
+    job: msr-sahagin-chief-fix2
     layout:
       all_keys:
       - IDLE
@@ -7051,12 +7054,11 @@ sahagin_chief:
       - 82
       - 80
       existing: []
-      fix_of: msr-sahagin-chief-63ce60a72f74.png
+      fix_of: msr-sahagin-chief-fix1-c811b9648194.png
       floating: false
       foot: 76
       kept:
       - IDLE
-      - WIND
       - HURT
       - KNEEL
       keys:
@@ -7068,7 +7070,7 @@ sahagin_chief:
       part: ''
       scale: 5.525
       sprite: sahagin_chief
-    sha256: 9b77856968b42e6fef8b754ad8e7e26b15ba7fec1fcddbafe031cec67e1c55a9
+    sha256: 730b9833906ae81032dc2a6d61ba5bb2cec741142e18ef93b62f0255a114eb9c
 sahagin_prince:
   author: user (ChatGPT via the Drive pipeline)
   mode: redraw
@@ -7902,12 +7904,12 @@ spirit_naga:
     refs:
       1_this_monster.png: 7e35397111316a97af278d539a1ba20f7712adbd16b4fd0b42aebe62d52b971b
       2_layout_guide.png: 07ffcd0537cfaa22b5c39c1345c97103cbf848d2483dfc64ad55de8c20d5e0b3
-      prompt.txt: 1d74450a6d688299c2e987759499256664eba82985c2f99be87eb8596e2ed170
+      prompt.txt: bedf024bf2db67122c605aaab3ba3d4d3bdabadd6aae378fce36a763c48e438d
     tool: ChatGPT via Drive (gdrive_jobs.py)
-  rendered: '2026-12-09'
+  rendered: '2026-12-10'
   renders:
-  - file: user_art/spirit_naga/msr_2026-12-09.png
-    job: msr-spirit-naga-fix1
+  - file: user_art/spirit_naga/msr_2026-12-10.png
+    job: msr-spirit-naga-fix2
     layout:
       all_keys:
       - IDLE
@@ -7954,7 +7956,7 @@ spirit_naga:
       - 128
       - 128
       existing: []
-      fix_of: msr-spirit-naga-3bfdaefd8e87.png
+      fix_of: msr-spirit-naga-fix1-bdfd7168dd11.png
       floating: false
       foot: 122
       kept:
@@ -7973,7 +7975,7 @@ spirit_naga:
       part: ''
       scale: 3.453125
       sprite: spirit_naga
-    sha256: 139b769b100d9114f923b7e98ff54f1107e1e867338b37c2520786f9c73837df
+    sha256: d6a5b0278e49d3297ee89b2183d0d7545d74382dda2862f4b48410d91fa0249d
 stone_golem:
   author: user (ChatGPT via the Drive pipeline)
   mode: redraw
@@ -9476,13 +9478,13 @@ wyvern:
     pack: /Users/wlmmoor/temp/ff-game/msr/packs/msr-wyvern
     refs:
       1_this_monster.png: 5312dbaff45a356c3b345b7cf8b036b67c618d9a1023cade12b7876147b269e3
-      2_layout_guide.png: 83c87d03c42590cabe0a31d6c1b9012e83a6c7c072eca4c75f03c2b047157abe
-      prompt.txt: f3928853dea799e3a44fc040b091c7f9769d7a29f7cd401f73d678474dd2c315
+      2_layout_guide.png: 3f09141f535666271a4992fc219ad190e603b54872c5f3404df69b9736e52c8f
+      prompt.txt: e21be4c70d1c42bb5d2b629ccbdc6d635939379bc2b19623f9db51c8bdabc262
     tool: ChatGPT via Drive (gdrive_jobs.py)
-  rendered: '2026-12-09'
+  rendered: '2026-12-10'
   renders:
-  - file: user_art/wyvern/msr_2026-12-09.png
-    job: msr-wyvern-fix2
+  - file: user_art/wyvern/msr_2026-12-10.png
+    job: msr-wyvern-fix4
     layout:
       all_keys:
       - IDLE
@@ -9523,13 +9525,13 @@ wyvern:
       - 128
       - 128
       existing: []
-      fix_of: msr-wyvern-fix1-2631c8b9e278.png
+      fix_of: msr-wyvern-fix3-8364c2f9ccf0.png
       floating: false
       foot: 122
       kept:
       - IDLE
       - WIND
-      - HURT
+      - ATTACK
       - KNEEL
       keys:
       - IDLE
@@ -9540,7 +9542,7 @@ wyvern:
       part: ''
       scale: 3.453125
       sprite: wyvern
-    sha256: e3c3c23d1cb8bfeee1aac967289d83ffe957ed38217b78e3fb86071bc48e0b89
+    sha256: 477fdda19c8e68e5ad9d9b3d07ad39e38693524b9c34aa2897968627920803e2
 zombie:
   author: user (ChatGPT via the Drive pipeline)
   mode: redraw

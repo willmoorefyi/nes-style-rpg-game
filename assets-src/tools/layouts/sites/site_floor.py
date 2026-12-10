@@ -19,7 +19,7 @@ from sites import site_walls as WALLS  # noqa: E402
 from sites.site_places_cs3 import PLACES_CS3  # noqa: E402
 from sites.site_places_cs4 import PLACES_CS4  # noqa: E402
 from sites.site_places_cs5 import HUT_CS5, PLACES_CS5  # noqa: E402  (CS-3 EARTH, CS-4 FIRE, CS-5 ORDEAL and the hut)
-from sites.site_places_cs6 import PLACES_CS6  # noqa: E402  (CS-6 WATER)
+from sites.site_places_cs7 import PLACES_CS6, PLACES_CS7  # noqa: E402  (CS-6 WATER, CS-7 WIND)
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
@@ -107,7 +107,7 @@ CAVERN = {"floor_stone": {"from": "cs2t_cavern_floor"}, "floor": {"from": "cs2t_
 PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
           "sea_cave": (CAVE, KITS), "den": (DEN, KITS), "barrow": (BARROW, KITS), "grove": (GROVE, KITS),
           "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS),
-          **{t: (m, KITS) for t, m in {**PLACES_CS3, **PLACES_CS4, **PLACES_CS5, **PLACES_CS6}.items()}, "hut": (HUT_CS5, HOUSE_KITS)}
+          **{t: (m, KITS) for t, m in {**PLACES_CS3, **PLACES_CS4, **PLACES_CS5, **PLACES_CS6, **PLACES_CS7}.items()}, "hut": (HUT_CS5, HOUSE_KITS)}
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 

@@ -47,7 +47,7 @@ METHOD = ("8-connected blobs (magenta within 60 keyed) to the layout box they ov
 # per-piece cut options: the glare is a checker of greens on magenta, and the render blended its edge cells toward the
 # key (pinkish greys), so every px not green-dominant (G below R or B) is background there
 GREEN_ONLY = {"gaze_glare"}
-MADE = {"rail_curve_se", "rail_curve_sw", "rail_curve_ne", "rail_curve_nw", "cart_ride_ew_back", "cart_ride_ew_front",
+MADE = {"ruin_hatch_a", "ruin_hatch_b", "slipway_steps_e", "slipway_steps_w", "points_left", "points_right", "rail_curve_se", "rail_curve_sw", "rail_curve_ne", "rail_curve_nw", "cart_ride_ew_back", "cart_ride_ew_front",
         "cart_ride_ns_back", "cart_ride_ns_front"}
 
 
@@ -104,12 +104,21 @@ def cut() -> dict[str, tuple[np.ndarray, dict]]:
         if off in out and on in out:
             arr, share, shift = SH.realign(out[off][0], out[on][0])
             out[on] = (arr, {**out[on][1], "pair": off, "changed": round(share, 4), "shift": list(shift)})
-    made = {**MK.curves(out["rail_ns"][0]), **MK.rides(out["cart_parked_ew"][0], out["cart_parked_ns"][0])}
+    made = {**MK.curves(out["rail_ns"][0]), **MK.rides(out["cart_parked_ew"][0], out["cart_parked_ns"][0]),
+            **MK.points(out["rail_ns"][0]), **MK.steps_ew(out["slipway_steps"][0]),
+            **MK.ruin_hatches({k: out[k][0] for k in ("melmond_ruin_a", "melmond_ruin_b")}, out["cellar_hatch"][0])}
     for n, a in made.items():
-        src = "rail_ns" if n.startswith("rail") else f"cart_parked_{n.split('_')[2]}"
-        out[n] = (a, {"source": "code", "cells": [1, 1], "from": src,
-                      "method": "gen/cs3_art_make.py: " + ("rail_ns bent round the cell corner (radii 12, 36)" if n.startswith("rail")
-                                                           else f"the parked cart's rows / columns {MK.CART[n.split('_')[2]]}")})
+        if n.startswith("ruin_hatch"):
+            out[n] = (a, {"source": "code", "cells": [1, 1], "from": n.replace("ruin_hatch", "melmond_ruin"),
+                          "method": "gen/cs3_art_make.py: the ruin's cell (2, 2) with cellar_hatch over it (CS-L116)"})
+            continue
+        src = ("rail_ns" if n.startswith(("rail", "points")) else "slipway_steps" if n.startswith("slipway")
+               else f"cart_parked_{n.split('_')[2]}")
+        how = ("slipway_steps turned a quarter (np.rot90: _e +1, _w -1; playtest fix 2026-12-09)" if n.startswith("slipway") else "rail_ns bent round the cell corner (radii 12, 36)" if n.startswith("rail") else
+               "the curves north-west and north-east of rail_ns, the line not set without its rails' last "
+               f"{MK.POINTS_GAP} px at the stem (playtest fix 2026-12-09)" if n.startswith("points") else
+               f"the parked cart's rows / columns {MK.CART[n.split('_')[2]]}")
+        out[n] = (a, {"source": "code", "cells": [1, 1], "from": src, "method": "gen/cs3_art_make.py: " + how})
     return out
 
 

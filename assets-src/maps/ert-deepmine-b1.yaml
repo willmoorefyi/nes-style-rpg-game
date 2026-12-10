@@ -264,6 +264,7 @@ inspect:
   requiredFlag: CS09_CHARGES
   setFlag: CS09_BLAST_HAULAGE
   once: true
+  shake: 700
   blockedText: &id001 ['The tunnel is choked with fallen rock. Drill holes have been bored into it, painted round in red.', Someone meant to blast
       it.]
   onText: &id002 ['You pack the holes and light the fuse, and get well back.', The fall comes down in a roar of dust. The tunnel is clear.]
@@ -276,6 +277,7 @@ inspect:
   requiredFlag: CS09_CHARGES
   setFlag: CS09_BLAST_HAULAGE
   once: true
+  shake: 700
   blockedText: *id001
   onText: *id002
 - x: 41
@@ -287,6 +289,7 @@ inspect:
   requiredFlag: CS09_CHARGES
   setFlag: CS09_BLAST_HAULAGE
   once: true
+  shake: 700
   blockedText: *id001
   onText: *id002
 - x: 42
@@ -298,6 +301,7 @@ inspect:
   requiredFlag: CS09_CHARGES
   setFlag: CS09_BLAST_HAULAGE
   once: true
+  shake: 700
   blockedText: *id001
   onText: *id002
 - x: 38

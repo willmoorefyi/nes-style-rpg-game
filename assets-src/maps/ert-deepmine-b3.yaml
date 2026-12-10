@@ -159,7 +159,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_rail_ew_0_0]
+  - [cs3_rail_curve_ne_0_0]
   x: 20
   y: 18
   on_water: true
@@ -167,9 +167,41 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
+  - [cs3_rail_ns_0_0]
+  x: 20
+  y: 17
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 20
+  y: 16
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 20
+  y: 15
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_curve_sw_0_0]
+  x: 20
+  y: 14
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
   - [cs3_rail_ew_0_0]
   x: 19
-  y: 18
+  y: 14
   on_water: true
   block: false
   behind_rows: 0
@@ -177,7 +209,7 @@ objects:
   parts:
   - [cs3_rail_ew_0_0]
   x: 18
-  y: 18
+  y: 14
   on_water: true
   block: false
   behind_rows: 0
@@ -185,7 +217,7 @@ objects:
   parts:
   - [cs3_rail_ew_0_0]
   x: 17
-  y: 18
+  y: 14
   on_water: true
   block: false
   behind_rows: 0
@@ -193,13 +225,45 @@ objects:
   parts:
   - [cs3_rail_ew_0_0]
   x: 16
-  y: 18
+  y: 14
   on_water: true
   block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_rail_ew_0_0]
+  - [cs3_rail_curve_se_0_0]
+  x: 15
+  y: 14
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 15
+  y: 15
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 15
+  y: 16
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 15
+  y: 17
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_curve_nw_0_0]
   x: 15
   y: 18
   on_water: true
@@ -284,7 +348,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_rail_ew_0_0]
+  - [cs3_rail_curve_nw_0_0]
   x: 28
   y: 18
   on_water: true
@@ -292,9 +356,41 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
+  - [cs3_rail_ns_0_0]
+  x: 28
+  y: 17
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 28
+  y: 16
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 28
+  y: 15
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_curve_se_0_0]
+  x: 28
+  y: 14
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
   - [cs3_rail_ew_0_0]
   x: 29
-  y: 18
+  y: 14
   on_water: true
   block: false
   behind_rows: 0
@@ -302,7 +398,7 @@ objects:
   parts:
   - [cs3_rail_ew_0_0]
   x: 30
-  y: 18
+  y: 14
   on_water: true
   block: false
   behind_rows: 0
@@ -310,7 +406,7 @@ objects:
   parts:
   - [cs3_rail_ew_0_0]
   x: 31
-  y: 18
+  y: 14
   on_water: true
   block: false
   behind_rows: 0
@@ -318,13 +414,45 @@ objects:
   parts:
   - [cs3_rail_ew_0_0]
   x: 32
-  y: 18
+  y: 14
   on_water: true
   block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_rail_ew_0_0]
+  - [cs3_rail_curve_sw_0_0]
+  x: 33
+  y: 14
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 33
+  y: 15
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 33
+  y: 16
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_ns_0_0]
+  x: 33
+  y: 17
+  on_water: true
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_rail_curve_ne_0_0]
   x: 33
   y: 18
   on_water: true
@@ -607,6 +735,76 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
+  - [cs3_crystal_great_0_0, cs3_crystal_great_0_1]
+  - [cs3_crystal_great_1_0, cs3_crystal_great_1_1]
+  x: 17
+  y: 16
+  on_water: true
+- type: deco
+  parts:
+  - [cs3_crystal_spire_0_0]
+  - [cs3_crystal_spire_1_0]
+  x: 13
+  y: 15
+  on_water: true
+- type: deco
+  parts:
+  - [cs3_crystal_spire_0_0]
+  - [cs3_crystal_spire_1_0]
+  x: 22
+  y: 14
+  on_water: true
+- type: deco
+  parts:
+  - [cs3_crystal_great_0_0, cs3_crystal_great_0_1]
+  - [cs3_crystal_great_1_0, cs3_crystal_great_1_1]
+  x: 8
+  y: 14
+  on_water: true
+- type: deco
+  parts:
+  - [cs3_gold_boulder_0_0, cs3_gold_boulder_0_1]
+  x: 30
+  y: 16
+  on_water: true
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_gold_heap_0_0]
+  x: 31
+  y: 17
+  on_water: true
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_gold_boulder_0_0, cs3_gold_boulder_0_1]
+  x: 38
+  y: 15
+  on_water: true
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_gold_heap_0_0]
+  x: 26
+  y: 15
+  on_water: true
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_crystal_spire_0_0]
+  - [cs3_crystal_spire_1_0]
+  x: 39
+  y: 17
+  on_water: true
+- type: deco
+  parts:
+  - [cs3_gold_vein_0_0, cs3_gold_vein_0_1]
+  - [cs3_gold_vein_1_0, cs3_gold_vein_1_1]
+  x: 28
+  y: 2
+  on_wall: true
+- type: deco
+  parts:
   - [cs3_cavein_whole_0_0, cs3_cavein_whole_0_1]
   - [cs3_cavein_whole_1_0, cs3_cavein_whole_1_1]
   x: 38
@@ -703,10 +901,18 @@ conveyors:
   - [22, 18]
   - [21, 18]
   - [20, 18]
-  - [19, 18]
-  - [18, 18]
-  - [17, 18]
-  - [16, 18]
+  - [20, 17]
+  - [20, 16]
+  - [20, 15]
+  - [20, 14]
+  - [19, 14]
+  - [18, 14]
+  - [17, 14]
+  - [16, 14]
+  - [15, 14]
+  - [15, 15]
+  - [15, 16]
+  - [15, 17]
   - [15, 18]
   - [14, 18]
   - [13, 18]
@@ -729,10 +935,18 @@ conveyors:
   - [26, 18]
   - [27, 18]
   - [28, 18]
-  - [29, 18]
-  - [30, 18]
-  - [31, 18]
-  - [32, 18]
+  - [28, 17]
+  - [28, 16]
+  - [28, 15]
+  - [28, 14]
+  - [29, 14]
+  - [30, 14]
+  - [31, 14]
+  - [32, 14]
+  - [33, 14]
+  - [33, 15]
+  - [33, 16]
+  - [33, 17]
   - [33, 18]
   - [34, 18]
   - [35, 18]
@@ -798,6 +1012,9 @@ inspect:
 - x: 35
   y: 5
   text: ['Clay tablets on the bench, each with one rune. One is cracked across.', 'Under it, in chalk: NEVER THE STOP-RUNE AGAIN.']
+- x: 29
+  y: 4
+  text: ['A vein of gold in the works'' north wall, half worked out.', A pick still hangs in it.]
 - x: 38
   y: 29
   text:
@@ -807,6 +1024,7 @@ inspect:
   requiredFlag: CS09_CHARGES
   setFlag: CS09_BLAST_DEEP
   once: true
+  shake: 700
   blockedText: &id001 ['The tunnel is choked with fallen rock. Drill holes have been bored into it, painted round in red.', Someone meant to blast
       it.]
   onText: &id002 ['You pack the holes and light the fuse, and get well back.', The fall comes down in a roar of dust. The tunnel is clear.]
@@ -819,6 +1037,7 @@ inspect:
   requiredFlag: CS09_CHARGES
   setFlag: CS09_BLAST_DEEP
   once: true
+  shake: 700
   blockedText: *id001
   onText: *id002
 - x: 38
@@ -830,6 +1049,7 @@ inspect:
   requiredFlag: CS09_CHARGES
   setFlag: CS09_BLAST_DEEP
   once: true
+  shake: 700
   blockedText: *id001
   onText: *id002
 - x: 39
@@ -841,6 +1061,7 @@ inspect:
   requiredFlag: CS09_CHARGES
   setFlag: CS09_BLAST_DEEP
   once: true
+  shake: 700
   blockedText: *id001
   onText: *id002
 - x: 36

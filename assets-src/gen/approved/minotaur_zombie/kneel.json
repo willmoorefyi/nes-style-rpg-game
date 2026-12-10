@@ -7,9 +7,9 @@
   "mode": "redraw",
   "sources": [
     {
-      "file": "user_art/minotaur_zombie/msr_2026-12-09.png",
-      "sha256": "f1172ee4cdac24e5a95a083d0c60c0ec3d042fe89977c4a76f44bc2dd53824b9",
-      "job": "msr-minotaur-zombie-fix1"
+      "file": "user_art/minotaur_zombie/msr_2026-12-10.png",
+      "sha256": "1b2c80250b4c3b96f3aa3da9091c983d0215a7bccb1e13b75602f437c83df903",
+      "job": "msr-minotaur-zombie-fix3"
     }
   ],
   "recipe": "monster_sheet.yaml#minotaur_zombie",
@@ -17,16 +17,16 @@
     "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-minotaur-zombie",
     "refs": {
       "1_this_monster.png": "c520f6bfb44bf156382b2ea0b20781f808f4adf92d353ecda239aec918a37267",
-      "2_layout_guide.png": "d306675d4b24ea0c38b80c9856eb9ed77a0d885d8b3a1856ca6840d0406f45a2",
-      "prompt.txt": "f38f3c46d9c037280780e87c1d60e245db0a0f62661d6ece09bb8973b78d218e"
+      "2_layout_guide.png": "90a08ba945575737930e9db9718c9cc83a92f21d3f5ae0140ed0e2da055195fe",
+      "prompt.txt": "f0f1d249f51f9f71506eafe8b865fc495aed8760c512f92bc86e8567e57db165"
     },
     "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
-  "rendered": "2026-12-09",
+  "rendered": "2026-12-10",
   "author": "user (ChatGPT via the Drive pipeline)",
-  "approved": "2026-12-09",
+  "approved": "2026-12-10",
   "grid": [
-    128,
+    136,
     128
   ],
   "bottom_row": 122,

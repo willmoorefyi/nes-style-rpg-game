@@ -31,8 +31,11 @@ candidate import) or a render PNG. For a hero, the id is the class id (`assets-s
      unrelated posture (e.g. rearing upright, then a flat lunge);
    - no stray strips, bands, specks, detached pieces or leftover background;
    - still clearly the same monster as its parent (design, proportions, palette);
-   - faces left (attacks toward the left of the battle field; the atlas may store a right-facing cell that the game
-     mirrors: judge it against the parent's facing);
+   - faces the heroes in every pose: a MONSTER faces RIGHT (it stands on the left of the field), a HERO faces LEFT.
+     For each WIND / SWING / ATTACK / FOLLOW pose ask: does the head look the same way as the idle's, and does the
+     weapon, claw or jaw strike toward that side? A strike or thrust toward the other edge is a fix, however good the
+     pose (user, 2026-12-10: sahagin_chief, minotaur_zombie, spirit_naga and fire_gigas attacked to the left). A
+     tail or hind legs stretching back during a lunge is fine; HURT recoils away from the heroes;
    - heroes: matches its class's other frames (outfit, weapon, colours, age).
 
 ## Frame -> key names
@@ -55,3 +58,5 @@ Reply with ONLY this JSON (no prose before or after), one entry per drawn key th
 `verdict` is `fix` when any pose is not ok. `problem` is one short sentence; `fix_note` is written as the problem text
 of a ChatGPT fix job: name the pose by its key, say what is wrong relative to which other poses, and say exactly what to
 redraw ("Redraw <KEY> with ..."), keeping the rest of the sheet unchanged. Empty strings when ok. Keep it concise.
+A monster's attack note always says the strike goes to the RIGHT (toward the heroes); never write "forward (to the
+left)" for a monster's WIND, SWING, ATTACK or FOLLOW (the Drive job builder refuses such a note).

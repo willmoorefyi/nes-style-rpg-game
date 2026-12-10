@@ -119,6 +119,9 @@ export interface MapDataSiteFields extends MapDataTideFields {   // CS-6: M11's 
 export interface MapNPCSiteFields {
   /** M1: a chest of gold (with `chestFlag`, no `chestItem`): the party gains this much gold once. */
   chestGold?: number;
+  /** CS-7 (M10): the cells this NPC may stand on (a herd beast). Each map entry picks one (`fieldRulesHerd.ts`,
+   *  a seeded index advancing per entry, in memory); its own `x`, `y` is the first. The solver blocks every one. */
+  placements?: CellXY[];
 }
 
 /** The site fields of an inspect cell (M2: levers and toggles). At most one of `setFlag`, `clearFlag`, `toggleFlag`. */
@@ -128,19 +131,23 @@ export interface MapInspectSiteFields {
   toggleFlag?: string;
   /** The lever works only while this flag is set; else `blockedText` shows and no flag changes. */
   requiredFlag?: string;
+  /** CS-7: every one of these flags too (the barrow capstone's two wards, Nocturne's two-rune moon doors). */
+  requiredFlags?: string[];
   blockedText?: string[];
   /** A toggle's lines once it is set / cleared (else `text`). */
   onText?: string[];
   offText?: string[];
   /** A second pull shows `text` and changes nothing (a `setFlag` lever that stays down). */
   once?: boolean;
+  /** Playtest fix 2026-12-09: the view shakes for this many ms when the lever acts (the Deepmine's blasts). */
+  shake?: number;
 }
 
 /** The site-only field names (D-CS18): a map not in `sites.yaml` may carry none of them. */
 export const SITE_MAP_FIELDS = ['sequences', 'dark', 'water', 'conveyors', 'blinks', 'mist', 'slick', 'gusts', 'cracks', 'noCanoe', 'tide', 'timers'] as const;
-export const SITE_NPC_FIELDS = ['chestGold'] as const;
-export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'blockedText', 'onText',
-  'offText', 'once'] as const;
+export const SITE_NPC_FIELDS = ['chestGold', 'placements'] as const;
+export const SITE_INSPECT_FIELDS = ['setFlag', 'clearFlag', 'toggleFlag', 'requiredFlag', 'requiredFlags', 'blockedText',
+  'onText', 'offText', 'once', 'shake'] as const;
 
 /** `assets/data/sites.yaml` (D-CS3): one map of a site, with its treasure band. */
 export interface SiteMap {

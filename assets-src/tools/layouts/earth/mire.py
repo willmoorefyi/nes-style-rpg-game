@@ -24,9 +24,16 @@ NOTE = ("Concept: a silted lake on Sarda's wet cape, where the fen-folk set basi
         "lane 2 north -> the north bank -> lane 3 west -> the temple island and its stair down; the heron's island off "
         "lane 3.")
 W, H = 60, 46
+# the causeways; each lane runs on past both ends of its causeway onto the banks, in line with its warden's eyes
+# (playtest fix 2026-12-09, CS-L117): lane 1's warden on the east bank looks west along row 37, lane 2's at the north
+# bank's edge looks south down column 47, lane 3's on the temple island looks east along row 5
 LANE1 = [(x, 37) for x in range(15, 41)]
 LANE2 = [(47, y) for y in range(8, 31)]
 LANE3 = [(x, 5) for x in range(14, 36)]
+GAZE1 = [(x, 37) for x in range(12, 44)]
+GAZE2 = [(47, y) for y in range(5, 33)]
+GAZE3 = [(x, 5) for x in range(12, 39)]
+WARDEN1, WARDEN2, WARDEN3 = (44, 37), (47, 3), (11, 5)
 
 
 def build() -> tuple[SiteFloor, dict]:
@@ -58,9 +65,9 @@ def build() -> tuple[SiteFloor, dict]:
     g.set(27, 7, "=")                                          # the side plank to the heron's island
     g.faces(2)
     f.transitions += [{"x": x, "y": H - 1, "targetMap": OUT, "targetEntrance": "ert_mire"} for x in (6, 7)]
-    lane(f, 1, LANE1, (42, 35), phase=0, blinks=blinks, hazards=hazards)
-    lane(f, 2, LANE2, (48, 3), phase=1500, blinks=blinks, hazards=hazards)
-    lane(f, 3, LANE3, (13, 3), phase=3000, blinks=blinks, hazards=hazards)
+    lane(f, 1, GAZE1, WARDEN1, phase=0, blinks=blinks, hazards=hazards, face="w")
+    lane(f, 2, GAZE2, WARDEN2, phase=1500, blinks=blinks, hazards=hazards)
+    lane(f, 3, GAZE3, WARDEN3, phase=3000, blinks=blinks, hazards=hazards, face="e")
     for x in (18, 23, 28, 33, 38):
         hummock(f, x, 34)
     for y in (27, 22, 17, 12):

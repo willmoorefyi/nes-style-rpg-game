@@ -12,6 +12,7 @@ art:
     assets/maps/ai/fir-mistwood/below_2_2.png, assets/maps/ai/fir-mistwood/below_2_3.png]
   above: [assets/maps/ai/fir-mistwood/above_0_0.png, assets/maps/ai/fir-mistwood/above_0_1.png, assets/maps/ai/fir-mistwood/above_0_2.png, null, null, null, null, null, null, assets/maps/ai/fir-mistwood/above_2_1.png,
     null, assets/maps/ai/fir-mistwood/above_2_3.png]
+  patches: {cs13_trail: assets/maps/ai/fir-mistwood/patch_cs13_trail.png, cs13_waymark: assets/maps/ai/fir-mistwood/patch_cs13_waymark.png}
 entrances:
   arrival: [31, 45]
   g1: [9, 40]
@@ -56,7 +57,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1,
+  8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8,
@@ -123,6 +124,8 @@ transitions:
 - {x: 23, y: 13, targetMap: fir-mistwood, targetEntrance: lost}
 - {x: 31, y: 20, targetMap: fir-mistwood, targetEntrance: lost}
 - {x: 32, y: 20, targetMap: fir-mistwood, targetEntrance: lost}
+- {x: 40, y: 36, targetMap: fir-shadow-glen, targetEntrance: arrival}
+- {x: 40, y: 37, targetMap: fir-shadow-glen, targetEntrance: arrival}
 name: The Mistwood
 music: dungeon
 encounterChance: 8
@@ -144,6 +147,18 @@ encounters:
   weight: 1
 battleBackgrounds: {default: dark_forest}
 canSave: true
+keyItemGates:
+- x: 38
+  y: 36
+  requiredFlag: CS13_BOSS
+  permanent: false
+  message: &id001
+  - text: ['Bamboo grows here as thick as a wall, the stems bound together with old cord.', Someone on the far side keeps it so. There is no way through.]
+- x: 38
+  y: 37
+  requiredFlag: CS13_BOSS
+  permanent: false
+  message: *id001
 inspect:
 - x: 30
   y: 30
@@ -168,7 +183,7 @@ inspect:
   text: ['A grey standing stone, taller than a man.', 'Someone has scratched a notch in it, low down.']
 - x: 4
   y: 11
-  text: &id001 ['A weeping willow, its long fronds hanging into the mist.', Its roots are worn smooth by passing feet.]
+  text: &id002 ['A weeping willow, its long fronds hanging into the mist.', Its roots are worn smooth by passing feet.]
 - x: 30
   y: 8
   text: ['A heap of bones, picked clean. Not all of them are deer.', Claw marks run past it down toward a ravine.]
@@ -180,7 +195,13 @@ inspect:
   text: ['A grey standing stone, taller than a man.', 'Someone has scratched a notch in it, low down.']
 - x: 26
   y: 11
-  text: &id002 ['A weeping willow, its long fronds hanging into the mist.', Its roots are worn smooth by passing feet.]
+  text: &id003 ['A weeping willow, its long fronds hanging into the mist.', Its roots are worn smooth by passing feet.]
+- x: 37
+  y: 35
+  text:
+  - condition: CS13_BOSS
+    text: ['A ninja''s waymark beside a fresh trail, cut east through the bamboo.', '"For the glen''s friends: straight on, no rhyme."']
+  - text: ['Bamboo crowds the glade''s east side, bound with old cord.', Somebody wants it shut.]
 - x: 29
   y: 37
   text: ['A woodcutter''s sign: "LOST? THE MIST BRINGS YOU BACK HERE. MIND THE RHYME."', 'Under it, in a child''s hand: "STUMP, THEN STONE ..." The rest is weathered away.']
@@ -198,7 +219,7 @@ inspect:
   text: ['Little lights bob in the mist here, never still, never near.', 'They seem to dance, and to lead.']
 - x: 34
   y: 40
-  text: &id003 ['A hollow log, mossy and soft.']
+  text: &id004 ['A hollow log, mossy and soft.']
 - x: 40
   y: 11
   text: [A lantern on a crooked pole. A blue light burns inside without oil.]
@@ -210,13 +231,13 @@ inspect:
   text: [A lantern on a crooked pole. A blue light burns inside without oil.]
 - x: 5
   y: 11
-  text: *id001
+  text: *id002
 - x: 27
   y: 11
-  text: *id002
+  text: *id003
 - x: 35
   y: 40
-  text: *id003
+  text: *id004
 exit: {map: overworld, entrance: fir_mistwood}
 noCanoe: true
 ambient:
@@ -410,3 +431,20 @@ ambient:
       '...................114.114..................', '....................11.11................1..', '..............1..........4111..111.1........', '.........1.......................4....1111..', '...............4............................',
       '............................................', '...........444..............................']
     tongue: false
+patches:
+- id: cs13_trail
+  flag: CS13_BOSS
+  cells:
+  - [38, 36]
+  - [38, 37]
+  - [39, 36]
+  - [39, 37]
+  - [40, 36]
+  - [40, 37]
+  terrain: 8
+- id: cs13_waymark
+  flag: CS13_BOSS
+  cells:
+  - [37, 34]
+  - [37, 35]
+  terrain: 1

@@ -39,9 +39,9 @@ ground: |
   WWWW----------________-----WWWW-----≈≈≈≈≈≈≈≈-----WWW
   WWWW----------________-WWWWWWWW-----≈≈≈≈≈≈≈≈-----WWW
   WWWW----------________-WWWWWWWW-----≈≈≈≈≈≈≈≈WWWWWWWW
-  WWWW----------------_--WWWWWWWW-----≈≈≈≈-≈≈≈WWWWWWWW
+  WWWW----------------_--WWWWWWWW-----≈≈≈≈≈≈≈≈WWWWWWWW
   WWWW---------WWWWWWW_WWWWWWWWWW-----≈≈≈≈-≈≈≈WWWWWWWW
-  WWWW---------WWWWWWW_FFFFFFFFFF----WWWWWWWWWWWWWWWWW
+  WWWW---------WWWWWWW_FFFFFFFFFF----WWWWW-WWWWWWWWWWW
   WWWWWW-------WWWWWWW_FFFFFFFFFF----WWWWWWWWWWWWWWWWW
   WWWWWW-------WWWWWWW___________----WWWWWWWWWWWWWWWWW
   WWWWWW-------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -73,7 +73,7 @@ entrances:
   arrival: [6, 4]
   hatch: [10, 19]
   r_loft: [23, 6]
-  r_spill: [40, 10]
+  r_spill: [40, 11]
 objects:
 - type: deco
   parts:
@@ -341,28 +341,28 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_slipway_steps_0_0]
+  - [cs3_slipway_steps_e_0_0]
   x: 13
   y: 8
   block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_slipway_steps_0_0]
+  - [cs3_slipway_steps_e_0_0]
   x: 13
   y: 4
   block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_slipway_steps_0_0]
+  - [cs3_slipway_steps_e_0_0]
   x: 35
   y: 4
   block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_slipway_steps_0_0]
+  - [cs3_slipway_steps_e_0_0]
   x: 35
   y: 9
   block: false
@@ -390,10 +390,10 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_spillway_chute_0_0]
-  - [cs3_spillway_chute_1_0]
+  - [cs3_spillway_drain_0_0]
+  - [cs3_spillway_drain_1_0]
   x: 40
-  y: 10
+  y: 11
   walkable_rows: [0, 1]
   behind_rows: 0
 - type: deco
@@ -438,7 +438,7 @@ npcs:
 transitions:
 - {x: 5, y: 3, targetMap: ert-millrace-b1, targetEntrance: from_b2}
 - {x: 6, y: 3, targetMap: ert-millrace-b1, targetEntrance: from_b2}
-- {x: 40, y: 11, targetMap: ert-millrace-b3, targetEntrance: chute_foot, requiredFlag: CS28_LOCK_C}
+- {x: 40, y: 12, targetMap: ert-millrace-b3, targetEntrance: chute_foot, requiredFlag: CS28_LOCK_C}
 encounterChance: 8
 encounters:
 - groups:
@@ -500,8 +500,8 @@ inspect:
   y: 11
   text:
   - condition: CS28_LOCK_C
-    text: ['The spillway: slick stone, steep as a roof, cut with the dwarves'' do-not-climb chevrons.', It runs down into the dark. There is no
-        climbing back up it.]
+    text: ['The spillway: slick stone cut with chevrons, running down into a hole in the wall''s foot.', Water still trickles down it into the
+        dark. There is no climbing back up it.]
   - text: [Under the water a chute runs down through the floor of the lock., Only a drained lock would show its head.]
 - x: 10
   y: 18
@@ -815,6 +815,7 @@ patches:
   - [37, 10]
   - [38, 10]
   - [39, 10]
+  - [40, 10]
   - [41, 10]
   - [42, 10]
   - [43, 10]
@@ -910,5 +911,5 @@ patches:
     y: 11
     behind_rows: 0
 keyItemGates:
-- {x: 40, y: 10, requiredFlag: CS28_LOCK_C, permanent: false, message: The spillway is under the water. Drain the chamber first.}
 - {x: 40, y: 11, requiredFlag: CS28_LOCK_C, permanent: false, message: The spillway is under the water. Drain the chamber first.}
+- {x: 40, y: 12, requiredFlag: CS28_LOCK_C, permanent: false, message: The spillway is under the water. Drain the chamber first.}

@@ -23,7 +23,8 @@
  */
 import type { Container } from 'pixi.js';
 import type { GameFlags } from '../../core/GameFlags.js';
-import type { MapConveyor, MapData, MapTransition } from '../../types/index.js';
+import type { MapConveyor, MapData, MapNPC, MapTransition } from '../../types/index.js';
+import { entranceCells, placeHerd } from '../../systems/fieldRulesHerd.js';
 import type { PlayerController } from '../../entities/PlayerController.js';
 import { TILE_SIZE } from '../../core/LayoutConstants.js';
 import { hazardAt } from '../../systems/fieldRules.js';
@@ -52,6 +53,8 @@ export interface FieldSitesDeps {
   now?: () => number;
   /** A line to show (a ride's `text` at its end: the chute's push back). */
   say?: (lines: string[]) => void;
+  /** Shake the view for `ms` (a lever's `shake`: the Deepmine's blasts). */
+  shake?: (ms: number) => void;
 }
 
 export class FieldSites {
@@ -70,6 +73,8 @@ export class FieldSites {
   /** CS-6 (M11): the map's tide and timer counters (in memory, per map). */
   private counters = new Map<string, number>();
   private readonly now: () => number;
+
+  private readonly herdEntries = new Map<string, number>();
 
   constructor(private readonly flags: () => GameFlags, private readonly deps: FieldSitesDeps = {}) {
     this.now = deps.now ?? (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()));
@@ -95,6 +100,14 @@ export class FieldSites {
   }
 
   /** CS-3 (D-CS17): the flag view of the patches and the collision: the game's flags plus the blinks' derived ones. */
+  /** CS-7 M10: the map's NPC list for this entry (the herd moved, off the entrances and the hero's cell). */
+  placeHerd(map: MapData, hero: { x: number; y: number } | null): MapNPC[] {
+    if (!map.npcs.some((n) => n.placements)) return map.npcs;
+    const entry = this.herdEntries.get(map.id) ?? 0;
+    this.herdEntries.set(map.id, entry + 1);
+    return placeHerd(map.npcs, entry, [...entranceCells(map), ...(hero ? [hero] : [])]);
+  }
+
   has(flag: string): boolean {
     if (this.flags().has(flag)) return true;
     if (this.map && (this.map.tide || this.map.timers) && this.stepFlags().has(flag)) return true;   // CS-6: M11
@@ -148,6 +161,7 @@ export class FieldSites {
     this.counters = startTimers(this.map, this.counters, out.setFlags);
     for (const f of out.clearFlags) flags.delete(f);
     for (const f of out.setFlags) if (!starts.has(f)) flags.set(f);
+    if (out.shake) this.deps.shake?.(out.shake);
     return out.lines;
   }
 

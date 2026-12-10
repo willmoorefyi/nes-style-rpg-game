@@ -26,6 +26,7 @@ import town_theme as THEME  # noqa: E402
 import town_dress as TD  # noqa: E402
 import town_gaia_dress as DRESS  # noqa: E402
 import town_gaia_people as P  # noqa: E402
+import town_gaia_cs  # noqa: E402
 
 W, H = 52, 46
 GATE_X = 17                                      # the gate road, columns 17-18 of the bottom edge
@@ -193,7 +194,7 @@ doc = {
     "music": "town",
     "entrances": {"gate": list(GATE), "spring": list(SPRING)},
     "objects": town.objects,
-    "npcs": P.outdoor(),
+    "npcs": P.outdoor() + [dict(n) for n in town_gaia_cs.NPCS],   # CS-7: the sites' clue people
     "inspect": INSPECT,
     "transitions": [{"x": x, "y": y, "targetMap": "overworld", "targetEntrance": "wnd_gaia"} for (x, y) in EXIT]
     + [{"x": GROTTO[0], "y": GROTTO[1] + 1, "targetMap": "gaia-spring", "targetEntrance": "arrival"}],

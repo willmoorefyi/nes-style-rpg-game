@@ -1414,3 +1414,16 @@ sage_earth:
   source_name: star_sage_and_earth_sage_sprite_sheet.png
   approved: "2026-12-07"
   user_review: "NPC field sheet from its pack (two per image); validated and imported on request"
+mammoth:
+  file: user_art/mammoth/field_2026-12-10.png
+  sha256: 7fc348fba48f70b2612b578004e744e5cb63f7038976460c8913e1e3600a4cb9
+  band: tall
+  tool: ChatGPT (via ~/temp/ff-game/tools/gdrive_jobs.py, job cs7-mammoth)
+  rendered: "2026-12-10"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/cs7_art_pack/jobs/cs7-mammoth
+    poses_reference.png: ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e
+  source_name: cs7-mammoth-92f342c0385b.png
+  approved: "2026-12-10"
+  user_review: "pass CS-7: the Tusk Barrens' herd (M10); self-approved under the user's 2026-12-10 ruling"

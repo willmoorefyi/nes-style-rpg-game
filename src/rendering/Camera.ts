@@ -1,5 +1,6 @@
 import { Container } from 'pixi.js';
 import { TILE_SIZE as _TILE_SIZE, GAME_WIDTH, GAME_HEIGHT } from '../core/LayoutConstants.js';
+import { CameraShake } from './cameraShake.js';
 
 export const TILE_SIZE = _TILE_SIZE;
 export const VIEWPORT_WIDTH = GAME_WIDTH;
@@ -23,9 +24,22 @@ export class Camera {
   readonly container: Container;
   smooth = false;
   smoothSpeed = 0.1;
+  /** A short shake of the view (a blast): an offset on the container only, the camera's position is unchanged. */
+  private readonly jolt = new CameraShake();
 
-  constructor(container: Container) {
+  constructor(container: Container, private readonly clock: () => number = () => (typeof performance !== 'undefined' ? performance.now() : Date.now())) {
     this.container = container;
+  }
+
+  /** Shake the view for `ms` (default 0.6 s) by up to `px`; it plays out on the following `update()`s. */
+  shake(ms?: number, px?: number): void {
+    this.jolt.begin(this.clock(), ms, px);
+    this.applyTransform();
+  }
+
+  /** Whether a shake is playing. */
+  get shaking(): boolean {
+    return this.jolt.active;
   }
 
   setMapBounds(widthTiles: number, heightTiles: number, wrap = false): void {
@@ -102,8 +116,9 @@ export class Camera {
   }
 
   private applyTransform(): void {
-    this.container.x = -Math.round(this._x);
-    this.container.y = -Math.round(this._y);
+    const j = this.jolt.active ? this.jolt.offset(this.clock()) : { dx: 0, dy: 0 };
+    this.container.x = -Math.round(this._x) + j.dx;
+    this.container.y = -Math.round(this._y) + j.dy;
   }
 
   worldToScreen(worldX: number, worldY: number): { x: number; y: number } {

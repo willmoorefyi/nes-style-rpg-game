@@ -5,6 +5,7 @@
  * (plan 4.1). State comes in as plain sets and the in-memory sequence progress (D-CS6).
  */
 import { resolveNPCDialog } from '../types/index.js';
+import { flagsMet } from './fieldRulesNpc.js';
 import type { MapDark, MapData, MapInspectCell, MapSequence } from '../types/index.js';
 
 type Cell = { x: number; y: number };
@@ -14,6 +15,8 @@ export interface InspectOutcome {
   lines: string[];
   setFlags: string[];
   clearFlags: string[];
+  /** The lever's `shake` (ms), when it acted. */
+  shake?: number;
 }
 
 export function inspectCellAt(map: Pick<MapData, 'inspect'>, cell: Cell): MapInspectCell | null {
@@ -38,15 +41,16 @@ export function inspectOutcome(map: Pick<MapData, 'inspect'>, cell: Cell, flags:
   const plain = (lines: string[]): InspectOutcome | null =>
     (lines.length > 0 ? { lines, setFlags: [], clearFlags: [] } : null);
   if (!isLever(c)) return plain(text);
-  if (c.requiredFlag && !flags.has(c.requiredFlag)) return plain(c.blockedText ?? text);
+  if (!flagsMet(c, flags)) return plain(c.blockedText ?? text);                // CS-7: requiredFlag and requiredFlags
   if (c.toggleFlag) {
     const on = !flags.has(c.toggleFlag);
     const lines = (on ? c.onText : c.offText) ?? text;
-    return { lines, setFlags: on ? [c.toggleFlag] : [], clearFlags: on ? [] : [c.toggleFlag] };
+    return { lines, setFlags: on ? [c.toggleFlag] : [], clearFlags: on ? [] : [c.toggleFlag], ...(c.shake ? { shake: c.shake } : {}) };
   }
   const done = (c.setFlag === undefined || flags.has(c.setFlag)) && (c.clearFlag === undefined || !flags.has(c.clearFlag));
   if (c.once && done) return plain(text);
-  return { lines: (c.onText ?? text), setFlags: c.setFlag ? [c.setFlag] : [], clearFlags: c.clearFlag ? [c.clearFlag] : [] };
+  return { lines: (c.onText ?? text), setFlags: c.setFlag ? [c.setFlag] : [], clearFlags: c.clearFlag ? [c.clearFlag] : [],
+    ...(c.shake ? { shake: c.shake } : {}) };
 }
 
 /** Per sequence id, how many of its cells have been stepped on in order (in memory, reset on every map load). */

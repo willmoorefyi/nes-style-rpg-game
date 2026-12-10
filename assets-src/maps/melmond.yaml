@@ -179,154 +179,198 @@ objects:
 - {type: prefab, name: house_boarded, w: 5, x: 12, y: 8, h: 4, prefab: mel_h_boarded, ridge_rows: 1}
 - type: deco
   parts:
-  - [wall_up_l@mel_siege_rot]
+  - [cs3_melmond_ruin_a_0_0]
   x: 31
   y: 3
 - type: deco
   parts:
-  - [wall_up_plain@mel_siege_rot]
+  - [cs3_melmond_ruin_a_0_1]
   x: 32
   y: 3
 - type: deco
   parts:
-  - [wall_up_window@mel_siege_rot]
+  - [cs3_melmond_ruin_a_0_2]
+  x: 33
+  y: 3
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_a_0_3]
   x: 34
   y: 3
 - type: deco
   parts:
-  - [wall_up_r@mel_siege_rot]
+  - [cs3_melmond_ruin_a_0_4]
   x: 35
   y: 3
 - type: deco
   parts:
-  - [wall_lo_l@mel_siege_rot]
+  - [cs3_melmond_ruin_a_1_0]
   x: 31
   y: 4
 - type: deco
   parts:
-  - [wall_lo_plain@mel_siege_rot]
+  - [cs3_melmond_ruin_a_1_1]
   x: 32
   y: 4
 - type: deco
   parts:
-  - [wall_lo_plain@mel_siege_rot]
+  - [cs3_melmond_ruin_a_1_2]
+  x: 33
+  y: 4
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_a_1_3]
   x: 34
   y: 4
 - type: deco
   parts:
-  - [wall_lo_r@mel_siege_rot]
+  - [cs3_melmond_ruin_a_1_4]
   x: 35
   y: 4
 - type: deco
   parts:
-  - [wall_lo_l@mel_siege_rot]
+  - [cs3_melmond_ruin_a_2_0]
   x: 31
   y: 5
 - type: deco
   parts:
-  - [boulder]
+  - [cs3_melmond_ruin_a_2_1]
   x: 32
   y: 5
-  collide: alpha
 - type: deco
   parts:
-  - [ar_barrel_tipped_0_0]
+  - [cs3_melmond_ruin_a_2_3]
   x: 34
   y: 5
-  collide: alpha
 - type: deco
   parts:
-  - [wall_lo_r@mel_siege_rot]
+  - [cs3_melmond_ruin_a_2_4]
   x: 35
   y: 5
 - type: deco
   parts:
-  - [boulder]
+  - [cs3_melmond_ruin_a_3_0]
   x: 31
   y: 6
-  collide: alpha
-- {type: crate, x: 32, y: 6}
 - type: deco
   parts:
-  - [boulder]
+  - [cs3_melmond_ruin_a_3_1]
+  x: 32
+  y: 6
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_a_3_2]
+  x: 33
+  y: 6
+  walk_cells:
+  - [0, 0]
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_a_3_3]
+  x: 34
+  y: 6
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_a_3_4]
   x: 35
   y: 6
-  collide: alpha
 - type: deco
   parts:
-  - [wall_up_l@mel_siege_rot]
+  - [cs3_melmond_ruin_b_0_0]
   x: 36
   y: 21
 - type: deco
   parts:
-  - [wall_up_plain@mel_siege_rot]
+  - [cs3_melmond_ruin_b_0_1]
   x: 37
   y: 21
 - type: deco
   parts:
-  - [wall_up_window@mel_siege_rot]
+  - [cs3_melmond_ruin_b_0_2]
+  x: 38
+  y: 21
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_b_0_3]
   x: 39
   y: 21
 - type: deco
   parts:
-  - [wall_up_r@mel_siege_rot]
+  - [cs3_melmond_ruin_b_0_4]
   x: 40
   y: 21
 - type: deco
   parts:
-  - [wall_lo_l@mel_siege_rot]
+  - [cs3_melmond_ruin_b_1_0]
   x: 36
   y: 22
 - type: deco
   parts:
-  - [wall_lo_plain@mel_siege_rot]
+  - [cs3_melmond_ruin_b_1_1]
   x: 37
   y: 22
 - type: deco
   parts:
-  - [wall_lo_plain@mel_siege_rot]
+  - [cs3_melmond_ruin_b_1_2]
+  x: 38
+  y: 22
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_b_1_3]
   x: 39
   y: 22
 - type: deco
   parts:
-  - [wall_lo_r@mel_siege_rot]
+  - [cs3_melmond_ruin_b_1_4]
   x: 40
   y: 22
 - type: deco
   parts:
-  - [wall_lo_l@mel_siege_rot]
+  - [cs3_melmond_ruin_b_2_0]
   x: 36
   y: 23
 - type: deco
   parts:
-  - [boulder]
+  - [cs3_melmond_ruin_b_2_1]
   x: 37
   y: 23
-  collide: alpha
 - type: deco
   parts:
-  - [ar_barrel_tipped_0_0]
+  - [cs3_melmond_ruin_b_2_3]
   x: 39
   y: 23
-  collide: alpha
 - type: deco
   parts:
-  - [wall_lo_r@mel_siege_rot]
+  - [cs3_melmond_ruin_b_2_4]
   x: 40
   y: 23
 - type: deco
   parts:
-  - [boulder]
+  - [cs3_melmond_ruin_b_3_0]
   x: 36
   y: 24
-  collide: alpha
-- {type: crate, x: 37, y: 24}
 - type: deco
   parts:
-  - [boulder]
+  - [cs3_melmond_ruin_b_3_1]
+  x: 37
+  y: 24
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_b_3_2]
+  x: 38
+  y: 24
+  walk_cells:
+  - [0, 0]
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_b_3_3]
+  x: 39
+  y: 24
+- type: deco
+  parts:
+  - [cs3_melmond_ruin_b_3_4]
   x: 40
   y: 24
-  collide: alpha
 - type: deco
   parts:
   - [oak_0_0, oak_0_1]
@@ -1206,13 +1250,13 @@ objects:
   collide: alpha
 - type: deco
   parts:
-  - [cs3_cellar_hatch_0_0]
+  - [cs3_ruin_hatch_a_0_0]
   x: 33
   y: 5
   block: false
 - type: deco
   parts:
-  - [cs3_cellar_hatch_0_0]
+  - [cs3_ruin_hatch_b_0_0]
   x: 38
   y: 23
   block: false

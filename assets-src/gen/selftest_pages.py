@@ -89,6 +89,7 @@ V6_SCALED = ("chaos",)
 V8_SCALED = ("hollow_seraph",)
 # CS-5 (docs/CLASSIC_SITES_PLAN.md CS-L78): the Tempest stays at its base air_elemental's 3 (no larger scale packs)
 CS5_SCALED = ("tempest",)
+L27_SCALED = ("cinderheart",)   # msr-fix2 L27: the A4 fallback at scale 3, tex 1
 # EF-B (docs/ENEMY_FEEDBACK_PLAN.md; the user's 2026-11-24 request overrides D-V1 S1): the dict entries. B1: bigger at
 # 2.5 (the user's 26 plus six greater siblings); B2: smoothed at today's size; B3: the low-res trio.
 EF_B1_ALL = ("gr_imp", "werewolf", "ghast", "shadow", "gargoyle", "bloodbones", "piscodemon", "mummy", "horned_devil",
@@ -116,10 +117,13 @@ EF_KIN = {"red_piranha": 2.5}
 EF_CS = {"grave_warden": 2.95, "fever_wight": 2.4, "deserter_mate": 2.4, "grey_alpha": 2.95,
          "barrow_king": 2.95, "moon_sentinel": 2.95, "broodmother": 2.4, "gloam_gaoler": 3.5,   # + CS-2
          "deep_delver": 2.9, "plague_magus": 2.4, "stonegaze": 3.5, "gravemaw": 3.5,   # + CS-3
-         "keelmaw": 2.4, "mistfang": 2.95, "cinderheart": 3.25, "rime_wyrm": 2.4,   # + CS-4 (cinderheart 3.5 -> 3.4 at int-msr L25, -> 3.25 at msr-fix L26)
+         "keelmaw": 2.4, "mistfang": 2.95, "cinderheart": 3, "rime_wyrm": 2.4,   # + CS-4 (cinderheart 3.5 -> 3.4 at int-msr L25, -> 3.25 at msr-fix L26, -> 3 at tex 1 at msr-fix2 L27)
          "tempest": 3, "old_talon": 2.85,                                          # + CS-5 (CS-L78 / CS-L79)
-         "wreck_naga": 2.4, "mirage_sphinx": 2.9, "tide_king": 2.95, "jarl_hrimgar": 2.9}   # + CS-6 (CS-L103)
+         "wreck_naga": 2.4, "mirage_sphinx": 2.9, "tide_king": 2.95, "jarl_hrimgar": 2.9,   # + CS-6 (CS-L103)
+         "barrow_thane": 2.35, "gear_colossus": 3.2, "starseer": 3.1, "lord_nocturne": 2.35, "tusk_king": 3.5}   # + CS-7 (CS-L131)
 # int-ef2 (user ruling 2026-11-24): blue_dragon / green_dragon take tex 3 after all, the other four stay at the fallback
+# msr-fix2 L27: cinderheart's forward-hammer ATTACK fits no hi-res page over scale 3: the A4 fallback, tex 1
+EF_CS_TEX1 = ("cinderheart",)
 EF_FALLBACK = ("shark", "hydra")   # EF-H batch 3: white_dragon at tex 2 (the user render)
 # int-ef2 (user ruling 2026-11-24, "grow the tougher enemies"): the B1 sheets off 2.5, each the smallest multiple of
 # 0.05 that keeps it at least as tall as its lesser sibling (stone, iron >= clay; iron >= stone; sea_troll >= troll)
@@ -148,8 +152,8 @@ def run_scale(check: Callable[[bool, str], None]) -> None:
     check(all(MAT.valid_scale(v["scale"]) for v in real.values()), f"FW-S: the real monster_scale.yaml is valid "
                                                                         f"({len(real)} entries)")
     at3 = {s for s, v in real.items() if v["scale"] == 3}
-    check(at3 == set(V4_RESCALED + V6_SCALED + V8_SCALED + CS5_SCALED),
-          f"FW-S: the scale-3 sheets are the 17 V4 sheets (fire_hydra at 2 since EF-H batch 2, blue / green / white_dragon, dragon_zombie, evil_eye since batch 3) + chaos (V6) + hollow_seraph (V8 N-1) + tempest (CS-5) ({sorted(at3)})")
+    check(at3 == set(V4_RESCALED + V6_SCALED + V8_SCALED + CS5_SCALED + L27_SCALED),
+          f"FW-S: the scale-3 sheets are the 17 V4 sheets (fire_hydra at 2 since EF-H batch 2, blue / green / white_dragon, dragon_zombie, evil_eye since batch 3) + chaos (V6) + hollow_seraph (V8 N-1) + tempest (CS-5) + cinderheart (L27) ({sorted(at3)})")
     import yaml
     raw = yaml.safe_load(MAT.SCALE_TABLE.read_text())
     # MSR (docs/MONSTER_REGEN_PLAN.md L23): a redrawn sheet takes the standing EF rule (efSmoothRule.test.ts), so the
@@ -166,10 +170,10 @@ def run_scale(check: Callable[[bool, str], None]) -> None:
         real[s]["smooth"] == ["despur", "edges"] for s in EF_B3)   # int-ef2 B4 round 2
     hires = sorted(s for s, v in real.items() if v["tex"] != 1)
     kin = all(real[s]["scale"] == v == real[s]["tex"] and not real[s]["smooth"] for s, v in EF_KIN.items() if s not in msr)
-    cs = all(real[s]["scale"] == v == real[s]["tex"] and "despur" in real[s]["smooth"] for s, v in EF_CS.items())
+    cs = all(real[s]["scale"] == v and real[s]["tex"] == (1 if s in EF_CS_TEX1 else v) and "despur" in real[s]["smooth"] for s, v in EF_CS.items())
     groups = set(EF_B1 + EF_B2 + EF_B3) | ({*EF_F, *EF_H, *EF_KIN, *EF_CS} - msr)
     check(len(set(EF_B1_ALL)) == 25 and dicts == groups and b1 and b2 and b3 and kin and cs
-          and len(hires) == 135,   # int-cs56: CS-5 + tempest, old_talon; CS-6 + its four site bosses; msr-fix L26: white_shark at tex 1; MSR INT: 67 before MSR, + the four CS-4 site bosses, + the redrawn sheets' standing-rule textures
+          and len(hires) == 139,   # msr-fix2 L27: cinderheart at tex 1; CS-7: + its five site bosses; int-cs56: CS-5 + tempest, old_talon; CS-6 + its four site bosses; msr-fix L26: white_shark at tex 1; MSR INT: 67 before MSR, + the four CS-4 site bosses, + the redrawn sheets' standing-rule textures
           f"EF-B: the dict entries are B1 (22 at 2.5, EF_GROW's 3 above), B2 (despur) and B3, the two fallback "
           f"scale-3 ones at tex 1 "
           f"({len(dicts)} entries, {len(hires)} hi-res)")

@@ -3,7 +3,9 @@
  * PlayerController asks `refuse(to)` before a step starts (its `moveGuard`); a shut gate (fieldRules.gateRefusal)
  * keeps the hero on its cell, turned to face the gate, and its message shows once per press: holding the direction
  * says nothing more, and only a frame with no direction held (`frame`) lets the next press say it again. Every gate is
- * refused so: the locked doors (mystic_key), the bridge, the time gate.
+ * refused so: the locked doors (mystic_key), the bridge, the time gate. A gate whose message resolves empty (a
+ * conditional message with only its open line) refuses silently (CS-7: a gate on a lever's own cell, so a press there
+ * reaches the lever, CS-L138).
  */
 import type { InputManager } from '../../core/InputManager.js';
 import type { MapData } from '../../types/index.js';
@@ -41,7 +43,7 @@ export class FieldGateRefusal {
     if (this.refused !== key) {
       this.refused = key;
       const message = gateCheck(gate, hero.state).message;
-      if (message !== undefined) this.deps.say(message);
+      if (message) this.deps.say(message);               // CS-7: an empty message refuses silently (a look's own cell)
     }
     return true;
   }

@@ -7,6 +7,10 @@ The ladder from the middle deck comes down into the crew hall. Valve D works the
 ~/temp/ff-game/cs4/design/site_12.md 5): unset the engine room is clear (its nook, a chest, the aeronaut's bones) and
 the keel hold choked; set the engine room chokes and the keel hold clears, the way down to the keel chamber where the
 Keelmaw has dug its funnel through the hull. So the way on asks D set; the engine room asks it unset.
+
+Playtest fix 2026-12-09 (CS-L110): the funnel comes before the boss. The keel chamber's funnel is a drop (a same-map
+transition, M8) into the Keelmaw's pit under the hull; the Keelmaw holds the neck to its den (the boss chest), and a
+knotted rope in the den climbs back up to the funnel's lip.
 """
 from __future__ import annotations
 
@@ -21,11 +25,15 @@ D = "CS12_VALVE_D"
 NOTE = ("Concept: the sky-ship's engine deck over its keel; the hull is broken under the keel, where a great antlion "
         "has dug its funnel into the ship.\n"
         "Distinct: the crew hall with valve D; the engine room's boiler coil, its nook and an aeronaut's bones; the "
-        "keel hold choked or clear; the keel chamber's ribs and the Keelmaw's funnel.\n"
+        "keel hold choked or clear; the keel chamber's ribs and the Keelmaw's funnel; the pit under the hull.\n"
         "Topology: the ladder -> the crew hall (valve D); D unset: the engine room -> its nook; D set: the keel hold "
-        "-> the arch (the Keelmaw) -> the keel chamber (the boss chest).")
+        "-> the arch -> the keel chamber -> the funnel (a drop) -> the pit -> the neck (the Keelmaw) -> the den (the "
+        "boss chest; the rope back up to the funnel's lip).")
 W, H = 44, 34
-BOSS = (21, 26)
+BOSS = (37, 24)                                                # the neck from the pit's landing to the den
+FUNNEL = (23, 29)                                              # the antlion funnel (3x3); its middle cell is the drop
+DROP = (FUNNEL[0] + 1, FUNNEL[1] + 1)
+ROPE = (40, 24)                                                # the rope up, on the den's north face (its foot climbs)
 BOILER = (35, 7)                                               # its 2x2 cells stand outside the swap (no sand on it)
 ENGINE = [(x, y) for y in range(4, 13) for x in range(32, 38)
           if not (BOILER[0] <= x <= BOILER[0] + 1 and BOILER[1] <= y <= BOILER[1] + 1)]
@@ -47,6 +55,8 @@ def build() -> SiteFloor:
               (14, 27, 29, 31),                                # the keel chamber
               (32, 4, 37, 12), (12, 14, 31, 24)):              # the engine room, the keel hold
         g.carve(*r, "-")
+    for r in ((34, 20, 41, 22), (37, 23, 37, 25), (34, 26, 41, 30)):   # the pit: its landing, the neck, the den
+        g.carve(*r, "_")
     g.faces(2)
     f.stairs_up(20, 2, "fir-sand-keel-2", "from_d3")
     # D: unset the engine room clear and the keel hold choked; set they trade
@@ -76,23 +86,40 @@ def build() -> SiteFloor:
     f.deco(cs4("cargo_crates"), 11, 19)
     f.look(22, 25, "The keel plates are torn open here, bent inward. Sand drains down into the dark.",
            "Something below is breathing.")
-    f.boss(*BOSS, ["keelmaw", "scorpion", "scorpion"], "The Keelmaw rises out of its funnel, mandibles wide!")
-    f.deco(cs4("antlion_funnel", 3, 3), 23, 29)
+    f.deco(cs4("antlion_funnel", 3, 3), *FUNNEL, block=False)     # walked on: its middle cell drops
+    f.transitions.append({"x": DROP[0], "y": DROP[1], "targetMap": "fir-sand-keel-3", "targetEntrance": "pit"})
+    for x, y in ((FUNNEL[0] + 1, FUNNEL[1] - 1), (FUNNEL[0] - 1, FUNNEL[1] + 1)):
+        f.look(x, y, {"condition": "CS12_BOSS", "text": ["The Keelmaw's funnel. Sand still trickles down it to the empty pit.",
+                                                        "The rope you climbed hangs at its lip."]},
+               {"text": ["A funnel of sand through the broken keel, dropping away into the dark.",
+                         "Something waits at the bottom. Step in, and the sand will take you down."]})
+    # the pit under the hull: the landing where the sand pours in, the neck (the Keelmaw), the den and the rope up
+    f.deco(cs4("pit_floor_funnel", 2, 2), 36, 20, block=False)
+    f.look(35, 21, "Sand pours down from the hole in the keel and heaps where you landed.",
+           "Bones and shell are churned into it. The way on is a burrow, south.")
+    f.boss(*BOSS, ["keelmaw", "scorpion", "scorpion"], "The Keelmaw rises out of the sand, mandibles wide!")
+    f.deco(cs4("pit_rope", 1, 2), *ROPE, on_wall=True, walkable_rows=[1])
+    f.transitions.append({"x": ROPE[0], "y": ROPE[1] + 1, "targetMap": "fir-sand-keel-3", "targetEntrance": "funnel_lip"})
+    f.look(ROPE[0], ROPE[1] + 1, "A knotted rope hangs from a bent keel plate, up into the funnel.",
+           "Some aeronaut tied it, long ago. It would take your weight.")
     f.deco(cs4("keel_rib", 1, 2), 15, 29)
     f.deco(cs4("keel_rib", 1, 2), 28, 29)
     f.deco(cs4("bone_heap"), 17, 30)
     f.deco(cs4("sand_heap"), 19, 31)
+    f.deco(cs4("bone_heap"), 35, 29)
+    f.deco(cs4("sand_heap"), 34, 26)
     f.npcs += [chest(N, BAND, "engine_nook", 41, 8), chest(N, BAND, "keel_alcove", 9, 21, last=True),
-               chest(N, BAND, "keel", 28, 28, boss=True)]
+               chest(N, BAND, "keel", 39, 29, boss=True)]
     return f
 
 
 def main() -> None:
     f = build()
     print(table_lines([n for n in f.npcs if "chestFlag" in n]))
-    ents = {"arrival": [20, 6], "cs12_anchor_aeronaut": [40, 8], "r_keel": [17, 28], "r_keel_alcove": [10, 21]}
+    ents = {"arrival": [20, 6], "cs12_anchor_aeronaut": [40, 8], "r_keel": [17, 28], "r_keel_alcove": [10, 21],
+            "pit": [37, 21], "funnel_lip": [22, 28]}
     print(f.write_floor("The Sand-Keel, Engine Deck: the crew hall, the engine room, the keel hold and the keel.\n"
-                        + NOTE, ents, table=KEEL_3, roots=["cs12_anchor_aeronaut", "r_keel", "r_keel_alcove"], backdrop="desert"))
+                        + NOTE, ents, table=KEEL_3, roots=["cs12_anchor_aeronaut", "r_keel", "r_keel_alcove", "pit"], backdrop="desert"))
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ HEADER = """\
 #   mode: redraw (G-R: a new sheet) | add (G-A: new keys beside an EF-H sheet)
 #   size: the parent's size class; parent: the retired archive id of the parent sheet (approved/_retired/<parent>/)
 #   renders: [{file (relative to assets-src/gen/), sha256, job, layout (the pack's layout.json)}, part b ...]
-#   key: {tol, fringe}           (optional: the magenta key's distance and the fringe cut, monster_sheet_cut)
+#   key: {tol, fringe, band}     (optional: the magenta key's distance, the fringe cut and its band in render px, default 2)
 #   reserve: [...]               (optional: monster_user_palette regions, boxes in part a's render px)
 #   anchor: {<pose>: bbox}       (optional: monster_user_frame.anchors)
 #   points: {mouth: [x, y], hand: [x, y]}   (optional: native cell px, marked at review; atlas anchors)

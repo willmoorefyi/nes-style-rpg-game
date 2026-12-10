@@ -17,18 +17,25 @@ GLARE_LINE = ["The warden's eyes burn into you. Your limbs stiffen."]
 
 
 def lane(f, n: int, cells: list[tuple[int, int]], warden: tuple[int, int], *, phase: int, wall: bool = False,
-         wardens: list[tuple[int, int]] | None = None, blinks: list[dict], hazards: list[dict]) -> None:
+         wardens: list[tuple[int, int]] | None = None, blinks: list[dict], hazards: list[dict], face: str = "") -> None:
     """Gaze lane n over `cells` (a straight run), its warden(s) at `warden` (the 1x2 statue's top cell; a wall relief
-    with `wall`), its blink at `phase` ms."""
+    with `wall`), its blink at `phase` ms. `face` "w" / "e": a profile warden looking west / east along a lane in its
+    eyes' row (playtest fix 2026-12-09, CS-L117: the eyes, the drawn glare and the hazard in one line); "" the front
+    warden looking south down a lane in its column."""
     gaze, eyes = f"CS{N}_GAZE_{n}", f"CS{N}_EYES_{n}"
     blinks.append({"flag": gaze, "eyesFlag": eyes, "openMs": 2000, "shutMs": 2500, "warnMs": 500, "phaseMs": phase,
                    "text": GLARE_LINE})
     xs, ys = [c[0] for c in cells], [c[1] for c in cells]
     hazards.append({"id": f"cs11_lane_{n}", "rects": [[min(xs), min(ys), max(xs), max(ys)]], "damage": DAMAGE,
                     "requiredFlag": gaze})
-    ground = f.g[cells[0]]
-    f.patch(f"cs11_glare_{n}", gaze, cells, ground=ground, objects=[deco_at("gaze_glare", x, y, block=False) for x, y in cells])
-    shut, open_ = ("warden_wall_shut", "warden_wall_open") if wall else ("warden_shut", "warden_open")
+    grounds: dict[str, list[tuple[int, int]]] = {}
+    for c in cells:                                    # the causeway and the banks it runs onto keep their own ground
+        grounds.setdefault(f.g[c], []).append(c)
+    for i, (ground, part) in enumerate(sorted(grounds.items())):
+        f.patch(f"cs11_glare_{n}" + (f"_{i}" if i else ""), gaze, part, ground=ground,
+                objects=[deco_at("gaze_glare", x, y, block=False) for x, y in part])
+    shut, open_ = (("warden_wall_shut", "warden_wall_open") if wall else
+                   (f"warden_{face}_shut", f"warden_{face}_open") if face else ("warden_shut", "warden_open"))
     for i, (wx, wy) in enumerate(wardens or [warden]):
         kw = {"on_wall": True} if wall else {"behind_rows": 0}
         f.deco(cs3(shut, 1, 2), wx, wy, **kw)

@@ -950,7 +950,6 @@ sheets:
     take:
     - clay_sink
     - eel_trap
-    - pump_wheel
     - rune_bench
     - slipway_steps
     - spillway_chute
@@ -1949,7 +1948,6 @@ sheets:
     take:
     - alembic_table
     - cellar_hatch
-    - coal_heap
     - ossuary_pit
     - sexton_desk
   cs3-undercroft-fix1:
@@ -2299,4 +2297,390 @@ sheets:
     take:
     - font_dry
     - font_flowing
+  fix1209-deepmine:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 1
+      piece: crystal_great
+    - box:
+      - 472
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: crystal_spire
+    - box:
+      - 708
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 3
+      piece: gold_vein
+    - box:
+      - 1144
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 4
+      piece: gold_heap
+    - box:
+      - 36
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 5
+      piece: gold_boulder
+    file: fix1209-deepmine-b622102ee3ef.png
+    guide_px_per_native_px: 4.1667
+    job: fix1209-deepmine
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: playtest fix 2026-12-09 (branch cs-fix-1209)
+    sha256: a601f5e7c73fcd89036d3d9d382d8b36c14e480a79e5d31d7c6e92e7f687cc5f
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - crystal_great
+    - crystal_spire
+    - gold_boulder
+    - gold_heap
+    - gold_vein
+  fix1209-melmond-ruins:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 680
+      - 544
+      cells:
+      - 5
+      - 4
+      kind: icon
+      n: 1
+      piece: melmond_ruin_a
+    - box:
+      - 752
+      - 36
+      - 680
+      - 544
+      cells:
+      - 5
+      - 4
+      kind: icon
+      n: 2
+      piece: melmond_ruin_b
+    file: fix1209-melmond-ruins-1d4b2b28ec97.png
+    guide_px_per_native_px: 2.8333
+    job: fix1209-melmond-ruins
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: playtest fix 2026-12-09 (branch cs-fix-1209)
+    sha256: da8b0827f90c52be49d20cc30b81dd5728982c4f95e9bb1da3f01bde099e555a
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - melmond_ruin_a
+    - melmond_ruin_b
+  fix1209-millrace:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 1
+      piece: pump_wheel
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      piece: spillway_outfall
+    - box:
+      - 908
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 3
+      piece: splash_pool
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: floor
+      n: 4
+      piece: spillway_drain
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 5
+      piece: slipway_steps_e
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      piece: slipway_steps_w
+    file: fix1209-millrace-aba105bc74c9.png
+    guide_px_per_native_px: 4.1667
+    job: fix1209-millrace
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: 'playtest fix 2026-12-09 (branch cs-fix-1209); its slipway_steps_e / _w renders not taken (a beige that clashes with the slate floor):
+      made in code from the approved slipway_steps (CS-L118)'
+    replaces:
+    - pump_wheel
+    sha256: e784c39120b9937fd2c855a892cb2bdf0ca82cccc28ccb80056f11030efce410
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - pump_wheel
+    - spillway_drain
+    - spillway_outfall
+    - splash_pool
+  fix1209-mire:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: warden_w_shut
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: warden_w_shut
+      piece: warden_w_open
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: warden_e_shut
+    - box:
+      - 744
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      pair_of: warden_e_shut
+      piece: warden_e_open
+    file: fix1209-mire-eb4c78420fe1.png
+    guide_px_per_native_px: 4.1667
+    job: fix1209-mire
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: playtest fix 2026-12-09 (branch cs-fix-1209)
+    sha256: df7778dfad679fd46482e03e63bfc75f2777b0173a75705286759cac39637b9d
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - warden_e_open
+    - warden_e_shut
+    - warden_w_open
+    - warden_w_shut
+  fix1209-undercroft:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 1
+      piece: coal_heap
+    - box:
+      - 272
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 2
+      piece: gutter_t_dry
+    - box:
+      - 508
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 3
+      pair_of: gutter_t_dry
+      piece: gutter_t_wet
+    - box:
+      - 744
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 4
+      piece: gutter_end_w_dry
+    - box:
+      - 980
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 5
+      pair_of: gutter_end_w_dry
+      piece: gutter_end_w_wet
+    - box:
+      - 36
+      - 272
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      piece: gutter_end_e_dry
+    - box:
+      - 272
+      - 272
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      pair_of: gutter_end_e_dry
+      piece: gutter_end_e_wet
+    - box:
+      - 508
+      - 272
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: gutter_end_s_dry
+    - box:
+      - 744
+      - 272
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      pair_of: gutter_end_s_dry
+      piece: gutter_end_s_wet
+    file: fix1209-undercroft-bd4a263ff246.png
+    guide_px_per_native_px: 4.1667
+    job: fix1209-undercroft
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: playtest fix 2026-12-09 (branch cs-fix-1209)
+    replaces:
+    - coal_heap
+    sha256: 552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - coal_heap
+    - gutter_end_e_dry
+    - gutter_end_e_wet
+    - gutter_end_s_dry
+    - gutter_end_s_wet
+    - gutter_end_w_dry
+    - gutter_end_w_wet
+    - gutter_t_dry
+    - gutter_t_wet
 tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

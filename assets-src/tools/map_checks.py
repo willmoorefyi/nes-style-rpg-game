@@ -57,8 +57,8 @@ from map_graph import (BLOCKED, COUNTER, DIRS, MOUNTAIN, RIVER, WALL, WATER, Cel
                        components, distances, edge_cells, reach, static_npc_cells, talkable, walkable)
 
 # an inspect cell's keys: its text, and pass CS's lever fields (src/types/sites.ts MapInspectSiteFields, M2)
-INSPECT_KEYS = frozenset({"x", "y", "text", "setFlag", "clearFlag", "toggleFlag", "requiredFlag", "blockedText", "onText",
-                          "offText", "once"})
+INSPECT_KEYS = frozenset({"x", "y", "text", "setFlag", "clearFlag", "toggleFlag", "requiredFlag", "requiredFlags",
+                          "blockedText", "onText", "offText", "once", "shake"})   # CS-7: requiredFlags (linked levers)
 
 # ground that is art by itself when blocked (walls, water, mountains); anything else needs object art over it
 SOLID_GROUND = frozenset({"wall", "water", "mountain", "river", "ocean", "lake", "counter", "in_wall_top",

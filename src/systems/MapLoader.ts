@@ -67,9 +67,11 @@ export class MapLoader {
       () => (this.compiled ??= this.dataLoader.loadMapManifest(COMPILED_MANIFEST).then((ids) => new Set(ids))));
   }
 
-  /** `hasFlag` filters NPCs by their `showIf` / `hideIf` story flags (all NPCs when omitted). */
-  async loadMap(mapId: string, hasFlag?: (flag: string) => boolean): Promise<MapLoadResult> {
-    const loaded = await this.dataLoader.loadMap(await this.mapPath(mapId));
+  /** `hasFlag` filters NPCs by their `showIf` / `hideIf` story flags (all NPCs when omitted); `place` (CS-7, M10)
+   *  gives the map's NPC list for this entry (the herd moved; `FieldSites.placeHerd`). */
+  async loadMap(mapId: string, hasFlag?: (flag: string) => boolean, place?: (map: MapData) => MapNPC[]): Promise<MapLoadResult> {
+    const raw = await this.dataLoader.loadMap(await this.mapPath(mapId));
+    const loaded = place ? { ...raw, npcs: place(raw) } : raw;
     const mapData = hasFlag ? { ...loaded, npcs: loaded.npcs.filter((n) => npcPresent(n, hasFlag)) } : loaded;
     const collisionMap = new CollisionMap(mapData, hasFlag); // live flags: patches (GAP-2, W1-B)
     const baked = mapData.art

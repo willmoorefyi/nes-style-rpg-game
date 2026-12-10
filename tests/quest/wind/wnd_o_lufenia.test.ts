@@ -24,13 +24,19 @@ const says = (n: MapNPC, ...flags: string[]): string[] => resolveNPCDialog(n.dia
 
 describe('WND-O Lufenia: the old tongue and the language gate', () => {
   it('the town links its 7 houses, 2 magic shops and inn by their canon entrances', () => {
-    expect([...new Set(town.transitions.map((t) => t.targetMap))].sort()).toEqual(['overworld', ...ROOMS].sort());
+    expect([...new Set(town.transitions.map((t) => t.targetMap))].sort()).toEqual(['overworld', ...ROOMS, 'wnd-star-vaults-b1'].sort());   // CS-7: the Star Vaults' stair
     expect(Object.keys(town.entrances!).sort()).toEqual(['black_magic', 'gate', 'house_archive', 'house_elder',
-      'house_healer', 'house_senator', 'house_skywatch', 'house_stargazer', 'house_terrace', 'inn', 'white_magic']);
+      'house_healer', 'house_senator', 'house_skywatch', 'house_stargazer', 'house_terrace', 'inn', 'lufenia_vaults', 'white_magic']);
   });
 
   it('every outdoor Lufenian speaks the old tongue first, plain speech with LUFENIAN_LEARNED', () => {
-    const people = town.npcs.filter((n) => !isKeeper(n));
+    // CS-7 (CS-L141): the three Classic-site clue people (`luf_cs<nn>_*`, wind/lufenia_vaults.py) are visitors who speak
+    // the common tongue, so a site clue never waits on LUFENIAN_LEARNED (lesson L5); every Lufenian still speaks the old
+    // tongue first
+    const visitors = town.npcs.filter((n) => /^luf_cs\d\d_/.test(n.id));
+    expect(visitors.map((n) => n.id).sort()).toEqual(['luf_cs24_stargazer', 'luf_cs25_watcher', 'luf_cs27_trapper']);
+    for (const n of visitors) expect(says(n).join(' '), n.id).toMatch(/\b(the|and)\b/);
+    const people = town.npcs.filter((n) => !isKeeper(n) && !visitors.includes(n));
     expect(people.length).toBeGreaterThanOrEqual(18);
     for (const n of people) {
       const before = says(n);

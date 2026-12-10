@@ -1115,4 +1115,6 @@ ROSTER: dict[str, Look] = {
                        pants=(28, 28, 28), gear="crown", gear_color=(24, 25, 28), cape=(20, 24, 22)),
     "broom": Look(hair=None, prop="broom"),
     "bat": Look(hair=None, prop="bat"),                  # 2026-12-03: the Western Keep's cave bats
+    # CS-7: the Tusk Barrens' mammoth herd (1x legacy stand-in; the 2x sheet is the user's render)
+    "mammoth": Look(hair=(14, 8, 4), hair_style="long", beard=(14, 8, 4), outfit="robe", cloth=(14, 8, 4)),
 }

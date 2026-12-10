@@ -137,18 +137,15 @@ RUIN_TEXT = [  # inspected at each ruin's west wall stub (dx 0, dy 2)
      "The family went south to Pravoka. No one has had a letter."],
     ["Fallen stone and grey, crumbling timber. Someone has chalked on the last wall: GONE TO THE QUAY.",
      "The chalk is old. There has not been a ship for the quay in a long while."]]
-ROT = "@mel_siege_rot"
-RUIN_PLAN = [  # (dx, dy, part); the back wall is broken through at dx 2, the front wall is down to rubble
-    (0, 0, "wall_up_l" + ROT), (1, 0, "wall_up_plain" + ROT), (3, 0, "wall_up_window" + ROT), (4, 0, "wall_up_r" + ROT),
-    (0, 1, "wall_lo_l" + ROT), (1, 1, "wall_lo_plain" + ROT), (3, 1, "wall_lo_plain" + ROT), (4, 1, "wall_lo_r" + ROT),
-    (0, 2, "wall_lo_l" + ROT), (1, 2, "boulder"), (3, 2, "ar_barrel_tipped_0_0"), (4, 2, "wall_lo_r" + ROT),
-    (0, 3, "boulder"), (1, 3, "crate"), (4, 3, "boulder")]
-for (rx, ry) in RUINS:
-    for (dx, dy, part) in RUIN_PLAN:
-        if part == "crate":
-            obj(type="crate", x=rx + dx, y=ry + dy)
-        else:
-            deco([[part]], rx + dx, ry + dy, **({} if "@" in part else {"collide": "alpha"}))
+# playtest fix 2026-12-09 (CS-L116): each ruin is one drawn 5x4 piece (the user's ChatGPT render, cs3 sheet
+# `melmond_ruin_a` / `_b`) instead of house parts and loose rubble; its middle column's lower two cells are the
+# courtyard floor where the Undercroft's hatch lies (dx 2, dy 2) and its approach (dx 2, dy 3)
+RUIN_ART = ["melmond_ruin_a", "melmond_ruin_b"]
+for (rx, ry), piece in zip(RUINS, RUIN_ART):
+    for r in range(4):                                  # cell by cell: (2, 2) is the hatch's own (town_melmond_undercroft)
+        for c in range(5):
+            if (c, r) != (2, 2):
+                deco([[f"cs3_{piece}_{r}_{c}"]], rx + c, ry + r, **({"walk_cells": [[0, 0]]} if (c, r) == (2, 3) else {}))
 
 # ── the green: the great dead oak, the dry well, an empty stall, benches, the signpost ──
 dead_oak(19, 15)

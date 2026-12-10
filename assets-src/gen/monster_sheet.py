@@ -70,7 +70,7 @@ def _split(rec: dict, r: dict, rgb: np.ndarray) -> tuple[dict, dict, float, floa
     """(masks by key, assignment report, k at the guide, render px per guide px) of one render."""
     lay = r["layout"]
     key = rec.get("key") or {}
-    fg = C.figure_mask(rgb, float(key.get("tol", C.KEY_TOL)), bool(key.get("fringe", True)))
+    fg = C.figure_mask(rgb, float(key.get("tol", C.KEY_TOL)), bool(key.get("fringe", True)), int(key.get("band", 2)))
     boxes = C.scaled_boxes(lay, (rgb.shape[1], rgb.shape[0]))
     masks, rep = C.assign(fg, boxes, list(lay["keys"]))
     rs = rgb.shape[1] / lay["canvas"][0]

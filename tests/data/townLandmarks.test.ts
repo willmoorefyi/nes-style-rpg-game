@@ -118,7 +118,8 @@ describe("LANDMARKS: Melmond's fallen-in houses", () => {
 });
 
 describe("LANDMARKS: Lufenia's written words", () => {
-  const written = inspects(mapOf('lufenia'));
+  // every inspect cell of Lufenia but the plain stair to the Star Vaults (CS-7, (11, 4)) is in the old tongue
+  const written = inspects(mapOf('lufenia')).filter((i) => !(i.x === 11 && i.y === 4));
   it('the gate sign, the orrery, a lectern, the forum plate and the sky-glass are Lufenian until LUFENIAN_LEARNED', () => {
     expect(written.map((w) => [w.x, w.y])).toEqual([[25, 39], [23, 15], [18, 13], [23, 28], [43, 5]]);
     for (const w of written) {

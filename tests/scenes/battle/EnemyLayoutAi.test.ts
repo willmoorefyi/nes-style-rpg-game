@@ -231,7 +231,9 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
     }
     // EF-B adds 2.5 sheets and explicit scale-2 entries (smoothed sheets); the scale-3 set is unchanged
     const scaled = Object.keys(atlas.sheets).filter((s) => atlas.sheets[s].scale === 3).sort();
-    expect(scaled).toEqual([...TIER_H, 'bigeyes', 'chaos', 'hollow_seraph'].sort());
+    // msr-fix2 L27: cinderheart (the fire gigas's site-boss variant) at its base's 3 on tex 1, in the uncropped 200-row frame
+    expect(scaled).toEqual([...TIER_H, 'bigeyes', 'chaos', 'hollow_seraph', 'cinderheart'].sort());
+    expect([layoutInput('cinderheart').size, layoutInput('cinderheart').h]).toEqual(['huge', 600]);
     // EF-H amendment A: fire_hydra (the user's render in the tall frame, 222 x 200 cell) stays data `huge` at scale 2,
     // so its layout class stays `huge`; box 448 x 400 (cell 224 x 200)
     const fh = layoutInput('fire_hydra');
@@ -263,7 +265,7 @@ describe('integer screen scales, tier H and the titan (TS-2)', () => {
 
   it('every box of every real formation (golden and rescaled) and of 1,000 seeded random formations has a whole screen scale', () => {
     const TIER = new Set(Object.values(atlas.sheets).map((v) => v.scale ?? atlas.scale).filter((v) => !Number.isInteger(v)));
-    expect([...TIER].sort()).toEqual([2.4, 2.5, 2.7, 2.85, 2.9, 2.95, 3.25, 3.5]);   // CS-5: Old Talon 2.85;   // msr-fix L26: cinderheart 3.25 (int-msr L25: 3.4); MSR (L16): stone_golem 2.5, iron_golem 2.7 (2.8 and 3.3 gone);   // pass CS: the site-boss variants at 2.4 / 2.95; CS-2: the Gloam Gaoler at 3.5; CS-3: the Deep Delver at 2.9
+    expect([...TIER].sort()).toEqual([2.35, 2.4, 2.5, 2.7, 2.85, 2.9, 2.95, 3.1, 3.2, 3.5]);   // msr-fix2 L27: 3.25 gone (cinderheart at 3, tex 1)   // CS-7: Barrow Thane / Lord Nocturne 2.35, Starseer 3.1, Gear Colossus 3.2   // CS-5: Old Talon 2.85;   // msr-fix L26: cinderheart 3.25 (int-msr L25: 3.4); MSR (L16): stone_golem 2.5, iron_golem 2.7 (2.8 and 3.3 gone);   // pass CS: the site-boss variants at 2.4 / 2.95; CS-2: the Gloam Gaoler at 3.5; CS-3: the Deep Delver at 2.9
     const golden = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '__golden__/layout_f1.json'), 'utf-8')) as
       { cases: { enemies: string[]; inputs: EnemyBoxInput[] }[] };
     const formations: EnemyBoxInput[][] = golden.cases.flatMap((c) => [c.inputs, c.enemies.map(rescaled)]);

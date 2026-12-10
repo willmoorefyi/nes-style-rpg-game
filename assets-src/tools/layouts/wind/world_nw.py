@@ -30,6 +30,7 @@ from worldgen.geom import components, flood, sdist
 from worldgen.noise import XX, YY, fbm
 from wind import world_nw_objects as OB
 from wind import world_sites as WS
+from wind import world_sites_cs as CS7
 from world_specs import wind as SPEC
 
 R = REGIONS.index("wind")
@@ -160,6 +161,7 @@ def content(g: np.ndarray, meta: dict, _b) -> RegionOut:
     """WIND's content on the generated ground `g` (its stamps are written into `g`)."""
     mine = meta["region"] == R
     ent = {e: tuple(int(v) for v in meta["entrances"][e]) for _z, e in PARTS}
+    CS7.stamp(g)                              # CS-7 (CS-L140): the site isles' stamp before the zones (it rocks land)
     parts(g, mine, ent)                       # the three parts are apart before any stamp
     stamp(g, mine, ent)
     sealed = seal(g, mine, ent)

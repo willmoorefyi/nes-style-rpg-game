@@ -325,7 +325,7 @@ sites:
          targetEntrance: arrival, reachNeeds: []}
     worldElements: []
     needs: []
-    shortcuts: []
+    shortcuts: [CS13_BOSS]             # the ninjas' trail out of G0 (playtest fix 2026-12-09, CS-L115)
     bossLevel: 20
     boss: CS13_BOSS
     chests: 8
@@ -560,4 +560,129 @@ sites:
     chests: 1
     anchors: [cs18_anchor_ninja]
     clues: []
+    tableExceptions: []
+  - id: cs22
+    number: 22
+    name: Cairnmoor
+    region: wind
+    band: B6
+    maps:
+      - {id: wnd-cairnmoor-b1, band: B6, place: cairnmoor}
+      - {id: wnd-cairnmoor-b2, band: B7, place: cairnmoor}
+      - {id: wnd-cairnmoor-b3, band: B7, place: cairnmoor}
+    doors:
+      - {kind: world, map: overworld, entrance: wnd_cairn_1, spot: wnd_s_cairn_1, target: wnd-cairnmoor-b1,
+         targetEntrance: from_n, reachNeeds: []}
+      - {kind: world, map: overworld, entrance: wnd_cairn_2, spot: wnd_s_cairn_2, target: wnd-cairnmoor-b1,
+         targetEntrance: from_e, reachNeeds: []}
+      - {kind: world, map: overworld, entrance: wnd_cairn_3, spot: wnd_s_cairn_3, target: wnd-cairnmoor-b1,
+         targetEntrance: from_s, reachNeeds: []}
+      - {kind: world, map: overworld, entrance: wnd_cairn_4, spot: wnd_s_cairn_4, target: wnd-cairnmoor-b1,
+         targetEntrance: from_w, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 28
+    boss: CS22_BOSS
+    chests: 11
+    anchors: [cs22_anchor_necromancer, cs22_anchor_warlock]
+    clues:
+      - {map: gaia, npc: gaia_cs22_shepherd, says: "both wards"}
+      - {map: overworld, near: wnd_s_cairn_1, says: "both wards"}
+    tableExceptions: []
+  - id: cs23
+    number: 23
+    name: The Windworks
+    region: wind
+    band: B7
+    maps:
+      - {id: wnd-windworks-1, band: B7, place: windworks}
+      - {id: wnd-windworks-2, band: B7, place: windworks}
+      - {id: wnd-windworks-3, band: B7, place: windworks}
+      - {id: wnd-windworks-4, band: B7, place: windworks}
+    doors:
+      - {kind: world, map: overworld, entrance: wnd_windworks, spot: wnd_s_windworks, target: wnd-windworks-1,
+         targetEntrance: arrival, reachNeeds: [], vehicle: airship}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 30
+    boss: CS23_BOSS
+    chests: 12
+    anchors: [cs23_anchor_aeronaut, cs23_anchor_aeronaut_deck]
+    clues:
+      - {map: gaia, npc: gaia_cs23_rigger, says: "turbine"}
+      - {map: overworld, near: wnd_s_windworks, says: "turbine"}
+    tableExceptions: []
+  - id: cs24
+    number: 24
+    name: The Star Vaults
+    region: wind
+    band: B7
+    maps:
+      - {id: wnd-star-vaults-b1, band: B7, place: vaults}
+      - {id: wnd-star-vaults-b2, band: B7, place: vaults}
+      - {id: wnd-star-vaults-b3, band: B7, place: vaults}
+    doors:
+      - {kind: town, map: lufenia, entrance: lufenia_vaults, target: wnd-star-vaults-b1, targetEntrance: arrival,
+         reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 30
+    boss: CS24_BOSS
+    chests: 10
+    anchors: [cs24_anchor_books]
+    clues:
+      - {map: lufenia, npc: luf_cs24_stargazer, says: "Lantern, Wheel, Crown"}
+    tableExceptions: []
+  - id: cs25
+    number: 25
+    name: Castle Nocturne
+    region: wind
+    band: B7
+    maps:
+      - {id: wnd-nocturne-1f, band: B7, place: nocturne}
+      - {id: wnd-nocturne-2f, band: B7, place: nocturne}
+      - {id: wnd-nocturne-3f, band: B7, place: nocturne}
+      - {id: wnd-nocturne-4f, band: B7, place: nocturne}
+      - {id: wnd-nocturne-5f, band: B7, place: nocturne}
+      - {id: wnd-nocturne-6f, band: B7, place: nocturne}
+    doors:
+      - {kind: world, map: overworld, entrance: wnd_nocturne, spot: wnd_s_nocturne, target: wnd-nocturne-1f,
+         targetEntrance: arrival, reachNeeds: [], vehicle: airship}
+    worldElements: []
+    needs: []
+    shortcuts: []
+    bossLevel: 32
+    boss: CS25_BOSS
+    chests: 16
+    anchors: [cs25_anchor_necromancer]
+    clues:
+      - {map: lufenia, npc: luf_cs25_watcher, says: "both mirrors"}
+      - {map: overworld, near: wnd_s_nocturne, says: "moonlight"}
+    tableExceptions: []
+  - id: cs27
+    number: 27
+    name: The Tusk Barrens
+    region: wind
+    band: B7
+    maps:
+      - {id: wnd-tusk-barrens, band: B7, place: barrens}
+      - {id: wnd-tusk-cave-b1, band: B7, place: frost}
+      - {id: wnd-tusk-cave-b2, band: B7, place: frost}
+      - {id: wnd-tusk-calving, band: B7, place: frost}
+    doors:
+      - {kind: world, map: overworld, entrance: wnd_barrens, spot: wnd_s_barrens, target: wnd-tusk-barrens,
+         targetEntrance: arrival, reachNeeds: []}
+    worldElements: []
+    needs: []
+    shortcuts: [CS27_ROPE]
+    bossLevel: 31
+    boss: CS27_BOSS
+    chests: 13
+    anchors: [cs27_anchor_beastmaster, cs27_anchor_druid, cs27_anchor_shaman]
+    clues:
+      - {map: lufenia, npc: luf_cs27_trapper, says: "thin ice"}
+      - {map: overworld, near: wnd_s_barrens, says: "thin ice"}
     tableExceptions: []

@@ -224,12 +224,12 @@
    "cs4_mist_bank_0_0",
    "cs4_mistwood_gap_0_0",
    "cs4_mistwood_gap_0_1",
+   "cs4_ninja_waymark_0_0",
    "cs4_obsidian_brazier_0_0",
-   "cs4_porthole_shaft_0_0",
-   "cs4_sand_heap_0_0",
-   "cs4_sand_keel_0_0",
-   "cs4_sand_keel_0_1",
-   "cs4_sand_keel_0_2"
+   "cs4_pit_floor_funnel_0_0",
+   "cs4_pit_floor_funnel_0_1",
+   "cs4_pit_rope_0_0",
+   "cs4_porthole_shaft_0_0"
   ],
   [
    "cs4_keepers_stele_1_0",
@@ -238,14 +238,18 @@
    "",
    "cs4_mistwood_gap_1_0",
    "cs4_mistwood_gap_1_1",
+   "cs4_ninja_waymark_1_0",
    "cs4_obsidian_brazier_1_0",
-   "cs4_porthole_shaft_1_0",
-   "",
-   "cs4_sand_keel_1_0",
-   "cs4_sand_keel_1_1",
-   "cs4_sand_keel_1_2"
+   "cs4_pit_floor_funnel_1_0",
+   "cs4_pit_floor_funnel_1_1",
+   "cs4_pit_rope_1_0",
+   "cs4_porthole_shaft_1_0"
   ],
   [
+   "cs4_sand_heap_0_0",
+   "cs4_sand_keel_0_0",
+   "cs4_sand_keel_0_1",
+   "cs4_sand_keel_0_2",
    "cs4_sluice_lowered_0_0",
    "cs4_sluice_lowered_0_1",
    "cs4_sluice_raised_0_0",
@@ -253,13 +257,13 @@
    "cs4_snow_bank_0_0",
    "cs4_spirit_crystal_0_0",
    "cs4_standing_stone_0_0",
-   "cs4_stepping_stone_0_0",
-   "cs4_stone_lantern_0_0",
-   "cs4_training_dummy_0_0",
-   "cs4_valve_aft_0_0",
-   "cs4_valve_fore_0_0"
+   "cs4_stepping_stone_0_0"
   ],
   [
+   "",
+   "cs4_sand_keel_1_0",
+   "cs4_sand_keel_1_1",
+   "cs4_sand_keel_1_2",
    "cs4_sluice_lowered_1_0",
    "cs4_sluice_lowered_1_1",
    "cs4_sluice_raised_1_0",
@@ -267,13 +271,13 @@
    "",
    "cs4_spirit_crystal_1_0",
    "cs4_standing_stone_1_0",
-   "",
-   "cs4_stone_lantern_1_0",
-   "cs4_training_dummy_1_0",
-   "cs4_valve_aft_1_0",
-   "cs4_valve_fore_1_0"
+   ""
   ],
   [
+   "cs4_stone_lantern_0_0",
+   "cs4_training_dummy_0_0",
+   "cs4_valve_aft_0_0",
+   "cs4_valve_fore_0_0",
    "cs4_wayside_shrine_0_0",
    "cs4_weapon_rack_0_0",
    "cs4_weapon_rack_0_1",
@@ -281,13 +285,13 @@
    "cs4_weeping_willow_0_1",
    "cs4_wheel_east_0_0",
    "cs4_wheel_west_0_0",
-   "cs4_winter_altar_0_0",
-   "cs4_winter_altar_0_1",
-   "cs4_winter_altar_0_2",
-   "cs4_wisp_lantern_0_0",
    ""
   ],
   [
+   "cs4_stone_lantern_1_0",
+   "cs4_training_dummy_1_0",
+   "cs4_valve_aft_1_0",
+   "cs4_valve_fore_1_0",
    "cs4_wayside_shrine_1_0",
    "",
    "",
@@ -295,10 +299,34 @@
    "cs4_weeping_willow_1_1",
    "cs4_wheel_east_1_0",
    "cs4_wheel_west_1_0",
+   ""
+  ],
+  [
+   "cs4_winter_altar_0_0",
+   "cs4_winter_altar_0_1",
+   "cs4_winter_altar_0_2",
+   "cs4_wisp_lantern_0_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
    "cs4_winter_altar_1_0",
    "cs4_winter_altar_1_1",
    "cs4_winter_altar_1_2",
    "cs4_wisp_lantern_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
    ""
   ]
  ],
@@ -998,9 +1026,25 @@
    "kind": "icon",
    "method": "majority x4.167; 30 fringe px cleared"
   },
-  "obsidian_brazier": {
+  "ninja_waymark": {
    "at": [
     6,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "fix1209-fire",
+   "box": 3,
+   "sha256": "28c4c735e0a1e2350ce1813d5f4c2895dbef3120ea946b1f8c6d673edc35301f",
+   "kind": "standing",
+   "method": "majority x4.167; 18 fringe px cleared"
+  },
+  "obsidian_brazier": {
+   "at": [
+    7,
     15
    ],
    "source": "render",
@@ -1014,9 +1058,41 @@
    "kind": "standing",
    "method": "majority x4.167; 36 fringe px cleared"
   },
+  "pit_floor_funnel": {
+   "at": [
+    8,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "fix1209-fire",
+   "box": 2,
+   "sha256": "28c4c735e0a1e2350ce1813d5f4c2895dbef3120ea946b1f8c6d673edc35301f",
+   "kind": "floor",
+   "method": "majority x4.167; 4 fringe px cleared"
+  },
+  "pit_rope": {
+   "at": [
+    10,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "fix1209-fire-fix1",
+   "box": 1,
+   "sha256": "9a7d1471b1eb5aa970847415d8c1cdeaf545c0e0cfdf9444a6a9922507a5314d",
+   "kind": "wall",
+   "method": "majority x4.167; 5 fringe px cleared"
+  },
   "porthole_shaft": {
    "at": [
-    7,
+    11,
     15
    ],
    "source": "render",
@@ -1032,8 +1108,8 @@
   },
   "sand_heap": {
    "at": [
-    8,
-    15
+    0,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1048,8 +1124,8 @@
   },
   "sand_keel": {
    "at": [
-    9,
-    15
+    1,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1064,7 +1140,7 @@
   },
   "sluice_lowered": {
    "at": [
-    0,
+    4,
     17
    ],
    "source": "render",
@@ -1087,7 +1163,7 @@
   },
   "sluice_raised": {
    "at": [
-    2,
+    6,
     17
    ],
    "source": "render",
@@ -1103,7 +1179,7 @@
   },
   "snow_bank": {
    "at": [
-    4,
+    8,
     17
    ],
    "source": "render",
@@ -1119,7 +1195,7 @@
   },
   "spirit_crystal": {
    "at": [
-    5,
+    9,
     17
    ],
    "source": "render",
@@ -1135,7 +1211,7 @@
   },
   "standing_stone": {
    "at": [
-    6,
+    10,
     17
    ],
    "source": "render",
@@ -1151,7 +1227,7 @@
   },
   "stepping_stone": {
    "at": [
-    7,
+    11,
     17
    ],
    "source": "render",
@@ -1167,8 +1243,8 @@
   },
   "stone_lantern": {
    "at": [
-    8,
-    17
+    0,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1183,8 +1259,8 @@
   },
   "training_dummy": {
    "at": [
-    9,
-    17
+    1,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1199,8 +1275,8 @@
   },
   "valve_aft": {
    "at": [
-    10,
-    17
+    2,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1222,8 +1298,8 @@
   },
   "valve_fore": {
    "at": [
-    11,
-    17
+    3,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1238,7 +1314,7 @@
   },
   "wayside_shrine": {
    "at": [
-    0,
+    4,
     19
    ],
    "source": "render",
@@ -1254,7 +1330,7 @@
   },
   "weapon_rack": {
    "at": [
-    1,
+    5,
     19
    ],
    "source": "render",
@@ -1270,7 +1346,7 @@
   },
   "weeping_willow": {
    "at": [
-    3,
+    7,
     19
    ],
    "source": "render",
@@ -1286,7 +1362,7 @@
   },
   "wheel_east": {
    "at": [
-    5,
+    9,
     19
    ],
    "source": "render",
@@ -1309,7 +1385,7 @@
   },
   "wheel_west": {
    "at": [
-    6,
+    10,
     19
    ],
    "source": "render",
@@ -1325,8 +1401,8 @@
   },
   "winter_altar": {
    "at": [
-    7,
-    19
+    0,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1341,8 +1417,8 @@
   },
   "wisp_lantern": {
    "at": [
-    10,
-    19
+    3,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1356,5 +1432,5 @@
    "method": "majority x3.833; 40 fringe px cleared"
   }
  },
- "note": "CS-4 art pack (pass CS, the FIRE sites): 64 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
+ "note": "CS-4 art pack (pass CS, the FIRE sites): 67 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
 }

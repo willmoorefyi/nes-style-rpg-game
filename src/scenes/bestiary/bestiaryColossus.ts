@@ -6,6 +6,8 @@
  * `visibleBox` centred on the panel; a larger one shows the rest-view crop (the part inside `visibleBox`, masked), and
  * if even that does not fit, a crop centred on `core` clipped by the panel. A 1/n downscale is never used. One form is
  * loaded at a time (the last one's textures are released), and the loop plays idle, then attack, hurt and cast.
+ * A form with orbits (the Orrery's orbs on their rings, EF-E) skips the still and plays live, scaled down to fit the
+ * panel as its still is (user, 2026-12-10: the bestiary's Orrery did not move).
  */
 import { Container, Graphics, Sprite, type Texture } from 'pixi.js';
 import type { EnemyData } from '../../types/index.js';
@@ -60,13 +62,15 @@ export class BestiaryColossus {
     await this.art.ensure([]);            // the index: before it, `entryFor` names the art (F3's), not F4's own entry
     if (token !== this.token) return;
     const entry = this.art.entryFor(enemy) ?? id;
-    const tex = await this.art.preview(entry);
+    // A form whose orbs travel its rings (EF-E, the Orrery) plays live, fitted to the panel: a still cannot move.
+    const live = Object.keys(this.art.form(entry)?.orbits ?? {}).length > 0;
+    const tex = live ? null : await this.art.preview(entry);
     if (token !== this.token) return;
     if (tex) { this.showStill(tex); return; }
     await this.art.ensure([entry]);
     if (token !== this.token) return;
     const spec = this.art.isReady(entry) ? this.art.form(entry) : null;
-    this.build(entry, spec ?? placeholderForm(), variantOf(enemy));
+    this.build(entry, spec ?? placeholderForm(), variantOf(enemy), live);
   }
 
   private showStill(tex: Texture): void {
@@ -78,11 +82,12 @@ export class BestiaryColossus {
     this.parent.addChild(s);
   }
 
-  private build(id: string, spec: ColossusFormSpec, variant: Record<string, string>): void {
+  private build(id: string, spec: ColossusFormSpec, variant: Record<string, string>, live = false): void {
     const [cx, cy] = panelCentre(this.inner);
     const w = this.inner.right - this.inner.left;
     const h = this.inner.bottom - this.inner.top;
     const [l, t, r, b] = visibleBoxOf(spec);
+    if (live) { this.buildFitted(id, spec, variant, [l, t, r, b], [cx, cy], w, h); return; }
     const fits = spec.canvas[0] <= w && spec.canvas[1] <= h;
     const restFits = r - l <= w && b - t <= h;
     const [ax, ay] = fits || restFits ? [(l + r) / 2, (t + b) / 2] : spec.anchors.core;
@@ -92,6 +97,31 @@ export class BestiaryColossus {
     this.cropped = !fits;
     this.crop = fits ? null : restFits ? { x: place[0] + l, y: place[1] + t, width: r - l, height: b - t }
       : { x: this.inner.left, y: this.inner.top, width: w, height: h };
+    this.parent.addChild(this.view.root);
+    if (this.crop) {
+      this.mask = new Graphics().rect(this.crop.x, this.crop.y, this.crop.width, this.crop.height).fill(0xffffff);
+      this.parent.addChild(this.mask);
+      this.view.root.mask = this.mask;
+    }
+    this.ctl = new ColossusPoseController(this.view.layerInfo);
+    this.view.apply(this.ctl.frame());
+    this.wait = FIRST_WAIT;
+    this.next = 0;
+  }
+
+  /** A live form scaled down (never up) so its rest view fits the panel, the way its still is fitted (18.8). */
+  private buildFitted(id: string, spec: ColossusFormSpec, variant: Record<string, string>, box: [number, number, number, number],
+    [cx, cy]: [number, number], w: number, h: number): void {
+    const [l, t, r, b] = box;
+    const s = Math.min(1, w / (r - l), h / (b - t));
+    const [ax, ay] = [(l + r) / 2, (t + b) / 2];
+    const place: [number, number] = [Math.round(cx - ax * s), Math.round(cy - ay * s)];
+    this.view = new ColossusView(id, { ...spec, scale: s, place }, this.art, variant);
+    this.centre = { x: place[0] + ax * s, y: place[1] + ay * s };
+    const whole = l === 0 && t === 0 && r === spec.canvas[0] && b === spec.canvas[1];
+    this.cropped = !whole;
+    this.crop = whole ? null : { x: Math.round(place[0] + l * s), y: Math.round(place[1] + t * s),
+      width: Math.round((r - l) * s), height: Math.round((b - t) * s) };
     this.parent.addChild(this.view.root);
     if (this.crop) {
       this.mask = new Graphics().rect(this.crop.x, this.crop.y, this.crop.width, this.crop.height).fill(0xffffff);

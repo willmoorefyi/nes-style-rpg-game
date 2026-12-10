@@ -13,6 +13,7 @@ art:
     assets/maps/ai/lufenia/above_2_0.png, assets/maps/ai/lufenia/above_2_1.png, assets/maps/ai/lufenia/above_2_2.png]
 entrances:
   gate: [23, 41]
+  lufenia_vaults: [11, 6]
   house_elder: [24, 10]
   house_stargazer: [5, 13]
   house_archive: [12, 13]
@@ -26,8 +27,8 @@ entrances:
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0,
-  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
-  0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0,
+  0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 8, 8, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 8, 8, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0,
   0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 8, 1, 1, 1, 0, 0, 0, 0, 0, 0,
   8, 8, 8, 8, 1, 1, 8, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 8, 8, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1,
@@ -234,9 +235,32 @@ npcs:
   - condition: LUFENIAN_LEARNED
     text: ['My son wants to fly. I tell him our people did once, and came down again for a reason.', Nobody remembers the reason now. Only the coming down.]
   - text: ['Pehl osso, mira vanth.']
+- id: luf_cs24_stargazer
+  sprite: mage
+  x: 13
+  y: 6
+  dialog:
+  - text: ['I came to Lufenia for its sky. The scholars let me read their vault stair''s lintel, the one by the dome.', 'Down there the floor is a star map. Step its signs in the old order: Lantern, Wheel,
+        Crown.', The Serpent is the false sign. Step on it and the sky goes dark again.]
+- id: luf_cs25_watcher
+  sprite: young_woman
+  x: 44
+  y: 6
+  dialog:
+  - text: ['From this glass you can see a black castle on an isle far to the north-west, where only an airship goes.', 'Castle Nocturne. Its doors open to moonlight alone, and the moonlight comes in by
+        mirrors.', 'Turn both mirrors of a hall to its moon door, or it stays shut. One is never enough.']
+- id: luf_cs27_trapper
+  sprite: labourer
+  x: 26
+  y: 33
+  dialog:
+  - text: ['I trap the Tusk Barrens, the ice east of here where the mammoths graze. They wander; never the same place twice.', Mind the thin ice by the frozen pool. It cracks and drops you into the caves
+        under the snow., There's an old rope down there. Throw it up the crevasse and you've a way back.]
 transitions:
 - {x: 23, y: 43, targetMap: overworld, targetEntrance: wnd_lufenia}
 - {x: 24, y: 43, targetMap: overworld, targetEntrance: wnd_lufenia}
+- {x: 11, y: 5, targetMap: wnd-star-vaults-b1, targetEntrance: arrival}
+- {x: 12, y: 5, targetMap: wnd-star-vaults-b1, targetEntrance: arrival}
 - {x: 24, y: 9, targetMap: lufenia-house-elder, targetEntrance: door, effect: door}
 - {x: 5, y: 12, targetMap: lufenia-house-stargazer, targetEntrance: door, effect: door}
 - {x: 12, y: 12, targetMap: lufenia-house-archive, targetEntrance: door, effect: door}
@@ -287,3 +311,6 @@ inspect:
     text: ['A sky-glass on a brass mount, aimed at one point of the north-east sky.', 'Its plate reads: THE CASTLE OF THE WIND. LOOK, AND REMEMBER WHO BUILT IT.']
   - text: [The letters are Lufenian. You cannot read them., 'Uvo mira ventoss uvo sathi deveth, sarrin ven sallatir tiel thrim qel si dravai.', 'Avesh dar''em an-sorai: Qel Ventoss Thrim Qel Miradh. Sevai,
         Omu Sevai Uvo Sorr Ae''lun.']
+- x: 11
+  y: 4
+  text: [A marble stair between two armillary posts goes down under the observatory., 'The lintel is carved in the old tongue with three signs: a lantern, a wheel, a crown.']

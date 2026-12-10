@@ -63,11 +63,11 @@ function formations(): string[][] {
 }
 
 describe('EF-A hi-res sheets in the atlas', () => {
-  it('the atlas matches gen/monster_scale.yaml: scale and texScale per sheet (135 hi-res sheets with the twenty-two pass CS site bosses; EF-H: dark_wizard, pirate, vampire, vampire_lord; batch 2: fire_hydra, fire_lizard, black_knight; batch 3: + buccaneer, dark_fighter, dragon_zombie, evil_eye, white_dragon)', () => {
+  it('the atlas matches gen/monster_scale.yaml: scale and texScale per sheet (140 hi-res sheets with the twenty-seven pass CS site bosses; EF-H: dark_wizard, pirate, vampire, vampire_lord; batch 2: fire_hydra, fire_lizard, black_knight; batch 3: + buccaneer, dark_fighter, dragon_zombie, evil_eye, white_dragon)', () => {
     // the scale-3 B2 sheets (shark, hydra) are at tex 1 with despur only (A4's budget
     // fallback); int-ef2 (user ruling 2026-11-24): blue_dragon and green_dragon at tex 3; ef-horse: crazy_horse at
     // tex 2 (the EF smoothing rule)
-    expect(hires.length).toBe(135);   // msr-fix L26: white_shark back to tex 1 (floating, no crop, 17 frames); pass MSR: every redrawn sheet takes the EF smoothing rule (despur + Scale2x), 71 -> 130 (ice_gigas back at tex 3, L23);   // pass CS: + the four site-boss variants (2.4 / 2.95, user ruling 2026-12-06); CS-2: + four (2.95 / 2.95 / 2.4 / 3.5); CS-3: + four (2.9 / 2.4 / 3.5 / 3.5); CS-4: + four (2.4 / 2.95 / 3.5 / 2.4); CS-5: + two (3 / 2.85); CS-6: + the four WATER site bosses (2.4 / 2.9 / 2.95 / 2.9)
+    expect(hires.length).toBe(139);   // msr-fix2 L27: cinderheart to tex 1 (its 19 frames fit no hi-res page at a scale over 3); CS-7: + the five WIND site bosses (2.35 / 3.2 / 3.1 / 2.35 / 3.5); msr-fix L26: white_shark back to tex 1 (floating, no crop, 17 frames); pass MSR: every redrawn sheet takes the EF smoothing rule (despur + Scale2x), 71 -> 130 (ice_gigas back at tex 3, L23);   // pass CS: + the four site-boss variants (2.4 / 2.95, user ruling 2026-12-06); CS-2: + four (2.95 / 2.95 / 2.4 / 3.5); CS-3: + four (2.9 / 2.4 / 3.5 / 3.5); CS-4: + four (2.4 / 2.95 / 3.5 / 2.4); CS-5: + two (3 / 2.85); CS-6: + the four WATER site bosses (2.4 / 2.9 / 2.95 / 2.9)
     // EF-H 2026-12-02: piranha (new, tex 2) and red_piranha (2.5, tex 2.5); EF-H batch 2: fire_hydra tex 1 -> 2; batch 3: buccaneer, dark_fighter new, dragon_zombie, evil_eye and white_dragon tex 1 -> 2
     expect(['blue_dragon', 'green_dragon'].map((s) => texOf(table[s]))).toEqual([2, 2]);   // EF-H batch 3: the user's renders at tex 2
     for (const [s, e] of Object.entries(table)) {

@@ -887,4 +887,79 @@ sheets:
     - standing_stone
     - weeping_willow
     - wisp_lantern
+  fix1209-fire:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: pit_rope
+    - box:
+      - 272
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 2
+      piece: pit_floor_funnel
+    - box:
+      - 708
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: ninja_waymark
+    file: fix1209-fire-485b85772eed.png
+    guide_px_per_native_px: 4.1667
+    job: fix1209-fire
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: playtest fix 2026-12-09 (branch cs-fix-1209)
+    sha256: 28c4c735e0a1e2350ce1813d5f4c2895dbef3120ea946b1f8c6d673edc35301f
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - ninja_waymark
+    - pit_floor_funnel
+  fix1209-fire-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: pit_rope
+    file: fix1209-fire-fix1-073b4018c011.png
+    guide_px_per_native_px: 4.1667
+    job: fix1209-fire-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: 'edge sweep 2026-12-10 (branch cs-fix-1209): the rope redrawn alone on magenta; fix1209-fire''s had a baked square of sand and planks'
+    replaces:
+    - pit_rope
+    sha256: 9a7d1471b1eb5aa970847415d8c1cdeaf545c0e0cfdf9444a6a9922507a5314d
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - pit_rope
 tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

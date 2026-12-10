@@ -112,7 +112,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_ew_dry_0_0]
+  - [cs3_gutter_end_w_dry_0_0]
   x: 16
   y: 6
   block: false
@@ -175,7 +175,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_ew_dry_0_0]
+  - [cs3_gutter_t_dry_0_0]
   x: 25
   y: 6
   block: false
@@ -217,7 +217,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_ew_dry_0_0]
+  - [cs3_gutter_end_e_dry_0_0]
   x: 31
   y: 6
   block: false
@@ -315,7 +315,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_ns_dry_0_0]
+  - [cs3_gutter_end_s_dry_0_0]
   x: 5
   y: 16
   block: false
@@ -364,7 +364,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_ns_dry_0_0]
+  - [cs3_gutter_end_s_dry_0_0]
   x: 33
   y: 24
   block: false
@@ -804,7 +804,7 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_ew_wet_0_0]
+    - [cs3_gutter_end_w_wet_0_0]
     x: 16
     y: 6
     block: false
@@ -867,7 +867,7 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_ew_wet_0_0]
+    - [cs3_gutter_t_wet_0_0]
     x: 25
     y: 6
     block: false
@@ -909,7 +909,7 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_ew_wet_0_0]
+    - [cs3_gutter_end_e_wet_0_0]
     x: 31
     y: 6
     block: false
@@ -1028,7 +1028,7 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_ns_wet_0_0]
+    - [cs3_gutter_end_s_wet_0_0]
     x: 5
     y: 16
     block: false
@@ -1095,7 +1095,7 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_ns_wet_0_0]
+    - [cs3_gutter_end_s_wet_0_0]
     x: 33
     y: 24
     block: false

@@ -28,8 +28,18 @@ POINTS = f"CS{N:02d}_POINTS"
 CART = (24, 12)
 STEM = [(24, y) for y in range(13, 18)]
 JUNCTION = (24, 18)
-LEFT = [CART, *STEM, JUNCTION] + [(x, 18) for x in range(23, 11, -1)] + [(12, 19), (12, 20), (12, 21)]
-RIGHT = [CART, *STEM, JUNCTION] + [(x, 18) for x in range(25, 37)] + [(36, 19), (36, 20), (36, 21)]
+# playtest fix 2026-12-09 (CS-L113): the two lines wind across the clay, each round a crystal outcrop and a gold-ore
+# heap, instead of running straight along row 18
+LEFT = ([CART, *STEM, JUNCTION] + [(x, 18) for x in range(23, 19, -1)] + [(20, y) for y in (17, 16, 15, 14)]
+        + [(x, 14) for x in range(19, 14, -1)] + [(15, y) for y in (15, 16, 17, 18)] + [(x, 18) for x in (14, 13, 12)]
+        + [(12, 19), (12, 20), (12, 21)])
+RIGHT = ([CART, *STEM, JUNCTION] + [(x, 18) for x in range(25, 29)] + [(28, y) for y in (17, 16, 15, 14)]
+         + [(x, 14) for x in range(29, 34)] + [(33, y) for y in (15, 16, 17, 18)] + [(x, 18) for x in (34, 35, 36)]
+         + [(36, 19), (36, 20), (36, 21)])
+# the outcrops the lines wind round (on the clay, blocking): crystals west, gold ore east, and more along the walls
+OUTCROPS = [("crystal_great", 2, 2, 17, 16), ("crystal_spire", 1, 2, 13, 15), ("crystal_spire", 1, 2, 22, 14),
+            ("crystal_great", 2, 2, 8, 14), ("gold_boulder", 2, 1, 30, 16), ("gold_heap", 1, 1, 31, 17),
+            ("gold_boulder", 2, 1, 38, 15), ("gold_heap", 1, 1, 26, 15), ("crystal_spire", 1, 2, 39, 17)]
 BACK_W = [(6, 21)] + [(6, y) for y in range(20, 12, -1)] + [(6, 12)]
 BACK_E = [(42, 21)] + [(42, y) for y in range(20, 12, -1)] + [(42, 12)]
 LEVER = (26, 9)
@@ -71,6 +81,10 @@ def build() -> SiteFloor:
     f.deco(cs3("rune_bench", 2, 1), 33, 4, behind_rows=0)
     f.look(35, 5, "Clay tablets on the bench, each with one rune. One is cracked across.",
            "Under it, in chalk: NEVER THE STOP-RUNE AGAIN.")
+    for piece, w, h, x, y in OUTCROPS:
+        f.deco(cs3(piece, w, h), x, y, on_water=True)
+    f.wall(cs3("gold_vein", 2, 2), 28, 2)
+    f.look(29, 4, "A vein of gold in the works' north wall, half worked out.", "A pick still hangs in it.")
     cavein(f, "DEEP", 38, 29)
     board(f, 36, 27, "A painted board: FALL. BLAST WITH THE MAGAZINE'S CHARGES.", "The deep workings lie beyond it.")
     f.stairs_down(40, 35, "ert-deepmine-b4", "arrival")

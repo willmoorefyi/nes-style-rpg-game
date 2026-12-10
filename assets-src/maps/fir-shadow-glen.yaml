@@ -247,7 +247,8 @@ npcs:
   y: 21
   dialog:
   - condition: CS13_BOSS
-    text: ['"The tiger is gone. The guild will come down from the cliffs."', '"Our thanks. The dojo is yours to walk."']
+    text: ['"The tiger is gone. The guild will come down from the cliffs."', '"Our thanks. The dojo is yours to walk."', '"We have cut you a trail:
+        east out of the first glade, by our waymark. No rhyme needed."']
   - text: [A ninja drops from the eaves. "Quiet. The tiger sleeps on the dojo stair.", '"It came down the ravine. The guild went up into the cliffs.
         We two stayed."']
 - id: cs13_ninja_east

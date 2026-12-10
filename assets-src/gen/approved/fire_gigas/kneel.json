@@ -7,9 +7,9 @@
   "mode": "redraw",
   "sources": [
     {
-      "file": "user_art/fire_gigas/msr_2026-12-09.png",
-      "sha256": "0f5fbf912f01de4cfb0fcc023a10345990a14021b8d919cb2856fc6f0d6b0ab9",
-      "job": "msr-fire-gigas-fix1"
+      "file": "user_art/fire_gigas/msr_2026-12-10.png",
+      "sha256": "b410b720ac7a7251ce37c4eb72184e932afaa98289ed079104108a71c45ea6f8",
+      "job": "msr-fire-gigas-fix2"
     }
   ],
   "recipe": "monster_sheet.yaml#fire_gigas",
@@ -17,16 +17,16 @@
     "pack": "/Users/wlmmoor/temp/ff-game/msr/packs/msr-fire-gigas",
     "refs": {
       "1_this_monster.png": "993cae5e0023b75d1f742b733aaa4e31ca2f9d4e3e9643b53004fb1e61b62f15",
-      "2_layout_guide.png": "b2592e2313b80f7756e678a1be822536fe9406b16124c10b5279a256d622012c",
-      "prompt.txt": "26dbfaa29bc599b784c3599fe3bf0830da0acf0dde3910984434c44f67090212"
+      "2_layout_guide.png": "fb22ee5cf6752d8169d13a0abe8872fdc5faba301ea5979211df7322b66e7c69",
+      "prompt.txt": "5f81e96f22e5368b1ea469878e96ad525ec42a42e897d050f8453b9cacd017c1"
     },
     "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
-  "rendered": "2026-12-09",
+  "rendered": "2026-12-10",
   "author": "user (ChatGPT via the Drive pipeline)",
-  "approved": "2026-12-09",
+  "approved": "2026-12-10",
   "grid": [
-    128,
+    148,
     200
   ],
   "bottom_row": 192,

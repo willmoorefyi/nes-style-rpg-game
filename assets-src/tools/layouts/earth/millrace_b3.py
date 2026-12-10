@@ -28,6 +28,7 @@ LOCK_D = Lock("D", bed=(17, 4, 28, 10), pontoon=(4, 17, 28), gate=(16, 2), capst
               base_high=True, culverts=[(22, 11), (22, 12), (22, 13), (22, 14)])
 BOSS = (30, 4)
 HATCH = (14, 4)
+OUTFALL = (7, 2)                # the spillway's arch on the north face; its splash pool below it (CS-L112)
 
 
 def build() -> SiteFloor:
@@ -46,11 +47,17 @@ def build() -> SiteFloor:
     g.faces(2)
     build_lock(f, LOCK_D)
     rails(f, [(16, y) for y in range(4, 11) if y not in (4, 10)] + [(29, y) for y in range(4, 11) if y != 4])
-    f.deco(cs3("slipway_steps"), 16, 10, block=False)
-    f.deco(cs3("slipway_steps"), 16, 4, block=False)
-    f.deco(cs3("spillway_foot", 2, 2), 7, 13, block=False)
-    f.look(9, 13, "The spillway comes down the wall here into a splash pool, its stone worn to glass.",
+    f.deco(cs3("slipway_steps_e"), 16, 10, block=False)
+    f.deco(cs3("slipway_steps_e"), 16, 4, block=False)
+    # the spillway's outfall (playtest fix 2026-12-09, CS-L112): an arch in the landing's north wall, pouring into a
+    # stone-rimmed splash pool; the party lands south of the pool
+    f.wall(cs3("spillway_outfall", 2, 2), *OUTFALL)
+    f.deco(cs3("splash_pool", 2, 2), OUTFALL[0], OUTFALL[1] + 2)
+    f.look(OUTFALL[0] + 2, OUTFALL[1] + 3, "The spillway pours out of an arch in the wall into a splash pool, its rim worn to glass.",
            "There is no climbing back up it.")
+    f.look(OUTFALL[0] - 1, OUTFALL[1] + 3, "The splash pool churns white. Somewhere far above, Lock C drains into it.")
+    place(f, "bone_pile", 8, 15)                               # the old bay: the pool's overflow left the drowned here
+    place(f, "barrel_tipped", 11, 14)
     f.wall(cs3("ladder_to_trapdoor", 1, 2), HATCH[0], 2)
     f.transitions.append({"x": HATCH[0], "y": HATCH[1], "targetMap": "ert-millrace-b2", "targetEntrance": "hatch"})
     g.set(*HATCH, "+")                                         # the ladder's foot (drawn cells: the way up)
@@ -71,7 +78,7 @@ def build() -> SiteFloor:
 def main() -> None:
     f = build()
     print(table_lines([n for n in f.npcs if "chestFlag" in n]))
-    ents = {"chute_foot": [8, 15], "cs28_anchor_beastmaster": [33, 8], "cs28_anchor_dancer": [23, 17]}
+    ents = {"chute_foot": [8, 6], "cs28_anchor_beastmaster": [33, 8], "cs28_anchor_dancer": [23, 17]}
     print(f.write_floor("The Millrace B3: the lower gallery, Lock D and Gravemaw's den.\n" + NOTE, ents,
                         table=RACE_B3, roots=["chute_foot", "cs28_anchor_beastmaster", "cs28_anchor_dancer"], backdrop="cave"))
 

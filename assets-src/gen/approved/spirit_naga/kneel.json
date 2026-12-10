@@ -7,9 +7,9 @@
   "mode": "redraw",
   "sources": [
     {
-      "file": "user_art/spirit_naga/msr_2026-12-09.png",
-      "sha256": "139b769b100d9114f923b7e98ff54f1107e1e867338b37c2520786f9c73837df",
-      "job": "msr-spirit-naga-fix1"
+      "file": "user_art/spirit_naga/msr_2026-12-10.png",
+      "sha256": "d6a5b0278e49d3297ee89b2183d0d7545d74382dda2862f4b48410d91fa0249d",
+      "job": "msr-spirit-naga-fix2"
     }
   ],
   "recipe": "monster_sheet.yaml#spirit_naga",
@@ -18,15 +18,15 @@
     "refs": {
       "1_this_monster.png": "7e35397111316a97af278d539a1ba20f7712adbd16b4fd0b42aebe62d52b971b",
       "2_layout_guide.png": "07ffcd0537cfaa22b5c39c1345c97103cbf848d2483dfc64ad55de8c20d5e0b3",
-      "prompt.txt": "1d74450a6d688299c2e987759499256664eba82985c2f99be87eb8596e2ed170"
+      "prompt.txt": "bedf024bf2db67122c605aaab3ba3d4d3bdabadd6aae378fce36a763c48e438d"
     },
     "tool": "ChatGPT via Drive (gdrive_jobs.py)"
   },
-  "rendered": "2026-12-09",
+  "rendered": "2026-12-10",
   "author": "user (ChatGPT via the Drive pipeline)",
-  "approved": "2026-12-09",
+  "approved": "2026-12-10",
   "grid": [
-    132,
+    130,
     128
   ],
   "bottom_row": 122,

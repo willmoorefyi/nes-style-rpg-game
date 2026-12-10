@@ -4354,3 +4354,166 @@
     patternId: aggressive
     message: Jarl Hrimgar's axe rimes white with the barrow's cold!
     hits: 3
+- id: barrow_thane
+  name: Barrow Thane
+  num: 151
+  baseEnemy: death_knight
+  tuned: true
+  description: "The moor-thane laid under Cairnmoor with his sword; four barrows were dug to keep him, and all four are open now."
+  protect: [status, poison_stone, death]
+  stats:
+    hp: 7500
+    strength: 48
+    agility: 18
+    intelligence: 20
+    vitality: 16
+    luck: 5
+    attack: 62
+    defense: 28
+    magicDefense: 170
+    accuracy: 76
+    hits: 2
+    evade: 48
+  xpReward: 4800
+  goldReward: 2800
+  sprite: barrow_thane
+  attack: melee
+  attackAnim: heavy
+  weakness: fire
+  family: undead
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Barrow Thane's blade drips with the moor's black water!
+    hits: 3
+- id: gear_colossus
+  name: Gear Colossus
+  num: 152
+  baseEnemy: iron_golem
+  tuned: true
+  description: "The last thing the Windworks built: a golem of copper and gears, still waiting in its cradle for a ship that never came."
+  protect: [status, poison_stone, death, earth]
+  stats:
+    hp: 7400
+    strength: 50
+    agility: 12
+    intelligence: 1
+    vitality: 18
+    luck: 5
+    attack: 62
+    defense: 40
+    magicDefense: 170
+    accuracy: 72
+    hits: 2
+    evade: 40
+  xpReward: 5000
+  goldReward: 3000
+  sprite: gear_colossus
+  attack: melee
+  weakness: lightning
+  family: magical
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Gear Colossus's furnace roars and its gears spin faster!
+    hits: 3
+- id: starseer
+  name: Starseer
+  num: 153
+  baseEnemy: deepeyes
+  tuned: true
+  description: "An eye that fell from the night sky into Lufenia's star well, and has watched the vaults ever since."
+  protect: [earth]
+  stats:
+    hp: 7600
+    strength: 44
+    agility: 26
+    intelligence: 30
+    vitality: 14
+    luck: 5
+    attack: 64
+    defense: 26
+    magicDefense: 180
+    accuracy: 72
+    hits: 2
+    evade: 66
+  xpReward: 5000
+  goldReward: 3000
+  sprite: starseer
+  attack: melee
+  weakness: lightning
+  family: magical
+  size: huge
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Starseer's stars wheel faster and its gaze burns!
+    hits: 3
+- id: lord_nocturne
+  name: Lord Nocturne
+  num: 154
+  baseEnemy: vampire_lord
+  tuned: true
+  description: "The lord of the moon castle on the northern isle, who shut his doors on the sun and keeps them shut by moonlight."
+  protect: [status, poison_stone, death, earth]
+  attackStatus: [stun]
+  stats:
+    hp: 8300
+    strength: 50
+    agility: 26
+    intelligence: 30
+    vitality: 16
+    luck: 5
+    attack: 65
+    defense: 28
+    magicDefense: 180
+    accuracy: 78
+    hits: 2
+    evade: 60
+  xpReward: 5400
+  goldReward: 3200
+  sprite: lord_nocturne
+  attack: melee
+  weakness: fire
+  resist: ice
+  family: undead
+  size: large
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: Lord Nocturne spreads his cloak and the moonlight dies!
+    hits: 3
+- id: tusk_king
+  name: Tusk King
+  num: 155
+  baseEnemy: hill_gigas
+  tuned: true
+  description: "A hill giant who rode the mammoth herds south and crowned himself with their tusks on the frozen lake."
+  stats:
+    hp: 7900
+    strength: 52
+    agility: 14
+    intelligence: 1
+    vitality: 18
+    luck: 5
+    attack: 66
+    defense: 26
+    magicDefense: 170
+    accuracy: 76
+    hits: 2
+    evade: 44
+  xpReward: 5200
+  goldReward: 3100
+  sprite: tusk_king
+  attack: melee
+  weakness: fire
+  resist: ice
+  family: giant
+  size: huge
+  bossPhases:
+  - hpThreshold: 0.5
+    patternId: aggressive
+    message: The Tusk King hefts his tusk club and the lake ice cracks!
+    hits: 3

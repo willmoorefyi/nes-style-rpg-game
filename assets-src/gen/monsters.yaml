@@ -1325,6 +1325,10 @@
   face: its ruddy bearded face with small eyes and a big nose is readable
   extra_negative: armour, a helmet, horns, a cape, flames, ice, a metal weapon, a second club, a club raised overhead
   seeds: [1236, 1234, 1235]   # 1234 (ROSTER_LOG R138): an overhead wind-up attack, the club switched hands in the hurt; 1235 (R139): the club sliced at the raw cell edges, switched hands again
+  variants:
+    # Tusk King (155, pass CS-7 site boss): the sun-burnt hide to frost blue
+    - id: tusk_king
+      map: {"#8c5239": "#4a5a7b", "#a55a42": "#5a6b8c", "#ce6b52": "#738cad", "#de7b63": "#849cbd", "#ef9473": "#a5b5ce"}
 - id: earth_elemental
   # "Earth Elemental" (041): a lumbering boulder giant (a biped, distinct from the other elementals)
   size: large
@@ -1778,7 +1782,7 @@
   variants:
     # Cinderheart (143, pass CS-4 site boss; CS-L69: on the Fire Gigas, the fire elemental floats and its sheet cannot be cut to one page at 3.5): the flame to white gold, the molten skin to crimson, the charred skin to obsidian
     - id: cinderheart
-      map: {"#292129": "#181018", "#393139": "#291821", "#421818": "#4a0010", "#524242": "#392131", "#633129": "#6b0818", "#735252": "#7b4242", "#844231": "#8c0021", "#9c7b73": "#a56363", "#a55239": "#a51829", "#b56b5a": "#b5424a", "#e76321": "#ffde63", "#e7845a": "#e73142", "#ff9439": "#ffffef"}
+      map: {"#392931": "#290818", "#522121": "#5a0818", "#634a4a": "#6b4242", "#6b3129": "#730018", "#7b635a": "#844a4a", "#944231": "#941021", "#a58484": "#ad7b7b", "#ad5239": "#ad1829", "#b53942": "#b51029", "#d65a21": "#efce5a", "#d66b5a": "#d6314a", "#f77b29": "#ffde6b", "#ff9c39": "#ffffef"}
 # ── pass R, batch C (docs/ROSTER_PLAN.md 3.2, records 068-101). Batch-B lessons built in (ROSTER_LOG batch B status):
 # "the whole creature ... in the middle of its own cell with empty space on both sides" (the cutter splits the raw at
 # fixed thirds), props held close to the body or ending on the ground in front, quadrupeds with "no leap, no rearing
@@ -1987,8 +1991,8 @@
   variants:
     # Old Talon (146, pass CS-5 site boss, the Roc's Eyrie): the old wyvern that took the roc's nest; the green hide to weathered bronze-brown
     - id: old_talon
-      # int-cs56: re-derived on the msr-fix wyvern (46f8b425: its greens redrawn); each new green takes the bronze-brown of the old green nearest it, #212921 one step darker, #395239 a step between
-      map: {"#212921": "#312921", "#314231": "#4a4231", "#395239": "#5a4a39", "#425a42": "#634a39", "#52734a": "#735a42", "#638452": "#84634a", "#7b945a": "#947352", "#949c6b": "#a57b5a", "#a5b57b": "#ad8c6b"}
+      # msr-fix2: re-derived on the wyvern-fix4 redraw (forearms back, a real HURT recoil): each green takes the bronze-brown of the nearest 46f8b425 green; int-cs56: re-derived on the msr-fix wyvern (46f8b425: its greens redrawn); each new green takes the bronze-brown of the old green nearest it, #212921 one step darker, #395239 a step between
+      map: {"#314231": "#4a4231", "#425239": "#5a4231", "#4a6342": "#6b4a31", "#4a6b42": "#735a42", "#52734a": "#735a42", "#638452": "#84634a", "#6b7b52": "#84634a", "#738c52": "#8c6b4a", "#7b9c63": "#9c7b5a", "#a5ad7b": "#ad8c6b"}
 - id: wyrm
   # "Wyrm" (079): a wingless serpentine drake
   size: large
@@ -2344,6 +2348,10 @@
   face: the big iris and pupil are the face; no mouth
   extra_negative: a mouth, teeth, eyestalks, fins, a crown, wrappings, a seventh tentacle, eight tentacles, legs
   seeds: [1235, 1234]   # 1234 (ROSTER_LOG R230): nine tentacles in the attack, about eight in the hurt
+  variants:
+    # Starseer (153, pass CS-7 site boss): the sea-teal hide to the vaults' star violet
+    - id: starseer
+      map: {"#394a5a": "#39295a", "#42526b": "#4a316b", "#4a6b7b": "#5a4284", "#528c94": "#6b52a5", "#63bdb5": "#8c7bd6", "#94d6ce": "#b5a5ef", "#317373": "#42317b"}
 - id: sea_snake
   # "Sea Snake" (096): a banded sea serpent with a paddle tail and fin crest
   size: large
@@ -2759,6 +2767,10 @@
   face: a grinning skull with two red eye lights inside the horned helm
   extra_negative: a shield, flesh, a closed visor, gold armour, a long flowing cape, a scythe, a second sword, wings, a shadowed face, a bare skull without the helm
   seeds: [1236, 1235, 1234]   # 1234 (ROSTER_LOG R260): the skull face lost in the dark cut; 1235 (R261): the helm lost in the hurt
+  variants:
+    # Barrow Thane (151, pass CS-7 site boss): the grey plate to barrow bronze and moss
+    - id: barrow_thane
+      map: {"#292931": "#292118", "#393942": "#393121", "#525263": "#5a4a29", "#73737b": "#7b6339", "#8c8c94": "#94844a", "#a5a5ad": "#b59c5a"}
 - id: earth_medusa
   # "Earth Medusa" (113): a stony grey medusa with rock scales and a petrified-snake crown (small naga)
   # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H, 2026-11-25): the user rendered this sprite sheet
@@ -2849,6 +2861,10 @@
   hurt: knocked back, the head thrown back, the white hair flying, one claw raised, the robe flaring
   kneel: sunk to one knee, the bat wings folded high behind, the robe pooled on the ground
   seeds: [1234]
+  variants:
+    # Lord Nocturne (154, pass CS-7 site boss): the crimson cloak to moon-night blue
+    - id: lord_nocturne
+      map: {"#310818": "#101831", "#520821": "#18214a", "#840831": "#213173", "#c60821": "#3952ad"}
 - id: dark_fighter
   # "Dark Fighter" (117): a warrior-mage in dark half-plate and a hooded tabard, a sword and a glowing glyph shield
   # EF-H batch 3 (docs/ENEMY_FEEDBACK_PLAN.md EF-H, 2026-11-25): the user rendered this sprite sheet
@@ -2944,3 +2960,7 @@
   face: a small square iron head with two glowing orange eye slits
   extra_negative: a human face, bronze, stone blocks, clay, a blade arm, a cannon, swinging chains, loose chains, smoke, flames outside the grate
   seeds: [1234]
+  variants:
+    # Gear Colossus (152, pass CS-7 site boss): the iron to rusted copper
+    - id: gear_colossus
+      map: {"#313131": "#392118", "#42424a": "#4a2918", "#4a4a52": "#5a3121", "#525a5a": "#6b3921", "#63636b": "#844a29", "#6b737b": "#945231", "#848c8c": "#b56b39"}

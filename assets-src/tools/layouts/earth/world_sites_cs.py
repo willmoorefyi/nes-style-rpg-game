@@ -5,9 +5,13 @@ mask (rule 7.2-4), so `walls`, `barriers` and `ranges` print the same cuts. `wor
 transitions after the compose and places the icons and look cells in its content step; it adds the spots
 after the compose too (`LATE_SPOTS`).
 
-- Site 9, the Duergar Deepmine: a timbered mine mouth (2x2) on the Duergar range's west face, north of the dwarf hall
-  up the miners' track (24 steps from the hall's door); its door the forest cell west of its top row (the arrival below the door). Boarded until
-  CANAL_OPEN (index Q2): the door's transition needs the flag, and a patch on it draws the planks gone.
+- Site 9, the Duergar Deepmine: a timbered mine mouth (2x2) at the foot of the Duergar range's west face, north of the
+  dwarf hall up the miners' track (24 steps from the hall's door). Playtest fix 2026-12-09 (CS-L111): its door is in
+  the mouth itself, the icon's bottom-right cell (a walkable icon cell, `walk_cells`), so the party walks up into the
+  adit's opening; before, the icon stood on the rock and the door was the forest cell beside it. The icon now stands on
+  the forest just west of the rock (no ground written; the door cell is the old one, so the door and its arrival are
+  unchanged and no copse is needed). Boarded until CANAL_OPEN (index Q2): the door's transition needs the flag, and two
+  patches on it draw the planks gone (the icon's other three cells kept solid, the doorway open).
 - Site 28, Nerrick's Millrace: a dwarf culvert arch (2x2) on the hogback's west foot, 13 steps south-west of the hall;
   its door the grass cell west of its bottom row. Silted and grated until CANAL_OPEN, then burst.
 - Site 11, the Basilisk Mire: a reed gap (2x2) on the grass of the cape's lake shore, 24 steps north-west of the
@@ -22,7 +26,8 @@ TRANSITIONS = [
     {"x": 88, "y": 122, "targetMap": "ert-millrace-b1", "targetEntrance": "arrival", "requiredFlag": CANAL},
     {"x": 14, "y": 158, "targetMap": "ert-basilisk-mire", "targetEntrance": "arrival"},
 ]
-MOUTH, CULVERT, GAP = (100, 98), (89, 121), (14, 157)
+MOUTH, CULVERT, GAP = (98, 97), (89, 121), (14, 157)
+WALL = 1                       # TerrainType.Wall: the mouth's top row stays solid under its patch
 
 
 def cs3(piece: str, w: int, h: int) -> list[list[str]]:
@@ -31,13 +36,12 @@ def cs3(piece: str, w: int, h: int) -> list[list[str]]:
 
 
 OBJECTS = [
-    {"type": "deco", "name": "cs09_deepmine_mouth", "parts": cs3("deepmine_mouth_boarded", 2, 2), "x": MOUTH[0], "y": MOUTH[1]},
+    {"type": "deco", "name": "cs09_deepmine_mouth", "parts": cs3("deepmine_mouth_boarded", 2, 2), "x": MOUTH[0], "y": MOUTH[1],
+     "walk_cells": [[1, 1]]},
     {"type": "deco", "name": "cs28_millrace_culvert", "parts": cs3("culvert_silted", 2, 2), "x": CULVERT[0], "y": CULVERT[1]},
     {"type": "deco", "name": "cs11_mire_reed_gap", "parts": cs3("mire_reed_gap", 2, 2), "x": GAP[0], "y": GAP[1],
      "walk_cells": [[0, 1]]},
     # every door a doorway with one open side, its arrival (overworldLayout OW-2): copses on the other forest cells
-    {"type": "deco", "name": "cs09_door_west", "parts": [["tree_clump"]], "x": MOUTH[0] - 2, "y": MOUTH[1]},
-    {"type": "deco", "name": "cs09_door_north", "parts": [["tree_clump"]], "x": MOUTH[0] - 1, "y": MOUTH[1] - 1},
     {"type": "deco", "name": "cs11_door_west", "parts": [["tree_clump"]], "x": GAP[0] - 1, "y": GAP[1] + 1},
 ]
 # the clues beside each door (sites.yaml `clues`, lesson L5); the two story-gated doors say why they are shut
@@ -71,22 +75,31 @@ def content(g) -> dict:
     errors = [f"site door {e} at {c} is {g[c[1], c[0]]!r}" for e, c in ENTRANCES.items() if g[c[1], c[0]] in "omWr≈"]
     errors += [f"site door at {(t['x'], t['y'])} is {g[t['y'], t['x']]!r}" for t in TRANSITIONS
                if g[t["y"], t["x"]] in "omWr≈"]
-    for x, y in (MOUTH, CULVERT):
-        errors += [f"the EARTH site icon at {(x + i, y + j)} is not on rock" for j in (0, 1) for i in (0, 1)
-                   if g[y + j, x + i] != "m"]
+    errors += [f"the Millrace's icon at {(CULVERT[0] + i, CULVERT[1] + j)} is not on rock" for j in (0, 1)
+               for i in (0, 1) if g[CULVERT[1] + j, CULVERT[0] + i] != "m"]
+    errors += [f"the Deepmine's icon at {(MOUTH[0] + i, MOUTH[1] + j)} is on {g[MOUTH[1] + j, MOUTH[0] + i]!r}, not forest"
+               for j in (0, 1) for i in (0, 1) if g[MOUTH[1] + j, MOUTH[0] + i] != "f"]
+    errors += [f"the Deepmine's icon at {MOUTH} is not against the rock" for _ in [0]
+               if g[MOUTH[1] + 1, MOUTH[0] + 2] != "m"]
     errors += [f"the door copse at {(o['x'], o['y'])} is on {g[o['y'], o['x']]!r}, not forest" for o in OBJECTS
                if o.get("name", "").endswith(("_west", "_north")) and g[o["y"], o["x"]] != "f"]
     return {"objects": [dict(o) for o in OBJECTS], "inspect": [dict(i) for i in INSPECT], "errors": errors}
 
 
 def patches() -> list[dict]:
-    """CANAL_OPEN (index Q2): the Deepmine's planks gone and the Millrace's grate burst. The icons stay on rock, so the
-    terrain is unchanged (mountain, as the icon blocks it)."""
-    out = []
-    for pid, (x, y), piece in (("ert_cs09_mouth_open", MOUTH, "deepmine_mouth_open"),
-                               ("ert_cs28_culvert_burst", CULVERT, "culvert_burst")):
-        out.append({"id": pid, "flag": CANAL, "ground": "m", "cells": [[x + i, y + j] for j in (0, 1) for i in (0, 1)],
-                    "objects": [{"type": "deco", "parts": cs3(piece, 2, 2), "x": x, "y": y}]})
+    """CANAL_OPEN (index Q2): the Deepmine's planks gone and the Millrace's grate burst. The Millrace's icon stays on
+    rock, so its terrain is unchanged (mountain, as the icon blocks it); the Deepmine's stands on forest, so its patch
+    is two: three cells kept solid (terrain Wall), the doorway walkable forest (CS-L111)."""
+    x, y = CULVERT
+    out = [{"id": "ert_cs28_culvert_burst", "flag": CANAL, "ground": "m",
+            "cells": [[x + i, y + j] for j in (0, 1) for i in (0, 1)],
+            "objects": [{"type": "deco", "parts": cs3("culvert_burst", 2, 2), "x": x, "y": y}]}]
+    x, y = MOUTH
+    mouth = {"type": "deco", "parts": cs3("deepmine_mouth_open", 2, 2), "x": x, "y": y, "walk_cells": [[1, 1]]}
+    out.append({"id": "ert_cs09_mouth_open", "flag": CANAL, "ground": "f", "terrain": WALL,
+                "cells": [[x, y], [x + 1, y], [x, y + 1]], "objects": [dict(mouth)]})
+    out.append({"id": "ert_cs09_mouth_door", "flag": CANAL, "ground": "f",
+                "cells": [[x + 1, y + 1]], "objects": [dict(mouth)]})
     return out
 
 

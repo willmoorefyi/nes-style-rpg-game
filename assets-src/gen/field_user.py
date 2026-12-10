@@ -217,6 +217,9 @@ def user_check(meta: dict) -> str | None:
     if meta.get("tool") == "assets-src/gen/cs6_art_cut.py":   # pass CS-6: the WATER pack (renders only)
         from gen import cs6_art_cut as CS6
         return CS6.check(meta)
+    if meta.get("tool") == "assets-src/gen/cs7_art_cut.py":   # pass CS-7: the WIND pack (renders only)
+        from gen import cs7_art_cut as CS7
+        return CS7.check(meta)
     if meta.get("tool") == "assets-src/gen/cs2_tex_cut.py":   # CS-2 fix, CS-3: the matched texture sets (both packs)
         from gen import cs2_tex_cut as CT
         return CT.check(meta)

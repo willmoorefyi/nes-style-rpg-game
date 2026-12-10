@@ -4,7 +4,6 @@
  * byte for byte from the tracked renders; every texture is 15-bit, at most 16 colours (a set at most 32) and wraps on
  * its tiling axes; a place type with a set takes its ceiling, face, floor and ground 2 from it and its rubble decals.
  */
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
@@ -18,11 +17,8 @@ const META = JSON.parse(readFileSync('assets-src/gen/approved/town/cs2_textures.
 const SITES = parse(readFileSync('assets/data/sites.yaml', 'utf-8')) as { sites: { maps: { id: string; place: string }[] }[] };
 
 describe('CS-2 fix: the matched texture sets', () => {
-  // int-cs3: one pack per file (the CS-3 sheet's rebuild is in siteTexturesCs3.test.ts), so the two rebuilds run in
-  // parallel workers: together they took 79 s in one file, over the fast tier's 90 s guard under load
-  it('the sheet rebuilds from the tracked renders (cs2_tex_cut.py --pack cs2 --check)', () => {
-    expect(execFileSync('python3', ['-I', 'assets-src/gen/cs2_tex_cut.py', '--pack', 'cs2', '--check'], { encoding: 'utf-8' })).toContain('OK');
-  });
+  // int-cs7: the cs2 pack's rebuild (52 s) is in siteTexturesCs2Rebuild.test.ts, so it runs in its own worker: with the
+  // set checks beside it the file took 90.3 s in test:full, over the fast tier's 90 s guard
 
   it('every texture is 15-bit, within its colour budget, and wraps', () => {
     const img = readRgbaPng('assets-src/gen/approved/town/cs2_textures.png');

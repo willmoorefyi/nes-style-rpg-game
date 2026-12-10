@@ -86,24 +86,24 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [cs3_warden_shut_0_0]
-  - [cs3_warden_shut_1_0]
-  x: 42
-  y: 35
+  - [cs3_warden_w_shut_0_0]
+  - [cs3_warden_w_shut_1_0]
+  x: 44
+  y: 37
   behind_rows: 0
 - type: deco
   parts:
   - [cs3_warden_shut_0_0]
   - [cs3_warden_shut_1_0]
-  x: 48
+  x: 47
   y: 3
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_warden_shut_0_0]
-  - [cs3_warden_shut_1_0]
-  x: 13
-  y: 3
+  - [cs3_warden_e_shut_0_0]
+  - [cs3_warden_e_shut_1_0]
+  x: 11
+  y: 5
   behind_rows: 0
 - type: deco
   parts:
@@ -319,31 +319,31 @@ blinks:
 hazards:
 - id: cs11_lane_1
   rects:
-  - [15, 37, 40, 37]
+  - [12, 37, 43, 37]
   damage: 24
   requiredFlag: CS11_GAZE_1
 - id: cs11_lane_2
   rects:
-  - [47, 8, 47, 30]
+  - [47, 5, 47, 32]
   damage: 24
   requiredFlag: CS11_GAZE_2
 - id: cs11_lane_3
   rects:
-  - [14, 5, 35, 5]
+  - [12, 5, 38, 5]
   damage: 24
   requiredFlag: CS11_GAZE_3
 noCanoe: true
 inspect:
-- x: 42
-  y: 36
+- x: 44
+  y: 38
   text: &id002 ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they
       are open, the road in front of them glares.']
-- x: 48
+- x: 47
   y: 4
   text: &id003 ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they
       are open, the road in front of them glares.']
-- x: 13
-  y: 4
+- x: 11
+  y: 6
   text: &id004 ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they
       are open, the road in front of them glares.']
 - x: 12
@@ -406,14 +406,14 @@ inspect:
 - x: 26
   y: 8
   text: ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
-- x: 42
-  y: 35
+- x: 44
+  y: 37
   text: *id002
-- x: 48
+- x: 47
   y: 3
   text: *id003
-- x: 13
-  y: 3
+- x: 11
+  y: 5
   text: *id004
 - x: 28
   y: 6
@@ -441,6 +441,59 @@ inspect:
   text: *id008
 patches:
 - id: cs11_glare_1
+  flag: CS11_GAZE_1
+  ground: '-'
+  cells:
+  - [12, 37]
+  - [13, 37]
+  - [14, 37]
+  - [41, 37]
+  - [42, 37]
+  - [43, 37]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 12
+    y: 37
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 13
+    y: 37
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 14
+    y: 37
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 41
+    y: 37
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 42
+    y: 37
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 43
+    y: 37
+    block: false
+    behind_rows: 0
+- id: cs11_glare_1_1
   flag: CS11_GAZE_1
   ground: _
   cells:
@@ -657,18 +710,63 @@ patches:
   flag: CS11_EYES_1
   ground: '-'
   cells:
-  - [42, 35]
-  - [42, 36]
+  - [44, 37]
+  - [44, 38]
   terrain: 1
   objects:
   - type: deco
     parts:
-    - [cs3_warden_open_0_0]
-    - [cs3_warden_open_1_0]
-    x: 42
-    y: 35
+    - [cs3_warden_w_open_0_0]
+    - [cs3_warden_w_open_1_0]
+    x: 44
+    y: 37
     behind_rows: 0
 - id: cs11_glare_2
+  flag: CS11_GAZE_2
+  ground: '-'
+  cells:
+  - [47, 5]
+  - [47, 6]
+  - [47, 7]
+  - [47, 31]
+  - [47, 32]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 47
+    y: 5
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 47
+    y: 6
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 47
+    y: 7
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 47
+    y: 31
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 47
+    y: 32
+    block: false
+    behind_rows: 0
+- id: cs11_glare_2_1
   flag: CS11_GAZE_2
   ground: _
   cells:
@@ -861,18 +959,63 @@ patches:
   flag: CS11_EYES_2
   ground: '-'
   cells:
-  - [48, 3]
-  - [48, 4]
+  - [47, 3]
+  - [47, 4]
   terrain: 1
   objects:
   - type: deco
     parts:
     - [cs3_warden_open_0_0]
     - [cs3_warden_open_1_0]
-    x: 48
+    x: 47
     y: 3
     behind_rows: 0
 - id: cs11_glare_3
+  flag: CS11_GAZE_3
+  ground: '-'
+  cells:
+  - [12, 5]
+  - [13, 5]
+  - [36, 5]
+  - [37, 5]
+  - [38, 5]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 12
+    y: 5
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 13
+    y: 5
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 36
+    y: 5
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 37
+    y: 5
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gaze_glare_0_0]
+    x: 38
+    y: 5
+    block: false
+    behind_rows: 0
+- id: cs11_glare_3_1
   flag: CS11_GAZE_3
   ground: _
   cells:
@@ -1057,16 +1200,16 @@ patches:
   flag: CS11_EYES_3
   ground: '-'
   cells:
-  - [13, 3]
-  - [13, 4]
+  - [11, 5]
+  - [11, 6]
   terrain: 1
   objects:
   - type: deco
     parts:
-    - [cs3_warden_open_0_0]
-    - [cs3_warden_open_1_0]
-    x: 13
-    y: 3
+    - [cs3_warden_e_open_0_0]
+    - [cs3_warden_e_open_1_0]
+    x: 11
+    y: 5
     behind_rows: 0
 ambient:
 - {kind: flame, prop: mushrooms_glow, x: 52, y: 32}

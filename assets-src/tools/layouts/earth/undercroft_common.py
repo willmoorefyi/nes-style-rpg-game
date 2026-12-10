@@ -24,10 +24,32 @@ def _rows(cells: list[tuple[int, int]]) -> list[list[int]]:
     return out
 
 
+SIDES = {"n": (0, -1), "e": (1, 0), "s": (0, 1), "w": (-1, 0)}
+
+
+def gutter_piece(sides: set[str]) -> str:
+    """The gutter piece for a cell joined on `sides` (playtest fix 2026-12-09, CS-L114): a straight, the T where a
+    channel from the north meets a cross channel, and a drain grate at every end (`gutter_end_<d>`: the grate on side
+    d, the channel running off the other way). No gutter turns a corner."""
+    if sides == {"n", "e", "w"}:
+        return "gutter_t"
+    if len(sides) == 1:
+        (d,) = sides
+        end = {"e": "w", "w": "e", "n": "s"}.get(d)
+        if end is None:
+            raise ValueError(f"no gutter end piece for a channel ending against the {d} side")
+        return f"gutter_end_{end}"
+    if sides == {"e", "w"}:
+        return "gutter_ew"
+    if sides == {"n", "s"}:
+        return "gutter_ns"
+    raise ValueError(f"no gutter piece joins {sorted(sides)}")
+
+
 def font(f, n: int, x: int, y: int, gutter: list[tuple[int, int]], banks: list[tuple[int, int, int, int]],
          mist: list[dict]) -> str:
     """Font n on the face at (x, y) (its top cell; its foot at y + 1, faced from y + 2), its gutter cells in order
-    (ns / ew pieces chosen by their neighbours) and its banks (inclusive rects). Returns its flag."""
+    (straights, the T and the drain at each end chosen by their neighbours, `gutter_piece`) and its banks (inclusive rects). Returns its flag."""
     flag = f"CS{N}_FONT_{n}"
     f.deco(cs3("font_dry", 1, 2), x, y, on_wall=True)
     f.patch(f"cs10_font_{n}", flag, [(x, y), (x, y + 1)], ground="F", objects=[deco_at("font_flowing", x, y, 1, 2, on_wall=True)])
@@ -37,13 +59,11 @@ def font(f, n: int, x: int, y: int, gutter: list[tuple[int, int]], banks: list[t
            onText=["Far off, pipes knock. Then water, clear and cold, runs from the spout into the basin and down the gutter.",
                    "Where it runs, the mist draws back."])
     wet = []
-    cells = set(gutter)
+    cells = set(gutter) | {(x, y + 1)}                # the font's foot feeds the first cell from the north
     for gx, gy in gutter:
-        ew = (gx - 1, gy) in cells or (gx + 1, gy) in cells
-        ns = (gx, gy - 1) in cells or (gx, gy + 1) in cells or (gx, gy - 1) == (x, y + 1)
-        axis = "ns" if ns and not ew else "ew" if ew and not ns else "ew" if ew else "ns"
-        f.deco(cs3(f"gutter_{axis}_dry"), gx, gy, block=False)
-        wet.append(deco_at(f"gutter_{axis}_wet", gx, gy, block=False))
+        piece = gutter_piece({d for d, (dx, dy) in SIDES.items() if (gx + dx, gy + dy) in cells})
+        f.deco(cs3(f"{piece}_dry"), gx, gy, block=False)
+        wet.append(deco_at(f"{piece}_wet", gx, gy, block=False))
     f.patch(f"cs10_gutter_{n}", flag, gutter, ground=f.g[gutter[0]], objects=wet)
     for i, (x0, y0, x1, y1) in enumerate(banks):
         bank = [(bx, by) for by in range(y0, y1 + 1) for bx in range(x0, x1 + 1)]

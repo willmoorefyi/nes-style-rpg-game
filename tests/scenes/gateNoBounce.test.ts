@@ -22,8 +22,8 @@ const bridge: KeyItemGate = { x: 3, y: 4, requiredFlag: 'BRIDGE_BUILT', permanen
   message: 'The bridge is out.' };
 const map = (): MapData => createMapData({ id: 'gate-test', width: 8, height: 8, keyItemGates: [door, bridge] });
 
-function makeGame() {
-  const base = createMockGame(map());
+function makeGame(m: MapData = map()) {
+  const base = createMockGame(m);
   const held = new Set<string>();
   const game = { ...base, input: { ...base.input, isPressed: vi.fn((a: string) => held.has(a)) }, held };
   game.currentMapId = 'gate-test';
@@ -36,8 +36,8 @@ let start: ReturnType<typeof spyStart>;
 beforeEach(() => { start = spyStart(); });
 afterEach(() => { vi.restoreAllMocks(); });
 
-async function scene() {
-  const game = makeGame();
+async function scene(m?: MapData) {
+  const game = makeGame(m);
   const s = new ExplorationScene(game as unknown as Game);
   await s.enter();
   return { game, s };
@@ -94,6 +94,15 @@ describe('a shut gate refuses the step in place', () => {
     const cells = hold(game, s, 'down', 40);
     expect(cells).toContain('3,4');
     expect(game.gameFlags.has('CROSSED')).toBe(true);
+    expect(start).not.toHaveBeenCalled();
+  });
+
+  it('CS-7: a gate whose message resolves empty refuses in place and says nothing (a lever on its own cell)', async () => {
+    const quiet: KeyItemGate = { x: 4, y: 3, requiredFlag: 'CS22_CAPSTONE', permanent: false,
+      message: [{ condition: 'CS22_CAPSTONE', text: ['The capstone lies aside.'] }] };   // empty while shut
+    const { game, s } = await scene(createMapData({ id: 'gate-test', width: 8, height: 8, keyItemGates: [door, bridge, quiet] }));
+    expect(new Set(hold(game, s, 'right', 20))).toEqual(new Set(['3,3']));
+    expect(game.playerFacing).toBe('right');
     expect(start).not.toHaveBeenCalled();
   });
 

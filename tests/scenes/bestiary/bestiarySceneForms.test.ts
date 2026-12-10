@@ -100,7 +100,6 @@ describe('C7 5.4: the bestiary scene wires the Chaos forms', () => {
   });
 
   it.each([
-    ['chaos_orrery', `128 Chaos (Orrery)  128/${TOTAL}`, 0, 'colossus/chaos_orrery/preview.png'],
     ['chaos_horizon', `128 Chaos (Horizon)  128/${TOTAL}`, 0, 'colossus/chaos_horizon/preview.png'],
     ['chaos_horizon_core', `128 Chaos (Core)  128/${TOTAL}`, 2, 'colossus/chaos_horizon_core/preview.png'],
   ])('?bestiary=%s opens its entry and page with its still on the rim', async (link, title, page, still) => {
@@ -111,6 +110,18 @@ describe('C7 5.4: the bestiary scene wires the Chaos forms', () => {
     expect(labels(scene)).toContain(title);
     expect(scene.panelPage).toBe(page);
     expect(stills()).toContain(still);
+    expect(backgrounds[backgrounds.length - 1]).toBe('assets/backgrounds/rim.webp');
+  });
+
+  it('?bestiary=chaos_orrery plays the Orrery live (its orbs move; user 2026-12-10): no still, its layer tiles loaded', async () => {
+    vi.spyOn(io, 'load');
+    const { scene, frame, backgrounds } = setup({ link: 'chaos_orrery' });
+    await scene.enter();
+    await settle(frame);
+    expect(labels(scene)).toContain(`128 Chaos (Orrery)  128/${TOTAL}`);
+    expect(stills()).not.toContain('colossus/chaos_orrery/preview.png');
+    expect(stills()).toContain('colossus/chaos_orrery/body_base.png');
+    expect(stills().some((f) => f.startsWith('colossus/chaos_orrery/orb_'))).toBe(true);
     expect(backgrounds[backgrounds.length - 1]).toBe('assets/backgrounds/rim.webp');
   });
 

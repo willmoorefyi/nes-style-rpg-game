@@ -225,6 +225,20 @@ npcs:
   - condition: FAIRY_FREED
     text: [Both high mills are turning! From here you can see every sail in the bowl going round.]
   - text: [From this ledge you can see every windmill in Gaia. I count them each evening. They're all still there. All still.]
+- id: gaia_cs22_shepherd
+  sprite: farmer
+  x: 8
+  y: 14
+  dialog:
+  - text: ['Up on the moors east of here my flock won''t graze near the four barrows. Cairnmoor, the old folk call it.', 'Four mouths, one hall underneath. The dead kings sealed it with two wards, one east
+        and one west.', 'Wake both wards, in any order, and the capstone in the hall will lift. One alone does nothing.']
+- id: gaia_cs23_rigger
+  sprite: labourer
+  x: 29
+  y: 25
+  dialog:
+  - text: ['I rigged sails at the Windworks once, the sky-dock on the isle north-west. Only an airship reaches it now.', The bridges there hang on the wind. Set a turbine turning and its bridge swings across
+        the gap., Stop it and the bridge swings back. Mind which turbine you leave turning.]
 transitions:
 - {x: 17, y: 45, targetMap: overworld, targetEntrance: wnd_gaia}
 - {x: 18, y: 45, targetMap: overworld, targetEntrance: wnd_gaia}

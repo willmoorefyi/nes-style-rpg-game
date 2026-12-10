@@ -24,7 +24,12 @@ describe('site cs13', () => {
     const targets = new Set(wood.transitions.map((t) => (t.targetMap === WOOD ? t.targetEntrance : t.targetMap)));
     expect([...targets].sort()).toEqual(['fir-shadow-glen', 'g1', 'g2', 'g3', 'g4', 'lost', 'overworld'].sort());
     expect(wood.transitions.filter((t) => t.targetEntrance === 'lost').length).toBeGreaterThanOrEqual(8);
-    expect(wood.transitions.filter((t) => t.targetMap === GLEN)).toHaveLength(2);
+    // two by the rhyme (G4's north way) and, since the playtest fix of 2026-12-09 (CS-L115), two by the ninjas'
+    // trail out of the first clearing, held shut by a gate until Mistfang falls
+    const glen = wood.transitions.filter((t) => t.targetMap === GLEN);
+    expect(glen).toHaveLength(4);
+    const gated = new Set((wood.keyItemGates ?? []).filter((g) => g.requiredFlag === 'CS13_BOSS').map((g) => g.y));
+    expect(glen.filter((t) => t.x === 40).map((t) => t.y).sort()).toEqual([...gated].sort());
   });
 
   for (const into of ['g2', 'g3', 'g4', GLEN]) {

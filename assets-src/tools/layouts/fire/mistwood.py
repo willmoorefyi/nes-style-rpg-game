@@ -9,6 +9,11 @@ stands the glade's landmark, in the rhyme's order: "stump, then stone, then will
 on; every other exit's mist is a transition back to G0 (`lost`). A wrong-order landmark (the last glade's) stands by a
 wrong exit as a decoy. G2's east side is a nook with a chest; G4's east path, lit by will-o'-wisp lanterns, runs on to
 the lights glade (the Dancer's anchor); G4's bones mark the ravine down to the Shadow Glen.
+
+Playtest fix 2026-12-09 (CS-L115): the ninjas' trail. Once Mistfang is beaten (CS13_BOSS) the ninjas have cut a trail
+east out of G0, marked by their waymark: a short path into the mist straight down to the Shadow Glen, so a party
+coming back to the ninjas no longer walks the rhyme. Before, it was thick wood (a look says so); it is an S4
+`shortcut` in sites.yaml (the glen is reachable by the rhyme either way).
 """
 from __future__ import annotations
 
@@ -16,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_fir_common import MIST, OUT, SiteFloor, chest, cs4, place, table_lines  # noqa: E402
+from cs_fir_common import MIST, OUT, WALL, SiteFloor, chest, cs4, deco_at, place, table_lines  # noqa: E402
 
 N, BAND = 13, "B4"
 NOTE = ("Concept: a dark wood south of the volcano where the mist never lifts; Crescent's woodcutters walk it by their "
@@ -47,6 +52,10 @@ LOOKS = {"cut_stump": ["A woodcutter's stump, the axe marks old and clean.", "Mo
          "bone_heap": ["A heap of bones, picked clean. Not all of them are deer.",
                        "Claw marks run past it down toward a ravine."]}
 WISPS = [(40, 11), (43, 11), (46, 11)]
+# the ninjas' trail (CS-L115): opened by the boss flag, east out of G0 at its middle rows, into the mist to the glen
+TRAIL_FLAG = "CS13_BOSS"
+TRAIL = [(x, y) for x in (38, 39, 40) for y in (36, 37)]
+WAYMARK = (37, 34)                                          # 1x2, on G0's east edge just north of the trail mouth
 
 
 def gap(room: tuple[int, int, int, int], side: str) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
@@ -84,6 +93,8 @@ def build() -> SiteFloor:
     g.carve(60, 35, 62, 38, "-")                               # G2's east nook
     g.carve(38, 12, 39, 13, "-")                               # G4's east path to the lights glade
     g.carve(40, 10, 47, 15, "-")                               # the lights glade
+    for x, y in TRAIL:                                         # the ninjas' trail (gated shut until Mistfang falls)
+        g.set(x, y, "-")
     paths = {}
     for room, exits in EXITS.items():
         for side in exits:
@@ -118,6 +129,23 @@ def build() -> SiteFloor:
             x, y = beside(ROOMS[room], side, w, h)
             f.deco(cs4(piece, w, h), x, y)
             f.look(x, y + h - 1, *LOOKS[piece])
+    # the ninjas' trail (CS-L115): G0's east way, choked with bamboo and gated until Mistfang falls; then a cut path
+    # into the mist, straight to the glen. The compiler needs the cells walkable, so the gate holds them shut.
+    for x in sorted({c[0] for c in TRAIL}):
+        f.deco(cs4("bamboo_clump", 1, 2), x, TRAIL[0][1], block=False, behind_rows=0)
+    mist_at = [c for c in TRAIL if c[0] == 40]                 # the mist on its last column, as every exit
+    f.patch("cs13_trail", TRAIL_FLAG, TRAIL, ground="-",
+            objects=[deco_at("mist_bank", x, y, block=False) for x, y in mist_at])
+    f.transitions += [{"x": 40, "y": y, "targetMap": "fir-shadow-glen", "targetEntrance": "arrival"} for y in (36, 37)]
+    shut = [{"text": ["Bamboo grows here as thick as a wall, the stems bound together with old cord.",
+                      "Someone on the far side keeps it so. There is no way through."]}]
+    f.gates += [{"x": 38, "y": y, "requiredFlag": TRAIL_FLAG, "permanent": False, "message": shut} for y in (36, 37)]
+    f.patch("cs13_waymark", TRAIL_FLAG, [WAYMARK, (WAYMARK[0], WAYMARK[1] + 1)], terrain=WALL,
+            objects=[deco_at("ninja_waymark", *WAYMARK, 1, 2)])
+    f.look(WAYMARK[0], WAYMARK[1] + 1, {"condition": TRAIL_FLAG, "text": [
+               "A ninja's waymark beside a fresh trail, cut east through the bamboo.",
+               "\"For the glen's friends: straight on, no rhyme.\""]},
+           {"text": ["Bamboo crowds the glade's east side, bound with old cord.", "Somebody wants it shut."]})
     # G0: the sign for the lost, the hollow log
     f.deco(cs4("glade_sign", 1, 2), 29, 36)
     f.look(29, 37, "A woodcutter's sign: \"LOST? THE MIST BRINGS YOU BACK HERE. MIND THE RHYME.\"",

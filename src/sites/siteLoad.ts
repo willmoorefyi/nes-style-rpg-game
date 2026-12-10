@@ -54,13 +54,22 @@ export function bandStart(repo: Pick<SiteRepo, 'sites' | 'quest'>, site: SiteDat
   return { flags: [...flags].sort(), items: [...items].sort() };
 }
 
+/** CS-7 M10: a herd NPC stands on every one of its placements at once for the solver, so no placement can be the
+ *  one that closes a route (`fieldRulesHerd`). */
+export function herdBlocked(map: MapData): MapData {
+  if (!map.npcs.some((n) => n.placements)) return map;
+  const npcs = map.npcs.flatMap((n) => (n.placements ?? [[n.x, n.y]]).map(([x, y], i) =>
+    i === 0 ? { ...n, x, y } : { ...n, id: `${n.id}@${i}`, x, y }));
+  return { ...map, npcs };
+}
+
 /** The solver's input for one site (null with the reason when one of its maps is not compiled). */
 export function solverInput(repo: SiteRepo, site: SiteData): SiteSolverInput | string {
   const maps = new Map<string, MapData>();
   for (const m of site.maps) {
     const d = repo.map(m.id);
     if (!d) return `${m.id} is not compiled`;
-    maps.set(m.id, d);
+    maps.set(m.id, herdBlocked(d));
   }
   const start = bandStart(repo, site);
   return {

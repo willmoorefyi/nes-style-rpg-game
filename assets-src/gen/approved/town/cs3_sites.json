@@ -67,31 +67,33 @@
    "cs3_clay_sink_0_0",
    "cs3_clay_sink_0_1",
    "cs3_coal_heap_0_0",
+   "cs3_crystal_great_0_0",
+   "cs3_crystal_great_0_1",
+   "cs3_crystal_spire_0_0",
    "cs3_culvert_burst_0_0",
    "cs3_culvert_burst_0_1",
    "cs3_culvert_silted_0_0",
    "cs3_culvert_silted_0_1",
    "cs3_deepmine_mouth_boarded_0_0",
-   "cs3_deepmine_mouth_boarded_0_1",
-   "cs3_deepmine_mouth_open_0_0",
-   "cs3_deepmine_mouth_open_0_1",
-   ""
+   "cs3_deepmine_mouth_boarded_0_1"
   ],
   [
    "cs3_clay_sink_1_0",
    "cs3_clay_sink_1_1",
    "",
+   "cs3_crystal_great_1_0",
+   "cs3_crystal_great_1_1",
+   "cs3_crystal_spire_1_0",
    "cs3_culvert_burst_1_0",
    "cs3_culvert_burst_1_1",
    "cs3_culvert_silted_1_0",
    "cs3_culvert_silted_1_1",
    "cs3_deepmine_mouth_boarded_1_0",
-   "cs3_deepmine_mouth_boarded_1_1",
-   "cs3_deepmine_mouth_open_1_0",
-   "cs3_deepmine_mouth_open_1_1",
-   ""
+   "cs3_deepmine_mouth_boarded_1_1"
   ],
   [
+   "cs3_deepmine_mouth_open_0_0",
+   "cs3_deepmine_mouth_open_0_1",
    "cs3_drowned_cart_0_0",
    "cs3_drowned_cart_0_1",
    "cs3_eel_trap_0_0",
@@ -101,11 +103,11 @@
    "cs3_font_dry_0_0",
    "cs3_font_flowing_0_0",
    "cs3_gauge_high_0_0",
-   "cs3_gauge_low_0_0",
-   "cs3_gaze_glare_0_0",
-   ""
+   "cs3_gauge_low_0_0"
   ],
   [
+   "cs3_deepmine_mouth_open_1_0",
+   "cs3_deepmine_mouth_open_1_1",
    "cs3_drowned_cart_1_0",
    "cs3_drowned_cart_1_1",
    "",
@@ -115,25 +117,53 @@
    "cs3_font_dry_1_0",
    "cs3_font_flowing_1_0",
    "cs3_gauge_high_1_0",
-   "cs3_gauge_low_1_0",
+   "cs3_gauge_low_1_0"
+  ],
+  [
+   "cs3_gaze_glare_0_0",
+   "cs3_gold_boulder_0_0",
+   "cs3_gold_boulder_0_1",
+   "cs3_gold_heap_0_0",
+   "cs3_gold_vein_0_0",
+   "cs3_gold_vein_0_1",
+   "cs3_golem_mould_0_0",
+   "cs3_golem_mould_0_1",
+   "cs3_gutter_end_e_dry_0_0",
+   "cs3_gutter_end_e_wet_0_0",
+   "cs3_gutter_end_s_dry_0_0",
+   "cs3_gutter_end_s_wet_0_0"
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "cs3_gold_vein_1_0",
+   "cs3_gold_vein_1_1",
+   "",
+   "",
+   "",
+   "",
    "",
    ""
   ],
   [
-   "cs3_golem_mould_0_0",
-   "cs3_golem_mould_0_1",
+   "cs3_gutter_end_w_dry_0_0",
+   "cs3_gutter_end_w_wet_0_0",
    "cs3_gutter_ew_dry_0_0",
    "cs3_gutter_ew_wet_0_0",
    "cs3_gutter_ns_dry_0_0",
    "cs3_gutter_ns_wet_0_0",
+   "cs3_gutter_t_dry_0_0",
+   "cs3_gutter_t_wet_0_0",
    "cs3_incline_mouth_0_0",
    "cs3_incline_mouth_0_1",
    "cs3_ladder_to_trapdoor_0_0",
-   "cs3_lock_gate_open_a_0_0",
-   "cs3_lock_gate_open_a_0_1",
    ""
   ],
   [
+   "",
+   "",
    "",
    "",
    "",
@@ -143,39 +173,123 @@
    "cs3_incline_mouth_1_0",
    "cs3_incline_mouth_1_1",
    "cs3_ladder_to_trapdoor_1_0",
-   "cs3_lock_gate_open_a_1_0",
-   "cs3_lock_gate_open_a_1_1",
    ""
   ],
   [
+   "cs3_lock_gate_open_a_0_0",
+   "cs3_lock_gate_open_a_0_1",
    "cs3_lock_gate_open_b_0_0",
    "cs3_lock_gate_open_b_0_1",
    "cs3_lock_gate_shut_0_0",
    "cs3_lock_gate_shut_0_1",
+   "cs3_melmond_ruin_a_0_0",
+   "cs3_melmond_ruin_a_0_1",
+   "cs3_melmond_ruin_a_0_2",
+   "cs3_melmond_ruin_a_0_3",
+   "cs3_melmond_ruin_a_0_4",
+   ""
+  ],
+  [
+   "cs3_lock_gate_open_a_1_0",
+   "cs3_lock_gate_open_a_1_1",
+   "cs3_lock_gate_open_b_1_0",
+   "cs3_lock_gate_open_b_1_1",
+   "cs3_lock_gate_shut_1_0",
+   "cs3_lock_gate_shut_1_1",
+   "cs3_melmond_ruin_a_1_0",
+   "cs3_melmond_ruin_a_1_1",
+   "cs3_melmond_ruin_a_1_2",
+   "cs3_melmond_ruin_a_1_3",
+   "cs3_melmond_ruin_a_1_4",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs3_melmond_ruin_a_2_0",
+   "cs3_melmond_ruin_a_2_1",
+   "cs3_melmond_ruin_a_2_2",
+   "cs3_melmond_ruin_a_2_3",
+   "cs3_melmond_ruin_a_2_4",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs3_melmond_ruin_a_3_0",
+   "cs3_melmond_ruin_a_3_1",
+   "cs3_melmond_ruin_a_3_2",
+   "cs3_melmond_ruin_a_3_3",
+   "cs3_melmond_ruin_a_3_4",
+   ""
+  ],
+  [
+   "cs3_melmond_ruin_b_0_0",
+   "cs3_melmond_ruin_b_0_1",
+   "cs3_melmond_ruin_b_0_2",
+   "cs3_melmond_ruin_b_0_3",
+   "cs3_melmond_ruin_b_0_4",
    "cs3_miners_lanterns_0_0",
    "cs3_miners_lanterns_0_1",
    "cs3_mire_reed_gap_0_0",
    "cs3_mire_reed_gap_0_1",
    "cs3_mist_bank_0_0",
    "cs3_mist_bank_0_1",
-   "cs3_ore_seam_0_0",
-   "cs3_ore_seam_0_1"
+   ""
   ],
   [
-   "cs3_lock_gate_open_b_1_0",
-   "cs3_lock_gate_open_b_1_1",
-   "cs3_lock_gate_shut_1_0",
-   "cs3_lock_gate_shut_1_1",
+   "cs3_melmond_ruin_b_1_0",
+   "cs3_melmond_ruin_b_1_1",
+   "cs3_melmond_ruin_b_1_2",
+   "cs3_melmond_ruin_b_1_3",
+   "cs3_melmond_ruin_b_1_4",
    "",
    "",
    "cs3_mire_reed_gap_1_0",
    "cs3_mire_reed_gap_1_1",
    "cs3_mist_bank_1_0",
    "cs3_mist_bank_1_1",
+   ""
+  ],
+  [
+   "cs3_melmond_ruin_b_2_0",
+   "cs3_melmond_ruin_b_2_1",
+   "cs3_melmond_ruin_b_2_2",
+   "cs3_melmond_ruin_b_2_3",
+   "cs3_melmond_ruin_b_2_4",
+   "",
+   "",
+   "",
+   "",
+   "",
    "",
    ""
   ],
   [
+   "cs3_melmond_ruin_b_3_0",
+   "cs3_melmond_ruin_b_3_1",
+   "cs3_melmond_ruin_b_3_2",
+   "cs3_melmond_ruin_b_3_3",
+   "cs3_melmond_ruin_b_3_4",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs3_ore_seam_0_0",
+   "cs3_ore_seam_0_1",
    "cs3_ossuary_pit_0_0",
    "cs3_ossuary_pit_0_1",
    "cs3_petrified_heron_0_0",
@@ -185,11 +299,11 @@
    "cs3_points_lever_right_0_0",
    "cs3_points_right_0_0",
    "cs3_pontoon_afloat_0_0",
-   "cs3_pontoon_afloat_0_1",
-   "cs3_pontoon_grounded_0_0",
-   "cs3_pontoon_grounded_0_1"
+   "cs3_pontoon_afloat_0_1"
   ],
   [
+   "",
+   "",
    "cs3_ossuary_pit_1_0",
    "cs3_ossuary_pit_1_1",
    "",
@@ -199,11 +313,11 @@
    "cs3_points_lever_right_1_0",
    "",
    "",
-   "",
-   "",
    ""
   ],
   [
+   "cs3_pontoon_grounded_0_0",
+   "cs3_pontoon_grounded_0_1",
    "cs3_powder_cache_full_0_0",
    "cs3_powder_cache_full_0_1",
    "cs3_powder_cache_taken_0_0",
@@ -213,11 +327,11 @@
    "cs3_rail_curve_ne_0_0",
    "cs3_rail_curve_nw_0_0",
    "cs3_rail_curve_se_0_0",
-   "cs3_rail_curve_sw_0_0",
-   "cs3_rail_ew_0_0",
-   "cs3_rail_ns_0_0"
+   "cs3_rail_curve_sw_0_0"
   ],
   [
+   "",
+   "",
    "cs3_powder_cache_full_1_0",
    "cs3_powder_cache_full_1_1",
    "cs3_powder_cache_taken_1_0",
@@ -227,25 +341,25 @@
    "",
    "",
    "",
-   "",
-   "",
    ""
   ],
   [
+   "cs3_rail_ew_0_0",
+   "cs3_rail_ns_0_0",
    "cs3_rail_signboard_0_0",
    "cs3_reed_hummock_0_0",
+   "cs3_ruin_hatch_a_0_0",
+   "cs3_ruin_hatch_b_0_0",
    "cs3_rune_bench_0_0",
    "cs3_rune_bench_0_1",
    "cs3_sexton_desk_0_0",
    "cs3_sexton_desk_0_1",
    "cs3_slipway_steps_0_0",
-   "cs3_spillway_chute_0_0",
-   "cs3_spillway_foot_0_0",
-   "cs3_spillway_foot_0_1",
-   "cs3_sunken_barge_0_0",
-   "cs3_sunken_barge_0_1"
+   "cs3_slipway_steps_e_0_0"
   ],
   [
+   "",
+   "",
    "cs3_rail_signboard_1_0",
    "cs3_reed_hummock_1_0",
    "",
@@ -253,11 +367,37 @@
    "",
    "",
    "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs3_slipway_steps_w_0_0",
+   "cs3_spillway_chute_0_0",
+   "cs3_spillway_drain_0_0",
+   "cs3_spillway_foot_0_0",
+   "cs3_spillway_foot_0_1",
+   "cs3_spillway_outfall_0_0",
+   "cs3_spillway_outfall_0_1",
+   "cs3_splash_pool_0_0",
+   "cs3_splash_pool_0_1",
+   "cs3_sunken_barge_0_0",
+   "cs3_sunken_barge_0_1",
+   ""
+  ],
+  [
+   "",
    "cs3_spillway_chute_1_0",
+   "cs3_spillway_drain_1_0",
    "cs3_spillway_foot_1_0",
    "cs3_spillway_foot_1_1",
+   "cs3_spillway_outfall_1_0",
+   "cs3_spillway_outfall_1_1",
+   "cs3_splash_pool_1_0",
+   "cs3_splash_pool_1_1",
    "cs3_sunken_barge_1_0",
-   "cs3_sunken_barge_1_1"
+   "cs3_sunken_barge_1_1",
+   ""
   ],
   [
    "cs3_sunning_stone_0_0",
@@ -267,11 +407,11 @@
    "cs3_trapdoor_shut_0_0",
    "cs3_trestle_ew_0_0",
    "cs3_trestle_ns_0_0",
+   "cs3_warden_e_open_0_0",
+   "cs3_warden_e_shut_0_0",
    "cs3_warden_open_0_0",
    "cs3_warden_shut_0_0",
-   "cs3_warden_wall_open_0_0",
-   "cs3_warden_wall_shut_0_0",
-   ""
+   "cs3_warden_w_open_0_0"
   ],
   [
    "cs3_sunning_stone_1_0",
@@ -281,13 +421,16 @@
    "",
    "",
    "",
+   "cs3_warden_e_open_1_0",
+   "cs3_warden_e_shut_1_0",
    "cs3_warden_open_1_0",
    "cs3_warden_shut_1_0",
-   "cs3_warden_wall_open_1_0",
-   "cs3_warden_wall_shut_1_0",
-   ""
+   "cs3_warden_w_open_1_0"
   ],
   [
+   "cs3_warden_w_shut_0_0",
+   "cs3_warden_wall_open_0_0",
+   "cs3_warden_wall_shut_0_0",
    "cs3_wine_rack_0_0",
    "cs3_wine_rack_0_1",
    "",
@@ -296,17 +439,14 @@
    "",
    "",
    "",
-   "",
-   "",
-   "",
    ""
   ],
   [
+   "cs3_warden_w_shut_1_0",
+   "cs3_warden_wall_open_1_0",
+   "cs3_warden_wall_shut_1_0",
    "cs3_wine_rack_1_0",
    "cs3_wine_rack_1_1",
-   "",
-   "",
-   "",
    "",
    "",
    "",
@@ -663,15 +803,47 @@
     1,
     1
    ],
-   "sheet": "cs3-undercroft",
-   "box": 13,
-   "sha256": "f265631fa192d9768260e8533b3dea388d8543631f6b5c2a16623d8d13a23eeb",
+   "sheet": "fix1209-undercroft",
+   "box": 1,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "lying",
-   "method": "majority x3.667"
+   "method": "majority x4.167; 1 fringe px cleared"
+  },
+  "crystal_great": {
+   "at": [
+    3,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "fix1209-deepmine",
+   "box": 1,
+   "sha256": "a601f5e7c73fcd89036d3d9d382d8b36c14e480a79e5d31d7c6e92e7f687cc5f",
+   "kind": "standing",
+   "method": "majority x4.167; 24 fringe px cleared"
+  },
+  "crystal_spire": {
+   "at": [
+    5,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "fix1209-deepmine",
+   "box": 2,
+   "sha256": "a601f5e7c73fcd89036d3d9d382d8b36c14e480a79e5d31d7c6e92e7f687cc5f",
+   "kind": "standing",
+   "method": "majority x4.167; 7 fringe px cleared"
   },
   "culvert_burst": {
    "at": [
-    3,
+    6,
     4
    ],
    "source": "render",
@@ -693,7 +865,7 @@
   },
   "culvert_silted": {
    "at": [
-    5,
+    8,
     4
    ],
    "source": "render",
@@ -709,7 +881,7 @@
   },
   "deepmine_mouth_boarded": {
    "at": [
-    7,
+    10,
     4
    ],
    "source": "render",
@@ -725,8 +897,8 @@
   },
   "deepmine_mouth_open": {
    "at": [
-    9,
-    4
+    0,
+    6
    ],
    "source": "render",
    "cells": [
@@ -747,7 +919,7 @@
   },
   "drowned_cart": {
    "at": [
-    0,
+    2,
     6
    ],
    "source": "render",
@@ -763,7 +935,7 @@
   },
   "eel_trap": {
    "at": [
-    2,
+    4,
     6
    ],
    "source": "render",
@@ -779,7 +951,7 @@
   },
   "egg_clutch": {
    "at": [
-    3,
+    5,
     6
    ],
    "source": "render",
@@ -795,7 +967,7 @@
   },
   "fen_stone": {
    "at": [
-    5,
+    7,
     6
    ],
    "source": "render",
@@ -811,7 +983,7 @@
   },
   "font_dry": {
    "at": [
-    6,
+    8,
     6
    ],
    "source": "render",
@@ -827,7 +999,7 @@
   },
   "font_flowing": {
    "at": [
-    7,
+    9,
     6
    ],
    "source": "render",
@@ -849,7 +1021,7 @@
   },
   "gauge_high": {
    "at": [
-    8,
+    10,
     6
    ],
    "source": "render",
@@ -871,7 +1043,7 @@
   },
   "gauge_low": {
    "at": [
-    9,
+    11,
     6
    ],
    "source": "render",
@@ -887,8 +1059,8 @@
   },
   "gaze_glare": {
    "at": [
-    10,
-    6
+    0,
+    8
    ],
    "source": "render",
    "cells": [
@@ -901,9 +1073,57 @@
    "kind": "overlay",
    "method": "majority x3.167; 290 key-tinted px keyed (green only); 28 fringe px cleared"
   },
+  "gold_boulder": {
+   "at": [
+    1,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "fix1209-deepmine",
+   "box": 5,
+   "sha256": "a601f5e7c73fcd89036d3d9d382d8b36c14e480a79e5d31d7c6e92e7f687cc5f",
+   "kind": "lying",
+   "method": "majority x4.167; 10 fringe px cleared"
+  },
+  "gold_heap": {
+   "at": [
+    3,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-deepmine",
+   "box": 4,
+   "sha256": "a601f5e7c73fcd89036d3d9d382d8b36c14e480a79e5d31d7c6e92e7f687cc5f",
+   "kind": "lying",
+   "method": "majority x4.167 shifted into the box; 8 fringe px cleared"
+  },
+  "gold_vein": {
+   "at": [
+    4,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "fix1209-deepmine",
+   "box": 3,
+   "sha256": "a601f5e7c73fcd89036d3d9d382d8b36c14e480a79e5d31d7c6e92e7f687cc5f",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
   "golem_mould": {
    "at": [
-    0,
+    6,
     8
    ],
    "source": "render",
@@ -917,10 +1137,124 @@
    "kind": "lying",
    "method": "majority x3.500; 13 fringe px cleared"
   },
+  "gutter_end_e_dry": {
+   "at": [
+    8,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-undercroft",
+   "box": 6,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
+   "kind": "floor",
+   "method": "majority x4.167; 3 fringe px cleared"
+  },
+  "gutter_end_e_wet": {
+   "at": [
+    9,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-undercroft",
+   "box": 7,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
+   "kind": "floor",
+   "method": "majority x4.167; 3 fringe px cleared",
+   "pair": "gutter_end_e_dry",
+   "changed": 0.2299,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "gutter_end_s_dry": {
+   "at": [
+    10,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-undercroft",
+   "box": 8,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
+   "kind": "floor",
+   "method": "majority x4.167; 27 fringe px cleared"
+  },
+  "gutter_end_s_wet": {
+   "at": [
+    11,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-undercroft",
+   "box": 9,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
+   "kind": "floor",
+   "method": "majority x4.167; 27 fringe px cleared",
+   "pair": "gutter_end_s_dry",
+   "changed": 0.1653,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "gutter_end_w_dry": {
+   "at": [
+    0,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-undercroft",
+   "box": 4,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
+   "kind": "floor",
+   "method": "majority x4.167; 3 fringe px cleared"
+  },
+  "gutter_end_w_wet": {
+   "at": [
+    1,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-undercroft",
+   "box": 5,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
+   "kind": "floor",
+   "method": "majority x4.167; 3 fringe px cleared",
+   "pair": "gutter_end_w_dry",
+   "changed": 0.2331,
+   "shift": [
+    0,
+    0
+   ]
+  },
   "gutter_ew_dry": {
    "at": [
     2,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -936,7 +1270,7 @@
   "gutter_ew_wet": {
    "at": [
     3,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -958,7 +1292,7 @@
   "gutter_ns_dry": {
    "at": [
     4,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -974,7 +1308,7 @@
   "gutter_ns_wet": {
    "at": [
     5,
-    8
+    10
    ],
    "source": "render",
    "cells": [
@@ -993,10 +1327,48 @@
     0
    ]
   },
-  "incline_mouth": {
+  "gutter_t_dry": {
    "at": [
     6,
-    8
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-undercroft",
+   "box": 2,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "gutter_t_wet": {
+   "at": [
+    7,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1209-undercroft",
+   "box": 3,
+   "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
+   "kind": "floor",
+   "method": "majority x4.167",
+   "pair": "gutter_t_dry",
+   "changed": 0.5475,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "incline_mouth": {
+   "at": [
+    8,
+    10
    ],
    "source": "render",
    "cells": [
@@ -1011,8 +1383,8 @@
   },
   "ladder_to_trapdoor": {
    "at": [
-    8,
-    8
+    10,
+    10
    ],
    "source": "render",
    "cells": [
@@ -1027,8 +1399,8 @@
   },
   "lock_gate_open_a": {
    "at": [
-    9,
-    8
+    0,
+    12
    ],
    "source": "render",
    "cells": [
@@ -1049,8 +1421,8 @@
   },
   "lock_gate_open_b": {
    "at": [
-    0,
-    10
+    2,
+    12
    ],
    "source": "render",
    "cells": [
@@ -1071,8 +1443,8 @@
   },
   "lock_gate_shut": {
    "at": [
-    2,
-    10
+    4,
+    12
    ],
    "source": "render",
    "cells": [
@@ -1085,10 +1457,42 @@
    "kind": "wall",
    "method": "majority x3.000"
   },
+  "melmond_ruin_a": {
+   "at": [
+    6,
+    12
+   ],
+   "source": "render",
+   "cells": [
+    5,
+    4
+   ],
+   "sheet": "fix1209-melmond-ruins",
+   "box": 1,
+   "sha256": "da8b0827f90c52be49d20cc30b81dd5728982c4f95e9bb1da3f01bde099e555a",
+   "kind": "icon",
+   "method": "majority x2.833; 54 fringe px cleared"
+  },
+  "melmond_ruin_b": {
+   "at": [
+    0,
+    16
+   ],
+   "source": "render",
+   "cells": [
+    5,
+    4
+   ],
+   "sheet": "fix1209-melmond-ruins",
+   "box": 2,
+   "sha256": "da8b0827f90c52be49d20cc30b81dd5728982c4f95e9bb1da3f01bde099e555a",
+   "kind": "icon",
+   "method": "majority x2.833; 94 fringe px cleared"
+  },
   "miners_lanterns": {
    "at": [
-    4,
-    10
+    5,
+    16
    ],
    "source": "render",
    "cells": [
@@ -1103,8 +1507,8 @@
   },
   "mire_reed_gap": {
    "at": [
-    6,
-    10
+    7,
+    16
    ],
    "source": "render",
    "cells": [
@@ -1119,8 +1523,8 @@
   },
   "mist_bank": {
    "at": [
-    8,
-    10
+    9,
+    16
    ],
    "source": "render",
    "cells": [
@@ -1135,8 +1539,8 @@
   },
   "ore_seam": {
    "at": [
-    10,
-    10
+    0,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1151,8 +1555,8 @@
   },
   "ossuary_pit": {
    "at": [
-    0,
-    12
+    2,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1167,8 +1571,8 @@
   },
   "petrified_heron": {
    "at": [
-    2,
-    12
+    4,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1183,8 +1587,8 @@
   },
   "petrified_man": {
    "at": [
-    3,
-    12
+    5,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1199,30 +1603,21 @@
   },
   "points_left": {
    "at": [
-    4,
-    12
+    6,
+    20
    ],
-   "source": "render",
+   "source": "code",
    "cells": [
     1,
     1
    ],
-   "sheet": "cs3-deepmine-pairs-fix2",
-   "box": 10,
-   "sha256": "7de3e6d1803342cf7dbeb97546e5949e313f4f2c269cb89ddbe885bcba68782e",
-   "kind": "floor",
-   "method": "majority x3.500",
-   "pair": "points_right",
-   "changed": 0.0308,
-   "shift": [
-    0,
-    0
-   ]
+   "from": "rail_ns",
+   "method": "gen/cs3_art_make.py: the curves north-west and north-east of rail_ns, the line not set without its rails' last 16 px at the stem (playtest fix 2026-12-09)"
   },
   "points_lever_left": {
    "at": [
-    5,
-    12
+    7,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1243,8 +1638,8 @@
   },
   "points_lever_right": {
    "at": [
-    6,
-    12
+    8,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1259,24 +1654,21 @@
   },
   "points_right": {
    "at": [
-    7,
-    12
+    9,
+    20
    ],
-   "source": "render",
+   "source": "code",
    "cells": [
     1,
     1
    ],
-   "sheet": "cs3-deepmine-pairs-fix2",
-   "box": 9,
-   "sha256": "7de3e6d1803342cf7dbeb97546e5949e313f4f2c269cb89ddbe885bcba68782e",
-   "kind": "floor",
-   "method": "majority x3.500"
+   "from": "rail_ns",
+   "method": "gen/cs3_art_make.py: the curves north-west and north-east of rail_ns, the line not set without its rails' last 16 px at the stem (playtest fix 2026-12-09)"
   },
   "pontoon_afloat": {
    "at": [
-    8,
-    12
+    10,
+    20
    ],
    "source": "render",
    "cells": [
@@ -1297,8 +1689,8 @@
   },
   "pontoon_grounded": {
    "at": [
-    10,
-    12
+    0,
+    22
    ],
    "source": "render",
    "cells": [
@@ -1313,8 +1705,8 @@
   },
   "powder_cache_full": {
    "at": [
-    0,
-    14
+    2,
+    22
    ],
    "source": "render",
    "cells": [
@@ -1329,8 +1721,8 @@
   },
   "powder_cache_taken": {
    "at": [
-    2,
-    14
+    4,
+    22
    ],
    "source": "render",
    "cells": [
@@ -1351,24 +1743,24 @@
   },
   "pump_wheel": {
    "at": [
-    4,
-    14
+    6,
+    22
    ],
    "source": "render",
    "cells": [
     2,
     2
    ],
-   "sheet": "cs3-earth-props",
-   "box": 5,
-   "sha256": "a7f3411d6b5445b3354e169b158c4029838396fbb8f13d3a26d4632baded5a2b",
+   "sheet": "fix1209-millrace",
+   "box": 1,
+   "sha256": "e784c39120b9937fd2c855a892cb2bdf0ca82cccc28ccb80056f11030efce410",
    "kind": "standing",
-   "method": "majority x3.500; 12 fringe px cleared"
+   "method": "majority x4.167; 12 fringe px cleared"
   },
   "rail_curve_ne": {
    "at": [
-    6,
-    14
+    8,
+    22
    ],
    "source": "code",
    "cells": [
@@ -1380,8 +1772,8 @@
   },
   "rail_curve_nw": {
    "at": [
-    7,
-    14
+    9,
+    22
    ],
    "source": "code",
    "cells": [
@@ -1393,8 +1785,8 @@
   },
   "rail_curve_se": {
    "at": [
-    8,
-    14
+    10,
+    22
    ],
    "source": "code",
    "cells": [
@@ -1406,8 +1798,8 @@
   },
   "rail_curve_sw": {
    "at": [
-    9,
-    14
+    11,
+    22
    ],
    "source": "code",
    "cells": [
@@ -1419,8 +1811,8 @@
   },
   "rail_ew": {
    "at": [
-    10,
-    14
+    0,
+    24
    ],
    "source": "render",
    "cells": [
@@ -1435,8 +1827,8 @@
   },
   "rail_ns": {
    "at": [
-    11,
-    14
+    1,
+    24
    ],
    "source": "render",
    "cells": [
@@ -1451,8 +1843,8 @@
   },
   "rail_signboard": {
    "at": [
-    0,
-    16
+    2,
+    24
    ],
    "source": "render",
    "cells": [
@@ -1467,8 +1859,8 @@
   },
   "reed_hummock": {
    "at": [
-    1,
-    16
+    3,
+    24
    ],
    "source": "render",
    "cells": [
@@ -1481,10 +1873,36 @@
    "kind": "standing",
    "method": "majority x3.167; 38 fringe px cleared"
   },
+  "ruin_hatch_a": {
+   "at": [
+    4,
+    24
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "melmond_ruin_a",
+   "method": "gen/cs3_art_make.py: the ruin's cell (2, 2) with cellar_hatch over it (CS-L116)"
+  },
+  "ruin_hatch_b": {
+   "at": [
+    5,
+    24
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "melmond_ruin_b",
+   "method": "gen/cs3_art_make.py: the ruin's cell (2, 2) with cellar_hatch over it (CS-L116)"
+  },
   "rune_bench": {
    "at": [
-    2,
-    16
+    6,
+    24
    ],
    "source": "render",
    "cells": [
@@ -1499,8 +1917,8 @@
   },
   "sexton_desk": {
    "at": [
-    4,
-    16
+    8,
+    24
    ],
    "source": "render",
    "cells": [
@@ -1515,8 +1933,8 @@
   },
   "slipway_steps": {
    "at": [
-    6,
-    16
+    10,
+    24
    ],
    "source": "render",
    "cells": [
@@ -1529,10 +1947,36 @@
    "kind": "floor",
    "method": "majority x3.500; 19 fringe px cleared"
   },
+  "slipway_steps_e": {
+   "at": [
+    11,
+    24
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "slipway_steps",
+   "method": "gen/cs3_art_make.py: slipway_steps turned a quarter (np.rot90: _e +1, _w -1; playtest fix 2026-12-09)"
+  },
+  "slipway_steps_w": {
+   "at": [
+    0,
+    26
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "slipway_steps",
+   "method": "gen/cs3_art_make.py: slipway_steps turned a quarter (np.rot90: _e +1, _w -1; playtest fix 2026-12-09)"
+  },
   "spillway_chute": {
    "at": [
-    7,
-    16
+    1,
+    26
    ],
    "source": "render",
    "cells": [
@@ -1545,10 +1989,26 @@
    "kind": "floor",
    "method": "majority x3.500; 10 fringe px cleared"
   },
+  "spillway_drain": {
+   "at": [
+    2,
+    26
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "fix1209-millrace",
+   "box": 4,
+   "sha256": "e784c39120b9937fd2c855a892cb2bdf0ca82cccc28ccb80056f11030efce410",
+   "kind": "floor",
+   "method": "majority x4.167; 3 fringe px cleared"
+  },
   "spillway_foot": {
    "at": [
-    8,
-    16
+    3,
+    26
    ],
    "source": "render",
    "cells": [
@@ -1561,10 +2021,42 @@
    "kind": "floor",
    "method": "majority x3.500; 1 fringe px cleared"
   },
+  "spillway_outfall": {
+   "at": [
+    5,
+    26
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "fix1209-millrace",
+   "box": 2,
+   "sha256": "e784c39120b9937fd2c855a892cb2bdf0ca82cccc28ccb80056f11030efce410",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "splash_pool": {
+   "at": [
+    7,
+    26
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "fix1209-millrace",
+   "box": 3,
+   "sha256": "e784c39120b9937fd2c855a892cb2bdf0ca82cccc28ccb80056f11030efce410",
+   "kind": "lying",
+   "method": "majority x4.167; 12 fringe px cleared"
+  },
   "sunken_barge": {
    "at": [
-    10,
-    16
+    9,
+    26
    ],
    "source": "render",
    "cells": [
@@ -1580,7 +2072,7 @@
   "sunning_stone": {
    "at": [
     0,
-    18
+    28
    ],
    "source": "render",
    "cells": [
@@ -1596,7 +2088,7 @@
   "temple_stair_down": {
    "at": [
     2,
-    18
+    28
    ],
    "source": "render",
    "cells": [
@@ -1612,7 +2104,7 @@
   "trapdoor_shut": {
    "at": [
     4,
-    18
+    28
    ],
    "source": "render",
    "cells": [
@@ -1628,7 +2120,7 @@
   "trestle_ew": {
    "at": [
     5,
-    18
+    28
    ],
    "source": "render",
    "cells": [
@@ -1644,7 +2136,7 @@
   "trestle_ns": {
    "at": [
     6,
-    18
+    28
    ],
    "source": "render",
    "cells": [
@@ -1657,10 +2149,48 @@
    "kind": "floor",
    "method": "majority x3.500"
   },
-  "warden_open": {
+  "warden_e_open": {
    "at": [
     7,
-    18
+    28
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "fix1209-mire",
+   "box": 4,
+   "sha256": "df7778dfad679fd46482e03e63bfc75f2777b0173a75705286759cac39637b9d",
+   "kind": "standing",
+   "method": "majority x4.167; 7 fringe px cleared",
+   "pair": "warden_e_shut",
+   "changed": 0.0104,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "warden_e_shut": {
+   "at": [
+    8,
+    28
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "fix1209-mire",
+   "box": 3,
+   "sha256": "df7778dfad679fd46482e03e63bfc75f2777b0173a75705286759cac39637b9d",
+   "kind": "standing",
+   "method": "majority x4.167; 7 fringe px cleared"
+  },
+  "warden_open": {
+   "at": [
+    9,
+    28
    ],
    "source": "render",
    "cells": [
@@ -1681,8 +2211,8 @@
   },
   "warden_shut": {
    "at": [
-    8,
-    18
+    10,
+    28
    ],
    "source": "render",
    "cells": [
@@ -1695,10 +2225,48 @@
    "kind": "standing",
    "method": "majority x3.167; 6 fringe px cleared"
   },
+  "warden_w_open": {
+   "at": [
+    11,
+    28
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "fix1209-mire",
+   "box": 2,
+   "sha256": "df7778dfad679fd46482e03e63bfc75f2777b0173a75705286759cac39637b9d",
+   "kind": "standing",
+   "method": "majority x4.167; 8 fringe px cleared",
+   "pair": "warden_w_shut",
+   "changed": 0.0085,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  "warden_w_shut": {
+   "at": [
+    0,
+    30
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "fix1209-mire",
+   "box": 1,
+   "sha256": "df7778dfad679fd46482e03e63bfc75f2777b0173a75705286759cac39637b9d",
+   "kind": "standing",
+   "method": "majority x4.167; 8 fringe px cleared"
+  },
   "warden_wall_open": {
    "at": [
-    9,
-    18
+    1,
+    30
    ],
    "source": "render",
    "cells": [
@@ -1719,8 +2287,8 @@
   },
   "warden_wall_shut": {
    "at": [
-    10,
-    18
+    2,
+    30
    ],
    "source": "render",
    "cells": [
@@ -1735,8 +2303,8 @@
   },
   "wine_rack": {
    "at": [
-    0,
-    20
+    3,
+    30
    ],
    "source": "render",
    "cells": [
@@ -1753,7 +2321,7 @@
  "materials": {
   "cs3t_mine_clay": [
    0,
-   1056,
+   1536,
    90,
    90
   ]
@@ -1761,5 +2329,5 @@
  "material_notes": {
   "cs3t_mine_clay": "the cut clay_sink (2x2) as a ground material for the Deepmine's sink (rails stand on it): its outer 3 px were a smeared band (edge rows repeated), so they are cropped and the tile's wrap seam repaired on x and y with cs2_tex_ops.repair_x (24 px zones, px copied, never mixed)"
  },
- "note": "CS-3 art pack (pass CS): 77 pieces from the user's ChatGPT renders, 8 made in code from them (gen/cs3_art_make.py)"
+ "note": "CS-3 art pack (pass CS): 97 pieces from the user's ChatGPT renders, 14 made in code from them (gen/cs3_art_make.py)"
 }

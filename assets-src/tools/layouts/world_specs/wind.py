@@ -29,8 +29,11 @@ from worldgen.bundle import (Barrier, ClimateHint, Continent, Hike, IsleField, L
 from worldgen.noise import fbm
 
 from .common import sites
+from .scale import at
 
 CX, CY = S.CORNELIA_NW
+WINDWORKS = (180, 8)                        # CS-7 (site 23): the derelict sky-dock's isle in the north sea
+NOCTURNE = (166, 12)                        # CS-7 (site 25): the moon castle's isle, north-west of the sky-dock
 
 
 def W(*pts: tuple[float, float]) -> tuple[tuple[float, float], ...]:
@@ -112,11 +115,14 @@ def spec() -> RegionSpec:
         sea_lines=[SeaLine(SUNDERING, 2.4), SeaLine(W(*TIP_STRAIT), 2.0)],
         sea_discs=[SeaDisc(W((178, 81))[0], 4.0)],         # the bight between the ring and Cardia (no land bridge)
         lakes=[Lake(W((215, 37))[0], 2.2, "Gaia's crater tarn")],
-        isles=[IsleField(W((238, 18))[0], 6, 3, 108)],
+        isles=[IsleField(W((238, 18))[0], 6, 3, 108),
+               IsleField(at(*WINDWORKS), 0.0, 1, 120, owner="wind"),     # CS-7: radius 2.55 by its seed
+               IsleField(at(*NOCTURNE), 0.0, 1, 131, owner="wind")],     # CS-7: radius 3.17 by its seed
         climate=[ClimateHint("arid", W(RING_C)[0], 22), ClimateHint("arid", W((185, 64))[0], 14),
                  ClimateHint("wet", W((221, 80))[0], 10),
                  # NW2-T (D-NW2-8): taiga over the east lobe and round Lufenia (Gaia keeps its meadow)
-                 ClimateHint("cold", W((228, 52))[0], 10), ClimateHint("cold", W((220, 80))[0], 8)],
+                 ClimateHint("cold", W((228, 52))[0], 10), ClimateHint("cold", W((220, 80))[0], 8),
+                 ClimateHint("warm", at(*WINDWORKS), 4), ClimateHint("warm", at(*NOCTURNE), 5)],   # CS-7: the isles' grass
         sites=sites("wind", nudges=NUDGES),
         towns=("wnd_gaia", "wnd_lufenia"),
         spots=[SpotDef("wnd_s_gaia", "wnd_gaia", (0, 0), "land"),

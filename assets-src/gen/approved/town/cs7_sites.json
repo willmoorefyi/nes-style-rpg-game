@@ -1,0 +1,1936 @@
+{
+ "kit": "town",
+ "sheet": "cs7_sites",
+ "backend": "user",
+ "tool": "assets-src/gen/cs7_art_cut.py",
+ "approved": "2026-12-10",
+ "source": "gen/user_art/cs7/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "cs7_airship_wreck_0_0",
+   "cs7_airship_wreck_0_1",
+   "cs7_airship_wreck_0_2",
+   "cs7_astrolabe_0_0",
+   "cs7_barrens_gate_0_0",
+   "cs7_barrens_gate_0_1",
+   "cs7_beam_ew_0_0",
+   "cs7_beam_ns_0_0",
+   "cs7_blood_throne_0_0",
+   "cs7_blood_throne_0_1",
+   "cs7_blueprint_table_0_0",
+   "cs7_blueprint_table_0_1"
+  ],
+  [
+   "cs7_airship_wreck_1_0",
+   "cs7_airship_wreck_1_1",
+   "cs7_airship_wreck_1_2",
+   "",
+   "cs7_barrens_gate_1_0",
+   "cs7_barrens_gate_1_1",
+   "",
+   "",
+   "cs7_blood_throne_1_0",
+   "cs7_blood_throne_1_1",
+   "",
+   ""
+  ],
+  [
+   "cs7_bone_heap_0_0",
+   "cs7_book_heap_0_0",
+   "cs7_bridge_ew_0_0",
+   "cs7_bridge_ns_0_0",
+   "cs7_bridge_pivot_0_0",
+   "cs7_broken_globe_0_0",
+   "cs7_burial_niche_0_0",
+   "cs7_cairn_mouth_e_0_0",
+   "cs7_cairn_mouth_e_0_1",
+   "cs7_cairn_mouth_n_0_0",
+   "cs7_cairn_mouth_n_0_1",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs7_burial_niche_1_0",
+   "cs7_cairn_mouth_e_1_0",
+   "cs7_cairn_mouth_e_1_1",
+   "cs7_cairn_mouth_n_1_0",
+   "cs7_cairn_mouth_n_1_1",
+   ""
+  ],
+  [
+   "cs7_cairn_mouth_s_0_0",
+   "cs7_cairn_mouth_s_0_1",
+   "cs7_cairn_mouth_w_0_0",
+   "cs7_cairn_mouth_w_0_1",
+   "cs7_candelabra_0_0",
+   "cs7_capstone_open_0_0",
+   "cs7_capstone_open_0_1",
+   "cs7_capstone_shut_0_0",
+   "cs7_capstone_shut_0_1",
+   "cs7_cargo_crates_0_0",
+   "cs7_coffin_0_0",
+   "cs7_crevasse_0_0"
+  ],
+  [
+   "cs7_cairn_mouth_s_1_0",
+   "cs7_cairn_mouth_s_1_1",
+   "cs7_cairn_mouth_w_1_0",
+   "cs7_cairn_mouth_w_1_1",
+   "cs7_candelabra_1_0",
+   "cs7_capstone_open_1_0",
+   "cs7_capstone_open_1_1",
+   "cs7_capstone_shut_1_0",
+   "cs7_capstone_shut_1_1",
+   "",
+   "cs7_coffin_1_0",
+   "cs7_crevasse_1_0"
+  ],
+  [
+   "cs7_crevasse_rope_0_0",
+   "cs7_effigy_bier_0_0",
+   "cs7_eye_well_0_0",
+   "cs7_eye_well_0_1",
+   "cs7_fallen_chandelier_0_0",
+   "cs7_fallen_chandelier_0_1",
+   "cs7_frozen_mammoth_0_0",
+   "cs7_frozen_mammoth_0_1",
+   "cs7_gear_wall_0_0",
+   "cs7_gear_wall_0_1",
+   "cs7_golem_cradle_0_0",
+   "cs7_golem_cradle_0_1"
+  ],
+  [
+   "cs7_crevasse_rope_1_0",
+   "cs7_effigy_bier_1_0",
+   "cs7_eye_well_1_0",
+   "cs7_eye_well_1_1",
+   "cs7_fallen_chandelier_1_0",
+   "cs7_fallen_chandelier_1_1",
+   "cs7_frozen_mammoth_1_0",
+   "cs7_frozen_mammoth_1_1",
+   "cs7_gear_wall_1_0",
+   "cs7_gear_wall_1_1",
+   "cs7_golem_cradle_1_0",
+   "cs7_golem_cradle_1_1"
+  ],
+  [
+   "cs7_grave_goods_0_0",
+   "cs7_grave_goods_0_1",
+   "cs7_grave_slab_0_0",
+   "cs7_hide_tent_0_0",
+   "cs7_hide_tent_0_1",
+   "cs7_ice_column_0_0",
+   "cs7_ice_ladder_0_0",
+   "cs7_knight_armour_0_0",
+   "cs7_lens_case_0_0",
+   "cs7_mammoth_skull_0_0",
+   "cs7_mammoth_skull_0_1",
+   "cs7_mirror_0_0"
+  ],
+  [
+   "",
+   "",
+   "cs7_grave_slab_1_0",
+   "cs7_hide_tent_1_0",
+   "cs7_hide_tent_1_1",
+   "cs7_ice_column_1_0",
+   "cs7_ice_ladder_1_0",
+   "cs7_knight_armour_1_0",
+   "",
+   "",
+   "",
+   "cs7_mirror_1_0"
+  ],
+  [
+   "cs7_mirror_on_0_0",
+   "cs7_moon_door_0_0",
+   "cs7_moon_door_half_0_0",
+   "cs7_moon_door_lit_0_0",
+   "cs7_moon_window_0_0",
+   "cs7_mooring_winch_0_0",
+   "cs7_nocturne_0_0",
+   "cs7_nocturne_0_1",
+   "cs7_nocturne_0_2",
+   "cs7_orrery_0_0",
+   "cs7_orrery_0_1",
+   "cs7_peat_cairn_0_0"
+  ],
+  [
+   "cs7_mirror_on_1_0",
+   "cs7_moon_door_1_0",
+   "cs7_moon_door_half_1_0",
+   "cs7_moon_door_lit_1_0",
+   "cs7_moon_window_1_0",
+   "cs7_mooring_winch_1_0",
+   "cs7_nocturne_1_0",
+   "cs7_nocturne_1_1",
+   "cs7_nocturne_1_2",
+   "cs7_orrery_1_0",
+   "cs7_orrery_1_1",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs7_nocturne_2_0",
+   "cs7_nocturne_2_1",
+   "cs7_nocturne_2_2",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs7_pipe_organ_0_0",
+   "cs7_pipe_organ_0_1",
+   "cs7_plate_crown_0_0",
+   "cs7_plate_crown_lit_0_0",
+   "cs7_plate_lantern_0_0",
+   "cs7_plate_lantern_lit_0_0",
+   "cs7_plate_serpent_0_0",
+   "cs7_plate_wheel_0_0",
+   "cs7_plate_wheel_lit_0_0",
+   "cs7_portrait_0_0",
+   "cs7_root_curtain_0_0",
+   "cs7_rope_coil_0_0"
+  ],
+  [
+   "cs7_pipe_organ_1_0",
+   "cs7_pipe_organ_1_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "cs7_portrait_1_0",
+   "cs7_root_curtain_1_0",
+   ""
+  ],
+  [
+   "cs7_rose_altar_0_0",
+   "cs7_rose_altar_0_1",
+   "cs7_rune_light_0_0",
+   "cs7_scroll_shelf_0_0",
+   "cs7_signal_lamp_0_0",
+   "cs7_slab_shut_0_0",
+   "cs7_standing_stone_0_0",
+   "cs7_star_brazier_0_0",
+   "cs7_star_chart_0_0",
+   "cs7_star_chart_0_1",
+   "cs7_star_lens_0_0",
+   "cs7_star_lens_lit_0_0"
+  ],
+  [
+   "",
+   "",
+   "",
+   "cs7_scroll_shelf_1_0",
+   "cs7_signal_lamp_1_0",
+   "cs7_slab_shut_1_0",
+   "cs7_standing_stone_1_0",
+   "cs7_star_brazier_1_0",
+   "cs7_star_chart_1_0",
+   "cs7_star_chart_1_1",
+   "cs7_star_lens_1_0",
+   "cs7_star_lens_lit_1_0"
+  ],
+  [
+   "cs7_steam_pipe_0_0",
+   "cs7_stele_0_0",
+   "cs7_telescope_0_0",
+   "cs7_thane_throne_0_0",
+   "cs7_thane_throne_0_1",
+   "cs7_thin_ice_0_0",
+   "cs7_thin_ice_cracked_0_0",
+   "cs7_tool_rack_0_0",
+   "cs7_torn_banner_0_0",
+   "cs7_turbine_0_0",
+   "cs7_turbine_0_1",
+   "cs7_turbine_lever_0_0"
+  ],
+  [
+   "cs7_steam_pipe_1_0",
+   "cs7_stele_1_0",
+   "cs7_telescope_1_0",
+   "cs7_thane_throne_1_0",
+   "cs7_thane_throne_1_1",
+   "",
+   "",
+   "cs7_tool_rack_1_0",
+   "cs7_torn_banner_1_0",
+   "cs7_turbine_1_0",
+   "cs7_turbine_1_1",
+   "cs7_turbine_lever_1_0"
+  ],
+  [
+   "cs7_turbine_lever_on_0_0",
+   "cs7_turbine_on_0_0",
+   "cs7_turbine_on_0_1",
+   "cs7_tusk_throne_0_0",
+   "cs7_tusk_throne_0_1",
+   "cs7_urn_heap_0_0",
+   "cs7_vault_seal_0_0",
+   "cs7_vault_seal_0_1",
+   "cs7_vault_stair_0_0",
+   "cs7_vault_stair_0_1",
+   "cs7_ward_lamp_0_0",
+   "cs7_ward_lamp_lit_0_0"
+  ],
+  [
+   "cs7_turbine_lever_on_1_0",
+   "cs7_turbine_on_1_0",
+   "cs7_turbine_on_1_1",
+   "cs7_tusk_throne_1_0",
+   "cs7_tusk_throne_1_1",
+   "",
+   "cs7_vault_seal_1_0",
+   "cs7_vault_seal_1_1",
+   "cs7_vault_stair_1_0",
+   "cs7_vault_stair_1_1",
+   "cs7_ward_lamp_1_0",
+   "cs7_ward_lamp_lit_1_0"
+  ],
+  [
+   "cs7_ward_lever_0_0",
+   "cs7_ward_lever_on_0_0",
+   "cs7_ward_sigil_0_0",
+   "cs7_wind_sock_0_0",
+   "cs7_windworks_0_0",
+   "cs7_windworks_0_1",
+   "cs7_windworks_0_2",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs7_ward_lever_1_0",
+   "cs7_ward_lever_on_1_0",
+   "cs7_ward_sigil_1_0",
+   "cs7_wind_sock_1_0",
+   "cs7_windworks_1_0",
+   "cs7_windworks_1_1",
+   "cs7_windworks_1_2",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "cs7_windworks_2_0",
+   "cs7_windworks_2_1",
+   "cs7_windworks_2_2",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "airship_wreck": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 4,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "lying",
+   "method": "majority x3.667; 67 fringe px cleared"
+  },
+  "astrolabe": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 9,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "standing",
+   "method": "majority x3.833; 28 fringe px cleared"
+  },
+  "barrens_gate": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-icons",
+   "box": 5,
+   "sha256": "de88b0da08f29ff6b3cbf3dedc085e0b7301fb17b767f620aa9c753cf7c9a5fe",
+   "kind": "icon",
+   "method": "majority x4.167; 50 fringe px cleared"
+  },
+  "beam_ew": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 7,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "overlay",
+   "method": "majority x4.167"
+  },
+  "beam_ns": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 8,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "overlay",
+   "method": "majority x4.167"
+  },
+  "blood_throne": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 6,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "standing",
+   "method": "majority x3.667; 25 fringe px cleared"
+  },
+  "blueprint_table": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 10,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "standing",
+   "method": "majority x3.667; 30 fringe px cleared"
+  },
+  "bone_heap": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 8,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "lying",
+   "method": "majority x4.167; 2 fringe px cleared"
+  },
+  "book_heap": {
+   "at": [
+    1,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 10,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "lying",
+   "method": "majority x3.667; 9 fringe px cleared"
+  },
+  "bridge_ew": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-wind-pairs",
+   "box": 6,
+   "sha256": "b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "bridge_ns": {
+   "at": [
+    3,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-wind-pairs",
+   "box": 7,
+   "sha256": "b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "bridge_pivot": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-wind-pairs",
+   "box": 8,
+   "sha256": "b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "broken_globe": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 10,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "lying",
+   "method": "majority x3.833; 13 fringe px cleared"
+  },
+  "burial_niche": {
+   "at": [
+    6,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 1,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "cairn_mouth_e": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-icons",
+   "box": 2,
+   "sha256": "de88b0da08f29ff6b3cbf3dedc085e0b7301fb17b767f620aa9c753cf7c9a5fe",
+   "kind": "icon",
+   "method": "majority x4.167; 109 fringe px cleared"
+  },
+  "cairn_mouth_n": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-icons",
+   "box": 1,
+   "sha256": "de88b0da08f29ff6b3cbf3dedc085e0b7301fb17b767f620aa9c753cf7c9a5fe",
+   "kind": "icon",
+   "method": "majority x4.167; 141 fringe px cleared"
+  },
+  "cairn_mouth_s": {
+   "at": [
+    0,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-icons",
+   "box": 3,
+   "sha256": "de88b0da08f29ff6b3cbf3dedc085e0b7301fb17b767f620aa9c753cf7c9a5fe",
+   "kind": "icon",
+   "method": "majority x4.167; 92 fringe px cleared"
+  },
+  "cairn_mouth_w": {
+   "at": [
+    2,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-icons",
+   "box": 4,
+   "sha256": "de88b0da08f29ff6b3cbf3dedc085e0b7301fb17b767f620aa9c753cf7c9a5fe",
+   "kind": "icon",
+   "method": "majority x4.167; 111 fringe px cleared"
+  },
+  "candelabra": {
+   "at": [
+    4,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 2,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "standing",
+   "method": "majority x3.667; 30 fringe px cleared"
+  },
+  "capstone_open": {
+   "at": [
+    5,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-cairn-pairs",
+   "box": 6,
+   "sha256": "db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71",
+   "kind": "lying",
+   "method": "majority x4.167; 7 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "capstone_shut",
+   "changed": 0.8172,
+   "shift": [
+    -1,
+    -4
+   ],
+   "drift_reset": 0
+  },
+  "capstone_shut": {
+   "at": [
+    7,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-cairn-pairs",
+   "box": 5,
+   "sha256": "db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71",
+   "kind": "lying",
+   "method": "majority x4.167; 29 fringe px cleared"
+  },
+  "cargo_crates": {
+   "at": [
+    9,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 8,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "standing",
+   "method": "majority x3.667; 14 fringe px cleared"
+  },
+  "coffin": {
+   "at": [
+    10,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 1,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "lying",
+   "method": "majority x3.667; 7 fringe px cleared"
+  },
+  "crevasse": {
+   "at": [
+    11,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-tusk",
+   "box": 1,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "standing",
+   "method": "majority x3.833; 8 fringe px cleared"
+  },
+  "crevasse_rope": {
+   "at": [
+    0,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-tusk",
+   "box": 2,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "standing",
+   "method": "majority x3.833; 5 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "crevasse",
+   "changed": 0.3302,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "effigy_bier": {
+   "at": [
+    1,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 4,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "lying",
+   "method": "majority x4.167; 1 fringe px cleared"
+  },
+  "eye_well": {
+   "at": [
+    2,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 6,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "lying",
+   "method": "majority x3.833; the baked floor cleared outside a disc of r 34.5 (4290 px, CS-L142)"
+  },
+  "fallen_chandelier": {
+   "at": [
+    4,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 5,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "lying",
+   "method": "majority x3.667; 31 fringe px cleared"
+  },
+  "frozen_mammoth": {
+   "at": [
+    6,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-tusk",
+   "box": 4,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "lying",
+   "method": "majority x3.833; 11 fringe px cleared"
+  },
+  "gear_wall": {
+   "at": [
+    8,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-wind-pairs",
+   "box": 5,
+   "sha256": "b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "golem_cradle": {
+   "at": [
+    10,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 5,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "standing",
+   "method": "majority x3.667; 56 fringe px cleared"
+  },
+  "grave_goods": {
+   "at": [
+    0,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 9,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "standing",
+   "method": "majority x4.167; 17 fringe px cleared"
+  },
+  "grave_slab": {
+   "at": [
+    2,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 2,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "lying",
+   "method": "majority x4.167; 2 fringe px cleared"
+  },
+  "hide_tent": {
+   "at": [
+    3,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-tusk",
+   "box": 5,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "standing",
+   "method": "majority x3.833; 16 fringe px cleared"
+  },
+  "ice_column": {
+   "at": [
+    5,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-tusk",
+   "box": 7,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "standing",
+   "method": "majority x3.833; 16 fringe px cleared"
+  },
+  "ice_ladder": {
+   "at": [
+    6,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-tusk",
+   "box": 3,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "wall",
+   "method": "majority x3.833; 4 fringe px cleared"
+  },
+  "knight_armour": {
+   "at": [
+    7,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 7,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "standing",
+   "method": "majority x3.667; 16 fringe px cleared"
+  },
+  "lens_case": {
+   "at": [
+    8,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 8,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "standing",
+   "method": "majority x3.833; 14 fringe px cleared"
+  },
+  "mammoth_skull": {
+   "at": [
+    9,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs7-tusk",
+   "box": 10,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "lying",
+   "method": "majority x3.833; 29 fringe px cleared"
+  },
+  "mirror": {
+   "at": [
+    11,
+    8
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 1,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "standing",
+   "method": "majority x4.167; 21 fringe px cleared"
+  },
+  "mirror_on": {
+   "at": [
+    0,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 2,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "standing",
+   "method": "majority x4.167; 8 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "mirror",
+   "changed": 0.6946,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "moon_door": {
+   "at": [
+    1,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 4,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "moon_door_half": {
+   "at": [
+    2,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 5,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "wall",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "moon_door",
+   "changed": 0.0048,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "moon_door_lit": {
+   "at": [
+    3,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 6,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "wall",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "moon_door",
+   "changed": 0.0317,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "moon_window": {
+   "at": [
+    4,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 3,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "mooring_winch": {
+   "at": [
+    5,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 1,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "standing",
+   "method": "majority x3.667; 4 fringe px cleared"
+  },
+  "nocturne": {
+   "at": [
+    6,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    3
+   ],
+   "sheet": "cs7-icons-b",
+   "box": 2,
+   "sha256": "4a3b1d2c3c9a2bb83c804194384cc7a95575062269af53891e94bb2dd6b75b4f",
+   "kind": "icon",
+   "method": "majority x4.167; 36 fringe px cleared"
+  },
+  "orrery": {
+   "at": [
+    9,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 1,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "standing",
+   "method": "majority x3.833; 97 fringe px cleared"
+  },
+  "peat_cairn": {
+   "at": [
+    11,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 10,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "standing",
+   "method": "majority x4.167; 27 fringe px cleared"
+  },
+  "pipe_organ": {
+   "at": [
+    0,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 8,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "wall",
+   "method": "majority x3.667"
+  },
+  "plate_crown": {
+   "at": [
+    2,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 8,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "plate_crown_lit": {
+   "at": [
+    3,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 9,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "floor",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "plate_crown",
+   "changed": 0.1107,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "plate_lantern": {
+   "at": [
+    4,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 4,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "plate_lantern_lit": {
+   "at": [
+    5,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 5,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "floor",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "plate_lantern",
+   "changed": 0.1233,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "plate_serpent": {
+   "at": [
+    6,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 10,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "plate_wheel": {
+   "at": [
+    7,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 6,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "plate_wheel_lit": {
+   "at": [
+    8,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 7,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "floor",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "plate_wheel",
+   "changed": 0.1675,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "portrait": {
+   "at": [
+    9,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 3,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "wall",
+   "method": "majority x3.667; 5 fringe px cleared"
+  },
+  "root_curtain": {
+   "at": [
+    10,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 6,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "rope_coil": {
+   "at": [
+    11,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 9,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "lying",
+   "method": "majority x3.667; 10 fringe px cleared"
+  },
+  "rose_altar": {
+   "at": [
+    0,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 9,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "standing",
+   "method": "majority x3.667; 10 fringe px cleared"
+  },
+  "rune_light": {
+   "at": [
+    2,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-noct-pairs",
+   "box": 9,
+   "sha256": "66cad40c8c2b00229eef97fd58c78ba1500f2437d84192afdce2e1d48340c8f8",
+   "kind": "overlay",
+   "method": "majority x4.167"
+  },
+  "scroll_shelf": {
+   "at": [
+    3,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 5,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "wall",
+   "method": "majority x3.833"
+  },
+  "signal_lamp": {
+   "at": [
+    4,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 2,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "standing",
+   "method": "majority x3.667; 45 fringe px cleared"
+  },
+  "slab_shut": {
+   "at": [
+    5,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-pairs",
+   "box": 7,
+   "sha256": "db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "standing_stone": {
+   "at": [
+    6,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 3,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "standing",
+   "method": "majority x4.167; 9 fringe px cleared"
+  },
+  "star_brazier": {
+   "at": [
+    7,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 7,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "standing",
+   "method": "majority x3.833; 28 fringe px cleared"
+  },
+  "star_chart": {
+   "at": [
+    8,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 2,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "wall",
+   "method": "majority x3.833"
+  },
+  "star_lens": {
+   "at": [
+    10,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 1,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "standing",
+   "method": "majority x4.167; 37 fringe px cleared"
+  },
+  "star_lens_lit": {
+   "at": [
+    11,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 2,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "standing",
+   "method": "majority x4.167; 60 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "star_lens",
+   "changed": 0.3412,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "steam_pipe": {
+   "at": [
+    0,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 3,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "wall",
+   "method": "majority x3.667"
+  },
+  "stele": {
+   "at": [
+    1,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 3,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "standing",
+   "method": "majority x3.833; 10 fringe px cleared"
+  },
+  "telescope": {
+   "at": [
+    2,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-vault-props",
+   "box": 4,
+   "sha256": "9225c9a0d032d9c154481617921612b184d0fca78da7bebdc366c267579ad09d",
+   "kind": "standing",
+   "method": "majority x3.833; 37 fringe px cleared"
+  },
+  "thane_throne": {
+   "at": [
+    3,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 5,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "standing",
+   "method": "majority x4.167; 18 fringe px cleared"
+  },
+  "thin_ice": {
+   "at": [
+    5,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-tusk",
+   "box": 8,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "floor",
+   "method": "majority x3.833"
+  },
+  "thin_ice_cracked": {
+   "at": [
+    6,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-tusk",
+   "box": 9,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "floor",
+   "method": "majority x3.833; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "thin_ice",
+   "changed": 0.112,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 8
+  },
+  "tool_rack": {
+   "at": [
+    7,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 6,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "wall",
+   "method": "majority x3.667"
+  },
+  "torn_banner": {
+   "at": [
+    8,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-noct-props",
+   "box": 4,
+   "sha256": "eefc9d3a1a6d41638a79e9a987f996c1e9b09690ca5d9bfdc9f43571b639551b",
+   "kind": "wall",
+   "method": "majority x3.667; 5 fringe px cleared"
+  },
+  "turbine": {
+   "at": [
+    9,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-wind-pairs",
+   "box": 3,
+   "sha256": "b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "turbine_lever": {
+   "at": [
+    11,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-wind-pairs",
+   "box": 1,
+   "sha256": "b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7",
+   "kind": "standing",
+   "method": "majority x4.167; 13 fringe px cleared"
+  },
+  "turbine_lever_on": {
+   "at": [
+    0,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-wind-pairs",
+   "box": 2,
+   "sha256": "b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7",
+   "kind": "standing",
+   "method": "majority x4.167 shifted into the box; 14 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "turbine_lever",
+   "changed": 0.7474,
+   "shift": [
+    4,
+    1
+   ],
+   "drift_reset": 0
+  },
+  "turbine_on": {
+   "at": [
+    1,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-wind-pairs",
+   "box": 4,
+   "sha256": "b49639d86bab2ae6da28b271c5948b947b05635206aa5822e4a6c24747689cc7",
+   "kind": "wall",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "turbine",
+   "changed": 0.3484,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "tusk_throne": {
+   "at": [
+    3,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-tusk",
+   "box": 6,
+   "sha256": "e46fd179d6983c9970c5ad4f24948019ca49d04bbcec19c55c1039844eff498f",
+   "kind": "standing",
+   "method": "majority x3.833; 60 fringe px cleared"
+  },
+  "urn_heap": {
+   "at": [
+    5,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs7-cairn-props",
+   "box": 7,
+   "sha256": "ba699ea2c759d4760767344c60a400016ec4424e8cd09c8a9baf3349e72d3cbd",
+   "kind": "standing",
+   "method": "majority x4.167; 13 fringe px cleared"
+  },
+  "vault_seal": {
+   "at": [
+    6,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-vault-pairs",
+   "box": 3,
+   "sha256": "4b9d7d6fae2b06131f31694f02ce06c3de0db938b8c4e8cdb0529f17e44aa032",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "vault_stair": {
+   "at": [
+    8,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cs7-icons",
+   "box": 6,
+   "sha256": "de88b0da08f29ff6b3cbf3dedc085e0b7301fb17b767f620aa9c753cf7c9a5fe",
+   "kind": "standing",
+   "method": "majority x4.177; 33 fringe px cleared"
+  },
+  "ward_lamp": {
+   "at": [
+    10,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-pairs",
+   "box": 3,
+   "sha256": "db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71",
+   "kind": "standing",
+   "method": "majority x4.167; 5 fringe px cleared"
+  },
+  "ward_lamp_lit": {
+   "at": [
+    11,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-pairs",
+   "box": 4,
+   "sha256": "db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71",
+   "kind": "standing",
+   "method": "majority x4.167; 7 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "ward_lamp",
+   "changed": 0.1485,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "ward_lever": {
+   "at": [
+    0,
+    21
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-pairs",
+   "box": 1,
+   "sha256": "db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71",
+   "kind": "standing",
+   "method": "majority x4.167; 6 fringe px cleared"
+  },
+  "ward_lever_on": {
+   "at": [
+    1,
+    21
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-pairs",
+   "box": 2,
+   "sha256": "db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71",
+   "kind": "standing",
+   "method": "majority x4.167; 2 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "ward_lever",
+   "changed": 0.2752,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "ward_sigil": {
+   "at": [
+    2,
+    21
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-cairn-pairs",
+   "box": 8,
+   "sha256": "db36a89853220ee657eee3f634cd41a97d460f20d37240b300cc5a54af29ab71",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "wind_sock": {
+   "at": [
+    3,
+    21
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs7-wind-props",
+   "box": 7,
+   "sha256": "98ff60b8885b5583775fc536fc36b9274f2caefbdc07368bfdb06a575f82e686",
+   "kind": "standing",
+   "method": "majority x3.667; 15 fringe px cleared"
+  },
+  "windworks": {
+   "at": [
+    4,
+    21
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    3
+   ],
+   "sheet": "cs7-icons-b",
+   "box": 1,
+   "sha256": "4a3b1d2c3c9a2bb83c804194384cc7a95575062269af53891e94bb2dd6b75b4f",
+   "kind": "icon",
+   "method": "majority x4.167; 92 fringe px cleared"
+  }
+ },
+ "note": "CS-7 art pack (pass CS, the WIND sites): 93 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-10 ruling)"
+}
