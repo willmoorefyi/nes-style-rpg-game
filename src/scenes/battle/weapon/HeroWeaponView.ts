@@ -10,7 +10,8 @@ import type { ItemData } from '../../../types/index.js';
 import type { HeroSheetFrames } from '../../../rendering/heroSheet.js';
 import { WEAPON_SCALE, type WeaponArt } from '../../../rendering/WeaponArt.js';
 import { stoneTextures } from '../fx/stoneTextures.js';
-import { placeWeapon, placeholderBar, unionBox, type Box, type Grip, type Placement } from './gripPlacement.js';
+import { namedFrame, placeNamed, placeWeapon, placeholderBar, unionBox, WHIRL_STEP, type Box, type Grip, type Placement } from './gripPlacement.js';
+import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
 
 export class HeroWeaponView {
   readonly weapon = new Sprite(Texture.EMPTY);
@@ -20,6 +21,8 @@ export class HeroWeaponView {
   private barOn = false;
   private fistOn = false;
   private item: ItemData | null = null;
+  /** A named-frame weapon (the nunchaku) on `flail_whirl`: its frames alternate while the key holds. */
+  private whirl: { g: Grip; wf: WeaponFrames; stone: boolean; tick: number } | null = null;
 
   constructor(private body: Sprite, private readonly hero: HeroSheetFrames, private readonly art: WeaponArt) {
     for (const s of [this.weapon, this.fist, this.bar]) {
@@ -42,11 +45,9 @@ export class HeroWeaponView {
   show(name: string, stone: boolean): void {
     const g: Grip | undefined = this.hero.grips[name];
     const wf = this.item && g ? this.art.frames(this.item) : null;
-    this.placed = wf && g ? placeWeapon(g, wf.frames, WEAPON_SCALE) : null;
+    this.whirl = wf?.named && g && name === 'flail_whirl' ? { g, wf, stone, tick: 0 } : null;
+    this.placed = wf && g ? this.placeAt(name, g, wf, stone, 0) : null;
     this.weapon.visible = !!this.placed;
-    if (this.placed && wf) {
-      this.weapon.texture = (stone ? wf.stone : wf.textures)[this.placed.index];
-    }
     const fistTex = this.placed && g?.z === 'front' ? this.hero.fists[this.hero.poses.indexOf(name)] : null;
     this.fistOn = !!fistTex;
     this.fist.visible = this.fistOn;
@@ -60,11 +61,38 @@ export class HeroWeaponView {
     this.order(g?.z ?? 'back');
   }
 
+  /** Place (and texture) the weapon at frame `name`: a named frame for a drawn-frame weapon, else its angle. */
+  private placeAt(name: string, g: Grip, wf: WeaponFrames, stone: boolean, tick: number): Placement | null {
+    if (wf.named) {
+      const k = namedFrame(name, tick);
+      const f = wf.named.frames[k];
+      if (!f) return null;
+      this.weapon.texture = (stone ? wf.named.stone : wf.named.textures)[k];
+      return placeNamed(g, f, WEAPON_SCALE);
+    }
+    const p = placeWeapon(g, wf.frames, WEAPON_SCALE);
+    if (p) this.weapon.texture = (stone ? wf.stone : wf.textures)[p.index];
+    return p;
+  }
+
   /** The weapon's box at frame `name` (the contact frame for the lunge's reach), local px; null without one. */
   boxAt(name: string): Box | null {
     const g = this.hero.grips[name];
     const wf = this.item && g ? this.art.frames(this.item) : null;
-    return wf && g ? placeWeapon(g, wf.frames, WEAPON_SCALE)?.box ?? null : null;
+    if (!wf || !g) return null;
+    if (wf.named) {
+      const f = wf.named.frames[namedFrame(name)];
+      return f ? placeNamed(g, f, WEAPON_SCALE).box : null;
+    }
+    return placeWeapon(g, wf.frames, WEAPON_SCALE)?.box ?? null;
+  }
+
+  /** The whirl's next render frame: every WHIRL_STEP frames the other whirl frame. */
+  private spin(): void {
+    const w = this.whirl;
+    if (!w) return;
+    w.tick += 1;
+    if (w.tick % WHIRL_STEP === 0) this.placed = this.placeAt('flail_whirl', w.g, w.wf, w.stone, w.tick);
   }
 
   /** The weapon's box in the body's local px (null: no weapon shown). */
@@ -93,6 +121,7 @@ export class HeroWeaponView {
   /** Copy the body's transform and look; the weapon's local origin sits at the body's local point of its placement. */
   private follow(s: Sprite | Graphics): void {
     const b = this.body;
+    if (s === this.weapon) this.spin();
     const on = s === this.weapon ? !!this.placed : s === this.fist ? this.fistOn : this.barOn;
     s.visible = on && b.visible && !!b.parent;
     s.alpha = b.alpha;

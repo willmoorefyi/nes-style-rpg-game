@@ -41,6 +41,30 @@ export function placeWeapon(g: Grip, frames: readonly WeaponFrame[], scale: numb
   return { index, x, y, z: g.z, box: { x, y, width: w * scale, height: h * scale } };
 }
 
+/** Plan 2.5: the nunchaku's drawn frames, placed at the grip by name, never rotated. */
+export const NUNCHAKU_FRAMES = ['rest', 'wind', 'whirl_a', 'whirl_b', 'snap'] as const;
+export type NamedFrame = typeof NUNCHAKU_FRAMES[number];
+/** The whirl alternates its two frames this often (render frames). */
+export const WHIRL_STEP = 3;
+
+/** The named weapon frame hero frame `name` shows, `tick` render frames into it. */
+export function namedFrame(name: string, tick = 0): NamedFrame {
+  switch (name) {
+    case 'flail_wind': return 'wind';                 // flail_b1 leaves READY: it shows rest (P2 review)
+    case 'flail_whirl': return Math.floor(tick / WHIRL_STEP) % 2 ? 'whirl_b' : 'whirl_a';
+    case 'flail_snap': case 'flail_b2': case 'flail_b3': return 'snap';
+    default: return 'rest';
+  }
+}
+
+/** A named frame at the grip (no angle: `index` is -1). */
+export function placeNamed(g: Grip, f: WeaponFrame, scale: number): Placement {
+  const [, , w, h, gx, gy] = f;
+  const x = (g.x - gx) * scale;
+  const y = (g.y - gy) * scale;
+  return { index: -1, x, y, z: g.z, box: { x, y, width: w * scale, height: h * scale } };
+}
+
 /** The union of two boxes. */
 export function unionBox(a: Box, b: Box): Box {
   const x = Math.min(a.x, b.x);

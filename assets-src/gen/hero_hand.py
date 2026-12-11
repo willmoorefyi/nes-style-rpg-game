@@ -177,24 +177,26 @@ def _tip_y(gy: float, ang: float, length: float) -> float:
     return gy - math.sin(math.radians(ang)) * length
 
 
-def solve(h: dict, prior: float, align: str = "perp", tilt: float = TILT, floor: tuple[float, float] | None = None
-          ) -> tuple[float, float]:
+def solve(h: dict, prior: float, align: str = "perp", tilt: float = TILT, floor: tuple[float, float] | None = None,
+          length: float | None = None) -> tuple[float, float]:
     """(blade angle, its offset from the hand's axis) for hand `h` and the brief's `prior`. With `floor` = (grip y,
     lowest allowed row) the blade leans up to FLOOR_TILT off the hand's axis to keep a FLOOR_L blade above the floor
     (the nearest lean that does; the other end of the axis if neither does), never through it."""
+    L = FLOOR_L if length is None else length
     ang, off = _solve(h, prior, align, tilt)
-    if floor is None or _tip_y(floor[0], ang, FLOOR_L) <= floor[1]:
+    if floor is None or _tip_y(floor[0], ang, L) <= floor[1]:
         return ang, off             # (no hand axis: the brief's angle is the axis the floor rule leans from)
     axis = (ang - off) % 360.0
     for end in (axis, (axis + 180.0) % 360.0):
         leans = sorted(range(-int(FLOOR_TILT), int(FLOOR_TILT) + 1), key=lambda d: (abs(d - off), d))
         for d in leans:
-            if _tip_y(floor[0], end + d, FLOOR_L) <= floor[1]:
+            if _tip_y(floor[0], end + d, L) <= floor[1]:
                 return round((end + d) % 360.0, 2), float(d)
     return ang, off
 
 
 FLOOR_L = 32.0      # native px: the probe blade length the floor rule keeps above the feet row (a long sword's ~29)
+FLOOR_L_HEAVY = 44.0  # P2 (D-HW31): the heavy profile's probe, the 1.5x hammer the lint measures it with (~41)
 FLOOR_TILT = 45.0   # degrees a wrist may bend to keep a blade off the floor
 
 

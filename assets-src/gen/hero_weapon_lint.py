@@ -83,9 +83,10 @@ def _cells(a: dict, cls: str):
     return e, out
 
 
-def blade_mask(w: dict, wpage: Image.Image, g: dict, probe: str = "long_sword") -> np.ndarray:
+def blade_mask(w: dict, wpage: Image.Image, g: dict, probe: str = "long_sword", name: str = "") -> np.ndarray:
     """The probe weapon's px in cell coordinates (a 3x canvas, the cell at its centre), the hand's 4 px left out."""
-    x, y, ww, hh, gx, gy = w["weapons"][probe]["frames"][g["a"]]
+    from gen.weapon_cut import atlas_frame
+    x, y, ww, hh, gx, gy = atlas_frame(w["weapons"][probe], g, name)
     img = np.asarray(wpage.crop((x, y, x + ww, y + hh)))[..., 3] > 0
     m = np.zeros((CELL * 3, CELL * 3), bool)
     ox, oy = int(round(CELL + g["x"] - gx)), int(round(CELL + g["y"] - gy))
@@ -210,7 +211,7 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
             if dev > tol:
                 fl.append(_flag("axis", "error", f"the blade ({g['angle']:.0f}) is {dev:.0f} deg off the hand's "
                                                  f"{align} line ({base % 180:.0f})"))
-        bm = blade_mask(w, wpage, g, probe_for(n))
+        bm = blade_mask(w, wpage, g, probe_for(n), n)
         if g["z"] == "front" and bm.sum():
             # the user's rule (2026-12-10): the weapon follows the hand. A hand in front keeps its blade in front, so
             # a blade over the body is fine (a low follow-through across the thighs); only one over the face is shown,
@@ -272,7 +273,7 @@ def sheet(cls: str, flags: dict, out: Path, s: int = 4) -> Path | None:
         im, g = at.frame(cls, n, PROBE)
         d = ImageDraw.Draw(im)
         fit = (g or {}).get("fit")
-        h = HH.hand(_cells(a, cls)[1][n], (g["x"], g["y"]), json.loads(
+        h = {} if g is None else HH.hand(_cells(a, cls)[1][n], (g["x"], g["y"]), json.loads(
             (Path(__file__).resolve().parent / "approved" / cls / "hw" / "battle.json").read_text()).get("hand_colours") or [])
         if h.get("ok"):
             pad = 40

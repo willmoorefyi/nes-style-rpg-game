@@ -47,7 +47,35 @@ def shape_scale(name: str, row: dict | None = None) -> float:
     return HEAVY_SCALE if name.endswith(HEAVY) else 1.0
 NAMES = {"KNIFE": "knife", "SHORT SWORD": "short_sword", "LONG SWORD": "long_sword", "GREAT SWORD": "great_sword",
          "AXE": "axe", "HAMMER": "hammer", "STAFF": "staff", "CLAW": "claw", "DAGGER": "dagger", "RAPIER": "rapier",
-         "CURVED SWORD": "curved_sword", "KATANA": "katana", "GREAT AXE": "great_axe", "ROD": "rod"}
+         "CURVED SWORD": "curved_sword", "KATANA": "katana", "GREAT AXE": "great_axe", "ROD": "rod",
+         "EXCALIBUR": "excalibur", "MASAMUNE": "masamune", "DEFENDER": "defender", "SUN BLADE": "sun_blade",
+         "THOR HAMMER": "thor_hammer", "LIGHT AXE": "light_axe",
+         "NUNCHAKU REST": "nunchaku_rest", "NUNCHAKU WIND": "nunchaku_wind", "NUNCHAKU WHIRL A": "nunchaku_whirl_a",
+         "NUNCHAKU WHIRL B": "nunchaku_whirl_b", "NUNCHAKU SNAP": "nunchaku_snap"}
+# plan 2.5: the nunchaku is never rotated; its five drawn frames are placed at the grip by name (`named` in the
+# atlas). `rest` also fills the 32 angle slots, so every non-flail gripping key shows it folded.
+NUNCHAKU = ["rest", "wind", "whirl_a", "whirl_b", "snap"]
+# P2 review (D-HW31): the w3 render drew the wind and whirl frames' grip circle at the held stick's chain end; the
+# fist holds the stick's free end, so those grips move there (frame px of the cut frames, the w3 render of 2026-12-11)
+NUNCHAKU_GRIP = {"wind": (15.5, 1.5), "whirl_a": (2.0, 1.5), "whirl_b": (22.0, 1.5)}
+
+
+def named_frame(name: str, tick: int = 0) -> str:
+    """The nunchaku frame hero frame `name` shows (the twin of gripPlacement.ts namedFrame; whirl every 3 frames)."""
+    if name == "flail_wind":       # flail_b1 leaves READY: it shows `rest` (P2 review)
+        return "wind"
+    if name == "flail_whirl":
+        return "whirl_b" if (tick // 3) % 2 else "whirl_a"
+    if name in ("flail_snap", "flail_b2", "flail_b3"):
+        return "snap"
+    return "rest"
+
+
+def atlas_frame(entry: dict, g: dict, name: str = "") -> list:
+    """A weapon atlas entry's frame for grip `g` at hero frame `name`: its named frame, else its angle's."""
+    if "named" in entry:
+        return entry["named"][named_frame(name)]
+    return entry["frames"][g["a"]]
 
 
 def q15(c) -> tuple[int, int, int]:
@@ -93,7 +121,8 @@ def record(sheet: str, render: Path, layout: Path) -> Path:
                                          "tool": "ChatGPT (user Drive pipeline)", "layout": lay}
     shapes = d.setdefault("shapes", {})
     for name, _ in lay["items"]:
-        shapes[NAMES[name]] = {"sheet": sheet, "box": name}
+        box = name[len("NUNCHAKU "):] if name.startswith("NUNCHAKU ") and name[9:] in lay["boxes"] else name
+        shapes[NAMES[name]] = {"sheet": sheet, "box": box}
     SHAPES.write_text("# Pass HW weapon shape sheets (weapon_cut.py record). Generated; edit only `shapes` rows.\n"
                       + yaml.safe_dump(d, sort_keys=True, width=120))
     return dest
@@ -212,15 +241,23 @@ def build_frames() -> tuple[dict, list[str]]:
     out, log = {}, []
     for wid, w in sorted(cfg["weapons"].items()):
         shape, stand = w["shape"], False
-        if shape not in sh:
+        if shape not in sh and not (shape == "nunchaku" and all(f"nunchaku_{f}" in sh for f in NUNCHAKU)):
             alt = cfg["stand_in"].get(fam.get(wid, ""))
             if alt not in sh:
                 log.append(f"{wid}: no shape {shape} and no stand-in drawn: left out (the runtime's family stand-in)")
                 continue
             log.append(f"{wid}: shape {shape} not drawn yet: stand-in {alt}")
             shape, stand = alt, True
+        ramp = RAMPS.get(w.get("ramp")) if w.get("ramp") else None
+        if shape == "nunchaku" and not stand:
+            named = {f: (recolour(sh[f"nunchaku_{f}"][0], ramp), NUNCHAKU_GRIP.get(f, sh[f"nunchaku_{f}"][1]))
+                     for f in NUNCHAKU}
+            out[wid] = {"shape": shape, "standIn": False, "frames": [named["rest"]] * ANGLES,
+                        "stone": [(stone(named["rest"][0]), named["rest"][1])] * ANGLES, "named": named,
+                        "namedStone": {f: (stone(a), g) for f, (a, g) in named.items()}}
+            continue
         base, grip = sh[shape]
-        img = recolour(base, RAMPS.get(w.get("ramp")) if w.get("ramp") else None)
+        img = recolour(base, ramp)
         frames = [turn(img, grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
         st = [turn(stone(img), grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
         out[wid] = {"shape": shape, "standIn": stand, "frames": frames, "stone": st}
@@ -254,6 +291,11 @@ def build(out_dir: Path) -> list[str]:
     ws, log = build_frames()
     items = []
     for wid, w in ws.items():
+        if "named" in w:          # never rotated: each named frame packed once, the angle slots point at `rest`
+            for j, f in enumerate(NUNCHAKU):
+                items.append((wid, 2 * ANGLES + j, w["named"][f][0]))
+                items.append((wid, 3 * ANGLES + j, w["namedStone"][f][0]))
+            continue
         for i, (img, _) in enumerate(w["frames"]):
             items.append((wid, i, img))
         for i, (img, _) in enumerate(w["stone"]):
@@ -261,9 +303,19 @@ def build(out_dir: Path) -> list[str]:
     page, pos = pack(items)
     weapons = {}
     for wid, w in ws.items():
+        def row(at, img, g):
+            return [*(int(v) for v in pos[(wid, at)]), int(img.shape[1]), int(img.shape[0]), float(g[0]), float(g[1])]
+
         def rows(fr, off):
-            return [[*(int(v) for v in pos[(wid, off + i)]), int(img.shape[1]), int(img.shape[0]), float(g[0]), float(g[1])]
-                    for i, (img, g) in enumerate(fr)]
+            return [row(off + i, img, g) for i, (img, g) in enumerate(fr)]
+        if "named" in w:
+            r0 = NUNCHAKU.index("rest")
+            e = {"shape": w["shape"], "frames": [row(2 * ANGLES + r0, *w["named"]["rest"])] * ANGLES,
+                 "stone": [row(3 * ANGLES + r0, *w["namedStone"]["rest"])] * ANGLES,
+                 "named": {f: row(2 * ANGLES + j, *w["named"][f]) for j, f in enumerate(NUNCHAKU)},
+                 "namedStone": {f: row(3 * ANGLES + j, *w["namedStone"][f]) for j, f in enumerate(NUNCHAKU)}}
+            weapons[wid] = e
+            continue
         e = {"shape": w["shape"], "frames": rows(w["frames"], 0), "stone": rows(w["stone"], ANGLES)}
         if w["standIn"]:
             e["standIn"] = True
@@ -287,7 +339,8 @@ def review(out: Path, s: int = 4) -> Path:
         from PIL import ImageDraw
         dr = ImageDraw.Draw(sheet)
         dr.text((4, 2), f"{wid} ({w['shape']}{', stand-in' if w['standIn'] else ''})", fill=(240, 240, 240))
-        for i, (img, g) in enumerate(w["frames"]):
+        fr = list(w["named"].values()) if "named" in w else w["frames"]
+        for i, (img, g) in enumerate(fr):
             c, r = i % 16, i // 16
             big = Image.fromarray(img, "RGBA").resize((img.shape[1] * s, img.shape[0] * s), Image.Resampling.NEAREST)
             ox, oy = c * cell * s + (cell * s - big.width) // 2, 20 + r * cell * s + (cell * s - big.height) // 2
@@ -340,6 +393,18 @@ def selftest() -> list[str]:
     if shape_scale("hammer") != 1.5 or shape_scale("great_axe") != 1.5 or shape_scale("long_sword") != 1.0 \
             or shape_scale("thor_hammer") != 1.5 or shape_scale("hammer", {"scale": 1.2}) != 1.2:
         fails.append("shape_scale: hammers and axes 1.5x, swords 1.0")
+    # the nunchaku: named frames, never rotated, `rest` in every angle slot
+    rod = np.zeros((9, 9, 4), np.uint8)
+    rod[1:8, 4] = (150, 100, 50, 255)
+    import unittest.mock as M
+    sh = {f"nunchaku_{f}": (rod, (4.0, 7.0)) for f in NUNCHAKU}
+    with M.patch(f"{__name__}.shapes", return_value=sh), \
+            M.patch(f"{__name__}._load", return_value={"weapons": {"iron_nunchaku": {"shape": "nunchaku"}}, "stand_in": {}}), \
+            M.patch("gen.items_family.families", return_value={"iron_nunchaku": "nunchaku"}):
+        ws, _ = build_frames()
+    w = ws.get("iron_nunchaku")
+    if not w or sorted(w.get("named", {})) != sorted(NUNCHAKU) or any(f[0] is not w["named"]["rest"][0] for f in w["frames"]):
+        fails.append("nunchaku: five named frames, rest in every angle slot, no rotation")
     return fails
 
 

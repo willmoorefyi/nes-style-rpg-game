@@ -58,7 +58,8 @@ class Atlas:
         im = Image.new("RGBA", (CELL + 2 * PAD, CELL + 2 * PAD), BG)
         w = None
         if g and weapon and not g.get("drop"):
-            x, y, ww, hh, gx, gy = self.w["weapons"][weapon]["frames"][g["a"]]
+            from gen.weapon_cut import atlas_frame
+            x, y, ww, hh, gx, gy = atlas_frame(self.w["weapons"][weapon], g, name)
             w = (self.wpage.crop((x, y, x + ww, y + hh)), (round(PAD + g["x"] - gx), round(PAD + g["y"] - gy)))
         if w and g["z"] == "back":
             im.alpha_composite(*w)

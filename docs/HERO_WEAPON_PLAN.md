@@ -570,6 +570,59 @@ grip by nearest source px.
   measures each frame with its sequence's weapon (`probe_for`: the heavy keys with the hammer), so the bigger hammers
   are floor-checked; three low heavy keys were lifted (warrior HEAVY_FOLLOW 345, knight HEAVY_STRIKE 340 and
   HEAVY_FOLLOW 5 deg).
+- **D-HW31 (P2 import, 2026-12-11).** The ten P2 classes' jobs are profile-driven (`build_hero_jobs.class_jobs`: a1, a2
+  and b-jobs of the class's drawn profile keys, 9 per job; ninja and the red mages get b1 + b2), each prompt carries
+  READY's hex colours (the COLOURS line). The two-hand marker line now says "one fist behind the other along the
+  stick". Import fixes, each from a class that failed the gate:
+  (1) **hand colours** in the recipe where the auto pick missed a fist's shades (wraps, gloves: thief, ninja, monk,
+  master, red mage; black wizard pinned to its two skin tones after a third crept in);
+  (2) **the fist along the rod** (`hero_hw.axis_fist`): a marker grip more than 1.5 px off every hand px (a rod drawn
+  below its fist, its far end on the robe) is re-seeded from the hand piece the marker's line runs through, nearest
+  along it (3 px off the line, 22 px either way); a grip already on a hand keeps its point;
+  (3) **a locked key's bridges** move their carried grip onto the nearest hand px within 3 px (`hero_drawn.LOCK_SNAP`),
+  the angle kept; (4) the bridges' floor rule probes a heavy key with the 1.5x hammer's length
+  (`hero_hand.FLOOR_L_HEAVY` 44) and leans a bridge without a hand axis too; (5) the one-half rule
+  (`hero_grip._body_on_line`): a rod with one end hidden picks the end with body px beyond it; (6) grips the finder
+  cannot place stay hand-marked `lock` rows (48 over the nine classes).
+  **The nunchaku** has five drawn frames, never rotated (`rest`, `wind`, `whirl_a` / `whirl_b` every 3 render frames,
+  `snap`; `weapon_cut.NUNCHAKU`, `gripPlacement.namedFrame`); the w3 render put the wind and whirl grips at the held
+  stick's chain end, so `weapon_cut.NUNCHAKU_GRIP` moves them to its free end; flail_b1 (leaving READY) shows `rest`;
+  monk and master FLAIL_WHIRL draw behind the body (`z: back`: the loose stick lay along the forearm).
+- **D-HW32 (P2 fix rounds, 2026-12-11).** (1) **An unreadable marker under a locked grip:** where a fix render draws
+  the pose well but its marker stick cannot be read (red wizard VICTORY: the rod split in two; ITEM: the stick over the
+  coat), a recipe grip with `lock`, `at` and `angle` stands in for the marker (`hero_hw.cut`, logged `marker unread`);
+  the marker px are erased as always. (2) **A locked angle into the hammer's bridge:** a locked READY held low (red
+  wizard 315, ninja 325) carried into `heavy_b1` would put the 1.5x hammer through the floor, and the locked path had
+  no floor rule; on `heavy_` bridges only, the angle is lifted 1 deg at a time toward the nearer horizontal until the
+  hammer clears (`hero_drawn._rehand`; red wizard 315 -> 327, ninja 325 -> 332; no other frame moves, the other
+  eleven sheets' pixels unchanged). (3) Red wizard DEFEND and CHANT_B stow the weapon (the hand is hidden in the coat,
+  as thief / ninja DEFEND). (4) **A fix job's keys supersede:** `hero_hw.cut` reads each key from the last job that drew it
+  (its figure, grip and errors), so an old job's marker no longer fails a key a fix redrew (thief ITEM). (5) **Locks
+  follow their key:** a new READY re-places every key of the sheet (the sheet anchor is READY's), by 0 to 5 px (white
+  mage +5, black wizard -1 / -2), which left the hand-marked locks (final cell px) off the fists. Every lock now
+  records `placed`, its key's placement offset when it was marked (back-solved for the existing ones from each key's
+  measured shift against the last approved sheet), and the cut moves the lock by the offset's change. (6) ITEM holds no
+  weapon on thief, white mage and black wizard (`kind: none`, as the fix notes asked). (7) `LOCK_SNAP` 3.0 -> 3.5
+  (white mage's `heavy_b1`, 3.0 px off its fist); no other frame moved. (8) **A fix job is sized from its own keys** (`hero_hw.FIX_SCALE_TOL` 0.06): every P2 fix1 render drew its
+  figures 11-13 % smaller than the a/b jobs, so at a1's k (3.45) the redrawn keys came in short (thief READY 60 px
+  against 69). A later job's k is now the median of its keys' render heights over their earlier native heights when
+  that differs from a1's by more than 6 % (P2 fix1: k 2.87-3.06); warrior, knight and red wizard keep 3.45, unchanged.
+  The locks marked on the small keys were re-placed after the re-cut. (9) **A stowed key needs no marker:** a fix
+  render that redraws a stowed key with an empty fist (red wizard's CAST and DEFEND, fix3) has no marker to read, and
+  the cut logs it instead of failing. Final review round (3): thief VICTORY_B's dagger moved to the hip fist (grip
+  only), READY_GAUGE redrawn with the dagger hand visible (fix2); red wizard fix3 removed the stick stubs from CAST
+  and DEFEND; ninja fix2 (PUNCH_JAB) and black wizard fix2 (THRUST_DRAW) imported, THRUST_DRAW's and READY_GAUGE's
+  grips hand-placed and locked. Red wizard's fix3 went one past the 3-round cap and was checked by lint and by eye.
+  **The pass-HW atlas** splits across pages: nine classes made one 1920 x 4160 page, over 4096, so
+  `hero_hw_atlas.build` packs whole classes (body and fist bands together) onto pages of at most 51 band rows; each
+  entry's `page` is its own (pages 5 and 6 at P2).
+  Review round 1 (thief, ninja, monk, master: all "fix"): placement findings fixed in the recipe (the knife and sword in
+  READY's hand, SLASH_FOLLOW no longer flips backward, VICTORY_B blades clear of the face, busy-hand keys stowed);
+  drawing findings sent as `hw-<class>-fix1` (marker residue, the monks' READY / CAST / CHANT_B / EVADE / FLAIL_WIND in
+  the front hand, the ninja's HEAVY_STRIKE / HEAVY_FOLLOW scale, THRUST_DRAW's wind-up). These jobs mix keys of a
+  sequence with keys kept from the first render (against 11.1 step 3); the COLOURS line holds the palette and W10
+  measures the drift; a sequence that drifts is redrawn whole in round 2. The red wizard's VICTORY and ITEM failed the
+  cut (two fists on the rod; a marker over the body): `hw-red_wizard-fix1`.
 
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:

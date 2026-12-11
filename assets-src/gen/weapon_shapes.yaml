@@ -6,24 +6,75 @@ shapes:
   claw:
     box: CLAW
     sheet: w1
+  curved_sword:
+    box: CURVED SWORD
+    sheet: w2
+  dagger:
+    box: DAGGER
+    sheet: w2
+  defender:
+    box: DEFENDER
+    sheet: w4
+  excalibur:
+    box: EXCALIBUR
+    sheet: w4
+  great_axe:
+    box: GREAT AXE
+    sheet: w2
   great_sword:
     box: GREAT SWORD
     sheet: w1
   hammer:
     box: HAMMER
     sheet: w1
+  katana:
+    box: KATANA
+    sheet: w2
   knife:
     box: KNIFE
     sheet: w1
+  light_axe:
+    box: LIGHT AXE
+    sheet: w4
   long_sword:
     box: LONG SWORD
     sheet: w1
+  masamune:
+    box: MASAMUNE
+    sheet: w4
+  nunchaku_rest:
+    box: REST
+    sheet: w3
+  nunchaku_snap:
+    box: SNAP
+    sheet: w3
+  nunchaku_whirl_a:
+    box: WHIRL A
+    sheet: w3
+  nunchaku_whirl_b:
+    box: WHIRL B
+    sheet: w3
+  nunchaku_wind:
+    box: WIND
+    sheet: w3
+  rapier:
+    box: RAPIER
+    sheet: w2
+  rod:
+    box: ROD
+    sheet: w2
   short_sword:
     box: SHORT SWORD
     sheet: w1
   staff:
     box: STAFF
     sheet: w1
+  sun_blade:
+    box: SUN BLADE
+    sheet: w4
+  thor_hammer:
+    box: THOR HAMMER
+    sheet: w4
 sheets:
   w1:
     file: user_art/weapons/w1.png
@@ -92,4 +143,166 @@ sheets:
         - 14
       sheet: w1
     sha256: edffad22db5f7a4dd36c42c1c48b3a7c9a9eb9fc64633bde8f8ebcdfd1166ad5
+    tool: ChatGPT (user Drive pipeline)
+  w2:
+    file: user_art/weapons/w2.png
+    layout:
+      boxes:
+        CURVED SWORD:
+        - 40
+        - 170
+        - 416
+        - 256
+        DAGGER:
+        - 40
+        - 50
+        - 320
+        - 136
+        GREAT AXE:
+        - 40
+        - 530
+        - 480
+        - 616
+        KATANA:
+        - 40
+        - 410
+        - 448
+        - 496
+        RAPIER:
+        - 40
+        - 290
+        - 448
+        - 376
+        ROD:
+        - 40
+        - 650
+        - 400
+        - 736
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - DAGGER
+        - 20
+      - - CURVED SWORD
+        - 32
+      - - RAPIER
+        - 36
+      - - KATANA
+        - 36
+      - - GREAT AXE
+        - 40
+      - - ROD
+        - 30
+      sheet: w2
+    sha256: b9eb15ca86566b5f17c475a0bf98db6a9293db232cdc7744d11dc1973687d881
+    tool: ChatGPT (user Drive pipeline)
+  w3:
+    file: user_art/weapons/w3.png
+    layout:
+      boxes:
+        REST:
+        - 152
+        - 64
+        - 536
+        - 448
+        SNAP:
+        - 576
+        - 522
+        - 960
+        - 906
+        WHIRL A:
+        - 1000
+        - 64
+        - 1384
+        - 448
+        WHIRL B:
+        - 152
+        - 522
+        - 536
+        - 906
+        WIND:
+        - 576
+        - 64
+        - 960
+        - 448
+      canvas:
+      - 1536
+      - 1024
+      frames:
+      - REST
+      - WIND
+      - WHIRL A
+      - WHIRL B
+      - SNAP
+      grip_at_box_centre: true
+      guide_px_per_art_px: 6
+      items:
+      - - NUNCHAKU REST
+        - 30
+      - - NUNCHAKU WIND
+        - 30
+      - - NUNCHAKU WHIRL A
+        - 30
+      - - NUNCHAKU WHIRL B
+        - 30
+      - - NUNCHAKU SNAP
+        - 30
+      sheet: w3
+    sha256: f844e06d60fae2c04dbb162385609244241720c78b6f3e04bc19777bf9066105
+    tool: ChatGPT (user Drive pipeline)
+  w4:
+    file: user_art/weapons/w4.png
+    layout:
+      boxes:
+        DEFENDER:
+        - 40
+        - 290
+        - 432
+        - 376
+        EXCALIBUR:
+        - 40
+        - 50
+        - 448
+        - 136
+        LIGHT AXE:
+        - 40
+        - 650
+        - 416
+        - 736
+        MASAMUNE:
+        - 40
+        - 170
+        - 464
+        - 256
+        SUN BLADE:
+        - 40
+        - 410
+        - 432
+        - 496
+        THOR HAMMER:
+        - 40
+        - 530
+        - 416
+        - 616
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - EXCALIBUR
+        - 36
+      - - MASAMUNE
+        - 38
+      - - DEFENDER
+        - 34
+      - - SUN BLADE
+        - 34
+      - - THOR HAMMER
+        - 32
+      - - LIGHT AXE
+        - 32
+      sheet: w4
+    sha256: 8e0c78d3badf8d36f64c09f5dee96b7dabc8e91a9dff66921ee82f828f9be904
     tool: ChatGPT (user Drive pipeline)

@@ -96,6 +96,18 @@ def _body_near(body: np.ndarray, x: float, y: float, r: float) -> int:
     return int(body[y0:y1, x0:x1].sum())
 
 
+def _body_on_line(body: np.ndarray, c: np.ndarray, d: np.ndarray, e: float, sign: float, k: float) -> int:
+    """Body px on the rod's own line just beyond end `e` (1-4 fist halves out): the fist end runs on into the hand,
+    the free end into background, even where a leg or the torso lies beside it (P2: the thief's and ninja's legs)."""
+    h, w = body.shape
+    n = 0
+    for j in range(1, 9):
+        x, y = c + (e + sign * j * FIST_HALF * k / 2) * d
+        xi, yi = int(round(x)), int(round(y))
+        n += int(0 <= xi < w and 0 <= yi < h and body[yi, xi])
+    return n
+
+
 def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = "key", prior: float | None = None) -> dict:
     x0, y0, x1, y1 = (int(v) for v in box)
     cy_all, ye_all = marker_masks(rgb)
@@ -183,9 +195,10 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
                 fists.append(inner)
                 continue
         else:
-            pick = int(np.argmax(near))
-            if near[pick] == 0:
+            if max(near) == 0:
                 raise GripError(f"{name}: the marker does not touch the figure (no fist at either end)")
+            on = [_body_on_line(body, c, d, ends[0], -1.0, k), _body_on_line(body, c, d, ends[1], 1.0, k)]
+            pick = int(np.argmax(on)) if on[0] != on[1] else int(np.argmax(near))
         sign = 1.0 if pick == 1 else -1.0
         fists.append(ends[pick] + sign * FIST_HALF * k)
         if not (has_c and has_y):

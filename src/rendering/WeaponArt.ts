@@ -17,13 +17,18 @@ const MOTION = 'assets/data/weapon-motion.yaml';
 /** Every battle sprite is drawn at 2 screen px per native px. */
 export const WEAPON_SCALE = 2;
 
-export interface WeaponAtlasEntry { shape: string; standIn?: boolean; frames: WeaponFrame[]; stone: WeaponFrame[] }
+export interface WeaponAtlasEntry {
+  shape: string; standIn?: boolean; frames: WeaponFrame[]; stone: WeaponFrame[];
+  /** A weapon drawn per frame instead of rotated (the nunchaku, plan 2.5). */
+  named?: Record<string, WeaponFrame>; namedStone?: Record<string, WeaponFrame>;
+}
 export interface WeaponAtlasMeta {
   version: number; texScale: number; page: { file: string; w: number; h: number }; angles: number;
   weapons: Record<string, WeaponAtlasEntry>;
 }
 
-export interface WeaponFrames { frames: WeaponFrame[]; textures: Texture[]; stone: Texture[]; standIn: boolean }
+export interface NamedFrames { frames: Record<string, WeaponFrame>; textures: Record<string, Texture>; stone: Record<string, Texture> }
+export interface WeaponFrames { frames: WeaponFrame[]; textures: Texture[]; stone: Texture[]; standIn: boolean; named?: NamedFrames }
 
 export class WeaponArt {
   meta: WeaponAtlasMeta | null = null;
@@ -89,7 +94,11 @@ export class WeaponArt {
     const e = meta.weapons[id];
     const k = WEAPON_SCALE;
     const tex = (f: WeaponFrame) => new Texture({ source: this.page!.source, frame: new Rectangle(f[0] * k, f[1] * k, f[2] * k, f[3] * k) });
-    const out = { frames: e.frames, textures: e.frames.map(tex), stone: (e.stone ?? e.frames).map(tex), standIn: id !== item.id || !!e.standIn };
+    const out: WeaponFrames = { frames: e.frames, textures: e.frames.map(tex), stone: (e.stone ?? e.frames).map(tex), standIn: id !== item.id || !!e.standIn };
+    if (e.named) {
+      const map = (r: Record<string, WeaponFrame>) => Object.fromEntries(Object.entries(r).map(([k, f]) => [k, tex(f)]));
+      out.named = { frames: e.named, textures: map(e.named), stone: map(e.namedStone ?? e.named) };
+    }
     this.cache.set(id, out);
     return out;
   }

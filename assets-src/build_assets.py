@@ -155,14 +155,15 @@ def build_battle_ai() -> None:
             sheets_big[c] = {"row": e["row"], "page": n, "inbetweens": e["inbetweens"]}
         pages.append((img, list(page_ids)))
     from gen import hero_hw_atlas as HWA          # pass HW: the <class>@hw rows on one more native-scale page
-    hw_img, hw_sheets, hw_log = HWA.build(APPROVED)
-    if hw_img is not None:
-        BA.page_fits(hw_img, "the pass-HW page")
-        pages.append((hw_img, list(hw_sheets)))
-        for c, e in hw_sheets.items():
-            sheets_big[c] = {**e, "page": len(pages)}
-        for line in hw_log:
-            print(f"battle_ai: hw {line}")
+    hw_pages, hw_sheets, hw_log = HWA.build(APPROVED)
+    first = len(pages) + 1
+    for hw_img, ids in hw_pages:
+        BA.page_fits(hw_img, "a pass-HW page")
+        pages.append((hw_img, ids))
+    for c, e in hw_sheets.items():
+        sheets_big[c] = {**{k: v for k, v in e.items() if k != "hwPage"}, "page": first + e["hwPage"]}
+    for line in hw_log:
+        print(f"battle_ai: hw {line}")
     if pages:
         for i, (img, _) in enumerate(pages, start=1):
             img.save(out / f"battle-characters-ai-{i}.png")

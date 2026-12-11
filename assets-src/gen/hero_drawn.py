@@ -110,6 +110,9 @@ def _grip_through(g: dict | None, gb: dict | None, src: np.ndarray, coords_out: 
     return out
 
 
+LOCK_SNAP = 3.5   # native px a bridge of a locked key may move its carried grip onto the drawn fist (3.0 until white mage P2 fix1)
+
+
 def _rehand(g: dict, ga: dict, img: np.ndarray, cols, name: str, log: list[str]) -> dict:
     """Plan 11: the bridge's grip on its own drawn fist, the weapon turned rigidly with the hand from key A's (the
     bridge is A's pixels re-timed, so A's hold is the one drawn), not toward B's angle."""
@@ -117,7 +120,32 @@ def _rehand(g: dict, ga: dict, img: np.ndarray, cols, name: str, log: list[str])
     fit_a = ga.get("fit") or {}
     g["angle"] = ga["angle"]
     if fit_a.get("align") == "locked":
-        # A's grip was placed by hand (its hand's colours fail): the carried point and A's angle stand
+        # A's grip was placed by hand (its hand's colours fail): A's angle stands, and the carried point too unless
+        # the bridge's re-timing slid it off the fist (P2, D-HW31): then it moves to the nearest hand px within
+        # LOCK_SNAP, the angle unchanged
+        hm = HH._mask(img, cols) if cols else None
+        if hm is not None and hm.any():
+            ys, xs = np.nonzero(hm)
+            d2 = (xs + 0.5 - g["at"][0]) ** 2 + (ys + 0.5 - g["at"][1]) ** 2
+            j = int(d2.argmin())
+            if 1.0 < d2[j] ** 0.5 <= LOCK_SNAP:
+                dx, dy = float(xs[j] + 0.5 - g["at"][0]), float(ys[j] + 0.5 - g["at"][1])
+                log.append(f"{name}: locked grip carried to {g['at']}, off the fist: moved {dx:+.1f}, {dy:+.1f}")
+                g["at"] = [round(g["at"][0] + dx, 2), round(g["at"][1] + dy, 2)]
+                if "second" in g:
+                    g["second"] = [round(g["second"][0] + dx, 2), round(g["second"][1] + dy, 2)]
+        flen = HH.FLOOR_L_HEAVY
+        if name.startswith("heavy_") and HH._tip_y(g["at"][1], g["angle"], flen) > img.shape[0] - 5:
+            # P2 (D-HW32): A's locked angle would put this sequence's longer weapon through the floor (a low READY
+            # into the hammer's bridge): lift it toward the nearer horizontal, 1 deg at a time, just clear
+            a0 = g["angle"] % 360.0
+            to = 0.0 if a0 >= 270.0 else 180.0
+            step = 1.0 if to == 0.0 else -1.0
+            a = a0
+            while HH._tip_y(g["at"][1], a, flen) > img.shape[0] - 5 and abs((a % 360.0) - to) > 0.5:
+                a = (a + step) % 360.0
+            log.append(f"{name}: locked angle {a0:.0f} lifted to {a:.0f} off the floor")
+            g["angle"] = round(a, 2)
         g["fit"] = {"ok": True, "forearm": None, "prox": list(g["at"]), "offset": 0.0, "align": "locked", "n": 0}
         return g
     h = HH.settle(img, g["at"], cols, max_move=HH.BRIDGE_MOVE)
@@ -140,11 +168,13 @@ def _rehand(g: dict, ga: dict, img: np.ndarray, cols, name: str, log: list[str])
         g["angle"], _ = HH.solve(h, ga["angle"], align)
     else:
         g["angle"] = HH.rotate(ga["angle"], fa_a, fa_b)
-    if not name.startswith(("kneel", "punch_")) and HH._tip_y(g["at"][1], g["angle"], HH.FLOOR_L) > img.shape[0] - 5:
+    flen = HH.FLOOR_L_HEAVY if name.startswith("heavy_") else HH.FLOOR_L
+    planted = name.startswith(("kneel", "punch_")) and name != "kneel_in1"   # kneel_in1 still stands (P2 review)
+    if not planted and HH._tip_y(g["at"][1], g["angle"], flen) > img.shape[0] - 5:
         # the turn would put the blade through the floor: lean it off as the keys do (hero_hand.solve's floor rule)
         hb = {**h, "forearm": fa_b} if fa_b is not None else h
         g["angle"], _ = HH.solve(hb, g["angle"], align if align != "along_line" else "along_line",
-                                 floor=(g["at"][1], img.shape[0] - 5)) if fa_b is not None else (g["angle"], 0)
+                                 floor=(g["at"][1], img.shape[0] - 5), length=flen)
     g["fit"] = {"ok": True, "forearm": fa_b, "prox": h["prox"], "offset": fit_a.get("offset", 0.0), "align": align,
                 "n": h["n"]}
     return g

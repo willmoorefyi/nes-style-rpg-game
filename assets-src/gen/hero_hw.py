@@ -141,6 +141,8 @@ def _crop_origin(m: np.ndarray, k: float) -> tuple[float, float]:
     return float(x0), float(y1 + 1 - nh * k)
 
 
+FIX_SCALE_TOL = 0.06   # D-HW32: a fix job is re-sized from its keys' earlier heights past this
+
 def cut(cls: str) -> tuple[dict[str, np.ndarray], dict]:
     rec = recipes().get(cls)
     if not rec:
@@ -151,6 +153,7 @@ def cut(cls: str) -> tuple[dict[str, np.ndarray], dict]:
     h_old = P.opaque_height(old_ready(cls))
     jobs = ["a1"] + sorted(j for j in by_job if j != "a1")
     split, pix, det, log, k_used = [], [], [], [], {}
+    nat_h: dict[str, float] = {}
     gpx = None
     for job in jobs:
         r = by_job[job]
@@ -166,6 +169,15 @@ def cut(cls: str) -> tuple[dict[str, np.ndarray], dict]:
             gpx = k / rs
         else:
             k, why = gpx * rs, "a1's render px per guide px"
+            seen = [C.height(masks[x]) / nat_h[x] for x in lay["keys"] if x in nat_h and nat_h[x] > 0]
+            if seen:
+                # D-HW32: a fix job redraws keys an earlier job drew; ChatGPT draws them at its own size (P2: 11-13 %
+                # smaller), so the job is sized from those keys' earlier native heights when that differs by > 6 %
+                kf = float(np.median(seen))
+                if abs(kf / k - 1.0) > FIX_SCALE_TOL:
+                    k, why = kf, f"the job's own size: its keys' earlier heights ({len(seen)} keys, {kf / (gpx * rs):.3f}x a1's)"
+        for x in lay["keys"]:
+            nat_h[x] = C.height(masks[x]) / k
         k_used[job] = {"k": round(k, 4), "why": why, "pieces": rep["pieces"], "specks": rep["specks"]}
         split.append((job, rgb, fg, mark, masks, boxes, k, lay))
         for x in lay["keys"]:
@@ -178,8 +190,11 @@ def cut(cls: str) -> tuple[dict[str, np.ndarray], dict]:
         pal = PX.sheet_palette(pix, COLORS, SEED, detail_px=np.concatenate(det))
     figs, grips, fills, heights, kinds = {}, {}, {}, {}, {}
     errors = []
+    last = {x: job for job, *_r, lay in split for x in lay["keys"]}   # jobs run a1 first, then in order: a fix job's key wins
     for job, rgb, fg, mark, masks, boxes, k, lay in split:
         for x in lay["keys"]:
+            if last[x] != job:   # D-HW32: a key a later job redrew is read from that job only (its grip, errors, figure)
+                continue
             name = x.lower()
             kind = (rec.get("grips") or {}).get(name, {}).get("kind") or lay["grips"][x]
             kinds[name] = kind
@@ -189,6 +204,20 @@ def cut(cls: str) -> tuple[dict[str, np.ndarray], dict]:
             try:
                 g = G.find(rgb, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name))
             except G.GripError as e:
+                o = (rec.get("grips") or {}).get(name) or {}
+                if o.get("stow"):
+                    # D-HW32 (9): a stowed key holds no weapon, so a redraw with an empty fist has nothing to read
+                    log.append(f"{cls}/{name}: no marker ({e}); stowed, no grip needed")
+                    continue
+                if o.get("lock") and "at" in o and "angle" in o and kind in ("front", "back", "two_hand"):
+                    # D-HW32: the drawing is good but its marker stick cannot be read; a person placed and locked
+                    # the grip (final cell px), so the marker is only erased (its px are already out of the mask)
+                    log.append(f"{cls}/{name}: marker unread ({e}); the recipe's locked hand-marked grip stands")
+                    grips[name] = {"at": [0.0, 0.0], "angle": float(o["angle"]), "hand": "n",
+                                   "z": "back" if kind == "back" else "front", "residual": 0.0, "marker_unread": True}
+                    if kind == "two_hand":
+                        grips[name].update({"two_hand": True, "second": [0.0, 0.0]})
+                    continue
                 errors.append(str(e))
                 continue
             log += g["log"]
@@ -239,6 +268,13 @@ def cut(cls: str) -> tuple[dict[str, np.ndarray], dict]:
             o = (rec.get("grips") or {}).get(n) or {}
             if "at" in o:    # plan 2.4's logged last resort: a hand-marked grip (final cell px)
                 g.update({kk: o[kk] for kk in ("at", "second", "angle") if kk in o})
+                if "placed" in o:   # D-HW32: the key's placement offset the grip was marked on; a new READY re-places
+                    ddx, ddy = tx - o["placed"][0], ty - o["placed"][1]   # every key, and the mark moves with its key
+                    if ddx or ddy:
+                        g["at"] = [round(g["at"][0] + ddx, 2), round(g["at"][1] + ddy, 2)]
+                        if "second" in o:
+                            g["second"] = [round(o["second"][0] + ddx, 2), round(o["second"][1] + ddy, 2)]
+                        log.append(f"{cls}/{n}: the key moved {ddx:+g}, {ddy:+g} since its grip was marked: the grip follows")
                 g["hand_marked"] = True
                 log.append(f"{cls}/{n}: hand-marked grip {o}")
             if "z" in o:
@@ -280,6 +316,13 @@ def fit_hands(cls: str, frames: dict, grips: dict, rec: dict, log: list[str]) ->
             continue
         h = HH.settle(frames[n], g["at"], cols)
         if not h["ok"]:
+            seed = axis_fist(frames[n], g["at"], g["angle"], cols)
+            if seed is not None:
+                h2 = HH.settle(frames[n], seed, cols)
+                if h2["ok"]:
+                    log.append(f"{cls}/{n}: the marker grip {g['at']} missed the hand; its fist found along the rod at {seed}")
+                    h = h2
+        if not h["ok"]:
             log.append(f"{cls}/{n}: hand not found ({h['why']}): the marker grip kept")
             g["fit"] = {"ok": False, "why": h["why"]}
             if not n.startswith(("kneel", "down", "punch_")):     # never through the floor, hand or no hand
@@ -304,6 +347,41 @@ def fit_hands(cls: str, frames: dict, grips: dict, rec: dict, log: list[str]) ->
         g["fit"] = {"ok": True, "forearm": h["forearm"], "prox": h["prox"], "offset": off,
                      "align": align, "n": h["n"]}
     return cols
+
+
+AXIS_PERP = 3.0    # native px off the marker's line a fist pixel may sit (P2: a rod drawn below its fist)
+AXIS_ON_HAND = 1.5  # native px: a grip this near a hand px is on it (the lint's HAND_R)
+AXIS_REACH = 22.0  # native px along the line the fist is looked for, either way
+
+
+def axis_fist(cell: np.ndarray, at, angle: float, cols) -> list[float] | None:
+    """P2 (D-HW31): the marker grip landed off the hand (the rod's far end on the robe). The hand-coloured piece the
+    rod's line runs through, nearest the grip along it; its centroid seeds the hand fit. None when no piece is there."""
+    import math
+    from gen import hero_hand as HH
+    from gen.monster_sheet_cut import label8
+    m = HH._mask(cell, cols)
+    lab, k = label8(m)
+    if not k:
+        return None
+    ys0, xs0 = np.nonzero(m)
+    if float(((xs0 + 0.5 - at[0]) ** 2 + (ys0 + 0.5 - at[1]) ** 2).min()) ** 0.5 <= AXIS_ON_HAND:
+        return None                 # the grip is on the hand (only its fit failed): it stands
+    ux, uy = -math.cos(math.radians(angle)), -math.sin(math.radians(angle))
+    ys, xs = np.nonzero(m)
+    px, py = xs + 0.5 - at[0], ys + 0.5 - at[1]
+    t = px * ux + py * uy
+    perp = np.abs(px * uy - py * ux)
+    ok = (perp <= AXIS_PERP) & (np.abs(t) <= AXIS_REACH)
+    if not ok.any():
+        return None
+    best = {}
+    for i in np.nonzero(ok)[0]:
+        c = lab[ys[i], xs[i]]
+        best[c] = min(best.get(c, 1e9), abs(float(t[i])))
+    c = min(best, key=best.get)
+    cy, cx = np.nonzero(lab == c)
+    return [round(float(cx.mean()) + 0.5, 2), round(float(cy.mean()) + 0.5, 2)]
 
 
 SLIDE_MAX = 16   # native px a wide key (a lunge) may slide in off its foot anchor to stay inside the cell
@@ -432,15 +510,17 @@ def weapon_gate(cls: str) -> None:
     from gen import hero_hw_atlas as HA
     from gen import hero_weapon_lint as WL
     with tempfile.TemporaryDirectory() as t:
-        page, entries, _ = HA.build(HERE / "approved")
-        if page is None:
+        hw_pages, entries, _ = HA.build(HERE / "approved")
+        if not hw_pages:
             return
         a = json.loads((WL.SPR / "battle-characters-ai.json").read_text())
-        p = Path(t) / "hw.png"
-        page.save(p)
-        a["pages"] = a["pages"] + [{"file": str(p), "w": page.width, "h": page.height}]
+        first = len(a["pages"])
+        for j, (page, _ids) in enumerate(hw_pages):
+            p = Path(t) / f"hw{j}.png"
+            page.save(p)
+            a["pages"] = a["pages"] + [{"file": str(p), "w": page.width, "h": page.height}]
         for k, e in entries.items():
-            a["sheets"][k] = {**e, "page": len(a["pages"]) - 1}
+            a["sheets"][k] = {**{x: v for x, v in e.items() if x != "hwPage"}, "page": first + e["hwPage"]}
         w = json.loads((WL.SPR / "weapons-ai.json").read_text())
         res = WL.lint_class(cls, a, w, Image.open(WL.SPR / w["page"]["file"]).convert("RGBA"))
     errs = [f"{n}: {f['msg']}" for n, fl in res.items() for f in fl if f["sev"] == "error"]

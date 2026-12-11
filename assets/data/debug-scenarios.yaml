@@ -5995,6 +5995,39 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin, wolf]
+- id: hw_classic12
+  name: "HW P2 - the 12 classic heroes, 1 of 3: warrior, knight, thief, ninja, every motion looping"
+  party:
+    - { class: warrior, name: WARR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: knight, name: KNGT, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: thief, name: THIF, level: 20, equipment: [rapier], spells: [] }
+    - { class: ninja, name: NINJ, level: 30, equipment: [katana], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: profiles
+- id: hw_classic12_2
+  name: "HW P2 - the 12 classic heroes, 2 of 3: monk, master, white mage, white wizard, every motion looping"
+  party:
+    - { class: monk, name: MONK, level: 20, equipment: [iron_nunchaku], spells: [] }
+    - { class: master, name: MSTR, level: 30, equipment: [iron_nunchaku], spells: [] }
+    - { class: white_mage, name: WHMG, level: 20, equipment: [hammer], spells: [] }
+    - { class: white_wizard, name: WWIZ, level: 30, equipment: [mythril_hammer], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: profiles
+- id: hw_classic12_3
+  name: "HW P2 - the 12 classic heroes, 3 of 3: black mage, black wizard, red mage, red wizard, every motion looping"
+  party:
+    - { class: black_mage, name: BKMG, level: 20, equipment: [large_dagger], spells: [] }
+    - { class: black_wizard, name: BWIZ, level: 30, equipment: [mage_staff], spells: [] }
+    - { class: red_mage, name: RDMG, level: 20, equipment: [rapier], spells: [] }
+    - { class: red_wizard, name: RWIZ, level: 30, equipment: [mythril_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: profiles
 - id: hw_unarmed
   name: "HW P1 - warrior and knight bare-handed (the punch profile)"
   party:
