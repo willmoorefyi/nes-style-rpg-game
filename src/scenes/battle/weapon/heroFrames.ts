@@ -1,0 +1,32 @@
+/**
+ * Pass HW (docs/HERO_WEAPON_PLAN.md 2.8): the frame names of a hero sheet and how a reader finds one. Pure.
+ * A sheet with its own `poses` (a `<class>@hw` sheet) is read by name: the wanted frame, else its `POSE_FALLBACK`
+ * keyframe, else `ready`. A sheet without `poses` reads the global list, as before.
+ */
+import { POSE_FALLBACK, type BattlePose } from '../../../rendering/CharacterAtlas.js';
+import type { ProfileFrame } from '../../../types/weapons.js';
+
+/** The ATB keys a redrawn sheet carries (read by the Remix ATB, not by today's engine). */
+export const ATB_FRAMES = ['ready_gauge', 'victory_b', 'defend', 'walk_a', 'walk_b', 'offhand', 'chant_b', 'item',
+  'evade', 'run_a', 'run_b'] as const;
+export type AtbFrame = typeof ATB_FRAMES[number];
+
+/** A profile's bridge frames: `<p>_b1` ready -> k1, `<p>_b2` k2 -> k3, `<p>_b3` k3 -> ready. */
+export type BridgeFrame = `${'slash' | 'heavy' | 'thrust' | 'flail' | 'punch' | 'bow' | 'gun'}_b${1 | 2 | 3}`;
+
+export type HeroFrame = BattlePose | ProfileFrame | BridgeFrame | AtbFrame;
+
+/** The column of `name` in `poses`: the frame itself, else its keyframe fallback, else `ready` (else column 0). */
+export function frameIndex(poses: readonly string[], name: string): number {
+  let i = poses.indexOf(name);
+  if (i >= 0) return i;
+  const fb = POSE_FALLBACK[name as BattlePose];
+  if (fb) i = poses.indexOf(fb);
+  if (i >= 0) return i;
+  return Math.max(0, poses.indexOf('ready'));
+}
+
+/** The frame name a reader gets for `name` on a sheet whose frames are `poses`. */
+export function frameOf(poses: readonly string[], name: string): string {
+  return poses[frameIndex(poses, name)] ?? 'ready';
+}

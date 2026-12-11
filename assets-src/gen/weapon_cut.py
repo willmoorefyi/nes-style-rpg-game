@@ -1,0 +1,366 @@
+"""Pass HW (docs/HERO_WEAPON_PLAN.md 2.5): the weapon overlay sprites, cut from the user's ChatGPT shape sheets.
+
+  python3 -I assets-src/gen/weapon_cut.py record <sheet> <render.png> <layout.json>   # track a shape sheet
+  python3 -I assets-src/gen/weapon_cut.py review <dir>        # every weapon at its 32 angles, x4, for review
+  python3 -I assets-src/gen/weapon_cut.py check               # the atlas rebuilds byte for byte
+  (the build: `build_assets.py weapons_ai` calls build())
+
+A shape sheet draws each weapon horizontal, blade left, at the hero's native scale (the guide at
+`guide_px_per_art_px` render px per art px) with a 2 x 2 cyan dot on the grip. Each shape is keyed on magenta, its dot
+in-painted with the handle round it, brought to native px (majority colour per native px over one palette per shape),
+then recoloured per weapon (gen/weapons.yaml: `ramp`) and turned with RotSprite (rig_rotsprite: Scale2x x3, nearest
+rotate, 8 x 8 mode) about the grip to 32 angles (angle i: the blade points i x 11.25 deg, 0 = left, 90 = up). A stone
+copy maps every colour by luma onto STONE. Packed by shelves at native scale into assets/sprites/weapons-ai.{png,json}.
+15-bit colours, binary alpha, no hash order anywhere.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import shutil
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parent.parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import numpy as np
+import yaml
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+SHAPES = HERE / "weapon_shapes.yaml"
+WEAPONS = HERE / "weapons.yaml"
+ANGLES = 32
+PAGE_W = 2048
+SHAPE_COLORS = 10
+# The user's ruling (2026-12-10): swords stay at the drawn size; hammers and axes are drawn 1.5x (cut from the render at
+# 1.5x the native px, not resampled) until every weapon has its own sprite. A shape row's `scale` overrides.
+HEAVY = ("axe", "hammer")
+HEAVY_SCALE = 1.5
+
+
+def shape_scale(name: str, row: dict | None = None) -> float:
+    if row and "scale" in row:
+        return float(row["scale"])
+    return HEAVY_SCALE if name.endswith(HEAVY) else 1.0
+NAMES = {"KNIFE": "knife", "SHORT SWORD": "short_sword", "LONG SWORD": "long_sword", "GREAT SWORD": "great_sword",
+         "AXE": "axe", "HAMMER": "hammer", "STAFF": "staff", "CLAW": "claw", "DAGGER": "dagger", "RAPIER": "rapier",
+         "CURVED SWORD": "curved_sword", "KATANA": "katana", "GREAT AXE": "great_axe", "ROD": "rod"}
+
+
+def q15(c) -> tuple[int, int, int]:
+    return tuple(int(round(v / 255 * 31)) * 255 // 31 for v in c)
+
+
+def _ramp(*cols) -> list[tuple[int, int, int]]:
+    return [q15(c) for c in cols]
+
+
+# metal ramps, dark -> light (15-bit)
+RAMPS = {
+    "steel": _ramp((70, 78, 96), (128, 138, 156), (184, 192, 206), (236, 240, 248)),
+    "iron": _ramp((60, 60, 66), (104, 104, 112), (150, 150, 158), (200, 200, 206)),
+    "mythril": _ramp((40, 90, 120), (80, 150, 180), (140, 206, 222), (214, 246, 250)),
+    "silver": _ramp((96, 104, 120), (160, 168, 184), (214, 220, 230), (255, 255, 255)),
+    "gold": _ramp((120, 80, 16), (190, 140, 32), (238, 200, 72), (255, 244, 160)),
+    "white": _ramp((150, 150, 170), (200, 200, 216), (232, 232, 240), (255, 255, 255)),
+    "crimson": _ramp((96, 16, 32), (160, 32, 48), (214, 72, 80), (248, 150, 150)),
+    "rune": _ramp((56, 32, 104), (104, 64, 176), (160, 120, 232), (216, 200, 255)),
+    "coral": _ramp((136, 48, 56), (208, 96, 96), (248, 152, 136), (255, 216, 200)),
+    "flame": _ramp((144, 32, 8), (224, 88, 16), (255, 160, 32), (255, 232, 120)),
+    "ice": _ramp((48, 104, 168), (104, 168, 224), (176, 224, 248), (240, 255, 255)),
+    "jade": _ramp((24, 88, 56), (48, 144, 88), (104, 200, 128), (192, 240, 192)),
+    "dark": _ramp((32, 24, 48), (64, 56, 96), (112, 104, 152), (176, 168, 208)),
+    "poison": _ramp((48, 72, 24), (88, 128, 40), (144, 184, 64), (208, 232, 128)),
+}
+STONE = _ramp((56, 56, 56), (96, 96, 96), (136, 136, 136), (176, 176, 176), (216, 216, 216))
+
+
+def _load(p: Path) -> dict:
+    return (yaml.safe_load(p.read_text()) or {}) if p.exists() else {}
+
+
+def record(sheet: str, render: Path, layout: Path) -> Path:
+    dest = HERE / "user_art" / "weapons" / f"{sheet}.png"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(render, dest)
+    lay = json.loads(layout.read_text())
+    d = _load(SHAPES)
+    d.setdefault("sheets", {})[sheet] = {"file": str(dest.relative_to(HERE)),
+                                         "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
+                                         "tool": "ChatGPT (user Drive pipeline)", "layout": lay}
+    shapes = d.setdefault("shapes", {})
+    for name, _ in lay["items"]:
+        shapes[NAMES[name]] = {"sheet": sheet, "box": name}
+    SHAPES.write_text("# Pass HW weapon shape sheets (weapon_cut.py record). Generated; edit only `shapes` rows.\n"
+                      + yaml.safe_dump(d, sort_keys=True, width=120))
+    return dest
+
+
+def _render(s: dict) -> np.ndarray:
+    from gen import monster_sheet_cut as C
+    data = (HERE / s["file"]).read_bytes()
+    if hashlib.sha256(data).hexdigest() != s["sha256"]:
+        raise SystemExit(f"{s['file']}: sha256 does not match weapon_shapes.yaml")
+    return C.render_rgb(Image.open(HERE / s["file"]))
+
+
+def cut_shape(rgb: np.ndarray, box, k: float, name: str) -> tuple[np.ndarray, tuple[float, float]]:
+    """(native RGBA of the shape, grip point in it) from its box of the sheet render."""
+    from gen import hero_grip as G
+    from gen import monster_sheet_cut as C
+    from gen import pixelize as PX
+    x0, y0, x1, y1 = (int(v) for v in box)
+    sub = rgb[y0:y1, x0:x1].copy()
+    fg = C.figure_mask(sub)
+    cy, _ = G.marker_masks(sub)
+    if not cy.any():
+        raise SystemExit(f"weapon_cut: {name}: no cyan grip dot")
+    ys, xs = np.nonzero(cy)
+    dot = (float(xs.mean()), float(ys.mean()))
+    ring = G._ring(cy) & fg & ~cy
+    for _ in range(2):
+        ring = G._ring(ring | cy) & fg & ~cy
+    fill = np.median(sub[ring], 0).astype(np.uint8) if ring.any() else np.array([90, 60, 40], np.uint8)
+    sub[cy] = fill
+    fg = fg | cy
+    pieces = G._pieces(fg, 24)
+    if not pieces:
+        raise SystemExit(f"weapon_cut: {name}: no figure")
+    fg = max(pieces, key=lambda m: int(m.sum()))
+    pal = PX.sheet_palette([sub[fg]], SHAPE_COLORS, 0)
+    nat = C.native(sub, fg, k, pal)
+    bx0, _, _, by1 = C.bbox(fg)
+    nh = nat.shape[0] - 2
+    top = by1 + 1 - nh * k
+    return nat, ((dot[0] - bx0) / k + 1, (dot[1] - top) / k + 1)
+
+
+def _hsv_sat(c: np.ndarray) -> np.ndarray:
+    mx, mn = c.max(-1).astype(np.float64), c.min(-1).astype(np.float64)
+    return np.where(mx > 0, (mx - mn) / np.maximum(mx, 1), 0)
+
+
+def recolour(a: np.ndarray, ramp: list | None) -> np.ndarray:
+    """The shape's metal colours (saturation < 0.3, not its darkest) moved by luma rank onto `ramp`."""
+    if not ramp:
+        return a
+    out = a.copy()
+    op = a[..., 3] > 0
+    cols = np.unique(a[op][:, :3], axis=0)
+    luma = cols @ np.array([0.3, 0.59, 0.11])
+    dark = cols[int(luma.argmin())]
+    metal = [c for c in cols if _hsv_sat(c[None])[0] < 0.3 and not (c == dark).all()]
+    if not metal:
+        return a
+    metal.sort(key=lambda c: float(c @ np.array([0.3, 0.59, 0.11])))
+    for i, c in enumerate(metal):
+        j = min(len(ramp) - 1, int(i * len(ramp) / len(metal)))
+        m = op & (a[..., :3] == c).all(-1)
+        out[m, :3] = ramp[j]
+    return out
+
+
+def stone(a: np.ndarray) -> np.ndarray:
+    out = a.copy()
+    op = a[..., 3] > 0
+    luma = a[..., :3].astype(np.float64) @ np.array([0.3, 0.59, 0.11])
+    idx = np.clip((luma / 256 * len(STONE)).astype(int), 0, len(STONE) - 1)
+    out[op, :3] = np.array(STONE, np.uint8)[idx[op]]
+    return out
+
+
+def turn(a: np.ndarray, grip: tuple[float, float], deg: float) -> tuple[np.ndarray, tuple[float, float]]:
+    """`a` (blade left) turned so the blade points `deg` (90 up), about the grip: (cropped RGBA, grip in it)."""
+    from gen import rig_rotsprite as RS
+    m = a[..., 3] > 0
+    ys, xs = np.nonzero(m)
+    r = int(math.ceil(math.sqrt(((xs - grip[0]) ** 2 + (ys - grip[1]) ** 2).max()))) + 2
+    size = (2 * r + 1, 2 * r + 1)
+    out, om = RS.rotsprite(a, m, grip, (r, r), math.radians(deg), size)
+    out[~om] = 0
+    if not om.any():
+        return np.zeros((1, 1, 4), np.uint8), (0.0, 0.0)
+    ys, xs = np.nonzero(om)
+    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max(), ys.max()
+    return out[y0:y1 + 1, x0:x1 + 1].copy(), (round(float(r - x0), 2), round(float(r - y0), 2))
+
+
+def shapes() -> dict[str, tuple[np.ndarray, tuple[float, float]]]:
+    d = _load(SHAPES)
+    renders = {s: _render(v) for s, v in sorted((d.get("sheets") or {}).items())}
+    out = {}
+    for name, row in sorted((d.get("shapes") or {}).items()):
+        sh = d["sheets"][row["sheet"]]
+        rgb = renders[row["sheet"]]
+        lay = sh["layout"]
+        rs = rgb.shape[1] / lay["canvas"][0]
+        x0, y0, x1, y1 = lay["boxes"][row["box"]]
+        box = (x0 * rs, y0 * rs, x1 * rs, y1 * rs)
+        out[name] = cut_shape(rgb, box, float(lay["guide_px_per_art_px"]) * rs / shape_scale(name, row), name)
+    return out
+
+
+def build_frames() -> tuple[dict, list[str]]:
+    """{weapon id: {shape, standIn, frames: [(img, grip)] x 32, stone: [...]}} and the log."""
+    from gen.items_family import families
+    cfg = _load(WEAPONS)
+    sh = shapes()
+    fam = families()
+    out, log = {}, []
+    for wid, w in sorted(cfg["weapons"].items()):
+        shape, stand = w["shape"], False
+        if shape not in sh:
+            alt = cfg["stand_in"].get(fam.get(wid, ""))
+            if alt not in sh:
+                log.append(f"{wid}: no shape {shape} and no stand-in drawn: left out (the runtime's family stand-in)")
+                continue
+            log.append(f"{wid}: shape {shape} not drawn yet: stand-in {alt}")
+            shape, stand = alt, True
+        base, grip = sh[shape]
+        img = recolour(base, RAMPS.get(w.get("ramp")) if w.get("ramp") else None)
+        frames = [turn(img, grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
+        st = [turn(stone(img), grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
+        out[wid] = {"shape": shape, "standIn": stand, "frames": frames, "stone": st}
+    return out, log
+
+
+def pack(items: list[tuple[str, int, np.ndarray]]) -> tuple[np.ndarray, dict]:
+    """Shelf-pack (key, index, img) by height then key, 1 px gutters: (page RGBA, {(key, index): (x, y)})."""
+    order = sorted(items, key=lambda t: (-t[2].shape[0], t[0], t[1]))
+    x = y = sh = 0
+    pos = {}
+    for key, i, img in order:
+        h, w = img.shape[:2]
+        if x + w + 1 > PAGE_W:
+            x, y, sh = 0, y + sh + 1, 0
+        pos[(key, i)] = (x, y)
+        x += w + 1
+        sh = max(sh, h)
+    H = y + sh
+    page = np.zeros((max(1, H), PAGE_W, 4), np.uint8)
+    for key, i, img in order:
+        px, py = pos[(key, i)]
+        page[py:py + img.shape[0], px:px + img.shape[1]] = img
+    return page, pos
+
+
+def build(out_dir: Path) -> list[str]:
+    if not SHAPES.exists():
+        print("weapons_ai: no shape sheets recorded (gen/weapon_shapes.yaml)")
+        return []
+    ws, log = build_frames()
+    items = []
+    for wid, w in ws.items():
+        for i, (img, _) in enumerate(w["frames"]):
+            items.append((wid, i, img))
+        for i, (img, _) in enumerate(w["stone"]):
+            items.append((wid, ANGLES + i, img))
+    page, pos = pack(items)
+    weapons = {}
+    for wid, w in ws.items():
+        def rows(fr, off):
+            return [[*(int(v) for v in pos[(wid, off + i)]), int(img.shape[1]), int(img.shape[0]), float(g[0]), float(g[1])]
+                    for i, (img, g) in enumerate(fr)]
+        e = {"shape": w["shape"], "frames": rows(w["frames"], 0), "stone": rows(w["stone"], ANGLES)}
+        if w["standIn"]:
+            e["standIn"] = True
+        weapons[wid] = e
+    out_dir.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(page, "RGBA").save(out_dir / "weapons-ai.png", optimize=False)
+    (out_dir / "weapons-ai.json").write_text(json.dumps({
+        "version": 1, "texScale": 1, "page": {"file": "weapons-ai.png", "w": PAGE_W, "h": int(page.shape[0])},
+        "angles": ANGLES, "weapons": weapons}, indent=1) + "\n")
+    return log
+
+
+def review(out: Path, s: int = 4) -> Path:
+    ws, log = build_frames()
+    out.mkdir(parents=True, exist_ok=True)
+    cell = max(max(max(img.shape[:2]) for img, _ in w["frames"]) for w in ws.values()) + 4
+    im = Image.new("RGB", (cell * s * 8, cell * s * 4 * len(ws) // 1 + 1), (60, 60, 72))
+    rows = []
+    for wid, w in ws.items():
+        sheet = Image.new("RGB", (cell * s * 16, cell * s * 2 + 20), (60, 60, 72))
+        from PIL import ImageDraw
+        dr = ImageDraw.Draw(sheet)
+        dr.text((4, 2), f"{wid} ({w['shape']}{', stand-in' if w['standIn'] else ''})", fill=(240, 240, 240))
+        for i, (img, g) in enumerate(w["frames"]):
+            c, r = i % 16, i // 16
+            big = Image.fromarray(img, "RGBA").resize((img.shape[1] * s, img.shape[0] * s), Image.Resampling.NEAREST)
+            ox, oy = c * cell * s + (cell * s - big.width) // 2, 20 + r * cell * s + (cell * s - big.height) // 2
+            sheet.paste(big, (ox, oy), big)
+            gx, gy = ox + g[0] * s, oy + g[1] * s
+            dr.ellipse([gx - 3, gy - 3, gx + 3, gy + 3], outline=(0, 255, 255))
+        rows.append(sheet)
+    im = Image.new("RGB", (rows[0].width, sum(r.height for r in rows)), (60, 60, 72))
+    y = 0
+    for r in rows:
+        im.paste(r, (0, y))
+        y += r.height
+    p = out / "weapons_review.png"
+    im.save(p)
+    (out / "weapons_log.txt").write_text("\n".join(log) + "\n")
+    return p
+
+
+def check() -> list[str]:
+    import tempfile
+    live = HERE.parent.parent / "assets" / "sprites"
+    with tempfile.TemporaryDirectory() as t:
+        build(Path(t))
+        fails = []
+        for f in ("weapons-ai.png", "weapons-ai.json"):
+            if (Path(t) / f).read_bytes() != (live / f).read_bytes():
+                fails.append(f"{f}: does not rebuild byte for byte")
+        return fails
+
+
+def selftest() -> list[str]:
+    fails = []
+    a = np.zeros((7, 21, 4), np.uint8)
+    a[2:5, 1:16] = (200, 200, 210, 255)          # the blade, left
+    a[2:5, 16:20] = (120, 70, 30, 255)           # the handle, right
+    a[[1, 5], 1:20] = (16, 16, 16, 255)
+    grip = (18.0, 3.0)
+    for deg, want in ((0, "left"), (90, "up"), (180, "right"), (270, "down")):
+        img, g = turn(a, grip, deg)
+        ys, xs = np.nonzero((img[..., 3] > 0) & (img[..., 0] > 180))
+        dx, dy = xs.mean() - g[0], ys.mean() - g[1]
+        got = "left" if dx < -3 else "right" if dx > 3 else "up" if dy < -3 else "down" if dy > 3 else "?"
+        if got != want:
+            fails.append(f"turn {deg}: blade points {got}, want {want}")
+    r = recolour(a, RAMPS["gold"])
+    if (r[3, 5, :3] == a[3, 5, :3]).all():
+        fails.append("recolour left the blade")
+    if not (r[3, 17, :3] == a[3, 17, :3]).all():
+        fails.append("recolour moved the handle")
+    if shape_scale("hammer") != 1.5 or shape_scale("great_axe") != 1.5 or shape_scale("long_sword") != 1.0 \
+            or shape_scale("thor_hammer") != 1.5 or shape_scale("hammer", {"scale": 1.2}) != 1.2:
+        fails.append("shape_scale: hammers and axes 1.5x, swords 1.0")
+    return fails
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["record"] and len(argv) == 4:
+        print(record(argv[1], Path(argv[2]), Path(argv[3])))
+    elif argv[:1] == ["review"] and len(argv) == 2:
+        print(review(Path(argv[1])))
+    elif argv[:1] == ["check"]:
+        f = check()
+        print("\n".join(f) or "weapons_ai: OK")
+        return 1 if f else 0
+    elif argv[:1] == ["selftest"]:
+        f = selftest()
+        print("\n".join(f) or "weapon_cut selftest: OK")
+        return 1 if f else 0
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

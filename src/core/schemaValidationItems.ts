@@ -5,6 +5,7 @@
  */
 import { ValidationError } from './schemaValidation.js';
 import type { ItemData } from '../types/index.js';
+import { WEAPON_FAMILIES } from '../types/weapons.js';
 
 function fail(path: string, expected: string, value: unknown): never {
   throw new ValidationError(`${path}: expected ${expected}, got ${value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value}`);
@@ -34,6 +35,9 @@ export function validateItemData(data: unknown): ItemData {
   for (const k of ['hit', 'crit', 'weight']) if (data[k] !== undefined) assertNumber(`ItemData.${k}`, data[k]);
   if (data.slot !== undefined && !VALID_SLOTS.includes(data.slot as string)) {
     throw new ValidationError(`ItemData.slot: expected one of ${VALID_SLOTS.join(', ')}, got ${data.slot}`);
+  }
+  if (data.family !== undefined && !(WEAPON_FAMILIES as readonly unknown[]).includes(data.family)) {
+    throw new ValidationError(`ItemData.family: expected one of ${WEAPON_FAMILIES.join(', ')}, got ${data.family}`);
   }
   if (data.description !== undefined) assertString('ItemData.description', data.description);
   if (data.prompt !== undefined) assertString('ItemData.prompt', data.prompt);

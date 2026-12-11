@@ -38,6 +38,35 @@ candidate import) or a render PNG. For a hero, the id is the class id (`assets-s
      tail or hind legs stretching back during a lunge is fine; HURT recoils away from the heroes;
    - heroes: matches its class's other frames (outfit, weapon, colours, age).
 
+## Heroes with an overlaid weapon (pass HW, `<class>@hw`)
+The body sheet has no weapon; the game draws one over it. Review the COMPOSITES, never the bare sheet:
+`python3 -I assets-src/gen/hero_hw_review.py <class> --out /tmp/sprite_review/<class>/ --summary` writes every
+sequence as `<class>_<seq>_frames.png` (all frames, bridges included, labelled) plus `<class>_summary.png`, all on
+magenta: magenta showing INSIDE the figure is a see-through hole. Read the lint first
+(`python3 -I assets-src/gen/hero_weapon_lint.py <class>`): its warnings (hole, colour, flip, face, side, found) are
+leads to look at. Then check EVERY frame of every `_frames.png` strip (bridges too: a defect only in a bridge is
+reported on the key it is made from) against this list. Each item is a defect the user found (2026-12-10) that an
+earlier review let through:
+- the weapon's handle starts INSIDE a closed fist: never at the elbow or mid-forearm, never along the arm's own line
+  as if it grew out of the arm, never floating beside the hand;
+- two-handed holds: the haft passes through BOTH fists and the head is beyond the front fist;
+- the weapon stays in the same (front, screen-left) hand through a sequence, and never flips to point backward
+  between neighbouring frames (a wind-up raised over the shoulder is fine);
+- nothing goes below the feet line (a planted kneel blade may);
+- the weapon follows the hand (user, 2026-12-10): in front of the body when its hand is in front (even across the
+  thighs or chest), behind only when the hand is drawn behind the body or shield; a blade over the FACE is a
+  "placement:" fix to turn it clear, never to send it behind;
+- sizes: swords at the drawn size, hammers and axes 1.5x (a deliberate chunky head, not a defect);
+- see-through holes inside the figure (a hand, the armour, a shield): magenta where there should be body;
+- the colours stay the same from frame to frame: hair, trousers, skin, cloth (keys from different renders can be
+  shaded differently: compare each frame with READY side by side);
+- anatomy: each arm on its own side of the body (never both arms crossing the same side), the torso and limbs the
+  same size as READY, the head turned the same way;
+- the pose reads as what it is (a draw-back reads as pulled back, a raise as overhead) and the same 3/4 view as READY.
+A placement problem (the right hand, the wrong angle) can often be fixed without a redraw: say so in `problem`
+("placement:" prefix) and say where the fist is and which way the weapon should point. A drawing problem gets a
+redraw `fix_note` as usual.
+
 ## Frame -> key names
 Report on the DRAWN keys: atk_wind2 = WIND, atk_mid = SWING (bosses; else a tween), attack = ATTACK, atk_follow =
 FOLLOW (bosses; else a tween), attack_raise = RAISE, hurt = HURT, cast = CAST, special = SPECIAL, charge = CHARGE,

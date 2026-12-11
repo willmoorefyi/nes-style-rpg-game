@@ -55,6 +55,7 @@ class Sheet:
 
     def __init__(self, sid: str, frames: dict[str, np.ndarray], sequences: dict[str, list[str]], floating=False):
         self.sid, self.frames, self.sequences, self.floating = sid, frames, sequences, floating
+        self.grips: dict[str, dict] = {}        # pass HW sheets only (sprite_lint.dir_sheet)
         self.masks = {k: v[..., 3] > 0 for k, v in frames.items()}
         y0, y1, x0, x1 = bbox(self.masks["idle"])
         self.H, self.W = y1 - y0 + 1, x1 - x0 + 1
@@ -210,7 +211,26 @@ def check_strip(s: Sheet) -> list[tuple[str, dict]]:
     return out
 
 
-CHECKS = (check_motion, check_side, check_limbs, check_strip)
+def check_grip(s: Sheet) -> list[tuple[str, dict]]:
+    """Pass HW (plan 2.4): a held grip sits on its fist (opaque body within GRIP_R px), so the overlaid weapon never
+    floats off the hand; and a one-hand grip stays in the same hand (`n`) through the sheet."""
+    out = []
+    hands = {g.get("hand", "n") for g in s.grips.values() if "at" in g and not g.get("two_hand")}
+    for f, g in s.grips.items():
+        if f not in s.frames or "at" not in g:
+            continue
+        x, y = g["at"]
+        m = s.masks[f]
+        y0, y1, x0, x1 = max(0, int(y - GRIP_R)), int(y + GRIP_R) + 1, max(0, int(x - GRIP_R)), int(x + GRIP_R) + 1
+        if not m[y0:y1, x0:x1].any():
+            out.append((f, flag("grip", "error", f"the grip at ({x:.0f}, {y:.0f}) has no fist within {GRIP_R} px", 1.0)))
+    if len(hands) > 1:
+        out.append(("idle", flag("grip", "error", f"one-hand grips change hands across the sheet ({sorted(hands)})", 1.0)))
+    return out
+
+
+GRIP_R = 2.5
+CHECKS = (check_motion, check_side, check_limbs, check_strip, check_grip)
 
 
 def lint(s: Sheet) -> dict[str, list[dict]]:

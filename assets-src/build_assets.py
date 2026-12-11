@@ -154,6 +154,15 @@ def build_battle_ai() -> None:
         for c, e in page_sheets.items():
             sheets_big[c] = {"row": e["row"], "page": n, "inbetweens": e["inbetweens"]}
         pages.append((img, list(page_ids)))
+    from gen import hero_hw_atlas as HWA          # pass HW: the <class>@hw rows on one more native-scale page
+    hw_img, hw_sheets, hw_log = HWA.build(APPROVED)
+    if hw_img is not None:
+        BA.page_fits(hw_img, "the pass-HW page")
+        pages.append((hw_img, list(hw_sheets)))
+        for c, e in hw_sheets.items():
+            sheets_big[c] = {**e, "page": len(pages)}
+        for line in hw_log:
+            print(f"battle_ai: hw {line}")
     if pages:
         for i, (img, _) in enumerate(pages, start=1):
             img.save(out / f"battle-characters-ai-{i}.png")
@@ -387,6 +396,7 @@ STAGES = {
     "audio": lambda: build_optional("audio"),
     "fx": lambda: __import__("importlib").import_module("fx.build_fx").build(ASSETS),  # battle-fx atlas (assets-src/fx)
     "colossus": build_colossus,
+    "weapons_ai": lambda: [print(f"weapons_ai: {x}") for x in __import__("gen.weapon_cut", fromlist=["build"]).build(ASSETS / "sprites")],  # pass HW
     "vehicles": lambda: __import__("vehicles").build(ASSETS),  # code-drawn ship / airship / canoe (pass W, W1-A)
 }
 

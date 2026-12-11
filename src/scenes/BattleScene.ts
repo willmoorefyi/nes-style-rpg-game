@@ -22,6 +22,7 @@ import { createPromptIndicator, destroyPromptIndicator } from './battle/battleMe
 import { ActiveHeroMarker } from './battle/ActiveHeroMarker.js';
 import { enemyAnimPreview } from './battle/enemyAnimPreview.js';
 import { kneelPreview } from './battle/kneelPreview.js';
+import { heroMotionPreview } from './battle/weapon/heroMotionPreview.js';
 import { FormChangeView } from './battle/formChangeView.js';
 import { RunAwayView } from './battle/RunAwayView.js';
 import { BATTLE_MESSAGE_FONT, BATTLE_MESSAGE_LINE, BATTLE_MESSAGE_HEIGHT, STRIP_Y, STRIP_HEIGHT, ENEMY_WINDOW, COMMAND_WINDOW,
@@ -208,7 +209,8 @@ export class BattleScene implements Scene {
     dt = this.devClock?.frameDt(dt) ?? dt;  // dev ?battleStep= / ?enemyAnim= / &slow=: before anything else
     dt *= this.config.boosts?.speed ?? 1;   // the Battle speed boost: messages, waits and animations alike
     enemyAnimPreview.tick(this.display, this.battle.allEnemies.map(e => e.displayName), this.layers.hud, dt, this.devClock?.stepping);
-    kneelPreview.tick(this.display, this.battle, this.layers.hud, dt);   // dev ?kneel= / &poseLabel=1 (docs/KNEEL_PLAN.md 8)
+    kneelPreview.tick(this.display, this.battle, this.layers.hud, dt);
+    heroMotionPreview.tick(this.display.party, this.config.party.map((c) => c.classData), dt);   // pass HW: scenario heroAnim   // dev ?kneel= / &poseLabel=1 (docs/KNEEL_PLAN.md 8)
     this.messageText.update(dt);
     this.layers.update(dt);
     this.display.update(dt);

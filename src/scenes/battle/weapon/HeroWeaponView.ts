@@ -1,0 +1,112 @@
+/**
+ * Pass HW (docs/HERO_WEAPON_PLAN.md 2.1 B1, 2.9): a hero's weapon and fist patch, drawn as siblings of its body
+ * sprite in the same layer (PixiJS 8 cannot draw a child behind its parent): `back` weapon under the body, `front`
+ * weapon over it and the fist over the weapon. The body stays the party sprite every reader already reads (D-HW11);
+ * the siblings copy its transform, alpha, visibility and tint on every render (`onRender`), so a lunge, a shake, the
+ * KO fade, a status tint and the run-away mirror carry the weapon too.
+ */
+import { Graphics, Sprite, Texture, type Container } from 'pixi.js';
+import type { ItemData } from '../../../types/index.js';
+import type { HeroSheetFrames } from '../../../rendering/heroSheet.js';
+import { WEAPON_SCALE, type WeaponArt } from '../../../rendering/WeaponArt.js';
+import { stoneTextures } from '../fx/stoneTextures.js';
+import { placeWeapon, placeholderBar, unionBox, type Box, type Grip, type Placement } from './gripPlacement.js';
+
+export class HeroWeaponView {
+  readonly weapon = new Sprite(Texture.EMPTY);
+  readonly fist = new Sprite(Texture.EMPTY);
+  readonly bar = new Graphics();
+  private placed: Placement | null = null;
+  private barOn = false;
+  private fistOn = false;
+  private item: ItemData | null = null;
+
+  constructor(private body: Sprite, private readonly hero: HeroSheetFrames, private readonly art: WeaponArt) {
+    for (const s of [this.weapon, this.fist, this.bar]) {
+      s.visible = false;
+      s.label = 'heroWeapon';
+      s.onRender = () => this.follow(s);
+    }
+  }
+
+  /** The late-art swap: the new body sprite keeps the weapon (D-HW11). */
+  rebind(body: Sprite): void {
+    this.body = body;
+    this.order();
+  }
+
+  setWeapon(item: ItemData | null): void { this.item = item; }
+  get weaponItem(): ItemData | null { return this.item; }
+
+  /** Show frame `name` (a column of the sheet): the weapon at its grip, the fist patch, or nothing. */
+  show(name: string, stone: boolean): void {
+    const g: Grip | undefined = this.hero.grips[name];
+    const wf = this.item && g ? this.art.frames(this.item) : null;
+    this.placed = wf && g ? placeWeapon(g, wf.frames, WEAPON_SCALE) : null;
+    this.weapon.visible = !!this.placed;
+    if (this.placed && wf) {
+      this.weapon.texture = (stone ? wf.stone : wf.textures)[this.placed.index];
+    }
+    const fistTex = this.placed && g?.z === 'front' ? this.hero.fists[this.hero.poses.indexOf(name)] : null;
+    this.fistOn = !!fistTex;
+    this.fist.visible = this.fistOn;
+    if (fistTex) this.fist.texture = stone ? stoneTextures.of(fistTex) : fistTex;
+    this.barOn = !!(this.item && g && !wf && this.art.atlasFailed);
+    this.bar.visible = this.barOn;
+    if (this.barOn && g) {
+      const [x0, y0, x1, y1] = placeholderBar(g).map((v) => v * WEAPON_SCALE);
+      this.bar.clear().moveTo(x0, y0).lineTo(x1, y1).stroke({ width: 3 * WEAPON_SCALE, color: stone ? 0x9a9a9a : 0xb8b8c8 });
+    }
+    this.order(g?.z ?? 'back');
+  }
+
+  /** The weapon's box at frame `name` (the contact frame for the lunge's reach), local px; null without one. */
+  boxAt(name: string): Box | null {
+    const g = this.hero.grips[name];
+    const wf = this.item && g ? this.art.frames(this.item) : null;
+    return wf && g ? placeWeapon(g, wf.frames, WEAPON_SCALE)?.box ?? null : null;
+  }
+
+  /** The weapon's box in the body's local px (null: no weapon shown). */
+  get box(): Box | null { return this.placed?.box ?? null; }
+
+  /** Body (its local cell) united with the weapon box, local px. */
+  extent(cell: Box): Box {
+    return this.placed ? unionBox(cell, this.placed.box) : cell;
+  }
+
+  private order(z: 'front' | 'back' = this.placed?.z ?? 'back'): void {
+    const parent: Container | null = this.body.parent;
+    if (!parent) return;
+    if (this.weapon.parent === parent && this.fist.parent === parent) {
+      const w = parent.getChildIndex(this.weapon);
+      const b = parent.getChildIndex(this.body);
+      if (z === 'back' ? w + 3 === b : w === b + 1) return;      // already in place
+    }
+    for (const s of [this.weapon, this.bar, this.fist]) if (s.parent) s.parent.removeChild(s);
+    const at = parent.getChildIndex(this.body) + (z === 'back' ? 0 : 1);   // back: under the body; front: over it
+    parent.addChildAt(this.fist, at);       // the fist over the weapon, the weapon (or its bar) next to the body
+    parent.addChildAt(this.bar, at);
+    parent.addChildAt(this.weapon, at);
+  }
+
+  /** Copy the body's transform and look; the weapon's local origin sits at the body's local point of its placement. */
+  private follow(s: Sprite | Graphics): void {
+    const b = this.body;
+    const on = s === this.weapon ? !!this.placed : s === this.fist ? this.fistOn : this.barOn;
+    s.visible = on && b.visible && !!b.parent;
+    s.alpha = b.alpha;
+    s.tint = b.tint;
+    s.scale.set(b.scale.x, b.scale.y);
+    const off = s === this.weapon && this.placed ? this.placed : { x: 0, y: 0 };
+    s.pivot.set(b.pivot.x - off.x, b.pivot.y - off.y);
+    s.position.set(b.x, b.y);
+  }
+
+  destroy(): void {
+    for (const s of [this.weapon, this.fist, this.bar]) {
+      s.onRender = null;
+      s.destroy();
+    }
+  }
+}

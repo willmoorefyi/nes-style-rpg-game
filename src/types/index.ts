@@ -155,6 +155,7 @@ export interface ItemData {
   hit?: number;
   /** Weapon critical chance out of 200; missing means 0. */
   crit?: number;
+  family?: import('./weapons.js').WeaponFamily;   // pass HW: a weapon's family (its look and attack motion)
   /** Armour weight, subtracted from evade; missing means 0. */
   weight?: number;
   /** One-line help text for menus and shops (what the item does). */

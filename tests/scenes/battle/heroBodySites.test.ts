@@ -13,7 +13,7 @@ const PAT = /\.getBounds\(\)|\.getLocalBounds\(\)|headOf\(|\b(sprite|target|acto
 
 /** file -> [reads, reason]. */
 const ALLOW: Record<string, [number, string]> = {
-  'src/scenes/battle/heroBody.ts': [10, 'the helper itself (an unregistered sprite answers its own x / y / size / bounds)'],
+  'src/scenes/battle/heroBody.ts': [11, 'the helper itself (an unregistered sprite answers its own x / y / size / bounds; pass HW: the weapon overlay lead)'],
   'src/scenes/battle/ActiveHeroMarker.ts': [2, 'headOf: known heads of oversize frames (7.2); homeX: moves the whole sprite (the step)'],
   'src/scenes/battle/AiEnemyView.ts': [2, 'enemy only: places the enemy sprites'],
   'src/scenes/battle/BattleEffects.ts': [4, 'elementFlash: the whole frame flashes (lance included), or a placeholder box'],

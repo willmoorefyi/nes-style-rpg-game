@@ -1,0 +1,55 @@
+# Pass HW (docs/HERO_WEAPON_PLAN.md 2.2, 2.3): how heroes use each weapon family in battle.
+# Read by the game (DataLoader.loadWeaponMotion, src/core/schemaValidationWeaponMotion.ts) and by the matrix
+# (src/data/heroProfiles.ts, `npm run hero-profiles`). A weapon's family is its `family` in items.yaml.
+
+# Each family's default profile.
+families:
+  sword: slash
+  katana: slash
+  great_sword: heavy
+  rapier: thrust
+  knife: thrust
+  axe: heavy
+  hammer: heavy
+  staff: bludgeon
+  nunchaku: flail
+  claw: punch
+  spear: thrust
+  bow: bow
+  gun: gun
+  instrument: bludgeon
+  tome: bludgeon
+  tool: bludgeon
+
+# advance: the hero runs in (melee) or acts in place; frames: per drawn key, 60 fps; effect: the contact hit.
+profiles:
+  slash:    {advance: true,  frames: [8, 6, 10], effect: slash}
+  heavy:    {advance: true,  frames: [12, 6, 12], effect: impact}
+  thrust:   {advance: true,  frames: [8, 6, 8],  effect: stab}
+  bludgeon: {advance: true,  frames: [8, 6, 10], effect: blunt}
+  flail:    {advance: true,  frames: [8, 12, 8], effect: whip}
+  punch:    {advance: true,  frames: [6, 6, 8],  effect: punch}
+  bow:      {advance: false, frames: [10, 12, 8], effect: arrow}
+  gun:      {advance: false, frames: [10, 6, 10], effect: shot}
+
+unarmed: punch
+fallback: [punch, thrust, slash, attack]
+
+# Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
+classes:
+  warrior: {preview: long_sword}
+  knight: {preview: long_sword}
+  thief: {preview: small_knife}
+  ninja: {preview: katana}
+  monk: {preview: wooden_nunchaku}
+  master: {preview: iron_nunchaku}
+  white_mage: {preview: staff}
+  white_wizard: {preview: heal_staff}
+  black_mage: {preview: small_knife}
+  black_wizard: {preview: mage_staff}
+  red_mage: {preview: rapier}
+  red_wizard: {preview: sabre}
+  legionnaire: {override: {sword: thrust}}
+  centurion: {override: {sword: thrust}}
+  fencer: {override: {sword: thrust}}
+  duelist: {override: {sword: thrust}}

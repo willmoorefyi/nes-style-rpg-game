@@ -39,7 +39,15 @@ def atlas_sheet(atlas: Atlas, sid: str) -> Sheet:
 
 def dir_sheet(d: Path) -> Sheet:
     sid, frames, floating = read_sheet_dir(d)
-    return Sheet(sid, frames, sequences_of(frames), floating)
+    s = Sheet(sid, frames, sequences_of(frames), floating)
+    meta = d / "battle.json"
+    if meta.exists():                      # pass HW: the measured grips, by the lint's frame names
+        import json as _json
+        from gen.sprite_lint_strips import HW_FRAME
+        m = _json.loads(meta.read_text())
+        if m.get("pass") == "HW":
+            s.grips = {HW_FRAME.get(k, k): g for k, g in (m.get("grips") or {}).items()}
+    return s
 
 
 def table(results: dict[str, dict[str, list[dict]]]) -> list[str]:

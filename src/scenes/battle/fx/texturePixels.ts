@@ -16,6 +16,7 @@ export function readPixels(tex: Texture): Pixels | null {
   const { x, y, width, height } = tex.frame;
   const w = Math.round(width);
   const h = Math.round(height);
+  const r = tex.source?.resolution ?? 1;   // pass HW: a native page (resolution 0.5) is read at its page px, drawn x2
   if (w <= 0 || h <= 0) return null;
   try {
     const canvas = document.createElement('canvas');
@@ -23,7 +24,8 @@ export function readPixels(tex: Texture): Pixels | null {
     canvas.height = h;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return null;
-    ctx.drawImage(resource, x, y, w, h, 0, 0, w, h);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(resource, x * r, y * r, w * r, h * r, 0, 0, w, h);
     return { data: ctx.getImageData(0, 0, w, h).data, w, h };
   } catch (err) {
     if (!warned) console.warn('Status visuals: could not read a battle texture; no stone grey / head anchor for it', err);

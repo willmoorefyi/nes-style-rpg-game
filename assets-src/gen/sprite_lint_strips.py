@@ -17,6 +17,9 @@ LABEL_H = 14
 POSE_FRAME = {"idle": "idle", "ready": "idle", "wind": "atk_wind2", "swing": "atk_mid", "attack": "attack",
               "follow": "atk_follow", "raise": "attack_raise", "hurt": "hurt", "cast": "cast", "special": "special",
               "charge": "charge", "kneel": "kneel", "down": "kneel"}
+# pass HW sheets (approved/<class>/hw): the drawn profile keys stand in the attack slots; every other key by its name
+HW_FRAME = {"ready": "idle", "slash_wind": "atk_wind2", "slash_strike": "attack", "slash_follow": "atk_follow",
+            "heavy_raise": "attack_raise", "heavy_strike": "atk_swing", "punch_jab": "special"}
 
 
 def write_strip(path: Path, sid: str, frames: dict[str, np.ndarray], sequences: dict[str, list[str]],
@@ -67,7 +70,7 @@ def read_sheet_dir(d: Path) -> tuple[str, dict[str, np.ndarray], bool]:
         poses = meta.get("poses") or (["kneel"] if "kneel" in js.stem else [])
         cols = (meta.get("layout") or [1, 1])[0]
         for i, pose in enumerate(poses):
-            name = POSE_FRAME.get(pose)
+            name = HW_FRAME.get(pose, pose) if meta.get("pass") == "HW" else POSE_FRAME.get(pose)
             x, y = (i % cols) * gw, (i // cols) * gh
             if name and name not in frames and y + gh <= a.shape[0] and x + gw <= a.shape[1]:
                 frames[name] = a[y:y + gh, x:x + gw].copy()

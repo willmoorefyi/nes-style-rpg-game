@@ -14,6 +14,7 @@
     "quest": "NODE_OPTIONS=--max-old-space-size=8192 vite-node scripts/quest-verify.ts",
     "travel": "NODE_OPTIONS=--max-old-space-size=8192 vite-node scripts/travel-report.ts",
     "sites": "vite-node scripts/sites-solve.ts",
+    "hero-profiles": "vite-node scripts/hero-profiles.ts",
     "sites:pairs": "vite-node scripts/sites-pairs.ts",
     "sites:walk": "vite-node scripts/sites-walk.ts",
     "grind-fit": "NODE_OPTIONS=--max-old-space-size=8192 vite-node scripts/grind-fit.ts",

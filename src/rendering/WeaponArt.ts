@@ -1,0 +1,114 @@
+/**
+ * Pass HW (docs/HERO_WEAPON_PLAN.md 2.5, 2.9): the weapon atlas (assets/sprites/weapons-ai.{png,json}, native scale,
+ * drawn x2) and weapon-motion.yaml, loaded once. A weapon missing from the atlas takes a family stand-in (logged once);
+ * an atlas that fails to load logs one console.error and `frames` answers null (the view draws a placeholder bar).
+ */
+import { Assets, Rectangle, Texture } from 'pixi.js';
+import { AssetLoader } from '../core/AssetLoader.js';
+import { DataLoader } from '../core/DataLoader.js';
+import type { ItemData } from '../types/index.js';
+import type { WeaponMotionData } from '../types/weapons.js';
+import type { WeaponFrame } from '../scenes/battle/weapon/gripPlacement.js';
+import { fetchJson } from './fetchJson.js';
+
+const META = 'assets/sprites/weapons-ai.json';
+const DIR = 'assets/sprites';
+const MOTION = 'assets/data/weapon-motion.yaml';
+/** Every battle sprite is drawn at 2 screen px per native px. */
+export const WEAPON_SCALE = 2;
+
+export interface WeaponAtlasEntry { shape: string; standIn?: boolean; frames: WeaponFrame[]; stone: WeaponFrame[] }
+export interface WeaponAtlasMeta {
+  version: number; texScale: number; page: { file: string; w: number; h: number }; angles: number;
+  weapons: Record<string, WeaponAtlasEntry>;
+}
+
+export interface WeaponFrames { frames: WeaponFrame[]; textures: Texture[]; stone: Texture[]; standIn: boolean }
+
+export class WeaponArt {
+  meta: WeaponAtlasMeta | null = null;
+  motion: WeaponMotionData | null = null;
+  private page: Texture | null = null;
+  private failed = false;
+  private loading: Promise<void> | null = null;
+  private cache = new Map<string, WeaponFrames>();
+  private logged = new Set<string>();
+
+  get isLoaded(): boolean { return !!this.motion && (!!this.page || this.failed); }
+  get atlasFailed(): boolean { return this.failed; }
+
+  load(): Promise<void> {
+    if (this.isLoaded) return Promise.resolve();
+    this.loading ??= this.fetchAll().finally(() => { this.loading = null; });
+    return this.loading;
+  }
+
+  /** Tests: install data directly. */
+  setData(meta: WeaponAtlasMeta | null, page: Texture | null, motion: WeaponMotionData): void {
+    this.meta = meta;
+    this.page = page;
+    this.failed = !meta || !page;
+    this.motion = motion;
+    this.cache.clear();
+  }
+
+  private async fetchAll(): Promise<void> {
+    try {
+      this.motion = await new DataLoader(new AssetLoader()).loadWeaponMotion(MOTION);
+    } catch (err) {
+      console.error('Weapon overlay: weapon-motion.yaml failed to load; heroes play their core attack', err);
+    }
+    try {
+      const meta = await fetchJson<WeaponAtlasMeta>(META);
+      const page = await Assets.load<Texture>(`${DIR}/${meta.page.file}`);
+      page.source.scaleMode = 'nearest';
+      page.source.resolution = (meta.texScale ?? 1) / WEAPON_SCALE;   // native px drawn x2 (heroTexPx)
+      this.meta = meta;
+      this.page = page;
+    } catch (err) {
+      this.failed = true;
+      console.error('Weapon overlay: weapons-ai.json failed to load; weapons are drawn as placeholder bars', err);
+    }
+  }
+
+  /** The frames of weapon `item` (its own, else a stand-in of its family, else any weapon), or null (no atlas). */
+  frames(item: ItemData): WeaponFrames | null {
+    const meta = this.meta;
+    if (!meta || !this.page) return null;
+    let id = item.id;
+    if (!meta.weapons[id]) {
+      id = standInFor(item, meta) ?? '';
+      if (!this.logged.has(item.id)) {
+        this.logged.add(item.id);
+        console.warn(`Weapon overlay: no art for ${item.id}; drawn as ${id || 'nothing'} (family stand-in)`);
+      }
+      if (!id) return null;
+    }
+    const hit = this.cache.get(id);
+    if (hit) return hit;
+    const e = meta.weapons[id];
+    const k = WEAPON_SCALE;
+    const tex = (f: WeaponFrame) => new Texture({ source: this.page!.source, frame: new Rectangle(f[0] * k, f[1] * k, f[2] * k, f[3] * k) });
+    const out = { frames: e.frames, textures: e.frames.map(tex), stone: (e.stone ?? e.frames).map(tex), standIn: id !== item.id || !!e.standIn };
+    this.cache.set(id, out);
+    return out;
+  }
+}
+
+/** Stand-in families: the atlas shape names a family draws with when its own weapon has no art. */
+const FAMILY_SHAPES: Record<string, string[]> = {
+  sword: ['long_sword', 'short_sword'], katana: ['katana', 'long_sword'], great_sword: ['great_sword', 'long_sword'],
+  rapier: ['rapier', 'short_sword'], knife: ['knife', 'dagger'], axe: ['axe', 'great_axe'], hammer: ['hammer'],
+  staff: ['staff', 'rod'], nunchaku: ['nunchaku', 'staff'], claw: ['claw'],
+};
+
+export function standInFor(item: Pick<ItemData, 'family'>, meta: Pick<WeaponAtlasMeta, 'weapons'>): string | null {
+  const ids = Object.keys(meta.weapons);
+  for (const shape of FAMILY_SHAPES[item.family ?? ''] ?? []) {
+    const hit = ids.find((id) => meta.weapons[id].shape === shape);
+    if (hit) return hit;
+  }
+  return ids[0] ?? null;
+}
+
+export const weaponArt = new WeaponArt();

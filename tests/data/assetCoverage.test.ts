@@ -135,7 +135,8 @@ describe('asset coverage (run `npm run assets` after adding content)', () => {
 
     it('only lists known classes, and the image matches cell x scale x poses by rows', () => {
       const classIds = new Set(classes.map((c) => c.id));
-      for (const id of Object.keys(battleAtlas.sheets)) expect(classIds.has(id), id).toBe(true);
+      // pass HW (D-HW13): a redrawn sheet `<class>@hw` names its class before the suffix
+      for (const id of Object.keys(battleAtlas.sheets)) expect(classIds.has(id.replace(/@hw$/, '')), id).toBe(true);
       const png = readFileSync(join(assets, 'sprites/battle-characters-ai.png'));
       // pass CL (docs/CLASS_LANCE_PLAN.md 3.1): the main file holds the main-page (80 x 80) sheets; an oversize page
       // is listed in `pages` with its size, and every listed page file exists at that size

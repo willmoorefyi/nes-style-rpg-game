@@ -1,13 +1,13 @@
-import { Container, BitmapText, Sprite, Texture } from 'pixi.js';
+import { Container, BitmapText } from 'pixi.js';
 import type { BattleStateMachine } from '../../battle/BattleStateMachine.js';
 import type { BattleSceneConfig } from './BattleSceneTypes.js';
 import type { Window } from '../../ui/Window.js';
 import { battleArt } from '../../rendering/BattleArt.js';
 import { AiEnemyView } from './AiEnemyView.js';
-import { BATTLE_POSES, characterAtlas, type BattlePose } from '../../rendering/CharacterAtlas.js';
+import { characterAtlas, type BattlePose } from '../../rendering/CharacterAtlas.js';
 import { colossusArt } from '../../rendering/ColossusArt.js';
 import { ColossusSlots, castKindFor } from './colossus/colossusSprites.js';
-import { buildPartySprite } from './partySprites.js';
+import { PartySpriteView } from './partySpriteView.js';
 import { idlePose } from './attackChoreography.js';
 import { BattlePartyPanel } from './BattlePartyPanel.js';
 import { BattleEnemyList } from './BattleEnemyList.js';
@@ -16,9 +16,7 @@ import { setTint } from './actorTint.js';
 import { applyHolds, captureState, type PresentHold, type PresentedState } from './presentedState.js';
 import { trembleDx, type Posture } from './enemyChoreography.js';
 import { postureOf, trembleOn, trembles, withKneel, type StatusVisuals } from './fx/statusRules.js';
-import { stoneTextures } from './fx/stoneTextures.js';
 import { PartyKneel, hpLosses } from './partyPose.js';
-import { REST_TEXTURES } from './ActiveHeroMarker.js';
 
 const PLACEHOLDER_DEAD_TINT = 0x666666;
 export { PARTY_FEET_Y, PARTY_X, partySpritePosition } from './partySprites.js';
@@ -27,9 +25,9 @@ export class BattleDisplayManager {
   readonly enemySprites: Container[] = [];
   /** Monster sprites with poses (attack / cast / hurt), placed on the battle plain. */
   enemyView: AiEnemyView | null = null;
-  readonly partySprites: Container[] = [];
-  // Per-member battle pose textures; null where only the placeholder rectangle is available
-  private partyFrames: (Texture[] | null)[] = [];
+  /** The party's sprites, poses and (pass HW) weapon overlay. */
+  readonly party: PartySpriteView;
+  get partySprites(): Container[] { return this.party.sprites; }
   /** Called after late art replaced a sprite in place (the active-hero marker moves to the new one). */
   onSpriteSwap: ((old: Container, next: Container) => void) | null = null;
   private poseOverride = new Map<number, BattlePose>();
@@ -65,6 +63,7 @@ export class BattleDisplayManager {
     enemyWindow: Window,
   ) {
     this.layers = BattleLayers.of(mainContainer);
+    this.party = new PartySpriteView(config.party);
     this.presented = captureState(battle);
     this.colossus = new ColossusSlots(this.layers, colossusArt, () => castKindFor(battle.peekNextAction(), config.spells ?? []));
     this.partyPanel = new BattlePartyPanel(config.party, () => this.presented.party);
@@ -106,13 +105,7 @@ export class BattleDisplayManager {
       const rebuilt = this.enemyView.build();
       rebuilt.forEach((sprite, i) => { if (!this.colossus.has(i)) this.swapSprite(this.enemySprites, i, sprite); });   // never the proxy
     }
-    for (let i = 0; i < this.partySprites.length; i++) {
-      if (this.partyFrames[i]) continue;
-      const built = buildPartySprite(this.config.party[i], i);
-      if (!built.frames) continue;
-      this.partyFrames[i] = built.frames;
-      this.swapSprite(this.partySprites, i, built.sprite);
-    }
+    this.party.upgrade((i, next) => this.swapSprite(this.partySprites, i, next));
     this.refreshPoses();
   }
 
@@ -131,13 +124,7 @@ export class BattleDisplayManager {
 
   createPartySprites(): void {
     this.layers.ui.addChild(this.partyPanel.window);
-    for (let i = 0; i < this.config.party.length; i++) {
-      // M2: Party sprite at diagonal position
-      const built = buildPartySprite(this.config.party[i], i);
-      this.layers.actors.addChild(built.sprite);
-      this.partySprites.push(built.sprite);
-      this.partyFrames.push(built.frames);
-    }
+    this.party.create(this.layers.actors);   // M2: party sprites at diagonal positions
     this.refreshPoses();
     if (!characterAtlas.hasBattleArt) void battleArt.load().then(() => this.upgradeToArt());
   }
@@ -194,14 +181,7 @@ export class BattleDisplayManager {
 
   private refreshPoses(): void {
     if (this.kneel.start(Object.keys(this.statusVisuals()).length > 0)) this.enemyView?.poses.snapKneel();   // D-K2 row (a)
-    for (let i = 0; i < this.partySprites.length; i++) {
-      const frames = this.partyFrames[i];
-      const sprite = this.partySprites[i];
-      if (!frames || !(sprite instanceof Sprite)) continue;
-      const tex = frames[BATTLE_POSES.indexOf(this.partyPose(i))] ?? frames[0];
-      REST_TEXTURES.set(sprite, frames[0]);
-      sprite.texture = this.partyPosture(i) === 'stone' ? stoneTextures.of(tex) : tex;
-    }
+    for (let i = 0; i < this.partySprites.length; i++) this.party.show(i, this.partyPose(i), this.partyPosture(i) === 'stone');
   }
 
   /** Party member i's status posture, from the presented snapshot. */
@@ -225,7 +205,7 @@ export class BattleDisplayManager {
     for (let i = 0; i < this.partySprites.length; i++) {
       const sprite = this.partySprites[i];
       if (!sprite || !this.config.party[i]) continue;
-      const down = !this.partyFrames[i] && (this.presented.party[i]?.hp ?? 1) <= 0;
+      const down = !this.party.hasArt(i) && (this.presented.party[i]?.hp ?? 1) <= 0;
       sprite.alpha = down ? 0.3 : 1.0;
       setTint(sprite, 'dead', down ? PLACEHOLDER_DEAD_TINT : null);
     }

@@ -5741,3 +5741,41 @@
   items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
   gold: 5000
   enemies: []
+# pass HW P1 (docs/HERO_WEAPON_PLAN.md 3): the warrior / knight pilot; open with &weapons=1 (the redrawn sheets and
+# the weapon overlay). heroAnim loops every redrawn hero in place: profiles = one weapon per motion, weapons = every
+# FF1 weapon the class can equip, then bare hands.
+- id: hw_profiles
+  name: "HW P1 - warrior and knight, every motion looping (slash, heavy, thrust, bludgeon, punch)"
+  party:
+    - { class: warrior, name: WARR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: knight, name: KNGT, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: profiles
+- id: hw_weapons
+  name: "HW P1 - the warrior cycling every FF1 weapon it can equip, then bare hands"
+  party:
+    - { class: warrior, name: WARR, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: weapons
+- id: hw_pilot_fight
+  name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
+  party:
+    - { class: warrior, name: WARR, level: 12, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: knight, name: KNGT, level: 20, equipment: [giant_sword, iron_armor], spells: [] }
+    - { class: thief, name: THIF, level: 12, equipment: [small_knife], spells: [] }
+    - { class: white_mage, name: WHMG, level: 12, equipment: [staff], spells: [{ id: cure, level: 1 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin, wolf]
+- id: hw_unarmed
+  name: "HW P1 - warrior and knight bare-handed (the punch profile)"
+  party:
+    - { class: warrior, name: WARR, level: 12, equipment: [iron_armor], spells: [] }
+    - { class: knight, name: KNGT, level: 20, equipment: [iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]

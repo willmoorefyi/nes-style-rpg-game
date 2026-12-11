@@ -3,6 +3,7 @@
   plural: Small Knives
   description: "A light blade. ATK 5, hit +10."
   type: weapon
+  family: knife
   stats:
     attack: 5
   price: 5
@@ -22,6 +23,7 @@
   plural: Wooden Nunchaku
   description: "Monk weapon of hard wood. ATK 12."
   type: weapon
+  family: nunchaku
   stats:
     attack: 12
   price: 10
@@ -35,6 +37,7 @@
   name: Staff
   description: "A plain wooden staff. ATK 6."
   type: weapon
+  family: staff
   stats:
     attack: 6
   price: 5
@@ -56,6 +59,7 @@
   name: Rapier
   description: "A thin, quick sword. ATK 9, hit +5."
   type: weapon
+  family: rapier
   stats:
     attack: 9
   price: 10
@@ -72,6 +76,7 @@
   name: Short Sword
   description: "A sturdy short blade. ATK 15, hit +10."
   type: weapon
+  family: sword
   stats:
     attack: 15
   price: 550
@@ -87,6 +92,7 @@
   name: Hammer
   description: "A blunt iron hammer. ATK 9."
   type: weapon
+  family: hammer
   stats:
     attack: 9
   price: 10
@@ -102,6 +108,7 @@
   name: Hand Axe
   description: "A heavy one-handed axe. ATK 16, hit +5."
   type: weapon
+  family: axe
   stats:
     attack: 16
   price: 550
@@ -116,6 +123,7 @@
   plural: Iron Nunchaku
   description: "Monk weapon of iron links. ATK 16."
   type: weapon
+  family: nunchaku
   stats:
     attack: 16
   price: 200
@@ -129,6 +137,7 @@
   name: Iron Sword
   description: "A well-forged iron sword. ATK 13, hit +10."
   type: weapon
+  family: sword
   stats:
     attack: 13
   price: 300
@@ -143,6 +152,7 @@
   name: Mythril Sword
   description: "A mythril blade. ATK 23, hit +15."
   type: weapon
+  family: sword
   stats:
     attack: 23
   price: 4000
@@ -159,6 +169,7 @@
   plural: Mythril Knives
   description: "A mythril dagger. ATK 10, hit +15."
   type: weapon
+  family: knife
   stats:
     attack: 10
   price: 800
@@ -177,6 +188,7 @@
   name: Great Axe
   description: "A huge two-handed axe. ATK 22, hit +5."
   type: weapon
+  family: axe
   stats:
     attack: 22
   price: 4500
@@ -190,6 +202,7 @@
   name: Mythril Hammer
   description: "A mythril hammer. ATK 12, hit +5."
   type: weapon
+  family: hammer
   stats:
     attack: 12
   price: 2500
@@ -205,6 +218,7 @@
   name: Power Staff
   description: "A staff with a weighted head. ATK 12."
   type: weapon
+  family: staff
   stats:
     attack: 12
   price: 1000
@@ -224,6 +238,7 @@
   name: Flame Sword
   description: "Fire blade, strong vs undead. ATK 26, hit +20."
   type: weapon
+  family: sword
   stats:
     attack: 26
   price: 10000
@@ -241,6 +256,7 @@
   name: Ice Brand
   description: "Ice blade of frozen steel. ATK 29, hit +25."
   type: weapon
+  family: sword
   stats:
     attack: 29
   price: 10000
@@ -257,6 +273,7 @@
   name: Coral Sword
   description: "Coral blade, strong vs sea foes. ATK 19, hit +15."
   type: weapon
+  family: sword
   stats:
     attack: 19
   price: 10000
@@ -274,6 +291,7 @@
   name: Masamune
   description: "The legendary blade. Anyone can wield it. ATK 56, hit +50."
   type: weapon
+  family: katana
   stats:
     attack: 56
   price: 0
@@ -526,6 +544,7 @@
   name: Large Dagger
   description: "A long dagger. ATK 7, hit +10."
   type: weapon
+  family: knife
   stats:
     attack: 7
   price: 175
@@ -544,6 +563,7 @@
   name: Iron Staff
   description: "An iron-shod staff. ATK 14."
   type: weapon
+  family: staff
   stats:
     attack: 14
   price: 200
@@ -559,6 +579,7 @@
   name: Sabre
   description: "A light curved sword. ATK 13, hit +5."
   type: weapon
+  family: sword
   stats:
     attack: 13
   price: 450
@@ -575,6 +596,7 @@
   name: Long Sword
   description: "A long knightly sword. ATK 20, hit +10."
   type: weapon
+  family: sword
   stats:
     attack: 20
   price: 1500
@@ -590,6 +612,7 @@
   name: Silver Axe
   description: "A silver war axe. ATK 25, hit +10."
   type: weapon
+  family: axe
   stats:
     attack: 25
   price: 4500
@@ -890,6 +913,7 @@
   name: Scimitar
   description: "A curved desert blade. ATK 10, hit +10."
   type: weapon
+  family: sword
   stats:
     attack: 10
   price: 200
@@ -929,6 +953,7 @@
   name: Falchion
   description: "A broad, quick blade. ATK 15, hit +10."
   type: weapon
+  family: sword
   stats:
     attack: 15
   price: 450
@@ -945,6 +970,7 @@
   name: Cat Claw
   description: "Steel claws. ATK 22, hit +35."
   type: weapon
+  family: claw
   stats:
     attack: 22
   price: 65000
@@ -959,6 +985,7 @@
   name: Wizard Staff
   description: "Use: CONF. ATK 15, hit +15."
   type: weapon
+  family: staff
   stats:
     attack: 15
   price: 5000
@@ -998,6 +1025,7 @@
   name: Sun Blade
   description: "Shines like noon, strong vs undead. ATK 32, hit +30."
   type: weapon
+  family: sword
   stats:
     attack: 32
   price: 15000
@@ -1014,6 +1042,7 @@
   name: Thor Hammer
   description: "Use: LIT2. ATK 18, hit +15."
   type: weapon
+  family: hammer
   stats:
     attack: 18
   price: 14000
@@ -1029,6 +1058,7 @@
   plural: Rune Knives
   description: "A runed knife, strong vs mages. ATK 18, hit +15."
   type: weapon
+  family: knife
   stats:
     attack: 18
   price: 12000
@@ -1104,6 +1134,7 @@
   name: Defender
   description: "Use: RUSE. ATK 30, hit +35."
   type: weapon
+  family: sword
   stats:
     attack: 30
   price: 30000
@@ -1118,6 +1149,7 @@
   name: Vorpal Sword
   description: "A keen sword that finds the gaps. ATK 24, hit +25."
   type: weapon
+  family: sword
   stats:
     attack: 24
   price: 28000
@@ -1131,6 +1163,7 @@
   name: Dragon Claw
   description: "Claws of dragon bone, strong vs dragons. ATK 30, hit +35."
   type: weapon
+  family: claw
   stats:
     attack: 30
   price: 26000
@@ -1204,6 +1237,7 @@
   name: Excalibur
   description: "The holy sword, strong vs all. ATK 45, hit +35."
   type: weapon
+  family: sword
   stats:
     attack: 45
   price: 0
@@ -1366,6 +1400,7 @@
   name: Were Sword
   description: "Strong vs werebeasts. ATK 18, hit +15."
   type: weapon
+  family: sword
   stats:
     attack: 18
   price: 6000
@@ -1382,6 +1417,7 @@
   name: Rune Sword
   description: "Runes against spellcasters. ATK 18, hit +15."
   type: weapon
+  family: sword
   stats:
     attack: 18
   price: 5000
@@ -1399,6 +1435,7 @@
   name: Dragon Sword
   description: "Strong vs dragons. ATK 19, hit +15."
   type: weapon
+  family: sword
   stats:
     attack: 19
   price: 8000
@@ -1416,6 +1453,7 @@
   name: Giant Sword
   description: "Strong vs giants. ATK 21, hit +20."
   type: weapon
+  family: great_sword
   stats:
     attack: 21
   price: 8000
@@ -1432,6 +1470,7 @@
   name: Bane Sword
   description: "Use: BANE. ATK 22, hit +20."
   type: weapon
+  family: sword
   stats:
     attack: 22
   price: 60000
@@ -1446,6 +1485,7 @@
   name: Katana
   description: "The ninja's blade. ATK 33, hit +35."
   type: weapon
+  family: katana
   stats:
     attack: 33
   price: 60000
@@ -1457,6 +1497,7 @@
   name: Light Axe
   description: "Use: HRM2. ATK 28, hit +15."
   type: weapon
+  family: axe
   stats:
     attack: 28
   price: 10000
@@ -1471,6 +1512,7 @@
   name: Heal Staff
   description: "Use: HEAL. ATK 6."
   type: weapon
+  family: staff
   stats:
     attack: 6
   price: 25000
@@ -1485,6 +1527,7 @@
   name: Mage Staff
   description: "Use: FIR2. ATK 12, hit +10."
   type: weapon
+  family: staff
   stats:
     attack: 12
   price: 25000

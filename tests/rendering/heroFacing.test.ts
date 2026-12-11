@@ -21,7 +21,7 @@ const [GW, GH] = atlasMeta.cell;
 /** Pass CB (docs/CLASS_BARBARIAN_PLAN.md): a user-rendered class (hero_user.py) faces left as drawn and has no
  * facing_fix; the HF rules below are the 12 Gemini classes'. */
 const isUser = (cid: string) => (JSON.parse(readFileSync(`${APPROVED}/${cid}/battle.json`, 'utf8')) as { backend?: string }).backend === 'user';
-const allClasses = Object.keys(atlasMeta.sheets).sort();
+const allClasses = Object.keys(atlasMeta.sheets).filter((c) => !c.endsWith('@hw')).sort();   // pass HW: the redrawn sheets live in approved/<class>/hw/
 const classes = allClasses.filter(cid => !isUser(cid));
 const userClasses = allClasses.filter(isUser);
 

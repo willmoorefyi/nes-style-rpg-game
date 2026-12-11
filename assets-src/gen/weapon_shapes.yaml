@@ -1,0 +1,95 @@
+# Pass HW weapon shape sheets (weapon_cut.py record). Generated; edit only `shapes` rows.
+shapes:
+  axe:
+    box: AXE
+    sheet: w1
+  claw:
+    box: CLAW
+    sheet: w1
+  great_sword:
+    box: GREAT SWORD
+    sheet: w1
+  hammer:
+    box: HAMMER
+    sheet: w1
+  knife:
+    box: KNIFE
+    sheet: w1
+  long_sword:
+    box: LONG SWORD
+    sheet: w1
+  short_sword:
+    box: SHORT SWORD
+    sheet: w1
+  staff:
+    box: STAFF
+    sheet: w1
+sheets:
+  w1:
+    file: user_art/weapons/w1.png
+    layout:
+      boxes:
+        AXE:
+        - 40
+        - 530
+        - 400
+        - 616
+        CLAW:
+        - 40
+        - 890
+        - 272
+        - 976
+        GREAT SWORD:
+        - 40
+        - 410
+        - 528
+        - 496
+        HAMMER:
+        - 40
+        - 650
+        - 400
+        - 736
+        KNIFE:
+        - 40
+        - 50
+        - 288
+        - 136
+        LONG SWORD:
+        - 40
+        - 290
+        - 432
+        - 376
+        SHORT SWORD:
+        - 40
+        - 170
+        - 368
+        - 256
+        STAFF:
+        - 40
+        - 770
+        - 608
+        - 856
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - KNIFE
+        - 16
+      - - SHORT SWORD
+        - 26
+      - - LONG SWORD
+        - 34
+      - - GREAT SWORD
+        - 46
+      - - AXE
+        - 30
+      - - HAMMER
+        - 30
+      - - STAFF
+        - 56
+      - - CLAW
+        - 14
+      sheet: w1
+    sha256: edffad22db5f7a4dd36c42c1c48b3a7c9a9eb9fc64633bde8f8ebcdfd1166ad5
+    tool: ChatGPT (user Drive pipeline)

@@ -5,7 +5,8 @@ import { Window } from '../ui/Window.js';
 import { Menu } from '../ui/Menu.js';
 import type { NameEntryGrid } from '../ui/NameEntryGrid.js';
 import { ConfirmBox } from '../ui/ConfirmBox.js';
-import { buildClassPreview, buildSlotDisplay, CLASS_ROWS, type SlotStrip } from './partyCreation/PartyCreationViews.js';
+import { buildSlotDisplay, CLASS_ROWS, type SlotStrip } from './partyCreation/PartyCreationViews.js';
+import { armedClassPreview } from './partyCreation/previewWeapon.js';   // pass HW: with the preview weapon
 import { buildConfirmStep, buildNameStep } from './partyCreation/PartyCreationSteps.js';
 import { OpeningSequence } from './partyCreation/OpeningSequence.js';
 import { ClassRegistry } from '../data/ClassRegistry.js';
@@ -162,9 +163,8 @@ export class PartyCreationScene implements Scene {
     const cls = this.baseClasses[classIndex];
     if (!cls) return;
     const art = characterAtlas.getBattleFrames(cls.id);
-    const pose = art?.frames[0] ?? null;
     const anchor = art?.body ? { body: art.body, footRow: art.footRow, scale: art.scale, top: art.top } : null;   // oversize
-    this.previewDisplay.addChild(buildClassPreview(cls, pose, anchor, cls.copyOf ? ClassRegistry.getClass(cls.copyOf)?.name : undefined));
+    this.previewDisplay.addChild(armedClassPreview(cls, art?.frames[0] ?? null, anchor, cls.copyOf ? ClassRegistry.getClass(cls.copyOf)?.name : undefined, art));
   }
 
   update(dt: number): void {

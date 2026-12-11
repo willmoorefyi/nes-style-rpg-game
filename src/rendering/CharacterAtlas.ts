@@ -37,25 +37,20 @@ export interface BattleFrames {
   body?: CellRect;
   reach?: number;
   top?: number;
+  /** Pass HW: the redrawn `<class>@hw` sheet (overlay on), its frames by name, fists and grips. */
+  hero?: HeroSheetFrames;
 }
 
 import { isPreviewAi } from '../core/artPreview.js';
 import { TILE_SIZE } from '../core/LayoutConstants.js';
 import { bodyOf, cellOf, footRowOf, sheetPage, type CellRect, type PagedBattleMeta } from './battleAtlasPages.js';
 import { loadExtraPages, slicePoses } from './battleAtlasSlice.js';
+import { HW_SUFFIX, corePoses, setNativePages, sliceHeroSheet, type HeroSheetFrames } from './heroSheet.js';
+import { weaponOverlayOn } from '../core/weaponOverlay.js';
 export { isPreviewAi };
 
-/** Fetch JSON, rejecting HTTP errors and non-JSON bodies (e.g. a dev server's HTML fallback for a missing file). */
-export async function fetchJson<T>(path: string): Promise<T> {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`HTTP ${response.status} for ${path}`);
-  const text = await response.text();
-  try {
-    return JSON.parse(text) as T;
-  } catch {
-    throw new Error(`${path} is not JSON (starts with ${JSON.stringify(text.slice(0, 20))})`);
-  }
-}
+import { fetchJson } from './fetchJson.js';
+export { fetchJson };
 
 /** What PlayerController needs to animate a character from the shared atlas. */
 export interface FieldArt {
@@ -143,6 +138,7 @@ export class CharacterAtlas {
       this.aiBattleMeta = meta;
       this.aiBattle = tex;
       this.aiBattlePages = await loadExtraPages(meta, AI_BATTLE_PATH.slice(0, AI_BATTLE_PATH.lastIndexOf('/')));
+      setNativePages(meta, this.aiBattlePages);     // pass HW: native pages drawn at the atlas scale
     } catch (err) {
       this.aiBattleMeta = null;
       this.aiBattle = null;
@@ -221,15 +217,18 @@ export class CharacterAtlas {
   }
 
   /** Battle poses (left-facing) in BATTLE_POSES order, or null when this class has no battle art (placeholder). */
-  getBattleFrames(id: string): BattleFrames | null {
+  getBattleFrames(classId: string): BattleFrames | null {
     const meta = this.aiBattleMeta;
+    const hw = `${classId}${HW_SUFFIX}`;
+    const id = meta && weaponOverlayOn() && meta.sheets[hw] ? hw : classId;   // pass HW 2.8: the redrawn sheet under ?weapons=1
     if (!meta || !this.aiBattle || !meta.sheets[id]) return null;
     const page = sheetPage(meta, id);
     const tex = page ? this.aiBattlePages[page] ?? null : this.aiBattle;
     if (!tex) return null;
-    const frames = slicePoses(meta, tex, id, BATTLE_POSES, (p) => POSE_FALLBACK[p as BattlePose] ?? 'ready');
+    const hero = sliceHeroSheet(meta, tex, id) ?? undefined;
+    const frames = hero ? corePoses(hero) : slicePoses(meta, tex, id, BATTLE_POSES, (p) => POSE_FALLBACK[p as BattlePose] ?? 'ready');
     const s = meta.sheets[id];
-    return { frames, scale: meta.scale, cell: cellOf(meta, id), footRow: footRowOf(meta, id),
+    return { frames, scale: meta.scale, cell: cellOf(meta, id), footRow: footRowOf(meta, id), ...(hero ? { hero } : {}),
       // pass CB A5: an overflow-page class (no `body`) lays out, lunges and previews like a main-file class
       ...(page && s.body ? { body: bodyOf(meta, id), reach: s.reach ?? 0, top: s.top ?? 0 } : {}) };
   }

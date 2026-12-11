@@ -1,4 +1,6 @@
 import type { AssetLoader } from './AssetLoader.js';
+import { validateWeaponMotion } from './schemaValidationWeaponMotion.js';
+import type { WeaponMotionData } from '../types/weapons.js';
 import type {
   CharacterClassData,
   EnemyData,
@@ -52,6 +54,11 @@ export class DataLoader {
         throw new Error(`ItemData[${i}]: ${(e as Error).message}`);
       }
     });
+  }
+
+  /** Pass HW: `assets/data/weapon-motion.yaml` (docs/HERO_WEAPON_PLAN.md 2.3). */
+  async loadWeaponMotion(path: string): Promise<WeaponMotionData> {
+    return validateWeaponMotion(await this.assets.loadYaml<unknown>(path));
   }
 
   async loadSpells(path: string): Promise<SpellData[]> {

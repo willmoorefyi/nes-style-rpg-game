@@ -2,9 +2,9 @@
  * The party's battle sprites (moved out of BattleDisplayManager to keep it under 250 lines, docs/CHAOS_FORMS_PLAN.md
  * 4.5): the slot positions on the battle plain and the sprite (2x battle art, else a coloured placeholder box).
  */
-import { Graphics, Sprite, type Container, type Texture } from 'pixi.js';
+import { Graphics, Sprite, type Container } from 'pixi.js';
 import type { Character } from '../../entities/Character.js';
-import { characterAtlas } from '../../rendering/CharacterAtlas.js';
+import { characterAtlas, type BattleFrames } from '../../rendering/CharacterAtlas.js';
 import { setHeroBody } from './heroBody.js';
 
 /** Party battle art (80x80 native at 2x): feet line per slot on the background's battle plain
@@ -21,18 +21,18 @@ export function partySpritePosition(i: number, art: { footRow: number; scale: nu
   return { x: PARTY_X[i] - (art.body?.x ?? 0) * art.scale, y: PARTY_FEET_Y[i] - (art.footRow + 1) * art.scale };
 }
 
-/** Party member i's sprite and its pose textures (null for the placeholder box). */
-export function buildPartySprite(char: Character, i: number): { sprite: Container; frames: Texture[] | null } {
+/** Party member i's sprite and its battle art (null for the placeholder box). */
+export function buildPartySprite(char: Character, i: number): { sprite: Container; art: BattleFrames | null } {
   const art = characterAtlas.getBattleFrames(char.classData.id);
   if (art) {
     const sprite = new Sprite(art.frames[0]);
     const pos = partySpritePosition(i, art);
     sprite.position.set(pos.x, pos.y);
     setHeroBody(sprite, art);
-    return { sprite, frames: art.frames };
+    return { sprite, art };
   }
   const g = new Graphics();
   g.rect(0, 0, PLACEHOLDER_SIZE, PLACEHOLDER_SIZE).fill(PLACEHOLDER_COLORS[i % PLACEHOLDER_COLORS.length]);
   g.position.set(PARTY_X[i] + (160 - PLACEHOLDER_SIZE) / 2, PARTY_FEET_Y[i] - PLACEHOLDER_SIZE);
-  return { sprite: g, frames: null };
+  return { sprite: g, art: null };
 }

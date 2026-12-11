@@ -1,0 +1,62 @@
+# Pass HW (docs/HERO_WEAPON_PLAN.md 2.5): every FF1 weapon's overlay sprite: its drawn shape and its recolour.
+# Read by gen/weapon_cut.py (the weapons_ai stage). `shape` names a cut of gen/weapon_shapes.yaml; a shape not drawn
+# yet falls back to its family stand-in (`stand_in`, logged, `standIn: true` in the atlas). `ramp` recolours the
+# shape's metal (its low-saturation, non-outline colours, by luma rank) onto a ramp of RAMPS in weapon_cut.py;
+# `grip` the handle colours (warm / saturated) likewise. No ramp: the shape's own colours.
+
+stand_in:          # family -> shape while the family's own shape is not drawn
+  sword: long_sword
+  katana: long_sword
+  great_sword: great_sword
+  rapier: short_sword
+  knife: knife
+  axe: axe
+  hammer: hammer
+  staff: staff
+  nunchaku: staff
+  claw: claw
+
+weapons:
+  small_knife: {shape: knife}
+  large_dagger: {shape: dagger, ramp: steel}
+  mythril_knife: {shape: knife, ramp: mythril}
+  rune_knife: {shape: dagger, ramp: rune}
+  wooden_nunchaku: {shape: nunchaku}
+  iron_nunchaku: {shape: nunchaku, ramp: iron}
+  staff: {shape: staff}
+  iron_staff: {shape: staff, ramp: iron}
+  power_staff: {shape: staff, ramp: gold}
+  wizard_staff: {shape: rod, ramp: rune}
+  heal_staff: {shape: rod, ramp: white}
+  mage_staff: {shape: rod, ramp: crimson}
+  rapier: {shape: rapier}
+  short_sword: {shape: short_sword}
+  iron_sword: {shape: long_sword, ramp: iron}
+  mythril_sword: {shape: long_sword, ramp: mythril}
+  long_sword: {shape: long_sword}
+  sabre: {shape: curved_sword}
+  falchion: {shape: curved_sword, ramp: mythril}
+  scimitar: {shape: curved_sword, ramp: gold}
+  coral_sword: {shape: long_sword, ramp: coral}
+  flame_sword: {shape: long_sword, ramp: flame}
+  ice_brand: {shape: long_sword, ramp: ice}
+  were_sword: {shape: long_sword, ramp: silver}
+  dragon_sword: {shape: long_sword, ramp: jade}
+  rune_sword: {shape: long_sword, ramp: rune}
+  sun_blade: {shape: sun_blade}
+  vorpal_sword: {shape: long_sword, ramp: dark}
+  bane_sword: {shape: long_sword, ramp: poison}
+  defender: {shape: defender}
+  excalibur: {shape: excalibur}
+  giant_sword: {shape: great_sword}
+  masamune: {shape: masamune}
+  katana: {shape: katana}
+  hand_axe: {shape: axe}
+  great_axe: {shape: great_axe}
+  silver_axe: {shape: axe, ramp: silver}
+  light_axe: {shape: light_axe}
+  hammer: {shape: hammer}
+  mythril_hammer: {shape: hammer, ramp: mythril}
+  thor_hammer: {shape: thor_hammer}
+  cat_claw: {shape: claw}
+  dragon_claw: {shape: claw, ramp: jade}

@@ -16,6 +16,14 @@ const bodies = new WeakMap<Container, HeroBody>();
 
 export interface HeroBox { x: number; y: number; width: number; height: number }
 
+/** Pass HW (docs/HERO_WEAPON_PLAN.md 2.9): a weapon overlay's boxes (the sprite's local px): `lead` at the contact
+ *  frame (the lunge's reach), `top` of the frame shown now (the message-window clamp). */
+const weaponBoxes = new WeakMap<Container, { lead: HeroBox | null; top: HeroBox | null }>();
+
+export function setHeroWeaponBoxes(sprite: Container, lead: HeroBox | null, top: HeroBox | null): void {
+  if (lead || top) weaponBoxes.set(sprite, { lead, top }); else weaponBoxes.delete(sprite);
+}
+
 /** Register `sprite`'s body box (native cell px) and the art scale (texture px per native px). */
 export function setHeroBody(sprite: Container, art: { body?: CellRect; scale: number; reach?: number; top?: number }): void {
   if (art.body) bodies.set(sprite, { body: art.body, scale: art.scale, reach: art.reach ?? 0, top: art.top ?? 0 });
@@ -73,14 +81,18 @@ export function heroLocalBounds(sprite: Container): HeroBox {
  *  spear point), else the sprite's left edge. */
 export function heroLead(sprite: Container): number {
   const h = bodies.get(sprite);
-  return h ? sprite.x + h.reach * h.scale * (sprite.scale.x || 1) : sprite.x;
+  if (h) return sprite.x + h.reach * h.scale * (sprite.scale.x || 1);
+  const w = weaponBoxes.get(sprite)?.lead;      // HW: a weapon reaching past the body's left edge leads
+  return w ? sprite.x + Math.min(0, w.x) * (sprite.scale.x || 1) : sprite.x;
 }
 
 /** 7.6: the highest y (parent space) the sprite's top-left may take so its topmost opaque row stays at or below
  *  `limit` (the message window's bottom); -Infinity for an unregistered sprite (no clamp: today's motion). */
 export function heroMinY(sprite: Container, limit: number): number {
   const h = bodies.get(sprite);
-  return h ? limit - h.top * h.scale * (sprite.scale.y || 1) : -Infinity;
+  if (h) return limit - h.top * h.scale * (sprite.scale.y || 1);
+  const w = weaponBoxes.get(sprite)?.top;       // HW: a raised weapon stays under the window
+  return w && w.y < 0 ? limit - w.y * (sprite.scale.y || 1) : -Infinity;
 }
 
 /** 7.6: a lunge / cast placement y, clamped so an oversize hero's lance stays under the message window. */
