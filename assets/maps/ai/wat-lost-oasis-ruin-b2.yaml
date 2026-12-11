@@ -11,6 +11,7 @@ art:
     assets/maps/ai/wat-lost-oasis-ruin-b2/below_1_1.png, assets/maps/ai/wat-lost-oasis-ruin-b2/below_1_2.png, assets/maps/ai/wat-lost-oasis-ruin-b2/below_2_0.png, assets/maps/ai/wat-lost-oasis-ruin-b2/below_2_1.png,
     assets/maps/ai/wat-lost-oasis-ruin-b2/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
+  patches: {cs20_shutter_b2_sun_shutter_shut_11_2: assets/maps/ai/wat-lost-oasis-ruin-b2/patch_cs20_shutter_b2_sun_shutter_shut_11_2.png}
 entrances:
   arrival: [6, 4]
   from_vault: [36, 29]
@@ -87,6 +88,18 @@ encounters:
 battleBackgrounds: {default: desert}
 canSave: true
 inspect:
+- x: 11
+  y: 3
+  text:
+  - condition: CS20_SHUTTER_B2
+    text: [The little shutter stands open. Grey daylight falls down its shaft.]
+  - text: ['A small gilded shutter in the wall by the stair, a chain hanging from it.', 'Pull the chain?']
+  setFlag: CS20_SHUTTER_B2
+  once: true
+  onText: ['The chain runs and the shutter swings up. Daylight seeps down a shaft from the sand far above,', and the dark round you draws back.]
+- x: 9
+  y: 3
+  text: ['Words are cut beside the stair: "THE SUN SEES FOR THOSE WHO SERVE IT."', 'Soot streaks the stone. The priests who came down here carried torches, or let the sun in.']
 - x: 22
   y: 13
   text: ['Sarcophagi stand in rows, their lids carved with faces turned up to a sun they cannot see.', The sand has been swept from the aisle between them. Something walks here.]
@@ -166,4 +179,12 @@ inspect:
   y: 19
   text: *id010
 exit: {map: overworld, entrance: wat_oasis}
+dark: {lightFlag: CS20_SHUTTER_B2, radius: 5, radiusUnlit: 2, all: true}
 noCanoe: true
+patches:
+- id: cs20_shutter_b2_sun_shutter_shut_11_2
+  flag: CS20_SHUTTER_B2
+  cells:
+  - [11, 2]
+  - [11, 3]
+  terrain: 1

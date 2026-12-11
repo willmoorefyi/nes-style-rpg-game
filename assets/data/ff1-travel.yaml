@@ -298,7 +298,7 @@ exempt:
   maps: [fir-sand-keel-1, fir-sand-keel-2, fir-sand-keel-3]
   why: CS site cs12
 - id: cs13
-  maps: [fir-mistwood, fir-shadow-glen]
+  maps: [fir-mistwood, fir-shadow-glen, fir-shadow-glen-homes]
   why: CS site cs13
 - id: cs14
   maps: [fir-ember-shrine-b1, fir-ember-shrine-b2]
@@ -313,7 +313,7 @@ exempt:
   maps: [ord-roc-eyrie-b1, ord-roc-eyrie-b2]
   why: CS site cs17
 - id: cs18
-  maps: [ord-hermit-hut]
+  maps: [ord-hermit-hut, ord-hermit-cellar]
   why: CS site cs18
 - id: cs19
   maps: [wat-galleon-1, wat-galleon-2, wat-galleon-3, wat-galleon-4]
@@ -357,10 +357,10 @@ chances:
     elf-webwood-b1: 8, elf-gloam-b1: 8, elf-gloam-b2: 8, elf-gloam-b3: 8,
     ert-deepmine-b1: 8, ert-deepmine-b2: 8, ert-deepmine-b3: 8, ert-deepmine-b4: 8, ert-undercroft-b1: 8, ert-undercroft-b2: 8,
     ert-basilisk-mire: 8, ert-basilisk-temple: 8, ert-millrace-b1: 8, ert-millrace-b2: 8, ert-millrace-b3: 8,
-    fir-sand-keel-1: 8, fir-sand-keel-2: 8, fir-sand-keel-3: 8, fir-mistwood: 8, fir-shadow-glen: 8, fir-ember-shrine-b1: 8,
+    fir-sand-keel-1: 8, fir-sand-keel-2: 8, fir-sand-keel-3: 8, fir-mistwood: 8, fir-shadow-glen: 8, fir-shadow-glen-homes: 0, fir-ember-shrine-b1: 8,
     fir-ember-shrine-b2: 8, fir-frost-shrine-b1: 8, fir-frost-shrine-b2: 8,
     ord-stormspire-1: 8, ord-stormspire-2: 8, ord-stormspire-3: 8, ord-stormspire-4: 8, ord-roc-eyrie-b1: 8, ord-roc-eyrie-b2: 8,
-    ord-hermit-hut: 0,
+    ord-hermit-hut: 0, ord-hermit-cellar: 0,
     wat-galleon-1: 8, wat-galleon-2: 8, wat-galleon-3: 8, wat-galleon-4: 8, wat-lost-oasis: 8, wat-lost-oasis-ruin-b1: 8, wat-lost-oasis-ruin-b2: 8, wat-lost-oasis-vault: 8, wat-lagoon: 8, wat-lagoon-grotto-b1: 8, wat-lagoon-grotto-b2: 8, wat-lagoon-shrine: 8, wat-hrimfell-approach: 8, wat-hrimfell-1: 8, wat-hrimfell-2: 8, wat-hrimfell-3: 8, wat-hrimfell-barrow: 8,
     wnd-cairnmoor-b1: 8, wnd-cairnmoor-b2: 8, wnd-cairnmoor-b3: 8, wnd-windworks-1: 8, wnd-windworks-2: 8, wnd-windworks-3: 8, wnd-windworks-4: 8, wnd-star-vaults-b1: 8, wnd-star-vaults-b2: 8, wnd-star-vaults-b3: 8, wnd-nocturne-1f: 8, wnd-nocturne-2f: 8, wnd-nocturne-3f: 8, wnd-nocturne-4f: 8, wnd-nocturne-5f: 8, wnd-nocturne-6f: 8, wnd-tusk-barrens: 8, wnd-tusk-cave-b1: 8, wnd-tusk-cave-b2: 8, wnd-tusk-calving: 8}
   enforce: true    # S1-5

@@ -4,10 +4,10 @@ assets-src/maps/ord-roc-eyrie-b2.yaml.
   python3 -I assets-src/tools/layouts/ordeal/eyrie_b2.py && python3 -I assets-src/tools/build_map.py ord-roc-eyrie-b2
 
 Under the nest (design sheet ~/temp/ff-game/cs5/design/site_17.md 3, 4): the stair from B1's stair cave comes down
-into the lower galleries (two chests), which do not reach the roost. The roost is where the nest's split sticks drop
-the party, onto the heap of sticks and straw fallen through over the years; a root ladder climbs from it back to the
-nest's south-west ledge. The wyvern king, Old Talon, guards the den at the roost's west end: the beastmaster who came
-for it, and the roost's hoard.
+into the lower galleries (two chests), which do not reach the roost. The roost is where the nest's rotten bridge drops
+the party, onto the heap of sticks and straw fallen through over the years. The wyvern king, Old Talon, guards the den
+at the roost's west end: the beastmaster who came for it, the roost's hoard, the king's clutch, and (playtest fix 4,
+CS-L181) the root ladder that is the pit's only way out, back up to the nest's south-west ledge.
 """
 from __future__ import annotations
 
@@ -18,12 +18,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_ord_common import EYRIE_2, OUT, chest, cs5, extra, floor, table_lines  # noqa: E402
 
 N = 17
-BOSS = (7, 8)
+BOSS = (6, 8)                   # playtest fix 4 (CS-L162): inside the den, the mouth its approach
 NOTE = ("Concept: the cavern under the roc's nest, where wyverns roost on what falls through it.\n"
         "Distinct: grey cave rock; the heap of fallen sticks under a ragged hole in the woven ceiling; old roots "
         "hanging down to it; the den's bones and the beastmaster's remains.\n"
         "Topology: the stair foot -> the lower galleries (two chests; the stair up). Through the nest -> the heap -> "
-        "the roost (a chest; the root ladder up to the nest) -> Old Talon at the den's mouth -> the den (the hoard).")
+        "the roost (a chest) -> Old Talon at the den's mouth -> the den (the hoard, the clutch, the root ladder up "
+        "to the nest: CS-L181).")
 W, H = 44, 36
 
 
@@ -41,10 +42,11 @@ def build():
     f.deco(cs5("stick_heap", 2, 2), 12, 7)
     f.look(13, 9, "A heap of fallen sticks, straw and feathers, soft enough to land on.",
            "High above, light shows through a ragged hole in the woven ceiling.")
-    # the root ladder up to the nest's south-west ledge
-    f.deco(cs5("root_ladder", 1, 2), 20, 1, on_wall=True, walkable_rows=[1])
-    f.transitions += [{"x": 20, "y": 2, "targetMap": "ord-roc-eyrie-b1", "targetEntrance": "ledge"}]
-    f.look(21, 2, "Old roots hang down the rock, knotted into handholds.", "They climb to a ledge of the nest above.")
+    # CS-L181: the root ladder up to the nest's south-west ledge, at the back of the den (the pit's only way out)
+    f.deco(cs5("root_ladder", 1, 2), 4, 2, on_wall=True, walkable_rows=[1])
+    f.transitions += [{"x": 4, "y": 3, "targetMap": "ord-roc-eyrie-b1", "targetEntrance": "ledge"}]
+    f.look(3, 3, "Old roots hang down the rock at the back of the den, knotted into handholds.",
+           "They climb to a ledge of the nest above: the way the wyvern king's prey never took.")
     # the roost and the den
     f.deco(cs5("perch_branch", 2, 2), 23, 12)
     f.deco(cs5("wyvern_skull", 2, 1), 9, 15)
@@ -61,8 +63,9 @@ def build():
     f.deco(cs5("feather_nest"), 41, 31)
     f.boss(*BOSS, ["old_talon", "manticore", "manticore"],
            "Out of the den's dark comes a wyvern twice the size of any other, its crest torn: Old Talon!")
-    f.npcs += [chest(N, "gallery_west", 19, 29), chest(N, "gallery_east", 40, 23), chest(N, "roost", 25, 16, last=True),
-               chest(N, "den", 3, 5, boss=True)]
+    f.npcs += [chest(N, "gallery_west", 19, 29), chest(N, "gallery_east", 40, 23),
+               chest(N, "clutch", 5, 7),                       # CS-L181: the clutch, moved from B1's island
+               chest(N, "roost", 25, 16, last=True), chest(N, "den", 3, 5, boss=True)]
     return f
 
 

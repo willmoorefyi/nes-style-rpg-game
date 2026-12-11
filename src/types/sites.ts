@@ -95,6 +95,14 @@ export interface MapMist {
   colors: [number, number];
 }
 
+/** CS-L172 (rule 38): a step into a blocked cell of `rects` ([x0, y0, x1, y1] inclusive) says `text` once per press
+ *  (FieldGateRefusal.blocked) unless `unlessFlag` is held; the cells still block by their own terrain. */
+export interface MapRefusal {
+  rects: [number, number, number, number][];
+  text: string[];
+  unlessFlag?: string;
+}
+
 import type { MapCrack, MapGust } from './sitesWind.js';
 export type { GustDir, MapCrack, MapGust } from './sitesWind.js';
 
@@ -111,6 +119,7 @@ export interface MapDataSiteFields extends MapDataTideFields {   // CS-6: M11's 
   /** CS-5: M5's gusts and M9's cracking floors (fieldRulesWind.ts). */
   gusts?: MapGust[];
   cracks?: MapCrack[];
+  refusals?: MapRefusal[];
   /** CS-L70: the canoe never launches here (every site map: its lava, sand and water are gates, not rivers). */
   noCanoe?: true;
 }

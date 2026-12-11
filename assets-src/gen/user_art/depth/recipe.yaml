@@ -1,0 +1,16 @@
+# Playtest fix 2 (2026-12-10, CS-L150): the deep works under the Duergar Deepmine B2's Gap. The user's ChatGPT renders
+# through the Drive pipeline (~/temp/ff-game/tools/gdrive_jobs.py; packs ~/temp/ff-game/fix1210/jobs/), self-approved
+# at first draft. Cut and composed by gen/depth_art.py into assets/sprites/depth/deepmine_{far,mid}.png.
+date: '2026-12-10'
+tool: chatgpt (Drive pipeline)
+key: [255, 0, 255]
+ground: [0, 528, 192, 192]      # cs3t_mine_ceiling in approved/town/cs3_textures.png
+sheets:
+- job: fix1210-deepmine-depths-a
+  file: deepmine-depths-a.png
+  layout: deepmine-depths-a.layout.json
+  sha256: 120b551ce0439dc935498515a643846f5ad384fc65fe27af1764983767567201
+- job: fix1210-deepmine-depths-b
+  file: deepmine-depths-b.png
+  layout: deepmine-depths-b.layout.json
+  sha256: 026a62b5b7a68b1c86623fb18ff557a75e5515c6052ee884da628431a4df7e5c

@@ -64,6 +64,8 @@
    ""
   ],
   [
+   "cs3_cellar_hatch_ruin_0_0",
+   "cs3_cellar_hatch_ruin_b_0_0",
    "cs3_clay_sink_0_0",
    "cs3_clay_sink_0_1",
    "cs3_coal_heap_0_0",
@@ -73,11 +75,11 @@
    "cs3_culvert_burst_0_0",
    "cs3_culvert_burst_0_1",
    "cs3_culvert_silted_0_0",
-   "cs3_culvert_silted_0_1",
-   "cs3_deepmine_mouth_boarded_0_0",
-   "cs3_deepmine_mouth_boarded_0_1"
+   "cs3_culvert_silted_0_1"
   ],
   [
+   "",
+   "",
    "cs3_clay_sink_1_0",
    "cs3_clay_sink_1_1",
    "",
@@ -87,11 +89,11 @@
    "cs3_culvert_burst_1_0",
    "cs3_culvert_burst_1_1",
    "cs3_culvert_silted_1_0",
-   "cs3_culvert_silted_1_1",
-   "cs3_deepmine_mouth_boarded_1_0",
-   "cs3_deepmine_mouth_boarded_1_1"
+   "cs3_culvert_silted_1_1"
   ],
   [
+   "cs3_deepmine_mouth_boarded_0_0",
+   "cs3_deepmine_mouth_boarded_0_1",
    "cs3_deepmine_mouth_open_0_0",
    "cs3_deepmine_mouth_open_0_1",
    "cs3_drowned_cart_0_0",
@@ -101,11 +103,11 @@
    "cs3_egg_clutch_0_1",
    "cs3_fen_stone_0_0",
    "cs3_font_dry_0_0",
-   "cs3_font_flowing_0_0",
-   "cs3_gauge_high_0_0",
-   "cs3_gauge_low_0_0"
+   "cs3_font_flowing_0_0"
   ],
   [
+   "cs3_deepmine_mouth_boarded_1_0",
+   "cs3_deepmine_mouth_boarded_1_1",
    "cs3_deepmine_mouth_open_1_0",
    "cs3_deepmine_mouth_open_1_1",
    "cs3_drowned_cart_1_0",
@@ -115,11 +117,13 @@
    "",
    "cs3_fen_stone_1_0",
    "cs3_font_dry_1_0",
-   "cs3_font_flowing_1_0",
-   "cs3_gauge_high_1_0",
-   "cs3_gauge_low_1_0"
+   "cs3_font_flowing_1_0"
   ],
   [
+   "cs3_gauge_high_0_0",
+   "cs3_gauge_low_0_0",
+   "cs3_gaze_fan_e_0_0",
+   "cs3_gaze_fan_w_0_0",
    "cs3_gaze_glare_0_0",
    "cs3_gold_boulder_0_0",
    "cs3_gold_boulder_0_1",
@@ -127,13 +131,13 @@
    "cs3_gold_vein_0_0",
    "cs3_gold_vein_0_1",
    "cs3_golem_mould_0_0",
-   "cs3_golem_mould_0_1",
-   "cs3_gutter_end_e_dry_0_0",
-   "cs3_gutter_end_e_wet_0_0",
-   "cs3_gutter_end_s_dry_0_0",
-   "cs3_gutter_end_s_wet_0_0"
+   "cs3_golem_mould_0_1"
   ],
   [
+   "cs3_gauge_high_1_0",
+   "cs3_gauge_low_1_0",
+   "",
+   "",
    "",
    "",
    "",
@@ -141,13 +145,13 @@
    "cs3_gold_vein_1_0",
    "cs3_gold_vein_1_1",
    "",
-   "",
-   "",
-   "",
-   "",
    ""
   ],
   [
+   "cs3_gutter_end_e_dry_0_0",
+   "cs3_gutter_end_e_wet_0_0",
+   "cs3_gutter_end_s_dry_0_0",
+   "cs3_gutter_end_s_wet_0_0",
    "cs3_gutter_end_w_dry_0_0",
    "cs3_gutter_end_w_wet_0_0",
    "cs3_gutter_ew_dry_0_0",
@@ -155,139 +159,97 @@
    "cs3_gutter_ns_dry_0_0",
    "cs3_gutter_ns_wet_0_0",
    "cs3_gutter_t_dry_0_0",
-   "cs3_gutter_t_wet_0_0",
+   "cs3_gutter_t_wet_0_0"
+  ],
+  [
    "cs3_incline_mouth_0_0",
    "cs3_incline_mouth_0_1",
    "cs3_ladder_to_trapdoor_0_0",
-   ""
-  ],
-  [
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "cs3_incline_mouth_1_0",
-   "cs3_incline_mouth_1_1",
-   "cs3_ladder_to_trapdoor_1_0",
-   ""
-  ],
-  [
    "cs3_lock_gate_open_a_0_0",
    "cs3_lock_gate_open_a_0_1",
    "cs3_lock_gate_open_b_0_0",
    "cs3_lock_gate_open_b_0_1",
    "cs3_lock_gate_shut_0_0",
    "cs3_lock_gate_shut_0_1",
-   "cs3_melmond_ruin_a_0_0",
-   "cs3_melmond_ruin_a_0_1",
-   "cs3_melmond_ruin_a_0_2",
-   "cs3_melmond_ruin_a_0_3",
-   "cs3_melmond_ruin_a_0_4",
+   "",
+   "",
    ""
   ],
   [
+   "cs3_incline_mouth_1_0",
+   "cs3_incline_mouth_1_1",
+   "cs3_ladder_to_trapdoor_1_0",
    "cs3_lock_gate_open_a_1_0",
    "cs3_lock_gate_open_a_1_1",
    "cs3_lock_gate_open_b_1_0",
    "cs3_lock_gate_open_b_1_1",
    "cs3_lock_gate_shut_1_0",
    "cs3_lock_gate_shut_1_1",
-   "cs3_melmond_ruin_a_1_0",
-   "cs3_melmond_ruin_a_1_1",
-   "cs3_melmond_ruin_a_1_2",
-   "cs3_melmond_ruin_a_1_3",
-   "cs3_melmond_ruin_a_1_4",
+   "",
+   "",
    ""
   ],
   [
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "cs3_melmond_ruin_a_2_0",
-   "cs3_melmond_ruin_a_2_1",
-   "cs3_melmond_ruin_a_2_2",
-   "cs3_melmond_ruin_a_2_3",
-   "cs3_melmond_ruin_a_2_4",
-   ""
-  ],
-  [
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "cs3_melmond_ruin_a_3_0",
-   "cs3_melmond_ruin_a_3_1",
-   "cs3_melmond_ruin_a_3_2",
-   "cs3_melmond_ruin_a_3_3",
-   "cs3_melmond_ruin_a_3_4",
-   ""
-  ],
-  [
+   "cs3_melmond_ruin_a_0_0",
+   "cs3_melmond_ruin_a_0_1",
+   "cs3_melmond_ruin_a_0_2",
+   "cs3_melmond_ruin_a_0_3",
+   "cs3_melmond_ruin_a_0_4",
    "cs3_melmond_ruin_b_0_0",
    "cs3_melmond_ruin_b_0_1",
    "cs3_melmond_ruin_b_0_2",
    "cs3_melmond_ruin_b_0_3",
    "cs3_melmond_ruin_b_0_4",
    "cs3_miners_lanterns_0_0",
-   "cs3_miners_lanterns_0_1",
-   "cs3_mire_reed_gap_0_0",
-   "cs3_mire_reed_gap_0_1",
-   "cs3_mist_bank_0_0",
-   "cs3_mist_bank_0_1",
-   ""
+   "cs3_miners_lanterns_0_1"
   ],
   [
+   "cs3_melmond_ruin_a_1_0",
+   "cs3_melmond_ruin_a_1_1",
+   "cs3_melmond_ruin_a_1_2",
+   "cs3_melmond_ruin_a_1_3",
+   "cs3_melmond_ruin_a_1_4",
    "cs3_melmond_ruin_b_1_0",
    "cs3_melmond_ruin_b_1_1",
    "cs3_melmond_ruin_b_1_2",
    "cs3_melmond_ruin_b_1_3",
    "cs3_melmond_ruin_b_1_4",
    "",
-   "",
-   "cs3_mire_reed_gap_1_0",
-   "cs3_mire_reed_gap_1_1",
-   "cs3_mist_bank_1_0",
-   "cs3_mist_bank_1_1",
    ""
   ],
   [
+   "cs3_melmond_ruin_a_2_0",
+   "cs3_melmond_ruin_a_2_1",
+   "cs3_melmond_ruin_a_2_2",
+   "cs3_melmond_ruin_a_2_3",
+   "cs3_melmond_ruin_a_2_4",
    "cs3_melmond_ruin_b_2_0",
    "cs3_melmond_ruin_b_2_1",
    "cs3_melmond_ruin_b_2_2",
    "cs3_melmond_ruin_b_2_3",
    "cs3_melmond_ruin_b_2_4",
    "",
-   "",
-   "",
-   "",
-   "",
-   "",
    ""
   ],
   [
+   "cs3_melmond_ruin_a_3_0",
+   "cs3_melmond_ruin_a_3_1",
+   "cs3_melmond_ruin_a_3_2",
+   "cs3_melmond_ruin_a_3_3",
+   "cs3_melmond_ruin_a_3_4",
    "cs3_melmond_ruin_b_3_0",
    "cs3_melmond_ruin_b_3_1",
    "cs3_melmond_ruin_b_3_2",
    "cs3_melmond_ruin_b_3_3",
    "cs3_melmond_ruin_b_3_4",
    "",
-   "",
-   "",
-   "",
-   "",
-   "",
    ""
   ],
   [
+   "cs3_mire_reed_gap_0_0",
+   "cs3_mire_reed_gap_0_1",
+   "cs3_mist_bank_0_0",
+   "cs3_mist_bank_0_1",
    "cs3_ore_seam_0_0",
    "cs3_ore_seam_0_1",
    "cs3_ossuary_pit_0_0",
@@ -295,13 +257,13 @@
    "cs3_petrified_heron_0_0",
    "cs3_petrified_man_0_0",
    "cs3_points_left_0_0",
-   "cs3_points_lever_left_0_0",
-   "cs3_points_lever_right_0_0",
-   "cs3_points_right_0_0",
-   "cs3_pontoon_afloat_0_0",
-   "cs3_pontoon_afloat_0_1"
+   "cs3_points_lever_left_0_0"
   ],
   [
+   "cs3_mire_reed_gap_1_0",
+   "cs3_mire_reed_gap_1_1",
+   "cs3_mist_bank_1_0",
+   "cs3_mist_bank_1_1",
    "",
    "",
    "cs3_ossuary_pit_1_0",
@@ -309,13 +271,13 @@
    "",
    "cs3_petrified_man_1_0",
    "",
-   "cs3_points_lever_left_1_0",
-   "cs3_points_lever_right_1_0",
-   "",
-   "",
-   ""
+   "cs3_points_lever_left_1_0"
   ],
   [
+   "cs3_points_lever_right_0_0",
+   "cs3_points_right_0_0",
+   "cs3_pontoon_afloat_0_0",
+   "cs3_pontoon_afloat_0_1",
    "cs3_pontoon_grounded_0_0",
    "cs3_pontoon_grounded_0_1",
    "cs3_powder_cache_full_0_0",
@@ -323,13 +285,13 @@
    "cs3_powder_cache_taken_0_0",
    "cs3_powder_cache_taken_0_1",
    "cs3_pump_wheel_0_0",
-   "cs3_pump_wheel_0_1",
-   "cs3_rail_curve_ne_0_0",
-   "cs3_rail_curve_nw_0_0",
-   "cs3_rail_curve_se_0_0",
-   "cs3_rail_curve_sw_0_0"
+   "cs3_pump_wheel_0_1"
   ],
   [
+   "cs3_points_lever_right_1_0",
+   "",
+   "",
+   "",
    "",
    "",
    "cs3_powder_cache_full_1_0",
@@ -337,13 +299,13 @@
    "cs3_powder_cache_taken_1_0",
    "cs3_powder_cache_taken_1_1",
    "cs3_pump_wheel_1_0",
-   "cs3_pump_wheel_1_1",
-   "",
-   "",
-   "",
-   ""
+   "cs3_pump_wheel_1_1"
   ],
   [
+   "cs3_rail_curve_ne_0_0",
+   "cs3_rail_curve_nw_0_0",
+   "cs3_rail_curve_se_0_0",
+   "cs3_rail_curve_sw_0_0",
    "cs3_rail_ew_0_0",
    "cs3_rail_ns_0_0",
    "cs3_rail_signboard_0_0",
@@ -351,13 +313,13 @@
    "cs3_ruin_hatch_a_0_0",
    "cs3_ruin_hatch_b_0_0",
    "cs3_rune_bench_0_0",
-   "cs3_rune_bench_0_1",
-   "cs3_sexton_desk_0_0",
-   "cs3_sexton_desk_0_1",
-   "cs3_slipway_steps_0_0",
-   "cs3_slipway_steps_e_0_0"
+   "cs3_rune_bench_0_1"
   ],
   [
+   "",
+   "",
+   "",
+   "",
    "",
    "",
    "cs3_rail_signboard_1_0",
@@ -365,13 +327,13 @@
    "",
    "",
    "",
-   "",
-   "",
-   "",
-   "",
    ""
   ],
   [
+   "cs3_sexton_desk_0_0",
+   "cs3_sexton_desk_0_1",
+   "cs3_slipway_steps_0_0",
+   "cs3_slipway_steps_e_0_0",
    "cs3_slipway_steps_w_0_0",
    "cs3_spillway_chute_0_0",
    "cs3_spillway_drain_0_0",
@@ -379,13 +341,13 @@
    "cs3_spillway_foot_0_1",
    "cs3_spillway_outfall_0_0",
    "cs3_spillway_outfall_0_1",
-   "cs3_splash_pool_0_0",
-   "cs3_splash_pool_0_1",
-   "cs3_sunken_barge_0_0",
-   "cs3_sunken_barge_0_1",
    ""
   ],
   [
+   "",
+   "",
+   "",
+   "",
    "",
    "cs3_spillway_chute_1_0",
    "cs3_spillway_drain_1_0",
@@ -393,13 +355,13 @@
    "cs3_spillway_foot_1_1",
    "cs3_spillway_outfall_1_0",
    "cs3_spillway_outfall_1_1",
-   "cs3_splash_pool_1_0",
-   "cs3_splash_pool_1_1",
-   "cs3_sunken_barge_1_0",
-   "cs3_sunken_barge_1_1",
    ""
   ],
   [
+   "cs3_splash_pool_0_0",
+   "cs3_splash_pool_0_1",
+   "cs3_sunken_barge_0_0",
+   "cs3_sunken_barge_0_1",
    "cs3_sunning_stone_0_0",
    "cs3_sunning_stone_0_1",
    "cs3_temple_stair_down_0_0",
@@ -407,13 +369,13 @@
    "cs3_trapdoor_shut_0_0",
    "cs3_trestle_ew_0_0",
    "cs3_trestle_ns_0_0",
-   "cs3_warden_e_open_0_0",
-   "cs3_warden_e_shut_0_0",
-   "cs3_warden_open_0_0",
-   "cs3_warden_shut_0_0",
-   "cs3_warden_w_open_0_0"
+   "cs3_trestle_open_curve_ne_0_0"
   ],
   [
+   "cs3_splash_pool_1_0",
+   "cs3_splash_pool_1_1",
+   "cs3_sunken_barge_1_0",
+   "cs3_sunken_barge_1_1",
    "cs3_sunning_stone_1_0",
    "cs3_sunning_stone_1_1",
    "cs3_temple_stair_down_1_0",
@@ -421,10 +383,34 @@
    "",
    "",
    "",
+   ""
+  ],
+  [
+   "cs3_trestle_open_curve_nw_0_0",
+   "cs3_trestle_open_curve_se_0_0",
+   "cs3_trestle_open_curve_sw_0_0",
+   "cs3_trestle_open_ew_0_0",
+   "cs3_trestle_open_ns_0_0",
+   "cs3_warden_e_gaze_0_0",
+   "cs3_warden_e_open_0_0",
+   "cs3_warden_e_shut_0_0",
+   "cs3_warden_open_0_0",
+   "cs3_warden_shut_0_0",
+   "cs3_warden_w_gaze_0_0",
+   "cs3_warden_w_open_0_0"
+  ],
+  [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
    "cs3_warden_e_open_1_0",
    "cs3_warden_e_shut_1_0",
    "cs3_warden_open_1_0",
    "cs3_warden_shut_1_0",
+   "",
    "cs3_warden_w_open_1_0"
   ],
   [
@@ -777,9 +763,41 @@
    "kind": "floor",
    "method": "majority x3.667; 8 fringe px cleared"
   },
-  "clay_sink": {
+  "cellar_hatch_ruin": {
    "at": [
     0,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1210-melmond-hatch",
+   "box": 1,
+   "sha256": "43de382a08b705da2d16602e6d742550af6424cf48e224ea1a8d856b1b02d11b",
+   "kind": "floor",
+   "method": "majority x6.250; 1 fringe px cleared"
+  },
+  "cellar_hatch_ruin_b": {
+   "at": [
+    1,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "fix1210-melmond-hatch",
+   "box": 2,
+   "sha256": "43de382a08b705da2d16602e6d742550af6424cf48e224ea1a8d856b1b02d11b",
+   "kind": "floor",
+   "method": "majority x6.250; 17 fringe px cleared"
+  },
+  "clay_sink": {
+   "at": [
+    2,
     4
    ],
    "source": "render",
@@ -795,7 +813,7 @@
   },
   "coal_heap": {
    "at": [
-    2,
+    4,
     4
    ],
    "source": "render",
@@ -811,7 +829,7 @@
   },
   "crystal_great": {
    "at": [
-    3,
+    5,
     4
    ],
    "source": "render",
@@ -827,7 +845,7 @@
   },
   "crystal_spire": {
    "at": [
-    5,
+    7,
     4
    ],
    "source": "render",
@@ -843,7 +861,7 @@
   },
   "culvert_burst": {
    "at": [
-    6,
+    8,
     4
    ],
    "source": "render",
@@ -865,7 +883,7 @@
   },
   "culvert_silted": {
    "at": [
-    8,
+    10,
     4
    ],
    "source": "render",
@@ -881,8 +899,8 @@
   },
   "deepmine_mouth_boarded": {
    "at": [
-    10,
-    4
+    0,
+    6
    ],
    "source": "render",
    "cells": [
@@ -897,7 +915,7 @@
   },
   "deepmine_mouth_open": {
    "at": [
-    0,
+    2,
     6
    ],
    "source": "render",
@@ -919,7 +937,7 @@
   },
   "drowned_cart": {
    "at": [
-    2,
+    4,
     6
    ],
    "source": "render",
@@ -935,7 +953,7 @@
   },
   "eel_trap": {
    "at": [
-    4,
+    6,
     6
    ],
    "source": "render",
@@ -951,7 +969,7 @@
   },
   "egg_clutch": {
    "at": [
-    5,
+    7,
     6
    ],
    "source": "render",
@@ -967,7 +985,7 @@
   },
   "fen_stone": {
    "at": [
-    7,
+    9,
     6
    ],
    "source": "render",
@@ -983,7 +1001,7 @@
   },
   "font_dry": {
    "at": [
-    8,
+    10,
     6
    ],
    "source": "render",
@@ -999,7 +1017,7 @@
   },
   "font_flowing": {
    "at": [
-    9,
+    11,
     6
    ],
    "source": "render",
@@ -1021,8 +1039,8 @@
   },
   "gauge_high": {
    "at": [
-    10,
-    6
+    0,
+    8
    ],
    "source": "render",
    "cells": [
@@ -1043,8 +1061,8 @@
   },
   "gauge_low": {
    "at": [
-    11,
-    6
+    1,
+    8
    ],
    "source": "render",
    "cells": [
@@ -1057,9 +1075,37 @@
    "kind": "standing",
    "method": "majority x3.000; 7 fringe px cleared"
   },
+  "gaze_fan_e": {
+   "at": [
+    2,
+    8
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "gaze_glare",
+   "kind": "overlay",
+   "method": "gen/cs3_art_make.py: gaze_glare inside the fan out of warden_e_open's eyes (half heights 3 -> 13 px over the warden's cell, then to the full cell over the fan cell; playtest fix 4 2026-12-10, CS-L171)"
+  },
+  "gaze_fan_w": {
+   "at": [
+    3,
+    8
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "gaze_glare",
+   "kind": "overlay",
+   "method": "gen/cs3_art_make.py: gaze_glare inside the fan out of warden_w_open's eyes (half heights 3 -> 13 px over the warden's cell, then to the full cell over the fan cell; playtest fix 4 2026-12-10, CS-L171)"
+  },
   "gaze_glare": {
    "at": [
-    0,
+    4,
     8
    ],
    "source": "render",
@@ -1075,7 +1121,7 @@
   },
   "gold_boulder": {
    "at": [
-    1,
+    5,
     8
    ],
    "source": "render",
@@ -1091,7 +1137,7 @@
   },
   "gold_heap": {
    "at": [
-    3,
+    7,
     8
    ],
    "source": "render",
@@ -1107,7 +1153,7 @@
   },
   "gold_vein": {
    "at": [
-    4,
+    8,
     8
    ],
    "source": "render",
@@ -1123,7 +1169,7 @@
   },
   "golem_mould": {
    "at": [
-    6,
+    10,
     8
    ],
    "source": "render",
@@ -1139,10 +1185,10 @@
   },
   "gutter_end_e_dry": {
    "at": [
-    8,
-    8
+    0,
+    10
    ],
-   "source": "render",
+   "source": "render+code",
    "cells": [
     1,
     1
@@ -1151,14 +1197,14 @@
    "box": 6,
    "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "floor",
-   "method": "majority x4.167; 3 fringe px cleared"
+   "method": "majority x4.167; 3 fringe px cleared; gen/cs3_art_gutters.py: its grate recoloured onto the straight's kerb and water by luma, the straight's channel over it to the grate's middle; _w is _e mirrored (CS-L145)"
   },
   "gutter_end_e_wet": {
    "at": [
-    9,
-    8
+    1,
+    10
    ],
-   "source": "render",
+   "source": "render+code",
    "cells": [
     1,
     1
@@ -1167,7 +1213,7 @@
    "box": 7,
    "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "floor",
-   "method": "majority x4.167; 3 fringe px cleared",
+   "method": "majority x4.167; 3 fringe px cleared; gen/cs3_art_gutters.py: its grate recoloured onto the straight's kerb and water by luma, the straight's channel over it to the grate's middle; _w is _e mirrored (CS-L145)",
    "pair": "gutter_end_e_dry",
    "changed": 0.2299,
    "shift": [
@@ -1177,10 +1223,10 @@
   },
   "gutter_end_s_dry": {
    "at": [
-    10,
-    8
+    2,
+    10
    ],
-   "source": "render",
+   "source": "render+code",
    "cells": [
     1,
     1
@@ -1189,14 +1235,14 @@
    "box": 8,
    "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "floor",
-   "method": "majority x4.167; 27 fringe px cleared"
+   "method": "majority x4.167; 27 fringe px cleared; gen/cs3_art_gutters.py: its grate recoloured onto the straight's kerb and water by luma, the straight's channel over it to the grate's middle; _w is _e mirrored (CS-L145)"
   },
   "gutter_end_s_wet": {
    "at": [
-    11,
-    8
+    3,
+    10
    ],
-   "source": "render",
+   "source": "render+code",
    "cells": [
     1,
     1
@@ -1205,7 +1251,7 @@
    "box": 9,
    "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "floor",
-   "method": "majority x4.167; 27 fringe px cleared",
+   "method": "majority x4.167; 27 fringe px cleared; gen/cs3_art_gutters.py: its grate recoloured onto the straight's kerb and water by luma, the straight's channel over it to the grate's middle; _w is _e mirrored (CS-L145)",
    "pair": "gutter_end_s_dry",
    "changed": 0.1653,
    "shift": [
@@ -1215,10 +1261,10 @@
   },
   "gutter_end_w_dry": {
    "at": [
-    0,
+    4,
     10
    ],
-   "source": "render",
+   "source": "render+code",
    "cells": [
     1,
     1
@@ -1227,14 +1273,14 @@
    "box": 4,
    "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "floor",
-   "method": "majority x4.167; 3 fringe px cleared"
+   "method": "majority x4.167; 3 fringe px cleared; gen/cs3_art_gutters.py: its grate recoloured onto the straight's kerb and water by luma, the straight's channel over it to the grate's middle; _w is _e mirrored (CS-L145)"
   },
   "gutter_end_w_wet": {
    "at": [
-    1,
+    5,
     10
    ],
-   "source": "render",
+   "source": "render+code",
    "cells": [
     1,
     1
@@ -1243,7 +1289,7 @@
    "box": 5,
    "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "floor",
-   "method": "majority x4.167; 3 fringe px cleared",
+   "method": "majority x4.167; 3 fringe px cleared; gen/cs3_art_gutters.py: its grate recoloured onto the straight's kerb and water by luma, the straight's channel over it to the grate's middle; _w is _e mirrored (CS-L145)",
    "pair": "gutter_end_w_dry",
    "changed": 0.2331,
    "shift": [
@@ -1253,7 +1299,7 @@
   },
   "gutter_ew_dry": {
    "at": [
-    2,
+    6,
     10
    ],
    "source": "render",
@@ -1269,7 +1315,7 @@
   },
   "gutter_ew_wet": {
    "at": [
-    3,
+    7,
     10
    ],
    "source": "render",
@@ -1291,7 +1337,7 @@
   },
   "gutter_ns_dry": {
    "at": [
-    4,
+    8,
     10
    ],
    "source": "render",
@@ -1307,7 +1353,7 @@
   },
   "gutter_ns_wet": {
    "at": [
-    5,
+    9,
     10
    ],
    "source": "render",
@@ -1329,10 +1375,10 @@
   },
   "gutter_t_dry": {
    "at": [
-    6,
+    10,
     10
    ],
-   "source": "render",
+   "source": "render+code",
    "cells": [
     1,
     1
@@ -1341,14 +1387,14 @@
    "box": 2,
    "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "floor",
-   "method": "majority x4.167"
+   "method": "majority x4.167; gen/cs3_art_gutters.py: rebuilt from gutter_ew with gutter_ns over its north kerb (CS-L145)"
   },
   "gutter_t_wet": {
    "at": [
-    7,
+    11,
     10
    ],
-   "source": "render",
+   "source": "render+code",
    "cells": [
     1,
     1
@@ -1357,7 +1403,7 @@
    "box": 3,
    "sha256": "552485e7ca6af5aed32cdd11d268c8b18a409f2030487fbd3b8cb902e3b4eec0",
    "kind": "floor",
-   "method": "majority x4.167",
+   "method": "majority x4.167; gen/cs3_art_gutters.py: rebuilt from gutter_ew with gutter_ns over its north kerb (CS-L145)",
    "pair": "gutter_t_dry",
    "changed": 0.5475,
    "shift": [
@@ -1367,8 +1413,8 @@
   },
   "incline_mouth": {
    "at": [
-    8,
-    10
+    0,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1383,8 +1429,8 @@
   },
   "ladder_to_trapdoor": {
    "at": [
-    10,
-    10
+    2,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1399,8 +1445,8 @@
   },
   "lock_gate_open_a": {
    "at": [
-    0,
-    12
+    3,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1421,8 +1467,8 @@
   },
   "lock_gate_open_b": {
    "at": [
-    2,
-    12
+    5,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1443,8 +1489,8 @@
   },
   "lock_gate_shut": {
    "at": [
-    4,
-    12
+    7,
+    11
    ],
    "source": "render",
    "cells": [
@@ -1459,8 +1505,8 @@
   },
   "melmond_ruin_a": {
    "at": [
-    6,
-    12
+    0,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1475,8 +1521,8 @@
   },
   "melmond_ruin_b": {
    "at": [
-    0,
-    16
+    5,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1491,8 +1537,8 @@
   },
   "miners_lanterns": {
    "at": [
-    5,
-    16
+    10,
+    13
    ],
    "source": "render",
    "cells": [
@@ -1507,8 +1553,8 @@
   },
   "mire_reed_gap": {
    "at": [
-    7,
-    16
+    0,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1523,8 +1569,8 @@
   },
   "mist_bank": {
    "at": [
-    9,
-    16
+    2,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1539,8 +1585,8 @@
   },
   "ore_seam": {
    "at": [
-    0,
-    20
+    4,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1555,8 +1601,8 @@
   },
   "ossuary_pit": {
    "at": [
-    2,
-    20
+    6,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1571,8 +1617,8 @@
   },
   "petrified_heron": {
    "at": [
-    4,
-    20
+    8,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1587,8 +1633,8 @@
   },
   "petrified_man": {
    "at": [
-    5,
-    20
+    9,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1603,8 +1649,8 @@
   },
   "points_left": {
    "at": [
-    6,
-    20
+    10,
+    17
    ],
    "source": "code",
    "cells": [
@@ -1616,8 +1662,8 @@
   },
   "points_lever_left": {
    "at": [
-    7,
-    20
+    11,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1638,8 +1684,8 @@
   },
   "points_lever_right": {
    "at": [
-    8,
-    20
+    0,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1654,8 +1700,8 @@
   },
   "points_right": {
    "at": [
-    9,
-    20
+    1,
+    19
    ],
    "source": "code",
    "cells": [
@@ -1667,8 +1713,8 @@
   },
   "pontoon_afloat": {
    "at": [
-    10,
-    20
+    2,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1689,8 +1735,8 @@
   },
   "pontoon_grounded": {
    "at": [
-    0,
-    22
+    4,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1705,8 +1751,8 @@
   },
   "powder_cache_full": {
    "at": [
-    2,
-    22
+    6,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1721,8 +1767,8 @@
   },
   "powder_cache_taken": {
    "at": [
-    4,
-    22
+    8,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1743,8 +1789,8 @@
   },
   "pump_wheel": {
    "at": [
-    6,
-    22
+    10,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1759,8 +1805,8 @@
   },
   "rail_curve_ne": {
    "at": [
-    8,
-    22
+    0,
+    21
    ],
    "source": "code",
    "cells": [
@@ -1772,8 +1818,8 @@
   },
   "rail_curve_nw": {
    "at": [
-    9,
-    22
+    1,
+    21
    ],
    "source": "code",
    "cells": [
@@ -1785,8 +1831,8 @@
   },
   "rail_curve_se": {
    "at": [
-    10,
-    22
+    2,
+    21
    ],
    "source": "code",
    "cells": [
@@ -1798,8 +1844,8 @@
   },
   "rail_curve_sw": {
    "at": [
-    11,
-    22
+    3,
+    21
    ],
    "source": "code",
    "cells": [
@@ -1811,8 +1857,8 @@
   },
   "rail_ew": {
    "at": [
-    0,
-    24
+    4,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1827,8 +1873,8 @@
   },
   "rail_ns": {
    "at": [
-    1,
-    24
+    5,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1843,8 +1889,8 @@
   },
   "rail_signboard": {
    "at": [
-    2,
-    24
+    6,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1859,8 +1905,8 @@
   },
   "reed_hummock": {
    "at": [
-    3,
-    24
+    7,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1875,8 +1921,8 @@
   },
   "ruin_hatch_a": {
    "at": [
-    4,
-    24
+    8,
+    21
    ],
    "source": "code",
    "cells": [
@@ -1884,12 +1930,12 @@
     1
    ],
    "from": "melmond_ruin_a",
-   "method": "gen/cs3_art_make.py: the ruin's cell (2, 2) with cellar_hatch over it (CS-L116)"
+   "method": "gen/cs3_art_make.py: the ruin's cell (2, 2) with cellar_hatch_ruin over it (its rose rim as drawn, CS-L144)"
   },
   "ruin_hatch_b": {
    "at": [
-    5,
-    24
+    9,
+    21
    ],
    "source": "code",
    "cells": [
@@ -1897,12 +1943,12 @@
     1
    ],
    "from": "melmond_ruin_b",
-   "method": "gen/cs3_art_make.py: the ruin's cell (2, 2) with cellar_hatch over it (CS-L116)"
+   "method": "gen/cs3_art_make.py: the ruin's cell (2, 2) with cellar_hatch_ruin_b over it (its rose rim as drawn, CS-L144)"
   },
   "rune_bench": {
    "at": [
-    6,
-    24
+    10,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1917,8 +1963,8 @@
   },
   "sexton_desk": {
    "at": [
-    8,
-    24
+    0,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1933,8 +1979,8 @@
   },
   "slipway_steps": {
    "at": [
-    10,
-    24
+    2,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1949,34 +1995,40 @@
   },
   "slipway_steps_e": {
    "at": [
-    11,
-    24
+    3,
+    23
    ],
-   "source": "code",
+   "source": "render",
    "cells": [
     1,
     1
    ],
-   "from": "slipway_steps",
-   "method": "gen/cs3_art_make.py: slipway_steps turned a quarter (np.rot90: _e +1, _w -1; playtest fix 2026-12-09)"
+   "sheet": "fix1210-millrace-steps",
+   "box": 1,
+   "sha256": "af31a2e7f70891ebe93cadf0b395a59b3519a3430d6e6b71aff34b60347bb021",
+   "kind": "floor",
+   "method": "majority x6.250; its floor cut away (cs3_art_make.side_steps: columns < 7 on the flight's foot side below row 4, rows >= 37)"
   },
   "slipway_steps_w": {
    "at": [
-    0,
-    26
+    4,
+    23
    ],
-   "source": "code",
+   "source": "render",
    "cells": [
     1,
     1
    ],
-   "from": "slipway_steps",
-   "method": "gen/cs3_art_make.py: slipway_steps turned a quarter (np.rot90: _e +1, _w -1; playtest fix 2026-12-09)"
+   "sheet": "fix1210-millrace-steps",
+   "box": 3,
+   "sha256": "af31a2e7f70891ebe93cadf0b395a59b3519a3430d6e6b71aff34b60347bb021",
+   "kind": "floor",
+   "method": "majority x6.250; its floor cut away (cs3_art_make.side_steps: columns < 7 on the flight's foot side below row 4, rows >= 37)"
   },
   "spillway_chute": {
    "at": [
-    1,
-    26
+    5,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1991,8 +2043,8 @@
   },
   "spillway_drain": {
    "at": [
-    2,
-    26
+    6,
+    23
    ],
    "source": "render",
    "cells": [
@@ -2007,8 +2059,8 @@
   },
   "spillway_foot": {
    "at": [
-    3,
-    26
+    7,
+    23
    ],
    "source": "render",
    "cells": [
@@ -2023,8 +2075,8 @@
   },
   "spillway_outfall": {
    "at": [
-    5,
-    26
+    9,
+    23
    ],
    "source": "render",
    "cells": [
@@ -2039,8 +2091,8 @@
   },
   "splash_pool": {
    "at": [
-    7,
-    26
+    0,
+    25
    ],
    "source": "render",
    "cells": [
@@ -2055,8 +2107,8 @@
   },
   "sunken_barge": {
    "at": [
-    9,
-    26
+    2,
+    25
    ],
    "source": "render",
    "cells": [
@@ -2071,8 +2123,8 @@
   },
   "sunning_stone": {
    "at": [
-    0,
-    28
+    4,
+    25
    ],
    "source": "render",
    "cells": [
@@ -2087,8 +2139,8 @@
   },
   "temple_stair_down": {
    "at": [
-    2,
-    28
+    6,
+    25
    ],
    "source": "render",
    "cells": [
@@ -2103,8 +2155,8 @@
   },
   "trapdoor_shut": {
    "at": [
-    4,
-    28
+    8,
+    25
    ],
    "source": "render",
    "cells": [
@@ -2119,8 +2171,8 @@
   },
   "trestle_ew": {
    "at": [
-    5,
-    28
+    9,
+    25
    ],
    "source": "render",
    "cells": [
@@ -2135,8 +2187,8 @@
   },
   "trestle_ns": {
    "at": [
-    6,
-    28
+    10,
+    25
    ],
    "source": "render",
    "cells": [
@@ -2149,10 +2201,102 @@
    "kind": "floor",
    "method": "majority x3.500"
   },
+  "trestle_open_curve_ne": {
+   "at": [
+    11,
+    25
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "rail_ns",
+   "method": "gen/cs3_art_make.py: trestle_open_ns bent round the cell corner (radii 12, 36), as the rail curves"
+  },
+  "trestle_open_curve_nw": {
+   "at": [
+    0,
+    27
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "rail_ns",
+   "method": "gen/cs3_art_make.py: trestle_open_ns bent round the cell corner (radii 12, 36), as the rail curves"
+  },
+  "trestle_open_curve_se": {
+   "at": [
+    1,
+    27
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "rail_ns",
+   "method": "gen/cs3_art_make.py: trestle_open_ns bent round the cell corner (radii 12, 36), as the rail curves"
+  },
+  "trestle_open_curve_sw": {
+   "at": [
+    2,
+    27
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "rail_ns",
+   "method": "gen/cs3_art_make.py: trestle_open_ns bent round the cell corner (radii 12, 36), as the rail curves"
+  },
+  "trestle_open_ew": {
+   "at": [
+    3,
+    27
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "rail_ew",
+   "method": "gen/cs3_art_make.py: rail_ew with a dark oak stringer under both sleeper ends in its gaps (columns / rows [3, 41]+4; playtest fix 2 2026-12-10, CS-L150)"
+  },
+  "trestle_open_ns": {
+   "at": [
+    4,
+    27
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "rail_ns",
+   "method": "gen/cs3_art_make.py: rail_ns with a dark oak stringer under both sleeper ends in its gaps (columns / rows [3, 41]+4; playtest fix 2 2026-12-10, CS-L150)"
+  },
+  "warden_e_gaze": {
+   "at": [
+    5,
+    27
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "warden_e_open",
+   "kind": "standing",
+   "method": "gen/cs3_art_make.py: gaze_glare inside the fan out of warden_e_open's eyes (half heights 3 -> 13 px over the warden's cell, then to the full cell over the fan cell; playtest fix 4 2026-12-10, CS-L171)"
+  },
   "warden_e_open": {
    "at": [
-    7,
-    28
+    6,
+    27
    ],
    "source": "render",
    "cells": [
@@ -2173,8 +2317,8 @@
   },
   "warden_e_shut": {
    "at": [
-    8,
-    28
+    7,
+    27
    ],
    "source": "render",
    "cells": [
@@ -2189,8 +2333,8 @@
   },
   "warden_open": {
    "at": [
-    9,
-    28
+    8,
+    27
    ],
    "source": "render",
    "cells": [
@@ -2211,8 +2355,8 @@
   },
   "warden_shut": {
    "at": [
-    10,
-    28
+    9,
+    27
    ],
    "source": "render",
    "cells": [
@@ -2225,10 +2369,24 @@
    "kind": "standing",
    "method": "majority x3.167; 6 fringe px cleared"
   },
+  "warden_w_gaze": {
+   "at": [
+    10,
+    27
+   ],
+   "source": "code",
+   "cells": [
+    1,
+    1
+   ],
+   "from": "warden_w_open",
+   "kind": "standing",
+   "method": "gen/cs3_art_make.py: gaze_glare inside the fan out of warden_w_open's eyes (half heights 3 -> 13 px over the warden's cell, then to the full cell over the fan cell; playtest fix 4 2026-12-10, CS-L171)"
+  },
   "warden_w_open": {
    "at": [
     11,
-    28
+    27
    ],
    "source": "render",
    "cells": [
@@ -2250,7 +2408,7 @@
   "warden_w_shut": {
    "at": [
     0,
-    30
+    29
    ],
    "source": "render",
    "cells": [
@@ -2266,7 +2424,7 @@
   "warden_wall_open": {
    "at": [
     1,
-    30
+    29
    ],
    "source": "render",
    "cells": [
@@ -2288,7 +2446,7 @@
   "warden_wall_shut": {
    "at": [
     2,
-    30
+    29
    ],
    "source": "render",
    "cells": [
@@ -2304,7 +2462,7 @@
   "wine_rack": {
    "at": [
     3,
-    30
+    29
    ],
    "source": "render",
    "cells": [
@@ -2321,7 +2479,7 @@
  "materials": {
   "cs3t_mine_clay": [
    0,
-   1536,
+   1488,
    90,
    90
   ]
@@ -2329,5 +2487,5 @@
  "material_notes": {
   "cs3t_mine_clay": "the cut clay_sink (2x2) as a ground material for the Deepmine's sink (rails stand on it): its outer 3 px were a smeared band (edge rows repeated), so they are cropped and the tile's wrap seam repaired on x and y with cs2_tex_ops.repair_x (24 px zones, px copied, never mixed)"
  },
- "note": "CS-3 art pack (pass CS): 97 pieces from the user's ChatGPT renders, 14 made in code from them (gen/cs3_art_make.py)"
+ "note": "CS-3 art pack (pass CS): 93 pieces from the user's ChatGPT renders, 22 made in code from them (gen/cs3_art_make.py)"
 }

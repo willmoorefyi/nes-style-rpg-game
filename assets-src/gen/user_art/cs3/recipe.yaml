@@ -2683,4 +2683,117 @@ sheets:
     - gutter_end_w_wet
     - gutter_t_dry
     - gutter_t_wet
+  fix1210-melmond-hatch:
+    boxes:
+    - box:
+      - 120
+      - 360
+      - 300
+      - 300
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 1
+      piece: cellar_hatch_ruin
+    - box:
+      - 618
+      - 360
+      - 300
+      - 300
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 2
+      piece: cellar_hatch_ruin_b
+    - box:
+      - 1116
+      - 360
+      - 300
+      - 300
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 3
+      piece: cellar_hatch_ruin_c
+    file: fix1210-melmond-hatch-4d8d6098e37f.png
+    guide_px_per_native_px: 6.25
+    job: fix1210-melmond-hatch
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: 'playtest fix 2 2026-12-10 (branch cs-fix-1210a): the Undercroft hatch with a rim in the ruins'' rose stone, one per Melmond ruin (a,
+      b); box 3 not taken (CS-L144)'
+    replaces: []
+    sha256: 43de382a08b705da2d16602e6d742550af6424cf48e224ea1a8d856b1b02d11b
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - cellar_hatch_ruin
+    - cellar_hatch_ruin_b
+  fix1210-millrace-steps:
+    boxes:
+    - box:
+      - 60
+      - 300
+      - 300
+      - 300
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 1
+      piece: slipway_steps_e
+    - box:
+      - 420
+      - 300
+      - 300
+      - 300
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 2
+      piece: slipway_steps_e_b
+    - box:
+      - 840
+      - 300
+      - 300
+      - 300
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 3
+      piece: slipway_steps_w
+    - box:
+      - 1200
+      - 300
+      - 300
+      - 300
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 4
+      piece: slipway_steps_w_b
+    file: fix1210-millrace-steps-767f61a2ecb7.png
+    guide_px_per_native_px: 6.25
+    job: fix1210-millrace-steps
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    note: 'playtest fix 2 2026-12-10 (branch cs-fix-1210a): true side-view steps for a ledge east / west of a lock bed (no more quarter-turned
+      N-S piece); boxes 1 and 3 taken, the _b variants kept in the render only (CS-L148)'
+    replaces:
+    - slipway_steps_e
+    - slipway_steps_w
+    sha256: af31a2e7f70891ebe93cadf0b395a59b3519a3430d6e6b71aff34b60347bb021
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - slipway_steps_e
+    - slipway_steps_w
 tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

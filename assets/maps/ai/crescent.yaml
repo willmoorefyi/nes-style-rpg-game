@@ -198,8 +198,8 @@ npcs:
   y: 32
   dialog:
   - condition: CANOE_GIVEN
-    text: [I copied the prophecy out twelve times for my exam. Now I've seen the people in it., 'Past the Ice Cavern the frost-keepers cut a shrine in the glacier. They walked its glare ice in crampons,',
-      and set stone posts where a walker should stop. My tutor says a slide there goes on until something holds you.]
+    text: [I copied the prophecy out twelve times for my exam. Now I've seen the people in it., 'At the Frost Shore''s east end, over a meltwater stream, the frost-keepers cut a shrine in the ice.', 'They
+        walked its glare ice in crampons, and set stone posts where a walker should stop.', My tutor says a slide there goes on until something holds you.]
   - condition: EARTH_CRYSTAL_LIT
     text: ['Fire beneath and frost beside it. I wrote that down from a sage, and now I can''t stop thinking it.']
   - text: [The well water tastes of earth this year. Not good earth. The sour kind.]

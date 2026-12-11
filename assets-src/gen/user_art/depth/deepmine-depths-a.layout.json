@@ -1,0 +1,135 @@
+{
+ "job": "fix1210-deepmine-depths-a",
+ "site": "cs09",
+ "title": "Duergar Deepmine: the deep works far below the B2 trestles",
+ "render_size": [
+  1536,
+  1024
+ ],
+ "guide_px_per_cell": 200,
+ "guide_px_per_native_px": 4.1667,
+ "cell": 48,
+ "background": "#FF00FF",
+ "pieces": [
+  {
+   "n": 1,
+   "piece": "scaffold_tower",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    36,
+    400,
+    400
+   ],
+   "kind": "standing",
+   "state": null
+  },
+  {
+   "n": 2,
+   "piece": "winch_headframe",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    472,
+    36,
+    400,
+    400
+   ],
+   "kind": "standing",
+   "state": null
+  },
+  {
+   "n": 3,
+   "piece": "gallery_ledge",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    908,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null
+  },
+  {
+   "n": 4,
+   "piece": "tunnel_portal",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    472,
+    400,
+    400
+   ],
+   "kind": "standing",
+   "state": null
+  },
+  {
+   "n": 5,
+   "piece": "derrick_crane",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    472,
+    472,
+    400,
+    400
+   ],
+   "kind": "standing",
+   "state": null
+  },
+  {
+   "n": 6,
+   "piece": "work_platform",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    908,
+    472,
+    400,
+    400
+   ],
+   "kind": "standing",
+   "state": null
+  }
+ ]
+}

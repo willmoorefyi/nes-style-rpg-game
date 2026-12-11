@@ -319,6 +319,7 @@ sites:
     band: B5
     maps:
       - {id: fir-mistwood, band: B4, place: mistwood}
+      - {id: fir-shadow-glen-homes, band: B5, place: glen_home}   # round 4: the freed village's rooms (CS-L175); listed before the glen, whose boss chest stays the site's last
       - {id: fir-shadow-glen, band: B5, place: glen}
     doors:
       - {kind: world, map: overworld, entrance: fir_mistwood, spot: fir_s_mistwood, target: fir-mistwood,
@@ -328,7 +329,7 @@ sites:
     shortcuts: [CS13_BOSS]             # the ninjas' trail out of G0 (playtest fix 2026-12-09, CS-L115)
     bossLevel: 20
     boss: CS13_BOSS
-    chests: 8
+    chests: 9
     anchors: [cs13_anchor_dancer, cs13_anchor_ninja_guild]
     clues:
       - {map: crescent, npc: reader, from: [CANOE_GIVEN], says: "stump, then stone, then willow, then bones"}
@@ -416,7 +417,7 @@ sites:
          targetEntrance: arrival, reachNeeds: []}
     worldElements: []
     needs: []
-    shortcuts: []
+    shortcuts: [CS20_SHUTTER_B2, CS20_SHUTTER_VAULT]   # CS-L183: the optional sun shutters (light only)
     bossLevel: 26
     boss: CS20_BOSS
     chests: 11
@@ -541,7 +542,7 @@ sites:
     chests: 8
     anchors: [cs17_anchor_beastmaster, cs17_anchor_druid]
     clues:
-      - {map: cardia-deep, npc: ord_cd_roostmaster, says: "never twice on the same stick"}
+      - {map: cardia-deep, npc: ord_cd_roostmaster, says: "no way up but past the wyvern king"}
       - {map: overworld, near: ord_s_eyrie, says: "a foot on sticks, and a falling man"}
     tableExceptions: []
   - id: cs18
@@ -551,6 +552,7 @@ sites:
     band: B5
     maps:
       - {id: ord-hermit-hut, band: B5, place: hut}
+      - {id: ord-hermit-cellar, band: B5, place: cellar}
     doors:
       - {kind: world, map: overworld, entrance: ord_hermit, spot: ord_s_hermit, target: ord-hermit-hut,
          targetEntrance: arrival, reachNeeds: [], vehicle: airship}

@@ -135,7 +135,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_end_s_dry_0_0]
+  - [cs3_gutter_ns_dry_0_0]
   x: 33
   y: 10
   block: false
@@ -257,6 +257,12 @@ mist:
   - [11, 32, 35]
   - [12, 32, 35]
   colors: [11384229, 3752505]
+refusals:
+- rects:
+  - [32, 11, 35, 12]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it
+      off.]
+  unlessFlag: CS10_FONT_1
 noCanoe: true
 inspect:
 - x: 33
@@ -420,11 +426,14 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_end_s_wet_0_0]
+    - [cs3_gutter_ns_wet_0_0]
     x: 33
     y: 10
     block: false
     behind_rows: 0
+  flow: &id002
+    from: [33, 4]
+    ms: 2400
 - id: cs10_bank_1_0
   flag: CS10_FONT_1
   ground: '-'
@@ -437,5 +446,21 @@ patches:
   - [33, 12]
   - [34, 12]
   - [35, 12]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_gutter_ns_wet_0_0]
+    x: 33
+    y: 11
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gutter_end_s_wet_0_0]
+    x: 33
+    y: 12
+    block: false
+    behind_rows: 0
+  flow: *id002
 ambient:
 - {kind: flame, prop: candelabra, x: 30, y: 4}

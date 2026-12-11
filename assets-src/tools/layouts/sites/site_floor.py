@@ -14,12 +14,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from common import Room  # noqa: E402
-from sites import site_rules as RULES
-from sites import site_walls as WALLS  # noqa: E402
+from sites import site_rules as RULES, site_walls as WALLS  # noqa: E402
 from sites.site_places_cs3 import PLACES_CS3  # noqa: E402
 from sites.site_places_cs4 import PLACES_CS4  # noqa: E402
 from sites.site_places_cs5 import HUT_CS5, PLACES_CS5  # noqa: E402  (CS-3 EARTH, CS-4 FIRE, CS-5 ORDEAL and the hut)
 from sites.site_places_cs7 import PLACES_CS6, PLACES_CS7  # noqa: E402  (CS-6 WATER, CS-7 WIND)
+from sites.site_places_ice import PLACES_ICE  # noqa: E402  (playtest fix 4: the Ice Cavern, a classic dungeon)
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
@@ -107,12 +107,13 @@ CAVERN = {"floor_stone": {"from": "cs2t_cavern_floor"}, "floor": {"from": "cs2t_
 PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
           "sea_cave": (CAVE, KITS), "den": (DEN, KITS), "barrow": (BARROW, KITS), "grove": (GROVE, KITS),
           "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS),
-          **{t: (m, KITS) for t, m in {**PLACES_CS3, **PLACES_CS4, **PLACES_CS5, **PLACES_CS6, **PLACES_CS7}.items()}, "hut": (HUT_CS5, HOUSE_KITS)}
+          **{t: (m, KITS) for t, m in {**PLACES_CS3, **PLACES_CS4, **PLACES_CS5, **PLACES_CS6, **PLACES_CS7, **PLACES_ICE}.items()}, "hut": (HUT_CS5, HOUSE_KITS)}
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 
 class SiteFloor(Room):
     """A site map: an Interior grid of solid wall, rooms carved out by the script."""
+    site = True                        # False: a classic dungeon floor (layouts/classic), not a site map
 
     def __init__(self, n: int, map_id: str, name: str, w: int, h: int, *, script: str, place: str,
                  exit_to: tuple[str, str]):
@@ -132,15 +133,13 @@ class SiteFloor(Room):
         self.inspect.append({"x": x, "y": y, "text": list(lines), **lever})
 
     def patch(self, pid: str, flag: str, cells: list[tuple[int, int]], ground: str = "-", objects: list | None = None,
-              terrain: int | None = None, face_objects: list | None = None) -> None:
+              terrain: int | None = None, face_objects: list | None = None, flow: dict | None = None) -> None:
         """A terrain patch while `flag` is set (a crypt door, a false wall): its cells take `ground`. `terrain` (a
         TerrainType) keeps a solid cell solid under a repainted prop (a beacon lit: CS-1 fix)."""
-        rec = {"id": pid, "flag": flag, "ground": ground, "cells": [list(c) for c in cells]}
-        if terrain is not None:
-            rec["terrain"] = terrain
+        rec = {"id": pid, "flag": flag, "ground": ground, "cells": [list(c) for c in cells],
+               **({"terrain": terrain} if terrain is not None else {}), **({"objects": objects} if objects else {}),
+               **({"flow": flow} if flow else {})}     # CS-L146: `flow` drawn in from its `from` over `ms` (renderer)
         self.face_objects[pid] = list(face_objects or [])   # drawn on the opening's faces (an open slab, CS-1 art)
-        if objects:
-            rec["objects"] = objects
         self.patches.append(rec)
 
     def boss(self, x: int, y: int, enemies: list[str], message: str) -> None:
@@ -215,26 +214,27 @@ class SiteFloor(Room):
         return out, skipped
 
     def write_floor(self, header: str, entrances: dict, *, table: list[dict] | None, roots: list | None = None,
-                    backdrop: str = "temple", extra: dict | None = None, music: str = "dungeon"):
-        """`table`: the floor's five rows (None: a quiet map, chance 0). `roots`: the entrances (names or cells) the
-        compiler's reachability check also starts from (areas behind levers and drops; the solver proves them)."""
+                    backdrop: str = "temple", extra: dict | None = None, music: str = "dungeon", chance: int | None = None):
+        """`table`: the floor's five rows (None: quiet). `roots`: the entrances (names or cells) the compiler's
+        reachability also starts from (behind levers and drops). `chance`: None = CHANCE with a table, else 0."""
         RULES.fix_faces(self.g)                                                  # CS-2 fix: L17
         extra = dict(extra or {})
         if (k := WALLS.top_deficit(self.g)):                                     # CS-2 fix2: L23
             WALLS.pad_top(self, k, entrances, extra)
             roots = [[r[0], r[1] + k] if isinstance(r, list) else r for r in roots or []] or None
             print(f"{self.id}: {k} wall row(s) added on top (L23); every place moved down {k}")
-        quiet = {"encounterChance": CHANCE if table else 0, **({"encounters": table} if table else {}),
+        quiet = {"encounterChance": (CHANCE if table else 0) if chance is None else chance, **({"encounters": table} if table else {}),
                  "battleBackgrounds": {"default": backdrop},
                  "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
-        doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": EDGES[self.place], **extra}   # L18, L19
-        doc["noCanoe"] = True          # CS-L70: no canoe on a site map (its lava, sand and water are gates, not rivers)
+        doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": EDGES[self.place], **extra,   # L18, L19
+               **({"refusals": self.refusals} if getattr(self, "refusals", None) else {}),   # CS-L172, site_refusals
+               **({"noCanoe": True} if self.site else {})}   # CS-L70: a site's lava, sand, water are gates, not rivers
         bad = WALLS.thicken(self, entrances)                                     # CS-2 fix2: L23, L25
         if bad:
             raise SystemExit(f"{self.id}: walls too thin to hold a 2-row face, and no free row to grow into: {bad}")
         self.patches = [p for p in self.patches if not p["id"].endswith("_face")]
         RULES.poses(self.objects + [o for p in self.patches for o in p.get("objects") or []], self.id)   # L14
-        RULES.solid_states(self.objects, self.patches)                           # L15
+        RULES.solid_states(self.objects, self.patches, self.npcs, self.g)         # L15, CS-L143
         self.patches += self.opening_faces()
         props, skipped = self.prop_looks(frozenset(tuple(c) for r in extra.get("conveyors") or [] for c in r["path"][1:]))
         self.inspect = self.inspect + props

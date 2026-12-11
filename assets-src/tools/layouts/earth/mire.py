@@ -79,8 +79,11 @@ def build() -> tuple[SiteFloor, dict]:
     f.look(12, 36, "BASILISK MIRE. A fen-folk boundary stone: an open eye, and under it a closed eye,",
            "and a small figure crouched behind a tussock.")
     f.deco(cs3("drowned_cart", 2, 2), 4, 38, behind_rows=0)
-    f.deco(cs3("temple_stair_down", 2, 2), 7, 4, walkable_rows=[0])
-    f.transitions += [{"x": x, "y": 4, "targetMap": "ert-basilisk-temple", "targetEntrance": "arrival"} for x in (7, 8)]
+    # CS-L170 (rule 39): the art is a door in the temple roof (row 4) with its steps in front of it (row 5), so the
+    # stair is entered from the south, on its steps; the door row blocks (it was the other way round: walked into
+    # from the north over the door's lintel).
+    f.deco(cs3("temple_stair_down", 2, 2), 7, 4, walkable_rows=[1])
+    f.transitions += [{"x": x, "y": 5, "targetMap": "ert-basilisk-temple", "targetEntrance": "arrival"} for x in (7, 8)]
     f.look(9, 5, "Steps go down into the temple's half-sunk roof. Water laps at the third step.",
            "Over the door, carved: THE GUARDIANS SEE ONLY THE ROAD.")
     f.deco(cs3("petrified_heron"), 26, 8, behind_rows=0)

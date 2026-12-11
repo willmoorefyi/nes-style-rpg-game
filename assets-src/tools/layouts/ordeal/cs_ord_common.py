@@ -2,7 +2,7 @@
 what the ORDEAL region's three Classic sites share: their band (B5: airship country, S17 on), their fight tables
 (winged things, from the band pools, D-CS8), the CS-5 art pack's cells (`gen/approved/town/cs5_sites`,
 `cs5_<piece>_<r>_<c>`) and the helpers the floors share: a two-state swap (`swap`, as CS-4's), the ASCII plan of a
-room (`plan`), the Stormspire's gusts (`gust`: M5, `MapData.gusts`, its streaks drawn while it blows) and the Eyrie's
+room (`plan`), the Stormspire's gusts (`gust`: M5, `MapData.gusts`, drawn in motion by the field) and the Eyrie's
 cracks (`crack`: M9, `MapData.cracks`, the cracked nest tile and its split state on the cell's display flag).
 """
 from __future__ import annotations
@@ -31,9 +31,6 @@ EYRIE_1 = table([[("cockatrice", 2, 3)], [("wyvern", 1, 2)], [("manticore", 1, 1
                  [("gargoyle", 2, 3)]])
 EYRIE_2 = table([[("wyvern", 2, 2)], [("manticore", 1, 2)], [("cockatrice", 3, 4)], [("hyenadon", 2, 3)],
                  [("wyrm", 1, 1)]])
-
-STREAK = {"right": "gust_east", "left": "gust_west", "down": "gust_south", "up": "gust_north"}
-
 
 def cs5(piece: str, w: int = 1, h: int = 1) -> list[list[str]]:
     """The parts grid of a CS-5 pack piece (gen/approved/town/cs5_sites: `cs5_<piece>_<r>_<c>`)."""
@@ -71,23 +68,17 @@ def plan(f, x0: int, y0: int, rows: list[str], legend: dict) -> dict[str, list[t
     return marks
 
 
-def gust(f, gid: str, rect_: tuple[int, int, int, int], dir_: str, cells: int, *, required: str | None = None,
+def gust(f, gid: str, rect_: tuple[int, int, int, int], dir_: str, cells: int = 1, *, required: str | None = None,
          calm: str | None = None) -> dict:
-    """A gust (M5) over one rect: a step onto it pushes the party `cells` cells along `dir_`. Its streak decals are
-    drawn on every cell while it blows: in the base when it blows unset (a `calm` flag patches them away), in a patch
-    on `required` when it blows only with that flag set. Returns the `MapData.gusts` record (added to `f.gusts`)."""
+    """A gust (M5) over one rect: every step that ends in it drifts the party `cells` (1-2) cells along `dir_` (a step
+    with the wind goes two cells, across it on the slant, against it nowhere). Playtest fix 4 (CS-L180): the wind is
+    drawn in motion by the field (`src/scenes/exploration/wind/`, streaks and spray racing downwind while the gust
+    blows on its flags), so the rect carries no streak decals and no patch. Returns the `MapData.gusts` record
+    (added to `f.gusts`)."""
+    assert 1 <= cells <= 2, f"{f.id}: gust {gid} drifts {cells} cells (a drift is 1-2, CS-L180)"
     x0, y0, x1, y1 = rect_
-    cs = rect(x0, y0, x1, y1)
-    grounds = {f.g[x, y] for x, y in cs}
+    grounds = {f.g[x, y] for x, y in rect(x0, y0, x1, y1)}
     assert len(grounds) == 1 and grounds <= set("-_+"), f"{f.id}: gust {gid} must lie on one floor ground: {grounds}"
-    ground = grounds.pop()
-    streaks = [deco_at(STREAK[dir_], x, y, block=False) for x, y in cs]
-    if required:
-        f.patch(f"{gid}_blows", required, cs, ground=ground, objects=streaks)
-    else:
-        f.objects.extend(streaks)
-    if calm:
-        f.patch(f"{gid}_calm", calm, cs, ground=ground)
     rec = {"id": gid, "rects": [[x0, y0, x1, y1]], "dir": dir_, "cells": cells,
            **({"requiredFlag": required} if required else {}), **({"calmFlag": calm} if calm else {})}
     f.gusts.append(rec)
@@ -124,6 +115,21 @@ def crack(f, cid: str, cells: list[tuple[int, int]], drop: tuple[str, str], flag
         f.objects.append(deco_at("nest_crack", x, y, block=False))
         f.patch(f"{fl.lower()}", fl, [(x, y)], ground="_", objects=[deco_at("nest_split", x, y, block=False)])
     rec = {"id": cid, "cells": [list(c) for c in cells], "drop": {"map": drop[0], "entrance": drop[1]}, "flags": flags}
+    f.cracks.append(rec)
+    return rec
+
+
+def crack_once(f, cid: str, cell: tuple[int, int], drop: tuple[str, str], broken_flag: str, text: list[str]) -> dict:
+    """CS-L181: a floor that gives way at the first step (M9 `once`), the cell drawn as the rotten (cracked) sticks.
+    The step shakes the view, says `text` and drops the party to `drop`; it sets `broken_flag` (saved), whose patch
+    draws the cell as the gaping hole (`nest_split`), so the bridge stays broken; a step into the hole drops the party
+    again. Returns the `MapData.cracks` record."""
+    x, y = cell
+    assert f.g[x, y] == "_", f"{f.id}: crack cell {cell} is not nest floor"
+    f.objects.append(deco_at("nest_crack", x, y, block=False))
+    f.patch(broken_flag.lower(), broken_flag, [cell], ground="_", objects=[deco_at("nest_split", x, y, block=False)])
+    rec = {"id": cid, "cells": [list(cell)], "drop": {"map": drop[0], "entrance": drop[1]}, "once": True,
+           "brokenFlag": broken_flag, "text": text}
     f.cracks.append(rec)
     return rec
 

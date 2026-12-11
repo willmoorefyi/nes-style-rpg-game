@@ -14,22 +14,22 @@ canoe brings a party from Crescent or a dock.
   door the icon's bottom-left cell, a copse west of it.
 - Site 14, the Ember Shrine: a basalt doorway with a flame lintel (2x2) on the Cinder Wall's inner face across the
   cinder lake from the volcano; its door the icon's bottom-left cell on the shore sand, the lake west of it.
-- Site 15, the Frost Shrine: an ice portal (2x2) on the snow of the Rime Tarn's north shore, south of the Ice Cavern;
-  its door the icon's bottom-right cell with the tarn south of it, the arrival on the snow east of it (CS-L65: in the
-  hollow, not on the ship's Frost Shore; CS-L72: off the end of the ice_ring cut, whose last cell the first placement
-  walled, so GT-40's opened ring led only into the shrine's door).
+- Site 15, the Frost Shrine: an ice portal (2x2) in a snowfield on the Frost Shore's east lobe, beyond the meltwater
+  stream R-frost (`world_specs/fire.py`), so a party off the `fir_ice` dock sees it across the water and needs the
+  canoe; its door the icon's bottom-right cell with the sea south of it, the arrival on the taiga east of it (CS-L173,
+  round 4: "way too close to the ice cavern"; it stood on the Rime Tarn's shore beside the cavern, CS-L65 / CS-L72).
 """
 from __future__ import annotations
 
 ENTRANCES = {"fir_sandkeel": (219, 232), "fir_mistwood": (179, 219), "fir_ember": (201, 202),
-             "fir_frost": (227, 104)}
+             "fir_frost": (245, 118)}
 TRANSITIONS = [
     {"x": 219, "y": 231, "targetMap": "fir-sand-keel-1", "targetEntrance": "arrival"},
     {"x": 179, "y": 218, "targetMap": "fir-mistwood", "targetEntrance": "arrival"},
     {"x": 201, "y": 201, "targetMap": "fir-ember-shrine-b1", "targetEntrance": "arrival"},
-    {"x": 226, "y": 104, "targetMap": "fir-frost-shrine-b1", "targetEntrance": "arrival"},
+    {"x": 244, "y": 118, "targetMap": "fir-frost-shrine-b1", "targetEntrance": "arrival"},
 ]
-KEEL, GAP, EMBER, FROST = (217, 230), (179, 217), (201, 200), (225, 103)
+KEEL, GAP, EMBER, FROST = (217, 230), (179, 217), (201, 200), (243, 117)
 
 
 def cs4(piece: str, w: int, h: int) -> list[list[str]]:
@@ -62,7 +62,7 @@ INSPECT = [
     {"x": EMBER[0] + 1, "y": EMBER[1] + 2, "text": [
         "A doorway cut in the basalt, a flame carved on its lintel. Warm air breathes out of it."]},
     {"x": FROST[0] + 1, "y": FROST[1], "text": [
-        "An ice portal cut in the glacier. Rime-white posts stand either side."]},
+        "An ice portal stands in a snowfield beyond the meltwater stream. Rime-white posts stand either side."]},
 ]
 LATE_SPOTS = {"fir_s_sandkeel": ENTRANCES["fir_sandkeel"], "fir_s_mistwood": ENTRANCES["fir_mistwood"],
               "fir_s_ember": ENTRANCES["fir_ember"], "fir_s_frost": ENTRANCES["fir_frost"]}

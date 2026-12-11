@@ -6,11 +6,14 @@
  */
 import { Graphics, GraphicsContext, type Container } from 'pixi.js';
 import type { MapMist } from '../../../types/index.js';
+import type { MapPatch } from '../../../types/quest.js';
+import { FLOW_EDGE_MS, flagCellDelay, flowDelays } from '../../../rendering/patchFlow.js';
 import { AMBIENT_CELL_PX } from '../../../types/ambient.js';
 import { waterCells } from '../water/waterMotion.js';
 import { mistFrame, mistPixels, MIST_FRAMES } from './mistMotion.js';
 
 const cache = new Map<string, GraphicsContext[]>();
+const clock = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 function frames(colors: readonly [number, number], v: number, px: number): GraphicsContext[] {
   const key = `${colors[0]}|${colors[1]}|${v}|${px}`;
@@ -26,23 +29,29 @@ function frames(colors: readonly [number, number], v: number, px: number): Graph
 }
 
 export class MistDrift {
-  private readonly banks: { flag: string; nodes: Graphics[]; parity: number[]; art: GraphicsContext[][] }[] = [];
+  private readonly banks: { flag: string; nodes: Graphics[]; parity: number[]; art: GraphicsContext[][];
+    /** CS-L146: each node's delay in its bank patch's flow (undefined: it clears at once), and the flag's flip. */
+    delay: (number | undefined)[]; set?: boolean; since: number }[] = [];
   private shown = -1;
 
-  constructor(mist: readonly MapMist[], tilePx: number) {
+  /** `patches`: the map's patches; a mist cell in a `flow` patch of its flag parts when the flow reaches it. */
+  constructor(mist: readonly MapMist[], tilePx: number, patches: readonly MapPatch[] = []) {
     const px = tilePx / AMBIENT_CELL_PX;
+    const delays = flowDelays(patches);
     for (const m of mist) {
       const art = [0, 1].map((v) => frames(m.colors, v, px));
       const nodes: Graphics[] = [];
       const parity: number[] = [];
+      const delay: (number | undefined)[] = [];
       for (const [x, y] of waterCells(m.rows)) {
         const g = new Graphics(art[y & 1][0]);
         g.position.set(x * tilePx, y * tilePx);
         g.zIndex = 0;
         nodes.push(g);
         parity.push(y & 1);
+        delay.push(flagCellDelay(patches, delays, m.flag, x, y));
       }
-      this.banks.push({ flag: m.flag, nodes, parity, art });
+      this.banks.push({ flag: m.flag, nodes, parity, art, delay, since: -Infinity });
     }
   }
 
@@ -55,11 +64,17 @@ export class MistDrift {
     return this.banks.reduce((n, b) => n + b.nodes.filter((g) => g.visible).length, 0);
   }
 
-  /** A bank drifts while its flag is unset. */
-  follow(has: (flag: string) => boolean): void {
+  /** A bank drifts while its flag is unset; once it is set (not at the map's load), each cell in a flow patch drifts
+   *  on until the flow's front is half over it (CS-L146). `now`: ms (performance.now by default). */
+  follow(has: (flag: string) => boolean, now: number = clock()): void {
     for (const b of this.banks) {
-      const on = !has(b.flag);
-      for (const g of b.nodes) g.visible = on;
+      const set = has(b.flag);
+      if (b.set !== undefined && set && !b.set) b.since = now;
+      b.set = set;
+      b.nodes.forEach((g, i) => {
+        const d = b.delay[i];
+        g.visible = !set || (d !== undefined && now - b.since < d + FLOW_EDGE_MS / 2);
+      });
     }
   }
 

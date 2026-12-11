@@ -502,6 +502,7 @@ stages:
       # the shelf is the floor's own puzzle: Hesk opens it to anyone who talks to him, so forcing it open skips nothing
       - {map: ice-cavern-b2, kind: patch, at: [20, 7], reason: "the shelf opens on a talk to Hesk with no item or flag needed; forcing it open skips no grant"}
       - {map: ice-cavern-b3, kind: npc, at: [33, 4], reason: "hideIf only clears the taken stone off the plinth; the eye's fight is once by its flag EVIL_EYE_DEFEATED"}
+      - {map: ice-cavern-b3, kind: patch, at: [33, 3], reason: "playtest fix 4 (CS-L193): the plinth patch only swaps its art to the empty plinth; its terrain is the plinth's own Wall, so forcing it on changes no cell"}
     status: built
   # === end FIR-D2 ===
   # === ORD-O (pass W: owned by ORD-O) ===

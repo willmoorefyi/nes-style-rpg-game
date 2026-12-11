@@ -24,7 +24,7 @@ import { slideFrom } from '../systems/fieldRulesIce.js';
 import { crackStep, gustFrom } from '../systems/fieldRulesWind.js';
 import { counterStep, derivedFlags, splitProgress, startFlags, startTimers } from '../systems/fieldRulesTide.js';
 import { SITE_FLAG } from '../core/GameFlags.js';
-import type { MapData, MapTransition, SiteData } from '../types/index.js';
+import type { MapData, MapNPC, MapTransition, SiteData } from '../types/index.js';
 
 /** What the solver searches: one site, its maps and the start state of its band. */
 export interface SiteSolverInput {
@@ -40,6 +40,7 @@ export interface SiteSolverInput {
   forbid?: ReadonlySet<string>;
   /** CS-3 S6 probes: these rail lines (ids) never run (their carts stay put; a step onto one is a plain step). */
   noLines?: ReadonlySet<string>;
+  blocked?: ReadonlySet<string>; bossCheck?: boolean;   // S7: `blocked` cells (`map:x,y`, shut triggers) never entered
 }
 
 export interface SiteState {
@@ -123,8 +124,7 @@ export class SiteGraph {
         out.push({ state: { ...s, flags: this.withFlags(s, inspect.setFlags.filter((f) => !starts.has(f)), inspect.clearFlags), progress },
           act: { kind: 'use', dx, dy } });
       }
-      const r0 = fieldStep(map, s, to, fs);
-      if (!r0.ok) continue;
+      const r0 = this.input.blocked?.has(`${s.map}:${to.x},${to.y}`) ? null : fieldStep(map, s, to, fs); if (!r0?.ok) continue;
       const step: SiteAction = { kind: 'step', dx, dy };
       let flags = this.withFlags(s, r0.setFlags, []);
       // CS-3 (M5): a step onto a parked cart rides its line to the end (a transition on it ends the ride there)
@@ -161,8 +161,9 @@ export class SiteGraph {
         flags = this.withFlags({ flags }, [r.encounter.flag], []);
       }
       const crack = moved || !map.cracks?.length ? null
-        : crackStep(map, to, new Set(s.progress.filter(([k]) => k.startsWith('~crack:')).map(([k]) => k)));
+        : crackStep(map, to, new Set(s.progress.filter(([k]) => k.startsWith('~crack:')).map(([k]) => k)), (f) => flags.includes(f));
       if (crack?.fall) {                                     // CS-5 (M9): the marked nest floor gives way
+        if (crack.setFlags?.length) flags = this.withFlags({ flags }, crack.setFlags, []);   // CS-L181: the broken bridge
         const a = arrival(this.input.maps, { x: to.x, y: to.y, targetMap: crack.fall.map, targetEntrance: crack.fall.entrance });
         if (a) out.push({ state: { ...a, flags, progress: [] }, act: step });
         continue;
@@ -179,10 +180,10 @@ export class SiteGraph {
   /** Marks what the state's cell reaches: chests talked to from a 4-neighbour, anchors stood on (or beside). */
   private mark(s: SiteState): void {
     const map = this.input.maps.get(s.map)!;
-    for (const [dx, dy] of [[0, 0], ...DIRS]) {
-      const x = s.x + dx;
-      const y = s.y + dy;
-      for (const n of map.npcs) if (n.x === x && n.y === y && n.chestFlag) this.reached.add(`chest:${n.chestFlag}`);
+    const has = (f: string): boolean => s.flags.includes(f) || this.input.flags.includes(f);
+    const here = (n: MapNPC): boolean => (!n.showIf || has(n.showIf)) && !(n.hideIf && has(n.hideIf));   // CS-L182: a hidden chest
+    for (const [x, y] of [[0, 0], ...DIRS].map(([dx, dy]) => [s.x + dx, s.y + dy])) {
+      for (const n of map.npcs) if (n.x === x && n.y === y && n.chestFlag && here(n)) this.reached.add(`chest:${n.chestFlag}`);
       for (const [name, [ax, ay]] of Object.entries(map.entrances ?? {})) {
         if (ax === x && ay === y && name.includes('_anchor_')) this.reached.add(`anchor:${name}`);
       }

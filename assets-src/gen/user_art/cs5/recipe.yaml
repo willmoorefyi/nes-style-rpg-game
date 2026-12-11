@@ -1,5 +1,5 @@
 # CS-5 art pack (docs/CLASSIC_SITES_PLAN.md 9.5): the user's ChatGPT renders; gen/cs5_art_cut.py
-date: '2026-12-09'
+date: '2026-12-11'
 key:
 - 255
 - 0
@@ -200,6 +200,180 @@ sheets:
     - perch_branch
     - roc_feather
     - wyvern_skull
+  cs5-hermit-trial:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: cellar_ladder
+    - box:
+      - 272
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 2
+      piece: hut_hatch_shut
+    - box:
+      - 508
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 3
+      pair_of: hut_hatch_shut
+      piece: hut_hatch_open
+    - box:
+      - 744
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 4
+      piece: trial_stone_moon
+    - box:
+      - 980
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 5
+      pair_of: trial_stone_moon
+      piece: trial_stone_moon_lit
+    - box:
+      - 36
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 6
+      piece: trial_stone_dragon
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      pair_of: trial_stone_dragon
+      piece: trial_stone_dragon_lit
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: trial_stone_feather
+    - box:
+      - 744
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      pair_of: trial_stone_feather
+      piece: trial_stone_feather_lit
+    - box:
+      - 980
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      piece: trial_stone_storm
+    - box:
+      - 1216
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      pair_of: trial_stone_storm
+      piece: trial_stone_storm_lit
+    - box:
+      - 36
+      - 708
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 12
+      piece: trial_stone_fish
+    - box:
+      - 272
+      - 708
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 13
+      pair_of: trial_stone_fish
+      piece: trial_stone_fish_lit
+    file: r4mech-hermit-trial-a68a01c1fd64.png
+    guide_px_per_native_px: 4.1667
+    job: cs5-hermit-trial
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - cellar_ladder
+    - hut_hatch_open
+    - hut_hatch_shut
+    - trial_stone_dragon
+    - trial_stone_dragon_lit
+    - trial_stone_feather
+    - trial_stone_feather_lit
+    - trial_stone_fish
+    - trial_stone_fish_lit
+    - trial_stone_moon
+    - trial_stone_moon_lit
+    - trial_stone_storm
+    - trial_stone_storm_lit
   cs5-hut:
     boxes:
     - box:

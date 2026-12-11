@@ -19,7 +19,7 @@ const CHESTS: ReadonlyArray<[string, string, number, number, string, string, str
   ['C4', 'gurgu-b2', 52, 2, 'giant_sword', 'chest_gallery_giant_sword', 'CHEST_FIR_D1_GALLERY_GIANT_SWORD', undefined],
   ['C5', 'gurgu-b4', 31, 2, 'flame_shield', 'chest_maze_flame_shield', 'CHEST_FIR_D1_MAZE_FLAME_SHIELD', undefined],
   ['C6', 'gurgu-b5', 1, 13, 'flame_armor', 'chest_court_flame_armor', 'CHEST_FIR_D1_COURT_FLAME_ARMOR', undefined],
-  ['C7', 'ice-cavern-b1', 46, 8, 'ice_shield', 'chest_fir_d2_b1_pocket_east_shield', 'CHEST_FIR_D2_B1_POCKET_EAST_SHIELD', undefined],
+  ['C7', 'ice-cavern-b3', 36, 38, 'ice_shield', 'chest_fir_d2_b1_pocket_east_shield', 'CHEST_FIR_D2_B1_POCKET_EAST_SHIELD', undefined],
   ['C8', 'ice-cavern-b3', 10, 41, 'ice_armor', 'chest_fir_d2_b3_landing_armor', 'CHEST_FIR_D2_B3_LANDING_ARMOR', ['white_dragon']],
   ['C9', 'citadel-3f', 22, 19, 'heal_staff', 'chest_niche_east_staff', 'CHEST_ORD_O_NICHE_EAST_STAFF', undefined],
   ['C10', 'waterfall-cave', 41, 21, 'ribbon', 'chest_wat_o_falls_drip_ribbon', 'CHEST_WAT_O_FALLS_DRIP_RIBBON', undefined],

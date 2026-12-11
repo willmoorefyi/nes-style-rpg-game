@@ -962,4 +962,198 @@ sheets:
     - 1024
     take:
     - pit_rope
+  r4-glen-houses:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 600
+      - 600
+      cells:
+      - 3
+      - 3
+      kind: standing
+      n: 1
+      pair_of: glen_house_a
+      piece: glen_house_a_open
+    - box:
+      - 672
+      - 36
+      - 600
+      - 600
+      cells:
+      - 3
+      - 3
+      kind: standing
+      n: 2
+      pair_of: glen_house_b
+      piece: glen_house_b_open
+    file: r4-glen-houses-19fe422b93dd.png
+    guide_px_per_native_px: 4.1667
+    job: r4-glen-houses
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 7ac383c47928d479037e70effb13ca1b0f35335c39076e4fc90140092b5e12c7
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - glen_house_a_open
+    - glen_house_b_open
+  r4-glen-interior:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: tatami_mats
+    - box:
+      - 360
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 2
+      piece: irori_hearth
+    - box:
+      - 684
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: tansu_chest
+    - box:
+      - 1008
+      - 36
+      - 288
+      - 288
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 4
+      piece: shoji_screen
+    - box:
+      - 36
+      - 360
+      - 288
+      - 144
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 5
+      piece: low_table_tea
+    - box:
+      - 360
+      - 360
+      - 288
+      - 144
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 6
+      piece: futon_laid
+    - box:
+      - 684
+      - 360
+      - 288
+      - 144
+      cells:
+      - 2
+      - 1
+      kind: wall
+      n: 7
+      piece: kamidana_shelf
+    - box:
+      - 1008
+      - 360
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 8
+      piece: hanging_scroll
+    - box:
+      - 1188
+      - 360
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 9
+      piece: andon_lamp
+    - box:
+      - 36
+      - 684
+      - 144
+      - 288
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 10
+      piece: ninja_garb_stand
+    - box:
+      - 216
+      - 684
+      - 144
+      - 144
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 11
+      piece: genkan_step
+    - box:
+      - 396
+      - 684
+      - 144
+      - 144
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 12
+      piece: child_toys
+    file: r4-glen-interior-76a73d11170b.png
+    guide_px_per_native_px: 3.0
+    job: r4-glen-interior
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - andon_lamp
+    - child_toys
+    - futon_laid
+    - genkan_step
+    - hanging_scroll
+    - irori_hearth
+    - kamidana_shelf
+    - low_table_tea
+    - ninja_garb_stand
+    - shoji_screen
+    - tansu_chest
+    - tatami_mats
 tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

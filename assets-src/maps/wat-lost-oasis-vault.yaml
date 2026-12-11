@@ -45,45 +45,68 @@ ground: |
   WWWWWWWW------____________------WWWWWWWW
   WWWWWWWW------------------------WWWWWWWW
   WWWWWWWW------------------------WWWWWWWW
-  WWWWWWWW------------------------WWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWW-------≈≈---≈≈≈---------WWWWWWWW
+  WWWWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWF≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWWWW
+  WWWWWWWWWWWFF≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWWWW
+  WWWWWWWWWWWF≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈≈FFFFFWWWWWWWWWWWWW
+  WWWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈FFFFFWWWWWWWWWWWWW
+  WWWWWWWWWWWWW≈≈≈≈---≈≈-----WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [22, 20]
+  arrival: [23, 22]
   cs20_anchor_ninja: [28, 10]
 objects:
 - type: deco
   parts:
+  - [r4b_fallen_column_n_0_0]
+  - [r4b_fallen_column_a_0_0]
+  - [r4b_fallen_column_b_0_0]
+  - [r4b_fallen_column_a_0_0]
+  - [r4b_fallen_column_b_0_0]
+  - [r4b_fallen_column_a_0_0]
+  - [r4b_fallen_column_b_0_0]
+  - [r4b_fallen_column_s_0_0]
+  x: 18
+  y: 15
+  walkable_rows: [0, 1, 2, 3, 4, 5, 6, 7]
+  behind_rows: 0
+  on_water: true
+- type: deco
+  parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 22
-  y: 18
+  x: 23
+  y: 20
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [cs6_sphinx_statue_0_0, cs6_sphinx_statue_0_1]
-  - [cs6_sphinx_statue_1_0, cs6_sphinx_statue_1_1]
-  x: 15
-  y: 23
+  - [cs6_sun_shutter_shut_0_0]
+  - [cs6_sun_shutter_shut_1_0]
+  x: 26
+  y: 20
+  behind_rows: 0
+  on_wall: true
 - type: deco
   parts:
   - [cs6_sphinx_statue_0_0, cs6_sphinx_statue_0_1]
   - [cs6_sphinx_statue_1_0, cs6_sphinx_statue_1_1]
-  x: 23
-  y: 23
+  x: 14
+  y: 25
+- type: deco
+  parts:
+  - [cs6_sphinx_statue_0_0, cs6_sphinx_statue_0_1]
+  - [cs6_sphinx_statue_1_0, cs6_sphinx_statue_1_1]
+  x: 24
+  y: 25
 - type: deco
   parts:
   - [cs6_canopic_urns_0_0]
@@ -127,8 +150,8 @@ npcs:
   chestItem: cat_claw
   dialog: [You found a Cat Claw!]
 transitions:
-- {x: 22, y: 19, targetMap: wat-lost-oasis-ruin-b2, targetEntrance: from_vault}
-- {x: 23, y: 19, targetMap: wat-lost-oasis-ruin-b2, targetEntrance: from_vault}
+- {x: 23, y: 21, targetMap: wat-lost-oasis-ruin-b2, targetEntrance: from_vault}
+- {x: 24, y: 21, targetMap: wat-lost-oasis-ruin-b2, targetEntrance: from_vault}
 encounterChance: 8
 encounters:
 - groups:
@@ -152,16 +175,30 @@ canSave: true
 exit: {map: overworld, entrance: wat_oasis}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, ground2: _, rubble: cs6t_sandtomb_rubble}
+dark: {lightFlag: CS20_SHUTTER_VAULT, radius: 5, radiusUnlit: 2, all: true}
 noCanoe: true
 inspect:
+- x: 26
+  y: 21
+  text:
+  - condition: CS20_SHUTTER_VAULT
+    text: [The little shutter stands open. Grey daylight falls down its shaft.]
+  - text: ['A small gilded shutter in the wall over the stair foot, a chain hanging from it.', 'Pull the chain?']
+  setFlag: CS20_SHUTTER_VAULT
+  once: true
+  onText: ['The chain runs and the shutter swings up. Daylight seeps down a shaft from the sand far above,', and the dark round you draws back.]
 - x: 19
   y: 6
   text: &id003 ['The city''s last king, in a coffin of gold leaf. His mask smiles at the ceiling.', The treasure of his city is heaped round him.]
-- x: 15
-  y: 24
+- x: 17
+  y: 21
+  text: [A column of the vault's door has fallen across a pit of sifting sand. It is the only way over., 'The sand under it whispers and slides,
+      as if something breathes beneath.']
+- x: 14
+  y: 26
   text: &id001 ['A sphinx carved in sandstone, its paint still bright. Its eyes follow you.']
-- x: 23
-  y: 24
+- x: 24
+  y: 26
   text: &id002 ['A sphinx carved in sandstone, its paint still bright. Its eyes follow you.']
 - x: 9
   y: 5
@@ -175,19 +212,34 @@ inspect:
 - x: 29
   y: 13
   text: ['Three sealed urns, each lid carved with a different head.']
-- x: 16
-  y: 24
+- x: 15
+  y: 26
   text: *id001
-- x: 24
-  y: 24
+- x: 25
+  y: 26
   text: *id002
 - x: 19
   y: 5
   text: *id003
+patches:
+- id: cs20_shutter_vault_sun_shutter_shut_26_20
+  flag: CS20_SHUTTER_VAULT
+  ground: F
+  cells:
+  - [26, 20]
+  - [26, 21]
+  objects:
+  - type: deco
+    parts:
+    - [cs6_sun_shutter_open_0_0]
+    - [cs6_sun_shutter_open_1_0]
+    x: 26
+    y: 20
+    on_wall: true
 scriptedEncounters:
-- x: 20
-  y: 15
+- x: 18
+  y: 18
   enemyIds: [mirage_sphinx, cobra, cobra]
   flag: CS20_BOSS
   isBoss: true
-  message: 'The air over the gold shimmers and takes a shape, a sphinx of shifting light: the Mirage Sphinx!'
+  message: 'Halfway along the column the air shimmers and takes a shape, a sphinx of shifting light: the Mirage Sphinx!'

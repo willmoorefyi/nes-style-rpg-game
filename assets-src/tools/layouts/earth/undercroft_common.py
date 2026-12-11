@@ -9,8 +9,12 @@ area drawn under one mist prop and blocked while the font is dry; it drifts (`Ma
 from __future__ import annotations
 
 from cs_ert_common import cs3, deco_at
+from sites.site_refusals import refuse
 
 N = 10
+FLOW_MS = 2400                              # CS-L146: the font's water reaches the gutter's far end (the patch `flow`)
+MIST_REFUSAL = ["The rot mist chokes you back. It fills the way from wall to wall,",
+                "and nothing breathing gets through it. Clean water might drive it off."]
 MIST_COLORS = [0xadb5a5, 0x394239]          # the cut mist's own greys: a light wisp and a dark heart (15-bit)
 
 
@@ -60,19 +64,25 @@ def font(f, n: int, x: int, y: int, gutter: list[tuple[int, int]], banks: list[t
                    "Where it runs, the mist draws back."])
     wet = []
     cells = set(gutter) | {(x, y + 1)}                # the font's foot feeds the first cell from the north
+    inbank = {(bx, by) for x0, y0, x1, y1 in banks for by in range(y0, y1 + 1) for bx in range(x0, x1 + 1)}
+    flow = {"from": list(gutter[0]), "ms": FLOW_MS}   # CS-L146: the clean water runs down the gutter, then the mist parts
     for gx, gy in gutter:
         piece = gutter_piece({d for d, (dx, dy) in SIDES.items() if (gx + dx, gy + dy) in cells})
-        f.deco(cs3(f"{piece}_dry"), gx, gy, block=False)
+        if (gx, gy) not in inbank:                    # under a bank only the mist shows until it parts
+            f.deco(cs3(f"{piece}_dry"), gx, gy, block=False)
         wet.append(deco_at(f"{piece}_wet", gx, gy, block=False))
-    f.patch(f"cs10_gutter_{n}", flag, gutter, ground=f.g[gutter[0]], objects=wet)
+    open_ = [c for c in gutter if c not in inbank]
+    f.patch(f"cs10_gutter_{n}", flag, open_, ground=f.g[gutter[0]], objects=[o for o in wet if (o["x"], o["y"]) in open_], flow=flow)
     for i, (x0, y0, x1, y1) in enumerate(banks):
         bank = [(bx, by) for by in range(y0, y1 + 1) for bx in range(x0, x1 + 1)]
         for c in bank:
             f.g.set(*c, "-")
         parts = [[f"cs3_mist_bank_{by % 2}_{bx % 2}" for bx in range(x0, x1 + 1)] for by in range(y0, y1 + 1)]
         f.deco(parts, x0, y0, behind_rows=0)
-        f.patch(f"cs10_bank_{n}_{i}", flag, bank, ground="-")
+        # the drain lies under the mist (CS-L146): its wet piece is the bank's, shown as the bank clears
+        f.patch(f"cs10_bank_{n}_{i}", flag, bank, ground="-", objects=[o for o in wet if (o["x"], o["y"]) in bank], flow=flow)
         mist.append({"flag": flag, "rows": _rows(bank), "colors": MIST_COLORS})
+        refuse(f, [(x0, y0, x1, y1)], MIST_REFUSAL, unless=flag)   # CS-L172 (rule 38): walked into, it says why
         edge = [(bx, by) for bx, by in bank if any((bx + dx, by + dy) not in bank and f.g[bx + dx, by + dy] in "-_+%"
                                                 for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)))]
         for bx, by in edge:                            # every face of the bank answers (and says nothing once clear)

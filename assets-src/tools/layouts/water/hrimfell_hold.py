@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_wat_common import BARROW, FORT, SiteFloor, chest, cs6, table_lines  # noqa: E402
+from sites.site_span import depth, pit, span  # noqa: E402
 
 N = 26
 EXIT = ("overworld", "wat_hrimfell")
@@ -97,12 +98,14 @@ def barrow() -> tuple[SiteFloor, dict, list, list | None]:
     f = SiteFloor(N, "wat-hrimfell-barrow", "Hrimfell, the jarl's barrow", 36, 30, script="water/hrimfell_hold.py",
                   place="hrimfell", exit_to=EXIT)
     g = f.g
-    for r in ((13, 20, 22, 25),                                # the stair foot
-              (17, 16, 18, 19),                                # the barrow door
+    for r in ((11, 22, 24, 27),                                # the stair foot
               (6, 4, 29, 15)):                                 # the barrow
         g.carve(*r, "-")
+    stair = {(x, y) for x in range(20, 24) for y in range(19, 23)}
+    pit(f, 16, 16, 21, 7, 6, kind="void", seed=2606, keep=stair)   # the frozen chasm before the barrow (CS-L163)
     g.faces(2)
-    f.stairs_up(20, 18, "wat-hrimfell-3", "from_barrow")
+    boss = span(f, "ice_bridge", 16, 16, 21, "south")
+    f.stairs_up(21, 20, "wat-hrimfell-3", "from_barrow")
     f.deco(cs6("barrow_bier", 3, 2), 16, 5)
     f.look(17, 6, "The jarl's bier, empty. Frost has drawn the shape of a giant on its stone.",
            "His axe is gone from the bier's foot.")
@@ -110,10 +113,12 @@ def barrow() -> tuple[SiteFloor, dict, list, list | None]:
         f.deco(cs6("runestone", 1, 2), x, y)
     f.deco(cs6("giant_skull", 2, 1), 12, 14)
     f.deco(cs6("frozen_banner", 1, 2), 22, 2, on_wall=True)
-    f.boss(17, 15, ["jarl_hrimgar", "winter_wolf", "winter_wolf"],
-           "Frost cracks across the barrow. A giant rises from the cold with his wolves: Jarl Hrimgar!")
+    f.look(15, 21, "A bridge of old blue ice spans the chasm before the barrow, one giant's stride wide.",
+           "Axe-marks are cut in it for footholds. They are the size of a man.")
+    f.boss(*boss, ["jarl_hrimgar", "winter_wolf", "winter_wolf"],
+           "Frost cracks along the ice bridge. A giant strides out onto it from the barrow with his wolves: Jarl Hrimgar!")
     chests = [chest(N, "barrow_west", 7, 9, last=True), chest(N, "bier", 22, 6, boss=True)]
-    return f, {"arrival": [20, 20], "cs26_anchor_apothecary": [25, 10]}, chests, None
+    return f, {"arrival": [21, 22], "cs26_anchor_apothecary": [25, 10]}, chests, None
 
 
 def main() -> None:
@@ -124,7 +129,8 @@ def main() -> None:
         f, ents, chests, roots = build()
         f.npcs += chests
         print(table_lines(chests))
-        print(f.write_floor(head + NOTE, ents, table=table, roots=roots, backdrop=backdrop))
+        more = {"depth": depth(f, "hrimfell_far", "hrimfell_mid")} if build is barrow else None
+        print(f.write_floor(head + NOTE, ents, table=table, roots=roots, backdrop=backdrop, extra=more))
 
 
 if __name__ == "__main__":

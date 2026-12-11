@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_wnd_common import WORKS_2, chest, cs7, extra, floor, rect, table_lines  # noqa: E402
 from windworks_common import EXIT, N, NOTE, turbine  # noqa: E402
+from sites.site_span import depth, pit, span  # noqa: E402
 
 SCRIPT = "wind/windworks_upper.py"
 T2 = "CS23_TURBINE_2"
@@ -51,12 +52,13 @@ def f4():
     f = floor(N, "wnd-windworks-4", "The Windworks, the flight deck", W, H, SCRIPT, "windworks", EXIT)
     g = f.g
     for r, ch in (((20, 30, 31, 35), "-"),                     # the stair head
-                  ((25, 24, 26, 29), "-"),
                   ((8, 6, 43, 23), "_")):                      # the flight deck
         g.carve(*r, ch)
     g.carve(4, 6, 7, 23, "≈")                                  # the sky off the deck's edges
     g.carve(44, 6, 47, 23, "≈")
+    pit(f, 25, 24, 29, 7, 7, kind="void", seed=2304)          # the open sky under the deck's tail (CS-L163)
     g.faces(2)
+    boss = span(f, "catwalk", 25, 24, 29, "south")
     f.stairs_down(22, 33, "wnd-windworks-3", "from_4")
     f.deco(cs7("airship_wreck", 3, 2), 12, 9)
     f.look(13, 10, "The wreck of a small airship, its envelope torn to ribbons on the gantry.",
@@ -68,8 +70,10 @@ def f4():
     f.deco(cs7("gear_wall", 2, 2), 34, 4, on_wall=True)
     f.deco(cs7("golem_cradle", 2, 2), 25, 7)
     f.look(25, 8, "The great cradle of the flight deck, empty, its chains snapped.")
-    f.boss(25, 18, ["gear_colossus", "guardian", "guardian"],
-           "Gears grind and the deck shakes. A giant of iron strides out of the wind: the Gear Colossus!")
+    f.look(24, 29, "An iron catwalk, one grating wide, runs up over the open sky to the flight deck.",
+           "Its rivets are sheared on one side, as if something very heavy came down it.")
+    f.boss(*boss, ["gear_colossus", "guardian", "guardian"],
+           "Gears grind and the catwalk sways. A giant of iron drops onto it out of the wind: the Gear Colossus!")
     chests = [chest(N, "stair_head", 31, 34), chest(N, "deck_west", 8, 15, last=True),
               chest(N, "cradle", 28, 8, boss=True)]
     return f, {"arrival": [24, 31]}, chests
@@ -84,7 +88,8 @@ def main() -> None:
         f.npcs += chests
         print(table_lines(chests))
         roots = [e for e in ents if e.startswith("from_")] if build is ROOTED else None
-        print(f.write_floor(head + NOTE, ents, table=WORKS_2, roots=roots, backdrop="sky_palace", extra=extra(f)))
+        print(f.write_floor(head + NOTE, ents, table=WORKS_2, roots=roots, backdrop="sky_palace",
+                           extra=extra(f, {"depth": depth(f, "windworks_far", "windworks_mid")} if build is f4 else None)))
 
 
 if __name__ == "__main__":

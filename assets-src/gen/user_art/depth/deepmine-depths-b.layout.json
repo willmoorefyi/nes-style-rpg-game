@@ -1,0 +1,155 @@
+{
+ "job": "fix1210-deepmine-depths-b",
+ "site": "cs09",
+ "title": "Duergar Deepmine: the deep works far below the B2 trestles",
+ "render_size": [
+  1536,
+  1024
+ ],
+ "guide_px_per_cell": 200,
+ "guide_px_per_native_px": 4.1667,
+ "cell": 48,
+ "background": "#FF00FF",
+ "pieces": [
+  {
+   "n": 1,
+   "piece": "rope_bridge",
+   "cells": [
+    4,
+    1
+   ],
+   "native": [
+    192,
+    48
+   ],
+   "box": [
+    36,
+    36,
+    800,
+    200
+   ],
+   "kind": "floor",
+   "state": null
+  },
+  {
+   "n": 2,
+   "piece": "ore_train",
+   "cells": [
+    3,
+    1
+   ],
+   "native": [
+    144,
+    48
+   ],
+   "box": [
+    872,
+    36,
+    600,
+    200
+   ],
+   "kind": "floor",
+   "state": null
+  },
+  {
+   "n": 3,
+   "piece": "ladder_flight",
+   "cells": [
+    1,
+    3
+   ],
+   "native": [
+    48,
+    144
+   ],
+   "box": [
+    36,
+    272,
+    200,
+    600
+   ],
+   "kind": "standing",
+   "state": null
+  },
+  {
+   "n": 4,
+   "piece": "spoil_heap",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    272,
+    272,
+    400,
+    400
+   ],
+   "kind": "lying",
+   "state": null
+  },
+  {
+   "n": 5,
+   "piece": "miners_shack",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    708,
+    272,
+    400,
+    400
+   ],
+   "kind": "standing",
+   "state": null
+  },
+  {
+   "n": 6,
+   "piece": "lantern_post",
+   "cells": [
+    1,
+    1
+   ],
+   "native": [
+    48,
+    48
+   ],
+   "box": [
+    1144,
+    272,
+    200,
+    200
+   ],
+   "kind": "standing",
+   "state": null
+  },
+  {
+   "n": 7,
+   "piece": "lantern_beam",
+   "cells": [
+    1,
+    1
+   ],
+   "native": [
+    48,
+    48
+   ],
+   "box": [
+    1144,
+    508,
+    200,
+    200
+   ],
+   "kind": "standing",
+   "state": null
+  }
+ ]
+}

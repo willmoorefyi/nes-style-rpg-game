@@ -185,6 +185,11 @@ mist:
   - [12, 32, 35]
   colors: [11384229, 3752505]
 noCanoe: true
+refusals:
+- rects:
+  - [32, 11, 35, 12]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it off.]
+  unlessFlag: CS10_FONT_1
 ambient:
 - kind: flame
   x: 30
@@ -219,6 +224,9 @@ patches:
   - [33, 9]
   - [33, 10]
   terrain: 8
+  flow: &id002
+    from: [33, 4]
+    ms: 2400
 - id: cs10_bank_1_0
   flag: CS10_FONT_1
   cells:
@@ -231,3 +239,4 @@ patches:
   - [34, 12]
   - [35, 12]
   terrain: 8
+  flow: *id002

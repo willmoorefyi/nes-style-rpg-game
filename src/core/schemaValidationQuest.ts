@@ -88,6 +88,9 @@ export function validateQuestMapFields(m: Obj): void {
     want(`${p}.id`, d.id, 'string'); want(`${p}.flag`, d.flag, 'string'); want(`${p}.terrain`, d.terrain, 'number');
     want(`${p}.cells`, d.cells, 'array');
     (d.cells as unknown[]).forEach((c, i) => cell(`${p}.cells[${i}]`, c));
+    if (d.flow !== undefined) {             // CS-L146: a patch drawn in along its channel
+      want(`${p}.flow`, d.flow, 'object'); cell(`${p}.flow.from`, (d.flow as Obj).from); want(`${p}.flow.ms`, (d.flow as Obj).ms, 'number');
+    }
   });
   list('MapData.hazards', m.hazards, (p, d) => {
     want(`${p}.id`, d.id, 'string'); want(`${p}.damage`, d.damage, 'number'); want(`${p}.rects`, d.rects, 'array');

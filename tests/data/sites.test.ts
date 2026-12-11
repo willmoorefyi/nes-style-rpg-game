@@ -11,7 +11,7 @@ import { SITE_FLAG } from '../../src/core/GameFlags.js';
 import { siteFieldsOf, validateSitesData } from '../../src/core/schemaValidationSites.js';
 import { globMatch } from '../../src/progression/questData.js';
 import { designNote, sourceText } from '../quest/questMaps.js';
-import { compiled, compiledIds, SITE_MAP_IDS, SITES, sourceRaw } from '../helpers/sitesRepo.js';
+import { CLASSIC_MAP_IDS, compiled, compiledIds, SITE_MAP_IDS, SITES, sourceRaw } from '../helpers/sitesRepo.js';
 
 const QUEST = parse(readFileSync('assets/data/quest.yaml', 'utf-8')) as { stages: { maps: string[] }[]; towns: { maps: string[] }[] };
 const GLOBS = [...QUEST.stages.flatMap((s) => s.maps), ...QUEST.towns.flatMap((t) => t.maps)];
@@ -93,8 +93,11 @@ describe('the site maps (plan 6, D-CS11, D-CS12)', () => {
 });
 
 describe('site-only fields (D-CS18)', () => {
-  it('appear on site maps only', () => {
-    const bad = compiledIds().filter((id) => !SITE_MAP_IDS.has(id)).filter((id) => siteFieldsOf(compiled(id) as unknown as Record<string, unknown>).length);
+  it('appear on site maps only (a converted classic map may carry the water shimmer, display only: CS-L196)', () => {
+    const extra = (id: string) => (CLASSIC_MAP_IDS.has(id) ? new Set(['water']) : new Set<string>());
+    const bad = compiledIds().filter((id) => !SITE_MAP_IDS.has(id))
+      .map((id) => [id, siteFieldsOf(compiled(id) as unknown as Record<string, unknown>).filter((k) => !extra(id).has(k))] as const)
+      .filter(([, ks]) => ks.length).map(([id, ks]) => `${id}: ${ks.join(', ')}`);
     expect(bad).toEqual([]);
   });
 

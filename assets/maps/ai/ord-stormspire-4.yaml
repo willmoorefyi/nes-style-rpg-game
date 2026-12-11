@@ -11,8 +11,7 @@ art:
     assets/maps/ai/ord-stormspire-4/below_1_2.png]
   above: [assets/maps/ai/ord-stormspire-4/above_0_0.png, assets/maps/ai/ord-stormspire-4/above_0_1.png, null, assets/maps/ai/ord-stormspire-4/above_1_0.png, assets/maps/ai/ord-stormspire-4/above_1_1.png,
     null]
-  patches: {cs16_lane_calm: assets/maps/ai/ord-stormspire-4/patch_cs16_lane_calm.png, cs16_niche_blows: assets/maps/ai/ord-stormspire-4/patch_cs16_niche_blows.png, cs16_louvre_d_wheel: assets/maps/ai/ord-stormspire-4/patch_cs16_louvre_d_wheel.png,
-    cs16_louvre_d_louvre0: assets/maps/ai/ord-stormspire-4/patch_cs16_louvre_d_louvre0.png, cs16_louvre_d_louvre1: assets/maps/ai/ord-stormspire-4/patch_cs16_louvre_d_louvre1.png}
+  patches: {cs16_louvre_d_wheel: assets/maps/ai/ord-stormspire-4/patch_cs16_louvre_d_wheel.png, cs16_louvre_d_louvre0: assets/maps/ai/ord-stormspire-4/patch_cs16_louvre_d_louvre0.png, cs16_louvre_d_louvre1: assets/maps/ai/ord-stormspire-4/patch_cs16_louvre_d_louvre1.png}
 entrances:
   arrival: [15, 23]
   cs16_anchor_summoner: [2, 22]
@@ -163,31 +162,15 @@ gusts:
   rects:
   - [17, 13, 17, 16]
   dir: down
-  cells: 6
+  cells: 1
   calmFlag: CS16_LOUVRE_D
 - id: cs16_niche
   rects:
   - [4, 20, 5, 21]
   dir: right
-  cells: 6
+  cells: 1
   requiredFlag: CS16_LOUVRE_D
 patches:
-- id: cs16_lane_calm
-  flag: CS16_LOUVRE_D
-  cells:
-  - [17, 13]
-  - [17, 14]
-  - [17, 15]
-  - [17, 16]
-  terrain: 8
-- id: cs16_niche_blows
-  flag: CS16_LOUVRE_D
-  cells:
-  - [4, 20]
-  - [5, 20]
-  - [4, 21]
-  - [5, 21]
-  terrain: 8
 - id: cs16_louvre_d_wheel
   flag: CS16_LOUVRE_D
   cells:

@@ -67,7 +67,7 @@ def build() -> SiteFloor:
     for x in (18, 25):
         sconce(f, x, 1, True)
     f.deco(cs2("grave_goods"), 16, 5)
-    f.boss(21, 8, ["barrow_king", "ghast", "ghast"], "The Barrow King rises before his empty bier!")
+    f.boss(21, 7, ["barrow_king", "ghast", "ghast"], "The Barrow King rises before his empty bier!")
     f.look(22, 9, "Two warden statues once flanked this arch. One lies shattered across the floor.",
            "Blue light falls through the arch from the hall beyond.")
     # the harper's tomb (west, open) and the champion's tomb (east, open)

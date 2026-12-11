@@ -40,8 +40,8 @@ def build():
         g.carve(*r, "-")
     g.faces(2)
     f.stairs_down(17, 23, "ord-stormspire-3", "from_4")
-    gust(f, "cs16_lane", (17, 13, 17, 16), "down", 6, calm=D)      # down the lane, unset
-    gust(f, "cs16_niche", (4, 20, 5, 21), "right", 6, required=D)  # out of the west niche, set
+    gust(f, "cs16_lane", (17, 13, 17, 16), "down", 1, calm=D)      # down the lane, unset
+    gust(f, "cs16_niche", (4, 20, 5, 21), "right", 1, required=D)  # out of the west niche, set
     wheel(f, D, 10, 17, [(14, 15), (-4, 18)],
           off_says="The wheel grinds round. The crown's louvre swings open and the gale roars down the lane.",
           on_says="The wheel grinds round. The crown's louvre shuts; the lane falls still, and the niche begins to howl.")

@@ -74,34 +74,6 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs5_gust_south_0_0]
-  x: 17
-  y: 13
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
-  - [cs5_gust_south_0_0]
-  x: 17
-  y: 14
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
-  - [cs5_gust_south_0_0]
-  x: 17
-  y: 15
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
-  - [cs5_gust_south_0_0]
-  x: 17
-  y: 16
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
   - [cs5_wheel_open_0_0]
   - [cs5_wheel_open_1_0]
   x: 10
@@ -249,13 +221,13 @@ gusts:
   rects:
   - [17, 13, 17, 16]
   dir: down
-  cells: 6
+  cells: 1
   calmFlag: CS16_LOUVRE_D
 - id: cs16_niche
   rects:
   - [4, 20, 5, 21]
   dir: right
-  cells: 6
+  cells: 1
   requiredFlag: CS16_LOUVRE_D
 noCanoe: true
 inspect:
@@ -336,51 +308,6 @@ inspect:
   y: 23
   text: *id007
 patches:
-- id: cs16_lane_calm
-  flag: CS16_LOUVRE_D
-  ground: '-'
-  cells:
-  - [17, 13]
-  - [17, 14]
-  - [17, 15]
-  - [17, 16]
-- id: cs16_niche_blows
-  flag: CS16_LOUVRE_D
-  ground: '-'
-  cells:
-  - [4, 20]
-  - [5, 20]
-  - [4, 21]
-  - [5, 21]
-  objects:
-  - type: deco
-    parts:
-    - [cs5_gust_east_0_0]
-    x: 4
-    y: 20
-    block: false
-    behind_rows: 0
-  - type: deco
-    parts:
-    - [cs5_gust_east_0_0]
-    x: 5
-    y: 20
-    block: false
-    behind_rows: 0
-  - type: deco
-    parts:
-    - [cs5_gust_east_0_0]
-    x: 4
-    y: 21
-    block: false
-    behind_rows: 0
-  - type: deco
-    parts:
-    - [cs5_gust_east_0_0]
-    x: 5
-    y: 21
-    block: false
-    behind_rows: 0
 - id: cs16_louvre_d_wheel
   flag: CS16_LOUVRE_D
   ground: '-'

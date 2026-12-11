@@ -3,8 +3,9 @@ assets-src/maps/ord-stormspire-1.yaml.
 
   python3 -I assets-src/tools/layouts/ordeal/stormspire_1.py && python3 -I assets-src/tools/build_map.py ord-stormspire-1
 
-Gusts (M5; design sheet ~/temp/ff-game/cs5/design/site_16.md 3): the storm blows in through the louvres, and a gust
-pushes whoever steps into it six cells along its way. The hall's wind wheel A turns two louvres against each other:
+Gusts (M5; design sheet ~/temp/ff-game/cs5/design/site_16.md 3): the storm blows in through the louvres, and every
+step inside a gust drifts the party a cell downwind (playtest fix 4, CS-L180: walking against it gets nowhere, the
+field draws the wind racing through). The hall's wind wheel A turns two louvres against each other:
 unset the west louvre stands open and its gust blows out of the west passage into the hall (no way west), the east
 louvre shut; set they trade, and the east passage blows. So the east wing's two chests ask A unset, the west wing's
 stair up A set. Leaving a wing is always with the wind. The callers' tablet by the wheel gives the rule.
@@ -38,8 +39,8 @@ def build():
         g.carve(*r, "-")
     g.faces(2)
     f.transitions += [{"x": x, "y": H - 1, "targetMap": OUT, "targetEntrance": "ord_stormspire"} for x in (17, 18)]
-    gust(f, "cs16_west", (6, 20, 11, 21), "right", 6, calm=A)       # out of the west passage, unset
-    gust(f, "cs16_east", (24, 20, 29, 21), "left", 6, required=A)   # out of the east passage, set
+    gust(f, "cs16_west", (6, 20, 11, 21), "right", 1, calm=A)       # out of the west passage, unset
+    gust(f, "cs16_east", (24, 20, 29, 21), "left", 1, required=A)   # out of the east passage, set
     wheel(f, A, 15, 17, [(8, 18), (-26, 18)],
           off_says="The wheel grinds round. The west louvre swings open and the storm howls in; the east one shuts.",
           on_says="The wheel grinds round. The west louvre shuts and the hall goes still; the east one swings open.")

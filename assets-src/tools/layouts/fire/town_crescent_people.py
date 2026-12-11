@@ -85,8 +85,9 @@ def npcs() -> list[dict]:
             ["I came to study the stars. The sages make us study rot instead: rot in the roots, rot in the stone."])),
         npc("student_b", "young_woman", 27, 14, said(
             ["I copied the prophecy out twelve times for my exam. Now I've seen the people in it.",
-             "Past the Ice Cavern the frost-keepers cut a shrine in the glacier. They walked its glare ice in crampons,",
-             "and set stone posts where a walker should stop. My tutor says a slide there goes on until something holds you."],
+             "At the Frost Shore's east end, over a meltwater stream, the frost-keepers cut a shrine in the ice.",
+             "They walked its glare ice in crampons, and set stone posts where a walker should stop.",
+             "My tutor says a slide there goes on until something holds you."],
             ["Fire beneath and frost beside it. I wrote that down from a sage, and now I can't stop thinking it."],
             ["The well water tastes of earth this year. Not good earth. The sour kind."]), wander=True),
         npc("gardener", "townsman", 24, 22, said(

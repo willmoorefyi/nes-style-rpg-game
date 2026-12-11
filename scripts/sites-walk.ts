@@ -33,7 +33,7 @@ const DIRS = [[0, 1], [0, -1], [-1, 0], [1, 0]] as const;
 class WalkError extends Error {}
 /** CS-2 fix2 (L26): a site's display flags (a lit moon stone, CS-5's marked cracks): the game's, never a route's. */
 const displayFlags = (repo: SiteRepo, site: { maps: { id: string }[] }): Set<string> => new Set(site.maps.flatMap((m) =>
-  [...(repo.map(m.id)?.sequences ?? []).flatMap((q) => q.stepFlags ?? []), ...(repo.map(m.id)?.cracks ?? []).flatMap((k) => k.flags ?? [])]));
+  [...(repo.map(m.id)?.sequences ?? []).flatMap((q) => q.stepFlags ?? []), ...(repo.map(m.id)?.cracks ?? []).flatMap((k) => [...(k.flags ?? []), ...(k.brokenFlag ? [k.brokenFlag] : [])])]));
 const siteFlags = (s: FieldNow): string[] => s.flags.filter((f) => SITE_FLAG.test(f)).sort();
 
 /** The door scenario: a field start on the door's map at its spot or entrance, with no site flag. */
@@ -103,7 +103,7 @@ async function play(page: Page, step: RouteStep, repo: SiteRepo, site: SiteData)
     s = await walkKeys(page, [KEY[`${a.dx},${a.dy}`]]);
     const jump = before.cell !== null && Math.abs(step.to.x - before.cell.x) + Math.abs(step.to.y - before.cell.y) !== 1;
     if (step.to.map !== before.map || s.map !== before.map || jump) {   // CS-2: a same-map transition reloads the map
-      s = await until(page, (n) => n.map === step.to.map && n.scene === 'exploration' && n.cell !== null
+      if (s.dialog) await settle(page); s = await until(page, (n) => n.map === step.to.map && n.scene === 'exploration' && n.cell !== null
         && n.cell.x === step.to.x && n.cell.y === step.to.y, 8000 + 200 * Math.abs(step.to.x - (before.cell?.x ?? 0)) + 200 * Math.abs(step.to.y - (before.cell?.y ?? 0)));   // a long slide
       await until(page, () => false, 300);
     }

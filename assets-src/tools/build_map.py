@@ -430,7 +430,8 @@ def compile_map(src: dict, kit: K.Kit, check_interiors: bool = True, raster: lis
                 break
             on_wall = o.get("on_wall") and grid[cy][cx] in ("in_wall_face", "in_wall_top", "wall")
             on_water = o.get("on_water") and grid[cy][cx] in ("water", "river", "ocean")
-            if grid[cy][cx] not in SOFT + ["floor", "floor_stone", "carpet", "rubble"] and not on_wall and not on_water:
+            on_void = o.get("on_void") and grid[cy][cx] == "void" and src.get("depth") is not None   # CS-L150: a trestle
+            if grid[cy][cx] not in SOFT + ["floor", "floor_stone", "carpet", "rubble"] and not (on_wall or on_water or on_void):
                 problems.append(f"{where} stands on {grid[cy][cx]} at ({cx}, {cy})")
                 break
             owner[(cx, cy)] = n
@@ -585,6 +586,9 @@ def _raster(src: dict, kit: K.Kit, grid, owner: dict, objects: list[dict], seed:
                 _shade(below, _edge_of(px), 0.55)
         if src.get("edge_blend"):                          # CS-2 fix L19: the site edges, made in code
             SP.site_edges(below, mat, kit, T, src, tops, wx0, wy0)
+        if src.get("depth") is not None:                   # CS-L150: a chasm over depth layers (depth_bake.py)
+            import depth_bake  # noqa: PLC0415
+            depth_bake.paint(below, mat, kit.material("in_wall_top"), T, src, wx0, wy0)
 
         canvas = Image.fromarray(below).convert("RGBA")
         del below
@@ -1162,7 +1166,8 @@ def validate(src: dict, c: Compiled) -> None:
         on_counter = 0 <= npc["y"] < c.height and 0 <= npc["x"] < c.width and int(c.collision[npc["y"], npc["x"]]) == COUNTER
         # PT3-B3: a talk-only NPC (`sprite: none`, the sleeping prince on his bed) may stand on blocked furniture; it
         # still needs a reachable cell to be talked from (map_checks' talkable)
-        if not _walkable(c, npc["x"], npc["y"]) and not on_counter and npc.get("sprite") != "none":
+        if (not _walkable(c, npc["x"], npc["y"]) and not on_counter and npc.get("sprite") != "none"
+                and not MC.map_graph.shown_by_patch(npc, src.get("patches"))):   # CS-L147: shown by a drain patch
             errors.append(f"NPC {npc['id']} at ({npc['x']}, {npc['y']}) is on a blocked cell")
     for name, (x, y) in c.entrances.items():
         if not _walkable(c, x, y):
@@ -1275,7 +1280,11 @@ def write(src: dict, c: Compiled, out_dir: Path = OUT, kit: K.Kit | None = None,
     rel = d.relative_to(ROOT).as_posix() if d.resolve().is_relative_to(ROOT) else d.resolve().as_posix()   # tests
     cols = (c.width + CHUNK - 1) // CHUNK
     below, above = [], []
-    for r, cc, part in chunks(c.below, c.height, c.width):
+    img = c.below
+    if src.get("depth") is not None:                  # CS-L150: the depth void clear (depth_bake.py)
+        import depth_bake  # noqa: PLC0415
+        img = depth_bake.clear(c.below, src)
+    for r, cc, part in chunks(img, c.height, c.width):
         name = f"below_{r}_{cc}.png"
         if mine(r, cc):
             save_chunk(part, d / name)

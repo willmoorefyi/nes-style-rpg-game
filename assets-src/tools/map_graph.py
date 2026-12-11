@@ -70,6 +70,14 @@ def static_npc_cells(npcs: list[dict]) -> set[Cell]:
     return {(n["x"], n["y"]) for n in npcs if not n.get("wander")}
 
 
+def shown_by_patch(npc: dict, patches: list | None) -> bool:
+    """CS-L147: an NPC that shows only once a patch of its `showIf` flag covers its cell (a chest in a lock bed that
+    the drain lays bare) is judged in that flag state by the site solver (S1), not in the base state here."""
+    flag = npc.get("showIf")
+    return bool(flag) and any(p.get("flag") == flag and [npc["x"], npc["y"]] in [list(c) for c in p.get("cells") or []]
+                              for p in patches or [])
+
+
 def talkable(coll: np.ndarray, npc: dict, seen: set[Cell]) -> bool:
     """A reachable 4-neighbour, or a reachable cell straight across a counter."""
     x, y = npc["x"], npc["y"]

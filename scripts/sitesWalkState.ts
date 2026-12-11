@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { pairs, type SourceMap, type SourceObject } from '../src/sites/statePairs.js';
 import { readRgbaPng, type RgbaImage } from '../tests/helpers/pngAlpha.js';
+import { FLOW_EDGE_MS } from '../src/rendering/patchFlow.js';
 import { until, type Page } from './sitesWalkBrowser.js';
 
 type Cell = [number, number];
@@ -109,9 +110,17 @@ export class StateDiff {
   /** The display flags checked step by step (the moon stones), and how many lit as stepped. */
   stepsLit = 0;
 
+  /** CS-L146: the longest `flow` reveal of each flag's patches (ms), waited for before the after-frame is taken. */
+  private readonly flowMs = new Map<string, number>();
+
   constructor(mapIds: readonly string[], start: readonly string[], private readonly display: ReadonlySet<string> = new Set()) {
     this.props = stateProps(mapIds);
     this.held = new Set(start);
+    for (const id of mapIds) {
+      const src = parse(readFileSync(join(process.cwd(), 'assets-src/maps', `${id}.yaml`), 'utf-8')) as
+        { patches?: { flag: string; flow?: { ms: number } }[] };
+      for (const q of src.patches ?? []) if (q.flow) this.flowMs.set(q.flag, Math.max(this.flowMs.get(q.flag) ?? 0, q.flow.ms));
+    }
   }
 
   private pending: Pending[] = [];
@@ -153,6 +162,8 @@ export class StateDiff {
     const sets = [...now].filter((f) => !this.held.has(f) && this.props.has(f));
     this.held = now;
     if (!sets.length && !this.pending.length) return [];
+    const flow = Math.max(0, ...sets.map((f) => this.flowMs.get(f) ?? 0));
+    if (flow) await until(page, () => false, flow + FLOW_EDGE_MS);   // the water still running down its channel
     const shown: string[] = [];
     const after = await frame(page);
     this.settle(after, shown);
@@ -170,7 +181,9 @@ export class StateDiff {
           const ref = this.clear.get(`${p.map}:${c[0]},${c[1]}`);
           return ref ? [{ c, ref }] : [];
         }));
+        const gone = this.props.get(f)!.every((p) => p.map !== after.map);   // CS-L181: a floor that gave way and dropped the party
         if (lit) { this.stepsLit++; shown.push(f); } else if (refs.length) this.pending.push({ flag: f, map: after.map, cells: refs });
+        else if (gone) this.unseen.push(`${f} (left ${before.map} as it was set)`);
         else this.same.push(`${f}: no prop of the step lit on the screen`);
       }
     }

@@ -13,9 +13,9 @@
  * CS-4: M5's glare ice (`fieldRulesIce.slideFrom`): a step from `from` that ends on a slick cell slides the hero on,
  * as a ride without a cart (input held, the facing pose); a transition on the way is taken at the slide's end.
  *
- * CS-5: M5's gusts (`fieldRulesWind.gustFrom`) push the hero on the same way, rolling one battle at the push's end
- * (`encounterFilter`); M9's cracks mark a nest cell on the first step (its display flag) and drop the party on the
- * second (the marks clear on a new map).
+ * CS-5: M5's gusts (`fieldRulesWind.gustFrom`) drift the hero on (a cell or two a step, CS-L180), one battle roll at
+ * the drift's end (`encounterFilter`); M9's cracks mark a nest cell on the first step and drop the party on the second
+ * (marks clear on a new map), a `once` crack shakes, says its line and then drops at once (CS-L181).
  *
  * CS-6: M11's step counters (`fieldRulesTide.ts`): the tide and the flame timers of the map, in memory, reset on every
  * map load (D-CS6); a lever's timer `startFlag` restarts its timer and never reaches the game's flags (so it is never
@@ -38,9 +38,7 @@ import { counterStep, derivedFlags, startFlags, startTimers } from '../../system
 import { setDerivedSource } from './fieldDerived.js';
 
 /** The flags as a plain set (the pure rules take sets). */
-function flagSet(flags: GameFlags): Set<string> {
-  return new Set(Object.keys(flags.getAll()));
-}
+const flagSet = (flags: GameFlags): Set<string> => new Set(Object.keys(flags.getAll()));
 
 /** What the scene lends the site mechanics (all optional: the tests build FieldSites with flags only). */
 export interface FieldSitesDeps {
@@ -55,6 +53,7 @@ export interface FieldSitesDeps {
   say?: (lines: string[]) => void;
   /** Shake the view for `ms` (a lever's `shake`: the Deepmine's blasts). */
   shake?: (ms: number) => void;
+  sayThen?: (lines: string[], done: () => void) => void;   // CS-L181: the lines, then `done` once read (then the fall)
 }
 
 export class FieldSites {
@@ -202,17 +201,18 @@ export class FieldSites {
     }
     const state = { flags: flagSet(flags), items: new Set<string>(), mode: 'walking' as const, vehicles: [] };
     const push = this.map.gusts?.length ? gustFrom(this.map, { x, y }, state) : null;
-    if (push && p) {                                         // CS-5 (M5): the wind carries the hero on
+    if (push && p) {                                         // CS-5 (M5): the wind drifts the hero on (CS-L180)
       this.ride = { transition: push.transition, cart: false, axis: rideAxis({ x, y }, push.cells[0]), end: push.cells[push.cells.length - 1] };
-      p.ride(push.cells, 'slide', true);
+      p.ride(push.cells, 'drift', true);
       return lines;
     }
-    const crack = this.map.cracks?.length ? crackStep(this.map, { x, y }, this.marked) : null;
+    const crack = this.map.cracks?.length ? crackStep(this.map, { x, y }, this.marked, (f) => flags.has(f)) : null;
     if (crack) {                                             // CS-5 (M9): the nest creaks, then gives way
       this.marked = crack.marked;
-      for (const f of crack.showFlags) flags.set(f);
-      lines.push(...crack.lines);
-      if (crack.fall) this.deps.transition?.({ x, y, targetMap: crack.fall.map, targetEntrance: crack.fall.entrance });
+      for (const f of [...crack.showFlags, ...(crack.setFlags ?? [])]) flags.set(f);
+      const fall = crack.fall, drop = fall ? (): void => this.deps.transition?.({ x, y, targetMap: fall.map, targetEntrance: fall.entrance }) : null;
+      if (crack.shake) this.deps.shake?.(crack.shake);       // CS-L181: a floor that gives way shakes, says, then drops
+      if (drop && crack.lines.length && this.deps.sayThen) this.deps.sayThen(crack.lines, drop); else { lines.push(...crack.lines); drop?.(); }
     }
     return lines;
   }

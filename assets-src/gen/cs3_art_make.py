@@ -10,6 +10,16 @@ curves and two at the riding cart came back unusable, so they are made from appr
   the north splitting west and SOUTH, while the Deepmine B3 junction's lines leave north to WEST and north to EAST):
   both curves of the junction cell, `rail_curve_nw` (LEFT) and `rail_curve_ne` (RIGHT); the line not set keeps its
   sleepers but loses its rails' last `POINTS_GAP` px at the stem (the blades thrown away), drawn under the set one.
+- `trestle_open_ns`, `_ew` and `trestle_open_curve_se`, `_sw`, `_ne`, `_nw` (playtest fix 2 2026-12-10, CS-L150): the
+  deckless trestle over a chasm with a depth layer (Deepmine B2): the rail piece itself, its sleepers open between
+  (the deep works show through), with a dark oak stringer under each sleeper end (`STRINGERS`, in the gaps only, in the
+  sleepers' own two darkest colours); the curves are `trestle_open_ns` bent as the rail curves are, so every join
+  meets the rail pieces' rails and sleeper phase exactly.
+- `warden_e_gaze` / `_w`, `gaze_fan_e` / `_w` (playtest fix 4 2026-12-10, CS-L171, rule 26 / 39): the glare out of
+  a profile warden's eyes. The eyes are the px where `warden_<e|w>_open` differs from its `_shut` (top cell); the
+  warden's gaze cell is its open top cell with `gaze_glare` over it inside a fan from the eyes' front px (half height
+  `FAN[0]` there) to the cell edge (`FAN[1]`); the fan is the first lane cell, `gaze_glare` inside the fan's continuation from
+  `FAN[1]` to the full cell height at its far edge. `_w` pieces are measured on the `_w` warden (the eyes' left px).
 - `cart_ride_<ew|ns>_back` / `_front`: the parked cart without the rails it stands on (its rows from the cart's top
   to the wheels' foot, its columns inside the body), drawn under the hero; and that piece's bottom rows (the near
   side and the wheels, from the rim down), drawn over the hero's legs.
@@ -80,15 +90,89 @@ def steps_ew(steps_ns: np.ndarray) -> dict[str, np.ndarray]:
     return {"slipway_steps_e": np.rot90(steps_ns, 1).copy(), "slipway_steps_w": np.rot90(steps_ns, -1).copy()}
 
 
-def ruin_hatches(ruins: dict[str, np.ndarray], hatch: np.ndarray) -> dict[str, np.ndarray]:
+SIDE_FLOOR = {"x": 7, "y0": 4, "y": 37}    # the side-steps renders' own floor round the flight (px of the _e piece)
+
+
+def side_steps(piece: np.ndarray, way: str) -> np.ndarray:
+    """The fix1210 side-steps render with its own floor cut away (CS-L148, rule 23): the flagstones west of the flight
+    (columns < x below the lintel) and every row from y down, so the map's floor shows round it and the cell has no
+    square edge. `way` e as drawn, w mirrored (the flight's foot on the west)."""
+    a = piece.copy()
+    cols = slice(0, SIDE_FLOOR["x"]) if way == "e" else slice(T - SIDE_FLOOR["x"], T)
+    a[SIDE_FLOOR["y0"]:, cols, 3] = 0
+    a[SIDE_FLOOR["y"]:, :, 3] = 0
+    a[a[..., 3] == 0] = 0
+    return a
+
+
+def _luma(c: np.ndarray) -> np.ndarray:
+    c = c.astype(int)
+    return (299 * c[..., 0] + 587 * c[..., 1] + 114 * c[..., 2]) // 1000
+
+
+def ruin_tone(hatch: np.ndarray, ruin: np.ndarray) -> tuple[np.ndarray, int]:
+    """The hatch's grey stone rim in the ruin's own stone (playtest fix 2, 2026-12-10, CS-L144): every grey px of the
+    hatch (a cool grey: channel spread <= 24 and blue not under red; not green-led: the mist; luma >= 30: the outline and the dark hole kept) takes the
+    warm stone colour of the ruin (R over B, spread <= 90: its flags, not its wood or moss) nearest its luma. Only the
+    ruin's own colours, so the rim is drawn in the house's palette."""
+    rp = ruin[ruin[..., 3] > 0][:, :3].astype(int)
+    warm = np.unique(rp[(rp[:, 0] > rp[:, 2]) & (rp.max(1) - rp.min(1) <= 90) & (rp[:, 1] <= rp[:, 0])], axis=0)
+    wl = _luma(warm)
+    c = hatch[..., :3].astype(int)
+    green = (c[..., 1] > c[..., 0]) & (c[..., 1] - c[..., 0] > 6) & (c[..., 1] >= c[..., 2])
+    grey = (hatch[..., 3] > 0) & (c.max(-1) - c.min(-1) <= 24) & (c[..., 2] >= c[..., 0]) & ~green & (_luma(c) >= 30)
+    out = hatch.copy()
+    hl = _luma(c[grey])
+    out[grey, :3] = warm[np.abs(hl[:, None] - wl[None, :]).argmin(1)].astype(np.uint8)
+    return out, int(grey.sum())
+
+
+def ruin_hatches(ruins: dict[str, np.ndarray], hatch: np.ndarray,
+                 own: dict[str, np.ndarray] | None = None) -> dict[str, np.ndarray]:
     """The Undercroft's cellar hatch set into each Melmond ruin's courtyard floor (playtest fix 2026-12-09, CS-L116): the
-    ruin's cell (2, 2) with the hatch drawn over it, so the hatch cell keeps the ruin's flags round the boards."""
+    ruin's cell (2, 2) with the hatch drawn over it, so the hatch cell keeps the ruin's flags round the boards. A ruin
+    with its own hatch render (`own`, by ruin name: the rose-stone rim drawn for it, CS-L144) takes that as drawn; else
+    the grey hatch's rim is recoloured into the ruin's stone (`ruin_tone`)."""
     out = {}
     for name, ruin in ruins.items():
         cell = ruin[2 * T:3 * T, 2 * T:3 * T].copy()
-        on = hatch[..., 3] > 0
-        cell[on] = hatch[on]
+        toned = (own or {}).get(name)
+        if toned is None:
+            toned, _ = ruin_tone(hatch, ruin)
+        on = toned[..., 3] > 0
+        cell[on] = toned[on]
         out[name.replace("melmond_ruin", "ruin_hatch")] = cell
+    return out
+
+
+# the stringers' columns of an open trestle (ns; rows for ew), outside the rails at x 10-12 and 34-35
+STRINGERS = (range(3, 7), range(41, 45))
+
+
+def trestle_open(rail: np.ndarray, axis: str) -> np.ndarray:
+    """The rail piece with a stringer under both sleeper ends, drawn only where the piece is clear (the gaps)."""
+    a = rail.copy()
+    op = a[..., 3] > 0
+    cols = a[op][:, :3].astype(int)
+    lum = cols.sum(1)
+    order = np.unique(cols[lum > 60], axis=0)                   # the sleepers' wood, darkest two (not the outline)
+    order = order[np.argsort(order.sum(1), kind="stable")]
+    dark, mid = order[0], order[min(1, len(order) - 1)]
+    outline = cols[np.argmin(lum)]
+    v = a if axis == "ns" else np.transpose(a, (1, 0, 2))
+    clear = v[..., 3] == 0
+    for band in STRINGERS:
+        for x in band:
+            c = outline if x in (band.start, band.stop - 1) else (mid if x == band.start + 1 else dark)
+            v[clear[:, x], x, :3] = c
+            v[clear[:, x], x, 3] = 255
+    return a if axis == "ns" else np.transpose(v, (1, 0, 2)).copy()
+
+
+def trestles(rail_ns: np.ndarray, rail_ew: np.ndarray) -> dict[str, np.ndarray]:
+    ns = trestle_open(rail_ns, "ns")
+    out = {"trestle_open_ns": ns, "trestle_open_ew": trestle_open(rail_ew, "ew")}
+    out.update({k.replace("rail_curve", "trestle_open_curve"): v for k, v in curves(ns).items()})
     return out
 
 
@@ -142,6 +226,62 @@ def selftest() -> list[str]:
         bad.append("rail_curve_nw is not the SE curve turned")
     del grey
     return bad
+
+
+# the gaze fan's half heights (native px): at the eyes' front px, at the warden cell's edge (the fan cell's near
+# edge); it reaches the cell's full height (T / 2) at the fan cell's far edge
+FAN = (3, 13)
+
+
+def eye_box(open_: np.ndarray, shut: np.ndarray) -> tuple[int, int, int, int]:
+    """(x0, x1, y0, y1) inclusive of the px where the open warden's top cell differs from the shut one's."""
+    d = np.any(open_[:T] != shut[:T], axis=2)
+    ys, xs = np.nonzero(d)
+    if not len(xs):
+        raise SystemExit("cs3_art_make: the warden's open and shut art do not differ (no eyes)")
+    return int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
+
+
+def _fan(glare: np.ndarray, cy: float, x_from: int, h0: float, h1: float, x_to: int) -> np.ndarray:
+    """`glare` kept inside |y - cy| <= h(x), h linear from h0 at x_from to h1 at x_to (east-going, x_from < x_to)."""
+    out = np.zeros_like(glare)
+    for x in range(max(0, x_from), T):
+        t = 1.0 if x_to == x_from else min(1.0, (x - x_from) / (x_to - x_from))
+        h = h0 + (h1 - h0) * t
+        for y in range(T):
+            if abs(y + 0.5 - cy) <= h:
+                out[y, x] = glare[y, x]
+    return out
+
+
+def gaze_fans(glare: np.ndarray, wardens: dict[str, tuple[np.ndarray, np.ndarray]]) -> dict[str, np.ndarray]:
+    """`warden_<f>_gaze` (the open warden's top cell with the fan's root over it) and `gaze_fan_<f>` (the first lane cell) for f in e, w; a `_w`
+    piece is made east-going on the mirrored warden and mirrored back, so both are drawn by one rule."""
+    out = {}
+    for f, (op, sh) in sorted(wardens.items()):
+        if f == "w":
+            op, sh = op[:, ::-1], sh[:, ::-1]
+        g = glare if f == "e" else glare[:, ::-1]
+        x0, x1, y0, y1 = eye_box(op, sh)
+        cy = (y0 + y1 + 1) / 2
+        root = _fan(g, cy, x1 + 1, FAN[0], FAN[1], T)
+        # the fan cell: from FAN[1] at x 0 to the full half height at its far edge, centred where the root ends and
+        # eased to the cell's middle, so the next (full) glare cell joins it
+        fan = np.zeros_like(g)
+        for x in range(T):
+            t = x / (T - 1)
+            h = FAN[1] + (T / 2 - FAN[1]) * t
+            c = cy + (T / 2 - cy) * t
+            for y in range(T):
+                if abs(y + 0.5 - c) <= h:
+                    fan[y, x] = g[y, x]
+        top = op[:T].copy()
+        m = root[..., 3] > 0
+        top[m] = root[m]
+        if f == "w":
+            top, fan = top[:, ::-1].copy(), fan[:, ::-1].copy()
+        out[f"warden_{f}_gaze"], out[f"gaze_fan_{f}"] = top, fan
+    return out
 
 
 CLAY = "cs3t_mine_clay"

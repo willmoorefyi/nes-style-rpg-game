@@ -119,19 +119,31 @@ describe('M5: the chute slide (int-beacon, the Gloam\'s chute, user playtest 202
   });
 });
 
-// CS-5 (M5 gusts, fieldRulesWind.ts): a step onto a blowing gust pushes the party `cells` cells along its direction
+// CS-5 (M5 gusts, fieldRulesWind.ts); playtest fix 4 (CS-L180): every step that ends in a blowing gust drifts the
+// party 1-2 cells along its direction: with the wind two cells a step, across it on the slant, against it nowhere
 describe('M5: gusts', () => {
   const rows = ['#########', '#.......#', '#.......#', '#...o...#', '#.......#', '####.####'];
   const gm = (extra: Partial<MapData> = {}): MapData => createMapData({ id: 'ord-t', width: 9, height: 6,
     collision: rows.join('').split('').map((c) => (c === '#' || c === 'o' ? 1 : 8)),
-    gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'right', cells: 3, calmFlag: 'CS99_CALM' }], ...extra });
+    gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'right', cells: 1, calmFlag: 'CS99_CALM' }], ...extra });
   const st = (flags: string[] = []): FieldState => ({ flags: new Set(flags), items: new Set(), mode: 'walking', vehicles: [] });
 
-  it('pushes a fixed number of cells along its direction, stopping in front of a blocker', () => {
-    expect(gustFrom(gm(), { x: 2, y: 1 }, st())?.cells).toEqual([{ x: 3, y: 1 }, { x: 4, y: 1 }, { x: 5, y: 1 }]);
-    expect(gustFrom(gm(), { x: 2, y: 3 }, st())?.cells).toEqual([{ x: 3, y: 3 }]);              // the post at (4, 3)
-    expect(gustFrom(gm(), { x: 3, y: 3 }, st())).toBeNull();                                 // right against it
+  it('drifts the party a cell downwind, stopping in front of a blocker', () => {
+    expect(gustFrom(gm(), { x: 2, y: 1 }, st())?.cells).toEqual([{ x: 3, y: 1 }]);
+    expect(gustFrom(gm(), { x: 3, y: 1 }, st())?.cells).toEqual([{ x: 4, y: 1 }]);             // out of the gust
+    expect(gustFrom(gm(), { x: 3, y: 3 }, st())).toBeNull();                                 // the post at (4, 3)
     expect(gustFrom(gm(), { x: 5, y: 1 }, st())).toBeNull();                                 // outside the gust
+  });
+
+  it('against the wind a step gets nowhere, across it drifts on the slant, with it goes two cells', () => {
+    const blown = (_from: { x: number; y: number }, to: { x: number; y: number }) => {
+      const p = gustFrom(gm(), to, st());
+      return p ? p.cells[p.cells.length - 1] : to;
+    };
+    expect(blown({ x: 4, y: 1 }, { x: 3, y: 1 })).toEqual({ x: 4, y: 1 });                   // into it from downwind
+    expect(blown({ x: 2, y: 2 }, { x: 1, y: 2 })).toEqual({ x: 2, y: 2 });                   // a step west, blown back
+    expect(blown({ x: 2, y: 1 }, { x: 2, y: 2 })).toEqual({ x: 3, y: 2 });                   // a step south, on the slant
+    expect(blown({ x: 1, y: 2 }, { x: 2, y: 2 })).toEqual({ x: 3, y: 2 });                   // with it: two cells
   });
 
   it('a calm flag stills it, a required flag starts it', () => {
@@ -141,21 +153,23 @@ describe('M5: gusts', () => {
     expect(gustFrom(m, { x: 2, y: 1 }, st(['CS99_STORM']))?.cells).toEqual([{ x: 2, y: 2 }, { x: 2, y: 3 }]);
   });
 
-  it('a transition on the way ends the push and is taken; a crack ahead stops it in front', () => {
+  it('a transition on the way ends the drift and is taken; a crack ahead stops it in front', () => {
     const warp = { x: 4, y: 5, targetMap: 'overworld', targetEntrance: 'door' };
-    const m = gm({ transitions: [warp], gusts: [{ id: 'g', rects: [[4, 1, 4, 2]], dir: 'down', cells: 6 }] });
+    const m = gm({ transitions: [warp], gusts: [{ id: 'g', rects: [[4, 1, 4, 2]], dir: 'down', cells: 2 }] });
     expect(gustFrom(m, { x: 4, y: 1 }, st())?.cells).toEqual([{ x: 4, y: 2 }]);               // the post at (4, 3)
-    const n = gm({ transitions: [warp], gusts: [{ id: 'g', rects: [[4, 4, 4, 4]], dir: 'down', cells: 6 }] });
+    const n = gm({ transitions: [warp], gusts: [{ id: 'g', rects: [[4, 4, 4, 4]], dir: 'down', cells: 1 }] });
     expect(gustFrom(n, { x: 4, y: 4 }, st())?.transition).toEqual(warp);
-    const c = gm({ cracks: [{ id: 'k', cells: [[5, 1]], drop: { map: 'ord-t', entrance: 'a' } }] });
-    expect(gustFrom(c, { x: 2, y: 1 }, st())?.cells).toEqual([{ x: 3, y: 1 }, { x: 4, y: 1 }]);
+    const c = gm({ cracks: [{ id: 'k', cells: [[4, 1]], drop: { map: 'ord-t', entrance: 'a' } }],
+      gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'right', cells: 2 }] });
+    expect(gustFrom(c, { x: 2, y: 1 }, st())?.cells).toEqual([{ x: 3, y: 1 }]);
   });
 
-  it('gust cells roll no battle; the validator refuses a bad gust', () => {
+  it('gust cells roll no battle; the validator refuses a bad gust and a shove (CS-L180)', () => {
     expect(gustCells(gm()).size).toBe(12);
-    expect(() => validateWindFields({ gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'right', cells: 3 }] }, 9, 6)).not.toThrow();
-    expect(() => validateWindFields({ gusts: [{ id: 'g', rects: [[1, 1, 9, 4]], dir: 'right', cells: 3 }] }, 9, 6)).toThrow(/rects/);
-    expect(() => validateWindFields({ gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'east', cells: 3 }] }, 9, 6)).toThrow(/dir/);
+    expect(() => validateWindFields({ gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'right', cells: 2 }] }, 9, 6)).not.toThrow();
+    expect(() => validateWindFields({ gusts: [{ id: 'g', rects: [[1, 1, 9, 4]], dir: 'right', cells: 1 }] }, 9, 6)).toThrow(/rects/);
+    expect(() => validateWindFields({ gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'east', cells: 1 }] }, 9, 6)).toThrow(/dir/);
     expect(() => validateWindFields({ gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'up', cells: 0 }] }, 9, 6)).toThrow(/cells/);
+    expect(() => validateWindFields({ gusts: [{ id: 'g', rects: [[1, 1, 3, 4]], dir: 'up', cells: 6 }] }, 9, 6)).toThrow(/drift/);
   });
 });

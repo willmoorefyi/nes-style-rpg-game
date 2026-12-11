@@ -191,7 +191,7 @@ inspect:
   text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 scriptedEncounters:
 - x: 18
-  y: 17
+  y: 18
   enemyIds: [deserter_mate, pirate, pirate]
   flag: CS03_BOSS
   isBoss: true

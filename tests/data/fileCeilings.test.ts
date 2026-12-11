@@ -69,6 +69,9 @@ const NEW_FILES = [
   'src/sites/siteGraph.ts', 'src/sites/siteGates.ts', 'src/sites/siteRoute.ts', 'src/sites/statePairs.ts',
   // CS-2: M7's dark overlay
   'src/scenes/exploration/FieldDark.ts',
+  // playtest fix 2 (CS-L150): the depth layers under the Deepmine's Gap
+  'src/types/depth.ts', 'src/core/schemaValidationDepth.ts', 'src/rendering/depthMath.ts', 'src/rendering/DepthLayers.ts',
+  'assets-src/tools/depth_bake.py',
 ];
 
 describe('file-size ceilings', () => {

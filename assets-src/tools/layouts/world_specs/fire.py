@@ -55,6 +55,9 @@ TARN = ((70, -42), 2.0)
 ICE_NECK = ((56, -21), (64, -21), (72, -22), (80, -23), (87, -24))
 ROUTES = {
     "R-ice": A((227, 106), (228, 111), (222, 113), (216, 113), (211, 114)),
+    # pass CS r4 (CS-L173): a meltwater stream across the Frost Shore's east neck, so the lobe beyond it (the Frost
+    # Shrine's) is canoe country like the Rime Hollow, far from the Ice Cavern
+    "R-frost": A((238, 114), (238, 121)),
     "R-volcano": A((229, 198), (231, 192), (231, 178), (222, 178), (221, 188), (200, 189), (186, 190), (182, 192)),
 }
 # (route, first and last walled cell (bundle.Gorge), the site it gates, its stage, the dock that alone reaches it)
@@ -92,7 +95,8 @@ def spec() -> RegionSpec:
         isles=[IsleField((94, 30), 9, 4, 107)],
         climate=[ClimateHint("arid", at(222, 232), 12), ClimateHint("arid", at(200, 228), 8),
                  ClimateHint("arid", at(218, 210), 9),          # pass S1: Crescent's basin dry (no outflow river)
-                 ClimateHint("cold", (73, -40), 22)],
+                 ClimateHint("cold", (73, -40), 22),
+                 ClimateHint("cold", at(243, 117), 3)],         # CS-L173: the Frost Shrine's snowfield
         sites=sites("fire", nudges={"fir_crescent": (2, 0), "fir_desert": (0, 2)}),   # S1: the hull off the ring
         towns=("fir_crescent",),
         docks=[Dock("fir_crescent", DOCK, "ocean", "fir_crescent"),

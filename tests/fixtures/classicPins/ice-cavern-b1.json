@@ -1,0 +1,74 @@
+{
+ "map": "ice-cavern-b1",
+ "base": "3a9d302327cc",
+ "pins": {
+  "entrance:arrival": [
+   19,
+   37
+  ],
+  "entrance:down": [
+   20,
+   5
+  ],
+  "entrance:pocket_e": [
+   43,
+   6
+  ],
+  "entrance:pocket_w": [
+   6,
+   35
+  ],
+  "exit:ice-cavern-b2/arrival": true,
+  "exit:overworld/fir_ice": true,
+  "npc:chest_fir_d2_b1_alcove": [
+   12,
+   4
+  ],
+  "npc:chest_fir_d2_b1_grotto_sword": [
+   7,
+   28
+  ],
+  "npc:chest_fir_d2_b1_notch": [
+   43,
+   11
+  ],
+  "npc:chest_fir_d2_b1_pocket": [
+   7,
+   37
+  ],
+  "npc:chest_fir_d2_b1_pocket_east_shield": [
+   46,
+   8
+  ],
+  "npc:chest_fir_d2_b1_pool": [
+   33,
+   21
+  ],
+  "npc:fir_d2_cutter": [
+   18,
+   33
+  ],
+  "size": [
+   48,
+   40
+  ]
+ },
+ "moved": {
+  "entrance:pocket_e": {
+   "to": null,
+   "reason": "CS-L191: B2's thin ice drops into two sealed pockets of B3 (a fall through ice goes down), so B1's pockets, their entrances and chests moved to B3 (ids kept)"
+  },
+  "entrance:pocket_w": {
+   "to": null,
+   "reason": "CS-L191: B2's thin ice drops into two sealed pockets of B3 (a fall through ice goes down), so B1's pockets, their entrances and chests moved to B3 (ids kept)"
+  },
+  "npc:chest_fir_d2_b1_pocket": {
+   "to": null,
+   "reason": "CS-L191: B2's thin ice drops into two sealed pockets of B3 (a fall through ice goes down), so B1's pockets, their entrances and chests moved to B3 (ids kept)"
+  },
+  "npc:chest_fir_d2_b1_pocket_east_shield": {
+   "to": null,
+   "reason": "CS-L191: B2's thin ice drops into two sealed pockets of B3 (a fall through ice goes down), so B1's pockets, their entrances and chests moved to B3 (ids kept)"
+  }
+ }
+}

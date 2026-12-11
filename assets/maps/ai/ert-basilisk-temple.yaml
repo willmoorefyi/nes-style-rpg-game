@@ -11,7 +11,8 @@ art:
     assets/maps/ai/ert-basilisk-temple/below_1_1.png, assets/maps/ai/ert-basilisk-temple/below_1_2.png, assets/maps/ai/ert-basilisk-temple/below_2_0.png, assets/maps/ai/ert-basilisk-temple/below_2_1.png,
     assets/maps/ai/ert-basilisk-temple/below_2_2.png]
   above: [null, null, null, null, null, null, null, null, null]
-  patches: {cs11_glare_4: assets/maps/ai/ert-basilisk-temple/patch_cs11_glare_4.png, cs11_eyes_4_0: assets/maps/ai/ert-basilisk-temple/patch_cs11_eyes_4_0.png, cs11_eyes_4_1: assets/maps/ai/ert-basilisk-temple/patch_cs11_eyes_4_1.png}
+  patches: {cs11_glare_4: assets/maps/ai/ert-basilisk-temple/patch_cs11_glare_4.png, cs11_eyes_4_0: assets/maps/ai/ert-basilisk-temple/patch_cs11_eyes_4_0.png, cs11_root_4_0: assets/maps/ai/ert-basilisk-temple/patch_cs11_root_4_0.png,
+    cs11_eyes_4_1: assets/maps/ai/ert-basilisk-temple/patch_cs11_eyes_4_1.png, cs11_root_4_1: assets/maps/ai/ert-basilisk-temple/patch_cs11_root_4_1.png}
 entrances:
   arrival: [21, 4]
   cs11_anchor_druid: [22, 28]
@@ -22,8 +23,8 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 1, 8, 8, 1, 1, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8,
+  1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 1, 8, 8, 1, 1, 8, 1, 1, 1, 1, 8, 1, 1, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8,
   8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8,
   8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 11, 11, 11, 11, 11, 11, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 11, 11, 11, 11, 11, 11, 1,
@@ -43,8 +44,8 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 npcs:
 - id: cs11_chest_hall_bay
   sprite: chest
-  x: 39
-  y: 10
+  x: 33
+  y: 9
   chestFlag: CHEST_CS11_HALL_BAY
   chestGold: 835
   dialog: [You found 835 G!]
@@ -109,45 +110,51 @@ scriptedEncounters:
   isBoss: true
   message: Stonegaze lifts its head from the sunning stone!
 inspect:
-- x: 5
-  y: 9
-  text: ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they are open, the road in front of them glares.']
-- x: 38
-  y: 9
-  text: ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they are open, the road in front of them glares.']
+- x: 4
+  y: 11
+  text: &id001 ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they are open, the road in front of them glares.']
+- x: 39
+  y: 11
+  text: &id002 ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they are open, the road in front of them glares.']
 - x: 25
   y: 16
-  text: &id001 ['A clutch of leathery eggs in warm silt, each the size of a fist.', One is rocking.]
+  text: &id003 ['A clutch of leathery eggs in warm silt, each the size of a fist.', One is rocking.]
 - x: 18
   y: 26
-  text: &id002 ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
+  text: &id004 ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
 - x: 25
   y: 26
-  text: &id003 ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
+  text: &id005 ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
 - x: 18
   y: 29
   text: ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
 - x: 21
   y: 27
-  text: &id004 [The stone is warm., Round it the shapes all face it.]
+  text: &id006 [The stone is warm., Round it the shapes all face it.]
+- x: 4
+  y: 10
+  text: *id001
+- x: 39
+  y: 10
+  text: *id002
 - x: 26
   y: 16
-  text: *id001
+  text: *id003
 - x: 18
   y: 25
-  text: *id002
+  text: *id004
 - x: 25
   y: 25
-  text: *id003
+  text: *id005
 - x: 21
   y: 26
-  text: *id004
+  text: *id006
 - x: 22
   y: 26
-  text: *id004
+  text: *id006
 - x: 22
   y: 27
-  text: *id004
+  text: *id006
 hazards:
 - id: cs11_lane_4
   rects:
@@ -206,14 +213,24 @@ patches:
 - id: cs11_eyes_4_0
   flag: CS11_EYES_4
   cells:
-  - [5, 8]
-  - [5, 9]
+  - [4, 10]
+  - [4, 11]
+  terrain: 1
+- id: cs11_root_4_0
+  flag: CS11_GAZE_4
+  cells:
+  - [4, 10]
   terrain: 1
 - id: cs11_eyes_4_1
   flag: CS11_EYES_4
   cells:
-  - [38, 8]
-  - [38, 9]
+  - [39, 10]
+  - [39, 11]
+  terrain: 1
+- id: cs11_root_4_1
+  flag: CS11_GAZE_4
+  cells:
+  - [39, 10]
   terrain: 1
 water:
   rows:

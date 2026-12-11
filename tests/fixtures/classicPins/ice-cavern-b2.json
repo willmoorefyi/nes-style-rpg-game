@@ -1,0 +1,117 @@
+{
+ "map": "ice-cavern-b2",
+ "base": "3a9d302327cc",
+ "pins": {
+  "entrance:arrival": [
+   22,
+   32
+  ],
+  "entrance:down": [
+   20,
+   5
+  ],
+  "exit:ice-cavern-b1/down": true,
+  "exit:ice-cavern-b1/pocket_e": true,
+  "exit:ice-cavern-b1/pocket_w": true,
+  "exit:ice-cavern-b3/arrival": true,
+  "npc:chest_fir_d2_b2_alcove": [
+   42,
+   10
+  ],
+  "npc:chest_fir_d2_b2_arrival": [
+   13,
+   31
+  ],
+  "npc:chest_fir_d2_b2_hall": [
+   17,
+   5
+  ],
+  "npc:chest_fir_d2_b2_south": [
+   1,
+   23
+  ],
+  "npc:chest_fir_d2_b2_spur": [
+   42,
+   16
+  ],
+  "npc:fir_d2_hesk": [
+   23,
+   9
+  ],
+  "patch:fir_d2_shelf": [
+   20,
+   7
+  ],
+  "size": [
+   44,
+   38
+  ]
+ },
+ "moved": {
+  "entrance:arrival": {
+   "to": [
+    22,
+    33
+   ],
+   "reason": "CS-L190: the site wall rule (a wall top over a 2-row face) needs 3-row walls where mainline had 1-2, so this cell moved; nothing outside the map refers to it"
+  },
+  "exit:ice-cavern-b1/pocket_e": {
+   "to": null,
+   "reason": "CS-L191: B2's thin ice drops into two sealed pockets of B3 (a fall through ice goes down), so B1's pockets, their entrances and chests moved to B3 (ids kept)"
+  },
+  "exit:ice-cavern-b1/pocket_w": {
+   "to": null,
+   "reason": "CS-L191: B2's thin ice drops into two sealed pockets of B3 (a fall through ice goes down), so B1's pockets, their entrances and chests moved to B3 (ids kept)"
+  },
+  "exit:ice-cavern-b3/pocket_e": {
+   "to": true,
+   "reason": "CS-L191: B2's thin ice drops into two sealed pockets of B3 (a fall through ice goes down), so B1's pockets, their entrances and chests moved to B3 (ids kept)"
+  },
+  "exit:ice-cavern-b3/pocket_w": {
+   "to": true,
+   "reason": "CS-L191: B2's thin ice drops into two sealed pockets of B3 (a fall through ice goes down), so B1's pockets, their entrances and chests moved to B3 (ids kept)"
+  },
+  "npc:chest_fir_d2_b2_alcove": {
+   "to": [
+    41,
+    11
+   ],
+   "reason": "CS-L190: the site wall rule (a wall top over a 2-row face) needs 3-row walls where mainline had 1-2, so this cell moved; nothing outside the map refers to it"
+  },
+  "npc:chest_fir_d2_b2_arrival": {
+   "to": [
+    13,
+    33
+   ],
+   "reason": "CS-L190: the site wall rule (a wall top over a 2-row face) needs 3-row walls where mainline had 1-2, so this cell moved; nothing outside the map refers to it"
+  },
+  "npc:chest_fir_d2_b2_south": {
+   "to": [
+    2,
+    26
+   ],
+   "reason": "CS-L190: the site wall rule (a wall top over a 2-row face) needs 3-row walls where mainline had 1-2, so this cell moved; nothing outside the map refers to it"
+  },
+  "npc:chest_fir_d2_b2_spur": {
+   "to": [
+    42,
+    18
+   ],
+   "reason": "CS-L190: the site wall rule (a wall top over a 2-row face) needs 3-row walls where mainline had 1-2, so this cell moved; nothing outside the map refers to it"
+  },
+  "npc:fir_d2_hesk": {
+   "to": [
+    23,
+    10
+   ],
+   "reason": "CS-L190: the site wall rule (a wall top over a 2-row face) needs 3-row walls where mainline had 1-2, so this cell moved; nothing outside the map refers to it"
+  },
+  "size": {
+   "to": [
+    44,
+    40
+   ],
+   "reason": "CS-L190: the 3-row shelf and ridges (a wall top over a 2-row face) add 2 rows below the hall; no row was added on top"
+  }
+ }
+}

@@ -46,29 +46,44 @@ ground: |
   WWWWWW----____________________----WWWWWW
   WWWWWW----____________________----WWWWWW
   WWWWWW----------------------------WWWWWW
-  WWWWWW----------------------------WWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWW---------------≈------------WWWWWW
+  WWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWWW
+  WWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWWW
+  WWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWWW
+  WWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈≈FFFFFWWWWWWWWWWWWW
+  WWWWWWWWWWWW≈≈≈≈≈≈≈≈≈≈FFFFFWWWWWWWWWWWWW
+  WWWWWWWWWWWWW-------≈≈-----WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW--------------WWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [22, 21]
+  arrival: [23, 23]
 objects:
+- type: deco
+  parts:
+  - [r4b_tusk_bridge_n_0_0]
+  - [r4b_tusk_bridge_a_0_0]
+  - [r4b_tusk_bridge_b_0_0]
+  - [r4b_tusk_bridge_a_0_0]
+  - [r4b_tusk_bridge_b_0_0]
+  - [r4b_tusk_bridge_a_0_0]
+  - [r4b_tusk_bridge_b_0_0]
+  - [r4b_tusk_bridge_s_0_0]
+  x: 18
+  y: 16
+  walkable_rows: [0, 1, 2, 3, 4, 5, 6, 7]
+  behind_rows: 0
+  on_water: true
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 22
-  y: 19
+  x: 23
+  y: 21
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -110,8 +125,8 @@ objects:
 npcs:
 - id: cs27_chest_ladder_foot
   sprite: chest
-  x: 24
-  y: 26
+  x: 26
+  y: 28
   chestFlag: CHEST_CS27_LADDER_FOOT
   chestItem: buckler
   dialog: [You found a Buckler!]
@@ -130,8 +145,8 @@ npcs:
   chestItem: pro_ring
   dialog: [You found a ProRing!]
 transitions:
-- {x: 22, y: 20, targetMap: wnd-tusk-cave-b2, targetEntrance: from_calving}
-- {x: 23, y: 20, targetMap: wnd-tusk-cave-b2, targetEntrance: from_calving}
+- {x: 23, y: 22, targetMap: wnd-tusk-cave-b2, targetEntrance: from_calving}
+- {x: 24, y: 22, targetMap: wnd-tusk-cave-b2, targetEntrance: from_calving}
 encounterChance: 8
 encounters:
 - groups:
@@ -160,6 +175,10 @@ inspect:
 - x: 19
   y: 6
   text: &id001 ['A throne of mammoth tusks bound with hide, the herd king''s seat at the glacier''s foot.']
+- x: 17
+  y: 22
+  text: ['Mammoth tusks, lashed with hide, bridge a crack of black meltwater in the ice.', 'The herd''s own dead, laid down for the living to
+      cross. They creak under any weight.']
 - x: 8
   y: 7
   text: [A column of blue ice.]
@@ -182,9 +201,9 @@ inspect:
   y: 15
   text: *id002
 scriptedEncounters:
-- x: 19
-  y: 16
+- x: 18
+  y: 19
   enemyIds: [tusk_king, sabertooth, sabertooth]
   flag: CS27_BOSS
   isBoss: true
-  message: 'The ground shakes. The herd''s king rises from the snow, tusks lowered, his cats beside him: the Tusk King!'
+  message: 'The tusk bridge shudders. The herd''s king steps onto its far end, tusks lowered, his cats beside him: the Tusk King!'

@@ -791,7 +791,7 @@ text, or a call the plan left to the builder; the plan's intent is kept.
 | CS-L62 | The four bosses (the boss fork; sims 400 seeds, 3 potions): Gravemaw hp 1,650, attack 29, hits 2 (3); Deep Delver hp 2,950, attack 45, hits 1 (2); Plague Magus hp 2,200, attack 35, hits 2 (3), FIR2 / LIT2 / SLOW / HOLD (its phase line speaks of its claws: a phase cannot change an AI rate); Stonegaze hp 3,400, attack 43, hits 2 (3), glance 0.2, its two cockatrices kept. The monster atlas's extra-page cap rises 25 -> 28 (`MAX_EXTRA_PAGES`; 40 pages, 67 hi-res sheets, GPU worst case 93.0 MB of 128) | D-CS8; balance calls under the standing rule |
 | CS-L63 | Two late fixes from the gates. (1) L20 in play: the fonts' pair changed only in their foot cell, the one the hero's head covers as he turns the tap, so `sites:walk` saw them unchanged; one `cs3b` Drive job (`cs3b-undercroft-font`, the user's ChatGPT via `gdrive_jobs.py`) redrew the pair with the lily spout a third of the way down the niche, so the stream runs through the font's upper cell (1.5 % of it changes, 7.1 % of the foot), recorded in `gen/user_art/cs3/recipe.yaml`; the rest of the undercroft sheet is unchanged. (2) `overworldLayout` OW-2 (every world door a doorway with one open side, act 1's doors excepted): three forest copses (`tree_clump`, no ground written) close the Deepmine door's west and north and the reed gap's west; OW-11 now skips a conditional inspect entry (the site doors' look cells) when it looks for the tomb's text. (3) `--mutate` left the two CANAL_OPEN icon patches uncaught (art only, rock either way): listed `nonLoadBearing` at S10 by `ref`, and the NW-1 ref tests (`worldSpots`, `questSpots`) read patch refs | OW-2, L20 |
 | CS-L64 | CS-4 (FIRE) reach: every FIRE site lies where only the canoe goes (the Cinder lake and its rivers, the Rime Gorge), so every site's band (the world reach mode) is **B5**, the first band whose first stage (S15) owns the canoe; the first floors of sites 12 and 13 keep **B4** treasure. The `sites` world line and its TS twin take a canoe mode for those bands. The design sheets (`~/temp/ff-game/cs4/design/`) are self-approved under the user's ruling of 2026-12-09 | Rule 15, D-CS3 |
-| CS-L65 | The Frost Shrine stands in the Rime Hollow beside the Ice Cavern (the canoe's Rime Gorge), not on the Frost Shore the atlas names: the shore is open to the ship from S10, eight stages before its B5 band. Its icon is at (225, 103) on the Rime Tarn's north shore, its door (226, 104), the arrival on the snow (227, 104) (the first spot sat on rock and failed `pins`; the second placement moved, CS-L72) | Rule 15 |
+| CS-L65 | (Superseded by CS-L173.) The Frost Shrine stands in the Rime Hollow beside the Ice Cavern (the canoe's Rime Gorge), not on the Frost Shore the atlas names: the shore is open to the ship from S10, eight stages before its B5 band. Its icon is at (225, 103) on the Rime Tarn's north shore, its door (226, 104), the arrival on the snow (227, 104) (the first spot sat on rock and failed `pins`; the second placement moved, CS-L72) | Rule 15 |
 | CS-L66 | The Ember Shrine's sluices are mirrored swaps: a wheel sends the vent's lava down one of two channels and the other cools to a walkable black crust (M2 toggle + M6 patches, `cs_fir_common.swap`); B1's sluices A and B open the way on only together, B2's sluice C swaps the hearth moat and the forge channel. The Sand-Keel's valves are the same swap with sand (a hold choked or clear) | Site 12 and 14 sheets |
 | CS-L67 | M5 glare ice (`MapData.slick`, `fieldRulesIce.slideFrom`, new): a step ending on slick carries on in its direction until the next cell blocks or is not slick; the field plays it as a ride (`FieldSites`, since the int-beacon merge a `slide` ride keeping the facing). Each field was searched offline before it was drawn (every stop slides or walks back to the field's entry; B1's long hall takes 3 slides, B2's cross field and altar field 8 moves each); the solver re-proves S1, S2, S2' on the compiled maps | Site 15 sheet; S2 |
 | CS-L68 | The site bosses are numbered by build order (their records' order in `enemies.yaml`), not site order: 141 Keelmaw, 142 Mistfang, 143 Cinderheart, 144 Rime Wyrm (`siteBosses.test.ts`); the bestiary lists 144 | D-CS8 |
@@ -839,6 +839,29 @@ text, or a call the plan left to the builder; the plan's intent is kept.
 | CS-L140 | `test:fast` found two defects of the wave's world and maps. (1) The isles' stamp (`wind/world_sites_cs._stamp`) turned every cut-off land cell of its 14x14 window to rock, so two snow cells of the mainland east of the sky-dock (187, 14), (187, 15), still in `wnd_highlands`, became mountain; the stamp now rocks only a cut-off piece that stays inside the window (the isle's own land), and it runs in WIND's region content before the zones (`wind/world_nw.content`; idempotent, so the sites' content step re-runs it for its errors), so no rocked isle cell is left in `wnd_mirage_sands`. (2) The Tusk caves' only way up is the rope's transition (`CS27_ROPE`), thrown from inside, so `worldRevalidate`'s "every compiled map has a way out" found none with no flags; that check now also searches with the site flags of the compiled transitions (a site flag opens only its own site's doors, D-CS21; `npm run sites` S2 proves the throw from every state inside, and no v4 save can stand on a site map) | L3, D-CS21 |
 | CS-L141 | Re-baselined pins (no behaviour change): `siteScope` 86 site maps, `scenarioSpawns` + the four WIND world-door scenarios, `EnemyLayoutAi`'s tier scales + 2.35 / 3.1 / 3.2, `wnd_o_lufenia` (the vault stair's transition and entrance; the three visitors of CS-L136 are left out of "every Lufenian speaks the old tongue first" and checked to speak plainly), `schemaValidationFx`'s heavy list + barrow_thane, `gen/selftest_pages` EF-B 140 hi-res sheets with the five bosses' scales | Standing rule |
 | CS-L142 | int-cs7: the playtest fix's edge sweep (`siteEdges.test.ts`) now covers `cs7_sites`, and it caught CS-7's eye well (`cs7_eye_well`, the Star Vaults' seal) carrying its render's baked square of marble floor (fill 1.00, 4 straight sides). `gen/cs7_art_cut.py` `DISC` clears every px outside a disc of r 34.5 native px round the piece's centre (the ring's dark outline kept; the cardinal gold pins' tips beyond the ring and the floor's corner stars go with the floor); the Star Vaults B1 (the seal patch) and B3 recompiled. Not an exemption: the well is a round prop on the vaults' own floor | L13 |
+| CS-L143 | Rule 32, a chest in flood-toggled water: it is either above the water or hidden under it, on every site. `site_rules.solid_states` (from `SiteFloor.write_floor`) gives a chest or NPC on a patch's cells `hideIf: <flag>` when the patch floods (its ground is water) and `showIf: <flag>` when it drains (its base cells are water). It stops the build on a conflicting value already set. The only case on the 66 site maps was the Millrace B2 barge's chest. The compiler judges an NPC that only a drain patch of its `showIf` lays bare in that flag state (`map_graph.shown_by_patch`): neither "on a blocked cell" nor "not talkable" in the base state. `npm run sites` S1 proves it reachable once drained. Test `tests/data/siteFix1210.test.ts` | Rule 32 |
+| CS-L144 | Melmond's hatches take the ruins' rose stone. The user's render `fix1210-melmond-hatch` draws the hatch with a rim of the ruins' own mauve-red flags, irregular, one per ruin: boxes 1 and 2 go to ruins a and b, and box 3 is not taken. `cs3_art_make.ruin_hatches` pastes each over its ruin's courtyard cell (2, 2). The code recolour `ruin_tone` (the grey rim mapped by luma onto the ruin's warm stone) stays only as the fallback for a ruin without a render | User feedback |
+| CS-L145 | The Undercroft's gutter T and drains are built from its straights (`gen/cs3_art_gutters.py`). Their channel (kerb, water, width) is the straights' own pixels, and only the grate of the fix1209 drain render is kept beyond the channel's reach. Nothing new is drawn: the channel px equal the straights' exactly, which the test checks | User feedback |
+| CS-L146 | Patch `flow: {from: [x, y], ms}`, a directional reveal. The flagged patch's cells show by BFS distance from `from` over every patch of the same flag and source, each cell fading in over `FLOW_EDGE_MS` 450 for a soft leading edge (`src/rendering/patchFlow.ts`, pure; `BakedMapRenderer`). It is renderer-only and deterministic, and it is never saved: a map loaded with the flag set shows the patch whole, and clearing the flag fades it out as before. The mist (`MistDrift`) parts in step, each node once the water reaches its cell. The Undercroft's fonts run 2.4 s (`undercroft_common.FLOW_MS`). The drains now lie under the mist banks: their wet pieces are in the bank patches, so they show only as the clean water arrives | User feedback |
+| CS-L147 | The Millrace B2 locks are found HIGH, the user's "B2 water gates open and the water level high for both the first and second pool". Lock B is `base_high` like C, so both gates pour and both pontoons float on arrival. **Interpretation:** both pools stand high when the party first comes down; each capstan drains its pool and turns back to FLOOD. The puzzle keeps its gates (rule 4, S6): B's pontoon to the wheel loft is open at once, B must be drained to walk its bed, barge and culvert to C's ledge, and C must be drained for the spillway. B's pontoon moved to the bed's top row (its north lip, as C's is), so no bed cell joins the ledge step and the pontoon: S6 found that bypass with the pontoon on row 5. The sunken barge sits in its own patch: it shows and blocks only once B is drained, and it is drawn under the water as found (`bake_with`, a compile-only patch option that paints its named sibling patches into its raster, so the drained bed has no shore round the hull). The barge chest is `showIf CS28_LOCK_B` (CS-L143). A save from before has the opposite meaning of `CS28_LOCK_B` (it was "B flooded"), so it loads with B drained; the capstan toggles, so nothing is lost and there is no soft-lock | User request, rule 4, rule 32 |
+| CS-L148 | The Millrace's east-west steps are a side view, the user's render `fix1210-millrace-steps` (boxes 1 and 3: `slipway_steps_e`, `slipway_steps_w`; the `_b` variants are not taken). `cs3_art_make.side_steps` cuts the render's own floor (west of the flight below its lintel, and its bottom rows) away so the map's floor shows round it (rule 23). The quarter-turned N-S piece (`steps_ew`, CS-L118) is no longer used. A sweep of every site found no other stair or ladder turned on its side (cs5's mirrors are gusts) | User feedback, rule 23 |
+| CS-L149 | Playtest fix 2 2026-12-10, the Deepmine's world door: the mine mouth stood in a tongue of forest, which clashed with its timbered rock art. The tongue north of the door is now a rock spur of the Duergar range (`earth/world_sites_cs.py` `SPUR`, stamped in EARTH's content: forest cells to `m`), the icon's cells stand on rock, and the door (99, 98) and arrival (99, 99) open south onto a 3x2 grass apron, walked up to from the woods as the Millrace's mouth is. Door, arrival, spot, band and the CANAL_OPEN patch pair unchanged (the patches' icon cells now `m` under the boarding; the terrain `Wall` override is gone). `world.py`: every line OK; `duergar_range`'s minimal cut 7 -> 8 (the spur thickens the range; a stronger barrier), EARTH's covered cells 11186 -> 11168 (the forest turned rock) | User playtest 2026-12-10 |
+| CS-L150 | Playtest fix 2 2026-12-10, the Deepmine B2: "expand B2 significantly ... multiple turns of not just the rail cars but the entire dungeon space ... see distant background mining items, deep in the mine below us". B2 grew from 52x42 to 70x46; the Gap is a winding chasm wall to wall through six bends round rock fins (six channels, rims made ragged by a seeded walk and smoothed), both trestles running concentric through it (89 cells each over the void). Under it the map's new depth layers (a map option, `depth`; `tools/depth_bake.py`, `src/rendering/DepthLayers.ts`, `depthMath.ts`): the void is clear in the chunks, with a ragged rock lip and a cliff face fading down from each north rim, and the field draws two tiled layers beneath at parallax factors 0.4 (the far floor of the old workings: galleries, tunnel mouths, ore trains, spoil heaps, a shack, lamps burning, dimmed and hazed) and 0.65 (scaffold towers, a winch headframe, a derrick, platforms, a rope bridge, ladders, lantern posts), composed by `gen/depth_art.py` from the user's renders (`fix1210-deepmine-depths-a`, `-b`, first drafts self-approved). The rails over the void are deckless open trestles with curves (`cs3_trestle_open_*`, the rail pieces with oak stringers between the sleepers, rule 25); props may stand on a depth void only (`on_void`). Unchanged: the four chests, the fall before the old stope, the ladderway, the stair to B3, `encounterChance`, the cart rules (ride-only, one roll at the end); `npm run sites` cs09 OK | User playtest 2026-12-10 |
+| CS-L151 | Playtest fix 3 2026-12-10, the Millrace: "the water fill or water drain animation plays as soon as you interact with the gauges, but the chest doesn't appear or disappear until after the text box has completed. That is sloppy". The NPC presence refresh (`showIf` / `hideIf`) ran only on a free field frame, so a lever's dialog held back every chest it bared. It now also runs under a dialog for the patch-bound NPCs only: a chest or NPC on a lever-driven patch of its own flag (`src/rendering/patchCellFade.ts` `patchFadeAt`; the patches the renderer fades, `leverFlags`) changes the moment the lever acts and its sprite fades in step with the patch at its own cell (the 500 ms crossfade, or a `flow` patch's front reaching the cell, then `FLOW_EDGE_MS`); a leaving one keeps its sprite until its fade is done. Its presence for the rules (talk, collision) changes at once, as the patch's own terrain does. Every other presence change still waits for the dialog to close (a story NPC never vanishes mid-talk). General over every map; today only the Millrace B2 barge chest qualifies (the sunken barge is a patch of lock B and already crossfades with the water). The refresh moved out of ExplorationScene into `src/scenes/exploration/FieldNpcPresence.ts` | User playtest 2026-12-10 |
+| CS-L152 | Playtest fix 3 2026-12-10, the Deepmine B4: "use that cool looking new bridge to cross over a chasm to get to the final treasure room instead of the narrow passageway". The Heart's hand-dug arch (a 1x3 passage with the Delver on it) is gone: the diggings' floor has fallen into the Rift, a chasm 28 cells wide over the map's depth layers (B2's images and factors, 0.4 / 0.65; the Heart's south edge its north rim, so its cliff face falls away under the Heart), and the old Heart line, a deckless open trestle of B2's pieces with two bends, crosses it on foot (walked, not ridden: no cart is left on it, a buffer and a board at its foot say so; `deepmine_common.footbridge`, its void cells `walk_cells`, so the sleepers carry a walker and nothing else over the Rift does). The Deep Delver waits on its landing at the Heart's rim (23, 11), the only way in. B4 48x40 -> 48x46 (the diggings, tunnels and hall moved 6 rows south); chests, flags, encounter table and chance unchanged; `npm run sites` cs09 OK. No new art | User playtest 2026-12-10 |
+| CS-L160 | Playtest fix 4 2026-12-11, S7 (the user's rule 37): "virtually all of them have the same pattern - a north / south hallway that is 2 squares wide and the boss battle on a single square - easily skipped". The solver's S7 (`src/sites/siteBoss.ts`, part of `npm run sites`; the repository loader sets `bossCheck`, synthetic fixtures leave it off) probes the site with the boss flag forbidden and its trigger cells shut (`SiteSolverInput.blocked`) and fails: *bypassed* when no cell, chest or way out is lost; *nothing lies beyond it* when every walkable neighbour of a trigger is reached without the fight; *approached from N cells* unless exactly one near-side neighbour (P) enters the trigger; *a walkable side cell* beside P across the approach direction. A side of the trigger itself may open onto the far side (the boss's room begins there). A guard-chest boss (the fight is the chest) and a quiet site are skipped. First run: 15 of 28 sites failed (9 bypassed, 6 entered from 2-3 cells); after this pass 0 | User playtest round 4, 2026-12-11 |
+| CS-L161 | Playtest fix 4, the nine bypassed bosses (cs19-cs27): "make these approaches unique - build sprites for these: rope bridges, sand bars, plank bridges, ice halls ... a single hallway so that you must land on the battle square". Each boss hall is now behind a pit of the place's water (`≈`: the lagoon's pool, the hold's bilge, sifting sand, a frozen crevasse, a bog, the starless void, the calving melt, the open sky; Castle Nocturne's a one-cell gallery) crossed by one span one cell wide, north to south (`layouts/sites/site_span.py`: `pit`, `span`; `on_water`, every row walkable, the water beside it blocking). The trigger is the span's middle cell and the cell before it a span cell, so the party must step on it. One piece per site, from one pack (`r4b_sites`): the Hidden Lagoon a hanging rope bridge (piece id `hanging_bridge`: `rope` is an interactive-prop word in `siteProps.test.ts`), the Drowned Galleon a gangway, the Lost Oasis a fallen column over sifting sand, Hrimfell an ice bridge, Cairnmoor a log walk over the bog (id `log_walk`: `trackway` holds `rack`), the Star Vaults a star span, the Tusk Barrens a mammoth-tusk bridge, the Windworks a catwalk, Castle Nocturne a gallery runner (carpet) down a one-cell gallery. Each boss's opening line now meets the party on the span; a look line stands on a pit cell beside the near floor. Chests, bands, encounter tables and chances unchanged | User playtest round 4, 2026-12-11 |
+| CS-L162 | Playtest fix 4, the six bosses entered from 2-3 cells (cs03, cs05, cs10, cs14, cs15, cs17): their approach was already one cell wide but the trigger stood where the neck opened into the hall. Each trigger moved one cell into the neck (Smugglers' Cove onto its bridge, the Royal Barrow up one row, the Undercroft, the Ember Shrine one east, the Frost Shrine one north, the Roc's Eyrie); no layout or art change. The other 13 sites passed S7 as built and were checked by eye, unchanged | User playtest round 4, 2026-12-11 |
+| CS-L163 | Playtest fix 4, fix round 1 (the coordinator's review of the nine new crossings): "too short to read as an approach" and "the pits are hard rectangles pasted into the floor" (rules 23, 34). Every span is now 8 cells (its north and south anchors on the floor and six middles over the pit: A, B, A, B, A, B), the boss's trigger partway along it (four cells in from the near anchor, three from the far one); where the map was too tight the lower room moved down (the Lagoon +2 rows with the map 30 -> 32 high, Cairnmoor and the Star Vaults +1, the Tusk Barrens, the Lost Oasis, Hrimfell and Castle Nocturne +2, the Galleon's treasure hold +4) and its stair, props, chests, looks and arrival with it. `site_span.pit(f, x, y0, y1, left, right, kind=, seed=, keep=)` makes the pit a ragged hollow: each side widens to a seeded row and narrows again (0 or 1 cell a row, held at most 2 rows), each rim bites 2-4 cells into the room beyond where the floor behind is two rows deep, `keep` (the stair and its face, props) is never taken; every column's pit rows are one run and the wall left over (at the far rim) or under it (over the next room's floor) is 0 rows or a wall top and its 2-row face, so no loose face or stub is left. Water pits (the Lagoon's pool, the Oasis's sand, Cairnmoor's bog, the Tusk Barrens' melt) are the place's `≈`: shore blending (`edge_blend`) and shimmer as before. Chests, bands, tables and chances unchanged; `tests/data/bossSpans.test.ts` | Coordinator review, 2026-12-11 |
+| CS-L164 | Fix round 1, the void pits: the Star Vaults' well of stars, the Windworks' open sky, the Galleon's broken well into the bilge, Hrimfell's frozen chasm and the drop under Castle Nocturne's rose gallery are `x` cells over the map's own depth layers (tools/depth_bake.py: the ragged rock lip and the cliff face under the north rim, as the Deepmine B2 / B4). `span` sets the void after the faces and closes it over whole face runs (a face is void through both its rows or neither). The layers `assets/sprites/depth/<site>_{far,mid}.png` are composed by `gen/r4b_depth_art.py` from the user's ChatGPT pieces (jobs `r4depth-sky`, `-hold`, `-castle`, 18 pieces): the far layer the place's own pit texture (stars, clouds, the sea, ice, the moat) darkened into the site's haze with the pieces at half size, the mid layer the pieces at full size | Coordinator review, 2026-12-11 |
+| CS-L165 | Fix round 1, the bridge art "must read at the ends": all nine columns redrawn (`r4boss-water-fix1`, `r4boss-wind-fix1`, replacing the first drafts' columns): posts, stakes or pillars on the floor at both ends with the ropes or rails tied to them and an end cap where the crossing meets the floor, rails or hand ropes along both sides of every middle, a bold dark outline down both long sides. The Lagoon's is a hanging rope bridge (coral-crusted posts, kelp hand ropes with tie-cords, planks across); Hrimfell's ice bridge has a near-black navy edge and a shadow band | Coordinator review, 2026-12-11 |
+| CS-L166 | Fix round 1, Castle Nocturne: the carpet runner in a 1-cell slot in a wall is now a balcony walk, 8 cells over the drop below the rose gallery (a void pit 7-9 cells wide), the piece `gallery_runner` a crimson runner on a stone walkway between balustrades, newel posts with candle lanterns at the ends | Coordinator review, 2026-12-11 |
+| CS-L170 | Playtest fix 4 2026-12-11, the Basilisk Mire: "the stairs are positioned backwards - you enter from the top". The temple's stair art is a door in its roof with the steps in front of it, so the transition now sits on the steps' foot and the party arrives from the south, climbing them (`earth/mire.py`). Every other site's stairs were checked against their art: none other was entered from the wrong side | User playtest 2026-12-11 (rule 39) |
+| CS-L171 | Playtest fix 4, the Sunken Temple: "the laser starts in front of it and moves to the side, rather than coming out of the eyes". The hall's wardens are profile statues at its two ends; while the gaze is open a root patch draws the warden with a glare fan from its eye's front pixel (`cs3_warden_<e|w>_gaze`), and the lane's first cell carries the fan's continuation (`cs3_gaze_fan_<e|w>`), both made in code from the warden art (`gen/cs3_art_make.gaze_fans`), so the beam runs straight from the eyes along the damage cells. Measured in the browser (scenario `cs_11_hall`): the beam's first changed pixel is at the eye's front pixel's column and its rows centre on the eye row | User playtest 2026-12-11 (rules 26, 39) |
+| CS-L172 | Playtest fix 4, the Undercroft: "you should get a message if you attempt to walk into the plague mist". New, general: a map's `refusals: [{rects, text, unlessFlag?}]` says its text once per press when the hero walks into a blocked cell it covers (shared with the gate refusal's once-per-press key); the cells keep blocking by their own terrain. First use: every plague mist bank (until its font is cleansed) | User playtest 2026-12-11 (rule 38) |
+| CS-L173 | Playtest fix 4, the Frost Shrine: "it is way too close to the ice cavern". Supersedes CS-L65's placement. The door moved to the Frost Shore's east lobe (icon (243, 117), door (245, 118)), 37 steps from the Ice Cavern and 40 from Lufenia; a pinned meltwater stream `R-frost` (x 238, y 114-121) cuts the lobe off on foot, so the shrine stays canoe country (band B5: by ship to the shore, then the canoe over the stream, 42 steps from the dock). A cold hint makes its snowfield. Crescent's clue now says "the Frost Shore's east end, over a meltwater stream". The world was recompiled (18 cells changed) | User playtest 2026-12-11 |
+| CS-L174 | Playtest fix 4, the Frost Shrine B2: "the first sliding puzzle is far too easy - just walk to the edge and slide up". The cross field is redrawn: two snow islands, the chest on one, and a fence of posts over the snow that stops the edge run. The fewest slides from the foot to the far side went from 1 to 5 (the chest 3); the second field (4) is unchanged. No stuck states (`npm run sites` cs15). Test: `fewestSlides` in `tests/sites/cs15_frost.test.ts` | User playtest 2026-12-11 |
+| CS-L175 | Playtest fix 4, the Shadow Glen: "After you beat mistfang, you can't actually go into any of the houses". Once `CS13_BOSS` is set the village is freed: each of the four houses gets a gate on its door (its shut line before) and a transition into its room, and a patch pair draws it open (the user's `glen_house_<a|b>_open` art). The rooms are a new quiet map, `fir-shadow-glen-homes` (80x11, four rooms 20 cells apart so the view never shows a neighbour, each reached only by its own door): the elder by his irori hearth, a mother and her girl (the lost sandal), the guild's armourer with the map's one chest (a B5 draw from the band's pool), a grandmother and boy behind clawed shutters. New place type `glen_home` (the user's cedar, tatami, plaster and rafter set, job `r4-tex-glenhome`) and 12 interior props (job `r4-glen-interior`). The boss flag gates the doors, so S4 and S6 hold; cs13 9 chests | User playtest 2026-12-11 |
 
 ### Site quality checklist (user playtest 2026-12-05)
 
@@ -1273,6 +1296,395 @@ the sweep's sheets `~/temp/ff-game/fix1209/edges/`.
   `fix1209-undercroft`, `fix1209-mire`, `fix1209-fire`, `fix1209-fire-fix1`.
 - **Gates.** Every touched layout script re-runs byte for byte, and so do the 66 site maps and Melmond, recompiled. `world.py`: OK (`sites` 23 sites, 20 world doors, 31 icons, no component split). The world compile, `--check-determinism --changed overworld` (a full check: the compiler digest changed) and `mode7_atlas.py --check-determinism` all pass. `npm run build`: OK. `npm run test:fast` (2 workers): 629 files, 16,826 tests passed in 487 s. `npm run quest -- --strict`: OK. `--strict --mutate`: OK (132 jobs on 6 workers, 1845 s, a cache miss whose result is now stored as ebcacb769227). `npm run sites`: 23 sites, 0 failing. `npm run sites:walk -- --only cs09,cs10,cs11,cs12,cs13,cs28` (port 5199): 6 sites, 0 failing. `sites:pairs --missing`: 238 flag-driven props, 0 missing. `npm run travel`: 80 rows in window. `grind-fit --check`: OK. `gen/selftest.py`: ALL PASSED. `cs3_art_cut.py --check` and `cs4_art_cut.py --check`: OK.
 
+### Playtest fix 2 (branches `cs-fix-1210a`, `cs-fix-1210b`, 2026-12-10)
+
+The user's playtest of 2026-12-10, on two branches cut from int-cs7 (5bcafec6) and integrated as `int-fix1210`.
+Decisions CS-L143..CS-L150 (CS-L143..CS-L148 on `cs-fix-1210a`, CS-L149, CS-L150 on `cs-fix-1210b`). Crops, strips
+and renders: `~/temp/ff-game/fix1210/`.
+
+#### The Millrace and the Undercroft (branch `cs-fix-1210a`)
+
+The Millrace (cs28) and the Undercroft (cs10), five items, plus a sixth that the coordinator passed on.
+
+- **Millrace side steps (CS-L148).** New side-view art for the east-west steps, from the render `fix1210-millrace-steps`,
+  with its own floor cut away so the cell has no square edge. Used on B1 (2), B2 (4) and B3 (2). No other site turns
+  a stair or ladder on its side.
+- **Flooded chests (CS-L143, rule 32).** Every chest or NPC on a flood-toggled patch is hidden while its cell is under
+  water, by a build rule over every site map. Only the Millrace B2 barge chest was affected.
+- **B2 both pools high (CS-L147).** Lock B is found HIGH like C: both gates pour on arrival, both pontoons float, and
+  draining B (the barge, its chest and the culvert to C's ledge) and then C (the spillway) is still the way on. S6
+  holds. The sunken barge is under the water as found and bared (and solid) once B is drained.
+- **Melmond hatch (CS-L144).** Each ruin's hatch rim is the ruins' rose stone, from the render `fix1210-melmond-hatch`.
+- **Undercroft drains (CS-L145, CS-L146).** The T and the drains are built from the straights' own px (same width,
+  same water). The drains lie under the mist banks and show only when the clean water arrives.
+- **Flowing water (CS-L146).** The new patch option `flow`: the clean water runs from the font down the whole channel
+  over 2.4 s with a soft leading edge, and the mist parts as it arrives. Browser frame strip:
+  `fix1210/flow_strip_font2.png`. Scenarios `cs_10_flow` (Undercroft B2 by font 2) and `cs_28_flooded` (Millrace B2
+  as found).
+- **Walkthrough.** On the first run, `sites:walk` failed on cs10. It compares the screen 400 ms after a flag is set,
+  while the water is still running down the channel. The walker (`scripts/sitesWalkState.ts`) now also waits for the
+  longest `flow` of the flag's patches plus `FLOW_EDGE_MS` first.
+- **Drive jobs** (self-approved): `fix1210-millrace-steps` and `fix1210-melmond-hatch`.
+- **Compiler changes.** `build_hooks.passthrough` copies `flow` and `bake_patches` reads `bake_with`, so the compiler
+  closure's digest changes: the world map's compiled digest is stale until the integrator recompiles the world
+  (this branch does not touch the world map).
+
+#### The Duergar Deepmine (branch `cs-fix-1210b`)
+
+The Duergar Deepmine (cs09), two items; decisions CS-L149, CS-L150. Before / after: `~/temp/ff-game/fix1210/` (`before_world_door.png`, `after_world_door.png`, `before_b2.png`,
+`after_b2_compose.png` (the compiled map over its layers), `after_b2_gap.png` (the field, from the east rim),
+`after_b2_ride_strip.png` (eight frames of the trestle ride, 0.7 s apart)).
+
+- **World door (CS-L149).** "The mine entrance is now in the middle of forest ... It should be in the mountainside and
+  you can walk up to it, similar to the millrace entry." The forest tongue the mouth stood in is a rock spur of the
+  Duergar range; the mouth is set in its south face over a grass apron. Cells, spot, band, the boarding patch pair and
+  the approach rules unchanged; the icon kept at its size.
+- **B2 (CS-L150).** "Expand B2 significantly ... multiple turns of not just the rail cars but the entire dungeon space
+  ... see distant background mining items, deep in the mine below us." 52x42 -> 70x46; the Gap winds through six bends
+  round rock fins from the west galleries to new east galleries, both trestles (97 / 96 cells, 89 each over the void)
+  winding with it. The void is see-through: depth layers under the map with parallax (factors 0.4 and 0.65; a
+  data-driven map option, pure maths in `depthMath.ts`, tested), showing the old deep workings far below. The ride is
+  scenery: same chests, gates, solver result, chance and cart rules.
+- **Decisions.** The trestles over the void are deckless (the rail pieces with oak stringers, real curves) so the deep
+  shows between the sleepers; the props over the void need `on_void`, refused on a map without depth. The layers are
+  two 512 px tiles (power of two, so they repeat under WebGL1), the far one opaque, the mid one binary alpha. The cliff
+  face under a north rim is the map's own ceiling rock darkened and dithered out; the rims are ragged at px scale by a
+  smooth deterministic lip (no randomness in the compiler). `duergar_range`'s cut grew 7 -> 8 (logged, not a pin).
+- **Drive jobs** (first drafts, self-approved): `fix1210-deepmine-depths-a` (scaffold tower, winch headframe, gallery
+  ledge, tunnel portal, derrick, work platform), `fix1210-deepmine-depths-b` (rope bridge, ore train, ladder flight,
+  spoil heap, miners' shack, lantern post, lantern beam).
+- **Gates.** `world.py` every line OK; the overworld compiled under its lock (7 min); `build_map.py --check-determinism
+  --changed overworld` deterministic (it fell back to the full check: the compiler digest changed);
+  `mode7_atlas.py --check-determinism overworld` deterministic; every layout re-run leaves `git diff --exit-code assets
+  assets-src/maps` clean (the 11 EARTH site maps and Melmond recompiled byte for byte, B2 new);
+  `--check-determinism ert-deepmine-b2` deterministic; `npm run build` OK; `npm run test:fast` (2 workers) 638 files,
+  17,670 tests, all pass; `npm run quest -- --strict` OK (907,856 states); `npm run travel` 80 rows in window;
+  `npm run sites` 28 sites, 0 failing (cs09 20,864 states); `npm run sites:walk -- --only cs09` OK (222 steps to the
+  boss, save / load, 164 steps out, EXIT). Not run (the integrator's): `--mutate`, `--from-reset`, `test:full`.
+
+#### int-fix1210 result (integration batch, 2026-12-10)
+
+- Cut as `int-fix1210` from `mainline` 3a9d3023 (int-cs7 5bcafec6 plus msr-fix2's monster art), then `cs-fix-1210a`
+  (52b95f97) and `cs-fix-1210b` (8c34b1d6) merged in that order. `cs-fix-1210a` merged clean; `cs-fix-1210b` had 6
+  conflicts, all resolved by keeping both sides. `mainline` is not fast-forwarded: the user tries this branch first.
+  - `gen/cs3_art_cut.py`: 1210a's own hatch renders (`HATCH_OWN`) and side-step renders (`slipway_steps_e` / `_w` out
+    of `MADE`, `steps_ew` no longer called) with 1210b's open trestles (`MK.trestles`, the six `trestle_open_*` in
+    `MADE`). The sheet `approved/town/cs3_sites.{png,json}` was not hand-merged: it was re-cut by `cs3_art_cut.py`
+    (`--check` and `--selftest` OK; every piece of both branches on it).
+  - `src/rendering/BakedMapRenderer.ts`: both imports (`patchFlow`, `DepthLayers`).
+  - This plan and AGENTS.md: both branches had numbered their decisions from CS-L143. 1210a keeps CS-L143..CS-L148,
+    and 1210b's CS-L143 / CS-L144 are CS-L149 / CS-L150 everywhere (table, this section, code comments, the debug
+    scenario name, tests). The two "Playtest fix 2" sections and AGENTS.md bullets are one each.
+- Regenerated: `world.py` all OK (`sites: OK (28 sites, 27 world doors, 43 icons; no component split)`, land 33,113,
+  `duergar_range` cut 8). All 114 layout scripts re-run with the sources unchanged. Every map recompiled (18 min 10 s,
+  peak 10.9 GB). Only the world's `build.compiler` digest moved (76355e18 -> 6c2af625, from 1210a's `flow` and
+  `bake_with` in the compiler closure). Its chunks, the Mode 7 atlas and every other compiled map are byte-identical
+  to the branches'.
+- Gates (on `int-fix1210`):
+  - `build_map.py --check-determinism --changed --base 5bcafec6 overworld`: deterministic (it fell back to the full
+    check because the compiler digest differs; 731 s). `mode7_atlas.py --check-determinism overworld`: deterministic
+    (9 s). Re-running `world.py` and the layouts leaves `git diff --exit-code assets assets-src/maps` clean.
+  - `npm run build`: OK. `npm run test:fast` (4 workers): 640 files, 17,770 tests passed (327 s).
+  - `npm run quest -- --strict --mutate --jobs 6`: OK. 907,856 states, 71 gate rows and 129 elements, 132 jobs on 6
+    workers, wall 1668 s, cache stored 3b88ca510d65 (1853 s in all). `--strict --only c --from-reset`: OK. 195 reset
+    states, 6,723,074 states searched (1065 s).
+  - `npm run test:full` (2 workers): 642 files, 17,802 passed and 2 skipped, a cache hit on 3b88ca510d65 (audit
+    177 s), 557 s, exit 0.
+  - `npm run sites`: 28 sites, 0 failing (cs09 20,864, cs10 4,513, cs28 13,847 states). `npm run travel`: 80 rows,
+    80 in window.
+  - `npm run sites:walk -- --only cs09,cs10,cs28 --port 5203`: 3 sites, 0 failing (cs09 222 steps to the boss and
+    164 out; cs10 124 / 103; cs28 143 / 99).
+
+### Playtest fix 3 (branch `cs-fix-1210c`, 2026-12-10)
+
+Two more items from the user's playtest on `int-fix1210`, on a branch cut from it (bdcf07f3) and fast-forwarded into it.
+Decisions CS-L151, CS-L152. Crops, strips and screenshots: `~/temp/ff-game/fix1210/round3/`.
+
+- **Patch-bound chests change with their water (CS-L151).** A lever's chest (the Millrace B2 barge chest on lock B's
+  bed) now appears or leaves when the lever acts, under its dialog, and fades with the patch at its cell, instead of
+  popping in once the text box closed. Browser frame strip: `round3/millrace_barge_strip.png` (scenario `cs_28_gauge`,
+  facing lock B's capstan: the basin drains over 500 ms and the chest fades in with it, alpha 0.02 / 0.23 / 0.43 /
+  0.63 / 0.83 / 1 at 0-500 ms, the dialog open throughout). Test `tests/scenes/exploration/npcPatchFade.test.ts`.
+- **The Deepmine B4 Rift (CS-L152).** The Heart is across a chasm over the deep works, reached on foot over the open
+  trestle. Before / after: `round3/before_b4_heart.png`, `round3/after_b4_compiled.png` (the compiled map, the void
+  clear), `round3/b4_rift_walk.png` (the walk over the trestle in the field, six frames), `round3/b4_rift_on_trestle.png`.
+  Scenarios `cs_09_rift` (the diggings by the trestle's foot) and `cs_09_boss` (now on the trestle below the landing).
+  Test `tests/data/deepmineRift.test.ts` (depth valid, the void clear, only the trestle walkable over the Rift, the
+  Heart's chest reached only over it and past the Delver).
+- **Gates.** `npm run build` OK; `npm run test:fast` (2 workers) 642 files, 17,784 tests, all pass (604 s);
+  `npm run quest -- --strict` OK (907,856 states); `npm run travel` 80 rows in window; `npm run sites` 28 sites,
+  0 failing (cs09 20,908 states, cs28 13,847); `npm run sites:walk -- --only cs09,cs28 --port 5204` OK (cs09 234 steps
+  to the boss, save / load on the Delver's landing (23, 11), 175 out, EXIT; cs28 143 / 99); the four Deepmine layouts
+  re-run and recompiled leave `git diff --exit-code assets assets-src/maps` clean (B1-B3 byte-identical);
+  `--check-determinism ert-deepmine-b4` deterministic. The compiler closure is unchanged (only layout scripts and the
+  runtime moved), so the world is not recompiled. Because this lands on an integrated batch: `npm run quest -- --strict --mutate --jobs 6`
+  OK (the fingerprint moved with the B4 map: a miss, 132 jobs on 6 workers, wall 1959 s, cache stored cc88df0674da);
+  `npm run test:full` (2 workers) 644 files, 17,816 passed and 2 skipped, a cache hit on cc88df0674da (audit 186 s),
+  560 s, exit 0.
+
+### Playtest fix 4 (round 4, batch `int-r4`, 2026-12-11)
+
+The user's round-4 playtest of `int-fix1210`, fixed on four branches cut from it (165d7bd1) in parallel and merged on
+`int-r4` (cut from `mainline` c105c22c): `cs-r4-boss` (S7 and the boss approaches), `cs-r4-small` (the Mire, refusals,
+the Frost Shrine, the Shadow Glen's homes), `cs-r4-mech` (the Stormspire, the Eyrie, the Hermit, the Oasis, the
+whiteout) and `ice-cavern` (the Ice Cavern rework and `layouts/classic/`). Decisions in disjoint blocks: CS-L160..CS-L166,
+CS-L170..CS-L175 (both in the decisions table above), CS-L180..CS-L184 and CS-L190..CS-L199 (in their subsections).
+Each subsection records its branch's own gates; the batch's are in "int-r4 result" at the end.
+
+#### cs-r4-boss: the boss approaches (CS-L160..CS-L166)
+From the user's round-4 playtest on `int-fix1210` (branch `cs-r4-boss`, cut from 165d7bd1). Decisions CS-L160..CS-L166
+(CS-L163..166: fix round 1, below).
+Previews and screenshots: `~/temp/ff-game/r4/cs-r4-boss/`.
+
+- **S7 (CS-L160).** A new solver check: a site boss can never be walked past, and it waits on a single-file approach.
+  RED fixtures in `tests/sites/siteBoss.test.ts` (a 2-wide hall, a neck whose approach cell stands in the open room, a
+  side pocket). First run over the 28 sites: 15 failures.
+- **Spans (CS-L161)** for the nine bypassed bosses, **trigger moves (CS-L162)** for the six others:
+
+| Site | Failed before | New approach | Art piece |
+|------|---------------|--------------|-----------|
+| cs03 Smugglers' Cove | y (3 cells) | trigger on the cove's bridge | none (existing bridge) |
+| cs05 Royal Barrow | y (2 cells) | trigger one row up the neck | none |
+| cs10 Melmond Undercroft | y (2 cells) | trigger one cell into the neck | none |
+| cs14 Ember Shrine | y (2 cells) | trigger one cell east into the neck | none |
+| cs15 Frost Shrine | y (2 cells) | trigger one cell north into the neck | none |
+| cs17 Roc's Eyrie | y (2 cells) | trigger one cell into the ledge | none |
+| cs19 Drowned Galleon | y (bypassed) | gangway over the flooded hold | `r4b_gangway` |
+| cs20 Lost Oasis | y (bypassed) | fallen column over sifting sand | `r4b_fallen_column` |
+| cs21 Hidden Lagoon | y (bypassed) | hanging rope bridge over the pearl pool | `r4b_hanging_bridge` |
+| cs22 Cairnmoor | y (bypassed) | log walk over the bog | `r4b_log_walk` |
+| cs23 Windworks | y (bypassed) | catwalk over the open shaft | `r4b_catwalk` |
+| cs24 Star Vaults | y (bypassed) | star span over the void | `r4b_star_span` |
+| cs25 Castle Nocturne | y (bypassed) | balcony walk over the drop below the rose gallery | `r4b_gallery_runner` |
+| cs26 Hrimfell | y (bypassed) | ice bridge over the crevasse | `r4b_ice_bridge` |
+| cs27 Tusk Barrens | y (bypassed) | tusk bridge over the melt | `r4b_tusk_bridge` |
+
+  The other 13 sites (cs01, 02, 04, 06, 07, 08, 09, 11, 12, 13, 16, 18 (no boss), 28) passed and are unchanged.
+- **Art.** One pack of two ChatGPT jobs (`r4boss-water`, `r4boss-wind`; pack `~/temp/ff-game/r4/cs-r4-boss/pack`), both
+  first drafts self-approved: each crossing one continuous column, cut whole by `gen/r4b_art_cut.py` into its north
+  end, two repeating middles and its south end (36 cells); every repeat seam steps less than its column's own
+  row-to-row mean (e.g. the rope bridge 16.5 against 48.6, the tusk bridge 24.1 against 35.4). Sheet at 3x:
+  `r4b_sheet_x3.png`; the nine approaches compiled: `after/contact.png`; the 13 passing sites: `passing/contact.png`.
+- **Gates.** `npm run build` OK; `npm run test:fast` 643 files, 17,796 tests passed; `npm run sites` 28 sites, 0
+  failing (S7 included); `npm run travel` 80 rows, 80 in window; `build_map.py --check-determinism` on all 15 maps OK;
+  the 15 layouts re-run leave `assets` and `assets-src/maps` clean; `npm run sites:walk` on the 15 sites, 0 failing
+  (screens `walk/<site>/`); `r4b_art_cut.py --check` / `--selftest` OK. The world is untouched (no world source, the
+  compiler closure unchanged). The 15 `cs_<nn>_boss` scenarios now start two cells before the trigger.
+- **Files outside this branch's scope**, each a minimal local edit: `water/oasis_ruin.py` `vault()` and
+  `water/hrimfell_hold.py` `barrow()` (cs-r4-mech's sites), `ordeal/eyrie_b2.py` `BOSS` (cs-r4-mech),
+  `earth/undercroft_b2.py` `BOSS` and `fire/frost_b2.py`'s boss line (cs-r4-small).
+- **Fix round 1 (CS-L163..CS-L166, the coordinator's review).** All nine crossings are 8-cell spans (north anchor,
+  six middles, south anchor) with the boss four cells in; the pits are ragged (`site_span.pit`); the five void pits
+  (Star Vaults, Windworks, Galleon hold, Hrimfell, Castle Nocturne) fall away over depth layers
+  (`gen/r4b_depth_art.py`, jobs `r4depth-sky`, `-hold`, `-castle`); the four water pits keep the place's shore blend
+  and shimmer. Art: `r4boss-water-fix1`, `r4boss-wind-fix1` (every column redrawn: posts and end caps, rails or hand
+  ropes, bold edges; the Lagoon's a hanging rope bridge), self-approved, seams under each column's mean (the rope
+  bridge 15.3 against 49.1). The `cs_<nn>_boss` scenarios of the nine start two cells before the new triggers.
+  Screens `walk2/<site>/`, contact sheet `after2/contact.png`.
+  Gates: `npm run build` OK; `npm run test:fast` 644 files, 17,826 tests passed; touched tests (`bossSpans`, `siteBoss`, `siteProps`,
+  `siteCraft`, `siteCraft2`, `siteEdges`, `deepmineDepth`) pass; `npm run sites` 28 sites, 0 failing; `npm run travel`
+  80 / 80 in window; `--check-determinism` on the nine maps OK; the nine layouts re-run leave `assets` and
+  `assets-src/maps` clean; `npm run sites:walk` on cs19-cs27, 0 failing (cs27's boss fight once ran past the walk's
+  timeout with a weak party and passed on the re-run). Outside scope again only `oasis_ruin.py` `vault()` and
+  `hrimfell_hold.py` `barrow()` (cs-r4-mech), now with their rooms moved down two rows.
+
+#### cs-r4-small: six small fixes (CS-L170..CS-L175)
+Six items from the user's round-4 playtest, on `cs-r4-small` cut from `int-fix1210` (165d7bd1). Decisions
+CS-L170..CS-L175. Review images: `~/temp/ff-game/r4/cs-r4-small/`.
+
+- **The Mire's temple stair (CS-L170).** It is now entered on its steps from the south. Before / after:
+  `1_mire_stair_before.png`, `1_mire_stair_after.png`. Every other site's stairs were checked against their art.
+- **The wardens' gaze (CS-L171).** The glare comes out of the eyes and runs straight down the damage cells. The browser
+  check used scenario `cs_11_hall`, both wardens. West warden: the eye's front pixel is at screen x 453-477, y 296;
+  the first changed pixel is at x 444; the beam's rows centre on y 294.5. Images: `2_temple_gaze_open.png`, `_shut.png`,
+  `_warn.png`, `2_temple_gaze_strip.png` (six frames), `2_temple_gaze_east_open.png`.
+- **Refusals (CS-L172).** A new general map option, `refusals`. Walking into a plague mist bank says why, once per
+  press, until its font is cleansed. Test `tests/scenes/blockedRefusal.test.ts`.
+- **The Frost Shrine's door (CS-L173).** The door is now on the Frost Shore's east lobe, beyond the meltwater stream
+  `R-frost`. It is 37 steps from the Ice Cavern; it was in the Rime Hollow beside it. It is still canoe country: by
+  canoe it is 42 steps from the dock, and on foot it cannot be reached. Image `5_frost_door_after.png`. The world was
+  recompiled, which changed 18 cells and the compiler closure (the `refusals` passthrough).
+  `--check-determinism --changed --base 165d7bd1 overworld` fell back to the full check: deterministic.
+  `mode7_atlas.py --check-determinism overworld` passed. Every `world.py` line is OK, `sites` included.
+- **The Frost Shrine B2 (CS-L174).** The cross field now takes 5 slides; it took 1. Image `6_frost_b2_cross_after.png`.
+- **The Shadow Glen's homes (CS-L175).** Once `CS13_BOSS` is set, the four houses open onto `fir-shadow-glen-homes`.
+  Images: `4_glen_before.png`, `4_glen_after.png` (the house patches unset and set), `4_glen_homes.png` (the
+  compiled rooms) and `4_glen_cut_pieces.png`. The art came from three Drive jobs, each first draft self-approved:
+  - `r4-glen-houses`: the open houses;
+  - `r4-glen-interior`: 12 props;
+  - `r4-tex-glenhome`: the `glen_home` texture set.
+
+  Scenario `cs_13_homes` starts before the elder's open door.
+  The homes map is listed before the glen in `sites.yaml`, so the glen's boss chest stays the site's last
+  (the treasure rule).
+- **Gates.** `npm run build` OK. `npm run test:fast` (2 workers): 643 files, 17,833 tests, 665 s. That run had 7 failures,
+  all fixed and re-run green:
+  - the T6 looted-chest line for the armourer;
+  - the 250-line ceilings of `src/types/sites.ts` and `site_floor.py` (the refusal helper moved to
+    `sites/site_refusals.py`);
+  - a drawn way out for the homes' doorways (the genkan step);
+  - the siteScope map count, 87;
+  - the CS-4 texture place list.
+
+  Other gates:
+  - `npm run quest -- --strict`: OK (922,118 states).
+  - `npm run travel`: 80 rows, all in window.
+  - `npm run sites`: 28 sites, 0 failing (cs10 4,513 states, cs11 1,584, cs13 2,712, cs15 1,098).
+  - `npm run sites:walk -- --port 5207`: OK for all four sites.
+    - cs10: 124 steps to the boss, 103 out.
+    - cs11: 174 to the boss, 176 out.
+    - cs13: 80 to the boss, 41 out.
+    - cs15: 75 to the boss, 81 out.
+
+    The first cs15 run was cut short when I edited a `src/` file mid-walk (Vite reloaded the page); a clean re-run
+    passed. A browser check of `cs_13_homes` walked from the glen through the elder's open door into his room:
+    `4_homes_a_glen_door.png`, `4_homes_b_elder_room.png`.
+  - Every changed layout re-run, and the 14 maps that use cs4 art recompiled (the overworld included), leave
+    `git diff --exit-code assets assets-src/maps` clean.
+  - `--check-determinism`: deterministic for every changed map.
+  - `cs2_tex_cut.py --pack cs4 --check`: OK.
+
+#### cs-r4-mech: ORDEAL and WATER mechanics (CS-L180..CS-L184)
+Five items from the user's round-4 playtest (ORDEAL and WATER mechanics), on `cs-r4-mech` cut from `int-fix1210`
+(165d7bd1), in parallel with `cs-r4-boss`, `cs-r4-small` and `ice-cavern`. Decisions CS-L180..CS-L184. Screenshots
+and frame strips: `~/temp/ff-game/r4/cs-r4-mech/`.
+
+- **CS-L180, the Stormspire's wind is a drift drawn in motion.** The user: "we really need something that is animated
+  and captures wind motion, not just static stripe sprites", and the 5-6 cell shove that ended and let the party walk
+  on (rule 41). Every gust now drifts the party 1 cell (`cells` 1 on all four floors, at most `MAX_GUST_CELLS` 2) as a
+  `drift` ride (PlayerController speed 1.4): a step with the wind goes two cells, across it drifts on the slant, and
+  against it is blown straight back onto the cell it left, so a gust out of a passage stays a gate the solver sees (S6)
+  until its wheel shuts the louvre. The wind is animated over every blowing cell
+  (`src/scenes/exploration/wind/windMotion.ts`, pure: streaks with 2-px bright heads racing 6 art px a frame downwind,
+  growing and thinning over a 16-frame life, a solid then dithered tail, spray motes bobbing across it; tiles along
+  and across the wind; 16 frames x 45 ms; 15-bit, binary alpha; `WindStreaks.ts` draws it, shown while the gust blows
+  on the live flags, so a wheel stills it at once). The static streak decals and their patch pairs are gone. Judgement
+  call: after the first browser look the streaks were too faint (1 px), so they were thickened to 2-px heads, longer
+  tails and four streaks a cell. Strips: `wind_strip.png` (four frames 90 ms apart), `wind_after.png` (three steps
+  into the wind leave the party one cell on). Test `tests/scenes/exploration/wind.test.ts`, `tests/systems/forcedPath.test.ts`.
+- **CS-L181, the Eyrie's crack is forced.** The old cracks could be walked round. B1's chasm now has one way on: a
+  2-cell rotten bridge (33, 12)-(33, 13) whose north cell is a crack with `once: true` (new M9 options `once`,
+  `brokenFlag`, `text`; `fieldRulesWind.crackStep` takes the flag reader and returns `setFlags` and `shake`): the first
+  step gives way, sets `CS17_BRIDGE_BROKEN` (a saved display flag: the hole's patch `nest_split`, walkable, so a later
+  step drops again with `CRACK_HOLE_TEXT`), shakes the camera 450 ms, says its line and drops the party once the line
+  is read (`FieldSitesDeps.sayThen`). The fall lands in B2's roost; its only way out is the root ladder in Old Talon's
+  den (4, 2), up to B1's ledge, past the boss. The west bridge and the old island route are gone (the island stays a
+  visible lure, `unreachable_ok`); a warning post stands at the bridge foot; the druid's note, the roostmaster's and the
+  flier's lines in `cardia_people.py` and the sites.yaml clue say there is no way up but past the wyvern king; the
+  clutch chest moved down to the den (5, 7). cs27's thin ice (plain cracks) is unchanged. Minimal edits in cs-r4-boss's
+  scope: B2's den is the boss room's antechamber (the ladder and the chest only) and `cardia_people.py` (two lines).
+  Screenshots `eyrie_0_bridge_foot.png`, `eyrie_2_break_0..3.png` (the shake and the line), `eyrie_3_roost.png`.
+  Tests `tests/systems/crackStep.test.ts` (the once cases), `tests/sites/cs17_eyrie.test.ts`.
+- **CS-L182, the Hermit's Hut has a point, and stays quiet.** The user: "what is the point of the hermit's hut?".
+  Decision: no fight and no boss (a rest stop in a band of hard sites), but a trial, lore and a reward. Oddo's hatch in
+  the hut (8, 6) is a `once` lever (`CS18_HATCH`) that opens a trapdoor to a new map, `ord-hermit-cellar` (16x14, place
+  `cellar`): five stones carved with the signs of his road from the Shadow Glen (moon, dragon, feather, storm, fish),
+  set in a ring round a sealed hatch. His journal on the desk tells the road in order; walked in that order they light
+  one by one (M3 sequence `cs18_trial`, `stepFlags` `CS18_STONE_0..4`; a wrong stone puts them out) and the last opens
+  the box (a boss-tier chest, the mythril shield, `showIf: CS18_TRIAL`). The journal's lines are the band's hints
+  (the Eyrie's rotten bridge, the Stormspire's wheels). The hut's old chest is gone. Engine: the site solver now
+  honours a chest's `showIf` / `hideIf` (`siteGraph.mark`), so S1 needs the trial. Art: Drive job `r4mech-hermit-trial`
+  (the five stones off / lit, the hatch shut / open, the journal desk), self-approved, recorded by `cs5_art_cut.py
+  --add` (the cs5 sheet repacked; the old pieces' pixels unchanged). Screenshots `hermit_hut.png`, `hermit_cellar.png`,
+  `hermit_0_cellar.png`, `hermit_pieces.png`. Test `tests/sites/cs18_hermit.test.ts`; preview `cs_18_cellar`.
+- **CS-L183, the Lost Oasis is dark under the sand.** B1, B2 and the vault are `dark: {all: true}` (radius 2 unlit).
+  B2 (11, 2) and the vault's stair foot (17, 18, outside the boss room: a minimal edit in cs-r4-boss's map) have sun
+  shutters (the cs6 `sun_shutter` pair, levers `CS20_SHUTTER_B2` / `CS20_SHUTTER_VAULT`) that widen the light to 5,
+  each with a hint look beside it; both are S4 `shortcuts` in sites.yaml (optional). Judgement call: the surface court
+  stays lit, being open sky. Screenshots `oasis_0_dark.png`, `oasis_1_pull.png`, `oasis_2_lit.png`,
+  `oasis_b2_shutter.png`, `oasis_vault_shutter.png`. Test `tests/sites/cs20_oasis.test.ts`; preview `cs_20_tomb_dark`.
+- **CS-L184, the whiteout transition (rule 43).** A transition's `effect: whiteout` (types and validator; beside `door`
+  and the default fade): `FieldTransition` plays `whiteout.play('out')` (snow blows up the screen and thickens to white,
+  `src/scenes/exploration/whiteout/whiteoutMotion.ts`, pure: 40 frames x 16 ms, 220 flakes, 15-bit, a white wash
+  rising with t), loads the map under the white, then `play('in')` (the same frames reversed) at the new place; a host
+  without the view falls back to the fade. Every drift of Hrimfell's approach uses it; its world exit does not.
+  Strip `whiteout_strip.png` (16 frames 110 ms apart, from the first drift to field F1). Test
+  `tests/scenes/exploration/whiteout.test.ts`; preview `cs_26_whiteout`.
+- **Browser notes.** The Playwright headless shell's WebGL caps textures at 8192 px, below the 8736 x 8448 field atlas
+  `characters-ai.png`, so heroes and NPCs draw as black boxes there; the checks ran in installed Chrome
+  (`channel: chrome`, 16384), where they draw. Not a game bug on the user's GPU, but a future atlas over 16384 would be.
+- **Gates.** `npm run build` OK; `npm run test:fast` (2 workers) 646 files, 17,830 tests, all pass (560 s; the first run failed 3 tests that follow this branch's changes: the T6 effect list now has `whiteout`, siteScope counts 87 site maps, and the Eyrie B2 chests keep the boss chest last); `npm run quest -- --strict` OK (907,856 states); `npm run travel` 80 rows in window; `npm run sites` 28 sites, 0 failing (cs16 13,301 states, cs17 2,413, cs18 915, cs20 19,153, cs26 43,909); `npm run sites:walk -- --only cs16,cs17,cs18,cs20,cs26 --port 5208` 5 sites OK (cs16 179 steps to the boss, cs17 39, cs18 11, cs20 140, cs26 247; the walk now reads a once crack's line before the fall, and reports a display prop on a map the party fell from as off screen, like one it walked away from). The hermit's trial was also played in the browser stone by stone (`trial_strip.png`), and the broken bridge's patch checked (`eyrie_hole_pair.png`), since the walk's route does not cover them. The 53 site layout scripts re-run leave `git diff --exit-code assets assets-src/maps` clean; `--check-determinism` deterministic on all 13 changed maps. The compiler closure is unchanged and the world's compiler digest is still 6c2af6257256bd6c (the cs5 sheet repack moved no pixel the world reads), so the world is not recompiled. The shut trapdoor is a silent gate on its lever cell (the CS-L138 pattern), which the walk needed.
+
+#### ice-cavern: the Ice Cavern on the site construction path (CS-L190..CS-L199)
+The user's playtest: "ice cavern: This cave is very hard to manage. The walls don't connect to ceilings, the
+fall-through squares are stones, the textures are a mismatch, the old man in a fur coat is just a sage. I think we need
+a full pass to update this cavern." The Ice Cavern (`fire/ice_b1.py` .. `ice_b3.py`, stage S16) is rebuilt on the
+Classic sites' construction path. It is also the pilot for the same pass over every main-quest dungeon
+(`~/temp/ff-game/classic_pass/audit.md`), so the machinery is general: `layouts/classic/`. Decisions CS-L190..CS-L199.
+Review images: `~/temp/ff-game/r4/ice-cavern/` (`maps/`, `npc_review/`, `ice_props_x2.png`, `walk/`).
+
+Kept: the progression role (S16, FIR-D2), every flag (`FIR_D2_SHELF`, `EVIL_EYE_DEFEATED`), all 15 chests (none removed;
+three moved, below), the encounter tables and chance (8 on each floor), the boss (`[evil_eye, ice_gigas, dark_wizard
+x2]` on the stone at (33, 4)), the levistone cutscene, and every map id and door. Only the three interior maps changed.
+
+| Id | Decision | Source |
+|----|----------|--------|
+| CS-L190 | The three floors are written through `SiteFloor` and its site rules: a wall top over a 2-row face everywhere (`site_walls`), faces phased from each run's top, edges made in code, every prop posed (`site_props.json` `poses`), every interactive prop answering. Where mainline had 1- or 2-row walls, the script widens them to 3 rows itself. B2 grows 38 -> 40 rows and B3 44 -> 50, always downward. B2's cells below the hall moved 1-3 rows (four chests, Hesk and the arrival, each listed in the pin fixture). B3's cleft chest moved from (2, 1) to (2, 3) and its drain chest from (20, 32) to (20, 30). Nothing was padded on top. | User playtest 2026-12-11: "the walls don't connect to ceilings" |
+| CS-L191 | A fall through ice goes down. B2's thin ice dropped the party into two sealed pockets of B1, a floor above. The pockets are now on B3: the west pocket under the landing, the east pocket under the sump hall. Each keeps its chest (ids `b1_pocket` and `b1_pocket_east_shield` kept, so saves and the FF1 chest tests are untouched; the cgChests C7 row now reads B3 (36, 38)). Each pocket's only way out is a stair back up to B2's arrival. B1's pockets and their entrances are gone. The verifier and `npm run quest -- --strict` agree, and `entrance` roots name both pockets. | Common sense; rule 21 |
+| CS-L192 | Every thin-ice drop cell has a drawn, walkable hole prop (`thin_ice` / `thin_ice_b`, 2x2 `thin_ice_wide` where a block fits), placed by `ClassicFloor.holes` with its transition. Before, the drop was a stone. Where a fall lands on B3 there is a `fallen_plates` decal and a look ("Broken plates of thin ice, still wet."). | User: "the fall-through squares are stones" |
+| CS-L193 | The levistone is a drawn plinth with the stone above it (`plinth_stone`, 1x2). The stone NPC `fir_d2_stone` is `sprite: none`, a talk-only foot, and still starts the boss. A new patch `fir_d2_plinth` on `EVIL_EYE_DEFEATED` swaps in the empty plinth (`plinth_empty`). quest.yaml S16 gains a `nonLoadBearing` patch row at (33, 3); the mainline rows (B2 (20, 7) patch, B3 (33, 4) npc) are unchanged. | Rule 20 (state art) |
+| CS-L194 | Hesk (`ice_cutter_hesk`, an old ice-cutter in white furs with a pick) and Brannoc (`ice_cutter_brannoc`, B1's cutter by his sledge) have their own field sheets. Both are the user's ChatGPT render (job `ice-cavern-npcs`), split into two halves and imported by `gen/field_user.py` (bands `old` and `adult`). The sprite-reviewer passed both with no notes. `sprite_lint` has no NPC field mode, since it needs an idle / ready cell. | User: "the old man in a fur coat is just a sage" |
+| CS-L195 | Matched art (2026-12-11). One ice texture set: the user's render `ice-cavern-tex`, cut by `cs2_tex_cut.py --pack ice` into `gen/approved/town/ice_textures` (`icet_ice_cave_{ceiling, face, floor, ground2, rubble}`), place type `ice_cave` in `site_places.json`. The ceiling is shaded to 0.72 so the wall top reads against the face, and the floor is the plain texture (a brightened, desaturated floor read as flat tiles). The ice prop pack (`ice-cavern-props`, `-pairs`, `-props-fix1`) is cut by the new `gen/ice_art_cut.py` (a copy of `cs7_art_cut`, `--add PACK`, `--check`, `--selftest`, run by `field_user.py` check and `gen/selftest.py`) into `gen/approved/town/ice_props` (cells `ice_<piece>_<r>_<c>`, 20 pieces). These cover stairs cut into the ice (2x2, `stairs_down` / `stairs_up`), ice and watcher columns, the plinth pair, thin ice, snow drift, cutters' sledge, lamp, bucket, pick rack, ice blocks, frozen bones, fallen plates, the ice shelf, icicles and the frozen fall. The first props render baked a dark rock wall behind the three wall pieces (icicles, pick rack, frozen fall), so they were sent back as `-fix1` and redrawn on magenta, which is self-approved. The AR props of the three maps left `props_ar_maps.DRESS`; the layouts place what they keep (`place`). | User: "the textures are a mismatch" |
+| CS-L196 | The classic floor machinery, the pilot for the main-quest pass. `layouts/classic/classic_floor.py` `ClassicFloor(SiteFloor)`: (1) **No coordinate shift.** `write_classic` refuses a floor whose top rooms leave no room for a wall top over a 2-row face, because SiteFloor would `pad_top` it and move every cell. The script keeps its top floor on row 3 or lower and grows down or right. (2) **Per-map encounters.** `chance` (an int 0-255, from `ff1-travel.yaml`: 0, 8-12, 24) and the map's table are required. `SiteFloor.write_floor` takes `chance=` (default unchanged: 8 with a table, else 0); the ice floors' are `ice_common.CHANCE`. (3) Drawn drops (`holes`) and cut stairs (`stairs_down`, `stairs_up`); `pack` names the prop pack. Pins: `layouts/classic/classic_pins.py <map>` writes `tests/fixtures/classicPins/<map>.json` from the merge base (size, entrances, NPCs and chests, patches, gates, scripted encounters, rooms, exits). `tests/data/classicPins.test.ts` fails on any pin that moved without a `moved` entry and reason; on a quest.yaml `nonLoadBearing at:` that misses its element; on a debug scenario that starts on a blocked cell; on a cutscene warp to an unknown entrance; and on a classic dungeon map that is neither converted nor in `CLASSIC_PENDING`. The construction tests (`siteCraft`, `siteCraft2`, `siteProps`, `siteMaterials`, `siteEdges`, and the new `siteTexturesIce`) select `BUILT_MAP_IDS`: the site maps plus `CLASSIC_MAPS` (`tests/helpers/sitesRepo.ts`). A converted map moves from `CLASSIC_PENDING` to `CLASSIC_MAPS`. A classic floor is not a site map (`SiteFloor.site = False`): it writes no `noCanoe`, and of the site-only map fields (D-CS18) it carries only the compiler's display-only `water` shimmer, which `sites.test.ts` allows on `CLASSIC_MAP_IDS`. | Coordinator, 2026-12-11 |
+| CS-L197 | Story and props fit an ice quarry. B1 is the cutters' mouth: Brannoc, his sledge, buckets, ice blocks and the pick rack. B2 is Hesk's hall and the ice shelf (it breaks open on his talk, as before), plus the thin ice over deep water. B3 is the eye's vault: watchers frozen in the gallery's columns (looks on each), the frozen fall (an eye in the ice), the plinth. The text of every new look is in the scripts. The B2 pick rack moved from beside the corridor to (26, 31), because `siteCraft2` refuses a wall prop reached from its side. | Rule 8 |
+| CS-L198 | Gates: travel ice_cavern cells 1733 (>= 1017), chests 15 (>= 14), story 270 (236-320), clear 499 (377-509, the tightest). `npm run quest -- --strict` OK: evil_eye at L24.6 in the band [21, 24] +1, 907,856 states (as mainline). grind-fit `--check` OK. `npm run sites` 28 sites, 0 failing. `npm run build` OK. `npm run test:fast` 644 files, 17,848 tests pass. The re-run is clean, and `--check-determinism` passed on all three maps. Compiled chunk PNGs are now RGB (more than 256 colours with the new textures), about 3x their old size (about 6 MB over the three maps). One balance-style count was re-baselined under the guardrails rule: `walkBehind.test.ts`'s opened `tpillar` bound went from 40 to 24 (measured 27), because the Ice Cavern's 16 frost tpillars are now its own ice columns. `ptNpcArt.test.ts` lists the two ice-cutters (approved 2026-12-11, no 1x Look). `gen/selftest.py` fails 3 checks in this worktree: `gen/refs` and the Bedrock cache renders of `terrain_ar` and `theme_cornelia` / `theme_crescent` are not copied into it (AGENTS.md: copy them from the main checkout). None of the 3 is an ice check; every ice and field_user check passes. | Gates |
+| CS-L199 | Known left-overs. On B1, `thicken` walls over the gully's bottom row, so the gully is 1 row walkable where the script draws 2 (no chest or way lost; travel in window). The audit's other T0 items are not done: `pad_top` moving hazards and `extra`, the per-pack registry splits, the warp effect, lava, and the per-region `DRESS` split. They belong to the next dungeon conversions. | Report |
+
+Browser walk (dev server on 5209, `?mute=1&scenario=ic_door`: a level-40 party at the Ice Cavern's world door, random
+fights off): the door, then B1 through the hall and the grotto to the stair, then B2's arrival. It stepped onto the thin
+ice at (12, 27) and fell into B3's west pocket, took the pocket stair back up to B2's arrival, then went to Hesk; the
+shelf opened. It took the stair behind the shelf to B3, then the gallery to the plinth, and touched the stone: the eye
+was fought and won, `EVIL_EYE_DEFEATED` and the levistone were set, and the plinth is empty. Shots: `walk/01_*` ..
+`walk/13_b3_plinth_empty.png`. New scenarios `ic_door`, `ic_b1_hall`, `ic_b2_shelf`, `ic_b2_arrival`, `ic_b3_vault`,
+`ic_b3_pocket`. Tests: `tests/data/classicPins.test.ts`, `siteTexturesIce.test.ts`, and the site construction tests
+over `BUILT_MAP_IDS`; `tests/quest/fire/fir_d2_ice.test.ts` follows the pockets to B3.
+
+#### int-r4 result (integration batch, 2026-12-11)
+
+- Cut from `mainline` at c105c22c (hw-p1, the battle weapon overlay), then merged in order: `int-fix1210` (165d7bd1,
+  clean), `ice-cavern` (c3800e8c, clean), `cs-r4-small` (1e5d1cd3), `cs-r4-mech` (63059dec), `cs-r4-boss` (8bdbb7ea).
+  Not fast-forwarded: the user tries the batch first.
+- Conflicts and how both intents were kept:
+  - `sites/site_floor.py` (ice-cavern x small): the doc takes small's `refusals` and keeps ice-cavern's rule that only a
+    site map (`self.site`) writes `noCanoe` (a classic floor writes none).
+  - `site_places.json`, `site_props.json` (boss x the rest): the union, place by place (the hut keeps mech's hatch
+    pair, the galleon, Hrimfell, Cairnmoor, the Windworks, the Star Vaults and Castle Nocturne take boss's span
+    pieces, `ice_cave` and its poses stay). `gen/field_user.py`, `gen/selftest.py`: both the ice and the r4b cutters'
+    checks and selftests.
+  - `water/oasis_ruin.py` `vault()` (mech x boss): boss's sifting-sand pit, span and moved stair (23, 20) are kept, and
+    mech's vault sun shutter (CS-L183) moved from (17, 18), now inside the pit's reach, to the stair foot's north face
+    at (26, 20) (pulled from (26, 22), three cells from the arrival); the docstring carries both. The vault recompiled.
+  - Eyrie B2 (no textual conflict): boss's trigger (6, 8) in the den's one-cell mouth and mech's root ladder (4, 2) and
+    clutch chest (5, 7) in the den behind it are both in; `npm run sites` cs17 OK with S7, and the walk takes the bridge's
+    fall to the roost and leaves past Old Talon.
+  - `tests/progression/siteScope.test.ts`: 88 site maps (small's glen homes and mech's hermit cellar, each had counted 87).
+  - `AGENTS.md`: one "Playtest fix 4" bullet list for small's and mech's notes (boss's S7 and spans and ice-cavern's
+    "Classic dungeons" section are separate and not repeated). This plan: the four branch sections under one heading.
+  - Generated outputs: `wat-lost-oasis-vault` (yaml, chunk) taken from boss and recompiled; no other generated file
+    conflicted.
+- Merge fixes (each a merge of two branches' lines over a ceiling, no logic change): `src/types/index.ts` 443 -> 442
+  (two imports on one line), `src/sites/siteGraph.ts`, `sites/site_floor.py`, `scripts/sites-walk.ts` 250 -> 249.
+- Gates:
+  - The cutters' `--check`: cs1-cs7, r4b, ice, `cs2_tex_cut --pack cs2 .. cs7 | ice`, `r4b_depth_art` OK.
+  - `world.py` every line OK (`sites: OK (28 sites, 27 world doors, 43 icons; no component split)`; 33,113 land cells).
+    Every layout script re-run (254 sources), every map compiled, the world compiled under the lock (434 s, 8.95 GB
+    peak): only the vault's shutter changed. `--check-determinism` on the 38 maps changed since 3a9d3023:
+    deterministic. `build_map.py --check-determinism --changed --base 3a9d3023 overworld`: full check (the compiler
+    digest differs from the base's), deterministic, 713 s, 10.4 GB. `mode7_atlas.py --check-determinism overworld`
+    deterministic. After it all `git diff --exit-code assets assets-src/maps` clean.
+  - `npm run build` OK. `npm run test:fast` (2 workers, hw-p2 running beside it): 655 files, 18,035 passed, 5 failed (the
+    four ceilings above), 578 s; fixed, the two ceiling tests and `tests/sites` re-run green.
+  - `npm run quest -- --strict --mutate --jobs 6` OK: 922,118 states, 71 gate rows and 130 elements, 133 jobs on 6
+    workers, wall 1990 s, cache stored ddcdb2f95fa1. `npm run quest -- --strict --only c --from-reset` OK: 195 reset
+    states, 6,835,505 states searched, 1130 s.
+  - `npm run test:full` (2 workers): 657 files, 18,072 passed and 6 skipped, a cache hit on ddcdb2f95fa1 (audit 350 s),
+    680 s, exit 0.
+  - `npm run sites`: 28 sites, 0 failing (S1-S7). `npm run travel`: 80 rows, 80 in window. `grind-fit --check` OK.
+  - `npm run sites:walk -- --port 5210` (installed Chrome, `CHROME_PATH`) over cs03, cs05, cs09, cs10, cs11, cs13,
+    cs14, cs15, cs16, cs17, cs18, cs19, cs20, cs21, cs22, cs23, cs24, cs25, cs26, cs27, cs28: 21 sites, 20 OK on the
+    first run; cs19's boss fight outran the walk's wait while the mutation pool ran beside it, and passed alone
+    (141 steps to the boss, 143 out).
+
 ### int-cs56 result (integration batch, 2026-12-09)
 
 - Cut as `cs-56` from e8479d31, fast-forwarded to `mainline` 46f8b425 (msr-fix + the wyvern ATTACK hotfix), then
@@ -1450,7 +1862,7 @@ the sweep's sheets `~/temp/ff-game/fix1209/edges/`.
   floors, the Frost Shrine 8 on 2), four world doors, every one in canoe country (band B5, CS-L64): the Sand-Keel's
   hatch (icon (217, 230), door (219, 231), spot `fir_s_sandkeel`), the Mistwood's path (179, 218), `fir_s_mistwood`), the Ember
   Shrine's lintel (201, 201), `fir_s_ember`) and the Frost Shrine's ice portal on the Rime Tarn's shore (226, 104),
-  `fir_s_frost`, CS-L65, CS-L72). Each door has one open side and a look cell beside it; each site has a Crescent clue
+  `fir_s_frost`, CS-L65, CS-L72; moved by CS-L173). Each door has one open side and a look cell beside it; each site has a Crescent clue
   (`old_scholar`, `reader`, `night_watcher`, `student_b`). Mechanics: M2 toggles with M6 patches (the keel's sand
   valves, the shrine's lava sluices, CS-L66), M8 lost woods (the Mistwood's stump, stone, willow, bones), the new M5
   glare ice (`MapData.slick`, CS-L67) and `MapData.noCanoe` on every site map (CS-L70). Bosses 141-144 (CS-L68,

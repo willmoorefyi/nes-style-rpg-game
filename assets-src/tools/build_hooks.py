@@ -47,11 +47,15 @@ def passthrough(src: dict, out: dict) -> None:
     for k in ("docks", "hazards", "exit", "world", "spots", "sequences", "dark",   # pass CS: M3 sequences, M7 dark
               "conveyors", "blinks", "mist", "slick", "noCanoe",                # CS-3: rails, blinks, mist; CS-4: ice, no canoe
               "gusts", "cracks",                                              # CS-5: gusts, cracks
-              "tide", "timers"):                                              # CS-6: M11 tide and flames
+              "tide", "timers",                                               # CS-6: M11 tide and flames
+              "refusals"):                                                    # CS-L172: a blocking hazard says why
         if src.get(k) is not None:
             out[k] = src[k]
     if src.get("ambient"):
         out["ambient"] = ambient(src["ambient"], out["width"], out["height"])
+    if src.get("depth") is not None:                  # CS-L150: depth layers under a chasm (depth_bake.py)
+        import depth_bake  # noqa: PLC0415
+        depth_bake.passthrough(src, out)
     if src.get("rooms"):                              # PT3-R1: rooms with doors (rooms_bake.py)
         import rooms_bake  # noqa: PLC0415
         rooms_bake.passthrough(src, out)
@@ -59,7 +63,7 @@ def passthrough(src: dict, out: dict) -> None:
     if not patches:
         return
     out["patches"] = [{"id": p["id"], "flag": p["flag"], "cells": [list(c) for c in p["cells"]],
-                       "terrain": _patch_terrain(p)} for p in patches]
+                       "terrain": _patch_terrain(p), **({"flow": p["flow"]} if p.get("flow") else {})} for p in patches]
     art = out.get("art")
     if isinstance(art, dict) and art.get("below"):
         folder = art["below"][0].rsplit("/", 1)[0]
@@ -119,6 +123,11 @@ def bake_patches(map_id: str, src: dict, grid: "Grid", kit: "Kit", out_dir: Path
         # whole map, rasterised only in the chunk-aligned rect round the patch, so its pixels meet the base art
         # seamlessly at the patch's edge
         g = [list(r) for r in rows]
+        # `bake_with` (CS-L147, compile only): patches of the same flag painted in first, so the edge between them is
+        # drawn as it shows (the sunken barge's solid hull patch inside the drained bed's patch: no shore round it)
+        for q in (q for q in patches if q["id"] in (p.get("bake_with") or [])):
+            for x, y in q["cells"]:
+                g[y][x] = q.get("art_ground") or q["ground"]
         for x, y in cells:
             g[y][x] = ch
         # the patch replaces what stands on its cells: a base object touching them (the north bridge's debris over

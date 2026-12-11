@@ -45,7 +45,7 @@ def build() -> tuple[SiteFloor, list[dict]]:
     f.stairs_up(7, 2, MELMOND, "melmond_undercroft_a")
     f.stairs_up(8, 20, MELMOND, "melmond_undercroft_b")
     mist: list[dict] = []
-    font(f, 1, 33, 2, gutter=[(33, y) for y in range(4, 11)], banks=[(32, 11, 35, 12)], mist=mist)
+    font(f, 1, 33, 2, gutter=[(33, y) for y in range(4, 13)], banks=[(32, 11, 35, 12)], mist=mist)
     f.stairs_down(33, 14, "ert-undercroft-b2", "arrival")
     place(f, "candelabra", 30, 4)                              # the cistern room's hint (L5), by font 1
     f.look(30, 5, "Carved over the cistern room's door, under the candles:", "WHERE THE CLEAN WATER RUNS, THE ROT WILL NOT STAY.")

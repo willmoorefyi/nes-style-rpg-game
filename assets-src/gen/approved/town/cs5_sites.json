@@ -3,7 +3,7 @@
  "sheet": "cs5_sites",
  "backend": "user",
  "tool": "assets-src/gen/cs5_art_cut.py",
- "approved": "2026-12-09",
+ "approved": "2026-12-11",
  "source": "gen/user_art/cs5/recipe.yaml",
  "tile": 48,
  "cells": [
@@ -12,23 +12,23 @@
    "cs5_beastmaster_remains_0_1",
    "cs5_bone_pile_0_0",
    "cs5_callers_tablet_0_0",
+   "cs5_cellar_ladder_0_0",
    "cs5_cracked_column_0_0",
    "cs5_druid_cairn_0_0",
    "cs5_drying_line_0_0",
    "cs5_drying_line_0_1",
    "cs5_egg_clutch_0_0",
    "cs5_feather_nest_0_0",
-   "cs5_fish_barrel_0_0",
-   ""
+   "cs5_fish_barrel_0_0"
   ],
   [
    "",
    "",
    "",
    "cs5_callers_tablet_1_0",
+   "cs5_cellar_ladder_1_0",
    "cs5_cracked_column_1_0",
    "cs5_druid_cairn_1_0",
-   "",
    "",
    "",
    "",
@@ -45,9 +45,9 @@
    "cs5_gust_north_0_0",
    "cs5_gust_south_0_0",
    "cs5_gust_west_0_0",
-   "cs5_hut_hearth_0_0",
-   "cs5_hut_hearth_0_1",
-   "cs5_lightning_rod_0_0"
+   "cs5_hut_hatch_open_0_0",
+   "cs5_hut_hatch_shut_0_0",
+   ""
   ],
   [
    "cs5_glider_wreck_1_0",
@@ -59,11 +59,14 @@
    "",
    "",
    "",
-   "cs5_hut_hearth_1_0",
-   "cs5_hut_hearth_1_1",
-   "cs5_lightning_rod_1_0"
+   "",
+   "",
+   ""
   ],
   [
+   "cs5_hut_hearth_0_0",
+   "cs5_hut_hearth_0_1",
+   "cs5_lightning_rod_0_0",
    "cs5_louvre_open_0_0",
    "cs5_louvre_open_0_1",
    "cs5_louvre_shut_0_0",
@@ -72,12 +75,12 @@
    "cs5_nest_crack_0_0",
    "cs5_nest_split_0_0",
    "cs5_net_wall_0_0",
-   "cs5_net_wall_0_1",
-   "cs5_ninja_shrine_0_0",
-   "cs5_perch_branch_0_0",
-   "cs5_perch_branch_0_1"
+   "cs5_net_wall_0_1"
   ],
   [
+   "cs5_hut_hearth_1_0",
+   "cs5_hut_hearth_1_1",
+   "cs5_lightning_rod_1_0",
    "cs5_louvre_open_1_0",
    "cs5_louvre_open_1_1",
    "cs5_louvre_shut_1_0",
@@ -86,12 +89,12 @@
    "",
    "",
    "",
-   "",
-   "cs5_ninja_shrine_1_0",
-   "cs5_perch_branch_1_0",
-   "cs5_perch_branch_1_1"
+   ""
   ],
   [
+   "cs5_ninja_shrine_0_0",
+   "cs5_perch_branch_0_0",
+   "cs5_perch_branch_0_1",
    "cs5_rib_arch_0_0",
    "cs5_rib_arch_0_1",
    "cs5_roc_eyrie_0_0",
@@ -100,12 +103,12 @@
    "cs5_roc_feather_0_1",
    "cs5_rod_rack_0_0",
    "cs5_root_ladder_0_0",
-   "cs5_sail_hammock_0_0",
-   "cs5_sail_hammock_0_1",
-   "cs5_scroll_desk_0_0",
-   "cs5_scroll_desk_0_1"
+   ""
   ],
   [
+   "cs5_ninja_shrine_1_0",
+   "cs5_perch_branch_1_0",
+   "cs5_perch_branch_1_1",
    "cs5_rib_arch_1_0",
    "cs5_rib_arch_1_1",
    "cs5_roc_eyrie_1_0",
@@ -114,12 +117,13 @@
    "",
    "cs5_rod_rack_1_0",
    "cs5_root_ladder_1_0",
-   "",
-   "",
-   "",
    ""
   ],
   [
+   "cs5_sail_hammock_0_0",
+   "cs5_sail_hammock_0_1",
+   "cs5_scroll_desk_0_0",
+   "cs5_scroll_desk_0_1",
    "cs5_stick_heap_0_0",
    "cs5_stick_heap_0_1",
    "cs5_storm_altar_0_0",
@@ -127,13 +131,13 @@
    "cs5_storm_altar_0_2",
    "cs5_storm_banner_0_0",
    "cs5_stormspire_0_0",
-   "cs5_stormspire_0_1",
-   "cs5_summoner_remains_0_0",
-   "cs5_summoner_remains_0_1",
-   "",
-   ""
+   "cs5_stormspire_0_1"
   ],
   [
+   "",
+   "",
+   "",
+   "",
    "cs5_stick_heap_1_0",
    "cs5_stick_heap_1_1",
    "cs5_storm_altar_1_0",
@@ -141,13 +145,13 @@
    "cs5_storm_altar_1_2",
    "cs5_storm_banner_1_0",
    "cs5_stormspire_1_0",
-   "cs5_stormspire_1_1",
-   "",
-   "",
-   "",
-   ""
+   "cs5_stormspire_1_1"
   ],
   [
+   "",
+   "",
+   "",
+   "",
    "",
    "",
    "",
@@ -155,16 +159,54 @@
    "",
    "",
    "cs5_stormspire_2_0",
-   "cs5_stormspire_2_1",
+   "cs5_stormspire_2_1"
+  ],
+  [
+   "cs5_summoner_remains_0_0",
+   "cs5_summoner_remains_0_1",
+   "cs5_summoning_circle_0_0",
+   "cs5_summoning_circle_0_1",
+   "cs5_summoning_circle_0_2",
+   "cs5_trial_stone_dragon_0_0",
+   "cs5_trial_stone_dragon_lit_0_0",
+   "cs5_trial_stone_feather_0_0",
+   "cs5_trial_stone_feather_lit_0_0",
+   "cs5_trial_stone_fish_0_0",
+   "cs5_trial_stone_fish_lit_0_0",
+   "cs5_trial_stone_moon_0_0"
+  ],
+  [
+   "",
+   "",
+   "cs5_summoning_circle_1_0",
+   "cs5_summoning_circle_1_1",
+   "cs5_summoning_circle_1_2",
+   "",
+   "",
+   "",
    "",
    "",
    "",
    ""
   ],
   [
-   "cs5_summoning_circle_0_0",
-   "cs5_summoning_circle_0_1",
-   "cs5_summoning_circle_0_2",
+   "",
+   "",
+   "cs5_summoning_circle_2_0",
+   "cs5_summoning_circle_2_1",
+   "cs5_summoning_circle_2_2",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs5_trial_stone_moon_lit_0_0",
+   "cs5_trial_stone_storm_0_0",
+   "cs5_trial_stone_storm_lit_0_0",
    "cs5_warning_post_0_0",
    "cs5_weathervane_0_0",
    "cs5_wheel_open_0_0",
@@ -176,29 +218,15 @@
    ""
   ],
   [
-   "cs5_summoning_circle_1_0",
-   "cs5_summoning_circle_1_1",
-   "cs5_summoning_circle_1_2",
+   "",
+   "",
+   "",
    "cs5_warning_post_1_0",
    "cs5_weathervane_1_0",
    "cs5_wheel_open_1_0",
    "cs5_wheel_shut_1_0",
    "cs5_wind_bells_1_0",
    "cs5_wind_harp_1_0",
-   "",
-   "",
-   ""
-  ],
-  [
-   "cs5_summoning_circle_2_0",
-   "cs5_summoning_circle_2_1",
-   "cs5_summoning_circle_2_2",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
    "",
    "",
    ""
@@ -253,9 +281,25 @@
    "kind": "standing",
    "method": "majority x4.167; 5 fringe px cleared"
   },
-  "cracked_column": {
+  "cellar_ladder": {
    "at": [
     4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 1,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "wall",
+   "method": "majority x4.167; 2 fringe px cleared"
+  },
+  "cracked_column": {
+   "at": [
+    5,
     0
    ],
    "source": "render",
@@ -271,7 +315,7 @@
   },
   "druid_cairn": {
    "at": [
-    5,
+    6,
     0
    ],
    "source": "render",
@@ -287,7 +331,7 @@
   },
   "drying_line": {
    "at": [
-    6,
+    7,
     0
    ],
    "source": "render",
@@ -303,7 +347,7 @@
   },
   "egg_clutch": {
    "at": [
-    8,
+    9,
     0
    ],
    "source": "render",
@@ -319,7 +363,7 @@
   },
   "feather_nest": {
    "at": [
-    9,
+    10,
     0
    ],
    "source": "render",
@@ -335,7 +379,7 @@
   },
   "fish_barrel": {
    "at": [
-    10,
+    11,
     0
    ],
    "source": "render",
@@ -449,10 +493,49 @@
    "mirror_of": "gust_east",
    "flip": "x"
   },
-  "hut_hearth": {
+  "hut_hatch_open": {
    "at": [
     9,
     2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 3,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 2 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "hut_hatch_shut",
+   "changed": 0.6662,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "hut_hatch_shut": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 2,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "hut_hearth": {
+   "at": [
+    0,
+    4
    ],
    "source": "render",
    "cells": [
@@ -467,8 +550,8 @@
   },
   "lightning_rod": {
    "at": [
-    11,
-    2
+    2,
+    4
    ],
    "source": "render",
    "cells": [
@@ -483,7 +566,7 @@
   },
   "louvre_open": {
    "at": [
-    0,
+    3,
     4
    ],
    "source": "render",
@@ -499,7 +582,7 @@
   },
   "louvre_shut": {
    "at": [
-    2,
+    5,
     4
    ],
    "source": "render",
@@ -522,7 +605,7 @@
   },
   "moss_rock": {
    "at": [
-    4,
+    7,
     4
    ],
    "source": "render",
@@ -538,7 +621,7 @@
   },
   "nest_crack": {
    "at": [
-    5,
+    8,
     4
    ],
    "source": "render",
@@ -554,7 +637,7 @@
   },
   "nest_split": {
    "at": [
-    6,
+    9,
     4
    ],
    "source": "render",
@@ -577,7 +660,7 @@
   },
   "net_wall": {
    "at": [
-    7,
+    10,
     4
    ],
    "source": "render",
@@ -593,8 +676,8 @@
   },
   "ninja_shrine": {
    "at": [
-    9,
-    4
+    0,
+    6
    ],
    "source": "render",
    "cells": [
@@ -609,8 +692,8 @@
   },
   "perch_branch": {
    "at": [
-    10,
-    4
+    1,
+    6
    ],
    "source": "render",
    "cells": [
@@ -625,7 +708,7 @@
   },
   "rib_arch": {
    "at": [
-    0,
+    3,
     6
    ],
    "source": "render",
@@ -641,7 +724,7 @@
   },
   "roc_eyrie": {
    "at": [
-    2,
+    5,
     6
    ],
    "source": "render",
@@ -657,7 +740,7 @@
   },
   "roc_feather": {
    "at": [
-    4,
+    7,
     6
    ],
    "source": "render",
@@ -673,7 +756,7 @@
   },
   "rod_rack": {
    "at": [
-    6,
+    9,
     6
    ],
    "source": "render",
@@ -689,7 +772,7 @@
   },
   "root_ladder": {
    "at": [
-    7,
+    10,
     6
    ],
    "source": "render",
@@ -705,8 +788,8 @@
   },
   "sail_hammock": {
    "at": [
-    8,
-    6
+    0,
+    8
    ],
    "source": "render",
    "cells": [
@@ -721,8 +804,8 @@
   },
   "scroll_desk": {
    "at": [
-    10,
-    6
+    2,
+    8
    ],
    "source": "render",
    "cells": [
@@ -737,7 +820,7 @@
   },
   "stick_heap": {
    "at": [
-    0,
+    4,
     8
    ],
    "source": "render",
@@ -753,7 +836,7 @@
   },
   "storm_altar": {
    "at": [
-    2,
+    6,
     8
    ],
    "source": "render",
@@ -769,7 +852,7 @@
   },
   "storm_banner": {
    "at": [
-    5,
+    9,
     8
    ],
    "source": "render",
@@ -785,7 +868,7 @@
   },
   "stormspire": {
    "at": [
-    6,
+    10,
     8
    ],
    "source": "render",
@@ -801,8 +884,8 @@
   },
   "summoner_remains": {
    "at": [
-    8,
-    8
+    0,
+    11
    ],
    "source": "render",
    "cells": [
@@ -817,7 +900,7 @@
   },
   "summoning_circle": {
    "at": [
-    0,
+    2,
     11
    ],
    "source": "render",
@@ -831,10 +914,205 @@
    "kind": "floor",
    "method": "majority x3.000; 68 fringe px cleared"
   },
+  "trial_stone_dragon": {
+   "at": [
+    5,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 6,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 9 fringe px cleared"
+  },
+  "trial_stone_dragon_lit": {
+   "at": [
+    6,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 7,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 9 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "trial_stone_dragon",
+   "changed": 0.3589,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "trial_stone_feather": {
+   "at": [
+    7,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 8,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 18 fringe px cleared"
+  },
+  "trial_stone_feather_lit": {
+   "at": [
+    8,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 9,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 17 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "trial_stone_feather",
+   "changed": 0.2873,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "trial_stone_fish": {
+   "at": [
+    9,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 12,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 13 fringe px cleared"
+  },
+  "trial_stone_fish_lit": {
+   "at": [
+    10,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 13,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 9 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "trial_stone_fish",
+   "changed": 0.3684,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "trial_stone_moon": {
+   "at": [
+    11,
+    11
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 4,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 19 fringe px cleared"
+  },
+  "trial_stone_moon_lit": {
+   "at": [
+    0,
+    14
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 5,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 19 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "trial_stone_moon",
+   "changed": 0.2437,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "trial_stone_storm": {
+   "at": [
+    1,
+    14
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 10,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 21 fringe px cleared"
+  },
+  "trial_stone_storm_lit": {
+   "at": [
+    2,
+    14
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cs5-hermit-trial",
+   "box": 11,
+   "sha256": "7e7e1385bd1bf39f477dc7229afb3cd855ca7951bd9fadad77e2fede0ee4afa4",
+   "kind": "floor",
+   "method": "majority x4.167; 22 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "trial_stone_storm",
+   "changed": 0.3143,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
   "warning_post": {
    "at": [
     3,
-    11
+    14
    ],
    "source": "render",
    "cells": [
@@ -850,7 +1128,7 @@
   "weathervane": {
    "at": [
     4,
-    11
+    14
    ],
    "source": "render",
    "cells": [
@@ -866,7 +1144,7 @@
   "wheel_open": {
    "at": [
     5,
-    11
+    14
    ],
    "source": "render",
    "cells": [
@@ -882,7 +1160,7 @@
   "wheel_shut": {
    "at": [
     6,
-    11
+    14
    ],
    "source": "render",
    "cells": [
@@ -905,7 +1183,7 @@
   "wind_bells": {
    "at": [
     7,
-    11
+    14
    ],
    "source": "render",
    "cells": [
@@ -921,7 +1199,7 @@
   "wind_harp": {
    "at": [
     8,
-    11
+    14
    ],
    "source": "render",
    "cells": [
@@ -937,7 +1215,7 @@
   "wyvern_skull": {
    "at": [
     9,
-    11
+    14
    ],
    "source": "render",
    "cells": [
@@ -951,5 +1229,5 @@
    "method": "majority x4.167; 23 fringe px cleared"
   }
  },
- "note": "CS-5 art pack (pass CS, the ORDEAL sites): 45 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
+ "note": "CS-5 art pack (pass CS, the ORDEAL sites): 58 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
 }

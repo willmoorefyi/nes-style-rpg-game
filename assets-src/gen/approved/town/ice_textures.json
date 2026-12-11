@@ -1,0 +1,209 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "icet_ice_cave_rubble_a_0_0",
+   "icet_ice_cave_rubble_b_0_0",
+   "icet_ice_cave_rubble_c_0_0",
+   "icet_ice_cave_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "icet_ice_cave_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "icet_ice_cave_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "icet_ice_cave_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "icet_ice_cave_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "icet_ice_cave_water": [
+   768,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Playtest fix 4: the Ice Cavern's matched texture set (the user's ChatGPT render, 2026-12-11), place type ice_cave; the edges are made in code from it (tools/site_edges.py)",
+ "sets": {
+  "ice-cavern-tex": {
+   "checks": {
+    "ceiling0_face0": 1.718,
+    "ceiling191_face0": 1.957,
+    "courses_corr": 0.973,
+    "face7_face56": 2.868,
+    "face_ceiling_shared": 12,
+    "floor_ground2_dluma": 62.36
+   },
+   "date": "2026-12-11",
+   "file": "ice-cavern-tex.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 5.98,
+     "band_y": 18.58,
+     "colours": 16,
+     "despeckled": 98,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.635,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.379,
+      "overlap": 24
+     },
+     "seam_x": 1.384,
+     "seam_y": 1.502
+    },
+    "face": {
+     "band_x": 16.9,
+     "colours": 16,
+     "despeckled": 9,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.713,
+      "overlap": 24
+     },
+     "seam_x": 1.089
+    },
+    "floor": {
+     "band_x": 22.34,
+     "band_y": 7.5,
+     "colours": 16,
+     "despeckled": 110,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 1.492,
+      "overlap": 0
+     },
+     "seam_x": 1.192,
+     "seam_y": 1.492
+    },
+    "ground2": {
+     "band_x": 8.7,
+     "band_y": 12.67,
+     "colours": 13,
+     "despeckled": 94,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 1.446,
+      "overlap": 0
+     },
+     "seam_x": 0.951,
+     "seam_y": 1.446
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 1,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 10.99,
+     "band_y": 20.04,
+     "colours": 16,
+     "despeckled": 20,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.867,
+      "overlap": 24
+     },
+     "seam_x": 0.756,
+     "seam_y": 0.526
+    }
+   },
+   "place": "ice_cave",
+   "scale": 1.0,
+   "sha256": "c65e0ac335902779f834a0399c072d0ed44708b541c12e6d57be374d5167de05",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "ice_textures",
+ "source": "gen/user_art/icetex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

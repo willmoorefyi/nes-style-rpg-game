@@ -73,7 +73,7 @@ export function solverInput(repo: SiteRepo, site: SiteData): SiteSolverInput | s
   }
   const start = bandStart(repo, site);
   return {
-    site, maps, ...start,
+    site, maps, ...start, bossCheck: true,
     outsideEntrances: (id) => {
       const m = repo.map(id);
       return m ? new Set(Object.keys(m.entrances ?? {})) : null;

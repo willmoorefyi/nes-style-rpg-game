@@ -112,7 +112,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_end_w_dry_0_0]
+  - [cs3_gutter_ew_dry_0_0]
   x: 16
   y: 6
   block: false
@@ -217,7 +217,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_end_e_dry_0_0]
+  - [cs3_gutter_ew_dry_0_0]
   x: 31
   y: 6
   block: false
@@ -315,7 +315,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_end_s_dry_0_0]
+  - [cs3_gutter_ns_dry_0_0]
   x: 5
   y: 16
   block: false
@@ -364,7 +364,7 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gutter_end_s_dry_0_0]
+  - [cs3_gutter_ns_dry_0_0]
   x: 33
   y: 24
   block: false
@@ -555,6 +555,27 @@ mist:
   - [25, 33, 34]
   - [26, 33, 34]
   colors: *id001
+refusals:
+- rects:
+  - [15, 6, 15, 7]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it
+      off.]
+  unlessFlag: CS10_FONT_2
+- rects:
+  - [32, 6, 32, 7]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it
+      off.]
+  unlessFlag: CS10_FONT_2
+- rects:
+  - [5, 17, 6, 18]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it
+      off.]
+  unlessFlag: CS10_FONT_3
+- rects:
+  - [33, 25, 34, 26]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it
+      off.]
+  unlessFlag: CS10_FONT_4
 noCanoe: true
 inspect:
 - x: 25
@@ -804,7 +825,7 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_end_w_wet_0_0]
+    - [cs3_gutter_ew_wet_0_0]
     x: 16
     y: 6
     block: false
@@ -909,23 +930,44 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_end_e_wet_0_0]
+    - [cs3_gutter_ew_wet_0_0]
     x: 31
     y: 6
     block: false
     behind_rows: 0
+  flow: &id012
+    from: [25, 3]
+    ms: 2400
 - id: cs10_bank_2_0
   flag: CS10_FONT_2
   ground: '-'
   cells:
   - [15, 6]
   - [15, 7]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_gutter_end_w_wet_0_0]
+    x: 15
+    y: 6
+    block: false
+    behind_rows: 0
+  flow: *id012
 - id: cs10_bank_2_1
   flag: CS10_FONT_2
   ground: '-'
   cells:
   - [32, 6]
   - [32, 7]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_gutter_end_e_wet_0_0]
+    x: 32
+    y: 6
+    block: false
+    behind_rows: 0
+  flow: *id012
 - id: cs10_font_3
   flag: CS10_FONT_3
   ground: F
@@ -1028,11 +1070,14 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_end_s_wet_0_0]
+    - [cs3_gutter_ns_wet_0_0]
     x: 5
     y: 16
     block: false
     behind_rows: 0
+  flow: &id013
+    from: [5, 6]
+    ms: 2400
 - id: cs10_bank_3_0
   flag: CS10_FONT_3
   ground: '-'
@@ -1041,6 +1086,22 @@ patches:
   - [6, 17]
   - [5, 18]
   - [6, 18]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_gutter_ns_wet_0_0]
+    x: 5
+    y: 17
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gutter_end_s_wet_0_0]
+    x: 5
+    y: 18
+    block: false
+    behind_rows: 0
+  flow: *id013
 - id: cs10_font_4
   flag: CS10_FONT_4
   ground: F
@@ -1095,11 +1156,14 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gutter_end_s_wet_0_0]
+    - [cs3_gutter_ns_wet_0_0]
     x: 33
     y: 24
     block: false
     behind_rows: 0
+  flow: &id014
+    from: [33, 20]
+    ms: 2400
 - id: cs10_bank_4_0
   flag: CS10_FONT_4
   ground: '-'
@@ -1108,9 +1172,25 @@ patches:
   - [34, 25]
   - [33, 26]
   - [34, 26]
+  objects:
+  - type: deco
+    parts:
+    - [cs3_gutter_ns_wet_0_0]
+    x: 33
+    y: 25
+    block: false
+    behind_rows: 0
+  - type: deco
+    parts:
+    - [cs3_gutter_end_s_wet_0_0]
+    x: 33
+    y: 26
+    block: false
+    behind_rows: 0
+  flow: *id014
 scriptedEncounters:
 - x: 33
-  y: 28
+  y: 29
   enemyIds: [plague_magus, ghoul, ghoul]
   flag: CS10_BOSS
   isBoss: true

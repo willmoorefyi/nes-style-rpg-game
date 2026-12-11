@@ -13,13 +13,13 @@
  * Each rule has a RED fixture.
  */
 import { describe, expect, it } from 'vitest';
-import { SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
+import { BUILT_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
 
 type Obj = { type?: string; x: number; y: number; parts?: (string | null)[][]; on_wall?: boolean };
 type Patch = { id: string; flag: string; cells: [number, number][]; ground?: string; objects?: Obj[] };
 type Src = { id?: string; ground: string; objects?: Obj[]; patches?: Patch[]; transitions?: { x: number; y: number; targetMap: string }[];
   inspect?: { x: number; y: number }[]; materials?: Record<string, { from: string }>; edge_blend?: { rubble?: string } };
-const IDS = [...SITE_MAP_IDS].sort();
+const IDS = [...BUILT_MAP_IDS].sort();       // the sites' maps and the converted classic dungeons' (CS-L196)
 const OPEN = new Set([...'-_%+=≈']);
 
 const rows = (ground: string): string[][] => ground.replace(/\n$/, '').split('\n').map((r) => [...r]);

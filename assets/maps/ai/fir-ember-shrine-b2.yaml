@@ -102,7 +102,7 @@ encounters:
 battleBackgrounds: {default: magma_temple}
 canSave: true
 scriptedEncounters:
-- x: 24
+- x: 25
   y: 21
   enemyIds: [cinderheart, pyrolisk, pyrolisk]
   flag: CS14_BOSS

@@ -1,0 +1,140 @@
+{
+ "job": "r4depth-castle",
+ "title": "playtest fix 4: the depths under the boss crossings",
+ "render_size": [
+  1536,
+  1024
+ ],
+ "guide_px_per_cell": 200,
+ "guide_px_per_native_px": 4.166666666666667,
+ "cell": 48,
+ "background": "#FF00FF",
+ "pieces": [
+  {
+   "n": 1,
+   "piece": "nocturne_buttress",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs25"
+  },
+  {
+   "n": 2,
+   "piece": "nocturne_tower_top",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    472,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs25"
+  },
+  {
+   "n": 3,
+   "piece": "nocturne_gargoyle_ledge",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    908,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs25"
+  },
+  {
+   "n": 4,
+   "piece": "nocturne_bat_flock",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs25"
+  },
+  {
+   "n": 5,
+   "piece": "nocturne_courtyard_well",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    472,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs25"
+  },
+  {
+   "n": 6,
+   "piece": "nocturne_ruined_arch",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    908,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs25"
+  }
+ ]
+}

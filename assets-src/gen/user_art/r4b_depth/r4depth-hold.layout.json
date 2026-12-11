@@ -1,0 +1,140 @@
+{
+ "job": "r4depth-hold",
+ "title": "playtest fix 4: the depths under the boss crossings",
+ "render_size": [
+  1536,
+  1024
+ ],
+ "guide_px_per_cell": 200,
+ "guide_px_per_native_px": 4.166666666666667,
+ "cell": 48,
+ "background": "#FF00FF",
+ "pieces": [
+  {
+   "n": 1,
+   "piece": "galleon_hull_ribs",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs19"
+  },
+  {
+   "n": 2,
+   "piece": "galleon_floating_cargo",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    472,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs19"
+  },
+  {
+   "n": 3,
+   "piece": "galleon_sunken_anchor",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    908,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs19"
+  },
+  {
+   "n": 4,
+   "piece": "hrimfell_ice_spires",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs26"
+  },
+  {
+   "n": 5,
+   "piece": "hrimfell_frozen_ribcage",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    472,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs26"
+  },
+  {
+   "n": 6,
+   "piece": "hrimfell_icicle_ledge",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    908,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs26"
+  }
+ ]
+}

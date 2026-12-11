@@ -23,6 +23,8 @@ export interface FieldTransitionHost {
   redraw(): void;
   /** Resolves once the view around the player has loaded (W1-E streaming; at once for unstreamed maps). */
   viewReady?(): Promise<void>;
+  /** CS-L184: the whiteout overlay (`effect: whiteout`); without it such a transition fades. */
+  readonly whiteout?: { play(dir: 'out' | 'in'): Promise<void> };
 }
 
 /** A warp or door: fade (or zoom into a door), load the target map, place the player, fade in. */
@@ -69,7 +71,10 @@ export class FieldTransition {
     const before = host.player();
     if (before && before.currentMode.id !== 'walking') before.currentMode = host.walkingMode;
     // CA-2: only a house or shop door zooms in; gates, stairs and edge exits fade (D3: fade out, load, fade in)
-    if (transitionAnimation(transition) === 'zoom') await this.zoom(transition.x, transition.y);
+    const anim = transitionAnimation(transition);
+    const white = anim === 'whiteout' ? host.whiteout : undefined;   // CS-L184: snow blows up to white, and back
+    if (anim === 'zoom') await this.zoom(transition.x, transition.y);
+    else if (white) await white.play('out');
     else await host.fade.fadeOut(300);
     await host.loadMap(transition.targetMap);
     const player = host.player();
@@ -80,7 +85,8 @@ export class FieldTransition {
       host.redraw();
       await host.viewReady?.();
     }
-    await host.fade.fadeIn(300);
+    if (white) await white.play('in');
+    else await host.fade.fadeIn(300);
   }
 
   /** Zoom-into-door animation: scale up the world toward the door tile while fading out */

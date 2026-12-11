@@ -55,11 +55,13 @@ ground: |
   WWWWWW--------------________--------------WWWWWW
   WWWWWW--------------________--------------WWWWWW
   WWWWWW--------------________--------------WWWWWW
-  WWWWWW--------------________--------------WWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFF--FFFFFWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFFFFF--FFFFFWWWWWW
+  WWWWWW--------------________----xx---x----WWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWxxxxxxxxWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWxxxxxxxxWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWxxxxxxxxWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWxxxxxxxxWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWxxxxxxxxxFFFWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWxxxxxxxxxFFFWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------------WWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------------WWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------------WWWWWW
@@ -67,18 +69,31 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------------WWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------------WWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------------WWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [34, 31]
+  arrival: [34, 33]
 objects:
+- type: deco
+  parts:
+  - [r4b_gallery_runner_n_0_0]
+  - [r4b_gallery_runner_a_0_0]
+  - [r4b_gallery_runner_b_0_0]
+  - [r4b_gallery_runner_a_0_0]
+  - [r4b_gallery_runner_b_0_0]
+  - [r4b_gallery_runner_a_0_0]
+  - [r4b_gallery_runner_b_0_0]
+  - [r4b_gallery_runner_s_0_0]
+  x: 35
+  y: 25
+  walkable_rows: [0, 1, 2, 3, 4, 5, 6, 7]
+  behind_rows: 0
+  on_void: true
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
   - [stairwell_1_0, stairwell_1_1]
   x: 32
-  y: 33
+  y: 35
   walkable_rows: [0]
   behind_rows: 0
 - type: deco
@@ -162,8 +177,8 @@ npcs:
   chestItem: gold_armlet
   dialog: [You found a Gold Armlet!]
 transitions:
-- {x: 32, y: 33, targetMap: wnd-nocturne-5f, targetEntrance: from_6f}
-- {x: 33, y: 33, targetMap: wnd-nocturne-5f, targetEntrance: from_6f}
+- {x: 32, y: 35, targetMap: wnd-nocturne-5f, targetEntrance: from_6f}
+- {x: 33, y: 35, targetMap: wnd-nocturne-5f, targetEntrance: from_6f}
 encounterChance: 8
 encounters:
 - groups:
@@ -187,6 +202,12 @@ canSave: true
 exit: {map: overworld, entrance: wnd_nocturne}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, foam: glint, ground2: _, rubble: cs7t_nocturne_rubble}
+depth:
+  rects:
+  - [28, 23, 40, 33]
+  layers:
+  - {image: nocturne_far, factor: 0.4}
+  - {image: nocturne_mid, factor: 0.65}
 noCanoe: true
 inspect:
 - x: 23
@@ -232,9 +253,9 @@ inspect:
   y: 16
   text: *id002
 scriptedEncounters:
-- x: 23
-  y: 18
+- x: 35
+  y: 28
   enemyIds: [lord_nocturne, bloodbones, bloodbones]
   flag: CS25_BOSS
   isBoss: true
-  message: 'The goblet falls. A shape in a red cloak stands before the throne, smiling: Lord Nocturne!'
+  message: 'In the narrow gallery the candles gutter. A shape in a red cloak blocks the way, smiling: Lord Nocturne!'

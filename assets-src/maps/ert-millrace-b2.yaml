@@ -2,7 +2,7 @@
 # The Millrace B2: the pump galleries, Locks B and C and the spillway.
 # Concept: the pump galleries, where the race drove the great wheel that drained the Deepmine; two locks in line, the second still full where the blast never reached it.
 # Distinct: the great pump wheel in its loft over Lock B; a dwarf barge sunk in B's bed; Lock C brimming, a chalk warning by its capstan; the spillway's chevron-cut chute; a trapdoor with no ring on this side.
-# Topology: the stair hall -> B's bed (LOW) -> its culvert -> C's ledge; C drained -> its bed -> the spillway (one way) -> B3; B HIGH: the pontoon to the wheel loft; C HIGH: the pontoon to the culvert alcove; the hatch from B3 up into the stair hall (one way).
+# Topology: the stair hall (both locks HIGH) -> B drained -> B's bed -> its culvert -> C's ledge; C drained -> its bed -> the spillway (one way) -> B3; B HIGH (as found): the pontoon to the wheel loft; C HIGH: the pontoon to the culvert alcove; the hatch from B3 up into the stair hall (one way).
 # legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: ert-millrace-b2
 name: The Millrace B2
@@ -33,17 +33,17 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWFFFFFFFFFFFFFFFFFFFFFFFWWWWFFFFFFFFFFFFFFFFFFWWW
   WWWWFFFFFFFFFFFFFFFFFFFFFFFWWWWFFFFFFFFFFFFFFFFFFWWW
-  WWWW----------________-----WWWW------------------WWW
-  WWWW----------________-----WWWW-----≈≈≈≈≈≈≈≈-----WWW
-  WWWW----------________-----WWWW-----≈≈≈≈≈≈≈≈-----WWW
-  WWWW----------________-----WWWW-----≈≈≈≈≈≈≈≈-----WWW
-  WWWW----------________-WWWWWWWW-----≈≈≈≈≈≈≈≈-----WWW
-  WWWW----------________-WWWWWWWW-----≈≈≈≈≈≈≈≈WWWWWWWW
-  WWWW----------------_--WWWWWWWW-----≈≈≈≈≈≈≈≈WWWWWWWW
-  WWWW---------WWWWWWW_WWWWWWWWWW-----≈≈≈≈-≈≈≈WWWWWWWW
-  WWWW---------WWWWWWW_FFFFFFFFFF----WWWWW-WWWWWWWWWWW
-  WWWWWW-------WWWWWWW_FFFFFFFFFF----WWWWWWWWWWWWWWWWW
-  WWWWWW-------WWWWWWW___________----WWWWWWWWWWWWWWWWW
+  WWWW-----------------------WWWW------------------WWW
+  WWWW----------≈≈≈≈≈≈≈≈-----WWWW-----≈≈≈≈≈≈≈≈-----WWW
+  WWWW----------≈≈≈≈≈≈≈≈-----WWWW-----≈≈≈≈≈≈≈≈-----WWW
+  WWWW----------≈≈≈≈≈≈≈≈-----WWWW-----≈≈≈≈≈≈≈≈-----WWW
+  WWWW----------≈≈≈≈≈≈≈≈-WWWWWWWW-----≈≈≈≈≈≈≈≈-----WWW
+  WWWW----------≈≈≈≈≈≈≈≈-WWWWWWWW-----≈≈≈≈≈≈≈≈WWWWWWWW
+  WWWW----------------≈--WWWWWWWW-----≈≈≈≈≈≈≈≈WWWWWWWW
+  WWWW---------WWWWWWW≈WWWWWWWWWW-----≈≈≈≈-≈≈≈WWWWWWWW
+  WWWW---------WWWWWWW≈FFFFFFFFFF----WWWWW-WWWWWWWWWWW
+  WWWWWW-------WWWWWWW≈FFFFFFFFFF----WWWWWWWWWWWWWWWWW
+  WWWWWW-------WWWWWWW≈≈≈≈≈≈≈≈≈≈≈----WWWWWWWWWWWWWWWWW
   WWWWWW-------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWW-------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWW-------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -74,6 +74,7 @@ entrances:
   hatch: [10, 19]
   r_loft: [23, 6]
   r_spill: [40, 11]
+  r_cledge: [32, 12]
 objects:
 - type: deco
   parts:
@@ -85,46 +86,50 @@ objects:
   walkable_rows: [1]
 - type: deco
   parts:
-  - [cs3_pontoon_grounded_0_0, cs3_pontoon_grounded_0_1]
+  - [cs3_pontoon_afloat_0_0, cs3_pontoon_afloat_0_1]
   x: 14
-  y: 5
+  y: 4
+  block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_pontoon_grounded_0_0, cs3_pontoon_grounded_0_1]
+  - [cs3_pontoon_afloat_0_0, cs3_pontoon_afloat_0_1]
   x: 16
-  y: 5
+  y: 4
+  block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_pontoon_grounded_0_0, cs3_pontoon_grounded_0_1]
+  - [cs3_pontoon_afloat_0_0, cs3_pontoon_afloat_0_1]
   x: 18
-  y: 5
+  y: 4
+  block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_pontoon_grounded_0_0, cs3_pontoon_grounded_0_1]
+  - [cs3_pontoon_afloat_0_0, cs3_pontoon_afloat_0_1]
   x: 20
-  y: 5
+  y: 4
+  block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_lock_gate_shut_0_0, cs3_lock_gate_shut_0_1]
-  - [cs3_lock_gate_shut_1_0, cs3_lock_gate_shut_1_1]
+  - [cs3_lock_gate_open_a_0_0, cs3_lock_gate_open_a_0_1]
+  - [cs3_lock_gate_open_a_1_0, cs3_lock_gate_open_a_1_1]
   x: 13
   y: 2
   on_wall: true
 - type: deco
   parts:
-  - [cs3_capstan_drain_0_0]
-  - [cs3_capstan_drain_1_0]
+  - [cs3_capstan_flood_0_0]
+  - [cs3_capstan_flood_1_0]
   x: 8
   y: 4
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_gauge_low_0_0]
-  - [cs3_gauge_low_1_0]
+  - [cs3_gauge_high_0_0]
+  - [cs3_gauge_high_1_0]
   x: 10
   y: 4
   behind_rows: 0
@@ -181,6 +186,12 @@ objects:
   parts:
   - [cs3_basin_rail_ns_0_0]
   x: 13
+  y: 5
+  behind_rows: 0
+- type: deco
+  parts:
+  - [cs3_basin_rail_ns_0_0]
+  x: 13
   y: 6
   behind_rows: 0
 - type: deco
@@ -199,7 +210,7 @@ objects:
   parts:
   - [cs3_basin_rail_ns_0_0]
   x: 22
-  y: 4
+  y: 5
   behind_rows: 0
 - type: deco
   parts:
@@ -369,13 +380,6 @@ objects:
   behind_rows: 0
 - type: deco
   parts:
-  - [cs3_sunken_barge_0_0, cs3_sunken_barge_0_1]
-  - [cs3_sunken_barge_1_0, cs3_sunken_barge_1_1]
-  x: 16
-  y: 6
-  behind_rows: 0
-- type: deco
-  parts:
   - [cs3_pump_wheel_0_0, cs3_pump_wheel_0_1]
   - [cs3_pump_wheel_1_0, cs3_pump_wheel_1_1]
   x: 24
@@ -428,6 +432,7 @@ npcs:
   chestFlag: CHEST_CS28_BARGE
   chestGold: 690
   dialog: [You found 690 G!]
+  showIf: CS28_LOCK_B
 - id: cs28_chest_alcove
   sprite: chest
   x: 47
@@ -458,7 +463,7 @@ encounters:
   weight: 1
 battleBackgrounds: {default: cave}
 no_unreachable_walkable:
-  reach_roots: [hatch, r_loft, r_spill]
+  reach_roots: [hatch, r_loft, r_spill, r_cledge]
 canSave: true
 exit: {map: overworld, entrance: ert_millrace}
 face_phase: band_top
@@ -467,25 +472,25 @@ noCanoe: true
 inspect:
 - x: 8
   y: 5
-  text: &id008 ['A sluice capstan, its iron pointer at DRAIN.', 'Turn it to FLOOD?']
+  text: &id004 ['A sluice capstan, its iron pointer at FLOOD.', 'Turn it to DRAIN?']
   toggleFlag: CS28_LOCK_B
-  onText: &id002 [Chains rattle. The lock gate swings open and the race pours in., 'The basin fills, and the pontoon lifts off the silt.']
-  offText: &id001 ['The gate shuts with a boom. Down in the basin a sluice gurgles, and the water drains away.', The pontoon settles on the silt.]
+  onText: &id001 ['The gate shuts with a boom. Down in the basin a sluice gurgles, and the water drains away.', The pontoon settles on the silt.]
+  offText: &id002 [Chains rattle. The lock gate swings open and the race pours in., 'The basin fills, and the pontoon lifts off the silt.']
 - x: 10
   y: 5
-  text: &id009
+  text: &id005
   - condition: CS28_LOCK_B
-    text: [A gauge post. The red float sits at HIGH.]
-  - text: [A gauge post. The red float sits at LOW.]
+    text: [A gauge post. The red float sits at LOW.]
+  - text: [A gauge post. The red float sits at HIGH.]
 - x: 31
   y: 12
-  text: &id011 ['A sluice capstan, its iron pointer at FLOOD.', 'Turn it to DRAIN?']
+  text: &id007 ['A sluice capstan, its iron pointer at FLOOD.', 'Turn it to DRAIN?']
   toggleFlag: CS28_LOCK_C
   onText: *id001
   offText: *id002
 - x: 33
   y: 12
-  text: &id012
+  text: &id008
   - condition: CS28_LOCK_C
     text: [A gauge post. The red float sits at LOW.]
   - text: [A gauge post. The red float sits at HIGH.]
@@ -494,7 +499,7 @@ inspect:
   text: ['The great pump wheel, its paddles green with weed.', It turned the pumps that kept the Deepmine dry.]
 - x: 33
   y: 7
-  text: &id015 ['Chalked on a board by the capstan: "C: keep it HIGH or the spill runs dry. - N."', 'The same hand has drawn a chute, and an arrow
+  text: &id010 ['Chalked on a board by the capstan: "C: keep it HIGH or the spill runs dry. - N."', 'The same hand has drawn a chute, and an arrow
       pointing down.']
 - x: 41
   y: 11
@@ -510,20 +515,20 @@ inspect:
   y: 28
   text: ['The pump-men''s mess: a long table, benches, a cold hearth.', Forty years of dust on the plates.]
 - x: 14
-  y: 5
-  text: &id003 [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
+  y: 4
+  text: [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
 - x: 16
-  y: 5
-  text: &id004 [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
+  y: 4
+  text: [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
 - x: 18
-  y: 5
-  text: &id005 [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
+  y: 4
+  text: [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
 - x: 20
-  y: 5
-  text: &id006 [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
+  y: 4
+  text: [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
 - x: 13
   y: 3
-  text: &id007 [A dwarf lock gate of iron-bound oak., Behind it the upper race runs full.]
+  text: &id003 [A dwarf lock gate of iron-bound oak., Behind it the upper race runs full.]
 - x: 36
   y: 4
   text: [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
@@ -538,7 +543,7 @@ inspect:
   text: [A dwarf pontoon of planks and barrels., It rides up and down with the water.]
 - x: 35
   y: 3
-  text: &id010 [A dwarf lock gate of iron-bound oak., Behind it the upper race runs full.]
+  text: &id006 [A dwarf lock gate of iron-bound oak., Behind it the upper race runs full.]
 - x: 13
   y: 8
   text: [Stone steps down into the basin., Worn smooth by boots and water.]
@@ -551,100 +556,72 @@ inspect:
 - x: 35
   y: 9
   text: [Stone steps down into the basin., Worn smooth by boots and water.]
-- x: 16
-  y: 7
-  text: &id013 ['A flat dwarf barge sunk in the silt, its hold full of ore.', Its planks are black with forty years of water.]
 - x: 24
   y: 5
-  text: &id014 ['The great pump wheel, its paddles green with weed.', 'It turned the Deepmine''s pumps, once.']
+  text: &id009 ['The great pump wheel, its paddles green with weed.', 'It turned the Deepmine''s pumps, once.']
 - x: 46
   y: 7
   text: ['A barrel lies on its side, its lid stove in.', It is empty.]
 - x: 13
   y: 29
   text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
-- x: 15
-  y: 5
-  text: *id003
-- x: 17
-  y: 5
-  text: *id004
-- x: 19
-  y: 5
-  text: *id005
-- x: 21
-  y: 5
-  text: *id006
 - x: 14
   y: 3
-  text: *id007
+  text: *id003
 - x: 8
   y: 4
-  text: *id008
+  text: *id004
   toggleFlag: CS28_LOCK_B
-  onText: *id002
-  offText: *id001
+  onText: *id001
+  offText: *id002
 - x: 10
   y: 4
-  text: *id009
+  text: *id005
 - x: 36
   y: 3
-  text: *id010
+  text: *id006
 - x: 31
   y: 11
-  text: *id011
+  text: *id007
   toggleFlag: CS28_LOCK_C
   onText: *id001
   offText: *id002
 - x: 33
   y: 11
-  text: *id012
-- x: 16
-  y: 6
-  text: *id013
-- x: 17
-  y: 6
-  text: *id013
-- x: 17
-  y: 7
-  text: *id013
+  text: *id008
 - x: 24
   y: 4
-  text: *id014
+  text: *id009
 - x: 25
   y: 4
-  text: *id014
+  text: *id009
 - x: 25
   y: 5
-  text: *id014
+  text: *id009
 - x: 33
   y: 6
-  text: *id015
+  text: *id010
 patches:
 - id: cs28_b_water
   flag: CS28_LOCK_B
-  ground: "\u2248"
+  ground: _
   cells:
-  - [14, 4]
-  - [15, 4]
-  - [16, 4]
-  - [17, 4]
-  - [18, 4]
-  - [19, 4]
-  - [20, 4]
-  - [21, 4]
+  - [14, 5]
+  - [15, 5]
+  - [16, 5]
+  - [17, 5]
+  - [18, 5]
+  - [19, 5]
+  - [20, 5]
+  - [21, 5]
   - [14, 6]
   - [15, 6]
-  - [16, 6]
-  - [17, 6]
   - [18, 6]
   - [19, 6]
   - [20, 6]
   - [21, 6]
   - [14, 7]
   - [15, 7]
-  - [16, 7]
-  - [17, 7]
   - [18, 7]
   - [19, 7]
   - [20, 7]
@@ -680,46 +657,44 @@ patches:
   - [28, 14]
   - [29, 14]
   - [30, 14]
+  bake_with: [cs28_b_barge]
 - id: cs28_b_pontoon
   flag: CS28_LOCK_B
-  ground: '-'
+  ground: _
   cells:
-  - [14, 5]
-  - [15, 5]
-  - [16, 5]
-  - [17, 5]
-  - [18, 5]
-  - [19, 5]
-  - [20, 5]
-  - [21, 5]
+  - [14, 4]
+  - [15, 4]
+  - [16, 4]
+  - [17, 4]
+  - [18, 4]
+  - [19, 4]
+  - [20, 4]
+  - [21, 4]
+  terrain: 1
   objects:
   - type: deco
     parts:
-    - [cs3_pontoon_afloat_0_0, cs3_pontoon_afloat_0_1]
+    - [cs3_pontoon_grounded_0_0, cs3_pontoon_grounded_0_1]
     x: 14
-    y: 5
-    block: false
+    y: 4
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_pontoon_afloat_0_0, cs3_pontoon_afloat_0_1]
+    - [cs3_pontoon_grounded_0_0, cs3_pontoon_grounded_0_1]
     x: 16
-    y: 5
-    block: false
+    y: 4
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_pontoon_afloat_0_0, cs3_pontoon_afloat_0_1]
+    - [cs3_pontoon_grounded_0_0, cs3_pontoon_grounded_0_1]
     x: 18
-    y: 5
-    block: false
+    y: 4
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_pontoon_afloat_0_0, cs3_pontoon_afloat_0_1]
+    - [cs3_pontoon_grounded_0_0, cs3_pontoon_grounded_0_1]
     x: 20
-    y: 5
-    block: false
+    y: 4
     behind_rows: 0
 - id: cs28_b_gate
   flag: CS28_LOCK_B
@@ -732,8 +707,8 @@ patches:
   objects:
   - type: deco
     parts:
-    - [cs3_lock_gate_open_a_0_0, cs3_lock_gate_open_a_0_1]
-    - [cs3_lock_gate_open_a_1_0, cs3_lock_gate_open_a_1_1]
+    - [cs3_lock_gate_shut_0_0, cs3_lock_gate_shut_0_1]
+    - [cs3_lock_gate_shut_1_0, cs3_lock_gate_shut_1_1]
     x: 13
     y: 2
     on_wall: true
@@ -747,8 +722,8 @@ patches:
   objects:
   - type: deco
     parts:
-    - [cs3_capstan_flood_0_0]
-    - [cs3_capstan_flood_1_0]
+    - [cs3_capstan_drain_0_0]
+    - [cs3_capstan_drain_1_0]
     x: 8
     y: 4
     behind_rows: 0
@@ -762,8 +737,8 @@ patches:
   objects:
   - type: deco
     parts:
-    - [cs3_gauge_high_0_0]
-    - [cs3_gauge_high_1_0]
+    - [cs3_gauge_low_0_0]
+    - [cs3_gauge_low_1_0]
     x: 10
     y: 4
     behind_rows: 0
@@ -910,6 +885,24 @@ patches:
     x: 33
     y: 11
     behind_rows: 0
+- id: cs28_b_barge
+  flag: CS28_LOCK_B
+  ground: _
+  cells:
+  - [16, 6]
+  - [17, 6]
+  - [16, 7]
+  - [17, 7]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs3_sunken_barge_0_0, cs3_sunken_barge_0_1]
+    - [cs3_sunken_barge_1_0, cs3_sunken_barge_1_1]
+    x: 16
+    y: 6
+    behind_rows: 0
+  bake_with: [cs28_b_water]
 keyItemGates:
 - {x: 40, y: 11, requiredFlag: CS28_LOCK_C, permanent: false, message: The spillway is under the water. Drain the chamber first.}
 - {x: 40, y: 12, requiredFlag: CS28_LOCK_C, permanent: false, message: The spillway is under the water. Drain the chamber first.}

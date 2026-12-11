@@ -45,31 +45,46 @@ ground: |
   WWWWWW------------------------WWWWWW
   WWWWWW------------------------WWWWWW
   WWWWWW------------------------WWWWWW
-  WWWWWW------------------------WWWWWW
-  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWW
-  WWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWW
-  WWWWWWWWWWWWW----------WWWWWWWWWWWWW
-  WWWWWWWWWWWWW----------WWWWWWWWWWWWW
-  WWWWWWWWWWWWW----------WWWWWWWWWWWWW
-  WWWWWWWWWWWWW----------WWWWWWWWWWWWW
-  WWWWWWWWWWWWW----------WWWWWWWWWWWWW
-  WWWWWWWWWWWWW----------WWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWW----xxx-----x-----------WWWWWW
+  WWWWWWWWWxxxxxxxxxxxxWWWWWWWWWWWWWWW
+  WWWWWWWWWxxxxxxxxxxxxWWWWWWWWWWWWWWW
+  WWWWWWWWWxxxxxxxxxxxxWWWWWWWWWWWWWWW
+  WWWWWWWWWxxxxxxxxxxxWWWWWWWWWWWWWWWW
+  WWWWWWWWWxxxxxxxxxxxxFFFFWWWWWWWWWWW
+  WWWWWWWWWWxxxxxxxxxxxFFFFWWWWWWWWWWW
+  WWWWWWWWWWWxxx----xx-----WWWWWWWWWWW
+  WWWWWWWWWWW--------------WWWWWWWWWWW
+  WWWWWWWWWWW--------------WWWWWWWWWWW
+  WWWWWWWWWWW--------------WWWWWWWWWWW
+  WWWWWWWWWWW--------------WWWWWWWWWWW
+  WWWWWWWWWWW--------------WWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [20, 20]
+  arrival: [21, 22]
   cs26_anchor_apothecary: [25, 10]
 objects:
 - type: deco
   parts:
+  - [r4b_ice_bridge_n_0_0]
+  - [r4b_ice_bridge_a_0_0]
+  - [r4b_ice_bridge_b_0_0]
+  - [r4b_ice_bridge_a_0_0]
+  - [r4b_ice_bridge_b_0_0]
+  - [r4b_ice_bridge_a_0_0]
+  - [r4b_ice_bridge_b_0_0]
+  - [r4b_ice_bridge_s_0_0]
+  x: 16
+  y: 15
+  walkable_rows: [0, 1, 2, 3, 4, 5, 6, 7]
+  behind_rows: 0
+  on_void: true
+- type: deco
+  parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 20
-  y: 18
+  x: 21
+  y: 20
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -132,8 +147,8 @@ npcs:
   chestItem: gold_armlet
   dialog: [You found a Gold Armlet!]
 transitions:
-- {x: 20, y: 19, targetMap: wat-hrimfell-3, targetEntrance: from_barrow}
-- {x: 21, y: 19, targetMap: wat-hrimfell-3, targetEntrance: from_barrow}
+- {x: 21, y: 21, targetMap: wat-hrimfell-3, targetEntrance: from_barrow}
+- {x: 22, y: 21, targetMap: wat-hrimfell-3, targetEntrance: from_barrow}
 encounterChance: 8
 encounters:
 - groups:
@@ -157,11 +172,21 @@ canSave: true
 exit: {map: overworld, entrance: wat_hrimfell}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, foam: glint, ground2: _, rubble: cs6t_hrimfell_rubble}
+depth:
+  rects:
+  - [7, 13, 22, 24]
+  layers:
+  - {image: hrimfell_far, factor: 0.4}
+  - {image: hrimfell_mid, factor: 0.65}
 noCanoe: true
 inspect:
 - x: 17
   y: 6
   text: &id001 ['The jarl''s bier, empty. Frost has drawn the shape of a giant on its stone.', His axe is gone from the bier's foot.]
+- x: 15
+  y: 21
+  text: ['A bridge of old blue ice spans the chasm before the barrow, one giant''s stride wide.', Axe-marks are cut in it for footholds. They
+      are the size of a man.]
 - x: 8
   y: 6
   text: [A runestone carved with a flame over three doors.]
@@ -199,9 +224,9 @@ inspect:
   y: 14
   text: *id002
 scriptedEncounters:
-- x: 17
-  y: 15
+- x: 16
+  y: 18
   enemyIds: [jarl_hrimgar, winter_wolf, winter_wolf]
   flag: CS26_BOSS
   isBoss: true
-  message: 'Frost cracks across the barrow. A giant rises from the cold with his wolves: Jarl Hrimgar!'
+  message: 'Frost cracks along the ice bridge. A giant strides out onto it from the barrow with his wolves: Jarl Hrimgar!'

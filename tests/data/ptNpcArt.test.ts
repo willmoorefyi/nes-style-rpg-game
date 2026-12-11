@@ -19,6 +19,8 @@ const CLASS_IDS = new Set((parse(readFileSync('assets/data/classes.yaml', 'utf-8
 // NPC sheets imported after the PT batch have their own tests: the keep's bat (it hovers; tests/data/keepBats.test.ts)
 // NPU (user ruling 2026-12-07): the 26 Bedrock NPC sheets redrawn by the user in ChatGPT (two per image)
 const NPU = ['bahamut', 'dr_unne', 'dragon_elder', 'dragon_guard', 'dragon_hatchling', 'dragon_matron', 'dragon_sage', 'dragon_youth', 'dwarf_child', 'dwarf_elder', 'dwarf_guard', 'dwarf_miner', 'dwarf_nerrick', 'dwarf_smith', 'dwarf_trader', 'dwarf_woman', 'fairy', 'luf_citizen_f', 'luf_citizen_m', 'luf_senator', 'mermaid', 'robot_ancient', 'robot_sentry', 'sage_earth', 'sage_flame', 'sage_star'];
+// playtest fix 4 (CS-L194): the Ice Cavern's two ice-cutters, self-approved 2026-12-11
+const ICE_CUTTERS = ['ice_cutter_brannoc', 'ice_cutter_hesk'];
 const LATER_NPCS = new Set(['bat', 'luf_scholar', 'luf_youth', 'luf_matron', 'queen']);
 const IDS = Object.keys(recipes).filter((id) => !CLASS_IDS.has(id) && !LATER_NPCS.has(id));
 const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${id}/field.json`, 'utf-8')) as {
@@ -47,9 +49,9 @@ function cell(id: string, r: number, c: number): number[][] {
 }
 
 describe('PT: the user-rendered field sheets', () => {
-  it('there are 48 recipes (PT: 12 townsfolk, 7 elves, the broom, the dancer; NPU: the 26 former Bedrock NPCs; CS-7: the mammoth)', () => {
+  it('there are 50 recipes (PT: 12 townsfolk, 7 elves, the broom, the dancer; NPU: the 26 former Bedrock NPCs; CS-7: the mammoth; playtest fix 4: the two ice-cutters)', () => {
     expect(IDS.sort()).toEqual([...NPU, 'boy', 'broom', 'dancer', 'elf_child', 'elf_elder', 'elf_guard', 'elf_mage',
-      'elf_man', 'elf_prince', 'elf_woman', 'girl', 'healer', 'labourer', 'mammoth', 'old_woman', 'pilgrim', 'pirate_crew', 'sailor',
+      'elf_man', 'elf_prince', 'elf_woman', 'girl', 'healer', 'ice_cutter_brannoc', 'ice_cutter_hesk', 'labourer', 'mammoth', 'old_woman', 'pilgrim', 'pirate_crew', 'sailor',
       'scholar', 'sea_captain', 'townsman', 'young_woman'].sort());
   });
 
@@ -113,7 +115,8 @@ describe('PT: the user-rendered field sheets', () => {
 
   it.each(IDS)('%s: in the 2x field atlas and the 1x legacy atlas (its Look)', (id) => {
     expect(atlas.sheets[id]).toBeDefined();
-    if (!['fairy', 'mermaid'].includes(id)) expect(legacy.sheets[id]).toBeDefined();   // LM5's two never had a 1x Look
+    // LM5's two and the Ice Cavern's ice-cutters (playtest fix 4) have no 1x Look
+    if (!['fairy', 'mermaid', ...ICE_CUTTERS].includes(id)) expect(legacy.sheets[id]).toBeDefined();
   });
 });
 
@@ -131,7 +134,8 @@ describe('PT-5: where the maps place the new sheets', () => {
   it.each(IDS)('%s: placed at least once, and approved by the user', (id) => {
     expect(allMaps.some((m) => mapNpcs(m).some((n) => n.sprite === id)), id).toBe(true);
     const m = meta(id);
-    expect(m.approved).toBe(NPU.includes(id) ? '2026-12-07' : id === 'mammoth' ? '2026-12-10' : '2026-11-26');
+    expect(m.approved).toBe(NPU.includes(id) ? '2026-12-07' : id === 'mammoth' ? '2026-12-10'
+      : ICE_CUTTERS.includes(id) ? '2026-12-11' : '2026-11-26');
     expect(m.user_review).toBeTruthy();
   });
 

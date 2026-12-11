@@ -144,12 +144,7 @@ inspect:
   y: 22
   text: *id002
 exit: {map: overworld, entrance: wat_oasis}
-dark:
-  lightFlag: CS20_SHUTTER
-  radius: 4
-  radiusUnlit: 1
-  rects:
-  - [2, 6, 41, 14]
+dark: {lightFlag: CS20_SHUTTER, radius: 4, radiusUnlit: 1, all: true}
 noCanoe: true
 patches:
 - id: cs20_shutter_sun_shutter_shut_30_4

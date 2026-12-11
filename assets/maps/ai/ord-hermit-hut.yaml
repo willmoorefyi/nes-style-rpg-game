@@ -9,8 +9,10 @@ art:
   chunk: 16
   below: [assets/maps/ai/ord-hermit-hut/below_0_0.png, assets/maps/ai/ord-hermit-hut/below_0_1.png]
   above: [assets/maps/ai/ord-hermit-hut/above_0_0.png, assets/maps/ai/ord-hermit-hut/above_0_1.png]
+  patches: {cs18_hatch_open: assets/maps/ai/ord-hermit-hut/patch_cs18_hatch_open.png}
 entrances:
   arrival: [9, 12]
+  hatch: [8, 7]
   cs18_anchor_ninja: [15, 6]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
@@ -24,28 +26,43 @@ npcs:
   y: 7
   dialog:
   - condition: CHEST_CS18_HERMIT
-    text: ['Oddo: Keep it. A man who has given up the blade has no use for what goes with it.', 'Oddo: If you pass the glen by the crescent lake, tell them old Oddo still fishes. They will not believe you.']
+    text: ['Oddo: So you walked my road. Keep the box; a man who has given up the blade has no use for what goes with it.', 'Oddo: If you pass the glen by the crescent lake, tell them old Oddo still fishes.
+        They will not believe you.']
+  - condition: CS18_TRIAL
+    text: ['Oddo: I heard the hatch go. The box is yours; I only kept it for someone who would listen to an old man.']
   - text: ['Oddo: Visitors. The dragons never knock, so you must be people. Sit; the stew is mostly fish.', 'Oddo: Once I wore black and walked on rooftops for the Shadow Glen. Now I walk on nothing but
-        this islet.', 'Oddo: The chest by my desk holds what I kept of that life. Take it; it should see the world again.']
-- id: cs18_chest_hermit
-  sprite: chest
-  x: 16
-  y: 9
-  chestFlag: CHEST_CS18_HERMIT
-  chestItem: mythril_shield
-  dialog: [You found a Mythril Shield!]
+        this islet.', 'Oddo: What I kept of that life is under the floor, behind my old trial. The hatch is in the middle of the floor.', 'Oddo: My journal down there tells the road I came by. Walk it the
+        way I did, and the box is yours.']
 transitions:
 - {x: 9, y: 15, targetMap: overworld, targetEntrance: ord_hermit}
 - {x: 10, y: 15, targetMap: overworld, targetEntrance: ord_hermit}
+- {x: 8, y: 6, targetMap: ord-hermit-cellar, targetEntrance: arrival, requiredFlag: CS18_HATCH}
 name: The Hermit's Hut
 music: town
 encounterChance: 0
 battleBackgrounds: {default: shoreline}
 canSave: true
+keyItemGates:
+- x: 8
+  y: 6
+  requiredFlag: CS18_HATCH
+  permanent: false
+  message:
+  - condition: CS18_HATCH
+    text: [The trapdoor stands open.]
 inspect:
 - x: 16
   y: 5
   text: ['A small black shrine. Inside, a scroll tied with red cord and a single throwing star.', The scroll's seal is the Shadow Glen's.]
+- x: 8
+  y: 6
+  text:
+  - condition: CS18_HATCH
+    text: [The trapdoor stands open. A ladder goes down into the rock.]
+  - text: ['A trapdoor in the boards, an iron ring set in it.', 'Lift it?']
+  setFlag: CS18_HATCH
+  once: true
+  onText: [You heave the trapdoor up. A ladder goes down into the dark.]
 - x: 5
   y: 10
   text: &id001 [An arch of two whale ribs lashed with tarred rope. A shell charm hangs from it.]
@@ -93,3 +110,9 @@ inspect:
   text: *id006
 exit: {map: overworld, entrance: ord_hermit}
 noCanoe: true
+patches:
+- id: cs18_hatch_open
+  flag: CS18_HATCH
+  cells:
+  - [8, 6]
+  terrain: 8

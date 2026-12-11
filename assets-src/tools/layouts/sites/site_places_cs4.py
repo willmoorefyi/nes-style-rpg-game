@@ -22,5 +22,6 @@ def _set(place: str, carpet: float = 0.8, ceiling: float = 1.0) -> dict:
 PLACES_CS4 = {"keel": _set("keel", ceiling=0.6),  # site 12, the Sand-Keel: a buried sky-ship's decks and holds
               "mistwood": _set("mistwood"),       # site 13, the Mistwood: fog forest, mossy path, black pools
               "glen": _set("glen"),               # site 13, the Shadow Glen: the ninja village's bamboo and flags
+              "glen_home": _set("glen_home"),     # site 13, round 4 (CS-L175): the glen's homes, cedar and tatami
               "ember": _set("ember"),             # site 14, the Ember Shrine: basalt, cinder flags, lava channels
               "frost": _set("frost")}             # site 15, the Frost Shrine: glacier ice, snow flags, glare ice

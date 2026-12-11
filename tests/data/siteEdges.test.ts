@@ -1,5 +1,6 @@
 /**
- * Playtest fix 2026-12-09 (the edge sweep): no Classic site prop carries a baked square of floor or wall. The coal
+ * Playtest fix 2026-12-09 (the edge sweep): no Classic site prop (nor a converted classic dungeon's,
+ * CS-L196) carries a baked square of floor or wall. The coal
  * heap and the pump wheel came in as squares of their render's ground, so the prop met the floor with a hard straight
  * cut. Every piece of the site sheets (`gen/approved/town/cs<n>_sites`) that stands or lies on the floor must have a
  * drawn silhouette: its opaque box may not be filled solid with three or more sides running flush along it. Floor
@@ -29,6 +30,11 @@ const SQUARE_BY_DESIGN: Record<string, string> = {
   cs6_bulkhead_jammed: 'a bulkhead filling its doorway',
 };
 
+/** Every prop sheet of the site construction path (prefix, sheet): the sites' packs and the converted classic
+ *  dungeons' (playtest fix 4, CS-L196: the Ice Cavern's `ice_props`). */
+const SHEETS: Array<[string, string]> = [1, 2, 3, 4, 5, 6, 7].map((k): [string, string] => [`cs${k}`, `cs${k}_sites`])
+  .concat([['ice', 'ice_props']]);
+
 interface Piece { at: [number, number]; cells: [number, number]; kind?: string | null }
 
 function squareSides(img: ReturnType<typeof readRgbaPng>, x0: number, y0: number, w: number, h: number) {
@@ -47,14 +53,14 @@ function squareSides(img: ReturnType<typeof readRgbaPng>, x0: number, y0: number
 }
 
 describe('site props have drawn edges, not baked squares', () => {
-  for (const k of [1, 2, 3, 4, 5, 6, 7]) {
-    it(`cs${k}_sites`, () => {
-      const meta = JSON.parse(readFileSync(`${DIR}/cs${k}_sites.json`, 'utf8')) as { tile: number; pieces: Record<string, Piece> };
-      const img = readRgbaPng(`${DIR}/cs${k}_sites.png`);
+  for (const [pre, sheet] of SHEETS) {
+    it(sheet, () => {
+      const meta = JSON.parse(readFileSync(`${DIR}/${sheet}.json`, 'utf8')) as { tile: number; pieces: Record<string, Piece> };
+      const img = readRgbaPng(`${DIR}/${sheet}.png`);
       const T = meta.tile;
       const bad: string[] = [];
       for (const [name, p] of Object.entries(meta.pieces)) {
-        const id = `cs${k}_${name}`;
+        const id = `${pre}_${name}`;
         if (POSES[id] === 'floor' || p.kind === 'wall' || p.kind === 'floor' || SQUARE_BY_DESIGN[id]) continue;
         const s = squareSides(img, p.at[0] * T, p.at[1] * T, p.cells[0] * T, p.cells[1] * T);
         if (s && s.fill >= 0.95 && s.sides >= 3) bad.push(`${id} (fill ${s.fill.toFixed(2)}, ${s.sides} straight sides)`);
@@ -65,9 +71,9 @@ describe('site props have drawn edges, not baked squares', () => {
 
   it('every exemption names a piece that exists', () => {
     const all = new Set<string>();
-    for (const k of [1, 2, 3, 4, 5, 6, 7]) {
-      const meta = JSON.parse(readFileSync(`${DIR}/cs${k}_sites.json`, 'utf8')) as { pieces: Record<string, Piece> };
-      for (const n of Object.keys(meta.pieces)) all.add(`cs${k}_${n}`);
+    for (const [pre, sheet] of SHEETS) {
+      const meta = JSON.parse(readFileSync(`${DIR}/${sheet}.json`, 'utf8')) as { pieces: Record<string, Piece> };
+      for (const n of Object.keys(meta.pieces)) all.add(`${pre}_${n}`);
     }
     expect(Object.keys(SQUARE_BY_DESIGN).filter((id) => !all.has(id))).toEqual([]);
   });

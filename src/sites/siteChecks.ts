@@ -6,7 +6,7 @@
 import { SITE_FLAG } from '../core/GameFlags.js';
 import type { MapData } from '../types/index.js';
 import { blinkFlagNames } from '../systems/fieldRulesRails.js';
-import { crackFlagNames } from '../systems/fieldRulesWind.js';
+import { crackBrokenFlags, crackFlagNames } from '../systems/fieldRulesWind.js';
 import { derivedFlagNames } from '../systems/fieldRulesTide.js';
 import type { SiteSolverInput } from './siteSolver.js';
 
@@ -57,7 +57,7 @@ export function siteReadFlags(maps: ReadonlyMap<string, MapData>): string[] {
   const add = (f: string | undefined): void => { if (f && SITE_FLAG.test(f)) out.add(f); };
   const flagged = (o: { requiredFlag?: string; requiredFlags?: string[] }): void => { add(o.requiredFlag); (o.requiredFlags ?? []).forEach(add); };
   const display = new Set([...maps.values()].flatMap((m) => [...(m.sequences ?? []).flatMap((q) => q.stepFlags ?? []),
-    ...blinkFlagNames(m), ...crackFlagNames(m), ...derivedFlagNames(m)]));   // CS-3: a warden's blink; CS-5: cracks; CS-6: the tide and flames (S6's)
+    ...blinkFlagNames(m), ...crackFlagNames(m), ...crackBrokenFlags(m), ...derivedFlagNames(m)]));   // CS-3: a warden's blink; CS-5: cracks (CS-L181: a broken floor's hole); CS-6: the tide and flames (S6's)
   for (const m of maps.values()) {
     (m.keyItemGates ?? []).forEach(flagged);
     m.transitions.forEach(flagged);

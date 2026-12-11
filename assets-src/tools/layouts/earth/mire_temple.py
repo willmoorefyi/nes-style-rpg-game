@@ -26,6 +26,7 @@ NOTE = ("Concept: the fen-folk's temple, sunk to its knees in the peat; the basi
 W, H = 44, 36
 HALL = [(x, 10) for x in range(5, 39)]
 BOSS = (21, 23)
+WARDENS = [(4, 10), (39, 10)]                                  # the hall's profile wardens (top cells), facing in
 
 
 def build() -> tuple[SiteFloor, dict]:
@@ -42,14 +43,19 @@ def build() -> tuple[SiteFloor, dict]:
         g.carve(*r, "-")
     for x in (9, 14, 19, 25, 30, 35):                          # the pillar alcoves (cover), north of the hall
         g.set(x, 9, "-")
-    g.set(39, 10, "-")                                         # the hall's east bay
+    for x, y in WARDENS:                                       # the wardens' plinths at the hall's two ends
+        g.set(x, y, "-")
+    g.set(33, 9, "-")                                          # the hall's bay (its chest; the east end is a warden's)
     g.carve(15, 5, 28, 6, "_")                                 # the narthex's silted flags
     g.rect(19, 15, 24, 17, "≈")                                # the brood pool
     g.faces(2)
     f.stairs_up(21, 2, "ert-basilisk-mire", "temple_top")
     blinks: list[dict] = []
     hazards: list[dict] = []
-    lane(f, 4, HALL, (5, 8), wall=True, wardens=[(5, 8), (38, 8)], phase=700, blinks=blinks, hazards=hazards)
+    # CS-L171 (rule 26 / 39): the hall's wardens are profile statues standing at its two ends, their eyes in the hall's
+    # row, each glare coming out of its eyes along the whole hall (they were wall reliefs above the hall looking south,
+    # the glare starting in front of them and running off sideways)
+    lane(f, 4, HALL, WARDENS[0], wardens=WARDENS, faces=["e", "w"], phase=700, blinks=blinks, hazards=hazards)
     f.deco(cs3("egg_clutch", 2, 1), 25, 16, behind_rows=0)
     f.deco(cs3("petrified_man", 1, 2), 18, 25, behind_rows=0)
     f.deco(cs3("petrified_man", 1, 2), 25, 25, behind_rows=0)
@@ -59,7 +65,7 @@ def build() -> tuple[SiteFloor, dict]:
     place(f, "bone_pile", 3, 15)
     place(f, "skeleton_slumped", 27, 14)
     place(f, "skull", 36, 21)
-    f.npcs += [chest(N, "hall_bay", 39, 10), chest(N, "west_vestry", 4, 18), chest(N, "brood_pool", 17, 17),
+    f.npcs += [chest(N, "hall_bay", 33, 9), chest(N, "west_vestry", 4, 18), chest(N, "brood_pool", 17, 17),
                chest(N, "east_vestry", 40, 17, last=True), chest(N, "court", 25, 30, boss=True)]
     return f, {"blinks": blinks, "hazards": hazards}
 

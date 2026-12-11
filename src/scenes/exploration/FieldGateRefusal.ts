@@ -6,16 +6,20 @@
  * refused so: the locked doors (mystic_key), the bridge, the time gate. A gate whose message resolves empty (a
  * conditional message with only its open line) refuses silently (CS-7: a gate on a lever's own cell, so a press there
  * reaches the lever, CS-L138).
+ *
+ * Playtest fix 4 (CS-L172): a step into a blocked cell (`blocked`) that a map refusal covers (`MapData.refusals`, the
+ * rot mist) says its lines the same way, once per press.
  */
 import type { InputManager } from '../../core/InputManager.js';
 import type { MapData } from '../../types/index.js';
 import { gateCheck, gateRefusal, type FieldState } from '../../systems/fieldRules.js';
+import { refusalAt } from '../../systems/fieldRefusals.js';
 
 export interface GateRefusalDeps {
   map: () => MapData | null;
   /** The hero's cell and the field state of its mode now (FieldVehicles.fieldState). */
   hero: () => { x: number; y: number; state: FieldState } | null;
-  say: (message: string) => void;
+  say: (message: string | string[]) => void;
   input: Pick<InputManager, 'isPressed'>;
 }
 
@@ -44,6 +48,20 @@ export class FieldGateRefusal {
       this.refused = key;
       const message = gateCheck(gate, hero.state).message;
       if (message) this.deps.say(message);               // CS-7: an empty message refuses silently (a look's own cell)
+    }
+    return true;
+  }
+
+  /** CS-L172: the hero bumped the blocked cell `to`; a map refusal there says its lines once per press. */
+  blocked(to: { x: number; y: number }): boolean {
+    const map = this.deps.map();
+    const hero = this.deps.hero();
+    if (!map || !hero) return true;
+    const lines = refusalAt(map, to, hero.state.flags);
+    const key = `${to.x},${to.y}`;
+    if (lines && this.refused !== key) {
+      this.refused = key;
+      this.deps.say(lines);
     }
     return true;
   }

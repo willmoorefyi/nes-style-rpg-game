@@ -220,6 +220,12 @@ def user_check(meta: dict) -> str | None:
     if meta.get("tool") == "assets-src/gen/cs7_art_cut.py":   # pass CS-7: the WIND pack (renders only)
         from gen import cs7_art_cut as CS7
         return CS7.check(meta)
+    if meta.get("tool") == "assets-src/gen/ice_art_cut.py":   # playtest fix 4: the Ice Cavern's props (renders only)
+        from gen import ice_art_cut as ICE
+        return ICE.check(meta)
+    if meta.get("tool") == "assets-src/gen/r4b_art_cut.py":   # playtest fix 4: the boss approaches (renders only)
+        from gen import r4b_art_cut as R4B
+        return R4B.check(meta)
     if meta.get("tool") == "assets-src/gen/cs2_tex_cut.py":   # CS-2 fix, CS-3: the matched texture sets (both packs)
         from gen import cs2_tex_cut as CT
         return CT.check(meta)

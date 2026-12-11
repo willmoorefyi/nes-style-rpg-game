@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_wnd_common import VAULT, chest, cs7, deco_at, extra, floor, pair, table_lines  # noqa: E402
 from lufenia_people import written  # noqa: E402
+from sites.site_span import depth, pit, span  # noqa: E402
 
 N = 24
 EXIT = ("lufenia", "lufenia_vaults")
@@ -125,11 +126,14 @@ def b2():
 def b3():
     f = floor(N, "wnd-star-vaults-b3", "The Star Vaults, the eye", 44, 34, SCRIPT, "vaults", EXIT)
     g = f.g
-    for r in ((17, 24, 26, 30), (21, 19, 22, 23), (8, 5, 35, 18)):   # the stair foot, the passage, the eye
+    for r in ((15, 25, 30, 31), (8, 5, 35, 18)):   # the stair foot, the eye
         g.carve(*r, "-")
     g.carve(12, 8, 31, 16, "_")
+    stair = {(x, y) for x in range(27, 31) for y in range(22, 26)}
+    pit(f, 20, 19, 24, 7, 7, kind="void", seed=2403, keep=stair)   # the star-well before the eye (CS-L163)
     g.faces(2)
-    f.stairs_up(24, 22, "wnd-star-vaults-b2", "from_b3")
+    boss = span(f, "star_span", 20, 19, 24, "south")
+    f.stairs_up(28, 23, "wnd-star-vaults-b2", "from_b3")
     f.deco(cs7("orrery", 2, 2), 21, 6)
     f.look(21, 7, "The vault's great orrery, its worlds of crystal turning on their own.",
            "Under it a well of stars opens in the floor, and something in the well opens an eye.")
@@ -138,11 +142,14 @@ def b3():
         f.deco(cs7("star_brazier", 1, 2), x, y)
     for x in (13, 30):
         f.deco(cs7("star_chart", 2, 2), x, 3, on_wall=True)
-    f.deco(cs7("telescope", 1, 2), 18, 26)
-    f.boss(21, 18, ["starseer", "bigeyes", "bigeyes"],
-           "The eye in the well rises out of it, wreathed in stars, its servants at its side: the Starseer!")
-    chests = [chest(N, "foot", 26, 30), chest(N, "eye_west", 8, 17, last=True), chest(N, "orrery", 24, 7, boss=True)]
-    return f, {"arrival": [24, 24]}, chests, {}
+    f.deco(cs7("telescope", 1, 2), 17, 27)
+    f.look(19, 24, "A span of night-blue stone, inlaid with gold stars, crosses a well of stars before the eye.",
+           "It is one stride wide. Far below it, the stars turn.")
+    f.boss(*boss, ["starseer", "bigeyes", "bigeyes"],
+           "The stars under the span go dark. The eye rises out of the well beside you, its servants at its side: "
+           "the Starseer!")
+    chests = [chest(N, "foot", 30, 31), chest(N, "eye_west", 8, 17, last=True), chest(N, "orrery", 24, 7, boss=True)]
+    return f, {"arrival": [28, 25]}, chests, {"depth": depth(f, "vaults_far", "vaults_mid")}
 
 
 def main() -> None:

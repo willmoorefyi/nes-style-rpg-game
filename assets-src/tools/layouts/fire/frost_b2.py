@@ -4,7 +4,7 @@ assets-src/maps/fir-frost-shrine-b2.yaml.
   python3 -I assets-src/tools/layouts/fire/frost_b2.py && python3 -I assets-src/tools/build_map.py fir-frost-shrine-b2
 
 The stair from B1 comes down at the stair foot (design sheet ~/temp/ff-game/cs4/design/site_15.md 4). The cross field
-above it has four snow islands, a chest on one; its east gap leads to the frozen colonnade, walked; the colonnade's
+above it has two snow islands, a chest on one, and a fence of posts over the snow; its east gap leads to the frozen colonnade, walked; the colonnade's
 north door opens on the altar field, whose posts bring a careful party to the foot of the dais's one gap. The Rime
 Wyrm coils in it: a slide stops in front of it and the party steps up by hand. The altar of winter stands on the
 dais, the boss chest behind it.
@@ -26,16 +26,18 @@ NOTE = ("Concept: the glacier shrine's lower hall, where the frost-keepers held 
         "Topology: the stair foot -> the cross field (four islands, a chest) -> the colonnade (a chest) -> the altar "
         "field -> the dais's gap (the Rime Wyrm) -> the dais (the altar, the boss chest).")
 W, H = 44, 40
+# round 4 (CS-L174): the east gap is no longer one slide up the field's edge; a fence of three posts closes the east
+# columns over the snow, and the way is five slides (up to the west island, east to the post, down, east, up)
 CROSS = ["##############",
          "#~~~~~~~~~~~~#",
          "#~~~~~~o~~~~~#",
-         "#~~I~~~~~~o~~#",
+         "#~~~~~~~~~o~~#",
          "#~~~~~~~~~IC~#",
          "#~~~~~~~~~~~~#",
          "#~~~~~~~~~~~o#",
-         "#~II~~~~~~~o~X",
-         "#~~~~~~~~I~~~#",
-         "#o~~~~~~~~~~~#",
+         "#~~I~~~~~~~o~X",
+         "#~~~~~~~~o~~~#",
+         "#o~~~~~~~~ooo#",
          "#............#",
          "####E#########"]
 ALTAR = ["##########B#####",
@@ -67,7 +69,7 @@ def build() -> tuple[SiteFloor, list]:
     g.faces(2)
     f.stairs_up(4, 30, "fir-frost-shrine-b1", "from_b2")
     (bx, by), = altar["B"]
-    f.boss(bx, by, ["rime_wyrm", "winter_wolf", "winter_wolf"], "The Rime Wyrm uncoils from the altar's gap, rime falling!")
+    f.boss(bx, by - 1, ["rime_wyrm", "winter_wolf", "winter_wolf"], "The Rime Wyrm uncoils from the altar's gap, rime falling!")
     f.look(bx + 1, by, "Frost-white scales as big as shields lie in the gap.", "The cold here bites through boots.")
     # the stair foot and the colonnade
     f.deco(cs4("crampon_rack", 1, 2), 9, 30, on_wall=True)

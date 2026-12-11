@@ -216,7 +216,7 @@ objects:
   - [cs3_temple_stair_down_1_0, cs3_temple_stair_down_1_1]
   x: 7
   y: 4
-  walkable_rows: [0]
+  walkable_rows: [1]
   behind_rows: 0
 - type: deco
   parts:
@@ -267,8 +267,8 @@ npcs:
 transitions:
 - {x: 6, y: 45, targetMap: overworld, targetEntrance: ert_mire}
 - {x: 7, y: 45, targetMap: overworld, targetEntrance: ert_mire}
-- {x: 7, y: 4, targetMap: ert-basilisk-temple, targetEntrance: arrival}
-- {x: 8, y: 4, targetMap: ert-basilisk-temple, targetEntrance: arrival}
+- {x: 7, y: 5, targetMap: ert-basilisk-temple, targetEntrance: arrival}
+- {x: 8, y: 5, targetMap: ert-basilisk-temple, targetEntrance: arrival}
 encounterChance: 8
 encounters:
 - groups:
@@ -488,7 +488,7 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gaze_glare_0_0]
+    - [cs3_gaze_fan_w_0_0]
     x: 43
     y: 37
     block: false
@@ -717,6 +717,20 @@ patches:
   - type: deco
     parts:
     - [cs3_warden_w_open_0_0]
+    - [cs3_warden_w_open_1_0]
+    x: 44
+    y: 37
+    behind_rows: 0
+- id: cs11_root_1_0
+  flag: CS11_GAZE_1
+  ground: '-'
+  cells:
+  - [44, 37]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs3_warden_w_gaze_0_0]
     - [cs3_warden_w_open_1_0]
     x: 44
     y: 37
@@ -982,7 +996,7 @@ patches:
   objects:
   - type: deco
     parts:
-    - [cs3_gaze_glare_0_0]
+    - [cs3_gaze_fan_e_0_0]
     x: 12
     y: 5
     block: false
@@ -1207,6 +1221,20 @@ patches:
   - type: deco
     parts:
     - [cs3_warden_e_open_0_0]
+    - [cs3_warden_e_open_1_0]
+    x: 11
+    y: 5
+    behind_rows: 0
+- id: cs11_root_3_0
+  flag: CS11_GAZE_3
+  ground: '-'
+  cells:
+  - [11, 5]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs3_warden_e_gaze_0_0]
     - [cs3_warden_e_open_1_0]
     x: 11
     y: 5

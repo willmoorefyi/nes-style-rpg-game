@@ -19,7 +19,7 @@ const SITES = parse(readFileSync('assets/data/sites.yaml', 'utf-8')) as { sites:
 const PLACES = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_places.json', 'utf-8')) as {
   types: Record<string, { floors: string[]; walls: string[]; edges: { rubble?: string; ground2?: string } }> };
 const SEAM_REPAIR = 1.4;
-const PLACES4 = ['keel', 'mistwood', 'glen', 'ember', 'frost'];
+const PLACES4 = ['keel', 'mistwood', 'glen', 'glen_home', 'ember', 'frost'];   // glen_home: round 4, CS-L175
 
 describe('CS-4: the FIRE sites\' matched texture sets', () => {
   it('the sheet rebuilds from the tracked renders (cs2_tex_cut.py --pack cs4 --check)', () => {

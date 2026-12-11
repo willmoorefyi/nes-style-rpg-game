@@ -7,7 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { SITES, sourceRaw } from '../helpers/sitesRepo.js';
+import { CLASSIC_MAPS, SITES, sourceRaw } from '../helpers/sitesRepo.js';
 
 type Place = { floors: string[]; walls: string[]; props: string[] };
 const POLICY = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_places.json', 'utf-8')) as
@@ -47,6 +47,11 @@ describe('L10: materials by place type', () => {
         expect(materialErrors(m.place, sourceRaw(m.id) as unknown as Src)).toEqual([]);
       });
     }
+  }
+  for (const m of CLASSIC_MAPS) {           // the converted classic dungeons (CS-L196)
+    it(`${m.id} (${m.place}, classic)`, () => {
+      expect(materialErrors(m.place, sourceRaw(m.id) as unknown as Src)).toEqual([]);
+    });
   }
 
   it('the A1 place types', () => {

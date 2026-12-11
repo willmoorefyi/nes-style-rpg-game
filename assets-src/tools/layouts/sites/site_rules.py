@@ -54,8 +54,23 @@ def poses(objects: list[dict], where: str) -> None:
                 o.pop(key, None)
 
 
-def solid_states(objects: list[dict], patches: list[dict]) -> None:
-    """L15: every flag-driven prop drawn whole on the below layer, its OFF base and its ON patch object alike."""
+WET = "≈~"   # the water legend chars a patch floods with
+
+
+def solid_states(objects: list[dict], patches: list[dict], npcs: list[dict] | None = None, g=None) -> None:
+    """L15: every flag-driven prop drawn whole on the below layer, its OFF base and its ON patch object alike; and
+    CS-L143 (rule 32): a chest in flood-toggled water is fully submerged and hidden while the water is up (a patch that
+    floods its cell: `hideIf` its flag; one that drains it: `showIf`). A base object on a flooding patch's cells is
+    already left out of the patch's art (build_hooks.bake_patches), so it sinks out of sight with the chest."""
+    for p in patches:
+        floods = p["ground"] in WET
+        drains = g is not None and not floods and any(g[c[0], c[1]] in WET for c in p["cells"])
+        for n in npcs or []:
+            if (floods or drains) and [n["x"], n["y"]] in p["cells"]:
+                key = "hideIf" if floods else "showIf"
+                if n.get(key, p["flag"]) != p["flag"]:
+                    raise SystemExit(f"{n['id']}: stands in {p['id']}'s water but already has {key} {n[key]}")
+                n[key] = p["flag"]
     flagged = {tuple(c) for p in patches for c in p["cells"]}
     for o in objects + [q for p in patches for q in p.get("objects") or []]:
         if o.get("type") != "deco" or len(o.get("parts") or []) < 2 or o.get("on_wall"):

@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_wnd_common import NOCT_2, chest, cs7, extra, floor, table_lines  # noqa: E402
 from nocturne_common import EXIT, N, NOTE, mirror_floor  # noqa: E402
+from sites.site_span import depth, pit, span  # noqa: E402
 
 SCRIPT = "wind/nocturne_upper.py"
 W, H = 48, 40
@@ -56,12 +57,14 @@ def f5():
 def f6():
     f = floor(N, "wnd-nocturne-6f", "Castle Nocturne, the throne", W, H, SCRIPT, "nocturne", EXIT)
     g = f.g
-    for r in ((30, 30, 41, 36), (35, 26, 36, 29),              # the stair head
+    for r in ((30, 32, 41, 38),                                # the stair head
               (6, 6, 41, 25)):                                 # the moon hall
         g.carve(*r, "-")
     g.carve(20, 9, 27, 25, "_")
+    pit(f, 35, 26, 31, 5, 5, kind="void", seed=2506)          # the drop under the rose gallery (CS-L163, CS-L164)
     g.faces(2)
-    f.stairs_down(32, 33, "wnd-nocturne-5f", "from_6f")
+    boss = span(f, "gallery_runner", 35, 26, 31, "south")
+    f.stairs_down(32, 35, "wnd-nocturne-5f", "from_6f")
     f.deco(cs7("blood_throne", 2, 2), 23, 7)
     f.look(23, 8, "A throne of blood-red stone under the moon window. A goblet stands on its arm, still wet.")
     f.deco(cs7("moon_window", 1, 2), 23, 4, on_wall=True)
@@ -71,10 +74,10 @@ def f6():
     for x, y in ((8, 10), (39, 10), (8, 20), (39, 20)):
         f.deco(cs7("knight_armour", 1, 2), x, y)
     f.deco(cs7("fallen_chandelier", 2, 2), 13, 15)
-    f.boss(23, 18, ["lord_nocturne", "bloodbones", "bloodbones"],
-           "The goblet falls. A shape in a red cloak stands before the throne, smiling: Lord Nocturne!")
+    f.boss(*boss, ["lord_nocturne", "bloodbones", "bloodbones"],
+           "In the narrow gallery the candles gutter. A shape in a red cloak blocks the way, smiling: Lord Nocturne!")
     chests = [chest(N, "hall_west", 6, 24, last=True), chest(N, "throne", 26, 7, boss=True)]
-    return f, {"arrival": [34, 31]}, chests
+    return f, {"arrival": [34, 33]}, chests
 
 
 def main() -> None:
@@ -83,7 +86,8 @@ def main() -> None:
         f, ents, chests = build()
         f.npcs += chests
         print(table_lines(chests))
-        print(f.write_floor(head + NOTE, ents, table=NOCT_2, backdrop="abandoned_castle", extra=extra(f)))
+        print(f.write_floor(head + NOTE, ents, table=NOCT_2, backdrop="abandoned_castle",
+                           extra=extra(f, {"depth": depth(f, "nocturne_far", "nocturne_mid")} if build is f6 else None)))
 
 
 if __name__ == "__main__":

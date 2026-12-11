@@ -34,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from gen import cs2_art_sheets as SH
 from gen import cs3_art_make as MK  # noqa: E402
+from gen import cs3_art_gutters as GU  # noqa: E402
 
 SRC = HERE / "user_art" / "cs3"
 RECIPE = SRC / "recipe.yaml"
@@ -47,8 +48,16 @@ METHOD = ("8-connected blobs (magenta within 60 keyed) to the layout box they ov
 # per-piece cut options: the glare is a checker of greens on magenta, and the render blended its edge cells toward the
 # key (pinkish greys), so every px not green-dominant (G below R or B) is background there
 GREEN_ONLY = {"gaze_glare"}
-MADE = {"ruin_hatch_a", "ruin_hatch_b", "slipway_steps_e", "slipway_steps_w", "points_left", "points_right", "rail_curve_se", "rail_curve_sw", "rail_curve_ne", "rail_curve_nw", "cart_ride_ew_back", "cart_ride_ew_front",
-        "cart_ride_ns_back", "cart_ride_ns_front"}
+HATCH_OWN = {"a": "cellar_hatch_ruin", "b": "cellar_hatch_ruin_b"}   # CS-L144: each ruin's own hatch render
+MADE = {"ruin_hatch_a", "ruin_hatch_b", "points_left", "points_right", "rail_curve_se", "rail_curve_sw", "rail_curve_ne", "rail_curve_nw", "cart_ride_ew_back", "cart_ride_ew_front",
+        "cart_ride_ns_back", "cart_ride_ns_front", "trestle_open_ns", "trestle_open_ew", "trestle_open_curve_se",
+        "trestle_open_curve_sw", "trestle_open_curve_ne", "trestle_open_curve_nw",
+        "warden_e_gaze", "warden_w_gaze", "gaze_fan_e", "gaze_fan_w"}
+
+
+GU_HOW = {"t": "gen/cs3_art_gutters.py: rebuilt from gutter_ew with gutter_ns over its north kerb (CS-L145)",
+          "end": "gen/cs3_art_gutters.py: its grate recoloured onto the straight's kerb and water by luma, the straight's "
+                 "channel over it to the grate's middle; _w is _e mirrored (CS-L145)"}
 
 
 def recipe() -> dict:
@@ -104,13 +113,42 @@ def cut() -> dict[str, tuple[np.ndarray, dict]]:
         if off in out and on in out:
             arr, share, shift = SH.realign(out[off][0], out[on][0])
             out[on] = (arr, {**out[on][1], "pair": off, "changed": round(share, 4), "shift": list(shift)})
+    for n in ("slipway_steps_e", "slipway_steps_w"):    # CS-L148: the side-steps renders, their own floor cut away
+        if n in out:
+            out[n] = (MK.side_steps(out[n][0], n[-1]), {**out[n][1], "method": out[n][1]["method"] + "; its floor "
+                      f"cut away (cs3_art_make.side_steps: columns < {MK.SIDE_FLOOR['x']} on the flight's foot side "
+                      f"below row {MK.SIDE_FLOOR['y0']}, rows >= {MK.SIDE_FLOOR['y']})"})
+    # CS-L145: the gutter joins made from the straights (the renders' T and drains kept only for their grates)
+    for n, a in GU.gutters({k: v[0] for k, v in out.items()}).items():
+        out[n] = (a, {**out[n][1], "source": "render+code", "method": out[n][1]["method"] + "; " + GU_HOW[n.split("_")[1]]})
     made = {**MK.curves(out["rail_ns"][0]), **MK.rides(out["cart_parked_ew"][0], out["cart_parked_ns"][0]),
-            **MK.points(out["rail_ns"][0]), **MK.steps_ew(out["slipway_steps"][0]),
-            **MK.ruin_hatches({k: out[k][0] for k in ("melmond_ruin_a", "melmond_ruin_b")}, out["cellar_hatch"][0])}
+            **MK.points(out["rail_ns"][0]),     # CS-L148: slipway_steps_e / _w are the fix1210 renders, not turned
+            **MK.trestles(out["rail_ns"][0], out["rail_ew"][0]),
+            **MK.gaze_fans(out["gaze_glare"][0], {f: (out[f"warden_{f}_open"][0], out[f"warden_{f}_shut"][0])
+                                                  for f in ("e", "w")}),
+            **MK.ruin_hatches({k: out[k][0] for k in ("melmond_ruin_a", "melmond_ruin_b")}, out["cellar_hatch"][0],
+                              {f"melmond_ruin_{s}": out[p][0] for s, p in HATCH_OWN.items() if p in out})}
     for n, a in made.items():
         if n.startswith("ruin_hatch"):
+            own = HATCH_OWN.get(n[-1])
             out[n] = (a, {"source": "code", "cells": [1, 1], "from": n.replace("ruin_hatch", "melmond_ruin"),
-                          "method": "gen/cs3_art_make.py: the ruin's cell (2, 2) with cellar_hatch over it (CS-L116)"})
+                          "method": f"gen/cs3_art_make.py: the ruin's cell (2, 2) with {own or 'cellar_hatch'} over it"
+                                    + (" (its rose rim as drawn, CS-L144)" if own in out else " (CS-L116)")})
+            continue
+        if n.startswith("gaze_fan") or n.endswith("_gaze"):
+            f_ = n.split("_")[1] if n.endswith("_gaze") else n[-1]
+            out[n] = (a, {"source": "code", "cells": [1, 1], "from": f"warden_{f_}_open" if n.endswith("_gaze") else "gaze_glare",
+                          "kind": "standing" if n.endswith("_gaze") else "overlay",
+                          "method": f"gen/cs3_art_make.py: gaze_glare inside the fan out of warden_{f_}_open's eyes "
+                                    f"(half heights {MK.FAN[0]} -> {MK.FAN[1]} px over the warden's cell, then to the "
+                                    "full cell over the fan cell; playtest fix 4 2026-12-10, CS-L171)"})
+            continue
+        if n.startswith("trestle_open"):
+            how = (f"rail_{n[-2:]} with a dark oak stringer under both sleeper ends in its gaps (columns / rows "
+                   f"{[list(b)[0] for b in MK.STRINGERS]}+4; playtest fix 2 2026-12-10, CS-L150)" if n in ("trestle_open_ns", "trestle_open_ew")
+                   else "trestle_open_ns bent round the cell corner (radii 12, 36), as the rail curves")
+            out[n] = (a, {"source": "code", "cells": [1, 1], "from": "rail_ew" if n.endswith("_ew") else "rail_ns",
+                          "method": "gen/cs3_art_make.py: " + how})
             continue
         src = ("rail_ns" if n.startswith(("rail", "points")) else "slipway_steps" if n.startswith("slipway")
                else f"cart_parked_{n.split('_')[2]}")
@@ -209,7 +247,7 @@ def add(pack: Path, date: str) -> list[str]:
 
 
 def selftest() -> list[str]:
-    bad = MK.selftest()
+    bad = MK.selftest() + GU.selftest()
     a = np.zeros((4, 4, 4), np.uint8)
     a[1:3, 1:3] = (90, 60, 40, 255)
     a[1, 1] = (99, 0, 90, 255)

@@ -4,7 +4,9 @@
 A rail line is drawn cell by cell along its path from the pack's pieces: straights, the four curves, trestles where
 the line crosses a chasm or the clay sink (rail-only cells: void ground, blocked to walking), a parked cart on its
 boarding cell (the only cells with a cart are the ones that ride) and a buffer stop with a spent cart on the cell past
-its end (blocking). `line()` also returns the `MapData.conveyors` record. A cave-in is a 2x2 rock fall filling a
+its end (blocking). Over a chasm with depth layers (`open_trestle`, B2 since playtest fix 2, CS-L150) the void stays
+void under the rails and the trestle is the deckless open kind, straights and real curves (`trestle_open_*`), so the
+deep works show between its sleepers. `line()` also returns the `MapData.conveyors` record. A cave-in is a 2x2 rock fall filling a
 2-wide passage; the charges from the magazine open it (a `requiredFlag` lever, a floor patch on its own flag).
 """
 from __future__ import annotations
@@ -28,7 +30,7 @@ def _piece(a: str | None, b: str | None) -> str:
 
 def line(f, lid: str, path: list[tuple[int, int]], *, flag: str | None = None, back: bool = False,
          rail_only: set[tuple[int, int]] = frozenset(), buffer: bool = True, skip: set[tuple[int, int]] = frozenset(),
-         cart: bool = True) -> dict:
+         cart: bool = True, open_trestle: bool = False) -> dict:
     """Draw a line and return its conveyor record. `rail_only` cells are void under a trestle; `skip` cells are drawn
     by another line (a shared stem) or by the points."""
     g = f.g
@@ -44,6 +46,9 @@ def line(f, lid: str, path: list[tuple[int, int]], *, flag: str | None = None, b
         if i == 0:                                     # the parked cart, drawn on its rails
             axis = "ew" if nxt in ("e", "w") else "ns"
             f.deco(cs3(f"cart_parked_{axis}"), x, y, block=False)
+        elif (x, y) in rail_only and open_trestle:     # CS-L150: the open trestle over the depth void, blocking
+            f.deco(cs3(_piece(prev, nxt).replace("rail_curve", "trestle_open_curve").replace("rail_", "trestle_open_")),
+                   x, y, behind_rows=0, on_void=True)
         elif (x, y) in rail_only and not on_clay:      # a trestle over the chasm: its own art, blocking
             g.set(x, y, "-")
             axis = "ew" if {prev, nxt} <= {"e", "w", None} else "ns"
@@ -60,6 +65,29 @@ def line(f, lid: str, path: list[tuple[int, int]], *, flag: str | None = None, b
     if back:
         rec["back"] = True
     return rec
+
+
+def footbridge(f, path: list[tuple[int, int]], *, buffer: bool = True) -> list[tuple[int, int]]:
+    """A haulage line with no cart left, walked on foot (B4's Heart line, playtest fix 3, CS-L152): the rail pieces on
+    the floor cells of `path`, the open trestle (`trestle_open_*`, the B2 pieces) on its depth-void cells, each of those
+    walkable (`walk_cells`: the sleepers carry a walker), and a buffer stop past its first cell. Returns the void cells
+    it crosses."""
+    g = f.g
+    over = []
+    for i, (x, y) in enumerate(path):
+        prev = DIRS.get((path[i - 1][0] - x, path[i - 1][1] - y)) if i else None
+        nxt = DIRS.get((path[i + 1][0] - x, path[i + 1][1] - y)) if i + 1 < len(path) else None
+        piece = _piece(prev, nxt)
+        if g[x, y] == "x":
+            f.deco(cs3(piece.replace("rail_curve", "trestle_open_curve").replace("rail_", "trestle_open_")), x, y,
+                   behind_rows=0, on_void=True, walk_cells=[[0, 0]])
+            over.append((x, y))
+        else:
+            f.deco(cs3(piece), x, y, block=False)
+    if buffer and len(path) > 1:
+        (ax, ay), (bx, by) = path[1], path[0]
+        f.deco(cs3(f"buffer_{DIRS[(bx - ax, by - ay)]}"), bx + (bx - ax), by + (by - ay), behind_rows=0)
+    return over
 
 
 def board(f, x: int, y: int, *lines: str) -> None:

@@ -12,10 +12,12 @@
  * reloaded (its in-memory counters at their initial values); (S3) every transition names an existing map and
  * entrance; (S4) each site flag a site map reads is load-bearing (a chest, an anchor, the boss or the way out needs
  * it) or listed in `shortcuts`; (S5) every floor has a path to a floor with a door; (S6, CS-1L lesson L3) every
- * mechanic's flag is a real gate (`siteGates.ts`). The state graph is `siteGraph.ts`.
+ * mechanic's flag is a real gate (`siteGates.ts`); (S7, playtest fix 4) the boss cannot be walked past and meets the party on a
+ * single-file approach (`siteBoss.ts`; run when `bossCheck` is set, as the repository loader does). The state graph is `siteGraph.ts`.
  */
 import { doorStarts, keyOf, SiteGraph, type SiteSolverInput } from './siteGraph.js';
 import { linesNeeded, s6 } from './siteGates.js';
+import { bossApproach } from './siteBoss.js';
 import { s3, s5, siteReadFlags, targets } from './siteChecks.js';
 export { siteReadFlags } from './siteChecks.js';
 export type { SiteSolverInput } from './siteGraph.js';
@@ -26,12 +28,12 @@ export interface SiteSolverResult {
   /** Reachable states (the fresh-load search). */
   states: number;
   /** Per check, its failures (empty when it holds). */
-  checks: Record<'S1' | 'S2' | 'S2r' | 'S3' | 'S4' | 'S5' | 'S6', string[]>;
+  checks: Record<'S1' | 'S2' | 'S2r' | 'S3' | 'S4' | 'S5' | 'S6' | 'S7', string[]>;
 }
 
 /** Runs S1-S6 and S2' for one site. */
 export function solveSite(input: SiteSolverInput): SiteSolverResult {
-  const checks: SiteSolverResult['checks'] = { S1: [], S2: [], S2r: [], S3: s3(input), S4: [], S5: s5(input), S6: [] };
+  const checks: SiteSolverResult['checks'] = { S1: [], S2: [], S2r: [], S3: s3(input), S4: [], S5: s5(input), S6: [], S7: [] };
   const want = targets(input);
   const perDoor = doorStarts(input);
   for (const d of perDoor) {
@@ -61,6 +63,7 @@ export function solveSite(input: SiteSolverInput): SiteSolverResult {
       if (!lost.length && !stuck) checks.S4.push(`${f} gates nothing (list it in shortcuts)`);
     }
     checks.S6 = [...s6(input, graph), ...linesNeeded(input, graph)];
+    if (input.bossCheck) checks.S7 = bossApproach(input, graph);
   }
   const failures = Object.entries(checks).flatMap(([c, fs]) => fs.map((f) => `${c} ${f}`));
   return { ok: failures.length === 0, failures, states: fresh.size, checks };

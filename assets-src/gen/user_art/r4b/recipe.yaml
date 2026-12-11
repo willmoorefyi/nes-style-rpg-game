@@ -1,0 +1,1066 @@
+# Playtest fix 4 art pack (docs/CLASSIC_SITES_PLAN.md CS-L160..169): the user's ChatGPT renders; gen/r4b_art_cut.py
+date: '2026-12-11'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/r4/cs-r4-boss/pack
+sheets:
+  r4boss-water:
+    boxes:
+    - box:
+      - 154
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 1
+      piece: gangway_n
+      site: cs19
+    - box:
+      - 154
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 2
+      piece: gangway_a
+      site: cs19
+    - box:
+      - 154
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 3
+      piece: gangway_b
+      site: cs19
+    - box:
+      - 154
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 4
+      piece: gangway_s
+      site: cs19
+    - box:
+      - 499
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 5
+      piece: ice_bridge_n
+      site: cs26
+    - box:
+      - 499
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 6
+      piece: ice_bridge_a
+      site: cs26
+    - box:
+      - 499
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 7
+      piece: ice_bridge_b
+      site: cs26
+    - box:
+      - 499
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 8
+      piece: ice_bridge_s
+      site: cs26
+    - box:
+      - 845
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 9
+      piece: hanging_bridge_n
+      site: cs21
+    - box:
+      - 845
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 10
+      piece: hanging_bridge_a
+      site: cs21
+    - box:
+      - 845
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 11
+      piece: hanging_bridge_b
+      site: cs21
+    - box:
+      - 845
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 12
+      piece: hanging_bridge_s
+      site: cs21
+    - box:
+      - 1190
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 13
+      piece: fallen_column_n
+      site: cs20
+    - box:
+      - 1190
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 14
+      piece: fallen_column_a
+      site: cs20
+    - box:
+      - 1190
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 15
+      piece: fallen_column_b
+      site: cs20
+    - box:
+      - 1190
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 16
+      piece: fallen_column_s
+      site: cs20
+    file: r4boss-water-5790cc334ead.png
+    guide_px_per_native_px: 4.0
+    job: r4boss-water
+    method: 'each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column''s
+      grid; binary alpha; edge fringe cleared; split into its four cells'
+    sha256: e9a9abd6994e14c37f77280561c871e6fe6b90b82c465c741f7c2552216921ae
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - fallen_column_a
+    - fallen_column_b
+    - fallen_column_n
+    - fallen_column_s
+    - gangway_a
+    - gangway_b
+    - gangway_n
+    - gangway_s
+    - hanging_bridge_a
+    - hanging_bridge_b
+    - hanging_bridge_n
+    - hanging_bridge_s
+    - ice_bridge_a
+    - ice_bridge_b
+    - ice_bridge_n
+    - ice_bridge_s
+  r4boss-water-fix1:
+    boxes:
+    - box:
+      - 154
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 1
+      piece: gangway_n
+      site: cs19
+    - box:
+      - 154
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 2
+      piece: gangway_a
+      site: cs19
+    - box:
+      - 154
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 3
+      piece: gangway_b
+      site: cs19
+    - box:
+      - 154
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 4
+      piece: gangway_s
+      site: cs19
+    - box:
+      - 499
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 5
+      piece: ice_bridge_n
+      site: cs26
+    - box:
+      - 499
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 6
+      piece: ice_bridge_a
+      site: cs26
+    - box:
+      - 499
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 7
+      piece: ice_bridge_b
+      site: cs26
+    - box:
+      - 499
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 8
+      piece: ice_bridge_s
+      site: cs26
+    - box:
+      - 845
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 9
+      piece: hanging_bridge_n
+      site: cs21
+    - box:
+      - 845
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 10
+      piece: hanging_bridge_a
+      site: cs21
+    - box:
+      - 845
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 11
+      piece: hanging_bridge_b
+      site: cs21
+    - box:
+      - 845
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 12
+      piece: hanging_bridge_s
+      site: cs21
+    - box:
+      - 1190
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 13
+      piece: fallen_column_n
+      site: cs20
+    - box:
+      - 1190
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 14
+      piece: fallen_column_a
+      site: cs20
+    - box:
+      - 1190
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 15
+      piece: fallen_column_b
+      site: cs20
+    - box:
+      - 1190
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 16
+      piece: fallen_column_s
+      site: cs20
+    file: r4boss-water-fix1-fb0f2959c75d.png
+    guide_px_per_native_px: 4.0
+    job: r4boss-water-fix1
+    method: 'each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column''s
+      grid; binary alpha; edge fringe cleared; split into its four cells'
+    sha256: b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - fallen_column_a
+    - fallen_column_b
+    - fallen_column_n
+    - fallen_column_s
+    - gangway_a
+    - gangway_b
+    - gangway_n
+    - gangway_s
+    - hanging_bridge_a
+    - hanging_bridge_b
+    - hanging_bridge_n
+    - hanging_bridge_s
+    - ice_bridge_a
+    - ice_bridge_b
+    - ice_bridge_n
+    - ice_bridge_s
+  r4boss-wind:
+    boxes:
+    - box:
+      - 96
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 1
+      piece: log_walk_n
+      site: cs22
+    - box:
+      - 96
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 2
+      piece: log_walk_a
+      site: cs22
+    - box:
+      - 96
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 3
+      piece: log_walk_b
+      site: cs22
+    - box:
+      - 96
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 4
+      piece: log_walk_s
+      site: cs22
+    - box:
+      - 384
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 5
+      piece: star_span_n
+      site: cs24
+    - box:
+      - 384
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 6
+      piece: star_span_a
+      site: cs24
+    - box:
+      - 384
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 7
+      piece: star_span_b
+      site: cs24
+    - box:
+      - 384
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 8
+      piece: star_span_s
+      site: cs24
+    - box:
+      - 672
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 9
+      piece: tusk_bridge_n
+      site: cs27
+    - box:
+      - 672
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 10
+      piece: tusk_bridge_a
+      site: cs27
+    - box:
+      - 672
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 11
+      piece: tusk_bridge_b
+      site: cs27
+    - box:
+      - 672
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 12
+      piece: tusk_bridge_s
+      site: cs27
+    - box:
+      - 960
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 13
+      piece: catwalk_n
+      site: cs23
+    - box:
+      - 960
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 14
+      piece: catwalk_a
+      site: cs23
+    - box:
+      - 960
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 15
+      piece: catwalk_b
+      site: cs23
+    - box:
+      - 960
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 16
+      piece: catwalk_s
+      site: cs23
+    - box:
+      - 1248
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 5
+      kind: floor
+      n: 17
+      piece: gallery_runner_n
+      site: cs25
+    - box:
+      - 1248
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 5
+      kind: floor
+      n: 18
+      piece: gallery_runner_a
+      site: cs25
+    - box:
+      - 1248
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 5
+      kind: floor
+      n: 19
+      piece: gallery_runner_b
+      site: cs25
+    - box:
+      - 1248
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 5
+      kind: floor
+      n: 20
+      piece: gallery_runner_s
+      site: cs25
+    file: r4boss-wind-01b831bac8a2.png
+    guide_px_per_native_px: 4.0
+    job: r4boss-wind
+    method: 'each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column''s
+      grid; binary alpha; edge fringe cleared; split into its four cells'
+    sha256: d10826201cb9122fdbeadcd1fe6e15b3a65e83d110f5e01f4aca8232fa6aabeb
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - catwalk_a
+    - catwalk_b
+    - catwalk_n
+    - catwalk_s
+    - gallery_runner_a
+    - gallery_runner_b
+    - gallery_runner_n
+    - gallery_runner_s
+    - log_walk_a
+    - log_walk_b
+    - log_walk_n
+    - log_walk_s
+    - star_span_a
+    - star_span_b
+    - star_span_n
+    - star_span_s
+    - tusk_bridge_a
+    - tusk_bridge_b
+    - tusk_bridge_n
+    - tusk_bridge_s
+  r4boss-wind-fix1:
+    boxes:
+    - box:
+      - 96
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 1
+      piece: log_walk_n
+      site: cs22
+    - box:
+      - 96
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 2
+      piece: log_walk_a
+      site: cs22
+    - box:
+      - 96
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 3
+      piece: log_walk_b
+      site: cs22
+    - box:
+      - 96
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 1
+      kind: floor
+      n: 4
+      piece: log_walk_s
+      site: cs22
+    - box:
+      - 384
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 5
+      piece: star_span_n
+      site: cs24
+    - box:
+      - 384
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 6
+      piece: star_span_a
+      site: cs24
+    - box:
+      - 384
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 7
+      piece: star_span_b
+      site: cs24
+    - box:
+      - 384
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 2
+      kind: floor
+      n: 8
+      piece: star_span_s
+      site: cs24
+    - box:
+      - 672
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 9
+      piece: tusk_bridge_n
+      site: cs27
+    - box:
+      - 672
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 10
+      piece: tusk_bridge_a
+      site: cs27
+    - box:
+      - 672
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 11
+      piece: tusk_bridge_b
+      site: cs27
+    - box:
+      - 672
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 3
+      kind: floor
+      n: 12
+      piece: tusk_bridge_s
+      site: cs27
+    - box:
+      - 960
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 13
+      piece: catwalk_n
+      site: cs23
+    - box:
+      - 960
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 14
+      piece: catwalk_a
+      site: cs23
+    - box:
+      - 960
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 15
+      piece: catwalk_b
+      site: cs23
+    - box:
+      - 960
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 4
+      kind: floor
+      n: 16
+      piece: catwalk_s
+      site: cs23
+    - box:
+      - 1248
+      - 128
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 5
+      kind: floor
+      n: 17
+      piece: gallery_runner_n
+      site: cs25
+    - box:
+      - 1248
+      - 320
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 5
+      kind: floor
+      n: 18
+      piece: gallery_runner_a
+      site: cs25
+    - box:
+      - 1248
+      - 512
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 5
+      kind: floor
+      n: 19
+      piece: gallery_runner_b
+      site: cs25
+    - box:
+      - 1248
+      - 704
+      - 192
+      - 192
+      cells:
+      - 1
+      - 1
+      column: 5
+      kind: floor
+      n: 20
+      piece: gallery_runner_s
+      site: cs25
+    file: r4boss-wind-fix1-9dfe116407b1.png
+    guide_px_per_native_px: 4.0
+    job: r4boss-wind-fix1
+    method: 'each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column''s
+      grid; binary alpha; edge fringe cleared; split into its four cells'
+    sha256: 4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - catwalk_a
+    - catwalk_b
+    - catwalk_n
+    - catwalk_s
+    - gallery_runner_a
+    - gallery_runner_b
+    - gallery_runner_n
+    - gallery_runner_s
+    - log_walk_a
+    - log_walk_b
+    - log_walk_n
+    - log_walk_s
+    - star_span_a
+    - star_span_b
+    - star_span_n
+    - star_span_s
+    - tusk_bridge_a
+    - tusk_bridge_b
+    - tusk_bridge_n
+    - tusk_bridge_s
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

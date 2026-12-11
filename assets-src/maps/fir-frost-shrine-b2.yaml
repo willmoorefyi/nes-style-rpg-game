@@ -50,12 +50,12 @@ ground: |
   WWWWFFFFFFFFFFFFWWWWWWWWW______________WWWWW
   WWWW____________WWWWWWWWW______________WWWWW
   WWWW____________WWWWWWWWW--------------WWWWW
-  WWWW__-_________WWWWWWWWWWWWWWW-WWWWWWWWWWWW
+  WWWW____________WWWWWWWWWWWWWWW-WWWWWWWWWWWW
   WWWW_________--_WWWWWWWWWWWWWWW-WWWWWWWWWWWW
   WWWW____________FFFFFFFFFFFFFFF-FFFFFFFFFWWW
   WWWW____________FFFFFFFFFFFFFFF-FFFFFFFFFWWW
-  WWWW_--_________-------------------------WWW
-  WWWW________-___WWWW---------------------WWW
+  WWWW__-_________-------------------------WWW
+  WWWW____________WWWW---------------------WWW
   WWWW____________WWWW---------------------WWW
   WWWW------------WWWW---------------------WWW
   WWWWWWW-WWWWWWWWWWWW---------------------WWW
@@ -96,7 +96,27 @@ objects:
 - type: deco
   parts:
   - [cs4_ice_post_0_0]
+  x: 12
+  y: 26
+- type: deco
+  parts:
+  - [cs4_ice_post_0_0]
   x: 4
+  y: 27
+- type: deco
+  parts:
+  - [cs4_ice_post_0_0]
+  x: 13
+  y: 27
+- type: deco
+  parts:
+  - [cs4_ice_post_0_0]
+  x: 14
+  y: 27
+- type: deco
+  parts:
+  - [cs4_ice_post_0_0]
+  x: 15
   y: 27
 - type: deco
   parts:
@@ -270,16 +290,14 @@ edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: cs4t_fros
 slick:
 - [4, 19, 15, 19]
 - [4, 20, 15, 20]
-- [4, 21, 5, 21]
-- [7, 21, 15, 21]
+- [4, 21, 15, 21]
 - [4, 22, 12, 22]
 - [15, 22, 15, 22]
 - [4, 23, 15, 23]
 - [4, 24, 15, 24]
-- [4, 25, 4, 25]
+- [4, 25, 5, 25]
 - [7, 25, 15, 25]
-- [4, 26, 11, 26]
-- [13, 26, 15, 26]
+- [4, 26, 15, 26]
 - [4, 27, 15, 27]
 - [25, 13, 38, 13]
 - [25, 14, 38, 14]
@@ -314,7 +332,19 @@ inspect:
 - x: 14
   y: 25
   text: [A squat stone post set in the ice. A walker sliding here would stop against it.]
+- x: 12
+  y: 26
+  text: [A squat stone post set in the ice. A walker sliding here would stop against it.]
 - x: 4
+  y: 27
+  text: [A squat stone post set in the ice. A walker sliding here would stop against it.]
+- x: 13
+  y: 27
+  text: [A squat stone post set in the ice. A walker sliding here would stop against it.]
+- x: 14
+  y: 27
+  text: [A squat stone post set in the ice. A walker sliding here would stop against it.]
+- x: 15
   y: 27
   text: [A squat stone post set in the ice. A walker sliding here would stop against it.]
 - x: 33
@@ -370,7 +400,7 @@ inspect:
   text: *id001
 scriptedEncounters:
 - x: 34
-  y: 12
+  y: 11
   enemyIds: [rime_wyrm, winter_wolf, winter_wolf]
   flag: CS15_BOSS
   isBoss: true

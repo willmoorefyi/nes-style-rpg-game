@@ -10,10 +10,17 @@ art:
   below: [assets/maps/ai/fir-shadow-glen/below_0_0.png, assets/maps/ai/fir-shadow-glen/below_0_1.png, assets/maps/ai/fir-shadow-glen/below_0_2.png, assets/maps/ai/fir-shadow-glen/below_1_0.png, assets/maps/ai/fir-shadow-glen/below_1_1.png,
     assets/maps/ai/fir-shadow-glen/below_1_2.png, assets/maps/ai/fir-shadow-glen/below_2_0.png, assets/maps/ai/fir-shadow-glen/below_2_1.png, assets/maps/ai/fir-shadow-glen/below_2_2.png]
   above: [assets/maps/ai/fir-shadow-glen/above_0_0.png, assets/maps/ai/fir-shadow-glen/above_0_1.png, assets/maps/ai/fir-shadow-glen/above_0_2.png, assets/maps/ai/fir-shadow-glen/above_1_0.png, assets/maps/ai/fir-shadow-glen/above_1_1.png,
-    assets/maps/ai/fir-shadow-glen/above_1_2.png, null, null, null]
+    null, null, null, null]
+  patches: {cs13_home_0: assets/maps/ai/fir-shadow-glen/patch_cs13_home_0.png, cs13_home_0_door: assets/maps/ai/fir-shadow-glen/patch_cs13_home_0_door.png, cs13_home_1: assets/maps/ai/fir-shadow-glen/patch_cs13_home_1.png,
+    cs13_home_1_door: assets/maps/ai/fir-shadow-glen/patch_cs13_home_1_door.png, cs13_home_2: assets/maps/ai/fir-shadow-glen/patch_cs13_home_2.png, cs13_home_2_door: assets/maps/ai/fir-shadow-glen/patch_cs13_home_2_door.png,
+    cs13_home_3: assets/maps/ai/fir-shadow-glen/patch_cs13_home_3.png, cs13_home_3_door: assets/maps/ai/fir-shadow-glen/patch_cs13_home_3_door.png}
 entrances:
   arrival: [21, 31]
   cs13_anchor_ninja_guild: [22, 10]
+  home_0: [5, 19]
+  home_1: [5, 26]
+  home_2: [37, 19]
+  home_3: [37, 26]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -25,13 +32,13 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 1, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8,
   8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 8, 8, 11, 11, 11, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1,
-  1, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 8, 8, 1, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 1, 1, 1,
+  1, 1, 8, 1, 1, 1, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 8, 1, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 1, 8, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -53,7 +60,7 @@ npcs:
   y: 20
   dialog:
   - condition: CS13_BOSS
-    text: ['"You beat Mistfang. The cliffs will hear of it by nightfall."']
+    text: ['"You beat Mistfang. The families have come down from the cliffs."', '"Their doors are open to you now. Go in; they will want to thank you."']
   - text: ['"The storehouse? Take what is left. Better you than the tiger."']
 - id: cs13_chest_storehouse
   sprite: chest
@@ -86,6 +93,10 @@ npcs:
 transitions:
 - {x: 21, y: 33, targetMap: fir-mistwood, targetEntrance: from_glen}
 - {x: 22, y: 33, targetMap: fir-mistwood, targetEntrance: from_glen}
+- {x: 5, y: 18, targetMap: fir-shadow-glen-homes, targetEntrance: room_0}
+- {x: 5, y: 25, targetMap: fir-shadow-glen-homes, targetEntrance: room_1}
+- {x: 37, y: 18, targetMap: fir-shadow-glen-homes, targetEntrance: room_2}
+- {x: 37, y: 25, targetMap: fir-shadow-glen-homes, targetEntrance: room_3}
 name: The Shadow Glen
 music: dungeon
 encounterChance: 8
@@ -114,19 +125,62 @@ scriptedEncounters:
   flag: CS13_BOSS
   isBoss: true
   message: Mistfang slides out of the mist, grey stripes and white teeth!
+keyItemGates:
+- x: 5
+  y: 18
+  requiredFlag: CS13_BOSS
+  permanent: false
+  message:
+  - text: &id001 [The house is shuttered from inside. No smoke.]
+- x: 5
+  y: 25
+  requiredFlag: CS13_BOSS
+  permanent: false
+  message:
+  - text: &id002 [The screens are latched. Someone inside holds their breath., A child's straw sandal lies by the step.]
+- x: 37
+  y: 18
+  requiredFlag: CS13_BOSS
+  permanent: false
+  message:
+  - text: &id003 ['A heavy door, barred. A shuriken is cut in its lintel.']
+- x: 37
+  y: 25
+  requiredFlag: CS13_BOSS
+  permanent: false
+  message:
+  - text: &id004 ['The shutters are barred. Claw marks score them, high up.', Nobody answers.]
 inspect:
 - x: 23
   y: 29
   text: ['A gate of black wood, no wider than one walker. A crest is cut on it: a shuriken in a cloud.', '"Those who find the glen by the rhyme may enter. Those who come by the ravine are eaten."']
-- x: 5
+- x: 4
   y: 18
-  text: &id002 [The house is shuttered from inside. No smoke., A child's straw sandal lies by the step.]
-- x: 37
+  text: &id006
+  - text: [The elder's house. Smoke rises from the roof again.]
+    condition: CS13_BOSS
+  - text: *id001
+- x: 4
   y: 25
-  text: &id005 ['The shutters are barred. Claw marks score them, high up.', Nobody answers.]
+  text: &id007
+  - text: ['A family''s house. A child''s voice inside, and the smell of rice.', The straw sandal still lies by the step.]
+    condition: CS13_BOSS
+  - text: *id002
+- x: 36
+  y: 18
+  text: &id008
+  - text: [The guild's armourer lives here. The door stands open.]
+    condition: CS13_BOSS
+  - text: *id003
+- x: 36
+  y: 25
+  text: &id009
+  - text: ['The shutters are open now. The claw marks are still there, high up.']
+    condition: CS13_BOSS
+  - text: *id004
 - x: 30
   y: 17
-  text: &id006 [The guild's storehouse. Its door hangs open; the shelves are bare but one., The guild left in a hurry.]
+  text: &id010 [The guild's storehouse. Its door hangs open; the shelves are bare but one., The guild left in a hurry.]
 - x: 18
   y: 21
   text: ['Koi drift under the dark water, white and red.', Flat stones lead out to the islet.]
@@ -138,13 +192,7 @@ inspect:
   text: ['Grey fur on the stair, and the smell of a big cat.', Something waits at the top.]
 - x: 20
   y: 29
-  text: &id001 [The glen's gate. Its banners bear the clan's mark.]
-- x: 4
-  y: 25
-  text: &id003 [A house of the glen. Its paper screens are shut.]
-- x: 36
-  y: 18
-  text: &id004 [A house of the glen. Its paper screens are shut.]
+  text: &id005 [The glen's gate. Its banners bear the clan's mark.]
 - x: 9
   y: 23
   text: [A stone lantern. A small flame burns inside.]
@@ -153,7 +201,7 @@ inspect:
   text: [A little shrine on a post. Two fox figures sit inside.]
 - x: 20
   y: 7
-  text: &id007 [The dojo. Its curtain is drawn.]
+  text: &id011 [The dojo. Its curtain is drawn.]
 - x: 15
   y: 8
   text: ['A straw training dummy, cut to ribbons.']
@@ -162,7 +210,7 @@ inspect:
   text: ['A straw training dummy, cut to ribbons.']
 - x: 9
   y: 6
-  text: &id008 [A rack of practice blades and throwing stars.]
+  text: &id012 [A rack of practice blades and throwing stars.]
 - x: 18
   y: 10
   text: [A stone lantern. A small flame burns inside.]
@@ -174,76 +222,121 @@ inspect:
   text: ['A crystal floats over its basin, humming with cold.']
 - x: 20
   y: 28
-  text: *id001
+  text: *id005
 - x: 21
   y: 28
-  text: *id001
+  text: *id005
 - x: 22
   y: 28
-  text: *id001
+  text: *id005
 - x: 21
   y: 29
-  text: *id001
+  text: *id005
 - x: 22
   y: 29
-  text: *id001
+  text: *id005
 - x: 4
   y: 16
-  text: *id002
+  text: *id006
 - x: 5
   y: 16
-  text: *id002
+  text: *id006
 - x: 6
   y: 16
-  text: *id002
+  text: *id006
 - x: 4
   y: 17
-  text: *id002
+  text: *id006
 - x: 6
   y: 17
-  text: *id002
-- x: 4
+  text: *id006
+- x: 5
   y: 18
-  text: *id002
+  text: *id006
 - x: 6
   y: 18
-  text: *id002
+  text: *id006
+- x: 4
+  y: 23
+  text: *id007
+- x: 5
+  y: 23
+  text: *id007
+- x: 6
+  y: 23
+  text: *id007
+- x: 4
+  y: 24
+  text: *id007
+- x: 6
+  y: 24
+  text: *id007
 - x: 5
   y: 25
-  text: *id003
+  text: *id007
 - x: 6
   y: 25
-  text: *id003
+  text: *id007
+- x: 36
+  y: 16
+  text: *id008
+- x: 37
+  y: 16
+  text: *id008
+- x: 38
+  y: 16
+  text: *id008
+- x: 36
+  y: 17
+  text: *id008
+- x: 38
+  y: 17
+  text: *id008
 - x: 37
   y: 18
-  text: *id004
+  text: *id008
 - x: 38
   y: 18
-  text: *id004
+  text: *id008
 - x: 36
+  y: 23
+  text: *id009
+- x: 37
+  y: 23
+  text: *id009
+- x: 38
+  y: 23
+  text: *id009
+- x: 36
+  y: 24
+  text: *id009
+- x: 38
+  y: 24
+  text: *id009
+- x: 37
   y: 25
-  text: *id005
+  text: *id009
 - x: 38
   y: 25
-  text: *id005
+  text: *id009
 - x: 29
   y: 17
-  text: *id006
+  text: *id010
 - x: 31
   y: 17
-  text: *id006
+  text: *id010
 - x: 21
   y: 7
-  text: *id007
+  text: *id011
 - x: 22
   y: 7
-  text: *id007
+  text: *id011
 - x: 23
   y: 7
-  text: *id007
+  text: *id011
 - x: 10
   y: 6
-  text: *id008
+  text: *id012
 exit: {map: overworld, entrance: fir_mistwood}
 noCanoe: true
 ambient:
@@ -266,6 +359,75 @@ ambient:
       '...................114.114..................', '....................11.11................1..', '..............1..........4111..111.1........', '.........1.......................4....1111..', '...............4............................',
       '............................................', '...........444..............................']
     tongue: false
+patches:
+- id: cs13_home_0
+  flag: CS13_BOSS
+  cells:
+  - [4, 16]
+  - [5, 16]
+  - [6, 16]
+  - [4, 17]
+  - [5, 17]
+  - [6, 17]
+  - [4, 18]
+  - [6, 18]
+  terrain: 1
+- id: cs13_home_0_door
+  flag: CS13_BOSS
+  cells:
+  - [5, 18]
+  terrain: 8
+- id: cs13_home_1
+  flag: CS13_BOSS
+  cells:
+  - [4, 23]
+  - [5, 23]
+  - [6, 23]
+  - [4, 24]
+  - [5, 24]
+  - [6, 24]
+  - [4, 25]
+  - [6, 25]
+  terrain: 1
+- id: cs13_home_1_door
+  flag: CS13_BOSS
+  cells:
+  - [5, 25]
+  terrain: 8
+- id: cs13_home_2
+  flag: CS13_BOSS
+  cells:
+  - [36, 16]
+  - [37, 16]
+  - [38, 16]
+  - [36, 17]
+  - [37, 17]
+  - [38, 17]
+  - [36, 18]
+  - [38, 18]
+  terrain: 1
+- id: cs13_home_2_door
+  flag: CS13_BOSS
+  cells:
+  - [37, 18]
+  terrain: 8
+- id: cs13_home_3
+  flag: CS13_BOSS
+  cells:
+  - [36, 23]
+  - [37, 23]
+  - [38, 23]
+  - [36, 24]
+  - [37, 24]
+  - [38, 24]
+  - [36, 25]
+  - [38, 25]
+  terrain: 1
+- id: cs13_home_3_door
+  flag: CS13_BOSS
+  cells:
+  - [37, 25]
+  terrain: 8
 water:
   rows:
   - [19, 10, 17]

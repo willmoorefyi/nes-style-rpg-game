@@ -4,8 +4,8 @@ import { Container } from 'pixi.js';
 import { fieldBattleBackground } from './exploration/BattleBackdrop.js';
 import { FieldRooms } from './exploration/FieldRooms.js';
 import { FieldGateRefusal } from './exploration/FieldGateRefusal.js';
+import { FieldNpcPresence } from './exploration/FieldNpcPresence.js';
 import type { MapData, MapNPC, Scene, ScriptedEncounter } from '../types/index.js';
-import { npcPresent } from '../types/index.js';
 import type { Game } from '../core/Game.js';
 import { Camera } from '../rendering/Camera.js';
 import type { PlayerController } from '../entities/PlayerController.js';
@@ -29,6 +29,7 @@ import { FieldTransition } from './exploration/FieldTransition.js';
 import { applyPendingFacing, createFieldPlayer, leaderClassId, recordPlayer, type FieldPlayer } from './exploration/FieldPlayer.js';
 import { ControlsHint } from '../ui/ControlsHint.js';
 import { FadeOverlay } from '../rendering/FadeOverlay.js';
+import { WhiteoutOverlay } from './exploration/whiteout/WhiteoutOverlay.js';
 import { EndCard } from './exploration/EndCard.js';
 import { BattleFlashEffect } from './exploration/BattleFlashEffect.js';
 import { FieldSites } from './exploration/FieldSites.js';
@@ -37,7 +38,7 @@ import { FieldNpcActions } from './exploration/FieldNpcActions.js';
 import { FieldAmbient } from './exploration/FieldAmbient.js';
 import { GAZE_GREEN, hazardStep } from './exploration/FieldHazard.js';
 import { playFieldCutscene } from './exploration/ExplorationCutscenes.js';
-import { cleanupTempScenes, npcPresenceChanges } from './exploration/NpcPresence.js';
+import { cleanupTempScenes } from './exploration/NpcPresence.js';
 import { noWanderTiles, updateWanderers } from './exploration/NpcWander.js';
 import { encounterStepFilter } from './exploration/FieldTiles.js';
 import { FlightView } from './exploration/mode7/FlightView.js';
@@ -79,7 +80,7 @@ export class ExplorationScene implements Scene {
   private ambient = new FieldAmbient(); // the volcano's smoke (LM-INT)
   private rooms = new FieldRooms(); // PT3-R1: rooms with doors (roofs, the inside mask)
   private sites = new FieldSites(() => this.game.gameFlags, { player: () => this.player, hurt: (d) => hazardStep(this.container, this.game.party.all, d, GAZE_GREEN), // pass CS: levers (M2), sequences (M3), CS-3 rails and gaze
-    transition: (t) => { this.fieldTransition.run(t).catch((e) => console.error('Map transition failed:', e)); }, say: (l) => this.dialogManager.start(l), shake: (ms) => this.camera.shake(ms) });
+    transition: (t) => { this.fieldTransition.run(t).catch((e) => console.error('Map transition failed:', e)); }, say: (l) => this.dialogManager.start(l), sayThen: (l, done) => this.dialogManager.start(l, done), shake: (ms) => this.camera.shake(ms) });
   private gates: FieldGateRefusal; // PT3-R1: a shut gate refuses the step in place
   private npcActions: FieldNpcActions;
   private flight: FlightView; // the Mode 7 airship view (docs/MODE7_PLAN.md)
@@ -91,13 +92,17 @@ export class ExplorationScene implements Scene {
   private controlsHint: ControlsHint;
   private battleFlash = new BattleFlashEffect(this.container);
   private fadeOverlay: FadeOverlay;
+  private whiteout = new WhiteoutOverlay();
   private endCard = new EndCard();
   private readonly music: FieldMusic;   // pass CG-5
   private fieldTransition: FieldTransition;
   private npcs: NPC[] = [];
   /** Every NPC def of the map (flag-hidden ones too) and which of the flagged ones were present at the last refresh. */
   private npcDefs: MapNPC[] = [];
-  private npcSignature = '';
+  private readonly presence = new FieldNpcPresence({ map: () => this.currentMapData, defs: () => this.npcDefs,
+    npcs: () => this.npcs, hasFlag: (f) => this.game.gameFlags.has(f), createNpc: (d) => this.mapLoader.createNpc(d, (f) => this.game.gameFlags.has(f)),
+    heroCells: () => (this.player ? [{ x: this.player.gridX, y: this.player.gridY }, this.player.targetTile] : []), world: () => this.worldContainer,
+    setNpcs: (npcs) => { this.npcs = npcs; this.npcInteraction.setNPCs(npcs); this.player?.setNPCPositions(npcs.map((n) => ({ x: n.tileX, y: n.tileY }))); } });
   private collisionMap: import('../rendering/CollisionMap.js').CollisionMap | null = null;
   /** Tiles wandering NPCs never enter on this map (doors, warps, gates, entrances, the map's noWander list). */
   private wanderForbidden: ReadonlySet<string> = new Set();
@@ -124,7 +129,7 @@ export class ExplorationScene implements Scene {
     this.npcActions = new FieldNpcActions({ game, dialog: this.dialogManager, map: () => this.currentMapData,
       playCutscene: (id) => this.playCutscene(id), startEncounter: (e) => this.triggerScriptedEncounter(e), goldChanged: () => this.fieldHUD.setGold(game.party.gold) });
     this.battleTrigger = new BattleTrigger(game);
-    this.gates = new FieldGateRefusal({ map: () => this.currentMapData, say: (m) => this.dialogManager.start([m]), input: game.input,
+    this.gates = new FieldGateRefusal({ map: () => this.currentMapData, say: (m) => this.dialogManager.start(Array.isArray(m) ? m : [m]), input: game.input,
       hero: () => this.player && { x: this.player.gridX, y: this.player.gridY, state: this.vehicles.fieldState(fieldModeOf(this.player.currentMode)) } });
     this.battleTrigger.setCutscenePlayer((id) => this.playCutscene(id));
     this.battleTrigger.setOnBattleTriggered(() => {
@@ -140,7 +145,7 @@ export class ExplorationScene implements Scene {
     this.controlsHint = new ControlsHint();
     this.container.addChild(this.controlsHint.container);
     this.fadeOverlay = new FadeOverlay();
-    this.container.addChild(this.fadeOverlay.overlay);
+    this.container.addChild(this.fadeOverlay.overlay, this.whiteout.view);   // CS-L184: Hrimfell's snow drifts
     this.container.addChild(this.endCard.container);
     // Dialog must be ABOVE fade overlay so cutscene dialog is visible on black screen
     this.container.addChild(dialogBox);
@@ -151,7 +156,7 @@ export class ExplorationScene implements Scene {
       world: this.worldContainer, fade: this.fadeOverlay, walkingMode: this.walkingMode, encounters: this.encounterSystem,
       player: () => this.player, mapData: () => this.currentMapData, loadMap: (id) => this.loadMap(id),
       setPaused: (p) => { this.paused = p; }, redraw: () => this.redraw(),
-      viewReady: () => (this.tilemap as { ready?(): Promise<void> } | null)?.ready?.() ?? Promise.resolve(),
+      viewReady: () => (this.tilemap as { ready?(): Promise<void> } | null)?.ready?.() ?? Promise.resolve(), whiteout: this.whiteout,
     });
     this.encounterSystem.setOnEncounter((enemies) => this.battleTrigger.triggerBattle(enemies, undefined, this.battleBackground(),
       undefined, undefined, { random: true }));   // pass CG-4: a random battle may open with an ambush
@@ -264,27 +269,8 @@ export class ExplorationScene implements Scene {
     return this.fadeOverlay.overlay.alpha;
   }
 
-  /** NPCs follow their showIf / hideIf as flags change: those no longer passing leave, those now passing appear (P3-03). */
-  private refreshNpcPresence(): void {
-    const map = this.currentMapData;
-    if (!map) return;
-    const hasFlag = (f: string): boolean => this.game.gameFlags.has(f);
-    const signature = this.npcDefs.map((d) => (d.showIf || d.hideIf ? (npcPresent(d, hasFlag) ? '1' : '0') : '')).join('');
-    if (signature === this.npcSignature) return; // no flagged NPC changed since the last refresh
-    const { gone, appear } = npcPresenceChanges(this.npcs, this.npcDefs, hasFlag);
-    // never drop one onto the hero's cell (or the cell about to be entered): it appears a frame later
-    const free = appear.filter((d) => !this.player || ![{ x: this.player.gridX, y: this.player.gridY }, this.player.targetTile]
-      .some((c) => c.x === d.x && c.y === d.y));
-    if (free.length === appear.length) this.npcSignature = signature;
-    if (gone.length === 0 && free.length === 0) return;
-    for (const npc of gone) npc.sprite.parent?.removeChild(npc.sprite);
-    const added = free.map((d) => this.mapLoader.createNpc(d, hasFlag));
-    for (const npc of added) this.worldContainer.addChild(npc.sprite);
-    this.npcs = [...this.npcs.filter((n) => !gone.includes(n)), ...added];
-    map.npcs = this.npcDefs.filter((d) => npcPresent(d, hasFlag)); // the field rules read the present NPCs
-    this.npcInteraction.setNPCs(this.npcs);
-    this.player?.setNPCPositions(this.npcs.map(n => ({ x: n.tileX, y: n.tileY })));
-  }
+  /** NPCs follow their showIf / hideIf as flags change (P3-03); under a dialog only the patch-bound ones (CS-L151). */
+  private refreshNpcPresence(inDialog = false): void { this.presence.refresh(inDialog); }
 
   async loadMap(mapId: string): Promise<void> {
     this.worldContainer.removeChildren();
@@ -303,7 +289,7 @@ export class ExplorationScene implements Scene {
     this.currentMapData = mapData;
     this.npcs = npcs;
     this.npcDefs = result.npcDefs ?? mapData.npcs;
-    this.npcSignature = '';
+    this.presence.reset();
     this.collisionMap = collisionMap;
     this.battleBackgrounds = mapData.battleBackgrounds;
     this.wanderForbidden = noWanderTiles(mapData, (x, y) => collisionMap.isWalkable(x, y, this.walkingMode));
@@ -354,7 +340,7 @@ export class ExplorationScene implements Scene {
     this.player = built.player;
     this.leaderClassId = built.leaderClassId;
     this.worldContainer.addChild(built.player.animation.sprite);
-    built.player.moveGuard = (to) => this.gates.refuse(to);
+    built.player.moveGuard = (to, blocked) => (blocked ? this.gates.blocked(to) : this.gates.refuse(to)); // CS-L172
     this.camera.follow(built.player);
     built.player.setNPCPositions(this.npcs.map(n => ({ x: n.tileX, y: n.tileY })));
     this.npcInteraction.setPlayer(built.player);
@@ -414,6 +400,7 @@ export class ExplorationScene implements Scene {
     if (this.dialogManager.isActive) {
       this.fieldHUD.container.visible = false;
       this.dialogManager.update(dt, this.game.input);
+      this.refreshNpcPresence(true);   // CS-L151: a lever's patch-bound chest changes with its water, under its dialog
       this.camera.update();     // NW-5: the field still draws under a dialog (the reset notice on arrival: the
       this.tilemap?.render();   // world map streamed in only once it closed)
       return;

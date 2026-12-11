@@ -21,6 +21,7 @@ const HERO_NPC_ALLOWLIST: Record<string, string> = {
   'past-temple-5:past_death_eye': 'a boss stand-in (the Death Eye) before its fight',
   'fir-shadow-glen:cs13_ninja_west': "a ninja of the Shadow Glen's guild (CS-4, site 13): really a ninja",
   'fir-shadow-glen:cs13_ninja_east': "a ninja of the Shadow Glen's guild (CS-4, site 13): really a ninja",
+  'fir-shadow-glen-homes:cs13_home_armourer': "the Shadow Glen guild's armourer at home (round 4): really a ninja",
 };
 
 function users(dir: string): string[] {

@@ -7,6 +7,7 @@ import { validateQuestMapFields } from './schemaValidationQuest.js';
 import { validateAmbient } from './schemaValidationAmbient.js';
 import { validateRooms } from './schemaValidationRooms.js';
 import { validateMapSiteFields } from './schemaValidationSites.js'; import { SITE_INSPECT_FIELDS } from '../types/sites.js';
+import { validateDepthArt } from './schemaValidationDepth.js';
 
 export class ValidationError extends Error {
   constructor(message: string) {
@@ -159,7 +160,7 @@ function validateInspect(value: unknown, width: number, height: number): void {
   });
 }
 
-const VALID_TRANSITION_EFFECTS = ['door', 'fade'];
+const VALID_TRANSITION_EFFECTS = ['door', 'fade', 'whiteout'];   // CS-L184: whiteout
 
 /** `{ default?, terrain? }`: a background id and a record of terrain name -> background id. */
 function validateBackdropTable(path: string, value: unknown): Record<string, unknown> {
@@ -387,6 +388,7 @@ function validateBakedArt(art: unknown, width: number, height: number): void {
       assertString(`MapData.art.${key}[${i}]`, v);
     });
   }
+  if (a.depth !== undefined) validateDepthArt(a.depth, width, height); // CS-L150 (types/depth.ts)
 }
 
 /** WR: `wrap: true` only on a streamed baked map (more than 64 chunks, chunkStreaming.streams) whose sides are whole

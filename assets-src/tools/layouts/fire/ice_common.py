@@ -1,14 +1,20 @@
-"""Shared parts of the Ice Cavern floors (docs/WORLD_PLAN.md 4.4, stage S16; FIR-D2): materials, the encounter tables,
-the chests and the floor writer. The floors are `ice_b1.py`, `ice_b2.py` and `ice_b3.py`.
+"""Shared parts of the Ice Cavern floors (docs/WORLD_PLAN.md 4.4, stage S16; FIR-D2; rebuilt by playtest fix 4,
+docs/CLASSIC_SITES_PLAN.md "Playtest fix 4 (ice-cavern)", CS-L190+): the encounter tables, the chests, the props and
+the floor writer. The floors are `ice_b1.py`, `ice_b2.py` and `ice_b3.py`.
 
   python3 -I assets-src/tools/layouts/fire/ice_b1.py   (and _b2, _b3)
   python3 -I assets-src/tools/build_map.py ice-cavern-b1 ice-cavern-b2 ice-cavern-b3
 
-The cave is the `ice` remap (WORLD 4.9) of the stone floor; its walls are the same ice, darker. Sheet ice (`+`) is the
-ice remap at a brighter shade; cracked ice (`%`, the temple rubble greyed) marks the pits of B2, each a one-way
-transition (a meltwater spout) up into a pocket of B1. Meltwater pools are `≈` (the water material, dark blue-green).
-Chests use `CHEST_FIR_D2_*`; the shelf on B2 opens on FIR_D2_SHELF (a patch, cutscene `fir_d2_shelf`); the eye's
-fight sets EVIL_EYE_DEFEATED and `fir_evil_eye_falls` gives the levistone.
+Playtest fix 4 (CS-L190, CS-L196): the floors are built by `ClassicFloor` (layouts/classic/classic_floor.py), the
+Classic sites' `SiteFloor` (place type `ice_cave`, its matched
+texture set `icet_ice_cave_*`, site_places_ice.py), so they obey the sites' construction rules: every wall a wall top
+over a 2-row face (site_walls), faces phased to their band and every edge made in code (site_paint), every prop posed
+(site_props.json) and every interactive prop answering. The ground chars: `-` the rimed rock floor, `+` sheet ice, `_`
+packed snow, `≈` meltwater. Thin ice (B2's pits) is sheet ice under a thin-ice prop (`ice_thin_ice*`, walkable), each
+cell a one-way drop through the ice into a sealed pocket of B3 (CS-L191) whose stair climbs back to B2's arrival.
+Props are the ice-cavern pack's (`gen/approved/town/ice_props`, cells `ice_<piece>_<r>_<c>`, gen/ice_art_cut.py) and
+the AR sheet's ice props. Chests use `CHEST_FIR_D2_*`; the shelf on B2 opens on FIR_D2_SHELF (a patch, cutscene
+`fir_d2_shelf`); the eye's fight sets EVIL_EYE_DEFEATED and `fir_evil_eye_falls` gives the levistone.
 """
 from __future__ import annotations
 
@@ -17,33 +23,23 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
-from common import Room as BaseRoom  # noqa: E402
-from kit import landmark_parts  # noqa: E402
+from classic.classic_floor import ClassicFloor  # noqa: E402
+from props_ar import place  # noqa: E402,F401
+from sites.site_floor import art  # noqa: E402
 
-KITS = ["temple", "castle", "interior", "town"]
-ICE = {"from": "ar_ice"}                                                        # AR-T2: the AR ice floor
-# the remaps apply in order, so the later entries recolour the ice floor_stone once more only by shade
-MATS = {"floor": {"from": "floor_stone", "sat": 0.25, "shade": 1.45},          # packed snow (`_`)
-        "rubble": {"from": "ar_temple_rubble_cool", "sat": 0.2, "shade": 1.25},         # cracked ice (`%`)
-        "floor_stone": ICE,
-        "carpet": {"from": "floor_stone", "shade": 1.3},                        # sheet ice (`+`)
-        "in_wall_top": {"from": "floor_stone", "shade": 0.38},
-        "in_wall_face": {"from": "floor_stone", "shade": 0.72},
-        "water": {"from": "water", "hue": -15, "sat": 0.6, "shade": 0.55}}       # meltwater (`≈`)
-LEGEND = ("legend: W ice rock  F ice face  - frost floor  + sheet ice  % cracked ice (B2: a pit)  _ packed snow  "
-          "≈ meltwater")
-EXIT = {"map": "overworld", "entrance": "fir_ice"}
+EXIT = ("overworld", "fir_ice")
 DONE = "EVIL_EYE_DEFEATED"
 SHELF = "FIR_D2_SHELF"
-CHANCE = 8                               # pass S1 (S1-4c): FF1's dungeon chance, 8/256
-BACKDROP = {"default": "ice_cave"}
-FROST = "snow"                           # the part style that whitens a pillar or a floe
+BACKDROP = "ice_cave"
+WALL = 1                                 # TerrainType.Wall: a patch that keeps a repainted prop's cells solid
 
 
 def group(*ids_counts) -> list[dict]:
     return [{"id": i, "min": lo, "max": hi} for i, lo, hi in ids_counts]
 
 
+# FF1's chance per floor (ff1-travel.yaml chances.maps; table 4.3 of docs/STEPS_FF1_PLAN.md): 8/256 per step
+CHANCE = {"b1": 8, "b2": 8, "b3": 8}
 # the S16 roster (WORLD 3.2): wolves and the frost giant near the mouth, the dead and the casters deeper in
 TABLES = {
     "b1": [{"groups": group(("winter_wolf", 2, 4)), "weight": 3},
@@ -73,25 +69,34 @@ def talk(*steps: tuple[str | None, list[str]]) -> list[dict]:
     return [{"condition": f, "text": t} if f else {"text": t} for f, t in steps]
 
 
-class Floor(BaseRoom):
-    """One Ice Cavern floor: the shared materials, its encounter table and the exit; `roots` are the more entrances
-    the reachability checks start from (B1's pockets, B2's hidden stair hall), and the compiler's chokepoint check
-    (which walks from the first entrance only) is then left to `tests/quest/fire/fir_d2_ice.test.ts`."""
+def ice(piece: str, w: int = 1, h: int = 1) -> list[list[str]]:
+    """The parts grid of an ice-cavern pack piece (gen/approved/town/ice_props: `ice_<piece>_<r>_<c>`)."""
+    return art(piece, w, h, pack="ice")
 
-    def __init__(self, map_id: str, name: str, w: int, h: int):
-        super().__init__(map_id, name, w, h)
-        self.g.rect(0, 0, w - 1, h - 1, "W")
 
-    def pillar(self, x: int, y: int) -> None:
-        self.deco([["tpillar_top"], ["tpillar_bottom"]], x, y, style=FROST)
+class Floor(ClassicFloor):
+    """One Ice Cavern floor (a ClassicFloor of place type `ice_cave`, the `ice` prop pack): its encounter table, the
+    exit to the Rime Hollow, the cave's props and its stairs cut in the ice. `roots` are the more entrances the
+    reachability checks start from (B2's stair hall behind the shelf, B3's pockets); the routes are proved by
+    `tests/quest/fire/fir_d2_ice.test.ts`."""
 
-    def floe(self, x: int, y: int) -> None:
-        self.deco(landmark_parts("ice_floe"), x, y)   # LM-INT: no frost style (the art is ice); solid, as the placeholder
+    def __init__(self, map_id: str, name: str, w: int, h: int, script: str):
+        super().__init__(map_id, name, w, h, script=script, place="ice_cave", exit_to=EXIT, pack="ice")
 
-    def write(self, table: str, header: str, entrances: dict, extra: dict | None = None, roots: list | None = None):
-        quiet = {"encounterChance": CHANCE, "encounters": TABLES[table], "battleBackgrounds": BACKDROP,
-                 **({} if roots else {"no_static_chokepoints": True}),
-                 "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
-        return super().write(header, entrances, kits=KITS, mats=MATS, trim=None, quiet=quiet,
-                             script=f"fire/ice_{table}.py", legend=LEGEND, music="dungeon",
-                             extra={"exit": EXIT, **(extra or {})})
+    def column(self, x: int, y: int, watcher: bool = False) -> None:
+        """A column of cave ice (or one with a watcher frozen inside), standing on (x, y + 1)."""
+        self.prop("watcher_column" if watcher else "ice_column", x, y, 1, 2)
+
+    def thin_ice(self, cells, to) -> None:
+        """B2's thin ice (CS-L192): a drawn hole of crazed ice on every cell, each a one-way drop `to(x, y)`."""
+        self.holes(cells, to, small=("thin_ice_b", "thin_ice"), wide="thin_ice_wide")
+
+    def stairs_down(self, x, y, to_map, to_entrance, piece="ice_stair_down"):
+        super().stairs_down(x, y, to_map, to_entrance, piece)
+
+    def stairs_up(self, x, y, to_map, to_entrance, piece="ice_stair_up"):
+        super().stairs_up(x, y, to_map, to_entrance, piece)
+
+    def write_ice(self, table: str, header: str, entrances: dict, extra: dict | None = None, roots: list | None = None):
+        return self.write_classic(header, entrances, chance=CHANCE[table], table=TABLES[table], roots=roots,
+                                  backdrop=BACKDROP, extra=extra)

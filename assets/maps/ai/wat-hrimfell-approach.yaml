@@ -75,26 +75,26 @@ npcs:
 transitions:
 - {x: 23, y: 40, targetMap: overworld, targetEntrance: wat_hrimfell}
 - {x: 24, y: 40, targetMap: overworld, targetEntrance: wat_hrimfell}
-- {x: 23, y: 27, targetMap: wat-hrimfell-approach, targetEntrance: f1}
-- {x: 24, y: 27, targetMap: wat-hrimfell-approach, targetEntrance: f1}
-- {x: 9, y: 15, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 10, y: 15, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 17, y: 22, targetMap: wat-hrimfell-approach, targetEntrance: f2}
-- {x: 17, y: 23, targetMap: wat-hrimfell-approach, targetEntrance: f2}
-- {x: 1, y: 22, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 1, y: 23, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 38, y: 15, targetMap: wat-hrimfell-approach, targetEntrance: f3}
-- {x: 39, y: 15, targetMap: wat-hrimfell-approach, targetEntrance: f3}
-- {x: 38, y: 30, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 39, y: 30, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 46, y: 22, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 46, y: 23, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 23, y: 3, targetMap: wat-hrimfell-1, targetEntrance: arrival}
-- {x: 24, y: 3, targetMap: wat-hrimfell-1, targetEntrance: arrival}
-- {x: 15, y: 10, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 15, y: 11, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 32, y: 10, targetMap: wat-hrimfell-approach, targetEntrance: lost}
-- {x: 32, y: 11, targetMap: wat-hrimfell-approach, targetEntrance: lost}
+- {x: 23, y: 27, targetMap: wat-hrimfell-approach, targetEntrance: f1, effect: whiteout}
+- {x: 24, y: 27, targetMap: wat-hrimfell-approach, targetEntrance: f1, effect: whiteout}
+- {x: 9, y: 15, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 10, y: 15, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 17, y: 22, targetMap: wat-hrimfell-approach, targetEntrance: f2, effect: whiteout}
+- {x: 17, y: 23, targetMap: wat-hrimfell-approach, targetEntrance: f2, effect: whiteout}
+- {x: 1, y: 22, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 1, y: 23, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 38, y: 15, targetMap: wat-hrimfell-approach, targetEntrance: f3, effect: whiteout}
+- {x: 39, y: 15, targetMap: wat-hrimfell-approach, targetEntrance: f3, effect: whiteout}
+- {x: 38, y: 30, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 39, y: 30, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 46, y: 22, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 46, y: 23, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 23, y: 3, targetMap: wat-hrimfell-1, targetEntrance: arrival, effect: whiteout}
+- {x: 24, y: 3, targetMap: wat-hrimfell-1, targetEntrance: arrival, effect: whiteout}
+- {x: 15, y: 10, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 15, y: 11, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 32, y: 10, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
+- {x: 32, y: 11, targetMap: wat-hrimfell-approach, targetEntrance: lost, effect: whiteout}
 name: The Whiteout
 music: dungeon
 encounterChance: 8

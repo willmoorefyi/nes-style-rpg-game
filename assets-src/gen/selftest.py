@@ -538,6 +538,14 @@ def test_monster_anim() -> None:
     from gen import cs7_art_cut as CS7
     for why in CS7.selftest() or [None]:
         check(why is None, f"cs7_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
+    print("Ice Cavern pack import (playtest fix 4: blobs to boxes, the plinth pair realigned to its OFF)")
+    from gen import ice_art_cut as ICE
+    for why in ICE.selftest() or [None]:
+        check(why is None, f"ice_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
+    print("playtest fix 4 pack import (the boss approaches: each crossing's column cut whole on its own grid)")
+    from gen import r4b_art_cut as R4B
+    for why in R4B.selftest() or [None]:
+        check(why is None, f"r4b_art_cut: {why or 'a synthetic column cut on its grid, split into its cells'}")
     print("titan band (FW-T: 300 cell / feet 292, fail-closed cut, probe, approve, titan page group)")
     from gen import selftest_titan as STi
     STi.run_titan(check)

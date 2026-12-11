@@ -24,7 +24,7 @@ NOTE = ("Concept: Melmond's plague crypt, fed by the town spring through four fo
         "Topology: the stair from B1 -> the entry hall (font 2 clears both aisles) -> the west aisle (font 3) -> the rot "
         "hall (font 4) -> the sanctum's arch (the Plague Magus) -> the sanctum; the east aisle and the ossuary off the way.")
 W, H = 48, 38
-BOSS = (33, 28)
+BOSS = (33, 29)                 # playtest fix 4 (CS-L162): one step past the arch, so the arch is its approach
 
 
 def build() -> tuple[SiteFloor, list[dict]]:
@@ -43,10 +43,10 @@ def build() -> tuple[SiteFloor, list[dict]]:
     g.faces(2)
     f.stairs_up(18, 1, "ert-undercroft-b1", "from_b2")
     mist: list[dict] = []
-    font(f, 2, 25, 1, gutter=[(25, 3), (25, 4), (25, 5)] + [(x, 6) for x in range(16, 32)],
+    font(f, 2, 25, 1, gutter=[(25, 3), (25, 4), (25, 5)] + [(x, 6) for x in range(15, 33)],
          banks=[(15, 6, 15, 7), (32, 6, 32, 7)], mist=mist)
-    font(f, 3, 5, 4, gutter=[(5, y) for y in range(6, 17)], banks=[(5, 17, 6, 18)], mist=mist)
-    font(f, 4, 33, 18, gutter=[(33, y) for y in range(20, 25)], banks=[(33, 25, 34, 26)], mist=mist)
+    font(f, 3, 5, 4, gutter=[(5, y) for y in range(6, 19)], banks=[(5, 17, 6, 18)], mist=mist)
+    font(f, 4, 33, 18, gutter=[(33, y) for y in range(20, 27)], banks=[(33, 25, 34, 26)], mist=mist)
     place(f, "candelabra", 28, 3)                              # the entry hall's hint, by font 2
     f.look(28, 4, "A bronze plaque under the candles: FONT OF THE SPRING. KEEP IT RUNNING.",
            "Gutters run from the font to the aisles, where the mist is thickest.")

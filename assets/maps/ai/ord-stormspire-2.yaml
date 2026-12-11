@@ -11,8 +11,7 @@ art:
     assets/maps/ai/ord-stormspire-2/below_1_2.png]
   above: [assets/maps/ai/ord-stormspire-2/above_0_0.png, assets/maps/ai/ord-stormspire-2/above_0_1.png, null, assets/maps/ai/ord-stormspire-2/above_1_0.png, assets/maps/ai/ord-stormspire-2/above_1_1.png,
     assets/maps/ai/ord-stormspire-2/above_1_2.png]
-  patches: {cs16_well_calm: assets/maps/ai/ord-stormspire-2/patch_cs16_well_calm.png, cs16_east2_blows: assets/maps/ai/ord-stormspire-2/patch_cs16_east2_blows.png, cs16_alcove_calm: assets/maps/ai/ord-stormspire-2/patch_cs16_alcove_calm.png,
-    cs16_louvre_b_wheel: assets/maps/ai/ord-stormspire-2/patch_cs16_louvre_b_wheel.png, cs16_louvre_b_louvre0: assets/maps/ai/ord-stormspire-2/patch_cs16_louvre_b_louvre0.png, cs16_louvre_c_wheel: assets/maps/ai/ord-stormspire-2/patch_cs16_louvre_c_wheel.png,
+  patches: {cs16_louvre_b_wheel: assets/maps/ai/ord-stormspire-2/patch_cs16_louvre_b_wheel.png, cs16_louvre_b_louvre0: assets/maps/ai/ord-stormspire-2/patch_cs16_louvre_b_louvre0.png, cs16_louvre_c_wheel: assets/maps/ai/ord-stormspire-2/patch_cs16_louvre_c_wheel.png,
     cs16_louvre_c_louvre0: assets/maps/ai/ord-stormspire-2/patch_cs16_louvre_c_louvre0.png}
 entrances:
   arrival: [4, 20]
@@ -147,67 +146,21 @@ gusts:
   rects:
   - [17, 10, 18, 16]
   dir: down
-  cells: 6
+  cells: 1
   calmFlag: CS16_LOUVRE_B
 - id: cs16_east2
   rects:
   - [23, 21, 28, 22]
   dir: left
-  cells: 6
+  cells: 1
   requiredFlag: CS16_LOUVRE_B
 - id: cs16_alcove
   rects:
   - [24, 5, 27, 6]
   dir: left
-  cells: 6
+  cells: 1
   calmFlag: CS16_LOUVRE_C
 patches:
-- id: cs16_well_calm
-  flag: CS16_LOUVRE_B
-  cells:
-  - [17, 10]
-  - [18, 10]
-  - [17, 11]
-  - [18, 11]
-  - [17, 12]
-  - [18, 12]
-  - [17, 13]
-  - [18, 13]
-  - [17, 14]
-  - [18, 14]
-  - [17, 15]
-  - [18, 15]
-  - [17, 16]
-  - [18, 16]
-  terrain: 8
-- id: cs16_east2_blows
-  flag: CS16_LOUVRE_B
-  cells:
-  - [23, 21]
-  - [24, 21]
-  - [25, 21]
-  - [26, 21]
-  - [27, 21]
-  - [28, 21]
-  - [23, 22]
-  - [24, 22]
-  - [25, 22]
-  - [26, 22]
-  - [27, 22]
-  - [28, 22]
-  terrain: 8
-- id: cs16_alcove_calm
-  flag: CS16_LOUVRE_C
-  cells:
-  - [24, 5]
-  - [25, 5]
-  - [26, 5]
-  - [27, 5]
-  - [24, 6]
-  - [25, 6]
-  - [26, 6]
-  - [27, 6]
-  terrain: 8
 - id: cs16_louvre_b_wheel
   flag: CS16_LOUVRE_B
   cells:

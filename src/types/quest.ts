@@ -27,6 +27,9 @@ export interface MapPatch {
   /** The patched cells, each taking `terrain` (a TerrainType value). */
   cells: CellXY[];
   terrain: number;
+  /** CS-L146: drawn in cell by cell from `from` (a cell), the farthest cell of its flow group at `ms` (renderer only,
+   *  src/rendering/patchFlow.ts; the rules change at once). */
+  flow?: { from: CellXY; ms: number };
 }
 
 /** An ocean cell where the ship may disembark onto the adjacent land cell, and stays parked (QUEST 3.3; W1-A). */

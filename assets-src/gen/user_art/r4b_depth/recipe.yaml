@@ -1,0 +1,25 @@
+# Playtest fix 4 (CS-L164): the depths under five boss crossings. The user's ChatGPT renders through the Drive
+# pipeline (~/temp/ff-game/tools/gdrive_jobs.py; packs ~/temp/ff-game/r4/cs-r4-boss/depth/jobs/), self-approved.
+# Cut and composed by gen/r4b_depth_art.py into assets/sprites/depth/<site>_{far,mid}.png.
+date: '2026-12-11'
+tool: chatgpt (Drive pipeline)
+key:
+- 255
+- 0
+- 255
+sheets:
+- job: r4depth-castle
+  file: r4depth-castle.png
+  layout: r4depth-castle.layout.json
+  render: r4depth-castle-ffde953e458f.png
+  sha256: dad46f61f7b457388fe170367f62901aaef1145f5b2d970fb8fab39892621adc
+- job: r4depth-hold
+  file: r4depth-hold.png
+  layout: r4depth-hold.layout.json
+  render: r4depth-hold-5cb8204a6878.png
+  sha256: 6897c14b533833b7e9487ac8d8fcda09a9312e9b49958a1b23ad4fceaee1f8a0
+- job: r4depth-sky
+  file: r4depth-sky.png
+  layout: r4depth-sky.layout.json
+  render: r4depth-sky-ee9f0d2914a6.png
+  sha256: 6ac86a31fa2613d276b92072c28b36e435c63618b14c242bb44e3beb79930ef2

@@ -25,7 +25,7 @@ export interface PlayerControllerConfig {
 type PlayerState = 'idle' | 'moving';
 
 /** CS-3: a ride's speed against a walk (tiles per walking step's time): a cart's, and a chute slide's (the Gloam's). */
-const RIDE_SPEED = { cart: 1.6, slide: 2.5 } as const;
+const RIDE_SPEED = { cart: 1.6, slide: 2.5, drift: 1.4 } as const;   // CS-L180: a gust's drift, a nudge
 
 const DIRECTION_VECTORS: Record<Direction, { dx: number; dy: number }> = {
   up: { dx: 0, dy: -1 },
@@ -60,8 +60,8 @@ export class PlayerController {
   /** The Walk speed boost (src/core/Boosts.ts): multiplies the step speed on foot, by ship and by canoe; never the
    *  airship's, which has its own fixed speed (AirshipMode.AIRSHIP_SPEED; user ruling 2026-11-22). */
   speedBoost = 1;
-  /** PT3-R1 (no bounce): asked before a step starts; true refuses it in place (the hero only turns to face the cell). */
-  moveGuard: ((to: { x: number; y: number }) => boolean) | null = null;
+  /** PT3-R1 (no bounce): asked before a step starts; true refuses it in place. CS-L172: also asked when it blocks. */
+  moveGuard: ((to: { x: number; y: number }, blocked?: boolean) => boolean) | null = null;
   /** CS-3 (M5): the cells a rail ride still has to roll through (input held, collision ignored), and whether one is
    *  under way (true until its last cell is reached); its pace, and whether the hero keeps his facing (a push back). */
   private rideQueue: { x: number; y: number }[] = [];
@@ -149,7 +149,7 @@ export class PlayerController {
       this.animation.setDirection(dir);
       const { dx, dy } = DIRECTION_VECTORS[dir];
       const next = this.collisionMap.wrapCell(this.tileX + dx, this.tileY + dy); // WR: canonical (null off a flat map)
-      if (next && this.canMoveTo(next.x, next.y) && !this.moveGuard?.(next)) {
+      if (next && !this.moveGuard?.(next, !this.canMoveTo(next.x, next.y)) && this.canMoveTo(next.x, next.y)) {
         this.targetX = this.tileX + dx;
         this.targetY = this.tileY + dy;
         this.state = 'moving';
@@ -163,7 +163,7 @@ export class PlayerController {
   }
 
   /** CS-3 (M5): roll or slide through `cells` (4-neighbours from the hero's tile), input held; `keepFacing`: a push. */
-  ride(cells: readonly { x: number; y: number }[], kind: 'cart' | 'slide' = 'cart', keepFacing = false): void {
+  ride(cells: readonly { x: number; y: number }[], kind: 'cart' | 'slide' | 'drift' = 'cart', keepFacing = false): void {
     [this.rideQueue, this.rideHow] = [[...cells], { speed: RIDE_SPEED[kind], keepFacing }];
     this.rideActive = this.rideQueue.length > 0;
     if (this.rideActive && this.state === 'idle') this.nextRideCell();

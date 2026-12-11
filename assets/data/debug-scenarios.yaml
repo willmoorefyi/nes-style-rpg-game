@@ -3225,6 +3225,77 @@
   items: {}
   gold: 100
   enemies: []
+- id: ic_door
+  name: Playtest fix 4 - the Ice Cavern's door on the Frost Shore, a fresh start (the walk B1 -> B3 -> the eye and the Levistone)
+  mode: field
+  map: overworld
+  entrance: fir_ice
+  facing: up
+  fieldMode: walking
+  boosts: { encounters: 0 }
+  party:
+    - { class: knight, name: KNGT, level: 40, equipment: [ice_brand, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: knight, name: GUARD, level: 40, equipment: [silver_axe, mythril_armor, mythril_shield, mythril_helm, silver_gauntlet], spells: [] }
+    - { class: white_wizard, name: WWIZ, level: 40, equipment: [mythril_hammer, silver_armlet], spells: [{ id: cure, level: 1 }, { id: cure3, level: 5 }] }
+    - { class: black_wizard, name: BWIZ, level: 40, equipment: [mage_staff, silver_armlet], spells: [{ id: fire, level: 1 }, { id: fir3, level: 5 }] }
+  items: { hi_potion: 10 }
+  gold: 1000
+  enemies: []
+- id: ic_b1_hall
+  name: Playtest fix 4 - Ice Cavern B1, the column hall by Brannoc
+  mode: field
+  map: ice-cavern-b1
+  spawn: [19, 31]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: ic_b2_shelf
+  name: Playtest fix 4 - Ice Cavern B2, Hesk by the ice shelf (thin ice in the bands)
+  mode: field
+  map: ice-cavern-b2
+  spawn: [22, 11]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: ic_b2_arrival
+  name: Playtest fix 4 - Ice Cavern B2, the arrival room
+  mode: field
+  map: ice-cavern-b2
+  spawn: [22, 34]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: ic_b3_vault
+  name: Playtest fix 4 - Ice Cavern B3, the eye's vault and the plinth
+  mode: field
+  map: ice-cavern-b3
+  spawn: [33, 8]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: ic_b3_pocket
+  name: Playtest fix 4 - Ice Cavern B3, the east pocket under the thin ice
+  mode: field
+  map: ice-cavern-b3
+  spawn: [33, 36]
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
 - id: s1_citadel_1f
   name: S1-4d - Citadel of Trials 1F, the approach from the gate
   mode: field
@@ -4681,7 +4752,7 @@
   name: CS-1 site 3 - before the deserters' mate (cove B2, at the plank bridge)
   mode: field
   map: a1-cove-b2
-  spawn: [18, 15]
+  spawn: [18, 16]
   facing: down
   flags: *cs1_flags
   party: *cs1_party
@@ -4728,7 +4799,7 @@
   name: CS-2 site 5 - before the Barrow King (B3, the vestibule under the king's hall)
   mode: field
   map: elf-royal-barrow-b3
-  spawn: [21, 9]
+  spawn: [21, 10]
   facing: up
   flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, CS05_LAMP, CS05_SEAM_GALLERY, CS05_SEAM_SLEEPERS, CS05_KING_DOOR]
   party: *cs2_b2_party
@@ -5038,11 +5109,22 @@
   gold: 3000
   enemies: []
 - id: cs0_rails
-  name: "CS-3 M5 - a rail ride (Deepmine B2: the trestle cart over the Gap)"
+  name: "CS-3 M5 - a rail ride (Deepmine B2: one step down boards the trestle cart over the Gap)"
   mode: field
   map: ert-deepmine-b2
-  spawn: [20, 10]
-  facing: right
+  spawn: [17, 11]
+  facing: down
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_09_gap
+  name: "CS-3 site 9 - the Gap from its east rim (Deepmine B2: the winding trestles over the deep works, CS-L150)"
+  mode: field
+  map: ert-deepmine-b2
+  spawn: [56, 21]
+  facing: left
   flags: *cs3_b4_flags
   party: *cs3_l14_party
   items: { potion: 8, soft: 3, antidote: 3 }
@@ -5060,10 +5142,21 @@
   gold: 3000
   enemies: []
 - id: cs_09_boss
-  name: "CS-3 site 9 - before the Deep Delver (B4, under the Heart's arch)"
+  name: "CS-3 site 9 - before the Deep Delver (B4, on the Heart line's trestle over the Rift, below its landing; CS-L152)"
   mode: field
   map: ert-deepmine-b4
-  spawn: [23, 15]
+  spawn: [23, 12]
+  facing: up
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_09_rift
+  name: "Playtest fix 3 (CS-L152) - the Deepmine B4 diggings at the Rift's edge, by the Heart line's trestle foot (walk it over the deep works)"
+  mode: field
+  map: ert-deepmine-b4
+  spawn: [29, 22]
   facing: up
   flags: *cs3_b4_flags
   party: *cs3_l14_party
@@ -5089,6 +5182,39 @@
   facing: down
   flags: *cs3_b4_flags
   party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_10_flow
+  name: "Playtest fix 2 (CS-L146) - the Undercroft B2 entry hall, facing font 2's tap (turn it: the water runs down the gutters, the mist parts)"
+  mode: field
+  map: ert-undercroft-b2
+  spawn: [25, 3]
+  facing: up
+  flags: *cs3_b4_flags
+  party: *cs3_l14_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_28_flooded
+  name: "Playtest fix 2 (CS-L143, CS-L147) - the Millrace B2 as found: both locks high, gates open (the barge and its chest sunk out of sight)"
+  mode: field
+  map: ert-millrace-b2
+  spawn: [12, 7]
+  facing: right
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN]
+  party: *cs3_l13_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_28_gauge
+  name: "Playtest fix 3 (CS-L151) - the Millrace B2 as found, facing lock B's capstan (turn it: the basin drains and the barge chest shows with the water, under the dialog)"
+  mode: field
+  map: ert-millrace-b2
+  spawn: [8, 6]
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN]
+  party: *cs3_l13_party
   items: { potion: 8, soft: 3, antidote: 3 }
   gold: 3000
   enemies: []
@@ -5119,6 +5245,17 @@
   map: ert-basilisk-temple
   spawn: [21, 21]
   facing: down
+  flags: *cs3_b4_giant_flags
+  party: *cs3_l16_party
+  items: { potion: 8, soft: 3, antidote: 3 }
+  gold: 3000
+  enemies: []
+- id: cs_11_hall
+  name: "CS-3 site 11 - the temple hall's wardens (round 4: the gaze out of the west warden's eyes, CS-L171)"
+  mode: field
+  map: ert-basilisk-temple
+  spawn: [5, 12]
+  facing: up
   flags: *cs3_b4_giant_flags
   party: *cs3_l16_party
   items: { potion: 8, soft: 3, antidote: 3 }
@@ -5234,6 +5371,17 @@
   items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
   gold: 3000
   enemies: []
+- id: cs_13_homes
+  name: "CS-4 site 13 - the Shadow Glen freed (Mistfang beaten; before the elder's open door, round 4)"
+  mode: field
+  map: fir-shadow-glen
+  spawn: [5, 19]
+  facing: up
+  flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, CS13_BOSS]
+  party: *cs4_l20_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
 - id: cs_14_ember
   name: "CS-4 site 14 - the Ember Shrine (the door in the Cinder Wall above the gorge)"
   mode: field
@@ -5331,7 +5479,7 @@
   gold: 3000
   enemies: []
 - id: cs0_gust
-  name: "CS-5 M5 - a gust (the Stormspire 1F's west passage blows you back into the hall until wheel A shuts it)"
+  name: "CS-5 M5 - a gust (CS-L180: the Stormspire 1F's west passage, its wind drawn in motion; each step into it drifts you back a cell, so you get nowhere until wheel A shuts it)"
   mode: field
   map: ord-stormspire-1
   spawn: [13, 20]
@@ -5365,10 +5513,10 @@
   gold: 3000
   enemies: []
 - id: cs0_crack
-  name: "CS-5 M9 - a cracking nest floor (the Eyrie B1's nest; step on the split twice and you fall to B2)"
+  name: "CS-5 M9 - the Eyrie B1's rotten bridge (CS-L181: step north onto its far stick and it gives way under you, down to B2's roost)"
   mode: field
   map: ord-roc-eyrie-b1
-  spawn: [18, 11]
+  spawn: [33, 14]
   facing: up
   flags: *w_s18_flags
   party: *cs5_l25_party
@@ -5379,7 +5527,7 @@
   name: "CS-5 site 17 - before Old Talon (the fallen roost, at the den's mouth)"
   mode: field
   map: ord-roc-eyrie-b2
-  spawn: [9, 8]
+  spawn: [8, 8]
   facing: left
   flags: *w_s18_flags
   party: *cs5_l25_party
@@ -5393,6 +5541,17 @@
   spot: ord_s_hermit
   vehicles:
     - { type: airship, map: overworld, at: ord_s_hermit_airship }
+  flags: *w_s18_flags
+  party: *cs5_l25_party
+  items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
+  gold: 3000
+  enemies: []
+- id: cs_18_cellar
+  name: "CS-5 site 18 - the Hermit's cellar (CS-L182: Oddo's trial, five stones walked in his journal's order open the hatch with the box)"
+  mode: field
+  map: ord-hermit-cellar
+  spawn: [7, 4]
+  facing: down
   flags: *w_s18_flags
   party: *cs5_l25_party
   items: { potion: 8, soft: 3, antidote: 3, canoe: 1 }
@@ -5490,6 +5649,17 @@
   items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
   gold: 5000
   enemies: []
+- id: cs_20_tomb_dark
+  name: "CS-6 site 20 - the Lost Oasis B2 in the dark (CS-L183: the little sun shutter by the stair widens the light)"
+  mode: field
+  map: wat-lost-oasis-ruin-b2
+  spawn: [11, 4]
+  facing: up
+  flags: *cs6_flags
+  party: *cs6_l26_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
 - id: cs_21_lagoon
   name: "CS-6 site 21 - the Tidewrack Lagoon (the cleft in the cliffs east of Onrac)"
   mode: field
@@ -5516,12 +5686,23 @@
   items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
   gold: 5000
   enemies: []
+- id: cs_26_whiteout
+  name: "CS-6 site 26 - the Whiteout's first drift (CS-L184: walk north into the drift: the snow blows up to white, then clears at the next field)"
+  mode: field
+  map: wat-hrimfell-approach
+  spawn: [23, 28]
+  facing: up
+  flags: *cs6_flags
+  party: *cs6_l27_party
+  items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
+  gold: 5000
+  enemies: []
 - id: cs_19_boss
   name: "CS-6 site 19 - before the Wreck Naga (the hold, both pumps run dry)"
   mode: field
   map: wat-galleon-4
-  spawn: [19, 24]
-  facing: up
+  spawn: [19, 22]
+  facing: down
   flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, FIRE_CRYSTAL_LIT, EVIL_EYE_DEFEATED, AIRSHIP_RAISED, ORDEALS_GUARD_DEFEATED, CLASS_UPGRADED, CUBE_GIVEN, FAIRY_FREED, CS19_PUMP_A, CS19_PUMP_B]
   party: *cs6_l28_party
   items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
@@ -5531,7 +5712,7 @@
   name: "CS-6 site 20 - before the Mirage Sphinx (the vault, the mirage lifted and the sun door open)"
   mode: field
   map: wat-lost-oasis-vault
-  spawn: [20, 18]
+  spawn: [18, 20]
   facing: up
   flags: [GARLAND_DEFEATED, PRINCESS_RESCUED, GOT_LUTE, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED, ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT, CANOE_GIVEN, FIRE_CRYSTAL_LIT, EVIL_EYE_DEFEATED, AIRSHIP_RAISED, ORDEALS_GUARD_DEFEATED, CLASS_UPGRADED, CUBE_GIVEN, FAIRY_FREED, CS20_MIRAGE, CS20_SHUTTER]
   party: *cs6_l26_party
@@ -5539,7 +5720,7 @@
   gold: 5000
   enemies: []
 - id: cs_21_boss
-  name: "CS-6 site 21 - before the Tide King (the pearl shrine causeway)"
+  name: "CS-6 site 21 - before the Tide King (the rope bridge to the pearl shrine)"
   mode: field
   map: wat-lagoon-shrine
   spawn: [19, 15]
@@ -5553,7 +5734,7 @@
   name: "CS-6 site 26 - before Jarl Hrimgar (the barrow stair)"
   mode: field
   map: wat-hrimfell-barrow
-  spawn: [17, 18]
+  spawn: [16, 20]
   facing: up
   flags: *cs6_flags
   party: *cs6_l27_party
@@ -5690,7 +5871,7 @@
   name: "CS-7 site 22 - before the boss (wnd-cairnmoor-b3)"
   mode: field
   map: wnd-cairnmoor-b3
-  spawn: [21, 20]
+  spawn: [20, 23]
   facing: up
   flags: *cs7_flags
   party: *cs7_l28_party
@@ -5701,7 +5882,7 @@
   name: "CS-7 site 23 - before the boss (wnd-windworks-4)"
   mode: field
   map: wnd-windworks-4
-  spawn: [25, 20]
+  spawn: [25, 28]
   facing: up
   flags: *cs7_flags
   party: *cs7_l30_party
@@ -5712,7 +5893,7 @@
   name: "CS-7 site 24 - before the boss (wnd-star-vaults-b3)"
   mode: field
   map: wnd-star-vaults-b3
-  spawn: [21, 20]
+  spawn: [20, 23]
   facing: up
   flags: *cs7_flags
   party: *cs7_l30_party
@@ -5723,7 +5904,7 @@
   name: "CS-7 site 25 - before the boss (wnd-nocturne-6f)"
   mode: field
   map: wnd-nocturne-6f
-  spawn: [23, 20]
+  spawn: [35, 30]
   facing: up
   flags: *cs7_flags
   party: *cs7_l32_party
@@ -5734,7 +5915,7 @@
   name: "CS-7 site 27 - before the boss (wnd-tusk-calving)"
   mode: field
   map: wnd-tusk-calving
-  spawn: [19, 18]
+  spawn: [18, 21]
   facing: up
   flags: *cs7_flags
   party: *cs7_l31_party

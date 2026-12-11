@@ -2,7 +2,7 @@
 # The Roc's Eyrie B1: the mouth hall, the druid's grotto and the great nest.
 # Concept: a cave high in the Ordeal range where a roc nests; its nest of whole trees is woven over the cavern where the wyverns roost.
 # Distinct: straw-gold woven sticks over a black chasm; bones and roc feathers caught in the rim; split sticks sagging; the druid's cairn and the beastmaster's warning post.
-# Topology: the door -> the mouth hall (a chest) -> the druid's grotto (a chest) | the stair cave (down to the galleries) | the great nest (a perch chest; the centre split; the clutch's island over two split bridges, a chest) -> through a split -> B2's roost.
+# Topology: the door -> the mouth hall (a chest) -> the druid's grotto (a chest) | the stair cave (down to the galleries) | the great nest (a perch chest) -> the rotten bridge (it gives way, CS-L181) -> B2's roost. The clutch's island beyond is never reached.
 # legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: ord-roc-eyrie-b1
 name: The Roc's Eyrie B1
@@ -36,7 +36,7 @@ ground: |
   WWWWWWWW____________________≈≈≈≈≈≈≈≈≈≈≈≈WWWWWWWW
   WWWWWWWW____________________≈≈_________≈WWWWWWWW
   WWWWWWWW____________________≈≈_________≈WWWWWWWW
-  WWWWWWWW_______________________________≈WWWWWWWW
+  WWWWWWWW____________________≈≈_________≈WWWWWWWW
   WWWWWWWW____________________≈≈_________≈WWWWWWWW
   WWWWWWWW____________________≈≈_________≈WWWWWWWW
   WWWWWWWW____________________≈≈_________≈WWWWWWWW
@@ -76,51 +76,16 @@ objects:
 - type: deco
   parts:
   - [cs5_nest_crack_0_0]
-  x: 18
-  y: 10
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
-  - [cs5_nest_crack_0_0]
-  x: 19
-  y: 10
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
-  - [cs5_nest_crack_0_0]
-  x: 28
-  y: 7
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
-  - [cs5_nest_crack_0_0]
-  x: 29
-  y: 7
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
-  - [cs5_nest_crack_0_0]
   x: 33
   y: 12
   block: false
   behind_rows: 0
 - type: deco
   parts:
-  - [cs5_nest_crack_0_0]
-  x: 33
-  y: 13
-  block: false
-  behind_rows: 0
-- type: deco
-  parts:
   - [cs5_warning_post_0_0]
   - [cs5_warning_post_1_0]
-  x: 17
-  y: 8
+  x: 31
+  y: 14
 - type: deco
   parts:
   - [cs5_great_nest_rim_0_0, cs5_great_nest_rim_0_1, cs5_great_nest_rim_0_2]
@@ -241,13 +206,6 @@ npcs:
   chestFlag: CHEST_CS17_PERCH
   chestItem: silver_gauntlet
   dialog: [You found a Silver Gauntlet!]
-- id: cs17_chest_clutch
-  sprite: chest
-  x: 37
-  y: 6
-  chestFlag: CHEST_CS17_CLUTCH
-  chestItem: potion
-  dialog: [You found a Potion!]
 transitions:
 - {x: 23, y: 37, targetMap: overworld, targetEntrance: ord_eyrie}
 - {x: 24, y: 37, targetMap: overworld, targetEntrance: ord_eyrie}
@@ -277,44 +235,90 @@ canSave: true
 exit: {map: overworld, entrance: ord_eyrie}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: cs5t_eyrie_rubble}
+unreachable_ok:
+- [30, 5]
+- [31, 5]
+- [32, 5]
+- [33, 5]
+- [34, 5]
+- [35, 5]
+- [36, 5]
+- [37, 5]
+- [38, 5]
+- [30, 6]
+- [31, 6]
+- [32, 6]
+- [33, 6]
+- [34, 6]
+- [35, 6]
+- [36, 6]
+- [37, 6]
+- [38, 6]
+- [30, 7]
+- [31, 7]
+- [32, 7]
+- [33, 7]
+- [34, 7]
+- [35, 7]
+- [36, 7]
+- [37, 7]
+- [38, 7]
+- [30, 8]
+- [31, 8]
+- [32, 8]
+- [33, 8]
+- [34, 8]
+- [35, 8]
+- [36, 8]
+- [37, 8]
+- [38, 8]
+- [30, 9]
+- [31, 9]
+- [32, 9]
+- [33, 9]
+- [34, 9]
+- [35, 9]
+- [36, 9]
+- [37, 9]
+- [38, 9]
+- [30, 10]
+- [31, 10]
+- [32, 10]
+- [33, 10]
+- [34, 10]
+- [35, 10]
+- [36, 10]
+- [37, 10]
+- [38, 10]
+- [30, 11]
+- [31, 11]
+- [32, 11]
+- [33, 11]
+- [34, 11]
+- [35, 11]
+- [36, 11]
+- [37, 11]
+- [38, 11]
 cracks:
-- id: cs17_nest
+- id: cs17_bridge
   cells:
-  - [18, 10]
-  - [19, 10]
-  - [28, 7]
-  - [29, 7]
   - [33, 12]
-  - [33, 13]
   drop: {map: ord-roc-eyrie-b2, entrance: heap}
-  flags: [CS17_CRACK_1, CS17_CRACK_2, CS17_CRACK_3, CS17_CRACK_4, CS17_CRACK_5, CS17_CRACK_6]
+  once: true
+  brokenFlag: CS17_BRIDGE_BROKEN
+  text: ['Crack! The rotten sticks give way under you,', and you plunge through the nest into the dark!]
 noCanoe: true
 inspect:
-- x: 17
-  y: 9
-  text: ['A beastmaster''s post: a foot on split sticks, a foot on them again, and a figure falling.', 'Carved under it: "ONCE, AND THEY GROAN.
-      TWICE, AND YOU ARE THE WYVERNS'' SUPPER."']
+- x: 31
+  y: 15
+  text: ['A beastmaster''s post at the bridge''s foot: a foot on rotten sticks, and a figure falling.', 'Carved under it: "THE BRIDGE TAKES YOU
+      DOWN TO THE KING. NO ONE CLIMBS OUT BUT PAST HIM."']
 - x: 6
   y: 23
-  text: ['A druid''s cairn, an oak leaf carved on its biggest stone. A note is wedged under it:', '"The roc''s nest holds where its sticks are
-      whole. Mind the split ones. - Ailm"']
-- x: 18
-  y: 10
-  text: [The woven sticks here are split. They sag under your weight.]
-- x: 19
-  y: 10
-  text: [The woven sticks here are split. They sag under your weight.]
-- x: 28
-  y: 7
-  text: [The woven sticks here are split. They sag under your weight.]
-- x: 29
-  y: 7
-  text: [The woven sticks here are split. They sag under your weight.]
+  text: ['A druid''s cairn, an oak leaf carved on its biggest stone. A note is wedged under it:', '"The nest holds where its sticks are whole.
+      Its bridge is rotten: it drops you to the roost, and the roots out of it climb from the wyvern king''s den. Go ready. - Ailm"']
 - x: 33
   y: 12
-  text: [The woven sticks here are split. They sag under your weight.]
-- x: 33
-  y: 13
   text: [The woven sticks here are split. They sag under your weight.]
 - x: 8
   y: 5
@@ -404,60 +408,8 @@ inspect:
   y: 10
   text: *id007
 patches:
-- id: cs17_crack_1
-  flag: CS17_CRACK_1
-  ground: _
-  cells:
-  - [18, 10]
-  objects:
-  - type: deco
-    parts:
-    - [cs5_nest_split_0_0]
-    x: 18
-    y: 10
-    block: false
-    behind_rows: 0
-- id: cs17_crack_2
-  flag: CS17_CRACK_2
-  ground: _
-  cells:
-  - [19, 10]
-  objects:
-  - type: deco
-    parts:
-    - [cs5_nest_split_0_0]
-    x: 19
-    y: 10
-    block: false
-    behind_rows: 0
-- id: cs17_crack_3
-  flag: CS17_CRACK_3
-  ground: _
-  cells:
-  - [28, 7]
-  objects:
-  - type: deco
-    parts:
-    - [cs5_nest_split_0_0]
-    x: 28
-    y: 7
-    block: false
-    behind_rows: 0
-- id: cs17_crack_4
-  flag: CS17_CRACK_4
-  ground: _
-  cells:
-  - [29, 7]
-  objects:
-  - type: deco
-    parts:
-    - [cs5_nest_split_0_0]
-    x: 29
-    y: 7
-    block: false
-    behind_rows: 0
-- id: cs17_crack_5
-  flag: CS17_CRACK_5
+- id: cs17_bridge_broken
+  flag: CS17_BRIDGE_BROKEN
   ground: _
   cells:
   - [33, 12]
@@ -467,18 +419,5 @@ patches:
     - [cs5_nest_split_0_0]
     x: 33
     y: 12
-    block: false
-    behind_rows: 0
-- id: cs17_crack_6
-  flag: CS17_CRACK_6
-  ground: _
-  cells:
-  - [33, 13]
-  objects:
-  - type: deco
-    parts:
-    - [cs5_nest_split_0_0]
-    x: 33
-    y: 13
     block: false
     behind_rows: 0

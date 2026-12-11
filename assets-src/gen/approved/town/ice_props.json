@@ -1,0 +1,425 @@
+{
+ "kit": "town",
+ "sheet": "ice_props",
+ "backend": "user",
+ "tool": "assets-src/gen/ice_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/icecave/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "ice_cutter_bucket_0_0",
+   "ice_cutter_lamp_0_0",
+   "ice_cutter_sledge_0_0",
+   "ice_cutter_sledge_0_1",
+   "ice_fallen_plates_0_0",
+   "ice_frozen_bones_0_0",
+   "ice_frozen_bones_0_1",
+   "ice_frozen_fall_0_0",
+   "ice_frozen_fall_0_1",
+   "ice_ice_blocks_0_0",
+   "ice_ice_column_0_0",
+   ""
+  ],
+  [
+   "",
+   "ice_cutter_lamp_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "ice_frozen_fall_1_0",
+   "ice_frozen_fall_1_1",
+   "",
+   "ice_ice_column_1_0",
+   ""
+  ],
+  [
+   "ice_ice_shelf_0_0",
+   "ice_ice_shelf_0_1",
+   "ice_ice_stair_down_0_0",
+   "ice_ice_stair_down_0_1",
+   "ice_ice_stair_up_0_0",
+   "ice_ice_stair_up_0_1",
+   "ice_icicles_0_0",
+   "ice_pick_rack_0_0",
+   "ice_plinth_empty_0_0",
+   "ice_plinth_stone_0_0",
+   "ice_snow_drift_0_0",
+   "ice_thin_ice_0_0"
+  ],
+  [
+   "ice_ice_shelf_1_0",
+   "ice_ice_shelf_1_1",
+   "ice_ice_stair_down_1_0",
+   "ice_ice_stair_down_1_1",
+   "ice_ice_stair_up_1_0",
+   "ice_ice_stair_up_1_1",
+   "ice_icicles_1_0",
+   "ice_pick_rack_1_0",
+   "ice_plinth_empty_1_0",
+   "ice_plinth_stone_1_0",
+   "",
+   ""
+  ],
+  [
+   "ice_thin_ice_b_0_0",
+   "ice_thin_ice_wide_0_0",
+   "ice_thin_ice_wide_0_1",
+   "ice_watcher_column_0_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "ice_thin_ice_wide_1_0",
+   "ice_thin_ice_wide_1_1",
+   "ice_watcher_column_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "cutter_bucket": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 10,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "standing",
+   "method": "majority x3.667; 14 fringe px cleared"
+  },
+  "cutter_lamp": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 6,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "standing",
+   "method": "majority x3.667; 48 fringe px cleared"
+  },
+  "cutter_sledge": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "ice-cavern-props",
+   "box": 9,
+   "sha256": "7efe4161e7ee9a7625864cda4349a40ec9f44f80ca39fd340e6a9cf613fff400",
+   "kind": "lying",
+   "method": "majority x3.833; 12 fringe px cleared"
+  },
+  "fallen_plates": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 7,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "lying",
+   "method": "majority x3.667; 25 fringe px cleared"
+  },
+  "frozen_bones": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 9,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "lying",
+   "method": "majority x3.667; 50 fringe px cleared"
+  },
+  "frozen_fall": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "ice-cavern-props-fix1",
+   "box": 1,
+   "sha256": "2222289273f5c32417aaff36d89706b5316e6f5d39910ceb7be037c4855fb70c",
+   "kind": "wall",
+   "method": "majority x4.167; 46 fringe px cleared"
+  },
+  "ice_blocks": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "ice-cavern-props",
+   "box": 10,
+   "sha256": "7efe4161e7ee9a7625864cda4349a40ec9f44f80ca39fd340e6a9cf613fff400",
+   "kind": "standing",
+   "method": "majority x3.833; 7 fringe px cleared"
+  },
+  "ice_column": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "ice-cavern-props",
+   "box": 2,
+   "sha256": "7efe4161e7ee9a7625864cda4349a40ec9f44f80ca39fd340e6a9cf613fff400",
+   "kind": "standing",
+   "method": "majority x3.833; 14 fringe px cleared"
+  },
+  "ice_shelf": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 3,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "wall",
+   "method": "majority x3.667"
+  },
+  "ice_stair_down": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 4,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "floor",
+   "method": "majority x3.667; 5 fringe px cleared"
+  },
+  "ice_stair_up": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 5,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "wall",
+   "method": "majority x3.667"
+  },
+  "icicles": {
+   "at": [
+    6,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "ice-cavern-props-fix1",
+   "box": 2,
+   "sha256": "2222289273f5c32417aaff36d89706b5316e6f5d39910ceb7be037c4855fb70c",
+   "kind": "wall",
+   "method": "majority x4.167; 29 fringe px cleared"
+  },
+  "pick_rack": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "ice-cavern-props-fix1",
+   "box": 3,
+   "sha256": "2222289273f5c32417aaff36d89706b5316e6f5d39910ceb7be037c4855fb70c",
+   "kind": "wall",
+   "method": "majority x4.167; 22 fringe px cleared"
+  },
+  "plinth_empty": {
+   "at": [
+    8,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 2,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "standing",
+   "method": "majority x3.667; 4 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "plinth_stone",
+   "changed": 0.2253,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "plinth_stone": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 1,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "standing",
+   "method": "majority x3.667; 11 fringe px cleared"
+  },
+  "snow_drift": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "ice-cavern-pairs",
+   "box": 8,
+   "sha256": "4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51",
+   "kind": "lying",
+   "method": "majority x3.667; 10 fringe px cleared"
+  },
+  "thin_ice": {
+   "at": [
+    11,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "ice-cavern-props",
+   "box": 7,
+   "sha256": "7efe4161e7ee9a7625864cda4349a40ec9f44f80ca39fd340e6a9cf613fff400",
+   "kind": "floor",
+   "method": "majority x3.833; 14 fringe px cleared"
+  },
+  "thin_ice_b": {
+   "at": [
+    0,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "ice-cavern-props",
+   "box": 8,
+   "sha256": "7efe4161e7ee9a7625864cda4349a40ec9f44f80ca39fd340e6a9cf613fff400",
+   "kind": "floor",
+   "method": "majority x3.833; 9 fringe px cleared"
+  },
+  "thin_ice_wide": {
+   "at": [
+    1,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "ice-cavern-props",
+   "box": 1,
+   "sha256": "7efe4161e7ee9a7625864cda4349a40ec9f44f80ca39fd340e6a9cf613fff400",
+   "kind": "floor",
+   "method": "majority x3.833; 20 fringe px cleared"
+  },
+  "watcher_column": {
+   "at": [
+    3,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "ice-cavern-props",
+   "box": 3,
+   "sha256": "7efe4161e7ee9a7625864cda4349a40ec9f44f80ca39fd340e6a9cf613fff400",
+   "kind": "standing",
+   "method": "majority x3.833; 11 fringe px cleared"
+  }
+ },
+ "note": "Ice Cavern art pack (playtest fix 4): 20 pieces, every one from the user's ChatGPT renders (self-approved, CS-L194)"
+}

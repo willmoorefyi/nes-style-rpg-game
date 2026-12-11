@@ -10,8 +10,9 @@ art:
   below: [assets/maps/ai/wat-lost-oasis-vault/below_0_0.png, assets/maps/ai/wat-lost-oasis-vault/below_0_1.png, assets/maps/ai/wat-lost-oasis-vault/below_0_2.png, assets/maps/ai/wat-lost-oasis-vault/below_1_0.png,
     assets/maps/ai/wat-lost-oasis-vault/below_1_1.png, assets/maps/ai/wat-lost-oasis-vault/below_1_2.png]
   above: [null, null, null, assets/maps/ai/wat-lost-oasis-vault/above_1_0.png, assets/maps/ai/wat-lost-oasis-vault/above_1_1.png, null]
+  patches: {cs20_shutter_vault_sun_shutter_shut_26_20: assets/maps/ai/wat-lost-oasis-vault/patch_cs20_shutter_vault_sun_shutter_shut_26_20.png}
 entrances:
-  arrival: [22, 20]
+  arrival: [23, 22]
   cs20_anchor_ninja: [28, 10]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -22,15 +23,16 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 11, 11, 8, 8, 8, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 8, 11, 11, 11, 11,
+  11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 8, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 8, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 8, 11, 11, 11, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 11, 11, 11, 8, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 11, 11, 11, 11, 11, 11, 8, 11, 11, 11, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 8, 8, 8, 11, 11, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 npcs:
 - id: cs20_chest_vault_west
   sprite: chest
@@ -47,8 +49,8 @@ npcs:
   chestItem: cat_claw
   dialog: [You found a Cat Claw!]
 transitions:
-- {x: 22, y: 19, targetMap: wat-lost-oasis-ruin-b2, targetEntrance: from_vault}
-- {x: 23, y: 19, targetMap: wat-lost-oasis-ruin-b2, targetEntrance: from_vault}
+- {x: 23, y: 21, targetMap: wat-lost-oasis-ruin-b2, targetEntrance: from_vault}
+- {x: 24, y: 21, targetMap: wat-lost-oasis-ruin-b2, targetEntrance: from_vault}
 name: The Lost Oasis, the vault
 music: dungeon
 encounterChance: 8
@@ -71,21 +73,33 @@ encounters:
 battleBackgrounds: {default: desert}
 canSave: true
 scriptedEncounters:
-- x: 20
-  y: 15
+- x: 18
+  y: 18
   enemyIds: [mirage_sphinx, cobra, cobra]
   flag: CS20_BOSS
   isBoss: true
-  message: 'The air over the gold shimmers and takes a shape, a sphinx of shifting light: the Mirage Sphinx!'
+  message: 'Halfway along the column the air shimmers and takes a shape, a sphinx of shifting light: the Mirage Sphinx!'
 inspect:
+- x: 26
+  y: 21
+  text:
+  - condition: CS20_SHUTTER_VAULT
+    text: [The little shutter stands open. Grey daylight falls down its shaft.]
+  - text: ['A small gilded shutter in the wall over the stair foot, a chain hanging from it.', 'Pull the chain?']
+  setFlag: CS20_SHUTTER_VAULT
+  once: true
+  onText: ['The chain runs and the shutter swings up. Daylight seeps down a shaft from the sand far above,', and the dark round you draws back.]
 - x: 19
   y: 6
   text: &id003 ['The city''s last king, in a coffin of gold leaf. His mask smiles at the ceiling.', The treasure of his city is heaped round him.]
-- x: 15
-  y: 24
+- x: 17
+  y: 21
+  text: [A column of the vault's door has fallen across a pit of sifting sand. It is the only way over., 'The sand under it whispers and slides, as if something breathes beneath.']
+- x: 14
+  y: 26
   text: &id001 ['A sphinx carved in sandstone, its paint still bright. Its eyes follow you.']
-- x: 23
-  y: 24
+- x: 24
+  y: 26
   text: &id002 ['A sphinx carved in sandstone, its paint still bright. Its eyes follow you.']
 - x: 9
   y: 5
@@ -99,14 +113,42 @@ inspect:
 - x: 29
   y: 13
   text: ['Three sealed urns, each lid carved with a different head.']
-- x: 16
-  y: 24
+- x: 15
+  y: 26
   text: *id001
-- x: 24
-  y: 24
+- x: 25
+  y: 26
   text: *id002
 - x: 19
   y: 5
   text: *id003
 exit: {map: overworld, entrance: wat_oasis}
+dark: {lightFlag: CS20_SHUTTER_VAULT, radius: 5, radiusUnlit: 2, all: true}
 noCanoe: true
+patches:
+- id: cs20_shutter_vault_sun_shutter_shut_26_20
+  flag: CS20_SHUTTER_VAULT
+  cells:
+  - [26, 20]
+  - [26, 21]
+  terrain: 1
+water:
+  rows:
+  - [15, 15, 16]
+  - [15, 20, 22]
+  - [16, 13, 17]
+  - [16, 19, 23]
+  - [17, 13, 17]
+  - [17, 19, 23]
+  - [18, 13, 17]
+  - [18, 19, 23]
+  - [19, 12, 17]
+  - [19, 19, 21]
+  - [20, 11, 17]
+  - [20, 19, 21]
+  - [21, 12, 17]
+  - [21, 19, 21]
+  - [22, 13, 16]
+  - [22, 20, 21]
+  ripple: 16773053
+  glint: 16250855

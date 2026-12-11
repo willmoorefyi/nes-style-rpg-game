@@ -408,7 +408,7 @@ patches:
     behind_rows: 0
 scriptedEncounters:
 - x: 21
-  y: 9
+  y: 8
   enemyIds: [barrow_king, ghast, ghast]
   flag: CS05_BOSS
   isBoss: true

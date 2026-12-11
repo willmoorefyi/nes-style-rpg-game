@@ -76,10 +76,10 @@ canSave: true
 inspect:
 - x: 33
   y: 17
-  text: &id001 ['An aeronaut''s glider, wrecked on the spur. Its compass still swings.', 'A slate is lashed to the frame: "Blown off the ledge at the second gust. Should have stopped at the first."']
+  text: &id001 ['An aeronaut''s glider, wrecked on the spur. Its compass still swings.', 'A slate is lashed to the frame: "Tried to walk down the east ledge into the wind. It blew me up it."']
 - x: 18
   y: 23
-  text: ['A storm-caller, fallen at the niche''s mouth. Chalked on the stone by his hand:', '"THE WIND SETS YOU DOWN WHERE IT WILL. LOOK WHERE IT STOPS, NOT WHERE IT GOES."']
+  text: ['A storm-caller, fallen at the niche''s mouth. Chalked on the stone by his hand:', '"UP THE EAST, DOWN THE WEST. WALK WITH THE WIND; NO ONE WALKS AGAINST IT."']
 - x: 14
   y: 19
   text: ['A lightning rod, its tip burnt black. The copper at its foot is still warm.']
@@ -111,12 +111,12 @@ gusts:
   rects:
   - [30, 8, 31, 21]
   dir: up
-  cells: 6
+  cells: 1
 - id: cs16_west_ledge
   rects:
   - [4, 8, 5, 21]
   dir: down
-  cells: 6
+  cells: 1
 water:
   rows:
   - [4, 1, 3]

@@ -31,7 +31,7 @@ describe('schemaValidation: T6 shared fields', () => {
     });
 
     it('rejects anything else', () => {
-      expect(() => validateMapData(withEffect('zoom'))).toThrow('MapData.transitions[0].effect: expected one of door, fade, got zoom');
+      expect(() => validateMapData(withEffect('zoom'))).toThrow('MapData.transitions[0].effect: expected one of door, fade, whiteout, got zoom');
       expect(() => validateMapData(withEffect(true))).toThrow('MapData.transitions[0].effect');
     });
   });

@@ -1,0 +1,129 @@
+{
+  "character": "ice_cutter_brannoc",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/ice_cutter_brannoc/field_2026-12-11.png",
+    "sha256": "435fa546f19b4fe5ecd372ffb0aa9c212270d6853cefeeeb41cf38cf64cfbfa5"
+  },
+  "recipe": "field_user.yaml#ice_cutter_brannoc",
+  "rendered_in": "ChatGPT (Drive pipeline)",
+  "rendered": "2026-12-11",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/r4/ice-cavern/pack/jobs/ice-cavern-npcs",
+    "render": "ice-cavern-npcs-3af9158efdf3.png",
+    "render_sha256": "a99c30cb8abad78a36e299f9864a47fd07cb73de1cc2100d9ea809ab04d5d8f8",
+    "half": "right"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 16,
+    "background": "magenta",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 14,
+    "offsets": [
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        -1,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "trimmed_outline": [
+      [
+        "down",
+        "step_left",
+        1
+      ],
+      [
+        "down",
+        "step_right",
+        2
+      ],
+      [
+        "up",
+        "stand",
+        2
+      ],
+      [
+        "up",
+        "step_left",
+        1
+      ],
+      [
+        "up",
+        "step_right",
+        1
+      ]
+    ]
+  },
+  "imported": "2026-12-11",
+  "approved": "2026-12-11",
+  "user_review": "Playtest fix 4 (CS-L194): the Ice Cavern's ice-cutters, self-approved from the Drive render after sprite_lint and the sprite-reviewer",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

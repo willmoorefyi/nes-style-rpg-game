@@ -78,7 +78,7 @@ def run(src: dict, c, seen: set[Cell]) -> list[str]:
     seen_static = reach(coll, starts, static)
 
     for npc in npcs:                                    # talkable: always
-        if not talkable(coll, npc, seen_static):
+        if not talkable(coll, npc, seen_static) and not map_graph.shown_by_patch(npc, src.get("patches")):
             errors.append(f"NPC {npc['id']} at ({npc['x']}, {npc['y']}) has no reachable cell to be talked to from")
 
     for n, e in enumerate(src.get("inspect") or []):    # inspect cells: always

@@ -10,8 +10,7 @@ art:
   below: [assets/maps/ai/ord-roc-eyrie-b1/below_0_0.png, assets/maps/ai/ord-roc-eyrie-b1/below_0_1.png, assets/maps/ai/ord-roc-eyrie-b1/below_0_2.png, assets/maps/ai/ord-roc-eyrie-b1/below_1_0.png, assets/maps/ai/ord-roc-eyrie-b1/below_1_1.png,
     assets/maps/ai/ord-roc-eyrie-b1/below_1_2.png, assets/maps/ai/ord-roc-eyrie-b1/below_2_0.png, assets/maps/ai/ord-roc-eyrie-b1/below_2_1.png, assets/maps/ai/ord-roc-eyrie-b1/below_2_2.png]
   above: [null, assets/maps/ai/ord-roc-eyrie-b1/above_0_1.png, assets/maps/ai/ord-roc-eyrie-b1/above_0_2.png, assets/maps/ai/ord-roc-eyrie-b1/above_1_0.png, null, null, null, null, null]
-  patches: {cs17_crack_1: assets/maps/ai/ord-roc-eyrie-b1/patch_cs17_crack_1.png, cs17_crack_2: assets/maps/ai/ord-roc-eyrie-b1/patch_cs17_crack_2.png, cs17_crack_3: assets/maps/ai/ord-roc-eyrie-b1/patch_cs17_crack_3.png,
-    cs17_crack_4: assets/maps/ai/ord-roc-eyrie-b1/patch_cs17_crack_4.png, cs17_crack_5: assets/maps/ai/ord-roc-eyrie-b1/patch_cs17_crack_5.png, cs17_crack_6: assets/maps/ai/ord-roc-eyrie-b1/patch_cs17_crack_6.png}
+  patches: {cs17_bridge_broken: assets/maps/ai/ord-roc-eyrie-b1/patch_cs17_bridge_broken.png}
 entrances:
   arrival: [23, 32]
   from_b2: [41, 24]
@@ -22,13 +21,13 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 8, 8, 8, 1, 1, 1, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 1, 1, 8, 8, 8, 1,
   1, 1, 8, 8, 8, 8, 8, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 8, 8, 8, 8, 1, 8, 8, 8,
-  8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   1, 8, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 8, 1, 1, 8, 8, 8, 8, 8, 8, 11, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 11, 11, 11, 11, 11, 8, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   11, 11, 11, 11, 11, 8, 11, 11, 11, 11, 11, 11, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8,
   1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -67,13 +66,6 @@ npcs:
   chestFlag: CHEST_CS17_PERCH
   chestItem: silver_gauntlet
   dialog: [You found a Silver Gauntlet!]
-- id: cs17_chest_clutch
-  sprite: chest
-  x: 37
-  y: 6
-  chestFlag: CHEST_CS17_CLUTCH
-  chestItem: potion
-  dialog: [You found a Potion!]
 transitions:
 - {x: 23, y: 37, targetMap: overworld, targetEntrance: ord_eyrie}
 - {x: 24, y: 37, targetMap: overworld, targetEntrance: ord_eyrie}
@@ -101,29 +93,15 @@ encounters:
 battleBackgrounds: {default: cave}
 canSave: true
 inspect:
-- x: 17
-  y: 9
-  text: ['A beastmaster''s post: a foot on split sticks, a foot on them again, and a figure falling.', 'Carved under it: "ONCE, AND THEY GROAN. TWICE, AND YOU ARE THE WYVERNS'' SUPPER."']
+- x: 31
+  y: 15
+  text: ['A beastmaster''s post at the bridge''s foot: a foot on rotten sticks, and a figure falling.', 'Carved under it: "THE BRIDGE TAKES YOU DOWN TO THE KING. NO ONE CLIMBS OUT BUT PAST HIM."']
 - x: 6
   y: 23
-  text: ['A druid''s cairn, an oak leaf carved on its biggest stone. A note is wedged under it:', '"The roc''s nest holds where its sticks are whole. Mind the split ones. - Ailm"']
-- x: 18
-  y: 10
-  text: [The woven sticks here are split. They sag under your weight.]
-- x: 19
-  y: 10
-  text: [The woven sticks here are split. They sag under your weight.]
-- x: 28
-  y: 7
-  text: [The woven sticks here are split. They sag under your weight.]
-- x: 29
-  y: 7
-  text: [The woven sticks here are split. They sag under your weight.]
+  text: ['A druid''s cairn, an oak leaf carved on its biggest stone. A note is wedged under it:', '"The nest holds where its sticks are whole. Its bridge is rotten: it drops you to the roost, and the roots
+      out of it climb from the wyvern king''s den. Go ready. - Ailm"']
 - x: 33
   y: 12
-  text: [The woven sticks here are split. They sag under your weight.]
-- x: 33
-  y: 13
   text: [The woven sticks here are split. They sag under your weight.]
 - x: 8
   y: 5
@@ -215,46 +193,18 @@ inspect:
 exit: {map: overworld, entrance: ord_eyrie}
 noCanoe: true
 cracks:
-- id: cs17_nest
+- id: cs17_bridge
   cells:
-  - [18, 10]
-  - [19, 10]
-  - [28, 7]
-  - [29, 7]
   - [33, 12]
-  - [33, 13]
   drop: {map: ord-roc-eyrie-b2, entrance: heap}
-  flags: [CS17_CRACK_1, CS17_CRACK_2, CS17_CRACK_3, CS17_CRACK_4, CS17_CRACK_5, CS17_CRACK_6]
+  once: true
+  brokenFlag: CS17_BRIDGE_BROKEN
+  text: ['Crack! The rotten sticks give way under you,', and you plunge through the nest into the dark!]
 patches:
-- id: cs17_crack_1
-  flag: CS17_CRACK_1
-  cells:
-  - [18, 10]
-  terrain: 8
-- id: cs17_crack_2
-  flag: CS17_CRACK_2
-  cells:
-  - [19, 10]
-  terrain: 8
-- id: cs17_crack_3
-  flag: CS17_CRACK_3
-  cells:
-  - [28, 7]
-  terrain: 8
-- id: cs17_crack_4
-  flag: CS17_CRACK_4
-  cells:
-  - [29, 7]
-  terrain: 8
-- id: cs17_crack_5
-  flag: CS17_CRACK_5
+- id: cs17_bridge_broken
+  flag: CS17_BRIDGE_BROKEN
   cells:
   - [33, 12]
-  terrain: 8
-- id: cs17_crack_6
-  flag: CS17_CRACK_6
-  cells:
-  - [33, 13]
   terrain: 8
 water:
   rows:
@@ -263,6 +213,7 @@ water:
   - [5, 39, 39]
   - [6, 28, 29]
   - [6, 39, 39]
+  - [7, 28, 29]
   - [7, 39, 39]
   - [8, 28, 29]
   - [8, 39, 39]

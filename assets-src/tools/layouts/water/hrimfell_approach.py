@@ -8,7 +8,9 @@ Mistwood's pattern, fire/mistwood.py). The world door leads up into the first fi
 F1 through the drifts. Each of F1-F3 has its ways out on the sides the party did not come in by, each a short path into
 a snow drift; beside exactly one stands a waymark cairn (`cairn_guide`), beside the others a fallen cairn or nothing.
 The cairn's way leads on; every other way is a transition back to F0 (`lost`), from which the door is always in reach.
-F3's cairn way leads to the gate of Hrimfell.
+F3's cairn way leads to the gate of Hrimfell. Playtest fix 4 (CS-L184): every drift's transition is `effect:
+whiteout` (snow blows up the screen to white, then the same frames reversed at the new place), so a drift reads as
+being lost in the blizzard, not as a teleport.
 """
 from __future__ import annotations
 
@@ -75,7 +77,8 @@ def build() -> SiteFloor:
         g.carve(x0 + 1, y0 + 1, x1 - 1, y1 - 1, "_")           # wind-packed snow in the fields
     g.faces(2)
     f.transitions += [{"x": x, "y": H - 1, "targetMap": OUT, "targetEntrance": "wat_hrimfell"} for x in (23, 24)]
-    f.transitions += [{"x": x, "y": 26, "targetMap": "wat-hrimfell-approach", "targetEntrance": "f1"} for x in (23, 24)]
+    f.transitions += [{"x": x, "y": 26, "targetMap": "wat-hrimfell-approach", "targetEntrance": "f1", "effect": "whiteout"}
+                      for x in (23, 24)]                       # CS-L184: the snow blows up to white, and back
     for x in (23, 24):
         for y in (26, 27):
             f.deco(cs6("snow_drift"), x, y, block=False)
@@ -87,7 +90,7 @@ def build() -> SiteFloor:
     for (room, side), (path, last) in paths.items():
         to = EXITS[room][side]
         tmap, tent = to if isinstance(to, tuple) else ("wat-hrimfell-approach", to)
-        f.transitions += [{"x": x, "y": y, "targetMap": tmap, "targetEntrance": tent} for x, y in last]
+        f.transitions += [{"x": x, "y": y, "targetMap": tmap, "targetEntrance": tent, "effect": "whiteout"} for x, y in last]
         depth = (lambda c: abs(c[1] - last[0][1])) if side in "NS" else (lambda c: abs(c[0] - last[0][0]))
         for x, y in (c for c in path if depth(c) <= 1):
             f.deco(cs6("snow_drift"), x, y, block=False)

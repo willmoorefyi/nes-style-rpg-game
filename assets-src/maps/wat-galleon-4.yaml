@@ -51,24 +51,39 @@ ground: |
   WWWWWW----------------------------------WWWW
   WWWWWW----------------------------------WWWW
   WWWWWW----------------------------------WWWW
-  WWWWWW----WWWWWWWWW--WWWWWWWWWW---------WWWW
-  WWWWWWWWWWFFFFFFFFF--FFFFFFFFFFWWWWWWWWWWWWW
-  WWWWWWWWWWFFFFFFFFF--FFFFFFFFFFWWWWWWWWWWWWW
-  WWWWWWWWWW---------------------WWWWWWWWWWWWW
-  WWWWWWWWWW---------------------WWWWWWWWWWWWW
+  WWWWWW----------xx-----x-x--------------WWWW
+  WWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWxxxxxxxxxxxWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWFFFxxxxxxxxxxxxxxFFFFWWWWWWWWWWWWW
+  WWWWWWWWWWFFFxxxxxxxxxxxxxxFFFFWWWWWWWWWWWWW
+  WWWWWWWWWW-----------x---------WWWWWWWWWWWWW
   WWWWWWWWWW---------------------WWWWWWWWWWWWW
   WWWWWWWWWW---------------------WWWWWWWWWWWWW
   WWWWWWWWWW-≈≈≈≈≈≈≈----≈≈≈≈≈≈≈≈-WWWWWWWWWWWWW
   WWWWWWWWWW-≈≈≈≈≈≈≈----≈≈≈≈≈≈≈≈-WWWWWWWWWWWWW
   WWWWWWWWWW-≈≈≈≈≈≈≈----≈≈≈≈≈≈≈≈-WWWWWWWWWWWWW
-  WWWWWWWWWW-≈≈≈≈≈≈≈----≈≈≈≈≈≈≈≈-WWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
   arrival: [32, 4]
   cs19_anchor_apothecary: [38, 19]
 objects:
+- type: deco
+  parts:
+  - [r4b_gangway_n_0_0]
+  - [r4b_gangway_a_0_0]
+  - [r4b_gangway_b_0_0]
+  - [r4b_gangway_a_0_0]
+  - [r4b_gangway_b_0_0]
+  - [r4b_gangway_a_0_0]
+  - [r4b_gangway_b_0_0]
+  - [r4b_gangway_s_0_0]
+  x: 19
+  y: 20
+  walkable_rows: [0, 1, 2, 3, 4, 5, 6, 7]
+  behind_rows: 0
+  on_void: true
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
@@ -134,20 +149,20 @@ objects:
   - [cs6_ship_lantern_0_0]
   - [cs6_ship_lantern_1_0]
   x: 16
-  y: 21
+  y: 12
   on_wall: true
 - type: deco
   parts:
   - [cs6_figurehead_0_0, cs6_figurehead_0_1]
   - [cs6_figurehead_1_0, cs6_figurehead_1_1]
   x: 26
-  y: 23
+  y: 27
   behind_rows: 0
 npcs:
 - id: cs19_chest_coin
   sprite: chest
   x: 10
-  y: 24
+  y: 28
   chestFlag: CHEST_CS19_COIN
   chestGold: 3540
   dialog: [You found 3540 G!]
@@ -161,7 +176,7 @@ npcs:
 - id: cs19_chest_treasure
   sprite: chest
   x: 19
-  y: 30
+  y: 32
   chestFlag: CHEST_CS19_TREASURE
   chestItem: gold_armlet
   dialog: [You found a Gold Armlet!]
@@ -191,12 +206,21 @@ canSave: true
 exit: {map: onrac, entrance: galleon}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: cs6t_galleon_rubble}
+depth:
+  rects:
+  - [11, 18, 28, 29]
+  layers:
+  - {image: galleon_far, factor: 0.4}
+  - {image: galleon_mid, factor: 0.65}
 noCanoe: true
 inspect:
 - x: 27
-  y: 25
+  y: 29
   text: ['The galleon''s spare figurehead, a queen of the sea, lies crated on her back among the coin chests.', The gold under her is green with
       the sea.]
+- x: 18
+  y: 21
+  text: [A single gangway plank runs down over the broken well into the treasure hold., Below it the well drops away into the dark of the bilge.]
 - x: 8
   y: 15
   text: ['Barrels of cargo, their staves swollen with the sea.', Whatever was in them is brine now.]
@@ -228,10 +252,10 @@ inspect:
   y: 18
   text: &id002 ['A drowned sailor''s bones, a crab nesting in his ribs.']
 - x: 16
-  y: 22
+  y: 13
   text: ['A ship''s lantern, its glass green with weed.', It has not been lit since she went down.]
 - x: 26
-  y: 24
+  y: 28
   text: &id003 ['The galleon''s figurehead, a mermaid, fallen and crusted with barnacles.']
 - x: 16
   y: 17
@@ -240,18 +264,18 @@ inspect:
   y: 18
   text: *id002
 - x: 26
-  y: 23
+  y: 27
   text: *id003
 - x: 27
-  y: 23
+  y: 27
   text: *id003
 - x: 27
-  y: 24
+  y: 28
   text: *id003
 scriptedEncounters:
 - x: 19
-  y: 22
+  y: 24
   enemyIds: [wreck_naga, sahagin, sahagin]
   flag: CS19_BOSS
   isBoss: true
-  message: 'The water in the hold boils and a scaled shape uncoils from the gold: the Wreck Naga!'
+  message: 'The plank shudders. Something stirs in the dark below and a scaled shape coils up across the gangway: the Wreck Naga!'

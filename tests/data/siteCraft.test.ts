@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest';
 import { CollisionMap } from '../../src/rendering/CollisionMap.js';
 import { WalkingMode } from '../../src/entities/WalkingMode.js';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
-import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
+import { BUILT_MAP_IDS, compiled, sourceRaw } from '../helpers/sitesRepo.js';
 
 type Obj = { type?: string; x: number; y: number; parts?: (string | null)[][]; behind_rows?: number; above_rows?: number; on_wall?: boolean };
 type Patch = { id: string; flag: string; cells: [number, number][]; ground?: string; objects?: Obj[] };
@@ -28,7 +28,7 @@ const EDGES = Object.values((JSON.parse(readFileSync('assets-src/tools/layouts/s
   { types: Record<string, { edges: Edges }> }).types).map((t) => t.edges);
 const SHEET = JSON.parse(readFileSync('assets-src/gen/approved/town/cs2_sites.json', 'utf-8')) as
   { pieces: Record<string, { at: [number, number]; cells: [number, number] }> };
-const IDS = [...SITE_MAP_IDS].sort();
+const IDS = [...BUILT_MAP_IDS].sort();       // the sites' maps and the converted classic dungeons' (CS-L196)
 const walk = new WalkingMode();
 
 const kindOf = (o: Obj): string | null => {

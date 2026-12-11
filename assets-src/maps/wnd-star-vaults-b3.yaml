@@ -48,31 +48,46 @@ ground: |
   WWWWWWWW----____________________----WWWWWWWW
   WWWWWWWW----____________________----WWWWWWWW
   WWWWWWWW----------------------------WWWWWWWW
-  WWWWWWWW----------------------------WWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWFFFF--FFFFWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWW----------WWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWW-------xx-----x-------------WWWWWWWW
+  WWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWxxxxxxxxxxxWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWxxxxxxxxxxxxFFFFWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWxxxxxxxxxxxxFFFFWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW-xxx-----x------WWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW----------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW----------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW----------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW----------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW----------------WWWWWWWWWWWWW
+  WWWWWWWWWWWWWWW----------------WWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
-  arrival: [24, 24]
+  arrival: [28, 25]
 objects:
+- type: deco
+  parts:
+  - [r4b_star_span_n_0_0]
+  - [r4b_star_span_a_0_0]
+  - [r4b_star_span_b_0_0]
+  - [r4b_star_span_a_0_0]
+  - [r4b_star_span_b_0_0]
+  - [r4b_star_span_a_0_0]
+  - [r4b_star_span_b_0_0]
+  - [r4b_star_span_s_0_0]
+  x: 20
+  y: 18
+  walkable_rows: [0, 1, 2, 3, 4, 5, 6, 7]
+  behind_rows: 0
+  on_void: true
 - type: deco
   parts:
   - [stairs_up_0_0, stairs_up_0_1]
   - [stairs_up_1_0, stairs_up_1_1]
-  x: 24
-  y: 22
+  x: 28
+  y: 23
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -130,13 +145,13 @@ objects:
   parts:
   - [cs7_telescope_0_0]
   - [cs7_telescope_1_0]
-  x: 18
-  y: 26
+  x: 17
+  y: 27
 npcs:
 - id: cs24_chest_foot
   sprite: chest
-  x: 26
-  y: 30
+  x: 30
+  y: 31
   chestFlag: CHEST_CS24_FOOT
   chestGold: 7565
   dialog: [You found 7565 G!]
@@ -155,8 +170,8 @@ npcs:
   chestItem: pro_ring
   dialog: [You found a ProRing!]
 transitions:
-- {x: 24, y: 23, targetMap: wnd-star-vaults-b2, targetEntrance: from_b3}
-- {x: 25, y: 23, targetMap: wnd-star-vaults-b2, targetEntrance: from_b3}
+- {x: 28, y: 24, targetMap: wnd-star-vaults-b2, targetEntrance: from_b3}
+- {x: 29, y: 24, targetMap: wnd-star-vaults-b2, targetEntrance: from_b3}
 encounterChance: 8
 encounters:
 - groups:
@@ -180,12 +195,22 @@ canSave: true
 exit: {map: lufenia, entrance: lufenia_vaults}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, foam: glint, ground2: _, rubble: cs7t_vaults_rubble}
+depth:
+  rects:
+  - [11, 16, 28, 27]
+  layers:
+  - {image: vaults_far, factor: 0.4}
+  - {image: vaults_mid, factor: 0.65}
 noCanoe: true
 inspect:
 - x: 21
   y: 7
   text: &id001 ['The vault''s great orrery, its worlds of crystal turning on their own.', 'Under it a well of stars opens in the floor, and something
       in the well opens an eye.']
+- x: 19
+  y: 24
+  text: ['A span of night-blue stone, inlaid with gold stars, crosses a well of stars before the eye.', 'It is one stride wide. Far below it,
+      the stars turn.']
 - x: 21
   y: 11
   text: &id002 [A well of night. An eye of stars looks up from it.]
@@ -207,8 +232,8 @@ inspect:
 - x: 30
   y: 4
   text: &id004 ['A star chart, the constellations joined in gold.']
-- x: 18
-  y: 27
+- x: 17
+  y: 28
   text: ['A brass telescope, aimed at the ceiling.']
 - x: 22
   y: 7
@@ -229,9 +254,9 @@ inspect:
   y: 4
   text: *id004
 scriptedEncounters:
-- x: 21
-  y: 18
+- x: 20
+  y: 21
   enemyIds: [starseer, bigeyes, bigeyes]
   flag: CS24_BOSS
   isBoss: true
-  message: 'The eye in the well rises out of it, wreathed in stars, its servants at its side: the Starseer!'
+  message: 'The stars under the span go dark. The eye rises out of the well beside you, its servants at its side: the Starseer!'

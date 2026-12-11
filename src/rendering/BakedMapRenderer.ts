@@ -1,4 +1,4 @@
-import { Container, Sprite, type Texture } from 'pixi.js';
+import { Container, Rectangle, Sprite, Texture } from 'pixi.js';
 import type { BakedMapArt, MapData } from '../types/index.js';
 import type { Camera } from './Camera.js';
 import type { MapRenderer } from './MapRenderer.js';
@@ -8,6 +8,9 @@ import { assetChunkSource, chunkRect, streams, type ChunkRect, type ChunkSource 
 import { StreamedChunks } from './StreamedChunks.js';
 import { nearestImage } from '../systems/worldWrap.js';
 import { VIEWPORT_HEIGHT, VIEWPORT_WIDTH } from './Camera.js';
+import { flowAlpha, flowDelays } from './patchFlow.js';
+import { DepthLayers } from './DepthLayers.js';
+import { PATCH_FADE_MS, leverFlags } from './patchCellFade.js';
 
 export interface BakedTextures {
   /** Every chunk of a small map; all null on a streamed map (its chunks load as the view moves). */
@@ -17,6 +20,8 @@ export interface BakedTextures {
   patches?: Record<string, Texture>;
   /** PT3-R1: the rooms' roof overlays (`art.roofs`) and door frames (`art.doors`). */
   rooms?: RoomTextures;
+  /** CS-L150: the depth layers' images (`art.depth.layers`, in order; null where one failed to load). */
+  depth?: (Texture | null)[];
 }
 
 /** Load a compiled map's art (nearest scaling) before the map is shown, so the first frame is complete: every chunk
@@ -34,7 +39,9 @@ export async function loadBakedTextures(art: BakedMapArt, source: ChunkSource = 
     await Promise.all(Object.entries(art[key] ?? {}).map(([id, p]) => source.load(p).then((t) => { rooms[key][id] = t; },
       (err: unknown) => console.error(`Map art: could not load the room art ${p}`, err))));
   }
-  return { below, above, patches, rooms };
+  const depth = await Promise.all((art.depth?.layers ?? []).map((l) => source.load(l.image).then((t): Texture | null => t,
+    (err: unknown) => { console.error(`Map art: could not load the depth layer ${l.image}`, err); return null; })));
+  return { below, above, patches, rooms, depth };
 }
 
 /** WR (D-WR-10): on a wrapped map the layers take sentinels, so a character's image shifted by a period (about +-50,000)
@@ -55,13 +62,15 @@ export interface BakedMapOptions {
 }
 
 interface PatchSprite {
-  sprite: Sprite; flag: string; x0: number; y0: number; x1: number; y1: number;
+  sprite: Container; flag: string; x0: number; y0: number; x1: number; y1: number;
+  /** CS-L146: a `flow` patch's cells, each its own sprite revealed from its delay (patchFlow.ts). */
+  cells?: { sprite: Sprite; delay: number }[];
   /** CS-3 (index Q9): a lever's patch crossfades over `PATCH_FADE_MS` when its flag flips (the rules change at once). */
   fades: boolean; on: boolean; since: number;
 }
 
 /** CS-3: the crossfade of a lever-driven patch (the lock basins filling and draining, a mist bank clearing). */
-export const PATCH_FADE_MS = 500;
+export { PATCH_FADE_MS };
 const clock = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /** Draws a map baked by assets-src/tools/build_map.py: `below` chunks under the characters, `above` chunks over them,
@@ -81,6 +90,7 @@ export class BakedMapRenderer implements MapRenderer {
   private readonly rows: number;
   private readonly scale: number;
   private readonly hasFlag?: (flag: string) => boolean;
+  private readonly depth: DepthLayers | null = null;
 
   constructor(private readonly mapData: MapData, textures: BakedTextures, options: BakedMapOptions = {}) {
     const art = mapData.art;
@@ -94,6 +104,11 @@ export class BakedMapRenderer implements MapRenderer {
     this.rows = Math.ceil(mapData.height / art.chunk);
     this.container.zIndex = mapData.wrap ? WRAP_BELOW_Z : -1;
     this.aboveContainer.zIndex = aboveZIndex(mapData);
+    if (art.depth && textures.depth?.some((t) => t)) {   // CS-L150: under every chunk (drawn first)
+      this.depth = new DepthLayers(art.depth, textures.depth, TILE_SIZE, this.scale);
+      this.depth.container.zIndex = -1;
+      this.container.addChild(this.depth.container);
+    }
     if (streams(art)) {
       this.container.sortableChildren = true;
       const streamed = new StreamedChunks(mapData, art, options.source ?? assetChunkSource, this.container,
@@ -131,6 +146,7 @@ export class BakedMapRenderer implements MapRenderer {
       const y0 = c.row * this.chunkTiles;
       c.sprite.visible = inView(x0, y0, x0 + this.chunkTiles, y0 + this.chunkTiles);
     }
+    this.depth?.update([this.camera.x, this.camera.y, VIEWPORT_WIDTH, VIEWPORT_HEIGHT]);
     const now = clock();
     for (const p of this.patchSprites) {
       const dx = p.sprite.x / TILE_SIZE - p.x0;
@@ -139,6 +155,12 @@ export class BakedMapRenderer implements MapRenderer {
       if (on !== p.on) { p.on = on; p.since = p.fades ? now : -Infinity; }
       const t = Math.min(1, Math.max(0, (now - p.since) / PATCH_FADE_MS));
       p.sprite.alpha = on ? t : 1 - t;
+      if (p.cells) {                     // CS-L146: drawn in along its channel; it fades out whole
+        p.sprite.alpha = on ? 1 : 1 - t;
+        let any = false;
+        for (const c of p.cells) { c.sprite.alpha = on ? flowAlpha(c.delay, now - p.since) : 1; any ||= c.sprite.alpha > 0; }
+        if (!any) p.sprite.alpha = 0;
+      }
       p.sprite.visible = p.sprite.alpha > 0 && inView(p.x0 + dx, p.y0 + dy, p.x1 + dx, p.y1 + dy);
     }
     this.streamed?.update(chunkRect(b.startX, b.startY, b.endX, b.endY, this.chunkTiles, this.cols, this.rows, wrap),
@@ -193,9 +215,11 @@ export class BakedMapRenderer implements MapRenderer {
     return sprite;
   }
 
-  /** The patch overlays: each PNG covers its cells' bounding box from the top-left cell (build_hooks.bake_patches). */
+  /** The patch overlays: each PNG covers its cells' bounding box from the top-left cell (build_hooks.bake_patches).
+   *  A `flow` patch (CS-L146) is one sprite per cell, cut from its overlay, in a container at the box's corner. */
   private addPatches(textures: Record<string, Texture>): void {
-    const levers = new Set((this.mapData.inspect ?? []).flatMap((c) => [c.setFlag, c.clearFlag, c.toggleFlag]));
+    const levers = leverFlags(this.mapData);
+    const delays = flowDelays(this.mapData.patches ?? []);
     for (const p of this.mapData.patches ?? []) {
       const tex = textures[p.id];
       if (!tex || p.cells.length === 0) continue;
@@ -203,15 +227,34 @@ export class BakedMapRenderer implements MapRenderer {
       const ys = p.cells.map((c) => c[1]);
       const x0 = Math.min(...xs);
       const y0 = Math.min(...ys);
-      const sprite = new Sprite(tex);
-      sprite.scale.set(this.scale);
+      const x1 = Math.max(...xs) + 1;
+      const y1 = Math.max(...ys) + 1;
+      const flow = delays.get(p.id);
+      let sprite: Container;
+      let cells: PatchSprite['cells'];
+      if (flow) {
+        sprite = new Container();
+        const cw = tex.frame.width / (x1 - x0);
+        const ch = tex.frame.height / (y1 - y0);
+        cells = p.cells.map(([x, y]) => {
+          const cut = new Texture({ source: tex.source,
+            frame: new Rectangle(tex.frame.x + (x - x0) * cw, tex.frame.y + (y - y0) * ch, cw, ch) });
+          const s = new Sprite(cut);
+          s.scale.set(TILE_SIZE / cw, TILE_SIZE / ch);
+          s.position.set((x - x0) * TILE_SIZE, (y - y0) * TILE_SIZE);
+          sprite.addChild(s);
+          return { sprite: s, delay: flow.get(`${x},${y}`) ?? 0 };
+        });
+      } else {
+        sprite = new Sprite(tex);
+        sprite.scale.set(this.scale);
+      }
       sprite.position.set(x0 * TILE_SIZE, y0 * TILE_SIZE);
       sprite.zIndex = 1;   // over the below chunks (and their placeholders) of a streamed map
       sprite.visible = false;
       this.container.addChild(sprite);
       const on = this.hasFlag?.(p.flag) ?? false;
-      this.patchSprites.push({ sprite, flag: p.flag, x0, y0, x1: Math.max(...xs) + 1, y1: Math.max(...ys) + 1,
-        fades: levers.has(p.flag), on, since: -Infinity });
+      this.patchSprites.push({ sprite, flag: p.flag, x0, y0, x1, y1, cells, fades: levers.has(p.flag), on, since: -Infinity });
     }
   }
 }

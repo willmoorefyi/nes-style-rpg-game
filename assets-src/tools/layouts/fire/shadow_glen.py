@@ -3,7 +3,8 @@
   python3 -I assets-src/tools/layouts/fire/shadow_glen.py && python3 -I assets-src/tools/build_map.py fir-shadow-glen
 
 The ravine out of the Mistwood's last glade comes down at the glen's south gate (design sheet
-~/temp/ff-game/cs4/design/site_13.md 4). The hidden village of the ninja guild: the gate, four shuttered houses, the
+~/temp/ff-game/cs4/design/site_13.md 4). The hidden village of the ninja guild: the gate, four houses (shuttered until Mistfang falls, then open: their rooms are
+`fire/shadow_glen_homes.py`), the
 open storehouse, the koi pool with its stepping stones to the islet, the gate shrine; the dojo stands on the north
 terrace above a wall, and the one stair up through it is held by Mistfang, the weretiger that made the dojo's court
 its den. Two ninjas who stayed keep watch by the houses.
@@ -14,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cs_fir_common import GLEN, SiteFloor, chest, cs4, place, table_lines  # noqa: E402
+from cs_fir_common import GLEN, WALL, SiteFloor, chest, cs4, place, table_lines  # noqa: E402
 
 N, BAND = 13, "B5"
 NOTE = ("Concept: the ninja guild's hidden village in a ravine below the Mistwood, its people fled to the cliffs from "
@@ -28,6 +29,34 @@ BOSS = (21, 13)
 POOL = (10, 19, 17, 26)
 STONES = [(17, 23), (16, 23), (15, 23)]
 BEATEN = "CS13_BOSS"
+HOMES = "fir-shadow-glen-homes"     # round 4 (CS-L175): the houses' rooms
+
+
+# the four houses (piece, x, y; the door the bottom middle cell) and what each says from outside, shut and open
+HOUSES = (("glen_house_a", 4, 16), ("glen_house_b", 4, 23), ("glen_house_a", 36, 16), ("glen_house_b", 36, 23))
+SHUT = (["The house is shuttered from inside. No smoke."],
+        ["The screens are latched. Someone inside holds their breath.", "A child's straw sandal lies by the step."],
+        ["A heavy door, barred. A shuriken is cut in its lintel."],
+        ["The shutters are barred. Claw marks score them, high up.", "Nobody answers."])
+OPEN = (["The elder's house. Smoke rises from the roof again."],
+        ["A family's house. A child's voice inside, and the smell of rice.", "The straw sandal still lies by the step."],
+        ["The guild's armourer lives here. The door stands open."],
+        ["The shutters are open now. The claw marks are still there, high up."])
+
+
+def homes(f: SiteFloor, i: int, piece: str, x: int, y: int) -> None:
+    """House i: drawn whole (its patch is below art) with its door cell walkable; a gate on the door holds it shut
+    until BEATEN (no bounce, the shut line), the door's transition leads into its room of the homes map; once BEATEN a
+    patch pair draws it open (the 8 cells solid, the door cell floor). Its look cell is the bottom-left cell."""
+    f.deco(cs4(piece, 3, 3), x, y, behind_rows=0, walk_cells=[[1, 2]])
+    dx, dy = x + 1, y + 2
+    f.gates.append({"x": dx, "y": dy, "requiredFlag": BEATEN, "permanent": False, "message": [{"text": SHUT[i]}]})
+    f.transitions.append({"x": dx, "y": dy, "targetMap": HOMES, "targetEntrance": f"room_{i}"})
+    cells = [(x + a, y + b) for b in range(3) for a in range(3) if (a, b) != (1, 2)]
+    on = {"type": "deco", "parts": cs4(f"{piece}_open", 3, 3), "x": x, "y": y, "behind_rows": 0}
+    f.patch(f"cs13_home_{i}", BEATEN, cells, terrain=WALL, objects=[on])
+    f.patch(f"cs13_home_{i}_door", BEATEN, [(dx, dy)], objects=[on])
+    f.inspect.append({"x": x, "y": y + 2, "text": [{"text": OPEN[i], "condition": BEATEN}, {"text": SHUT[i]}]})
 
 
 def ninja(nid: str, x: int, y: int, before: list[str], after: list[str]) -> dict:
@@ -58,13 +87,9 @@ def build() -> SiteFloor:
     f.deco(cs4("glen_gate", 3, 2), 20, 28, collide="alpha", walk_cells=[[1, 0], [1, 1]], behind_rows=0)   # its middle column the way through
     f.look(23, 29, "A gate of black wood, no wider than one walker. A crest is cut on it: a shuriken in a cloud.",
            "\"Those who find the glen by the rhyme may enter. Those who come by the ravine are eaten.\"")
-    # the houses under the cliffs, shuttered; the storehouse open
-    for piece, x, y in (("glen_house_a", 4, 16), ("glen_house_b", 4, 23), ("glen_house_a", 36, 16),
-                        ("glen_house_b", 36, 23)):
-        # the west house under the cliff keeps its upper rows solid (the compiler's walk-behind settle): drawn whole
-        f.deco(cs4(piece, 3, 3), x, y, **({"behind_rows": 0} if (x, y) == (4, 16) else {}))
-    f.look(5, 18, "The house is shuttered from inside. No smoke.", "A child's straw sandal lies by the step.")
-    f.look(37, 25, "The shutters are barred. Claw marks score them, high up.", "Nobody answers.")
+    # the houses under the cliffs: shuttered until Mistfang falls, then open (round 4, CS-L175: the freed village)
+    for i, (piece, x, y) in enumerate(HOUSES):
+        homes(f, i, piece, x, y)
     f.deco(cs4("glen_storehouse", 3, 2), 29, 16)
     f.look(30, 17, "The guild's storehouse. Its door hangs open; the shelves are bare but one.",
            "The guild left in a hurry.")
@@ -98,7 +123,8 @@ def build() -> SiteFloor:
                       "\"We have cut you a trail: east out of the first glade, by our waymark. No rhyme needed.\""]),
                ninja("ninja_east", 34, 20,
                      ["\"The storehouse? Take what is left. Better you than the tiger.\""],
-                     ["\"You beat Mistfang. The cliffs will hear of it by nightfall.\""]),
+                     ["\"You beat Mistfang. The families have come down from the cliffs.\"",
+                      "\"Their doors are open to you now. Go in; they will want to thank you.\""]),
                chest(N, BAND, "storehouse", 31, 18), chest(N, BAND, "islet", 13, 22),
                chest(N, BAND, "gate_shrine", 26, 28, last=True), chest(N, BAND, "dojo", 32, 9, boss=True)]
     return f
@@ -107,7 +133,8 @@ def build() -> SiteFloor:
 def main() -> None:
     f = build()
     print(table_lines([n for n in f.npcs if "chestFlag" in n]))
-    ents = {"arrival": [21, 31], "cs13_anchor_ninja_guild": [22, 10]}
+    ents = {"arrival": [21, 31], "cs13_anchor_ninja_guild": [22, 10],
+            **{f"home_{i}": [x + 1, y + 3] for i, (_, x, y) in enumerate(HOUSES)}}
     print(f.write_floor("The Shadow Glen: the hidden village of the ninja guild.\n" + NOTE, ents, table=GLEN,
                         roots=["cs13_anchor_ninja_guild"], backdrop="forest"))
 

@@ -1,0 +1,140 @@
+{
+ "job": "r4depth-sky",
+ "title": "playtest fix 4: the depths under the boss crossings",
+ "render_size": [
+  1536,
+  1024
+ ],
+ "guide_px_per_cell": 200,
+ "guide_px_per_native_px": 4.166666666666667,
+ "cell": 48,
+ "background": "#FF00FF",
+ "pieces": [
+  {
+   "n": 1,
+   "piece": "vaults_crystal_shards",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs24"
+  },
+  {
+   "n": 2,
+   "piece": "vaults_ringed_world",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    472,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs24"
+  },
+  {
+   "n": 3,
+   "piece": "vaults_star_cluster",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    908,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs24"
+  },
+  {
+   "n": 4,
+   "piece": "windworks_cloud_bank",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs23"
+  },
+  {
+   "n": 5,
+   "piece": "windworks_broken_gantry",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    472,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs23"
+  },
+  {
+   "n": 6,
+   "piece": "windworks_cargo_balloon",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    908,
+    472,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "cs23"
+  }
+ ]
+}

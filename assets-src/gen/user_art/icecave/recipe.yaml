@@ -1,0 +1,323 @@
+# The Ice Cavern art pack (playtest fix 4): the user's ChatGPT renders; gen/ice_art_cut.py
+date: '2026-12-11'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/r4/ice-cavern/pack
+sheets:
+  ice-cavern-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: plinth_stone
+    - box:
+      - 248
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: plinth_stone
+      piece: plinth_empty
+    - box:
+      - 460
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 3
+      piece: ice_shelf
+    - box:
+      - 848
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 4
+      piece: ice_stair_down
+    - box:
+      - 36
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 5
+      piece: ice_stair_up
+    - box:
+      - 424
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: cutter_lamp
+    - box:
+      - 636
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 7
+      piece: fallen_plates
+    - box:
+      - 848
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 8
+      piece: snow_drift
+    - box:
+      - 1060
+      - 424
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: frozen_bones
+    - box:
+      - 36
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 10
+      piece: cutter_bucket
+    file: ice-cavern-pairs-5e820dd96760.png
+    guide_px_per_native_px: 3.6667
+    job: ice-cavern-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 4443fb5942bcf4a05951104739a1b4983f71978d9626dc083b79200d8d2dcc51
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - cutter_bucket
+    - cutter_lamp
+    - fallen_plates
+    - frozen_bones
+    - ice_shelf
+    - ice_stair_down
+    - ice_stair_up
+    - plinth_empty
+    - plinth_stone
+    - snow_drift
+  ice-cavern-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: thin_ice_wide
+    - box:
+      - 440
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: ice_column
+    - box:
+      - 660
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: watcher_column
+    - box:
+      - 880
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      piece: frozen_fall
+    - box:
+      - 1284
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      piece: icicles
+    - box:
+      - 36
+      - 440
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 6
+      piece: pick_rack
+    - box:
+      - 256
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 7
+      piece: thin_ice
+    - box:
+      - 476
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: thin_ice_b
+    - box:
+      - 696
+      - 440
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: cutter_sledge
+    - box:
+      - 1100
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 10
+      piece: ice_blocks
+    file: ice-cavern-props-8742bae7effc.png
+    guide_px_per_native_px: 3.8333
+    job: ice-cavern-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 7efe4161e7ee9a7625864cda4349a40ec9f44f80ca39fd340e6a9cf613fff400
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - cutter_sledge
+    - frozen_fall
+    - ice_blocks
+    - ice_column
+    - icicles
+    - pick_rack
+    - thin_ice
+    - thin_ice_b
+    - thin_ice_wide
+    - watcher_column
+  ice-cavern-props-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: frozen_fall
+    - box:
+      - 472
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      piece: icicles
+    - box:
+      - 708
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: pick_rack
+    file: ice-cavern-props-fix1-3f4aa49c42f9.png
+    guide_px_per_native_px: 4.1667
+    job: ice-cavern-props-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 2222289273f5c32417aaff36d89706b5316e6f5d39910ceb7be037c4855fb70c
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - frozen_fall
+    - icicles
+    - pick_rack
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

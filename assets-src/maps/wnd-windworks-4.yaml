@@ -54,14 +54,14 @@ ground: |
   WWWW≈≈≈≈____________________________________≈≈≈≈WWWW
   WWWW≈≈≈≈____________________________________≈≈≈≈WWWW
   WWWW≈≈≈≈____________________________________≈≈≈≈WWWW
-  WWWW≈≈≈≈____________________________________≈≈≈≈WWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWFFFFF--FFFFFWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWWFFFFF--FFFFFWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWWW------------WWWWWWWWWWWWWWWWWWWW
+  WWWW≈≈≈≈______________xx____xxx_____________≈≈≈≈WWWW
+  WWWWWWWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWxxxxxxxxxxxxxxWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWxxxxxxxxxxxxWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWxxxxxxxxxxxxxWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWxxxxxxxxxxxxWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWW---x-----x--WWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWW------------WWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWW------------WWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWW------------WWWWWWWWWWWWWWWWWWWW
@@ -74,6 +74,21 @@ ground: |
 entrances:
   arrival: [24, 31]
 objects:
+- type: deco
+  parts:
+  - [r4b_catwalk_n_0_0]
+  - [r4b_catwalk_a_0_0]
+  - [r4b_catwalk_b_0_0]
+  - [r4b_catwalk_a_0_0]
+  - [r4b_catwalk_b_0_0]
+  - [r4b_catwalk_a_0_0]
+  - [r4b_catwalk_b_0_0]
+  - [r4b_catwalk_s_0_0]
+  x: 25
+  y: 23
+  walkable_rows: [0, 1, 2, 3, 4, 5, 6, 7]
+  behind_rows: 0
+  on_void: true
 - type: deco
   parts:
   - [stairwell_0_0, stairwell_0_1]
@@ -186,6 +201,12 @@ canSave: true
 exit: {map: overworld, entrance: wnd_windworks}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, foam: glint, ground2: _, rubble: cs7t_windworks_rubble}
+depth:
+  rects:
+  - [16, 21, 33, 32]
+  layers:
+  - {image: windworks_far, factor: 0.4}
+  - {image: windworks_mid, factor: 0.65}
 noCanoe: true
 inspect:
 - x: 13
@@ -195,6 +216,10 @@ inspect:
 - x: 25
   y: 8
   text: &id003 ['The great cradle of the flight deck, empty, its chains snapped.']
+- x: 24
+  y: 29
+  text: ['An iron catwalk, one grating wide, runs up over the open sky to the flight deck.', 'Its rivets are sheared on one side, as if something
+      very heavy came down it.']
 - x: 9
   y: 8
   text: [A tattered wind sock.]
@@ -239,8 +264,8 @@ inspect:
   text: *id003
 scriptedEncounters:
 - x: 25
-  y: 18
+  y: 26
   enemyIds: [gear_colossus, guardian, guardian]
   flag: CS23_BOSS
   isBoss: true
-  message: 'Gears grind and the deck shakes. A giant of iron strides out of the wind: the Gear Colossus!'
+  message: 'Gears grind and the catwalk sways. A giant of iron drops onto it out of the wind: the Gear Colossus!'

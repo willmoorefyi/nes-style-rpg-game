@@ -208,12 +208,7 @@ canSave: true
 exit: {map: overworld, entrance: wat_oasis}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, ground2: _, rubble: cs6t_sandtomb_rubble}
-dark:
-  lightFlag: CS20_SHUTTER
-  radius: 4
-  radiusUnlit: 1
-  rects:
-  - [2, 6, 41, 14]
+dark: {lightFlag: CS20_SHUTTER, radius: 4, radiusUnlit: 1, all: true}
 noCanoe: true
 inspect:
 - x: 30

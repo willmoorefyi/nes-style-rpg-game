@@ -30,7 +30,7 @@ export interface SourceMap {
   sequences?: Array<{ id: string; cells: [number, number][]; flag: string }>;
   patches?: Array<{ id: string; flag: string; cells: [number, number][]; ground?: string; objects?: SourceObject[] }>;
   ambient?: Array<{ kind: string; x: number; y: number; requiredFlag?: string }>;
-  cracks?: Array<{ id: string; cells: [number, number][]; flags?: string[] }>;
+  cracks?: Array<{ id: string; cells: [number, number][]; flags?: string[]; once?: boolean }>;
   /** CS-6 (M11): a lever setting a timer's start flag is drawn on by the timer's lit flag. */
   timers?: Array<{ startFlag: string; litFlag: string }>;
 }
@@ -101,6 +101,7 @@ export function pairs(src: SourceMap): StatePair[] {
     for (const o of objs) if (near(drawn(o), p.cells, 0)) add('patch', p.flag, [o.x, o.y], o);
   }
   for (const k of src.cracks ?? []) {                       // CS-5: every crack cell shows its mark
+    if (k.once) continue;                                   // CS-L181: a floor that gives way has no mark; its hole is a patch
     k.cells.forEach((cell, i) => add('crack', k.flags?.[i] ?? `${k.id}?`, cell, k.flags?.[i] ? objs.find((o) => near(drawn(o), [cell], 0)) : undefined));
   }
   for (const a of src.ambient ?? []) {

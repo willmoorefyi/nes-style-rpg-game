@@ -5,9 +5,10 @@ assets-src/maps/wnd-cairnmoor-b2.yaml, wnd-cairnmoor-b3.yaml.
 
 Design sheet ~/temp/ff-game/cs7/design/site_22.md 5. B2, the gallery of kings: the stair from under the capstone ->
 the long gallery of burial niches and grave slabs (two chests; the necromancer's floor) -> the peat pools' crossing on
-the flagstones -> the ossuary (two chests) -> the stair down. B3, the thane's barrow: the stair foot -> the barrow
-passage between standing stones -> the thane's hall, where the Barrow Thane rises from his throne with two ghasts
-(the boss chest; the warlock's floor).
+the flagstones -> the ossuary (two chests) -> the stair down. B3, the thane's barrow: the stair foot -> a timber
+trackway over the black peat pool before the hall, where the Barrow Thane comes out to meet the party with two
+ghasts (playtest fix 4, CS-L161: the old 2-wide passage let a party walk round him) -> the thane's hall (the boss
+chest; the warlock's floor).
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_wnd_common import CAIRN_2, OUT, chest, cs7, floor, table_lines  # noqa: E402
+from sites.site_span import pit, span  # noqa: E402
 
 N = 22
 EXIT = (OUT, "wnd_cairn_1")
@@ -63,14 +65,16 @@ def b2():
 def b3():
     f = floor(N, "wnd-cairnmoor-b3", "Cairnmoor B3, the thane's barrow", 44, 34, SCRIPT, "cairnmoor", EXIT)
     g = f.g
-    for r in ((17, 24, 26, 30),                                # the stair foot
-              (21, 19, 22, 23),                                # the barrow passage
+    for r in ((15, 25, 30, 31),                                # the stair foot
               (8, 5, 35, 18)):                                 # the thane's hall
         g.carve(*r, "-")
     g.carve(14, 8, 29, 16, "_")
+    stair = {(x, y) for x in range(27, 31) for y in range(22, 26)}
+    pit(f, 20, 19, 24, 7, 7, seed=2203, keep=stair)          # the black peat pool before the hall (CS-L163)
     g.faces(2)
-    f.stairs_up(24, 22, "wnd-cairnmoor-b2", "from_b3")
-    for x, y in ((19, 24), (24, 27), (17, 29)):
+    boss = span(f, "log_walk", 20, 19, 24, "south")
+    f.stairs_up(28, 23, "wnd-cairnmoor-b2", "from_b3")
+    for x, y in ((16, 27), (24, 28), (18, 30)):
         f.deco(cs7("peat_cairn"), x, y)
     for x, y in ((12, 8), (31, 8), (12, 14), (31, 14)):
         f.deco(cs7("standing_stone", 1, 2), x, y)
@@ -81,11 +85,14 @@ def b3():
         f.deco(cs7("torn_banner", 1, 2), x, 3, on_wall=True)
     f.deco(cs7("effigy_bier", 1, 2), 9, 10)
     f.deco(cs7("grave_goods", 2, 1), 33, 17)
-    f.boss(21, 18, ["barrow_thane", "ghast", "ghast"],
-           "The sword rises from the throne, and the thane with it, his ghasts at his heels: the Barrow Thane!")
+    f.look(19, 24, "A trackway of split logs, pegged into the peat, runs out over the black pool to the hall.",
+           "The old moor-folk laid such roads for their dead. One man walks it at a time.")
+    f.boss(*boss, ["barrow_thane", "ghast", "ghast"],
+           "The logs sink under a heavy tread. The thane comes down the trackway, sword drawn, his ghasts at his heels: "
+           "the Barrow Thane!")
     # the last and the boss chest close the site's list (siteTreasure: their draw order)
-    chests = [chest(N, "stair_foot", 26, 30), chest(N, "hall_west", 8, 17, last=True), chest(N, "throne", 24, 7, boss=True)]
-    return f, {"arrival": [24, 24], "cs22_anchor_warlock": [33, 11]}, chests
+    chests = [chest(N, "stair_foot", 30, 31), chest(N, "hall_west", 8, 17, last=True), chest(N, "throne", 24, 7, boss=True)]
+    return f, {"arrival": [28, 25], "cs22_anchor_warlock": [33, 11]}, chests
 
 
 def main() -> None:

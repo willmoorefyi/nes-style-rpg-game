@@ -1,0 +1,848 @@
+{
+ "kit": "town",
+ "sheet": "r4b_sites",
+ "backend": "user",
+ "tool": "assets-src/gen/r4b_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/r4b/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "r4b_catwalk_a_0_0",
+   "r4b_catwalk_b_0_0",
+   "r4b_catwalk_n_0_0",
+   "r4b_catwalk_s_0_0",
+   "r4b_fallen_column_a_0_0",
+   "r4b_fallen_column_b_0_0",
+   "r4b_fallen_column_n_0_0",
+   "r4b_fallen_column_s_0_0",
+   "r4b_gallery_runner_a_0_0",
+   "r4b_gallery_runner_b_0_0",
+   "r4b_gallery_runner_n_0_0",
+   "r4b_gallery_runner_s_0_0"
+  ],
+  [
+   "r4b_gangway_a_0_0",
+   "r4b_gangway_b_0_0",
+   "r4b_gangway_n_0_0",
+   "r4b_gangway_s_0_0",
+   "r4b_hanging_bridge_a_0_0",
+   "r4b_hanging_bridge_b_0_0",
+   "r4b_hanging_bridge_n_0_0",
+   "r4b_hanging_bridge_s_0_0",
+   "r4b_ice_bridge_a_0_0",
+   "r4b_ice_bridge_b_0_0",
+   "r4b_ice_bridge_n_0_0",
+   "r4b_ice_bridge_s_0_0"
+  ],
+  [
+   "r4b_log_walk_a_0_0",
+   "r4b_log_walk_b_0_0",
+   "r4b_log_walk_n_0_0",
+   "r4b_log_walk_s_0_0",
+   "r4b_star_span_a_0_0",
+   "r4b_star_span_b_0_0",
+   "r4b_star_span_n_0_0",
+   "r4b_star_span_s_0_0",
+   "r4b_tusk_bridge_a_0_0",
+   "r4b_tusk_bridge_b_0_0",
+   "r4b_tusk_bridge_n_0_0",
+   "r4b_tusk_bridge_s_0_0"
+  ]
+ ],
+ "pieces": {
+  "catwalk_a": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 14,
+   "column": 4,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 3 fringe px cleared",
+   "seam": {
+    "step": 7.37,
+    "column_mean": 24.31,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "catwalk_b": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 15,
+   "column": 4,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 3 fringe px cleared",
+   "seam": {
+    "step": 7.37,
+    "column_mean": 24.31,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "catwalk_n": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 13,
+   "column": 4,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 3 fringe px cleared",
+   "seam": {
+    "step": 7.37,
+    "column_mean": 24.31,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "catwalk_s": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 16,
+   "column": 4,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 3 fringe px cleared",
+   "seam": {
+    "step": 7.37,
+    "column_mean": 24.31,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "fallen_column_a": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 14,
+   "column": 4,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 40 fringe px cleared",
+   "seam": {
+    "step": 11.48,
+    "column_mean": 31.89,
+    "alpha_mismatch": 0.042
+   }
+  },
+  "fallen_column_b": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 15,
+   "column": 4,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 40 fringe px cleared",
+   "seam": {
+    "step": 11.48,
+    "column_mean": 31.89,
+    "alpha_mismatch": 0.042
+   }
+  },
+  "fallen_column_n": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 13,
+   "column": 4,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 40 fringe px cleared",
+   "seam": {
+    "step": 11.48,
+    "column_mean": 31.89,
+    "alpha_mismatch": 0.042
+   }
+  },
+  "fallen_column_s": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 16,
+   "column": 4,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 40 fringe px cleared",
+   "seam": {
+    "step": 11.48,
+    "column_mean": 31.89,
+    "alpha_mismatch": 0.042
+   }
+  },
+  "gallery_runner_a": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 18,
+   "column": 5,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 26 fringe px cleared",
+   "seam": {
+    "step": 15.65,
+    "column_mean": 35.46,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "gallery_runner_b": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 19,
+   "column": 5,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 26 fringe px cleared",
+   "seam": {
+    "step": 15.65,
+    "column_mean": 35.46,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "gallery_runner_n": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 17,
+   "column": 5,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 26 fringe px cleared",
+   "seam": {
+    "step": 15.65,
+    "column_mean": 35.46,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "gallery_runner_s": {
+   "at": [
+    11,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 20,
+   "column": 5,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 26 fringe px cleared",
+   "seam": {
+    "step": 15.65,
+    "column_mean": 35.46,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "gangway_a": {
+   "at": [
+    0,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 2,
+   "column": 1,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 16 fringe px cleared",
+   "seam": {
+    "step": 13.85,
+    "column_mean": 28.54,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "gangway_b": {
+   "at": [
+    1,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 3,
+   "column": 1,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 16 fringe px cleared",
+   "seam": {
+    "step": 13.85,
+    "column_mean": 28.54,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "gangway_n": {
+   "at": [
+    2,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 1,
+   "column": 1,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 16 fringe px cleared",
+   "seam": {
+    "step": 13.85,
+    "column_mean": 28.54,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "gangway_s": {
+   "at": [
+    3,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 4,
+   "column": 1,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 16 fringe px cleared",
+   "seam": {
+    "step": 13.85,
+    "column_mean": 28.54,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "hanging_bridge_a": {
+   "at": [
+    4,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 10,
+   "column": 3,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 77 fringe px cleared",
+   "seam": {
+    "step": 15.28,
+    "column_mean": 49.06,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "hanging_bridge_b": {
+   "at": [
+    5,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 11,
+   "column": 3,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 77 fringe px cleared",
+   "seam": {
+    "step": 15.28,
+    "column_mean": 49.06,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "hanging_bridge_n": {
+   "at": [
+    6,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 9,
+   "column": 3,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 77 fringe px cleared",
+   "seam": {
+    "step": 15.28,
+    "column_mean": 49.06,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "hanging_bridge_s": {
+   "at": [
+    7,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 12,
+   "column": 3,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 77 fringe px cleared",
+   "seam": {
+    "step": 15.28,
+    "column_mean": 49.06,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "ice_bridge_a": {
+   "at": [
+    8,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 6,
+   "column": 2,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 24 fringe px cleared",
+   "seam": {
+    "step": 17.72,
+    "column_mean": 33.28,
+    "alpha_mismatch": 0.021
+   }
+  },
+  "ice_bridge_b": {
+   "at": [
+    9,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 7,
+   "column": 2,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 24 fringe px cleared",
+   "seam": {
+    "step": 17.72,
+    "column_mean": 33.28,
+    "alpha_mismatch": 0.021
+   }
+  },
+  "ice_bridge_n": {
+   "at": [
+    10,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 5,
+   "column": 2,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 24 fringe px cleared",
+   "seam": {
+    "step": 17.72,
+    "column_mean": 33.28,
+    "alpha_mismatch": 0.021
+   }
+  },
+  "ice_bridge_s": {
+   "at": [
+    11,
+    1
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-water-fix1",
+   "box": 8,
+   "column": 2,
+   "sha256": "b825936571645e53876b5237445aa015b293e215a56c97b548854db09dc5f90d",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 24 fringe px cleared",
+   "seam": {
+    "step": 17.72,
+    "column_mean": 33.28,
+    "alpha_mismatch": 0.021
+   }
+  },
+  "log_walk_a": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 2,
+   "column": 1,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 13 fringe px cleared",
+   "seam": {
+    "step": 14.38,
+    "column_mean": 26.09,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "log_walk_b": {
+   "at": [
+    1,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 3,
+   "column": 1,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 13 fringe px cleared",
+   "seam": {
+    "step": 14.38,
+    "column_mean": 26.09,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "log_walk_n": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 1,
+   "column": 1,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 13 fringe px cleared",
+   "seam": {
+    "step": 14.38,
+    "column_mean": 26.09,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "log_walk_s": {
+   "at": [
+    3,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 4,
+   "column": 1,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 13 fringe px cleared",
+   "seam": {
+    "step": 14.38,
+    "column_mean": 26.09,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "star_span_a": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 6,
+   "column": 2,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 11 fringe px cleared",
+   "seam": {
+    "step": 8.63,
+    "column_mean": 31.52,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "star_span_b": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 7,
+   "column": 2,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 11 fringe px cleared",
+   "seam": {
+    "step": 8.63,
+    "column_mean": 31.52,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "star_span_n": {
+   "at": [
+    6,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 5,
+   "column": 2,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 11 fringe px cleared",
+   "seam": {
+    "step": 8.63,
+    "column_mean": 31.52,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "star_span_s": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 8,
+   "column": 2,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 11 fringe px cleared",
+   "seam": {
+    "step": 8.63,
+    "column_mean": 31.52,
+    "alpha_mismatch": 0.0
+   }
+  },
+  "tusk_bridge_a": {
+   "at": [
+    8,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 10,
+   "column": 3,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 24 fringe px cleared",
+   "seam": {
+    "step": 12.0,
+    "column_mean": 44.16,
+    "alpha_mismatch": 0.021
+   }
+  },
+  "tusk_bridge_b": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 11,
+   "column": 3,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 24 fringe px cleared",
+   "seam": {
+    "step": 12.0,
+    "column_mean": 44.16,
+    "alpha_mismatch": 0.021
+   }
+  },
+  "tusk_bridge_n": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 9,
+   "column": 3,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 24 fringe px cleared",
+   "seam": {
+    "step": 12.0,
+    "column_mean": 44.16,
+    "alpha_mismatch": 0.021
+   }
+  },
+  "tusk_bridge_s": {
+   "at": [
+    11,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4boss-wind-fix1",
+   "box": 12,
+   "column": 3,
+   "sha256": "4bdda8b56ef0a4407a1b901dc0b76ee0d2db98dddf9c2b2df191ffe59ed83d31",
+   "kind": "floor",
+   "method": "each column (four boxes) cut whole: every px off magenta (within 60) inside it; majority 15-bit colour per native px on the column's grid; binary alpha; edge fringe cleared; split into its four cells; 24 fringe px cleared",
+   "seam": {
+    "step": 12.0,
+    "column_mean": 44.16,
+    "alpha_mismatch": 0.021
+   }
+  }
+ },
+ "note": "playtest fix 4 (the single-file boss approaches): 36 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
+}

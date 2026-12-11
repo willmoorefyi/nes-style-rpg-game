@@ -84,6 +84,22 @@ function blinks(v: unknown): void {
   });
 }
 
+/** CS-L172: each refusal its rects on the map, a non-empty text and an optional `unlessFlag`. */
+function refusals(v: unknown, width: number, height: number): void {
+  list('MapData.refusals', v).forEach((r, i) => {
+    const path = `MapData.refusals[${i}]`;
+    const o = object(path, r);
+    list(`${path}.rects`, o.rects).forEach((q, j) => {
+      if (!Array.isArray(q) || q.length !== 4 || !q.every(isInt) || q[0] < 0 || q[1] < 0 || q[0] > q[2] || q[1] > q[3]
+        || q[2] >= width || q[3] >= height) throw new ValidationError(`${path}.rects[${j}]: expected [x0, y0, x1, y1] on the map`);
+    });
+    if (!list(`${path}.text`, o.text).every((t) => typeof t === 'string' && t !== '')) {
+      throw new ValidationError(`${path}.text: expected non-empty strings`);
+    }
+    if (o.unlessFlag !== undefined && typeof o.unlessFlag !== 'string') throw new ValidationError(`${path}.unlessFlag: expected string`);
+  });
+}
+
 function mist(v: unknown, width: number, height: number): void {
   list('MapData.mist', v).forEach((m, i) => {
     const path = `MapData.mist[${i}]`;
@@ -122,6 +138,7 @@ export function validateRailFields(data: Rec, width: number, height: number): vo
   if (data.conveyors !== undefined) conveyors(data.conveyors, width, height);
   if (data.blinks !== undefined) blinks(data.blinks);
   if (data.mist !== undefined) mist(data.mist, width, height);
+  if (data.refusals !== undefined) refusals(data.refusals, width, height);   // CS-L172
   if (data.slick !== undefined) slick(data.slick, width, height);
   if (data.noCanoe !== undefined && data.noCanoe !== true) throw new ValidationError('MapData.noCanoe: expected true');
 }

@@ -153,7 +153,7 @@ describe('QOL walk-behind: tall props', () => {
       && p.parts[0].some((_, i) => mapOf(p.map).col.isWalkable(p.o.x + i, p.o.y, walk))).length;
     expect(opened('pillar')).toBeGreaterThanOrEqual(74);    // 76 placements by default; the dais's 2 are sealed
     expect(opened('statue')).toBeGreaterThanOrEqual(30);
-    expect(opened('tpillar')).toBeGreaterThanOrEqual(40);
+    expect(opened('tpillar')).toBeGreaterThanOrEqual(24);   // 27 (playtest fix 4: the Ice Cavern's 16 frost tpillars became its own ice columns)
     expect(opened('fountain')).toBe(placements.filter((p) => p.fam === 'fountain').length);
   });
 

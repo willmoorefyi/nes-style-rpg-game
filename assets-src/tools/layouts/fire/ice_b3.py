@@ -1,14 +1,18 @@
-"""Ice Cavern B3, the eye's vault (docs/WORLD_PLAN.md 4.4, stage S16; FIR-D2) -> assets-src/maps/ice-cavern-b3.yaml.
+"""Ice Cavern B3, the eye's vault (docs/WORLD_PLAN.md 4.4, stage S16; FIR-D2; playtest fix 4) ->
+assets-src/maps/ice-cavern-b3.yaml.
 
   python3 -I assets-src/tools/layouts/fire/ice_b3.py && python3 -I assets-src/tools/build_map.py ice-cavern-b3
 
 The stair from B2's hidden hall comes down in the far south-west; the rime steps wind up from its landing to the hub
-where two ways part (pass S1-4c: FF1's length). Two ways lead to the vault in the north-east: north up
-the gallery of the frozen watchers (ice-bound figures in a row of whitened pillars) and east along its upper passage;
-or east along the long south gut to the sump hall, then north up the rime stair. Between them lies the mirror pool,
-joined to both. The vault holds the floating stone on its plinth; touching it wakes the eye, its warden and two
-rime-seers (`[evil_eye, ice_gigas, dark_wizard x2]`, postVictoryCutscene `fir_evil_eye_falls`, which gives the
-levistone). The whole floor is the boss approach (`canSave: false`).
+where two ways part (pass S1-4c: FF1's length). Two ways lead to the vault in the north-east: north up the gallery of
+the frozen watchers (figures frozen inside a row of ice columns) and east along its upper passage; or east along the
+long south gut to the sump hall, then north up the rime stair. Between them lies the mirror pool, joined to both. The
+vault holds the floating stone on its plinth; touching it wakes the eye, its warden and two rime-seers
+(`[evil_eye, ice_gigas, dark_wizard x2]`, postVictoryCutscene `fir_evil_eye_falls`, which gives the levistone), and the
+plinth stands empty after (a patch on EVIL_EYE_DEFEATED). Playtest fix 4 (CS-L191): two sealed pockets, cut off from
+the rest of the floor, catch whoever falls through B2's thin ice (west of B2's x 22 the west pocket under the landing,
+east of it the east pocket under the sump hall); each holds a chest and a stair back up to B2's arrival. The whole
+floor is the boss approach (`canSave: false`).
 """
 from __future__ import annotations
 
@@ -17,15 +21,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ice_b1 import NOTE  # noqa: E402
-from ice_common import DONE, Floor, chest  # noqa: E402
+from ice_common import DONE, WALL, Floor, chest, ice, place  # noqa: E402
 
-W, H = 40, 44
-STONE = (33, 4)                          # the levistone on its plinth: touching it wakes the eye
+W, H = 40, 50
+STONE = (33, 4)                          # the levistone on its plinth (the plinth's foot): touching it wakes the eye
 GUARD = ["evil_eye", "ice_gigas", "dark_wizard", "dark_wizard"]
 
 
 def build() -> Floor:
-    f = Floor("ice-cavern-b3", "Ice Cavern B3", W, H)
+    f = Floor("ice-cavern-b3", "Ice Cavern B3", W, H, "fire/ice_b3.py")
     g = f.g
     g.rect(2, 38, 10, 41, "-")           # the landing (the stair from B2)
     # pass S1 (S1-4c): FF1's length; the rime steps wind up from the landing to the old ice-cutters' hub
@@ -36,10 +40,9 @@ def build() -> Floor:
     g.rect(2, 26, 12, 29, "-")           # the hub, where the two ways part
     g.rect(5, 10, 7, 25, "-")            # the gallery of the frozen watchers, south to north
     g.rect(2, 3, 13, 9, "+")             # its north hall, glazed with sheet ice
-    g.rect(2, 1, 3, 2, "_")              # a snow-filled cleft above it (a dead end)
     g.rect(14, 5, 25, 6, "-")            # the upper passage east to the vault
     g.rect(13, 27, 31, 28, "-")          # the long south gut
-    g.rect(20, 29, 20, 32, "_")          # a long drain off the gut (a dead end)
+    g.rect(20, 29, 20, 30, "_")          # a drain off the gut (a dead end)
     g.rect(32, 22, 37, 29, "-")          # the sump hall
     g.rect(34, 26, 36, 28, "≈")          # its sump
     g.rect(34, 11, 35, 21, "-")          # the rime stair, north to the vault's door
@@ -47,48 +50,70 @@ def build() -> Floor:
     g.rect(18, 15, 24, 18, "≈")          # the mirror pool
     g.rect(7, 16, 14, 17, "-")           # gallery <-> mirror chamber
     g.rect(28, 17, 33, 18, "-")          # mirror chamber <-> rime stair
-    g.rect(26, 2, 37, 10, "-")           # the eye's vault
-    g.rect(29, 2, 37, 6, "+")            # its glazed dais
+    g.rect(26, 3, 37, 10, "-")           # the eye's vault
+    g.rect(29, 3, 37, 6, "+")            # its glazed dais
     g.rect(38, 8, 38, 8, "-")            # a niche in the vault's east wall (a dead end; frost floor, FX-D P3-04)
+    g.rect(2, 45, 9, 47, "-")            # the west pocket (B2's west thin ice drops here)
+    g.rect(27, 34, 36, 38, "-")          # the east pocket (B2's east thin ice)
     g.faces(2)
     f.stairs_up(4, 36, "ice-cavern-b2", "down")              # back up to B2's hidden hall
+    f.stairs_up(3, 43, "ice-cavern-b2", "arrival")           # the west pocket's only way out, back up
+    f.stairs_up(30, 32, "ice-cavern-b2", "arrival")          # the east pocket's
     for y in (11, 14, 20, 23):           # the watchers stand along the gallery's east side
-        f.pillar(7, y)
-    for x, y in ((28, 3), (36, 3), (28, 8), (36, 8)):
-        f.pillar(x, y)
-    f.deco([["altar_l", "altar_r"]], 32, 3)                  # the plinth; the stone NPC hangs before it
-    f.floe(2, 28)
-    f.floe(16, 19)
-    f.deco([["skulls"]], 4, 5)
-    f.deco([["fallen_l", "fallen_r"]], 22, 27)
+        f.column(7, y, watcher=True)
+    for x, y in ((28, 3), (36, 3), (28, 7), (36, 7)):
+        f.column(x, y)
+    f.prop("plinth_stone", STONE[0], STONE[1] - 1, 1, 2)    # the plinth; the stone NPC is its talk-only foot
+    f.patch("fir_d2_plinth", DONE, [(STONE[0], STONE[1] - 1), STONE], ground="+", terrain=WALL,
+            objects=[{"type": "deco", "parts": ice("plinth_empty", 1, 2), "x": STONE[0], "y": STONE[1] - 1}])
+    f.prop("fallen_plates", 8, 45)       # where the falls land (rule 21: a drop leaves its mark)
+    f.prop("fallen_plates", 34, 35)
+    f.prop("fallen_plates", 6, 47)
+    f.prop("snow_drift", 3, 3)
+    f.prop("frozen_bones", 27, 38, 2, 1)
+    place(f, "bone_pile", 4, 27)
+    place(f, "ice_spire", 17, 33)
+    place(f, "frozen_knight", 9, 25)
+    place(f, "ice_shards", 33, 24)
     f.npcs += [
-        chest("b3_cleft", "opal_helm", "an Opal Helm", 2, 1),
-        chest("b3_drain", "phoenix_down", "a Phoenix Down", 20, 32),
+        chest("b3_cleft", "opal_helm", "an Opal Helm", 2, 3),
+        chest("b3_drain", "phoenix_down", "a Phoenix Down", 20, 30),
         chest("b3_niche_gauntlet", "silver_gauntlet", "a Silver Gauntlet", 38, 8),
         # pass CG-2 (C8, D-CG6): FF1's Ice Cave B3 Ice Armor, "guarded by Frost Dragons": a monster-in-a-box
         {**chest("b3_landing_armor", "ice_armor", "Ice Armor", 10, 41), "guard": ["white_dragon"]},
-        {"id": "fir_d2_stone", "sprite": "chest", "tint": "#b8d8ff", "x": STONE[0], "y": STONE[1],
-         "hideIf": DONE,
+        # CS-L191: the two pocket chests (ids kept from B1, where the pockets were before)
+        chest("b1_pocket", "cabin", "a Cabin", 9, 47),
+        chest("b1_pocket_east_shield", "ice_shield", "an Ice Shield", 36, 38),   # pass CG-2 (C7): FF1's Ice Cave
+        {"id": "fir_d2_stone", "sprite": "none", "x": STONE[0], "y": STONE[1], "hideIf": DONE,
          "dialog": ["On the plinth a grey stone the size of a fist hangs a finger's width above the ice, turning "
                     "slowly, though no air moves."]},
     ]
     # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U17): FF1's door rooms, unlocked
     f.room("landing_room", [(2, 38, 10, 41)], [(11, 39), (11, 40)])
+    f.encounters_.append({"x": STONE[0], "y": STONE[1], "npc": "fir_d2_stone", "enemyIds": list(GUARD), "flag": DONE,
+                          "isBoss": True, "postVictoryCutscene": "fir_evil_eye_falls",
+                          "message": "As your fingers close on the stone, the dais groans. Out of the vault's dark "
+                                     "roof sinks a great eye ringed with stalks, and the frost giant who keeps it "
+                                     "steps out of the wall."})
     return f
 
 
 def main() -> None:
     f = build()
-    inspect = [{"x": 7, "y": 11, "text": [
-        "Figures stand inside the ice of the pillars, arms raised as if to shield their eyes. Their own eyes are "
-        "open."]}]
-    encounter = {"x": STONE[0], "y": STONE[1], "npc": "fir_d2_stone", "enemyIds": list(GUARD), "flag": DONE,
-                 "isBoss": True, "postVictoryCutscene": "fir_evil_eye_falls",
-                 "message": "As your fingers close on the stone, the dais groans. Out of the vault's dark roof sinks "
-                            "a great eye ringed with stalks, and the frost giant who keeps it steps out of the wall."}
-    print(f.write("b3", "Ice Cavern B3: the eye's vault lies north-east of the landing; two ways lead there.\n" + NOTE,
-                  {"arrival": [4, 39], "boss": [33, 8]},
-                  extra={"canSave": False, "inspect": inspect, "scriptedEncounters": [encounter]}))
+    f.prop("icicles", 31, 1, 1, 2, on_wall=True)
+    f.prop("frozen_fall", 19, 11, 2, 2, on_wall=True)
+    for y in (12, 15, 21, 24):
+        f.look(7, y, "Figures stand inside the ice of the column, arms raised as if to shield their eyes.",
+               "Their own eyes are open.")
+    f.inspect.append({"x": STONE[0], "y": STONE[1] - 1, "text": [
+        {"condition": DONE, "text": ["An empty plinth of dark stone. The frost on it has gone dull and wet."]},
+        {"text": ["A plinth of dark stone, rimed with frost. Something above it turns slowly in the cold."]}]})
+    f.look(8, 45, "Broken plates of thin ice, still wet.", "You came down with them.")
+    f.look(34, 35, "Broken plates of thin ice, still wet.", "You came down with them.")
+    print(f.write_ice("b3", "Ice Cavern B3: the eye's vault lies north-east of the landing; two ways lead there; two "
+                            "sealed pockets catch the falls from B2.\n" + NOTE,
+                      {"arrival": [4, 39], "boss": [33, 8], "pocket_w": [7, 46], "pocket_e": [33, 36]},
+                      extra={"canSave": False}, roots=["pocket_w", "pocket_e"]))
 
 
 if __name__ == "__main__":

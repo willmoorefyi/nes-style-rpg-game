@@ -81,7 +81,7 @@ def build() -> SiteFloor:
            "The stone round it has run like wax.")
     f.deco(cs4("coal_pan"), 30, 24)
     f.deco(cs4("flame_glyph", 1, 2), 20, 11, on_wall=True)
-    f.boss(*BOSS, ["cinderheart", "pyrolisk", "pyrolisk"], "The hearth's fire rises, white at its heart: Cinderheart!")
+    f.boss(BOSS[0] + 1, BOSS[1], ["cinderheart", "pyrolisk", "pyrolisk"], "The hearth's fire rises, white at its heart: Cinderheart!")
     f.npcs += [chest(N, BAND, "vent_gallery", 21, 5), chest(N, BAND, "side_shrine", 6, 32),
                chest(N, BAND, "forge", 34, 7, last=True), chest(N, BAND, "hearth", 31, 21, boss=True)]
     return f

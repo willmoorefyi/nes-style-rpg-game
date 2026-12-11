@@ -76,7 +76,7 @@ battleBackgrounds: {default: shoreline}
 canSave: true
 scriptedEncounters:
 - x: 18
-  y: 17
+  y: 18
   enemyIds: [deserter_mate, pirate, pirate]
   flag: CS03_BOSS
   isBoss: true

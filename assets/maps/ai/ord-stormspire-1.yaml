@@ -10,8 +10,7 @@ art:
   below: [assets/maps/ai/ord-stormspire-1/below_0_0.png, assets/maps/ai/ord-stormspire-1/below_0_1.png, assets/maps/ai/ord-stormspire-1/below_0_2.png, assets/maps/ai/ord-stormspire-1/below_1_0.png, assets/maps/ai/ord-stormspire-1/below_1_1.png,
     assets/maps/ai/ord-stormspire-1/below_1_2.png]
   above: [null, null, assets/maps/ai/ord-stormspire-1/above_0_2.png, assets/maps/ai/ord-stormspire-1/above_1_0.png, assets/maps/ai/ord-stormspire-1/above_1_1.png, assets/maps/ai/ord-stormspire-1/above_1_2.png]
-  patches: {cs16_west_calm: assets/maps/ai/ord-stormspire-1/patch_cs16_west_calm.png, cs16_east_blows: assets/maps/ai/ord-stormspire-1/patch_cs16_east_blows.png, cs16_louvre_a_wheel: assets/maps/ai/ord-stormspire-1/patch_cs16_louvre_a_wheel.png,
-    cs16_louvre_a_louvre0: assets/maps/ai/ord-stormspire-1/patch_cs16_louvre_a_louvre0.png, cs16_louvre_a_louvre1: assets/maps/ai/ord-stormspire-1/patch_cs16_louvre_a_louvre1.png}
+  patches: {cs16_louvre_a_wheel: assets/maps/ai/ord-stormspire-1/patch_cs16_louvre_a_wheel.png, cs16_louvre_a_louvre0: assets/maps/ai/ord-stormspire-1/patch_cs16_louvre_a_louvre0.png, cs16_louvre_a_louvre1: assets/maps/ai/ord-stormspire-1/patch_cs16_louvre_a_louvre1.png}
 entrances:
   arrival: [17, 26]
   from_2: [3, 5]
@@ -136,47 +135,15 @@ gusts:
   rects:
   - [6, 20, 11, 21]
   dir: right
-  cells: 6
+  cells: 1
   calmFlag: CS16_LOUVRE_A
 - id: cs16_east
   rects:
   - [24, 20, 29, 21]
   dir: left
-  cells: 6
+  cells: 1
   requiredFlag: CS16_LOUVRE_A
 patches:
-- id: cs16_west_calm
-  flag: CS16_LOUVRE_A
-  cells:
-  - [6, 20]
-  - [7, 20]
-  - [8, 20]
-  - [9, 20]
-  - [10, 20]
-  - [11, 20]
-  - [6, 21]
-  - [7, 21]
-  - [8, 21]
-  - [9, 21]
-  - [10, 21]
-  - [11, 21]
-  terrain: 8
-- id: cs16_east_blows
-  flag: CS16_LOUVRE_A
-  cells:
-  - [24, 20]
-  - [25, 20]
-  - [26, 20]
-  - [27, 20]
-  - [28, 20]
-  - [29, 20]
-  - [24, 21]
-  - [25, 21]
-  - [26, 21]
-  - [27, 21]
-  - [28, 21]
-  - [29, 21]
-  terrain: 8
 - id: cs16_louvre_a_wheel
   flag: CS16_LOUVRE_A
   cells:

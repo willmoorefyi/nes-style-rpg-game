@@ -5,8 +5,9 @@ assets-src/maps/wat-galleon-3.yaml, wat-galleon-4.yaml.
 
 Deck 3, the orlop: the ladder foot -> the cable tier and pump B; B unset the sail locker is drained (a chest) and the
 bilge walk flooded; B set, the bilge walk drains to the hold's hatch and the sail locker floods. Deck 4, the hold:
-the hatch foot -> the cargo rows (a chest, the apothecary's corner) -> the treasure hold, where the Wreck Naga coils
-on the gold (the boss chest).
+the hatch foot -> the cargo rows (a chest, the apothecary's corner) -> a plank gangway down over the broken well of
+the hold, where the Wreck Naga rises to meet the party (playtest fix 4, CS-L161: the old 2-wide companionway let a
+party step round the boss) -> the treasure hold (the boss chest).
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_wat_common import GALLEON_2, SiteFloor, chest, cs6, rect, table_lines  # noqa: E402
 from galleon_common import N, NOTE, plate, pump  # noqa: E402
+from sites.site_span import depth, pit, span  # noqa: E402
 
 B = "CS19_PUMP_B"
 W, H = 48, 36
@@ -54,25 +56,31 @@ def deck4() -> tuple[SiteFloor, dict, list]:
     g = f.g
     for r in ((30, 4, 39, 10),                                 # the hatch foot
               (33, 11, 34, 13), (6, 14, 39, 20),               # the cargo rows
-              (19, 21, 20, 22), (10, 23, 30, 30)):             # the treasure hold
+              (10, 27, 30, 32)):                               # the treasure hold
         g.carve(*r, "-")
-    g.carve(11, 27, 29, 30, "≈")                               # the sea in the hold's bottom
-    g.carve(18, 27, 21, 30, "-")
+    g.carve(11, 30, 29, 32, "≈")                               # the sea in the hold's bottom
+    g.carve(18, 30, 21, 32, "-")
+    pit(f, 19, 21, 26, 7, 7, kind="void", seed=1906,          # the broken well under the companionway (CS-L163)
+        keep={(x, y) for x in range(25, 29) for y in range(26, 30)})
     g.faces(2)
+    boss = span(f, "gangway", 19, 21, 26, "north")
     f.stairs_up(32, 2, "wat-galleon-3", "from_d4")
     for x in (8, 12, 26, 30):
         f.deco(cs6("cargo_barrels"), x, 15)
         f.deco(cs6("cargo_barrels"), x, 19)
     f.deco(cs6("gun_carriage", 2, 1), 15, 17)
     f.deco(cs6("drowned_sailor", 2, 1), 36, 18)
-    f.deco(cs6("ship_lantern", 1, 2), 16, 21, on_wall=True)
-    f.deco(cs6("figurehead", 2, 2), 26, 23)
-    f.look(27, 25, "The galleon's spare figurehead, a queen of the sea, lies crated on her back among the coin chests.",
+    f.deco(cs6("ship_lantern", 1, 2), 16, 12, on_wall=True)
+    f.deco(cs6("figurehead", 2, 2), 26, 27)
+    f.look(27, 29, "The galleon's spare figurehead, a queen of the sea, lies crated on her back among the coin chests.",
            "The gold under her is green with the sea.")
-    f.boss(19, 22, ["wreck_naga", "sahagin", "sahagin"],
-           "The water in the hold boils and a scaled shape uncoils from the gold: the Wreck Naga!")
-    chests = [chest(N, "coin", 10, 24), chest(N, "cargo", 6, 20, last=True),
-              chest(N, "treasure", 19, 30, boss=True)]                     # the boss chest last (site order)
+    f.look(18, 21, "A single gangway plank runs down over the broken well into the treasure hold.",
+           "Below it the well drops away into the dark of the bilge.")
+    f.boss(*boss, ["wreck_naga", "sahagin", "sahagin"],
+           "The plank shudders. Something stirs in the dark below and a scaled shape coils up across the gangway: "
+           "the Wreck Naga!")
+    chests = [chest(N, "coin", 10, 28), chest(N, "cargo", 6, 20, last=True),
+              chest(N, "treasure", 19, 32, boss=True)]                     # the boss chest last (site order)
     return f, {"arrival": [32, 4], "cs19_anchor_apothecary": [38, 19]}, chests
 
 
@@ -83,7 +91,8 @@ def main() -> None:
         f, ents, chests = build()
         f.npcs += chests
         print(table_lines(chests))
-        print(f.write_floor(head + NOTE, ents, table=GALLEON_2, roots=roots, backdrop="water_temple"))
+        more = {"depth": depth(f, "galleon_far", "galleon_mid")} if build is deck4 else None
+        print(f.write_floor(head + NOTE, ents, table=GALLEON_2, roots=roots, backdrop="water_temple", extra=more))
 
 
 if __name__ == "__main__":

@@ -3,9 +3,9 @@ import { Container } from 'pixi.js';
 import type { BakedMapArtQuestFields, EncounterZoneQuestFields, MapDataQuestFields, MapInspectSiteFields, MapNPCQuestFields,
   RequiredFlagsField, SaveDataQuestFields } from './quest.js';
 export * from './quest.js';
-import type { AmbientEffect } from './ambient.js'; import type { BakedRoomArt, MapDataRoomFields } from './rooms.js';
+import type { AmbientEffect } from './ambient.js'; import type { BakedRoomArt, MapDataRoomFields } from './rooms.js'; import type { BakedDepthArt } from './depth.js';
 import type { ClassicClassFields, ClassicNpcFields, ClassicSpellFields } from './classic.js';
-export * from './ambient.js'; export * from './rooms.js';
+export * from './ambient.js'; export * from './rooms.js'; export * from './depth.js';
 
 export interface Scene {
   readonly container: Container;
@@ -269,8 +269,8 @@ export type MapTransition = {
   targetMap: string;
   requiredFlag?: string;  // story flag required to use this transition
   requiredFlags?: string[];  // every one of these flags is required too
-  /** Screen effect when taking this transition: a door opening, or the plain fade. */
-  effect?: 'door' | 'fade';
+  /** Screen effect when taking this transition: a door opening, the plain fade, or (CS-L184) a whiteout of blown snow. */
+  effect?: 'door' | 'fade' | 'whiteout';
 } & ({ targetX: number; targetY: number; targetEntrance?: undefined }
   | { targetEntrance: string; targetX?: undefined; targetY?: undefined });
 
@@ -362,7 +362,7 @@ export interface MapInspectCell extends MapInspectSiteFields {
 }
 
 /** Baked map chunks: `chunk` x `chunk` tiles of `tile` native px each, row-major; `above` is null where empty. */
-export interface BakedMapArt extends BakedMapArtQuestFields, BakedRoomArt {
+export interface BakedMapArt extends BakedMapArtQuestFields, BakedRoomArt, BakedDepthArt {
   tile: number;
   chunk: number;
   below: string[];

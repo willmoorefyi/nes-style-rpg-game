@@ -112,7 +112,7 @@ battleBackgrounds: {default: temple}
 canSave: true
 scriptedEncounters:
 - x: 33
-  y: 28
+  y: 29
   enemyIds: [plague_magus, ghoul, ghoul]
   flag: CS10_BOSS
   isBoss: true
@@ -318,6 +318,23 @@ mist:
   - [26, 33, 34]
   colors: *id011
 noCanoe: true
+refusals:
+- rects:
+  - [15, 6, 15, 7]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it off.]
+  unlessFlag: CS10_FONT_2
+- rects:
+  - [32, 6, 32, 7]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it off.]
+  unlessFlag: CS10_FONT_2
+- rects:
+  - [5, 17, 6, 18]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it off.]
+  unlessFlag: CS10_FONT_3
+- rects:
+  - [33, 25, 34, 26]
+  text: ['The rot mist chokes you back. It fills the way from wall to wall,', and nothing breathing gets through it. Clean water might drive it off.]
+  unlessFlag: CS10_FONT_4
 ambient:
 - kind: flame
   x: 28
@@ -379,18 +396,23 @@ patches:
   - [30, 6]
   - [31, 6]
   terrain: 8
+  flow: &id012
+    from: [25, 3]
+    ms: 2400
 - id: cs10_bank_2_0
   flag: CS10_FONT_2
   cells:
   - [15, 6]
   - [15, 7]
   terrain: 8
+  flow: *id012
 - id: cs10_bank_2_1
   flag: CS10_FONT_2
   cells:
   - [32, 6]
   - [32, 7]
   terrain: 8
+  flow: *id012
 - id: cs10_font_3
   flag: CS10_FONT_3
   cells:
@@ -412,6 +434,9 @@ patches:
   - [5, 15]
   - [5, 16]
   terrain: 8
+  flow: &id013
+    from: [5, 6]
+    ms: 2400
 - id: cs10_bank_3_0
   flag: CS10_FONT_3
   cells:
@@ -420,6 +445,7 @@ patches:
   - [5, 18]
   - [6, 18]
   terrain: 8
+  flow: *id013
 - id: cs10_font_4
   flag: CS10_FONT_4
   cells:
@@ -435,6 +461,9 @@ patches:
   - [33, 23]
   - [33, 24]
   terrain: 8
+  flow: &id014
+    from: [33, 20]
+    ms: 2400
 - id: cs10_bank_4_0
   flag: CS10_FONT_4
   cells:
@@ -443,3 +472,4 @@ patches:
   - [33, 26]
   - [34, 26]
   terrain: 8
+  flow: *id014

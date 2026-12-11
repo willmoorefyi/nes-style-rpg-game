@@ -7,7 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
+import { BUILT_MAP_IDS, compiled, sourceRaw } from '../helpers/sitesRepo.js';
 
 /** What counts as interactive (the user's list: graves, coffins, levers, stones, plates, braziers, barrels, shelves,
  *  crates and doors; plus the stands, altars, cages and urns a player would try; CS-2: the ELF sites' biers, niches,
@@ -66,12 +66,13 @@ const sheetKinds = (): string[] => {
   const cs1 = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/town/cs1_sites.json', 'utf-8')).pieces as object);
   const cs2 = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/town/cs2_sites.json', 'utf-8')).pieces as object);
   const ar = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/dungeon/props_ar.json', 'utf-8')).props as object);
-  return [...cs1.map((p) => `cs1_${p}`), ...cs2.map((p) => `cs2_${p}`), ...ar.map((p) => `ar_${p}`)];
+  const ice = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/town/ice_props.json', 'utf-8')).pieces as object);
+  return [...cs1.map((p) => `cs1_${p}`), ...cs2.map((p) => `cs2_${p}`), ...ar.map((p) => `ar_${p}`), ...ice.map((p) => `ice_${p}`)];
 };
 
 describe('L1: every interactive prop answers', () => {
   it('every interactive kind of the site kits and the site maps has a default line', () => {
-    const placed = [...SITE_MAP_IDS].flatMap((id) => {
+    const placed = [...BUILT_MAP_IDS].flatMap((id) => {
       const s = sourceRaw(id) as unknown as Src;
       return [...(s.objects ?? []), ...(s.patches ?? []).flatMap((p) => p.objects ?? [])].map(kindOf).filter((k): k is string => !!k);
     });
@@ -79,7 +80,7 @@ describe('L1: every interactive prop answers', () => {
     for (const [k, r] of Object.entries(TABLE)) expect(r.text.length, k).toBeGreaterThanOrEqual(1);
   });
 
-  for (const id of [...SITE_MAP_IDS].sort()) {
+  for (const id of [...BUILT_MAP_IDS].sort()) {     // the sites' and the converted classic dungeons' (CS-L196)
     it(`${id}: no interactive prop is silent`, () => {
       expect(silent(sourceRaw(id) as unknown as Src, compiled(id).inspect ?? [])).toEqual([]);
     });

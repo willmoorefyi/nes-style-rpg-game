@@ -40,9 +40,9 @@ def build():
         g.carve(*r, "-")
     g.faces(2)
     f.stairs_down(4, 21, "ord-stormspire-1", "from_2")
-    gust(f, "cs16_well", (17, 10, 18, 16), "down", 6, calm=B)      # down the north well, unset
-    gust(f, "cs16_east2", (23, 21, 28, 22), "left", 6, required=B) # out of the east passage, set
-    gust(f, "cs16_alcove", (24, 5, 27, 6), "left", 6, calm=C)      # out of the alcove passage, unset
+    gust(f, "cs16_well", (17, 10, 18, 16), "down", 1, calm=B)      # down the north well, unset
+    gust(f, "cs16_east2", (23, 21, 28, 22), "left", 1, required=B) # out of the east passage, set
+    gust(f, "cs16_alcove", (24, 5, 27, 6), "left", 1, calm=C)      # out of the alcove passage, unset
     wheel(f, B, 15, 17, [(-24, 19)],
           off_says="The wheel grinds round. A louvre slams open somewhere above and the well howls; the east goes still.",
           on_says="The wheel grinds round. The well falls quiet; a louvre slams open in the east passage.")

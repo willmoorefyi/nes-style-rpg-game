@@ -79,6 +79,14 @@ objects:
   walkable_rows: [1]
 - type: deco
   parts:
+  - [cs6_sun_shutter_shut_0_0]
+  - [cs6_sun_shutter_shut_1_0]
+  x: 11
+  y: 2
+  behind_rows: 0
+  on_wall: true
+- type: deco
+  parts:
   - [cs6_sarcophagus_0_0]
   - [cs6_sarcophagus_1_0]
   x: 7
@@ -236,8 +244,22 @@ canSave: true
 exit: {map: overworld, entrance: wat_oasis}
 face_phase: band_top
 edge_blend: {kerb: false, soft: true, ground2: _, rubble: cs6t_sandtomb_rubble}
+dark: {lightFlag: CS20_SHUTTER_B2, radius: 5, radiusUnlit: 2, all: true}
 noCanoe: true
 inspect:
+- x: 11
+  y: 3
+  text:
+  - condition: CS20_SHUTTER_B2
+    text: [The little shutter stands open. Grey daylight falls down its shaft.]
+  - text: ['A small gilded shutter in the wall by the stair, a chain hanging from it.', 'Pull the chain?']
+  setFlag: CS20_SHUTTER_B2
+  once: true
+  onText: ['The chain runs and the shutter swings up. Daylight seeps down a shaft from the sand far above,', and the dark round you draws back.]
+- x: 9
+  y: 3
+  text: ['Words are cut beside the stair: "THE SUN SEES FOR THOSE WHO SERVE IT."', 'Soot streaks the stone. The priests who came down here carried
+      torches, or let the sun in.']
 - x: 22
   y: 13
   text: ['Sarcophagi stand in rows, their lids carved with faces turned up to a sun they cannot see.', The sand has been swept from the aisle
@@ -317,3 +339,18 @@ inspect:
 - x: 31
   y: 19
   text: *id010
+patches:
+- id: cs20_shutter_b2_sun_shutter_shut_11_2
+  flag: CS20_SHUTTER_B2
+  ground: F
+  cells:
+  - [11, 2]
+  - [11, 3]
+  objects:
+  - type: deco
+    parts:
+    - [cs6_sun_shutter_open_0_0]
+    - [cs6_sun_shutter_open_1_0]
+    x: 11
+    y: 2
+    on_wall: true

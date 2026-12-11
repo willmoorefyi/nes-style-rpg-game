@@ -10,6 +10,7 @@
   [
    "cs4_aeronaut_remains_0_0",
    "cs4_aeronaut_remains_0_1",
+   "cs4_andon_lamp_0_0",
    "cs4_antlion_funnel_0_0",
    "cs4_antlion_funnel_0_1",
    "cs4_antlion_funnel_0_2",
@@ -18,12 +19,12 @@
    "cs4_bamboo_clump_0_0",
    "cs4_boiler_coil_0_0",
    "cs4_boiler_coil_0_1",
-   "cs4_bone_heap_0_0",
-   ""
+   "cs4_bone_heap_0_0"
   ],
   [
    "",
    "",
+   "cs4_andon_lamp_1_0",
    "cs4_antlion_funnel_1_0",
    "cs4_antlion_funnel_1_1",
    "cs4_antlion_funnel_1_2",
@@ -32,16 +33,15 @@
    "cs4_bamboo_clump_1_0",
    "cs4_boiler_coil_1_0",
    "cs4_boiler_coil_1_1",
-   "",
    ""
   ],
   [
    "",
    "",
+   "",
    "cs4_antlion_funnel_2_0",
    "cs4_antlion_funnel_2_1",
    "cs4_antlion_funnel_2_2",
-   "",
    "",
    "",
    "",
@@ -53,6 +53,7 @@
    "cs4_bulkhead_burst_0_0",
    "cs4_bulkhead_burst_0_1",
    "cs4_cargo_crates_0_0",
+   "cs4_child_toys_0_0",
    "cs4_chute_dry_0_0",
    "cs4_chute_pouring_0_0",
    "cs4_coal_pan_0_0",
@@ -60,12 +61,12 @@
    "cs4_cut_stump_0_0",
    "cs4_deck_cannon_0_0",
    "cs4_deck_cannon_0_1",
-   "cs4_ember_shrine_0_0",
-   "cs4_ember_shrine_0_1"
+   ""
   ],
   [
    "cs4_bulkhead_burst_1_0",
    "cs4_bulkhead_burst_1_1",
+   "",
    "",
    "cs4_chute_dry_1_0",
    "cs4_chute_pouring_1_0",
@@ -74,10 +75,11 @@
    "",
    "",
    "",
-   "cs4_ember_shrine_1_0",
-   "cs4_ember_shrine_1_1"
+   ""
   ],
   [
+   "cs4_ember_shrine_0_0",
+   "cs4_ember_shrine_0_1",
    "cs4_engineer_slate_0_0",
    "cs4_fallen_hut_0_0",
    "cs4_fallen_hut_0_1",
@@ -86,12 +88,12 @@
    "cs4_frost_shrine_0_1",
    "cs4_frozen_brazier_0_0",
    "cs4_frozen_pilgrim_0_0",
-   "cs4_glade_sign_0_0",
-   "",
-   "",
-   ""
+   "cs4_futon_laid_0_0",
+   "cs4_futon_laid_0_1"
   ],
   [
+   "cs4_ember_shrine_1_0",
+   "cs4_ember_shrine_1_1",
    "cs4_engineer_slate_1_0",
    "cs4_fallen_hut_1_0",
    "cs4_fallen_hut_1_1",
@@ -100,12 +102,12 @@
    "cs4_frost_shrine_1_1",
    "cs4_frozen_brazier_1_0",
    "cs4_frozen_pilgrim_1_0",
-   "cs4_glade_sign_1_0",
-   "",
    "",
    ""
   ],
   [
+   "cs4_genkan_step_0_0",
+   "cs4_glade_sign_0_0",
    "cs4_glen_dojo_0_0",
    "cs4_glen_dojo_0_1",
    "cs4_glen_dojo_0_2",
@@ -115,11 +117,11 @@
    "cs4_glen_gate_0_2",
    "cs4_glen_house_a_0_0",
    "cs4_glen_house_a_0_1",
-   "cs4_glen_house_a_0_2",
-   "",
-   ""
+   "cs4_glen_house_a_0_2"
   ],
   [
+   "",
+   "cs4_glade_sign_1_0",
    "cs4_glen_dojo_1_0",
    "cs4_glen_dojo_1_1",
    "cs4_glen_dojo_1_2",
@@ -129,11 +131,11 @@
    "cs4_glen_gate_1_2",
    "cs4_glen_house_a_1_0",
    "cs4_glen_house_a_1_1",
-   "cs4_glen_house_a_1_2",
-   "",
-   ""
+   "cs4_glen_house_a_1_2"
   ],
   [
+   "",
+   "",
    "cs4_glen_dojo_2_0",
    "cs4_glen_dojo_2_1",
    "cs4_glen_dojo_2_2",
@@ -143,71 +145,95 @@
    "",
    "cs4_glen_house_a_2_0",
    "cs4_glen_house_a_2_1",
-   "cs4_glen_house_a_2_2",
-   "",
-   ""
+   "cs4_glen_house_a_2_2"
   ],
   [
+   "cs4_glen_house_a_open_0_0",
+   "cs4_glen_house_a_open_0_1",
+   "cs4_glen_house_a_open_0_2",
    "cs4_glen_house_b_0_0",
    "cs4_glen_house_b_0_1",
    "cs4_glen_house_b_0_2",
+   "cs4_glen_house_b_open_0_0",
+   "cs4_glen_house_b_open_0_1",
+   "cs4_glen_house_b_open_0_2",
    "cs4_glen_storehouse_0_0",
    "cs4_glen_storehouse_0_1",
-   "cs4_glen_storehouse_0_2",
-   "cs4_hammock_row_0_0",
-   "cs4_hammock_row_0_1",
-   "cs4_hearth_altar_0_0",
-   "cs4_hearth_altar_0_1",
-   "cs4_hearth_altar_0_2",
-   ""
+   "cs4_glen_storehouse_0_2"
   ],
   [
+   "cs4_glen_house_a_open_1_0",
+   "cs4_glen_house_a_open_1_1",
+   "cs4_glen_house_a_open_1_2",
    "cs4_glen_house_b_1_0",
    "cs4_glen_house_b_1_1",
    "cs4_glen_house_b_1_2",
+   "cs4_glen_house_b_open_1_0",
+   "cs4_glen_house_b_open_1_1",
+   "cs4_glen_house_b_open_1_2",
    "cs4_glen_storehouse_1_0",
    "cs4_glen_storehouse_1_1",
-   "cs4_glen_storehouse_1_2",
-   "",
-   "",
-   "cs4_hearth_altar_1_0",
-   "cs4_hearth_altar_1_1",
-   "cs4_hearth_altar_1_2",
-   ""
+   "cs4_glen_storehouse_1_2"
   ],
   [
+   "cs4_glen_house_a_open_2_0",
+   "cs4_glen_house_a_open_2_1",
+   "cs4_glen_house_a_open_2_2",
    "cs4_glen_house_b_2_0",
    "cs4_glen_house_b_2_1",
    "cs4_glen_house_b_2_2",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
+   "cs4_glen_house_b_open_2_0",
+   "cs4_glen_house_b_open_2_1",
+   "cs4_glen_house_b_open_2_2",
    "",
    "",
    ""
   ],
   [
+   "cs4_hammock_row_0_0",
+   "cs4_hammock_row_0_1",
+   "cs4_hanging_scroll_0_0",
+   "cs4_hearth_altar_0_0",
+   "cs4_hearth_altar_0_1",
+   "cs4_hearth_altar_0_2",
    "cs4_hollow_log_0_0",
    "cs4_hollow_log_0_1",
    "cs4_ice_pillar_0_0",
    "cs4_ice_post_0_0",
    "cs4_icicle_curtain_0_0",
-   "cs4_icicle_curtain_0_1",
+   "cs4_icicle_curtain_0_1"
+  ],
+  [
+   "",
+   "",
+   "cs4_hanging_scroll_1_0",
+   "cs4_hearth_altar_1_0",
+   "cs4_hearth_altar_1_1",
+   "cs4_hearth_altar_1_2",
+   "",
+   "",
+   "cs4_ice_pillar_1_0",
+   "",
+   "",
+   ""
+  ],
+  [
+   "cs4_irori_hearth_0_0",
+   "cs4_irori_hearth_0_1",
+   "cs4_kamidana_shelf_0_0",
+   "cs4_kamidana_shelf_0_1",
    "cs4_keel_rib_0_0",
    "cs4_keeper_remains_0_0",
    "cs4_keeper_remains_0_1",
    "cs4_keeper_statue_0_0",
    "cs4_keepers_forge_0_0",
-   "cs4_keepers_forge_0_1"
+   "cs4_keepers_forge_0_1",
+   "cs4_keepers_stele_0_0",
+   "cs4_keepers_tablet_0_0"
   ],
   [
-   "",
-   "",
-   "cs4_ice_pillar_1_0",
-   "",
+   "cs4_irori_hearth_1_0",
+   "cs4_irori_hearth_1_1",
    "",
    "",
    "cs4_keel_rib_1_0",
@@ -215,117 +241,119 @@
    "",
    "cs4_keeper_statue_1_0",
    "cs4_keepers_forge_1_0",
-   "cs4_keepers_forge_1_1"
+   "cs4_keepers_forge_1_1",
+   "cs4_keepers_stele_1_0",
+   "cs4_keepers_tablet_1_0"
   ],
   [
-   "cs4_keepers_stele_0_0",
-   "cs4_keepers_tablet_0_0",
    "cs4_lava_spout_0_0",
+   "cs4_low_table_tea_0_0",
+   "cs4_low_table_tea_0_1",
    "cs4_mist_bank_0_0",
    "cs4_mistwood_gap_0_0",
    "cs4_mistwood_gap_0_1",
+   "cs4_ninja_garb_stand_0_0",
    "cs4_ninja_waymark_0_0",
    "cs4_obsidian_brazier_0_0",
    "cs4_pit_floor_funnel_0_0",
    "cs4_pit_floor_funnel_0_1",
-   "cs4_pit_rope_0_0",
-   "cs4_porthole_shaft_0_0"
+   "cs4_pit_rope_0_0"
   ],
   [
-   "cs4_keepers_stele_1_0",
-   "cs4_keepers_tablet_1_0",
    "cs4_lava_spout_1_0",
+   "",
+   "",
    "",
    "cs4_mistwood_gap_1_0",
    "cs4_mistwood_gap_1_1",
+   "cs4_ninja_garb_stand_1_0",
    "cs4_ninja_waymark_1_0",
    "cs4_obsidian_brazier_1_0",
    "cs4_pit_floor_funnel_1_0",
    "cs4_pit_floor_funnel_1_1",
-   "cs4_pit_rope_1_0",
-   "cs4_porthole_shaft_1_0"
+   "cs4_pit_rope_1_0"
   ],
   [
+   "cs4_porthole_shaft_0_0",
    "cs4_sand_heap_0_0",
    "cs4_sand_keel_0_0",
    "cs4_sand_keel_0_1",
    "cs4_sand_keel_0_2",
+   "cs4_shoji_screen_0_0",
+   "cs4_shoji_screen_0_1",
    "cs4_sluice_lowered_0_0",
    "cs4_sluice_lowered_0_1",
    "cs4_sluice_raised_0_0",
    "cs4_sluice_raised_0_1",
-   "cs4_snow_bank_0_0",
-   "cs4_spirit_crystal_0_0",
-   "cs4_standing_stone_0_0",
-   "cs4_stepping_stone_0_0"
+   "cs4_snow_bank_0_0"
   ],
   [
+   "cs4_porthole_shaft_1_0",
    "",
    "cs4_sand_keel_1_0",
    "cs4_sand_keel_1_1",
    "cs4_sand_keel_1_2",
+   "cs4_shoji_screen_1_0",
+   "cs4_shoji_screen_1_1",
    "cs4_sluice_lowered_1_0",
    "cs4_sluice_lowered_1_1",
    "cs4_sluice_raised_1_0",
    "cs4_sluice_raised_1_1",
-   "",
-   "cs4_spirit_crystal_1_0",
-   "cs4_standing_stone_1_0",
    ""
   ],
   [
+   "cs4_spirit_crystal_0_0",
+   "cs4_standing_stone_0_0",
+   "cs4_stepping_stone_0_0",
    "cs4_stone_lantern_0_0",
+   "cs4_tansu_chest_0_0",
+   "cs4_tansu_chest_0_1",
+   "cs4_tatami_mats_0_0",
+   "cs4_tatami_mats_0_1",
    "cs4_training_dummy_0_0",
    "cs4_valve_aft_0_0",
    "cs4_valve_fore_0_0",
-   "cs4_wayside_shrine_0_0",
+   "cs4_wayside_shrine_0_0"
+  ],
+  [
+   "cs4_spirit_crystal_1_0",
+   "cs4_standing_stone_1_0",
+   "",
+   "cs4_stone_lantern_1_0",
+   "cs4_tansu_chest_1_0",
+   "cs4_tansu_chest_1_1",
+   "cs4_tatami_mats_1_0",
+   "cs4_tatami_mats_1_1",
+   "cs4_training_dummy_1_0",
+   "cs4_valve_aft_1_0",
+   "cs4_valve_fore_1_0",
+   "cs4_wayside_shrine_1_0"
+  ],
+  [
    "cs4_weapon_rack_0_0",
    "cs4_weapon_rack_0_1",
    "cs4_weeping_willow_0_0",
    "cs4_weeping_willow_0_1",
    "cs4_wheel_east_0_0",
    "cs4_wheel_west_0_0",
+   "cs4_winter_altar_0_0",
+   "cs4_winter_altar_0_1",
+   "cs4_winter_altar_0_2",
+   "cs4_wisp_lantern_0_0",
+   "",
    ""
   ],
   [
-   "cs4_stone_lantern_1_0",
-   "cs4_training_dummy_1_0",
-   "cs4_valve_aft_1_0",
-   "cs4_valve_fore_1_0",
-   "cs4_wayside_shrine_1_0",
    "",
    "",
    "cs4_weeping_willow_1_0",
    "cs4_weeping_willow_1_1",
    "cs4_wheel_east_1_0",
    "cs4_wheel_west_1_0",
-   ""
-  ],
-  [
-   "cs4_winter_altar_0_0",
-   "cs4_winter_altar_0_1",
-   "cs4_winter_altar_0_2",
-   "cs4_wisp_lantern_0_0",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
-   ""
-  ],
-  [
    "cs4_winter_altar_1_0",
    "cs4_winter_altar_1_1",
    "cs4_winter_altar_1_2",
    "cs4_wisp_lantern_1_0",
-   "",
-   "",
-   "",
-   "",
-   "",
-   "",
    "",
    ""
   ]
@@ -347,9 +375,25 @@
    "kind": "lying",
    "method": "majority x3.667; 51 fringe px cleared"
   },
-  "antlion_funnel": {
+  "andon_lamp": {
    "at": [
     2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 9,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "standing",
+   "method": "majority x3.000; 6 fringe px cleared"
+  },
+  "antlion_funnel": {
+   "at": [
+    3,
     0
    ],
    "source": "render",
@@ -365,7 +409,7 @@
   },
   "ash_urns": {
    "at": [
-    5,
+    6,
     0
    ],
    "source": "render",
@@ -381,7 +425,7 @@
   },
   "ballast_board": {
    "at": [
-    6,
+    7,
     0
    ],
    "source": "render",
@@ -397,7 +441,7 @@
   },
   "bamboo_clump": {
    "at": [
-    7,
+    8,
     0
    ],
    "source": "render",
@@ -413,7 +457,7 @@
   },
   "boiler_coil": {
    "at": [
-    8,
+    9,
     0
    ],
    "source": "render",
@@ -429,7 +473,7 @@
   },
   "bone_heap": {
    "at": [
-    10,
+    11,
     0
    ],
    "source": "render",
@@ -475,9 +519,25 @@
    "kind": "lying",
    "method": "majority x3.667; 9 fringe px cleared"
   },
-  "chute_dry": {
+  "child_toys": {
    "at": [
     3,
+    3
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 12,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "floor",
+   "method": "majority x3.000; 25 fringe px cleared"
+  },
+  "chute_dry": {
+   "at": [
+    4,
     3
    ],
    "source": "render",
@@ -500,7 +560,7 @@
   },
   "chute_pouring": {
    "at": [
-    4,
+    5,
     3
    ],
    "source": "render",
@@ -516,7 +576,7 @@
   },
   "coal_pan": {
    "at": [
-    5,
+    6,
     3
    ],
    "source": "render",
@@ -532,7 +592,7 @@
   },
   "crampon_rack": {
    "at": [
-    6,
+    7,
     3
    ],
    "source": "render",
@@ -548,7 +608,7 @@
   },
   "cut_stump": {
    "at": [
-    7,
+    8,
     3
    ],
    "source": "render",
@@ -564,7 +624,7 @@
   },
   "deck_cannon": {
    "at": [
-    8,
+    9,
     3
    ],
    "source": "render",
@@ -580,8 +640,8 @@
   },
   "ember_shrine": {
    "at": [
-    10,
-    3
+    0,
+    5
    ],
    "source": "render",
    "cells": [
@@ -596,7 +656,7 @@
   },
   "engineer_slate": {
    "at": [
-    0,
+    2,
     5
    ],
    "source": "render",
@@ -612,7 +672,7 @@
   },
   "fallen_hut": {
    "at": [
-    1,
+    3,
     5
    ],
    "source": "render",
@@ -628,7 +688,7 @@
   },
   "flame_glyph": {
    "at": [
-    3,
+    5,
     5
    ],
    "source": "render",
@@ -644,7 +704,7 @@
   },
   "frost_shrine": {
    "at": [
-    4,
+    6,
     5
    ],
    "source": "render",
@@ -660,7 +720,7 @@
   },
   "frozen_brazier": {
    "at": [
-    6,
+    8,
     5
    ],
    "source": "render",
@@ -676,7 +736,7 @@
   },
   "frozen_pilgrim": {
    "at": [
-    7,
+    9,
     5
    ],
    "source": "render",
@@ -690,10 +750,42 @@
    "kind": "standing",
    "method": "majority x3.833; 9 fringe px cleared"
   },
+  "futon_laid": {
+   "at": [
+    10,
+    5
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 6,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "lying",
+   "method": "majority x3.000; 12 fringe px cleared"
+  },
+  "genkan_step": {
+   "at": [
+    0,
+    7
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 11,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "floor",
+   "method": "majority x3.000; 8 fringe px cleared"
+  },
   "glade_sign": {
    "at": [
-    8,
-    5
+    1,
+    7
    ],
    "source": "render",
    "cells": [
@@ -708,7 +800,7 @@
   },
   "glen_dojo": {
    "at": [
-    0,
+    2,
     7
    ],
    "source": "render",
@@ -724,7 +816,7 @@
   },
   "glen_gate": {
    "at": [
-    4,
+    6,
     7
    ],
    "source": "render",
@@ -740,7 +832,7 @@
   },
   "glen_house_a": {
    "at": [
-    7,
+    9,
     7
    ],
    "source": "render",
@@ -754,9 +846,32 @@
    "kind": "standing",
    "method": "majority x3.667; 34 fringe px cleared"
   },
-  "glen_house_b": {
+  "glen_house_a_open": {
    "at": [
     0,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    3
+   ],
+   "sheet": "r4-glen-houses",
+   "box": 1,
+   "sha256": "7ac383c47928d479037e70effb13ca1b0f35335c39076e4fc90140092b5e12c7",
+   "kind": "standing",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "glen_house_a",
+   "changed": 0.5617,
+   "shift": [
+    -1,
+    -3
+   ],
+   "drift_reset": 0
+  },
+  "glen_house_b": {
+   "at": [
+    3,
     10
    ],
    "source": "render",
@@ -770,9 +885,32 @@
    "kind": "standing",
    "method": "majority x3.833; 32 fringe px cleared"
   },
+  "glen_house_b_open": {
+   "at": [
+    6,
+    10
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    3
+   ],
+   "sheet": "r4-glen-houses",
+   "box": 2,
+   "sha256": "7ac383c47928d479037e70effb13ca1b0f35335c39076e4fc90140092b5e12c7",
+   "kind": "standing",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "glen_house_b",
+   "changed": 0.6098,
+   "shift": [
+    1,
+    -3
+   ],
+   "drift_reset": 0
+  },
   "glen_storehouse": {
    "at": [
-    3,
+    9,
     10
    ],
    "source": "render",
@@ -788,8 +926,8 @@
   },
   "hammock_row": {
    "at": [
-    6,
-    10
+    0,
+    13
    ],
    "source": "render",
    "cells": [
@@ -802,10 +940,26 @@
    "kind": "wall",
    "method": "majority x3.667; 1 fringe px cleared"
   },
+  "hanging_scroll": {
+   "at": [
+    2,
+    13
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 8,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "wall",
+   "method": "majority x3.000; 8 fringe px cleared"
+  },
   "hearth_altar": {
    "at": [
-    8,
-    10
+    3,
+    13
    ],
    "source": "render",
    "cells": [
@@ -820,7 +974,7 @@
   },
   "hollow_log": {
    "at": [
-    0,
+    6,
     13
    ],
    "source": "render",
@@ -836,7 +990,7 @@
   },
   "ice_pillar": {
    "at": [
-    2,
+    8,
     13
    ],
    "source": "render",
@@ -852,7 +1006,7 @@
   },
   "ice_post": {
    "at": [
-    3,
+    9,
     13
    ],
    "source": "render",
@@ -868,7 +1022,7 @@
   },
   "icicle_curtain": {
    "at": [
-    4,
+    10,
     13
    ],
    "source": "render",
@@ -882,10 +1036,42 @@
    "kind": "wall",
    "method": "majority x3.833"
   },
+  "irori_hearth": {
+   "at": [
+    0,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 2,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "lying",
+   "method": "majority x3.000"
+  },
+  "kamidana_shelf": {
+   "at": [
+    2,
+    15
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 7,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "wall",
+   "method": "majority x3.000; 31 fringe px cleared"
+  },
   "keel_rib": {
    "at": [
-    6,
-    13
+    4,
+    15
    ],
    "source": "render",
    "cells": [
@@ -900,8 +1086,8 @@
   },
   "keeper_remains": {
    "at": [
-    7,
-    13
+    5,
+    15
    ],
    "source": "render",
    "cells": [
@@ -916,8 +1102,8 @@
   },
   "keeper_statue": {
    "at": [
-    9,
-    13
+    7,
+    15
    ],
    "source": "render",
    "cells": [
@@ -932,8 +1118,8 @@
   },
   "keepers_forge": {
    "at": [
-    10,
-    13
+    8,
+    15
    ],
    "source": "render",
    "cells": [
@@ -948,7 +1134,7 @@
   },
   "keepers_stele": {
    "at": [
-    0,
+    10,
     15
    ],
    "source": "render",
@@ -964,7 +1150,7 @@
   },
   "keepers_tablet": {
    "at": [
-    1,
+    11,
     15
    ],
    "source": "render",
@@ -980,8 +1166,8 @@
   },
   "lava_spout": {
    "at": [
-    2,
-    15
+    0,
+    17
    ],
    "source": "render",
    "cells": [
@@ -994,10 +1180,26 @@
    "kind": "wall",
    "method": "majority x4.167; 4 fringe px cleared"
   },
+  "low_table_tea": {
+   "at": [
+    1,
+    17
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 5,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "lying",
+   "method": "majority x3.000; 19 fringe px cleared"
+  },
   "mist_bank": {
    "at": [
     3,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1013,7 +1215,7 @@
   "mistwood_gap": {
    "at": [
     4,
-    15
+    17
    ],
    "source": "render",
    "cells": [
@@ -1026,10 +1228,26 @@
    "kind": "icon",
    "method": "majority x4.167; 30 fringe px cleared"
   },
-  "ninja_waymark": {
+  "ninja_garb_stand": {
    "at": [
     6,
-    15
+    17
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 10,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "standing",
+   "method": "majority x3.000; 39 fringe px cleared"
+  },
+  "ninja_waymark": {
+   "at": [
+    7,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1044,8 +1262,8 @@
   },
   "obsidian_brazier": {
    "at": [
-    7,
-    15
+    8,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1060,8 +1278,8 @@
   },
   "pit_floor_funnel": {
    "at": [
-    8,
-    15
+    9,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1076,8 +1294,8 @@
   },
   "pit_rope": {
    "at": [
-    10,
-    15
+    11,
+    17
    ],
    "source": "render",
    "cells": [
@@ -1092,8 +1310,8 @@
   },
   "porthole_shaft": {
    "at": [
-    11,
-    15
+    0,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1108,8 +1326,8 @@
   },
   "sand_heap": {
    "at": [
-    0,
-    17
+    1,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1124,8 +1342,8 @@
   },
   "sand_keel": {
    "at": [
-    1,
-    17
+    2,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1138,10 +1356,26 @@
    "kind": "icon",
    "method": "majority x4.167; 25 fringe px cleared"
   },
+  "shoji_screen": {
+   "at": [
+    5,
+    19
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 4,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "standing",
+   "method": "majority x3.000; 7 fringe px cleared"
+  },
   "sluice_lowered": {
    "at": [
-    4,
-    17
+    7,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1163,8 +1397,8 @@
   },
   "sluice_raised": {
    "at": [
-    6,
-    17
+    9,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1179,8 +1413,8 @@
   },
   "snow_bank": {
    "at": [
-    8,
-    17
+    11,
+    19
    ],
    "source": "render",
    "cells": [
@@ -1195,8 +1429,8 @@
   },
   "spirit_crystal": {
    "at": [
-    9,
-    17
+    0,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1211,8 +1445,8 @@
   },
   "standing_stone": {
    "at": [
-    10,
-    17
+    1,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1227,8 +1461,8 @@
   },
   "stepping_stone": {
    "at": [
-    11,
-    17
+    2,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1243,8 +1477,8 @@
   },
   "stone_lantern": {
    "at": [
-    0,
-    19
+    3,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1257,10 +1491,42 @@
    "kind": "standing",
    "method": "majority x3.833; 14 fringe px cleared"
   },
+  "tansu_chest": {
+   "at": [
+    4,
+    21
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 3,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "standing",
+   "method": "majority x3.000; 2 fringe px cleared"
+  },
+  "tatami_mats": {
+   "at": [
+    6,
+    21
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "r4-glen-interior",
+   "box": 1,
+   "sha256": "6246f30e17a4599ff0f22f07c74167c6088e8cabded9c0b8150016f7efdfeff7",
+   "kind": "floor",
+   "method": "majority x3.000; 1 fringe px cleared"
+  },
   "training_dummy": {
    "at": [
-    1,
-    19
+    8,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1275,8 +1541,8 @@
   },
   "valve_aft": {
    "at": [
-    2,
-    19
+    9,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1298,8 +1564,8 @@
   },
   "valve_fore": {
    "at": [
-    3,
-    19
+    10,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1314,8 +1580,8 @@
   },
   "wayside_shrine": {
    "at": [
-    4,
-    19
+    11,
+    21
    ],
    "source": "render",
    "cells": [
@@ -1330,8 +1596,8 @@
   },
   "weapon_rack": {
    "at": [
-    5,
-    19
+    0,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1346,8 +1612,8 @@
   },
   "weeping_willow": {
    "at": [
-    7,
-    19
+    2,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1362,8 +1628,8 @@
   },
   "wheel_east": {
    "at": [
-    9,
-    19
+    4,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1385,8 +1651,8 @@
   },
   "wheel_west": {
    "at": [
-    10,
-    19
+    5,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1401,8 +1667,8 @@
   },
   "winter_altar": {
    "at": [
-    0,
-    21
+    6,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1417,8 +1683,8 @@
   },
   "wisp_lantern": {
    "at": [
-    3,
-    21
+    9,
+    23
    ],
    "source": "render",
    "cells": [
@@ -1432,5 +1698,5 @@
    "method": "majority x3.833; 40 fringe px cleared"
   }
  },
- "note": "CS-4 art pack (pass CS, the FIRE sites): 67 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
+ "note": "CS-4 art pack (pass CS, the FIRE sites): 81 pieces, every one from the user's ChatGPT renders (self-approved under the user's 2026-12-09 ruling)"
 }

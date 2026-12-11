@@ -2,7 +2,7 @@
 # The Roc's Eyrie B2: the lower galleries, the roost and the den.
 # Concept: the cavern under the roc's nest, where wyverns roost on what falls through it.
 # Distinct: grey cave rock; the heap of fallen sticks under a ragged hole in the woven ceiling; old roots hanging down to it; the den's bones and the beastmaster's remains.
-# Topology: the stair foot -> the lower galleries (two chests; the stair up). Through the nest -> the heap -> the roost (a chest; the root ladder up to the nest) -> Old Talon at the den's mouth -> the den (the hoard).
+# Topology: the stair foot -> the lower galleries (two chests; the stair up). Through the nest -> the heap -> the roost (a chest) -> Old Talon at the den's mouth -> the den (the hoard, the clutch, the root ladder up to the nest: CS-L181).
 # legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: ord-roc-eyrie-b2
 name: The Roc's Eyrie B2
@@ -89,8 +89,8 @@ objects:
   parts:
   - [cs5_root_ladder_0_0]
   - [cs5_root_ladder_1_0]
-  x: 20
-  y: 1
+  x: 4
+  y: 2
   on_wall: true
   walkable_rows: [1]
 - type: deco
@@ -161,6 +161,13 @@ npcs:
   chestFlag: CHEST_CS17_GALLERY_EAST
   chestItem: iron_gauntlet
   dialog: [You found an Iron Gauntlet!]
+- id: cs17_chest_clutch
+  sprite: chest
+  x: 5
+  y: 7
+  chestFlag: CHEST_CS17_CLUTCH
+  chestItem: potion
+  dialog: [You found a Potion!]
 - id: cs17_chest_roost
   sprite: chest
   x: 25
@@ -178,7 +185,7 @@ npcs:
 transitions:
 - {x: 34, y: 21, targetMap: ord-roc-eyrie-b1, targetEntrance: from_b2}
 - {x: 35, y: 21, targetMap: ord-roc-eyrie-b1, targetEntrance: from_b2}
-- {x: 20, y: 2, targetMap: ord-roc-eyrie-b1, targetEntrance: ledge}
+- {x: 4, y: 3, targetMap: ord-roc-eyrie-b1, targetEntrance: ledge}
 encounterChance: 8
 encounters:
 - groups:
@@ -208,9 +215,10 @@ inspect:
 - x: 13
   y: 9
   text: ['A heap of fallen sticks, straw and feathers, soft enough to land on.', 'High above, light shows through a ragged hole in the woven ceiling.']
-- x: 21
-  y: 2
-  text: ['Old roots hang down the rock, knotted into handholds.', They climb to a ledge of the nest above.]
+- x: 3
+  y: 3
+  text: ['Old roots hang down the rock at the back of the den, knotted into handholds.', 'They climb to a ledge of the nest above: the way the
+      wyvern king''s prey never took.']
 - x: 4
   y: 12
   text: ['A beastmaster in a torn fur cloak, his whip coiled by his hand. Scratched in the rock beside him:', '"Came for the king''s egg. Found
@@ -267,7 +275,7 @@ inspect:
   y: 11
   text: *id005
 scriptedEncounters:
-- x: 7
+- x: 6
   y: 8
   enemyIds: [old_talon, manticore, manticore]
   flag: CS17_BOSS

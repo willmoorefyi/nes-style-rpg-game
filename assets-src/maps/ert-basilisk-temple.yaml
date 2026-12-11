@@ -36,10 +36,10 @@ ground: |
   WWWWWWWWWWWWWW----------------WWWWWWWWWWWWWW
   WWWWWWWWWWWWWW-______________-WWWWWWWWWWWWWW
   WWWWWWWWWWWWWWW____W_____W___-WWWWWWWWWWWWWW
-  WWWWWWWWWFWWWWFWWWWFW--WWFWWWWFWWWWFWWWWWWWW
-  WWWWWFFFFFFFFFFFFFFFF--FFFFFFFFFFFFFFFFFWWWW
-  WWWWFFFFF-FFFF-FFFF-F--FF-FFFF-FFFF-FFFFWWWW
-  WWWWF-----------------------------------WWWW
+  WWWWWWWWWFWWWWFWWWWFW--WWFWWWWFWWFWFWWWWWWWW
+  WWWWFFFFFFFFFFFFFFFFF--FFFFFFFFFFFFFFFFFWWWW
+  WWWWFFFFF-FFFF-FFFF-F--FF-FFFF-FF-F-FFFFWWWW
+  WWWW------------------------------------WWWW
   WWWW--WWWWWWWWWWWWWWW--WWWWWWWWWWWWWWW--WWWW
   WWWW--WWWWWWWWWWFFFFF--FFFFFWWWWWWWWWW--WWWW
   WWWF--FFFFFFWWWWFFFFF--FFFFFWWWWFFFFFF--FWWW
@@ -80,18 +80,18 @@ objects:
   walkable_rows: [1]
 - type: deco
   parts:
-  - [cs3_warden_wall_shut_0_0]
-  - [cs3_warden_wall_shut_1_0]
-  x: 5
-  y: 8
-  on_wall: true
+  - [cs3_warden_e_shut_0_0]
+  - [cs3_warden_e_shut_1_0]
+  x: 4
+  y: 10
+  behind_rows: 0
 - type: deco
   parts:
-  - [cs3_warden_wall_shut_0_0]
-  - [cs3_warden_wall_shut_1_0]
-  x: 38
-  y: 8
-  on_wall: true
+  - [cs3_warden_w_shut_0_0]
+  - [cs3_warden_w_shut_1_0]
+  x: 39
+  y: 10
+  behind_rows: 0
 - type: deco
   parts:
   - [cs3_egg_clutch_0_0, cs3_egg_clutch_0_1]
@@ -146,8 +146,8 @@ objects:
 npcs:
 - id: cs11_chest_hall_bay
   sprite: chest
-  x: 39
-  y: 10
+  x: 33
+  y: 9
   chestFlag: CHEST_CS11_HALL_BAY
   chestGold: 835
   dialog: [You found 835 G!]
@@ -223,47 +223,53 @@ hazards:
   requiredFlag: CS11_GAZE_4
 noCanoe: true
 inspect:
-- x: 5
-  y: 9
-  text: ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they are open,
-      the road in front of them glares.']
-- x: 38
-  y: 9
-  text: ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they are open,
-      the road in front of them glares.']
+- x: 4
+  y: 11
+  text: &id001 ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they
+      are open, the road in front of them glares.']
+- x: 39
+  y: 11
+  text: &id002 ['A basilisk carved in green-black stone, its eyes two disks of old glass.', 'They open and close, slow as breathing. When they
+      are open, the road in front of them glares.']
 - x: 25
   y: 16
-  text: &id001 ['A clutch of leathery eggs in warm silt, each the size of a fist.', One is rocking.]
+  text: &id003 ['A clutch of leathery eggs in warm silt, each the size of a fist.', One is rocking.]
 - x: 18
   y: 26
-  text: &id002 ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
+  text: &id004 ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
 - x: 25
   y: 26
-  text: &id003 ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
+  text: &id005 ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
 - x: 18
   y: 29
   text: ['A shape of stone, frozen in the act of turning away.', 'Whatever it saw, it saw too long.']
 - x: 21
   y: 27
-  text: &id004 [The stone is warm., Round it the shapes all face it.]
+  text: &id006 [The stone is warm., Round it the shapes all face it.]
+- x: 4
+  y: 10
+  text: *id001
+- x: 39
+  y: 10
+  text: *id002
 - x: 26
   y: 16
-  text: *id001
+  text: *id003
 - x: 18
   y: 25
-  text: *id002
+  text: *id004
 - x: 25
   y: 25
-  text: *id003
+  text: *id005
 - x: 21
   y: 26
-  text: *id004
+  text: *id006
 - x: 22
   y: 26
-  text: *id004
+  text: *id006
 - x: 22
   y: 27
-  text: *id004
+  text: *id006
 patches:
 - id: cs11_glare_4
   flag: CS11_GAZE_4
@@ -306,7 +312,7 @@ patches:
   objects:
   - type: deco
     parts:
-    - [cs3_gaze_glare_0_0]
+    - [cs3_gaze_fan_e_0_0]
     x: 5
     y: 10
     block: false
@@ -537,39 +543,69 @@ patches:
     behind_rows: 0
   - type: deco
     parts:
-    - [cs3_gaze_glare_0_0]
+    - [cs3_gaze_fan_w_0_0]
     x: 38
     y: 10
     block: false
     behind_rows: 0
 - id: cs11_eyes_4_0
   flag: CS11_EYES_4
-  ground: F
+  ground: '-'
   cells:
-  - [5, 8]
-  - [5, 9]
+  - [4, 10]
+  - [4, 11]
+  terrain: 1
   objects:
   - type: deco
     parts:
-    - [cs3_warden_wall_open_0_0]
-    - [cs3_warden_wall_open_1_0]
-    x: 5
-    y: 8
-    on_wall: true
+    - [cs3_warden_e_open_0_0]
+    - [cs3_warden_e_open_1_0]
+    x: 4
+    y: 10
+    behind_rows: 0
+- id: cs11_root_4_0
+  flag: CS11_GAZE_4
+  ground: '-'
+  cells:
+  - [4, 10]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs3_warden_e_gaze_0_0]
+    - [cs3_warden_e_open_1_0]
+    x: 4
+    y: 10
+    behind_rows: 0
 - id: cs11_eyes_4_1
   flag: CS11_EYES_4
-  ground: F
+  ground: '-'
   cells:
-  - [38, 8]
-  - [38, 9]
+  - [39, 10]
+  - [39, 11]
+  terrain: 1
   objects:
   - type: deco
     parts:
-    - [cs3_warden_wall_open_0_0]
-    - [cs3_warden_wall_open_1_0]
-    x: 38
-    y: 8
-    on_wall: true
+    - [cs3_warden_w_open_0_0]
+    - [cs3_warden_w_open_1_0]
+    x: 39
+    y: 10
+    behind_rows: 0
+- id: cs11_root_4_1
+  flag: CS11_GAZE_4
+  ground: '-'
+  cells:
+  - [39, 10]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [cs3_warden_w_gaze_0_0]
+    - [cs3_warden_w_open_1_0]
+    x: 39
+    y: 10
+    behind_rows: 0
 scriptedEncounters:
 - x: 21
   y: 23

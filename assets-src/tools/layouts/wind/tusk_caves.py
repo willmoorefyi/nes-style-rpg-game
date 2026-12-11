@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cs_wnd_common import ICE_CAVE, OUT, chest, cs7, deco_at, floor, table_lines  # noqa: E402
+from sites.site_span import pit, span  # noqa: E402
 
 N = 27
 EXIT = (OUT, "wnd_barrens")
@@ -95,21 +96,27 @@ def b2():
 def calving():
     f = floor(N, "wnd-tusk-calving", "The Tusk Barrens, the calving ground", 40, 30, SCRIPT, "frost", EXIT)
     g = f.g
-    for r in ((15, 21, 24, 26), (19, 17, 20, 20), (6, 4, 33, 16)):   # the ladder foot, the passage, the ground
+    for r in ((13, 23, 26, 28), (6, 4, 33, 16)):   # the ladder foot, the ground
         g.carve(*r, "-")
     g.carve(10, 6, 29, 14, "_")
+    stair = {(x, y) for x in range(22, 26) for y in range(20, 24)}
+    pit(f, 18, 17, 22, 7, 6, seed=2703, keep=stair)          # the meltwater crack before the ground (CS-L163)
     g.faces(2)
-    f.stairs_up(22, 19, "wnd-tusk-cave-b2", "from_calving")
+    boss = span(f, "tusk_bridge", 18, 17, 22, "south")
+    f.stairs_up(23, 21, "wnd-tusk-cave-b2", "from_calving")
     f.deco(cs7("tusk_throne", 2, 2), 19, 5)
     f.look(19, 6, "A throne of mammoth tusks bound with hide, the herd king's seat at the glacier's foot.")
     for cx, cy in ((8, 6), (31, 6), (8, 13), (31, 13)):
         f.deco(cs7("ice_column", 1, 2), cx, cy)
     f.deco(cs7("mammoth_skull", 2, 1), 12, 15)
-    f.boss(19, 16, ["tusk_king", "sabertooth", "sabertooth"],
-           "The ground shakes. The herd's king rises from the snow, tusks lowered, his cats beside him: the Tusk King!")
-    chests = [chest(N, "ladder_foot", 24, 26), chest(N, "ground_west", 6, 15, last=True),
+    f.look(17, 22, "Mammoth tusks, lashed with hide, bridge a crack of black meltwater in the ice.",
+           "The herd's own dead, laid down for the living to cross. They creak under any weight.")
+    f.boss(*boss, ["tusk_king", "sabertooth", "sabertooth"],
+           "The tusk bridge shudders. The herd's king steps onto its far end, tusks lowered, his cats beside him: "
+           "the Tusk King!")
+    chests = [chest(N, "ladder_foot", 26, 28), chest(N, "ground_west", 6, 15, last=True),
               chest(N, "throne", 22, 6, boss=True)]
-    return f, {"arrival": [22, 21]}, chests, None
+    return f, {"arrival": [23, 23]}, chests, None
 
 
 def main() -> None:
