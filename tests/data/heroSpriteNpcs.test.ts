@@ -12,8 +12,6 @@ const HERO = new Set(classes);
 
 /** `<map>:<npc id>` -> why it keeps a hero sheet (plan 5.1, KEEP rows) */
 const HERO_NPC_ALLOWLIST: Record<string, string> = {
-  'cavern-earth-b4:ert_d_frozen_herald': "a dead knight of the king's escort in rimed armour: really a knight",
-  'marsh-cave-b3:elf_d_last_escort': "a knight of the Western Keep's escort: really a knight",
   'past-temple-4:past_hollow_seraph': 'a boss stand-in (the Hollow Seraph speaks before its fight)',
   'sky-castle-5f:hollow_seraph': 'a boss stand-in (the Hollow Seraph, sky castle)',
   'past-temple-5:past_death_eye': 'a boss stand-in (the Death Eye) before its fight',

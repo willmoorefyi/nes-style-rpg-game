@@ -23,10 +23,10 @@ function strip(cells: TerrainType[]): MapData {
 const none = { flags: new Set<string>(), items: new Set<string>() };
 
 describe('NW2 hike bounds', () => {
-  it('the repository\'s block: K 25, U 50, the five hike sites and their modes', () => {
+  it('the repository\'s block: K 25, U 50, the six hike sites and their modes (CS-L360: the Citadel)', () => {
     const hike = loadLateData().geo?.hike;
     expect(hike).toEqual({ floor: 25, cap: 50, sites: { wat_onrac: 'walking', wat_waterfall: 'canoe',
-      wat_caravan: 'walking', wnd_mirage: 'walking', wnd_lufenia: 'walking' } });
+      wat_caravan: 'walking', wnd_mirage: 'walking', wnd_lufenia: 'walking', ord_citadel: 'walking' } });
   });
 
   it('an absent block is null (pass W\'s file); a malformed one throws', () => {

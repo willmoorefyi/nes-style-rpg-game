@@ -434,6 +434,7 @@
   "drg_throne": "standing",
   "gold_heap": "lying",
   "gurgu_altar_cold": "standing",
+  "gurgu_exit_pad": "floor",
   "gurgu_altar_lit": "standing",
   "gurgu_anvil": "standing",
   "gurgu_ash_drift": "lying",

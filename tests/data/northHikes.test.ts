@@ -1,5 +1,6 @@
 /**
- * NW2 (docs/NW2_EDITS_PLAN.md 7, 13; D-NW2-1, D-NW2-12): the five northern hikes on the committed world source, as
+ * NW2 (docs/NW2_EDITS_PLAN.md 7, 13; D-NW2-1, D-NW2-12): the northern hikes on the committed world source (the five
+ * of NW2 plus the Citadel of Trials, CS-L360, playtest 2026-12-12), as
  * `world.py`'s `hikes` line checks them (`worldgen/gates_hike.py`), with every patch on:
  * - floor: no airship landing (a free grass cell: not a transition, gate, entrance or dock) within K steps of the
  *   site's arrival cell on foot+canoe;
@@ -18,7 +19,7 @@ interface Hike { floor: number; cap: number; sites: Record<string, 'walking' | '
 
 const SRC = loadWorldSource();
 const HIKE = (parse(readFileSync('assets/data/world-anchors.yaml', 'utf-8')) as { hike: Hike }).hike;
-const SITES = ['wat_onrac', 'wat_waterfall', 'wat_caravan', 'wnd_mirage', 'wnd_lufenia'];
+const SITES = ['wat_onrac', 'wat_waterfall', 'wat_caravan', 'wnd_mirage', 'wnd_lufenia', 'ord_citadel'];
 
 /** A site's landing spot: `<region>_s_<name>_airship` for the site `<region>_<name>` (the specs' `Hike` records). */
 const landingOf = (site: string): string => site.replace(/^([a-z]+)_/, '$1_s_') + '_airship';
@@ -61,10 +62,11 @@ function hikes(src: WorldSource, hike: Hike, grid = WorldGrid.of(src)): HikeRow[
 }
 
 describe('NW2: the northern hikes (K 25, U 50)', () => {
-  it('the bounds and the five sites are the plan\'s (D-NW2-1, D-NW2-12)', () => {
+  it('the bounds and the six sites are the plan\'s (D-NW2-1, D-NW2-12; CS-L360 the Citadel)', () => {
     expect([HIKE.floor, HIKE.cap]).toEqual([25, 50]);
     expect(Object.keys(HIKE.sites).sort()).toEqual([...SITES].sort());
     expect(HIKE.sites.wat_waterfall).toBe('canoe');
+    expect(HIKE.sites.ord_citadel).toBe('walking');
   });
 
   const rows = hikes(SRC, HIKE);
@@ -74,6 +76,13 @@ describe('NW2: the northern hikes (K 25, U 50)', () => {
     expect(r.floor as number).toBeGreaterThanOrEqual(HIKE.floor);
     expect(r.cap as number).toBeLessThanOrEqual(HIKE.cap);
     expect(r.cap as number).toBeGreaterThanOrEqual(r.floor as number);   // its own landing is one of the landings
+  });
+
+  it('CS-L360: the Citadel of Trials is an FF1-like walk from its meadow (25-35 steps), the Eyrie beside the meadow', () => {
+    const cit = rows.find((r) => r.site === 'ord_citadel') as HikeRow;
+    expect(cit.cap as number).toBeGreaterThanOrEqual(25);
+    expect(cit.cap as number).toBeLessThanOrEqual(35);
+    expect(spot(SRC, 'ord_s_eyrie_airship')).toEqual(spot(SRC, 'ord_s_citadel_airship'));   // one meadow serves both
   });
 
   it('fails when a grass cell lands within K of a site (mutated world)', () => {

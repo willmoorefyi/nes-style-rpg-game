@@ -9,23 +9,26 @@ and adds the spots (`LATE_SPOTS`) and the landings (`LATE_LANDINGS`, CS-5).
   `world_specs/ordeal.py`, `STORM`, at least 4 cells from the seam); this module stamps it: rock under the icon and
   beside the door (its only way out is south), a grass meadow on the stack's south half, where the airship lands
   (`ord_s_stormspire_airship`). Its door the icon's bottom-left cell.
-- Site 17, the Roc's Eyrie: a cave mouth with a nest spilling over its lip (2x2) high on the spine's south face above
-  the heath's river, west of the Citadel; its door the icon's bottom-right cell on the heath grass, a boulder east of
-  it; the airship lands on the heath grass two steps east (`ord_s_eyrie_airship`, CS-L74: no meadow stamped, the
-  heath is grass). No ground is written in any mask (rule 7.2-4: the spine's cut is unchanged).
+- Site 17, the Roc's Eyrie: a cave mouth with a nest spilling over its lip (2x2) on the end of the spine's west arm,
+  over the heath's west edge; its door the icon's bottom-right cell, a boulder east of it (the look cell: the staff
+  in the scree); the airship lands on the Citadel's hike meadow three steps south-east (`ord_s_eyrie_airship` =
+  `ord_s_citadel_airship`). CS-L360 (playtest 2026-12-12): moved from beside the Citadel's gate (113, 38), 11 steps
+  from it, so the Citadel can be a hike (no landing within K 25 of it, `world_specs/ordeal.py`); two taiga cells
+  under the icon's top row are stamped rock (EYRIE_ROCK), the spine's arm one cell longer. No mask is written.
 - Site 18, the Hermit's Hut: the hermit's own hut (pass CD's `hermit_hut`, unchanged art and size) gets a door, its
   bottom-left cell (the user's ruling 2026-12-09 overrides Cardia's R1 for the hut only, CS-L73); his slate stays on
   the bottom-right cell; a driftwood heap west of the door.
 """
 from __future__ import annotations
 
-ENTRANCES = {"ord_stormspire": (156, 32), "ord_eyrie": (113, 38), "ord_hermit": (152, 56)}
+ENTRANCES = {"ord_stormspire": (156, 32), "ord_eyrie": (108, 51), "ord_hermit": (152, 56)}
 TRANSITIONS = [
     {"x": 156, "y": 31, "targetMap": "ord-stormspire-1", "targetEntrance": "arrival"},
-    {"x": 113, "y": 37, "targetMap": "ord-roc-eyrie-b1", "targetEntrance": "arrival"},
+    {"x": 108, "y": 50, "targetMap": "ord-roc-eyrie-b1", "targetEntrance": "arrival"},
     {"x": 152, "y": 55, "targetMap": "ord-hermit-hut", "targetEntrance": "arrival"},
 ]
-SPIRE, EYRIE, HUT = (156, 29), (112, 36), (152, 54)
+SPIRE, EYRIE, HUT = (156, 29), (107, 49), (152, 54)
+EYRIE_ROCK = [(107, 49), (108, 49)]           # CS-L360: the icon's top row on rock (was taiga)
 # the stack's stamps: rock under the spire (not its door) and west of the door; the meadow (land cells only)
 SPIRE_ROCK = [(SPIRE[0] + i, SPIRE[1] + j) for j in range(3) for i in range(2) if (i, j) != (0, 2)] + [(155, 31)]
 MEADOW = [(x, y) for y in range(32, 36) for x in range(154, 162)]
@@ -51,13 +54,13 @@ INSPECT = [
     {"x": SPIRE[0] + 1, "y": SPIRE[1] + 2, "text": [
         "A spire of salt-crusted stone stands on the sea stack. The wind howls through its louvres.",
         "Carved over the door: a curl of wind, a shut window and a little figure standing still."]},
-    {"x": EYRIE[0], "y": EYRIE[1] + 1, "text": [
+    {"x": EYRIE[0] + 2, "y": EYRIE[1] + 1, "text": [       # CS-L360: on the door's boulder (the icon's foot is rock)
         "High in the rock a cave mouth gapes, a nest of whole trees spilling over its lip.",
         "A staff with a bird's skull is driven into the scree: a foot on sticks, and a falling man."]},
 ]
 LATE_SPOTS = {"ord_s_stormspire": ENTRANCES["ord_stormspire"], "ord_s_eyrie": ENTRANCES["ord_eyrie"],
               "ord_s_hermit": ENTRANCES["ord_hermit"]}
-LATE_LANDINGS = {"ord_s_stormspire_airship": (158, 33), "ord_s_eyrie_airship": (115, 38),
+LATE_LANDINGS = {"ord_s_stormspire_airship": (158, 33), "ord_s_eyrie_airship": (110, 52),
                  "ord_s_hermit_airship": (151, 57)}      # the islet's own grass, south-west of the hut
 GROUND = {SPIRE: "m", EYRIE: "m"}
 
@@ -80,6 +83,11 @@ def _stamp(g) -> list[str]:
             continue
         g[y, x] = "m" if (x, y) in SPIRE_ROCK else "."
     g[SPIRE[1] + 2, SPIRE[0]] = "."                  # the door
+    for x, y in EYRIE_ROCK:                          # CS-L360: the Eyrie's icon on the spine's arm
+        if g[y, x] == "o":
+            errors.append(f"ordeal: the Eyrie's rock at {(x, y)} is sea")
+        else:
+            g[y, x] = "m"
     return errors
 
 

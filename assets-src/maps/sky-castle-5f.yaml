@@ -36,9 +36,9 @@ ground: |
   WWWWWWWW----------WWWWWWWW
   WWWWWWWW----------WWWWWWWW
   WWWWWWWW----------WWWWWWWW
-  WWWWWWWW~~~~+~~~~~WWWWWWWW
-  WWWWWWWW~~~~+~~~~~WWWWWWWW
-  WWWWWWWW~~~~+~~~~~WWWWWWWW
+  WWWWWWWWxxxx+xxxxxWWWWWWWW
+  WWWWWWWWxxxx+xxxxxWWWWWWWW
+  WWWWWWWWxxxx+xxxxxWWWWWWWW
   WWWWWWWW----++----WWWWWWWW
   WWWWWWWW----++----WWWWWWWW
   WWWWWWWW----++----WWWWWWWW
@@ -167,6 +167,7 @@ npcs:
 transitions:
 - {x: 12, y: 30, targetMap: sky-castle-4f, targetEntrance: up}
 - {x: 13, y: 30, targetMap: sky-castle-4f, targetEntrance: up}
+- {x: 15, y: 6, targetMap: overworld, targetEntrance: wnd_mirage, effect: warp, requiredFlag: WIND_CRYSTAL_LIT}
 encounterChance: 24
 encounters:
 - groups:
@@ -191,7 +192,19 @@ canSave: false
 exit: {map: overworld, entrance: wnd_mirage}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, ground2: +, rubble: clt_sky_tech_rubble}
+depth:
+  rects:
+  - [0, 0, 25, 33]
+  layers:
+  - {image: skycastle_far, factor: 0.2}
+  - {image: skycastle_mid, factor: 0.45}
+  - {image: skycastle_near, factor: 0.7}
 inspect:
+- x: 15
+  y: 6
+  text:
+  - condition: WIND_CRYSTAL_LIT
+    text: [A ring of light hums on the floor. It would carry you back out to the open air.]
 - x: 12
   y: 5
   text: &id001
@@ -205,6 +218,21 @@ inspect:
 - x: 13
   y: 5
   text: *id001
+patches:
+- id: sky-castle-5f_exit_pad
+  flag: WIND_CRYSTAL_LIT
+  ground: '-'
+  cells:
+  - [15, 6]
+  terrain: 8
+  objects:
+  - type: deco
+    parts:
+    - [clsky_warp_pad_0_0]
+    x: 15
+    y: 6
+    block: false
+    behind_rows: 0
 scriptedEncounters:
 - x: 12
   y: 8
@@ -216,6 +244,7 @@ scriptedEncounters:
   message: The plates snap together into a shell with four blades of light for wings, and the crystal coughs out one hard gust that spins into
     a whirlwind at her side.
 ambient:
+- {kind: flame, x: 15, y: 6, ox: 24, oy: 24, style: cyan, glow: 30, requiredFlag: WIND_CRYSTAL_LIT}
 - {kind: flame, prop: light_pylon, x: 8, y: 4}
 - {kind: flame, prop: light_pylon, x: 17, y: 4}
 - {kind: flame, prop: console, x: 10, y: 30}

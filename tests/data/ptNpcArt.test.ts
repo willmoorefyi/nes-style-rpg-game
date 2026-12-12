@@ -21,7 +21,8 @@ const CLASS_IDS = new Set((parse(readFileSync('assets/data/classes.yaml', 'utf-8
 const NPU = ['bahamut', 'dr_unne', 'dragon_elder', 'dragon_guard', 'dragon_hatchling', 'dragon_matron', 'dragon_sage', 'dragon_youth', 'dwarf_child', 'dwarf_elder', 'dwarf_guard', 'dwarf_miner', 'dwarf_nerrick', 'dwarf_smith', 'dwarf_trader', 'dwarf_woman', 'fairy', 'luf_citizen_f', 'luf_citizen_m', 'luf_senator', 'mermaid', 'robot_ancient', 'robot_sentry', 'sage_earth', 'sage_flame', 'sage_star'];
 // playtest fix 4 (CS-L194): the Ice Cavern's two ice-cutters, self-approved 2026-12-11
 const ICE_CUTTERS = ['ice_cutter_brannoc', 'ice_cutter_hesk'];
-const LATER_NPCS = new Set(['bat', 'luf_scholar', 'luf_youth', 'luf_matron', 'queen']);
+// and the tunnel's giant (CS-L351, a cutscene actor never placed on a map; tests/systems/cutsceneStage.test.ts)
+const LATER_NPCS = new Set(['bat', 'luf_scholar', 'luf_youth', 'luf_matron', 'queen', 'giant']);
 const IDS = Object.keys(recipes).filter((id) => !CLASS_IDS.has(id) && !LATER_NPCS.has(id));
 const meta = (id: string) => JSON.parse(readFileSync(`assets-src/gen/approved/${id}/field.json`, 'utf-8')) as {
   backend: string; source: { file: string; sha256: string }; grid: number[]; bottom_row: number; rows: string[];
@@ -49,9 +50,9 @@ function cell(id: string, r: number, c: number): number[][] {
 }
 
 describe('PT: the user-rendered field sheets', () => {
-  it('there are 50 recipes (PT: 12 townsfolk, 7 elves, the broom, the dancer; NPU: the 26 former Bedrock NPCs; CS-7: the mammoth; playtest fix 4: the two ice-cutters)', () => {
+  it('there are 51 recipes (PT: 12 townsfolk, 7 elves, the broom, the dancer; NPU: the 26 former Bedrock NPCs; CS-7: the mammoth; playtest fix 4: the two ice-cutters; CS-L340: the false king)', () => {
     expect(IDS.sort()).toEqual([...NPU, 'boy', 'broom', 'dancer', 'elf_child', 'elf_elder', 'elf_guard', 'elf_mage',
-      'elf_man', 'elf_prince', 'elf_woman', 'girl', 'healer', 'ice_cutter_brannoc', 'ice_cutter_hesk', 'labourer', 'mammoth', 'old_woman', 'pilgrim', 'pirate_crew', 'sailor',
+      'elf_man', 'elf_prince', 'elf_woman', 'false_king', 'girl', 'healer', 'ice_cutter_brannoc', 'ice_cutter_hesk', 'labourer', 'mammoth', 'old_woman', 'pilgrim', 'pirate_crew', 'sailor',
       'scholar', 'sea_captain', 'townsman', 'young_woman'].sort());
   });
 
@@ -135,7 +136,7 @@ describe('PT-5: where the maps place the new sheets', () => {
     expect(allMaps.some((m) => mapNpcs(m).some((n) => n.sprite === id)), id).toBe(true);
     const m = meta(id);
     expect(m.approved).toBe(NPU.includes(id) ? '2026-12-07' : id === 'mammoth' ? '2026-12-10'
-      : ICE_CUTTERS.includes(id) ? '2026-12-11' : '2026-11-26');
+      : ICE_CUTTERS.includes(id) ? '2026-12-11' : id === 'false_king' ? '2026-12-12' : '2026-11-26');
     expect(m.user_review).toBeTruthy();
   });
 

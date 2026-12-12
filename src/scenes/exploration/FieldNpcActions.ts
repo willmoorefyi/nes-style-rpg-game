@@ -50,9 +50,7 @@ export class FieldNpcActions {
 
   constructor(private readonly host: NpcActionHost) {}
 
-  clear(): void {
-    this.pending = null;
-  }
+  clear(): void { this.pending = null; }
 
   /** The NPC's map record (all its fields: trades, actionFlag, clinicPrice), else one built from the entity. */
   private def(npc: NPC): MapNPC {
@@ -67,9 +65,9 @@ export class FieldNpcActions {
     return npcOutcome(this.def(npc), this.state(), this.host.map()?.scriptedEncounters ?? []);
   }
 
-  /** The due encounter that talking to `npc` starts (`ScriptedEncounter.npc`, B1). */
-  private fight(npc: NPC): ScriptedEncounter | null {
-    return dueEncounterWhere(this.host.map()?.scriptedEncounters ?? [], (e) => e.npc === npc.id, this.state());
+  /** The due encounter that talking to the NPC `id` starts (`ScriptedEncounter.npc`, B1). */
+  private fight(id: string | undefined): ScriptedEncounter | null {
+    return dueEncounterWhere(this.host.map()?.scriptedEncounters ?? [], (e) => e.npc !== undefined && e.npc === id, this.state());
   }
 
   /** Apply a gift or trade: the bag limit first, then the take (item, gold), the gift and the flags. */
@@ -126,7 +124,7 @@ export class FieldNpcActions {
       }
     }
     // an NPC with nothing to say who starts a fight (B1)
-    const fight = this.fight(npc);
+    const fight = this.fight(npc.id);
     if (!fight) return false;
     this.host.startEncounter(fight);
     return true;
@@ -179,7 +177,7 @@ export class FieldNpcActions {
     const npc = this.pending;
     if (!npc) return false;
     this.pending = null;
-    const fight = this.fight(npc);
+    const fight = this.fight(npc.id);
     if (fight) {
       this.host.startEncounter(fight);
       return true;
@@ -191,9 +189,11 @@ export class FieldNpcActions {
     const cutscene = this.outcome(npc).cutscene;
     const def = this.def(npc);
     if (cutscene) {
-      // a class-upgrade NPC whose cutscene sets its actionFlag (Bahamut takes the seal) upgrades once it ends
+      // then its `fight` starts at once (CS-L340: the false king), or a class-upgrade NPC (Bahamut's seal) upgrades
       this.host.playCutscene(cutscene).then(() => {
-        if (npc.action === 'classUpgrade') this.upgrade(def);
+        const next = this.fight(def.cutscene?.fight);
+        if (next) this.host.startEncounter(next);
+        else if (npc.action === 'classUpgrade') this.upgrade(def);
       }).catch((e) => console.error(`Cutscene ${cutscene} failed:`, e));
       return true;
     }

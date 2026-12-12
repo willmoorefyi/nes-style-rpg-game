@@ -454,8 +454,12 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
     east downs (`wat_s_waterfall_airship` (85, 55), canoe mode, 26 / 35), the Mirage a north oasis in the sands
     (`wnd_s_mirage_airship` = `wnd_s_sky_airship` (191, 43), 32 / 34), Lufenia the east coast (`wnd_s_lufenia_airship`
     (243, 70), 27 / 31). `worldgen/hikes.py` fills the grass inside the floor (taiga, sand, swamp or forest by climate)
-    and stamps the landing meadow; `hikes` checks d and E_hike >= 1.0. Gaia, the Citadel and Bahamut keep their
-    landings (the Citadel's meadow is stamped).
+    and stamps the landing meadow; `hikes` checks d and E_hike >= 1.0. Gaia and Bahamut keep their landings. **The
+    Citadel of Trials is the sixth hike** (CS-L360, classic playtest fix 2026-12-12: FF1's walk in, no parking at the
+    door): `ord_citadel: walking` in `hike:`, `Hike("ord_citadel", "ord_s_citadel_airship")` in `world_specs/ordeal.py`;
+    the heath round the gate is the hike's forest, the meadow (`ord_meadow` (110, 53), landing (110, 52), d 26 / 28) is
+    on the heath's west edge, and the Roc's Eyrie (cs17) moved beside it (door (108, 50), `ord_s_eyrie_airship` = the
+    Citadel's landing; it was 11 steps from the gate, which no floor of 25 allows). Scenario `w_cfb_citadel_air`.
 - **Compile.** `python3 -I assets-src/tools/build_map.py overworld` (under the world-compile lock, one at a time;
   NW2-INT: 236 s, peak footprint 14.6 GB; AR-T2 (the ecotone painter): 335 s, 15.0 GB) writes the 256 chunks
   (palette-indexed PNGs, `build_map.save_chunk`: 38.8 MB at AR-T2, 43.9 MB of RGB before), the patch overlays and
@@ -531,9 +535,10 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   wall time and peak heap; agents may run it when they edit a gate row or `nonLoadBearing`; its test,
   `tests/progression/questMutateWorld.test.ts`, is the heavy tier), `--from-reset`, `--stage S11` (from the stage's
   `entry`, with its ancestors' grants), `--only abc`, `--json FILE`, `--maps DIR` (a scratch compile's maps first),
-  `--anchors FILE`, `--worst-canoe` (rows T0-T4 again with the canoe). The search stops at `MAX_STATES` = 3,000,000
-  (`questSearch.ts`; the state key is compact: flag and item bitsets): the full NW2 graph is 835,121 states (NW's was
-  1,348,366; `--stage S30`'s 2,096,640 at NW); `npm run quest -- --strict` takes about 2 min (115 s, 3.0 GB at
+  `--anchors FILE`, `--worst-canoe` (rows T0-T4 again with the canoe). The search stops at `MAX_STATES` = 4,000,000
+  (`questSearch.ts`; 3,000,000 until the int-classic playtest-fix batch, whose `--stage S30` and `--from-reset` S30
+  entry reached 3,443,040 states and 7.1 GB resident, near the 8 GB heap; the state key is compact: flag and item
+  bitsets): the full NW2 graph is 835,121 states (NW's was 1,348,366; `--stage S30`'s 2,096,640 at NW); `npm run quest -- --strict` takes about 2 min (115 s, 3.0 GB at
   NW2-INT) and runs with an 8 GB heap.
 - **Saves (NW-5, plan 5.3, D-NW8; NW2-S; pass S1).** `SAVE_VERSION` 6 (`STEPS_SAVE_VERSION`, the FF1-scale world of
   pass S1; `NW2_SAVE_VERSION` 5, `NW_SAVE_VERSION` 4 is the first NW world; `ACCEPTED_VERSIONS` v1-v6, a v6 save loads
@@ -579,8 +584,10 @@ sea rate 6/256, harbours; rev 2.1 and its "PT3-W result") is `docs/PLAYTEST_PT3_
   the false king and Astos (one cell, the boss set-up unchanged). Cracked mossy flags (`ar_temple_floor`), fallen
   masonry `%` (walkable `ar_temple_rubble`), broken and toppled columns (the temple kit's `tpillar_broken`, `fallen_l` /
   `_r`), gargoyle plinths (`fiend_statue`), cobwebs, chains, bones; lit torches only by the throne; the second throne
-  is a broken grey one with an inspect cell. The herb chain's keep -> Matoya pointer is `elf_astos_unmasked`'s last line
-  (`tests/data/herbChainHints.test.ts`). Bats are to come (keep.py's docstring names their spots; no bat sprite yet).
+  is a broken grey one with an inspect cell. Since CS-L340 / CS-L342 the crown cutscene's `fight: astos` starts the battle
+  at once, and since CS-L331 / CS-L342 no line after Astos names Matoya (no next-step hints after a boss); the eye ->
+  Matoya pointers are Elfheim's `elfheim_matoya_hint` and Matoya's own stolen eye (`tests/data/herbChainHints.test.ts`).
+  Bats are to come (keep.py's docstring names their spots; no bat sprite yet).
   Preview: `?mute=1&scenario=ar_keep | pt3_keep_ruin`.
 - **Tests of the world.** Act 1: `tests/quest/a1/` (`a1Pins`, `a1Sites`, `a1Walks`, `nwA1.ts`), the regions
   `tests/quest/<r>/<r>_o_world.test.ts` (FIRE's `fireWorld.test.ts`) on the committed source and its owner grid,
@@ -866,7 +873,8 @@ end-of-pass findings report.
   `fieldRulesIce.slideFrom`: a step ending on slick carries on in its direction until the next cell blocks or is not
   slick; `FieldSites` plays it as a `slide` ride keeping the facing; the solver follows it) and `MapData.noCanoe`
   (every site map, written by `SiteFloor.write_floor`: `stepMode` refuses the canoe there, so lava and sand channels
-  stay gates for a canoe-owning party; CS-L70). CS-5 (`src/systems/fieldRulesWind.ts`, validators
+  stay gates for a canoe-owning party; CS-L70; since CS-L330 the field rule refuses the canoe on every map but the
+  world map, `fieldRulesVehicles.canoeAllowedOn`, so `noCanoe` is belt and braces). CS-5 (`src/systems/fieldRulesWind.ts`, validators
   `schemaValidationWind.ts`): M5 gusts (`MapData.gusts: [{id, rects, dir, cells, requiredFlag?, calmFlag?}]`: a step
   ending in a blowing gust drifts the party `cells` cells (1 or 2, `MAX_GUST_CELLS`, CS-L180) along `dir` as a `drift`
   ride, no battle roll on its cells and one at its end; a step against a 1-cell drift is blown straight back, so a gust
@@ -1093,6 +1101,13 @@ end-of-pass findings report.
 
 The main-quest dungeons are being rebuilt one by one to the Classic sites' construction rules (audit
 `~/temp/ff-game/classic_pass/audit.md`). The Ice Cavern is the pilot (CS-L190..CS-L199).
+- **Classic playtest rules (2026-12-12, CS-L330..CS-L332, rules 44, 45, 47).** No NPC past a main-quest dungeon's
+  entryway: every non-chest NPC on those maps is a boss, a robot, a mermaid, a creature (the keep's bats), a
+  `sprite: none` thing, a mechanism statue, a story actor or a person in the entry room
+  (`tests/data/dungeonNpcs.test.ts`, its `ALLOW` list and `ENTRY_ROOMS`; a new NPC needs a row); Cardia Deep's warrens
+  hold nobody. No boss's post-fight scene or line names the next place to go (the town clues do). The canoe floats
+  only on the world map (`fieldRulesVehicles.canoeAllowedOn`; a fixture standing in for the world says `canoe: true`,
+  test-dock; `tests/systems/canoeWorldOnly.test.ts`). Previews `?mute=1&scenario=cfb_ice_shelf | cfb_marsh_canoe`.
 - **`layouts/classic/classic_floor.py` `ClassicFloor(SiteFloor)`.** It applies the site rules (a wall top over a 2-row
   face, posed and answering props, edges in code) but never pads: `write_classic` refuses a top deficit, so the script
   keeps its top floor on row 3 or lower and grows down or right. It requires the map's own `chance` (0-255, FF1's from
@@ -1111,8 +1126,11 @@ The main-quest dungeons are being rebuilt one by one to the Classic sites' const
 - **Ice Cavern art.** Texture set `cs2_tex_cut.py --pack ice` -> `gen/approved/town/ice_textures` (place type
   `ice_cave`). Props `gen/ice_art_cut.py` (`--add ~/temp/ff-game/r4/ice-cavern/pack`, `--check`, `--selftest`) ->
   `gen/approved/town/ice_props` (cells `ice_<piece>_<r>_<c>`; a `-fix<n>` job replaces the pieces it redraws). NPC
-  sheets `ice_cutter_hesk`, `ice_cutter_brannoc` (`field_user.py`). Test: `tests/data/siteTexturesIce.test.ts`.
+  sheets `ice_cutter_hesk` (since CS-L335 Hesk lives on Crescent's quay, `crescent` `ice_cutter`), `ice_cutter_brannoc` (`field_user.py`). Test:
+  `tests/data/siteTexturesIce.test.ts`.
 - **Ice Cavern layout.** B2's thin ice drops into two sealed pockets on B3, each with a stair back up to B2's arrival.
+  The ice shelf is struck by talking to it (`fir_d2_shelf`, a `sprite: none` target on a shelf cell; CS-L330: Hesk is
+  gone, Brannoc in B1's arrival room says where to strike).
   The levistone's plinth swaps to its empty art on `EVIL_EYE_DEFEATED` (patch `fir_d2_plinth`).
   Previews: `?mute=1&scenario=ic_door | ic_b1_hall | ic_b2_shelf | ic_b2_arrival | ic_b3_vault | ic_b3_pocket`.
 - **Classic pass T0 (the shared machinery, CS-L200..CS-L219; plan "Classic pass T0").** Tranche briefs A-E:
@@ -1192,7 +1210,7 @@ The main-quest dungeons are being rebuilt one by one to the Classic sites' const
     (patch `gurgu_b5_altar`) behind her.
   - **The Citadel.** Citadel 2F's teleports are warp pads (`pad`). 1F's throne and arch veil are patches on `ORD_O_THRONE`.
     3F's guardian kneels in a wall's one gap (7-8, 10).
-  - **The Evil Eye** (`ice_b3.py`) blocks a 1-cell mouth (33, 4), with the plinth (35, 3) behind it and the ward patch `fir_d2_ward`.
+  - **The Evil Eye** (`ice_b3.py`) waits in a 1-cell mouth (33, 4), with the plinth (35, 3) behind it and the ward patch `fir_d2_ward`; since CS-L341 it is a step trigger (no NPC), the cell free once `EVIL_EYE_DEFEATED` is set.
   - **Prop packs** (Drive, the user's ChatGPT renders) are cut by `python3 -I assets-src/gen/classic_c_art_cut.py` (`--add PACK`,
     `--check`, `--selftest`; recipe `gen/user_art/classic_c/recipe.yaml`) into `gen/approved/town/{gurgu,citadel,warren}_props`
     (cells `<sheet>_<piece>_r_c`). The prop kinds are in `site_props.d/c.json`.
@@ -1213,8 +1231,13 @@ The main-quest dungeons are being rebuilt one by one to the Classic sites' const
   - **Art.** Prop sheets `gen/approved/town/clsky_props` and `clfiend_props` (cells `clsky_<piece>_<r>_<c>`, `clfiend_...`) are cut by `python3 -I assets-src/gen/cl_e_art_cut.py` (`--pack sky | fiend`, `--check`, `--add PACK DATE`, `--selftest`; recipes `gen/user_art/cl_e/`). A `-fix<n>` render replaces only the pieces it redraws (the painted shadow).
   - **Off / on pairs.** The past's floor-2 wards draw `clfiend_ward_closed` / `_open`.
   - **Warp pads.** The Sky Castle 2F teleports are warp pads (`ClassicFloor.pad`). `arProps.test.ts` leaves out their glows.
+  - **Cloud sea (CS-L352).** The Sky Castle's open sky (1F, 2F, 5F) is void `x` over three parallax depth layers `skycastle_far` / `_mid` / `_near` (factors 0.2 / 0.45 / 0.7; `wind/sky_common.open_sky`; composer `python3 -I assets-src/gen/sky_depth_art.py`, `--check`; render `gen/user_art/sky_depth/`). Test `tests/data/skyCastleDepth.test.ts`; previews `cfb_sky_1f | _2f | _5f`.
   - **Tests and figures.** `readRgbaPng` reads 1-, 2- and 4-bit palette PNGs. The thin travel row is the Temple of Fiends clear tour, 210 against a window of 156-212.
 - **int-classic (the merged pass, CS-L320..CS-L323; plan "int-classic result").** Every main-quest dungeon but `dwarf-hall` (still `CLASSIC_PENDING`) is in `CLASSIC_MAPS`. The S31 grind is 16.0. A prop kind has one pose across the `site_props.d` fragments (`skulls` is `floor`). Sky Castle 1F's beam down to the Mirage is two warp pads. Art-only patches and GT-34's refight stairs behind a single-file boss neck carry `nonLoadBearing` rows. On a loaded machine the mutation suite needs `QUEST_MUTATE_JOB_TIMEOUT_S=3600`: job G#4, cavern-earth-b3's `ert_d_seal`, took 1,447 s.
+- **Classic playtest fix, group story (CS-L340..CS-L349; plan "Classic playtest fix (2026-12-12)").**
+  - **Cutscene fights.** An NPC `cutscene` may name `fight: <npc id>`: when the cutscene ends, that NPC's scripted encounter starts (`FieldNpcActions`; test `tests/scenes/exploration/cutsceneFight.test.ts`). The Western Keep's false king uses it (crown -> Astos at once); the false king and Astos wear their own sheet `false_king`.
+  - **Waterfall guardian.** `waterfall-cave` (4, 8): a boss-flagged step fight `WAT_O_FALLS_GUARD` (3 dragon zombies + 2 king mummies) in the one-cell passage to the robot's vault. Test `tests/balance/w_wat_o.test.ts`.
+  - **Crystal exits.** `ClassicFloor.exit_pad(x, y, flag, piece=...)` (`sites/site_holes.exit_pad`): a patch `<map>_exit_pad` on the flag, a `warp` transition per cell to the map's `exit`, gated by `requiredFlag`, and a glow. Placed by the four crystal altars (cavern-earth-b5, gurgu-b5, sea-shrine-b5, sky-castle-5f). Test `tests/data/crystalExits.test.ts`.
 
 ### Town themes (AR-W2)
 
@@ -1253,6 +1276,7 @@ Cutscenes are scripts in `assets/data/cutscenes.yaml`, played by `CutsceneManage
 - Steps: `dialog` (`text`), `fade_out` / `fade_in` / `wait` (`duration` ms), `set_flag` (`flag`), `heal_party`, `warp` (`map` plus a named `entrance` or `x`/`y`, optional `facing`; put it behind a fade) and `backdrop` (`image`: a staged background id, or `null` to clear; optional `dim` in (0, 1], e.g. the opening's first page at 0.35).
 - `CutsceneRegistry` drops (with `console.error`) a script with an unknown step type, a `warp` without a map and place, or a `dim` outside (0, 1].
 - A host without the `warp` or `backdrop` dep logs `console.error` and the cutscene goes on.
+- Staging steps (CS-L351, `src/systems/cutsceneStage.ts`; field host `src/scenes/exploration/FieldActors.ts`): `actor` (`npc`, `sprite`, `x`, `y`, `facing?`: a cutscene-only figure from a field sheet), `npc_walk` (`npc`, `path` of 4-adjacent cells, `stepMs?` 300, `shake?: {ms, px?}` at every footstep; an actor or a map NPC), `actor_remove` (`npc`), `shake` (`duration`, `px?`) and `patch_view` (`patch`, `hidden`: hold a patch overlay out of view whatever its flag; `BakedMapRenderer.heldPatches`). All of it is released when the cutscene ends. Where things end up afterwards must be the flags' (`showIf` / `hideIf`, a patch's flag), so that a save loads them in place. First use: the giant of the tunnel (`ert_giant_feast`) walks to his niche; preview `?mute=1&scenario=cfb_giant_feast` (`cfb_giant_asleep` after it). Test `tests/systems/cutsceneStage.test.ts`.
 
 ### Input Hold-offs
 
@@ -1297,6 +1321,9 @@ Cutscenes are scripts in `assets/data/cutscenes.yaml`, played by `CutsceneManage
   world map, no Mode 7. Per-dungeon door art is a later ChatGPT pack (`~/temp/ff-game/pt3_packs/doors/`, with side
   doors). Tests: `tests/core/schemaValidationRooms.test.ts`, `tests/scenes/exploration/fieldRooms.test.ts` (the mask on
   every view cell of every built room, doorways), `tests/data/rooms.test.ts` (every table row in its compiled map).
+  A stair cut into a room's wall has its transition row just outside the rects: `FieldRooms` reads the rooms through
+  `roomState.withExits` (CS-L350), which adds every transition cell 4-adjacent to a room to that room, so the stair is never
+  masked from inside (`tests/data/roomStairs.test.ts`).
   Previews: `?mute=1&scenario=pt3_temple_room` (`_key`, `_inside`), `pt3_castle_treasury` (`_key`),
   `pt3_marsh_b3_room` (`_key`), `pt3_elfheim_vault_key`, `pt3_keep_niches_key`, `pt3_dwarf_strongroom_key`,
   `pt3_sea_shrine_b2_room`, `pt3_marsh_b2_room`, `pt3_sky_castle_room`, `pt3_past_temple_room` (each + `_inside`).

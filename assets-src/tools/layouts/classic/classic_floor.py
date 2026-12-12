@@ -73,6 +73,10 @@ class ClassicFloor(SiteFloor):
         """A teleport pad (rule 43): site_holes.warp_pad with this floor's pack (effect warp, an idle glow)."""
         return HOLES.warp_pad(self, x, y, to_map, to_entrance, self.art, piece=piece, **kw)
 
+    def exit_pad(self, x: int, y: int, flag: str, piece: str = "exit_pad", **kw) -> None:
+        """A crystal's quick exit (CS-L344, rule 46): site_holes.exit_pad with this floor's pack, out to its `exit`."""
+        HOLES.exit_pad(self, x, y, flag, self.art, piece=piece, **kw)
+
     def stairs_down(self, x: int, y: int, to_map: str, to_entrance: str, piece: str = "stair_down") -> None:
         """A 2x2 stairway cut down into the floor at (x, y), its steps going down northward: the south row is walked
         onto from the south and leads down, the north row is the solid stairwell (rule 39)."""

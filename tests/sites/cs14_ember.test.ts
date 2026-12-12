@@ -27,8 +27,15 @@ describe('site cs14', () => {
   });
 
   it('RED: with the canoe allowed the lava is paddled and sluice A gates nothing', () => {
+    // CS-L330: off the world map only a `canoe: true` stand-in floats the canoe, so the RED case opts the maps in
     const canoe = { ...base, forbid: new Set(['CS14_SLUICE_A']),
-      maps: new Map([...base.maps].map(([id, m]) => [id, { ...m, noCanoe: undefined }])) };
+      maps: new Map([...base.maps].map(([id, m]) => [id, { ...m, noCanoe: undefined, canoe: true as const }])) };
     expect(stillReached(canoe, DEEP).length).toBeGreaterThan(0);
+  });
+
+  it('CS-L330: without noCanoe the site still refuses the canoe (only the world map floats it): sluice A gates', () => {
+    const plain = { ...base, forbid: new Set(['CS14_SLUICE_A']),
+      maps: new Map([...base.maps].map(([id, m]) => [id, { ...m, noCanoe: undefined }])) };
+    expect(stillReached(plain, DEEP)).toEqual([]);
   });
 });

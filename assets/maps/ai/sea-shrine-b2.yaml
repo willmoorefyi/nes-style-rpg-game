@@ -88,16 +88,6 @@ npcs:
   chestItem: cabin
   chestFlag: CHEST_WAT_D_B2_REFECTORY
   dialog: [You found a Cabin!]
-- id: wat_d_brother
-  sprite: mage
-  tint: '#6f9aa6'
-  x: 13
-  y: 26
-  dialog:
-  - condition: WATER_CRYSTAL_LIT
-    text: [The brother has closed his book., '"The garden is drying at the edges. I had forgotten the colour of the kale in the light."']
-  - text: [A drowned brother of the shrine reads at the chapter table. The pages do not turn; the water turns them., '"The garth was our garden. The king said the sea would tend it, and it has, better than
-        we did."', '"Go up if you want counsel. The sea folk above are kinder than we were."']
 transitions:
 - {x: 3, y: 4, targetMap: sea-shrine-b1, targetEntrance: down}
 - {x: 4, y: 4, targetMap: sea-shrine-b1, targetEntrance: down}

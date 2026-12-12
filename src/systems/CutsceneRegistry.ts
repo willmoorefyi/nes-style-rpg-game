@@ -1,5 +1,6 @@
 import { CUTSCENE_STEP_TYPES, cutsceneVehicle, cutsceneWarp, type CutsceneScript, type CutsceneStep } from './CutsceneManager.js';
 import type { AssetLoader } from '../core/AssetLoader.js';
+import { stageProblem } from './cutsceneStage.js';
 
 /** A backdrop brightness multiplier in (0, 1] (U16). */
 function validDim(dim: unknown): boolean {
@@ -24,6 +25,8 @@ export function scriptProblem(steps: readonly CutsceneStep[]): string | null {
     if (step.type === 'end_game' && step.text !== undefined && typeof step.text !== 'string') {
       return `step ${i} is an end_game whose text is not a string`;
     }
+    const staged = stageProblem(step);
+    if (staged) return `step ${i}: ${staged}`;
     if (step.dim !== undefined && !validDim(step.dim)) return `step ${i} has dim ${String(step.dim)}, not a number in (0, 1]`;
   }
   return null;

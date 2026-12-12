@@ -6,8 +6,8 @@
 #   channel splitting the spray hall, crossed by one footbridge; tide pools in the drip gallery; the automaton's
 #   workbench and a worn statue whose plinth shows its twin.
 # Topology: one floor, no stairs: entry ramp -> curtain hall (west) -> stair-cut -> drip gallery (east) -> cleft ->
-#   spray hall (west, over the footbridge) -> passage -> the vault (the automaton). Seven chests in wall nooks beside
-#   the way. No boss.
+#   spray hall (west, over the footbridge) -> passage (its wardens' fight, CS-L343) -> the vault (the automaton). Seven
+#   chests in wall nooks beside the way. No boss.
 # legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: waterfall-cave
 name: Waterfall Cave
@@ -39,11 +39,11 @@ ground: |
   WWWWFFFF--------------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWW-----++++++++++++-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWW-----++++++++++++-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWW--WW-++++++++++++-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWW--WW--------------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWWWW
-  WWWW--FFFFFWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWW
-  WWWW--FFFFFWWWFFFFFFFFFFFFFFFFFFFFFF-FFFFFFFFFFFFFFWWWWW
+  WWWW-WWW-++++++++++++-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWW-WWW--------------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWWWW
+  WWWW-FFFFFFWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWW
+  WWWW-FFFFFFWWWFFFFFFFFFFFFFFFFFFFFFF-FFFFFFFFFFFFFFWWWWW
   WWWW-------FFF----------------≈≈-------------------WWWWW
   WWWW-------FFF----------------≈≈-------------------WWWWW
   WWWW--------------------------≈≈-------------------WWWWW
@@ -412,6 +412,14 @@ inspect:
 - x: 9
   y: 5
   text: *id001
+scriptedEncounters:
+- x: 4
+  y: 8
+  enemyIds: [dragon_zombie, dragon_zombie, dragon_zombie, king_mummy, king_mummy]
+  flag: WAT_O_FALLS_GUARD
+  isBoss: true
+  message: 'The spray in the passage thickens and goes cold. Out of it climb the vault''s old wardens: the bones of three drakes the sky folk
+    bound to this door, and two gold-masked kings wrapped for the grave.'
 ambient:
 - {kind: flame, prop: wall_torch, x: 24, y: 9}
 rooms:

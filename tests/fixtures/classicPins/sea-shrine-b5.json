@@ -79,6 +79,17 @@
     10
    ],
    "reason": "CS-L288: the king now bars the only way into the throne room (single file, rule 37), and a chest behind a standing boss cannot be talked to from an entrance (map_checks); the Diamond Shield stands at the head of the court's west gallery instead (the throne room keeps the throne, the crystal's socket and the pearls)"
+  },
+  "patch:sea-shrine-b5_exit_pad": {
+   "to": [
+    19,
+    4
+   ],
+   "reason": "CS-L344: the crystal exit pad, a new patch on WATER_CRYSTAL_LIT beside the altar"
+  },
+  "exit:overworld/wat_onrac": {
+   "to": true,
+   "reason": "CS-L344: the exit pad's warp transition, closed until the crystal is lit, leads to the dungeon's world entrance"
   }
  }
 }

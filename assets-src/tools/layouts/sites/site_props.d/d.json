@@ -258,6 +258,7 @@
   "ssh_fallen_column": "lying",
   "ssh_kelp_wall": "standing",
   "ssh_sea_globe": "standing",
+  "ssh_exit_pad": "floor",
   "ssh_barnacle_barrel": "standing",
   "ssh_copyist_desk": "standing",
   "ssh_drowned_bones": "lying",

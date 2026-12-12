@@ -55,6 +55,17 @@
     25
    ],
    "reason": "CS-L264 (tranche C): new patch, the crystal's altar lights (its lit art) on FIRE_CRYSTAL_LIT"
+  },
+  "patch:gurgu-b5_exit_pad": {
+   "to": [
+    16,
+    26
+   ],
+   "reason": "CS-L344: the crystal exit pad, a new patch on FIRE_CRYSTAL_LIT beside the altar"
+  },
+  "exit:overworld/fir_volcano": {
+   "to": true,
+   "reason": "CS-L344: the exit pad's warp transition, closed until the crystal is lit, leads to the dungeon's world entrance"
   }
  }
 }

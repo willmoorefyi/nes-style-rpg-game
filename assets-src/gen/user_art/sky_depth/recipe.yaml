@@ -1,0 +1,15 @@
+# Classic playtest fix (CS-L352): the Sky Castle's cloud sea. The user's ChatGPT render through the Drive
+# pipeline (~/temp/ff-game/tools/gdrive_jobs.py; pack ~/temp/ff-game/classic_fix/art/packs/cfb-sky-clouds/),
+# self-approved. Cut and composed by gen/sky_depth_art.py into assets/sprites/depth/skycastle_*.png.
+date: '2026-12-12'
+tool: chatgpt (Drive pipeline)
+key:
+- 255
+- 0
+- 255
+sheets:
+- job: cfb-sky-clouds
+  file: cfb-sky-clouds.png
+  layout: cfb-sky-clouds.layout.json
+  render: cfb-sky-clouds-32366a786556.png
+  sha256: 7b77af7afeb2f02315910b316651442e4f84d4faf942717d723385327cc51133

@@ -60,7 +60,7 @@ def build() -> Floor:
         chest("b1_east", "diamond_helm", "a Diamond Helm", 31, 7),
         chest("b1_drying", "hi_potion", "a Hi-Potion", 34, 22),                      # S1-4e
         mermaid("elder", 16, 11, [
-            "Elder Maraleth: You climbed past the brothers and their garden. Then you have come for the king.",
+            "Elder Maraleth: You climbed past the drowned garden. Then you have come for the king.",
             "He is not cruel. He is sure. When the storm came he chose to sink us all rather than lose one of us, "
             "and the sea folk have lived in his choice ever since.",
             "He wears the sky folk's tablet on his breast. It was given to this shrine to keep, not to him."], [

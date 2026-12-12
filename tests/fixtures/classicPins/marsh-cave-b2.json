@@ -63,5 +63,10 @@
    46
   ]
  },
- "moved": {}
+ "moved": {
+  "npc:elf_d_drowned_scout": {
+   "to": null,
+   "reason": "CS-L330 (classic playtest 2026-12-12, rule 44): no people past a dungeon's entryway; removed"
+  }
+ }
 }

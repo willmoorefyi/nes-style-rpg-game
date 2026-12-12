@@ -1920,6 +1920,193 @@ Branch `classic-e` (from `classic-t0`). Brief `~/temp/ff-game/classic_pass/tranc
     - E: fiends, sky, past.
 - Left open: `dwarf-hall` is still `CLASSIC_PENDING`.
 
+#### Classic playtest fix (2026-12-12)
+
+The user's feedback on `int-classic` (61ee49b6), split over four fix branches (`cfb-rules`, `cfb-story`, `cfb-art`,
+`cfb-world`); the quality checklist's rules 44-50 are its lessons.
+
+##### Group rules (branch `cfb-rules`, CS-L330..CS-L339)
+
+| Id | Decision | Area |
+|----|----------|------|
+| CS-L330 | Rule 44, no NPCs past a dungeon's entryway. Audited every main-quest dungeon map (the Temple of Fiends, Marsh Cave, the Western Keep, the Cavern of Earth, Gurgu, the Ice Cavern, the Waterfall, the Sea Shrine, the Mirage, the Sky Castle, the Temple of the Past, the Citadel, Cardia Deep's warrens). Removed: Marsh B2's drowned scout and B3's escort knight, Earth B3's crypt ghost and B4's frozen herald, Ice B2's Hesk, Sea Shrine B2's drowned brother, B3's priest echo and B4's librarian, Sky Castle 3F's archivist. Kept, each with its kind in `tests/data/dungeonNpcs.test.ts`: the bosses, the robots and the mermaids (the user's exceptions), the keep's bats (creatures), the `sprite: none` things (the bier, the Mirage console, the levistone niche), the stone statues that work mechanisms (the Citadel's steward, the Past temple's two acolytes), the story actors (the captive princess, the false king, the time keeper, the earth crystal's shade), and three people in entry rooms (the fenwarden on the Marsh Cave's south bank, the prospector in the Earth mouth hall, Brannoc before the Ice Cavern's mouth). Cardia Deep's warrens hold nobody. | NPCs |
+| CS-L331 | Rule 45, no next-step pointers after a boss. Cut from the post-fight scenes: Astos's "A crystal eye... The witch Matoya, in her cave north of Cornelia, lost one. Her stolen sight may be what this is." (`elf_astos_unmasked`, the only Astos line changed); the Marsh crown's "The keep on the northern arm waits for one."; the Vampire's "Somewhere in the range west of Melmond, they say, a giant blocks the only road. Giants eat stones."; the earth crystal's "The sages by the crescent lake will feel it."; the Evil Eye's "Somewhere south, under the sand of the desert, an old hull is waiting for exactly this."; the Citadel guardian's "Far to the east, out over the isles, something vast answers with a roar."; the Drowned Sovereign's "Someone on the land might." (the tablet). And the fenwarden's post-fight "The crown you carry was never the marsh's to keep. Take it north to the keep on the arm." Each next step is still told before its boss by a townsperson: Elfheim's eye -> Matoya line and Matoya's stolen eye, Elfheim's marsh hint (and the bier's carving), Melmond's giant hint, Crescent's old scholar (the ship's stern in the sand), Cardia's citadel hint (Bahamut asks for the seal first), Melmond's doctor's pupil (the lost tablet). Only Crescent had no town line: Melmond's wayfarer now says, before the crystal, that the sages of Crescent Lake watch all four crystals, over the sea to the south-east. Left as they are: Garland's (the princess asks to be taken home, FF1's own), Bikke's (where his ship is moored) and the Sea Shrine elder's post-crystal "Take the tablet to someone who can read it" (no place named). | Text |
+| CS-L332 | Rule 47, no canoe on dungeon water. First the check: the non-world maps with River / Lake cells and no `noCanoe` were the caravan camp, Gaia, Earth B2, Ice B1 / B3, Marsh B1-B3 (1,223 cells of black water on B1), the Past temple 3, Sea Shrine B1-B5 and the Waterfall; the verifier with the canoe refused on every map but the world passed (a)-(h), and the site solver passed. Then the rule: `fieldRulesVehicles.canoeAllowedOn(map)`, the canoe only on `overworld` (or a fixture with `canoe: true`, the dev map test-dock), read by `fieldRules.cellReader`, so the game, the verifier and the solver share it; P3-11's "a boat would cross it" line is never shown off the world map. `noCanoe` stays on the site maps. Test `tests/systems/canoeWorldOnly.test.ts` (every launch on every compiled map but the world refused, every launch on the world taken). | Rules |
+| CS-L333 | The Ice Cavern without Hesk: the shelf itself is the talk-only target (`fir_d2_shelf`, `sprite: none` on its west cell (20, 9), `hideIf: FIR_D2_SHELF`) that plays `fir_d2_shelf`, now without Hesk ("Two hand-widths from the floor the grey ice turns white. You set your blade there and swing."). Brannoc, in B1's arrival room, gives the clue (a stair behind a shelf on the floor below, where to strike). quest.yaml S16's walk names `ice-cavern-b2:cutscene:fir_d2_shelf`. | Ice Cavern |
+| CS-L334 | Coordination: the story agent owns the Astos rework and the Ice Cavern's B3 niche (`fir_d2_stone`). `dungeonNpcs.test.ts` lists `western-keep-2f:false_king`, `:astos` and `ice-cavern-b3:fir_d2_stone` as they stand at int-classic; the integrator updates those rows to the story branch's NPCs. | Merge |
+| CS-L335 | Hesk keeps his user-approved sheet (`ice_cutter_hesk`, CS-L194; `ptNpcArt.test.ts` wants every new sheet placed): out of the Ice Cavern, he is a retired cutter on Crescent's lakeside quay (`crescent` `ice_cutter` (33, 45), `fire/town_crescent_people.py`). His lines are town talk (Brannoc still goes down; old grey ice rings when nothing is behind it), so the shelf clue is also heard in a town, before the dungeon. | Ice Cavern |
+
+Gates (branch `cfb-rules`, 2026-12-12): `npm run build` OK. `npm run test:fast` with 2 workers: 662 files, 18,594 tests passed (4 skipped); the fast-tier guard flagged two files on a loaded machine (`siteTexturesCs2Rebuild` 114 s, `questLate` 97.9 s, neither touched here; both were under 90 s in the run before). The touched tests pass. `quest -- --strict` OK: (c) 837,918 states, (f) Crescent 10630 / 78670, Gaia 120431 / 290990 (was 120378: the cells of the removed NPCs are walkable now). `sites`: 28 sites, 0 failing. `travel`: 80 rows, 80 in window. `grind-fit --check`: OK. `--check-determinism` OK on the 14 changed maps (cavern-earth-b3, -b4, ice-cavern-b1, -b2, marsh-cave-b1..b3, melmond, crescent, sea-shrine-b1..b4, sky-castle-3f), and re-running their layouts leaves `assets-src/maps` as committed. Browser walk on port 5221 (screenshots `~/temp/ff-game/classic_fix/rules/`), with no page errors: the Ice B2 shelf opens and the hall behind it is walked (`cfb_ice_shelf`); the canoe is refused on Marsh B1's black water (`cfb_marsh_canoe`); Hesk on Crescent's green (`cfb_crescent_hesk`); the emptied Marsh B2 / B3, Sea Shrine B2 / B4 and Sky Castle 3F. Not run (the integrator's): `--mutate`, `--from-reset`, `test:full`.
+
+##### Group world (branch `cfb-world`, CS-L360..CS-L369)
+
+The Citadel's walk in.
+
+Branch `cfb-world` from `int-classic` (61ee49b6). The user's item: "Castle of Ordeals: you shouldn't be able to park
+the airship directly in front and walk there. The original had a decent walk to get to the castle."
+
+| Id | Decision |
+|----|----------|
+| CS-L360 | **The Citadel is the sixth NW2 hike.** `ff1-travel.yaml` has no world leg to it, so it takes the hike model: `ord_citadel: walking` in `world-anchors.yaml`'s `hike:` and `Hike("ord_citadel", "ord_s_citadel_airship")` in `world_specs/ordeal.py`. `hikes.py` turns the heath's grass within the floor K 25 (+ jitter) into forest (217 cells), so the airship cannot land at the gate ("The airship can't land here."). The NW2-T meadow stamp below the gate (`world_ordeal_nw._citadel`, `MEADOW_R`) is gone. |
+| CS-L361 | **The meadow** is at the walk's far end on the heath's west edge: `ord_meadow` moved from (122, 45) to (110, 53) (`MEADOW`, given in world cells and turned back into the pre-scale offset), the landing `ord_s_citadel_airship` and the land spot `ord_s_citadel` at (110, 52). `hikes`: d 26 / 28 (floor / walk, walking), E 1.09; FF1-like, as Onrac's 26 / 30. Door, anchor, spot names and the airship-only rule are unchanged. |
+| CS-L362 | **The Roc's Eyrie (cs17) moved beside the meadow.** Its old door (113, 37) was 11 steps (foot+canoe) from the gate, and its landing must lie within `AIR_STEPS` 12 of its door, so no landing could be 25 from the gate. Now: icon (107, 49) on the spine's west arm (two taiga cells under its top row stamped rock, `EYRIE_ROCK`, kept out of the zones as the Stormspire's rock is), door (108, 50), arrival (108, 51), its boulder (109, 50) carries the look cell, landing `ord_s_eyrie_airship` = the Citadel's (110, 52). The site's maps, chests, boss and clues are unchanged; `sites` OK, cs17 OK. |
+| CS-L363 | Land +6 cells (33,119; the moved meadow keep round the new `ord_meadow` site cell), ocean -6; every other `world.py` line unchanged. Taiga share 44.2 %. |
+| CS-L364 | Tests: `northHikes.test.ts` lists the sixth site and pins the Citadel's walk at 25-35 steps with the Eyrie on its meadow; `ord_o_world.test.ts`: no grass within 8 steps of the gate (was: a landing there), a wooded heath (grass, forest or taiga), the heath boulders on grass or forest. Debug scenario `w_cfb_citadel_air` (airship over the gate); `w_s18_start`'s note. |
+
+Gates: `world.py` every line OK (`hikes` ord_citadel d 26 / 28); the world compile (11 min, under the lock);
+`--check-determinism --changed --base int-classic overworld` deterministic (28 chunks changed, 47 painted); `mode7_atlas.py
+--check-determinism` OK; `git diff --exit-code assets assets-src/maps` clean after re-running `world.py`; `npm run
+build` OK; `quest -- --strict` OK (932,570 states; (g) s* 1.005, (h) 12 rows WRAP OK; dragon_zombie L26.3 in
+[24, 27]); `travel` 80 / 80 in window; `grind-fit --check` OK (no re-fit); `sites` 28 / 0 failing. Browser walk (port
+5224, installed Chrome, `&mute=1`, `~/temp/ff-game/classic_fix/world/`): over the gate and over the heath the airship
+cannot land; landed on the meadow, walked 29 steps into citadel-1f; the Eyrie door from its arrival into
+ord-roc-eyrie-b1. Preview `preview_citadel_hike.png`. Pre-existing, not this branch: `worldgen/selftest.py`'s
+`case_scale` fails on "act-1 spots" (the Classic sites' a1 spots) on `int-classic` too.
+
+##### Group art (branch `cfb-art`, CS-L350..CS-L359)
+Branch `cfb-art` (from `int-classic`, 61ee49b6). The playtest's three art items: the black bar over a stair-up, the
+giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review images: `~/temp/ff-game/classic_fix/art/`
+(`stairs/`, `giant/`, `sky/`).
+
+| Id | Decision | Source |
+|----|----------|--------|
+| CS-L350 | **Stairs in a room's wall (the black bar).** Root cause: a stair cut into a room's back wall (`stairs_up` in the wall's 2-row face) has its walkable foot row, the transition cells, one row outside the room's rects. Inside the room, `roomState.shownCells` lit the rects and the back wall above them, and its back-wall scan stopped at that walkable row, so the bottom half of the stair was under the black mask. The fix is at runtime, in one place: `FieldRooms.setMap` takes `roomState.withExits(rooms, transitions)`, which adds every transition cell 4-adjacent to a room (and the exits joined to those cells) to that room. The hero standing on the stair also counts as inside, so the roof never pops over him. No source, pin, compiler or save change. A scan of every compiled map found six cases: `cavern-earth-b2` annex, `cornelia-castle-2f` guard_room, `ice-cavern-b3` landing_room, `past-temple-2` cross_east, `sea-shrine-b5` south_vestibule and west_vestibule. All six are fixed. Test `tests/data/roomStairs.test.ts` (it fails before the fix): every stair is found, `withExits` takes it, and from inside the room no cell of the stair's art is masked. `fieldRooms.test.ts`'s leak test uses the live rooms. Previews `cfb_stair_earth_annex`, `_castle_guard`, `_ice_landing`, `_past_cross`, `_shrine_south`, `_shrine_west`. | Item 1 |
+| CS-L351 | **The giant walks off to sleep.** New cutscene staging steps (`src/systems/cutsceneStage.ts`, pure; validated by `CutsceneRegistry.scriptProblem`; field host `src/scenes/exploration/FieldActors.ts`): `actor` (a cutscene-only figure from a field sheet), `npc_walk` (an actor or map NPC walks a path of adjacent cells with its walk frames, `stepMs`, an optional `shake {ms, px}` at each footstep), `actor_remove`, `shake {duration, px}` and `patch_view {patch, hidden}` (holds a patch overlay out of view whatever its flag: `BakedMapRenderer.heldPatches`). Everything is released when the cutscene ends. `NPC.stepTo(x, y, frames)` is the walk step. While a cutscene runs, the field frame updates the actors, camera and tilemap (`ExplorationScene.step`). `ert_giant_feast` now runs: the ruby, then `patch_view ert_giant_sleeps hidden`, then `set_flag TITAN_FED` (the lying giant's art goes, as before), then the actor `giant` stands at the throat (15, 10), a heavy shake, a walk left and up to the niche (13, 6) at 560 ms a step with a 260 ms / 6 px shake per step, then the actor goes and the curled sleeper patch shows, then the closing line. His end place is the flag's, as before: patches `ert_giant_moved` / `ert_giant_sleeps` and the talk-only `ert_giant_asleep` on TITAN_FED. So a save loads him in the niche, with no new flag and no save change. The tunnel's gate cells are unchanged (quest --strict OK). | Item 2 |
+| CS-L352 | **The Sky Castle's cloud sea.** `wind/sky_common.write_sky` turns every open-sky `~` cell into void `x` (`open_sky()`) and gives the source a whole-map `depth` with three layers: `skycastle_far` 0.2 (opaque: the castle's own `clt_sky_tech_water` texture hazed, clouds at half size), `skycastle_mid` 0.45 (cloud banks) and `skycastle_near` 0.7 (wisps and puffs). Maps 1F, 2F and 5F change; 3F and 4F have no sky. depth_bake clears the void and draws the ragged lip and the face under north rims on the deck edges. That is the compiler's existing behaviour, with no closure change. Walkable cells, props, the 1F and 2F warp pads and the stairs are unchanged (classicPins pass), and no entrance, transition, NPC, chest or inspect cell is on the void. Composer `gen/sky_depth_art.py` (`--check`, `--add JOBDIR LAYOUT`), with the user's ChatGPT render `cfb-sky-clouds` (6 pieces, recipe `gen/user_art/sky_depth/`). Test `tests/data/skyCastleDepth.test.ts`. Previews `cfb_sky_1f`, `_2f`, `_5f`. | Item 3 |
+| CS-L353 | **No drift.** The layers move only with the camera (parallax). A time drift would need a field in `art.depth` that `depth_bake` / `build_hooks` copy, which is a compiler-closure change and would recompile the world under its lock, so it was left out. | Judgement |
+| CS-L354 | **The giant's sheet.** A new field sheet `giant` (the user's ChatGPT render through Drive, job `cfb-giant-walk`; `gen/field_user.py`, band `tall`, every stand 92 px; 1x `Look` in `characters.py`). sprite_lint does not read field sheets (it needs an idle / ready cell), so the sprite-reviewer agent judged the sheet from its strips. It sent back the down stand (1 px off the feet row) and the side step_right (a posture snap). The fix job `cfb-giant-walk-fix1` redrew the step. The stand's 1 px slip was the importer's: its selective outline inked one px under the soles, so the soles were placed a row high. The new recipe key `trim_below: true` (`field_user.py`, off by default; every other sheet re-imports byte for byte) drops importer px under the render's own lowest row. The first draft was never committed, so it was replaced rather than retired. The sleeping pose stays the approved 2x1 `erc` prop of tranche B. | Art |
+
+##### Group story (branch `cfb-story`, CS-L340..CS-L349)
+
+- **CS-L340 Astos without a second talk.** An NPC cutscene may name `fight: <npc id>` (`NPCCutscene.fight`, schema in
+  `schemaValidation.ts`): when the cutscene ends, `FieldNpcActions` starts that NPC's scripted encounter (unless its
+  flag is set). The keep's crown cutscene `elf_o_crown_taken` has `fight: astos`, so the crown goes straight into the
+  Astos battle. The `astos` NPC stays on the cell (the verifier's no-skip proof and Return to Field after a defeat
+  read it). Both wear the new field sheet `false_king` (a dark-elf lord in stolen royal robes; the user's ChatGPT
+  render, `field_user.py`); the `king` sheet with the purple tint is no longer used here. Test
+  `tests/scenes/exploration/cutsceneFight.test.ts` (with the RED case: no `fight`, no battle).
+- **CS-L341 the Evil Eye as a tile attack.** `ice_b3.py`: the `fir_d2_stone` NPC is gone; the encounter at the mouth
+  (33, 4) has no `npc`, so a step starts it (`fieldRules.dueEncounter`), and the cell is free once `EVIL_EYE_DEFEATED`
+  is set. The spikes still melt (ward patch). An inspect on the ward cell (33, 3) describes the stalks. S16's
+  `nonLoadBearing` row for the NPC is removed from quest.yaml (so `--mutate` was run). Pins moved with reasons.
+- **CS-L342 no next-step line after Astos.** `elf_astos_unmasked` ends on the crystal eye ("Whoever it was stolen from
+  must be blind without it."); the Matoya line is gone. `herbChainHints.test.ts` asserts no Matoya pointer.
+- **CS-L343 the Waterfall guardian.** `waterfall-cave`: the passage to the robot's vault is one cell wide (x 4,
+  y 6-10), and a step on (4, 8) starts `WAT_O_FALLS_GUARD` (`isBoss`, no Run): 3 dragon zombies + 2 king mummies
+  (FF1 enemies). Measured over 400 seeds (UPGRADED_PARTY, kit w_s21, fighter policy): L25 win 88.5 %, L27 95.8 %
+  (a hero falls in 65 %, 59 % HP left), L29 98.5 %, L32 99.5 %. Bounds in `tests/balance/w_wat_o.test.ts`.
+- **CS-L344 crystal exits.** `site_holes.exit_pad` / `ClassicFloor.exit_pad`: a patch `<map>_exit_pad` on the crystal
+  flag drawing a pad (cavern-earth-b5 `ward_circle` 2x2, sky-castle-5f `warp_pad`, gurgu-b5 and sea-shrine-b5 their
+  own pad art), a `warp` transition per cell to the map's `exit` with `requiredFlag`, and a glow on the flag. The
+  verifier sees the transitions closed until the flag is set, so the no-skip proofs hold. Test
+  `tests/data/crystalExits.test.ts` (patch, gated warp, glow, unreachable with the boss cell shut).
+  The pad art is two new single-piece Drive jobs (self-approved): `cl-c-gurgu-props3` (`gurgu_exit_pad`, a sun-wheel
+  disc) and `cld-shrine-pad` (`ssh_exit_pad`, a shell-mosaic ring), recorded into the existing recipes; each pad
+  cell answers a look line while the flag is set (rule L27's cue).
+- **CS-L345 S21's walk.** quest.yaml S21: `walk` first wins `WAT_O_FALLS_GUARD` (not in `grants`: a local-prefix
+  flag is no milestone, `questFlags.test.ts`).
+- **CS-L346 nonLoadBearing.** S16's row for the Evil Eye NPC is removed. The first `--mutate` run (158 jobs, 6
+  workers, 5508 s) caught every element but the 11 of the four exit pads (each pad's patch forced on, each warp cell's
+  flag removed): a pad only takes the party back out the way it came in, behind the boss, so nothing is skipped. They
+  are `nonLoadBearing` rows on S13 (cavern-earth-b5: the patch at (25, 7) and its 4 cells), S15 (gurgu-b5 (16, 26)),
+  S24 (sea-shrine-b5 (19, 4)) and S28 (sky-castle-5f (15, 6)).
+  The re-run: `mutations: OK (72 gate rows; 155 elements)`, 158 jobs on 6 workers, wall 5429 s, cache 7dc073e758a5.
+- **Gates (cfb-story).** `npm run build` OK; `travel` 80 rows in window (waterfall cells 949, story 167, clear 179);
+  `sites` 28 sites, 0 failing; `grind-fit --check` OK; `quest --strict` OK (1,056,740 states); `test:fast` 663 files,
+  18,603 tests passed (939 s, 2 workers); `--check-determinism` on the 7 changed maps OK; the layout
+  scripts re-run leave the sources unchanged. Browser walk (port 5222, muted; `~/temp/ff-game/classic_fix/story/walk/`;
+  scenarios `cfb_keep_crown`, `cfb_falls_guard`, `cfb_pad_earth` .. `cfb_pad_sky`, and `ic_b3_vault`): the crown goes
+  into the Astos battle with no second talk; the third step up the passage starts the guardian fight (Run greyed); the
+  step into the eye's mouth starts the Evil Eye fight; each pad shows on its lit floor, answers its look, and the step
+  lands on the dungeon's world entrance.
+
+#### int-classic playtest-fix result (integration batch, 2026-12-12)
+
+- On `int-classic` (61ee49b6, the classic pass's own batch), merged in order: `cfb-world` (eeeeb4dc), `cfb-rules`
+  (7af3cb72), `cfb-art` (83abfdca) and `cfb-story` (37e7ff04). Mainline was still 07ea8b65, so no mainline merge.
+- Conflicts, and how they were resolved:
+  - This plan, `debug-scenarios.yaml` (488 ids, all unique), `AGENTS.md`: the union. The four group blocks sit under
+    one "Classic playtest fix (2026-12-12)" heading in the order rules, world, art, story.
+  - `cutscenes.yaml` `elf_astos_unmasked`: git merged it cleanly. One version, without the Matoya line; the crown
+    cutscene's `fight: astos` (story) is on the compiled `western-keep-2f`; rules' other post-boss cuts kept.
+  - `AGENTS.md`'s keep note: both groups' facts in one sentence (CS-L331 / CS-L340 / CS-L342).
+  - `characters.py`: both new Looks (`giant`, `false_king`). `field_user.py` / `.yaml`, `ptNpcArt.test.ts`, the
+    `classic_c` / `classic_d` recipes and the pin fixtures merged without conflict (unions).
+  - The character atlases: rebuilt after the merge (`build_assets.py characters field_ai`: 129 sheets, both
+    `giant` and `false_king` in), neither side's files used.
+  - `sky-castle-5f` (compiled): recompiled, so it has both the cloud depth layers (art) and the exit pad (story).
+  - `herbChainHints.test.ts`: story's header comment, rules' test (both assert no Matoya / Cornelia line).
+  - `DebugScenarioField.test.ts`: the `cfb_` prefix once; the comment merged.
+  - `dungeonNpcs.test.ts`: the `ice-cavern-b3:fir_d2_stone` row is gone (story removed the NPC, CS-L341: the Evil
+    Eye is a step fight); the keep rows stay (`false_king` story, `astos` boss, both on the `false_king` sheet).
+  - `quest.yaml`: git's union. S16 walks `fir_d2_shelf` (rules), its Evil Eye NPC row is gone (story); S21 walks the
+    guardian fight first; the 11 pad rows are in.
+- Merge fixes (CS-L370..CS-L372):
+  - **CS-L370, the shelf's hideIf.** The first `--mutate` (159 jobs, 2,794 s, stored c502f06acfb7) left one of 156
+    elements uncaught: `ice-cavern-b2` npc `fir_d2_shelf` hideIf removed (cfb-rules' talk-only shelf). Kept, it
+    blocks one cell of the opened two-wide shelf ((20, 7)-(21, 9)) and the way to the stair stays open. It is now an
+    S16 `nonLoadBearing` row; the S16 patch row's reason no longer names Hesk.
+  - **CS-L371, MAX_STATES 3,000,000 -> 4,000,000.** The first `--from-reset` failed: LIMIT on the S30 entry, and the
+    SOFTLOCK / STRANDED lines that follow from a cut-off graph. `--stage S30 --only c` on each branch: cfb-world and
+    cfb-art 2,573,568 states, cfb-rules 2,295,360, cfb-story and the merge over the cap. The cause is cfb-story's
+    Waterfall guardian. Its local flag `WAT_O_FALLS_GUARD` is not a grant (no milestone may carry a local prefix), so
+    it stays open at every later stage's entry. With the cap raised the whole search is 3,443,040 states, 7.1 GB
+    resident, 349 s, and every state reaches @S30. The cap is a resource guard, raised as NW-5 raised it. A run
+    that outgrows 4 M states would come near the 8 GB heap. `questMutatePool.test.ts` reads the constant; AGENTS.md
+    gives the new figure. (Renaming the flag to a milestone, granted by S21, would shrink the search instead: a
+    story follow-up if the user wants it.)
+  - **CS-L372, `cfb_keep_crown`** starts at (14, 8), one step below the false king. At (14, 9) it was two cells away,
+    and the first confirm did nothing.
+- Gates:
+  - **world.py.** Every line OK, land 33,119, `hikes` ord_citadel d 26 / 28, `sites` OK. Re-running all 117 layout
+    scripts: 0 failures, `assets-src/maps` unchanged.
+  - **Maps.**
+    - All 253 non-world maps compiled (1,066 s); only `sky-castle-5f` changed (above).
+    - The world compiled under its lock (539 s), unchanged byte for byte.
+    - `build_map.py --check-determinism --changed --base 61ee49b6 overworld`: deterministic (28 chunks changed, 47
+      painted, 156 s). `mode7_atlas.py --check-determinism overworld`: deterministic.
+    - `--check-determinism` on the 23 changed dungeon and town maps: deterministic (160 s).
+    - `git diff --exit-code assets assets-src/maps`: clean.
+  - **Build.** `npm run build`: OK.
+  - **Fast tier** (2 workers): 668 files, 18,715 passed and 4 skipped, in 839-881 s. The guard flagged one file each
+    time: `siteTexturesCs2Rebuild.test.ts`, 112.7 / 114.4 s.
+    - A run with the default workers took 415 s. Two `BestiaryScene` tests timed out at 5 s there (they pass alone,
+      in 20 s), and 8 files went over 90 s.
+  - **The fast-tier timing finding.** Neither file is really over the budget. Alone, on a quiet machine:
+    - `siteTexturesCs2Rebuild` 74 s (`cs2_tex_cut.py --pack cs2 --check`, one single-threaded python process, 74.6 s
+      wall, 0.5 GB);
+    - `questLate` 55 s (collect 53 s).
+    - In `test:full` (2 workers) the rebuild took 73.5 s and the guard did not trip.
+    - The 113 s runs are contention: in the fast tier it runs beside the cs3 / cs4 rebuild suites.
+    - So nothing was moved to `HEAVY_TESTS`. The file sits at 82 % of the budget alone, and in a loaded fast-tier
+      run it goes over.
+  - **Verifier.**
+    - `quest -- --strict --mutate --jobs 6` (`QUEST_MUTATE_JOB_TIMEOUT_S=3600`): OK. 72 gate rows and 156
+      elements; (c) 950,128 states; (f) Crescent 10630 / 78670, Gaia 117610 / 290990; (g) s* 1.005; (h) 12 rows WRAP
+      OK. 159 jobs on 6 workers, wall 3,202 s, a cache miss, stored as 1455c65998fd.
+    - `quest -- --strict --only c --from-reset`: OK. 195 reset states (32 stage entries, 3 NW2 v4 saves, 160
+      mid-stage samples), 8,287,614 states searched, 1,178 s. The S30 entry took 3,483,756 states.
+  - **Full suite.** `npm run test:full` (2 workers): 670 files, 18,748 passed and 6 skipped, 840 s, exit 0. It was a
+    cache hit on 1455c65998fd (audit 247 s).
+  - **Other checks.**
+    - `travel`: 80 rows, 80 in window.
+    - `sites`: 28 sites, 0 failing.
+    - `grind-fit --check`: OK.
+    - The touched suites (`dungeonNpcs`, `herbChainHints`, `DebugScenarioField`, `ptNpcArt`, `classicPins`, the
+      ceilings, `cutsceneFight`, `roomStairs`, `skyCastleDepth`, `crystalExits`, `canoeWorldOnly`, `northHikes`,
+      `ord_o_world`, `assetCoverage`): 1,422 tests passed.
+  - **Browser re-walk** (port 5225, installed Chrome, `&mute=1`, `~/temp/ff-game/classic_fix/int/`), 0 page errors:
+    - Astos: one confirm, then 12 cutscene pages, and the battle starts.
+    - The Ice Cavern's mouth step starts the Evil Eye fight.
+    - The third step up the Waterfall passage starts the guardian fight.
+    - Earth B5's pad answers its look, and its step lands at the cave mouth on the world map.
+    - Earth B2's annex stair is drawn whole from inside the room.
+    - The giant stands, walks to his niche and sleeps (TITAN_FED).
+    - Sky Castle 2F: the deck moves two cells against slower clouds.
+    - Over the Citadel's gate the airship cannot land; over the meadow it lands (walking at (110, 53)).
+    - Marsh B1 holds only its chests and the fenwarden at the entry. B2 is empty.
+    - The canoe is refused on Marsh B1's black water.
+
 #### int-r4 result (integration batch, 2026-12-11)
 
 - Cut from `mainline` at c105c22c (hw-p1, the battle weapon overlay), then merged in order: `int-fix1210` (165d7bd1,

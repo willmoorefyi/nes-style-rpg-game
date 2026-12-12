@@ -120,8 +120,8 @@ export interface MapDataSiteFields extends MapDataTideFields {   // CS-6: M11's 
   gusts?: MapGust[];
   cracks?: MapCrack[];
   refusals?: MapRefusal[];
-  /** CS-L70: the canoe never launches here (every site map: its lava, sand and water are gates, not rivers). */
-  noCanoe?: true;
+  noCanoe?: true;   // CS-L70: the canoe never launches here (every site map: lava, sand and water are gates)
+  canoe?: true;     // CS-L330: a world-map stand-in (test-dock) takes the canoe; no other map but overworld does
 }
 
 /** The site fields of `MapNPC` (CS-0: M1's gold chests). */

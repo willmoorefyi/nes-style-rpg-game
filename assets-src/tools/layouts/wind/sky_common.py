@@ -77,8 +77,27 @@ class Floor(ClassicFloor):
 
     def write_sky(self, header: str, entrances: dict, *, table: list, chance: int = CHANCE, extra: dict | None = None,
                   backdrop: str = BACKDROP, roots: list | None = None):
+        extra = {**(extra or {}), **self.open_sky()}
         return self.write_classic(header + "\n" + NOTE, entrances, chance=chance, table=table, backdrop=backdrop,
                                   roots=roots, extra=extra)
+
+
+    def open_sky(self) -> dict:
+        """CS-L352 (classic playtest 2026-12-12): the open sky is a parallax cloudscape. Every sky cell `~` becomes a
+        depth void `x` (impassable, as the sky was; never canoe water) over the depth layers SKY_LAYERS (the far
+        blue with its distant clouds, then two cloud banks nearer, each moving with a larger share of the map's
+        motion: tools/depth_bake.py, src/rendering/DepthLayers.ts). Returns the floor's `depth` entry, or {}."""
+        cells = [(x, y) for y in range(self.g.h) for x in range(self.g.w) if self.g[x, y] == SKY]
+        if not cells:
+            return {}
+        for x, y in cells:
+            self.g.set(x, y, "x")
+        return {"depth": {"rects": [[0, 0, self.g.w - 1, self.g.h - 1]], "layers": [dict(L) for L in SKY_LAYERS]}}
+
+
+# CS-L352: the Sky Castle's cloudscape, far to near (gen/sky_depth_art.py composes them)
+SKY_LAYERS = ({"image": "skycastle_far", "factor": 0.2}, {"image": "skycastle_mid", "factor": 0.45},
+              {"image": "skycastle_near", "factor": 0.7})
 
 
 def chest(cid: str, item: str, label: str, x: int, y: int) -> dict:

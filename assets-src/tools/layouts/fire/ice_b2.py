@@ -7,8 +7,9 @@ Thin ice (a thin-ice prop over the sheet ice, CS-L192) does not hold: whoever st
 water and is washed into a sealed pocket of B3 below (west of x 22 the west pocket, east of it the east one), whose
 stair climbs back up to this floor's arrival (CS-L191). The direct necks are thin; the safe ones are far round, at
 opposite ends (the south ridge's west, the north ridge's east; pass S1-4c). The north band ends at the ice shelf, a
-slab of old grey ice in the wall with the hidden stair hall behind it: talking to Hesk the ice-cutter plays
-`fir_d2_shelf`, which sets FIR_D2_SHELF, and the patch `fir_d2_shelf` turns the shelf's cells into a carved passage for
+slab of old grey ice in the wall with the hidden stair hall behind it: striking the shelf (its talk-only target
+`fir_d2_shelf`; CS-L330: Hesk the ice-cutter is gone, Brannoc on B1 gives the clue) plays `fir_d2_shelf`, which sets
+FIR_D2_SHELF, and the patch `fir_d2_shelf` turns the shelf's cells into a carved passage for
 good. Five chests: three in the field's blind spurs, one in the stair hall, one in the arrival room.
 """
 from __future__ import annotations
@@ -18,10 +19,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ice_b1 import NOTE  # noqa: E402
-from ice_common import SHELF, Floor, chest, place, talk  # noqa: E402
+from ice_common import SHELF, Floor, chest, place  # noqa: E402
 
 W, H = 44, 40
 SHELF_CELLS = [(x, y) for y in (7, 8, 9) for x in (20, 21)]     # the ice shelf: the wall between the hall and the band
+SHELF_AT = (20, 9)                       # CS-L330: the shelf's talk-only target (its west face cell)
 NECK_CRACKS = [(x, y) for x0 in (5, 20) for x in (x0, x0 + 1) for y in (14, 15, 16)]      # the north ridge's thin necks
 NECK_CRACKS += [(x, y) for x0 in (10, 22) for x in (x0, x0 + 1) for y in (21, 22, 23)]    # the south ridge's
 LOOSE_CRACKS = [(9, 26), (13, 24), (15, 19), (29, 19), (33, 12), (27, 11), (12, 27)]
@@ -67,13 +69,12 @@ def build() -> Floor:
         chest("b2_south", "hi_potion", "a Hi-Potion", 2, 26),
         chest("b2_hall", "ice_brand", "an Ice Brand", 17, 5),
         chest("b2_arrival", "potion", "a Potion", 13, 33),          # pass S1 (S1-4c): FF1's size, more chests
-        {"id": "fir_d2_hesk", "sprite": "ice_cutter_hesk", "x": 23, "y": 10,
-         "cutscene": {"id": "fir_d2_shelf", "onceFlag": SHELF}, "dialog": talk(
-             (SHELF, ["Hesk: There's your stair, and good riddance to the secret. Go carefully. The eye below has "
-                      "never once blinked in my lifetime."]),
-             (None, ["An old man in a coat of white furs sits on an upturned bucket, an ice pick across his knees.",
-                     "Hesk: Knock on that shelf and hear it ring. Hollow as a drum. My guild sealed our stair behind "
-                     "it when the eye moved in, and I'm the last who knows where to strike."]))},
+        # CS-L330 (classic playtest 2026-12-12, rule 44): Hesk the ice-cutter no longer sits here. The shelf itself
+        # answers (a talk-only target on its west cell, gone once it breaks); Brannoc in B1's arrival room tells
+        # where to strike.
+        {"id": "fir_d2_shelf", "sprite": "none", "x": SHELF_AT[0], "y": SHELF_AT[1], "hideIf": SHELF,
+         "cutscene": {"id": "fir_d2_shelf", "onceFlag": SHELF},
+         "dialog": ["A shelf of old grey ice, smoother than the rest. When you knock, it rings hollow."]},
     ]
     return f
 
@@ -84,7 +85,7 @@ def main() -> None:
     f.prop("icicles", 17, 8, 1, 2, on_wall=True)
     f.prop("icicles", 27, 8, 1, 2, on_wall=True)
     f.prop("pick_rack", 26, 31, 1, 2, on_wall=True)
-    for x in (20, 21):
+    for x in (20, 21):                   # CS-L330: (20, 9) is also the shelf's talk target, which wins until it breaks
         f.inspect.append({"x": x, "y": 9, "text": [
             {"condition": SHELF, "text": ["The broken shelf's edges are sharp and clean, cut by a skilled hand."]},
             {"text": ["A shelf of old grey ice, smoother than the rest. When you knock, it rings hollow."]}]})

@@ -406,18 +406,6 @@ npcs:
   chestItem: light_axe
   chestFlag: CHEST_WAT_D_B4_CARREL_AXE
   dialog: [You found a Light Axe!]
-- id: wat_d_librarian
-  sprite: old_man
-  tint: '#8fb0b8'
-  x: 11
-  y: 29
-  dialog:
-  - condition: WATER_CRYSTAL_LIT
-    text: [The librarian has let go of the chart., '"Find a scholar who loves dead tongues. The sky folk''s words were never meant to stay under
-        water."']
-  - text: ['A drowned librarian sits at the map table, his finger on a chart of a city that is not there any more.', '"The sky folk sent a tablet
-        of their tongue down to us, long ago, so the sea could speak with the air. We were to copy it. We never finished."', '"The king carried
-        it down to his throne. A scholar on the land could finish what we began, if the tablet ever saw the sun."']
 transitions:
 - {x: 39, y: 3, targetMap: sea-shrine-b3, targetEntrance: down}
 - {x: 40, y: 3, targetMap: sea-shrine-b3, targetEntrance: down}

@@ -410,16 +410,6 @@ npcs:
   chestItem: phoenix_down
   chestFlag: CHEST_WND_D2_INSTRUMENT_B
   dialog: [You found a Phoenix Down!]
-- id: wnd_d2_archivist
-  sprite: old_man
-  tint: '#c9a45a'
-  x: 24
-  y: 19
-  dialog:
-  - condition: WIND_CRYSTAL_LIT
-    text: ['Archivist: The vane on the spire is turning. I had stopped recording the wind. I shall have to begin again.']
-  - text: [A brass figure in a scholar's gown dusts a shelf that has no dust on it., 'Archivist: The charts are in order. The stars have not moved.
-        Only the wind is wrong, and the steward upstairs will not let me write it down.']
 - id: wnd_ancient_archive
   sprite: robot_ancient
   x: 30

@@ -223,6 +223,7 @@ export function validateMapData(data: unknown): MapData {
       assertString(`MapData.npcs[${i}].cutscene.id`, c.id);
       assertString(`MapData.npcs[${i}].cutscene.onceFlag`, c.onceFlag);
       if (c.requiredFlag !== undefined) assertString(`MapData.npcs[${i}].cutscene.requiredFlag`, c.requiredFlag);
+      if (c.fight !== undefined) assertString(`MapData.npcs[${i}].cutscene.fight`, c.fight);
     }
     // pass CG-2: a guarded chest (monster-in-a-box) — a non-empty enemy list, only on a chest
     if (n.guard !== undefined) {

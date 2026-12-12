@@ -115,6 +115,21 @@
     2
    ],
    "reason": "CS-L260 (tranche C): new patch, the frozen stalks over the eye's gate melt on EVIL_EYE_DEFEATED"
+  },
+  "npc:fir_d2_stone": {
+   "to": null,
+   "reason": "classic playtest fix CS-L341: the eye is a tile monster attack, no NPC to talk to"
+  },
+  "encounter:fir_d2_stone": {
+   "to": null,
+   "reason": "CS-L341: the encounter is a step trigger now, keyed by its flag"
+  },
+  "encounter:EVIL_EYE_DEFEATED": {
+   "to": [
+    33,
+    4
+   ],
+   "reason": "CS-L341: the same cell, a step trigger"
   }
  }
 }

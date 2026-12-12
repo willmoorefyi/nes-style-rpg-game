@@ -318,17 +318,6 @@ npcs:
   chestItem: cap
   chestFlag: CHEST_ELF_D_B2_SUMP
   dialog: [You found a Cap!]
-- id: elf_d_drowned_scout
-  sprite: old_man
-  tint: '#9fb8c8'
-  x: 21
-  y: 27
-  dialog:
-  - condition: MARSH_GUARD_DEFEATED
-    text: [The pale elf is gone. A ring of dry stone shows where he sat.]
-  - text: ['A pale elf sits by the pool, wet to the skin, though no water drips from him.', '"We came down for the king''s crown when the marsh
-        took his escort. Three things came up out of the water below and we did not go back up."', '"The east stair from the bog above leads to
-        a ledge that will not hold you. That is the fast way down. It is not a way back."']
 transitions:
 - {x: 4, y: 7, targetMap: marsh-cave-b1, targetEntrance: down}
 - {x: 5, y: 7, targetMap: marsh-cave-b1, targetEntrance: down}

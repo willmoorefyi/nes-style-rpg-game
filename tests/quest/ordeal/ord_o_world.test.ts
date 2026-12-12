@@ -121,18 +121,22 @@ describe('ORDEAL on the NW world (NW-R)', () => {
     }
   });
 
-  it('a grass landing within 8 steps of the Citadel and of every islet; the meadow below the gate is grass', () => {
+  it('a grass landing within 8 steps of every islet; the Citadel a hike, no grass within 8 steps of its gate', () => {
     const taken = new Set([...nw.transitions, ...nw.npcs].map((t) => key(t.x, t.y)));
-    for (const e of ['ord_citadel', ...ISLES]) {
+    for (const e of ISLES) {
       const near = [...bfs(E[e])].filter(([k, d]) => {
         const [x, y] = k.split(',').map(Number);
         return d <= 8 && g[y][x] === '.' && !taken.has(k);
       });
       expect(near.length, e).toBeGreaterThan(0);
     }
-    const [cx, cy] = E.ord_citadel;
-    const [, my] = E.ord_meadow;
-    for (let y = cy; y <= my; y++) expect(g[y][cx], `meadow (${cx}, ${y})`).toBe('.');
+    // CS-L360 (playtest 2026-12-12): the stamped meadow below the gate is gone; the airship lands a hike away
+    // (tests/data/northHikes.test.ts: no landing within K 25 on foot+canoe, the meadow within U)
+    const nearGate = [...bfs(E.ord_citadel)].filter(([k, d]) => {
+      const [x, y] = k.split(',').map(Number);
+      return d <= 8 && g[y][x] === '.' && !taken.has(k);
+    });
+    expect(nearGate, 'grass by the Citadel\'s gate').toEqual([]);
     for (const s of ['ord_s_citadel_airship', 'ord_s_bahamut_airship', 'ord_s_north_airship', 'ord_s_east_airship',
       'ord_s_stack_airship', 'ord_s_west_airship']) {
       const [x, y] = nw.spots[s].at;
@@ -140,13 +144,14 @@ describe('ORDEAL on the NW world (NW-R)', () => {
     }
   });
 
-  it('the crescent has a cold north rim (snow and rock) and a heath of grass round the gate', () => {
+  it('the crescent has a cold north rim (snow and rock) and a wooded heath round the gate', () => {
     const arc = cellsOf(bfs(E.ord_citadel, land));
     const [cx, cy] = E.ord_citadel;
     const north = arc.filter(([, y]) => y < cy - 10).map(([x, y]) => g[y][x]);
     const heath = arc.filter(([x, y]) => Math.max(Math.abs(x - cx), Math.abs(y - cy)) <= 8).map(([x, y]) => g[y][x]);
     expect(north.filter((c) => c === 'n' || c === 'm').length / north.length).toBeGreaterThan(0.4);
-    expect(heath.filter((c) => c === '.' || c === 'f').length / heath.length).toBeGreaterThan(0.5);
+    // CS-L360: since the Citadel is a hike its heath is wooded (the hike pass's forest, taiga where it is cold)
+    expect(heath.filter((c) => c === '.' || c === 'f' || c === 't').length / heath.length).toBeGreaterThan(0.5);
   });
 
   it('the icons: the Citadel over its door on the crag between two pillars, the cave mouth, the hermit\'s hut', () => {
@@ -169,7 +174,7 @@ describe('ORDEAL on the NW world (NW-R)', () => {
     const boulders = nw.objects.filter((o) => o.parts?.[0]?.[0] === 'boulder' && inRaster('ordeal', o.x, o.y)
       && !String(o.name ?? '').startsWith('cs'));   // CS-5: the site doors' stones (cs17_door_east, cs18_door_west) aside
     expect(boulders).toHaveLength(3);
-    for (const b of boulders) expect(g[b.y][b.x], key(b.x, b.y)).toBe('.');
+    for (const b of boulders) expect(['.', 'f'], key(b.x, b.y)).toContain(g[b.y][b.x]);   // CS-L360: the hike's forest
   });
 
   it('the hermit\'s slate is the one inspect cell of ORDEAL, next to a cell walked from his islet', () => {

@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import type { MapData } from '../../../src/types/index.js';
-import { npcOutcome, type FieldState } from '../../../src/systems/fieldRules.js';
+import { dueEncounter, type FieldState } from '../../../src/systems/fieldRules.js';
 import { loadQuestWorld } from '../../../src/progression/questData.js';
 import { closure, createQuestContext } from '../../../src/progression/questProofs.js';
 import { runCoreProofs } from '../../../src/progression/questReport.js';
@@ -74,16 +74,24 @@ describe('FIR-D2: the Ice Cavern floors', () => {
     expect(reaches(distances(b2, at(b2, 'arrival'), SHELF, pits), down)).toBe(true);
     const patch = b2.patches!.find((p) => p.id === 'fir_d2_shelf')!;
     expect(patch.flag).toBe('FIR_D2_SHELF');
-    // Hesk is talkable on the safe way, and his cutscene is the one that sets the flag
-    const hesk = b2.npcs.find((n) => n.id === 'fir_d2_hesk')!;
-    expect(distances(b2, at(b2, 'arrival'), new Set(), pits).has(key(hesk.x, hesk.y))).toBe(true);
-    expect(hesk.cutscene).toEqual({ id: 'fir_d2_shelf', onceFlag: 'FIR_D2_SHELF' });
+    // CS-L330: Hesk is gone; the shelf itself (a talk-only target on a shelf cell, faced from the north band on the
+    // safe way) plays the cutscene that sets the flag, and is gone once it breaks. No person stands on B2.
+    const shelf = b2.npcs.find((n) => n.id === 'fir_d2_shelf')!;
+    expect(shelf.sprite).toBe('none');
+    expect(shelf.hideIf).toBe('FIR_D2_SHELF');
+    expect(patch.cells.some(([x, y]) => x === shelf.x && y === shelf.y)).toBe(true);
+    expect(distances(b2, at(b2, 'arrival'), new Set(), pits).has(key(shelf.x, shelf.y + 1))).toBe(true);
+    expect(shelf.cutscene).toEqual({ id: 'fir_d2_shelf', onceFlag: 'FIR_D2_SHELF' });
+    expect(b2.npcs.filter((n) => !n.chestItem && n.sprite !== 'none')).toEqual([]);
     const sets = cutscenes.filter((c) => c.steps.some((s) => s.type === 'set_flag' && s.flag === 'FIR_D2_SHELF'));
     expect(sets.map((c) => c.id)).toEqual(['fir_d2_shelf']);
     // the shelf's inspect cells (their lines change on FIR_D2_SHELF) sit on the shelf, faced from the north band
     const shelfLooks = (b2.inspect ?? []).filter((c) => JSON.stringify(c.text).includes('FIR_D2_SHELF'));
     expect(shelfLooks.length).toBe(2);
     for (const c of shelfLooks) expect(patch.cells.some(([x, y]) => x === c.x && y === c.y)).toBe(true);
+    // Brannoc, in B1's arrival room, tells where to strike
+    const brannoc = b1.npcs.find((n) => n.id === 'fir_d2_cutter')!;
+    expect(JSON.stringify(brannoc.dialog)).toMatch(/where the grey turns white/);
     expect(deadEnds(b2)).toBeGreaterThanOrEqual(2);
   });
 
@@ -124,11 +132,12 @@ describe('FIR-D2: the Ice Cavern floors', () => {
 });
 
 describe('FIR-D2: the eye and the levistone', () => {
-  it('touching the stone starts the eye, its warden and two rime-seers once; fir_evil_eye_falls alone gives the stone', () => {
-    const stone = b3.npcs.find((n) => n.id === 'fir_d2_stone')!;
-    expect(npcOutcome(stone, state([]), b3.scriptedEncounters ?? []).battle).toBe('EVIL_EYE_DEFEATED');
-    expect(npcOutcome(stone, state(['EVIL_EYE_DEFEATED']), b3.scriptedEncounters ?? []).present).toBe(false);
-    const enc = b3.scriptedEncounters!.find((e) => e.npc === 'fir_d2_stone')!;
+  it('stepping into the gate starts the eye, its warden and two rime-seers once (a tile attack, no NPC; CS-L341); fir_evil_eye_falls alone gives the stone', () => {
+    expect(b3.npcs.some((n) => n.x === 33 && n.y === 4)).toBe(false);            // nothing to talk to in the mouth
+    expect(dueEncounter(b3, { x: 33, y: 4 }, state([]))?.flag).toBe('EVIL_EYE_DEFEATED');
+    expect(dueEncounter(b3, { x: 33, y: 4 }, state(['EVIL_EYE_DEFEATED']))).toBeNull();   // then the cell is free
+    const enc = b3.scriptedEncounters!.find((e) => e.flag === 'EVIL_EYE_DEFEATED')!;
+    expect(enc.npc).toBeUndefined();
     expect(enc.enemyIds).toEqual(['evil_eye', 'ice_gigas', 'dark_wizard', 'dark_wizard']);
     expect([enc.isBoss, enc.postVictoryCutscene]).toEqual([true, 'fir_evil_eye_falls']);
     const gives = cutscenes.filter((c) => c.steps.some((s) => s.type === 'give_item' && s.item === 'levistone'));

@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shrine_common import NOTE, Floor, chest, place, talk  # noqa: E402
+from shrine_common import NOTE, Floor, chest, place  # noqa: E402
 
 W, H = 48, 40
 
@@ -75,12 +75,7 @@ def build() -> Floor:
         chest("b2_infirmary_axe", "light_axe", "a Light Axe", 42, 10),               # pass CG-2 (C13): FF1's Sea Shrine B2
         chest("b2_ossuary_staff", "mage_staff", "a Mage Staff", 12, 38),   # pass CG-2 (C14)
         chest("b2_refectory", "cabin", "a Cabin", 2, 29),
-        {"id": "wat_d_brother", "sprite": "mage", "tint": "#6f9aa6", "x": 13, "y": 26, "dialog": talk(
-            ["A drowned brother of the shrine reads at the chapter table. The pages do not turn; the water turns them.",
-             "\"The garth was our garden. The king said the sea would tend it, and it has, better than we did.\"",
-             "\"Go up if you want counsel. The sea folk above are kinder than we were.\""],
-            ["The brother has closed his book.", "\"The garden is drying at the edges. I had forgotten the colour "
-             "of the kale in the light.\""])},
+        # CS-L330 (classic playtest 2026-12-12, rule 44): the drowned brother is gone; no people past the entryway
     ]
     # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U20, U21, U22, U23): FF1's door rooms, unlocked
     f.room("chapter_house", [(11, 25, 24, 27)], [(17, 24), (18, 24), (22, 28), (23, 28)])

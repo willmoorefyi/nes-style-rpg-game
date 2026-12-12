@@ -51,5 +51,10 @@
    44
   ]
  },
- "moved": {}
+ "moved": {
+  "npc:ert_d_frozen_herald": {
+   "to": null,
+   "reason": "CS-L330 (classic playtest 2026-12-12, rule 44): no people past a dungeon's entryway; removed"
+  }
+ }
 }

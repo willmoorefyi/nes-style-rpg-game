@@ -96,16 +96,6 @@ npcs:
   chestItem: phoenix_down
   chestFlag: CHEST_WAT_D_B3_AISLE_NICHE
   dialog: [You found a Phoenix Down!]
-- id: wat_d_echo
-  sprite: old_man
-  tint: '#9cc4d4'
-  x: 22
-  y: 7
-  dialog:
-  - condition: WATER_CRYSTAL_LIT
-    text: ['The priest is fainter now, and he is smiling.', '"The crystal shines again. Listen: you can hear the tide going out, for the first time in an age."']
-  - text: [A priest in a robe of sea-silk stands by the font. You can see the pillars through him., '"Up is the sea folk''s grotto, the last dry rooms. They will tell you what they know, if you ask gently."',
-      '"Down is where the king went when he gave the water his kingdom. He took the tablet of the sky folk with him. He keeps it still."']
 transitions:
 - {x: 5, y: 7, targetMap: sea-shrine-b2, targetEntrance: down}
 - {x: 6, y: 7, targetMap: sea-shrine-b2, targetEntrance: down}

@@ -249,6 +249,32 @@ sheets:
     - stair_down
     - stair_up
     - windlass
+  cld-shrine-pad:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 1
+      piece: exit_pad
+    date: '2026-12-12'
+    file: cld-shrine-pad-c7c88bc9d1d5.png
+    guide_px_per_native_px: 4.1667
+    job: cld-shrine-pad
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    pack: /Users/wlmmoor/temp/ff-game/classic_fix/story/pads_d
+    sha256: b62ad817dfc0ce0ba473d8b0b0bd97a63d782d10ea516969d5780f9989155d0d
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - exit_pad
   cld-shrine-pairs:
     boxes:
     - box:

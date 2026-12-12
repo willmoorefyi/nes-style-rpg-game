@@ -102,7 +102,8 @@ describe('FIR-D1: Gurgu Volcano (S15)', () => {
       for (const t of targets) if (free.has(t)) expect(plugged.has(t), `${m.id} ${from} -> ${t}`).toBe(true);
     };
     for (const m of FLOORS) {
-      const targets = [...m.transitions.map((t) => `${t.x},${t.y}`), ...Object.values(m.entrances!).map((e) => e.join(','))];
+      // CS-L344: a crystal exit pad's transition opens only on the crystal flag, behind the boss by design
+      const targets = [...m.transitions.filter((t) => !t.requiredFlag).map((t) => `${t.x},${t.y}`), ...Object.values(m.entrances!).map((e) => e.join(','))];
       check(m, 'arrival', targets);
     }
     check(b3, 'forge', b3.transitions.map((t) => `${t.x},${t.y}`));

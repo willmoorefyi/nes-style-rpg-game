@@ -12,7 +12,7 @@ import { Container, Graphics, Sprite, type Texture } from 'pixi.js';
 import type { MapData, RoomDef } from '../../types/index.js';
 import { TILE_SIZE } from '../../core/LayoutConstants.js';
 import { aboveZIndex } from '../../rendering/BakedMapRenderer.js';
-import { roomView, sameRegion, shownCells, type Cell } from './roomState.js';
+import { roomView, sameRegion, shownCells, withExits, type Cell } from './roomState.js';
 
 /** The baked art of the rooms (BakedMapRenderer.roomTextures): roof overlays by room id, door frames by part name. */
 export interface RoomTextures {
@@ -57,7 +57,7 @@ export class FieldRooms {
     this.world = world;
     this.walkable = walkable;
     this.ambient = ambient;
-    this.rooms = map.rooms ?? [];
+    this.rooms = withExits(map.rooms ?? [], map.transitions ?? []);   // CS-L350: stairs in a room's wall
     const scale = map.art ? TILE_SIZE / map.art.tile : 1;
     for (const r of this.rooms) {
       const tex = textures?.roofs[r.id];

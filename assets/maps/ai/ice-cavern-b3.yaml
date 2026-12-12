@@ -94,13 +94,6 @@ npcs:
   chestItem: ice_shield
   chestFlag: CHEST_FIR_D2_B1_POCKET_EAST_SHIELD
   dialog: [You found an Ice Shield!]
-- id: fir_d2_stone
-  sprite: none
-  x: 33
-  y: 4
-  hideIf: EVIL_EYE_DEFEATED
-  dialog: [Frozen stalks thick as wrists close the niche's mouth like lashes over a shut eye., 'Beyond them, on a plinth, a grey stone the size of a fist hangs a finger''s width above the ice, turning slowly,
-      though no air moves.']
 transitions:
 - {x: 4, y: 37, targetMap: ice-cavern-b2, targetEntrance: down}
 - {x: 5, y: 37, targetMap: ice-cavern-b2, targetEntrance: down}
@@ -135,12 +128,11 @@ canSave: false
 scriptedEncounters:
 - x: 33
   y: 4
-  npc: fir_d2_stone
   enemyIds: [evil_eye, ice_gigas, dark_wizard, dark_wizard]
   flag: EVIL_EYE_DEFEATED
   isBoss: true
   postVictoryCutscene: fir_evil_eye_falls
-  message: As you reach between the stalks, they twitch, and the hall groans. Out of the vault's dark roof sinks a great eye ringed with stalks, and the frost giant who keeps it steps out of the wall.
+  message: As you step between the stalks, they twitch, and the hall groans. Out of the vault's dark roof sinks a great eye ringed with stalks, and the frost giant who keeps it steps out of the wall.
 inspect:
 - x: 7
   y: 12
@@ -154,6 +146,12 @@ inspect:
 - x: 7
   y: 24
   text: ['Figures stand inside the ice of the column, arms raised as if to shield their eyes.', Their own eyes are open.]
+- x: 33
+  y: 3
+  text:
+  - condition: EVIL_EYE_DEFEATED
+    text: [Wet stone where the frozen stalks hung. The niche beyond stands open.]
+  - text: [Frozen stalks thick as wrists hang over the niche's mouth like lashes over a shut eye., 'Beyond them, on a plinth, a grey stone the size of a fist turns slowly above the ice, though no air moves.']
 - x: 35
   y: 4
   text: &id001

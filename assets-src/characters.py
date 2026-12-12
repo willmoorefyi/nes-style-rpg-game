@@ -1024,6 +1024,13 @@ ROSTER: dict[str, Look] = {
                        boots=(14, 9, 5), gear="headband", gear_color=(27, 22, 6)),
     "queen": Look(hair=(16, 10, 5), hair_style="long", outfit="dress", cloth=(4, 6, 18), trim=(28, 23, 6),
                   boots=(14, 9, 5), gear="crown", gear_color=(29, 24, 6)),
+    # CS-L351: the tunnel's giant walking off to sleep (a cutscene actor; 2x art gen/approved/giant/field.png)
+    "giant": Look(skin=_skin((7, 6, 7), (10, 9, 10), (13, 12, 12), (17, 15, 15), (20, 18, 17), (24, 21, 19)),
+                  hair=(17, 9, 6), hair_style="long", beard=(17, 9, 6), outfit="tunic", cloth=(18, 10, 7),
+                  trim=(13, 7, 5), pants=(13, 12, 12), boots=(13, 12, 12)),
+    "false_king": Look(skin=_skin((8, 7, 11), (11, 10, 14), (14, 13, 17), (17, 16, 20), (20, 19, 23), (23, 22, 26)),
+                       hair=(4, 3, 6), hair_style="long", outfit="robe", cloth=(14, 4, 7), trim=(26, 20, 6),
+                       boots=(8, 5, 4), gear="crown", gear_color=(27, 21, 6)),   # CS-L340: the keep's dark-elf lord
     "luf_senator": Look(hair=(27, 27, 28), hair_style="short", beard=(28, 28, 29), outfit="robe", cloth=(30, 30, 29),
                         trim=(27, 22, 6), boots=(14, 9, 5)),
     "dragon_guard": Look(skin=_skin((3, 9, 6), (5, 13, 9), (7, 17, 12), (9, 21, 14), (12, 24, 17), (16, 27, 21)),

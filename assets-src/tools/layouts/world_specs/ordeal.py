@@ -17,7 +17,8 @@ from __future__ import annotations
 
 import math
 
-from worldgen.bundle import ClimateHint, Continent, IsleField, RegionSpec, Ridge, SeaDisc, SeaLine, SpotDef
+from worldgen.spec import GEOM_K
+from worldgen.bundle import ClimateHint, Continent, Hike, IsleField, RegionSpec, Ridge, SeaDisc, SeaLine, SpotDef
 
 from .common import sites
 
@@ -37,9 +38,12 @@ ISLETS = {"ord_isle_hermit": (152, 70), "ord_isle_north": (151, 59), "ord_isle_s
           "ord_isle_west": (146, 88), "ord_isle_east": (165, 74)}
 LOOK = ((144, 78), (141, 69), (137, 87))      # look-only islets of Cardia (Q9's default), at fixed cells
 HORSESHOE = (169, 87)                         # the bite out of Bahamut's isle: its bay, open to the east
-MEADOW = (125, 60)                            # the landing meadow below the Citadel's gate
+# CS-L360 (playtest 2026-12-12): the landing meadow is no longer below the Citadel's gate but at the far end of an
+# FF1-like hike (`Hike` below): world cell (110, 53) on the heath's west edge, below the Roc's Eyrie, about 28 steps
+# from the gate; written in world cells (unscaled) and turned back into a pre-scale offset for `sites(extra=...)`
+MEADOW = (110, 53)
 STORM = (156, 49)                             # CS-5 (site 16): the Stormspire's sea stack, alone in the north sea
-EXTRA = {"ord_meadow": (MEADOW[0] - CX, MEADOW[1] - CY), **{e: (x - CX, y - CY) for e, (x, y) in ISLETS.items()}}
+EXTRA = {"ord_meadow": ((MEADOW[0] - CX) / GEOM_K, (MEADOW[1] - CY) / GEOM_K), **{e: (x - CX, y - CY) for e, (x, y) in ISLETS.items()}}
 ISLE_R, ISLE_K = 2.8, 2.0                     # a site islet: radius, wobble (x coast noise)
 HERMIT_R = 3.4                                # the hermit's islet holds his hut
 BAHAMUT_R, BAHAMUT_K = 5.2, 3.0
@@ -82,13 +86,14 @@ def spec() -> RegionSpec:
                  ClimateHint("warm", rel(STORM), 5)],               # CS-5: the stack's meadow (a grass landing)
         sites=sites("ordeal", extra=EXTRA),
         spots=[SpotDef("ord_s_citadel", "ord_meadow", (0, -1), "land"),
-               SpotDef("ord_s_citadel_airship", "ord_meadow", (0, 0), "landing"),
+               SpotDef("ord_s_citadel_airship", "ord_meadow", (0, -1), "landing"),   # CS-L360: the hike's meadow
                SpotDef("ord_s_bahamut_airship", "ord_bahamut", (0, 2), "landing"),
                SpotDef("ord_s_north_airship", "ord_isle_north", (0, 1), "landing"),   # pass CD (plan 3.3)
                SpotDef("ord_s_east_airship", "ord_isle_east", (0, 1), "landing"),
                SpotDef("ord_s_stack_airship", "ord_isle_stack", (0, 1), "landing"),
                SpotDef("ord_s_west_airship", "ord_isle_west", (0, 1), "landing")],
         north=("ord_citadel", "ord_bahamut"),
+        hikes=[Hike("ord_citadel", "ord_s_citadel_airship")],   # CS-L360: FF1's walk in from the meadow (NW2 7)
     )
 
 

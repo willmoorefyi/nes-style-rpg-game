@@ -3680,6 +3680,17 @@ npcs:
   - condition: EARTH_CRYSTAL_LIT
     text: [Father's mending every hull in the boathouse. He says the lake folk will travel again soon.]
   - text: ['Father builds boats, but nobody buys. Where would they sail? The rivers run into the ring and stop.']
+- id: ice_cutter
+  sprite: ice_cutter_hesk
+  x: 33
+  y: 45
+  dialog:
+  - condition: CANOE_GIVEN
+    text: ['Forty winters I cut ice in the frost hollow, me and Brannoc. He still goes down. I sit by warm water now.', 'Ice is honest, friend.
+        Grey is old, white is new, and old ice rings when there''s nothing behind it.']
+  - condition: EARTH_CRYSTAL_LIT
+    text: ['The hollow beside the volcano breathes white mist again. Brannoc will be down there in it, the old fool.']
+  - text: ['My knees gave out in the frost hollow, so I sell lake ice instead. Same work, less dying.']
 - id: old_scholar
   sprite: scholar
   x: 16

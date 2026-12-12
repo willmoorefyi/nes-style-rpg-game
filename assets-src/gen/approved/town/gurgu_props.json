@@ -19,7 +19,7 @@
    "gurgu_basalt_stack_0_1",
    "gurgu_burnt_banner_0_0",
    "gurgu_cult_urn_0_0",
-   ""
+   "gurgu_exit_pad_0_0"
   ],
   [
    "gurgu_altar_cold_1_0",
@@ -228,6 +228,22 @@
    "kind": "standing",
    "method": "majority x4.167; 6 fringe px cleared"
   },
+  "exit_pad": {
+   "at": [
+    11,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props3",
+   "box": 1,
+   "sha256": "6940fd6b6573cd0883ccca14e4b3c16b80e6dbc2e4673c74f09b94bc9dc0d9f1",
+   "kind": "floor",
+   "method": "majority x4.167; 5 fringe px cleared"
+  },
   "forge_hearth": {
    "at": [
     0,
@@ -405,5 +421,5 @@
    "method": "majority x4.167; 12 fringe px cleared"
   }
  },
- "note": "Classic pass tranche C, gurgu: 19 pieces, every one from the user's ChatGPT renders (self-approved, CS-L268)"
+ "note": "Classic pass tranche C, gurgu: 20 pieces, every one from the user's ChatGPT renders (self-approved, CS-L268)"
 }

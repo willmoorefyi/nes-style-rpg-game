@@ -109,6 +109,10 @@
     3
    ],
    "reason": "CS-L287: the brothers' cells start on row 3 (ClassicFloor refuses open row 2), so each cell's chest moved down one cell inside its cell"
+  },
+  "npc:wat_d_brother": {
+   "to": null,
+   "reason": "CS-L330 (classic playtest 2026-12-12, rule 44): no people past a dungeon's entryway; removed"
   }
  }
 }

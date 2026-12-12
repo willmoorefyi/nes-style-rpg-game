@@ -3,6 +3,7 @@ import type { Character } from '../entities/Character.js';
 import type { Inventory } from '../entities/Inventory.js';
 import type { ParkedVehicle, VehicleType } from '../types/index.js';
 import { cantCarryText, receivedText } from './pickupText.js';
+import { STAGE_STEP_TYPES, playStageStep, type StageDeps, type StageStepFields, type StageStepType } from './cutsceneStage.js';
 
 /** Where a `warp` step sends the party: `map` and either a named `entrance` or both `x` and `y` (T2). */
 export interface CutsceneWarp {
@@ -14,9 +15,9 @@ export interface CutsceneWarp {
 }
 
 /** A single step in a cutscene script */
-export interface CutsceneStep {
+export interface CutsceneStep extends StageStepFields {
   type: 'dialog' | 'fade_out' | 'fade_in' | 'wait' | 'set_flag' | 'heal_party' | 'warp' | 'backdrop' | 'music'
-    | QuestStepType;
+    | QuestStepType | StageStepType;   // CS-L351: the staging steps (cutsceneStage.ts)
   /** For music (pass CG-5): the track to play (audio-manifest.json); the field's comes back after the cutscene. */
   track?: string;
   text?: string;       // for dialog
@@ -75,7 +76,7 @@ export function cutsceneVehicle(step: CutsceneStep): ParkedVehicle | null {
 }
 
 /** Dependencies injected into CutsceneManager to avoid PixiJS coupling */
-export interface CutsceneDeps {
+export interface CutsceneDeps extends StageDeps {
   showDialog: (text: string) => Promise<void>;
   fadeOut?: (durationMs: number) => Promise<void>;
   fadeIn?: (durationMs: number) => Promise<void>;
@@ -109,7 +110,8 @@ export const END_GAME_TEXT = 'The End';
 
 /** The step types CutsceneManager plays. */
 export const CUTSCENE_STEP_TYPES: readonly CutsceneStep['type'][] =
-  ['dialog', 'fade_out', 'fade_in', 'wait', 'set_flag', 'heal_party', 'warp', 'backdrop', 'music', ...QUEST_STEP_TYPES];
+  ['dialog', 'fade_out', 'fade_in', 'wait', 'set_flag', 'heal_party', 'warp', 'backdrop', 'music', ...QUEST_STEP_TYPES,
+    ...STAGE_STEP_TYPES];
 
 /**
  * Lightweight cutscene system: executes a sequence of steps.
@@ -135,21 +137,15 @@ export class CutsceneManager {
   private async executeStep(step: CutsceneStep): Promise<void> {
     switch (step.type) {
       case 'dialog':
-        if (step.text) {
-          await this.deps.showDialog(step.text);
-        }
+        if (step.text) await this.deps.showDialog(step.text);
         break;
 
       case 'fade_out':
-        if (this.deps.fadeOut) {
-          await this.deps.fadeOut(step.duration ?? 500);
-        }
+        if (this.deps.fadeOut) await this.deps.fadeOut(step.duration ?? 500);
         break;
 
       case 'fade_in':
-        if (this.deps.fadeIn) {
-          await this.deps.fadeIn(step.duration ?? 500);
-        }
+        if (this.deps.fadeIn) await this.deps.fadeIn(step.duration ?? 500);
         break;
 
       case 'wait':
@@ -204,7 +200,8 @@ export class CutsceneManager {
         break;
 
       default:
-        console.error(`Unknown cutscene step: ${String((step as { type?: unknown }).type)}`);
+        if ((STAGE_STEP_TYPES as readonly string[]).includes(step.type)) await playStageStep(step, this.deps);
+        else console.error(`Unknown cutscene step: ${String((step as { type?: unknown }).type)}`);
     }
   }
 

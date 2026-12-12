@@ -101,6 +101,7 @@ export class NPC {
   private facing: keyof typeof FACE_ROW = 'down';
   private facingBeforeTalk: keyof typeof FACE_ROW | null = null;
   private openedChest = false;
+  private stepFrames = WALK_FRAMES;   // frames a step: WALK_FRAMES, or a cutscene walk's pace (stepTo)
 
   constructor(data: NPCData, texture: Texture, art?: NPCFrames, rng: () => number = Math.random) {
     this.id = data.id;
@@ -172,6 +173,18 @@ export class NPC {
 
   get facingDirection(): 'down' | 'up' | 'left' | 'right' { return this.facing; }
 
+  get moving(): boolean { return this.isMoving; }   // a step under way (a wander or stepTo)
+
+  /** CS-L351: a cutscene steps this NPC to the 4-adjacent (x, y) over `frames` frames; update() animates it. */
+  stepTo(x: number, y: number, frames = WALK_FRAMES): void {
+    const dx = x - this.tileX, dy = y - this.tileY;
+    if (Math.abs(dx) + Math.abs(dy) !== 1) { console.error(`NPC ${this.id}: stepTo ${x},${y} is not one cell away`); return; }
+    this.facing = dx < 0 ? 'left' : dx > 0 ? 'right' : dy < 0 ? 'up' : 'down';
+    [this.moveFromX, this.moveFromY, this.tileX, this.tileY] = [this.tileX, this.tileY, x, y];
+    [this.stepFrames, this.isMoving, this.moveProgress] = [Math.max(1, frames), true, 0];
+    this.showFrame(0);
+  }
+
   /** An `idleAnim` sheet cycles its walk frames in place at walking pace (one step per WALK_FRAMES), as FF1's bats do. */
   private idleFlap(dt: number): void {
     this.idleTime += dt;
@@ -191,12 +204,12 @@ export class NPC {
    */
   update(dt: number, canStepTo: (x: number, y: number) => boolean, hold = false): void {
     if (this.art?.idleAnim && !this.isMoving && !this.talkOnly) this.idleFlap(dt);
-    if (!this.wander) return;
+    if (!this.wander && !this.isMoving) return;
 
     if (this.isMoving) {
       // Animate sprite from old position to new position (~300ms = ~18 frames at 60fps)
       this.moveProgress += dt;
-      const t = Math.min(this.moveProgress / WALK_FRAMES, 1);
+      const t = Math.min(this.moveProgress / this.stepFrames, 1);
       this.sprite.x = (this.moveFromX + (this.tileX - this.moveFromX) * t) * TILE_SIZE;
       this.sprite.y = (this.moveFromY + (this.tileY - this.moveFromY) * t) * TILE_SIZE + this.offsetY;
       this.updateDepth();
@@ -227,12 +240,8 @@ export class NPC {
       this.showFrame(0);
     }
     if (canStepTo(targetX, targetY)) {
-      this.moveFromX = this.tileX;
-      this.moveFromY = this.tileY;
-      this.tileX = targetX;
-      this.tileY = targetY;
-      this.isMoving = true;
-      this.moveProgress = 0;
+      [this.moveFromX, this.moveFromY, this.tileX, this.tileY] = [this.tileX, this.tileY, targetX, targetY];
+      [this.stepFrames, this.isMoving, this.moveProgress] = [WALK_FRAMES, true, 0];
     }
   }
 }

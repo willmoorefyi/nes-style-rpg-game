@@ -28,40 +28,40 @@ materials:
   water:
     from: clt_sky_tech_water
 ground: |
-  ~~~~~~~~~~~~~~~~~WWWWWWWWWWWWWW~~~~WWWWWWWWWWW
-  ~~~~~~~~~~~~~~~~~WWWWWWWWWWWWWW~~~~WFFFFFFFFWW
-  ~~~~~~~~~~~~~~~~~FFFFFFFFFFFFFF~~~~WFFFFFFFFWW
-  ~~~~~~~~~~~~~~~~~FFFFFFFFFFFFFF~~~~F--------WW
-  ~~~~~~~~~~~~~~~~~--------------~~~~F--------WW
-  ~~~---------~~~~~--------------+++++--------WW
-  ~~~---------~~~~~--------------~~~~W--------WW
-  ~~~---------~~~~~--------------~~~~W--------WW
-  ~~~---------~~~~~--------------~~~~W--------WW
-  ~~~---------~~~~~~~~~~~~~~~~~~~~~~~WWWWWWWWWWW
-  ~~~---------~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF
-  ~~~---------~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF
-  ~~~---------~~~~--------~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~+~~~~~~~~--------~~~~~---------~~~~~~~~
-  ~~~~~~~+~~~~~~~~--------~~~~~---------++++~~~~
-  ~~~~~~~+~~~~~~~~--------~~~~~---------~~~~~~~~
-  ~~~~~~~+~~~~~~~~--------+++++---------~~~~~~~~
-  ~~~~~~~+~~~~~~~~--------~~~~~---------~~~~~~~~
-  ~~~~~~~++++~~~~~--------~~~~~---------~~~~~~~~
-  ~~~~~~~+~~~~~~~~~~~~~~~~~~~~~---------~~~~~~~~
-  ~~~~~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~---------~~~~~~~~~~~~~~~~~~~~~~---------~~~
-  ~~~---------~~~~~~~~~~~~~~~~~~~~~~---------~~~
-  ~~~---------~~~~~~~~~~~~~~~~~~~~~~---------~~~
-  ~~~---------++++++++++++++++++++++---------~~~
-  ~~~---------~~~~~~~~~~+~~~~~~~~~~~---------~~~
-  ~~~---------~~~~~~~~~~+~~~~~~~~~~~---------~~~
-  ~~~---------~~~~~~~~~~+~~~~~~~~~~~---------~~~
-  ~~~~~~~~~~~~~~~~~~~~~~+~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  xxxxxxxxxxxxxxxxxWWWWWWWWWWWWWWxxxxWWWWWWWWWWW
+  xxxxxxxxxxxxxxxxxWWWWWWWWWWWWWWxxxxWFFFFFFFFWW
+  xxxxxxxxxxxxxxxxxFFFFFFFFFFFFFFxxxxWFFFFFFFFWW
+  xxxxxxxxxxxxxxxxxFFFFFFFFFFFFFFxxxxF--------WW
+  xxxxxxxxxxxxxxxxx--------------xxxxF--------WW
+  xxx---------xxxxx--------------+++++--------WW
+  xxx---------xxxxx--------------xxxxW--------WW
+  xxx---------xxxxx--------------xxxxW--------WW
+  xxx---------xxxxx--------------xxxxW--------WW
+  xxx---------xxxxxxxxxxxxxxxxxxxxxxxWWWWWWWWWWW
+  xxx---------xxxxxxxxxxxxxxxxxxxxxxxFFFFFFFFFFF
+  xxx---------xxxxxxxxxxxxxxxxxxxxxxxFFFFFFFFFFF
+  xxx---------xxxx--------xxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxx+xxxxxxxx--------xxxxx---------xxxxxxxx
+  xxxxxxx+xxxxxxxx--------xxxxx---------++++xxxx
+  xxxxxxx+xxxxxxxx--------xxxxx---------xxxxxxxx
+  xxxxxxx+xxxxxxxx--------+++++---------xxxxxxxx
+  xxxxxxx+xxxxxxxx--------xxxxx---------xxxxxxxx
+  xxxxxxx++++xxxxx--------xxxxx---------xxxxxxxx
+  xxxxxxx+xxxxxxxxxxxxxxxxxxxxx---------xxxxxxxx
+  xxxxxxx+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxx+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxx+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxx+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  xxx---------xxxxxxxxxxxxxxxxxxxxxx---------xxx
+  xxx---------xxxxxxxxxxxxxxxxxxxxxx---------xxx
+  xxx---------xxxxxxxxxxxxxxxxxxxxxx---------xxx
+  xxx---------++++++++++++++++++++++---------xxx
+  xxx---------xxxxxxxxxx+xxxxxxxxxxx---------xxx
+  xxx---------xxxxxxxxxx+xxxxxxxxxxx---------xxx
+  xxx---------xxxxxxxxxx+xxxxxxxxxxx---------xxx
+  xxxxxxxxxxxxxxxxxxxxxx+xxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 entrances:
   arrival: [8, 26]
   east: [36, 26]
@@ -268,6 +268,13 @@ canSave: true
 exit: {map: overworld, entrance: wnd_mirage}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, ground2: +, rubble: clt_sky_tech_rubble}
+depth:
+  rects:
+  - [0, 0, 45, 33]
+  layers:
+  - {image: skycastle_far, factor: 0.2}
+  - {image: skycastle_mid, factor: 0.45}
+  - {image: skycastle_near, factor: 0.7}
 inspect:
 - x: 11
   y: 10

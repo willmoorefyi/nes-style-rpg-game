@@ -80,7 +80,7 @@ npcs:
     text: ['Ice-cutter Brannoc: The cold has gone out of the deep ice. You did that, didn''t you? The whole cavern sighed an hour ago, like a sleeper turning over.']
   - text: ['Ice-cutter Brannoc: Mind the dark ice on the floor below. Where it is crazed like an old plate, it won''t hold a cat. My brother went through it once and came up in a sealed hole a floor down.
         He climbed the old stair out, white as a ghost.', 'The stair you''ll find is not the end of it. My father hid the last stair behind a shelf of ice on the lower floor, to keep the quarry to ourselves.
-        Old Hesk still sits by it.']
+        Knock and it rings hollow. Strike it two hand-widths from the floor, where the grey turns white.']
 transitions:
 - {x: 19, y: 4, targetMap: ice-cavern-b2, targetEntrance: arrival}
 - {x: 20, y: 4, targetMap: ice-cavern-b2, targetEntrance: arrival}

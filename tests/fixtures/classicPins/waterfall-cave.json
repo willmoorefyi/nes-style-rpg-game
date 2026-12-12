@@ -52,5 +52,13 @@
    44
   ]
  },
- "moved": {}
+ "moved": {
+  "encounter:WAT_O_FALLS_GUARD": {
+   "to": [
+    4,
+    8
+   ],
+   "reason": "classic playtest fix CS-L343: the vault wardens' fixed fight in the passage, now one cell wide"
+  }
+ }
 }

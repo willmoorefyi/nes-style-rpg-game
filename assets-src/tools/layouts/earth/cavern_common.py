@@ -39,17 +39,7 @@ NOTE = ("Concept: a cavern under the grey badlands that the earth's rot drains i
         "boss (the Rime Sovereign, then the altar behind him); one-way climb B2 -> B1.")
 
 
-# B3's crypt ghost and the rod seal's lines (cavern_upper.py)
-GHOST = [
-    {"condition": "EARTH_SEAL_BROKEN", "text": [
-        "The seal is broken. Below it the cold is older than the crypt. Mind the wards on the ring."]},
-    {"condition": "VAMPIRE_DEFEATED", "text": [
-        "The blood-drinker is ash. But the seal at the foot of his charnel stair still holds, and the rot comes "
-        "from below it.",
-        "Only a sage's rod could break that stone. Ask in the west, beyond the range."]},
-    {"text": ["I was a gravedigger here, before the crypt filled with the wrong kind of sleeper.",
-              "He keeps a red stone on his bier, warm as a coal. He sits by it in the notch of his chamber, and "
-              "nobody gets past him to the stair behind."]}]
+# The rod seal's lines (cavern_upper.py). CS-L330 (classic playtest 2026-12-12, rule 44): B3's crypt ghost is gone.
 SEAL_TEXT = [
     {"condition": "item:rod", "text": [
         "The rod hums in your hand. The fused stone of the seal cracks along a hair-thin line."]},

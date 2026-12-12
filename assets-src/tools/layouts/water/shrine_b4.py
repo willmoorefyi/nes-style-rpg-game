@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shrine_common import NOTE, Floor, chest, place, talk  # noqa: E402
+from shrine_common import NOTE, Floor, chest, place  # noqa: E402
 
 W, H = 64, 60
 
@@ -115,14 +115,7 @@ def build() -> Floor:
         chest("b4_stacks", "soft", "a Soft", 18, 58),
         chest("b4_nook_ribbon", "ribbon", "a Ribbon", 14, 28),      # pass CG-2 (C11): FF1's Sea Shrine B4 Ribbon
         chest("b4_carrel_axe", "light_axe", "a Light Axe", 20, 46),   # pass CG-2 (C12): FF1's Sea Shrine B4 Light Axe
-        {"id": "wat_d_librarian", "sprite": "old_man", "tint": "#8fb0b8", "x": 11, "y": 29, "dialog": talk(
-            ["A drowned librarian sits at the map table, his finger on a chart of a city that is not there any more.",
-             "\"The sky folk sent a tablet of their tongue down to us, long ago, so the sea could speak with the "
-             "air. We were to copy it. We never finished.\"",
-             "\"The king carried it down to his throne. A scholar on the land could finish what we began, if the "
-             "tablet ever saw the sun.\""],
-            ["The librarian has let go of the chart.",
-             "\"Find a scholar who loves dead tongues. The sky folk's words were never meant to stay under water.\""])},
+        # CS-L330 (rule 44): the drowned librarian is gone (Melmond's pupil tells of Dr. Unne's lost tablet)
     ]
     return f
 

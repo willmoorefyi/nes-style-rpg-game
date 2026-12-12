@@ -81,6 +81,10 @@
     3
    ],
    "reason": "CS-L287: the closet starts on row 3 (ClassicFloor refuses open row 2), its chest one cell down inside it"
+  },
+  "npc:wat_d_librarian": {
+   "to": null,
+   "reason": "CS-L330 (classic playtest 2026-12-12, rule 44): no people past a dungeon's entryway; removed"
   }
  }
 }

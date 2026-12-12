@@ -222,6 +222,7 @@ npcs:
 transitions:
 - {x: 13, y: 2, targetMap: gurgu-b4, targetEntrance: down}
 - {x: 14, y: 2, targetMap: gurgu-b4, targetEntrance: down}
+- {x: 16, y: 26, targetMap: overworld, targetEntrance: fir_volcano, effect: warp, requiredFlag: FIRE_CRYSTAL_LIT}
 encounterChance: 8
 encounters:
 - groups:
@@ -284,6 +285,11 @@ inspect:
     text: ['The crystal on the altar burns clear and steady, a small sun that gives light without smoke.']
   - text: ['A crystal sits on the altar, dull as a coal gone cold. Something has been drinking its fire.']
 - x: 16
+  y: 26
+  text:
+  - condition: FIRE_CRYSTAL_LIT
+    text: [A ring of light hums on the floor. It would carry you back out to the open air.]
+- x: 16
   y: 19
   text: ['A shallow bowl of bronze at the path''s edge. In it, burnt to black, something that was once a gift.', 'Beyond it the rock closes in,
       and the cleft is dark.']
@@ -338,6 +344,20 @@ patches:
     x: 14
     y: 25
     behind_rows: 0
+- id: gurgu-b5_exit_pad
+  flag: FIRE_CRYSTAL_LIT
+  ground: '-'
+  cells:
+  - [16, 26]
+  terrain: 8
+  objects:
+  - type: deco
+    parts:
+    - [gurgu_exit_pad_0_0]
+    x: 16
+    y: 26
+    block: false
+    behind_rows: 0
 scriptedEncounters:
 - x: 14
   y: 22
@@ -351,6 +371,7 @@ scriptedEncounters:
 ambient:
 - {kind: flame, prop: brazier_tall, x: 11, y: 25}
 - {kind: flame, prop: brazier_tall, x: 18, y: 25}
+- {kind: flame, x: 16, y: 26, ox: 24, oy: 24, style: fire, glow: 30, requiredFlag: FIRE_CRYSTAL_LIT}
 - {kind: flame, prop: fire_idol, x: 17, y: 2}
 - {kind: flame, prop: fire_idol, x: 24, y: 11}
 - {kind: flame, prop: brazier_tall, x: 8, y: 11}

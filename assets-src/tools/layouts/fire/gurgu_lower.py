@@ -210,6 +210,7 @@ for x in (9, 20):
     b5.prop("priestess_statue", x, 12, 1, 2)
 for x, y in [(6, 20), (23, 20), (11, 13)]:
     b5.prop("ash_statue", x, y - 1, 1, 2)          # pilgrims who came to the queen and stayed
+b5.exit_pad(16, 26, WON, style="fire")            # CS-L344 (rule 46): once the crystal burns, a pad out to the volcano
 b5.prop("offering_bowl", 16, 19)
 b5.look(16, 19, "A shallow bowl of bronze at the path's edge. In it, burnt to black, something that was once a gift.",
         "Beyond it the rock closes in, and the cleft is dark.")

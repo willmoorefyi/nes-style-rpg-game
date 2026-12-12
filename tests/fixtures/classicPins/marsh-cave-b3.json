@@ -110,6 +110,10 @@
     3
    ],
    "reason": "classic pass tranche A (CS-L22x): new; the bier's crown is drawn on the bier (marsh pack) and the patch shows it bare once MARSH_GUARD_DEFEATED is set"
+  },
+  "npc:elf_d_last_escort": {
+   "to": null,
+   "reason": "CS-L330 (classic playtest 2026-12-12, rule 44): no people past a dungeon's entryway; removed"
   }
  }
 }

@@ -102,5 +102,9 @@ def outdoor() -> list[dict]:
                    "The earth is whole. Three more lights to go, they say: fire, water and wind."]),
             default=["I came to pray at the earth shrine in the badlands. Its roof has fallen in. Roots have split "
                      "the altar.", "A crystal of earth sleeps somewhere under this land. I would like to see it "
-                     "wake before I die."]), wander=True),
+                     "wake before I die.",
+                     # CS-L331 (classic playtest 2026-12-12, rule 45): the way on to Crescent, told before the crystal
+                     # (the crystal's own scene no longer names the sages)
+                     "When it wakes, the sages of Crescent Lake will know it first. They watch over all four "
+                     "crystals, far over the sea to the south-east."]), wander=True),
     ]

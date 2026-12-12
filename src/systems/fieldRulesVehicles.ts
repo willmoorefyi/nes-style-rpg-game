@@ -52,8 +52,18 @@ export interface CellReader {
   gate(c: Cell): boolean;
   /** The cell holds a transition. */
   transition(c: Cell): boolean;
-  /** CS-L70: the map refuses the canoe (MapData.noCanoe, every site map). */
+  /** CS-L70: the map refuses the canoe (MapData.noCanoe, every site map); since CS-L330 every map but the world. */
   noCanoe?: boolean;
+}
+
+/** CS-L330 (classic playtest 2026-12-12, rule 47): the one map whose River and Lake take the canoe. */
+export const CANOE_WORLD_MAP = 'overworld';
+
+/** CS-L330: whether the canoe may be used on the map: only the world map (or a fixture standing in for it with
+ *  `canoe: true`), and only while it does not say `noCanoe`. Pools, channels and lakes inside a dungeon, town or
+ *  interior are scenery, never canoe water. */
+export function canoeAllowedOn(map: { id: string; noCanoe?: boolean; canoe?: boolean }): boolean {
+  return (map.id === CANOE_WORLD_MAP || map.canoe === true) && map.noCanoe !== true;
 }
 
 /** What a step reads of the party: its mode, held items and the parked vehicles. */

@@ -227,10 +227,10 @@ export interface MapNPC extends MapNPCQuestFields, ClassicNpcFields {
 }
 
 export interface NPCCutscene extends RequiredFlagsField {
-  /** Id in assets/data/cutscenes.yaml. */
-  id: string;
+  id: string; // in assets/data/cutscenes.yaml
   requiredFlag?: string;
   onceFlag: string;
+  fight?: string; // CS-L340: the `scriptedEncounters[].npc` whose fight starts as the cutscene ends (the false king)
 }
 
 /** Whether a map NPC is present for the current story flags. */

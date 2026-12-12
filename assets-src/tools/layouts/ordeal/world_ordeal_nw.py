@@ -6,8 +6,8 @@ names and rosters and the hermit's text (`world_ordeal_data.py`).
 Design note (NW-R ORDEAL). The Citadel is a crescent island arc, its bay open to the south-east toward Cardia. The
 spine runs along the outer side, so the north arm is a cold rim of rock and snow with a tarn and its streams, and
 the broad west arm is a sheltered heath (the `warm` hints) of grass and pine stands: the tableland of the Citadel
-of Trials, whose gate is cut into a crag spur of the spine between two broken pillars, with the landing meadow
-below it. Cardia is an archipelago of about ten islets south-east of the bay: Bahamut's isle, bitten into a
+of Trials, whose gate is cut into a crag spur of the spine between two broken pillars (CS-L360: in forest, the
+landing meadow a hike away on the heath's west edge, below the Roc's Eyrie). Cardia is an archipelago of about ten islets south-east of the bay: Bahamut's isle, bitten into a
 horseshoe whose bay opens east, with its cave mouth in a notch of rock; the hermit's islet with his driftwood hut;
 four more named islets (the north islet the northernmost), each with a cave mouth of its own, and the look-only ones
 between them. Pass CD (docs/CARDIA_PLAN.md 3): every mouth but the hermit's (he has none, ruling R1) is a stair into
@@ -26,7 +26,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import world_ordeal_data as D  # noqa: E402
-from ordeal.world_sites_cs import SPIRE_ROCK  # noqa: E402  (CS-5: the Stormspire's rock, stamped after the zones)
+from ordeal.world_sites_cs import EYRIE_ROCK, SPIRE_ROCK  # noqa: E402  (CS-5 / CS-L360: rock stamped after the zones)
 from overworld_zones import row_rects  # noqa: E402
 from worldgen.geom import components  # noqa: E402
 
@@ -37,7 +37,6 @@ MODES = {"ord_heath": ["walking", "canoe"], "ord_isles": ["walking", "canoe"], "
 COLD = {"taiga": "dark_forest", "snow": "ice_cave"}   # D-NW9, NW2 Q8: the cold terrains' backdrops (staged)
 BOULDERS = ((3, 11), (-5, 6), (-6, 3))        # the heath's boulders: offsets from the Citadel's door
 HUT = (-1, -2)                                # the hermit's 2x2 hut: its offset from his islet's landing
-MEADOW_R = 2.5                                # NW2-T: the Citadel's landing meadow, grass round ord_meadow
 DOOR_ISLES = ("ord_isle_north", "ord_isle_east", "ord_isle_stack", "ord_isle_west")   # pass CD: a mouth on each
 MOUTH_MIN_WALK, MOUTH_LANDING = 12, 8         # pass CD (plan 3.2): an islet keeps a walk and a grass landing
 
@@ -61,9 +60,10 @@ class _Ground:
 
 
 def _citadel(gr: _Ground, meta: dict) -> list[dict]:
-    """The 3x3 icon over the door (bottom centre), its top row and the pillars' tops on the crag; the gate's court
-    and the path down to the meadow grass. NW2-T (docs/NW2_EDITS_PLAN.md 3): the meadow round `ord_meadow` (the
-    airship's landing, `ord_s_citadel_airship`) is stamped grass within MEADOW_R, so the taiga belt never takes it."""
+    """The 3x3 icon over the door (bottom centre), its top row and the pillars' tops on the crag; the gate's court.
+    CS-L360 (playtest 2026-12-12): no landing meadow below the gate any more (NW2-T stamped one round `ord_meadow`
+    there); the Citadel is a hike (`world_specs/ordeal.py`, `worldgen/hikes.py`): the grass round the gate turns to
+    forest out to the floor K and the airship sets down on the meadow at the hike's far end."""
     dx, dy = _door(meta, "ord_citadel")
     x0, y0 = dx - 1, dy - 2
     for x in range(x0 - 1, x0 + 4):
@@ -73,15 +73,6 @@ def _citadel(gr: _Ground, meta: dict) -> list[dict]:
         gr.put(x, y0 + 1, ".")
     gr.put(x0 - 1, y0 + 1, "m")
     gr.put(x0 + 3, y0 + 1, "m")
-    mx, my = meta["entrances"]["ord_meadow"]
-    for y in range(dy + 1, my + 2):
-        for x in range(mx - 1, mx + 2):
-            gr.put(x, y, ".")
-    r = int(MEADOW_R)
-    for y in range(my - r, my + r + 1):
-        for x in range(mx - r, mx + r + 1):
-            if (x - mx) ** 2 + (y - my) ** 2 <= MEADOW_R ** 2 and gr.own[y, x] and gr.g[y, x] in "tnswf":
-                gr.put(x, y, ".")
     pillar = [["tpillar_broken_top"], ["tpillar_broken_bottom"]]
     return [D._deco("citadel", x0, y0, walk_cells=[[1, 2]], collide="alpha"),
             {"type": "deco", "parts": pillar, "x": x0 - 1, "y": y0 + 1},
@@ -179,7 +170,7 @@ def zones(g: np.ndarray, own: np.ndarray, meta: dict) -> dict[str, set]:
         ch = g[y, x]
         if ch == "o":
             out["ord_sea"].add((int(x), int(y)))
-        elif (ch not in BLOCK or ch in CANOE) and (int(x), int(y)) not in SPIRE_ROCK:
+        elif (ch not in BLOCK or ch in CANOE) and (int(x), int(y)) not in (*SPIRE_ROCK, *EYRIE_ROCK):
             out["ord_heath" if lab[y, x] == arc else "ord_isles"].add((int(x), int(y)))
     return out
 

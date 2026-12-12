@@ -6,6 +6,7 @@ import type { MapNPC } from '../../types/index.js';
 import { npcPresent } from '../../types/index.js';
 import { CutsceneManager, type CutsceneDeps } from '../../systems/CutsceneManager.js';
 import { CutsceneRegistry } from '../../systems/CutsceneRegistry.js';
+import type { StageDeps } from '../../systems/cutsceneStage.js';
 
 /** What a field cutscene needs from the exploration scene. */
 export interface CutsceneHost {
@@ -29,6 +30,8 @@ export interface CutsceneHost {
   showCard?: CutsceneDeps['showCard'];
   /** A `music` step (pass CG-5): the field's resolver plays the track. */
   music?: CutsceneDeps['music'];
+  /** CS-L351: the staging steps (actors, walks, shakes, patch views; FieldActors.deps()). */
+  stage?: StageDeps;
 }
 
 /** Play cutscene `id` in the field. Resolves false (and logs) when the id is unknown. */
@@ -53,6 +56,7 @@ export async function playFieldCutscene(id: string, host: CutsceneHost): Promise
     endGame: host.endGame,
     showCard: host.showCard,
     music: host.music,
+    ...host.stage,
   });
   await manager.play(script);
   // the press that closed the last line, or a mash after the scene, must not talk to the NPC again

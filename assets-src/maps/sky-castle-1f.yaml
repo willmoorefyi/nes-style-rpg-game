@@ -28,38 +28,38 @@ materials:
   water:
     from: clt_sky_tech_water
 ground: |
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~~~~~~~~~~~~~~-~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~~~~~~~~~~~~~~-~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~~~~~~~~~~~~~~-~~~~~~~~~~~~~~~~~~~
-  ~~~~~~~~~---------------------~~~~~~~~~~
-  ~~~~~~~~-----------------------~~~~~~~~~
-  ~~~~~~~-------------------------~~~~~~~~
-  ~~~~~~-----~~~~~~~~~~++~~~~~-----~~~~~~~
-  ~~~~~-----~~~~~~WWWWW++~~~~~~-----~~~~~~
-  ~~~~~----~~~~~~~WWWWW++~~~~~~~-----~~~~~
-  ~~~~~---~~~~~~~~WWWWW++~~~~~~~~----~~~~~
-  ~~~~~---~~~~~~~~FFFFF++~~~~~~~~~---~~~~~
-  ~~~~~---~~~~~~~~FFFFF++~~~~~~~~~---~~~~~
-  ~~~~~---~~~~~~~~---------~~~~~~~---WWWW~
-  ~~~~~---~~~~~~~~---------~~~~~~~---WWWW~
-  ~~~~~---~~~~~~~~---------~~~~~~~---WWWW~
-  ~-------++++++++---------~~~~~~~---FFFF~
-  ~~~~~---++++++++---------~~~~~~~---FFFF~
-  ~~~~~---~~~~~~~~---------+++++++-------~
-  ~~~~~---~~~~~~~~---------+++++++-------~
-  ~~~~~---~~~~~~~~---------~~~~~~~---~~~~~
-  ~~~~~---~~~~~~~~---------~~~~~~~---~~~~~
-  ~~~~~---~~~~~~~~~~~++~~~~~~~~~~~---~~~~~
-  ~~~~~---~~~~~~~~~~~++~~~~~~~~~~----~~~~~
-  ~~~~~----~~~~~~~~~~++~~~~~~~~~---------~
-  ~~~~~-----~~~~~~~~~++~~~~~~~~-----~~~~~~
-  ~~~~~~-----~~~~~~~~++~~~~~~~-----~~~~~~~
-  ~~~~~~~-------------------------~~~~~~~~
-  ~~~~~~~~-----------------------~~~~~~~~~
-  ~~~~~~~~~---------------------~~~~~~~~~~
+  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxx
+  xxxxxxxxxxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxx
+  xxxxxxxxx---------------------xxxxxxxxxx
+  xxxxxxxx-----------------------xxxxxxxxx
+  xxxxxxx-------------------------xxxxxxxx
+  xxxxxx-----xxxxxxxxxx++xxxxx-----xxxxxxx
+  xxxxx-----xxxxxxWWWWW++xxxxxx-----xxxxxx
+  xxxxx----xxxxxxxWWWWW++xxxxxxx-----xxxxx
+  xxxxx---xxxxxxxxWWWWW++xxxxxxxx----xxxxx
+  xxxxx---xxxxxxxxFFFFF++xxxxxxxxx---xxxxx
+  xxxxx---xxxxxxxxFFFFF++xxxxxxxxx---xxxxx
+  xxxxx---xxxxxxxx---------xxxxxxx---WWWWx
+  xxxxx---xxxxxxxx---------xxxxxxx---WWWWx
+  xxxxx---xxxxxxxx---------xxxxxxx---WWWWx
+  x-------++++++++---------xxxxxxx---FFFFx
+  xxxxx---++++++++---------xxxxxxx---FFFFx
+  xxxxx---xxxxxxxx---------+++++++-------x
+  xxxxx---xxxxxxxx---------+++++++-------x
+  xxxxx---xxxxxxxx---------xxxxxxx---xxxxx
+  xxxxx---xxxxxxxx---------xxxxxxx---xxxxx
+  xxxxx---xxxxxxxxxxx++xxxxxxxxxxx---xxxxx
+  xxxxx---xxxxxxxxxxx++xxxxxxxxxx----xxxxx
+  xxxxx----xxxxxxxxxx++xxxxxxxxx---------x
+  xxxxx-----xxxxxxxxx++xxxxxxxx-----xxxxxx
+  xxxxxx-----xxxxxxxx++xxxxxxx-----xxxxxxx
+  xxxxxxx-------------------------xxxxxxxx
+  xxxxxxxx-----------------------xxxxxxxxx
+  xxxxxxxxx---------------------xxxxxxxxxx
   WWWWWWWWWWWWWWW--WW--WW--WWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWW--WW--WW--WWWWWWWWWWWWWWW
   WWWWFFFFFFFFFFF--WW--WW--FFFFFFFFFFFFWWW
@@ -273,6 +273,13 @@ canSave: true
 exit: {map: overworld, entrance: wnd_mirage}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, ground2: +, rubble: clt_sky_tech_rubble}
+depth:
+  rects:
+  - [0, 0, 39, 43]
+  layers:
+  - {image: skycastle_far, factor: 0.2}
+  - {image: skycastle_mid, factor: 0.45}
+  - {image: skycastle_near, factor: 0.7}
 inspect:
 - x: 19
   y: 19

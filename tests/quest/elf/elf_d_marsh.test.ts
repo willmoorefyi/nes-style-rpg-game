@@ -94,28 +94,16 @@ describe('ELF-D: the Marsh Cave floors', () => {
   });
 });
 
-describe('P1-1-09 (FX-S): the hint before the keepers', () => {
-  const knight = b3.npcs.find((n) => n.id === 'elf_d_last_escort');
-  const lines = (flags: string[]): string => resolveNPCDialog(knight?.dialog ?? [], (f) => flags.includes(f)).join(' ');
-
-  it('a knight of the escort on B3 recommends magic and potions before the fight, other words after it', () => {
-    expect(knight).toBeDefined();
-    expect(lines([])).toMatch(/mages? cast/i);
-    expect(lines([])).toMatch(/potions/i);
-    expect(lines([])).toMatch(/three keepers/i);
-    expect(lines(['MARSH_GUARD_DEFEATED'])).not.toMatch(/potions/i);
-  });
-
-  it('every way from B3\'s arrivals to the bier passes the knight\'s row, and he blocks none of them', () => {
-    const k = knight as NonNullable<typeof knight>;
-    const bier = b3.npcs.find((n) => n.id === 'elf_d_bier') as NonNullable<typeof knight>;
-    const row = new Set<string>();
-    for (let x = 0; x < b3.width; x++) row.add(`${x},${k.y}`);
-    for (const e of ['arrival', 'pit']) {
-      expect(distances(b3, at(b3, e)).has(`${bier.x},${bier.y}`), e).toBe(true);
-      expect(distances(b3, at(b3, e)).has(`${k.x},${k.y}`), e).toBe(true);
-      expect(distances(b3, at(b3, e), row).has(`${bier.x},${bier.y}`), `${e} without the knight's row`).toBe(false);
-    }
+// CS-L330 (classic playtest 2026-12-12, rule 44): P1-1-09's escort knight on B3 is gone, with the drowned scout on
+// B2; no people past the Marsh Cave's entry bank (tests/data/dungeonNpcs.test.ts). Only the fenwarden on the south
+// bank, by the way in, still talks, and gives no pointer once the guard falls.
+describe('CS-L330: no people past the entry bank', () => {
+  it('B2 and B3 hold no talking NPC but the bier; the fenwarden on B1 says nothing of the keep after the fight', () => {
+    expect(b2.npcs.filter((n) => !n.chestItem).map((n) => n.id)).toEqual([]);
+    expect(b3.npcs.filter((n) => !n.chestItem).map((n) => n.id)).toEqual(['elf_d_bier']);
+    const ward = b1.npcs.find((n) => n.id === 'elf_d_fenwarden')!;
+    const after = resolveNPCDialog(ward.dialog ?? [], (f) => f === 'MARSH_GUARD_DEFEATED').join(' ');
+    expect(after).not.toMatch(/keep|north/i);
   });
 });
 

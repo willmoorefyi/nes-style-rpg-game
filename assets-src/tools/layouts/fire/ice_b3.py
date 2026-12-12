@@ -7,7 +7,7 @@ The stair from B2's hidden hall comes down in the far south-west; the rime steps
 where two ways part (pass S1-4c: FF1's length). Two ways lead to the vault in the north-east: north up the gallery of
 the frozen watchers (figures frozen inside a row of ice columns) and east along its upper passage; or east along the
 long south gut to the sump hall, then north up the rime stair. Between them lies the mirror pool, joined to both. The
-vault holds the floating stone on its plinth; touching it wakes the eye, its warden and two rime-seers
+vault holds the floating stone on its plinth; stepping into the gate before it wakes the eye, its warden and two rime-seers
 (`[evil_eye, ice_gigas, dark_wizard x2]`, postVictoryCutscene `fir_evil_eye_falls`, which gives the levistone), and the
 plinth stands empty after (a patch on EVIL_EYE_DEFEATED). Playtest fix 4 (CS-L191): two sealed pockets, cut off from
 the rest of the floor, catch whoever falls through B2's thin ice (west of B2's x 22 the west pocket under the landing,
@@ -24,7 +24,7 @@ from ice_b1 import NOTE  # noqa: E402
 from ice_common import DONE, WALL, Floor, chest, ice, place  # noqa: E402
 
 W, H = 40, 50
-STONE = (33, 4)                          # the eye's gate (the talk-only trigger, kept): reaching through wakes the eye
+STONE = (33, 4)                          # the eye's gate: stepping into it wakes the eye (a step trigger, CS-L341)
 PLINTH = (35, 3)                         # the levistone's plinth (its top cell), in the niche behind the gate
 WARD = [(33, 2), (33, 3)]                # the frozen stalks over the gate (the gate's face), gone with the eye
 GUARD = ["evil_eye", "ice_gigas", "dark_wizard", "dark_wizard"]
@@ -91,16 +91,14 @@ def build() -> Floor:
         # CS-L191: the two pocket chests (ids kept from B1, where the pockets were before)
         chest("b1_pocket", "cabin", "a Cabin", 9, 47),
         chest("b1_pocket_east_shield", "ice_shield", "an Ice Shield", 36, 38),   # pass CG-2 (C7): FF1's Ice Cave
-        {"id": "fir_d2_stone", "sprite": "none", "x": STONE[0], "y": STONE[1], "hideIf": DONE,
-         "dialog": ["Frozen stalks thick as wrists close the niche's mouth like lashes over a shut eye.",
-                    "Beyond them, on a plinth, a grey stone the size of a fist hangs a finger's width above the ice, "
-                    "turning slowly, though no air moves."]},
     ]
     # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U17): FF1's door rooms, unlocked
     f.room("landing_room", [(2, 38, 10, 41)], [(11, 39), (11, 40)])
-    f.encounters_.append({"x": STONE[0], "y": STONE[1], "npc": "fir_d2_stone", "enemyIds": list(GUARD), "flag": DONE,
+    # classic playtest fix (CS-L341): the mouth is a tile monster attack, as FF1's: stepping into it starts the eye's
+    # fight (no NPC to talk to); once EVIL_EYE_DEFEATED is set the cell is plain floor and the stalks are gone
+    f.encounters_.append({"x": STONE[0], "y": STONE[1], "enemyIds": list(GUARD), "flag": DONE,
                           "isBoss": True, "postVictoryCutscene": "fir_evil_eye_falls",
-                          "message": "As you reach between the stalks, they twitch, and the hall groans. Out of the "
+                          "message": "As you step between the stalks, they twitch, and the hall groans. Out of the "
                                      "vault's dark roof sinks a great eye ringed with stalks, and the frost giant who "
                                      "keeps it steps out of the wall."})
     return f
@@ -115,6 +113,11 @@ def main() -> None:
     for y in (12, 15, 21, 24):
         f.look(7, y, "Figures stand inside the ice of the column, arms raised as if to shield their eyes.",
                "Their own eyes are open.")
+    f.inspect.append({"x": WARD[1][0], "y": WARD[1][1], "text": [      # the stalks answer from the dais (CS-L341)
+        {"condition": DONE, "text": ["Wet stone where the frozen stalks hung. The niche beyond stands open."]},
+        {"text": ["Frozen stalks thick as wrists hang over the niche's mouth like lashes over a shut eye.",
+                  "Beyond them, on a plinth, a grey stone the size of a fist turns slowly above the ice, though no air "
+                  "moves."]}]})
     f.inspect.append({"x": PLINTH[0], "y": PLINTH[1] + 1, "text": [
         {"condition": DONE, "text": ["An empty plinth of dark stone. The frost on it has gone dull and wet."]},
         {"text": ["A plinth of dark stone, rimed with frost. Something above it turns slowly in the cold."]}]})

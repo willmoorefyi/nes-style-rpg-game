@@ -1,0 +1,100 @@
+{
+  "character": "false_king",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/false_king/field_2026-12-12.png",
+    "sha256": "97cb697e842c5f40fa47d00264036aa35392dfa784dbb5a4e3d6166e3e88d5d3"
+  },
+  "recipe": "field_user.yaml#false_king",
+  "rendered_in": "ChatGPT (interactive)",
+  "rendered": "2026-12-12",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/classic_fix/story/pack_false_king",
+    "poses_reference.png": "ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 16,
+    "background": "alpha",
+    "pitch": 1.0,
+    "band": "adult",
+    "heights": [
+      89,
+      88,
+      88,
+      89,
+      88,
+      88,
+      89,
+      88,
+      88
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 13,
+    "offsets": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "imported": "2026-12-12",
+  "approved": "2026-12-12",
+  "user_review": "CS-L340: the Western Keep's false king / Astos, a dark-elf lord in stolen royal robes; self-approved (classic playtest fix)",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

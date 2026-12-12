@@ -3,8 +3,8 @@
  * compiled maps: the crown (Marsh Cave) -> the Western Keep's king -> the crystal eye -> Matoya -> the herb -> the
  * sleeping prince. Each line is found by map, NPC id and dialog condition (`default` = the unconditioned entry), or
  * in a cutscene's dialog steps. KEEP (playtest 2026-12-03): the Western Keep is a ruin with no residents, so the
- * keep's pointers are the false king's own line (the crown) and Astos's postVictoryCutscene (the eye -> Matoya), no
- * longer a 1F courtier's.
+ * keep's pointer is the false king's own line (the crown); since CS-L342 (rule 45) Astos's defeat names no next step:
+ * Elfheim's people and Matoya herself point the eye to her.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -56,11 +56,12 @@ describe('PT3-B4: the herb chain has a pointer at every step', () => {
     });
   }
 
-  it('the eye -> Matoya (the keep): Astos\'s postVictoryCutscene names the eye and Matoya', () => {
+  // CS-L331 (classic playtest 2026-12-12, rule 45): no explicit next step after a boss. Astos's scene shows the eye
+  // and says nothing of Matoya; Elfheim's line (above, item:crystal_eye) and Matoya's own stolen eye point the way.
+  it('the eye at the keep: Astos\'s postVictoryCutscene shows the eye and does not name Matoya', () => {
     const text = scene('elf_astos_unmasked');
     expect(text).toMatch(/eye/);
-    expect(text).toMatch(/Matoya/);
-    expect(text).toMatch(/north of Cornelia/);
+    expect(text).not.toMatch(/Matoya|Cornelia/);
   });
 
   it('each hand-over takes its item (crown, eye, herb)', () => {

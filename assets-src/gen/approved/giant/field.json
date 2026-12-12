@@ -1,0 +1,109 @@
+{
+  "character": "giant",
+  "sheet": "field",
+  "backend": "user",
+  "tool": "assets-src/gen/field_user.py",
+  "source": {
+    "file": "user_art/giant/field_2026-12-12-fix1.png",
+    "sha256": "bea5edb1987aaa67e57d775ea8d9d99dfe388900f5f5fa8229a14969254f37af"
+  },
+  "recipe": "field_user.yaml#giant",
+  "rendered_in": "ChatGPT (Drive pipeline)",
+  "rendered": "2026-12-12",
+  "author": "user",
+  "refs": {
+    "pack": "~/temp/ff-game/classic_fix/art/packs/cfb-giant-walk",
+    "giant_reference.png": "f833794d594a02b47d5dacc2c88cef1a683a5e165dcd521561ae03bba0de38f4",
+    "poses_reference.png": "ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e",
+    "walk_reference_boy.png": "f204b87bde87e3a8e9ce0fd56bf62a4e521583e684014d7d6bf0f376e236c19e"
+  },
+  "grid": [
+    48,
+    96
+  ],
+  "bottom_row": 93,
+  "rows": [
+    "down",
+    "up",
+    "left"
+  ],
+  "frames": [
+    "stand",
+    "step_left",
+    "step_right"
+  ],
+  "flip_rows": [],
+  "cut": {
+    "source_size": [
+      144,
+      288
+    ],
+    "source_colours": 16,
+    "background": "magenta",
+    "pitch": 1.0,
+    "band": "tall",
+    "heights": [
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92
+    ],
+    "scale": 1.0,
+    "scale_why": "in band",
+    "colours": 14,
+    "offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "trimmed_outline": [
+      [
+        "down",
+        "stand",
+        1
+      ]
+    ]
+  },
+  "imported": "2026-12-12",
+  "approved": "2026-12-12",
+  "user_review": "self-approved under the classic playtest fix brief",
+  "route": "PT: user-rendered field sheet (house quantizer, no AI call)"
+}

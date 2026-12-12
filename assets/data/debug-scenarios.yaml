@@ -2528,9 +2528,10 @@
   enemies: [evil_eye, ice_gigas, dark_wizard, dark_wizard]
 # === end FIR-D2 ===
 # === ORD-O (pass W: owned by ORD-O) ===
-# S18 (WORLD 6.5): the party flies the airship over the Citadel plateau's meadow (entrance ord_meadow, just south of the
-# gate `ord_citadel`) at the band's low level 24 with the B5 kit (w_s17), every flag through S17, the canoe and the
-# lute; the ship waits at the fir_crescent dock. Land, walk north into citadel-1f.
+# S18 (WORLD 6.5): the party flies the airship over the Citadel plateau's meadow (entrance ord_meadow; since CS-L360 a
+# hike of about 28 steps south-west of the gate `ord_citadel`, below the Roc's Eyrie) at the band's low level 24 with
+# the B5 kit (w_s17), every flag through S17, the canoe and the lute; the ship waits at the fir_crescent dock. Land,
+# walk north-east through the heath's forest into citadel-1f.
 - id: w_s18_start
   name: ORD-O - S18 the Citadel of Trials (airship over the meadow)
   mode: field
@@ -2542,13 +2543,29 @@
   flags: &w_s18_flags [GOT_LUTE, GARLAND_DEFEATED, PRINCESS_RESCUED, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED,
           ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED, EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE,
           EARTH_CRYSTAL_LIT, CANOE_GIVEN, FIRE_CRYSTAL_LIT, EVIL_EYE_DEFEATED, AIRSHIP_RAISED]
-  party:
+  party: &w_s18_party
     - { class: warrior, name: WAR, level: 24, equipment: [flame_sword, mythril_armor, mythril_shield, mythril_helm], spells: [] }
     - { class: thief, name: THF, level: 24, equipment: [falchion, gold_armlet, cap], spells: [] }
     - { class: white_mage, name: WHM, level: 24, equipment: [mythril_hammer, gold_armlet, cap],
         spells: [{ id: cure, level: 1 }, { id: cure2, level: 3 }, { id: cure3, level: 5 }, { id: life, level: 5 }] }
     - { class: black_mage, name: BLM, level: 24, equipment: [power_staff, gold_armlet, cap],
         spells: [{ id: fire, level: 1 }, { id: fir2, level: 3 }, { id: ice2, level: 4 }] }
+  items: { potion: 8, hi_potion: 4, canoe: 1, lute: 1 }
+  gold: 6000
+  enemies: []
+# CS-L360 (classic playtest fix 2026-12-12): the airship over the Citadel's gate. Its heath is forest out to the hike's
+# floor (25 steps), so it cannot land there: fly to the meadow south-west (the Roc's Eyrie beside it), land, walk in.
+- id: w_cfb_citadel_air
+  name: CFB - the Citadel of Trials, airship over the gate (no landing; the meadow a hike away)
+  mode: field
+  map: overworld
+  entrance: ord_citadel
+  fieldMode: airship
+  boosts: { encounters: 0 }
+  vehicles:
+    - { type: ship, map: overworld, at: fir_s_crescent_ship }
+  flags: *w_s18_flags
+  party: *w_s18_party
   items: { potion: 8, hi_potion: 4, canoe: 1, lute: 1 }
   gold: 6000
   enemies: []
@@ -3279,7 +3296,7 @@
   gold: 100
   enemies: []
 - id: ic_b2_shelf
-  name: Playtest fix 4 - Ice Cavern B2, Hesk by the ice shelf (thin ice in the bands)
+  name: Playtest fix 4 - Ice Cavern B2, the ice shelf (thin ice in the bands; CS-L330, Hesk is gone)
   mode: field
   map: ice-cavern-b2
   spawn: [22, 11]
@@ -6087,4 +6104,250 @@
   party: *clc_party
   items: { hi_potion: 10 }
   gold: 1000
+  enemies: []
+# CS-L330 (classic playtest 2026-12-12, group rules): the ice shelf answers by itself (no Hesk), and the canoe is
+# refused on dungeon water (the Marsh Cave's black water, with the canoe in the pack).
+- id: cfb_ice_shelf
+  name: CS-L330 - Ice Cavern B2, facing the ice shelf (no Hesk; confirm breaks it)
+  mode: field
+  map: ice-cavern-b2
+  spawn: [20, 10]
+  facing: up
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+  boosts: { encounters: 0 }
+- id: cfb_marsh_canoe
+  name: CS-L330 - Marsh Cave B1, the canoe in the pack, facing the black water (refused)
+  mode: field
+  map: marsh-cave-b1
+  spawn: [43, 6]
+  facing: right
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: { canoe: 1 }
+  gold: 100
+  enemies: []
+  boosts: { encounters: 0 }
+- id: cfb_crescent_hesk
+  name: CS-L335 - Crescent's lakeside quay, facing Hesk the retired ice-cutter
+  mode: field
+  map: crescent
+  spawn: [32, 45]
+  facing: right
+  fieldMode: walking
+  party:
+    - { class: warrior, name: WAR, level: 20, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+  boosts: { encounters: 0 }
+# === CFB-ART (classic playtest fix 2026-12-12, group art: CS-L350..CS-L352) ===
+# CS-L350: inside a room, a stair cut into its wall shows whole (it was blacked out below the stair's top row)
+- id: cfb_stair_earth_annex
+  name: CFB-ART - Cavern of Earth B2, the ore annex's stair up (CS-L350)
+  mode: field
+  map: cavern-earth-b2
+  spawn: [5, 31]
+  facing: up
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_stair_castle_guard
+  name: "CFB-ART - Cornelia Castle 2F, the guard room's stair (CS-L350)"
+  mode: field
+  map: cornelia-castle-2f
+  spawn: [37, 7]
+  facing: up
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_stair_ice_landing
+  name: "CFB-ART - Ice Cavern B3, the landing room's stair (CS-L350)"
+  mode: field
+  map: ice-cavern-b3
+  spawn: [4, 39]
+  facing: up
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_stair_past_cross
+  name: "CFB-ART - Temple of the Past 2, the east cross's stair (CS-L350)"
+  mode: field
+  map: past-temple-2
+  spawn: [39, 18]
+  facing: up
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_stair_shrine_south
+  name: "CFB-ART - Sea Shrine B5, the south vestibule's stair (CS-L350)"
+  mode: field
+  map: sea-shrine-b5
+  spawn: [15, 50]
+  facing: up
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_stair_shrine_west
+  name: "CFB-ART - Sea Shrine B5, the west vestibule's stair (CS-L350)"
+  mode: field
+  map: sea-shrine-b5
+  spawn: [4, 53]
+  facing: up
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+# CS-L351: one step from the giant, the ruby in hand (talk to him: he stands up, stomps to his niche and sleeps)
+- id: cfb_giant_feast
+  name: CFB-ART - the Giant's Tunnel, the giant eats the ruby and walks off to sleep (CS-L351)
+  mode: field
+  map: giant-tunnel
+  spawn: [15, 11]
+  facing: up
+  fieldMode: walking
+  flags: [GOT_LUTE, GARLAND_DEFEATED, PRINCESS_RESCUED, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED,
+          ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED]
+  party: *ert_o_party_b4
+  items: { lute: 1, mystic_key: 1, ruby: 1 }
+  gold: 3000
+  enemies: []
+- id: cfb_giant_asleep
+  name: CFB-ART - the Giant's Tunnel after the feast (TITAN_FED set, he sleeps in his niche) (CS-L351)
+  mode: field
+  map: giant-tunnel
+  spawn: [13, 9]
+  facing: up
+  fieldMode: walking
+  flags: [GOT_LUTE, GARLAND_DEFEATED, PRINCESS_RESCUED, INTRO_COMPLETE, BRIDGE_BUILT, BIKKE_DEFEATED, MARSH_GUARD_DEFEATED,
+          ASTOS_DEFEATED, PRINCE_AWAKE, CANAL_OPEN, VAMPIRE_DEFEATED, TITAN_FED]
+  party: *ert_o_party_b4
+  items: { lute: 1, mystic_key: 1 }
+  gold: 3000
+  enemies: []
+# CS-L352: the Sky Castle's clouds as parallax depth layers under the open sky (1F's dock ring, 2F's islands, 5F's rent)
+- id: cfb_sky_1f
+  name: CFB-ART - Sky Castle 1F, the clouds below as parallax (CS-L352)
+  mode: field
+  map: sky-castle-1f
+  spawn: [15, 34]
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_sky_2f
+  name: CFB-ART - Sky Castle 2F, the light-bridge maze over the clouds (CS-L352)
+  mode: field
+  map: sky-castle-2f
+  entrance: arrival
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_sky_5f
+  name: CFB-ART - Sky Castle 5F, the rent in the spire's floor (CS-L352)
+  mode: field
+  map: sky-castle-5f
+  entrance: arrival
+  fieldMode: walking
+  party: *ert_o_party_b4
+  items: {}
+  gold: 100
+  enemies: []
+# Classic playtest fix 2026-12-12, group story (CS-L340..CS-L344): the keep's crown into Astos at once, the Waterfall
+# guardian's passage, and the four crystal exit pads (each with its crystal lit). Encounters off.
+- id: cfb_keep_crown
+  name: CFB story - Western Keep 2F, the crown in hand before the false king (the cutscene goes straight into Astos)
+  mode: field
+  map: western-keep-2f
+  spawn: [14, 8]
+  facing: up
+  flags: [MARSH_GUARD_DEFEATED]
+  boosts: { encounters: 0 }
+  party:
+    - { class: warrior, name: WAR, level: 12, equipment: [mythril_sword, iron_armor, iron_shield, iron_helm], spells: [] }
+  items: { crown: 1 }
+  gold: 100
+  enemies: []
+- id: cfb_falls_guard
+  name: CFB story - Waterfall Cave, the one-cell passage to the robot's vault (the guardian at (4, 8))
+  mode: field
+  map: waterfall-cave
+  spawn: [4, 11]
+  facing: up
+  boosts: { encounters: 0 }
+  party:
+    - { class: knight, name: KNT, level: 27, equipment: [mythril_sword, iron_armor, iron_shield, iron_helm], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_pad_earth
+  name: CFB story - Cavern of Earth B5, the exit pad by the lit altar
+  mode: field
+  map: cavern-earth-b5
+  spawn: [24, 8]
+  facing: right
+  flags: [EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT]
+  boosts: { encounters: 0 }
+  party:
+    - { class: warrior, name: WAR, level: 20, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_pad_gurgu
+  name: CFB story - Gurgu B5, the exit pad by the lit altar
+  mode: field
+  map: gurgu-b5
+  spawn: [17, 26]
+  facing: left
+  flags: [FIRE_CRYSTAL_LIT]
+  boosts: { encounters: 0 }
+  party:
+    - { class: warrior, name: WAR, level: 20, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_pad_shrine
+  name: CFB story - Sea Shrine B5, the exit pad below the lit crystal
+  mode: field
+  map: sea-shrine-b5
+  spawn: [20, 4]
+  facing: left
+  flags: [WATER_CRYSTAL_LIT]
+  boosts: { encounters: 0 }
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: cfb_pad_sky
+  name: CFB story - Sky Castle 5F, the exit pad by the lit altar
+  mode: field
+  map: sky-castle-5f
+  spawn: [14, 6]
+  facing: right
+  flags: [WIND_CRYSTAL_LIT]
+  boosts: { encounters: 0 }
+  party:
+    - { class: warrior, name: WAR, level: 30, equipment: [iron_sword, chain_mail], spells: [] }
+  items: {}
+  gold: 100
   enemies: []

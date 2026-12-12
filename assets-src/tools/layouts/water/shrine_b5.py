@@ -76,6 +76,7 @@ def build() -> Floor:
     f.put("crystal_dark", 19, 2, 1, 2)                       # the water crystal's socket behind the throne (CS-L289)
     f.patch("ssh_crystal_lit", DONE, [(19, 2), (19, 3)], ground="F",
             objects=[{"type": "deco", "parts": ssh("crystal_lit", 1, 2), "x": 19, "y": 2, "on_wall": True}])
+    f.exit_pad(19, 4, DONE)                                  # CS-L344 (rule 46): once the crystal burns, a pad out to the shrine
     f.put("drowned_bones", 24, 15)
     for x in (10, 21):
         f.put("kelp_wall", x, 31, 1, 2)

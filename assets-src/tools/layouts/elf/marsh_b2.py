@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from marsh_b1 import NOTE  # noqa: E402
-from marsh_common import Floor, chest, dress_ar, talk  # noqa: E402
+from marsh_common import Floor, chest, dress_ar  # noqa: E402
 
 W, H = 64, 46
 PIT = [(38, 8), (39, 8), (38, 9), (39, 9)]   # the collapsed end of the north ledge (tranche A: a 2x2 drawn hole)
@@ -94,13 +94,7 @@ def build() -> Floor:
         chest("b2_weir", "copper_bracelet", "a Copper Bracelet", 30, 41),    # pass S1 (S1-4a): FF1's size
         chest("b2_spur", "hi_potion", "a Hi-Potion", 48, 16),
         chest("b2_sump", "cap", "a Cap", 50, 43),
-        {"id": "elf_d_drowned_scout", "sprite": "old_man", "tint": "#9fb8c8", "x": 21, "y": 27, "dialog": talk(
-            ["A pale elf sits by the pool, wet to the skin, though no water drips from him.",
-             "\"We came down for the king's crown when the marsh took his escort. Three things came up out of the "
-             "water below and we did not go back up.\"",
-             "\"The east stair from the bog above leads to a ledge that will not hold you. That is the fast way down. "
-             "It is not a way back.\""],
-            ["The pale elf is gone. A ring of dry stone shows where he sat."])},
+        # CS-L330 (classic playtest 2026-12-12, rule 44): the drowned scout is gone; no people past the entryway
     ]
     # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U10): FF1's door rooms, unlocked
     f.room("eel_keepers", [(25, 12, 31, 20)], [(24, 15), (24, 16)])

@@ -95,6 +95,10 @@
     32
    ],
    "reason": "classic pass B: new; the fused plug splits open on EARTH_SEAL_BROKEN (art only; the rod gate at (28, 33) does the blocking)"
+  },
+  "npc:ert_d_crypt_ghost": {
+   "to": null,
+   "reason": "CS-L330 (classic playtest 2026-12-12, rule 44): no people past a dungeon's entryway; removed"
   }
  }
 }

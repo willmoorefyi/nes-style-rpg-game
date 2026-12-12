@@ -59,20 +59,19 @@ npcs:
   chestFlag: CHEST_ELF_O_ARMOURY
   dialog: [You found a Hi-Potion!]
 - id: false_king
-  sprite: king
+  sprite: false_king
   x: 14
   y: 7
   hideIf: ELF_O_CROWN_GIVEN
   requiredItem: crown
-  cutscene: {id: elf_o_crown_taken, requiredFlag: MARSH_GUARD_DEFEATED, onceFlag: ELF_O_CROWN_GIVEN}
+  cutscene: {id: elf_o_crown_taken, requiredFlag: MARSH_GUARD_DEFEATED, onceFlag: ELF_O_CROWN_GIVEN, fight: astos}
   dialog:
   - condition: item:crown
     text: ['King: My crown! You found it in the fens. Give it here, faithful ones.']
   - text: ['King: You come before your king with empty hands?', 'My crown was lost in the Marsh Cave, in the fens to the south-west, when the marsh swallowed my escort.', 'Bring it to me, and the keep will
         remember you.']
 - id: astos
-  sprite: king
-  tint: '#9a86c4'
+  sprite: false_king
   x: 14
   y: 7
   showIf: ELF_O_CROWN_GIVEN

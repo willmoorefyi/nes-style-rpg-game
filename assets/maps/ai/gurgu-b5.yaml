@@ -10,7 +10,7 @@ art:
   below: [assets/maps/ai/gurgu-b5/below_0_0.png, assets/maps/ai/gurgu-b5/below_0_1.png, assets/maps/ai/gurgu-b5/below_0_2.png, assets/maps/ai/gurgu-b5/below_1_0.png, assets/maps/ai/gurgu-b5/below_1_1.png,
     assets/maps/ai/gurgu-b5/below_1_2.png]
   above: [assets/maps/ai/gurgu-b5/above_0_0.png, assets/maps/ai/gurgu-b5/above_0_1.png, null, assets/maps/ai/gurgu-b5/above_1_0.png, assets/maps/ai/gurgu-b5/above_1_1.png, null]
-  patches: {gurgu_b5_altar: assets/maps/ai/gurgu-b5/patch_gurgu_b5_altar.png}
+  patches: {gurgu_b5_altar: assets/maps/ai/gurgu-b5/patch_gurgu_b5_altar.png, gurgu-b5_exit_pad: assets/maps/ai/gurgu-b5/patch_gurgu-b5_exit_pad.png}
 entrances:
   arrival: [13, 3]
   boss: [14, 20]
@@ -85,6 +85,7 @@ npcs:
 transitions:
 - {x: 13, y: 2, targetMap: gurgu-b4, targetEntrance: down}
 - {x: 14, y: 2, targetMap: gurgu-b4, targetEntrance: down}
+- {x: 16, y: 26, targetMap: overworld, targetEntrance: fir_volcano, effect: warp, requiredFlag: FIRE_CRYSTAL_LIT}
 name: Gurgu Volcano B5
 music: dungeon
 encounterChance: 8
@@ -123,6 +124,11 @@ inspect:
   - condition: FIRE_CRYSTAL_LIT
     text: ['The crystal on the altar burns clear and steady, a small sun that gives light without smoke.']
   - text: ['A crystal sits on the altar, dull as a coal gone cold. Something has been drinking its fire.']
+- x: 16
+  y: 26
+  text:
+  - condition: FIRE_CRYSTAL_LIT
+    text: [A ring of light hums on the floor. It would carry you back out to the open air.]
 - x: 16
   y: 19
   text: ['A shallow bowl of bronze at the path''s edge. In it, burnt to black, something that was once a gift.', 'Beyond it the rock closes in, and the cleft is dark.']
@@ -218,6 +224,7 @@ ambient:
     rows: ['.............1......', '.............11.....', '.............13.....', '.........1..1232....', '.........1.12332....', '.......111.23321....', '.......23122321..1..', '....1.1332233221.21.',
       '....1.2333233322223.', '....21233333.3322332', '....22121333.3323332', '....1222.33..3331321', '.....232..32..33332.', 1..2223.........3321, ..11..1............., '.........1111111111.']
     tongue: true
+- {kind: flame, x: 16, y: 26, ox: 24, oy: 24, style: fire, glow: 30, foot: 26, requiredFlag: FIRE_CRYSTAL_LIT}
 - kind: flame
   x: 17
   y: 3
@@ -313,6 +320,11 @@ patches:
   - [14, 26]
   - [15, 26]
   terrain: 1
+- id: gurgu-b5_exit_pad
+  flag: FIRE_CRYSTAL_LIT
+  cells:
+  - [16, 26]
+  terrain: 8
 lava:
   rows:
   - [14, 6, 7]

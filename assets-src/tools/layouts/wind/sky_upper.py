@@ -68,12 +68,7 @@ f3.npcs += [
     chest("copy_room_katana", "katana", "a Katana", 12, 24),                       # pass CG-2 (C19): FF1's Sky 3F
     chest("instrument_cape", "procape", "a ProCape", 25, 24),   # pass CG-2 (C20): FF1's Sky 3F
     chest("instrument_b", "phoenix_down", "a Phoenix Down", 25, 27),
-    {"id": "wnd_d2_archivist", "sprite": "old_man", "tint": "#c9a45a", "x": 24, "y": 19,
-     "dialog": [{"condition": WON, "text": [
-         "Archivist: The vane on the spire is turning. I had stopped recording the wind. I shall have to begin again."]},
-         {"text": ["A brass figure in a scholar's gown dusts a shelf that has no dust on it.",
-                   "Archivist: The charts are in order. The stars have not moved. Only the wind is wrong, and the "
-                   "steward upstairs will not let me write it down."]}]},
+    # CS-L330 (rule 44): the archivist is gone; the robots stay (the user's ruling)
     {"id": "wnd_ancient_archive", "sprite": "robot_ancient", "x": 30, "y": 19, "dialog": [   # AR-N3: flavour only
         "An old robot, green with age, stands in the corner of the hall. Its eyes brighten as you pass, then dim."]},
 ]
@@ -148,6 +143,7 @@ g.carve(18, 21, 22, 21)                          # the east alcove (blind)
 g.faces(2)
 f5.stairs_down(12, 29, "sky-castle-4f", "up")
 f5.deco([["altar_l", "altar_r"]], 12, 5)         # the wind crystal's altar
+f5.exit_pad(15, 6, WON, piece="warp_pad")        # CS-L344 (rule 46): once the crystal turns, a pad out to the Mirage
 for y in (14, 19, 24):
     f5.pillar(9, y)
     f5.pillar(16, y)

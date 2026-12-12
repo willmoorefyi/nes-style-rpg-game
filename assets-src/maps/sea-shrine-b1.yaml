@@ -187,9 +187,9 @@ npcs:
   - condition: WATER_CRYSTAL_LIT
     text: ['Elder Maraleth: The water is lower in the lagoon this morning. I can see the old steps.', Take the tablet to someone who can read
         it. We never could; we only kept it.]
-  - text: ['Elder Maraleth: You climbed past the brothers and their garden. Then you have come for the king.', 'He is not cruel. He is sure. When
-        the storm came he chose to sink us all rather than lose one of us, and the sea folk have lived in his choice ever since.', 'He wears the
-        sky folk''s tablet on his breast. It was given to this shrine to keep, not to him.']
+  - text: ['Elder Maraleth: You climbed past the drowned garden. Then you have come for the king.', 'He is not cruel. He is sure. When the storm
+        came he chose to sink us all rather than lose one of us, and the sea folk have lived in his choice ever since.', 'He wears the sky folk''s
+        tablet on his breast. It was given to this shrine to keep, not to him.']
 - id: wat_d_tide_hint
   sprite: mermaid
   x: 10

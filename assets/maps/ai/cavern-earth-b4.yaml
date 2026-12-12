@@ -93,15 +93,6 @@ npcs:
   chestItem: potion
   chestFlag: CHEST_ERT_D_B4_ICEFALL
   dialog: [You found a Potion!]
-- id: ert_d_frozen_herald
-  sprite: knight
-  tint: '#9fb8d0'
-  x: 25
-  y: 41
-  dialog:
-  - condition: EARTH_CRYSTAL_LIT
-    text: [The frost is going out of my joints. My king has let the earth go.]
-  - text: [A herald in rimed armour speaks without moving his frozen jaw., '"The way down is in the east of the ring. In the west my king set a ward for his enemies."']
 transitions:
 - {x: 28, y: 37, targetMap: cavern-earth-b3, targetEntrance: down}
 - {x: 29, y: 37, targetMap: cavern-earth-b3, targetEntrance: down}

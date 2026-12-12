@@ -409,6 +409,11 @@ stages:
       - {map: cavern-earth-b5, kind: npc, at: [15, 6], reason: "classic pass B: the Sovereign's hideIf clears the beaten boss off the dais stair; the dais behind him holds only the altar, whose shade shows on EARTH_CAVE_COMPLETE"}
       - {map: cavern-earth-b5, kind: patch, at: [24, 5], reason: "classic pass B: the altar's patch only lights its crystal; its terrain is the altar's own Wall, so forcing it on changes no cell"}
       - {map: cavern-earth-b5, kind: npc, at: [24, 7], reason: "the shade's hideIf only clears it off the altar once the crystal is lit; its cutscene is once-only"}
+      - {map: cavern-earth-b5, kind: patch, at: [25, 7], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
+      - {map: cavern-earth-b5, kind: transition, at: [25, 7], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
+      - {map: cavern-earth-b5, kind: transition, at: [26, 7], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
+      - {map: cavern-earth-b5, kind: transition, at: [25, 8], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
+      - {map: cavern-earth-b5, kind: transition, at: [26, 8], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
     milestones: [EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT]
     status: built
   # === end ERT-D ===
@@ -483,6 +488,8 @@ stages:
       # the generic mutation list (QUEST 5.4: a boss NPC's hideIf), as for Garland at S0
       - {map: gurgu-b5, kind: npc, at: [14, 22], reason: "the queen's hideIf only clears the beaten boss off the court's south end, before the altar"}
       - {map: gurgu-b5, kind: patch, at: [14, 25], reason: "CS-L264: the altar patch only lights the crystal's art; its terrain is the altar's own Wall, so forcing it on changes no cell"}
+      - {map: gurgu-b5, kind: patch, at: [16, 26], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
+      - {map: gurgu-b5, kind: transition, at: [16, 26], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
     status: built
   # === end FIR-D1 ===
   # === FIR-D2 (pass W: owned by FIR-D2) ===
@@ -504,12 +511,12 @@ stages:
     # (Hesk's cutscene sets FIR_D2_SHELF), the stair behind it, and the eye's vault (`fir_evil_eye_falls` gives the stone)
     entry: {map: overworld, at: fir_s_crescent, mode: walking, vehicles: [{type: ship, map: overworld, at: fir_s_crescent_ship}]}
     walk: [overworld:board:ship, overworld:dock:fir_ice, overworld:warp:ice-cavern-b1, ice-cavern-b1:warp:ice-cavern-b2,
-      ice-cavern-b2:cutscene:fir_d2_hesk, ice-cavern-b2:warp:ice-cavern-b3, ice-cavern-b3:battle:EVIL_EYE_DEFEATED]
+      ice-cavern-b2:cutscene:fir_d2_shelf, ice-cavern-b2:warp:ice-cavern-b3, ice-cavern-b3:battle:EVIL_EYE_DEFEATED]
     basins: {}
     nonLoadBearing:
-      # the shelf is the floor's own puzzle: Hesk opens it to anyone who talks to him, so forcing it open skips nothing
-      - {map: ice-cavern-b2, kind: patch, at: [20, 7], reason: "the shelf opens on a talk to Hesk with no item or flag needed; forcing it open skips no grant"}
-      - {map: ice-cavern-b3, kind: npc, at: [33, 4], reason: "the eye's gate (CS-L260): hideIf clears the eye off its gate once EVIL_EYE_DEFEATED is set; the fight is once by that flag"}
+      # the shelf is the floor's own puzzle: since CS-L333 the shelf itself opens to anyone who strikes it, so forcing it open skips nothing
+      - {map: ice-cavern-b2, kind: patch, at: [20, 7], reason: "the shelf opens on a talk to the shelf (CS-L333; Hesk before) with no item or flag needed; forcing it open skips no grant"}
+      - {map: ice-cavern-b2, kind: npc, at: [20, 9], reason: "int-classic (cfb batch): the shelf's talk-only target (sprite none) only leaves once the shelf is struck; kept, it blocks one cell of the opened shelf but the way to the stair stays open, so nothing is skipped or cut off"}
       - {map: ice-cavern-b3, kind: patch, at: [35, 3], reason: "playtest fix 4 (CS-L193), moved behind the eye's gate by CS-L260: the plinth patch only swaps its art to the empty plinth; its terrain is the plinth's own Wall, so forcing it on changes no cell"}
       - {map: ice-cavern-b3, kind: patch, at: [33, 2], reason: "CS-L260: the frozen stalks over the eye's gate only melt from the art; their cells are wall top either way, so forcing the patch on changes no cell"}
     status: built
@@ -575,7 +582,7 @@ stages:
     maps: [waterfall-cave]
     zones: [overworld:wat_streams]
     grind: 1.0    # pass S1-4e: the Waterfall cave at FF1's size with battles (8/256, exploreTour); 1.0 kept (the floor)
-    walk: [waterfall-cave:gift:cube]
+    walk: [waterfall-cave:battle:WAT_O_FALLS_GUARD, waterfall-cave:gift:cube]   # CS-L343: the vault's guardian fight first
     # Cornelia's south gate, the airship landed beside it: WATER is airship-only (2.8), so (b) sees the airship's part
     entry: {map: overworld, at: a1_s_cornelia, mode: walking, vehicles: [{type: airship, map: overworld, at: a1_s_airship}]}
     basins: {}
@@ -649,6 +656,8 @@ stages:
       - {map: sea-shrine-b5, kind: patch, at: [19, 2], reason: "classic pass D: the crystal patch only lights the altar's art; its cells are the altar's own Wall either way, so forcing it on changes no cell"}
       # the king's hideIf only clears the beaten boss off the throne steps; the fight is once by its flag
       - {map: sea-shrine-b5, kind: npc, at: [15, 7], reason: "hideIf only clears the beaten king off the throne steps; the fight is once by its flag WATER_CRYSTAL_LIT"}
+      - {map: sea-shrine-b5, kind: patch, at: [19, 4], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
+      - {map: sea-shrine-b5, kind: transition, at: [19, 4], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
     status: built
   # === end WAT-D ===
   # === WND-O (pass W: owned by WND-O) ===
@@ -761,6 +770,8 @@ stages:
     nonLoadBearing:
       # the generic mutation list (QUEST 5.4: a boss NPC's hideIf), as for Garland at S0
       - {map: sky-castle-5f, kind: npc, at: [12, 8], reason: "the seraph's hideIf only clears the beaten boss off the spire's north end, before the altar"}
+      - {map: sky-castle-5f, kind: patch, at: [15, 6], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
+      - {map: sky-castle-5f, kind: transition, at: [15, 6], reason: "CS-L344: the crystal's quick exit (rule 46) only takes the party out to the dungeon's world entrance it walked in by; it opens behind the boss, so nothing is skipped either way"}
     status: built
   # === end WND-D2 ===
   # === PST (pass W: owned by PST) ===

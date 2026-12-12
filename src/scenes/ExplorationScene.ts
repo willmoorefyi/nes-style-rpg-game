@@ -39,6 +39,7 @@ import { FieldNpcActions } from './exploration/FieldNpcActions.js';
 import { FieldAmbient } from './exploration/FieldAmbient.js';
 import { GAZE_GREEN, hazardStep } from './exploration/FieldHazard.js';
 import { playFieldCutscene } from './exploration/ExplorationCutscenes.js';
+import { FieldActors } from './exploration/FieldActors.js';
 import { cleanupTempScenes } from './exploration/NpcPresence.js';
 import { noWanderTiles, updateWanderers } from './exploration/NpcWander.js';
 import { encounterStepFilter } from './exploration/FieldTiles.js';
@@ -82,6 +83,8 @@ export class ExplorationScene implements Scene {
   private rooms = new FieldRooms(); // PT3-R1: rooms with doors (roofs, the inside mask)
   private sites = new FieldSites(() => this.game.gameFlags, { player: () => this.player, hurt: (d) => hazardStep(this.container, this.game.party.all, d, GAZE_GREEN), // pass CS: levers (M2), sequences (M3), CS-3 rails and gaze
     transition: (t) => { this.fieldTransition.run(t).catch((e) => console.error('Map transition failed:', e)); }, say: (l) => this.dialogManager.start(l), sayThen: (l, done) => this.dialogManager.start(l, done), shake: (ms) => this.camera.shake(ms) });
+  private actors = new FieldActors({ world: () => this.worldContainer, npcs: () => this.npcs, tilemap: () => this.tilemap, shake: (ms, px) => this.camera.shake(ms, px), // CS-L351: cutscene staging
+    make: (id, sprite, x, y) => this.mapLoader.createNpc({ id, sprite, x, y, dialog: [] }) });
   private gates: FieldGateRefusal; // PT3-R1: a shut gate refuses the step in place
   private npcActions: FieldNpcActions;
   private flight: FlightView; // the Mode 7 airship view (docs/MODE7_PLAN.md)
@@ -252,9 +255,11 @@ export class ExplorationScene implements Scene {
         onHeal: () => this.game.events.emit('partyHealed', {}),
         inventory: this.game.inventory, showCard: (t) => { this.music.override('ending'); return this.endCard.show(t); }, music: (t) => this.music.override(t), endGame: () => this.game.scenes.switchTo('title'), // W1-B (GAP-13)
         setVehicle: (v) => this.vehicles.setVehicle(v), // W1-A
+        stage: this.actors.deps(), // CS-L351
       });
     } finally {
       this.cutsceneRunning = false;
+      this.actors.clear();
       this.refreshNpcPresence();
       // a step that threw (e.g. a failed warp) must not leave the field behind the black fade
       if (this.fadeOverlay.overlay.alpha > 0) this.fadeInOnEnter();
@@ -414,7 +419,7 @@ export class ExplorationScene implements Scene {
       this.tilemap?.render();   // world map streamed in only once it closed)
       return;
     }
-    if (this.fieldBusy) return;
+    if (this.fieldBusy) { if (this.cutsceneRunning) { this.actors.update(dt); this.camera.update(); this.tilemap?.render(); } return; }   // CS-L351
     this.fieldHUD.container.visible = true;
     // the conversation box was dismissed: the NPC may turn back
     if (this.talkingNpc) {
@@ -528,7 +533,7 @@ export class ExplorationScene implements Scene {
     this.game.events.off('battleEnd', this.handleBattleEnd);
     this.game.events.off('showDialog', this.handleShowDialog);
     this.ambient.clear();
-    this.rooms.clear(); this.sites.clear();
+    this.rooms.clear(); this.sites.clear(); this.actors.clear();
     this.flight.clear();
     this.worldContainer.removeChildren();
   }

@@ -18,8 +18,8 @@
    "ssh_crystal_lit_0_0",
    "ssh_drowned_bones_0_0",
    "ssh_drowned_shelf_0_0",
-   "ssh_fallen_column_0_0",
-   "ssh_fallen_column_0_1"
+   "ssh_exit_pad_0_0",
+   ""
   ],
   [
    "",
@@ -36,6 +36,8 @@
    ""
   ],
   [
+   "ssh_fallen_column_0_0",
+   "ssh_fallen_column_0_1",
    "ssh_font_0_0",
    "ssh_font_0_1",
    "ssh_kelp_wall_0_0",
@@ -45,11 +47,11 @@
    "ssh_mermaid_statue_0_0",
    "ssh_pearl_hoard_0_0",
    "ssh_sea_globe_0_0",
-   "ssh_shell_brazier_0_0",
-   "ssh_stair_down_0_0",
-   "ssh_stair_down_0_1"
+   "ssh_shell_brazier_0_0"
   ],
   [
+   "",
+   "",
    "",
    "",
    "ssh_kelp_wall_1_0",
@@ -59,15 +61,13 @@
    "ssh_mermaid_statue_1_0",
    "",
    "",
-   "",
-   "ssh_stair_down_1_0",
-   "ssh_stair_down_1_1"
+   ""
   ],
   [
+   "ssh_stair_down_0_0",
+   "ssh_stair_down_0_1",
    "ssh_stair_up_0_0",
    "ssh_stair_up_0_1",
-   "",
-   "",
    "",
    "",
    "",
@@ -78,10 +78,10 @@
    ""
   ],
   [
+   "ssh_stair_down_1_0",
+   "ssh_stair_down_1_1",
    "ssh_stair_up_1_0",
    "ssh_stair_up_1_1",
-   "",
-   "",
    "",
    "",
    "",
@@ -244,10 +244,26 @@
    "kind": "standing",
    "method": "majority x3.833; 51 fringe px cleared"
   },
-  "fallen_column": {
+  "exit_pad": {
    "at": [
     10,
     0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-shrine-pad",
+   "box": 1,
+   "sha256": "b62ad817dfc0ce0ba473d8b0b0bd97a63d782d10ea516969d5780f9989155d0d",
+   "kind": "floor",
+   "method": "majority x4.167; 1 fringe px cleared"
+  },
+  "fallen_column": {
+   "at": [
+    0,
+    2
    ],
    "source": "render",
    "cells": [
@@ -262,7 +278,7 @@
   },
   "font": {
    "at": [
-    0,
+    2,
     2
    ],
    "source": "render",
@@ -278,7 +294,7 @@
   },
   "kelp_wall": {
    "at": [
-    2,
+    4,
     2
    ],
    "source": "render",
@@ -294,7 +310,7 @@
   },
   "lectern": {
    "at": [
-    3,
+    5,
     2
    ],
    "source": "render",
@@ -310,7 +326,7 @@
   },
   "map_table": {
    "at": [
-    4,
+    6,
     2
    ],
    "source": "render",
@@ -326,7 +342,7 @@
   },
   "mermaid_statue": {
    "at": [
-    6,
+    8,
     2
    ],
    "source": "render",
@@ -342,7 +358,7 @@
   },
   "pearl_hoard": {
    "at": [
-    7,
+    9,
     2
    ],
    "source": "render",
@@ -358,7 +374,7 @@
   },
   "sea_globe": {
    "at": [
-    8,
+    10,
     2
    ],
    "source": "render",
@@ -374,7 +390,7 @@
   },
   "shell_brazier": {
    "at": [
-    9,
+    11,
     2
    ],
    "source": "render",
@@ -390,8 +406,8 @@
   },
   "stair_down": {
    "at": [
-    10,
-    2
+    0,
+    4
    ],
    "source": "render",
    "cells": [
@@ -406,7 +422,7 @@
   },
   "stair_up": {
    "at": [
-    0,
+    2,
     4
    ],
    "source": "render",
@@ -421,5 +437,5 @@
    "method": "majority x3.833"
   }
  },
- "note": "the Sea Shrine's prop pack (classic pass D): 20 pieces, every one from the user's ChatGPT renders (self-approved, CS-L294)"
+ "note": "the Sea Shrine's prop pack (classic pass D): 21 pieces, every one from the user's ChatGPT renders (self-approved, CS-L294)"
 }

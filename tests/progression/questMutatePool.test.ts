@@ -18,6 +18,7 @@ import { processHeapFlagMb, runPool, type JobLogEntry } from '../../src/progress
 import { acquirePoolLock } from '../../src/progression/questMutateLock.js';
 import { PrefilledSource } from '../../src/progression/questMutateCheck.js';
 import { mutationLine } from '../../src/progression/questReport.js';
+import { MAX_STATES } from '../../src/progression/questSearch.js';
 import type { StubJob } from '../../src/progression/questMutateWorker.js';
 import { miniContext } from './miniWorld.js';
 
@@ -110,7 +111,7 @@ describe('plan and derive', () => {
   it('the prefilled source throws on a run it lacks (fail-closed)', () => {
     const src = new PrefilledSource(new Map(), new Map());
     const ctx = miniContext();
-    expect(() => src.element(ctx, 'G#0 x', { proof: 'c' })).toThrow('no raw run |3000000|G#0 x|c:');
+    expect(() => src.element(ctx, 'G#0 x', { proof: 'c' })).toThrow(`no raw run |${MAX_STATES}|G#0 x|c:`);
     expect(() => src.baseline(ctx, { proof: 'b', stage: 'S4' })).toThrow('no baseline run plain|b:S4');
   });
 });

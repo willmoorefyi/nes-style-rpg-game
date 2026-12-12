@@ -100,6 +100,16 @@ def cut(sid: str, rec: dict | None = None, gen: Path = HERE) -> tuple[Image.Imag
                 ref = upper_cx(f) + base
             else:
                 tx = int(round(ref - upper_cx(f)))
+            if rec.get("trim_below") and s == 1.0 and cells[3 * r + c][1].shape == f.shape[:2]:
+                # CS-L354 (the giant): outline px the importer inked under the render's own soles are dropped, so the
+                # soles (not an added px) sit on the feet row; the render's own px are never cut
+                low = np.where(cells[3 * r + c][1].any(1))[0].max()
+                under = ys > low
+                if under.any():
+                    f = f.copy()
+                    f[ys[under], xs[under], 3] = 0
+                    trims.append([ROWS[r], FRAMES[c], int(under.sum())])
+                    ys, xs = np.where(f[..., 3] > 0)
             ty = FOOT - lift - ys.max()
             if hover:                                      # 2026-12-03, the keep's bats: a flier keeps its drawn height
                 ty = cells[3 * r + c][2][1] - r * GH

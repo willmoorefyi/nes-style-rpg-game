@@ -78,16 +78,13 @@ npcs:
   chestItem: potion
   chestFlag: CHEST_FIR_D2_B2_ARRIVAL
   dialog: [You found a Potion!]
-- id: fir_d2_hesk
-  sprite: ice_cutter_hesk
-  x: 23
-  y: 10
+- id: fir_d2_shelf
+  sprite: none
+  x: 20
+  y: 9
+  hideIf: FIR_D2_SHELF
   cutscene: {id: fir_d2_shelf, onceFlag: FIR_D2_SHELF}
-  dialog:
-  - condition: FIR_D2_SHELF
-    text: ['Hesk: There''s your stair, and good riddance to the secret. Go carefully. The eye below has never once blinked in my lifetime.']
-  - text: ['An old man in a coat of white furs sits on an upturned bucket, an ice pick across his knees.', 'Hesk: Knock on that shelf and hear it ring. Hollow as a drum. My guild sealed our stair behind
-        it when the eye moved in, and I''m the last who knows where to strike.']
+  dialog: ['A shelf of old grey ice, smoother than the rest. When you knock, it rings hollow.']
 transitions:
 - {x: 22, y: 32, targetMap: ice-cavern-b1, targetEntrance: down}
 - {x: 23, y: 32, targetMap: ice-cavern-b1, targetEntrance: down}

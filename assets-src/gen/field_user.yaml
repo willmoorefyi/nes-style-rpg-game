@@ -1,7 +1,8 @@
 # Pass PT (docs/PLAYTEST_ART_PLAN.md 4.1): user-rendered NPC field sheets, imported by gen/field_user.py. Each recipe
 # names the tracked render (`file`, relative to assets-src/gen/, with its sha256), the height band of its stand frames
 # (adult 84-92, old 80-88, child 50-58, broom 56-72; outside it the sheet is scaled to the band's target), optional
-# `side_faces: right` (the side row was drawn facing right: mirrored) and `walk: hop` (the broom), and the provenance:
+# `side_faces: right` (the side row was drawn facing right: mirrored), `walk: hop` (the broom) and `trim_below: true`
+# (outline px the importer inks under the render's own soles are dropped: the giant, CS-L354), and the provenance:
 # the tool the user rendered it in, the date, the author, the reference pack it was made from (`refs`: file and
 # sha256) and the user's review words once approved.
 boy:
@@ -1022,6 +1023,20 @@ queen:
   approved: "2026-12-04"
   user_review: "NPC field sheet from its pack; imported on request"
 
+false_king:
+  file: user_art/false_king/field_2026-12-12.png
+  sha256: 97cb697e842c5f40fa47d00264036aa35392dfa784dbb5a4e3d6166e3e88d5d3
+  band: adult
+  tool: ChatGPT (interactive)
+  rendered: "2026-12-12"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/classic_fix/story/pack_false_king
+    poses_reference.png: ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e
+  source_name: cfb-false-king-15810af83cb8.png
+  approved: "2026-12-12"
+  user_review: "CS-L340: the Western Keep's false king / Astos, a dark-elf lord in stolen royal robes; self-approved (classic playtest fix)"
+
 # pass NPU (user ruling 2026-12-07): the 26 Bedrock NPC field sheets redrawn by the user in ChatGPT, two per image
 # (packs ~/temp/ff-game/npc_packs/<pack>/); each half cut from the 336 x 288 render at x 0-143 / 192-335
 bahamut:
@@ -1457,3 +1472,20 @@ ice_cutter_brannoc:
   source_name: ice-cavern-npcs-3af9158efdf3.png
   approved: "2026-12-11"
   user_review: "Playtest fix 4 (CS-L194): the Ice Cavern's ice-cutters, self-approved from the Drive render after sprite_lint and the sprite-reviewer"
+giant:
+  file: user_art/giant/field_2026-12-12-fix1.png
+  trim_below: true
+  sha256: bea5edb1987aaa67e57d775ea8d9d99dfe388900f5f5fa8229a14969254f37af
+  band: tall
+  tool: ChatGPT (Drive pipeline)
+  rendered: "2026-12-12"
+  author: user
+  refs:
+    pack: ~/temp/ff-game/classic_fix/art/packs/cfb-giant-walk
+    giant_reference.png: f833794d594a02b47d5dacc2c88cef1a683a5e165dcd521561ae03bba0de38f4
+    poses_reference.png: ef8abd495a9b31d5d8197c68750ff36381c455cf05db6b84a827b1aa58f0318e
+    walk_reference_boy.png: f204b87bde87e3a8e9ce0fd56bf62a4e521583e684014d7d6bf0f376e236c19e
+  source_name: cfb-giant-walk-fix1-ad7780f39ff6.png
+  fix: "cfb-giant-walk-fix1 (sprite-reviewer: down stand on the feet row, side step_right upright)"
+  approved: "2026-12-12"
+  user_review: "self-approved under the classic playtest fix brief"

@@ -141,4 +141,5 @@ export function validateRailFields(data: Rec, width: number, height: number): vo
   if (data.refusals !== undefined) refusals(data.refusals, width, height);   // CS-L172
   if (data.slick !== undefined) slick(data.slick, width, height);
   if (data.noCanoe !== undefined && data.noCanoe !== true) throw new ValidationError('MapData.noCanoe: expected true');
+  if (data.canoe !== undefined && data.canoe !== true) throw new ValidationError('MapData.canoe: expected true');   // CS-L330
 }

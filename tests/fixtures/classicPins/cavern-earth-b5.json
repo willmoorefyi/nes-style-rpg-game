@@ -79,6 +79,17 @@
     7
    ],
    "reason": "classic pass B: the shade kneels south of the altar, which now covers (24, 6)"
+  },
+  "patch:cavern-earth-b5_exit_pad": {
+   "to": [
+    25,
+    7
+   ],
+   "reason": "CS-L344: the crystal exit pad, a new patch on EARTH_CRYSTAL_LIT beside the altar"
+  },
+  "exit:overworld/ert_earth_cave": {
+   "to": true,
+   "reason": "CS-L344: the exit pad's warp transition, closed until the crystal is lit, leads to the dungeon's world entrance"
   }
  }
 }

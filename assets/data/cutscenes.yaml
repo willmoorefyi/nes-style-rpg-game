@@ -156,7 +156,8 @@
 # === end A1-T ===
 # === ELF-O (pass W: owned by ELF-O) ===
 # S6 (docs/WORLD_PLAN.md 4.2, D-W14): Astos's postVictoryCutscene on western-keep-2f. The battle's flag sets
-# ASTOS_DEFEATED; the crystal eye comes only from here, and its last line points the party to Matoya (S7).
+# ASTOS_DEFEATED; the crystal eye comes only from here. CS-L331 (classic playtest 2026-12-12, rule 45): no line names
+# Matoya any more; Elfheim's people and Matoya herself (her stolen eye) point the way (S7).
 # S6: the false king takes the crown (western-keep-2f's `false_king`, behind the crown); ELF_O_CROWN_GIVEN hides him
 # and shows Astos on the same cell (the warp reloads the floor so he stands there), whom the party then talks to.
 - id: elf_o_crown_taken
@@ -191,12 +192,10 @@
       flag: ASTOS_DEFEATED
     - type: give_item
       item: crystal_eye
+    # classic playtest fix (CS-L342, rule 45): no next-step line; Elfheim's people and Matoya herself tell of her
+    # stolen eye, so the player connects the crystal to her
     - type: dialog
       text: "In the ash lies a crystal, cold and clear as an eye. Whoever it was stolen from must be blind without it."
-    # PT3-B4, KEEP (playtest 2026-12-03): the herb chain's pointer from the keep to Matoya (a 1F courtier's line
-    # until the keep became a ruin with no residents)
-    - type: dialog
-      text: "A crystal eye... The witch Matoya, in her cave north of Cornelia, lost one. Her stolen sight may be what this is."
 # === end ELF-O ===
 # === ELF-T (pass W: owned by ELF-T) ===
 # S8 (docs/WORLD_PLAN.md 4.2): the sleeping prince in elfheim-castle-chamber, behind `requiredItem: herb` (GT-9).
@@ -234,7 +233,7 @@
 # === end ELF-T ===
 # === ELF-D (pass W: owned by ELF-D) ===
 # S5: the postVictoryCutscene of the Marsh Cave guard (marsh-cave-b3, npc elf_d_bier, piscodemon x3); it gives the
-# crown (D-W14) and points the party at the Western Keep on the arm.
+# crown (D-W14). CS-L331: Elfheim's marsh hint and the bier's carving point at the keep, not this scene.
 - id: elf_d_crown
   steps:
     - type: dialog
@@ -246,7 +245,7 @@
     - type: dialog
       text: "The crown is light, cold, and furred with marsh-rot. Under the green, the silver is worked with reeds."
     - type: dialog
-      text: "The bier's carving says it belongs to whoever rules the keep. The keep on the northern arm waits for one."
+      text: "The bier's carving says it belongs to whoever rules the keep."
 # === end ELF-D ===
 # === ERT-O (pass W: owned by ERT-O) ===
 # S10: Nerrick takes the TNT (dwarf-hall, npc ert_nerrick, requiredItem tnt) and blasts the isthmus saddle; the patch
@@ -273,6 +272,9 @@
       text: "Nerrick: \"The sea is through! Sail west by the cut and you'll reach the open water, and Melmond past it.\""
 # S12: the giant (giant-tunnel, npc ert_giant, requiredItem ruby, hideIf TITAN_FED) eats the ruby and clears the throat.
 - id: ert_giant_feast
+  # CS-L351 (classic playtest 2026-12-12): he stands up, stomps to his niche (a shake at every step) and lies down
+  # asleep. The staging is drawing only (src/systems/cutsceneStage.ts); TITAN_FED places him for good (the patches
+  # ert_giant_moved / ert_giant_sleeps and the asleep NPC), so a later visit or a save finds him in the niche.
   steps:
     - type: dialog
       text: "You hold out the ruby. The giant pinches it from your palm, as delicately as a man taking a cherry."
@@ -280,16 +282,41 @@
       item: ruby
     - type: dialog
       text: "Crunch. A long, warm sigh fills the tunnel. \"Good. GOOD. Now sleep.\""
-    - type: fade_out
-      duration: 500
+    - type: patch_view
+      patch: ert_giant_sleeps
+      hidden: true
     - type: set_flag
       flag: TITAN_FED
+    - type: actor
+      npc: ert_giant_walker
+      sprite: giant
+      x: 15
+      y: 10
+      facing: left
+    - type: shake
+      duration: 500
+      px: 10
+    - type: wait
+      duration: 600
+    - type: npc_walk
+      npc: ert_giant_walker
+      path: [[14, 10], [13, 10], [13, 9], [13, 8], [13, 7], [13, 6]]
+      stepMs: 560
+      shake: {ms: 260, px: 6}
     - type: wait
       duration: 400
-    - type: fade_in
-      duration: 600
+    - type: actor_remove
+      npc: ert_giant_walker
+    - type: patch_view
+      patch: ert_giant_sleeps
+      hidden: false
+    - type: shake
+      duration: 450
+      px: 8
+    - type: wait
+      duration: 700
     - type: dialog
-      text: "The giant has squeezed himself into a niche in the wall, snoring. The way west is open."
+      text: "The giant curls up in a niche in the wall and starts to snore. The way west is open."
 # S12: Sarda (sage-cave, npc ert_sarda) gives the rod once VAMPIRE_DEFEATED is set.
 - id: ert_sarda_rod
   steps:
@@ -353,7 +380,7 @@
 # === end ERT-T ===
 # === ERT-D (pass W: owned by ERT-D) ===
 # S11 (docs/WORLD_PLAN.md 4.3, D-W14): the vampire's postVictoryCutscene on cavern-earth-b3. The battle's flag sets
-# VAMPIRE_DEFEATED; the ruby comes only from here, and the last line points the party to the giant's tunnel (S12).
+# VAMPIRE_DEFEATED; the ruby comes only from here (CS-L331: no pointer to the giant; Melmond's giant hint, S12).
 - id: ert_vampire_falls
   steps:
     - type: dialog
@@ -364,8 +391,7 @@
       item: ruby
     - type: dialog
       text: "Among the folds lies a stone as red as an ember. It is warm, and it beats faintly, like something alive."
-    - type: dialog
-      text: "Somewhere in the range west of Melmond, they say, a giant blocks the only road. Giants eat stones."
+    # CS-L331: no pointer to the giant here (Melmond's giant hint says he eats red stones)
 # S13: the Rime Sovereign's postVictoryCutscene on cavern-earth-b5 (the battle's flag sets EARTH_CAVE_COMPLETE; the
 # script sets it too). The warp reloads the floor, so his shade (showIf EARTH_CAVE_COMPLETE) kneels at the altar.
 - id: ert_lich_falls
@@ -403,7 +429,7 @@
     - type: dialog
       text: "The grey crystal drinks the shade's light and blooms a deep, living brown. The cavern floor grows warm."
     - type: dialog
-      text: "Far above, the rot in the soil begins to loosen its grip. The sages by the crescent lake will feel it."
+      text: "Far above, the rot in the soil begins to loosen its grip."
 # === end ERT-D ===
 # === FIR-O (pass W: owned by FIR-O) ===
 # S17 (WORLD 4.4): the buried hull's hatch takes the levistone; the dune pours off the hull, the ship lifts clear and
@@ -477,12 +503,13 @@
       text: "Somewhere far above, the mountain lets out a long breath, and the heat in the stone eases."
 # === end FIR-D1 ===
 # === FIR-D2 (pass W: owned by FIR-D2) ===
-# S16: talking to Hesk the ice-cutter by the shelf (ice-cavern-b2, npc fir_d2_hesk) breaks the ice shelf; the patch
-# `fir_d2_shelf` opens the stair hall for good on FIR_D2_SHELF.
+# S16: striking the ice shelf (ice-cavern-b2, its talk-only target fir_d2_shelf; CS-L330: Hesk the ice-cutter is gone,
+# Brannoc in B1's arrival room tells where to strike) breaks it; the patch `fir_d2_shelf` opens the stair hall for
+# good on FIR_D2_SHELF.
 - id: fir_d2_shelf
   steps:
     - type: dialog
-      text: "Hesk spits on his palms and sets the pick in your hands. \"Two hand-widths from the floor, where the grey turns white. Swing like you mean it.\""
+      text: "Two hand-widths from the floor the grey ice turns white. You set your blade there and swing."
     - type: dialog
       text: "The first blow rings. The second sings. On the third the whole shelf shivers, then slides down in plates as big as doors."
     - type: fade_out
@@ -494,7 +521,7 @@
     - type: dialog
       text: "Behind the fallen ice a hall of old cut stone breathes out cold air. A stair goes down into the blue dark."
 # S16: the postVictoryCutscene of the eye's vault (ice-cavern-b3, npc fir_d2_stone; evil_eye, ice_gigas, dark_wizard
-# x2); it sets EVIL_EYE_DEFEATED and gives the levistone (D-W14) and points the party at the buried hull in the desert.
+# x2); it sets EVIL_EYE_DEFEATED and gives the levistone (D-W14). CS-L331: no pointer to the buried hull.
 - id: fir_evil_eye_falls
   steps:
     - type: dialog
@@ -505,8 +532,7 @@
       item: levistone
     - type: dialog
       text: "The stone settles into your palm, then tugs upward, light as a held breath. It wants the sky."
-    - type: dialog
-      text: "Somewhere south, under the sand of the desert, an old hull is waiting for exactly this."
+    # CS-L331: no pointer to the hull here (Crescent's old scholar tells of the ship's stern in the sand)
 # === end FIR-D2 ===
 # === ORD-O (pass W: owned by ORD-O) ===
 # S18 (WORLD 4.5): the stone steward of citadel-1f holds the empty throne's crown; setting it back on the throne opens
@@ -537,7 +563,7 @@
     - type: dialog
       text: "A disc of black stone lies where its heart was, cut with the citadel's sign. It is warm in your hand."
     - type: dialog
-      text: "Behind the dais, a stair has opened in the floor. Far to the east, out over the isles, something vast answers with a roar."
+      text: "Behind the dais, a stair has opened in the floor."
 # S19 (optional): Bahamut takes the seal and names the party anew (the NPC's action, classUpgrade on CLASS_UPGRADED,
 # follows the cutscene).
 - id: ord_bahamut_trial
@@ -590,7 +616,7 @@
     - type: give_item
       item: slab
     - type: dialog
-      text: "The grey tablet lies on the steps, cut with rows of marks no one here can read. Someone on the land might."
+      text: "The grey tablet lies on the steps, cut with rows of marks no one here can read."
 # === end WAT-D ===
 # === WND-O (pass W: owned by WND-O) ===
 # S26 (docs/WORLD_PLAN.md 4.7): Lufenia's elder hands over the chime once the party can read Lufenian (his NPC's

@@ -89,8 +89,8 @@ def build() -> Floor:
             ["Fenwarden Ysolde: Keep to the planks. The brown shoals look like firm ground, and they eat your boots "
              "and then your feet.", "Both stairs go down to the same hall, the old ones say. They are wrong. The "
              "hall below was split when the barrow sank."],
-            ["Fenwarden Ysolde: The water has gone still since you came up. Whatever kept the barrow is quiet.",
-             "The crown you carry was never the marsh's to keep. Take it north to the keep on the arm."])},
+            # CS-L331 (classic playtest 2026-12-12, rule 45): no pointer to the keep once the guard falls
+            ["Fenwarden Ysolde: The water has gone still since you came up. Whatever kept the barrow is quiet."])},
     ]
     # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U9): FF1's door rooms, unlocked
     f.room("south_room", [(22, 23, 31, 27)], [(26, 28)])

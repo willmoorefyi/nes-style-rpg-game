@@ -13,6 +13,8 @@ export interface MapRenderer {
   setCamera(camera: Camera): void;
   render(): void;
   markDirty(): void;
+  /** CS-L351: baked maps only: the patch ids drawn as off whatever their flags (a cutscene's `patch_view`). */
+  readonly heldPatches?: Set<string>;
   readonly width: number;
   readonly height: number;
 }

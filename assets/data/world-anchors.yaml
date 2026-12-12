@@ -22,7 +22,8 @@ fit:
 hike:
   floor: 25
   cap: 50
-  sites: {wat_onrac: walking, wat_waterfall: canoe, wat_caravan: walking, wnd_mirage: walking, wnd_lufenia: walking}
+  sites: {wat_onrac: walking, wat_waterfall: canoe, wat_caravan: walking, wnd_mirage: walking, wnd_lufenia: walking,
+          ord_citadel: walking}           # CS-L360 (playtest 2026-12-12): the Citadel of Trials, a walk in from its meadow
 anchors:
   - {name: cornelia, entrance: cornelia, place: "Cornelia, south-gate arrival", region: a1, owner: NW-3, built: true,
      ref: [0, 0], target: [146, 155], note: "CORNELIA_NW (2.2); act 1's pins are today's cells relative to it, delta (+54, +44)"}

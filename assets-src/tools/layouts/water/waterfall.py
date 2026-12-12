@@ -31,6 +31,14 @@ MAP, W, H = "waterfall-cave", 56, 44
 GAP = (48, 49)                                   # the exit on the bottom row, back to the ledge
 CHANCE = 8                                       # pass S1 (S1-4e): FF1's dungeon chance, 8/256 (D-S2)
 CHANNEL = (30, 31)                               # the channel of falls water across the spray hall
+# classic playtest fix (CS-L343): the vault's guardians rise in the passage up from the spray hall, now one cell wide,
+# so every way to the automaton steps on GUARD_AT (a tile attack, once by its flag; no Run: isBoss)
+GUARD_AT = (4, 8)
+GUARD = {"x": GUARD_AT[0], "y": GUARD_AT[1], "enemyIds": ["dragon_zombie", "dragon_zombie", "dragon_zombie",
+                                                            "king_mummy", "king_mummy"],
+         "flag": "WAT_O_FALLS_GUARD", "isBoss": True,
+         "message": "The spray in the passage thickens and goes cold. Out of it climb the vault's old wardens: the bones "
+                    "of three drakes the sky folk bound to this door, and two gold-masked kings wrapped for the grave."}
 HEADER = """Concept: a sanctum hidden behind the falls, where an automaton of old make has stood watch over a humming cube
   for centuries; the falls' water pours down the spray hall's north wall into a cut channel and the spray drips off
   every wall.
@@ -38,8 +46,8 @@ Distinct: three long halls stacked behind the curtain of the falls, each turning
   channel splitting the spray hall, crossed by one footbridge; tide pools in the drip gallery; the automaton's
   workbench and a worn statue whose plinth shows its twin.
 Topology: one floor, no stairs: entry ramp -> curtain hall (west) -> stair-cut -> drip gallery (east) -> cleft ->
-  spray hall (west, over the footbridge) -> passage -> the vault (the automaton). Seven chests in wall nooks beside
-  the way. No boss."""
+  spray hall (west, over the footbridge) -> passage (its wardens' fight, CS-L343) -> the vault (the automaton). Seven
+  chests in wall nooks beside the way. No boss."""
 AUTOMATON = {
     "id": "automaton", "x": 14, "y": 4, "sprite": "robot_ancient", "tint": "#c8a860",
     "dialog": [
@@ -86,7 +94,7 @@ def build() -> Floor:
     g.carve(CHANNEL[0], 11, CHANNEL[1], 17, "≈")             # ... cut by the channel of falls water ...
     for x0, y0, x1, y1 in ((20, 22, 22, 23), (40, 32, 42, 33), (11, 11, 13, 12)):
         g.rect(x0, y0, x1, y1, "W")              # rock shoulders jutting from the north walls
-    g.carve(4, 6, 5, 10)                         # the passage up from the spray hall ...
+    g.carve(4, 6, 4, 10)                         # the passage up from the spray hall (one cell wide, CS-L343) ...
     g.carve(4, 4, 7, 5)                          # ... and in at the vault's west door
     g.carve(8, 3, 21, 7)                         # the vault
     g.rect(9, 4, 20, 6, "+")                     # its floor of fern moss, kept by the spray
@@ -108,6 +116,7 @@ def build() -> Floor:
     f.transitions += [{"x": x, "y": H - 1, "targetMap": "overworld", "targetEntrance": "wat_waterfall"} for x in GAP]
     # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U18): FF1's door rooms, unlocked
     f.room("vault", [(8, 3, 21, 7)], [(7, 4), (7, 5)])
+    f.encounters_.append(dict(GUARD))
     return f
 
 
@@ -147,7 +156,7 @@ def main() -> None:
            "The spray is cold. Through it, the far side of the hall flickers like a picture under water.")
     f.look(10, 5, "The automaton's workbench: gears, springs and a lens on a brass arm.",
            "Every tool is laid out in order, oiled, waiting for a hand that has not come in a thousand years.")
-    f.keep([(x, y) for x in (4, 5) for y in range(6, 11)] + [(x, y) for x in range(46, 51) for y in range(18, 22)]
+    f.keep([(4, y) for y in range(6, 11)] + [(x, y) for x in range(46, 51) for y in range(18, 22)]
            + [(x, y) for x in range(4, 9) for y in range(28, 32)])
     print(f.write_classic(HEADER, {"arrival": [GAP[0], H - 2]}, chance=CHANCE, table=COAST_TABLE,
                           backdrop="waterfall", extra={"canSave": True, "no_static_chokepoints": True}))

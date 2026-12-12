@@ -3,6 +3,8 @@ name: Dock Test
 width: 20
 height: 14
 tilesets: [overworld]
+# CS-L330: the canoe floats only on the world map; this fixture stands in for it
+canoe: true
 
 # W1-A fixture (docs/WORLD_PLAN.md 5.2, docs/QUEST_PLAN.md 4.2): a docked variant of test-overworld. The ship is parked
 # at the dock (10, 6) off the jetty's tip (9, 6), with no requiredFlag; a second dock (14, 8) lies off the east island

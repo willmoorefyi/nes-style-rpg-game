@@ -32,5 +32,17 @@
    34
   ]
  },
- "moved": {}
+ "moved": {
+  "patch:sky-castle-5f_exit_pad": {
+   "to": [
+    15,
+    6
+   ],
+   "reason": "CS-L344: the crystal exit pad, a new patch on WIND_CRYSTAL_LIT beside the altar"
+  },
+  "exit:overworld/wnd_mirage": {
+   "to": true,
+   "reason": "CS-L344: the exit pad's warp transition, closed until the crystal is lit, leads to the dungeon's world entrance"
+  }
+ }
 }

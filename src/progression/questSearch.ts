@@ -35,9 +35,10 @@ export function createModel(world: QuestWorld, cat: QuestCatalog): QuestModel {
   return { world, cat, places: new PlaceIndex(world, cat), order: new Map(cat.events.map((e, i) => [e.id, i])) };
 }
 
-/** The exact search's default cap: 3,000,000 states (NW-5; INT-W2c's 1,000,000 was too small for the 256x256 NW
- *  world: its full graph is 1,348,366 states and `--stage S30`'s 2,096,640). */
-export const MAX_STATES = 3_000_000;
+/** The exact search's default cap: 4,000,000 states (NW-5's 3,000,000, INT-W2c's 1,000,000 before it; int-classic's
+ *  playtest-fix batch: `--stage S30` and `--from-reset`'s S30 entry grew to 3,443,040 states, 7.1 GB resident, with the
+ *  Waterfall guardian's local flag open at every later stage). */
+export const MAX_STATES = 4_000_000;
 
 export interface SearchOptions {
   start?: QuestState;

@@ -85,7 +85,8 @@ def build() -> Floor:
                     "it won't hold a cat. My brother went through it once and came up in a sealed hole a floor down. "
                     "He climbed the old stair out, white as a ghost.",
                     "The stair you'll find is not the end of it. My father hid the last stair behind a shelf of ice "
-                    "on the lower floor, to keep the quarry to ourselves. Old Hesk still sits by it."]))},
+                    "on the lower floor, to keep the quarry to ourselves. Knock and it rings hollow. Strike it two "
+                    "hand-widths from the floor, where the grey turns white."]))},   # CS-L330: Hesk's clue, here
     ]
     return f
 

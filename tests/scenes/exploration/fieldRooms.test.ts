@@ -6,7 +6,7 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { Container, Sprite, Texture } from 'pixi.js';
-import { roomAt, sameRegion, shownCells, roomView } from '../../../src/scenes/exploration/roomState.js';
+import { roomAt, sameRegion, shownCells, roomView, withExits } from '../../../src/scenes/exploration/roomState.js';
 import { FieldRooms } from '../../../src/scenes/exploration/FieldRooms.js';
 import { FieldAmbient } from '../../../src/scenes/exploration/FieldAmbient.js';
 import { aboveZIndex } from '../../../src/rendering/BakedMapRenderer.js';
@@ -254,12 +254,13 @@ describe('FieldRooms: the mask covers everything but the room (integrator review
       it(`${m.id} ${r.id}: inside, only the room's own walkable cells show`, () => {
         const col = new CollisionMap(m);
         const walk = (x: number, y: number) => col.isWalkable(x, y);
-        const shown = shownCells(r, m.width, m.height, walk);
+        const live = withExits(m.rooms!, m.transitions ?? []).find((q) => q.id === r.id)!;   // CS-L350: its stairs too
+        const shown = shownCells(live, m.width, m.height, walk);
         const leaks: string[] = [];
         for (const i of shown) {
           const x = i % m.width;
           const y = Math.floor(i / m.width);
-          if (walk(x, y) && !inRoom(r, x, y)) leaks.push(`${x},${y}`);
+          if (walk(x, y) && !inRoom(live, x, y)) leaks.push(`${x},${y}`);
         }
         expect(leaks).toEqual([]);
         for (const [x0, y0, x1, y1] of r.rects) {

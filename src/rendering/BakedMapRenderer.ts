@@ -62,7 +62,7 @@ export interface BakedMapOptions {
 }
 
 interface PatchSprite {
-  sprite: Container; flag: string; x0: number; y0: number; x1: number; y1: number;
+  id: string; sprite: Container; flag: string; x0: number; y0: number; x1: number; y1: number;
   /** CS-L146: a `flow` patch's cells, each its own sprite revealed from its delay (patchFlow.ts). */
   cells?: { sprite: Sprite; delay: number }[];
   /** CS-3 (index Q9): a lever's patch crossfades over `PATCH_FADE_MS` when its flag flips (the rules change at once). */
@@ -82,6 +82,8 @@ export class BakedMapRenderer implements MapRenderer {
   readonly roomTextures: RoomTextures;
   private readonly chunks: { sprite: Sprite; col: number; row: number }[] = [];
   private readonly patchSprites: PatchSprite[] = [];
+  /** CS-L351: patches a cutscene keeps out of view while it plays (`patch_view`); drawing only, never saved. */
+  readonly heldPatches = new Set<string>();
   private readonly streamed: StreamedChunks | null = null;
   private camera: Camera | null = null;
   private readonly chunkPx: number;
@@ -151,7 +153,7 @@ export class BakedMapRenderer implements MapRenderer {
     for (const p of this.patchSprites) {
       const dx = p.sprite.x / TILE_SIZE - p.x0;
       const dy = p.sprite.y / TILE_SIZE - p.y0;
-      const on = this.hasFlag?.(p.flag) ?? false;
+      const on = !this.heldPatches.has(p.id) && (this.hasFlag?.(p.flag) ?? false);
       if (on !== p.on) { p.on = on; p.since = p.fades ? now : -Infinity; }
       const t = Math.min(1, Math.max(0, (now - p.since) / PATCH_FADE_MS));
       p.sprite.alpha = on ? t : 1 - t;
@@ -254,7 +256,7 @@ export class BakedMapRenderer implements MapRenderer {
       sprite.visible = false;
       this.container.addChild(sprite);
       const on = this.hasFlag?.(p.flag) ?? false;
-      this.patchSprites.push({ sprite, flag: p.flag, x0, y0, x1, y1, cells, fades: levers.has(p.flag), on, since: -Infinity });
+      this.patchSprites.push({ id: p.id, sprite, flag: p.flag, x0, y0, x1, y1, cells, fades: levers.has(p.flag), on, since: -Infinity });
     }
   }
 }

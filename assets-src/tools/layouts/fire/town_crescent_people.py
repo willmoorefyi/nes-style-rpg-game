@@ -107,6 +107,12 @@ def npcs() -> list[dict]:
             ["Father helped tar your canoe's seams. If it leaks, he says, blame the sages."],
             ["Father's mending every hull in the boathouse. He says the lake folk will travel again soon."],
             ["Father builds boats, but nobody buys. Where would they sail? The rivers run into the ring and stop."])),
+        # CS-L335: Hesk, out of the Ice Cavern (no people past a dungeon's entry, rule 44), retired to the lake
+        npc("ice_cutter", "ice_cutter_hesk", 33, 27, said(
+            ["Forty winters I cut ice in the frost hollow, me and Brannoc. He still goes down. I sit by warm water now.",
+             "Ice is honest, friend. Grey is old, white is new, and old ice rings when there's nothing behind it."],
+            ["The hollow beside the volcano breathes white mist again. Brannoc will be down there in it, the old fool."],
+            ["My knees gave out in the frost hollow, so I sell lake ice instead. Same work, less dying."])),
         npc("old_scholar", "scholar", 16, 30, said(
             ["A canoe in the right hands opens half a continent. I'd write that down if I weren't so old.",
              "Paddle east past the desert lake and look for a ship's stern in the sand. A sky-ship, they say, the aeronauts' own.",

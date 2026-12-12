@@ -185,7 +185,7 @@ npcs:
   - condition: EARTH_CRYSTAL_LIT
     text: [I felt the crystal wake from the road. It was like a held breath let go., 'The earth is whole. Three more lights to go, they say: fire, water and wind.']
   - text: [I came to pray at the earth shrine in the badlands. Its roof has fallen in. Roots have split the altar., A crystal of earth sleeps somewhere under this land. I would like to see it wake before
-        I die.]
+        I die., 'When it wakes, the sages of Crescent Lake will know it first. They watch over all four crystals, far over the sea to the south-east.']
   wander: true
 transitions:
 - {x: 45, y: 19, targetMap: overworld, targetEntrance: ert_melmond}

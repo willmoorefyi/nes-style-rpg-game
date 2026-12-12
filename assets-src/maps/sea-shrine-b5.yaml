@@ -254,6 +254,7 @@ transitions:
 - {x: 16, y: 48, targetMap: sea-shrine-b4, targetEntrance: down}
 - {x: 3, y: 51, targetMap: sea-shrine-b4, targetEntrance: down_west}
 - {x: 4, y: 51, targetMap: sea-shrine-b4, targetEntrance: down_west}
+- {x: 19, y: 4, targetMap: overworld, targetEntrance: wat_onrac, effect: warp, requiredFlag: WATER_CRYSTAL_LIT}
 encounterChance: 8
 encounters:
 - groups:
@@ -281,6 +282,11 @@ face_phase: band_top
 edge_blend: {kerb: true, soft: false, foam: glint, ground2: +, rubble: clt_sea_shrine_rubble}
 no_static_chokepoints: false
 inspect:
+- x: 19
+  y: 4
+  text:
+  - condition: WATER_CRYSTAL_LIT
+    text: [A ring of light hums on the floor. It would carry you back out to the open air.]
 - x: 19
   y: 3
   text:
@@ -339,6 +345,20 @@ patches:
     x: 19
     y: 2
     on_wall: true
+- id: sea-shrine-b5_exit_pad
+  flag: WATER_CRYSTAL_LIT
+  ground: +
+  cells:
+  - [19, 4]
+  terrain: 8
+  objects:
+  - type: deco
+    parts:
+    - [ssh_exit_pad_0_0]
+    x: 19
+    y: 4
+    block: false
+    behind_rows: 0
 scriptedEncounters:
 - x: 15
   y: 7
@@ -349,6 +369,7 @@ scriptedEncounters:
   postVictoryCutscene: wat_drowned_falls
   message: The king lifts his head. "You came down through my sea. Then you know it is calm. Stay, and you will never be afraid of a storm again."
 ambient:
+- {kind: flame, x: 19, y: 4, ox: 24, oy: 24, style: cyan, glow: 30, requiredFlag: WATER_CRYSTAL_LIT}
 - {kind: flame, prop: candelabra, x: 13, y: 48}
 rooms:
 - id: south_vestibule

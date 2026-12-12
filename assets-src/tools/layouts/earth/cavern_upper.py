@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cavern_common import GHOST, SEAL_TEXT, WALL, Floor, erc, place, preview, table  # noqa: E402
+from cavern_common import SEAL_TEXT, WALL, Floor, erc, place, preview, table  # noqa: E402
 
 B1_TABLE = table((3, [("mummy", 2, 4)]), (3, [("troll", 1, 3)]), (2, [("cockatrice", 1, 2), ("wight", 1, 2)]),
                  (2, [("wight", 2, 4)]))
@@ -219,7 +219,6 @@ def b3() -> Floor:
                    "hideIf": DONE, "dialog": [
                        "A pale young man in a red-lined cape rises from beside his bier, licking cold lips.",
                        "Vampire: Living blood, this deep? The ground went dry years ago. I'll have you instead."]})
-    r.npcs.append({"id": "ert_d_crypt_ghost", "sprite": "old_man", "tint": "#a9b6c8", "x": 7, "y": 13, "dialog": GHOST})
     r.gates.append({"x": SEAL[0], "y": SEAL[1], "requiredItem": "rod", "flag": "EARTH_SEAL_BROKEN", "permanent": True,
                     "message": SEAL_TEXT})
     r.encounters_.append({"x": VAMPIRE[0], "y": VAMPIRE[1], "npc": "ert_d_vampire",

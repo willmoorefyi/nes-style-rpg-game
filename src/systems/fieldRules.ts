@@ -13,7 +13,7 @@ import { npcPresent, resolveNPCDialog, TerrainType } from '../types/index.js';
 import type {
   Dock, FieldMode, Hazard, KeyItemGate, MapData, MapNPC, MapTransition, ScriptedEncounter, VehicleState,
 } from '../types/index.js';
-import { stepMode, vehicleCanLand, vehicleTerrainAllows, type CellReader } from './fieldRulesVehicles.js';
+import { canoeAllowedOn, stepMode, vehicleCanLand, vehicleTerrainAllows, type CellReader } from './fieldRulesVehicles.js';
 import { conditionMet, dueEncounterWhere, flagsMet } from './fieldRulesNpc.js';
 import { canonOf, isStep } from './worldWrap.js';
 
@@ -141,7 +141,7 @@ export function cellReader(map: MapData, state: FieldState): CellReader {
     walkable: (t) => terrainAllows('walking', t), staticNpc: (c) => staticNpcAt(map, k(c), state) !== null,
     dock: (c) => dockFor(map, k(c)) !== null, gate: (c) => gateAt(map, k(c)) !== null,
     transition: (c) => { const q = k(c); return map.transitions.some((t) => t.x === q.x && t.y === q.y); },
-    noCanoe: map.noCanoe === true,
+    noCanoe: !canoeAllowedOn(map), // CS-L330: the canoe only on the world map
   };
 }
 

@@ -29,6 +29,38 @@ export function sameRegion(rooms: readonly RoomDef[] | undefined, a: Cell, b: Ce
 }
 
 /**
+ * The rooms with their exits (CS-L350, the classic playtest of 2026-12-12): a transition cell 4-adjacent to a room's
+ * rects (a stair cut into its back wall, its walkable foot row just outside the interior box) belongs to that room,
+ * so the inside view shows it and the wall art above it, and the hero on it still sees the room. Before, the mask
+ * blacked out the stair's foot row (a black bar over the stairway's lower half on six maps). Each exit run is added
+ * as a one-row or one-column rect; a cell already in a room's rects or doors is left alone.
+ */
+export function withExits(rooms: readonly RoomDef[], transitions: readonly Cell[]): RoomDef[] {
+  const taken = (c: Cell) => rooms.some((r) => inRects(r, c) || isDoor(r, c));
+  const free = transitions.filter((t) => !taken(t));
+  const claimed = new Set<string>();
+  return rooms.map((room) => {
+    const cells: Cell[] = [];
+    const near = (c: Cell) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+      const n = { x: c.x + dx, y: c.y + dy };
+      return inRects(room, n) || cells.some((e) => e.x === n.x && e.y === n.y);
+    });
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const t of free) {
+        if (claimed.has(`${t.x},${t.y}`) || !near(t)) continue;
+        claimed.add(`${t.x},${t.y}`);
+        cells.push({ x: t.x, y: t.y });
+        grew = true;
+      }
+    }
+    if (!cells.length) return room;
+    const extra = cells.map((c) => [c.x, c.y, c.x, c.y] as [number, number, number, number]);
+    return { ...room, rects: [...room.rects, ...extra] };
+  });
+}
+
+/**
  * The cells the inside view of `room` shows (indices y * width + x): its rects and doors, its back wall (the
  * unwalkable cells up to BACK_WALL_ROWS above each rect's top, in the rect's columns), and every unwalkable cell
  * 8-adjacent to those (its side and front walls). Every walkable cell outside the room stays dark.

@@ -4,7 +4,7 @@
 
 The submarine from Onrac's dry dock surfaces in the berth pool at the foot of the nave and ties up at a plank pier
 (stepping back onto the pier's end sails home, once Onrac is built). The berth hall runs across the nave's foot; the nave climbs north
-between pillars and four tide pools to the dry apse, where the echo of a sea priest still keeps the font. Two
+between pillars and four tide pools to the dry apse, where a sea priest once kept the font. Two
 transepts open off the nave's middle: the west one holds the stair up (B2, the cloister, then the grotto above), the
 east one opens on the drowned aisle, two walks either side of a long pool joined only at the south end, with the
 stairwell down (B4, the flooded halls, then the throne) at the head of the east walk. Six chests, each at the end of
@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
-from shrine_common import NOTE, Floor, chest, place, talk  # noqa: E402
+from shrine_common import NOTE, Floor, chest, place  # noqa: E402
 from common import MAPS  # noqa: E402
 from stubs import is_stub  # noqa: E402
 
@@ -85,14 +85,7 @@ def build() -> Floor:
         chest("b3_aisle_drain", "hi_potion", "a Hi-Potion", 50, 38),                 # S1-4e
         chest("b3_aisle_bay", "ether", "an Ether", 57, 18),
         chest("b3_aisle_niche", "phoenix_down", "a Phoenix Down", 44, 3),
-        {"id": "wat_d_echo", "sprite": "old_man", "tint": "#9cc4d4", "x": 22, "y": 7, "dialog": talk(
-            ["A priest in a robe of sea-silk stands by the font. You can see the pillars through him.",
-             "\"Up is the sea folk's grotto, the last dry rooms. They will tell you what they know, if you ask "
-             "gently.\"",
-             "\"Down is where the king went when he gave the water his kingdom. He took the tablet of the sky folk "
-             "with him. He keeps it still.\""],
-            ["The priest is fainter now, and he is smiling.",
-             "\"The crystal shines again. Listen: you can hear the tide going out, for the first time in an age.\""])},
+        # CS-L330 (rule 44): the priest's echo by the font is gone (the nave by the Onrac door is the way in)
     ]
     return f
 

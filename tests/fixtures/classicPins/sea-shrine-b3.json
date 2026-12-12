@@ -64,6 +64,10 @@
     19
    ],
    "reason": "CS-L287: the south niche ends on row 19, leaving a 3-row wall (top and 2-row face) over the berth passage below it; its chest one cell up inside it"
+  },
+  "npc:wat_d_echo": {
+   "to": null,
+   "reason": "CS-L330 (classic playtest 2026-12-12, rule 44): no people past a dungeon's entryway; removed"
   }
  }
 }

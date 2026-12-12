@@ -1,0 +1,140 @@
+{
+ "job": "cfb-sky-clouds",
+ "title": "classic playtest fix: the Sky Castle's cloud sea",
+ "render_size": [
+  1536,
+  1024
+ ],
+ "guide_px_per_cell": 200,
+ "guide_px_per_native_px": 4.166666666666667,
+ "cell": 48,
+ "background": "#FF00FF",
+ "pieces": [
+  {
+   "n": 1,
+   "piece": "sky_cloud_bank_large",
+   "cells": [
+    4,
+    2
+   ],
+   "native": [
+    192,
+    96
+   ],
+   "box": [
+    36,
+    36,
+    800,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "sky-castle"
+  },
+  {
+   "n": 2,
+   "piece": "sky_cloud_bank",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    900,
+    36,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "sky-castle"
+  },
+  {
+   "n": 3,
+   "piece": "sky_cloud_tower",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    36,
+    520,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "sky-castle"
+  },
+  {
+   "n": 4,
+   "piece": "sky_cloud_wisp",
+   "cells": [
+    3,
+    1
+   ],
+   "native": [
+    144,
+    48
+   ],
+   "box": [
+    500,
+    520,
+    600,
+    200
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "sky-castle"
+  },
+  {
+   "n": 5,
+   "piece": "sky_cloud_puff",
+   "cells": [
+    1,
+    1
+   ],
+   "native": [
+    48,
+    48
+   ],
+   "box": [
+    500,
+    800,
+    200,
+    200
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "sky-castle"
+  },
+  {
+   "n": 6,
+   "piece": "sky_cloud_drift",
+   "cells": [
+    2,
+    2
+   ],
+   "native": [
+    96,
+    96
+   ],
+   "box": [
+    1120,
+    520,
+    400,
+    400
+   ],
+   "kind": "floor",
+   "state": null,
+   "site": "sky-castle"
+  }
+ ]
+}

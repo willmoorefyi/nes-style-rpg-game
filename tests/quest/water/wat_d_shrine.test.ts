@@ -88,7 +88,7 @@ describe('WAT-D: the Sea Shrine floors', () => {
       for (const e of Object.keys(m.entrances ?? {})) {
         const open = distances({ ...m, npcs: [] }, at(m, e));
         const withNpcs = distances(m, at(m, e));
-        for (const t of m.transitions) {
+        for (const t of m.transitions.filter((x) => !x.requiredFlag)) {   // CS-L344: the exit pad opens behind the boss
           const k = `${t.x},${t.y}`;
           if (open.has(k)) expect(withNpcs.has(k), `${m.id} ${e} -> ${t.targetMap}`).toBe(true);
         }

@@ -82,10 +82,7 @@ def b4() -> Floor:
     r.chest("b4_stair", "soft", "a Soft", 50, 9)
     r.chest("b4_drift_s", "phoenix_down", "a Phoenix Down", 34, 36)   # pass S1 (S1-4b): FF1's size, more chests
     r.chest("b4_icefall", "potion", "a Potion", 41, 41)
-    r.npcs.append({"id": "ert_d_frozen_herald", "sprite": "knight", "tint": "#9fb8d0", "x": 25, "y": 41, "dialog": [
-        {"condition": LIT, "text": ["The frost is going out of my joints. My king has let the earth go."]},
-        {"text": ["A herald in rimed armour speaks without moving his frozen jaw.",
-                  "\"The way down is in the east of the ring. In the west my king set a ward for his enemies.\""]}]})
+    # CS-L330 (rule 44): the frozen herald is gone; no people past the entryway
     print(r.write_earth("Cavern of Earth B4: the crystal ring round the buried keep, its true stair and false ward, "
                         "and the sealed pocket.", {"arrival": [28, 38], "down": [47, 6], "pocket": [20, 16]},
                         B4_TABLE, roots=["pocket"]))
@@ -114,6 +111,8 @@ def b5() -> Floor:
         r.floor_prop("dais_steps", 15, y)
     # the altar: its crystal dull grey until the shade gives it back (EARTH_CRYSTAL_LIT), then blazing (rule 2)
     r.prop("altar_dull", ALTAR[0], ALTAR[1], 2, 2)
+    # CS-L344 (rule 46): once the crystal is lit, the ward circle by the altar carries the party out to the cave mouth
+    r.exit_pad(25, 7, LIT, piece="ward_circle", style="purple", w=2, h=2)
     cells = [(ALTAR[0] + i, ALTAR[1] + j) for j in (0, 1) for i in (0, 1)]
     r.patch("ert_d_altar", LIT, cells, terrain=WALL,
             objects=[{"type": "deco", "parts": erc("altar_lit", 2, 2), "x": ALTAR[0], "y": ALTAR[1]}])

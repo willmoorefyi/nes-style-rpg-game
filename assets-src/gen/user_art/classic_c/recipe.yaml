@@ -477,6 +477,32 @@ sheets:
     - priestess_statue
     - scorched_bones
     - tool_rack
+  cl-c-gurgu-props3:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 1
+      piece: exit_pad
+    date: '2026-12-12'
+    file: cl-c-gurgu-props3-1025df2dd2e1.png
+    guide_px_per_native_px: 4.1667
+    job: cl-c-gurgu-props3
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    pack: /Users/wlmmoor/temp/ff-game/classic_fix/story/pads_c
+    sha256: 6940fd6b6573cd0883ccca14e4b3c16b80e6dbc2e4673c74f09b94bc9dc0d9f1
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - exit_pad
   cl-c-warren-props:
     boxes:
     - box:

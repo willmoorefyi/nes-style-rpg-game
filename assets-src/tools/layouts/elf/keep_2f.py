@@ -76,14 +76,17 @@ def floor_2f() -> Floor:
         # boss NPC must not be talkable before its stage's needs hold (the verifier's no-skip proof counts a talkable
         # boss as reached), hence two NPCs on one cell; and the take is a cutscene, so the false king stays a quest
         # event even with his crown requirement removed (mutation GT-7).
-        {"id": "false_king", "sprite": "king", "x": 14, "y": 7, "hideIf": "ELF_O_CROWN_GIVEN",   # on his throne from the start, as in FF1 (2026-12-03)
-         "requiredItem": "crown", "cutscene": {"id": "elf_o_crown_taken", "requiredFlag": "MARSH_GUARD_DEFEATED", "onceFlag": "ELF_O_CROWN_GIVEN"},
+        # classic playtest fix (CS-L340): the cutscene's `fight` starts the Astos battle as soon as it ends (no second
+        # talk); the astos NPC below stays for the verifier's no-skip proof and a "Return to field" after a defeat
+        {"id": "false_king", "sprite": "false_king", "x": 14, "y": 7, "hideIf": "ELF_O_CROWN_GIVEN",   # on his throne from the start, as in FF1 (2026-12-03)
+         "requiredItem": "crown", "cutscene": {"id": "elf_o_crown_taken", "requiredFlag": "MARSH_GUARD_DEFEATED",
+                                               "onceFlag": "ELF_O_CROWN_GIVEN", "fight": "astos"},
          "dialog": [
              {"condition": "item:crown", "text": ["King: My crown! You found it in the fens. Give it here, faithful ones."]},
              {"text": ["King: You come before your king with empty hands?",
                        "My crown was lost in the Marsh Cave, in the fens to the south-west, when the marsh swallowed my escort.",
                        "Bring it to me, and the keep will remember you."]}]},
-        {"id": "astos", "sprite": "king", "tint": "#9a86c4", "x": 14, "y": 7, "showIf": "ELF_O_CROWN_GIVEN",
+        {"id": "astos", "sprite": "false_king", "x": 14, "y": 7, "showIf": "ELF_O_CROWN_GIVEN",
          "hideIf": "ASTOS_DEFEATED",
          "dialog": ["The crowned figure's eyes have gone black from lid to lid.",
                     "Astos: You brought my crown home. Now kneel, and let me see how loyal subjects die."]},

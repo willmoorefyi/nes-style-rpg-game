@@ -13,7 +13,7 @@ art:
   above: [assets/maps/ai/sea-shrine-b5/above_0_0.png, assets/maps/ai/sea-shrine-b5/above_0_1.png, null, null, null, null, null, null, null, null, null, null]
   roofs: {south_vestibule: assets/maps/ai/sea-shrine-b5/roof_south_vestibule.png, west_vestibule: assets/maps/ai/sea-shrine-b5/roof_west_vestibule.png}
   doors: {door_open: assets/maps/ai/sea-shrine-b5/door_open.png, door_plain: assets/maps/ai/sea-shrine-b5/door_plain.png}
-  patches: {ssh_crystal_lit: assets/maps/ai/sea-shrine-b5/patch_ssh_crystal_lit.png}
+  patches: {ssh_crystal_lit: assets/maps/ai/sea-shrine-b5/patch_ssh_crystal_lit.png, sea-shrine-b5_exit_pad: assets/maps/ai/sea-shrine-b5/patch_sea-shrine-b5_exit_pad.png}
 entrances:
   arrival: [15, 49]
   arrival_west: [3, 52]
@@ -109,6 +109,7 @@ transitions:
 - {x: 16, y: 48, targetMap: sea-shrine-b4, targetEntrance: down}
 - {x: 3, y: 51, targetMap: sea-shrine-b4, targetEntrance: down_west}
 - {x: 4, y: 51, targetMap: sea-shrine-b4, targetEntrance: down_west}
+- {x: 19, y: 4, targetMap: overworld, targetEntrance: wat_onrac, effect: warp, requiredFlag: WATER_CRYSTAL_LIT}
 name: Sea Shrine B5
 music: dungeon
 encounterChance: 8
@@ -138,6 +139,11 @@ scriptedEncounters:
   postVictoryCutscene: wat_drowned_falls
   message: The king lifts his head. "You came down through my sea. Then you know it is calm. Stay, and you will never be afraid of a storm again."
 inspect:
+- x: 19
+  y: 4
+  text:
+  - condition: WATER_CRYSTAL_LIT
+    text: [A ring of light hums on the floor. It would carry you back out to the open air.]
 - x: 19
   y: 3
   text:
@@ -182,6 +188,7 @@ inspect:
   text: ['Pink coral, grown up out of the grotto''s pool and over the stone.']
 exit: {map: overworld, entrance: wat_onrac}
 ambient:
+- {kind: flame, x: 19, y: 4, ox: 24, oy: 24, style: cyan, glow: 30, foot: 4, requiredFlag: WATER_CRYSTAL_LIT}
 - kind: flame
   x: 13
   y: 48
@@ -227,6 +234,11 @@ patches:
   - [19, 2]
   - [19, 3]
   terrain: 1
+- id: sea-shrine-b5_exit_pad
+  flag: WATER_CRYSTAL_LIT
+  cells:
+  - [19, 4]
+  terrain: 8
 water:
   rows:
   - [10, 9, 14]

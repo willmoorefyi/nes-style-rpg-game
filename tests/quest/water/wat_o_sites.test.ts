@@ -63,7 +63,7 @@ describe('WAT-O: the caravan camp', () => {
 });
 
 // The model walks (6.4) in assume mode, as quest.yaml declares them.
-const WALKS: Record<string, string[]> = { S21: ['waterfall-cave:gift:cube'], S22: ['caravan-camp:gift:fairy_bottle'] };
+const WALKS: Record<string, string[]> = { S21: ['waterfall-cave:battle:WAT_O_FALLS_GUARD', 'waterfall-cave:gift:cube'], S22: ['caravan-camp:gift:fairy_bottle'] };
 
 describe.each(Object.entries(WALKS))('WAT-O: the %s walk (assume mode)', (id, walk) => {
   const world = loadQuestWorld();
