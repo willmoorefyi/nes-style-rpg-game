@@ -1,14 +1,18 @@
-"""Shared parts of the Sea Shrine floors (docs/WORLD_PLAN.md 4.6, stage S24; WAT-D): materials, the encounter tables,
-the chest and dialog helpers and the floor writer. The floors are `shrine_b1.py` ... `shrine_b5.py`.
+"""Shared parts of the Sea Shrine floors (docs/WORLD_PLAN.md 4.6, stage S24; WAT-D; classic pass tranche D,
+docs/CLASSIC_SITES_PLAN.md "Classic pass tranche D", CS-L280..): the encounter tables, the chest and dialog helpers and
+the floor writer. The floors are `shrine_b1.py` ... `shrine_b5.py`.
 
   python3 -I assets-src/tools/layouts/water/shrine_b3.py   (and _b1, _b2, _b4, _b5)
   python3 -I assets-src/tools/build_map.py sea-shrine-b1 sea-shrine-b2 sea-shrine-b3 sea-shrine-b4 sea-shrine-b5
 
-The shrine is the temple stone turned teal (the `coral` look). Sea water (`≈`, the `water` material turned sea-green) stands
-in its pools and flooded halls; the boardwalks are wet planks (`_`); the kelp-dark rooms are the coral floor at shade
-0.65 (`+`); `%` is broken coral. Chests use `CHEST_WAT_D_*`. The submarine from Onrac's dry dock berths in B3, the nave;
-the Drowned Sovereign waits on B5's throne, and his fall (`wat_drowned_falls`) lights the water crystal and gives the
-slab.
+Classic pass D (CS-L280, CS-L284): every floor is a `ClassicFloor` of place type `sea_shrine`, on its matched texture set
+(`clt_sea_shrine_*`: `-` the barnacled flagstone, `+` the shell mosaic of the holy rooms, `%` broken coral, `≈` the
+sea water, `W` / `F` the ceiling and the shell-frieze face), with the sea shrine's prop pack (`gen/approved/town/
+ssh_props`, cells `ssh_<piece>_<r>_<c>`, gen/cld_art_cut.py), so it keeps the sites' construction rules (a wall top
+over a 2-row face everywhere, faces phased and edges made in code, every prop posed, every interactive prop answering,
+the water shimmering). Chests use `CHEST_WAT_D_*`. The submarine from Onrac's dry dock berths in B3, the nave; the
+Drowned Sovereign waits on B5's throne, met single file on the causeway to his throne room (CS-L285), and his fall
+(`wat_drowned_falls`) lights the water crystal in its socket behind the throne (a patch pair) and gives the slab.
 """
 from __future__ import annotations
 
@@ -16,26 +20,17 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import Room as BaseRoom  # noqa: E402
+sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
+from classic.tranche_d import DFloor  # noqa: E402
+from props_ar import place  # noqa: E402,F401
+from sites.site_floor import art  # noqa: E402
 
-KITS = ["temple", "castle", "interior", "town"]
-# kit.py's `coral` preset turns its castle_face base by 150 degrees; the temple stone sits elsewhere on the wheel (150
-# turns it crimson), so the temple parts take -35 to land on the same teal
-TEAL = {"hue": -35, "sat": 2.2}
-MATS = {"floor_stone": {"from": "ar_temple_floor_cool", **TEAL, "shade": 1.0},
-        "carpet": {"from": "ar_temple_floor_cool", **TEAL, "shade": 0.62},
-        "rubble": {"from": "ar_temple_rubble_cool", **TEAL, "shade": 1.1},
-        "in_wall_top": {"from": "temple_wall_top", **TEAL, "shade": 0.3},
-        "in_wall_face": {"from": "temple_wall_face", **TEAL, "shade": 0.85},
-        "floor": {"from": "floor", "sat": 0.6, "shade": 0.7},                     # wet planks
-        "water": {"from": "water", "hue": -40, "sat": 1.1, "shade": 1.0}}           # the sea-green water (`≈`)
-LEGEND = ("legend: W rock  F wall face  - shrine flagstone  + kelp-dark floor  _ wet boardwalk  % broken coral  "
-          "≈ sea water")
-EXIT = {"map": "overworld", "entrance": "wat_onrac"}
+EXIT = ("overworld", "wat_onrac")
 DONE = "WATER_CRYSTAL_LIT"
 CHANCE = 8                                   # pass S1 (S1-4e): FF1's dungeon chance, 8/256; B1 has none (D-S2)
-SHRINE_BG = {"default": "water_temple"}
-THRONE_BG = {"default": "throne_kraken"}
+SHRINE_BG = "water_temple"
+THRONE_BG = "throne_kraken"
+WALL = 1                                     # TerrainType.Wall: a patch that keeps a repainted prop's cells solid
 NOTE = ("Concept: a temple of the sea folk in a drowned cave under Onrac's bay, sunk with the kingdom whose king "
         "flooded it to save it, where the last mermaids keep the dry grotto at the top.\n"
         "Distinct: the submarine berths in a flooded pool in the middle floor, so the shrine splits up and down from "
@@ -83,19 +78,22 @@ def talk(before: list[str], after: list[str]) -> list[dict]:
     return [{"condition": DONE, "text": after}, {"text": before}]
 
 
-class Floor(BaseRoom):
-    """One Sea Shrine floor: the shared materials, its encounter table (none: the grotto), the exit."""
+def ssh(piece: str, w: int = 1, h: int = 1) -> list[list[str]]:
+    """The parts grid of a sea-shrine pack piece (gen/approved/town/ssh_props: `ssh_<piece>_<r>_<c>`)."""
+    return art(piece, w, h, pack="ssh")
+
+
+class Floor(DFloor):
+    """One Sea Shrine floor (a ClassicFloor of place type `sea_shrine`, the `ssh` prop pack): its encounter table
+    (none: the grotto), the exit to Onrac, the shrine's props and its stairs."""
 
     def __init__(self, map_id: str, name: str, w: int, h: int):
-        super().__init__(map_id, name, w, h)
-        self.g.rect(0, 0, w - 1, h - 1, "W")
+        super().__init__(map_id, name, w, h, script=f"water/shrine_{map_id.split('-')[-1]}.py", place="sea_shrine",
+                         exit_to=EXIT, pack="ssh")
 
-    def write(self, table: str | None, header: str, entrances: dict, extra: dict | None = None, throne: bool = False):
-        quiet = {"encounterChance": CHANCE if table else 0,
-                 "encounters": TABLES[table] if table else [],
-                 "battleBackgrounds": THRONE_BG if throne else SHRINE_BG,
-                 "no_static_chokepoints": True, "no_unreachable_walkable": True}
-        name = self.id.split("-")[-1]
-        return super().write(header, entrances, kits=KITS, mats=MATS, trim=None, quiet=quiet,
-                             script=f"water/shrine_{name}.py", legend=LEGEND, music="dungeon",
-                             extra={"exit": EXIT, **(extra or {})})
+    def write_shrine(self, table: str | None, header: str, entrances: dict, extra: dict | None = None, throne: bool = False,
+              roots: list | None = None):
+        return self.write_classic(header, entrances, chance=CHANCE if table else 0,
+                                  table=TABLES[table] if table else None, roots=roots,
+                                  backdrop=THRONE_BG if throne else SHRINE_BG,
+                                  extra={"no_static_chokepoints": True, **(extra or {})})

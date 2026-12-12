@@ -1,0 +1,115 @@
+{
+ "map": "marsh-cave-b3",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:elf_d_bier": [
+   7,
+   4
+  ],
+  "entrance:arrival": [
+   49,
+   42
+  ],
+  "entrance:boss": [
+   7,
+   7
+  ],
+  "entrance:pit": [
+   47,
+   10
+  ],
+  "exit:marsh-cave-b2/down": true,
+  "gate:26,17": true,
+  "npc:chest_elf_d_b3_cist": [
+   5,
+   53
+  ],
+  "npc:chest_elf_d_b3_drain": [
+   26,
+   41
+  ],
+  "npc:chest_elf_d_b3_fallen": [
+   57,
+   10
+  ],
+  "npc:chest_elf_d_b3_niche": [
+   1,
+   16
+  ],
+  "npc:chest_elf_d_b3_niche_south": [
+   1,
+   30
+  ],
+  "npc:chest_elf_d_b3_ossuary": [
+   57,
+   31
+  ],
+  "npc:chest_elf_d_b3_vault": [
+   26,
+   12
+  ],
+  "npc:elf_d_bier": [
+   7,
+   4
+  ],
+  "npc:elf_d_last_escort": [
+   7,
+   13
+  ],
+  "room:bier_hall": [
+   [
+    2,
+    3,
+    13,
+    9
+   ]
+  ],
+  "room:ossuary": [
+   [
+    49,
+    18,
+    57,
+    31
+   ]
+  ],
+  "room:vault": [
+   [
+    23,
+    12,
+    29,
+    15
+   ],
+   [
+    30,
+    13,
+    31,
+    14
+   ],
+   [
+    32,
+    4,
+    37,
+    14
+   ],
+   [
+    26,
+    16,
+    26,
+    16
+   ]
+  ],
+  "size": [
+   60,
+   56
+  ]
+ },
+ "moved": {
+  "patch:elf_d_bier_taken": {
+   "to": [
+    7,
+    3
+   ],
+   "reason": "classic pass tranche A (CS-L22x): new; the bier's crown is drawn on the bier (marsh pack) and the patch shows it bare once MARSH_GUARD_DEFEATED is set"
+  }
+ }
+}

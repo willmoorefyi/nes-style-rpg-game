@@ -1,0 +1,8 @@
+{
+ "pack": "cs2",
+ "folder": "cs2tex",
+ "sheet": "cs2_textures",
+ "prefix": "cs2t",
+ "sheet_w": 960,
+ "note": "CS-2 fix: the user's matched texture sets (ChatGPT), one band per place type; the edges are made in code from them (tools/site_edges.py)"
+}

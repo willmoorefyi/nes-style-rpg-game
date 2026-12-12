@@ -1,0 +1,151 @@
+{
+ "map": "temple-of-fiends",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:GARLAND_DEFEATED": [
+   23,
+   25
+  ],
+  "encounter:garland": [
+   22,
+   25
+  ],
+  "entrance:entry": [
+   21,
+   36
+  ],
+  "entrance:garland_front": [
+   21,
+   26
+  ],
+  "entrance:time_gate": [
+   17,
+   19
+  ],
+  "exit:overworld/temple": true,
+  "exit:past-temple-1/arrival": true,
+  "gate:14,12": true,
+  "gate:17,18": true,
+  "npc:captive_princess": [
+   25,
+   21
+  ],
+  "npc:chest_antidote": [
+   35,
+   4
+  ],
+  "npc:chest_cabin": [
+   8,
+   4
+  ],
+  "npc:chest_cap": [
+   1,
+   20
+  ],
+  "npc:chest_heal": [
+   40,
+   4
+  ],
+  "npc:chest_potion": [
+   3,
+   4
+  ],
+  "npc:chest_rapier": [
+   42,
+   20
+  ],
+  "npc:chest_rune_sword": [
+   16,
+   11
+  ],
+  "npc:chest_were_sword": [
+   13,
+   11
+  ],
+  "npc:garland": [
+   21,
+   25
+  ],
+  "npc:hour_keeper": [
+   17,
+   17
+  ],
+  "room:east": [
+   [
+    40,
+    20,
+    42,
+    27
+   ]
+  ],
+  "room:north_east": [
+   [
+    34,
+    3,
+    41,
+    9
+   ]
+  ],
+  "room:north_west": [
+   [
+    2,
+    3,
+    9,
+    9
+   ]
+  ],
+  "room:treasury": [
+   [
+    13,
+    11,
+    16,
+    11
+   ]
+  ],
+  "room:west": [
+   [
+    1,
+    20,
+    3,
+    27
+   ]
+  ],
+  "size": [
+   44,
+   38
+  ]
+ },
+ "moved": {
+  "npc:chest_were_sword": {
+   "to": [
+    13,
+    9
+   ],
+   "reason": "CS-L301: the one-row Mystic Key treasury under the north gallery left no room for a topped wall between them (its growth cut the gallery in two and the clear tour went to 228, out of 156-212); it is now a vault three rows deep up a short passage behind the same barred door (14, 12), its two chests on the vault's south row"
+  },
+  "npc:chest_rune_sword": {
+   "to": [
+    16,
+    9
+   ],
+   "reason": "CS-L301: the one-row Mystic Key treasury under the north gallery left no room for a topped wall between them (its growth cut the gallery in two and the clear tour went to 228, out of 156-212); it is now a vault three rows deep up a short passage behind the same barred door (14, 12), its two chests on the vault's south row"
+  },
+  "room:treasury": {
+   "to": [
+    [
+     13,
+     7,
+     16,
+     9
+    ],
+    [
+     14,
+     10,
+     14,
+     11
+    ]
+   ],
+   "reason": "CS-L301: the one-row Mystic Key treasury under the north gallery left no room for a topped wall between them (its growth cut the gallery in two and the clear tour went to 228, out of 156-212); it is now a vault three rows deep up a short passage behind the same barred door (14, 12), its two chests on the vault's south row"
+  }
+ }
+}

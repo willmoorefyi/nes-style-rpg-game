@@ -1,8 +1,13 @@
-"""The Mirage Tower's shared parts (docs/WORLD_PLAN.md 4.7, stage S27; WND-D1): the materials, the design note, the
-per-floor encounter tables, the chest helper and the floor writer. `mirage_floors.py` draws the three floors.
+"""The Mirage Tower's shared parts (docs/WORLD_PLAN.md 4.7, stage S27; WND-D1; classic pass tranche D,
+docs/CLASSIC_SITES_PLAN.md "Classic pass tranche D", CS-L280..): the design note, the per-floor encounter tables, the
+chest helper and the floor class. `mirage_floors.py` draws the three floors.
 
-The tower is built of bleached sandstone shot through with bronze: the floors are pale stone, the paths and the
-bridge are bronze inlay (`+`), the shaft is open void (`x`) on 2F, and its foot on 1F is a well of fallen masonry (`%`).
+Classic pass D (CS-L280, CS-L290): every floor is a `ClassicFloor` of place type `mirage`, on its matched texture set
+(`clt_mirage_*`: `-` bleached sandstone, `+` the blue-and-teal star tiles of the paths, the bridge and the dais, `%`
+fallen masonry, `W` / `F` the ceiling and the turquoise-frieze face) with the Mirage's prop pack
+(`gen/approved/town/mrg_props`, cells `mrg_<piece>_<r>_<c>`, gen/cld_art_cut.py). The shaft on 2F is open void (`x`)
+over two depth layers made from the set's fifth piece (assets/sprites/depth/mirage_far, _mid; gen/cld_depth_art.py),
+its rock lip painted in code by the compiler (tools/depth_bake.py, CS-L291).
 """
 from __future__ import annotations
 
@@ -10,16 +15,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import Room as BaseRoom  # noqa: E402
+sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
+from classic.tranche_d import DFloor  # noqa: E402
+from props_ar import place  # noqa: E402,F401
+from sites.site_floor import art  # noqa: E402
 
-KITS = ["castle", "interior", "temple"]
-MATS = {"floor_stone": {"from": "ar_temple_floor_cool", "hue": -170, "sat": 0.9, "shade": 1.6},
-        "in_wall_face": {"from": "temple_wall_face", "hue": -170, "sat": 0.9, "shade": 1.45},
-        "in_wall_top": {"from": "slate", "hue": -170, "sat": 1.0, "shade": 0.8},
-        "carpet": {"from": "ar_marble", "hue": -20, "sat": 3.5, "shade": 0.65},
-        "rubble": {"from": "ar_temple_rubble_cool", "hue": -170, "sat": 0.9, "shade": 1.3}}
-TRIM = [176, 132, 64]                          # the bronze inlay's rim
-LEGEND = "legend: W wall top  F wall face  - sandstone  + bronze inlay / bridge  % fallen masonry  x the open shaft"
 NOTE = ("Concept: a tower that was raised in one night by people who left the ground for good; each floor is a stage of "
         "a machine for going up, and the last stage still waits for the key they took with them.\n"
         "Distinct: a spiral gallery round the shaft's foot, the outer ring climbing to the inner at its north side and "
@@ -48,18 +48,26 @@ OPEN = "SKY_FORTRESS_OPEN"
 CHANCE = 8                                     # pass S1 (S1-4f): FF1's dungeon chance, 8/256
 
 
-class Room(BaseRoom):
+WALL = 1                                       # TerrainType.Wall: a patch that keeps a repainted prop's cells solid
+
+
+def mrg(piece: str, w: int = 1, h: int = 1) -> list[list[str]]:
+    """The parts grid of a Mirage pack piece (gen/approved/town/mrg_props: `mrg_<piece>_<r>_<c>`)."""
+    return art(piece, w, h, pack="mrg")
+
+
+class Floor(DFloor):
+    """One Mirage Tower floor (a ClassicFloor of place type `mirage`, the `mrg` prop pack)."""
+
     def __init__(self, map_id: str, name: str, w: int, h: int, floor: str):
-        super().__init__(map_id, name, w, h)
+        super().__init__(map_id, name, w, h, script="wind/mirage_floors.py", place="mirage",
+                         exit_to=(EXIT["map"], EXIT["entrance"]), pack="mrg")
         self.floor = floor
 
-    def write(self, header: str, entrances: dict, extra: dict | None = None):
-        quiet = {"encounterChance": CHANCE, "encounters": ENCOUNTERS[self.floor],
-                 "battleBackgrounds": {"default": "tower_of_babel"}, "no_static_chokepoints": True,
-                 "no_unreachable_walkable": True}
-        return super().write(header + "\n" + NOTE, entrances, kits=KITS, mats=MATS, trim=TRIM, quiet=quiet,
-                             script="wind/mirage_floors.py", legend=LEGEND, music="dungeon",
-                             extra={"exit": EXIT, **(extra or {})})
+    def write_mirage(self, header: str, entrances: dict, extra: dict | None = None, roots: list | None = None):
+        return self.write_classic(header + "\n" + NOTE, entrances, chance=CHANCE, table=ENCOUNTERS[self.floor],
+                                  backdrop="tower_of_babel", roots=roots,
+                                  extra={"canSave": True, "no_static_chokepoints": True, **(extra or {})})
 
 
 def chest(cid: str, item: str, label: str, x: int, y: int) -> dict:

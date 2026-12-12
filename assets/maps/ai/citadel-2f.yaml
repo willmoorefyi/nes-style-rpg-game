@@ -9,7 +9,7 @@ art:
   chunk: 16
   below: [assets/maps/ai/citadel-2f/below_0_0.png, assets/maps/ai/citadel-2f/below_0_1.png, assets/maps/ai/citadel-2f/below_0_2.png, assets/maps/ai/citadel-2f/below_1_0.png, assets/maps/ai/citadel-2f/below_1_1.png,
     assets/maps/ai/citadel-2f/below_1_2.png]
-  above: [assets/maps/ai/citadel-2f/above_0_0.png, assets/maps/ai/citadel-2f/above_0_1.png, null, null, null, null]
+  above: [assets/maps/ai/citadel-2f/above_0_0.png, assets/maps/ai/citadel-2f/above_0_1.png, null, assets/maps/ai/citadel-2f/above_1_0.png, null, assets/maps/ai/citadel-2f/above_1_2.png]
 entrances:
   arrival: [19, 28]
   up: [19, 4]
@@ -21,18 +21,18 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
+  8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1,
-  1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 8, 1, 1, 8, 1, 1, 1, 1, 1,
-  8, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 1,
-  1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 8, 1, 1, 8, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 8, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 8, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1,
-  1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8,
-  1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1,
+  1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1,
+  1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1,
+  1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1,
+  1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1,
+  1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1,
+  8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
@@ -66,17 +66,17 @@ npcs:
   chestFlag: CHEST_ORD_O_HALL_EAST_ZEUS
   dialog: [You found a Zeus Gauntlet!]
 transitions:
-- {x: 19, y: 29, targetMap: citadel-1f, targetEntrance: up}
-- {x: 20, y: 29, targetMap: citadel-1f, targetEntrance: up}
+- {x: 19, y: 27, targetMap: citadel-1f, targetEntrance: up}
+- {x: 20, y: 27, targetMap: citadel-1f, targetEntrance: up}
 - {x: 19, y: 3, targetMap: citadel-3f, targetEntrance: arrival}
 - {x: 20, y: 3, targetMap: citadel-3f, targetEntrance: arrival}
-- {x: 7, y: 21, targetMap: citadel-2f, targetEntrance: ring}
-- {x: 13, y: 23, targetMap: citadel-2f, targetEntrance: ring}
-- {x: 25, y: 23, targetMap: citadel-2f, targetEntrance: ring}
-- {x: 19, y: 21, targetMap: citadel-2f, targetEntrance: ring}
-- {x: 19, y: 24, targetMap: citadel-2f, targetEntrance: hall_west}
-- {x: 31, y: 24, targetMap: citadel-2f, targetEntrance: hall_east}
-- {x: 19, y: 11, targetMap: citadel-2f, targetEntrance: ring}
+- {x: 7, y: 20, targetMap: citadel-2f, targetEntrance: ring, effect: warp}
+- {x: 32, y: 20, targetMap: citadel-2f, targetEntrance: ring, effect: warp}
+- {x: 7, y: 24, targetMap: citadel-2f, targetEntrance: ring, effect: warp}
+- {x: 32, y: 24, targetMap: citadel-2f, targetEntrance: ring, effect: warp}
+- {x: 18, y: 24, targetMap: citadel-2f, targetEntrance: hall_west, effect: warp}
+- {x: 21, y: 24, targetMap: citadel-2f, targetEntrance: hall_east, effect: warp}
+- {x: 19, y: 11, targetMap: citadel-2f, targetEntrance: ring, effect: warp}
 name: Citadel of Trials 2F
 music: dungeon
 encounterChance: 8
@@ -99,8 +99,70 @@ encounters:
   weight: 1
 battleBackgrounds: {default: abandoned_castle}
 canSave: true
+inspect:
+- x: 15
+  y: 8
+  text: ['A lectern of white stone. The book on it is open at a drawing of the lattice below, seen from above.', Six circles are drawn on it. Two of them are inked in gold.]
+- x: 20
+  y: 14
+  text: ['A bronze plaque over the ring: THE WAY ON IS NOT THE WAY OUT.', 'Under it, smaller: MIND THE STAIR.']
+- x: 7
+  y: 20
+  text: ['A rune pad set flush in the marble, humming faintly.', Step on it and it will carry you somewhere.]
+- x: 32
+  y: 20
+  text: ['A rune pad set flush in the marble, humming faintly.', Step on it and it will carry you somewhere.]
+- x: 7
+  y: 24
+  text: ['A rune pad set flush in the marble, humming faintly.', Step on it and it will carry you somewhere.]
+- x: 32
+  y: 24
+  text: ['A rune pad set flush in the marble, humming faintly.', Step on it and it will carry you somewhere.]
+- x: 18
+  y: 24
+  text: ['A rune pad set flush in the marble, humming faintly.', Step on it and it will carry you somewhere.]
+- x: 21
+  y: 24
+  text: ['A rune pad set flush in the marble, humming faintly.', Step on it and it will carry you somewhere.]
+- x: 19
+  y: 11
+  text: ['A rune pad set flush in the marble, humming faintly.', Step on it and it will carry you somewhere.]
+- x: 11
+  y: 7
+  text: ['A pillar of veined white marble, fluted like a reed.']
+- x: 28
+  y: 7
+  text: ['A pillar of veined white marble, fluted like a reed.']
+- x: 13
+  y: 3
+  text: [A blue banner worked with a silver dragon. The thread is old and has not faded.]
+- x: 26
+  y: 3
+  text: [A blue banner worked with a silver dragon. The thread is old and has not faded.]
+- x: 11
+  y: 3
+  text: &id001 ['An iron door, studded and bolted.', It is shut fast.]
+- x: 5
+  y: 18
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 26
+  y: 7
+  text: ['An iron cage, its door hanging open.', It is empty.]
+- x: 5
+  y: 27
+  text: ['A statue''s head, broken off and laid on its side. It is smiling.']
+- x: 12
+  y: 3
+  text: *id001
 exit: {map: overworld, entrance: ord_citadel}
 ambient:
+- {kind: flame, x: 7, y: 20, ox: 24, oy: 24, style: cyan, glow: 30, foot: 20}
+- {kind: flame, x: 32, y: 20, ox: 24, oy: 24, style: cyan, glow: 30, foot: 20}
+- {kind: flame, x: 7, y: 24, ox: 24, oy: 24, style: cyan, glow: 30, foot: 24}
+- {kind: flame, x: 32, y: 24, ox: 24, oy: 24, style: cyan, glow: 30, foot: 24}
+- {kind: flame, x: 18, y: 24, ox: 24, oy: 24, style: cyan, glow: 30, foot: 24}
+- {kind: flame, x: 21, y: 24, ox: 24, oy: 24, style: cyan, glow: 30, foot: 24}
+- {kind: flame, x: 19, y: 11, ox: 24, oy: 24, style: cyan, glow: 30, foot: 11}
 - kind: flame
   x: 34
   y: 17
@@ -138,21 +200,6 @@ ambient:
   style: fire
   glow: 40
   foot: 3
-  mask:
-    dx: -12
-    dy: -10
-    rows: ['.................1......', '................11......', '................11......', '................11......', '................111.....', '...............11111....', '.............1111111....',
-      '.............111131111..', '.............111131111..', '.............111131111..', '.............113331111..', '...........1.113333111..', 3333333....111333331111., 33.........111333333111., 3.........11133333333111,
-      3.........11133333333311, '..........11333333333311', '..........11333333333311', 1.........11333333333311, '........................', 1...........31111.......]
-    tongue: true
-- kind: flame
-  x: 17
-  y: 17
-  ox: 19
-  oy: 11
-  style: fire
-  glow: 40
-  foot: 17
   mask:
     dx: -12
     dy: -10

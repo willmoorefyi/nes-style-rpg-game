@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { patchedTerrain, baseTerrain } from '../../src/systems/fieldRules.js';
-import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
+import { compiled, BUILT_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
 
 type Patch = { id: string; flag: string; ground: string; cells: [number, number][] };
 const FLOORS = '-_%+=';
@@ -25,7 +25,7 @@ function expectedFaces(rows: string[], p: Patch): string[] {
 }
 
 describe('site openings show their wall faces', () => {
-  for (const id of [...SITE_MAP_IDS].sort()) {
+  for (const id of [...BUILT_MAP_IDS].sort()) {
     it(`${id}`, () => {
       const src = sourceRaw(id);
       const rows = (src.ground as string).replace(/\n$/, '').split('\n');

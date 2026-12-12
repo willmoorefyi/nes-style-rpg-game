@@ -1,0 +1,209 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_mirage_rubble_a_0_0",
+   "clt_mirage_rubble_b_0_0",
+   "clt_mirage_rubble_c_0_0",
+   "clt_mirage_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_mirage_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_mirage_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_mirage_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_mirage_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "clt_mirage_water": [
+   768,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: the Mirage Tower's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) mirage; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-mirage": {
+   "checks": {
+    "ceiling0_face0": 0.396,
+    "ceiling191_face0": 0.055,
+    "courses_corr": 0.986,
+    "face7_face56": 1.261,
+    "face_ceiling_shared": 12,
+    "floor_ground2_dluma": 51.13
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-mirage.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 4.72,
+     "band_y": 5.74,
+     "colours": 16,
+     "despeckled": 206,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 2.439,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.352,
+      "overlap": 0
+     },
+     "seam_x": 1.618,
+     "seam_y": 1.352
+    },
+    "face": {
+     "band_x": 4.53,
+     "colours": 16,
+     "despeckled": 40,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.854
+    },
+    "floor": {
+     "band_x": 8.11,
+     "band_y": 1.87,
+     "colours": 15,
+     "despeckled": 172,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 2.237,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.061,
+      "overlap": 24
+     },
+     "seam_x": 1.976,
+     "seam_y": 0.86
+    },
+    "ground2": {
+     "band_x": 17.48,
+     "band_y": 8.11,
+     "colours": 16,
+     "despeckled": 51,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 2.2,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.39,
+      "overlap": 24
+     },
+     "seam_x": 2.168,
+     "seam_y": 1.024
+    },
+    "rubble_a": {
+     "despeckled": 1,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 8,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 0.53,
+     "band_y": 0.29,
+     "colours": 7,
+     "despeckled": 133,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.329,
+     "seam_y": 0.397
+    }
+   },
+   "place": "mirage",
+   "scale": 1.0,
+   "sha256": "bf142e712611dc703d4925c9120661169fe71d3665d145273cbc4f875fb6e1a3",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_mirage_textures",
+ "source": "gen/user_art/clmiragetex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

@@ -13,19 +13,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from classic.classic_floor import ClassicFloor  # noqa: E402
 from common import Room  # noqa: E402
 
 W, H = 44, 38
 DOOR = (21, 22)                       # the south door cells, row H - 1
 GARLAND = (21, 25)                    # the doorway row 25, x 20-23
 GATE = (17, 18)                       # the time gate cell under the keeper's niche (17, 17)
-KITS = ["temple", "castle", "interior", "town"]
-MATS = {"floor_stone": {"from": "ar_temple_floor_cool", "shade": 1.3},
-        "rubble": {"from": "ar_temple_rubble_cool", "shade": 1.3},
-        "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
-        "in_wall_face": {"from": "temple_wall_face", "shade": 1.2},
-        "floor": {"from": "cobble", "shade": 0.7}}
-LEGEND = "legend: W wall top, F wall face, - floor, _ causeway, % rubble"
+NECK = [(20, y) for y in (26, 27, 28)] + [(x, y) for x in (22, 23) for y in (26, 27, 28)]   # classic pass E (CS-L30x)
 GARLAND_MSG = "Garland: I, Garland, will knock you all down!"
 TABLE = [{"groups": [{"id": "skeleton", "min": 1, "max": 3}], "weight": 4},
          {"groups": [{"id": "skeleton", "min": 1, "max": 2}, {"id": "gr_imp", "min": 1, "max": 2}], "weight": 3},
@@ -38,8 +33,8 @@ CHESTS = [("chest_potion", "potion", "CHEST_TOF_POTION", "a Potion", 3, 4),
           ("chest_cap", "cap", "CHEST_TOF_CAP", "a Cap", 1, 20),
           ("chest_rapier", "rapier", "CHEST_TOF_RAPIER", "a Rapier", 42, 20),
           # pass CG-2: FF1's Mystic Key room (the Were and Rune swords), a locked treasury off the north gallery
-          ("chest_were_sword", "were_sword", "CHEST_TOF_WERE_SWORD", "a Were Sword", 13, 11),
-          ("chest_rune_sword", "rune_sword", "CHEST_TOF_RUNE_SWORD", "a Rune Sword", 16, 11)]
+          ("chest_were_sword", "were_sword", "CHEST_TOF_WERE_SWORD", "a Were Sword", 13, 9),
+          ("chest_rune_sword", "rune_sword", "CHEST_TOF_RUNE_SWORD", "a Rune Sword", 16, 9)]
 
 
 def carve(r: Room) -> None:
@@ -55,8 +50,10 @@ def carve(r: Room) -> None:
                            (20, 25, 23, 28),                        # its doorway passage (Garland's row 25)
                            (DOOR[0], 32, DOOR[1], H - 1)):          # the entry corridor to the south door
         g.carve(x0, y0, x1, y1, "-")
-    g.carve(13, 11, 16, 11, "-")                                    # the locked treasury (pass CG-2) ...
-    g.carve(14, 12, 14, 12, "-")                                    # ... and its barred door to the north gallery
+    # the locked treasury (pass CG-2), since classic pass E (CS-L301) a vault three rows deep up a short passage: a
+    # one-row room under the gallery's wall left no room for a topped wall, and its growth cut the gallery in two
+    g.carve(13, 7, 16, 9, "-")
+    g.carve(14, 10, 14, 12, "-")                                    # ... the passage and its barred door (14, 12)
     g.carve(GATE[0], GATE[1] - 1, GATE[0], GATE[1] - 1, "-")        # the keeper's niche
     for y in range(19, H):                                          # the causeway: door -> altar
         g.carve(20, y, 23, y, "_") if 25 <= y <= 31 else None
@@ -67,10 +64,14 @@ def carve(r: Room) -> None:
                  (7, 6), (6, 7), (37, 4), (36, 3), (9, 14), (10, 15), (34, 15), (33, 21), (7, 28), (36, 30),
                  (24, 13), (25, 14), (18, 15), (3, 23), (40, 25), (5, 4)):
         g.set(x, y, "%")
+    for x, y in NECK:                                               # classic pass E: Garland's neck, single file
+        g.set(x, y, "W")
     g.faces(2)
 
 
-def dress(r: Room) -> None:
+def dress(r: ClassicFloor) -> None:
+    """The ruin's props (rule 7). Each answers with its kind's shared line (site_props.d/classic_e.json), the altar,
+    the statues and the fallen pillar with their own (`looks`)."""
     r.deco([["altar_l", "altar_r"]], 21, 19)
     for x in (19, 24):
         r.deco([["brazier"]], x, 19)
@@ -81,13 +82,33 @@ def dress(r: Room) -> None:
     for x, y in ((16, 29), (27, 29)):
         r.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], x, y, collide="alpha")
     r.deco([["fallen_l", "fallen_r"]], 7, 25)
+    r.prop("time_ring", GATE[0], GATE[1], block=False)  # the time gate drawn (rule 21, CS-L317): a worn gold ring
     for x, y in ((5, 8), (37, 5), (9, 30)):
         r.deco([["skulls"]], x, y, block=False)
     for x in (2, 41):
         r.deco([["brazier"]], x, 26)
 
 
-def people(r: Room) -> None:
+def looks(r: ClassicFloor) -> None:
+    """The temple's own lines (rule 6: the altar, the statues, the fallen pillar and the neck say something of their
+    own; every other prop takes its kind's line)."""
+    altar = ("The altar is black with old smoke. Fresh scratches run across it, where something heavy was dragged.",
+             "A strand of pale gold hair is caught on its edge.")
+    r.look(21, 19, *altar)
+    r.look(22, 19, *altar)
+    r.look(17, 21, "A fiend squats on a block, wings folded, one claw on its knee. Its eyes are cut to follow you.",
+           "On the block, in a script no one in Cornelia can read, the same word over and over.")
+    r.look(26, 21, "The second fiend leans the other way, as if the two of them were whispering across the altar.",
+           "Its tongue has been broken off, long ago.")
+    r.look(7, 25, "A column lies where it fell, broken into drums. Moss has grown along its length.",
+           "Whatever brought it down came from inside the temple.")
+    r.look(21, 28, "Rubble has narrowed the way to the altar room to a single gap, the old flagstones worn into a "
+           "path by many feet.", "Someone has walked here often, and lately.")
+    r.look(GATE[0], GATE[1], "A ring of worn gold is set into the floor under the old man's niche, marked round with "
+           "the hours.", "The air above it hums, like a lute string just plucked.")      # L27: the time gate's cue
+
+
+def people(r: ClassicFloor) -> None:
     for cid, item, flag, name, x, y in CHESTS:
         r.npcs.append({"chestFlag": flag, "chestItem": item, "dialog": [f"You found {name}!"], "id": cid,
                        "sprite": "chest", "x": x, "y": y})
@@ -113,10 +134,10 @@ def people(r: Room) -> None:
                           "requiredFlags": ["TIME_GATE_OPEN"]})
 
 
-def extra() -> dict:
-    enc = [{"enemyIds": ["garland"], "flag": "GARLAND_DEFEATED", "isBoss": True, "message": GARLAND_MSG,
-            "postVictoryCutscene": "garland_defeated", "x": x, "y": GARLAND[1], **({"npc": "garland"} if x == 22 else {})}
-           for x in (20, 22, 23)]
+def encounters_and_gates(r: ClassicFloor) -> None:
+    r.encounters_ += [{"enemyIds": ["garland"], "flag": "GARLAND_DEFEATED", "isBoss": True, "message": GARLAND_MSG,
+                       "postVictoryCutscene": "garland_defeated", "x": x, "y": GARLAND[1],
+                       **({"npc": "garland"} if x == 22 else {})} for x in (20, 22, 23)]
     gate = {"x": GATE[0], "y": GATE[1], "requiredItem": "lute",
             "requiredFlags": ["EARTH_CRYSTAL_LIT", "FIRE_CRYSTAL_LIT", "WATER_CRYSTAL_LIT", "WIND_CRYSTAL_LIT"],
             "permanent": False, "message": [
@@ -124,14 +145,11 @@ def extra() -> dict:
                     "The old man in the corner shakes his head. 'Not while any of the four lights is dark, and not without the princess's song.'"]},
                 {"text": ["The air in this corner is cold and still, and the floor stones are worn into a shallow ring."]}]}
     # pass CG-2: the treasury's barred door, FF1's Mystic Key room
-    treasury = Room.door_gate(14, 12, "A door of black iron bars the treasury. Its lock is of curious, unrusted make.")
-    return {"contrast": [{"a": "W", "b": "-", "min": 0.2}, {"a": "W", "b": "_", "min": 0.2}],
-            "scriptedEncounters": enc, "keyItemGates": [gate, treasury], "battleBackgrounds": {"default": "temple"},
-            "canSave": False, "music": "dungeon"}
+    r.gates += [gate, Room.door_gate(14, 12, "A door of black iron bars the treasury. Its lock is of curious, unrusted make.")]
 
 
 # PT3-R1 (docs/PLAYTEST_PT3_PLAN.md R1 table, L1 and U1-U4): FF1's door rooms, on the rooms the carve already has
-ROOMS = [("treasury", [(13, 11, 16, 11)], [(14, 12)]),                # L1: the Mystic Key room (its gate in extra())
+ROOMS = [("treasury", [(13, 7, 16, 9), (14, 10, 14, 11)], [(14, 12)]),                # L1: the Mystic Key room (its gate above)
          ("north_west", [(2, 3, 9, 9)], [(7, 10), (8, 10)]),          # U1-U4: the four corner chest rooms
          ("north_east", [(34, 3, 41, 9)], [(35, 10), (36, 10)]),
          ("west", [(1, 20, 3, 27)], [(4, 23), (4, 24)]),
@@ -139,17 +157,20 @@ ROOMS = [("treasury", [(13, 11, 16, 11)], [(14, 12)]),                # L1: the 
 
 
 def build() -> Path:
-    r = Room("temple-of-fiends", "Temple of Fiends", W, H)
+    r = ClassicFloor("temple-of-fiends", "Temple of Fiends", W, H, script="a1/temple.py", place="fiend_ruin",
+                     exit_to=("overworld", "temple"), pack="clfiend")
     carve(r)
     dress(r)
     people(r)
+    encounters_and_gates(r)
+    looks(r)
     for rid, rects, doors in ROOMS:
         r.room(rid, rects, doors)
-    quiet = {"encounterChance": 8, "encounters": TABLE}       # pass S1: FF1's dungeon chance, 8/256
+    r.keep([(DOOR[0], y) for y in range(26, H)] + [(21, y) for y in range(25, 29)])   # the story route stays open
     ent = {"entry": [DOOR[0], H - 2], "time_gate": [GATE[0], GATE[1] + 1], "garland_front": [GARLAND[0], GARLAND[1] + 1]}
-    return r.write("Temple of Fiends (pass S1: FF1's shape and size, docs/STEPS_FF1_PLAN.md 5.4).", ent, kits=KITS,
-                   mats=MATS, trim=None, quiet=quiet, script="a1/temple.py", legend=LEGEND, music="dungeon",
-                   extra=extra())
+    return r.write_classic("Temple of Fiends (pass S1: FF1's shape and size, docs/STEPS_FF1_PLAN.md 5.4; classic pass "
+                           "E: the ruin on the site construction path).", ent, chance=8, table=TABLE, backdrop="temple",
+                           extra={"canSave": False})
 
 
 if __name__ == "__main__":

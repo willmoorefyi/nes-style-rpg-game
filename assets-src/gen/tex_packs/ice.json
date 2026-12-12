@@ -1,0 +1,8 @@
+{
+ "pack": "ice",
+ "folder": "icetex",
+ "sheet": "ice_textures",
+ "prefix": "icet",
+ "sheet_w": 960,
+ "note": "Playtest fix 4: the Ice Cavern's matched texture set (the user's ChatGPT render, 2026-12-11), place type ice_cave; the edges are made in code from it (tools/site_edges.py)"
+}

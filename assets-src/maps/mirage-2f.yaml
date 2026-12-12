@@ -3,44 +3,34 @@
 # Concept: a tower that was raised in one night by people who left the ground for good; each floor is a stage of a machine for going up, and the last stage still waits for the key they took with them.
 # Distinct: a spiral gallery round the shaft's foot, the outer ring climbing to the inner at its north side and the inner walled off just past where it is entered; a sealed well of fallen masonry at the shaft's foot, reached only from above (its own stair down from 2F, or the fall) and left by its own stair back up; two half-floors either side of the open shaft, joined only by one bronze bridge, with a cracked span off it that drops the walker into that well; the console's dais of bronze inlay between two globes, with a reading stand.
 # Topology: 1F (the chime door, then the spiral) -> 2F (one stair; a second stair from the well; the bridge; a one-way fall down the shaft 2F -> 1F) -> 3F the console, which lifts the party to the sky castle.
-# legend: W wall top  F wall face  - sandstone  + bronze inlay / bridge  % fallen masonry  x the open shaft
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: mirage-2f
 name: Mirage Tower 2F
 kits:
+- temple
 - castle
 - interior
-- temple
+- town
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    hue: -170
-    sat: 0.9
-    shade: 1.6
-  in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 0.9
-    shade: 1.45
-  in_wall_top:
-    from: slate
-    hue: -170
-    sat: 1.0
-    shade: 0.8
-  carpet:
-    from: ar_marble
-    hue: -20
-    sat: 3.5
-    shade: 0.65
+    from: clt_mirage_floor
   rubble:
-    from: ar_temple_rubble_cool
-    hue: -170
-    sat: 0.9
-    shade: 1.3
+    from: clt_mirage_floor
+  carpet:
+    from: clt_mirage_ground2
+  floor:
+    from: clt_mirage_floor
+  in_wall_top:
+    from: clt_mirage_ceiling
+  in_wall_face:
+    from: clt_mirage_face
+  water:
+    from: clt_mirage_water
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWFWWWWWFFFFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWFWWWWWFFFFFFFFWWWFFFFFFFFFFWWWWWWWWWWWWWWW
+  WWWWWWWWWWFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWFWWWWWWWWWWWWWWWWFFFFFFFFFFWWWWWWWWWWWWWWW
   WWWFFFFFFF-FFFWWxxxxxxxxWWWFFFFFFFFFFFWWWWWWWWWWWWWW
   WWWFFFFFFF-FFFWWxxxxxxxxWWW----------FWWWWWWWWWWWWWW
   WWW-----------WWxxxxxxxxWWW-----------WWWWWWWWWWWWWW
@@ -65,10 +55,10 @@ ground: |
   WWW-----------WWxxxxxxxxWWW----------WWWWWWWWWWWWWWW
   WWW-----------WWxxxxxxxxWWW----------WWWWWWWWWWWWWWW
   WWW-----------WWxxxxxxxxWWW----------WWWWWWWWWWWWWWW
-  WWW-----------WWxxxxxxxxWWW----------WWWWWWWWWWWWWWW
-  WWWFFFFF--FFFFFFxxxxxxxxFFFFFFFWWWWW-WWWWWWWWWWWWWWW
+  WWW-------WWWWWWWWWWWWWWWWWWWWW------WWWWWWWWWWWWWWW
+  WWWWWWWW--FFFFFFFFFFFFFFFFFFFFFWWWWW-WWWWWWWWWWWWWWW
   WWWFFFFF--FFFFFFFFFFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWWW
-  WWW----------------------------WWWWWWWWWWWWWWWWWWWWW
+  WWWFFFFF-----------------------WWWWWWWWWWWWWWWWWWWWW
   WWW----------------------------WWWWWWWWWWWWWWWWWWWWW
   WWW----------------------------WWWWWWWWWWWWWWWWWWWWW
   WWW----------------------------WWWWWWWWWWWWWWWWWWWWW
@@ -78,7 +68,6 @@ ground: |
   WWW----------------------------WWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-carpet_trim: [176, 132, 64]
 entrances:
   arrival: [4, 26]
   well: [6, 6]
@@ -86,92 +75,139 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [mrg_stair_down_0_0, mrg_stair_down_0_1]
+  - [mrg_stair_down_1_0, mrg_stair_down_1_1]
   x: 5
   y: 26
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [mrg_stair_down_0_0, mrg_stair_down_0_1]
+  - [mrg_stair_down_1_0, mrg_stair_down_1_1]
   x: 4
   y: 6
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [mrg_stair_up_0_0, mrg_stair_up_0_1]
+  - [mrg_stair_up_1_0, mrg_stair_up_1_1]
   x: 28
   y: 20
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [pillar_top]
-  - [pillar_bottom]
+  - [mrg_cracked_span_0_0]
+  x: 19
+  y: 17
+  block: false
+  behind_rows: 0
+- type: deco
+  parts:
+  - [mrg_pillar_0_0]
+  - [mrg_pillar_1_0]
   x: 29
   y: 12
-  fit: true
+  above_rows: 1
 - type: deco
   parts:
-  - [pillar_top]
-  - [pillar_bottom]
+  - [mrg_pillar_0_0]
+  - [mrg_pillar_1_0]
   x: 34
   y: 12
-  fit: true
+  above_rows: 1
 - type: deco
   parts:
-  - [pillar_top]
-  - [pillar_bottom]
+  - [mrg_pillar_0_0]
+  - [mrg_pillar_1_0]
   x: 29
   y: 16
-  fit: true
+  above_rows: 1
 - type: deco
   parts:
-  - [pillar_top]
-  - [pillar_bottom]
+  - [mrg_pillar_0_0]
+  - [mrg_pillar_1_0]
   x: 34
   y: 16
-  fit: true
+  above_rows: 1
 - type: deco
   parts:
-  - [banner]
-  x: 8
+  - [mrg_pillar_0_0]
+  - [mrg_pillar_1_0]
+  x: 44
+  y: 15
+  above_rows: 1
+- type: deco
+  parts:
+  - [mrg_pillar_0_0]
+  - [mrg_pillar_1_0]
+  x: 47
+  y: 15
+  above_rows: 1
+- type: deco
+  parts:
+  - [mrg_banner_0_0]
+  - [mrg_banner_1_0]
+  x: 6
   y: 3
   on_wall: true
 - type: deco
   parts:
-  - [banner]
-  x: 11
+  - [mrg_banner_0_0]
+  - [mrg_banner_1_0]
+  x: 12
   y: 3
   on_wall: true
 - type: deco
   parts:
-  - [torch]
+  - [ar_wall_torch_0_0]
   x: 30
   y: 2
   on_wall: true
 - type: deco
   parts:
-  - [torch]
+  - [ar_wall_torch_0_0]
   x: 9
   y: 20
   on_wall: true
 - type: deco
   parts:
-  - [pillar_top]
-  - [pillar_bottom]
-  x: 44
-  y: 15
-  fit: true
+  - [mrg_windlass_0_0, mrg_windlass_0_1]
+  x: 45
+  y: 19
+  behind_rows: 0
 - type: deco
   parts:
-  - [pillar_top]
-  - [pillar_bottom]
-  x: 47
-  y: 15
-  fit: true
+  - [mrg_masonry_heap_0_0, mrg_masonry_heap_0_1]
+  x: 48
+  y: 12
+  behind_rows: 0
+- type: deco
+  parts:
+  - [mrg_sky_statue_0_0]
+  - [mrg_sky_statue_1_0]
+  x: 16
+  y: 30
+  above_rows: 1
+- type: deco
+  parts:
+  - [mrg_sand_drift_0_0]
+  x: 24
+  y: 33
+  behind_rows: 0
+- type: deco
+  parts:
+  - [mrg_fallen_column_0_0, mrg_fallen_column_0_1]
+  x: 26
+  y: 35
+  behind_rows: 0
+- type: deco
+  parts:
+  - [mrg_orrery_0_0]
+  x: 35
+  y: 5
 - type: deco
   parts:
   - [ar_obelisk_0_0]
@@ -183,13 +219,13 @@ objects:
   parts:
   - [ar_standing_torch_0_0]
   - [ar_standing_torch_1_0]
-  x: 5
+  x: 8
   y: 21
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 9
+  x: 8
   y: 3
   on_wall: true
 - type: deco
@@ -283,11 +319,59 @@ encounters:
   - {id: chimera, min: 1, max: 2}
   weight: 2
 battleBackgrounds: {default: tower_of_babel}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: wnd_mirage}
+face_phase: band_top
+edge_blend: {kerb: true, soft: false, ground2: +, rubble: clt_mirage_rubble}
+no_static_chokepoints: true
+depth:
+  rects:
+  - [16, 3, 23, 26]
+  layers:
+  - {image: mirage_far, factor: 0.4}
+  - {image: mirage_mid, factor: 0.65}
+inspect:
+- x: 19
+  y: 17
+  text: ['The bronze plate here is split by deep cracks, and sags under your weight.', 'Through the gaps there is nothing but the shaft, and the
+      well far below.']
+- x: 14
+  y: 13
+  text: ['The tower is hollow here: the shaft falls away past the ledge into the dark, and far below a patch of daylight lies on the well''s floor.']
+- x: 45
+  y: 19
+  text: &id001 ['A great bronze windlass, its chain wound tight.', The chain runs up through the ceiling toward the floor above.]
+- x: 48
+  y: 12
+  text: &id002 [Fallen sandstone and broken bronze inlay., Part of the floor above came down here.]
+- x: 16
+  y: 31
+  text: ['A sky-folk figure in sandstone, both arms raised to the sky.', 'The circlet on its head is real bronze, and warm to the touch.']
+- x: 26
+  y: 35
+  text: &id003 ['A sandstone column, fallen in two pieces. Sand has drifted against it.']
+- x: 35
+  y: 5
+  text: ['A bronze orrery. Its rings still turn, slowly, round a turquoise sun.', One ring holds a small bronze castle where a planet should be.]
+- x: 28
+  y: 26
+  text: ['A tall urn, half buried in sand.', Its mouth is sealed with wax.]
+- x: 26
+  y: 15
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 46
+  y: 19
+  text: *id001
+- x: 49
+  y: 12
+  text: *id002
+- x: 27
+  y: 35
+  text: *id003
 ambient:
-- {kind: flame, prop: standing_torch, x: 5, y: 21}
-- {kind: flame, prop: wall_torch, x: 9, y: 3}
+- {kind: flame, prop: wall_torch, x: 30, y: 2}
+- {kind: flame, prop: wall_torch, x: 9, y: 20}
+- {kind: flame, prop: standing_torch, x: 8, y: 21}
+- {kind: flame, prop: wall_torch, x: 8, y: 3}
 - {kind: flame, prop: sun_brazier, x: 26, y: 15}

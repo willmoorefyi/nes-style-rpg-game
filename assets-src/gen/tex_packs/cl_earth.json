@@ -1,0 +1,8 @@
+{
+ "pack": "cl_earth",
+ "folder": "clearthtex",
+ "sheet": "cl_earth_textures",
+ "prefix": "clt",
+ "sheet_w": 960,
+ "note": "Classic pass T0: the Cavern of Earth and the Giant's Tunnel's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) earth_cave, earth_deep; the edges are made in code from them (tools/site_edges.py)"
+}

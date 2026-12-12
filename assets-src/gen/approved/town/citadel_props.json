@@ -1,0 +1,333 @@
+{
+ "kit": "town",
+ "sheet": "citadel_props",
+ "backend": "user",
+ "tool": "assets-src/gen/classic_c_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/classic_c/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "citadel_blue_banner_0_0",
+   "citadel_broken_statue_0_0",
+   "citadel_dragon_bones_0_0",
+   "citadel_dragon_bones_0_1",
+   "citadel_dragon_bones_0_2",
+   "citadel_keeper_wraps_0_0",
+   "citadel_keeper_wraps_0_1",
+   "citadel_knight_statue_0_0",
+   "citadel_lectern_0_0",
+   "citadel_light_veil_0_0",
+   "citadel_marble_pillar_0_0",
+   "citadel_marble_urn_0_0"
+  ],
+  [
+   "citadel_blue_banner_1_0",
+   "",
+   "citadel_dragon_bones_1_0",
+   "citadel_dragon_bones_1_1",
+   "citadel_dragon_bones_1_2",
+   "",
+   "",
+   "citadel_knight_statue_1_0",
+   "",
+   "citadel_light_veil_1_0",
+   "citadel_marble_pillar_1_0",
+   ""
+  ],
+  [
+   "citadel_shield_rack_0_0",
+   "citadel_stair_down_0_0",
+   "citadel_stair_down_0_1",
+   "citadel_stair_up_0_0",
+   "citadel_stair_up_0_1",
+   "citadel_throne_crowned_0_0",
+   "citadel_throne_crowned_0_1",
+   "citadel_throne_empty_0_0",
+   "citadel_throne_empty_0_1",
+   "citadel_trial_plaque_0_0",
+   "citadel_warp_pad_0_0",
+   ""
+  ],
+  [
+   "citadel_shield_rack_1_0",
+   "citadel_stair_down_1_0",
+   "citadel_stair_down_1_1",
+   "citadel_stair_up_1_0",
+   "citadel_stair_up_1_1",
+   "citadel_throne_crowned_1_0",
+   "citadel_throne_crowned_1_1",
+   "citadel_throne_empty_1_0",
+   "citadel_throne_empty_1_1",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "blue_banner": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-citadel-props2",
+   "box": 1,
+   "sha256": "7d7e13e2cc47a50944c86439a290c35b54c441cbdc44c757a13ea72804a564e5",
+   "kind": "wall",
+   "method": "majority x4.167; 45 fringe px cleared"
+  },
+  "broken_statue": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-citadel-props2",
+   "box": 6,
+   "sha256": "7d7e13e2cc47a50944c86439a290c35b54c441cbdc44c757a13ea72804a564e5",
+   "kind": "lying",
+   "method": "majority x4.167; 7 fringe px cleared"
+  },
+  "dragon_bones": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    3,
+    2
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 8,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "lying",
+   "method": "majority x3.500; 148 fringe px cleared"
+  },
+  "keeper_wraps": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-c-citadel-props2",
+   "box": 5,
+   "sha256": "7d7e13e2cc47a50944c86439a290c35b54c441cbdc44c757a13ea72804a564e5",
+   "kind": "lying",
+   "method": "majority x4.167; 9 fringe px cleared"
+  },
+  "knight_statue": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 6,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "standing",
+   "method": "majority x3.500; 12 fringe px cleared"
+  },
+  "lectern": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-citadel-props2",
+   "box": 3,
+   "sha256": "7d7e13e2cc47a50944c86439a290c35b54c441cbdc44c757a13ea72804a564e5",
+   "kind": "standing",
+   "method": "majority x4.167; 2 fringe px cleared"
+  },
+  "light_veil": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 5,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "standing",
+   "method": "majority x3.500; 14 fringe px cleared"
+  },
+  "marble_pillar": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 7,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "standing",
+   "method": "majority x3.500; 6 fringe px cleared"
+  },
+  "marble_urn": {
+   "at": [
+    11,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-citadel-props2",
+   "box": 4,
+   "sha256": "7d7e13e2cc47a50944c86439a290c35b54c441cbdc44c757a13ea72804a564e5",
+   "kind": "standing",
+   "method": "majority x4.167; 10 fringe px cleared"
+  },
+  "shield_rack": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-citadel-props2",
+   "box": 2,
+   "sha256": "7d7e13e2cc47a50944c86439a290c35b54c441cbdc44c757a13ea72804a564e5",
+   "kind": "wall",
+   "method": "majority x4.167; 18 fringe px cleared"
+  },
+  "stair_down": {
+   "at": [
+    1,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 1,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "floor",
+   "method": "majority x3.500; 6 fringe px cleared"
+  },
+  "stair_up": {
+   "at": [
+    3,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 2,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "wall",
+   "method": "majority x3.500"
+  },
+  "throne_crowned": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 4,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "standing",
+   "method": "majority x3.500; 24 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "throne_empty",
+   "changed": 0.1104,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "throne_empty": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 3,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "standing",
+   "method": "majority x3.500; 24 fringe px cleared"
+  },
+  "trial_plaque": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 10,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "wall",
+   "method": "majority x3.500"
+  },
+  "warp_pad": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-citadel-props",
+   "box": 9,
+   "sha256": "aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402",
+   "kind": "floor",
+   "method": "majority x3.500; 7 fringe px cleared"
+  }
+ },
+ "note": "Classic pass tranche C, citadel: 16 pieces, every one from the user's ChatGPT renders (self-approved, CS-L268)"
+}

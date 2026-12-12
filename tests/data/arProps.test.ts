@@ -50,7 +50,8 @@ const DUNGEONS = ['marsh-cave-b1', 'marsh-cave-b2', 'marsh-cave-b3', 'western-ke
 
 interface Obj { type: string; parts?: (string | null)[][]; x: number; y: number; on_wall?: boolean; above_rows?: number }
 const source = (id: string) => parse(readFileSync(`assets-src/maps/${id}.yaml`, 'utf-8')) as {
-  ground: string; objects: Obj[]; ambient?: { kind: string; prop?: string; x: number; y: number }[] };
+  ground: string; objects: Obj[]; ambient?: { kind: string; prop?: string; x: number; y: number }[];
+  transitions?: { x: number; y: number; effect?: string }[] };
 const compiled = (id: string) => parse(readFileSync(`assets/maps/ai/${id}.yaml`, 'utf-8')) as Record<string, unknown>;
 const propOf = (o: Obj): string | null => {
   const m = /^ar_(.+)_0_0$/.exec(o.parts?.[0]?.[0] ?? '');
@@ -125,17 +126,29 @@ describe('the dressed dungeons', () => {
       }
     }
     const lights = (src.ambient ?? []).filter((a) => a.kind === 'flame');
-    expect(lights.map((a) => `${a.prop}@${a.x},${a.y}`).sort())
-      .toEqual(props.filter((o) => LIT.includes(propOf(o)!)).map((o) => `${propOf(o)}@${o.x},${o.y}`).sort());
+    // a lit prop either has its prop flame or (the marsh's floor lights, CS-L237) a glow-only light on its own cell;
+    // a glow-only light off every lit prop is a warp pad's glow (classic pass B)
+    const soft = new Set(lights.filter((a) => !a.prop).map((a) => `${a.x},${a.y}`));
+    const lit = props.filter((o) => LIT.includes(propOf(o)!));
+    expect(lights.filter((a) => a.prop).map((a) => `${a.prop}@${a.x},${a.y}`).sort())
+      .toEqual(lit.filter((o) => !soft.has(`${o.x},${o.y}`)).map((o) => `${propOf(o)}@${o.x},${o.y}`).sort());
   });
 
   it.each(DUNGEONS)('%s: the compiled map validates and carries the flames with their masks', (id) => {
     const map = compiled(id);
     expect(() => validateMapData(map)).not.toThrow();
-    const flames = ((map.ambient ?? []) as FlameEffect[]).filter((a) => a.kind === 'flame');
-    const lit = source(id).objects.filter((o) => LIT.includes(propOf(o) ?? ''));
+    const src = source(id);
+    const lit = src.objects.filter((o) => LIT.includes(propOf(o) ?? ''));
+    const litCells = new Set(lit.map((o) => `${o.x},${o.y}`));
+    const bare = (src.ambient ?? []).filter((a) => a.kind === 'flame' && !a.prop);
+    // glow-only lights on a lit prop's cell: the marsh's floor lights (CS-L237); the others: warp pads' glows (classic pass B)
+    const soft = new Set(bare.filter((a) => litCells.has(`${a.x},${a.y}`)).map((a) => `${a.x},${a.y}`));
+    const all = ((map.ambient ?? []) as FlameEffect[]).filter((a) => a.kind === 'flame');
+    expect(all.filter((f) => !f.mask && !soft.has(`${f.x},${f.y}`))).toHaveLength(bare.length - soft.size);
+    const flames = all.filter((f) => f.mask || soft.has(`${f.x},${f.y}`));
     expect(flames).toHaveLength(lit.length);
     for (const f of flames) {
+      if (soft.has(`${f.x},${f.y}`) && !f.mask) continue;       // a glow-only floor light (CS-L237)
       expect(f.mask, `${id} flame at ${f.x}, ${f.y}`).toBeDefined();
       expect(f.foot).toBeGreaterThanOrEqual(f.y);
     }

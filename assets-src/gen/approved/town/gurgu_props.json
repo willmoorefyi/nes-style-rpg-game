@@ -1,0 +1,409 @@
+{
+ "kit": "town",
+ "sheet": "gurgu_props",
+ "backend": "user",
+ "tool": "assets-src/gen/classic_c_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/classic_c/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "gurgu_altar_cold_0_0",
+   "gurgu_altar_cold_0_1",
+   "gurgu_altar_lit_0_0",
+   "gurgu_altar_lit_0_1",
+   "gurgu_anvil_0_0",
+   "gurgu_ash_drift_0_0",
+   "gurgu_ash_statue_0_0",
+   "gurgu_basalt_stack_0_0",
+   "gurgu_basalt_stack_0_1",
+   "gurgu_burnt_banner_0_0",
+   "gurgu_cult_urn_0_0",
+   ""
+  ],
+  [
+   "gurgu_altar_cold_1_0",
+   "gurgu_altar_cold_1_1",
+   "gurgu_altar_lit_1_0",
+   "gurgu_altar_lit_1_1",
+   "",
+   "",
+   "gurgu_ash_statue_1_0",
+   "gurgu_basalt_stack_1_0",
+   "gurgu_basalt_stack_1_1",
+   "gurgu_burnt_banner_1_0",
+   "",
+   ""
+  ],
+  [
+   "gurgu_forge_hearth_0_0",
+   "gurgu_forge_hearth_0_1",
+   "gurgu_fumarole_0_0",
+   "gurgu_ingots_0_0",
+   "gurgu_offering_bowl_0_0",
+   "gurgu_priestess_statue_0_0",
+   "gurgu_quench_trough_0_0",
+   "gurgu_quench_trough_0_1",
+   "gurgu_scorched_bones_0_0",
+   "gurgu_scorched_bones_0_1",
+   "gurgu_stair_down_0_0",
+   "gurgu_stair_down_0_1"
+  ],
+  [
+   "gurgu_forge_hearth_1_0",
+   "gurgu_forge_hearth_1_1",
+   "",
+   "",
+   "",
+   "gurgu_priestess_statue_1_0",
+   "",
+   "",
+   "",
+   "",
+   "gurgu_stair_down_1_0",
+   "gurgu_stair_down_1_1"
+  ],
+  [
+   "gurgu_stair_up_0_0",
+   "gurgu_stair_up_0_1",
+   "gurgu_sun_disc_0_0",
+   "gurgu_sun_disc_0_1",
+   "gurgu_tool_rack_0_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "gurgu_stair_up_1_0",
+   "gurgu_stair_up_1_1",
+   "gurgu_sun_disc_1_0",
+   "gurgu_sun_disc_1_1",
+   "gurgu_tool_rack_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "altar_cold": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 3,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "standing",
+   "method": "majority x3.500; 23 fringe px cleared"
+  },
+  "altar_lit": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 4,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "standing",
+   "method": "majority x3.500; 20 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "altar_cold",
+   "changed": 0.2859,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "anvil": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 8,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "standing",
+   "method": "majority x3.500; 14 fringe px cleared"
+  },
+  "ash_drift": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 10,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "lying",
+   "method": "majority x3.500; 27 fringe px cleared"
+  },
+  "ash_statue": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 4,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "standing",
+   "method": "majority x4.167; 25 fringe px cleared"
+  },
+  "basalt_stack": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 5,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "standing",
+   "method": "majority x3.500; 14 fringe px cleared"
+  },
+  "burnt_banner": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 3,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "wall",
+   "method": "majority x4.167; 7 fringe px cleared"
+  },
+  "cult_urn": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 5,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "standing",
+   "method": "majority x4.167; 6 fringe px cleared"
+  },
+  "forge_hearth": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 6,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "wall",
+   "method": "majority x3.500; 22 fringe px cleared"
+  },
+  "fumarole": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 8,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "standing",
+   "method": "majority x4.167; 19 fringe px cleared"
+  },
+  "ingots": {
+   "at": [
+    3,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 7,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "lying",
+   "method": "majority x4.167; 13 fringe px cleared"
+  },
+  "offering_bowl": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 6,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "lying",
+   "method": "majority x4.167; 5 fringe px cleared"
+  },
+  "priestess_statue": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 1,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "standing",
+   "method": "majority x4.167; 7 fringe px cleared"
+  },
+  "quench_trough": {
+   "at": [
+    6,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 9,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "lying",
+   "method": "majority x3.500; 7 fringe px cleared"
+  },
+  "scorched_bones": {
+   "at": [
+    8,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 9,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "lying",
+   "method": "majority x4.167; 11 fringe px cleared"
+  },
+  "stair_down": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 1,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "floor",
+   "method": "majority x3.500; 13 fringe px cleared"
+  },
+  "stair_up": {
+   "at": [
+    0,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 2,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "wall",
+   "method": "majority x3.500"
+  },
+  "sun_disc": {
+   "at": [
+    2,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props",
+   "box": 7,
+   "sha256": "b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc",
+   "kind": "wall",
+   "method": "majority x3.500; 44 fringe px cleared"
+  },
+  "tool_rack": {
+   "at": [
+    4,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-gurgu-props2",
+   "box": 2,
+   "sha256": "db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29",
+   "kind": "wall",
+   "method": "majority x4.167; 12 fringe px cleared"
+  }
+ },
+ "note": "Classic pass tranche C, gurgu: 19 pieces, every one from the user's ChatGPT renders (self-approved, CS-L268)"
+}

@@ -13,11 +13,11 @@ import { loadRealRegistries } from '../helpers/realData.js';
 
 /** [row, map, x, y, item, chest NPC id, chest flag, guard]. */
 const CHESTS: ReadonlyArray<[string, string, number, number, string, string, string, string[] | undefined]> = [
-  ['C1', 'temple-of-fiends', 13, 11, 'were_sword', 'chest_were_sword', 'CHEST_TOF_WERE_SWORD', undefined],
-  ['C2', 'temple-of-fiends', 16, 11, 'rune_sword', 'chest_rune_sword', 'CHEST_TOF_RUNE_SWORD', undefined],
+  ['C1', 'temple-of-fiends', 13, 9, 'were_sword', 'chest_were_sword', 'CHEST_TOF_WERE_SWORD', undefined],
+  ['C2', 'temple-of-fiends', 16, 9, 'rune_sword', 'chest_rune_sword', 'CHEST_TOF_RUNE_SWORD', undefined],
   ['C3', 'dwarf-hall', 40, 14, 'dragon_sword', 'chest_ert_o_hall_dragon_sword', 'CHEST_ERT_O_HALL_DRAGON_SWORD', undefined],
-  ['C4', 'gurgu-b2', 52, 2, 'giant_sword', 'chest_gallery_giant_sword', 'CHEST_FIR_D1_GALLERY_GIANT_SWORD', undefined],
-  ['C5', 'gurgu-b4', 31, 2, 'flame_shield', 'chest_maze_flame_shield', 'CHEST_FIR_D1_MAZE_FLAME_SHIELD', undefined],
+  ['C4', 'gurgu-b2', 52, 3, 'giant_sword', 'chest_gallery_giant_sword', 'CHEST_FIR_D1_GALLERY_GIANT_SWORD', undefined],
+  ['C5', 'gurgu-b4', 31, 3, 'flame_shield', 'chest_maze_flame_shield', 'CHEST_FIR_D1_MAZE_FLAME_SHIELD', undefined],
   ['C6', 'gurgu-b5', 1, 13, 'flame_armor', 'chest_court_flame_armor', 'CHEST_FIR_D1_COURT_FLAME_ARMOR', undefined],
   ['C7', 'ice-cavern-b3', 36, 38, 'ice_shield', 'chest_fir_d2_b1_pocket_east_shield', 'CHEST_FIR_D2_B1_POCKET_EAST_SHIELD', undefined],
   ['C8', 'ice-cavern-b3', 10, 41, 'ice_armor', 'chest_fir_d2_b3_landing_armor', 'CHEST_FIR_D2_B3_LANDING_ARMOR', ['white_dragon']],

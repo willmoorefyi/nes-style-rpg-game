@@ -5,7 +5,7 @@
   python3 -I assets-src/gen/cs2_tex_cut.py --check              # rebuild in memory; exit 1 unless the sheet matches
   python3 -I assets-src/gen/cs2_tex_cut.py --add PACK_DIR RENDER  # copy a render into gen/user_art/cs2tex/ and record
                                                                 # it with its pack's layout.json in recipe.yaml
-    python3 -I assets-src/gen/cs2_tex_cut.py --pack cs3|cs4|cs5|cs6 [--check | --add PACK_DIR RENDER]   # CS-3 .. CS-6 sets
+    python3 -I assets-src/gen/cs2_tex_cut.py --pack <id> [--check | --add PACK_DIR RENDER]   # any gen/tex_packs/<id>.json pack
 
 CS-3 (pass CS wave 3): the EARTH place types' sets (mine, millrace, undercroft, fen, sunken_temple) are a second
 pack with its own recipe (`gen/user_art/cs3tex/`) and sheet (`gen/approved/town/cs3_textures`, materials
@@ -44,28 +44,20 @@ from gen import cs2_tex_ops as O  # noqa: E402
 T = 48
 BAND_H = 5 * T                       # a cell row + the 192 px textures
 SEAM_MAX = 1.25
-# pack -> (user art folder, sheet name, material prefix, sheet width, note)
-PACKS = {"cs2": ("cs2tex", "cs2_textures", "cs2t", 5 * 192,
-                 "CS-2 fix: the user's matched texture sets (ChatGPT), one band per place type; the edges are made "
-                 "in code from them (tools/site_edges.py)"),
-         "cs3": ("cs3tex", "cs3_textures", "cs3t", 6 * 192 + 96,     # + the fen's boardwalk turned (`_bridge_v`)
-                 "CS-3: the EARTH sites' matched texture sets (the user's ChatGPT renders, 2026-12-08), one band per "
-                 "place type; the edges are made in code from them (tools/site_edges.py)"),
-         "cs4": ("cs4tex", "cs4_textures", "cs4t", 5 * 192,
-                 "CS-4: the FIRE sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per "
-                 "place type; the edges are made in code from them (tools/site_edges.py)"),
-         "cs5": ("cs5tex", "cs5_textures", "cs5t", 5 * 192,
-                 "CS-5: the ORDEAL sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per "
-                 "place type; the edges are made in code from them (tools/site_edges.py)"),
-         "cs6": ("cs6tex", "cs6_textures", "cs6t", 5 * 192,
-                 "CS-6: the WATER sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per "
-                 "place type; the edges are made in code from them (tools/site_edges.py)"),
-         "cs7": ("cs7tex", "cs7_textures", "cs7t", 5 * 192,
-                 "CS-7: the WIND sites' matched texture sets (the user's ChatGPT renders, 2026-12-10), one band per "
-                 "place type; the edges are made in code from them (tools/site_edges.py)"),
-         "ice": ("icetex", "ice_textures", "icet", 5 * 192,
-                 "Playtest fix 4: the Ice Cavern's matched texture set (the user's ChatGPT render, 2026-12-11), "
-                 "place type ice_cave; the edges are made in code from it (tools/site_edges.py)")}
+# pack -> (user art folder, sheet name, material prefix, sheet width, note). Classic pass T0 (CS-L204): one registry
+# file per pack, `gen/tex_packs/<pack>.json` ({pack, folder, sheet, prefix, sheet_w, note}), loaded together in name
+# order, so a tranche adds its pack without editing this file; a pack id or sheet given twice stops the import.
+def _packs() -> dict[str, tuple[str, str, str, int, str]]:
+    out: dict[str, tuple[str, str, str, int, str]] = {}
+    for f in sorted((HERE / "tex_packs").glob("*.json")):
+        r = json.loads(f.read_text())
+        if r["pack"] in out or r["sheet"] in {v[1] for v in out.values()}:
+            raise SystemExit(f"cs2_tex_cut: {f.name} repeats a pack id or sheet")
+        out[r["pack"]] = (r["folder"], r["sheet"], r["prefix"], int(r["sheet_w"]), r["note"])
+    return out
+
+
+PACKS = _packs()
 PACK = "cs2"
 
 
@@ -113,8 +105,9 @@ def cut_set(rec: dict) -> tuple[dict[str, np.ndarray], dict]:
         g = scale(p["guide"])
         if p["role"] == "overlay":
             a = O.majority(rgb, g, p["size"], alpha=True)
-            O.despill(a)
-            info["pieces"][n] = {"extent": [round(v, 1) for v in g], "method": "majority, alpha >= 1/2, despill 60"}
+            tol = (rec.get("spill") or {}).get(n, 60)       # a logged wider despill (anti-aliased magenta on tips)
+            O.despill(a, tol)
+            info["pieces"][n] = {"extent": [round(v, 1) for v in g], "method": f"majority, alpha >= 1/2, despill {tol}"}
         else:
             ext = O.extent(rgb, g)
             a = O.majority(rgb, ext, p["size"])

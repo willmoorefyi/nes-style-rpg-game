@@ -237,7 +237,7 @@ Cave B3 3, Dwarf Cave's big locked room 9).**
 
 | # | map | room | rects | doors | locked | chests inside (moved) | NLB (stage) | FF1 source |
 |---|---|---|---|---|---|---|---|---|
-| L1 | temple-of-fiends | treasury | [13,11,16,11] | (14,12) | Y (the CG-2 gate) | chest_were_sword, chest_rune_sword (N) | exists: at [14,12] (S0) | ToF 1F, the locked room (Were Sword, Rune Sword, Soft) |
+| L1 | temple-of-fiends | treasury (a vault up a passage since classic pass E, CS-L301) | [13,7,16,9], [14,10,14,11] | (14,12) | Y (the CG-2 gate) | chest_were_sword, chest_rune_sword (N) | exists: at [14,12] (S0) | ToF 1F, the locked room (Were Sword, Rune Sword, Soft) |
 | L2 | cornelia-castle | treasury vault (re-carve, D-PT3R-5) | [39,19,41,21], [40,22,40,22] | (40,23) | Y | chest_treasury_cabin -> (39,19), chest_treasury_phoenix -> (41,19) (Y) | at [40,23] (S0) | Corneria Castle 1F, the locked treasury (6 chests, the TNT among them) |
 | L3 | elfheim-castle | vault room (re-carve, D-PT3R-6, D-PT3R-18) | [19,4,22,7], [20,8,20,8] | (20,9) | Y (load-bearing: S9's TNT, GT-10) | none; the stair down to `elfheim-vault` (3 chests) moves inside, to (21-22, 6) | none (load-bearing) | Elf Castle, the locked treasury (4 chests) |
 | L4 | western-keep-2f | reliquary | [4,3,4,4] | (4,5) | Y | chest_reliquary (gold_armlet) (N) | at [4,5] (S6) | Northwest Castle, the locked room (Falchion, Power Staff, Iron Gauntlet) |
@@ -265,7 +265,7 @@ their chambers stay open.
 | U11 | marsh-cave-b3 | bier hall (the crown) | [2,3,13,9] | (5,10), (6,10) | elf_d_bier (the crown's bier) | Marsh B3, the crown's room |
 | U12 | marsh-cave-b3 | ossuary | [49,18,57,31] | (48,20), (48,21) | chest_elf_d_b3_ossuary | Marsh B3's grid of rooms |
 | U13 | cavern-earth-b2 | annex | [2,30,10,38] | (6,39) | chest_ert_d_b2_annex | Earth Cave B2's rooms |
-| U14 | cavern-earth-b3 | vampire's hall | [25,9,37,19] | (31,20), (32,20) | - (the vampire) | Earth Cave B3, the Vampire's room |
+| U14 | cavern-earth-b3 | vampire's hall | [25,9,37,19] | (25,20), (34,20) | - (the vampire) | Earth Cave B3, the Vampire's room |
 | U15 | cavern-earth-b3 | ossuary | [5,34,10,37] | (6,33) | chest_ert_d_b3_ossuary | Earth Cave B3's rooms |
 | U16 | cavern-earth-b5 | lich's hall | [9,3,22,13], [23,4,26,8] | (18,14), (19,14) | - (the Lich, the altar shade) | Earth Cave B5, the Lich's room |
 | U17 | ice-cavern-b3 | landing room | [2,38,10,41] | (11,39), (11,40) | chest_fir_d2_b3_landing_armor | Ice Cave B3, the Ice Armor's room |
@@ -278,7 +278,7 @@ their chambers stay open.
 | U25 | sea-shrine-b5 | west vestibule | [2,52,7,55] | (2,51), (3,51) | - | as U24 |
 | U26 | sky-castle-1f | chandlery | [4,36,16,42] | (15,35), (16,35) | chest_chandlery_helmet, chest_chandlery_b | Sky Castle 1F, the right treasure room (Heal Helmet, Bane Sword) |
 | U27 | sky-castle-1f | loft | [23,36,36,42] | (23,35), (24,35) | chest_loft_sword, chest_loft_b | Sky Castle 1F, the left treasure room |
-| U28 | sky-castle-2f | lantern room | [36,2,43,8] | (35,5) | chest_lantern_a, chest_lantern_b | Sky Castle 2F's rooms |
+| U28 | sky-castle-2f | lantern room (from row 3 since classic pass E, CS-L302) | [36,3,43,8] | (35,5) | chest_lantern_a, chest_lantern_b | Sky Castle 2F's rooms |
 | U29 | sky-castle-3f | sealed vault | [1,22,6,27] | (2,21) | chest_adamant | Sky Castle 2F, the Adamant's room |
 | U30 | sky-castle-3f | copy room | [9,23,13,27] | (14,25) | chest_copy_room_katana | Sky Castle 3F, the left room (Katana) |
 | U31 | sky-castle-3f | instrument room | [24,23,32,27] | (23,25) | chest_instrument_cape, chest_instrument_b | Sky Castle 3F, the right room (Pro Cape) |

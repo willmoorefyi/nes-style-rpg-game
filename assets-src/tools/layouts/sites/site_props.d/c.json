@@ -1,0 +1,463 @@
+{
+ "note": "Classic pass tranche C (CS-L261..): the prop kinds and poses of Gurgu (gurgu_*), the Citadel of Trials (citadel_*), Cardia Deep's warrens (warren_*) and the dragon village's theme_dragon pieces; a fragment of site_props.json merged by sites/site_registry.py (T0, CS-L203)",
+ "kinds": {
+  "gurgu_altar_cold": {
+   "parts": [
+    "gurgu_altar_cold"
+   ],
+   "text": [
+    "A sun-priest's altar of black basalt, its crystal dull as a coal gone cold.",
+    "Something has been drinking its fire."
+   ]
+  },
+  "gurgu_altar_lit": {
+   "parts": [
+    "gurgu_altar_lit"
+   ],
+   "text": [
+    "The crystal on the altar burns clear and steady, a small sun that gives light without smoke."
+   ]
+  },
+  "gurgu_basalt_stack": {
+   "parts": [
+    "gurgu_basalt_stack"
+   ],
+   "text": [
+    "Six-sided columns of basalt, stacked like a bundle of black candles.",
+    "The lava cooled them so; the cult left them standing as their pillars."
+   ]
+  },
+  "gurgu_forge_hearth": {
+   "parts": [
+    "gurgu_forge_hearth"
+   ],
+   "text": [
+    "The cult's forge hearth, cut into the living rock. The fire in it was never lit by hand.",
+    "The vents behind it still breathe heat."
+   ]
+  },
+  "gurgu_anvil": {
+   "parts": [
+    "gurgu_anvil"
+   ],
+   "text": [
+    "An anvil of red-black iron, its face worn hollow by hammering.",
+    "A sun is stamped on its horn."
+   ]
+  },
+  "gurgu_quench_trough": {
+   "parts": [
+    "gurgu_quench_trough"
+   ],
+   "text": [
+    "A quenching trough of stone. The water in it boiled away long ago and left a crust of salt."
+   ]
+  },
+  "gurgu_sun_disc": {
+   "parts": [
+    "gurgu_sun_disc"
+   ],
+   "text": [
+    "A disc of beaten bronze, sunk in the rock. Rays run out from it into the lava's cracks.",
+    "Words are cut round the rim: WE KEEP THE FIRE, AND THE FIRE KEEPS US."
+   ]
+  },
+  "gurgu_ash_drift": {
+   "parts": [
+    "gurgu_ash_drift"
+   ],
+   "text": [
+    "Ash, fine and grey and still warm, drifted against the stone like snow."
+   ]
+  },
+  "gurgu_priestess_statue": {
+   "parts": [
+    "gurgu_priestess_statue"
+   ],
+   "text": [
+    "A statue of a sun-priestess with her hands cupped over a flame.",
+    "The flame is carved; the soot on her face is not."
+   ]
+  },
+  "gurgu_cult_urn": {
+   "parts": [
+    "gurgu_cult_urn"
+   ],
+   "text": [
+    "A sealed urn of fired clay, painted with suns. It is heavy, and it is warm."
+   ]
+  },
+  "gurgu_offering_bowl": {
+   "parts": [
+    "gurgu_offering_bowl"
+   ],
+   "text": [
+    "A shallow bowl of bronze on the floor. In it, burnt to black, something that was once a gift."
+   ]
+  },
+  "gurgu_tool_rack": {
+   "parts": [
+    "gurgu_tool_rack"
+   ],
+   "text": [
+    "A rack of smith's tongs and long-handled ladles, black with use."
+   ]
+  },
+  "gurgu_ingots": {
+   "parts": [
+    "gurgu_ingots"
+   ],
+   "text": [
+    "Bars of a dark red metal, stacked by the hearth. They are too hot to pick up."
+   ]
+  },
+  "gurgu_fumarole": {
+   "parts": [
+    "gurgu_fumarole"
+   ],
+   "text": [
+    "A crack in the rock breathes out a thin, sour steam.",
+    "The stone round it is yellow with sulphur."
+   ]
+  },
+  "gurgu_burnt_banner": {
+   "parts": [
+    "gurgu_burnt_banner"
+   ],
+   "text": [
+    "What is left of a banner: a sun on a red field, its lower half burnt away."
+   ]
+  },
+  "gurgu_scorched_bones": {
+   "parts": [
+    "gurgu_scorched_bones"
+   ],
+   "text": [
+    "Bones, black and brittle, lying where they fell.",
+    "A melted buckle lies among them."
+   ]
+  },
+  "gurgu_ash_statue": {
+   "parts": [
+    "gurgu_ash_statue"
+   ],
+   "text": [
+    "A figure of ash, kneeling, its shape as fine as a moth's wing.",
+    "It was a pilgrim once. A breath would scatter it."
+   ]
+  },
+  "citadel_warp_pad": {
+   "parts": [
+    "citadel_warp_pad"
+   ],
+   "text": [
+    "A rune pad set flush in the marble, humming faintly.",
+    "Step on it and it will carry you somewhere."
+   ]
+  },
+  "citadel_throne_empty": {
+   "parts": [
+    "citadel_throne_empty"
+   ],
+   "text": [
+    "A throne of white marble, made for someone tall. The seat is empty and the crown's cushion bare."
+   ]
+  },
+  "citadel_throne_crowned": {
+   "parts": [
+    "citadel_throne_crowned"
+   ],
+   "text": [
+    "The crown sits on the throne again. The marble is warmer than it was."
+   ]
+  },
+  "citadel_light_veil": {
+   "parts": [
+    "citadel_light_veil"
+   ],
+   "text": [
+    "A curtain of pale light hangs across the way. Your hand goes into it and will not go further."
+   ]
+  },
+  "citadel_knight_statue": {
+   "parts": [
+    "citadel_knight_statue"
+   ],
+   "text": [
+    "A knight in marble, sword point down, eyes closed.",
+    "The plinth reads: COURAGE IS NOT THE LACK OF FEAR."
+   ]
+  },
+  "citadel_marble_pillar": {
+   "parts": [
+    "citadel_marble_pillar"
+   ],
+   "text": [
+    "A pillar of veined white marble, fluted like a reed."
+   ]
+  },
+  "citadel_dragon_bones": {
+   "parts": [
+    "citadel_dragon_bones"
+   ],
+   "text": [
+    "The bones of a dragon, laid out in order on the floor like a lesson.",
+    "It did not fail its trial. It stayed to guard the next."
+   ]
+  },
+  "citadel_trial_plaque": {
+   "parts": [
+    "citadel_trial_plaque"
+   ],
+   "text": [
+    "A bronze plaque: THOSE WHO WOULD BE KNOWN, KNOW YOURSELVES FIRST."
+   ]
+  },
+  "citadel_blue_banner": {
+   "parts": [
+    "citadel_blue_banner"
+   ],
+   "text": [
+    "A blue banner worked with a silver dragon. The thread is old and has not faded."
+   ]
+  },
+  "citadel_lectern": {
+   "parts": [
+    "citadel_lectern"
+   ],
+   "text": [
+    "A lectern of white stone. The book on it is blank, page after page."
+   ]
+  },
+  "citadel_marble_urn": {
+   "parts": [
+    "citadel_marble_urn"
+   ],
+   "text": [
+    "A tall urn of marble. It holds only dust and a single grey feather."
+   ]
+  },
+  "citadel_keeper_wraps": {
+   "parts": [
+    "citadel_keeper_wraps"
+   ],
+   "text": [
+    "A keeper's cloak and wraps, folded neatly on the floor, as if their owner meant to come back."
+   ]
+  },
+  "citadel_shield_rack": {
+   "parts": [
+    "citadel_shield_rack"
+   ],
+   "text": [
+    "Shields hang on the rack, each painted with a different crest. All of them are dented."
+   ]
+  },
+  "citadel_broken_statue": {
+   "parts": [
+    "citadel_broken_statue"
+   ],
+   "text": [
+    "A statue's head, broken off and laid on its side. It is smiling."
+   ]
+  },
+  "warren_wyvern_nest": {
+   "parts": [
+    "warren_wyvern_nest"
+   ],
+   "text": [
+    "A nest of broken branches and dragon scales, lined with grey down. It is still warm."
+   ]
+  },
+  "warren_scale_drift": {
+   "parts": [
+    "warren_scale_drift"
+   ],
+   "text": [
+    "Shed scales, drifted in a heap. They chime when you stir them."
+   ]
+  },
+  "warren_egg_shards": {
+   "parts": [
+    "warren_egg_shards"
+   ],
+   "text": [
+    "The shards of a great egg, the inside streaked with gold. Whatever hatched is long grown."
+   ]
+  },
+  "warren_roost_bones": {
+   "parts": [
+    "warren_roost_bones"
+   ],
+   "text": [
+    "Bones gnawed clean and stacked against the wall, as a cat leaves mice for its master."
+   ]
+  },
+  "warren_ward_stone": {
+   "parts": [
+    "warren_ward_stone"
+   ],
+   "text": [
+    "A standing stone cut with a dragon's eye. The eye is shut.",
+    "Beyond it the wild warrens begin."
+   ]
+  },
+  "warren_dead_perch": {
+   "parts": [
+    "warren_dead_perch"
+   ],
+   "text": [
+    "A dead tree of black wood, worn smooth where claws have gripped it."
+   ]
+  },
+  "drg_throne": {
+   "parts": [
+    "drg_throne"
+   ],
+   "text": [
+    "A throne cut from the living basalt in the shape of a seated dragon, its wings folded into the arms.",
+    "It was carved to his size. Nobody else has ever sat in it."
+   ]
+  },
+  "drg_statue_big": {
+   "parts": [
+    "drg_statue_big"
+   ],
+   "text": [
+    "A great dragon in basalt, rearing, its jaws open on a carved flame.",
+    "The flame is worn smooth where hatchlings have climbed it."
+   ]
+  },
+  "drg_statue": {
+   "parts": [
+    "drg_statue"
+   ],
+   "text": [
+    "A dragon-kin guardian in stone, wings half spread, watching the way in."
+   ]
+  },
+  "drg_pillar": {
+   "parts": [
+    "drg_pillar"
+   ],
+   "text": [
+    "A pillar carved with scales from foot to crown, every scale a little different."
+   ]
+  },
+  "drg_nest": {
+   "parts": [
+    "drg_nest"
+   ],
+   "text": [
+    "An ember nest: a ring of warm stones round a bed of ash. The egg in it is the size of a barrel.",
+    "It is warm to the touch. Something inside shifts."
+   ]
+  },
+  "drg_perch": {
+   "parts": [
+    "drg_perch"
+   ],
+   "text": [
+    "A perch of polished stone, worn to the shape of one great claw."
+   ]
+  },
+  "drg_hoard": {
+   "parts": [
+    "drg_hoard"
+   ],
+   "text": [
+    "Gold coins, cups and crowns, heaped and sat on until they took the shape of a sleeping dragon."
+   ]
+  },
+  "gold_heap": {
+   "parts": [
+    "gold_heap"
+   ],
+   "text": [
+    "A heap of old coin. Every face on it is a king nobody remembers."
+   ]
+  },
+  "ar_coral_pink": {
+   "parts": [
+    "ar_coral_pink"
+   ],
+   "text": [
+    "Pink coral, grown up out of the grotto's pool and over the stone."
+   ]
+  },
+  "ar_kelp": {
+   "parts": [
+    "ar_kelp"
+   ],
+   "text": [
+    "Kelp, long and dark, drifting in a current you cannot feel."
+   ]
+  }
+ },
+ "poses": {
+  "ar_cauldron_fire": "standing",
+  "ar_clam_altar": "lying",
+  "ar_coral_pink": "standing",
+  "ar_drake_brazier": "standing",
+  "ar_fire_idol": "standing",
+  "ar_iron_door": "standing",
+  "ar_kelp": "standing",
+  "ar_lava_vent": "lying",
+  "ar_magma_mound": "lying",
+  "ar_obsidian_spire": "standing",
+  "ar_portcullis_closed": "standing",
+  "ar_standing_torch": "standing",
+  "ar_sun_brazier": "standing",
+  "citadel_blue_banner": "standing",
+  "citadel_broken_statue": "lying",
+  "citadel_dragon_bones": "lying",
+  "citadel_keeper_wraps": "lying",
+  "citadel_knight_statue": "standing",
+  "citadel_lectern": "standing",
+  "citadel_light_veil": "standing",
+  "citadel_marble_pillar": "standing",
+  "citadel_marble_urn": "standing",
+  "citadel_shield_rack": "standing",
+  "citadel_stair_down": "floor",
+  "citadel_stair_up": "floor",
+  "citadel_throne_crowned": "standing",
+  "citadel_throne_empty": "standing",
+  "citadel_trial_plaque": "standing",
+  "citadel_warp_pad": "floor",
+  "drg_arch": "standing",
+  "drg_hoard": "lying",
+  "drg_nest": "lying",
+  "drg_perch": "standing",
+  "drg_pillar": "standing",
+  "drg_statue": "standing",
+  "drg_statue_big": "standing",
+  "drg_throne": "standing",
+  "gold_heap": "lying",
+  "gurgu_altar_cold": "standing",
+  "gurgu_altar_lit": "standing",
+  "gurgu_anvil": "standing",
+  "gurgu_ash_drift": "lying",
+  "gurgu_ash_statue": "standing",
+  "gurgu_basalt_stack": "standing",
+  "gurgu_burnt_banner": "standing",
+  "gurgu_cult_urn": "standing",
+  "gurgu_forge_hearth": "standing",
+  "gurgu_fumarole": "standing",
+  "gurgu_ingots": "lying",
+  "gurgu_offering_bowl": "lying",
+  "gurgu_priestess_statue": "standing",
+  "gurgu_quench_trough": "lying",
+  "gurgu_scorched_bones": "lying",
+  "gurgu_stair_down": "floor",
+  "gurgu_stair_up": "floor",
+  "gurgu_sun_disc": "standing",
+  "gurgu_tool_rack": "standing",
+  "warren_dead_perch": "standing",
+  "warren_egg_shards": "lying",
+  "warren_roost_bones": "lying",
+  "warren_scale_drift": "lying",
+  "warren_stair_up": "floor",
+  "warren_ward_stone": "standing",
+  "warren_wyvern_nest": "lying"
+ }
+}

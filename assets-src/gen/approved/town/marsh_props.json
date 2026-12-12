@@ -1,0 +1,237 @@
+{
+ "kit": "town",
+ "sheet": "marsh_props",
+ "backend": "user",
+ "tool": "assets-src/gen/cla_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/cla_marsh/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "marsh_barrow_stone_0_0",
+   "marsh_bier_crown_0_0",
+   "marsh_bier_crown_0_1",
+   "marsh_bier_empty_0_0",
+   "marsh_bier_empty_0_1",
+   "marsh_bog_hole_0_0",
+   "marsh_bog_hole_wide_0_0",
+   "marsh_bog_hole_wide_0_1",
+   "marsh_coffin_0_0",
+   "marsh_coffin_0_1",
+   "marsh_drowned_escort_0_0",
+   "marsh_drowned_escort_0_1"
+  ],
+  [
+   "marsh_barrow_stone_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "marsh_bog_hole_wide_1_0",
+   "marsh_bog_hole_wide_1_1",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "marsh_reeds_0_0",
+   "marsh_stair_down_0_0",
+   "marsh_stair_down_0_1",
+   "marsh_stair_up_0_0",
+   "marsh_stair_up_0_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "",
+   "marsh_stair_down_1_0",
+   "marsh_stair_down_1_1",
+   "marsh_stair_up_1_0",
+   "marsh_stair_up_1_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "barrow_stone": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 4,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "standing",
+   "method": "majority x4.000; 10 fringe px cleared"
+  },
+  "bier_crown": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 7,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "lying",
+   "method": "majority x4.000; 19 fringe px cleared"
+  },
+  "bier_empty": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 8,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "lying",
+   "method": "majority x4.000; 8 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "bier_crown",
+   "changed": 0.1188,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "bog_hole": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 5,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "floor",
+   "method": "majority x4.000; 20 fringe px cleared"
+  },
+  "bog_hole_wide": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 3,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "floor",
+   "method": "majority x4.000; 50 fringe px cleared"
+  },
+  "coffin": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 6,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "lying",
+   "method": "majority x4.000; 12 fringe px cleared"
+  },
+  "drowned_escort": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 10,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "lying",
+   "method": "majority x4.000; 24 fringe px cleared"
+  },
+  "reeds": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 9,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "standing",
+   "method": "majority x4.000; 47 fringe px cleared"
+  },
+  "stair_down": {
+   "at": [
+    1,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 2,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "floor",
+   "method": "majority x4.000; 37 fringe px cleared"
+  },
+  "stair_up": {
+   "at": [
+    3,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-a-marsh-props",
+   "box": 1,
+   "sha256": "5df96861a2908918a89930b7d9a8a637be8e58c19e6049a975324bc6a3080f4b",
+   "kind": "wall",
+   "method": "majority x4.000"
+  }
+ },
+ "note": "Classic pass tranche A: the prop pack of the Marsh Cave, 10 pieces, every one from the user's ChatGPT renders (self-approved, CS-L22x)"
+}

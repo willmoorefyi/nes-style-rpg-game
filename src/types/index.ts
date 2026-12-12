@@ -270,7 +270,7 @@ export type MapTransition = {
   requiredFlag?: string;  // story flag required to use this transition
   requiredFlags?: string[];  // every one of these flags is required too
   /** Screen effect when taking this transition: a door opening, the plain fade, or (CS-L184) a whiteout of blown snow. */
-  effect?: 'door' | 'fade' | 'whiteout';
+  effect?: 'door' | 'fade' | 'whiteout' | 'warp';
 } & ({ targetX: number; targetY: number; targetEntrance?: undefined }
   | { targetEntrance: string; targetX?: undefined; targetY?: undefined });
 

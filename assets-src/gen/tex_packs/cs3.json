@@ -1,0 +1,8 @@
+{
+ "pack": "cs3",
+ "folder": "cs3tex",
+ "sheet": "cs3_textures",
+ "prefix": "cs3t",
+ "sheet_w": 1248,
+ "note": "CS-3: the EARTH sites' matched texture sets (the user's ChatGPT renders, 2026-12-08), one band per place type; the edges are made in code from them (tools/site_edges.py)"
+}

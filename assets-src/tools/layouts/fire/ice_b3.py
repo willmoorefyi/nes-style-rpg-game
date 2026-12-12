@@ -24,7 +24,9 @@ from ice_b1 import NOTE  # noqa: E402
 from ice_common import DONE, WALL, Floor, chest, ice, place  # noqa: E402
 
 W, H = 40, 50
-STONE = (33, 4)                          # the levistone on its plinth (the plinth's foot): touching it wakes the eye
+STONE = (33, 4)                          # the eye's gate (the talk-only trigger, kept): reaching through wakes the eye
+PLINTH = (35, 3)                         # the levistone's plinth (its top cell), in the niche behind the gate
+WARD = [(33, 2), (33, 3)]                # the frozen stalks over the gate (the gate's face), gone with the eye
 GUARD = ["evil_eye", "ice_gigas", "dark_wizard", "dark_wizard"]
 
 
@@ -50,8 +52,13 @@ def build() -> Floor:
     g.rect(18, 15, 24, 18, "≈")          # the mirror pool
     g.rect(7, 16, 14, 17, "-")           # gallery <-> mirror chamber
     g.rect(28, 17, 33, 18, "-")          # mirror chamber <-> rime stair
-    g.rect(26, 3, 37, 10, "-")           # the eye's vault
-    g.rect(29, 3, 37, 6, "+")            # its glazed dais
+    g.rect(26, 3, 32, 10, "-")           # the eye's vault
+    g.rect(33, 8, 37, 10, "-")
+    g.rect(29, 3, 32, 6, "+")            # its glazed dais
+    # tranche C (CS-L260): the eye's gate (33, 4) is a 1-cell mouth in the dais's east wall, met single file from the
+    # dais (rule 37); the plinth stands in the niche behind it, reached only through the gate once the eye is dead
+    g.rect(33, 4, 33, 4, "+")            # the eye's gate
+    g.rect(34, 3, 35, 4, "+")            # the plinth's niche behind it
     g.rect(38, 8, 38, 8, "-")            # a niche in the vault's east wall (a dead end; frost floor, FX-D P3-04)
     g.rect(2, 45, 9, 47, "-")            # the west pocket (B2's west thin ice drops here)
     g.rect(27, 34, 36, 38, "-")          # the east pocket (B2's east thin ice)
@@ -61,11 +68,11 @@ def build() -> Floor:
     f.stairs_up(30, 32, "ice-cavern-b2", "arrival")          # the east pocket's
     for y in (11, 14, 20, 23):           # the watchers stand along the gallery's east side
         f.column(7, y, watcher=True)
-    for x, y in ((28, 3), (36, 3), (28, 7), (36, 7)):
+    for x, y in ((28, 3), (28, 7)):
         f.column(x, y)
-    f.prop("plinth_stone", STONE[0], STONE[1] - 1, 1, 2)    # the plinth; the stone NPC is its talk-only foot
-    f.patch("fir_d2_plinth", DONE, [(STONE[0], STONE[1] - 1), STONE], ground="+", terrain=WALL,
-            objects=[{"type": "deco", "parts": ice("plinth_empty", 1, 2), "x": STONE[0], "y": STONE[1] - 1}])
+    f.prop("plinth_stone", PLINTH[0], PLINTH[1], 1, 2)      # the plinth in its niche, behind the eye's gate
+    f.patch("fir_d2_plinth", DONE, [PLINTH, (PLINTH[0], PLINTH[1] + 1)], ground="+", terrain=WALL,
+            objects=[{"type": "deco", "parts": ice("plinth_empty", 1, 2), "x": PLINTH[0], "y": PLINTH[1]}])
     f.prop("fallen_plates", 8, 45)       # where the falls land (rule 21: a drop leaves its mark)
     f.prop("fallen_plates", 34, 35)
     f.prop("fallen_plates", 6, 47)
@@ -85,27 +92,30 @@ def build() -> Floor:
         chest("b1_pocket", "cabin", "a Cabin", 9, 47),
         chest("b1_pocket_east_shield", "ice_shield", "an Ice Shield", 36, 38),   # pass CG-2 (C7): FF1's Ice Cave
         {"id": "fir_d2_stone", "sprite": "none", "x": STONE[0], "y": STONE[1], "hideIf": DONE,
-         "dialog": ["On the plinth a grey stone the size of a fist hangs a finger's width above the ice, turning "
-                    "slowly, though no air moves."]},
+         "dialog": ["Frozen stalks thick as wrists close the niche's mouth like lashes over a shut eye.",
+                    "Beyond them, on a plinth, a grey stone the size of a fist hangs a finger's width above the ice, "
+                    "turning slowly, though no air moves."]},
     ]
     # PT3-R3 (PLAYTEST_PT3_PLAN.md R1 table U17): FF1's door rooms, unlocked
     f.room("landing_room", [(2, 38, 10, 41)], [(11, 39), (11, 40)])
     f.encounters_.append({"x": STONE[0], "y": STONE[1], "npc": "fir_d2_stone", "enemyIds": list(GUARD), "flag": DONE,
                           "isBoss": True, "postVictoryCutscene": "fir_evil_eye_falls",
-                          "message": "As your fingers close on the stone, the dais groans. Out of the vault's dark "
-                                     "roof sinks a great eye ringed with stalks, and the frost giant who keeps it "
-                                     "steps out of the wall."})
+                          "message": "As you reach between the stalks, they twitch, and the hall groans. Out of the "
+                                     "vault's dark roof sinks a great eye ringed with stalks, and the frost giant who "
+                                     "keeps it steps out of the wall."})
     return f
 
 
 def main() -> None:
     f = build()
+    f.prop("icicles", WARD[0][0], WARD[0][1], 1, 2, on_wall=True)     # the eye's stalks over its gate
+    f.patch("fir_d2_ward", DONE, WARD, ground="F")                     # ... gone once it falls (rule 2)
     f.prop("icicles", 31, 1, 1, 2, on_wall=True)
     f.prop("frozen_fall", 19, 11, 2, 2, on_wall=True)
     for y in (12, 15, 21, 24):
         f.look(7, y, "Figures stand inside the ice of the column, arms raised as if to shield their eyes.",
                "Their own eyes are open.")
-    f.inspect.append({"x": STONE[0], "y": STONE[1] - 1, "text": [
+    f.inspect.append({"x": PLINTH[0], "y": PLINTH[1] + 1, "text": [
         {"condition": DONE, "text": ["An empty plinth of dark stone. The frost on it has gone dull and wet."]},
         {"text": ["A plinth of dark stone, rimed with frost. Something above it turns slowly in the cold."]}]})
     f.look(8, 45, "Broken plates of thin ice, still wet.", "You came down with them.")

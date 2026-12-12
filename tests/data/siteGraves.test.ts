@@ -4,7 +4,7 @@
  * line (`layouts/sites/site_props.json`, CS-1L: every interactive prop kind, siteProps.test.ts) on its foot cell; a special grave keeps its own text.
  */
 import { describe, expect, it } from 'vitest';
-import { compiled, SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
+import { compiled, BUILT_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
 
 const KINDS: Record<string, string> = { cs1_sarcophagus: 'A stone sarcophagus, its lid carved with a sword',
   ar_stone_coffin: 'A stone coffin, its lid carved with a sleeping figure.',
@@ -12,7 +12,7 @@ const KINDS: Record<string, string> = { cs1_sarcophagus: 'A stone sarcophagus, i
 type Obj = { x: number; y: number; parts?: (string | null)[][] };
 
 describe('site graves answer when inspected', () => {
-  for (const id of [...SITE_MAP_IDS].sort()) {
+  for (const id of [...BUILT_MAP_IDS].sort()) {
     it(id, () => {
       const objs = (sourceRaw(id).objects as Obj[]).filter((o) => Object.keys(KINDS).some((k) => String(o.parts?.[0]?.[0] ?? '').startsWith(`${k}_`)));
       const insp = compiled(id).inspect ?? [];

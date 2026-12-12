@@ -3,7 +3,7 @@
 # Concept: a drowned fen cavern under the elven marshes, where the bog seeped down into an old barrow and the elves laid boardwalks across the black water to reach it.
 # Distinct: four mud banks in a ring of single-plank boardwalks; peat shoals that burn the feet, one of them a short cut between two banks; two stairs down to two halves of the floor below that never meet there; the barrow's sunken door showing under the north mound; a rotten pier that leads nowhere.
 # Topology: B1 (2 stairs: west and east) -> B2 west half and B2 east half (not joined on B2); B2 west -> B3 by stair, one-way pit B2 east -> B3; B3 boss north-west of the arrival.
-# legend: W rock  F rock face  - mud bank / barrow stone  _ boardwalk  = plank bridge  ≈ black water  w peat (hazard 1)  + fog-dark floor  % rubble
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: marsh-cave-b2
 name: Marsh Cave B2
 kits:
@@ -14,36 +14,24 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_cave
-  carpet:
-    from: ar_cave
-    shade: 0.7
+    from: clt_marsh_bog_floor
   rubble:
-    from: ar_temple_rubble_cool
-    hue: -170
-    sat: 1.3
-    shade: 1.2
-  in_wall_top:
-    from: temple_wall_top
-    shade: 0.35
-  in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 1.3
-    shade: 1.1
-  floor:
-    from: floor
-    shade: 0.75
-  water:
-    from: water
-    hue: -20
-    sat: 0.45
-    shade: 0.4
-  swamp:
-    from: swamp
-    hue: -65
-    sat: 0.85
+    from: clt_marsh_bog_floor
+  carpet:
+    from: clt_marsh_bog_floor
     shade: 0.72
+  floor:
+    from: clt_marsh_bog_ground2
+  in_wall_top:
+    from: clt_marsh_bog_ceiling
+  in_wall_face:
+    from: clt_marsh_bog_face
+  water:
+    from: clt_marsh_bog_water
+  swamp:
+    from: clt_marsh_bog_floor
+    shade: 0.58
+    sat: 1.15
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -53,8 +41,8 @@ ground: |
   WWWWWWWWWWWWWW_WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWFFFFFFFFFFF_FFFFWWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFWW
   WWWFFFFFFFFFFF_FFFFWWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFWW
-  WWW----------------FFFFFWWWWWWWWWWWWWW%_______________________WW
-  WWW----------------FFFFFWWWWWWWWWWWWWW%_______________________WW
+  WWW----------------FFFFFWWWWWWWWWWWWWW________________________WW
+  WWW----------------FFFFFWWWWWWWWWWWWWW________________________WW
   WWW----------------_____WFFFFFFFWWWWWWWWWWWWWWWW_WWWWWWWWWWW--WW
   WWW----------------WWWW_WFFFFFFFWWWWWWWWWWWWWWWW_WWWWWWWWWWW--WW
   WWW----------------WWWW_W-------WWWWWWWWWWWWWWWW_WWWWWWWWWWW--WW
@@ -98,37 +86,48 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [marsh_stair_up_0_0, marsh_stair_up_0_1]
+  - [marsh_stair_up_1_0, marsh_stair_up_1_1]
   x: 4
   y: 6
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [marsh_stair_up_0_0, marsh_stair_up_0_1]
+  - [marsh_stair_up_1_0, marsh_stair_up_1_1]
   x: 48
   y: 30
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [marsh_stair_down_0_0, marsh_stair_down_0_1]
+  - [marsh_stair_down_1_0, marsh_stair_down_1_1]
   x: 19
-  y: 34
-  walkable_rows: [0]
+  y: 31
+  walkable_rows: [1]
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_bog_hole_wide_0_0, marsh_bog_hole_wide_0_1]
+  - [marsh_bog_hole_wide_1_0, marsh_bog_hole_wide_1_1]
+  x: 38
+  y: 8
+  block: false
+  behind_rows: 0
 - type: deco
   parts:
   - [skulls]
   x: 11
   y: 14
+  behind_rows: 0
 - type: deco
   parts:
   - [fallen_l, fallen_r]
   x: 49
   y: 34
+  behind_rows: 0
 - type: deco
   parts:
   - [vines]
@@ -159,6 +158,61 @@ objects:
   - [tpillar_broken_bottom]
   x: 23
   y: 36
+- type: deco
+  parts:
+  - [marsh_drowned_escort_0_0, marsh_drowned_escort_0_1]
+  x: 24
+  y: 31
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 27
+  y: 13
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 27
+  y: 19
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_barrow_stone_0_0]
+  - [marsh_barrow_stone_1_0]
+  x: 30
+  y: 12
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 52
+  y: 18
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 18
+  y: 28
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 7
+  y: 35
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 18
+  y: 35
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 44
+  y: 38
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 55
+  y: 39
 - type: deco
   parts:
   - [ar_bar_gate_0_0, ar_bar_gate_0_1]
@@ -194,12 +248,6 @@ objects:
   on_wall: true
 - type: deco
   parts:
-  - [ar_cobweb_0_0]
-  x: 24
-  y: 24
-  on_wall: true
-- type: deco
-  parts:
   - [ar_cauldron_brew_0_0]
   x: 43
   y: 33
@@ -208,11 +256,13 @@ objects:
   - [ar_mushrooms_glow_0_0]
   x: 6
   y: 36
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skeleton_slumped_0_0]
   x: 8
   y: 13
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bog_lantern_0_0]
@@ -284,10 +334,12 @@ transitions:
 - {x: 5, y: 7, targetMap: marsh-cave-b1, targetEntrance: down}
 - {x: 48, y: 31, targetMap: marsh-cave-b1, targetEntrance: down_east}
 - {x: 49, y: 31, targetMap: marsh-cave-b1, targetEntrance: down_east}
-- {x: 19, y: 34, targetMap: marsh-cave-b3, targetEntrance: arrival}
-- {x: 20, y: 34, targetMap: marsh-cave-b3, targetEntrance: arrival}
+- {x: 19, y: 32, targetMap: marsh-cave-b3, targetEntrance: arrival}
+- {x: 20, y: 32, targetMap: marsh-cave-b3, targetEntrance: arrival}
 - {x: 38, y: 8, targetMap: marsh-cave-b3, targetEntrance: pit}
+- {x: 39, y: 8, targetMap: marsh-cave-b3, targetEntrance: pit}
 - {x: 38, y: 9, targetMap: marsh-cave-b3, targetEntrance: pit}
+- {x: 39, y: 9, targetMap: marsh-cave-b3, targetEntrance: pit}
 encounterChance: 8
 encounters:
 - groups:
@@ -312,10 +364,8 @@ no_unreachable_walkable:
   reach_roots: [arrival_east]
 canSave: false
 exit: {map: overworld, entrance: elf_marsh}
-inspect:
-- x: 39
-  y: 7
-  text: ['The boardwalk ends in splinters. Below, a shaft drops into the dark, and something far down drips.']
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: clt_marsh_bog_rubble}
 hazards:
 - id: elf_d_peat_b2
   rects:
@@ -323,12 +373,100 @@ hazards:
   - [27, 28, 30, 30]
   - [43, 39, 49, 40]
   damage: 1
+inspect:
+- x: 38
+  y: 8
+  text: ['The boardwalk has rotted through. Below the splinters a shaft drops into the dark, and something far down drips.', 'If you go down that
+      way, you will not climb back up it.']
+- x: 39
+  y: 8
+  text: ['The boardwalk has rotted through. Below the splinters a shaft drops into the dark, and something far down drips.', 'If you go down that
+      way, you will not climb back up it.']
+- x: 38
+  y: 9
+  text: ['The boardwalk has rotted through. Below the splinters a shaft drops into the dark, and something far down drips.', 'If you go down that
+      way, you will not climb back up it.']
+- x: 39
+  y: 9
+  text: ['The boardwalk has rotted through. Below the splinters a shaft drops into the dark, and something far down drips.', 'If you go down that
+      way, you will not climb back up it.']
+- x: 8
+  y: 7
+  text: &id005 ['An iron gate of bars stands shut in the rock, its hinges rusted solid. Beyond it the roof has fallen.']
+- x: 55
+  y: 32
+  text: ['A coffin sealed with lead, the seams black with age. Whoever sealed it did not want it opened.', 'The lid bears the elven leaf, and
+      a word: FORGIVE.']
+- x: 43
+  y: 34
+  text: ['A cauldron of something brown and bubbling, set over a peat fire that nobody tends.', 'It smells like the bog, only worse.']
+- x: 22
+  y: 34
+  text: ['A bog lantern on a crooked pole, its glass green with slime. Someone still lights it.']
+- x: 11
+  y: 14
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 24
+  y: 31
+  text: &id001 ['The bones of an elven soldier lie in the peat, a green-gold shield half sunk beside them.', One of the king's lost escort. Reeds
+      grow through his ribs.]
+- x: 27
+  y: 13
+  text: &id002 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 27
+  y: 19
+  text: &id003 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 30
+  y: 13
+  text: [A standing stone carved with worn elven knotwork. The moss grows only on its north side.]
+- x: 52
+  y: 18
+  text: &id004 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 18
+  y: 28
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 7
+  y: 35
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 18
+  y: 35
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 44
+  y: 38
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 55
+  y: 39
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 43
+  y: 33
+  text: [A black iron cauldron., Something thick bubbles in it. You leave it be.]
+- x: 22
+  y: 33
+  text: [A lantern hangs from a crooked pole., Its flame burns without smoke.]
+- x: 25
+  y: 31
+  text: *id001
+- x: 28
+  y: 13
+  text: *id002
+- x: 28
+  y: 19
+  text: *id003
+- x: 53
+  y: 18
+  text: *id004
+- x: 9
+  y: 7
+  text: *id005
 ambient:
 - {kind: flame, prop: wall_torch, x: 43, y: 6}
 - {kind: flame, prop: wall_torch, x: 58, y: 6}
-- {kind: flame, prop: cauldron_brew, x: 43, y: 33}
-- {kind: flame, prop: mushrooms_glow, x: 6, y: 36}
-- {kind: flame, prop: bog_lantern, x: 22, y: 33}
+- {kind: flame, x: 43, y: 33, ox: 24, oy: 7, style: green, glow: 12}
+- {kind: flame, x: 6, y: 36, ox: 24, oy: 16, style: green, glow: 12}
+- {kind: flame, x: 22, y: 33, ox: 15, oy: 22, style: lamp, glow: 12}
 rooms:
 - id: eel_keepers
   rects:

@@ -15,10 +15,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from marsh_b1 import NOTE  # noqa: E402
-from marsh_common import Floor, chest, talk  # noqa: E402
+from marsh_common import Floor, chest, dress_ar, talk  # noqa: E402
 
 W, H = 64, 46
-PIT = [(38, 8), (38, 9)]                 # the collapsed end of the north ledge
+PIT = [(38, 8), (39, 8), (38, 9), (39, 9)]   # the collapsed end of the north ledge (tranche A: a 2x2 drawn hole)
 
 
 def west(f: Floor) -> None:
@@ -47,19 +47,21 @@ def east(f: Floor) -> None:
     g.line([(48, 10), (48, 16)], "_", width=1)           # a broken spur off the ledge (a dead end)
     g.rect(56, 21, 59, 22, "_")          # the side cut ...
     g.rect(38, 17, 55, 25, "-")          # ... to the boat hall, where the sunken boat lies
-    for x, y in PIT:
-        g.set(x, y, "%")                 # where the boardwalk gave way
 
 
 def build() -> Floor:
-    f = Floor("marsh-cave-b2", "Marsh Cave B2", W, H)
+    f = Floor("marsh-cave-b2", "Marsh Cave B2", W, H, "elf/marsh_b2.py")
     west(f)
     east(f)
     f.g.faces(2)
     f.stairs_up(4, 6, "marsh-cave-b1", "down")               # the west half's stair, back to B1's west bank
     f.stairs_up(48, 30, "marsh-cave-b1", "down_east")        # the east half's stair, back to B1's east bank
-    f.stairs_down(19, 34, "marsh-cave-b3", "arrival")        # beside the eel pool, down to the barrow
-    f.transitions += [{"x": x, "y": y, "targetMap": "marsh-cave-b3", "targetEntrance": "pit"} for x, y in PIT]
+    f.stairs_down(19, 31, "marsh-cave-b3", "arrival")        # beside the eel pool, down to the barrow (entered
+    #                                                          from the south, its arrival (19, 33) at its foot)
+    # rule 21: where the ledge's boardwalk gave way, a drawn hole over the drop to B3's fallen gallery (one way)
+    f.holes(PIT, lambda x, y: ("marsh-cave-b3", "pit"), small=("bog_hole",), wide="bog_hole_wide",
+            cue=["The boardwalk has rotted through. Below the splinters a shaft drops into the dark, and something "
+                 "far down drips.", "If you go down that way, you will not climb back up it."])
     f.deco([["skulls"]], 11, 14)
     f.deco([["fallen_l", "fallen_r"]], 49, 34)
     f.deco([["vines"]], 12, 22, on_wall=True)
@@ -67,6 +69,23 @@ def build() -> Floor:
         f.deco([["vines"]], x, 6, on_wall=True)
     f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 3, 25)
     f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 23, 36)
+    # tranche A, the marsh pack: the escort the scout came down with, coffins in the eel-keepers' cell, reeds by the pool
+    f.prop("drowned_escort", 24, 31, 2, 1)
+    f.coffin(27, 13)
+    f.coffin(27, 19)
+    f.prop("barrow_stone", 30, 12, 1, 2)
+    f.prop("coffin", 52, 18, 2, 1)
+    for x, y in ((18, 28), (7, 35), (18, 35), (44, 38), (55, 39)):
+        f.prop("reeds", x, y)
+    dress_ar(f, (("bar_gate", 8, 6), ("sealed_coffin", 55, 31), ("stalagmite", 5, 24), ("wall_torch", 43, 6),
+                 ("wall_torch", 58, 6), ("cauldron_brew", 43, 33), ("mushrooms_glow", 6, 36),
+                 ("skeleton_slumped", 8, 13), ("bog_lantern", 22, 33)))
+    f.look(8, 7, "An iron gate of bars stands shut in the rock, its hinges rusted solid. Beyond it the roof has fallen.")
+    f.look(55, 32, "A coffin sealed with lead, the seams black with age. Whoever sealed it did not want it opened.",
+           "The lid bears the elven leaf, and a word: FORGIVE.")
+    f.look(43, 34, "A cauldron of something brown and bubbling, set over a peat fire that nobody tends.",
+           "It smells like the bog, only worse.")
+    f.look(22, 34, "A bog lantern on a crooked pole, its glass green with slime. Someone still lights it.")
     f.npcs += [
         chest("b2_niche", "phoenix_down", "a Phoenix Down", 14, 3),
         chest("b2_alcove", "mythril_helm", "a Mythril Helm", 4, 43),
@@ -90,12 +109,10 @@ def build() -> Floor:
 
 def main() -> None:
     f = build()
-    inspect = [{"x": 39, "y": 7, "text": [
-        "The boardwalk ends in splinters. Below, a shaft drops into the dark, and something far down drips."]}]
-    print(f.write("b2", "Marsh Cave B2: two halves split by the sunken barrow's wall, each with its own stair from "
-                        "B1.\n" + NOTE,
-                  {"arrival": [4, 8], "arrival_east": [48, 32], "down": [19, 33]},
-                  extra={"canSave": False, "inspect": inspect}, roots=["arrival_east"]))
+    print(f.write_marsh("b2", "Marsh Cave B2: two halves split by the sunken barrow's wall, each with its own stair "
+                              "from B1.\n" + NOTE,
+                        {"arrival": [4, 8], "arrival_east": [48, 32], "down": [19, 33]},
+                        extra={"canSave": False}, roots=["arrival_east"]))
 
 
 if __name__ == "__main__":

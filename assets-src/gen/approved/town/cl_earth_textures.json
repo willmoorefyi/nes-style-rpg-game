@@ -1,0 +1,343 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_earth_cave_rubble_a_0_0",
+   "clt_earth_cave_rubble_b_0_0",
+   "clt_earth_cave_rubble_c_0_0",
+   "clt_earth_cave_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "clt_earth_deep_rubble_a_0_0",
+   "clt_earth_deep_rubble_b_0_0",
+   "clt_earth_deep_rubble_c_0_0",
+   "clt_earth_deep_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_earth_cave_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_earth_cave_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_earth_cave_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_earth_cave_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "clt_earth_deep_ceiling": [
+   0,
+   288,
+   192,
+   192
+  ],
+  "clt_earth_deep_face": [
+   192,
+   288,
+   192,
+   96
+  ],
+  "clt_earth_deep_floor": [
+   384,
+   288,
+   192,
+   192
+  ],
+  "clt_earth_deep_ground2": [
+   576,
+   288,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: the Cavern of Earth and the Giant's Tunnel's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) earth_cave, earth_deep; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-earth-cave": {
+   "checks": {
+    "ceiling0_face0": 0.563,
+    "ceiling191_face0": 0.225,
+    "courses_corr": 0.974,
+    "face7_face56": 1.716,
+    "face_ceiling_shared": 12,
+    "floor_ground2_dluma": 17.23
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-earth-cave.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 4.99,
+     "band_y": 4.5,
+     "colours": 16,
+     "despeckled": 123,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_y": {
+      "before": 1.397,
+      "overlap": 0
+     },
+     "seam_x": 1.181,
+     "seam_y": 1.397
+    },
+    "face": {
+     "band_x": 12.88,
+     "colours": 16,
+     "despeckled": 23,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.984
+    },
+    "floor": {
+     "band_x": 1.03,
+     "band_y": 2.32,
+     "colours": 16,
+     "despeckled": 120,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.868,
+     "seam_y": 1.207
+    },
+    "ground2": {
+     "band_x": 3.22,
+     "band_y": 5.46,
+     "colours": 16,
+     "despeckled": 67,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.791,
+     "seam_y": 0.851
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 6,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "earth_cave",
+   "scale": 1.0,
+   "sha256": "1e497d295a7e31cd387ef95d196b0ad080facc6ce531652c84a280ae14d1af99",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "cl-tex-earth-deep": {
+   "checks": {
+    "ceiling0_face0": 1.398,
+    "ceiling191_face0": 1.438,
+    "courses_corr": 0.955,
+    "face7_face56": 1.596,
+    "face_ceiling_shared": 16,
+    "floor_ground2_dluma": 19.22
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-earth-deep.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 2.36,
+     "band_y": 4.53,
+     "colours": 16,
+     "despeckled": 81,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.317,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.302,
+      "overlap": 24
+     },
+     "seam_x": 0.925,
+     "seam_y": 1.104
+    },
+    "face": {
+     "band_x": 1.82,
+     "colours": 16,
+     "despeckled": 26,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.697,
+      "overlap": 24
+     },
+     "seam_x": 1.229
+    },
+    "floor": {
+     "band_x": 1.63,
+     "band_y": 5.09,
+     "colours": 16,
+     "despeckled": 86,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.304,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.62,
+      "overlap": 24
+     },
+     "seam_x": 1.103,
+     "seam_y": 1.352
+    },
+    "ground2": {
+     "band_x": 1.31,
+     "band_y": 3.57,
+     "colours": 16,
+     "despeckled": 80,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.299,
+      "overlap": 0
+     },
+     "repair_y": {
+      "before": 1.93,
+      "overlap": 24
+     },
+     "seam_x": 1.299,
+     "seam_y": 1.053
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "earth_deep",
+   "scale": 1.0,
+   "sha256": "c00e5a2f600f7be8a6ba704a18e3739f73edd6504ec909340f93014516fa42f6",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_earth_textures",
+ "source": "gen/user_art/clearthtex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

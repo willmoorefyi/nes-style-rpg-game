@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
-from shrine_common import NOTE, Floor, chest, talk  # noqa: E402
+from shrine_common import NOTE, Floor, chest, place, talk  # noqa: E402
 from common import MAPS  # noqa: E402
 from stubs import is_stub  # noqa: E402
 
@@ -44,7 +44,7 @@ def build() -> Floor:
     g.rect(35, 24, 38, 24, "_")          # the east drain (a dead end)
     g.rect(9, 12, 14, 13, "-")           # nave <-> west transept
     g.rect(3, 8, 10, 17, "-")            # the west transept (the stair up)
-    g.rect(4, 18, 4, 20, "_")            # its south niche (a dead end)
+    g.rect(4, 18, 4, 19, "_")            # its south niche (a dead end; CS-L287: a row shorter, a 3-row wall over the berth passage)
     g.rect(29, 12, 32, 13, "-")          # nave <-> east transept
     g.rect(33, 8, 40, 17, "-")           # the east transept (on to the drowned aisle)
     g.rect(39, 5, 39, 7, "_")            # its north niche (a dead end)
@@ -53,31 +53,38 @@ def build() -> Floor:
     g.rect(48, 4, 51, 30, "≈")           # ... either side of its long pool, joined only at the south end
     g.rect(50, 37, 50, 38, "_")          # the aisle's south drain (a dead end)
     g.rect(56, 18, 57, 18, "_")          # the east walk's bay (a dead end)
-    g.rect(44, 2, 44, 3, "_")            # the west walk's north niche (a dead end)
+    g.rect(44, 3, 44, 3, "-")            # the west walk's north niche (a dead end; CS-L287: from row 3)
     g.faces(2)
     f.stairs_up(5, 6, "sea-shrine-b2", "down")               # up to the cloister
     f.stairs_down(53, 6, "sea-shrine-b4", "arrival")         # down to the flooded halls, at the east walk's head
     if ONRAC_BUILT:
         f.transitions += [{"x": x, "y": y, "targetMap": "onrac", "targetEntrance": "dry_dock"} for x, y in PIER]
-    f.deco([["altar_l", "altar_r"]], 21, 4)                  # the font
+        for x, y in PIER:                    # CS-L287: the pier's end says where it leads (rule 27: no silent teleport)
+            f.look(x, y + 1, "The submarine rides at the pier's end, its hatch open to the swell.",
+                   "Step aboard at the planks' end to sail back to Onrac's dry dock.")
+    f.put("font", 21, 4, 2, 1)                               # the font in the apse
     for x, y in ((16, 7), (27, 7), (16, 13), (27, 13), (16, 19), (27, 19)):
-        f.deco([["tpillar_top"], ["tpillar_bottom"]], x, y)
-    f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 8, 15)
+        f.put("coral_pillar", x, y, 1, 2)                    # the nave's columns
+    f.put("broken_pillar", 8, 15, 1, 2)
     for x, y in ((19, 3), (24, 3)):
-        f.deco([["brazier"]], x, y)
-    for x, y in ((10, 22), (33, 22), (34, 16)):
-        f.deco([["barrel"]], x, y)
-    f.deco([["crate"]], 11, 22)
+        f.put("shell_brazier", x, y)
+    for x, y in ((10, 22), (33, 22), (34, 16), (11, 22)):
+        f.put("barnacle_barrel", x, y)
     for x in (12, 31):
-        f.deco([["vines"]], x, 20, on_wall=True)
-    f.deco([["skulls"]], 3, 16)
+        f.put("kelp_wall", x, 20, 1, 2)
+    f.put("drowned_bones", 3, 16)
+    f.put("fallen_column", 45, 34, 2, 1)                     # the drowned aisle
+    f.put("mermaid_statue", 46, 4, 1, 2)
+    for pid, x, y in (("bookshelf_ruined", 8, 7), ("kelp", 36, 7), ("candelabra", 24, 5), ("coral_pink", 10, 24),
+                      ("skeleton_slumped", 26, 24)):
+        place(f, pid, x, y)                                  # the AR dressing (was props_ar_dress/sea_shrine.py)
     f.npcs += [
         chest("b3_berth", "cabin", "a Cabin", 4, 23),
-        chest("b3_niche", "aegis_shield", "an Aegis Shield", 4, 20),
+        chest("b3_niche", "aegis_shield", "an Aegis Shield", 4, 19),
         chest("b3_vestry_armor", "diamond_armor", "Diamond Armor", 39, 5),
         chest("b3_aisle_drain", "hi_potion", "a Hi-Potion", 50, 38),                 # S1-4e
         chest("b3_aisle_bay", "ether", "an Ether", 57, 18),
-        chest("b3_aisle_niche", "phoenix_down", "a Phoenix Down", 44, 2),
+        chest("b3_aisle_niche", "phoenix_down", "a Phoenix Down", 44, 3),
         {"id": "wat_d_echo", "sprite": "old_man", "tint": "#9cc4d4", "x": 22, "y": 7, "dialog": talk(
             ["A priest in a robe of sea-silk stands by the font. You can see the pillars through him.",
              "\"Up is the sea folk's grotto, the last dry rooms. They will tell you what they know, if you ask "
@@ -92,14 +99,12 @@ def build() -> Floor:
 
 def main() -> None:
     f = build()
-    inspect = [{"x": 21, "y": 2, "text": [
-        "A mural over the font: a king with a crown of shells, walking down into the sea, and a city following him "
-        "under the waves, roof by roof.",
-        "Below it, cut later and less carefully: HE SAVED US FROM THE STORM BY GIVING US TO THE SEA."]}]
-    print(f.write("b3", "Sea Shrine B3: the nave; the submarine berths here, the stair up is west, the way down "
-                        "east.\n" + NOTE,
-                  {"nave": [21, 28], "up": [5, 8], "down": [53, 5]},
-                  extra={"inspect": inspect}))
+    f.look(21, 2, "A mural over the font: a king with a crown of shells, walking down into the sea, and a city "
+           "following him under the waves, roof by roof.",
+           "Below it, cut later and less carefully: HE SAVED US FROM THE STORM BY GIVING US TO THE SEA.")
+    f.look(22, 25, "A stone jetty runs out into the berth pool, where the sea folk's boats once moored.")
+    print(f.write_shrine("b3", "Sea Shrine B3: the nave; the submarine berths here, the stair up is west, the way down "
+                               "east.\n" + NOTE, {"nave": [21, 28], "up": [5, 8], "down": [53, 5]}))
 
 
 if __name__ == "__main__":

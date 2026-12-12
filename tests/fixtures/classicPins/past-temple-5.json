@@ -1,0 +1,45 @@
+{
+ "map": "past-temple-5",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:past_death_eye": [
+   22,
+   5
+  ],
+  "entrance:arrival": [
+   5,
+   36
+  ],
+  "entrance:boss": [
+   20,
+   5
+  ],
+  "entrance:down": [
+   24,
+   4
+  ],
+  "exit:past-chaos/arrival": true,
+  "exit:past-temple-4/down": true,
+  "npc:chest_eyes_chamber": [
+   43,
+   14
+  ],
+  "npc:chest_eyes_colonnade": [
+   2,
+   15
+  ],
+  "npc:chest_eyes_hall": [
+   12,
+   32
+  ],
+  "npc:past_death_eye": [
+   22,
+   5
+  ],
+  "size": [
+   46,
+   46
+  ]
+ },
+ "moved": {}
+}

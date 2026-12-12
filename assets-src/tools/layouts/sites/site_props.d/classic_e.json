@@ -1,0 +1,101 @@
+{
+ "note": "Classic pass tranche E (classic-e): the prop kinds and poses of the Sky Castle (sky_tech), the Temple of Fiends (fiend_ruin) and the Temple of the Past (fiend_past); a fragment of site_props.json merged by sites/site_registry.py (T0, CS-L203)",
+ "kinds": {
+  "kit_brazier": {
+   "parts": [
+    "brazier"
+   ],
+   "text": [
+    "An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while."
+   ]
+  },
+  "fiend_statue": {
+   "parts": [
+    "fiend_statue_top"
+   ],
+   "text": [
+    "A statue of a fiend, horned and winged, crouched on its block.",
+    "The stone is cold, and its eyes are set to watch the door."
+   ]
+  },
+  "kit_skulls": {
+   "parts": [
+    "skulls"
+   ],
+   "text": [
+    "Skulls and old bones, pushed into a heap against the wall."
+   ]
+  },
+  "kit_bookshelf": {
+   "parts": [
+    "bookshelf_top"
+   ],
+   "text": [
+    "Shelves of old charts and ledgers, rolled tight and tagged in a fine hand."
+   ]
+  },
+  "kit_crate": {
+   "parts": [
+    "crate"
+   ],
+   "text": [
+    "A crate nailed shut. Its stencilled mark has long since faded."
+   ]
+  },
+  "kit_statue": {
+   "parts": [
+    "statue_top"
+   ],
+   "text": [
+    "A robed statue, looking up. Its face has been worn smooth."
+   ]
+  }
+ },
+ "poses": {
+  "altar_l": "standing",
+  "altar_r": "standing",
+  "ar_cage_hanging": "standing",
+  "ar_console": "standing",
+  "ar_fiend_brazier": "standing",
+  "ar_iron_door": "standing",
+  "ar_light_pylon": "standing",
+  "ar_pipes": "standing",
+  "ar_robot_husk": "lying",
+  "bookshelf": "standing",
+  "brazier": "standing",
+  "clfiend_broken_statue": "standing",
+  "clfiend_carved_eye": "standing",
+  "clfiend_fallen_column": "lying",
+  "clfiend_fiend_plinth": "standing",
+  "clfiend_painted_shadow": "standing",
+  "clfiend_stair_down": "floor",
+  "clfiend_stair_up": "floor",
+  "clfiend_time_ring": "floor",
+  "clfiend_ward_closed": "standing",
+  "clfiend_ward_open": "standing",
+  "clsky_archive_shelf": "standing",
+  "clsky_chart_table": "lying",
+  "clsky_crystal_dim": "standing",
+  "clsky_crystal_lit": "standing",
+  "clsky_furnace": "standing",
+  "clsky_mooring_post": "standing",
+  "clsky_piston": "standing",
+  "clsky_stair_down": "floor",
+  "clsky_stair_up": "floor",
+  "clsky_warp_pad": "floor",
+  "crate": "standing",
+  "crown_cushion": "lying",
+  "fallen_l": "lying",
+  "fiend_statue": "standing",
+  "globe": "standing",
+  "gold_heap": "lying",
+  "lectern": "standing",
+  "map_table_l": "lying",
+  "map_table_r": "lying",
+  "pillar": "standing",
+  "skulls": "floor",
+  "statue": "standing",
+  "tpillar": "standing",
+  "tpillar_broken": "standing"
+ }
+}

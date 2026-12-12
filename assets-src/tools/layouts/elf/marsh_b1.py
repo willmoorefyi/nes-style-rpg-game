@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from marsh_common import Floor, chest, talk  # noqa: E402
+from marsh_common import Floor, chest, dress_ar, talk  # noqa: E402
 
 NOTE = ("Concept: a drowned fen cavern under the elven marshes, where the bog seeped down into an old barrow and the "
         "elves laid boardwalks across the black water to reach it.\n"
@@ -29,12 +29,10 @@ GATE = (31, 32)                          # the bottom-row exit cells, up the ban
 
 
 def build() -> Floor:
-    f = Floor("marsh-cave-b1", "Marsh Cave B1", W, H)
+    f = Floor("marsh-cave-b1", "Marsh Cave B1", W, H, "elf/marsh_b1.py")
     g = f.g
-    g.rect(3, 6, 60, 44, "≈")            # the black water
-    for x0, y0, x1, y1 in ((3, 6, 7, 9), (56, 6, 60, 8), (3, 41, 13, 44), (53, 42, 60, 44), (18, 21, 20, 24),
-                           (42, 24, 43, 27), (29, 29, 31, 31), (34, 20, 36, 22)):
-        g.rect(x0, y0, x1, y1, "W")      # rock knuckles in the water
+    g.rect(3, 6, 60, 44, "≈")            # the black water (tranche A: its rock knuckles, face blocks standing in the
+    #                                      water, are gone; the reeds and the barrow stones stand on the banks)
     g.rect(6, 33, 18, 38, "w")           # the south-west peat shoal
     g.rect(14, 31, 21, 35, "w")          # ... which reaches the south bank: the burning short cut
     g.rect(24, 14, 39, 18, "w")          # the peat skirt below the north mound
@@ -69,6 +67,19 @@ def build() -> Floor:
         f.deco([["vines"]], x, 4, on_wall=True)
     f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 21, 6)
     f.deco([["tpillar_broken_top"], ["tpillar_broken_bottom"]], 42, 6)
+    # the barrow's roof (tranche A, the marsh pack): its standing stones on the north mound, a coffin the bog pushed up
+    for x, y in ((24, 6), (39, 6), (20, 11), (43, 11)):
+        f.prop("barrow_stone", x, y, 1, 2)
+    f.coffin(37, 12)
+    f.coffin(5, 29)
+    f.prop("drowned_escort", 47, 22, 2, 1)   # one of the king's lost escort, on the east bank
+    for x, y in ((22, 41), (40, 36), (5, 22), (16, 29), (57, 29), (46, 29), (13, 23), (41, 42)):
+        f.prop("reeds", x, y)
+    dress_ar(f, (("cage_hanging", 37, 5), ("bog_lantern", 28, 41), ("mushrooms_glow", 49, 28),
+                 ("bone_pile", 12, 24), ("skull", 37, 42)))
+    f.look(37, 6, "An iron cage hangs from the roof on a chain gone green, high over the mound. Its door is open.")
+    f.look(28, 42, "A bog lantern on a crooked pole, its glass green with slime. Someone still lights it.",
+           "Fenwarden Ysolde's mark is scratched on the pole: a reed in a ring.")
     f.npcs += [
         chest("b1_west_sword", "iron_sword", "an Iron Sword", 7, 13),
         chest("b1_east", "antidote", "an Antidote", 56, 13),
@@ -91,9 +102,9 @@ def main() -> None:
     inspect = [{"x": 31, "y": 5, "text": [
         "Under the mound the rock is cut square: a door lintel, carved with reeds, sunk to its shoulders in the bog.",
         "Whatever was buried here, the elves who buried it are long gone. The way in must lie deeper."]}]
-    print(f.write("b1", "Marsh Cave B1: a peat bog under the fens; a ring of boardwalks over black water.\n" + NOTE,
-                  {"arrival": [GATE[0], H - 3], "down": [7, 27], "down_east": [54, 27]},
-                  extra={"inspect": inspect}))
+    f.inspect += inspect
+    print(f.write_marsh("b1", "Marsh Cave B1: a peat bog under the fens; a ring of boardwalks over black water.\n" + NOTE,
+                        {"arrival": [GATE[0], H - 3], "down": [7, 27], "down_east": [54, 27]}))
 
 
 if __name__ == "__main__":

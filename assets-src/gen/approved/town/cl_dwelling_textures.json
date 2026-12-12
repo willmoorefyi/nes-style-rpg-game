@@ -1,0 +1,175 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_cave_dwelling_rubble_a_0_0",
+   "clt_cave_dwelling_rubble_b_0_0",
+   "clt_cave_dwelling_rubble_c_0_0",
+   "clt_cave_dwelling_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_cave_dwelling_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_cave_dwelling_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_cave_dwelling_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_cave_dwelling_ground2": [
+   576,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: the dwelling caves (Matoya, the dwarves, the Sage)'s matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) cave_dwelling; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-cave-dwelling-fix1": {
+   "checks": {
+    "ceiling0_face0": 1.86,
+    "ceiling191_face0": 1.871,
+    "courses_corr": 0.971,
+    "face7_face56": 2.089,
+    "face_ceiling_shared": 14,
+    "floor_ground2_dluma": 5.27
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-cave-dwelling-fix1.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 4.39,
+     "band_y": 7.83,
+     "colours": 16,
+     "despeckled": 191,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_y": {
+      "before": 1.394,
+      "overlap": 24
+     },
+     "seam_x": 0.996,
+     "seam_y": 1.184
+    },
+    "face": {
+     "band_x": 1.81,
+     "colours": 16,
+     "despeckled": 72,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.889
+    },
+    "floor": {
+     "band_x": 1.75,
+     "band_y": 2.32,
+     "colours": 16,
+     "despeckled": 158,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 2.024,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.685,
+      "overlap": 0
+     },
+     "seam_x": 1.122,
+     "seam_y": 1.685
+    },
+    "ground2": {
+     "band_x": 4.39,
+     "band_y": 4.3,
+     "colours": 12,
+     "despeckled": 37,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.764,
+     "seam_y": 0.606
+    },
+    "rubble_a": {
+     "despeckled": 4,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 5,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "cave_dwelling",
+   "scale": 1.0,
+   "sha256": "5ccca138f2b13164858743e83863a339cc6a84190bbd84d122288a7ebde9d607",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_dwelling_textures",
+ "source": "gen/user_art/cldwellingtex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

@@ -1,0 +1,52 @@
+{
+ "note": "Playtest fix 4 (ice-cavern): the Ice Cavern's place type (a classic dungeon on the site path); a fragment of site_places.json merged by sites/site_registry.py (T0, CS-L203)",
+ "types": {
+  "ice_cave": {
+   "floors": [
+    "icet_ice_cave_floor",
+    "icet_ice_cave_ground2"
+   ],
+   "walls": [
+    "icet_ice_cave_ceiling",
+    "icet_ice_cave_face"
+   ],
+   "props": [
+    "ice_cutter_bucket",
+    "ice_cutter_lamp",
+    "ice_cutter_sledge",
+    "ice_fallen_plates",
+    "ice_frozen_bones",
+    "ice_frozen_fall",
+    "ice_ice_blocks",
+    "ice_ice_column",
+    "ice_ice_shelf",
+    "ice_ice_stair_down",
+    "ice_ice_stair_up",
+    "ice_icicles",
+    "ice_pick_rack",
+    "ice_plinth_empty",
+    "ice_plinth_stone",
+    "ice_snow_drift",
+    "ice_thin_ice",
+    "ice_thin_ice_b",
+    "ice_thin_ice_wide",
+    "ice_watcher_column",
+    "ar_ice_pillar",
+    "ar_ice_spire",
+    "ar_frozen_knight",
+    "ar_ice_shards",
+    "ar_ice_block",
+    "ar_bone_pile",
+    "ar_skull",
+    "ar_skeleton_slumped"
+   ],
+   "edges": {
+    "kerb": false,
+    "soft": true,
+    "foam": "glint",
+    "ground2": "+",
+    "rubble": "icet_ice_cave_rubble"
+   }
+  }
+ }
+}

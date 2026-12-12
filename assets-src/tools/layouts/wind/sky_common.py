@@ -13,18 +13,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
-from common import Room as BaseRoom  # noqa: E402
-from kit import remap  # noqa: E402
+from classic.classic_floor import ClassicFloor  # noqa: E402
+from props_ar import place  # noqa: E402,F401
 
-KITS = ["castle", "interior", "temple", "town"]
-# in_wall_top first: it recolours the kit's own red carpet (a soft weave) before `carpet` is remapped below
-MATS = {"in_wall_top": {"from": "carpet", "hue": 215, "sat": 0.45, "shade": 1.75},             # the open sky below
-        "floor_stone": {"from": "ar_marble", "hue": 15, "sat": 0.6, "shade": 1.05},              # pale sky-marble walks
-        "carpet": {"from": "ar_marble", "hue": 175, "sat": 2.2, "shade": 1.3},                     # light-bridges, `+`
-        "rubble": {"from": "floor", "hue": 8, "sat": 1.3, "shade": 1.45},                      # amber belts, `%`
-        "in_wall_face": remap("sky")}                                                           # slate parapets
-LEGEND = "legend: W open sky / masonry top  F parapet face  - marble walk  + light-bridge  % conveyor belt (one way)"
-EXIT = {"map": "overworld", "entrance": "wnd_mirage"}
+EXIT = ("overworld", "wnd_mirage")
 WON = "WIND_CRYSTAL_LIT"
 NOTE = ("Concept: a castle the sky folk built to hold the wind still while they charted the stars; when they left, its "
         "steward, a hollow seraph of brass, kept the engines turning and the wind of the world locked in its spire.\n"
@@ -58,21 +50,35 @@ CHANCE = 8                                     # pass S1 (S1-4f): FF1's dungeon 
 SPIRE_CHANCE = 24                              # FF1's Sky Castle 5F, 24/256 (D-S2)
 
 
-class Room(BaseRoom):
-    def write(self, header: str, entrances: dict, *, table: list, bg: str, script: str,  # type: ignore[override]
-              extra: dict | None = None, chance: int = CHANCE):
-        quiet = {"encounterChance": chance, "encounters": table, "battleBackgrounds": {"default": bg},
-                 "no_static_chokepoints": True, "no_unreachable_walkable": True}
-        if self.rooms:      # PT3-R3 (D-PT3R-27): the wall top is open sky, so a room's roof is the parapet's masonry
-            quiet["roof_ground"] = "F"
-        return super().write(header + "\n" + NOTE, entrances, kits=KITS, mats=MATS, trim=None, quiet=quiet,
-                             script=script, legend=LEGEND, music="dungeon", extra={"exit": EXIT, **(extra or {})})
+SKY = "~"                                      # classic pass E (CS-L300): the open sky, sky_tech's fifth piece
+PLACE = "sky_tech"
+PACK = "clsky"
+BACKDROP = "sky_palace"
 
-    def belt(self, cells: list[tuple[int, int]], to_entrance: str) -> None:
-        """A conveyor: every cell is a `%` belt cell and a transition to this map's entrance `to_entrance`."""
-        for x, y in cells:
-            self.g.set(x, y, "%")
-            self.transitions.append({"x": x, "y": y, "targetMap": self.id, "targetEntrance": to_entrance})
+
+class Floor(ClassicFloor):
+    """One floor of the Sky Castle on the Classic sites' construction path (classic pass E, CS-L300): place type
+    `sky_tech` (its matched set `clt_sky_tech_*`: pale marble walks `-`, light-bridges `+`, the open sky `~`, riveted
+    steel masonry `W` over its plate face `F`), the castle's prop pack `clsky` (gen/approved/town/clsky_props). A floor
+    open to the air starts as sky and carves its masonry (`mass`) where a stair, a building or a wall stands; an
+    indoor floor starts as masonry. Every warp of a floor is a pad (rule 43), every stair the pack's."""
+
+    def __init__(self, map_id: str, name: str, w: int, h: int, script: str, *, open_air: bool = False):
+        super().__init__(map_id, name, w, h, script=script, place=PLACE, exit_to=EXIT, pack=PACK)
+        if open_air:
+            self.g.rect(0, 0, w - 1, h - 1, SKY)
+
+    def mass(self, x0: int, y0: int, x1: int, y1: int) -> None:
+        """A block of the castle's masonry standing in the sky (a stair tower, a building, a pier)."""
+        self.g.rect(x0, y0, x1, y1, "W")
+
+    def sky(self, x0: int, y0: int, x1: int, y1: int) -> None:
+        self.g.rect(x0, y0, x1, y1, SKY)
+
+    def write_sky(self, header: str, entrances: dict, *, table: list, chance: int = CHANCE, extra: dict | None = None,
+                  backdrop: str = BACKDROP, roots: list | None = None):
+        return self.write_classic(header + "\n" + NOTE, entrances, chance=chance, table=table, backdrop=backdrop,
+                                  roots=roots, extra=extra)
 
 
 def chest(cid: str, item: str, label: str, x: int, y: int) -> dict:

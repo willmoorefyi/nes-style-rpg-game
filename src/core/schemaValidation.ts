@@ -160,7 +160,7 @@ function validateInspect(value: unknown, width: number, height: number): void {
   });
 }
 
-const VALID_TRANSITION_EFFECTS = ['door', 'fade', 'whiteout'];   // CS-L184: whiteout
+const VALID_TRANSITION_EFFECTS = ['door', 'fade', 'whiteout', 'warp'];   // CS-L184: whiteout; T0 CS-L205: warp
 
 /** `{ default?, terrain? }`: a background id and a record of terrain name -> background id. */
 function validateBackdropTable(path: string, value: unknown): Record<string, unknown> {

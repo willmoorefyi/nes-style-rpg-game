@@ -1,0 +1,8 @@
+{
+ "pack": "cl_citadel",
+ "folder": "clcitadeltex",
+ "sheet": "cl_citadel_textures",
+ "prefix": "clt",
+ "sheet_w": 960,
+ "note": "Classic pass T0: the Citadel of Trials's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) citadel; the edges are made in code from them (tools/site_edges.py)"
+}

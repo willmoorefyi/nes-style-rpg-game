@@ -1,0 +1,67 @@
+{
+ "map": "marsh-cave-b2",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   4,
+   8
+  ],
+  "entrance:arrival_east": [
+   48,
+   32
+  ],
+  "entrance:down": [
+   19,
+   33
+  ],
+  "exit:marsh-cave-b1/down": true,
+  "exit:marsh-cave-b1/down_east": true,
+  "exit:marsh-cave-b3/arrival": true,
+  "exit:marsh-cave-b3/pit": true,
+  "npc:chest_elf_d_b2_alcove": [
+   4,
+   43
+  ],
+  "npc:chest_elf_d_b2_boat": [
+   38,
+   21
+  ],
+  "npc:chest_elf_d_b2_niche": [
+   14,
+   3
+  ],
+  "npc:chest_elf_d_b2_sluice": [
+   36,
+   37
+  ],
+  "npc:chest_elf_d_b2_spur": [
+   48,
+   16
+  ],
+  "npc:chest_elf_d_b2_sump": [
+   50,
+   43
+  ],
+  "npc:chest_elf_d_b2_weir": [
+   30,
+   41
+  ],
+  "npc:elf_d_drowned_scout": [
+   21,
+   27
+  ],
+  "room:eel_keepers": [
+   [
+    25,
+    12,
+    31,
+    20
+   ]
+  ],
+  "size": [
+   64,
+   46
+  ]
+ },
+ "moved": {}
+}

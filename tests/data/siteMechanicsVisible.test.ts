@@ -7,13 +7,13 @@
  * a pit, a burrow) is a mechanic too, and needs its hint.
  */
 import { describe, expect, it } from 'vitest';
-import { SITE_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
+import { BUILT_MAP_IDS, sourceRaw } from '../helpers/sitesRepo.js';
 
 type Obj = { x: number; y: number; parts?: (string | null)[][] };
 type Cell = { x: number; y: number; setFlag?: string; clearFlag?: string; toggleFlag?: string };
 
 describe('site mechanics are visible and hinted', () => {
-  for (const id of [...SITE_MAP_IDS].sort()) {
+  for (const id of [...BUILT_MAP_IDS].sort()) {
     it(id, () => {
       const src = sourceRaw(id);
       const rows = (src.ground as string).replace(/\n$/, '').split('\n');
@@ -29,10 +29,10 @@ describe('site mechanics are visible and hinted', () => {
       }
       const plates = ((src.sequences as { cells: [number, number][] }[] | undefined) ?? []).flatMap((s) => s.cells);
       for (const [x, y] of plates) expect(rows[y][x] === '+' || objCells.has(`${x},${y}`), `plate at (${x}, ${y}) is drawn`).toBe(true);
-      const stairs = new Set(((src.objects as Obj[]) ?? []).filter((o) => /^(stairs|stairwell)/.test(String(o.parts?.[0]?.[0] ?? '')))
+      const stairs = new Set(((src.objects as Obj[]) ?? []).filter((o) => /(^|_)(stairs?|stairwell)(_|$)/.test(String(o.parts?.[0]?.[0] ?? '')))   // T0: a pack's `<pack>_stair_*` too
         .flatMap((o) => (o.parts ?? []).flatMap((r, j) => r.map((p, i) => (p ? `${o.x + i},${o.y + j}` : '')))));
       const drops = ((src.transitions as { x: number; y: number; targetMap: string }[] | undefined) ?? [])
-        .filter((t) => SITE_MAP_IDS.has(t.targetMap) && !stairs.has(`${t.x},${t.y}`));
+        .filter((t) => BUILT_MAP_IDS.has(t.targetMap) && !stairs.has(`${t.x},${t.y}`));
       for (const d of drops) expect(rows[d.y][d.x] === '+' || objCells.has(`${d.x},${d.y}`), `drop at (${d.x}, ${d.y}) is drawn`).toBe(true);
       const mechanics = [...levers, ...plates.map(([x, y]) => ({ x, y })), ...drops];
       const hints = insp.filter((c) => !(c.setFlag || c.clearFlag || c.toggleFlag));

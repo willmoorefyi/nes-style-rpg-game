@@ -1,0 +1,54 @@
+{
+ "map": "marsh-cave-b1",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   31,
+   47
+  ],
+  "entrance:down": [
+   7,
+   27
+  ],
+  "entrance:down_east": [
+   54,
+   27
+  ],
+  "exit:marsh-cave-b2/arrival": true,
+  "exit:marsh-cave-b2/arrival_east": true,
+  "exit:overworld/elf_marsh": true,
+  "npc:chest_elf_d_b1_east": [
+   56,
+   13
+  ],
+  "npc:chest_elf_d_b1_north_shield": [
+   46,
+   6
+  ],
+  "npc:chest_elf_d_b1_reed": [
+   17,
+   44
+  ],
+  "npc:chest_elf_d_b1_west_sword": [
+   7,
+   13
+  ],
+  "npc:elf_d_fenwarden": [
+   35,
+   39
+  ],
+  "room:south_room": [
+   [
+    22,
+    23,
+    31,
+    27
+   ]
+  ],
+  "size": [
+   64,
+   50
+  ]
+ },
+ "moved": {}
+}

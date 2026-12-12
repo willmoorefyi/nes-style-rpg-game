@@ -1,0 +1,8 @@
+{
+ "pack": "cl_waterfall",
+ "folder": "clwaterfalltex",
+ "sheet": "cl_waterfall_textures",
+ "prefix": "clt",
+ "sheet_w": 960,
+ "note": "Classic pass T0: the Waterfall Cave's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) waterfall_cave; the edges are made in code from them (tools/site_edges.py)"
+}

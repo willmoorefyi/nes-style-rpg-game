@@ -1,0 +1,8 @@
+{
+ "pack": "cl_fiend",
+ "folder": "clfiendtex",
+ "sheet": "cl_fiend_textures",
+ "prefix": "clt",
+ "sheet_w": 960,
+ "note": "Classic pass T0: the Temple of Fiends and the Temple of the Past's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) fiend_past, fiend_ruin; the edges are made in code from them (tools/site_edges.py)"
+}

@@ -6,7 +6,6 @@ the reachability roots of floors split by doors, drops or levers. Chests come fr
 """
 from __future__ import annotations
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -15,11 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
 from common import Room  # noqa: E402
 from sites import site_rules as RULES, site_walls as WALLS  # noqa: E402
-from sites.site_places_cs3 import PLACES_CS3  # noqa: E402
-from sites.site_places_cs4 import PLACES_CS4  # noqa: E402
-from sites.site_places_cs5 import HUT_CS5, PLACES_CS5  # noqa: E402  (CS-3 EARTH, CS-4 FIRE, CS-5 ORDEAL and the hut)
-from sites.site_places_cs7 import PLACES_CS6, PLACES_CS7  # noqa: E402  (CS-6 WATER, CS-7 WIND)
-from sites.site_places_ice import PLACES_ICE  # noqa: E402  (playtest fix 4: the Ice Cavern, a classic dungeon)
+from sites import site_registry as REG  # noqa: E402  (T0, CS-L203: every site_places_<pack>.py, *.json fragments)
 
 KITS = ["temple", "castle", "interior", "town"]
 CHANCE = 8                                # FF1's dungeon chance, 8/256 per step (plan 6, Q7)
@@ -54,8 +49,8 @@ DEN = {"floor_stone": {"from": "cs2t_den_floor"}, "rubble": {"from": "cs2t_den_f
        "carpet": {"from": "cs2t_den_ground2"}, "floor": {"from": "cs2t_den_floor", "shade": 0.85}}
 # CS-1L (lesson L1; CS-1 fix CS-L24 for the graves): every interactive prop kind's one shared default inspect line
 # (site_props.json); a prop with an inspect cell of its own keeps it
-PROPS = json.loads((Path(__file__).with_name("site_props.json")).read_text())["kinds"]
-EDGES = {t: rec["edges"] for t, rec in json.loads((Path(__file__).with_name("site_places.json")).read_text())["types"].items()}
+PROPS = REG.props()["kinds"]
+EDGES = {t: rec["edges"] for t, rec in REG.places()["types"].items()}
 PROP_KIND = {part: kind for kind, rec in PROPS.items() for part in rec["parts"]}
 
 
@@ -107,13 +102,15 @@ CAVERN = {"floor_stone": {"from": "cs2t_cavern_floor"}, "floor": {"from": "cs2t_
 PLACES = {"crypt": (CRYPT, KITS), "cellar": (CELLAR, KITS), "house": (HOUSE, HOUSE_KITS), "tower": (TOWER, KITS),
           "sea_cave": (CAVE, KITS), "den": (DEN, KITS), "barrow": (BARROW, KITS), "grove": (GROVE, KITS),
           "well_cave": (WELL_CAVE, KITS), "thicket": (THICKET, KITS), "hollow": (HOLLOW, KITS), "cavern": (CAVERN, KITS),
-          **{t: (m, KITS) for t, m in {**PLACES_CS3, **PLACES_CS4, **PLACES_CS5, **PLACES_CS6, **PLACES_CS7, **PLACES_ICE}.items()}, "hut": (HUT_CS5, HOUSE_KITS)}
+          **{t: (m, KITS) for t, m in REG.materials()[0].items()},
+          **{t: (m, HOUSE_KITS) for t, m in REG.materials()[1].items()}}
 LEGEND = "legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water"
 
 
 class SiteFloor(Room):
     """A site map: an Interior grid of solid wall, rooms carved out by the script."""
     site = True                        # False: a classic dungeon floor (layouts/classic), not a site map
+    thicken_kw: dict = {}              # site_walls.thicken's options (a ClassicFloor: no push, its pinned cells kept)
 
     def __init__(self, n: int, map_id: str, name: str, w: int, h: int, *, script: str, place: str,
                  exit_to: tuple[str, str]):
@@ -229,7 +226,7 @@ class SiteFloor(Room):
         doc = {"exit": self.exit, "face_phase": "band_top", "edge_blend": EDGES[self.place], **extra,   # L18, L19
                **({"refusals": self.refusals} if getattr(self, "refusals", None) else {}),   # CS-L172, site_refusals
                **({"noCanoe": True} if self.site else {})}   # CS-L70: a site's lava, sand, water are gates, not rivers
-        bad = WALLS.thicken(self, entrances)                                     # CS-2 fix2: L23, L25
+        bad = WALLS.thicken(self, entrances, extra, **self.thicken_kw)   # L23, L25; T0: ClassicFloor's
         if bad:
             raise SystemExit(f"{self.id}: walls too thin to hold a 2-row face, and no free row to grow into: {bad}")
         self.patches = [p for p in self.patches if not p["id"].endswith("_face")]

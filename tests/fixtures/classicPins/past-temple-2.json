@@ -1,0 +1,103 @@
+{
+ "map": "past-temple-2",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:past_ashen_queen": [
+   21,
+   8
+  ],
+  "entrance:arrival": [
+   16,
+   36
+  ],
+  "entrance:boss": [
+   21,
+   10
+  ],
+  "entrance:down": [
+   23,
+   4
+  ],
+  "entrance:east": [
+   39,
+   17
+  ],
+  "exit:past-temple-1/down": true,
+  "exit:past-temple-1/down_east": true,
+  "exit:past-temple-3/arrival": true,
+  "gate:16,21": true,
+  "gate:16,22": true,
+  "gate:21,15": true,
+  "gate:22,15": true,
+  "npc:chest_cross_east_katana": [
+   41,
+   26
+  ],
+  "npc:chest_cross_east_ring": [
+   33,
+   28
+  ],
+  "npc:chest_cross_south": [
+   30,
+   38
+  ],
+  "npc:chest_cross_west_cape": [
+   3,
+   28
+  ],
+  "npc:past_ashen_queen": [
+   21,
+   8
+  ],
+  "npc:ward_hub": [
+   24,
+   21
+  ],
+  "npc:ward_west": [
+   4,
+   21
+  ],
+  "room:cross_east": [
+   [
+    38,
+    17,
+    41,
+    26
+   ],
+   [
+    30,
+    19,
+    37,
+    24
+   ]
+  ],
+  "room:queen_hall": [
+   [
+    19,
+    3,
+    24,
+    13
+   ]
+  ],
+  "size": [
+   44,
+   53
+  ]
+ },
+ "moved": {
+  "patch:pst_ward_hub_open": {
+   "to": [
+    16,
+    21
+   ],
+   "reason": "CS-L306: new, the doorway wards' off and on art (L4): the curtain of light (ward_closed) on each gate cell, the bare threshold (ward_open) a patch on the ward's flag; the key-item gates on those cells are unchanged"
+  },
+  "patch:pst_ward_west_open": {
+   "to": [
+    21,
+    15
+   ],
+   "reason": "CS-L306: new, the doorway wards' off and on art (L4): the curtain of light (ward_closed) on each gate cell, the bare threshold (ward_open) a patch on the ward's flag; the key-item gates on those cells are unchanged"
+  }
+ }
+}

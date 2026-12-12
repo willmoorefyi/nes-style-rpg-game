@@ -8,22 +8,23 @@ art:
   tile: 48
   chunk: 16
   below: [assets/maps/ai/mirage-3f/below_0_0.png, assets/maps/ai/mirage-3f/below_0_1.png, assets/maps/ai/mirage-3f/below_1_0.png, assets/maps/ai/mirage-3f/below_1_1.png]
-  above: [assets/maps/ai/mirage-3f/above_0_0.png, assets/maps/ai/mirage-3f/above_0_1.png, null, null]
+  above: [assets/maps/ai/mirage-3f/above_0_0.png, assets/maps/ai/mirage-3f/above_0_1.png, assets/maps/ai/mirage-3f/above_1_0.png, assets/maps/ai/mirage-3f/above_1_1.png]
+  patches: {mrg_ring_lit: assets/maps/ai/mirage-3f/patch_mrg_ring_lit.png, mrg_console_on: assets/maps/ai/mirage-3f/patch_mrg_console_on.png}
 entrances:
   arrival: [12, 20]
   ring: [13, 11]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 8, 1, 8, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 1, 1, 8, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8,
-  8, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8,
-  8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8,
-  8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
+  8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8,
+  8, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8,
+  8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8,
+  1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
   1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 npcs:
 - id: chest_west_alcove
@@ -69,8 +70,7 @@ npcs:
   chestFlag: CHEST_WND_D1_ORRERY_EAST_B
   dialog: [You found a Cabin!]
 - id: mirage_console
-  sprite: chest
-  tint: '#b48a48'
+  sprite: none
   x: 13
   y: 5
   requiredItem: cube
@@ -85,10 +85,10 @@ npcs:
 transitions:
 - {x: 13, y: 20, targetMap: mirage-2f, targetEntrance: up}
 - {x: 14, y: 20, targetMap: mirage-2f, targetEntrance: up}
-- {x: 13, y: 9, targetMap: sky-castle-1f, targetEntrance: arrival, requiredFlag: SKY_FORTRESS_OPEN}
-- {x: 14, y: 9, targetMap: sky-castle-1f, targetEntrance: arrival, requiredFlag: SKY_FORTRESS_OPEN}
-- {x: 13, y: 10, targetMap: sky-castle-1f, targetEntrance: arrival, requiredFlag: SKY_FORTRESS_OPEN}
-- {x: 14, y: 10, targetMap: sky-castle-1f, targetEntrance: arrival, requiredFlag: SKY_FORTRESS_OPEN}
+- {x: 13, y: 9, targetMap: sky-castle-1f, targetEntrance: arrival, requiredFlag: SKY_FORTRESS_OPEN, effect: warp}
+- {x: 14, y: 9, targetMap: sky-castle-1f, targetEntrance: arrival, requiredFlag: SKY_FORTRESS_OPEN, effect: warp}
+- {x: 13, y: 10, targetMap: sky-castle-1f, targetEntrance: arrival, requiredFlag: SKY_FORTRESS_OPEN, effect: warp}
+- {x: 14, y: 10, targetMap: sky-castle-1f, targetEntrance: arrival, requiredFlag: SKY_FORTRESS_OPEN, effect: warp}
 name: Mirage Tower 3F
 music: dungeon
 encounterChance: 8
@@ -108,8 +108,69 @@ encounters:
   weight: 1
 battleBackgrounds: {default: tower_of_babel}
 canSave: true
+inspect:
+- x: 21
+  y: 3
+  text: ['Through a slot in the wall the desert lies far below, white in the sun.', 'Above, where the sky should be empty, a shape hangs that the eye will not hold.']
+- x: 14
+  y: 5
+  text: ['A bronze reading stand. Its pages are thin leaves of bronze, written in the sky folk''s hand.']
+- x: 11
+  y: 5
+  text: ['A bronze orrery. Its rings still turn, slowly, round a turquoise sun.', One ring holds a small bronze castle where a planet should be.]
+- x: 16
+  y: 5
+  text: ['A bronze orrery. Its rings still turn, slowly, round a turquoise sun.', One ring holds a small bronze castle where a planet should be.]
+- x: 5
+  y: 23
+  text: [A bronze lamp with a turquoise glass. It has burned without oil since the tower rose.]
+- x: 6
+  y: 26
+  text: ['A bronze orrery. Its rings still turn, slowly, round a turquoise sun.', One ring holds a small bronze castle where a planet should be.]
+- x: 21
+  y: 26
+  text: ['A bronze orrery. Its rings still turn, slowly, round a turquoise sun.', One ring holds a small bronze castle where a planet should be.]
+- x: 24
+  y: 23
+  text: [A bronze lamp with a turquoise glass. It has burned without oil since the tower rose.]
+- x: 7
+  y: 18
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 20
+  y: 18
+  text: ['A tall urn, half buried in sand.', Its mouth is sealed with wax.]
 exit: {map: overworld, entrance: wnd_mirage}
 ambient:
+- kind: flame
+  x: 8
+  y: 3
+  ox: 19
+  oy: 11
+  style: fire
+  glow: 40
+  foot: 3
+  mask:
+    dx: -12
+    dy: -10
+    rows: ['.................1......', '................11......', '................11......', '................11......', '................111.....', '...............11111....', '.............1111111....',
+      '.............111131111..', '.............111131111..', '.............111131111..', '.............113331111..', '...........1.113333111..', 3333333....111333331111., 33.........111333333111., 3.........11133333333111,
+      3.........11133333333311, '..........11333333333311', '..........11333333333311', 1.........11333333333311, '........................', 1...........31111.......]
+    tongue: true
+- kind: flame
+  x: 19
+  y: 3
+  ox: 19
+  oy: 11
+  style: fire
+  glow: 40
+  foot: 3
+  mask:
+    dx: -12
+    dy: -10
+    rows: ['.................1......', '................11......', '................11......', '................11......', '................111.....', '...............11111....', '.............1111111....',
+      '.............111131111..', '.............111131111..', '.............111131111..', '.............113331111..', '...........1.113333111..', 3333333....111333331111., 33.........111333333111., 3.........11133333333111,
+      3.........11133333333311, '..........11333333333311', '..........11333333333311', 1.........11333333333311, '........................', 1...........31111.......]
+    tongue: true
 - kind: flame
   x: 23
   y: 5
@@ -140,3 +201,17 @@ ambient:
       '.........111111...........', '.........113.11..1........', '.........113.11..31.......', '......1..1133111.11.......', .1111.11.1133.11111.1111.., 1.....11111333.1111.....11, '......1113.33331111.......',
       '.....11131....333113......', '.....11133333.33.111......', .111.11133333.333111.111.., 1....11133....333111.1..11, 33111...............111111, ..11333333333333113333111.]
     tongue: true
+patches:
+- id: mrg_ring_lit
+  flag: SKY_FORTRESS_OPEN
+  cells:
+  - [13, 9]
+  - [14, 9]
+  - [13, 10]
+  - [14, 10]
+  terrain: 8
+- id: mrg_console_on
+  flag: SKY_FORTRESS_OPEN
+  cells:
+  - [13, 5]
+  terrain: 1

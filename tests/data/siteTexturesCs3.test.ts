@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 import { sourceRaw } from '../helpers/sitesRepo.js';
+import { sitePlaces } from '../helpers/siteRegistry.js';
 
 type Piece = { seam_x?: number; seam_y?: number; colours?: number };
 type Meta = { materials: Record<string, [number, number, number, number]>; cells: string[][];
@@ -21,8 +22,8 @@ const META3 = JSON.parse(readFileSync('assets-src/gen/approved/town/cs3_textures
   sets: Record<string, { place: string; palette: number; pieces: Record<string, Piece3> }> };
 /** The pack sheet's own materials (CS-3: the clay sink as ground, `cs3t_mine_clay`). */
 const SITES3 = JSON.parse(readFileSync('assets-src/gen/approved/town/cs3_sites.json', 'utf-8')) as { materials?: Record<string, number[]> };
-const PLACES3 = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_places.json', 'utf-8')) as {
-  types: Record<string, { floors: string[]; walls: string[]; edges: { rubble?: string; ground2?: string } }> };
+const PLACES3 = sitePlaces<{
+  types: Record<string, { floors: string[]; walls: string[]; edges: { rubble?: string; ground2?: string } }> }>();
 /** The plan's seam limit for the CS-3 sets (RESULTS.md: the CS-2 1.25 failed most pieces with no hard seam on the
  *  tiled previews): a piece over 1.4 before the importer's repair must have been repaired, and the repair kept only
  *  when it helped. The residuals are recorded for the user's review, not gated (the tiled previews show no hard seam). */

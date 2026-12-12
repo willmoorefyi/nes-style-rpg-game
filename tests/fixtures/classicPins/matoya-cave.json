@@ -1,0 +1,44 @@
+{
+ "map": "matoya-cave",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   16,
+   20
+  ],
+  "exit:overworld/a1_matoya": true,
+  "npc:broom_1": [
+   9,
+   8
+  ],
+  "npc:broom_2": [
+   16,
+   9
+  ],
+  "npc:broom_3": [
+   19,
+   7
+  ],
+  "npc:chest_matoya_1": [
+   7,
+   14
+  ],
+  "npc:chest_matoya_2": [
+   7,
+   18
+  ],
+  "npc:chest_matoya_3": [
+   13,
+   16
+  ],
+  "npc:matoya": [
+   13,
+   5
+  ],
+  "size": [
+   26,
+   22
+  ]
+ },
+ "moved": {}
+}

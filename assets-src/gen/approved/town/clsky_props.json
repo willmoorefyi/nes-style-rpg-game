@@ -1,0 +1,238 @@
+{
+ "kit": "town",
+ "sheet": "clsky_props",
+ "pack": "sky",
+ "backend": "user",
+ "tool": "assets-src/gen/cl_e_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/cl_e/sky.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "clsky_archive_shelf_0_0",
+   "clsky_chart_table_0_0",
+   "clsky_chart_table_0_1",
+   "clsky_crystal_dim_0_0",
+   "clsky_crystal_dim_0_1",
+   "clsky_crystal_lit_0_0",
+   "clsky_crystal_lit_0_1",
+   "clsky_furnace_0_0",
+   "clsky_furnace_0_1",
+   "clsky_mooring_post_0_0",
+   "clsky_piston_0_0",
+   ""
+  ],
+  [
+   "clsky_archive_shelf_1_0",
+   "",
+   "",
+   "clsky_crystal_dim_1_0",
+   "clsky_crystal_dim_1_1",
+   "clsky_crystal_lit_1_0",
+   "clsky_crystal_lit_1_1",
+   "clsky_furnace_1_0",
+   "clsky_furnace_1_1",
+   "",
+   "clsky_piston_1_0",
+   ""
+  ],
+  [
+   "clsky_stair_down_0_0",
+   "clsky_stair_down_0_1",
+   "clsky_stair_up_0_0",
+   "clsky_stair_up_0_1",
+   "clsky_warp_pad_0_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "clsky_stair_down_1_0",
+   "clsky_stair_down_1_1",
+   "clsky_stair_up_1_0",
+   "clsky_stair_up_1_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "archive_shelf": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 5,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "standing",
+   "method": "majority x3.667; 4 fringe px cleared"
+  },
+  "chart_table": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 9,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "lying",
+   "method": "majority x3.667"
+  },
+  "crystal_dim": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 6,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "standing",
+   "method": "majority x3.667; 7 fringe px cleared"
+  },
+  "crystal_lit": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 7,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "standing",
+   "method": "majority x3.667; 18 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "crystal_dim",
+   "changed": 0.3751,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 31
+  },
+  "furnace": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 4,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "standing",
+   "method": "majority x3.667; 28 fringe px cleared"
+  },
+  "mooring_post": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 10,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "standing",
+   "method": "majority x3.667; 4 fringe px cleared"
+  },
+  "piston": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 3,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "standing",
+   "method": "majority x3.667; 7 fringe px cleared"
+  },
+  "stair_down": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 1,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "floor",
+   "method": "majority x3.667"
+  },
+  "stair_up": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 2,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "wall",
+   "method": "majority x3.667"
+  },
+  "warp_pad": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-e-sky-props",
+   "box": 8,
+   "sha256": "9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14",
+   "kind": "floor",
+   "method": "majority x3.667; 4 fringe px cleared"
+  }
+ },
+ "note": "Classic pass E prop pack `sky`: 10 pieces, every one from the user's ChatGPT renders (self-approved, CS-L310)"
+}

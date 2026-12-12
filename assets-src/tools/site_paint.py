@@ -132,13 +132,14 @@ WET = ("water", "lake")
 WET_TERRAIN = (2, 11)           # TerrainType Water, Lake: the collision of a cell that is still water
 
 
-def water_patches(mat: np.ndarray, patches: list[dict], legend: dict) -> list[dict]:
+def water_patches(mat: np.ndarray, patches: list[dict], legend: dict, kinds: tuple = WET) -> list[dict]:
     """CS-3 (M6): the water cells each patch adds (its ground water where the base is dry: `wet`) or dries up (its
-    ground dry where the base is water), so the shimmer follows the water level."""
+    ground dry where the base is water), so the shimmer follows the water level. T0: `kinds` the legend names that
+    count (the lava's own ground for `lava_field`)."""
     out = []
-    base = np.isin(mat, WET)
+    base = np.isin(mat, kinds)
     for p in patches or []:
-        wet = legend.get(p.get("ground", "-")) in WET
+        wet = legend.get(p.get("ground", "-")) in kinds
         mask = np.zeros_like(base)
         for x, y in p["cells"]:
             if 0 <= y < mask.shape[0] and 0 <= x < mask.shape[1] and base[y, x] != wet:
@@ -165,6 +166,29 @@ def water_field(mat: np.ndarray, kit, patches: list[dict] | None = None, legend:
     hex15 = lambda c: int.from_bytes(bytes(E.snap15(c).tolist()), "big")     # noqa: E731
     out = {"rows": _runs(wet), "ripple": hex15(E.mix(st["max"], st["mean"], 0.35) * 1.15),
            "glint": hex15(E.mix(st["max"], (248, 248, 248), 0.65))}
+    if flagged:
+        out["patches"] = flagged
+    return out
+
+
+def lava_field(spec: dict, mat: np.ndarray, kit, patches: list[dict] | None = None,
+               legend: dict | None = None) -> dict | None:
+    """Classic pass T0 (CS-L207): the compiled `lava` of a map whose source opts in with `lava: {ground: <legend
+    name>}` (Gurgu's `%` rubble, remapped to `ar_lava`): its lava cells as runs [y, x0, x1], their patches (a sluice
+    that floods or crusts a channel) and two 15-bit colours from the loaded texture of that ground (the map's
+    remaps applied): `ripple` the slow bright veins, `glint` the bubbles' near-yellow white. The motion is runtime's
+    (src/scenes/exploration/lava/), patch-aware like the water's; nothing here is random."""
+    if not isinstance(spec, dict) or set(spec) != {"ground"} or not isinstance(spec["ground"], str):
+        raise ValueError(f"lava: want {{ground: <legend name>}}, not {spec!r}")
+    kinds = (spec["ground"],)
+    cells = np.isin(mat, kinds)
+    flagged = water_patches(mat, patches or [], legend or {}, kinds)
+    if not cells.any() and not any(p["wet"] for p in flagged):
+        return None
+    st = E.stats(kit.material(spec["ground"]))
+    hex15 = lambda c: int.from_bytes(bytes(E.snap15(c).tolist()), "big")     # noqa: E731
+    out = {"rows": _runs(cells), "ripple": hex15(np.minimum(E.mix(st["max"], st["mean"], 0.25) * 1.2, 248)),
+           "glint": hex15(E.mix(st["max"], (248, 240, 160), 0.7))}
     if flagged:
         out["patches"] = flagged
     return out

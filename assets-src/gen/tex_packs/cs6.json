@@ -1,0 +1,8 @@
+{
+ "pack": "cs6",
+ "folder": "cs6tex",
+ "sheet": "cs6_textures",
+ "prefix": "cs6t",
+ "sheet_w": 960,
+ "note": "CS-6: the WATER sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per place type; the edges are made in code from them (tools/site_edges.py)"
+}

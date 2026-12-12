@@ -1,0 +1,386 @@
+{
+ "kit": "town",
+ "sheet": "mrg_props",
+ "backend": "user",
+ "tool": "assets-src/gen/cld_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/classic_d/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "mrg_banner_0_0",
+   "mrg_bronze_lamp_0_0",
+   "mrg_console_off_0_0",
+   "mrg_console_on_0_0",
+   "mrg_cracked_span_0_0",
+   "mrg_fallen_column_0_0",
+   "mrg_fallen_column_0_1",
+   "mrg_lectern_0_0",
+   "mrg_masonry_heap_0_0",
+   "mrg_masonry_heap_0_1",
+   "mrg_orrery_0_0",
+   "mrg_pillar_0_0"
+  ],
+  [
+   "mrg_banner_1_0",
+   "mrg_bronze_lamp_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "mrg_pillar_1_0"
+  ],
+  [
+   "mrg_ring_dark_0_0",
+   "mrg_ring_dark_0_1",
+   "mrg_ring_lit_0_0",
+   "mrg_ring_lit_0_1",
+   "mrg_sand_crate_0_0",
+   "mrg_sand_drift_0_0",
+   "mrg_sky_statue_0_0",
+   "mrg_stair_down_0_0",
+   "mrg_stair_down_0_1",
+   "mrg_stair_up_0_0",
+   "mrg_stair_up_0_1",
+   ""
+  ],
+  [
+   "mrg_ring_dark_1_0",
+   "mrg_ring_dark_1_1",
+   "mrg_ring_lit_1_0",
+   "mrg_ring_lit_1_1",
+   "",
+   "",
+   "mrg_sky_statue_1_0",
+   "mrg_stair_down_1_0",
+   "mrg_stair_down_1_1",
+   "mrg_stair_up_1_0",
+   "mrg_stair_up_1_1",
+   ""
+  ],
+  [
+   "mrg_windlass_0_0",
+   "mrg_windlass_0_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "banner": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 4,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "wall",
+   "method": "majority x3.833; 27 fringe px cleared"
+  },
+  "bronze_lamp": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-mirage-pairs",
+   "box": 3,
+   "sha256": "5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3",
+   "kind": "standing",
+   "method": "majority x4.167; 24 fringe px cleared"
+  },
+  "console_off": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-mirage-pairs",
+   "box": 4,
+   "sha256": "5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3",
+   "kind": "standing",
+   "method": "majority x4.167; 10 fringe px cleared"
+  },
+  "console_on": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-mirage-pairs",
+   "box": 5,
+   "sha256": "5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3",
+   "kind": "standing",
+   "method": "majority x4.167; 9 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "console_off",
+   "changed": 0.2984,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "cracked_span": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 8,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "floor",
+   "method": "majority x3.833"
+  },
+  "fallen_column": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 7,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "lying",
+   "method": "majority x3.833; 24 fringe px cleared"
+  },
+  "lectern": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-mirage-pairs",
+   "box": 6,
+   "sha256": "5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3",
+   "kind": "standing",
+   "method": "majority x4.167; 13 fringe px cleared"
+  },
+  "masonry_heap": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cld-mirage-pairs",
+   "box": 8,
+   "sha256": "5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3",
+   "kind": "lying",
+   "method": "majority x4.167; 18 fringe px cleared"
+  },
+  "orrery": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 6,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "standing",
+   "method": "majority x3.833; 28 fringe px cleared"
+  },
+  "pillar": {
+   "at": [
+    11,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 5,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "standing",
+   "method": "majority x3.833; 6 fringe px cleared"
+  },
+  "ring_dark": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-mirage-pairs",
+   "box": 1,
+   "sha256": "5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3",
+   "kind": "floor",
+   "method": "majority x4.167; 12 fringe px cleared"
+  },
+  "ring_lit": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-mirage-pairs",
+   "box": 2,
+   "sha256": "5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3",
+   "kind": "floor",
+   "method": "majority x4.167; 12 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "ring_dark",
+   "changed": 0.0691,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 8
+  },
+  "sand_crate": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 9,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "standing",
+   "method": "majority x3.833; 5 fringe px cleared"
+  },
+  "sand_drift": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-mirage-pairs",
+   "box": 7,
+   "sha256": "5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3",
+   "kind": "lying",
+   "method": "majority x4.167; 13 fringe px cleared"
+  },
+  "sky_statue": {
+   "at": [
+    6,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 3,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "standing",
+   "method": "majority x3.833; 31 fringe px cleared"
+  },
+  "stair_down": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 2,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "floor",
+   "method": "majority x3.833"
+  },
+  "stair_up": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 1,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "wall",
+   "method": "majority x3.833"
+  },
+  "windlass": {
+   "at": [
+    0,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cld-mirage-props",
+   "box": 10,
+   "sha256": "ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178",
+   "kind": "lying",
+   "method": "majority x3.833; 13 fringe px cleared"
+  }
+ },
+ "note": "the Mirage Tower's prop pack (classic pass D): 18 pieces, every one from the user's ChatGPT renders (self-approved, CS-L294)"
+}

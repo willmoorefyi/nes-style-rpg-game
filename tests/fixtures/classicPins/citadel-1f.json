@@ -1,0 +1,58 @@
+{
+ "map": "citadel-1f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   12,
+   41
+  ],
+  "entrance:chute": [
+   21,
+   21
+  ],
+  "entrance:up": [
+   3,
+   6
+  ],
+  "exit:citadel-2f/arrival": true,
+  "exit:overworld/ord_citadel": true,
+  "gate:7,14": true,
+  "gate:7,15": true,
+  "npc:chest_cistern": [
+   8,
+   7
+  ],
+  "npc:chest_north_nook": [
+   30,
+   8
+  ],
+  "npc:chest_south_nook": [
+   33,
+   20
+  ],
+  "npc:stone_steward": [
+   19,
+   9
+  ],
+  "size": [
+   36,
+   44
+  ]
+ },
+ "moved": {
+  "patch:ord_o_throne": {
+   "to": [
+    17,
+    8
+   ],
+   "reason": "CS-L265 (tranche C): new patch, the throne shows its crown again on ORD_O_THRONE"
+  },
+  "patch:ord_o_veil": {
+   "to": [
+    7,
+    14
+   ],
+   "reason": "CS-L265 (tranche C): new patch, the veil of light in the arch is gone on ORD_O_THRONE (the gate opens on the same flag)"
+  }
+ }
+}

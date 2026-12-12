@@ -542,6 +542,22 @@ def test_monster_anim() -> None:
     from gen import ice_art_cut as ICE
     for why in ICE.selftest() or [None]:
         check(why is None, f"ice_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
+    print("classic pass A pack import (the keep, marsh and dwelling props: blobs to boxes, the bier pair realigned)")
+    from gen import cla_art_cut as CLA
+    for why in CLA.selftest() or [None]:
+        check(why is None, f"cla_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
+    print("Cavern of Earth pack import (classic pass B: blobs to boxes, the seal / bier / altar pairs realigned)")
+    from gen import earth_art_cut as ERC
+    for why in ERC.selftest() or [None]:
+        check(why is None, f"earth_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
+    print("classic pass D pack import (the Waterfall Cave, Sea Shrine and Mirage props: blobs to boxes, pairs realigned)")
+    from gen import cld_art_cut as CLD
+    for why in CLD.selftest() or [None]:
+        check(why is None, f"cld_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
+    print("classic pass E pack import (the Sky Castle's and the Fiends' props: blobs to boxes, pairs realigned)")
+    from gen import cl_e_art_cut as CLE
+    for why in CLE.selftest() or [None]:
+        check(why is None, f"cl_e_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
     print("playtest fix 4 pack import (the boss approaches: each crossing's column cut whole on its own grid)")
     from gen import r4b_art_cut as R4B
     for why in R4B.selftest() or [None]:

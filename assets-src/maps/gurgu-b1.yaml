@@ -3,7 +3,7 @@
 # Concept: a volcano hollowed by a sun cult that wanted to bottle the fire; its last priestess walked into the flame and the mountain has been hers since, ash falling like snow in the court where she waits.
 # Distinct: a caldera rim you walk all the way round, its crater a sheer pit of rock; two lava galleries that cross one under the other, the upper one's far stair dropping into a sealed forge the lower one never reaches; on B4 a choice between a short wade across open lava and a dry corridor that doubles back round the field; lava streams that cross the upper gallery from wall to wall, each passable dry only at one ford of bare stone.
 # Topology: B1 -> B2 (twin stairs: east to the arrival, west to the west landing) -> B3 (B2's east stair to the north gallery; its west stair to a dead-end forge) -> B4 (two routes, the short one over lava) -> B5 boss.
-# legend: W rock top  F rock face  - basalt  % lava (hazard, 1 HP a step)  + ash
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: gurgu-b1
 name: Gurgu Volcano B1
 kits:
@@ -14,34 +14,30 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_cave
-    sat: 0.6
-    shade: 0.55
+    from: clt_volcano_floor
   rubble:
-    from: ar_lava
+    from: clt_volcano_floor
   carpet:
-    from: ar_temple_floor_cool
-    sat: 0.12
-    shade: 1.15
-  in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 1.3
-    shade: 0.8
+    from: clt_volcano_floor
+  floor:
+    from: clt_volcano_water
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.32
+    from: clt_volcano_ceiling
+  in_wall_face:
+    from: clt_volcano_face
+  water:
+    from: clt_volcano_water
 ground: |
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWFWWWWWWWWWWWFWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWFWWWWWWWWWWWFWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWWWW
-  WWWWWWWWWWWW-WWWWWWWWWWW-WWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWW
   WWWWWWWWWWWW-WWWWWWWWWWW-WWWWWWWWWWWWWWW-WWWWWWWWWWWWWWWWW
   WWWWWWWWFFFF-FFFFFFFFFFF-FFFFFFFFFFFFFFF-FFFFFFFFWWWWWWWWW
   WWWWWWWFFFFF-FFFFFFFFFFF-FFFFFFFFFFFFFFF-FFFFFFFFFWWWWWWWW
-  WWWWWWFF-------------------%%%%------------------FFWWWWWWW
-  WWWWWFF--------------------%%%%-------------------FFWWWWWW
-  WWWWFF---------------------%%%%--------------%%----FFWWWWW
-  WWWFF----------------------%%%%--------------%%-----FFWWWW
+  WWWWWWFF-------------------%____%--------------%-FFWWWWWWW
+  WWWWWFF---------------------__-%--------------__%-FFWWWWWW
+  WWWWFF--------------------%___%------------%____%--FFWWWWW
+  WWWFF----------------------____%-----------%___%----FFWWWW
   WWWF------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------FFWWW
   WWW------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------FWWW
   WWW-----WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW------WWW
@@ -70,7 +66,7 @@ ground: |
   WWWWWWWWWW-WWWWWWWWFFFFFFFFF--WWWWWWWWWWWWWWWWWW-WWWWWWWWW
   WWWWWWWWWW-WWWWWWWWFFFFFFFFF--WWWWWWWWWWWWWWWWWW-WWWWWWWWW
   WWWWWWWWWW-WWWWWWWW-----------WWWWWWWWWWWWWWWWWW-WWWWWWWWW
-  WWWWWWWWWW-WWWWWWWWWWW--------WWWWWWWWWWWWWWWWWW-WWWWWWWWW
+  WWWWWWWWWW-WWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWW-WWWWWWWWW
   WWWWWWWWWW-WWWWWWWWWWW--FFFFFFFFFFFFFFFFFFFFFFWW-WWWWWWWWW
   WWWWWWWWWW-WWWWWWWWWWW--FFFFFFFFFFFFFFFFFFFFFFWW-WWWWWWWWW
   WWWWWWWWWW-WWWWWWWWWWW------------------------WW-WWWWWWWWW
@@ -85,44 +81,67 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [gurgu_stair_down_0_0, gurgu_stair_down_0_1]
+  - [gurgu_stair_down_1_0, gurgu_stair_down_1_1]
   x: 55
-  y: 19
-  walkable_rows: [0]
+  y: 18
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [gurgu_stair_down_0_0, gurgu_stair_down_0_1]
+  - [gurgu_stair_down_1_0, gurgu_stair_down_1_1]
   x: 1
-  y: 20
-  walkable_rows: [0]
+  y: 19
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
-  - [brazier]
+  - [ar_brazier_tall_0_0]
+  - [ar_brazier_tall_1_0]
   x: 20
-  y: 32
+  y: 31
+  above_rows: 1
 - type: deco
   parts:
-  - [brazier]
+  - [ar_brazier_tall_0_0]
+  - [ar_brazier_tall_1_0]
   x: 38
-  y: 32
+  y: 31
+  above_rows: 1
 - type: deco
   parts:
-  - [skulls]
+  - [gurgu_scorched_bones_0_0, gurgu_scorched_bones_0_1]
   x: 5
   y: 25
+  behind_rows: 0
 - type: deco
   parts:
-  - [tpillar_broken_top]
-  - [tpillar_broken_bottom]
-  x: 52
-  y: 24
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 51
+  y: 23
+- type: deco
+  parts:
+  - [gurgu_fumarole_0_0]
+  x: 23
+  y: 6
+- type: deco
+  parts:
+  - [gurgu_fumarole_0_0]
+  x: 13
+  y: 6
+- type: deco
+  parts:
+  - [gurgu_fumarole_0_0]
+  x: 41
+  y: 6
 - type: deco
   parts:
   - [ar_magma_mound_0_0, ar_magma_mound_0_1]
   x: 12
   y: 8
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_obsidian_spire_0_0]
@@ -134,8 +153,8 @@ objects:
   parts:
   - [ar_brazier_tall_0_0]
   - [ar_brazier_tall_1_0]
-  x: 23
-  y: 36
+  x: 30
+  y: 40
   on_wall: true
 - type: deco
   parts:
@@ -148,23 +167,25 @@ objects:
   - [ar_lava_vent_0_0]
   x: 47
   y: 32
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 52
   y: 27
+  behind_rows: 0
 npcs:
 - id: chest_rim_north
   sprite: chest
   x: 24
-  y: 2
+  y: 3
   chestItem: ether
   chestFlag: CHEST_FIR_D1_RIM_NORTH
   dialog: [You found an Ether!]
 - id: chest_rim_northwest_gauntlet
   sprite: chest
   x: 12
-  y: 2
+  y: 3
   chestItem: silver_gauntlet
   chestFlag: CHEST_FIR_D1_RIM_NORTHWEST_GAUNTLET
   dialog: [You found a Silver Gauntlet!]
@@ -178,7 +199,7 @@ npcs:
 - id: chest_rim_northeast
   sprite: chest
   x: 40
-  y: 2
+  y: 3
   chestItem: hi_potion
   chestFlag: CHEST_FIR_D1_RIM_NORTHEAST
   dialog: [You found a Hi-Potion!]
@@ -229,22 +250,63 @@ encounters:
   - {id: fire_elemental, min: 1}
   weight: 1
 battleBackgrounds: {default: fire_temple}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: fir_volcano}
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: clt_volcano_rubble}
 hazards:
 - id: gurgu_b1_lava
   damage: 1
   rects:
-  - [27, 6, 30, 6]
-  - [27, 7, 30, 7]
-  - [27, 8, 30, 8]
-  - [45, 8, 46, 8]
+  - [28, 6, 31, 6]
+  - [28, 7, 29, 7]
+  - [46, 7, 47, 7]
+  - [27, 8, 29, 8]
+  - [44, 8, 47, 8]
   - [27, 9, 30, 9]
-  - [45, 9, 46, 9]
+  - [44, 9, 46, 9]
+lava: {ground: floor}
+inspect:
+- x: 28
+  y: 33
+  text: ['Below the rim the crater falls away into dark rock. Far down, something glows like an eye half shut.', Warm air rises from it and smells
+      of iron.]
+- x: 20
+  y: 32
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 38
+  y: 32
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 5
+  y: 25
+  text: &id001 ['Bones, black and brittle, lying where they fell.', A melted buckle lies among them.]
+- x: 51
+  y: 24
+  text: &id002 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 23
+  y: 6
+  text: ['A crack in the rock breathes out a thin, sour steam.', The stone round it is yellow with sulphur.]
+- x: 13
+  y: 6
+  text: ['A crack in the rock breathes out a thin, sour steam.', The stone round it is yellow with sulphur.]
+- x: 41
+  y: 6
+  text: ['A crack in the rock breathes out a thin, sour steam.', The stone round it is yellow with sulphur.]
+- x: 30
+  y: 41
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 6
+  y: 25
+  text: *id001
+- x: 52
+  y: 24
+  text: *id002
 ambient:
+- {kind: flame, prop: brazier_tall, x: 20, y: 31}
+- {kind: flame, prop: brazier_tall, x: 38, y: 31}
 - {kind: flame, prop: magma_mound, x: 12, y: 8}
-- {kind: flame, prop: brazier_tall, x: 23, y: 36}
+- {kind: flame, prop: brazier_tall, x: 30, y: 40}
 - {kind: flame, prop: wall_torch, x: 43, y: 5}
 - {kind: flame, prop: lava_vent, x: 47, y: 32}

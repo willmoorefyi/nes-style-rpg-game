@@ -17,11 +17,11 @@ every wave inherits them.
 """
 from __future__ import annotations
 
-import json
 import re
-from pathlib import Path
 
-POSES = json.loads((Path(__file__).with_name("site_props.json")).read_text())["poses"]
+from sites import site_registry as REG
+
+POSES = REG.props()["poses"]                        # T0 (CS-L203): site_props.json + site_props.d/*.json
 FLOORS = "-_%+="
 DIRS = ((0, 1), (-1, 0), (1, 0), (0, -1))
 

@@ -10,13 +10,14 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 import { CLASSIC_MAPS, sourceRaw } from '../helpers/sitesRepo.js';
+import { sitePlaces } from '../helpers/siteRegistry.js';
 
 type Piece = { seam_x?: number; seam_y?: number; colours?: number; repair_x?: { before: number }; repair_y?: { before: number } };
 type Meta = { materials: Record<string, [number, number, number, number]>; cells: string[][];
   sets: Record<string, { place: string; palette: number; pieces: Record<string, Piece> }> };
 const META = JSON.parse(readFileSync('assets-src/gen/approved/town/ice_textures.json', 'utf-8')) as Meta;
-const PLACES = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_places.json', 'utf-8')) as {
-  types: Record<string, { floors: string[]; walls: string[]; edges: { rubble?: string; ground2?: string } }> };
+const PLACES = sitePlaces<{
+  types: Record<string, { floors: string[]; walls: string[]; edges: { rubble?: string; ground2?: string } }> }>();
 const SEAM_REPAIR = 1.4;
 const PLACE = 'ice_cave';
 

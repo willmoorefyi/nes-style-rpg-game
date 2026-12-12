@@ -1,0 +1,290 @@
+{
+ "note": "Classic pass tranche D (docs/CLASSIC_SITES_PLAN.md CS-L280..299): the prop kinds and poses of the Waterfall Cave (wfc), the Sea Shrine (ssh) and the Mirage Tower (mrg); a fragment of site_props.json merged by sites/site_registry.py (T0, CS-L203)",
+ "kinds": {
+  "wfc_workbench": {
+   "parts": [
+    "wfc_workbench"
+   ],
+   "text": [
+    "The automaton's workbench: gears, springs and a lens on a brass arm.",
+    "Every tool is laid out in order and oiled, waiting for a hand that has not come in a thousand years."
+   ]
+  },
+  "wfc_automaton_statue": {
+   "parts": [
+    "wfc_automaton_statue"
+   ],
+   "text": [
+    "A stone likeness of the automaton, worn smooth by the spray."
+   ]
+  },
+  "wfc_dripstone": {
+   "parts": [
+    "wfc_dripstone"
+   ],
+   "text": [
+    "A column of wet limestone. Water beads down it and ticks into the puddle at its foot."
+   ]
+  },
+  "wfc_gear_heap": {
+   "parts": [
+    "wfc_gear_heap"
+   ],
+   "text": [
+    "A heap of brass gears and springs, green with verdigris.",
+    "Spare parts, or the remains of another automaton that did not last."
+   ]
+  },
+  "wfc_clay_jar": {
+   "parts": [
+    "wfc_clay_jar"
+   ],
+   "text": [
+    "A tall clay jar, full to the brim with clear falls water."
+   ]
+  },
+  "wfc_brass_lamp": {
+   "parts": [
+    "wfc_brass_lamp"
+   ],
+   "text": [
+    "An old brass lamp. Its flame burns without oil, as it has for centuries."
+   ]
+  },
+  "ssh_drowned_shelf": {
+   "parts": [
+    "ssh_drowned_shelf"
+   ],
+   "text": [
+    "A shelf of swollen, sea-stained books.",
+    "The ink has run off every page; only the gilt titles remain, in a script you cannot read."
+   ]
+  },
+  "ssh_font": {
+   "parts": [
+    "ssh_font"
+   ],
+   "text": [
+    "A font shaped like an open shell, brimming with still sea water.",
+    "Your face looks back at you from it, older than it is."
+   ]
+  },
+  "ssh_shell_brazier": {
+   "parts": [
+    "ssh_shell_brazier"
+   ],
+   "text": [
+    "A shell-shaped brazier burning with a cold blue-green flame. It gives no heat."
+   ]
+  },
+  "ssh_mermaid_statue": {
+   "parts": [
+    "ssh_mermaid_statue"
+   ],
+   "text": [
+    "A mermaid queen of green stone, her trident raised over the drowned halls."
+   ]
+  },
+  "ssh_pearl_hoard": {
+   "parts": [
+    "ssh_pearl_hoard"
+   ],
+   "text": [
+    "Drowned gold and pearls, heaped as offerings.",
+    "Nobody has dared to take any."
+   ]
+  },
+  "ssh_lectern": {
+   "parts": [
+    "ssh_lectern"
+   ],
+   "text": [
+    "A shell-shaped reading stand holding a waterlogged book; its ink has run into clouds."
+   ]
+  },
+  "ssh_map_table": {
+   "parts": [
+    "ssh_map_table"
+   ],
+   "text": [
+    "A drowned chart of a city of towers and canals, held down by a shell.",
+    "It is the sea folk's city, before the water rose over it."
+   ]
+  },
+  "ssh_fallen_column": {
+   "parts": [
+    "ssh_fallen_column"
+   ],
+   "text": [
+    "A temple column, toppled long ago. Coral has grown over the break."
+   ]
+  },
+  "ssh_sea_globe": {
+   "parts": [
+    "ssh_sea_globe"
+   ],
+   "text": [
+    "A bronze globe of the sea, green with age.",
+    "There is far more water on it than land, and the land is drawn in the wrong places."
+   ]
+  },
+  "ssh_barnacle_barrel": {
+   "parts": [
+    "ssh_barnacle_barrel"
+   ],
+   "text": [
+    "A barrel crusted with barnacles. Whatever it held, the sea has it now."
+   ]
+  },
+  "ssh_copyist_desk": {
+   "parts": [
+    "ssh_copyist_desk"
+   ],
+   "text": [
+    "A copyist's desk with a dry ink pot and a half-copied page.",
+    "The last line breaks off in the middle of a word."
+   ]
+  },
+  "ssh_drowned_bones": {
+   "parts": [
+    "ssh_drowned_bones"
+   ],
+   "text": [
+    "A drowned man's bones, half buried in shells and coral."
+   ]
+  },
+  "mrg_sky_statue": {
+   "parts": [
+    "mrg_sky_statue"
+   ],
+   "text": [
+    "A sky-folk figure in sandstone, both arms raised to the sky.",
+    "The circlet on its head is real bronze, and warm to the touch."
+   ]
+  },
+  "mrg_orrery": {
+   "parts": [
+    "mrg_orrery"
+   ],
+   "text": [
+    "A bronze orrery. Its rings still turn, slowly, round a turquoise sun.",
+    "One ring holds a small bronze castle where a planet should be."
+   ]
+  },
+  "mrg_fallen_column": {
+   "parts": [
+    "mrg_fallen_column"
+   ],
+   "text": [
+    "A sandstone column, fallen in two pieces. Sand has drifted against it."
+   ]
+  },
+  "mrg_sand_crate": {
+   "parts": [
+    "mrg_sand_crate"
+   ],
+   "text": [
+    "A crate bound with bronze bands, sand spilling from a broken slat."
+   ]
+  },
+  "mrg_windlass": {
+   "parts": [
+    "mrg_windlass"
+   ],
+   "text": [
+    "A great bronze windlass, its chain wound tight.",
+    "The chain runs up through the ceiling toward the floor above."
+   ]
+  },
+  "mrg_lectern": {
+   "parts": [
+    "mrg_lectern"
+   ],
+   "text": [
+    "A bronze reading stand. Its pages are thin leaves of bronze, written in the sky folk's hand."
+   ]
+  },
+  "mrg_bronze_lamp": {
+   "parts": [
+    "mrg_bronze_lamp"
+   ],
+   "text": [
+    "A bronze lamp with a turquoise glass. It has burned without oil since the tower rose."
+   ]
+  },
+  "mrg_masonry_heap": {
+   "parts": [
+    "mrg_masonry_heap"
+   ],
+   "text": [
+    "Fallen sandstone and broken bronze inlay.",
+    "Part of the floor above came down here."
+   ]
+  },
+  "mrg_cracked_span": {
+   "parts": [
+    "mrg_cracked_span"
+   ],
+   "text": [
+    "The bronze plate here is split by deep cracks, and sags under your weight."
+   ]
+  }
+ },
+ "poses": {
+  "wfc_falls": "standing",
+  "wfc_falls_thin": "standing",
+  "wfc_footbridge": "floor",
+  "wfc_workbench": "lying",
+  "wfc_automaton_statue": "standing",
+  "wfc_dripstone": "standing",
+  "wfc_fern_wall": "standing",
+  "wfc_gear_heap": "lying",
+  "wfc_clay_jar": "standing",
+  "wfc_brass_lamp": "standing",
+  "ssh_stair_up": "floor",
+  "ssh_stair_down": "floor",
+  "ssh_coral_pillar": "standing",
+  "ssh_broken_pillar": "standing",
+  "ssh_drowned_shelf": "standing",
+  "ssh_font": "lying",
+  "ssh_shell_brazier": "standing",
+  "ssh_coral_throne": "standing",
+  "ssh_mermaid_statue": "standing",
+  "ssh_pearl_hoard": "lying",
+  "ssh_crystal_dark": "standing",
+  "ssh_crystal_lit": "standing",
+  "ssh_lectern": "standing",
+  "ssh_map_table": "lying",
+  "ssh_fallen_column": "lying",
+  "ssh_kelp_wall": "standing",
+  "ssh_sea_globe": "standing",
+  "ssh_barnacle_barrel": "standing",
+  "ssh_copyist_desk": "standing",
+  "ssh_drowned_bones": "lying",
+  "mrg_stair_up": "floor",
+  "mrg_stair_down": "floor",
+  "mrg_sky_statue": "standing",
+  "mrg_banner": "standing",
+  "mrg_orrery": "standing",
+  "mrg_fallen_column": "lying",
+  "mrg_pillar": "standing",
+  "mrg_cracked_span": "floor",
+  "mrg_sand_crate": "standing",
+  "mrg_windlass": "lying",
+  "mrg_console_off": "standing",
+  "mrg_console_on": "standing",
+  "mrg_ring_dark": "floor",
+  "mrg_ring_lit": "floor",
+  "mrg_lectern": "standing",
+  "mrg_bronze_lamp": "standing",
+  "mrg_sand_drift": "lying",
+  "mrg_masonry_heap": "lying",
+  "ar_kelp": "standing",
+  "ar_robot_husk": "lying",
+  "ar_coral_pink": "standing",
+  "ar_obelisk": "standing",
+  "ar_sand_urn": "standing",
+  "ar_standing_torch": "standing",
+  "ar_sun_brazier": "standing"
+ }
+}

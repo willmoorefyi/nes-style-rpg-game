@@ -10,6 +10,11 @@ Each of floors 1-4 ends at one refight; its fight sets its PAST_* flag (also set
 on to the next floor reads that flag (`requiredFlags`), so S30's milestones are enforced by the stairs alone. The
 Death Eye guards floor 5's stair to the shrine (DEATH_EYE_DEFEATED); Chaos waits in `past-chaos` (CHAOS_DEFEATED,
 set by the `ending`). Chests use `CHEST_PST_*`, local flags `PST_*`.
+
+Classic pass E (CS-L305..): the floors are built by `ClassicFloor` (place type `fiend_past`, the matched set
+`clt_fiend_past_*`: the temple's violet-grey dressed stone whole and unworn, its red-and-gold runner as ground 2 `_`;
+the prop pack `clfiend`, gen/approved/town/clfiend_props), so every wall is a wall top over a 2-row face; each fiend
+is met single file (rule 37), its stair on behind it; the flooded nave keeps its black water `≈`.
 """
 from __future__ import annotations
 
@@ -18,17 +23,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
-from common import Room as BaseRoom  # noqa: E402
+from classic.classic_floor import ClassicFloor  # noqa: E402
+from props_ar import place  # noqa: E402,F401
 
-KITS = ["temple", "castle", "interior", "town"]
-MATS = {"floor_stone": {"from": "ar_temple_floor_cool", "hue": 25, "sat": 0.55, "shade": 1.45},        # pale stone, whole and unworn
-        "rubble": {"from": "ar_temple_rubble_cool", "hue": 25, "sat": 0.5, "shade": 1.3},             # fallen masonry, `%`
-        "in_wall_top": {"from": "temple_wall_top", "shade": 0.4},
-        "in_wall_face": {"from": "temple_wall_face", "hue": 25, "sat": 0.7, "shade": 1.35},
-        "water": {"from": "water", "hue": 15, "sat": 0.6, "shade": 0.45}}                     # the nave's flood, `≈`
-LEGEND = "legend: W rock  F wall face  - temple stone  + red runner  % fallen masonry  ≈ flood water (deep)"
-EXIT = {"map": "overworld", "entrance": "temple"}
+EXIT = ("overworld", "temple")
 BACKDROP = "fiend_hall"
+PLACE = "fiend_past"
+PACK = "clfiend"
+FLOOD = {"from": "water", "hue": 15, "sat": 0.6, "shade": 0.45}                         # the nave's flood, `≈`
 # pass S1 (S1-4g): FF1's Temple of the Past chances x/256, one per floor (the fiend floors 9 / 10 / 11 / 12, D-S2);
 # the shrine of Chaos has no random battles
 CHANCE = {"past-temple-1": 9, "past-temple-2": 10, "past-temple-3": 11, "past-temple-4": 12, "past-temple-5": 8,
@@ -66,32 +68,43 @@ LOWER = [{"groups": [{"id": "rhyos", "min": 1, "max": 2}], "weight": 3},
          {"groups": [{"id": "vampire_lord", "min": 1}, {"id": "rhyos", "min": 1}], "weight": 1}]
 
 
-def quiet(map_id: str, table: list, bg: str, reach_roots: list | None = None) -> dict:
-    return {"encounterChance": CHANCE[map_id], "encounters": table, "battleBackgrounds": {"default": bg},
-            "no_static_chokepoints": reach_roots is None,
-            "no_unreachable_walkable": {"reach_roots": reach_roots} if reach_roots else True}
+class Floor(ClassicFloor):
+    """One floor of the Temple of the Past (a ClassicFloor of place type `fiend_past`, the `clfiend` pack)."""
 
+    def __init__(self, map_id: str, name: str, w: int, h: int, script: str):
+        super().__init__(map_id, name, w, h, script=script, place=PLACE, exit_to=EXIT, pack=PACK)
 
-class Room(BaseRoom):
-    def write(self, header: str, entrances: dict, *, table: list, script: str,  # type: ignore[override]
-              bg: str = BACKDROP, reach_roots: list | None = None, extra: dict | None = None):
-        doc = {"exit": EXIT, "canSave": False, **(extra or {})}
+    def write_past(self, header: str, entrances: dict, *, table: list, bg: str = BACKDROP, roots: list | None = None,
+                   extra: dict | None = None):
         note = f"{CONCEPT}\nDistinct: {DISTINCT[self.id]}.\n{TOPOLOGY}"
-        return super().write(header + "\n" + note, entrances, kits=KITS, mats=MATS, trim=None,
-                             quiet=quiet(self.id, table, bg, reach_roots), script=script, legend=LEGEND, music="dungeon",
-                             extra=doc)
+        return self.write_classic(header + "\n" + note, entrances, chance=CHANCE[self.id], table=table or None,
+                                  backdrop=bg, roots=roots, extra={"canSave": False, **(extra or {})})
 
     def gated_stairs_down(self, x: int, y: int, to_map: str, to_entrance: str, flag: str) -> None:
-        """A stairwell (common.Room.stairs_down) whose two cells need `flag`: the refight's stair on."""
+        """The pack's stair down (walked onto from the south, rule 39) whose two cells need `flag`: the refight's
+        stair on."""
         self.stairs_down(x, y, to_map, to_entrance)
         for t in self.transitions[-2:]:
             t["requiredFlags"] = [flag]
 
-    def boss(self, npc: dict, enemies: list[str], flag: str, cutscene: str, message: str) -> dict:
-        """The refight's NPC (hidden once beaten) and the battle its talk starts; returns the scripted encounter."""
+    def boss(self, npc: dict, enemies: list[str], flag: str, cutscene: str, message: str) -> None:
+        """The refight's NPC (hidden once beaten) and the battle its talk starts."""
         self.npcs.append({**npc, "hideIf": flag})
-        return {"x": npc["x"], "y": npc["y"], "npc": npc["id"], "enemyIds": enemies, "flag": flag, "isBoss": True,
-                "postVictoryCutscene": cutscene, "message": message}
+        self.encounters_.append({"x": npc["x"], "y": npc["y"], "npc": npc["id"], "enemyIds": enemies, "flag": flag,
+                                 "isBoss": True, "postVictoryCutscene": cutscene, "message": message})
+
+    def column(self, x: int, y: int) -> None:
+        """A standing column of the temple, its foot on (x, y) (rule 9: a prop, never a one-cell wall)."""
+        self.deco([["tpillar_top"], ["tpillar_bottom"]], x, y - 1)
+
+    def ward_door(self, cells: list[tuple[int, int]], flag: str) -> None:
+        """A doorway ward (floor 2): the pack's curtain of light on each gate cell, gone (the bare threshold) once
+        `flag` is set (L4: off and on art; a patch on the flag)."""
+        for x, y in cells:
+            self.prop("ward_closed", x, y, block=False, behind_rows=0)
+        self.patch(f"{flag.lower()}_open", flag, cells, ground="-",
+                   objects=[{"type": "deco", "parts": self.art("ward_open"), "x": x, "y": y, "block": False,
+                             "behind_rows": 0} for x, y in cells])
 
 
 def chest(cid: str, item: str, label: str, x: int, y: int) -> dict:

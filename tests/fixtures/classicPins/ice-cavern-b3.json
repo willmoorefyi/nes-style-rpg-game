@@ -97,10 +97,10 @@
   },
   "patch:fir_d2_plinth": {
    "to": [
-    33,
+    35,
     3
    ],
-   "reason": "CS-L193: the plinth swaps to its empty art on EVIL_EYE_DEFEATED (new patch)"
+   "reason": "CS-L260 (tranche C): the Evil Eye met single file; the levistone's plinth now stands in a niche behind the eye's gate (33, 4), so its swap patch starts at the plinth's new cell"
   },
   "size": {
    "to": [
@@ -108,6 +108,13 @@
     50
    ],
    "reason": "the pockets (CS-L191) and the 3-row walls (CS-L190) grow the map downward; no row was added on top"
+  },
+  "patch:fir_d2_ward": {
+   "to": [
+    33,
+    2
+   ],
+   "reason": "CS-L260 (tranche C): new patch, the frozen stalks over the eye's gate melt on EVIL_EYE_DEFEATED"
   }
  }
 }

@@ -3,7 +3,7 @@
 # Concept: the Temple of Fiends as it stood before it fell, kept whole by the power that holds Chaos; the four fiends wait in it a second time, each on its own floor, and the deeper you go the less of the temple has collapsed.
 # Distinct: a cloister ring round an open garth whose west walk has fallen in, leaving two blind stubs; a chapter house outside the ring with twin stairs that land in two different arms of the cross.
 # Topology: floor 1 boss -> floor 2 (twin stairs: the south arm and the sealed east arm) -> floor 3 -> floor 4 -> floor 5 (two routes to the stair) -> the shrine of Chaos.
-# legend: W rock  F wall face  - temple stone  + red runner  % fallen masonry  ≈ flood water (deep)
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: past-temple-1
 name: Temple of the Past 1
 kits:
@@ -14,38 +14,27 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    hue: 25
-    sat: 0.55
-    shade: 1.45
+    from: clt_fiend_past_floor
   rubble:
-    from: ar_temple_rubble_cool
-    hue: 25
-    sat: 0.5
-    shade: 1.3
+    from: clt_fiend_past_floor
+  carpet:
+    from: clt_fiend_past_floor
+  floor:
+    from: clt_fiend_past_ground2
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.4
+    from: clt_fiend_past_ceiling
   in_wall_face:
-    from: temple_wall_face
-    hue: 25
-    sat: 0.7
-    shade: 1.35
-  water:
-    from: water
-    hue: 15
-    sat: 0.6
-    shade: 0.45
+    from: clt_fiend_past_face
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWFFFFFFFFFFFFFFWWWWWWWWWWWWW
   WWWWWWWWWWWWWFFFFFFFFFFFFFFWWWWWWWWWWWWW
-  WWWWWWWWWWWWW------++------WWWWWWWWWWWWW
-  WWWWWWWWWWWWW------++------WWWWWWWWWWWWW
-  WWWWWWWWWWWWW------++------WWWWWWWWWWWWW
-  WWWWWWWWWWWWW------++------WWWWWWWWWWWWW
-  WWWWWWWWWFWWW------++------WWWWFWWWWWWWW
-  WWWWWWWWWFWWW------++------WWWWFWWWWWWWW
+  WWWWWWWWWWWWW------__------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW------__------WWWWWWWWWWWWW
+  WWWWWWWWWWWWW-----W_WW-----WWWWWWWWWWWWW
+  WWWWWWWWWWWWW-----W_WW-----WWWWWWWWWWWWW
+  WWWWWWWWWFWWW-----W_FW-----WWWWFWWWWWWWW
+  WWWWWWWWWFWWW-----W_FW-----WWWWFWWWWWWWW
   WWWWWWWWW-WWWWWWWWW--WWWWWWWWWW-WWWWWWWW
   WWWFFFFFF-FFFFFFFFF--FFFFFFFFFF-FFFFFWWW
   WWWFFFFFF-FFFFFFFFF--FFFFFFFFFF-FFFFFWWW
@@ -100,35 +89,37 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [clfiend_stair_up_0_0, clfiend_stair_up_0_1]
+  - [clfiend_stair_up_1_0, clfiend_stair_up_1_1]
   x: 31
   y: 48
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [clfiend_stair_down_0_0, clfiend_stair_down_0_1]
+  - [clfiend_stair_down_1_0, clfiend_stair_down_1_1]
   x: 14
-  y: 4
-  walkable_rows: [0]
+  y: 3
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [clfiend_stair_down_0_0, clfiend_stair_down_0_1]
+  - [clfiend_stair_down_1_0, clfiend_stair_down_1_1]
   x: 24
-  y: 4
-  walkable_rows: [0]
+  y: 3
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
   - [brazier]
-  x: 16
+  x: 17
   y: 3
 - type: deco
   parts:
   - [brazier]
-  x: 23
+  x: 22
   y: 3
 - type: deco
   parts:
@@ -154,12 +145,14 @@ objects:
   - [fallen_l, fallen_r]
   x: 4
   y: 28
+  behind_rows: 0
 - type: deco
   parts:
   - [skulls]
   x: 4
   y: 20
   block: false
+  behind_rows: 0
 - type: deco
   parts:
   - [brazier]
@@ -180,25 +173,18 @@ objects:
   - [brazier]
   x: 24
   y: 50
-- type: deco
-  parts:
-  - [ar_ruin_column_rune_0_0]
-  - [ar_ruin_column_rune_1_0]
-  x: 17
-  y: 2
-  on_wall: true
 - type: deco
   parts:
   - [ar_sealed_coffin_0_0]
   - [ar_sealed_coffin_1_0]
-  x: 6
+  x: 7
   y: 30
   on_wall: true
 - type: deco
   parts:
   - [ar_cage_hanging_0_0]
   - [ar_cage_hanging_1_0]
-  x: 33
+  x: 32
   y: 30
   on_wall: true
 - type: deco
@@ -215,12 +201,6 @@ objects:
   on_wall: true
 - type: deco
   parts:
-  - [ar_cobweb_0_0]
-  x: 16
-  y: 16
-  on_wall: true
-- type: deco
-  parts:
   - [ar_fiend_brazier_0_0]
   x: 19
   y: 32
@@ -229,6 +209,7 @@ objects:
   - [ar_bone_pile_0_0]
   x: 26
   y: 13
+  behind_rows: 0
 npcs:
 - id: chest_cloister_west
   sprite: chest
@@ -305,10 +286,46 @@ encounters:
   - {id: dark_fighter, min: 1, max: 2}
   weight: 2
 battleBackgrounds: {default: fiend_hall}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: false
 exit: {map: overworld, entrance: temple}
+face_phase: band_top
+edge_blend: {kerb: true, soft: false, ground2: _, rubble: clt_fiend_past_rubble}
+inspect:
+- x: 22
+  y: 3
+  text: ['A plaque under the brazier is worn smooth, but two lines can still be read: "Two stairs, two houses." "What the west stair keeps shut,
+      the east stair opens to those who go down by it."']
+- x: 20
+  y: 11
+  text: ['Frost has crept out of the chapter house along the floor, and stops in a straight line at the door, as if it had been told to.']
+- x: 17
+  y: 3
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 4
+  y: 20
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 12
+  y: 44
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 12
+  y: 50
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 24
+  y: 44
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 24
+  y: 50
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 7
+  y: 31
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+- x: 32
+  y: 31
+  text: ['An iron cage, its door hanging open.', It is empty.]
+- x: 19
+  y: 32
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
 scriptedEncounters:
 - x: 19
   y: 5
@@ -318,11 +335,6 @@ scriptedEncounters:
   isBoss: true
   postVictoryCutscene: pst_lich_falls
   message: The high seat cracks in two as he stands. Two knights in black plate step out of the walls to flank him.
-inspect:
-- x: 23
-  y: 3
-  text: ['A plaque under the brazier is worn smooth, but two lines can still be read: "Two stairs, two houses." "What the west stair keeps shut,
-      the east stair opens to those who go down by it."']
 ambient:
 - {kind: flame, prop: wall_torch, x: 36, y: 10}
 - {kind: flame, prop: wall_torch, x: 3, y: 10}

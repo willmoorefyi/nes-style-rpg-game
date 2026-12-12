@@ -1,0 +1,649 @@
+# Classic pass D's prop packs: the user's ChatGPT renders; gen/cld_art_cut.py
+date: '2026-12-11'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/classic_pass/d/pack
+sheets:
+  cld-mirage-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: ring_dark
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 2
+      pair_of: ring_dark
+      piece: ring_lit
+    - box:
+      - 908
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: bronze_lamp
+    - box:
+      - 36
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 4
+      piece: console_off
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 5
+      pair_of: console_off
+      piece: console_on
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 6
+      piece: lectern
+    - box:
+      - 744
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 7
+      piece: sand_drift
+    - box:
+      - 980
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 8
+      piece: masonry_heap
+    file: cld-mirage-pairs-3e27494b1619.png
+    guide_px_per_native_px: 4.1667
+    job: cld-mirage-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 5fb7344bf17b031ec73a6fcf609bc972dae42e1df81bad8ace8d1230c4bbecd3
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - bronze_lamp
+    - console_off
+    - console_on
+    - lectern
+    - masonry_heap
+    - ring_dark
+    - ring_lit
+    - sand_drift
+  cld-mirage-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: stair_up
+    - box:
+      - 440
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 2
+      piece: stair_down
+    - box:
+      - 844
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: sky_statue
+    - box:
+      - 1064
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: banner
+    - box:
+      - 1284
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: pillar
+    - box:
+      - 36
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 6
+      piece: orrery
+    - box:
+      - 256
+      - 440
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: fallen_column
+    - box:
+      - 660
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: cracked_span
+    - box:
+      - 880
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 9
+      piece: sand_crate
+    - box:
+      - 1100
+      - 440
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 10
+      piece: windlass
+    file: cld-mirage-props-1a25a9bb31c6.png
+    guide_px_per_native_px: 3.8333
+    job: cld-mirage-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: ae253e797e3e27e3bbe7ca814a8df3b1e42d79a234ca112f8e8db3bcfddc8178
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - banner
+    - cracked_span
+    - fallen_column
+    - orrery
+    - pillar
+    - sand_crate
+    - sky_statue
+    - stair_down
+    - stair_up
+    - windlass
+  cld-shrine-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: crystal_dark
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      pair_of: crystal_dark
+      piece: crystal_lit
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: kelp_wall
+    - box:
+      - 744
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 4
+      piece: lectern
+    - box:
+      - 980
+      - 36
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 5
+      piece: map_table
+    - box:
+      - 36
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 6
+      piece: fallen_column
+    - box:
+      - 472
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 7
+      piece: sea_globe
+    - box:
+      - 708
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: barnacle_barrel
+    - box:
+      - 944
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 9
+      piece: copyist_desk
+    - box:
+      - 1180
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 10
+      piece: drowned_bones
+    file: cld-shrine-pairs-94c119f6e997.png
+    guide_px_per_native_px: 4.1667
+    job: cld-shrine-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - barnacle_barrel
+    - copyist_desk
+    - crystal_dark
+    - crystal_lit
+    - drowned_bones
+    - fallen_column
+    - kelp_wall
+    - lectern
+    - map_table
+    - sea_globe
+  cld-shrine-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: stair_up
+    - box:
+      - 440
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 2
+      piece: stair_down
+    - box:
+      - 844
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: coral_pillar
+    - box:
+      - 1064
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: broken_pillar
+    - box:
+      - 1284
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: drowned_shelf
+    - box:
+      - 36
+      - 440
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 6
+      piece: coral_throne
+    - box:
+      - 440
+      - 440
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: mermaid_statue
+    - box:
+      - 660
+      - 440
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 8
+      piece: font
+    - box:
+      - 1064
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 9
+      piece: shell_brazier
+    - box:
+      - 1284
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 10
+      piece: pearl_hoard
+    file: cld-shrine-props-772901cebcec.png
+    guide_px_per_native_px: 3.8333
+    job: cld-shrine-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - broken_pillar
+    - coral_pillar
+    - coral_throne
+    - drowned_shelf
+    - font
+    - mermaid_statue
+    - pearl_hoard
+    - shell_brazier
+    - stair_down
+    - stair_up
+  cld-waterfall-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: falls
+    - box:
+      - 440
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      piece: falls_thin
+    - box:
+      - 660
+      - 36
+      - 368
+      - 368
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 3
+      piece: footbridge
+    - box:
+      - 1064
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: automaton_statue
+    - box:
+      - 1284
+      - 36
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: dripstone
+    - box:
+      - 36
+      - 440
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 6
+      piece: fern_wall
+    - box:
+      - 256
+      - 440
+      - 184
+      - 368
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: brass_lamp
+    - box:
+      - 476
+      - 440
+      - 368
+      - 184
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 8
+      piece: workbench
+    - box:
+      - 880
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 9
+      piece: gear_heap
+    - box:
+      - 1100
+      - 440
+      - 184
+      - 184
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 10
+      piece: clay_jar
+    file: cld-waterfall-props-8c6f878c7fa1.png
+    guide_px_per_native_px: 3.8333
+    job: cld-waterfall-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - automaton_statue
+    - brass_lamp
+    - clay_jar
+    - dripstone
+    - falls
+    - falls_thin
+    - fern_wall
+    - footbridge
+    - gear_heap
+    - workbench
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

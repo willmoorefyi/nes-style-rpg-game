@@ -1,0 +1,184 @@
+note: 'Classic pass T0: the Sea Shrine''s matched texture set(s); gen/cs2_tex_cut.py --pack cl_shrine cuts them'
+sets:
+  cl-tex-sea-shrine:
+    date: '2026-12-11'
+    file: cl-tex-sea-shrine.png
+    layout:
+      cell: 48
+      edges:
+        foam: glint
+        kerb: true
+        soft: false
+      ground2_char: +
+      guide_px_per_native_px: 1.75
+      job: cl-tex-sea-shrine
+      maps: sea-shrine-b1 .. -b5
+      pack: cl-tex-sea-shrine
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: clt_sea_shrine_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: clt_sea_shrine_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: clt_sea_shrine_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: clt_sea_shrine_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: clt_sea_shrine_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: clt_sea_shrine_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: clt_sea_shrine_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: clt_sea_shrine_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: sea_shrine
+      render_size:
+      - 1536
+      - 1024
+      tex_pack: cl_shrine
+      water: clear aquamarine sea water standing in the drowned halls, pale caustic light lines on it, a few bubbles; no waves
+    sha256: 9c9e30cd0e0925df855f150fbe8436aeb9ed2acec2aa0421d77bb88e23ed4a47
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)

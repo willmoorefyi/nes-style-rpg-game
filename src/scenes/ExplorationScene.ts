@@ -30,6 +30,7 @@ import { applyPendingFacing, createFieldPlayer, leaderClassId, recordPlayer, typ
 import { ControlsHint } from '../ui/ControlsHint.js';
 import { FadeOverlay } from '../rendering/FadeOverlay.js';
 import { WhiteoutOverlay } from './exploration/whiteout/WhiteoutOverlay.js';
+import { WarpOverlay } from './exploration/warp/WarpOverlay.js';
 import { EndCard } from './exploration/EndCard.js';
 import { BattleFlashEffect } from './exploration/BattleFlashEffect.js';
 import { FieldSites } from './exploration/FieldSites.js';
@@ -93,6 +94,7 @@ export class ExplorationScene implements Scene {
   private battleFlash = new BattleFlashEffect(this.container);
   private fadeOverlay: FadeOverlay;
   private whiteout = new WhiteoutOverlay();
+  private warp = new WarpOverlay(() => this.heroOnScreen());   // T0, CS-L205: a teleport pad's shimmer
   private endCard = new EndCard();
   private readonly music: FieldMusic;   // pass CG-5
   private fieldTransition: FieldTransition;
@@ -145,7 +147,7 @@ export class ExplorationScene implements Scene {
     this.controlsHint = new ControlsHint();
     this.container.addChild(this.controlsHint.container);
     this.fadeOverlay = new FadeOverlay();
-    this.container.addChild(this.fadeOverlay.overlay, this.whiteout.view);   // CS-L184: Hrimfell's snow drifts
+    this.container.addChild(this.fadeOverlay.overlay, this.whiteout.view, this.warp.view);   // CS-L184, CS-L205
     this.container.addChild(this.endCard.container);
     // Dialog must be ABOVE fade overlay so cutscene dialog is visible on black screen
     this.container.addChild(dialogBox);
@@ -156,7 +158,7 @@ export class ExplorationScene implements Scene {
       world: this.worldContainer, fade: this.fadeOverlay, walkingMode: this.walkingMode, encounters: this.encounterSystem,
       player: () => this.player, mapData: () => this.currentMapData, loadMap: (id) => this.loadMap(id),
       setPaused: (p) => { this.paused = p; }, redraw: () => this.redraw(),
-      viewReady: () => (this.tilemap as { ready?(): Promise<void> } | null)?.ready?.() ?? Promise.resolve(), whiteout: this.whiteout,
+      viewReady: () => (this.tilemap as { ready?(): Promise<void> } | null)?.ready?.() ?? Promise.resolve(), whiteout: this.whiteout, warp: this.warp,
     });
     this.encounterSystem.setOnEncounter((enemies) => this.battleTrigger.triggerBattle(enemies, undefined, this.battleBackground(),
       undefined, undefined, { random: true }));   // pass CG-4: a random battle may open with an ambush
@@ -360,6 +362,13 @@ export class ExplorationScene implements Scene {
     if (this.player) this.rooms.update({ x: this.player.gridX, y: this.player.gridY }, [], this.npcs);   // a load inside a room
     this.camera.update();
     this.tilemap?.render();
+  }
+
+  /** T0 (CS-L205): the hero's feet on screen, where a pad's warp light stands (the screen centre without a hero). */
+  private heroOnScreen(): { x: number; y: number } {
+    const s = this.player?.animation.sprite;
+    const p = s ? this.container.toLocal(s.getGlobalPosition()) : { x: 960, y: 540 };
+    return s ? { x: Math.round(p.x + s.width / 2), y: Math.round(p.y + s.height) } : p;
   }
 
   /** Loading, changing maps or in a cutscene: no walking, talking, menu or monsters (S1, S2). */

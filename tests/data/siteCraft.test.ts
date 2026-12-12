@@ -17,15 +17,16 @@ import { CollisionMap } from '../../src/rendering/CollisionMap.js';
 import { WalkingMode } from '../../src/entities/WalkingMode.js';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 import { BUILT_MAP_IDS, compiled, sourceRaw } from '../helpers/sitesRepo.js';
+import { sitePlaces, siteProps } from '../helpers/siteRegistry.js';
 
 type Obj = { type?: string; x: number; y: number; parts?: (string | null)[][]; behind_rows?: number; above_rows?: number; on_wall?: boolean };
 type Patch = { id: string; flag: string; cells: [number, number][]; ground?: string; objects?: Obj[] };
 type Edges = { ground2: string; kerb?: boolean; soft?: boolean; foam?: string };
 type Src = { ground: string; objects?: Obj[]; patches?: Patch[]; face_phase?: string; edge_blend?: Edges };
-const PROPS = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_props.json', 'utf-8')) as
-  { kinds: Record<string, { parts: string[] }>; poses: Record<string, 'lying' | 'floor' | 'standing'> };
-const EDGES = Object.values((JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_places.json', 'utf-8')) as
-  { types: Record<string, { edges: Edges }> }).types).map((t) => t.edges);
+const PROPS = siteProps<
+  { kinds: Record<string, { parts: string[] }>; poses: Record<string, 'lying' | 'floor' | 'standing'> }>();
+const EDGES = Object.values(sitePlaces<
+  { types: Record<string, { edges: Edges }> }>().types).map((t) => t.edges);
 const SHEET = JSON.parse(readFileSync('assets-src/gen/approved/town/cs2_sites.json', 'utf-8')) as
   { pieces: Record<string, { at: [number, number]; cells: [number, number] }> };
 const IDS = [...BUILT_MAP_IDS].sort();       // the sites' maps and the converted classic dungeons' (CS-L196)

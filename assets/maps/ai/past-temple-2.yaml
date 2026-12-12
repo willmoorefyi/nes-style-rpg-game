@@ -13,6 +13,7 @@ art:
   above: [null, assets/maps/ai/past-temple-2/above_0_1.png, null, null, null, null, null, null, null, null, null, null]
   roofs: {queen_hall: assets/maps/ai/past-temple-2/roof_queen_hall.png, cross_east: assets/maps/ai/past-temple-2/roof_cross_east.png}
   doors: {door_open: assets/maps/ai/past-temple-2/door_open.png, door_plain: assets/maps/ai/past-temple-2/door_plain.png}
+  patches: {pst_ward_hub_open: assets/maps/ai/past-temple-2/patch_pst_ward_hub_open.png, pst_ward_west_open: assets/maps/ai/past-temple-2/patch_pst_ward_west_open.png}
 entrances:
   arrival: [16, 36]
   east: [39, 17]
@@ -20,11 +21,11 @@ entrances:
   boss: [21, 10]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1,
-  1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1,
-  8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8,
+  8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -42,7 +43,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1,
@@ -116,12 +117,12 @@ transitions:
 - {x: 39, y: 16, targetMap: past-temple-1, targetEntrance: down_east}
 - {x: 40, y: 16, targetMap: past-temple-1, targetEntrance: down_east}
 - x: 21
-  y: 3
+  y: 4
   targetMap: past-temple-3
   targetEntrance: arrival
   requiredFlags: [PAST_ASHEN_DEFEATED]
 - x: 22
-  y: 3
+  y: 4
   targetMap: past-temple-3
   targetEntrance: arrival
   requiredFlags: [PAST_ASHEN_DEFEATED]
@@ -174,6 +175,52 @@ keyItemGates:
   requiredFlags: [PST_WARD_WEST]
   permanent: false
   message: A ward of pale light fills the north arm's door. Heat beats against it from the far side.
+inspect:
+- x: 20
+  y: 39
+  text: ['Bones are stacked in the ossuary below, skull on skull, every one turned to face the stair up.']
+- x: 17
+  y: 17
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 26
+  y: 17
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 17
+  y: 26
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 26
+  y: 26
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 19
+  y: 4
+  text: ['A statue of a fiend, horned and winged, crouched on its block.', 'The stone is cold, and its eyes are set to watch the door.']
+- x: 24
+  y: 4
+  text: ['A statue of a fiend, horned and winged, crouched on its block.', 'The stone is cold, and its eyes are set to watch the door.']
+- x: 11
+  y: 47
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 17
+  y: 47
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 26
+  y: 47
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 32
+  y: 47
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 18
+  y: 17
+  text: &id001 ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+- x: 16
+  y: 38
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 23
+  y: 9
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 19
+  y: 17
+  text: *id001
 exit: {map: overworld, entrance: temple}
 ambient:
 - kind: flame
@@ -192,21 +239,6 @@ ambient:
       '............1......1.1.', '...1........1.........1', '............1.........1', '.............1.........', ..1.......1............, '.....................1.', .311......1.......1.31.]
     tongue: true
 - kind: flame
-  x: 19
-  y: 28
-  ox: 19
-  oy: 11
-  style: fire
-  glow: 40
-  foot: 28
-  mask:
-    dx: -12
-    dy: -10
-    rows: ['.................1......', '................11......', '................11......', '................11......', '................111.....', '...............11111....', '.............1111111....',
-      '.............111131111..', '.............111131111..', '.............111131111..', '.............113331111..', '...........1.113333111..', 3333333....111333331111., 33.........111333333111., 3.........11133333333111,
-      3.........11133333333311, '..........11333333333311', '..........11333333333311', 1.........11333333333311, '........................', 1...........31111.......]
-    tongue: true
-- kind: flame
   x: 16
   y: 38
   ox: 23
@@ -222,12 +254,12 @@ ambient:
     tongue: true
 - kind: flame
   x: 23
-  y: 7
+  y: 9
   ox: 23
   oy: 10
   style: purple
   glow: 34
-  foot: 7
+  foot: 9
   mask:
     dx: -8
     dy: -7
@@ -255,3 +287,16 @@ rooms:
     y: 25
     doorArt: {closed: door_plain, open: door_open}
   roof: [30, 15, 41, 26]
+patches:
+- id: pst_ward_hub_open
+  flag: PST_WARD_HUB
+  cells:
+  - [16, 21]
+  - [16, 22]
+  terrain: 8
+- id: pst_ward_west_open
+  flag: PST_WARD_WEST
+  cells:
+  - [21, 15]
+  - [22, 15]
+  terrain: 8

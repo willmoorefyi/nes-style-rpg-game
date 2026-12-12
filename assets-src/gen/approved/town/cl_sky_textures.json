@@ -1,0 +1,193 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_sky_tech_rubble_a_0_0",
+   "clt_sky_tech_rubble_b_0_0",
+   "clt_sky_tech_rubble_c_0_0",
+   "clt_sky_tech_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_sky_tech_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_sky_tech_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_sky_tech_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_sky_tech_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "clt_sky_tech_water": [
+   768,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: the Sky Castle's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) sky_tech; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-sky-tech-fix1": {
+   "checks": {
+    "ceiling0_face0": 0.172,
+    "ceiling191_face0": 0.201,
+    "courses_corr": 0.992,
+    "face7_face56": 1.763,
+    "face_ceiling_shared": 11,
+    "floor_ground2_dluma": 68.77
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-sky-tech-fix1.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 0.43,
+     "band_y": 12.51,
+     "colours": 16,
+     "despeckled": 180,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.215,
+     "seam_y": 0.183
+    },
+    "face": {
+     "band_x": 3.66,
+     "colours": 16,
+     "despeckled": 39,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.92
+    },
+    "floor": {
+     "band_x": 8.76,
+     "band_y": 0.83,
+     "colours": 16,
+     "despeckled": 133,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.627,
+      "overlap": 24
+     },
+     "seam_x": 0.642,
+     "seam_y": 0.752
+    },
+    "ground2": {
+     "band_x": 2.08,
+     "band_y": 6.58,
+     "colours": 13,
+     "despeckled": 129,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.272,
+     "seam_y": 0.271
+    },
+    "rubble_a": {
+     "despeckled": 1,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 2,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 10.7,
+     "band_y": 11.04,
+     "colours": 5,
+     "despeckled": 94,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_y": {
+      "before": 1.653,
+      "overlap": 24
+     },
+     "seam_x": 0.926,
+     "seam_y": 0.831
+    }
+   },
+   "place": "sky_tech",
+   "scale": 1.0,
+   "sha256": "462be56e2dae5cd1ffbf614ed3b2fbb2b74eec7f54de43d21c3a2a376b49a949",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_sky_textures",
+ "source": "gen/user_art/clskytex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

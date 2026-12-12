@@ -24,16 +24,16 @@ describe('FX-E hints', () => {
 
   it('P3-05: a plaque on past-temple-1 by the east stair names the two stairs', () => {
     const map = load('past-temple-1');
-    const cell = map.inspect?.find((c) => c.x === 23 && c.y === 3);
+    const cell = map.inspect?.find((c) => c.x === 22 && c.y === 3);   // classic pass E: the brazier two cells from the stair, as the west one
     expect(flat(cell?.text)).toMatch(/Two stairs, two houses/);
     const east = map.transitions.find((t) => t.targetEntrance === 'east');
-    expect(east && Math.abs(east.x - 23) + Math.abs(east.y - 3)).toBeLessThanOrEqual(2);
+    expect(east && Math.abs(east.x - 22) + Math.abs(east.y - 3)).toBeLessThanOrEqual(3);
   });
 
   it('sky castle 2F: glyphs at both start islands speak of the belts without naming a route', () => {
     const map = load('sky-castle-2f');
     const cells = (map.inspect ?? []).map((c) => [c.x, c.y]);
-    expect(cells).toEqual([[10, 25], [34, 25]]);
+    expect(cells).toEqual(expect.arrayContaining([[10, 25], [34, 25]]));   // classic pass E: the pads' mooring posts and the braziers answer too
     expect(flat(map.inspect)).toMatch(/one way/);
   });
 

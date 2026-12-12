@@ -1,0 +1,154 @@
+{
+ "kit": "town",
+ "sheet": "warren_props",
+ "backend": "user",
+ "tool": "assets-src/gen/classic_c_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/classic_c/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "warren_dead_perch_0_0",
+   "warren_egg_shards_0_0",
+   "warren_roost_bones_0_0",
+   "warren_roost_bones_0_1",
+   "warren_scale_drift_0_0",
+   "warren_stair_up_0_0",
+   "warren_stair_up_0_1",
+   "warren_ward_stone_0_0",
+   "warren_wyvern_nest_0_0",
+   "warren_wyvern_nest_0_1",
+   "",
+   ""
+  ],
+  [
+   "warren_dead_perch_1_0",
+   "",
+   "",
+   "",
+   "",
+   "warren_stair_up_1_0",
+   "warren_stair_up_1_1",
+   "warren_ward_stone_1_0",
+   "warren_wyvern_nest_1_0",
+   "warren_wyvern_nest_1_1",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "dead_perch": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-warren-props",
+   "box": 4,
+   "sha256": "e530665cf872eb030566ec63a7289ed29b1301661214e7c7346aca0c5a0e672c",
+   "kind": "standing",
+   "method": "majority x4.167; 12 fringe px cleared"
+  },
+  "egg_shards": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-warren-props",
+   "box": 6,
+   "sha256": "e530665cf872eb030566ec63a7289ed29b1301661214e7c7346aca0c5a0e672c",
+   "kind": "lying",
+   "method": "majority x4.167; 11 fringe px cleared"
+  },
+  "roost_bones": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-c-warren-props",
+   "box": 7,
+   "sha256": "e530665cf872eb030566ec63a7289ed29b1301661214e7c7346aca0c5a0e672c",
+   "kind": "lying",
+   "method": "majority x4.167; 31 fringe px cleared"
+  },
+  "scale_drift": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-c-warren-props",
+   "box": 5,
+   "sha256": "e530665cf872eb030566ec63a7289ed29b1301661214e7c7346aca0c5a0e672c",
+   "kind": "lying",
+   "method": "majority x4.167; 4 fringe px cleared"
+  },
+  "stair_up": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-warren-props",
+   "box": 1,
+   "sha256": "e530665cf872eb030566ec63a7289ed29b1301661214e7c7346aca0c5a0e672c",
+   "kind": "wall",
+   "method": "majority x4.167; 15 fringe px cleared"
+  },
+  "ward_stone": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-c-warren-props",
+   "box": 3,
+   "sha256": "e530665cf872eb030566ec63a7289ed29b1301661214e7c7346aca0c5a0e672c",
+   "kind": "standing",
+   "method": "majority x4.167; 5 fringe px cleared"
+  },
+  "wyvern_nest": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-c-warren-props",
+   "box": 2,
+   "sha256": "e530665cf872eb030566ec63a7289ed29b1301661214e7c7346aca0c5a0e672c",
+   "kind": "lying",
+   "method": "majority x4.167; 32 fringe px cleared"
+  }
+ },
+ "note": "Classic pass tranche C, warren: 7 pieces, every one from the user's ChatGPT renders (self-approved, CS-L268)"
+}

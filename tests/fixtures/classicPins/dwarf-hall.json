@@ -1,0 +1,126 @@
+{
+ "map": "dwarf-hall",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   38,
+   42
+  ],
+  "exit:overworld/ert_dwarf": true,
+  "gate:38,17": true,
+  "gate:38,18": true,
+  "npc:chest_ert_o_hall_1": [
+   42,
+   14
+  ],
+  "npc:chest_ert_o_hall_10": [
+   39,
+   14
+  ],
+  "npc:chest_ert_o_hall_2": [
+   42,
+   15
+  ],
+  "npc:chest_ert_o_hall_3": [
+   42,
+   16
+  ],
+  "npc:chest_ert_o_hall_4": [
+   42,
+   17
+  ],
+  "npc:chest_ert_o_hall_5": [
+   42,
+   18
+  ],
+  "npc:chest_ert_o_hall_6": [
+   42,
+   19
+  ],
+  "npc:chest_ert_o_hall_7": [
+   42,
+   20
+  ],
+  "npc:chest_ert_o_hall_8": [
+   42,
+   21
+  ],
+  "npc:chest_ert_o_hall_9": [
+   39,
+   21
+  ],
+  "npc:chest_ert_o_hall_dragon_sword": [
+   40,
+   14
+  ],
+  "npc:dwarf-item-keeper": [
+   33,
+   6
+  ],
+  "npc:ert_dwarf_bellows": [
+   4,
+   8
+  ],
+  "npc:ert_dwarf_canal_hint": [
+   12,
+   18
+  ],
+  "npc:ert_dwarf_child": [
+   15,
+   23
+  ],
+  "npc:ert_dwarf_cook": [
+   31,
+   24
+  ],
+  "npc:ert_dwarf_elder": [
+   5,
+   16
+  ],
+  "npc:ert_dwarf_lookout": [
+   35,
+   16
+  ],
+  "npc:ert_dwarf_melmond_hint": [
+   27,
+   22
+  ],
+  "npc:ert_dwarf_miner_a": [
+   8,
+   20
+  ],
+  "npc:ert_dwarf_miner_b": [
+   25,
+   18
+  ],
+  "npc:ert_dwarf_scribe": [
+   16,
+   7
+  ],
+  "npc:ert_dwarf_sentry": [
+   22,
+   26
+  ],
+  "npc:ert_nerrick": [
+   21,
+   7
+  ],
+  "npc:ert_smyth": [
+   7,
+   6
+  ],
+  "room:strongroom": [
+   [
+    39,
+    14,
+    42,
+    21
+   ]
+  ],
+  "size": [
+   44,
+   44
+  ]
+ },
+ "moved": {}
+}

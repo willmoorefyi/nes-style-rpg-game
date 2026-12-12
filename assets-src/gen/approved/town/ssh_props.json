@@ -1,0 +1,425 @@
+{
+ "kit": "town",
+ "sheet": "ssh_props",
+ "backend": "user",
+ "tool": "assets-src/gen/cld_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/classic_d/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "ssh_barnacle_barrel_0_0",
+   "ssh_broken_pillar_0_0",
+   "ssh_copyist_desk_0_0",
+   "ssh_coral_pillar_0_0",
+   "ssh_coral_throne_0_0",
+   "ssh_coral_throne_0_1",
+   "ssh_crystal_dark_0_0",
+   "ssh_crystal_lit_0_0",
+   "ssh_drowned_bones_0_0",
+   "ssh_drowned_shelf_0_0",
+   "ssh_fallen_column_0_0",
+   "ssh_fallen_column_0_1"
+  ],
+  [
+   "",
+   "ssh_broken_pillar_1_0",
+   "",
+   "ssh_coral_pillar_1_0",
+   "ssh_coral_throne_1_0",
+   "ssh_coral_throne_1_1",
+   "ssh_crystal_dark_1_0",
+   "ssh_crystal_lit_1_0",
+   "",
+   "ssh_drowned_shelf_1_0",
+   "",
+   ""
+  ],
+  [
+   "ssh_font_0_0",
+   "ssh_font_0_1",
+   "ssh_kelp_wall_0_0",
+   "ssh_lectern_0_0",
+   "ssh_map_table_0_0",
+   "ssh_map_table_0_1",
+   "ssh_mermaid_statue_0_0",
+   "ssh_pearl_hoard_0_0",
+   "ssh_sea_globe_0_0",
+   "ssh_shell_brazier_0_0",
+   "ssh_stair_down_0_0",
+   "ssh_stair_down_0_1"
+  ],
+  [
+   "",
+   "",
+   "ssh_kelp_wall_1_0",
+   "",
+   "",
+   "",
+   "ssh_mermaid_statue_1_0",
+   "",
+   "",
+   "",
+   "ssh_stair_down_1_0",
+   "ssh_stair_down_1_1"
+  ],
+  [
+   "ssh_stair_up_0_0",
+   "ssh_stair_up_0_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "ssh_stair_up_1_0",
+   "ssh_stair_up_1_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "barnacle_barrel": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 8,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "standing",
+   "method": "majority x4.167; 6 fringe px cleared"
+  },
+  "broken_pillar": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 4,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "standing",
+   "method": "majority x3.833; 23 fringe px cleared"
+  },
+  "copyist_desk": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 9,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "standing",
+   "method": "majority x4.167; 16 fringe px cleared"
+  },
+  "coral_pillar": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 3,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "standing",
+   "method": "majority x3.833; 37 fringe px cleared"
+  },
+  "coral_throne": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 6,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "standing",
+   "method": "majority x3.833; 179 fringe px cleared"
+  },
+  "crystal_dark": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 1,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "wall",
+   "method": "majority x4.167; 6 fringe px cleared"
+  },
+  "crystal_lit": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 2,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "wall",
+   "method": "majority x4.167; 7 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "crystal_dark",
+   "changed": 0.4331,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "drowned_bones": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 10,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "lying",
+   "method": "majority x4.167; 75 fringe px cleared"
+  },
+  "drowned_shelf": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 5,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "standing",
+   "method": "majority x3.833; 51 fringe px cleared"
+  },
+  "fallen_column": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 6,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "lying",
+   "method": "majority x4.167; 89 fringe px cleared"
+  },
+  "font": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 8,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "lying",
+   "method": "majority x3.833; 42 fringe px cleared"
+  },
+  "kelp_wall": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 3,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "wall",
+   "method": "majority x4.167; 48 fringe px cleared"
+  },
+  "lectern": {
+   "at": [
+    3,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 4,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "standing",
+   "method": "majority x4.167; 9 fringe px cleared"
+  },
+  "map_table": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 5,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "lying",
+   "method": "majority x4.167; 15 fringe px cleared"
+  },
+  "mermaid_statue": {
+   "at": [
+    6,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 7,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "standing",
+   "method": "majority x3.833; 22 fringe px cleared"
+  },
+  "pearl_hoard": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 10,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "lying",
+   "method": "majority x3.833; 18 fringe px cleared"
+  },
+  "sea_globe": {
+   "at": [
+    8,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-shrine-pairs",
+   "box": 7,
+   "sha256": "27f594abc14b9973a1182cb56cfd6b1b497f14311b7df26cc875020ca8e644da",
+   "kind": "standing",
+   "method": "majority x4.167; 17 fringe px cleared"
+  },
+  "shell_brazier": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 9,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "standing",
+   "method": "majority x3.833; 15 fringe px cleared"
+  },
+  "stair_down": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 2,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "floor",
+   "method": "majority x3.833"
+  },
+  "stair_up": {
+   "at": [
+    0,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-shrine-props",
+   "box": 1,
+   "sha256": "4137c42ccb6dcf6bda10b9537c6c2290bb1060b5b6acaf47458d47e55fc7f91a",
+   "kind": "wall",
+   "method": "majority x3.833"
+  }
+ },
+ "note": "the Sea Shrine's prop pack (classic pass D): 20 pieces, every one from the user's ChatGPT renders (self-approved, CS-L294)"
+}

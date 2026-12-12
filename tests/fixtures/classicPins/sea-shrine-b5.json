@@ -1,0 +1,84 @@
+{
+ "map": "sea-shrine-b5",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:wat_d_sovereign": [
+   15,
+   7
+  ],
+  "entrance:arrival": [
+   15,
+   49
+  ],
+  "entrance:arrival_west": [
+   3,
+   52
+  ],
+  "entrance:boss": [
+   15,
+   9
+  ],
+  "exit:sea-shrine-b4/down": true,
+  "exit:sea-shrine-b4/down_west": true,
+  "npc:chest_wat_d_b5_cistern": [
+   18,
+   39
+  ],
+  "npc:chest_wat_d_b5_corridor": [
+   28,
+   53
+  ],
+  "npc:chest_wat_d_b5_niche_e_opal": [
+   28,
+   27
+  ],
+  "npc:chest_wat_d_b5_niche_w": [
+   4,
+   8
+  ],
+  "npc:chest_wat_d_b5_seawalk": [
+   43,
+   30
+  ],
+  "npc:wat_d_sovereign": [
+   15,
+   7
+  ],
+  "room:south_vestibule": [
+   [
+    13,
+    49,
+    18,
+    51
+   ]
+  ],
+  "room:west_vestibule": [
+   [
+    2,
+    52,
+    7,
+    55
+   ]
+  ],
+  "size": [
+   48,
+   58
+  ]
+ },
+ "moved": {
+  "patch:ssh_crystal_lit": {
+   "to": [
+    19,
+    2
+   ],
+   "reason": "CS-L289: new, the water crystal's socket lit once the shrine is cleared (its OFF / ON pair)"
+  },
+  "npc:chest_wat_d_b5_niche_w": {
+   "to": [
+    7,
+    10
+   ],
+   "reason": "CS-L288: the king now bars the only way into the throne room (single file, rule 37), and a chest behind a standing boss cannot be talked to from an entrance (map_checks); the Diamond Shield stands at the head of the court's west gallery instead (the throne room keeps the throne, the crystal's socket and the pearls)"
+  }
+ }
+}

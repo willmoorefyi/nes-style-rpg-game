@@ -3,7 +3,7 @@
 # Concept: a volcano hollowed by a sun cult that wanted to bottle the fire; its last priestess walked into the flame and the mountain has been hers since, ash falling like snow in the court where she waits.
 # Distinct: a caldera rim you walk all the way round, its crater a sheer pit of rock; two lava galleries that cross one under the other, the upper one's far stair dropping into a sealed forge the lower one never reaches; on B4 a choice between a short wade across open lava and a dry corridor that doubles back round the field; lava streams that cross the upper gallery from wall to wall, each passable dry only at one ford of bare stone.
 # Topology: B1 -> B2 (twin stairs: east to the arrival, west to the west landing) -> B3 (B2's east stair to the north gallery; its west stair to a dead-end forge) -> B4 (two routes, the short one over lava) -> B5 boss.
-# legend: W rock top  F rock face  - basalt  % lava (hazard, 1 HP a step)  + ash
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: gurgu-b3
 name: Gurgu Volcano B3
 kits:
@@ -14,23 +14,19 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_cave
-    sat: 0.6
-    shade: 0.55
+    from: clt_volcano_floor
   rubble:
-    from: ar_lava
+    from: clt_volcano_floor
   carpet:
-    from: ar_temple_floor_cool
-    sat: 0.12
-    shade: 1.15
-  in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 1.3
-    shade: 0.8
+    from: clt_volcano_floor
+  floor:
+    from: clt_volcano_water
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.32
+    from: clt_volcano_ceiling
+  in_wall_face:
+    from: clt_volcano_face
+  water:
+    from: clt_volcano_water
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWW
@@ -41,41 +37,41 @@ ground: |
   WWWWWWWWWWWWW-WWWWW------WWWW-WWWWWWWWWWWW
   WWWWWWWWWWWWF-FFFFF------FFFF-FFFFFWWWWWWW
   WWWWWWWWWWWWF-FFFFF------FFFF-FFFFFWWWWWWW
-  WWWWWWWWWWWW-----------------------FFFFFWW
-  WWFFFFFFWWWW%%%%-------------------FFFFFWW
-  WWFFFFFFWWWW%%%%------------------------WW
-  WW------WWWW%%%%-------------------WWWWWWW
-  WW------WWWW%%%%-------------------WWWWWWW
-  WW------WWWW%%%%-------------------WWWWWWW
-  WW------WWWW-----------------------WWWWWWW
+  WWWWWWWWWWWW%-%--------------------FFFFFWW
+  WWFFFFFFWWWW____%------------------FFFFFWW
+  WWFFFFFFWWWW_____%----------------------WW
+  WW------WWWW____-------------------WWWWWWW
+  WW------WWWW%___%------------------WWWWWWW
+  WW------WWWW%___%------------------WWWWWWW
+  WW------WWWW-%-%-------------------WWWWWWW
   WW------WWWWWWWWWWWWWWWWWWWWWWW---WWWWWWWW
   WW------WWFFFFFFFFFFFFFFFFFFFFF---FWWWWWWW
   WW------WWFFFFFFFFFFFFFFFFFFFFF---FWWWWWWW
-  WW------WW-------------------------WWWWWWW
-  WW------WW--------------%%%%%%-----FFFFFWW
-  WW------WW--------------%%%%%%-----FFFFFWW
-  WW-WWWWWWW--------------%%%%%%----------WW
-  WW-WWWWWWW--------------%%%%%%-----WWWWWWW
-  WW-WWWWWWW--------------%%%%%%-----WWWWWWW
-  WW-WWWWWWW--------------%%%%%%-----WWWWWWW
-  WWWWWWWWWW-------------------------WWWWWWW
+  WW------WW---------------%-%-------WWWWWWW
+  WW------WW--------------%_%____%---FFFFFWW
+  WW------WW-------------%_______%---FFFFFWW
+  WW-WWWWWWW------------%________---------WW
+  WW-WWWWWWW------------%________%---WWWWWWW
+  WW-WWWWWWW------------%______-%----WWWWWWW
+  WW-WWWWWWW--------------____%%-----WWWWWWW
+  WWWWWWWWWW--------------%--%-------WWWWWWW
   WWWWWWWWWW---WWWWWWWWW-WWWWWWWWWWWWWWWWWWW
   WWWWWWWWWW---FFFFFFFFF-FFFFFFFFFFFFWWWWWWW
-  WWWWWWWWWW---FFFFFFFFFFFFFFFFFFFFFFWWWWWWW
-  WWWWWWWWWW-------------------------WWWWWWW
-  WWWWWFFFFF-----%%%%%%--------------WWWWWWW
-  WWWWWFFFFF-----%%%%%%--------------FFFFFWW
-  WWWWW----------%%%%%%--------------FFFFFWW
-  WWWWWWWWWW-----%%%%%%-------------------WW
-  WWWWWWWWWW-----%%%%%%--------------WWWWWWW
-  WWWWWWWWWW-----%%%%%%--------------WWWWWWW
-  WWWWWWWWWW-------------------------WWWWWWW
-  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW--WWWWWWWWW
-  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW--WWWWWWWWW
-  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW--WWWWWWWWW
-  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW--WWWWWWWWW
-  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW--WWWWWWWWW
-  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW--WWWWWWWWW
+  WWWWWWWWWW---FFFFFFFFFWFFFFFFFFFFFFWWWWWWW
+  WWWWWWWWWW-----%--%---F------------WWWWWWW
+  WWWWWFFFFF-----__%__%-F------------WWWWWWW
+  WWWWWFFFFF---%______-%%------------FFFFFWW
+  WWWWW--------%________-------------FFFFFWW
+  WWWWWWWWWW---%________%-----------------WW
+  WWWWWWWWWW---%________%------------WWWWWWW
+  WWWWWWWWWW----%_%-___----------WW--WWWWWWW
+  WWWWWWWWWW--------%-%----------FF--WWWWWWW
+  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWFF-WWWWWWWW
+  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW---WWWWWWWW
+  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW---WWWWWWWW
+  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWW---WWWWWWWW
+  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWWWWWWWW-WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 entrances:
@@ -85,70 +81,90 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [gurgu_stair_up_0_0, gurgu_stair_up_0_1]
+  - [gurgu_stair_up_1_0, gurgu_stair_up_1_1]
   x: 21
   y: 2
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [gurgu_stair_up_0_0, gurgu_stair_up_0_1]
+  - [gurgu_stair_up_1_0, gurgu_stair_up_1_1]
   x: 3
   y: 10
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [gurgu_stair_down_0_0, gurgu_stair_down_0_1]
+  - [gurgu_stair_down_1_0, gurgu_stair_down_1_1]
   x: 31
-  y: 42
-  walkable_rows: [0]
+  y: 39
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
-  - [fireplace_0_0, fireplace_0_1]
-  - [fireplace_1_0, fireplace_1_1]
+  - [gurgu_forge_hearth_0_0, gurgu_forge_hearth_0_1]
+  - [gurgu_forge_hearth_1_0, gurgu_forge_hearth_1_1]
   x: 5
   y: 10
   on_wall: true
 - type: deco
   parts:
-  - [weapon_rack]
+  - [gurgu_tool_rack_0_0]
+  - [gurgu_tool_rack_1_0]
   x: 2
-  y: 11
+  y: 10
   on_wall: true
 - type: deco
   parts:
-  - [armor_stand]
+  - [gurgu_ingots_0_0]
   x: 7
   y: 13
+  behind_rows: 0
 - type: deco
   parts:
-  - [altar_l, altar_r]
+  - [gurgu_anvil_0_0]
   x: 4
   y: 17
 - type: deco
   parts:
-  - [brazier]
-  x: 17
-  y: 9
+  - [gurgu_quench_trough_0_0, gurgu_quench_trough_0_1]
+  x: 5
+  y: 17
+  behind_rows: 0
 - type: deco
   parts:
-  - [brazier]
-  x: 12
-  y: 30
+  - [ar_brazier_tall_0_0]
+  - [ar_brazier_tall_1_0]
+  x: 19
+  y: 8
+  above_rows: 1
+- type: deco
+  parts:
+  - [ar_brazier_tall_0_0]
+  - [ar_brazier_tall_1_0]
+  x: 16
+  y: 29
+  on_wall: true
+- type: deco
+  parts:
+  - [gurgu_priestess_statue_0_0]
+  - [gurgu_priestess_statue_1_0]
+  x: 33
+  y: 18
 - type: deco
   parts:
   - [ar_magma_mound_0_0, ar_magma_mound_0_1]
   x: 15
   y: 25
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_fire_idol_0_0]
   - [ar_fire_idol_1_0]
-  x: 25
+  x: 26
   y: 8
   on_wall: true
 - type: deco
@@ -168,13 +184,13 @@ objects:
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 12
+  x: 16
   y: 8
   on_wall: true
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 34
+  x: 25
   y: 18
   on_wall: true
 - type: deco
@@ -182,6 +198,7 @@ objects:
   - [ar_lava_vent_0_0]
   x: 3
   y: 20
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_barrels_0_0]
@@ -192,6 +209,7 @@ objects:
   - [ar_bone_pile_0_0]
   x: 22
   y: 24
+  behind_rows: 0
 npcs:
 - id: chest_forge_anvil
   sprite: chest
@@ -268,8 +286,8 @@ transitions:
 - {x: 22, y: 3, targetMap: gurgu-b2, targetEntrance: down}
 - {x: 3, y: 11, targetMap: gurgu-b2, targetEntrance: forge}
 - {x: 4, y: 11, targetMap: gurgu-b2, targetEntrance: forge}
-- {x: 31, y: 42, targetMap: gurgu-b4, targetEntrance: arrival}
-- {x: 32, y: 42, targetMap: gurgu-b4, targetEntrance: arrival}
+- {x: 31, y: 40, targetMap: gurgu-b4, targetEntrance: arrival}
+- {x: 32, y: 40, targetMap: gurgu-b4, targetEntrance: arrival}
 encounterChance: 8
 encounters:
 - groups:
@@ -289,36 +307,82 @@ encounters:
   - {id: dragon, min: 1}
   weight: 1
 battleBackgrounds: {default: magma_temple}
-no_static_chokepoints: false
 no_unreachable_walkable:
   reach_roots: [forge]
 canSave: true
 exit: {map: overworld, entrance: fir_volcano}
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: clt_volcano_rubble}
 hazards:
 - id: gurgu_b3_lava
   damage: 1
   rects:
   - [12, 10, 15, 10]
-  - [12, 11, 15, 11]
+  - [12, 11, 16, 11]
   - [12, 12, 15, 12]
-  - [12, 13, 15, 13]
-  - [12, 14, 15, 14]
-  - [24, 20, 29, 20]
-  - [24, 21, 29, 21]
-  - [24, 22, 29, 22]
-  - [24, 23, 29, 23]
-  - [24, 24, 29, 24]
-  - [24, 25, 29, 25]
-  - [15, 31, 20, 31]
-  - [15, 32, 20, 32]
-  - [15, 33, 20, 33]
-  - [15, 34, 20, 34]
-  - [15, 35, 20, 35]
-  - [15, 36, 20, 36]
+  - [13, 13, 15, 13]
+  - [13, 14, 15, 14]
+  - [25, 20, 25, 20]
+  - [27, 20, 30, 20]
+  - [24, 21, 30, 21]
+  - [23, 22, 30, 22]
+  - [23, 23, 30, 23]
+  - [23, 24, 28, 24]
+  - [24, 25, 27, 25]
+  - [15, 31, 16, 31]
+  - [18, 31, 19, 31]
+  - [14, 32, 19, 32]
+  - [14, 33, 21, 33]
+  - [14, 34, 21, 34]
+  - [14, 35, 21, 35]
+  - [15, 36, 15, 36]
+  - [18, 36, 20, 36]
+lava: {ground: floor}
+inspect:
+- x: 33
+  y: 19
+  text: [A statue of a sun-priestess with her hands cupped over a flame., 'Someone has scratched a crown on her head, and under it: THE QUEEN
+      OF ASH.']
+- x: 5
+  y: 11
+  text: &id001 ['The cult''s forge hearth, cut into the living rock. The fire in it was never lit by hand.', The vents behind it still breathe
+      heat.]
+- x: 2
+  y: 11
+  text: ['A rack of smith''s tongs and long-handled ladles, black with use.']
+- x: 7
+  y: 13
+  text: ['Bars of a dark red metal, stacked by the hearth. They are too hot to pick up.']
+- x: 4
+  y: 17
+  text: ['An anvil of red-black iron, its face worn hollow by hammering.', A sun is stamped on its horn.]
+- x: 5
+  y: 17
+  text: &id002 [A quenching trough of stone. The water in it boiled away long ago and left a crust of salt.]
+- x: 19
+  y: 9
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 16
+  y: 30
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 22
+  y: 19
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 13
+  y: 36
+  text: ['Old barrels, their staves split and their hoops rusted.', Whatever they held has long since leaked away.]
+- x: 6
+  y: 11
+  text: *id001
+- x: 6
+  y: 17
+  text: *id002
 ambient:
+- {kind: flame, prop: brazier_tall, x: 19, y: 8}
+- {kind: flame, prop: brazier_tall, x: 16, y: 29}
 - {kind: flame, prop: magma_mound, x: 15, y: 25}
-- {kind: flame, prop: fire_idol, x: 25, y: 8}
+- {kind: flame, prop: fire_idol, x: 26, y: 8}
 - {kind: flame, prop: brazier_tall, x: 22, y: 18}
-- {kind: flame, prop: wall_torch, x: 12, y: 8}
-- {kind: flame, prop: wall_torch, x: 34, y: 18}
+- {kind: flame, prop: wall_torch, x: 16, y: 8}
+- {kind: flame, prop: wall_torch, x: 25, y: 18}
 - {kind: flame, prop: lava_vent, x: 3, y: 20}

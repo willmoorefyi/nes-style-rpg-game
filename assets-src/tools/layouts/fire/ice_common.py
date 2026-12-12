@@ -88,8 +88,10 @@ class Floor(ClassicFloor):
         self.prop("watcher_column" if watcher else "ice_column", x, y, 1, 2)
 
     def thin_ice(self, cells, to) -> None:
-        """B2's thin ice (CS-L192): a drawn hole of crazed ice on every cell, each a one-way drop `to(x, y)`."""
-        self.holes(cells, to, small=("thin_ice_b", "thin_ice"), wide="thin_ice_wide")
+        """B2's thin ice (CS-L192): a drawn hole of crazed ice on every cell, each a one-way drop `to(x, y)`, and (T0,
+        CS-L206, rule 21) a look on each that says it will give way."""
+        self.holes(cells, to, small=("thin_ice_b", "thin_ice"), wide="thin_ice_wide",
+                   cue=["The ice here is crazed and paper-thin. There is only darkness beneath it."])
 
     def stairs_down(self, x, y, to_map, to_entrance, piece="ice_stair_down"):
         super().stairs_down(x, y, to_map, to_entrance, piece)

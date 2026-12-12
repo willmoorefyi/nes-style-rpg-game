@@ -1,0 +1,179 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_dragon_warren_rubble_a_0_0",
+   "clt_dragon_warren_rubble_b_0_0",
+   "clt_dragon_warren_rubble_c_0_0",
+   "clt_dragon_warren_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_dragon_warren_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_dragon_warren_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_dragon_warren_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_dragon_warren_ground2": [
+   576,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: Cardia Deep's warrens's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) dragon_warren; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-dragon-warren-fix1": {
+   "checks": {
+    "ceiling0_face0": 2.179,
+    "ceiling191_face0": 1.919,
+    "courses_corr": 0.999,
+    "face7_face56": 2.236,
+    "face_ceiling_shared": 16,
+    "floor_ground2_dluma": 18.86
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-dragon-warren-fix1.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 1.65,
+     "band_y": 16.15,
+     "colours": 16,
+     "despeckled": 117,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.294,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.632,
+      "overlap": 24
+     },
+     "seam_x": 1.181,
+     "seam_y": 1.359
+    },
+    "face": {
+     "band_x": 5.85,
+     "colours": 16,
+     "despeckled": 25,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.158
+    },
+    "floor": {
+     "band_x": 1.1,
+     "band_y": 2.56,
+     "colours": 16,
+     "despeckled": 95,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.588,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.771,
+      "overlap": 24
+     },
+     "seam_x": 1.371,
+     "seam_y": 1.442
+    },
+    "ground2": {
+     "band_x": 0.45,
+     "band_y": 0.65,
+     "colours": 13,
+     "despeckled": 100,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.465,
+     "seam_y": 0.533
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 0,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "dragon_warren",
+   "scale": 1.0,
+   "sha256": "e9827b9f1e1c95cd55aec10666c6ff98ef65c6bd053c5d0f90a26679392436c1",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_dragon_textures",
+ "source": "gen/user_art/cldragontex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

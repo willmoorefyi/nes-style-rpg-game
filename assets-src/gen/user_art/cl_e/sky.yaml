@@ -1,0 +1,143 @@
+# Classic pass E prop pack `sky`: the user's ChatGPT renders; gen/cl_e_art_cut.py
+date: '2026-12-11'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/classic_pass/e/pack
+sheets:
+  cl-e-sky-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: stair_down
+    - box:
+      - 424
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      piece: stair_up
+    - box:
+      - 812
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: piston
+    - box:
+      - 1024
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 4
+      piece: furnace
+    - box:
+      - 36
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: archive_shelf
+    - box:
+      - 248
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 6
+      piece: crystal_dim
+    - box:
+      - 636
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 7
+      pair_of: crystal_dim
+      piece: crystal_lit
+    - box:
+      - 1024
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: warp_pad
+    - box:
+      - 36
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: chart_table
+    - box:
+      - 424
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 10
+      piece: mooring_post
+    file: cl-e-sky-props-04f286504fba.png
+    guide_px_per_native_px: 3.6667
+    job: cl-e-sky-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 9ad0e83b9518d8e905d43b40ed73f0c647cb56a9948fe72c233b4f65d82d4b14
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - archive_shelf
+    - chart_table
+    - crystal_dim
+    - crystal_lit
+    - furnace
+    - mooring_post
+    - piston
+    - stair_down
+    - stair_up
+    - warp_pad
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

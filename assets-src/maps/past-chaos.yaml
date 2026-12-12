@@ -3,7 +3,7 @@
 # Concept: the Temple of Fiends as it stood before it fell, kept whole by the power that holds Chaos; the four fiends wait in it a second time, each on its own floor, and the deeper you go the less of the temple has collapsed.
 # Distinct: a processional that ends at a blank wall where a shadow is painted, so the sanctum is entered from the side; side aisles behind the pillars that climb to the sanctum's two ends.
 # Topology: floor 1 boss -> floor 2 (twin stairs: the south arm and the sealed east arm) -> floor 3 -> floor 4 -> floor 5 (two routes to the stair) -> the shrine of Chaos.
-# legend: W rock  F wall face  - temple stone  + red runner  % fallen masonry  ≈ flood water (deep)
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: past-chaos
 name: Chaos's Shrine
 kits:
@@ -14,55 +14,44 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    hue: 25
-    sat: 0.55
-    shade: 1.45
+    from: clt_fiend_past_floor
   rubble:
-    from: ar_temple_rubble_cool
-    hue: 25
-    sat: 0.5
-    shade: 1.3
+    from: clt_fiend_past_floor
+  carpet:
+    from: clt_fiend_past_floor
+  floor:
+    from: clt_fiend_past_ground2
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.4
+    from: clt_fiend_past_ceiling
   in_wall_face:
-    from: temple_wall_face
-    hue: 25
-    sat: 0.7
-    shade: 1.35
-  water:
-    from: water
-    hue: 15
-    sat: 0.6
-    shade: 0.45
+    from: clt_fiend_past_face
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WWWWFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WWWW----------------------WWWW
-  WWFF----------++----------FFWW
-  WWFF----------++----------FFWW
-  WW------------++------------WW
-  WWWW----------++----------WWWW
-  WWWW----------++----------WWWW
+  WWWWFFFFFFFWFFFFFFWFFFFFFFWWWW
+  WWWWFFFFFFFWFFFFFFWFFFFFFFWWWW
+  WWWW-------W--__--W-------WWWW
+  WWFF-------W--__--W-------FFWW
+  WWFF-------WWW_WWWW-------FFWW
+  WW---------FFF_FFFF---------WW
+  WWWW-------FFF_FFFF-------WWWW
+  WWWW----------_-----------WWWW
   WWWW--WWWWWWWWWWWWWWWWWW--WWWW
   WWWW--WWWWWWFFFFFFWWWWWW--WWWW
   WWWW--WWWWWWFFFFFFWWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--WWWWWW--++--WWWWWW--WWWW
-  WWWW--FFFFFF--++--FFFFFF--WWWW
-  WWWW--FFFFFF--++--FFFFFF--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--WWWWWW--__--WWWWWW--WWWW
+  WWWW--FFFFFF--__--FFFFFF--WWWW
+  WWWW--FFFFFF--__--FFFFFF--WWWW
   WWWW----------------------WWWW
   WWWW----------------------WWWW
   WWWW----------------------WWWW
@@ -85,8 +74,8 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [clfiend_stair_up_0_0, clfiend_stair_up_0_1]
+  - [clfiend_stair_up_1_0, clfiend_stair_up_1_1]
   x: 20
   y: 24
   on_wall: true
@@ -139,28 +128,35 @@ objects:
   y: 3
 - type: deco
   parts:
-  - [fiend_statue_top]
-  - [fiend_statue_bottom]
+  - [clfiend_fiend_plinth_0_0]
+  - [clfiend_fiend_plinth_1_0]
   x: 6
   y: 36
 - type: deco
   parts:
-  - [fiend_statue_top]
-  - [fiend_statue_bottom]
+  - [clfiend_fiend_plinth_0_0]
+  - [clfiend_fiend_plinth_1_0]
   x: 11
   y: 36
 - type: deco
   parts:
-  - [fiend_statue_top]
-  - [fiend_statue_bottom]
+  - [clfiend_fiend_plinth_0_0]
+  - [clfiend_fiend_plinth_1_0]
   x: 18
   y: 36
 - type: deco
   parts:
-  - [fiend_statue_top]
-  - [fiend_statue_bottom]
+  - [clfiend_fiend_plinth_0_0]
+  - [clfiend_fiend_plinth_1_0]
   x: 23
   y: 36
+- type: deco
+  parts:
+  - [clfiend_painted_shadow_0_0, clfiend_painted_shadow_0_1]
+  x: 14
+  y: 10
+  on_wall: true
+  block: false
 - type: deco
   parts:
   - [ar_ruin_column_rune_0_0]
@@ -172,7 +168,7 @@ objects:
   parts:
   - [ar_ruin_column_rune_0_0]
   - [ar_ruin_column_rune_1_0]
-  x: 6
+  x: 8
   y: 25
   on_wall: true
 - type: deco
@@ -184,7 +180,7 @@ objects:
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 23
+  x: 9
   y: 24
   on_wall: true
 - type: deco
@@ -217,30 +213,20 @@ npcs:
   tint: '#5b3d84'
   x: 14
   y: 5
-  dialog: ['A robed figure sits on the sanctum''s dais, crowned with a ring of flame that gives no heat. Four dim orbs turn slowly about its head.',
-    'Chaos: The fiends fed me from the four corners of the world, and twice you starved me of them. Very well. I will make a meal of the ones
-      who did it.']
+  dialog: ['A robed figure sits in the gap below the sanctum''s dais, crowned with a ring of flame that gives no heat. Four dim orbs turn slowly
+      about its head.', 'Chaos: The fiends fed me from the four corners of the world, and twice you starved me of them. Very well. I will make
+      a meal of the ones who did it.']
   hideIf: CHAOS_DEFEATED
 transitions:
 - {x: 20, y: 25, targetMap: past-temple-5, targetEntrance: down}
 - {x: 21, y: 25, targetMap: past-temple-5, targetEntrance: down}
 encounterChance: 0
-encounters: []
 battleBackgrounds: {default: rim}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: false
 exit: {map: overworld, entrance: temple}
-scriptedEncounters:
-- x: 14
-  y: 5
-  npc: past_chaos
-  enemyIds: [chaos]
-  flag: CHAOS_DEFEATED
-  isBoss: true
-  postVictoryCutscene: ending
-  message: The crown of flame climbs from its head to the ceiling, and the robed shape rises after it, growing until the sanctum is too small
-    to hold it.
+face_phase: band_top
+edge_blend: {kerb: true, soft: false, ground2: _, rubble: clt_fiend_past_rubble}
 inspect:
 - x: 14
   y: 11
@@ -251,10 +237,34 @@ inspect:
   text: ['The paint of the shadow is still wet. It has run down the wall in four thin streaks, one for each of the fiends.']
 - x: 6
   y: 37
-  text: ['Four plinths stand under the shrine, each carved for a fiend. The statues on them are only stone; whatever sat here has gone up the
-      stair.']
+  text: ['Four plinths stand under the shrine, each carved for a fiend. They are empty; whatever stood on them has gone up the stair.']
+- x: 15
+  y: 3
+  text: ['The dais is bare but for a seat of black stone, warm to the touch, as if it had only just been left.']
+- x: 9
+  y: 3
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 20
+  y: 3
+  text: ['An iron brazier on three legs. Its coals still glow, though no one has fed them in a long while.']
+- x: 16
+  y: 4
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 14
+  y: 26
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+scriptedEncounters:
+- x: 14
+  y: 5
+  npc: past_chaos
+  enemyIds: [chaos]
+  flag: CHAOS_DEFEATED
+  isBoss: true
+  postVictoryCutscene: ending
+  message: The crown of flame climbs from its head to the ceiling, and the robed shape rises after it, growing until the sanctum is too small
+    to hold it.
 ambient:
 - {kind: flame, prop: wall_torch, x: 25, y: 1}
-- {kind: flame, prop: wall_torch, x: 23, y: 24}
+- {kind: flame, prop: wall_torch, x: 9, y: 24}
 - {kind: flame, prop: fiend_brazier, x: 16, y: 4}
 - {kind: flame, prop: fiend_brazier, x: 14, y: 26}

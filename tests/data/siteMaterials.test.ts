@@ -5,13 +5,13 @@
  * that type's floor or wall list, and every prop it places is common or on the type's prop list. RED fixtures: a house
  * floored with crypt slate, a tower with a sarcophagus, a type nobody defined.
  */
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CLASSIC_MAPS, SITES, sourceRaw } from '../helpers/sitesRepo.js';
+import { sitePlaces } from '../helpers/siteRegistry.js';
 
 type Place = { floors: string[]; walls: string[]; props: string[] };
-const POLICY = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_places.json', 'utf-8')) as
-  { common: string[]; types: Record<string, Place> };
+const POLICY = sitePlaces<
+  { common: string[]; types: Record<string, Place> }>();
 const GROUND: Record<string, [string, 'floors' | 'walls']> = { '_': ['floor', 'floors'], '-': ['floor_stone', 'floors'],
   '+': ['carpet', 'floors'], '%': ['rubble', 'floors'], W: ['in_wall_top', 'walls'], F: ['in_wall_face', 'walls'] };
 

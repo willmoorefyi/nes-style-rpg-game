@@ -3,7 +3,7 @@
 # Concept: a drowned fen cavern under the elven marshes, where the bog seeped down into an old barrow and the elves laid boardwalks across the black water to reach it.
 # Distinct: four mud banks in a ring of single-plank boardwalks; peat shoals that burn the feet, one of them a short cut between two banks; two stairs down to two halves of the floor below that never meet there; the barrow's sunken door showing under the north mound; a rotten pier that leads nowhere.
 # Topology: B1 (2 stairs: west and east) -> B2 west half and B2 east half (not joined on B2); B2 west -> B3 by stair, one-way pit B2 east -> B3; B3 boss north-west of the arrival.
-# legend: W rock  F rock face  - mud bank / barrow stone  _ boardwalk  = plank bridge  ≈ black water  w peat (hazard 1)  + fog-dark floor  % rubble
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: marsh-cave-b3
 name: Marsh Cave B3
 kits:
@@ -14,53 +14,41 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_cave
-  carpet:
-    from: ar_cave
-    shade: 0.7
+    from: clt_marsh_bog_floor
   rubble:
-    from: ar_temple_rubble_cool
-    hue: -170
-    sat: 1.3
-    shade: 1.2
-  in_wall_top:
-    from: temple_wall_top
-    shade: 0.35
-  in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 1.3
-    shade: 1.1
-  floor:
-    from: floor
-    shade: 0.75
-  water:
-    from: water
-    hue: -20
-    sat: 0.45
-    shade: 0.4
-  swamp:
-    from: swamp
-    hue: -65
-    sat: 0.85
+    from: clt_marsh_bog_floor
+  carpet:
+    from: clt_marsh_bog_floor
     shade: 0.72
+  floor:
+    from: clt_marsh_bog_ground2
+  in_wall_top:
+    from: clt_marsh_bog_ceiling
+  in_wall_face:
+    from: clt_marsh_bog_face
+  water:
+    from: clt_marsh_bog_water
+  swamp:
+    from: clt_marsh_bog_floor
+    shade: 0.58
+    sat: 1.15
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWFFFFFFFFFFFFWWWWWWWWWWWWWWWWWWFFFFFFWWWWWWWWWWWWWWWWWWWWWW
-  WW++++++++++++WWWWWWWWWWWWWWWWWWFFFFFFWWFFFFFFFFFFFFFFFWWWWW
-  WW++++++++++++WWWWWWWWWWWWWWWWWW------WWFFFFFFFFFFFFFFFWWWWW
-  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
-  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
-  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
+  WW≈≈≈≈≈--≈≈≈≈≈WWWWWWWWWWWWWWWWWWFFFFFFWWFFFFFFFFFFFFFFFWWWWW
+  WW≈≈≈≈≈-≈≈≈≈≈≈WWWWWWWWWWWWWWWWWW------WWFFFFFFFFFFFFFFFWWWWW
+  WW≈≈≈≈≈-≈≈≈≈≈≈WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
+  WW≈≈≈≈≈-≈≈≈≈≈≈WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
+  WW≈≈≈≈≈-≈≈≈≈≈≈WWWWWWWWWWWWWWWWWW------WW%%%%%%%%%%%%%%%WWWWW
   WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%---------%%%FFFWW
-  WW++++++++++++WWWWWWWWWWWWWWWWWW------WW%%%---------%%%FFFWW
+  WW++W++W++++++WWWWWWWWWWWWWWWWWW------WW%%%---------%%%FFFWW
   WWWWF--FWWWWWWWWWWWWWWWFFFFFFFWW------WW%%%---------%%%___WW
   WWWWF--FWWWWWWWWWWWWWWWFFFFFFFFF------WW%%%---------%%%WWWWW
   WWWW----WWWWWWWWWWWWWWW-------FF------WW%%%---------%%%WWWWW
   WWWW----WWWWWWWWWWWWWWW---------------WW%%%---------%%%WWWWW
   WFFF----WWWWWWWWWWWWWWW---------------WW%%%%%%%%%%%%%%%WWWWW
-  WFFF----WWWWWWWWWWWWWWW-------WWWWWWWWWW%%%%%%%%%%%%%%%WWWWW
+  WFFF----WWWWWWWWWWWWWWWWWW-WWWWWWWWWWWWW%%%%%%%%%WWWWWWWWWWW
   W___----WWWWWWWWWWFFFFFFFF-FFFFFFFFFFWWWWWWWWW--WFFFFFFFFFWW
   WWWW----WWWWWWWWWWFFFFFFFF-FFFFFFFFFFWWWWWWWWW--WFFFFFFFFFWW
   WWWW----WWWWWWWWWW+++++++++++++++++++WWWWWWWWW--F---------WW
@@ -108,42 +96,32 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [marsh_stair_up_0_0, marsh_stair_up_0_1]
+  - [marsh_stair_up_1_0, marsh_stair_up_1_1]
   x: 49
   y: 40
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [altar_l, altar_r]
+  - [marsh_bier_crown_0_0, marsh_bier_crown_0_1]
   x: 7
   y: 3
+  behind_rows: 0
 - type: deco
   parts:
-  - [crown_cushion]
-  x: 9
-  y: 3
-- type: deco
-  parts:
-  - [brazier]
-  x: 3
-  y: 4
-- type: deco
-  parts:
-  - [brazier]
-  x: 12
-  y: 4
-- type: deco
-  parts:
-  - [brazier]
-  x: 3
+  - [ar_brazier_tall_0_0]
+  - [ar_brazier_tall_1_0]
+  x: 2
   y: 8
+  above_rows: 1
 - type: deco
   parts:
-  - [brazier]
-  x: 12
+  - [ar_brazier_tall_0_0]
+  - [ar_brazier_tall_1_0]
+  x: 13
   y: 8
+  above_rows: 1
 - type: deco
   parts:
   - [tpillar_top]
@@ -179,21 +157,25 @@ objects:
   - [skulls]
   x: 5
   y: 14
+  behind_rows: 0
 - type: deco
   parts:
   - [skulls]
   x: 6
   y: 32
+  behind_rows: 0
 - type: deco
   parts:
   - [skulls]
   x: 46
   y: 50
+  behind_rows: 0
 - type: deco
   parts:
   - [skulls]
   x: 52
   y: 7
+  behind_rows: 0
 - type: deco
   parts:
   - [vines]
@@ -202,11 +184,82 @@ objects:
   on_wall: true
 - type: deco
   parts:
-  - [ar_stone_coffin_0_0]
-  - [ar_stone_coffin_1_0]
-  x: 2
-  y: 2
-  on_wall: true
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 9
+  y: 22
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 11
+  y: 40
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 33
+  y: 6
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 35
+  y: 6
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 33
+  y: 10
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 35
+  y: 10
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 51
+  y: 20
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 54
+  y: 20
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 51
+  y: 25
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 54
+  y: 25
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 51
+  y: 29
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 24
+  y: 13
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_drowned_escort_0_0, marsh_drowned_escort_0_1]
+  x: 5
+  y: 21
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_sealed_coffin_0_0]
@@ -245,11 +298,13 @@ objects:
   - [ar_bone_pile_0_0]
   x: 6
   y: 17
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
   x: 10
   y: 5
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_cage_floor_0_0]
@@ -306,7 +361,7 @@ npcs:
   chestFlag: CHEST_ELF_D_B3_OSSUARY
   dialog: [You found Iron Armor!]
 - id: elf_d_bier
-  sprite: chest
+  sprite: none
   x: 7
   y: 4
   hideIf: MARSH_GUARD_DEFEATED
@@ -345,15 +400,152 @@ encounters:
   - {id: zombie, min: 2, max: 3}
   weight: 1
 battleBackgrounds: {default: swamp_cave}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: false
 exit: {map: overworld, entrance: elf_marsh}
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: clt_marsh_bog_rubble}
+hazards:
+- id: elf_d_peat_b3
+  rects:
+  - [16, 48, 30, 49]
+  damage: 1
+no_static_chokepoints: true
 inspect:
-- x: 8
+- x: 56
+  y: 42
+  text: ['A coffin sealed with lead, the seams black with age. Whoever sealed it did not want it opened.']
+- x: 20
+  y: 18
+  text: [An iron cage hangs from the roof on a chain gone green. Its door is open.]
+- x: 48
+  y: 13
+  text: ['A cage on the floor, its bars bent outward from inside.']
+- x: 7
   y: 3
   text: ['Reeds are carved along the bier''s edge, and a line in the old elven hand: HE WHO RULES THE KEEP WEARS THIS, AND NO ONE ELSE.', 'Someone
       has scratched a newer line under it, shallow and hurried: OR WHO HOLDS IT.']
+- x: 2
+  y: 9
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 13
+  y: 9
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 5
+  y: 14
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 6
+  y: 32
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 46
+  y: 50
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 52
+  y: 7
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 9
+  y: 22
+  text: ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there longer
+      than the keep has stood.]
+- x: 11
+  y: 40
+  text: ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there longer
+      than the keep has stood.]
+- x: 33
+  y: 6
+  text: &id001 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 35
+  y: 6
+  text: &id002 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 33
+  y: 10
+  text: &id003 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 35
+  y: 10
+  text: &id004 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 51
+  y: 20
+  text: &id005 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 54
+  y: 20
+  text: &id006 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 51
+  y: 25
+  text: &id007 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 54
+  y: 25
+  text: &id008 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 51
+  y: 29
+  text: &id009 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 24
+  y: 13
+  text: &id010 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 5
+  y: 21
+  text: &id011 ['The bones of an elven soldier lie in the peat, a green-gold shield half sunk beside them.', One of the king's lost escort. Reeds
+      grow through his ribs.]
+- x: 48
+  y: 12
+  text: ['An iron cage, its door hanging open.', It is empty.]
+- x: 34
+  y: 6
+  text: *id001
+- x: 36
+  y: 6
+  text: *id002
+- x: 34
+  y: 10
+  text: *id003
+- x: 36
+  y: 10
+  text: *id004
+- x: 52
+  y: 20
+  text: *id005
+- x: 55
+  y: 20
+  text: *id006
+- x: 52
+  y: 25
+  text: *id007
+- x: 55
+  y: 25
+  text: *id008
+- x: 52
+  y: 29
+  text: *id009
+- x: 25
+  y: 13
+  text: *id010
+- x: 6
+  y: 21
+  text: *id011
+patches:
+- id: elf_d_bier_taken
+  flag: MARSH_GUARD_DEFEATED
+  ground: '-'
+  cells:
+  - [7, 3]
+  - [8, 3]
+  terrain: 1
+  objects:
+  - type: deco
+    parts:
+    - [marsh_bier_empty_0_0, marsh_bier_empty_0_1]
+    x: 7
+    y: 3
+    behind_rows: 0
 scriptedEncounters:
 - x: 7
   y: 4
@@ -367,14 +559,11 @@ scriptedEncounters:
 keyItemGates:
 - {x: 26, y: 17, requiredItem: mystic_key, permanent: false, message: 'An iron door seals the barrow''s vault. Its lock is of a curious make,
     and no rust has touched it.'}
-hazards:
-- id: elf_d_peat_b3
-  rects:
-  - [16, 48, 30, 49]
-  damage: 1
 ambient:
+- {kind: flame, x: 2, y: 8, ox: 22, oy: 20, style: fire, glow: 16}
+- {kind: flame, x: 13, y: 8, ox: 22, oy: 20, style: fire, glow: 16}
 - {kind: flame, prop: wall_torch, x: 52, y: 4}
-- {kind: flame, prop: mushrooms_glow, x: 10, y: 5}
+- {kind: flame, x: 10, y: 5, ox: 24, oy: 16, style: green, glow: 12}
 rooms:
 - id: vault
   rects:

@@ -3,7 +3,7 @@
 # Concept: a drowned fen cavern under the elven marshes, where the bog seeped down into an old barrow and the elves laid boardwalks across the black water to reach it.
 # Distinct: four mud banks in a ring of single-plank boardwalks; peat shoals that burn the feet, one of them a short cut between two banks; two stairs down to two halves of the floor below that never meet there; the barrow's sunken door showing under the north mound; a rotten pier that leads nowhere.
 # Topology: B1 (2 stairs: west and east) -> B2 west half and B2 east half (not joined on B2); B2 west -> B3 by stair, one-way pit B2 east -> B3; B3 boss north-west of the arrival.
-# legend: W rock  F rock face  - mud bank / barrow stone  _ boardwalk  = plank bridge  ≈ black water  w peat (hazard 1)  + fog-dark floor  % rubble
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: marsh-cave-b1
 name: Marsh Cave B1
 kits:
@@ -14,47 +14,35 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_cave
-  carpet:
-    from: ar_cave
-    shade: 0.7
+    from: clt_marsh_bog_floor
   rubble:
-    from: ar_temple_rubble_cool
-    hue: -170
-    sat: 1.3
-    shade: 1.2
-  in_wall_top:
-    from: temple_wall_top
-    shade: 0.35
-  in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 1.3
-    shade: 1.1
-  floor:
-    from: floor
-    shade: 0.75
-  water:
-    from: water
-    hue: -20
-    sat: 0.45
-    shade: 0.4
-  swamp:
-    from: swamp
-    hue: -65
-    sat: 0.85
+    from: clt_marsh_bog_floor
+  carpet:
+    from: clt_marsh_bog_floor
     shade: 0.72
+  floor:
+    from: clt_marsh_bog_ground2
+  in_wall_top:
+    from: clt_marsh_bog_ceiling
+  in_wall_face:
+    from: clt_marsh_bog_face
+  water:
+    from: clt_marsh_bog_water
+  swamp:
+    from: clt_marsh_bog_floor
+    shade: 0.58
+    sat: 1.15
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWW
-  WWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWW
-  WWWWWWWW≈≈≈≈≈≈≈≈≈≈≈≈------------------------≈≈_≈≈≈≈≈≈≈≈≈WWWWWWWW
-  WWWWWWWW≈≈≈≈≈≈≈≈≈≈≈≈------------------------≈≈_≈≈≈≈≈≈≈≈≈FFFFFWWW
-  WWWFFFFF≈≈≈≈≈≈≈≈≈≈≈≈-------++++++++++-------≈≈_≈≈≈≈≈≈≈≈≈FFFFFWWW
-  WWWFFFFF≈≈≈≈≈≈≈≈≈≈≈≈-------++++++++++-------≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWW
+  WWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWW
+  WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈------------------------≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈------------------------≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------++++++++++-------≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------++++++++++-------≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
   WWW≈≈≈≈≈≈≈≈≈≈_______-------++++++++++-------_______≈≈≈≈≈≈≈≈≈≈WWW
   WWW≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈-------++++++++++-------≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈WWW
   WWW≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈------------------------≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈WWW
@@ -65,18 +53,18 @@ ground: |
   WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈wwwwwwwwwwwwwwww≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
   WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈wwwwwwwwwwwwwwww≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
   WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
-  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
-  WWW≈≈------------≈WWW≈≈≈≈≈≈≈≈≈≈≈≈≈FFF≈≈≈≈≈≈≈≈≈-------------≈≈WWW
-  WWW≈≈------------≈WWW≈≈≈≈≈≈≈≈≈≈≈≈≈FFF≈≈≈≈≈≈≈≈≈-------------≈≈WWW
-  WWW≈≈------------≈FFF≈----------≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
-  WWW≈≈------------≈FFF≈----------≈≈≈≈≈≈≈≈≈≈WW≈≈-------------≈≈WWW
-  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈WW≈≈-------------≈≈WWW
-  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈FF≈≈-------------≈≈WWW
-  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈FF≈≈-------------≈≈WWW
+  WWW≈≈≈≈_≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈_≈≈≈≈WWW
+  WWW≈≈------------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈----------≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
   WWW≈≈------------≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
-  WWW≈≈------------≈≈≈≈≈≈≈≈≈_≈≈WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
-  WWW≈≈------------≈≈≈≈≈≈≈≈≈_≈≈FFF≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
-  WWW≈≈≈≈≈≈≈≈_≈≈wwwwwwww≈≈≈≈_≈≈FFF≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈WWW
+  WWW≈≈------------≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈------------≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈-------------≈≈WWW
+  WWW≈≈≈≈≈≈≈≈_≈≈wwwwwwww≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈WWW
   WWW≈≈≈≈≈≈≈≈_≈≈wwwwwwww≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈WWW
   WWW≈≈≈wwwww_wwwwwwwwww≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈wwwwwwwww_wwww≈≈≈≈WWW
   WWW≈≈≈wwwww_wwwwwwwwww≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈wwwwwwwww_wwww≈≈≈≈WWW
@@ -86,10 +74,10 @@ ground: |
   WWW≈≈≈wwwww_wwwwwww≈≈≈--------------------≈wwwwwwwww_wwww≈≈≈≈WWW
   WWW≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈--------------------≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈WWW
   WWW≈≈≈≈≈≈≈≈___________--------------------___________≈≈≈≈≈≈≈≈WWW
-  WWWWWWWWWWWWWW≈≈≈_≈≈≈≈--------------------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
-  WWWWWWWWWWWWWW≈≈≈_≈≈≈≈--------------------≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWW
-  WWWWWWWWWWWWWW≈≈≈_≈≈≈≈--------------------____%≈≈≈≈≈≈WWWWWWWWWWW
-  WWWWWWWWWWWWWW≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWWWWWWWWWW
+  WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈--------------------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈--------------------≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈--------------------____%≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
+  WWW≈≈≈≈≈≈≈≈≈≈≈≈≈≈_≈≈≈≈≈≈≈≈≈≈≈≈≈--≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈WWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -102,33 +90,38 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [marsh_stair_down_0_0, marsh_stair_down_0_1]
+  - [marsh_stair_down_1_0, marsh_stair_down_1_1]
   x: 7
   y: 25
-  walkable_rows: [0]
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [marsh_stair_down_0_0, marsh_stair_down_0_1]
+  - [marsh_stair_down_1_0, marsh_stair_down_1_1]
   x: 54
   y: 25
-  walkable_rows: [0]
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
   - [fallen_l, fallen_r]
   x: 10
   y: 21
+  behind_rows: 0
 - type: deco
   parts:
   - [skulls]
   x: 26
   y: 42
+  behind_rows: 0
 - type: deco
   parts:
   - [skulls]
   x: 53
   y: 29
+  behind_rows: 0
 - type: deco
   parts:
   - [vines]
@@ -155,11 +148,86 @@ objects:
   y: 6
 - type: deco
   parts:
-  - [ar_stone_coffin_0_0]
-  - [ar_stone_coffin_1_0]
-  x: 25
-  y: 5
-  on_wall: true
+  - [marsh_barrow_stone_0_0]
+  - [marsh_barrow_stone_1_0]
+  x: 24
+  y: 6
+- type: deco
+  parts:
+  - [marsh_barrow_stone_0_0]
+  - [marsh_barrow_stone_1_0]
+  x: 39
+  y: 6
+- type: deco
+  parts:
+  - [marsh_barrow_stone_0_0]
+  - [marsh_barrow_stone_1_0]
+  x: 20
+  y: 11
+- type: deco
+  parts:
+  - [marsh_barrow_stone_0_0]
+  - [marsh_barrow_stone_1_0]
+  x: 43
+  y: 11
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 37
+  y: 12
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_coffin_0_0, marsh_coffin_0_1]
+  x: 5
+  y: 29
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_drowned_escort_0_0, marsh_drowned_escort_0_1]
+  x: 47
+  y: 22
+  behind_rows: 0
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 22
+  y: 41
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 40
+  y: 36
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 5
+  y: 22
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 16
+  y: 29
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 57
+  y: 29
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 46
+  y: 29
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 13
+  y: 23
+- type: deco
+  parts:
+  - [marsh_reeds_0_0]
+  x: 41
+  y: 42
 - type: deco
   parts:
   - [ar_cage_hanging_0_0]
@@ -177,16 +245,19 @@ objects:
   - [ar_mushrooms_glow_0_0]
   x: 49
   y: 28
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_bone_pile_0_0]
   x: 12
   y: 24
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_skull_0_0]
   x: 37
   y: 42
+  behind_rows: 0
 npcs:
 - id: chest_elf_d_b1_west_sword
   sprite: chest
@@ -228,10 +299,10 @@ npcs:
   - text: ['Fenwarden Ysolde: Keep to the planks. The brown shoals look like firm ground, and they eat your boots and then your feet.', 'Both
         stairs go down to the same hall, the old ones say. They are wrong. The hall below was split when the barrow sank.']
 transitions:
-- {x: 7, y: 25, targetMap: marsh-cave-b2, targetEntrance: arrival}
-- {x: 8, y: 25, targetMap: marsh-cave-b2, targetEntrance: arrival}
-- {x: 54, y: 25, targetMap: marsh-cave-b2, targetEntrance: arrival_east}
-- {x: 55, y: 25, targetMap: marsh-cave-b2, targetEntrance: arrival_east}
+- {x: 7, y: 26, targetMap: marsh-cave-b2, targetEntrance: arrival}
+- {x: 8, y: 26, targetMap: marsh-cave-b2, targetEntrance: arrival}
+- {x: 54, y: 26, targetMap: marsh-cave-b2, targetEntrance: arrival_east}
+- {x: 55, y: 26, targetMap: marsh-cave-b2, targetEntrance: arrival_east}
 - {x: 31, y: 49, targetMap: overworld, targetEntrance: elf_marsh}
 - {x: 32, y: 49, targetMap: overworld, targetEntrance: elf_marsh}
 encounterChance: 8
@@ -253,15 +324,11 @@ encounters:
   - {id: zombie, min: 3, max: 5}
   weight: 2
 battleBackgrounds: {default: swamp_cave}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: elf_marsh}
-inspect:
-- x: 31
-  y: 5
-  text: ['Under the mound the rock is cut square: a door lintel, carved with reeds, sunk to its shoulders in the bog.', 'Whatever was buried here,
-      the elves who buried it are long gone. The way in must lie deeper.']
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: clt_marsh_bog_rubble}
 hazards:
 - id: elf_d_peat_b1
   rects:
@@ -273,9 +340,88 @@ hazards:
   - [53, 33, 56, 38]
   - [12, 36, 18, 38]
   damage: 1
+no_static_chokepoints: true
+inspect:
+- x: 37
+  y: 6
+  text: ['An iron cage hangs from the roof on a chain gone green, high over the mound. Its door is open.']
+- x: 28
+  y: 42
+  text: ['A bog lantern on a crooked pole, its glass green with slime. Someone still lights it.', 'Fenwarden Ysolde''s mark is scratched on the
+      pole: a reed in a ring.']
+- x: 31
+  y: 5
+  text: ['Under the mound the rock is cut square: a door lintel, carved with reeds, sunk to its shoulders in the bog.', 'Whatever was buried here,
+      the elves who buried it are long gone. The way in must lie deeper.']
+- x: 26
+  y: 42
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 53
+  y: 29
+  text: ['Skulls and old bones, pushed into a heap against the wall.']
+- x: 24
+  y: 7
+  text: [A standing stone carved with worn elven knotwork. The moss grows only on its north side.]
+- x: 39
+  y: 7
+  text: [A standing stone carved with worn elven knotwork. The moss grows only on its north side.]
+- x: 20
+  y: 12
+  text: [A standing stone carved with worn elven knotwork. The moss grows only on its north side.]
+- x: 43
+  y: 12
+  text: [A standing stone carved with worn elven knotwork. The moss grows only on its north side.]
+- x: 37
+  y: 12
+  text: &id001 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 5
+  y: 29
+  text: &id002 ['A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.', Whoever lies in it has lain there
+      longer than the keep has stood.]
+- x: 47
+  y: 22
+  text: &id003 ['The bones of an elven soldier lie in the peat, a green-gold shield half sunk beside them.', One of the king's lost escort. Reeds
+      grow through his ribs.]
+- x: 22
+  y: 41
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 40
+  y: 36
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 5
+  y: 22
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 16
+  y: 29
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 57
+  y: 29
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 46
+  y: 29
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 13
+  y: 23
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 41
+  y: 42
+  text: [Dead bog reeds and two bulrush heads. The water at their roots is black and still.]
+- x: 28
+  y: 41
+  text: [A lantern hangs from a crooked pole., Its flame burns without smoke.]
+- x: 38
+  y: 12
+  text: *id001
+- x: 6
+  y: 29
+  text: *id002
+- x: 48
+  y: 22
+  text: *id003
 ambient:
-- {kind: flame, prop: bog_lantern, x: 28, y: 41}
-- {kind: flame, prop: mushrooms_glow, x: 49, y: 28}
+- {kind: flame, x: 28, y: 41, ox: 15, oy: 22, style: lamp, glow: 12}
+- {kind: flame, x: 49, y: 28, ox: 24, oy: 16, style: green, glow: 12}
 rooms:
 - id: south_room
   rects:

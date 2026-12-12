@@ -1,0 +1,409 @@
+# The Cavern of Earth art pack (classic pass tranche B): the user's ChatGPT renders; gen/earth_art_cut.py
+date: '2026-12-11'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/classic_pass/b/pack
+sheets:
+  cl-earth-pairs:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: seal_plug
+    - box:
+      - 248
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      pair_of: seal_plug
+      piece: seal_broken
+    - box:
+      - 460
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: altar_dull
+    - box:
+      - 848
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 4
+      pair_of: altar_dull
+      piece: altar_lit
+    - box:
+      - 36
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 5
+      piece: crystal_throne
+    - box:
+      - 424
+      - 424
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 6
+      piece: bier_ruby
+    - box:
+      - 812
+      - 424
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      pair_of: bier_ruby
+      piece: bier_empty
+    - box:
+      - 1200
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: dais_steps
+    - box:
+      - 36
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: giant_wedged
+    - box:
+      - 424
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 10
+      piece: giant_asleep
+    file: cl-earth-pairs-7c9af15f75d4.png
+    guide_px_per_native_px: 3.6667
+    job: cl-earth-pairs
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - altar_dull
+    - altar_lit
+    - bier_empty
+    - bier_ruby
+    - crystal_throne
+    - dais_steps
+    - giant_asleep
+    - giant_wedged
+    - seal_broken
+    - seal_plug
+  cl-earth-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: stair_down
+    - box:
+      - 424
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      piece: stair_up
+    - box:
+      - 812
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 3
+      piece: deep_stair_down
+    - box:
+      - 36
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 4
+      piece: deep_stair_up
+    - box:
+      - 424
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      piece: burial_niche
+    - box:
+      - 636
+      - 424
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 6
+      piece: ward_circle
+    - box:
+      - 1024
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 7
+      piece: ore_vein
+    - box:
+      - 1236
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 8
+      piece: timber_shoring
+    - box:
+      - 36
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      piece: bone_paving
+    - box:
+      - 248
+      - 812
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 10
+      piece: rot_seep
+    file: cl-earth-props-26f785eeebee.png
+    guide_px_per_native_px: 3.6667
+    job: cl-earth-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - bone_paving
+    - burial_niche
+    - deep_stair_down
+    - deep_stair_up
+    - ore_vein
+    - rot_seep
+    - stair_down
+    - stair_up
+    - timber_shoring
+    - ward_circle
+  cl-earth-props-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: ward_circle
+    file: cl-earth-props-fix1-c142fc88c3f6.png
+    guide_px_per_native_px: 4.1667
+    job: cl-earth-props-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 411e1ff3898009ef0dc0049a444cf1b7f067fb978e512bdf932bde5e8061147d
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - ward_circle
+  cl-sage-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: drift_shelf
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 2
+      piece: reading_orb
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: sea_window
+    - box:
+      - 744
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: star_chart
+    - box:
+      - 980
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 5
+      piece: sage_lectern
+    - box:
+      - 36
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: standing
+      n: 6
+      piece: copy_desk
+    - box:
+      - 472
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: tide_pool
+    - box:
+      - 908
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 8
+      piece: book_pile
+    file: cl-sage-props-07e107554643.png
+    guide_px_per_native_px: 4.1667
+    job: cl-sage-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - book_pile
+    - copy_desk
+    - drift_shelf
+    - reading_orb
+    - sage_lectern
+    - sea_window
+    - star_chart
+    - tide_pool
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

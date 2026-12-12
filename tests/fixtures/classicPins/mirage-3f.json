@@ -1,0 +1,64 @@
+{
+ "map": "mirage-3f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   12,
+   20
+  ],
+  "entrance:ring": [
+   13,
+   11
+  ],
+  "exit:mirage-2f/up": true,
+  "exit:sky-castle-1f/arrival": true,
+  "npc:chest_east_alcove": [
+   25,
+   12
+  ],
+  "npc:chest_orrery_east_a": [
+   19,
+   24
+  ],
+  "npc:chest_orrery_east_b": [
+   23,
+   27
+  ],
+  "npc:chest_orrery_west_a": [
+   8,
+   24
+  ],
+  "npc:chest_orrery_west_b": [
+   4,
+   27
+  ],
+  "npc:chest_west_alcove": [
+   2,
+   12
+  ],
+  "npc:mirage_console": [
+   13,
+   5
+  ],
+  "size": [
+   28,
+   30
+  ]
+ },
+ "moved": {
+  "patch:mrg_console_on": {
+   "to": [
+    13,
+    5
+   ],
+   "reason": "CS-L292: new, the console's woken state on SKY_FORTRESS_OPEN (its OFF / ON pair)"
+  },
+  "patch:mrg_ring_lit": {
+   "to": [
+    13,
+    9
+   ],
+   "reason": "CS-L292: new, the ring's lit state on SKY_FORTRESS_OPEN (its OFF / ON pair)"
+  }
+ }
+}

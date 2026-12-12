@@ -1,0 +1,47 @@
+{
+ "map": "western-keep-1f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   17,
+   28
+  ],
+  "entrance:up": [
+   4,
+   6
+  ],
+  "entrance:up_centre": [
+   15,
+   14
+  ],
+  "entrance:up_east": [
+   30,
+   6
+  ],
+  "exit:overworld/elf_keep": true,
+  "exit:western-keep-2f/arrival": true,
+  "exit:western-keep-2f/arrival_centre": true,
+  "exit:western-keep-2f/arrival_east": true,
+  "npc:chest_chapel": [
+   32,
+   27
+  ],
+  "npc:chest_courier": [
+   3,
+   27
+  ],
+  "npc:keep_bat_courtyard": [
+   20,
+   19
+  ],
+  "npc:keep_bat_hall": [
+   18,
+   8
+  ],
+  "size": [
+   36,
+   31
+  ]
+ },
+ "moved": {}
+}

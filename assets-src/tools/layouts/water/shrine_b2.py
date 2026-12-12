@@ -8,6 +8,10 @@ leads to the north-west stair room and its stair up to the grotto. Off the north
 chests, one with the tally of the last brother who stayed); off the south walk, the chapter house with the third
 chest. S1-4e (FF1's size): the infirmary east of the stair room, the ossuary below the chapter house and the
 refectory off the west walk, each with a chest in a niche.
+
+Classic pass D: a ClassicFloor (shrine_common.Floor). The brothers' cells start on row 3 (CS-L287: a wall top over
+the north walk's 2-row face), so their two chests stand one row lower than on mainline (the pin fixture's `moved`);
+the garth's water has its kerb, the walls their tops.
 """
 from __future__ import annotations
 
@@ -15,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shrine_common import NOTE, Floor, chest, talk  # noqa: E402
+from shrine_common import NOTE, Floor, chest, place, talk  # noqa: E402
 
 W, H = 48, 40
 
@@ -28,9 +32,12 @@ def build() -> Floor:
     g.rect(2, 5, 7, 10, "-")             # the north-west stair room (the stair up)
     g.rect(28, 19, 33, 25, "-")          # the south-east stair room (from B3)
     for x in (13, 18, 23):
-        g.rect(x, 2, x, 5, "_")          # the brothers' cells off the north walk (dead ends)
+        g.rect(x, 3, x, 5, "_")          # the brothers' cells off the north walk (dead ends; CS-L287: from row 3)
     g.rect(17, 24, 18, 24, "-")          # the chapter house door
     g.rect(11, 25, 24, 27, "+")          # the chapter house, kelp-dark
+    for x0, x1 in ((11, 16), (19, 24)):  # CS-L287: a 3-row wall between the south walk and the chapter house (the
+        g.rect(x0, 23, x1, 23, "W")      # walk one row there, the house two; its door column stays open)
+        g.rect(x0, 25, x1, 25, "W")
     g.rect(2, 11, 2, 14, "_")            # the stair room's flooded closet (a dead end)
     # S1-4e: the cloister's outer rooms, at FF1's size
     g.rect(34, 21, 37, 22, "-")          # the stair room's east passage ...
@@ -45,13 +52,25 @@ def build() -> Floor:
     g.faces(2)
     f.stairs_up(3, 3, "sea-shrine-b1", "down")               # up to the grotto
     f.stairs_down(30, 22, "sea-shrine-b3", "up")             # back down to the nave
-    for x, y in ((8, 6), (27, 6), (8, 22), (27, 22)):
-        f.deco([["pillar_top"], ["pillar_bottom"]], x, y, fit=True)
-    f.deco([["lectern"]], 17, 25)
-    f.deco([["vines"]], 5, 4, on_wall=True)
+    for x, y in ((9, 5), (27, 5), (8, 21), (27, 21)):
+        f.put("coral_pillar", x, y, 1, 2)                    # the cloister's corner columns
+    f.put("lectern", 14, 26)                                 # the chapter house
+    f.put("copyist_desk", 21, 26)
+    f.put("kelp_wall", 5, 3, 1, 2)
+    f.put("sea_globe", 4, 18)                                # the refectory
+    f.put("barnacle_barrel", 6, 26)
+    f.put("barnacle_barrel", 5, 26)
+    for x, y in ((14, 32), (20, 34), (29, 33)):
+        f.put("drowned_bones", x, y)                         # the ossuary's dead
+    f.put("broken_pillar", 25, 31, 1, 2)
+    f.put("font", 40, 13, 2, 1)                              # the infirmary's healing font
+    f.put("fallen_column", 43, 27, 2, 1)
+    for pid, x, y in (("kelp", 6, 4), ("kelp", 33, 18), ("coral_pink", 27, 20), ("coral_pink", 3, 9),
+                      ("barrel_tipped", 7, 9)):
+        place(f, pid, x, y)                                  # the AR dressing (was props_ar_dress/sea_shrine.py)
     f.npcs += [
-        chest("b2_cell_w", "phoenix_down", "a Phoenix Down", 13, 2),
-        chest("b2_cell_e", "opal_armlet", "an Opal Armlet", 23, 2),
+        chest("b2_cell_w", "phoenix_down", "a Phoenix Down", 13, 3),
+        chest("b2_cell_e", "opal_armlet", "an Opal Armlet", 23, 3),
         chest("b2_chapter_power", "power_gauntlet", "a Power Gauntlet", 24, 27),
         chest("b2_infirmary_axe", "light_axe", "a Light Axe", 42, 10),               # pass CG-2 (C13): FF1's Sea Shrine B2
         chest("b2_ossuary_staff", "mage_staff", "a Mage Staff", 12, 38),   # pass CG-2 (C14)
@@ -73,13 +92,14 @@ def build() -> Floor:
 
 def main() -> None:
     f = build()
-    inspect = [{"x": 18, "y": 1, "text": [
-        "Scratched on the cell wall, a tally of days, then of years, then nothing.",
-        "At the end of it: I STAYED TO KEEP THE GARDEN. THE GARDEN KEPT ME."]},
-        {"x": 10, "y": 8, "text": [
-            "Under the water lies a garden: rows of sea-kale in stone beds, swaying in a current you cannot feel."]}]
-    print(f.write("b2", "Sea Shrine B2: the cloister round a drowned garth; the stair up to the grotto is north-west.\n"
-                  + NOTE, {"down": [30, 21], "up": [3, 5]}, extra={"inspect": inspect}))
+    f.look(18, 2, "Scratched on the cell wall, a tally of days, then of years, then nothing.",
+           "At the end of it: I STAYED TO KEEP THE GARDEN. THE GARDEN KEPT ME.")
+    f.look(10, 8, "Under the water lies a garden: rows of sea-kale in stone beds, swaying in a current you cannot "
+           "feel.")
+    f.look(20, 30, "Niches line the ossuary walls, each with a shell where a name was written.",
+           "The water has taken the names and left the shells.")
+    print(f.write_shrine("b2", "Sea Shrine B2: the cloister round a drowned garth; the stair up to the grotto is "
+                               "north-west.\n" + NOTE, {"down": [30, 21], "up": [3, 5]}))
 
 
 if __name__ == "__main__":

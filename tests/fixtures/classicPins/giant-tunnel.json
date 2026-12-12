@@ -1,0 +1,71 @@
+{
+ "map": "giant-tunnel",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   30,
+   9
+  ],
+  "entrance:west": [
+   1,
+   11
+  ],
+  "exit:overworld/ert_giant": true,
+  "exit:overworld/ert_giant_west": true,
+  "npc:chest_ert_o_tunnel_axe": [
+   4,
+   18
+  ],
+  "npc:chest_ert_o_tunnel_bore": [
+   25,
+   1
+  ],
+  "npc:chest_ert_o_tunnel_dig": [
+   30,
+   15
+  ],
+  "npc:chest_ert_o_tunnel_spoil": [
+   8,
+   12
+  ],
+  "npc:ert_giant": [
+   15,
+   10
+  ],
+  "npc:ert_giant_asleep": [
+   14,
+   6
+  ],
+  "npc:ert_tunnel_prospector": [
+   27,
+   9
+  ],
+  "size": [
+   32,
+   20
+  ]
+ },
+ "moved": {
+  "npc:chest_ert_o_tunnel_bore": {
+   "to": [
+    25,
+    18
+   ],
+   "reason": "classic pass B (CS-L24x): the blind bore at the cavern's north (25, 1) left no room for a wall top over a 2-row face (a classic floor never pads its top); it is cut south of the east cavern instead"
+  },
+  "patch:ert_giant_moved": {
+   "to": [
+    15,
+    10
+   ],
+   "reason": "classic pass B: new; the wedged giant's art leaves the throat on TITAN_FED (his NPC still gates the throat; the head's dead-end cell opens)"
+  },
+  "patch:ert_giant_sleeps": {
+   "to": [
+    13,
+    6
+   ],
+   "reason": "classic pass B: new; the giant curled up asleep in his niche on TITAN_FED (the dead-end niche's two cells)"
+  }
+ }
+}

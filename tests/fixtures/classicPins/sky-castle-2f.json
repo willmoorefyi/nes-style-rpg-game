@@ -1,0 +1,90 @@
+{
+ "map": "sky-castle-2f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   8,
+   26
+  ],
+  "entrance:c_belt": [
+   7,
+   8
+  ],
+  "entrance:d_belt": [
+   31,
+   15
+  ],
+  "entrance:e_belt": [
+   24,
+   6
+  ],
+  "entrance:east": [
+   36,
+   26
+  ],
+  "entrance:f_belt": [
+   19,
+   15
+  ],
+  "entrance:up": [
+   21,
+   5
+  ],
+  "exit:sky-castle-1f/up": true,
+  "exit:sky-castle-1f/up_east": true,
+  "exit:sky-castle-2f/c_belt": true,
+  "exit:sky-castle-2f/d_belt": true,
+  "exit:sky-castle-2f/e_belt": true,
+  "exit:sky-castle-2f/f_belt": true,
+  "exit:sky-castle-3f/arrival": true,
+  "npc:chest_bridge_east_opal": [
+   41,
+   14
+  ],
+  "npc:chest_bridge_ribbon": [
+   10,
+   18
+  ],
+  "npc:chest_bridge_south": [
+   22,
+   31
+  ],
+  "npc:chest_lantern_a": [
+   37,
+   4
+  ],
+  "npc:chest_lantern_b": [
+   37,
+   7
+  ],
+  "npc:wnd_sentry_east": [
+   41,
+   30
+  ],
+  "room:lantern_room": [
+   [
+    36,
+    2,
+    43,
+    8
+   ]
+  ],
+  "size": [
+   46,
+   34
+  ]
+ },
+ "moved": {
+  "room:lantern_room": {
+   "to": [
+    [
+     36,
+     3,
+     43,
+     8
+    ]
+   ],
+   "reason": "CS-L302: a classic floor keeps a wall top over a 2-row face above its topmost floor (it never pads its cells, which are pinned); the blind lantern island (the lantern room) started on row 2, so it starts on row 3 now, its chest at the same column"
+  }
+ }
+}

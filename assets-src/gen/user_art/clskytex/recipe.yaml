@@ -1,0 +1,185 @@
+note: 'Classic pass T0: the Sky Castle''s matched texture set(s); gen/cs2_tex_cut.py
+  --pack cl_sky cuts them'
+sets:
+  cl-tex-sky-tech-fix1:
+    date: '2026-12-11'
+    file: cl-tex-sky-tech-fix1.png
+    layout:
+      cell: 48
+      edges:
+        kerb: true
+        soft: false
+      ground2_char: +
+      guide_px_per_native_px: 1.75
+      job: cl-tex-sky-tech-fix1
+      maps: sky-castle-1f .. -5f
+      pack: cl-tex-sky-tech-fix1
+      pieces:
+      - guide:
+        - 28
+        - 28
+        - 336
+        - 336
+        material: clt_sky_tech_ceiling
+        n: 1
+        native:
+        - 16
+        - 16
+        - 192
+        - 192
+        piece: ceiling
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - cap:
+        - 0
+        - 8
+        foot:
+        - 88
+        - 96
+        guide:
+        - 28
+        - 364
+        - 336
+        - 168
+        material: clt_sky_tech_face
+        n: 2
+        native:
+        - 16
+        - 208
+        - 192
+        - 96
+        one_row:
+        - - 0
+          - 8
+        - - 56
+          - 96
+        piece: face
+        repeat: 48
+        role: texture
+        size:
+        - 192
+        - 96
+        tiling: x
+      - guide:
+        - 406
+        - 28
+        - 336
+        - 336
+        material: clt_sky_tech_floor
+        n: 3
+        native:
+        - 232
+        - 16
+        - 192
+        - 192
+        piece: floor
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 784
+        - 28
+        - 336
+        - 336
+        material: clt_sky_tech_ground2
+        n: 4
+        native:
+        - 448
+        - 16
+        - 192
+        - 192
+        piece: ground2
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 1162
+        - 28
+        - 336
+        - 336
+        material: clt_sky_tech_water
+        n: 5
+        native:
+        - 664
+        - 16
+        - 192
+        - 192
+        piece: water
+        role: texture
+        size:
+        - 192
+        - 192
+        tiling: xy
+      - guide:
+        - 406
+        - 602
+        - 84
+        - 84
+        material: clt_sky_tech_rubble_a
+        n: 6
+        native:
+        - 232
+        - 344
+        - 48
+        - 48
+        piece: rubble_a
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 532
+        - 602
+        - 84
+        - 84
+        material: clt_sky_tech_rubble_b
+        n: 7
+        native:
+        - 304
+        - 344
+        - 48
+        - 48
+        piece: rubble_b
+        role: overlay
+        size:
+        - 48
+        - 48
+        tiling: '-'
+      - guide:
+        - 658
+        - 602
+        - 168
+        - 84
+        material: clt_sky_tech_rubble_c
+        n: 8
+        native:
+        - 376
+        - 344
+        - 96
+        - 48
+        piece: rubble_c
+        role: overlay
+        size:
+        - 96
+        - 48
+        tiling: '-'
+      place: sky_tech
+      render_size:
+      - 1536
+      - 1024
+      tex_pack: cl_sky
+      water: 'the open sky beneath the castle seen from above through a gap in the
+        deck: soft blue sky with white clouds drifting far below; no water'
+    sha256: 462be56e2dae5cd1ffbf614ed3b2fbb2b74eec7f54de43d21c3a2a376b49a949
+    source_size:
+    - 1536
+    - 1024
+    tool: ChatGPT (the user's render)

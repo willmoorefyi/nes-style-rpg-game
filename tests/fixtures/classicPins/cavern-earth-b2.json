@@ -1,0 +1,59 @@
+{
+ "map": "cavern-earth-b2",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:annex": [
+   4,
+   30
+  ],
+  "entrance:arrival": [
+   4,
+   4
+  ],
+  "entrance:down": [
+   43,
+   21
+  ],
+  "exit:cavern-earth-b1/annex_up": true,
+  "exit:cavern-earth-b1/down": true,
+  "exit:cavern-earth-b1/slide": true,
+  "exit:cavern-earth-b3/arrival": true,
+  "npc:chest_ert_d_b2_annex": [
+   2,
+   38
+  ],
+  "npc:chest_ert_d_b2_annex_shaft": [
+   6,
+   42
+  ],
+  "npc:chest_ert_d_b2_east_shore": [
+   37,
+   20
+  ],
+  "npc:chest_ert_d_b2_south_cut": [
+   36,
+   40
+  ],
+  "npc:chest_ert_d_b2_stair_cut": [
+   50,
+   22
+  ],
+  "npc:chest_ert_d_b2_west_shore": [
+   6,
+   22
+  ],
+  "room:annex": [
+   [
+    2,
+    30,
+    10,
+    38
+   ]
+  ],
+  "size": [
+   52,
+   46
+  ]
+ },
+ "moved": {}
+}

@@ -1,0 +1,28 @@
+{
+ "map": "sage-cave",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   16,
+   26
+  ],
+  "exit:overworld/ert_sarda": true,
+  "npc:ert_sarda": [
+   7,
+   5
+  ],
+  "npc:ert_sarda_pupil_a": [
+   4,
+   7
+  ],
+  "npc:ert_sarda_pupil_b": [
+   11,
+   9
+  ],
+  "size": [
+   20,
+   28
+  ]
+ },
+ "moved": {}
+}

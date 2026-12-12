@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BUILT_MAP_IDS, compiled, sourceRaw } from '../helpers/sitesRepo.js';
+import { siteProps } from '../helpers/siteRegistry.js';
 
 /** What counts as interactive (the user's list: graves, coffins, levers, stones, plates, braziers, barrels, shelves,
  *  crates and doors; plus the stands, altars, cages and urns a player would try; CS-2: the ELF sites' biers, niches,
@@ -20,8 +21,8 @@ type Cell = { x: number; y: number };
 type Src = { ground: string; objects?: Obj[]; npcs?: Cell[]; inspect?: Cell[]; patches?: { objects?: Obj[] }[];
   conveyors?: { path: [number, number][] }[] };
 
-const TABLE = JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_props.json', 'utf-8')).kinds as
-  Record<string, { parts: string[]; text: string[] }>;
+const TABLE = siteProps<{ kinds:
+  Record<string, { parts: string[]; text: string[] }> }>().kinds;
 const KIND = new Map(Object.entries(TABLE).flatMap(([k, r]) => r.parts.map((p) => [p, k] as const)));
 
 const kindOf = (o: Obj): string | null => {
@@ -67,7 +68,9 @@ const sheetKinds = (): string[] => {
   const cs2 = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/town/cs2_sites.json', 'utf-8')).pieces as object);
   const ar = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/dungeon/props_ar.json', 'utf-8')).props as object);
   const ice = Object.keys(JSON.parse(readFileSync('assets-src/gen/approved/town/ice_props.json', 'utf-8')).pieces as object);
-  return [...cs1.map((p) => `cs1_${p}`), ...cs2.map((p) => `cs2_${p}`), ...ar.map((p) => `ar_${p}`), ...ice.map((p) => `ice_${p}`)];
+  const cla = ['keep', 'marsh', 'dwell'].flatMap((k) =>   // classic pass A (CS-L220..239)
+    Object.keys(JSON.parse(readFileSync(`assets-src/gen/approved/town/${k}_props.json`, 'utf-8')).pieces as object).map((p) => `${k}_${p}`));
+  return [...cs1.map((p) => `cs1_${p}`), ...cs2.map((p) => `cs2_${p}`), ...ar.map((p) => `ar_${p}`), ...ice.map((p) => `ice_${p}`), ...cla];
 };
 
 describe('L1: every interactive prop answers', () => {

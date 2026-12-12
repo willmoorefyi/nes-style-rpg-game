@@ -19,7 +19,7 @@ entrances:
   down_west: [5, 57]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
@@ -31,7 +31,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 11, 11, 11, 11, 8, 8, 11, 11, 11, 11,
   11, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1,
@@ -54,7 +54,7 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 11, 11, 11, 8, 8, 8,
   8, 8, 11, 11, 11, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 11, 11, 11, 8, 8, 8, 8,
   8, 11, 11, 11, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
@@ -100,7 +100,7 @@ npcs:
 - id: chest_wat_d_b4_closet
   sprite: chest
   x: 20
-  y: 2
+  y: 3
   chestItem: phoenix_down
   chestFlag: CHEST_WAT_D_B4_CLOSET
   dialog: [You found a Phoenix Down!]
@@ -204,4 +204,114 @@ inspect:
 - x: 15
   y: 9
   text: ['The floor among the stacks has given way. Books float in the sinkhole, their ink running out of them in slow blue threads.']
+- x: 6
+  y: 7
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 8
+  y: 7
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 10
+  y: 7
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 19
+  y: 7
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 21
+  y: 7
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 23
+  y: 7
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 6
+  y: 14
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 8
+  y: 14
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 10
+  y: 14
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 19
+  y: 14
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 21
+  y: 14
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 23
+  y: 14
+  text: ['A shelf of swollen, sea-stained books.', 'The ink has run off every page; only the gilt titles remain, in a script you cannot read.']
+- x: 12
+  y: 15
+  text: [A shell-shaped reading stand holding a waterlogged book; its ink has run into clouds.]
+- x: 24
+  y: 4
+  text: ['A bronze globe of the sea, green with age.', 'There is far more water on it than land, and the land is drawn in the wrong places.']
+- x: 4
+  y: 28
+  text: [A copyist's desk with a dry ink pot and a half-copied page., The last line breaks off in the middle of a word.]
+- x: 9
+  y: 27
+  text: &id001 ['A drowned chart of a city of towers and canals, held down by a shell.', 'It is the sea folk''s city, before the water rose over it.']
+- x: 35
+  y: 19
+  text: &id002 ['A temple column, toppled long ago. Coral has grown over the break.']
+- x: 42
+  y: 30
+  text: ['A drowned man''s bones, half buried in shells and coral.']
+- x: 49
+  y: 14
+  text: [A shell-shaped brazier burning with a cold blue-green flame. It gives no heat.]
+- x: 59
+  y: 14
+  text: [A shell-shaped brazier burning with a cold blue-green flame. It gives no heat.]
+- x: 17
+  y: 39
+  text: [A copyist's desk with a dry ink pot and a half-copied page., The last line breaks off in the middle of a word.]
+- x: 36
+  y: 4
+  text: ['Kelp, long and dark, drifting in a current you cannot feel.']
+- x: 3
+  y: 27
+  text: ['Kelp, long and dark, drifting in a current you cannot feel.']
+- x: 38
+  y: 19
+  text: ['Pink coral, grown up out of the grotto''s pool and over the stone.']
+- x: 11
+  y: 31
+  text: ['Pink coral, grown up out of the grotto''s pool and over the stone.']
+- x: 42
+  y: 5
+  text: ['A barrel lies on its side, its lid stove in.', It is empty.]
+- x: 10
+  y: 27
+  text: *id001
+- x: 36
+  y: 19
+  text: *id002
 exit: {map: overworld, entrance: wat_onrac}
+water:
+  rows:
+  - [9, 14, 17]
+  - [10, 14, 17]
+  - [11, 14, 17]
+  - [17, 33, 36]
+  - [17, 39, 43]
+  - [27, 29, 31]
+  - [27, 34, 36]
+  - [27, 39, 41]
+  - [28, 29, 31]
+  - [28, 34, 36]
+  - [28, 39, 41]
+  - [29, 29, 31]
+  - [29, 34, 36]
+  - [29, 39, 41]
+  - [40, 29, 31]
+  - [40, 37, 39]
+  - [41, 29, 31]
+  - [41, 37, 39]
+  - [53, 34, 36]
+  - [53, 46, 48]
+  - [54, 34, 36]
+  - [54, 46, 48]
+  ripple: 12447719
+  glint: 16250863

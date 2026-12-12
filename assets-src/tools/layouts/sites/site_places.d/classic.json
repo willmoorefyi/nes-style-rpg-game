@@ -1,0 +1,660 @@
+{
+ "note": "Classic pass T0 (CS-L208): the main-quest dungeons' place types on their matched texture sets (gen/tex_packs/cl_*.json, materials clt_<place>_<piece>); the props are each dungeon's AR dressing today (props_ar_dress/), which its tranche extends. A fragment of site_places.json merged by sites/site_registry.py (CS-L203)",
+ "types": {
+  "cave_dwelling": {
+   "floors": [
+    "clt_cave_dwelling_floor",
+    "clt_cave_dwelling_ground2"
+   ],
+   "walls": [
+    "clt_cave_dwelling_ceiling",
+    "clt_cave_dwelling_face"
+   ],
+   "props": [
+    "ar_bone_pile",
+    "ar_cobweb",
+    "ar_skull",
+    "dwell_book_niche",
+    "dwell_cauldron",
+    "dwell_cot",
+    "dwell_hearth",
+    "dwell_herb_rack",
+    "dwell_jar_niche",
+    "dwell_jars",
+    "dwell_orb_stand",
+    "dwell_rush_light",
+    "dwell_stump_table",
+    "erc_drift_shelf",
+    "erc_sage_lectern",
+    "erc_reading_orb",
+    "erc_copy_desk",
+    "erc_tide_pool",
+    "erc_sea_window",
+    "erc_star_chart",
+    "erc_book_pile"
+   ],
+   "edges": {
+    "kerb": false,
+    "soft": true,
+    "ground2": "+",
+    "rubble": "clt_cave_dwelling_rubble"
+   }
+  },
+  "citadel": {
+   "floors": [
+    "clt_citadel_floor",
+    "clt_citadel_ground2"
+   ],
+   "walls": [
+    "clt_citadel_ceiling",
+    "clt_citadel_face",
+    "temple_wall_top"
+   ],
+   "props": [
+    "ar_barrels",
+    "ar_bone_pile",
+    "ar_brazier_tall",
+    "ar_cage_floor",
+    "ar_candelabra",
+    "ar_cobweb",
+    "ar_iron_door",
+    "ar_portcullis_closed",
+    "ar_skull",
+    "ar_standing_torch",
+    "ar_wall_chains",
+    "ar_wall_torch",
+    "citadel_blue_banner",
+    "citadel_broken_statue",
+    "citadel_dragon_bones",
+    "citadel_keeper_wraps",
+    "citadel_knight_statue",
+    "citadel_lectern",
+    "citadel_light_veil",
+    "citadel_marble_pillar",
+    "citadel_marble_urn",
+    "citadel_shield_rack",
+    "citadel_stair_down",
+    "citadel_stair_up",
+    "citadel_throne_crowned",
+    "citadel_throne_empty",
+    "citadel_trial_plaque",
+    "citadel_warp_pad"
+   ],
+   "edges": {
+    "kerb": true,
+    "soft": false,
+    "ground2": "+",
+    "rubble": "clt_citadel_rubble"
+   }
+  },
+  "dragon_warren": {
+   "floors": [
+    "clt_dragon_warren_floor",
+    "clt_dragon_warren_ground2",
+    "drg_floor",
+    "carpet"
+   ],
+   "walls": [
+    "clt_dragon_warren_ceiling",
+    "clt_dragon_warren_face",
+    "drg_wall"
+   ],
+   "props": [
+    "ar_bone_pile",
+    "ar_brazier_tall",
+    "ar_candelabra",
+    "ar_clam_altar",
+    "ar_cobweb",
+    "ar_coral_pink",
+    "ar_drake_brazier",
+    "ar_kelp",
+    "ar_lava_vent",
+    "ar_magma_mound",
+    "ar_mushrooms_glow",
+    "ar_skull",
+    "ar_sun_brazier",
+    "ar_wall_torch",
+    "drg_arch",
+    "drg_hoard",
+    "drg_nest",
+    "drg_perch",
+    "drg_pillar",
+    "drg_statue",
+    "drg_statue_big",
+    "drg_throne",
+    "gold_heap",
+    "warren_dead_perch",
+    "warren_egg_shards",
+    "warren_roost_bones",
+    "warren_scale_drift",
+    "warren_stair_up",
+    "warren_ward_stone",
+    "warren_wyvern_nest"
+   ],
+   "edges": {
+    "kerb": false,
+    "soft": true,
+    "ground2": "_",
+    "rubble": "clt_dragon_warren_rubble"
+   }
+  },
+  "earth_cave": {
+   "floors": [
+    "clt_earth_cave_floor",
+    "clt_earth_cave_ground2"
+   ],
+   "walls": [
+    "clt_earth_cave_ceiling",
+    "clt_earth_cave_face"
+   ],
+   "props": [
+    "ar_bar_gate",
+    "ar_barrel_tipped",
+    "ar_barrels",
+    "ar_bone_pile",
+    "ar_cage_floor",
+    "ar_cobweb",
+    "ar_crystal_cluster",
+    "ar_crystal_tall",
+    "ar_mine_cart_gold",
+    "ar_mine_cart_ore",
+    "ar_mushrooms_glow",
+    "ar_skeleton_slumped",
+    "ar_skull",
+    "ar_stalagmite",
+    "ar_stone_coffin",
+    "ar_wall_chains",
+    "ar_wall_torch",
+    "erc_stair_down",
+    "erc_stair_up",
+    "erc_burial_niche",
+    "erc_bone_paving",
+    "erc_ore_vein",
+    "erc_timber_shoring",
+    "erc_rot_seep",
+    "erc_seal_plug",
+    "erc_seal_broken",
+    "erc_bier_ruby",
+    "erc_bier_empty",
+    "erc_giant_wedged",
+    "erc_giant_asleep"
+   ],
+   "edges": {
+    "kerb": false,
+    "soft": true,
+    "ground2": "_",
+    "rubble": "clt_earth_cave_rubble"
+   }
+  },
+  "earth_deep": {
+   "floors": [
+    "clt_earth_deep_floor",
+    "clt_earth_deep_ground2"
+   ],
+   "walls": [
+    "clt_earth_deep_ceiling",
+    "clt_earth_deep_face"
+   ],
+   "props": [
+    "ar_bar_gate",
+    "ar_barrels",
+    "ar_bone_pile",
+    "ar_cage_floor",
+    "ar_cobweb",
+    "ar_crystal_cluster",
+    "ar_crystal_tall",
+    "ar_mine_cart_gold",
+    "ar_mine_cart_ore",
+    "ar_mushrooms_glow",
+    "ar_skeleton_slumped",
+    "ar_skull",
+    "ar_stalagmite",
+    "ar_stone_coffin",
+    "ar_wall_chains",
+    "ar_wall_torch",
+    "erc_deep_stair_down",
+    "erc_deep_stair_up",
+    "erc_ward_circle",
+    "erc_ore_vein",
+    "erc_timber_shoring",
+    "erc_rot_seep",
+    "erc_altar_dull",
+    "erc_altar_lit",
+    "erc_crystal_throne",
+    "erc_dais_steps"
+   ],
+   "edges": {
+    "kerb": false,
+    "soft": true,
+    "ground2": "_",
+    "rubble": "clt_earth_deep_rubble"
+   }
+  },
+  "fiend_past": {
+   "floors": [
+    "clt_fiend_past_floor",
+    "clt_fiend_past_ground2"
+   ],
+   "walls": [
+    "clt_fiend_past_ceiling",
+    "clt_fiend_past_face"
+   ],
+   "props": [
+    "ar_bone_pile",
+    "ar_bookshelf_ruined",
+    "ar_cage_hanging",
+    "ar_candelabra",
+    "ar_cobweb",
+    "ar_fiend_brazier",
+    "ar_iron_door",
+    "ar_ruin_column_rune",
+    "ar_sealed_coffin",
+    "ar_skull",
+    "ar_wall_chains",
+    "ar_wall_torch",
+    "brazier",
+    "clfiend_broken_statue",
+    "clfiend_carved_eye",
+    "clfiend_fallen_column",
+    "clfiend_fiend_plinth",
+    "clfiend_painted_shadow",
+    "clfiend_stair_down",
+    "clfiend_stair_up",
+    "clfiend_time_ring",
+    "clfiend_ward_closed",
+    "clfiend_ward_open",
+    "fallen_l",
+    "fallen_r",
+    "fiend_statue_bottom",
+    "fiend_statue_top",
+    "skulls",
+    "tpillar_bottom",
+    "tpillar_broken_bottom",
+    "tpillar_broken_top",
+    "tpillar_top"
+   ],
+   "edges": {
+    "kerb": true,
+    "soft": false,
+    "ground2": "_",
+    "rubble": "clt_fiend_past_rubble"
+   }
+  },
+  "fiend_ruin": {
+   "floors": [
+    "clt_fiend_ruin_floor",
+    "clt_fiend_ruin_ground2"
+   ],
+   "walls": [
+    "clt_fiend_ruin_ceiling",
+    "clt_fiend_ruin_face"
+   ],
+   "props": [
+    "altar_l",
+    "altar_r",
+    "ar_bone_pile",
+    "ar_cobweb",
+    "ar_skull",
+    "brazier",
+    "clfiend_broken_statue",
+    "clfiend_carved_eye",
+    "clfiend_fallen_column",
+    "clfiend_fiend_plinth",
+    "clfiend_painted_shadow",
+    "clfiend_stair_down",
+    "clfiend_stair_up",
+    "clfiend_time_ring",
+    "clfiend_ward_closed",
+    "clfiend_ward_open",
+    "fallen_l",
+    "fallen_r",
+    "fiend_statue_bottom",
+    "fiend_statue_top",
+    "skulls",
+    "tpillar_bottom",
+    "tpillar_broken_bottom",
+    "tpillar_broken_top",
+    "tpillar_top"
+   ],
+   "edges": {
+    "kerb": true,
+    "soft": false,
+    "ground2": "_",
+    "rubble": "clt_fiend_ruin_rubble"
+   }
+  },
+  "keep_ruin": {
+   "floors": [
+    "clt_keep_ruin_floor",
+    "clt_keep_ruin_ground2"
+   ],
+   "walls": [
+    "clt_keep_ruin_ceiling",
+    "clt_keep_ruin_face"
+   ],
+   "props": [
+    "ar_barrel_tipped",
+    "ar_bone_pile",
+    "ar_bookshelf_ruined",
+    "ar_cage_floor",
+    "ar_cage_hanging",
+    "ar_cobweb",
+    "ar_portcullis_closed",
+    "ar_skeleton_slumped",
+    "ar_skull",
+    "ar_standing_torch",
+    "ar_wall_chains",
+    "ar_wall_torch",
+    "arch_window_top",
+    "fallen_l",
+    "fiend_statue_top",
+    "keep_armour_toppled",
+    "keep_banner_torn",
+    "keep_brazier_dead",
+    "keep_hoard",
+    "keep_masonry_heap",
+    "keep_masonry_wide",
+    "keep_stair_down",
+    "keep_stair_up",
+    "keep_throne_broken",
+    "keep_weapon_rack",
+    "lectern",
+    "pillar_top",
+    "throne",
+    "tpillar_broken_top"
+   ],
+   "edges": {
+    "kerb": true,
+    "soft": false,
+    "ground2": "+",
+    "rubble": "clt_keep_ruin_rubble"
+   }
+  },
+  "marsh_bog": {
+   "floors": [
+    "clt_marsh_bog_floor",
+    "clt_marsh_bog_ground2",
+    "clt_marsh_bog_water"
+   ],
+   "walls": [
+    "clt_marsh_bog_ceiling",
+    "clt_marsh_bog_face"
+   ],
+   "props": [
+    "ar_bar_gate",
+    "ar_bog_lantern",
+    "ar_bone_pile",
+    "ar_brazier_tall",
+    "ar_cage_floor",
+    "ar_cage_hanging",
+    "ar_cauldron_brew",
+    "ar_cobweb",
+    "ar_mushrooms_glow",
+    "ar_sealed_coffin",
+    "ar_skeleton_slumped",
+    "ar_skull",
+    "ar_stalagmite",
+    "ar_stone_coffin",
+    "ar_wall_chains",
+    "ar_wall_torch",
+    "fallen_l",
+    "marsh_barrow_stone",
+    "marsh_bier_crown",
+    "marsh_bier_empty",
+    "marsh_bog_hole_wide",
+    "marsh_coffin",
+    "marsh_drowned_escort",
+    "marsh_reeds",
+    "marsh_stair_down",
+    "marsh_stair_up",
+    "skulls",
+    "tpillar_broken_top",
+    "tpillar_top",
+    "vines"
+   ],
+   "edges": {
+    "kerb": false,
+    "soft": true,
+    "foam": "glint",
+    "ground2": "_",
+    "rubble": "clt_marsh_bog_rubble"
+   }
+  },
+  "mirage": {
+   "floors": [
+    "clt_mirage_floor",
+    "clt_mirage_ground2",
+    "clt_mirage_water"
+   ],
+   "walls": [
+    "clt_mirage_ceiling",
+    "clt_mirage_face"
+   ],
+   "props": [
+    "ar_bone_pile",
+    "ar_cobweb",
+    "ar_obelisk",
+    "ar_sand_urn",
+    "ar_skull",
+    "ar_standing_torch",
+    "ar_sun_brazier",
+    "ar_wall_torch",
+    "mrg_banner",
+    "mrg_bronze_lamp",
+    "mrg_console_off",
+    "mrg_console_on",
+    "mrg_cracked_span",
+    "mrg_fallen_column",
+    "mrg_lectern",
+    "mrg_masonry_heap",
+    "mrg_orrery",
+    "mrg_pillar",
+    "mrg_ring_dark",
+    "mrg_ring_lit",
+    "mrg_sand_crate",
+    "mrg_sand_drift",
+    "mrg_sky_statue",
+    "mrg_stair_down",
+    "mrg_stair_up",
+    "mrg_windlass"
+   ],
+   "edges": {
+    "kerb": true,
+    "soft": false,
+    "ground2": "+",
+    "rubble": "clt_mirage_rubble"
+   }
+  },
+  "sea_shrine": {
+   "floors": [
+    "clt_sea_shrine_floor",
+    "clt_sea_shrine_ground2",
+    "clt_sea_shrine_water"
+   ],
+   "walls": [
+    "clt_sea_shrine_ceiling",
+    "clt_sea_shrine_face"
+   ],
+   "props": [
+    "ar_barrel_tipped",
+    "ar_bone_pile",
+    "ar_bookshelf_ruined",
+    "ar_candelabra",
+    "ar_cobweb",
+    "ar_coral_pink",
+    "ar_kelp",
+    "ar_skeleton_slumped",
+    "ar_skull",
+    "ar_wall_chains",
+    "ssh_barnacle_barrel",
+    "ssh_broken_pillar",
+    "ssh_copyist_desk",
+    "ssh_coral_pillar",
+    "ssh_coral_throne",
+    "ssh_crystal_dark",
+    "ssh_crystal_lit",
+    "ssh_drowned_bones",
+    "ssh_drowned_shelf",
+    "ssh_fallen_column",
+    "ssh_font",
+    "ssh_kelp_wall",
+    "ssh_lectern",
+    "ssh_map_table",
+    "ssh_mermaid_statue",
+    "ssh_pearl_hoard",
+    "ssh_sea_globe",
+    "ssh_shell_brazier",
+    "ssh_stair_down",
+    "ssh_stair_up"
+   ],
+   "edges": {
+    "kerb": true,
+    "soft": false,
+    "foam": "glint",
+    "ground2": "+",
+    "rubble": "clt_sea_shrine_rubble"
+   }
+  },
+  "sky_tech": {
+   "floors": [
+    "clt_sky_tech_floor",
+    "clt_sky_tech_ground2",
+    "clt_sky_tech_water"
+   ],
+   "walls": [
+    "clt_sky_tech_ceiling",
+    "clt_sky_tech_face"
+   ],
+   "props": [
+    "altar_l",
+    "altar_r",
+    "ar_bone_pile",
+    "ar_cobweb",
+    "ar_console",
+    "ar_light_pylon",
+    "ar_pipes",
+    "ar_robot_husk",
+    "ar_skull",
+    "bookshelf_bottom",
+    "bookshelf_top",
+    "brazier",
+    "clsky_archive_shelf",
+    "clsky_chart_table",
+    "clsky_crystal_dim",
+    "clsky_crystal_lit",
+    "clsky_furnace",
+    "clsky_mooring_post",
+    "clsky_piston",
+    "clsky_stair_down",
+    "clsky_stair_up",
+    "clsky_warp_pad",
+    "crate",
+    "crown_cushion",
+    "globe",
+    "gold_heap",
+    "lectern",
+    "map_table_l",
+    "map_table_r",
+    "pillar_bottom",
+    "pillar_top",
+    "statue_bottom",
+    "statue_top",
+    "tpillar_broken_bottom",
+    "tpillar_broken_top"
+   ],
+   "edges": {
+    "kerb": true,
+    "soft": false,
+    "ground2": "+",
+    "rubble": "clt_sky_tech_rubble"
+   }
+  },
+  "volcano": {
+   "floors": [
+    "clt_volcano_floor",
+    "clt_volcano_ground2",
+    "clt_volcano_water"
+   ],
+   "walls": [
+    "clt_volcano_ceiling",
+    "clt_volcano_face"
+   ],
+   "props": [
+    "ar_barrels",
+    "ar_bone_pile",
+    "ar_brazier_tall",
+    "ar_cauldron_fire",
+    "ar_cobweb",
+    "ar_fire_idol",
+    "ar_lava_vent",
+    "ar_magma_mound",
+    "ar_obsidian_spire",
+    "ar_skull",
+    "ar_wall_torch",
+    "gurgu_altar_cold",
+    "gurgu_altar_lit",
+    "gurgu_anvil",
+    "gurgu_ash_drift",
+    "gurgu_ash_statue",
+    "gurgu_basalt_stack",
+    "gurgu_burnt_banner",
+    "gurgu_cult_urn",
+    "gurgu_forge_hearth",
+    "gurgu_fumarole",
+    "gurgu_ingots",
+    "gurgu_offering_bowl",
+    "gurgu_priestess_statue",
+    "gurgu_quench_trough",
+    "gurgu_scorched_bones",
+    "gurgu_stair_down",
+    "gurgu_stair_up",
+    "gurgu_sun_disc",
+    "gurgu_tool_rack"
+   ],
+   "edges": {
+    "kerb": false,
+    "soft": true,
+    "foam": "glint",
+    "ground2": "_",
+    "rubble": "clt_volcano_rubble"
+   }
+  },
+  "waterfall_cave": {
+   "floors": [
+    "clt_waterfall_cave_floor",
+    "clt_waterfall_cave_ground2",
+    "clt_waterfall_cave_water"
+   ],
+   "walls": [
+    "clt_waterfall_cave_ceiling",
+    "clt_waterfall_cave_face"
+   ],
+   "props": [
+    "ar_barrel_tipped",
+    "ar_bone_pile",
+    "ar_cobweb",
+    "ar_kelp",
+    "ar_robot_husk",
+    "ar_skull",
+    "ar_wall_torch",
+    "wfc_automaton_statue",
+    "wfc_brass_lamp",
+    "wfc_clay_jar",
+    "wfc_dripstone",
+    "wfc_falls",
+    "wfc_falls_thin",
+    "wfc_fern_wall",
+    "wfc_footbridge",
+    "wfc_gear_heap",
+    "wfc_workbench"
+   ],
+   "edges": {
+    "kerb": false,
+    "soft": true,
+    "foam": "glint",
+    "ground2": "+",
+    "rubble": "clt_waterfall_cave_rubble"
+   }
+  }
+ }
+}

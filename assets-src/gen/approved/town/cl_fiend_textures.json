@@ -1,0 +1,343 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_fiend_past_rubble_a_0_0",
+   "clt_fiend_past_rubble_b_0_0",
+   "clt_fiend_past_rubble_c_0_0",
+   "clt_fiend_past_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "clt_fiend_ruin_rubble_a_0_0",
+   "clt_fiend_ruin_rubble_b_0_0",
+   "clt_fiend_ruin_rubble_c_0_0",
+   "clt_fiend_ruin_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_fiend_past_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_fiend_past_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_fiend_past_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_fiend_past_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "clt_fiend_ruin_ceiling": [
+   0,
+   288,
+   192,
+   192
+  ],
+  "clt_fiend_ruin_face": [
+   192,
+   288,
+   192,
+   96
+  ],
+  "clt_fiend_ruin_floor": [
+   384,
+   288,
+   192,
+   192
+  ],
+  "clt_fiend_ruin_ground2": [
+   576,
+   288,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: the Temple of Fiends and the Temple of the Past's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) fiend_past, fiend_ruin; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-fiend-past": {
+   "checks": {
+    "ceiling0_face0": 0.927,
+    "ceiling191_face0": 0.894,
+    "courses_corr": 0.915,
+    "face7_face56": 1.43,
+    "face_ceiling_shared": 12,
+    "floor_ground2_dluma": 44.24
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-fiend-past.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 1.9,
+     "band_y": 3.64,
+     "colours": 16,
+     "despeckled": 187,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 2.722,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.161,
+      "overlap": 24
+     },
+     "seam_x": 0.663,
+     "seam_y": 0.58
+    },
+    "face": {
+     "band_x": 1.82,
+     "colours": 16,
+     "despeckled": 40,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.823
+    },
+    "floor": {
+     "band_x": 2.31,
+     "band_y": 6.93,
+     "colours": 16,
+     "despeckled": 124,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.774,
+      "overlap": 0
+     },
+     "repair_y": {
+      "before": 1.495,
+      "overlap": 0
+     },
+     "seam_x": 1.774,
+     "seam_y": 1.495
+    },
+    "ground2": {
+     "band_x": 3.3,
+     "band_y": 6.92,
+     "colours": 16,
+     "despeckled": 87,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "seam_x": 0.613,
+     "seam_y": 1.094
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 4,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 4,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "fiend_past",
+   "scale": 1.0,
+   "sha256": "ca46acf98c6a04301590c8e8842fd0ec2245c2ef06cc31a3604756a95fe9c101",
+   "source_size": [
+    1536,
+    1024
+   ]
+  },
+  "cl-tex-fiend-ruin": {
+   "checks": {
+    "ceiling0_face0": 1.362,
+    "ceiling191_face0": 1.175,
+    "courses_corr": 0.874,
+    "face7_face56": 1.518,
+    "face_ceiling_shared": 15,
+    "floor_ground2_dluma": 7.87
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-fiend-ruin.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 1.72,
+     "band_y": 8.91,
+     "colours": 16,
+     "despeckled": 132,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.79,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.501,
+      "overlap": 24
+     },
+     "seam_x": 1.351,
+     "seam_y": 1.236
+    },
+    "face": {
+     "band_x": 2.97,
+     "colours": 16,
+     "despeckled": 54,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.228
+    },
+    "floor": {
+     "band_x": 4.8,
+     "band_y": 4.86,
+     "colours": 16,
+     "despeckled": 179,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.766,
+      "overlap": 24
+     },
+     "seam_x": 0.447,
+     "seam_y": 1.025
+    },
+    "ground2": {
+     "band_x": 3.62,
+     "band_y": 7.65,
+     "colours": 16,
+     "despeckled": 99,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.254,
+      "overlap": 0
+     },
+     "seam_x": 1.254,
+     "seam_y": 0.85
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 2,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "fiend_ruin",
+   "scale": 1.0,
+   "sha256": "80aeb0a04c4610f44c97b70d38aea5fb9d6309cd094df855cadd8ca0caa96ba2",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_fiend_textures",
+ "source": "gen/user_art/clfiendtex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

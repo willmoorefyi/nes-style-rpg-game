@@ -1,0 +1,209 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_marsh_bog_rubble_a_0_0",
+   "clt_marsh_bog_rubble_b_0_0",
+   "clt_marsh_bog_rubble_c_0_0",
+   "clt_marsh_bog_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_marsh_bog_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_marsh_bog_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_marsh_bog_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_marsh_bog_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "clt_marsh_bog_water": [
+   768,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: the Marsh Cave's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) marsh_bog; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-marsh-bog": {
+   "checks": {
+    "ceiling0_face0": 0.563,
+    "ceiling191_face0": 0.566,
+    "courses_corr": 0.986,
+    "face7_face56": 2.209,
+    "face_ceiling_shared": 15,
+    "floor_ground2_dluma": 27.48
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-marsh-bog.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 2.76,
+     "band_y": 8.71,
+     "colours": 16,
+     "despeckled": 89,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.14,
+     "seam_y": 1.196
+    },
+    "face": {
+     "band_x": 11.82,
+     "colours": 16,
+     "despeckled": 35,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.193
+    },
+    "floor": {
+     "band_x": 6.45,
+     "band_y": 2.51,
+     "colours": 16,
+     "despeckled": 107,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 2.426,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.512,
+      "overlap": 24
+     },
+     "seam_x": 1.271,
+     "seam_y": 1.047
+    },
+    "ground2": {
+     "band_x": 2.63,
+     "band_y": 6.8,
+     "colours": 16,
+     "despeckled": 135,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.782,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.341,
+      "overlap": 24
+     },
+     "seam_x": 1.414,
+     "seam_y": 0.549
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 1,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 120"
+    },
+    "water": {
+     "band_x": 2.26,
+     "band_y": 8.93,
+     "colours": 16,
+     "despeckled": 89,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.495,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.229,
+      "overlap": 24
+     },
+     "seam_x": 1.434,
+     "seam_y": 0.134
+    }
+   },
+   "place": "marsh_bog",
+   "scale": 1.0,
+   "sha256": "ef2e98db35c08a5f6e31c13f7f5ca25642e31442d9c737fd77e99bef332d6854",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_marsh_textures",
+ "source": "gen/user_art/clmarshtex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

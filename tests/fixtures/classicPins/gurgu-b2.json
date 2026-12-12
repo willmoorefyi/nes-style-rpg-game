@@ -1,0 +1,92 @@
+{
+ "map": "gurgu-b2",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   55,
+   7
+  ],
+  "entrance:down": [
+   58,
+   24
+  ],
+  "entrance:forge": [
+   5,
+   27
+  ],
+  "entrance:west": [
+   6,
+   7
+  ],
+  "exit:gurgu-b1/down": true,
+  "exit:gurgu-b1/west": true,
+  "exit:gurgu-b3/arrival": true,
+  "exit:gurgu-b3/forge": true,
+  "npc:chest_gallery_bend": [
+   2,
+   17
+  ],
+  "npc:chest_gallery_giant_sword": [
+   52,
+   2
+  ],
+  "npc:chest_gallery_north_east": [
+   46,
+   2
+  ],
+  "npc:chest_gallery_north_mid": [
+   30,
+   2
+  ],
+  "npc:chest_gallery_north_west": [
+   18,
+   2
+  ],
+  "npc:chest_gallery_south_east": [
+   46,
+   31
+  ],
+  "npc:chest_gallery_south_mid": [
+   30,
+   31
+  ],
+  "npc:chest_gallery_south_west": [
+   14,
+   31
+  ],
+  "size": [
+   64,
+   34
+  ]
+ },
+ "moved": {
+  "npc:chest_gallery_giant_sword": {
+   "to": [
+    52,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  },
+  "npc:chest_gallery_north_east": {
+   "to": [
+    46,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  },
+  "npc:chest_gallery_north_mid": {
+   "to": [
+    30,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  },
+  "npc:chest_gallery_north_west": {
+   "to": [
+    18,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  }
+ }
+}

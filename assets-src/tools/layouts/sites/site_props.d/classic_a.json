@@ -1,0 +1,249 @@
+{
+ "note": "Classic pass tranche A (classic-a, CS-L220..239): the prop kinds and poses of the Western Keep, the Marsh Cave and Matoya's cave (their packs keep_props, marsh_props, dwell_props, gen/cla_art_cut.py) and the kit parts they keep; a fragment of site_props.json merged by sites/site_registry.py (T0, CS-L203)",
+ "kinds": {
+  "dwell_book_niche": {
+   "parts": [
+    "dwell_book_niche"
+   ],
+   "text": [
+    "Spellbooks stacked in a niche, their spines cracked, a candle stub on top.",
+    "One is open at a page on eyes: how to see with one, and how to see without."
+   ]
+  },
+  "dwell_cauldron": {
+   "parts": [
+    "dwell_cauldron"
+   ],
+   "text": [
+    "A black cauldron of thick green brew. One bubble rises, and thinks better of it."
+   ]
+  },
+  "dwell_cot": {
+   "parts": [
+    "dwell_cot"
+   ],
+   "text": [
+    "A witch's cot of bent branches and straw, under a patched violet quilt.",
+    "It has not been made in weeks. Who would make it for her?"
+   ]
+  },
+  "dwell_hearth": {
+   "parts": [
+    "dwell_hearth"
+   ],
+   "text": [
+    "A hearth dug into the earth, a low fire of root and peat under an iron pot."
+   ]
+  },
+  "dwell_herb_rack": {
+   "parts": [
+    "dwell_herb_rack"
+   ],
+   "text": [
+    "Herbs, garlic and mushrooms hang drying from a rack of bent sticks. A dried lizard too."
+   ]
+  },
+  "dwell_jar_niche": {
+   "parts": [
+    "dwell_jar_niche"
+   ],
+   "text": [
+    "A niche of jars and stoppered bottles. Every label is in a hand no one else could read."
+   ]
+  },
+  "dwell_jars": {
+   "parts": [
+    "dwell_jars"
+   ],
+   "text": [
+    "Big clay jars, lidded. Something inside one of them shifts when you knock."
+   ]
+  },
+  "dwell_orb_stand": {
+   "parts": [
+    "dwell_orb_stand"
+   ],
+   "text": [
+    "A stand of twisted root with three claws at its top."
+   ]
+  },
+  "dwell_rush_light": {
+   "parts": [
+    "dwell_rush_light"
+   ],
+   "text": [
+    "A rush light in an iron holder, burning low and smoky."
+   ]
+  },
+  "dwell_stump_table": {
+   "parts": [
+    "dwell_stump_table"
+   ],
+   "text": [
+    "A stump table: a melted candle, a cracked teacup, a scatter of dried beans."
+   ]
+  },
+  "keep_armour_toppled": {
+   "parts": [
+    "keep_armour_toppled"
+   ],
+   "text": [
+    "Elven plate fallen from its stand, the green-gold enamel chipped. Whoever wore it left in a hurry, or not at all."
+   ]
+  },
+  "keep_banner_torn": {
+   "parts": [
+    "keep_banner_torn"
+   ],
+   "text": [
+    "A faded elven banner, a gold tree on green, torn to ribbons."
+   ]
+  },
+  "keep_brazier_dead": {
+   "parts": [
+    "keep_brazier_dead"
+   ],
+   "text": [
+    "A cold iron brazier, its bowl full of old grey ash."
+   ]
+  },
+  "keep_gargoyle": {
+   "parts": [
+    "fiend_statue_top"
+   ],
+   "text": [
+    "A stone gargoyle crouches on its plinth, wings folded, claws sunk in the stone."
+   ]
+  },
+  "keep_hoard": {
+   "parts": [
+    "keep_hoard"
+   ],
+   "text": [
+    "Spilled gold, a silver goblet, a tarnished circlet: everything the keep's people left, heaped by a hand that wanted it all."
+   ]
+  },
+  "keep_masonry_heap": {
+   "parts": [
+    "keep_masonry_heap"
+   ],
+   "text": [
+    "Fallen masonry: broken blocks and a carved corbel, where the roof came down."
+   ]
+  },
+  "keep_masonry_wide": {
+   "parts": [
+    "keep_masonry_wide"
+   ],
+   "text": [
+    "A broken lintel and rubble, heaped where the roof came down."
+   ]
+  },
+  "keep_throne_broken": {
+   "parts": [
+    "keep_throne_broken"
+   ],
+   "text": [
+    "A second throne, cold grey stone. Its velvet has rotted to threads and its back is split."
+   ]
+  },
+  "keep_weapon_rack": {
+   "parts": [
+    "keep_weapon_rack"
+   ],
+   "text": [
+    "A weapon rack, its pegs rotted. One notched sword and a broken spear are all the keep's guard left behind."
+   ]
+  },
+  "marsh_barrow_stone": {
+   "parts": [
+    "marsh_barrow_stone"
+   ],
+   "text": [
+    "A standing stone carved with worn elven knotwork. The moss grows only on its north side."
+   ]
+  },
+  "marsh_bier": {
+   "parts": [
+    "marsh_bier_crown",
+    "marsh_bier_empty"
+   ],
+   "text": [
+    "A low bier of barrow stone carved with reeds, a rotted green cloth over it."
+   ]
+  },
+  "marsh_coffin": {
+   "parts": [
+    "marsh_coffin"
+   ],
+   "text": [
+    "A coffin of black bog oak, sunk in the peat. The elven leaf on its lid is worn almost smooth.",
+    "Whoever lies in it has lain there longer than the keep has stood."
+   ]
+  },
+  "marsh_drowned_escort": {
+   "parts": [
+    "marsh_drowned_escort"
+   ],
+   "text": [
+    "The bones of an elven soldier lie in the peat, a green-gold shield half sunk beside them.",
+    "One of the king's lost escort. Reeds grow through his ribs."
+   ]
+  },
+  "marsh_reeds": {
+   "parts": [
+    "marsh_reeds"
+   ],
+   "text": [
+    "Dead bog reeds and two bulrush heads. The water at their roots is black and still."
+   ]
+  }
+ },
+ "poses": {
+  "ar_bar_gate": "standing",
+  "ar_bog_lantern": "standing",
+  "ar_cage_hanging": "standing",
+  "ar_cauldron_brew": "standing",
+  "ar_portcullis_closed": "standing",
+  "ar_standing_torch": "standing",
+  "arch_window": "standing",
+  "dwell_book_niche": "standing",
+  "dwell_cauldron": "standing",
+  "dwell_cot": "lying",
+  "dwell_hearth": "standing",
+  "dwell_herb_rack": "standing",
+  "dwell_jar_niche": "standing",
+  "dwell_jars": "standing",
+  "dwell_orb_stand": "standing",
+  "dwell_rush_light": "standing",
+  "dwell_stump_table": "standing",
+  "fallen_l": "lying",
+  "fiend_statue": "standing",
+  "fiend_statue_top": "standing",
+  "keep_armour_toppled": "lying",
+  "keep_banner_torn": "standing",
+  "keep_brazier_dead": "standing",
+  "keep_hoard": "lying",
+  "keep_masonry_heap": "lying",
+  "keep_masonry_wide": "lying",
+  "keep_stair_down": "floor",
+  "keep_stair_up": "floor",
+  "keep_throne_broken": "standing",
+  "keep_weapon_rack": "standing",
+  "marsh_barrow_stone": "standing",
+  "marsh_bier_crown": "lying",
+  "marsh_bier_empty": "lying",
+  "marsh_bog_hole": "floor",
+  "marsh_bog_hole_wide": "floor",
+  "marsh_coffin": "lying",
+  "marsh_drowned_escort": "lying",
+  "marsh_reeds": "standing",
+  "marsh_stair_down": "floor",
+  "marsh_stair_up": "floor",
+  "pillar": "standing",
+  "throne": "standing",
+  "tpillar": "standing",
+  "tpillar_broken": "standing",
+  "vines": "standing"
+ }
+}

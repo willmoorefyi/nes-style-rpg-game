@@ -1,114 +1,32 @@
 """AR-P2: where the AR dungeon props stand, per map: (prop id, x, y) of the prop's top-left cell (layouts/props_ar.py
 `place`). common.Room.write dresses every map listed here, so the region scripts stay as they are. The cells were
 picked off the paths: wall props on two-row wall faces, tall props with their upper rows on the wall face behind them,
-floor props in open floor, none next to an NPC, chest, stair, door, transition, inspect cell or patch, none on a hazard,
-bridge or (Ice Cavern) on or beside the sheet ice, and none cutting the floor in two. Lit props get their flame ambient.
+floor props in open floor, none next to an NPC, chest, stair, door, transition, inspect cell or patch, none on a hazard
+or bridge, and none cutting the floor in two. Lit props get their flame ambient.
+
+Classic pass T0 (CS-L202): the table is split one file per dungeon, `props_ar_dress/<dungeon>.py` (each its own
+`DRESS`), merged here in file order; a map id in two files stops the build. A tranche converting a dungeon edits only
+its own file (or moves the rows into its scripts, as the Ice Cavern did, and deletes the file).
 """
-DRESS: dict[str, list[tuple[str, int, int]]] = {
-    "marsh-cave-b1": [("stone_coffin", 25, 5), ("cage_hanging", 37, 5), ("bog_lantern", 28, 41),
-        ("mushrooms_glow", 49, 28), ("bone_pile", 12, 24), ("skull", 37, 42)],
-    "marsh-cave-b2": [("bar_gate", 8, 6), ("sealed_coffin", 55, 31), ("stalagmite", 5, 24), ("wall_torch", 43, 6),
-        ("wall_torch", 58, 6), ("cobweb", 24, 24), ("cauldron_brew", 43, 33), ("mushrooms_glow", 6, 36),
-        ("skeleton_slumped", 8, 13), ("bog_lantern", 22, 33)],
-    "marsh-cave-b3": [("stone_coffin", 2, 2), ("sealed_coffin", 56, 41), ("cage_hanging", 20, 17),
-        ("wall_torch", 52, 4), ("wall_chains", 10, 46), ("cobweb", 36, 47), ("bone_pile", 6, 17),
-        ("mushrooms_glow", 10, 5), ("cage_floor", 48, 12)],
-    # KEEP (playtest 2026-12-03): the ruined keep, its torches dead but by the throne (2F's wall and standing torch)
-    "western-keep-1f": [("portcullis_closed", 7, 4), ("bookshelf_ruined", 31, 13), ("cage_hanging", 26, 5),
-        ("cobweb", 13, 4), ("cobweb", 23, 5), ("cobweb", 11, 16), ("cobweb", 25, 16), ("cobweb", 33, 4),
-        ("cobweb", 2, 12), ("cobweb", 33, 13), ("cobweb", 16, 5), ("wall_chains", 3, 12), ("wall_chains", 8, 12),
-        ("wall_chains", 20, 12), ("barrel_tipped", 16, 27), ("skull", 19, 26), ("skeleton_slumped", 2, 22),
-        ("bone_pile", 9, 23), ("skull", 33, 22), ("bone_pile", 26, 23), ("barrel_tipped", 22, 23),
-        ("bone_pile", 22, 17)],
-    "western-keep-2f": [("standing_torch", 22, 4), ("wall_torch", 11, 3), ("cobweb", 8, 12), ("wall_chains", 23, 12),
-        ("cobweb", 6, 4), ("cobweb", 27, 5), ("cobweb", 31, 4), ("cobweb", 2, 5), ("cobweb", 22, 3),
-        ("cage_floor", 6, 21), ("barrel_tipped", 27, 21), ("skeleton_slumped", 15, 21), ("bone_pile", 2, 11),
-        ("skull", 31, 14), ("bone_pile", 18, 20)],
-    "cavern-earth-b1": [("crystal_tall", 4, 2), ("stalagmite", 42, 2), ("wall_torch", 21, 12), ("cobweb", 38, 17),
-        ("mine_cart_ore", 30, 29), ("crystal_cluster", 6, 7), ("bone_pile", 21, 29), ("barrels", 41, 7)],
-    "cavern-earth-b2": [("crystal_tall", 19, 14), ("stalagmite", 31, 14), ("wall_torch", 23, 4), ("wall_chains", 8, 28),
-        ("mine_cart_gold", 26, 27), ("crystal_cluster", 40, 24), ("skull", 16, 18), ("mushrooms_glow", 46, 22)],
-    "cavern-earth-b3": [("bar_gate", 16, 11), ("stalagmite", 35, 8), ("crystal_tall", 7, 33), ("wall_torch", 30, 8),
-        ("cobweb", 12, 12), ("cage_floor", 31, 27), ("crystal_cluster", 27, 18), ("bone_pile", 36, 27)],
-    "cavern-earth-b4": [("crystal_tall", 6, 5), ("stone_coffin", 44, 5), ("wall_torch", 25, 36),
-        ("wall_chains", 27, 4), ("crystal_cluster", 42, 31), ("skeleton_slumped", 20, 19), ("mine_cart_ore", 23, 19)],
-    "cavern-earth-b5": [("crystal_tall", 12, 2), ("crystal_tall", 22, 2), ("wall_torch", 26, 3),
-        ("wall_torch", 9, 28), ("crystal_cluster", 20, 12), ("skull", 13, 12)],
-    "giant-tunnel": [("stalagmite", 24, 3), ("wall_torch", 1, 3), ("wall_torch", 11, 6), ("mine_cart_ore", 27, 14),
-        ("barrels", 3, 14), ("barrel_tipped", 19, 9), ("cage_floor", 24, 7)],
-    "gurgu-b1": [("magma_mound", 12, 8), ("obsidian_spire", 47, 5), ("brazier_tall", 23, 36), ("wall_torch", 43, 5),
-        ("lava_vent", 47, 32), ("bone_pile", 52, 27)],
-    "gurgu-b2": [("fire_idol", 9, 10), ("obsidian_spire", 56, 19), ("wall_torch", 31, 10), ("wall_torch", 17, 10),
-        ("lava_vent", 44, 13), ("cauldron_fire", 31, 21)],
-    "gurgu-b3": [("magma_mound", 15, 25), ("fire_idol", 25, 8), ("brazier_tall", 22, 18), ("obsidian_spire", 27, 8),
-        ("wall_torch", 12, 8), ("wall_torch", 34, 18), ("lava_vent", 3, 20), ("barrels", 13, 36),
-        ("bone_pile", 22, 24)],
-    "gurgu-b4": [("magma_mound", 6, 6), ("obsidian_spire", 47, 5), ("fire_idol", 41, 33), ("wall_torch", 29, 5),
-        ("lava_vent", 47, 35), ("cauldron_fire", 40, 38), ("skull", 4, 8)],
-    "gurgu-b5": [("fire_idol", 17, 2), ("fire_idol", 24, 11), ("brazier_tall", 6, 11), ("wall_torch", 3, 24),
-        ("wall_torch", 26, 24), ("lava_vent", 16, 14)],
-    "sea-shrine-b1": [("kelp", 11, 3), ("candelabra", 27, 5), ("wall_chains", 18, 2), ("coral_pink", 12, 18),
-        ("barrel_tipped", 24, 18), ("skeleton_slumped", 7, 11)],
-    "sea-shrine-b2": [("kelp", 6, 4), ("kelp", 33, 18), ("coral_pink", 27, 20), ("coral_pink", 3, 9),
-        ("barrel_tipped", 7, 9)],
-    "sea-shrine-b3": [("bookshelf_ruined", 8, 7), ("kelp", 40, 7), ("candelabra", 26, 5), ("coral_pink", 10, 24),
-        ("skeleton_slumped", 26, 24)],
-    "sea-shrine-b4": [("kelp", 36, 3), ("kelp", 3, 26), ("coral_pink", 38, 19), ("coral_pink", 11, 31),
-        ("barrel_tipped", 42, 5)],
-    "sea-shrine-b5": [("kelp", 18, 48), ("candelabra", 13, 48), ("coral_pink", 6, 55)],
-    "waterfall-cave": [("kelp", 8, 2), ("wall_torch", 24, 9), ("robot_husk", 8, 15), ("barrel_tipped", 20, 4),
-        ("skull", 16, 15)],
-    "sky-castle-1f": [("light_pylon", 9, 5), ("pipes", 34, 10), ("light_pylon", 11, 28), ("console", 29, 29),
-        ("robot_husk", 21, 7)],
-    "sky-castle-2f": [("pipes", 18, 3), ("light_pylon", 40, 23), ("console", 8, 29), ("robot_husk", 4, 6),
-        ("console", 21, 17)],
-    "sky-castle-3f": [("light_pylon", 5, 5), ("pipes", 31, 5), ("console", 16, 26), ("robot_husk", 2, 23)],
-    "sky-castle-4f": [("pipes", 8, 3), ("light_pylon", 39, 12), ("light_pylon", 8, 21), ("console", 24, 5),
-        ("robot_husk", 23, 23)],
-    "sky-castle-5f": [("light_pylon", 8, 4), ("light_pylon", 17, 4), ("console", 10, 30)],
-    "mirage-1f": [("obelisk", 2, 2), ("standing_torch", 35, 2), ("wall_torch", 12, 32), ("wall_torch", 33, 25),
-        ("sand_urn", 13, 17), ("sun_brazier", 24, 15), ("sand_urn", 21, 33)],
-    "mirage-2f": [("obelisk", 27, 3), ("standing_torch", 5, 21), ("wall_torch", 9, 3), ("sand_urn", 28, 26),
-        ("sun_brazier", 26, 15)],
-    "mirage-3f": [("obelisk", 6, 4), ("wall_torch", 23, 5), ("sun_brazier", 7, 18), ("sand_urn", 20, 18)],
-    "past-temple-1": [("ruin_column_rune", 17, 2), ("sealed_coffin", 6, 30), ("cage_hanging", 33, 30),
-        ("wall_torch", 36, 10), ("wall_torch", 3, 10), ("cobweb", 16, 16), ("fiend_brazier", 19, 32),
-        ("bone_pile", 26, 13)],
-    "past-temple-2": [("bookshelf_ruined", 18, 16), ("ruin_column_rune", 25, 35), ("candelabra", 36, 18),
-        ("ruin_column_rune", 6, 18), ("wall_torch", 19, 28), ("wall_chains", 25, 15), ("cobweb", 12, 17),
-        ("fiend_brazier", 16, 38), ("fiend_brazier", 23, 7)],
-    "past-temple-3": [("iron_door", 11, 1), ("sealed_coffin", 4, 40), ("ruin_column_rune", 27, 40),
-        ("wall_torch", 28, 25), ("wall_torch", 27, 7), ("fiend_brazier", 5, 21), ("skull", 5, 31)],
-    "past-temple-4": [("ruin_column_rune", 6, 3), ("cage_hanging", 31, 3), ("candelabra", 15, 11),
-        ("wall_torch", 4, 30), ("cobweb", 28, 30), ("fiend_brazier", 18, 20)],
-    "past-temple-5": [("ruin_column_rune", 4, 2), ("sealed_coffin", 41, 2), ("ruin_column_rune", 10, 26),
-        ("wall_torch", 32, 25), ("wall_torch", 20, 1), ("wall_chains", 30, 1), ("fiend_brazier", 5, 15),
-        ("fiend_brazier", 35, 14)],
-    "past-chaos": [("ruin_column_rune", 4, 2), ("ruin_column_rune", 6, 25), ("wall_torch", 25, 1),
-        ("wall_torch", 23, 24), ("fiend_brazier", 16, 4), ("fiend_brazier", 14, 26)],
-    "citadel-1f": [("portcullis_closed", 10, 6), ("brazier_tall", 29, 36), ("standing_torch", 22, 7),
-        ("wall_torch", 31, 10), ("wall_torch", 16, 7), ("wall_torch", 9, 13), ("cage_floor", 17, 26),
-        ("barrels", 18, 23)],
-    "citadel-2f": [("iron_door", 11, 2), ("candelabra", 34, 17), ("brazier_tall", 5, 17), ("wall_torch", 24, 3),
-        ("wall_torch", 17, 17), ("wall_chains", 26, 16), ("cage_floor", 26, 7)],
-    "citadel-3f": [("standing_torch", 3, 4), ("standing_torch", 51, 6), ("candelabra", 26, 4), ("wall_torch", 38, 6),
-        ("wall_torch", 15, 4)],
-    # pass CD (docs/CARDIA_PLAN.md 5.4): Cardia Deep. Village torches every 6-10 face cells, one torch at each
-    # warren stair; the Court's braziers flank the dais; a magma mound by each nest; the Sanctum lit green; the
-    # Grotto's sea props; the wyverns' bones in every warren
-    "cardia-deep": [
-        ("wall_torch", 45, 5), ("wall_torch", 51, 5), ("wall_torch", 58, 5), ("wall_torch", 65, 5),
-        ("brazier_tall", 48, 5), ("brazier_tall", 61, 5), ("sun_brazier", 49, 9), ("sun_brazier", 60, 9),
-        ("wall_torch", 15, 5), ("wall_torch", 23, 5), ("wall_torch", 31, 5),
-        ("wall_torch", 17, 22), ("wall_torch", 27, 22), ("wall_torch", 35, 22), ("wall_torch", 42, 22),
-        ("drake_brazier", 16, 28), ("drake_brazier", 44, 28),
-        ("candelabra", 6, 20), ("mushrooms_glow", 2, 21), ("mushrooms_glow", 10, 21), ("mushrooms_glow", 10, 32),
-        ("wall_torch", 54, 23), ("wall_torch", 64, 23), ("magma_mound", 53, 25), ("magma_mound", 62, 25),
-        ("magma_mound", 53, 32), ("magma_mound", 62, 32), ("lava_vent", 66, 24), ("lava_vent", 66, 36),
-        ("wall_torch", 22, 38), ("wall_torch", 34, 38), ("wall_torch", 48, 38),
-        ("wall_torch", 4, 36), ("wall_torch", 12, 36), ("coral_pink", 13, 40), ("coral_pink", 5, 44),
-        ("kelp", 2, 40), ("kelp", 16, 41), ("clam_altar", 2, 43), ("wall_torch", 3, 50),
-        ("wall_torch", 2, 5), ("wall_torch", 62, 41), ("wall_torch", 32, 51), ("wall_torch", 55, 51),
-        ("wall_torch", 19, 51),
-        ("bone_pile", 7, 8), ("bone_pile", 67, 44), ("bone_pile", 32, 56), ("bone_pile", 55, 55), ("bone_pile", 19, 55)],
-}
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+DIR = Path(__file__).resolve().with_name("props_ar_dress")
+
+
+def _load() -> dict[str, list[tuple[str, int, int]]]:
+    out: dict[str, list[tuple[str, int, int]]] = {}
+    for f in sorted(DIR.glob("*.py")):
+        spec = importlib.util.spec_from_file_location(f"props_ar_dress_{f.stem}", f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for mid, rows in mod.DRESS.items():
+            if mid in out:
+                raise SystemExit(f"props_ar_maps: {mid} is dressed in two files ({f.name} and another)")
+            out[mid] = rows
+    return out
+
+
+DRESS: dict[str, list[tuple[str, int, int]]] = _load()

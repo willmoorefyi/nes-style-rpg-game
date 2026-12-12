@@ -1,0 +1,58 @@
+{
+ "map": "cavern-earth-b1",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:annex_up": [
+   38,
+   6
+  ],
+  "entrance:arrival": [
+   23,
+   39
+  ],
+  "entrance:down": [
+   9,
+   6
+  ],
+  "entrance:slide": [
+   23,
+   20
+  ],
+  "exit:cavern-earth-b2/annex": true,
+  "exit:cavern-earth-b2/arrival": true,
+  "exit:overworld/ert_earth_cave": true,
+  "npc:chest_ert_d_b1_crawl": [
+   46,
+   26
+  ],
+  "npc:chest_ert_d_b1_drift_e": [
+   35,
+   18
+  ],
+  "npc:chest_ert_d_b1_drift_w": [
+   30,
+   13
+  ],
+  "npc:chest_ert_d_b1_mouth": [
+   30,
+   37
+  ],
+  "npc:chest_ert_d_b1_ore": [
+   8,
+   39
+  ],
+  "npc:chest_ert_d_b1_seam": [
+   10,
+   25
+  ],
+  "npc:ert_d_prospector": [
+   27,
+   30
+  ],
+  "size": [
+   48,
+   42
+  ]
+ },
+ "moved": {}
+}

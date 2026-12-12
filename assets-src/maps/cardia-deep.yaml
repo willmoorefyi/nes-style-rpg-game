@@ -4,7 +4,7 @@
 # Distinct: five island stairs that all end under one roof, each through a short wild warren of roosting wyverns and a wing-shaped ward arch; a hatchery of ember nests beside a steaming spring channel; a sea grotto pool under the west islet; a court where the eldest receives the party before a throne carved as a seated dragon.
 # Topology: one map, no floors: overworld (ord_bahamut, ord_isle_north, ord_isle_east, ord_isle_stack, ord_isle_west) -> five warrens -> Wyrmhall -> Court | Roost | Sanctum | Hatchery | Market | Gate hall | Grotto -> Hoard; every stair leads back to its own islet; no boss.
 # The north and west warrens join their districts from the side (east-west), where no wall face takes the 4x3 wing arch: two drg_statue gate-posts flank those mouths instead (plan 5.4).
-# legend: W wall top  F wall face  - village floor  % warren floor (rubble)  + the dais's crimson cloth  ~ sea water  = bridge
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: cardia-deep
 name: Cardia Deep
 kits:
@@ -20,16 +20,22 @@ materials:
     from: drg_floor
     shade: 0.9
   in_wall_top:
-    from: slate
-    shade: 0.3
-  grass:
-    from: slate
-    shade: 0.45
+    from: clt_dragon_warren_ceiling
+    hue: 215
+    sat: 0.4
+    shade: 0.62
+  floor:
+    from: clt_dragon_warren_floor
+    hue: 215
+    sat: 0.45
+    shade: 0.95
   rubble:
-    from: ar_temple_rubble_cool
-    shade: 1.2
-    hue: 12
-    sat: 0.8
+    from: clt_dragon_warren_floor
+    hue: 215
+    sat: 0.45
+    shade: 0.95
+  carpet:
+    from: carpet
   water:
     from: water_calm
 ground: |
@@ -39,15 +45,15 @@ ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWFFFFFFWWWWFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
   WWFFFFFFWWWWFFFFFFFFFFFFFFFFFFFFFFFWWWWWWWFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WW%%%%%%WWWW-----------------------WWWWWWW--------++++++++++--------WWWW
-  WW%%%%%%WWWW-----------------------WWWWWWW--------++++++++++--------WWWW
-  WW%%%%%%WWWW-----------------------WWWWWWW--------++++++++++--------WWWW
-  WWWW%%WWWWWW-----------------------WWWWWWW--------++++++++++--------WWWW
-  WWWW%%WWWWWW-----------------------WWWWWWW--------------------------WWWW
-  WWWW%%FFFFFF-----------------------WWWWWWW--------------------------WWWW
-  WWWW%%FFFFFF-----------------------WWWWWWW--------------------------WWWW
-  WWWW%%%%%%%%-----------------------WWWWWWW--------------------------WWWW
-  WWWW%%%%%%%%-----------------------WWWWWWW--------------------------WWWW
+  WW_%____WWWW-----------------------WWWWWWW--------++++++++++--------WWWW
+  WW______WWWW-----------------------WWWWWWW--------++++++++++--------WWWW
+  WW__%___WWWW-----------------------WWWWWWW--------++++++++++--------WWWW
+  WWWW__WWWWWW-----------------------WWWWWWW--------++++++++++--------WWWW
+  WWWW_%WWWWWW-----------------------WWWWWWW--------------------------WWWW
+  WWWW__FFFFFF-----------------------WWWWWWW--------------------------WWWW
+  WWWW__FFFFFF-----------------------WWWWWWW--------------------------WWWW
+  WWWW________-----------------------WWWWWWW--------------------------WWWW
+  WWWW___%____-----------------------WWWWWWW--------------------------WWWW
   WWWWWWWWWWWW-----------------------WWWWWWW--------------------------WWWW
   WWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWW--------------------------WWWW
   WWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWWWWWWWWWWW--------------------------WWWW
@@ -67,33 +73,32 @@ ground: |
   WW---------WWW---------------------------------WWWWW------==-------WWWWW
   WW---------WWW---------------------------------WWWWW------~~-------WWWWW
   WWWWWWWWWWWWWW---------------------------------WWWWW------~~-------WWWWW
-  WWWWWWWWWWWWWW---------------------------------WWWWW------~~-------WWWWW
+  WWWWWWWWWWWWWW--W------------------------------WWWWW------~~-------WWWWW
   WWFFFFFFFFFFFF--FWWWWWWWWWWWW--WWWWWWWWWWWWW--WWWWWW------~~-------WWWWW
   WWFFFFFFFFFFFF--FWWWWWWWWWWWW--WWWWWWWWWWWWW--WWWWWW------~~-------WWWWW
   WW---------------WWWFFFFFFFFF--FFFFFFFFWWWFF--FFFFFW------~~-------WWWWW
-  WW---------------WWWFFFFFFFFF--FFFFFFFFWWWFF--FFFFFWWWWW%%WWWWWWWWWWWWWW
-  WW---------------WWW-------------------WWW---------WWWWW%%WWWWWWWWWWWWWW
-  WW----~~~~~~~----WWW-------------------WWW---------WWWWW%%WWWWFFFFFFWWWW
-  WW----~~~~~~~----WWW-------------------FFF---------WWWWW%%FFFFFFFFFFWWWW
-  WW----~~~~~~~----WWW-------------------FFF---------WWWWW%%FFFF%%%%%%WWWW
-  WW----~~~~~~~----WWW-------------------------------WWWWW%%%%%%%%%%%%WWWW
-  WW---------------WWW-------------------------------WWWWW%%%%%%%%%%%%WWWW
+  WW---------------WWWFFFFFFFFF--FFFFFFFFWWWFF--FFFFFWWWW____WWWWWWWWWWWWW
+  WW---------------WWW-------------------WWW---------WWWW____WWWWWWWWWWWWW
+  WW----~~~~~~~----WWW-------------------WWW---------WWWW____WWWFFFFFFWWWW
+  WW----~~~~~~~----WWW-------------------FFF---------WWWWW__WFFFFFFFFFWWWW
+  WW----~~~~~~~----WWW-------------------FFF---------WWWWW__FFFF___%__WWWW
+  WW----~~~~~~~----WWW-------------------------------WWWWW__F_%_______WWWW
+  WW---------------WWW-------------------------------WWWWW__________%_WWWW
   WW---------------WWW-------------------WWW---------WWWWWWWWWWWWWWWWWWWWW
   WW---------------WWW-------------------WWW---------WWWWWWWWWWWWWWWWWWWWW
   WWWWW--WWWWWWWWWWWWW-------------------WWW---------WWWWWWWWWWWWWWWWWWWWW
-  WWWWW--WWWWWWWWWWWWW-------------------WWWWWWW%%WWWWWWWWWWWWWWWWWWWWWWWW
-  WWFFF--FFFFWWWWWWWWWWWWWWWWWWWWWWWWW%%WWWWWWWW%%WWWWWWWWWWWWWWWWWWWWWWWW
-  WWFFF--FFFFWWWFFFFFFWWWWWWWWWWWWWWWW%%WWWWWWWW%%WWFFFFFFWWWWWWWWWWWWWWWW
-  WW---------FFFFFFFFFWWWWWWWFFFFFFWWW%%WWWWWWWW%%FFFFFFFFWWWWWWWWWWWWWWWW
-  WW---------FFF%%%%%%WWWWWWWFFFFFFFFF%%WWWWWWWW%%FF%%%%%%WWWWWWWWWWWWWWWW
-  WW---------%%%%%%%%%WWWWWWW%%%%%%FFF%%WWWWWWWW%%%%%%%%%%WWWWWWWWWWWWWWWW
-  WW---------%%%%%%%%%WWWWWWW%%%%%%%%%%%WWWWWWWW%%%%%%%%%%WWWWWWWWWWWWWWWW
-  WW---------WWW%%%%%%WWWWWWW%%%%%%%%%%%WWWWWWWWWWWW%%%%%%WWWWWWWWWWWWWWWW
-  WW---------WWWWWWWWWWWWWWWW%%%%%%WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+  WWWWW--WWWWWWWWWWWWW-------------------WWWWWW%%_%WWWWWWWWWWWWWWWWWWWWWWW
+  WWFFF--FFFFWWWWWWWWWWWWWWWWWWWWWWWW____WWWWWW%__%WWWWWWWWWWWWWWWWWWWWWWW
+  WWFFF--FFFFWWWFFFFFFWWWWWWWWWWWWWWW_%__WWWWWW%_%%WFFFFFFWWWWWWWWWWWWWWWW
+  WW---------FFFFFFFFFWWWWWWWFFFFFFWW____WWWWWWW__WFFFFFFFWWWWWWWWWWWWWWWW
+  WW---------FFF_%____WWWWWWWFFFFFFFFW_%WWWWWWWW__FF______WWWWWWWWWWWWWWWW
+  WW---------_________WWWWWWW_____%FFF__WWWWWWWW__F_____%_WWWWWWWWWWWWWWWW
+  WW---------_____%___WWWWWWW%_______F__WWWWWWWW___%______WWWWWWWWWWWWWWWW
+  WW---------WWW______WWWWWWW______%____WWWWWWWWWWWW_____%WWWWWWWWWWWWWWWW
+  WW---------WWWWWWWWWWWWWWWW_%____WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WW---------WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-carpet_trim: [200, 160, 70]
 entrances:
   bahamut_gate: [52, 52]
   north: [4, 6]
@@ -104,40 +109,40 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [warren_stair_up_0_0, warren_stair_up_0_1]
+  - [warren_stair_up_1_0, warren_stair_up_1_1]
   x: 52
   y: 50
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [warren_stair_up_0_0, warren_stair_up_0_1]
+  - [warren_stair_up_1_0, warren_stair_up_1_1]
   x: 4
   y: 4
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [warren_stair_up_0_0, warren_stair_up_0_1]
+  - [warren_stair_up_1_0, warren_stair_up_1_1]
   x: 64
   y: 40
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [warren_stair_up_0_0, warren_stair_up_0_1]
+  - [warren_stair_up_1_0, warren_stair_up_1_1]
   x: 29
   y: 51
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [warren_stair_up_0_0, warren_stair_up_0_1]
+  - [warren_stair_up_1_0, warren_stair_up_1_1]
   x: 16
   y: 50
   on_wall: true
@@ -269,28 +274,28 @@ objects:
   - [drg_nest_1_0, drg_nest_1_1]
   x: 53
   y: 26
-  collide: alpha
+  behind_rows: 0
 - type: deco
   parts:
   - [drg_nest_0_0, drg_nest_0_1]
   - [drg_nest_1_0, drg_nest_1_1]
   x: 62
   y: 26
-  collide: alpha
+  behind_rows: 0
 - type: deco
   parts:
   - [drg_nest_0_0, drg_nest_0_1]
   - [drg_nest_1_0, drg_nest_1_1]
   x: 53
   y: 33
-  collide: alpha
+  behind_rows: 0
 - type: deco
   parts:
   - [drg_nest_0_0, drg_nest_0_1]
   - [drg_nest_1_0, drg_nest_1_1]
   x: 62
   y: 33
-  collide: alpha
+  behind_rows: 0
 - type: deco
   parts:
   - [drg_perch_0_0]
@@ -324,120 +329,46 @@ objects:
   - [drg_hoard_0_0, drg_hoard_0_1]
   x: 3
   y: 53
-  collide: alpha
+  behind_rows: 0
 - type: deco
   parts:
   - [drg_hoard_0_0, drg_hoard_0_1]
   x: 7
   y: 56
-  collide: alpha
+  behind_rows: 0
 - type: deco
   parts:
   - [gold_heap]
   x: 8
   y: 52
+  behind_rows: 0
 - type: deco
   parts:
-  - [drg_arch_0_0]
-  - [drg_arch_1_0]
-  - [drg_arch_2_0]
+  - [drg_arch_0_0, drg_arch_0_1, drg_arch_0_2, drg_arch_0_3]
+  - [drg_arch_1_0, drg_arch_1_1, drg_arch_1_2, drg_arch_1_3]
+  - [drg_arch_2_0, drg_arch_2_1, drg_arch_2_2, drg_arch_2_3]
   x: 55
   y: 38
-  on_wall: true
-- type: deco
-  parts:
-  - [drg_arch_0_1]
-  - [drg_arch_1_1]
-  - [drg_arch_2_1]
-  x: 56
-  y: 38
   above_rows: 3
   passage: true
 - type: deco
   parts:
-  - [drg_arch_0_2]
-  - [drg_arch_1_2]
-  - [drg_arch_2_2]
-  x: 57
-  y: 38
-  above_rows: 3
-  passage: true
-- type: deco
-  parts:
-  - [drg_arch_0_3]
-  - [drg_arch_1_3]
-  - [drg_arch_2_3]
-  x: 58
-  y: 38
-  on_wall: true
-- type: deco
-  parts:
-  - [drg_arch_0_0]
-  - [drg_arch_1_0]
-  - [drg_arch_2_0]
+  - [drg_arch_0_0, drg_arch_0_1, drg_arch_0_2, drg_arch_0_3]
+  - [drg_arch_1_0, drg_arch_1_1, drg_arch_1_2, drg_arch_1_3]
+  - [drg_arch_2_0, drg_arch_2_1, drg_arch_2_2, drg_arch_2_3]
   x: 35
   y: 49
-  on_wall: true
-- type: deco
-  parts:
-  - [drg_arch_0_1]
-  - [drg_arch_1_1]
-  - [drg_arch_2_1]
-  x: 36
-  y: 49
   above_rows: 3
   passage: true
 - type: deco
   parts:
-  - [drg_arch_0_2]
-  - [drg_arch_1_2]
-  - [drg_arch_2_2]
-  x: 37
-  y: 49
-  above_rows: 3
-  passage: true
-- type: deco
-  parts:
-  - [drg_arch_0_3]
-  - [drg_arch_1_3]
-  - [drg_arch_2_3]
-  x: 38
-  y: 49
-  on_wall: true
-- type: deco
-  parts:
-  - [drg_arch_0_0]
-  - [drg_arch_1_0]
-  - [drg_arch_2_0]
+  - [drg_arch_0_0, drg_arch_0_1, drg_arch_0_2, drg_arch_0_3]
+  - [drg_arch_1_0, drg_arch_1_1, drg_arch_1_2, drg_arch_1_3]
+  - [drg_arch_2_0, drg_arch_2_1, drg_arch_2_2, drg_arch_2_3]
   x: 45
   y: 48
-  on_wall: true
-- type: deco
-  parts:
-  - [drg_arch_0_1]
-  - [drg_arch_1_1]
-  - [drg_arch_2_1]
-  x: 46
-  y: 48
   above_rows: 3
   passage: true
-- type: deco
-  parts:
-  - [drg_arch_0_2]
-  - [drg_arch_1_2]
-  - [drg_arch_2_2]
-  x: 47
-  y: 48
-  above_rows: 3
-  passage: true
-- type: deco
-  parts:
-  - [drg_arch_0_3]
-  - [drg_arch_1_3]
-  - [drg_arch_2_3]
-  x: 48
-  y: 48
-  on_wall: true
 - type: deco
   parts:
   - [drg_statue_0_0]
@@ -582,16 +513,19 @@ objects:
   - [ar_mushrooms_glow_0_0]
   x: 2
   y: 21
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
   x: 10
   y: 21
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_mushrooms_glow_0_0]
   x: 10
   y: 32
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
@@ -609,31 +543,37 @@ objects:
   - [ar_magma_mound_0_0, ar_magma_mound_0_1]
   x: 53
   y: 25
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_magma_mound_0_0, ar_magma_mound_0_1]
   x: 62
   y: 25
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_magma_mound_0_0, ar_magma_mound_0_1]
   x: 53
   y: 32
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_magma_mound_0_0, ar_magma_mound_0_1]
   x: 62
   y: 32
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_lava_vent_0_0]
   x: 66
   y: 24
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_lava_vent_0_0]
   x: 66
   y: 36
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
@@ -694,7 +634,7 @@ objects:
   - [ar_clam_altar_1_0, ar_clam_altar_1_1]
   x: 2
   y: 43
-  above_rows: 1
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
@@ -733,29 +673,65 @@ objects:
   on_wall: true
 - type: deco
   parts:
-  - [ar_bone_pile_0_0]
-  x: 7
+  - [warren_roost_bones_0_0, warren_roost_bones_0_1]
+  x: 6
   y: 8
+  behind_rows: 0
 - type: deco
   parts:
-  - [ar_bone_pile_0_0]
-  x: 67
+  - [warren_scale_drift_0_0]
+  x: 2
+  y: 8
+  behind_rows: 0
+- type: deco
+  parts:
+  - [warren_wyvern_nest_0_0, warren_wyvern_nest_0_1]
+  - [warren_wyvern_nest_1_0, warren_wyvern_nest_1_1]
+  x: 66
+  y: 43
+  behind_rows: 0
+- type: deco
+  parts:
+  - [warren_egg_shards_0_0]
+  x: 62
   y: 44
+  behind_rows: 0
 - type: deco
   parts:
-  - [ar_bone_pile_0_0]
-  x: 32
+  - [warren_roost_bones_0_0, warren_roost_bones_0_1]
+  x: 31
   y: 56
+  behind_rows: 0
 - type: deco
   parts:
-  - [ar_bone_pile_0_0]
-  x: 55
-  y: 55
+  - [warren_scale_drift_0_0]
+  x: 27
+  y: 56
+  behind_rows: 0
 - type: deco
   parts:
-  - [ar_bone_pile_0_0]
-  x: 19
+  - [warren_roost_bones_0_0, warren_roost_bones_0_1]
+  x: 54
   y: 55
+  behind_rows: 0
+- type: deco
+  parts:
+  - [warren_egg_shards_0_0]
+  x: 50
+  y: 55
+  behind_rows: 0
+- type: deco
+  parts:
+  - [warren_roost_bones_0_0, warren_roost_bones_0_1]
+  x: 18
+  y: 55
+  behind_rows: 0
+- type: deco
+  parts:
+  - [warren_scale_drift_0_0]
+  x: 14
+  y: 55
+  behind_rows: 0
 npcs:
 - id: chest_grotto
   sprite: chest
@@ -964,10 +940,14 @@ transitions:
 - {x: 16, y: 51, targetMap: overworld, targetEntrance: ord_isle_west}
 - {x: 17, y: 51, targetMap: overworld, targetEntrance: ord_isle_west}
 encounterChance: 8
-encounters: []
+battleBackgrounds: {default: cave}
+no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: ord_bahamut}
-battleBackgrounds: {default: cave}
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, ground2: _, rubble: clt_dragon_warren_rubble}
+encounters: []
+carpet_trim: [200, 160, 70]
 encounterZones:
 - id: ord_deep_warrens
   name: Cardia Warrens
@@ -988,11 +968,267 @@ encounterZones:
   - groups:
     - {id: wyvern, min: 1, max: 2}
     weight: 2
-contrast:
-- {a: W, b: '-', min: 0.2}
-- {a: W, b: '%', min: 0.2}
 no_static_chokepoints: true
-no_unreachable_walkable: true
+inspect:
+- x: 47
+  y: 7
+  text: ['A great dragon in basalt, rearing over the Court, its jaws open on a carved flame.', The flame is worn smooth where hatchlings have
+      climbed it.]
+- x: 48
+  y: 7
+  text: ['A great dragon in basalt, rearing over the Court, its jaws open on a carved flame.', The flame is worn smooth where hatchlings have
+      climbed it.]
+- x: 47
+  y: 8
+  text: ['A great dragon in basalt, rearing over the Court, its jaws open on a carved flame.', The flame is worn smooth where hatchlings have
+      climbed it.]
+- x: 48
+  y: 8
+  text: ['A great dragon in basalt, rearing over the Court, its jaws open on a carved flame.', The flame is worn smooth where hatchlings have
+      climbed it.]
+- x: 62
+  y: 7
+  text: ['A great dragon in basalt, rearing over the Court, its jaws open on a carved flame.', The flame is worn smooth where hatchlings have
+      climbed it.]
+- x: 63
+  y: 7
+  text: ['A great dragon in basalt, rearing over the Court, its jaws open on a carved flame.', The flame is worn smooth where hatchlings have
+      climbed it.]
+- x: 62
+  y: 8
+  text: ['A great dragon in basalt, rearing over the Court, its jaws open on a carved flame.', The flame is worn smooth where hatchlings have
+      climbed it.]
+- x: 63
+  y: 8
+  text: ['A great dragon in basalt, rearing over the Court, its jaws open on a carved flame.', The flame is worn smooth where hatchlings have
+      climbed it.]
+- x: 53
+  y: 6
+  text: &id001 ['A throne cut from the living basalt in the shape of a seated dragon, its wings folded into the arms.', It was carved to his size.
+      Nobody else has ever sat in it.]
+- x: 44
+  y: 13
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 49
+  y: 13
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 60
+  y: 13
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 65
+  y: 13
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 18
+  y: 26
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 26
+  y: 26
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 34
+  y: 26
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 42
+  y: 26
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 18
+  y: 32
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 26
+  y: 32
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 34
+  y: 32
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 42
+  y: 32
+  text: ['A pillar carved with scales from foot to crown, every scale a little different.']
+- x: 28
+  y: 25
+  text: ['A dragon-kin guardian in stone, wings half spread, watching the way in.']
+- x: 32
+  y: 25
+  text: ['A dragon-kin guardian in stone, wings half spread, watching the way in.']
+- x: 53
+  y: 27
+  text: &id002 ['An ember nest: a ring of warm stones round a bed of ash. The egg in it is the size of a barrel.', It is warm to the touch. Something
+      inside shifts.]
+- x: 62
+  y: 27
+  text: &id003 ['An ember nest: a ring of warm stones round a bed of ash. The egg in it is the size of a barrel.', It is warm to the touch. Something
+      inside shifts.]
+- x: 53
+  y: 34
+  text: &id004 ['An ember nest: a ring of warm stones round a bed of ash. The egg in it is the size of a barrel.', It is warm to the touch. Something
+      inside shifts.]
+- x: 62
+  y: 34
+  text: &id005 ['An ember nest: a ring of warm stones round a bed of ash. The egg in it is the size of a barrel.', It is warm to the touch. Something
+      inside shifts.]
+- x: 14
+  y: 9
+  text: ['A perch of polished stone, worn to the shape of one great claw.']
+- x: 19
+  y: 9
+  text: ['A perch of polished stone, worn to the shape of one great claw.']
+- x: 24
+  y: 9
+  text: ['A perch of polished stone, worn to the shape of one great claw.']
+- x: 29
+  y: 9
+  text: ['A perch of polished stone, worn to the shape of one great claw.']
+- x: 3
+  y: 53
+  text: &id006 ['Gold coins, cups and crowns, heaped and sat on until they took the shape of a sleeping dragon.']
+- x: 7
+  y: 56
+  text: &id007 ['Gold coins, cups and crowns, heaped and sat on until they took the shape of a sleeping dragon.']
+- x: 8
+  y: 52
+  text: [A heap of old coin. Every face on it is a king nobody remembers.]
+- x: 12
+  y: 12
+  text: ['A dragon-kin guardian in stone, wings half spread, watching the way in.']
+- x: 12
+  y: 15
+  text: ['A dragon-kin guardian in stone, wings half spread, watching the way in.']
+- x: 10
+  y: 52
+  text: ['A dragon-kin guardian in stone, wings half spread, watching the way in.']
+- x: 10
+  y: 55
+  text: ['A dragon-kin guardian in stone, wings half spread, watching the way in.']
+- x: 61
+  y: 6
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 49
+  y: 9
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 60
+  y: 9
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 16
+  y: 29
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 44
+  y: 29
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 13
+  y: 40
+  text: ['Pink coral, grown up out of the grotto''s pool and over the stone.']
+- x: 5
+  y: 44
+  text: ['Pink coral, grown up out of the grotto''s pool and over the stone.']
+- x: 2
+  y: 41
+  text: ['Kelp, long and dark, drifting in a current you cannot feel.']
+- x: 16
+  y: 42
+  text: ['Kelp, long and dark, drifting in a current you cannot feel.']
+- x: 2
+  y: 44
+  text: &id008 ['A stone altar, worn smooth by old offerings.', Nothing is left on it.]
+- x: 6
+  y: 8
+  text: &id009 ['Bones gnawed clean and stacked against the wall, as a cat leaves mice for its master.']
+- x: 2
+  y: 8
+  text: ['Shed scales, drifted in a heap. They chime when you stir them.']
+- x: 66
+  y: 44
+  text: &id010 ['A nest of broken branches and dragon scales, lined with grey down. It is still warm.']
+- x: 62
+  y: 44
+  text: ['The shards of a great egg, the inside streaked with gold. Whatever hatched is long grown.']
+- x: 31
+  y: 56
+  text: &id011 ['Bones gnawed clean and stacked against the wall, as a cat leaves mice for its master.']
+- x: 27
+  y: 56
+  text: ['Shed scales, drifted in a heap. They chime when you stir them.']
+- x: 54
+  y: 55
+  text: &id012 ['Bones gnawed clean and stacked against the wall, as a cat leaves mice for its master.']
+- x: 50
+  y: 55
+  text: ['The shards of a great egg, the inside streaked with gold. Whatever hatched is long grown.']
+- x: 18
+  y: 55
+  text: &id013 ['Bones gnawed clean and stacked against the wall, as a cat leaves mice for its master.']
+- x: 14
+  y: 55
+  text: ['Shed scales, drifted in a heap. They chime when you stir them.']
+- x: 55
+  y: 6
+  text: *id001
+- x: 53
+  y: 26
+  text: *id002
+- x: 54
+  y: 26
+  text: *id002
+- x: 54
+  y: 27
+  text: *id002
+- x: 62
+  y: 26
+  text: *id003
+- x: 63
+  y: 26
+  text: *id003
+- x: 63
+  y: 27
+  text: *id003
+- x: 53
+  y: 33
+  text: *id004
+- x: 54
+  y: 33
+  text: *id004
+- x: 54
+  y: 34
+  text: *id004
+- x: 62
+  y: 33
+  text: *id005
+- x: 63
+  y: 33
+  text: *id005
+- x: 63
+  y: 34
+  text: *id005
+- x: 4
+  y: 53
+  text: *id006
+- x: 8
+  y: 56
+  text: *id007
+- x: 2
+  y: 43
+  text: *id008
+- x: 3
+  y: 43
+  text: *id008
+- x: 3
+  y: 44
+  text: *id008
+- x: 7
+  y: 8
+  text: *id009
+- x: 66
+  y: 43
+  text: *id010
+- x: 67
+  y: 43
+  text: *id010
+- x: 32
+  y: 56
+  text: *id011
+- x: 55
+  y: 55
+  text: *id012
+- x: 19
+  y: 55
+  text: *id013
 ambient:
 - {kind: flame, prop: wall_torch, x: 45, y: 5}
 - {kind: flame, prop: wall_torch, x: 51, y: 5}

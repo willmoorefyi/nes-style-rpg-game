@@ -1,0 +1,142 @@
+# Classic pass tranche A: the Western Keep's prop pack, the user's ChatGPT renders; gen/cla_art_cut.py
+date: '2026-12-11'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/classic_pass/a/pack
+sheets:
+  cl-a-keep-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: stair_up
+    - box:
+      - 424
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 2
+      piece: stair_down
+    - box:
+      - 812
+      - 36
+      - 352
+      - 352
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: throne_broken
+    - box:
+      - 1200
+      - 36
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: weapon_rack
+    - box:
+      - 36
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 5
+      piece: banner_torn
+    - box:
+      - 248
+      - 424
+      - 176
+      - 352
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: brazier_dead
+    - box:
+      - 460
+      - 424
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: armour_toppled
+    - box:
+      - 848
+      - 424
+      - 176
+      - 176
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 8
+      piece: masonry_heap
+    - box:
+      - 1060
+      - 424
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: masonry_wide
+    - box:
+      - 36
+      - 812
+      - 352
+      - 176
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 10
+      piece: hoard
+    file: cl-a-keep-props-a93c65896516.png
+    guide_px_per_native_px: 3.6667
+    job: cl-a-keep-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - armour_toppled
+    - banner_torn
+    - brazier_dead
+    - hoard
+    - masonry_heap
+    - masonry_wide
+    - stair_down
+    - stair_up
+    - throne_broken
+    - weapon_rack
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

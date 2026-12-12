@@ -34,6 +34,54 @@ export const CLASSIC_MAPS: ReadonlyArray<{ id: string; place: string }> = [
   { id: 'ice-cavern-b1', place: 'ice_cave' },
   { id: 'ice-cavern-b2', place: 'ice_cave' },
   { id: 'ice-cavern-b3', place: 'ice_cave' },
+  // classic pass tranche A (CS-L220..CS-L239): the Western Keep, the Marsh Cave and Matoya's cave
+  { id: 'matoya-cave', place: 'cave_dwelling' },
+  { id: 'western-keep-1f', place: 'keep_ruin' },
+  { id: 'western-keep-2f', place: 'keep_ruin' },
+  { id: 'marsh-cave-b1', place: 'marsh_bog' },
+  { id: 'marsh-cave-b2', place: 'marsh_bog' },
+  { id: 'marsh-cave-b3', place: 'marsh_bog' },
+  // classic pass tranche B (CS-L240..CS-L259): the Cavern of Earth, the Giant's Tunnel and Sarda's cave
+  { id: 'cavern-earth-b1', place: 'earth_cave' },
+  { id: 'cavern-earth-b2', place: 'earth_cave' },
+  { id: 'cavern-earth-b3', place: 'earth_cave' },
+  { id: 'cavern-earth-b4', place: 'earth_deep' },
+  { id: 'cavern-earth-b5', place: 'earth_deep' },
+  { id: 'giant-tunnel', place: 'earth_cave' },
+  { id: 'sage-cave', place: 'cave_dwelling' },
+  // classic pass tranche C (CS-L260..CS-L279): the Ice Cavern B3 approach, Gurgu, the Citadel, Cardia Deep
+  { id: 'gurgu-b1', place: 'volcano' },
+  { id: 'gurgu-b2', place: 'volcano' },
+  { id: 'gurgu-b3', place: 'volcano' },
+  { id: 'gurgu-b4', place: 'volcano' },
+  { id: 'gurgu-b5', place: 'volcano' },
+  { id: 'citadel-1f', place: 'citadel' },
+  { id: 'citadel-2f', place: 'citadel' },
+  { id: 'citadel-3f', place: 'citadel' },
+  { id: 'cardia-deep', place: 'dragon_warren' },
+  // classic pass tranche D (CS-L280): the Waterfall Cave, the Sea Shrine, the Mirage Tower
+  { id: 'waterfall-cave', place: 'waterfall_cave' },
+  { id: 'sea-shrine-b1', place: 'sea_shrine' },
+  { id: 'sea-shrine-b2', place: 'sea_shrine' },
+  { id: 'sea-shrine-b3', place: 'sea_shrine' },
+  { id: 'sea-shrine-b4', place: 'sea_shrine' },
+  { id: 'sea-shrine-b5', place: 'sea_shrine' },
+  { id: 'mirage-1f', place: 'mirage' },
+  { id: 'mirage-2f', place: 'mirage' },
+  { id: 'mirage-3f', place: 'mirage' },
+  // classic pass tranche E (CS-L300..CS-L319): the Temple of Fiends, the Sky Castle, the Temple of the Past
+  { id: 'temple-of-fiends', place: 'fiend_ruin' },
+  { id: 'sky-castle-1f', place: 'sky_tech' },
+  { id: 'sky-castle-2f', place: 'sky_tech' },
+  { id: 'sky-castle-3f', place: 'sky_tech' },
+  { id: 'sky-castle-4f', place: 'sky_tech' },
+  { id: 'sky-castle-5f', place: 'sky_tech' },
+  { id: 'past-temple-1', place: 'fiend_past' },
+  { id: 'past-temple-2', place: 'fiend_past' },
+  { id: 'past-temple-3', place: 'fiend_past' },
+  { id: 'past-temple-4', place: 'fiend_past' },
+  { id: 'past-temple-5', place: 'fiend_past' },
+  { id: 'past-chaos', place: 'fiend_past' },
 ];
 export const CLASSIC_MAP_IDS = new Set(CLASSIC_MAPS.map((m) => m.id));
 /**
@@ -41,13 +89,7 @@ export const CLASSIC_MAP_IDS = new Set(CLASSIC_MAPS.map((m) => m.id));
  * shrinks; a tranche moves its maps from here into CLASSIC_MAPS (classicPins.test.ts checks the two cover them all).
  */
 export const CLASSIC_PENDING: ReadonlySet<string> = new Set([
-  'temple-of-fiends', 'matoya-cave', 'western-keep-1f', 'western-keep-2f', 'marsh-cave-b1', 'marsh-cave-b2',
-  'marsh-cave-b3', 'dwarf-hall', 'cavern-earth-b1', 'cavern-earth-b2', 'cavern-earth-b3', 'cavern-earth-b4',
-  'cavern-earth-b5', 'giant-tunnel', 'sage-cave', 'gurgu-b1', 'gurgu-b2', 'gurgu-b3', 'gurgu-b4', 'gurgu-b5',
-  'citadel-1f', 'citadel-2f', 'citadel-3f', 'waterfall-cave', 'sea-shrine-b1', 'sea-shrine-b2', 'sea-shrine-b3',
-  'sea-shrine-b4', 'sea-shrine-b5', 'mirage-1f', 'mirage-2f', 'mirage-3f', 'sky-castle-1f', 'sky-castle-2f',
-  'sky-castle-3f', 'sky-castle-4f', 'sky-castle-5f', 'past-temple-1', 'past-temple-2', 'past-temple-3',
-  'past-temple-4', 'past-temple-5', 'past-chaos', 'cardia-deep',
+  'dwarf-hall',
 ]);
 /** Every map on the site construction path: the Classic sites' and the converted classic dungeons'. */
 export const BUILT_MAP_IDS = new Set([...SITE_MAP_IDS, ...CLASSIC_MAP_IDS]);

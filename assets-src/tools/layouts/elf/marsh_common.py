@@ -8,6 +8,15 @@ The cave is the brown `cave` remap of the temple stone. Black water (`≈`) fill
 boardwalks are plank floor (`_`); peat (`w`, swamp) is walkable but each step costs every living member 1 HP (the
 map's `hazards`, rects made from the `w` cells); the fog-dark rooms are the `cave` remap at shade 0.7 (the `+`
 material). Chests use `CHEST_ELF_D_*`; the guard's fight sets MARSH_GUARD_DEFEATED and `elf_d_crown` gives the crown.
+
+Classic pass tranche A (CS-L220..CS-L239): every floor is a `ClassicFloor` (layouts/classic/classic_floor.py) of place
+type `marsh_bog` on its matched texture set (`clt_marsh_bog_*`: the mossy rock ceiling and face, the mud floor `-`,
+the plank boardwalk `_`, the black bog water `≈` with its peat bank and shimmer, the set's rubble decals `%`); peat
+`w` and the fog-dark floor `+` are the set's mud floor darkened. The props are the marsh pack's
+(`gen/approved/town/marsh_props`, cells `marsh_<piece>_<r>_<c>`, gen/cla_art_cut.py): the stairs cut in the barrow
+stone, the collapsed boardwalk (B2's drop to B3, a drawn hole with its cue), the oak coffins, the bier with and without
+its crown, the barrow stones, the reeds and the drowned escort; the AR props are placed by the scripts (ex
+props_ar_dress/marsh.py). The rock knuckles that stood in the water as face blocks are gone (rule 16).
 """
 from __future__ import annotations
 
@@ -16,24 +25,38 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(1, str(Path(__file__).resolve().parents[2]))
-from common import Room as BaseRoom  # noqa: E402
-from kit import remap  # noqa: E402
+from classic.classic_floor import ClassicFloor  # noqa: E402
+from props_ar import place  # noqa: E402,F401
 
-KITS = ["temple", "castle", "interior", "town"]
-CAVE = remap("cave")
-MATS = {"floor_stone": {"from": "ar_cave"}, "carpet": {"from": "ar_cave", "shade": 0.7},     # AR-T2: the AR cave floor
-        "rubble": {**remap("cave", "ar_temple_rubble_cool"), "shade": 1.2},
-        "in_wall_top": {"from": "temple_wall_top", "shade": 0.35},
-        "in_wall_face": {**remap("cave", "temple_wall_face"), "shade": 1.1},
-        "floor": {"from": "floor", "shade": 0.75},
-        "water": {"from": "water", "hue": -20, "sat": 0.45, "shade": 0.4},        # the black bog water (`≈`)
-        "swamp": {"from": "swamp", "hue": -65, "sat": 0.85, "shade": 0.72}}       # brown peat
-LEGEND = ("legend: W rock  F rock face  - mud bank / barrow stone  _ boardwalk  = plank bridge  ≈ black water  "
-          "w peat (hazard 1)  + fog-dark floor  % rubble")
-EXIT = {"map": "overworld", "entrance": "elf_marsh"}
+# tranche A: the fog-dark floor (`+`) and the peat (`w`) are the set's own mud floor, darkened (one matched set)
+MATS = {"carpet": {"from": "clt_marsh_bog_floor", "shade": 0.72},
+        "swamp": {"from": "clt_marsh_bog_floor", "shade": 0.58, "sat": 1.15}}
+EXIT = ("overworld", "elf_marsh")
 DONE = "MARSH_GUARD_DEFEATED"
 CHANCE = 8                               # pass S1 (S1-4a): FF1's dungeon chance, 8/256 per step
-BACKDROP = {"default": "swamp_cave"}
+BACKDROP = "swamp_cave"
+
+
+# The marsh's floor lights (CS-L237, the fix round): the AR prop flames of the lantern, the glowing
+# mushrooms, the brewing cauldron (26 px) and B3's tall braziers (40 px) carry a floor glow whose sparse Bayer ring read on the dark peat as a
+# dithered box round the prop (rule 23). Each keeps its art and gets a glow-only light of SOFT_GLOW px at the prop's
+# own light centre (the compiled centre of its prop flame), a halo round the lamp head rather than a floor patch.
+# The braziers keep a little more (FIRE_GLOW) for their fire; the wall torches keep their prop flames (their glow
+# falls on the lit 2-row face, where it reads as light, not as a box).
+SOFT_GLOW, FIRE_GLOW = 12, 16
+LIGHTS = {"bog_lantern": ("lamp", 15, 22, SOFT_GLOW), "mushrooms_glow": ("green", 24, 16, SOFT_GLOW),
+          "cauldron_brew": ("green", 24, 7, SOFT_GLOW), "brazier_tall": ("fire", 22, 20, FIRE_GLOW)}
+
+
+def dress_ar(f, items) -> None:
+    """props_ar.place() each (id, x, y); the floor lights of LIGHTS get their soft glow instead of the prop flame."""
+    for pid, x, y in items:
+        if pid in LIGHTS:
+            style, ox, oy, glow = LIGHTS[pid]
+            place(f, pid, x, y, lit=False)
+            f.ambient.append({"kind": "flame", "x": x, "y": y, "ox": ox, "oy": oy, "style": style, "glow": glow})
+        else:
+            place(f, pid, x, y)
 
 
 def group(*ids_counts) -> list[dict]:
@@ -91,14 +114,27 @@ def peat_rects(rows: list[list[str]]) -> list[list[int]]:
     return sorted(runs, key=lambda r: (r[1], r[0]))
 
 
-class Floor(BaseRoom):
-    """One Marsh Cave floor: the shared materials, its encounter table, the peat hazards from its grid, the exit."""
+class Floor(ClassicFloor):
+    """One Marsh Cave floor: place type marsh_bog and the marsh pack, its encounter table, the peat hazards from its
+    grid, the exit."""
 
-    def __init__(self, map_id: str, name: str, w: int, h: int):
-        super().__init__(map_id, name, w, h)
-        self.g.rect(0, 0, w - 1, h - 1, "W")
+    def __init__(self, map_id: str, name: str, w: int, h: int, script: str):
+        super().__init__(map_id, name, w, h, script=script, place="marsh_bog", exit_to=EXIT, pack="marsh")
+        self.mats = {**self.mats, **MATS}
 
-    def write(self, table: str, header: str, entrances: dict, extra: dict | None = None, roots: list | None = None):
+    def stairs_down(self, x, y, to_map, to_entrance, piece="stair_down"):
+        super().stairs_down(x, y, to_map, to_entrance, piece)
+
+    def stairs_up(self, x, y, to_map, to_entrance, piece="stair_up"):
+        super().stairs_up(x, y, to_map, to_entrance, piece)
+
+    def coffin(self, x: int, y: int) -> None:
+        """A barrow coffin of black bog oak lying east-west over (x, y) and (x + 1, y) (lying: blocks both; it speaks
+        with the kind's shared line, site_props.d/classic_a.json)."""
+        self.prop("coffin", x, y, 2, 1)
+
+    def write_marsh(self, table: str, header: str, entrances: dict, extra: dict | None = None,
+                    roots: list | None = None):
         """`roots`: more entrances the reachability checks start from (B2's halves are joined only through B1). The
         compiler's `no_static_chokepoints` walks from the first entrance only, so a floor with roots leaves it to
         `tests/quest/elf/elf_d_marsh.test.ts`, which checks the chests from every arrival."""
@@ -106,9 +142,7 @@ class Floor(BaseRoom):
         rects = peat_rects(self.g.g)
         if rects:
             doc["hazards"] = [{"id": f"elf_d_peat_{table}", "rects": rects, "damage": 1}]
-        quiet = {"encounterChance": CHANCE, "encounters": TABLES[table], "battleBackgrounds": BACKDROP,
-                 **({} if roots else {"no_static_chokepoints": True}),
-                 "no_unreachable_walkable": {"reach_roots": roots} if roots else True}
-        return super().write(header, entrances, kits=KITS, mats=MATS, trim=None, quiet=quiet,
-                             script=f"elf/marsh_{table}.py", legend=LEGEND, music="dungeon",
-                             extra={"exit": EXIT, **doc})
+        if not roots:
+            doc["no_static_chokepoints"] = True
+        return self.write_classic(header, entrances, chance=CHANCE, table=TABLES[table], backdrop=BACKDROP,
+                                  roots=roots, extra=doc)

@@ -1,0 +1,36 @@
+{
+ "map": "past-chaos",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:past_chaos": [
+   14,
+   5
+  ],
+  "entrance:arrival": [
+   20,
+   26
+  ],
+  "entrance:boss": [
+   14,
+   7
+  ],
+  "exit:past-temple-5/down": true,
+  "npc:chest_shrine_east": [
+   27,
+   6
+  ],
+  "npc:chest_shrine_west": [
+   2,
+   6
+  ],
+  "npc:past_chaos": [
+   14,
+   5
+  ],
+  "size": [
+   30,
+   42
+  ]
+ },
+ "moved": {}
+}

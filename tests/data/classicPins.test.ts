@@ -67,6 +67,13 @@ describe('CS-L196: a converted classic map keeps its pinned cells', () => {
       expect(pinErrors(fixture(id), pinsOf(sourceRaw(id) as unknown as Src))).toEqual([]);
     });
   }
+  // T0 (CS-L209): every pending dungeon already has its fixture, taken at mainline before any tranche, so its pins
+  // hold from now on: a tranche converts with the fixture as its baseline and lists every deliberate move there.
+  for (const id of [...CLASSIC_PENDING].sort()) {
+    it(`${id} (pending): its fixture exists and every pin still matches it`, () => {
+      expect(pinErrors(fixture(id), pinsOf(sourceRaw(id) as unknown as Src))).toEqual([]);
+    });
+  }
 
   it("quest.yaml's nonLoadBearing cells on a converted map point at an element of their kind", () => {
     const bad: string[] = [];

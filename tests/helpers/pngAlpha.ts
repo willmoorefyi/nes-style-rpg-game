@@ -1,5 +1,5 @@
 /**
- * Minimal PNG reader for tests: decodes non-interlaced 8-bit RGBA PNGs (what the asset pipeline writes) with
+ * Minimal PNG reader for tests: decodes non-interlaced 8-bit RGBA / RGB and 1-8-bit palette PNGs (what the asset pipeline writes) with
  * node:zlib, so tests can measure the committed art (e.g. opaque insets of atlas cells) without a dependency.
  */
 import { readFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ function paeth(a: number, b: number, c: number): number {
 export function readRgbaPng(path: string): RgbaImage {
   const buf = readFileSync(path);
   let off = 8;
-  let width = 0, height = 0, bpp = 4;
+  let width = 0, height = 0, bpp = 4, depth = 8;
   let plte: Buffer | null = null, trns: Buffer | null = null;
   const idat: Buffer[] = [];
   while (off < buf.length) {
@@ -26,9 +26,12 @@ export function readRgbaPng(path: string): RgbaImage {
     if (type === 'IHDR') {
       width = body.readUInt32BE(0);
       height = body.readUInt32BE(4);
-      const [depth, colour, , , interlace] = [body[8], body[9], body[10], body[11], body[12]];
+      const [d, colour, , , interlace] = [body[8], body[9], body[10], body[11], body[12]];
+      depth = d;
       bpp = colour === 2 ? 3 : colour === 3 ? 1 : 4;   // CS-2 fix: RGB (screenshots) and palette (map chunks) too
-      if (depth !== 8 || ![2, 3, 6].includes(colour) || interlace !== 0) {
+      // classic pass B: a palette chunk of 2-16 colours is written at 1-4 bits per index (save_chunk's optimize)
+      const ok = colour === 3 ? [1, 2, 4, 8].includes(depth) : depth === 8 && [2, 6].includes(colour);
+      if (!ok || interlace !== 0) {
         throw new Error(`readRgbaPng: ${path} is not 8-bit non-interlaced RGBA (depth ${depth}, colour ${colour}, interlace ${interlace})`);
       }
     } else if (type === 'IDAT') idat.push(body);
@@ -38,7 +41,7 @@ export function readRgbaPng(path: string): RgbaImage {
     off += 12 + len;
   }
   const raw = inflateSync(Buffer.concat(idat));
-  const stride = width * bpp;
+  const stride = bpp === 1 ? Math.ceil((width * depth) / 8) : width * bpp;
   const data = new Uint8Array(stride * height);
   for (let y = 0; y < height; y++) {
     const filter = raw[y * (stride + 1)];
@@ -56,8 +59,10 @@ export function readRgbaPng(path: string): RgbaImage {
   if (bpp === 4) return { width, height, data };
   const rgba = new Uint8Array(width * height * 4);
   if (bpp === 1) {
-    for (let i = 0; i < data.length; i++) {
-      const k = data[i];
+    const per = 8 / depth, mask = (1 << depth) - 1;
+    for (let i = 0; i < width * height; i++) {
+      const [x, y] = [i % width, Math.floor(i / width)];
+      const k = (data[y * stride + Math.floor(x / per)] >> ((per - 1 - (x % per)) * depth)) & mask;
       rgba[i * 4] = plte![k * 3]; rgba[i * 4 + 1] = plte![k * 3 + 1]; rgba[i * 4 + 2] = plte![k * 3 + 2];
       rgba[i * 4 + 3] = trns && k < trns.length ? trns[k] : 255;
     }

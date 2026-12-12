@@ -1,0 +1,230 @@
+{
+ "kit": "town",
+ "sheet": "keep_props",
+ "backend": "user",
+ "tool": "assets-src/gen/cla_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/cla_keep/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "keep_armour_toppled_0_0",
+   "keep_armour_toppled_0_1",
+   "keep_banner_torn_0_0",
+   "keep_brazier_dead_0_0",
+   "keep_hoard_0_0",
+   "keep_hoard_0_1",
+   "keep_masonry_heap_0_0",
+   "keep_masonry_wide_0_0",
+   "keep_masonry_wide_0_1",
+   "keep_stair_down_0_0",
+   "keep_stair_down_0_1",
+   ""
+  ],
+  [
+   "",
+   "",
+   "keep_banner_torn_1_0",
+   "keep_brazier_dead_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "keep_stair_down_1_0",
+   "keep_stair_down_1_1",
+   ""
+  ],
+  [
+   "keep_stair_up_0_0",
+   "keep_stair_up_0_1",
+   "keep_throne_broken_0_0",
+   "keep_throne_broken_0_1",
+   "keep_weapon_rack_0_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "keep_stair_up_1_0",
+   "keep_stair_up_1_1",
+   "keep_throne_broken_1_0",
+   "keep_throne_broken_1_1",
+   "keep_weapon_rack_1_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "armour_toppled": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 7,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "lying",
+   "method": "majority x3.667; 20 fringe px cleared"
+  },
+  "banner_torn": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 5,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "wall",
+   "method": "majority x3.667; 20 fringe px cleared"
+  },
+  "brazier_dead": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 6,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "standing",
+   "method": "majority x3.667; 44 fringe px cleared"
+  },
+  "hoard": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 10,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "lying",
+   "method": "majority x3.667; 58 fringe px cleared"
+  },
+  "masonry_heap": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 8,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "lying",
+   "method": "majority x3.667; 4 fringe px cleared"
+  },
+  "masonry_wide": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 9,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "lying",
+   "method": "majority x3.667; 23 fringe px cleared"
+  },
+  "stair_down": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 2,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "floor",
+   "method": "majority x3.667; 1 fringe px cleared"
+  },
+  "stair_up": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 1,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "wall",
+   "method": "majority x3.667; 2 fringe px cleared"
+  },
+  "throne_broken": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 3,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "standing",
+   "method": "majority x3.667; 14 fringe px cleared"
+  },
+  "weapon_rack": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-a-keep-props",
+   "box": 4,
+   "sha256": "630f1b49c6bea56a8891de900e9f9b29a852acec21d0775230aec49475b368ba",
+   "kind": "wall",
+   "method": "majority x3.667; 5 fringe px cleared"
+  }
+ },
+ "note": "Classic pass tranche A: the prop pack of the Western Keep, 10 pieces, every one from the user's ChatGPT renders (self-approved, CS-L22x)"
+}

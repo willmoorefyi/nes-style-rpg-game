@@ -25,12 +25,12 @@ collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1,
   1, 1, 8, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 1, 1,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8,
   8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1,
-  1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 8, 1, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 8, 8, 8, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 8, 1, 8, 1, 1, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 npcs:
 - id: chest_adamant
@@ -98,8 +98,8 @@ npcs:
   y: 19
   dialog: ['An old robot, green with age, stands in the corner of the hall. Its eyes brighten as you pass, then dim.']
 transitions:
-- {x: 18, y: 26, targetMap: sky-castle-2f, targetEntrance: up}
-- {x: 19, y: 26, targetMap: sky-castle-2f, targetEntrance: up}
+- {x: 18, y: 27, targetMap: sky-castle-2f, targetEntrance: up}
+- {x: 19, y: 27, targetMap: sky-castle-2f, targetEntrance: up}
 - {x: 20, y: 5, targetMap: sky-castle-4f, targetEntrance: arrival}
 - {x: 21, y: 5, targetMap: sky-castle-4f, targetEntrance: arrival}
 name: Sky Castle 3F
@@ -127,7 +127,106 @@ canSave: true
 inspect:
 - x: 15
   y: 18
-  text: ['A star chart lies open on the table, every star joined to the next by a line of fine brass wire. In one corner a note: the hard ore for the forge below the isthmus is kept in the vault.']
+  text: &id001 ['A star chart lies open on the table, every star joined to the next by a line of fine brass wire. In one corner a note: the hard ore for the forge below the isthmus is kept in the vault.']
+- x: 18
+  y: 12
+  text: ['A brass globe of the sky, its stars pinned on wires. One wire is bent, as if a hand had tried to turn the heavens and the heavens had not moved.']
+- x: 7
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 7
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 8
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 8
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 9
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 9
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 11
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 11
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 12
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 12
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 13
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 13
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 14
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 14
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 22
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 22
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 23
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 23
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 24
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 24
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 25
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 25
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 27
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 27
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 28
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 28
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 29
+  y: 10
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 29
+  y: 16
+  text: ['Shelves of old charts and ledgers, rolled tight and tagged in a fine hand.']
+- x: 9
+  y: 13
+  text: [A wooden reading stand., Whatever lay on it is gone.]
+- x: 26
+  y: 13
+  text: [A wooden reading stand., Whatever lay on it is gone.]
+- x: 2
+  y: 25
+  text: [A heap of old coin. Every face on it is a king nobody remembers.]
+- x: 16
+  y: 18
+  text: *id001
 exit: {map: overworld, entrance: wnd_mirage}
 ambient:
 - kind: flame

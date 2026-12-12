@@ -25,6 +25,8 @@ export interface FieldTransitionHost {
   viewReady?(): Promise<void>;
   /** CS-L184: the whiteout overlay (`effect: whiteout`); without it such a transition fades. */
   readonly whiteout?: { play(dir: 'out' | 'in'): Promise<void> };
+  /** T0, CS-L205: the warp overlay (`effect: warp`, a teleport pad); without it such a transition fades. */
+  readonly warp?: { play(dir: 'out' | 'in'): Promise<void> };
 }
 
 /** A warp or door: fade (or zoom into a door), load the target map, place the player, fade in. */
@@ -72,7 +74,8 @@ export class FieldTransition {
     if (before && before.currentMode.id !== 'walking') before.currentMode = host.walkingMode;
     // CA-2: only a house or shop door zooms in; gates, stairs and edge exits fade (D3: fade out, load, fade in)
     const anim = transitionAnimation(transition);
-    const white = anim === 'whiteout' ? host.whiteout : undefined;   // CS-L184: snow blows up to white, and back
+    // CS-L184: snow blows up to white, and back; T0 (CS-L205): a pad's light takes the hero, and gives him back
+    const white = anim === 'whiteout' ? host.whiteout : anim === 'warp' ? host.warp : undefined;
     if (anim === 'zoom') await this.zoom(transition.x, transition.y);
     else if (white) await white.play('out');
     else await host.fade.fadeOut(300);

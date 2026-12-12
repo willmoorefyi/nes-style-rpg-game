@@ -10,10 +10,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
+import { siteProps } from '../helpers/siteRegistry.js';
 
 const DIR = process.env.SITE_EDGES_DIR ?? 'assets-src/gen/approved/town';   // a scratch copy, to prove it fails
-const POSES = (JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_props.json', 'utf8')) as
-  { poses: Record<string, string> }).poses;
+const POSES = siteProps<{ poses: Record<string, string> }>().poses;
 
 /** Square on purpose, each with its reason. */
 const SQUARE_BY_DESIGN: Record<string, string> = {
@@ -33,7 +33,7 @@ const SQUARE_BY_DESIGN: Record<string, string> = {
 /** Every prop sheet of the site construction path (prefix, sheet): the sites' packs and the converted classic
  *  dungeons' (playtest fix 4, CS-L196: the Ice Cavern's `ice_props`). */
 const SHEETS: Array<[string, string]> = [1, 2, 3, 4, 5, 6, 7].map((k): [string, string] => [`cs${k}`, `cs${k}_sites`])
-  .concat([['ice', 'ice_props']]);
+  .concat([['ice', 'ice_props'], ['keep', 'keep_props'], ['marsh', 'marsh_props'], ['dwell', 'dwell_props']]);
 
 interface Piece { at: [number, number]; cells: [number, number]; kind?: string | null }
 

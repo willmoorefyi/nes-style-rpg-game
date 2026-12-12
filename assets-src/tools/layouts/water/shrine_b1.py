@@ -6,6 +6,9 @@ The top of the shrine, a dome of rock above the tide line where the air is still
 a stone shore runs round it, and a plank walk leads out to the elder's rock. The last of the sea folk live here and no
 monster comes up this far (no encounters). The stairwell from B2 opens at the south; two sea-cave tunnels and the drying cave (S1-4e)
 end in the grotto's three chests. The floor is a dead end: everything that matters lies below the nave.
+
+Classic pass D: a ClassicFloor (shrine_common.Floor); the drip cleft is one row shorter (CS-L287: no floor on row 2,
+so the dome keeps a wall top over its 2-row face; nothing pinned stands in it), its seat moved down with it.
 """
 from __future__ import annotations
 
@@ -13,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shrine_common import NOTE, Floor, chest, talk  # noqa: E402
+from shrine_common import NOTE, Floor, chest, place, talk  # noqa: E402
 
 W, H = 38, 26
 
@@ -35,17 +38,23 @@ def build() -> Floor:
     g.rect(15, 20, 18, 22, "-")          # the stair passage from B2
     g.rect(2, 12, 5, 12, "_")            # the west sea-cave tunnel (a dead end)
     g.rect(28, 7, 31, 7, "_")            # the east sea-cave tunnel (a dead end)
-    g.rect(21, 2, 21, 3, "_")            # the drip cleft (a dead end)
+    g.rect(21, 3, 21, 3, "-")            # the drip cleft (a dead end; CS-L287: from row 3)
     g.rect(28, 13, 28, 14, "-")          # S1-4e: the shore's east door ...
     g.rect(29, 12, 34, 20, "-")          # ... to the drying cave, where the sea folk dry their nets
     g.rect(34, 21, 34, 22, "_")          # its south niche (a dead end)
     g.faces(2)
     f.stairs_down(16, 21, "sea-shrine-b2", "up")             # back down to the cloister
-    for x, y in ((10, 4), (23, 4), (7, 15)):
-        f.deco([["plant"]], x, y)
+    for x, y in ((10, 4), (23, 5), (7, 15)):
+        place(f, "coral_pink", x, y)                          # pink coral in the shore's corners
     for x in (12, 19):
-        f.deco([["vines"]], x, 3, on_wall=True)
-    f.deco([["gold_heap"]], 18, 10)                          # the sea folk's hoard of drowned coins
+        f.put("kelp_wall", x, 2, 1, 2)                       # kelp hanging over the dome's lip
+    f.put("pearl_hoard", 18, 10)                             # the sea folk's hoard of drowned coins
+    f.put("mermaid_statue", 14, 3, 1, 2)                     # the first queen of the sea folk, over the shore
+    f.put("font", 26, 15, 2, 1)                              # the singers' shell font by the east door
+    f.put("drowned_bones", 6, 17)                            # a diver who never rose, in the shore's south-west corner
+    for pid, x, y in (("kelp", 11, 3), ("candelabra", 27, 5), ("wall_chains", 18, 2), ("coral_pink", 12, 18),
+                      ("barrel_tipped", 24, 18), ("skeleton_slumped", 7, 11)):
+        place(f, pid, x, y)                                  # the AR dressing (was props_ar_dress/sea_shrine.py)
     f.npcs += [
         chest("b1_west", "ether", "an Ether", 2, 12),
         chest("b1_east", "diamond_helm", "a Diamond Helm", 31, 7),
@@ -76,11 +85,13 @@ def build() -> Floor:
 
 def main() -> None:
     f = build()
-    inspect = [{"x": 21, "y": 1, "text": [
-        "Fresh water drips from a crack in the dome, one drop at a time, into a shell set there to catch it.",
-        "Someone has worn a smooth seat into the rock beside it."]}]
-    print(f.write(None, "Sea Shrine B1: the mermaids' grotto, a dry dome over a lagoon; a dead end with no monsters.\n"
-                  + NOTE, {"down": [16, 20]}, extra={"inspect": inspect}))
+    f.look(21, 2, "Fresh water drips from a crack in the dome, one drop at a time, into a shell set there to catch it.",
+           "Someone has worn a smooth seat into the rock beside it.")
+    f.look(14, 4, "A mermaid queen of green stone looks out over the lagoon, her trident raised.",
+           "Cut into her plinth: SHE LED US DOWN. HE KEPT US THERE.")
+    f.look(16, 6, "A plank walk runs out over the green water to the elder's rock.")
+    print(f.write_shrine(None, "Sea Shrine B1: the mermaids' grotto, a dry dome over a lagoon; a dead end with no monsters.\n"
+                  + NOTE, {"down": [16, 20]}))
 
 
 if __name__ == "__main__":

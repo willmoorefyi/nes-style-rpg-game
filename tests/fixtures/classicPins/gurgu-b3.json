@@ -1,0 +1,66 @@
+{
+ "map": "gurgu-b3",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   21,
+   5
+  ],
+  "entrance:down": [
+   31,
+   41
+  ],
+  "entrance:forge": [
+   3,
+   13
+  ],
+  "exit:gurgu-b2/down": true,
+  "exit:gurgu-b2/forge": true,
+  "exit:gurgu-b4/arrival": true,
+  "npc:chest_forge_anvil": [
+   6,
+   20
+  ],
+  "npc:chest_forge_pit": [
+   2,
+   25
+  ],
+  "npc:chest_gallery_drop": [
+   11,
+   43
+  ],
+  "npc:chest_gallery_east": [
+   39,
+   22
+  ],
+  "npc:chest_gallery_first_east": [
+   39,
+   11
+  ],
+  "npc:chest_gallery_lava_cut": [
+   13,
+   4
+  ],
+  "npc:chest_gallery_north_cut": [
+   29,
+   3
+  ],
+  "npc:chest_gallery_notch": [
+   22,
+   28
+  ],
+  "npc:chest_gallery_third_east": [
+   39,
+   34
+  ],
+  "npc:chest_gallery_west": [
+   5,
+   33
+  ],
+  "size": [
+   42,
+   46
+  ]
+ },
+ "moved": {}
+}

@@ -1,0 +1,81 @@
+{
+ "map": "sky-castle-3f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   20,
+   25
+  ],
+  "entrance:up": [
+   20,
+   7
+  ],
+  "exit:sky-castle-2f/up": true,
+  "exit:sky-castle-4f/arrival": true,
+  "npc:chest_adamant": [
+   4,
+   26
+  ],
+  "npc:chest_copy_room_katana": [
+   12,
+   24
+  ],
+  "npc:chest_instrument_b": [
+   25,
+   27
+  ],
+  "npc:chest_instrument_cape": [
+   25,
+   24
+  ],
+  "npc:chest_niche_east": [
+   34,
+   11
+  ],
+  "npc:chest_niche_north_east": [
+   27,
+   3
+  ],
+  "npc:chest_niche_north_west": [
+   12,
+   3
+  ],
+  "npc:wnd_ancient_archive": [
+   30,
+   19
+  ],
+  "npc:wnd_d2_archivist": [
+   24,
+   19
+  ],
+  "room:copy_room": [
+   [
+    9,
+    23,
+    13,
+    27
+   ]
+  ],
+  "room:instrument_room": [
+   [
+    24,
+    23,
+    32,
+    27
+   ]
+  ],
+  "room:sealed_vault": [
+   [
+    1,
+    22,
+    6,
+    27
+   ]
+  ],
+  "size": [
+   36,
+   30
+  ]
+ },
+ "moved": {}
+}

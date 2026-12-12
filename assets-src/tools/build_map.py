@@ -1316,6 +1316,10 @@ def write(src: dict, c: Compiled, out_dir: Path = OUT, kit: K.Kit | None = None,
         water = SP.water_field(c.mat, map_kit(src, kit), src.get("patches"), LEGEND, c.collision)   # CS-3: and its patches
         if water:
             doc["water"] = water
+    if src.get("lava") is not None and kit is not None and c.mat is not None:   # T0 (CS-L207): the lava's motion
+        lava = SP.lava_field(src["lava"], c.mat, map_kit(src, kit), src.get("patches"), LEGEND)
+        if lava:
+            doc["lava"] = lava
     R.record_closure()                  # TS-D: what this compile loaded joins the compiler closure (and is checked)
     if kit is not None and R.regions_of(src, c.width, c.height):
         reads = R.art_reads(kit)                       # OWA-D: the art this compile looked at (a region compile

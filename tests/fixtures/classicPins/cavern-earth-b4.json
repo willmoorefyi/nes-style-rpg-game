@@ -1,0 +1,55 @@
+{
+ "map": "cavern-earth-b4",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   28,
+   38
+  ],
+  "entrance:down": [
+   47,
+   6
+  ],
+  "entrance:pocket": [
+   20,
+   16
+  ],
+  "exit:cavern-earth-b3/down": true,
+  "exit:cavern-earth-b4/arrival": true,
+  "exit:cavern-earth-b4/pocket": true,
+  "exit:cavern-earth-b5/arrival": true,
+  "npc:chest_ert_d_b4_drift_e": [
+   50,
+   22
+  ],
+  "npc:chest_ert_d_b4_drift_s": [
+   34,
+   36
+  ],
+  "npc:chest_ert_d_b4_drift_w": [
+   2,
+   20
+  ],
+  "npc:chest_ert_d_b4_icefall": [
+   41,
+   41
+  ],
+  "npc:chest_ert_d_b4_pocket": [
+   18,
+   22
+  ],
+  "npc:chest_ert_d_b4_stair": [
+   50,
+   9
+  ],
+  "npc:ert_d_frozen_herald": [
+   25,
+   41
+  ],
+  "size": [
+   52,
+   44
+  ]
+ },
+ "moved": {}
+}

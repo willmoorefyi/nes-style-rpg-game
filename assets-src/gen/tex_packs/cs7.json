@@ -1,0 +1,8 @@
+{
+ "pack": "cs7",
+ "folder": "cs7tex",
+ "sheet": "cs7_textures",
+ "prefix": "cs7t",
+ "sheet_w": 960,
+ "note": "CS-7: the WIND sites' matched texture sets (the user's ChatGPT renders, 2026-12-10), one band per place type; the edges are made in code from them (tools/site_edges.py)"
+}

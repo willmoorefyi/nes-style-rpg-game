@@ -38,8 +38,7 @@ export interface MapDark {
   radiusUnlit: number;
 }
 
-/** CS-2 fix2 (L28): a site map's water effect, written by the map compiler (never in a source): the water cells as
- *  inclusive runs [y, x0, x1], and the ripple and glint colours (0xRRGGBB, 15-bit) from the loaded water texture. */
+/** CS-2 fix2 (L28): a map's water (or T0's lava) effect, by the compiler: runs [y, x0, x1], two 15-bit colours. */
 export interface MapWater {
   rows: [number, number, number][];
   ripple: number;
@@ -112,6 +111,7 @@ export interface MapDataSiteFields extends MapDataTideFields {   // CS-6: M11's 
   sequences?: MapSequence[];
   dark?: MapDark;
   water?: MapWater;
+  lava?: MapWater;   // T0 (CS-L207): any map's (not site-only), lava/lavaMotion.ts
   conveyors?: MapConveyor[];
   blinks?: MapBlink[];
   mist?: MapMist[];

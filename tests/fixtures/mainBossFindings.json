@@ -1,0 +1,5 @@
+{
+ "note": "Classic pass T0 (CS-L210): the main-quest bosses' findings on mainline's maps (src/sites/mainBoss.ts), each the to-do of the tranche that converts its dungeon. The list only shrinks: tests/sites/mainBoss.test.ts fails on a new finding and on one that has gone but is still listed.",
+ "findings": {
+ }
+}

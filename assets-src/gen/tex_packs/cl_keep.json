@@ -1,0 +1,8 @@
+{
+ "pack": "cl_keep",
+ "folder": "clkeeptex",
+ "sheet": "cl_keep_textures",
+ "prefix": "clt",
+ "sheet_w": 960,
+ "note": "Classic pass T0: the Western Keep's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) keep_ruin; the edges are made in code from them (tools/site_edges.py)"
+}

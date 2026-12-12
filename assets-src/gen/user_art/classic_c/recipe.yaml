@@ -1,0 +1,576 @@
+# Classic pass tranche C's prop packs: the user's ChatGPT renders; gen/classic_c_art_cut.py
+date: '2026-12-11'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/classic_pass/c/pack
+sheets:
+  cl-c-citadel-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: stair_down
+    - box:
+      - 408
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      piece: stair_up
+    - box:
+      - 780
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: throne_empty
+    - box:
+      - 1152
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 4
+      pair_of: throne_empty
+      piece: throne_crowned
+    - box:
+      - 36
+      - 408
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 5
+      piece: light_veil
+    - box:
+      - 240
+      - 408
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: knight_statue
+    - box:
+      - 444
+      - 408
+      - 168
+      - 336
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 7
+      piece: marble_pillar
+    - box:
+      - 648
+      - 408
+      - 504
+      - 336
+      cells:
+      - 3
+      - 2
+      kind: lying
+      n: 8
+      piece: dragon_bones
+    - box:
+      - 1188
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: floor
+      n: 9
+      piece: warp_pad
+    - box:
+      - 36
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: wall
+      n: 10
+      piece: trial_plaque
+    file: cl-c-citadel-props-f9c5bc1f78c2.png
+    guide_px_per_native_px: 3.5
+    job: cl-c-citadel-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: aaf737dd888d5773717afac25139df37ae04f6f3f2fe0f1ffffb1960c439a402
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - dragon_bones
+    - knight_statue
+    - light_veil
+    - marble_pillar
+    - stair_down
+    - stair_up
+    - throne_crowned
+    - throne_empty
+    - trial_plaque
+    - warp_pad
+  cl-c-citadel-props2:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 1
+      piece: blue_banner
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      piece: shield_rack
+    - box:
+      - 508
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 3
+      piece: lectern
+    - box:
+      - 744
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 4
+      piece: marble_urn
+    - box:
+      - 980
+      - 36
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 5
+      piece: keeper_wraps
+    - box:
+      - 36
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 6
+      piece: broken_statue
+    file: cl-c-citadel-props2-aca9886c475a.png
+    guide_px_per_native_px: 4.1667
+    job: cl-c-citadel-props2
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 7d7e13e2cc47a50944c86439a290c35b54c441cbdc44c757a13ea72804a564e5
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - blue_banner
+    - broken_statue
+    - keeper_wraps
+    - lectern
+    - marble_urn
+    - shield_rack
+  cl-c-gurgu-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: floor
+      n: 1
+      piece: stair_down
+    - box:
+      - 408
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 2
+      piece: stair_up
+    - box:
+      - 780
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 3
+      piece: altar_cold
+    - box:
+      - 1152
+      - 36
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 4
+      pair_of: altar_cold
+      piece: altar_lit
+    - box:
+      - 36
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: standing
+      n: 5
+      piece: basalt_stack
+    - box:
+      - 408
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 6
+      piece: forge_hearth
+    - box:
+      - 780
+      - 408
+      - 336
+      - 336
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 7
+      piece: sun_disc
+    - box:
+      - 1152
+      - 408
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: anvil
+    - box:
+      - 36
+      - 780
+      - 336
+      - 168
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: quench_trough
+    - box:
+      - 408
+      - 780
+      - 168
+      - 168
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 10
+      piece: ash_drift
+    file: cl-c-gurgu-props-ac4d8a4ec6db.png
+    guide_px_per_native_px: 3.5
+    job: cl-c-gurgu-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: b2965727942d02fe5a2b54bb2efbf91b959a0ab028d1a31e468e82874f3661dc
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - altar_cold
+    - altar_lit
+    - anvil
+    - ash_drift
+    - basalt_stack
+    - forge_hearth
+    - quench_trough
+    - stair_down
+    - stair_up
+    - sun_disc
+  cl-c-gurgu-props2:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 1
+      piece: priestess_statue
+    - box:
+      - 272
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      piece: tool_rack
+    - box:
+      - 508
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: burnt_banner
+    - box:
+      - 744
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: ash_statue
+    - box:
+      - 980
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 5
+      piece: cult_urn
+    - box:
+      - 1216
+      - 36
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 6
+      piece: offering_bowl
+    - box:
+      - 36
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 7
+      piece: ingots
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: fumarole
+    - box:
+      - 508
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 9
+      piece: scorched_bones
+    file: cl-c-gurgu-props2-a6d86c949b1b.png
+    guide_px_per_native_px: 4.1667
+    job: cl-c-gurgu-props2
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: db6ba08eebc435ccf947fe3e315604ee8155d1e1d93f2830e8a5e800d77eeb29
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - ash_statue
+    - burnt_banner
+    - cult_urn
+    - fumarole
+    - ingots
+    - offering_bowl
+    - priestess_statue
+    - scorched_bones
+    - tool_rack
+  cl-c-warren-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: stair_up
+    - box:
+      - 472
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: lying
+      n: 2
+      piece: wyvern_nest
+    - box:
+      - 908
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 3
+      piece: ward_stone
+    - box:
+      - 1144
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 4
+      piece: dead_perch
+    - box:
+      - 36
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 5
+      piece: scale_drift
+    - box:
+      - 272
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: lying
+      n: 6
+      piece: egg_shards
+    - box:
+      - 508
+      - 472
+      - 400
+      - 200
+      cells:
+      - 2
+      - 1
+      kind: lying
+      n: 7
+      piece: roost_bones
+    file: cl-c-warren-props-db486da0e27c.png
+    guide_px_per_native_px: 4.1667
+    job: cl-c-warren-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: e530665cf872eb030566ec63a7289ed29b1301661214e7c7346aca0c5a0e672c
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - dead_perch
+    - egg_shards
+    - roost_bones
+    - scale_drift
+    - stair_up
+    - ward_stone
+    - wyvern_nest
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

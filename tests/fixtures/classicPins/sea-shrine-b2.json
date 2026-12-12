@@ -1,0 +1,114 @@
+{
+ "map": "sea-shrine-b2",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:down": [
+   30,
+   21
+  ],
+  "entrance:up": [
+   3,
+   5
+  ],
+  "exit:sea-shrine-b1/down": true,
+  "exit:sea-shrine-b3/up": true,
+  "npc:chest_wat_d_b2_cell_e": [
+   23,
+   2
+  ],
+  "npc:chest_wat_d_b2_cell_w": [
+   13,
+   2
+  ],
+  "npc:chest_wat_d_b2_chapter_power": [
+   24,
+   27
+  ],
+  "npc:chest_wat_d_b2_infirmary_axe": [
+   42,
+   10
+  ],
+  "npc:chest_wat_d_b2_ossuary_staff": [
+   12,
+   38
+  ],
+  "npc:chest_wat_d_b2_refectory": [
+   2,
+   29
+  ],
+  "npc:wat_d_brother": [
+   13,
+   26
+  ],
+  "room:chapter_house": [
+   [
+    11,
+    25,
+    24,
+    27
+   ]
+  ],
+  "room:infirmary": [
+   [
+    38,
+    12,
+    45,
+    30
+   ],
+   [
+    42,
+    10,
+    42,
+    11
+   ]
+  ],
+  "room:ossuary": [
+   [
+    12,
+    31,
+    33,
+    36
+   ],
+   [
+    12,
+    37,
+    12,
+    38
+   ]
+  ],
+  "room:refectory": [
+   [
+    2,
+    17,
+    6,
+    27
+   ],
+   [
+    2,
+    28,
+    2,
+    29
+   ]
+  ],
+  "size": [
+   48,
+   40
+  ]
+ },
+ "moved": {
+  "npc:chest_wat_d_b2_cell_e": {
+   "to": [
+    23,
+    3
+   ],
+   "reason": "CS-L287: the brothers' cells start on row 3 (ClassicFloor refuses open row 2: a top room needs a wall top over a 2-row face), so each cell's chest moved down one cell inside its cell"
+  },
+  "npc:chest_wat_d_b2_cell_w": {
+   "to": [
+    13,
+    3
+   ],
+   "reason": "CS-L287: the brothers' cells start on row 3 (ClassicFloor refuses open row 2), so each cell's chest moved down one cell inside its cell"
+  }
+ }
+}

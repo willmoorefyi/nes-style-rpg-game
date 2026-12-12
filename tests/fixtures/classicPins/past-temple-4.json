@@ -1,0 +1,57 @@
+{
+ "map": "past-temple-4",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:past_hollow_seraph": [
+   16,
+   19
+  ],
+  "entrance:arrival": [
+   2,
+   4
+  ],
+  "entrance:boss": [
+   15,
+   20
+  ],
+  "entrance:down": [
+   16,
+   17
+  ],
+  "exit:past-temple-3/down": true,
+  "exit:past-temple-5/arrival": true,
+  "npc:chest_spiral_deep": [
+   12,
+   19
+  ],
+  "npc:chest_spiral_middle": [
+   8,
+   20
+  ],
+  "npc:chest_spiral_outer_east": [
+   32,
+   18
+  ],
+  "npc:chest_spiral_outer_south": [
+   16,
+   34
+  ],
+  "npc:past_hollow_seraph": [
+   16,
+   19
+  ],
+  "room:well_room": [
+   [
+    14,
+    16,
+    19,
+    21
+   ]
+  ],
+  "size": [
+   34,
+   36
+  ]
+ },
+ "moved": {}
+}

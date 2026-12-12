@@ -8,17 +8,17 @@ art:
   tile: 48
   chunk: 16
   below: [assets/maps/ai/matoya-cave/below_0_0.png, assets/maps/ai/matoya-cave/below_0_1.png, assets/maps/ai/matoya-cave/below_1_0.png, assets/maps/ai/matoya-cave/below_1_1.png]
-  above: [null, null, null, null]
+  above: [assets/maps/ai/matoya-cave/above_0_0.png, null, null, null]
 entrances:
   arrival: [16, 20]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+  8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8,
+  1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8,
   8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 npcs:
 - id: chest_matoya_1
@@ -89,6 +89,70 @@ transitions:
 name: Matoya's Cave
 music: town
 encounterChance: 0
-encounters: []
+battleBackgrounds: {default: cave}
 canSave: true
+inspect:
+- x: 9
+  y: 5
+  text:
+  - condition: A1_O_HERB_GIVEN
+    text: ['The claws of the old root stand hold her crystal eye again. It hums faintly, and for a moment you feel looked at from every side.']
+  - text: ['A stand of twisted root with three claws at its top, closed on nothing.', Something round sat here once. The claws are worn smooth where it rested.]
+- x: 12
+  y: 2
+  text: ['A low fire of root and peat, and an iron pot that smells of mint and something worse.', '"Don''t touch the pot," says a voice from nowhere. "It''s not soup."']
+- x: 13
+  y: 2
+  text: ['A low fire of root and peat, and an iron pot that smells of mint and something worse.', '"Don''t touch the pot," says a voice from nowhere. "It''s not soup."']
+- x: 10
+  y: 2
+  text: ['A rush light in an iron holder, burning low and smoky.']
+- x: 15
+  y: 2
+  text: ['A rush light in an iron holder, burning low and smoky.']
+- x: 7
+  y: 3
+  text: [A niche of jars and stoppered bottles. Every label is in a hand no one else could read.]
+- x: 8
+  y: 3
+  text: ['Spellbooks stacked in a niche, their spines cracked, a candle stub on top.', 'One is open at a page on eyes: how to see with one, and how to see without.']
+- x: 17
+  y: 3
+  text: ['Herbs, garlic and mushrooms hang drying from a rack of bent sticks. A dried lizard too.']
+- x: 18
+  y: 3
+  text: ['Spellbooks stacked in a niche, their spines cracked, a candle stub on top.', 'One is open at a page on eyes: how to see with one, and how to see without.']
+- x: 20
+  y: 4
+  text: [A niche of jars and stoppered bottles. Every label is in a hand no one else could read.]
+- x: 20
+  y: 7
+  text: &id001 ['A witch''s cot of bent branches and straw, under a patched violet quilt.', 'It has not been made in weeks. Who would make it for her?']
+- x: 15
+  y: 5
+  text: ['A stump table: a melted candle, a cracked teacup, a scatter of dried beans.']
+- x: 16
+  y: 4
+  text: ['A black cauldron of thick green brew. One bubble rises, and thinks better of it.']
+- x: 17
+  y: 10
+  text: ['Big clay jars, lidded. Something inside one of them shifts when you knock.']
+- x: 18
+  y: 10
+  text: ['Big clay jars, lidded. Something inside one of them shifts when you knock.']
+- x: 8
+  y: 10
+  text: ['Big clay jars, lidded. Something inside one of them shifts when you knock.']
+- x: 3
+  y: 14
+  text: ['Big clay jars, lidded. Something inside one of them shifts when you knock.']
+- x: 3
+  y: 20
+  text: ['Big clay jars, lidded. Something inside one of them shifts when you knock.']
+- x: 6
+  y: 9
+  text: ['A stump table: a melted candle, a cracked teacup, a scatter of dried beans.']
+- x: 20
+  y: 6
+  text: *id001
 exit: {map: overworld, entrance: a1_matoya}

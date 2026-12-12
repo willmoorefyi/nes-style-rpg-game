@@ -1,0 +1,36 @@
+{
+ "map": "sky-castle-5f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:hollow_seraph": [
+   12,
+   8
+  ],
+  "entrance:arrival": [
+   12,
+   28
+  ],
+  "entrance:boss": [
+   12,
+   11
+  ],
+  "exit:sky-castle-4f/up": true,
+  "npc:chest_alcove_east": [
+   22,
+   21
+  ],
+  "npc:chest_alcove_west": [
+   3,
+   16
+  ],
+  "npc:hollow_seraph": [
+   12,
+   8
+  ],
+  "size": [
+   26,
+   34
+  ]
+ },
+ "moved": {}
+}

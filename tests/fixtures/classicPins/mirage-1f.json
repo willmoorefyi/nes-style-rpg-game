@@ -1,0 +1,83 @@
+{
+ "map": "mirage-1f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   18,
+   37
+  ],
+  "entrance:inner": [
+   18,
+   29
+  ],
+  "entrance:shaft": [
+   20,
+   16
+  ],
+  "entrance:up": [
+   12,
+   13
+  ],
+  "entrance:well": [
+   18,
+   15
+  ],
+  "exit:mirage-2f/arrival": true,
+  "exit:mirage-2f/well": true,
+  "exit:overworld/wnd_mirage": true,
+  "gate:18,31": true,
+  "gate:19,31": true,
+  "npc:chest_inner_spur": [
+   10,
+   16
+  ],
+  "npc:chest_lamp_north": [
+   28,
+   33
+  ],
+  "npc:chest_lamp_south": [
+   28,
+   37
+  ],
+  "npc:chest_outer_spur": [
+   20,
+   6
+  ],
+  "npc:chest_store_deep": [
+   44,
+   15
+  ],
+  "npc:chest_store_north_helmet": [
+   40,
+   12
+  ],
+  "npc:chest_store_south": [
+   40,
+   19
+  ],
+  "npc:chest_well": [
+   21,
+   15
+  ],
+  "size": [
+   52,
+   40
+  ]
+ },
+ "moved": {
+  "npc:chest_outer_spur": {
+   "to": [
+    20,
+    3
+   ],
+   "reason": "CS-L290: the outer ring's north spur was a 1-cell notch over a 1-row wall above the inner ring (no room for a wall top and a 2-row face); the chest stands on the ring at the spur's mouth"
+  },
+  "entrance:up": {
+   "to": [
+    24,
+    13
+   ],
+   "reason": "CS-L290: the core's south pass under the well had a 1-row wall (no room for a top and a 2-row face), so the core's west arm went and the stair up stands at the head of the east arm, which the spiral reaches at its far end (the walk from the door as long as before)"
+  }
+ }
+}

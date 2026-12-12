@@ -1,0 +1,76 @@
+{
+ "map": "gurgu-b1",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   41,
+   43
+  ],
+  "entrance:down": [
+   54,
+   20
+  ],
+  "entrance:west": [
+   3,
+   21
+  ],
+  "exit:gurgu-b2/arrival": true,
+  "exit:gurgu-b2/west": true,
+  "exit:overworld/fir_volcano": true,
+  "npc:chest_flank_east": [
+   45,
+   41
+  ],
+  "npc:chest_flank_west": [
+   19,
+   37
+  ],
+  "npc:chest_rim_north": [
+   24,
+   2
+  ],
+  "npc:chest_rim_northeast": [
+   40,
+   2
+  ],
+  "npc:chest_rim_northwest_gauntlet": [
+   12,
+   2
+  ],
+  "npc:chest_rim_southeast": [
+   48,
+   41
+  ],
+  "npc:chest_rim_southwest": [
+   10,
+   41
+  ],
+  "size": [
+   58,
+   46
+  ]
+ },
+ "moved": {
+  "npc:chest_rim_north": {
+   "to": [
+    24,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  },
+  "npc:chest_rim_northeast": {
+   "to": [
+    40,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  },
+  "npc:chest_rim_northwest_gauntlet": {
+   "to": [
+    12,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  }
+ }
+}

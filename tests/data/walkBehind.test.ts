@@ -151,9 +151,9 @@ describe('QOL walk-behind: tall props', () => {
   it('the columns, statues and fountains open their upper cells (but where set against a wall or sealed)', () => {
     const opened = (fam: string) => placements.filter((p) => p.fam === fam
       && p.parts[0].some((_, i) => mapOf(p.map).col.isWalkable(p.o.x + i, p.o.y, walk))).length;
-    expect(opened('pillar')).toBeGreaterThanOrEqual(74);    // 76 placements by default; the dais's 2 are sealed
-    expect(opened('statue')).toBeGreaterThanOrEqual(30);
-    expect(opened('tpillar')).toBeGreaterThanOrEqual(24);   // 27 (playtest fix 4: the Ice Cavern's 16 frost tpillars became its own ice columns)
+    expect(opened('pillar')).toBeGreaterThanOrEqual(40);    // int-classic (CS-L321): 40 measured on the five merged classic tranches (A-E each turned kit pillars into their packs' own columns: B 14, C 10, D 14, E); the dais's 2 are sealed
+    expect(opened('statue')).toBeGreaterThanOrEqual(17);   // int-classic (CS-L321): 17 measured (B's 4, C's 8, D's 3 and E's kit statues became their packs' own)
+    expect(opened('tpillar')).toBeGreaterThanOrEqual(60);   // int-classic (CS-L321): 60 measured (the converted keep, temples and shrine place more broken temple columns than before; the Ice Cavern's 16 became its own ice columns)
     expect(opened('fountain')).toBe(placements.filter((p) => p.fam === 'fountain').length);
   });
 

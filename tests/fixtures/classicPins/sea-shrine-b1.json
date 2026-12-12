@@ -1,0 +1,44 @@
+{
+ "map": "sea-shrine-b1",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:down": [
+   16,
+   20
+  ],
+  "exit:sea-shrine-b2/up": true,
+  "npc:chest_wat_d_b1_drying": [
+   34,
+   22
+  ],
+  "npc:chest_wat_d_b1_east": [
+   31,
+   7
+  ],
+  "npc:chest_wat_d_b1_west": [
+   2,
+   12
+  ],
+  "npc:wat_d_elder": [
+   16,
+   11
+  ],
+  "npc:wat_d_singer": [
+   21,
+   5
+  ],
+  "npc:wat_d_storm_hint": [
+   25,
+   12
+  ],
+  "npc:wat_d_tide_hint": [
+   10,
+   17
+  ],
+  "size": [
+   38,
+   26
+  ]
+ },
+ "moved": {}
+}

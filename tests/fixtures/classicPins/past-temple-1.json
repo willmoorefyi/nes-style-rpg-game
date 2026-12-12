@@ -1,0 +1,62 @@
+{
+ "map": "past-temple-1",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:past_lich": [
+   19,
+   5
+  ],
+  "entrance:arrival": [
+   31,
+   50
+  ],
+  "entrance:boss": [
+   19,
+   7
+  ],
+  "entrance:down": [
+   15,
+   6
+  ],
+  "entrance:down_east": [
+   24,
+   6
+  ],
+  "exit:past-temple-2/arrival": true,
+  "exit:past-temple-2/east": true,
+  "exit:temple-of-fiends/time_gate": true,
+  "npc:chest_cloister_east": [
+   38,
+   27
+  ],
+  "npc:chest_cloister_north_east": [
+   31,
+   9
+  ],
+  "npc:chest_cloister_north_west": [
+   9,
+   9
+  ],
+  "npc:chest_cloister_west": [
+   1,
+   17
+  ],
+  "npc:past_lich": [
+   19,
+   5
+  ],
+  "room:lich_hall": [
+   [
+    13,
+    3,
+    26,
+    8
+   ]
+  ],
+  "size": [
+   40,
+   55
+  ]
+ },
+ "moved": {}
+}

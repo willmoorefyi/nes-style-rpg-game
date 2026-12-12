@@ -3,7 +3,7 @@
 # Concept: a temple of the sea folk in a drowned cave under Onrac's bay, sunk with the kingdom whose king flooded it to save it, where the last mermaids keep the dry grotto at the top.
 # Distinct: the submarine berths in a flooded pool in the middle floor, so the shrine splits up and down from the nave; a cloister whose garth is a sunken sea garden; a grotto of mermaids with no monsters in it; a sunken library whose stacks stand in the tide; the throne reached by a causeway over a drowned court, with the crystal's socket behind it.
 # Topology: B3 nave (the submarine) -> up B2 cloister -> B1 grotto (a dead end); B3 -> down B4 flooded halls (two routes, two stairs) -> B5 boss.
-# legend: W rock  F wall face  - shrine flagstone  + kelp-dark floor  _ wet boardwalk  % broken coral  ≈ sea water
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: sea-shrine-b3
 name: Sea Shrine B3
 kits:
@@ -14,44 +14,24 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    hue: -35
-    sat: 2.2
-    shade: 1.0
-  carpet:
-    from: ar_temple_floor_cool
-    hue: -35
-    sat: 2.2
-    shade: 0.62
+    from: clt_sea_shrine_floor
   rubble:
-    from: ar_temple_rubble_cool
-    hue: -35
-    sat: 2.2
-    shade: 1.1
-  in_wall_top:
-    from: temple_wall_top
-    hue: -35
-    sat: 2.2
-    shade: 0.3
-  in_wall_face:
-    from: temple_wall_face
-    hue: -35
-    sat: 2.2
-    shade: 0.85
+    from: clt_sea_shrine_floor
+  carpet:
+    from: clt_sea_shrine_ground2
   floor:
-    from: floor
-    sat: 0.6
-    shade: 0.7
+    from: clt_sea_shrine_floor
+  in_wall_top:
+    from: clt_sea_shrine_ceiling
+  in_wall_face:
+    from: clt_sea_shrine_face
   water:
-    from: water
-    hue: -40
-    sat: 1.1
-    shade: 1.0
+    from: clt_sea_shrine_water
 ground: |
-  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWW
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWWWFFFFFFFFWWWWWWWWWWWWWWWWWWFWWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWWWFFFFFFFFWWWWWWWWWWWWWWWWWW_FFFFFFFFFFFWWWW
-  WWWWWWWWWWWWWWWWWW++++++++WWWWWWWWWWWWWFWWWW_FFFFFFFFFFFWWWW
+  WWWWWWWWWWWWWWWWWWFFFFFFFFWWWWWWWWWWWWWWWWWWFFFFFFFFFFFFWWWW
+  WWWWWWWWWWWWWWWWWW++++++++WWWWWWWWWWWWWFWWWW-FFFFFFFFFFFWWWW
   WWWWWWWWWWWWWWWFFF++++++++FFFWWWWWWWWWWFWWWW----≈≈≈≈----WWWW
   WWWWWWWWWWWWWWWFFF++++++++FFFWWWWWWWWWW_WWWW----≈≈≈≈----WWWW
   WWWFFFFFFFFWWWW--------------WWWWFFFFFF_FWWW----≈≈≈≈----WWWW
@@ -68,7 +48,7 @@ ground: |
   WWW--------WWWW--≈≈------≈≈--WWWW--------WWW----≈≈≈≈----FFWW
   WWWW_WWWWWWWWWW--------------WWWWWWWWWWWWWWW----≈≈≈≈----__WW
   WWWW_WWWWWWWWWW--------------WWWWWWWWWWWWWWW----≈≈≈≈----WWWW
-  WWWW_WWWWFFFFFF--------------FFFFFFWWWWWWWWW----≈≈≈≈----WWWW
+  WWWWWWWWWFFFFFF--------------FFFFFFWWWWWWWWW----≈≈≈≈----WWWW
   WWWWFFFFFFFFFFF--------------FFFFFFWWWWWWWWW----≈≈≈≈----WWWW
   WWWWFFFFF--------------------------FFFFWWWWW----≈≈≈≈----WWWW
   WWWW-------------------------------FFFFWWWWW----≈≈≈≈----WWWW
@@ -95,113 +75,138 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [ssh_stair_up_0_0, ssh_stair_up_0_1]
+  - [ssh_stair_up_1_0, ssh_stair_up_1_1]
   x: 5
   y: 6
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [ssh_stair_down_0_0, ssh_stair_down_0_1]
+  - [ssh_stair_down_1_0, ssh_stair_down_1_1]
   x: 53
   y: 6
   walkable_rows: [0]
+  behind_rows: 0
 - type: deco
   parts:
-  - [altar_l, altar_r]
+  - [ssh_font_0_0, ssh_font_0_1]
   x: 21
   y: 4
+  behind_rows: 0
 - type: deco
   parts:
-  - [tpillar_top]
-  - [tpillar_bottom]
+  - [ssh_coral_pillar_0_0]
+  - [ssh_coral_pillar_1_0]
   x: 16
   y: 7
+  above_rows: 1
 - type: deco
   parts:
-  - [tpillar_top]
-  - [tpillar_bottom]
+  - [ssh_coral_pillar_0_0]
+  - [ssh_coral_pillar_1_0]
   x: 27
   y: 7
+  above_rows: 1
 - type: deco
   parts:
-  - [tpillar_top]
-  - [tpillar_bottom]
+  - [ssh_coral_pillar_0_0]
+  - [ssh_coral_pillar_1_0]
   x: 16
   y: 13
+  above_rows: 1
 - type: deco
   parts:
-  - [tpillar_top]
-  - [tpillar_bottom]
+  - [ssh_coral_pillar_0_0]
+  - [ssh_coral_pillar_1_0]
   x: 27
   y: 13
+  above_rows: 1
 - type: deco
   parts:
-  - [tpillar_top]
-  - [tpillar_bottom]
+  - [ssh_coral_pillar_0_0]
+  - [ssh_coral_pillar_1_0]
   x: 16
   y: 19
+  above_rows: 1
 - type: deco
   parts:
-  - [tpillar_top]
-  - [tpillar_bottom]
+  - [ssh_coral_pillar_0_0]
+  - [ssh_coral_pillar_1_0]
   x: 27
   y: 19
+  above_rows: 1
 - type: deco
   parts:
-  - [tpillar_broken_top]
-  - [tpillar_broken_bottom]
+  - [ssh_broken_pillar_0_0]
+  - [ssh_broken_pillar_1_0]
   x: 8
   y: 15
+  above_rows: 1
 - type: deco
   parts:
-  - [brazier]
+  - [ssh_shell_brazier_0_0]
   x: 19
   y: 3
 - type: deco
   parts:
-  - [brazier]
+  - [ssh_shell_brazier_0_0]
   x: 24
   y: 3
 - type: deco
   parts:
-  - [barrel]
+  - [ssh_barnacle_barrel_0_0]
   x: 10
   y: 22
 - type: deco
   parts:
-  - [barrel]
+  - [ssh_barnacle_barrel_0_0]
   x: 33
   y: 22
 - type: deco
   parts:
-  - [barrel]
+  - [ssh_barnacle_barrel_0_0]
   x: 34
   y: 16
 - type: deco
   parts:
-  - [crate]
+  - [ssh_barnacle_barrel_0_0]
   x: 11
   y: 22
 - type: deco
   parts:
-  - [vines]
+  - [ssh_kelp_wall_0_0]
+  - [ssh_kelp_wall_1_0]
   x: 12
   y: 20
   on_wall: true
 - type: deco
   parts:
-  - [vines]
+  - [ssh_kelp_wall_0_0]
+  - [ssh_kelp_wall_1_0]
   x: 31
   y: 20
   on_wall: true
 - type: deco
   parts:
-  - [skulls]
+  - [ssh_drowned_bones_0_0]
   x: 3
   y: 16
+  behind_rows: 0
+- type: deco
+  parts:
+  - [ssh_fallen_column_0_0, ssh_fallen_column_0_1]
+  x: 45
+  y: 34
+  behind_rows: 0
+- type: deco
+  parts:
+  - [ssh_mermaid_statue_0_0]
+  - [ssh_mermaid_statue_1_0]
+  x: 46
+  y: 4
+  above_rows: 1
 - type: deco
   parts:
   - [ar_bookshelf_ruined_0_0, ar_bookshelf_ruined_0_1]
@@ -213,16 +218,16 @@ objects:
   parts:
   - [ar_kelp_0_0]
   - [ar_kelp_1_0]
-  x: 40
+  x: 36
   y: 7
   on_wall: true
 - type: deco
   parts:
   - [ar_candelabra_0_0]
   - [ar_candelabra_1_0]
-  x: 26
+  x: 24
   y: 5
-  on_wall: true
+  above_rows: 1
 - type: deco
   parts:
   - [ar_coral_pink_0_0]
@@ -233,6 +238,7 @@ objects:
   - [ar_skeleton_slumped_0_0]
   x: 26
   y: 24
+  behind_rows: 0
 npcs:
 - id: chest_wat_d_b3_berth
   sprite: chest
@@ -244,7 +250,7 @@ npcs:
 - id: chest_wat_d_b3_niche
   sprite: chest
   x: 4
-  y: 20
+  y: 19
   chestItem: aegis_shield
   chestFlag: CHEST_WAT_D_B3_NICHE
   dialog: [You found an Aegis Shield!]
@@ -272,7 +278,7 @@ npcs:
 - id: chest_wat_d_b3_aisle_niche
   sprite: chest
   x: 44
-  y: 2
+  y: 3
   chestItem: phoenix_down
   chestFlag: CHEST_WAT_D_B3_AISLE_NICHE
   dialog: [You found a Phoenix Down!]
@@ -314,14 +320,73 @@ encounters:
   - {id: sahagin_prince, min: 0, max: 2}
   weight: 2
 battleBackgrounds: {default: water_temple}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: wat_onrac}
+face_phase: band_top
+edge_blend: {kerb: true, soft: false, foam: glint, ground2: +, rubble: clt_sea_shrine_rubble}
+no_static_chokepoints: true
 inspect:
+- x: 21
+  y: 31
+  text: ['The submarine rides at the pier''s end, its hatch open to the swell.', Step aboard at the planks' end to sail back to Onrac's dry dock.]
+- x: 22
+  y: 31
+  text: ['The submarine rides at the pier''s end, its hatch open to the swell.', Step aboard at the planks' end to sail back to Onrac's dry dock.]
 - x: 21
   y: 2
   text: ['A mural over the font: a king with a crown of shells, walking down into the sea, and a city following him under the waves, roof by roof.',
     'Below it, cut later and less carefully: HE SAVED US FROM THE STORM BY GIVING US TO THE SEA.']
+- x: 22
+  y: 25
+  text: ['A stone jetty runs out into the berth pool, where the sea folk''s boats once moored.']
+- x: 21
+  y: 4
+  text: &id001 ['A font shaped like an open shell, brimming with still sea water.', 'Your face looks back at you from it, older than it is.']
+- x: 19
+  y: 3
+  text: [A shell-shaped brazier burning with a cold blue-green flame. It gives no heat.]
+- x: 24
+  y: 3
+  text: [A shell-shaped brazier burning with a cold blue-green flame. It gives no heat.]
+- x: 10
+  y: 22
+  text: ['A barrel crusted with barnacles. Whatever it held, the sea has it now.']
+- x: 33
+  y: 22
+  text: ['A barrel crusted with barnacles. Whatever it held, the sea has it now.']
+- x: 34
+  y: 16
+  text: ['A barrel crusted with barnacles. Whatever it held, the sea has it now.']
+- x: 11
+  y: 22
+  text: ['A barrel crusted with barnacles. Whatever it held, the sea has it now.']
+- x: 3
+  y: 16
+  text: ['A drowned man''s bones, half buried in shells and coral.']
+- x: 45
+  y: 34
+  text: &id002 ['A temple column, toppled long ago. Coral has grown over the break.']
+- x: 46
+  y: 5
+  text: ['A mermaid queen of green stone, her trident raised over the drowned halls.']
+- x: 8
+  y: 8
+  text: &id003 ['A shelf of books swollen with damp, their spines split.', Nothing on it can still be read.]
+- x: 36
+  y: 8
+  text: ['Kelp, long and dark, drifting in a current you cannot feel.']
+- x: 10
+  y: 24
+  text: ['Pink coral, grown up out of the grotto''s pool and over the stone.']
+- x: 22
+  y: 4
+  text: *id001
+- x: 46
+  y: 34
+  text: *id002
+- x: 9
+  y: 8
+  text: *id003
 ambient:
-- {kind: flame, prop: candelabra, x: 26, y: 5}
+- {kind: flame, prop: candelabra, x: 24, y: 5}

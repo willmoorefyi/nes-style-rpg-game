@@ -25,3 +25,4 @@ HUT = {"floor": {"from": "cs2t_house_floor"}, "floor_stone": {"from": "cs2t_hous
 PLACES_CS5 = {"storm": _set("storm"),   # site 16, the Stormspire: wind-scoured halls, ledges over the sea
               "eyrie": _set("eyrie")}   # site 17, the Roc's Eyrie: mountain rock, woven nest floors, chasms
 HUT_CS5 = HUT                           # site 18, the Hermit's Hut (house kits)
+HOUSE_PLACES_CS5 = {"hut": HUT_CS5}       # T0 (CS-L203): site_registry gives these the house kits

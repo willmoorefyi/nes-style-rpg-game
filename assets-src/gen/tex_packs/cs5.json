@@ -1,0 +1,8 @@
+{
+ "pack": "cs5",
+ "folder": "cs5tex",
+ "sheet": "cs5_textures",
+ "prefix": "cs5t",
+ "sheet_w": 960,
+ "note": "CS-5: the ORDEAL sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per place type; the edges are made in code from them (tools/site_edges.py)"
+}

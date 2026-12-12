@@ -1,0 +1,159 @@
+{
+ "note": "Classic pass tranche B (EARTH): the Cavern of Earth, the Giant's Tunnel and Sarda's cave's prop kinds and poses (the erc pack, gen/earth_art_cut.py); a fragment of site_props.json merged by sites/site_registry.py (T0, CS-L203)",
+ "kinds": {
+  "erc_burial_niche": {
+   "parts": [
+    "erc_burial_niche"
+   ],
+   "text": [
+    "A body in grave linen lies in the niche, the skull turned to the wall.",
+    "Someone laid it here with care, long before the crypt went bad."
+   ]
+  },
+  "erc_ore_vein": {
+   "parts": [
+    "erc_ore_vein"
+   ],
+   "text": [
+    "Copper and gold ore break from the rock. An old pick is still wedged among the nuggets."
+   ]
+  },
+  "erc_timber_shoring": {
+   "parts": [
+    "erc_timber_shoring"
+   ],
+   "text": [
+    "Old pit shoring, the timbers black with age. A coil of rope hangs from the crossbeam."
+   ]
+  },
+  "erc_rot_seep": {
+   "parts": [
+    "erc_rot_seep"
+   ],
+   "text": [
+    "Grey-green rot oozes from a crack in the floor.",
+    "The pale roots round it are dead."
+   ]
+  },
+  "erc_crystal_throne": {
+   "parts": [
+    "erc_crystal_throne"
+   ],
+   "text": [
+    "A throne cut from dark rock and great shards of amber crystal.",
+    "Frost crusts its arms, though the crystal is warm."
+   ]
+  },
+  "erc_drift_shelf": {
+   "parts": [
+    "erc_drift_shelf"
+   ],
+   "text": [
+    "Driftwood shelves packed with books and scrolls.",
+    "Most of the copies are in two young hands; the old ones in one cramped one."
+   ]
+  },
+  "erc_copy_desk": {
+   "parts": [
+    "erc_copy_desk"
+   ],
+   "text": [
+    "A low driftwood desk, two ink pots and a stack of blank parchment."
+   ]
+  },
+  "erc_tide_pool": {
+   "parts": [
+    "erc_tide_pool"
+   ],
+   "text": [
+    "Clear sea water in a rock pool. A starfish clings to its side.",
+    "The sea came this far in, once."
+   ]
+  },
+  "erc_sea_window": {
+   "parts": [
+    "erc_sea_window"
+   ],
+   "text": [
+    "Through a gap worn in the rock: the open sea, bright and empty to the horizon."
+   ]
+  },
+  "erc_star_chart": {
+   "parts": [
+    "erc_star_chart"
+   ],
+   "text": [
+    "A chart of the stars painted on a stretched hide.",
+    "Three stars near the bottom are circled again and again."
+   ]
+  },
+  "erc_book_pile": {
+   "parts": [
+    "erc_book_pile"
+   ],
+   "text": [
+    "A heap of old books, one open under a candle stub. The page is about giants' teeth."
+   ]
+  },
+  "erc_altar": {
+   "parts": [
+    "erc_altar_dull",
+    "erc_altar_lit"
+   ],
+   "text": [
+    "An altar of dark carved stone. A great crystal sits in its claw of rock."
+   ]
+  },
+  "erc_bier": {
+   "parts": [
+    "erc_bier_ruby",
+    "erc_bier_empty"
+   ],
+   "text": [
+    "A stone bier under a crimson pall, a candle at each corner."
+   ]
+  },
+  "erc_sage_lectern": {
+   "parts": [
+    "erc_sage_lectern"
+   ],
+   "text": [
+    "A driftwood lectern. The great book on it is open at a page of star charts."
+   ]
+  }
+ },
+ "poses": {
+  "ar_bar_gate": "standing",
+  "ar_crystal_tall": "standing",
+  "ar_mine_cart_gold": "lying",
+  "ar_mine_cart_ore": "lying",
+  "erc_altar_dull": "lying",
+  "erc_altar_lit": "lying",
+  "erc_bier_empty": "lying",
+  "erc_bier_ruby": "lying",
+  "erc_bone_paving": "floor",
+  "erc_book_pile": "floor",
+  "erc_burial_niche": "standing",
+  "erc_copy_desk": "standing",
+  "erc_crystal_throne": "standing",
+  "erc_dais_steps": "floor",
+  "erc_deep_stair_down": "floor",
+  "erc_deep_stair_up": "floor",
+  "erc_drift_shelf": "standing",
+  "erc_giant_asleep": "lying",
+  "erc_giant_wedged": "floor",
+  "erc_ore_vein": "standing",
+  "erc_reading_orb": "standing",
+  "erc_rot_seep": "floor",
+  "erc_sage_lectern": "standing",
+  "erc_sea_window": "standing",
+  "erc_seal_broken": "standing",
+  "erc_seal_plug": "standing",
+  "erc_stair_down": "floor",
+  "erc_stair_up": "floor",
+  "erc_star_chart": "standing",
+  "erc_tide_pool": "lying",
+  "erc_timber_shoring": "standing",
+  "erc_ward_circle": "floor"
+ }
+}

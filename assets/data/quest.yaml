@@ -245,6 +245,8 @@ stages:
       marsh-cave-b3:battle:MARSH_GUARD_DEFEATED]
     basins: {}
     nonLoadBearing:
+      # int-classic (CS-L323): the art-only patches of the converted floors (classic pass A)
+      - {map: marsh-cave-b3, kind: patch, at: [7, 3], reason: "classic pass A: the bier patch only swaps its art (the crown taken); its cells are the bier's own Wall either way, so forcing it on changes no cell"}
       # the bier's hideIf only clears the taken crown off the bier; the fight itself is once (its flag)
       - {map: marsh-cave-b3, kind: npc, at: [7, 4], reason: "hideIf only clears the taken crown off the bier; the guard's fight is once by its flag MARSH_GUARD_DEFEATED"}
       # PT3-R2 (R1 table L6): FF1's locked door at the bottom of B3
@@ -293,7 +295,7 @@ stages:
     kit: w_s12
     maps: [giant-tunnel, sage-cave]
     zones: [overworld:ert_badlands, overworld:ert_sarda_coast]
-    grind: 2.0    # pass S1-4b: FF1's tunnel (8/256, the badlands table) and Sarda's cave re-fit 4.0 -> 2.0; S1-3: FF1's world (scale, chances, routes) re-fit 5.0 -> 4.0; QW2: 7.0 -> 5.0 (Sarda's cave moved to the south cape, a 42-step walk from the tunnel)
+    grind: 2.5    # classic pass B (CS-L240): 2.0 -> 2.5, the converted Cavern of Earth B1-B3 left S12 at L14.97 (band [15, 17]); grind-fit --fit S12: L15.09 (base 15.06); pass S1-4b: FF1's tunnel (8/256, the badlands table) and Sarda's cave re-fit 4.0 -> 2.0; S1-3: FF1's world (scale, chances, routes) re-fit 5.0 -> 4.0; QW2: 7.0 -> 5.0 (Sarda's cave moved to the south cape, a 42-step walk from the tunnel)
     # on foot at the tunnel's east mouth, the ship moored at Melmond's harbour (the `ert_melmond` dock)
     entry: {map: overworld, at: ert_s_giant, mode: walking, vehicles: [{type: ship, map: overworld, at: ert_s_melmond_ship}]}
     walk: [overworld:warp:giant-tunnel, giant-tunnel:npc:ert_giant, giant-tunnel:warp:ert_giant_west,
@@ -301,6 +303,8 @@ stages:
     basins: {}
     nonLoadBearing:
       - {map: sage-cave, kind: npc, at: [7, 5], reason: "Sarda is behind the giant, who needs the ruby, which needs the vampire"}
+      - {map: giant-tunnel, kind: patch, at: [15, 10], reason: "classic pass B: the fed giant's patch clears his drawing off the throat and opens his head's dead-end cell; the throat stays shut by his NPC (GT-36) until TITAN_FED"}
+      - {map: giant-tunnel, kind: patch, at: [13, 6], reason: "classic pass B: the sleeping giant's patch only draws him in his niche; its cells are Wall either way"}
     status: built
   - id: S31
     title: "Excalibur"
@@ -313,7 +317,7 @@ stages:
     kit: null
     maps: []
     zones: []
-    grind: 13.0    # pass S1-4f: the Sky Castle's tour (exploreTour) no longer charges 1F-3F's every cell to this walk; re-fit 1.0 -> 13.0
+    grind: 16.0    # int-classic (CS-L320): 14.0 -> 16.0 on the five merged tranches (S31 L33.09, base 33.41; S30 L35.96, base 35.69: the smallest worst deviation, 0.32); classic pass C (CS-L274): 13.0 -> 14.0, D (CS-L296) had 13.5, S31 at L32.89 was 0.52 under its base once the Citadel and Cardia Deep were rebuilt; pass S1-4f: the Sky Castle's tour (exploreTour) no longer charges 1F-3F's every cell to this walk; re-fit 1.0 -> 13.0
     # Smyth forges in the dwarf hall (dwarf-hall, npc ert_smyth: requiredItem adamant, cutscene ert_smyth_forge).
     # INT: built. `excalibur` is gear, but a stage's grants are key items to the verifier (questData.ts), so the
     # cutscene's give_item is tracked like any key item; the trade is switched on in earth/dwarf.py.
@@ -378,7 +382,9 @@ stages:
     basins: {}
     nonLoadBearing:
       # the generic NPC element at the vampire's cell (QUEST 5.4): his hideIf only clears the beaten boss off his bier
-      - {map: cavern-earth-b3, kind: npc, at: [34, 14], reason: "the vampire's hideIf only clears the beaten boss off his bier, a dead end"}
+      - {map: cavern-earth-b3, kind: npc, at: [34, 14], reason: "classic pass B: the vampire's hideIf clears the beaten boss out of his notch; the charnel stair behind him leads only to the rod seal, and the rod needs the ruby he leaves"}
+      - {map: cavern-earth-b3, kind: patch, at: [35, 14], reason: "classic pass B: the bier's patch only swaps its art (the ruby gone); its terrain is the bier's own Wall, so forcing it on changes no cell"}
+      - {map: cavern-earth-b3, kind: patch, at: [28, 32], reason: "classic pass B: the seal's patch only draws the split plug; its cells are walkable either way and the rod gate on (28, 33) still closes the doorway"}
     status: built
   - id: S13
     title: "Cavern of Earth B4-B5"
@@ -400,8 +406,9 @@ stages:
     nonLoadBearing:
       # the generic NPC elements (QUEST 5.4): each hideIf only clears a spent NPC off B5 (the beaten Sovereign off his
       # throne, the shade off the lit altar), dead ends
-      - {map: cavern-earth-b5, kind: npc, at: [15, 6], reason: "the Sovereign's hideIf only clears the beaten boss off his throne, a dead end"}
-      - {map: cavern-earth-b5, kind: npc, at: [24, 6], reason: "the shade's hideIf only clears it off the altar once the crystal is lit; its cutscene is once-only"}
+      - {map: cavern-earth-b5, kind: npc, at: [15, 6], reason: "classic pass B: the Sovereign's hideIf clears the beaten boss off the dais stair; the dais behind him holds only the altar, whose shade shows on EARTH_CAVE_COMPLETE"}
+      - {map: cavern-earth-b5, kind: patch, at: [24, 5], reason: "classic pass B: the altar's patch only lights its crystal; its terrain is the altar's own Wall, so forcing it on changes no cell"}
+      - {map: cavern-earth-b5, kind: npc, at: [24, 7], reason: "the shade's hideIf only clears it off the altar once the crystal is lit; its cutscene is once-only"}
     milestones: [EARTH_SEAL_BROKEN, EARTH_CAVE_COMPLETE, EARTH_CRYSTAL_LIT]
     status: built
   # === end ERT-D ===
@@ -475,6 +482,7 @@ stages:
     nonLoadBearing:
       # the generic mutation list (QUEST 5.4: a boss NPC's hideIf), as for Garland at S0
       - {map: gurgu-b5, kind: npc, at: [14, 22], reason: "the queen's hideIf only clears the beaten boss off the court's south end, before the altar"}
+      - {map: gurgu-b5, kind: patch, at: [14, 25], reason: "CS-L264: the altar patch only lights the crystal's art; its terrain is the altar's own Wall, so forcing it on changes no cell"}
     status: built
   # === end FIR-D1 ===
   # === FIR-D2 (pass W: owned by FIR-D2) ===
@@ -501,8 +509,9 @@ stages:
     nonLoadBearing:
       # the shelf is the floor's own puzzle: Hesk opens it to anyone who talks to him, so forcing it open skips nothing
       - {map: ice-cavern-b2, kind: patch, at: [20, 7], reason: "the shelf opens on a talk to Hesk with no item or flag needed; forcing it open skips no grant"}
-      - {map: ice-cavern-b3, kind: npc, at: [33, 4], reason: "hideIf only clears the taken stone off the plinth; the eye's fight is once by its flag EVIL_EYE_DEFEATED"}
-      - {map: ice-cavern-b3, kind: patch, at: [33, 3], reason: "playtest fix 4 (CS-L193): the plinth patch only swaps its art to the empty plinth; its terrain is the plinth's own Wall, so forcing it on changes no cell"}
+      - {map: ice-cavern-b3, kind: npc, at: [33, 4], reason: "the eye's gate (CS-L260): hideIf clears the eye off its gate once EVIL_EYE_DEFEATED is set; the fight is once by that flag"}
+      - {map: ice-cavern-b3, kind: patch, at: [35, 3], reason: "playtest fix 4 (CS-L193), moved behind the eye's gate by CS-L260: the plinth patch only swaps its art to the empty plinth; its terrain is the plinth's own Wall, so forcing it on changes no cell"}
+      - {map: ice-cavern-b3, kind: patch, at: [33, 2], reason: "CS-L260: the frozen stalks over the eye's gate only melt from the art; their cells are wall top either way, so forcing the patch on changes no cell"}
     status: built
   # === end FIR-D2 ===
   # === ORD-O (pass W: owned by ORD-O) ===
@@ -526,6 +535,8 @@ stages:
       # the generic mutation list (QUEST 5.4) on the Citadel's own puzzles: none of them guards a stage grant
       - {map: citadel-1f, kind: gate, at: [7, 14], reason: "the throne's arch is S18's own puzzle; the stage needs only the airship, and the guardian's win is its grant"}
       - {map: citadel-1f, kind: gate, at: [7, 15], reason: "the throne's arch is S18's own puzzle; the stage needs only the airship, and the guardian's win is its grant"}
+      - {map: citadel-1f, kind: patch, at: [17, 8], reason: "CS-L265: the throne patch only crowns the throne's art; its terrain is the throne's own Wall, so forcing it on changes no cell"}
+      - {map: citadel-1f, kind: patch, at: [7, 14], reason: "CS-L265: the veil patch only clears the light from the arch's art; the arch's walkable cells and its gate (7, 14), (7, 15) are unchanged, so forcing it on opens nothing"}
       - {map: citadel-3f, kind: transition, at: [2, 10], reason: "the stair behind the dais only leads back down to 1F's court"}
       - {map: citadel-3f, kind: transition, at: [3, 10], reason: "the stair behind the dais only leads back down to 1F's court"}
       - {map: citadel-3f, kind: npc, at: [8, 10], reason: "the guardian's hideIf only clears the beaten boss off its dais"}
@@ -634,6 +645,8 @@ stages:
       sea-shrine-b5:battle:WATER_CRYSTAL_LIT]
     basins: {}
     nonLoadBearing:
+      # int-classic (CS-L323): the art-only patch of the converted shrine (classic pass D)
+      - {map: sea-shrine-b5, kind: patch, at: [19, 2], reason: "classic pass D: the crystal patch only lights the altar's art; its cells are the altar's own Wall either way, so forcing it on changes no cell"}
       # the king's hideIf only clears the beaten boss off the throne steps; the fight is once by its flag
       - {map: sea-shrine-b5, kind: npc, at: [15, 7], reason: "hideIf only clears the beaten king off the throne steps; the fight is once by its flag WATER_CRYSTAL_LIT"}
     status: built
@@ -708,6 +721,9 @@ stages:
     walk: [overworld:warp:mirage-1f, mirage-1f:warp:mirage-2f, mirage-2f:warp:mirage-3f, mirage-3f:npc:mirage_console]
     basins: {}
     nonLoadBearing:
+      # int-classic (CS-L323): the art-only patches of the converted tower (classic pass D)
+      - {map: mirage-3f, kind: patch, at: [13, 9], reason: "classic pass D: the ring patch only lights the floor ring's art; its cells are walkable Road either way, and the beam up is the transition's own SKY_FORTRESS_OPEN"}
+      - {map: mirage-3f, kind: patch, at: [13, 5], reason: "classic pass D: the console patch only wakes the console's art; its cell is the console's own Wall either way, so forcing it on changes no cell"}
       # the four cells of mirage-3f's bronze ring (requiredFlag SKY_FORTRESS_OPEN, the way back up after the console's
       # first lift). INT, on WND-D2's text: with S28 built the ring's flag is still not load-bearing, because the sky
       # castle's 1F berth ward holds the same flag
@@ -793,6 +809,20 @@ stages:
       past-temple-5:warp:past-chaos, past-chaos:battle:past_chaos]
     basins: {}
     nonLoadBearing:
+      # int-classic (CS-L323): classic pass E met every fiend single file (mainBoss S7): the boss NPC stands on the
+      # only way to its stair until its hideIf flag is set, so the stair's own requiredFlag (GT-34) is a second lock
+      - {map: past-temple-1, kind: transition, at: [14, 4], reason: "classic pass E: the stair on is reached only through the beaten Rime Sovereign's single-file neck; the boss NPC (hideIf PAST_LICH_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-1, kind: transition, at: [15, 4], reason: "classic pass E: the stair on is reached only through the beaten Rime Sovereign's single-file neck; the boss NPC (hideIf PAST_LICH_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-2, kind: transition, at: [21, 4], reason: "classic pass E: the stair on is reached only through the beaten Ashen Queen's single-file neck; the boss NPC (hideIf PAST_ASHEN_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-2, kind: transition, at: [22, 4], reason: "classic pass E: the stair on is reached only through the beaten Ashen Queen's single-file neck; the boss NPC (hideIf PAST_ASHEN_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-3, kind: transition, at: [19, 4], reason: "classic pass E: the stair on is reached only through the beaten Drowned Sovereign's single-file neck; the boss NPC (hideIf PAST_DROWNED_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-3, kind: transition, at: [20, 4], reason: "classic pass E: the stair on is reached only through the beaten Drowned Sovereign's single-file neck; the boss NPC (hideIf PAST_DROWNED_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-4, kind: transition, at: [18, 17], reason: "classic pass E: the stair on is reached only through the beaten Hollow Seraph's single-file neck; the boss NPC (hideIf PAST_SERAPH_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-4, kind: transition, at: [19, 17], reason: "classic pass E: the stair on is reached only through the beaten Hollow Seraph's single-file neck; the boss NPC (hideIf PAST_SERAPH_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-5, kind: transition, at: [22, 4], reason: "classic pass E: the stair on is reached only through the beaten Death Eye's single-file neck; the boss NPC (hideIf DEATH_EYE_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-5, kind: transition, at: [23, 4], reason: "classic pass E: the stair on is reached only through the beaten Death Eye's single-file neck; the boss NPC (hideIf DEATH_EYE_DEFEATED) closes it, the flag on the stair is a second lock"}
+      - {map: past-temple-2, kind: patch, at: [16, 21], reason: "classic pass E: the hub ward's patch only clears the ward's art; its cells are Road either way and the ward gates (16, 21), (16, 22) stay"}
+      - {map: past-temple-2, kind: patch, at: [21, 15], reason: "classic pass E: the west ward's patch only clears the ward's art; its cells are Road either way and the ward gates (21, 15), (22, 15) stay"}
       # the generic mutation list (QUEST 5.4: a boss NPC's hideIf), as for Garland at S0
       - {map: past-temple-1, kind: npc, at: [19, 5], reason: "the Rime Sovereign's hideIf only clears the beaten boss off the high seat"}
       - {map: past-temple-2, kind: npc, at: [21, 8], reason: "the Ashen Queen's hideIf only clears the beaten boss off the north arm"}

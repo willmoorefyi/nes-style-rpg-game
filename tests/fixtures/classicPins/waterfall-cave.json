@@ -1,0 +1,56 @@
+{
+ "map": "waterfall-cave",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   48,
+   42
+  ],
+  "exit:overworld/wat_waterfall": true,
+  "npc:automaton": [
+   14,
+   4
+  ],
+  "npc:chest_wat_o_falls_curtain": [
+   26,
+   31
+  ],
+  "npc:chest_wat_o_falls_drip": [
+   40,
+   21
+  ],
+  "npc:chest_wat_o_falls_drip_ribbon": [
+   41,
+   21
+  ],
+  "npc:chest_wat_o_falls_east_knife": [
+   44,
+   18
+  ],
+  "npc:chest_wat_o_falls_pool": [
+   36,
+   37
+  ],
+  "npc:chest_wat_o_falls_spray": [
+   36,
+   10
+  ],
+  "npc:chest_wat_o_falls_west": [
+   12,
+   28
+  ],
+  "room:vault": [
+   [
+    8,
+    3,
+    21,
+    7
+   ]
+  ],
+  "size": [
+   56,
+   44
+  ]
+ },
+ "moved": {}
+}

@@ -18,6 +18,7 @@ import { SmokeColumn } from './smoke/SmokeColumn.js';
 import { FlameLight } from './flame/FlameLight.js';
 import { FLAME_LOOP_MS } from './flame/flameMotion.js';
 import { WaterShimmer } from './water/WaterShimmer.js';
+import { LAVA_FRAMES, LAVA_FRAME_MS, LAVA_MOTION } from './lava/lavaMotion.js';
 import { MistDrift } from './mist/MistDrift.js';
 import { MIST_FRAMES, MIST_FRAME_MS } from './mist/mistMotion.js';
 import { WATER_FRAMES, WATER_FRAME_MS } from './water/waterMotion.js';
@@ -32,6 +33,7 @@ export class FieldAmbient {
   private cells: { x: number; y: number }[] = [];
   private lights: FlameLight[] = [];
   private water: WaterShimmer | null = null;
+  private lavaFx: WaterShimmer | null = null;   // T0 (CS-L207): the lava's veins and bubbles
   private mist: MistDrift | null = null;   // CS-3: the rot mist's drift
   private wind: WindStreaks | null = null;   // CS-L180: the gusts in motion
   private ms = 0;
@@ -49,6 +51,11 @@ export class FieldAmbient {
       this.water = new WaterShimmer(map.water, tilePx);
       this.water.follow(this.hasFlag);
       for (const n of this.water.nodes) world.addChild(n);
+    }
+    if (map.lava) {
+      this.lavaFx = new WaterShimmer(map.lava, tilePx, LAVA_MOTION);
+      this.lavaFx.follow(this.hasFlag);
+      for (const n of this.lavaFx.nodes) world.addChild(n);
     }
     if (map.mist?.length) {
       this.mist = new MistDrift(map.mist, tilePx, map.patches);   // CS-L146: it parts with its bank's flow
@@ -89,13 +96,14 @@ export class FieldAmbient {
 
   /** `dt` in frames (the game ticker's deltaTime). */
   update(dt: number): void {
-    if (!this.columns.length && !this.lights.length && !this.water && !this.mist && !this.wind) return;
+    if (!this.columns.length && !this.lights.length && !this.water && !this.lavaFx && !this.mist && !this.wind) return;
     if (this.lights.some((l) => l.effect.requiredFlag)) this.setHidden(this.hidden);   // a beacon lit this frame
     this.water?.follow(this.hasFlag);                                                   // CS-3: a basin drained
+    this.lavaFx?.follow(this.hasFlag);                                                  // T0: a sluice turned
     this.mist?.follow(this.hasFlag);                                                    // CS-3: a font cleared a bank
     this.wind?.follow(this.hasFlag);                                                    // CS-L180: a louvre shut
     // a multiple of every loop (the smoke's, the flame's and the water's)
-    this.ms = (this.ms + dt * MS_PER_FRAME) % (this.style.periodMs * FLAME_LOOP_MS * WATER_FRAMES * WATER_FRAME_MS * MIST_FRAMES * MIST_FRAME_MS * WIND_FRAMES * WIND_FRAME_MS);
+    this.ms = (this.ms + dt * MS_PER_FRAME) % (this.style.periodMs * FLAME_LOOP_MS * WATER_FRAMES * WATER_FRAME_MS * MIST_FRAMES * MIST_FRAME_MS * WIND_FRAMES * WIND_FRAME_MS * LAVA_FRAMES * LAVA_FRAME_MS);
     this.draw();
   }
 
@@ -106,6 +114,11 @@ export class FieldAmbient {
   /** The water effect (null on a map without water; for tests and probes). */
   get shimmer(): WaterShimmer | null {
     return this.water;
+  }
+
+  /** T0: the lava effect (null on a map without lava; for tests and probes). */
+  get lava(): WaterShimmer | null {
+    return this.lavaFx;
   }
 
   /** The rot mist's drift (null on a map without mist; for tests and probes). */
@@ -145,6 +158,8 @@ export class FieldAmbient {
     for (const l of this.lights) l.destroy();
     this.water?.destroy();
     this.water = null;
+    this.lavaFx?.destroy();
+    this.lavaFx = null;
     this.mist?.destroy();
     this.mist = null;
     this.wind?.destroy();
@@ -158,6 +173,7 @@ export class FieldAmbient {
     for (const c of this.columns) c.draw(this.ms);
     for (const l of this.lights) l.draw(this.ms);
     this.water?.draw(this.ms);
+    this.lavaFx?.draw(this.ms);
     this.mist?.draw(this.ms);
     this.wind?.draw(this.ms);
   }

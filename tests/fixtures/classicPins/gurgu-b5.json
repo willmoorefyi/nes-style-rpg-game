@@ -1,0 +1,60 @@
+{
+ "map": "gurgu-b5",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:ashen_queen": [
+   14,
+   22
+  ],
+  "entrance:arrival": [
+   13,
+   3
+  ],
+  "entrance:boss": [
+   14,
+   20
+  ],
+  "exit:gurgu-b4/down": true,
+  "npc:ashen_queen": [
+   14,
+   22
+  ],
+  "npc:chest_court_east": [
+   28,
+   25
+  ],
+  "npc:chest_court_flame_armor": [
+   1,
+   13
+  ],
+  "npc:chest_court_gallery_notch": [
+   26,
+   3
+  ],
+  "npc:chest_court_gallery_west": [
+   3,
+   8
+  ],
+  "npc:chest_court_north_east": [
+   28,
+   13
+  ],
+  "npc:chest_court_west": [
+   1,
+   25
+  ],
+  "size": [
+   34,
+   32
+  ]
+ },
+ "moved": {
+  "patch:gurgu_b5_altar": {
+   "to": [
+    14,
+    25
+   ],
+   "reason": "CS-L264 (tranche C): new patch, the crystal's altar lights (its lit art) on FIRE_CRYSTAL_LIT"
+  }
+ }
+}

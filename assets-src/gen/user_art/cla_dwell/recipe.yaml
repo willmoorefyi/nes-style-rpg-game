@@ -1,0 +1,166 @@
+# Classic pass tranche A: Matoya's cave (the cave_dwelling set)'s prop pack, the user's ChatGPT renders; gen/cla_art_cut.py
+date: '2026-12-11'
+key:
+- 255
+- 0
+- 255
+key_tol: 60
+pack: ~/temp/ff-game/classic_pass/a/pack
+sheets:
+  cl-a-dwelling-props:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 400
+      - 400
+      cells:
+      - 2
+      - 2
+      kind: wall
+      n: 1
+      piece: hearth
+    - box:
+      - 472
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 2
+      piece: jar_niche
+    - box:
+      - 708
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 3
+      piece: book_niche
+    - box:
+      - 944
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 4
+      piece: herb_rack
+    - box:
+      - 1180
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: lying
+      n: 5
+      piece: cot
+    - box:
+      - 36
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: standing
+      n: 6
+      piece: orb_stand
+    - box:
+      - 272
+      - 472
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: wall
+      n: 7
+      piece: rush_light
+    - box:
+      - 508
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 8
+      piece: cauldron
+    - box:
+      - 744
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 9
+      piece: stump_table
+    - box:
+      - 980
+      - 472
+      - 200
+      - 200
+      cells:
+      - 1
+      - 1
+      kind: standing
+      n: 10
+      piece: jars
+    file: cl-a-dwelling-props-7764f443a53b.png
+    guide_px_per_native_px: 4.1667
+    job: cl-a-dwelling-props
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: 4e8d253ee4564a8b600f4a2fb0183145a0f92394ef44aa046fd8dbd6daf8fd2e
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - book_niche
+    - cauldron
+    - cot
+    - hearth
+    - herb_rack
+    - jar_niche
+    - jars
+    - orb_stand
+    - rush_light
+    - stump_table
+  cl-a-dwelling-props-fix1:
+    boxes:
+    - box:
+      - 36
+      - 36
+      - 200
+      - 400
+      cells:
+      - 1
+      - 2
+      kind: lying
+      n: 1
+      piece: cot
+    file: cl-a-dwelling-props-fix1-92e2ae31a924.png
+    guide_px_per_native_px: 4.1667
+    job: cl-a-dwelling-props-fix1
+    method: 8-connected blobs (magenta within 60 keyed) to the layout box they overlap most, over all the render's boxes; majority 15-bit colour
+      per native px at the box's scale; binary alpha; edge fringe cleared; pairs realigned to their OFF
+    sha256: c675a39a88504ce5bdf00d88752173f0d5390f114102bfba6276cded1a99e71a
+    source_size:
+    - 1536
+    - 1024
+    take:
+    - cot
+tool: ChatGPT (the user's renders, via ~/temp/ff-game/tools/gdrive_jobs.py)

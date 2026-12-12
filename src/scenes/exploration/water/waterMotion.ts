@@ -79,3 +79,20 @@ export function everWetCells(water: { rows: readonly (readonly [number, number, 
   }
   return out;
 }
+
+/** T0 (CS-L207): a shimmer's motion (the water's below; the lava's, lava/lavaMotion.ts): its loop, the moving lines
+ *  of a cell row of parity v at frame f, the specks at frame f of a cell's own schedule, and that schedule's offset. */
+export interface ShimmerMotion {
+  frames: number;
+  frameMs: number;
+  /** The bitmap cache's key, distinct per motion. */
+  key: string;
+  lines(v: number, f: number): [number, number, number][];
+  specks(f: number): [number, number, number][];
+  offset(x: number, y: number): number;
+}
+
+export const WATER_MOTION: ShimmerMotion = {
+  frames: WATER_FRAMES, frameMs: WATER_FRAME_MS, key: 'water',
+  lines: rippleRuns, specks: glintRuns, offset: glintOffset,
+};

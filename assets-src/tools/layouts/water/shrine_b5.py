@@ -9,6 +9,13 @@ fills the middle; two galleries climb its sides, joined across the water by a ca
 north, where the Drowned Sovereign sits with the sky folk's tablet on his
 breast (drowned_sovereign; his fall, `wat_drowned_falls`, lights the water crystal in its socket behind the throne and
 gives the slab). Five chests in niches off the terrace, the galleries and the approaches. The boss approach (`canSave: false`).
+
+Classic pass D (CS-L285, rule 37): the throne terrace is now a throne room, walled off from the drowned court; the
+only way in is a narrow causeway that leaves the west gallery's head, runs east along the throne room's wall and
+turns north to the king's doorway (the court's cross causeway lies low, by its south end), so the Drowned Sovereign is met single file on it (the boss check, src/sites/mainBoss.ts)
+and the throne, the crystal's socket, the sea folk's pearls and the terrace niche lie behind him (the niche's chest
+stands in the court's west gallery now: a chest behind a single-file boss cannot be talked to from an entrance). His cell and the `boss` entrance
+are mainline's; the court's water reaches two rows further north, where the terrace used to be.
 """
 from __future__ import annotations
 
@@ -16,20 +23,28 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shrine_common import DONE, NOTE, Floor, chest  # noqa: E402
+from shrine_common import DONE, NOTE, WALL, Floor, chest, place, ssh  # noqa: E402
 
 W, H = 48, 58
 KING = (15, 7)                           # the Drowned Sovereign before his throne
+COIL = [(9, 11), (10, 11), *[(10, y) for y in range(12, 16)], (11, 15), (12, 15), *[(12, y) for y in range(11, 15)],
+        (13, 11), (14, 11), *[(KING[0], y) for y in range(KING[1] + 1, 12)]]     # the king's causeway (CS-L285)
 
 
 def build() -> Floor:
     f = Floor("sea-shrine-b5", "Sea Shrine B5", W, H)
     g = f.g
-    g.rect(7, 4, 24, 11, "+")            # the throne terrace, kelp-dark
-    g.rect(7, 12, 8, 30, "-")            # the west gallery
-    g.rect(23, 12, 24, 30, "-")          # the east gallery
-    g.rect(9, 12, 22, 26, "≈")           # the drowned court
-    g.rect(9, 18, 22, 19, "_")           # the causeway across it
+    g.rect(4, 4, 24, 6, "+")             # the throne room, on its shell mosaic (CS-L285)
+    g.rect(4, 7, 4, 8, "_")              # its west niche (a dead end; the chest's mainline cell)
+    g.rect(KING[0], KING[1], KING[0], KING[1], "_")   # the king's doorway, in the throne room's south wall
+    g.rect(9, 10, 22, 26, "≈")           # the drowned court, up to the throne room's wall
+    g.rect(7, 10, 8, 30, "-")            # the west gallery
+    g.rect(23, 10, 24, 30, "-")          # the east gallery
+    g.rect(9, 22, 22, 23, "_")           # the causeway across the court (CS-L285: low, by the court's south end)
+    # the king's causeway (CS-L285): off the west gallery's head it winds over the water like a drowned stair-rail,
+    # down and up again, then along the throne room's wall and north to his doorway (single file)
+    for x, y in COIL:
+        g.set(x, y, "_")
     # S1-4e: the two approaches at FF1's size. The halls' stair comes up in the south vestibule; a corridor runs east
     # to the sea-walk, which climbs north to the east gallery. The library's stair comes up in the west vestibule; a
     # passage climbs to the cistern, which runs east under the court and up into the east gallery's foot.
@@ -42,27 +57,32 @@ def build() -> Floor:
     g.rect(4, 33, 33, 37, "-")           # the cistern ...
     for x0 in (11, 22):
         g.rect(x0, 34, x0 + 2, 35, "≈")  # ... and its two wells
-    g.rect(32, 30, 33, 32, "-")          # the cistern's stair up ...
-    g.rect(25, 30, 31, 31, "-")          # ... into the east gallery's foot
+    g.rect(23, 31, 33, 32, "-")          # the cistern's north bay, open to the east gallery's foot (CS-L285: a
+                                         # 3-row wall under the gallery's niche)
     g.rect(18, 38, 18, 39, "_")          # the cistern's south niche (a dead end)
     g.rect(41, 30, 43, 30, "_")          # the sea-walk's east bay (a dead end)
     g.rect(28, 52, 28, 53, "_")          # the corridor's south niche (a dead end)
-    g.rect(4, 8, 6, 8, "_")              # the terrace's west niche (a dead end)
     g.rect(25, 27, 28, 27, "_")          # the east gallery's niche (a dead end)
     g.faces(2)
     f.stairs_up(15, 47, "sea-shrine-b4", "down")             # back up the halls' stair
     f.stairs_up(3, 50, "sea-shrine-b4", "down_west")         # back up the library's stair
-    f.deco([["throne_0_0", "throne_0_1"], ["throne_1_0", "throne_1_1"]], 15, 4)
-    for x in (8, 23):
-        f.deco([["statue_top"], ["statue_bottom"]], x, 4)
-    for x, y in ((11, 5), (20, 5), (11, 10), (20, 10)):
-        f.deco([["brazier"]], x, y)
-    f.deco([["skulls"]], 24, 15)
-    f.deco([["fallen_l", "fallen_r"]], 17, 10)
+    f.put("coral_throne", 15, 4, 2, 2)                       # the drowned throne
+    for x in (8, 22):
+        f.put("mermaid_statue", x, 3, 1, 2)                  # the sea queens either side of it
+    for x in (11, 20, 6, 24):
+        f.put("shell_brazier", x, 6)
+    f.put("pearl_hoard", 13, 4)
+    f.put("pearl_hoard", 18, 4)
+    f.put("crystal_dark", 19, 2, 1, 2)                       # the water crystal's socket behind the throne (CS-L289)
+    f.patch("ssh_crystal_lit", DONE, [(19, 2), (19, 3)], ground="F",
+            objects=[{"type": "deco", "parts": ssh("crystal_lit", 1, 2), "x": 19, "y": 2, "on_wall": True}])
+    f.put("drowned_bones", 24, 15)
     for x in (10, 21):
-        f.deco([["vines"]], x, 32, on_wall=True)
+        f.put("kelp_wall", x, 31, 1, 2)
+    for pid, x, y in (("kelp", 18, 48), ("candelabra", 13, 48), ("coral_pink", 6, 55)):
+        place(f, pid, x, y)                                  # the AR dressing (was props_ar_dress/sea_shrine.py)
     f.npcs += [
-        chest("b5_niche_w", "diamond_shield", "a Diamond Shield", 4, 8),
+        chest("b5_niche_w", "diamond_shield", "a Diamond Shield", 7, 10),    # CS-L288: was the niche (4, 8)
         chest("b5_niche_e_opal", "opal_gauntlet", "an Opal Gauntlet", 28, 27),
         chest("b5_cistern", "hi_potion", "a Hi-Potion", 18, 39),                     # S1-4e
         chest("b5_seawalk", "ether", "an Ether", 43, 30),
@@ -79,18 +99,24 @@ def build() -> Floor:
 
 def main() -> None:
     f = build()
-    inspect = [{"x": 19, "y": 3, "text": [
+    f.inspect.append({"x": 19, "y": 3, "text": [
         {"condition": DONE, "text": ["In the socket behind the throne the water crystal burns a clear sea-blue. The "
                                      "court below is draining, step by step."]},
         {"text": ["A socket in the wall behind the throne holds a crystal the colour of deep water, dark as a "
-                  "closed eye."]}]}]
-    encounter = {"x": KING[0], "y": KING[1], "npc": "wat_d_sovereign", "enemyIds": ["drowned_sovereign"], "flag": DONE,
-                 "isBoss": True, "postVictoryCutscene": "wat_drowned_falls",
-                 "message": "The king lifts his head. \"You came down through my sea. Then you know it is calm. Stay, "
-                            "and you will never be afraid of a storm again.\""}
-    print(f.write("b5", "Sea Shrine B5: the drowned throne; the throne terrace lies north of the south vestibule.\n"
-                  + NOTE, {"arrival": [15, 49], "arrival_west": [3, 52], "boss": [KING[0], KING[1] + 2]},
-                  extra={"canSave": False, "inspect": inspect, "scriptedEncounters": [encounter]}, throne=True))
+                  "closed eye."]}]})
+    f.look(15, 12, "A causeway no wider than a man runs north over the drowned court to the king's door.",
+           "The water on either side is very still, and very deep.")
+    f.keep([KING, *COIL])
+    f.encounters_.append({"x": KING[0], "y": KING[1], "npc": "wat_d_sovereign", "enemyIds": ["drowned_sovereign"],
+                          "flag": DONE, "isBoss": True, "postVictoryCutscene": "wat_drowned_falls",
+                          "message": "The king lifts his head. \"You came down through my sea. Then you know it is "
+                                     "calm. Stay, and you will never be afraid of a storm again.\""})
+    print(f.write_shrine("b5", "Sea Shrine B5: the drowned throne; the throne room lies north of the south "
+                               "vestibule, over the king's causeway.\n" + NOTE,
+                         {"arrival": [15, 49], "arrival_west": [3, 52], "boss": [KING[0], KING[1] + 2]},
+                         # CS-L285: the throne room behind the king is a reach root (it is reached past him)
+                         extra={"canSave": False, "no_static_chokepoints": False}, throne=True,
+                         roots=["arrival", "arrival_west", [KING[0], KING[1] - 1]]))
 
 
 if __name__ == "__main__":

@@ -12,17 +12,19 @@ art:
   above: [assets/maps/ai/cavern-earth-b5/above_0_0.png, assets/maps/ai/cavern-earth-b5/above_0_1.png, null, null, null, null, null, null, null]
   roofs: {lich_hall: assets/maps/ai/cavern-earth-b5/roof_lich_hall.png}
   doors: {door_open: assets/maps/ai/cavern-earth-b5/door_open.png, door_plain: assets/maps/ai/cavern-earth-b5/door_plain.png}
+  patches: {ert_d_altar: assets/maps/ai/cavern-earth-b5/patch_ert_d_altar.png}
 entrances:
   arrival: [16, 38]
   boss: [15, 8]
+  dais: [13, 5]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8,
-  8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1,
-  1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1,
+  1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1,
+  1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 8, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8,
   8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1,
   1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -78,13 +80,13 @@ npcs:
   x: 15
   y: 6
   hideIf: EARTH_CAVE_COMPLETE
-  dialog: [A crowned skeleton in plate rimed with frost sits on a throne of ice. Its sockets kindle blue., 'Rime Sovereign: I swore my realm would never end. I took the earth''s warmth to keep that oath.',
-    It is still not enough. Yours will help.]
+  dialog: [A crowned skeleton in plate rimed with frost sits on a throne of crystal at the head of the dais stair. Its sockets kindle blue., 'Rime Sovereign: I swore my realm would never end. I took the
+      earth''s warmth to keep that oath.', It is still not enough. Yours will help.]
 - id: ert_d_altar_shade
   sprite: king
   tint: '#e4eef8'
   x: 24
-  y: 6
+  y: 7
   showIf: EARTH_CAVE_COMPLETE
   hideIf: EARTH_CRYSTAL_LIT
   cutscene:
@@ -123,6 +125,46 @@ scriptedEncounters:
   isBoss: true
   postVictoryCutscene: ert_lich_falls
   message: 'The Sovereign stands, and the cavern walls bulge: two shapes of living rock tear free to stand at his side.'
+inspect:
+- x: 24
+  y: 5
+  text:
+  - condition: EARTH_CRYSTAL_LIT
+    text: [The great crystal on the altar blazes with clear golden light., The rock round it is warm again.]
+  - text: ['An altar of dark stone. The great crystal in its claw is dull grey, clouded and cold.']
+- x: 25
+  y: 5
+  text:
+  - condition: EARTH_CRYSTAL_LIT
+    text: [The great crystal on the altar blazes with clear golden light., The rock round it is warm again.]
+  - text: ['An altar of dark stone. The great crystal in its claw is dull grey, clouded and cold.']
+- x: 24
+  y: 6
+  text:
+  - condition: EARTH_CRYSTAL_LIT
+    text: [The great crystal on the altar blazes with clear golden light., The rock round it is warm again.]
+  - text: ['An altar of dark stone. The great crystal in its claw is dull grey, clouded and cold.']
+- x: 25
+  y: 6
+  text:
+  - condition: EARTH_CRYSTAL_LIT
+    text: [The great crystal on the altar blazes with clear golden light., The rock round it is warm again.]
+  - text: ['An altar of dark stone. The great crystal in its claw is dull grey, clouded and cold.']
+- x: 30
+  y: 29
+  text: ['Amber crystal veins the dark rock, glowing faintly.', 'The glow is weakest here, nearest the throne.']
+- x: 15
+  y: 5
+  text: &id001 [A throne cut from dark rock and great shards of amber crystal., 'Frost crusts its arms, though the crystal is warm.']
+- x: 24
+  y: 17
+  text: [Copper and gold ore break from the rock. An old pick is still wedged among the nuggets.]
+- x: 10
+  y: 26
+  text: [Grey-green rot oozes from a crack in the floor., The pale roots round it are dead.]
+- x: 16
+  y: 5
+  text: *id001
 exit: {map: overworld, entrance: ert_earth_cave}
 ambient:
 - kind: flame
@@ -141,7 +183,7 @@ ambient:
       3.........11133333333311, '..........11333333333311', '..........11333333333311', 1.........11333333333311, '........................', 1...........31111.......]
     tongue: true
 - kind: flame
-  x: 9
+  x: 7
   y: 28
   ox: 19
   oy: 11
@@ -168,3 +210,12 @@ rooms:
     y: 14
     doorArt: {closed: door_plain, open: door_open}
   roof: [9, 1, 26, 13]
+patches:
+- id: ert_d_altar
+  flag: EARTH_CRYSTAL_LIT
+  cells:
+  - [24, 5]
+  - [25, 5]
+  - [24, 6]
+  - [25, 6]
+  terrain: 1

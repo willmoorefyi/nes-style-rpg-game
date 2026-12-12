@@ -1,0 +1,8 @@
+{
+ "pack": "cl_volcano",
+ "folder": "clvolcanotex",
+ "sheet": "cl_volcano_textures",
+ "prefix": "clt",
+ "sheet_w": 960,
+ "note": "Classic pass T0: Gurgu Volcano's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) volcano; the edges are made in code from them (tools/site_edges.py)"
+}

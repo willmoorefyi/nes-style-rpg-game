@@ -1,0 +1,69 @@
+{
+ "map": "sea-shrine-b3",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:down": [
+   53,
+   5
+  ],
+  "entrance:nave": [
+   21,
+   28
+  ],
+  "entrance:up": [
+   5,
+   8
+  ],
+  "exit:onrac/dry_dock": true,
+  "exit:sea-shrine-b2/down": true,
+  "exit:sea-shrine-b4/arrival": true,
+  "npc:chest_wat_d_b3_aisle_bay": [
+   57,
+   18
+  ],
+  "npc:chest_wat_d_b3_aisle_drain": [
+   50,
+   38
+  ],
+  "npc:chest_wat_d_b3_aisle_niche": [
+   44,
+   2
+  ],
+  "npc:chest_wat_d_b3_berth": [
+   4,
+   23
+  ],
+  "npc:chest_wat_d_b3_niche": [
+   4,
+   20
+  ],
+  "npc:chest_wat_d_b3_vestry_armor": [
+   39,
+   5
+  ],
+  "npc:wat_d_echo": [
+   22,
+   7
+  ],
+  "size": [
+   60,
+   40
+  ]
+ },
+ "moved": {
+  "npc:chest_wat_d_b3_aisle_niche": {
+   "to": [
+    44,
+    3
+   ],
+   "reason": "CS-L287: the north aisle niche starts on row 3 (ClassicFloor refuses open row 2), its chest one cell down inside it"
+  },
+  "npc:chest_wat_d_b3_niche": {
+   "to": [
+    4,
+    19
+   ],
+   "reason": "CS-L287: the south niche ends on row 19, leaving a 3-row wall (top and 2-row face) over the berth passage below it; its chest one cell up inside it"
+  }
+ }
+}

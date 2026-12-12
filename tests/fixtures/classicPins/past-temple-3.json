@@ -1,0 +1,45 @@
+{
+ "map": "past-temple-3",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:past_drowned_sovereign": [
+   15,
+   6
+  ],
+  "entrance:arrival": [
+   5,
+   48
+  ],
+  "entrance:boss": [
+   15,
+   8
+  ],
+  "entrance:down": [
+   18,
+   4
+  ],
+  "exit:past-temple-2/down": true,
+  "exit:past-temple-4/arrival": true,
+  "npc:chest_nave_chapel_east": [
+   30,
+   27
+  ],
+  "npc:chest_nave_chapel_north": [
+   1,
+   15
+  ],
+  "npc:chest_nave_chapel_south": [
+   1,
+   35
+  ],
+  "npc:past_drowned_sovereign": [
+   15,
+   6
+  ],
+  "size": [
+   32,
+   58
+  ]
+ },
+ "moved": {}
+}

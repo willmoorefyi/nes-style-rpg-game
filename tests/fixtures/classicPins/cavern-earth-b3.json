@@ -1,0 +1,100 @@
+{
+ "map": "cavern-earth-b3",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:ert_d_vampire": [
+   34,
+   14
+  ],
+  "entrance:arrival": [
+   4,
+   11
+  ],
+  "entrance:boss": [
+   32,
+   14
+  ],
+  "entrance:down": [
+   23,
+   37
+  ],
+  "exit:cavern-earth-b2/down": true,
+  "exit:cavern-earth-b4/arrival": true,
+  "gate:28,33": "EARTH_SEAL_BROKEN",
+  "npc:chest_ert_d_b3_charnel": [
+   44,
+   37
+  ],
+  "npc:chest_ert_d_b3_drift": [
+   20,
+   13
+  ],
+  "npc:chest_ert_d_b3_niche_e": [
+   36,
+   22
+  ],
+  "npc:chest_ert_d_b3_niche_w": [
+   21,
+   21
+  ],
+  "npc:chest_ert_d_b3_ossuary": [
+   10,
+   37
+  ],
+  "npc:chest_ert_d_b3_seal": [
+   33,
+   35
+  ],
+  "npc:ert_d_crypt_ghost": [
+   7,
+   13
+  ],
+  "npc:ert_d_vampire": [
+   34,
+   14
+  ],
+  "room:ossuary": [
+   [
+    5,
+    34,
+    10,
+    37
+   ]
+  ],
+  "room:vampire_hall": [
+   [
+    25,
+    9,
+    37,
+    19
+   ]
+  ],
+  "size": [
+   48,
+   40
+  ]
+ },
+ "moved": {
+  "entrance:charnel": {
+   "to": [
+    34,
+    17
+   ],
+   "reason": "classic pass B: a new entrance on the charnel stair behind the vampire, the compiler's root for the far side (the east hall, the seal and its chests lie behind him now, rule 37); no transition targets it"
+  },
+  "patch:ert_d_bier": {
+   "to": [
+    35,
+    14
+   ],
+   "reason": "classic pass B: new; the bier's ruby goes cold on VAMPIRE_DEFEATED (art only, its cells Wall either way)"
+  },
+  "patch:ert_d_seal": {
+   "to": [
+    28,
+    32
+   ],
+   "reason": "classic pass B: new; the fused plug splits open on EARTH_SEAL_BROKEN (art only; the rod gate at (28, 33) does the blocking)"
+  }
+ }
+}

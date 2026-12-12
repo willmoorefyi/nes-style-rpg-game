@@ -1,0 +1,221 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_sea_shrine_rubble_a_0_0",
+   "clt_sea_shrine_rubble_b_0_0",
+   "clt_sea_shrine_rubble_c_0_0",
+   "clt_sea_shrine_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_sea_shrine_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_sea_shrine_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_sea_shrine_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_sea_shrine_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "clt_sea_shrine_water": [
+   768,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: the Sea Shrine's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) sea_shrine; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-sea-shrine": {
+   "checks": {
+    "ceiling0_face0": 1.255,
+    "ceiling191_face0": 1.146,
+    "courses_corr": 0.999,
+    "face7_face56": 3.242,
+    "face_ceiling_shared": 14,
+    "floor_ground2_dluma": 31.03
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-sea-shrine.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 7.07,
+     "band_y": 13.2,
+     "colours": 16,
+     "despeckled": 155,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.462,
+      "overlap": 0
+     },
+     "repair_y": {
+      "before": 1.352,
+      "overlap": 24
+     },
+     "seam_x": 1.462,
+     "seam_y": 0.915
+    },
+    "face": {
+     "band_x": 7.86,
+     "colours": 16,
+     "despeckled": 21,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "repair_x": {
+      "before": 1.4,
+      "overlap": 24
+     },
+     "seam_x": 1.241
+    },
+    "floor": {
+     "band_x": 8.25,
+     "band_y": 11.9,
+     "colours": 16,
+     "despeckled": 148,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 2.178,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.017,
+      "overlap": 24
+     },
+     "seam_x": 0.963,
+     "seam_y": 0.89
+    },
+    "ground2": {
+     "band_x": 2.37,
+     "band_y": 14.43,
+     "colours": 16,
+     "despeckled": 100,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 2.697,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.83,
+      "overlap": 24
+     },
+     "seam_x": 1.081,
+     "seam_y": 1.066
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 2,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 2.32,
+     "band_y": 8.6,
+     "colours": 15,
+     "despeckled": 120,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.285,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 2.351,
+      "overlap": 24
+     },
+     "seam_x": 0.77,
+     "seam_y": 0.801
+    }
+   },
+   "place": "sea_shrine",
+   "scale": 1.0,
+   "sha256": "9c9e30cd0e0925df855f150fbe8436aeb9ed2acec2aa0421d77bb88e23ed4a47",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_shrine_textures",
+ "source": "gen/user_art/clshrinetex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

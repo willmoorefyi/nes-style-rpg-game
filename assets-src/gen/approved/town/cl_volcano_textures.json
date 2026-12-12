@@ -1,0 +1,205 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_volcano_rubble_a_0_0",
+   "clt_volcano_rubble_b_0_0",
+   "clt_volcano_rubble_c_0_0",
+   "clt_volcano_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_volcano_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_volcano_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_volcano_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_volcano_ground2": [
+   576,
+   48,
+   192,
+   192
+  ],
+  "clt_volcano_water": [
+   768,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: Gurgu Volcano's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) volcano; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-volcano": {
+   "checks": {
+    "ceiling0_face0": 0.412,
+    "ceiling191_face0": 0.403,
+    "courses_corr": 0.777,
+    "face7_face56": 2.777,
+    "face_ceiling_shared": 14,
+    "floor_ground2_dluma": 6.46
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-volcano.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 1.99,
+     "band_y": 4.22,
+     "colours": 16,
+     "despeckled": 72,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.718,
+     "seam_y": 0.886
+    },
+    "face": {
+     "band_x": 8.34,
+     "colours": 16,
+     "despeckled": 30,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.09
+    },
+    "floor": {
+     "band_x": 2.32,
+     "band_y": 3.03,
+     "colours": 16,
+     "despeckled": 76,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 2.185,
+      "overlap": 24
+     },
+     "repair_y": {
+      "before": 1.389,
+      "overlap": 24
+     },
+     "seam_x": 1.744,
+     "seam_y": 1.009
+    },
+    "ground2": {
+     "band_x": 2.17,
+     "band_y": 0.81,
+     "colours": 16,
+     "despeckled": 134,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.342,
+      "overlap": 0
+     },
+     "repair_y": {
+      "before": 1.545,
+      "overlap": 24
+     },
+     "seam_x": 1.342,
+     "seam_y": 1.098
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 0,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 1,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "water": {
+     "band_x": 7.05,
+     "band_y": 9.1,
+     "colours": 16,
+     "despeckled": 73,
+     "extent": [
+      1162.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.795,
+      "overlap": 0
+     },
+     "seam_x": 1.795,
+     "seam_y": 1.102
+    }
+   },
+   "place": "volcano",
+   "scale": 1.0,
+   "sha256": "730dc1de601cb8300f403d2e7ceb3e09b9cc5d17cdde95150465c3bda1270a75",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_volcano_textures",
+ "source": "gen/user_art/clvolcanotex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

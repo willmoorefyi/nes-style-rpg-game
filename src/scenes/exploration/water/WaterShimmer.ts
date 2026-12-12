@@ -8,14 +8,14 @@
 import { Graphics, GraphicsContext, type Container } from 'pixi.js';
 import type { MapWater } from '../../../types/index.js';
 import { AMBIENT_CELL_PX } from '../../../types/ambient.js';
-import { everWetCells, glintOffset, glintRuns, rippleRuns, waterFrame, wetCells, WATER_FRAMES } from './waterMotion.js';
+import { everWetCells, wetCells, WATER_MOTION, type ShimmerMotion } from './waterMotion.js';
 
 const cache = new Map<string, GraphicsContext[]>();
 
-function frames(key: string, draw: (ctx: GraphicsContext, f: number) => void): GraphicsContext[] {
+function frames(key: string, n: number, draw: (ctx: GraphicsContext, f: number) => void): GraphicsContext[] {
   const hit = cache.get(key);
   if (hit) return hit;
-  const out = Array.from({ length: WATER_FRAMES }, (_, f) => {
+  const out = Array.from({ length: n }, (_, f) => {
     const ctx = new GraphicsContext();
     draw(ctx, f);
     return ctx;
@@ -36,13 +36,15 @@ export class WaterShimmer {
   /** CS-3: the patch flags last applied (the shimmer follows the water level). */
   private signature = '';
 
-  constructor(readonly water: MapWater, tilePx: number) {
+  /** T0 (CS-L207): `motion` the water's by default, the lava's for `MapData.lava` (same shape, its own motion). */
+  constructor(readonly water: MapWater, tilePx: number, private readonly motion: ShimmerMotion = WATER_MOTION) {
     const px = tilePx / AMBIENT_CELL_PX;
-    this.rippleArt = [0, 1].map((v) => frames(`r|${v}|${water.ripple}|${px}`, (ctx, f) => {
-      for (const [x, y, len] of rippleRuns(v, f)) ctx.rect(x * px, y * px, len * px, px).fill(water.ripple);
+    const m = motion;
+    this.rippleArt = [0, 1].map((v) => frames(`${m.key}|r|${v}|${water.ripple}|${px}`, m.frames, (ctx, f) => {
+      for (const [x, y, len] of m.lines(v, f)) ctx.rect(x * px, y * px, len * px, px).fill(water.ripple);
     }));
-    this.glintArt = frames(`g|${water.glint}|${px}`, (ctx, f) => {
-      for (const [x, y, w] of glintRuns(f)) ctx.rect(x * px, y * px, w * px, px).fill(water.glint);
+    this.glintArt = frames(`${m.key}|g|${water.glint}|${px}`, m.frames, (ctx, f) => {
+      for (const [x, y, w] of m.specks(f)) ctx.rect(x * px, y * px, w * px, px).fill(water.glint);
     });
     for (const [x, y] of everWetCells(water)) {
       const r = new Graphics(this.rippleArt[y & 1][0]), g = new Graphics(this.glintArt[0]);
@@ -53,7 +55,7 @@ export class WaterShimmer {
       this.ripples.push(r);
       this.glints.push(g);
       this.parity.push(y & 1);
-      this.offset.push(glintOffset(x, y));
+      this.offset.push(m.offset(x, y));
       this.keys.push(`${x},${y}`);
     }
     this.follow(() => false);
@@ -83,12 +85,12 @@ export class WaterShimmer {
   }
 
   draw(ms: number): void {
-    const f = waterFrame(ms);
+    const f = Math.floor(ms / this.motion.frameMs) % this.motion.frames;
     if (f === this.shown) return;
     this.shown = f;
     for (let i = 0; i < this.ripples.length; i++) {
       this.ripples[i].context = this.rippleArt[this.parity[i]][f];
-      this.glints[i].context = this.glintArt[(f + this.offset[i]) % WATER_FRAMES];
+      this.glints[i].context = this.glintArt[(f + this.offset[i]) % this.motion.frames];
     }
   }
 

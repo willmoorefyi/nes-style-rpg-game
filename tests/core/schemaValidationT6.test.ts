@@ -28,10 +28,11 @@ describe('schemaValidation: T6 shared fields', () => {
       expect(() => validateMapData(map)).not.toThrow();
       expect(validateMapData(withEffect('door')).transitions[0].effect).toBe('door');
       expect(validateMapData(withEffect('fade')).transitions[0].effect).toBe('fade');
+      expect(validateMapData(withEffect('warp')).transitions[0].effect).toBe('warp');   // T0 (CS-L205)
     });
 
     it('rejects anything else', () => {
-      expect(() => validateMapData(withEffect('zoom'))).toThrow('MapData.transitions[0].effect: expected one of door, fade, whiteout, got zoom');
+      expect(() => validateMapData(withEffect('zoom'))).toThrow('MapData.transitions[0].effect: expected one of door, fade, whiteout, warp, got zoom');
       expect(() => validateMapData(withEffect(true))).toThrow('MapData.transitions[0].effect');
     });
   });

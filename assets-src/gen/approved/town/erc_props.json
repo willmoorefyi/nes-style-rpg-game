@@ -1,0 +1,595 @@
+{
+ "kit": "town",
+ "sheet": "erc_props",
+ "backend": "user",
+ "tool": "assets-src/gen/earth_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/earthcave/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "erc_altar_dull_0_0",
+   "erc_altar_dull_0_1",
+   "erc_altar_lit_0_0",
+   "erc_altar_lit_0_1",
+   "erc_bier_empty_0_0",
+   "erc_bier_empty_0_1",
+   "erc_bier_ruby_0_0",
+   "erc_bier_ruby_0_1",
+   "erc_bone_paving_0_0",
+   "erc_book_pile_0_0",
+   "erc_burial_niche_0_0",
+   ""
+  ],
+  [
+   "erc_altar_dull_1_0",
+   "erc_altar_dull_1_1",
+   "erc_altar_lit_1_0",
+   "erc_altar_lit_1_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "erc_burial_niche_1_0",
+   ""
+  ],
+  [
+   "erc_copy_desk_0_0",
+   "erc_copy_desk_0_1",
+   "erc_crystal_throne_0_0",
+   "erc_crystal_throne_0_1",
+   "erc_dais_steps_0_0",
+   "erc_deep_stair_down_0_0",
+   "erc_deep_stair_down_0_1",
+   "erc_deep_stair_up_0_0",
+   "erc_deep_stair_up_0_1",
+   "erc_drift_shelf_0_0",
+   "erc_giant_asleep_0_0",
+   "erc_giant_asleep_0_1"
+  ],
+  [
+   "",
+   "",
+   "erc_crystal_throne_1_0",
+   "erc_crystal_throne_1_1",
+   "",
+   "erc_deep_stair_down_1_0",
+   "erc_deep_stair_down_1_1",
+   "erc_deep_stair_up_1_0",
+   "erc_deep_stair_up_1_1",
+   "erc_drift_shelf_1_0",
+   "",
+   ""
+  ],
+  [
+   "erc_giant_wedged_0_0",
+   "erc_giant_wedged_0_1",
+   "erc_ore_vein_0_0",
+   "erc_reading_orb_0_0",
+   "erc_rot_seep_0_0",
+   "erc_sage_lectern_0_0",
+   "erc_sea_window_0_0",
+   "erc_seal_broken_0_0",
+   "erc_seal_plug_0_0",
+   "erc_stair_down_0_0",
+   "erc_stair_down_0_1",
+   ""
+  ],
+  [
+   "",
+   "",
+   "erc_ore_vein_1_0",
+   "erc_reading_orb_1_0",
+   "",
+   "",
+   "erc_sea_window_1_0",
+   "erc_seal_broken_1_0",
+   "erc_seal_plug_1_0",
+   "erc_stair_down_1_0",
+   "erc_stair_down_1_1",
+   ""
+  ],
+  [
+   "erc_stair_up_0_0",
+   "erc_stair_up_0_1",
+   "erc_star_chart_0_0",
+   "erc_tide_pool_0_0",
+   "erc_tide_pool_0_1",
+   "erc_timber_shoring_0_0",
+   "erc_ward_circle_0_0",
+   "erc_ward_circle_0_1",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "erc_stair_up_1_0",
+   "erc_stair_up_1_1",
+   "erc_star_chart_1_0",
+   "",
+   "",
+   "erc_timber_shoring_1_0",
+   "erc_ward_circle_1_0",
+   "erc_ward_circle_1_1",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "altar_dull": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 3,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "standing",
+   "method": "majority x3.667; 26 fringe px cleared"
+  },
+  "altar_lit": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 4,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "standing",
+   "method": "majority x3.667; 17 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "altar_dull",
+   "changed": 0.3051,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "bier_empty": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 7,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "lying",
+   "method": "majority x3.667; 18 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "bier_ruby",
+   "changed": 0.4857,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "bier_ruby": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 6,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "lying",
+   "method": "majority x3.667; 20 fringe px cleared"
+  },
+  "bone_paving": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-earth-props",
+   "box": 9,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "floor",
+   "method": "majority x3.667; 18 fringe px cleared"
+  },
+  "book_pile": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-sage-props",
+   "box": 8,
+   "sha256": "85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1",
+   "kind": "floor",
+   "method": "majority x4.167; 9 fringe px cleared"
+  },
+  "burial_niche": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-earth-props",
+   "box": 5,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "wall",
+   "method": "majority x3.667; 5 fringe px cleared"
+  },
+  "copy_desk": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-sage-props",
+   "box": 6,
+   "sha256": "85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1",
+   "kind": "standing",
+   "method": "majority x4.167; 14 fringe px cleared"
+  },
+  "crystal_throne": {
+   "at": [
+    2,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 5,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "standing",
+   "method": "majority x3.667; 24 fringe px cleared"
+  },
+  "dais_steps": {
+   "at": [
+    4,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 8,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "floor",
+   "method": "majority x3.667; 3 fringe px cleared"
+  },
+  "deep_stair_down": {
+   "at": [
+    5,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-earth-props",
+   "box": 3,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "floor",
+   "method": "majority x3.667; 20 fringe px cleared"
+  },
+  "deep_stair_up": {
+   "at": [
+    7,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-earth-props",
+   "box": 4,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "wall",
+   "method": "majority x3.667"
+  },
+  "drift_shelf": {
+   "at": [
+    9,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-sage-props",
+   "box": 1,
+   "sha256": "85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1",
+   "kind": "standing",
+   "method": "majority x4.167; 15 fringe px cleared"
+  },
+  "giant_asleep": {
+   "at": [
+    10,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 10,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "lying",
+   "method": "majority x3.667; 14 fringe px cleared"
+  },
+  "giant_wedged": {
+   "at": [
+    0,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 9,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "lying",
+   "method": "majority x3.667; 19 fringe px cleared"
+  },
+  "ore_vein": {
+   "at": [
+    2,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-earth-props",
+   "box": 7,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "wall",
+   "method": "majority x3.667; 18 fringe px cleared"
+  },
+  "reading_orb": {
+   "at": [
+    3,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-sage-props",
+   "box": 2,
+   "sha256": "85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1",
+   "kind": "standing",
+   "method": "majority x4.167; 33 fringe px cleared"
+  },
+  "rot_seep": {
+   "at": [
+    4,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-earth-props",
+   "box": 10,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "floor",
+   "method": "majority x3.667; 9 fringe px cleared"
+  },
+  "sage_lectern": {
+   "at": [
+    5,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-sage-props",
+   "box": 5,
+   "sha256": "85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1",
+   "kind": "standing",
+   "method": "majority x4.167; 10 fringe px cleared"
+  },
+  "sea_window": {
+   "at": [
+    6,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-sage-props",
+   "box": 3,
+   "sha256": "85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "seal_broken": {
+   "at": [
+    7,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 2,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "standing",
+   "method": "majority x3.667; 9 fringe px cleared; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "seal_plug",
+   "changed": 0.5481,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  },
+  "seal_plug": {
+   "at": [
+    8,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-earth-pairs",
+   "box": 1,
+   "sha256": "d602f77e622e7bd2839809ebc8f93a40702381e787192611121746215a7ac39c",
+   "kind": "standing",
+   "method": "majority x3.667; 6 fringe px cleared"
+  },
+  "stair_down": {
+   "at": [
+    9,
+    4
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-earth-props",
+   "box": 1,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "floor",
+   "method": "majority x3.667; 10 fringe px cleared"
+  },
+  "stair_up": {
+   "at": [
+    0,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-earth-props",
+   "box": 2,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "wall",
+   "method": "majority x3.667"
+  },
+  "star_chart": {
+   "at": [
+    2,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-sage-props",
+   "box": 4,
+   "sha256": "85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1",
+   "kind": "wall",
+   "method": "majority x4.167; 13 fringe px cleared"
+  },
+  "tide_pool": {
+   "at": [
+    3,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-sage-props",
+   "box": 7,
+   "sha256": "85339234a4c62d326e0c77e19e00355eec9a1438f6a1287c366d75b73720a5d1",
+   "kind": "lying",
+   "method": "majority x4.167; 10 fringe px cleared"
+  },
+  "timber_shoring": {
+   "at": [
+    5,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-earth-props",
+   "box": 8,
+   "sha256": "4a565d05d064e75402e83f13d3aac8e1f0e5a71cf07b65d83125cd5e677367ff",
+   "kind": "wall",
+   "method": "majority x3.667; 29 fringe px cleared"
+  },
+  "ward_circle": {
+   "at": [
+    6,
+    6
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-earth-props-fix1",
+   "box": 1,
+   "sha256": "411e1ff3898009ef0dc0049a444cf1b7f067fb978e512bdf932bde5e8061147d",
+   "kind": "floor",
+   "method": "majority x4.167"
+  }
+ },
+ "note": "Cavern of Earth art pack (classic pass tranche B): 28 pieces, every one from the user's ChatGPT renders (self-approved, CS-L241)"
+}

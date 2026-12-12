@@ -3,7 +3,7 @@
 # Concept: a volcano hollowed by a sun cult that wanted to bottle the fire; its last priestess walked into the flame and the mountain has been hers since, ash falling like snow in the court where she waits.
 # Distinct: a caldera rim you walk all the way round, its crater a sheer pit of rock; two lava galleries that cross one under the other, the upper one's far stair dropping into a sealed forge the lower one never reaches; on B4 a choice between a short wade across open lava and a dry corridor that doubles back round the field; lava streams that cross the upper gallery from wall to wall, each passable dry only at one ford of bare stone.
 # Topology: B1 -> B2 (twin stairs: east to the arrival, west to the west landing) -> B3 (B2's east stair to the north gallery; its west stair to a dead-end forge) -> B4 (two routes, the short one over lava) -> B5 boss.
-# legend: W rock top  F rock face  - basalt  % lava (hazard, 1 HP a step)  + ash
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: gurgu-b4
 name: Gurgu Volcano B4
 kits:
@@ -14,61 +14,57 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_cave
-    sat: 0.6
-    shade: 0.55
+    from: clt_volcano_floor
   rubble:
-    from: ar_lava
+    from: clt_volcano_floor
   carpet:
-    from: ar_temple_floor_cool
-    sat: 0.12
-    shade: 1.15
-  in_wall_face:
-    from: temple_wall_face
-    hue: -170
-    sat: 1.3
-    shade: 0.8
+    from: clt_volcano_floor
+  floor:
+    from: clt_volcano_water
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.32
+    from: clt_volcano_ceiling
+  in_wall_face:
+    from: clt_volcano_face
+  water:
+    from: clt_volcano_water
 ground: |
+  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
   WWWWWWWWWWWWWWWWFWWWWWWWWWFWWWWFWWWWWFWWWWWWWWWWWWWW
-  WWWWWWWWWWWWWWWWFWWWWWWWWWFWWWWFWWWWWFWWWWWWWWWWWWWW
-  WWFFFFFFFWWWWWWW-WWWWWWWWW-WWWW-WWWWW-WWWWWWWWWWWWWW
+  WWFFFFFFFWWWWWWWFWWWWWWWWWFWWWWFWWWWWFWWWWWWWWWWWWWW
   WWFFFFFFFWWWWWWW-WWWWWWWWW-WWWW-WWWWW-WWWWWWWWWWWWWW
   WW-------FFFFFFF-FFFFFFFFF-FFFF-FFFFF-FFFFFFFFFFFWWW
   WW-------FFFFFFF-FFFFFFFFF-FFFF-FFFFF-FFFFFFFFFFFWWW
   WW-----------------------------------------------WWW
-  WW-----------------------------------------------WWW
-  WW-------FFFFFFFFFFFFFFFFWWWWWWWFFFWWWWWWWWWWWW--WWW
-  WW-------FFFFFFFFFFFFFFFFWWWWWWWFFFWWWWWWWWWWWW--FFW
-  WW-WWWW---%%%%%%%%%%%%%%%WWWWWWW%%%WWWWWWWWWWWW--FFW
-  WW-WWWW---%%%%%%%%%%FF%%%WWWWWWW%%%WWWWWWWWWWWW----W
-  WW-WWWWWWW%%%%%%%%%%FF%%%WWWWWWW%%%WWWWWWWWWWWW--WWW
-  WW-WWWWWWW%%%FF%%%%%%%%%%WWWWWWW%%%WWWWWWFFFFFF--WWW
-  WW-WWWWWWW%%%FF%%%%%%%%%%WWWWWWW%%%WWWWWWFFFFFF--WWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%WWWWWWW%%%WWWWWW--------WWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%FFFFFFF%%%WWWWWW--------WWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%FFFFFFF%%%WWWWWW--W-WWWWWWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%%%%%%%%%%%WWWWWW--W-WWWWWWW
-  WWWWWWWWWW%%%%%%%%%%%%FF%%%%%%%%%%%WWWWWW--W-WWWWWWW
-  WWWWWWWWWW%%%%%FF%%%%%FF%%%%%%%%%%%WWWWWW--W-WWWWWWW
-  WWWWWWWWWW%%%%%FF%%%%%%%%%%%%%%%%%%WWWWWW--FFFFFFWWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%%%%%%FF%%%WWWWWW--FFFFFFWWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%%%%%%FF%%%WWWWWW--------WWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%%%%%%%%%%%WWWWWW--------WWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%%%%%%%%%%%WWWWWWWWWWWW--WWW
-  WWWWWWWWWW%%%%%%%%%%%%%%%%FF%%%%%%%WWWWWWWWWWWW--WWW
-  WWWWWWWWWW%%WW%%%%%%%%%%%%FF%%%%%%%WWWWWWWWWWWW--WWW
-  WWWWWWWWWW%%WWWWWWWWW%%%%%%%%%%%%%%WWWWWWWWWWWW--WWW
-  WWWWWWWWWW%%WWWWWWWWW%%%%%%%%%%%%%%WWWWWWWWWWWW--WWW
-  WWWWWWWWWW%%WWWWWWWWW%%%%%%%%%%%%%%WWWWWWWWWWWW--WWW
-  WWWWWWWWWW%%WWWWWWWWW%%%%%%%%%%FF%%WWWWWWWWWWWW--WWW
-  WWWWWWWWWW%%WWWWWWWWW%%%%%%%%%%FF%%WWWFFFFFFFFF--WWW
-  WWWWWWWWWW%%WWWWWWWWW%%%FF%%%%%%%%%FFFFFFFFFFFF--WWW
-  WWWWWWWWWW%%FFFFFFFFF%%%FF%%%%%%%%%FFF-----------WWW
-  WWWWWWWWWW%%FFFFFFFFF%%%%%%%%%%%%%%--------------FFW
-  WWWWWWWWWW%%%%%%%%%%%%%%%%%%%%%%%%%--------------FFW
+  WW-------WWWWWWWWWWWWWW--------WWWW--------------WWW
+  WW-------FFFFFFFFFFFFFFWWWWWWWWFFFFWWWWWWWWWWWW--WWW
+  WW-------FFFFFFFFFFFFFFWWWWWWWWFFFFWWWWWWWWWWWW--FFW
+  WW-WWWW---_%--%%__%----WWWWWWWW-%__WWWWWWWWWWWW--FFW
+  WW-WWWW---_----%__-----FWWWWWWW-%__WWWWWWWWWWWW----W
+  WW-WWWWWWW%----%__%_-%-FWWWWWWF_%__WWWWWWWWWWWW--WWW
+  WW-WWWWWWW--%-%_________WWWWWWF__%-WWWWWWFFFFFF--WWW
+  WW-WWWWWWW-%_%-_________WWWWWW__%-%WWWWWWFFFFFF--WWW
+  WWWWWWWWWW-%____________WWWWFF__%-%WWWWWW--------WWW
+  WWWWWWWWWW______________FFFFFF_____WWWWWW--------WWW
+  WWWWWWWWWW______________FFFF_______WWWWWW--W-WWWWWWW
+  WWWWWWWWWW%-_____________________%%WWWWWW--W-WWWWWWW
+  WWWWWWWWWW-%__________%-________%--WWWWWW--W-WWWWWWW
+  WWWWWWWWWW-____%-_____%-________%--WWWWWW--W-WWWWWWW
+  WWWWWWWWWW%____%%________________%-WWWWWW--FWFFFFWWW
+  WWWWWWWWWW%___________________%-_%-WWWWWW--FFFFFFWWW
+  WWWWWWWWWW-%__________________-%__%WWWWWW---F----WWW
+  WWWWWWWWWW%_______________________%WWWWWW--------WWW
+  WWWWWWWWWW_______________________%-WWWWWWWWWWWW--WWW
+  WWWWWWWWWW________________--_____%-WWWWWWWWWWWW--WWW
+  WWWWWWWWWW%_%-WWWW________-%_______WWWWWWWWWWWW--WWW
+  WWWWWWWWWW%_-%WWWWW________________WWWWWWWWWWWW--WWW
+  WWWWWWWWWW-%__WWWWWWW___________%-%WWWWWWWWWWWW--WWW
+  WWWWWWWWWW%__WWWWWWWWW__________%--WWWWWWWWWWWW--WWW
+  WWWWWWWWWW%_WWWWWWWWWW_________%%%-WWWWWWWWWWWW--WWW
+  WWWWWWWWWW%_FWWWWWWWWF_________--%-WWWFFFFFFFFF--WWW
+  WWWWWWWWWW%_FFFFWWFFFF__%-________%FFFFFFFFFFFF--WWW
+  WWWWWWWWWW___FFFFFFFF_%--%________%FFF-----------WWW
+  WWWWWWWWWW___---FF--__----%______%_%-------------FFW
+  WWWWWWWWWW___%-----%__-----%---__%_%-------------FFW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-------------W
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-----------WWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW-----------WWW
@@ -82,29 +78,93 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [gurgu_stair_up_0_0, gurgu_stair_up_0_1]
+  - [gurgu_stair_up_1_0, gurgu_stair_up_1_1]
   x: 3
   y: 2
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [gurgu_stair_down_0_0, gurgu_stair_down_0_1]
+  - [gurgu_stair_down_1_0, gurgu_stair_down_1_1]
   x: 43
-  y: 39
-  walkable_rows: [0]
+  y: 36
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
-  - [brazier]
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 13
+  y: 13
+- type: deco
+  parts:
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 20
+  y: 11
+- type: deco
+  parts:
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 15
+  y: 20
+- type: deco
+  parts:
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 22
+  y: 19
+- type: deco
+  parts:
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 30
+  y: 22
+- type: deco
+  parts:
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 12
+  y: 27
+- type: deco
+  parts:
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 26
+  y: 26
+- type: deco
+  parts:
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 24
+  y: 33
+- type: deco
+  parts:
+  - [gurgu_basalt_stack_0_0, gurgu_basalt_stack_0_1]
+  - [gurgu_basalt_stack_1_0, gurgu_basalt_stack_1_1]
+  x: 31
+  y: 31
+- type: deco
+  parts:
+  - [ar_brazier_tall_0_0]
+  - [ar_brazier_tall_1_0]
   x: 39
-  y: 34
+  y: 33
+  on_wall: true
+- type: deco
+  parts:
+  - [gurgu_scorched_bones_0_0, gurgu_scorched_bones_0_1]
+  x: 7
+  y: 8
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_magma_mound_0_0, ar_magma_mound_0_1]
   x: 6
   y: 6
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_obsidian_spire_0_0]
@@ -130,6 +190,7 @@ objects:
   - [ar_lava_vent_0_0]
   x: 47
   y: 35
+  behind_rows: 0
 - type: deco
   parts:
   - [ar_cauldron_fire_0_0]
@@ -140,11 +201,12 @@ objects:
   - [ar_skull_0_0]
   x: 4
   y: 8
+  behind_rows: 0
 npcs:
 - id: chest_maze_north
   sprite: chest
   x: 26
-  y: 2
+  y: 3
   chestItem: ether
   chestFlag: CHEST_FIR_D1_MAZE_NORTH
   dialog: [You found an Ether!]
@@ -172,7 +234,7 @@ npcs:
 - id: chest_maze_north_west
   sprite: chest
   x: 16
-  y: 2
+  y: 3
   chestItem: potion
   chestFlag: CHEST_FIR_D1_MAZE_NORTH_WEST
   dialog: [You found a Potion!]
@@ -200,7 +262,7 @@ npcs:
 - id: chest_maze_north_east
   sprite: chest
   x: 37
-  y: 2
+  y: 3
   chestItem: antidote
   chestFlag: CHEST_FIR_D1_MAZE_NORTH_EAST
   dialog: [You found an Antidote!]
@@ -214,15 +276,15 @@ npcs:
 - id: chest_maze_flame_shield
   sprite: chest
   x: 31
-  y: 2
+  y: 3
   chestItem: flame_shield
   chestFlag: CHEST_FIR_D1_MAZE_FLAME_SHIELD
   dialog: [You found a Flame Shield!]
 transitions:
 - {x: 3, y: 3, targetMap: gurgu-b3, targetEntrance: down}
 - {x: 4, y: 3, targetMap: gurgu-b3, targetEntrance: down}
-- {x: 43, y: 39, targetMap: gurgu-b5, targetEntrance: arrival}
-- {x: 44, y: 39, targetMap: gurgu-b5, targetEntrance: arrival}
+- {x: 43, y: 37, targetMap: gurgu-b5, targetEntrance: arrival}
+- {x: 44, y: 37, targetMap: gurgu-b5, targetEntrance: arrival}
 encounterChance: 8
 encounters:
 - groups:
@@ -242,75 +304,158 @@ encounters:
   - {id: dragon, min: 1}
   weight: 1
 battleBackgrounds: {default: magma_temple}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: true
 exit: {map: overworld, entrance: fir_volcano}
+face_phase: band_top
+edge_blend: {kerb: false, soft: true, foam: glint, ground2: _, rubble: clt_volcano_rubble}
 hazards:
 - id: gurgu_b4_lava
   damage: 1
   rects:
-  - [10, 10, 24, 10]
-  - [32, 10, 34, 10]
-  - [10, 11, 19, 11]
-  - [22, 11, 24, 11]
-  - [32, 11, 34, 11]
-  - [10, 12, 19, 12]
-  - [22, 12, 24, 12]
-  - [32, 12, 34, 12]
-  - [10, 13, 12, 13]
-  - [15, 13, 24, 13]
-  - [32, 13, 34, 13]
-  - [10, 14, 12, 14]
-  - [15, 14, 24, 14]
-  - [32, 14, 34, 14]
-  - [10, 15, 24, 15]
-  - [32, 15, 34, 15]
-  - [10, 16, 24, 16]
-  - [32, 16, 34, 16]
-  - [10, 17, 24, 17]
-  - [32, 17, 34, 17]
-  - [10, 18, 34, 18]
-  - [10, 19, 21, 19]
-  - [24, 19, 34, 19]
-  - [10, 20, 14, 20]
+  - [10, 10, 10, 10]
+  - [16, 10, 17, 10]
+  - [33, 10, 34, 10]
+  - [10, 11, 10, 11]
+  - [16, 11, 17, 11]
+  - [33, 11, 34, 11]
+  - [16, 12, 17, 12]
+  - [19, 12, 19, 12]
+  - [31, 12, 31, 12]
+  - [33, 12, 34, 12]
+  - [15, 13, 23, 13]
+  - [31, 13, 32, 13]
+  - [12, 14, 12, 14]
+  - [15, 14, 23, 14]
+  - [30, 14, 31, 14]
+  - [12, 15, 23, 15]
+  - [30, 15, 31, 15]
+  - [10, 16, 23, 16]
+  - [30, 16, 34, 16]
+  - [10, 17, 23, 17]
+  - [28, 17, 34, 17]
+  - [12, 18, 32, 18]
+  - [12, 19, 21, 19]
+  - [24, 19, 31, 19]
+  - [11, 20, 14, 20]
   - [17, 20, 21, 20]
-  - [24, 20, 34, 20]
-  - [10, 21, 14, 21]
-  - [17, 21, 34, 21]
-  - [10, 22, 29, 22]
-  - [32, 22, 34, 22]
-  - [10, 23, 29, 23]
-  - [32, 23, 34, 23]
-  - [10, 24, 34, 24]
-  - [10, 25, 34, 25]
+  - [24, 20, 31, 20]
+  - [11, 21, 14, 21]
+  - [17, 21, 32, 21]
+  - [11, 22, 29, 22]
+  - [32, 22, 32, 22]
+  - [12, 23, 29, 23]
+  - [32, 23, 33, 23]
+  - [11, 24, 33, 24]
+  - [10, 25, 32, 25]
   - [10, 26, 25, 26]
-  - [28, 26, 34, 26]
-  - [10, 27, 11, 27]
-  - [14, 27, 25, 27]
+  - [28, 26, 32, 26]
+  - [11, 27, 11, 27]
+  - [18, 27, 25, 27]
   - [28, 27, 34, 27]
-  - [10, 28, 11, 28]
-  - [21, 28, 34, 28]
-  - [10, 29, 11, 29]
-  - [21, 29, 34, 29]
-  - [10, 30, 11, 30]
-  - [21, 30, 34, 30]
-  - [10, 31, 11, 31]
-  - [21, 31, 30, 31]
-  - [33, 31, 34, 31]
-  - [10, 32, 11, 32]
-  - [21, 32, 30, 32]
-  - [33, 32, 34, 32]
-  - [10, 33, 11, 33]
-  - [21, 33, 23, 33]
-  - [26, 33, 34, 33]
-  - [10, 34, 11, 34]
-  - [21, 34, 23, 34]
-  - [26, 34, 34, 34]
-  - [10, 35, 11, 35]
-  - [21, 35, 34, 35]
-  - [10, 36, 34, 36]
+  - [11, 28, 11, 28]
+  - [19, 28, 34, 28]
+  - [12, 29, 13, 29]
+  - [21, 29, 31, 29]
+  - [11, 30, 12, 30]
+  - [22, 30, 31, 30]
+  - [11, 31, 11, 31]
+  - [22, 31, 30, 31]
+  - [11, 32, 11, 32]
+  - [22, 32, 30, 32]
+  - [11, 33, 11, 33]
+  - [22, 33, 23, 33]
+  - [26, 33, 33, 33]
+  - [10, 34, 12, 34]
+  - [21, 34, 21, 34]
+  - [26, 34, 33, 34]
+  - [10, 35, 12, 35]
+  - [20, 35, 21, 35]
+  - [27, 35, 32, 35]
+  - [34, 35, 34, 35]
+  - [10, 36, 12, 36]
+  - [20, 36, 21, 36]
+  - [31, 36, 32, 36]
+  - [34, 36, 34, 36]
+lava: {ground: floor}
+inspect:
+- x: 7
+  y: 8
+  text: &id010 ['Bones, black and brittle, at the lip of the lava field. A melted buckle lies among them.', Whoever it was chose the short way.]
+- x: 13
+  y: 14
+  text: &id001 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 20
+  y: 12
+  text: &id002 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 15
+  y: 21
+  text: &id003 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 22
+  y: 20
+  text: &id004 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 30
+  y: 23
+  text: &id005 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 12
+  y: 28
+  text: &id006 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 26
+  y: 27
+  text: &id007 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 24
+  y: 34
+  text: &id008 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 31
+  y: 32
+  text: &id009 ['Six-sided columns of basalt, stacked like a bundle of black candles.', The lava cooled them so; the cult left them standing as
+      their pillars.]
+- x: 39
+  y: 34
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 40
+  y: 38
+  text: [A black iron cauldron., Something thick bubbles in it. You leave it be.]
+- x: 14
+  y: 14
+  text: *id001
+- x: 21
+  y: 12
+  text: *id002
+- x: 16
+  y: 21
+  text: *id003
+- x: 23
+  y: 20
+  text: *id004
+- x: 31
+  y: 23
+  text: *id005
+- x: 13
+  y: 28
+  text: *id006
+- x: 27
+  y: 27
+  text: *id007
+- x: 25
+  y: 34
+  text: *id008
+- x: 32
+  y: 32
+  text: *id009
+- x: 8
+  y: 8
+  text: *id010
 ambient:
+- {kind: flame, prop: brazier_tall, x: 39, y: 33}
 - {kind: flame, prop: magma_mound, x: 6, y: 6}
 - {kind: flame, prop: fire_idol, x: 41, y: 33}
 - {kind: flame, prop: wall_torch, x: 29, y: 5}

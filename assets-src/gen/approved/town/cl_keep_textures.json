@@ -1,0 +1,175 @@
+{
+ "backend": "user",
+ "cells": [
+  [
+   "clt_keep_ruin_rubble_a_0_0",
+   "clt_keep_ruin_rubble_b_0_0",
+   "clt_keep_ruin_rubble_c_0_0",
+   "clt_keep_ruin_rubble_c_0_1"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "kit": "town",
+ "materials": {
+  "clt_keep_ruin_ceiling": [
+   0,
+   48,
+   192,
+   192
+  ],
+  "clt_keep_ruin_face": [
+   192,
+   48,
+   192,
+   96
+  ],
+  "clt_keep_ruin_floor": [
+   384,
+   48,
+   192,
+   192
+  ],
+  "clt_keep_ruin_ground2": [
+   576,
+   48,
+   192,
+   192
+  ]
+ },
+ "note": "Classic pass T0: the Western Keep's matched texture set(s) (the user's ChatGPT renders, 2026-12-11), place type(s) keep_ruin; the edges are made in code from them (tools/site_edges.py)",
+ "sets": {
+  "cl-tex-keep-ruin": {
+   "checks": {
+    "ceiling0_face0": 0.431,
+    "ceiling191_face0": 0.265,
+    "courses_corr": 0.972,
+    "face7_face56": 2.046,
+    "face_ceiling_shared": 13,
+    "floor_ground2_dluma": 46.65
+   },
+   "date": "2026-12-11",
+   "file": "cl-tex-keep-ruin.png",
+   "palette": 32,
+   "pieces": {
+    "ceiling": {
+     "band_x": 5.39,
+     "band_y": 9.16,
+     "colours": 16,
+     "despeckled": 177,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 1.001,
+     "seam_y": 0.942
+    },
+    "face": {
+     "band_x": 7.08,
+     "colours": 16,
+     "despeckled": 40,
+     "extent": [
+      28.0,
+      28.0,
+      336.0,
+      504.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority (ceiling + face block)",
+     "seam_x": 0.625
+    },
+    "floor": {
+     "band_x": 7.27,
+     "band_y": 4.57,
+     "colours": 16,
+     "despeckled": 160,
+     "extent": [
+      406.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.84,
+      "overlap": 0
+     },
+     "repair_y": {
+      "before": 1.576,
+      "overlap": 0
+     },
+     "seam_x": 1.84,
+     "seam_y": 1.576
+    },
+    "ground2": {
+     "band_x": 0.76,
+     "band_y": 3.52,
+     "colours": 16,
+     "despeckled": 129,
+     "extent": [
+      784.0,
+      28.0,
+      336.0,
+      336.0
+     ],
+     "magenta_filled": 0,
+     "method": "majority",
+     "repair_x": {
+      "before": 1.602,
+      "overlap": 24
+     },
+     "seam_x": 1.203,
+     "seam_y": 1.016
+    },
+    "rubble_a": {
+     "despeckled": 0,
+     "extent": [
+      406.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_b": {
+     "despeckled": 1,
+     "extent": [
+      532.0,
+      602.0,
+      84.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    },
+    "rubble_c": {
+     "despeckled": 5,
+     "extent": [
+      658.0,
+      602.0,
+      168.0,
+      84.0
+     ],
+     "method": "majority, alpha >= 1/2, despill 60"
+    }
+   },
+   "place": "keep_ruin",
+   "scale": 1.0,
+   "sha256": "ff08e5c6b012885e336f391a8e41aea8a1066fffb230480bb54668f1e761b7a5",
+   "source_size": [
+    1536,
+    1024
+   ]
+  }
+ },
+ "sheet": "cl_keep_textures",
+ "source": "gen/user_art/clkeeptex/recipe.yaml",
+ "tile": 48,
+ "tool": "assets-src/gen/cs2_tex_cut.py"
+}

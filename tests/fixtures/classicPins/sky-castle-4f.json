@@ -1,0 +1,65 @@
+{
+ "map": "sky-castle-4f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   5,
+   14
+  ],
+  "entrance:up": [
+   36,
+   23
+  ],
+  "exit:sky-castle-3f/up": true,
+  "exit:sky-castle-5f/arrival": true,
+  "npc:chest_bay_east": [
+   42,
+   6
+  ],
+  "npc:chest_bay_north_claw": [
+   20,
+   1
+  ],
+  "npc:chest_bay_south_east": [
+   42,
+   24
+  ],
+  "npc:chest_boiler_a": [
+   28,
+   31
+  ],
+  "npc:chest_boiler_b": [
+   33,
+   31
+  ],
+  "npc:chest_boiler_c": [
+   28,
+   34
+  ],
+  "npc:wnd_ancient_stoker": [
+   31,
+   13
+  ],
+  "room:boiler_room": [
+   [
+    24,
+    30,
+    40,
+    35
+   ]
+  ],
+  "size": [
+   44,
+   38
+  ]
+ },
+ "moved": {
+  "npc:chest_bay_north_claw": {
+   "to": [
+    20,
+    3
+   ],
+   "reason": "CS-L302: a classic floor keeps a wall top over a 2-row face above its topmost floor (it never pads its cells, which are pinned); the blind north bay started on row 1, so it starts on row 3 now, its chest at the same column"
+  }
+ }
+}

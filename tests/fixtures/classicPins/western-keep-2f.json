@@ -1,0 +1,76 @@
+{
+ "map": "western-keep-2f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:astos": [
+   14,
+   7
+  ],
+  "entrance:arrival": [
+   3,
+   19
+  ],
+  "entrance:arrival_centre": [
+   16,
+   13
+  ],
+  "entrance:arrival_east": [
+   29,
+   19
+  ],
+  "entrance:boss": [
+   14,
+   8
+  ],
+  "exit:western-keep-1f/up": true,
+  "exit:western-keep-1f/up_centre": true,
+  "exit:western-keep-1f/up_east": true,
+  "gate:29,5": true,
+  "gate:4,5": true,
+  "npc:astos": [
+   14,
+   7
+  ],
+  "npc:chest_armoury": [
+   29,
+   3
+  ],
+  "npc:chest_reliquary": [
+   4,
+   3
+  ],
+  "npc:false_king": [
+   14,
+   7
+  ],
+  "npc:keep_bat_east_gallery": [
+   29,
+   12
+  ],
+  "npc:keep_bat_west_gallery": [
+   4,
+   12
+  ],
+  "room:armoury": [
+   [
+    29,
+    3,
+    29,
+    4
+   ]
+  ],
+  "room:reliquary": [
+   [
+    4,
+    3,
+    4,
+    4
+   ]
+  ],
+  "size": [
+   34,
+   26
+  ]
+ },
+ "moved": {}
+}

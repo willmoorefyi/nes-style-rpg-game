@@ -3,7 +3,7 @@
 # Concept: the Temple of Fiends as it stood before it fell, kept whole by the power that holds Chaos; the four fiends wait in it a second time, each on its own floor, and the deeper you go the less of the temple has collapsed.
 # Distinct: two routes, a colonnade and a chain of three chambers, either side of a wall of carved eyes that can be read; a ring of eyes looking inward at its empty centre; a blind niche off the south hall.
 # Topology: floor 1 boss -> floor 2 (twin stairs: the south arm and the sealed east arm) -> floor 3 -> floor 4 -> floor 5 (two routes to the stair) -> the shrine of Chaos.
-# legend: W rock  F wall face  - temple stone  + red runner  % fallen masonry  ≈ flood water (deep)
+# legend: W wall top  F wall face  - floor  _ path  % rubble  ≈ water
 id: past-temple-5
 name: Temple of the Past 5
 kits:
@@ -14,56 +14,45 @@ kits:
 music: dungeon
 materials:
   floor_stone:
-    from: ar_temple_floor_cool
-    hue: 25
-    sat: 0.55
-    shade: 1.45
+    from: clt_fiend_past_floor
   rubble:
-    from: ar_temple_rubble_cool
-    hue: 25
-    sat: 0.5
-    shade: 1.3
+    from: clt_fiend_past_floor
+  carpet:
+    from: clt_fiend_past_floor
+  floor:
+    from: clt_fiend_past_ground2
   in_wall_top:
-    from: temple_wall_top
-    shade: 0.4
+    from: clt_fiend_past_ceiling
   in_wall_face:
-    from: temple_wall_face
-    hue: 25
-    sat: 0.7
-    shade: 1.35
-  water:
-    from: water
-    hue: 15
-    sat: 0.6
-    shade: 0.45
+    from: clt_fiend_past_face
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFWWWW
-  WWWW------------------++------------------WWWW
-  WWWW------------------++------------------WWWW
-  WWWW------------------++------------------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWWWW
+  WWWWFFFFFFFFFFFFFFFFFWFFFWFFFFFFFFFFFFFFFFWWWW
+  WWWWFFFFFFFFFFFFFFFFFWFFFWFFFFFFFFFFFFFFFFWWWW
+  WWWW----------------_F---W----------------WWWW
+  WWWW----------------_F---W----------------WWWW
+  WWWW----------------___--W----------------WWWW
+  WWWW------WWWWWWWWWW-WWWWW-WWWWWWW--------WWWW
+  WWWW------WWWWWWWWWW-FFFFF-WWWWWWW--------WWWW
+  WWWW------WWWWWWWWWW-FFFFF-WWWWWWW--------WWWW
+  WWWW------WWWWWWWWWW-------WWWWWWWW--WWWWWWWWW
   WWWW------WWWWWWWWWWWWWWWWWWWWWWWWF--FFFFFWWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWWF--FFFFFWWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------FFWW
-  WWFF------WWWWWWWWWWWWWWWWWWWWWWWW--------FFWW
-  WWFF------WWWWWWWWWWWWWWWWWWWWWWWW----------WW
-  WW--------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWWWWW--WWWWWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWWFFF--FFFWWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWWFFF--FFFWWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------WWWWWWWWWWWWWWWWWWWWWWWW--------WWWW
-  WWWW------FFFFFFFFFFFFFFFFFFFFFFFF--------WWWW
-  WWWW------FFFFFFFFFFFFFFFFFFFFFFFF--------WWWW
+  WWWW------WWWWFFFFFFFFFFFFFFFFWWWWF--FFFFFWWWW
+  WWWW------WWWWFFFFFFFFFFFFFFFFWWWW--------FFWW
+  WWFF------WWWW----------------WWWW--------FFWW
+  WWFF------WWWW----------------WWWW----------WW
+  WW--------WWWW----------------WWWW--------WWWW
+  WWWW------WWWW----------------WWWW--------WWWW
+  WWWW------WWWW----------------WWWWWWW--WWWWWWW
+  WWWW------WWWW----------------WWWWFFF--FFFWWWW
+  WWWW------WWWW----------------WWWWFFF--FFFWWWW
+  WWWW------WWWW----------------WWWW--------WWWW
+  WWWW------WWWWWWWWWWW--WWWWWWWWWWW--------WWWW
+  WWWW------WWWWWWWWWWW--WWWWWWWWWWW--------WWWW
+  WWWW------WWWWWWWWWWW--WWWWWWWWWWW--------WWWW
+  WWWW------WWWWWWWWWWW--WWWWWWWWWWW--------WWWW
+  WWWW------FFFFFFFFFFF--FFFFFFFFFFF--------WWWW
+  WWWW------FFFFFFFFFFF--FFFFFFFFFFF--------WWWW
   WWWW--------------------------------------WWWW
   WWWW--------------------------------------WWWW
   WWWW--------------------------------------WWWW
@@ -75,10 +64,10 @@ ground: |
   WWWWFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF--FFWWWW
   WWWW--------------------------------------WWWW
   WWWW--------------------------------------WWWW
-  WWWW-----F---F---F---F---F---F---F---F----WWWW
   WWWW--------------------------------------WWWW
   WWWW--------------------------------------WWWW
-  WWWW-----F---F---F---F---F---F---F---F----WWWW
+  WWWW--------------------------------------WWWW
+  WWWW--------------------------------------WWWW
   WWWW--------------------------------------WWWW
   WWWW--------------------------------------WWWW
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
@@ -90,19 +79,20 @@ entrances:
 objects:
 - type: deco
   parts:
-  - [stairs_up_0_0, stairs_up_0_1]
-  - [stairs_up_1_0, stairs_up_1_1]
+  - [clfiend_stair_up_0_0, clfiend_stair_up_0_1]
+  - [clfiend_stair_up_1_0, clfiend_stair_up_1_1]
   x: 5
   y: 34
   on_wall: true
   walkable_rows: [1]
 - type: deco
   parts:
-  - [stairwell_0_0, stairwell_0_1]
-  - [stairwell_1_0, stairwell_1_1]
+  - [clfiend_stair_down_0_0, clfiend_stair_down_0_1]
+  - [clfiend_stair_down_1_0, clfiend_stair_down_1_1]
   x: 22
   y: 3
-  walkable_rows: [0]
+  walkable_rows: [1]
+  behind_rows: 0
 - type: deco
   parts:
   - [tpillar_top]
@@ -129,6 +119,102 @@ objects:
   y: 23
 - type: deco
   parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 9
+  y: 37
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 9
+  y: 41
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 13
+  y: 37
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 13
+  y: 41
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 17
+  y: 37
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 17
+  y: 41
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 21
+  y: 37
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 21
+  y: 41
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 25
+  y: 37
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 25
+  y: 41
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 29
+  y: 37
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 29
+  y: 41
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 33
+  y: 37
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 33
+  y: 41
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 37
+  y: 37
+- type: deco
+  parts:
+  - [tpillar_top]
+  - [tpillar_bottom]
+  x: 37
+  y: 41
+- type: deco
+  parts:
   - [ar_ruin_column_rune_0_0]
   - [ar_ruin_column_rune_1_0]
   x: 4
@@ -145,7 +231,7 @@ objects:
   parts:
   - [ar_ruin_column_rune_0_0]
   - [ar_ruin_column_rune_1_0]
-  x: 10
+  x: 11
   y: 26
   on_wall: true
 - type: deco
@@ -157,8 +243,8 @@ objects:
 - type: deco
   parts:
   - [ar_wall_torch_0_0]
-  x: 20
-  y: 1
+  x: 18
+  y: 2
   on_wall: true
 - type: deco
   parts:
@@ -176,6 +262,30 @@ objects:
   parts:
   - [ar_fiend_brazier_0_0]
   x: 35
+  y: 14
+- type: deco
+  parts:
+  - [clfiend_carved_eye_0_0]
+  x: 21
+  y: 12
+  on_wall: true
+  block: false
+- type: deco
+  parts:
+  - [clfiend_carved_eye_0_0]
+  x: 22
+  y: 12
+  on_wall: true
+  block: false
+- type: deco
+  parts:
+  - [ar_fiend_brazier_0_0]
+  x: 15
+  y: 14
+- type: deco
+  parts:
+  - [ar_fiend_brazier_0_0]
+  x: 28
   y: 14
 npcs:
 - id: chest_eyes_colonnade
@@ -204,19 +314,19 @@ npcs:
   tint: '#6a5a80'
   x: 22
   y: 5
-  dialog: ['A single great eye, wound in grave cloth, hangs above the stair. It has not blinked since you came up the hall.', 'The eye''s gaze
+  dialog: ['A single great eye, wound in grave cloth, hangs before the stair. It has not blinked since you came up the hall.', 'The eye''s gaze
       settles on you, and you feel the last few minutes go thin, as if they might be taken back.']
   hideIf: DEATH_EYE_DEFEATED
 transitions:
 - {x: 5, y: 35, targetMap: past-temple-4, targetEntrance: down}
 - {x: 6, y: 35, targetMap: past-temple-4, targetEntrance: down}
 - x: 22
-  y: 3
+  y: 4
   targetMap: past-chaos
   targetEntrance: arrival
   requiredFlags: [DEATH_EYE_DEFEATED]
 - x: 23
-  y: 3
+  y: 4
   targetMap: past-chaos
   targetEntrance: arrival
   requiredFlags: [DEATH_EYE_DEFEATED]
@@ -239,19 +349,11 @@ encounters:
   - {id: rhyos, min: 1}
   weight: 1
 battleBackgrounds: {default: fiend_hall}
-no_static_chokepoints: true
 no_unreachable_walkable: true
 canSave: false
 exit: {map: overworld, entrance: temple}
-scriptedEncounters:
-- x: 22
-  y: 5
-  npc: past_death_eye
-  enemyIds: [death_eye, iron_golem]
-  flag: DEATH_EYE_DEFEATED
-  isBoss: true
-  postVictoryCutscene: pst_death_eye_falls
-  message: The grave cloth unwinds, and an iron warden clanks out of the wall to stand beside the eye.
+face_phase: band_top
+edge_blend: {kerb: true, soft: false, ground2: _, rubble: clt_fiend_past_rubble}
 inspect:
 - x: 10
   y: 10
@@ -265,8 +367,43 @@ inspect:
 - x: 33
   y: 14
   text: ['Eyes are carved on this wall in a ring, every one of them looking inward at its empty centre.']
+- x: 21
+  y: 12
+  text: ['Two great eyes are carved over the chapel, side by side. Their pupils have been prised out, and the sockets are black and empty.']
+- x: 22
+  y: 12
+  text: ['Under the blind eyes a line is cut: "What it does not see, it cannot take back."']
+- x: 20
+  y: 7
+  text: ['The floor dips here under the alcove, worn hollow by feet that went round rather than past the eye.']
+- x: 41
+  y: 3
+  text: [A coffin bound shut with bands of iron., Whoever lies inside was not meant to come out.]
+- x: 5
+  y: 15
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 35
+  y: 14
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 15
+  y: 14
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+- x: 28
+  y: 14
+  text: [A brazier burns on its iron stand., The heat of it warms your face.]
+scriptedEncounters:
+- x: 22
+  y: 5
+  npc: past_death_eye
+  enemyIds: [death_eye, iron_golem]
+  flag: DEATH_EYE_DEFEATED
+  isBoss: true
+  postVictoryCutscene: pst_death_eye_falls
+  message: The grave cloth unwinds, and an iron warden clanks out of the wall to stand beside the eye.
 ambient:
 - {kind: flame, prop: wall_torch, x: 32, y: 25}
-- {kind: flame, prop: wall_torch, x: 20, y: 1}
+- {kind: flame, prop: wall_torch, x: 18, y: 2}
 - {kind: flame, prop: fiend_brazier, x: 5, y: 15}
 - {kind: flame, prop: fiend_brazier, x: 35, y: 14}
+- {kind: flame, prop: fiend_brazier, x: 15, y: 14}
+- {kind: flame, prop: fiend_brazier, x: 28, y: 14}

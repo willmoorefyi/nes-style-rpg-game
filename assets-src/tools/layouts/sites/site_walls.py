@@ -17,6 +17,8 @@ way is reported, and the caller stops the build.
 """
 from __future__ import annotations
 
+from sites import site_shift as SHIFT
+
 FLOOR = set("-_%+=")
 OPEN = FLOOR | {"≈"}
 
@@ -78,10 +80,14 @@ def _runs(st):
         yield run
 
 
-def thicken(f, entrances: dict) -> list[str]:
-    """Grow every thin wall stack of the floor `f` (a SiteFloor) to three rows; returns the runs it could not grow."""
+def thicken(f, entrances: dict, extra: dict | None = None, ways: tuple[str, ...] = ("up", "down", "push"),
+            keep: frozenset = frozenset()) -> list[str]:
+    """Grow every thin wall stack of the floor `f` (a SiteFloor) to three rows; returns the runs it could not grow.
+    T0 (CS-L201): a wall never grows over a place of `extra` (a hazard, a gate, an encounter, a mist bank) or a cell of
+    `keep`; `ways` limits the growth (a classic floor never pushes: that moves its pinned NPCs and entrances)."""
     g = f.g
     busy = {(c[0], c[1]) for c in entrances.values() if isinstance(c, list)}
+    busy |= SHIFT.extra_cells(extra or {}) | set(keep)
     busy |= {(n["x"], n["y"]) for n in f.npcs} | {(t["x"], t["y"]) for t in f.transitions}
     busy |= {(c["x"], c["y"]) for c in f.inspect} | {(e["x"], e["y"]) for e in f.encounters_ + f.gates}
     busy |= {tuple(c) for p in f.patches for c in p["cells"]} | {(a["x"], a["y"]) for a in f.ambient}
@@ -105,7 +111,7 @@ def thicken(f, entrances: dict) -> list[str]:
         xs = [s[0] for s in run]
         need = 3 - (y1 - y0 + 1)
         done = False
-        for way in ("up", "down", "push"):
+        for way in ways:
             rows = list(range(y0 - need, y0)) if way == "up" else list(range(y1 + 1, y1 + 1 + need))
             dest = [(x, r + need) for x in xs for r in rows]
             if way == "up" and y0 - need < 0:
@@ -200,16 +206,4 @@ def pad_top(f, k: int, entrances: dict, extra: dict) -> None:
     for key, c in entrances.items():
         if isinstance(c, list):
             entrances[key] = [c[0], c[1] + k]
-    dark = extra.get("dark")
-    if isinstance(dark, dict) and dark.get("rects"):
-        dark["rects"] = [[a, b + k, c, d + k] for a, b, c, d in dark["rects"]]
-    if extra.get("slick"):                             # CS-4: the glare ice's rects (M5)
-        extra["slick"] = [[a, b + k, c, d + k] for a, b, c, d in extra["slick"]]
-    for g in extra.get("gusts") or []:                    # CS-5: the Stormspire's gusts (M5)
-        g["rects"] = [[a, b + k, c, d + k] for a, b, c, d in g["rects"]]
-    for c in extra.get("cracks") or []:                   # CS-5: the Eyrie's cracks (M9)
-        c["cells"] = [[x, y + k] for x, y in c["cells"]]
-    if extra.get("noWander"):
-        extra["noWander"] = [[x, y + k] for x, y in extra["noWander"]]
-    for c in extra.get("conveyors") or []:                  # M5's lines (the Gloam's chute, 2026-12-09)
-        c["path"] = [[x, y + k] for x, y in c["path"]]
+    SHIFT.shift_extra(extra, k, f.id)                    # T0 (CS-L201): every place `extra` holds, by one table

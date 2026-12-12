@@ -1,0 +1,59 @@
+{
+ "map": "mirage-2f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   4,
+   26
+  ],
+  "entrance:up": [
+   28,
+   22
+  ],
+  "entrance:well": [
+   6,
+   6
+  ],
+  "exit:mirage-1f/shaft": true,
+  "exit:mirage-1f/up": true,
+  "exit:mirage-1f/well": true,
+  "exit:mirage-3f/arrival": true,
+  "npc:chest_gallery_east": [
+   12,
+   31
+  ],
+  "npc:chest_gallery_west": [
+   5,
+   31
+  ],
+  "npc:chest_north_spur": [
+   10,
+   3
+  ],
+  "npc:chest_north_wing": [
+   37,
+   5
+  ],
+  "npc:chest_south_nook_hammer": [
+   36,
+   28
+  ],
+  "npc:chest_windlass_deep": [
+   46,
+   10
+  ],
+  "npc:chest_windlass_north": [
+   41,
+   11
+  ],
+  "npc:chest_windlass_south": [
+   41,
+   18
+  ],
+  "size": [
+   52,
+   40
+  ]
+ },
+ "moved": {}
+}

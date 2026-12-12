@@ -19,16 +19,16 @@ entrances:
   boss: [14, 8]
 collision: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-  8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1,
-  1, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8,
-  8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1,
-  8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1,
-  1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1,
+  8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1,
+  1, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 1, 1, 8, 8, 8, 8, 1, 1, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 1, 1, 8, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8,
+  8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 8, 1, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1,
+  8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 8, 8, 8, 8, 8, 1, 1,
+  1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1,
   1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
-  8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 8,
-  8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1,
-  1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1,
-  1, 1, 1, 1, 1, 1, 8, 1, 8, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+  8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 1, 1, 8, 8, 8, 1, 1, 1, 8, 8, 1, 8, 8, 8, 8, 8, 8, 1, 8,
+  8, 1, 1, 1, 8, 8, 8, 1, 1, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 1, 1,
+  1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 1,
+  1, 1, 1, 1, 1, 1, 8, 1, 8, 8, 8, 8, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 8, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 npcs:
@@ -79,16 +79,15 @@ npcs:
   hideIf: ASTOS_DEFEATED
   dialog: [The crowned figure's eyes have gone black from lid to lid., 'Astos: You brought my crown home. Now kneel, and let me see how loyal subjects die.']
 transitions:
-- {x: 3, y: 20, targetMap: western-keep-1f, targetEntrance: up}
-- {x: 4, y: 20, targetMap: western-keep-1f, targetEntrance: up}
-- {x: 29, y: 20, targetMap: western-keep-1f, targetEntrance: up_east}
-- {x: 30, y: 20, targetMap: western-keep-1f, targetEntrance: up_east}
-- {x: 16, y: 11, targetMap: western-keep-1f, targetEntrance: up_centre}
-- {x: 17, y: 11, targetMap: western-keep-1f, targetEntrance: up_centre}
+- {x: 3, y: 18, targetMap: western-keep-1f, targetEntrance: up}
+- {x: 4, y: 18, targetMap: western-keep-1f, targetEntrance: up}
+- {x: 29, y: 18, targetMap: western-keep-1f, targetEntrance: up_east}
+- {x: 30, y: 18, targetMap: western-keep-1f, targetEntrance: up_east}
+- {x: 16, y: 12, targetMap: western-keep-1f, targetEntrance: up_centre}
+- {x: 17, y: 12, targetMap: western-keep-1f, targetEntrance: up_centre}
 name: Western Keep 2F
 music: dungeon
 encounterChance: 0
-encounters: []
 battleBackgrounds: {default: abandoned_castle}
 canSave: false
 scriptedEncounters:
@@ -107,7 +106,76 @@ keyItemGates:
 inspect:
 - x: 20
   y: 6
-  text: ['A second throne, cold grey stone. Its velvet has rotted to threads and its back is split.', The dust on the seat lies unbroken. No one has sat here in an age.]
+  text: &id002 ['A second throne, cold grey stone. Its velvet has rotted to threads and its back is split.', The dust on the seat lies unbroken. No one has sat here in an age.]
+- x: 13
+  y: 6
+  text: &id001 ['The one whole throne of the keep, its green velvet still bright. Someone keeps it dusted.', 'Fresh scratches score the arms, as if long nails had dug into the wood.']
+- x: 12
+  y: 7
+  text: ['The roof of the throne room lies here in broken blocks, a carved beam snapped across them.']
+- x: 13
+  y: 7
+  text: ['The roof of the throne room lies here in broken blocks, a carved beam snapped across them.']
+- x: 15
+  y: 7
+  text: ['The roof of the throne room lies here in broken blocks, a carved beam snapped across them.']
+- x: 16
+  y: 7
+  text: ['The roof of the throne room lies here in broken blocks, a carved beam snapped across them.']
+- x: 14
+  y: 9
+  text: [The roof has fallen in round the dais. One narrow aisle through the rubble leads up to the throne.]
+- x: 11
+  y: 10
+  text: ['A stone gargoyle crouches on its plinth, wings folded, its claws sunk in the stone.', Its eyes follow you. You are almost sure they follow you.]
+- x: 22
+  y: 10
+  text: ['A stone gargoyle crouches on its plinth, wings folded, its claws sunk in the stone.', Its eyes follow you. You are almost sure they follow you.]
+- x: 11
+  y: 14
+  text: ['A stone gargoyle crouches on its plinth, wings folded, its claws sunk in the stone.', Its eyes follow you. You are almost sure they follow you.]
+- x: 22
+  y: 14
+  text: ['A stone gargoyle crouches on its plinth, wings folded, its claws sunk in the stone.', Its eyes follow you. You are almost sure they follow you.]
+- x: 6
+  y: 21
+  text: ['A cage on the floor, its bars bent outward from inside.']
+- x: 27
+  y: 21
+  text: ['A barrel on its side, its staves sprung. Whatever was in it has long since run out.']
+- x: 16
+  y: 4
+  text: ['A faded elven banner, a gold tree on green, torn to ribbons.']
+- x: 17
+  y: 4
+  text: ['A faded elven banner, a gold tree on green, torn to ribbons.']
+- x: 6
+  y: 6
+  text: &id003 ['Spilled gold, a silver goblet, a tarnished circlet: everything the keep''s people left, heaped by a hand that wanted it all.']
+- x: 26
+  y: 5
+  text: ['A weapon rack, its pegs rotted. One notched sword and a broken spear are all the keep''s guard left behind.']
+- x: 30
+  y: 7
+  text: &id004 ['Elven plate fallen from its stand, the green-gold enamel chipped. Whoever wore it left in a hurry, or not at all.']
+- x: 2
+  y: 21
+  text: ['A cold iron brazier, its bowl full of old grey ash.']
+- x: 31
+  y: 20
+  text: ['A cold iron brazier, its bowl full of old grey ash.']
+- x: 14
+  y: 6
+  text: *id001
+- x: 19
+  y: 6
+  text: *id002
+- x: 7
+  y: 6
+  text: *id003
+- x: 31
+  y: 7
+  text: *id004
 exit: {map: overworld, entrance: elf_keep}
 ambient:
 - kind: flame

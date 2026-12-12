@@ -1,0 +1,84 @@
+{
+ "map": "cavern-earth-b5",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:ert_d_lich": [
+   15,
+   6
+  ],
+  "entrance:arrival": [
+   16,
+   38
+  ],
+  "entrance:boss": [
+   15,
+   8
+  ],
+  "exit:cavern-earth-b4/down": true,
+  "npc:chest_ert_d_b5_crevasse": [
+   28,
+   11
+  ],
+  "npc:chest_ert_d_b5_drift_e": [
+   38,
+   24
+  ],
+  "npc:chest_ert_d_b5_drift_w": [
+   10,
+   23
+  ],
+  "npc:chest_ert_d_b5_hoarfrost": [
+   27,
+   41
+  ],
+  "npc:ert_d_altar_shade": [
+   24,
+   6
+  ],
+  "npc:ert_d_lich": [
+   15,
+   6
+  ],
+  "room:lich_hall": [
+   [
+    9,
+    3,
+    22,
+    13
+   ],
+   [
+    23,
+    4,
+    26,
+    8
+   ]
+  ],
+  "size": [
+   40,
+   46
+  ]
+ },
+ "moved": {
+  "entrance:dais": {
+   "to": [
+    13,
+    5
+   ],
+   "reason": "classic pass B: a new entrance on the dais behind the Sovereign, the compiler's root for the far side (the altar and its shade lie behind him now, rule 37); no transition targets it"
+  },
+  "patch:ert_d_altar": {
+   "to": [
+    24,
+    5
+   ],
+   "reason": "classic pass B (CS-L240): the crystal's altar, a new state prop, lies on the alcove floor below its back wall (a 2-row face stays whole)"
+  },
+  "npc:ert_d_altar_shade": {
+   "to": [
+    24,
+    7
+   ],
+   "reason": "classic pass B: the shade kneels south of the altar, which now covers (24, 6)"
+  }
+ }
+}

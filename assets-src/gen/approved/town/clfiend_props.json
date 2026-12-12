@@ -1,0 +1,224 @@
+{
+ "kit": "town",
+ "sheet": "clfiend_props",
+ "pack": "fiend",
+ "backend": "user",
+ "tool": "assets-src/gen/cl_e_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/cl_e/fiend.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "clfiend_broken_statue_0_0",
+   "clfiend_carved_eye_0_0",
+   "clfiend_fallen_column_0_0",
+   "clfiend_fallen_column_0_1",
+   "clfiend_fiend_plinth_0_0",
+   "clfiend_painted_shadow_0_0",
+   "clfiend_painted_shadow_0_1",
+   "clfiend_stair_down_0_0",
+   "clfiend_stair_down_0_1",
+   "clfiend_stair_up_0_0",
+   "clfiend_stair_up_0_1",
+   "clfiend_time_ring_0_0"
+  ],
+  [
+   "clfiend_broken_statue_1_0",
+   "",
+   "",
+   "",
+   "clfiend_fiend_plinth_1_0",
+   "",
+   "",
+   "clfiend_stair_down_1_0",
+   "clfiend_stair_down_1_1",
+   "clfiend_stair_up_1_0",
+   "clfiend_stair_up_1_1",
+   ""
+  ],
+  [
+   "clfiend_ward_closed_0_0",
+   "clfiend_ward_open_0_0",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "broken_statue": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 4,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "standing",
+   "method": "majority x4.167; 38 fringe px cleared"
+  },
+  "carved_eye": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 8,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "wall",
+   "method": "majority x4.167; 19 fringe px cleared"
+  },
+  "fallen_column": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 10,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "lying",
+   "method": "majority x4.167; 49 fringe px cleared"
+  },
+  "fiend_plinth": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 3,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "standing",
+   "method": "majority x4.167; 5 fringe px cleared"
+  },
+  "painted_shadow": {
+   "at": [
+    5,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cl-e-fiend-props-fix1",
+   "box": 1,
+   "sha256": "dc8110b7e943440f6f30f11b09424e58fa3aa8155f29330ed2d454e77ab52bfb",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "stair_down": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 1,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "floor",
+   "method": "majority x4.167"
+  },
+  "stair_up": {
+   "at": [
+    9,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 2,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "wall",
+   "method": "majority x4.167"
+  },
+  "time_ring": {
+   "at": [
+    11,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 5,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "floor",
+   "method": "majority x4.167; 15 fringe px cleared"
+  },
+  "ward_closed": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 6,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "standing",
+   "method": "majority x4.167; 38 fringe px cleared"
+  },
+  "ward_open": {
+   "at": [
+    1,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cl-e-fiend-props",
+   "box": 7,
+   "sha256": "380209db57098e8e05c2531923c753cf26be32a542e3cb174fc04ab8ddd1ab7d",
+   "kind": "standing",
+   "method": "majority x4.167; realigned to its OFF, the render's drift outside the changed part set back to the OFF's (localise)",
+   "pair": "ward_closed",
+   "changed": 5.1008,
+   "shift": [
+    0,
+    0
+   ],
+   "drift_reset": 0
+  }
+ },
+ "note": "Classic pass E prop pack `fiend`: 10 pieces, every one from the user's ChatGPT renders (self-approved, CS-L310)"
+}

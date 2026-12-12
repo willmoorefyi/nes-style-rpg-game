@@ -498,7 +498,7 @@
 - id: fir_evil_eye_falls
   steps:
     - type: dialog
-      text: "The great eye shrinks like a pricked bladder and drops onto the dais. The frost on the walls goes dull and wet."
+      text: "The great eye shrinks like a pricked bladder and drops onto the ice. The stalks over the niche melt away, and the stone drifts off its plinth to you."
     - type: set_flag
       flag: EVIL_EYE_DEFEATED
     - type: give_item

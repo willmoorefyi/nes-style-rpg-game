@@ -1,0 +1,52 @@
+{
+ "map": "citadel-2f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   19,
+   28
+  ],
+  "entrance:hall_east": [
+   29,
+   10
+  ],
+  "entrance:hall_west": [
+   10,
+   10
+  ],
+  "entrance:ring": [
+   21,
+   28
+  ],
+  "entrance:up": [
+   19,
+   4
+  ],
+  "exit:citadel-1f/up": true,
+  "exit:citadel-2f/hall_east": true,
+  "exit:citadel-2f/hall_west": true,
+  "exit:citadel-2f/ring": true,
+  "exit:citadel-3f/arrival": true,
+  "npc:chest_hall_east_zeus": [
+   30,
+   5
+  ],
+  "npc:chest_hall_west": [
+   9,
+   5
+  ],
+  "npc:chest_ring_east": [
+   23,
+   30
+  ],
+  "npc:chest_ring_west": [
+   16,
+   30
+  ],
+  "size": [
+   40,
+   32
+  ]
+ },
+ "moved": {}
+}

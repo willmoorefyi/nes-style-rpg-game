@@ -1,0 +1,84 @@
+{
+ "map": "sky-castle-1f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   19,
+   34
+  ],
+  "entrance:up": [
+   17,
+   16
+  ],
+  "entrance:up_east": [
+   37,
+   21
+  ],
+  "exit:mirage-3f/ring": true,
+  "exit:sky-castle-2f/arrival": true,
+  "exit:sky-castle-2f/east": true,
+  "gate:19,32": true,
+  "gate:20,32": true,
+  "npc:chest_berth_north_ring": [
+   20,
+   1
+  ],
+  "npc:chest_berth_southeast": [
+   38,
+   26
+  ],
+  "npc:chest_berth_west": [
+   1,
+   18
+  ],
+  "npc:chest_chandlery_b": [
+   13,
+   36
+  ],
+  "npc:chest_chandlery_helmet": [
+   16,
+   37
+  ],
+  "npc:chest_loft_b": [
+   26,
+   36
+  ],
+  "npc:chest_loft_sword": [
+   23,
+   37
+  ],
+  "npc:wnd_sentry_hub": [
+   23,
+   17
+  ],
+  "room:chandlery": [
+   [
+    4,
+    36,
+    16,
+    42
+   ]
+  ],
+  "room:loft": [
+   [
+    23,
+    36,
+    36,
+    42
+   ]
+  ],
+  "size": [
+   40,
+   44
+  ]
+ },
+ "moved": {
+  "npc:chest_berth_north_ring": {
+   "to": [
+    20,
+    3
+   ],
+   "reason": "CS-L302: a classic floor keeps a wall top over a 2-row face above its topmost floor (it never pads its cells, which are pinned); the blind north berth started on row 1, so it starts on row 3 now, its chest at the same column"
+  }
+ }
+}

@@ -30,13 +30,13 @@ materials:
     from: icet_ice_cave_water
 ground: |
   WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
-  WWFFFFFFFFFFFFWWWWWWWWWWWWFFFFFFFFFFFFWW
-  WWFFFFFFFFFFFFWWWWWWWWWWWWFFFFFFFFFFFFWW
-  WW++++++++++++FFFFFFFFFFFF---+++++++++WW
-  WW++++++++++++FFFFFFFFFFFF---+++++++++WW
-  WW++++++++++++---------------+++++++++WW
-  WW++++++++++++---------------+++++++++FW
-  WW++++++++++++WWWWWWWWWWWW------------FW
+  WWFFFFFFFFFFFFWWWWWWWWWWWWFFFFFFFWFFWWWW
+  WWFFFFFFFFFFFFWWWWWWWWWWWWFFFFFFFFFFWWWW
+  WW++++++++++++FFFFFFFFFFFF---++++F++WWWW
+  WW++++++++++++FFFFFFFFFFFF---+++++++WWWW
+  WW++++++++++++---------------++++WWWWWWW
+  WW++++++++++++---------------++++FFFFFFW
+  WW++++++++++++WWWWWWWWWWWW-------FFFFFFW
   WW++++++++++++WWWWWWWWWWWW-------------W
   WW++++++++++++WWWWWWWWWWWW------------WW
   WWWWW---WWWWWWWWWWWWWWWWWWWW----------WW
@@ -143,25 +143,13 @@ objects:
   parts:
   - [ice_ice_column_0_0]
   - [ice_ice_column_1_0]
-  x: 36
-  y: 3
-- type: deco
-  parts:
-  - [ice_ice_column_0_0]
-  - [ice_ice_column_1_0]
   x: 28
-  y: 7
-- type: deco
-  parts:
-  - [ice_ice_column_0_0]
-  - [ice_ice_column_1_0]
-  x: 36
   y: 7
 - type: deco
   parts:
   - [ice_plinth_stone_0_0]
   - [ice_plinth_stone_1_0]
-  x: 33
+  x: 35
   y: 3
   behind_rows: 0
 - type: deco
@@ -220,6 +208,13 @@ objects:
   x: 33
   y: 24
   behind_rows: 0
+- type: deco
+  parts:
+  - [ice_icicles_0_0]
+  - [ice_icicles_1_0]
+  x: 33
+  y: 2
+  on_wall: true
 - type: deco
   parts:
   - [ice_icicles_0_0]
@@ -283,7 +278,8 @@ npcs:
   x: 33
   y: 4
   hideIf: EVIL_EYE_DEFEATED
-  dialog: ['On the plinth a grey stone the size of a fist hangs a finger''s width above the ice, turning slowly, though no air moves.']
+  dialog: [Frozen stalks thick as wrists close the niche's mouth like lashes over a shut eye., 'Beyond them, on a plinth, a grey stone the size
+      of a fist hangs a finger''s width above the ice, turning slowly, though no air moves.']
 transitions:
 - {x: 4, y: 37, targetMap: ice-cavern-b2, targetEntrance: down}
 - {x: 5, y: 37, targetMap: ice-cavern-b2, targetEntrance: down}
@@ -331,8 +327,8 @@ inspect:
 - x: 7
   y: 24
   text: ['Figures stand inside the ice of the column, arms raised as if to shield their eyes.', Their own eyes are open.]
-- x: 33
-  y: 3
+- x: 35
+  y: 4
   text: &id001
   - condition: EVIL_EYE_DEFEATED
     text: [An empty plinth of dark stone. The frost on it has gone dull and wet.]
@@ -349,8 +345,8 @@ inspect:
 - x: 27
   y: 38
   text: &id002 ['Bones half sunk in the ice, a rusted pick by the skull.', Some cutter who never climbed back out.]
-- x: 33
-  y: 4
+- x: 35
+  y: 3
   text: *id001
 - x: 28
   y: 38
@@ -360,17 +356,23 @@ patches:
   flag: EVIL_EYE_DEFEATED
   ground: +
   cells:
-  - [33, 3]
-  - [33, 4]
+  - [35, 3]
+  - [35, 4]
   terrain: 1
   objects:
   - type: deco
     parts:
     - [ice_plinth_empty_0_0]
     - [ice_plinth_empty_1_0]
-    x: 33
+    x: 35
     y: 3
     behind_rows: 0
+- id: fir_d2_ward
+  flag: EVIL_EYE_DEFEATED
+  ground: F
+  cells:
+  - [33, 2]
+  - [33, 3]
 scriptedEncounters:
 - x: 33
   y: 4
@@ -379,8 +381,8 @@ scriptedEncounters:
   flag: EVIL_EYE_DEFEATED
   isBoss: true
   postVictoryCutscene: fir_evil_eye_falls
-  message: As your fingers close on the stone, the dais groans. Out of the vault's dark roof sinks a great eye ringed with stalks, and the frost
-    giant who keeps it steps out of the wall.
+  message: As you reach between the stalks, they twitch, and the hall groans. Out of the vault's dark roof sinks a great eye ringed with stalks,
+    and the frost giant who keeps it steps out of the wall.
 rooms:
 - id: landing_room
   rects:

@@ -1,0 +1,144 @@
+{
+ "map": "cardia-deep",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:bahamut_gate": [
+   52,
+   52
+  ],
+  "entrance:court": [
+   54,
+   11
+  ],
+  "entrance:east": [
+   64,
+   42
+  ],
+  "entrance:north": [
+   4,
+   6
+  ],
+  "entrance:stack": [
+   29,
+   53
+  ],
+  "entrance:west": [
+   16,
+   52
+  ],
+  "exit:overworld/ord_bahamut": true,
+  "exit:overworld/ord_isle_east": true,
+  "exit:overworld/ord_isle_north": true,
+  "exit:overworld/ord_isle_stack": true,
+  "exit:overworld/ord_isle_west": true,
+  "npc:bahamut": [
+   54,
+   7
+  ],
+  "npc:bahamut_after": [
+   54,
+   7
+  ],
+  "npc:chest_grotto": [
+   15,
+   45
+  ],
+  "npc:dragon_ash": [
+   6,
+   54
+  ],
+  "npc:dragon_ember": [
+   46,
+   15
+  ],
+  "npc:dragon_frost": [
+   5,
+   24
+  ],
+  "npc:dragon_moss": [
+   50,
+   11
+  ],
+  "npc:dragon_storm": [
+   21,
+   11
+  ],
+  "npc:dragon_tide": [
+   9,
+   45
+  ],
+  "npc:ord_cd_archivist": [
+   8,
+   29
+  ],
+  "npc:ord_cd_baker": [
+   33,
+   42
+  ],
+  "npc:ord_cd_chick": [
+   55,
+   35
+  ],
+  "npc:ord_cd_counter": [
+   9,
+   55
+  ],
+  "npc:ord_cd_eggwarden": [
+   56,
+   29
+  ],
+  "npc:ord_cd_flier": [
+   16,
+   13
+  ],
+  "npc:ord_cd_gatewarden": [
+   45,
+   44
+  ],
+  "npc:ord_cd_gossip": [
+   28,
+   46
+  ],
+  "npc:ord_cd_hatchling": [
+   63,
+   30
+  ],
+  "npc:ord_cd_herald": [
+   60,
+   11
+  ],
+  "npc:ord_cd_hint_citadel": [
+   31,
+   33
+  ],
+  "npc:ord_cd_mason": [
+   37,
+   29
+  ],
+  "npc:ord_cd_pearl": [
+   23,
+   42
+  ],
+  "npc:ord_cd_porter": [
+   48,
+   41
+  ],
+  "npc:ord_cd_roostmaster": [
+   30,
+   12
+  ],
+  "npc:ord_cd_sleeper": [
+   3,
+   31
+  ],
+  "npc:ord_cd_steward": [
+   24,
+   28
+  ],
+  "size": [
+   72,
+   60
+  ]
+ },
+ "moved": {}
+}

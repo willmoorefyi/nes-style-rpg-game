@@ -1,0 +1,94 @@
+{
+ "map": "gurgu-b4",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   3,
+   5
+  ],
+  "entrance:down": [
+   43,
+   38
+  ],
+  "exit:gurgu-b3/down": true,
+  "exit:gurgu-b5/arrival": true,
+  "npc:chest_lava_field": [
+   22,
+   24
+  ],
+  "npc:chest_lava_field_east": [
+   34,
+   11
+  ],
+  "npc:chest_lava_field_south": [
+   11,
+   35
+  ],
+  "npc:chest_maze_alcove": [
+   2,
+   14
+  ],
+  "npc:chest_maze_doubling": [
+   44,
+   20
+  ],
+  "npc:chest_maze_east_notch": [
+   50,
+   11
+  ],
+  "npc:chest_maze_flame_shield": [
+   31,
+   2
+  ],
+  "npc:chest_maze_hall_notch": [
+   50,
+   37
+  ],
+  "npc:chest_maze_north": [
+   26,
+   2
+  ],
+  "npc:chest_maze_north_east": [
+   37,
+   2
+  ],
+  "npc:chest_maze_north_west": [
+   16,
+   2
+  ],
+  "size": [
+   52,
+   44
+  ]
+ },
+ "moved": {
+  "npc:chest_maze_flame_shield": {
+   "to": [
+    31,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  },
+  "npc:chest_maze_north": {
+   "to": [
+    26,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  },
+  "npc:chest_maze_north_east": {
+   "to": [
+    37,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  },
+  "npc:chest_maze_north_west": {
+   "to": [
+    16,
+    3
+   ],
+   "reason": "CS-L262 (tranche C): a classic floor's topmost floor row is row 3 (a wall top over a 2-row face above it, never a pad), so the blind north cut starts one row lower and its chest stands at its new head"
+  }
+ }
+}

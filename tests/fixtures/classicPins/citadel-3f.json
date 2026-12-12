@@ -1,0 +1,41 @@
+{
+ "map": "citadel-3f",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "encounter:trial_guardian": [
+   8,
+   10
+  ],
+  "entrance:arrival": [
+   35,
+   8
+  ],
+  "entrance:boss": [
+   11,
+   10
+  ],
+  "exit:citadel-1f/chute": true,
+  "exit:citadel-2f/up": true,
+  "npc:chest_landing": [
+   34,
+   10
+  ],
+  "npc:chest_niche_east_staff": [
+   22,
+   19
+  ],
+  "npc:chest_niche_west_gauntlet": [
+   12,
+   19
+  ],
+  "npc:trial_guardian": [
+   8,
+   10
+  ],
+  "size": [
+   56,
+   22
+  ]
+ },
+ "moved": {}
+}

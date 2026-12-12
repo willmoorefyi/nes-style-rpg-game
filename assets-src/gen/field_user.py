@@ -220,9 +220,24 @@ def user_check(meta: dict) -> str | None:
     if meta.get("tool") == "assets-src/gen/cs7_art_cut.py":   # pass CS-7: the WIND pack (renders only)
         from gen import cs7_art_cut as CS7
         return CS7.check(meta)
+    if meta.get("tool") == "assets-src/gen/cl_e_art_cut.py":   # classic pass E: the Sky Castle's / Fiends' props
+        from gen import cl_e_art_cut as CLE
+        return CLE.check(meta)
     if meta.get("tool") == "assets-src/gen/ice_art_cut.py":   # playtest fix 4: the Ice Cavern's props (renders only)
         from gen import ice_art_cut as ICE
         return ICE.check(meta)
+    if meta.get("tool") == "assets-src/gen/cla_art_cut.py":   # classic pass A: the keep / marsh / dwelling props
+        from gen import cla_art_cut as CLA
+        return CLA.check(meta)
+    if meta.get("tool") == "assets-src/gen/earth_art_cut.py":   # classic pass B: the Cavern of Earth's props
+        from gen import earth_art_cut as ERC
+        return ERC.check(meta)
+    if meta.get("tool") == "assets-src/gen/classic_c_art_cut.py":   # classic pass tranche C's prop packs (renders only)
+        from gen import classic_c_art_cut as CLC
+        return CLC.check(meta)
+    if meta.get("tool") == "assets-src/gen/cld_art_cut.py":   # classic pass D: the WATER and Mirage props (renders)
+        from gen import cld_art_cut as CLD
+        return CLD.check(meta)
     if meta.get("tool") == "assets-src/gen/r4b_art_cut.py":   # playtest fix 4: the boss approaches (renders only)
         from gen import r4b_art_cut as R4B
         return R4B.check(meta)

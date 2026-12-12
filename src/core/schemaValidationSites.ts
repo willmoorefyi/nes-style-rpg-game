@@ -100,6 +100,7 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
   }
   if (data.dark !== undefined) darkField(object('MapData.dark', data.dark), width, height);
   if (data.water !== undefined) waterField(object('MapData.water', data.water), width, height);
+  if (data.lava !== undefined) waterField(object('MapData.lava', data.lava), width, height, 'lava');   // T0 (CS-L207)
   validateRailFields(data, width, height);                  // CS-3: rails, blinks, mist
   validateWindFields(data, width, height);                  // CS-5: gusts, cracks
   validateTideFields(data);                                 // CS-6: the tide and the flames
@@ -116,18 +117,18 @@ export function validateMapSiteFields(data: Rec, width: number, height: number):
 }
 
 /** CS-2 fix2 (L28): the compiled water effect: runs [y, x0, x1] on the map, two 15-bit colours. */
-function waterField(o: Record<string, unknown>, width: number, height: number): void {
-  if (!Array.isArray(o.rows) || (!o.rows.length && o.patches === undefined)) throw new ValidationError('MapData.water.rows: expected [[y, x0, x1], ...]');
+function waterField(o: Record<string, unknown>, width: number, height: number, name = 'water'): void {
+  if (!Array.isArray(o.rows) || (!o.rows.length && o.patches === undefined)) throw new ValidationError(`MapData.${name}.rows: expected [[y, x0, x1], ...]`);
   o.rows.forEach((r: unknown, i) => {
     if (!Array.isArray(r) || r.length !== 3 || !r.every(isInt) || r[0] < 0 || r[0] >= height || r[1] < 0 || r[1] > r[2] || r[2] >= width) {
-      throw new ValidationError(`MapData.water.rows[${i}]: expected [y, x0, x1] on the ${width}x${height} map`);
+      throw new ValidationError(`MapData.${name}.rows[${i}]: expected [y, x0, x1] on the ${width}x${height} map`);
     }
   });
   if (o.patches !== undefined) waterPatches(o.patches, width, height);   // CS-3: the water follows its patches' flags
   for (const k of ['ripple', 'glint']) {
     const v = o[k];
     if (!isInt(v) || v < 0 || v > 0xffffff || ((v >> 16) & 7) !== ((v >> 21) & 7) || ((v >> 8) & 7) !== ((v >> 13) & 7) || (v & 7) !== ((v >> 5) & 7)) {
-      throw new ValidationError(`MapData.water.${k}: expected a 15-bit colour 0xRRGGBB`);
+      throw new ValidationError(`MapData.${name}.${k}: expected a 15-bit colour 0xRRGGBB`);
     }
   }
 }

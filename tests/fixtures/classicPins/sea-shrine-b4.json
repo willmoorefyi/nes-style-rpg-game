@@ -1,0 +1,86 @@
+{
+ "map": "sea-shrine-b4",
+ "base": "07ea8b65c4b3",
+ "pins": {
+  "entrance:arrival": [
+   39,
+   4
+  ],
+  "entrance:down": [
+   50,
+   15
+  ],
+  "entrance:down_west": [
+   5,
+   57
+  ],
+  "exit:sea-shrine-b3/down": true,
+  "exit:sea-shrine-b5/arrival": true,
+  "exit:sea-shrine-b5/arrival_west": true,
+  "npc:chest_wat_d_b4_aisle_one": [
+   20,
+   40
+  ],
+  "npc:chest_wat_d_b4_aisle_three": [
+   20,
+   52
+  ],
+  "npc:chest_wat_d_b4_alcove": [
+   44,
+   15
+  ],
+  "npc:chest_wat_d_b4_carrel": [
+   2,
+   10
+  ],
+  "npc:chest_wat_d_b4_carrel_axe": [
+   20,
+   46
+  ],
+  "npc:chest_wat_d_b4_closet": [
+   20,
+   2
+  ],
+  "npc:chest_wat_d_b4_deep": [
+   40,
+   58
+  ],
+  "npc:chest_wat_d_b4_drain": [
+   33,
+   33
+  ],
+  "npc:chest_wat_d_b4_lantern": [
+   56,
+   12
+  ],
+  "npc:chest_wat_d_b4_nook_ribbon": [
+   14,
+   28
+  ],
+  "npc:chest_wat_d_b4_stacks": [
+   18,
+   58
+  ],
+  "npc:chest_wat_d_b4_tide": [
+   46,
+   42
+  ],
+  "npc:wat_d_librarian": [
+   11,
+   29
+  ],
+  "size": [
+   64,
+   60
+  ]
+ },
+ "moved": {
+  "npc:chest_wat_d_b4_closet": {
+   "to": [
+    20,
+    3
+   ],
+   "reason": "CS-L287: the closet starts on row 3 (ClassicFloor refuses open row 2), its chest one cell down inside it"
+  }
+ }
+}

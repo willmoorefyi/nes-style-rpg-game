@@ -1,0 +1,8 @@
+{
+ "pack": "cs4",
+ "folder": "cs4tex",
+ "sheet": "cs4_textures",
+ "prefix": "cs4t",
+ "sheet_w": 960,
+ "note": "CS-4: the FIRE sites' matched texture sets (the user's ChatGPT renders, 2026-12-09), one band per place type; the edges are made in code from them (tools/site_edges.py)"
+}

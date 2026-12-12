@@ -1,0 +1,216 @@
+{
+ "kit": "town",
+ "sheet": "wfc_props",
+ "backend": "user",
+ "tool": "assets-src/gen/cld_art_cut.py",
+ "approved": "2026-12-11",
+ "source": "gen/user_art/classic_d/recipe.yaml",
+ "tile": 48,
+ "cells": [
+  [
+   "wfc_automaton_statue_0_0",
+   "wfc_brass_lamp_0_0",
+   "wfc_clay_jar_0_0",
+   "wfc_dripstone_0_0",
+   "wfc_falls_0_0",
+   "wfc_falls_0_1",
+   "wfc_falls_thin_0_0",
+   "wfc_fern_wall_0_0",
+   "wfc_footbridge_0_0",
+   "wfc_footbridge_0_1",
+   "wfc_gear_heap_0_0",
+   ""
+  ],
+  [
+   "wfc_automaton_statue_1_0",
+   "wfc_brass_lamp_1_0",
+   "",
+   "wfc_dripstone_1_0",
+   "wfc_falls_1_0",
+   "wfc_falls_1_1",
+   "wfc_falls_thin_1_0",
+   "wfc_fern_wall_1_0",
+   "wfc_footbridge_1_0",
+   "wfc_footbridge_1_1",
+   "",
+   ""
+  ],
+  [
+   "wfc_workbench_0_0",
+   "wfc_workbench_0_1",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ ],
+ "pieces": {
+  "automaton_statue": {
+   "at": [
+    0,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 4,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "standing",
+   "method": "majority x3.833; 26 fringe px cleared"
+  },
+  "brass_lamp": {
+   "at": [
+    1,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 7,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "standing",
+   "method": "majority x3.833; 16 fringe px cleared"
+  },
+  "clay_jar": {
+   "at": [
+    2,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 10,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "standing",
+   "method": "majority x3.833; 3 fringe px cleared"
+  },
+  "dripstone": {
+   "at": [
+    3,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 5,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "standing",
+   "method": "majority x3.833; 12 fringe px cleared"
+  },
+  "falls": {
+   "at": [
+    4,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 1,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "wall",
+   "method": "majority x3.833; 141 fringe px cleared"
+  },
+  "falls_thin": {
+   "at": [
+    6,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 2,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "wall",
+   "method": "majority x3.833; 96 fringe px cleared"
+  },
+  "fern_wall": {
+   "at": [
+    7,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    2
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 6,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "wall",
+   "method": "majority x3.833; 40 fringe px cleared"
+  },
+  "footbridge": {
+   "at": [
+    8,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    2
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 3,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "floor",
+   "method": "majority x3.833; 31 fringe px cleared"
+  },
+  "gear_heap": {
+   "at": [
+    10,
+    0
+   ],
+   "source": "render",
+   "cells": [
+    1,
+    1
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 9,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "lying",
+   "method": "majority x3.833; 7 fringe px cleared"
+  },
+  "workbench": {
+   "at": [
+    0,
+    2
+   ],
+   "source": "render",
+   "cells": [
+    2,
+    1
+   ],
+   "sheet": "cld-waterfall-props",
+   "box": 8,
+   "sha256": "f55146dd560fea66cfbc604a418cd77f7b5c518976e06ae006af8bff3168f989",
+   "kind": "lying",
+   "method": "majority x3.833; 7 fringe px cleared"
+  }
+ },
+ "note": "the Waterfall Cave's prop pack (classic pass D): 10 pieces, every one from the user's ChatGPT renders (self-approved, CS-L294)"
+}
