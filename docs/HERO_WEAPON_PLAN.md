@@ -140,10 +140,12 @@ toward the enemies), `z`, and the hand (`n` or `f`). Further rules:
   shows, `z: back`, with no fist.
 - **Kneel.** The kneel key keeps its grip.
 - **No grip.** Keys with no grip (hurt, cast with open hands, evade) show no weapon. The layout sheet says so per key.
+  Superseded 2026-12-13 by D-HW40: a carried weapon never disappears and is not hidden while a hand is free to hold it; a staff is never hidden.
 
 **z comes from the layout guide, not from measurement.** The guide of each job marks every cell's grip as
 `front`, `back`, `two_hand`, `drop`, `guided` or `none`, drawn from the old sheet's pose and the profile's intent; the
 importer records it.
+Superseded 2026-12-13 by D-HW40: the layer is derived from the hand that holds the weapon (left-most hand behind the body, right-most in front), with per-frame exceptions; the guide's `front` / `back` no longer decides it.
 
 **The marker.** Each job asks ChatGPT to draw a short **rod at each gripping fist**: pure cyan `#00FFFF` on the
 pommel side and pure yellow `#FFFF00` on the blade side, each half about 4 px long and 2-3 px thick, **only where it
@@ -184,6 +186,7 @@ grip region (must be ignored); the fill cap.
 - **Shapes (21).** knife, dagger, short sword, long sword, curved sword (sabre / scimitar / falchion), rapier, great
   sword, katana, axe, great axe, hammer, staff, rod, nunchaku, claw, plus 6 uniques: Excalibur, Masamune, Defender,
   Sun Blade, Thor Hammer, Light Axe.
+  Superseded 2026-12-13 by D-HW40 (wording only): heal_staff, mage_staff and wizard_staff are full-length staffs, not rods; `rod` stays as the art shape id they are cut from (D-HW35).
 - **How they're drawn.** On ChatGPT sheets at the hero's native scale, facing left, horizontal, on magenta, with the
   same cyan / yellow marker at the hilt (it gives the grip point and the blade direction).
 - **Nunchaku.** It has 5 drawn frames, each with its own grip point, not rotated: `rest` (folded, for every
@@ -515,6 +518,7 @@ grip by nearest source px.
   hand (A's angle plus the forearm's turn), never toward key B's angle.
 - **D-HW22 (stowed).** `item` shows no weapon (its gripping hand holds the potion; FF1 shows none on Item either).
   A grip override may set `z` (warrior `thrust_draw`: `z: back`, the blade behind the body, the user's note).
+  Superseded 2026-12-13 by D-HW40: a weapon is not hidden while a hand is free to hold it, so `item` keeps its weapon where a hand is free.
 - **D-HW23 (the weapon lint).** `gen/hero_weapon_lint.py` checks every atlas frame with a probe weapon (long sword,
   the cat claw for punch keys): W1 the grip on the drawn fist (error), W2 a hand found (warn), W3 the blade on its
   hand line within TILT + 6 deg (error), W4 a front blade over the body (warn), W5 the gripping elbow changing sides
@@ -534,6 +538,7 @@ grip by nearest source px.
   faces left), else a warn, the keys drawn with the sword arm back by design skipped (`SIDE_EXEMPT`). The P1
   composite review found the warrior's READY, CAST, CHANT_B, VICTORY and THRUST_DRAW and the knight's VICTORY in the
   back hand; the side check flags exactly those. The elbow heuristic it replaces missed them.
+  Superseded 2026-12-13 by D-HW40: the warrior's and knight's weapon hand is the left-most hand in the image, and that hand is behind the body; "front-most" here means left-most on screen, not in front of the body.
 - **Redraws.** Fix jobs `hw-warrior-fix3` (READY, CAST, CHANT_B, VICTORY, THRUST_DRAW in the front hand;
   HEAVY_FOLLOW posture), `hw-knight-fix2` (VICTORY in the front hand), after `hw-warrior-fix2` (HEAVY_RAISE posture, THRUST_DRAW twist, PUNCH_JAB hand) and
   `hw-knight-fix1` (PUNCH_JAB hand).
@@ -570,6 +575,7 @@ grip by nearest source px.
   measures each frame with its sequence's weapon (`probe_for`: the heavy keys with the hammer), so the bigger hammers
   are floor-checked; three low heavy keys were lifted (warrior HEAVY_FOLLOW 345, knight HEAVY_STRIKE 340 and
   HEAVY_FOLLOW 5 deg).
+  Superseded 2026-12-13 by D-HW40 (ruling (1) only; (2) sizes stands): the layer is derived from the holding hand (left-most behind, right-most in front), not from the brief's `back` keys; a weapon may cross the face and is never turned clear of it at the cost of its hand or grip.
 - **D-HW31 (P2 import, 2026-12-11).** The ten P2 classes' jobs are profile-driven (`build_hero_jobs.class_jobs`: a1, a2
   and b-jobs of the class's drawn profile keys, 9 per job; ninja and the red mages get b1 + b2), each prompt carries
   READY's hex colours (the COLOURS line). The two-hand marker line now says "one fist behind the other along the
@@ -844,6 +850,7 @@ grip by nearest source px.
   angle. The review twin is `gen/hero_hw_hold.py` (same maths), drawn by `gen/hero_hw_poses.py` (one PNG per class,
   every key; `--before-after`). Previews `hw_staff_idle`, `_2`, `_3` (add `&weapon=staff` for the thief). Tests
   `tests/scenes/battle/weapon/idleHold.test.ts`.
+  Superseded 2026-12-13 by D-HW40 (the short-staves fallback only): heal_staff, mage_staff and wizard_staff are full-length staffs (D-HW35) and plant like every staff at rest.
 
 - **D-HW35 (P2, the short staves are full-length staffs, the kneel hold, the thief's front fist; user ruling 2026-12-12 on the
   option sheets of 2026-12-13: "proceed with 1-C ... and 2.c (except the thief, the staff needs to be in his front
@@ -913,10 +920,13 @@ grip by nearest source px.
   - S5. Motion: the staff rotates about the hand. Its head (the implement end) must travel a continuous arc through an animation: between consecutive frames of one animation (bridge frames included) the head end must not jump by more than 90 degrees unless the drawn hand itself turns. In particular fix the master's attack between `slash_strike` and `slash_b2`, where the staff's end flips. Check every class's staff animations for such flips and fix them (bridge rows, grip angle, or the ground rule's turn direction).
   - S6. Ground: neither end may sit more than 4 px below the ground line on a non-drop frame. With the midpoint grip this should rarely trigger. When the ground rule does turn a staff, it must turn the way that keeps S5 (not flip the head to the other side).
   - S7. Face and body: the shaft must not cover the eyes / face. It may pass in front of the torso or legs when its hand is drawn in front, and behind them when the hand is behind.
+    See the weapon hand rules (the new entry) for layering: the pole goes behind the body when its hand is behind.
+    Superseded 2026-12-13 by D-HW40: the face clause is dropped; a staff may cross the face (lowest priority), and the layer follows the hand by screen side.
   - S8. Victory and other raised poses: held at the midpoint like any non-rest frame, unless the pose clearly plants it; do not invent new holds.
   - S9. The hand stays at one place on the staff. Within one animation (its key frames and in-between frames) the grip point along the pole is constant: the midpoint (fraction 0.5), for every class. No per-frame fraction. A per-CLASS fraction other than 0.5 is allowed only between 0.4 and 0.6 and only with a stated visual reason.
   - S10. The head stays the head. The staff is never turned end for end between frames: no `flip`. The implement head's end of the pole follows one continuous arc through each animation (S5: no jump over 90 degrees between consecutive frames unless the drawn hand turns).
   - S11. Face crossings and angle jumps are solved by the staff's ANGLE on that frame, never by sliding or flipping: a staff through a closed fist reads as held at almost any angle across the forearm, so give staffs their own per-frame angle (a staff-only angle table in data, per class and frame key, bridges interpolated or given their own value), chosen so the animation reads as a quarterstaff being rotated about the hand: wind-up with the pole diagonal or level across the body and clear of the face, strike with the leading end swung forward and down toward the enemy (screen-left), follow-through continuing the same rotation; cast / chant / hurt / walk / evade / item with the pole diagonal across the body; victory with the pole raised level or diagonal above the head, gripped at the middle, clear of the face. If no angle keeps a pose's staff off the face while still passing through the fist, leave the best angle, and list the pose in needs_art.md.
+    Superseded 2026-12-13 by D-HW40 (the face part only): a staff may cross the face; the angle is not chosen to clear the face, and a face crossing is no reason for needs_art.md. The angle rule for continuous rotation stands.
 
   Implementation (runtime rule and data; no hero or weapon pixel, no recorded grip or bridge row changed):
   - **Midpoint grip** (`src/scenes/battle/weapon/midGrip.ts`, twin `assets-src/gen/hero_hw_mid.py`, data
@@ -958,6 +968,204 @@ grip by nearest source px.
     kneel 270, slash_follow 225) sat almost square to the hand's line, so the solver took the line's back end; the
     rows name the forward end of the same line (monk cast prior 40, master cast / kneel prior 45, black wizard
     slash_follow prior 15, white wizard slash_follow lock angle 203 -> 23).
+
+- **D-HW38 (P2, Weapon hand rules (user ruling 2026-12-13), batch hw-weapons-v3).** A standing rule for every hero
+  sheet and every weapon kind:
+  - H1. On every frame each of the hero's two hands is drawn either in front of the body or behind it.
+  - H2. The weapon is drawn on the layer of the hand that holds it: in front of the body when that hand is in front, behind the body when that hand is behind. A weapon partly hidden by the body because its hand is behind is correct.
+  - H3. Within one animation the weapon is pinned to ONE hand (the lead hand or the rear hand) on every frame, keys and in-betweens. It may change hands between animations (for example idle to cast).
+  - H4. On every frame the weapon sits in that hand's fist.
+  - H5. A weapon is not hidden while a hand is free to hold it. A staff is never hidden.
+  - H6. The rules apply to every weapon kind and matter most for the long ones (staffs, hammers, axes, great swords).
+
+  Known applications named by the user: walk frames, all classes: the holding hand is behind the body, so the staff
+  goes behind; the warrior's staff must not change hands between walk_a and walk_b. Cast, warrior and knight: the
+  holding hand is behind the body. Cast, ninja and all mages / wizards: the staff stays in the rear hand for the whole
+  cast (today it starts in the front hand on cast_gather).
+  Superseded 2026-12-13 by D-HW40: which hand is behind is read per frame by screen side (left-most behind, right-most in front, with per-frame exceptions); the walk's weapon is on its own hand's layer, not behind for every class.
+
+  Data model (the plan, to be implemented by a later step): every grip row records `hand: lead | rear` (which hand
+  holds the weapon) beside its existing `z: front | back` (that hand's layer); a data test asserts one `hand` per
+  animation and that the weapon's layer equals `z`.
+  Superseded 2026-12-13 by D-HW40: the layer is derived from the holding hand's screen side; a frame names its own `z` only as a per-frame exception.
+
+  The user's words (2026-12-13):
+
+  > "for each character position, each hand is either 'in front' or 'behind' the body. That should dictate whether
+  > the weapon is drawn in front or behind the person. When placing a hand, we should 'pin' the weapon to a specific
+  > hand throughout the animation and logically treat the weapon there throughout the animation (it may swap between
+  > animations, i.e. going from 'idle' to 'cast' and swapping hands is fine). This rule can apply to all weapon types,
+  > but is most important for the larger ones (hammers, staffs, battle axes, etc). With that in mind, the 'hand' that
+  > is holding the staff in several animations for characters should be 'behind' the body, but the staff is drawn in
+  > front. This applies to the walk animations for all classes, with the staff swapping hands for the warrior (his
+  > rear hand is behind his body on the second walk frame). This also applies to the cast animation for the warrior
+  > and knight, with the mages and wizards all being marginally close but acceptable. However the staff does move from
+  > right (front) hand, to the left (rear) hand for the ninja and all the mage / wizard combinations. In each case the
+  > staff should stay in the rear hand consistently throughout the cast animation. Let's find a way to make this a
+  > standing rule."
+  >
+  > "for the staff, the weapon never disappears in any of the review frames I'm seeing, so I think hiding it at all
+  > would be awkward."
+  >
+  > On the staff half hidden on defend / offhand: "accept - in fact that is expected, as in those cases the hand
+  > holding the staff is 'behind' the body, and therefore the weapon should be drawn behind as well."
+
+  - H7 (user, 2026-12-13): "in some frames the hero's 'rear' hand is behind their body, so the sprite is shown with only 1 hand. That is acceptable and, in those cases, the 'hidden' hand is the one not visible. This may be the hand that holds the weapon, as in the warrior's 'walk' pose, and the position of the hand must be inferred." So: a hand may be fully hidden behind the body; if it is the weapon hand, the weapon stays pinned to it, its grip point is inferred from the shoulder and arm, the grip record is marked inferred, and the weapon is drawn behind the body.
+
+  Implementation (batch hw-weapons-v3; runtime rule and data, no hero or weapon pixel redrawn). The layer and the
+  holding hand can differ for the same frame between animations (READY in idle and in the walk), so the hand rules
+  are stored per (class, animation, frame):
+  - **Data.** `weapon-motion.yaml` `weaponHands` (validated by `src/core/schemaValidationWeaponHands.ts`, called from
+    the motion validator; types `src/types/weaponHands.ts`): `animations` (each animation's hero frames: idle,
+    attack_<profile>, attack_core, cast (cast_gather, cast_rise, cast, cast_release; the READY before it is the idle
+    frame), kneel, walk (walk_a, ready, walk_b), run, hurt, down, victory and each single-pose ATB frame);
+    `classes.<cls>.<animation>`: `weaponHand: lead | rear` (not `hand`, which the grip records use), `layer: front |
+    back` (that hand's layer on every frame) and `frames.<frame>` overrides `{at, angle, z, inferred}` only where the
+    animation needs another grip than the frame's recorded one; `hiddenStaff` (none needed: no staff-capable class
+    hides its staff on any frame). The recorded grip (gen/hero_hw.yaml -> approved battle.json -> atlas) stays the
+    frame's default and was corrected there where a frame belongs to one animation (`z: back` on the walk keys and
+    the warrior's and knight's cast, `at` on drawn fists; batches `hw-weapons-v3-<cls>`, pinned). Overrides carry
+    what the recipe cannot: shared frames (READY in the walk), in-between frames (`cast_gather`), stowed frames
+    (`item`, H5), hidden hands (H7, `inferred: true`, always back), rows pinned by an earlier batch, and points whose
+    recipe move would refill marker holes at the other fist (a body px change the manifest refuses).
+    Superseded 2026-12-13 by D-HW40: the animation-level `layer` key is retired; the layer is derived from `weaponHand` (lead / left-most: back, rear / right-most: front) with per-frame `z` exceptions. The `z: back` set here on the walk keys and on the warrior's and knight's cast, and the walk pinned to their shield-side hand, are replaced: their walk is in the left-most (sword) hand.
+  - **Runtime.** `src/scenes/battle/weapon/weaponHands.ts` (`animationOf`, `handGrip`): `HeroWeaponView.show(name,
+    stone, anim?)` resolves the frame's grip inside the animation: the caller's animation when it shows the frame,
+    else the one animation that names the frame (every battle frame but READY), else the recorded grip (READY in
+    battle, single poses, the class preview). The preview loop passes `attack_<keys>` (`PartySpriteView.animOverride`).
+    A moved or inferred point draws no fist patch (the atlas holds the recorded hand's patch only). `midGrip` angles
+    take `<frame>@<animation>` keys (`ready@walk`). Python twins: `gen/hero_hw_hands.py`, `hero_hw_hold.hold_for` /
+    `hero_hw_mid.mid_for` / `HoldAtlas` per animation; tests `tests/scenes/battle/weapon/weaponHands.test.ts` (one hand
+    per animation, every frame on its hand's layer, inferred grips behind with no patch, no staff hidden, the
+    validator) and `tests/data/hwGroundParity.test.ts` (the twins per animation).
+  - **Orchestrator rulings applied.** (1) The walk ruling covers walk_a, walk_b and READY inside the walk: the weapon
+    behind the body, in one hand. (2) The planted staff hold applies to the idle animation's ready / idle_b and the
+    kneel frames only (`idleHold.holds[].animations`); READY inside the walk follows the walk's hold (midpoint, walk
+    angle, behind the body). (3) The monk's and master's cast stays on the lead hand. (4) Run frames: only high /
+    medium labels changed. (5) Punch rows fixed only for the classes whose claws play the punch (knight, ninja, black
+    wizard, red wizard). (6) `slash_wind` moved to the animation's hand only where the staff's own angle keeps it clear
+    of the face (ninja); elsewhere left.
+    Superseded 2026-12-13 by D-HW40: ruling (1)'s "behind the body" now follows the walk's hand by screen side; ruling (6) is replaced by the rule priority (the face is lowest, so `slash_wind` stays in the attack's hand whatever the face).
+  - **Art fix fix4-walk (2026-12-13).** Black mage and black wizard `walk_a`: the lead hand (drawn as the back of the
+    hand, the black mage's with a painted stick end) redrawn as a closed fist by the user-approved ChatGPT jobs
+    `hw-<cls>-fix4-walk` (render `fix4-walk` in gen/hero_hw.yaml, grip kind `back`). The locks keep their points
+    (black mage (19, 54) 315 deg, black wizard (19.5, 54) 310 deg, z back), checked on the new fists' centres, and are
+    re-stamped (`placed` [14, 6]); `weaponHands` needed no override change. Frame manifest batches
+    `hw-weapons-v3-<cls>-fix4-walk`: `walk_a` only (regripped with a `body` reason), no derived frame changed.
+  - **H8 (user, 2026-12-13): layer by screen side** (batch hw-weapons-v4). The user's words: "I can't tell if the
+    sword is supposed to be 'holstered' or it's supposed to be held in the hand for the warrior and knight during the
+    walk frames. If it's holstered, it's fine - the sword reads as if it is on the rear hip of the character in the
+    walk phases. If it's intended to be in the hand, then it's wrong - the sword is pinned to the hand that is
+    'forward' but the sword is drawn 'behind' the hero. In general for the heroes, the 'front' or left-most hand in
+    the image is the hand behind the hero's body, and the 'rear' or right-most hand in the image is the hand 'in
+    front' of the body due to how the sprites are drawn (3/4 front view). There are exceptions (the 'monk' and
+    'master' pivot their entire body at times or hold both hands at front, as on the 'ready' and 'cast_gather'
+    steps)." So: the heroes face screen-left in a 3/4 front view; the lead hand (screen-left, the far side) is behind
+    the body and the rear hand (screen-right, the near side) in front of it. The layer is derived from the
+    animation's `weaponHand` (lead: back, rear: front; `weaponHands.ts` `layerOfHand`); a frame that differs names
+    its own `z` with its `why` (the body pivots, both hands in front, a hand drawn across the front of the torso);
+    the animation-level `layer` is retired and refused by the validator.
+  - **H9: a weapon never disappears.** The user's words: "regarding disappearing weapons - this is entirely because
+    the agent has misunderstood what hand is in front vs. behind. In both of those situations the knife should be
+    shown in front of the torso based on the hand holding the knife. A weapon should never truly 'disappear' -
+    especially if both hands are visible." On every frame that carries a weapon a clearly visible part of it shows;
+    a weapon fully or almost fully hidden behind the body means the hand or the layer is wrong. Checked by
+    `hero_weapon_lint.py` V1 (`gen/hero_weapon_visible.py`: every class, every weapon art shape, every animation
+    frame, through the review twins; an error under 25 % and under 12 px visible outside the body; planted holds,
+    drop and stowed frames exempt; a staff on defend / offhand may be half hidden but not fully, 10 %).
+  - **Rule priority (user, 2026-12-13; highest first).** (1) Handling for the weapon kind. (2) One hand through the
+    animation. (3) In that hand's fist. (4) The layer follows the hand (H8). (5) Never disappears (H9). (6)
+    Continuous motion, including from the opening READY into the animation (the hand may change there; if it does,
+    the weapon simply appears in the other hand at that animation's angle; if it does not, no jump over 45 degrees,
+    no flip). (7) Ground. (8) Face: the lowest; a weapon may cross the face, and a higher rule is never traded for
+    it. The user's words: "It is much more important for the weapon to stay in the same hand vs. the cover the face
+    rule. I actually think the 'no weapons cover the face' rule is the lowest priority rule at all." Applied: the
+    white mage's, white wizard's, black mage's and monk's `slash_wind` in the attack's (lead) hand.
+  - **Correction.** The first application of H2 (hw-weapons-v3) drew right-hand (rear) weapons behind the body: the
+    thief's walk knife, the warrior's and knight's `item`, `chant_b` and walk sword (pinned to the shield-side hand),
+    the red wizard's `defend`, which hid short weapons; and it took most lead-hand animations as in front. Corrected
+    by H8 in hw-weapons-v4: the warrior's and knight's walk is in the lead (sword) hand on every walk frame, behind
+    the body (the fist is drawn on all three frames, none inferred); their cast continues READY's forward blade
+    (22.5, 11.25, 348.75, 348.75, 348.75) instead of swinging it 180 degrees down-back.
+- **D-HW39 (P2, Hammer carry (user ruling 2026-12-13), batch hw-weapons-v4).** The user's words: "the 'hammer' is held
+  awkwardly on the walk and idle frames - due to how weight distribution works a wielder holding a big hammer in one
+  hand would hold near the head, with most of the shaft disappearing behind the body. This would apply to all walk
+  frames." Rule: on the idle frames (READY, idle_b) and every walk frame, a hammer-family weapon held in one hand is
+  gripped near the head (the fist 0.8 of the way from the foot of the haft to the head), the haft trailing back from
+  the hand and, where the body is in the way, behind it (the lead hand's layer, H8). Data `weapon-motion.yaml`
+  `carryGrip` (`families: [hammer]`, `animations: [idle, walk]`, `fraction`, per class and frame `angles`, chosen by
+  viewing: 22.5 for the warrior, knight, ninja, white mage and white wizard); runtime
+  `src/scenes/battle/weapon/carryGrip.ts` (the midpoint grip's slide at the carry fraction), twin
+  `gen/hero_hw_mid.py` `carry_for`; test `tests/scenes/battle/weapon/carryGrip.test.ts`. Attack, cast and every
+  other frame keep the normal haft grip. Axes are not carried this way (the user named hammers).
+- **D-HW40 (P2, Weapon placement rules: the current set (consolidated 2026-12-13)).** This is the one current rule
+  set for where a hero's weapon goes, from the user's rulings up to 2026-12-13. Where an earlier entry or ruling
+  differs, this entry wins. Each rule names the entry it comes from in brackets. Earlier text that this entry changes
+  carries a `Superseded 2026-12-13 by D-HW40` line; nothing was deleted.
+  - **Priority, highest first.** (1) Handling for the weapon kind. (2) One hand through an animation. (3) In that
+    hand's fist. (4) The layer follows the hand. (5) A weapon never disappears. (6) Continuous motion. (7) Ground.
+    (8) Face, the lowest. A higher rule is never traded for a lower one. [D-HW38 rule priority]
+  - **Handling.**
+    - Blades (sword, katana, rapier, knife, great sword) are gripped at the hilt, the blade pointing away from the
+      hand. [D-HW20; SOP rubric v4 R1]
+    - Axes are gripped on the lower haft, the head away from the hand. [SOP rubric v4 R1]
+    - Hammers are gripped on the lower haft when attacking. On idle and on every walk frame they are carried gripped
+      just below the head, the haft trailing back; where the body is in the way the haft disappears behind it.
+      [D-HW39]
+    - Staffs are all six staff-family items (staff, power_staff, iron_staff, heal_staff, mage_staff, wizard_staff).
+      Each is a full-length pole topped by an implement. They are never called rods. [D-HW35 Staves; D-HW37 S1]
+    - At rest (idle, kneel) a staff stands upright, parallel to the body, its foot planted on the ground. [D-HW34;
+      D-HW35 Hold; D-HW37 S2]
+    - In every other frame a staff is gripped at its midpoint. The hand stays at one place on the pole. The staff is
+      never turned end for end. It rotates about the hand and is never swung from the base. [D-HW37 S3, S5, S9, S10]
+    - Staffs may use the one-handed slash animation. [user acceptance, SOP rubric v4 accepted list]
+    - Nunchaku: the handle is in the fist. Claws: on the fist. [D-HW31; SOP rubric v4 R1]
+    - Sizes: swords at the default size; hammers and axes at 1.5x. [D-HW30 (2)]
+  - **Hands.**
+    - On every frame each hand is either in front of the body or behind it. [D-HW38 H1]
+    - The sprites are a 3/4 front view of a hero facing screen-left. In general the left-most hand in the image is
+      the hand BEHIND the body, and the right-most hand is the hand IN FRONT of the body (the data calls them the
+      `lead` and the `rear` hand). [D-HW38 H8]
+    - Exceptions are per frame. The monk and the master pivot the whole body at times or hold both hands in front
+      (for example `ready`, `cast_gather`). A hand plainly drawn across the front of the torso is in front. [D-HW38 H8]
+    - Sword-and-shield classes (warrior, knight) hold the shield on the right-most arm and the weapon in the
+      left-most hand. [D-HW38 Correction; D-HW26]
+    - The weapon is drawn on the layer of the hand that holds it. [D-HW38 H2, H8]
+    - Within one animation the weapon is pinned to one hand on every frame. It may change hands between animations
+      (idle to cast). [D-HW38 H3]
+    - A hand may be fully hidden behind the body and still be the weapon hand. Its position is inferred, and the
+      weapon emerges from behind the body. [D-HW38 H7]
+    - The weapon sits in that hand's fist. [D-HW38 H4]
+  - **Never disappears.**
+    - A carried weapon always shows a clearly visible part. A weapon that vanishes means the hand or the layer was
+      misread. [D-HW38 H9]
+    - A weapon is not hidden while a hand is free to hold it. A staff is never hidden. [D-HW38 H5]
+    - A staff half hidden behind the body on `defend` / `offhand` is expected: its hand is behind. [D-HW38, the
+      user's words on defend / offhand]
+  - **Motion.**
+    - Between consecutive frames of an animation the weapon does not jump more than 90 degrees unless the hand
+      itself turns. [D-HW37 S5, S10]
+    - From the opening `ready` frame into an animation the hand may change. With the same hand the weapon must not
+      flip: the warrior's and knight's cast keeps the blade's direction from `ready`. [D-HW38 rule priority (6);
+      D-HW38 Correction]
+    - With the same hand, the step from the opening `ready` frame into an animation is at most 45 degrees [D-HW38
+      rule priority 6].
+    - Accepted: the change between a planted rest hold and the next frame [D-HW37 implementation, S5]; the black
+      mage's and black wizard's walk rotation with knife, katana or claw [SOP rubric v4 accepted list].
+  - **Ground.**
+    - On a non-drop frame no part of the weapon sits more than 4 native px under the ground line. A tip or head
+      resting on the ground is correct. [D-HW37 S6; D-HW36 ground rule]
+    - Kneeling: staffs are planted upright for every class. Axes and hammers are planted upright for the knight
+      only. Blades rest with the tip on the ground in front. [D-HW35 Hold; D-HW36 Holds and revert after pass 2]
+  - **Face (lowest priority).** A weapon may cross the face. The face is never a reason to move a weapon to another
+    hand or off its grip. This replaces the earlier ruling "a blade over the face is turned clear". [D-HW38 rule
+    priority (8)]
+  - **How to read a hand (lesson recorded 2026-12-13).** Follow each arm from its shoulder. Do not assume the only
+    visible hand is the weapon hand. Do not decide the layer from whether the fist happens to overlap the torso on
+    that frame. The first application of the hand rules drew right-hand weapons behind the body and made short
+    weapons vanish. [D-HW38 Correction, H9]
+  - **Review format.** The standing rule in AGENTS.md "Sprite review files" and the SOP
+    `docs/sop/hw-weapon-pose-review.sop.md`. [AGENTS.md; D-HW36]
 
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:

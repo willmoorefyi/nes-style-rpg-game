@@ -9,6 +9,8 @@ export const ANGLE_STEP = 360 / WEAPON_ANGLES;
 export interface Grip {
   x: number; y: number; angle: number; a?: number; z: 'front' | 'back'; hand?: 'n' | 'f';
   twoHand?: boolean; second?: [number, number]; guided?: boolean; drop?: boolean;
+  /** D-HW38 H7: the weapon hand is hidden behind the body and this point was inferred (always `back`, no fist patch). */
+  inferred?: boolean;
 }
 
 /** [x, y, w, h, gx, gy]: a weapon frame's rect on its page and the hand's point inside it (native px). */

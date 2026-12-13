@@ -74,6 +74,8 @@ class HeroMotionPreview {
       if (!at) return;
       view.weaponOverride.set(i, at.item.weapon);
       view.frameOverride.set(i, at.step.frame);
+      // D-HW38: the attack's frames play in its animation (weapon-motion.yaml weaponHands.animations)
+      view.animOverride.set(i, `attack_${drawnOf(at.item.profile)}`);
     });
   }
 

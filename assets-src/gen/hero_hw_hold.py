@@ -34,11 +34,15 @@ def load_rule() -> dict | None:
     return yaml.safe_load((DATA / "weapon-motion.yaml").read_text()).get("groundRule")
 
 
-def hold_for(hold: dict, families: dict[str, str], cls: str, name: str, wid: str | None) -> dict | None:
-    """The class's hold ({angle, dx, minHead, fist?, z?}) when weapon `wid` is held upright on frame `name`, else None."""
+def hold_for(hold: dict, families: dict[str, str], cls: str, name: str, wid: str | None,
+             anim: str | None = None) -> dict | None:
+    """The class's hold ({angle, dx, minHead, fist?, z?}) when weapon `wid` is held upright on frame `name`, else None.
+    D-HW38 ruling 2: `anim` (the frame's animation, hero_hw_hands.anim_of; None: unknown); a hold naming its
+    `animations` holds only in those (idleHoldFor)."""
     fam = families.get(wid) if wid else None
     hs = next((s for s in hold["holds"] if fam in s["families"] and name in s["frames"]
-               and ("forClasses" not in s or cls in s["forClasses"])), None) if fam else None
+               and ("forClasses" not in s or cls in s["forClasses"])
+               and (anim is None or "animations" not in s or anim in s["animations"])), None) if fam else None
     if hs is None:
         return None
     c = (hold.get("classes") or {}).get(cls) or {}

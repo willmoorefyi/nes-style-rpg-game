@@ -31,13 +31,16 @@ def load() -> dict | None:
     return yaml.safe_load((DATA / "weapon-motion.yaml").read_text()).get("midGrip")
 
 
-def mid_for(m: dict | None, cls: str, name: str, family: str | None) -> dict | None:
+def mid_for(m: dict | None, cls: str, name: str, family: str | None, anim: str | None = None) -> dict | None:
     """{fraction, angle} of class `cls` on frame `name` with a weapon of `family`, or None (midGripFor). S9: the
-    class's fraction on every frame; S11: the frame's staff angle (degrees) or None (the recorded grip's)."""
+    class's fraction on every frame; S11: the frame's staff angle (degrees) or None (the recorded grip's). D-HW38: an
+    angle keyed `<frame>@<anim>` wins inside that animation."""
     if not m or not family or family not in m["families"]:
         return None
     c = (m.get("classes") or {}).get(cls) or {}
-    return {"fraction": c.get("fraction", m["fraction"]), "angle": (c.get("angles") or {}).get(name)}
+    angles = c.get("angles") or {}
+    angle = angles.get(f"{name}@{anim}") if anim is not None else None
+    return {"fraction": c.get("fraction", m["fraction"]), "angle": angle if angle is not None else angles.get(name)}
 
 
 def mid_frames(frames: list, fraction: float) -> list:
@@ -64,3 +67,18 @@ def mid_grip(g: dict, pose: dict) -> dict:
         if t > 0:
             out["x"], out["y"] = g["second"][0], g["second"][1]
     return out
+
+
+def load_carry() -> dict | None:
+    """weapon-motion.yaml `carryGrip` (D-HW39, the hammer carry), or None."""
+    return yaml.safe_load((DATA / "weapon-motion.yaml").read_text()).get("carryGrip")
+
+
+def carry_for(c: dict | None, cls: str, name: str, family: str | None, anim: str | None) -> dict | None:
+    """carryGripFor: {fraction, angle} of the carry grip (the hand near the head) of class `cls` on frame `name` inside
+    animation `anim` with a weapon of `family`, or None. An angle keyed `<frame>@<anim>` wins over the frame's own."""
+    if not c or not family or anim is None or family not in c["families"] or anim not in c["animations"]:
+        return None
+    angles = (((c.get("classes") or {}).get(cls) or {}).get("angles")) or {}
+    angle = angles.get(f"{name}@{anim}")
+    return {"fraction": c["fraction"], "angle": angle if angle is not None else angles.get(name)}

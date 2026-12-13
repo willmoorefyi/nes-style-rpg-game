@@ -24,7 +24,31 @@ PINS = {"D": "5830921c6b5074f6d4a3089b7da1e0d6227d28be84b9b1e16c8242551a73b858",
         # hw-weapons-v2-black_wizard: the fix round's black_wizard grip rows, R3 / R7 (docs/HERO_WEAPON_PLAN.md D-HW37)
         "hw-weapons-v2-black_wizard": "f8d8719bd4ab4c2c1d648851bf5518f4c6ecafefda37313031e3640b8cec4f55",
         # hw-weapons-v2-red_wizard: the fix round's red_wizard grip rows, R7 (docs/HERO_WEAPON_PLAN.md D-HW37)
-        "hw-weapons-v2-red_wizard": "af4252d9c747207de2ac31583028f657b85c5e753811f77af8d04ef2504dd58a"}
+        "hw-weapons-v2-red_wizard": "af4252d9c747207de2ac31583028f657b85c5e753811f77af8d04ef2504dd58a",
+        # hw-weapons-v3-warrior: the weapon hand rules' warrior grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-warrior": "ff74f8ca0cd0a24a33faa1436b8dd260553d9bc80804250341b4fb8eaf55aec1",
+        # hw-weapons-v3-knight: the weapon hand rules' knight grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-knight": "823bd74c660a4e3ce0ecd559101475722634c401ffe4619b5e6bde81e5171c35",
+        # hw-weapons-v3-thief: the weapon hand rules' thief grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-thief": "b94b866e6e50f42627e16ec6330e7e6cab401bde190bfe053aed55b225ab36dd",
+        # hw-weapons-v3-ninja: the weapon hand rules' ninja grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-ninja": "fe0636a7adbdf051e0ef8e628eeefd48c40870fed52edc938d9c67de795ff24b",
+        # hw-weapons-v3-monk: the weapon hand rules' monk grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-monk": "35e52607c7c4a87e398413d2de0c0be63a60ed08a5775a184865f803f56ea869",
+        # hw-weapons-v3-master: the weapon hand rules' master grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-master": "3056919e5d2f9b339a68080de3860409bf147da99509656210fc061b60a0a43d",
+        # hw-weapons-v3-white_mage: the weapon hand rules' white_mage grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-white_mage": "e26afa9ec3872d3eda55817222310060e3e68d30637e2cc9392eb2665639b547",
+        # hw-weapons-v3-white_wizard: the weapon hand rules' white_wizard grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-white_wizard": "4a19983e642e5a946149b6242359a209423ce7be7c0df4af3d173f4305b7e818",
+        # hw-weapons-v3-black_mage: the weapon hand rules' black_mage grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-black_mage": "4bbaea636469d346f55bca341af144666c32222f018d493865ba3bd90a5db1f1",
+        # hw-weapons-v3-black_wizard: the weapon hand rules' black_wizard grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-black_wizard": "3b0e1b9f920af710d5fdbf4e05a621e1a4916e1dc74db3e765adb3236025817e",
+        # hw-weapons-v3-red_mage: the weapon hand rules' red_mage grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-red_mage": "8f39af5d0b29944070e27d182e21f413cb93b430f6d68299cd0b1871b94d58f6",
+        # hw-weapons-v3-red_wizard: the weapon hand rules' red_wizard grip rows (docs/HERO_WEAPON_PLAN.md D-HW38)
+        "hw-weapons-v3-red_wizard": "f956d18027115913836f4ce80ec258febfece4d3f6813c8b979f4ad5c51eb399"}
 
 
 def digest(man: dict, bid: str) -> str | None:

@@ -1184,6 +1184,511 @@
    },
    "recipe": "hero_hw.yaml",
    "rows": {"red_wizard": {"cast": {"angle": 0.0, "at": [56, 52], "lock": true, "z": "front"}}}
+  },
+  {
+   "changed": {
+    "warrior": {
+     "cast": {"post": "52365302.711da1fc.fdb5620e", "pre": "52365302.936f3053.56465e3d", "why": "regripped"},
+     "cast_gather": {"post": "0930b300.711da1fc.c5343380", "pre": "0930b300.0de599e0.92666a73", "why": "regripped"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "f8d5cf2b.711da1fc.fdb5620e",
+      "pre": "f8d5cf2b.6bbe6326.56465e3d",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "f8d5cf2b.711da1fc.fdb5620e",
+      "pre": "f8d5cf2b.6bbe6326.56465e3d",
+      "why": "derived"
+     },
+     "hurt": {"post": "9a294f33.0771a00a.bd68ab97", "pre": "9a294f33.135060e2.203510ae", "why": "regripped"},
+     "victory_b": {"post": "99cec851.5ec9eec4.886c7543", "pre": "99cec851.9b1d2ea0.7ae63c8b", "why": "regripped"},
+     "walk_a": {"post": "e9610d6e.711da1fc.d3b12196", "pre": "e9610d6e.322e61ce.660154fc", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. warrior: walk_a z back, cast and cast_gather z back (the weapon hand behind the body), hurt and victory_b grips on the drawn fist. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-warrior",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-warrior key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-warrior changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "warrior": {
+     "cast": {"angle": 305, "at": [23.4, 49.1], "lock": true, "z": "back"},
+     "cast_gather": {"z": "back"},
+     "hurt": {"angle": 50, "at": [12.5, 42.5], "lock": true},
+     "victory_b": {"at": [25.5, 33.5], "prior": 50},
+     "walk_a": {"z": "back"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "knight": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "8ce3b69c.18d80c95.b54e758c",
+      "pre": "8ce3b69c.99627175.92d5c3fb",
+      "why": "derived"
+     },
+     "cast": {"post": "79908c81.711da1fc.a240ae76", "pre": "79908c81.6ca57a98.a756dfe3", "why": "regripped"},
+     "cast_gather": {"post": "f45a7711.711da1fc.2366ad25", "pre": "f45a7711.787e42e0.7bf85d5c", "why": "regripped"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "9b5272ce.711da1fc.518d6bf9",
+      "pre": "9b5272ce.63f940fa.f01379d4",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "9b5272ce.711da1fc.518d6bf9",
+      "pre": "9b5272ce.63f940fa.f01379d4",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "8ce3b69c.18d80c95.b54e758c", "pre": "8ce3b69c.99627175.92d5c3fb", "why": "regripped"},
+     "victory_b": {"post": "3ffd8d34.418bee0d.ac6659d4", "pre": "3ffd8d34.2f138690.1e340136", "why": "regripped"},
+     "walk_a": {"post": "8e583d95.711da1fc.d91d48cb", "pre": "8e583d95.f9bb5363.3e994824", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. knight: walk_a z back, cast and cast_gather z back (the weapon hand behind the body); slash_follow and victory_b on the drawn fist. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-knight",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-knight key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-knight changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "knight": {
+     "cast": {"prior": 25, "z": "back"},
+     "cast_gather": {"z": "back"},
+     "slash_follow": {"at": [45, 57.5], "prior": 330},
+     "victory_b": {"at": [28.5, 38.5], "prior": 75},
+     "walk_a": {"z": "back"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "thief": {
+     "victory": {"post": "09532bdf.5780b49e.95484057", "pre": "09532bdf.26451f93.01521a3b", "why": "regripped"},
+     "walk_a": {"post": "68957e38.711da1fc.6d4d4485", "pre": "68957e38.ccc453db.ab08502d", "why": "regripped"},
+     "walk_b": {"post": "95ca17e3.711da1fc.198e61ec", "pre": "95ca17e3.3874450d.58e89402", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. thief: walk_a / walk_b z back (the weapon hand behind the body); victory on the drawn fist. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-thief",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-thief key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-thief changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "thief": {"victory": {"angle": 265.0, "at": [54, 49], "lock": true}, "walk_a": {"z": "back"}, "walk_b": {"z": "back"}}
+   }
+  },
+  {
+   "changed": {
+    "ninja": {
+     "atk_wind1": {
+      "from": ["slash_b1"],
+      "kind": "alias",
+      "post": "40bea8b6.7e46e365.4d9b5cbe",
+      "pre": "40bea8b6.ea017607.7fdb45fc",
+      "why": "derived"
+     },
+     "attack": {
+      "from": ["slash_strike"],
+      "kind": "alias",
+      "post": "5bc9e587.55178292.277cc6da",
+      "pre": "5bc9e587.9e51aad2.7494668e",
+      "why": "derived"
+     },
+     "cast_gather": {
+      "from": ["ready", "cast"],
+      "kind": "bridge",
+      "post": "1c9f8d89.d528a633.a9a8b9ac",
+      "pre": "1c9f8d89.3821695a.75a2f582",
+      "why": "derived"
+     },
+     "flail_b1": {
+      "from": ["ready", "flail_wind"],
+      "kind": "bridge",
+      "post": "9283e34e.d528a633.a9a8b9ac",
+      "pre": "9283e34e.3821695a.75a2f582",
+      "why": "derived"
+     },
+     "flail_wind": {"post": "5119e366.04baec1f.d3702575", "pre": "5119e366.4325841d.9b948743", "why": "regripped"},
+     "heavy_b1": {
+      "from": ["ready", "heavy_raise"],
+      "kind": "bridge",
+      "post": "882d50f6.9f372c36.dce2f044",
+      "pre": "882d50f6.5619bf9f.4d3f146c",
+      "why": "derived"
+     },
+     "heavy_b3": {
+      "from": ["heavy_follow", "ready"],
+      "kind": "bridge",
+      "post": "a97d1748.5f0ab7f8.5717ef7f",
+      "pre": "a97d1748.bf167c67.4c2488c2",
+      "why": "derived"
+     },
+     "heavy_follow": {"post": "2b22f7b6.fff35b0e.ba9ce4c7", "pre": "2b22f7b6.f7310f26.bc0db84b", "why": "regripped"},
+     "idle_b": {
+      "from": ["ready"],
+      "kind": "drop",
+      "post": "edce7ac8.7e46e365.4d9b5cbe",
+      "pre": "edce7ac8.ea017607.7fdb45fc",
+      "why": "derived"
+     },
+     "kneel_in1": {
+      "from": ["ready", "kneel"],
+      "kind": "bridge",
+      "post": "91f09f09.d0fa28d3.c94e9df7",
+      "pre": "91f09f09.b22a7364.cc8d1156",
+      "why": "derived"
+     },
+     "punch_b1": {
+      "from": ["ready", "punch_chamber"],
+      "kind": "bridge",
+      "post": "f3baa312.7e46e365.4d9b5cbe",
+      "pre": "f3baa312.ea017607.7fdb45fc",
+      "why": "derived"
+     },
+     "ready": {"post": "40bea8b6.7e46e365.4d9b5cbe", "pre": "40bea8b6.ea017607.7fdb45fc", "why": "regripped"},
+     "ready_gauge": {"post": "a9b566db.3ba4f349.5a2f95ee", "pre": "a9b566db.b7360314.99d41422", "why": "regripped"},
+     "slash_b1": {
+      "from": ["ready", "slash_wind"],
+      "kind": "bridge",
+      "post": "40bea8b6.7e46e365.4d9b5cbe",
+      "pre": "40bea8b6.ea017607.7fdb45fc",
+      "why": "derived"
+     },
+     "slash_strike": {"post": "5bc9e587.55178292.277cc6da", "pre": "5bc9e587.9e51aad2.7494668e", "why": "regripped"},
+     "thrust_b1": {
+      "from": ["ready", "thrust_draw"],
+      "kind": "bridge",
+      "post": "5ae55815.5e7b7b3b.a9a8b9ac",
+      "pre": "5ae55815.4dfd5e7e.75a2f582",
+      "why": "derived"
+     },
+     "thrust_recover": {"post": "99d220ec.afc9122d.170722a3", "pre": "99d220ec.c329a7e9.9af897e7", "why": "regripped"},
+     "walk_a": {"post": "2890df93.711da1fc.de8cf132", "pre": "2890df93.83c9633f.f1f3e032", "why": "regripped"},
+     "walk_b": {"post": "c9cbabf5.711da1fc.5925848b", "pre": "c9cbabf5.852e4e5b.55d15270", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. ninja: walk_a / walk_b on the lead fist, z back; ready, slash_strike, heavy_follow, thrust_recover, flail_wind, ready_gauge on the drawn fist's centre. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-ninja",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-ninja key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-ninja changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "ninja": {
+     "flail_wind": {"at": [21.5, 15]},
+     "heavy_follow": {"angle": 5.0, "at": [18, 70], "lock": true, "second": [26.0, 71.0]},
+     "ready": {"angle": 325.0, "at": [18.5, 51.5], "lock": true},
+     "ready_gauge": {"at": [6, 30.5]},
+     "slash_strike": {"at": [8.5, 50]},
+     "thrust_recover": {"at": [17.5, 39]},
+     "walk_a": {"at": [20, 52.5], "z": "back"},
+     "walk_b": {"angle": 325.0, "at": [28.5, 47.5], "lock": true, "z": "back"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "monk": {
+     "flail_b2": {
+      "from": ["flail_whirl", "flail_snap"],
+      "kind": "bridge",
+      "post": "7159a244.34678184.293c0da0",
+      "pre": "7159a244.711da1fc.40a5f65a",
+      "why": "derived"
+     },
+     "flail_whirl": {"post": "082aa93d.1a70fefa.7eec7bbc", "pre": "082aa93d.711da1fc.860d8f72", "why": "regripped"},
+     "flail_wind": {"post": "20ea8ba6.80596dfd.20a25696", "pre": "20ea8ba6.2abdcdcd.aed1e461", "why": "regripped"},
+     "walk_a": {"post": "69e703e0.711da1fc.eadc0f2e", "pre": "69e703e0.938a48c7.1de49261", "why": "regripped"},
+     "walk_b": {"post": "7997a0ca.711da1fc.419e6261", "pre": "7997a0ca.b63a092a.3339ba23", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. monk: walk_a on the lead fist's centre and walk_a / walk_b z back; flail_wind and flail_whirl on the drawn fist (flail_whirl in front: the arm is clear of the body). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-monk",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-monk key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-monk changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "monk": {
+     "flail_whirl": {"at": [8.5, 29.5], "z": "front"},
+     "flail_wind": {"at": [21.5, 18]},
+     "walk_a": {"at": [26, 52], "z": "back"},
+     "walk_b": {"z": "back"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "master": {
+     "flail_b2": {
+      "from": ["flail_whirl", "flail_snap"],
+      "kind": "bridge",
+      "post": "3744c939.a16d0311.b3746a4c",
+      "pre": "3744c939.711da1fc.d3fa5f86",
+      "why": "derived"
+     },
+     "flail_whirl": {"post": "e996f67a.49208eb3.67210b9b", "pre": "e996f67a.711da1fc.6630d8cb", "why": "regripped"},
+     "flail_wind": {"post": "b9cbfb1c.c812cb2c.bb62a3c4", "pre": "b9cbfb1c.44e385ab.93d75b76", "why": "regripped"},
+     "walk_a": {"post": "a8535a4e.711da1fc.2da11227", "pre": "a8535a4e.037256b9.a1beddf6", "why": "regripped"},
+     "walk_b": {"post": "7b9b599e.711da1fc.dad9900f", "pre": "7b9b599e.c16a7866.4af2bc30", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. master: walk_a / walk_b z back; flail_wind on the drawn fist; flail_whirl in front (the arm is clear of the body). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-master",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-master key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-master changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "master": {
+     "flail_whirl": {"z": "front"},
+     "flail_wind": {"at": [20.5, 17]},
+     "walk_a": {"angle": 325.0, "at": [17.0, 52.0], "lock": true, "z": "back"},
+     "walk_b": {"z": "back"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "white_mage": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "d03828b2.4e6bafd8.486cdb8b",
+      "pre": "d03828b2.aa2fd43c.f89655b1",
+      "why": "derived"
+     },
+     "heavy_raise": {"post": "73e69894.e8769d17.ab2735c6", "pre": "73e69894.d813e03c.c8a55852", "why": "regripped"},
+     "offhand": {"post": "1490e2df.711da1fc.834bd250", "pre": "1490e2df.711da1fc.67b6656b", "why": "regripped"},
+     "ready_gauge": {"post": "625edb60.0b73ebbc.ab3c42bd", "pre": "625edb60.3018fc70.4cbff585", "why": "regripped"},
+     "run_b": {"post": "e9eca753.021eb106.d4514dd7", "pre": "e9eca753.a79f1dcb.9e606bf5", "why": "regripped"},
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "e2fd9456.b8935393.4a7a51fa",
+      "pre": "e2fd9456.286fa434.5fc9ea2d",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "d03828b2.4e6bafd8.486cdb8b", "pre": "d03828b2.aa2fd43c.f89655b1", "why": "regripped"},
+     "walk_a": {"post": "35a877cd.711da1fc.648d8147", "pre": "35a877cd.86854e65.ba8b1f64", "why": "regripped"},
+     "walk_b": {"post": "0dc0366b.711da1fc.fe7d6b1a", "pre": "0dc0366b.68141aa4.4a5ae651", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. white_mage: walk_a / walk_b z back; slash_follow, heavy_raise, run_b, ready_gauge, offhand on the drawn fist. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-white_mage",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-white_mage key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-white_mage changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "white_mage": {
+     "heavy_raise": {"at": [47.5, 14]},
+     "offhand": {"at": [60, 48.5]},
+     "ready_gauge": {"at": [15, 29.5]},
+     "run_b": {"at": [14.5, 45.5]},
+     "slash_follow": {"angle": 200.0, "at": [46.5, 52.5], "lock": true},
+     "walk_a": {"angle": 310.0, "at": [18.5, 51], "lock": true, "z": "back"},
+     "walk_b": {"z": "back"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "white_wizard": {
+     "walk_a": {"post": "6d295103.711da1fc.f40b32c2", "pre": "6d295103.e9ce6a66.55c18e0f", "why": "regripped"},
+     "walk_b": {"post": "69910e37.711da1fc.b80d9efa", "pre": "69910e37.7fc6b455.125c17de", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. white_wizard: walk_a / walk_b z back. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-white_wizard",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-white_wizard key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-white_wizard changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "white_wizard": {"walk_a": {"z": "back"}, "walk_b": {"angle": 325.0, "at": [24.4, 51.8], "lock": true, "z": "back"}}
+   }
+  },
+  {
+   "changed": {
+    "black_mage": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "09fa526c.726fdd44.e1f88d8d",
+      "pre": "09fa526c.ba47b1fd.c10169dc",
+      "why": "derived"
+     },
+     "cast": {"post": "dbc119e6.f40eeb86.5e8d13a2", "pre": "dbc119e6.ac9d7dbd.ed673457", "why": "regripped"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "e9ebb259.ddd1446b.21e77793",
+      "pre": "e9ebb259.719fec10.6735fda6",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "e9ebb259.ddd1446b.21e77793",
+      "pre": "e9ebb259.719fec10.6735fda6",
+      "why": "derived"
+     },
+     "chant_b": {"post": "cc5fc4a6.a6bea95b.98c6f563", "pre": "cc5fc4a6.ebc41012.e4c2c6b2", "why": "regripped"},
+     "defend": {"post": "48cb2645.711da1fc.d15c54af", "pre": "48cb2645.711da1fc.6018d721", "why": "regripped"},
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "57301be2.769d7fbd.e1f88d8d",
+      "pre": "57301be2.d9f01e10.c10169dc",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "09fa526c.726fdd44.e1f88d8d", "pre": "09fa526c.ba47b1fd.c10169dc", "why": "regripped"},
+     "walk_a": {"post": "f93c592d.711da1fc.25c0947d", "pre": "f93c592d.30ea7f71.980d8cbe", "why": "regripped"},
+     "walk_b": {"post": "366b9554.711da1fc.a5ca5f93", "pre": "366b9554.cf92aea9.4f96fcdd", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. black_mage: walk_a / walk_b z back, walk_b on the glove; slash_follow, cast, hurt, defend, chant_b on the drawn fist. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-black_mage",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-black_mage key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-black_mage changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "black_mage": {
+     "cast": {"angle": 330.0, "at": [52.5, 51], "lock": true},
+     "chant_b": {"angle": 330.0, "at": [51, 51.5], "lock": true},
+     "defend": {"at": [56, 53.5]},
+     "slash_follow": {"angle": 335.0, "at": [26.5, 57.5], "lock": true, "z": "front"},
+     "walk_a": {"angle": 315.0, "at": [19, 54], "lock": true, "z": "back"},
+     "walk_b": {"at": [27, 49], "z": "back"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "black_wizard": {
+     "hurt": {"post": "48627b5f.e95eea40.363c37f2", "pre": "48627b5f.230fe7ac.9dd63f80", "why": "regripped"},
+     "victory_b": {"post": "575aa060.5c897b6b.d631fbce", "pre": "575aa060.5bed00b0.49396d56", "why": "regripped"},
+     "walk_a": {"post": "6937edc7.711da1fc.1edde9b5", "pre": "6937edc7.41fd1ef4.cbbaaed2", "why": "regripped"},
+     "walk_b": {"post": "694bde9c.711da1fc.94428699", "pre": "694bde9c.bb4aaaf0.36d12fa2", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. black_wizard: walk_a / walk_b z back; hurt and victory_b on the drawn fist. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-black_wizard",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-black_wizard key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-black_wizard changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "black_wizard": {
+     "hurt": {"angle": 310.0, "at": [27.5, 51.5], "lock": true},
+     "victory_b": {"angle": 55.0, "at": [26, 36], "lock": true, "z": "front"},
+     "walk_a": {"angle": 310.0, "at": [19.5, 54], "lock": true, "z": "back"},
+     "walk_b": {"angle": 320.0, "at": [25, 53], "lock": true, "z": "back"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "red_mage": {
+     "walk_a": {"post": "7fa03312.711da1fc.7251237e", "pre": "7fa03312.37131772.70aedbad", "why": "regripped"},
+     "walk_b": {"post": "9a0a9ea0.711da1fc.2a39b873", "pre": "9a0a9ea0.a8653394.a396192a", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. red_mage: walk_a / walk_b z back. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-red_mage",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-red_mage key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-red_mage changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"red_mage": {"walk_a": {"z": "back"}, "walk_b": {"z": "back"}}}
+  },
+  {
+   "changed": {
+    "red_wizard": {
+     "walk_a": {"post": "76a28ff8.711da1fc.147585a7", "pre": "76a28ff8.b41881d9.02d0cb70", "why": "regripped"},
+     "walk_b": {"post": "806abe33.711da1fc.5609ce2a", "pre": "806abe33.ab2ffab3.c1f8d8fe", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): grip-only recipe rows of gen/hero_hw.yaml, no redraw. red_wizard: walk_a / walk_b z back. Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-red_wizard",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-red_wizard key: it carries that key's new grip",
+    "regripped": "a key or bridge whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-red_wizard changed (the weapon hand's layer z, or the grip point on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"red_wizard": {"walk_a": {"z": "back"}, "walk_b": {"z": "back"}}}
+  },
+  {
+   "body": {
+    "black_mage/walk_a": "redrawn by the user-approved ChatGPT job fix4-walk (gen/hero_hw.yaml render fix4-walk, D-HW38): the lead glove drawn as a closed fist that the staff passes through, the painted tan stick end below it erased"
+   },
+   "changed": {
+    "black_mage": {
+     "walk_a": {
+      "body": "redrawn by the user-approved ChatGPT job fix4-walk (gen/hero_hw.yaml render fix4-walk, D-HW38): the lead glove drawn as a closed fist that the staff passes through, the painted tan stick end below it erased",
+      "post": "27c64a07.711da1fc.25c0947d",
+      "pre": "f93c592d.711da1fc.25c0947d",
+      "why": "regripped"
+     }
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): a key redrawn by a user-approved ChatGPT art job of gen/hero_hw.yaml (render fix4-walk; a later job's key supersedes the earlier copies, D-HW32 4). black_mage: walk_a's lead glove redrawn as a closed fist (x 16-22, y 51-57), the painted stick end erased; its lock (19, 54, z back) checked on the new fist's centre and re-stamped with the key's new offset (`placed` [14, 6]: the cut crop moved +3 px with the stick end gone). Its bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-black_mage-fix4-walk",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-black_mage-fix4-walk key: it carries that key's new body and grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-black_mage-fix4-walk changed (the lock re-stamped on the redrawn fist); its body px change is named in `body`"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"black_mage": {"walk_a": {"angle": 315.0, "at": [19, 54], "lock": true, "z": "back"}}}
+  },
+  {
+   "body": {
+    "black_wizard/walk_a": "redrawn by the user-approved ChatGPT job fix4-walk (gen/hero_hw.yaml render fix4-walk, D-HW38): the lead hand drawn as a closed fist that the staff passes through (it was the back of the hand, knuckles down); the job's other redrawn px of the left half of the figure (hat, sleeve and robe) come with it"
+   },
+   "changed": {
+    "black_wizard": {
+     "walk_a": {
+      "body": "redrawn by the user-approved ChatGPT job fix4-walk (gen/hero_hw.yaml render fix4-walk, D-HW38): the lead hand drawn as a closed fist that the staff passes through (it was the back of the hand, knuckles down); the job's other redrawn px of the left half of the figure (hat, sleeve and robe) come with it",
+      "post": "4cc2abf6.711da1fc.1edde9b5",
+      "pre": "6937edc7.711da1fc.1edde9b5",
+      "why": "regripped"
+     }
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v3 (the weapon hand rules, D-HW38): a key redrawn by a user-approved ChatGPT art job of gen/hero_hw.yaml (render fix4-walk; a later job's key supersedes the earlier copies, D-HW32 4). black_wizard: walk_a's lead hand redrawn as a closed fist (x 16-23, y 51-57); its lock (19.5, 54, 310 deg, z back) checked on the new fist's centre and re-stamped with the key's new offset (`placed` [14, 6]: the key is 1 px shorter, so its crop moved +1 px down). Its bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v3-black_wizard-fix4-walk",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v3-black_wizard-fix4-walk key: it carries that key's new body and grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-v3-black_wizard-fix4-walk changed (the lock re-stamped on the redrawn fist); its body px change is named in `body`"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"black_wizard": {"walk_a": {"angle": 310.0, "at": [19.5, 54], "lock": true, "z": "back"}}}
   }
  ],
  "weapons": {

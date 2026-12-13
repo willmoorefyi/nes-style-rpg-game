@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT / "assets-src") not in sys.path:
     sys.path.insert(0, str(ROOT / "assets-src"))
 from gen import hero_hw_ground as HG                                 # noqa: E402
+from gen import hero_hw_hands as HN                                  # noqa: E402
 from gen import hero_hw_hold as HD                                   # noqa: E402
 from gen import hero_hw_mid as HM                                    # noqa: E402
 from gen.hero_hw_review import BG, CELL, HELD, PAD, PROFILES, S, Atlas, label   # noqa: E402
@@ -34,32 +35,52 @@ class HoldAtlas(Atlas):
     hold is rested on the ground. `exempt` is set by a caller that composes a `drop` grip as drawn (the runtime draws
     it with no ground rule; the base Atlas skips drop grips, so it never meets one itself).
     D-HW37: a staff with no hold on the frame (and not `exempt`) is held at its midpoint (hero_hw_mid), as
-    HeroWeaponView.placeAngled; the ground rule reads the moved frames."""
+    HeroWeaponView.placeAngled; the ground rule reads the moved frames.
+    D-HW38: the weapon hand rules (hero_hw_hands): a frame's grip inside animation `anim` (frame(..., anim=)), the
+    hold and the staff angle of that animation, and no fist patch where an override moved the point or hid the hand."""
 
     def __init__(self, hold: bool = True, ground: bool = True) -> None:
         super().__init__()
         self.hold, self.families = HD.load()
         self.rule = HD.load_rule() if ground else None
         self.mid = HM.load()
+        self.carry = HM.load_carry()          # D-HW39: the hammer carry (near the head on the idle and walk frames)
         self.on = hold
         self.exempt = False
+        self.hands = HN.load()
+        self.anim: str | None = None          # the animation frame() composes in (None: unknown, the recorded grip)
 
-    def placement(self, cls: str, name: str, weapon: str | None):
+    def grip(self, cls: str, name: str, anim: str | None = None) -> tuple[dict | None, bool, str | None]:
+        """(grip, patch, animation) of frame `name` inside `anim` (else self.anim): HeroWeaponView.gripAt."""
+        return HN.hand_grip(self.hands, cls, name, anim if anim is not None else self.anim,
+                            self.entry(cls)["grips"].get(name))
+
+    def frame(self, cls: str, name: str, weapon: str | None, anim: str | None = None):
+        """Atlas.frame inside animation `anim` (D-HW38)."""
+        was, self.anim = self.anim, anim
+        try:
+            return super().frame(cls, name, weapon)
+        finally:
+            self.anim = was
+
+    def placement(self, cls: str, name: str, weapon: str | None, anim: str | None = None):
         """(frame index, top-left in cell native px, z, own fist, moved) as the game places weapon on frame `name`,
         or None (no grip, no weapon, a drop grip, a named-frame weapon). `moved`: the hold or the ground rule placed
-        it, not the recorded grip."""
-        g = self.entry(cls)["grips"].get(name)
+        it, not the recorded grip. D-HW38: inside animation `anim` (else self.anim), its grip override applied."""
+        g, _patch, a = self.grip(cls, name, anim)
         if not g or not weapon or g.get("drop") or "named" in self.w["weapons"][weapon]:
             return None
         frames = self.w["weapons"][weapon]["frames"]
         foot = HD.foot_row(self.a, self.entry(cls))
-        h = HD.hold_for(self.hold, self.families, cls, name, weapon) if self.on else None
+        h = HD.hold_for(self.hold, self.families, cls, name, weapon, a) if self.on else None
         r = HD.place(h, (g["x"], g["y"]), frames, foot) if h else None
         z = h["z"] if h and h.get("z") else g["z"]
         own = bool(h and h.get("fist") is not None)
         if r and r[2]:
             return r[0], r[1], z, own, True             # planted: the ground rule leaves it
-        m = HM.mid_for(self.mid, cls, name, self.families.get(weapon)) if not h and not self.exempt else None
+        m = HM.mid_for(self.mid, cls, name, self.families.get(weapon), a) if not h and not self.exempt else None
+        if m is None and not h and not self.exempt:      # D-HW39: the carry grip slides the weapon the same way
+            m = HM.carry_for(self.carry, cls, name, self.families.get(weapon), a)
         if m:                                          # D-HW37: the midpoint grip (the moved frames, the flipped grip)
             frames = HM.mid_frames(frames, m["fraction"])
             g = HM.mid_grip(g, m)
@@ -73,7 +94,22 @@ class HoldAtlas(Atlas):
         return i, pos, z, own, bool(r)
 
     def _layers(self, cls: str, name: str, weapon: str | None):
-        body, fist, g, w = super()._layers(cls, name, weapon)
+        e = self.entry(cls)
+        rec = e["grips"].get(name)
+        g0, patch, _a = self.grip(cls, name)
+        if g0 is not rec:                              # D-HW38: the animation's override is the grip the Atlas places
+            e["grips"][name] = g0
+        try:
+            body, fist, g, w = super()._layers(cls, name, weapon)
+        finally:
+            if rec is None:
+                e["grips"].pop(name, None)
+            else:
+                e["grips"][name] = rec
+        # the runtime's fist patch exists for a recorded front grip only (heroSheet.sliceHeroSheet) and is drawn for
+        # the grip it was cut round only (HeroWeaponView.show: no patch at a moved point or a hidden hand)
+        if not patch or not rec or rec.get("drop") or rec.get("z") != "front":
+            fist = Image.new("RGBA", fist.size, (0, 0, 0, 0))
         p = self.placement(cls, name, weapon) if w and g else None
         if p and p[4]:
             i, (x, y), z, own, _moved = p

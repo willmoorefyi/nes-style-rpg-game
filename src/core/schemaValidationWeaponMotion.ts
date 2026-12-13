@@ -2,10 +2,12 @@
  * Validator of `assets/data/weapon-motion.yaml` (pass HW, docs/HERO_WEAPON_PLAN.md 2.3): every family has a known
  * profile, every profile its motion, the fallback chain ends on `attack`, class overrides name known families and
  * profiles; the idle hold (D-HW34) names known families, frame names, an angle and per-class numbers; the midpoint
- * grip (D-HW37) names known families and fractions.
+ * grip (D-HW37) names known families and fractions; the weapon hands (D-HW38) in schemaValidationWeaponHands.ts; the
+ * carry grip (D-HW39, the hammer carry) names known families, weapon-hands animations, a near-head fraction and angles.
  */
 import { ValidationError } from './schemaValidation.js';
 import { MOTION_PROFILES, WEAPON_FAMILIES, type WeaponMotionData } from '../types/weapons.js';
+import { validateWeaponHands } from './schemaValidationWeaponHands.js';
 
 const EFFECTS = ['slash', 'impact', 'stab', 'blunt', 'whip', 'punch', 'claw', 'arrow', 'shot'];
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -47,10 +49,14 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
     }
     if (cc.preview !== undefined) need(typeof cc.preview === 'string', `classes.${id}.preview: expected a weapon id`);
   }
-  if (d.idleHold !== undefined) validateIdleHold(d.idleHold);
+  // D-HW38: the weapon hands first, so a hold's `animations` and a staff angle's `<frame>@<animation>` key are checked
+  // against its animations.
+  const anims = d.weaponHands !== undefined ? validateWeaponHands(d.weaponHands).animations : {};
+  if (d.idleHold !== undefined) validateIdleHold(d.idleHold, anims);
   if (d.groundRule !== undefined) validateGroundRule(d.groundRule);
   // S11: a staff angle on a frame the staff is planted on would never show, so the planted frames are passed in.
-  if (d.midGrip !== undefined) validateMidGrip(d.midGrip, stavesPlanted(d.idleHold, d.midGrip));
+  if (d.midGrip !== undefined) validateMidGrip(d.midGrip, stavesPlanted(d.idleHold, d.midGrip), anims);
+  if (d.carryGrip !== undefined) validateCarryGrip(d.carryGrip, anims, d.midGrip);
   return data as WeaponMotionData;
 }
 
@@ -74,7 +80,7 @@ const isHoldAngle = (v: unknown): boolean => isNum(v) && v > 0 && v < 180;
 /** `idleHold` (D-HW34): holds (D-HW36: a list of {families, frames, angle?, minHead?, forClasses?}, no (family, frame) pair twice), an
  *  angle in (0, 180), minHead >= 0, classes of {dx?, angle?, fist?, z?, frames?: {<frame>: {dx?, angle?, fist?, z?}}}
  *  (D-HW35), each frame override naming a frame of some hold. */
-function validateIdleHold(h: unknown): void {
+function validateIdleHold(h: unknown, anims: Readonly<Record<string, string[]>>): void {
   need(isObj(h), 'idleHold: expected an object');
   const hh = h as Record<string, unknown>;
   need(Array.isArray(hh.holds) && hh.holds.length > 0, 'idleHold.holds: expected a list of holds');
@@ -84,13 +90,18 @@ function validateIdleHold(h: unknown): void {
     const at = `idleHold.holds[${i}]`;
     need(isObj(s), `${at}: expected an object`);
     const ss = s as Record<string, unknown>;
-    for (const k of Object.keys(ss)) need(['families', 'frames', 'angle', 'minHead', 'forClasses'].includes(k), `${at}.${k}: unknown key`);
+    for (const k of Object.keys(ss)) need(['families', 'frames', 'angle', 'minHead', 'forClasses', 'animations'].includes(k), `${at}.${k}: unknown key`);
     need(Array.isArray(ss.families) && ss.families.length > 0 && ss.families.every(isFamily), `${at}.families: expected known families`);
     need(Array.isArray(ss.frames) && ss.frames.length > 0 && ss.frames.every((f) => typeof f === 'string'),
       `${at}.frames: expected frame names`);
     if (ss.forClasses !== undefined) {
       need(Array.isArray(ss.forClasses) && ss.forClasses.length > 0 && ss.forClasses.every((c) => typeof c === 'string'),
         `${at}.forClasses: expected class ids`);
+    }
+    if (ss.animations !== undefined) {
+      // D-HW38 ruling 2: the animations it holds in (weaponHands.animations)
+      need(Array.isArray(ss.animations) && ss.animations.length > 0
+        && ss.animations.every((a) => typeof a === 'string' && Array.isArray(anims[a])), `${at}.animations: expected weaponHands animations`);
     }
     if (ss.angle !== undefined) need(isHoldAngle(ss.angle), `${at}.angle: expected degrees in (0, 180)`);
     if (ss.minHead !== undefined) need(isNum(ss.minHead) && ss.minHead >= 0, `${at}.minHead: expected a number >= 0`);
@@ -139,7 +150,7 @@ const isGridAngle = (v: unknown): boolean => isNum(v) && v >= 0 && v < 360 && Nu
  *  Rules S9-S11 (hw-weapons-v2): the fractions in [0.4, 0.6] (the hand at one place on the staff, the midpoint unless a
  *  class states a visual reason), no per-frame `frames` (fraction, flip: the staff slid through the hand and turned end
  *  for end), and per class `angles`: {<frame>: degrees on the 32-angle grid}, never on a planted hold frame. */
-function validateMidGrip(m: unknown, planted: ReadonlySet<string>): void {
+function validateMidGrip(m: unknown, planted: ReadonlySet<string>, anims: Readonly<Record<string, string[]>>): void {
   need(isObj(m), 'midGrip: expected an object');
   const mm = m as Record<string, unknown>;
   for (const k of Object.keys(mm)) need(['families', 'fraction', 'classes'].includes(k), `midGrip.${k}: unknown key`);
@@ -160,6 +171,42 @@ function validateMidGrip(m: unknown, planted: ReadonlySet<string>): void {
     for (const [name, a] of Object.entries(cc.angles as Record<string, unknown>)) {
       need(isGridAngle(a), `${at}.angles.${name}: expected degrees in [0, 360) on the 32-angle grid (11.25 a step)`);
       need(!planted.has(name), `${at}.angles.${name}: a planted hold frame (idleHold) keeps its hold`);
+      if (name.includes('@')) {
+        // D-HW38: `<frame>@<animation>`, the frame's angle inside that animation only (READY inside the walk)
+        const [frame, anim] = name.split('@');
+        need(!!anims[anim]?.includes(frame), `${at}.angles.${name}: expected <frame>@<animation> of weaponHands.animations`);
+      }
+    }
+  }
+}
+
+/** `carryGrip` (D-HW39): known families (none of the midGrip's: one slide per weapon), animations of weaponHands, a
+ *  fraction in [0.7, 0.9] (the hand just below the head), per class `angles` keyed by a frame of those animations or
+ *  `<frame>@<animation>`, on the 32-angle grid. */
+function validateCarryGrip(c: unknown, anims: Readonly<Record<string, string[]>>, mid: unknown): void {
+  need(isObj(c), 'carryGrip: expected an object');
+  const cc = c as Record<string, unknown>;
+  for (const k of Object.keys(cc)) need(['families', 'animations', 'fraction', 'classes'].includes(k), `carryGrip.${k}: unknown key`);
+  const midFams = isObj(mid) && Array.isArray(mid.families) ? mid.families : [];
+  need(Array.isArray(cc.families) && cc.families.length > 0 && cc.families.every((f) => isFamily(f) && !midFams.includes(f)),
+    'carryGrip.families: expected known families not held at the midpoint (midGrip)');
+  need(Array.isArray(cc.animations) && cc.animations.length > 0 && cc.animations.every((a) => typeof a === 'string' && !!anims[a]),
+    'carryGrip.animations: expected animations of weaponHands.animations');
+  need(isNum(cc.fraction) && cc.fraction >= 0.7 && cc.fraction <= 0.9, 'carryGrip.fraction: expected a number in [0.7, 0.9]');
+  if (cc.classes === undefined) return;
+  need(isObj(cc.classes), 'carryGrip.classes: expected an object');
+  const frames = new Set((cc.animations as string[]).flatMap((a) => anims[a]));
+  for (const [id, k] of Object.entries(cc.classes as Record<string, unknown>)) {
+    const at = `carryGrip.classes.${id}`;
+    need(isObj(k) && Object.keys(k).every((x) => x === 'angles'), `${at}: expected {angles}`);
+    const angles = (k as Record<string, unknown>).angles;
+    if (angles === undefined) continue;
+    need(isObj(angles), `${at}.angles: expected an object`);
+    for (const [name, a] of Object.entries(angles as Record<string, unknown>)) {
+      need(isGridAngle(a), `${at}.angles.${name}: expected degrees in [0, 360) on the 32-angle grid (11.25 a step)`);
+      const [frame, anim] = name.split('@');
+      need(anim === undefined ? frames.has(frame) : (cc.animations as string[]).includes(anim) && !!anims[anim]?.includes(frame),
+        `${at}.angles.${name}: expected a frame (or <frame>@<animation>) of the carry animations`);
     }
   }
 }

@@ -20,13 +20,15 @@ import { ANGLE_STEP, angleIndex, type Grip, type WeaponFrame } from './gripPlace
  *  and the staff's own angle on this frame (S11; degrees), or undefined for the recorded grip's angle. */
 export interface MidPose { fraction: number; angle?: number }
 
-/** The midpoint grip of sheet class `cls` on frame `frame` with a weapon of `family`, or null (the recorded grip). */
+/** The midpoint grip of sheet class `cls` on frame `frame` with a weapon of `family`, or null (the recorded grip).
+ *  D-HW38: `anim` (the animation the frame plays in, or undefined): an `angles` key `<frame>@<anim>` wins over the
+ *  frame's own. */
 export function midGripFor(m: MidGripData | undefined, cls: string, frame: string,
-  family: WeaponFamily | undefined): MidPose | null {
+  family: WeaponFamily | undefined, anim?: string): MidPose | null {
   if (!m || !family || !m.families.includes(family)) return null;
   const c = m.classes?.[cls] ?? {};
   // S9: one fraction per class (its own, else the default) on every frame; S11: the frame's staff angle, if any.
-  const angle = c.angles?.[frame];
+  const angle = (anim !== undefined ? c.angles?.[`${frame}@${anim}`] : undefined) ?? c.angles?.[frame];
   return angle === undefined ? { fraction: c.fraction ?? m.fraction } : { fraction: c.fraction ?? m.fraction, angle };
 }
 

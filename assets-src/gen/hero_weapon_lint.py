@@ -19,6 +19,10 @@ Per `<class>@hw` frame with a grip (bridges and aliases included), with the long
                      from different renders shaded differently)
   W5 side     warn   the weapon is in the back fist (left of it is the other hand): a weapon changing hands; keys drawn
                      with the sword arm back by design (SIDE_EXEMPT) are skipped
+  V1 visible  error  H9 (hw-weapons-v4): a carried weapon (every art shape the class holds, every animation, every frame;
+                     the review twins' placement) shows less than 25 % and fewer than 12 of its px outside the body,
+                     or less than 10 % (hero_weapon_visible.py; px under the fist and, behind the body, its dark
+                     outline on the body's rim do not count; planted holds, drop and stowed frames exempt)
 `--sheet DIR` writes each flagged frame, composited at x4 with its hand model drawn (fist, forearm), into DIR.
 """
 from __future__ import annotations
@@ -299,8 +303,12 @@ def main(argv: list[str]) -> int:
     classes = sorted(k[:-3] for k in a["sheets"] if k.endswith("@hw")) if "--all" in argv else \
         [x for i, x in enumerate(argv) if not x.startswith("--") and (i == 0 or argv[i - 1] not in ("--json", "--sheet"))]
     allres, n_err = {}, 0
+    from gen import hero_hw_poses, hero_weapon_visible
+    hold_atlas = hero_hw_poses.HoldAtlas()
     for cls in classes:
         res = lint_class(cls, a, w, wpage)
+        for n, fl in hero_weapon_visible.check_class(cls, hold_atlas).items():   # H9: a weapon never disappears
+            res.setdefault(n, []).extend(fl)
         allres[cls] = res
         for n, fl in res.items():
             for f in fl:

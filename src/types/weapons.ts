@@ -2,6 +2,7 @@
  * Pass HW (docs/HERO_WEAPON_PLAN.md 2.2, 2.3): weapon families, motion profiles and the drawn keys of each profile.
  * The family is a weapon's gameplay tag (`items.yaml` `family`); a profile is how a hero uses it in battle.
  */
+import type { WeaponHandsData } from './weaponHands.js';
 
 /** FF1's families, then Remix's (P6). */
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
@@ -57,6 +58,22 @@ export interface WeaponMotionData {
   groundRule?: GroundRuleData;
   /** D-HW37: the families held at their midpoint on every frame but a planted hold and a drop grip (midGrip.ts). */
   midGrip?: MidGripData;
+  /** D-HW38: the weapon hand of every animation of every class, its layer, the per-animation grip overrides
+   *  (src/scenes/battle/weapon/weaponHands.ts). */
+  weaponHands?: WeaponHandsData;
+  /** D-HW39 (hw-weapons-v4): the families gripped near the head on the idle and walk frames (carryGrip.ts). */
+  carryGrip?: CarryGripData;
+}
+
+/** `weapon-motion.yaml` `carryGrip` (D-HW39, the hammer carry, user ruling 2026-12-13). */
+export interface CarryGripData {
+  families: WeaponFamily[];
+  /** The animations (weaponHands.animations) it applies in: idle and walk. */
+  animations: string[];
+  /** Where the fist sits along the weapon, from its foot (0) to its head (1): near the head, [0.7, 0.9]. */
+  fraction: number;
+  /** Per sheet class, per hero frame (or `<frame>@<animation>`), the carried weapon's angle (degrees, 32-angle grid). */
+  classes?: Record<string, { angles?: Record<string, number> }>;
 }
 
 /** `weapon-motion.yaml` `midGrip` (D-HW37, the staff handling rules). */
@@ -72,7 +89,8 @@ export interface MidGripData {
 export interface MidGripClass {
   /** S9: one place along the pole on every frame of the class, 0.4-0.6 (0.5 unless a visual reason is stated). */
   fraction?: number;
-  /** S11: per hero frame, the staff's angle (degrees on the 32-angle grid) in place of the recorded grip's. */
+  /** S11: per hero frame, the staff's angle (degrees on the 32-angle grid) in place of the recorded grip's.
+   *  D-HW38: a key `<frame>@<animation>` gives the frame's angle inside that animation only (READY inside the walk). */
   angles?: Record<string, number>;
 }
 
@@ -109,6 +127,9 @@ export interface HoldSet {
   /** The sheet classes it holds for (all when missing): a class whose planted head would cross its face keeps the
    *  recorded grip, rested by the ground rule. */
   forClasses?: string[];
+  /** D-HW38 ruling 2: the animations (weaponHands.animations) it holds in; a frame shown inside another animation
+   *  (READY inside the walk) is not planted. Every animation when missing; an unknown animation always holds. */
+  animations?: string[];
 }
 
 /** D-HW35: a class's hold override, optionally per hero frame (`frames`); a frame's field wins over the class's. */

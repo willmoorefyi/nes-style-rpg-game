@@ -4,6 +4,7 @@
  * nor past maxTurn, slides at most `slide` px, and leaves drop grips and the planted hold alone. Also the hafted kneel
  * hold (axe and hammer planted on the kneel for its classes) and the frame-fist dx rule.
  */
+import { handGrip } from '../../../../src/scenes/battle/weapon/weaponHands.js';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
@@ -154,9 +155,11 @@ describe('D-HW36 ground rule in HeroWeaponView, the real atlas', () => {
     const fr = weapons.weapons.great_axe.frames;
     const foot = footRowOf(atlas, 'warrior@hw');
     let moved = 0;
-    for (const [n, g] of Object.entries(sheet('warrior').grips ?? {})) {
+    for (const [n, g0] of Object.entries(sheet('warrior').grips ?? {})) {
+      // D-HW38: the frame's grip in its own animation (weapon-motion.yaml weaponHands), as the view resolves it
+      const g = handGrip(m.weaponHands, 'warrior', n, undefined, g0 as Grip).grip!;
       if (g.drop || idleHoldFor(m.idleHold, 'warrior', n, 'axe')) continue;
-      const raw = placeWeapon(g as Grip, fr, 2)!;
+      const raw = placeWeapon(g, fr, 2)!;
       const b = v.boxAt(n)!;
       if (sinkOf(raw.y / 2, fr[raw.index], foot) <= 1) expect(b).toEqual(raw.box);
       else {
@@ -215,12 +218,14 @@ describe('D-HW36 hafted kneel hold', () => {
     });
   }
   for (const [cls, ids] of [['white_mage', ['hammer']], ['white_wizard', ['hammer', 'thor_hammer']]] as const) {
-    it(`${cls}: the kneeling hammer keeps its recorded grip, rested by the ground rule (reverted after review pass 2)`, () => {
+    it(`${cls}: the kneeling hammer keeps its grip, not planted, rested by the ground rule (reverted after review pass 2)`, () => {
       const foot = footRowOf(atlas, `${cls}@hw`);
       for (const id of ids) {
         const frames = weapons.weapons[id].frames;
         for (const f of KNEEL) {
-          const g = sheet(cls).grips![f] as Grip;
+          // the recorded grip as the kneel animation shows it (hw-weapons-v4 fix round: the white wizard's kneel angle,
+          // weapon-motion.yaml weaponHands, so the hammer is not hidden under the kneeling body)
+          const g = handGrip(m.weaponHands, cls, f, undefined, sheet(cls).grips![f] as Grip).grip!;
           const want = restOnGround(placeWeapon(g, frames, 2)!, frames, 2, foot, m.groundRule);
           expect(view(cls, id).boxAt(f)).toEqual(want.box);
         }

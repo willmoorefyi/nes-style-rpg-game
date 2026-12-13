@@ -18,12 +18,14 @@ export interface HeldPose { angle: number; dx: number; minHead: number; fist?: [
 /** Below this |sin a| the axis is (nearly) level and cannot be slid down to the ground. */
 const LEVEL = 1e-6;
 
-/** The hold of sheet class `cls` on frame `frame` with a weapon of `family`, or null (the recorded grip applies). */
+/** The hold of sheet class `cls` on frame `frame` with a weapon of `family`, or null (the recorded grip applies).
+ *  D-HW38 ruling 2: `anim` is the animation the frame plays in (weaponHands.ts `animationOf`; undefined: unknown); a
+ *  hold that names its `animations` holds only in those (READY inside the walk is carried, not planted). */
 export function idleHoldFor(hold: IdleHoldData | undefined, cls: string, frame: string,
-  family: WeaponFamily | undefined): HeldPose | null {
+  family: WeaponFamily | undefined, anim?: string): HeldPose | null {
   if (!hold || !family) return null;
   const set = hold.holds.find((s) => s.families.includes(family) && s.frames.includes(frame)
-    && (!s.forClasses || s.forClasses.includes(cls)));
+    && (!s.forClasses || s.forClasses.includes(cls)) && (anim === undefined || !s.animations || s.animations.includes(anim)));
   if (!set) return null;
   const c = hold.classes[cls] ?? {};
   // Lookup order, field by field: the class's override of this frame, then the class's own, then the default.

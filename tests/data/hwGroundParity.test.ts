@@ -72,3 +72,42 @@ describe('D-HW36 ground rule and holds: the runtime and the review twin agree on
     expect(angled.length).toBeGreaterThanOrEqual(250);
   });
 });
+
+// D-HW38 (the weapon hand rules): the twins agree inside every animation too: a frame's per-animation grip override
+// (another hand, layer or point; READY inside the walk carried, not planted; a stowed frame given a grip), the hold's
+// animations and the staff angle keyed `<frame>@<animation>`. Every class, animation and frame of weaponHands, four
+// weapons; z compared as well.
+describe('D-HW38 weapon hand rules: the runtime and the review twin agree per animation on the real atlas', () => {
+  const hands = m.weaponHands!;
+  const cases: [string, string, string, string][] = [];
+  for (const [cls, anims] of Object.entries(hands.classes)) {
+    for (const a of Object.keys(anims)) {
+      for (const f of hands.animations[a]) for (const w of ['staff', 'long_sword', 'hammer', 'heal_staff']) cases.push([cls, w, f, a]);
+    }
+  }
+  const py = JSON.parse(execFileSync('python3', ['-I', 'assets-src/gen/hero_hw_ground.py', '--cases', JSON.stringify(cases)],
+    { encoding: 'utf-8', maxBuffer: 1 << 24 })) as (Py | null)[];
+
+  it(`${cases.length} cases, every placement and layer equal`, () => {
+    expect(py.length).toBe(cases.length);
+    cases.forEach(([cls, w, f, a], k) => {
+      const wa = new WeaponArt();
+      wa.setData(weapons, blankPage(weapons.page.w, weapons.page.h), m);
+      const grips = ((atlas.sheets[`${cls}@hw`] as HwSheetEntry).grips ?? {}) as Record<string, Grip>;
+      const hero = { ...hwSheet(), id: `${cls}@hw`, grips, footRow: footRowOf(atlas, `${cls}@hw`) };
+      const v = new HeroWeaponView(new Sprite(Texture.EMPTY), hero, wa);
+      v.setWeapon(items.find((i) => i.id === w)!);
+      v.show(f, false, a);
+      const p = py[k];
+      const at = `${cls} ${w} ${a}/${f}`;
+      if (!p) {
+        // the twin returns null for a drop grip (drawn as recorded) or no grip at all
+        if (!grips[f]?.drop) expect(v.box, at).toBeNull();
+        return;
+      }
+      const fr = weapons.weapons[w].frames[p.index];
+      expect([v.box?.x, v.box?.y, v.box?.width, v.box?.height, v.z], at).toEqual([p.x * 2, p.y * 2, fr[2] * 2, fr[3] * 2, p.z]);
+    });
+    expect(cases.length).toBeGreaterThanOrEqual(150 * Object.keys(hands.classes).length);
+  });
+});

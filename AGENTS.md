@@ -269,6 +269,11 @@ Three vitest projects (`vitest.workspace.ts`) built from one list, `tests/tiers.
 - Weapon-holding pose batches (how each `<class>@hw` hero holds every weapon family it can equip) follow
   `docs/sop/hw-weapon-pose-review.sop.md`: a scripted matrix and sheets, at most two adversarial review passes and
   one data-only fix round, and the run always publishes its previews to `~/temp/ff-game/review/<batch>/`.
+- Weapon placement follows "Weapon placement rules: the current set (consolidated 2026-12-13)", D-HW40 in
+  `docs/HERO_WEAPON_PLAN.md`; it wins over every earlier entry. The data is `assets/data/weapon-motion.yaml`
+  (`weaponHands`, `midGrip`, `idleHold`, `groundRule`, the hammer carry hold `carryGrip`). The checks are the weapon
+  lint's visibility error (`hero_weapon_lint.py` V1) and the tests under `tests/scenes/battle/weapon/`. Review batches
+  follow `docs/sop/hw-weapon-pose-review.sop.md`.
 
 ### Running Tests
 

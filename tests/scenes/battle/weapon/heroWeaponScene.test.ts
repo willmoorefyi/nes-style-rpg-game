@@ -52,22 +52,25 @@ beforeEach(() => setWeaponOverlay(true));
 afterEach(() => { setWeaponOverlay(null); vi.restoreAllMocks(); });
 
 describe('pass HW: the weapon overlay on a party sprite', () => {
-  it('a warrior with a staff shows the staff at the ready grip, in front of the body, the fist over it', () => {
+  // hw-weapons-v4 (H8, user 2026-12-13: the screen-left hand is behind the body, the screen-right hand in front): these
+  // two tests pinned the layer of the fixture's recorded grips (READY front, defend back); the layer now follows the
+  // animation's weapon hand (weapon-motion.yaml weaponHands: the warrior's idle in the lead hand, defend in the rear).
+  it('a warrior with a staff shows the staff at the ready grip, behind the body (the lead hand, H8), no fist over it', () => {
     const { view, layer, body } = setup('staff');
     view.show(0, 'ready', false);
     const w = view.weaponView(0)!;
     expect(w.weapon.visible).toBe(true);
     const order = layer.children;
-    expect(order.indexOf(w.weapon)).toBeGreaterThan(order.indexOf(body));
-    expect(order.indexOf(w.fist)).toBeGreaterThan(order.indexOf(w.weapon));
+    expect(order.indexOf(w.weapon)).toBeLessThan(order.indexOf(body));
+    expect(w.fist.visible).toBe(false);
     expect(w.weapon.texture.frame.y).toBe(16 * 2);                 // the staff's frame, page px x2
   });
-  it('a back grip draws the weapon under the body; a gripless frame (hurt) shows none', () => {
+  it('a rear-hand frame (defend) draws the weapon over the body (H8); a gripless frame (hurt) shows none', () => {
     const { view, layer, body } = setup('long_sword');
     view.frameOverride.set(0, 'defend');
     view.show(0, 'ready', false);
     const w = view.weaponView(0)!;
-    expect(layer.children.indexOf(w.weapon)).toBeLessThan(layer.children.indexOf(body));
+    expect(layer.children.indexOf(w.weapon)).toBeGreaterThan(layer.children.indexOf(body));
     view.frameOverride.delete(0);
     view.show(0, 'hurt', false);
     render(layer);

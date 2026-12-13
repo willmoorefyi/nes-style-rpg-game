@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { Sprite, Texture } from 'pixi.js';
+import { handGrip } from '../../../../src/scenes/battle/weapon/weaponHands.js';
 import { midFrames, midFramesCached, midGrip, midGripFor } from '../../../../src/scenes/battle/weapon/midGrip.js';
 import { ANGLE_STEP, placeWeapon, type Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
 import { restOnGround } from '../../../../src/scenes/battle/weapon/groundRule.js';
@@ -148,7 +149,9 @@ describe('D-HW37 midpoint grip in the view, every staff class on the real atlas'
       const v = view(cls, 'staff');
       const sword = view(cls, 'long_sword');
       let n = 0;
-      for (const [f, g] of Object.entries(grips)) {
+      for (const [f, g0] of Object.entries(grips)) {
+        // D-HW38: the frame's grip in its own animation (weapon-motion.yaml weaponHands), as the view resolves it
+        const g = handGrip(m.weaponHands, cls, f, undefined, g0).grip!;
         if (PLANTED.includes(f) || g.drop) continue;
         const pose = midGripFor(mid, cls, f, 'staff')!;
         const frames = midFrames(weapons.weapons.staff.frames, pose.fraction);

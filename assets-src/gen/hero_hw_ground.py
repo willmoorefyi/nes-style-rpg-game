@@ -9,7 +9,8 @@ HoldAtlas) leave out drop grips, named frames and the planted hold. `rule` is we
   python3 -I assets-src/gen/hero_hw_ground.py --cases '[["warrior", "great_axe", "cast"], ...]'
 
 prints, per case, the final placement HoldAtlas composes ({index, x, y, z} in cell native px, or null); the parity test
-(tests/data/hwGroundParity.test.ts) compares it with the runtime's.
+(tests/data/hwGroundParity.test.ts) compares it with the runtime's. D-HW38: a case may name a fourth element, the
+animation the frame plays in.
 """
 from __future__ import annotations
 
@@ -81,8 +82,10 @@ def main(argv: list[str]) -> int:
     from gen.hero_hw_poses import HoldAtlas
     at = HoldAtlas()
     out = []
-    for cls, wid, name in json.loads(argv[argv.index("--cases") + 1]):
-        p = at.placement(cls, name, wid)
+    for case in json.loads(argv[argv.index("--cases") + 1]):
+        cls, wid, name = case[:3]
+        anim = case[3] if len(case) > 3 else None      # D-HW38: the animation the frame plays in (optional)
+        p = at.placement(cls, name, wid, anim)
         out.append(None if p is None else {"index": p[0], "x": p[1][0], "y": p[1][1], "z": p[2]})
     print(json.dumps(out))
     return 0

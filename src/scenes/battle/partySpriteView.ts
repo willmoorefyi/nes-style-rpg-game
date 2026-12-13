@@ -27,6 +27,9 @@ export class PartySpriteView {
   /** Preview / scenario: a weapon per member (null: bare hands) and a frame shown over the pose. */
   readonly weaponOverride = new Map<number, ItemData | null>();
   readonly frameOverride = new Map<number, string>();
+  /** D-HW38: the animation the overridden frame plays in (the preview loop's attack), for the weapon hand rules; the
+   *  battle's own frames name their animation by themselves (weaponHands.ts `animationOf`). */
+  readonly animOverride = new Map<number, string>();
 
   constructor(private readonly party: readonly Character[], private readonly art: WeaponArt = weaponArt) {}
 
@@ -91,7 +94,7 @@ export class PartySpriteView {
       tex = art.hero.textures[art.hero.poses.indexOf(name)] ?? art.frames[0];
       if (view) {
         view.setWeapon(this.weaponOf(i));
-        view.show(name, stone);
+        view.show(name, stone, this.frameOverride.has(i) ? this.animOverride.get(i) : undefined);
         setHeroWeaponBoxes(sprite, view.boxAt(this.frameName(i, 'attack')), view.box);
       }
     } else {

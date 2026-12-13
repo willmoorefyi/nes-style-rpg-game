@@ -16,6 +16,7 @@ import { idleHoldFor, placeHeld } from '../../../../src/scenes/battle/weapon/idl
 import { placeWeapon, type Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
 import { restOnGround } from '../../../../src/scenes/battle/weapon/groundRule.js';
 import { midFrames, midGrip, midGripFor } from '../../../../src/scenes/battle/weapon/midGrip.js';
+import { handGrip } from '../../../../src/scenes/battle/weapon/weaponHands.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
 import { validateWeaponMotion } from '../../../../src/core/schemaValidationWeaponMotion.js';
@@ -152,7 +153,9 @@ describe('D-HW34 idle hold: only staves on idle frames change', () => {
 
   it('a sword, a hammer and an axe keep their recorded idle placement (D-HW36: the hammer and the axe are planted on the kneel)', () => {
     for (const id of ['long_sword', 'hammer', 'hand_axe', 'small_knife']) {
-      const frames = id === 'hammer' || id === 'hand_axe' ? ['ready', 'idle_b', 'kneel_in1'] : staffHold.frames;
+      // hw-weapons-v4 (D-HW39): the hammer is gripped near its head on READY and idle_b (carryGrip.ts), so only its
+      // kneel_in1 keeps the recorded placement here; the carry has its own test (carryGrip.test.ts)
+      const frames = id === 'hammer' ? ['kneel_in1'] : id === 'hand_axe' ? ['ready', 'idle_b', 'kneel_in1'] : staffHold.frames;
       for (const f of frames) expect(view(id).boxAt(f)).toEqual(recorded(id, f));
       expect(idleHoldFor(hold, 'white_mage', 'ready', item(id).family)).toBeNull();
     }
@@ -162,7 +165,8 @@ describe('D-HW34 idle hold: only staves on idle frames change', () => {
   const midway = (f: string) => {
     const pose = midGripFor(m.midGrip, 'white_mage', f, 'staff')!;    // the frame's own fraction and flip (S9-S11: the class's fraction and the frame's staff angle)
     const frames = midFrames(weapons.weapons.staff.frames, pose.fraction);
-    const g = midGrip(sheet('white_mage').grips![f] as Grip, pose);
+    // hw-weapons-v4: the grip inside the frame's animation (weaponHands: slash_wind is pinned to the lead fist, rule F)
+    const g = midGrip(handGrip(m.weaponHands, 'white_mage', f, undefined, sheet('white_mage').grips![f] as Grip).grip!, pose);
     return { frames, p: placeWeapon(g, frames, 2)! };
   };
   it('a staff is held at its midpoint on every non-idle frame (D-HW37), and planted on the idle ones', () => {
