@@ -21,6 +21,7 @@ if str(ROOT / "assets-src") not in sys.path:
     sys.path.insert(0, str(ROOT / "assets-src"))
 from gen import hero_hw_ground as HG                                 # noqa: E402
 from gen import hero_hw_hold as HD                                   # noqa: E402
+from gen import hero_hw_mid as HM                                    # noqa: E402
 from gen.hero_hw_review import BG, CELL, HELD, PAD, PROFILES, S, Atlas, label   # noqa: E402
 
 COLS = 8
@@ -31,12 +32,15 @@ class HoldAtlas(Atlas):
     """The review Atlas with the idle hold: a held weapon on an idle frame is placed as the game places it.
     D-HW36: then the ground rule (hero_hw_ground), as HeroWeaponView.placeAngled: every angled weapon but a planted
     hold is rested on the ground. `exempt` is set by a caller that composes a `drop` grip as drawn (the runtime draws
-    it with no ground rule; the base Atlas skips drop grips, so it never meets one itself)."""
+    it with no ground rule; the base Atlas skips drop grips, so it never meets one itself).
+    D-HW37: a staff with no hold on the frame (and not `exempt`) is held at its midpoint (hero_hw_mid), as
+    HeroWeaponView.placeAngled; the ground rule reads the moved frames."""
 
     def __init__(self, hold: bool = True, ground: bool = True) -> None:
         super().__init__()
         self.hold, self.families = HD.load()
         self.rule = HD.load_rule() if ground else None
+        self.mid = HM.load()
         self.on = hold
         self.exempt = False
 
@@ -55,7 +59,14 @@ class HoldAtlas(Atlas):
         own = bool(h and h.get("fist") is not None)
         if r and r[2]:
             return r[0], r[1], z, own, True             # planted: the ground rule leaves it
+        m = HM.mid_for(self.mid, cls, name, self.families.get(weapon)) if not h and not self.exempt else None
+        if m:                                          # D-HW37: the midpoint grip (the moved frames, the flipped grip)
+            frames = HM.mid_frames(frames, m["fraction"])
+            g = HM.mid_grip(g, m)
         i, pos = (r[0], r[1]) if r else (g["a"], (g["x"] - frames[g["a"]][4], g["y"] - frames[g["a"]][5]))
+        if m and not r:
+            rr = HG.rest(i, pos, frames, foot, self.rule)
+            return (rr[0], rr[1], z, own, True) if rr else (i, pos, z, own, True)
         rr = None if self.exempt else HG.rest(i, pos, frames, foot, self.rule)
         if rr:
             return rr[0], rr[1], z, own, True

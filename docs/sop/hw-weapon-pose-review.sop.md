@@ -76,7 +76,30 @@ Four reviewer subagents judge the sheets in parallel and write findings files.
 **Constraints:**
 - You MUST dispatch 4 subagents in parallel, 3 classes each, using the `sprite-reviewer` agent definition (`.claude/agents/sprite-reviewer.md`), batch numbers 1-4 assigned by you.
 - Each prompt MUST contain only: the literal absolute paths of its classes' sheets, the rubric below, and the literal output paths `S/review1/findings_<class>.json`. You MUST NOT pass implementer notes, plan decisions or earlier verdicts, because a reviewer that reads the author's reasoning tends to agree with it.
-- The rubric MUST be: the weapon sits in the drawn fist and leaves it along the hand; it goes behind the body only when the hand is drawn behind it; it does not cross the face (a small overlap is fine where the user allowed it, e.g. the thief's kneel), torso or legs, or go below the ground line; staff-family weapons are full-length, upright and planted on the ground in idle and kneel frames; no angle jump over about 120 degrees between consecutive frames of one animation unless the hand itself turns; consistent stow behaviour; swords at default size, hammers and axes 1.5x.
+- The rubric MUST be the following text (rubric v2, the user's request of 2026-12-12), quoted in full in every reviewer prompt:
+
+  > Judge each sheet the way the user does: at game scale first (would a player notice it in battle?), then zoom in only to confirm. Criteria, in priority order:
+  >
+  > R1 HANDLING. The weapon is used the way that kind of weapon is used. Swords, katanas, rapiers, knives, great swords: gripped at the hilt, blade pointing away from the hand. Axes and hammers: gripped on the lower haft, head away from the hand; may rest head-down or be planted when kneeling. Staffs (all six, full-length poles): at rest (idle, kneel) upright and planted; in every other frame gripped at the midpoint, with two hands where two fists are drawn, rotating about the hand, never swung from the base. Nunchaku: handle in the fist. Claws: on the fist. A weapon handled wrongly for its kind is a BLOCKER.
+  >
+  > R2 HELD. The weapon sits in the drawn fist and leaves it along the hand at a plausible wrist angle. Detached, gripped by the sleeve, or leaving sideways across the knuckles by 3+ px: BLOCKER.
+  >
+  > R3 MOTION. Read each row left to right as an animation. The weapon's leading end follows a continuous arc; a jump of the leading end of more than 90 degrees between consecutive frames, without the hand itself turning, is a BLOCKER. Each cell label shows the weapon's angle to help. Accepted: the one-frame change between a planted rest hold and its neighbouring frame.
+  >
+  > R4 FACE. The weapon does not cover the eyes or most of the face: BLOCKER. Touching a hat brim, helmet edge, plume or chin by a few px: MINOR. Accepted: the thief's kneel.
+  >
+  > R5 BODY. Through the torso or head with the hand drawn in front, or in front of the body with the hand drawn behind: BLOCKER. A weapon lying in front of the legs, robe or knees while its hand is in front is CORRECT, not a defect.
+  >
+  > R6 GROUND. More than 4 px below the ground line on a non-drop frame: BLOCKER. 1-4 px: not a defect, do not report. A blade tip or weapon head resting on the ground is correct.
+  >
+  > R7 CONSISTENCY. The class treats the same pose the same way (stow / show): MINOR unless a full-length weapon vanishes with a free weapon hand.
+  >
+  > R8 SIZE. Swords default size; hammers and axes 1.5x: MINOR.
+  >
+  > ACCEPTED BY THE USER, never report: weapons across the legs with the hand in front (red mage cast / hurt, red wizard hurt); the thief's knife nearly hidden for one frame on thrust_draw; a blade kneeling with its tip on the ground in front; axes and hammers upright for the knight only when kneeling and resting on the ground for others; the white wizard's kneeling hammer across her knees; dips of 4 px or less under the ground.
+  >
+  > Severity: BLOCKER = a player would notice at game scale. MINOR = visible only when zoomed or arguable. Do not measure and report pixel depths that the rubric says to ignore; do not act as a detector.
+
 - Each findings file MUST hold `sheets_read` (every sheet path opened), at most 15 rows per class, most severe first, each `{class, family, key, defect, severity: BLOCKER|MINOR, fix_class: DATA|ART}` with a one-sentence defect, and a verdict per (class, family): `PASS`, `PASS_WITH_NOTES` or `FAIL`.
 - The prompt MUST tell the reviewer to Read every sheet image, because a verdict from metrics or lint alone is invalid.
 - You MUST validate every file with `S/tools/check_findings.py` (valid JSON, required fields, allowed values, row cap, a verdict for every unit, every unit's sheet in `sheets_read`). An invalid or missing file follows Failure Handling.

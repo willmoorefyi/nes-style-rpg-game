@@ -1,7 +1,8 @@
 /**
  * Validator of `assets/data/weapon-motion.yaml` (pass HW, docs/HERO_WEAPON_PLAN.md 2.3): every family has a known
  * profile, every profile its motion, the fallback chain ends on `attack`, class overrides name known families and
- * profiles; the idle hold (D-HW34) names known families, frame names, an angle and per-class numbers.
+ * profiles; the idle hold (D-HW34) names known families, frame names, an angle and per-class numbers; the midpoint
+ * grip (D-HW37) names known families and fractions.
  */
 import { ValidationError } from './schemaValidation.js';
 import { MOTION_PROFILES, WEAPON_FAMILIES, type WeaponMotionData } from '../types/weapons.js';
@@ -48,7 +49,21 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
   }
   if (d.idleHold !== undefined) validateIdleHold(d.idleHold);
   if (d.groundRule !== undefined) validateGroundRule(d.groundRule);
+  // S11: a staff angle on a frame the staff is planted on would never show, so the planted frames are passed in.
+  if (d.midGrip !== undefined) validateMidGrip(d.midGrip, stavesPlanted(d.idleHold, d.midGrip));
   return data as WeaponMotionData;
+}
+
+/** The frames on which a weapon of a midGrip family is planted by an idleHold hold for every class (no forClasses). */
+function stavesPlanted(hold: unknown, mid: unknown): Set<string> {
+  const out = new Set<string>();
+  const fams = isObj(mid) && Array.isArray(mid.families) ? mid.families : [];
+  const holds = isObj(hold) && Array.isArray(hold.holds) ? hold.holds : [];
+  for (const s of holds) {
+    if (!isObj(s) || s.forClasses !== undefined || !Array.isArray(s.families) || !Array.isArray(s.frames)) continue;
+    if (s.families.some((f) => fams.includes(f))) for (const f of s.frames) if (typeof f === 'string') out.add(f);
+  }
+  return out;
 }
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -110,6 +125,43 @@ function validateGroundRule(r: unknown): void {
   need(isNum(rr.tolerance) && rr.tolerance >= 0, 'groundRule.tolerance: expected a number >= 0');
   need(isNum(rr.maxTurn) && rr.maxTurn > 0 && rr.maxTurn <= 90, 'groundRule.maxTurn: expected degrees in (0, 90]');
   need(isNum(rr.slide) && rr.slide >= 0, 'groundRule.slide: expected a number >= 0');
+}
+
+/** A midpoint-grip fraction: the head art must stay beyond the hand and the foot below it, so [0.1, 0.9].
+ *  Rule S9 (hw-weapons-v2): the hand stays near the middle, so [0.4, 0.6]. */
+const isFraction = (v: unknown): boolean => isNum(v) && v >= 0.4 && v <= 0.6;
+
+/** A staff angle (rule S11): degrees in [0, 360), a whole number of 11.25-degree steps (the art has 32 angles). */
+const isGridAngle = (v: unknown): boolean => isNum(v) && v >= 0 && v < 360 && Number.isInteger(v / 11.25);
+
+/** `midGrip` (D-HW37): known families, a fraction in [0.1, 0.9], classes of {fraction?, frames?: {<frame>: {fraction?,
+ *  flip?}}}.
+ *  Rules S9-S11 (hw-weapons-v2): the fractions in [0.4, 0.6] (the hand at one place on the staff, the midpoint unless a
+ *  class states a visual reason), no per-frame `frames` (fraction, flip: the staff slid through the hand and turned end
+ *  for end), and per class `angles`: {<frame>: degrees on the 32-angle grid}, never on a planted hold frame. */
+function validateMidGrip(m: unknown, planted: ReadonlySet<string>): void {
+  need(isObj(m), 'midGrip: expected an object');
+  const mm = m as Record<string, unknown>;
+  for (const k of Object.keys(mm)) need(['families', 'fraction', 'classes'].includes(k), `midGrip.${k}: unknown key`);
+  need(Array.isArray(mm.families) && mm.families.length > 0 && mm.families.every(isFamily), 'midGrip.families: expected known families');
+  need(isFraction(mm.fraction), 'midGrip.fraction: expected a number in [0.4, 0.6] (rule S9)');
+  if (mm.classes === undefined) return;
+  need(isObj(mm.classes), 'midGrip.classes: expected an object');
+  for (const [id, c] of Object.entries(mm.classes as Record<string, unknown>)) {
+    const at = `midGrip.classes.${id}`;
+    need(isObj(c), `${at}: expected an object`);
+    const cc = c as Record<string, unknown>;
+    // S9 / S10: the per-frame fraction and the flip are refused by name, so an old entry says why it is wrong.
+    need(cc.frames === undefined, `${at}.frames: per-frame fraction and flip are retired (rules S9, S10); give the staff's angle in ${at}.angles`);
+    for (const k of Object.keys(cc)) need(['fraction', 'angles'].includes(k), `${at}.${k}: unknown key`);
+    if (cc.fraction !== undefined) need(isFraction(cc.fraction), `${at}.fraction: expected a number in [0.4, 0.6] (rule S9)`);
+    if (cc.angles === undefined) continue;
+    need(isObj(cc.angles), `${at}.angles: expected an object`);
+    for (const [name, a] of Object.entries(cc.angles as Record<string, unknown>)) {
+      need(isGridAngle(a), `${at}.angles.${name}: expected degrees in [0, 360) on the 32-angle grid (11.25 a step)`);
+      need(!planted.has(name), `${at}.angles.${name}: a planted hold frame (idleHold) keeps its hold`);
+    }
+  }
 }
 
 /** One hold override: dx, angle, fist [x, y], z; `frames` only at the class level. */

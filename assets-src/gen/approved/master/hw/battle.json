@@ -388,10 +388,11 @@
     10.88,
     52.56
    ],
-   "angle": 226.18,
+   "angle": 45.0,
    "hand": "n",
    "z": "front",
    "residual": 0.748,
+   "prior": 45.0,
    "fit": {
     "ok": true,
     "forearm": 116.18,
@@ -399,7 +400,7 @@
      13.19,
      47.56
     ],
-    "offset": 20.0,
+    "offset": 18.82,
     "align": "perp",
     "n": 48
    },
@@ -2662,10 +2663,11 @@
     11.1,
     52.03
    ],
-   "angle": 225.84,
+   "angle": 45.0,
    "hand": "n",
    "z": "front",
    "residual": 0.834,
+   "prior": 45.0,
    "fit": {
     "ok": true,
     "forearm": 145.84,
@@ -2673,7 +2675,7 @@
      16.5,
      48.17
     ],
-    "offset": -10.0,
+    "offset": -10.84,
     "align": "perp",
     "n": 152
    },

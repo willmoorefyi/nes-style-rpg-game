@@ -75,10 +75,304 @@ idleHold:
 # D-HW36: a weapon (every family, every frame but a `drop` grip and a planted hold) whose lowest px would sit more
 # than `tolerance` native px below the ground line is turned about its grip toward level, in whole 11.25-degree
 # steps, at most `maxTurn` degrees, then slid along its axis by up to `slide` native px (src/scenes/battle/weapon/groundRule.ts).
+# hw-weapons-v2: tolerance 4 (was 1): the user, 2026-12-12, on dips of 2-4 px below the ground: "totally fine", so the
+# rule no longer turns a weapon that barely dips.
 groundRule:
-  tolerance: 1
+  tolerance: 4
   maxTurn: 67.5
   slide: 2
+
+# D-HW37, the staff handling rules (user ruling 2026-12-12: "a fighter holds a staff at its midpoint when fighting ...
+# and rotates it around"): a staff-family weapon is held at its midpoint on every frame but a planted hold (above: READY,
+# its breathing drop, the kneel) and a `drop` grip. The weapon slides along its own axis so the drawn fist sits
+# `fraction` of the pole's length from its foot (0.5: half each side; src/scenes/battle/weapon/midGrip.ts). Per class:
+# its own `fraction`, and per hero frame `fraction` or `flip: true` (the staff turned end for end about the hand, the
+# same line through the fist: the head on the other side, so it travels a continuous arc, rule S5).
+midGrip:
+  families: [staff]
+  fraction: 0.5
+  # S5 (hw-weapons-v2): the flips that keep the head on a continuous arc through each animation (the recorded hand
+  # lines kept; a jump of the head over 90 degrees between consecutive frames otherwise).
+  # S7: a per-frame fraction where the midpoint put half the pole across the face (viewed at 3x and 4x, hw-weapons-v2).
+  # S9-S11 (hw-weapons-v2, D-HW37 "Staff handling rules"): the flips and per-frame fractions above are retired (the
+  # staff slid through the hand and swapped ends). One fraction per class (0.5 unless stated); per frame `angles`: the
+  # staff's own angle (degrees, 0 = screen-left, 90 = up), turning the pole about the same fist.
+  classes:
+    warrior:
+      angles:
+        slash_b1: 101.25
+        slash_wind: 101.25
+        slash_strike: 11.25
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 45
+        cast: 45
+        cast_release: 45
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 33.75
+    knight:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 45
+        cast: 45
+        cast_release: 45
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 33.75
+    ninja:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 45
+        cast: 45
+        cast_release: 45
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 33.75
+    monk:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 45
+        cast: 45
+        cast_release: 45
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 33.75
+    master:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 45
+        cast: 45
+        cast_release: 45
+        victory: 112.5
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 33.75
+    white_mage:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 123.75
+        cast: 123.75
+        cast_release: 123.75
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 11.25
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 0
+        item: 33.75
+        evade: 33.75
+    white_wizard:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 123.75
+        cast: 123.75
+        cast_release: 123.75
+        victory: 112.5
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 33.75
+    black_mage:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 123.75
+        cast: 123.75
+        cast_release: 123.75
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 135
+    black_wizard:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 123.75
+        cast: 123.75
+        cast_release: 123.75
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 135
+    red_mage:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 123.75
+        cast: 123.75
+        cast_release: 123.75
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 101.25
+    red_wizard:
+      angles:
+        slash_b1: 112.5
+        slash_wind: 112.5
+        slash_strike: 22.5
+        slash_b2: 348.75
+        slash_follow: 326.25
+        slash_b3: 11.25
+        cast_gather: 45
+        cast_rise: 123.75
+        cast: 123.75
+        cast_release: 123.75
+        victory: 135
+        victory_b: 45
+        walk_a: 33.75
+        walk_b: 33.75
+        run_a: 33.75
+        run_b: 33.75
+        hurt: 33.75
+        ready_gauge: 33.75
+        defend: 33.75
+        offhand: 33.75
+        chant_b: 33.75
+        item: 33.75
+        evade: 33.75
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
 classes:

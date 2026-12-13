@@ -120,6 +120,16 @@ describe('D-HW36 ground rule: the maths', () => {
     expect(bad({ tolerance: 1, maxTurn: 45, slide: 2, cap: 1 })).toThrow(/groundRule.cap: unknown key/);
     expect(bad({ tolerance: 1, maxTurn: 45, slide: 2 })).not.toThrow();
   });
+  it('hw-weapons-v2: the shipped rule tolerates 4 px (the user: dips of 2-4 px are "totally fine"), 5 px is moved', () => {
+    const shipped = motion().groundRule!;
+    expect(shipped).toEqual({ tolerance: 4, maxTurn: 67.5, slide: 2 });
+    const dip4 = at(24, 30, 50);                      // straight down: 30 px of blade under the fist, 4 px under the line
+    expect(sink(dip4)).toBe(4);
+    expect(restOnGround(dip4, SWORD, 1, FOOT, shipped)).toBe(dip4);
+    const dip5 = at(24, 30, 51);
+    expect(sink(restOnGround(dip5, SWORD, 1, FOOT, shipped))).toBeLessThanOrEqual(4);
+    expect(restOnGround(dip5, SWORD, 1, FOOT, shipped)).not.toBe(dip5);
+  });
 });
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];

@@ -14,6 +14,7 @@ import { namedFrame, placeNamed, placeWeapon, placeholderBar, unionBox, WHIRL_ST
 import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
 import { idleHoldFor, placeHeld, type HeldPose } from './idleHold.js';
 import { restOnGround } from './groundRule.js';
+import { midFramesCached, midGrip, midGripFor, type MidPose } from './midGrip.js';
 import { classOfSheet } from './weaponProfiles.js';
 
 export class HeroWeaponView {
@@ -95,15 +96,24 @@ export class HeroWeaponView {
   }
 
   /** A rotated weapon at frame `name`: upright and planted on a standing-hold frame (D-HW34), else at its grip.
-   *  D-HW36: every placement but a planted hold and a `drop` grip is then rested on the ground (groundRule.ts). */
+   *  D-HW36: every placement but a planted hold and a `drop` grip is then rested on the ground (groundRule.ts).
+   *  D-HW37: a staff with no hold on this frame (and no `drop` grip) is held at its midpoint (midGrip.ts): the ground
+   *  rule then reads the same moved frames, so it turns the staff about the fist, not about the frame's old grip. */
   private placeAngled(name: string, g: Grip, wf: WeaponFrames): Placement | null {
     const foot = this.hero.footRow;
     const h = this.holdAt(name);
     const held = h && foot !== undefined ? placeHeld(g, h, wf.frames, WEAPON_SCALE, foot) : null;
     if (held?.planted) return held;
-    const p = held ?? placeWeapon(g, wf.frames, WEAPON_SCALE);
+    const mid = !held && !g.drop ? this.midAt(name) : null;
+    const frames = mid ? midFramesCached(wf.frames, mid.fraction) : wf.frames;
+    const p = held ?? placeWeapon(mid ? midGrip(g, mid) : g, frames, WEAPON_SCALE);
     if (!p || foot === undefined || g.drop) return p;
-    return restOnGround(p, wf.frames, WEAPON_SCALE, foot, this.art.motion?.groundRule);
+    return restOnGround(p, frames, WEAPON_SCALE, foot, this.art.motion?.groundRule);
+  }
+
+  /** The midpoint grip (D-HW37) of frame `name` with the current weapon, or null. */
+  private midAt(name: string): MidPose | null {
+    return midGripFor(this.art.motion?.midGrip, classOfSheet(this.hero.id), name, this.item?.family);
   }
 
   /** The hold (D-HW34) of frame `name` with the current weapon, or null; none without the sheet's soles row. */

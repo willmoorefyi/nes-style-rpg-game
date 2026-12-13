@@ -6,6 +6,7 @@
  * the thief's kneel holds it in his front fist (a per-frame override); a level hold angle is refused and guarded.
  * D-HW36: the holds are a list (the staff hold first); every placement that is not planted is rested by the ground
  * rule (groundRule.test.ts), so the "recorded" placements below are the recorded grip after that rule.
+ * D-HW37: off the planted holds a staff is held at its midpoint (midGrip.test.ts).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -14,6 +15,7 @@ import { Sprite, Texture } from 'pixi.js';
 import { idleHoldFor, placeHeld } from '../../../../src/scenes/battle/weapon/idleHold.js';
 import { placeWeapon, type Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
 import { restOnGround } from '../../../../src/scenes/battle/weapon/groundRule.js';
+import { midFrames, midGrip, midGripFor } from '../../../../src/scenes/battle/weapon/midGrip.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
 import { validateWeaponMotion } from '../../../../src/core/schemaValidationWeaponMotion.js';
@@ -155,14 +157,23 @@ describe('D-HW34 idle hold: only staves on idle frames change', () => {
       expect(idleHoldFor(hold, 'white_mage', 'ready', item(id).family)).toBeNull();
     }
   });
-  it('a staff keeps its recorded placement on every non-idle frame, and changes on the idle ones', () => {
+  // D-HW37: off the planted holds a staff is held at its midpoint (midGrip.ts), so its "recorded" placement is the
+  // recorded fist and angle with the weapon frames' grip moved to the midpoint, then the ground rule.
+  const midway = (f: string) => {
+    const pose = midGripFor(m.midGrip, 'white_mage', f, 'staff')!;    // the frame's own fraction and flip (S9-S11: the class's fraction and the frame's staff angle)
+    const frames = midFrames(weapons.weapons.staff.frames, pose.fraction);
+    const g = midGrip(sheet('white_mage').grips![f] as Grip, pose);
+    return { frames, p: placeWeapon(g, frames, 2)! };
+  };
+  it('a staff is held at its midpoint on every non-idle frame (D-HW37), and planted on the idle ones', () => {
     const v = view('staff');
     for (const f of ['slash_wind', 'slash_strike', 'slash_follow', 'slash_b1', 'walk_a', 'cast', 'defend', 'ready_gauge', 'hurt']) {
-      expect(v.boxAt(f)).toEqual(recorded('staff', f));
+      const { frames, p } = midway(f);
+      expect(v.boxAt(f)).toEqual(restOnGround(p, frames, 2, footRowOf(atlas, 'white_mage@hw'), m.groundRule).box);
+      expect(v.boxAt(f)).not.toEqual(recorded('staff', f));                  // no longer at the recorded grip
     }
-    // D-HW36: most of those frames do not sink, so the ground rule leaves them at the recorded grip itself
-    const raw = (f: string) => placeWeapon(sheet('white_mage').grips![f] as Grip, weapons.weapons.staff.frames, 2)!.box;
-    expect(['slash_wind', 'defend', 'ready_gauge'].filter((f) => v.boxAt(f)!.y === raw(f).y).length).toBeGreaterThan(0);
+    // D-HW36: most of those frames do not sink, so the ground rule leaves them at the midpoint placement itself
+    expect(['slash_wind', 'defend', 'ready_gauge'].filter((f) => v.boxAt(f)!.y === midway(f).p.box.y).length).toBeGreaterThan(0);
     expect(v.boxAt('ready')).not.toEqual(recorded('staff', 'ready'));
     expect(v.boxAt('ready')!.y + v.boxAt('ready')!.height).toBe((footRowOf(atlas, 'white_mage@hw') + 1) * 2);
   });

@@ -2,6 +2,10 @@
  * Pass HW D-HW36: the review sheets place weapons as the game does. HeroWeaponView (idle hold, hafted kneel hold,
  * ground rule) against its Python twin (hero_hw_poses.HoldAtlas.placement through hero_hw_ground.py --cases) on the
  * real atlas, every class with seven weapons on ten frames; at least 40 of the cases are moved by the ground rule.
+ * D-HW37: and the midpoint grip of the staff family (hero_hw_mid.py): three staves, sixteen frames, at least 150 staff
+ * cases held at the midpoint.
+ * S9-S11 (hw-weapons-v2): the staff angle table (weapon-motion.yaml midGrip.classes.<cls>.angles) on its frames, the
+ * bridges included; at least 250 staff cases carry a table angle.
  */
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
@@ -22,8 +26,13 @@ const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8'
 const m = motion();
 const CLASSES = ['warrior', 'knight', 'thief', 'ninja', 'monk', 'master', 'white_mage', 'white_wizard', 'black_mage',
   'black_wizard', 'red_mage', 'red_wizard'];
-const WEAPONS = ['long_sword', 'great_axe', 'hand_axe', 'staff', 'hammer', 'masamune', 'giant_sword'];
-const FRAMES = ['ready', 'kneel_in1', 'kneel', 'kneel_b', 'cast', 'hurt', 'walk_a', 'chant_b', 'slash_follow', 'victory_b'];
+const WEAPONS = ['long_sword', 'great_axe', 'hand_axe', 'staff', 'hammer', 'masamune', 'giant_sword', 'wizard_staff', 'heal_staff'];
+// D-HW37: the midpoint grip's flipped and per-frame-fraction frames too (slash_wind, slash_strike, slash_b2,
+// cast_gather, walk_b, victory: weapon-motion.yaml midGrip.classes).
+// S11: and the staff angle table's frames, the bridges included (slash_b1, slash_b3, cast_rise, cast_release).
+const FRAMES = ['ready', 'kneel_in1', 'kneel', 'kneel_b', 'cast', 'hurt', 'walk_a', 'chant_b', 'slash_follow', 'victory_b',
+  'slash_wind', 'slash_strike', 'slash_b2', 'cast_gather', 'walk_b', 'victory', 'slash_b1', 'slash_b3', 'cast_rise',
+  'cast_release', 'run_a', 'run_b', 'defend', 'offhand', 'evade', 'ready_gauge'];
 
 interface Py { index: number; x: number; y: number; z: 'front' | 'back' }
 
@@ -56,5 +65,10 @@ describe('D-HW36 ground rule and holds: the runtime and the review twin agree on
       if (raw.index !== p.index && raw.index === (grips[f].a ?? raw.index) && !(f.startsWith('kneel') || f === 'ready')) moved++;
     });
     expect(moved).toBeGreaterThanOrEqual(40);
+    const staves = cases.filter(([, w, f]) => items.find((i) => i.id === w)!.family === 'staff'
+      && !m.idleHold!.holds[0].frames.includes(f));
+    expect(staves.length).toBeGreaterThanOrEqual(150);
+    const angled = staves.filter(([cls, , f]) => m.midGrip?.classes?.[cls]?.angles?.[f] !== undefined);
+    expect(angled.length).toBeGreaterThanOrEqual(250);
   });
 });

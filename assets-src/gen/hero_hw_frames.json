@@ -985,6 +985,205 @@
     "warrior": {"victory_b": {"prior": 50}},
     "white_wizard": {"cast": {"angle": 315.0, "at": [59.5, 51.5], "lock": true}}
    }
+  },
+  {
+   "changed": {
+    "ninja": {
+     "cast": {"post": "d9f42fc8.402ce3c4.6d029fe4", "pre": "d9f42fc8.711da1fc.-", "why": "regripped"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "184e71b2.38b961e0.e245d0c2",
+      "pre": "184e71b2.711da1fc.-",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "184e71b2.38b961e0.e245d0c2",
+      "pre": "184e71b2.711da1fc.-",
+      "why": "derived"
+     },
+     "chant_b": {"post": "b1c8a61a.4706a293.520e4ee9", "pre": "b1c8a61a.711da1fc.-", "why": "regripped"},
+     "defend": {"post": "9492ec0f.328dfbeb.23ee03ea", "pre": "9492ec0f.711da1fc.-", "why": "regripped"},
+     "offhand": {"post": "6f351834.27e2a23f.03bd3343", "pre": "6f351834.711da1fc.-", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v2, fix round: grip-only recipe rows of gen/hero_hw.yaml, no redraw. ninja: new locks on the drawn free fist for cast (57, 50), chant_b (55, 53), defend (56, 47) and offhand (65, 48) at 325 deg (were stowed: a full-length staff vanished mid-cast, rubric R7). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v2-ninja",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v2-ninja key: it carries that key's new grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-v2-ninja changed (a prior, an angle, or a new lock on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "ninja": {
+     "cast": {"angle": 325.0, "at": [57, 50], "lock": true, "z": "front"},
+     "chant_b": {"angle": 325.0, "at": [55, 53], "lock": true, "z": "front"},
+     "defend": {"angle": 325.0, "at": [56, 47], "lock": true, "z": "front"},
+     "offhand": {"angle": 325.0, "at": [65, 48], "lock": true, "z": "front"}
+    }
+   }
+  },
+  {
+   "changed": {
+    "monk": {
+     "cast": {"post": "fc2aa497.253487b0.3bd1dde7", "pre": "fc2aa497.02f8bf2d.26889379", "why": "regripped"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "440ea0b6.d1296b15.41d2cd36",
+      "pre": "440ea0b6.d1296b15.40a74ce0",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "440ea0b6.d1296b15.41d2cd36",
+      "pre": "440ea0b6.d1296b15.40a74ce0",
+      "why": "derived"
+     }
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v2, fix round: grip-only recipe rows of gen/hero_hw.yaml, no redraw. monk: cast prior 40 (the brief's 290 sat square to the hand's line and picked its back end, 221 deg: every blade swung ~190 deg into cast_rise and back, rubric R3). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v2-monk",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v2-monk key: it carries that key's new grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-v2-monk changed (a prior, an angle, or a new lock on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"monk": {"cast": {"prior": 40}}}
+  },
+  {
+   "changed": {
+    "master": {
+     "cast": {"post": "cbec369e.7484fcde.1339729c", "pre": "cbec369e.7484fcde.97ecc342", "why": "regripped"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "0715c1c6.314d3ebe.6c98df8f",
+      "pre": "0715c1c6.314d3ebe.d89c26b7",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "0715c1c6.314d3ebe.6c98df8f",
+      "pre": "0715c1c6.314d3ebe.d89c26b7",
+      "why": "derived"
+     },
+     "kneel": {"post": "8dd0a86b.46e0ae3a.da819385", "pre": "8dd0a86b.46e0ae3a.76d5c5ce", "why": "regripped"},
+     "kneel_b": {
+      "from": ["kneel"],
+      "kind": "drop",
+      "post": "967f712d.4c6a496c.664d6fea",
+      "pre": "967f712d.4c6a496c.a9c8fbd4",
+      "why": "derived"
+     },
+     "kneel_in2": {
+      "from": ["kneel", "ready"],
+      "kind": "bridge",
+      "post": "0104f06e.a78495b8.7e88da37",
+      "pre": "0104f06e.332590b6.ae5627e6",
+      "why": "derived"
+     }
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v2, fix round: grip-only recipe rows of gen/hero_hw.yaml, no redraw. master: cast prior 45 and kneel prior 45 (the briefs' 290 and 270 sat square to the hand's line and picked its back end, 226 deg: every blade swung ~100 deg into cast_rise and ~124 deg into kneel_in2, rubric R3). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v2-master",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v2-master key: it carries that key's new grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-v2-master changed (a prior, an angle, or a new lock on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"master": {"cast": {"prior": 45}, "kneel": {"prior": 45}}}
+  },
+  {
+   "changed": {
+    "white_wizard": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "3010c08c.42130c7a.41ca19b9",
+      "pre": "3010c08c.42130c7a.2281c565",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "7bf20bd0.9028747f.41ca19b9",
+      "pre": "7bf20bd0.9028747f.2281c565",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "3010c08c.42130c7a.41ca19b9", "pre": "3010c08c.42130c7a.2281c565", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v2, fix round: grip-only recipe rows of gen/hero_hw.yaml, no redraw. white_wizard: slash_follow lock angle 203 -> 23 (the same line through the fist, its forward end: every blade pointed back along the ground, a ~146 deg flip from slash_b2, rubric R3). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v2-white_wizard",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v2-white_wizard key: it carries that key's new grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-v2-white_wizard changed (a prior, an angle, or a new lock on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"white_wizard": {"slash_follow": {"angle": 23.0, "at": [55.9, 62.0], "lock": true}}}
+  },
+  {
+   "changed": {
+    "black_wizard": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "3b1c8592.48744d2b.b81adecd",
+      "pre": "3b1c8592.48744d2b.1b79bbdc",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "1985b3c2.d8a608f6.9462c5b5",
+      "pre": "1985b3c2.d8a608f6.5dd70c83",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "3b1c8592.48744d2b.b81adecd", "pre": "3b1c8592.48744d2b.1b79bbdc", "why": "regripped"}
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v2, fix round: grip-only recipe rows of gen/hero_hw.yaml, no redraw. black_wizard: slash_follow prior 15 (the brief's 225 picked the back end of the hand's line, 196 deg: every blade flipped ~146 deg from slash_b2, rubric R3). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v2-black_wizard",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v2-black_wizard key: it carries that key's new grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-v2-black_wizard changed (a prior, an angle, or a new lock on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"black_wizard": {"slash_follow": {"prior": 15}}}
+  },
+  {
+   "changed": {
+    "red_wizard": {
+     "cast": {"post": "6ea873bb.a429f8e1.63e29c61", "pre": "6ea873bb.711da1fc.-", "why": "regripped"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "66151693.a429f8e1.a3c318a1",
+      "pre": "66151693.711da1fc.-",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "66151693.a429f8e1.a3c318a1",
+      "pre": "66151693.711da1fc.-",
+      "why": "derived"
+     }
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-v2, fix round: grip-only recipe rows of gen/hero_hw.yaml, no redraw. red_wizard: cast new lock on the drawn gloved fist at the hip (56, 52) at 0 deg (was stowed while the other hand casts, rubric R7). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-v2-red_wizard",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-v2-red_wizard key: it carries that key's new grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-v2-red_wizard changed (a prior, an angle, or a new lock on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {"red_wizard": {"cast": {"angle": 0.0, "at": [56, 52], "lock": true, "z": "front"}}}
   }
  ],
  "weapons": {

@@ -390,6 +390,11 @@ black_mage:
     tool: ChatGPT (user Drive pipeline)
 black_wizard:
   grips:
+  # hw-weapons-v2 R3 (katana flips, every blade family: the grips are the class's, shared by all weapons): the brief's
+  # slash_follow prior (225) picked the back end of the hand's line (196): the blade flipped ~146 deg from slash_b2;
+  # the brief now names the forward end of the same line
+    slash_follow:
+      prior: 15
     chant_b:
       angle: 325.0
       at:
@@ -1476,6 +1481,13 @@ knight:
     tool: ChatGPT (user Drive pipeline)
 master:
   grips:
+  # hw-weapons-v2 R3 (katana flips, every blade family: the grips are the class's, shared by all weapons): the brief's
+  # cast (290) and kneel (270) priors sat almost square to the hand's line, so the solver took its back end (226, 226)
+  # and the blade swung ~100 / ~124 deg into cast_rise / kneel_in2; the brief now names the forward end of the same line
+    cast:
+      prior: 45
+    kneel:
+      prior: 45
     flail_whirl:
       z: back
     slash_follow:
@@ -1798,6 +1810,11 @@ master:
     tool: ChatGPT (user Drive pipeline)
 monk:
   grips:
+  # hw-weapons-v2 R3 (katana flips, every blade family: the grips are the class's, shared by all weapons): the brief's
+  # cast prior (290) sat almost square to the hand's line, so the solver took its back end (221) and the blade swung
+  # ~190 deg from cast_gather (0) and back on the bridges; the brief now names the forward end of the same line
+    cast:
+      prior: 40
     flail_whirl:
       z: back
     kneel:
@@ -2324,12 +2341,36 @@ monk:
     tool: hand redraw (hero_hw_redraw.py, repair batch D)
 ninja:
   grips:
-    cast:
-      stow: true
-    chant_b:
-      stow: true
-    defend:
-      stow: true
+    cast:  # hw-weapons-v2 R7: the free weapon hand is drawn at the hip, was stowed (the staff vanished mid-cast); new lock on that fist, the staff at its midpoint (weapon-motion.yaml midGrip angles)
+      angle: 325.0
+      at:
+      - 57
+      - 50
+      lock: true
+      placed:
+      - 11
+      - 5
+      z: front
+    chant_b:  # hw-weapons-v2 R7: a clenched fist at the hip in front of the body, was stowed (marked on its lower right: nearer, the marker-hole fill would close the gap by the sleeve); new lock on that fist, the staff at its midpoint (weapon-motion.yaml midGrip angles)
+      angle: 325.0
+      at:
+      - 55
+      - 53
+      lock: true
+      placed:
+      - 3
+      - 6
+      z: front
+    defend:  # hw-weapons-v2 R7: a clenched fist at the right hip, was stowed; new lock on that fist, the staff at its midpoint (weapon-motion.yaml midGrip angles)
+      angle: 325.0
+      at:
+      - 56
+      - 47
+      lock: true
+      placed:
+      - 2
+      - 6
+      z: front
     evade:
       angle: 330.0
       at:
@@ -2393,8 +2434,16 @@ ninja:
       placed:
       - 11
       - 23
-    offhand:
-      stow: true
+    offhand:  # hw-weapons-v2 R7: a clenched fist at the back hip, was stowed; new lock on that fist, the staff at its midpoint (weapon-motion.yaml midGrip angles)
+      angle: 325.0
+      at:
+      - 65
+      - 48
+      lock: true
+      placed:
+      - 0
+      - 9
+      z: front
     punch_recover:  # HW2-04 (batch G1P): new lock on the drawn fist, was unlocked (marker grip 20.13, 43.92 at 298.2 on the sleeve)
       angle: 90.0
       at:
@@ -3351,8 +3400,16 @@ red_mage:
     tool: hand redraw (hero_hw_redraw.py, repair batch D)
 red_wizard:
   grips:
-    cast:
-      stow: true
+    cast:  # hw-weapons-v2 R7: a gloved fist at the hip, was stowed while the other hand casts; blade forward level, within 90 deg of cast_gather (67.5); new lock on that fist, the staff at its midpoint (weapon-motion.yaml midGrip angles)
+      angle: 0.0
+      at:
+      - 56
+      - 52
+      lock: true
+      placed:
+      - 12
+      - 6
+      z: front
     chant_b:
       kind: none
     defend:
@@ -5487,8 +5544,10 @@ white_wizard:
       placed:
       - 14
       - 5
+    # hw-weapons-v2 R3: the lock's 203 pointed the blade back along the ground, a ~146 deg flip from slash_b2 (349)
+    # with the fist in place; the same line through the fist, its forward end (every blade family)
     slash_follow:
-      angle: 203.0
+      angle: 23.0
       at:
       - 55.9
       - 62.0

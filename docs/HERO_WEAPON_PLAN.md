@@ -902,6 +902,63 @@ grip by nearest source px.
     on kneel_in2, kneel, kneel_b (NEW_DEFECT), so their kneeling hammers follow the ground rule like the warrior's.
     Not re-reviewed (the SOP allows no second fix round).
 
+- **D-HW37 (P2, Staff handling rules (user ruling 2026-12-12), batch hw-weapons-v2; the user: "a fighter holds a staff
+  at its midpoint when fighting (oftentimes with two hands - one at the base, one at the midpoint) and rotates it around
+  when fighting"; on the master: "between 'Strike' and 'b2' the edge of the staff he is holding flips unnaturally").**
+  The rules (the orchestrator's synthesis, recorded verbatim):
+  - S1. A staff is a full-length wooden pole topped by a wizard's implement. All six staff-family items (staff, power_staff, iron_staff, heal_staff, mage_staff, wizard_staff) follow these rules. They are never swung from the base like a sword.
+  - S2. At rest (idle `ready`, `idle_b`, and the kneel frames): upright, parallel to the body, foot planted on the ground, shaft through the weapon fist. Unchanged from today.
+  - S3. In every other frame (walk, attack, cast, chant, hurt, evade, victory, item ...): the weapon fist grips the staff at its MIDPOINT, so about half the pole extends on each side of the hand. Today the fist is about 8 px from the foot.
+  - S4. Two hands: on frames where two fists are drawn on the weapon's line (the recipe's two-hand grips), the shaft runs through BOTH fists: the lead hand at the midpoint, the other hand between the midpoint and the base. Find out what the recorded data offers for the second fist (grep `two`, `hands`, `fists` in W/assets-src/gen/hero_grip.py, hero_hw.py, hero_hw.yaml and the approved battle.json) and use it; if only one point is recorded, keep the recorded angle (it was measured through both fists) and centre the staff so both drawn fists lie on the shaft; verify on zooms.
+  - S5. Motion: the staff rotates about the hand. Its head (the implement end) must travel a continuous arc through an animation: between consecutive frames of one animation (bridge frames included) the head end must not jump by more than 90 degrees unless the drawn hand itself turns. In particular fix the master's attack between `slash_strike` and `slash_b2`, where the staff's end flips. Check every class's staff animations for such flips and fix them (bridge rows, grip angle, or the ground rule's turn direction).
+  - S6. Ground: neither end may sit more than 4 px below the ground line on a non-drop frame. With the midpoint grip this should rarely trigger. When the ground rule does turn a staff, it must turn the way that keeps S5 (not flip the head to the other side).
+  - S7. Face and body: the shaft must not cover the eyes / face. It may pass in front of the torso or legs when its hand is drawn in front, and behind them when the hand is behind.
+  - S8. Victory and other raised poses: held at the midpoint like any non-rest frame, unless the pose clearly plants it; do not invent new holds.
+  - S9. The hand stays at one place on the staff. Within one animation (its key frames and in-between frames) the grip point along the pole is constant: the midpoint (fraction 0.5), for every class. No per-frame fraction. A per-CLASS fraction other than 0.5 is allowed only between 0.4 and 0.6 and only with a stated visual reason.
+  - S10. The head stays the head. The staff is never turned end for end between frames: no `flip`. The implement head's end of the pole follows one continuous arc through each animation (S5: no jump over 90 degrees between consecutive frames unless the drawn hand turns).
+  - S11. Face crossings and angle jumps are solved by the staff's ANGLE on that frame, never by sliding or flipping: a staff through a closed fist reads as held at almost any angle across the forearm, so give staffs their own per-frame angle (a staff-only angle table in data, per class and frame key, bridges interpolated or given their own value), chosen so the animation reads as a quarterstaff being rotated about the hand: wind-up with the pole diagonal or level across the body and clear of the face, strike with the leading end swung forward and down toward the enemy (screen-left), follow-through continuing the same rotation; cast / chant / hurt / walk / evade / item with the pole diagonal across the body; victory with the pole raised level or diagonal above the head, gripped at the middle, clear of the face. If no angle keeps a pose's staff off the face while still passing through the fist, leave the best angle, and list the pose in needs_art.md.
+
+  Implementation (runtime rule and data; no hero or weapon pixel, no recorded grip or bridge row changed):
+  - **Midpoint grip** (`src/scenes/battle/weapon/midGrip.ts`, twin `assets-src/gen/hero_hw_mid.py`, data
+    `weapon-motion.yaml` `midGrip: {families: [staff], fraction: 0.5, classes}`). On every frame with no hold (the
+    planted holds of S2 keep theirs) and no `drop` grip, each weapon frame's grip point moves along the weapon's axis to
+    `fraction` of the pole's length from its foot (the length and the recorded grip's head distance read off the level
+    frame, rounded half up in both twins); the recorded fist and angle are unchanged, and the ground rule reads the
+    moved frames, so it turns the staff about the fist. Per class / per frame: `fraction`, and `flip: true` (the staff
+    turned end for end about the fist, the same line: the head on the other side), the S5 tool.
+  - **S4.** The recorded data offers a second fist (`twoHand`, `second`) only on the `heavy_*` frames, which no staff
+    plays (the staff's bludgeon profile plays the slash keys); the rule anchors the midpoint at the fist nearer the head
+    when a `second` is recorded, so both lie on the recorded line. No staff frame is two-fist today.
+  - **S5 / S7** (viewed at 3x and 4x): flips and per-frame fractions per class in `midGrip.classes`; S5 is pinned by
+    `tests/scenes/battle/weapon/midGrip.test.ts` (no head jump over 90 degrees between consecutive frames of the attack,
+    cast, walk, run and victory rows of any staff class, but next to a planted rest). The red mage's wind-up keeps the
+    pole near its foot (fraction 0.2) because any pole on the face side of his raised fist crosses his eyes.
+  - **S6.** `groundRule.tolerance` 4 (was 1; the user: dips of 2-4 px are "totally fine"), for every weapon.
+  - Parity: `tests/data/hwGroundParity.test.ts` covers three staves on sixteen frames (flipped and per-frame fractions
+    included).
+  - **S9-S11 (hw-weapons-v2 fix round; the pass-1 review: the staff slid through the hand, the implement head swapped
+    ends, raised poses held it by one end).** The per-frame `fraction` and `flip` are retired: `midGrip.classes.<cls>`
+    takes only `fraction` (0.4-0.6; none is set, so every class grips at 0.5) and `angles: {<frame>: degrees}` (the
+    32-angle grid), the staff's own angle on that frame, which replaces the recorded grip's angle for a staff only and
+    turns the pole about the same fist (`midGripFor` / `midGrip`, twin `mid_for` / `mid_grip`). The validator refuses
+    `frames`, `flip`, fractions outside 0.4-0.6, off-grid angles and angles on a planted hold frame. Every bridge has its
+    own value. The table per class (viewed at 2x-6x; a scratch helper's face / ground / step scores were the starting
+    point): `slash_b1` / `slash_wind` 112.5 (the warrior 101.25: his raised fist), `slash_strike` 22.5 (11.25),
+    `slash_b2` 348.75, `slash_follow` 326.25, `slash_b3` 11.25: a rotation about the fist from up-behind over to
+    forward-down; `cast_gather` 45, the cast keys 45 (fighters) or 123.75 (mages, the staff at the side away from the
+    casting arm); `victory` 135 (the master and the white wizard 112.5), `victory_b` 45; walk, run, hurt and the ATB
+    poses 33.75, with face-clearing exceptions (white mage hurt 11.25 and chant_b 0, black mage and black wizard evade
+    135, red mage evade 101.25). Pinned by `midGrip.test.ts` (one fraction per animation for every class and staff
+    item; no directed head jump over 90 degrees, bridges included, for all six staves; the table's angles drawn) and
+    `hwGroundParity.test.ts` (the table's frames, bridges included).
+  - **R7 and R3 in the same round (grip rows of gen/hero_hw.yaml, frame manifest batches `hw-weapons-v2-<cls>`).**
+    New locks on drawn free fists where a full-length weapon vanished: ninja cast, chant_b, defend, offhand; red
+    wizard cast (its defend and chant_b draw no free fist; ninja item holds no marker grip). The katana flips were not
+    katana-specific: the grips are the class's, shared by every blade, and on those keys the brief's prior (cast 290,
+    kneel 270, slash_follow 225) sat almost square to the hand's line, so the solver took the line's back end; the
+    rows name the forward end of the same line (monk cast prior 40, master cast / kneel prior 45, black wizard
+    slash_follow prior 15, white wizard slash_follow lock angle 203 -> 23).
+
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:
 1. **Import gates** (`hero_hw.py approve`): the cut checks, then the weapon lint's errors (W1 grip on the fist, W3 on

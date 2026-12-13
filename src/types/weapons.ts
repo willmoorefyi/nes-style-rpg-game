@@ -55,6 +55,25 @@ export interface WeaponMotionData {
   idleHold?: IdleHoldData;
   /** D-HW36: a weapon that would sink through the ground is turned toward level about its grip (groundRule.ts). */
   groundRule?: GroundRuleData;
+  /** D-HW37: the families held at their midpoint on every frame but a planted hold and a drop grip (midGrip.ts). */
+  midGrip?: MidGripData;
+}
+
+/** `weapon-motion.yaml` `midGrip` (D-HW37, the staff handling rules). */
+export interface MidGripData {
+  families: WeaponFamily[];
+  /** Where the fist sits along the pole, from its foot (0) to its head (1): 0.5 is the midpoint. */
+  fraction: number;
+  /** Per sheet class: its own fraction, and per hero frame a fraction or an end-for-end `flip` about the hand.
+   *  S9-S11 (hw-weapons-v2): the per-frame fraction and the flip are retired; per hero frame the staff's own angle. */
+  classes?: Record<string, MidGripClass>;
+}
+
+export interface MidGripClass {
+  /** S9: one place along the pole on every frame of the class, 0.4-0.6 (0.5 unless a visual reason is stated). */
+  fraction?: number;
+  /** S11: per hero frame, the staff's angle (degrees on the 32-angle grid) in place of the recorded grip's. */
+  angles?: Record<string, number>;
 }
 
 /** `weapon-motion.yaml` `groundRule` (D-HW36). */

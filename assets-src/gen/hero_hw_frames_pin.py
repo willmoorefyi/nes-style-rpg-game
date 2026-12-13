@@ -12,7 +12,19 @@ import json
 PINS = {"D": "5830921c6b5074f6d4a3089b7da1e0d6227d28be84b9b1e16c8242551a73b858",
         "G1P": "726775b17fc8deceba00fece9a2a93a0e302c7cfefda805ce9d03bb5041cfa16",   # G1P: HW2-01, 04, 02 grip rows (docs/HERO_WEAPON_PLAN.md D-HW33)
         # hw-weapons-all: the pose review's five grip rows (docs/HERO_WEAPON_PLAN.md D-HW36)
-        "hw-weapons-all": "8f343c18a5c30d9dac796ec3c6d28d5e09157b53a12a9baf32b113bf952fe9f3"}
+        "hw-weapons-all": "8f343c18a5c30d9dac796ec3c6d28d5e09157b53a12a9baf32b113bf952fe9f3",
+        # hw-weapons-v2-ninja: the fix round's ninja grip rows, R7 (docs/HERO_WEAPON_PLAN.md D-HW37)
+        "hw-weapons-v2-ninja": "8a3c2c2c4ff96d95efb8118275bcc7eb98c7f5591ec4b1a2107ae714b0f21356",
+        # hw-weapons-v2-monk: the fix round's monk grip rows, R3 (docs/HERO_WEAPON_PLAN.md D-HW37)
+        "hw-weapons-v2-monk": "54fc8920d0fcdcaa4367e80ca865a7f17ffe9cff44dda8e8780da59e8b1c1c30",
+        # hw-weapons-v2-master: the fix round's master grip rows, R3 (docs/HERO_WEAPON_PLAN.md D-HW37)
+        "hw-weapons-v2-master": "727719de193b7d66c92a960c3b422250ce4f5404d445b8069ee0ef837912b95c",
+        # hw-weapons-v2-white_wizard: the fix round's white_wizard grip rows, R3 / R7 (docs/HERO_WEAPON_PLAN.md D-HW37)
+        "hw-weapons-v2-white_wizard": "2915685f182d4e3c3a71d66fe1d4745125ae36a04bd436aa605a036a22909ff3",
+        # hw-weapons-v2-black_wizard: the fix round's black_wizard grip rows, R3 / R7 (docs/HERO_WEAPON_PLAN.md D-HW37)
+        "hw-weapons-v2-black_wizard": "f8d8719bd4ab4c2c1d648851bf5518f4c6ecafefda37313031e3640b8cec4f55",
+        # hw-weapons-v2-red_wizard: the fix round's red_wizard grip rows, R7 (docs/HERO_WEAPON_PLAN.md D-HW37)
+        "hw-weapons-v2-red_wizard": "af4252d9c747207de2ac31583028f657b85c5e753811f77af8d04ef2504dd58a"}
 
 
 def digest(man: dict, bid: str) -> str | None:

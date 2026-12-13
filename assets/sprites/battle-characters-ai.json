@@ -1303,8 +1303,8 @@
         "slash_follow": {
           "x": 11.74,
           "y": 65.79,
-          "angle": 196.0,
-          "a": 17,
+          "angle": 15.0,
+          "a": 1,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -1450,8 +1450,8 @@
         "slash_b3": {
           "x": 14.2,
           "y": 66.9,
-          "angle": 194.0,
-          "a": 17,
+          "angle": 15.0,
+          "a": 1,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -1551,8 +1551,8 @@
         "atk_follow": {
           "x": 11.74,
           "y": 65.79,
-          "angle": 196.0,
-          "a": 17,
+          "angle": 15.0,
+          "a": 1,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2191,8 +2191,8 @@
         "cast": {
           "x": 11.1,
           "y": 52.03,
-          "angle": 225.84,
-          "a": 20,
+          "angle": 45.0,
+          "a": 4,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2226,8 +2226,8 @@
         "kneel": {
           "x": 10.88,
           "y": 52.56,
-          "angle": 226.18,
-          "a": 20,
+          "angle": 45.0,
+          "a": 4,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2426,8 +2426,8 @@
         "cast_rise": {
           "x": 12.32,
           "y": 52.03,
-          "angle": 216.06,
-          "a": 19,
+          "angle": 35.22,
+          "a": 3,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2435,8 +2435,8 @@
         "cast_release": {
           "x": 12.32,
           "y": 52.03,
-          "angle": 216.06,
-          "a": 19,
+          "angle": 35.22,
+          "a": 3,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2453,8 +2453,8 @@
         "kneel_in2": {
           "x": 14.81,
           "y": 49.38,
-          "angle": 213.92,
-          "a": 19,
+          "angle": 32.74,
+          "a": 3,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2462,8 +2462,8 @@
         "kneel_b": {
           "x": 10.88,
           "y": 53.56,
-          "angle": 226.18,
-          "a": 20,
+          "angle": 45.0,
+          "a": 4,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2672,8 +2672,8 @@
         "cast": {
           "x": 13.19,
           "y": 53.69,
-          "angle": 220.94,
-          "a": 20,
+          "angle": 40.0,
+          "a": 4,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2908,8 +2908,8 @@
         "cast_rise": {
           "x": 15.05,
           "y": 54.41,
-          "angle": 192.3,
-          "a": 17,
+          "angle": 11.36,
+          "a": 1,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -2917,8 +2917,8 @@
         "cast_release": {
           "x": 15.05,
           "y": 54.41,
-          "angle": 192.3,
-          "a": 17,
+          "angle": 11.36,
+          "a": 1,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -3163,6 +3163,15 @@
           "hand": "n",
           "align": "locked"
         },
+        "cast": {
+          "x": 57,
+          "y": 50,
+          "angle": 325.0,
+          "a": 29,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
         "hurt": {
           "x": 34,
           "y": 55,
@@ -3216,6 +3225,15 @@
           "hand": "n",
           "align": "locked"
         },
+        "defend": {
+          "x": 56,
+          "y": 47,
+          "angle": 325.0,
+          "a": 29,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
         "walk_a": {
           "x": 16.5,
           "y": 56.5,
@@ -3228,6 +3246,24 @@
         "walk_b": {
           "x": 29,
           "y": 44,
+          "angle": 325.0,
+          "a": 29,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
+        "offhand": {
+          "x": 65,
+          "y": 48,
+          "angle": 325.0,
+          "a": 29,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
+        "chant_b": {
+          "x": 55,
+          "y": 53,
           "angle": 325.0,
           "a": 29,
           "z": "front",
@@ -3426,6 +3462,24 @@
         "cast_gather": {
           "x": 20.0,
           "y": 54.0,
+          "angle": 325.0,
+          "a": 29,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
+        "cast_rise": {
+          "x": 56.0,
+          "y": 50.0,
+          "angle": 325.0,
+          "a": 29,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
+        "cast_release": {
+          "x": 56.0,
+          "y": 50.0,
           "angle": 325.0,
           "a": 29,
           "z": "front",
@@ -4297,6 +4351,15 @@
           "hand": "n",
           "align": "locked"
         },
+        "cast": {
+          "x": 56,
+          "y": 52,
+          "angle": 0.0,
+          "a": 0,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
         "hurt": {
           "x": 25.62,
           "y": 57.62,
@@ -4544,6 +4607,24 @@
           "y": 39.0,
           "angle": 65.0,
           "a": 6,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
+        "cast_rise": {
+          "x": 56.0,
+          "y": 52.0,
+          "angle": 0.0,
+          "a": 0,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
+        "cast_release": {
+          "x": 56.0,
+          "y": 52.0,
+          "angle": 0.0,
+          "a": 0,
           "z": "front",
           "hand": "n",
           "align": "locked"
@@ -6513,8 +6594,8 @@
         "slash_follow": {
           "x": 54.9,
           "y": 62.0,
-          "angle": 203.0,
-          "a": 18,
+          "angle": 23.0,
+          "a": 2,
           "z": "front",
           "hand": "n",
           "align": "locked"
@@ -6675,8 +6756,8 @@
         "slash_b3": {
           "x": 54.9,
           "y": 62.0,
-          "angle": 203.0,
-          "a": 18,
+          "angle": 23.0,
+          "a": 2,
           "z": "front",
           "hand": "n",
           "align": "locked"
@@ -6786,8 +6867,8 @@
         "atk_follow": {
           "x": 54.9,
           "y": 62.0,
-          "angle": 203.0,
-          "a": 18,
+          "angle": 23.0,
+          "a": 2,
           "z": "front",
           "hand": "n",
           "align": "locked"
