@@ -1,0 +1,29 @@
+{
+ "about": "pre-batch-D monk key cells (commit 5c6b753b) for hero_hw_redraw_pre.py; see its docstring",
+ "commit": "5c6b753b",
+ "dark": [
+  6,
+  4,
+  10
+ ],
+ "keys": [
+  "victory",
+  "ready_gauge",
+  "defend",
+  "walk_a",
+  "walk_b",
+  "evade",
+  "slash_wind",
+  "slash_strike"
+ ],
+ "sha256": {
+  "battle.json": "eb8734894971c433ab88e074c00df2e85bd6a54096432b8108718e45381647ac",
+  "battle.png": "0d98e576756ea9883a039c9582859bd050a7c2d5b3aa52406a1a891bf7a99580"
+ },
+ "shift": {
+  "slash_strike": [
+   1,
+   0
+  ]
+ }
+}

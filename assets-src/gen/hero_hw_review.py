@@ -1,14 +1,17 @@
 """Pass HW (docs/HERO_WEAPON_PLAN.md 11): a redrawn hero's animations as the game draws them, weapon included.
 
-  python3 -I assets-src/gen/hero_hw_review.py <class> [<class> ...] --out DIR [--pick cls/frame,...]
+  python3 -I assets-src/gen/hero_hw_review.py <class> [<class> ...] --out DIR [--pick cls/frame,...] [--summary [--bridges]]
 
 Reads the built atlases (assets/sprites/battle-characters-ai*.{png,json}, weapons-ai.{png,json}) and composes each
 frame the runtime way (HeroWeaponView: a `back` weapon under the body, a `front` one over it with the fist patch over
 the weapon). Writes per class and sequence <class>_<seq>.gif (game speed, 60 fps frame counts), _slow.gif (x4) and
 _frames.png (every frame side by side, labelled with its name, frames and grip). `--pick` writes DIR/pick.png with the
 named frames. `--summary` writes DIR/<class>_summary.png: one row per sequence with its drawn keys only (no bridges), the
-one page a person looks at once the gates and the reviewer pass (plan 11, "Review loop"). The sprite-reviewer reads
-these composites, not the bare body sheet.
+one page a person looks at once the gates and the reviewer pass (plan 11, "Review loop"). `--bridges` (with --summary)
+adds each sequence's bridge and drop frames beside their keys; it is opt-in (off unless passed: plan 11.1 step 4 and
+the sprite-reviewer brief run --summary without it). Frames of a row that draw px-identically share one tile, named
+after each (`hero_hw_summary.row_tiles`). The summary's crop is one window per class round every tile's body and
+weapon (repair E2, HW2-19), so no weapon is cut. The sprite-reviewer reads these composites, not the bare body sheet.
 """
 from __future__ import annotations
 
@@ -47,7 +50,8 @@ class Atlas:
             self.pages[i] = Image.open(SPR / self.a["pages"][i]["file"]).convert("RGBA")
         return self.pages[i]
 
-    def frame(self, cls: str, name: str, weapon: str | None) -> tuple[Image.Image, dict | None]:
+    def _layers(self, cls: str, name: str, weapon: str | None):
+        """(body cell, fist cell, grip, (weapon image, its top-left on the canvas) or None), before any compositing."""
         e = self.entry(cls)
         page = self._page(e["page"])
         i = e["poses"].index(name)
@@ -55,12 +59,16 @@ class Atlas:
         body = page.crop((c * CELL, (e["row"] + r) * CELL, (c + 1) * CELL, (e["row"] + r + 1) * CELL))
         fist = page.crop((c * CELL, (e["fistRow"] + r) * CELL, (c + 1) * CELL, (e["fistRow"] + r + 1) * CELL))
         g = e["grips"].get(name)
-        im = Image.new("RGBA", (CELL + 2 * PAD, CELL + 2 * PAD), BG)
         w = None
         if g and weapon and not g.get("drop"):
             from gen.weapon_cut import atlas_frame
             x, y, ww, hh, gx, gy = atlas_frame(self.w["weapons"][weapon], g, name)
             w = (self.wpage.crop((x, y, x + ww, y + hh)), (round(PAD + g["x"] - gx), round(PAD + g["y"] - gy)))
+        return body, fist, g, w
+
+    def frame(self, cls: str, name: str, weapon: str | None) -> tuple[Image.Image, dict | None]:
+        body, fist, g, w = self._layers(cls, name, weapon)
+        im = Image.new("RGBA", (CELL + 2 * PAD, CELL + 2 * PAD), BG)
         if w and g["z"] == "back":
             im.alpha_composite(*w)
         im.alpha_composite(body, (PAD, PAD))
@@ -68,6 +76,23 @@ class Atlas:
             im.alpha_composite(*w)
             im.alpha_composite(fist, (PAD, PAD))
         return im.resize((im.width * S, im.height * S), Image.Resampling.NEAREST), g
+
+    def content_box(self, cls: str, name: str, weapon: str | None) -> tuple[int, int, int, int] | None:
+        """Repair E2 (HW2-19): the box (x0, y0, x1, y1; native px of frame()'s canvas, x1 / y1 exclusive) of the body's
+        and the weapon's opaque px, measured on the layers before they go on the magenta background (on the composite
+        every px is opaque). None when the frame is empty."""
+        body, _fist, _g, w = self._layers(cls, name, weapon)
+        boxes = []
+        b = body.getchannel("A").getbbox()
+        if b:
+            boxes.append((b[0] + PAD, b[1] + PAD, b[2] + PAD, b[3] + PAD))
+        if w:
+            wb = w[0].getchannel("A").getbbox()
+            if wb:
+                boxes.append((wb[0] + w[1][0], wb[1] + w[1][1], wb[2] + w[1][0], wb[3] + w[1][1]))
+        if not boxes:
+            return None
+        return min(q[0] for q in boxes), min(q[1] for q in boxes), max(q[2] for q in boxes), max(q[3] for q in boxes)
 
 
 def label(im: Image.Image, text: str) -> Image.Image:
@@ -118,19 +143,52 @@ def write(at: Atlas, cls: str, tag: str, steps, wid, out: Path) -> None:
     strip.save(out / f"{cls}_{tag}_frames.png")
 
 
-def summary(at: Atlas, cls: str, out: Path, flags: dict | None = None) -> Path:
-    """One row per sequence, its drawn keys only, each labelled (a frame the lint warned about gets its check names)."""
-    flags = flags or {}
+CROP_MARGIN = 4      # native px kept round the class's content box on the summary (repair E2)
+LABEL_H = 19         # 4x px of the label bar label() paints over a tile's top (rows 0..18)
+
+
+def summary_names(at: Atlas, cls: str, bridges: bool = False) -> list[tuple[str, list[str], str | None]]:
+    """[(sequence, its summary frames, weapon)]: per sequence its drawn keys (READY only on idle) in play order, and
+    with `bridges` its bridge and drop frames too, each beside the keys it joins."""
     keys = set(json.loads((ROOT / "assets-src" / "gen" / "approved" / cls / "hw" / "battle.json").read_text())["poses"])
-    rows = []
+    out = []
     for tag, (steps, wid) in sequences(at.entry(cls)["poses"]).items():
-        names = list(dict.fromkeys(n for n, _ in steps if n in keys and (n != "ready" or tag == "idle")))
-        tiles = []
+        names = list(dict.fromkeys(n for n, _ in steps if (bridges or n in keys) and (n != "ready" or tag == "idle")))
+        out.append((tag, names, wid))
+    return out
+
+
+def summary_crop(at: Atlas, cls: str, seqs) -> tuple[int, int, int, int]:
+    """Repair E2 (HW2-19): one crop window (native px of frame()'s canvas) for every tile of the class's sheet. The
+    fixed PAD / 2 crop (20 px of the 40 px margin) cut hammer heads that the runtime draws whole; the window is now
+    the union of every tile's content box (body and weapon) plus CROP_MARGIN, never smaller than the body cell, with
+    room above for the label bar where the canvas has it (the window is clamped at the canvas edge: content within
+    LABEL_H / S rows of its top would sit under the bar). One size per sheet keeps the rows aligned (hero_hw_summary)."""
+    full = CELL + 2 * PAD
+    x0, y0, x1, y1 = PAD, PAD, PAD + CELL, PAD + CELL           # the body cell: the smallest window
+    for _tag, names, wid in seqs:
         for n in names:
-            im, g = at.frame(cls, n, wid)
-            im = im.crop((PAD * S // 2, PAD * S // 2, im.width - PAD * S // 2, im.height - PAD * S // 2))
-            lab = n + (" !" + ",".join(sorted({f["check"] for f in flags.get(n, [])})) if n in flags else "")
-            tiles.append(label(im, lab))
+            b = at.content_box(cls, n, wid)
+            if b:
+                x0, y0, x1, y1 = min(x0, b[0]), min(y0, b[1]), max(x1, b[2]), max(y1, b[3])
+    top = CROP_MARGIN + -(-LABEL_H // S)                        # ceil: the label bar sits on margin, not on content
+    return max(0, x0 - CROP_MARGIN), max(0, y0 - top), min(full, x1 + CROP_MARGIN), min(full, y1 + CROP_MARGIN)
+
+
+def summary(at: Atlas, cls: str, out: Path, flags: dict | None = None, bridges: bool = False) -> Path:
+    """One row per sequence, its drawn keys only (with `bridges`, its bridges and drops too), each labelled (a frame
+    the lint warned about gets its check names)."""
+    from gen import hero_hw_summary as HS
+    flags = flags or {}
+    seqs = summary_names(at, cls, bridges)
+    cx0, cy0, cx1, cy1 = summary_crop(at, cls, seqs)
+    rows = []
+    for tag, names, wid in seqs:
+        tiles = []
+        for group, im in HS.row_tiles(at, cls, names, wid):
+            im = im.crop((cx0 * S, cy0 * S, cx1 * S, cy1 * S))
+            fl = sorted({f["check"] for n in group for f in flags.get(n, [])})
+            tiles.append(label(im, " = ".join(group) + (" !" + ",".join(fl) if any(n in flags for n in group) else "")))
         for k in range(0, len(tiles), 6):         # long rows wrap
             rows.append((tag if k == 0 else "", tiles[k:k + 6]))
     tw, th = rows[0][1][0].size
@@ -181,7 +239,7 @@ def main(argv: list[str]) -> int:
     if "--summary" in argv:
         from gen import hero_weapon_lint as WL
         for cls in classes:
-            print(summary(at, cls, out, WL.lint_class(cls)))
+            print(summary(at, cls, out, WL.lint_class(cls), bridges="--bridges" in argv))
     print(out)
     return 0
 

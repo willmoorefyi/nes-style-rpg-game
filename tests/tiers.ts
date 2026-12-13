@@ -71,7 +71,10 @@ export const VERIFY_GROUPS: ReadonlyArray<{ why: string; files: readonly string[
       'tests/data/arNpcArt.test.ts', 'tests/data/arProps.test.ts', 'tests/data/bedLong.test.ts',
       'tests/data/chaosOrbit.test.ts', 'tests/data/classFieldSheets.test.ts', 'tests/data/classicPropsA.test.ts',
       'tests/data/deepmineDepth.test.ts', 'tests/data/dwNpcArt.test.ts', 'tests/data/efSmoothRule.test.ts',
-      'tests/data/heroProfiles.test.ts', 'tests/data/hwAtlas.test.ts', 'tests/data/keepBats.test.ts',
+      'tests/data/heroProfiles.test.ts', 'tests/data/hwAtlas.test.ts',
+      // pass HW P2 repairs D and E: the hand redraws' rebuild / frame manifest and the bridge-row / summary-crop
+      // selftests over the committed @hw sheets (art pipeline checks, like hwAtlas and bedLong)
+      'tests/data/hwBatchD.test.ts', 'tests/data/hwBridgeRows.test.ts', 'tests/data/keepBats.test.ts',
       'tests/data/kneelData.test.ts', 'tests/data/landmarkArt.test.ts', 'tests/data/longBeds.test.ts',
       'tests/data/msrSheets.test.ts', 'tests/data/npcSheets202612.test.ts', 'tests/data/piranha.test.ts',
       'tests/data/ptNpcArt.test.ts', 'tests/data/setPieces.test.ts', 'tests/data/skyCastleDepth.test.ts',

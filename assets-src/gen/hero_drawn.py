@@ -181,8 +181,11 @@ def _rehand(g: dict, ga: dict, img: np.ndarray, cols, name: str, log: list[str])
 
 
 def frames(keys: dict[str, np.ndarray], grips: dict[str, dict], bottom: int, fx=None, check: bool = True,
-           hand_cols=None) -> tuple[dict[str, np.ndarray], dict[str, dict], list[str]]:
-    """(every frame: the keys plus the table's, grips per frame, log) for a sheet's drawn keys (RGBA cells)."""
+           hand_cols=None, overrides=None) -> tuple[dict[str, np.ndarray], dict[str, dict], list[str]]:
+    """(every frame: the keys plus the table's, grips per frame, log) for a sheet's drawn keys (RGBA cells).
+    `overrides`: the approved sheet's `bridgeGrips` (repair E1, hero_bridge_rows), applied to a bridge's or drop's grip
+    once it is computed, on the key-A fallback too; aliases then copy the overridden grip."""
+    from gen import hero_bridge_rows as BR
     from gen import kneel_bridge as KB
     from gen import kneel_checks as KC
     from gen import monster_check as MC
@@ -191,6 +194,7 @@ def frames(keys: dict[str, np.ndarray], grips: dict[str, dict], bottom: int, fx=
     o = KB.options(None, "hero_drawn")
     out = dict(keys)
     og = {n: g for n, g in grips.items() if n in keys}
+    ov = overrides or {}
     log = []
     for name, spec in table(keys).items():
         kind = spec[0]
@@ -215,8 +219,12 @@ def frames(keys: dict[str, np.ndarray], grips: dict[str, dict], bottom: int, fx=
         if fails:
             log.append(f"{name}: bridge fails ({'; '.join(fails[:2])}): the whole key {spec[1]}")
             out[name] = src.copy()
-            if spec[1] in og:
-                og[name] = dict(og[spec[1]])
+            # a bridge may need its own hold (its A turns with the hand, HW2-03): the row is applied here as well,
+            # since this branch skips _rehand, so a failing bridge cannot drop its override
+            gf = BR.apply(name, dict(og[spec[1]]) if spec[1] in og else None, ov.get(name), log, fallback=True,
+                          key=spec[1])
+            if gf:
+                og[name] = gf
             continue
         out[name] = img
         g = _grip_through(og.get(spec[1]), og.get(spec[2]) if kind == "bridge" else None, src, co, u)
@@ -226,6 +234,7 @@ def frames(keys: dict[str, np.ndarray], grips: dict[str, dict], bottom: int, fx=
             g["angle"] = og[spec[1]]["angle"]
         elif g and hand_cols and "drop" not in g:
             g = _rehand(g, og[spec[1]], img, hand_cols, name, log)
+        g = BR.apply(name, g, ov.get(name), log, key=spec[1])     # the bridge row, checked by the gates like any lock
         if g:
             og[name] = g
     return out, og, log
@@ -254,6 +263,8 @@ def selftest() -> list[str]:
                "punch_recover"])
     if t["attack"] != ("alias", "slash_strike") or "punch_b2" not in t or t["cast_rise"][1] != "cast":
         fails.append(f"table: {t.get('attack')}")
+    from gen import hero_bridge_rows as BR
+    fails += BR.selftest()     # E1: an override moves only its bridge and aliases, on the normal and fallback path
     return fails
 
 

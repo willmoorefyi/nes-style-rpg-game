@@ -33,9 +33,12 @@ def sheet_frames(d: Path) -> tuple[list[str], dict[str, np.ndarray], dict[str, d
     for i, n in enumerate(meta["poses"]):
         c, r = i % cols, i // cols
         keys[n] = im[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL].copy()
-    frames, grips, log = HD.frames(keys, meta["grips"], FOOT, hand_cols=meta.get("hand_colours"))
+    frames, grips, log = HD.frames(keys, meta["grips"], FOOT, hand_cols=meta.get("hand_colours"),
+                                   overrides=meta.get("bridgeGrips"))
     for n, g in grips.items():
-        if g.get("bridged") and "drop" not in g:
+        # a bridge's fist is re-cut on its own frame; so is an overridden one (repair E1), whose angle or z may differ
+        # from the key-A grip it copied on the fallback branch
+        if (g.get("bridged") or g.get("bridgeOverride")) and "drop" not in g:
             g["fist"] = HW.fist_patch(frames[n], g)
     names = list(meta["poses"]) + [n for n in HD.table(keys) if n in frames and n not in meta["poses"]]
     return names, frames, grips, log

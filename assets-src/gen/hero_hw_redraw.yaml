@@ -1,0 +1,301 @@
+# Pass HW P2 repair batch D: hand redraws (hero_hw_redraw.py). Per class, per job (sorted after the class's existing
+# jobs), per key its source job (`from`) and its ops in that job's render px. Every op names the defect it removes.
+white_mage:
+  fix2-kneel:
+    from: a1
+    keys:
+      KNEEL:
+        accept:
+          clear: [[22, 60, 24, 72]]
+        ops:
+        # HW2-07: the painted staff from the fist to the floor (tan, a grey ferrule at its top) is erased; the lock
+        # (270 deg, at the fist) stands, so the game's weapon is the only shaft
+        - erase_rect: [744, 597, 764, 645]
+        - erase_rect: [744, 645, 758, 662]
+  fix2-poses-a1:
+    from: a1
+    keys:
+      DEFEND:
+        accept:
+          clear: [[67, 52, 71, 54]]
+        ops:
+        # HW2-09: the grey / tan stub right of the back fist (drawn over the z: back overlay) is erased
+        - erase_rect: [897, 905, 930, 935]
+      HURT:
+        accept:
+          clear: [[70, 48, 73, 51]]
+        ops:
+        # HW2-09: the grey / tan stub below and right of the front fist is erased (the lock stands)
+        - erase_rect: [884, 238, 926, 252]
+        - erase_rect: [899, 215, 926, 238]
+        - erase_rect: [892, 229, 899, 238]
+      VICTORY:
+        accept:
+          clear: [[25, 8, 28, 15]]
+        ops:
+        # HW2-09: the tan stick above the raised fist (the grip sat on its tip) is erased; a marker rod straight up
+        # out of the fist gives the grip on the fist
+        - erase_rect: [449, 410, 467, 449]
+        - marker: {at: [456, 470], angle: 90, len: 44, width: 8}
+        # the dark fold line inside the raised forearm, under the fist, is filled in the cuff's brown, so the cuff
+        # reads as part of the arm, not as a thin stick hanging off the fist
+        - paint_rect: [452, 483, 457, 500]
+          rgb: [99, 66, 49]
+  fix2-poses-a2:
+    from: a2
+    keys:
+      OFFHAND:
+        accept:
+          clear: [[64, 43, 69, 45]]
+        ops:
+        # HW2-09: the stub right of the back fist is erased; a marker rod behind the fist (180 deg) gives the grip
+        - erase_rect: [911, 205, 950, 232]
+        - marker: {at: [897, 222], angle: 180, len: 44, width: 8}
+  fix2-poses-fix1:
+    from: fix1
+    keys:
+      EVADE:
+        accept:
+          clear: [[20, 30, 26, 38]]
+        ops:
+        # HW2-09: the stub up-left of the raised fist (a second stick beside the 90 deg overlay) is erased; a marker
+        # rod through the fist, straight up, gives the grip on the fist
+        - erase: [[422, 182], [446, 182], [460, 197], [458, 210], [438, 210], [422, 198]]
+        - marker: {at: [450, 227], angle: 90, len: 34, width: 8}
+  fix2-ready:
+    from: fix1
+    keys:
+      READY:
+        accept:
+          clear: [[11, 52, 16, 59]]
+        ops:
+        # HW2-09: the grey / tan stub out of the front fist, down-left to the marker, is erased (the lock stands)
+        - erase: [[108, 252], [149, 252], [149, 262], [146, 300], [108, 300]]
+  fix2-run:
+    from: a2
+    keys:
+      RUN_A:
+        accept:
+          clear: [[3, 42, 9, 44]]
+        ops:
+        # HW2-09: the grey / tan stub left of the front fist is erased; a marker rod pointing left gives the grip
+        - erase_rect: [100, 868, 150, 896]
+        - marker: {at: [165, 884], angle: 0, len: 44, width: 8}
+  fix2-slash:
+    from: b1
+    keys:
+      SLASH_STRIKE:
+        accept:
+          clear: [[4, 51, 11, 53]]
+        ops:
+        # HW2-09: the tan stub down-left of the striking fist (the old lock sat on its tip) is erased; a marker rod
+        # at the old lock's 340 deg gives the grip on the fist
+        - erase_rect: [380, 236, 419, 265]
+        - marker: {at: [437, 230], angle: 340, len: 44, width: 8}
+black_wizard:
+  fix3-cast:
+    from: a1
+    keys:
+      CAST:
+        accept:
+          absent: {rect: [40, 50, 52, 60], rgb: [198, 173, 57]}
+        ops:
+        # HW2-08: the dotted gold / brown stub painted down-left across the robe below the right fist is repainted
+        # in the robe's shade; the source marker rod (the grip read at the fist) is kept as drawn
+        - recolor: [530, 247, 595, 275]
+          src: [[198, 173, 57], [165, 123, 82], [132, 82, 74]]
+          rgb: [66, 16, 99]
+          tol: 30
+        - recolor: [500, 235, 600, 280]
+          src: [[198, 173, 57]]
+          rgb: [66, 16, 99]
+          tol: 40
+        - marker_src: [374, 62, 650, 338]
+  fix3-kneel:
+    from: a1
+    keys:
+      KNEEL:
+        accept:
+          clear: [[14, 62, 18, 73]]
+        ops:
+        # HW2-08: the pale lilac stick with a gold edge hanging from the fist to the floor is erased (the lock stands)
+        - erase_rect: [743, 614, 764, 664]
+        - erase_rect: [748, 606, 762, 614]
+  fix3-poses-a1:
+    from: a1
+    keys:
+      VICTORY:
+        accept:
+          clear: [[24, 9, 26, 14]]
+        ops:
+        # HW2-08: the gold / lilac stick rising out of the raised fist is erased (the lock stands)
+        - erase_rect: [450, 412, 469, 451]
+      HURT:
+        accept:
+          clear: [[24, 56, 26, 61]]
+        ops:
+        # HW2-08: the pale stick hanging below the lowered fist is erased (the lock stands)
+        - erase_rect: [734, 253, 768, 286]
+  fix3-poses-a2:
+    from: a2
+    keys:
+      CHANT_B:
+        accept:
+          absent: {rect: [33, 54, 44, 62], rgb: [198, 173, 57]}
+        ops:
+        # HW2-08: the gold / brown stub left of and below the right fist is repainted in the robe's dark shade
+        - recolor: [195, 591, 222, 611]
+          src: [[198, 173, 57], [165, 123, 82], [132, 82, 74], [231, 181, 132]]
+          rgb: [6, 4, 10]
+          tol: 30
+      EVADE:
+        accept:
+          clear: [[65, 26, 69, 31]]
+        ops:
+        # HW2-08: the lilac / tan stick above the raised right fist is erased (the lock stands)
+        - erase_rect: [880, 468, 912, 505]
+  fix3-ready:
+    from: fix1
+    keys:
+      READY:
+        accept:
+          clear: [[15, 31, 20, 35]]
+        ops:
+        # HW2-08: the gold / lilac wand stub up-left of the front fist is erased (the lock stands)
+        - erase: [[118, 158], [142, 166], [158, 193], [151, 197], [139, 197], [118, 186]]
+  fix3-thrust:
+    from: b1
+    keys:
+      THRUST_LUNGE:
+        accept:
+          clear: [[0, 42, 4, 44]]
+        ops:
+        # HW2-08: the pale stick out of the thrusting fist, left to the marker, is erased (the lock stands)
+        - erase_rect: [390, 534, 416, 553]
+  fix3-walk:
+    from: a2
+    keys:
+      WALK_A:
+        accept:
+          clear: [[13, 59, 18, 62]]
+        ops:
+        # HW2-08: the gold / tan stub down-left of the lowered fist is erased (the lock stands)
+        - erase: [[108, 263], [153, 263], [140, 298], [108, 298]]
+      WALK_B:
+        accept:
+          clear: [[19, 55, 23, 58]]
+        ops:
+        # HW2-08: the gold / lilac stub down-left of the front fist is erased (the lock stands)
+        - erase: [[428, 249], [463, 249], [463, 258], [450, 284], [428, 284]]
+monk:
+  # HW2-10 hardening: every redrawn monk key names its stub's place on the approved cell (`clear`: no px but outline;
+  # `empty`: no px at all, for the monk's stubs and nubs drawn in the outline's own dark), measured as the px the
+  # redraw removed (pre-D sheet vs approved, aligned; slash_strike's key sits 1 px left of its pre-D place). On the
+  # pre-D sheets every one of these rules fails; on the approved sheet each passes (D/hardening/monk_accept.txt).
+  fix3-poses-a1:
+    from: a1
+    keys:
+      READY_GAUGE:
+        accept:
+          clear: [[6, 27, 11, 31]]
+          empty: [[6, 27, 11, 30]]
+        ops:
+        # HW2-10: the tan / grey stub up-left of the gauge fist (the grip sat on its tip) is erased; a marker rod
+        # through the fist at the old read's 45 deg gives the grip on the fist
+        - erase_rect: [96, 814, 120, 833]
+        - erase_rect: [96, 833, 111, 841]
+        - marker: {at: [125, 857], angle: 45, len: 44, width: 8}
+      DEFEND:
+        accept:
+          clear: [[64, 51, 70, 57]]
+          empty: [[65, 51, 70, 57]]
+        ops:
+        # HW2-10: the grey stub right of the back fist is erased; a marker rod behind the fist (180 deg) gives the grip
+        - erase_rect: [900, 905, 916, 931]
+        - marker: {at: [882, 920], angle: 180, len: 44, width: 8}
+      VICTORY:
+        accept:
+          empty: [[28, 6, 31, 8]]
+        ops:
+        # HW2-10: the dark nub above the raised fist's knuckles is erased (the lock, on the fist, stands)
+        - erase_rect: [466, 416, 477, 431]
+  fix3-poses-fix1:
+    from: fix1
+    keys:
+      EVADE:
+        accept:
+          empty: [[20, 55, 25, 57]]
+        ops:
+        # HW2-10: the dark nub below the low fist (the grip sat on it) is erased; a marker rod through the fist at the
+        # old read's 56 deg gives the grip on the fist
+        - erase_rect: [124, 592, 143, 601]
+        - marker: {at: [145, 578], angle: 56, len: 44, width: 8}
+  fix3-slash:
+    from: b1
+    keys:
+      SLASH_WIND:
+        accept:
+          clear: [[65, 16, 71, 22]]
+          empty: [[66, 16, 71, 22]]
+        ops:
+        # HW2-10: the grey / tan stub up-right of the raised fist (the grip sat on its tip) is erased; a marker rod
+        # through the fist at 120 deg gives the grip on the fist
+        - erase_rect: [286, 116, 303, 136]
+        - marker: {at: [275, 139], angle: 120, len: 44, width: 8}
+      SLASH_STRIKE:
+        accept:
+          clear: [[7, 55, 15, 61]]
+          empty: [[7, 55, 14, 61]]
+        ops:
+        # HW2-10 (and HW2-02's redraw route): the tan / grey stub down-left of the striking fist (the grip sat on its
+        # tip) is erased; the marker rod is drawn as the key's brief asks, 330 deg, out of the fist toward the enemy
+        - erase: [[395, 248], [419, 248], [428, 256], [428, 262], [420, 273], [395, 273]]
+        - marker: {at: [435, 250], angle: 330, len: 44, width: 8}
+  fix3-walk:
+    from: a2
+    keys:
+      WALK_A:
+        accept:
+          clear: [[19, 54, 24, 59]]
+          empty: [[19, 54, 23, 59]]
+        ops:
+        # HW2-10: the grey / tan stub below-left of the lowered fist is erased; a marker rod through the fist at the
+        # old read's 12 deg gives the grip on the fist
+        - erase_rect: [124, 246, 148, 264]
+        - marker: {at: [155, 240], angle: 12, len: 44, width: 8}
+      WALK_B:
+        accept:
+          clear: [[18, 54, 26, 62]]
+          empty: [[18, 54, 25, 62]]
+        ops:
+        # HW2-10: the grey / tan stub below-left of the front fist is erased; a marker rod through the fist at the old
+        # read's 10 deg gives the grip on the fist
+        - erase_rect: [428, 253, 452, 273]
+        - marker: {at: [458, 238], angle: 10, len: 44, width: 8}
+red_mage:
+  fix3-heavy:
+    from: a1
+    keys:
+      HEAVY_RAISE:
+        accept:
+          two_fists: true
+          angle: [92, 125]
+          arc: {to: heavy_strike, min: 120}
+        # HW2-14: the heavy raise is redrawn on the drawn victory figure (the same coat, hat, stance and scale), whose
+        # front arm is already raised overhead: both fists go up there, one above the other on one handle line, so
+        # the great sword leaves the hands up and slightly back (about 106 deg) clear of the hat and face, and the
+        # raise -> strike (332 deg) arc is about 134 deg
+        copy_of: VICTORY
+        kind: two_hand
+        ops:
+        # the painted stub above the raised fist is erased (the game draws the weapon)
+        - erase_rect: [447, 412, 467, 447]
+        # the rear forearm and fist hanging at the hip are erased: that arm is raised now, behind the body
+        - erase_rect: [522, 543, 592, 590]
+        # an outline row under the raised fist and its cuff, so the second fist below reads as a separate hand
+        - paint_rect: [436, 480, 480, 483]
+          rgb: [6, 4, 10]
+        # the rear fist, drawn as a copy of the front glove one fist lower and a little forward on the handle line,
+        # over the front forearm; its own outline row parts it from the upper fist
+        - copy: [438, 446, 478, 492]
+          to: [428, 482]

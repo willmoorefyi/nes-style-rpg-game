@@ -393,49 +393,49 @@ black_wizard:
     chant_b:
       angle: 325.0
       at:
-      - 49
+      - 46
       - 52.5
       lock: true
       placed:
-      - 14
+      - 11
       - 6
     evade:
       angle: 115.0
       at:
-      - 66.77
+      - 63.77
       - 34.23
       lock: true
       placed:
-      - 17
+      - 14
       - 11
     hurt:
       angle: 310.0
       at:
-      - 27
+      - 25
       - 52
       lock: true
       placed:
-      - 18
+      - 16
       - 12
     item:
       kind: none
     kneel:
       angle: 268.0
       at:
-      - 21
+      - 16
       - 55
       lock: true
       placed:
-      - 14
+      - 9
       - 22
     ready:
       angle: 45.0
       at:
-      - 24.0
+      - 22.0
       - 38.0
       lock: true
       placed:
-      - 15
+      - 17
       - 6
       z: front
     ready_gauge:
@@ -487,12 +487,12 @@ black_wizard:
     thrust_lunge:
       angle: 0.0
       at:
-      - 12
-      - 41
+      - 8.5
+      - 42.5
       lock: true
       placed:
-      - 2
-      - 17
+      - 4
+      - 18
     thrust_recover:
       angle: 0.0
       at:
@@ -505,11 +505,11 @@ black_wizard:
     victory:
       angle: 90.0
       at:
-      - 28
+      - 24
       - 15
       lock: true
       placed:
-      - 22
+      - 18
       - 5
     victory_b:
       angle: 55.0
@@ -524,20 +524,20 @@ black_wizard:
     walk_a:
       angle: 310.0
       at:
-      - 21.5
+      - 19.5
       - 54
       lock: true
       placed:
-      - 13
+      - 14
       - 5
     walk_b:
       angle: 320.0
       at:
-      - 28
+      - 25
       - 53
       lock: true
       placed:
-      - 17
+      - 14
       - 6
   hand_colours:
   - - 231
@@ -546,6 +546,46 @@ black_wizard:
   - - 165
     - 123
     - 82
+  palette:
+  - - 6
+    - 4
+    - 10
+  - - 33
+    - 8
+    - 41
+  - - 49
+    - 16
+    - 74
+  - - 66
+    - 16
+    - 99
+  - - 82
+    - 24
+    - 123
+  - - 99
+    - 33
+    - 140
+  - - 99
+    - 82
+    - 107
+  - - 132
+    - 82
+    - 74
+  - - 132
+    - 123
+    - 156
+  - - 165
+    - 123
+    - 82
+  - - 181
+    - 165
+    - 198
+  - - 198
+    - 173
+    - 57
+  - - 231
+    - 181
+    - 132
   renders:
   - file: user_art/black_wizard/hw/hw-black_wizard-a1.png
     job: a1
@@ -836,6 +876,174 @@ black_wizard:
       scale: 3.45
     sha256: c23a4f8fbdd3bd93863524bf0c588c699b4dea46d4e62484ed8e6d14b9c5a6e1
     tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-cast.png
+    job: fix3-cast
+    layout:
+      boxes:
+        CAST:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+      k_from: a1
+      keys:
+      - CAST
+      scale: 3.45
+    sha256: 1abc603cc42ee0322bebf11e3eb8cf6fdb98ade607f6b3f9ac9791dc94754665
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-kneel.png
+    job: fix3-kneel
+    layout:
+      boxes:
+        KNEEL:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        KNEEL: front
+      k_from: a1
+      keys:
+      - KNEEL
+      scale: 3.45
+    sha256: 47377ea334463db2388cdc5480a01b18d943d7b1eb3736ed30151e6267d99061
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-poses-a1.png
+    job: fix3-poses-a1
+    layout:
+      boxes:
+        HURT:
+        - 374
+        - 62
+        - 650
+        - 338
+        VICTORY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HURT: front
+        VICTORY: front
+      k_from: a1
+      keys:
+      - VICTORY
+      - HURT
+      scale: 3.45
+    sha256: 321df748142851f4420b6263f516553c69ed5fd66711766f9dc47f159c3018b0
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-poses-a2.png
+    job: fix3-poses-a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 62
+        - 344
+        - 338
+        EVADE:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+      k_from: a2
+      keys:
+      - CHANT_B
+      - EVADE
+      scale: 3.45
+    sha256: 2b5aa19b4949d574ac9e8597212153f741013f676c82a7d2ba1900e65b65433f
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-ready.png
+    job: fix3-ready
+    layout:
+      boxes:
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        READY: front
+      k_from: fix1
+      keys:
+      - READY
+      scale: 3.45
+    sha256: a1c738d6a1d39f96008c89b10019150804b59ee89f680cd0b5ea4ae99ed0111f
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-thrust.png
+    job: fix3-thrust
+    layout:
+      boxes:
+        THRUST_LUNGE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        THRUST_LUNGE: front
+      k_from: b1
+      keys:
+      - THRUST_LUNGE
+      scale: 3.45
+    sha256: fb83a3f501506f5ae5e4179b1f92968aa831ce1cf43e7107e9e6077c092a0986
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-walk.png
+    job: fix3-walk
+    layout:
+      boxes:
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        WALK_A: front
+        WALK_B: front
+      k_from: a2
+      keys:
+      - WALK_A
+      - WALK_B
+      scale: 3.45
+    sha256: e10eff00464bd69c18033632e485a88d4cea8929c56ff7bd661d320278b9d678
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
 knight:
   grips:
     cast:
@@ -1590,6 +1798,24 @@ monk:
       placed:
       - 10
       - 23
+    ready_gauge:
+      angle: 45.0
+      at:
+      - 13.0
+      - 34.0
+      lock: true
+      placed:
+      - 6
+      - 6
+    slash_strike:  # HW2-02 (batch G1P): new lock, was unlocked (marker grip 16.0, 54.59 at 35.36); blade down-forward, off the legs
+      angle: 337.5
+      at:
+      - 16.0
+      - 54.59
+      lock: true
+      placed:
+      - 11
+      - 12
     victory:
       angle: 25.0
       at:
@@ -1626,6 +1852,49 @@ monk:
   - - 165
     - 156
     - 156
+  palette:
+  - - 6
+    - 4
+    - 10
+  - - 49
+    - 49
+    - 49
+  - - 66
+    - 24
+    - 8
+  - - 115
+    - 57
+    - 33
+  - - 123
+    - 99
+    - 99
+  - - 140
+    - 123
+    - 107
+  - - 148
+    - 90
+    - 57
+  - - 165
+    - 156
+    - 156
+  - - 189
+    - 74
+    - 8
+  - - 189
+    - 123
+    - 82
+  - - 206
+    - 198
+    - 189
+  - - 214
+    - 99
+    - 8
+  - - 231
+    - 165
+    - 115
+  - - 247
+    - 132
+    - 8
   renders:
   - file: user_art/monk/hw/hw-monk-a1.png
     job: a1
@@ -1930,6 +2199,118 @@ monk:
       scale: 3.45
     sha256: 09c2fd51dfa1482c9d318480bb8a7e90c0ee73589f426995b549860c91c5fbd0
     tool: ChatGPT (user Drive pipeline)
+  - file: user_art/monk/hw/hw-monk-fix3-poses-a1.png
+    job: fix3-poses-a1
+    layout:
+      boxes:
+        DEFEND:
+        - 374
+        - 62
+        - 650
+        - 338
+        READY_GAUGE:
+        - 68
+        - 62
+        - 344
+        - 338
+        VICTORY:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        DEFEND: back
+        READY_GAUGE: front
+        VICTORY: front
+      k_from: a1
+      keys:
+      - READY_GAUGE
+      - DEFEND
+      - VICTORY
+      scale: 3.45
+    sha256: b07052c7e51406ca2a85768b364c15d99c4190e216ac6352083b728c65becc65
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/monk/hw/hw-monk-fix3-poses-fix1.png
+    job: fix3-poses-fix1
+    layout:
+      boxes:
+        EVADE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        EVADE: front
+      k_from: fix1
+      keys:
+      - EVADE
+      scale: 3.45
+    sha256: 891cfd5440f02beba3b7d6a2ba2629f4aa8f94e2eb8f16367098d6e97a7b81b6
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/monk/hw/hw-monk-fix3-slash.png
+    job: fix3-slash
+    layout:
+      boxes:
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+      k_from: b1
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      scale: 3.45
+    sha256: 4692deb2387e2b367dbbbb448255a7d1a1c56dbdfb385ecff9e3fcf1723c38b2
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/monk/hw/hw-monk-fix3-walk.png
+    job: fix3-walk
+    layout:
+      boxes:
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        WALK_A: front
+        WALK_B: front
+      k_from: a2
+      keys:
+      - WALK_A
+      - WALK_B
+      scale: 3.45
+    sha256: 55b18d0590fa5c76c83d547a798b65f5d39b307ca527a80e4de32154d1bb1c2a
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
 ninja:
   grips:
     cast:
@@ -2003,6 +2384,15 @@ ninja:
       - 23
     offhand:
       stow: true
+    punch_recover:  # HW2-04 (batch G1P): new lock on the drawn fist, was unlocked (marker grip 20.13, 43.92 at 298.2 on the sleeve)
+      angle: 90.0
+      at:
+      - 19
+      - 34
+      lock: true
+      placed:
+      - 11
+      - 6
     ready:
       angle: 325.0
       at:
@@ -2030,8 +2420,8 @@ ninja:
       placed:
       - 11
       - 15
-    slash_wind:
-      angle: 60.0
+    slash_wind:  # HW2-01 (batch G1P): angle 60.0 -> 101.25 (a 9), blade up behind the hood, eye band and hood front clear; at unchanged
+      angle: 101.25
       at:
       - 44
       - 31
@@ -2454,17 +2844,17 @@ red_mage:
       - 23.5
       - 66
     heavy_raise:
-      angle: 60.0
+      angle: 101.25
       at:
-      - 32
-      - 19
+      - 19.4
+      - 27.8
       lock: true
       placed:
-      - 16
-      - 3
+      - 15
+      - 11
       second:
-      - 28
-      - 13
+      - 21.5
+      - 17.0
     kneel:
       angle: 280.0
       at:
@@ -2577,6 +2967,49 @@ red_mage:
   - - 148
     - 99
     - 57
+  palette:
+  - - 6
+    - 4
+    - 10
+  - - 33
+    - 0
+    - 33
+  - - 66
+    - 41
+    - 74
+  - - 82
+    - 33
+    - 24
+  - - 107
+    - 57
+    - 41
+  - - 115
+    - 123
+    - 132
+  - - 132
+    - 24
+    - 49
+  - - 148
+    - 99
+    - 57
+  - - 156
+    - 156
+    - 165
+  - - 189
+    - 140
+    - 123
+  - - 189
+    - 165
+    - 156
+  - - 206
+    - 41
+    - 41
+  - - 214
+    - 214
+    - 214
+  - - 231
+    - 173
+    - 115
   renders:
   - file: user_art/red_mage/hw/hw-red_mage-a1.png
     job: a1
@@ -2873,6 +3306,27 @@ red_mage:
       scale: 3.45
     sha256: b0df34c8311e34d38768ffa3ebe6f25eade2d52f2afe51659301f064318cfdb5
     tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_mage/hw/hw-red_mage-fix3-heavy.png
+    job: fix3-heavy
+    layout:
+      boxes:
+        HEAVY_RAISE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_RAISE: two_hand
+      k_from: a1
+      keys:
+      - HEAVY_RAISE
+      scale: 3.45
+    sha256: f4ec75a30136c6362c5dedf78f861d08d0400e533315ad37d2961d524d640e1a
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
 red_wizard:
   grips:
     cast:
@@ -4356,11 +4810,11 @@ white_mage:
     defend:
       angle: 210.0
       at:
-      - 61
+      - 63
       - 50.5
       lock: true
       placed:
-      - 10
+      - 12
       - 6
     heavy_follow:
       angle: 5.0
@@ -4386,31 +4840,31 @@ white_mage:
     hurt:
       angle: 225.0
       at:
-      - 65.38
+      - 67.38
       - 46.62
       lock: true
       placed:
-      - 17
+      - 19
       - 12
     item:
       kind: none
     kneel:
       angle: 270.0
       at:
-      - 20.5
+      - 22.5
       - 52
       lock: true
       placed:
-      - 14
+      - 16
       - 23
     ready:
       angle: 330.0
       at:
-      - 21.0
-      - 53.0
+      - 18.0
+      - 52.0
       lock: true
       placed:
-      - 13
+      - 14
       - 6
       z: front
     slash_follow:
@@ -4422,15 +4876,6 @@ white_mage:
       placed:
       - 16
       - 15
-    slash_strike:
-      angle: 340.0
-      at:
-      - 4.79
-      - 52.93
-      lock: true
-      placed:
-      - 1
-      - 13
     slash_wind:
       angle: 124.0
       at:
@@ -4449,6 +4894,56 @@ white_mage:
       placed:
       - 12
       - 6
+  hand_colours:
+  - - 231
+    - 173
+    - 115
+  - - 239
+    - 214
+    - 206
+  palette:
+  - - 6
+    - 4
+    - 10
+  - - 24
+    - 8
+    - 24
+  - - 99
+    - 66
+    - 49
+  - - 99
+    - 99
+    - 107
+  - - 140
+    - 140
+    - 140
+  - - 156
+    - 107
+    - 66
+  - - 181
+    - 181
+    - 173
+  - - 189
+    - 189
+    - 181
+  - - 198
+    - 33
+    - 57
+  - - 214
+    - 214
+    - 206
+  - - 231
+    - 173
+    - 115
+  - - 231
+    - 231
+    - 222
+  - - 239
+    - 214
+    - 206
+  - - 239
+    - 231
+    - 222
   renders:
   - file: user_art/white_mage/hw/hw-white_mage-a1.png
     job: a1
@@ -4719,6 +5214,167 @@ white_mage:
       scale: 3.45
     sha256: 138fde486c9c37e0119a6891b0c30fcbfaf0507f8f95e954c0325611a582c0a4
     tool: ChatGPT (user Drive pipeline)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-kneel.png
+    job: fix2-kneel
+    layout:
+      boxes:
+        KNEEL:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        KNEEL: front
+      k_from: a1
+      keys:
+      - KNEEL
+      scale: 3.45
+    sha256: 23267206c453807b55ed4eee94e56ba90447087c45c753e755c89a7acd9a54d4
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-poses-a1.png
+    job: fix2-poses-a1
+    layout:
+      boxes:
+        DEFEND:
+        - 68
+        - 62
+        - 344
+        - 338
+        HURT:
+        - 374
+        - 62
+        - 650
+        - 338
+        VICTORY:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        DEFEND: back
+        HURT: front
+        VICTORY: front
+      k_from: a1
+      keys:
+      - DEFEND
+      - HURT
+      - VICTORY
+      scale: 3.45
+    sha256: f2efb7c32dd0bdbaac62d425b2474df2cc4df6eca5aa41b700f2f04346740d8a
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-poses-a2.png
+    job: fix2-poses-a2
+    layout:
+      boxes:
+        OFFHAND:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        OFFHAND: back
+      k_from: a2
+      keys:
+      - OFFHAND
+      scale: 3.45
+    sha256: 749701282845b4554dbf6134bdfb386b302aaaec1a7e79be733b7a170b58c6dd
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-poses-fix1.png
+    job: fix2-poses-fix1
+    layout:
+      boxes:
+        EVADE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        EVADE: front
+      k_from: fix1
+      keys:
+      - EVADE
+      scale: 3.45
+    sha256: 8529c159deecf9faec0c3567c3783e78ddfb3dbd8e4b24b969d9b9a172d64dc2
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-ready.png
+    job: fix2-ready
+    layout:
+      boxes:
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        READY: front
+      k_from: fix1
+      keys:
+      - READY
+      scale: 3.45
+    sha256: d647c9cd7df0ff435ef32c187a8d07b1e604160e6c6ba8d56cd02978f54c7d7b
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-run.png
+    job: fix2-run
+    layout:
+      boxes:
+        RUN_A:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        RUN_A: front
+      k_from: a2
+      keys:
+      - RUN_A
+      scale: 3.45
+    sha256: 04dd3167e893e2c762bd90311bb518661f51b4736ad1d3a2b4c781ba502f0826
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-slash.png
+    job: fix2-slash
+    layout:
+      boxes:
+        SLASH_STRIKE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        SLASH_STRIKE: front
+      k_from: b1
+      keys:
+      - SLASH_STRIKE
+      scale: 3.45
+    sha256: 59b14cb395a1facb1657e1160a2dc834a7eb3eefc7fd2233616e920cb05d703a
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
 white_wizard:
   grips:
     cast:

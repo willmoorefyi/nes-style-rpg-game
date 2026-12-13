@@ -623,6 +623,210 @@ grip by nearest source px.
   sequence with keys kept from the first render (against 11.1 step 3); the COLOURS line holds the palette and W10
   measures the drift; a sequence that drifts is redrawn whole in round 2. The red wizard's VICTORY and ITEM failed the
   cut (two fists on the rod; a marker over the body): `hw-red_wizard-fix1`.
+- **D-HW33 (P2 repair, batch E: pipeline enablers, 2026-12-12; zero art change).** (E1) **A bridge row:** a recipe
+  row under a bridge or drop name (`hero_drawn.table`) now takes effect; it may hold only `angle`, `z`, `stow` and
+  `lock_reason` (`at` / `lock` refuse the sheet: a bridge has no placement offset to stamp). `hero_hw.cut` collects the
+  rows (`gen/hero_bridge_rows.py`), `meta` writes them as `bridgeGrips` only when there is one (the 12 approved sheets
+  stay byte-identical: none has a bridge row yet), and `hero_drawn.frames(overrides=...)` applies them after the
+  bridge's or drop's grip is computed, on the key-A fallback too; the grip is then marked like a lock (`align: locked`,
+  `bridgeOverride`), its fist re-cut, and aliases copy it. Master `slash_b2` (HW2-03) gets its row in batch G1, not
+  here. Batch E review fixes: every other row that is not a drawn key's (the cut's `names`) is refused, a typo (no
+  drawn key, bridge or drop of the sheet) and an alias (`attack`, `atk_*`: the row goes on its source) alike; so is a
+  row that could not change the build (key A holds no grip; a `z` on a dropped weapon, which `hero_hw_atlas._grip_entry`
+  always writes `front`), an angle that is a bool or not finite, a `stow` that is not `true`, and `stow` with an angle
+  or a z (ambiguous). `apply` raises on the same rows in a hand-edited `bridgeGrips`; a bridge whose carried grip comes
+  out empty (not decidable at cut time) is logged with its key A and holds no weapon. Line counts (monitored
+  exceptions): `hero_hw.py` 569 -> 577, `hero_drawn.py` 265 -> 276. (E2, HW2-19) **The
+  summary sheet crops round the content:** `hero_hw_review.summary` cut a fixed 20 px of the 40 px margin, which clipped
+  hammer heads (and some lunge and flail tips) the runtime draws whole; the crop is now one window per class, the union
+  of every tile's body and weapon box (`Atlas.content_box`, measured before the magenta) plus 4 px, never smaller than
+  the body cell, with room above for the label bar wherever the canvas has it (the window is clamped at the canvas
+  edge, so content within 5 native rows of the canvas top would sit under the bar; none on the 12 committed sheets).
+  `--bridges` puts each sequence's bridges and drops beside its keys; it is opt-in (step 4 of 11.1 and the
+  sprite-reviewer brief run `--summary` without it). Frames of a row that draw px-identically share one tile named
+  after each (`hero_hw_summary.row_tiles`; with `--bridges`, cast_release is cast_rise by the table, and a bridge that
+  failed its checks is its whole key A), so no distinct frame is hidden. Coverage in the fast tier
+  (`tests/data/hwBridgeRows.test.ts`): `hero_bridge_rows.py`'s selftest, and `hero_hw_summary.py`, which checks every
+  committed @hw sheet in both modes (each tile's content inside the crop, the label rows above it, the shared tiles).
+- **D-HW33 (P2 repair, batch D: mandatory redraws, 2026-12-12).** HW2-07 (white mage kneel), HW2-08 (black wizard),
+  HW2-09 (white mage), HW2-10 (monk) and HW2-14 (red mage heavy raise: B1 found no two-fist pair, so a redraw). The
+  plan's route was a ChatGPT job per sequence over Drive; this cycle has no model, so the keys are **redrawn by hand
+  as recipes**: `gen/hero_hw_redraw.py` builds each fix job's render from one recorded job (its keys' figure px, the
+  marker px left out, moved into a guide slot), applies pixel ops in that job's render px (`erase`, `paint`, `recolor`,
+  `copy`, `marker`, `marker_src`; every op in `gen/hero_hw_redraw.yaml` names the defect it removes) and records it with
+  `hero_hw.record` (`tool: hand redraw ...`), so the importer cuts it like any other job: jobs sort after the class's
+  own (`fix2-*` white mage, `fix3-*` black wizard, monk and red mage), READY in one job only. `hero_hw.cut` honours a
+  job's `k_from` (the source job's scale: an erased stub above a fist changes a key's height, which is no reason to
+  re-size it); `record` keeps `k_from` and takes the tool name. The four classes' `palette` (and the white mage's
+  `hand_colours`) are pinned in `hero_hw.yaml` from the approved sheets, so a new job's px cannot re-quantise the
+  untouched keys (D-HW24's lock; every check stayed byte-identical before any redraw). Painted stubs are erased (over
+  the robe: repainted in its shade); unlocked keys get a marker rod through the drawn fist (the grip is read there,
+  the hand fit sets the angle); locks on keys whose body moved follow the body (re-stamped by a px match), and a lock
+  left on an erased stub tip was dropped (white mage `slash_strike`) or moved onto the fist by at most 1.4 px (white
+  mage `ready`, monk `ready_gauge`). The red mage's heavy raise is built on its drawn victory figure (front arm already
+  overhead): the rear arm is raised behind the body, a second glove sits one fist lower on the handle line, both fists
+  parted by an outline row; a two-hand lock at 101.25 deg turns 129.4 deg into `heavy_strike`. Only the defective keys
+  are in the jobs (a hand redraw keeps every other key byte-identical, the aim of the one-render-per-sequence rule).
+  Acceptance in the fast tier (`tests/data/hwBatchD.test.ts`): `hero_hw_redraw.py`'s selftest, `check` (every job
+  rebuilds its render px for px) and `verify` (`gen/hero_hw_redraw_accept.py`: each stub's place holds no drawn px but
+  outline, the gold cast stub is gone, every redrawn key's grip lies on its fist, the heavy raise's two fists, angle
+  and arc), and `hero_hw.py check` of the four classes. Line counts (monitored exceptions): `hero_hw.py` 577 -> 584,
+  `hero_hw_redraw.py` 271 at batch D (its docstring is the op reference; 289 after the hardening below).
+- **D-HW33 (P2 repair, batch D hardening after review, 2026-12-12; zero art change: every approved sheet, user_art
+  render and atlas page byte-identical before and after).**
+  - **Frame-regression manifest** (`gen/hero_hw_frames.json`, checked by `gen/hero_hw_frames.py`; maintenance and
+    selftest in `gen/hero_hw_frames_write.py`): the pre-batch-D baseline of the battle atlas (the committed atlas at
+    `5c6b753b`; batch E changed no frame) as `body.fist.grip` digests of all 600 @hw frames (the first 8 hex of each
+    sha1), each sheet entry without its placement fields, the non-hw pages and entries, `weapons-ai` and the atlas's
+    other fields; and batch D's 109 allowed frames with their approved digests and why. `check` fails on any frame
+    outside the allow list that differs from the baseline, an allowed frame back at the baseline (reverted) or off its
+    approved digest, an added / removed frame, a sheet-entry (poses, cell, cols, in-betweens) or fist-band mapping
+    drift, and any non-hw or weapons change. The manifest must explain itself: `redrawn` frames are exactly the
+    recipe's keys (28); `derived` frames (37) are bridges, drops or aliases of `hero_drawn.table` with the table's
+    endpoints, one changed in batch D; `replaced` frames (44, white mage and black wizard only) are their baseline
+    body, fist and grip moved by a whole-px shift (-1 .. -4 px; plan 7.5: "every other key is unchanged up to its
+    shift"), allowed only where READY was redrawn (READY's narrower box moves the class's foot anchor). The write
+    refuses a changed frame none of these explains. Warrior, knight and the six other classes are baseline-only.
+  - **Rejected-lead frames batch D changed** (the manifest's `rejected_leads`, each with its route). The two
+    plan-approved controls: `black_wizard/defend` (RL-01; replaced, -2 px by BW READY's redraw, px-identical up to
+    the shift) and `white_mage/offhand` (RL-02; an HW2-09 key: the stub right of the back fist erased, 26 px,
+    superseded by D-WM). Batch D also changes, all explained above: RL-01 `white_mage/defend`, `monk/defend`
+    (HW2-09 / HW2-10 keys); RL-03 `red_mage/heavy_raise` (HW2-14 itself); RL-06 `white_mage/heavy_raise` (replaced,
+    -4 px); RL-09 `red_mage/heavy_b1` (bridge ready -> heavy_raise, superseded by G2 RM); RL-12 the three `victory`
+    keys (superseded by D-WM / D-BW / D-monk), `white_mage/evade` (an HW2-09 key) and `white_mage/slash_wind`
+    (replaced, -3 px). Evidence: `~/temp/ff-game/hw/p2/repair/D/evidence/RL_*` (native 1x, 4x with every shape, 8x
+    cells with the changed px, `RL_report.json`). Routes stay P (`HOLD.read`, else user) and V2.
+  - **Caveats, pinned by the manifest** (a change fails `check` with the route): BW `punch_b3` (bridge
+    `punch_recover` -> ready) fails its hole check since BW READY's redraw and falls back to its whole key A, so it is
+    `punch_recover`'s frame (D-6; `same`); monk `slash_strike` holds at the provisional marker read, 35.36 deg (a 3,
+    `perp`), out of the legs but not HW2-02's 330-350 deg: **G3 (7.7) owns the final hold**, after the user rules the
+    USER S-NUM rows (D-5), and G3's entry replaces the pin. The red mage's heavy raise stands on its victory figure's
+    narrower stance (feet closer than ready and heavy_strike; recorded, not asserted; G2 may widen it).
+  - **Monk clearance rules:** READY_GAUGE, DEFEND, VICTORY, EVADE, SLASH_WIND, SLASH_STRIKE, WALK_A and WALK_B carry
+    `accept:` rects measured as the px the redraw removed; the new `empty` rule (no px at all, outline included)
+    covers the monk's stubs and nubs drawn in the outline's own dark, which `clear` passes. Every rule fails on the
+    pre-D sheets and passes on the approved ones (`D/hardening/monk_accept.txt`, `monk_accept_zoom6x.png`), and
+    `verify` now fails a redrawn key with no clearance rule, an unknown rule or a malformed rect.
+  - **Slot-bounded ops** (`gen/hero_hw_redraw_bounds.py`): every op's footprint (polygon px, rect, copy source and
+    target, marker rod, `marker_src` rect) must lie inside its key's guide slot and on the canvas; a px outside is an
+    error naming class / job / key / op, never clipped. The 19 jobs pass unchanged.
+  - **Diagnostics:** a missing job, key, slot or sheet field fails with its class / job / field (no bare
+    `StopIteration`, `IndexError` or `KeyError`); `check` (now `gen/hero_hw_redraw_check.py`, split out with the
+    selftest) also fails on an orphan hand-redraw render with no recipe job, a recipe job with no recorded render and
+    a missing render file, and a rebuild mismatch names the Pillow / numpy / Python versions.
+  - `tests/data/hwBatchD.test.ts` runs the manifest too: 11.7 s under `TEST_TIMINGS` (budget 90 s), so it stays fast.
+  - Line counts: the two new over-250 modules, monitored like `hero_hw.py` and `hero_drawn.py`, are
+    `hero_bridge_rows.py` 272 (batch E) and `hero_hw_redraw.py` 289 (batch D; 271 at batch D, +18 for the contextual
+    errors and the rod footprint after moving `check` and the selftest out).
+- **D-HW33 (P2 repair, regression infrastructure before F/L, 2026-12-12; zero art change, no new repair).**
+  - **Cumulative manifest.** `hero_hw_frames.py write --batch ID --pre-root DIR` (re)writes the `changed` of the
+    manifest's last batch only (no `--batch`: the last batch). A later batch's hand-written entry (`id`, `recipe`, its
+    scope: `jobs` of `hero_hw_redraw.yaml` or grip `rows` of `hero_hw.yaml`, `doc`, `reasons`, optional
+    `rejected_leads`, `caveats`, `supersedes`, `reverts`, `body`) comes first; DIR must be exactly its cumulative
+    pre-state (the baseline overlaid by every earlier batch, in order), and each changed frame carries `pre`. Keyed
+    frames come from the batch's own scope (`redrawn` for a redraw job's keys, `regripped` for a pinned grip row; a
+    regripped key whose body px moved needs its `body` reason), else `replaced` (a whole-px shift) or `derived` (a
+    `hero_drawn.table` bridge / drop / alias with an endpoint changed in that batch). The write refuses an
+    unexplained frame, a derived frame whose endpoints did not move, an added or removed frame or sheet, and a
+    reversion to an earlier state not marked in `reverts`. `check` names a reverted frame against the batch that last
+    changed it (its pre-state, or the original baseline). Batch D rebuilt by the generalised writer is byte-identical
+    to the committed manifest. The OK line is followed by one audit line per batch against its own pre-state; the fast
+    tier pins D's (`batch D (hero_hw_redraw.yaml): 600 frames, 109 changed (derived 37, redrawn 28, replaced 44), 491
+    untouched`), which a later batch does not move. Selftests: `hero_hw_frames_selftest_d.py` (batch D alone),
+    `hero_hw_frames_selftest.py` (two synthetic batches: overlaps, reverts, removed / added frames and sheets, grip and
+    `same` caveats, `supersedes`, invalid `why`, scoped recipe keys), `hero_hw_frames_selftest_annot.py` (three
+    synthetic batches: every annotation rule below), `hero_hw_frames_selftest_write.py` and `_selftest_cli.py`
+    (writes on tiny on-disk atlases, each case in its own temporary directory with its own fresh manifest, the
+    relations injected; the CLI case runs the real ones, asserts the `hero_drawn.table` drop and `hero_hw.yaml` lock
+    it uses, points the manifest and repo paths at the temporary directory and proves by sha256 and mtime that the
+    committed manifest is untouched).
+  - **Fail-closed annotations** (re-review of the cumulative manifest). A batch's hand-written `body`, `reverts` and
+    `supersedes` must hold in its own transition (its cumulative pre-state -> its rows' posts), checked by one rule
+    (`hero_hw_frames_validate.annotations`) in both `write` and `check`; an entry that names an unknown key, a frame
+    the batch does not change, a row that disagrees or a transition that does not hold fails, never is ignored.
+    `body` {frame: reason}: the frame is a regripped key whose body px differ from the pre-state's, and its row
+    carries the same reason (a row's `body` must be the batch's). `reverts` {frame: state}: the state is `baseline`
+    or an earlier batch strictly before the pre-state, the frame's post is that state's digest and differs from the
+    pre-state's, and its row's `revert_to` names it. `supersedes` [caveat]: a caveat of an earlier batch, not already
+    superseded nor listed twice, whose pinned state this batch replaces (a `same` caveat: one of its frames changes;
+    a `grip` caveat: its frame's grip changes). Batch D carries none of the three and rebuilds byte-identically.
+  - **Pre-D negatives.** `gen/fixtures/hw_pre_d/monk.{png,json}`: the eight guarded monk key cells of the sheet at
+    `5c6b753b` (80 x 640 px; the source sheet's sha256 pinned). `hero_hw_redraw_pre.py` checks that every one of the 14
+    stub rules, alone, rejects its pre-D cell and that the fixture's keys are exactly the recipe's; run by
+    `hero_hw_redraw.py`, so a rule moved off its stub fails the fast tier.
+  - **Redraw guards.** Every source-figure px is checked against its destination slot and the canvas before any is
+    copied (`hero_hw_redraw_bounds.check_figure`: a spill or a negative / wrapping index fails with class / job / key);
+    a source job on another guide scale or canvas than `a1` is a `RedrawError`. `hero_hw_redraw_accept` lists a
+    malformed `absent`, `clear`, `empty`, `angle` or `arc` (wrong type, empty list, non-integer rect, rgb outside
+    0-255) and a missing sheet or key as failures with class / key / job; the grip-on-fist check and every other rule
+    still run (its selftest). `hwBatchD.test.ts` reports a failed Python run's exit code, stdout and stderr.
+  - Line counts: `hero_hw_redraw.py` 297 (monitored; +8 for the figure bounds, the guide-scale error and the pre-D
+    run); the manifest modules stay under 250 (`hero_hw_frames.py` 240, `_validate` 247, `_write` 205, `_selftest`
+    222, `_selftest_d` 88, `_selftest_annot` 134, `_selftest_write` 226, `_selftest_cli` 100; the batch-D selftest
+    moved out of `_write` to make room for the fail-closed annotations).
+
+- **D-HW33 (P2 repair, batch F/L: long weapons off the floor, 2026-12-12; HW2-05, HW2-06, HW2-15).** Plan rev 11
+  7.4 / 7.8. **F** (the scratch sweep `R/FL/tools/floorfit.py` -> `R/FL/F/floorfit.json`: 32 steps x the allowed z on
+  every kneel source key of the 10 P2 classes and every HW2-06 source key, each step scored on every shape for
+  S-FLOOR, S-FACE, S-BODY, S-Z and S-RESIDUE) found a passing step for every source key, so **L is not triggered**
+  (D-HW33 item 1): no `long` rows, `weapons-ai` and the runtime untouched. The rows (the repair of the plan's G4 floor
+  rows) are in `hero_hw.yaml`:
+  - **Rejected at visual review 2026-12-12, reverted** (weapons not held; the writer's pre-write check and the D pin stay).
+  - **Step rule.** Among F's passing steps (z kept), the one nearest the class's READY hold, so the kneel bridges,
+    the walk loop and the cast / hurt poses turn with READY instead of flipping through the floor (BM, BW, RM 45;
+    RW 67.5; monk 0; ninja, thief 348.75; WM 326.25 / 337.5; master, WW 337.5, their READY turned to the nearest
+    passing step of its own 315); an attack key (master and RW `slash_strike`, ninja `slash_follow`) takes the
+    passing step nearest its own angle. A locked row gets an angle-only edit; an unlocked key a new lock at its current
+    atlas fist with its `placed` offset and **`fill: marker`** (new, `hero_hw.cut`): the marker hole is filled where the
+    unlocked read put it, so the lock moves no body px (master READY had a 5 px marker hole 25 px from the fist).
+    Monk `slash_strike` already passes (its D-5 hold stays G3's); master `kneel_in2` passed before.
+  - **Residue (plan 7.8 M5).** Ten keys carried a painted stub that only the old downward angle covered and that no
+    floor-passing step covers (BM `hurt`, `kneel`, `walk_a` (RL-03); master `hurt`; WM `cast`, `chant_b`, `walk_a`;
+    WW `hurt`, `kneel`, `chant_b`). Each gets a conditional stub-erase hand redraw in `hero_hw_redraw.yaml` (owner
+    G4; jobs `fix2-poses-a1` / `fix2-walk` BM, `fix2-poses-a1` master, `fix2-poses-a1` / `-a2` WW, `fix3-cast` /
+    `-chant` / `-walk` WM) with a `clear` / `absent` acceptance rule. **`keep_box: true`** (new): the redraw records
+    the source figure's bbox corners as layout `anchors`, which the cut adds to the key's mask (one render px each,
+    never opaque), so an erased stub at the figure's edge does not re-sample the figure (BM / WM `walk_a` would
+    otherwise move 306 / 1027 px); only the stub px change.
+  - **Gate.** `gen/hero_hw_floor.py` (S-FLOOR in the repo; `_selftest.py` for every boundary): every P2 frame x every
+    shape the runtime shows there; the kneel sets and the HW2-06 frames <= 2 px below the soles, any other frame
+    <= 9 (3-9 px reported as the 3/4-view tip, RL-04); warrior and knight reported only. `negative` re-applies the
+    pre-F/L grips of the 67 failing target frames (`gen/fixtures/hw_pre_fl/grips.json`) and requires every one to
+    fail again. Pre-F/L 211 frame x shape errors, post 0; 3/4-view tips 77 -> 71, none new.
+  - **Manifest.** Batch `FL` in `gen/hero_hw_frames.json` (recipe `hero_hw.yaml`, `rows` pinning every angle and
+    lock, a `body` reason per stub-erased key, RL-03 / 09 / 11 frames named): 81 frames (33 regripped, 48 derived),
+    classified against D's post-state; D's audit line is unchanged. The writer now runs the full check on its
+    candidate before it writes (`hero_hw_frames_write.main`), and `gen/hero_hw_frames_pin.py` pins the canonical
+    sha256 of the baseline plus D's whole entry, so an edit that keeps the counts still fails. FL is not pinned
+    until it is reviewed.
+  - **Also fixed:** a redraw layout's unknown `k_from` is a named `SystemExit`, not a bare `KeyError`.
+  - **Known trade-offs (report-only stage B):** the drawn fists of the kneel / cast keys are angled for the old
+    downward weapon, so the turned blades leave their hand lines (stage B S-AXIS on master cast / chant_b / kneel set,
+    monk cast / chant_b, ninja / RM / RW kneel sets, BW `walk_b`; the lint's W3 skips locks); BW `walk_b` and master
+    `cast_rise` / `cast_release` lose an S-FIST sample and master `kneel_in2` sits 0.3 px past its fist radius. No
+    step passes both the floor and the hand line on those keys; a hand redraw is the route (G / P).
+  - Line counts: `hero_hw.py` 596, `hero_hw_redraw.py` 302 (monitored); `hero_hw_frames.py` 247, `_write` 214,
+    `_selftest_cli` 109, `_pin` 52, `hero_hw_floor.py` 228, `_selftest` 102.
+
+- **D-HW33 (P2 repair, batch G1P: three P1 grips, 2026-12-12; HW2-01, HW2-04, HW2-02; grip-only, no redraw).**
+  Recipe rows of `hero_hw.yaml` (each with an inline comment naming its issue), checked on 16x / 6x zooms of the drawn
+  fist with long sword, masamune, staff, small knife and the claws:
+  - **HW2-01** ninja `slash_wind` (locked, `placed` [11, 5] kept): `at` [44, 31] unchanged (on the upper fist of the
+    two-hand grip), `angle` 60.0 -> 101.25 (a 9): the blade rises behind the hood; eye band and hood front clear.
+    112.5 / 123.75 also clear the face but cross the head-band ribbons (lint W4 38 / 42 %), 146.25 flips from
+    `slash_b1` (W8 179 deg). `atk_wind2` follows.
+  - **HW2-04** ninja `punch_recover` (was unlocked: the marker grip 20.13, 43.92 at 298.2 on the sleeve, 10 px under
+    the fist): new lock `at` [19, 34] (the raised fist's centre), `angle` 90.0 (a 8, along the upright forearm; 101.25
+    puts the claw tines on the mask), `placed` [11, 6]. `punch_b3` follows (it now carries the lint's W1 "found" warn,
+    as `atk_wind2` does: the bridge's hand read is the old marker's).
+  - **HW2-02** monk `slash_strike` (was unlocked: the batch-D marker read 16.0, 54.59 at 35.36): new lock at the same
+    point (on the drawn extended fist), `angle` 337.5 (a 30, in 330-350): the blade points down-forward off the legs,
+    the staff ends 1 px above the soles (348.75 also passes). `slash_b2`, `attack`, `atk_mid` follow. The batch-D
+    caveat `D-5 monk-slash_strike` is superseded. Monk's S-NUM flags from the scratch detector were set aside by
+    user decision 2026-12-12 (they come from a scratch hand model, not the sprite).
+  - **Manifest.** Batch `G1P` in `gen/hero_hw_frames.json` (recipe `hero_hw.yaml`, `rows` pinning angle, at and lock):
+    8 frames (3 regripped, 5 derived; body digests unchanged, fist and grip parts changed), classified against D's
+    post-state; D's audit line unchanged; pinned in `gen/hero_hw_frames_pin.py`.
 
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:
