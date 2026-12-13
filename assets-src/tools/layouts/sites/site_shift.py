@@ -20,7 +20,7 @@ RECTS = {"hazards", "refusals", "slick", "gusts", "dark"}
 CELLS = {"cracks", "noWander", "conveyors"}
 ROWS = {"mist"}
 NONE = {"exit", "face_phase", "edge_blend", "blinks", "timers", "tide", "noCanoe", "refusals_note", "music", "name",
-        "camp", "canSave", "lightFlag", "depth", "depth_art", "sky", "fog", "whiteout", "ambient_style"}
+        "camp", "canSave", "lightFlag", "depth", "depth_art", "sky", "fog", "whiteout", "ambient_style", "contrast"}
 
 
 def _xy(node, k: int) -> None:

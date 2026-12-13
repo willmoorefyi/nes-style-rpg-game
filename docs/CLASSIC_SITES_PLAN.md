@@ -2107,6 +2107,41 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
     - Marsh B1 holds only its chests and the fenwarden at the entry. B2 is empty.
     - The canoe is refused on Marsh B1's black water.
 
+#### qfix (follow-up to int-classic, 2026-12-12; CS-L373..CS-L375)
+
+- **CS-L373, the Waterfall guardian is S21's progress.** CS-L371 raised `MAX_STATES` to 4,000,000 because the
+  guardian's local flag `WAT_O_FALLS_GUARD` was open at every later stage. The flag is renamed to the quest-level
+  `WATERFALL_GUARD_DEFEATED` (`GameFlags.STORY_FLAGS`; `questFlags.test.ts` refuses a local prefix as a grant) and
+  added to S21's `grants` beside `CUBE_GIVEN`; S21's walk still wins it first. Every use follows: `water/waterfall.py`,
+  its source and the compiled map (deterministic), `quest.yaml`, `w_wat_o.test.ts`, `wat_o_sites.test.ts`, the
+  classic pins fixture, AGENTS.md. `MAX_STATES` is back at 3,000,000 (`questMutatePool.test.ts` reads it).
+  - `--stage S30 --strict`: (c) 2,295,360 states (was over 3 M), 254 s, max RSS 5.8 GB.
+  - `--strict`: (c) 950,128 states, unchanged.
+  - `--from-reset --only c`: the S30 entry 2,336,076 states (was 3,483,756), the whole run 6,319,214 (was
+    8,287,614), 900 s, max RSS 7.1 GB.
+  - Old saves (CS-L373b): `src/systems/renamedFlags.ts` (`RENAMED_FLAGS`, `renameFlags`), applied by
+    `SaveManager.load` to the saved flags, maps `WAT_O_FALLS_GUARD` to `WATERFALL_GUARD_DEFEATED` (a flag already set
+    under the new name keeps its value), so a save made after the fight does not face it again. No SAVE_VERSION bump:
+    no new save can hold the old id. Test `tests/systems/renamedFlags.test.ts`.
+- **CS-L374, the rebuild cache.** The `--check` rebuild tests (a cutter re-cutting a committed sheet from its tracked
+  renders: `siteTexturesCs2Rebuild` 74 s alone, `-Cs3`, `-Cs4`, `-Ice` (two checks), `-Classic` (twelve packs),
+  `classicPropsA`) go through `tests/helpers/rebuildCache.ts`. A miss runs the check under the tracer
+  `tests/helpers/rebuild_trace.py` (an audit hook recording every file read and directory listed: script, repo-local
+  modules, recipe, renders, pack json and layout, the committed png and json), and only an OK stores a sha256 over the
+  command, those files' contents and listings, Python / Pillow / numpy / PyYAML, the tracer and a salt, in
+  `<git common dir>/ff-cache/rebuild/` (shared by every worktree). A lookup recomputes the key from the recorded files
+  as they are now; a hit runs no cutter and logs `rebuild cache hit <key12>`. Recording what the check reads (rather
+  than a hand list) makes the input set complete by construction. `REBUILD_CACHE=off | refresh`;
+  `npm test` / `test:full` set `refresh` (always live, and the pass warms the cache). Test
+  `tests/helpers/rebuildCache.test.ts` (an input, module or listing change flips the key; a hit skips the command; a
+  failure is never stored; off / refresh always run).
+- **CS-L375, figures.** Fast tier (2 workers, a loaded machine: another agent's verifier beside it, load 7-12): cold
+  (18 misses) 597 s, warm (18 hits) 511 s, 670 files, 18,724 passed, 4 skipped; the six converted files 136 s ->
+  1.9 s. Slowest warm: `questLate` 41 s, `questMutatePool` 37 s, `ptNpcArt` 29 s, `curveReplay` 26 s.
+  `--mutate --jobs 6`: OK, 72 gate rows and 156 elements, 159 jobs, wall 3,348 s, stored b73f058e6565, max RSS 15.4
+  GB. `travel` 80 / 80 in window; `sites` 28, 0 failing; `grind-fit --check` OK; `--check-determinism
+  waterfall-cave` deterministic. `npm run test:full` (2 workers, `REBUILD_CACHE=refresh`): 672 files, 18,756 passed and 6 skipped, 837 s, exit 0; all 18 rebuild checks ran live (0 hits), questMutateWorld a hit on b73f058e6565 (audit 231 s).
+
 #### int-r4 result (integration batch, 2026-12-11)
 
 - Cut from `mainline` at c105c22c (hw-p1, the battle weapon overlay), then merged in order: `int-fix1210` (165d7bd1,

@@ -575,14 +575,14 @@ stages:
     tranche: WAT-O
     after: [S20, S14]
     requires: {flags: [], items: [canoe], vehicles: [airship]}
-    grants: {flags: [CUBE_GIVEN], items: [cube], vehicles: []}
+    grants: {flags: [WATERFALL_GUARD_DEFEATED, CUBE_GIVEN], items: [cube], vehicles: []}
     boss: []
     band: [25, 29]   # WR: the user's ruling 2026-11-22 (the wrapped world's witness: S21 L29.2; docs/WORLD_WRAP_PLAN.md)
     kit: w_s21
     maps: [waterfall-cave]
     zones: [overworld:wat_streams]
     grind: 1.0    # pass S1-4e: the Waterfall cave at FF1's size with battles (8/256, exploreTour); 1.0 kept (the floor)
-    walk: [waterfall-cave:battle:WAT_O_FALLS_GUARD, waterfall-cave:gift:cube]   # CS-L343: the vault's guardian fight first
+    walk: [waterfall-cave:battle:WATERFALL_GUARD_DEFEATED, waterfall-cave:gift:cube]   # CS-L343: the vault's guardian fight first
     # Cornelia's south gate, the airship landed beside it: WATER is airship-only (2.8), so (b) sees the airship's part
     entry: {map: overworld, at: a1_s_cornelia, mode: walking, vehicles: [{type: airship, map: overworld, at: a1_s_airship}]}
     basins: {}

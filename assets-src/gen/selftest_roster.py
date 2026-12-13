@@ -264,7 +264,13 @@ def _approved_keys(check: Callable[[bool, str], None]) -> None:
     have_style = GEN.STYLE_REF.exists()       # character sheets send the style reference (gen/refs, not committed)
     metas = [json.loads(p.read_text()) for p in approved_metas(GEN.HERE / "approved")]
     bad, done, skipped = [], 0, 0
-    for meta in metas:
+    # TS2 follow-up: the user-sheet re-imports first, over selftest_par.pmap's pool; the loop reads them in order
+    from gen import field_user as FU
+    from gen.selftest_par import pmap
+    users = [i for i, m in enumerate(metas) if not m.get("revived_from") and m.get("backend") != "offline"
+             and m.get("backend") == "user"]
+    user_why = dict(zip(users, pmap(FU.user_check, [metas[i] for i in users])))
+    for n, meta in enumerate(metas):
         cid = meta.get("character") or meta.get("kit")
         if meta.get("revived_from"):
             done += 1
@@ -279,9 +285,8 @@ def _approved_keys(check: Callable[[bool, str], None]) -> None:
                 bad.append(f"{cid} {meta['sheet']}: {why}")
             continue
         if meta.get("backend") == "user":            # EF-H / PT: user-rendered sheets, re-imported byte for byte
-            from gen import field_user as FU
             done += 1
-            why = FU.user_check(meta)
+            why = user_why[n]
             if why:
                 bad.append(f"{cid} {meta['sheet']}: {why}")
             continue

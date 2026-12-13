@@ -77,14 +77,15 @@ export function stateExits(world: QuestWorld, comp: PlaceComponent, state: Pick<
   if (comp.mode !== 'walking') return comp.exits;
   const map = world.maps.get(comp.map)!;
   const w = map.width;
-  const out = [...comp.exits];
+  let out: PlaceExit[] | null = null;         // TS2-3: the cached exits themselves while no vehicle adds one
   for (const v of state.vehicles) {
     if (v.map !== comp.map) continue;
     const cells = [{ x: v.x, y: v.y }, ...DIRS.map(([dx, dy]) => stepTo(map, v, dx, dy))];
     const from = cells.find((c): c is { x: number; y: number } => c !== null && comp.cellSet.has(c.y * w + c.x));
     if (!from) continue;
+    out ??= [...comp.exits];
     out.push({ kind: 'board', id: `${comp.map}:board:${v.type}`, aliases: [`${comp.map}:vehicle:${v.type}`], from,
       to: { map: v.map, x: v.x, y: v.y, mode: v.type }, unpark: v.type });
   }
-  return out;
+  return out ?? comp.exits;
 }

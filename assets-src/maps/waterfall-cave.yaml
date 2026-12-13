@@ -416,7 +416,7 @@ scriptedEncounters:
 - x: 4
   y: 8
   enemyIds: [dragon_zombie, dragon_zombie, dragon_zombie, king_mummy, king_mummy]
-  flag: WAT_O_FALLS_GUARD
+  flag: WATERFALL_GUARD_DEFEATED
   isBoss: true
   message: 'The spray in the passage thickens and goes cold. Out of it climb the vault''s old wardens: the bones of three drakes the sky folk
     bound to this door, and two gold-masked kings wrapped for the grave.'

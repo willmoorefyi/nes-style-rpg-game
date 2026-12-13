@@ -28,9 +28,10 @@ export interface RouteOptions {
 
 /** The exits of a component by their `from` cell (cached per component and state signature). */
 function exitIndex(model: QuestModel, comp: PlaceComponent, state: QuestState,
-  cache: Map<string, Map<number, PlaceExit[]>>, w: number): Map<number, PlaceExit[]> {
-  const key = `${comp.key}|${state.vehicles.map((v) => `${v.type}:${v.map}:${v.x},${v.y}`).join(';')}`;
-  let idx = cache.get(key);
+  cache: Map<PlaceComponent, Map<number, PlaceExit[]>>, w: number): Map<number, PlaceExit[]> {
+  // TS2-3: by the component object (a route's state, its vehicles included, is one state for the whole search, and
+  // a component key names one component object), not by a key string built per cell
+  let idx = cache.get(comp);
   if (!idx) {
     idx = new Map();
     for (const ex of model.places.exitsOf(comp, state)) {
@@ -40,7 +41,7 @@ function exitIndex(model: QuestModel, comp: PlaceComponent, state: QuestState,
       list.push(ex);
       idx.set(c, list);
     }
-    cache.set(key, idx);
+    cache.set(comp, idx);
   }
   return idx;
 }
@@ -53,28 +54,52 @@ export function route(model: QuestModel, from: QuestPlace, goal: (p: QuestPlace)
   opts: RouteOptions = {}): QuestPlace[] | null {
   const { world } = model;
   const max = opts.maxNodes ?? 400000;
-  const prev = new Map<string, string | null>([[placeKey(from), null]]);
-  const nodes = new Map<string, QuestPlace>([[placeKey(from), from]]);
-  const queue: QuestPlace[] = [from];
-  const cache = new Map<string, Map<number, PlaceExit[]>>();
-  const push = (p: QuestPlace, parent: string): boolean => {
+  // TS2-3: the visited set and the parents by node index (a cell grid per map and mode; a place off its map's grid
+  // by its key string), not by a key string per step; the queue, its order and so the route are as before
+  const queue: QuestPlace[] = [];
+  const parent: number[] = [];
+  const cache = new Map<PlaceComponent, Map<number, PlaceExit[]>>();
+  const grids = new Map<string, Int32Array | null>();
+  const offGrid = new Map<string, number>();
+  /** The node index + 1 slot of a place (0: not seen), as [array, index]. */
+  const slotOf = (p: QuestPlace): [Int32Array, number] | null => {
+    const gk = `${p.map}|${p.mode}`;
+    let g = grids.get(gk);
+    if (g === undefined) {
+      const m = world.maps.get(p.map);
+      grids.set(gk, g = m ? new Int32Array(m.width * m.height) : null);
+    }
+    const m = g ? world.maps.get(p.map)! : null;
+    if (!g || !m || !Number.isInteger(p.x) || !Number.isInteger(p.y) || p.x < 0 || p.y < 0 || p.x >= m.width || p.y >= m.height) return null;
+    return [g, p.y * m.width + p.x];
+  };
+  const seen = (p: QuestPlace): boolean => {
+    const sl = slotOf(p);
+    return sl ? sl[0][sl[1]] !== 0 : offGrid.has(placeKey(p));
+  };
+  const mark = (p: QuestPlace, i: number): void => {
+    const sl = slotOf(p);
+    if (sl) sl[0][sl[1]] = i + 1; else offGrid.set(placeKey(p), i);
+  };
+  queue.push(from);
+  parent.push(-1);
+  mark(from, 0);
+  const push = (p: QuestPlace, from: number): boolean => {
     if (opts.modes && !opts.modes.has(p.mode)) return false;
-    const k = placeKey(p);
-    if (prev.has(k)) return false;
-    prev.set(k, parent);
-    nodes.set(k, p);
+    if (seen(p)) return false;
+    mark(p, queue.length);
     queue.push(p);
+    parent.push(from);
     return goal(p);
   };
-  const unwind = (k: string): QuestPlace[] => {
+  const unwind = (i: number): QuestPlace[] => {
     const out: QuestPlace[] = [];
-    for (let c: string | null = k; c !== null && c !== placeKey(from); c = prev.get(c) ?? null) out.push(nodes.get(c)!);
+    for (let c = i; c > 0; c = parent[c]) out.push(queue[c]);
     return out.reverse();
   };
   if (goal(from)) return [];
   for (let qi = 0; qi < queue.length && qi < max; qi++) {
     const p = queue[qi];
-    const pk = placeKey(p);
     const map = world.maps.get(p.map);
     if (!map) continue;
     const fs = { flags: state.flags, items: state.items, vehicles: state.vehicles, mode: p.mode };
@@ -90,13 +115,13 @@ export function route(model: QuestModel, from: QuestPlace, goal: (p: QuestPlace)
         if (!a) continue;
         next = a;
       }
-      if (push(next, pk)) return unwind(placeKey(next));
+      if (push(next, qi)) return unwind(queue.length - 1);
     }
     const comp = model.places.component(p, state);
     if (!comp) continue;
     for (const ex of exitIndex(model, comp, state, cache, map.width).get(p.y * map.width + p.x) ?? []) {
       if (ex.kind === 'exit' && opts.exitSpell === false) continue;
-      if (push(ex.to, pk)) return unwind(placeKey(ex.to));
+      if (push(ex.to, qi)) return unwind(queue.length - 1);
     }
   }
   return null;

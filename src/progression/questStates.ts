@@ -73,11 +73,11 @@ export function closeMarkers(world: QuestWorld, state: QuestState, flags: Set<st
   while (changed) {
     changed = false;
     for (const s of world.quest.stages) {
-      if (s.status !== 'built' || flags.has(stageMark(s.id))) continue;
+      if (s.status !== 'built' || flags.has(markOf(s.id))) continue;
       const g = s.grants;
       const emptyGrants = g.flags.length + g.items.length + g.vehicles.length === 0;
-      const seen = grantsSeenMark(s.id);
-      if (!s.after.every((a) => flags.has(stageMark(a)))) {
+      const seen = seenOf(s.id);
+      if (!s.after.every((a) => flags.has(markOf(a)))) {
         if (!emptyGrants && !flags.has(seen) && needsHeld(view, g)) {
           flags.add(seen);
           added.push(seen);
@@ -87,12 +87,54 @@ export function closeMarkers(world: QuestWorld, state: QuestState, flags: Set<st
       const ok = emptyGrants ? (s.maps.length === 0 || s.maps.some(onMap)) : needsHeld(view, g) || flags.has(seen);
       if (!ok) continue;
       flags.delete(seen); // done: the note is spent (states that reached the marker either way are one state)
-      flags.add(stageMark(s.id));
-      added.push(stageMark(s.id));
+      flags.add(markOf(s.id));
+      added.push(markOf(s.id));
       changed = true;
     }
   }
   return added;
+}
+
+/** closeMarkers on a copy of `state.flags`, made only when a marker or note is added (TS2-3: settle runs on every
+ *  edge of the search, and most add nothing). Returns the flags (the state's own set when nothing was added). */
+export function closeMarkersCopy(world: QuestWorld, state: QuestState, onMap: (glob: string) => boolean):
+  { flags: ReadonlySet<string>; added: string[] } {
+  if (!markersWouldChange(world, state, state.flags, onMap)) return { flags: state.flags, added: [] };
+  const flags = new Set(state.flags);
+  return { flags, added: closeMarkers(world, state, flags, onMap) };
+}
+
+/** Whether closeMarkers' first pass would add anything (it adds only in its first pass when the first adds nothing). */
+function markersWouldChange(world: QuestWorld, state: QuestState, flags: ReadonlySet<string>,
+  onMap: (glob: string) => boolean): boolean {
+  const view: QuestState = { ...state, flags: flags as Set<string> };
+  for (const s of world.quest.stages) {
+    if (s.status !== 'built' || flags.has(markOf(s.id))) continue;
+    const g = s.grants;
+    const emptyGrants = g.flags.length + g.items.length + g.vehicles.length === 0;
+    const seen = seenOf(s.id);
+    if (!s.after.every((a) => flags.has(markOf(a)))) {
+      if (!emptyGrants && !flags.has(seen) && needsHeld(view, g)) return true;
+      continue;
+    }
+    const ok = emptyGrants ? (s.maps.length === 0 || s.maps.some(onMap)) : needsHeld(view, g) || flags.has(seen);
+    if (ok) return true;
+  }
+  return false;
+}
+
+/** TS2-3: stageMark / grantsSeenMark of a stage id, built once per id (closeMarkers runs on every edge of the search). */
+const MARKS = new Map<string, string>();
+const SEENS = new Map<string, string>();
+function markOf(id: string): string {
+  let m = MARKS.get(id);
+  if (m === undefined) MARKS.set(id, m = stageMark(id));
+  return m;
+}
+function seenOf(id: string): string {
+  let m = SEENS.get(id);
+  if (m === undefined) SEENS.set(id, m = grantsSeenMark(id));
+  return m;
 }
 
 export const vehicleKey = (v: VehicleState): string => `${v.type}:${v.map}:${v.x},${v.y}`;
@@ -101,16 +143,19 @@ export function sortedKey(s: ReadonlySet<string>): string {
   return [...s].sort().join(',');
 }
 
-/** Process-wide ids of the names a state key holds (NW-5: the compact key; only equality of keys matters). */
-const NAME_IDS = new Map<string, number>();
+/** Process-wide ids of the names a state key holds (NW-5: the compact key; only equality of keys matters), one map
+ *  per namespace (TS2-3: no `${ns}${name}` string per lookup) and one counter, so each id is what it was. */
+const NAME_IDS = new Map<string, Map<string, number>>();
+let nextNameId = 0;
 
 /** A set of names as a bitset string (16 bits per char): a short, order-free key for the exact search. */
 export function bitKey(s: ReadonlySet<string>, ns: string): string {
+  let ids = NAME_IDS.get(ns);
+  if (!ids) NAME_IDS.set(ns, ids = new Map());
   const words: number[] = [];
   for (const name of s) {
-    const k = `${ns}${name}`;
-    let id = NAME_IDS.get(k);
-    if (id === undefined) NAME_IDS.set(k, id = NAME_IDS.size);
+    let id = ids.get(name);
+    if (id === undefined) ids.set(name, id = nextNameId++);
     const w = id >> 4;
     while (words.length <= w) words.push(0);
     words[w] |= 1 << (id & 15);

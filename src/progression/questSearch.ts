@@ -15,10 +15,11 @@ import { ancestorsOf, globMatch, stageOrder, type QuestWorld } from './questData
 import { effectsOf } from './questEvents.js';
 import type { QuestCatalog } from './questCatalog.js';
 import {
-  applyExact, bitKey, changes, closeMarkers, fieldStateOf, relevantEffects, stageMark, vehicleKey,
+  applyExact, changes, closeMarkersCopy, fieldStateOf, relevantEffects, stageMark,
   type WithheldGrants,
 } from './questStates.js';
-import { PlaceIndex, type PlaceComponent } from './questPlaces.js';
+import { PlaceIndex, type PlaceComponent, type SignatureMemo } from './questPlaces.js';
+import { newKeyMemo, stateKey } from './questStateKey.js';
 
 const DIRS: ReadonlyArray<readonly [number, number]> = [[0, 1], [0, -1], [-1, 0], [1, 0]];
 
@@ -35,10 +36,10 @@ export function createModel(world: QuestWorld, cat: QuestCatalog): QuestModel {
   return { world, cat, places: new PlaceIndex(world, cat), order: new Map(cat.events.map((e, i) => [e.id, i])) };
 }
 
-/** The exact search's default cap: 4,000,000 states (NW-5's 3,000,000, INT-W2c's 1,000,000 before it; int-classic's
- *  playtest-fix batch: `--stage S30` and `--from-reset`'s S30 entry grew to 3,443,040 states, 7.1 GB resident, with the
- *  Waterfall guardian's local flag open at every later stage). */
-export const MAX_STATES = 4_000_000;
+/** The exact search's default cap: 3,000,000 states (NW-5; INT-W2c's 1,000,000 before it). The int-classic playtest-fix
+ *  batch raised it to 4,000,000 while the Waterfall guardian's flag was open at every later stage; CS-L373 made the flag
+ *  S21's grant (WATERFALL_GUARD_DEFEATED) and brought the cap back. */
+export const MAX_STATES = 3_000_000;
 
 export interface SearchOptions {
   start?: QuestState;
@@ -110,8 +111,7 @@ export function settle(model: QuestModel, state: QuestState, opts: SearchOptions
   const { world, cat } = model;
   let s = state;
   for (let guard = 0; guard < 10000; guard++) {
-    const flags = new Set(s.flags);
-    const added = closeMarkers(world, s, flags, onMapOf(s.place));
+    const { flags, added } = closeMarkersCopy(world, s, onMapOf(s.place));
     if (added.length) s = { ...s, flags };
     let fired = false;
     for (const ev of cat.auto) {
@@ -151,25 +151,18 @@ export interface StateGraph {
   limited: boolean;
 }
 
-/** A state's key: its flags and items as bitsets (NW-5: the 256x256 world's graphs passed 2,000,000 states, and the
- *  sorted name lists ran the search out of memory), the parked vehicles and the place component. */
-function stateKey(s: QuestState, comp: PlaceComponent): string {
-  const v = s.vehicles.map(vehicleKey).sort().join(';');
-  const f = bitKey(s.flags, 'f');
-  const i = bitKey(s.items, 'i');
-  return `${f.length},${i.length}|${f}${i}|${v}|${comp.key}`;     // the lengths keep the two bitsets apart
-}
-
 /** Breadth-first over exact states from `opts.start` (default: the new game). */
 export function exploreStates(model: QuestModel, opts: SearchOptions = {}): StateGraph {
   const { world, cat, places } = model;
   const max = opts.maxStates ?? MAX_STATES;
   const graph: StateGraph = { nodes: [], edges: [], parent: [], limited: false };
   const index = new Map<string, number>();
+  const memo = newKeyMemo();
+  const sigs: SignatureMemo = { flags: new WeakMap(), items: new WeakMap() };
   const add = (s: QuestState, parentEdge: number): number => {
-    const comp = places.component(s.place, s);
+    const comp = places.component(s.place, s, sigs);
     if (!comp) return -1;
-    const key = stateKey(s, comp);
+    const key = stateKey(s, comp, memo);
     const known = index.get(key);
     if (known !== undefined) return known;
     if (graph.nodes.length >= max) {

@@ -1,6 +1,6 @@
 /**
  * Classic playtest fix (CS-L343): the Waterfall cave's wardens, the fixed fight on the one-cell passage up to the
- * automaton's vault (waterfall-cave (4, 8), flag WAT_O_FALLS_GUARD, no Run: isBoss), against the upgraded party
+ * automaton's vault (waterfall-cave (4, 8), flag WATERFALL_GUARD_DEFEATED, no Run: isBoss), against the upgraded party
  * (`UPGRADED_PARTY`) with the stage kit `w_s21` and 3 potions, on the real `BattleStateMachine` (400 seeds, the
  * `fighter` policy). S21's band is [25, 29] (its curve level about L29).
  *
@@ -18,7 +18,7 @@ import type { MapData } from '../../src/types/index.js';
 
 const N = 400;
 const MAP = parse(readFileSync('assets/maps/ai/waterfall-cave.yaml', 'utf-8')) as MapData;
-const FIGHT = MAP.scriptedEncounters!.find((e) => e.flag === 'WAT_O_FALLS_GUARD')!;
+const FIGHT = MAP.scriptedEncounters!.find((e) => e.flag === 'WATERFALL_GUARD_DEFEATED')!;
 
 /** [win, a hero fell, HP left] as shares (0-1) over N seeded runs at `level`. */
 function measure(level: number): [number, number, number] {

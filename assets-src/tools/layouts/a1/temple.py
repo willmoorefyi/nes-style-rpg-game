@@ -156,6 +156,13 @@ ROOMS = [("treasury", [(13, 7, 16, 9), (14, 10, 14, 11)], [(14, 12)]),          
          ("east", [(40, 20, 42, 27)], [(39, 23), (39, 24)])]
 
 
+# TF-2's opt-in (map_checks contrast), restored on the ClassicFloor set: the ruin's ceiling `W` must read apart from
+# the floor `-` it borders. Pass S1's entries (W/- and W/_ at 0.2) were tuned for the shaded slab; on the fiend_ruin
+# set the ceiling is 0.085 of luma off the floor and 0.025 off the path `_` (its ground2), while the old one-slab
+# material list (build_map's selftest) is 0.007 off. So one entry, W/- at 0.06: it passes the set and fails one texture.
+CONTRAST = [{"a": "W", "b": "-", "min": 0.06}]
+
+
 def build() -> Path:
     r = ClassicFloor("temple-of-fiends", "Temple of Fiends", W, H, script="a1/temple.py", place="fiend_ruin",
                      exit_to=("overworld", "temple"), pack="clfiend")
@@ -170,7 +177,7 @@ def build() -> Path:
     ent = {"entry": [DOOR[0], H - 2], "time_gate": [GATE[0], GATE[1] + 1], "garland_front": [GARLAND[0], GARLAND[1] + 1]}
     return r.write_classic("Temple of Fiends (pass S1: FF1's shape and size, docs/STEPS_FF1_PLAN.md 5.4; classic pass "
                            "E: the ruin on the site construction path).", ent, chance=8, table=TABLE, backdrop="temple",
-                           extra={"canSave": False})
+                           extra={"canSave": False, "contrast": CONTRAST})
 
 
 if __name__ == "__main__":

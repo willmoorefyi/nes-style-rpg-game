@@ -4,10 +4,10 @@
  * `assets-src/gen/cla_art_cut.py`. Every sheet rebuilds byte for byte from its tracked renders, its pixels are 15-bit
  * with binary alpha, and every piece the tranche's maps place exists on its sheet.
  */
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
+import { rebuildCheck } from '../helpers/rebuildCache.js';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 import { sourceRaw } from '../helpers/sitesRepo.js';
 
@@ -44,7 +44,7 @@ describe('classic pass A: the keep, marsh and dwelling prop packs', () => {
   }
 
   it('every sheet rebuilds from the tracked renders (cla_art_cut.py --check)', () => {
-    expect(execFileSync('python3', ['-I', 'assets-src/gen/cla_art_cut.py', '--check'], { encoding: 'utf-8' })).toContain('OK');
+    expect(rebuildCheck('assets-src/gen/cla_art_cut.py', ['--check']).stdout).toContain('OK');
   });
 
   for (const pack of PACKS) {

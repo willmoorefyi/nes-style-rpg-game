@@ -69,14 +69,20 @@ describe('PT: the user-rendered field sheets', () => {
       ['stand', 'step_left', 'step_right'], []]);
     const png = readRgbaPng(`assets-src/gen/approved/${id}/field.png`);
     expect([png.width, png.height]).toEqual([144, 288]);
+    // TS2-6: every pixel is checked as before; the offenders are collected and asserted once (an expect per pixel
+    // cost about 20 s of the file's 22)
     const colours = new Set<string>();
+    const badAlpha: number[] = [];
+    const off15: string[] = [];
     for (let i = 0; i < png.data.length; i += 4) {
-      expect([0, 255]).toContain(png.data[i + 3]);
+      if (png.data[i + 3] !== 0 && png.data[i + 3] !== 255) badAlpha.push(png.data[i + 3]);
       if (png.data[i + 3] === 0) continue;
       const rgb = [png.data[i], png.data[i + 1], png.data[i + 2]];
       colours.add(rgb.join());
-      if (rgb.join() !== OUTLINE.join()) for (const v of rgb) expect(v, `${id} ${rgb}`).toBe(((v >> 3) << 3) | (v >> 5));
+      if (rgb.join() !== OUTLINE.join() && rgb.some((v) => v !== (((v >> 3) << 3) | (v >> 5)))) off15.push(`${id} ${rgb}`);
     }
+    expect(badAlpha, `${id} alpha not 0 / 255`).toEqual([]);
+    expect(off15, `${id} colours off the 15-bit grid`).toEqual([]);
     expect(colours.size).toBeLessThanOrEqual(16);
     expect(colours.has(OUTLINE.join())).toBe(true);
   });

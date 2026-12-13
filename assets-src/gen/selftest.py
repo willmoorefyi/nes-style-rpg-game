@@ -1,6 +1,9 @@
 """Offline self-checks for the sprite pipeline (no network, no backends imported).
 
-  python3 -I assets-src/gen/selftest.py
+  python3 -I assets-src/gen/selftest.py [--jobs N] [--only key,...] [--report FILE] [--list] [--anim]
+
+Its sections run in a process pool (`selftest_par.py`: default min(6, cores - 2) workers, `--jobs 1` the serial
+reference; the output in the table's order; exit 1 on any FAIL); `--anim` runs only the monster-animation sections.
 
 Covers docs/ART_2X_PLAN.md Phase 1 item 12: guide geometry, crop-bleed, magenta key, budget guard + ledger,
 and the size-reference crop.
@@ -25,12 +28,15 @@ from gen import pixelize as PX  # noqa: E402
 from gen import spec as S  # noqa: E402
 
 FAILS: list[str] = []
+OKS = [0]                        # the ok count, per process (selftest_par reports it per section)
 
 
 def check(cond: bool, msg: str) -> None:
     print(("  ok   " if cond else "  FAIL ") + msg)
     if not cond:
         FAILS.append(msg)
+    else:
+        OKS[0] += 1
 
 
 def native_masks(geom: S.SheetGeom, poses, order):
@@ -251,10 +257,20 @@ def test_style_lock() -> None:
     from gen.approve import KNEEL_SHEETS
     gem_ledger, br_ledger = GEN.read_ledger(), B_.read_br_ledger()
     kneel_keys = 0
+    metas = []
     for path in sorted((HERE / "approved").glob("*/*.json")):
         meta = json.loads(path.read_text())
         meta.setdefault("character", meta.get("kit") or meta.get("vehicle"))   # kit sheets by kit id, vehicles by name
         meta.setdefault("sheet", path.stem)                  # a vehicle record names no sheet: its file's
+        metas.append(meta)
+    # TS2 follow-up: the user-sheet re-imports (nearly all of the serial 963 s) run first, over the pool
+    # of selftest_par.pmap; the loop below reads their answers in its own order, so its checks and lines are unchanged
+    from gen import field_user as FU
+    from gen.selftest_par import pmap
+    users = [i for i, m in enumerate(metas) if not m.get("revived_from") and m.get("backend") != "offline"
+             and m.get("backend") == "user" and (m.get("vehicle") or m.get("sheet") not in KNEEL_SHEETS)]
+    user_why = dict(zip(users, pmap(FU.user_check, [metas[i] for i in users])))
+    for n, meta in enumerate(metas):
         if meta.get("revived_from"):                         # FW-RT revival: the archived key's committed cache file
             from gen import selftest_roster as SRo
             check(SRo.revived_ok(meta, GEN.CACHE), f"{meta['character']} {meta['sheet']}: revived from "
@@ -266,8 +282,7 @@ def test_style_lock() -> None:
                                f"byte for byte {why or ''}")
             continue
         if meta.get("backend") == "user" and meta.get("vehicle"):   # PT: the user-rendered ship end views
-            from gen import field_user as FU
-            why = FU.user_check(meta)
+            why = user_why[n]
             check(why is None, f"{meta['character']} {meta['sheet']}: backend user vehicle frame re-imported {why or ''}")
             continue
         if meta.get("backend") == "bedrock" or meta.get("vehicle"):   # LM-INT .. LM5-INT: Stability renders re-cut offline
@@ -276,8 +291,7 @@ def test_style_lock() -> None:
                                                    f"{SRo.bedrock_keys(meta)} BR-ledgered or provenance-checked, and cached")
             continue
         if meta.get("backend") == "user" and meta.get("sheet") not in KNEEL_SHEETS:   # EF-H / PT: a user-rendered sheet
-            from gen import field_user as FU
-            why = FU.user_check(meta)
+            why = user_why[n]
             check(why is None, f"{meta['character']} {meta['sheet']}: backend user, {meta.get('source')} sha256 "
                                f"matched and re-imported byte for byte {why or ''}")
             continue
@@ -464,180 +478,20 @@ def _pre(fn) -> None:
         fn(check)
 
 
-def test_monster_anim() -> None:
-    """docs/ENEMY_ANIM_PLAN.md 6.3: every animation check RED on an injected defect, then the generator and build locks."""
-    from gen import selftest_anim as SA
-    print("monster animation checks")
-    SA.run_checks(check)
-    print("monster animation generator")
-    SA.run_generator(check)
-    print("monster body templates (quadruped, bird)")
-    from gen import selftest_beasts as SB
-    SB.run_beasts(check)
-    print("monster naga template (FW-3: coil contacts, arm lists, half_hand)")
-    from gen import selftest_naga as SN
-    SN.run_naga(check)
-    print("monster floating template (FW-1: float band, whole-body drift, swimmer preset)")
-    from gen import selftest_floating as SFl
-    SFl.run_floating(check)
-    print("monster blob template (FW-6: squash op, blob sag, idle_b tweaks with a 1 px cap)")
-    from gen import selftest_blob as SBl
-    SBl.run_blob(check)
-    print("monster serpent template and rooted preset (FW-2: coil contacts, attack-only tail, lead tentacles)")
-    from gen import selftest_serpent as SSe
-    SSe.run_serpent(check)
-    print("monster arthropod template (FW-4: leg chains, every tip pinned, IK knees, tail and claws)")
-    from gen import selftest_arthropod as SAr
-    SAr.run_arthropod(check)
-    print("monster framework fixes (per-foot feet, IoU bound, pinned reach, cloth chains)")
-    from gen import selftest_fixes as SF
-    SF.run_fixes(check)
-    print("monster wave-0 framework (F1-F7, efix_gates, fx allowlist; FW-P keyframe paint)")
-    from gen import selftest_efix as SE
-    SE.run_efix(check)
-    print("monster pass F framework (daze recipe, head joints, hold fallback, heavy raise)")
-    from gen import selftest_daze as SD
-    SD.run_daze(check)
-    print("roster pass R budget guard (285 build + 15 fix, 3 per sheet, closed passes, only_approved)")
-    from gen import selftest_roster as SRo
-    SRo.run_roster(check)
-    print("pass V budget guard (FW-V0: 50 new, 3 per sheet, only_ids, only_sheets, consistency, history never read)")
-    from gen import selftest_passv as SPV
-    SPV.run_passv(check)
-    print("retired sprites (FW-RT: retire.py archive / prune / move-rig / revive, approve gate, exclusion proof)")
-    from gen import selftest_retire as SRt
-    SRt.run_retire(check)
-    print("pass MSR (monster_sheet.py: format refusals, cut, approve gates, byte-for-byte check; drawn and hybrid rigs)")
-    from gen import selftest_msr as SMS
-    SMS.run_msr(check)
-    print("roster pass R prompt fields (FW-9: idle_negative, body, base; every approved key unchanged)")
-    SRo.run_prompts(check)
-    print("FW-5 templates (biped wings, extra arm pairs, multi-head necks, preset mechanical)")
-    from gen import selftest_fw5 as SF5
-    SF5.run_fw5(check)
-    print("roster fix pass measurements (FW-M: fixmeasure.py reproduces the fix plan's RED numbers)")
-    from gen import selftest_fixmeasure as SFM
-    SFM.run_fixmeasure(check)
-    print("CS-2 pack import (renders of any size to native px by majority colour, magenta keyed; placeholders)")
-    from gen import cs2_art_cut as CS2
-    for why in CS2.selftest() or [None]:
-        check(why is None, f"cs2_art_cut: {why or 'x1, x2, x3.7, x4 renders re-cut pixel for pixel; a fitted render foot down'}")
-    print("CS-4 pack import (blobs to boxes, majority native px, pairs realigned and localised to their OFF)")
-    from gen import cs4_art_cut as CS4
-    for why in CS4.selftest() or [None]:
-        check(why is None, f"cs4_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("CS-5 pack import (the CS-4 cutter's rule; the gust decals mirrored)")
-    from gen import cs5_art_cut as CS5
-    for why in CS5.selftest() or [None]:
-        check(why is None, f"cs5_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("CS-6 pack import (the WATER sites' renders: blobs to boxes, pairs realigned to their OFF)")
-    from gen import cs6_art_cut as CS6
-    for why in CS6.selftest() or [None]:
-        check(why is None, f"cs6_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("CS-7 pack import (the WIND sites' renders: blobs to boxes, pairs realigned to their OFF)")
-    from gen import cs7_art_cut as CS7
-    for why in CS7.selftest() or [None]:
-        check(why is None, f"cs7_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("Ice Cavern pack import (playtest fix 4: blobs to boxes, the plinth pair realigned to its OFF)")
-    from gen import ice_art_cut as ICE
-    for why in ICE.selftest() or [None]:
-        check(why is None, f"ice_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("classic pass A pack import (the keep, marsh and dwelling props: blobs to boxes, the bier pair realigned)")
-    from gen import cla_art_cut as CLA
-    for why in CLA.selftest() or [None]:
-        check(why is None, f"cla_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("Cavern of Earth pack import (classic pass B: blobs to boxes, the seal / bier / altar pairs realigned)")
-    from gen import earth_art_cut as ERC
-    for why in ERC.selftest() or [None]:
-        check(why is None, f"earth_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("classic pass D pack import (the Waterfall Cave, Sea Shrine and Mirage props: blobs to boxes, pairs realigned)")
-    from gen import cld_art_cut as CLD
-    for why in CLD.selftest() or [None]:
-        check(why is None, f"cld_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("classic pass E pack import (the Sky Castle's and the Fiends' props: blobs to boxes, pairs realigned)")
-    from gen import cl_e_art_cut as CLE
-    for why in CLE.selftest() or [None]:
-        check(why is None, f"cl_e_art_cut: {why or 'a synthetic pair cut, realigned, its drift set back'}")
-    print("playtest fix 4 pack import (the boss approaches: each crossing's column cut whole on its own grid)")
-    from gen import r4b_art_cut as R4B
-    for why in R4B.selftest() or [None]:
-        check(why is None, f"r4b_art_cut: {why or 'a synthetic column cut on its grid, split into its cells'}")
-    print("titan band (FW-T: 300 cell / feet 292, fail-closed cut, probe, approve, titan page group)")
-    from gen import selftest_titan as STi
-    STi.run_titan(check)
-    print("cutter option keep_pieces (cut: {keep_pieces: all_in_cell}: every in-cell piece kept; R298; default unchanged)")
-    from gen import selftest_pieces as SPc
-    SPc.run_pieces(check)
-    print("cutter option headroom (cut: {fit: headroom, top_margin: N}: a figure reaching above row N shrunk to fit; "
-          "R309, R310-R312; default unchanged)")
-    from gen import selftest_headroom as SHr
-    SHr.run_headroom(check)
-    print("cutter option match_height (cut: {match_height: idle, tolerance: t}: an action pose scaled to the idle's "
-          "height +- t; user ruling 2026-11-16, R328; default unchanged)")
-    from gen import selftest_match as SMh
-    SMh.run_match(check)
-    print("rig option hurt_from (FW-H: hurt_from: idle builds a boss's missing hurt key from the idle; HURT_FROM_ALLOW)")
-    from gen import selftest_hurtfrom as SHf
-    _pre(SHf.run_hurt_from)
-    print("pass C colossus framework (FW-C: BR ledger + gate inside bedrock.invoke, budget --check, pix, layers, glow, "
-          "bake, locks, the colossus stage, approve / retire --colossus, stage_rim)")
-    from gen import selftest_colossus as SCo
-    SCo.run_colossus(check)
-    print("monster atlas pages (FW-8: page groups, MAX_PAGE 2048, check's no-rig line; FW-A anchors, FW-R raise: false; "
-          "FW-A2 idleBox; FW-S display scale)")
-    from gen import selftest_pages as SP
-    _pre(SP.run_pages)
-    print("EF-A hi-res monster textures (Scale2x upscale, despur, table, hi-res pages, round trip)")
-    from gen import selftest_hires as SHi
-    SHi.run_hires(check)
-    print("EF-G puppet-then-repaint (prep / puppet determinism and recorded sha256, yaml, EF4 budget, keys, approve shape)")
-    from gen import selftest_monster_hr as SMhr
-    SMhr.run_monster_hr(check)
-    print("EF-G amendment B0 (EF6: targets schema, nobg body, remove_bg prep, mirror, prompt_pose rewrite, EF6 budget)")
-    from gen import selftest_monster_hr_ef6 as SMh6
-    SMh6.run_monster_hr_ef6(check)
-    print("EF-H user-rendered sheets (monster_user.py: split, scale, place, house palette, approve, re-import check)")
-    __import__("gen.selftest_monster_user", fromlist=["x"]).run_monster_user(check)
-    print("pass PT user-rendered field sheets (field_user.py: split, A1 placement, scale, hop, outline, refusals, check)")
-    __import__("gen.selftest_field_user", fromlist=["x"]).run_field_user(check)
-    print("pass PT user-rendered ship end views (vehicle_user.py: wake, split, snap, outline, centroid rule, check)")
-    __import__("gen.selftest_vehicle_user", fromlist=["x"]).run_vehicle_user(check)
-    print("pass CB user-rendered hero class sheets (hero_user.py: cut, house palette, refusals, approve, check; kneel_ok "
-          "source user; puppet alias_frames, part_boxes, weapon_f)")
-    __import__("gen.selftest_hero_user", fromlist=["x"]).run_hero_user(check)
-    print("pass CL oversize lance sheets (cut, per-row palette, body box, lance mask, refusals; puppet_lance L1-L8)")
-    __import__("gen.selftest_hero_lance", fromlist=["x"]).run_hero_lance(check)
-    __import__("gen.selftest_hero_replace", fromlist=["x"]).run_hero_replace(check)
-    print("pass CFP class field walk-sheet packs (class_field_pack.py: crops, stand-in rows, prompt lines, refusals, determinism)")
-    __import__("gen.selftest_class_field_pack", fromlist=["x"]).run_class_field_pack(check)
-    print("pass K kneel (opt-in key, K-checks, variants, TS tables, kneelSink / preload, heroes)"); __import__("gen.selftest_kneel", fromlist=["x"]).run_kneel(check)  # noqa: E702,E501
-    print("pass KA AI kneel (bodies, gate, budget, guides, lists, calibration, cut, fixtures)"); _pre(__import__("gen.selftest_kneel_ai", fromlist=["x"]).run_kneel_ai)  # noqa: E702,E501
-    print("pass KT kneel bridge (one-source frames, seams, K-order, bridge checks, source ai)"); _pre(__import__("gen.selftest_kneel_bridge", fromlist=["x"]).run_kneel_bridge)  # noqa: E702,E501
-    print("pass HF hero facing fix (battle.json facing_fix: figure / head mirrors, validation, joint mirror + n/f swap)"); __import__("gen.selftest_facing", fromlist=["x"]).run_facing(check)  # noqa: E702,E501
-    print("EF-I review daze GIF (the in-game kneel track, constants pinned to kneelChoreography.ts, legacy strip)"); __import__("gen.selftest_review_daze", fromlist=["x"]).run_review_daze(check)  # noqa: E702,E501
-    print("pass KA-G Gemini kneel (batch tool on a fake client, arm g, guard, KG1-KG8)"); _pre(__import__("gen.selftest_gemini_batch", fromlist=["x"]).run_gemini_batch)  # noqa: E702,E501
-    print("EF-D idle orbit (rig `orbit`: chaos only, orbit frames and checks, mutations RED, idleOrbit, anchors)"); _pre(__import__("gen.selftest_orbit", fromlist=["x"]).run_orbit)  # noqa: E702,E501
-    print("EF-J kneel orbs (rig `kneel_orbs`: chaos only, the orbs fall in the bridge and rest on the ground, mutations RED)"); _pre(__import__("gen.selftest_kneel_orbs", fromlist=["x"]).run_kneel_orbs)  # noqa: E702,E501
-    print("monster atlas build locks")
-    SA.run_build_locks(check)
+def sections(anim_only: bool = False) -> list[tuple[str, object]]:
+    """The selftest's sections in report order: the top-level tests, then the monster-animation rows
+    (`selftest_anim_suite.ANIM_SECTIONS`, the old `test_monster_anim`)."""
+    from gen.selftest_anim_suite import ANIM_SECTIONS, run_row
+    top = [("geometry", test_geometry), ("field3_geometry", test_field3_geometry),
+           ("crop_bleed_and_keys", test_crop_bleed_and_keys), ("face_details", test_face_details),
+           ("budget_guard", test_budget_guard), ("field_atlas", test_field_atlas), ("style_lock", test_style_lock),
+           ("monsters", test_monsters), ("size_ref", test_size_ref), ("kits", test_kits),
+           ("approve_keeps_hand_fixes", test_approve_keeps_hand_fixes)]
+    anim = [(key, (lambda title=title, calls=calls: (print(title), run_row(calls, check))))
+            for key, title, calls in ANIM_SECTIONS]
+    return anim if anim_only else top + anim
 
 
 if __name__ == "__main__":
-    test_monster_anim() if "--anim" in sys.argv else None
-    if "--anim" in sys.argv:
-        print(f"\n{'ALL PASSED' if not FAILS else f'{len(FAILS)} FAILED'}")
-        sys.exit(1 if FAILS else 0)
-    test_geometry()
-    test_field3_geometry()
-    test_crop_bleed_and_keys()
-    test_face_details()
-    test_budget_guard()
-    test_field_atlas()
-    test_style_lock()
-    test_monsters()
-    test_size_ref()
-    test_kits()
-    test_approve_keeps_hand_fixes()
-    test_monster_anim()
-    print(f"\n{'ALL PASSED' if not FAILS else f'{len(FAILS)} FAILED'}")
-    sys.exit(1 if FAILS else 0)
+    from gen.selftest_par import main
+    sys.exit(main(sys.argv[1:]))

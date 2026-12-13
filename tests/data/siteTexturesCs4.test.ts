@@ -4,9 +4,9 @@
  * texture is 15-bit and within its colour budget; every seam over 1.4 was repaired and never made worse (the CS-3
  * rule); each place type takes its set and every CS-4 map uses it.
  */
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { rebuildCheck } from '../helpers/rebuildCache.js';
 import { parse } from 'yaml';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 import { sourceRaw } from '../helpers/sitesRepo.js';
@@ -24,7 +24,7 @@ const PLACES4 = ['keel', 'mistwood', 'glen', 'glen_home', 'ember', 'frost'];   /
 
 describe('CS-4: the FIRE sites\' matched texture sets', () => {
   it('the sheet rebuilds from the tracked renders (cs2_tex_cut.py --pack cs4 --check)', () => {
-    expect(execFileSync('python3', ['-I', 'assets-src/gen/cs2_tex_cut.py', '--pack', 'cs4', '--check'], { encoding: 'utf-8' })).toContain('OK');
+    expect(rebuildCheck('assets-src/gen/cs2_tex_cut.py', ['--pack', 'cs4', '--check']).stdout).toContain('OK');
   });
 
   it('every texture is 15-bit and within its colour budget; every seam over 1.4 was repaired, never made worse', () => {

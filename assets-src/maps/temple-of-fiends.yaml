@@ -285,6 +285,8 @@ canSave: false
 exit: {map: overworld, entrance: temple}
 face_phase: band_top
 edge_blend: {kerb: true, soft: false, ground2: _, rubble: clt_fiend_ruin_rubble}
+contrast:
+- {a: W, b: '-', min: 0.06}
 inspect:
 - x: 21
   y: 19

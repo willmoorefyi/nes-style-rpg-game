@@ -66,6 +66,12 @@ function transitionExit(world: QuestWorld, map: MapData, t: MapTransition, from:
   return { kind: 'transition', id: `${map.id}:transition:${t.targetMap}@${t.x},${t.y}`, aliases, from, to };
 }
 
+/** Signature parts by set object and map (PlaceIndex.component's memo; see memoSignature). */
+export interface SignatureMemo {
+  flags: WeakMap<ReadonlySet<string>, Map<string, string>>;
+  items: WeakMap<ReadonlySet<string>, Map<string, string>>;
+}
+
 export class PlaceIndex {
   private cache = new Map<string, Labelling>();
   /** Components computed so far (the CLI's "places" count). */
@@ -76,15 +82,38 @@ export class PlaceIndex {
   /** The cache key part of a state for one map: the flags and items that map reads. */
   signature(mapId: string, mode: FieldMode, state: QuestState): string {
     const f = (this.cat.mapFlags.get(mapId) ?? []).filter((x) => state.flags.has(x));
-    const i = [...(this.cat.mapItems.get(mapId) ?? []), ...ABILITY_ITEMS].filter((x) => state.items.has(x));
+    const i = this.itemsRead(mapId).filter((x) => state.items.has(x));
     return `${mapId}|${mode}|${f.join(',')}|${i.join(',')}`;
   }
 
+  /** `signature` with its flag and item parts kept per set object (TS2-3; for a caller whose sets are never written
+   *  once passed: the exact search, questSearch.ts). Equal to `signature`. */
+  private memoSignature(mapId: string, mode: FieldMode, state: QuestState, memo: SignatureMemo): string {
+    const part = (m: WeakMap<ReadonlySet<string>, Map<string, string>>, set: ReadonlySet<string>, names: () => readonly string[]): string => {
+      let byMap = m.get(set);
+      if (!byMap) m.set(set, byMap = new Map());
+      let out = byMap.get(mapId);
+      if (out === undefined) byMap.set(mapId, out = names().filter((x) => set.has(x)).join(','));
+      return out;
+    };
+    const f = part(memo.flags, state.flags, () => this.cat.mapFlags.get(mapId) ?? []);
+    const i = part(memo.items, state.items, () => this.itemsRead(mapId));
+    return `${mapId}|${mode}|${f}|${i}`;
+  }
+
+  /** TS2-3: a map's read items followed by the ability items, built once per map (signature runs per state). */
+  private readonly itemsByMap = new Map<string, readonly string[]>();
+  private itemsRead(mapId: string): readonly string[] {
+    let out = this.itemsByMap.get(mapId);
+    if (!out) this.itemsByMap.set(mapId, out = [...(this.cat.mapItems.get(mapId) ?? []), ...ABILITY_ITEMS]);
+    return out;
+  }
+
   /** The component holding `place` in `state` (null when the map is not loaded or the cell is outside it). */
-  component(place: QuestPlace, state: QuestState): PlaceComponent | null {
+  component(place: QuestPlace, state: QuestState, memo?: SignatureMemo): PlaceComponent | null {
     const map = this.world.maps.get(place.map);
     if (!map || place.x < 0 || place.y < 0 || place.x >= map.width || place.y >= map.height) return null;
-    const sig = this.signature(place.map, place.mode, state);
+    const sig = memo ? this.memoSignature(place.map, place.mode, state, memo) : this.signature(place.map, place.mode, state);
     let lab = this.cache.get(sig);
     if (!lab) {
       lab = { label: new Int32Array(map.width * map.height).fill(-1), comps: [] };

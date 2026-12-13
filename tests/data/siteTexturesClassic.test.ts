@@ -6,10 +6,9 @@
  * and never made worse (the CS-3 rule); each place type of site_places.d/classic.json takes its set, its kit
  * (site_places_classic.py) draws it, and every converted classic map of that type (CLASSIC_MAPS) uses it.
  */
-import { execFile } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
-import { promisify } from 'node:util';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { rebuildCheckAsync } from '../helpers/rebuildCache.js';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 import { CLASSIC_MAPS, sourceRaw } from '../helpers/sitesRepo.js';
 import { sitePlaces } from '../helpers/siteRegistry.js';
@@ -24,12 +23,11 @@ const PLACES = sitePlaces<{ types: Record<string, { floors: string[]; walls: str
 const CLASSIC_TYPES = Object.keys((JSON.parse(readFileSync('assets-src/tools/layouts/sites/site_places.d/classic.json', 'utf-8')) as
   { types: Record<string, unknown> }).types).sort();
 const SEAM_REPAIR = 1.4;
-const run = promisify(execFile);
 const checks: Record<string, string> = {};
 
 beforeAll(async () => {
   await Promise.all(PACKS.map(async (p) => {
-    const { stdout } = await run('python3', ['-I', 'assets-src/gen/cs2_tex_cut.py', '--pack', p.pack, '--check'], { encoding: 'utf-8' });
+    const { stdout } = await rebuildCheckAsync('assets-src/gen/cs2_tex_cut.py', ['--pack', p.pack, '--check']);
     checks[p.pack] = stdout;
   }));
 }, 120_000);

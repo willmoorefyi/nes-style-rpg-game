@@ -109,12 +109,17 @@ def run_build_locks(check: Callable[[bool, str], None]) -> None:
     approved, party = _approved_hashes(), _party_hashes()
     outs = []
     with tempfile.TemporaryDirectory() as tmp:
-        for seed in ("0", "1"):
-            out = Path(tmp) / seed
+        def build(seed: str) -> subprocess.CompletedProcess:
             env = {**os.environ, "PYTHONHASHSEED": seed}
             code = ("import sys; sys.path.insert(0, %r); from gen import monster_atlas as MA; "
-                    "from pathlib import Path; MA.build(Path(%r))") % (str(HERE.parent), str(out))
-            r = subprocess.run([sys.executable, "-I", "-c", code], env=env, capture_output=True, text=True)
+                    "from pathlib import Path; MA.build(Path(%r))") % (str(HERE.parent), str(Path(tmp) / seed))
+            return subprocess.run([sys.executable, "-I", "-c", code], env=env, capture_output=True, text=True)
+        # TS2 follow-up: the two builds read the approved tree and write only their own temp dir, so they run at once
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(2) as ex:
+            runs = list(ex.map(build, ("0", "1")))
+        for seed, r in zip(("0", "1"), runs):
+            out = Path(tmp) / seed
             check(r.returncode == 0, f"monsters_ai build (PYTHONHASHSEED={seed}) exits 0 {r.stderr.strip()[-300:]}")
             outs.append({p.name: p.read_bytes() for p in sorted(out.glob("monsters-ai*")) if p.is_file()})
         meta = json.loads(outs[0]["monsters-ai.json"]) if "monsters-ai.json" in outs[0] else {}

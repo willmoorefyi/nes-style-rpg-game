@@ -5,9 +5,9 @@
  * 15-bit and within its colour budget; every seam over 1.4 was repaired and never made worse (the CS-3 rule); the place
  * type takes the set and every converted classic map of that type uses it.
  */
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { rebuildCheck } from '../helpers/rebuildCache.js';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 import { CLASSIC_MAPS, sourceRaw } from '../helpers/sitesRepo.js';
 import { sitePlaces } from '../helpers/siteRegistry.js';
@@ -23,8 +23,8 @@ const PLACE = 'ice_cave';
 
 describe('playtest fix 4: the Ice Cavern\'s matched texture set and prop pack', () => {
   it('both sheets rebuild from the tracked renders (cs2_tex_cut.py --pack ice --check, ice_art_cut.py --check)', () => {
-    expect(execFileSync('python3', ['-I', 'assets-src/gen/cs2_tex_cut.py', '--pack', 'ice', '--check'], { encoding: 'utf-8' })).toContain('OK');
-    expect(execFileSync('python3', ['-I', 'assets-src/gen/ice_art_cut.py', '--check'], { encoding: 'utf-8' })).toContain('OK');
+    expect(rebuildCheck('assets-src/gen/cs2_tex_cut.py', ['--pack', 'ice', '--check']).stdout).toContain('OK');
+    expect(rebuildCheck('assets-src/gen/ice_art_cut.py', ['--check']).stdout).toContain('OK');
   });
 
   it('every texture is 15-bit and within its colour budget; every seam over 1.4 was repaired, never made worse', () => {

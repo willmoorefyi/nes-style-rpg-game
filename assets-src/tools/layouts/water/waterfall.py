@@ -36,7 +36,7 @@ CHANNEL = (30, 31)                               # the channel of falls water ac
 GUARD_AT = (4, 8)
 GUARD = {"x": GUARD_AT[0], "y": GUARD_AT[1], "enemyIds": ["dragon_zombie", "dragon_zombie", "dragon_zombie",
                                                             "king_mummy", "king_mummy"],
-         "flag": "WAT_O_FALLS_GUARD", "isBoss": True,
+         "flag": "WATERFALL_GUARD_DEFEATED", "isBoss": True,
          "message": "The spray in the passage thickens and goes cold. Out of it climb the vault's old wardens: the bones "
                     "of three drakes the sky folk bound to this door, and two gold-masked kings wrapped for the grave."}
 HEADER = """Concept: a sanctum hidden behind the falls, where an automaton of old make has stood watch over a humming cube

@@ -7,6 +7,7 @@ import { parseBoosts, type Boosts } from '../core/Boosts.js';
 import { isPreNw2, NW_SAVE_VERSION, NW2_SAVE_VERSION, resetSave } from './worldReset.js';
 import { isPreSteps, STEPS_SAVE_VERSION } from './worldSteps.js';
 import { relocateRetired } from './retiredMaps.js';
+import { renameFlags } from './renamedFlags.js';
 
 const SAVE_KEY_PREFIX = 'ff1_save_';
 const MAX_SLOTS = 3;
@@ -170,7 +171,7 @@ export class SaveManager {
       return {
         party,
         inventory: Inventory.fromJSON(data.inventory),
-        flags: GameFlags.fromJSON(data.flags),
+        flags: GameFlags.fromJSON(renameFlags(data.flags)),   // CS-L373: renamed flags under their new ids
         currentMap: data.currentMap,
         playerPosition: data.playerPosition,
         playTime: data.playTime,
