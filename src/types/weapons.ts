@@ -53,19 +53,43 @@ export interface WeaponMotionData {
   classes: Record<string, { override?: Partial<Record<WeaponFamily, MotionProfile>>; preview?: string }>;
   /** D-HW34: the families held upright, foot on the floor, in the standing-hold frames (src/scenes/battle/weapon/idleHold.ts). */
   idleHold?: IdleHoldData;
+  /** D-HW36: a weapon that would sink through the ground is turned toward level about its grip (groundRule.ts). */
+  groundRule?: GroundRuleData;
+}
+
+/** `weapon-motion.yaml` `groundRule` (D-HW36). */
+export interface GroundRuleData {
+  /** Native px the weapon's lowest px may sit below the ground line (footRow + 1) before the rule moves it. */
+  tolerance: number;
+  /** The most the rule turns the weapon (degrees, whole 11.25-degree steps; never past level). */
+  maxTurn: number;
+  /** Native px the weapon may slide along its own axis, after the turn, to rest its low end on the line. */
+  slide: number;
 }
 
 /** `weapon-motion.yaml` `idleHold` (D-HW34). */
 export interface IdleHoldData {
-  families: WeaponFamily[];
-  /** The hero frames of the standing hold (READY and its breathing drop) and, since D-HW35, the kneel's four. */
-  frames: string[];
+  /** D-HW36: each hold names its families and hero frames (the staff: READY, its breathing drop and, since D-HW35,
+   *  the kneel's four; the axe and hammer: the kneel). A (family, frame) pair is in one hold at most. */
+  holds: HoldSet[];
   /** The hold angle (90 = up). */
   angle: number;
   /** Native px of the weapon that must stay above the fist when planted; else it is held at its own grip. */
   minHead: number;
   /** Per sheet class (the `<class>@hw` id without its suffix): the axis shifted `dx` native px, another `angle`. */
   classes: Record<string, IdleHoldClass>;
+}
+
+/** D-HW36: one hold of `idleHold.holds`: its families, its hero frames, its own `angle` and `minHead` (else the
+ *  block's; a class's override still wins over the hold's angle). */
+export interface HoldSet {
+  families: WeaponFamily[];
+  frames: string[];
+  angle?: number;
+  minHead?: number;
+  /** The sheet classes it holds for (all when missing): a class whose planted head would cross its face keeps the
+   *  recorded grip, rested by the ground rule. */
+  forClasses?: string[];
 }
 
 /** D-HW35: a class's hold override, optionally per hero frame (`frames`); a frame's field wins over the class's. */

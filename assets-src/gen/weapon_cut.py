@@ -260,12 +260,19 @@ def build_frames() -> tuple[dict, list[str]]:
             continue
         base, grip = sh[shape]
         if w.get("length"):       # D-HW35: the three short staves made full-length, the plain shaft lengthened (weapon_lengthen)
-            base, grip = WL.lengthen(base, grip, WL.span(sh[w["length"]][0]))
+            base, grip = WL.lengthen(base, grip, WL.span(length_shape(wid, w["length"], sh)))
         img = recolour(base, ramp)
         frames = [turn(img, grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
         st = [turn(stone(img), grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
         out[wid] = {"shape": shape, "standIn": stand, "frames": frames, "stone": st}
     return out, log
+
+
+def length_shape(wid: str, name: str, sh: dict) -> np.ndarray:
+    """The drawn shape a `length:` row names (D-HW35), or a named error: a typo or an undrawn shape is not a KeyError."""
+    if name not in sh:
+        raise SystemExit(f"weapon_cut: {wid}: length: {name} names a shape that is not drawn ({', '.join(sorted(sh))})")
+    return sh[name][0]
 
 
 def pack(items: list[tuple[str, int, np.ndarray]]) -> tuple[np.ndarray, dict]:
@@ -409,6 +416,12 @@ def selftest() -> list[str]:
     w = ws.get("iron_nunchaku")
     if not w or sorted(w.get("named", {})) != sorted(NUNCHAKU) or any(f[0] is not w["named"]["rest"][0] for f in w["frames"]):
         fails.append("nunchaku: five named frames, rest in every angle slot, no rotation")
+    try:                                         # a `length:` naming an undrawn shape: a named error, not a KeyError
+        length_shape("heal_staff", "stafff", {"staff": (rod, (4.0, 7.0))})
+        fails.append("length_shape: an undrawn shape passed")
+    except SystemExit as e:
+        if "length: stafff names a shape that is not drawn" not in str(e):
+            fails.append(f"length_shape: {e}")
     fails += WL.selftest()
     return fails
 

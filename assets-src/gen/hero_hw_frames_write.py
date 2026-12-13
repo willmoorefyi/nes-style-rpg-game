@@ -96,8 +96,10 @@ def build(pre_root: Path, root: Path, old: dict, bid: str, table_of=None, recipe
             for n in sorted(set(want.get(cls, {})) | set(got)):
                 if want.get(cls, {}).get(n) != got.get(n):
                     errs.append(f"{cls}/{n}: --pre-root is not batch {bid}'s cumulative pre-state ({got.get(n)} != {want.get(cls, {}).get(n)})")
+        # D-HW35: the manifest's `weapons.files` re-records a reviewed weapon-art change (as `check` reads it)
+        expect = {**baseline, "weapons": old.get("weapons", {}).get("files", baseline["weapons"])}
         for sect in ("atlas_top", "nonhw_entries", "nonhw_pages", "weapons"):
-            if pre_snap[sect] != baseline[sect]:
+            if pre_snap[sect] != expect[sect]:
                 errs.append(f"{sect}: --pre-root differs from the baseline (no batch may change it)")
         if errs:
             return old, errs
@@ -168,6 +170,8 @@ def build(pre_root: Path, root: Path, old: dict, bid: str, table_of=None, recipe
     batch = {k: v for k, v in ob.items() if k != "changed"}
     batch["changed"] = changed
     man = {"about": old.get("about", ""), "baseline": baseline, "batches": old["batches"][:i] + [batch]}
+    if "weapons" in old:                    # D-HW35: the re-recorded weapon files are kept, never dropped by a write
+        man["weapons"] = old["weapons"]
     # fail closed: a `body`, `reverts` or `supersedes` entry that does not hold in this transition refuses the write
     errs += F.annotations(man, i, frozenset(refused))
     return man, errs

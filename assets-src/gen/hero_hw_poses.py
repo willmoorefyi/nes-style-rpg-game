@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT / "assets-src") not in sys.path:
     sys.path.insert(0, str(ROOT / "assets-src"))
+from gen import hero_hw_ground as HG                                 # noqa: E402
 from gen import hero_hw_hold as HD                                   # noqa: E402
 from gen.hero_hw_review import BG, CELL, HELD, PAD, PROFILES, S, Atlas, label   # noqa: E402
 
@@ -27,24 +28,50 @@ GROUND = (0, 255, 255, 255)
 
 
 class HoldAtlas(Atlas):
-    """The review Atlas with the idle hold: a held weapon on an idle frame is placed as the game places it."""
+    """The review Atlas with the idle hold: a held weapon on an idle frame is placed as the game places it.
+    D-HW36: then the ground rule (hero_hw_ground), as HeroWeaponView.placeAngled: every angled weapon but a planted
+    hold is rested on the ground. `exempt` is set by a caller that composes a `drop` grip as drawn (the runtime draws
+    it with no ground rule; the base Atlas skips drop grips, so it never meets one itself)."""
 
-    def __init__(self, hold: bool = True) -> None:
+    def __init__(self, hold: bool = True, ground: bool = True) -> None:
         super().__init__()
         self.hold, self.families = HD.load()
+        self.rule = HD.load_rule() if ground else None
         self.on = hold
+        self.exempt = False
+
+    def placement(self, cls: str, name: str, weapon: str | None):
+        """(frame index, top-left in cell native px, z, own fist, moved) as the game places weapon on frame `name`,
+        or None (no grip, no weapon, a drop grip, a named-frame weapon). `moved`: the hold or the ground rule placed
+        it, not the recorded grip."""
+        g = self.entry(cls)["grips"].get(name)
+        if not g or not weapon or g.get("drop") or "named" in self.w["weapons"][weapon]:
+            return None
+        frames = self.w["weapons"][weapon]["frames"]
+        foot = HD.foot_row(self.a, self.entry(cls))
+        h = HD.hold_for(self.hold, self.families, cls, name, weapon) if self.on else None
+        r = HD.place(h, (g["x"], g["y"]), frames, foot) if h else None
+        z = h["z"] if h and h.get("z") else g["z"]
+        own = bool(h and h.get("fist") is not None)
+        if r and r[2]:
+            return r[0], r[1], z, own, True             # planted: the ground rule leaves it
+        i, pos = (r[0], r[1]) if r else (g["a"], (g["x"] - frames[g["a"]][4], g["y"] - frames[g["a"]][5]))
+        rr = None if self.exempt else HG.rest(i, pos, frames, foot, self.rule)
+        if rr:
+            return rr[0], rr[1], z, own, True
+        return i, pos, z, own, bool(r)
 
     def _layers(self, cls: str, name: str, weapon: str | None):
         body, fist, g, w = super()._layers(cls, name, weapon)
-        h = HD.hold_for(self.hold, self.families, cls, name, weapon) if self.on and w and g else None
-        r = HD.place(h, (g["x"], g["y"]), self.w["weapons"][weapon]["frames"], HD.foot_row(self.a, self.entry(cls))) \
-            if h else None
-        if r:
-            i, (x, y), _planted = r
+        p = self.placement(cls, name, weapon) if w and g else None
+        if p and p[4]:
+            i, (x, y), z, own, _moved = p
             fx, fy, ww, hh = self.w["weapons"][weapon]["frames"][i][:4]
             w = (self.wpage.crop((fx, fy, fx + ww, fy + hh)), (round(PAD + x), round(PAD + y)))
-            if h.get("z") and h["z"] != g["z"]:       # D-HW35: an override's z-order (frame() reads the grip's)
-                g = {**g, "z": h["z"]}
+            if z != g["z"]:                            # D-HW35: an override's z-order (frame() reads the grip's)
+                g = {**g, "z": z}
+            if own:                                    # D-HW36: the patch is the recorded hand's; the hold's is another
+                fist = Image.new("RGBA", fist.size, (0, 0, 0, 0))
         return body, fist, g, w
 
 

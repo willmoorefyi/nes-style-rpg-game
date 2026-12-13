@@ -138,6 +138,22 @@ def _grip_only_ok() -> dict:
     return man
 
 
+def _weapons_files() -> None:
+    """D-HW35: the writer reads `weapons.files` as check does (a re-recorded weapon change in the pre-root is no
+    error) and keeps it in the manifest it writes; without it, the same pre-root is refused."""
+    t = tempfile.TemporaryDirectory()
+    roots, old = chain(Path(t.name), [_state(), _state(S1), _state(S1, {"kneel": _g(2)})],
+                       [d_entry(), grip_entry("FL", ["kneel"])])
+    for r in roots[1:]:
+        (r / F.WEAPONS[1]).write_bytes(b"w2")
+    old["weapons"] = {"files": dict(F.snapshot(roots[1])["weapons"])}
+    man, errs = build(roots[1], roots[2], old, "FL")
+    assert errs == [] and man["weapons"] == old["weapons"], (errs, man.get("weapons"))
+    old.pop("weapons")
+    assert "weapons: --pre-root differs from the baseline (no batch may change it)" in build(roots[1], roots[2], old, "FL")[1]
+    t.cleanup()
+
+
 def write_cases() -> None:
     from gen.hero_hw_frames_selftest_cli import cli_cases, structure_cases
     # a regrip with a body change, its body reason, a derived drop and a live supersedes: all explained
@@ -184,6 +200,7 @@ def write_cases() -> None:
     assert _errs({"kneel_b": 40}, {}, grip_entry("FL", ["kneel"])) == \
         ["monk/kneel_b: changed as a drop of ['kneel'], none of which batch FL changes"]
     _three()
+    _weapons_files()
     structure_cases()
     cli_cases()
 

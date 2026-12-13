@@ -868,6 +868,39 @@ grip by nearest source px.
     `placeWeapon` when |sin a| < 1e-6; `dx` must be an integer and the fallback x is rounded; the Python twin rounds
     the angle half up (`math.floor(a / step + 0.5)`) and reads the soles row with `footRowOf`'s page rule
     (`hero_hw_hold.foot_row`). Review: `~/temp/ff-game/review/hw-staff-final/`.
+- **D-HW36 (P2, the weapon pose review SOP, batch hw-weapons-all, fix round, 2026-12-13: the ground rule, the hafted kneel
+  hold, five grip fixes. Runtime rule and data; no hero or weapon pixel redrawn).**
+  - **Ground rule** (`src/scenes/battle/weapon/groundRule.ts`, twin `assets-src/gen/hero_hw_ground.py`, data
+    `weapon-motion.yaml` `groundRule: {tolerance: 1, maxTurn: 67.5, slide: 2}`). After the hold, every angled weapon
+    whose lowest px sits more than 1 native px below the ground line (footRow + 1, the drawn row rounded half up) turns
+    about its grip point toward the nearer level: its low end (the head when it points down, else the foot) pointing
+    down-left turns toward screen-left, down-right toward screen-right, straight down toward the front. The fewest
+    11.25-degree art steps (0 first) that bring it within 1 px win; each step may also slide it up to 2 px along its own
+    axis (whole px of lift, floor(2 |sin|)); never past level, at most 67.5 deg (6 steps; at the cap a small dip is
+    kept). A weapon that does not sink is never moved. Exempt: `drop` grips, named frames (the nunchaku), the planted
+    hold. The 8-cell sample (warrior great_axe cast, monk staff cast, red_wizard staff slash_strike, white_mage staff
+    walk_a, ninja katana kneel, knight great_sword kneel, black_wizard staff hurt, master staff slash_b2) read held at
+    6x with the 67.5 cap, which was kept. Review sheets: 382 (sheet, cell) placements more than 1 px under the line in
+    pass 1, 15 in pass 2 (drop cells excluded; the level heavy follow-throughs and the ninja great axe on the kneel).
+  - **Holds.** `idleHold.holds` is a list; each hold names its `families`, `frames` and optional `angle`, `minHead`,
+    `forClasses`; a (family, frame) pair is in one hold at most. The staff hold is unchanged. The axe and the hammer are
+    planted (upright through the fist, haft foot on the ground, head up, minHead 16) on kneel_in2, kneel, kneel_b
+    (kneel_in1 keeps READY's forward hold) for the knight, the white mage and the white wizard; the warrior's and the
+    ninja's kneeling fist sits under the bowed face, where a planted head covers it at 6x (leaning it 11.25 or 22.5
+    deg forward covered it more), so theirs keep the recorded hang and the ground rule rests the head on the ground in
+    front. A hold that names its own `fist` draws no fist patch (the patch is the recorded hand's); a frame override's
+    absolute `fist` takes only the frame's own `dx`, never the class's (both twins).
+  - **Grip fixes** (gen/hero_hw.yaml, frame manifest batch `hw-weapons-all`, 5 regripped, 3 derived): warrior
+    victory_b `prior: 50` (the upright weapon ran over the face); knight evade lock (20, 32) at 78.75 (head on the
+    helmet, handle over the visor); thief thrust_draw `z: back` (the rear-hand rapier was over the waist and front
+    forearm); red_mage slash_wind lock on the raised fist (55.5, 30) at 180 (the grip was 4-6 px down the sleeve);
+    white_wizard cast lock in the free rear fist (59.5, 51.5) at 315, as chant_b (was stowed; cast_rise and
+    cast_release follow). Parity: `tests/data/hwGroundParity.test.ts` (verify tier) compares HeroWeaponView with
+    `HoldAtlas.placement` on the real atlas; the weapon lint still checks the recorded grips.
+  - **Revert after review pass 2** (2026-12-13): the planted axe / hammer kneel hold is now the knight's only
+    (`forClasses: [knight]`); pass 2 found the white mage's and white wizard's planted hammer head covering the face
+    on kneel_in2, kneel, kneel_b (NEW_DEFECT), so their kneeling hammers follow the ground rule like the warrior's.
+    Not re-reviewed (the SOP allows no second fix round).
 
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:

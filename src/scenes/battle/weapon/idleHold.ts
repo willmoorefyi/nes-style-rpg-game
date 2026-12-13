@@ -5,6 +5,8 @@
  * the sheet's soles row. Every other weapon and frame keeps its recorded grip (placeWeapon). The Python twin that the
  * review sheets use is assets-src/gen/hero_hw_hold.py.
  * D-HW35: the kneel frames hold it too, and a class may override the hold point per frame (the thief's front fist).
+ * D-HW36: `idleHold.holds` lists the holds, each with its families and frames (the staff on idle and kneel; the axe and
+ * the hammer planted on the kneel), its own `angle` and `minHead`, and optionally the classes it holds for.
  */
 import type { IdleHoldData, WeaponFamily } from '../../../types/weapons.js';
 import { ANGLE_STEP, angleIndex, placeWeapon, type Grip, type Placement, type WeaponFrame } from './gripPlacement.js';
@@ -19,11 +21,17 @@ const LEVEL = 1e-6;
 /** The hold of sheet class `cls` on frame `frame` with a weapon of `family`, or null (the recorded grip applies). */
 export function idleHoldFor(hold: IdleHoldData | undefined, cls: string, frame: string,
   family: WeaponFamily | undefined): HeldPose | null {
-  if (!hold || !family || !hold.families.includes(family) || !hold.frames.includes(frame)) return null;
+  if (!hold || !family) return null;
+  const set = hold.holds.find((s) => s.families.includes(family) && s.frames.includes(frame)
+    && (!s.forClasses || s.forClasses.includes(cls)));
+  if (!set) return null;
   const c = hold.classes[cls] ?? {};
   // Lookup order, field by field: the class's override of this frame, then the class's own, then the default.
   const f = c.frames?.[frame] ?? {};
-  const pose: HeldPose = { angle: f.angle ?? c.angle ?? hold.angle, dx: f.dx ?? c.dx ?? 0, minHead: hold.minHead };
+  // A frame override's absolute `fist` is the hold point itself: the class's `dx` (a shift of the recorded grip's
+  // point) does not apply to it, only the frame's own dx.
+  const dx = f.fist ? (f.dx ?? 0) : (f.dx ?? c.dx ?? 0);
+  const pose: HeldPose = { angle: f.angle ?? c.angle ?? set.angle ?? hold.angle, dx, minHead: set.minHead ?? hold.minHead };
   const fist = f.fist ?? c.fist;
   const z = f.z ?? c.z;
   if (fist) pose.fist = fist;

@@ -203,8 +203,33 @@ def _scope_cases() -> None:
     assert F.scoped_keys({"recipe": "x.yaml"}, red, _rows().get) == ({}, [])
 
 
+def _weapons_files_cases() -> None:
+    """D-HW35: `weapons.files` re-records a reviewed weapon-art change. It covers the weapon files only: a changed hero
+    frame still fails with it set, and a weapon file off its re-recorded hash fails."""
+    def man() -> dict:
+        m = _man()
+        m["weapons"] = {"files": {"w.png": "w2"}}
+        return m
+    m = man()
+    s = _snap(m)
+    s["weapons"] = {"w.png": "w2"}
+    assert F.check(m, s, _atlas()) == [], F.check(m, s, _atlas())
+    s = _snap(m, knight__ready=B)
+    s["weapons"] = {"w.png": "w2"}
+    _has(F.check(m, s, _atlas()), "knight/ready: changed outside every batch's allow list", "frame with weapons.files")
+    for name, files, got in (("wrong files hash", {"w.png": "w3"}, {"w.png": "w2"}),
+                             ("art not re-recorded", None, {"w.png": "w2"})):
+        m = man() if files else _man()
+        if files:
+            m["weapons"]["files"] = files
+        s = _snap(m)
+        s["weapons"] = got
+        _has(F.check(m, s, _atlas()), "weapons changed: w.png", name)
+
+
 def _cases() -> None:
     _check_cases()
+    _weapons_files_cases()
     _validate_cases()
     _scope_cases()
 

@@ -47,6 +47,7 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
     if (cc.preview !== undefined) need(typeof cc.preview === 'string', `classes.${id}.preview: expected a weapon id`);
   }
   if (d.idleHold !== undefined) validateIdleHold(d.idleHold);
+  if (d.groundRule !== undefined) validateGroundRule(d.groundRule);
   return data as WeaponMotionData;
 }
 
@@ -55,14 +56,37 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 /** A hold angle: the axis must be slid down to the ground, so (0, 180) open (D-HW35; 90 = upright). */
 const isHoldAngle = (v: unknown): boolean => isNum(v) && v > 0 && v < 180;
 
-/** `idleHold` (D-HW34): families, frames, an angle in (0, 180), minHead >= 0, classes of {dx?, angle?, fist?, z?,
- *  frames?: {<frame>: {dx?, angle?, fist?, z?}}} (D-HW35). */
+/** `idleHold` (D-HW34): holds (D-HW36: a list of {families, frames, angle?, minHead?, forClasses?}, no (family, frame) pair twice), an
+ *  angle in (0, 180), minHead >= 0, classes of {dx?, angle?, fist?, z?, frames?: {<frame>: {dx?, angle?, fist?, z?}}}
+ *  (D-HW35), each frame override naming a frame of some hold. */
 function validateIdleHold(h: unknown): void {
   need(isObj(h), 'idleHold: expected an object');
   const hh = h as Record<string, unknown>;
-  need(Array.isArray(hh.families) && hh.families.length > 0 && hh.families.every(isFamily), 'idleHold.families: expected known families');
-  need(Array.isArray(hh.frames) && hh.frames.length > 0 && hh.frames.every((f) => typeof f === 'string'),
-    'idleHold.frames: expected frame names');
+  need(Array.isArray(hh.holds) && hh.holds.length > 0, 'idleHold.holds: expected a list of holds');
+  const frames = new Set<string>();
+  const pairs = new Set<string>();
+  (hh.holds as unknown[]).forEach((s, i) => {
+    const at = `idleHold.holds[${i}]`;
+    need(isObj(s), `${at}: expected an object`);
+    const ss = s as Record<string, unknown>;
+    for (const k of Object.keys(ss)) need(['families', 'frames', 'angle', 'minHead', 'forClasses'].includes(k), `${at}.${k}: unknown key`);
+    need(Array.isArray(ss.families) && ss.families.length > 0 && ss.families.every(isFamily), `${at}.families: expected known families`);
+    need(Array.isArray(ss.frames) && ss.frames.length > 0 && ss.frames.every((f) => typeof f === 'string'),
+      `${at}.frames: expected frame names`);
+    if (ss.forClasses !== undefined) {
+      need(Array.isArray(ss.forClasses) && ss.forClasses.length > 0 && ss.forClasses.every((c) => typeof c === 'string'),
+        `${at}.forClasses: expected class ids`);
+    }
+    if (ss.angle !== undefined) need(isHoldAngle(ss.angle), `${at}.angle: expected degrees in (0, 180)`);
+    if (ss.minHead !== undefined) need(isNum(ss.minHead) && ss.minHead >= 0, `${at}.minHead: expected a number >= 0`);
+    for (const fam of ss.families as string[]) {
+      for (const f of ss.frames as string[]) {
+        need(!pairs.has(`${fam}/${f}`), `${at}: ${fam} on ${f} is already held by an earlier hold`);
+        pairs.add(`${fam}/${f}`);
+        frames.add(f);
+      }
+    }
+  });
   need(isHoldAngle(hh.angle), 'idleHold.angle: expected degrees in (0, 180)');
   need(isNum(hh.minHead) && hh.minHead >= 0, 'idleHold.minHead: expected a number >= 0');
   need(isObj(hh.classes), 'idleHold.classes: expected an object');
@@ -72,10 +96,20 @@ function validateIdleHold(h: unknown): void {
     if (fr === undefined) continue;
     need(isObj(fr), `idleHold.classes.${id}.frames: expected an object`);
     for (const [name, o] of Object.entries(fr as Record<string, unknown>)) {
-      need((hh.frames as string[]).includes(name), `idleHold.classes.${id}.frames.${name}: not an idleHold frame`);
+      need(frames.has(name), `idleHold.classes.${id}.frames.${name}: not an idleHold frame`);
       validateOverride(o, `idleHold.classes.${id}.frames.${name}`, false);
     }
   }
+}
+
+/** `groundRule` (D-HW36): tolerance >= 0 (native px), maxTurn in (0, 90] degrees, slide >= 0 (native px). */
+function validateGroundRule(r: unknown): void {
+  need(isObj(r), 'groundRule: expected an object');
+  const rr = r as Record<string, unknown>;
+  for (const k of Object.keys(rr)) need(['tolerance', 'maxTurn', 'slide'].includes(k), `groundRule.${k}: unknown key`);
+  need(isNum(rr.tolerance) && rr.tolerance >= 0, 'groundRule.tolerance: expected a number >= 0');
+  need(isNum(rr.maxTurn) && rr.maxTurn > 0 && rr.maxTurn <= 90, 'groundRule.maxTurn: expected degrees in (0, 90]');
+  need(isNum(rr.slide) && rr.slide >= 0, 'groundRule.slide: expected a number >= 0');
 }
 
 /** One hold override: dx, angle, fist [x, y], z; `frames` only at the class level. */

@@ -46,8 +46,21 @@ fallback: [punch, thrust, slash, attack]
 # `fist: [x, y]` (the hold point, cell native px, instead of the recorded grip) and `z` (front / back); a frame's
 # field wins over the class's, which wins over the default. angle: (0, 180) only (the axis must reach the ground).
 idleHold:
-  families: [staff]
-  frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
+  # D-HW36: each hold names its families and frames. The staff stands on READY, its breathing drop and the kneel; the
+  # axe and the hammer are planted (haft foot on the ground, head up) on the kneel only, whose grips hung them head
+  # down through the floor; kneel_in1 keeps READY's forward hold. Their minHead keeps the fist under the head. Only
+  # for the knight, the white mage and the white wizard: the warrior's and the ninja's kneeling fist sits right under
+  # the bowed face, so a planted axe or hammer head covers it (viewed at 6x); theirs keep the recorded grip, rested
+  # head-on-the-ground in front by the ground rule.
+  # Review pass 2 (hw-weapons-all): the white mage's and white wizard's planted hammer head covered the face too, so the
+  # hold is reverted to the knight only; their kneeling hammers follow the ground rule like the warrior's.
+  holds:
+    - families: [staff]
+      frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
+    - families: [axe, hammer]
+      frames: [kneel_in2, kneel, kneel_b]
+      minHead: 16
+      forClasses: [knight]  # white_mage, white_wizard reverted after review pass 2: their planted hammer head covered the face
   angle: 90
   minHead: 6
   classes:
@@ -58,6 +71,14 @@ idleHold:
         kneel_in2: {fist: [21.5, 51.5], z: front}
         kneel: {fist: [19.5, 54.5], z: front}
         kneel_b: {fist: [19.5, 55], z: front}
+
+# D-HW36: a weapon (every family, every frame but a `drop` grip and a planted hold) whose lowest px would sit more
+# than `tolerance` native px below the ground line is turned about its grip toward level, in whole 11.25-degree
+# steps, at most `maxTurn` degrees, then slid along its axis by up to `slide` native px (src/scenes/battle/weapon/groundRule.ts).
+groundRule:
+  tolerance: 1
+  maxTurn: 67.5
+  slide: 2
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
 classes:

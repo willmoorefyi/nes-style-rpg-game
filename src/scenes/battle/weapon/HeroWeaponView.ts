@@ -12,7 +12,8 @@ import { WEAPON_SCALE, type WeaponArt } from '../../../rendering/WeaponArt.js';
 import { stoneTextures } from '../fx/stoneTextures.js';
 import { namedFrame, placeNamed, placeWeapon, placeholderBar, unionBox, WHIRL_STEP, type Box, type Grip, type Placement } from './gripPlacement.js';
 import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
-import { idleHoldFor, placeHeld } from './idleHold.js';
+import { idleHoldFor, placeHeld, type HeldPose } from './idleHold.js';
+import { restOnGround } from './groundRule.js';
 import { classOfSheet } from './weaponProfiles.js';
 
 export class HeroWeaponView {
@@ -51,7 +52,10 @@ export class HeroWeaponView {
     this.placed = wf && g ? this.placeAt(name, g, wf, stone, 0) : null;
     this.weapon.visible = !!this.placed;
     // The z-order is the placement's (a hold override may change it, D-HW35), not only the recorded grip's.
-    const fistTex = this.placed && this.placed.z === 'front' ? this.hero.fists[this.hero.poses.indexOf(name)] : null;
+    // The fist patch is cut round the recorded grip's hand: a hold that names its own fist (the thief's front fist on
+    // the kneel) holds the weapon in another hand, so that patch is not drawn (D-HW36).
+    const ownFist = !!(this.placed && !wf?.named && this.holdAt(name)?.fist);
+    const fistTex = this.placed && this.placed.z === 'front' && !ownFist ? this.hero.fists[this.hero.poses.indexOf(name)] : null;
     this.fistOn = !!fistTex;
     this.fist.visible = this.fistOn;
     if (fistTex) this.fist.texture = stone ? stoneTextures.of(fistTex) : fistTex;
@@ -90,12 +94,22 @@ export class HeroWeaponView {
     return this.placeAngled(name, g, wf)?.box ?? null;
   }
 
-  /** A rotated weapon at frame `name`: upright and planted on a standing-hold frame (D-HW34), else at its grip. */
+  /** A rotated weapon at frame `name`: upright and planted on a standing-hold frame (D-HW34), else at its grip.
+   *  D-HW36: every placement but a planted hold and a `drop` grip is then rested on the ground (groundRule.ts). */
   private placeAngled(name: string, g: Grip, wf: WeaponFrames): Placement | null {
     const foot = this.hero.footRow;
-    const h = foot === undefined ? null
-      : idleHoldFor(this.art.motion?.idleHold, classOfSheet(this.hero.id), name, this.item?.family);
-    return h && foot !== undefined ? placeHeld(g, h, wf.frames, WEAPON_SCALE, foot) : placeWeapon(g, wf.frames, WEAPON_SCALE);
+    const h = this.holdAt(name);
+    const held = h && foot !== undefined ? placeHeld(g, h, wf.frames, WEAPON_SCALE, foot) : null;
+    if (held?.planted) return held;
+    const p = held ?? placeWeapon(g, wf.frames, WEAPON_SCALE);
+    if (!p || foot === undefined || g.drop) return p;
+    return restOnGround(p, wf.frames, WEAPON_SCALE, foot, this.art.motion?.groundRule);
+  }
+
+  /** The hold (D-HW34) of frame `name` with the current weapon, or null; none without the sheet's soles row. */
+  private holdAt(name: string): HeldPose | null {
+    if (this.hero.footRow === undefined) return null;
+    return idleHoldFor(this.art.motion?.idleHold, classOfSheet(this.hero.id), name, this.item?.family);
   }
 
   /** The whirl's next render frame: every WHIRL_STEP frames the other whirl frame. */

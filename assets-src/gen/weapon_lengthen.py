@@ -22,12 +22,14 @@ def span(a: np.ndarray) -> int:
 
 
 def plain_run(a: np.ndarray, grip_x: float) -> tuple[int, int]:
-    """(first, last) column of the longest run of identical columns left of the grip (the first such run on a tie)."""
+    """(first, last) column of the longest run of identical columns left of the grip (the first such run on a tie).
+    Fully transparent columns (a gap, the margin before the head) are never a shaft: they end a run and start none."""
     end = min(a.shape[1], int(grip_x))
+    solid = (a[..., 3] > 0).any(0)
     best, s = (0, 0, 0), 0
     for x in range(1, end + 1):
         if x == end or not np.array_equal(a[:, x], a[:, s]):
-            if x - s > best[0]:
+            if solid[s] and x - s > best[0]:     # a run of transparent columns is skipped, however long
                 best = (x - s, s, x - 1)
             s = x
     if best[0] < 2:
@@ -60,4 +62,10 @@ def selftest() -> list[str]:
         fails.append("lengthen: the head, binding and foot must be kept")
     if lengthen(a, (8.0, 1.0), 5)[0] is not a:
         fails.append("lengthen: a longer shape is left as it is")
+    b = np.zeros((3, 16, 4), np.uint8)          # five transparent columns before the head: longer than the shaft
+    b[1, 5:7] = (200, 0, 0, 255)
+    b[1, 7:10] = (90, 90, 90, 255)
+    b[1, 10] = (10, 10, 10, 255)
+    if plain_run(b, 11.0) != (7, 9):
+        fails.append(f"plain_run: {plain_run(b, 11.0)} (want the shaft (7, 9), not the transparent margin)")
     return fails

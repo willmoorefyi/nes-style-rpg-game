@@ -4,6 +4,8 @@
  * recorded grip; the validator refuses a bad `idleHold`.
  * D-HW35: the heal, mage and wizard staves are full-length staffs, so every (class, staff item) pair plants, on the idle and the kneel frames;
  * the thief's kneel holds it in his front fist (a per-frame override); a level hold angle is refused and guarded.
+ * D-HW36: the holds are a list (the staff hold first); every placement that is not planted is rested by the ground
+ * rule (groundRule.test.ts), so the "recorded" placements below are the recorded grip after that rule.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -11,6 +13,7 @@ import { parse } from 'yaml';
 import { Sprite, Texture } from 'pixi.js';
 import { idleHoldFor, placeHeld } from '../../../../src/scenes/battle/weapon/idleHold.js';
 import { placeWeapon, type Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
+import { restOnGround } from '../../../../src/scenes/battle/weapon/groundRule.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
 import { validateWeaponMotion } from '../../../../src/core/schemaValidationWeaponMotion.js';
@@ -25,6 +28,7 @@ const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json'
 const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
 const m = motion();
 const hold = m.idleHold!;
+const staffHold = hold.holds[0];
 const CLASSES = ['warrior', 'knight', 'thief', 'ninja', 'monk', 'master', 'white_mage', 'white_wizard', 'black_mage',
   'black_wizard', 'red_mage', 'red_wizard'];
 const STAVES = items.filter((i) => i.type === 'weapon' && i.family === 'staff' && weapons.weapons[i.id]);
@@ -36,8 +40,9 @@ const THIEF_FIST: Record<string, [number, number]> = { kneel_in2: [21.5, 51.5], 
 
 describe('D-HW34 idle hold: the data', () => {
   it('holds the staff family on READY, its breathing drop and the kneel (D-HW35), upright', () => {
-    expect(hold.families).toEqual(['staff']);
-    expect(hold.frames).toEqual(['ready', 'idle_b', ...KNEEL]);
+    expect(staffHold.families).toEqual(['staff']);
+    expect(staffHold.frames).toEqual(['ready', 'idle_b', ...KNEEL]);
+    expect(staffHold.forClasses).toBeUndefined();
     expect(hold.angle).toBe(90);
     expect(STAVES.map((s) => s.id).sort()).toEqual(['heal_staff', 'iron_staff', 'mage_staff', 'power_staff', 'staff', 'wizard_staff']);
   });
@@ -51,7 +56,7 @@ describe('D-HW34 idle hold: the data', () => {
   it('the validator refuses an unknown family, a bad angle and an unknown class key', () => {
     const raw = parse(readFileSync('assets/data/weapon-motion.yaml', 'utf8')) as Record<string, Record<string, unknown>>;
     const bad = (patch: Record<string, unknown>) => () => validateWeaponMotion({ ...raw, idleHold: { ...raw.idleHold, ...patch } });
-    expect(bad({ families: ['wand'] })).toThrow(/idleHold.families/);
+    expect(bad({ holds: [{ families: ['wand'], frames: ['ready'] }] })).toThrow(/idleHold.holds\[0\].families/);
     expect(bad({ angle: 400 })).toThrow(/idleHold.angle/);
     expect(bad({ classes: { thief: { dy: 2 } } })).toThrow(/idleHold.classes.thief.dy/);
     expect(bad({})).not.toThrow();
@@ -87,7 +92,7 @@ describe('D-HW34 idle hold: the data', () => {
 
 describe('D-HW34 / D-HW35 hold: every class, every staff item, idle and kneel, from the real atlas', () => {
   for (const cls of CLASSES) {
-    for (const frame of hold.frames) {
+    for (const frame of staffHold.frames) {
       it(`${cls} ${frame}: every staff-family weapon planted upright through the fist, its foot on the ground line`, () => {
         const g = sheet(cls).grips![frame] as Grip;
         const foot = footRowOf(atlas, `${cls}@hw`);
@@ -140,12 +145,13 @@ describe('D-HW34 idle hold: only staves on idle frames change', () => {
     v.setWeapon(item(id));
     return v;
   };
-  const recorded = (id: string, frame: string) =>
-    placeWeapon(sheet('white_mage').grips![frame] as Grip, weapons.weapons[id].frames, 2)!.box;
+  const recorded = (id: string, frame: string) => restOnGround(placeWeapon(sheet('white_mage').grips![frame] as Grip,
+    weapons.weapons[id].frames, 2)!, weapons.weapons[id].frames, 2, footRowOf(atlas, 'white_mage@hw'), m.groundRule).box;
 
-  it('a sword, a hammer and an axe keep their recorded idle placement', () => {
+  it('a sword, a hammer and an axe keep their recorded idle placement (D-HW36: the hammer and the axe are planted on the kneel)', () => {
     for (const id of ['long_sword', 'hammer', 'hand_axe', 'small_knife']) {
-      for (const f of hold.frames) expect(view(id).boxAt(f)).toEqual(recorded(id, f));
+      const frames = id === 'hammer' || id === 'hand_axe' ? ['ready', 'idle_b', 'kneel_in1'] : staffHold.frames;
+      for (const f of frames) expect(view(id).boxAt(f)).toEqual(recorded(id, f));
       expect(idleHoldFor(hold, 'white_mage', 'ready', item(id).family)).toBeNull();
     }
   });
@@ -154,6 +160,9 @@ describe('D-HW34 idle hold: only staves on idle frames change', () => {
     for (const f of ['slash_wind', 'slash_strike', 'slash_follow', 'slash_b1', 'walk_a', 'cast', 'defend', 'ready_gauge', 'hurt']) {
       expect(v.boxAt(f)).toEqual(recorded('staff', f));
     }
+    // D-HW36: most of those frames do not sink, so the ground rule leaves them at the recorded grip itself
+    const raw = (f: string) => placeWeapon(sheet('white_mage').grips![f] as Grip, weapons.weapons.staff.frames, 2)!.box;
+    expect(['slash_wind', 'defend', 'ready_gauge'].filter((f) => v.boxAt(f)!.y === raw(f).y).length).toBeGreaterThan(0);
     expect(v.boxAt('ready')).not.toEqual(recorded('staff', 'ready'));
     expect(v.boxAt('ready')!.y + v.boxAt('ready')!.height).toBe((footRowOf(atlas, 'white_mage@hw') + 1) * 2);
   });

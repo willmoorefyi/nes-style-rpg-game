@@ -7,6 +7,8 @@ sheet's soles row (`footRow`). A weapon too short to reach the fist from the flo
 above the fist) is held upright at its own grip instead. Read by the review sheets (hero_hw_poses.py).
 D-HW35: the kneel frames hold it too; a class's `frames.<frame>` override (dx, angle, fist [x, y], z) wins over the
 class's own fields, which win over the default (the thief holds it in his front fist on the kneel).
+D-HW36: `idleHold.holds` lists the holds, each with its own families, frames, optional angle and minHead and the classes it holds for (the staff on idle
+and kneel; the axe and hammer on the kneel); a frame override's absolute `fist` takes only the frame's own dx.
 """
 from __future__ import annotations
 
@@ -27,16 +29,26 @@ def load() -> tuple[dict, dict[str, str]]:
     return hold, {i["id"]: i.get("family") for i in items if i.get("type") == "weapon"}
 
 
+def load_rule() -> dict | None:
+    """weapon-motion.yaml `groundRule` (D-HW36; hero_hw_ground.rest), or None."""
+    return yaml.safe_load((DATA / "weapon-motion.yaml").read_text()).get("groundRule")
+
+
 def hold_for(hold: dict, families: dict[str, str], cls: str, name: str, wid: str | None) -> dict | None:
     """The class's hold ({angle, dx, minHead, fist?, z?}) when weapon `wid` is held upright on frame `name`, else None."""
-    if not wid or name not in hold["frames"] or families.get(wid) not in hold["families"]:
+    fam = families.get(wid) if wid else None
+    hs = next((s for s in hold["holds"] if fam in s["families"] and name in s["frames"]
+               and ("forClasses" not in s or cls in s["forClasses"])), None) if fam else None
+    if hs is None:
         return None
     c = (hold.get("classes") or {}).get(cls) or {}
     f = (c.get("frames") or {}).get(name) or {}
 
     def pick(k, default):                       # the frame's override, then the class's, then the default
         return f.get(k, c.get(k, default))
-    h = {"angle": float(pick("angle", hold["angle"])), "dx": float(pick("dx", 0)), "minHead": hold["minHead"]}
+    # a frame's absolute fist is the hold point itself: the class's dx does not shift it (idleHoldFor, f.dx ?? 0)
+    dx = f.get("dx", 0) if f.get("fist") is not None else pick("dx", 0)
+    h = {"angle": float(pick("angle", hs.get("angle", hold["angle"]))), "dx": float(dx), "minHead": hs.get("minHead", hold["minHead"])}
     if pick("fist", None) is not None:
         h["fist"] = tuple(float(v) for v in pick("fist", None))
     if pick("z", None):

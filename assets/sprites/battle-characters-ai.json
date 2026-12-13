@@ -1737,11 +1737,11 @@
         "evade": {
           "x": 20.0,
           "y": 32.0,
-          "angle": 131.47,
-          "a": 12,
+          "angle": 78.75,
+          "a": 7,
           "z": "front",
           "hand": "n",
-          "align": "perp"
+          "align": "locked"
         },
         "run_a": {
           "x": 14.29,
@@ -3865,13 +3865,13 @@
           "align": "perp"
         },
         "slash_wind": {
-          "x": 53.38,
-          "y": 36.88,
-          "angle": 180.26,
+          "x": 55.5,
+          "y": 30.0,
+          "angle": 180.0,
           "a": 16,
           "z": "front",
           "hand": "n",
-          "align": "perp"
+          "align": "locked"
         },
         "slash_strike": {
           "x": 9.19,
@@ -4192,13 +4192,13 @@
           "align": "locked"
         },
         "atk_wind2": {
-          "x": 53.38,
-          "y": 36.88,
-          "angle": 180.26,
+          "x": 55.5,
+          "y": 30.0,
+          "angle": 180.0,
           "a": 16,
           "z": "front",
           "hand": "n",
-          "align": "perp"
+          "align": "locked"
         },
         "atk_mid": {
           "x": 10.19,
@@ -4970,7 +4970,7 @@
           "y": 47.43,
           "angle": 0.0,
           "a": 0,
-          "z": "front",
+          "z": "back",
           "hand": "n",
           "align": "perp"
         },
@@ -5348,8 +5348,8 @@
         "victory_b": {
           "x": 33.5,
           "y": 34.75,
-          "angle": 73.89,
-          "a": 7,
+          "angle": 50.0,
+          "a": 4,
           "z": "front",
           "hand": "n",
           "align": "perp"
@@ -6358,6 +6358,15 @@
           "hand": "n",
           "align": "perp"
         },
+        "cast": {
+          "x": 59.5,
+          "y": 51.5,
+          "angle": 315.0,
+          "a": 28,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
         "hurt": {
           "x": 30,
           "y": 49,
@@ -6599,6 +6608,24 @@
           "z": "front",
           "hand": "n",
           "align": "perp"
+        },
+        "cast_rise": {
+          "x": 58.5,
+          "y": 51.5,
+          "angle": 315.0,
+          "a": 28,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
+        },
+        "cast_release": {
+          "x": 58.5,
+          "y": 51.5,
+          "angle": 315.0,
+          "a": 28,
+          "z": "front",
+          "hand": "n",
+          "align": "locked"
         },
         "kneel_in1": {
           "x": 19.14,

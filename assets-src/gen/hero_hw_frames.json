@@ -937,6 +937,54 @@
     }
    },
    "supersedes": ["D-5 monk-slash_strike"]
+  },
+  {
+   "changed": {
+    "knight": {"evade": {"post": "560b0b4b.7aab5343.62820893", "pre": "560b0b4b.589e2e0b.de80b2ab", "why": "regripped"}},
+    "red_mage": {
+     "atk_wind2": {
+      "from": ["slash_wind"],
+      "kind": "alias",
+      "post": "28bbd17b.adea2364.951a9814",
+      "pre": "28bbd17b.d5daae02.67545290",
+      "why": "derived"
+     },
+     "slash_wind": {"post": "28bbd17b.adea2364.951a9814", "pre": "28bbd17b.d5daae02.67545290", "why": "regripped"}
+    },
+    "thief": {"thrust_draw": {"post": "8cdb395d.711da1fc.22be3b4c", "pre": "8cdb395d.a7d6f71b.8720fc30", "why": "regripped"}},
+    "warrior": {"victory_b": {"post": "99cec851.9b1d2ea0.7ae63c8b", "pre": "99cec851.ce3632c2.b80982f1", "why": "regripped"}},
+    "white_wizard": {
+     "cast": {"post": "f0fb3742.1f8c2c8d.81ec9c71", "pre": "f0fb3742.711da1fc.-", "why": "regripped"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "269f31fd.3be2cdee.f3a4e95d",
+      "pre": "269f31fd.711da1fc.-",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "269f31fd.3be2cdee.f3a4e95d",
+      "pre": "269f31fd.711da1fc.-",
+      "why": "derived"
+     }
+    }
+   },
+   "doc": "SOP hw-weapon-pose-review batch hw-weapons-all, fix round (D-HW36): grip-only recipe rows of gen/hero_hw.yaml, no redraw. warrior victory_b prior 50 (the upright weapon ran over the face; leaned forward from the raised fist); knight evade new lock (20, 32) at 78.75 deg (was the solver's 131.47: head on the helmet, handle over the visor); thief thrust_draw z back (the rear-hand rapier was drawn over the waist and front forearm); red_mage slash_wind new lock on the raised fist (55.5, 30) at 180 deg (was the hand model's (53.38, 36.88) on the sleeve); white_wizard cast new lock in the free rear fist (59.5, 51.5) at 315 deg, as chant_b (was stowed). Their bridges and aliases follow; every other frame stays pinned.",
+   "id": "hw-weapons-all",
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-weapons-all key: it carries that key's new grip",
+    "regripped": "a key whose grip row in gen/hero_hw.yaml batch hw-weapons-all changed (angle, z, a prior, or a new lock on the drawn fist)"
+   },
+   "recipe": "hero_hw.yaml",
+   "rows": {
+    "knight": {"evade": {"angle": 78.75, "at": [20.0, 32.0], "lock": true}},
+    "red_mage": {"slash_wind": {"angle": 180.0, "at": [55.5, 30.0], "lock": true}},
+    "thief": {"thrust_draw": {"z": "back"}},
+    "warrior": {"victory_b": {"prior": 50}},
+    "white_wizard": {"cast": {"angle": 315.0, "at": [59.5, 51.5], "lock": true}}
+   }
   }
  ],
  "weapons": {
