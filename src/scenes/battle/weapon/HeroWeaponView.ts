@@ -12,6 +12,8 @@ import { WEAPON_SCALE, type WeaponArt } from '../../../rendering/WeaponArt.js';
 import { stoneTextures } from '../fx/stoneTextures.js';
 import { namedFrame, placeNamed, placeWeapon, placeholderBar, unionBox, WHIRL_STEP, type Box, type Grip, type Placement } from './gripPlacement.js';
 import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
+import { idleHoldFor, placeHeld } from './idleHold.js';
+import { classOfSheet } from './weaponProfiles.js';
 
 export class HeroWeaponView {
   readonly weapon = new Sprite(Texture.EMPTY);
@@ -48,7 +50,8 @@ export class HeroWeaponView {
     this.whirl = wf?.named && g && name === 'flail_whirl' ? { g, wf, stone, tick: 0 } : null;
     this.placed = wf && g ? this.placeAt(name, g, wf, stone, 0) : null;
     this.weapon.visible = !!this.placed;
-    const fistTex = this.placed && g?.z === 'front' ? this.hero.fists[this.hero.poses.indexOf(name)] : null;
+    // The z-order is the placement's (a hold override may change it, D-HW35), not only the recorded grip's.
+    const fistTex = this.placed && this.placed.z === 'front' ? this.hero.fists[this.hero.poses.indexOf(name)] : null;
     this.fistOn = !!fistTex;
     this.fist.visible = this.fistOn;
     if (fistTex) this.fist.texture = stone ? stoneTextures.of(fistTex) : fistTex;
@@ -58,7 +61,7 @@ export class HeroWeaponView {
       const [x0, y0, x1, y1] = placeholderBar(g).map((v) => v * WEAPON_SCALE);
       this.bar.clear().moveTo(x0, y0).lineTo(x1, y1).stroke({ width: 3 * WEAPON_SCALE, color: stone ? 0x9a9a9a : 0xb8b8c8 });
     }
-    this.order(g?.z ?? 'back');
+    this.order(this.placed?.z ?? g?.z ?? 'back');
   }
 
   /** Place (and texture) the weapon at frame `name`: a named frame for a drawn-frame weapon, else its angle. */
@@ -70,7 +73,7 @@ export class HeroWeaponView {
       this.weapon.texture = (stone ? wf.named.stone : wf.named.textures)[k];
       return placeNamed(g, f, WEAPON_SCALE);
     }
-    const p = placeWeapon(g, wf.frames, WEAPON_SCALE);
+    const p = this.placeAngled(name, g, wf);
     if (p) this.weapon.texture = (stone ? wf.stone : wf.textures)[p.index];
     return p;
   }
@@ -84,7 +87,15 @@ export class HeroWeaponView {
       const f = wf.named.frames[namedFrame(name)];
       return f ? placeNamed(g, f, WEAPON_SCALE).box : null;
     }
-    return placeWeapon(g, wf.frames, WEAPON_SCALE)?.box ?? null;
+    return this.placeAngled(name, g, wf)?.box ?? null;
+  }
+
+  /** A rotated weapon at frame `name`: upright and planted on a standing-hold frame (D-HW34), else at its grip. */
+  private placeAngled(name: string, g: Grip, wf: WeaponFrames): Placement | null {
+    const foot = this.hero.footRow;
+    const h = foot === undefined ? null
+      : idleHoldFor(this.art.motion?.idleHold, classOfSheet(this.hero.id), name, this.item?.family);
+    return h && foot !== undefined ? placeHeld(g, h, wf.frames, WEAPON_SCALE, foot) : placeWeapon(g, wf.frames, WEAPON_SCALE);
   }
 
   /** The whirl's next render frame: every WHIRL_STEP frames the other whirl frame. */

@@ -1,0 +1,124 @@
+"""Pass HW: flat review sheets in the user's review format (AGENTS.md "Sprite review files", 2026-12-12).
+
+  python3 -I assets-src/gen/hero_hw_poses.py <class> [<class> ...] --out DIR [--weapon ID] [--before-after]
+
+Writes DIR/<class>.png: every drawn key of the class's `<class>@hw` sheet (approved/<cls>/hw/battle.json `poses`) at
+once, each tile labelled with its key name, 4x nearest-neighbour on magenta, composed the runtime way
+(hero_hw_review.Atlas) with weapon ID held (default: each key's sequence weapon) and the idle hold applied
+(hero_hw_hold, D-HW34). `--before-after` writes DIR/idle_before_after.png instead: each class's `ready` with the
+weapon, the old hold over the idle hold, and the ground line (the soles' bottom edge) in cyan.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+if str(ROOT / "assets-src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "assets-src"))
+from gen import hero_hw_hold as HD                                   # noqa: E402
+from gen.hero_hw_review import BG, CELL, HELD, PAD, PROFILES, S, Atlas, label   # noqa: E402
+
+COLS = 8
+GROUND = (0, 255, 255, 255)
+
+
+class HoldAtlas(Atlas):
+    """The review Atlas with the idle hold: a held weapon on an idle frame is placed as the game places it."""
+
+    def __init__(self, hold: bool = True) -> None:
+        super().__init__()
+        self.hold, self.families = HD.load()
+        self.on = hold
+
+    def _layers(self, cls: str, name: str, weapon: str | None):
+        body, fist, g, w = super()._layers(cls, name, weapon)
+        h = HD.hold_for(self.hold, self.families, cls, name, weapon) if self.on and w and g else None
+        r = HD.place(h, (g["x"], g["y"]), self.w["weapons"][weapon]["frames"], HD.foot_row(self.a, self.entry(cls))) \
+            if h else None
+        if r:
+            i, (x, y), _planted = r
+            fx, fy, ww, hh = self.w["weapons"][weapon]["frames"][i][:4]
+            w = (self.wpage.crop((fx, fy, fx + ww, fy + hh)), (round(PAD + x), round(PAD + y)))
+            if h.get("z") and h["z"] != g["z"]:       # D-HW35: an override's z-order (frame() reads the grip's)
+                g = {**g, "z": h["z"]}
+        return body, fist, g, w
+
+
+def weapon_of(name: str, forced: str | None) -> str | None:
+    if forced:
+        return forced
+    return next((w for p, (_, _, w) in PROFILES.items() if name.startswith(p + "_")), HELD)
+
+
+def crop_box(at: Atlas, cls: str, names: list[str], forced: str | None) -> tuple[int, int, int, int]:
+    """One window (native px of the frame canvas) round every tile's body and weapon, 4 px margin, label room on top."""
+    x0, y0, x1, y1 = PAD, PAD, PAD + CELL, PAD + CELL
+    for n in names:
+        b = at.content_box(cls, n, weapon_of(n, forced))
+        if b:
+            x0, y0, x1, y1 = min(x0, b[0]), min(y0, b[1]), max(x1, b[2]), max(y1, b[3])
+    full = CELL + 2 * PAD
+    return max(0, x0 - 4), max(0, y0 - 9), min(full, x1 + 4), min(full, y1 + 4)
+
+
+def poses_sheet(at: Atlas, cls: str, out: Path, forced: str | None) -> Path:
+    names = json.loads((ROOT / "assets-src" / "gen" / "approved" / cls / "hw" / "battle.json").read_text())["poses"]
+    cx0, cy0, cx1, cy1 = crop_box(at, cls, names, forced)
+    tiles = [label(at.frame(cls, n, weapon_of(n, forced))[0].crop((cx0 * S, cy0 * S, cx1 * S, cy1 * S)), n)
+             for n in names]
+    tw, th = tiles[0].size
+    rows = (len(tiles) + COLS - 1) // COLS
+    sheet = Image.new("RGBA", (min(COLS, len(tiles)) * (tw + 4), rows * (th + 4)), BG)
+    for k, t in enumerate(tiles):
+        sheet.paste(t, (k % COLS * (tw + 4), k // COLS * (th + 4)))
+    p = out / f"{cls}.png"
+    sheet.save(p)
+    return p
+
+
+def before_after(classes: list[str], out: Path, forced: str | None) -> Path:
+    old, new = HoldAtlas(hold=False), HoldAtlas()
+    tiles = []
+    for at in (old, new):
+        row = []
+        for cls in classes:
+            im = at.frame(cls, "ready", weapon_of("ready", forced))[0]
+            d = ImageDraw.Draw(im)
+            gy = (PAD + HD.foot_row(at.a, at.entry(cls)) + 1) * S   # the soles' bottom edge (footRowOf's page rule)
+            d.line([(0, gy), (im.width, gy)], fill=GROUND, width=2)
+            row.append(label(im.crop((PAD // 2 * S, PAD // 4 * S, (CELL + PAD * 3 // 2) * S, (CELL + PAD * 3 // 2) * S)),
+                             f"{cls} {'after' if at is new else 'before'}"))
+        tiles.append(row)
+    tw, th = tiles[0][0].size
+    sheet = Image.new("RGBA", (len(classes) * (tw + 4), 2 * (th + 4)), BG)
+    for r, row in enumerate(tiles):
+        for k, t in enumerate(row):
+            sheet.paste(t, (k * (tw + 4), r * (th + 4)))
+    p = out / "idle_before_after.png"
+    sheet.save(p)
+    return p
+
+
+def main(argv: list[str]) -> int:
+    if "--out" not in argv:
+        print(__doc__)
+        return 2
+    out = Path(argv[argv.index("--out") + 1])
+    out.mkdir(parents=True, exist_ok=True)
+    forced = argv[argv.index("--weapon") + 1] if "--weapon" in argv else None
+    classes = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--weapon"))]
+    if "--before-after" in argv:
+        print(before_after(classes, out, forced))
+        return 0
+    at = HoldAtlas()
+    for cls in classes:
+        print(poses_sheet(at, cls, out, forced))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

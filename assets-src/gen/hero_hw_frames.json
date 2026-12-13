@@ -938,5 +938,12 @@
    },
    "supersedes": ["D-5 monk-slash_strike"]
   }
- ]
+ ],
+ "weapons": {
+  "files": {
+   "weapons-ai.json": "c2f603ef30f0a06488a5f0b709e7700dd62fc24a",
+   "weapons-ai.png": "63a9c6a02e0b8214a90994f54d88fedd5591b1e6"
+  },
+  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s."
+ }
 }

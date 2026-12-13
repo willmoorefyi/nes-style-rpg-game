@@ -6,7 +6,7 @@
  */
 import { Rectangle, Texture } from 'pixi.js';
 import { BATTLE_POSES } from './CharacterAtlas.js';
-import type { BattleSheetEntry, PagedBattleMeta } from './battleAtlasPages.js';
+import { footRowOf, type BattleSheetEntry, type PagedBattleMeta } from './battleAtlasPages.js';
 import type { Grip } from '../scenes/battle/weapon/gripPlacement.js';
 import { frameIndex } from '../scenes/battle/weapon/heroFrames.js';
 
@@ -26,6 +26,8 @@ export interface HeroSheetFrames {
   textures: Texture[];
   fists: (Texture | null)[];
   grips: Record<string, Grip>;
+  /** The soles' row (the last drawn row of the cell): the ground line of the idle hold (D-HW34). */
+  footRow?: number;
 }
 
 export const HW_SUFFIX = '@hw';
@@ -64,5 +66,5 @@ export function sliceHeroSheet(meta: PagedBattleMeta, tex: Texture, id: string):
   const textures = poses.map((_, i) => at(s.row, i));
   const fists = poses.map((p, i) => (s.fistRow !== undefined && s.grips?.[p] && !s.grips[p].drop
     && s.grips[p].z === 'front' ? at(s.fistRow, i) : null));
-  return { id, poses, textures, fists, grips: s.grips ?? {} };
+  return { id, poses, textures, fists, grips: s.grips ?? {}, footRow: footRowOf(meta, id) };
 }

@@ -29,6 +29,8 @@ import numpy as np
 import yaml
 from PIL import Image
 
+from gen import weapon_lengthen as WL
+
 HERE = Path(__file__).resolve().parent
 SHAPES = HERE / "weapon_shapes.yaml"
 WEAPONS = HERE / "weapons.yaml"
@@ -257,6 +259,8 @@ def build_frames() -> tuple[dict, list[str]]:
                         "namedStone": {f: (stone(a), g) for f, (a, g) in named.items()}}
             continue
         base, grip = sh[shape]
+        if w.get("length"):       # D-HW35: the three short staves made full-length, the plain shaft lengthened (weapon_lengthen)
+            base, grip = WL.lengthen(base, grip, WL.span(sh[w["length"]][0]))
         img = recolour(base, ramp)
         frames = [turn(img, grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
         st = [turn(stone(img), grip, i * 360.0 / ANGLES) for i in range(ANGLES)]
@@ -405,6 +409,7 @@ def selftest() -> list[str]:
     w = ws.get("iron_nunchaku")
     if not w or sorted(w.get("named", {})) != sorted(NUNCHAKU) or any(f[0] is not w["named"]["rest"][0] for f in w["frames"]):
         fails.append("nunchaku: five named frames, rest in every angle slot, no rotation")
+    fails += WL.selftest()
     return fails
 
 

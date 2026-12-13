@@ -828,6 +828,47 @@ grip by nearest source px.
     8 frames (3 regripped, 5 derived; body digests unchanged, fist and grip parts changed), classified against D's
     post-state; D's audit line unchanged; pinned in `gen/hero_hw_frames_pin.py`.
 
+- **D-HW34 (P2, the staff idle hold, 2026-12-12; user: "a staff ... would be held parallel to the body and pinned to
+  the ground in an idle position"; runtime and data only, no pixel, grip or manifest change).** On the standing-hold
+  frames a staff is drawn upright, its axis through the drawn fist, slid along that axis until its foot (the tight
+  weapon frame's bottom edge) sits on the sheet's soles row (`footRow` 76, the ground line its bottom edge 77).
+  Data: `weapon-motion.yaml` `idleHold` (`families: [staff]` = every item whose `family` is `staff` in items.yaml:
+  staff, power_staff, iron_staff, heal_staff, mage_staff, wizard_staff; `frames: [ready, idle_b]`; `angle: 90`;
+  `minHead: 6`; `classes: {}`, per-class `dx` / `angle` overrides, none needed), validated by
+  `schemaValidationWeaponMotion.ts`. Code: `src/scenes/battle/weapon/idleHold.ts` (`idleHoldFor`, `placeHeld`),
+  called by `HeroWeaponView.placeAngled` (placement and `boxAt`); `HeroSheetFrames.footRow` from the atlas. A weapon
+  too short to reach the fist from the floor (less than `minHead` px above the fist when planted) is held upright at
+  its own grip instead: the 32 px short staves (heal_staff, mage_staff, wizard_staff) on black mage, black wizard, red mage
+  and red wizard, whose READY fist is at y 37-40. Every other weapon, every other frame and every pinned grip in
+  `hero_hw_frames.json` is unchanged; the first attack frame (`<p>_b1` or the key) snaps from upright to its recorded
+  angle. The review twin is `gen/hero_hw_hold.py` (same maths), drawn by `gen/hero_hw_poses.py` (one PNG per class,
+  every key; `--before-after`). Previews `hw_staff_idle`, `_2`, `_3` (add `&weapon=staff` for the thief). Tests
+  `tests/scenes/battle/weapon/idleHold.test.ts`.
+
+- **D-HW35 (P2, the short staves are full-length staffs, the kneel hold, the thief's front fist; user ruling 2026-12-12 on the
+  option sheets of 2026-12-13: "proceed with 1-C ... and 2.c (except the thief, the staff needs to be in his front
+  hand ...)". Weapon art and data; no hero pixel, grip or manifest pin changes).**
+  - **Staves.** User ruling 2026-12-12: these are staffs, not rods.
+    The heal, mage and wizard staves are full-length staffs, each a wooden pole topped by a wizard's implement.
+    `gen/weapons.yaml` gives heal_staff, mage_staff and wizard_staff `length: staff`; `gen/weapon_lengthen.py` (called by `weapon_cut.build_frames` before the recolour and the 32
+    turns) repeats the `rod` art shape's plain shaft column (the longest run of identical columns left of the grip, the
+    metal shaft under the head) until the shape is as long as the staff shape: 32 -> 57 px in every frame, head,
+    binding, grip point and foot cap kept, the grip 8 px from the foot (the staff's 7). One change for every frame
+    (the orchestrator's reading of "a full-length wooden staff used in combat"); an idle-only full-length staff would
+    need a second atlas entry per staff and a per-frame weapon switch in `HeroWeaponView`. Revert: delete the three `length: staff`.
+    The frame manifest's new top-level `weapons.files` (outside the pinned blocks) records the new weapons-ai sha1s.
+  - **Hold.** `idleHold.frames` adds `kneel_in1, kneel_in2, kneel, kneel_b` (the bridges in and out and the hold), so
+    the staff never pops inside the kneel; with the full-length staves every (class, staff item) pair plants, idle and kneel
+    (the too-short fallback stays as code; the test pins that no shipped pair reaches it).
+  - **Thief.** `idleHold.classes.<cls>` takes `fist: [x, y]` and `z` (and `dx`, `angle`), per class and per frame
+    (`frames.<frame>`; lookup frame, then class, then default). The thief's front fist, read off 6-20x frames:
+    kneel_in2 (21.5, 51.5), kneel (19.5, 54.5), kneel_b (19.5, 55), drawn `front` (over the body; it covers part of
+    his face, as allowed). kneel_in1 keeps his standing rear-hand grip, as on READY.
+  - **Review fixes.** Hold angles are refused outside (0, 180) (default and overrides) and `placeHeld` falls back to
+    `placeWeapon` when |sin a| < 1e-6; `dx` must be an integer and the fallback x is rounded; the Python twin rounds
+    the angle half up (`math.floor(a / step + 0.5)`) and reads the soles row with `footRowOf`'s page rule
+    (`hero_hw_hold.foot_row`). Review: `~/temp/ff-game/review/hw-staff-final/`.
+
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:
 1. **Import gates** (`hero_hw.py approve`): the cut checks, then the weapon lint's errors (W1 grip on the fist, W3 on

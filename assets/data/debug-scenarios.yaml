@@ -6028,6 +6028,36 @@
   gold: 100
   enemies: [goblin]
   heroAnim: profiles
+- id: hw_staff_idle
+  name: "HW D-HW34 - the staff idle hold, 1 of 3: warrior, knight, thief, ninja standing (thief: add &weapon=staff)"
+  party:
+    - { class: warrior, name: WARR, level: 20, equipment: [staff, iron_armor], spells: [] }
+    - { class: knight, name: KNGT, level: 30, equipment: [staff, iron_armor], spells: [] }
+    - { class: thief, name: THIF, level: 20, equipment: [rapier], spells: [] }
+    - { class: ninja, name: NINJ, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+- id: hw_staff_idle_2
+  name: "HW D-HW34 - the staff idle hold, 2 of 3: monk, master, white mage, white wizard standing"
+  party:
+    - { class: monk, name: MONK, level: 20, equipment: [staff], spells: [] }
+    - { class: master, name: MSTR, level: 30, equipment: [staff], spells: [] }
+    - { class: white_mage, name: WHMG, level: 20, equipment: [staff], spells: [] }
+    - { class: white_wizard, name: WWIZ, level: 30, equipment: [heal_staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+- id: hw_staff_idle_3
+  name: "HW D-HW34 - the staff idle hold, 3 of 3: black mage, black wizard, red mage, red wizard standing"
+  party:
+    - { class: black_mage, name: BKMG, level: 20, equipment: [staff], spells: [] }
+    - { class: black_wizard, name: BWIZ, level: 30, equipment: [mage_staff], spells: [] }
+    - { class: red_mage, name: RDMG, level: 20, equipment: [staff], spells: [] }
+    - { class: red_wizard, name: RWIZ, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
 - id: hw_unarmed
   name: "HW P1 - warrior and knight bare-handed (the punch profile)"
   party:

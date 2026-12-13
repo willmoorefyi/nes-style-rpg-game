@@ -13,7 +13,7 @@ frames it was allowed to change with their approved post digest and why. `check`
   - a frame outside every batch's allow list differs from the baseline (named, with the parts that differ);
   - an allowed frame is back at its baseline (reverted) or differs from its approved post digest;
   - a frame is added or removed, a sheet's entry (poses, cell, cols, in-betweens) or any non-hw page, non-hw entry,
-    weapons file or atlas field changes;
+    weapons file (against `weapons.files` when the manifest has it, D-HW35) or atlas field changes;
   - the manifest itself does not explain a change: `redrawn` must be exactly the batch recipe's keys, `derived` a
     bridge / drop / alias (hero_drawn.table) with the table's endpoints, one of them changed in the batch,
     `replaced` a pure shift of the key (the batch redrew the class's READY, every key's foot anchor), an RL frame a
@@ -108,9 +108,11 @@ def check(man: dict, snap: dict, atlas: dict | None = None) -> list[str]:
     for sect in ("atlas_top", "nonhw_entries"):
         if snap[sect] != base[sect]:
             fails.append(f"{sect} changed (no batch may change it)")
+    # D-HW35: the manifest's `weapons.files` (outside the pinned blocks) re-records a reviewed weapon-art change
+    want = {**base, "weapons": man.get("weapons", {}).get("files", base["weapons"])}
     for sect in ("nonhw_pages", "weapons"):
-        for n in sorted(set(snap[sect]) | set(base[sect])):
-            if snap[sect].get(n) != base[sect].get(n):
+        for n in sorted(set(snap[sect]) | set(want[sect])):
+            if snap[sect].get(n) != want[sect].get(n):
                 fails.append(f"{sect} changed: {n}")
     st = states(man)
     last: dict[tuple[str, str], tuple[int, dict]] = {}

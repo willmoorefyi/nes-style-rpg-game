@@ -51,4 +51,33 @@ export interface WeaponMotionData {
   fallback: ChainStep[];
   /** Per class: family -> profile overrides (U3), and the weapon its party-creation preview shows. */
   classes: Record<string, { override?: Partial<Record<WeaponFamily, MotionProfile>>; preview?: string }>;
+  /** D-HW34: the families held upright, foot on the floor, in the standing-hold frames (src/scenes/battle/weapon/idleHold.ts). */
+  idleHold?: IdleHoldData;
+}
+
+/** `weapon-motion.yaml` `idleHold` (D-HW34). */
+export interface IdleHoldData {
+  families: WeaponFamily[];
+  /** The hero frames of the standing hold (READY and its breathing drop) and, since D-HW35, the kneel's four. */
+  frames: string[];
+  /** The hold angle (90 = up). */
+  angle: number;
+  /** Native px of the weapon that must stay above the fist when planted; else it is held at its own grip. */
+  minHead: number;
+  /** Per sheet class (the `<class>@hw` id without its suffix): the axis shifted `dx` native px, another `angle`. */
+  classes: Record<string, IdleHoldClass>;
+}
+
+/** D-HW35: a class's hold override, optionally per hero frame (`frames`); a frame's field wins over the class's. */
+export interface IdleHoldClass extends IdleHoldOverride {
+  frames?: Record<string, IdleHoldOverride>;
+}
+
+/** The fields of a hold override. `fist`: the hold point (cell native px) instead of the recorded grip's; `z`: the
+ *  weapon over (`front`) or under (`back`) the body instead of the grip's z. */
+export interface IdleHoldOverride {
+  dx?: number;
+  angle?: number;
+  fist?: [number, number];
+  z?: 'front' | 'back';
 }

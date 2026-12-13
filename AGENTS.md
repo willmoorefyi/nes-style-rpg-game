@@ -260,6 +260,16 @@ Three vitest projects (`vitest.workspace.ts`) built from one list, `tests/tiers.
 - **The rebuild cache (CS-L374).** A test that runs a Python `--check` rebuild (a cutter re-cutting a committed sheet from its tracked renders and comparing it byte for byte: `siteTexturesCs2Rebuild`, `-Cs3`, `-Cs4`, `-Ice` (two checks), `-Classic` (twelve packs, in parallel), `classicPropsA`) calls `rebuildCheck` / `rebuildCheckAsync` (`tests/helpers/rebuildCache.ts`) instead of `execFileSync`. A miss runs the check through `tests/helpers/rebuild_trace.py`, an audit hook that records every file it opened for reading and every directory it listed under the worktree and the home directory (the script, every repo-local module it imports, the recipe, the renders, the pack json and layout, the committed png and json it compares against; the interpreter's own prefix and site-packages, `__pycache__` and writes left out), and only on exit 0 with `OK` in its output stores `<git common dir>/ff-cache/rebuild/<cmd>.json` (shared by every worktree): a sha256 over the command, every recorded file's contents, every recorded directory's listing, Python / Pillow / numpy / PyYAML, the tracer's source and `REBUILD_CACHE_VERSION`. A lookup recomputes that key from the recorded files as they are now (one memoised Python version probe per worker): equal is a hit, `rebuild cache hit <key12> (<cmd>)` on the console and no Python run; any edit to a render, recipe, cutter, shared module or committed sheet, a new file in a listed directory or a new library is a miss. `REBUILD_CACHE=off` always runs and stores nothing, `refresh` runs and overwrites; `npm test` / `npm run test:full` set `REBUILD_CACHE=refresh` (`npm run verify` and `npm run test:verify` too: the nightly's run is always live, and warms the cache for the agents' runs). Measured at CS-L374 (2 workers on a loaded machine): fast tier 597 s cold, 511 s warm; the six files' time 136 s -> 1.9 s. Test `tests/helpers/rebuildCache.test.ts`. A new `--check` rebuild test should use the helper.
 - **Pools.** The default `threads` pool with isolation is kept, and no script forces a worker count. `--no-isolate` was measured on the fast tier: 98 s instead of 128 s, but 15 tests in 6 files fail on state shared between files, so it is not used.
 
+### Sprite review files (user ruling 2026-12-12)
+
+- Review sprites as flat PNGs: one PNG per character showing all its poses at once, each labelled, nearest-neighbour upscaled.
+- Background black or magenta (#FF00FF).
+- All of a batch's review files go in ONE folder, `~/temp/ff-game/review/<batch>/`, with no subfolders.
+- No GIF-only reviews (a GIF may sit beside the PNGs). For `<class>@hw` heroes: `python3 -I assets-src/gen/hero_hw_poses.py <classes> --out ~/temp/ff-game/review/<batch> [--weapon ID] [--before-after]`.
+- Weapon-holding pose batches (how each `<class>@hw` hero holds every weapon family it can equip) follow
+  `docs/sop/hw-weapon-pose-review.sop.md`: a scripted matrix and sheets, at most two adversarial review passes and
+  one data-only fix round, and the run always publishes its previews to `~/temp/ff-game/review/<batch>/`.
+
 ### Running Tests
 
 ```bash

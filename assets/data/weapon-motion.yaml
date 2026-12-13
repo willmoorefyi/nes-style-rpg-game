@@ -35,6 +35,30 @@ profiles:
 unarmed: punch
 fallback: [punch, thrust, slash, attack]
 
+# The idle hold (D-HW34, user 2026-12-12: "a staff ... would be held parallel to the body and pinned to the ground").
+# A weapon of these families is drawn upright in these hero frames (the standing hold: READY and its breathing drop),
+# its axis through the drawn fist, its foot on the sheet's soles row. angle: 90 = up (32-angle grid, 11.25 deg a step);
+# minHead: the native px of it that must stay above the fist, else it is held upright at its own grip (too short to
+# reach the floor). classes: per sheet class, `dx` (native px, + = screen-right) and `angle` overrides.
+# D-HW35 (user 2026-12-13, option 2-C): the kneel frames too (kneel_in1, kneel_in2: the bridges both ways; kneel,
+# kneel_b: the hold), so the staff never pops inside the kneel. Since the heal, mage and wizard staves are full-length (gen/weapons.yaml
+# `length: staff`) every class plants every staff-family weapon. A class may also set, per frame (`frames.<frame>`),
+# `fist: [x, y]` (the hold point, cell native px, instead of the recorded grip) and `z` (front / back); a frame's
+# field wins over the class's, which wins over the default. angle: (0, 180) only (the axis must reach the ground).
+idleHold:
+  families: [staff]
+  frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
+  angle: 90
+  minHead: 6
+  classes:
+    # the user: "the staff needs to be in his front hand, it's fine if it blocks his face a bit": his forward fist,
+    # drawn on his front knee in kneel_in2 / kneel / kneel_b (read off the 6x+ frames); kneel_in1 keeps the rear hand
+    thief:
+      frames:
+        kneel_in2: {fist: [21.5, 51.5], z: front}
+        kneel: {fist: [19.5, 54.5], z: front}
+        kneel_b: {fist: [19.5, 55], z: front}
+
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
 classes:
   warrior: {preview: long_sword}

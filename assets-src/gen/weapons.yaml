@@ -3,6 +3,8 @@
 # yet falls back to its family stand-in (`stand_in`, logged, `standIn: true` in the atlas). `ramp` recolours the
 # shape's metal (its low-saturation, non-outline colours, by luma rank) onto a ramp of RAMPS in weapon_cut.py;
 # `grip` the handle colours (warm / saturated) likewise. No ramp: the shape's own colours.
+# `length: <shape>` (D-HW35, the user's ruling 2026-12-12: the heal, mage and wizard staves are full-length staffs) lengthens the shape's
+# plain shaft to <shape>'s length in every frame (gen/weapon_lengthen.py). Delete the three staves' `length` to revert.
 
 stand_in:          # family -> shape while the family's own shape is not drawn
   sword: long_sword
@@ -26,9 +28,9 @@ weapons:
   staff: {shape: staff}
   iron_staff: {shape: staff, ramp: iron}
   power_staff: {shape: staff, ramp: gold}
-  wizard_staff: {shape: rod, ramp: rune}
-  heal_staff: {shape: rod, ramp: white}
-  mage_staff: {shape: rod, ramp: crimson}
+  wizard_staff: {shape: rod, ramp: rune, length: staff}
+  heal_staff: {shape: rod, ramp: white, length: staff}
+  mage_staff: {shape: rod, ramp: crimson, length: staff}
   rapier: {shape: rapier}
   short_sword: {shape: short_sword}
   iron_sword: {shape: long_sword, ramp: iron}
