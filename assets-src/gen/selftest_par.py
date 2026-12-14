@@ -10,7 +10,7 @@ process of a pool (`max_tasks_per_child=1`, so no section sees another's imports
 raises is one FAIL with its traceback (the serial run used to stop there); the run exits 1 on any FAIL.
 
 Shared state (read from the code, and checked by a serial run that listed every file written in the worktree, /tmp
-and ~/temp/ff-game; each decision is also in docs/TEST_SPEED_PLAN_2.md "TS2 follow-up"):
+and the old scratch folder; each decision is also in docs/TEST_SPEED_PLAN_2.md "TS2 follow-up"):
   - the repo: no section writes into it. Every section that writes, writes under its own
     tempfile.TemporaryDirectory or a temp root it builds (`pre_msr_tree`, the colossus and Gemini sandboxes, the
     fake gen roots), and module paths (GEN.OUT, AP.APPROVED, B.CACHE, the ledgers) are patched in-process, so a

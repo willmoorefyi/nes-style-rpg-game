@@ -13,7 +13,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-REVIEW = Path.home() / "temp" / "ff-game" / "msr" / "review"
+from gen.wip import wip_dir
+
+REVIEW = wip_dir("review", "msr")                            # $TF_WIP_DIR/review/msr (gen/wip.py)
 DE_FLAG = 12.0
 BG = (58, 74, 52, 255)
 

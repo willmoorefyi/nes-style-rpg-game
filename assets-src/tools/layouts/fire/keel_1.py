@@ -5,7 +5,7 @@ assets-src/maps/fir-sand-keel-1.yaml.
 
 The stern hatch (the world door `fir_sandkeel`) drops into the stern hall of a sky-ship the desert buried. The engineers'
 station beside it works valve A: the desert's sand pours through the hull's chutes into one of two holds, the fore hold
-or the aft hold, and the other runs clear (design sheet ~/temp/ff-game/cs4/design/site_12.md 3, 4). With the valve at
+or the aft hold, and the other runs clear (design sheet docs/sites/design/site_12.md 3, 4). With the valve at
 FORE (unset) the fore hold is choked and the aft hold clear: the aft hold's nook and its chest. At AFT (set) the aft
 hold chokes and the fore hold clears: the forecastle, its chest and the ladder down to the middle deck.
 """

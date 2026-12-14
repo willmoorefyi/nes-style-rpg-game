@@ -1,7 +1,7 @@
 """Pass CB (docs/CLASS_BARBARIAN_PLAN.md 3): import a user-rendered hero class sheet (the user's own render in an
-interactive image UI, e.g. ChatGPT, from the class pack ~/temp/ff-game/class_pack) as the approved battle sheets of
-its classes. The render is the approved design; the import only checks and splits it: a grid of 80 x 80 cells, one
-row per class (base, then enhanced), seven columns READY, ATTACK, CAST, HURT, DOWN, VICTORY, KNEEL, binary alpha,
+interactive image UI, e.g. ChatGPT, from the class pack terminal-fantasy-tools/specs/class_pack) as the approved battle
+sheets of its classes. The render is the approved design; the import only checks and splits it: a grid of 80 x 80 cells,
+one row per class (base, then enhanced), seven columns READY, ATTACK, CAST, HURT, DOWN, VICTORY, KNEEL, binary alpha,
 every figure inside its cell, its feet on row 76, every pose facing left. One house palette for the sheet (or, with
 the recipe's `palette: rows`, one per class row, each applied to its own row only; plan 11; pass CL's `per_row` is the
 same rule under its first name, hero_user_grid.ROW_PALETTES): at most 16 colours, each snapped to 15 bits
@@ -29,13 +29,14 @@ import yaml
 from PIL import Image
 
 from gen import hero_user_grid as HG
+from gen.wip import wip_dir
 
 HERE = Path(__file__).resolve().parent
 RECIPES = HERE / "hero_user.yaml"
 TOOL = "assets-src/gen/hero_user.py"
 CELL, FOOT, COLOURS, COLUMNS = HG.CELL, HG.FOOT, HG.COLOURS, HG.COLUMNS
 POSES = COLUMNS[:6]                                    # battle.png, 3 x 2 (puppet._cells order)
-REVIEW = Path.home() / "temp/ff-game/class_pack/review/import"
+REVIEW = wip_dir("review", "class_pack", "import")     # $TF_WIP_DIR/review/class_pack/import (gen/wip.py)
 PALETTES = HG.PALETTES                                 # docs/CLASS_BARBARIAN_PLAN.md 11 (A1): sheet | rows (| per_row)
 
 

@@ -3,11 +3,13 @@ builder. A fixture pair (synthetic 2 x 7 battle sheets, one with a body box and 
 knight and boy field sheets as the references) is built twice: every file present, byte-identical trees, the design
 crops equal to their source cells, the knight's side row mirrored to face left, the prompt's layout lines, the
 promotion line only for the enhanced class, the refusals; then the real data file validates (and its battle sheets are
-cropped where present). Reads no gen/cache and writes only temp dirs."""
+cropped; they are tracked, so a missing one fails), and the work folder helper gen/wip.py resolves TF_WIP_DIR. Reads
+no gen/cache and writes only temp dirs."""
 from __future__ import annotations
 
 import copy
 import json
+import os
 import tempfile
 from pathlib import Path
 from typing import Callable
@@ -120,7 +122,7 @@ def run_class_field_pack(check: Callable[[bool, str], None]) -> None:
         check("same person as the Fxbase" in p2 and "same person as the" not in p1,
               "CFP: the promotion line only in the enhanced prompt, naming the base class")
         r2 = (td / "a" / "fx_plus" / "README.md").read_text()
-        check("~/temp/fx_plus_field_sheet.png" in r2 and "field_user.py cut fx_plus" in r2,
+        check(f"{C.RENDERS}/fx_plus_field_sheet.png" in r2 and "field_user.py cut fx_plus" in r2,
               "CFP: the README names the save file and the import steps")
 
         # refusals
@@ -149,11 +151,26 @@ def run_class_field_pack(check: Callable[[bool, str], None]) -> None:
     if why is None:
         _, entries = C.load()
         for cid, e in entries.items():
-            if not C.sheet_path(e).exists():
-                print(f"  skip CFP {cid}: battle sheet {C.sheet_path(e)} not on this machine")
+            if not C.sheet_path(e).exists():        # closeout: the sheets are tracked (user_art/<id>/battle_*.png), so
+                check(False, f"CFP: {cid}'s battle sheet {C.sheet_path(e)} is in the repo")   # a miss fails, no skip
                 continue
             empty = [p for p in e["poses"] if not (np.asarray(C.battle_crop(e, p))[..., 3] > 0).any()]
             check(not empty, f"CFP: {cid}'s battle crops are non-empty {empty or ''}")
+
+    # the work folder (gen/wip.py): the packs' default --out is under it; TF_WIP_DIR is read at every call
+    from gen import wip
+    check(C.OUT.parts[-2:] == ("packs", "class_field_packs"),
+          "CFP: the default --out is <work folder>/packs/class_field_packs")
+    saved = {k: os.environ.get(k) for k in ("TF_WIP_DIR", "HOME")}
+    try:
+        os.environ["TF_WIP_DIR"] = "/x/wip"
+        check(wip.wip_dir("review", "msr") == Path("/x/wip/review/msr"), "WIP: TF_WIP_DIR is the root when it is set")
+        os.environ["TF_WIP_DIR"], os.environ["HOME"] = "", "/x/home"
+        check(wip.wip_dir("verify") == Path("/x/home/personal/terminal-fantasy-wip/verify"),
+              "WIP: unset or empty, the root is $HOME/personal/terminal-fantasy-wip")
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
 
 
 if __name__ == "__main__":

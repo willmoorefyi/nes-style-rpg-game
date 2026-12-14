@@ -1,5 +1,5 @@
 """Pass CS-2 site 5 (cs05), the Elfheim Royal Barrow: what its three floors share (the design sheet
-~/temp/ff-game/cs2/design/site_05.md 5): the dark (M7: radius 4 with the elven lamp `CS05_LAMP`, 1 without) and the
+docs/sites/design/site_05.md 5): the dark (M7: radius 4 with the elven lamp `CS05_LAMP`, 1 without) and the
 lamp seams, the barrow's hidden doors. A seam is a cell of the north wall's lower face (M2: an inspect lever with
 `requiredFlag: CS05_LAMP`, `once`); it opens a passage patch up through the wall, drawn closed (`cs2_lamp_seam_closed`,
 nearly the wall itself); opened, it is a passage carved through the wall (CS-2 fix2, L22: the floor, its faces and

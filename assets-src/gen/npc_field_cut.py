@@ -67,8 +67,8 @@ SPEC.update(DW_SPEC)                                     # pass DW: the dwarves 
 def _cached(key: str) -> Image.Image:
     path = B.CACHE / f"{key}.png"
     if not path.is_file():
-        raise SystemExit(f"npc_field_cut: cache miss {key} (copy it from the main checkout's assets-src/gen/cache; "
-                         "this tool never calls Bedrock)")
+        raise SystemExit(f"npc_field_cut: cache miss {key} (live renders are tracked; a superseded one is parked in "
+                         "$TF_WIP_DIR/archive/render-cache-unused; this tool never calls Bedrock)")
     return Image.open(path)
 
 
@@ -76,7 +76,7 @@ def _ledger() -> dict[str, dict]:
     return {r["key"]: r for r in B.read_br_ledger() if r.get("event") == "request" and r.get("key")}
 
 
-# ───────── LM5's sheetcut (scratch ~/temp/ff-game/lm5/scripts/sheetcut.py), kept byte for byte ─────────
+# ───── LM5's sheetcut (terminal-fantasy-tools/deprecated/lm5/scripts/sheetcut.py), kept byte for byte ─────
 def cell_masks(raw, rows, tol=14):
     rgb = np.asarray(raw.convert('RGB')); fg = ~flood_bg(rgb, tol)
     fg = np.asarray(Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(ERODE))) > 127

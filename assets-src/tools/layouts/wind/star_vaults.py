@@ -3,7 +3,7 @@ assets-src/maps/wnd-star-vaults-b1.yaml, -b2.yaml, -b3.yaml.
 
   python3 -I assets-src/tools/layouts/wind/star_vaults.py && python3 -I assets-src/tools/build_map.py wnd-star-vaults-b1
 
-Design sheet ~/temp/ff-game/cs7/design/site_24.md 4. B1, the star floor: the stair from Lufenia's scholars' quarter ->
+Design sheet docs/sites/design/site_24.md 4. B1, the star floor: the stair from Lufenia's scholars' quarter ->
 the hall whose night-blue floor is a star map, four signs inlaid in it as plates; the star chart on the north wall
 draws three of them joined (lantern, wheel, crown); stepped in that order (M3, `CS24_STARS`; each plate lights as it
 is stepped) the vault seal in the floor opens on a starry well, the way down. The serpent is the false sign. The

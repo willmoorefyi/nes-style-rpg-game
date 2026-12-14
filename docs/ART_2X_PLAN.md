@@ -140,7 +140,8 @@ not the joint y. Measurements are made with `guides.draw_pose` offline.
    `*_raw.png` files and never imports a backend.
 8. **Budget guard** (hard rule 1): `--backend` required, `--paid`, `--max-paid` (default 1), and a dry-run report
    of the paid count.
-9. **Size reference:** `assets-src/gen/refs/pr_warrior_1080p.png` (git-ignored). It is cropped from the official
+9. **Size reference:** `assets-src/gen/refs/pr_warrior_1080p.png` (git-ignored; removed with `gen/refs` at the closeout,
+   2026-12-13: the review sheet has no size panel any more). It was cropped from the official
    Steam screenshot
    `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1173770/ss_d2d0f16f03c1d5808c7666768c0f4b3f822683c3.1920x1080.jpg`,
    box (1350,240,1480,375), and shown at 1:1 next to frames rendered at 2x in `review.png`.

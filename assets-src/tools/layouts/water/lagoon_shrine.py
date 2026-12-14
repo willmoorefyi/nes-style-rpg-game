@@ -3,7 +3,7 @@ assets-src/maps/wat-lagoon-shrine.yaml.
 
   python3 -I assets-src/tools/layouts/water/lagoon_shrine.py && python3 -I assets-src/tools/build_map.py wat-lagoon-shrine
 
-The sahagin's shrine under the lagoon (design sheet ~/temp/ff-game/cs6/design/site_21.md 5): the stair foot -> the
+The sahagin's shrine under the lagoon (design sheet docs/sites/design/site_21.md 5): the stair foot -> the
 coral court (a chest, the dancer's floor) -> the rope bridge over the shrine pool, where the Tide King and his two
 chiefs rise to meet the party (playtest fix 4, CS-L161: the old causeway, four cells wide, let a party walk round the
 boss) -> the pearl altar (the boss chest, the giant clam).

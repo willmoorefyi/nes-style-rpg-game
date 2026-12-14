@@ -159,8 +159,8 @@ pass F (`max_new 5`, all 5 used) refuses the first roster image, and `selftest_d
   uses all 17 `STAT_LINES`; there is no description or lore text; the "Immune" row shows elemental immunities only;
   "No art yet" exists for a missing sheet. Tests pin `014 Lich` and `013 Garland  13/14`
   (`tests/scenes/bestiary/bestiaryModel.test.ts:30-34`).
-- **Process constraints:** `assets-src/gen/refs/` exists only in the main checkout, so paid runs happen there; in a
-  worktree only `selftest.py --anim` runs. Approved PNGs are never edited (style lock). No AI in-betweens (Bedrock
+- **Process constraints:** `assets-src/gen/refs/` is gone since the closeout (2026-12-13): the full `selftest.py` runs
+  in any worktree; paid Gemini runs still happen in the main checkout. Approved PNGs are never edited (style lock). No AI in-betweens (Bedrock
   rejected 2026-11-13). The atlas is binary with one integrator. Browser runs always add `?mute=1`.
 
 ---

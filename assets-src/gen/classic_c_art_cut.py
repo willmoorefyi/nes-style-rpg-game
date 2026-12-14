@@ -1,7 +1,7 @@
 """Classic pass tranche C's prop packs (docs/CLASSIC_SITES_PLAN.md "Classic pass tranche C", CS-L268; the pack
-`~/temp/ff-game/classic_pass/c/pack`; the user's ChatGPT renders through the Drive exchange, 2026-12-11): Gurgu
-Volcano (`gurgu_props`), the Citadel of Trials (`citadel_props`) and Cardia Deep's warrens (`warren_props`). A copy of
-gen/ice_art_cut.py (the Ice Cavern pilot's cutter), one sheet per dungeon.
+`$TF_WIP_DIR/archive/job-packs/classic_pass/c/pack`; the user's ChatGPT renders through the Drive exchange, 2026-12-11):
+Gurgu Volcano (`gurgu_props`), the Citadel of Trials (`citadel_props`) and Cardia Deep's warrens (`warren_props`). A
+copy of gen/ice_art_cut.py (the Ice Cavern pilot's cutter), one sheet per dungeon.
 
   python3 -I assets-src/gen/classic_c_art_cut.py             # build gen/approved/town/{gurgu,citadel,warren}_props
   python3 -I assets-src/gen/classic_c_art_cut.py --check     # rebuild in memory; exit 1 unless the committed match

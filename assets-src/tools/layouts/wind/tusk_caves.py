@@ -3,7 +3,7 @@
 
   python3 -I assets-src/tools/layouts/wind/tusk_caves.py && python3 -I assets-src/tools/build_map.py wnd-tusk-cave-b1
 
-Design sheet ~/temp/ff-game/cs7/design/site_27.md 5. B1, the drop: the party falls through the thin ice onto the snow
+Design sheet docs/sites/design/site_27.md 5. B1, the drop: the party falls through the thin ice onto the snow
 heap under the lake -> the ice hall (two chests; the druid's floor) -> the crevasse in its north-west corner, where an
 old trapper's rope lies coiled: thrown up (`CS27_ROPE`, once) it hangs down from the surface, the way back up to the
 lake shore (a gate and the transition read it). B2, the ice galleries (three chests; the shaman's floor) -> the ice

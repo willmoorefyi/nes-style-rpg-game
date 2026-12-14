@@ -146,8 +146,8 @@ What the gates cost now:
 - **TS2-7, the play / verify split** (section 6; the user's ruling 2026-12-12).
   - `tests/tiers.ts` has `VERIFY_DIRS`, `VERIFY_GROUPS` (each group with its reason) and `HEAVY_TESTS`.
   - `vitest.workspace.ts` has three projects: `play`, `verify` and `world`.
-  - The gates are `scripts/play.sh` and `scripts/verify.sh`; the nightly is `scripts/nightly-verify.sh` and
-    `scripts/nightly-install.sh`.
+  - The gates are `scripts/play.sh` and `scripts/verify.sh`; the nightly is the tools repo's
+    `nightly/nightly-verify.sh` and `nightly-install.sh` (in this repo's `scripts/` until the closeout, 2026-12-13).
   - **The guard.** The 90 s guard now applies to `play` only. It is a speed guard, not an assertion. The verify files
     compete with each other at default workers and run nightly, where no per-file budget applies.
   - **The aliases.** `test:fast` keeps its meaning (play + verify, the old fast set) and `test:full` keeps all three.
@@ -212,11 +212,11 @@ rules, the committed art's pixels, FF1 fidelity, and determinism.
   | `mapsel` | `build_map.py --selftest` |
   | `walk` (only with `--walk`) | `npm run sites:walk`, on its own port 5199 |
 - **Options:** `--only <checks>`, `--walk`, `--jobs N`, `--out DIR`.
-- **Output:** `~/temp/ff-game/verify/<yyyy-mm-dd>T<hhmm>-<sha8>/`:
+- **Output:** `$TF_WIP_DIR/verify/<yyyy-mm-dd>T<hhmm>-<sha8>/` (default root `$HOME/personal/terminal-fantasy-wip`):
   - `report.md`: per check its status, wall time, peak RSS and first failure lines, plus the range since the last
     green run;
   - a log per check, and the quest JSON reports;
-  - a line appended to `~/temp/ff-game/verify/latest.txt`;
+  - a line appended to `$TF_WIP_DIR/verify/latest.txt`;
   - `last-green`, rewritten after a full green run.
 - **Exit status.** 1 on a failure, so `git bisect run scripts/verify.sh --only <check>` works.
 - **Time:** about 1 h 55 min (section 1), half of it `gen/selftest.py`.
@@ -315,28 +315,30 @@ These kinds of defect now reach `mainline` and stay there until the next nightly
 
 ### 6.4 The nightly on this Mac
 
-- **Install.** `scripts/nightly-install.sh install` writes and loads the launchd user agent `dev.ffgame.verify`
+- **Install.** `terminal-fantasy-tools/nightly/nightly-install.sh install` (the tools repo, since the closeout)
+  writes and loads the launchd user agent `dev.ffgame.verify`
   (`~/Library/LaunchAgents/dev.ffgame.verify.plist`).
   - It fires at 02:30, and launchd starts a missed run at the next wake.
   - Its `PATH` is captured at install time (mise's node and python).
-  - Logs go to `~/temp/ff-game/verify/launchd.*.log`.
-- **What it starts.** `scripts/nightly-verify.sh` of the main checkout, which:
+  - Logs go to `$TF_WIP_DIR/verify/launchd.*.log`.
+- **What it starts.** The tools repo's `nightly/nightly-verify.sh`, which:
   1. Skips on battery (`pmset -g ps`).
   2. Re-executes itself under `caffeinate -i -s`.
-  3. Takes a lock, `~/temp/ff-game/verify/.nightly.lock.d`, with stale-pid takeover.
+  3. Takes a lock, `$TF_WIP_DIR/verify/.nightly.lock.d`, with stale-pid takeover.
   4. Keeps its own worktree, `.claude/worktrees/nightly`, detached at `mainline` (reset and cleaned each night).
   5. Keeps its own `node_modules` (`npm ci` when `package-lock.json` changes).
-  6. Makes APFS clones of the main checkout's untracked `assets-src/gen/cache` and `gen/refs`, new files only.
+  6. Exports `TF_WIP_DIR` to `scripts/verify.sh`. (It cloned the main checkout's untracked `assets-src/gen/cache` and
+     `gen/refs` until the closeout; everything the gates read is tracked now.)
   7. Skips a `mainline` that is already green.
   8. Runs `scripts/verify.sh`, once more on exit 144 (the Mac slept).
   9. Logs to `nightly.log` and posts a macOS notification: green, or red with the report path.
 - **What it never touches:** the main checkout's files, its `node_modules/.vite`, and port 5173. It starts no dev
   server; `--walk` is not used. The mutation pool's own lock keeps it from overlapping an integrator's `--mutate`.
-- **Turn it off.** `scripts/nightly-install.sh uninstall`, then `git worktree remove .claude/worktrees/nightly` to free
-  the disk.
+- **Turn it off.** `nightly/nightly-install.sh uninstall` (the tools repo), then
+  `git worktree remove .claude/worktrees/nightly` to free the disk.
   - `status` shows whether it is loaded and the last results.
   - `run` starts it now.
-  - `scripts/nightly-verify.sh --now` runs it by hand without the power check.
+  - `nightly/nightly-verify.sh --now` runs it by hand without the power check.
 
 ### 6.5 AGENTS.md
 

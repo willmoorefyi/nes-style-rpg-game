@@ -48,8 +48,8 @@ def key_of(tag: str) -> str:
 def raw(tag: str) -> Image.Image:
     path = B.CACHE / f"{key_of(tag)}.png"
     if not path.is_file():
-        raise SystemExit(f"town_dress_cut: cache miss {tag} {path.stem} (copy it from the main checkout's "
-                         "assets-src/gen/cache; this tool never calls Bedrock)")
+        raise SystemExit(f"town_dress_cut: cache miss {tag} {path.stem} (live renders are tracked; a superseded one is "
+                         "parked in $TF_WIP_DIR/archive/render-cache-unused; this tool never calls Bedrock)")
     return Image.open(path)
 
 

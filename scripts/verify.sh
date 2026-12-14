@@ -1,14 +1,16 @@
 #!/bin/bash
 # `npm run verify` (docs/TEST_SPEED_PLAN_2.md 6, AGENTS.md "Who runs what"): the design-property suite, nightly
-# (scripts/nightly-verify.sh) or on demand. It proves what `npm run play` does not: the quest is completable and
-# cannot be skipped (--strict, --mutate, --from-reset), the balance bounds, the geography, the site rules, the art's
-# pixels, FF1 fidelity and the determinism of the compilers and generators.
+# (the tools repo's terminal-fantasy-tools/nightly/nightly-verify.sh) or on demand. It proves what `npm run play` does
+# not: the quest is completable and cannot be skipped (--strict, --mutate, --from-reset), the balance bounds, the
+# geography, the site rules, the art's pixels, FF1 fidelity and the determinism of the compilers and generators.
 #
 #   npm run verify [-- --only strict,mutate] [--walk] [--jobs N] [--out DIR]
 #   checks: tests strict mutate reset grind detfull m7 layouts gensel mapsel (+ walk with --walk)
 #
 # Writes <out>/report.md (one row per check: status, wall, peak RSS, the first failure lines) and a log per check;
-# <out> defaults to ~/temp/ff-game/verify/<yyyy-mm-ddThhmm>-<sha8>. Appends one line to ~/temp/ff-game/verify/latest.txt.
+# <out> defaults to $TF_WIP_DIR/verify/<yyyy-mm-ddThhmm>-<sha8>. Appends one line to $TF_WIP_DIR/verify/latest.txt and,
+# on a green run of every check, writes $TF_WIP_DIR/verify/last-green. TF_WIP_DIR is the work folder (AGENTS.md "Where
+# things live"): default $HOME/personal/terminal-fantasy-wip, overridable by the environment; the nightly sets it.
 # Exit 1 when a check failed, so `git bisect run scripts/verify.sh --only <check>` finds the batch that broke it.
 set -u
 cd "$(dirname "$0")/.." || exit 2
@@ -28,7 +30,16 @@ checks=${only:-$ALL}
 [ $walk -eq 1 ] && [ -z "$only" ] && checks="$checks walk"
 
 sha=$(git rev-parse HEAD)
-root="$HOME/temp/ff-game/verify"
+# The one output root (closeout 2026-12-13): exported, so the checks' own tools (assets-src/gen/wip.py) use it too.
+export TF_WIP_DIR="${TF_WIP_DIR:-$HOME/personal/terminal-fantasy-wip}"
+# An absolute path only: after the cd above a relative one would put the reports inside the repo, and a quoted "~"
+# is not expanded here (it would become a folder named "~"). Refused before anything is written.
+case $TF_WIP_DIR in
+  /*) ;;
+  *) echo "verify: TF_WIP_DIR must be an absolute path, not relative and not a literal ~ (got '$TF_WIP_DIR')" >&2
+     exit 2 ;;
+esac
+root="$TF_WIP_DIR/verify"
 out=${out:-"$root/$(date +%Y-%m-%dT%H%M)-${sha:0:8}"}
 mkdir -p "$out" "$root"
 started=$(date '+%Y-%m-%d %H:%M')

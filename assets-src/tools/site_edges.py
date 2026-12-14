@@ -1,8 +1,8 @@
 """The site edges made in code (CS-2 fix, lesson L19; the user's ruling 2026-12-07 and the spec "Edges in code" of
-~/temp/ff-game/cs2_texture_pack/README.md 5). A place type's set gives only its big pieces (ceiling, face, floor,
-ground 2, water); every piece that must fit exactly is computed here, per px, from those textures and the cell grid:
-E1 the floor / ground-2 band, E2 the shore, E3 a wall's foot in water, E4 the floor shadows, E5 the ceiling rims and
-corners, E6 the face ends and side-wall joins, E7 the rubble decals (site_edges_walls.py), E8 a pool of light on
+the old scratch folder's cs2_texture_pack/README.md 5). A place type's set gives only its big pieces (ceiling, face,
+floor, ground 2, water); every piece that must fit exactly is computed here, per px, from those textures and the cell
+grid: E1 the floor / ground-2 band, E2 the shore, E3 a wall's foot in water, E4 the floor shadows, E5 the ceiling rims
+and corners, E6 the face ends and side-wall joins, E7 the rubble decals (site_edges_walls.py), E8 a pool of light on
 the floor (a ground 2 drawn as the floor itself, `edge_blend.pool`). Everything is a
 function of global px (terrain.frame.CTX) and the grid, ordered-dithered by the 4x4 Bayer matrix in global phase, and
 every written px is 15-bit, so a chunk is byte-equal in any window. `site_paint.site_edges` calls `paint`.

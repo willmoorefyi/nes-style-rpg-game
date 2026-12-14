@@ -1,0 +1,9 @@
+{
+  "backend": "gemini_batch",
+  "model": "gemini-nano-banana-2.1",
+  "seed": 1234,
+  "aspect": "1:1",
+  "image_size": "1K",
+  "prompt": "Image 1 shows one character. Redraw this exact character in the pose of the grey silhouette in image 2: kneeling on one knee, the robe pooled on the ground around the legs, torso bent forward, head or hood bowed low, hands resting on the knee, staff or rod held low. Keep exactly the same design, colours, face, armour, clothing, empty hands and proportions as image 1, with exactly 1 head. Same 16-bit pixel-art style, same palette, bold outline, light from the upper left. Side view facing left. Full body, centred on the silhouette, the same size as the silhouette. Plain flat magenta #FF00FF background, no ground, no shadow, no text. Do not add: standing upright, attacking, jumping, lying dead, knocked out, extra limbs, extra heads, extra hands, extra weapons, duplicate weapon, missing weapon, second character, different character, new colours, gradient, soft shading, blur, anti-aliasing, 3d render, photo, text, watermark, ground, floor, shadow on ground, scenery, cropped, facing right, white background, background gradient, legs showing through the robe.",
+  "job": "batches/6tut1rgeh1jqpfzqfzb25vyyuv8w2w0m1ypu"
+}

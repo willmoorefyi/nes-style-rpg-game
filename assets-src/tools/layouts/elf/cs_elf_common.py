@@ -1,4 +1,4 @@
-"""Pass CS-2 (docs/CLASSIC_SITES_PLAN.md 7.1 ELF; the user-approved design sheets ~/temp/ff-game/cs2/design/): what
+"""Pass CS-2 (docs/CLASSIC_SITES_PLAN.md 7.1 ELF; the user-approved design sheets docs/sites/design/): what
 the ELF region's four Classic sites share: their bands (sites 5 and 6 B2, S4-S6; sites 7 and 8 B3, S7-S10), their
 fight tables (placeholders by theme from the bands' pools, D-CS8) and the import paths of the site helpers
 (`layouts/sites/`). Each site script imports `SiteFloor`, `art`, `cs2`, `chest`, `place` and its table from here.

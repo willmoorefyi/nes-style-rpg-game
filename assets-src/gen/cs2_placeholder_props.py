@@ -1,4 +1,4 @@
-"""The CS-2 pack's story and decorative props (section C of `~/temp/ff-game/cs2_art_pack/README.md`): their
+"""The CS-2 pack's story and decorative props (section C of `cs2_art_pack/README.md` of the old scratch folder): their
 code-drawn placeholders, on gen/cs2_placeholder.py's primitives (cs2_placeholder_pieces.py lists every piece)."""
 import math
 

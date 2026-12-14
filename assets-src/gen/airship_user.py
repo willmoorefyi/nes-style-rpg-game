@@ -1,14 +1,15 @@
 """Pass ASU (user ruling 2026-12-07): import the user-rendered airship, all five frames, as the approved airship art.
 
-One render (ChatGPT, through the user's Drive exchange; pack ~/temp/ff-game/airship_pack/): a 768 x 128 canvas of five
-cells, every view with its nose to the right: SIDE (b_7, x 0-207), BACK (208-319), BACK TURN (320-463), FRONT TURN
-(464-607), FRONT (608-719). The import keeps every drawn pixel: each cell's one 8-connected piece, every colour snapped
-to 15 bits and then to the render's own shared set (one palette for all five), a 1 px outline in its darkest colour,
-binary alpha. The side frame goes into its 192 x 96 frame (centred, bottom on row 94, as the LM2 one sat) and is the new
-b_7: its keel anchor and centroid give D7, and each view's anchor follows the centroid rule (its whole-mask centroid D7
-ahead of its foot), so the ship's visual centre stays put when it turns. The views keep vehicle_view_edit's gates (the
-centre at both facings within 1 px, the shadow under the hull, the size within 3 px of SIZES, binary alpha, b_7's
-colours, a closed outline). Recipe: gen/airship_user.yaml; the render: gen/user_art/airship_views/.
+One render (ChatGPT, through the user's Drive exchange; pack $TF_WIP_DIR/archive/job-packs/airship_pack/): a 768 x 128
+canvas of five cells, every view with its nose to the right: SIDE (b_7, x 0-207), BACK (208-319), BACK TURN (320-463),
+FRONT TURN (464-607), FRONT (608-719). The import keeps every drawn pixel: each cell's one 8-connected piece, every
+colour snapped to 15 bits and then to the render's own shared set (one palette for all five), a 1 px outline in its
+darkest colour, binary alpha. The side frame goes into its 192 x 96 frame (centred, bottom on row 94, as the LM2 one
+sat) and is the new b_7: its keel anchor and centroid give D7, and each view's anchor follows the centroid rule (its
+whole-mask centroid D7 ahead of its foot), so the ship's visual centre stays put when it turns. The views keep
+vehicle_view_edit's gates (the centre at both facings within 1 px, the shadow under the hull, the size within 3 px of
+SIZES, binary alpha, b_7's colours, a closed outline). Recipe: gen/airship_user.yaml; the render:
+gen/user_art/airship_views/.
 
   python3 -I assets-src/gen/airship_user.py write   # approved/vehicles/airship{,_back,_back_turn,_front_turn,_front}.*
   python3 -I assets-src/gen/airship_user.py check   # the approved files re-import identically; the gates pass

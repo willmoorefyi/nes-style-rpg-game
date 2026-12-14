@@ -2,7 +2,7 @@
 
   python3 -I assets-src/tools/layouts/fire/mistwood.py && python3 -I assets-src/tools/build_map.py fir-mistwood
 
-The lost woods (M8: same-map transitions, layout only; design sheet ~/temp/ff-game/cs4/design/site_13.md 3). The world
+The lost woods (M8: same-map transitions, layout only; design sheet docs/sites/design/site_13.md 3). The world
 door `fir_mistwood` leads up into the first glade, G0; its north path leads plainly on into G1. Each of G1-G4 has its
 exits on the sides the party did not come in by, every one a two-cell path into a mist bank. Beside exactly one exit
 stands the glade's landmark, in the rhyme's order: "stump, then stone, then willow, then bones". That exit's mist leads

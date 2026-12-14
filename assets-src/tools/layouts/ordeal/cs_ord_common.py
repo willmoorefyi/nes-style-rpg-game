@@ -1,4 +1,4 @@
-"""Pass CS-5 (docs/CLASSIC_SITES_PLAN.md 7.1 ORDEAL, 9.6; the self-approved design sheets ~/temp/ff-game/cs5/design/):
+"""Pass CS-5 (docs/CLASSIC_SITES_PLAN.md 7.1 ORDEAL, 9.6; the self-approved design sheets docs/sites/design/):
 what the ORDEAL region's three Classic sites share: their band (B5: airship country, S17 on), their fight tables
 (winged things, from the band pools, D-CS8), the CS-5 art pack's cells (`gen/approved/town/cs5_sites`,
 `cs5_<piece>_<r>_<c>`) and the helpers the floors share: a two-state swap (`swap`, as CS-4's), the ASCII plan of a

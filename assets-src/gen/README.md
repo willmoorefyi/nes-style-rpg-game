@@ -5,8 +5,10 @@ Two backends share the same poses, pixelize step, cache and review output:
 
 - `--backend gemini` (Google, default model `gemini-3.1-flash-lite-image`, needs `GEMINI_API_KEY` in the
   git-ignored `.env` and billing enabled on the Google project; the free tier has no quota for image models).
-  Each request sends the pose-guide sheet, a crop of the style reference (`refs/style_reference.jpg`,
-  git-ignored), and prose instructions with a description of every cell.
+  Each request sends the pose-guide sheet and prose instructions with a description of every cell. A hero or NPC
+  sheet request also sent a crop of a style reference image; that image is no longer kept (closeout, 2026-12-13),
+  so `generate.py` refuses to send such a request, and still re-plans the approved ones (their cache keys take the
+  crop by its recorded digest, `generate.STYLE_REF_PNG_SHA256`) and re-cuts them from the tracked cache renders.
 - `--backend bedrock` (Stability Control Structure on Amazon Bedrock, us-west-2, `bedrock` AWS profile).
 
 Every paid request goes through a budget guard (see `docs/ART_2X_PLAN.md`, hard rule 1):
@@ -55,6 +57,12 @@ sheets can be re-cut offline and the self-test can prove each approved request s
 sheet with `python3 -I assets-src/gen/approve.py <id> <battle|field> [--flip left] [--flip-frames left:0]`.
 `approved/knight/field_down.png` stays because the knight's approved field request used it as an identity input.
 
+**Where the untracked output goes.** Review pages, generated job packs and fetched renders are written under the work
+folder `$TF_WIP_DIR` (default `~/personal/terminal-fantasy-wip`) through `gen/wip.py`: `review/<pipeline>/...`,
+`packs/<pipeline>/...`, `renders/<pipeline>/...`; a tool's `--out DIR` overrides it. Nothing there is a source of
+truth. The art-job tool and the pack builders are in the tools repo `~/personal/terminal-fantasy-tools` (AGENTS.md
+"Where things live").
+
 ## Pipeline
 
 1. **Spec** (`spec.py`) holds everything shared by all characters: the style prompt, negatives, grid sizes and the
@@ -91,8 +99,8 @@ non-binary alpha. A figure-mirrored keyframe (ready / attack / cast) keeps its y
 draw with n / f exchanged in the z order; a head mirror's pixels are labelled `head` in the segmentation. Selftest
 `selftest_facing.py`; test `tests/rendering/heroFacing.test.ts`.
 
-Gemini requests send: the pose guide, a crop of `refs/style_reference.jpg`, and (optionally) `identity_ref` from
-`characters.yaml` upscaled 8x. Backgrounds are requested as solid magenta and keyed by colour; older white
+Gemini hero and NPC requests sent: the pose guide, a crop of the style reference image (no longer kept, see the
+top of this file), and (optionally) `identity_ref` from `characters.yaml` upscaled 8x. Backgrounds are requested as solid magenta and keyed by colour; older white
 renders fall back to a border flood fill.
 
 **Monster cutter (`monster.cut`, `split_cells`).** A 3-pose monster raw is split at the figure gaps, not at fixed
@@ -130,7 +138,7 @@ stand-in hero's 3 x 3 field sheet labelled, the boy's walk sheet for the foot al
 class, add an entry for it and its partner to `class_field_packs.yaml` (keys in its header; `tier` base / enhanced,
 `partner` naming back, `battle_sheet`, `row`, `cell`, `body_box` for an oversize sheet, `poses`, `weapon_view`,
 `stand_in`, `look`, `carry`) and run `python3 -I assets-src/gen/class_field_pack.py <id> <partner>` (or `--all`;
-`--check` validates only; default out `~/temp/ff-game/class_field_packs`). The prompt template is
+`--check` validates only; default out `$TF_WIP_DIR/packs/class_field_packs`). The prompt template is
 `class_field_pack_prompt.txt`. The user's render is imported by `field_user.py` (a `field_user.yaml` recipe, `cut`,
 `approve`); then the class's TEMPORARY stand-in line in `field_alias.yaml` (branch class-barbarian) is deleted.
 Selftest: `selftest_class_field_pack.py`.

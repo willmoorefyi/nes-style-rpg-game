@@ -1,5 +1,5 @@
 """The CS-2 art pack's offline cutter (docs/CLASSIC_SITES_PLAN.md 9.3, pack `cs2`; brief
-`~/temp/ff-game/cs2_art_pack/README.md`, the user's ChatGPT renders).
+`cs2_art_pack/README.md` of the old scratch folder, the user's ChatGPT renders).
 
   python3 -I assets-src/gen/cs2_art_cut.py            # build gen/approved/town/cs2_sites.{png,json}
   python3 -I assets-src/gen/cs2_art_cut.py --check    # rebuild in memory; exit 1 unless the committed sheet matches

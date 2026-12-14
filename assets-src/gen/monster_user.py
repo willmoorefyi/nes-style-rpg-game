@@ -6,7 +6,7 @@ placed with its foot anchor (the mean x of its bottom 6 opaque rows) at the idle
 the cell widened by the cutter's rule, and one house palette for all four (PX.sheet_palette with the detail mask,
 applied by PX.pixelize_native: 15-bit, the darkest entry PX.OUTLINE, <= 16 colours). Recipes: gen/monster_user.yaml.
 
-  python3 -I assets-src/gen/monster_user.py cut <id> [--out DIR]  # measures, review pages (~/temp/ff-game/ef/user/<id>)
+  python3 -I assets-src/gen/monster_user.py cut <id> [--out DIR]  # measures, review pages: $TF_WIP_DIR/review/ef/user/<id>
   python3 -I assets-src/gen/monster_user.py approve <id>          # approved/<id>/monster_<size>.*, kneel.*
   python3 -I assets-src/gen/monster_user.py check <id>            # the approved files re-import byte for byte
 """

@@ -4,7 +4,7 @@ assets-src/maps/fir-sand-keel-2.yaml.
   python3 -I assets-src/tools/layouts/fire/keel_2.py && python3 -I assets-src/tools/build_map.py fir-sand-keel-2
 
 The ladder from the forecastle comes down at the west end of the gangway, the ship's long passage. Four holds open off
-it, two each side, worked in pairs by valves B and C (design sheet ~/temp/ff-game/cs4/design/site_12.md 4):
+it, two each side, worked in pairs by valves B and C (design sheet docs/sites/design/site_12.md 4):
 - B: the north-fore hold (unset choked; set clear: its nook and chest) against the south-fore hold (unset clear: the
   bilge crawl east to the south-aft hold, and a chest in it);
 - C: the north-aft hold (unset clear: its nook and chest) against the south-aft hold (unset choked; set clear). The

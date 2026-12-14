@@ -3,7 +3,7 @@ assets-src/maps/wnd-windworks-1.yaml, wnd-windworks-2.yaml.
 
   python3 -I assets-src/tools/layouts/wind/windworks_lower.py && python3 -I assets-src/tools/build_map.py wnd-windworks-1
 
-Design sheet ~/temp/ff-game/cs7/design/site_23.md 4. Floor 1, the landing deck: the gangway from the airship's
+Design sheet docs/sites/design/site_23.md 4. Floor 1, the landing deck: the gangway from the airship's
 landing -> the main deck over the sky (turbine one; the rigger's table) -> still, the west bridge spans to the cargo
 landing (a chest); turning, the north bridge to the lift landing (a chest, the stair up); the east gantry's landing
 (a chest) is fixed. Floor 2, the gear hall: the lift landing -> the hall of gear walls and golem cradles (two chests;

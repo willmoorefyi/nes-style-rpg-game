@@ -5,8 +5,8 @@
 Its sections run in a process pool (`selftest_par.py`: default min(6, cores - 2) workers, `--jobs 1` the serial
 reference; the output in the table's order; exit 1 on any FAIL); `--anim` runs only the monster-animation sections.
 
-Covers docs/ART_2X_PLAN.md Phase 1 item 12: guide geometry, crop-bleed, magenta key, budget guard + ledger,
-and the size-reference crop.
+Covers docs/ART_2X_PLAN.md Phase 1 item 12: guide geometry, crop-bleed, magenta key, budget guard + ledger.
+(Its size-reference crop check went at the closeout, with the untracked gen/refs folder it read.)
 """
 from __future__ import annotations
 
@@ -244,12 +244,11 @@ def test_field_atlas() -> None:
 
 def test_style_lock() -> None:
     """Phase 5: the knight's approved requests still reproduce their cache keys (no prompt/guide drift), the knight
-    is locked, rollout characters carry the house-style reference, and NPCs are field-only. Offline: keys only."""
+    is locked, rollout characters carry the house-style reference, and NPCs are field-only. Offline: keys only.
+    Closeout: the section no longer needs (or skips without) the style reference image of gen/refs: generate.py
+    keys a hero / NPC request by the recorded digest of that image's crop, so every approved key still re-plans."""
     import json
     print("style lock")
-    if not GEN.STYLE_REF.exists():
-        print("  skip (style reference image not present)")
-        return
     knight = GEN.load_character("knight")
     check(bool(knight.get("locked")), "knight is locked in characters.yaml")
     from gen import selftest_roster as SRo_
@@ -338,14 +337,69 @@ def test_style_lock() -> None:
           "a locked character refuses uncached requests even with --retry")
     warrior = GEN.load_character("warrior")
     req = GEN.plan_request(warrior, GEN.SHEETS["battle"], 1234, "gemini", None)
-    check("HOUSE STYLE" in req.prompt and len(req.inputs) == 3, "rollout battle request = guide + style + knight battle sheet")
+    # closeout: the style crop is no longer an input image (it enters the key by its digest), so 3 inputs became 2
+    check("HOUSE STYLE" in req.prompt and len(req.inputs) == 2,
+          "rollout battle request = guide + knight battle sheet (+ the style crop's digest in its key)")
+    # closeout review: `run` refuses only a request that would be sent. A changed seed gives a key with no cache file
+    # (checked here, so the refusal is the uncached case's); a cached request must return its render instead (below)
+    miss = GEN.plan_request(warrior, GEN.SHEETS["battle"], 987654321, "gemini", None)
+    # closeout review 2: any SystemExit would pass for the wrong reason (gemini.client's "GEMINI_API_KEY is not set"
+    # on a machine without a key), so the exit text must be this request's refusal; and for these two checks the
+    # Gemini entry points raise, so a regression that sent the request on could not make a paid call
+    from gen import gemini as GM
+    reached: list[str] = []
+
+    def no_network(*_args, **_kwargs):
+        reached.append("gemini")
+        raise RuntimeError("selftest: an uncached hero sheet request reached the Gemini client")
+
+    def outcome(fn) -> str:
+        """How fn() ended, for a check's condition and its message: 'exit: <text>', '<Error>: <text>' or 'returned'."""
+        try:
+            fn()
+        except SystemExit as err:
+            return f"exit: {err}"
+        except Exception as err:  # noqa: BLE001  (reported in the check's message, never dropped)
+            return f"{type(err).__name__}: {err}"
+        return "returned"
+    want_exit = "exit: refused: warrior battle: a Gemini hero / NPC sheet request sends the house style reference image"
+    saved = GM.generate, GM.client
+    GM.generate = GM.client = no_network
+    try:
+        how = outcome(miss.run)
+        check(miss.key != req.key and not miss.cached and not miss.sendable and how.startswith(want_exit)
+              and not reached,
+              "a Gemini hero sheet request is refused when it would be sent (uncached: no style reference image), by "
+              f"its own refusal and before the Gemini client ('{how[:72]}'; client calls {len(reached)})")
+        with tempfile.TemporaryDirectory() as tmp:
+            led, real = Path(tmp) / "ledger.jsonl", GEN.LEDGER.read_bytes()
+            how = outcome(lambda: GEN.execute(miss, led))
+            rows, same = GEN.read_ledger(led), GEN.LEDGER.read_bytes() == real
+            check(how.startswith(want_exit) and not reached and not led.exists() and rows == [] and same,
+                  "executing that uncached request is refused before any ledger write: no 'attempt' or 'result' row "
+                  f"({len(rows)} rows in the temp ledger, the real ledger byte-unchanged: {same}; '{how[:72]}')")
+    finally:
+        GM.generate, GM.client = saved
+    import hashlib
+    bm = json.loads((HERE / "approved" / "black_mage" / "battle.json").read_text())
+    hit = GEN.plan_request(GEN.load_character("black_mage"), GEN.SHEETS["battle"], bm["seed"], "gemini", bm["model"])
+    with tempfile.TemporaryDirectory() as tmp:
+        led, real = Path(tmp) / "ledger.jsonl", GEN.LEDGER.read_bytes()
+        got = GEN.execute(hit, led) if hit.cached else None          # an uncached request is never executed here
+        want = Image.open(GEN.CACHE / f"{bm['cache_key']}.png").convert("RGBA")
+        sha = [hashlib.sha256(im.tobytes()).hexdigest() if im is not None else None for im in (got, want)]
+        check(hit.key == bm["cache_key"] and got is not None and got.mode == "RGBA" and got.size == want.size
+              and sha[0] == sha[1] and not led.exists() and GEN.LEDGER.read_bytes() == real,
+              f"a cached Gemini hero sheet request still executes offline: black_mage battle returns cache/{hit.key}"
+              f".png ({want.size[0]}x{want.size[1]} RGBA, pixels sha256 {sha[1][:12]}) and appends no ledger row")
     if not (HERE.parent.parent / warrior["identity_ref"][0]).exists():
         check(refused(lambda: GEN.plan_request(warrior, GEN.SHEETS["field"], 1234, "gemini", None)),
               "rollout field request is refused until that character's battle sheet is approved")
     guard = GEN.load_character("guard")
     check(refused(lambda: GEN.plan_request(guard, GEN.SHEETS["battle"], 1234, "gemini", None)), "NPCs have no battle sheet")
     req = GEN.plan_request(guard, GEN.SHEETS["field"], 1234, "gemini", None)
-    check(len(req.inputs) == 3 and "HOUSE STYLE" in req.prompt, "NPC field request = guide + style + knight field sheet")
+    check(len(req.inputs) == 2 and "HOUSE STYLE" in req.prompt,
+          "NPC field request = guide + knight field sheet (+ the style crop's digest in its key)")
     ids = [c["id"] for c in __import__("yaml").safe_load((HERE / "characters.yaml").read_text())]
     check(len(ids) == len(set(ids)), "character ids are unique")
 
@@ -394,18 +448,6 @@ def test_monsters() -> None:
     print("monster cutter (gap split for future cuts, flat-edge check)")
     from gen import selftest_cut as SC
     SC.run_cut(check)
-
-
-def test_size_ref() -> None:
-    print("size reference")
-    if not GEN.SIZE_REF.exists():
-        check(False, f"{GEN.SIZE_REF} missing")
-        return
-    a = np.asarray(Image.open(GEN.SIZE_REF).convert("RGB")).astype(int)
-    red = (a[..., 0] > 150) & (a[..., 1] < 70) & (a[..., 2] < 70)
-    ys, xs = np.where(red)
-    check(red.sum() > 150 and xs.min() > 5 and xs.max() < a.shape[1] - 5 and ys.min() > 5,
-          f"warrior (red armour, {red.sum()} px) is inside the crop")
 
 
 def test_kits() -> None:
@@ -485,7 +527,7 @@ def sections(anim_only: bool = False) -> list[tuple[str, object]]:
     top = [("geometry", test_geometry), ("field3_geometry", test_field3_geometry),
            ("crop_bleed_and_keys", test_crop_bleed_and_keys), ("face_details", test_face_details),
            ("budget_guard", test_budget_guard), ("field_atlas", test_field_atlas), ("style_lock", test_style_lock),
-           ("monsters", test_monsters), ("size_ref", test_size_ref), ("kits", test_kits),
+           ("monsters", test_monsters), ("kits", test_kits),
            ("approve_keeps_hand_fixes", test_approve_keeps_hand_fixes)]
     anim = [(key, (lambda title=title, calls=calls: (print(title), run_row(calls, check))))
             for key, title, calls in ANIM_SECTIONS]

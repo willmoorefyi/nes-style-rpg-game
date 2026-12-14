@@ -10,7 +10,7 @@ A tall sheet takes the size-scaled tolerances of its 200-row cell (the per-pose 
 visible: every continuity step and silhouette check of the rigged sheet, as monster_check.check_sprite runs them,
 recomputed at the large tier (cell_h 128); the steps and frames that pass at the cell but not at 128 are listed.
 
-  python3 -I assets-src/gen/monster_user_frame.py tiers <id>     # ~/temp/ff-game/ef/user/<id>/tier_report.json
+  python3 -I assets-src/gen/monster_user_frame.py tiers <id>     # $TF_WIP_DIR/review/ef/user/<id>/tier_report.json
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ if str(Path(__file__).resolve().parent.parent) not in sys.path:
 import numpy as np
 
 from gen import spec as S
+from gen.wip import wip_dir
 
 LARGE = S.MONSTER_BANDS["large"]
 TALL = S.MonsterBand("tall", 200, (96, 184), 192)
@@ -135,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("id")
     a = ap.parse_args(argv)
     rep = tier_report(a.id)
-    out = Path.home() / "temp" / "ff-game" / "ef" / "user" / a.id / "tier_report.json"
+    out = wip_dir("review", "ef", "user", a.id, "tier_report.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rep, indent=2) + "\n")
     print(f"{a.id}: cell {rep['cell_h']}, {len(rep['steps'])} steps, {len(rep['silhouette'])} silhouette frames; "

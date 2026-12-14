@@ -3,7 +3,7 @@ assets-src/maps/wnd-nocturne-1f.yaml, -2f.yaml, -3f.yaml.
 
   python3 -I assets-src/tools/layouts/wind/nocturne_lower.py && python3 -I assets-src/tools/build_map.py wnd-nocturne-1f
 
-Design sheet ~/temp/ff-game/cs7/design/site_25.md 4. 1F, the great hall: the gate from the isle -> the hall under the
+Design sheet docs/sites/design/site_25.md 4. 1F, the great hall: the gate from the isle -> the hall under the
 fallen chandelier (two chests) -> the guard room (a chest) -> the stair up. 2F, the first mirror hall: both mirrors
 turned to their windows open the moon door (`CS25_MOON_A`) to the stair up (three chests). 3F, the portrait gallery:
 the stair foot -> the gallery of portraits and the pipe organ (three chests) -> the stair up.

@@ -3,7 +3,7 @@ assets-src/maps/wat-hrimfell-1.yaml, wat-hrimfell-3.yaml, wat-hrimfell-barrow.ya
 
   python3 -I assets-src/tools/layouts/water/hrimfell_hold.py && python3 -I assets-src/tools/build_map.py wat-hrimfell-1
 
-Design sheet ~/temp/ff-game/cs6/design/site_26.md 5. Hrimfell 1, the gate yard: the giants' gate -> the yard under the
+Design sheet docs/sites/design/site_26.md 5. Hrimfell 1, the gate yard: the giants' gate -> the yard under the
 crag (a chest, the summoner's floor) -> the guardhouse (a chest) and the gate hall -> the stair up. Hrimfell 3, the
 jarl's hall: the stair foot -> the long hall of the feast (the throne, the long tables, a chest) -> the barrow stair
 behind the throne. The barrow: the stair foot -> the bier, where Jarl Hrimgar rises with two winter wolves (the boss

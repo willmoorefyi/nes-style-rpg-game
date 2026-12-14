@@ -6,7 +6,7 @@ assets-src/maps/ert-millrace-b1.yaml.
 The burst culvert on the hogback's west foot (the world door `ert_millrace`, open with CANAL_OPEN) leads up the old
 race's mouth to the gatehouse and the west ledge of Lock A. Chamber A is drained (the blast emptied the race): walk its
 bed and the bed's culvert to the eel store. Turn the capstan to FLOOD and the pontoon floats up to the east ledge: the
-lock-keeper's cabin and the stair down (design sheet ~/temp/ff-game/cs3/design/site_28.md 4).
+lock-keeper's cabin and the stair down (design sheet docs/sites/design/site_28.md 4).
 """
 from __future__ import annotations
 

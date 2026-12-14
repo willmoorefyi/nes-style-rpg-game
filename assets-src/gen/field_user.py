@@ -7,7 +7,7 @@ frames keep their lift), the steps aligned on the stand's upper body, and one ho
 (monster_user.quantize: PX.sheet_palette + PX.pixelize_native, 15-bit, <= 16 colours, the darkest PX.OUTLINE, the
 selective outline only where the art has none). Recipes: gen/field_user.yaml; the renders: gen/user_art/<id>/.
 
-  python3 -I assets-src/gen/field_user.py cut <id> [--out DIR]   # measures + review page (~/temp/ff-game/playtest/art/user/<id>)
+  python3 -I assets-src/gen/field_user.py cut <id> [--out DIR]   # measures + review page ($TF_WIP_DIR/review/field_user/<id>)
   python3 -I assets-src/gen/field_user.py approve <id>           # approved/<id>/field.{png,json}
   python3 -I assets-src/gen/field_user.py check [<id> ...|--all] # the approved sheets re-import byte for byte
 """

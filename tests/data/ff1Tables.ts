@@ -1,6 +1,6 @@
 /**
  * Pass EQ (docs/EQUIP_FF1_PLAN.md Appendix A, 5, 4.2): the literal tables the EQ tests pin. Generated once from the
- * plan's spec (FF1 NES stats and jobs from ~/temp/ff-game/shops/ff1_equipment_reference.yaml); edit by hand from here on.
+ * plan's spec (FF1 NES stats and jobs from docs/ff1-facts/ff1_equipment_reference.yaml); edit by hand from here on.
  */
 
 /** Every gear item: FF1 NES stats (or the plan 3.3 retune), the shop price, FF1 jobs, FF1 effects. */

@@ -2,7 +2,7 @@
 
   python3 -I assets-src/tools/layouts/ordeal/hermit_hut.py && python3 -I assets-src/tools/build_map.py ord-hermit-hut
 
-The hut on the Cardia hermit's islet (design sheet ~/temp/ff-game/cs5/design/site_18.md; the user's ruling 2026-12-09,
+The hut on the Cardia hermit's islet (design sheet docs/sites/design/site_18.md; the user's ruling 2026-12-09,
 CS-L73: the hut, and only the hut, gets a door, overriding Cardia's R1): one room of driftwood and whale rib, quiet (no
 fights), its hermit Oddo at home. Oddo was a ninja of the Shadow Glen once; his shrine keeps the clan's scroll.
 Playtest fix 4 (CS-L182; the user's round 4: "what is the point of the hermit's hut?"): a hatch in his floor opens on

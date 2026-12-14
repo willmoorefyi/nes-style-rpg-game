@@ -1,5 +1,5 @@
 """The FIRE region's Classic site doors on the world map (docs/CLASSIC_SITES_PLAN.md 7.1 FIRE, 7.2; pass CS-4; the
-self-approved design sheets ~/temp/ff-game/cs4/design/site_12.md .. site_15.md, under the user's 2026-12-09 ruling).
+self-approved design sheets docs/sites/design/site_12.md .. site_15.md, under the user's 2026-12-09 ruling).
 World cells throughout, pinned by hand on the composed ground as Elfland's and the EARTH region's are
 (`elf/world_sites_cs.py`, CS-L38; `earth/world_sites_cs.py`, CS-L56): no ground is written in any mask (rule 7.2-4),
 so `walls`, `barriers` and `ranges` print the same cuts. `world.py` adds the entrances and transitions after the

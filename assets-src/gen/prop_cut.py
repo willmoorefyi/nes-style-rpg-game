@@ -74,8 +74,8 @@ def objects(raw, tol=30, rim=4, min_frac=0.004, join=3, split=0, pocket=6):
 def _cached(key: str) -> Image.Image:
     path = B.CACHE / f"{key}.png"
     if not path.is_file():
-        raise SystemExit(f"prop_cut: cache miss {key} (copy it from the main checkout's assets-src/gen/cache; this "
-                         "tool never calls Bedrock)")
+        raise SystemExit(f"prop_cut: cache miss {key} (live renders are tracked; a superseded one is parked in "
+                         "$TF_WIP_DIR/archive/render-cache-unused; this tool never calls Bedrock)")
     return Image.open(path)
 
 

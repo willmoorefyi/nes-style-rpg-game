@@ -49,10 +49,12 @@ CACHE = HERE / "cache"
 LEDGER = CACHE / "ledger.jsonl"
 BUDGET = HERE / "budget.json"
 APPROVED = HERE / "approved"
-REFS = HERE / "refs"
-STYLE_REF = REFS / "style_reference.jpg"
-STYLE_REF_CROP = (300, 270, 2800, 1100)
-SIZE_REF = REFS / "pr_warrior_1080p.png"
+# Closeout (2026-12-13): the two third-party reference images of the untracked `gen/refs` folder are no longer kept.
+# The Gemini hero / NPC sheets sent a crop of the style reference (style_reference.jpg, box (300, 270, 2800, 1100)) as
+# their second image. A Gemini cache key hashes each input image by the sha256 of its PNG bytes (gemini.cache_key),
+# so that crop's digest alone still reproduces every approved hero / NPC key: an approved sheet re-plans and re-cuts
+# from its tracked cache render offline, and a request that would have to be sent is refused in words (`style_gone`).
+STYLE_REF_PNG_SHA256 = "aba8dbc85ba89cfc3f3dcdee9e799e9deaa9a56a71a6ac4aa01d698b6b97ef2d"
 IDENTITY_UPSCALE = 8
 
 CELL_NAMES = {(3, 2): ["top-left", "top-middle", "top-right", "bottom-left", "bottom-middle", "bottom-right"],
@@ -260,8 +262,26 @@ def allowed_sheets(char: dict) -> list[str]:
     return char.get("sheets") or [n for n in SHEETS if not n.startswith("monster_")]
 
 
-def style_image() -> Image.Image:
-    return Image.open(STYLE_REF).convert("RGB").crop(STYLE_REF_CROP)
+def style_gone(char: dict, sheet: Sheet) -> Image.Image:
+    """What an uncached Gemini hero / NPC sheet request does since the closeout (`cached_or_refused`): the style
+    reference image it would send is gone, so the request is refused with the reason instead of failing on a missing
+    file. Monster, boss and kit sheets never sent that image and are not affected."""
+    raise SystemExit(f"refused: {char['id']} {sheet.name}: a Gemini hero / NPC sheet request sends the house style "
+                     "reference image, which is no longer kept (assets-src/gen/refs was removed at the closeout, "
+                     "and the owner's standing rule bars new Gemini art). The approved sheets still re-cut from "
+                     "their cached renders; a new hero or NPC sheet is a user render (hero_user.py, field_user.py)")
+
+
+def cached_or_refused(char: dict, sheet: Sheet, key: str) -> Image.Image:
+    """The `run` of a Gemini hero / NPC sheet request since the closeout: a cached request (every approved sheet)
+    returns its tracked render, so `generate.py <hero>` still re-cuts it; one that would be sent is refused."""
+    from gen import gemini as GM
+    # The cached-versus-uncached split: a hit is answered exactly as gemini.generate answered it (the same lookup
+    # and RGBA conversion, the usage counts cleared first, no ledger row), and it never needed the style image. Only
+    # a miss would have to send that image, so only a miss is refused.
+    GM.LAST_USAGE.clear()
+    hit = GM.cached_image(key)
+    return hit if hit is not None else style_gone(char, sheet)
 
 
 # ───────────────────────────── requests & budget guard ─────────────────────────────
@@ -278,6 +298,11 @@ class Request:
     prompt: str
     inputs: list[Image.Image]
     run: Callable[[], Image.Image]
+    # closeout review: False for a request that can never be sent, a Gemini hero / NPC sheet request (its style
+    # reference image is gone, so `run` returns the cached render or refuses: `cached_or_refused`). `execute` runs
+    # such a request without an 'attempt' row, so its refusal leaves the ledger and the pass caps as they were.
+    # Every other request (monster, boss, kit, Bedrock) keeps the default and is ledgered before it is sent.
+    sendable: bool = True
 
     @property
     def cached(self) -> bool:
@@ -347,12 +372,16 @@ def plan_request(char: dict, sheet: Sheet, seed: int, backend: str, model: str |
         if sheet.name.startswith("field_"):
             idents = idents[:1]           # single-direction sheets keep their original (approved) inputs
         house = house_images(char, sheet)
-        images = [guide, style_image()] + house + idents
+        # closeout: the style crop enters the key by its recorded digest (STYLE_REF_PNG_SHA256, above), in the place
+        # the image had (second, after the guide); `inputs` holds the images that are left, and `run` returns the
+        # cached render or, for a request that would have to be sent, refuses (`cached_or_refused`)
+        images = [guide] + house + idents
         prompt = gemini_prompt(char, sheet, bool(idents), bool(house))
         mid = model or GM.DEFAULT_MODEL
-        key = GM.cache_key(prompt, images, aspect_ratio=sheet.geom.aspect, seed=seed, model=mid)
-        run = lambda: GM.generate(prompt, images, aspect_ratio=sheet.geom.aspect, seed=seed, model=mid)  # noqa: E731
-        return Request(char["id"], sheet, seed, backend, mid, guide, key, prompt, images, run)
+        key = GM.cache_key(prompt, [guide, bytes.fromhex(STYLE_REF_PNG_SHA256)] + house + idents,
+                           aspect_ratio=sheet.geom.aspect, seed=seed, model=mid)
+        run = lambda: cached_or_refused(char, sheet, key)  # noqa: E731
+        return Request(char["id"], sheet, seed, backend, mid, guide, key, prompt, images, run, sendable=False)
     from gen import bedrock as B
     gear = char.get("battle_gear" if sheet.name == "battle" else "field_gear", "")
     prompt = f"{char['prompt'].strip()}, {gear}, " + S.STYLE.format(kind=sheet.kind, n=len(sheet.order), layout=sheet.layout_text)
@@ -490,7 +519,9 @@ def check_budget(requests: list[Request], *, paid: bool, max_paid: int, retry: b
 
 
 def execute(req: Request, ledger_path: Path = LEDGER) -> Image.Image:
-    if req.cached:
+    # a request that cannot be sent (`Request.sendable`) is refused by its `run` here, before any ledger write: an
+    # 'attempt' row is for a call that may cost money, and a refusal never does
+    if req.cached or not req.sendable:
         return req.run()
     ledger_append({"event": "attempt", "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "backend": req.backend,
                    "model": req.model, "character": req.character, "sheet": req.sheet.name, "seed": req.seed,
@@ -705,8 +736,8 @@ def frame_stats(frame: Image.Image) -> dict:
 
 
 def review(char_id: str, seed: int, results: dict, outdir: Path, label: str) -> Path:
-    """Per sheet: raw render | frames at in-game 2x | frames at 4x zoom | Pixel Remaster size reference at 1:1."""
-    size_ref = Image.open(SIZE_REF).convert("RGBA") if SIZE_REF.exists() else None
+    """Per sheet: raw render | frames at in-game 2x | frames at 4x zoom. (Closeout: the fourth panel, a Pixel Remaster
+    size reference at 1:1 read from the untracked gen/refs, is gone with that folder.)"""
     panels = []
     for name, (raw, frames) in results.items():
         geom = SHEETS[name].geom
@@ -715,8 +746,6 @@ def review(char_id: str, seed: int, results: dict, outdir: Path, label: str) -> 
         zoom = nat.resize((nat.width * 4, nat.height * 4), Image.Resampling.NEAREST)
         raw_small = raw.convert("RGB").resize((zoom.width, zoom.height), Image.Resampling.LANCZOS)
         parts = [("raw", raw_small), ("in-game 2x", in_game), ("4x zoom", zoom)]
-        if size_ref is not None:
-            parts.append(("Pixel Remaster @1080p (size ref)", size_ref))
         w = sum(p.width for _, p in parts) + 16 * len(parts)
         h = max(p.height for _, p in parts) + 48
         panel = Image.new("RGBA", (w, h), (72, 110, 80, 255))

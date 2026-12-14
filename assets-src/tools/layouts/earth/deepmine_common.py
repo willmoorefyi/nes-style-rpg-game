@@ -1,5 +1,5 @@
 """The Duergar Deepmine (cs09): the rails and the blasting its four floors share (design sheet
-~/temp/ff-game/cs3/design/site_09.md 5; M5 rails, M2 levers with `requiredFlag`).
+docs/sites/design/site_09.md 5; M5 rails, M2 levers with `requiredFlag`).
 
 A rail line is drawn cell by cell along its path from the pack's pieces: straights, the four curves, trestles where
 the line crosses a chasm or the clay sink (rail-only cells: void ground, blocked to walking), a parked cart on its

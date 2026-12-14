@@ -2,7 +2,7 @@
 
   python3 -I assets-src/tools/layouts/water/lagoon.py && python3 -I assets-src/tools/build_map.py wat-lagoon
 
-The step-count tide (M11, design sheet ~/temp/ff-game/cs6/design/site_21.md 3): the lagoon breathes with the sea,
+The step-count tide (M11, design sheet docs/sites/design/site_21.md 3): the lagoon breathes with the sea,
 low for 12 steps, high for 12 (`tide: {period: 12, highFlag: CS21_HIGH}`; the counter starts low on every arrival).
 At low tide the reef fords show and can be walked; at high tide they are under water (`CS21_HIGH`'s patch). Every ford
 is two cells long and has land at both ends, and every islet is at least two cells, so a party caught by the tide

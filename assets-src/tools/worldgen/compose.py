@@ -3,8 +3,8 @@
 one seed. Returns the char grid (`ground`, 256x256 legend chars) and the meta the checks, the metrics and the source
 writer read. Deterministic (2.5): seeded numpy only, row-major loops, no set iteration.
 
-NW-0's pilot pipeline (`~/temp/ff-game/worldplan/nw0/scripts/compose.py`), split into the stage modules; at preset B
-and seed 1987 it reproduces the pilot's world cell for cell (`selftest.py`'s reproduction case).
+NW-0's pilot pipeline (`terminal-fantasy-tools/deprecated/worldplan/nw0/scripts/compose.py`), split into the stage
+modules; at preset B and seed 1987 it reproduces the pilot's world cell for cell (`selftest.py`'s reproduction case).
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 /**
  * Roster pass R (docs/ROSTER_PLAN.md 7.2, FW-D): the enemy fields that come from the bestiary spec
- * (~/temp/ffgame-assets/Final_Fantasy_I_Complete_Bestiary.md). `EnemyData` (types/index.ts) carries them.
+ * ($TF_WIP_DIR/archive/ffgame-assets/Final_Fantasy_I_Complete_Bestiary.md). `EnemyData` (types/index.ts) carries them.
  */
 
 /**

@@ -29,10 +29,11 @@ from gen import bedrock as B
 from gen import monster as M
 from gen import spec as S
 from gen.monster_br2_key import FEET, KEY, SIDE, figure, key_bg, warp  # noqa: F401 (keying and the pose warp)
+from gen.wip import wip_dir
 
 HERE = Path(__file__).resolve().parent
 SPEC = HERE / "monster_br2.yaml"
-REVIEW = Path.home() / "temp" / "ff-game" / "ef" / "bedrock2"
+REVIEW = wip_dir("review", "ef", "bedrock2")                 # $TF_WIP_DIR/review/ef/bedrock2 (gen/wip.py)
 POSES = ("idle", "attack", "hurt", "kneel")
 PURPOSE, PASS = "ef2_pose", "EF2"
 TOP_MARGIN = 6
@@ -201,7 +202,7 @@ def use_pass(name: str) -> None:
     """EF3 (user 2026-11-24): the humanoids again, larger and stockier; own yaml, review folder, purpose, pass."""
     global SPEC, REVIEW, PURPOSE, PASS
     y, r, PURPOSE = PASSES[name]
-    SPEC, REVIEW, PASS = HERE / y, Path.home() / "temp" / "ff-game" / "ef" / r, name
+    SPEC, REVIEW, PASS = HERE / y, wip_dir("review", "ef", r), name
 
 
 def main(argv: list[str] | None = None) -> int:

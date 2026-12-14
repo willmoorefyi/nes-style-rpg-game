@@ -27,7 +27,7 @@ Status: plan (2026-11-27). Branch `equip-ff1` from `mainline` 9b07bab7.
   5. Equipment effects work: weapon elements and slayer bonuses (FF1), armour resistances, and item-use spells in
      battle.
 
-**Inputs** (read-only research in `~/temp/ff-game/shops/`): `ff1_shop_report.md`, `ff1_shops_reference.yaml`,
+**Inputs** (read-only research, in `docs/ff1-facts/` since the closeout; `game_equipment.yaml` was not copied): `ff1_shop_report.md`, `ff1_shops_reference.yaml`,
 `ff1_equipment_stats_report.md`, `ff1_equipment_reference.yaml` (80 FF1 items: stats, jobs, specials, finds) and
 `game_equipment.yaml`. Where the sources conflict, this plan uses `ff1_equipment_reference.yaml`'s value (the
 majority value) and notes the conflict.

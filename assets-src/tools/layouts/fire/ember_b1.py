@@ -3,7 +3,7 @@ assets-src/maps/fir-ember-shrine-b1.yaml.
 
   python3 -I assets-src/tools/layouts/fire/ember_b1.py && python3 -I assets-src/tools/build_map.py fir-ember-shrine-b1
 
-The lava sluices (M2 toggles, M6 patches; design sheet ~/temp/ff-game/cs4/design/site_14.md 3, 4, with CS-L66's
+The lava sluices (M2 toggles, M6 patches; design sheet docs/sites/design/site_14.md 3, 4, with CS-L66's
 mirrored plan): a wheel sends the side vent's lava down one of two channels, and the other cools to a black crust that
 can be walked. Sluice A, in the entrance hall, swaps the west channel (unset running) and the east channel (unset
 crust): unset the east wing, the keepers' cells and their two chests; set the west wing. In the west wing sluice B

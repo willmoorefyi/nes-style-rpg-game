@@ -3,7 +3,7 @@ assets-src/maps/fir-frost-shrine-b2.yaml.
 
   python3 -I assets-src/tools/layouts/fire/frost_b2.py && python3 -I assets-src/tools/build_map.py fir-frost-shrine-b2
 
-The stair from B1 comes down at the stair foot (design sheet ~/temp/ff-game/cs4/design/site_15.md 4). The cross field
+The stair from B1 comes down at the stair foot (design sheet docs/sites/design/site_15.md 4). The cross field
 above it has two snow islands, a chest on one, and a fence of posts over the snow; its east gap leads to the frozen colonnade, walked; the colonnade's
 north door opens on the altar field, whose posts bring a careful party to the foot of the dais's one gap. The Rime
 Wyrm coils in it: a slide stops in front of it and the party steps up by hand. The altar of winter stands on the

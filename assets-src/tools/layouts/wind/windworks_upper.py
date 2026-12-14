@@ -3,7 +3,7 @@ assets-src/maps/wnd-windworks-3.yaml, wnd-windworks-4.yaml.
 
   python3 -I assets-src/tools/layouts/wind/windworks_upper.py && python3 -I assets-src/tools/build_map.py wnd-windworks-3
 
-Design sheet ~/temp/ff-game/cs7/design/site_23.md 5. Floor 3, the mooring gantries: the stair foot on the south
+Design sheet docs/sites/design/site_23.md 5. Floor 3, the mooring gantries: the stair foot on the south
 gantry (turbine two; the rigger's table) -> still, the east bridge to the winch landing (a chest); turning, the north
 bridge to the mooring mast's landing (the stair up). The west gantry (two chests; the aeronaut's deck) is fixed.
 Floor 4, the flight deck: the stair head -> the open deck under the wind socks, an airship's wreck on it -> the Gear

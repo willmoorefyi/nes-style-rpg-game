@@ -1,5 +1,6 @@
-"""The CS-3 pack's code-made pieces (gen/cs3_art_cut.py; ~/temp/ff-game/cs3_art_pack/RESULTS.md: three tries at the
-curves and two at the riding cart came back unusable, so they are made from approved pieces, deterministically):
+"""The CS-3 pack's code-made pieces (gen/cs3_art_cut.py; $TF_WIP_DIR/archive/job-packs/cs3_art_pack/RESULTS.md: three
+tries at the curves and two at the riding cart came back unusable, so they are made from approved pieces,
+deterministically):
 
 - `rail_curve_se`, `_sw`, `_ne`, `_nw`: the cut `rail_ns` bent round a cell corner. A curve joining two cell edges is
   centred on their shared corner; an output px at radius r and angle t from it samples rail_ns at x = 48 - r (so the

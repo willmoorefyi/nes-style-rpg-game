@@ -3,7 +3,7 @@ assets-src/maps/wnd-nocturne-4f.yaml, -5f.yaml, -6f.yaml.
 
   python3 -I assets-src/tools/layouts/wind/nocturne_upper.py && python3 -I assets-src/tools/build_map.py wnd-nocturne-4f
 
-Design sheet ~/temp/ff-game/cs7/design/site_25.md 5. 4F, the second mirror hall: both mirrors open the moon door
+Design sheet docs/sites/design/site_25.md 5. 4F, the second mirror hall: both mirrors open the moon door
 (`CS25_MOON_B`) to the stair up (three chests). 5F, the chapel: the stair foot -> the nave of coffins and candelabras
 -> the rose altar (two chests; the necromancer's floor) -> the stair up. 6F, the throne: the stair head -> the moon
 hall under its window -> Lord Nocturne on his throne of blood-red stone with two bloodbones (the boss chest).

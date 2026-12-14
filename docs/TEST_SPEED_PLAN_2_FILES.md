@@ -253,7 +253,7 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `quest/wind/wnd_t_gaia.test.ts` | 0.1 | fast | verify | region walk: a stage replays through the verifier (completability) |  |
 | `data/passWAnchors.test.ts` | 0.0 | fast | verify | world-generation geography property |  |
 
-## play (431 files)
+## play (432 files)
 
 | File | s (2 w) | Was | Suite | Why | Call |
 |---|---|---|---|---|---|
@@ -688,3 +688,4 @@ the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `
 | `scenes/mode7/mode7Toggle.test.ts` | 0.0 | fast | play | unit / scene / system test of game code |  |
 | `helpers/yamlParseCache.test.ts` | new | - | play | the yaml parse cache the play tier reads (TS2-1) | |
 | `helpers/pngAlpha.test.ts` | new | - | play | the PNG reader's unfilter and memo (TS2-2) | |
+| `data/wipDir.test.ts` | new | - | play | every output path goes through TF_WIP_DIR; no code names the old scratch folder (closeout) | |

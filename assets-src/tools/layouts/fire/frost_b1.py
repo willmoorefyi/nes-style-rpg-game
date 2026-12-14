@@ -3,7 +3,7 @@ assets-src/maps/fir-frost-shrine-b1.yaml.
 
   python3 -I assets-src/tools/layouts/fire/frost_b1.py && python3 -I assets-src/tools/build_map.py fir-frost-shrine-b1
 
-Sliding ice (M5; design sheet ~/temp/ff-game/cs4/design/site_15.md 3, 4): a step onto glare ice carries the party on
+Sliding ice (M5; design sheet docs/sites/design/site_15.md 3, 4): a step onto glare ice carries the party on
 until a post, a bank, a wall or a stretch of snow stops it. The entry hall's stele and a frozen pilgrim give the rule;
 the first field asks one post to be aimed at; the long hall's posts take three slides to the stair landing's gap in
 its north wall, with a chest on its middle island; the side field, off the entry hall, has a chest on its corner

@@ -193,8 +193,8 @@ RENDERS.update({
 CELLS.update({"onr_netframe": (2, 2)})
 
 # pass TDN: the net of onr_netframe, drawn by gen/town_dress_net.py on the cut frame (native px of the 96x96 cut;
-# review sheets in ~/temp/ff-game/playtest2/town_dress/review/net/). The render drew a white cloth between the posts
-# (erased with the ground shadow; the post edges it touched are mended from rows 60-63); the curtain hangs from a
+# review sheets in the old scratch folder's playtest2/town_dress/review/net/). The render drew a white cloth between the
+# posts (erased with the ground shadow; the post edges it touched are mended from rows 60-63); the curtain hangs from a
 # head rope under the cork floats, 4 x 6 px diamonds, an 8 px belly, a ragged foot; orange-brown cord, the '/'
 # strands lit in the floats' orange, the foot in the bundle's dark brown (all three from the frame's palette)
 NETFRAME = {"pitch": [4, 6], "x0": 30, "x1": 76, "top": 36, "depth": 34, "sag": 8, "ties": 8, "ragged": 2, "seed": 7,

@@ -6,7 +6,7 @@ assets-src/maps/ert-undercroft-b2.yaml.
 Melmond's old plague crypt, where the town laid its dead two hundred years ago. Four fonts in a chain push the rot
 mist back step by step: font 2 in the entry hall clears both bone aisles; font 3 at the west aisle's end clears the
 way down to the rot hall; font 4 there clears the last bank before the sanctum's arch, where the Plague Magus brews
-the mist (design sheet ~/temp/ff-game/cs3/design/site_10.md 3).
+the mist (design sheet docs/sites/design/site_10.md 3).
 """
 from __future__ import annotations
 

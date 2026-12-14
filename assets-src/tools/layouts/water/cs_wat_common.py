@@ -1,4 +1,4 @@
-"""Pass CS-6 (docs/CLASSIC_SITES_PLAN.md 7.1 WATER, 9.7; the self-approved design sheets ~/temp/ff-game/cs6/design/):
+"""Pass CS-6 (docs/CLASSIC_SITES_PLAN.md 7.1 WATER, 9.7; the self-approved design sheets docs/sites/design/):
 what the WATER region's four Classic sites share: their band (B6, the airship's band; every site is walked in, CS-L100),
 their fight tables (by theme from the band pool, D-CS8), the CS-6 art pack's cells (`gen/approved/town/cs6_sites`,
 `cs6_<piece>_<r>_<c>`) and the helpers the floors share: FIRE's two-state swap (`swap`, the galleon's pumps), the ASCII

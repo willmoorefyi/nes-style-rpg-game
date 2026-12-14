@@ -3,7 +3,8 @@ cave"), merged into `npc_field_cut.SPEC`. Data only: the format is `npc_field_ed
 Stability control-structure render (purpose `ar_dwarf`) in the content-addressed cache (keys below; model, seed and
 pass in the BR ledger). The guides are approved field sheets squashed to a dwarf's build (height x0.76, width x1.12,
 feet on row 93) with a drawn beard hint where the base has none, so the dwarves come out at about 69 of the hero's
-86-90 px (the dwarf child at 0.75 scale, about 54). Review sheets, guides and prompts: ~/temp/ff-game/dwarves/."""
+86-90 px (the dwarf child at 0.75 scale, about 54). Review sheets, guides and prompts: the old scratch folder's
+dwarves/."""
 
 from __future__ import annotations
 

@@ -3,7 +3,7 @@ assets-src/maps/ord-stormspire-3.yaml.
 
   python3 -I assets-src/tools/layouts/ordeal/stormspire_3.py && python3 -I assets-src/tools/build_map.py ord-stormspire-3
 
-Outside ledges and standing gusts (M5; design sheet ~/temp/ff-game/cs5/design/site_16.md 3): a ledge runs round the
+Outside ledges and standing gusts (M5; design sheet docs/sites/design/site_16.md 3): a ledge runs round the
 spire's waist over the sea. The storm blows up the east ledge and down the west one, drifting the party a cell with
 every step there (CS-L180), so the ring is walked one way only (south, east, north, west): against the wind a step
 gets nowhere. The east spur (the aeronaut's wreck and a chest) opens off the east ledge, the west door into the stair

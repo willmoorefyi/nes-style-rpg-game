@@ -1,5 +1,5 @@
 """Elfheim's door into site 5, the Royal Barrow (docs/CLASSIC_SITES_PLAN.md 7.1 site 5; pass CS-2; the design sheet
-~/temp/ff-game/cs2/design/site_05.md, ruling Q14: the mound, not a hatch). A low barrow mound at the head of the grave
+docs/sites/design/site_05.md, ruling Q14: the mound, not a hatch). A low barrow mound at the head of the grave
 path, north of the elf lamp, its leaf-arch door the bottom-middle cell; the dirt path is carried round the lamp to it.
 No grave moves. Its door is the named entrance `elfheim_barrow` of the `elfheim` map (a town door, never a world
 spot) into `elf-royal-barrow-b1`. The mound is the CS-2 pack's `barrow_mound` (3x2; a code-drawn placeholder until

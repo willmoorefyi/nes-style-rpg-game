@@ -9,7 +9,7 @@ it, one each way, on deckless trestles that wind with it through six bends, roun
 seen between the sleepers, lie the old deep workings (the map's depth layers, CS-L150: scaffolds, winches, ledges with
 carts, lamps still burning), drifting slower than the rock as the cart rolls. Behind the west galleries' second fall
 (CS09_BLAST_STOPE) lies the old stope; east of the Gap the foreman's hut, the east stope and the stair down to the golem
-works (design sheet ~/temp/ff-game/cs3/design/site_09.md 3; playtest fix 2 2026-12-10, CS-L150: the level and the
+works (design sheet docs/sites/design/site_09.md 3; playtest fix 2 2026-12-10, CS-L150: the level and the
 Gap enlarged and made to wind, the rides scenery, no gate or chest changed).
 """
 from __future__ import annotations

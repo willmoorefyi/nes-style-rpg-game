@@ -122,8 +122,8 @@ NOTES = {
 def _cached(key: str) -> Image.Image:
     path = B.CACHE / f"{key}.png"
     if not path.is_file():
-        raise SystemExit(f"landmark_cut: cache miss {key} (copy it from the main checkout's assets-src/gen/cache; "
-                         "this tool never calls Bedrock)")
+        raise SystemExit(f"landmark_cut: cache miss {key} (live renders are tracked; a superseded one is parked in "
+                         "$TF_WIP_DIR/archive/render-cache-unused; this tool never calls Bedrock)")
     return Image.open(path)
 
 

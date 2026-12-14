@@ -3,7 +3,7 @@ assets-src/maps/ord-roc-eyrie-b1.yaml.
 
   python3 -I assets-src/tools/layouts/ordeal/eyrie_b1.py && python3 -I assets-src/tools/build_map.py ord-roc-eyrie-b1
 
-Cracking nest floors (M9; design sheet ~/temp/ff-game/cs5/design/site_17.md 3; playtest fix 4, CS-L181: the user's
+Cracking nest floors (M9; design sheet docs/sites/design/site_17.md 3; playtest fix 4, CS-L181: the user's
 round 4 found the old six split sticks pointless, "you can walk over every space without impact ... which you never
 _have_ to do"): the roc's great nest is woven over a deep cavern, and the one way on is its stick bridge over the
 chasm towards the clutch's island, rotten through. Its second stick gives way under the party at once (the view

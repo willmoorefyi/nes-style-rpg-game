@@ -1,4 +1,4 @@
-"""Pass CS-3 (docs/CLASSIC_SITES_PLAN.md 7.1 EARTH; the user-approved design sheets ~/temp/ff-game/cs3/design/): what
+"""Pass CS-3 (docs/CLASSIC_SITES_PLAN.md 7.1 EARTH; the user-approved design sheets docs/sites/design/): what
 the EARTH region's four Classic sites share: their band (B4, S11-S14; boss levels L14 / L14 / L16 / L13 by distance,
 L29), their fight tables (placeholders by theme from the band's pool, D-CS8), the CS-3 art pack's cells
 (`gen/approved/town/cs3_sites`, `cs3_<piece>_<r>_<c>`) and the lock-chamber and rail helpers the Millrace and the

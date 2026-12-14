@@ -3,7 +3,7 @@ B6) -> assets-src/maps/wat-lost-oasis-ruin-b1.yaml, -ruin-b2.yaml, -vault.yaml.
 
   python3 -I assets-src/tools/layouts/water/oasis_ruin.py && python3 -I assets-src/tools/build_map.py wat-lost-oasis-ruin-b1
 
-B1, the hall of the sun (design sheet ~/temp/ff-game/cs6/design/site_20.md 4): the stair foot under the true door ->
+B1, the hall of the sun (design sheet docs/sites/design/site_20.md 4): the stair foot under the true door ->
 the dark hall (M7) with its sundial; a chain at the north wall opens the gilded sun shutter (`CS20_SHUTTER`, once):
 the sunbeam lights the hall and falls on the sun door in the south wall, which opens (a gate on the flag, like the
 true door above) -> the lower hall and the stair down. B2, the tomb rows: sarcophagi, urns and scroll niches (the

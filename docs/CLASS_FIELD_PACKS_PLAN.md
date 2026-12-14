@@ -112,9 +112,9 @@ and side views; drawn about half his height so it fits), gladius at the hip (cen
 
 ## 6. Gates and process
 
-Momus OKAY on this plan before code. Then: run the tool for all 8 into `~/temp/ff-game/class_field_packs/` and look
-at every reference image (crops, labels, side row facing left); `python3 -I assets-src/gen/selftest.py` (after copying
-`gen/refs` and `gen/cache` from the main checkout), `npm run build`, `npm run test:fast`. One commit on
+Momus OKAY on this plan before code. Then: run the tool for all 8 into `$TF_WIP_DIR/packs/class_field_packs/` and look
+at every reference image (crops, labels, side row facing left); `python3 -I assets-src/gen/selftest.py` (no copy
+from the main checkout is needed since the closeout: its inputs are tracked), `npm run build`, `npm run test:fast`. One commit on
 `class-field-packs`.
 
 ## 7. Rev 2 (Momus rev 1: OKAY with 8 minor notes, all taken)

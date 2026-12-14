@@ -1,9 +1,10 @@
 """Pass TDU (user ruling 2026-12-06): Onrac's and Gaia's town props from the user's own ChatGPT renders.
 
-The user rendered six prop sheets in ChatGPT from the packs in ~/temp/ff-game/prop_packs/ (one prompt per sheet; the
-Bedrock props of pass TD as the numbered layout reference). They are tracked in gen/user_art/props_td/<pack>.png and
-read here; no AI call. Each render is true pixel art on an exact grid (PITCH screen px per art px, every block one
-colour) on a flat #FF00FF background, drawn at the game's own scale, so a prop is decoded without resampling:
+The user rendered six prop sheets in ChatGPT from the packs in $TF_WIP_DIR/archive/job-packs/prop_packs/ (one prompt per
+sheet; the Bedrock props of pass TD as the numbered layout reference). They are tracked in
+gen/user_art/props_td/<pack>.png and read here; no AI call. Each render is true pixel art on an exact grid (PITCH screen
+px per art px, every block one colour) on a flat #FF00FF background, drawn at the game's own scale, so a prop is decoded
+without resampling:
 
   - the figures are the 8-connected pieces of non-magenta px, in reading order over the pack's `rows`; their count
     must equal the pack's prop list;

@@ -1,6 +1,6 @@
 """Pass PT review pages for gen/field_user.py (docs/PLAYTEST_ART_PLAN.md 4.1 step 10): the imported sheet at x2 and x4,
 the 7-column walk of each direction as build_field_ai makes it (puppet.walk_row) as a strip and an animated GIF, and
-the sheet beside a hero and existing townsfolk at field scale. Written to ~/temp/ff-game/playtest/art/user/<id>/."""
+the sheet beside a hero and existing townsfolk at field scale. Written to $TF_WIP_DIR/review/field_user/<id>/."""
 from __future__ import annotations
 
 import json
@@ -10,8 +10,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from gen import field_user as F
+from gen.wip import wip_dir
 
-OUT = Path.home() / "temp/ff-game/playtest/art/user"
+OUT = wip_dir("review", "field_user")                   # $TF_WIP_DIR/review/field_user (gen/wip.py)
 FIELD_SCALE = 2                                         # characters-ai.json fieldScale
 BG = (112, 136, 96, 255)                                # a grass-like field green
 COMPARE = ("warrior", "villager", "villager_f", "dwarf_child")

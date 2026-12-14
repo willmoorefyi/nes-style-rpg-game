@@ -83,7 +83,7 @@ sheet stop the rollout so the approach can be discussed.
 | Gemini copies the knight's costume from the house-style image | The prompt says "DIFFERENT character, do NOT copy its costume, colours, hair or face"; pilot 1 checks this first |
 | Robes hide the legs, so walk frames look identical | The robe guide shows the hem swinging; walk-frame difference is part of acceptance; fallback is a hem-only swing (offline tweak) |
 | Shadowed faces (black mage/wizard) lose their eyes in the palette snap | The ink rule keeps saturated colours; check eye pixels in the 4x zoom |
-| Third-party style reference (`refs/style_reference.jpg`) is git-ignored | Required to re-plan keys. Kept outside git on purpose; once 3–4 pilots are approved, consider dropping it for later requests (house style alone) |
+| Third-party style reference (`refs/style_reference.jpg`) was git-ignored and is gone since the closeout (2026-12-13) | No longer needed to re-plan keys: its crop's digest is recorded (`generate.STYLE_REF_PNG_SHA256`); a new hero / NPC Gemini request is refused (`style_gone`) |
 | NPCs without a battle sheet drift in identity between future sheets | NPCs only ever have one sheet; nothing else needs to match |
 
 ## Out of scope

@@ -4,8 +4,8 @@
     python3 -I assets-src/gen/town_theme_cut.py --check      # rebuild in memory, exit 1 if a committed sheet differs
     python3 -I assets-src/gen/town_theme_cut.py --native DIR # also write each sheet's pieces at x2 into DIR
 
-No Bedrock or Gemini call: every render is read from the content-addressed cache assets-src/gen/cache/<key>.png (copy
-it from the main checkout into a worktree; a missing key is an error). Model, seed and pass come from the tracked BR
+No Bedrock or Gemini call: every render is read from the content-addressed cache assets-src/gen/cache/<key>.png (the
+live renders are tracked since the closeout; a missing key is an error). Model, seed and pass come from the tracked BR
 ledger; the strengths and cut settings from town_theme_spec.py. The sheets load into every map that lists the `town`
 kit: cells <part>@<theme> (build_map.styled: roof=<theme> / wall=<theme>), prefab and deco cells <name>_<r>_<c>,
 `chimney@<theme>` and materials (`cre_bridge_v`, `dwf_wall`). The cut is deterministic.
@@ -41,8 +41,8 @@ NOTE = ("AR-W2: the user's approved town theme of {town} (rulings 2026-11-21, do
 def _cached(key: str) -> Image.Image:
     path = B.CACHE / f"{key}.png"
     if not path.is_file():
-        raise SystemExit(f"town_theme_cut: cache miss {key} (copy it from the main checkout's assets-src/gen/cache; "
-                         "this tool never calls Bedrock)")
+        raise SystemExit(f"town_theme_cut: cache miss {key} (live renders are tracked; a superseded one is parked in "
+                         "$TF_WIP_DIR/archive/render-cache-unused; this tool never calls Bedrock)")
     return Image.open(path)
 
 

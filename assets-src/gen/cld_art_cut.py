@@ -1,7 +1,7 @@
 """Classic pass tranche D's prop packs (docs/CLASSIC_SITES_PLAN.md "Classic pass tranche D", CS-L280..299; the pack
-`~/temp/ff-game/classic_pass/d/pack`; the user's ChatGPT renders through the Drive exchange, 2026-12-11). A copy of
-gen/ice_art_cut.py for the Waterfall Cave (`wfc`), the Sea Shrine (`ssh`) and the Mirage Tower (`mrg`): one sheet per
-dungeon, `approved/town/<pack>_props.{png,json}`.
+`$TF_WIP_DIR/archive/job-packs/classic_pass/d/pack`; the user's ChatGPT renders through the Drive exchange, 2026-12-11).
+A copy of gen/ice_art_cut.py for the Waterfall Cave (`wfc`), the Sea Shrine (`ssh`) and the Mirage Tower (`mrg`): one
+sheet per dungeon, `approved/town/<pack>_props.{png,json}`.
 
   python3 -I assets-src/gen/cld_art_cut.py             # build the three sheets
   python3 -I assets-src/gen/cld_art_cut.py --check     # rebuild in memory; exit 1 unless the committed outputs match

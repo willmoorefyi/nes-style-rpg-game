@@ -27,7 +27,7 @@ from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets" / "backgrounds"
-DEFAULT_SRC = "~/temp/ffgame-assets/tiles/backgrounds/hd"
+DEFAULT_SRC = ROOT / "assets-src" / "backgrounds" / "hd"   # closeout: tracked (README.md there)
 SCREEN = (1920, 1080)
 FIELD_TOP = 120            # the message window covers 0-120
 HORIZON_Y = 310            # stage spec: scenery above ~300, battle plain from ~340; feet at 360-770
@@ -229,7 +229,7 @@ def main(argv: list[str]) -> None:
     if "rim" in argv[1:]: return __import__("runpy").run_path(str(Path(__file__).with_name("stage_rim.py")))["main"](argv)  # noqa: E701
     ap = argparse.ArgumentParser(description="Stage hand-made battle backgrounds (see the module docstring).")
     ap.add_argument("ids", nargs="*", help="background ids to (re)stage; default: all of STAGES")
-    ap.add_argument("--src", default=DEFAULT_SRC, help=f"directory with the *-hd.png sources (default {DEFAULT_SRC})")
+    ap.add_argument("--src", default=str(DEFAULT_SRC), help=f"the *-hd.png sources (default {DEFAULT_SRC.relative_to(ROOT)})")
     ap.add_argument("--check", action="store_true", help="measure the committed images instead of staging")
     ap.add_argument("--image", help="with --check: measure this file instead of the committed one")
     args = ap.parse_args(argv[1:])

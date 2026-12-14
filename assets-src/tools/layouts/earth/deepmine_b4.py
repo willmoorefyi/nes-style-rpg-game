@@ -8,7 +8,7 @@ a long gallery; north of it the floor has fallen away into the Rift, a chasm ove
 depth layers, as B2's Gap), and across it lies the Heart, a cavern of glowing ore and raw clay where the Deep Delver
 still digs. The only way over is the dwarves' old Heart line, a deckless trestle whose cart went down with the floor:
 walked on its sleepers, with one bend, to the Heart's rim, where the Delver waits (the boss on the landing) (design
-sheet ~/temp/ff-game/cs3/design/site_09.md 3; playtest fix 3 2026-12-10, CS-L152: the Rift and the walked trestle
+sheet docs/sites/design/site_09.md 3; playtest fix 3 2026-12-10, CS-L152: the Rift and the walked trestle
 replace the hand-dug arch, no gate or chest changed).
 """
 from __future__ import annotations

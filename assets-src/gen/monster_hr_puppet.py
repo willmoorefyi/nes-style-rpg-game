@@ -38,9 +38,10 @@ from gen import monster_hr_warp as W
 from gen import monster_hr_check as C
 from gen import monster_hr_puppet_fill as PF
 from gen.monster_hr_check import checks, overlay
+from gen.wip import wip_dir
 
 POSES = ("attack", "hurt", "kneel")
-REVIEW = Path.home() / "temp" / "ff-game" / "ef" / "bedrock4"
+REVIEW = wip_dir("review", "ef", "bedrock4")         # $TF_WIP_DIR/review/ef/bedrock4 (gen/wip.py)
 
 
 def review_dir(pass_: str, sid: str) -> Path:

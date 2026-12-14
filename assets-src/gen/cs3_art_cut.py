@@ -1,5 +1,5 @@
 """The CS-3 art pack's offline cutter (docs/CLASSIC_SITES_PLAN.md 9.4, pack `cs3`; brief and verdicts
-`~/temp/ff-game/cs3_art_pack/README.md`, `RESULTS.md`; the user's ChatGPT renders, 2026-12-08).
+`$TF_WIP_DIR/archive/job-packs/cs3_art_pack/README.md`, `RESULTS.md`; the user's ChatGPT renders, 2026-12-08).
 
   python3 -I assets-src/gen/cs3_art_cut.py             # build gen/approved/town/cs3_sites.{png,json} and the ride sprite
   python3 -I assets-src/gen/cs3_art_cut.py --check     # rebuild in memory; exit 1 unless the committed outputs match

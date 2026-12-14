@@ -1,10 +1,10 @@
 """Pass SPU (user ruling 2026-12-06): the town-theme set pieces from the user's own ChatGPT renders.
 
-The user rendered six set-piece sheets in ChatGPT from the packs in ~/temp/ff-game/setpiece_packs/ (one prompt per
-sheet; today's Bedrock pieces as the numbered layout reference, each town's concept board and an in-game crop). They
-are tracked in gen/user_art/setpieces/<pack>.png and decoded by gen/user_grid.py (true pixel art on an exact grid;
-piece count, uniform blocks, footprint fit, an integer shrink if drawn too big); no AI call. town_theme_cut.py writes
-each placed piece's frame over its cells (<piece>_<r>_<c>) in its theme sheet, beside the theme's Bedrock house
+The user rendered six set-piece sheets in ChatGPT from the packs in $TF_WIP_DIR/archive/job-packs/setpiece_packs/ (one
+prompt per sheet; today's Bedrock pieces as the numbered layout reference, each town's concept board and an in-game
+crop). They are tracked in gen/user_art/setpieces/<pack>.png and decoded by gen/user_grid.py (true pixel art on an exact
+grid; piece count, uniform blocks, footprint fit, an integer shrink if drawn too big); no AI call. town_theme_cut.py
+writes each placed piece's frame over its cells (<piece>_<r>_<c>) in its theme sheet, beside the theme's Bedrock house
 modules and materials, and records it under the sheet's `user`; `--check` rebuilds every sheet byte for byte.
 The four unplaced pieces (cor_shed, drg_pillar_slim, dwf_pillar_slim, gai_glass) and the buildings with doors keep
 their Bedrock art.
@@ -103,7 +103,7 @@ NEW_IN = {"pravoka": [f"pra_h_{n}" for n in ("chandler", "weapon_shop", "white_m
 MIRROR = {"cor_castle_tower_e": "cor_castle_tower", "cor_castle_wing_e": "cor_castle_wing"}
 # castles (variant C, 2026-12-08): a pack cut at fixed boxes (canvas px of each piece's art box), not by its blobs: the
 # end tower and keep are drawn oversized (one overhang cell each side, transparent but for their flared towers) and
-# must sit exactly on their footprints; the render is ~/temp/ff-game/tools/compose_cornelia_castle.py's composite
+# must sit exactly on their footprints; the render is the tools repo's packs/compose_cornelia_castle.py composite
 BOXED = {"cornelia-castle": {"cor_castle_tower": (24, 120), "cor_castle_keep": (312, 24), "cor_castle_wing": (1176, 264)}}
 PACK_OF = {n: (pack, i) for pack, (_, _, ids) in PACKS.items() for i, n in enumerate(ids)}
 PACK_OF |= {m: PACK_OF[src] for m, src in MIRROR.items()}

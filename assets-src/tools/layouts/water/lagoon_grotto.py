@@ -3,7 +3,7 @@ assets-src/maps/wat-lagoon-grotto-b1.yaml, wat-lagoon-grotto-b2.yaml.
 
   python3 -I assets-src/tools/layouts/water/lagoon_grotto.py && python3 -I assets-src/tools/build_map.py wat-lagoon-grotto-b1
 
-Sea caves under the cliff (design sheet ~/temp/ff-game/cs6/design/site_21.md 4): no mechanic, the sahagin's runs.
+Sea caves under the cliff (design sheet docs/sites/design/site_21.md 4): no mechanic, the sahagin's runs.
 B1: the stair foot -> a pool hall behind a kelp curtain -> the net cave (a chest) and the long run east -> the stair
 down. B2: the stair foot -> the drip gallery -> the sunken nave (a chest) -> the coral stair down to the shrine.
 """

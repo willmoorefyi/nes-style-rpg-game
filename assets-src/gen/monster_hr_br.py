@@ -27,10 +27,11 @@ from PIL import Image
 
 from gen import bedrock as B
 from gen import monster_hr_prep as P
+from gen.wip import wip_dir
 
 POSES = ("idle", "attack", "hurt", "kneel")
 PURPOSE, PASS, MODEL = "ef4_pose", "EF4", "sd35"     # the defaults: a variation row without a `pass` tag is EF4
-REVIEW = Path.home() / "temp" / "ff-game" / "ef" / "bedrock4"
+REVIEW = wip_dir("review", "ef", "bedrock4")         # $TF_WIP_DIR/review/ef/bedrock4 (gen/wip.py)
 
 
 def row_pass(v: dict) -> tuple[str, str]:

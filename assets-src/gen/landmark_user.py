@@ -1,9 +1,9 @@
 """Pass OWA (user ruling 2026-12-06): the world-map landmark icons from the user's own ChatGPT renders.
 
-The user rendered seven icon sheets in ChatGPT from the packs in ~/temp/ff-game/ow_packs/ (one prompt per sheet; the
-Bedrock icons of passes LM / LM2 / LM4 / LM5 as the numbered layout reference, with each icon's tile grid and its
-door tiles marked). They are tracked in gen/user_art/landmarks/<pack>.png and decoded by gen/user_grid.py (true pixel
-art on an exact grid; piece count, uniform blocks, footprint fit, an integer shrink if a sheet was drawn too big);
+The user rendered seven icon sheets in ChatGPT from the packs in $TF_WIP_DIR/archive/job-packs/ow_packs/ (one prompt per
+sheet; the Bedrock icons of passes LM / LM2 / LM4 / LM5 as the numbered layout reference, with each icon's tile grid and
+its door tiles marked). They are tracked in gen/user_art/landmarks/<pack>.png and decoded by gen/user_grid.py (true
+pixel art on an exact grid; piece count, uniform blocks, footprint fit, an integer shrink if a sheet was drawn too big);
 no AI call. landmark_cut.py builds the landmark sheets from these frames into the same cells (<name>_icon_<r>_<c>);
 `check` re-imports every render and rebuilds the committed sheets byte for byte.
 """

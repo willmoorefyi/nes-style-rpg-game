@@ -1,4 +1,4 @@
-"""Nerrick's Millrace (cs28): the lock chamber its three floors share (design sheet ~/temp/ff-game/cs3/design/site_28.md
+"""Nerrick's Millrace (cs28): the lock chamber its three floors share (design sheet docs/sites/design/site_28.md
 section 3; M2 toggles, M6 patches, D-CS16).
 
 A chamber is a stone basin under its upstream wall, with a ledge on each side behind an iron rail. Its flag toggles

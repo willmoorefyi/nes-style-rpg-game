@@ -1,5 +1,5 @@
 """Melmond's two cellar hatches into the Undercroft (docs/CLASSIC_SITES_PLAN.md 7.1 site 10, D-CS19; pass CS-3; the
-design sheet ~/temp/ff-game/cs3/design/site_10.md 2). Each of the town's two ruins (`town_melmond.RUINS`, LANDMARKS)
+design sheet docs/sites/design/site_10.md 2). Each of the town's two ruins (`town_melmond.RUINS`, LANDMARKS)
 gets a cellar hatch on its free floor cell (dx 2, dy 2), entered from the rubble in front of it (dx 2, dy 3): a town
 door into `ert-undercroft-b1` (the named entrances `melmond_undercroft_a`, north, and `_b`, south, both in the town's
 one walking component). The ruins' own texts stay; each hatch adds its look line.

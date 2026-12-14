@@ -1,5 +1,5 @@
 """The CS-6 art pack's offline cutter (docs/CLASSIC_SITES_PLAN.md 9.5, pack `cs6`, the WATER sites 19, 20, 21, 26; brief
-`~/temp/ff-game/cs6_art_pack/README.md`; the user's ChatGPT renders through the Drive exchange, 2026-12-09).
+`$TF_WIP_DIR/archive/job-packs/cs6_art_pack/`; the user's ChatGPT renders through the Drive exchange, 2026-12-09).
 
   python3 -I assets-src/gen/cs6_art_cut.py             # build gen/approved/town/cs6_sites.{png,json}
   python3 -I assets-src/gen/cs6_art_cut.py --check     # rebuild in memory; exit 1 unless the committed outputs match

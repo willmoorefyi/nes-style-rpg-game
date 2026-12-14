@@ -1,6 +1,6 @@
 """Pass CS-7 site 23, the Windworks (docs/CLASSIC_SITES_PLAN.md 7.1, cs23; band B7): what its four floors share
 (`windworks_lower.py` floors 1-2, `windworks_upper.py` floors 3-4). The turbines (M2 toggles + M6 patches, D-CS16;
-design sheet ~/temp/ff-game/cs7/design/site_23.md 3): a turbine's lever sets it turning, and its wind swings a plank
+design sheet docs/sites/design/site_23.md 3): a turbine's lever sets it turning, and its wind swings a plank
 bridge over the open sky from one landing to another; stopped, the bridge swings back. Of each pair one bridge spans
 the gap and one hangs folded. The turbine's blades show its state (L4); the rigger's plate by each lever says what it
 does (L5).

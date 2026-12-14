@@ -2,7 +2,7 @@
 
   python3 -I assets-src/tools/layouts/water/oasis.py && python3 -I assets-src/tools/build_map.py wat-lost-oasis
 
-The mirage doors (M8, layout only; design sheet ~/temp/ff-game/cs6/design/site_20.md 3): the ruined city's gate court
+The mirage doors (M8, layout only; design sheet docs/sites/design/site_20.md 3): the ruined city's gate court
 has three shimmering doorways in its north wall and a dead well in the middle. Every doorway is a mirage: walk into
 one and the heat turns you round, back at the court's south gate (`lost`). The windlass at the well (`CS20_MIRAGE`,
 once) draws up the first water in a hundred years; then the mirages are gone (the doorways walled, `mirage_gone`) and

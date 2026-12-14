@@ -5,7 +5,7 @@
 The reed gap on the cape's lake (the world door `ert_mire`, past the S12 giant) opens on a silted fen. The fen-folk's
 causeways are its only ways on, and each is watched by a warden statue whose eyes open and shut: lane 1 east along the
 north water, lane 2 north up the hummock causeway, lane 3 west to the half-sunk temple's island and its stair. Wait in
-a hummock's lee while the eyes are open; go while they are shut (design sheet ~/temp/ff-game/cs3/design/site_11.md 3).
+a hummock's lee while the eyes are open; go while they are shut (design sheet docs/sites/design/site_11.md 3).
 """
 from __future__ import annotations
 

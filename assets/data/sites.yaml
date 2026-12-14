@@ -122,7 +122,7 @@ sites:
     anchors: [cs04_anchor_beastmaster]
     tableExceptions: []
 
-  # CS-2 (ELF, sites 5-8; the user-approved design sheets ~/temp/ff-game/cs2/design/, rulings 2026-12-06)
+  # CS-2 (ELF, sites 5-8; the user-approved design sheets docs/sites/design/, rulings 2026-12-06)
   - id: cs05
     number: 5
     name: The Elfheim Royal Barrow

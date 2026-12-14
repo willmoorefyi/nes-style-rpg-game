@@ -12,9 +12,9 @@ frames](#2-animation-frames-rig) · [3 Validation](#3-validation) · [4 Troubles
 - **Secrets:** Gemini uses `GEMINI_API_KEY` from the git-ignored `.env`. Never print it, `cat` the file or commit it.
 - **`python3 -I` ignores `PYTHONHASHSEED`** (`-I` implies `-E`). Use `python3 -I` for normal runs. To build with a
   *given* hash seed (the determinism check), use `PYTHONHASHSEED=n python3 -s ...`.
-- **`assets-src/gen/refs/` is git-ignored and exists only in the main checkout**, so paid runs belong there. In a
-  worktree the full `selftest.py` fails `size reference ... missing`: run `selftest.py --anim` (monster pipeline only)
-  there, and the full selftest in the main checkout.
+- **`assets-src/gen/refs/` is gone** (closeout, 2026-12-13): the full `selftest.py` runs in any worktree, with no
+  copy from the main checkout (`selftest.py --anim` is still the monster pipeline only). Paid Gemini runs still
+  belong in the main checkout.
 - **Style lock:** files under `assets-src/gen/approved/` are never edited after approval. Fixes go in the rig
   (masks, tweaks, `paint`), never in the PNG.
 - **No AI for in-betweens.** Bedrock/Stability was tried and rejected on 2026-11-13: no identity lock, img2img
@@ -78,7 +78,8 @@ frames](#2-animation-frames-rig) · [3 Validation](#3-validation) · [4 Troubles
 | Identity (boss) | the approved `approved/<id>/boss_idle.png` | Sent with attack, cast and hurt, so **approve `boss_idle` first**. |
 | Prompt | `monster.prompt()` / `pose_prompt()`, plus your `prompt`/`attack`/`hurt`/`cast`/`face` | `MONSTER_NEGATIVE` in `spec.py`. |
 
-`refs/style_reference.jpg` and `kits.yaml` belong to the party and map-tile pipelines. Monsters don't use them.
+The style reference (`generate.STYLE_REF_PNG_SHA256`; the image is no longer kept) and `kits.yaml` belong to the party
+and map-tile pipelines. Monsters don't use them.
 
 ### 1.3 Budget guard and ledger
 

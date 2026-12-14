@@ -6,7 +6,7 @@ B4) -> assets-src/maps/ert-millrace-b3.yaml.
 The spillway lands in a splash pool beside Lock D, still full. Its pontoon floats to the den's ledge, where Gravemaw
 dug up through the old graves (the boss on the den's one way in); drain D and the bed's culvert leads to the miners'
 stranded gallery, where the lanterns burned out forty years ago. The way home is the hatch ladder up to B2 (it falls
-shut behind you) (design sheet ~/temp/ff-game/cs3/design/site_28.md 4).
+shut behind you) (design sheet docs/sites/design/site_28.md 4).
 """
 from __future__ import annotations
 

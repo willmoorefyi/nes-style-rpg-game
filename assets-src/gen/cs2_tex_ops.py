@@ -1,7 +1,7 @@
 """The pixel steps of the CS-2 texture-set importer (gen/cs2_tex_cut.py; the pack's import notes,
-~/temp/ff-game/cs2_texture_pack/README.md 6.2-6.4): majority-colour cut to native, 15-bit colour, a set-wide quantise,
-despeckle, the wrap-seam measure and its size-keeping repair, and the join checks. Every step is deterministic (no
-random init, stable sorts), so `cs2_tex_cut.py --check` rebuilds byte for byte."""
+the old scratch folder's cs2_texture_pack/README.md 6.2-6.4): majority-colour cut to native, 15-bit colour, a set-wide
+quantise, despeckle, the wrap-seam measure and its size-keeping repair, and the join checks. Every step is deterministic
+(no random init, stable sorts), so `cs2_tex_cut.py --check` rebuilds byte for byte."""
 from __future__ import annotations
 
 import numpy as np

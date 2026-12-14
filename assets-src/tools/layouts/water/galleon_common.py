@@ -1,6 +1,6 @@
 """Pass CS-6 site 19, the Drowned Galleon (docs/CLASSIC_SITES_PLAN.md 7.1, cs19; band B6): what its four decks share
 (`galleon_upper.py` decks 1-2, `galleon_lower.py` decks 3-4). The flood pumps (M2 toggles + M6 patches, D-CS16;
-design sheet ~/temp/ff-game/cs6/design/site_19.md 3): a pump wheel on a deck moves the sea from one compartment into
+design sheet docs/sites/design/site_19.md 3): a pump wheel on a deck moves the sea from one compartment into
 the other, so of each pair one is flooded (`≈`) and one drained (`_`). The plate by each wheel says so (L5); the sea
 cocks on the face above each compartment's passage show which is open (L4).
 """

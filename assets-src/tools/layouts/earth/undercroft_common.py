@@ -1,5 +1,5 @@
 """The Melmond Undercroft (cs10): the fonts, their gutters and the rot mist (design sheet
-~/temp/ff-game/cs3/design/site_10.md 5; M2 `setFlag` levers, patches).
+docs/sites/design/site_10.md 5; M2 `setFlag` levers, patches).
 
 A font is a wall prop facing south (1x2 on a north face, reached only from the cell below it). Turning its tap sets
 `CS10_FONT_<n>`: its patches draw the font flowing, its gutter (a stone channel on the floor, drawn from the font to

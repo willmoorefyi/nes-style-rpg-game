@@ -1,5 +1,5 @@
 """The WIND region's Classic site doors on the world map (docs/CLASSIC_SITES_PLAN.md 7.1 WIND, 7.2; pass CS-7; the
-self-approved design sheets ~/temp/ff-game/cs7/design/site_22.md .. site_27.md, under the user's 2026-12-10 ruling).
+self-approved design sheets docs/sites/design/site_22.md .. site_27.md, under the user's 2026-12-10 ruling).
 World cells throughout, pinned by hand on the composed ground as the other regions' are (CS-L38, CS-L56). `world.py`
 adds the entrances and transitions after the compose, places the icons and look cells in its content step and adds
 the spots (`LATE_SPOTS`) and the landings (`LATE_LANDINGS`). Site 24, the Star Vaults, is a town door under Lufenia's

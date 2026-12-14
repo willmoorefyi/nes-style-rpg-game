@@ -1,5 +1,5 @@
 """The EARTH region's Classic site doors on the world map (docs/CLASSIC_SITES_PLAN.md 7.1 EARTH, 7.2; pass CS-3; the
-user-approved design sheets ~/temp/ff-game/cs3/design/site_09.md, site_11.md, site_28.md). World cells throughout,
+user-approved design sheets docs/sites/design/site_09.md, site_11.md, site_28.md). World cells throughout,
 pinned by hand on the composed ground as Elfland's are (`elf/world_sites_cs.py`, CS-L38): no ground is written in any
 mask (rule 7.2-4), so `walls`, `barriers` and `ranges` print the same cuts. `world.py` adds the entrances and
 transitions after the compose and places the icons and look cells in its content step; it adds the spots

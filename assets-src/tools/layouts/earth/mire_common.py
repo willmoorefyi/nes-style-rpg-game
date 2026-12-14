@@ -1,4 +1,4 @@
-"""The Basilisk Mire (cs11): the gaze lanes its two maps share (design sheet ~/temp/ff-game/cs3/design/site_11.md 5;
+"""The Basilisk Mire (cs11): the gaze lanes its two maps share (design sheet docs/sites/design/site_11.md 5;
 D-CS9, CS-3-M's flag-switched hazards and real-time blinks).
 
 A lane is the only way onward, watched by a warden statue at one end. The warden's eyes blink on real time (shut

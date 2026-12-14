@@ -1,7 +1,7 @@
 # Pass HW: hero redraw, ATB keys and classic weapon visuals (rev 3.1, 2026-12-10: Momus reviews 1-3 folded in; review 3 OKAY)
 
 Two goals in one redraw, so no hero is drawn twice:
-1. **ATB-ready hero sheets.** Every hero gets the Tier 1 keys of `~/temp/ff-game/atb_art_framework.md` section 3.
+1. **ATB-ready hero sheets.** Every hero gets the Tier 1 keys of `terminal-fantasy-tools/specs/atb_art_framework.md` section 3.
 2. **Classic weapon visuals (option B1).** A hero is drawn with an empty grip, and the equipped weapon is a separate
    sprite at the hand. A warrior holding a staff swings a staff, a monk with nunchaku whirls them, and a thief stabs
    with a knife. Each weapon family has its own attack motion.
@@ -19,7 +19,7 @@ equipment lists are widest. The 52 user-rendered classes follow in P5, after a s
 | U5 | NPC walk sheets are out of scope | user 2026-12-10 |
 | U6 | Spear classes (landsknecht / dragoon, others) go back to the 80 x 80 cell, and their spear becomes an overlay (in Remix) | user 2026-12-10 |
 | U7 | Ranged (bow, musket, rifle), punch (fist, claw) and swing families each get their own attack type. A class draws only the motions its equipment can reach | user 2026-12-10 |
-| S1 | ChatGPT renders only, through the Drive pipeline (`gdrive_jobs.py`). No Bedrock or Gemini art. Retire before replace. sprite_lint and the sprite-reviewer agent on every sheet. Review output in `~/temp/ff-game/hw/<phase>/` | standing rules |
+| S1 | ChatGPT renders only, through the Drive pipeline (`terminal-fantasy-tools/jobs/gdrive_jobs.py`). No Bedrock or Gemini art. Retire before replace. sprite_lint and the sprite-reviewer agent on every sheet. Review output in `$TF_WIP_DIR/hw/<phase>/` | standing rules |
 | U8 | Plan approved; open questions 1-3 taken as recommended (weapon in every holding pose; P4 walk sheets yes, after P3; FF1's equip lists kept). All three are two-way doors | user 2026-12-10 |
 | S2 | The user signs off the new look and the motions in the browser before P2, the warrior / knight first (P1) | art-join rule, U4 |
 
@@ -337,7 +337,7 @@ come in P2, and the Masamune shows the long-sword stand-in until then) + `weapon
 - **Reviewer:** sprite-reviewer verdict `pass` on every strip.
 - **Determinism:** `hero_user.py check` byte-identical, and the atlas byte-identical under PYTHONHASHSEED 0 / 1.
 - **Pages:** the budget test passes.
-- **Identity report:** `python3 -I assets-src/gen/hero_identity.py <class> --out ~/temp/ff-game/hw/p1/` writes the
+- **Identity report:** `python3 -I assets-src/gen/hero_identity.py <class> --out $TF_WIP_DIR/hw/p1/` writes the
   old and new keys side by side at x4, the palette distance per colour ramp and the silhouette overlap after
   alignment. These are reported, not gated: the user judges.
 

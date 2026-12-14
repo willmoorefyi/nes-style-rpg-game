@@ -6,7 +6,7 @@
 The stair from B2 comes down into the golem works: rune moulds, the golem bench. South of the works the clay sink, wet
 living clay from wall to wall, holds the two platforms; one cart at the junction rides to either, as the points
 lever throws it (CS09_POINTS: LEFT to the west platform's chests, RIGHT to the east platform, the third fall and the
-stair down). Each platform has a return cart to the works (design sheet ~/temp/ff-game/cs3/design/site_09.md 3).
+stair down). Each platform has a return cart to the works (design sheet docs/sites/design/site_09.md 3).
 """
 from __future__ import annotations
 

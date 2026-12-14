@@ -1,6 +1,6 @@
 """Classic pass tranche E's prop packs, the offline cutter (docs/CLASSIC_SITES_PLAN.md "Classic pass tranche E",
-CS-L300..319; the pack `~/temp/ff-game/classic_pass/e/pack`; the user's ChatGPT renders through the Drive exchange,
-2026-12-11). A copy of gen/ice_art_cut.py with two packs: `sky` (the Sky Castle, place type `sky_tech`, cells
+CS-L300..319; the pack `$TF_WIP_DIR/archive/job-packs/classic_pass/e/pack`; the user's ChatGPT renders through the Drive
+exchange, 2026-12-11). A copy of gen/ice_art_cut.py with two packs: `sky` (the Sky Castle, place type `sky_tech`, cells
 `clsky_<piece>_<r>_<c>`, sheet approved/town/clsky_props) and `fiend` (the Temples of Fiends, `fiend_ruin` and
 `fiend_past`, cells `clfiend_<piece>_<r>_<c>`, sheet approved/town/clfiend_props).
 

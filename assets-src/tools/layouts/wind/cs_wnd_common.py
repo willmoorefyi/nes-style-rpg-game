@@ -1,4 +1,4 @@
-"""Pass CS-7 (docs/CLASSIC_SITES_PLAN.md 7.1 WIND, 9.8; the self-approved design sheets ~/temp/ff-game/cs7/design/):
+"""Pass CS-7 (docs/CLASSIC_SITES_PLAN.md 7.1 WIND, 9.8; the self-approved design sheets docs/sites/design/):
 what the WIND region's five Classic sites share: their bands (Cairnmoor's hub B6, the rest B7), their fight tables (by
 theme from the band pool, D-CS8), the CS-7 art pack's cells (`gen/approved/town/cs7_sites`, `cs7_<piece>_<r>_<c>`) and
 the helpers the floors share: the two-state swap (`swap`, the turbine bridges), the flag-driven prop (`pair`), the

@@ -1,5 +1,5 @@
 """Pass CS-4: the Frost Shrine's floors share their ice (M5, `MapData.slick`; design sheet
-~/temp/ff-game/cs4/design/site_15.md 3). A field is an ASCII plan: `~` glare ice (ground 2, slick), `o` an ice post on
+docs/sites/design/site_15.md 3). A field is an ASCII plan: `~` glare ice (ground 2, slick), `o` an ice post on
 the ice (a stopper), `b` a snow bank on snow, `.` and every other mark snow flagstones. Each plan was proved with a
 slide simulator before it was drawn (CS-L67: every stop slides or walks back to the field's entry, the goals are
 reached in the slides the design asks for); the site solver proves it again on the compiled map (S1, S2, S2').

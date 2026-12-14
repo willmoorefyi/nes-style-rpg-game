@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from gen.wip import wip_dir
 
-REVIEW = Path.home() / "temp" / "ff-game" / "ef" / "user"
+REVIEW = wip_dir("review", "ef", "user")                     # $TF_WIP_DIR/review/ef/user (gen/wip.py)
 
 
 def colour_error(cells, frames: list[Image.Image], s: float, info: dict) -> dict:

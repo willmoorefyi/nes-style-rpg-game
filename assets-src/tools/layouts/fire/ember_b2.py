@@ -3,7 +3,7 @@ assets-src/maps/fir-ember-shrine-b2.yaml.
 
   python3 -I assets-src/tools/layouts/fire/ember_b2.py && python3 -I assets-src/tools/build_map.py fir-ember-shrine-b2
 
-The stair from B1 comes down at the stair foot, beside the side shrine (design sheet ~/temp/ff-game/cs4/design/
+The stair from B1 comes down at the stair foot, beside the side shrine (design sheet docs/sites/design/
 site_14.md 4, with CS-L66's plan). The hearth hall's west floor holds sluice C; east of it the hearth moat, a channel
 the full height of the hall, runs between the floor and the lava lake round the hearth's island, crossed only by the
 causeway. Sluice C swaps the moat (unset running) and the forge channel off the vent gallery (unset crust; the

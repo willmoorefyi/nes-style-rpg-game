@@ -1,7 +1,7 @@
 """The Cavern of Earth art pack's offline cutter (classic pass tranche B, docs/CLASSIC_SITES_PLAN.md "Classic pass
-tranche B", CS-L240..259; the pack `~/temp/ff-game/classic_pass/b/pack`; the user's ChatGPT renders through the Drive
-exchange, 2026-12-11). A copy of gen/earth_art_cut.py for the Cavern of Earth (cavern-earth-b1 .. -b5), the Giant's
-Tunnel and Sarda's cave.
+tranche B", CS-L240..259; the pack `$TF_WIP_DIR/archive/job-packs/classic_pass/b/pack`; the user's ChatGPT renders
+through the Drive exchange, 2026-12-11). A copy of gen/earth_art_cut.py for the Cavern of Earth (cavern-earth-b1 ..
+-b5), the Giant's Tunnel and Sarda's cave.
 
   python3 -I assets-src/gen/earth_art_cut.py             # build gen/approved/town/erc_props.{png,json}
   python3 -I assets-src/gen/earth_art_cut.py --check     # rebuild in memory; exit 1 unless the committed outputs match

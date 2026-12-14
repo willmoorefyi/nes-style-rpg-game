@@ -1,7 +1,7 @@
 """SPEC entries of the pass-AR NPC field sheets (AR-N renders, the user's picks and edit rulings of 2026-11-21), merged
 into `npc_field_cut.SPEC`. Data only: the format is `npc_field_edit`'s docstring. Every render is a Stability
 control-structure render in the content-addressed cache (keys below; model, seed and pass in the BR ledger); the
-review sheets, guides and prompts are in ~/temp/ff-game/ar/npcs/ (README.md)."""
+review sheets, guides and prompts were in the old scratch folder's ar/npcs/ (README.md)."""
 from __future__ import annotations
 
 APPROVED_AR = "2026-11-21"
@@ -125,7 +125,7 @@ AR_SPEC = {
                 "row 2; back strip b50_3. User ruling 2026-11-21: B, not A; one green jacket in every frame (the "
                 "side steps' brown waistcoat recoloured), no green stripe on the back stand"},
     # ── pass CD (docs/CARDIA_PLAN.md 6.2, ruling R3; purpose ar_dragon): the Cardia Deep sheets. Guides: the AR-N2
-    # dragon-kin sheets x6 (greyscale from round 2); review sheets in ~/temp/ff-game/cardia/impl/npcs/ ──
+    # dragon-kin sheets x6 (greyscale from round 2); review sheets in the old scratch folder's cardia/impl/npcs/ ──
     "bahamut": {
         "renders": {"s40_3": ["bahamut_s40_3", "bd8d05db134ff540b20206b1", 3],
                     "b45_4": ["bahamut_b45_4", "687fbf0e7a10bd0e3ab408cf", 1],

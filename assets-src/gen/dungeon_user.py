@@ -1,8 +1,8 @@
 """Pass DPU (user ruling 2026-12-07): the 51 dungeon props (props_ar) from the user's own ChatGPT renders.
 
-The user rendered seven prop sheets in ChatGPT from the packs in ~/temp/ff-game/dungeon_packs/ (one prompt per sheet;
-today's Bedrock props as the numbered layout reference, two in-game dungeon crops). They are tracked in
-gen/user_art/dungeon/<pack>.png and decoded by gen/user_grid.py (true pixel art on an exact grid; piece count,
+The user rendered seven prop sheets in ChatGPT from the packs in $TF_WIP_DIR/archive/job-packs/dungeon_packs/ (one
+prompt per sheet; today's Bedrock props as the numbered layout reference, two in-game dungeon crops). They are tracked
+in gen/user_art/dungeon/<pack>.png and decoded by gen/user_grid.py (true pixel art on an exact grid; piece count,
 uniform blocks, footprint fit); no AI call. prop_cut.py takes the frames into the same cells (ar_<id>_<r>_<c>);
 a lit prop's flame mask is re-derived from the new art by prop_cut.flame (its hue inside the prop's flame rect), and
 the room doors (rooms_bake.py) are re-cut from the new doorways by the compiler. `CLEAN` lists the per-prop fixes of

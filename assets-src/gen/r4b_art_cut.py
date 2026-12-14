@@ -1,5 +1,6 @@
 """Playtest fix 4's art pack, the single-file boss approaches (docs/CLASSIC_SITES_PLAN.md "Playtest fix 4 (cs-r4-boss)",
-CS-L160..169; pack `~/temp/ff-game/r4/cs-r4-boss/pack`, the user's ChatGPT renders through the Drive exchange).
+CS-L160..169; pack `$TF_WIP_DIR/archive/job-packs/r4/cs-r4-boss/pack`, the user's ChatGPT renders through the Drive
+exchange).
 
   python3 -I assets-src/gen/r4b_art_cut.py             # build gen/approved/town/r4b_sites.{png,json}
   python3 -I assets-src/gen/r4b_art_cut.py --check     # rebuild in memory; exit 1 unless the committed outputs match

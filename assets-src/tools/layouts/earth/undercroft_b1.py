@@ -6,7 +6,7 @@ assets-src/maps/ert-undercroft-b1.yaml.
 The cellars under Melmond's two fallen houses (D-CS19: a hatch in each ruin, `melmond_undercroft_a` and `_b`, both into
 this floor), joined by an old tunnel. In the north-east the cistern room holds font 1, dry since the spring failed; its
 tap sends clean water down a gutter to the rot mist that fills the crypt stair's passage, and the mist draws back
-(CS10_FONT_1). Down the stair is the plague crypt (design sheet ~/temp/ff-game/cs3/design/site_10.md 3).
+(CS10_FONT_1). Down the stair is the plague crypt (design sheet docs/sites/design/site_10.md 3).
 """
 from __future__ import annotations
 

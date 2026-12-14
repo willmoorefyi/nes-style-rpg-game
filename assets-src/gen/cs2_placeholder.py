@@ -1,7 +1,7 @@
 """Code-drawn placeholders for the CS-2 art pack (docs/CLASSIC_SITES_PLAN.md 9.3; brief
-`~/temp/ff-game/cs2_art_pack/README.md`): one deterministic drawing per piece at the brief's exact size, 15-bit
-colours, binary alpha, a 1-px dark outline, light from the top left. `gen/cs2_art_cut.py` uses one for every piece
-whose render has not arrived, so importing a render later is a drop-in (same name, cells and state pair).
+`cs2_art_pack/README.md` of the old scratch folder): one deterministic drawing per piece at the brief's exact size,
+15-bit colours, binary alpha, a 1-px dark outline, light from the top left. `gen/cs2_art_cut.py` uses one for every
+piece whose render has not arrived, so importing a render later is a drop-in (same name, cells and state pair).
 """
 from __future__ import annotations
 

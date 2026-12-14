@@ -18,7 +18,7 @@ barbarian:
   name: Barbarian
   tier: base
   partner: berserker
-  battle_sheet: ~/temp/heroes/barbarian_berserker_sprite_sheet.png
+  battle_sheet: user_art/barbarian/battle_2026-11-26.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -40,7 +40,7 @@ berserker:
   name: Berserker
   tier: enhanced
   partner: barbarian
-  battle_sheet: ~/temp/heroes/barbarian_berserker_sprite_sheet.png
+  battle_sheet: user_art/barbarian/battle_2026-11-26.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -62,7 +62,7 @@ hunter:
   name: Hunter
   tier: base
   partner: ranger
-  battle_sheet: ~/temp/heroes/hunter_ranger_sprite_sheet.png
+  battle_sheet: user_art/hunter/battle_2026-11-26.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -86,7 +86,7 @@ ranger:
   name: Ranger
   tier: enhanced
   partner: hunter
-  battle_sheet: ~/temp/heroes/hunter_ranger_sprite_sheet.png
+  battle_sheet: user_art/hunter/battle_2026-11-26.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -110,7 +110,7 @@ landsknecht:
   name: Landsknecht
   tier: base
   partner: dragoon
-  battle_sheet: ~/temp/heroes/landsknecht_dragoon_sprite_sheet.png
+  battle_sheet: user_art/landsknecht/battle_2026-11-26.png
   row: 0
   cell: [160, 144]
   body_box: [72, 64, 152, 144]
@@ -136,7 +136,7 @@ dragoon:
   name: Dragoon
   tier: enhanced
   partner: landsknecht
-  battle_sheet: ~/temp/heroes/landsknecht_dragoon_sprite_sheet.png
+  battle_sheet: user_art/landsknecht/battle_2026-11-26.png
   row: 1
   cell: [160, 144]
   body_box: [72, 64, 152, 144]
@@ -161,7 +161,7 @@ legionnaire:
   name: Legionnaire
   tier: base
   partner: centurion
-  battle_sheet: ~/temp/heroes/legionnaire_centurion_sprite_sheet.png
+  battle_sheet: user_art/legionnaire/battle_2026-11-26.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -187,7 +187,7 @@ centurion:
   name: Centurion
   tier: enhanced
   partner: legionnaire
-  battle_sheet: ~/temp/heroes/legionnaire_centurion_sprite_sheet.png
+  battle_sheet: user_art/legionnaire/battle_2026-11-26.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -213,7 +213,7 @@ cleric:
   name: Cleric
   tier: base
   partner: paladin
-  battle_sheet: ~/temp/heroes/cleric_paladin_sprite_sheet.png
+  battle_sheet: user_art/cleric/battle_2026-11-26.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -236,7 +236,7 @@ paladin:
   name: Paladin
   tier: enhanced
   partner: cleric
-  battle_sheet: ~/temp/heroes/cleric_paladin_sprite_sheet.png
+  battle_sheet: user_art/cleric/battle_2026-11-26.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -260,7 +260,7 @@ ronin:
   name: Ronin
   tier: base
   partner: samurai
-  battle_sheet: ~/temp/heroes/ronin_samurai_sprite_sheet.png
+  battle_sheet: user_art/ronin/battle_2026-11-26.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -281,7 +281,7 @@ samurai:
   name: Samurai
   tier: enhanced
   partner: ronin
-  battle_sheet: ~/temp/heroes/ronin_samurai_sprite_sheet.png
+  battle_sheet: user_art/ronin/battle_2026-11-26.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -304,7 +304,7 @@ shaman:
   name: Shaman
   tier: base
   partner: druid
-  battle_sheet: ~/temp/heroes/shaman_druid_sprite_sheet.png
+  battle_sheet: user_art/shaman/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -328,7 +328,7 @@ druid:
   name: Druid
   tier: enhanced
   partner: shaman
-  battle_sheet: ~/temp/heroes/shaman_druid_sprite_sheet.png
+  battle_sheet: user_art/shaman/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -351,7 +351,7 @@ beastmaster:
   name: Beastmaster
   tier: base
   partner: summoner
-  battle_sheet: ~/temp/heroes/beastmaster_summoner_sprite_sheet.png
+  battle_sheet: user_art/beastmaster/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -373,7 +373,7 @@ summoner:
   name: Summoner
   tier: enhanced
   partner: beastmaster
-  battle_sheet: ~/temp/heroes/beastmaster_summoner_sprite_sheet.png
+  battle_sheet: user_art/beastmaster/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -395,7 +395,7 @@ warlock:
   name: Warlock
   tier: base
   partner: necromancer
-  battle_sheet: ~/temp/heroes/warlock_necromancer_sprite_sheet.png
+  battle_sheet: user_art/warlock/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -416,7 +416,7 @@ necromancer:
   name: Necromancer
   tier: enhanced
   partner: warlock
-  battle_sheet: ~/temp/heroes/warlock_necromancer_sprite_sheet.png
+  battle_sheet: user_art/warlock/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -438,7 +438,7 @@ rune_knight:
   name: Rune Knight
   tier: base
   partner: mystic_warrior
-  battle_sheet: ~/temp/heroes/rune_warrior_mystic_knight_sprite_sheet.png
+  battle_sheet: user_art/rune_knight/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -460,7 +460,7 @@ mystic_warrior:
   name: Mystic Warrior
   tier: enhanced
   partner: rune_knight
-  battle_sheet: ~/temp/heroes/rune_warrior_mystic_knight_sprite_sheet.png
+  battle_sheet: user_art/rune_knight/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -481,7 +481,7 @@ scholar_hero:
   name: Scholar
   tier: base
   partner: sage_hero
-  battle_sheet: ~/temp/heroes/scholar_sage_sprite_sheet.png
+  battle_sheet: user_art/scholar_hero/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -501,7 +501,7 @@ sage_hero:
   name: Sage
   tier: enhanced
   partner: scholar_hero
-  battle_sheet: ~/temp/heroes/scholar_sage_sprite_sheet.png
+  battle_sheet: user_art/scholar_hero/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -523,7 +523,7 @@ arquebusier:
   name: Arquebusier
   tier: base
   partner: rifleman
-  battle_sheet: ~/temp/heroes/arquebusier_rifleman_sprite_sheet.png
+  battle_sheet: user_art/arquebusier/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -544,7 +544,7 @@ rifleman:
   name: Rifleman
   tier: enhanced
   partner: arquebusier
-  battle_sheet: ~/temp/heroes/arquebusier_rifleman_sprite_sheet.png
+  battle_sheet: user_art/arquebusier/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -564,7 +564,7 @@ shieldmaiden:
   name: Shieldmaiden
   tier: base
   partner: valkyrie
-  battle_sheet: ~/temp/heroes/shieldmaiden_valkyrie_sprite_sheet.png
+  battle_sheet: user_art/shieldmaiden/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -585,7 +585,7 @@ valkyrie:
   name: Valkyrie
   tier: enhanced
   partner: shieldmaiden
-  battle_sheet: ~/temp/heroes/shieldmaiden_valkyrie_sprite_sheet.png
+  battle_sheet: user_art/shieldmaiden/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -606,7 +606,7 @@ bard:
   name: Bard
   tier: base
   partner: virtuoso
-  battle_sheet: ~/temp/heroes/bard_virtuoso_sprite_sheet.png
+  battle_sheet: user_art/bard/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -625,7 +625,7 @@ virtuoso:
   name: Virtuoso
   tier: enhanced
   partner: bard
-  battle_sheet: ~/temp/heroes/bard_virtuoso_sprite_sheet.png
+  battle_sheet: user_art/bard/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -643,7 +643,7 @@ fencer:
   name: Fencer
   tier: base
   partner: duelist
-  battle_sheet: ~/temp/heroes/fencer_duelist_sprite_sheet.png
+  battle_sheet: user_art/fencer/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -662,7 +662,7 @@ duelist:
   name: Duelist
   tier: enhanced
   partner: fencer
-  battle_sheet: ~/temp/heroes/fencer_duelist_sprite_sheet.png
+  battle_sheet: user_art/fencer/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -681,7 +681,7 @@ apothecary:
   name: Apothecary
   tier: base
   partner: plague_doctor
-  battle_sheet: ~/temp/heroes/apothecary_plague_doctor_sprite_sheet.png
+  battle_sheet: user_art/apothecary/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -701,7 +701,7 @@ plague_doctor:
   name: Plague Doctor
   tier: enhanced
   partner: apothecary
-  battle_sheet: ~/temp/heroes/apothecary_plague_doctor_sprite_sheet.png
+  battle_sheet: user_art/apothecary/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -721,7 +721,7 @@ tinker:
   name: Tinker
   tier: base
   partner: machinist
-  battle_sheet: ~/temp/heroes/tinker_machinist_sprite_sheet.png
+  battle_sheet: user_art/tinker/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -740,7 +740,7 @@ machinist:
   name: Machinist
   tier: enhanced
   partner: tinker
-  battle_sheet: ~/temp/heroes/tinker_machinist_sprite_sheet.png
+  battle_sheet: user_art/tinker/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -760,7 +760,7 @@ clockmaker:
   name: Clockmaker
   tier: base
   partner: chronomancer
-  battle_sheet: ~/temp/heroes/clockmaker_chronomancer_sprite_sheet.png
+  battle_sheet: user_art/clockmaker/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -779,7 +779,7 @@ chronomancer:
   name: Chronomancer
   tier: enhanced
   partner: clockmaker
-  battle_sheet: ~/temp/heroes/clockmaker_chronomancer_sprite_sheet.png
+  battle_sheet: user_art/clockmaker/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -799,7 +799,7 @@ witch_hunter:
   name: Witch Hunter
   tier: base
   partner: inquisitor
-  battle_sheet: ~/temp/heroes/witch_hunter_inquisitor_sprite_sheet.png
+  battle_sheet: user_art/witch_hunter/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -818,7 +818,7 @@ inquisitor:
   name: Inquisitor
   tier: enhanced
   partner: witch_hunter
-  battle_sheet: ~/temp/heroes/witch_hunter_inquisitor_sprite_sheet.png
+  battle_sheet: user_art/witch_hunter/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -837,7 +837,7 @@ diver:
   name: Diver
   tier: base
   partner: abyssal_knight
-  battle_sheet: ~/temp/heroes/diver_abyssal_knight_sprite_sheet.png
+  battle_sheet: user_art/diver/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -856,7 +856,7 @@ abyssal_knight:
   name: Abyssal Knight
   tier: enhanced
   partner: diver
-  battle_sheet: ~/temp/heroes/diver_abyssal_knight_sprite_sheet.png
+  battle_sheet: user_art/diver/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -876,7 +876,7 @@ dancer_hero:
   name: Dancer
   tier: base
   partner: blade_dancer
-  battle_sheet: ~/temp/heroes/dancer_blade_dancer_sprite_sheet.png
+  battle_sheet: user_art/dancer_hero/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -895,7 +895,7 @@ blade_dancer:
   name: Blade Dancer
   tier: enhanced
   partner: dancer_hero
-  battle_sheet: ~/temp/heroes/dancer_blade_dancer_sprite_sheet.png
+  battle_sheet: user_art/dancer_hero/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -913,7 +913,7 @@ aeronaut:
   name: Aeronaut
   tier: base
   partner: sky_captain
-  battle_sheet: ~/temp/heroes/aeronaut_sky_captain_sprite_sheet.png
+  battle_sheet: user_art/aeronaut/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -932,7 +932,7 @@ sky_captain:
   name: Sky Captain
   tier: enhanced
   partner: aeronaut
-  battle_sheet: ~/temp/heroes/aeronaut_sky_captain_sprite_sheet.png
+  battle_sheet: user_art/aeronaut/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -952,7 +952,7 @@ gravity_adept:
   name: Gravity Adept
   tier: base
   partner: void_walker
-  battle_sheet: ~/temp/heroes/gravity_adept_voidwalker_sprite_sheet.png
+  battle_sheet: user_art/gravity_adept/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -971,7 +971,7 @@ void_walker:
   name: Void Walker
   tier: enhanced
   partner: gravity_adept
-  battle_sheet: ~/temp/heroes/gravity_adept_voidwalker_sprite_sheet.png
+  battle_sheet: user_art/gravity_adept/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null
@@ -990,7 +990,7 @@ automaton:
   name: Automaton
   tier: base
   partner: android
-  battle_sheet: ~/temp/heroes/automaton_android_560x160.png
+  battle_sheet: user_art/automaton/battle_2026-11-27.png
   row: 0
   cell: [80, 80]
   body_box: null
@@ -1012,7 +1012,7 @@ android:
   name: Android
   tier: enhanced
   partner: automaton
-  battle_sheet: ~/temp/heroes/automaton_android_560x160.png
+  battle_sheet: user_art/automaton/battle_2026-11-27.png
   row: 1
   cell: [80, 80]
   body_box: null

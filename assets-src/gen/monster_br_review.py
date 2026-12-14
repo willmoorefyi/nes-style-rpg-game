@@ -1,4 +1,4 @@
-"""EF-F review pages for monster_br.py (written to ~/temp/ff-game/ef/bedrock/<id>/v<N>/)."""
+"""EF-F review pages for monster_br.py (written to $TF_WIP_DIR/review/ef/bedrock/<id>/v<N>/)."""
 from __future__ import annotations
 
 import json

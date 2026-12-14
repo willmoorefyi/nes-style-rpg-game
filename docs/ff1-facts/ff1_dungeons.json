@@ -1,0 +1,640 @@
+{
+ "temple_of_fiends": {
+  "story_steps": 8,
+  "story_battles": 0.15625,
+  "floors": [
+   {
+    "map": "TempleOfFiends",
+    "rate": 8,
+    "cells": 591,
+    "battle_cells": 567,
+    "chests": 6,
+    "clear_steps": 184,
+    "clear_battles": 4.84375
+   }
+  ],
+  "cells": 591,
+  "chests": 6,
+  "clear_steps": 184,
+  "clear_battles": 4.84375
+ },
+ "matoya_cave": {
+  "story_steps": 22,
+  "story_battles": 0.0,
+  "floors": [
+   {
+    "map": "MatoyasCave",
+    "rate": 8,
+    "cells": 182,
+    "battle_cells": 0,
+    "chests": 3,
+    "clear_steps": 34,
+    "clear_battles": 0.0
+   }
+  ],
+  "cells": 182,
+  "chests": 3,
+  "clear_steps": 34,
+  "clear_battles": 0.0
+ },
+ "northwest_castle": {
+  "story_steps": 23,
+  "story_battles": 0.0,
+  "floors": [
+   {
+    "map": "NorthwestCastle",
+    "rate": 8,
+    "cells": 511,
+    "battle_cells": 0,
+    "chests": 3,
+    "clear_steps": 227,
+    "clear_battles": 0.0
+   }
+  ],
+  "cells": 511,
+  "chests": 3,
+  "clear_steps": 227,
+  "clear_battles": 0.0
+ },
+ "marsh_cave": {
+  "story_steps": 165,
+  "story_battles": 4.4375,
+  "floors": [
+   {
+    "map": "MarshCaveB1",
+    "rate": 8,
+    "cells": 349,
+    "battle_cells": 342,
+    "chests": 0,
+    "clear_steps": 164,
+    "clear_battles": 4.78125
+   },
+   {
+    "map": "MarshCaveB2",
+    "rate": 8,
+    "cells": 1191,
+    "battle_cells": 1123,
+    "chests": 7,
+    "clear_steps": 266,
+    "clear_battles": 6.6875
+   },
+   {
+    "map": "MarshCaveB3",
+    "rate": 8,
+    "cells": 2098,
+    "battle_cells": 1991,
+    "chests": 11,
+    "clear_steps": 352,
+    "clear_battles": 8.59375
+   }
+  ],
+  "cells": 3638,
+  "chests": 18,
+  "clear_steps": 782,
+  "clear_battles": 20.0625
+ },
+ "dwarf_cave": {
+  "story_steps": 69,
+  "story_battles": 0.0,
+  "floors": [
+   {
+    "map": "DwarfCave",
+    "rate": 8,
+    "cells": 465,
+    "battle_cells": 0,
+    "chests": 10,
+    "clear_steps": 127,
+    "clear_battles": 0.0
+   }
+  ],
+  "cells": 465,
+  "chests": 10,
+  "clear_steps": 127,
+  "clear_battles": 0.0
+ },
+ "earth_cave_vampire": {
+  "story_steps": 235,
+  "story_battles": 7.1875,
+  "floors": [
+   {
+    "map": "EarthCaveB1",
+    "rate": 8,
+    "cells": 449,
+    "battle_cells": 406,
+    "chests": 5,
+    "clear_steps": 279,
+    "clear_battles": 8.0
+   },
+   {
+    "map": "EarthCaveB2",
+    "rate": 8,
+    "cells": 488,
+    "battle_cells": 475,
+    "chests": 6,
+    "clear_steps": 184,
+    "clear_battles": 5.4375
+   },
+   {
+    "map": "EarthCaveB3",
+    "rate": 8,
+    "cells": 506,
+    "battle_cells": 445,
+    "chests": 5,
+    "clear_steps": 289,
+    "clear_battles": 7.96875
+   }
+  ],
+  "cells": 1443,
+  "chests": 16,
+  "clear_steps": 752,
+  "clear_battles": 21.40625
+ },
+ "earth_cave_lich": {
+  "story_steps": 433,
+  "story_battles": 13.0,
+  "floors": [
+   {
+    "map": "EarthCaveB1",
+    "rate": 8,
+    "cells": 449,
+    "battle_cells": 406,
+    "chests": 5,
+    "clear_steps": 279,
+    "clear_battles": 8.0
+   },
+   {
+    "map": "EarthCaveB2",
+    "rate": 8,
+    "cells": 488,
+    "battle_cells": 475,
+    "chests": 6,
+    "clear_steps": 184,
+    "clear_battles": 5.4375
+   },
+   {
+    "map": "EarthCaveB3",
+    "rate": 8,
+    "cells": 506,
+    "battle_cells": 445,
+    "chests": 5,
+    "clear_steps": 289,
+    "clear_battles": 7.96875
+   },
+   {
+    "map": "EarthCaveB4",
+    "rate": 8,
+    "cells": 871,
+    "battle_cells": 846,
+    "chests": 8,
+    "clear_steps": 245,
+    "clear_battles": 7.1875
+   },
+   {
+    "map": "EarthCaveB5",
+    "rate": 8,
+    "cells": 366,
+    "battle_cells": 355,
+    "chests": 0,
+    "clear_steps": 68,
+    "clear_battles": 1.96875
+   }
+  ],
+  "cells": 2680,
+  "chests": 24,
+  "clear_steps": 1065,
+  "clear_battles": 30.5625
+ },
+ "titans_tunnel": {
+  "story_steps": 31,
+  "story_battles": 0.9375,
+  "floors": [
+   {
+    "map": "TitansTunnel",
+    "rate": 8,
+    "cells": 107,
+    "battle_cells": 100,
+    "chests": 4,
+    "clear_steps": 66,
+    "clear_battles": 1.84375
+   }
+  ],
+  "cells": 107,
+  "chests": 4,
+  "clear_steps": 66,
+  "clear_battles": 1.84375
+ },
+ "sardas_cave": {
+  "story_steps": 48,
+  "story_battles": 0.0,
+  "floors": [
+   {
+    "map": "SardasCave",
+    "rate": 8,
+    "cells": 155,
+    "battle_cells": 0,
+    "chests": 0,
+    "clear_steps": 48,
+    "clear_battles": 0.0
+   }
+  ],
+  "cells": 155,
+  "chests": 0,
+  "clear_steps": 48,
+  "clear_battles": 0.0
+ },
+ "gurgu_volcano": {
+  "story_steps": 355,
+  "story_battles": 4.75,
+  "floors": [
+   {
+    "map": "GurguVolcanoB1",
+    "rate": 8,
+    "cells": 201,
+    "battle_cells": 102,
+    "chests": 0,
+    "clear_steps": 30,
+    "clear_battles": 0.53125
+   },
+   {
+    "map": "GurguVolcanoB2",
+    "rate": 8,
+    "cells": 623,
+    "battle_cells": 543,
+    "chests": 18,
+    "clear_steps": 332,
+    "clear_battles": 7.90625
+   },
+   {
+    "map": "GurguVolcanoB3",
+    "rate": 8,
+    "cells": 823,
+    "battle_cells": 348,
+    "chests": 0,
+    "clear_steps": 110,
+    "clear_battles": 1.5625
+   },
+   {
+    "map": "GurguVolcanoB4",
+    "rate": 8,
+    "cells": 762,
+    "battle_cells": 259,
+    "chests": 15,
+    "clear_steps": 304,
+    "clear_battles": 3.65625
+   },
+   {
+    "map": "GurguVolcanoB5",
+    "rate": 8,
+    "cells": 1093,
+    "battle_cells": 800,
+    "chests": 4,
+    "clear_steps": 317,
+    "clear_battles": 6.125
+   }
+  ],
+  "cells": 3502,
+  "chests": 37,
+  "clear_steps": 1093,
+  "clear_battles": 19.78125
+ },
+ "ice_cave": {
+  "story_steps": 278,
+  "story_battles": 7.8125,
+  "floors": [
+   {
+    "map": "IceCaveB1",
+    "rate": 8,
+    "cells": 586,
+    "battle_cells": 566,
+    "chests": 5,
+    "clear_steps": 159,
+    "clear_battles": 4.40625
+   },
+   {
+    "map": "IceCaveB2",
+    "rate": 8,
+    "cells": 326,
+    "battle_cells": 315,
+    "chests": 3,
+    "clear_steps": 150,
+    "clear_battles": 3.75
+   },
+   {
+    "map": "IceCaveB3",
+    "rate": 8,
+    "cells": 359,
+    "battle_cells": 274,
+    "chests": 8,
+    "clear_steps": 134,
+    "clear_battles": 3.09375
+   }
+  ],
+  "cells": 1271,
+  "chests": 16,
+  "clear_steps": 443,
+  "clear_battles": 11.25
+ },
+ "castle_of_ordeals": {
+  "story_steps": 175,
+  "story_battles": 3.375,
+  "floors": [
+   {
+    "map": "CastleOrdeals1F",
+    "rate": 8,
+    "cells": 531,
+    "battle_cells": 0,
+    "chests": 0,
+    "clear_steps": 61,
+    "clear_battles": 0.0
+   },
+   {
+    "map": "CastleOrdeals2F",
+    "rate": 8,
+    "cells": 202,
+    "battle_cells": 193,
+    "chests": 1,
+    "clear_steps": 137,
+    "clear_battles": 3.4375
+   },
+   {
+    "map": "CastleOrdeals3F",
+    "rate": 8,
+    "cells": 121,
+    "battle_cells": 85,
+    "chests": 9,
+    "clear_steps": 97,
+    "clear_battles": 2.0
+   }
+  ],
+  "cells": 854,
+  "chests": 10,
+  "clear_steps": 295,
+  "clear_battles": 5.4375
+ },
+ "waterfall": {
+  "story_steps": 169,
+  "story_battles": 5.09375,
+  "floors": [
+   {
+    "map": "Waterfall",
+    "rate": 8,
+    "cells": 1069,
+    "battle_cells": 1060,
+    "chests": 6,
+    "clear_steps": 172,
+    "clear_battles": 5.28125
+   }
+  ],
+  "cells": 1069,
+  "chests": 6,
+  "clear_steps": 172,
+  "clear_battles": 5.28125
+ },
+ "sea_shrine": {
+  "story_steps": 362,
+  "story_battles": 10.59375,
+  "floors": [
+   {
+    "map": "SeaShrineB3",
+    "rate": 8,
+    "cells": 810,
+    "battle_cells": 763,
+    "chests": 4,
+    "clear_steps": 191,
+    "clear_battles": 5.3125
+   },
+   {
+    "map": "SeaShrineB4",
+    "rate": 8,
+    "cells": 836,
+    "battle_cells": 788,
+    "chests": 10,
+    "clear_steps": 257,
+    "clear_battles": 6.84375
+   },
+   {
+    "map": "SeaShrineB5",
+    "rate": 8,
+    "cells": 1055,
+    "battle_cells": 988,
+    "chests": 0,
+    "clear_steps": 143,
+    "clear_battles": 4.125
+   },
+   {
+    "map": "SeaShrineB2",
+    "rate": 8,
+    "cells": 885,
+    "battle_cells": 824,
+    "chests": 5,
+    "clear_steps": 268,
+    "clear_battles": 7.21875
+   },
+   {
+    "map": "SeaShrineB1",
+    "rate": 8,
+    "cells": 611,
+    "battle_cells": 0,
+    "chests": 13,
+    "clear_steps": 300,
+    "clear_battles": 0.0
+   }
+  ],
+  "cells": 4197,
+  "chests": 32,
+  "clear_steps": 1159,
+  "clear_battles": 23.5
+ },
+ "mirage_sky": {
+  "story_steps": 343,
+  "story_battles": 12.125,
+  "floors": [
+   {
+    "map": "MirageTower1F",
+    "rate": 8,
+    "cells": 532,
+    "battle_cells": 513,
+    "chests": 8,
+    "clear_steps": 82,
+    "clear_battles": 2.125
+   },
+   {
+    "map": "MirageTower2F",
+    "rate": 8,
+    "cells": 510,
+    "battle_cells": 499,
+    "chests": 10,
+    "clear_steps": 162,
+    "clear_battles": 4.9375
+   },
+   {
+    "map": "MirageTower3F",
+    "rate": 8,
+    "cells": 138,
+    "battle_cells": 132,
+    "chests": 0,
+    "clear_steps": 31,
+    "clear_battles": 0.84375
+   },
+   {
+    "map": "SkyPalace1F",
+    "rate": 8,
+    "cells": 270,
+    "battle_cells": 257,
+    "chests": 10,
+    "clear_steps": 204,
+    "clear_battles": 5.78125
+   },
+   {
+    "map": "SkyPalace2F",
+    "rate": 8,
+    "cells": 390,
+    "battle_cells": 361,
+    "chests": 10,
+    "clear_steps": 304,
+    "clear_battles": 8.21875
+   },
+   {
+    "map": "SkyPalace3F",
+    "rate": 8,
+    "cells": 446,
+    "battle_cells": 419,
+    "chests": 14,
+    "clear_steps": 178,
+    "clear_battles": 4.78125
+   },
+   {
+    "map": "SkyPalace4F",
+    "rate": 8,
+    "cells": 2687,
+    "battle_cells": 2686,
+    "chests": 0,
+    "clear_steps": 64,
+    "clear_battles": 1.96875
+   },
+   {
+    "map": "SkyPalace5F",
+    "rate": 24,
+    "cells": 171,
+    "battle_cells": 138,
+    "chests": 0,
+    "clear_steps": 53,
+    "clear_battles": 3.75
+   }
+  ],
+  "cells": 5144,
+  "chests": 52,
+  "clear_steps": 1078,
+  "clear_battles": 32.40625
+ },
+ "tof_revisited": {
+  "story_steps": 559,
+  "story_battles": 16.765625,
+  "floors": [
+   {
+    "map": "ToFR1F",
+    "rate": 8,
+    "cells": 640,
+    "battle_cells": 628,
+    "chests": 0,
+    "clear_steps": 143,
+    "clear_battles": 4.28125
+   },
+   {
+    "map": "ToFR2F",
+    "rate": 8,
+    "cells": 701,
+    "battle_cells": 662,
+    "chests": 0,
+    "clear_steps": 64,
+    "clear_battles": 1.8125
+   },
+   {
+    "map": "ToFR3F",
+    "rate": 8,
+    "cells": 668,
+    "battle_cells": 614,
+    "chests": 2,
+    "clear_steps": 89,
+    "clear_battles": 1.5625
+   },
+   {
+    "map": "ToFREarth",
+    "rate": 9,
+    "cells": 610,
+    "battle_cells": 578,
+    "chests": 0,
+    "clear_steps": 84,
+    "clear_battles": 2.8828125
+   },
+   {
+    "map": "ToFRFire",
+    "rate": 10,
+    "cells": 769,
+    "battle_cells": 742,
+    "chests": 4,
+    "clear_steps": 263,
+    "clear_battles": 9.0234375
+   },
+   {
+    "map": "ToFRWater",
+    "rate": 11,
+    "cells": 565,
+    "battle_cells": 476,
+    "chests": 0,
+    "clear_steps": 112,
+    "clear_battles": 3.4375
+   },
+   {
+    "map": "ToFRAir",
+    "rate": 12,
+    "cells": 315,
+    "battle_cells": 310,
+    "chests": 1,
+    "clear_steps": 141,
+    "clear_battles": 6.328125
+   },
+   {
+    "map": "ToFRChaos",
+    "rate": 1,
+    "cells": 427,
+    "battle_cells": 0,
+    "chests": 0,
+    "clear_steps": 37,
+    "clear_battles": 0.0
+   }
+  ],
+  "cells": 4695,
+  "chests": 7,
+  "clear_steps": 933,
+  "clear_battles": 29.328125
+ },
+ "bahamut_cave": {
+  "story_steps": 104,
+  "story_battles": 0.0,
+  "floors": [
+   {
+    "map": "BahamutCaveB1",
+    "rate": 8,
+    "cells": 67,
+    "battle_cells": 0,
+    "chests": 0,
+    "clear_steps": 51,
+    "clear_battles": 0.0
+   },
+   {
+    "map": "BahamutCaveB2",
+    "rate": 8,
+    "cells": 307,
+    "battle_cells": 0,
+    "chests": 0,
+    "clear_steps": 53,
+    "clear_battles": 0.0
+   }
+  ],
+  "cells": 374,
+  "chests": 0,
+  "clear_steps": 104,
+  "clear_battles": 0.0
+ }
+}

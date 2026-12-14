@@ -1,5 +1,5 @@
 """The classic (main-quest) dungeon floor on the Classic sites' construction path (playtest fix 4, CS-L196;
-docs/CLASSIC_SITES_PLAN.md "Playtest fix 4 (ice-cavern)"; ~/temp/ff-game/classic_pass/audit.md section 3).
+docs/CLASSIC_SITES_PLAN.md "Playtest fix 4 (ice-cavern)"; the old scratch folder's classic_pass/audit.md section 3).
 
 `ClassicFloor` is a `SiteFloor` (layouts/sites/site_floor.py) for a dungeon of the main quest: it takes the site rules
 (a wall top over a 2-row face everywhere, faces phased and edges made in code, every prop posed, every interactive

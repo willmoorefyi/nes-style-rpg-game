@@ -1,6 +1,6 @@
 """The Ice Cavern art pack's offline cutter (playtest fix 4, docs/CLASSIC_SITES_PLAN.md "Playtest fix 4 (ice-cavern)",
-CS-L190..199; the pack `~/temp/ff-game/r4/ice-cavern/pack`; the user's ChatGPT renders through the Drive exchange,
-2026-12-11). A copy of gen/ice_art_cut.py for the main-quest Ice Cavern (ice-cavern-b1 .. -b3).
+CS-L190..199; the pack `$TF_WIP_DIR/archive/job-packs/r4/ice-cavern/pack`; the user's ChatGPT renders through the Drive
+exchange, 2026-12-11). A copy of gen/ice_art_cut.py for the main-quest Ice Cavern (ice-cavern-b1 .. -b3).
 
   python3 -I assets-src/gen/ice_art_cut.py             # build gen/approved/town/ice_props.{png,json}
   python3 -I assets-src/gen/ice_art_cut.py --check     # rebuild in memory; exit 1 unless the committed outputs match

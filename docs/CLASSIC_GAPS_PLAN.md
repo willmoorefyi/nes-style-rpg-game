@@ -594,7 +594,7 @@ The adopted classic-piranha work:
 - The EF smoothing rule applies to new or regenerated approved sheets, not to a variant. `efSmoothRule.test.ts` is
   checked, and if it asks, the variant follows red_piranha's entry.
 
-**The user pack** goes in `~/temp/ff-game/classic-gaps/piranha_pack/`, as `user_packs2/<id>/`:
+**The user pack** goes in `$TF_WIP_DIR/packs/piranha_pack/` (its README and prompt: `terminal-fantasy-tools/specs/piranha_pack/`), as `user_packs2/<id>/`:
 
 - `current_x2.png` (the variant's idle at x2);
 - `poses_reference.png` (red_piranha's four poses recoloured by the variant's swap, enlarged);

@@ -3,7 +3,7 @@ assets-src/maps/wat-hrimfell-approach.yaml.
 
   python3 -I assets-src/tools/layouts/water/hrimfell_approach.py && python3 -I assets-src/tools/build_map.py wat-hrimfell-approach
 
-The cairn walk (M8: same-map transitions, layout only; design sheet ~/temp/ff-game/cs6/design/site_26.md 3; the
+The cairn walk (M8: same-map transitions, layout only; design sheet docs/sites/design/site_26.md 3; the
 Mistwood's pattern, fire/mistwood.py). The world door leads up into the first field, F0, whose north path leads into
 F1 through the drifts. Each of F1-F3 has its ways out on the sides the party did not come in by, each a short path into
 a snow drift; beside exactly one stands a waymark cairn (`cairn_guide`), beside the others a fallen cairn or nothing.

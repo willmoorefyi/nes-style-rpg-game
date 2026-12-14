@@ -51,19 +51,31 @@ def _png_bytes(img: Image.Image) -> bytes:
     return buf.getvalue()
 
 
-def cache_key(prompt: str, images: list[Image.Image], *, aspect_ratio: str, seed: int, model: str = DEFAULT_MODEL,
-              image_size: str | None = None) -> str:
-    """`image_size` enters the key only when it is set, so every older key is unchanged (pass KA-G)."""
+def cache_key(prompt: str, images: list[Image.Image | bytes], *, aspect_ratio: str, seed: int,
+              model: str = DEFAULT_MODEL, image_size: str | None = None) -> str:
+    """`image_size` enters the key only when it is set, so every older key is unchanged (pass KA-G). An entry of
+    `images` given as `bytes` is the sha256 digest of an input image's PNG bytes, for an image that is no longer
+    kept (closeout: generate.STYLE_REF_PNG_SHA256); it hashes exactly as the image did, so the key is unchanged."""
     h = hashlib.sha256()
     h.update(json.dumps({"backend": "gemini", "model": model, "prompt": prompt, "aspect": aspect_ratio, "seed": seed,
                          **({"image_size": image_size} if image_size else {})}).encode())
     for im in images:
-        h.update(hashlib.sha256(_png_bytes(im)).digest())
+        # a digest is a sha256's 32 bytes; anything else (a hex string's bytes, raw PNG bytes) would give a wrong key
+        assert not isinstance(im, bytes) or len(im) == hashlib.sha256().digest_size, \
+            f"cache_key: bytes in place of an image must be its 32-byte sha256 digest, got {len(im)} bytes"
+        h.update(im if isinstance(im, bytes) else hashlib.sha256(_png_bytes(im)).digest())
     return h.hexdigest()[:24]
 
 
 def is_cached(key: str) -> bool:
     return (CACHE / f"{key}.png").exists()
+
+
+def cached_image(key: str) -> Image.Image | None:
+    """The cached render of `key` as a cache hit returns it (RGBA), or None on a miss. It only reads: no request, no
+    cache write, no ledger row. generate()'s hit path, also used by generate.py's hero / NPC requests (closeout)."""
+    path = CACHE / f"{key}.png"
+    return Image.open(path).convert("RGBA") if path.exists() else None
 
 
 def generate(prompt: str, images: list[Image.Image], *, aspect_ratio: str, seed: int,
@@ -74,8 +86,9 @@ def generate(prompt: str, images: list[Image.Image], *, aspect_ratio: str, seed:
     blobs = [_png_bytes(im) for im in images]
     key = cache_key(prompt, images, aspect_ratio=aspect_ratio, seed=seed, model=model, image_size=image_size)
     path = CACHE / f"{key}.png"
-    if path.exists():
-        return Image.open(path).convert("RGBA")
+    hit = cached_image(key)
+    if hit is not None:
+        return hit
 
     from google.genai import types
     parts = [types.Part.from_bytes(data=b, mime_type="image/png") for b in blobs] + [types.Part.from_text(text=prompt)]

@@ -3,7 +3,7 @@ assets-src/maps/wat-hrimfell-2.yaml.
 
   python3 -I assets-src/tools/layouts/water/hrimfell_flame.py && python3 -I assets-src/tools/build_map.py wat-hrimfell-2
 
-The flame timer (M11; design sheet ~/temp/ff-game/cs6/design/site_26.md 4): three doorways north through the halls are
+The flame timer (M11; design sheet docs/sites/design/site_26.md 4): three doorways north through the halls are
 sealed with glacier ice. Lighting a giant's brazier (`CS26_KINDLE`, a timer's start flag, never a game flag) starts
 the flame (`timers: flame`, 30 steps): while it burns (`CS26_FLAME`) every seal on the floor is melted (the gates and
 patches read the flag), and when it goes out they freeze again. Every hall past a seal has its own brazier, so a

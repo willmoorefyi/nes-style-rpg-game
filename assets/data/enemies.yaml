@@ -3747,7 +3747,7 @@
     patternId: aggressive
     message: The Grey Alpha howls, and the pack answers!
     hits: 3
-# Pass CS-2 site bosses (the ELF sites 5-8, the user-approved design sheets ~/temp/ff-game/cs2/design/ with the user's
+# Pass CS-2 site bosses (the ELF sites 5-8, the user-approved design sheets docs/sites/design/ with the user's
 # rulings 2026-12-06): 133-136 in site order, each a palette variant of its base (A+C) shown big enough to read above
 # its escorts. Band B2 (sites 5, 6) and B3 (sites 7, 8); targets by the graduated levels L11 / L12 / L13 / L13
 # (ruling Q1). Measured by the seeded sim (the plan's CS-2 result).
@@ -3880,7 +3880,7 @@
     patternId: aggressive
     message: The Gaoler's chains whip loose, and he strikes faster!
     hits: 3
-# pass CS-3 (the EARTH sites 9, 10, 11 and 28; the user-approved design sheets ~/temp/ff-game/cs3/design/, 2026-12-08):
+# pass CS-3 (the EARTH sites 9, 10, 11 and 28; the user-approved design sheets docs/sites/design/, 2026-12-08):
 # the site bosses 137-140, numbered in build order (sites 9, 10, 11, then 28)
 - id: deep_delver
   name: Deep Delver

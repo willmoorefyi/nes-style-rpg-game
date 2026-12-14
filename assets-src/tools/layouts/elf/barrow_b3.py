@@ -1,5 +1,5 @@
 """The Elfheim Royal Barrow B3 (docs/CLASSIC_SITES_PLAN.md 7.1 site 5, cs05; band B2; design sheet
-~/temp/ff-game/cs2/design/site_05.md) -> assets-src/maps/elf-royal-barrow-b3.yaml.
+docs/sites/design/site_05.md) -> assets-src/maps/elf-royal-barrow-b3.yaml.
 
   python3 -I assets-src/tools/layouts/elf/barrow_b3.py && python3 -I assets-src/tools/build_map.py elf-royal-barrow-b3
 

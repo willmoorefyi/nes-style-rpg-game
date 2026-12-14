@@ -1,5 +1,5 @@
 """The ORDEAL region's Classic site doors on the world map (docs/CLASSIC_SITES_PLAN.md 7.1 ORDEAL, 7.2; pass CS-5;
-the self-approved design sheets ~/temp/ff-game/cs5/design/site_16.md .. site_18.md, under the user's 2026-12-09
+the self-approved design sheets docs/sites/design/site_16.md .. site_18.md, under the user's 2026-12-09
 ruling). World cells throughout, pinned by hand on the composed ground as the other regions' are (CS-L38, CS-L56).
 `world.py` adds the entrances and transitions after the compose, places the icons and look cells in its content step
 and adds the spots (`LATE_SPOTS`) and the landings (`LATE_LANDINGS`, CS-5).

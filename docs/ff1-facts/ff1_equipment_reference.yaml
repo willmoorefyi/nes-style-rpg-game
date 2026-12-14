@@ -1,0 +1,1317 @@
+title: FF1 (NES, North America 1990) equippable items
+version_note: 'ATK/HIT/CRIT and DEF/WT are the same in NES and the PS/GBA remakes for these 40 weapons / 40 armours (fandom lists the same numbers for every version); CRIT is the NES weapon-index value.
+  Job lists: fandom (all versions) cross-checked with StrategyWiki and RPGClassics; conflicts in `special`.'
+nes_bug: 'StrategyWiki: in the NES version the "strong against" monster-type bonuses never trigger (fixed in the remakes); elemental weapons likewise do nothing extra on NES (unverified for elements).'
+level_note: acq = the earliest way to get it, with the curve-model party level of the equivalent stage in this game
+sources:
+- https://finalfantasy.fandom.com/wiki/Final_Fantasy_weapons
+- https://finalfantasy.fandom.com/wiki/Final_Fantasy_armor
+- https://strategywiki.org/wiki/Final_Fantasy/Weapons
+- https://strategywiki.org/wiki/Final_Fantasy/Armor
+- https://shrines.rpgclassics.com/nes/ff1/weapons.shtml
+- https://shrines.rpgclassics.com/nes/ff1/armor.shtml
+- https://shrines.rpgclassics.com/nes/ff1/shields.shtml
+- https://shrines.rpgclassics.com/nes/ff1/helmets.shtml
+- https://shrines.rpgclassics.com/nes/ff1/gauntlets.shtml
+items:
+- key: small_dagger
+  nes: Small Dagger
+  remake: Knife
+  slot: weapon
+  attack: 5
+  hit: 10
+  crit: 2
+  jobs: Fi Kn Th Ni RM RW BM BW
+  shops:
+  - coneria 5
+  finds: []
+  earliest:
+    level: 1.0
+    how: coneria shop 5 G (S0)
+  in_game_as:
+  - small_knife
+- key: large_dagger
+  nes: Large Dagger
+  remake: Dagger
+  slot: weapon
+  attack: 7
+  hit: 10
+  crit: 10
+  jobs: Fi Kn Th Ni RM RW BM BW
+  shops:
+  - elfland 175
+  finds:
+  - Marsh Cave [S5]
+  earliest:
+    level: 3.6
+    how: elfland shop 175 G (after S2)
+  in_game_as: null
+- key: silver_knife
+  nes: Silver Knife
+  remake: Mythril Knife
+  slot: weapon
+  attack: 10
+  hit: 15
+  crit: 16
+  jobs: Fi Kn Th Ni RM RW BM BW
+  shops:
+  - crescent 800
+  finds:
+  - Coneria Castle (Mystic Key) [S8]
+  - Dwarf Cave [S9]
+  - Marsh Cave [S5]
+  earliest:
+    level: 8.6
+    how: Marsh Cave (S5-equivalent)
+  in_game_as:
+  - mythril_knife
+- key: catclaw
+  nes: CatClaw
+  remake: Cat Claws
+  slot: weapon
+  attack: 22
+  hit: 35
+  crit: 35
+  jobs: Kn Ni RW BW
+  shops:
+  - gaia 65000
+  finds:
+  - Castle of Ordeal (RPGClassics only) [S18]
+  earliest:
+    level: 25.2
+    how: gaia shop 65000 G (after S17)
+  in_game_as:
+  - cat_claw
+- key: rapier
+  nes: Rapier
+  remake: Rapier
+  slot: weapon
+  attack: 9
+  hit: 5
+  crit: 4
+  jobs: Fi Kn Th Ni RM RW
+  shops:
+  - coneria 10
+  finds: []
+  earliest:
+    level: 1.0
+    how: coneria shop 10 G (S0)
+  in_game_as:
+  - rapier
+- key: scimitar
+  nes: Scimitar
+  remake: Scimitar
+  slot: weapon
+  attack: 10
+  hit: 10
+  crit: 8
+  jobs: Fi Kn Th Ni RM RW
+  shops:
+  - pravoka 200
+  finds: []
+  earliest:
+    level: 2.9
+    how: pravoka shop 200 G (after S1)
+  in_game_as:
+  - scimitar
+- key: sabre
+  nes: Sabre
+  remake: Saber
+  slot: weapon
+  attack: 13
+  hit: 5
+  crit: 12
+  jobs: Fi Kn Th Ni RM RW
+  shops:
+  - elfland 450
+  - melmond 450
+  finds:
+  - Coneria Castle (Mystic Key) [S8]
+  earliest:
+    level: 3.6
+    how: elfland shop 450 G (after S2)
+  in_game_as: null
+- key: short_sword
+  nes: Short Sword
+  remake: Broadsword
+  slot: weapon
+  attack: 15
+  hit: 10
+  crit: 6
+  jobs: Fi Kn Ni RM RW
+  shops:
+  - pravoka 550
+  finds:
+  - Marsh Cave [S5]
+  earliest:
+    level: 2.9
+    how: pravoka shop 550 G (after S1)
+  in_game_as:
+  - short_sword
+- key: falchon
+  nes: Falchon
+  remake: Falchion
+  slot: weapon
+  attack: 15
+  hit: 10
+  crit: 15
+  jobs: Fi Kn Th Ni RM RW
+  shops:
+  - melmond 450
+  finds:
+  - Western Keep (Mystic Key) [S8]
+  earliest:
+    level: 11.0
+    how: Western Keep (Mystic Key) (S8-equivalent)
+  in_game_as:
+  - falchion
+- key: were_sword
+  nes: Were Sword
+  remake: Werebuster
+  slot: weapon
+  attack: 18
+  hit: 15
+  crit: 26
+  jobs: Fi Kn Ni RM RW
+  special: strong vs were (beast in PR)
+  shops: []
+  finds:
+  - Temple of Fiends (Mystic Key) [S8]
+  earliest:
+    level: 11.0
+    how: Temple of Fiends (Mystic Key) (S8-equivalent)
+  in_game_as: null
+- key: rune_sword
+  nes: Rune Sword
+  remake: Rune Blade
+  slot: weapon
+  attack: 18
+  hit: 15
+  crit: 27
+  jobs: Fi Kn Th Ni RM RW
+  special: strong vs mage/magic
+  shops: []
+  finds:
+  - Temple of Fiends (Mystic Key) [S8]
+  earliest:
+    level: 11.0
+    how: Temple of Fiends (Mystic Key) (S8-equivalent)
+  in_game_as: null
+- key: dragon_sword
+  nes: Dragon Sword
+  remake: Wyrmkiller
+  slot: weapon
+  attack: 19
+  hit: 15
+  crit: 22
+  jobs: Fi Kn Th Ni RM RW
+  special: strong vs dragon
+  shops: []
+  finds:
+  - Dwarf Cave (Mystic Key) [S9]
+  earliest:
+    level: 11.0
+    how: Dwarf Cave (Mystic Key) (S9-equivalent)
+  in_game_as: null
+- key: coral_sword
+  nes: Coral Sword
+  remake: Coral Sword
+  slot: weapon
+  attack: 19
+  hit: 15
+  crit: 25
+  jobs: Fi Kn Th Ni RM RW
+  special: strong vs aquatic
+  shops: []
+  finds:
+  - Earth Cave [S11]
+  earliest:
+    level: 14.4
+    how: Earth Cave (S11-equivalent)
+  in_game_as:
+  - coral_sword
+- key: long_sword
+  nes: Long Sword
+  remake: Longsword
+  slot: weapon
+  attack: 20
+  hit: 10
+  crit: 13
+  jobs: Fi Kn Ni RM RW
+  shops:
+  - melmond 1500
+  finds: []
+  earliest:
+    level: 11.4
+    how: melmond shop 1500 G (after S10)
+  in_game_as: null
+- key: giant_sword
+  nes: Giant Sword
+  remake: Great Sword
+  slot: weapon
+  attack: 21
+  hit: 20
+  crit: 23
+  jobs: Fi Kn Ni RM RW
+  special: strong vs giant
+  shops: []
+  finds:
+  - Gurgu Volcano [S15]
+  earliest:
+    level: 22.0
+    how: Gurgu Volcano (S15-equivalent)
+  in_game_as: null
+- key: bane_sword
+  nes: Bane Sword
+  remake: Razer
+  slot: weapon
+  attack: 22
+  hit: 20
+  crit: 37
+  jobs: Kn Ni RW
+  item_spell: BANE (Scourge)
+  shops: []
+  finds:
+  - Sky Castle [S28]
+  earliest:
+    level: 34.3
+    how: Sky Castle (S28-equivalent)
+  in_game_as: null
+- key: silver_sword
+  nes: Silver Sword
+  remake: Mythril Sword
+  slot: weapon
+  attack: 23
+  hit: 15
+  crit: 17
+  jobs: Fi Kn Ni RM RW
+  shops:
+  - elfland 4000
+  - crescent 4000
+  finds: []
+  earliest:
+    level: 3.6
+    how: elfland shop 4000 G (after S2)
+  in_game_as:
+  - mythril_sword
+- key: vorpal
+  nes: Vorpal
+  remake: Vorpal Sword
+  slot: weapon
+  attack: 24
+  hit: 25
+  crit: 34
+  jobs: Kn Ni RW
+  shops: []
+  finds:
+  - Mirage Tower [S27]
+  earliest:
+    level: 30.7
+    how: Mirage Tower (S27-equivalent)
+  in_game_as:
+  - vorpal_sword
+- key: flame_sword
+  nes: Flame Sword
+  remake: Flame Sword
+  slot: weapon
+  attack: 26
+  hit: 20
+  crit: 20
+  jobs: Fi Kn Ni RM RW
+  special: fire element; strong vs undead/regenerative (vs ICE per RPGClassics)
+  shops: []
+  finds:
+  - Ice Cave [S16]
+  earliest:
+    level: 24.6
+    how: Ice Cave (S16-equivalent)
+  in_game_as:
+  - flame_sword
+- key: ice_sword
+  nes: Ice Sword
+  remake: Ice Brand
+  slot: weapon
+  attack: 29
+  hit: 25
+  crit: 21
+  jobs: Fi Kn Ni RM RW
+  special: ice element (strong vs FIRE monsters)
+  shops: []
+  finds:
+  - Gurgu Volcano [S15]
+  - Castle of Ordeal (remake) [S18]
+  earliest:
+    level: 22.0
+    how: Gurgu Volcano (S15-equivalent)
+  in_game_as:
+  - ice_brand
+- key: defense
+  nes: Defense
+  remake: Defender
+  slot: weapon
+  attack: 30
+  hit: 35
+  crit: 32
+  jobs: Kn Ni RW
+  item_spell: RUSE (Blink)
+  shops: []
+  finds:
+  - Waterfall [S21]
+  earliest:
+    level: 29.2
+    how: Waterfall (S21-equivalent)
+  in_game_as:
+  - defender
+- key: sun_sword
+  nes: Sun Sword
+  remake: Sun Blade
+  slot: weapon
+  attack: 32
+  hit: 30
+  crit: 24
+  jobs: Fi Kn Ni RM RW
+  special: strong vs undead
+  shops: []
+  finds:
+  - Mirage Tower [S27]
+  earliest:
+    level: 30.7
+    how: Mirage Tower (S27-equivalent)
+  in_game_as:
+  - sun_blade
+- key: katana
+  nes: Katana
+  remake: Sasuke's Blade
+  slot: weapon
+  attack: 33
+  hit: 35
+  crit: 38
+  jobs: Ni
+  shops: []
+  finds:
+  - Sky Castle [S28]
+  - Temple of Fiends (past) [S30]
+  earliest:
+    level: 34.3
+    how: Sky Castle (S28-equivalent)
+  in_game_as: null
+- key: xcalber
+  nes: Xcalber
+  remake: Excalibur
+  slot: weapon
+  attack: 45
+  hit: 35
+  crit: 39
+  jobs: Kn
+  special: strong vs all types/elements
+  shops: []
+  finds:
+  - 'Dwarf Cave: Smith, for Adamant [S31]'
+  earliest:
+    level: 36.0
+    how: 'Dwarf Cave: Smith, for Adamant (S31-equivalent)'
+  in_game_as:
+  - excalibur
+- key: masmune
+  nes: Masmune
+  remake: Masamune
+  slot: weapon
+  attack: 56
+  hit: 50
+  crit: 40
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  shops: []
+  finds:
+  - Temple of Fiends (past) [S30]
+  earliest:
+    level: 35.7
+    how: Temple of Fiends (past) (S30-equivalent)
+  in_game_as:
+  - masamune
+- key: wooden_nunchuck
+  nes: Wooden Nunchuck
+  remake: Nunchaku
+  slot: weapon
+  attack: 12
+  hit: 0
+  crit: 1
+  jobs: Ni BB Ma
+  shops:
+  - coneria 10
+  finds: []
+  earliest:
+    level: 1.0
+    how: coneria shop 10 G (S0)
+  in_game_as:
+  - wooden_nunchaku
+- key: iron_nunchuck
+  nes: Iron Nunchuck
+  remake: Iron Nunchaku
+  slot: weapon
+  attack: 16
+  hit: 0
+  crit: 9
+  jobs: Ni BB Ma
+  shops:
+  - elfland 200
+  finds: []
+  earliest:
+    level: 3.6
+    how: elfland shop 200 G (after S2)
+  in_game_as:
+  - iron_nunchaku
+- key: hand_axe
+  nes: Hand Axe
+  remake: Battle Axe
+  slot: weapon
+  attack: 16
+  hit: 5
+  crit: 7
+  jobs: Fi Kn Ni
+  shops:
+  - pravoka 550
+  finds: []
+  earliest:
+    level: 2.9
+    how: pravoka shop 550 G (after S1)
+  in_game_as:
+  - hand_axe
+- key: great_axe
+  nes: Great Axe
+  remake: Great Axe
+  slot: weapon
+  attack: 22
+  hit: 5
+  crit: 14
+  jobs: Fi Kn Ni
+  shops: []
+  finds:
+  - Titan's Tunnel [S12]
+  earliest:
+    level: 15.1
+    how: Titan's Tunnel (S12-equivalent)
+  in_game_as:
+  - great_axe
+- key: silver_axe
+  nes: Silver Axe
+  remake: Mythril Axe
+  slot: weapon
+  attack: 25
+  hit: 10
+  crit: 19
+  jobs: Fi Kn Ni
+  shops:
+  - crescent 4500
+  finds:
+  - Gurgu Volcano [S15]
+  earliest:
+    level: 17.1
+    how: crescent shop 4500 G (after S13)
+  in_game_as: null
+- key: light_axe
+  nes: Light Axe
+  remake: Light Axe
+  slot: weapon
+  attack: 28
+  hit: 15
+  crit: 29
+  jobs: Fi Kn Ni
+  special: strong vs undead (remake)
+  item_spell: HRM2 (Diara)
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as: null
+- key: iron_hammer
+  nes: Iron Hammer
+  remake: Hammer
+  slot: weapon
+  attack: 9
+  hit: 0
+  crit: 5
+  jobs: Fi Kn Ni WM WW
+  shops:
+  - coneria 10
+  - pravoka 10
+  finds: []
+  earliest:
+    level: 1.0
+    how: coneria shop 10 G (S0)
+  in_game_as:
+  - hammer
+- key: silver_hammer
+  nes: Silver Hammer
+  remake: Mythril Hammer
+  slot: weapon
+  attack: 12
+  hit: 5
+  crit: 18
+  jobs: Fi Kn Ni WM WW
+  shops:
+  - crescent 2500
+  finds:
+  - Elf Castle (Mystic Key) [S8]
+  earliest:
+    level: 11.0
+    how: Elf Castle (Mystic Key) (S8-equivalent)
+  in_game_as:
+  - mythril_hammer
+- key: thors_hammer
+  nes: Thor's Hammer
+  remake: Thor's Hammer
+  slot: weapon
+  attack: 18
+  hit: 15
+  crit: 36
+  jobs: Kn Ni WW
+  item_spell: LIT2 (Thundara)
+  shops: []
+  finds:
+  - Mirage Tower [S27]
+  earliest:
+    level: 30.7
+    how: Mirage Tower (S27-equivalent)
+  in_game_as:
+  - thor_hammer
+- key: wooden_staff
+  nes: Wooden Staff
+  remake: Staff
+  slot: weapon
+  attack: 6
+  hit: 0
+  crit: 3
+  jobs: Fi Kn Ni BB Ma RM RW WM WW BM BW
+  shops:
+  - coneria 5
+  finds:
+  - Earth Cave [S11]
+  - Gurgu Volcano [S15]
+  earliest:
+    level: 1.0
+    how: coneria shop 5 G (S0)
+  in_game_as:
+  - staff
+- key: power_staff
+  nes: Power Staff
+  remake: Power Staff
+  slot: weapon
+  attack: 12
+  hit: 0
+  crit: 28
+  jobs: Fi Kn Ni BB Ma WM WW BM BW
+  shops: []
+  finds:
+  - Western Keep (Astos's castle) [S6]
+  earliest:
+    level: 10.5
+    how: Western Keep (Astos's castle) (S6-equivalent)
+  in_game_as:
+  - power_staff
+- key: iron_staff
+  nes: Iron Staff
+  remake: Crosier
+  slot: weapon
+  attack: 14
+  hit: 0
+  crit: 11
+  jobs: Fi Kn Ni BB Ma
+  shops:
+  - elfland 200
+  - melmond 200
+  finds:
+  - Coneria Castle (Mystic Key) [S8]
+  earliest:
+    level: 3.6
+    how: elfland shop 200 G (after S2)
+  in_game_as: null
+- key: heal_staff
+  nes: Heal Staff
+  remake: Healing Staff
+  slot: weapon
+  attack: 6
+  hit: 0
+  crit: 30
+  jobs: Ni WM WW
+  item_spell: HEAL
+  shops: []
+  finds:
+  - Castle of Ordeal [S18]
+  earliest:
+    level: 26.4
+    how: Castle of Ordeal (S18-equivalent)
+  in_game_as: null
+- key: mage_staff
+  nes: Mage Staff
+  remake: Mage's Staff
+  slot: weapon
+  attack: 12
+  hit: 10
+  crit: 31
+  jobs: Ni BM BW
+  item_spell: FIR2 (Fira)
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as: null
+- key: wizard_staff
+  nes: Wizard Staff
+  remake: Wizard's Staff
+  slot: weapon
+  attack: 15
+  hit: 15
+  crit: 33
+  jobs: BW
+  item_spell: CONF (Confuse)
+  shops: []
+  finds:
+  - Waterfall [S21]
+  earliest:
+    level: 29.2
+    how: Waterfall (S21-equivalent)
+  in_game_as:
+  - wizard_staff
+- key: cloth
+  nes: Cloth
+  remake: Clothes
+  slot: armor
+  defense: 1
+  weight: 2
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  shops:
+  - coneria 10
+  finds:
+  - Ice Cave [S16]
+  - Sky Castle [S28]
+  earliest:
+    level: 1.0
+    how: coneria shop 10 G (S0)
+  in_game_as:
+  - cloth
+- key: wooden_armor
+  nes: Wooden Armor
+  remake: Leather Armor
+  slot: armor
+  defense: 4
+  weight: 8
+  jobs: Fi Kn Th Ni BB Ma RM RW
+  shops:
+  - coneria 50
+  - pravoka 50
+  finds: []
+  earliest:
+    level: 1.0
+    how: coneria shop 50 G (S0)
+  in_game_as:
+  - leather_armor
+  - wooden_armor
+- key: chain_armor
+  nes: Chain Armor
+  remake: Chain Mail
+  slot: armor
+  defense: 15
+  weight: 15
+  jobs: Fi Kn Ni RM RW
+  shops:
+  - coneria 80
+  - pravoka 80
+  finds: []
+  earliest:
+    level: 1.0
+    how: coneria shop 80 G (S0)
+  in_game_as:
+  - chain_mail
+- key: iron_armor
+  nes: Iron Armor
+  remake: Iron Armor
+  slot: armor
+  defense: 24
+  weight: 23
+  jobs: Fi Kn Ni
+  shops:
+  - pravoka 800
+  - elfland 800
+  finds:
+  - Marsh Cave [S5]
+  - Coneria Castle (Mystic Key) [S8]
+  earliest:
+    level: 2.9
+    how: pravoka shop 800 G (after S1)
+  in_game_as:
+  - iron_armor
+- key: steel_armor
+  nes: Steel Armor
+  remake: Knight's Armor
+  slot: armor
+  defense: 34
+  weight: 33
+  jobs: Fi Kn
+  shops:
+  - melmond 45000
+  finds: []
+  earliest:
+    level: 11.4
+    how: melmond shop 45000 G (after S10)
+  in_game_as: null
+- key: silver_armor
+  nes: Silver Armor
+  remake: Mythril Mail
+  slot: armor
+  defense: 18
+  weight: 8
+  jobs: Fi Kn Ni RM RW
+  shops:
+  - crescent 7500
+  finds:
+  - Dwarf Cave (Mystic Key) [S9]
+  earliest:
+    level: 11.0
+    how: Dwarf Cave (Mystic Key) (S9-equivalent)
+  in_game_as:
+  - mythril_mail
+- key: flame_armor
+  nes: Flame Armor
+  remake: Flame Mail
+  slot: armor
+  defense: 34
+  weight: 10
+  jobs: Fi Kn Ni
+  special: resists ice
+  shops: []
+  finds:
+  - Gurgu Volcano [S15]
+  earliest:
+    level: 22.0
+    how: Gurgu Volcano (S15-equivalent)
+  in_game_as: null
+- key: ice_armor
+  nes: Ice Armor
+  remake: Ice Armor
+  slot: armor
+  defense: 34
+  weight: 10
+  jobs: Fi Kn Ni
+  special: resists fire
+  shops: []
+  finds:
+  - Ice Cave [S16]
+  earliest:
+    level: 24.6
+    how: Ice Cave (S16-equivalent)
+  in_game_as: null
+- key: opal_armor
+  nes: Opal Armor
+  remake: Diamond Armor
+  slot: armor
+  defense: 42
+  weight: 10
+  jobs: Kn
+  special: resists lightning (fandom; not on RPGClassics)
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as:
+  - opal_armor
+  - diamond_armor
+- key: dragon_armor
+  nes: Dragon Armor
+  remake: Dragon Mail
+  slot: armor
+  defense: 42
+  weight: 10
+  jobs: Kn
+  special: resists fire, ice, lightning
+  shops: []
+  finds:
+  - Mirage Tower [S27]
+  earliest:
+    level: 30.7
+    how: Mirage Tower (S27-equivalent)
+  in_game_as:
+  - dragon_armor
+- key: white_shirt
+  nes: White Shirt
+  remake: White Robe
+  slot: armor
+  defense: 24
+  weight: 2
+  jobs: WW
+  special: resists fire, death (fandom)
+  item_spell: INV2 (Invisira)
+  shops: []
+  finds:
+  - Sky Castle [S28]
+  earliest:
+    level: 34.3
+    how: Sky Castle (S28-equivalent)
+  in_game_as:
+  - white_robe
+- key: black_shirt
+  nes: Black Shirt
+  remake: Black Robe
+  slot: armor
+  defense: 24
+  weight: 2
+  jobs: BW
+  special: resists ice, time (fandom); RPGClassics adds Ni
+  item_spell: ICE2 (Blizzara)
+  shops: []
+  finds:
+  - Sky Castle [S28]
+  earliest:
+    level: 34.3
+    how: Sky Castle (S28-equivalent)
+  in_game_as:
+  - black_robe
+- key: copper_bracelet
+  nes: Copper Bracelet
+  remake: Copper Armlet
+  slot: armor
+  defense: 4
+  weight: 1
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  shops:
+  - elfland 1000
+  finds:
+  - Marsh Cave [S5]
+  earliest:
+    level: 3.6
+    how: elfland shop 1000 G (after S2)
+  in_game_as: null
+- key: silver_bracelet
+  nes: Silver Bracelet
+  remake: Silver Armlet
+  slot: armor
+  defense: 15
+  weight: 1
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  shops:
+  - melmond 5000
+  finds:
+  - Marsh Cave [S5]
+  earliest:
+    level: 8.6
+    how: Marsh Cave (S5-equivalent)
+  in_game_as:
+  - silver_armlet
+- key: gold_bracelet
+  nes: Gold Bracelet
+  remake: Ruby Armlet
+  slot: armor
+  defense: 24
+  weight: 1
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  shops:
+  - gaia 50000
+  finds:
+  - Castle of Ordeal [S18]
+  earliest:
+    level: 25.2
+    how: gaia shop 50000 G (after S17)
+  in_game_as:
+  - gold_armlet
+- key: opal_bracelet
+  nes: Opal Bracelet
+  remake: Diamond Armlet
+  slot: armor
+  defense: 34
+  weight: 1
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as:
+  - opal_armlet
+  - diamond_armlet
+- key: wooden_shield
+  nes: Wooden Shield
+  remake: Leather Shield
+  slot: shield
+  defense: 2
+  weight: 0
+  jobs: Fi Kn Ni
+  shops:
+  - pravoka 15
+  finds:
+  - Earth Cave [S11]
+  earliest:
+    level: 2.9
+    how: pravoka shop 15 G (after S1)
+  in_game_as:
+  - wooden_shield
+- key: buckler
+  nes: Buckler
+  remake: Buckler
+  slot: shield
+  defense: 2
+  weight: 0
+  jobs: Fi Kn Th Ni RM RW
+  shops:
+  - crescent 2500
+  finds: []
+  earliest:
+    level: 17.1
+    how: crescent shop 2500 G (after S13)
+  in_game_as: null
+- key: iron_shield
+  nes: Iron Shield
+  remake: Iron Shield
+  slot: shield
+  defense: 4
+  weight: 0
+  jobs: Fi Kn Ni
+  shops:
+  - elfland 100
+  finds:
+  - Coneria Castle (RPGClassics) [S8]
+  earliest:
+    level: 3.6
+    how: elfland shop 100 G (after S2)
+  in_game_as:
+  - iron_shield
+- key: silver_shield
+  nes: Silver Shield
+  remake: Mythril Shield
+  slot: shield
+  defense: 8
+  weight: 0
+  jobs: Fi Kn Ni
+  shops:
+  - crescent 2500
+  finds:
+  - Earth Cave [S11]
+  - Gurgu Volcano [S15]
+  earliest:
+    level: 14.4
+    how: Earth Cave (S11-equivalent)
+  in_game_as:
+  - mythril_shield
+- key: flame_shield
+  nes: Flame Shield
+  remake: Flame Shield
+  slot: shield
+  defense: 12
+  weight: 0
+  jobs: Fi Kn Ni
+  special: resists ice
+  shops: []
+  finds:
+  - Gurgu Volcano [S15]
+  earliest:
+    level: 22.0
+    how: Gurgu Volcano (S15-equivalent)
+  in_game_as: null
+- key: ice_shield
+  nes: Ice Shield
+  remake: Ice Shield
+  slot: shield
+  defense: 12
+  weight: 0
+  jobs: Fi Kn Ni
+  special: resists fire
+  shops: []
+  finds:
+  - Ice Cave [S16]
+  earliest:
+    level: 24.6
+    how: Ice Cave (S16-equivalent)
+  in_game_as: null
+- key: opal_shield
+  nes: Opal Shield
+  remake: Diamond Shield
+  slot: shield
+  defense: 16
+  weight: 0
+  jobs: Kn
+  special: resists lightning (fandom)
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  - Sky Castle [S28]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as:
+  - diamond_shield
+- key: aegis_shield
+  nes: Aegis Shield
+  remake: Aegis Shield
+  slot: shield
+  defense: 16
+  weight: 0
+  jobs: Kn
+  special: resists stone (GLANCE)
+  shops: []
+  finds:
+  - Mirage Tower [S27]
+  earliest:
+    level: 30.7
+    how: Mirage Tower (S27-equivalent)
+  in_game_as:
+  - aegis_shield
+- key: procape
+  nes: ProCape
+  remake: Protect Cloak
+  slot: shield
+  defense: 8
+  weight: 2
+  jobs: Fi Kn Th Ni RM RW WM WW BM BW
+  shops: []
+  finds:
+  - Sky Castle [S28]
+  - Temple of Fiends (past) [S30]
+  earliest:
+    level: 34.3
+    how: Sky Castle (S28-equivalent)
+  in_game_as: null
+- key: cap
+  nes: Cap
+  remake: Leather Cap
+  slot: helmet
+  defense: 1
+  weight: 1
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  special: 'RPGClassics: all but BB/Ma'
+  shops:
+  - elfland 80
+  finds:
+  - Temple of Fiends [S0]
+  earliest:
+    level: 2.7
+    how: Temple of Fiends (S0-equivalent)
+  in_game_as:
+  - cap
+- key: wooden_helmet
+  nes: Wooden Helmet
+  remake: Helm
+  slot: helmet
+  defense: 3
+  weight: 3
+  jobs: Fi Kn Ni
+  shops:
+  - elfland 100
+  finds:
+  - Dwarf Cave [S9]
+  earliest:
+    level: 3.6
+    how: elfland shop 100 G (after S2)
+  in_game_as:
+  - iron_helm
+- key: iron_helmet
+  nes: Iron Helmet
+  remake: Great Helm
+  slot: helmet
+  defense: 5
+  weight: 5
+  jobs: Fi Kn Ni
+  shops:
+  - melmond 450
+  finds:
+  - Dwarf Cave (Mystic Key) [S9]
+  earliest:
+    level: 11.0
+    how: Dwarf Cave (Mystic Key) (S9-equivalent)
+  in_game_as: null
+- key: silver_helmet
+  nes: Silver Helmet
+  remake: Mythril Helm
+  slot: helmet
+  defense: 6
+  weight: 3
+  jobs: Fi Kn Ni
+  shops:
+  - crescent 2500
+  finds:
+  - Titan's Tunnel [S12]
+  - Gurgu Volcano [S15]
+  - Sky Castle [S28]
+  earliest:
+    level: 15.1
+    how: Titan's Tunnel (S12-equivalent)
+  in_game_as:
+  - mythril_helm
+- key: opal_helmet
+  nes: Opal Helmet
+  remake: Diamond Helm
+  slot: helmet
+  defense: 8
+  weight: 3
+  jobs: Kn
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as:
+  - opal_helm
+  - diamond_helm
+- key: heal_helmet
+  nes: Heal Helmet
+  remake: Healing Helm
+  slot: helmet
+  defense: 6
+  weight: 3
+  jobs: Kn Ni
+  item_spell: HEAL
+  shops: []
+  finds:
+  - Mirage Tower [S27]
+  - Sky Castle [S28]
+  earliest:
+    level: 30.7
+    how: Mirage Tower (S27-equivalent)
+  in_game_as: null
+- key: ribbon
+  nes: Ribbon
+  remake: Ribbon
+  slot: helmet
+  defense: 1
+  weight: 1
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  special: 'resists all elements and statuses (NES: bugged/partial, "supposed to")'
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  - Waterfall [S21]
+  - Sky Castle [S28]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as: null
+- key: gloves
+  nes: Gloves
+  remake: Leather Gloves
+  slot: gloves
+  defense: 1
+  weight: 1
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  shops:
+  - pravoka 60
+  finds: []
+  earliest:
+    level: 2.9
+    how: pravoka shop 60 G (after S1)
+  in_game_as: null
+- key: copper_gauntlet
+  nes: Copper Gauntlet
+  remake: Bronze Gloves
+  slot: gloves
+  defense: 2
+  weight: 3
+  jobs: Fi Kn Ni
+  shops:
+  - melmond 200
+  finds:
+  - Elf Castle (Mystic Key) [S8]
+  earliest:
+    level: 11.0
+    how: Elf Castle (Mystic Key) (S8-equivalent)
+  in_game_as: null
+- key: iron_gauntlet
+  nes: Iron Gauntlet
+  remake: Steel Gloves
+  slot: gloves
+  defense: 4
+  weight: 5
+  jobs: Fi Kn Ni
+  shops:
+  - melmond 750
+  finds:
+  - Western Keep (Mystic Key) [S8]
+  - Castle of Ordeal [S18]
+  earliest:
+    level: 11.0
+    how: Western Keep (Mystic Key) (S8-equivalent)
+  in_game_as: null
+- key: silver_gauntlet
+  nes: Silver Gauntlet
+  remake: Mythril Gloves
+  slot: gloves
+  defense: 6
+  weight: 3
+  jobs: Fi Kn Ni RW
+  special: 'RPGClassics/SW: RM too'
+  shops:
+  - crescent 2500
+  finds:
+  - Gurgu Volcano [S15]
+  - Ice Cave [S16]
+  earliest:
+    level: 17.1
+    how: crescent shop 2500 G (after S13)
+  in_game_as: null
+- key: zeus_gauntlet
+  nes: Zeus Gauntlet
+  remake: Gauntlets
+  slot: gloves
+  defense: 6
+  weight: 3
+  jobs: Kn Ni RW
+  item_spell: LIT2 (Thundara)
+  shops: []
+  finds:
+  - Castle of Ordeal [S18]
+  earliest:
+    level: 26.4
+    how: Castle of Ordeal (S18-equivalent)
+  in_game_as: null
+- key: power_gauntlet
+  nes: Power Gauntlet
+  remake: Giant's Gloves
+  slot: gloves
+  defense: 6
+  weight: 3
+  jobs: Kn Ni RW
+  special: 'RPGClassics/SW: Fi, RM too'
+  item_spell: SABR (Saber)
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as: null
+- key: opal_gauntlet
+  nes: Opal Gauntlet
+  remake: Diamond Gloves
+  slot: gloves
+  defense: 8
+  weight: 3
+  jobs: Kn
+  shops: []
+  finds:
+  - Sea Shrine [S24]
+  - Sky Castle [S28]
+  earliest:
+    level: 28.9
+    how: Sea Shrine (S24-equivalent)
+  in_game_as: null
+- key: proring
+  nes: ProRing
+  remake: Protect Ring
+  slot: gloves
+  defense: 8
+  weight: 1
+  jobs: Fi Kn Th Ni BB Ma RM RW WM WW BM BW
+  special: resists instant death
+  shops:
+  - gaia 20000
+  finds:
+  - Sky Castle [S28]
+  - Temple of Fiends (past) [S30]
+  earliest:
+    level: 25.2
+    how: gaia shop 20000 G (after S17)
+  in_game_as: null

@@ -29,10 +29,11 @@ from gen import bedrock as B
 from gen import monster as M
 from gen import spec as S
 from gen.monster_br_poses import BOX, CANVAS, FEET, KEY, guide, prompt  # noqa: F401 (the 2x2 guide and text)
+from gen.wip import wip_dir
 
 HERE = Path(__file__).resolve().parent
 SPEC = HERE / "monster_br.yaml"
-REVIEW = Path.home() / "temp" / "ff-game" / "ef" / "bedrock"
+REVIEW = wip_dir("review", "ef", "bedrock")                  # $TF_WIP_DIR/review/ef/bedrock (gen/wip.py)
 MODEL = "ultra"                                               # default; a variation may name `model: sd35`
 MODELS = ("ultra", "sd35", "structure")
 PURPOSE = "ef_sheet"

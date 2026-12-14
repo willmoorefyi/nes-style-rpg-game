@@ -1,4 +1,4 @@
-"""Pass CS-4 (docs/CLASSIC_SITES_PLAN.md 7.1 FIRE, 9.5; the self-approved design sheets ~/temp/ff-game/cs4/design/):
+"""Pass CS-4 (docs/CLASSIC_SITES_PLAN.md 7.1 FIRE, 9.5; the self-approved design sheets docs/sites/design/):
 what the FIRE region's four Classic sites share: their band (B5 for reach, the canoe country, CS-L64; the first floors
 of sites 12 and 13 keep B4 treasure), their fight tables (by theme from the band pools, D-CS8), the CS-4 art pack's
 cells (`gen/approved/town/cs4_sites`, `cs4_<piece>_<r>_<c>`) and the helpers the floors share: a two-state swap

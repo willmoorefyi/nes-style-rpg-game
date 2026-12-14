@@ -1,6 +1,7 @@
-"""The site edges made in code, part 2 (CS-2 fix, lesson L19; ~/temp/ff-game/cs2_texture_pack/README.md 5, E4-E7):
-the floor shadows of the walls, the ceiling rims and corners, the face ends and the side-wall joins, the rubble decals, computed per px
-from the ceiling's and the face's own colours (site_edges.py holds E1-E3 and the shared helpers)."""
+"""The site edges made in code, part 2 (CS-2 fix, lesson L19; the old scratch folder's cs2_texture_pack/README.md 5,
+E4-E7): the floor shadows of the walls, the ceiling rims and corners, the face ends and the side-wall joins, the rubble
+decals, computed per px from the ceiling's and the face's own colours (site_edges.py holds E1-E3 and the shared
+helpers)."""
 from __future__ import annotations
 
 import zlib

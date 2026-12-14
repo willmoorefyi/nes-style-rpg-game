@@ -3,7 +3,7 @@ assets-src/maps/ord-stormspire-4.yaml.
 
   python3 -I assets-src/tools/layouts/ordeal/stormspire_4.py && python3 -I assets-src/tools/build_map.py ord-stormspire-4
 
-The crown (design sheet ~/temp/ff-game/cs5/design/site_16.md 3, 4): the summoners' circle and the storm altar stand in
+The crown (design sheet docs/sites/design/site_16.md 3, 4): the summoners' circle and the storm altar stand in
 the north hall, reached from the south hall by one narrow lane; the storm blows down it (no way up) while the crown's
 great louvre stands open. Wheel D, in the south hall, trades the lane's gust for the west niche's: unset the niche (the
 last storm-caller and his chest) is open, set the lane is still and the niche blows. The Tempest waits at the lane's

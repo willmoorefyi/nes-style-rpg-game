@@ -7,7 +7,7 @@ The timbered mouth on the Duergar range's west face (the world door `ert_deepmin
 adit to the haulage way. West: the office (the ledger, the tinker's schematics) and the powder magazine, where the
 made-up charges still hang (CS09_CHARGES). East: the first fall across the haulage way (CS09_BLAST_HAULAGE); behind it
 the cart yard, whose one cart runs down the incline to B2 (one way). The way back up is the ladderway: its trapdoor in
-the yard floor opens only from below (design sheet ~/temp/ff-game/cs3/design/site_09.md 3).
+the yard floor opens only from below (design sheet docs/sites/design/site_09.md 3).
 """
 from __future__ import annotations
 

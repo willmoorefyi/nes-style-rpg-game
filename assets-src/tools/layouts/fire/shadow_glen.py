@@ -3,7 +3,7 @@
   python3 -I assets-src/tools/layouts/fire/shadow_glen.py && python3 -I assets-src/tools/build_map.py fir-shadow-glen
 
 The ravine out of the Mistwood's last glade comes down at the glen's south gate (design sheet
-~/temp/ff-game/cs4/design/site_13.md 4). The hidden village of the ninja guild: the gate, four houses (shuttered until Mistfang falls, then open: their rooms are
+docs/sites/design/site_13.md 4). The hidden village of the ninja guild: the gate, four houses (shuttered until Mistfang falls, then open: their rooms are
 `fire/shadow_glen_homes.py`), the
 open storehouse, the koi pool with its stepping stones to the islet, the gate shrine; the dojo stands on the north
 terrace above a wall, and the one stair up through it is held by Mistfang, the weretiger that made the dojo's court

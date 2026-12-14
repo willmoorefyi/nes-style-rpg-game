@@ -3,9 +3,9 @@ the domain warp, on global cells of the 256x256 world, seeded numpy generators o
 
 It replaces the five copies of `fbm` of pass W (`overworld_noise.py`, `world_coast.py`, `ordeal/world_ordeal_ground.py`,
 `fire/world_fire_ground.py`, `elf/world_land.py`), which go with their region grounds at NW-5. The math is NW-0's
-pilot noise unchanged (`~/temp/ff-game/worldplan/nw0/scripts/noise.py`), so NW-2 reproduces preset B's figures at seed
-1987 (3.10). Determinism (2.5): `np.random.default_rng(seed)` only, no `random`, no `hash()`, no set iteration; the
-same seed gives the same field under any PYTHONHASHSEED.
+pilot noise unchanged (`terminal-fantasy-tools/deprecated/worldplan/nw0/scripts/noise.py`), so NW-2 reproduces preset
+B's figures at seed 1987 (3.10). Determinism (2.5): `np.random.default_rng(seed)` only, no `random`, no `hash()`, no set
+iteration; the same seed gives the same field under any PYTHONHASHSEED.
 """
 from __future__ import annotations
 

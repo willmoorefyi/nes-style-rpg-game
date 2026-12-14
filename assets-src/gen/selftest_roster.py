@@ -261,7 +261,8 @@ def kneel_ok(meta: dict, ledger: list[dict], br_ledger: list[dict], gen: Path) -
 def _approved_keys(check: Callable[[bool, str], None]) -> None:
     """Every approved request (approved/*/*.json) re-planned from today's code and yaml reproduces its cache key."""
     from gen import generate as GEN
-    have_style = GEN.STYLE_REF.exists()       # character sheets send the style reference (gen/refs, not committed)
+    # closeout: the hero / NPC sheets' style reference (the untracked gen/refs) is gone; generate.py keys them by the
+    # recorded digest of its crop, so they are re-planned here without the image and no sheet is skipped for it
     metas = [json.loads(p.read_text()) for p in approved_metas(GEN.HERE / "approved")]
     bad, done, skipped = [], 0, 0
     # TS2 follow-up: the user-sheet re-imports first, over selftest_par.pmap's pool; the loop reads them in order
@@ -299,9 +300,6 @@ def _approved_keys(check: Callable[[bool, str], None]) -> None:
         if meta.get("sheet") in ("kneel", "battle_kneel"):   # pass KA-G keys: kneel_ai_gem's request, not generate's
             skipped += 1
             continue
-        if not (GEN.is_monster(char) or GEN.is_kit(char)) and not have_style:
-            skipped += 1
-            continue
         req = GEN.plan_request(char, GEN.SHEETS[meta["sheet"]], meta["seed"], "gemini", meta["model"])
         done += 1
         if req.key != meta["cache_key"] or not req.cached:
@@ -312,8 +310,7 @@ def _approved_keys(check: Callable[[bool, str], None]) -> None:
             bad.append(f"{cid} {meta['sheet']}: FW-9 wording in an approved request")
     check(not bad and done + skipped == len(metas) and done >= 1,
           f"FW-9: all {done} approved request keys recomputed unchanged and cached ({len(metas)} approved, {skipped} "
-          f"character sheets skipped without gen/refs) {bad[:3]}")
-    check(have_style, "FW-9: gen/refs present, so the character sheets' keys were recomputed too")
+          f"pass-KA kneel keys skipped: kneel_ai_gem's requests, checked by style_lock) {bad[:3]}")
 
 
 def _only(check: Callable[[bool, str], None], label: str, before: str, after: str, old: str, new: str) -> None:

@@ -2,7 +2,7 @@
 usage: f3_mock.py PIX(900x360) RAW(1800x720) NOBG(1800x720) OUTDIR"""
 import sys
 from pathlib import Path
-ROOT = Path("/Users/wlmmoor/personal/ff-game")
+ROOT = Path(__file__).resolve().parents[3]   # the repo root (this file is assets-src/gen/colossus/<name>.py)
 sys.path.insert(0, str(ROOT / "assets-src"))
 import numpy as np
 from PIL import Image, ImageDraw

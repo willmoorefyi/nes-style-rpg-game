@@ -91,7 +91,7 @@ PARTS = {"ar_tree_clump": ("remap", "ar_forest"), "conifer_clump": ("conifer", "
 def _cached(key: str) -> Image.Image:
     p = CACHE / f"{key}.png"
     if not p.is_file():
-        raise SystemExit(f"terrain_cut: render {key} is not in {CACHE} (copy it from the main checkout)")
+        raise SystemExit(f"terrain_cut: render {key} is not in {CACHE} (live renders are tracked: restore it from git)")
     return Image.open(p)
 
 

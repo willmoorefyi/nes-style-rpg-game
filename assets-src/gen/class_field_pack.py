@@ -13,9 +13,9 @@ is written.
 Adding a class: add its entry, and its partner's, to gen/class_field_packs.yaml (keys in the file's header: name,
 tier, partner, battle_sheet, row, cell, body_box, poses, weapon_view, stand_in, look, carry) and run the tool with its
 id. The prompt is gen/class_field_pack_prompt.txt (one template for every class). Default --out:
-~/temp/ff-game/class_field_packs. Per pack: prompt.txt, README.md, design_reference.png, design_native.png,
-poses_reference.png, poses_native_144x288.png, walk_reference.png, grid_guide.png; at the root README.md (the index)
-and _template/.
+$TF_WIP_DIR/packs/class_field_packs (gen/wip.py). Per pack: prompt.txt, README.md, design_reference.png,
+design_native.png, poses_reference.png, poses_native_144x288.png, walk_reference.png, grid_guide.png; at the root
+README.md (the index) and _template/.
 """
 from __future__ import annotations
 
@@ -25,9 +25,14 @@ import shutil
 import sys
 from pathlib import Path
 
+if str(Path(__file__).resolve().parent.parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import numpy as np
 import yaml
 from PIL import Image, ImageDraw, ImageFont
+
+from gen.wip import wip_dir
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "class_field_packs.yaml"
@@ -35,7 +40,8 @@ TEMPLATE = HERE / "class_field_pack_prompt.txt"           # a fresh chat: the th
 TEMPLATE_SESSION = HERE / "class_field_pack_prompt_session.txt"   # user ruling 2026-11-30: one running ChatGPT session,
 #   only the new design_reference.png attached, poses_reference.png / walk_reference.png still in the chat
 APPROVED = HERE / "approved"
-OUT = Path.home() / "temp/ff-game/class_field_packs"
+OUT = wip_dir("packs", "class_field_packs")              # $TF_WIP_DIR/packs/class_field_packs: generated job packs
+RENDERS = "$TF_WIP_DIR/renders/class_field_packs"         # README text: where the user saves a render (not expanded)
 GW, GH, FOOT = 48, 96, 93
 COLUMNS = ("ready", "attack", "cast", "hurt", "down", "victory", "kneel")
 KEYS = ("name", "tier", "partner", "battle_sheet", "row", "cell", "body_box", "poses", "weapon_view", "stand_in",
@@ -282,7 +288,7 @@ def readme(cid: str, e: dict, entries: dict, defaults: dict) -> str:
 2. In a fresh chat instead, attach, in this order, `design_reference.png`, `poses_reference.png` (the layout, size and
    poses: an existing hero, `{e['stand_in']}`; not its design) and `walk_reference.png` (the foot alternation), and paste
    `prompt_new_chat.txt`.
-3. Save the result as `~/temp/{cid}_field_sheet.png`.
+3. Save the result as `{RENDERS}/{cid}_field_sheet.png`.
 {extra}
 Check before handing it back (`grid_guide.png` shows the lines; do not attach it, ChatGPT copies guide lines):
 - 3 rows (front, back, side facing LEFT) x 3 columns (stand, step A, step B); step A and step B with opposite feet;
@@ -295,7 +301,7 @@ Import (`assets-src/gen/field_user.py`, docs/PLAYTEST_ART_PLAN.md 4.1):
 1. copy the render to `assets-src/gen/user_art/{cid}/field_<date>.png`;
 2. add a `{cid}:` recipe to `assets-src/gen/field_user.yaml`: `file`, `sha256`, `band: adult`, `side_faces: right`
    only if the side row was drawn facing right, the provenance (`tool`, `rendered`, `author`,
-   `refs.pack: ~/temp/ff-game/class_field_packs/{cid}`);
+   `refs.pack: $TF_WIP_DIR/packs/class_field_packs/{cid}`);
 3. `python3 -I assets-src/gen/field_user.py cut {cid}`, review, then `field_user.py approve {cid}`;
 4. delete the `{cid}:` line of `assets-src/gen/field_alias.yaml` (the TEMPORARY stand-in alias, branch
    class-barbarian and the class branches) and rebuild the `field_ai` stage (`python3 -I assets-src/build_assets.py field_ai`).
@@ -307,7 +313,7 @@ exact target format).
 
 def index(entries: dict, ids: list[str]) -> str:
     rows = "\n".join(f"| `{c}` | {entries[c]['name']} | {entries[c]['tier']} | `{entries[c]['partner']}` | "
-                     f"`{entries[c]['stand_in']}` | `~/temp/{c}_field_sheet.png` |" for c in ids)
+                     f"`{entries[c]['stand_in']}` | `{RENDERS}/{c}_field_sheet.png` |" for c in ids)
     return f"""# Class field walk-sheet packs (pass CFP)
 
 ChatGPT packs for the overworld (field) walking sheets of the hero classes that have a battle sheet but no field sheet.
@@ -343,7 +349,7 @@ myclass:
   name: Myclass                 # display name in the prompt
   tier: base                    # base | enhanced
   partner: myclass_plus         # the other class of the pair; it must name this one back, with the other tier
-  battle_sheet: ~/temp/heroes/myclass_sprite_sheet.png   # ~ expanded; relative = from assets-src/gen
+  battle_sheet: user_art/myclass/battle_2026-11-27.png   # relative = from assets-src/gen (tracked); ~ expanded
   row: 0                        # 0 = base, 1 = enhanced
   cell: [80, 80]                # battle cell size (an oversize sheet: e.g. [160, 144])
   body_box: null                # [x0, y0, x1, y1] inside the cell (exclusive end) for an oversize sheet, else null

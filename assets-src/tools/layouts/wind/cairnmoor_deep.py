@@ -3,7 +3,7 @@ assets-src/maps/wnd-cairnmoor-b2.yaml, wnd-cairnmoor-b3.yaml.
 
   python3 -I assets-src/tools/layouts/wind/cairnmoor_deep.py && python3 -I assets-src/tools/build_map.py wnd-cairnmoor-b2
 
-Design sheet ~/temp/ff-game/cs7/design/site_22.md 5. B2, the gallery of kings: the stair from under the capstone ->
+Design sheet docs/sites/design/site_22.md 5. B2, the gallery of kings: the stair from under the capstone ->
 the long gallery of burial niches and grave slabs (two chests; the necromancer's floor) -> the peat pools' crossing on
 the flagstones -> the ossuary (two chests) -> the stair down. B3, the thane's barrow: the stair foot -> a timber
 trackway over the black peat pool before the hall, where the Barrow Thane comes out to meet the party with two

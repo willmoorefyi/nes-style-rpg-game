@@ -3,7 +3,7 @@ assets-src/maps/wnd-tusk-barrens.yaml.
 
   python3 -I assets-src/tools/layouts/wind/tusk_barrens.py && python3 -I assets-src/tools/build_map.py wnd-tusk-barrens
 
-Design sheet ~/temp/ff-game/cs7/design/site_27.md 4. The tusk gate from the snowfield -> the tundra, where the
+Design sheet docs/sites/design/site_27.md 4. The tusk gate from the snowfield -> the tundra, where the
 mammoth herd grazes (M10: each herd beast stands on one of its grazing cells, picked anew at each entry, never on a
 way in; the solver blocks them all) -> the trappers' camp (two chests, the beastmaster's tent) -> the frozen lake: its
 ice holds, but for the dark ice by the frozen pool (M9, `CS27_THIN_*`): the first step makes it crack, the second drops

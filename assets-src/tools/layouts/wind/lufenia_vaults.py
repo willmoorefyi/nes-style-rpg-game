@@ -1,4 +1,4 @@
-"""Pass CS-7 (docs/CLASSIC_SITES_PLAN.md 7.1 site 24, the CS-7 design sheet ~/temp/ff-game/cs7/design/site_24.md):
+"""Pass CS-7 (docs/CLASSIC_SITES_PLAN.md 7.1 site 24, the CS-7 design sheet docs/sites/design/site_24.md):
 what the Classic sites add to Lufenia (`lufenia_town.py`).
 
 - Site 24's town door: a marble stair between two armillary posts in the scholars' quarter, beside the west

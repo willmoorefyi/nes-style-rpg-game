@@ -4,7 +4,7 @@ assets-src/maps/fir-sand-keel-3.yaml.
   python3 -I assets-src/tools/layouts/fire/keel_3.py && python3 -I assets-src/tools/build_map.py fir-sand-keel-3
 
 The ladder from the middle deck comes down into the crew hall. Valve D works the last pair (design sheet
-~/temp/ff-game/cs4/design/site_12.md 5): unset the engine room is clear (its nook, a chest, the aeronaut's bones) and
+docs/sites/design/site_12.md 5): unset the engine room is clear (its nook, a chest, the aeronaut's bones) and
 the keel hold choked; set the engine room chokes and the keel hold clears, the way down to the keel chamber where the
 Keelmaw has dug its funnel through the hull. So the way on asks D set; the engine room asks it unset.
 

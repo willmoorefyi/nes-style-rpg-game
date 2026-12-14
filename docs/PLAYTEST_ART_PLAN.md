@@ -125,7 +125,7 @@ edited); the reassignment of a sheet waits for its approval.
 
 The render is the approved design; the import only cuts it faithfully. Commands, as `monster_user.py`:
 
-    python3 -I assets-src/gen/field_user.py cut <id> [--out DIR]   # measures + review page (~/temp/ff-game/playtest/art/user/<id>/)
+    python3 -I assets-src/gen/field_user.py cut <id> [--out DIR]   # measures + review page ($TF_WIP_DIR/review/field_user/<id>/)
     python3 -I assets-src/gen/field_user.py approve <id>           # approved/<id>/field.{png,json}
     python3 -I assets-src/gen/field_user.py check [<id> ...|--all] # every approved user sheet re-imports byte for byte
 

@@ -1,5 +1,5 @@
 """Pass CS-7 site 25, Castle Nocturne (docs/CLASSIC_SITES_PLAN.md 7.1, cs25; band B7): what its six floors share
-(`nocturne_lower.py` 1F-3F, `nocturne_upper.py` 4F-6F). The moon doors (design sheet ~/temp/ff-game/cs7/design/
+(`nocturne_lower.py` 1F-3F, `nocturne_upper.py` 4F-6F). The moon doors (design sheet docs/sites/design/
 site_25.md 3): a mirror hall has two mirrors under two moon windows; a mirror turned to its window (M2 toggle) throws
 a beam of moonlight across the floor (a patch per mirror, L4); the moon door in the hall's north wall opens only while
 both beams fall on it (its look's `requiredFlags`, M2 with linked flags, either order), and then stays open (its flag,

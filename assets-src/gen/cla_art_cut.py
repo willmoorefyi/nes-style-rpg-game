@@ -1,6 +1,6 @@
 """Classic pass tranche A's prop packs, offline cutter (docs/CLASSIC_SITES_PLAN.md "Classic pass tranche A",
-CS-L220..239; the pack `~/temp/ff-game/classic_pass/a/pack`; the user's ChatGPT renders through the Drive exchange,
-2026-12-11). A copy of gen/ice_art_cut.py for three sheets: the Western Keep's `keep_props`, the Marsh Cave's
+CS-L220..239; the pack `$TF_WIP_DIR/archive/job-packs/classic_pass/a/pack`; the user's ChatGPT renders through the Drive
+exchange, 2026-12-11). A copy of gen/ice_art_cut.py for three sheets: the Western Keep's `keep_props`, the Marsh Cave's
 `marsh_props` and Matoya's cave's `dwell_props` (the cave_dwelling set, which tranche B's Sage cave shares).
 
   python3 -I assets-src/gen/cla_art_cut.py [--pack keep|marsh|dwell]    # build gen/approved/town/<pack>_props

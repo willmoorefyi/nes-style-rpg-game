@@ -1,7 +1,7 @@
 /**
  * Roster pass R data (docs/ROSTER_PLAN.md 3, 7): one enemies.yaml entry per approved roster sheet, numbered by the
- * spec (~/temp/ffgame-assets/Final_Fantasy_I_Complete_Bestiary.md), its stats converted by the 7.1 rules, the four
- * fiend rematches (124-127) as "<fiend> II" on their fiend's sprite, and the fiends' lore in bestiary.yaml.
+ * spec ($TF_WIP_DIR/archive/ffgame-assets/Final_Fantasy_I_Complete_Bestiary.md), its stats converted by the 7.1 rules,
+ * the four fiend rematches (124-127) as "<fiend> II" on their fiend's sprite, and the fiends' lore in bestiary.yaml.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';

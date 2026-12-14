@@ -5,14 +5,15 @@
     python3 -I assets-src/gen/vehicle_view_cut.py --review DIR  # x4 strips, the top-down lineup, the Mode 7 mock-ups
 
 No Bedrock or Gemini call: each render is read from the content-addressed cache assets-src/gen/cache/<key>.png (a
-missing file is an error: copy it from the main checkout) and must be a `result ok` row of purpose `ar_airship` in the
-tracked BR ledger. The renders are Stability style_transfer restylings (style = LM2 b_7's raw render) of a pseudo-3D
-proxy of b_7. The cut (ported from PA's pixtool.py / pixmock2.py): flood the white background, keep the big pieces and
-drop enclosed white pockets, match the colour mean and spread to b_7, premultiplied BOX downsample, unsharp mask, snap
-to b_7's exact colour set (argmin: a tie takes the first `np.unique` index), binary alpha, a 1 px outline in b_7's
-darkest colour. Then the offline cleanup edits (`patch`, `seam_boost`, `highlight`, `recolor`) and the anchor rule:
-every frame's whole-mask x centroid sits D7 (b_7's centroid minus its keel anchor) ahead of its foot point, so the
-ship's visual centre stays put when it turns. Deterministic: no k-means, no hash order.
+missing file is an error: these superseded renders are parked in $TF_WIP_DIR/archive/render-cache-unused) and must be a
+`result ok` row of purpose `ar_airship` in the tracked BR ledger. The renders are Stability style_transfer restylings
+(style = LM2 b_7's raw render) of a pseudo-3D proxy of b_7. The cut (ported from PA's pixtool.py / pixmock2.py): flood
+the white background, keep the big pieces and drop enclosed white pockets, match the colour mean and spread to b_7,
+premultiplied BOX downsample, unsharp mask, snap to b_7's exact colour set (argmin: a tie takes the first `np.unique`
+index), binary alpha, a 1 px outline in b_7's darkest colour. Then the offline cleanup edits (`patch`, `seam_boost`,
+`highlight`, `recolor`) and the anchor rule: every frame's whole-mask x centroid sits D7 (b_7's centroid minus its keel
+anchor) ahead of its foot point, so the ship's visual centre stays put when it turns. Deterministic: no k-means, no hash
+order.
 """
 from __future__ import annotations
 
@@ -131,8 +132,8 @@ def _ledger_ok() -> dict[str, dict]:
 def render(key: str) -> np.ndarray:
     path = B.CACHE / f"{key}.png"
     if not path.is_file():
-        raise SystemExit(f"vehicle_view_cut: cache miss {key} (copy it from the main checkout's assets-src/gen/cache; "
-                         "this tool never calls Bedrock)")
+        raise SystemExit(f"vehicle_view_cut: cache miss {key} (live renders are tracked; a superseded one is parked in "
+                         "$TF_WIP_DIR/archive/render-cache-unused; this tool never calls Bedrock)")
     return np.asarray(Image.open(path).convert("RGB"))
 
 

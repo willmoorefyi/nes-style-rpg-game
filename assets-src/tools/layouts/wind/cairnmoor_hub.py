@@ -3,7 +3,7 @@ assets-src/maps/wnd-cairnmoor-b1.yaml.
 
   python3 -I assets-src/tools/layouts/wind/cairnmoor_hub.py && python3 -I assets-src/tools/build_map.py wnd-cairnmoor-b1
 
-Design sheet ~/temp/ff-game/cs7/design/site_22.md 4. Four barrow mouths on Gaia's moors (`wnd_cairn_1` .. `_4`) each
+Design sheet docs/sites/design/site_22.md 4. Four barrow mouths on Gaia's moors (`wnd_cairn_1` .. `_4`) each
 come down a stair into their own barrow chamber, and the four chambers open by short passages on one hall, the moot
 hall. In the east and west chambers stands a ward stone with its lever (`CS22_WARD_E`, `CS22_WARD_W`, once): waking
 one lights its ward lamp by the capstone in the hall. The capstone over the stair down lifts only when both wards are

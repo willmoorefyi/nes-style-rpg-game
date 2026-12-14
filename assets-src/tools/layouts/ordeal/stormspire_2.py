@@ -3,7 +3,7 @@ assets-src/maps/ord-stormspire-2.yaml.
 
   python3 -I assets-src/tools/layouts/ordeal/stormspire_2.py && python3 -I assets-src/tools/build_map.py ord-stormspire-2
 
-Two wheels (M2 toggles over M5 gusts; design sheet ~/temp/ff-game/cs5/design/site_16.md 3): in the gallery wheel B
+Two wheels (M2 toggles over M5 gusts; design sheet docs/sites/design/site_16.md 3): in the gallery wheel B
 trades the north stair-well's gust (unset blowing down it) for the east passage's (set blowing out of it); the east
 room's chest asks B unset, the north room B set. In the north room wheel C calms the gust in the passage to the
 stair alcove (the stair up and a chest). The callers' wind bells by each wheel ring the rule.

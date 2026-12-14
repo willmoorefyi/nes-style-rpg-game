@@ -6,7 +6,7 @@ assets-src/maps/ert-basilisk-temple.yaml.
 The fen-folk's temple, half sunk in the peat. Its drowned narthex opens on the hall of eyes, a long gallery watched
 from both ends by warden reliefs (one gaze lane, pillar alcoves for cover); off it the two vestries and the brood pool
 where the basilisks nest; the processional leads to the sunning court, where Stonegaze lies on its stone among the
-shapes of everything it has looked at (design sheet ~/temp/ff-game/cs3/design/site_11.md 3).
+shapes of everything it has looked at (design sheet docs/sites/design/site_11.md 3).
 """
 from __future__ import annotations
 

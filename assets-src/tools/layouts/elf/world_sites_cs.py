@@ -1,5 +1,5 @@
 """Elfland's Classic site doors on the world map (docs/CLASSIC_SITES_PLAN.md 7.1 ELF, 7.2; pass CS-2; the design
-sheets ~/temp/ff-game/cs2/design/site_06.md .. site_08.md). World cells throughout, pinned by hand on the composed
+sheets docs/sites/design/site_06.md .. site_08.md). World cells throughout, pinned by hand on the composed
 ground as act 1's are (`a1/world_a1_sites.py`; CS-L38): a composer site would stamp a grass clearing round its cell
 (`worldgen/stamps.sites`), which at the Gloam would cut the keep's crag, so these doors change no ground. `world.py`
 adds their entrances and transitions after the compose and places the icons, the door stones and the look cells in

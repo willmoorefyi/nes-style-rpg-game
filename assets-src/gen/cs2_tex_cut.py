@@ -1,5 +1,5 @@
 """The CS-2 texture sets' offline importer (CS-2 fix, the user's ruling 2026-12-07: one matched set per place type;
-~/temp/ff-game/cs2_texture_pack/README.md 6, the user's ChatGPT renders).
+the old scratch folder's cs2_texture_pack/README.md 6, the user's ChatGPT renders).
 
   python3 -I assets-src/gen/cs2_tex_cut.py                      # build gen/approved/town/cs2_textures.{png,json}
   python3 -I assets-src/gen/cs2_tex_cut.py --check              # rebuild in memory; exit 1 unless the sheet matches

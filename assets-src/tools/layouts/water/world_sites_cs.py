@@ -1,5 +1,5 @@
 """The WATER region's Classic site doors on the world map (docs/CLASSIC_SITES_PLAN.md 7.1 WATER, 7.2; pass CS-6; the
-self-approved design sheets ~/temp/ff-game/cs6/design/site_20.md, site_21.md, site_26.md, under the user's 2026-12-09
+self-approved design sheets docs/sites/design/site_20.md, site_21.md, site_26.md, under the user's 2026-12-09
 ruling). World cells throughout, pinned by hand on the composed ground as the other regions' are (CS-L38, CS-L56): no
 ground is written in any mask (rule 7.2-4), so `walls`, `barriers` and `ranges` print the same cuts. `world.py` adds
 the entrances and transitions after the compose, places the icons and look cells in its content step and adds the

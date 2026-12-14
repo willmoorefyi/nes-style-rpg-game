@@ -24,8 +24,8 @@ const ATLAS = JSON.parse(readFileSync('assets/sprites/monsters-ai.json', 'utf-8'
   scale: number; pages: Array<{ file: string }>; sheets: Record<string, Sheet> };
 
 /** The ramps the user's pick names (source colours of the base sheet), pinned. Pass MSR P7 (2026-12-09): re-derived on
- *  the redrawn bases by ~/temp/ff-game/tools/msr_variants.py (each new colour takes its nearest retired colour's shift;
- *  plan decisions log L12); the comments name the same parts as before. */
+ *  the redrawn bases by terminal-fantasy-tools/msr/msr_variants.py (each new colour takes its nearest retired colour's
+ *  shift; plan decisions log L12); the comments name the same parts as before. */
 const RAMPS: Record<string, string[]> = {
   grave_warden: ['#524242', '#6b5a52', '#846b63', '#9c846b', '#b59c84', '#c6ad94'],   // wrappings + their bands
   fever_wight: ['#181021', '#312129', '#4a3131', '#6b5242'],                                                // the tabard

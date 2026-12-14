@@ -3,7 +3,7 @@ assets-src/maps/ord-roc-eyrie-b2.yaml.
 
   python3 -I assets-src/tools/layouts/ordeal/eyrie_b2.py && python3 -I assets-src/tools/build_map.py ord-roc-eyrie-b2
 
-Under the nest (design sheet ~/temp/ff-game/cs5/design/site_17.md 3, 4): the stair from B1's stair cave comes down
+Under the nest (design sheet docs/sites/design/site_17.md 3, 4): the stair from B1's stair cave comes down
 into the lower galleries (two chests), which do not reach the roost. The roost is where the nest's rotten bridge drops
 the party, onto the heap of sticks and straw fallen through over the years. The wyvern king, Old Talon, guards the den
 at the roost's west end: the beastmaster who came for it, the roost's hoard, the king's clutch, and (playtest fix 4,

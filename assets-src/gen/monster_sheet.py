@@ -2,10 +2,10 @@
 boss's two: part a, the attack keys, and part b, the rest) as an approved monster sheet.
 
 The render is keyed on magenta, its pieces assigned to the pack's guide boxes (layout.json, written by
-~/temp/ff-game/tools/build_monster_jobs.py; recorded in the recipe) and the format rules of plan 5 item 1 applied
-(monster_sheet_cut); each key is brought to native px by majority colour at one k per sheet that holds the new idle
-within 10 % of the parent idle's height, with one house palette (<= 16, 15-bit, PX.OUTLINE the darkest; the recipe's
-`reserve` as in monster_user.yaml), and placed with its feet on the feet row (monster_sheet_place). Two modes:
+terminal-fantasy-tools/packs/build_monster_jobs.py; recorded in the recipe) and the format rules of plan 5 item 1
+applied (monster_sheet_cut); each key is brought to native px by majority colour at one k per sheet that holds the new
+idle within 10 % of the parent idle's height, with one house palette (<= 16, 15-bit, PX.OUTLINE the darkest; the
+recipe's `reserve` as in monster_user.yaml), and placed with its feet on the feet row (monster_sheet_place). Two modes:
 
 - `redraw` (G-R): approved/<id>/monster_<size>.{png,json} (one row: idle, attack, hurt, then the drawn keys, poses
   named in the json) + kneel.{png,json}; the parent sheet must be archived first (retire.py <id>), its rig moved
@@ -14,7 +14,7 @@ within 10 % of the parent idle's height, with one house palette (<= 16, 15-bit, 
   palette, in the approved cell; the rig takes `mode: hybrid` (monster_drawn.py).
 
   python3 -I assets-src/gen/monster_sheet.py record <id> <job_dir> <render.png> [--part b] [--date D]  # recipe entry
-  python3 -I assets-src/gen/monster_sheet.py cut <id> [--out DIR]   # review page ~/temp/ff-game/msr/review/<id>/
+  python3 -I assets-src/gen/monster_sheet.py cut <id> [--out DIR]   # review page $TF_WIP_DIR/review/msr/<id>/
   python3 -I assets-src/gen/monster_sheet.py approve <id>
   python3 -I assets-src/gen/monster_sheet.py check <id>             # the approved files re-import byte for byte
 """
