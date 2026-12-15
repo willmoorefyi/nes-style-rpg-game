@@ -1,6 +1,6 @@
 # TS2: test and gate speed-ups, round 2, and the play / verify split (plan and result)
 
-- **Base and branch.** Base is `mainline` e21890ec (qfix landed: the Waterfall guardian as S21's grant, `MAX_STATES`
+- **Base and branch.** Base is the `mainline` commit in 9d82ecde (qfix landed: the Waterfall guardian as S21's grant, `MAX_STATES`
   3,000,000, the rebuild cache). Branch `tspeed`.
 - **What it builds on.** `docs/TEST_SPEED_PLAN.md` (TS: the mutation cache, the parallel mutation suite,
   changed-chunk determinism, the tiers). None of that is redone.
@@ -26,7 +26,7 @@
   - The site solver's stdout is compared with its millisecond timings stripped.
   - The layouts are checked with `git diff --exit-code assets assets-src/maps`.
 
-| Gate | Before (e21890ec) | After (TS2) | Same? |
+| Gate | Before (qfix, in 9d82ecde) | After (TS2) | Same? |
 |---|---|---|---|
 | `tsc` / `vite build` | 6 s, 1.0 GB / 3 s | 7 s / 3 s | |
 | `test:fast` cold, default workers | 316 s, **fails**: the 90 s guard on 6 files, 2 `BestiaryScene` timeouts | **215 s** (quiet machine; the final run on the finished branch: 279 s and all 672 files passing, under a load average of 55 from endpoint agents and another session's art checks) | 672 files pass |

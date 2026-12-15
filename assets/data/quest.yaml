@@ -40,7 +40,7 @@ stages:
       # the generic mutation list (QUEST 5.4: a boss NPC's hideIf), added by W1-I like QUEST 4.5's bridge entries
       - {map: temple-of-fiends, kind: npc, at: [21, 25], reason: "Garland's hideIf only clears the beaten boss off one cell of the altar room's 4-wide doorway row (S1-2): before the fight the three trigger cells beside him close the cut; after it they are inert and the rest of the row stays open"}
       # INT: the three elements a `--stage S0` run can't see (the run checks only S0's own (b), and S0 has no
-      # ancestors). The full run catches each (none is uncaught in the full `--mutate` run on 0e4007e1): the King's and
+      # ancestors). The full run catches each (none is uncaught in the full `--mutate` run at int-w2c): the King's and
       # the princess's PRINCESS_RESCUED keep S0's lute and S1's order behind the rescue, and the temple's stair to the
       # past is S29's time gate (TIME_GATE_OPEN)
       - {map: cornelia-castle-2f, kind: npc, at: [21, 8], stage: S0, element: "cornelia-castle-2f npc king needs PRINCESS_RESCUED removed", reason: "stage scope: the King's line to the builders is S1's; the full run catches it"}

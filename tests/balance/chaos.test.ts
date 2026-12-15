@@ -10,7 +10,7 @@
  * out-of-repo sim (2.3.1). Margins: all >= 2 9.5 / 9.5, in 10-16 9 / 9, median 12 (2 rounds above 10, 3 below 15),
  * win 3.0 to the 99.5 cap (typical) and 5.2 to the 97 cap (aggressive), KO 17.5 / 23.5, F1 >= 1 and command phase 3
  * (ceiling-limited at 100), hit 77 / 68. Re-measure after any Chaos, item or formula change (2.5 re-tune rules). On
- * 7c86057 (pool 6000, no arrival turn, no gated crack) this file was RED: 4 rounds, no form acted twice in every win,
+ * C6 (pool 6000, no arrival turn, no gated crack) this file was RED: 4 rounds, no form acted twice in every win,
  * and the crack was skipped in 363 / 362 of the runs that reached F4 (2.2).
  *
  * Pass EQ (docs/EQUIP_FF1_PLAN.md D-EQ5, D-EQ17) re-measured it: the party's explicit gear now has FF1's numbers (the

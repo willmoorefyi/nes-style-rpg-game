@@ -1,6 +1,6 @@
 """The doors of the regions outside act 1, frozen from pass W's 192x192 world source at the NW cutover
 (docs/NATURAL_WORLD_PLAN.md 3.3, 7; NW-5). Generated once by NW-5 from `assets-src/maps/overworld.yaml` as it stood at
-`mainline` bf8afef9 (pass W's world); the file is the source now (that world source is the NW world since NW-5).
+the nw-rint merge (pass W's world); the file is the source now (that world source is the NW world since NW-5).
 
 `ENTRANCES`: each entrance outside act 1 at its pass-W cell; `TRANSITIONS`: each overworld transition whose nearest
 entrance (within 1 step) lies outside act 1, in pass W's order, with that entrance as `_entrance`. Only the offset of a

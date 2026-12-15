@@ -1,5 +1,5 @@
 # Pass S1 (docs/STEPS_FF1_PLAN.md 5.7): the world's places before S1-3 moved the world to FF1's scale, read from
-# the compiled overworld of mainline 4da7e1e5 (the base of steps-ff1). `revalidateSteps` (src/systems/worldSteps.ts)
+# the compiled overworld at the base of steps-ff1 on mainline. `revalidateSteps` (src/systems/worldSteps.ts)
 # maps a pre-S1 save's world-map cells through them: the party to its nearest entrance's new arrival, a parked ship
 # to the dock of the same id, a parked airship beside its nearest entrance's new arrival. Do not edit.
 entrances:

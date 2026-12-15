@@ -7,7 +7,8 @@ mainline`), for `tests/data/classicPins.test.ts`, which diffs the converted map 
 The pins: the map's size, every entrance, NPC (chests included), patch (its first cell), key-item gate, scripted
 encounter, room (its rects) and the set of places its transitions lead to. A fixture's `moved` (kept across rewrites)
 lists every pin the conversion changes on purpose: `{"<pin>": {"to": <value or null>, "reason": "..."}}`; a pin the
-converted map adds is listed there too, with its value.
+converted map adds is listed there too, with its value. A fixture does not record the revision it was written
+from: tracked files cite no git commit (the revision is an input of this run only; history may be rewritten).
 """
 from __future__ import annotations
 
@@ -56,7 +57,7 @@ def main(argv: list[str]) -> int:
                               text=True, check=True).stdout
         path = OUT / f"{mid}.json"
         old = json.loads(path.read_text()) if path.is_file() else {}
-        doc = {"map": mid, "base": rev[:12], "pins": pins(yaml.safe_load(text)), "moved": old.get("moved", {})}
+        doc = {"map": mid, "pins": pins(yaml.safe_load(text)), "moved": old.get("moved", {})}
         path.write_text(json.dumps(doc, indent=1) + "\n")
         print(f"classic_pins: {path.relative_to(ROOT)} ({len(doc['pins'])} pins, {len(doc['moved'])} moved)")
     return 0

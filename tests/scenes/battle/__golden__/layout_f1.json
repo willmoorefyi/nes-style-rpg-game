@@ -1,5 +1,5 @@
 {
- "note": "computeEnemyLayoutAi outputs at 95b31e2 (f = 1) for the anim_* scenarios and the sandbox formations, with their inputs (docs/ROSTER_FIX_PLAN.md defect 2)",
+ "note": "computeEnemyLayoutAi outputs of 2026-11-15 (f = 1) for the anim_* scenarios and the sandbox formations, with their inputs (docs/ROSTER_FIX_PLAN.md defect 2)",
  "cases": [
   {
    "source": "scenario anim_goblin",

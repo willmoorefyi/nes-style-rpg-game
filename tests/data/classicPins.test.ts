@@ -20,7 +20,7 @@ type Src = { ground: string; entrances?: Record<string, number[]>; npcs?: { id: 
   patches?: { id: string; cells: Cell[] }[]; keyItemGates?: { x: number; y: number; item?: string; flag?: string }[];
   scriptedEncounters?: { x: number; y: number; npc?: string; flag?: string }[]; rooms?: { id: string; rects: number[][] }[];
   transitions?: { targetMap: string; targetEntrance?: string }[] };
-type Fixture = { map: string; base: string; pins: Record<string, unknown>; moved: Record<string, { to: unknown; reason: string }> };
+type Fixture = { map: string; pins: Record<string, unknown>; moved: Record<string, { to: unknown; reason: string }> };
 
 /** The pin table of a map source (the Python twin is `classic_pins.pins`). */
 export function pinsOf(src: Src): Record<string, unknown> {
@@ -114,7 +114,7 @@ describe('CS-L196: a converted classic map keeps its pinned cells', () => {
   });
 
   it('RED: a moved chest and a stale pin are caught; a listed move passes', () => {
-    const fx: Fixture = { map: 'm', base: 'x', pins: { 'npc:c': [1, 1], size: [4, 4] }, moved: {} };
+    const fx: Fixture = { map: 'm', pins: { 'npc:c': [1, 1], size: [4, 4] }, moved: {} };
     expect(pinErrors(fx, { 'npc:c': [1, 2], size: [4, 4] })).toEqual(['npc:c: [1,2] (pinned at [1,1])']);
     expect(pinErrors({ ...fx, moved: { 'npc:c': { to: [1, 2], reason: 'r' } } }, { 'npc:c': [1, 2], size: [4, 4] })).toEqual([]);
     expect(pinErrors(fx, { 'npc:c': [1, 1], size: [4, 4], 'npc:d': [0, 0] })).toEqual(['npc:d: [0,0] (pinned at null)']);

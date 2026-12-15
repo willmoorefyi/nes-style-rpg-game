@@ -788,7 +788,7 @@ S6 4.0 -> 13.5 (Astos L10.56, base 10.54; start gold -2.2 %; the plan's estimate
 later stage unchanged within 0.15 of its base. `quest --strict` OK (c: 934,509 states). No gate row or
 `nonLoadBearing` changed (no `--mutate`).
 
-## S1-4b result (2026-11-28, on c843ab7c)
+## S1-4b result (2026-11-28, on S1-4a)
 
 **Cavern of Earth** (`layouts/earth/cavern_upper.py`, `cavern_lower.py`, chance 8 through `cavern_common.CHANCE`):
 B1 48x42 (the west arm now winds north in a serpentine to the stair room, the east arm runs north to the annex stair,

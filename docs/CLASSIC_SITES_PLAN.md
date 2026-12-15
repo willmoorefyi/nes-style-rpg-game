@@ -1212,8 +1212,8 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
 
 ### int-cs7 result (integration batch, 2026-12-10)
 
-- Cut as `int-cs7` from `mainline` 5d45acf6, then `cs-fix-1209` (c92f07d8, the playtest fixes on CS-3 / CS-4, cut from
-  de712fdf) and `cs-7` (55f9bcc7, WIND) merged in that order: one batch, the integrator's gates once. `cs-fix-1209`
+- Cut as `int-cs7` from the `mainline` commit now in 05d0519c, then `cs-fix-1209` (in 05d0519c, the playtest fixes on CS-3 / CS-4, cut from
+  16909cc6) and `cs-7` (in 05d0519c, WIND) merged in that order: one batch, the integrator's gates once. `cs-fix-1209`
   merged clean; `cs-7` had 8 conflicts. `mainline` did not move during the batch (no monster-atlas batch landed).
 - Conflicts and how they were resolved (both sides kept everywhere):
   - Generated outputs (the compiled world, `mode7.json`, `mode7.png`, `mode7_low.png`) taken from `cs-7`, then
@@ -1235,7 +1235,7 @@ The leftover CS-1 / CS-2 art (the user's ChatGPT renders through the Drive excha
 - Counts: 28 sites, 86 site maps in scope, 27 site bosses (129-155, bestiary total 155), 43 world-map site icons (CS-7
   reported 45 on its own branch; cs-fix-1209's walked-in Deepmine mouth replaced its boarded icon pair, 2 fewer).
 - Gates (on `int-cs7`): `world.py` all OK (`sites: OK (28 sites, 27 world doors, 43 icons; no component split)`, land
-  33,113). `build_map.py --check-determinism --changed --base 5d45acf6 overworld` deterministic (full check, the
+  33,113). `build_map.py --check-determinism --changed overworld` (base: the mainline commit int-cs7 was cut from, now inside 05d0519c) deterministic (full check, the
   compiler digest differs; 11 min 28 s); `mode7_atlas.py --check-determinism overworld` deterministic (9 s); re-running
   `world.py` and the compile leaves `git diff --exit-code assets assets-src/maps` clean. `npm run build` OK.
   `npm run test:fast` 635 files, 17,649 tests passed (4 workers, 290 s, beside the determinism check). `npm run quest
@@ -1298,7 +1298,7 @@ the sweep's sheets `~/temp/ff-game/fix1209/edges/`.
 
 ### Playtest fix 2 (branches `cs-fix-1210a`, `cs-fix-1210b`, 2026-12-10)
 
-The user's playtest of 2026-12-10, on two branches cut from int-cs7 (5bcafec6) and integrated as `int-fix1210`.
+The user's playtest of 2026-12-10, on two branches cut from int-cs7 (in 05d0519c) and integrated as `int-fix1210`.
 Decisions CS-L143..CS-L150 (CS-L143..CS-L148 on `cs-fix-1210a`, CS-L149, CS-L150 on `cs-fix-1210b`). Crops, strips
 and renders: `~/temp/ff-game/fix1210/`.
 
@@ -1364,8 +1364,8 @@ The Duergar Deepmine (cs09), two items; decisions CS-L149, CS-L150. Before / aft
 
 #### int-fix1210 result (integration batch, 2026-12-10)
 
-- Cut as `int-fix1210` from `mainline` 3a9d3023 (int-cs7 5bcafec6 plus msr-fix2's monster art), then `cs-fix-1210a`
-  (52b95f97) and `cs-fix-1210b` (8c34b1d6) merged in that order. `cs-fix-1210a` merged clean; `cs-fix-1210b` had 6
+- Cut as `int-fix1210` from `mainline` 05d0519c (int-cs7 plus msr-fix2's monster art), then `cs-fix-1210a`
+  (in 1840c95c) and `cs-fix-1210b` (in 1840c95c) merged in that order. `cs-fix-1210a` merged clean; `cs-fix-1210b` had 6
   conflicts, all resolved by keeping both sides. `mainline` is not fast-forwarded: the user tries this branch first.
   - `gen/cs3_art_cut.py`: 1210a's own hatch renders (`HATCH_OWN`) and side-step renders (`slipway_steps_e` / `_w` out
     of `MADE`, `steps_ew` no longer called) with 1210b's open trestles (`MK.trestles`, the six `trestle_open_*` in
@@ -1381,7 +1381,7 @@ The Duergar Deepmine (cs09), two items; decisions CS-L149, CS-L150. Before / aft
   `bake_with` in the compiler closure). Its chunks, the Mode 7 atlas and every other compiled map are byte-identical
   to the branches'.
 - Gates (on `int-fix1210`):
-  - `build_map.py --check-determinism --changed --base 5bcafec6 overworld`: deterministic (it fell back to the full
+  - `build_map.py --check-determinism --changed overworld` (base: int-cs7, now inside 05d0519c): deterministic (it fell back to the full
     check because the compiler digest differs; 731 s). `mode7_atlas.py --check-determinism overworld`: deterministic
     (9 s). Re-running `world.py` and the layouts leaves `git diff --exit-code assets assets-src/maps` clean.
   - `npm run build`: OK. `npm run test:fast` (4 workers): 640 files, 17,770 tests passed (327 s).
@@ -1397,7 +1397,7 @@ The Duergar Deepmine (cs09), two items; decisions CS-L149, CS-L150. Before / aft
 
 ### Playtest fix 3 (branch `cs-fix-1210c`, 2026-12-10)
 
-Two more items from the user's playtest on `int-fix1210`, on a branch cut from it (bdcf07f3) and fast-forwarded into it.
+Two more items from the user's playtest on `int-fix1210`, on a branch cut from it (in 1840c95c) and fast-forwarded into it.
 Decisions CS-L151, CS-L152. Crops, strips and screenshots: `~/temp/ff-game/fix1210/round3/`.
 
 - **Patch-bound chests change with their water (CS-L151).** A lever's chest (the Millrace B2 barge chest on lock B's
@@ -1424,15 +1424,15 @@ Decisions CS-L151, CS-L152. Crops, strips and screenshots: `~/temp/ff-game/fix12
 
 ### Playtest fix 4 (round 4, batch `int-r4`, 2026-12-11)
 
-The user's round-4 playtest of `int-fix1210`, fixed on four branches cut from it (165d7bd1) in parallel and merged on
-`int-r4` (cut from `mainline` c105c22c): `cs-r4-boss` (S7 and the boss approaches), `cs-r4-small` (the Mire, refusals,
+The user's round-4 playtest of `int-fix1210`, fixed on four branches cut from it (in 1840c95c) in parallel and merged on
+`int-r4` (cut from `mainline` d087d947): `cs-r4-boss` (S7 and the boss approaches), `cs-r4-small` (the Mire, refusals,
 the Frost Shrine, the Shadow Glen's homes), `cs-r4-mech` (the Stormspire, the Eyrie, the Hermit, the Oasis, the
 whiteout) and `ice-cavern` (the Ice Cavern rework and `layouts/classic/`). Decisions in disjoint blocks: CS-L160..CS-L166,
 CS-L170..CS-L175 (both in the decisions table above), CS-L180..CS-L184 and CS-L190..CS-L199 (in their subsections).
 Each subsection records its branch's own gates; the batch's are in "int-r4 result" at the end.
 
 #### cs-r4-boss: the boss approaches (CS-L160..CS-L166)
-From the user's round-4 playtest on `int-fix1210` (branch `cs-r4-boss`, cut from 165d7bd1). Decisions CS-L160..CS-L166
+From the user's round-4 playtest on `int-fix1210` (branch `cs-r4-boss`, cut from a commit in 1840c95c). Decisions CS-L160..CS-L166
 (CS-L163..166: fix round 1, below).
 Previews and screenshots: `~/temp/ff-game/r4/cs-r4-boss/`.
 
@@ -1489,7 +1489,7 @@ Previews and screenshots: `~/temp/ff-game/r4/cs-r4-boss/`.
   `hrimfell_hold.py` `barrow()` (cs-r4-mech), now with their rooms moved down two rows.
 
 #### cs-r4-small: six small fixes (CS-L170..CS-L175)
-Six items from the user's round-4 playtest, on `cs-r4-small` cut from `int-fix1210` (165d7bd1). Decisions
+Six items from the user's round-4 playtest, on `cs-r4-small` cut from `int-fix1210` (in 1840c95c). Decisions
 CS-L170..CS-L175. Review images: `~/temp/ff-game/r4/cs-r4-small/`.
 
 - **The Mire's temple stair (CS-L170).** It is now entered on its steps from the south. Before / after:
@@ -1504,7 +1504,7 @@ CS-L170..CS-L175. Review images: `~/temp/ff-game/r4/cs-r4-small/`.
   `R-frost`. It is 37 steps from the Ice Cavern; it was in the Rime Hollow beside it. It is still canoe country: by
   canoe it is 42 steps from the dock, and on foot it cannot be reached. Image `5_frost_door_after.png`. The world was
   recompiled, which changed 18 cells and the compiler closure (the `refusals` passthrough).
-  `--check-determinism --changed --base 165d7bd1 overworld` fell back to the full check: deterministic.
+  `--check-determinism --changed overworld` (base: int-fix1210, now inside 1840c95c) fell back to the full check: deterministic.
   `mode7_atlas.py --check-determinism overworld` passed. Every `world.py` line is OK, `sites` included.
 - **The Frost Shrine B2 (CS-L174).** The cross field now takes 5 slides; it took 1. Image `6_frost_b2_cross_after.png`.
 - **The Shadow Glen's homes (CS-L175).** Once `CS13_BOSS` is set, the four houses open onto `fir-shadow-glen-homes`.
@@ -1546,7 +1546,7 @@ CS-L170..CS-L175. Review images: `~/temp/ff-game/r4/cs-r4-small/`.
 
 #### cs-r4-mech: ORDEAL and WATER mechanics (CS-L180..CS-L184)
 Five items from the user's round-4 playtest (ORDEAL and WATER mechanics), on `cs-r4-mech` cut from `int-fix1210`
-(165d7bd1), in parallel with `cs-r4-boss`, `cs-r4-small` and `ice-cavern`. Decisions CS-L180..CS-L184. Screenshots
+(in 1840c95c), in parallel with `cs-r4-boss`, `cs-r4-small` and `ice-cavern`. Decisions CS-L180..CS-L184. Screenshots
 and frame strips: `~/temp/ff-game/r4/cs-r4-mech/`.
 
 - **CS-L180, the Stormspire's wind is a drift drawn in motion.** The user: "we really need something that is animated
@@ -1640,7 +1640,7 @@ was fought and won, `EVIL_EYE_DEFEATED` and the levistone were set, and the plin
 over `BUILT_MAP_IDS`; `tests/quest/fire/fir_d2_ice.test.ts` follows the pockets to B3.
 
 #### Classic pass T0: the shared machinery of the classic dungeon pass (CS-L200..CS-L219)
-Branch `classic-t0` (from mainline 07ea8b65). This tranche builds the machinery that the main-quest dungeon pass's
+Branch `classic-t0` (from mainline 1840c95c). This tranche builds the machinery that the main-quest dungeon pass's
 five tranches A-E share. The pass is `~/temp/ff-game/classic_pass/audit.md`. After T0, the tranches can convert their
 dungeons in parallel without editing a shared file. No main-quest dungeon was converted here; the Ice Cavern
 (CS-L190..CS-L199) stays the reference. Two maps changed:
@@ -1674,7 +1674,7 @@ The tranche briefs are `~/temp/ff-game/classic_pass/tranche_{A..E}.md`, and the 
 | CS-L219 | Kept: no main-quest map id, entrance, flag, chest, gate, encounter table or chance changed; no `quest.yaml`, `debug-scenarios.yaml` or `cutscenes.yaml` row moved; no save version change. | Kept |
 
 #### Classic pass tranche A: the Western Keep, Marsh Cave and Matoya's cave (CS-L220..CS-L239)
-Branch `classic-a` (from `classic-t0` a62ea399). The brief is `~/temp/ff-game/classic_pass/tranche_A.md`. Six maps are
+Branch `classic-a` (from `classic-t0`, in a571bf4b). The brief is `~/temp/ff-game/classic_pass/tranche_A.md`. Six maps are
 converted onto `ClassicFloor` and moved from `CLASSIC_PENDING` to `CLASSIC_MAPS`: `western-keep-1f`, `-2f`,
 `marsh-cave-b1` .. `-b3` and `matoya-cave`. Review images are in `~/temp/ff-game/classic_pass/a/`: `before/`, `after/`,
 `before_after.png` and the walk screens `walk/`.
@@ -1703,7 +1703,7 @@ converted onto `ClassicFloor` and moved from `CLASSIC_PENDING` to `CLASSIC_MAPS`
 | CS-L239 | Old art: the T0 marsh bog set is retired to `approved/_retired/cl_marsh_textures_v1/` (sheet, json, render and recipe; row in `docs/RETIRED_SPRITES.md`) by the fix round (CS-L237). The keep, marsh and dwelling props are new cells; the replaced AR rows still exist on their sheet. The first cot render is kept in `gen/user_art/cla_dwell/` under its recipe. | Art |
 
 #### Classic pass tranche B: the Cavern of Earth, the Giant's Tunnel and Sarda's cave (CS-L240..CS-L259)
-Branch `classic-b` (from `classic-t0`, a62ea399). Seven maps are converted to `ClassicFloor` on their place types:
+Branch `classic-b` (from `classic-t0`, in a571bf4b). Seven maps are converted to `ClassicFloor` on their place types:
 `cavern-earth-b1`..`-b3` and `giant-tunnel` on `earth_cave`, `cavern-earth-b4`, `-b5` on `earth_deep`, and
 `sage-cave` on `cave_dwelling`. All seven are out of `CLASSIC_PENDING`. The Dwarf hall (the optional light pass) was not
 touched. The brief is `~/temp/ff-game/classic_pass/tranche_B.md`; review images are in `~/temp/ff-game/classic_pass/b/`
@@ -1733,7 +1733,7 @@ touched. The brief is `~/temp/ff-game/classic_pass/tranche_B.md`; review images 
 | CS-L259 | Left over: the Dwarf hall (optional) and the giant's own field sheet (he is drawn as a floor prop and talked to through a `sprite: none` NPC). | scope |
 
 #### Classic pass tranche C: Gurgu, the Citadel of Trials, Cardia Deep's warrens and the Evil Eye (CS-L260..CS-L281)
-Branch `classic-c` (from `classic-t0`, a62ea399). The nine maps of FIRE and ORDEAL in the brief (`gurgu-b1` .. `-b5`, `citadel-1f` .. `-3f`,
+Branch `classic-c` (from `classic-t0`, in a571bf4b). The nine maps of FIRE and ORDEAL in the brief (`gurgu-b1` .. `-b5`, `citadel-1f` .. `-3f`,
 `cardia-deep`) are built by `ClassicFloor` with their place types' texture sets (`volcano`, `citadel`, `dragon_warren`), and
 the Ice Cavern's Evil Eye has its own approach. All ten maps are in `CLASSIC_MAPS`, and `mainBossFindings.json` has lost the rows of Gurgu B5,
 Citadel 3F and Ice B3. Review images are in `~/temp/ff-game/classic_pass/c/` (the before / after contact sheets `contact_before_after_{1,2}.png`,
@@ -1775,7 +1775,7 @@ the browser walks `walk/`).
 - After the review fixes (CS-L280, CS-L281), on the 8 touched maps: `--check-determinism` deterministic, and the layout re-runs are byte-identical. `npm run travel` is all in window (Gurgu cells 3082, chests 42, story 353, clear 1108; the Citadel unchanged). `npm run sites`: 28 sites, 0 failing. `quest -- --strict`: OK, 922,118 states. `grind-fit --check`: OK. `npm run build`: OK. `npm run test:fast` (2 workers): 659 files, 18,254 tests pass, 4 skipped, 600 s. Contact sheets are in `~/temp/ff-game/classic_pass/c/`: `contact_review_fix_{1,2}.png` (at review vs now) and `contact_before_after_{1,2}.png`.
 
 #### Classic pass tranche D: the Waterfall Cave, the Sea Shrine and the Mirage Tower (CS-L280..CS-L299)
-Branch `classic-d` (from `classic-t0` a62ea399). This tranche converts all nine maps onto `ClassicFloor`:
+Branch `classic-d` (from `classic-t0`, in a571bf4b). This tranche converts all nine maps onto `ClassicFloor`:
 `waterfall-cave`, `sea-shrine-b1` .. `-b5` and `mirage-1f` .. `-3f`, with the `cl_waterfall`, `cl_shrine` and
 `cl_mirage` sets and three new prop packs. All nine maps moved from `CLASSIC_PENDING` to `CLASSIC_MAPS`, and the
 `sea-shrine-b5` rows are gone from `tests/fixtures/mainBossFindings.json`. Brief:
@@ -1832,9 +1832,9 @@ Branch `classic-e` (from `classic-t0`). Brief `~/temp/ff-game/classic_pass/tranc
 
 #### int-classic result (integration batch, 2026-12-11)
 
-- Cut from `mainline` at 07ea8b65 (int-r4), then merged in order: `classic-t0` (a62ea399) and `classic-a` (9c6f5adf),
-  both fast-forwards, then `classic-b` (4082d2e8), `classic-c` (76bfe819), `classic-d` (8524cac4) and `classic-e`
-  (da9d79b1). Not fast-forwarded: the user tries the batch first (test server on port 5185).
+- Cut from `mainline` at 1840c95c (int-r4), then merged in order: `classic-t0` (in a571bf4b) and `classic-a` (in a571bf4b),
+  both fast-forwards, then `classic-b` (in a571bf4b), `classic-c` (in a571bf4b), `classic-d` (in a571bf4b) and `classic-e`
+  (in a571bf4b). Not fast-forwarded: the user tries the batch first (test server on port 5185).
 - Conflicts, and how both sides were kept:
   - `layouts/classic/classic.json`: `cave_dwelling`'s props are the union of A's `dwell_*` and B's `erc_*`. The rest of
     the place type was the same on both branches.
@@ -1922,7 +1922,7 @@ Branch `classic-e` (from `classic-t0`). Brief `~/temp/ff-game/classic_pass/tranc
 
 #### Classic playtest fix (2026-12-12)
 
-The user's feedback on `int-classic` (61ee49b6), split over four fix branches (`cfb-rules`, `cfb-story`, `cfb-art`,
+The user's feedback on `int-classic` (a571bf4b), split over four fix branches (`cfb-rules`, `cfb-story`, `cfb-art`,
 `cfb-world`); the quality checklist's rules 44-50 are its lessons.
 
 ##### Group rules (branch `cfb-rules`, CS-L330..CS-L339)
@@ -1942,7 +1942,7 @@ Gates (branch `cfb-rules`, 2026-12-12): `npm run build` OK. `npm run test:fast` 
 
 The Citadel's walk in.
 
-Branch `cfb-world` from `int-classic` (61ee49b6). The user's item: "Castle of Ordeals: you shouldn't be able to park
+Branch `cfb-world` from `int-classic` (a571bf4b). The user's item: "Castle of Ordeals: you shouldn't be able to park
 the airship directly in front and walk there. The original had a decent walk to get to the castle."
 
 | Id | Decision |
@@ -1964,7 +1964,7 @@ ord-roc-eyrie-b1. Preview `preview_citadel_hike.png`. Pre-existing, not this bra
 `case_scale` fails on "act-1 spots" (the Classic sites' a1 spots) on `int-classic` too.
 
 ##### Group art (branch `cfb-art`, CS-L350..CS-L359)
-Branch `cfb-art` (from `int-classic`, 61ee49b6). The playtest's three art items: the black bar over a stair-up, the
+Branch `cfb-art` (from `int-classic`, a571bf4b). The playtest's three art items: the black bar over a stair-up, the
 giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review images: `~/temp/ff-game/classic_fix/art/`
 (`stairs/`, `giant/`, `sky/`).
 
@@ -2022,8 +2022,8 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
 
 #### int-classic playtest-fix result (integration batch, 2026-12-12)
 
-- On `int-classic` (61ee49b6, the classic pass's own batch), merged in order: `cfb-world` (eeeeb4dc), `cfb-rules`
-  (7af3cb72), `cfb-art` (83abfdca) and `cfb-story` (37e7ff04). Mainline was still 07ea8b65, so no mainline merge.
+- On `int-classic` (a571bf4b, the classic pass's own batch), merged in order: `cfb-world` (in b007daa9), `cfb-rules`
+  (in b007daa9), `cfb-art` (in b007daa9) and `cfb-story` (in b007daa9). Mainline was still 1840c95c, so no mainline merge.
 - Conflicts, and how they were resolved:
   - This plan, `debug-scenarios.yaml` (488 ids, all unique), `AGENTS.md`: the union. The four group blocks sit under
     one "Classic playtest fix (2026-12-12)" heading in the order rules, world, art, story.
@@ -2063,7 +2063,7 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
   - **Maps.**
     - All 253 non-world maps compiled (1,066 s); only `sky-castle-5f` changed (above).
     - The world compiled under its lock (539 s), unchanged byte for byte.
-    - `build_map.py --check-determinism --changed --base 61ee49b6 overworld`: deterministic (28 chunks changed, 47
+    - `build_map.py --check-determinism --changed --base a571bf4b overworld`: deterministic (28 chunks changed, 47
       painted, 156 s). `mode7_atlas.py --check-determinism overworld`: deterministic.
     - `--check-determinism` on the 23 changed dungeon and town maps: deterministic (160 s).
     - `git diff --exit-code assets assets-src/maps`: clean.
@@ -2144,8 +2144,8 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
 
 #### int-r4 result (integration batch, 2026-12-11)
 
-- Cut from `mainline` at c105c22c (hw-p1, the battle weapon overlay), then merged in order: `int-fix1210` (165d7bd1,
-  clean), `ice-cavern` (c3800e8c, clean), `cs-r4-small` (1e5d1cd3), `cs-r4-mech` (63059dec), `cs-r4-boss` (8bdbb7ea).
+- Cut from `mainline` at d087d947 (hw-p1, the battle weapon overlay), then merged in order: `int-fix1210` (in 1840c95c,
+  clean), `ice-cavern` (in 1840c95c, clean), `cs-r4-small` (in 1840c95c), `cs-r4-mech` (in 1840c95c), `cs-r4-boss` (in 1840c95c).
   Not fast-forwarded: the user tries the batch first.
 - Conflicts and how both intents were kept:
   - `sites/site_floor.py` (ice-cavern x small): the doc takes small's `refusals` and keeps ice-cavern's rule that only a
@@ -2171,8 +2171,8 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
   - The cutters' `--check`: cs1-cs7, r4b, ice, `cs2_tex_cut --pack cs2 .. cs7 | ice`, `r4b_depth_art` OK.
   - `world.py` every line OK (`sites: OK (28 sites, 27 world doors, 43 icons; no component split)`; 33,113 land cells).
     Every layout script re-run (254 sources), every map compiled, the world compiled under the lock (434 s, 8.95 GB
-    peak): only the vault's shutter changed. `--check-determinism` on the 38 maps changed since 3a9d3023:
-    deterministic. `build_map.py --check-determinism --changed --base 3a9d3023 overworld`: full check (the compiler
+    peak): only the vault's shutter changed. `--check-determinism` on the 38 maps changed since 05d0519c:
+    deterministic. `build_map.py --check-determinism --changed --base 05d0519c overworld`: full check (the compiler
     digest differs from the base's), deterministic, 713 s, 10.4 GB. `mode7_atlas.py --check-determinism overworld`
     deterministic. After it all `git diff --exit-code assets assets-src/maps` clean.
   - `npm run build` OK. `npm run test:fast` (2 workers, hw-p2 running beside it): 655 files, 18,035 passed, 5 failed (the
@@ -2190,8 +2190,8 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
 
 ### int-cs56 result (integration batch, 2026-12-09)
 
-- Cut as `cs-56` from e8479d31, fast-forwarded to `mainline` 46f8b425 (msr-fix + the wyvern ATTACK hotfix), then
-  `cs-5` (848426a1, ORDEAL) and `cs-6` (3cb98d7c, WATER) merged in that order: one merge-down, the integrator's gates
+- Cut as `cs-56` from a commit in 20772e40, fast-forwarded to `mainline` 20772e40 (msr-fix + the wyvern ATTACK hotfix), then
+  `cs-5` (in 16909cc6, ORDEAL) and `cs-6` (in 16909cc6, WATER) merged in that order: one merge-down, the integrator's gates
   once. `cs-5` merged clean; `cs-6` had 49 conflicts.
 - Conflicts and how they were resolved (both waves kept everywhere):
   - Generated outputs (the world source and compiled map, the Mode 7 atlas, the monster atlas pages and json) taken
@@ -2223,7 +2223,7 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
 - A real defect found and fixed (CS-L107): the first merged `--mutate` failed, `UNCAUGHT GT-27 the submarine gate's
   requiredItem: oxyale`, the element being CS-6's galleon plank gate in Onrac (CS-6 had not run `--mutate`).
 - Gates (on `cs-56`): `world.py` all OK (`sites: OK (23 sites, 20 world doors, 33 icons; no component split)`, land
-  33,071). `build_map.py --check-determinism --changed --base 46f8b425 overworld` deterministic (full check, the
+  33,071). `build_map.py --check-determinism --changed --base 20772e40 overworld` deterministic (full check, the
   compiler digest differs; 11 min 47 s); `mode7_atlas.py --check-determinism overworld` deterministic (10 s); re-running
   `world.py` and every layout leaves `git diff --exit-code assets assets-src/maps` clean. `npm run build` OK.
   `npm run test:fast` 627 files, 16,808 tests passed (2 workers, 8 min 36 s). `npm run quest -- --strict --mutate
@@ -2240,12 +2240,12 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
 
 ### int-cs4 result (integration batch, 2026-12-09)
 
-- Cut from `mainline` at d8abd9a3 (int-beacon), then `cs-4` (9ac0dc0c) merged. `cs-4` already held d8abd9a3, so the
+- Cut from `mainline` at 15c45957 (int-beacon), then `cs-4` (in d95bcea8) merged. `cs-4` already held 15c45957, so the
   merge was clean and its tree equals `cs-4`'s. Nothing had to be fixed. The cutters' `--check` passed (cs1_art_cut,
   cs2_art_cut, cs2_tex_cut, cs3_art_cut, cs4_art_cut, town_theme_cut). All 89 generator scripts (`world.py` included)
   were re-run (140 s) and left `assets-src/maps` unchanged, and `world.py --check` passed. The world was not
   recompiled: `cs-4` compiled it with the merged closure, and the determinism gate below rebuilt it byte-equal.
-- Gates: `build_map.py --check-determinism --changed --base d8abd9a3 overworld` was deterministic (it fell back to the
+- Gates: `build_map.py --check-determinism --changed --base 15c45957 overworld` was deterministic (it fell back to the
   full check because the compiler digest differs; 742 s). `mode7_atlas.py --check-determinism overworld` was
   deterministic (9 s). `git diff --exit-code assets assets-src/maps` was clean. `npm run build` OK. `npm run test:fast`
   passed 616 files and 15,729 tests (default workers, 163 s, beside the gen selftest). `npm run quest -- --strict
@@ -2259,12 +2259,12 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
 
 ### int-beacon result (integration batch, 2026-12-09)
 
-- Cut from `mainline` at 8afb2ac1 (castles), then `beacon-2x3` merged (the 2x3 beacon tower, the tower 3F light pool,
+- Cut from the `mainline` commit of the castles merge (now in 15c45957), then `beacon-2x3` merged (the 2x3 beacon tower, the tower 3F light pool,
   the grotto raft, the Gloam's chute as a real chute). No conflicts. The cutters' `--check` (cs2_art_cut, cs2_tex_cut,
   cs3_art_cut, town_theme_cut) OK; all 80 layout scripts and `world.py` re-run, `assets-src/maps` unchanged; every map
   recompiled (12 min 10 s): only the world's `build.compiler` digest changed (the merged compiler closure), every
   chunk byte-equal; committed.
-- Gates: `build_map.py --check-determinism --changed --base 8afb2ac1 overworld` deterministic (fell back to the full
+- Gates: `build_map.py --check-determinism --changed overworld` (base: the castles merge, now inside 15c45957) deterministic (fell back to the full
   check, the compiler digest differs; 12 min); `mode7_atlas.py --check-determinism overworld` deterministic (9 s);
   `git diff --exit-code assets assets-src/maps` clean; `npm run build` OK; `npm run test:fast` 610 files, 15,257 tests
   passed (default workers, 157 s); `npm run quest -- --strict --mutate --jobs 6` OK (899,924 states; 70 gate rows, 127
@@ -2381,7 +2381,7 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
 - `npm run sites`: all 16 OK (cs12 14,534, cs13 2,606, cs14 5,838, cs15 1,096 states; the 12 earlier sites unchanged). `npm run sites:walk`: all 16 OK (cs12 174 steps in, 3 valves, 106 out, 209 s; cs13 80 steps in through the lost woods, 41 out, 139 s; cs14 86 steps in, 3 sluices, 72 out, 141 s; cs15 75 steps in over the ice, 79 out, 134 s after CS-L72's move; save / load at the boss and EXIT in each). `sites:pairs` 162 props, 0 missing.
 - World: `world.py` all OK; `sites: OK (16 sites, 14 world doors, 24 icons; no component split)`; land and every cut
   unchanged; the changed chunks all FIRE's (`--owned-chunks fire`).
-- Gates on the merged tree (mainline d8abd9a3 merged in): `world.py` OK; the world full-compiled twice
+- Gates on the merged tree (mainline 15c45957 merged in): `world.py` OK; the world full-compiled twice
   (the keel icon's `alpha_min` changed only collision; CS-L72's move changed 2 chunks and the Mode 7 atlas); `build_map.py --check-determinism --changed --base mainline
   overworld` deterministic (fell back to the full check: the compiler digest differs), `mode7_atlas.py
   --check-determinism overworld` deterministic; every layout script re-run leaves `git diff --exit-code assets
@@ -2390,7 +2390,7 @@ giant who walks off to sleep, and the Sky Castle's clouds as parallax. Review im
   doors and their reach); `--strict --mutate --jobs 4` OK (70 gate rows, 127 elements; 130 jobs on 4 workers,
   wall 2,490 s, cache stored 414839d0f17c; the first run left GT-40 uncaught, fixed by CS-L72); `npm run travel` 80 rows in window; `grind-fit --check` OK; `gen/selftest.py` ALL PASSED;
   `cs4_art_cut.py`, `cs3_art_cut.py`, `cs2_art_cut.py`, `cs2_tex_cut.py --check` (cs2, cs3, cs4) OK.
-- The merge of mainline (d8abd9a3, int-beacon): one conflict in `FieldSites.ts` (the ride state: mainline's
+- The merge of mainline (15c45957, int-beacon): one conflict in `FieldSites.ts` (the ride state: mainline's
   `line: MapConveyor` with `slide` rides, CS-4's ice slides as a `slide` ride keeping the facing); the lighthouse and
   Gloam sources and the world taken from mainline, then regenerated and recompiled. Fixes after it: the glen's stone
   lantern stood on the pond (`water.test`), moved to the bank; the keel icon's top-right cell (art share 0.066) left

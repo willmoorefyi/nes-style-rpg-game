@@ -6,7 +6,7 @@ R310-R312 dragon monster_large: 126 / 126 / 123 for a 123-row large cell). With 
 above row N is shrunk nearest-neighbour (the cutter's existing scale path) to fit rows N..feet row, feet still on the
 feet row; `keep_pieces: all_in_cell` combines with it (R309 keeps all 9 render pieces at N = 10, rev 13).
 Without the option nothing changes: the cuts of a representative set of approved sheets' cached raws are byte-identical
-to digests taken at eafbe84 (before the option; all approved monster / boss sheets were checked offline), and adding
+to digests taken at V3 (before the option; all approved monster / boss sheets were checked offline), and adding
 the option never changes a request cache key, so a ledgered attempt re-cut with the option re-plans its own key and
 `approve.py` can approve it at 0 images (as R288 / R289 after FW-C).
 
@@ -51,7 +51,7 @@ R309_PIECES = 9          # the R309 render's pieces >= 40 native px (ROSTER_LOG 
 PIECE_MIN = 24           # monster.KEEP_MIN_PX: a cut piece at least this big counts (the shrink scales areas by f^2)
 
 # sha256[:24] of the cut frames (size + RGBA bytes) of approved sheets' cached raws through generate.cut_frames, taken
-# at eafbe84 before the option (/tmp/vfw3/digest_all.py over every approved monster_* / boss_* sheet; the same run
+# at V3 before the option (/tmp/vfw3/digest_all.py over every approved monster_* / boss_* sheet; the same run
 # after the change matched all 155). A representative set, none of them a pass-V id (their entries may gain the option):
 # small, large and boss bands, floating (ghost, shark, white_shark, death_eye), FW-C lifts (red_piranha, white_shark),
 # haze (lich), a heavy raise, act 1. {sheet: (cache key, seed, digest)}; the raw is read by its pinned key.
@@ -243,7 +243,7 @@ def run_headroom(check: Callable[[bool, str], None]) -> None:
         if _digest(fr) != want or "fit" in GEN.LAST_RESAMPLE[sheet]:
             bad.append(name)
     check(len(BASELINE) >= 11 and not bad, f"headroom: without the option the {len(BASELINE)} representative approved "
-                                           f"cuts are byte-identical to eafbe84 {bad}")
+                                           f"cuts are byte-identical to the V3 digests {bad}")
     metas = {f"{p.parent.name}/{p.stem}": json.loads(p.read_text()) for p in sorted((GEN.HERE / "approved").glob("*/*.json"))}
     moved = []
     for sid, meta in sorted(metas.items()):

@@ -2,7 +2,7 @@
 (groups start pages, spills, no straddling, stable earlier pages, a sheet too big for a page), the group order, the
 committed atlas index (every page <= MAX_PAGE, every sheet's rects inside its page) and `check`'s `<id>: no rig` line.
 Fix pass (docs/ROSTER_FIX_PLAN.md 3): FW-A atlas anchors (travelTop, lungeRight, homeX; explicit constants from the
-atlas at 95b31e2) and FW-R (`raise: false`: no raise frames, the heavy tip from atk_wind2)."""
+atlas of 2026-11-15) and FW-R (`raise: false`: no raise frames, the heavy tip from atk_wind2)."""
 from __future__ import annotations
 
 import contextlib
@@ -270,7 +270,7 @@ def _raises_value(fn: Callable[[], object], *words: str) -> bool:
     return False
 
 
-# FW-A constants, measured from the atlas at 95b31e2 (inclusive extents; dragon is `attack: ranged`, so its homeX
+# FW-A constants, measured from the atlas of 2026-11-15 (inclusive extents; dragon is `attack: ranged`, so its homeX
 # includes the attack frames: home only it is [18, 110]). Re-measured at F5 (roster-int, after the F3/F4 rig fixes):
 # only ogre's lungeRight moved, 125 -> 110, because 125 was its old atk_recover (the club thrown out past the attack
 # key; F3b pulled the recover back toward idle, recover->idle 3.6 px), so its lunge frames now reach 110.
@@ -330,7 +330,7 @@ def run_anchors(check: Callable[[bool, str], None]) -> None:
         have[s] = {**MAT.anchors(frames["idle"]), **MAT.travel_anchors(frames, names, s in MAT.ranged_sheets())}
     bad = {s: {k: (have[s].get(k), v) for k, v in want.items() if have[s].get(k) != v} for s, want in ANCHORS.items()}
     bad = {s: d for s, d in bad.items() if d}
-    check(not bad, f"FW-A: the anchors match the constants measured at 95b31e2 / F5 {bad} (from the archive: "
+    check(not bad, f"FW-A: the anchors match the constants measured on 2026-11-15 / F5 {bad} (from the archive: "
                    f"{sorted(archived) or 'none'})")
     # MSR: the redrawn earth_elemental lunges past its edge; the FW-A fact is the archived art's
     el = have["earth_elemental"] if "earth_elemental" in archived else sheets.get("earth_elemental", {})
@@ -353,7 +353,7 @@ def run_anchors(check: Callable[[bool, str], None]) -> None:
                      f"({len(boxes)} off: {boxes[:5]})")
 
 
-CHAOS_TIP = [116, 12]        # the chaos attack_raise tip at 9fe129c (docs/REDESIGN_PLAN.md 9.5: the chaos_v1 archive)
+CHAOS_TIP = [116, 12]        # the chaos attack_raise tip at G7 (docs/REDESIGN_PLAN.md 9.5: the chaos_v1 archive)
 
 
 def _native(page, x: int, y: int, w: int, h: int, t: float):

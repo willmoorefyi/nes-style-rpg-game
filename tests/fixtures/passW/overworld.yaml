@@ -1,5 +1,5 @@
 # FROZEN fixture (NW-5, docs/NATURAL_WORLD_PLAN.md 7): pass W's 192x192 world source, assets-src/maps/overworld.yaml as
-# it stood at mainline bf8afef9, before the NW cutover. Not a game map: the act-1 and region tests compare the NW world
+# it stood at the nw-rint merge, before the NW cutover. Not a game map: the act-1 and region tests compare the NW world
 # with it (act 1's pins are pass W's cells + (54, 44); the regions keep pass W's zone ids, names and rosters).
 # It was written by pass W's layouts/world.py, retired at NW-5. Never regenerate or edit it.
 id: overworld

@@ -28,7 +28,7 @@ tweaks:
   # pass HF (docs/HERO_FACING_PLAN.md 5.3): the cast is mirrored (battle.json facing_fix), so these tweaks are
   # derived, not tuned: each joint's target is the pre-HF frame's target mirrored about the cast's figure_sum
   # with n / f swapped (scratch translate2.py), so each frame keeps its old relation to the cast key, mirrored.
-  # The pre-HF values: git show fc793e05:assets-src/gen/anim/<class>.yaml
+  # The pre-HF values: this file at EF-H batch 3 (2026-11-25), in its git history
   # (pre-HF intent: the big near sleeve hangs in the cast keyframe; keep it and the hat at the cast pose, raise the
   # far arm only.)
   cast_rise: {neck: [-1, 0.5], crown: [1.5, -0.5], chest: [-1.5, 1], hip: [-3.5, 1], sh_n: [-1, -2], el_n: [-1, 0], hand_n: [1.5, -1.5], sh_f: [-1.5, 3], el_f: [-1.5, 2.5], hand_f: [4, 7.5], hip_n: [-2.5, 0], knee_n: [-4, 0], foot_n: [-4, 0], hip_f: [-2.5, 0], knee_f: [-4, 0], foot_f: [-4, 0]}

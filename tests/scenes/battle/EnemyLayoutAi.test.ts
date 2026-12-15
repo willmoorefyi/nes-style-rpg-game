@@ -192,7 +192,7 @@ describe('large crowds pack by their home art (defect 2)', () => {
     }
   });
 
-  it('reproduces every golden f = 1 layout (stored inputs and outputs, 95b31e2)', () => {
+  it('reproduces every golden f = 1 layout (stored inputs and outputs, 2026-11-15)', () => {
     const golden = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '__golden__/layout_f1.json'), 'utf-8')) as
       { cases: { source: string; inputs: EnemyBoxInput[]; out: EnemyBox[] }[] };
     expect(golden.cases.length).toBe(33);

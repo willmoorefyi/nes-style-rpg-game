@@ -1991,7 +1991,7 @@
   variants:
     # Old Talon (146, pass CS-5 site boss, the Roc's Eyrie): the old wyvern that took the roc's nest; the green hide to weathered bronze-brown
     - id: old_talon
-      # msr-fix2: re-derived on the wyvern-fix4 redraw (forearms back, a real HURT recoil): each green takes the bronze-brown of the nearest 46f8b425 green; int-cs56: re-derived on the msr-fix wyvern (46f8b425: its greens redrawn); each new green takes the bronze-brown of the old green nearest it, #212921 one step darker, #395239 a step between
+      # msr-fix2: re-derived on the wyvern-fix4 redraw (forearms back, a real HURT recoil): each green takes the bronze-brown of the nearest msr-fix green; int-cs56: re-derived on the msr-fix wyvern (the msr-fix round, 2026-12-09: its greens redrawn); each new green takes the bronze-brown of the old green nearest it, #212921 one step darker, #395239 a step between
       map: {"#314231": "#4a4231", "#425239": "#5a4231", "#4a6342": "#6b4a31", "#4a6b42": "#735a42", "#52734a": "#735a42", "#638452": "#84634a", "#6b7b52": "#84634a", "#738c52": "#8c6b4a", "#7b9c63": "#9c7b5a", "#a5ad7b": "#ad8c6b"}
 - id: wyrm
   # "Wyrm" (079): a wingless serpentine drake

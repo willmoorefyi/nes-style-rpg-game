@@ -1,6 +1,6 @@
 /**
  * NW2-S (docs/NW2_EDITS_PLAN.md 12, 13; D-NW2-11): the targeted fix of a v4 save on the NW2 world, on the committed
- * world map and interiors. The v4 cells below are the first NW world's (NW-5's compile, 5495a793): a v4 save holds
+ * world map and interiors. The v4 cells below are the first NW world's (NW-5's compile): a v4 save holds
  * them, so they are the save's data, not places of today's world; each test first pins what the cell is now.
  */
 import { describe, it, expect } from 'vitest';
@@ -22,8 +22,8 @@ function map(id: string): MapData | null {
   }
   return maps.get(id)!;
 }
-// pass S1: the NW2 rules are pinned on the NW2 world they were written for (its compiled overworld, frozen at mainline
-// 4da7e1e5 in tests/fixtures/nw2/); on S1-3's world a pre-S1 save is first moved by `revalidateSteps` (worldSteps.ts)
+// pass S1: the NW2 rules are pinned on the NW2 world they were written for (its compiled overworld, frozen at steps-ff1's
+// base in tests/fixtures/nw2/); on S1-3's world a pre-S1 save is first moved by `revalidateSteps` (worldSteps.ts)
 const world = validateMapData(parse(readFileSync('tests/fixtures/nw2/overworld.yaml', 'utf-8')));
 maps.set('overworld', world);
 

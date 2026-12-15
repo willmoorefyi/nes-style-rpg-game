@@ -3,7 +3,7 @@
  * at the sprite's global position and scale) on the preview panel's inner rect, centre (512, 498), within 1 px, and
  * centres the backdrop horizontally on the panel (D-V8).
  *
- * RED before the fix (measured 2026-11-16 at ea45746 with the idle boxes read from the atlas PNG, the figure centre
+ * RED before the fix (measured 2026-11-16 at the pass V plan rev 2 (docs/REDESIGN_PLAN.md) with the idle boxes read from the atlas PNG, the figure centre
  * minus the panel centre): x +181 .. +208 for every one of the 123 sheets (baretta +181, sea_scorpion +208; goblin,
  * ogre, chaos, ashen_queen +199; warmech the only reach-clamped sheet, actors.x -7), y -21 .. +48 (ochre_jelly, shadow
  * -21; dragon +48, white_shark +46). The plan's pre-measure (+180 .. +217, -22 .. +47) used the layout formulae. The

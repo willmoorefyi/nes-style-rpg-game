@@ -237,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("ids", nargs="*")
     r.add_argument("--probe", action="store_true")
     r.add_argument("--pilot", action="store_true", help="the KA-G1 pilot sheet (kneel_ai_pilot.py)")
-    r.add_argument("--old-root", help="a checkout the old derived kneels render from (e.g. a worktree at f7adf73)")
+    r.add_argument("--old-root", help="a checkout the old derived kneels render from (e.g. a worktree at KA0)")
     r.add_argument("--old-root-for", action="append", default=[], metavar="ID=DIR")
     c = sub.add_parser("converted")
     c.add_argument("--check-archive", action="store_true")

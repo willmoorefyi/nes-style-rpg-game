@@ -1164,7 +1164,7 @@ The main-quest dungeons are being rebuilt one by one to the Classic sites' const
   Previews: `?mute=1&scenario=ic_door | ic_b1_hall | ic_b2_shelf | ic_b2_arrival | ic_b3_vault | ic_b3_pocket`.
 - **Classic pass T0 (the shared machinery, CS-L200..CS-L219; plan "Classic pass T0").** Tranche briefs A-E and the
   pack status were scratch notes (`classic_pass/tranche_<X>.md`, `packs.md`); the packs: `$TF_WIP_DIR/archive/job-packs/classic_pass/`.
-  - **Pins for every dungeon.** Every `CLASSIC_PENDING` map has its fixture already (taken at mainline 07ea8b65), and
+  - **Pins for every dungeon.** Every `CLASSIC_PENDING` map has its fixture already (taken at mainline 1840c95c), and
     `classicPins.test.ts` holds pending maps to it too, so a cell moves only with a `moved` entry and reason.
   - **`extra` moves with padding.** `sites/site_shift.py` `shift_extra(extra, k)` moves every place a source carries
     (XY records, rects, cell lists, rows) when `site_walls.pad_top` pads a site floor; an unknown key raises.

@@ -4,7 +4,7 @@ keeps only the largest blob and the blobs near its box, so the seraph's delibera
 are dropped (R298: 14 pieces in the render, 7 in the cut); with the option every in-cell piece survives, while specks,
 thin guide lines and pieces touching the cell border (a neighbouring cell's bleed, a painted guide frame) are still
 dropped. Without the option nothing changes: the cuts of a representative set of approved sheets' cached raws are
-byte-identical to digests taken at b75421a (before the option), and adding the option to an entry never changes its
+byte-identical to digests taken at V4 (before the option), and adding the option to an entry never changes its
 request cache key (the prompt reads named fields only).
 
   python3 -I assets-src/gen/selftest_pieces.py
@@ -34,7 +34,7 @@ R298_DEFAULT = 7             # what the default figure mask keeps (helm, halo an
 OPT = {"keep_pieces": "all_in_cell"}
 
 # sha256[:24] of the cut frames (size + RGBA bytes) of approved sheets' cached raws through generate.cut_frames, taken
-# at b75421a before the option existed (/tmp/vfw2/digest_all.py over every approved monster_* / boss_* sheet; the same
+# at V4 before the option existed (/tmp/vfw2/digest_all.py over every approved monster_* / boss_* sheet; the same
 # run after the change matched all 155). A representative set, none of them a pass-V id: small, large and boss bands,
 # floating (ghost, shark, death_eye), haze (lich), a heavy raise, act 1. {sheet: (cache key, seed, digest)}; the raw is
 # read by its pinned key, so a later re-approval of the sheet does not break the pin.
@@ -142,7 +142,7 @@ def run_pieces(check: Callable[[bool, str], None]) -> None:
         if _digest(fr) != want or "keep_pieces" in GEN.LAST_RESAMPLE[sheet]:
             bad.append(name)
     check(len(BASELINE) >= 8 and not bad, f"keep_pieces: without the option the {len(BASELINE)} representative approved "
-                                          f"cuts are byte-identical to b75421a {bad}")
+                                          f"cuts are byte-identical to the V4 digests {bad}")
     moved = []
     for sid, meta in sorted(metas.items()):
         if not meta.get("sheet", "").startswith(("monster_", "boss_")) or meta.get("revived_from") \

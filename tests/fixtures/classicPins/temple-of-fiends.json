@@ -1,6 +1,5 @@
 {
  "map": "temple-of-fiends",
- "base": "07ea8b65c4b3",
  "pins": {
   "encounter:GARLAND_DEFEATED": [
    23,

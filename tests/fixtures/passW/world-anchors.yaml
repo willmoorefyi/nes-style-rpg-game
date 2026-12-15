@@ -1,4 +1,4 @@
-# FROZEN fixture (NW-5): pass W's assets/data/world-anchors.yaml at mainline bf8afef9, before the NW cutover; the
+# FROZEN fixture (NW-5): pass W's assets/data/world-anchors.yaml at the nw-rint merge, before the NW cutover; the
 # NW anchors (tests/progression/worldAnchors.test.ts) are checked against it. Never edit it.
 # The macro-geography anchors of pass W (docs/WORLD_PLAN.md 2.2, read by the macro test 6.1 and proof (g)).
 # Owned by W1-0b; read only for every tranche (a change goes to the integrator; open question 1 lets the user correct

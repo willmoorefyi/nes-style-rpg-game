@@ -2,7 +2,7 @@
 `fixmeasure.py` reproduces the RED numbers the fix plan quotes, so every fix gate starts from a pinned state.
 
 The RED states are measured on the approved keys without keyframe paint (`paint=False`) and, where a generated frame
-is measured (the ice_gigas axe, the garland smear), on the rig as it was at the plan's commit (95b31e2), kept as a
+is measured (the ice_gigas axe, the garland smear), on the rig as it was at the plan's commit (2026-11-15), kept as a
 fixture in `fixtures/fixmeasure/` (the live rigs change in the F3 fix tranches; the fixtures never do).
 """
 from __future__ import annotations
@@ -77,8 +77,8 @@ def run_red(check: Callable[[bool, str], None]) -> None:
 
 
 def _fixture2(sprite: str) -> dict:
-    """The round-2 fixtures (docs/ROSTER_FIX_PLAN_2.md 4, FW-M2): the rigs as they were at the plan (b6b1346 /
-    3ebbe1d), so the RED numbers stay reproducible after the G3 rig tranches change the live rigs."""
+    """The round-2 fixtures (docs/ROSTER_FIX_PLAN_2.md 4, FW-M2): the rigs as they were at the plan (F6 /
+    rev 2), so the RED numbers stay reproducible after the G3 rig tranches change the live rigs."""
     return yaml.safe_load((FIXTURES / "fix2" / f"{sprite}.yaml").read_text())
 
 

@@ -23,7 +23,7 @@ equipment lists are widest. The 52 user-rendered classes follow in P5, after a s
 | U8 | Plan approved; open questions 1-3 taken as recommended (weapon in every holding pose; P4 walk sheets yes, after P3; FF1's equip lists kept). All three are two-way doors | user 2026-12-10 |
 | S2 | The user signs off the new look and the motions in the browser before P2, the warrior / knight first (P1) | art-join rule, U4 |
 
-## 1. What exists today (measured at 3a9d3023)
+## 1. What exists today (measured at 05d0519c)
 - **Sheets.** `approved/<class>/battle.png` has 6 keys (ready, attack, cast, hurt, down, victory) of 80 x 80, plus
   `battle_kneel.png`. The classic 12 are Gemini (2026-11-12, with Gemini KA kneel keys). The other 52 are the user's
   ChatGPT renders, imported by `hero_user.py` from 7 x N grids with "no pixel moved" and at most 16 colours per row.

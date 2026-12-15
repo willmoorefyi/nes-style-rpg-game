@@ -108,7 +108,7 @@ describe('EF-A hi-res sheets in the atlas', () => {
       worst = Math.max(worst, [...used].reduce((sum, p) => sum + bytes(p), 0));
     }
     const hires = pages.filter((p) => p.filter === 'linear').length;
-    const extra = pages.length - 12;                               // the 12 pages before EF (3ba8aa91)
+    const extra = pages.length - 12;                               // the 12 pages before EF (2026-11-23)
     console.log(`EF-A4 budget: ${pages.length} pages (${extra} extra, ${hires} hi-res), preload ${preload.join(',')}, `
       + `worst preload + formation ${(worst / 2 ** 20).toFixed(1)} MB`);
     expect(extra).toBeLessThanOrEqual(MAX_EXTRA_PAGES);            // EF-A/B's 14 + EF-D's chaos page + int-ef2's dragons + crazy_horse's hi-res page (ef-horse)

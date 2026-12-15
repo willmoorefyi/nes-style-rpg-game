@@ -106,7 +106,7 @@ def _digest(frames: list[Image.Image]) -> str:
     return h.hexdigest()[:16]
 
 
-# the cutter's output before FW-C (3ebbe1d), so "unchanged" is pinned rather than recomputed by the changed cutter
+# the cutter's output before FW-C (2026-11-15), so "unchanged" is pinned rather than recomputed by the changed cutter
 TODAY = {"low10_idle": "e239cf4ba5bc4d70", "low10_hurt": "c3858810103bab0d", "float": "bcbd335faba4f5f6",
          "ground": "bcbd335faba4f5f6"}
 

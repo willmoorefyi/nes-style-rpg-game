@@ -81,7 +81,7 @@ describe('pass CL: the oversize lance classes in the battle atlas', () => {
     expect(meta.cell).toEqual([80, 80]);
     expect(meta.footRow).toBe(76);
     const main = Object.entries(meta.sheets).filter(([, s]) => !s.page);
-    expect(main).toHaveLength(23);                       // as at mainline 8f5872fd: pass CB A5 puts later 80 x 80 classes on overflow pages
+    expect(main).toHaveLength(23);                       // as at int-classes: pass CB A5 puts later 80 x 80 classes on overflow pages
     for (const [cid, s] of main) expect(Object.keys(s).sort(), cid).toEqual(['inbetweens', 'row']);
     for (const p of meta.pages ?? []) expect(Math.max(p.w, p.h), p.file).toBeLessThanOrEqual(4096);   // WebGL1's limit
     expect(meta.pages?.slice(0, 3)).toEqual([{ file: 'battle-characters-ai.png', w: 2880, h: 3680 },

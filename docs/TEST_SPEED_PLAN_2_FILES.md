@@ -1,6 +1,6 @@
 # TS2 appendix: every test file, its suite and why
 
-Generated at TS2 from the baseline timings (`e21890ec`, `--maxWorkers=2`, seconds of collect + setup + run per file) and
+Generated at TS2 from the baseline timings (qfix, in `9d82ecde`, `--maxWorkers=2`, seconds of collect + setup + run per file) and
 the classification rules of `docs/TEST_SPEED_PLAN_2.md` 6.2, as implemented in `tests/tiers.ts` (`VERIFY_DIRS`,
 `VERIFY_GROUPS`, `HEAVY_TESTS`). "Was" is the TST project. "Call" marks the 21 judgement calls (the user's ruling
 2026-12-12: they stay as drafted). Times are before the TS2 speed-ups.
