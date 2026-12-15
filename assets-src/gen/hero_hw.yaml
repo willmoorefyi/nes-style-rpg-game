@@ -3707,6 +3707,22 @@ red_wizard:
     # hw-weapons-v3 (D-HW38): as walk_a
     walk_b:
       z: back
+  # HW-S fix round 1b (ruling R21 (i)): the hand colours as derived before the stub patches (hero_hw_patch.yaml),
+  # locked: with the grey stubs erased the derived set lost (107, 107, 115) and the hand fit moved the grips of
+  # unpatched keys (slash_strike, heavy_raise, thrust_recover, punch_recover)
+  hand_colours:
+  - - 140
+    - 82
+    - 33
+  - - 173
+    - 107
+    - 57
+  - - 74
+    - 41
+    - 41
+  - - 107
+    - 107
+    - 115
   renders:
   - file: user_art/red_wizard/hw/hw-red_wizard-a1.png
     job: a1
@@ -5807,11 +5823,13 @@ white_wizard:
       - 5
     # hw-weapons-v2 R3: the lock's 203 pointed the blade back along the ground, a ~146 deg flip from slash_b2 (349)
     # with the fist in place; the same line through the fist, its forward end (every blade family)
+    # HW-S fix round 1b (ruling R21 (ii)): the mark sat on the yellow fragment right of the low fist (cell 54.9, 62),
+    # which the stub patch erases (hero_hw_patch.yaml); re-marked on the low fist's centre (cell 45.5, 57)
     slash_follow:
       angle: 23.0
       at:
-      - 55.9
-      - 62.0
+      - 46.5
+      - 57.0
       lock: true
       placed:
       - 14

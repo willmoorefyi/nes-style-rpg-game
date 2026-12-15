@@ -3435,5 +3435,17 @@
   "walk_b": 70,
   "item": 71,
   "ready_gauge": 70
+ },
+ "patches": {
+  "run_b": {
+   "file": "user_art/thief/hw/patch/run_b.png",
+   "sha256": "9feaae8b27b09d231c5fef41c86d82cce52d0ca93a2454f99fff6b3acb751725",
+   "region": [
+    6,
+    44,
+    17,
+    47
+   ]
+  }
  }
 }

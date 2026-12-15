@@ -435,10 +435,6 @@
      57
     ],
     [
-     29,
-     58
-    ],
-    [
      30,
      55
     ],
@@ -449,14 +445,6 @@
     [
      30,
      57
-    ],
-    [
-     30,
-     58
-    ],
-    [
-     30,
-     59
     ],
     [
      31,
@@ -475,18 +463,6 @@
      57
     ],
     [
-     31,
-     58
-    ],
-    [
-     31,
-     59
-    ],
-    [
-     31,
-     60
-    ],
-    [
      32,
      54
     ],
@@ -501,14 +477,6 @@
     [
      32,
      57
-    ],
-    [
-     32,
-     58
-    ],
-    [
-     32,
-     59
     ],
     [
      33,
@@ -527,14 +495,6 @@
      57
     ],
     [
-     33,
-     58
-    ],
-    [
-     33,
-     59
-    ],
-    [
      34,
      55
     ],
@@ -549,10 +509,6 @@
     [
      34,
      58
-    ],
-    [
-     34,
-     59
     ],
     [
      35,
@@ -673,10 +629,6 @@
     ],
     [
      25,
-     15
-    ],
-    [
-     25,
      16
     ],
     [
@@ -726,10 +678,6 @@
     [
      26,
      21
-    ],
-    [
-     27,
-     15
     ],
     [
      27,
@@ -1607,22 +1555,6 @@
     [
      19,
      44
-    ],
-    [
-     19,
-     45
-    ],
-    [
-     19,
-     46
-    ],
-    [
-     19,
-     47
-    ],
-    [
-     19,
-     48
     ],
     [
      20,
@@ -3869,5 +3801,107 @@
   "victory_b": 70,
   "slash_follow": 60,
   "walk_a": 70
+ },
+ "patches": {
+  "cast": {
+   "file": "user_art/black_mage/hw/patch/cast.png",
+   "sha256": "068eebc52bb61c4b997a7a7de8c787c615b257ef911f436464e1c21f86aa6bfd",
+   "region": [
+    35,
+    27,
+    41,
+    28
+   ]
+  },
+  "defend": {
+   "file": "user_art/black_mage/hw/patch/defend.png",
+   "sha256": "a5fc3ab592a68c82cf66515abc5158f6946c3c40ab32dfddcc228f2be7eb9551",
+   "region": [
+    62,
+    54,
+    64,
+    56
+   ]
+  },
+  "hurt": {
+   "file": "user_art/black_mage/hw/patch/hurt.png",
+   "sha256": "da4472beb7940568b6150426ec25b8bb82b088f2fef827e192f809b09fd5b157",
+   "region": [
+    25,
+    57,
+    34,
+    64
+   ]
+  },
+  "kneel": {
+   "file": "user_art/black_mage/hw/patch/kneel.png",
+   "sha256": "7464fce3d097c7ff090d3a24d68486a5b07d66d932e6998d69e49422e370c3b8",
+   "region": [
+    14,
+    62,
+    17,
+    66
+   ]
+  },
+  "run_a": {
+   "file": "user_art/black_mage/hw/patch/run_a.png",
+   "sha256": "5e1c8979a624ffa202a4be192bd7f0b55bfa7f0994ceb3deadfbfe5027eb1d9a",
+   "region": [
+    14,
+    45,
+    19,
+    49
+   ]
+  },
+  "slash_follow": {
+   "file": "user_art/black_mage/hw/patch/slash_follow.png",
+   "sha256": "e1350332e8d876508b1367e2db4606fb7f43f6fbf13afba16b20abd80fca550f",
+   "region": [
+    16,
+    60,
+    20,
+    64
+   ]
+  },
+  "slash_strike": {
+   "file": "user_art/black_mage/hw/patch/slash_strike.png",
+   "sha256": "09ca1ffca630a1b2e868b743051bac26d28653227baad90b2e8a3f2aa4dbf1ed",
+   "region": [
+    2,
+    55,
+    9,
+    59
+   ]
+  },
+  "slash_wind": {
+   "file": "user_art/black_mage/hw/patch/slash_wind.png",
+   "sha256": "1390afc4ee8139866dfa60d84f635a032297b0817a8ada14bd970109c28d8f73",
+   "region": [
+    56,
+    21,
+    60,
+    25
+   ]
+  },
+  "victory": {
+   "file": "user_art/black_mage/hw/patch/victory.png",
+   "sha256": "d9e49350d094bbe8983bd6a09e96f9f5d02fbb0591a54cc75b4ccd667c318d37",
+   "region": [
+    25,
+    8,
+    34,
+    30
+   ]
+  },
+  "victory_b": {
+   "file": "user_art/black_mage/hw/patch/victory_b.png",
+   "sha256": "dee3dfe1b9c1b2e11fa17f0c7aa58ab0859a434c5af6404276833e86f20ed96c",
+   "region": [
+    23,
+    32,
+    25,
+    35
+   ]
+  }
  }
 }

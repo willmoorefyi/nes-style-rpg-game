@@ -7,7 +7,8 @@ from __future__ import annotations
 import json
 
 WHY = ("redrawn", "derived", "replaced", "regripped")
-KEYED = {"hero_hw_redraw.yaml": "redrawn", "hero_hw.yaml": "regripped"}   # a batch's recipe -> its keyed frames' why
+# a batch's recipe -> its keyed frames' why (hero_hw_patch.yaml: HW-S WP8a, the native patch layer)
+KEYED = {"hero_hw_redraw.yaml": "redrawn", "hero_hw.yaml": "regripped", "hero_hw_patch.yaml": "redrawn"}
 
 
 def states(man: dict) -> list[dict]:
@@ -244,4 +245,5 @@ def scoped_keys(b: dict, redraw: dict, grip_rows) -> tuple[dict, list[str]]:
                     if row.get(f) != v:
                         errs.append(f"{cls}/{key}: hero_hw.yaml row {f} is {row.get(f)!r}, the batch pins {v!r}")
                 out.setdefault(cls, set()).add(key)
-    return out, errs
+    from gen.hero_hw_patch import scope   # HW-S WP8a: a hero_hw_patch.yaml batch's `patches` ({cls: {key: sha256}})
+    return scope(b) if b.get("recipe") == "hero_hw_patch.yaml" else (out, errs)

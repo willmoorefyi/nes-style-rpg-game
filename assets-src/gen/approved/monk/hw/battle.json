@@ -1049,35 +1049,7 @@
     ],
     [
      54,
-     56
-    ],
-    [
-     54,
-     57
-    ],
-    [
-     54,
      58
-    ],
-    [
-     55,
-     54
-    ],
-    [
-     55,
-     55
-    ],
-    [
-     55,
-     56
-    ],
-    [
-     55,
-     57
-    ],
-    [
-     56,
-     56
     ]
    ]
   },
@@ -3658,5 +3630,37 @@
   "slash_strike": 64,
   "walk_a": 69,
   "walk_b": 70
+ },
+ "patches": {
+  "item": {
+   "file": "user_art/monk/hw/patch/item.png",
+   "sha256": "a2d0cc6dbe12cae52c7f11013f0f1614bc38668a0d8b7aad195bb98dd2618df7",
+   "region": [
+    54,
+    52,
+    57,
+    54
+   ]
+  },
+  "slash_follow": {
+   "file": "user_art/monk/hw/patch/slash_follow.png",
+   "sha256": "ca26bf8c7bca79df7834c0a297f5c07a1489ff3263f236222bf93fcc0e4c53d0",
+   "region": [
+    54,
+    53,
+    57,
+    57
+   ]
+  },
+  "victory_b": {
+   "file": "user_art/monk/hw/patch/victory_b.png",
+   "sha256": "34628996d1548c95243028cc31a56efe9df6cadfe43f3066a6f407a43b485282",
+   "region": [
+    56,
+    16,
+    61,
+    20
+   ]
+  }
  }
 }

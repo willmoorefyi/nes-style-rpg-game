@@ -355,14 +355,6 @@
      52
     ],
     [
-     56,
-     53
-    ],
-    [
-     56,
-     54
-    ],
-    [
      57,
      48
     ],
@@ -377,14 +369,6 @@
     [
      57,
      51
-    ],
-    [
-     57,
-     52
-    ],
-    [
-     57,
-     53
     ],
     [
      58,
@@ -990,10 +974,6 @@
     ],
     [
      11,
-     31
-    ],
-    [
-     11,
      32
     ],
     [
@@ -1018,10 +998,6 @@
     ],
     [
      12,
-     31
-    ],
-    [
-     12,
      32
     ],
     [
@@ -1043,10 +1019,6 @@
     [
      12,
      37
-    ],
-    [
-     13,
-     31
     ],
     [
      13,
@@ -4865,5 +4837,97 @@
   "punch_recover": 70,
   "victory_b": 70,
   "heavy_raise": 65
+ },
+ "patches": {
+  "cast": {
+   "file": "user_art/red_mage/hw/patch/cast.png",
+   "sha256": "d4174e208f5575fb9f2d2d8135a697effb50992029d4db31cd34723a6b020261",
+   "region": [
+    55,
+    52,
+    58,
+    55
+   ]
+  },
+  "defend": {
+   "file": "user_art/red_mage/hw/patch/defend.png",
+   "sha256": "63fb2cb2a1842dfa01dbc005cfaa518be97ff7f1ca40a520d5612dc010c0a0ca",
+   "region": [
+    61,
+    47,
+    65,
+    51
+   ]
+  },
+  "evade": {
+   "file": "user_art/red_mage/hw/patch/evade.png",
+   "sha256": "0601900e02e7bba0fdf697af17c656b5595667e396149748309f7984f427e63d",
+   "region": [
+    74,
+    25,
+    78,
+    33
+   ]
+  },
+  "offhand": {
+   "file": "user_art/red_mage/hw/patch/offhand.png",
+   "sha256": "24ac1bda818333d08e15273d9b56215cea555b95e218a1eb1edf198d3df6acd3",
+   "region": [
+    63,
+    41,
+    66,
+    45
+   ]
+  },
+  "ready_gauge": {
+   "file": "user_art/red_mage/hw/patch/ready_gauge.png",
+   "sha256": "d5098c85303b0bb055b6929bd4cee5e63f71227e928e34b95f19144615d07a84",
+   "region": [
+    8,
+    25,
+    13,
+    32
+   ]
+  },
+  "run_a": {
+   "file": "user_art/red_mage/hw/patch/run_a.png",
+   "sha256": "b2232e93407ff19dd3b404c8a62b1967effd37a2b5c1f4f402f64b6fb7715997",
+   "region": [
+    3,
+    42,
+    8,
+    45
+   ]
+  },
+  "run_b": {
+   "file": "user_art/red_mage/hw/patch/run_b.png",
+   "sha256": "d45bcc3629a60647ef94da32c408f7380065d12526dc9756a0fcf36aefe76d98",
+   "region": [
+    4,
+    46,
+    6,
+    50
+   ]
+  },
+  "slash_follow": {
+   "file": "user_art/red_mage/hw/patch/slash_follow.png",
+   "sha256": "ff54dd52d0fdaf6556bbb08a289c5d67741897d2d5d1dc84c44a0fd887d925a5",
+   "region": [
+    46,
+    57,
+    48,
+    60
+   ]
+  },
+  "victory": {
+   "file": "user_art/red_mage/hw/patch/victory.png",
+   "sha256": "344509c8004b2e5a59f96f64b2af62430a396461ced3daf7d8fd2baee8e5be8e",
+   "region": [
+    21,
+    7,
+    25,
+    12
+   ]
+  }
  }
 }

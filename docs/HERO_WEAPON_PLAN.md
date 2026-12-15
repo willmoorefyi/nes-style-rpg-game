@@ -700,8 +700,9 @@ grip by nearest source px.
     (HW2-09 / HW2-10 keys); RL-03 `red_mage/heavy_raise` (HW2-14 itself); RL-06 `white_mage/heavy_raise` (replaced,
     -4 px); RL-09 `red_mage/heavy_b1` (bridge ready -> heavy_raise, superseded by G2 RM); RL-12 the three `victory`
     keys (superseded by D-WM / D-BW / D-monk), `white_mage/evade` (an HW2-09 key) and `white_mage/slash_wind`
-    (replaced, -3 px). Evidence: `~/temp/ff-game/hw/p2/repair/D/evidence/RL_*` (native 1x, 4x with every shape, 8x
-    cells with the changed px, `RL_report.json`). Routes stay P (`HOLD.read`, else user) and V2.
+    (replaced, -3 px). Evidence: was the old scratch folder's `hw/p2/repair/D/evidence/RL_*` (native 1x, 4x with every shape, 8x
+    cells with the changed px, `RL_report.json`), not kept by its clean-out; the repair's decisions and tools are
+    parked in `$TF_WIP_DIR/archive/hw-scratch/p2/repair/`. Routes stay P (`HOLD.read`, else user) and V2.
   - **Caveats, pinned by the manifest** (a change fails `check` with the route): BW `punch_b3` (bridge
     `punch_recover` -> ready) fails its hole check since BW READY's redraw and falls back to its whole key A, so it is
     `punch_recover`'s frame (D-6; `same`); monk `slash_strike` holds at the provisional marker read, 35.36 deg (a 3,
@@ -874,7 +875,7 @@ grip by nearest source px.
   - **Review fixes.** Hold angles are refused outside (0, 180) (default and overrides) and `placeHeld` falls back to
     `placeWeapon` when |sin a| < 1e-6; `dx` must be an integer and the fallback x is rounded; the Python twin rounds
     the angle half up (`math.floor(a / step + 0.5)`) and reads the soles row with `footRowOf`'s page rule
-    (`hero_hw_hold.foot_row`). Review: `~/temp/ff-game/review/hw-staff-final/`.
+    (`hero_hw_hold.foot_row`). Review: `$TF_WIP_DIR/archive/review/hw-staff-final/`.
 - **D-HW36 (P2, the weapon pose review SOP, batch hw-weapons-all, fix round, 2026-12-13: the ground rule, the hafted kneel
   hold, five grip fixes. Runtime rule and data; no hero or weapon pixel redrawn).**
   - **Ground rule** (`src/scenes/battle/weapon/groundRule.ts`, twin `assets-src/gen/hero_hw_ground.py`, data

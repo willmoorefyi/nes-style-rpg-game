@@ -5457,5 +5457,97 @@
   "heavy_follow": 56,
   "thrust_draw": 73,
   "punch_jab": 68
+ },
+ "patches": {
+  "cast": {
+   "file": "user_art/ninja/hw/patch/cast.png",
+   "sha256": "267ada9f99edb89c9156d27f43214cd07d349570909cb12d9e27b3d50e4b3f0c",
+   "region": [
+    59,
+    52,
+    62,
+    54
+   ]
+  },
+  "chant_b": {
+   "file": "user_art/ninja/hw/patch/chant_b.png",
+   "sha256": "52d51684646d0a1e920eb9144dcd0801b08058cc9c16d9cc06b9d4d8d3d845d3",
+   "region": [
+    52,
+    61,
+    52,
+    61
+   ]
+  },
+  "evade": {
+   "file": "user_art/ninja/hw/patch/evade.png",
+   "sha256": "8d550dc7d043e453a53f6eff5d3231598c506b516dc51aa784e0441bfbc3cb40",
+   "region": [
+    71,
+    23,
+    75,
+    29
+   ]
+  },
+  "item": {
+   "file": "user_art/ninja/hw/patch/item.png",
+   "sha256": "ba705e7c7d6abce7a58d55b7b2de8e0c46f120c470d3ffb96ba1e106e72f10e8",
+   "region": [
+    52,
+    53,
+    57,
+    57
+   ]
+  },
+  "kneel": {
+   "file": "user_art/ninja/hw/patch/kneel.png",
+   "sha256": "d6e4e23a1694d4f5332f69c949148af7116f967af08425b692e600b1a8a5472e",
+   "region": [
+    20,
+    59,
+    24,
+    75
+   ]
+  },
+  "slash_follow": {
+   "file": "user_art/ninja/hw/patch/slash_follow.png",
+   "sha256": "11040e68fcd424f7cf9c3f490b19d2efc67e77ae1b097019f217d35414a89919",
+   "region": [
+    50,
+    61,
+    53,
+    64
+   ]
+  },
+  "slash_strike": {
+   "file": "user_art/ninja/hw/patch/slash_strike.png",
+   "sha256": "4ae6a53934a449e343befb1631f00d62ca1d5df8aac242c3539ad8e2d465a020",
+   "region": [
+    1,
+    53,
+    5,
+    57
+   ]
+  },
+  "victory_b": {
+   "file": "user_art/ninja/hw/patch/victory_b.png",
+   "sha256": "5eebe1fb7aa509c8c8d9a47e960e4f549c716999bffd3104b7512325cbfbda81",
+   "region": [
+    16,
+    30,
+    18,
+    33
+   ]
+  },
+  "walk_b": {
+   "file": "user_art/ninja/hw/patch/walk_b.png",
+   "sha256": "684b95e141557f218963378af5ff93ceaa47f7232cdf192e308cdad1fe9e7db9",
+   "region": [
+    46,
+    56,
+    47,
+    58
+   ]
+  }
  }
 }

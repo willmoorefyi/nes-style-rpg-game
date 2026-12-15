@@ -6,7 +6,8 @@ gen/hero_hw_frames_selftest*.py).
 rebuilds batch ID's `changed` in gen/hero_hw_frames.json from the atlas under DIR (a copy of the repo just before the
 batch, laid out like it: assets/sprites/battle-characters-ai.json and its pages, assets-src/gen/approved/<cls>/hw/
 battle.json) and the current atlas. The batch's hand-written entry (`id`, `recipe`, its scope `jobs` or `rows`,
-`doc`, `reasons`, and optional `rejected_leads`, `caveats`, `supersedes`, `reverts`, `body`) must already be in the manifest;
+`doc`, `reasons`, and optional `rejected_leads`, `caveats`, `supersedes`, `reverts`, `body`, `remarked`: a hero_hw.yaml
+grip row an earlier batch pinned, marked again in this batch, gen/hero_hw_frames_remark.py) must already be in the manifest;
 only its `changed` is written, and only the last batch may be written (a later batch's pre-state would move under it).
 The first batch (D) also rebuilds the baseline from DIR; a later batch instead requires DIR's snapshot to be exactly
 the manifest's cumulative pre-state of the batch (the baseline overlaid by every earlier batch), so the batch is
@@ -142,7 +143,12 @@ def build(pre_root: Path, root: Path, old: dict, bid: str, table_of=None, recipe
                         refused.add(f"{cls}/{n}")
                         continue
                     row["body"] = body
-            elif sh is not None:
+            elif sh is not None and ("ready" in keyed.get(cls, set()) or n not in t):
+                # `replaced` is READY's redraw moving a key's foot anchor, so it needs READY keyed in the batch
+                # (validate). Without that, a bridge or drop that moved by a whole px did so with its endpoint (fix
+                # round 2: a patch erased a stub, the box of master slash_follow shrank and slash_b2, re-timed toward
+                # that box, moved 1 px): it is `derived`, below. A frame that is no table relation stays `replaced`
+                # and validate refuses it
                 row.update(why="replaced", shift=[sh, 0])
             elif n in t:
                 spec = t[n]

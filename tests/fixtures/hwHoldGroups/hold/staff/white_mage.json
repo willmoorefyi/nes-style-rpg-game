@@ -1,0 +1,7 @@
+{"class": "white_mage", "version": 1, "families": ["staff"], "group": "staff", "mid": 0.5, "minHead": 6, "frames": {
+  "ready": {"x": 20.0, "y": 49.5, "a": 8, "z": "back", "over": false, "keep": false, "body": "", "plant": true},
+  "ready@walk": {"x": 20.0, "y": 49.5, "a": 5, "z": "back", "over": false, "keep": false, "body": ""},
+  "kneel": {"x": 22.5, "y": 52.5, "a": 8, "z": "back", "over": false, "keep": false, "body": "", "plant": true},
+  "cast": {"x": 57.14, "y": 49.86, "a": 11, "z": "front", "over": true, "keep": true, "body": ""},
+  "slash_strike": {"x": 12.93, "y": 49.5, "a": 2, "z": "back", "over": false, "keep": true, "body": ""}
+}}

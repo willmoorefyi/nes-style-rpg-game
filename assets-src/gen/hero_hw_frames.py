@@ -91,7 +91,7 @@ def snapshot(root: Path) -> dict:
             "weapons": {Path(w).name: _h((root / w).read_bytes()) for w in WEAPONS}, "sheets": {}}
     for cls, fr in cs.items():
         e = atlas["sheets"][f"{cls}@hw"]
-        rest = {k: v for k, v in e.items() if k not in ("row", "fistRow", "page", "grips")}
+        rest = {k: v for k, v in e.items() if k not in ("row", "fistRow", "page", "grips", "bladeHold")}  # HW-S: its own check
         g = e.get("grips", {})
         snap["sheets"][cls] = {"entry": _h(_canon(rest)), "frames": {
             n: f"{_cell(b)}.{_cell(f)}.{_h(_canon(g[n]))[:H8] if n in g else '-'}" for n, (b, f) in fr.items()}}
@@ -182,7 +182,7 @@ def run_check(root: Path = REPO, man: dict | None = None) -> list[str]:
     """The manifest (the committed one, or `man`: the writer's candidate, checked before it is written) against the
     atlas under root, plus its pins (gen/hero_hw_frames_pin.py)."""
     from gen import hero_drawn as HD
-    from gen import hero_hw_frames_pin as PN
+    from gen import hero_hw_frames_pin as PN, hero_hw_frames_remark as RM
     from gen import hero_hw_redraw as RD
     man = load() if man is None else man
 
@@ -193,10 +193,10 @@ def run_check(root: Path = REPO, man: dict | None = None) -> list[str]:
     redraw, recs = RD.recipe(), H.recipes()
 
     def recipe_keys(b):
-        return scoped_keys(b, redraw, lambda cls: (recs.get(cls) or {}).get("grips"))
+        return scoped_keys(b, redraw, RM.rows_at(man, b, recs))     # R21: the rows as the batch pinned them
     snap = snapshot(root)
     _, atlas = cells(root)
-    return validate(man, keys_of, HD.table, recipe_keys) + check(man, snap, atlas) + PN.check(man)
+    return validate(man, keys_of, HD.table, recipe_keys) + check(man, snap, atlas) + PN.check(man) + RM.check(man, recs)
 
 
 def summary(man: dict) -> str:
@@ -235,9 +235,9 @@ def main(argv: list[str]) -> int:
     if argv[:1] in (["check"], []):
         from gen import hero_hw_frames_selftest as FS
         if not argv:
-            FS.selftest()
-            from gen import hero_hw_frames_pin as PN
-            PN.selftest()
+            from gen import hero_hw_frames_pin as PN, hero_hw_frames_remark as RM
+            for mod in (FS, PN, RM):                    # each prints its own OK line
+                mod.selftest()
         f = run_check()
         print("\n".join(f) or "\n".join([f"hero_hw_frames check: OK ({summary(load())})"] + audit(load())))
         return 1 if f else 0

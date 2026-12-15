@@ -9,10 +9,11 @@
  * rear: in front) on every frame but the explicit exceptions (a frame's `z` with its `why`).
  */
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { Sprite, Texture } from 'pixi.js';
 import { animationOf, handGrip, layerOfHand } from '../../../../src/scenes/battle/weapon/weaponHands.js';
+import { bladeHoldFor, holdTableFor, type BladeHoldRow } from '../../../../src/scenes/battle/weapon/bladeHold.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
 import type { Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
@@ -43,6 +44,33 @@ const kit = (cls: string): ItemData[] => {
   const seen = new Set<string>();
   return items.filter((i) => i.type === 'weapon' && i.family && i.usableBy.includes(cls) && weapons.weapons[i.id]
     && !seen.has(i.family) && !!seen.add(i.family));
+};
+
+/** hero_hw_intent.yaml `aliases`: an attack_core frame is its slash source's picture and takes its hold row. */
+const ALIAS_OF: Record<string, string | undefined> = { attack: 'slash_strike', atk_wind1: 'slash_b1',
+  atk_wind2: 'slash_wind', atk_mid: 'slash_b2', atk_follow: 'slash_follow' };
+/** Ruling R5 applies: idle and the walk draw `ready` on different layers by weaponHands (monk, master). */
+const oneLayer = (cls: string): boolean => {
+  const z = (a: string): string => hands.classes[cls][a].frames?.ready?.z ?? layerOfHand(hands.classes[cls][a].weaponHand);
+  return z('idle') !== z('walk');
+};
+/** HW-S FIX1: the layer of a HAND-SET lock row of the hold table (assets-src/gen/hero_hw_hold/<class>.json: `lock`
+ *  with a `why` and no `by: solver`), else undefined. Gate G9 of hero_hw_gates.py states the rule: a blade's layer
+ *  other than its hand's "needs a `lock` row with a `why`" (the master's and the white wizard's follow-through: the
+ *  lead arm's fist is drawn in front of the thigh / the robe, and behind the body the blade did not show). */
+const lockLayer = (cls: string, f: string): 'front' | 'back' | undefined => {
+  const file = `assets-src/gen/hero_hw_hold/${cls}.json`;
+  if (!existsSync(file)) return undefined;
+  const row = (JSON.parse(readFileSync(file, 'utf8')) as { frames: Record<string, { z: 'front' | 'back';
+    lock?: boolean; why?: string; by?: string }> }).frames[f];
+  return row?.lock && row.why && !row.by ? row.z : undefined;
+};
+
+/** HW-F F4: the row of a hold GROUP's table (the staff's: `bladeHold.groups`, assets-src/gen/hero_hw_hold/<group>/)
+ *  that draws frame `f` inside animation `a`, or undefined (no group holds the family, or the frame has no row). */
+const groupRow = (cls: string, family: string | undefined, f: string, a?: string): BladeHoldRow | undefined => {
+  const hold = sheet(cls).bladeHold;
+  return holdTableFor(hold, family) === hold ? undefined : bladeHoldFor(hold, family, f, a) ?? undefined;
 };
 
 const H: WeaponHandsData = {
@@ -156,9 +184,19 @@ describe('D-HW38: READY inside the walk is carried, not planted, and draws no pa
     v.show('ready', false);
     const idle = v.box!;
     v.show('ready', false, 'walk');
+    // HW-F F4 (ruling R24): with the staff's hold table the walk draws READY by its own row, `ready@walk`. It is a
+    // mid grip (carried) for every class but one whose mid grip cannot show: the red mage's walk is R24's third
+    // choice, an upright walking-staff hold (a hand-set `plant` lock row), which stands where idle's pole stands.
+    const row = groupRow(cls, 'staff', 'ready', 'walk');
+    if (row?.plant) {
+      expect(cls).toBe('red_mage');
+      expect(v.z).toBe(row.z);
+      return;
+    }
     expect(v.box).not.toEqual(idle);
-    // H8: the walk's lead hand is behind the body, but on an explicit exception (the master's READY stance, H9)
-    expect(v.z).toBe(hands.classes[cls].walk.frames?.ready?.z ?? 'back');
+    // H8: the walk's lead hand is behind the body, but on an explicit exception (the master's READY stance, H9);
+    // R24: a staff row is in front where the pole could not show behind (gate G9 of the staff group holds it)
+    expect(v.z).toBe(row?.z ?? hands.classes[cls].walk.frames?.ready?.z ?? 'back');
     if (v.z === 'back') expect(v.fist.visible).toBe(false);
   });
 });
@@ -195,7 +233,30 @@ describe('D-HW38: the real data', () => {
           if (sheet(cls).grips?.[f]?.drop) continue;                     // dropped: no hand holds it
           const o = spec.frames?.[f];
           // the hand side's layer (lead: back, rear: front), an inferred hand behind, or the frame's explicit exception
-          const want = o?.inferred ? 'back' : o?.z ?? layerOfHand(spec.weaponHand);
+          let want = o?.inferred ? 'back' : o?.z ?? layerOfHand(spec.weaponHand);
+          // HW-S WP5: a sword or katana on a frame with a hold row is drawn by the hold table
+          // (assets-src/gen/hero_hw_hold/<class>.json, the sheet's `bladeHold`; gate G9 of hero_hw_gates.py holds its
+          // layers to the hand rules). The table replaces the weaponHands layer on purpose in two places:
+          //  - an attack_core alias (atk_*) takes its slash source's row, that frame's layer exception included: the
+          //    same px are drawn the same way (before, the alias drew on the plain hand layer);
+          //  - ruling R5: `ready` and its breathing drop have ONE layer in every animation. Where idle's exception
+          //    and the walk differ (monk, master: front in idle, back in the walk) it is the idle hand's own layer.
+          //  - FIX1: a hand-set lock row (`lockLayer`, gate G9's stated exception) names its own layer. Only the
+          //    blade is drawn there: every other family on the same frame is still held to the hand's layer.
+          // HW-F F4 (ruling R24): a row of a hold GROUP (the staff) names its own layer: the hand's, or `front`
+          // where the pole could not show on both sides of the fist behind the body and the fist is drawn free of the
+          // torso (hero_hw_solve_layer.py; gate G9 of `hero_hw_gates.py check --group staff` holds every such row to
+          // the grip record's `side`). So it is never moved BEHIND a hand that is in front.
+          const row = groupRow(cls, w.family, f, a);
+          if (row) {
+            if (row.z !== want && row.z !== 'front') off.push(`${a}/${f} ${w.id}: a group row behind a front hand`);
+            want = row.z;
+          } else if (bladeHoldFor(sheet(cls).bladeHold, w.family, f)) {
+            const src = ALIAS_OF[f];
+            if (a === 'attack_core' && src) want = bladeHoldFor(sheet(cls).bladeHold, w.family, src)?.z ?? want;
+            else if (a === 'idle' && oneLayer(cls)) want = layerOfHand(spec.weaponHand);
+            else want = lockLayer(cls, f) ?? want;
+          }
           if (v.z !== want) off.push(`${a}/${f} ${w.id} ${v.z}`);
         }
       }

@@ -35,6 +35,11 @@ const FRAMES = ['ready', 'kneel_in1', 'kneel', 'kneel_b', 'cast', 'hurt', 'walk_
   'cast_release', 'run_a', 'run_b', 'defend', 'offhand', 'evade', 'ready_gauge'];
 
 interface Py { index: number; x: number; y: number; z: 'front' | 'back' }
+/** The class sheet's committed hold table (HW-S), as a part of a sliced sheet; nothing when the sheet has none. */
+const holdOf = (cls: string): Pick<HwSheetEntry, 'bladeHold'> => {
+  const hold = (atlas.sheets[`${cls}@hw`] as HwSheetEntry).bladeHold;
+  return hold ? { bladeHold: hold } : {};
+};
 
 describe('D-HW36 ground rule and holds: the runtime and the review twin agree on the real atlas', () => {
   const cases: [string, string, string][] = [];
@@ -52,7 +57,10 @@ describe('D-HW36 ground rule and holds: the runtime and the review twin agree on
       const wa = new WeaponArt();
       wa.setData(weapons, blankPage(weapons.page.w, weapons.page.h), m);
       const grips = ((atlas.sheets[`${cls}@hw`] as HwSheetEntry).grips ?? {}) as Record<string, Grip>;
-      const hero = { ...hwSheet(), id: `${cls}@hw`, grips, footRow: footRowOf(atlas, `${cls}@hw`) };
+      // HW-S WP5: the committed sheet carries its hold table (assets-src/gen/hero_hw_hold/<class>.json as `bladeHold`),
+      // which places a sword or katana on its frames in place of the recorded grip, the weaponHands override and the
+      // ground rule. The twin reads it from the atlas, so the runtime's sheet here must carry it too.
+      const hero = { ...hwSheet(), id: `${cls}@hw`, grips, footRow: footRowOf(atlas, `${cls}@hw`), ...holdOf(cls) };
       const v = new HeroWeaponView(new Sprite(Texture.EMPTY), hero, wa);
       v.setWeapon(items.find((i) => i.id === w)!);
       v.show(f, false);
@@ -94,7 +102,10 @@ describe('D-HW38 weapon hand rules: the runtime and the review twin agree per an
       const wa = new WeaponArt();
       wa.setData(weapons, blankPage(weapons.page.w, weapons.page.h), m);
       const grips = ((atlas.sheets[`${cls}@hw`] as HwSheetEntry).grips ?? {}) as Record<string, Grip>;
-      const hero = { ...hwSheet(), id: `${cls}@hw`, grips, footRow: footRowOf(atlas, `${cls}@hw`) };
+      // HW-S WP5: the committed sheet carries its hold table (assets-src/gen/hero_hw_hold/<class>.json as `bladeHold`),
+      // which places a sword or katana on its frames in place of the recorded grip, the weaponHands override and the
+      // ground rule. The twin reads it from the atlas, so the runtime's sheet here must carry it too.
+      const hero = { ...hwSheet(), id: `${cls}@hw`, grips, footRow: footRowOf(atlas, `${cls}@hw`), ...holdOf(cls) };
       const v = new HeroWeaponView(new Sprite(Texture.EMPTY), hero, wa);
       v.setWeapon(items.find((i) => i.id === w)!);
       v.show(f, false, a);

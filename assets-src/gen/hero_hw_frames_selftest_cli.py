@@ -1,6 +1,7 @@
 """Pass HW P2 repair: the structural and CLI cases of gen/hero_hw_frames_selftest_write.py (split out so both stay
 under 250 lines). `structure_cases`: frames and sheets added or removed, a pre-root that is not the cumulative
-pre-state, a non-last or unknown batch, each in its own temporary directory. `cli_cases`: `hero_hw_frames.py write` (gen/
+pre-state, a non-last or unknown batch, each in its own temporary directory; and (HW-S fix round 2, `shift_cases`) a
+drop that moves by a whole px with its key is `derived`, while the same move with READY keyed is `replaced`. `cli_cases`: `hero_hw_frames.py write` (gen/
 hero_hw_frames_write.py `main`) run end to end with the manifest path and the repo root pointed at a temporary
 directory, so no run, refused or written, can touch the committed gen/hero_hw_frames.json; its sha256 and mtime are
 compared before and after to prove it.
@@ -83,8 +84,25 @@ def cli_cases() -> None:
     assert F.MANIFEST == committed and _stamp(committed) == before, "a write case touched the committed manifest"
 
 
+def shift_cases() -> None:
+    """HW-S fix round 2: a drop whose cell moves 1 px with its key (the key's box changed) is `derived` from that key;
+    `replaced` (READY's redraw moving a foot anchor) is kept for a batch that keys READY."""
+    a, b = [[[9] * 4, [0] * 4]] * 2, [[[0] * 4, [9] * 4]] * 2          # one 2 x 2 cell, and the same 1 px to the right
+    for keys, why in ((["kneel"], "derived"), (["kneel", "ready"], "replaced")):
+        post = dict(S1, kneel=40, kneel_b=b, **({"ready": 30} if "ready" in keys else {}))
+        fl = grip_entry("FL", keys, body={f"monk/{k}": "fl" for k in keys})
+        t, _, _, (man, errs) = _case([_state({"kneel_b": a}), _state(dict(S1, kneel_b=a)),
+                                      _state(post, {k: _g(2) for k in keys})], [d_entry(), fl])
+        t.cleanup()
+        assert errs == [], (why, errs)
+        row = man["batches"][1]["changed"]["monk"]["kneel_b"]
+        assert row["why"] == why and (row.get("from") == ["kneel"] if why == "derived" else row["shift"] == [1, 0]), row
+        assert val(man) == [], (why, val(man))
+
+
 def structure_cases() -> None:
     """Frames and sheets added or removed, a wrong pre-root, a non-last or unknown batch."""
+    shift_cases()
     for name, states, want, twin in (
             ("frame removed", [_state(), _state(S1), {**_state(S1, {"kneel": _g(2)}), "frames": {"kneel": 10, "ready": 20,
                                                                                                "slash": 10}}],

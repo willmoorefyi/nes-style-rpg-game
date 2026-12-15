@@ -1,0 +1,156 @@
+# Pass HW-F (the weapon families, design 2026-12-13 "oracle-families" section 2.2): the intent table of hold group
+# `staff`. An OVERLAY on the sword table (hero_hw_solve_groups.py says how the two merge): what is not said here is
+# hero_hw_intent.yaml's (the bridges slash_b2 and slash_b3 between their keys, the cast's one angle). Rules of the
+# model: hero_hw_gates_pole.py.
+#
+# Two holds. PLANTED (`plant: true`: idle and the kneel): upright, the foot on the ground line, the pole through the
+# fist wherever the fist is. MID (every other frame): the fist at 0.5 of the pole, the head staying the head; the
+# pole turns about the fist. `ready` is planted in idle and carried in the walk, so the walk shows it under its own
+# key `ready@walk`. The live battle names no animation and draws `ready`'s plain row (as weapon-motion.yaml's
+# `ready@walk` angle is read today).
+# Angles as in hero_hw_intent.yaml: 0 = screen-left (the enemy), 90 = up; the angle is the HEAD's direction.
+version: 1
+base: hero_hw_intent.yaml
+group: staff
+families: [staff]
+model: pole
+
+playback:
+  walk: [walk_a, ready@walk, walk_b, ready@walk]
+
+grip: {mid: 0.5}
+plant: {minHead: 6}
+# The wind-up is the frame two fists are drawn on the pole (D-HW37 S4); the pole runs through both (limits.twoFist).
+twoFist: {frames: [slash_wind]}
+# Ruling R24 (F4): "the pole must show on both sides of the fist and read as held". A frame with no candidate on its
+# hand's own layer (the left-most hand's `back`: the body hides the half of the pole under the fist) is held in
+# FRONT with the fist mask where the record draws the weapon fist `free` of the torso or in `front` of it, never from
+# a fist behind the body (hero_hw_solve_layer.py). `together`: the sets that go in front as one, so the pole does not
+# flicker between in front of the body and behind it: the planted pole of idle and the kneel, the walk, the run, and
+# each key of the swing with the bridge that leaves it (a bridge has no window of its own to fail on `back`).
+frontHold:
+  sides: [free, front]
+  together:
+    - [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
+    - [walk_a, ready@walk, walk_b]
+    - [run_a, run_b]
+    - [slash_strike, slash_b2]
+    - [slash_follow, slash_b3]
+
+limits:
+  # G5: between a planted and a carried frame the pole is lifted or set down: the opening 45-degree step and the
+  # grip offset are not judged on that pair (D-HW40's accepted list); the directed 90-degree step still is.
+  continuity: {plantFree: [open, offset]}
+  # G6: 60 % of the pole's px show (the sword's 40 % let half a pole hide behind the body). F4: on a `one` frame the
+  # share is read on the side that shows more (D-HW40 expects the other side behind the body there).
+  # MEASURED (F4, the 330 rows of the committed tables, art shape `staff`): `share` 0.6 is the design's and decides
+  # nothing by itself: F0's provisional rows that did NOT read as held (the pole a stub at the fist, its other half
+  # behind the body) showed 0.60 to 0.72 of the pole; what separated them is `sideShare` below. The committed rows
+  # show 0.70 or more (p10 0.95).
+  visible: {share: 0.6}
+  # `cross` (G3): the pole's line at least this far off the forearm's line, mod 180. `crossFrames`: a frame's own
+  # number. `square`: the solver's cost starts under it (a pole square across the palm is preferred).
+  # `sideMin`, `sideShare` (G6 `side`): px that show on each side of the fist, and the share of that side's own px;
+  # on the `one` frames a single side is enough. `head`: 60 % of the far 8 px show.
+  # MEASURED (F4), each against holds judged by eye at 6x to 8x (fam/staff/report.md lists the frames):
+  #   cross 33.75 -> 45: at 33.75 the first full solve put 63 of 239 carried rows within 45 degrees of their forearm,
+  #     the black mage's ready-in-the-walk and cast_gather (the user's two complaints) among them: the pole reads as
+  #     laid along the arm. The cast frames need 56.25 (the resting hand hangs straight down: at 45 the pole still
+  #     runs down the sleeve). The strike and what follows it keep 33.75: the arm points at the enemy and so must
+  #     the pole's leading end (design risk 3), 27 rows.
+  #   sideMin 4 px alone passed a 15 px stub: F0's guess. sideShare 0.5 added: of the first solve's rows, the 36
+  #     with a side under 0.5 of its own px read as a pole that ends at the hand (0.19 to 0.47: monk and master
+  #     chant_b, red mage hurt, knight evade, warrior cast ...), the 5 between 0.5 and 0.6 read as held (warrior and
+  #     ninja slash_b2, warrior ready_gauge, monk evade, white mage evade). Committed rows: 0.51 at the least.
+  pole:
+    cross: 45
+    crossFrames: {slash_strike: 33.75, slash_b2: 33.75, slash_follow: 33.75, slash_b3: 33.75,
+                  cast_gather: 56.25, cast_rise: 56.25, cast: 56.25, cast_release: 56.25}
+    square: 67.5
+    sideMin: 4
+    sideShare: 0.5
+    one: [defend, offhand]
+    head: {len: 8, show: 0.6}
+  # G7 (F4): a carried pole at most 1 px under the ground line (the sword's 2 px tip let 33 of the first solve's rows
+  # stand their foot in the ground, the walk of 9 classes; the judges' rubric allows 2). 17 committed rows sink 1 px.
+  ground: {under: 1}
+  # G8 (F4): the share of hand-colour px in a fist mask. The sword's 0.30 was calibrated on the sword rows' fists;
+  # the staff's front holds add the masks of the left-most hand, two of them plainly correct at 0.241 and 0.297 (the
+  # white mage's small walking fist, 14 and 19 hand px in a 58 and 64 px mask); the next is 0.324, the median 0.51
+  # (291 front rows).
+  mask: {colour: 0.22}
+  # The second fist of the wind-up (D-HW37 S4): within `apart` px of the weapon fist the pole runs through both, at
+  # most `offAxis` px off its axis (the haft's numbers). 5 classes' wind-ups (black mage, black wizard, master, monk,
+  # ninja); the black mage's, monk's and ninja's carry the sword pass's `over_extra` rect on that fist (R17) and are
+  # written as `two_hand` rows by the solver (F0: their masks, 172 to 196 px, failed G8 as one fist).
+  twoFist: {apart: 16, offAxis: 3}
+
+rules:
+  - frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
+    intent: planted upright, the foot on the ground
+    prefer: 90
+    window: [78.75, 101.25]
+    plant: true
+  - frames: [ready@walk]
+    intent: carried upright at the middle
+    prefer: 78.75
+    window: [45, 135]
+  - frames: [walk_a]
+    intent: carried upright at the middle
+    prefer: 78.75
+    window: [45, 135]
+    near: {of: ready@walk, within: 45}
+  - frames: [walk_b]
+    intent: carried upright at the middle
+    prefer: 78.75
+    window: [45, 135]
+    near: [{of: ready@walk, within: 45}, {of: walk_a, within: 45}]
+    # the three walk frames within 45 degrees of each other (the design's 22.5 left the walk without a row where
+    # the forearm swings between the steps: the cross rule turns the pole with the arm; F4)
+  - frames: [run_a, run_b]
+    intent: carried, head forward and up
+    prefer: 45
+    window: [0, 135]
+  - frames: [slash_b1]
+    intent: lifting off the ground
+    prefer: 101.25
+    window: [45, 135]
+  - frames: [slash_wind]
+    intent: head up and back
+    prefer: 112.5
+    window: [56.25, 191.25]
+  - frames: [slash_strike]
+    intent: the leading end forward and down at the enemy
+    prefer: 337.5
+    window: [315, 22.5]
+    # (F4: the design's 326.25 to 45 let the head end the blow up at 45; the judges' rubric: "left, level or downward")
+  - frames: [slash_follow]
+    intent: head low in front
+    prefer: keep
+    else: 315
+    window: [270, 348.75]
+  - frames: [cast_gather, cast_rise, cast, cast_release]
+    when: {hand: ready}
+    intent: diagonal, head up (the staff stays in ready's hand)
+    prefer: keep
+    else: 67.5
+    window: [33.75, 146.25]
+  - frames: [cast_gather, cast_rise, cast, cast_release]
+    when: {hand: resting}
+    intent: diagonal at the side (the staff in the resting hand)
+    prefer: keep
+    else: 123.75
+    window: [33.75, 146.25]
+  - frames: [victory, victory_b]
+    when: {fist: raised}
+    intent: mid grip, raised
+    prefer: keep
+    else: 135
+    window: [315, 191.25]
+  - frames: [hurt, evade, ready_gauge, defend, offhand, chant_b, item, victory, victory_b]
+    intent: mid grip
+    prefer: keep
+    else: 45
+    window: [315, 191.25]
+    # any direction that passes the pole's own rules (cross the palm, the ground, both sides showing) with the head
+    # level or up (F4: the design's "any direction" stood the white wizard's guard on its head at 247.5)

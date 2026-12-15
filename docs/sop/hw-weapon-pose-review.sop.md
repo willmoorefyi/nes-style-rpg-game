@@ -8,7 +8,7 @@ Use it for a pass HW weapon-pose batch in a `hw-*` worktree of the FF1 game. Ang
 
 ## Parameters
 
-- **batch** (required): Folder-safe batch name, e.g. `wp1`. Names the scratch folder `~/temp/ff-game/hw/<batch>/`, the publish folder `~/temp/ff-game/review/<batch>/` and the commit prefix `hw-<batch>:`.
+- **batch** (required): Folder-safe batch name, e.g. `wp1`. Names the scratch folder `$TF_WIP_DIR/hw/<batch>/`, the publish folder `$TF_WIP_DIR/review/<batch>/` and the commit prefix `hw-<batch>:`.
 - **worktree** (required): Absolute path of the git worktree to work in, e.g. `/Users/wlmmoor/personal/ff-game/.claude/worktrees/hw-p2-wrap`.
 - **classes** (optional, default: `warrior, knight, thief, ninja, monk, master, white_mage, white_wizard, black_mage, black_wizard, red_mage, red_wizard`): Comma-separated class ids with an approved `<class>@hw` sheet.
 - **max_review_passes** (optional, default: 2): 1 or 2. Values above 2 are clamped to 2.
@@ -23,7 +23,7 @@ Use it for a pass HW weapon-pose batch in a `hw-*` worktree of the FF1 game. Ang
 
 ## Run-wide Constraints
 
-These apply to every step. Paths below are relative to `worktree` unless absolute. S = `~/temp/ff-game/hw/<batch>/` (scratch), P = `~/temp/ff-game/review/<batch>/` (publish).
+These apply to every step. Paths below are relative to `worktree` unless absolute. S = `$TF_WIP_DIR/hw/<batch>/` (scratch), P = `$TF_WIP_DIR/review/<batch>/` (publish); `TF_WIP_DIR` is the work folder (AGENTS.md "Where things live").
 
 - You MUST use absolute paths in every command, because the shell's working directory resets to the main checkout.
 - You MUST NOT build new detectors, canaries, gate-calibration suites, signature schemes or review protocols during a run, because an earlier run spent a day on them and shipped nothing. Propose them in the final report instead.
@@ -116,7 +116,7 @@ Data-only fixes for BLOCKER rows with `fix_class: DATA`, applied and committed o
 **Constraints:**
 - If pass 1 has no DATA BLOCKER, You MUST skip to step 8.
 - You MUST write every ART row, and any BLOCKER a data edit cannot fix, to `S/needs_art.md`. You MUST NOT redraw pixels unless the user asked for redraws in this batch, because hand redraws need the user's art review.
-- You MUST dispatch one implementer subagent per affected class, in parallel (not a `sprite-reviewer`). Each gets its class's BLOCKER rows and its sheets, may inspect with the zoom tools in `~/temp/ff-game/hw/p2/tools/` (`rwkeys.py`, `zoom.py`), and writes only `S/fix/<class>.patch` against HEAD plus `S/fix/<class>.md` (one line per row: the edit and the visual reason). It MUST NOT write in the worktree, because parallel edits to the shared recipe and atlas collide.
+- You MUST dispatch one implementer subagent per affected class, in parallel (not a `sprite-reviewer`). Each gets its class's BLOCKER rows and its sheets, may inspect with the zoom tools in the tools repo's `hw/` (`~/personal/terminal-fantasy-tools/hw/`: `rwkeys.py`, `zoom.py`), and writes only `S/fix/<class>.patch` against HEAD plus `S/fix/<class>.md` (one line per row: the edit and the visual reason). It MUST NOT write in the worktree, because parallel edits to the shared recipe and atlas collide.
 - Allowed edits: grip rows in `assets-src/gen/hero_hw.yaml` (`at`, `angle`, `lock`, `z`, `stow`, `kind`), bridge rows (`angle`, `z`, `stow`, `lock_reason` only), hold overrides in `assets/data/weapon-motion.yaml` `idleHold.classes`.
 - You MUST then, for one class at a time: `git apply` the patch; stamp new locks (`stamp.py <cls> HEAD <keys>`); run `python3 -I assets-src/gen/hero_hw.py approve <cls>` and `python3 -I assets-src/build_assets.py battle_ai`; register the changed frames with `python3 -I assets-src/gen/hero_hw_frames.py write --batch hw-<batch>-<cls> --pre-root <pre-state dir>`; run lint, the manifest check and the weapon tests; commit `hw-<batch>: <cls> grip fixes` with a pathspec.
 - You MUST NOT edit the digests in `hero_hw_frames.json` by hand, because the manifest's own writer is what keeps it explainable.

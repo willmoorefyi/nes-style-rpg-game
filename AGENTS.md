@@ -264,11 +264,11 @@ Three vitest projects (`vitest.workspace.ts`) built from one list, `tests/tiers.
 
 - Review sprites as flat PNGs: one PNG per character showing all its poses at once, each labelled, nearest-neighbour upscaled.
 - Background black or magenta (#FF00FF).
-- All of a batch's review files go in ONE folder, `~/temp/ff-game/review/<batch>/`, with no subfolders.
-- No GIF-only reviews (a GIF may sit beside the PNGs). For `<class>@hw` heroes: `python3 -I assets-src/gen/hero_hw_poses.py <classes> --out ~/temp/ff-game/review/<batch> [--weapon ID] [--before-after]`.
+- All of a batch's review files go in ONE folder, `$TF_WIP_DIR/review/<batch>/` (the work folder), with no subfolders.
+- No GIF-only reviews (a GIF may sit beside the PNGs). For `<class>@hw` heroes: `python3 -I assets-src/gen/hero_hw_poses.py <classes> --out "$TF_WIP_DIR/review/<batch>" [--weapon ID] [--before-after]`.
 - Weapon-holding pose batches (how each `<class>@hw` hero holds every weapon family it can equip) follow
   `docs/sop/hw-weapon-pose-review.sop.md`: a scripted matrix and sheets, at most two adversarial review passes and
-  one data-only fix round, and the run always publishes its previews to `~/temp/ff-game/review/<batch>/`.
+  one data-only fix round, and the run always publishes its previews to `$TF_WIP_DIR/review/<batch>/`.
 - Weapon placement follows "Weapon placement rules: the current set (consolidated 2026-12-13)", D-HW40 in
   `docs/HERO_WEAPON_PLAN.md`; it wins over every earlier entry. The data is `assets/data/weapon-motion.yaml`
   (`weaponHands`, `midGrip`, `idleHold`, `groundRule`, the hammer carry hold `carryGrip`). The checks are the weapon

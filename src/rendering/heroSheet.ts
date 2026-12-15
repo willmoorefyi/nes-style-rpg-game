@@ -3,12 +3,15 @@
  * native page (`texScale: 1`) drawn at the atlas scale: the page's texture source gets resolution texScale / scale, so
  * its frames measure in screen px like every other sheet (`heroTexPx` turns them back into page px). It carries its
  * own `poses` (one column each), a `fistRow` (each frame's fist patch) and `grips`.
+ * Pass HW-S: it may also carry `bladeHold` (the blade hold table, scenes/battle/weapon/bladeHold.ts) with its over
+ * band (`bladeHold.overRow`): the fist's own px of each frame whose hold draws the fist over the hilt.
  */
 import { Rectangle, Texture } from 'pixi.js';
 import { BATTLE_POSES } from './CharacterAtlas.js';
 import { footRowOf, type BattleSheetEntry, type PagedBattleMeta } from './battleAtlasPages.js';
 import type { Grip } from '../scenes/battle/weapon/gripPlacement.js';
 import { frameIndex } from '../scenes/battle/weapon/heroFrames.js';
+import { overFrames, type BladeHold } from '../scenes/battle/weapon/bladeHold.js';
 
 export interface HwSheetEntry extends BattleSheetEntry {
   texScale?: number;
@@ -17,6 +20,10 @@ export interface HwSheetEntry extends BattleSheetEntry {
   /** Columns per band row: frame i sits at column i % cols of row `row + floor(i / cols)` (fists: `fistRow + ...`). */
   cols?: number;
   grips?: Record<string, Grip>;
+  /** HW-S: the family-scoped, frame-keyed hold of the blades; its `overRow` is the over band's first row (the same
+   *  columns as the body band: frame i at column i % cols of row `overRow + floor(i / cols)`).
+   *  HW-F: its `groups` are the hold tables of the other weapon families (one a hold group). */
+  bladeHold?: BladeHold;
 }
 
 /** The redrawn sheet's frames: every column by name, the fist patches, the grips. */
@@ -25,7 +32,11 @@ export interface HeroSheetFrames {
   poses: string[];
   textures: Texture[];
   fists: (Texture | null)[];
+  /** HW-S: each frame's over texture (its cell of the over band), null where the blade hold draws none. */
+  overs: (Texture | null)[];
   grips: Record<string, Grip>;
+  /** HW-S: the sheet's blade hold table, when it has one. */
+  bladeHold?: BladeHold;
   /** The soles' row (the last drawn row of the cell): the ground line of the idle hold (D-HW34). */
   footRow?: number;
 }
@@ -66,5 +77,12 @@ export function sliceHeroSheet(meta: PagedBattleMeta, tex: Texture, id: string):
   const textures = poses.map((_, i) => at(s.row, i));
   const fists = poses.map((p, i) => (s.fistRow !== undefined && s.grips?.[p] && !s.grips[p].drop
     && s.grips[p].z === 'front' ? at(s.fistRow, i) : null));
-  return { id, poses, textures, fists, grips: s.grips ?? {}, footRow: footRowOf(meta, id) };
+  // HW-S: sliced like the fists; only a frame whose hold row says `over` has a cell in the over band
+  // HW-F: in any of the sheet's hold tables (the sword table or a hold group's; bladeHold.ts `overFrames`)
+  const hold = s.bladeHold;
+  const overRow = hold?.overRow;
+  const over = overFrames(hold);
+  const overs = poses.map((p, i) => (overRow !== undefined && over.has(p) ? at(overRow, i) : null));
+  return { id, poses, textures, fists, overs, grips: s.grips ?? {}, footRow: footRowOf(meta, id),
+    ...(hold ? { bladeHold: hold } : {}) };
 }

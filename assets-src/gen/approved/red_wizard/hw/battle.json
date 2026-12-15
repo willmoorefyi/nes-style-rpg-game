@@ -207,98 +207,62 @@
   },
   "hurt": {
    "at": [
-    25.62,
-    57.62
+    27.57,
+    57.1
    ],
-   "angle": 212.24,
+   "angle": 213.8,
    "hand": "n",
    "z": "front",
    "residual": 0.634,
    "fit": {
     "ok": true,
-    "forearm": 146.24,
+    "forearm": 130.8,
     "prox": [
-     31.81,
-     53.81
+     32.5,
+     51.17
     ],
-    "offset": -24.0,
+    "offset": -7.0,
     "align": "perp",
-    "n": 50
+    "n": 43
    },
    "fist": [
     [
-     23,
-     58
-    ],
-    [
-     24,
-     55
-    ],
-    [
-     24,
+     25,
      56
     ],
     [
-     24,
+     25,
      57
     ],
     [
-     24,
+     25,
      58
     ],
     [
-     24,
+     26,
+     55
+    ],
+    [
+     26,
+     56
+    ],
+    [
+     26,
+     57
+    ],
+    [
+     26,
+     58
+    ],
+    [
+     26,
      59
     ],
     [
-     25,
+     27,
      54
     ],
     [
-     25,
-     55
-    ],
-    [
-     25,
-     56
-    ],
-    [
-     25,
-     57
-    ],
-    [
-     25,
-     58
-    ],
-    [
-     25,
-     59
-    ],
-    [
-     25,
-     60
-    ],
-    [
-     26,
-     55
-    ],
-    [
-     26,
-     56
-    ],
-    [
-     26,
-     57
-    ],
-    [
-     26,
-     58
-    ],
-    [
-     26,
-     59
-    ],
-    [
      27,
      55
     ],
@@ -324,6 +288,14 @@
     ],
     [
      28,
+     54
+    ],
+    [
+     28,
+     55
+    ],
+    [
+     28,
      56
     ],
     [
@@ -336,10 +308,54 @@
     ],
     [
      28,
+     59
+    ],
+    [
+     28,
+     60
+    ],
+    [
+     29,
+     55
+    ],
+    [
+     29,
+     56
+    ],
+    [
+     29,
+     57
+    ],
+    [
+     29,
+     58
+    ],
+    [
+     29,
      59
     ],
     [
      29,
+     60
+    ],
+    [
+     30,
+     56
+    ],
+    [
+     30,
+     57
+    ],
+    [
+     30,
+     58
+    ],
+    [
+     31,
+     56
+    ],
+    [
+     31,
      57
     ]
    ]
@@ -551,45 +567,45 @@
   },
   "walk_b": {
    "at": [
-    25.32,
-    54.32
+    25.08,
+    54.67
    ],
-   "angle": 58.57,
+   "angle": 59.75,
    "hand": "n",
    "z": "back",
    "residual": 0.745,
    "fit": {
     "ok": true,
-    "forearm": 128.57,
+    "forearm": 129.75,
     "prox": [
      30.12,
      49.0
     ],
     "offset": 20.0,
     "align": "perp",
-    "n": 39
+    "n": 43
    },
    "fist": []
   },
   "offhand": {
    "at": [
-    61.09,
-    45.21
+    60.85,
+    45.79
    ],
-   "angle": 122.92,
+   "angle": 141.19,
    "hand": "n",
    "z": "back",
    "residual": 0.707,
    "fit": {
     "ok": true,
-    "forearm": 12.92,
+    "forearm": 31.19,
     "prox": [
-     53.5,
-     44.1
+     54.94,
+     42.28
     ],
     "offset": 20.0,
     "align": "perp",
-    "n": 59
+    "n": 48
    },
    "fist": []
   },
@@ -1526,14 +1542,6 @@
     [
      52,
      55
-    ],
-    [
-     52,
-     56
-    ],
-    [
-     53,
-     56
     ]
    ]
   },
@@ -3674,14 +3682,6 @@
    },
    "fist": [
     [
-     22,
-     35
-    ],
-    [
-     22,
-     36
-    ],
-    [
      23,
      33
     ],
@@ -4250,5 +4250,117 @@
   "chant_b": 70,
   "cast": 70,
   "defend": 70
+ },
+ "patches": {
+  "chant_b": {
+   "file": "user_art/red_wizard/hw/patch/chant_b.png",
+   "sha256": "35c9834700097b50fbf7f20d521c051cbd184e8a4efc386c15348db93cc6afe8",
+   "region": [
+    48,
+    40,
+    55,
+    48
+   ]
+  },
+  "evade": {
+   "file": "user_art/red_wizard/hw/patch/evade.png",
+   "sha256": "e948539350083b2ea0224362e874991e4b12c30c4a32d3adb9c6133ed937377d",
+   "region": [
+    68,
+    40,
+    70,
+    42
+   ]
+  },
+  "hurt": {
+   "file": "user_art/red_wizard/hw/patch/hurt.png",
+   "sha256": "1ca5dd8511c001f8293ee45993d6fd5f6c94b9794cf854842c6f18b263bc0dd0",
+   "region": [
+    23,
+    53,
+    33,
+    60
+   ]
+  },
+  "offhand": {
+   "file": "user_art/red_wizard/hw/patch/offhand.png",
+   "sha256": "d4ead87c18ab4d51fdf8ef9803f3fcbaabdfcc4db09bbb9dfbabfab1803b4984",
+   "region": [
+    49,
+    44,
+    55,
+    49
+   ]
+  },
+  "ready": {
+   "file": "user_art/red_wizard/hw/patch/ready.png",
+   "sha256": "d386ed5241931b36e8982e06fb28d6006cb9ea195066376c3374877e051977bb",
+   "region": [
+    48,
+    51,
+    51,
+    54
+   ]
+  },
+  "ready_gauge": {
+   "file": "user_art/red_wizard/hw/patch/ready_gauge.png",
+   "sha256": "db1760edb5998b82b0ca79379ab79123452af5f3dd8b8937500c91d86b4076ba",
+   "region": [
+    9,
+    29,
+    14,
+    37
+   ]
+  },
+  "run_b": {
+   "file": "user_art/red_wizard/hw/patch/run_b.png",
+   "sha256": "7a363b1fac49ce17a2b6913d4953e88f6c37f9ab859b680183eef01fe86a5b18",
+   "region": [
+    36,
+    46,
+    37,
+    49
+   ]
+  },
+  "slash_follow": {
+   "file": "user_art/red_wizard/hw/patch/slash_follow.png",
+   "sha256": "70036515c44b6fe3b015510e29ec9a97bcdd35747b9f3690b38e2c75595c2a6b",
+   "region": [
+    51,
+    56,
+    56,
+    59
+   ]
+  },
+  "slash_wind": {
+   "file": "user_art/red_wizard/hw/patch/slash_wind.png",
+   "sha256": "ee21b1ae4749e9f5c60e5eac4bbcb1e348a3edac922ea91ca6b4b2822e10c3a8",
+   "region": [
+    58,
+    14,
+    64,
+    20
+   ]
+  },
+  "victory_b": {
+   "file": "user_art/red_wizard/hw/patch/victory_b.png",
+   "sha256": "1f22752a74fd5c755c1cff8c8ed2bc4c8e4021208bcd599db2b825a7580eacd8",
+   "region": [
+    22,
+    32,
+    33,
+    37
+   ]
+  },
+  "walk_b": {
+   "file": "user_art/red_wizard/hw/patch/walk_b.png",
+   "sha256": "6ccc1d88f2d9e8bf5be060220e62606ecaae749b65f9f3aa3fa86e8d2533a9b7",
+   "region": [
+    19,
+    53,
+    25,
+    60
+   ]
+  }
  }
 }

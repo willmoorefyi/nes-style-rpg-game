@@ -1689,6 +1689,705 @@
    },
    "recipe": "hero_hw.yaml",
    "rows": {"black_wizard": {"walk_a": {"angle": 310.0, "at": [19.5, 54], "lock": true, "z": "back"}}}
+  },
+  {
+   "changed": {
+    "black_mage": {
+     "cast": {"post": "51cb2d0e.f40eeb86.5e8d13a2", "pre": "dbc119e6.f40eeb86.5e8d13a2", "why": "redrawn"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "4da78dfd.ddd1446b.21e77793",
+      "pre": "e9ebb259.ddd1446b.21e77793",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "4da78dfd.ddd1446b.21e77793",
+      "pre": "e9ebb259.ddd1446b.21e77793",
+      "why": "derived"
+     }
+    }
+   },
+   "doc": "HW-S WP8a, the native patch layer (gen/hero_hw_patch.py, design 2026-12-13 section 5; the user's playtest report 2026-12-13: the black mage's eyes were gone in the cast and cast_rise poses). black_mage: cast gets its two eyes back, 1 x 2 px each at (35, 27-28) and (41, 27-28), (231, 198, 107) over (198, 165, 99): the a1 render's own eyes, which the importer's resample dropped, at their place through the importer's transform, in the eye colours of walk_a and victory. 4 px change; the grip, the fist cell and every other key are untouched (gate G13). Its bridges cast_rise and cast_release carry the key's px; every other frame stays pinned.",
+   "id": "hw-sword-wp8a-black_mage",
+   "patches": {"black_mage": {"cast": "068eebc52bb61c4b997a7a7de8c787c615b257ef911f436464e1c21f86aa6bfd"}},
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-sword-wp8a-black_mage key: it carries that key's patched body",
+    "redrawn": "a key with a native patch in gen/hero_hw_patch.yaml (the batch pins the patch file's sha256): its body px change inside the patch's region only"
+   },
+   "recipe": "hero_hw_patch.yaml"
+  },
+  {
+   "changed": {
+    "ninja": {
+     "kneel": {"post": "b7b2f2d0.e21e3cf5.0b95d04d", "pre": "3eb648ea.e21e3cf5.0b95d04d", "why": "redrawn"},
+     "kneel_b": {
+      "from": ["kneel"],
+      "kind": "drop",
+      "post": "0ae69d36.aae667e8.0b95d04d",
+      "pre": "5259000c.aae667e8.0b95d04d",
+      "why": "derived"
+     },
+     "kneel_in2": {
+      "from": ["kneel", "ready"],
+      "kind": "bridge",
+      "post": "15e6913d.eef87ac5.84eb25ff",
+      "pre": "9c6cba16.711328ae.f710fe52",
+      "why": "derived"
+     }
+    }
+   },
+   "doc": "HW-S WP8a, the native patch layer (gen/hero_hw_patch.py, design 2026-12-13 section 5; the user's playtest report 2026-12-13: the ninja's kneel had a giant transparency issue with the front leg). ninja: kneel's front shin is whole: the column of background the a1 render painted under the marker stick (x 20-24, y 59-75) is filled with the leg's own three colours, knee to boot, 84 px; the grip, the fist cell and every other key are untouched (gate G13). kneel_b (the drop) carries the same 84 px; kneel_in2 (the bridge kneel -> ready) is re-warped from the patched key, so its px and its carried grip move with it (24, 55 -> 24.5, 53.5, on the fist). With the leg whole a weapon behind the body is hidden, so weapon-motion.yaml weaponHands draws the kneel's weapon in front on kneel_in2, kneel and kneel_b. Every other frame stays pinned.",
+   "id": "hw-sword-wp8a-ninja",
+   "patches": {"ninja": {"kneel": "d6e4e23a1694d4f5332f69c949148af7116f967af08425b692e600b1a8a5472e"}},
+   "reasons": {
+    "derived": "a bridge, drop or alias (hero_drawn.table) of a hw-sword-wp8a-ninja key: it is re-made from that key's patched body",
+    "redrawn": "a key with a native patch in gen/hero_hw_patch.yaml (the batch pins the patch file's sha256): its body px change inside the patch's region only"
+   },
+   "recipe": "hero_hw_patch.yaml"
+  },
+  {
+   "changed": {
+    "black_mage": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "ec2cfeb5.726fdd44.e1f88d8d",
+      "pre": "09fa526c.726fdd44.e1f88d8d",
+      "why": "derived"
+     },
+     "atk_mid": {
+      "from": ["slash_b2"],
+      "kind": "alias",
+      "post": "9a0a05b4.c39840a4.3322b5ac",
+      "pre": "b0974c04.302c4ac4.0fbb92bf",
+      "why": "derived"
+     },
+     "atk_wind1": {
+      "from": ["slash_b1"],
+      "kind": "alias",
+      "post": "c13b6a30.3d54d686.06268763",
+      "pre": "f7bed64c.3d54d686.06268763",
+      "why": "derived"
+     },
+     "atk_wind2": {
+      "from": ["slash_wind"],
+      "kind": "alias",
+      "post": "3327f53d.b6eabb1b.5cc09ea4",
+      "pre": "c97e3cca.b6eabb1b.5cc09ea4",
+      "why": "derived"
+     },
+     "attack": {
+      "from": ["slash_strike"],
+      "kind": "alias",
+      "post": "6e9537d2.f3631438.0fbb92bf",
+      "pre": "df13a052.f3631438.0fbb92bf",
+      "why": "derived"
+     },
+     "defend": {"post": "2a9bcd13.711da1fc.d15c54af", "pre": "48cb2645.711da1fc.d15c54af", "why": "redrawn"},
+     "hurt": {"post": "4dac3f0a.431538ef.b6bfdae9", "pre": "06df71e8.55f8a003.b6bfdae9", "why": "redrawn"},
+     "kneel": {"post": "6718de21.82b80b9a.466c576c", "pre": "3c9d0b8c.82b80b9a.466c576c", "why": "redrawn"},
+     "kneel_b": {
+      "from": ["kneel"],
+      "kind": "drop",
+      "post": "662d59a2.82b80b9a.86c0a232",
+      "pre": "1b948ef7.82b80b9a.86c0a232",
+      "why": "derived"
+     },
+     "kneel_in2": {
+      "from": ["kneel", "ready"],
+      "kind": "bridge",
+      "post": "8b4fad88.6294e83b.f90ec9a5",
+      "pre": "aa0e22ff.4ef87c50.f90ec9a5",
+      "why": "derived"
+     },
+     "run_a": {"post": "aef5fd3f.3cd7892a.2811a454", "pre": "c50ed177.7144b3be.2811a454", "why": "redrawn"},
+     "slash_b1": {
+      "from": ["ready", "slash_wind"],
+      "kind": "bridge",
+      "post": "c13b6a30.3d54d686.06268763",
+      "pre": "f7bed64c.3d54d686.06268763",
+      "why": "derived"
+     },
+     "slash_b2": {
+      "from": ["slash_strike", "slash_follow"],
+      "kind": "bridge",
+      "post": "9a0a05b4.c39840a4.3322b5ac",
+      "pre": "b0974c04.302c4ac4.0fbb92bf",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "18ed40bd.97d2756a.e1f88d8d",
+      "pre": "57301be2.769d7fbd.e1f88d8d",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "ec2cfeb5.726fdd44.e1f88d8d", "pre": "09fa526c.726fdd44.e1f88d8d", "why": "redrawn"},
+     "slash_strike": {"post": "6e9537d2.f3631438.0fbb92bf", "pre": "df13a052.f3631438.0fbb92bf", "why": "redrawn"},
+     "slash_wind": {"post": "3327f53d.b6eabb1b.5cc09ea4", "pre": "c97e3cca.b6eabb1b.5cc09ea4", "why": "redrawn"},
+     "victory": {"post": "12daae7d.0824c293.3f1aecd8", "pre": "d8bc5a95.53e7799e.3f1aecd8", "why": "redrawn"},
+     "victory_b": {"post": "63c7463a.78a92b2f.5dea5225", "pre": "4e575a53.78a92b2f.5dea5225", "why": "redrawn"}
+    },
+    "black_wizard": {
+     "defend": {"post": "ec62e1fc.711da1fc.c07d27fb", "pre": "d1892ca3.711da1fc.c07d27fb", "why": "redrawn"},
+     "ready_gauge": {"post": "48f75a32.591c5484.e79e3e12", "pre": "96ec0d7f.591c5484.e79e3e12", "why": "redrawn"},
+     "run_a": {"post": "e308c27a.66fffdca.90378568", "pre": "92e5ca91.66fffdca.90378568", "why": "redrawn"},
+     "victory_b": {"post": "05fe4d8a.bcf7ba13.d631fbce", "pre": "575aa060.5c897b6b.d631fbce", "why": "redrawn"}
+    },
+    "master": {
+     "atk_mid": {
+      "from": ["slash_b2"],
+      "kind": "alias",
+      "post": "be9421cf.28c2eaee.9c86dd1e",
+      "pre": "838b92d3.b2e7a880.9c86dd1e",
+      "why": "derived"
+     },
+     "attack": {
+      "from": ["slash_strike"],
+      "kind": "alias",
+      "post": "220d9e9c.b5ad16b5.a40d1f6d",
+      "pre": "872e78f9.b5ad16b5.a40d1f6d",
+      "why": "derived"
+     },
+     "defend": {"post": "e240cbe9.711da1fc.2e3750b3", "pre": "10888b41.711da1fc.97fbdf25", "why": "redrawn"},
+     "hurt": {"post": "dea64278.f875757c.966e7876", "pre": "bf511588.f875757c.966e7876", "why": "redrawn"},
+     "item": {"post": "ae258966.711da1fc.-", "pre": "78def2f6.711da1fc.-", "why": "redrawn"},
+     "offhand": {"post": "bfe8c0a1.711da1fc.ca058737", "pre": "1f423f96.711da1fc.ca058737", "why": "redrawn"},
+     "slash_b2": {
+      "from": ["slash_strike", "slash_follow"],
+      "kind": "bridge",
+      "post": "be9421cf.28c2eaee.9c86dd1e",
+      "pre": "838b92d3.b2e7a880.9c86dd1e",
+      "why": "derived"
+     },
+     "slash_strike": {"post": "220d9e9c.b5ad16b5.a40d1f6d", "pre": "872e78f9.b5ad16b5.a40d1f6d", "why": "redrawn"},
+     "victory_b": {"post": "bd98d5b7.d58f3b3a.85d44e0c", "pre": "62624f00.266b3566.f6950db5", "why": "redrawn"}
+    },
+    "monk": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "2829f54f.554cfc66.b1fda2c4",
+      "pre": "ced7f7fe.3870e4d1.b1fda2c4",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "fec54abd.3081049a.59c7c949",
+      "pre": "87be099a.5cfe6ef7.ec20c862",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "2829f54f.554cfc66.b1fda2c4", "pre": "ced7f7fe.3870e4d1.b1fda2c4", "why": "redrawn"},
+     "victory_b": {"post": "5ad8ad82.3f0039ed.5a008900", "pre": "8dacb564.3f0039ed.5a008900", "why": "redrawn"}
+    },
+    "ninja": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "ecb2dad8.21611460.075c2032",
+      "pre": "72f8cdd4.21611460.075c2032",
+      "why": "derived"
+     },
+     "atk_mid": {
+      "from": ["slash_b2"],
+      "kind": "alias",
+      "post": "cecd8da7.9a9f149b.ace2ebe4",
+      "pre": "96e5ce3a.550fa4f4.cabd9e9f",
+      "why": "derived"
+     },
+     "attack": {
+      "from": ["slash_strike"],
+      "kind": "alias",
+      "post": "5cb5c171.55178292.277cc6da",
+      "pre": "5bc9e587.55178292.277cc6da",
+      "why": "derived"
+     },
+     "cast": {"post": "34b49e77.b0e0a658.6d029fe4", "pre": "d9f42fc8.402ce3c4.6d029fe4", "why": "redrawn"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "74b0c13d.7d9eb380.e245d0c2",
+      "pre": "184e71b2.38b961e0.e245d0c2",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "74b0c13d.7d9eb380.e245d0c2",
+      "pre": "184e71b2.38b961e0.e245d0c2",
+      "why": "derived"
+     },
+     "chant_b": {"post": "48054b01.4706a293.520e4ee9", "pre": "b1c8a61a.4706a293.520e4ee9", "why": "redrawn"},
+     "evade": {"post": "ef513a39.daa3e0bc.f198c63f", "pre": "799c3830.daa3e0bc.f198c63f", "why": "redrawn"},
+     "item": {"post": "2186a3f4.711da1fc.-", "pre": "47caf52d.711da1fc.-", "why": "redrawn"},
+     "slash_b2": {
+      "from": ["slash_strike", "slash_follow"],
+      "kind": "bridge",
+      "post": "cecd8da7.9a9f149b.ace2ebe4",
+      "pre": "96e5ce3a.550fa4f4.cabd9e9f",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "a75ed8ab.51ace29a.63fc87d2",
+      "pre": "d264013b.51ace29a.63fc87d2",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "ecb2dad8.21611460.075c2032", "pre": "72f8cdd4.21611460.075c2032", "why": "redrawn"},
+     "slash_strike": {"post": "5cb5c171.55178292.277cc6da", "pre": "5bc9e587.55178292.277cc6da", "why": "redrawn"},
+     "walk_b": {"post": "48aeff35.711da1fc.5925848b", "pre": "c9cbabf5.711da1fc.5925848b", "why": "redrawn"}
+    },
+    "red_mage": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "2f87fda5.3d78dd84.eef2dd7b",
+      "pre": "b6e9b0c8.7bff38a2.eef2dd7b",
+      "why": "derived"
+     },
+     "cast": {"post": "98a496f5.4abe04f8.2fad8cc4", "pre": "16ec9ed6.a9534077.2fad8cc4", "why": "redrawn"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "20e19365.4abe04f8.2fad8cc4",
+      "pre": "24dc0c0f.a9534077.2fad8cc4",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "20e19365.4abe04f8.2fad8cc4",
+      "pre": "24dc0c0f.a9534077.2fad8cc4",
+      "why": "derived"
+     },
+     "defend": {"post": "3a6efe1e.711da1fc.b73ec77c", "pre": "2d6d28cd.711da1fc.b73ec77c", "why": "redrawn"},
+     "evade": {"post": "77946f54.fc2a59df.d1592ff9", "pre": "bed50ea9.60daa54e.d1592ff9", "why": "redrawn"},
+     "offhand": {"post": "ba817479.711da1fc.4e761bd2", "pre": "6a2dbfea.711da1fc.4e761bd2", "why": "redrawn"},
+     "ready_gauge": {"post": "b24dfdfb.290bba6c.d157042f", "pre": "b46ac32a.746cf666.d157042f", "why": "redrawn"},
+     "run_a": {"post": "1000a791.c5e20472.b904f6cd", "pre": "49cf2b54.c5e20472.b904f6cd", "why": "redrawn"},
+     "run_b": {"post": "58c19158.6cb68efe.1275308e", "pre": "c3fd2dd3.6cb68efe.1275308e", "why": "redrawn"},
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "fe2bd131.3d78dd84.49da487a",
+      "pre": "d7bbe7f9.7bff38a2.49da487a",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "2f87fda5.3d78dd84.eef2dd7b", "pre": "b6e9b0c8.7bff38a2.eef2dd7b", "why": "redrawn"},
+     "victory": {"post": "cb50b0fb.05616ce0.23eaf48e", "pre": "b35f0ba0.05616ce0.23eaf48e", "why": "redrawn"}
+    },
+    "red_wizard": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "37af2106.a7e5fb3e.de72cda2",
+      "pre": "373b0743.568dbf92.de72cda2",
+      "why": "derived"
+     },
+     "atk_wind1": {
+      "from": ["slash_b1"],
+      "kind": "alias",
+      "post": "976fd441.2f471949.fe1fd822",
+      "pre": "e3c1e2ee.2f471949.fe1fd822",
+      "why": "derived"
+     },
+     "cast_gather": {
+      "from": ["ready", "cast"],
+      "kind": "bridge",
+      "post": "b42d4155.398c7920.956b271d",
+      "pre": "e1e42fd3.398c7920.956b271d",
+      "why": "derived"
+     },
+     "evade": {"post": "ceae8046.626da785.f69e74be", "pre": "11f68cb1.626da785.f69e74be", "why": "redrawn"},
+     "heavy_b1": {
+      "from": ["ready", "heavy_raise"],
+      "kind": "bridge",
+      "post": "729c54ad.398c7920.956b271d",
+      "pre": "9b631be1.398c7920.956b271d",
+      "why": "derived"
+     },
+     "hurt": {"post": "21630948.473779bb.a733658c", "pre": "832bb01b.cb0f5662.f4d3eb76", "why": "redrawn"},
+     "idle_b": {
+      "from": ["ready"],
+      "kind": "drop",
+      "post": "bab54d92.f3ae0e92.acf20204",
+      "pre": "f758f246.f3ae0e92.acf20204",
+      "why": "derived"
+     },
+     "kneel_in1": {
+      "from": ["ready", "kneel"],
+      "kind": "bridge",
+      "post": "6e59bfbb.97d08b4f.351d84da",
+      "pre": "017c2f36.97d08b4f.351d84da",
+      "why": "derived"
+     },
+     "offhand": {"post": "5497f209.711da1fc.c70c43f3", "pre": "1c2e1c43.711da1fc.e8ef79c5", "why": "redrawn"},
+     "punch_b1": {
+      "from": ["ready", "punch_chamber"],
+      "kind": "bridge",
+      "post": "729c54ad.398c7920.956b271d",
+      "pre": "9b631be1.398c7920.956b271d",
+      "why": "derived"
+     },
+     "ready": {"post": "729c54ad.398c7920.a45c58d6", "pre": "9b631be1.398c7920.a45c58d6", "why": "redrawn"},
+     "ready_gauge": {"post": "fa473e9a.a1f7ab2b.7328d9a9", "pre": "8e5909a7.a1f7ab2b.7328d9a9", "why": "redrawn"},
+     "run_b": {"post": "46af809e.46fdfba4.e9a62e2a", "pre": "d465a60e.46fdfba4.e9a62e2a", "why": "redrawn"},
+     "slash_b1": {
+      "from": ["ready", "slash_wind"],
+      "kind": "bridge",
+      "post": "976fd441.2f471949.fe1fd822",
+      "pre": "e3c1e2ee.2f471949.fe1fd822",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "332fbc06.a7e5fb3e.de72cda2",
+      "pre": "eb2399c0.568dbf92.de72cda2",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "37af2106.a7e5fb3e.de72cda2", "pre": "373b0743.568dbf92.de72cda2", "why": "redrawn"},
+     "thrust_b1": {
+      "from": ["ready", "thrust_draw"],
+      "kind": "bridge",
+      "post": "eb7d65ea.3c141920.fe1fd822",
+      "pre": "a37d98cd.3c141920.fe1fd822",
+      "why": "derived"
+     },
+     "victory_b": {"post": "129f74f7.dc13a666.9260f707", "pre": "e9f47991.d9fe9834.9260f707", "why": "redrawn"},
+     "walk_b": {"post": "a7e90066.711da1fc.c0d48b07", "pre": "806abe33.711da1fc.5609ce2a", "why": "redrawn"}
+    },
+    "thief": {"run_b": {"post": "2dc21f8a.ccbf82bc.9f67dfba", "pre": "69475422.ccbf82bc.9f67dfba", "why": "redrawn"}},
+    "white_mage": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "eb1086f4.4e6bafd8.486cdb8b",
+      "pre": "d03828b2.4e6bafd8.486cdb8b",
+      "why": "derived"
+     },
+     "atk_wind1": {
+      "from": ["slash_b1"],
+      "kind": "alias",
+      "post": "44b3c228.ce242cc4.6e096774",
+      "pre": "a2b38b21.674c237d.6e096774",
+      "why": "derived"
+     },
+     "atk_wind2": {
+      "from": ["slash_wind"],
+      "kind": "alias",
+      "post": "00765022.8a1e72eb.0ce24c11",
+      "pre": "7c472436.8a1e72eb.0ce24c11",
+      "why": "derived"
+     },
+     "cast": {"post": "40cec0a7.c8f936b1.f4ab91e9", "pre": "3beddb35.c8f936b1.f4ab91e9", "why": "redrawn"},
+     "cast_release": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "40cec0a7.c8f936b1.f4ab91e9",
+      "pre": "3beddb35.c8f936b1.f4ab91e9",
+      "why": "derived"
+     },
+     "cast_rise": {
+      "from": ["cast", "ready"],
+      "kind": "bridge",
+      "post": "40cec0a7.c8f936b1.f4ab91e9",
+      "pre": "3beddb35.c8f936b1.f4ab91e9",
+      "why": "derived"
+     },
+     "evade": {"post": "7a82488e.7536b4db.870f1b05", "pre": "da51e411.7536b4db.870f1b05", "why": "redrawn"},
+     "ready_gauge": {"post": "45b0a9fa.0b73ebbc.ab3c42bd", "pre": "625edb60.0b73ebbc.ab3c42bd", "why": "redrawn"},
+     "slash_b1": {
+      "from": ["ready", "slash_wind"],
+      "kind": "bridge",
+      "post": "44b3c228.ce242cc4.6e096774",
+      "pre": "a2b38b21.674c237d.6e096774",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "3fd93b0f.b8935393.4a7a51fa",
+      "pre": "e2fd9456.b8935393.4a7a51fa",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "eb1086f4.4e6bafd8.486cdb8b", "pre": "d03828b2.4e6bafd8.486cdb8b", "why": "redrawn"},
+     "slash_wind": {"post": "00765022.8a1e72eb.0ce24c11", "pre": "7c472436.8a1e72eb.0ce24c11", "why": "redrawn"},
+     "victory_b": {"post": "84e14654.39624c9b.67f771e0", "pre": "bea6f8ae.39624c9b.67f771e0", "why": "redrawn"},
+     "walk_a": {"post": "b92198d1.711da1fc.648d8147", "pre": "35a877cd.711da1fc.648d8147", "why": "redrawn"},
+     "walk_b": {"post": "1fdd5d9e.711da1fc.fe7d6b1a", "pre": "0dc0366b.711da1fc.fe7d6b1a", "why": "redrawn"}
+    },
+    "white_wizard": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "f7f3af9d.036e05ef.ca2f326b",
+      "pre": "3010c08c.42130c7a.41ca19b9",
+      "why": "derived"
+     },
+     "kneel": {"post": "bdb95861.d6b10402.e15da1de", "pre": "39410c6f.d6b10402.e15da1de", "why": "redrawn"},
+     "kneel_b": {
+      "from": ["kneel"],
+      "kind": "drop",
+      "post": "6b68db72.8bd4f115.2fc01260",
+      "pre": "18455d76.8bd4f115.2fc01260",
+      "why": "derived"
+     },
+     "kneel_in2": {
+      "from": ["kneel", "ready"],
+      "kind": "bridge",
+      "post": "92acd85a.7671ab9d.c9c8c000",
+      "pre": "9a5cc0fb.6b80a32b.c9c8c000",
+      "why": "derived"
+     },
+     "offhand": {"post": "095a2d4d.711da1fc.d46fee7b", "pre": "c433c5d9.711da1fc.d46fee7b", "why": "redrawn"},
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "aa1cd327.4d80dbf2.51260b11",
+      "pre": "7bf20bd0.9028747f.41ca19b9",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "f7f3af9d.036e05ef.ca2f326b", "pre": "3010c08c.42130c7a.41ca19b9", "why": "redrawn"},
+     "victory": {"post": "1df0c845.eef55b60.cfa9dac6", "pre": "c936a41e.5f1f1e28.0161d3f6", "why": "redrawn"}
+    }
+   },
+   "doc": "HW-S fix round 1b, the stub patches (gen/hero_hw_patch.py; the blind judges' round 1 of the sword pass, findings Q6: leftover marker stubs at the hands). 59 native patches of 10 classes (black_mage 9, black_wizard 4, master 6, monk 2, ninja 7, red_mage 9, red_wizard 9, thief 1, white_mage 8, white_wizard 4): each erases a stub (a stick end, a nub, grey or gold specks) at or beside a fist and, where the stub covered the hand, closes the fist's outline in the hand's own colours; gate G13 holds each to its region (ruling R20: an erased stub may move the figure's box up to 8 px inward: red_mage, white_wizard and black_mage victory, black_mage slash_strike, black_wizard ready_gauge). With them two hand edits of gen/hero_hw.yaml (ruling R21): the red wizard's hand colours are locked to the set derived before the patches, so no unpatched key's grip moves; the white wizard's slash_follow lock, which sat on the erased fragment (cell 54.9, 62), is re-marked on the low fist (cell 45.5, 57). Where a stub carried the recorded grip the hand fit now finds the fist (ruling R22; gate G11 lists each under `patch grip`). The bridges, drops and aliases of the patched keys are re-made from them; every other frame stays pinned.",
+   "id": "hw-sword-fix1b-stubs",
+   "patches": {
+    "black_mage": {
+     "defend": "a5fc3ab592a68c82cf66515abc5158f6946c3c40ab32dfddcc228f2be7eb9551",
+     "hurt": "da4472beb7940568b6150426ec25b8bb82b088f2fef827e192f809b09fd5b157",
+     "kneel": "7464fce3d097c7ff090d3a24d68486a5b07d66d932e6998d69e49422e370c3b8",
+     "run_a": "5e1c8979a624ffa202a4be192bd7f0b55bfa7f0994ceb3deadfbfe5027eb1d9a",
+     "slash_follow": "e1350332e8d876508b1367e2db4606fb7f43f6fbf13afba16b20abd80fca550f",
+     "slash_strike": "09ca1ffca630a1b2e868b743051bac26d28653227baad90b2e8a3f2aa4dbf1ed",
+     "slash_wind": "1390afc4ee8139866dfa60d84f635a032297b0817a8ada14bd970109c28d8f73",
+     "victory": "b8245ddc5f8a63173dc499a0661d97b547063ae648679250eadb4d3f24d56e6b",
+     "victory_b": "dee3dfe1b9c1b2e11fa17f0c7aa58ab0859a434c5af6404276833e86f20ed96c"
+    },
+    "black_wizard": {
+     "defend": "c48861faec73259e66f81c7208ccc52dd64373330509f858580aab9fed81691c",
+     "ready_gauge": "2ea67d2e53a22c263496f3beac9e459aaf905a1cec327d5e6b7320dde969ae83",
+     "run_a": "17f2fe1afc63efd107a9417b40be510f89bce6e827be4895156397f6cd0b1c0a",
+     "victory_b": "69c5ea17491c2306e8ac522efe4ba0101fc9344e48a17bf24da3c3a7f1685b38"
+    },
+    "master": {
+     "defend": "a6c0c111ef13e85f891a72618c150621fd4cba4890e133872d26584897ab36c3",
+     "hurt": "c92b2a48cf589fcfd89669d881b71b6694ff0c55a8d25f2e655e795cfc5b31b6",
+     "item": "be9d3376fcc15181dc68d8c57e728b0b4d1d93d39fc1b921eb5d931f0d2104cb",
+     "offhand": "1c8055da28b269d6edc9a73853dfe624b29ebad819bacee13414b341183e5fce",
+     "slash_strike": "3cb1461509b14b14352106dabb8c9be54399994fc67a1349aa0a990f3112653b",
+     "victory_b": "cb76b569c72c9fefa5b2c4e6b08f99f6bf57b2a67916cb980a8df116a092d9ec"
+    },
+    "monk": {
+     "slash_follow": "ca26bf8c7bca79df7834c0a297f5c07a1489ff3263f236222bf93fcc0e4c53d0",
+     "victory_b": "34628996d1548c95243028cc31a56efe9df6cadfe43f3066a6f407a43b485282"
+    },
+    "ninja": {
+     "cast": "267ada9f99edb89c9156d27f43214cd07d349570909cb12d9e27b3d50e4b3f0c",
+     "chant_b": "52d51684646d0a1e920eb9144dcd0801b08058cc9c16d9cc06b9d4d8d3d845d3",
+     "evade": "8d550dc7d043e453a53f6eff5d3231598c506b516dc51aa784e0441bfbc3cb40",
+     "item": "ba705e7c7d6abce7a58d55b7b2de8e0c46f120c470d3ffb96ba1e106e72f10e8",
+     "slash_follow": "11040e68fcd424f7cf9c3f490b19d2efc67e77ae1b097019f217d35414a89919",
+     "slash_strike": "4ae6a53934a449e343befb1631f00d62ca1d5df8aac242c3539ad8e2d465a020",
+     "walk_b": "684b95e141557f218963378af5ff93ceaa47f7232cdf192e308cdad1fe9e7db9"
+    },
+    "red_mage": {
+     "cast": "d4174e208f5575fb9f2d2d8135a697effb50992029d4db31cd34723a6b020261",
+     "defend": "63fb2cb2a1842dfa01dbc005cfaa518be97ff7f1ca40a520d5612dc010c0a0ca",
+     "evade": "0601900e02e7bba0fdf697af17c656b5595667e396149748309f7984f427e63d",
+     "offhand": "24ac1bda818333d08e15273d9b56215cea555b95e218a1eb1edf198d3df6acd3",
+     "ready_gauge": "d5098c85303b0bb055b6929bd4cee5e63f71227e928e34b95f19144615d07a84",
+     "run_a": "b2232e93407ff19dd3b404c8a62b1967effd37a2b5c1f4f402f64b6fb7715997",
+     "run_b": "d45bcc3629a60647ef94da32c408f7380065d12526dc9756a0fcf36aefe76d98",
+     "slash_follow": "ff54dd52d0fdaf6556bbb08a289c5d67741897d2d5d1dc84c44a0fd887d925a5",
+     "victory": "344509c8004b2e5a59f96f64b2af62430a396461ced3daf7d8fd2baee8e5be8e"
+    },
+    "red_wizard": {
+     "evade": "e948539350083b2ea0224362e874991e4b12c30c4a32d3adb9c6133ed937377d",
+     "hurt": "1ca5dd8511c001f8293ee45993d6fd5f6c94b9794cf854842c6f18b263bc0dd0",
+     "offhand": "d4ead87c18ab4d51fdf8ef9803f3fcbaabdfcc4db09bbb9dfbabfab1803b4984",
+     "ready": "d386ed5241931b36e8982e06fb28d6006cb9ea195066376c3374877e051977bb",
+     "ready_gauge": "db1760edb5998b82b0ca79379ab79123452af5f3dd8b8937500c91d86b4076ba",
+     "run_b": "7a363b1fac49ce17a2b6913d4953e88f6c37f9ab859b680183eef01fe86a5b18",
+     "slash_follow": "70036515c44b6fe3b015510e29ec9a97bcdd35747b9f3690b38e2c75595c2a6b",
+     "victory_b": "1f22752a74fd5c755c1cff8c8ed2bc4c8e4021208bcd599db2b825a7580eacd8",
+     "walk_b": "6ccc1d88f2d9e8bf5be060220e62606ecaae749b65f9f3aa3fa86e8d2533a9b7"
+    },
+    "thief": {"run_b": "9feaae8b27b09d231c5fef41c86d82cce52d0ca93a2454f99fff6b3acb751725"},
+    "white_mage": {
+     "cast": "55c6018d7076aaae3eba728d44cdb9cc32d4cde10af4b64332b719b1a3313733",
+     "evade": "0ab1b77c949836d4240d5e9e3cc7e9a88def381862ad20e1f9db0215f2eee1dd",
+     "ready_gauge": "39983598440b2b5fce83f8193334e245e364dd4d7f48ebd193f93e5864ac8fe5",
+     "slash_follow": "f3f528b34bdd895c4082046566357d34662bcbd8a29fd3eba5eb783d36b7442d",
+     "slash_wind": "c17da4b6934240691eb56789ea4246dba2c71386f86b37f50ed1581184ae1608",
+     "victory_b": "53a5c81612295fa9c92561a2554728ea0335bc783e8c48fcdd873e55e479cc71",
+     "walk_a": "c18328e579769a0cf922974d8e5a6e7b548bdf144d4161a75f0a06269bdda816",
+     "walk_b": "47e24c313dcefc54c3bb79384cb88a8455499a2dc8ee19bbed47bf4bb02e19cb"
+    },
+    "white_wizard": {
+     "kneel": "bb29b9188628ca1de6571143e783c9276366236f3f7dccdcdfb2e628445ce198",
+     "offhand": "49c7e33802294294e162f3de5feb39b86a752f6443739d0d25ce81ed97231711",
+     "slash_follow": "a8c99cffb00d6748dcdef1446a40fe4b65a5a2895879da1ef46bcf58ffaa14d0",
+     "victory": "62124541cc2a5ab6e290234b3646f9de99eb7833d9f09bca13fae6c635a5e26b"
+    }
+   },
+   "reasons": {
+    "derived": "a bridge, drop or alias (hero_drawn.table) of a hw-sword-fix1b-stubs key: it is re-made from that key's patched body",
+    "redrawn": "a key with a native patch in gen/hero_hw_patch.yaml (the batch pins the patch file's sha256): its body px change inside the patch's region only; its grip moves only where the erased stub carried it (R22) or its lock was re-marked (R21)"
+   },
+   "recipe": "hero_hw_patch.yaml",
+   "remarked": {"white_wizard": {"slash_follow": {"at": [55.9, 62.0]}}}
+  },
+  {
+   "changed": {
+    "black_mage": {"kneel_in1": {"post": "ccf88d08.c19d7cb3.8c087c5d", "pre": "de889cbb.c19d7cb3.8c087c5d", "why": "redrawn"}},
+    "black_wizard": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "fb03266d.48744d2b.b81adecd",
+      "pre": "3b1c8592.48744d2b.b81adecd",
+      "why": "derived"
+     },
+     "atk_wind1": {
+      "from": ["slash_b1"],
+      "kind": "alias",
+      "post": "5e1c327a.586d5875.57d393d9",
+      "pre": "c124b827.7937ffe2.57d393d9",
+      "why": "derived"
+     },
+     "atk_wind2": {
+      "from": ["slash_wind"],
+      "kind": "alias",
+      "post": "bdf1ebec.953da294.dc20a890",
+      "pre": "7d89dc11.953da294.dc20a890",
+      "why": "derived"
+     },
+     "run_b": {"post": "1d8a5fbd.e611b64d.17a0e7db", "pre": "e0110198.e611b64d.17a0e7db", "why": "redrawn"},
+     "slash_b1": {
+      "from": ["ready", "slash_wind"],
+      "kind": "bridge",
+      "post": "5e1c327a.586d5875.57d393d9",
+      "pre": "c124b827.7937ffe2.57d393d9",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "646b5a4a.d8a608f6.9462c5b5",
+      "pre": "1985b3c2.d8a608f6.9462c5b5",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "fb03266d.48744d2b.b81adecd", "pre": "3b1c8592.48744d2b.b81adecd", "why": "redrawn"},
+     "slash_wind": {"post": "bdf1ebec.953da294.dc20a890", "pre": "7d89dc11.953da294.dc20a890", "why": "redrawn"}
+    },
+    "master": {
+     "atk_follow": {
+      "from": ["slash_follow"],
+      "kind": "alias",
+      "post": "c53f964d.e7dcb7e0.68955e79",
+      "pre": "209bded0.24934549.68955e79",
+      "why": "derived"
+     },
+     "atk_mid": {
+      "from": ["slash_b2"],
+      "kind": "alias",
+      "post": "262bcdd0.da0eeef2.bde66cad",
+      "pre": "be9421cf.28c2eaee.9c86dd1e",
+      "why": "derived"
+     },
+     "slash_b2": {
+      "from": ["slash_strike", "slash_follow"],
+      "kind": "bridge",
+      "post": "262bcdd0.da0eeef2.bde66cad",
+      "pre": "be9421cf.28c2eaee.9c86dd1e",
+      "why": "derived"
+     },
+     "slash_b3": {
+      "from": ["slash_follow", "ready"],
+      "kind": "bridge",
+      "post": "99272ed0.228d595b.da46cd5d",
+      "pre": "e6a00c34.a94a7719.da46cd5d",
+      "why": "derived"
+     },
+     "slash_follow": {"post": "c53f964d.e7dcb7e0.68955e79", "pre": "209bded0.24934549.68955e79", "why": "redrawn"}
+    },
+    "monk": {"item": {"post": "052af38c.711da1fc.-", "pre": "c18a2e0e.711da1fc.-", "why": "redrawn"}},
+    "red_wizard": {
+     "atk_wind1": {
+      "from": ["slash_b1"],
+      "kind": "alias",
+      "post": "60bc6c10.398c7920.956b271d",
+      "pre": "976fd441.2f471949.fe1fd822",
+      "why": "derived"
+     },
+     "atk_wind2": {
+      "from": ["slash_wind"],
+      "kind": "alias",
+      "post": "aa728c75.9b077dfa.ce56e7d1",
+      "pre": "89b43e01.9b077dfa.ce56e7d1",
+      "why": "derived"
+     },
+     "chant_b": {"post": "71fa4f08.711da1fc.-", "pre": "a31390f6.711da1fc.-", "why": "redrawn"},
+     "slash_b1": {
+      "from": ["ready", "slash_wind"],
+      "kind": "bridge",
+      "post": "60bc6c10.398c7920.956b271d",
+      "pre": "976fd441.2f471949.fe1fd822",
+      "why": "derived"
+     },
+     "slash_wind": {"post": "aa728c75.9b077dfa.ce56e7d1", "pre": "89b43e01.9b077dfa.ce56e7d1", "why": "redrawn"}
+    }
+   },
+   "doc": "HW-S fix round 2, art (gen/hero_hw_patch.py; the blind judges' round 2 of the sword pass, findings Q6, and one Q1 by ruling R7 (3)). 8 native patches of 5 classes: master slash_follow, monk item, red_wizard slash_wind and black_wizard slash_wind each erase a leftover stub at a fist and close its outline; black_wizard slash_follow gets the second eye mark the class's other frames have; black_wizard run_b's small enclosed holes in the robe are filled; red_wizard chant_b gets a fist at the coat's back edge, copied from the class's own rear fist of `offhand`, where the hidden weapon hand holds the hilt; black_mage kneel_in1, a bridge (READY squashed toward the kneel), gets back READY's bright eye px, whose row the squash drops: the first `derived: true` patch, painted by the atlas build after the warp. No recorded grip moves and no hand colour set changes. The bridges and aliases of the patched keys are re-made from them; every other frame stays pinned.",
+   "id": "hw-sword-fix2",
+   "patches": {
+    "black_mage": {"kneel_in1": "3f878d024b80097d7082e1d03e5da218c20a49db30992014e7e6532655829bb4"},
+    "black_wizard": {
+     "run_b": "a04263b8e30be7e3d1fbfe70712f2a80ec18d9566cd7bde755b9f6c483782f6d",
+     "slash_follow": "f2587a5d6fd1cbfc731a4819d85b8184a6e06f013d1038aa2b467af5732ec2b9",
+     "slash_wind": "a236ec39ebce63435339eff6531a634f8992efec3a8258168ed6c243ac19e2e9"
+    },
+    "master": {"slash_follow": "526dd95d44271f5ad182eff4273f665e7b026eb7ddec68da248a5feefc995cd1"},
+    "monk": {"item": "a2d0cc6dbe12cae52c7f11013f0f1614bc38668a0d8b7aad195bb98dd2618df7"},
+    "red_wizard": {
+     "chant_b": "35c9834700097b50fbf7f20d521c051cbd184e8a4efc386c15348db93cc6afe8",
+     "slash_wind": "ee21b1ae4749e9f5c60e5eac4bbcb1e348a3edac922ea91ca6b4b2822e10c3a8"
+    }
+   },
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-sword-fix2 key: it is re-made from that key's patched body",
+    "redrawn": "a frame with a native patch in gen/hero_hw_patch.yaml (the batch pins the patch file's sha256): its body px change inside the patch's region only (black_mage kneel_in1 is a `derived: true` patch on a bridge, painted after the warp)"
+   },
+   "recipe": "hero_hw_patch.yaml"
+  },
+  {
+   "changed": {
+    "black_mage": {"victory": {"post": "135562bd.0824c293.3f1aecd8", "pre": "12daae7d.0824c293.3f1aecd8", "why": "redrawn"}},
+    "ninja": {"victory_b": {"post": "b73e1a97.692c2c91.1b7d5964", "pre": "5c29b7ad.692c2c91.1b7d5964", "why": "redrawn"}},
+    "red_mage": {"cast_gather": {"post": "c2839564.8f649ef2.696b7741", "pre": "758e3d6c.8f649ef2.696b7741", "why": "redrawn"}},
+    "red_wizard": {"cast_gather": {"post": "60096dfd.398c7920.956b271d", "pre": "b42d4155.398c7920.956b271d", "why": "redrawn"}}
+   },
+   "doc": "HW-S fix round 3, art (gen/hero_hw_patch.py; the final round of the sword pass's blind judges, findings Q6). 4 native patches of 4 classes: black_mage victory (revised: the fix-round-1 file, which erases the stick above the raised fist, also fills the single see-through px inside the face); ninja victory_b (the grey outlined bump at the lower left of the sword fist erased, the sleeve's outline closed); red_wizard cast_gather and red_mage cast_gather, two `derived: true` patches on the bridge READY -> cast (the warp doubles READY's fist outline into a 2 px stub on the red wizard's empty fist, and lengthens the leftover marker outline spikes on the red mage's). No recorded grip moves and no hand colour set changes. No other frame is made from the two patched keys (victory, victory_b), and a patched bridge has no alias; every other frame stays pinned.",
+   "id": "hw-sword-fix3",
+   "patches": {
+    "black_mage": {"victory": "d9e49350d094bbe8983bd6a09e96f9f5d02fbb0591a54cc75b4ccd667c318d37"},
+    "ninja": {"victory_b": "5eebe1fb7aa509c8c8d9a47e960e4f549c716999bffd3104b7512325cbfbda81"},
+    "red_mage": {"cast_gather": "c16969926f3122ef24e955c0f291e03152bb08a10dc7393f447242150e1077b4"},
+    "red_wizard": {"cast_gather": "6b0ab039c8e8d70b383ba812d167f1f3fc1bd09331479b3ea8f8f69e93867bb0"}
+   },
+   "reasons": {
+    "derived": "a bridge or alias (hero_drawn.table) of a hw-sword-fix3 key: it is re-made from that key's patched body",
+    "redrawn": "a frame with a native patch in gen/hero_hw_patch.yaml (the batch pins the patch file's sha256): its body px change inside the patch's region only (the two cast_gather frames are `derived: true` patches on a bridge, painted after the warp)"
+   },
+   "recipe": "hero_hw_patch.yaml"
   }
  ],
  "weapons": {

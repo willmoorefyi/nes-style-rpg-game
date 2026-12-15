@@ -1,0 +1,68 @@
+# Pass HW-F (the weapon families, design 2026-12-13 "oracle-families" sections 2.1 and 3): the intent table of hold
+# group `great`. An OVERLAY on the sword table (hero_hw_solve_groups.py says how the two merge).
+# STUB (package F0): the parameters of the design's section 3 and the rule rows its section 2.1 gives, written so
+# the table loads and validates. Nothing here is measured or solved: `stub: true` makes hero_hw_blade_hold.py refuse
+# the group. The package that owns it reviews the rules against its labelled keys, measures the limits on a
+# provisional solve, and then drops `stub`.
+# A great sword is the haft table without the head clause and with the sword's own kneel row (design 2.1), under
+# the sword's rules (model `hilt`). OPEN for its package: the two-fist heavy keys (design section 3: `twoFist`
+# 16 / 3) are a haft-model rule today (hero_hw_gates_haft.second_fist, line); either the great sword takes the model
+# `haft` with `limits.head` relaxed, or hero_hw_gates_rules' hilt path learns the two-fist clauses.
+version: 1
+base: hero_hw_intent.yaml
+group: great
+families: [great_sword]
+model: hilt
+stub: true
+
+playback:
+  attack_heavy: [ready, heavy_b1, heavy_raise, heavy_strike, heavy_b2, heavy_follow, heavy_b3]
+
+twoFist: {frames: [heavy_raise, heavy_strike, heavy_follow]}
+
+limits:
+  openers: [attack_heavy, cast, kneel]
+  wrist: {frames: null}
+  arm: {frames: null}
+
+rules:
+  - frames: [ready]
+    intent: carried at the guard, blade up and forward
+    prefer: keep
+    else: 45
+    window: [0, 101.25]
+  - frames: [idle_b]
+    intent: carried at the guard (ready's breathing drop)
+    prefer: {of: ready}
+    window: [0, 101.25]
+  - frames: [run_a, run_b]
+    intent: blade forward
+    prefer: 22.5
+    window: [315, 90]
+  - frames: [heavy_raise]
+    intent: overhead, blade up and back
+    prefer: fists
+    else: 112.5
+    window: [67.5, 157.5]
+  - frames: [heavy_strike]
+    intent: the blade comes down on the enemy
+    prefer: fists
+    else: 0
+    window: [315, 33.75]
+  - frames: [heavy_follow]
+    intent: blade low in front after the blow
+    prefer: tip
+    window: [303.75, 11.25]
+    tip: true
+  - frames: [heavy_b1]
+    intent: leaving the guard
+    prefer: {of: ready, toward: heavy_raise, u: 0.35}
+    near: {of: ready, within: 45}
+  - frames: [heavy_b2]
+    intent: between the impact and the recovery
+    prefer: {mid: [heavy_strike, heavy_follow]}
+    arc: {from: heavy_strike, to: heavy_follow, widen: 22.5}
+  - frames: [heavy_b3]
+    intent: back toward the guard
+    prefer: {of: heavy_follow, toward: ready, u: 0.35}
+    arc: {from: heavy_follow, to: ready, widen: 22.5}

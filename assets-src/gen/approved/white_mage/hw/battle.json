@@ -3945,5 +3945,87 @@
   "ready": 70,
   "run_a": 65,
   "slash_strike": 63
+ },
+ "patches": {
+  "cast": {
+   "file": "user_art/white_mage/hw/patch/cast.png",
+   "sha256": "55c6018d7076aaae3eba728d44cdb9cc32d4cde10af4b64332b719b1a3313733",
+   "region": [
+    63,
+    46,
+    65,
+    48
+   ]
+  },
+  "evade": {
+   "file": "user_art/white_mage/hw/patch/evade.png",
+   "sha256": "0ab1b77c949836d4240d5e9e3cc7e9a88def381862ad20e1f9db0215f2eee1dd",
+   "region": [
+    23,
+    38,
+    33,
+    50
+   ]
+  },
+  "ready_gauge": {
+   "file": "user_art/white_mage/hw/patch/ready_gauge.png",
+   "sha256": "39983598440b2b5fce83f8193334e245e364dd4d7f48ebd193f93e5864ac8fe5",
+   "region": [
+    10,
+    19,
+    14,
+    24
+   ]
+  },
+  "slash_follow": {
+   "file": "user_art/white_mage/hw/patch/slash_follow.png",
+   "sha256": "f3f528b34bdd895c4082046566357d34662bcbd8a29fd3eba5eb783d36b7442d",
+   "region": [
+    53,
+    55,
+    58,
+    59
+   ]
+  },
+  "slash_wind": {
+   "file": "user_art/white_mage/hw/patch/slash_wind.png",
+   "sha256": "c17da4b6934240691eb56789ea4246dba2c71386f86b37f50ed1581184ae1608",
+   "region": [
+    57,
+    6,
+    63,
+    13
+   ]
+  },
+  "victory_b": {
+   "file": "user_art/white_mage/hw/patch/victory_b.png",
+   "sha256": "53a5c81612295fa9c92561a2554728ea0335bc783e8c48fcdd873e55e479cc71",
+   "region": [
+    17,
+    10,
+    23,
+    14
+   ]
+  },
+  "walk_a": {
+   "file": "user_art/white_mage/hw/patch/walk_a.png",
+   "sha256": "c18328e579769a0cf922974d8e5a6e7b548bdf144d4161a75f0a06269bdda816",
+   "region": [
+    15,
+    53,
+    20,
+    58
+   ]
+  },
+  "walk_b": {
+   "file": "user_art/white_mage/hw/patch/walk_b.png",
+   "sha256": "47e24c313dcefc54c3bb79384cb88a8455499a2dc8ee19bbed47bf4bb02e19cb",
+   "region": [
+    17,
+    50,
+    21,
+    58
+   ]
+  }
  }
 }

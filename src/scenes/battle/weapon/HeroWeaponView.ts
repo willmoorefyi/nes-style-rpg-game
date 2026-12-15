@@ -4,6 +4,11 @@
  * weapon over it and the fist over the weapon. The body stays the party sprite every reader already reads (D-HW11);
  * the siblings copy its transform, alpha, visibility and tint on every render (`onRender`), so a lunge, a shake, the
  * KO fade, a status tint and the run-away mirror carry the weapon too.
+ * Pass HW-S: a blade of a family the sheet's `bladeHold` opts in is held by that table (bladeHold.ts): its grip
+ * replaces the recorded one, and on a `front` hold the fist sprite shows the frame's over texture (the fist's own px)
+ * instead of the fist band's patch. Every other weapon takes the paths below unchanged.
+ * Pass HW-F: the sheet may hold one table a hold group (hammer and axe, staff ...); a frame with a row is placed by
+ * the row alone (bladeHold.ts `placeHold`), so the idle hold, the midpoint grip and the carry grip are not consulted.
  */
 import { Graphics, Sprite, Texture, type Container } from 'pixi.js';
 import type { ItemData } from '../../../types/index.js';
@@ -16,8 +21,9 @@ import { idleHoldFor, placeHeld, type HeldPose } from './idleHold.js';
 import { restOnGround } from './groundRule.js';
 import { midFramesCached, midGrip, midGripFor, type MidPose } from './midGrip.js';
 import { classOfSheet } from './weaponProfiles.js';
-import { handGrip, type HandGrip } from './weaponHands.js';
+import { handGrip } from './weaponHands.js';
 import { carryGripFor } from './carryGrip.js';
+import { bladeGrip, holdOf, placeHold, type BladeGrip, type HoldPlace } from './bladeHold.js';
 
 export class HeroWeaponView {
   readonly weapon = new Sprite(Texture.EMPTY);
@@ -29,6 +35,8 @@ export class HeroWeaponView {
   private item: ItemData | null = null;
   /** D-HW38: the animation the shown frame plays in (weaponHands.ts `animationOf`), or undefined (unknown). */
   private anim: string | undefined;
+  /** HW-F: how the shown frame's hold row is placed (bladeHold.ts `placeHold`), or undefined (no hold applied). */
+  private hold: HoldPlace | undefined;
   /** A named-frame weapon (the nunchaku) on `flail_whirl`: its frames alternate while the key holds. */
   private whirl: { g: Grip; wf: WeaponFrames; stone: boolean; tick: number } | null = null;
 
@@ -58,6 +66,7 @@ export class HeroWeaponView {
     const hg = this.gripAt(name, anim);
     const g: Grip | undefined = hg.grip ?? undefined;
     this.anim = hg.anim;
+    this.hold = holdOf(hg);
     const wf = this.item && g ? this.art.frames(this.item) : null;
     this.whirl = wf?.named && g && name === 'flail_whirl' ? { g, wf, stone, tick: 0 } : null;
     this.placed = wf && g ? this.placeAt(name, g, wf, stone, 0) : null;
@@ -65,11 +74,16 @@ export class HeroWeaponView {
     // The z-order is the placement's (a hold override may change it, D-HW35), not only the recorded grip's.
     // The fist patch is cut round the recorded grip's hand: a hold that names its own fist (the thief's front fist on
     // the kneel) holds the weapon in another hand, so that patch is not drawn (D-HW36).
-    const ownFist = !!(this.placed && !wf?.named && this.holdAt(name)?.fist);
+    // HW-F: a hold row replaces the idle hold, so its own-fist override never applies (the row's over cell does).
+    const ownFist = !!(this.placed && !wf?.named && !this.hold && this.holdAt(name)?.fist);
     // D-HW38: an override that moves the grip to another point or hides the hand (H7) has no correct patch (the
     // atlas holds the recorded hand's only), so none is drawn, at the old hand or the new.
-    const fistTex = this.placed && this.placed.z === 'front' && !ownFist && hg.patch
-      ? this.hero.fists[this.hero.poses.indexOf(name)] : null;
+    // HW-S: a blade hold draws its own over texture instead (the hand's own px, right for any grip point and angle);
+    // `hg.over` is undefined when no hold applied, so every other weapon keeps the expression above.
+    // The over px are drawn twice (body, then this sprite, both at the body's alpha: `follow`), as the fist patch
+    // always was: during the KO fade they are slightly denser than the body. At most a fist's px, accepted.
+    const patchTex = !ownFist && hg.patch ? this.hero.fists[this.hero.poses.indexOf(name)] : null;
+    const fistTex = this.placed && this.placed.z === 'front' ? (hg.over !== undefined ? hg.over : patchTex) : null;
     this.fistOn = !!fistTex;
     this.fist.visible = this.fistOn;
     if (fistTex) this.fist.texture = stone ? stoneTextures.of(fistTex) : fistTex;
@@ -107,25 +121,34 @@ export class HeroWeaponView {
       return f ? placeNamed(g, f, WEAPON_SCALE).box : null;
     }
     const was = this.anim;
+    const held = this.hold;
     this.anim = hg.anim;
+    this.hold = holdOf(hg);
     try {
       return this.placeAngled(name, g, wf)?.box ?? null;
     } finally {
       this.anim = was;
+      this.hold = held;
     }
   }
 
-  /** D-HW38: frame `name`'s grip inside animation `anim` (weaponHands.ts), from the atlas's recorded grip. */
-  private gripAt(name: string, anim: string | undefined): HandGrip {
-    return handGrip(this.art.motion?.weaponHands, classOfSheet(this.hero.id), name, anim, this.hero.grips[name]);
+  /** D-HW38: frame `name`'s grip inside animation `anim` (weaponHands.ts), from the atlas's recorded grip.
+   *  HW-S: the sheet's blade hold first (bladeHold.ts), for a weapon of an opted-in family on a frame with a row;
+   *  `show` and `boxAt` both come through here, so the lunge's reach follows the hold too. */
+  private gripAt(name: string, anim: string | undefined): BladeGrip<Texture> {
+    const hands = this.art.motion?.weaponHands;
+    return bladeGrip(this.hero, this.item?.family, name, hands, anim)
+      ?? handGrip(hands, classOfSheet(this.hero.id), name, anim, this.hero.grips[name]);
   }
 
   /** A rotated weapon at frame `name`: upright and planted on a standing-hold frame (D-HW34), else at its grip.
    *  D-HW36: every placement but a planted hold and a `drop` grip is then rested on the ground (groundRule.ts).
    *  D-HW37: a staff with no hold on this frame (and no `drop` grip) is held at its midpoint (midGrip.ts): the ground
-   *  rule then reads the same moved frames, so it turns the staff about the fist, not about the frame's old grip. */
+   *  rule then reads the same moved frames, so it turns the staff about the fist, not about the frame's old grip.
+   *  HW-F: a frame with a hold row is placed by the row alone (`placeHold`): no idle hold, midpoint or carry grip. */
   private placeAngled(name: string, g: Grip, wf: WeaponFrames): Placement | null {
     const foot = this.hero.footRow;
+    if (this.hold) return placeHold(g, this.hold, wf.frames, WEAPON_SCALE, foot, this.art.motion?.groundRule);
     const h = this.holdAt(name);
     const held = h && foot !== undefined ? placeHeld(g, h, wf.frames, WEAPON_SCALE, foot) : null;
     if (held?.planted) return held;

@@ -171,6 +171,11 @@ def selftest() -> int:
     """V1 fails the MISSED cases as they were, and the hidden() rule itself: 0 when it holds, else 1."""
     errs = []
     at = HP.HoldAtlas()
+    # HW-S WP5: the missed cases are placements of the weapon hand rules as they were in pass 1. A sheet's blade hold
+    # (gen/hero_hw_hold/<class>.json) now places a sword or katana whatever weaponHands says, so the old override
+    # could not be rebuilt through it: the hold is taken off this in-memory copy of the atlas (no file is touched)
+    for entry in at.a["sheets"].values():
+        entry.pop("bladeHold", None)
     for cls, frame, weapon, anim, then in MISSED:
         spec = at.hands["classes"][cls][anim]
         frames = spec.setdefault("frames", {})

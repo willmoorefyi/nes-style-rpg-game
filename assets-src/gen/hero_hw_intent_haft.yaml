@@ -1,0 +1,100 @@
+# Pass HW-F (the weapon families, design 2026-12-13 "oracle-families" section 2.1): the intent table of hold group
+# `haft`, hammers and axes. An OVERLAY on the sword table (hero_hw_solve_groups.py says how the two merge): what is
+# not said here is hero_hw_intent.yaml's (the walk within 45 degrees of `ready`, `kneel_in1`, the cast, hurt, victory,
+# evade, ready_gauge, defend, the resting hand). Rules of the model: hero_hw_gates_haft.py.
+#
+# The hold: the art's own grip point (the lower haft) in the weapon fist on every frame, the head away from the
+# hand. The carry grip of D-HW39 (the fist just under the head on idle and walk; user 2026-12-13: "holding the hammer
+# head") is retired for a hold row: `today.without` makes "today's placement" the haft grip the data falls back to,
+# and limits.head.fromHead refuses any placement that slides the fist toward the head.
+# Angles as in hero_hw_intent.yaml: 0 = screen-left (the enemy), 90 = up; the angle is the HEAD's direction.
+version: 1
+base: hero_hw_intent.yaml
+group: haft
+families: [hammer, axe]
+model: haft
+
+# The heavy profile's keys take the place of the slash keys (weapon-motion.yaml families: hammer, axe -> heavy).
+playback:
+  attack_heavy: [ready, heavy_b1, heavy_raise, heavy_strike, heavy_b2, heavy_follow, heavy_b3]
+
+today: {without: [carryGrip]}
+# A planted haft exists only as a hand-set `plant` lock row (the knight's kneel, D-HW36, if the user keeps it:
+# question U4); a planted row needs this much of the weapon above the fist (weapon-motion.yaml idleHold: 16).
+plant: {minHead: 16}
+# Every heavy key records a second fist (design 2.1): the haft runs through both.
+twoFist: {frames: [heavy_raise, heavy_strike, heavy_follow]}
+
+limits:
+  # G3: 112.5 from the forearm on every frame; no strike cap and no arm clause (a hammer does not continue the arm).
+  wrist: {frames: null}
+  arm: {frames: null}
+  openers: [attack_heavy, cast, kneel]
+  # G7: a `tip` frame (the follow-through, the kneel) rests the head: its low edge 3 px above to 2 px under the line.
+  ground: {kneelAbove: 3}
+  # `fromHead` (G2 `lower`): the grip point's distance from the head end as a share of the weapon's length.
+  # MEASURED (F0, weapons-ai.json level frames): hammer 36/45 = 0.80, axe 37/46 = 0.80, great axe 49/62 = 0.79, thor's
+  # hammer 35/50 = 0.70, light axe 34/50 = 0.68; the retired carry puts the fist at 0.20. 0.55 is the design's
+  # number: 0.13 under the lowest art grip, 0.35 over the carry.
+  # `len`, `show` (G6 `head`): at least 60 % of the far 12 px show. `strike` (G4): on the impact the head's far end
+  # is at least 0.7 of the haft screen-left of the fist and at most 2 px above the higher fist. GUESSES (design 2.1)
+  # until the heavy keys are labelled: no heavy frame has a record yet, so none of them is measured.
+  head: {len: 12, show: 0.6, fromHead: 0.55, strike: {frames: [heavy_strike], reach: 0.7, above: 2}}
+  # The second fist of a two-fist frame: within `apart` px of the weapon fist (else the frame is a one-hand hold), at
+  # most `offAxis` px off the axis (not `off`: YAML reads that key as false), at least `out` px from the grip; the
+  # fists' line within `line` degrees of the angle.
+  # GUESSES (design 2.1 and section 3), unmeasured for the same reason.
+  twoFist: {apart: 16, offAxis: 3, out: 4, line: 22.5}
+
+rules:
+  - frames: [ready]
+    intent: carried at the guard, head up and forward
+    prefer: keep
+    else: 45
+    window: [0, 101.25]
+  - frames: [idle_b]
+    intent: carried at the guard (ready's breathing drop)
+    prefer: {of: ready}
+    window: [0, 101.25]
+  - frames: [run_a, run_b]
+    intent: head forward
+    prefer: 22.5
+    window: [315, 90]
+  - frames: [heavy_b1]
+    intent: leaving the carry
+    prefer: {of: ready, toward: heavy_raise, u: 0.35}
+    near: {of: ready, within: 45}
+  - frames: [heavy_raise]
+    intent: overhead, head up and back
+    prefer: fists
+    else: 112.5
+    window: [67.5, 157.5]
+  - frames: [heavy_strike]
+    intent: the head comes down on the enemy
+    prefer: fists
+    else: 0
+    window: [315, 33.75]
+  - frames: [heavy_b2]
+    intent: between strike and follow
+    prefer: {mid: [heavy_strike, heavy_follow]}
+    arc: {from: heavy_strike, to: heavy_follow, widen: 22.5}
+  - frames: [heavy_follow]
+    intent: head on the ground in front
+    prefer: tip
+    window: [303.75, 11.25]
+    tip: true
+  - frames: [heavy_b3]
+    intent: back toward the carry
+    prefer: {of: heavy_follow, toward: ready, u: 0.35}
+    arc: {from: heavy_follow, to: ready, widen: 22.5}
+  - frames: [kneel_in2, kneel]
+    intent: head rests on the ground in front
+    prefer: tip
+    window: [258.75, 348.75]
+    tip: true
+    # (The knight's planted haft, D-HW36, may stay as a `plant` lock row with its `why`: question U4.)
+  - frames: [kneel_b]
+    intent: head rests on the ground in front (kneel's breathing drop)
+    prefer: {of: kneel}
+    window: [258.75, 348.75]
+    tip: true

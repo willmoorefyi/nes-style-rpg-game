@@ -3746,5 +3746,77 @@
   "thrust_lunge": 58,
   "walk_b": 69,
   "walk_a": 70
+ },
+ "patches": {
+  "defend": {
+   "file": "user_art/black_wizard/hw/patch/defend.png",
+   "sha256": "c48861faec73259e66f81c7208ccc52dd64373330509f858580aab9fed81691c",
+   "region": [
+    57,
+    56,
+    62,
+    59
+   ]
+  },
+  "ready_gauge": {
+   "file": "user_art/black_wizard/hw/patch/ready_gauge.png",
+   "sha256": "2ea67d2e53a22c263496f3beac9e459aaf905a1cec327d5e6b7320dde969ae83",
+   "region": [
+    9,
+    22,
+    14,
+    31
+   ]
+  },
+  "run_a": {
+   "file": "user_art/black_wizard/hw/patch/run_a.png",
+   "sha256": "17f2fe1afc63efd107a9417b40be510f89bce6e827be4895156397f6cd0b1c0a",
+   "region": [
+    7,
+    45,
+    15,
+    50
+   ]
+  },
+  "run_b": {
+   "file": "user_art/black_wizard/hw/patch/run_b.png",
+   "sha256": "a04263b8e30be7e3d1fbfe70712f2a80ec18d9566cd7bde755b9f6c483782f6d",
+   "region": [
+    25,
+    46,
+    31,
+    55
+   ]
+  },
+  "slash_follow": {
+   "file": "user_art/black_wizard/hw/patch/slash_follow.png",
+   "sha256": "f2587a5d6fd1cbfc731a4819d85b8184a6e06f013d1038aa2b467af5732ec2b9",
+   "region": [
+    34,
+    41,
+    35,
+    42
+   ]
+  },
+  "slash_wind": {
+   "file": "user_art/black_wizard/hw/patch/slash_wind.png",
+   "sha256": "a236ec39ebce63435339eff6531a634f8992efec3a8258168ed6c243ac19e2e9",
+   "region": [
+    60,
+    17,
+    65,
+    21
+   ]
+  },
+  "victory_b": {
+   "file": "user_art/black_wizard/hw/patch/victory_b.png",
+   "sha256": "69c5ea17491c2306e8ac522efe4ba0101fc9344e48a17bf24da3c3a7f1685b38",
+   "region": [
+    19,
+    34,
+    33,
+    41
+   ]
+  }
  }
 }

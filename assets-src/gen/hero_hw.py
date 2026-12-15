@@ -10,6 +10,9 @@ Recipes: gen/hero_hw.yaml (per class its renders: job, file, sha256, layout). Th
 gen/user_art/<class>/hw/. One scale for the class: the a1 READY's height against the current approved READY's (the
 guide scale when within 10 %), every other job at the same render px per guide px. One 16-colour palette over every
 job, the marker px left out. Cells 80 x 80, feet on row 76.
+Pass HW-S WP8a: a class's native patches (gen/hero_hw_patch.yaml, gen/hero_hw_patch.py: small hand-authored px
+repairs of a drawn key, pinned by sha256 and held to their region by gate G13) are painted into the placed keys
+before the hand fit; the sheet's battle.json lists them (`patches`).
 
 Deviation from plan 2.6 (logged): a new importer beside hero_user.py rather than an extension of it (hero_user.py
 reads fixed 7 x N grids and is the style lock of the user classes; this one reads layout boxes and markers).
@@ -145,7 +148,7 @@ def _crop_origin(m: np.ndarray, k: float) -> tuple[float, float]:
 
 FIX_SCALE_TOL = 0.06   # D-HW32: a fix job is re-sized from its keys' earlier heights past this
 
-def cut(cls: str) -> tuple[dict[str, np.ndarray], dict]:
+def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     rec = recipes().get(cls)
     if not rec:
         raise SystemExit(f"{cls}: no recipe in {RECIPES.name}")
@@ -294,6 +297,11 @@ def cut(cls: str) -> tuple[dict[str, np.ndarray], dict]:
     for n, g in grips.items():   # the marker stick's cut through the fist leaves a hole: filled (plan 11)
         if "drop" not in g and n in frames:
             frames[n] = HO.fill_near(frames[n], [g.get("at"), g.get("second")], log, f"{cls}/{n}")
+    # HW-S WP8a: the native patch layer (gen/hero_hw_patch.yaml), after `place` and the hole fill, before the hand fit;
+    # `patch=False` is the unpatched cut gate G13 compares the approved sheet with
+    from gen import hero_hw_patch as HPA
+    bad, info["patches"] = HPA.apply(cls, frames, log, HERE) if patch else ([], {})
+    errors += bad
     hand_cols = fit_hands(cls, frames, grips, rec, log)
     for n, g in grips.items():
         if "drop" not in g:
@@ -460,7 +468,9 @@ def meta(info: dict) -> dict:
             "poses": info["poses"], "grips": info["grips"], "palette": info["palette"], "hand_colours": info["hand_colours"], "k": info["k"],
             "old_ready_height": info["old_ready_height"], "native_heights": info["native_heights"],
             # repair E1: written only when the recipe has a bridge row, so a sheet without one stays byte-identical
-            **({"bridgeGrips": info["bridge_grips"]} if info.get("bridge_grips") else {})}
+            **({"bridgeGrips": info["bridge_grips"]} if info.get("bridge_grips") else {}),
+            # HW-S WP8a: the keys a native patch changed (hero_hw_patch.yaml); written only for a patched class
+            **({"patches": info["patches"]} if info.get("patches") else {})}
 
 
 def review(cls: str, frames: dict, info: dict, out: Path, s: int = 4) -> Path:

@@ -3,6 +3,8 @@
  * through the runtime's slicing and placement: every frame and fist inside its page, every grip on a frame, the
  * profiles the sheet draws (P2: each class's own, `classProfiles`), and a weapon frame for every weapon the class
  * equips at every gripping frame.
+ * Pass HW-S: the over textures (`overs`, the over band of a sheet with a `bladeHold` table) inside the page too, and
+ * a table's rows on the sheet's frames; a sheet without the table has no over texture.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -13,6 +15,7 @@ import type { WeaponAtlasMeta } from '../../src/rendering/WeaponArt.js';
 import { classProfiles, sheetProfiles } from '../../src/data/heroProfiles.js';
 import { validateWeaponMotion } from '../../src/core/schemaValidationWeaponMotion.js';
 import { placeWeapon } from '../../src/scenes/battle/weapon/gripPlacement.js';
+import { overFrames } from '../../src/scenes/battle/weapon/bladeHold.js';
 import { profileFrame } from '../../src/scenes/battle/weapon/profileChoreography.js';
 import type { CharacterClassData, ItemData } from '../../src/types/index.js';
 import { blankPage } from '../helpers/hwFixtures.js';
@@ -37,7 +40,7 @@ describe('pass HW: the committed @hw sheets', () => {
     const tex = blankPage(page.w * meta.scale, page.h * meta.scale);
     tex.source.resolution = (s.texScale ?? 1) / meta.scale;
     const hero = sliceHeroSheet(meta, tex, id)!;
-    for (const t of [...hero.textures, ...hero.fists]) {
+    for (const t of [...hero.textures, ...hero.fists, ...hero.overs]) {
       if (!t) continue;
       expect(t.frame.x + t.frame.width).toBeLessThanOrEqual(page.w * meta.scale);
       expect(t.frame.y + t.frame.height).toBeLessThanOrEqual(page.h * meta.scale);
@@ -48,6 +51,38 @@ describe('pass HW: the committed @hw sheets', () => {
     for (const p of ['atk_wind1', 'atk_wind2', 'atk_mid', 'attack', 'atk_follow']) {
       expect(hero.poses).toContain(profileFrame(p, 'slash'));
     }
+  });
+  it.each(HW)('%s: the blade hold table (HW-S), when the sheet has one: rows on its frames, an over cell per `over` row', (id) => {
+    const s = meta.sheets[id] as HwSheetEntry;
+    const page = meta.pages![s.page!];
+    const hero = sliceHeroSheet(meta, blankPage(page.w * meta.scale, page.h * meta.scale), id)!;
+    expect(hero.overs).toHaveLength(hero.poses.length);
+    const hold = s.bladeHold;
+    if (!hold) {
+      expect(hero.bladeHold).toBeUndefined();
+      expect(hero.overs.every((t) => t === null)).toBe(true);
+      return;
+    }
+    expect(hold.families.length).toBeGreaterThan(0);
+    const bands = Math.ceil(hero.poses.length / (s.cols ?? hero.poses.length));
+    // HW-F F4 (the staff group is on): one table a hold group beside the sword table (`groups`); a group row may be
+    // keyed `<frame>@<animation>` and may say `plant` (its table then has `minHead`). A frame has ONE over cell, cut
+    // when any table's row of the frame says `over` (bladeHold.ts overFrames).
+    const over = overFrames(hold);
+    for (const t of [hold, ...(hold.groups ?? [])]) {
+      for (const [k, row] of Object.entries(t.frames)) {
+        const f = k.split('@')[0];
+        expect(hero.poses, k).toContain(f);
+        expect(Number.isInteger(row.a) && row.a >= 0 && row.a < 32, k).toBe(true);
+        expect(['front', 'back'], k).toContain(row.z);
+        if (row.over) expect(row.z, k).toBe('front');              // a back hold draws no over cell
+        if (row.over) expect(over.has(f), k).toBe(true);
+        if (row.plant) expect((t as { minHead?: number }).minHead, k).toBeGreaterThan(0);
+        expect(!!hero.overs[hero.poses.indexOf(f)], k).toBe(over.has(f));
+      }
+    }
+    // the over band sits below the body and fist bands of its own sheet
+    if (hold.overRow !== undefined) expect(hold.overRow).toBeGreaterThanOrEqual(s.fistRow! + bands);
   });
   it.each(HW)('%s: every weapon its class equips has 32 angles and places at every gripping frame', (id) => {
     const cls = id.replace('@hw', '');

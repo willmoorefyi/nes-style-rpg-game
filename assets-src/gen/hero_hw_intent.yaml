@@ -1,0 +1,293 @@
+# Pass HW-S (sword hold, WP3): the intent table of the hold solver (assets-src/gen/hero_hw_solve*.py, the tool
+# hero_hw_blade_hold.py). Authoring data: what a sword or katana is meant to do on each frame of the slash set, as a
+# preferred angle and a hard window. The solver keeps today's placement wherever it meets every limit and re-solves the
+# rest (design 2026-12-13, section 3). Read by hero_hw_solve_intent.py, which refuses an unknown key or frame.
+#
+# Angles: 0 = screen-left (the enemy's side), 90 = up, 180 = right, 270 = down; the heroes face screen-left. A hold
+# angle is a multiple of 11.25. A `window: [a, b]` is read from a clockwise (growing angles, through 360 = 0) to b,
+# both ends included: [303.75, 90] holds 315, 0 and 45, not 180.
+# The rules cited are docs/HERO_WEAPON_PLAN.md D-HW40 (lines 1101-1168), by its headings; "G<n>" is the gate of the
+# design's section 6 that the limit must match.
+version: 1
+families: [sword, katana]
+
+# The frames of an animation in the order they play, loops closed (the last frame steps back to the first). Each must
+# hold exactly the frames weapon-motion.yaml `weaponHands.animations` lists for it, plus the opening `ready`.
+# Sources: src/scenes/battle/weapon/profileChoreography.ts (attack), attackChoreography.ts (cast: gather, rise, cast,
+# release), hero_hw_review.sequences (kneel, walk, run, idle). attack_core is the five aliases below; `down` is a drop
+# grip and has no hold row.
+playback:
+  idle: [ready, idle_b]
+  walk: [walk_a, ready, walk_b, ready]
+  run: [run_a, run_b]
+  attack_slash: [ready, slash_b1, slash_wind, slash_strike, slash_b2, slash_follow, slash_b3]
+  cast: [ready, cast_gather, cast_rise, cast, cast_release]
+  kneel: [ready, kneel_in1, kneel_in2, kneel, kneel_b, kneel_in2, kneel_in1]
+  victory: [victory, victory_b]
+  hurt: [hurt]
+  ready_gauge: [ready_gauge]
+  defend: [defend]
+  offhand: [offhand]
+  chant_b: [chant_b]
+  item: [item]
+  evade: [evade]
+# An alias frame takes its source's row (hero_drawn.py: the same pixels under another name).
+aliases: {attack: slash_strike, atk_wind1: slash_b1, atk_wind2: slash_wind, atk_mid: slash_b2, atk_follow: slash_follow}
+
+limits:
+  # H1 = G2, "The weapon sits in that hand's fist" (Hands): the grip point inside the fist box, at most `reach` px
+  # from the fist centre, with at least `minPx` hand px within `near` px of it. A hidden hand (H7) is skipped.
+  fist: {reach: 2.5, near: 3.0, minPx: 6}
+  # H2 = G3, "Blades are gripped at the hilt, the blade pointing away from the hand" (Handling): the blade never
+  # folds back over its own forearm (`max` degrees from the forearm's direction); on the strike arm and blade make
+  # the line of the cut. `soft`: past it the cost grows. Skipped where the record has no forearm direction.
+  wrist: {max: 112.5, soft: 90.0, frames: {slash_strike: 67.5}}
+  # G4 (WP4, amendment 5): on these frames the blade is within this many degrees of the direction the sword arm
+  # points: the record's `fore` (elbow to fist, the labeller's arrow + 180). Skipped where `fore` is not known. It is
+  # the tighter half of the strike's wrist limit above (hero_hw_gates_rules says why it is `fore`, not `fore` + 180).
+  arm: {frames: {slash_strike: 45.0}}
+  # G5, "Motion": a step between neighbours of at most `step` degrees unless the hand itself turns: the fist
+  # travelled `travel` px or more, or the forearm turned by at least the step less `foreSlack`. `open` ("With the same
+  # hand, the step from the opening ready frame into an animation is at most 45 degrees") holds for the `openers`,
+  # the animations whose playback starts on idle's `ready`. A change of hand is free ("the hand may change").
+  # `offset`: px the grip point's offset from the fist centre may change between neighbours. `equal`: one angle.
+  continuity: {step: 90.0, travel: 12.0, foreSlack: 45.0, open: 45.0, offset: 2.0}
+  openers: [attack_slash, cast, kneel]
+  equal: [[cast_rise, cast, cast_release]]
+  # H5 = G6, "Never disappears": blade px = weapon px over `hilt` px from the grip on the blade side; at least
+  # max(`minPx`, `share`) of them uncovered; at least `hiltCovered` hilt px under the fist; in front at most
+  # `frontHiltMax` of the hilt px under it (WP3; see AMENDED below for what replaced that last clause).
+  # CALIBRATION (WP3, 2026-12-13): the design's G6 says 0.7 for frontHiltMax. A fist box is 8-9 px a side in 322 of
+  # 344 provisional records (the record's own step 3), so its mask reaches 5 px from the grip and covers a median 81 %
+  # of the hilt px on today's 141 front placements: 0.7 refused 116 of them, at every angle. 1.0 switches that clause
+  # off until the gate is re-cut (for example over 8 px, the guard included); the other clauses are the design's.
+  # ADDITION (WP3), stricter than G6: `run`, the longest unbroken stretch of blade that shows, as a share of the
+  # blade's length. G6 counts px, so a blade behind the body passed on px seen between the legs or past a scarf: the
+  # red mage's `hurt` (hw-weapons-v4's open blocker: "only a pommel nub shows") has 55 % of its blade px outside the
+  # body, in stretches of 5 px. Measured on today's 344 placements: 7 are under 0.4 (that hurt at 0.22; the monk's
+  # and master's chant_b; three kneel_in2; the knight's slash_wind at 0.38), 322 are at 0.7 or more.
+  # AMENDED (WP4, amendment 3): `frontHiltMax` is gone. In its place, on `front`, at least `guardShow` of the guard's
+  # px stay uncovered; the guard is derived from the weapon's level frame: the slices of the first `guardAhead` px
+  # ahead of the grip whose extent across the blade is the widest (hero_hw_gates_blade.guard_slices).
+  # `hiltCovered` (the fist covers at least 4 px of the handle), `minPx`, `share` and `run` are unchanged.
+  # RULING R2 (orchestrator, 2026-12-13): the guard clause (`guardAhead`, `guardShow`) is REPORT-ONLY: the gates
+  # measure and list it, it fails nothing and the solver does not read it. It failed correct holds of shapes whose
+  # guard lies under the fist (sabre 27 of 81, short sword 37 of 52) and made 81 provisional rows infeasible. The
+  # handle clause (`hiltCovered`) and the blade clauses (`minPx`, `share`, `run`) stay hard.
+  visible: {hilt: 5.0, minPx: 12, share: 0.4, hiltCovered: 4, run: 0.4, guardAhead: 8, guardShow: 0.5}
+  # H6 = G15 (WP4, amendment 2), "the sword starts at the hand" (hero_hw_gates_blade.depth states the px procedure):
+  # walking out from the grip in 1 px slices, the first slice that shows is at most `start` px out, and after it no
+  # stretch of more than `gap` hidden slices is followed by one that shows (a blade that passes behind a leg, the
+  # torso or the other arm and comes out the other side). On `front` the cover is the fist mask.
+  # CALIBRATION (WP4, 2026-12-13, the 690 placements hw-p2-wrap draws with long_sword and masamune): the ninja's
+  # `kneel` long_sword first shows 12 px out (the blade runs behind the forearm and knee; the leg read as
+  # see-through) and fails; the warrior's `ready` long_sword first shows 4 px out with no gap and passes. `start`: 389
+  # of 406 back placements first show at 1-7 px, then 2 at 8 and 15 at 10-23, so 7 sits at the break. `gap`: 363 have
+  # none, 17 one px, 7 two or three, 19 four to fourteen (the red mage's `hurt`: 13).
+  depth: {start: 7, gap: 3}
+  # H4 = G7, "Ground": no weapon px more than `under` px under the ground line (the row under the soles), so the
+  # runtime ground rule never moves a solved hold. A `tip` frame (blades kneel with the tip on the ground in front):
+  # the longest blade's low end between `kneelAbove` px above the line and `under` px below it.
+  # AMENDED (WP4, amendment 1): `under` 2 (was the design's 4, the ground rule's own tolerance), on every frame, the
+  # kneel frames included: the blind judges read a tip 3-4 px under the soles as sunk into the floor.
+  ground: {under: 2, kneelAbove: 6}
+  # G8 (WP4), the fist mask drawn over a `front` weapon (hero_hw_gates_table._mask): `min` to `max` px (`maxExtra`
+  # with an `over_extra` region); at least `colour` of the fist's px are hand-colour px. A gate's limit only: the
+  # solver does not read it (the mask is the hand's own art, whatever the placement).
+  # CALIBRATION (WP4, amendment 4; the 142 front masks of the provisional tables): the design's 0.6 is the share of
+  # a solid 7 x 7 hand grown 1 px (49 of 81) and fails correct masks: the share runs 0.33 to 0.74, median 0.52 (the
+  # outline ring and the highlight are not in `hand_colours`; the monk's wrapped fist on `offhand` is the 0.33). The
+  # one mask below that is the white wizard's `slash_b3` at 0.25: 16 px, a hand the record says cannot hold. So 0.3:
+  # the lowest plainly correct mask less a margin of 0.03. `max` 81 is the design's and is not re-cut here, though a
+  # 9 px box grown 1 px holds up to 121 px (79 of the 142 masks are over 81; the largest is 119).
+  # RULING R3 (orchestrator, 2026-12-13): `max` 121 px (a 9 px box grown 1 px), not 81; `colour` 0.30 as calibrated
+  # above. `maxExtra` (a mask with an `over_extra` region) is not in the ruling and stays 120.
+  mask: {min: 8, max: 121, maxExtra: 120, colour: 0.3}
+  # "weapon hand raised" (the victory rows). The design says "fist above the shoulder row"; the figures' victory_b is
+  # a fist pumped at chest height (knight: row 38.5 of a body spanning rows 9-76), which the design's own calibration
+  # counts as raised. So: the fist centre above the row `frac` of the way down `of`'s body (its top row to its soles).
+  raised: {of: ready, frac: 0.5}
+  # RULING R13 (orchestrator, WP5b), "kneel with a planted fist": the weapon fist of a kneel frame rests on the ground
+  # when the bottom row of its box is within `within` px of the ground line (the row under the soles, 77). Such a fist
+  # is `fist: planted` for the rules below (the sword lies along the ground from it); every other is held above the
+  # ground and keeps the "tip on the ground in front" window.
+  # DEVIATION from the ruling's number, measured (WP5b): the ruling says "within 3 px of row 77". The frames it is
+  # about are the thief's kneel_in2 / kneel / kneel_b (the rear hand hangs straight down beside the shin): their box
+  # bottoms are rows 70, 69 and 70, that is 7, 8 and 7 px above row 77 (the hand ends a shin's height over the line;
+  # the fist box is also capped at 9 px a side). At 3 no frame of any class is planted and the ruling does nothing.
+  # The next lowest kneel fist of the 12 classes is the black mage's kneel_b, bottom row 62 (15 px above). So 8: the
+  # smallest value that reads the three frames the ruling names, with 7 px of margin to every other class.
+  planted: {within: 8}
+  # The layer rule (Hands: "The weapon is drawn on the layer of the hand that holds it"; "Do not decide the layer from
+  # whether the fist happens to overlap the torso"): the solver never changes a layer. A lead-hand frame whose fist is
+  # drawn across the torso and whose blade fails H5 behind the body gets a proposed `front` exception; on `back` it
+  # is turned at most `maxTurn` degrees from today's angle to show the blade, else today's placement stands until
+  # the exception is ruled on (it is not swung out behind the body's back to pass).
+  layer: {maxTurn: 45.0}
+
+# The path cost of a frame, in degrees: `prefer` x the distance to its preferred angle + `today` x the distance to
+# today's angle + `wrist` x the wrist's excess over limits.wrist.soft + `point` a px the grip point moves off today's;
+# and, once a pair of neighbours, `step` x their step above `stepFree` (not on a pair the fist's travel frees: the
+# wind-up to strike step is the cut itself).
+cost: {prefer: 1.0, today: 0.5, wrist: 0.5, step: 1.0, stepFree: 45.0, point: 2.0}
+
+# The rules, first match wins. `frames`; optional `classes` and `when` (hand: ready | resting = the animation's
+# weapon hand is / is not idle's; fist: raised | low, limits.raised, or planted, limits.planted: a planted fist is
+# neither raised nor low). `prefer`: an angle; `keep` (today's angle while
+# it is inside the rule's own window, else `else`); {of: frame} (that frame's angle); {of, toward, u} (turned the
+# fraction u toward another frame's); {mid: [a, b]}; `tip` (the angle whose longest blade ends nearest the ground
+# line). Hard: `window`; `near: {of, within}`; `arc: {from, to, widen}` (the shorter arc between two frames' angles).
+rules:
+  - frames: [ready]
+    intent: guard, blade forward
+    prefer: keep
+    else: 22.5
+    window: [303.75, 90]
+    # Handling: a blade is gripped at the hilt and points away from the hand; the guard points it at the enemy
+    # (screen-left) from level-down to upright.
+  - frames: [idle_b]
+    intent: guard, blade forward (ready's breathing drop)
+    prefer: {of: ready}
+    window: [303.75, 90]
+    # As `ready`. The design's row prefers "keep, else 22.5" for both; idle_b is ready dropped 1 px (hero_drawn.py),
+    # so when it is re-solved it takes ready's angle rather than its own (Motion: the blade does not rock in idle).
+  - frames: [walk_a, walk_b]
+    classes: [black_mage, black_wizard]
+    intent: carried (the accepted walk rotation)
+    prefer: {of: ready}
+    window: [303.75, 90]
+    # Motion, Accepted: "the black mage's and black wizard's walk rotation with knife, katana or claw": no 45 limit.
+  - frames: [walk_a, walk_b]
+    intent: carried
+    prefer: {of: ready}
+    window: [303.75, 90]
+    near: {of: ready, within: 45}
+    # Motion: the walk shows `ready` between its steps, so each step frame stays within 45 degrees of it (no flip
+    # with the same hand; the step out of `ready`).
+  - frames: [run_a, run_b]
+    intent: forward and level
+    prefer: 11.25
+    window: [315, 67.5]
+    # Handling (the blade leads, away from the hand); Never disappears (level ahead of the body it always shows).
+  - frames: [slash_b1]
+    intent: leaving the guard
+    prefer: {of: ready, toward: slash_wind, u: 0.35}
+    near: {of: ready, within: 45}
+    # Motion: "With the same hand, the step from the opening ready frame into an animation is at most 45 degrees".
+  - frames: [slash_wind]
+    intent: cocked up and back
+    prefer: 123.75
+    window: [56.25, 191.25]
+    # Handling: the wind-up of a one-hand cut; Face: the blade may cross the face (never a reason to move it).
+  - frames: [slash_strike]
+    intent: the cut lands toward the enemy
+    prefer: 337.5
+    window: [315, 33.75]
+    # Handling: the blade points away from the hand, at the enemy (G4: the tip at least 0.7 blade lengths
+    # screen-left of the fist). Motion: the step from the wind-up is the hand's own turn (limits.continuity.travel).
+  - frames: [slash_b2]
+    intent: between strike and follow
+    prefer: {mid: [slash_strike, slash_follow]}
+    arc: {from: slash_strike, to: slash_follow, widen: 22.5}
+    # Motion: a bridge stays between its two keys (no jump of more than 90 degrees inside the cut).
+  - frames: [slash_follow]
+    intent: blade low after the cut
+    prefer: keep
+    else: 315
+    window: [202.5, 22.5]
+    # Handling (the cut ends low, the blade away from the hand); Never disappears (not run back behind the body).
+  - frames: [slash_b3]
+    intent: back toward the guard
+    prefer: {of: slash_follow, toward: ready, u: 0.35}
+    arc: {from: slash_follow, to: ready, widen: 22.5}
+    # Motion: the recovery turns from the follow-through back to `ready` without leaving the arc between them.
+  - frames: [cast_gather, cast_rise, cast, cast_release]
+    when: {hand: ready}
+    intent: keeps the guard (the weapon stays in ready's hand)
+    prefer: {of: ready}
+    near: {of: ready, within: 45}
+    # Motion: "With the same hand the weapon must not flip: the warrior's and knight's cast keeps the blade's
+    # direction from ready", and the 45-degree step. Chosen by the data (cast's weaponHand = idle's): the warrior,
+    # knight, monk and master as the design lists, and the thief, whose idle and cast hand are both `rear`.
+  - frames: [cast_gather, cast_rise, cast, cast_release]
+    when: {hand: resting}
+    intent: lowered at the side (the weapon in the resting hand)
+    prefer: keep
+    else: 315
+    window: [247.5, 348.75]
+    # Hands: "It may change hands between animations (idle to cast)"; Never disappears (hanging forward-down from the
+    # resting fist, not level through the belt: the hw-weapons-v4 red wizard finding). rise, cast and release share
+    # one angle (limits.equal).
+  - frames: [kneel_in1]
+    intent: leaving the guard
+    prefer: {of: ready}
+    near: {of: ready, within: 45}
+    # Motion: the 45-degree step from the opening `ready`.
+  - frames: [kneel_in2, kneel, kneel_b]
+    when: {fist: planted}
+    intent: the sword lies along the ground from the planted hand
+    prefer: 0
+    window: [337.5, 22.5]
+    # Ruling R13 (WP5b): the weapon fist rests on the ground (limits.planted), so the blade cannot slope down to a tip
+    # in front of it; it lies flat on the ground toward the enemy, at most limits.ground.under px under the line. No
+    # `tip` clause: the blade's whole length is at the line, not only its end. The three frames share the preferred
+    # angle, so the blade does not rock with the kneel's breathing drop.
+  - frames: [kneel_in2, kneel]
+    intent: tip on the ground in front
+    prefer: tip
+    window: [258.75, 326.25]
+    tip: true
+    # Ground: "Kneeling: ... Blades rest with the tip on the ground in front" (limits.ground.kneelAbove).
+  - frames: [kneel_b]
+    intent: tip on the ground in front (kneel's breathing drop)
+    prefer: {of: kneel}
+    window: [258.75, 326.25]
+    tip: true
+    # As `kneel`: the same window and ground limit. kneel_b is kneel dropped 1 px, so it prefers kneel's angle
+    # (the tip angle of a fist 1 px lower is another step of 11.25: the blade would rock with the breath).
+  - frames: [hurt]
+    intent: recoil, blade low or forward
+    prefer: keep
+    else: 315
+    window: [213.75, 45]
+    # Never disappears: the recoil must not run the blade back behind the body (the red mage's hurt at 213.75
+    # showed only a pommel nub; H5 decides, the window allows the low side).
+  - frames: [victory, victory_b]
+    when: {fist: raised}
+    intent: raised
+    prefer: 90
+    window: [33.75, 157.5]
+    # Handling: a raised fist holds the blade up, away from the hand. Face: it may cross the face.
+  - frames: [ready_gauge]
+    intent: raised guard
+    prefer: 45
+    window: [337.5, 90]
+    # Handling: the guard raised toward the enemy.
+  - frames: [evade]
+    intent: blade up, clear of the body
+    prefer: 90
+    window: [11.25, 123.75]
+    # Never disappears: the body leans away; an upright blade stays in view on either layer.
+  - frames: [defend]
+    intent: guard, the sword held ready in the closed fist
+    prefer: keep
+    else: 303.75
+    window: [303.75, 213.75]
+    # FIX1 (the blind judges' round 1, the orchestrator's fix brief): `defend` is a guard, not a resting hand. The
+    # judges passed a blade raised back behind the shield or the guard arm (the knight 135, the black mage 146.25,
+    # the warrior 168.75 behind his shield), low and forward toward the enemy (the ninja 326.25, the red wizard
+    # 303.75) or trailing low behind (the white mage 213.75); they failed a blade hanging down through the torso from
+    # a fist held high (the master, 247.5: "dangles point-down across the body"). So the window is every direction
+    # but the hanging ones, 225 to 292.5. What a window cannot say (never pointing at the hero's own body, never
+    # level backward with no shield in front: the monk and the black wizard, "odd" at 180 and 168.75) is chosen per
+    # class by eye from the hands as drawn and written as a `lock` row with its `why`. `else` is unchanged (low and
+    # forward from the resting fist), so no row that is not locked moved with this rule.
+    # The thief's `defend` hand is the user's open question (ruling R6): the rear hand, as today.
+  - frames: [offhand, chant_b, item, victory, victory_b]
+    intent: resting hand
+    prefer: keep
+    else: 303.75
+    window: [123.75, 348.75]
+    # Never disappears: "A weapon is not hidden while a hand is free to hold it"; the resting hand lets the blade
+    # hang or trail, never points it up and forward like a guard. `victory*` here is the weapon hand held low
+    # (the thief). (`defend` had this rule until FIX1; its own rule is above.)

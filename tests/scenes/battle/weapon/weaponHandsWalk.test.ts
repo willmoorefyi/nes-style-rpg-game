@@ -16,6 +16,7 @@ import { parse } from 'yaml';
 import { Sprite, Texture } from 'pixi.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
 import { handGrip } from '../../../../src/scenes/battle/weapon/weaponHands.js';
+import { bladeHoldFor, holdTableFor } from '../../../../src/scenes/battle/weapon/bladeHold.js';
 import { placeWeapon, ANGLE_STEP, type Grip } from '../../../../src/scenes/battle/weapon/gripPlacement.js';
 import { sinkOf } from '../../../../src/scenes/battle/weapon/groundRule.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
@@ -47,6 +48,12 @@ const sheet = (cls: string): HwSheetEntry => atlas.sheets[`${cls}@hw`] as HwShee
 const kit = (cls: string): ItemData[] => items.filter((i) => i.type === 'weapon' && i.family && i.usableBy.includes(cls)
   && weapons.weapons[i.id] && !weapons.weapons[i.id].named);
 const item = (id: string): ItemData => items.find((i) => i.id === id)!;
+/** HW-F F4: the family is held by a hold GROUP's table of the sheet (`bladeHold.groups`: the staff) with a row on
+ *  every walk frame, so the walk is drawn by those rows (ruling R24), not by the weapon-hands layer. */
+const groupWalk = (cls: string, family: string | undefined): boolean => {
+  const hold = sheet(cls).bladeHold;
+  return holdTableFor(hold, family) !== hold && WALK.every((f) => !!bladeHoldFor(hold, family, f, 'walk'));
+};
 /** The drawn angle (degrees) of the shown weapon: the index of its texture among the weapon's 32 angles. */
 const angleOf = (v: HeroWeaponView, wa: WeaponArt, w: ItemData): number | null => {
   const i = wa.frames(w)!.textures.indexOf(v.weapon.texture);
@@ -77,8 +84,23 @@ describe('D-HW38 / H8: the warrior and the knight walk with the sword in the lea
       for (const w of kit(cls)) {
         v.setWeapon(w);
         v.show(f, false, 'walk');
-        if (v.z !== 'back') off.push(`${f} ${w.id} ${v.z}`);
+        // HW-F F4 (ruling R24): a staff is drawn by its hold table's walk rows, in front where the pole could not
+        // show on both sides of the fist behind the body; the test below holds its walk to one layer
+        if (v.z !== 'back' && !groupWalk(cls, w.family)) off.push(`${f} ${w.id} ${v.z}`);
       }
+    }
+    expect(off).toEqual([]);
+  });
+});
+
+describe('HW-F F4 (ruling R24): a weapon of a hold group walks on ONE layer (no flicker inside the walk)', () => {
+  it.each(Object.keys(hands.classes))('%s', (cls) => {
+    const v = view(cls, art());
+    const off: string[] = [];
+    for (const w of kit(cls).filter((i) => groupWalk(cls, i.family))) {
+      v.setWeapon(w);
+      const zs = new Set(WALK.map((f) => { v.show(f, false, 'walk'); return v.box ? v.z : 'hidden'; }));
+      if (zs.size !== 1 || zs.has('hidden')) off.push(`${w.id}: ${[...zs].join(', ')}`);
     }
     expect(off).toEqual([]);
   });
@@ -195,7 +217,8 @@ describe('hw-weapons-v4 fix round: the pass-1 blockers stay fixed', () => {
       for (const f of WALK) {
         v.show(f, false, 'walk');
         if (!v.box) off.push(`${f} ${w.id} not shown`);
-        else if (v.z !== 'back') off.push(`${f} ${w.id} ${v.z}`);
+        // (HW-F F4, ruling R24: a staff walks by its hold table's rows, all three on one layer: the test above)
+        else if (v.z !== 'back' && !groupWalk('master', w.family)) off.push(`${f} ${w.id} ${v.z}`);
       }
     }
     expect(off).toEqual([]);

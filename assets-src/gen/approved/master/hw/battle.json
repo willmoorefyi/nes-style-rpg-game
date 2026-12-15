@@ -58,12 +58,12 @@
     "ok": true,
     "forearm": null,
     "prox": [
-     12.81,
-     51.65
+     12.88,
+     52.04
     ],
     "offset": 11.0,
     "align": "perp",
-    "n": 35
+    "n": 36
    },
    "fist": [
     [
@@ -720,23 +720,23 @@
   },
   "victory_b": {
    "at": [
-    22.29,
-    27.18
+    21.85,
+    27.55
    ],
-   "angle": 122.71,
+   "angle": 120.0,
    "hand": "n",
    "z": "front",
    "residual": 0.803,
    "fit": {
     "ok": true,
-    "forearm": 52.71,
+    "forearm": 47.71,
     "prox": [
-     27.1,
-     33.7
+     27.0,
+     33.5
     ],
-    "offset": -20.0,
+    "offset": -17.71,
     "align": "perp",
-    "n": 57
+    "n": 58
    },
    "fist": [
     [
@@ -746,6 +746,14 @@
     [
      19,
      28
+    ],
+    [
+     19,
+     29
+    ],
+    [
+     20,
+     25
     ],
     [
      20,
@@ -782,6 +790,10 @@
     [
      21,
      29
+    ],
+    [
+     21,
+     30
     ],
     [
      22,
@@ -806,6 +818,10 @@
     [
      22,
      30
+    ],
+    [
+     22,
+     31
     ],
     [
      23,
@@ -837,10 +853,6 @@
     ],
     [
      24,
-     25
-    ],
-    [
-     24,
      26
     ],
     [
@@ -856,10 +868,6 @@
      29
     ],
     [
-     24,
-     30
-    ],
-    [
      25,
      26
     ],
@@ -870,25 +878,28 @@
     [
      25,
      28
-    ],
-    [
-     26,
-     26
     ]
    ]
   },
   "defend": {
    "at": [
-    73.52,
-    44.48
+    68.21,
+    46.07
    ],
    "angle": 180.0,
    "hand": "n",
    "z": "back",
    "residual": 0.708,
    "fit": {
-    "ok": false,
-    "why": "hand patch of 4 px"
+    "ok": true,
+    "forearm": 85.33,
+    "prox": [
+     67.6,
+     42.7
+    ],
+    "offset": 4.67,
+    "align": "perp",
+    "n": 17
    },
    "fist": []
   },
@@ -1710,10 +1721,6 @@
     [
      64,
      56
-    ],
-    [
-     65,
-     55
     ]
    ]
   },
@@ -3587,5 +3594,77 @@
   "flail_wind": 69,
   "flail_whirl": 69,
   "flail_snap": 60
+ },
+ "patches": {
+  "defend": {
+   "file": "user_art/master/hw/patch/defend.png",
+   "sha256": "a6c0c111ef13e85f891a72618c150621fd4cba4890e133872d26584897ab36c3",
+   "region": [
+    71,
+    41,
+    74,
+    45
+   ]
+  },
+  "hurt": {
+   "file": "user_art/master/hw/patch/hurt.png",
+   "sha256": "c92b2a48cf589fcfd89669d881b71b6694ff0c55a8d25f2e655e795cfc5b31b6",
+   "region": [
+    12,
+    53,
+    16,
+    59
+   ]
+  },
+  "item": {
+   "file": "user_art/master/hw/patch/item.png",
+   "sha256": "be9d3376fcc15181dc68d8c57e728b0b4d1d93d39fc1b921eb5d931f0d2104cb",
+   "region": [
+    62,
+    47,
+    65,
+    51
+   ]
+  },
+  "offhand": {
+   "file": "user_art/master/hw/patch/offhand.png",
+   "sha256": "1c8055da28b269d6edc9a73853dfe624b29ebad819bacee13414b341183e5fce",
+   "region": [
+    63,
+    43,
+    66,
+    47
+   ]
+  },
+  "slash_follow": {
+   "file": "user_art/master/hw/patch/slash_follow.png",
+   "sha256": "526dd95d44271f5ad182eff4273f665e7b026eb7ddec68da248a5feefc995cd1",
+   "region": [
+    64,
+    55,
+    68,
+    59
+   ]
+  },
+  "slash_strike": {
+   "file": "user_art/master/hw/patch/slash_strike.png",
+   "sha256": "3cb1461509b14b14352106dabb8c9be54399994fc67a1349aa0a990f3112653b",
+   "region": [
+    14,
+    51,
+    16,
+    54
+   ]
+  },
+  "victory_b": {
+   "file": "user_art/master/hw/patch/victory_b.png",
+   "sha256": "cb76b569c72c9fefa5b2c4e6b08f99f6bf57b2a67916cb980a8df116a092d9ec",
+   "region": [
+    16,
+    25,
+    31,
+    30
+   ]
+  }
  }
 }

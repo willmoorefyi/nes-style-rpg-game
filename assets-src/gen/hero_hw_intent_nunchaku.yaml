@@ -1,0 +1,32 @@
+# Pass HW-F (the weapon families, design 2026-12-13 "oracle-families" sections 2.3 and 3): the intent table of hold
+# group `nunchaku`. An OVERLAY on the sword table (hero_hw_solve_groups.py says how the two merge).
+# STUB (package F0): the parameters of the design's section 3 and the rule rows its section 2.3 gives, written so
+# the table loads and validates. Nothing here is measured or solved: `stub: true` makes hero_hw_blade_hold.py refuse
+# the group. The package that owns it reviews the rules against its labelled keys, measures the limits on a
+# provisional solve, and then drops `stub`.
+# A nunchaku is drawn as named frames, never rotated (gripPlacement.ts `namedFrame`: rest, wind, whirl_a / whirl_b,
+# snap); there is no angle to solve: a row is the point, the layer and the mask. One handle is in the weapon fist
+# (each named frame's grip point is on the held handle; the fist covers at least 4 px of it); the free handle is
+# where the drawn frame puts it. The rules are hero_hw_gates_named.py (a stub too); the solver's inputs skip a named
+# weapon until package N lists its frames. The rules below only make every frame of the playback covered: a named
+# model has no window (G4 is "the named frame is namedFrame's").
+version: 1
+base: hero_hw_intent.yaml
+group: nunchaku
+families: [nunchaku]
+model: named
+stub: true
+
+playback:
+  attack_flail: [ready, flail_b1, flail_wind, flail_whirl, flail_b2, flail_snap, flail_b3]
+
+limits:
+  openers: [attack_flail, cast, kneel]
+  # G6 `visible_named`: at least `share` of the sprite's px show; at least `held` px of the held handle under the fist.
+  named: {share: 0.6, held: 4}
+
+rules:
+  - frames: [flail_b1, flail_wind, flail_whirl, flail_b2, flail_snap, flail_b3]
+    intent: the named frame of the hero frame (no angle)
+    prefer: 0
+    window: [0, 348.75]

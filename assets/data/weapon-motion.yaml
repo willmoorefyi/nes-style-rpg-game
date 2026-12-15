@@ -642,7 +642,14 @@ weaponHands:
         weaponHand: rear   # the user: the staff stays in the rear hand for the whole cast
         frames:
           cast_gather: {at: [44.5, 36], angle: 325}   # the READY body's rear fist raised at the chest, over the torso
-      kneel: {weaponHand: lead}
+      kneel:
+        weaponHand: lead
+        frames:
+          # HW-S WP8a: the front shin is whole since the native patch (gen/hero_hw_patch.yaml ninja kneel); before it
+          # a weapon behind the body showed through the slot the render had cut in the leg
+          kneel_in2: {z: front, why: "the lead fist rests on the front knee, drawn over the leg (behind, the weapon vanished behind the shin)"}
+          kneel: {z: front, why: "the lead fist rests on the front knee, drawn over the leg (behind, the weapon vanished behind the shin)"}
+          kneel_b: {z: front, why: "the lead fist rests on the front knee, drawn over the leg (behind, the weapon vanished behind the shin)"}
       walk:
         weaponHand: lead
         frames:
