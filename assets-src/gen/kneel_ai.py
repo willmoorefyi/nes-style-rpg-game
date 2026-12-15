@@ -12,7 +12,7 @@ background and wait with Monitor. Arm g files are named by try (raw_g_<try>.png,
   python3 -I assets-src/gen/kneel_ai.py review <id> | --probe [ids]          # out/kneel_ai/review/*.png
   python3 -I assets-src/gen/kneel_ai.py review --pilot [ids] --old-root DIR [--old-root-for id=DIR]   # KA-G1 sheet
   python3 -I assets-src/gen/kneel_ai.py approve <id> --arm A --seed N --try N  # approved/<id>/kneel.* (J0 PASS only)
-  python3 -I assets-src/gen/kneel_ai.py converted [--check-archive] | bodies [--write] | calibrate [--write]
+  python3 -I assets-src/gen/kneel_ai.py converted | bodies [--write] | calibrate [--write]
   python3 -I assets-src/gen/kneel_ai.py budget --check                         # KG1: closed Bedrock passes, pass KA-G
   python3 -I assets-src/gen/kneel_ai.py plan [--pilot]                         # the KA1-P probe / KA-G1 pilot commands
 
@@ -36,7 +36,6 @@ from PIL import Image  # noqa: E402
 from gen import kneel_ai_data as D  # noqa: E402
 
 ARMS = ("a", "b", "b2", "c", "d", "g")
-DERIVED_BASE = "24c4236"            # G14: the mainline commit the plan's derived kneels are counted at
 
 
 def _dir(sid: str) -> Path:
@@ -187,19 +186,8 @@ def converted() -> list[str]:
 
 
 def cmd_converted(a) -> int:
-    ids = converted()
-    if not a.check_archive:
-        print(" ".join(ids))
-        return 0
-    from gen import kneel_tools as KT
-    bad = []
-    for sid in ids:
-        rig = D.RIGS / f"{sid}.yaml" if (D.RIGS / f"{sid}.yaml").exists() else D.HEROES / f"{sid}.yaml"
-        old = KT.git_show(DERIVED_BASE, rig)
-        if old and "kneel" in (yaml.safe_load(old) or {}) and not (D.APPROVED / "_retired" / f"{sid}_kneel_v1").is_dir():
-            bad.append(sid)
-    print("OK" if not bad else f"missing _kneel_v1 archives: {' '.join(bad)}")
-    return 1 if bad else 0
+    print(" ".join(converted()))
+    return 0
 
 
 def cmd_plan(a) -> int:
@@ -239,8 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--pilot", action="store_true", help="the KA-G1 pilot sheet (kneel_ai_pilot.py)")
     r.add_argument("--old-root", help="a checkout the old derived kneels render from (e.g. a worktree at KA0)")
     r.add_argument("--old-root-for", action="append", default=[], metavar="ID=DIR")
-    c = sub.add_parser("converted")
-    c.add_argument("--check-archive", action="store_true")
+    sub.add_parser("converted")
     for name in ("bodies", "calibrate"):
         sub.add_parser(name).add_argument("--write", action="store_true")
     sub.add_parser("budget").add_argument("--check", action="store_true")

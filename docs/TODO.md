@@ -60,6 +60,11 @@ the game repo, the tools repo `~/personal/terminal-fantasy-tools` and the work f
   because it is the game's own gate).
 - **Needs a plan:** which module is on which side (many are imported by both), and how the tools repo imports the
   game's `gen` package (`TF_GAME_REPO`).
+- **Finished-pass tools that read git tags:** `monster_roster_report.py --calibrate` names `roster-r0`, and
+  `kneel_ai_pilot.py` names `archive/kneel-k3-0` (as does a comment in `kneel_ai_plan.py` beside its hard-coded
+  `/tmp/ka1/k3-0`, also the `--derived-root` example of `kneel_ai.py`), as revisions to pass by hand. All four tags are
+  local only (origin has none); `archive/kneel-k2-a` and `-k2-c` are named by no tool. The tools go to the tools
+  repo's `deprecated/` with this split, and the four tags are pushed or dropped then.
 
 ### T-4: cutover after `temp-closeout` merges into `mainline`
 
@@ -118,19 +123,11 @@ The 32 `assets-src/backgrounds/hd/*.png` are repaintings that follow the composi
 T-1 asks for a Mode 7 plan for a 192x192 world, although Mode 7 shipped and the world is 256x256. For the owner's
 review: mark T-1 done or rewrite what is still wanted. It was not rewritten here.
 
-### T-10: code that depends on a git hash
+### T-10: code that depends on a git hash ✅ done 2026-12-14
 
-The owner's principle (2026-12-13): code should not depend on a git hash (documents may cite one that is on
-`mainline`). The `hashes:` clean-up removed every hash label from code, tests and data; the functional uses are left
-for later, since removing them changes what the tool checks:
-
-- `assets-src/gen/kneel_ai.py:39` `DERIVED_BASE = "24c4236"`: `--check-archive` (line 198) reads each converted
-  rig at that commit (`kneel_tools.git_show`) to find the derived kneels that need a `_kneel_v1` archive.
-- The tags `roster-r0` (`monster_roster_report.py --calibrate`, `git show roster-r0:...`) and
-  `archive/kneel-k2-a`, `-k2-c`, `-k3-0` (`kneel_ai_plan.py` `K3`, `kneel_ai_pilot.py` `--old-root-for`): revisions
-  the tools are pointed at by hand.
-
-**Decide:** record what they read as tracked data (a fixture), or retire the checks.
+**Done:** `kneel_ai.py converted --check-archive` and its pinned commit are removed: the flag was an audit nothing ran,
+and it passed on its last run (33 converted sprites, 18 with a derived kneel at the old base, all 18 archived). The
+git tags the finished-pass tools read moved to T-3.
 
 ## Deferred, needs the user
 
