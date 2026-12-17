@@ -1168,6 +1168,30 @@ grip by nearest source px.
   - **Review format.** The standing rule in AGENTS.md "Sprite review files" and the SOP
     `docs/sop/hw-weapon-pose-review.sop.md`. [AGENTS.md; D-HW36]
 
+- **D-HW41 (2026-12-17, the full-rod marker).** The user's ChatGPT process (tools repo
+  `specs/chatgpt_hero_sprites.md`) draws each weapon-holding sheet twice in one chat: the drawing with the real weapon
+  (a reference, recorded with `--drawing`, never cut) and a *rod copy*, the weapon replaced by a straight flat green
+  #00FF00 rod about 3 art px thick along the weapon's whole length, its last 3 px cyan #00FFFF at the tip, the
+  fingers drawn over it. A render recorded with `hero_hw.py record ... --marker rod` is read by
+  `gen/hero_grip_rod.py` instead of `hero_grip.py` (the half-rod marker of 2.4 stays for every earlier render):
+  - only the rod pieces touching the key's own figure are read (a full rod reaches into the next key's box, so the box
+    no longer bounds it); a piece off the rod's line under 12 native px^2 is a glint, a bigger one a second rod
+    (refused);
+  - a fist is a gap of 3-12 native px along the rod (measured 5-11 on the knight's, warrior's and mages' rod copies);
+    a longer gap is the rod passing behind the figure (logged); for a one-hand key the fist-sized gap nearest the
+    butt is taken; a two-hand key's single gap up to 32 px holds both fists (D-HW7); a rod ending in the hand takes
+    its fist half a fist past that end;
+  - the tip is the cyan end farther from the fists (cyan at both ends, a known ChatGPT slip, is logged); no cyan
+    takes the longer side; the rod over the body is read, not refused (a weapon held in front);
+  - the erase fills each rod px with figure on both sides of its shortest crossing (at most 6 native px) from those
+    sides, so the torso behind a rod held in front is whole; the rest becomes background;
+  - the hand fit keeps the rod's angle (the drawn weapon's line) and only slides the grip up to 4 native px along the
+    rod to the fist it finds; a rod more than 45 deg off the hand solver's angle is logged for review. D-HW9's brief
+    fallback is not applied to rod grips.
+  Checked on the knight's ChatGPT slash, heavy and thrust rod copies through `cut` (grips on the fists, no rod colour
+  left) and the reader alone on every Gemini rod copy of the warrior, knight, black mage and black wizard. Selftest
+  `python3 -I assets-src/gen/hero_grip_rod.py`; test `tests/data/hwGripRod.test.ts`.
+
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:
 1. **Import gates** (`hero_hw.py approve`): the cut checks, then the weapon lint's errors (W1 grip on the fist, W3 on

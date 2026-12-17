@@ -21,10 +21,13 @@ and clause:
   haft (hero_hw_gates_haft)
     G2 lower         the weapon gripped at the head (the retired carry's frames, 0.8 from the foot)
     G2 second        the second fist 6 px off the haft
+    G2 hand          F3: the other fist of a one-hand frame under the head (a hand at the head)
     G4 fists         the haft 45 degrees off the line through the two fists
     G4 strike        the head above hand height at the impact
     G6 head          the hammer head hidden
     G15 gap          the walk not started past the outer fist (the frame read as one-handed)
+  butt               F3: a second fist behind the grip is on the butt (G2 `second` and G4 `fists` pass, the line read
+                     the other way round); past the butt's end by over `butt` px, or with no `butt` limit, it fails
   G8 two_hand        a solver-written `two_hand` row passes on a two-fist frame and fails off one
   G8 empty           an over cell another table of the sheet cut for the frame is no fault of a `back` row
   G9 layer           (F4, R24) a `front` row of a `frontHold` group: a fist free of the torso passes, one behind fails
@@ -38,6 +41,7 @@ import numpy as np
 
 from gen import hero_hw_gates_blade as GB
 from gen import hero_hw_gates_ext as GX
+from gen import hero_hw_gates_haft as GH
 from gen import hero_hw_gates_table as GT
 from gen import hero_hw_mid as HM
 from gen import hero_hw_solve_class as SC
@@ -128,6 +132,10 @@ def _second(c, intent):
     c["data"]["frames"]["heavy_raise"]["other"]["fist"] = [64.5, 10.0]
 
 
+def _hand(c, intent):
+    c["data"]["frames"]["victory"]["other"] = {"vis": "full", "fist": [60.5, 16.5], "box": [58, 14, 62, 18]}     # 6 px from the far end
+
+
 def _fists(c, intent):
     _move(c, "heavy_raise", a=6)                                    # 67.5 in the window; the fists' line is 113.2
 
@@ -147,7 +155,7 @@ def _one_hand(c, intent):
 POLE = [("G3", "cross", _cross), ("G4", "plant", _plant_row), ("G5", "open", _open), ("G6", "side", _side),
         ("G6", "pole", _share), ("G6", "head", _pole_head), ("G6", "handle", _handle), ("G7", "plant", _min_head),
         ("G15", "gap (head)", _gap)]
-HAFT = [("G2", "lower", _lower), ("G2", "second", _second), ("G4", "fists", _fists), ("G4", "strike", _strike),
+HAFT = [("G2", "lower", _lower), ("G2", "second", _second), ("G2", "hand", _hand), ("G4", "fists", _fists), ("G4", "strike", _strike),
         ("G6", "head", _haft_head), ("G15", "gap", _one_hand)]
 
 
@@ -163,6 +171,21 @@ def _seeded(name: str, intent: dict, make, seeds: list) -> list[str]:
         got = [x["clause"] for x in GT.judge(mine, c)[gate]["fails"]]
         if clause not in got:
             out.append(f"{name}: the seeded {gate} `{clause}` was not caught (that gate found {got})")
+    return out
+
+
+def _butt(intent: dict) -> list[str]:
+    """The strike's fist at (12.5, 46.5), the haft level (0): the 38 px rod has 8 px of butt behind the grip."""
+    lim, head, rod = intent["limits"]["twoFist"], intent["limits"]["head"], SGS.haft()
+    fr = lambda dx: SGS.second_fist(SS.frame("heavy_strike", "attack_heavy", (12.5, 46.5), 0, 0.0), (12.5 + dx, 46.5))     # noqa: E731
+    faults = lambda dx, lm=lim: ([x["clause"] for x in GH.second_fist(lm, head, fr(dx), 12.5, 46.5, 0, rod)]     # noqa: E731
+                                 + [x["clause"] for x in GH.line(lm, fr(dx), 0)])
+    out = [] if not faults(6) else [f"butt: a second fist 6 px behind the grip, on the butt, was refused: {faults(6)}"]
+    if faults(14) != ["second"]:
+        out.append(f"butt: a second fist 14 px behind the grip (the butt ends at 8, `butt` {lim['butt']}) must fail G2 second: {faults(14)}")
+    strict = {k: v for k, v in lim.items() if k != "butt"}
+    if faults(6, strict) != ["second", "fists"]:
+        out.append(f"butt: with no `butt` limit a fist behind the grip fails G2 second and G4 fists: {faults(6, strict)}")
     return out
 
 
@@ -228,5 +251,5 @@ def _group(intent: dict) -> list[str]:
 def run() -> list[str]:
     staff_intent, haft_intent = SG.load("staff"), SG.load("haft")
     return (_seeded("pole", staff_intent, staff, POLE) + _seeded("haft", haft_intent, haft, HAFT)
-            + _two_hand(haft_intent) + _plant_free(staff_intent) + _empty(staff_intent) + _front(staff_intent)
+            + _butt(haft_intent) + _two_hand(haft_intent) + _plant_free(staff_intent) + _empty(staff_intent) + _front(staff_intent)
             + _group(staff_intent))

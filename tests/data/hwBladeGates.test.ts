@@ -68,4 +68,11 @@ describe('pass HW-S WP4: the sword hold gates', () => {
     expect(cases.length).toBeGreaterThan(0);
     expectRuntimeCases(cases);
   }, 300_000);
+
+  it('HW-F: every hold group with committed tables has its gates run (staff: hwHoldGroupGates, haft: hwBladeGatesHaft)', () => {
+    const runners: Record<string, string> = { staff: 'tests/data/hwHoldGroupGates.test.ts', haft: 'tests/data/hwBladeGatesHaft.test.ts' };
+    const groups = readdirSync(TABLES, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+    expect(groups).toEqual(Object.keys(runners).sort());
+    for (const f of Object.values(runners)) expect(existsSync(f), f).toBe(true);
+  });
 });

@@ -62,6 +62,10 @@ def _points(intent: dict, fr: dict, today: dict | None, offsets: list[tuple[floa
     # a shifted point is put on the half-px grid the fist centres are on
     raw += [(fist[0], fist[1])] + [(math.floor(2 * (fist[0] + dx) + 0.5) / 2, math.floor(2 * (fist[1] + dy) + 0.5) / 2)
                                    for dx, dy in offsets] if fist else []
+    # F3 (a group's `limits.fist.lift`; the sword table has none): a frame that rests the weapon's far end on the
+    # ground (`tip`) may also grip up to `lift` px above the fist centre, in half px, so one row can rest a short
+    # shape's head without sinking the longest shape's (a haft row serves hammers of 45 px and a great axe of 62)
+    raw += [(fist[0], fist[1] - d / 2) for d in range(1, int(2 * intent["limits"]["fist"].get("lift", 0)) + 1)] if fist and fr.get("tip") else []
     out: list[tuple[float, float]] = []
     for x, y in raw:
         pt = (round(float(x), 2), round(float(y), 2))
@@ -74,7 +78,8 @@ def _candidates(intent: dict, ctx: dict, fr: dict, rule: dict, today: dict | Non
                 pts: list[tuple[float, float]], angles=range(SV.ANGLES)) -> list[dict]:
     """Every (point, angle) of `pts` x `angles` that meets the frame's own limits, each with its static cost."""
     k = intent["cost"]
-    pref = SI.prefer_of(rule, today["a"] * SV.STEP if today else None, tip, {}, ST.fists_line(fr))    # None: relative (a term)
+    pref = SI.prefer_of(rule, today["a"] * SV.STEP if today else None, tip, {},        # None: relative (a term)
+                        ST.fists_axis(fr, lambda a: SI.static_ok(rule, a)))
     kind = {"plant": True} if fr.get("plant") else {}      # HW-F: a planted candidate (the row says `plant`)
     out = []
     for x, y in pts:

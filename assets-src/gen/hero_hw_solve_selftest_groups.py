@@ -14,6 +14,11 @@ Run by `hero_hw_blade_hold.py selftest` (tests/data/hwBladeSolve.test.ts). The h
             90 degrees away only through `plantFree`
   fists     a two-fist heavy key takes the line through its fists as its preferred angle, and its row says
             `two_hand` when an `over_extra` rect lies on the second fist
+  f3        the haft group turned on: `fists_axis` reads the fists' line the way round a rule's window allows (a
+            second fist on the butt); `two_fist` is off where both hands share one box (R10) and on a frame
+            `twoFist.oneHand` names for the class; a `tip` frame also tries grip points up to `limits.fist.lift` px
+            above the fist centre, any other frame none; the gather of the cast in the resting hand may be level
+            (the haft's own `cast_gather` rule), the rest of the cast and the sword's gather may not
   header    a group's table text carries its header keys and orders `<frame>@<animation>` after its frame
 """
 from __future__ import annotations
@@ -184,6 +189,31 @@ def _fists(intent: dict) -> list[str]:
     return f
 
 
+def _f3(intent: dict) -> list[str]:
+    f = []
+    fr = second_fist(SS.frame("heavy_strike", "attack_heavy", (12.5, 46.5), 0, 0.0), (18.5, 46.5))     # 6 px behind: the butt
+    front = lambda a: SI.static_ok({"window": [315, 33.75]}, a)     # noqa: E731
+    if (ST.fists_line(fr), ST.fists_axis(fr, front), ST.fists_axis(fr), ST.fists_axis(fr, lambda a: False)) != (180.0, 0.0, 180.0, None):
+        f.append("f3: fists_axis must give the line the way round the window allows (0 for a fist on the butt), else None")
+    hr = {"rec": fr["rec"], "other": fr["other"], "hidden": False, "extra": []}
+    one = {**intent, "twoFist": {**intent["twoFist"], "oneHand": {"knight": ["heavy_strike"]}}}
+    if ST.two_fist(one, "heavy_strike", hr, "warrior") != {"two_fist": True} or ST.two_fist(one, "heavy_strike", hr, "knight") \
+            or ST.two_fist(intent, "heavy_strike", {**hr, "other": {**hr["other"], "fist": fr["rec"]["fist"]}}):
+        f.append("f3: two_fist is off for a class's `oneHand` frame and where both hands share one box")
+    tip = {**SS.frame("kneel", "kneel", (20.5, 50.5), 30), "tip": True}
+    lift = intent["limits"]["fist"]["lift"]
+    up = sorted(50.5 - y for x, y in SC._points(intent, tip, None, []) if x == 20.5 and y < 50.5)
+    if up != [d / 2 for d in range(1, int(2 * lift) + 1)] or len(SC._points(intent, {**tip, "tip": False}, None, [])) != 1:
+        f.append(f"f3: a tip frame tries every half px up to `lift` ({lift}) above the fist centre, another frame none: {up}")
+    # F3 resume: the haft's own `cast_gather` rule (the resting hand; the ninja's fist at the chest): level is inside
+    # its window, head-up is not; `cast_rise` and the sword table's gather keep the sword's window (the seeded failure)
+    g, r, s = (SI.rule_for(t, "ninja", n, False, False) for t, n in ((intent, "cast_gather"), (intent, "cast_rise"), (SI.load(), "cast_gather")))
+    if [SI.static_ok(x, 0.0) for x in (g, r, s)] != [True, False, False] or SI.static_ok(g, 22.5) \
+            or "window" in SI.rule_for(intent, "ninja", "cast_gather", True, False):
+        f.append("f3: the haft's cast_gather in the resting hand allows level, not head-up; cast_rise and the sword's refuse level")
+    return f
+
+
 def _header(intent: dict) -> list[str]:
     rows = {"ready": {"a": 8}, "ready@walk": {"a": 7}, "walk_a": {"a": 7}}
     text = SR.table_text("warrior", intent["families"], rows, ["walk_a", "ready"], {"group": "staff", "mid": 0.5, "minHead": 6})
@@ -197,4 +227,4 @@ def _header(intent: dict) -> list[str]:
 def run() -> list[str]:
     fails = _overlay() + _files() + _keys()
     staff, hafts = SG.load("staff"), SG.load("haft")
-    return fails + _plant(staff) + _fists(hafts) + _header(staff)
+    return fails + _plant(staff) + _fists(hafts) + _f3(hafts) + _header(staff)

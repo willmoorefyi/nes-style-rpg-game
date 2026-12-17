@@ -200,7 +200,7 @@ class Inputs:
                 # R13: the fist rests on the ground: its box's bottom row within limits.planted of the ground line
                 "planted": box is not None and box[3] >= ctx["foot"] + 1 - intent["limits"]["planted"]["within"],
                 "r5": self.r5(cls, name) is not None,      # the layer is ruling R5's, not the one drawn today
-                "todays": todays, **ST.two_fist(intent, name, hr),     # HW-F: a second fist on the haft
+                "todays": todays, **ST.two_fist(intent, name, hr, cls),     # HW-F: a second fist on the haft
                 # a skipped frame: today's placement (the reference shape's), left alone as a lock row is
                 "lock": {**todays[0], "skip": skip} if skip else
                         (locks or {}).get(name) if ((locks or {}).get(name) or {}).get("lock") else None}

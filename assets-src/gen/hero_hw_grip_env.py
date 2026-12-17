@@ -17,8 +17,10 @@ from gen import hero_hw_grip_scope as GSC
 from gen import hero_hw_poses as HP
 from gen import hero_hw_review as HR
 from gen import hero_weapon_visible as WV
+from gen.wip import wip_dir
 
-LABELS = Path.home() / "temp" / "ff-game" / "hw" / "hw-weapons-v3" / "hands"
+# The v3 hand sheets are scratch (the work folder, gen/wip.py), not tracked: only `propose` reads them, never a check.
+LABELS = wip_dir("hw", "hw-weapons-v3", "hands")
 
 
 class Env:

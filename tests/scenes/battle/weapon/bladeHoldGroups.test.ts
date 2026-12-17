@@ -172,7 +172,8 @@ describe('HW-F hold groups: the weapon view', () => {
     const v = view(hero, hammer);
     const frames = META.weapons[hammer.id].frames;
     const row = HOLD.groups![0].frames.ready;
-    expect(carryGripFor(m.carryGrip, 'warrior', 'ready', 'hammer', 'idle')).not.toBeNull();   // the data still carries it
+    // the carry's data (D-HW39; its `families` is empty since HW-F F3 retired it) would carry this frame: the row wins
+    expect(carryGripFor({ ...m.carryGrip!, families: ['hammer'] }, 'warrior', 'ready', 'hammer', 'idle')).not.toBeNull();
     for (const anim of [undefined, 'idle', 'walk']) {
       v.show('ready', false, anim);
       expect(v.box, anim).toEqual(placeWeapon(holdGrip(row), frames, 2)!.box);

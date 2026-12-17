@@ -126,6 +126,7 @@ def prefer_of(rule: dict, today: float | None, tip: float | None, angles: dict[s
     if p == "keep":             # today's angle is the intent while it is inside the window, else the stated angle
         return today if today is not None and static_ok(rule, today) else float(rule["else"])
     if p == "fists":            # the two fists' line while it is inside the window, else the stated angle
+        # (F3: `line` is hero_hw_solve_today.fists_axis's: the caller already took the direction the window allows)
         return line if line is not None and static_ok(rule, line) else float(rule["else"])
     if p == "tip":
         return tip

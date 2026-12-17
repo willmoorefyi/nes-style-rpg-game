@@ -14,8 +14,18 @@ toward the head (the carry grip of D-HW39, the hand under the head, is retired f
              recorded fist is within `limits.twoFist.apart` px of the weapon fist) the haft runs through both fists:
              the second fist's centre is at most `offAxis` px off the weapon's axis and lies between `out` px from the
              grip and the start of the head
+             F3 (the group turned on, measured on the labelled heavy keys): or BEHIND the grip, on the butt: between
+             `out` px and the butt's length plus `butt` px behind the grip point (the butt's end under that fist).
+             The record's weapon fist of a heavy key is the fist today's grip sits in, the one NEARER the head (the
+             upper fist of the raise, the forward fist of the strike); the other hand closes on the butt behind it,
+             which is also what keeps the whole haft between the forward hand and the head in view
+  G2 hand    F3 (viewed: the ninja's `cast_gather`, the hammer in the fist at the chest and its head lying on the
+             other fist at the hip, read as a hand closed on the head): off a two-fist frame the OTHER recorded fist,
+             when it shows, is not at the head: its centre is over `limits.head.clear` px off the weapon's axis, or
+             outside the head's stretch of it (the far `len` px, grown `clear` / 2 at each end)
   G3 wrist   hero_hw_gates_rules.wrist with the group's `limits.wrist` (112.5, no strike cap: no "continues the arm")
-  G4 fists   on a two-fist frame the two fists' line gives the angle within `limits.twoFist.line` degrees
+  G4 fists   on a two-fist frame the two fists' line gives the angle within `limits.twoFist.line` degrees (F3: the
+             line either way round: a second fist on the butt lies opposite the head)
   G4 strike  on `limits.head.strike.frames` (the impact) the head is on the enemy's side of the hands: its far end
              at least `reach` of the haft (the px ahead of the grip) screen-left of the weapon fist, screen-left of
              the second fist, and not above hand height (the higher fist's centre less `above` px)
@@ -80,17 +90,35 @@ def second_fist(lim: dict, head: dict, fr: dict, x: float, y: float, a: int, sha
         return
     ux, uy = _axis(a)
     along, off = (o[0] - x) * ux + (o[1] - y) * uy, abs((o[1] - y) * ux - (o[0] - x) * uy)
-    far = shape["frames"][0][4] - head["len"]           # where the head starts, px ahead of the grip
+    f0 = shape["frames"][0]
+    far = f0[4] - head["len"]                           # where the head starts, px ahead of the grip
+    back = f0[2] - f0[4] + lim.get("butt", 0)           # F3: how far behind the grip a fist is still on the butt
     if off > lim["offAxis"] + SV.EPS:
         yield fault("G2", "second", round(off, 1), lim["offAxis"], f"the second fist is {off:.1f} px off the haft's axis")
-    elif not lim["out"] - SV.EPS <= along <= far + SV.EPS:
+    elif not (lim["out"] - SV.EPS <= along <= far + SV.EPS or ("butt" in lim and lim["out"] - SV.EPS <= -along <= back + SV.EPS)):
         yield fault("G2", "second", round(along, 1), [lim["out"], far],
-                    f"the second fist is {along:.1f} px along the haft from the grip (between {lim['out']:g} and the head at {far:g})")
+                    f"the second fist is {along:.1f} px along the haft from the grip (between {lim['out']:g} and the head at {far:g}"
+                    + (f", or {lim['out']:g} to {back:g} behind it on the butt)" if "butt" in lim else ")"))
+
+
+def hand_at_head(lim: dict, fr: dict, x: float, y: float, a: int, shape: dict) -> Iterator[dict]:
+    """G2 `hand`: the other fist is not at the head (the module docstring)."""
+    o = fr.get("other") or {}
+    if "clear" not in lim or second(fr) or not o.get("fist") or o.get("vis") == "hidden":
+        return
+    ux, uy = _axis(a)
+    along, off = (o["fist"][0] - x) * ux + (o["fist"][1] - y) * uy, abs((o["fist"][1] - y) * ux - (o["fist"][0] - x) * uy)
+    haft = shape["frames"][0][4]
+    if off <= lim["clear"] + SV.EPS and haft - lim["len"] - lim["clear"] / 2 - SV.EPS <= along <= haft + lim["clear"] / 2 + SV.EPS:
+        yield fault("G2", "hand", round(off, 1), lim["clear"], f"{shape['id']}: the head lies on the other fist ({off:.1f} px "
+                    f"off the axis, {haft - along:.1f} px from the far end): a hand at the head", shape["id"])
 
 
 def line(lim: dict, fr: dict, a: int) -> Iterator[dict]:
     """G4 `fists`: the two fists' line gives the angle."""
     want = ST.fists_line(fr)                            # the line from the weapon fist to the second fist
+    if want is not None and "butt" in lim and SV.dist(a * SV.STEP, want) > 90.0:
+        want = (want + 180.0) % 360.0                   # F3: the second fist is behind the grip, on the butt
     if want is not None and SV.dist(a * SV.STEP, want) > lim["line"] + SV.EPS:
         off = SV.dist(a * SV.STEP, want)
         yield fault("G4", "fists", off, lim["line"], f"the haft ({a * SV.STEP:g}) is {off:.1f} degrees off the line "
@@ -144,6 +172,7 @@ def shape_faults(ctx: dict, fr: dict, x: float, y: float, a: int, shapes: list) 
         yield from GR.ground(ctx, fr, y, a, shapes)
     for s in shapes:
         yield from lower(lim["head"], s)
+        yield from hand_at_head(lim["head"], fr, x, y, a, s)
         top = GR.plant_top(ctx, s, x, y, a) if fr.get("plant") else None
         if fr.get("plant") and top is None:
             yield fault("G7", "plant", None, "a foot on the ground line", f"{s['id']} cannot stand on the ground "

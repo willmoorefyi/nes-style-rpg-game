@@ -180,7 +180,8 @@ function validateMidGrip(m: unknown, planted: ReadonlySet<string>, anims: Readon
   }
 }
 
-/** `carryGrip` (D-HW39): known families (none of the midGrip's: one slide per weapon), animations of weaponHands, a
+/** `carryGrip` (D-HW39): known families (none of the midGrip's: one slide per weapon; HW-F, ruling R23: the list may
+ *  be empty, the carry is retired and a hammer is held by its `haft` hold row), animations of weaponHands, a
  *  fraction in [0.7, 0.9] (the hand just below the head), per class `angles` keyed by a frame of those animations or
  *  `<frame>@<animation>`, on the 32-angle grid. */
 function validateCarryGrip(c: unknown, anims: Readonly<Record<string, string[]>>, mid: unknown): void {
@@ -188,7 +189,7 @@ function validateCarryGrip(c: unknown, anims: Readonly<Record<string, string[]>>
   const cc = c as Record<string, unknown>;
   for (const k of Object.keys(cc)) need(['families', 'animations', 'fraction', 'classes'].includes(k), `carryGrip.${k}: unknown key`);
   const midFams = isObj(mid) && Array.isArray(mid.families) ? mid.families : [];
-  need(Array.isArray(cc.families) && cc.families.length > 0 && cc.families.every((f) => isFamily(f) && !midFams.includes(f)),
+  need(Array.isArray(cc.families) && cc.families.every((f) => isFamily(f) && !midFams.includes(f)),
     'carryGrip.families: expected known families not held at the midpoint (midGrip)');
   need(Array.isArray(cc.animations) && cc.animations.length > 0 && cc.animations.every((a) => typeof a === 'string' && !!anims[a]),
     'carryGrip.animations: expected animations of weaponHands.animations');

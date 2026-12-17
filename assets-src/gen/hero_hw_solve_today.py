@@ -11,11 +11,18 @@ the sword pass read (no `mid`, no `plant`, no extra context).
                                   hold plants today (D-HW34: a staff on idle and kneel; D-HW36: the knight's kneeling
                                   haft) is {x, y: the point its axis passes through, a, z, plant: True}
   group_ctx(intent)               the keys a group adds to the solver's context: model, plant, twoFist
-  two_fist(intent, name, hr)      {two_fist: True} for a frame of the group's `twoFist.frames` whose other recorded
+  two_fist(intent, name, hr, cls) {two_fist: True} for a frame of the group's `twoFist.frames` whose other recorded
                                   fist is within `limits.twoFist.apart` px of the weapon fist (the haft runs through
                                   both), with `two_hand` when an `over_extra` rect lies on that fist (ruling R17: the
-                                  second fist is drawn over the weapon and the row says `two_hand`)
+                                  second fist is drawn over the weapon and the row says `two_hand`). F3 (the haft
+                                  group turned on): not where both hands share one box (ruling R10: one fist to the
+                                  haft, no second point for it to run through) and not on a frame the group's
+                                  `twoFist.oneHand` names for class `cls` (held in the weapon fist alone, by eye)
   fists_line(fr)                  the hold angle of the line from the weapon fist to the second fist, or None
+  fists_axis(fr, ok)              F3: the hold angle the two fists give: `fists_line`, or its reverse when the second
+                                  fist is BEHIND the grip, on the butt (the heavy keys: the record's weapon fist is the
+                                  one nearer the head). `ok(angle)` says which of the two a rule's window allows (the
+                                  line itself first); None when neither, or with no second fist
 """
 from __future__ import annotations
 
@@ -54,12 +61,14 @@ def group_ctx(intent: dict) -> dict:
     return {"model": intent["model"], "plant": intent.get("plant") or {}, "twoFist": intent.get("twoFist") or {}}
 
 
-def two_fist(intent: dict, name: str, hr: dict) -> dict:
+def two_fist(intent: dict, name: str, hr: dict, cls: str | None = None) -> dict:
     spec = intent.get("twoFist") or {}
     a, b = hr["rec"].get("fist"), hr["other"].get("fist")
     if name not in spec.get("frames", []) or not a or not b or hr["hidden"] or hr["other"].get("vis") == "hidden":
         return {}
     if math.dist(a, b) > intent["limits"]["twoFist"]["apart"]:
+        return {}
+    if math.dist(a, b) < 1e-6 or name in (spec.get("oneHand") or {}).get(cls, []):      # F3: R10's one box; by eye
         return {}
     box = hr["other"].get("box")
     on = box and any(r["rect"][0] >= box[0] - 1 and r["rect"][1] >= box[1] - 1 and r["rect"][2] <= box[2] + 1
@@ -72,3 +81,10 @@ def fists_line(fr: dict) -> float | None:
         return None
     a, b = fr["rec"]["fist"], fr["other"]["fist"]
     return math.degrees(math.atan2(-(b[1] - a[1]), -(b[0] - a[0]))) % 360.0 if math.dist(a, b) > 1e-6 else None
+
+
+def fists_axis(fr: dict, ok=lambda angle: True) -> float | None:
+    line = fists_line(fr)
+    if line is None:
+        return None
+    return next((a for a in (line, (line + 180.0) % 360.0) if ok(a)), None)
