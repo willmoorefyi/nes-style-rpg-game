@@ -5,14 +5,17 @@
  */
 import type { ItemData } from '../../../types/index.js';
 import type { ProfileMotion, WeaponMotionData } from '../../../types/weapons.js';
-import { profileFor } from '../../../data/heroProfiles.js';
+import { profileFor, sheetProfiles } from '../../../data/heroProfiles.js';
 
 export type HitEffect = ProfileMotion['effect'];
 
-/** The effect of `classId` attacking with `weapon` (bare hands: the unarmed profile's); `slash` without data. */
-export function effectFor(motion: WeaponMotionData | null, classId: string, weapon: Pick<ItemData, 'family'> | null): HitEffect {
+/** The effect of `classId` attacking with `weapon` (bare hands: the unarmed profile's); `slash` without data.
+ *  D-HW43: `poses` (the hero's sheet frames) picks the step of the family's list the sheet plays (a staff on the heavy
+ *  keys: `impact`); without them the list's last, guaranteed step (the staff: `blunt`). */
+export function effectFor(motion: WeaponMotionData | null, classId: string, weapon: Pick<ItemData, 'family'> | null,
+  poses?: readonly string[]): HitEffect {
   if (!motion) return 'slash';
-  const p = profileFor(motion, classId, weapon?.family ?? null);
+  const p = profileFor(motion, classId, weapon?.family ?? null, poses && sheetProfiles(poses));
   return motion.profiles[p]?.effect ?? 'slash';
 }
 

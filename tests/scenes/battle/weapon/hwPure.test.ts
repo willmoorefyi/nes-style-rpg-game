@@ -64,9 +64,11 @@ describe('weaponProfiles and profileEffects', () => {
     expect(heroWeapon(item('long_sword'), { override: null, forced: item('staff') })).toBeNull();
     expect(heroWeapon(item('iron_armor'))).toBeNull();
   });
-  it('resolves the keys from the family and the sheet (staff -> bludgeon -> slash keys; unarmed -> punch)', () => {
+  it('resolves the keys from the family and the sheet (D-HW43: staff -> heavy keys, without them bludgeon -> slash keys; unarmed -> punch)', () => {
     const m = motion();
-    expect(heroKeys(m, 'warrior', item('staff'), HW_POSES)).toMatchObject({ keys: 'slash', profile: 'bludgeon' });
+    expect(heroKeys(m, 'warrior', item('staff'), HW_POSES)).toEqual({ keys: 'heavy', profile: 'heavy', fellBack: false });
+    expect(heroKeys(m, 'warrior', item('staff'), HW_POSES.filter((p) => !p.startsWith('heavy_'))))
+      .toEqual({ keys: 'slash', profile: 'bludgeon', fellBack: false });
     expect(heroKeys(m, 'warrior', item('small_knife'), HW_POSES).keys).toBe('thrust');
     expect(heroKeys(m, 'warrior', null, HW_POSES).keys).toBe('punch');
     expect(heroKeys(m, 'warrior', item('wooden_nunchaku'), HW_POSES)).toMatchObject({ keys: 'punch', fellBack: true });
@@ -78,6 +80,10 @@ describe('weaponProfiles and profileEffects', () => {
     expect(effectFor(m, 'warrior', item('giant_sword'))).toBe('impact');
     expect(effectFor(m, 'warrior', item('rapier'))).toBe('stab');
     expect(effectFor(m, 'warrior', null)).toBe('punch');
+    // D-HW43: a staff's hit follows the step its sheet plays (heavy keys: impact); with no sheet, the guaranteed one
+    expect(effectFor(m, 'warrior', item('staff'), HW_POSES)).toBe('impact');
+    expect(effectFor(m, 'warrior', item('staff'), ['slash_wind', 'slash_strike', 'slash_follow'])).toBe('blunt');
+    expect(effectFor(m, 'warrior', item('staff'))).toBe('blunt');
     expect(effectFor(null, 'warrior', null)).toBe('slash');
     expect(effectTint({ element: 'fire' })).not.toBe(0xffffff);
     expect(effectTint(null)).toBe(0xffffff);
@@ -88,7 +94,10 @@ describe('heroMotionPreview playlists', () => {
   const weapons = items.filter((i) => i.type === 'weapon');
   it('profiles: one weapon per motion the warrior reaches, bare hands last', () => {
     const list = playlist('profiles', { id: 'warrior' }, weapons, motion(), HW_POSES);
-    expect(list.map((p) => p.profile).sort()).toEqual(['bludgeon', 'heavy', 'punch', 'slash', 'thrust']);
+    expect(list.map((p) => p.profile).sort()).toEqual(['heavy', 'punch', 'slash', 'thrust']);   // D-HW43: the staff plays heavy
+    const noHeavy = playlist('profiles', { id: 'warrior' }, weapons, motion(), HW_POSES.filter((p) => !p.startsWith('heavy_')));
+    expect(noHeavy.map((p) => p.profile).sort()).toEqual(['bludgeon', 'punch', 'slash', 'thrust']);
+    expect(noHeavy.find((p) => p.profile === 'bludgeon')?.weapon?.family).toBe('staff');
     expect(list[list.length - 1].weapon).toBeNull();
   });
   it('weapons: every weapon the class equips that its sheet can draw, then bare hands', () => {

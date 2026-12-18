@@ -1,13 +1,13 @@
 /**
  * Pass HW P1 previews (docs/HERO_WEAPON_PLAN.md 3, the user's review): a debug scenario's `heroAnim` makes every hero
  * with a redrawn sheet loop in place: `profiles` plays each motion its class reaches once (slash, heavy, thrust,
- * bludgeon with a staff, punch bare-handed), `weapons` every FF1 weapon it can equip, then bare hands. The battle
+ * a staff's heavy or bludgeon, punch bare-handed), `weapons` every FF1 weapon it can equip, then bare hands. The battle
  * itself runs on; only the shown frame and the held weapon are overridden.
  */
 import type { CharacterClassData, ItemData } from '../../../types/index.js';
 import type { MotionProfile, WeaponMotionData } from '../../../types/weapons.js';
 import { ItemRegistry } from '../../../data/ItemRegistry.js';
-import { drawnOf, profileFor, sheetProfiles } from '../../../data/heroProfiles.js';
+import { drawnOf, resolveProfile, sheetProfiles } from '../../../data/heroProfiles.js';
 import { weaponArt } from '../../../rendering/WeaponArt.js';
 import { profileSequence, sequenceLength, type SequenceStep } from './profileChoreography.js';
 import type { PartySpriteView } from '../partySpriteView.js';
@@ -30,10 +30,10 @@ export function playlist(m: HeroAnimMode, cls: Pick<CharacterClassData, 'id' | '
   const out: PlayItem[] = [];
   const seen = new Set<MotionProfile>();
   for (const w of [...usable, null]) {
-    const profile = profileFor(motion, cls.id, w?.family ?? null);
+    // D-HW43: the step of the family's list the sheet carries (a staff: heavy, else bludgeon); none: not shown
+    const { keys, profile, fellBack } = resolveProfile(motion, cls.id, w?.family ?? null, has);
+    if (fellBack || keys === 'attack' || profile === 'attack') continue;
     if (m === 'profiles' && seen.has(profile)) continue;
-    const keys = drawnOf(profile);
-    if (!has.has(keys)) continue;
     seen.add(profile);
     out.push({ weapon: w, profile, seq: profileSequence(keys, motion.profiles[profile]) });
   }

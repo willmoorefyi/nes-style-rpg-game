@@ -1349,6 +1349,41 @@ grip by nearest source px.
     93e7202f.
 
 
+- **D-HW43 (2026-12-18): ordered attack lists per weapon family.** The user: "each weapon class has an ordered list
+  of attack animations to use, and that is matched to the character's animation sets. If a character has a 'heavy'
+  attack for staffs, that is preferred and used. If they don't, it falls back to 'slash'. This works because every
+  class will need a 'slash' animation (all classes can use the masamune)", and "a rod would be swung like a
+  two-handed weapon"; later remix classes use it too ("a barbarian can equip a bow but uses it to smash like an axe").
+  - **Data.** `weapon-motion.yaml` `families.<family>` and `classes.<id>.override.<family>` take one profile (as
+    before) or an ordered list, most wanted first (`ProfileList`, `src/types/weapons.ts`). `staff: [heavy, bludgeon]`;
+    every other family keeps its single profile. The validator refuses an empty list, an unknown profile and a
+    profile named twice.
+  - **Resolution** (`profileChain`, `resolveProfile`, `src/data/heroProfiles.ts`). The chain is the class's override
+    for the family, else the family's list, then the global `fallback`. The first step whose drawn keys the sheet
+    carries (`sheetProfiles`) plays, with that step's own profile (timing, advance, effect). `fellBack` is true only
+    when the result came from the global `fallback`: a later step of the family's own list is not a fallback.
+    `profileFor(motion, class, family, sheetHas?)` gives the step a sheet plays and, with no sheet, the list's last
+    step; `effectFor` takes the hero's poses the same way (a staff on the heavy keys hits with `impact`, on the slash
+    keys with `blunt`).
+  - **Matrix.** `drawn` (the keys a class's sheet MUST carry) holds only the last step of each list, the guaranteed
+    one, plus bare hands; the earlier steps' keys are `optional`. So the black mage, the black wizard, the monk and
+    the master need no heavy keys, and a class with a hammer, an axe or a great sword still does. The pinned
+    `drawn` table of the classic 12 is unchanged. `classProfiles(..., sheets)` adds `resolved` per family for a class
+    whose sheet frames are given; `npm run hero-profiles` prints it (`plays`) from the committed atlas.
+  - **Result on the committed sheets** (pinned, `tests/data/heroProfiles.test.ts` `PLAYS`): the staff plays `heavy`
+    on the warrior, knight, ninja, white mage, white wizard, red mage and red wizard, and `bludgeon` on the slash
+    keys on the monk, master, black mage and black wizard; the thief equips no staff. Every other family as before.
+  - **Holds.** Nothing in the weapon view assumed the staff's keys: the weapon hand, the hold row, the midpoint grip
+    and the ground rule are all read by the frame shown and its animation, so a staff on the heavy keys reads
+    `attack_heavy` and the `pole` group's rows of the heavy frames. Every rod class's `pole` group has a row on every
+    frame; on the heavy frames those rows are the `heavy` group's (the two-handed rod copy's angle and fist), which
+    is the hold the ruling asks for. No atlas was rebuilt.
+  - **Python.** `gen/hero_weapon_visible.py` `attack_of` takes a list the same way (first match on the class's
+    sheet), so V1 now checks the staff on `attack_heavy` for the seven classes: 0 flags on all twelve. No other tool
+    of this repo reads `families` as profiles. The tools repo's old evaluation harnesses (`hw/sword_eval/units.py`,
+    `hw/sword_eval/snapshot_diff.py`, `hw/fam_eval/units.py`) still read `motion["families"][fam]` as one profile
+    and were not changed.
+
 
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:

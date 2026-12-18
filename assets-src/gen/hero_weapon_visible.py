@@ -54,7 +54,8 @@ def attack_of(motion: dict, cls: str, family: str, poses: list[str]) -> str:
     """heroProfiles.resolveProfile: the attack animation the family plays (`attack_<profile>` or `attack_core`)."""
     have = _profiles(poses)
     want = ((motion["classes"].get(cls) or {}).get("override") or {}).get(family, motion["families"][family])
-    for step in [want, *motion["fallback"]]:
+    own = want if isinstance(want, list) else [want]     # D-HW43: a profile or an ordered list, first match wins
+    for step in [*own, *motion["fallback"]]:
         if step == "attack":
             return "attack_core"
         k = KEYS_FROM.get(step, step)

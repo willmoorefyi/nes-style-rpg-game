@@ -29,6 +29,10 @@ export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeo
 /** A profile's atlas frame name, e.g. `slash_strike`. */
 export type ProfileFrame = { [P in DrawnProfile]: `${P}_${typeof PROFILE_KEYS[P][number]}` }[DrawnProfile];
 
+/** D-HW43: a family's attack motions, most wanted first: one profile, or an ordered list whose first step the hero's
+ *  sheet carries plays (`staff: [heavy, bludgeon]`); only the last step's keys are required of a sheet. */
+export type ProfileList = MotionProfile | MotionProfile[];
+
 /** The fallback chain's last step: the core key every sheet has. */
 export type ChainStep = MotionProfile | 'attack';
 
@@ -43,15 +47,15 @@ export interface ProfileMotion {
 
 /** `assets/data/weapon-motion.yaml`. */
 export interface WeaponMotionData {
-  /** Each family's default profile. */
-  families: Record<WeaponFamily, MotionProfile>;
+  /** Each family's default profile, or its ordered list of profiles (D-HW43). */
+  families: Record<WeaponFamily, ProfileList>;
   profiles: Record<MotionProfile, ProfileMotion>;
   /** The profile a hero with no weapon uses. */
   unarmed: MotionProfile;
-  /** Tried in order after the wanted profile when a sheet lacks its keys; always ends on `attack`. */
+  /** Tried in order after the family's own list when a sheet lacks all its keys; always ends on `attack`. */
   fallback: ChainStep[];
-  /** Per class: family -> profile overrides (U3), and the weapon its party-creation preview shows. */
-  classes: Record<string, { override?: Partial<Record<WeaponFamily, MotionProfile>>; preview?: string }>;
+  /** Per class: family -> profile (or list) overrides (U3), and the weapon its party-creation preview shows. */
+  classes: Record<string, { override?: Partial<Record<WeaponFamily, ProfileList>>; preview?: string }>;
   /** D-HW34: the families held upright, foot on the floor, in the standing-hold frames (src/scenes/battle/weapon/idleHold.ts). */
   idleHold?: IdleHoldData;
   /** D-HW36: a weapon that would sink through the ground is turned toward level about its grip (groundRule.ts). */

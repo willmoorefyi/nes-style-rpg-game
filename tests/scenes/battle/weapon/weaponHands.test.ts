@@ -22,6 +22,7 @@ import { type PagedBattleMeta } from '../../../../src/rendering/battleAtlasPages
 import { sliceHeroSheet, type HwSheetEntry } from '../../../../src/rendering/heroSheet.js';
 import type { ItemData } from '../../../../src/types/index.js';
 import type { WeaponHandsData } from '../../../../src/types/weaponHands.js';
+import { heroKeys } from '../../../../src/scenes/battle/weapon/weaponProfiles.js';
 import { blankPage, motion } from '../../../helpers/hwFixtures.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
@@ -299,8 +300,10 @@ describe('D-HW38: the real data', () => {
     const v = view(cls);
     v.setWeapon(staff);
     const hidden: string[] = [];
+    const played = `attack_${heroKeys(m, cls, staff, sheet(cls).poses ?? []).keys}`;
+    expect(hands.classes[cls], `${cls}: the weapon hand of the attack its staff plays`).toHaveProperty(played);
     for (const [a] of Object.entries(hands.classes[cls])) {
-      if (a.startsWith('attack_') && a !== 'attack_slash') continue;     // a staff plays the slash keys (bludgeon)
+      if (a.startsWith('attack_') && a !== played) continue;     // D-HW43: heavy keys where the sheet has them, else slash
       for (const f of hands.animations[a]) {
         v.show(f, false, a);
         if (!v.box && !(f in listed)) hidden.push(`${a}/${f}`);

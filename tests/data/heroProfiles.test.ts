@@ -4,16 +4,19 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { classProfiles, resolveProfile, sheetProfiles } from '../../src/data/heroProfiles.js';
+import { classProfiles, profileChain, profileFor, resolveProfile, sheetProfiles } from '../../src/data/heroProfiles.js';
 import { validateWeaponMotion } from '../../src/core/schemaValidationWeaponMotion.js';
-import { WEAPON_FAMILIES, type DrawnProfile } from '../../src/types/weapons.js';
+import { WEAPON_FAMILIES, type DrawnProfile, type WeaponMotionData } from '../../src/types/weapons.js';
 import type { CharacterClassData, ItemData } from '../../src/types/index.js';
 
 const read = (p: string): unknown => parse(readFileSync(p, 'utf-8'));
 const items = read('assets/data/items.yaml') as ItemData[];
 const classes = read('assets/data/classes.yaml') as CharacterClassData[];
 const motion = validateWeaponMotion(read('assets/data/weapon-motion.yaml'));
-const matrix = classProfiles(items, classes, motion);
+const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf-8')) as { sheets: Record<string, { poses?: string[] }> };
+const sheets = Object.fromEntries(Object.entries(atlas.sheets).flatMap(([id, s]) => (id.endsWith('@hw') && s.poses
+  ? [[id.slice(0, -3), s.poses]] : [])));
+const matrix = classProfiles(items, classes, motion, sheets);
 
 /** The classic 12's drawn profiles (plan 2.3), pinned: a new weapon that reaches a new profile fails here first. */
 const CLASSIC: Record<string, DrawnProfile[]> = {
@@ -86,9 +89,116 @@ describe('pass HW: weapon families and motion profiles', () => {
     expect([...sheetProfiles(['slash_wind', 'slash_strike', 'slash_follow', 'thrust_draw'])]).toEqual(['slash']);
   });
 
+  it('D-HW43: the staff is the one listed family, heavy then bludgeon; a single profile is a list of one', () => {
+    expect(motion.families.staff).toEqual(['heavy', 'bludgeon']);
+    expect(profileChain(motion, 'warrior', 'staff')).toEqual(['heavy', 'bludgeon']);
+    expect(profileChain(motion, 'warrior', 'sword')).toEqual(['slash']);
+    expect(profileChain(motion, 'warrior', null)).toEqual([motion.unarmed]);
+    expect(Object.entries(motion.families).filter(([, p]) => Array.isArray(p)).map(([f]) => f)).toEqual(['staff']);
+  });
+
+  it('D-HW43: only the last step of a list is required of a sheet; the earlier steps are optional', () => {
+    for (const id of ['black_mage', 'black_wizard', 'monk', 'master']) {
+      expect(matrix[id].families, id).toContain('staff');
+      expect(matrix[id].drawn, id).not.toContain('heavy');
+      expect(matrix[id].optional, id).toEqual(['heavy']);
+      expect(matrix[id].profiles, id).toEqual(expect.arrayContaining(['heavy', 'bludgeon']));
+    }
+    // a hammer, an axe or a great sword still requires the heavy keys
+    for (const id of ['warrior', 'knight', 'ninja', 'white_mage', 'white_wizard', 'red_mage', 'red_wizard']) {
+      expect(matrix[id].drawn, id).toContain('heavy');
+      expect(matrix[id].optional, id).toEqual([]);
+    }
+  });
+
+  it('D-HW43 resolution: the first step of the list the sheet carries; fellBack only from the global fallback', () => {
+    const S = (...p: DrawnProfile[]): Set<DrawnProfile> => new Set(p);
+    // a class with heavy keys swings the staff two-handed
+    expect(resolveProfile(motion, 'white_mage', 'staff', S('slash', 'heavy', 'punch')))
+      .toEqual({ keys: 'heavy', profile: 'heavy', fellBack: false });
+    // without them: the slash keys with the bludgeon profile, the list's own later step, so no fallback
+    expect(resolveProfile(motion, 'black_mage', 'staff', S('slash', 'thrust', 'punch')))
+      .toEqual({ keys: 'slash', profile: 'bludgeon', fellBack: false });
+    // every step of the list missing: the global fallback (punch, thrust, slash, attack)
+    expect(resolveProfile(motion, 'black_mage', 'staff', S('thrust')))
+      .toEqual({ keys: 'thrust', profile: 'thrust', fellBack: true });
+    expect(resolveProfile(motion, 'black_mage', 'staff', S())).toEqual({ keys: 'attack', profile: 'attack', fellBack: true });
+    // a single-profile family is unchanged
+    expect(resolveProfile(motion, 'warrior', 'axe', S('slash', 'heavy'))).toEqual({ keys: 'heavy', profile: 'heavy', fellBack: false });
+    expect(resolveProfile(motion, 'warrior', 'axe', S('slash'))).toEqual({ keys: 'slash', profile: 'slash', fellBack: true });
+    // profileFor: the step the sheet plays; with no sheet (or none of the list on it) the last, guaranteed step
+    expect(profileFor(motion, 'white_mage', 'staff', S('slash', 'heavy'))).toBe('heavy');
+    expect(profileFor(motion, 'black_mage', 'staff', S('slash'))).toBe('bludgeon');
+    expect(profileFor(motion, 'black_mage', 'staff')).toBe('bludgeon');
+    expect(profileFor(motion, 'warrior', 'sword')).toBe('slash');
+  });
+
+  it('D-HW43: a class override may be a list too, and wins over the family (the remix barbarian smashing with a bow)', () => {
+    const m: WeaponMotionData = { ...motion, classes: { ...motion.classes, barbarian: { override: { bow: ['heavy', 'slash'], staff: 'thrust' } } } };
+    expect(validateWeaponMotion(m)).toBe(m);
+    expect(resolveProfile(m, 'barbarian', 'bow', new Set(['slash', 'heavy']))).toEqual({ keys: 'heavy', profile: 'heavy', fellBack: false });
+    expect(resolveProfile(m, 'barbarian', 'bow', new Set(['slash']))).toEqual({ keys: 'slash', profile: 'slash', fellBack: false });
+    expect(resolveProfile(m, 'barbarian', 'staff', new Set(['slash', 'heavy', 'thrust'])).profile).toBe('thrust');
+    expect(resolveProfile(m, 'warrior', 'bow', new Set(['slash', 'heavy', 'bow'])).profile).toBe('bow');
+  });
+
+  it('D-HW43: the validator refuses an empty list, an unknown profile, a duplicate and a non-profile value', () => {
+    const raw = read('assets/data/weapon-motion.yaml') as { families: Record<string, unknown> };
+    const withStaff = (v: unknown): unknown => ({ ...raw, families: { ...raw.families, staff: v } });
+    expect(() => validateWeaponMotion(withStaff([]))).toThrow(/families\.staff/);
+    expect(() => validateWeaponMotion(withStaff(['heavy', 'kick']))).toThrow(/families\.staff/);
+    expect(() => validateWeaponMotion(withStaff(['heavy', 'heavy']))).toThrow(/families\.staff/);
+    expect(() => validateWeaponMotion(withStaff(['heavy', 'attack']))).toThrow(/families\.staff/);
+    expect(() => validateWeaponMotion(withStaff({ first: 'heavy' }))).toThrow(/families\.staff/);
+    expect(() => validateWeaponMotion(withStaff(['slash']))).not.toThrow();
+    expect(() => validateWeaponMotion(withStaff('bludgeon'))).not.toThrow();
+    const over = (v: unknown): unknown => ({ ...raw, classes: { x: { override: { sword: v } } } });
+    expect(() => validateWeaponMotion(over([]))).toThrow(/override\.sword/);
+    expect(() => validateWeaponMotion(over(['thrust', 'kick']))).toThrow(/override\.sword/);
+    expect(() => validateWeaponMotion(over(['thrust', 'thrust']))).toThrow(/override\.sword/);
+    expect(() => validateWeaponMotion(over(['thrust', 'slash']))).not.toThrow();
+  });
+
   it('the validator refuses a chain that does not end on attack and an unknown override', () => {
     const raw = read('assets/data/weapon-motion.yaml') as Record<string, unknown>;
     expect(() => validateWeaponMotion({ ...raw, fallback: ['punch'] })).toThrow(/fallback/);
     expect(() => validateWeaponMotion({ ...raw, classes: { x: { override: { sword: 'kick' } } } })).toThrow(/override/);
+  });
+});
+
+/**
+ * D-HW43: what every equippable family (and bare hands) plays on each classic class's committed `<class>@hw` sheet,
+ * as `profile` or `profile>keys` when the two differ. Pinned: the staff is swung on the heavy keys by the seven
+ * classes whose sheets carry them and plays bludgeon on the slash keys for the rest. A sheet that gains or loses a
+ * profile's keys, or a changed family list, fails here first: update the row with the new result.
+ */
+const PLAYS: Record<string, Record<string, string>> = {
+  warrior: { sword: 'slash', katana: 'slash', great_sword: 'heavy', rapier: 'thrust', knife: 'thrust', axe: 'heavy', hammer: 'heavy', staff: 'heavy', unarmed: 'punch' },
+  knight: { sword: 'slash', katana: 'slash', great_sword: 'heavy', rapier: 'thrust', knife: 'thrust', axe: 'heavy', hammer: 'heavy', staff: 'heavy', claw: 'punch', unarmed: 'punch' },
+  thief: { sword: 'slash', katana: 'slash', rapier: 'thrust', knife: 'thrust', unarmed: 'punch' },
+  ninja: { sword: 'slash', katana: 'slash', great_sword: 'heavy', rapier: 'thrust', knife: 'thrust', axe: 'heavy', hammer: 'heavy', staff: 'heavy', nunchaku: 'flail', claw: 'punch', unarmed: 'punch' },
+  monk: { katana: 'slash', staff: 'bludgeon>slash', nunchaku: 'flail', unarmed: 'punch' },
+  master: { katana: 'slash', staff: 'bludgeon>slash', nunchaku: 'flail', unarmed: 'punch' },
+  white_mage: { katana: 'slash', hammer: 'heavy', staff: 'heavy', unarmed: 'punch' },
+  white_wizard: { katana: 'slash', hammer: 'heavy', staff: 'heavy', unarmed: 'punch' },
+  black_mage: { katana: 'slash', knife: 'thrust', staff: 'bludgeon>slash', unarmed: 'punch' },
+  black_wizard: { katana: 'slash', knife: 'thrust', staff: 'bludgeon>slash', claw: 'punch', unarmed: 'punch' },
+  red_mage: { sword: 'slash', katana: 'slash', great_sword: 'heavy', rapier: 'thrust', knife: 'thrust', staff: 'heavy', unarmed: 'punch' },
+  red_wizard: { sword: 'slash', katana: 'slash', great_sword: 'heavy', rapier: 'thrust', knife: 'thrust', staff: 'heavy', claw: 'punch', unarmed: 'punch' },
+};
+
+describe('D-HW43: the attack each family plays on the committed classic sheets', () => {
+  it.each(Object.keys(PLAYS))('%s: every equippable family resolves to its pinned profile, none through the global fallback', (id) => {
+    const r = matrix[id].resolved;
+    expect(r, `${id}@hw is in the atlas`).toBeDefined();
+    const got = Object.fromEntries(Object.entries(r!).map(([f, x]) => [f, x.profile === x.keys ? x.keys : `${x.profile}>${x.keys}`]));
+    expect(got).toEqual(PLAYS[id]);
+    expect(Object.keys(got)).toEqual([...matrix[id].families, 'unarmed']);
+    expect(Object.entries(r!).filter(([, x]) => x.fellBack).map(([f]) => f)).toEqual([]);
+  });
+
+  it('a class with no redrawn sheet gets no resolved row', () => {
+    const none = classes.find((c) => !sheets[c.id]);
+    if (none) expect(matrix[none.id].resolved).toBeUndefined();
   });
 });

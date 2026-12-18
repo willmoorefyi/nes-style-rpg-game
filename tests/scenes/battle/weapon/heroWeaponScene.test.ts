@@ -88,11 +88,13 @@ describe('pass HW: the weapon overlay on a party sprite', () => {
     const jab = HW_POSES.indexOf('punch_jab');
     expect([body.texture.frame.x, body.texture.frame.y]).toEqual([(jab % 24) * 160, Math.floor(jab / 24) * 160]);
   });
-  it('the attack poses follow the weapon: a sword strikes with slash_strike, a staff (bludgeon) too', () => {
+  it('the attack poses follow the weapon: a sword strikes with slash_strike, a great sword and a staff (D-HW43) on the heavy keys', () => {
     const { view } = setup('long_sword');
     expect(view.frameName(0, 'attack')).toBe('slash_strike');
     view.weaponOverride.set(0, item('giant_sword'));
     expect(view.frameName(0, 'atk_wind2')).toBe('heavy_raise');
+    view.weaponOverride.set(0, item('staff'));
+    expect(view.frameName(0, 'attack')).toBe('heavy_strike');
   });
   it('a sheet without grips (an old sheet) gets no weapon view and plays its core poses', () => {
     const tex = BATTLE_POSES.map(() => new Texture());

@@ -2,7 +2,10 @@
 # Read by the game (DataLoader.loadWeaponMotion, src/core/schemaValidationWeaponMotion.ts) and by the matrix
 # (src/data/heroProfiles.ts, `npm run hero-profiles`). A weapon's family is its `family` in items.yaml.
 
-# Each family's default profile.
+# Each family's default profile, or (D-HW43, user 2026-12-18) an ordered list of profiles, most wanted first: the first
+# one whose drawn keys the hero's sheet carries plays, so a sheet must carry only the LAST one's keys. A staff is swung
+# two-handed on the heavy keys by a class that has them, else it plays the slash keys with the blunt hit (bludgeon).
+# After the list comes the global `fallback` below. A class `override` takes a profile or a list the same way.
 families:
   sword: slash
   katana: slash
@@ -11,7 +14,7 @@ families:
   knife: thrust
   axe: heavy
   hammer: heavy
-  staff: bludgeon
+  staff: [heavy, bludgeon]
   nunchaku: flail
   claw: punch
   spear: thrust

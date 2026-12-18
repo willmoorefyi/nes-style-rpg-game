@@ -1,6 +1,6 @@
 /**
  * Validator of `assets/data/weapon-motion.yaml` (pass HW, docs/HERO_WEAPON_PLAN.md 2.3): every family has a known
- * profile, every profile its motion, the fallback chain ends on `attack`, class overrides name known families and
+ * profile or an ordered list of them (D-HW43), every profile its motion, the fallback chain ends on `attack`, class overrides name known families and
  * profiles; the idle hold (D-HW34) names known families, frame names, an angle and per-class numbers; the midpoint
  * grip (D-HW37) names known families and fractions; the weapon hands (D-HW38) in schemaValidationWeaponHands.ts; the
  * carry grip (D-HW39, the hammer carry) names known families, weapon-hands animations, a near-head fraction and angles.
@@ -12,6 +12,9 @@ import { validateWeaponHands } from './schemaValidationWeaponHands.js';
 const EFFECTS = ['slash', 'impact', 'stab', 'blunt', 'whip', 'punch', 'claw', 'arrow', 'shot'];
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isProfile = (v: unknown): boolean => (MOTION_PROFILES as readonly unknown[]).includes(v);
+/** D-HW43: one profile, or a non-empty ordered list of known profiles, none twice. */
+const isProfileList = (v: unknown): boolean => (Array.isArray(v)
+  ? v.length > 0 && v.every(isProfile) && new Set(v).size === v.length : isProfile(v));
 const isFamily = (v: unknown): boolean => (WEAPON_FAMILIES as readonly unknown[]).includes(v);
 
 function need(ok: boolean, msg: string): void {
@@ -22,7 +25,9 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
   need(isObj(data), 'expected an object');
   const d = data as Record<string, unknown>;
   need(isObj(d.families), 'families: expected an object');
-  for (const f of WEAPON_FAMILIES) need(isProfile((d.families as Record<string, unknown>)[f]), `families.${f}: expected a profile`);
+  for (const f of WEAPON_FAMILIES) {
+    need(isProfileList((d.families as Record<string, unknown>)[f]), `families.${f}: expected a profile or a list of profiles, none twice`);
+  }
   for (const f of Object.keys(d.families as object)) need(isFamily(f), `families.${f}: unknown family`);
   need(isObj(d.profiles), 'profiles: expected an object');
   for (const p of MOTION_PROFILES) {
@@ -44,7 +49,7 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
     if (cc.override !== undefined) {
       need(isObj(cc.override), `classes.${id}.override: expected an object`);
       for (const [f, p] of Object.entries(cc.override as Record<string, unknown>)) {
-        need(isFamily(f) && isProfile(p), `classes.${id}.override.${f}: expected a family -> profile`);
+        need(isFamily(f) && isProfileList(p), `classes.${id}.override.${f}: expected a family -> profile or list of profiles`);
       }
     }
     if (cc.preview !== undefined) need(typeof cc.preview === 'string', `classes.${id}.preview: expected a weapon id`);
