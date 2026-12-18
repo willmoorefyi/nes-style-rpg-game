@@ -1345,6 +1345,34 @@ grip by nearest source px.
     erase then fills the corridor on its own (no `clean` row): no dark bar; a faint darker band is left across the
     red wizard's chin. The pole / heavy type copies give grips only, never body px, so they need no change. Master
     READY is left: its guard specks are inside the fist and do not read at play size.
+    **Audit (the user's second review: remnants still on several classes, the ninja's walk hand in pieces).** The
+    ninja walk hand was no regression (the cells at e58093c1 and after item 1 are identical but for the x shift):
+    the rod copy kept the guard ring round a small hand. Every gripped key of the twelve classes was judged on the
+    bare body at 10x; verdicts in `$TF_WIP_DIR/review/hw/feedback-1218/item2/audit/verdicts.json`. New `clean`
+    options: `skin: r | [r, dx, dy, tones]` rebuilds a fist (the hand's piece inside the disc is flattened to its
+    most common hand colours; guard bars in a darker shade and the rod's closed-in slot go), `erase: [[dx0, dy0,
+    dx1, dy1]]` clears boxes off the grip. Rows: ninja 12 keys, master 16, monk 8, red mage 4, red wizard 10,
+    black wizard offhand (7 stray px). New rod copies (stricter prompt: no guard, a solid closed fist): ninja walk
+    (`hw-ninja-walk-r3.png`, the whole job) and s1 r3 for VICTORY_B, DEFEND, HURT; monk walk r3 (the whole job);
+    red wizard s1 r3 for VICTORY and slash r3 for SLASH_FOLLOW. `key_files` without a `rect` swaps the key's own
+    pieces (figure and rod, wherever the rod reaches); a job keeps its approved scale by `k_lock`; the palettes
+    of every touched class are locked, so only the named keys changed. Old cells and files:
+    `approved/_retired/{ninja_hw_walk_v1, ninja_hw_s1keys_v1, monk_hw_walk_v1, red_wizard_hw_keys_v1}`.
+    Still open (a new copy would do better than a row): master walk_a / walk_b (olive specks on the belt beside
+    the fist), master defend (two dark px), red wizard thrust keys (the hilt's dark slot in the fist), red wizard
+    defend unarmed (a darker band across the chin: the face under the rod was never drawn).
+    **Second round (three more r3 copies).** Master walk is the r3 copy as the whole job
+    (`hw-master-walk-r3.png`; the belt specks are gone); master VICTORY, KNEEL, VICTORY_B, DEFEND are re-read from
+    s1 r3 (`hw-master-a1-r3.png`, piece swap) and lose their `skin` rows; KNEEL keeps one `erase` row (r3 drew a
+    brown pommel stub above the fist). Master READY is not re-read: taking it from r3 changed cast, chant_b,
+    run_b, run_d, slash_follow and punch_recover as well (READY feeds the job's hand colours and scale), so it
+    keeps its `skin` row. Red wizard thrust is the r3 copy as the whole job (`hw-red_wizard-thrust-r3.png`, 1859
+    px wide against the drawing's 1858; the job's scale came out unchanged, 6.4507): solid fists, no hilt slot.
+    Only the named keys changed in either sheet. Retired: `approved/_retired/{master_hw_walk_v1,
+    master_hw_s1keys_v1, red_wizard_hw_thrust_v1}`. `sprite_lint.py --sheet` on the six classes re-imported on
+    2026-12-18 (ninja, monk, master, red mage, red wizard, white mage): no error; warnings only on frames not
+    touched (red mage attack_raise, white mage atk_wind2 / attack_raise, check `side`). Still open: red wizard
+    DEFEND unarmed (needs a bare no-rod render) and SLASH_FOLLOW (the dark area beside the fist).
   - **Item 3, the staff's depth.** `hero_hw_types.sheet_types`: the pole group's row is `z: back` with no `over`
     on every carry frame and `z: front` (fist over where the hand shows) on every attack frame (`slash_`, `heavy_`,
     `thrust_`, `flail_`, `punch_`, `atk_`, `attack`, their bridges included). A heavy row with no drawn `mid`

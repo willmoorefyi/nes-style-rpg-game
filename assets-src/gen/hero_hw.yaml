@@ -412,6 +412,25 @@ black_mage:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
 black_wizard:
+  clean:
+    offhand: {erase: [[-4, 9, -1, 11], [-2, 6, 1, 8]]}
+  palette:   # D-HW44: locked (the approved sheet's)
+  - [181, 173, 198]
+  - [165, 99, 74]
+  - [33, 8, 33]
+  - [57, 8, 82]
+  - [6, 4, 10]
+  - [16, 0, 16]
+  - [41, 8, 57]
+  - [82, 24, 107]
+  - [99, 24, 132]
+  - [214, 189, 148]
+  - [198, 140, 90]
+  - [90, 66, 90]
+  - [222, 198, 99]
+  - [156, 140, 156]
+  - [239, 181, 123]
+  - [123, 99, 140]
   mirror: [cast]
   base: pole
   grips:
@@ -1347,10 +1366,32 @@ knight:
       victory_b: sword
 master:
   clean:
-    cast: {half: 4.0}
+    cast: {half: 4.0, skin: 5}
     hurt: {half: 4.0}
+    kneel: {erase: [[-2, -14, 2, -9]]}
+    ready: {skin: 6}
     ready_gauge: {half: 4.0}
-    victory: {half: 4.0}
+    run_a: {skin: 5}
+    run_b: {skin: 5}
+    run_c: {skin: 5}
+    run_d: {skin: 5}
+  palette:   # D-HW44: locked (the approved sheet's)
+  - [132, 82, 41]
+  - [214, 165, 41]
+  - [6, 4, 10]
+  - [231, 206, 165]
+  - [231, 198, 165]
+  - [57, 33, 24]
+  - [156, 107, 74]
+  - [198, 148, 41]
+  - [99, 57, 33]
+  - [156, 107, 33]
+  - [165, 156, 90]
+  - [222, 156, 99]
+  - [181, 123, 33]
+  - [198, 123, 82]
+  - [198, 165, 115]
+  - [156, 140, 99]
   grips:
     kneel:
       known:
@@ -1371,6 +1412,19 @@ master:
       sha256: b89a28e08f9610f40e0a288fc21cfcc7f456565463734b9f099bfdb27d6efa24
     file: user_art/master/hw/hw-master-a1.png
     job: a1
+    key_files:
+      DEFEND:
+        file: user_art/master/hw/hw-master-a1-r3.png
+        sha256: 7845af95f43bd214ca73d295401dd61d512bd7c6294649c3bea81e7711aea7d3
+      KNEEL:
+        file: user_art/master/hw/hw-master-a1-r3.png
+        sha256: 7845af95f43bd214ca73d295401dd61d512bd7c6294649c3bea81e7711aea7d3
+      VICTORY:
+        file: user_art/master/hw/hw-master-a1-r3.png
+        sha256: 7845af95f43bd214ca73d295401dd61d512bd7c6294649c3bea81e7711aea7d3
+      VICTORY_B:
+        file: user_art/master/hw/hw-master-a1-r3.png
+        sha256: 7845af95f43bd214ca73d295401dd61d512bd7c6294649c3bea81e7711aea7d3
     layout:
       boxes:
         CAST:
@@ -1705,7 +1759,7 @@ master:
   - drawing:
       file: user_art/master/hw/hw-master-walk-drawing.png
       sha256: 379d5807d7c8806a9a85e310416f98ba6b01c8e069304f6ff462cfded4ba0525
-    file: user_art/master/hw/hw-master-walk.png
+    file: user_art/master/hw/hw-master-walk-r3.png
     job: walk
     layout:
       boxes:
@@ -1758,13 +1812,39 @@ master:
       pole:
         file: user_art/master/hwc/rods/walk-rod-pole.png
         sha256: c11277fef2d10bed2f6c564bcb1672ac57d47002c07cec270df9147e66c916ce
-    sha256: af089dc4f34c87da1306698881aeee2c83b9a88659d0d095dd7f214f901176ca
+    sha256: 0593b198cb99016efcb276bd08b67117e8ea63d845d2691686bee4cddfc1c07d
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   types:
     pole:
       victory_b: sword
 monk:
+  clean:
+    defend: {skin: [7, -2, 0]}
+    evade: {skin: 5}
+    hurt: {skin: 5}
+    item: {skin: 5}
+    ready: {skin: 5}
+    ready_gauge: {skin: 5}
+    victory: {skin: 5}
+    victory_b: {skin: 5}
+  palette:   # D-HW44: locked (the approved sheet's)
+  - [6, 4, 10]
+  - [148, 74, 33]
+  - [74, 33, 16]
+  - [115, 107, 90]
+  - [239, 173, 115]
+  - [165, 99, 74]
+  - [247, 239, 231]
+  - [57, 8, 57]
+  - [57, 49, 49]
+  - [206, 132, 82]
+  - [156, 148, 140]
+  - [247, 140, 0]
+  - [206, 90, 8]
+  - [189, 181, 165]
+  - [115, 57, 24]
+  - [222, 214, 198]
   renders:
   - drawing:
       file: user_art/monk/hw/hw-monk-a1-drawing.png
@@ -2102,7 +2182,7 @@ monk:
   - drawing:
       file: user_art/monk/hw/hw-monk-walk-drawing.png
       sha256: 10fd0b20150eac19111f7111cc7481cd1809279e242bdfffb99c3324e4418920
-    file: user_art/monk/hw/hw-monk-walk.png
+    file: user_art/monk/hw/hw-monk-walk-r3.png
     job: walk
     layout:
       boxes:
@@ -2155,7 +2235,7 @@ monk:
       pole:
         file: user_art/monk/hwc/rods/walk-rod-pole.png
         sha256: 3f6286630b362a0d289f15b1d0a5080aba760ab901a96728801c672dc94fa9f1
-    sha256: 459030430715fc937e8fcd05366776e320dc4c119f352fb5ccbf69f97bd9d3ef
+    sha256: af1d3f86275251471fefc410a41ed69fc85481df5bcda389dee7a1029044a681
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   types:
@@ -2166,11 +2246,32 @@ ninja:
     cast: {half: 3.0}
     chant_b: {half: 3.0}
     evade: {half: 3.0}
-    ready: {half: 3.5}
+    item: {skin: 5}
+    ready: {half: 3.5, skin: 5}
     ready_gauge: {half: 3.0}
+    slash_strike: {skin: 5}
+    slash_wind: {skin: 5}
     thrust_draw: {half: 3.5}
     thrust_lunge: {half: 3.5}
-    thrust_recover: {half: 3.5}
+    thrust_recover: {half: 3.5, skin: 5}
+    victory: {skin: 6}
+  palette:   # D-HW44: locked (the approved sheet's), so a job re-read from another rod copy leaves every other key as it is
+  - [74, 74, 74]
+  - [107, 107, 115]
+  - [198, 57, 57]
+  - [49, 41, 49]
+  - [132, 33, 33]
+  - [33, 33, 33]
+  - [82, 90, 90]
+  - [6, 4, 10]
+  - [165, 107, 74]
+  - [74, 16, 24]
+  - [206, 132, 90]
+  - [57, 57, 57]
+  - [231, 206, 173]
+  - [206, 173, 140]
+  - [24, 16, 24]
+  - [239, 189, 140]
   grips:
     defend:
       known:
@@ -2186,6 +2287,16 @@ ninja:
       sha256: cc6a8e67c3d61710f9c4853b79e918ca4b3c2d89ce9d0167b6664570430c18cd
     file: user_art/ninja/hw/hw-ninja-a1.png
     job: a1
+    key_files:
+      DEFEND:
+        file: user_art/ninja/hw/hw-ninja-a1-r3.png
+        sha256: fd3dba5fddcd208774df2f3b5d06d813b01ffcd753de764241da3c541251c602
+      HURT:
+        file: user_art/ninja/hw/hw-ninja-a1-r3.png
+        sha256: fd3dba5fddcd208774df2f3b5d06d813b01ffcd753de764241da3c541251c602
+      VICTORY_B:
+        file: user_art/ninja/hw/hw-ninja-a1-r3.png
+        sha256: fd3dba5fddcd208774df2f3b5d06d813b01ffcd753de764241da3c541251c602
     layout:
       boxes:
         CAST:
@@ -2598,7 +2709,7 @@ ninja:
   - drawing:
       file: user_art/ninja/hw/hw-ninja-walk-drawing.png
       sha256: 383cd04c9dccefb00db170bc18c080569f36b0f97f1bf48e2896e10140f3d2b6
-    file: user_art/ninja/hw/hw-ninja-walk.png
+    file: user_art/ninja/hw/hw-ninja-walk-r3.png
     job: walk
     layout:
       boxes:
@@ -2647,10 +2758,15 @@ ninja:
       - WALK_D
       scale: 6.293
     marker: rod
-    sha256: f0a6cde60bc7ac472d636f4394e03e961649ad3d24ce4d4ee38be0257d7826de
+    sha256: ced0d378bce23d301bb63ec32e8fa25a030cbf04f440a79b34cc62e89da0b002
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
 red_mage:
+  clean:
+    cast: {skin: 5}
+    hurt: {skin: 5}
+    kneel: {skin: 5}
+    victory: {skin: 5}
   palette:   # D-HW44: locked (the approved sheet's), so a key re-read from another rod copy leaves every other key as it is
   - [148, 90, 49]
   - [6, 4, 10]
@@ -3121,6 +3237,15 @@ red_mage:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
 red_wizard:
+  clean:
+    cast: {skin: 5}
+    defend: {skin: 5}
+    hurt: {skin: 5}
+    item: {skin: 5}
+    kneel: {skin: 5}
+    ready: {skin: 5}
+    ready_gauge: {skin: 5}
+    victory_b: {skin: 5}
   palette:   # D-HW44: locked (the approved sheet's), so a key re-read from another rod copy leaves every other key as it is
   - [173, 148, 115]
   - [148, 24, 57]
@@ -3145,6 +3270,9 @@ red_wizard:
     file: user_art/red_wizard/hw/hw-red_wizard-a1.png
     job: a1
     key_files:
+      VICTORY:
+        file: user_art/red_wizard/hw/hw-red_wizard-a1-r3.png
+        sha256: aca4046238836917a0c6ac1f656d1b630ea066d8405618b56d251f6ec1898a51
       DEFEND:
         file: user_art/red_wizard/hw/hw-red_wizard-a1-defend-r2b.png
         rect: [690, 950, 1132, 1390]
@@ -3443,6 +3571,11 @@ red_wizard:
       sha256: 376a8e320dd40dc867f9aaa6dd7b101510171efdf269faa87facdc1b794c9f1d
     file: user_art/red_wizard/hw/hw-red_wizard-slash.png
     job: slash
+    k_lock: 7.32258064516129
+    key_files:
+      SLASH_FOLLOW:
+        file: user_art/red_wizard/hw/hw-red_wizard-slash-r3.png
+        sha256: 5db5f699cf21f46fca71e4646c0de9448cfe7133a84cbd8ea4f9b7c1bb928761
     layout:
       boxes:
         SLASH_FOLLOW:
@@ -3486,7 +3619,7 @@ red_wizard:
   - drawing:
       file: user_art/red_wizard/hw/hw-red_wizard-thrust-drawing.png
       sha256: a196ea5d55d1f78368cfb6fb242a8c3505732773ea070bf9b3427e3947c70915
-    file: user_art/red_wizard/hw/hw-red_wizard-thrust.png
+    file: user_art/red_wizard/hw/hw-red_wizard-thrust-r3.png
     job: thrust
     layout:
       boxes:
@@ -3528,7 +3661,7 @@ red_wizard:
       - THRUST_RECOVER
       scale: 6.451
     marker: rod
-    sha256: 3f8bdb252a42ea7eeb65451b3a18dd0e36da7618e2b486fe47d7b619273aa699
+    sha256: c2e42f5b7d0ee8cf11415912f948e3e53dd97cbcef5dd1daeefa8a743b45d3b4
     tool: ChatGPT (user Drive pipeline)
   - drawing:
       file: user_art/red_wizard/hw/hw-red_wizard-walk-drawing.png

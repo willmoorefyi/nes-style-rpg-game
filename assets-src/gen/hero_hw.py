@@ -107,16 +107,39 @@ def source(r: dict) -> np.ndarray:
         data = (HERE / o["file"]).read_bytes()
         if hashlib.sha256(data).hexdigest() != o["sha256"]:
             raise SystemExit(f"{o['file']}: sha256 does not match the recipe")
-        alt = C.render_rgb(Image.open(HERE / o["file"]))
-        x0, y0, x1, y1 = o["rect"]
-        boxes = C.scaled_boxes(r["layout"], (rgb.shape[1], rgb.shape[0]))
-        for other, bx in boxes.items():
-            if other != key and not (bx[2] <= x0 or bx[0] >= x1 or bx[3] <= y0 or bx[1] >= y1):
-                raise SystemExit(f"{o['file']}: the `key_files` rect of {key} crosses {other}'s box")
-        if alt.shape != rgb.shape:
-            raise SystemExit(f"{o['file']}: not the size of {r['file']}")
+        alt_im = Image.open(HERE / o["file"])
+        if alt_im.size != (rgb.shape[1], rgb.shape[0]):
+            if max(abs(alt_im.size[0] - rgb.shape[1]), abs(alt_im.size[1] - rgb.shape[0])) > 2:
+                raise SystemExit(f"{o['file']}: not the size of {r['file']}")
+            alt_im = alt_im.resize((rgb.shape[1], rgb.shape[0]), Image.NEAREST)   # a canvas 1-2 px off
+        alt = C.render_rgb(alt_im)
+        boxes = C.scaled_boxes({**r["layout"], "boxes": {**r["layout"]["boxes"], **({key: o["box"]} if o.get("box") else {})}},
+                               (rgb.shape[1], rgb.shape[0]))
         rgb = rgb.copy()
-        rgb[y0:y1, x0:x1] = alt[y0:y1, x0:x1]
+        if o.get("rect"):
+            x0, y0, x1, y1 = o["rect"]
+            for other, bx in boxes.items():
+                if other != key and not (bx[2] <= x0 or bx[0] >= x1 or bx[3] <= y0 or bx[1] >= y1):
+                    raise SystemExit(f"{o['file']}: the `key_files` rect of {key} crosses {other}'s box")
+            rgb[y0:y1, x0:x1] = alt[y0:y1, x0:x1]
+            continue
+        # no rect: the key's own pieces (the figure and the rod through its fist, wherever the rod reaches) are
+        # swapped: this render's pieces that lie mostly in the key's box are cleared to the background, the other
+        # file's are drawn in. A piece of either that reaches into another key's box is an error.
+        bx0, by0, bx1, by1 = boxes[key]
+        bg = rgb[0, 0].copy()
+        for img, put in ((rgb, False), (alt, True)):
+            fgm = C.figure_mask(img)
+            lab, n = C.label8(fgm)
+            inbox = np.bincount(lab[by0:by1, bx0:bx1].ravel(), minlength=n + 1)
+            tot = np.bincount(lab.ravel(), minlength=n + 1)
+            ids = [i for i in range(1, n + 1) if inbox[i] and (inbox[i] >= 0.5 * tot[i] or tot[i] > 400)]
+            m = np.isin(lab, ids)
+            for other, bx in boxes.items():
+                if other != key and m[bx[1]:bx[3], bx[0]:bx[2]].sum() > 40:
+                    raise SystemExit(f"{o['file']}: {key}'s pieces reach into {other}'s box ({'new' if put else 'old'} copy)")
+            m = GR._grow(m, 3)      # with the antialias fringe round the pieces
+            rgb[m] = alt[m] if put else bg
     for x0, y0, x1, y1, col in r.get("recolour") or []:
         # D-HW42b: a thing drawn in the rod's own green or cyan that is no rod (a green potion): its rod-coloured px
         # inside the rect (render px) take the row's colour before anything is read
@@ -271,6 +294,12 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                 for x in grp:
                     kk[(job, x)] = kg
             k = float(np.median([kk[(job, x)] for x in lay["keys"]]))
+            if r.get("k_lock"):
+                # D-HW44: a job one of whose keys is re-read from another rod copy keeps the scale it was approved
+                # at (the redrawn key's height would move the median and re-size every key of the job)
+                k, why = float(r["k_lock"]), "the job's approved scale (recipe `k_lock`)"
+                for x in lay["keys"]:
+                    kk[(job, x)] = k
         else:
             k, why = gpx * rs, "a1's render px per guide px"
             seen = [C.height(masks[x]) / nat_h[x] for x in lay["keys"] if x in nat_h and nat_h[x] > 0]
@@ -452,7 +481,7 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
             if n not in frames or not g or "drop" in g:
                 errors.append(f"{cls}/{n}: a `clean` row for a key with no cut frame or no held grip")
                 continue
-            frames[n], cnt = HCL.apply(frames[n], g, row)
+            frames[n], cnt = HCL.apply(frames[n], g, row, hand_cols)
             if not cnt:
                 errors.append(f"{cls}/{n}: the `clean` row {row} changes nothing")
             log.append(f"{cls}/{n}: {cnt} px of weapon remnant cleaned (recipe `clean` {row}, D-HW44)")

@@ -12,7 +12,8 @@ that overlaps the body cannot be removed this way: it is repainted by `fill`, or
 the grip (negative = the other way) and |perp| <= `half`. Every figure px in it takes the colour of the nearest
 figure px just outside the corridor on its own side of the rod line (the other side when its side is empty), so a
 staff or a dark streak left across a robe becomes the robe. Runs before the erase. A row with `fill` and no `half`
-does the fill alone. Deterministic; `check` re-imports byte for byte.
+does the fill alone. `skin` (see `skin()`) rebuilds a fist the rod erase left in pieces or with a guard's bars
+inside it. `erase` clears boxes named off the grip. Order: fill, skin, erase, the piece rule. Deterministic; `check` re-imports byte for byte.
 """
 from __future__ import annotations
 
@@ -81,14 +82,79 @@ def fill(cell: np.ndarray, g: dict, span: list) -> tuple[np.ndarray, int]:
     return out, cnt
 
 
-def apply(cell: np.ndarray, g: dict, row: dict) -> tuple[np.ndarray, int]:
+def skin(cell: np.ndarray, g: dict, spec, hand_cols) -> tuple[np.ndarray, int]:
+    """(the cell with the fist rebuilt, the px repainted). `skin: r` or `[r, dx, dy]` or `[r, dx, dy, tones]`: in the
+    disc of radius r about the grip (moved by dx, dy), the hand is flattened to its `tones` (default 2) most common
+    hand colours there: every other px that is no outline (a guard's bar in a darker shade, a hilt's stub, a stray
+    colour), and every outline px closed in by the hand on three sides (the slot the rod left), takes the colour of
+    the nearest px of those tones. Px outside the hand's own piece (a sleeve, the body) are never touched: only px
+    8-joined to the tones through non-outline px inside the disc are."""
+    spec = list(spec) if isinstance(spec, (list, tuple)) else [spec]
+    r, dx, dy = float(spec[0]), (float(spec[1]) if len(spec) > 1 else 0.0), (float(spec[2]) if len(spec) > 2 else 0.0)
+    tones = int(spec[3]) if len(spec) > 3 else 2
+    op = cell[..., 3] > 0
+    h, w = op.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    disc = op & ((xx - (g["at"][0] + dx)) ** 2 + (yy - (g["at"][1] + dy)) ** 2 <= r * r)
+    rgb = cell[..., :3].astype(int)
+    allc = rgb[op]
+    dark = allc[np.argmin(allc.sum(1))]
+    is_dark = op & (np.abs(rgb - dark).sum(-1) <= 30)
+    hand = np.zeros(op.shape, bool)
+    for c in hand_cols or []:
+        hand |= (rgb == np.array(c, int)).all(-1)
+    hand &= disc
+    if not hand.any():
+        return cell, 0
+    cols, cnt = np.unique(rgb[hand], axis=0, return_counts=True)
+    keep = cols[np.argsort(-cnt)[:tones]]
+    tone = np.zeros(op.shape, bool)
+    for c in keep:
+        tone |= hand & (rgb == c).all(-1)
+    lab, k = C.label8(disc & ~is_dark)
+    ids = set(np.unique(lab[tone])) - {0}
+    piece = np.isin(lab, list(ids))
+    target = piece & ~tone
+    full = piece.copy()
+    for _ in range(2):      # the rod's slot: outline px closed in by the hand's piece on three of four sides
+        n4 = np.zeros(op.shape, int)
+        n4[1:] += full[:-1]
+        n4[:-1] += full[1:]
+        n4[:, 1:] += full[:, :-1]
+        n4[:, :-1] += full[:, 1:]
+        slot = disc & is_dark & ~full & (n4 >= 3)
+        target |= slot
+        full |= slot
+    out = cell.copy()
+    ty, tx = np.nonzero(tone)
+    n = 0
+    for y, x in zip(*np.nonzero(target)):
+        i = int(np.argmin((ty - y) ** 2 + (tx - x) ** 2))
+        out[y, x] = cell[ty[i], tx[i]]
+        n += 1
+    return out, n
+
+
+def apply(cell: np.ndarray, g: dict, row: dict, hand_cols=None) -> tuple[np.ndarray, int]:
     """(the cleaned cell, the px erased or repainted)."""
     row = row or {}
     painted = 0
     if row.get("fill"):
         cell, painted = fill(cell, g, row["fill"])
-        if not any(k in row for k in ("half", "along", "max", "at")):
-            return cell, painted
+    if row.get("skin"):
+        cell, n = skin(cell, g, row["skin"], hand_cols)
+        painted += n
+    if row.get("erase"):
+        # `erase: [[dx0, dy0, dx1, dy1], ...]`: boxes in px off the grip (rounded), inclusive: their px go transparent
+        # (stray outline px a thin rod left hanging off a sleeve, which no piece rule can tell from the sleeve's edge)
+        cell = cell.copy()
+        gx, gy = int(round(g["at"][0])), int(round(g["at"][1]))
+        for dx0, dy0, dx1, dy1 in row["erase"]:
+            box = cell[max(0, gy + dy0):gy + dy1 + 1, max(0, gx + dx0):gx + dx1 + 1]
+            painted += int((box[..., 3] > 0).sum())
+            box[...] = 0
+    if (row.get("fill") or row.get("skin") or row.get("erase")) and not any(k in row for k in ("half", "along", "max", "at")):
+        return cell, painted
     m = remnant(cell, g, row)
     if not m.any():
         return cell, painted
