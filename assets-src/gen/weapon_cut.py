@@ -54,9 +54,20 @@ NAMES = {"KNIFE": "knife", "SHORT SWORD": "short_sword", "LONG SWORD": "long_swo
          "THOR HAMMER": "thor_hammer", "LIGHT AXE": "light_axe",
          "NUNCHAKU REST": "nunchaku_rest", "NUNCHAKU WIND": "nunchaku_wind", "NUNCHAKU WHIRL A": "nunchaku_whirl_a",
          "NUNCHAKU WHIRL B": "nunchaku_whirl_b", "NUNCHAKU SNAP": "nunchaku_snap"}
-# plan 2.5: the nunchaku is never rotated; its five drawn frames are placed at the grip by name (`named` in the
-# atlas). `rest` also fills the 32 angle slots, so every non-flail gripping key shows it folded.
+# plan 2.5: the nunchaku's five drawn frames are placed at the grip by name (`named` in the atlas), never rotated.
+# D-HW45: they play on the flail keys only. Every other frame draws two separate sticks and a chain (gen/
+# hero_hw_nunchaku.py, src/scenes/battle/weapon/twoStick.ts): the 32 angle slots hold ONE stick turned about the fist
+# and the entry's `twoStick` the chain link. `rest` (the two sticks side by side) stays in `named`, shown by nothing.
 NUNCHAKU = ["rest", "wind", "whirl_a", "whirl_b", "snap"]
+# D-HW45: the single stick is the hanging stick of the `wind` frame (rows, cols of the cut frame, the w3 render), its
+# ends closed with the outline colour, laid level with its chain end (the metal cap) left. STICK_GRIP: the fist's
+# point on it; STICK_REACH: native px from that point to the chain end, along the stick; STICK_LENGTH: the stick's
+# whole length, chain end to butt.
+STICK_FROM, STICK_ROWS, STICK_COLS = "wind", (15, 29), (1, 4)
+STICK_GRIP = (12.0, 2.0)
+STICK_REACH = 11.5
+STICK_LENGTH = 16.0
+LINK_AT = (13, 4)          # a chain px of the `wind` frame: the link's colour
 # P2 review (D-HW31): the w3 render drew the wind and whirl frames' grip circle at the held stick's chain end; the
 # fist holds the stick's free end, so those grips move there (frame px of the cut frames, the w3 render of 2026-12-11)
 NUNCHAKU_GRIP = {"wind": (15.5, 1.5), "whirl_a": (2.0, 1.5), "whirl_b": (22.0, 1.5)}
@@ -194,6 +205,38 @@ def recolour(a: np.ndarray, ramp: list | None) -> np.ndarray:
     return out
 
 
+def recolour_all(a: np.ndarray, ramp: list) -> np.ndarray:
+    """D-HW45 (`metal: true`, the iron nunchaku): every colour but the darkest moved by luma rank onto `ramp`."""
+    out = a.copy()
+    op = a[..., 3] > 0
+    cols = sorted((tuple(int(v) for v in c) for c in np.unique(a[op][:, :3], axis=0)),
+                  key=lambda c: (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11, c))
+    for i, c in enumerate(cols[1:]):
+        m = op & (a[..., :3] == c).all(-1)
+        out[m, :3] = ramp[min(len(ramp) - 1, int(i * len(ramp) / max(1, len(cols) - 1)))]
+    return out
+
+
+def stick_parts(wind: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """D-HW45: (the single stick, level, chain end left; one chain link, 3 x 3) cut from the `wind` frame."""
+    (r0, r1), (c0, c1) = STICK_ROWS, STICK_COLS
+    op = wind[..., 3] > 0
+    cols = wind[op][:, :3].astype(np.float64)
+    dark = wind[op][int((cols @ np.array([0.3, 0.59, 0.11])).argmin())]
+    body = wind[r0:r1 + 1, c0:c1 + 1]
+    if not (body[..., 3] > 0).all():
+        raise SystemExit("weapon_cut: the nunchaku stick's rows of the wind frame are not solid (STICK_ROWS / _COLS)")
+    cap = np.zeros((1, c1 - c0 + 1, 4), np.uint8)
+    cap[0, 1:-1] = dark
+    stick = np.rot90(np.concatenate([cap, body, cap]), 1).copy()
+    link = np.zeros((3, 3, 4), np.uint8)
+    link[1, :] = link[:, 1] = dark
+    link[1, 1] = wind[LINK_AT[0], LINK_AT[1]]
+    if link[1, 1, 3] == 0 or (link[1, 1] == dark).all():
+        raise SystemExit("weapon_cut: LINK_AT is not a chain px of the wind frame")
+    return stick, link
+
+
 def stone(a: np.ndarray) -> np.ndarray:
     out = a.copy()
     op = a[..., 3] > 0
@@ -252,11 +295,15 @@ def build_frames() -> tuple[dict, list[str]]:
             shape, stand = alt, True
         ramp = RAMPS.get(w.get("ramp")) if w.get("ramp") else None
         if shape == "nunchaku" and not stand:
-            named = {f: (recolour(sh[f"nunchaku_{f}"][0], ramp), NUNCHAKU_GRIP.get(f, sh[f"nunchaku_{f}"][1]))
-                     for f in NUNCHAKU}
-            out[wid] = {"shape": shape, "standIn": False, "frames": [named["rest"]] * ANGLES,
-                        "stone": [(stone(named["rest"][0]), named["rest"][1])] * ANGLES, "named": named,
-                        "namedStone": {f: (stone(a), g) for f, (a, g) in named.items()}}
+            def tint(a):
+                return recolour_all(a, ramp) if ramp and w.get("metal") else recolour(a, ramp)
+            named = {f: (tint(sh[f"nunchaku_{f}"][0]), NUNCHAKU_GRIP.get(f, sh[f"nunchaku_{f}"][1])) for f in NUNCHAKU}
+            stick, link = (tint(a) for a in stick_parts(sh[f"nunchaku_{STICK_FROM}"][0]))
+            out[wid] = {"shape": shape, "standIn": False,
+                        "frames": [turn(stick, STICK_GRIP, i * 360.0 / ANGLES) for i in range(ANGLES)],
+                        "stone": [turn(stone(stick), STICK_GRIP, i * 360.0 / ANGLES) for i in range(ANGLES)],
+                        "named": named, "namedStone": {f: (stone(a), g) for f, (a, g) in named.items()},
+                        "link": (link, (1.5, 1.5)), "linkStone": (stone(link), (1.5, 1.5))}
             continue
         base, grip = sh[shape]
         if w.get("length"):       # D-HW35: the three short staves made full-length, the plain shaft lengthened (weapon_lengthen)
@@ -302,11 +349,12 @@ def build(out_dir: Path) -> list[str]:
     ws, log = build_frames()
     items = []
     for wid, w in ws.items():
-        if "named" in w:          # never rotated: each named frame packed once, the angle slots point at `rest`
+        if "named" in w:          # each named frame packed once; D-HW45: the chain link, and the stick's 32 angles below
             for j, f in enumerate(NUNCHAKU):
                 items.append((wid, 2 * ANGLES + j, w["named"][f][0]))
                 items.append((wid, 3 * ANGLES + j, w["namedStone"][f][0]))
-            continue
+            items.append((wid, 4 * ANGLES, w["link"][0]))
+            items.append((wid, 4 * ANGLES + 1, w["linkStone"][0]))
         for i, (img, _) in enumerate(w["frames"]):
             items.append((wid, i, img))
         for i, (img, _) in enumerate(w["stone"]):
@@ -319,17 +367,14 @@ def build(out_dir: Path) -> list[str]:
 
         def rows(fr, off):
             return [row(off + i, img, g) for i, (img, g) in enumerate(fr)]
-        if "named" in w:
-            r0 = NUNCHAKU.index("rest")
-            e = {"shape": w["shape"], "frames": [row(2 * ANGLES + r0, *w["named"]["rest"])] * ANGLES,
-                 "stone": [row(3 * ANGLES + r0, *w["namedStone"]["rest"])] * ANGLES,
-                 "named": {f: row(2 * ANGLES + j, *w["named"][f]) for j, f in enumerate(NUNCHAKU)},
-                 "namedStone": {f: row(3 * ANGLES + j, *w["namedStone"][f]) for j, f in enumerate(NUNCHAKU)}}
-            weapons[wid] = e
-            continue
         e = {"shape": w["shape"], "frames": rows(w["frames"], 0), "stone": rows(w["stone"], ANGLES)}
         if w["standIn"]:
             e["standIn"] = True
+        if "named" in w:
+            e["named"] = {f: row(2 * ANGLES + j, *w["named"][f]) for j, f in enumerate(NUNCHAKU)}
+            e["namedStone"] = {f: row(3 * ANGLES + j, *w["namedStone"][f]) for j, f in enumerate(NUNCHAKU)}
+            e["twoStick"] = {"link": row(4 * ANGLES, *w["link"]), "linkStone": row(4 * ANGLES + 1, *w["linkStone"]),
+                             "reach": STICK_REACH, "length": STICK_LENGTH}
         weapons[wid] = e
     out_dir.mkdir(parents=True, exist_ok=True)
     Image.fromarray(page, "RGBA").save(out_dir / "weapons-ai.png", optimize=False)
@@ -404,9 +449,11 @@ def selftest() -> list[str]:
     if shape_scale("hammer") != 1.5 or shape_scale("great_axe") != 1.5 or shape_scale("long_sword") != 1.0 \
             or shape_scale("thor_hammer") != 1.5 or shape_scale("hammer", {"scale": 1.2}) != 1.2:
         fails.append("shape_scale: hammers and axes 1.5x, swords 1.0")
-    # the nunchaku: named frames, never rotated, `rest` in every angle slot
-    rod = np.zeros((9, 9, 4), np.uint8)
-    rod[1:8, 4] = (150, 100, 50, 255)
+    # the nunchaku: five named frames; D-HW45: one stick at 32 angles, its chain end STICK_REACH from the fist, a link
+    rod = np.zeros((32, 9, 4), np.uint8)
+    rod[1:31, 1:5] = (150, 100, 50, 255)
+    rod[1:31, [1, 4]] = (16, 16, 16, 255)
+    rod[13, 4] = (150, 170, 170, 255)
     import unittest.mock as M
     sh = {f"nunchaku_{f}": (rod, (4.0, 7.0)) for f in NUNCHAKU}
     with M.patch(f"{__name__}.shapes", return_value=sh), \
@@ -414,8 +461,19 @@ def selftest() -> list[str]:
             M.patch("gen.items_family.families", return_value={"iron_nunchaku": "nunchaku"}):
         ws, _ = build_frames()
     w = ws.get("iron_nunchaku")
-    if not w or sorted(w.get("named", {})) != sorted(NUNCHAKU) or any(f[0] is not w["named"]["rest"][0] for f in w["frames"]):
-        fails.append("nunchaku: five named frames, rest in every angle slot, no rotation")
+    if not w or sorted(w.get("named", {})) != sorted(NUNCHAKU) or len(w["frames"]) != ANGLES or w["link"][0].shape != (3, 3, 4):
+        fails.append("nunchaku: five named frames, one stick at 32 angles, a 3 x 3 link")
+    else:
+        for i in (0, 8, 16, 24):                # the stick's far px lies STICK_REACH from the fist, along angle i
+            img, g = w["frames"][i]
+            ys, xs = np.nonzero(img[..., 3] > 0)
+            r = math.radians(i * 360.0 / ANGLES)
+            along = (xs + 0.5 - g[0]) * -math.cos(r) + (ys + 0.5 - g[1]) * -math.sin(r)
+            if abs(along.max() - STICK_REACH) > 1.0 or along.min() < -(17 - STICK_GRIP[0]) - 1.0:
+                fails.append(f"nunchaku stick, angle {i}: reaches {along.max():.1f} px from the fist, want {STICK_REACH}")
+        r = recolour_all(rod, RAMPS["iron"])
+        if (r[5, 2, :3] == rod[5, 2, :3]).all() or not (r[5, 1, :3] == rod[5, 1, :3]).all():
+            fails.append("recolour_all: the wood moves onto the ramp, the outline stays")
     try:                                         # a `length:` naming an undrawn shape: a named error, not a KeyError
         length_shape("heal_staff", "stafff", {"staff": (rod, (4.0, 7.0))})
         fails.append("length_shape: an undrawn shape passed")

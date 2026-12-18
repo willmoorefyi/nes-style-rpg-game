@@ -9,6 +9,8 @@
  * instead of the fist band's patch. Every other weapon takes the paths below unchanged.
  * Pass HW-F: the sheet may hold one table a hold group (hammer and axe, staff ...); a frame with a row is placed by
  * the row alone (bladeHold.ts `placeHold`), so the idle hold, the midpoint grip and the carry grip are not consulted.
+ * D-HW45: a nunchaku is two sticks and a chain on every frame but the flail keys (twoStick.ts): the weapon sprite is
+ * the held stick, the chain and the second stick are TwoStickSprites' (a tucked second stick under the body).
  */
 import { Graphics, Sprite, Texture, type Container } from 'pixi.js';
 import type { ItemData } from '../../../types/index.js';
@@ -24,6 +26,8 @@ import { classOfSheet } from './weaponProfiles.js';
 import { handGrip } from './weaponHands.js';
 import { carryGripFor } from './carryGrip.js';
 import { bladeGrip, holdOf, placeHold, type BladeGrip, type HoldPlace } from './bladeHold.js';
+import { twoStickApplies, twoStickLayout } from './twoStick.js';
+import { TwoStickSprites } from './TwoStickSprites.js';
 
 export class HeroWeaponView {
   readonly weapon = new Sprite(Texture.EMPTY);
@@ -39,6 +43,8 @@ export class HeroWeaponView {
   private hold: HoldPlace | undefined;
   /** A named-frame weapon (the nunchaku) on `flail_whirl`: its frames alternate while the key holds. */
   private whirl: { g: Grip; wf: WeaponFrames; stone: boolean; tick: number } | null = null;
+  /** D-HW45: the chain and the second stick of a two-stick weapon (its layout is null on every other frame). */
+  readonly sticks = new TwoStickSprites(() => this.body);
 
   constructor(private body: Sprite, private readonly hero: HeroSheetFrames, private readonly art: WeaponArt) {
     for (const s of [this.weapon, this.fist, this.bar]) {
@@ -69,6 +75,10 @@ export class HeroWeaponView {
     this.hold = holdOf(hg);
     const wf = this.item && g ? this.art.frames(this.item) : null;
     this.whirl = wf?.named && g && name === 'flail_whirl' ? { g, wf, stone, tick: 0 } : null;
+    const two = this.art.motion?.twoStick;
+    const floor = this.hero.footRow === undefined ? undefined : this.hero.footRow + 1;   // the soles' bottom edge
+    this.sticks.show(two && wf?.twoStick && g && twoStickApplies(two, this.item?.family, name)
+      ? twoStickLayout(two, classOfSheet(this.hero.id), name, g, wf.twoStick, floor) : null, wf, stone, WEAPON_SCALE);
     this.placed = wf && g ? this.placeAt(name, g, wf, stone, 0) : null;
     this.weapon.visible = !!this.placed;
     // The z-order is the placement's (a hold override may change it, D-HW35), not only the recorded grip's.
@@ -98,14 +108,15 @@ export class HeroWeaponView {
 
   /** Place (and texture) the weapon at frame `name`: a named frame for a drawn-frame weapon, else its angle. */
   private placeAt(name: string, g: Grip, wf: WeaponFrames, stone: boolean, tick: number): Placement | null {
-    if (wf.named) {
+    const lay = this.sticks.layout;
+    if (wf.named && !lay) {
       const k = namedFrame(name, tick);
       const f = wf.named.frames[k];
       if (!f) return null;
       this.weapon.texture = (stone ? wf.named.stone : wf.named.textures)[k];
       return placeNamed(g, f, WEAPON_SCALE);
     }
-    const p = this.placeAngled(name, g, wf);
+    const p = lay ? placeWeapon(lay.held, wf.frames, WEAPON_SCALE) : this.placeAngled(name, g, wf);
     if (p) this.weapon.texture = (stone ? wf.stone : wf.textures)[p.index];
     return p;
   }
@@ -189,12 +200,18 @@ export class HeroWeaponView {
 
   /** Body (its local cell) united with the weapon box, local px. */
   extent(cell: Box): Box {
-    return this.placed ? unionBox(cell, this.placed.box) : cell;
+    return this.sticks.extent(this.placed ? unionBox(cell, this.placed.box) : cell);
   }
 
   private order(z: 'front' | 'back' = this.placed?.z ?? 'back'): void {
     const parent: Container | null = this.body.parent;
     if (!parent) return;
+    this.sticks.detach();
+    this.place(parent, z);
+    this.sticks.attach(this.fist);
+  }
+
+  private place(parent: Container, z: 'front' | 'back'): void {
     if (this.weapon.parent === parent && this.fist.parent === parent) {
       const w = parent.getChildIndex(this.weapon);
       const b = parent.getChildIndex(this.body);
@@ -226,5 +243,6 @@ export class HeroWeaponView {
       s.onRender = null;
       s.destroy();
     }
+    this.sticks.destroy();
   }
 }

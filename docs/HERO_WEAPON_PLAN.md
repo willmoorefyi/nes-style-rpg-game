@@ -1363,6 +1363,49 @@ grip by nearest source px.
     white mage has no type copies, so no heavy-type s1 copy is read for CAST. No other class's cast has the defect.
 
 
+- **D-HW45 (2026-12-18, the user's sprite review, item 4: the two-stick nunchaku).** The user: "I want them to appear
+  as they do in the classic bruce lee nunchuk pose - where he is holding the first one upright in his hand, and the
+  chain connects to the second which is tucked under his arm ... In all other poses ... I want the nunchuks to be
+  separated, with one in his hand and the other dangling forward ... I don't want it to look like a sandwich".
+  - **Art** (`gen/weapon_cut.py`). The nunchaku's 32 angle slots hold ONE stick (the hanging stick of the `wind`
+    frame, rows 15-29, its ends closed with the outline colour; 17 x 4 px level, chain end left, the fist's point 5 px
+    from the butt) turned like any weapon, instead of `rest` 32 times. The atlas entry gains `twoStick: {link,
+    linkStone, reach 11.5, length 16}`: a 3 x 3 chain link in the `wind` frame's chain colour. `iron_nunchaku` is
+    `metal: true` (`recolour_all`: every colour but the outline on the iron ramp), its five named frames too; the
+    wooden one's named frames and every other weapon are px-identical (re-packed; the frame manifest's
+    `weapons.files` re-recorded). The `rest` frame stays in `named` (and in the w3 render), shown by nothing.
+  - **Rule** (`src/scenes/battle/weapon/twoStick.ts`, twin `gen/hero_hw_nunchaku.py`; data `weapon-motion.yaml`
+    `twoStick`). On every frame but the flail keys (`flail_wind`, `flail_whirl`, `flail_snap`, `flail_b2`,
+    `flail_b3`, which keep their drawn frames; `flail_b1` hangs): the held stick through the fist at the frame's
+    hold-row angle, fist over it as the row says; chain links every 2 px from its far tip; the second stick hanging
+    straight down from a point 6 px forward (screen-left) and 3 px below that tip. Three guards keep it from lying
+    beside the held stick: under a raised stick (over 22.5 deg above level) it hangs at least 9 px forward of the
+    fist; from a stick pointing back (screen-right) it hangs 6 px past the tip on that side; a stick that would pass
+    the floor leans forward in whole 11.25 deg steps until its butt rests on it.
+  - **READY tuck** (`twoStick.tuck`, frames `ready`, `idle_b`). Per class: the held stick stands upright (`hold: 8`)
+    in front of the body with the fist over it, the chain runs to `pit` (the edge of the weapon arm on the chest),
+    and the second stick is drawn UNDER the body (`stick`: its chain end; `a`: 30, so its butt trails up and back),
+    so only the 4-5 px that pass the back show. Points read on each READY frame at 6x: monk `pit [31, 38]`, `stick
+    [43, 40]`; master `[30, 38]`, `[50, 42]`; ninja `[29, 40]`, `[46, 43]`. `ready_gauge` has its own body (the fist
+    raised) and hangs the stick.
+  - **Runtime.** `HeroWeaponView` places the held stick (its weapon sprite); `TwoStickSprites` owns the chain
+    (a container of link sprites) and the second stick, siblings of the body: the chain and a hanging stick just
+    under the fist sprite, a tucked stick under the body; they follow the body's transform, alpha, tint and
+    visibility like the weapon. A weapon whose atlas entry has no `twoStick`, or motion data without the block,
+    draws as before. Any class holding a nunchaku gets the hanging stick; only monk, master and ninja have tuck rows.
+  - **Python.** `hero_hw_review.Atlas.frame` composes a two-stick weapon through `hero_hw_nunchaku.compose`, so the
+    review tools show what the game shows. Not changed: `hero_weapon_visible` (V1) and `content_box` still measure
+    the `rest` frame for a nunchaku on non-flail frames.
+  - **Tests.** `tests/scenes/battle/weapon/twoStick.test.ts` (the maths, the no-sandwich invariant over all 32 hold
+    angles, the tuck rows, the validator, the layer order), `tests/data/hwNunchaku.test.ts` (Python / TS parity on
+    every frame of the three classes; the selftests). `nunchakuFrames.test.ts`: its `rest` case is now "an entry
+    without two-stick art".
+  - **Known, for the user's review** (`$TF_WIP_DIR/review/hw/nunchaku/index.html`, `hero_hw_nunchaku.py review`).
+    VICTORY and CHANT_B (the fist raised, the stick upright): the second stick hangs 9 px forward, parallel to the
+    held one, an "n" shape joined by the chain at the top. READY: little of the tucked stick shows (a stub behind the
+    back), and the fist covers most of the upright stick. DEFEND, VICTORY_B, OFFHAND: the hanging stick lies over the
+    torso. The chain is a straight line of links (no sag).
+
 - **D-HW43 (2026-12-18): ordered attack lists per weapon family.** The user: "each weapon class has an ordered list
   of attack animations to use, and that is matched to the character's animation sets. If a character has a 'heavy'
   attack for staffs, that is preferred and used. If they don't, it falls back to 'slash'. This works because every

@@ -3,11 +3,13 @@
  * profile or an ordered list of them (D-HW43), every profile its motion, the fallback chain ends on `attack`, class overrides name known families and
  * profiles; the idle hold (D-HW34) names known families, frame names, an angle and per-class numbers; the midpoint
  * grip (D-HW37) names known families and fractions; the weapon hands (D-HW38) in schemaValidationWeaponHands.ts; the
- * carry grip (D-HW39, the hammer carry) names known families, weapon-hands animations, a near-head fraction and angles.
+ * carry grip (D-HW39, the hammer carry) names known families, weapon-hands animations, a near-head fraction and angles;
+ * the two-stick nunchaku (D-HW45) in schemaValidationTwoStick.ts.
  */
 import { ValidationError } from './schemaValidation.js';
 import { MOTION_PROFILES, WEAPON_FAMILIES, type WeaponMotionData } from '../types/weapons.js';
 import { validateWeaponHands } from './schemaValidationWeaponHands.js';
+import { validateTwoStick } from './schemaValidationTwoStick.js';
 
 const EFFECTS = ['slash', 'impact', 'stab', 'blunt', 'whip', 'punch', 'claw', 'arrow', 'shot'];
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -62,6 +64,7 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
   // S11: a staff angle on a frame the staff is planted on would never show, so the planted frames are passed in.
   if (d.midGrip !== undefined) validateMidGrip(d.midGrip, stavesPlanted(d.idleHold, d.midGrip), anims);
   if (d.carryGrip !== undefined) validateCarryGrip(d.carryGrip, anims, d.midGrip);
+  if (d.twoStick !== undefined) validateTwoStick(d.twoStick, need);
   return data as WeaponMotionData;
 }
 

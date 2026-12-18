@@ -67,6 +67,13 @@ class Atlas:
         return body, fist, g, w
 
     def frame(self, cls: str, name: str, weapon: str | None) -> tuple[Image.Image, dict | None]:
+        if weapon and "twoStick" in self.w["weapons"].get(weapon, {}):     # D-HW45: two sticks and a chain
+            from gen import hero_hw_nunchaku as N
+            two = N.compose(self, cls, name, weapon, pad=PAD)
+            if two is not None:
+                im = Image.new("RGBA", two.size, BG)
+                im.alpha_composite(two)
+                return im.resize((im.width * S, im.height * S), Image.Resampling.NEAREST), self.entry(cls)["grips"].get(name)
         body, fist, g, w = self._layers(cls, name, weapon)
         im = Image.new("RGBA", (CELL + 2 * PAD, CELL + 2 * PAD), BG)
         if w and g["z"] == "back":

@@ -24,7 +24,7 @@ weapons:
   mythril_knife: {shape: knife, ramp: mythril}
   rune_knife: {shape: dagger, ramp: rune}
   wooden_nunchaku: {shape: nunchaku}
-  iron_nunchaku: {shape: nunchaku, ramp: iron}
+  iron_nunchaku: {shape: nunchaku, ramp: iron, metal: true}   # D-HW45: metal sticks (every colour on the ramp)
   staff: {shape: staff}
   iron_staff: {shape: staff, ramp: iron}
   power_staff: {shape: staff, ramp: gold}

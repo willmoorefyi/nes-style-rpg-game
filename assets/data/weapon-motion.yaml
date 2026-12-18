@@ -119,6 +119,32 @@ carryGrip:
   fraction: 0.8
   classes: {}
 
+# D-HW45, the two-stick nunchaku (user ruling 2026-12-18: "holding the first one upright in his hand, and the chain
+# connects to the second which is tucked under his arm ... In all other poses ... one in his hand and the other
+# dangling forward ... I don't want it to look like a sandwich"). A weapon of these families is drawn as two sticks
+# and a chain on every frame but the flail keys (which keep their drawn frames): the held stick through the fist at
+# the frame's hold-row angle; chain links every `step` native px from its far tip; the second stick hanging straight
+# down from a point `hang.forward` px toward the facing side (screen-left) and `hang.drop` px below that tip (from a
+# held stick that points back, screen-right, `forward` px past the tip on that side; under a raised one, pointing more
+# than 22.5 degrees above level, at least `hang.clear` px forward of the fist), so it is never beside the held stick. A
+# hanging stick that would pass the floor leans forward until its butt rests on it.
+# `tuck` (the READY stance and its breathing drop): per class, the held stick stands at `hold` (32-angle index, 8 =
+# upright) in front of the arm with the fist over it; the chain runs to `pit` [x, y] (cell native px: the gap under
+# the weapon arm), and the second stick lies BEHIND the body, its chain end at `pit`, pointing along `a` (32-angle
+# index of the direction its chain end points: 0 = screen-left, so its butt trails screen-right past the back).
+# Points chosen on each class's READY frame at 6x (src/scenes/battle/weapon/twoStick.ts; twin
+# assets-src/gen/hero_hw_nunchaku.py).
+twoStick:
+  families: [nunchaku]
+  step: 2
+  hang: {forward: 6, drop: 3, clear: 9}
+  tuck:
+    frames: [ready, idle_b]
+    classes:
+      monk: {hold: 8, pit: [31, 38], stick: [43, 40], a: 30}
+      master: {hold: 8, pit: [30, 38], stick: [50, 42], a: 30}
+      ninja: {hold: 8, pit: [29, 40], stick: [46, 43], a: 30}
+
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
 # animation it stays in ONE hand (it may change hands between animations); H7: a hand hidden behind the body still holds

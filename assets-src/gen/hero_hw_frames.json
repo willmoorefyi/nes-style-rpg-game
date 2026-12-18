@@ -3138,9 +3138,9 @@
  },
  "weapons": {
   "files": {
-   "weapons-ai.json": "c2f603ef30f0a06488a5f0b709e7700dd62fc24a",
-   "weapons-ai.png": "63a9c6a02e0b8214a90994f54d88fedd5591b1e6"
+   "weapons-ai.json": "b887a204e7b93adfb09afd8e2b9d7031089cd1bd",
+   "weapons-ai.png": "3253c52b23e3a91d21afd171085e3ae052f49739"
   },
-  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s."
+  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s. D-HW45 (user ruling 2026-12-18): the nunchaku's 32 angle slots hold one stick (cut from its `wind` frame) instead of `rest`, a chain link is added (`twoStick`), and the iron nunchaku is metal throughout (gen/weapons.yaml metal: true); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes."
  }
 }

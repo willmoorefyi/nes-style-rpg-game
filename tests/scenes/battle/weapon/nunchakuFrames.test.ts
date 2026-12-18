@@ -2,6 +2,8 @@
  * Pass HW P2 (docs/HERO_WEAPON_PLAN.md 2.5): the nunchaku is drawn per frame, never rotated. `rest` on every non-flail
  * gripping key and flail_b1 (it leaves READY), `wind` on flail_wind, `whirl_a` / `whirl_b` alternating every WHIRL_STEP render frames on
  * flail_whirl, `snap` on flail_snap / flail_b2 / flail_b3; each placed by its own grip point.
+ * D-HW45: `rest` is what an atlas entry WITHOUT `twoStick` shows (this fixture); the committed nunchaku carry it and
+ * draw two sticks and a chain on every non-flail frame (twoStick.test.ts), the flail keys as here.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -59,7 +61,7 @@ describe('pass HW P2: nunchaku named frames', () => {
     expect(p).toMatchObject({ index: -1, x: (30 - named.snap[4]) * 2, y: (40 - named.snap[5]) * 2, z: 'front' });
   });
 
-  it('the ready key shows rest; the snap shows snap; the whirl alternates while it holds', () => {
+  it('without two-stick art the ready key shows rest; the snap shows snap; the whirl alternates while it holds', () => {
     const { view, art, grip } = setup();
     const wf = art.frames(nunchaku)!;
     view.show('ready', false);

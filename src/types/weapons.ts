@@ -67,6 +67,21 @@ export interface WeaponMotionData {
   weaponHands?: WeaponHandsData;
   /** D-HW39 (hw-weapons-v4): the families gripped near the head on the idle and walk frames (carryGrip.ts). */
   carryGrip?: CarryGripData;
+  /** D-HW45: the families drawn as two sticks and a chain (src/scenes/battle/weapon/twoStick.ts). */
+  twoStick?: TwoStickData;
+}
+
+/** `weapon-motion.yaml` `twoStick` (D-HW45, the nunchaku; user ruling 2026-12-18). Native px of the hero's cell. */
+export interface TwoStickData {
+  families: WeaponFamily[];
+  /** Native px between chain links. */
+  step: number;
+  /** The hanging stick's top: `forward` px toward the facing side and `drop` px below the held stick's tip; under a
+   *  raised held stick at least `clear` px forward of the fist. */
+  hang: { forward: number; drop: number; clear: number };
+  /** The READY tuck: on `frames`, per class, the held stick's angle index (`hold`), where the chain ends (`pit`), and
+   *  the second stick behind the body: its chain end (`stick`) and the angle index it points (`a`). */
+  tuck?: { frames: string[]; classes: Record<string, { hold: number; pit: [number, number]; stick: [number, number]; a: number }> };
 }
 
 /** `weapon-motion.yaml` `carryGrip` (D-HW39, the hammer carry, user ruling 2026-12-13). */
