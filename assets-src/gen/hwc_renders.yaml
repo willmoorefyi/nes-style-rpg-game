@@ -1,0 +1,518 @@
+# Generated from the pilot's accepted review strips ($TF_WIP_DIR/review/hero-status/*.png); edit by hand when a sheet is replaced.
+note: 'Pass HW, the ChatGPT / Gemini web process (tools repo specs/chatgpt_hero_sprites.md). The accepted renders of the 2026-12-15..17 pilot,
+  inputs only: not yet recorded in hero_hw.yaml (no layout.json yet). `drawing`: the sheet with the real weapon (a reference); `rod`: its rod
+  copy, the file hero_hw.py record --marker rod cuts.'
+classes:
+  warrior:
+    s1:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/s1.jpeg
+        sha256: 888ad8941aac16857683470271210b2a0f2c42ecd1f4dfa5ca989cc74af64cca
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/s1.jpeg
+      rod:
+        file: user_art/warrior/hwc/s1-rod.jpeg
+        sha256: a0b6f865658ee785ff1a6c45e12cce8561da95df5aa3ccce242f3b2b449fc4ca
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/s1-rod.jpeg
+    s2:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/s2.jpeg
+        sha256: e70e9dd2d986f6450af0e00ea3637ac4c566e078fe94d314066bb353f4eeb75b
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/s2-2.jpeg
+      rod:
+        file: user_art/warrior/hwc/s2-rod.jpeg
+        sha256: d4d603e653465a8f74874c9c3f3d39e3a59461379efdea79b15d2a8c99416088
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/s2-rod.jpeg
+      note: S2's walk and run cells are not imported (the 2x2 sheets are)
+    offchant:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/offchant.jpeg
+        sha256: 248b6a5f395f2af8681f90667e29993d41b5c87141ade2dced9a8dfc1f3201b0
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/offchant.jpeg
+      rod:
+        file: user_art/warrior/hwc/offchant-rod.jpeg
+        sha256: d8244388aa85680c941e3bfe77d7b5f9ac92115e02fe3eae58d47b2d72204f3d
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/offchant-rod.jpeg
+      note: fix of S2's OFFHAND and CHANT_B
+    walk:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/walk.jpeg
+        sha256: 1616492794d0d38280eac31cef2bfb100b4c116a5cc462de7717510d08c04c6b
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/walk.jpeg
+      rod:
+        file: user_art/warrior/hwc/walk-rod.jpeg
+        sha256: 5b891c1dd2dca5d4280cfab84b061e317a1881ae27e783bcfa2470f2a903492d
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/walk-rod.jpeg
+    run:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/run.jpeg
+        sha256: 92e6e829fbb44017a628dd39addd6f1840d2e1411e9e0f465b3956bbd66ef7ab
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/run.jpeg
+      rod:
+        file: user_art/warrior/hwc/run-rod.jpeg
+        sha256: 9d3c66502dd992bddc4bc5656538697e86689c414a9fbd1080de1be1958d0073
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/run-rod.jpeg
+      note: frames 1-2
+    run_b:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/run_b.jpeg
+        sha256: 21a298f92da643ac14ac36e67675ffc46be3c9244d90cd5a31ce92f0d4006d35
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/run-b.jpeg
+      rod:
+        file: user_art/warrior/hwc/run_b-rod.jpeg
+        sha256: a384a1209ae3b159343a9cb6f98dde15d0bb97e34fbcdaaeb96fd890a4b12c3a
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/run-b-rod.jpeg
+      note: frames 3-4
+    slash:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/slash.jpeg
+        sha256: cc93d9982f4b5b10d40e85d25dc128b1b09cde37bfffdc3ebafa6bf845849217
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/slash.jpeg
+      rod:
+        file: user_art/warrior/hwc/slash-rod.jpeg
+        sha256: af652b3a465a9309c5e7a983f3a8a84eadf6f8757abb7894406b549366c4c7c0
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/slash-rod.jpeg
+    heavy:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/heavy.jpeg
+        sha256: d8369fd97e8dc9bc7fd910658e4a975c1136ea89765976bcfe37a6e5707b562f
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/heavy.jpeg
+      rod:
+        file: user_art/warrior/hwc/heavy-rod.jpeg
+        sha256: 0fa4a1152853ef9490b311f25d90e982536f2d2626580f6115f9bd6a3d2d57e7
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/heavy-rod.jpeg
+      note: axe
+    thrust:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/thrust.jpeg
+        sha256: fcf58476984a8f9464482eb46c197a0c3503be6dc87d209c40125ab41e45de2d
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/thrust.jpeg
+      rod:
+        file: user_art/warrior/hwc/thrust-rod.jpeg
+        sha256: b0940765da2930b701ef5054f8119123a6062e34dddb584224caeae90af21120
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/thrust-rod.jpeg
+      note: rapier
+    punch:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/warrior/hwc/punch.jpeg
+        sha256: 58d0ff34e4642ab54722cadc922ab675322b9e93dbe16318d617a4860b1210c7
+        from: $TF_WIP_DIR/packs/gemini-warrior/out/punch.jpeg
+      note: no weapon, no rod
+    walk_staff:
+      tool: ChatGPT web (GPT-6.2, medium thinking), playwright
+      drawing:
+        file: user_art/warrior/hwc/walk_staff.png
+        sha256: eaa0f4a216302c2aa997f6ec384c5676856f915ccc6d546a504bea875ceec1e3
+        from: $TF_WIP_DIR/packs/chatgpt-warrior-staff/out/walk.png
+      rod:
+        file: user_art/warrior/hwc/walk_staff-rod.png
+        sha256: 5318e38c0bac6ef4b9edbd63e58eba6f7e05bbe4b3ebd2ef14948f8775913ecd
+        from: $TF_WIP_DIR/packs/chatgpt-warrior-staff/out/walk-rod.png
+      note: a second carry (staff), the ChatGPT strict-prompt test
+  knight:
+    s1:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/knight/hwc/s1.jpeg
+        sha256: 71f4204e3b1cffe83775a3cc1402f596c22dd6494ca818a40985e90d4ae60cd7
+        from: $TF_WIP_DIR/packs/gemini-knight/out/s1.jpeg
+      rod:
+        file: user_art/knight/hwc/s1-rod.jpeg
+        sha256: 461b4aeaaf06a9847c4a9f1359fde9114eef7e7356f93f781fbffde7f1aad6c4
+        from: $TF_WIP_DIR/packs/gemini-knight/out/s1-rod.jpeg
+    s2:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/knight/hwc/s2.jpeg
+        sha256: b6584cd8d86a452088650172831473bf869e83ba70f2e29fb881699ef4cf391f
+        from: $TF_WIP_DIR/packs/gemini-knight/out/s2.jpeg
+      rod:
+        file: user_art/knight/hwc/s2-rod.jpeg
+        sha256: d6c9e40ed531c60ee9f4ceb8e7e1b91131295c739b3a6eab3c0b57f6f26fcf44
+        from: $TF_WIP_DIR/packs/gemini-knight/out/s2-rod.jpeg
+      note: S2's walk and run cells are not imported
+    walk:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/knight/hwc/walk.jpeg
+        sha256: e0930aee900069fad217461e66e78abfb373d1b4d402ab37377e2c4cee83a220
+        from: $TF_WIP_DIR/packs/gemini-knight/out/walk.jpeg
+      rod:
+        file: user_art/knight/hwc/walk-rod.jpeg
+        sha256: 2a6a4f1e870d8e200b0cfc8dcdf927f9642b7fceb1e8b6b9f2508620f3dc8b8e
+        from: $TF_WIP_DIR/packs/gemini-knight/out/walk-rod.jpeg
+    run:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/knight/hwc/run.jpeg
+        sha256: 1c0bedb3f9c994c4743f100ca9578498b0a4adc34a6150bf0aaccc527f60fed3
+        from: $TF_WIP_DIR/packs/gemini-knight/out/run.jpeg
+      rod:
+        file: user_art/knight/hwc/run-rod.png
+        sha256: d3da8610caf4f8760dbaea929cd95f3f0aa5f9b08984ec06f753925828eaeda1
+        from: $TF_WIP_DIR/packs/chatgpt-knight/out/run-rod.png
+      note: rod copy by ChatGPT from the attached Gemini run
+    slash:
+      tool: ChatGPT web (GPT-6.2, medium thinking), playwright
+      drawing:
+        file: user_art/knight/hwc/slash.png
+        sha256: fa9af0facf006892c18b388b1aac644b52656c29ab1a95c6855768bc01fcdc16
+        from: $TF_WIP_DIR/packs/chatgpt-knight/out/slash.png
+      rod:
+        file: user_art/knight/hwc/slash-rod.png
+        sha256: 1bd442c7454b9b157dc1c94a12940acf583614c9d7eef80534a6e82f5448328d
+        from: $TF_WIP_DIR/packs/chatgpt-knight/out/slash-rod.png
+      note: 'rod figure 1: cyan at both ends'
+    heavy:
+      tool: ChatGPT web (GPT-6.2, medium thinking), playwright
+      drawing:
+        file: user_art/knight/hwc/heavy.png
+        sha256: 2b46f36cc7632af6e6f03d0abeed30c81e647a92e3d247010d2c3312c47f81f4
+        from: $TF_WIP_DIR/packs/chatgpt-knight/out/heavy.png
+      rod:
+        file: user_art/knight/hwc/heavy-rod.png
+        sha256: e05f0e381730c0af129e3662f4ec10d788014df4bb4cccf02177bfb9cb3ce082
+        from: $TF_WIP_DIR/packs/chatgpt-knight/out/heavy-rod.png
+      note: axe
+    thrust:
+      tool: ChatGPT web (GPT-6.2, medium thinking), playwright
+      drawing:
+        file: user_art/knight/hwc/thrust.png
+        sha256: 39dbb2fbe5e23f4cf7ad5ba0b7ec1f99eedd5a304bbd412322e555978e556cbd
+        from: $TF_WIP_DIR/packs/chatgpt-knight/out/thrust.png
+      rod:
+        file: user_art/knight/hwc/thrust-rod.png
+        sha256: 6463f96bb7c09bf961751afa08623fde12772c4790146f881d42a3691b48944a
+        from: $TF_WIP_DIR/packs/chatgpt-knight/out/thrust-rod.png
+      note: 'rapier; the lunge is 84 px wide: over the 80 px cell'
+    punch:
+      tool: ChatGPT web (GPT-6.2, medium thinking), playwright
+      drawing:
+        file: user_art/knight/hwc/punch.png
+        sha256: e440ef6920f3b0a3c001ac82e3fdb7c9283b8fb334e1189f65321a65a8663ebe
+        from: $TF_WIP_DIR/packs/chatgpt-knight/out/punch.png
+      note: no weapon, no rod
+  black_mage:
+    s1:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_mage/hwc/s1.jpeg
+        sha256: 9ad0470f708dc55602839fb063b0d5370f81506f50d8751bc2c29f0ebcbdb0ee
+        from: $TF_WIP_DIR/packs/gemini-bm-v2/out/s1-staff.jpeg
+      rod:
+        file: user_art/black_mage/hwc/s1-rod.jpeg
+        sha256: aa958e0401dcac80fed666aa08975e0f0c98437f9e4a8afd80add7e39c35cb74
+        from: $TF_WIP_DIR/packs/gemini-bm-v2/out/s1-rod.jpeg
+    s2:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_mage/hwc/s2.jpeg
+        sha256: 466b06c0ef97c90f65b4589825e09719be8a92a462629f404cb345cecb761bb5
+        from: $TF_WIP_DIR/packs/gemini-bm-v2/out/s2-staff.jpeg
+      rod:
+        file: user_art/black_mage/hwc/s2-rod.jpeg
+        sha256: 6bcff5eb6d436457ddc402670dba9529a408aca331a0676292839cd12e9f7b53
+        from: $TF_WIP_DIR/packs/gemini-bm-v2/out/s2-rod.jpeg
+    staff_swing:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_mage/hwc/staff_swing.jpeg
+        sha256: 47ff8b5ac8e48de6e7d7b54bae7fcb617add3a3ec95a8b9bc3b5036b8f2868da
+        from: $TF_WIP_DIR/packs/gemini-bm-v2/out/s3-staff-2.jpeg
+      rod:
+        file: user_art/black_mage/hwc/staff_swing-rod.jpeg
+        sha256: 224b19451daeda07a7e787847155e20ab52d00793684a48c685c99de80141b91
+        from: $TF_WIP_DIR/packs/gemini-bm-v2/out/s3-rod-2.jpeg
+      note: two-handed staff swing (the mage override)
+    walk:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_mage/hwc/walk.jpeg
+        sha256: 8c45e7ad4123e0191caacd957925ad68143ae0e79361b20c25ff2568171a0918
+        from: $TF_WIP_DIR/packs/gemini-bm-walk/out/walk-2.jpeg
+      rod:
+        file: user_art/black_mage/hwc/walk-rod.jpeg
+        sha256: ebf1576a73bb8922c70380409a6a79c9a5eb8246e20512efeb3bd93422e07b39
+        from: $TF_WIP_DIR/packs/gemini-bm-walk/out/walk-2-marker.jpeg
+      note: 'OLD thick marker: needs a thin-rod copy'
+    run:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_mage/hwc/run.jpeg
+        sha256: e431cdbf20f7967b1450eaa01dfe389ebac3d0c0f33f47521417e9ade7b98a18
+        from: $TF_WIP_DIR/packs/gemini-bm-walk/out/run-2.jpeg
+      rod:
+        file: user_art/black_mage/hwc/run-rod.jpeg
+        sha256: 395a9e9428f8e052f5715478b7d5fad9139d9ad3846ed8812393365f78d8d843
+        from: $TF_WIP_DIR/packs/gemini-bm-walk/out/run-2-rod.jpeg
+    knife:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_mage/hwc/knife.jpeg
+        sha256: 5e0410b28d33bbaf862be08d255dc678112845b5a7b226c4a2a8e29073b1880f
+        from: $TF_WIP_DIR/packs/gemini-bm-weapons/out/knife-4.jpeg
+      rod:
+        file: user_art/black_mage/hwc/knife-rod.jpeg
+        sha256: a802133073f62739e067e2e9c583960d1bf73940b84e3b64c10be94efb2d7b1c
+        from: $TF_WIP_DIR/packs/gemini-bm-weapons/out/knife-4-rod-2.jpeg
+      note: thrust with a knife
+    slash:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_mage/hwc/slash.jpeg
+        sha256: 0b68b746a7775d78186d772e1d8a37d92648a5a97300fa78c7f8b62ef57a1bf9
+        from: $TF_WIP_DIR/packs/gemini-bm-weapons/out/slash.jpeg
+      rod:
+        file: user_art/black_mage/hwc/slash-rod.jpeg
+        sha256: dce4acf46aacdf569e219d5709ffdd4a0b0433ef5e250bf2b8b54e50f19361c8
+        from: $TF_WIP_DIR/packs/gemini-bm-weapons/out/slash-rod.jpeg
+    punch:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_mage/hwc/punch.jpeg
+        sha256: 22a3dbf59d095ea3a39140f5666d2fcdeb67546137b538ec8bcd9dcc1a641139
+        from: $TF_WIP_DIR/packs/gemini-bm-weapons/out/punch-2.jpeg
+      note: no weapon, no rod
+  black_wizard:
+    s1:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_wizard/hwc/s1.jpeg
+        sha256: db17be2e889d4b9142f61a30afe9b32049c5a5af1d0279f292dd3dd059b54091
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/s1-staff.jpeg
+      rod:
+        file: user_art/black_wizard/hwc/s1-rod.jpeg
+        sha256: a911c059e34ec1c0e33c51ea48831a879497d588dc0fa5e8c54722f8659b43cd
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/s1-rod.jpeg
+    s2:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_wizard/hwc/s2.jpeg
+        sha256: b39727786e062e649707aaa8006ac44d54189dcd82748f515ce4152cd6903875
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/s2-staff.jpeg
+      rod:
+        file: user_art/black_wizard/hwc/s2-rod.jpeg
+        sha256: d4338af2d5035f8ac04735818ee594de2804704ced9c260e03a1098a90d29553
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/s2-rod.jpeg
+    staff_swing:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_wizard/hwc/staff_swing.jpeg
+        sha256: 664f1b58abc369e76b7489528469f1387bdbda254d9028a382f200ad9e902ff5
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/s3-staff.jpeg
+      rod:
+        file: user_art/black_wizard/hwc/staff_swing-rod.jpeg
+        sha256: 6741a4f6b204914625e3285eeaf1f318f8f20437d6feaccb0a1016ca26685ad1
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/s3-rod.jpeg
+      note: two-handed staff swing
+    walk:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_wizard/hwc/walk.jpeg
+        sha256: b3e214cd767935acbec525be659559376f10b9a1f7c6616f3f1b2422d2974478
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/walk.jpeg
+      rod:
+        file: user_art/black_wizard/hwc/walk-rod.jpeg
+        sha256: f68bee0e69880551b893dc52bdbc547f062d7f897baa7539959a48306fea05ce
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/walk-rod.jpeg
+    run:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_wizard/hwc/run.jpeg
+        sha256: edce1e413db534a2c6aefd8697c982ccff41bb487e8b7661132d42193bcc7b32
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/run.jpeg
+      rod:
+        file: user_art/black_wizard/hwc/run-rod.jpeg
+        sha256: ab2337efefb3c043242aacf2d73b65add189fe8b857cc8f53b29190ca3b7c4e5
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/run-rod.jpeg
+    knife:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_wizard/hwc/knife.jpeg
+        sha256: a09663d51eb4acfa848154c36b740a8201e1d86cb8502e0bc764c3b5bcc1dcd2
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/knife.jpeg
+      rod:
+        file: user_art/black_wizard/hwc/knife-rod.jpeg
+        sha256: a10340c32e06ed6b73aefd912702c1c784de6be6e23ade03b01a0370263a2f03
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/knife-rod.jpeg
+      note: rod figure 1 has a small kink
+    slash:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_wizard/hwc/slash.jpeg
+        sha256: a89e29235ba7a2ea738d3facaa9aa30e8d9fc2ad8be9f2ae739d256ea725e467
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/slash.jpeg
+      rod:
+        file: user_art/black_wizard/hwc/slash-rod.jpeg
+        sha256: 41aa7b3c03733b85eca99d65325bec0df077a10081dda415455b0b1027c2cbd4
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/slash-rod.jpeg
+    punch:
+      tool: Gemini web (gemini.google.com, Nano Banana), playwright
+      drawing:
+        file: user_art/black_wizard/hwc/punch.jpeg
+        sha256: c6d4524d4b323efbff9513006f19c577c4ba6284906fe1a93b9770fad691934c
+        from: $TF_WIP_DIR/packs/gemini-black_wizard/out/punch.jpeg
+      note: no weapon, no rod
+  thief:
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/walk.png
+        sha256: 762feadf64b73c0a8bcbc1e4bce8379f24e980c3b3fb94046f9899c398e606dc
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/walk.png
+      rod:
+        file: user_art/thief/hwc/walk-rod.png
+        sha256: b9c8cbc23ff1f9674cbf123be8d7bf760a94839940c3acf2f724616ae25f308e
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/walk-rod.png
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/s1.png
+        sha256: 2657446614608db6e1a74fcd11379b4601c09c3feeae7a28306ba61894b9beaf
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/s1.png
+      rod:
+        file: user_art/thief/hwc/s1-rod.png
+        sha256: 5458907bbdb8c6e3e45d959cb1fa02ada8953043fb52f8d0da9898299b9042a2
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/s2.png
+        sha256: 7d39e651c3a557ec83cc1dd253af2dc456b334dec0388b1db8f3d40012cbcbfa
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/s2.png
+      rod:
+        file: user_art/thief/hwc/s2-rod.png
+        sha256: ad62516bdaf50bff6a7dd58ffde97e5c91a40750a210c04d5fa057937a21c7a4
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/s2-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/run.png
+        sha256: aa1171e26e21acf21138a3c490a1c31f86b2d1305d17a03b12272e45c8b80e11
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/run.png
+      rod:
+        file: user_art/thief/hwc/run-rod.png
+        sha256: 60bc30ba4527ba2c6c2af6a1712c77ad5106a3d0a198cf7a44803d70b566f0d1
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/slash.png
+        sha256: be9f592c4b01077664dac5770043137532167846fb9b74c327eff7e799b5684c
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/slash.png
+      rod:
+        file: user_art/thief/hwc/slash-rod.png
+        sha256: 8583c31df18f422b68d4adc04e8060a77826c95d6f70b82dd1b0ceeb25f843d7
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/slash-rod.png
+    thrust:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/thrust.png
+        sha256: e005ce5ac73f281515cb3791cdc77b61aef0a77f996fe34e95bab706d8515495
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/thrust.png
+      rod:
+        file: user_art/thief/hwc/thrust-rod.png
+        sha256: 2a151f926b0f21a115ca8532bd8e9c375ed23cd58e9b8e845f830ebe12e984a1
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/thrust-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/punch.png
+        sha256: 2e370e2650bc2030a294e0c7691ea392298d03eb3051474ef8a8eeeea729172e
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/punch.png
+  ninja:
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/walk.png
+        sha256: 383cd04c9dccefb00db170bc18c080569f36b0f97f1bf48e2896e10140f3d2b6
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/walk.png
+      rod:
+        file: user_art/ninja/hwc/walk-rod.png
+        sha256: f0a6cde60bc7ac472d636f4394e03e961649ad3d24ce4d4ee38be0257d7826de
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/walk-rod.png
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/s1.png
+        sha256: cc6a8e67c3d61710f9c4853b79e918ca4b3c2d89ce9d0167b6664570430c18cd
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/s1.png
+      rod:
+        file: user_art/ninja/hwc/s1-rod.png
+        sha256: 4ead5cde77d449713bc37da0c098ed802a038d9d46bcc878fa78138e5798afdb
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/s2.png
+        sha256: d85a30ca578d64f4262e7bd9c7978fa1a51635451dcc5385569a36392f108d4b
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/s2.png
+      rod:
+        file: user_art/ninja/hwc/s2-rod.png
+        sha256: e7c55d4145c77c54881ce9689d85b500342835087d9c89f25bd775862a8c6343
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/s2-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/slash.png
+        sha256: 07f8186653c745b33da178c8ff4181b7bbb740bb340a0436e666037a7d15d562
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/slash.png
+      rod:
+        file: user_art/ninja/hwc/slash-rod.png
+        sha256: b2ef10544f2a3cb683c1882c525b5a20d00b28522d7491a61e38ae5d8418ac08
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/slash-rod.png
+    heavy:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/heavy.png
+        sha256: 39a8ad9cb1567e21ad9b1390c29989891b3ed49206aafff5d5eb26b5a02c9e8c
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/heavy.png
+      rod:
+        file: user_art/ninja/hwc/heavy-rod.png
+        sha256: a15ec38a805e6291e02fe0643a17e902c0357f2e37d026389cb7874f418da159
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/heavy-rod.png
+    thrust:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/thrust.png
+        sha256: c979bd3110bd289e6d8673a0620024f99b676ab18f8a90e46245531afe4a87dd
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/thrust.png
+      rod:
+        file: user_art/ninja/hwc/thrust-rod.png
+        sha256: 6976fd07f10e7076b0e0eca3e989b921a50cd99c3a1016c074bb87774a9f346e
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/thrust-rod.png
+    flail:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/flail.png
+        sha256: 29a4313df35fc2b01754fc78bc45a74927b93f067ebba331fdc88f1284e1c187
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/flail.png
+      rod:
+        file: user_art/ninja/hwc/flail-rod.png
+        sha256: 3604b1ce2b4aba072e97bea195501087dbb2df468810340e1f92c547939453a0
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/flail-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/punch.png
+        sha256: 3b3796e999107e417c0936903aa8dae8579d3f5c6108e482d96a1ffe8e39669c
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/punch.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; frames 1 and 4 redrawn alone (sword in the far hand, clear of the legs) and pasted in; whole-sheet rod copy from the adopted drawing; user-approved 2026-12-17
+      drawing:
+        file: user_art/ninja/hwc/run.png
+        sha256: 549f0e79f10d1d0092d86016fb450f445ae18883e770b46fa110484761697d02
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/run.png
+      rod:
+        file: user_art/ninja/hwc/run-rod.png
+        sha256: 6413bcf41fe3e430b80972869a0bb485ba7062808317ffbcf59cec623557a729
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/run-rod.png

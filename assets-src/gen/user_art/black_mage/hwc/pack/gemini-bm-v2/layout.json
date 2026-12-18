@@ -1,0 +1,88 @@
+{
+ "boxes": {
+  "READY": [
+   40,
+   70,
+   316,
+   346
+  ],
+  "CAST": [
+   366,
+   70,
+   642,
+   346
+  ],
+  "HURT": [
+   692,
+   70,
+   968,
+   346
+  ],
+  "DOWN": [
+   40,
+   466,
+   316,
+   742
+  ],
+  "VICTORY": [
+   366,
+   466,
+   642,
+   742
+  ],
+  "KNEEL": [
+   692,
+   466,
+   968,
+   742
+  ],
+  "READY GAUGE": [
+   40,
+   862,
+   316,
+   1138
+  ],
+  "VICTORY B": [
+   366,
+   862,
+   642,
+   1138
+  ],
+  "DEFEND": [
+   692,
+   862,
+   968,
+   1138
+  ]
+ },
+ "scale": 3.45,
+ "foot": 76,
+ "sheets": {
+  "1": [
+   "READY",
+   "CAST",
+   "HURT",
+   "DOWN",
+   "VICTORY",
+   "KNEEL",
+   "READY GAUGE",
+   "VICTORY B",
+   "DEFEND"
+  ],
+  "2": [
+   "WALK A",
+   "WALK B",
+   "OFFHAND",
+   "CHANT B",
+   "ITEM",
+   "EVADE",
+   "RUN A",
+   "RUN B"
+  ],
+  "3": [
+   "SLASH WIND",
+   "SLASH STRIKE",
+   "SLASH FOLLOW"
+  ]
+ }
+}
