@@ -1,0 +1,87 @@
+{
+ "canvas": [
+  2304,
+  1728
+ ],
+ "keys": [
+  "OFFHAND",
+  "CHANT_B",
+  "ITEM",
+  "EVADE"
+ ],
+ "boxes": {
+  "OFFHAND": [
+   1664,
+   44,
+   2165,
+   552
+  ],
+  "CHANT_B": [
+   141,
+   609,
+   599,
+   1128
+  ],
+  "ITEM": [
+   936,
+   611,
+   1434,
+   1128
+  ],
+  "EVADE": [
+   1642,
+   645,
+   2145,
+   1128
+  ]
+ },
+ "grips": {
+  "OFFHAND": "front",
+  "CHANT_B": "front",
+  "ITEM": "front",
+  "EVADE": "front"
+ },
+ "heights": {
+  "OFFHAND": 70,
+  "CHANT_B": 70,
+  "ITEM": 70,
+  "EVADE": 65
+ },
+ "k_groups": [
+  [
+   "OFFHAND",
+   "CHANT_B"
+  ],
+  [
+   "ITEM",
+   "EVADE"
+  ]
+ ],
+ "scale": 7.229,
+ "ignore": [
+  [
+   136,
+   38,
+   630,
+   558
+  ],
+  [
+   916,
+   41,
+   1406,
+   558
+  ],
+  [
+   120,
+   1177,
+   660,
+   1704
+  ],
+  [
+   876,
+   1191,
+   1417,
+   1704
+  ]
+ ]
+}

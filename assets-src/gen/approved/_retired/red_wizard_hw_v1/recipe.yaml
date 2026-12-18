@@ -1,0 +1,473 @@
+red_wizard:
+  grips:
+    cast:
+      angle: 0.0
+      at:
+      - 56
+      - 52
+      lock: true
+      placed:
+      - 12
+      - 6
+      z: front
+    chant_b:
+      kind: none
+    defend:
+      stow: true
+    evade:
+      angle: 20.0
+      at:
+      - 32
+      - 47
+      lock: true
+      placed:
+      - 27
+      - 11
+      z: front
+    heavy_follow:
+      angle: 5.0
+      at:
+      - 14.8
+      - 64.6
+      lock: true
+      placed:
+      - 8
+      - 19
+    heavy_strike:
+      angle: 350.0
+      at:
+      - 16.9
+      - 61.1
+      lock: true
+      placed:
+      - 8
+      - 12
+    item:
+      angle: 290.0
+      at:
+      - 56
+      - 46
+      lock: true
+      placed:
+      - 15
+      - 5
+    kneel:
+      angle: 270.0
+      at:
+      - 14.0
+      - 56.0
+      lock: true
+      placed:
+      - 7
+      - 24
+      z: front
+    ready:
+      angle: 65.0
+      at:
+      - 24
+      - 39
+      lock: true
+      placed:
+      - 18
+      - 6
+      z: front
+    slash_follow:
+      angle: 330.0
+      at:
+      - 49.7
+      - 54.5
+      lock: true
+      placed:
+      - 16
+      - 15
+      z: front
+    slash_wind:
+      angle: 125.0
+      at:
+      - 57
+      - 23
+      lock: true
+      placed:
+      - 19
+      - 5
+      z: front
+    victory:
+      angle: 90.0
+      at:
+      - 21
+      - 9
+      lock: true
+      placed:
+      - 15
+      - 3
+    victory_b:
+      angle: 50.0
+      at:
+      - 25.0
+      - 35.0
+      lock: true
+      placed:
+      - 21
+      - 6
+      z: front
+    walk_a:
+      z: back
+    walk_b:
+      z: back
+  hand_colours:
+  - - 140
+    - 82
+    - 33
+  - - 173
+    - 107
+    - 57
+  - - 74
+    - 41
+    - 41
+  - - 107
+    - 107
+    - 115
+  renders:
+  - file: user_art/red_wizard/hw/hw-red_wizard-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: 7ea75240da5cffffbf11dc0e5fb207080d8526eb368403c1883e3d1210c07e59
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_wizard/hw/hw-red_wizard-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: e376aa60de93912b67fcbd2ff868c74ab285d08d18b471741c63956565858944
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_wizard/hw/hw-red_wizard-b1.png
+    job: b1
+    layout:
+      boxes:
+        HEAVY_FOLLOW:
+        - 680
+        - 398
+        - 956
+        - 674
+        HEAVY_RAISE:
+        - 68
+        - 398
+        - 344
+        - 674
+        HEAVY_STRIKE:
+        - 374
+        - 398
+        - 650
+        - 674
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+        THRUST_DRAW:
+        - 68
+        - 734
+        - 344
+        - 1010
+        THRUST_LUNGE:
+        - 374
+        - 734
+        - 650
+        - 1010
+        THRUST_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_FOLLOW: two_hand
+        HEAVY_RAISE: two_hand
+        HEAVY_STRIKE: two_hand
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+        THRUST_DRAW: front
+        THRUST_LUNGE: front
+        THRUST_RECOVER: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - HEAVY_RAISE
+      - HEAVY_STRIKE
+      - HEAVY_FOLLOW
+      - THRUST_DRAW
+      - THRUST_LUNGE
+      - THRUST_RECOVER
+      scale: 3.45
+    sha256: d35edd9bdd750efa87668d0502b2e029065cbd0d3d08f217f2ff5d615a2b4b81
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_wizard/hw/hw-red_wizard-b2.png
+    job: b2
+    layout:
+      boxes:
+        PUNCH_CHAMBER:
+        - 68
+        - 62
+        - 344
+        - 338
+        PUNCH_JAB:
+        - 374
+        - 62
+        - 650
+        - 338
+        PUNCH_RECOVER:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+      keys:
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: 27fbe93fed2dabbc387609607522bf62e8fb9662ebea5be5134ef213cd9123e5
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_wizard/hw/hw-red_wizard-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        ITEM:
+        - 374
+        - 62
+        - 650
+        - 338
+        VICTORY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        ITEM: front
+        VICTORY: front
+      keys:
+      - VICTORY
+      - ITEM
+      scale: 3.45
+    sha256: de36485e0f3e62aa6fad75231a1cb9f0a4b81454fcb6c635716c356f6acd00dc
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_wizard/hw/hw-red_wizard-fix2.png
+    job: fix2
+    layout:
+      boxes:
+        CHANT_B:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 68
+        - 62
+        - 344
+        - 338
+        VICTORY_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        KNEEL: front
+        VICTORY_B: front
+      keys:
+      - KNEEL
+      - VICTORY_B
+      - CHANT_B
+      scale: 3.45
+    sha256: 0bf3beec55a744949f7762d1025d0074a1b7b8388cc5b88324ff006b99782efc
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_wizard/hw/hw-red_wizard-fix3.png
+    job: fix3
+    layout:
+      boxes:
+        CAST:
+        - 68
+        - 62
+        - 344
+        - 338
+        DEFEND:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+      keys:
+      - CAST
+      - DEFEND
+      scale: 3.45
+    sha256: 6030bd8c4b722d8aa31bf35809ab37a78b38adef5f481936f0cc34c9c016fbc5
+    tool: ChatGPT (user Drive pipeline)

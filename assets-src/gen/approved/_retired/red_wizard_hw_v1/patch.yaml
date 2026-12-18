@@ -1,0 +1,128 @@
+# red_wizard: HW-S fix round 1 (stubs): leftover marker stubs at the hands, from the r1 sword evaluation (eval/results/r1/findings.tsv)
+red_wizard:
+  ready:
+    file: user_art/red_wizard/hw/patch/ready.png
+    sha256: d386ed5241931b36e8982e06fb28d6006cb9ea195066376c3374877e051977bb
+    region: [48, 51, 51, 54]
+    src: >-
+      hand-drawn at native resolution, no image model: the coat's red and its shadow beside the fist (as rows
+      42-47 of the same frame), the trim's orange, the fist's black outline
+    why: >-
+      r1 findings red_wizard ready, idle_b, kneel_in1, slash_b1 (Q6): a grey, dark-outlined hilt-like stub at
+      the lower left of the empty rear hand at the hip
+  ready_gauge:
+    file: user_art/red_wizard/hw/patch/ready_gauge.png
+    sha256: db1760edb5998b82b0ca79379ab79123452af5f3dd8b8937500c91d86b4076ba
+    region: [9, 29, 14, 37]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick erased; the fist's top outline closed in black
+    why: >-
+      r1 finding red_wizard ready_gauge (MINOR, Q6 unclear): an orange and grey stick end stands on top of the
+      sword fist and shows as an orange bump beside the blade above the guard
+  walk_b:
+    file: user_art/red_wizard/hw/patch/walk_b.png
+    sha256: 6ccc1d88f2d9e8bf5be060220e62606ecaae749b65f9f3aa3fa86e8d2533a9b7
+    region: [19, 53, 25, 60]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick erased below the fist; the fist's lower left,
+      which the stick crossed, redrawn in the glove's tan, brown and dark brown with a black outline under it
+    why: >-
+      r1 finding red_wizard walk_b (FAIL Q6): a grey stick with a tan tip pokes down-left out of the underside
+      of the sword fist, at an angle to the drawn blade
+  hurt:
+    file: user_art/red_wizard/hw/patch/hurt.png
+    sha256: 1ca5dd8511c001f8293ee45993d6fd5f6c94b9794cf854842c6f18b263bc0dd0
+    region: [23, 53, 33, 60]
+    src: >-
+      hand-drawn at native resolution, no image model: the grey px on the right painted as the fist's dark brown
+      edge and black outline; the grey end at the lower left erased, the fist's outline closed
+    why: >-
+      r1 finding red_wizard hurt (FAIL Q6): a small grey fragment on the right side of the sword fist, between
+      the hand and the coat (and its other end, grey, at the fist's lower left)
+  offhand:
+    file: user_art/red_wizard/hw/patch/offhand.png
+    sha256: d4ead87c18ab4d51fdf8ef9803f3fcbaabdfcc4db09bbb9dfbabfab1803b4984
+    region: [49, 44, 55, 49]
+    src: >-
+      hand-drawn at native resolution, no image model: the bar and its grey tip erased (the gap between coat and
+      forearm is background, as the open px at 49, 43 shows); the cuff's lower outline made black
+    why: >-
+      r1 finding red_wizard offhand (FAIL Q6): a dark bar with a grey tip runs from the coat to the underside of
+      the rear (sword) fist, not in line with the drawn blade
+  slash_follow:
+    file: user_art/red_wizard/hw/patch/slash_follow.png
+    sha256: 70036515c44b6fe3b015510e29ec9a97bcdd35747b9f3690b38e2c75595c2a6b
+    region: [51, 56, 56, 59]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub erased; the outline of the fist's underside and
+      of the coat edge below it closed in black
+    why: >-
+      r1 findings red_wizard slash_follow, slash_b3 (FAIL Q6): a grey stub with gold px sticks out of the right
+      side of the sword hand, sloping down-right
+  victory_b:
+    file: user_art/red_wizard/hw/patch/victory_b.png
+    sha256: 1f22752a74fd5c755c1cff8c8ed2bc4c8e4021208bcd599db2b825a7580eacd8
+    region: [22, 32, 33, 37]
+    src: >-
+      hand-drawn at native resolution, no image model: the grey px on the right painted in the dark brown and
+      brown of the collar's shadow beside them and black; the grey px on the left edge painted as the fist's
+      black outline and dark brown, the 1 px bulge of the outline erased
+    why: >-
+      r1 finding red_wizard victory_b (FAIL Q6): grey pieces on both sides of the sword fist, one to its right
+      toward the chin and one at its left edge under the guard
+  run_b:
+    file: user_art/red_wizard/hw/patch/run_b.png
+    sha256: 7a363b1fac49ce17a2b6913d4953e88f6c37f9ab859b680183eef01fe86a5b18
+    region: [36, 46, 37, 49]
+    src: >-
+      hand-drawn at native resolution, no image model: the upper grey px painted the glove's dark brown, the
+      lower one and its outline erased
+    why: >-
+      r1 finding red_wizard run_b (MINOR, Q6 unclear): single grey px on the right edge of the sword fist
+  evade:
+    file: user_art/red_wizard/hw/patch/evade.png
+    sha256: e948539350083b2ea0224362e874991e4b12c30c4a32d3adb9c6133ed937377d
+    region: [68, 40, 70, 42]
+    src: >-
+      hand-drawn at native resolution, no image model: the two grey px and their outline erased; the sleeve's
+      own outline stays
+    why: >-
+      r1 finding red_wizard evade (MINOR, Q6 unclear): two or three grey px hang under the raised hand at the
+      right edge
+  # HW-S fix round 2: art defects the round-2 blind judges failed (eval/results/r2/findings.tsv)
+  slash_wind:
+    file: user_art/red_wizard/hw/patch/slash_wind.png
+    sha256: ee21b1ae4749e9f5c60e5eac4bbcb1e348a3edac922ea91ca6b4b2822e10c3a8
+    region: [58, 14, 64, 20]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick, its grey base and their outline erased; the
+      fist's top right outline closed in black
+    why: >-
+      r2 finding red_wizard slash_wind (FAIL Q6; the other judge MINOR): an orange hilt-like stick with a grey
+      base rises from the raised fist and shows as a second prong beside the blade base
+  chant_b:
+    file: user_art/red_wizard/hw/patch/chant_b.png
+    sha256: 35c9834700097b50fbf7f20d521c051cbd184e8a4efc386c15348db93cc6afe8
+    region: [48, 40, 55, 48]
+    src: >-
+      the class's own closed rear fist of `offhand` (cell px x 56-63, y 41-49), copied 8 px left and 1 px up to
+      the coat's back edge at the waist, no image model
+    why: >-
+      r2 finding red_wizard chant_b (FAIL Q1, Q2, Q4, both judges): the weapon hand is hidden behind the coat
+      (D-HW40 H7), so the sword stuck out of the coat's back edge with no hand on it (ruling R7 (3): a fist
+      transplant)
+  # HW-S fix round 3: art defects the final-round blind judges failed (eval/results/r3/findings.tsv)
+  cast_gather:
+    file: user_art/red_wizard/hw/patch/cast_gather.png
+    sha256: 6b0ab039c8e8d70b383ba812d167f1f3fc1bd09331479b3ea8f8f69e93867bb0
+    region: [18, 38, 18, 39]
+    derived: true
+    src: >-
+      hand-drawn at native resolution, no image model: the doubled outline column (x 18, y 38-39) erased, so the
+      fist has READY's outline
+    why: >-
+      r3 findings red_wizard cast_gather (FAIL Q6, three of four judges, both sword units): a dark two-pixel
+      stub juts from the left side of the empty raised fist. The frame is the READY drawing warped toward the
+      cast (hero_drawn: a bridge); the warp doubles the column of the fist's thumb outline (READY: x 19, y
+      38-39), which then stands 2 px proud of the fist, and with the sword in the other hand nothing covers it
+

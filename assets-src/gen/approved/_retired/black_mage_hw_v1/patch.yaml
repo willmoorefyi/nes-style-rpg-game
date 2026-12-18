@@ -1,0 +1,119 @@
+black_mage:
+  cast:
+    file: user_art/black_mage/hw/patch/cast.png
+    sha256: 068eebc52bb61c4b997a7a7de8c787c615b257ef911f436464e1c21f86aa6bfd
+    region: [35, 27, 41, 28]
+    src: >-
+      hand-drawn at native resolution, no image model: two eyes of 1 x 2 px, (231, 198, 107) over (198, 165, 99), the
+      eye colours and size of his `walk_a` and `victory`. Their place is the a1 render's own eyes (render px x 509-511,
+      y 152-160 and x 527-529, y 155-160) through the importer's transform for the key (k 3.45, crop origin
+      (428, 84.5), placement offset (11, 6)): cell px (35.9, 27.9) and (41.1, 28.3)
+    why: >-
+      the user's playtest report (2026-12-13): "a chatgpt render removed the eyes of the black mage completely in the
+      cast_rise and cast poses". The render has both eyes; each is 1 art px wide and the importer's 0.87x majority
+      resample dropped them, so `cast` and its bridges `cast_rise` and `cast_release` had none
+  # HW-S fix round 1 (stubs): leftover marker stubs at the hands, from the r1 sword evaluation (eval/results/r1/findings.tsv)
+  defend:
+    file: user_art/black_mage/hw/patch/defend.png
+    sha256: a5fc3ab592a68c82cf66515abc5158f6946c3c40ab32dfddcc228f2be7eb9551
+    region: [62, 54, 64, 56]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's own outline
+      stays
+    why: >-
+      r1 finding black_mage defend (FAIL Q6): a small tan stub right of the rear fist still shows below the
+      guard
+  hurt:
+    file: user_art/black_mage/hw/patch/hurt.png
+    sha256: da4472beb7940568b6150426ec25b8bb82b088f2fef827e192f809b09fd5b157
+    region: [25, 57, 34, 64]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick and its outline erased below the fist; the navy
+      px in the fist's lower outline painted black
+    why: >-
+      r1 finding black_mage hurt (FAIL Q6): a tan stub hangs from the sword fist and shows right of the blade
+      root
+  kneel:
+    file: user_art/black_mage/hw/patch/kneel.png
+    sha256: 7464fce3d097c7ff090d3a24d68486a5b07d66d932e6998d69e49422e370c3b8
+    region: [14, 62, 17, 66]
+    src: >-
+      hand-drawn at native resolution, no image model: the nub and its outline erased; the blue px beside the
+      knee painted black as its outline
+    why: >-
+      r1 findings black_mage kneel, kneel_b, kneel_in2 (FAIL Q6): a thin blue-grey nub hangs under the fist and
+      shows right of the guard
+  slash_wind:
+    file: user_art/black_mage/hw/patch/slash_wind.png
+    sha256: 1390afc4ee8139866dfa60d84f635a032297b0817a8ada14bd970109c28d8f73
+    region: [56, 21, 60, 25]
+    src: >-
+      hand-drawn at native resolution, no image model: the spike erased; the fist's top outline closed in black
+    why: >-
+      r1 finding black_mage slash_wind (FAIL Q6): a tan spike above the upper hand shows left of the blade
+  run_a:
+    file: user_art/black_mage/hw/patch/run_a.png
+    sha256: 5e1c8979a624ffa202a4be192bd7f0b55bfa7f0994ceb3deadfbfe5027eb1d9a
+    region: [14, 45, 19, 49]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's own left
+      outline stays
+    why: >-
+      r1 finding black_mage run_a (MINOR, Q6 unclear): the tan stub left of the fist lies where the guard is
+  slash_follow:
+    file: user_art/black_mage/hw/patch/slash_follow.png
+    sha256: e1350332e8d876508b1367e2db4606fb7f43f6fbf13afba16b20abd80fca550f
+    region: [16, 60, 20, 64]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's own left
+      outline stays
+    why: >-
+      r1 findings black_mage slash_follow, slash_b3 (MINOR): the blue and tan stub left of the fist muddles the
+      hilt under the blade root
+  victory_b:
+    file: user_art/black_mage/hw/patch/victory_b.png
+    sha256: dee3dfe1b9c1b2e11fa17f0c7aa58ab0859a434c5af6404276833e86f20ed96c
+    region: [23, 32, 25, 35]
+    src: >-
+      hand-drawn at native resolution, no image model: the blue nub and its outline erased; the navy px at the
+      fist's edge painted black as its outline
+    why: >-
+      r1 finding black_mage victory_b (MINOR): a tiny blue leftover at the fist shows under the guard
+  # HW-S fix round 1b: held back by gate G13's box clause until ruling R20 (an erased stub may move the figure's
+  # box up to 8 px inward)
+  slash_strike:
+    file: user_art/black_mage/hw/patch/slash_strike.png
+    sha256: 09ca1ffca630a1b2e868b743051bac26d28653227baad90b2e8a3f2aa4dbf1ed
+    region: [2, 55, 9, 59]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick and its outline erased; the light tan px where
+      it met the fist painted black as the fist's left outline
+    why: >-
+      r1 findings black_mage slash_strike, slash_b2 (MINOR): the tan stick from the fist peeks beside the guard
+  # (revised in fix round 3: the same file also fills the 1 px hole in the face; `was` is the fix-round-1 file)
+  victory:
+    file: user_art/black_mage/hw/patch/victory.png
+    sha256: d9e49350d094bbe8983bd6a09e96f9f5d02fbb0591a54cc75b4ccd667c318d37
+    region: [25, 8, 34, 30]
+    was: [b8245ddc5f8a63173dc499a0661d97b547063ae648679250eadb4d3f24d56e6b]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick erased; the fist's top outline closed in black.
+      Fix round 3: the 1 px hole at (34, 30) filled with the face's own black; the stick's px are unchanged
+    why: >-
+      r1 finding black_mage victory (MINOR): a tan stick above the fist shows as a strip beside the blade base.
+      r3 finding black_mage victory (FAIL Q6; the other judge MINOR): a single enclosed see-through px inside the
+      dark face, left of the eyes, between the raised sleeve and the hat brim
+  # HW-S fix round 2: art defects the round-2 blind judges failed (eval/results/r2/findings.tsv)
+  kneel_in1:
+    file: user_art/black_mage/hw/patch/kneel_in1.png
+    sha256: 3f878d024b80097d7082e1d03e5da218c20a49db30992014e7e6532655829bb4
+    region: [34, 36, 34, 36]
+    derived: true
+    src: >-
+      hand-drawn at native resolution, no image model: READY's eye yellow at the place the dropped row's px
+      would have landed (READY's dim eye px (32, 30) lands at (29, 35): 3 px left, 5 down)
+    why: >-
+      r2 finding black_mage kneel_in1 (FAIL Q6): no eye under the hat brim, the neighbours have one. The frame
+      is the READY drawing squashed toward the kneel (hero_drawn: kneel_bridge.toward); the squash drops rows of
+      the middle band and READY's one bright eye px (37, 31) is in a dropped row
+

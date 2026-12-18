@@ -1,0 +1,49 @@
+{
+ "canvas": [
+  1877,
+  838
+ ],
+ "keys": [
+  "FLAIL_WIND",
+  "FLAIL_WHIRL",
+  "FLAIL_SNAP"
+ ],
+ "boxes": {
+  "FLAIL_WIND": [
+   149,
+   178,
+   508,
+   691
+  ],
+  "FLAIL_WHIRL": [
+   655,
+   209,
+   1133,
+   691
+  ],
+  "FLAIL_SNAP": [
+   1158,
+   227,
+   1759,
+   691
+  ]
+ },
+ "grips": {
+  "FLAIL_WIND": "front",
+  "FLAIL_WHIRL": "front",
+  "FLAIL_SNAP": "front"
+ },
+ "heights": {
+  "FLAIL_WIND": 69,
+  "FLAIL_WHIRL": 69,
+  "FLAIL_SNAP": 60
+ },
+ "k_groups": [
+  [
+   "FLAIL_WIND",
+   "FLAIL_WHIRL",
+   "FLAIL_SNAP"
+  ]
+ ],
+ "scale": 7.261
+}

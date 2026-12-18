@@ -1,0 +1,65 @@
+{
+ "canvas": [
+  1368,
+  1149
+ ],
+ "keys": [
+  "WALK_A",
+  "WALK_B",
+  "WALK_C",
+  "WALK_D"
+ ],
+ "boxes": {
+  "WALK_A": [
+   99,
+   52,
+   528,
+   516
+  ],
+  "WALK_B": [
+   740,
+   36,
+   1147,
+   521
+  ],
+  "WALK_C": [
+   99,
+   622,
+   525,
+   1103
+  ],
+  "WALK_D": [
+   740,
+   610,
+   1154,
+   1106
+  ]
+ },
+ "grips": {
+  "WALK_A": "front",
+  "WALK_B": "front",
+  "WALK_C": "front",
+  "WALK_D": "front"
+ },
+ "heights": {
+  "WALK_A": 70,
+  "WALK_B": 70,
+  "WALK_C": 70,
+  "WALK_D": 70
+ },
+ "k_groups": [
+  [
+   "WALK_A"
+  ],
+  [
+   "WALK_B"
+  ],
+  [
+   "WALK_C"
+  ],
+  [
+   "WALK_D"
+  ]
+ ],
+ "scale": 6.729
+}

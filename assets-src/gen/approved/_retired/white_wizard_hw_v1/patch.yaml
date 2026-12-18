@@ -1,0 +1,43 @@
+# white_wizard: HW-S fix round 1 (stubs): leftover marker stubs at the hands, from the r1 sword evaluation (eval/results/r1/findings.tsv)
+white_wizard:
+  offhand:
+    file: user_art/white_wizard/hw/patch/offhand.png
+    sha256: 49c7e33802294294e162f3de5feb39b86a752f6443739d0d25ce81ed97231711
+    region: [56, 49, 59, 53]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the cuff's, the hand's
+      and the robe's own outline stays
+    why: >-
+      r1 finding white_wizard offhand (FAIL Q6): a grey weapon-like stub hangs under the trailing hand and shows
+      under the hilt
+  kneel:
+    file: user_art/white_wizard/hw/patch/kneel.png
+    sha256: bb29b9188628ca1de6571143e783c9276366236f3f7dccdcdfb2e628445ce198
+    region: [13, 56, 16, 60]
+    src: >-
+      hand-drawn at native resolution, no image model: the thin stub under the fist and its outline erased; the
+      cuff's left outline closed in black
+    why: >-
+      r1 findings white_wizard kneel, kneel_b (MINOR): a px or two of an old stub shows beside the blade base
+      under the guard
+  # HW-S fix round 1b: victory was held back by gate G13's box clause until ruling R20; slash_follow until ruling
+  # R21 (ii) (its locked grip sat on the fragment: re-marked on the fist in hero_hw.yaml)
+  slash_follow:
+    file: user_art/white_wizard/hw/patch/slash_follow.png
+    sha256: a8c99cffb00d6748dcdef1446a40fe4b65a5a2895879da1ef46bcf58ffaa14d0
+    region: [51, 59, 56, 62]
+    src: >-
+      hand-drawn at native resolution, no image model: the yellow and skin px beyond the robe erased with their
+      outline; the yellow px in the robe's edge painted the robe's grey and a black outline
+    why: >-
+      r1 findings white_wizard slash_follow, slash_b3 (FAIL Q6): a small yellow fragment sticks out to the right
+      of the low fist
+  victory:
+    file: user_art/white_wizard/hw/patch/victory.png
+    sha256: 62124541cc2a5ab6e290234b3646f9de99eb7833d9f09bca13fae6c635a5e26b
+    region: [23, 11, 28, 15]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub erased; the fist's top outline closed in black
+    why: >-
+      r1 finding white_wizard victory (FAIL Q6): a grey and yellow weapon-like stub sticks out of the top of the
+      raised fist

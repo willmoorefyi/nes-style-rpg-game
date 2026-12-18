@@ -169,7 +169,8 @@ describe('D-HW38: the validator', () => {
     holds[0].animations = ['nap'];
     expect(() => validateWeaponMotion({ ...raw, idleHold: { ...(raw.idleHold as object), holds } })).toThrow(/animations/);
     const mid = JSON.parse(JSON.stringify(raw.midGrip)) as { classes: Record<string, { angles: Record<string, number> }> };
-    mid.classes.warrior.angles['ready@nap'] = 45;
+    // D-HW42b: every class is on rod copies (no midGrip row is left), so the bad angle is put on a row made here
+    mid.classes = { ...(mid.classes ?? {}), warrior: { angles: { 'ready@nap': 45 } } };
     expect(() => validateWeaponMotion({ ...raw, midGrip: mid })).toThrow(/@/);
   });
 });

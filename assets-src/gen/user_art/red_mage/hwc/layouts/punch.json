@@ -1,0 +1,49 @@
+{
+ "canvas": [
+  1858,
+  846
+ ],
+ "keys": [
+  "PUNCH_CHAMBER",
+  "PUNCH_JAB",
+  "PUNCH_RECOVER"
+ ],
+ "boxes": {
+  "PUNCH_CHAMBER": [
+   128,
+   130,
+   523,
+   731
+  ],
+  "PUNCH_JAB": [
+   622,
+   130,
+   1203,
+   731
+  ],
+  "PUNCH_RECOVER": [
+   1346,
+   130,
+   1735,
+   731
+  ]
+ },
+ "grips": {
+  "PUNCH_CHAMBER": "fist",
+  "PUNCH_JAB": "fist",
+  "PUNCH_RECOVER": "fist"
+ },
+ "heights": {
+  "PUNCH_CHAMBER": 71,
+  "PUNCH_JAB": 65,
+  "PUNCH_RECOVER": 70
+ },
+ "k_groups": [
+  [
+   "PUNCH_CHAMBER",
+   "PUNCH_JAB",
+   "PUNCH_RECOVER"
+  ]
+ ],
+ "scale": 8.414
+}

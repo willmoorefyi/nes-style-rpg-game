@@ -30,9 +30,14 @@ const classesOf = (g: string): string[] => (existsSync(`${TABLES}/${g}`)
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
 /** The groups turned on: staff (F4). A group is added here when its tables are committed. */
 const GROUPS = ['staff'];
+/** D-HW42b: a rod class has no hold table, so a group whose last table left (staff: the black mage) has nothing to gate. */
+const LIVE = GROUPS.filter((g) => classesOf(g).length > 0);
 
 describe('pass HW-F: the gates of the committed hold groups', () => {
-  it.each(GROUPS)('%s: its tables are committed and built into the sheets', (g) => {
+  it('the groups with a committed table are gated (none while every class is on rod copies, D-HW42b)', () => {
+    expect(LIVE.every((g) => GROUPS.includes(g))).toBe(true);
+  });
+  it.each(LIVE)('%s: its tables are committed and built into the sheets', (g) => {
     const classes = classesOf(g);
     expect(classes.length).toBeGreaterThan(0);
     for (const cls of classes) {
@@ -42,7 +47,7 @@ describe('pass HW-F: the gates of the committed hold groups', () => {
     }
   });
 
-  it.each(GROUPS)('%s: G1 to G10 and G15 on every committed table, and G10 against the runtime', (g) => {
+  it.each(LIVE)('%s: G1 to G10 and G15 on every committed table, and G10 against the runtime', (g) => {
     const dir = mkdtempSync(join(tmpdir(), 'hw-group-gates-'));
     let out: string;
     let cases: GateCase[];

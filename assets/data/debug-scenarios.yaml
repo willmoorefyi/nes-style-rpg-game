@@ -6414,3 +6414,529 @@
   items: {}
   gold: 100
   enemies: []
+# D-HW42b: one fight per rod-imported class and weapon family (the keys that weapon plays).
+- id: hw_knight_unarmed
+  name: "HW rod - knight with bare hands (unarmed)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_axe
+  name: "HW rod - knight with hand_axe (axe)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [hand_axe], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_claw
+  name: "HW rod - knight with cat_claw (claw)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [cat_claw], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_great_sword
+  name: "HW rod - knight with giant_sword (great_sword)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [giant_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_hammer
+  name: "HW rod - knight with hammer (hammer)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [hammer], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_katana
+  name: "HW rod - knight with masamune (katana)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_knife
+  name: "HW rod - knight with small_knife (knife)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [small_knife], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_rapier
+  name: "HW rod - knight with rapier (rapier)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [rapier], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_staff
+  name: "HW rod - knight with staff (staff)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_knight_sword
+  name: "HW rod - knight with short_sword (sword)"
+  party:
+    - { class: knight, name: HERO, level: 30, equipment: [short_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_monk_unarmed
+  name: "HW rod - monk with bare hands (unarmed)"
+  party:
+    - { class: monk, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_monk_katana
+  name: "HW rod - monk with masamune (katana)"
+  party:
+    - { class: monk, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_monk_nunchaku
+  name: "HW rod - monk with wooden_nunchaku (nunchaku)"
+  party:
+    - { class: monk, name: HERO, level: 30, equipment: [wooden_nunchaku], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_monk_staff
+  name: "HW rod - monk with staff (staff)"
+  party:
+    - { class: monk, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_master_unarmed
+  name: "HW rod - master with bare hands (unarmed)"
+  party:
+    - { class: master, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_master_katana
+  name: "HW rod - master with masamune (katana)"
+  party:
+    - { class: master, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_master_nunchaku
+  name: "HW rod - master with wooden_nunchaku (nunchaku)"
+  party:
+    - { class: master, name: HERO, level: 30, equipment: [wooden_nunchaku], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_master_staff
+  name: "HW rod - master with staff (staff)"
+  party:
+    - { class: master, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_white_mage_unarmed
+  name: "HW rod - white_mage with bare hands (unarmed)"
+  party:
+    - { class: white_mage, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_white_mage_hammer
+  name: "HW rod - white_mage with hammer (hammer)"
+  party:
+    - { class: white_mage, name: HERO, level: 30, equipment: [hammer], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_white_mage_katana
+  name: "HW rod - white_mage with masamune (katana)"
+  party:
+    - { class: white_mage, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_white_mage_staff
+  name: "HW rod - white_mage with staff (staff)"
+  party:
+    - { class: white_mage, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_white_wizard_unarmed
+  name: "HW rod - white_wizard with bare hands (unarmed)"
+  party:
+    - { class: white_wizard, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_white_wizard_hammer
+  name: "HW rod - white_wizard with hammer (hammer)"
+  party:
+    - { class: white_wizard, name: HERO, level: 30, equipment: [hammer], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_white_wizard_katana
+  name: "HW rod - white_wizard with masamune (katana)"
+  party:
+    - { class: white_wizard, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_white_wizard_staff
+  name: "HW rod - white_wizard with staff (staff)"
+  party:
+    - { class: white_wizard, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_mage_unarmed
+  name: "HW rod - red_mage with bare hands (unarmed)"
+  party:
+    - { class: red_mage, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_mage_great_sword
+  name: "HW rod - red_mage with giant_sword (great_sword)"
+  party:
+    - { class: red_mage, name: HERO, level: 30, equipment: [giant_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_mage_katana
+  name: "HW rod - red_mage with masamune (katana)"
+  party:
+    - { class: red_mage, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_mage_knife
+  name: "HW rod - red_mage with small_knife (knife)"
+  party:
+    - { class: red_mage, name: HERO, level: 30, equipment: [small_knife], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_mage_rapier
+  name: "HW rod - red_mage with rapier (rapier)"
+  party:
+    - { class: red_mage, name: HERO, level: 30, equipment: [rapier], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_mage_staff
+  name: "HW rod - red_mage with staff (staff)"
+  party:
+    - { class: red_mage, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_mage_sword
+  name: "HW rod - red_mage with short_sword (sword)"
+  party:
+    - { class: red_mage, name: HERO, level: 30, equipment: [short_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_wizard_unarmed
+  name: "HW rod - red_wizard with bare hands (unarmed)"
+  party:
+    - { class: red_wizard, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_wizard_claw
+  name: "HW rod - red_wizard with cat_claw (claw)"
+  party:
+    - { class: red_wizard, name: HERO, level: 30, equipment: [cat_claw], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_wizard_great_sword
+  name: "HW rod - red_wizard with giant_sword (great_sword)"
+  party:
+    - { class: red_wizard, name: HERO, level: 30, equipment: [giant_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_wizard_katana
+  name: "HW rod - red_wizard with masamune (katana)"
+  party:
+    - { class: red_wizard, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_wizard_knife
+  name: "HW rod - red_wizard with small_knife (knife)"
+  party:
+    - { class: red_wizard, name: HERO, level: 30, equipment: [small_knife], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_wizard_rapier
+  name: "HW rod - red_wizard with rapier (rapier)"
+  party:
+    - { class: red_wizard, name: HERO, level: 30, equipment: [rapier], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_wizard_staff
+  name: "HW rod - red_wizard with staff (staff)"
+  party:
+    - { class: red_wizard, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_red_wizard_sword
+  name: "HW rod - red_wizard with short_sword (sword)"
+  party:
+    - { class: red_wizard, name: HERO, level: 30, equipment: [short_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_unarmed
+  name: "HW rod - ninja with bare hands (unarmed)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_axe
+  name: "HW rod - ninja with hand_axe (axe)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [hand_axe], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_claw
+  name: "HW rod - ninja with cat_claw (claw)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [cat_claw], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_great_sword
+  name: "HW rod - ninja with giant_sword (great_sword)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [giant_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_hammer
+  name: "HW rod - ninja with hammer (hammer)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [hammer], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_katana
+  name: "HW rod - ninja with masamune (katana)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_knife
+  name: "HW rod - ninja with small_knife (knife)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [small_knife], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_nunchaku
+  name: "HW rod - ninja with wooden_nunchaku (nunchaku)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [wooden_nunchaku], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_rapier
+  name: "HW rod - ninja with rapier (rapier)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [rapier], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_staff
+  name: "HW rod - ninja with staff (staff)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_ninja_sword
+  name: "HW rod - ninja with short_sword (sword)"
+  party:
+    - { class: ninja, name: HERO, level: 30, equipment: [short_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_thief_unarmed
+  name: "HW rod - thief with bare hands (unarmed)"
+  party:
+    - { class: thief, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_thief_katana
+  name: "HW rod - thief with masamune (katana)"
+  party:
+    - { class: thief, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_thief_knife
+  name: "HW rod - thief with small_knife (knife)"
+  party:
+    - { class: thief, name: HERO, level: 30, equipment: [small_knife], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_thief_rapier
+  name: "HW rod - thief with rapier (rapier)"
+  party:
+    - { class: thief, name: HERO, level: 30, equipment: [rapier], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_thief_sword
+  name: "HW rod - thief with coral_sword (sword)"
+  party:
+    - { class: thief, name: HERO, level: 30, equipment: [coral_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_wizard_unarmed
+  name: "HW rod - black_wizard with bare hands (unarmed)"
+  party:
+    - { class: black_wizard, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_wizard_claw
+  name: "HW rod - black_wizard with cat_claw (claw)"
+  party:
+    - { class: black_wizard, name: HERO, level: 30, equipment: [cat_claw], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_wizard_katana
+  name: "HW rod - black_wizard with masamune (katana)"
+  party:
+    - { class: black_wizard, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_wizard_knife
+  name: "HW rod - black_wizard with small_knife (knife)"
+  party:
+    - { class: black_wizard, name: HERO, level: 30, equipment: [small_knife], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_wizard_staff
+  name: "HW rod - black_wizard with staff (staff)"
+  party:
+    - { class: black_wizard, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_unarmed
+  name: "HW rod - warrior with bare hands (unarmed)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_axe
+  name: "HW rod - warrior with hand_axe (axe)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [hand_axe], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_great_sword
+  name: "HW rod - warrior with giant_sword (great_sword)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [giant_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_hammer
+  name: "HW rod - warrior with hammer (hammer)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [hammer], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_katana
+  name: "HW rod - warrior with masamune (katana)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_knife
+  name: "HW rod - warrior with small_knife (knife)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [small_knife], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_rapier
+  name: "HW rod - warrior with rapier (rapier)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [rapier], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_staff
+  name: "HW rod - warrior with staff (staff)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_warrior_sword
+  name: "HW rod - warrior with short_sword (sword)"
+  party:
+    - { class: warrior, name: HERO, level: 30, equipment: [short_sword], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_mage_unarmed
+  name: "HW rod - black_mage with bare hands (unarmed)"
+  party:
+    - { class: black_mage, name: HERO, level: 30, equipment: [], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_mage_katana
+  name: "HW rod - black_mage with masamune (katana)"
+  party:
+    - { class: black_mage, name: HERO, level: 30, equipment: [masamune], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_mage_knife
+  name: "HW rod - black_mage with small_knife (knife)"
+  party:
+    - { class: black_mage, name: HERO, level: 30, equipment: [small_knife], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+- id: hw_black_mage_staff
+  name: "HW rod - black_mage with staff (staff)"
+  party:
+    - { class: black_mage, name: HERO, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]

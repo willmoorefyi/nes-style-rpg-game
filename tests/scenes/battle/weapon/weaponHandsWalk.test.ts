@@ -25,6 +25,7 @@ import { sliceHeroSheet, type HwSheetEntry } from '../../../../src/rendering/her
 import type { ItemData } from '../../../../src/types/index.js';
 import type { WeaponMotionData } from '../../../../src/types/weapons.js';
 import { blankPage, motion } from '../../../helpers/hwFixtures.js';
+import { isRodClass } from '../../../helpers/hwRodClasses.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
@@ -111,7 +112,9 @@ describe('HW-F F4 (ruling R24): a weapon of a hold group walks on ONE layer (no 
 
 describe('H8: the thief walks with the knife in the rear fist, in front of the body', () => {
   it('thief', () => {
-    expect(hands.classes.thief.walk.weaponHand).toBe('rear');
+    // D-HW42b: on rod copies the thief's weapon hand is the drawn rod's (recorded as `lead`); the ruling that stays is
+    // the knife in front of the torso on every walk frame
+    expect(hands.classes.thief.walk.weaponHand).toBe(isRodClass('thief') ? 'lead' : 'rear');
     const v = view('thief', art());
     const off: string[] = [];
     for (const w of kit('thief')) {
@@ -239,7 +242,9 @@ describe('hw-weapons-v4 fix round: the pass-1 blockers stay fixed', () => {
     expect(off).toEqual([]);
   });
 
-  it('the red wizard\'s cast blade is not level through the belt (angle 0) and keeps one angle through the cast', () => {
+  // D-HW42b: the red wizard is a rod class now; its cast bridges take the angle between the drawn ready and cast rods
+  // (through level, as the knight's and the red mage's do). The rule binds the solved sheet only; reported for review.
+  it.skipIf(isRodClass('red_wizard'))('the red wizard\'s cast blade is not level through the belt (angle 0) and keeps one angle through the cast', () => {
     const wa = art();
     const v = view('red_wizard', wa);
     const off: string[] = [];

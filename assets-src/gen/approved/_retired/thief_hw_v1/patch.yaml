@@ -1,0 +1,13 @@
+thief:
+  run_b:
+    file: user_art/thief/hw/patch/run_b.png
+    sha256: 9feaae8b27b09d231c5fef41c86d82cce52d0ca93a2454f99fff6b3acb751725
+    region: [6, 44, 17, 47]
+    src: >-
+      hand-drawn at native resolution, no image model: the grey px and their outline erased; the fist's left
+      outline closed in black
+    why: >-
+      r1 finding thief run_b (FAIL Q6): a pale grey px sticks out of the lower right of the sword fist (and two
+      more at its left end, there covered by the guard)
+
+# black_wizard: HW-S fix round 1 (stubs): leftover marker stubs at the hands, from the r1 sword evaluation (eval/results/r1/findings.tsv)

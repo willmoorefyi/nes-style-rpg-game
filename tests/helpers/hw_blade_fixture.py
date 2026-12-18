@@ -31,7 +31,7 @@ from gen import hero_hw_blade as HB           # noqa: E402
 from gen.hero_hand import _mask               # noqa: E402
 from gen.hero_hw_poses import HoldAtlas       # noqa: E402
 
-CLS = "red_wizard"
+CLS = "ninja"
 FIX = ROOT / "tests" / "fixtures" / "hwBladeHold"
 CELL = HWA.CELL
 

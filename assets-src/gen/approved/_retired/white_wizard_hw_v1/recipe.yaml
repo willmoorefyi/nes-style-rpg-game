@@ -1,0 +1,378 @@
+white_wizard:
+  grips:
+    cast:
+      angle: 315.0
+      at:
+      - 59.5
+      - 51.5
+      lock: true
+      placed:
+      - 8
+      - 6
+    chant_b:
+      angle: 315.0
+      at:
+      - 49
+      - 50.5
+      lock: true
+      placed:
+      - 11
+      - 6
+    defend:
+      angle: 190.0
+      at:
+      - 64.5
+      - 50.5
+      lock: true
+      placed:
+      - 8
+      - 5
+    heavy_follow:
+      angle: 5.0
+      at:
+      - 16
+      - 70.5
+      lock: true
+      placed:
+      - 3
+      - 19
+      second:
+      - 26
+      - 69.5
+    heavy_strike:
+      angle: 350.0
+      at:
+      - 19.5
+      - 59
+      lock: true
+      placed:
+      - 8
+      - 12
+      second:
+      - 28.5
+      - 55.5
+    hurt:
+      angle: 265.0
+      at:
+      - 30
+      - 49
+      lock: true
+      placed:
+      - 24
+      - 12
+    kneel:
+      angle: 250.0
+      at:
+      - 15.5
+      - 51.5
+      lock: true
+      placed:
+      - 11
+      - 22
+    punch_recover:
+      angle: 0.0
+      at:
+      - 24
+      - 34
+      lock: true
+      placed:
+      - 14
+      - 5
+    slash_follow:
+      angle: 23.0
+      at:
+      - 46.5
+      - 57.0
+      lock: true
+      placed:
+      - 14
+      - 15
+    walk_a:
+      z: back
+    walk_b:
+      angle: 325.0
+      at:
+      - 24.4
+      - 51.8
+      lock: true
+      placed:
+      - 18
+      - 6
+      z: back
+  renders:
+  - file: user_art/white_wizard/hw/hw-white_wizard-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: b1d939ef5829a18c329f72bb2977f9e38312676d414b31c39a660799bf43aca1
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/white_wizard/hw/hw-white_wizard-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: e8bc32f87482af8570f914f3f4d50c62e09786935d283ba9e6b3bb922df3affd
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/white_wizard/hw/hw-white_wizard-b1.png
+    job: b1
+    layout:
+      boxes:
+        HEAVY_FOLLOW:
+        - 680
+        - 398
+        - 956
+        - 674
+        HEAVY_RAISE:
+        - 68
+        - 398
+        - 344
+        - 674
+        HEAVY_STRIKE:
+        - 374
+        - 398
+        - 650
+        - 674
+        PUNCH_CHAMBER:
+        - 68
+        - 734
+        - 344
+        - 1010
+        PUNCH_JAB:
+        - 374
+        - 734
+        - 650
+        - 1010
+        PUNCH_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_FOLLOW: two_hand
+        HEAVY_RAISE: two_hand
+        HEAVY_STRIKE: two_hand
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - HEAVY_RAISE
+      - HEAVY_STRIKE
+      - HEAVY_FOLLOW
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: 903727db1a3a2af4e7fb5c4655179819dce0e634171da62580b1c96afc5c2241
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/white_wizard/hw/hw-white_wizard-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        EVADE:
+        - 68
+        - 398
+        - 344
+        - 674
+        ITEM:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        VICTORY_B:
+        - 374
+        - 398
+        - 650
+        - 674
+        WALK_A:
+        - 374
+        - 62
+        - 650
+        - 338
+        WALK_B:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        EVADE: front
+        ITEM: front
+        READY: front
+        VICTORY_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - READY
+      - WALK_A
+      - WALK_B
+      - EVADE
+      - VICTORY_B
+      - ITEM
+      scale: 3.45
+    sha256: 0728ce92587093667dcb6968809d5573d14a7e05b9320eb1b17492f3068fcc71
+    tool: ChatGPT (user Drive pipeline)

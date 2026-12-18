@@ -1,0 +1,39 @@
+{
+ "canvas": [
+  2688,
+  1512
+ ],
+ "keys": [
+  "OFFHAND",
+  "CHANT_B"
+ ],
+ "boxes": {
+  "OFFHAND": [
+   162,
+   141,
+   1255,
+   1402
+  ],
+  "CHANT_B": [
+   1516,
+   162,
+   2515,
+   1413
+  ]
+ },
+ "grips": {
+  "OFFHAND": "front",
+  "CHANT_B": "front"
+ },
+ "heights": {
+  "OFFHAND": 63,
+  "CHANT_B": 68
+ },
+ "k_groups": [
+  [
+   "OFFHAND",
+   "CHANT_B"
+  ]
+ ],
+ "scale": 19.023
+}

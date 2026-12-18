@@ -1,0 +1,601 @@
+white_mage:
+  grips:
+    defend:
+      angle: 210.0
+      at:
+      - 63
+      - 50.5
+      lock: true
+      placed:
+      - 12
+      - 6
+    heavy_follow:
+      angle: 5.0
+      at:
+      - 18
+      - 70
+      lock: true
+      placed:
+      - 2
+      - 19
+      second:
+      - 26.5
+      - 69
+    heavy_raise:
+      at:
+      - 47.5
+      - 14
+      placed:
+      - 21
+      - 3
+    heavy_strike:
+      angle: 350.0
+      at:
+      - 21.4
+      - 59.2
+      lock: true
+      placed:
+      - 16
+      - 12
+    hurt:
+      angle: 225.0
+      at:
+      - 67.38
+      - 46.62
+      lock: true
+      placed:
+      - 19
+      - 12
+    item:
+      kind: none
+    kneel:
+      angle: 270.0
+      at:
+      - 22.5
+      - 52
+      lock: true
+      placed:
+      - 16
+      - 23
+    offhand:
+      at:
+      - 60
+      - 48.5
+      placed:
+      - 0
+      - 9
+    ready:
+      angle: 330.0
+      at:
+      - 18.0
+      - 52.0
+      lock: true
+      placed:
+      - 14
+      - 6
+      z: front
+    ready_gauge:
+      at:
+      - 15
+      - 29.5
+      placed:
+      - 10
+      - 6
+    run_b:
+      at:
+      - 14.5
+      - 45.5
+      placed:
+      - 5
+      - 11
+    slash_follow:
+      angle: 200.0
+      at:
+      - 46.5
+      - 52.5
+      lock: true
+      placed:
+      - 18
+      - 15
+    slash_wind:
+      angle: 124.0
+      at:
+      - 54.23
+      - 17.14
+      lock: true
+      placed:
+      - 17
+      - 5
+    walk_a:
+      angle: 310.0
+      at:
+      - 18.5
+      - 51
+      lock: true
+      placed:
+      - 12
+      - 6
+      z: back
+    walk_b:
+      z: back
+  hand_colours:
+  - - 231
+    - 173
+    - 115
+  - - 239
+    - 214
+    - 206
+  palette:
+  - - 6
+    - 4
+    - 10
+  - - 24
+    - 8
+    - 24
+  - - 99
+    - 66
+    - 49
+  - - 99
+    - 99
+    - 107
+  - - 140
+    - 140
+    - 140
+  - - 156
+    - 107
+    - 66
+  - - 181
+    - 181
+    - 173
+  - - 189
+    - 189
+    - 181
+  - - 198
+    - 33
+    - 57
+  - - 214
+    - 214
+    - 206
+  - - 231
+    - 173
+    - 115
+  - - 231
+    - 231
+    - 222
+  - - 239
+    - 214
+    - 206
+  - - 239
+    - 231
+    - 222
+  renders:
+  - file: user_art/white_mage/hw/hw-white_mage-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: c08a1d559eec7a5ef0898da532447392f19f3f9b97defbb696641bc345e95b78
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/white_mage/hw/hw-white_mage-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: e46b281dad27bd6446cd5e32096cf09099b78ae2bb9943f66bd1b4d9f719c4a5
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/white_mage/hw/hw-white_mage-b1.png
+    job: b1
+    layout:
+      boxes:
+        HEAVY_FOLLOW:
+        - 680
+        - 398
+        - 956
+        - 674
+        HEAVY_RAISE:
+        - 68
+        - 398
+        - 344
+        - 674
+        HEAVY_STRIKE:
+        - 374
+        - 398
+        - 650
+        - 674
+        PUNCH_CHAMBER:
+        - 68
+        - 734
+        - 344
+        - 1010
+        PUNCH_JAB:
+        - 374
+        - 734
+        - 650
+        - 1010
+        PUNCH_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_FOLLOW: two_hand
+        HEAVY_RAISE: two_hand
+        HEAVY_STRIKE: two_hand
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - HEAVY_RAISE
+      - HEAVY_STRIKE
+      - HEAVY_FOLLOW
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: 2bfbd851c6e8a0886afb1d5999b050c6cba735b618a49c38eba0ba3462554efc
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/white_mage/hw/hw-white_mage-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        EVADE:
+        - 374
+        - 62
+        - 650
+        - 338
+        HEAVY_STRIKE:
+        - 374
+        - 398
+        - 650
+        - 674
+        ITEM:
+        - 68
+        - 398
+        - 344
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        VICTORY_B:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        EVADE: front
+        HEAVY_STRIKE: two_hand
+        ITEM: front
+        READY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - EVADE
+      - VICTORY_B
+      - ITEM
+      - HEAVY_STRIKE
+      scale: 3.45
+    sha256: 138fde486c9c37e0119a6891b0c30fcbfaf0507f8f95e954c0325611a582c0a4
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-kneel.png
+    job: fix2-kneel
+    layout:
+      boxes:
+        KNEEL:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        KNEEL: front
+      k_from: a1
+      keys:
+      - KNEEL
+      scale: 3.45
+    sha256: 23267206c453807b55ed4eee94e56ba90447087c45c753e755c89a7acd9a54d4
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-poses-a1.png
+    job: fix2-poses-a1
+    layout:
+      boxes:
+        DEFEND:
+        - 68
+        - 62
+        - 344
+        - 338
+        HURT:
+        - 374
+        - 62
+        - 650
+        - 338
+        VICTORY:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        DEFEND: back
+        HURT: front
+        VICTORY: front
+      k_from: a1
+      keys:
+      - DEFEND
+      - HURT
+      - VICTORY
+      scale: 3.45
+    sha256: f2efb7c32dd0bdbaac62d425b2474df2cc4df6eca5aa41b700f2f04346740d8a
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-poses-a2.png
+    job: fix2-poses-a2
+    layout:
+      boxes:
+        OFFHAND:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        OFFHAND: back
+      k_from: a2
+      keys:
+      - OFFHAND
+      scale: 3.45
+    sha256: 749701282845b4554dbf6134bdfb386b302aaaec1a7e79be733b7a170b58c6dd
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-poses-fix1.png
+    job: fix2-poses-fix1
+    layout:
+      boxes:
+        EVADE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        EVADE: front
+      k_from: fix1
+      keys:
+      - EVADE
+      scale: 3.45
+    sha256: 8529c159deecf9faec0c3567c3783e78ddfb3dbd8e4b24b969d9b9a172d64dc2
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-ready.png
+    job: fix2-ready
+    layout:
+      boxes:
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        READY: front
+      k_from: fix1
+      keys:
+      - READY
+      scale: 3.45
+    sha256: d647c9cd7df0ff435ef32c187a8d07b1e604160e6c6ba8d56cd02978f54c7d7b
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-run.png
+    job: fix2-run
+    layout:
+      boxes:
+        RUN_A:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        RUN_A: front
+      k_from: a2
+      keys:
+      - RUN_A
+      scale: 3.45
+    sha256: 04dd3167e893e2c762bd90311bb518661f51b4736ad1d3a2b4c781ba502f0826
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/white_mage/hw/hw-white_mage-fix2-slash.png
+    job: fix2-slash
+    layout:
+      boxes:
+        SLASH_STRIKE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        SLASH_STRIKE: front
+      k_from: b1
+      keys:
+      - SLASH_STRIKE
+      scale: 3.45
+    sha256: 59b14cb395a1facb1657e1160a2dc834a7eb3eefc7fd2233616e920cb05d703a
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)

@@ -1,0 +1,377 @@
+thief:
+  grips:
+    defend:
+      stow: true
+    item:
+      kind: none
+    kneel:
+      angle: 270.0
+      at:
+      - 39
+      - 52
+      lock: true
+      placed:
+      - 5
+      - 23
+    ready_gauge:
+      angle: 350.0
+      at:
+      - 48.5
+      - 45.5
+      lock: true
+      placed:
+      - 7
+      - 6
+      z: front
+    slash_follow:
+      angle: 315.0
+      at:
+      - 51.5
+      - 57.5
+      lock: true
+      placed:
+      - 15
+      - 15
+    slash_strike:
+      angle: 330.0
+      at:
+      - 13.0
+      - 54.0
+      lock: true
+      placed:
+      - 7
+      - 12
+    thrust_draw:
+      z: back
+    victory:
+      angle: 265.0
+      at:
+      - 54
+      - 49
+      lock: true
+      placed:
+      - 16
+      - 6
+    victory_b:
+      angle: 265.0
+      at:
+      - 48.5
+      - 46.5
+      lock: true
+      placed:
+      - 21
+      - 5
+    walk_a:
+      z: back
+    walk_b:
+      z: back
+  hand_colours:
+  - - 239
+    - 189
+    - 140
+  - - 189
+    - 115
+    - 82
+  - - 132
+    - 90
+    - 66
+  - - 107
+    - 66
+    - 82
+  renders:
+  - file: user_art/thief/hw/hw-thief-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: 6261303ce407ff56d0f4374b70f4f601afcbd20fdee421b14628484a8d24f1c2
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/thief/hw/hw-thief-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: 28a288cb3866c0f9eac0234f98d0d1cc6d3fc044808fc3c7e7341b999bad6d20
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/thief/hw/hw-thief-b1.png
+    job: b1
+    layout:
+      boxes:
+        PUNCH_CHAMBER:
+        - 68
+        - 734
+        - 344
+        - 1010
+        PUNCH_JAB:
+        - 374
+        - 734
+        - 650
+        - 1010
+        PUNCH_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+        THRUST_DRAW:
+        - 68
+        - 398
+        - 344
+        - 674
+        THRUST_LUNGE:
+        - 374
+        - 398
+        - 650
+        - 674
+        THRUST_RECOVER:
+        - 680
+        - 398
+        - 956
+        - 674
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+        THRUST_DRAW: front
+        THRUST_LUNGE: front
+        THRUST_RECOVER: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - THRUST_DRAW
+      - THRUST_LUNGE
+      - THRUST_RECOVER
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: a0ede55ca2cc80f8848905bd07bd5d1321e56cdc63105f480c75aea7a6369c74
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/thief/hw/hw-thief-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        ITEM:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_A:
+        - 68
+        - 398
+        - 344
+        - 674
+        WALK_B:
+        - 374
+        - 398
+        - 650
+        - 674
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        HURT: front
+        ITEM: front
+        READY: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - WALK_A
+      - WALK_B
+      - ITEM
+      scale: 3.45
+    sha256: 34db66f4710b91ae82db68144d091496151e666e6d14820e89be5fa620fc21a8
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/thief/hw/hw-thief-fix2.png
+    job: fix2
+    layout:
+      boxes:
+        READY_GAUGE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        READY_GAUGE: front
+      keys:
+      - READY_GAUGE
+      scale: 3.45
+    sha256: ab09d17a0b6d9f00216a258d0d56583a64c7c875ed6eed59228dbfa2b632a1fe
+    tool: ChatGPT (user Drive pipeline)

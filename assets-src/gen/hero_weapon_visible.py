@@ -174,9 +174,14 @@ def selftest() -> int:
     # HW-S WP5: the missed cases are placements of the weapon hand rules as they were in pass 1. A sheet's blade hold
     # (gen/hero_hw_hold/<class>.json) now places a sword or katana whatever weaponHands says, so the old override
     # could not be rebuilt through it: the hold is taken off this in-memory copy of the atlas (no file is touched)
+    # D-HW42b: a class since imported anew from rod copies (its sheet's holds are its drawn rods': no sword table) has
+    # other art than in pass 1; its case is history
+    rod = {k[:-3] for k, e in at.a["sheets"].items() if k.endswith("@hw") and (e.get("bladeHold") or {}).get("families") == []}
     for entry in at.a["sheets"].values():
         entry.pop("bladeHold", None)
     for cls, frame, weapon, anim, then in MISSED:
+        if cls in rod:
+            continue
         spec = at.hands["classes"][cls][anim]
         frames = spec.setdefault("frames", {})
         now = frames.get(frame)

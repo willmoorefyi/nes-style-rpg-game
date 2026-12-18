@@ -1,0 +1,81 @@
+# white_mage: HW-S fix round 1 (stubs): leftover marker stubs at the hands, from the r1 sword evaluation (eval/results/r1/findings.tsv)
+white_mage:
+  evade:
+    file: user_art/white_mage/hw/patch/evade.png
+    sha256: 0ab1b77c949836d4240d5e9e3cc7e9a88def381862ad20e1f9db0215f2eee1dd
+    region: [23, 38, 33, 50]
+    src: >-
+      hand-drawn at native resolution, no image model: both grey lumps and their outlines erased; the fist's
+      outline closed in black above and below
+    why: >-
+      r1 finding white_mage evade (FAIL Q6): a grey leftover lump sticks out under the sword fist, beside the
+      pommel (and the same stick's other end, a grey lump at the fist's upper left)
+  ready_gauge:
+    file: user_art/white_mage/hw/patch/ready_gauge.png
+    sha256: 39983598440b2b5fce83f8193334e245e364dd4d7f48ebd193f93e5864ac8fe5
+    region: [10, 19, 14, 24]
+    src: >-
+      hand-drawn at native resolution, no image model: the fragment erased; the fist's top outline (row 25)
+      stays
+    why: >-
+      r1 finding white_mage ready_gauge (FAIL Q6): a small red, tan and white fragment stands above the sword
+      fist and shows beside the guard
+  slash_wind:
+    file: user_art/white_mage/hw/patch/slash_wind.png
+    sha256: c17da4b6934240691eb56789ea4246dba2c71386f86b37f50ed1581184ae1608
+    region: [57, 6, 63, 13]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick erased; the hand's top outline (row 14) stays
+    why: >-
+      r1 finding white_mage slash_wind (FAIL Q6): a long tan stick with a knob pokes up out of the raised free
+      hand
+  victory_b:
+    file: user_art/white_mage/hw/patch/victory_b.png
+    sha256: 53a5c81612295fa9c92561a2554728ea0335bc783e8c48fcdd873e55e479cc71
+    region: [17, 10, 23, 14]
+    src: >-
+      hand-drawn at native resolution, no image model: the lump and its outline erased; the fist's top-left
+      outline closed in black
+    why: >-
+      r1 finding white_mage victory_b (FAIL Q6): a grey outlined lump at the upper left of the raised fist, off
+      the sword's line
+  cast:
+    file: user_art/white_mage/hw/patch/cast.png
+    sha256: 55c6018d7076aaae3eba728d44cdb9cc32d4cde10af4b64332b719b1a3313733
+    region: [63, 46, 65, 48]
+    src: >-
+      hand-drawn at native resolution, no image model: the nub and its outline erased; the fist's own right
+      outline stays
+    why: >-
+      r1 findings white_mage cast, cast_rise, cast_release (MINOR, Q6 unclear): a 2 px grey nub sticks out right
+      of the sword fist
+  slash_follow:
+    file: user_art/white_mage/hw/patch/slash_follow.png
+    sha256: f3f528b34bdd895c4082046566357d34662bcbd8a29fd3eba5eb783d36b7442d
+    region: [53, 55, 58, 59]
+    src: >-
+      hand-drawn at native resolution, no image model: the peach point and its red px erased; its root in the
+      robe painted the robe's dark grey, the robe's outline closed in black
+    why: >-
+      r1 findings white_mage slash_follow (MINOR): a peach leftover stub at the fist peeks out under the guard
+  walk_a:
+    file: user_art/white_mage/hw/patch/walk_a.png
+    sha256: c18328e579769a0cf922974d8e5a6e7b548bdf144d4161a75f0a06269bdda816
+    region: [15, 53, 20, 58]
+    src: >-
+      hand-drawn at native resolution, no image model: the grey stick erased below the fist; where it crossed
+      the fingers they are redrawn in the hand's tan-brown and brown with a black outline
+    why: >-
+      r1 finding white_mage walk_a (MINOR): a grey leftover stub at the fist blends into the hilt and dulls the
+      guard
+  walk_b:
+    file: user_art/white_mage/hw/patch/walk_b.png
+    sha256: 47e24c313dcefc54c3bb79384cb88a8455499a2dc8ee19bbed47bf4bb02e19cb
+    region: [17, 50, 21, 58]
+    src: >-
+      hand-drawn at native resolution, no image model: the grey stick erased below the fist; the grey px it left
+      in the fist's left edge painted the hand's tan-brown and brown, the outline closed in black
+    why: >-
+      r1 finding white_mage walk_b (MINOR): a grey leftover stub at the fist blends into the hilt and hides most
+      of the guard
+

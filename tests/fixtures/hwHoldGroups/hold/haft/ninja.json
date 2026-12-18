@@ -1,0 +1,6 @@
+{"class": "ninja", "version": 1, "families": ["hammer", "axe"], "group": "haft", "frames": {
+  "ready": {"x": 18.5, "y": 50.5, "a": 0, "z": "back", "over": false, "keep": false, "body": ""},
+  "walk_a": {"x": 22.0, "y": 50.0, "a": 28, "z": "back", "over": false, "keep": false, "body": ""},
+  "cast": {"x": 59.0, "y": 49.0, "a": 28, "z": "front", "over": true, "keep": false, "body": ""},
+  "defend": {"x": 63.0, "y": 50.5, "a": 19, "z": "front", "over": true, "keep": true, "body": ""}
+}}

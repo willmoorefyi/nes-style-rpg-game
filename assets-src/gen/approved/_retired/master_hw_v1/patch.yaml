@@ -1,0 +1,74 @@
+# master: HW-S fix round 1 (stubs): leftover marker stubs at the hands, from the r1 sword evaluation (eval/results/r1/findings.tsv)
+master:
+  defend:
+    file: user_art/master/hw/patch/defend.png
+    sha256: a6c0c111ef13e85f891a72618c150621fd4cba4890e133872d26584897ab36c3
+    region: [71, 41, 74, 45]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the hand's own right
+      outline stays
+    why: >-
+      r1 finding master defend (FAIL Q6): a pale pointed stub sticks out of the rear hand at the right and is
+      not covered by the sword
+  hurt:
+    file: user_art/master/hw/patch/hurt.png
+    sha256: c92b2a48cf589fcfd89669d881b71b6694ff0c55a8d25f2e655e795cfc5b31b6
+    region: [12, 53, 16, 59]
+    src: >-
+      hand-drawn at native resolution, no image model: the hook erased below the fist; the mauve and khaki px it
+      left in the fist's lower right painted the skin's shade and brown, the outline closed in black
+    why: >-
+      r1 finding master hurt (FAIL Q6): a gold hook-shaped fragment dangles from the sword fist and shows right
+      of the guard
+  item:
+    file: user_art/master/hw/patch/item.png
+    sha256: be9d3376fcc15181dc68d8c57e728b0b4d1d93d39fc1b921eb5d931f0d2104cb
+    region: [62, 47, 65, 51]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the dark brown px at its
+      root painted black as the hand's right outline
+    why: >-
+      r1 finding master item (FAIL Q6): a pale stub sticks out to the right of the lower hand, not covered by
+      the sword
+  offhand:
+    file: user_art/master/hw/patch/offhand.png
+    sha256: 1c8055da28b269d6edc9a73853dfe624b29ebad819bacee13414b341183e5fce
+    region: [63, 43, 66, 47]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's right outline
+      closed in black
+    why: >-
+      r1 finding master offhand (FAIL Q6): a gold stub sticks out up-right of the rear fist and shows beside the
+      grip
+  slash_strike:
+    file: user_art/master/hw/patch/slash_strike.png
+    sha256: 3cb1461509b14b14352106dabb8c9be54399994fc67a1349aa0a990f3112653b
+    region: [14, 51, 16, 54]
+    src: >-
+      hand-drawn at native resolution, no image model: the two skin px of the nub and their outline erased; the
+      fist's own left outline stays
+    why: >-
+      r1 finding master slash_b2 (FAIL Q6; the bridge of slash_strike): a small pointed nub sticks out left of
+      the fist above the guard
+  victory_b:
+    file: user_art/master/hw/patch/victory_b.png
+    sha256: cb76b569c72c9fefa5b2c4e6b08f99f6bf57b2a67916cb980a8df116a092d9ec
+    region: [16, 25, 31, 30]
+    src: >-
+      hand-drawn at native resolution, no image model: both pale bits and their outlines erased; the mauve px at
+      the fist's left edge painted the skin's shade
+    why: >-
+      r1 finding master victory_b (MINOR, Q6 unclear): pale px at the left edge of the raised fist and between
+      fist and collar (the two ends of one line through the fist)
+  # HW-S fix round 2: art defects the round-2 blind judges failed (eval/results/r2/findings.tsv)
+  slash_follow:
+    file: user_art/master/hw/patch/slash_follow.png
+    sha256: 526dd95d44271f5ad182eff4273f665e7b026eb7ddec68da248a5feefc995cd1
+    region: [64, 55, 68, 59]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's right outline
+      closed in black
+    why: >-
+      r2 findings master slash_follow and slash_b3 (FAIL Q6, both judges): a pale pointed stub with a gold base
+      sticks out of the right side of the clasped fists and still shows beside the sword's pommel
+

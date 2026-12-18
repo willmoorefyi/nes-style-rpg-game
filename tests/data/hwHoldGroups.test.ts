@@ -50,7 +50,9 @@ describe('pass HW-F: the hold groups of the hold tools', () => {
     const [code, out] = run(HOLD, 'check');
     expect(code, out).toBe(0);
     const lines = out.trim().split('\n').filter((l) => l.startsWith('hero_hw_blade_hold check: OK'));
-    expect(lines[0]).toBe(`hero_hw_blade_hold check: OK (${tablesOf(TABLES)} tables rebuilt byte for byte)`);
+    // D-HW42b: with every class on rod copies no sword table is left; the tool then says so
+    if (tablesOf(TABLES) === 0) expect(lines[0]).toContain('hero_hw_blade_hold check: OK (0 tables in ');
+    else expect(lines[0]).toBe(`hero_hw_blade_hold check: OK (${tablesOf(TABLES)} tables rebuilt byte for byte)`);
     expect(lines.length).toBe(1 + groups.filter((g) => existsSync(`${TABLES}/${g}`)).length);
   }, 120_000);
 
@@ -65,7 +67,8 @@ describe('pass HW-F: the hold groups of the hold tools', () => {
     }
   });
 
-  it('an unknown group is refused with the list of groups', () => {
+  // D-HW42b: with no table at all the tool returns before it reads the group's intent table, so there is no refusal to see
+  it.skipIf(tablesOf(TABLES) === 0)('an unknown group is refused with the list of groups', () => {
     const [code, out] = run(HOLD, 'check', '--group', 'spoon');
     expect(code).not.toBe(0);
     expect(out).toContain('no intent table for hold group spoon');

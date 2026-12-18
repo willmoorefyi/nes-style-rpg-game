@@ -588,3 +588,619 @@ classes:
         file: user_art/ninja/hwc/run-rod.png
         sha256: 6413bcf41fe3e430b80972869a0bb485ba7062808317ffbcf59cec623557a729
         from: $TF_WIP_DIR/packs/chatgpt-ninja/out/run-rod.png
+  monk:
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/monk/hwc/s1.png
+        sha256: 7c103e15b80195a2666ecf39e7062e95aa8db3accb514cd50b08fe38774ad04c
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/s1.png
+      rod:
+        file: user_art/monk/hwc/s1-rod.png
+        sha256: b7e87af1be4ba1d841f867a93b02789d40305cca935443d1a28ded5f6f6a38e8
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/monk/hwc/s2.png
+        sha256: 803e65f8c02bf892bf57e5255d4e4f850725a73188968c3b9c408a5a97286aea
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/s2.png
+      rod:
+        file: user_art/monk/hwc/s2-rod.png
+        sha256: 6f31c30226911e8244c0338dbf6aa5bbb217de5bd07ada5d73d813eb882a8b15
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/s2-rod.png
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/monk/hwc/walk.png
+        sha256: 10fd0b20150eac19111f7111cc7481cd1809279e242bdfffb99c3324e4418920
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/walk.png
+      rod:
+        file: user_art/monk/hwc/walk-rod.png
+        sha256: 459030430715fc937e8fcd05366776e320dc4c119f352fb5ccbf69f97bd9d3ef
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/walk-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/monk/hwc/run.png
+        sha256: 9aaf4e1a843c99556b4e5c8102b389d3035d7fcae5433e3506046abb11eced88
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/run.png
+      rod:
+        file: user_art/monk/hwc/run-rod.png
+        sha256: 564eed78f442793027ddf6ed7b9fe361605f48effba5f4c9f4ca088c706e7745
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/monk/hwc/slash.png
+        sha256: 4d23044c1de0af5be64772f56224d72e546aa64d9aa68371d41e9f9acadcad08
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/slash.png
+      rod:
+        file: user_art/monk/hwc/slash-rod.png
+        sha256: fc991db5128014617f6da6c94f4947fa0c066acf5a3ef28d2f09acc50a60262b
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/slash-rod.png
+    flail:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/monk/hwc/flail.png
+        sha256: 62c4dded2bcedf1abf2739ebb0ca8d45d00d21cf5b6fd751705c94f7d0c36591
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/flail.png
+      rod:
+        file: user_art/monk/hwc/flail-rod.png
+        sha256: 3fa765c8ed637374c24e7940d2cac68919fb024e2aa9aab69cbce87beb389e3b
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/flail-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/monk/hwc/punch.png
+        sha256: 98d7cba8b3b1a4b5b1d21de868543cfa3590c3b1e11a8ad42e2ada07ddc3940c
+        from: $TF_WIP_DIR/packs/chatgpt-monk/out/punch.png
+  master:
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/master/hwc/s1.png
+        sha256: b89a28e08f9610f40e0a288fc21cfcc7f456565463734b9f099bfdb27d6efa24
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/s1.png
+      rod:
+        file: user_art/master/hwc/s1-rod.png
+        sha256: e87de6a705a4ae15a367d5f5d2e6a80a329d2ba87b6a198b728c983433eeaa56
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/master/hwc/s2.png
+        sha256: 1f8974b9ad8f90f995145470c384c4236b0352b066809943ce98ac937469a254
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/s2.png
+      rod:
+        file: user_art/master/hwc/s2-rod.png
+        sha256: 32c4d1cd5c23b1c1ef32217e1bbaa78d4369d9926499c2a04b9876ec433c37ca
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/s2-rod.png
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/master/hwc/walk.png
+        sha256: 379d5807d7c8806a9a85e310416f98ba6b01c8e069304f6ff462cfded4ba0525
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/walk.png
+      rod:
+        file: user_art/master/hwc/walk-rod.png
+        sha256: af089dc4f34c87da1306698881aeee2c83b9a88659d0d095dd7f214f901176ca
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/walk-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/master/hwc/run.png
+        sha256: e4f6ce486e935c6aefae94db9bb11958152e2be4dc1336241eb18d178522eab7
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/run.png
+      rod:
+        file: user_art/master/hwc/run-rod.png
+        sha256: c069229cc23408a4cef144aff3e0547737edb4cc4a322c3cf33e6d8313ad694d
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/master/hwc/slash.png
+        sha256: b7f3c402a782da112795d5811feeaaa85855b6e75fa630b8de63fc5aa23f04ff
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/slash.png
+      rod:
+        file: user_art/master/hwc/slash-rod.png
+        sha256: 49c4d27fd40271531eac963486fbfa81f2157f9938169c6e26cea6772e416371
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/slash-rod.png
+    flail:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/master/hwc/flail.png
+        sha256: 2254fe93a4c4d2e890ba3984893de71a981311103413f0abefba4755fd8da829
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/flail.png
+      rod:
+        file: user_art/master/hwc/flail-rod.png
+        sha256: 43270ee975f6c6e9a4ade9629a0cdccedea140f47090e998a1253fedf8e92440
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/flail-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/master/hwc/punch.png
+        sha256: de2fd73217d6f386647ae41e1f7a0a00e2bb25182f41e5fc38cddf114efb616f
+        from: $TF_WIP_DIR/packs/chatgpt-master/out/punch.png
+  white_mage:
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_mage/hwc/s1.png
+        sha256: 1c05e9496999658ae3351725f81bca9035477f24d244adb98c90e0494f1f6ba4
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/s1.png
+      rod:
+        file: user_art/white_mage/hwc/s1-rod.png
+        sha256: 2fc751baedf754f3bf0782bfb098a35579bbb79619fae52c2ba7fd76b57b55c3
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_mage/hwc/s2.png
+        sha256: b2e100db1dc19725a27086f39bcc0316f21cfee6252e0dbad0bf8e847cf3a776
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/s2.png
+      rod:
+        file: user_art/white_mage/hwc/s2-rod.png
+        sha256: bd472653bdbc631fbb0bfa0cc99a9565dbff5d39fe46bcccc8b4a877c95bbcc4
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/s2-rod.png
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_mage/hwc/walk.png
+        sha256: 462f33fe174bdbf0e90873971b425945e0157ab0f4df8b3a5e0e53babaeb2484
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/walk.png
+      rod:
+        file: user_art/white_mage/hwc/walk-rod.png
+        sha256: 67630c325492ef3f72688a46a03a7ba472bb1f35ded25ef1dd0373e4ec9c061c
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/walk-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_mage/hwc/run.png
+        sha256: 9e3e5e629e996c25a1520fe1c7efa9128f1d5489d96ca69a1d693cd75c9b0a32
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/run.png
+      rod:
+        file: user_art/white_mage/hwc/run-rod.png
+        sha256: aa9cbe74669d58a82fcbc61d07997030a1bc3f027bc7b211635335268929c5c7
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_mage/hwc/slash.png
+        sha256: 0d7fec0ca6d869899777cb84c4119ed13832e9598569a332f08bc6b1d725ba61
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/slash.png
+      rod:
+        file: user_art/white_mage/hwc/slash-rod.png
+        sha256: 871d0587a9b0fa18d8c3281a7cb20cb742878ce95c8012f09b7ae85c47807c26
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/slash-rod.png
+    heavy:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_mage/hwc/heavy.png
+        sha256: 0d353cde7ecca3ebd183837669db1b974f267015c2a6c086fb19713a545dc37c
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/heavy.png
+      rod:
+        file: user_art/white_mage/hwc/heavy-rod.png
+        sha256: 693d7022b7a4a0f08647b24c745e1c834fcd61aa7ad2fcec7ab154637b88cb32
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/heavy-rod.png
+    staff:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_mage/hwc/staff.png
+        sha256: 7ac0c87ce2fd8eef03baa1a88856d426e186630c6135b858bd28826a4206a334
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/staff.png
+      rod:
+        file: user_art/white_mage/hwc/staff-rod.png
+        sha256: ae042152d4a8ba50082784363ecf94ece0272631962cde81567da10421405b50
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/staff-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_mage/hwc/punch.png
+        sha256: c20921dc521a8767a22a221b4c96ece5920f35aca5ca08a423b572bdb98e9a82
+        from: $TF_WIP_DIR/packs/chatgpt-white_mage/out/punch.png
+  white_wizard:
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_wizard/hwc/s1.png
+        sha256: 7971197cbfdc92985e3a361e77691360a1ac605cb97dfe6eec2b155aeb953310
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/s1.png
+      rod:
+        file: user_art/white_wizard/hwc/s1-rod.png
+        sha256: 5db6534e166ef355fa1aa5c2275482da9bd25116aaf8d7b2a18f733452468ee2
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_wizard/hwc/s2.png
+        sha256: 9507040b34dcfb79c16fe069f2c8415dd617c813b728838cbd9e00b95660a7cb
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/s2.png
+      rod:
+        file: user_art/white_wizard/hwc/s2-rod.png
+        sha256: 0bf1cb535ee7d22b779eb943c49006f4275fec2bbc7010b4ac4e8da9c2da918e
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/s2-rod.png
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_wizard/hwc/walk.png
+        sha256: c4c8a82014cf205e9adc6bb35a6125d0a2a69a562f691b174a37ed3a8d009d28
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/walk.png
+      rod:
+        file: user_art/white_wizard/hwc/walk-rod.png
+        sha256: 1da2b6d0707a41fc0e5ac08ef45985c479c3919946437ca92f76f09742faf782
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/walk-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_wizard/hwc/run.png
+        sha256: 5efc250d703a912fdfc05d3a903d7e04bcac2d62b17ad3b1cf0c6b4ce88b3cab
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/run.png
+      rod:
+        file: user_art/white_wizard/hwc/run-rod.png
+        sha256: a456e6359c7e2986db69ba829823072c0905aa71b9b8d0cf36379e992c34ec11
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_wizard/hwc/slash.png
+        sha256: 849b7a448408891b9617773d502e7345ec4791b6d5d86021eea3d2cfcac3abca
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/slash.png
+      rod:
+        file: user_art/white_wizard/hwc/slash-rod.png
+        sha256: dde969443c0dbf152b69ddbef5e61a36037ced72b74710ae6469178018f86f8a
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/slash-rod.png
+    heavy:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_wizard/hwc/heavy.png
+        sha256: b1e6fc2a187f771c19a5dc31318bd4eb796510bcaac2a67bd8b6338050bb41d4
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/heavy.png
+      rod:
+        file: user_art/white_wizard/hwc/heavy-rod.png
+        sha256: cb08e0aeeb882dcb22364873f033916496278325b5db8d9b2f38b35698016728
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/heavy-rod.png
+    staff:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_wizard/hwc/staff.png
+        sha256: 7ec99fd3f464bd19d5e89885000832f9991e0b6cbae5673c57b2846cda1f8e3a
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/staff.png
+      rod:
+        file: user_art/white_wizard/hwc/staff-rod.png
+        sha256: 2132b3d8bf9845f2ab3f0f416f53090da4ed991b48051cda60470e5e5d9177d1
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/staff-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/white_wizard/hwc/punch.png
+        sha256: de33c81f34c291d4090e98afcbb88325be0c9868335799303c2006b775851161
+        from: $TF_WIP_DIR/packs/chatgpt-white_wizard/out/punch.png
+  red_mage:
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/s1.png
+        sha256: 021fc4d89f1905146dd2d5024c90f7f78626c3e70a1ec2ffd9e8905eaf046221
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/s1.png
+      rod:
+        file: user_art/red_mage/hwc/s1-rod.png
+        sha256: 53f65a4b59125ba1d7d5fae859b9b6e24f7f7e74ee59a75195bb93dcf935710e
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/s2.png
+        sha256: 7525a1500bdcafbb2bbbbc150f77dc39de08d8a566e84200a1ab451edc5386f6
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/s2.png
+      rod:
+        file: user_art/red_mage/hwc/s2-rod.png
+        sha256: 4f0bf6a9240c0d8e7d21a20055b47032244989107148601d456f526c85a2a444
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/s2-rod.png
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/walk.png
+        sha256: 73d6b72517116efde9712170e37efdc9f53f462bc549cdee6db8a09b0d0c2744
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/walk.png
+      rod:
+        file: user_art/red_mage/hwc/walk-rod.png
+        sha256: 9bc51f9fe87f2a4c3d0affcc5253519eaf530f2ae53e6e13a12bcdb044ff16f1
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/walk-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/run.png
+        sha256: eae2eb2584ebbe196ba08864bff7c6cab17e595b35cd7e51c688f38a54a82b7d
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/run.png
+      rod:
+        file: user_art/red_mage/hwc/run-rod.png
+        sha256: 44e9721695b7dafaf5c81f0470fc795a098a65b9d7060f2538e055e7118960c4
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/slash.png
+        sha256: e5018d3366ac325c525c801c0eb0d35de43ba665cca71d1ea95ae7d736a56493
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/slash.png
+      rod:
+        file: user_art/red_mage/hwc/slash-rod.png
+        sha256: 398384e6ed15603252771908b0498d9131ec9e99ab55930872a49d4d4daa3b0e
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/slash-rod.png
+    heavy:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/heavy.png
+        sha256: 5480c23d1c2126debc4a8e3a4eeed2ab235ebd9d3e61f76aa21d220a00b8d05d
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/heavy.png
+      rod:
+        file: user_art/red_mage/hwc/heavy-rod.png
+        sha256: 607230b40c8adcce552c09d32f78e4161fbb4a3a830fe593a8f770ecd5749ae0
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/heavy-rod.png
+    thrust:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/thrust.png
+        sha256: 0acaa8c114859648c32fed7557a2476f2f6bd3b61a47e8359306f28bd6ecbcf2
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/thrust.png
+      rod:
+        file: user_art/red_mage/hwc/thrust-rod.png
+        sha256: c9fcb583b2b16102cf8f2955110ffbbbb8d5066ab89ff285aee0b0b25e1b61b7
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/thrust-rod.png
+    staff:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/staff.png
+        sha256: 5be6f6f30883f3a00e435365714ce7e591ad8d8ce897793f168a5f784e67ebc2
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/staff.png
+      rod:
+        file: user_art/red_mage/hwc/staff-rod.png
+        sha256: 0b66a3ef873d207e5cfff8bd9e90e184d8e497ab56e4dacd1f2355246876dbfa
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/staff-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_mage/hwc/punch.png
+        sha256: 6e4b4ee30c73f7f3e62f3cd73b81bcc4dd6fe93f85f9555e6658fb7c7873eca3
+        from: $TF_WIP_DIR/packs/chatgpt-red_mage/out/punch.png
+  red_wizard:
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/s1.png
+        sha256: 6616a5c49b0e26af8896c54c502c3b7b7a72b3ce6fffa646ffb7da5cc1242b46
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/s1.png
+      rod:
+        file: user_art/red_wizard/hwc/s1-rod.png
+        sha256: 868c89f58b388217ace714361a67bae52f42d005c2ea2d86aacc394635f263c8
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/s2.png
+        sha256: 3d56511cf967d440139ae39c9e8ebfa9ed1e879e246fd48f46a0d788ef1c09e8
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/s2.png
+      rod:
+        file: user_art/red_wizard/hwc/s2-rod.png
+        sha256: 0fdae94cf6df85a6bc255c79c0f81da3e64bd788e848cbb35fdb815ee75f4495
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/s2-rod.png
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/walk.png
+        sha256: fce5519b2347d4f4251a09f5795a7a80a10e154cba28ab86794efee1e2cbd525
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/walk.png
+      rod:
+        file: user_art/red_wizard/hwc/walk-rod.png
+        sha256: 6040b407e6faf164a7329aa9b533f38186779ca9761cae0692dcc90b9f3cebd0
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/walk-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/run.png
+        sha256: 80943d74b263b6fa7d7189fe506f771c148e67add2d9e57ceff5b74674290230
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/run.png
+      rod:
+        file: user_art/red_wizard/hwc/run-rod.png
+        sha256: 9315a2ca62fe60748ff7369711752f0acf89e44bf6c448cc7962e477cb025ad9
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/slash.png
+        sha256: 376a8e320dd40dc867f9aaa6dd7b101510171efdf269faa87facdc1b794c9f1d
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/slash.png
+      rod:
+        file: user_art/red_wizard/hwc/slash-rod.png
+        sha256: da4a974d020be9b601a8ee4cf9f30271bed5c2e3fb537b3331e9f76a0112a3b1
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/slash-rod.png
+    heavy:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/heavy.png
+        sha256: 78e8e3846fa8d591889f265974bee291cf0b69d15c1848623bf6105b46349263
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/heavy.png
+      rod:
+        file: user_art/red_wizard/hwc/heavy-rod.png
+        sha256: 6b961a3e3d395053ad3156c6d08bd9bd1dfa0b752f647700836cf3c81c3a5845
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/heavy-rod.png
+    thrust:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/thrust.png
+        sha256: a196ea5d55d1f78368cfb6fb242a8c3505732773ea070bf9b3427e3947c70915
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/thrust.png
+      rod:
+        file: user_art/red_wizard/hwc/thrust-rod.png
+        sha256: 3f8bdb252a42ea7eeb65451b3a18dd0e36da7618e2b486fe47d7b619273aa699
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/thrust-rod.png
+    staff:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/staff.png
+        sha256: 158621ff81832cc950dfc735da30cc1c3e73df107ac114a34f524510a2f0b5c4
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/staff.png
+      rod:
+        file: user_art/red_wizard/hwc/staff-rod.png
+        sha256: a039a523a31632c32b0da88d54f2b62422d03f39619892fbabe4e3641d38ff23
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/staff-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/red_wizard/hwc/punch.png
+        sha256: b17c944d7205e35c2d16535bf3c79c57a6cab7342fdedffb76ca1a39d31573b6
+        from: $TF_WIP_DIR/packs/chatgpt-red_wizard/out/punch.png
+  ninja:
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/s1.png
+        sha256: cc6a8e67c3d61710f9c4853b79e918ca4b3c2d89ce9d0167b6664570430c18cd
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/s1.png
+      rod:
+        file: user_art/ninja/hwc/s1-rod.png
+        sha256: 4ead5cde77d449713bc37da0c098ed802a038d9d46bcc878fa78138e5798afdb
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/s2.png
+        sha256: d85a30ca578d64f4262e7bd9c7978fa1a51635451dcc5385569a36392f108d4b
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/s2.png
+      rod:
+        file: user_art/ninja/hwc/s2-rod.png
+        sha256: e7c55d4145c77c54881ce9689d85b500342835087d9c89f25bd775862a8c6343
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/s2-rod.png
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/walk.png
+        sha256: 383cd04c9dccefb00db170bc18c080569f36b0f97f1bf48e2896e10140f3d2b6
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/walk.png
+      rod:
+        file: user_art/ninja/hwc/walk-rod.png
+        sha256: f0a6cde60bc7ac472d636f4394e03e961649ad3d24ce4d4ee38be0257d7826de
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/walk-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/run.png
+        sha256: 549f0e79f10d1d0092d86016fb450f445ae18883e770b46fa110484761697d02
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/run.png
+      rod:
+        file: user_art/ninja/hwc/run-rod.png
+        sha256: 6413bcf41fe3e430b80972869a0bb485ba7062808317ffbcf59cec623557a729
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/slash.png
+        sha256: 07f8186653c745b33da178c8ff4181b7bbb740bb340a0436e666037a7d15d562
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/slash.png
+      rod:
+        file: user_art/ninja/hwc/slash-rod.png
+        sha256: b2ef10544f2a3cb683c1882c525b5a20d00b28522d7491a61e38ae5d8418ac08
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/slash-rod.png
+    heavy:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/heavy.png
+        sha256: 39a8ad9cb1567e21ad9b1390c29989891b3ed49206aafff5d5eb26b5a02c9e8c
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/heavy.png
+      rod:
+        file: user_art/ninja/hwc/heavy-rod.png
+        sha256: a15ec38a805e6291e02fe0643a17e902c0357f2e37d026389cb7874f418da159
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/heavy-rod.png
+    thrust:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/thrust.png
+        sha256: c979bd3110bd289e6d8673a0620024f99b676ab18f8a90e46245531afe4a87dd
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/thrust.png
+      rod:
+        file: user_art/ninja/hwc/thrust-rod.png
+        sha256: 6976fd07f10e7076b0e0eca3e989b921a50cd99c3a1016c074bb87774a9f346e
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/thrust-rod.png
+    flail:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/flail.png
+        sha256: 29a4313df35fc2b01754fc78bc45a74927b93f067ebba331fdc88f1284e1c187
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/flail.png
+      rod:
+        file: user_art/ninja/hwc/flail-rod.png
+        sha256: 3604b1ce2b4aba072e97bea195501087dbb2df468810340e1f92c547939453a0
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/flail-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/ninja/hwc/punch.png
+        sha256: 3b3796e999107e417c0936903aa8dae8579d3f5c6108e482d96a1ffe8e39669c
+        from: $TF_WIP_DIR/packs/chatgpt-ninja/out/punch.png
+  thief:
+    s1:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/s1.png
+        sha256: 2657446614608db6e1a74fcd11379b4601c09c3feeae7a28306ba61894b9beaf
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/s1.png
+      rod:
+        file: user_art/thief/hwc/s1-rod.png
+        sha256: 5458907bbdb8c6e3e45d959cb1fa02ada8953043fb52f8d0da9898299b9042a2
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/s1-rod.png
+    s2:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/s2.png
+        sha256: 7d39e651c3a557ec83cc1dd253af2dc456b334dec0388b1db8f3d40012cbcbfa
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/s2.png
+      rod:
+        file: user_art/thief/hwc/s2-rod.png
+        sha256: ad62516bdaf50bff6a7dd58ffde97e5c91a40750a210c04d5fa057937a21c7a4
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/s2-rod.png
+    walk:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/walk.png
+        sha256: 6cea3fd4d96d8befe21de83a140403fbe3f6f56a468cdfcbae8e78c13384d814
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/walk.png
+      rod:
+        file: user_art/thief/hwc/walk-rod.png
+        sha256: b276283dd6b3e94112dae6d7d8b5c298fffecfb1a5be03776062830dd04cbb3f
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/walk-rod.png
+    run:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/run.png
+        sha256: aa1171e26e21acf21138a3c490a1c31f86b2d1305d17a03b12272e45c8b80e11
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/run.png
+      rod:
+        file: user_art/thief/hwc/run-rod.png
+        sha256: 60bc30ba4527ba2c6c2af6a1712c77ad5106a3d0a198cf7a44803d70b566f0d1
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/run-rod.png
+    slash:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/slash.png
+        sha256: be9f592c4b01077664dac5770043137532167846fb9b74c327eff7e799b5684c
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/slash.png
+      rod:
+        file: user_art/thief/hwc/slash-rod.png
+        sha256: 8583c31df18f422b68d4adc04e8060a77826c95d6f70b82dd1b0ceeb25f843d7
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/slash-rod.png
+    thrust:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/thrust.png
+        sha256: e005ce5ac73f281515cb3791cdc77b61aef0a77f996fe34e95bab706d8515495
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/thrust.png
+      rod:
+        file: user_art/thief/hwc/thrust-rod.png
+        sha256: 2a151f926b0f21a115ca8532bd8e9c375ed23cd58e9b8e845f830ebe12e984a1
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/thrust-rod.png
+    punch:
+      tool: ChatGPT web (chatgpt.com, GPT-6.2 medium), playwright; limb-traced (sprite-reviewer)
+      drawing:
+        file: user_art/thief/hwc/punch.png
+        sha256: 2e370e2650bc2030a294e0c7691ea392298d03eb3051474ef8a8eeeea729172e
+        from: $TF_WIP_DIR/packs/chatgpt-thief/out/punch.png

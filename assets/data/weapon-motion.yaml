@@ -64,14 +64,10 @@ idleHold:
     # knight's alone; it left at D-HW42: his kneel's hold is the heavy rod copy's)
   angle: 90
   minHead: 6
-  classes:
+  classes: {}
+  # (the thief's kneel fists left with its solver sheet, D-HW42b: its kneel hold is the rod copy's)
     # the user: "the staff needs to be in his front hand, it's fine if it blocks his face a bit": his forward fist,
     # drawn on his front knee in kneel_in2 / kneel / kneel_b (read off the 6x+ frames); kneel_in1 keeps the rear hand
-    thief:
-      frames:
-        kneel_in2: {fist: [21.5, 51.5], z: front}
-        kneel: {fist: [19.5, 54.5], z: front}
-        kneel_b: {fist: [19.5, 55], z: front}
 
 # D-HW36: a weapon (every family, every frame but a `drop` grip and a planted hold) whose lowest px would sit more
 # than `tolerance` native px below the ground line is turned about its grip toward level, in whole 11.25-degree
@@ -98,267 +94,7 @@ midGrip:
   # S9-S11 (hw-weapons-v2, D-HW37 "Staff handling rules"): the flips and per-frame fractions above are retired (the
   # staff slid through the hand and swapped ends). One fraction per class (0.5 unless stated); per frame `angles`: the
   # staff's own angle (degrees, 0 = screen-left, 90 = up), turning the pole about the same fist.
-  classes:
-    warrior:
-      angles:
-        slash_b1: 101.25
-        slash_wind: 101.25
-        slash_strike: 11.25
-        slash_b2: 0.0  # hw-weapons-v3: at 348.75 the ground rule slid the pole about 3 px out of the fist; level, it stays in it
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 45
-        cast_rise: 45
-        cast: 45
-        cast_release: 45
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 33.75
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    ninja:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 112.5
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 112.5  # D-HW38: in the rear fist raised at the chest; at 45 the pole crossed the face
-        cast_rise: 45
-        cast: 45
-        cast_release: 45
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 33.75
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    monk:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 101.25  # hw-weapons-v3 fix: at 112.5 the lower pole ran into the torso under the raised fists
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 45
-        cast_rise: 45
-        cast: 45
-        cast_release: 45
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 33.75
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    master:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 101.25  # hw-weapons-v3 fix: at 112.5 the lower pole ran into the torso under the raised fists
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 45
-        cast_rise: 45
-        cast: 45
-        cast_release: 45
-        victory: 112.5
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 33.75
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    white_mage:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 101.25  # hw-weapons-v3 fix: at 112.5 the lower pole ran into the torso under the raised fists
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 123.75  # D-HW38: in the rear fist from the first in-between, at the cast keys' angle
-        cast_rise: 123.75
-        cast: 123.75
-        cast_release: 123.75
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 11.25
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 0
-        item: 33.75
-        evade: 33.75
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    white_wizard:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 112.5
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 123.75  # D-HW38: in the rear fist from the first in-between, at the cast keys' angle
-        cast_rise: 123.75
-        cast: 123.75
-        cast_release: 123.75
-        victory: 112.5
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 33.75
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    black_mage:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 112.5
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 123.75  # D-HW38: in the rear fist from the first in-between, at the cast keys' angle
-        cast_rise: 123.75
-        cast: 123.75
-        cast_release: 123.75
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 135
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    black_wizard:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 112.5
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 123.75  # D-HW38: in the rear fist from the first in-between, at the cast keys' angle
-        cast_rise: 123.75
-        cast: 123.75
-        cast_release: 123.75
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 135
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    red_mage:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 112.5
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 123.75  # D-HW38: in the rear fist from the first in-between, at the cast keys' angle
-        cast_rise: 123.75
-        cast: 123.75
-        cast_release: 123.75
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 101.25
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    red_wizard:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 112.5
-        slash_strike: 22.5
-        slash_b2: 348.75
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 123.75  # D-HW38: in the rear fist from the first in-between, at the cast keys' angle
-        cast_rise: 123.75
-        cast: 123.75
-        cast_release: 123.75
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 33.75
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
+  classes: {}
 
 # D-HW39, the hammer carry (user ruling 2026-12-13: "the 'hammer' is held awkwardly on the walk and idle frames - due to
 # how weight distribution works a wielder holding a big hammer in one hand would hold near the head, with most of the
@@ -378,15 +114,7 @@ carryGrip:
   families: []
   animations: [idle, walk]
   fraction: 0.8
-  classes:
-    warrior:
-      angles: {ready@idle: 22.5, idle_b: 22.5, walk_a: 22.5, ready@walk: 22.5, walk_b: 22.5}
-    ninja:
-      angles: {ready@idle: 22.5, idle_b: 22.5, walk_a: 22.5, ready@walk: 22.5, walk_b: 22.5}
-    white_mage:
-      angles: {ready@idle: 22.5, idle_b: 22.5, walk_a: 22.5, ready@walk: 22.5, walk_b: 22.5}
-    white_wizard:
-      angles: {ready@idle: 22.5, idle_b: 22.5, walk_a: 22.5, ready@walk: 22.5, walk_b: 22.5}
+  classes: {}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -434,64 +162,29 @@ weaponHands:
     evade: [evade]
   classes:
     warrior:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/warrior_hw_v1).
       idle: {weaponHand: lead}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          slash_follow:
-            z: front
-            why: "the lead arm swings across the front of the torso, its fist drawn over the belly (behind, the blade vanished)"
-          slash_b3: {z: front, why: "the lead fist still across the belly after the follow-through"}
+      attack_slash: {weaponHand: lead}
       attack_heavy: {weaponHand: lead}
-      attack_thrust:
-        weaponHand: lead
-        frames:
-          thrust_recover: {z: front, why: "the lead arm folds back across the chest, its fist drawn over the torso"}
-          thrust_b3: {z: front, why: "draws the thrust_recover body (the lead fist over the chest)"}
+      attack_thrust: {weaponHand: lead}
       attack_punch: {weaponHand: lead}
       attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: lead
-        # (was `layer: back`, retired by H8) the user: the holding hand hangs low behind the casting arm
-        frames:
-          # (retired by hw-weapons-v4) hw-weapons-v3 fix: the weapon is drawn from the low lead fist back across behind
-          # the body, so it reads behind it (forward, at the recorded angle, it lay wholly outside the silhouette and
-          # looked in front); a staff keeps its cast angle (midGrip)
-          # hw-weapons-v4 (user 2026-12-13: "why are both figures holding the sword at a 45 degree angle tilted upwards
-          # at the start, and then the blade rotates 180 degrees the opposite direction when the casting starts?"): the
-          # cast continues READY's forward point (22.5) in the same lead fist, settling a little lower as the stance
-          # does, at most 45 degrees a frame; behind the body by the lead hand's layer (H8). A staff keeps its cast
-          # angle (midGrip, 45)
-          cast_gather: {angle: 11.25}
-          cast_rise: {angle: 348.75}
-          cast: {angle: 348.75}
-          cast_release: {angle: 348.75}
+      cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
-      walk:
-        # hw-weapons-v4 (user 2026-12-13): the sword is HELD in the lead (screen-left, sword) hand on every walk frame,
-        # never the shield hand, and drawn behind the body (H8); the recorded grips are that fist on all three frames
-        # (walk_a 24.9, 56.7; READY 19.6, 53.3; walk_b 24.9, 50.6, each viewed at 8x: the fist is drawn on every frame,
-        # so no grip is inferred; the hand hidden behind the body on walk_b is the shield hand)
-        weaponHand: lead   # the user: the staff must not change hands between walk_a and walk_b
-        # retired by hw-weapons-v4 (the v3 rear-hand pin; its notes kept): hw-weapons-v3 fix: the forward-swung fist on
-        # walk_a is the lead hand, not the rear; the rear fist, followed down the rear arm from the shield-side shoulder
-        # (about 44, 36), is at the torso's shield side (x 44-52, y 42-50). Behind the body, a blade trails down-back at
-        # READY's carry angle (no flip) / the rear fist at the shield side, beside the torso; a blade trails down-back
-        # from it (forward, it ran across behind the torso and poked out at the lead hand); a staff keeps the walk's
-        # angle (midGrip) / H7: the rear arm swings back behind the torso and shield; the fist inferred from the rear
-        # shoulder (about 46, 36) down the swung-back upper arm, level with the hip, as on READY's rear fist (48.5, 46)
-      run: {weaponHand: rear}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
       hurt: {weaponHand: lead}
-      down: {weaponHand: lead}   # dropped (a drop grip): no hand holds it; drawn on the floor in front
+      down: {weaponHand: lead}
       victory: {weaponHand: lead}
       ready_gauge: {weaponHand: lead}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
       chant_b: {weaponHand: lead}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [54, 46], angle: 225}   # H5: the lead hand holds the potion; the rear fist is free (a blade trails)
+      item: {weaponHand: lead}
       evade: {weaponHand: lead}
     knight:
       # D-HW42 (2026-12-17): the knight is imported from rod copies: every frame's hold is the drawn rod's, in the
@@ -520,526 +213,248 @@ weaponHands:
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
     thief:
-      idle: {weaponHand: rear}
-      attack_slash: {weaponHand: rear}
-      attack_thrust:
-        weaponHand: lead   # the lunge extends the lead arm; the blade is in the lead fist from the first in-between (H3)
-        frames:
-          thrust_b1: {at: [21, 33], angle: 0}   # the READY body: the raised lead guard fist (x 17-25, y 29-37)
-          # the lead fist at the belt (x 42-48, y 44-49), in front; was the rear fist behind it (a recipe point would
-          # move the marker-hole fill to this fist, a body px change: per animation)
-          thrust_draw: {at: [45, 46.5], z: front, why: "the lead arm is drawn back across the front of the torso, its fist over the belt"}
-      attack_punch: {weaponHand: lead}   # no weapon family plays the thief's punch keys (no claws)
-      attack_core: {weaponHand: rear}
-      cast: {weaponHand: rear}
-      kneel: {weaponHand: rear}
-      walk:
-        weaponHand: rear
-        # hw-weapons-v4 (user 2026-12-13: "In both of those situations the knife should be shown in front of the torso
-        # based on the hand holding the knife"): the rear (screen-right) fist is in front of the body (H8), so the knife
-        # is drawn in front on every walk frame; the v3 override, retired: ready: {z: back} the rear fist at the thigh,
-        # behind the body inside the walk (ruling 1)
-      run: {weaponHand: rear}
-      hurt: {weaponHand: rear}
-      down: {weaponHand: rear}   # dropped (a drop grip): no hand holds it; drawn on the floor in front
-      victory: {weaponHand: rear}
-      ready_gauge: {weaponHand: rear}
-      defend:
-        weaponHand: rear
-        frames:
-          # hw-weapons-v4 fix round (the user: "A weapon should never truly disappear - especially if both hands are
-          # visible"; was stowed: both forearms guard the face, H5): held in the rear (idle) fist of the cross (x 23-32,
-          # y 29-38), point down in a reverse grip below the guard, in front by the rear hand's layer
-          defend: {at: [27.5, 34], angle: 270}
-      offhand: {weaponHand: rear}
-      chant_b: {weaponHand: rear}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [55, 51.5], angle: 348.75}   # H5: the lead hand raises the potion; the rear fist is free
-      evade: {weaponHand: rear}
-    ninja:
-      idle: {weaponHand: lead}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          # the lead fist (x 35-43, y 31-38); the grip sat at the junction with the rear fist (its recipe row is pinned
-          # by batch G1P)
-          slash_wind: {at: [39.5, 34.5], z: front, why: "both fists are drawn together over the chest (behind, the blade vanished)"}
-          slash_follow: {z: front, why: "the lead arm swings across the front of the body, its fist drawn over the hip"}
-          slash_b3: {z: front, why: "the lead fist still across the front of the hip after the follow-through"}
-      attack_heavy: {weaponHand: lead}
-      attack_thrust: {weaponHand: lead}
-      attack_flail: {weaponHand: lead}
-      attack_punch:
-        weaponHand: lead   # the claw stays on the lead fist that jabs (H3)
-        frames:
-          # the raised lead guard fist (x 14-22, y 28-37); was the rear fist at the hip (a recipe point would move the
-          # marker-hole fill to this fist, a body px change: per animation)
-          punch_chamber: {at: [18, 32.5]}
-          punch_recover: {at: [21.5, 34]}   # the lead fist's centre (x 17-26, y 29-39); its recipe row is pinned by batch G1P
-      attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: rear   # the user: the staff stays in the rear hand for the whole cast
-        frames:
-          cast_gather: {at: [44.5, 36], angle: 325}   # the READY body's rear fist raised at the chest, over the torso
-      kneel:
-        weaponHand: lead
-        frames:
-          # HW-S WP8a: the front shin is whole since the native patch (gen/hero_hw_patch.yaml ninja kneel); before it
-          # a weapon behind the body showed through the slot the render had cut in the leg
-          kneel_in2: {z: front, why: "the lead fist rests on the front knee, drawn over the leg (behind, the weapon vanished behind the shin)"}
-          kneel: {z: front, why: "the lead fist rests on the front knee, drawn over the leg (behind, the weapon vanished behind the shin)"}
-          kneel_b: {z: front, why: "the lead fist rests on the front knee, drawn over the leg (behind, the weapon vanished behind the shin)"}
-      walk:
-        weaponHand: lead
-        frames:
-          # ready: no override since H8 (the lead hand's layer is back): the lead fist beside the hip, behind the body inside the walk (ruling 1)
-          walk_a: {angle: 326.25}   # hw-weapons-v3 fix: at READY's carry angle (22.5 flipped it 56 degrees)
-      run: {weaponHand: lead}
-      hurt: {weaponHand: lead}
-      down: {weaponHand: lead}   # dropped (a drop grip): no hand holds it; drawn on the floor in front
-      victory:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4 fix round (H9): behind, the nunchaku hid behind the body and its own raised fist
-          victory: {z: front, why: "the body pivots to the viewer; the raised lead fist is drawn in front of the shoulder (as the monk and master)"}
-          victory_b: {z: front, why: "the lead fist is held out at the chest, drawn over its edge (as the monk and master)"}
-      ready_gauge: {weaponHand: lead}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
-      chant_b:
-        weaponHand: rear
-        frames:
-          chant_b: {at: [51.5, 52]}   # the rear fist's centre (x 48-55, y 49-55); the grip sat on its right edge
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [49.5, 51.5], angle: 325}   # H5: the lead hand holds the potion; the rear fist is free
-      evade: {weaponHand: lead}
-    monk:
-      idle:
-        weaponHand: lead
-        frames:
-          # H8 exceptions named by the user (2026-12-13: "the 'monk' and 'master' pivot their entire body at times or
-          # hold both hands at front, as on the 'ready' and 'cast_gather' steps")
-          ready: {z: front, why: "the user: both hands held at the front on ready (the body squared to the viewer)"}
-          idle_b: {z: front, why: "draws the ready stance one px lower: both hands at the front"}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4, the user (2026-12-13): "It is much more important for the weapon to stay in the same hand vs. the cover the face rule": the
-          # lead forearm crosses the chest to its fist below the raised rear fist (about 54, 26; the two fists meet at
-          # the rear shoulder, viewed at 8x)
-          slash_wind:
-            at: [54, 26]
-            z: front
-            why: "the lead arm is drawn across the front of the chest to the rear shoulder"
-      attack_flail:
-        weaponHand: lead
-        frames:
-          flail_b1: {z: front, why: "the READY stance's in-between: both fists at the front (the user's monk / master exception)"}
-      attack_punch: {weaponHand: lead}   # no weapon family plays the monk's punch keys (no claws)
-      attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: lead   # ruling 3: the monk's cast stays on the lead hand
-        frames:
-          cast_gather: {z: front, why: "the user: both hands held at the front on cast_gather (it draws the ready stance)"}
-      kneel:
-        weaponHand: lead
-        frames:
-          kneel_in1: {z: front, why: "the first kneel in-between keeps the READY stance: both fists at the front"}
-      walk:
-        weaponHand: lead
-          # ready: no override since H8 (the lead hand's layer is back): the lead fist beside the hip, behind the body inside the walk (ruling 1)
-      run:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4 fix round (H9, V1): the grip at the lead fist's left part (the fist x 14-21, y 42-50; the
-          # recorded point sat over the thigh), so the nunchaku hangs past the thigh's edge, behind the body (no layer
-          # flip in the run)
-          run_a: {at: [15, 45]}
-      hurt: {weaponHand: lead}
-      down: {weaponHand: lead}   # dropped (a drop grip): no hand holds it; drawn on the floor in front
-      victory:
-        weaponHand: lead
-        frames:
-          victory: {z: front, why: "the body pivots to the viewer; the raised lead fist is drawn in front of the shoulder"}
-          victory_b: {z: front, why: "the lead fist is drawn across the front of the chest"}
-      ready_gauge: {weaponHand: lead}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
-      chant_b: {weaponHand: lead}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [52, 51], angle: 0}   # H5: the lead hand raises the potion; the rear fist at the hip is free
-      evade: {weaponHand: lead}
-    master:
-      idle:
-        weaponHand: lead
-        frames:
-          # H8 exceptions named by the user (2026-12-13: "the 'monk' and 'master' pivot their entire body at times or
-          # hold both hands at front, as on the 'ready' and 'cast_gather' steps")
-          ready: {z: front, why: "the user: both hands held at the front on ready (the body squared to the viewer)"}
-          idle_b: {z: front, why: "draws the ready stance one px lower: both hands at the front"}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v3 fix: the in-between's recorded aim (225) snapped the blade about 100 degrees back from
-          # slash_strike (326) with the fists still at the hip; aimed straight down (the ground rule rests it at 292.5) it
-          # turns on toward slash_follow (214), where the fists swing to the back hip
-          slash_b2: {angle: 270}
-          # hw-weapons-v4 fix round (H9): behind, the staff's lower half vanished behind the body
-          slash_b1: {z: front, why: "the READY stance's in-between: both fists at the front (the user's monk / master exception)"}
-          slash_wind: {z: front, why: "both fists are raised in front of the chest (behind, the staff's lower half vanished)"}
-      attack_flail:
-        weaponHand: lead
-        frames:
-          flail_b1: {z: front, why: "the READY stance's in-between: both fists at the front (the user's monk / master exception)"}
-      attack_punch: {weaponHand: lead}   # no weapon family plays the master's punch keys (no claws)
-      attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: lead   # ruling 3: the master's cast stays on the lead hand
-        frames:
-          cast_gather: {z: front, why: "the user: both hands held at the front on cast_gather (it draws the ready stance)"}
-      kneel:
-        weaponHand: lead
-        frames:
-          kneel_in1: {z: front, why: "the first kneel in-between keeps the READY stance: both fists at the front"}
-      walk:
-        weaponHand: lead
-        frames:
-          # ready: hw-weapons-v4: the v3 note (the lead fist beside the hip, behind the body inside the walk, ruling 1)
-          # is overruled for the master only: behind, the nunchaku vanished behind the thigh (H9, 5 % shown)
-          # retired by the hw-weapons-v4 fix round (the user: the walking staff stays behind; in front on READY only,
-          # the weapon flickered every step): ready: {z: front, why: "the READY stance, both fists at the front (the
-          # user's master exception); H9 needs it in front"}. Behind, the grip moves to the lead fist's lower-left
-          # (the fist x 15-23, y 46-54; the recorded point sat on its right edge, over the thigh), so the nunchaku
-          # hangs past the thigh's edge and shows (H9), in the same hand
-          ready: {at: [19, 49]}
-          walk_b: {angle: 315}   # hw-weapons-v3 fix: at READY's carry angle (22.5 flipped it 67.5 degrees)
-      run: {weaponHand: lead}
-      hurt: {weaponHand: lead}
-      down: {weaponHand: lead}   # dropped (a drop grip): no hand holds it; drawn on the floor in front
-      victory:
-        weaponHand: lead
-        frames:
-          victory: {z: front, why: "the body pivots to the viewer; the raised lead fist is drawn in front of the shoulder"}
-          victory_b: {z: front, why: "the lead fist is drawn across the front of the chest"}
-      ready_gauge: {weaponHand: lead}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
-      chant_b: {weaponHand: lead}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [58.5, 51], angle: 0}   # H5: the lead hand raises the potion; the rear fist at the hip is free
-      evade: {weaponHand: lead}
-    white_mage:
-      idle: {weaponHand: lead}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4, the user (2026-12-13): "It is much more important for the weapon to stay in the same hand vs. the cover the face rule": the
-          # wind-up in the lead fist clenched at the chest's left edge (x 23-31, y 34-44, viewed at 8x), not the raised
-          # rear fist; behind the body by the lead hand's layer, the pole may pass the hood
-          # hw-weapons-v4 fix round (H9 over the face rule): behind, only a 2-3 px hilt nub showed past the hood
-          slash_wind:
-            at: [27, 39]
-            z: front
-            why: "the lead fist is clenched over the front of the chest; behind, the blade vanished behind the hood"
-          slash_b3: {z: front, why: "the lead fist is drawn across the front of the waist after the follow-through (behind, the pole ran through the robe)"}
-      attack_heavy: {weaponHand: lead}
-      attack_punch: {weaponHand: lead}
-      attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: rear   # the user: the staff in the rear hand for the whole cast
-        frames:
-          # the READY body's rear fist: the user: the staff stays in the rear hand for the whole cast (it started in
-          # the lead hand here)
-          cast_gather: {at: [57, 50], angle: 309}
-      kneel: {weaponHand: lead}
-      walk:
-        weaponHand: lead
-          # ready: no override since H8 (the lead hand's layer is back): the lead fist, behind the body inside the walk (ruling 1)
-      run: {weaponHand: lead}
-      hurt: {weaponHand: rear}
-      down: {weaponHand: lead}   # dropped (a drop grip): drawn on the floor in front
-      victory: {weaponHand: lead}
-      ready_gauge: {weaponHand: lead}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
-      chant_b: {weaponHand: rear}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [56, 52], angle: 309}   # H5: the lead hand holds the potion; the rear fist is free
-      evade: {weaponHand: lead}
-    white_wizard:
-      idle: {weaponHand: lead}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          # the user: the staff completely out of the hand; the lower fist swung across the robe (x 41-49, y 53-59);
-          # the grip sat 10 px off on a detached cluster (its recipe row is pinned by batch hw-
-          # weapons-v2-white_wizard)
-          slash_follow: {at: [45, 56]}
-          # hw-weapons-v4, the user (2026-12-13): "It is much more important for the weapon to stay in the same hand vs. the cover the face rule": the
-          # wind-up in the lead fist clenched at the chest's left edge (x 19-28, y 37-45, viewed at 8x), not the raised
-          # rear fist; behind the body by the lead hand's layer
-          # hw-weapons-v4 fix round (H9 over the face rule): behind, only the hilt and guard showed past the hood
-          slash_wind:
-            at: [24, 41]
-            z: front
-            why: "the lead fist is clenched over the front of the chest; behind, the blade vanished behind the hood"
-          slash_b3: {z: front, why: "the lead fist is drawn across the front of the waist after the follow-through (behind, the pole ran through the robe)"}
-      attack_heavy: {weaponHand: lead}
-      attack_punch: {weaponHand: lead}
-      attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: rear   # the user: the staff in the rear hand for the whole cast
-        frames:
-          # the READY body's rear fist: the user: the staff stays in the rear hand for the whole cast (it started in
-          # the lead hand here)
-          cast_gather: {at: [53.5, 52], angle: 315}
-      kneel:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4 fix round (H9, V1): the lead fist held out clear of the body; at the recorded 250 the weapon
-          # ran back under the kneeling body (the hammer's head hidden on kneel_b); pointed down, the ground rule leans
-          # it forward out of the fist, the head on the ground in front of the knee; kneel_in2 too, so the kneel keeps
-          # kneel_in1's forward hold (315) from the first in-between to the hold, with no snap
-          kneel_in2: {angle: 270}
-          kneel: {angle: 270}
-          kneel_b: {angle: 270}
-      walk:
-        weaponHand: lead
-          # ready: no override since H8 (the lead hand's layer is back): the lead fist, behind the body inside the walk (ruling 1)
-      run: {weaponHand: lead}
-      hurt: {weaponHand: lead}
-      down: {weaponHand: lead}   # dropped (a drop grip): drawn on the floor in front
-      victory: {weaponHand: lead}
-      ready_gauge: {weaponHand: lead}
-      defend:
-        weaponHand: rear
-        frames:
-          # H7: only the gold cuff shows; the hand is hidden by the sleeve, the fist inferred from the cuff and the
-          # forearm
-          defend: {at: [64, 50.5], inferred: true}
-      offhand:
-        weaponHand: rear
-        frames:
-          # the rear fist's centre (x 58-64, y 42-49); a recipe point refilled marker holes (a body px change)
-          offhand: {at: [61, 46]}
-      chant_b: {weaponHand: rear}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [55, 50], angle: 315}   # H5: the lead hand holds the potion; the rear fist is free
-      evade: {weaponHand: lead}
-    black_mage:
-      idle: {weaponHand: lead}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4, the user (2026-12-13): "It is much more important for the weapon to stay in the same hand vs. the cover the face rule": the
-          # lead glove (x 46-52, y 33-41, viewed at 8x) holds the wind-up, the upper (rear) glove on the shaft above it
-          slash_wind:
-            at: [49, 37]
-            z: front
-            why: "the lead arm is drawn across the front of the chest to the rear shoulder"
-      attack_thrust: {weaponHand: lead}
-      attack_punch: {weaponHand: lead}
-      attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: rear   # the user: the staff in the rear hand for the whole cast
-        frames:
-          # the READY body's rear fist: the user: the staff stays in the rear hand for the whole cast (it started in
-          # the lead hand here)
-          cast_gather: {at: [47.5, 50.5], angle: 330}
-      kneel: {weaponHand: lead}
-      walk:
-        weaponHand: lead   # walk_a's lead glove redrawn as a closed fist (art job fix4-walk); the recipe lock is on it
-          # ready: no override since H8 (the lead hand's layer is back): the lead fist, behind the body inside the walk (ruling 1)
-      run: {weaponHand: lead}
-      hurt:
-        weaponHand: lead
-        frames:
-          # the grip on the drawn fist (it sat on the fist's edge) (a recipe point here refilled marker holes, a body
-          # px change, or the row is pinned: per animation)
-          hurt: {at: [31.5, 54]}
-      down: {weaponHand: lead}   # dropped (a drop grip): drawn on the floor in front
-      victory: {weaponHand: lead}
-      ready_gauge:
-        weaponHand: lead
-        frames:
-          ready_gauge: {z: front, why: "the lead fist is raised out clear of the body toward the enemy; behind, the knife hid under its own fist"}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
-      chant_b: {weaponHand: rear}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [51.5, 52], angle: 330}   # H5: the lead hand holds the potion; the rear fist is free
-      evade: {weaponHand: rear}
-    black_wizard:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/thief_hw_v1).
       idle: {weaponHand: lead}
       attack_slash: {weaponHand: lead}
       attack_thrust: {weaponHand: lead}
-      attack_punch:
-        weaponHand: lead
-        frames:
-          # the claw stays on the lead guard fist (x 23-30, y 33-41) that jabs next (H3); it sat on the rear fist at
-          # the belt
-          punch_chamber: {at: [26, 37]}
-          # the lead guard fist (x 24-31, y 35-43); it sat on the rear fist at the belt
-          punch_recover: {at: [27, 39]}
-          punch_b3: {at: [27, 39]}   # draws the punch_recover body: the same lead guard fist
-      attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: rear   # the user: the staff in the rear hand for the whole cast
-        frames:
-          # the READY body's rear fist: the user: the staff stays in the rear hand for the whole cast (it started in
-          # the lead hand here)
-          cast_gather: {at: [46, 49], angle: 310}
-      kneel: {weaponHand: lead}
-      walk:
-        weaponHand: lead   # walk_a's lead hand redrawn as a closed fist (art job fix4-walk); the recipe lock is on it
-          # ready: no override since H8 (the lead hand's layer is back): the lead fist, behind the body inside the walk (ruling 1)
-      run:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4 fix round (H9, V1): at the recorded 335 the knife ran down under the sleeve hem; level forward
-          # out of the lead fist, as on run_b (0), it shows past the fist, behind the body (no layer flip in the run)
-          run_a: {angle: 0}
-      hurt: {weaponHand: lead}
-      down: {weaponHand: lead}   # dropped (a drop grip): drawn on the floor in front
-      victory: {weaponHand: lead}
-      ready_gauge:
-        weaponHand: lead
-        frames:
-          ready_gauge: {z: front, why: "the lead fist is raised out clear of the body toward the enemy; behind, the knife hid under its own fist"}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
-      chant_b: {weaponHand: rear}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [40.5, 47], angle: 310}   # H5: the lead hand holds the potion; the rear fist is free
-      evade: {weaponHand: rear}
-    red_mage:
-      idle: {weaponHand: lead}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          slash_follow: {z: front, why: "the lead arm swings across the front of the coat, its fist drawn over the hip (behind, the blade vanished)"}
-          slash_b3: {z: front, why: "the lead fist still across the front of the coat after the follow-through"}
-      attack_heavy: {weaponHand: lead}
-      attack_thrust:
-        weaponHand: lead
-        frames:
-          thrust_lunge: {z: front, why: "the lead arm is thrust out clear of the body toward the enemy; behind, the knife hid under its own fist"}
-          thrust_recover: {z: front, why: "the lead fist is drawn back in front of the chest"}
       attack_punch: {weaponHand: lead}
       attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: rear   # the user: the staff in the rear hand for the whole cast
-        frames:
-          # the READY body's rear fist: the user: the staff stays in the rear hand for the whole cast (it started in
-          # the lead hand here)
-          cast_gather: {at: [46, 49], angle: 310}
-      kneel:
-        weaponHand: lead
-        frames:
-          kneel_in2: {z: front, why: "the lead fist rests on the front knee, drawn over the coat"}
-          kneel: {z: front, why: "the lead fist rests on the front knee, drawn over the coat"}
-          kneel_b: {z: front, why: "the lead fist rests on the front knee, drawn over the coat"}
-      walk:
-        weaponHand: lead
-          # ready: no override since H8 (the lead hand's layer is back): the lead fist, behind the body inside the walk (ruling 1)
-      run:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4 fix round (H9, V1): at the recorded 355 the knife hid under its own fist; tipped up a little,
-          # near run_b's 13, it shows past the fist, behind the body (no layer flip in the run)
-          run_a: {angle: 22.5}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
       hurt: {weaponHand: lead}
-      down: {weaponHand: lead}   # dropped (a drop grip): drawn on the floor in front
+      down: {weaponHand: lead}
       victory: {weaponHand: lead}
       ready_gauge: {weaponHand: lead}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
-      chant_b: {weaponHand: rear}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [46, 47.5], angle: 310}   # H5: the lead hand holds the potion; the rear fist is free
-      evade: {weaponHand: rear}
-    red_wizard:
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    ninja:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/ninja_hw_v1).
       idle: {weaponHand: lead}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          slash_follow: {z: front, why: "the lead arm swings across the front of the coat, its fist drawn over the hip (behind, the blade vanished)"}
-          slash_b3: {z: front, why: "the lead fist still across the front of the coat after the follow-through"}
+      attack_slash: {weaponHand: lead}
       attack_heavy: {weaponHand: lead}
       attack_thrust: {weaponHand: lead}
-      attack_punch:
-        weaponHand: lead
-        frames:
-          # the claw stays on the lead guard fist (x 24-31, y 34-42) that jabs next (H3); it sat on the rear fist at
-          # the belt
-          punch_chamber: {at: [27, 38]}
+      attack_flail: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
       attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: rear   # the user: the staff in the rear hand for the whole cast
-        frames:
-          # the READY body's rear fist: the user: the staff stays in the rear hand for the whole cast (it started in
-          # the lead hand here)
-          # hw-weapons-v4 fix round: at 0 a blade lay across the coat at the belt (a sword through the belt); it hangs
-          # forward-down from the rear fist at the hip, one angle through the cast (a staff keeps its midGrip angle)
-          cast_gather: {at: [52, 50], angle: 292.5}
-          cast_rise: {angle: 292.5}
-          cast: {angle: 292.5}
-          cast_release: {angle: 292.5}
+      cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
-      walk:
-        weaponHand: lead
-          # ready: no override since H8 (the lead hand's layer is back): the lead fist, behind the body inside the walk (ruling 1)
+      walk: {weaponHand: lead}
       run: {weaponHand: lead}
-      hurt:
-        weaponHand: lead
-        frames:
-          # hw-weapons-v4 (H9): the lead fist flung low at the coat's front edge (x 22-28, y 54-60); the recorded aim
-          # (213.75) ran the blade back behind the body, so it vanished; it points down-forward out of the fist
-          hurt: {angle: 303.75}
-      down: {weaponHand: lead}   # dropped (a drop grip): drawn on the floor in front
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
       victory: {weaponHand: lead}
-      ready_gauge:
-        weaponHand: lead
-        frames:
-          ready_gauge: {z: front, why: "the lead fist is raised out clear of the body toward the enemy; behind, the knife hid under its own fist"}
-      defend:
-        weaponHand: rear
-        frames:
-          # H5: was stowed; the lead forearm guards the face, the rear fist at the coat edge is free
-          # hw-weapons-v4: in front by the rear hand's layer (H8; behind, with the v3 `z: back`, every blade vanished)
-          defend: {at: [57, 51], angle: 292.5}   # hw-weapons-v4 fix round: hanging forward-down (at 0: through the belt)
-      offhand: {weaponHand: rear}
-      chant_b:
-        weaponHand: rear
-        frames:
-          # H5 / H7: the lead hand casts; the rear hand is hidden behind the coat, its fist inferred from the rear
-          # shoulder (about 44, 34) down to the belt, where the other classes' chant_b rear fist sits
-          # hw-weapons-v4 (H9): the blade pointed forward into the body and vanished; the inferred fist is moved behind
-          # the back (the rear shoulder at about 44, 34, the arm drawn back) and the blade trails out past the coat's
-          # back edge (x 52-54 at y 44-46)
-          chant_b: {at: [48, 45], angle: 191.25, inferred: true}
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [51.5, 48], angle: 292.5}   # H5: the lead hand holds the potion; the rear fist is free (hw-weapons-v4 fix round: hanging forward-down, at 0 through the belt)
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    monk:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/monk_hw_v1).
+      idle: {weaponHand: lead}
+      attack_slash: {weaponHand: lead}
+      attack_flail: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    master:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/master_hw_v1).
+      idle: {weaponHand: lead}
+      attack_slash: {weaponHand: lead}
+      attack_flail: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    white_mage:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/white_mage_hw_v1).
+      idle: {weaponHand: lead}
+      attack_slash: {weaponHand: lead}
+      attack_heavy: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    white_wizard:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/white_wizard_hw_v1).
+      idle: {weaponHand: lead}
+      attack_slash: {weaponHand: lead}
+      attack_heavy: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    black_mage:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/black_mage_hw_v1).
+      idle: {weaponHand: lead}
+      attack_slash: {weaponHand: lead}
+      attack_thrust: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    black_wizard:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/black_wizard_hw_v1).
+      idle: {weaponHand: lead}
+      attack_slash: {weaponHand: lead}
+      attack_thrust: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    red_mage:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/red_mage_hw_v1).
+      idle: {weaponHand: lead}
+      attack_slash: {weaponHand: lead}
+      attack_heavy: {weaponHand: lead}
+      attack_thrust: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    red_wizard:
+      # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
+      # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
+      # (assets-src/gen/approved/_retired/red_wizard_hw_v1).
+      idle: {weaponHand: lead}
+      attack_slash: {weaponHand: lead}
+      attack_heavy: {weaponHand: lead}
+      attack_thrust: {weaponHand: lead}
+      attack_punch: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
       evade: {weaponHand: lead}
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.

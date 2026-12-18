@@ -180,14 +180,18 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
     table: list[dict] = []
     over = rec.get("types") or {}
     for job, r in sorted(by_job.items()):
-        rods = {t: v for t, v in (r.get("rods") or {}).items() if t in TYPES}
+        # D-HW42b: a `scheme: rod` class is imported before all its type copies are drawn (a missing type is logged,
+        # its group keeps the frame's own rod angle) and may carry a `sword` / `nunchaku` copy (a staff-base class)
+        loose = rec.get("scheme") == "rod"
+        TYPES_C = TYPES + (("sword", "nunchaku") if loose else ())
+        rods = {t: v for t, v in (r.get("rods") or {}).items() if t in TYPES_C}
         if not rods:
             continue
         keys = {c["key"]: c for n, c in ctx.items() if c["job"] == job and n in grips}
         for t in TYPES:
-            if t not in rods:
-                errors.append(f"{cls}/{job}: no `{t}` rod copy (rods: one per type, D-HW42)")
-        copies = {t: HW.source(rods[t]) for t in TYPES if t in rods}
+            if t not in rods and t != rec.get("base", "sword"):
+                (log if loose else errors).append(f"{cls}/{job}: no `{t}` rod copy (rods: one per type, D-HW42)")
+        copies = {t: HW.source(rods[t]) for t in TYPES_C if t in rods}
         preps = {t: prep_copy(c, r["layout"]) for t, c in copies.items()}
         reads, logs = {}, {}
         for _pass in (0, 1):
@@ -287,8 +291,21 @@ def _over(cell: np.ndarray, g: dict, hand_cols) -> np.ndarray:
     return m
 
 
-def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols, log: list[str]
-                ) -> tuple[dict, dict[str, np.ndarray]]:
+# D-HW42b: a class with flail keys has the nunchaku's own group (the frame's own rod angle everywhere: the flail
+# sheet's rod on the flail keys); a class whose sheets carry another base type reads the sword group from a `sword`
+# type copy when one is drawn
+NUNCHAKU = ("nunchaku", ("nunchaku",), "nunchaku")
+
+
+def groups_for(names: list[str], base: str = "sword") -> tuple:
+    gs = [(n, f, ("sword" if n == "sword" and base != "sword" else None if t == base else t)) for n, f, t in GROUPS]
+    if any(n.startswith("flail_") for n in names):
+        gs.insert(-1, NUNCHAKU)
+    return tuple(gs)
+
+
+def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols, log: list[str],
+                base: str = "sword") -> tuple[dict, dict[str, np.ndarray]]:
     """hero_hw_blade.sheet_hold's twin for a class imported with type rod copies: (the sheet's `bladeHold` without
     `overRow`, {frame: fist mask}), from the grips alone (no hold table, no grip record). One group per rod type; a
     frame's row is its own grip point (the body's fist), at the type's angle where the frame carries the type (a
@@ -296,7 +313,8 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     A `front` row draws the fist over the weapon. A pole row carries the fist's place along the staff (`mid`)."""
     from gen.hero_hw_atlas import angle_index
     masks: dict[str, np.ndarray] = {}
-    rows: dict[str, dict[str, dict]] = {name: {} for name, _f, _t in GROUPS}
+    GROUPS_C = groups_for(names, base)
+    rows: dict[str, dict[str, dict]] = {name: {} for name, _f, _t in GROUPS_C}
     mids = []
     for n in names:
         g = grips.get(n)
@@ -309,8 +327,10 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                 masks[n], over = m, True
             else:
                 log.append(f"{cls}/{n}: no fist px to draw over the weapon (the hand is hidden)")
-        for name, _fams, t in GROUPS:
+        for name, _fams, t in GROUPS_C:
             ty = (g.get("types") or {}).get(t) if t else None
+            if name == "pole" and base == "pole" and g.get("frac") is not None:
+                ty = {"rel": 0.0, "frac": g["frac"]}
             ang = g["angle"] + (ty["rel"] if ty else 0.0)
             row = {"x": g["at"][0], "y": g["at"][1], "a": angle_index(ang), "z": g["z"]}
             if over:
@@ -324,7 +344,7 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     if missing:
         raise SystemExit(f"hero_hw_types: {cls}: frames without a row for every group: {missing}")
     entry = {"families": [], "frames": {}, "groups": []}
-    for name, fams, _t in GROUPS:
+    for name, fams, _t in GROUPS_C:
         grp = {"name": name, "families": list(fams), "frames": rows[name]}
         if name == "pole" and mids:
             grp["mid"] = float(np.median(mids))     # a pole row with no `mid` of its own (an attack key)

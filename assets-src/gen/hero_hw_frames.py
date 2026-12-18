@@ -47,6 +47,11 @@ MANIFEST = HERE / "hero_hw_frames.json"
 ATLAS = "assets/sprites/battle-characters-ai.json"
 WEAPONS = ("assets/sprites/weapons-ai.json", "assets/sprites/weapons-ai.png")
 PARTS = ("body", "fist", "grip")
+def _hold(h):
+    """A sheet's bladeHold without `overRow` (a page row index: it moves when a class before it gains band rows)."""
+    return None if h is None else {k: v for k, v in h.items() if k != "overRow"}
+
+
 CLASS_KEYED = ("changed", "rows", "jobs", "remarked", "patches")   # a batch's {cls: ...} sections
 H8 = 8
 
@@ -131,7 +136,7 @@ def check(man: dict, snap: dict, atlas: dict | None = None) -> list[str]:
             t = again[cls]
             if s["entry"] != t["entry"]:
                 fails.append(f"{cls}@hw: the sheet entry changed since its reimport {t['id']}")
-            if atlas is not None and _h(_canon(atlas["sheets"][f"{cls}@hw"].get("bladeHold"))) != t["hold"]:
+            if atlas is not None and _h(_canon(_hold(atlas["sheets"][f"{cls}@hw"].get("bladeHold")))) != t["hold"]:
                 fails.append(f"{cls}@hw: the hold groups (bladeHold) changed since its reimport {t['id']}")
             for n in sorted(set(s["frames"]) | set(t["frames"])):
                 if s["frames"].get(n) != t["frames"].get(n):
@@ -222,6 +227,18 @@ def run_check(root: Path = REPO, man: dict | None = None) -> list[str]:
     def without(b):
         out = {k: ({c: v for c, v in d.items() if c not in again} if k in CLASS_KEYED and isinstance(d, dict) else d)
                for k, d in b.items()}
+        # D-HW42b: so are its frames in a batch's rejected leads, and a `supersedes` of a caveat that pins them
+        if "rejected_leads" in out:
+            rl = {k: {**v, "frames": [f for f in v["frames"] if f.split("/")[0] not in again]}
+                  for k, v in out["rejected_leads"].items()}
+            out["rejected_leads"] = {k: v for k, v in rl.items() if v["frames"]}
+        if "supersedes" in out:
+            cav = {cv.get("id"): cv for x in man["batches"] for cv in x.get("caveats", [])}
+            def gone(cid):
+                cv = cav.get(cid, {})
+                fs = list(cv.get("same", [])) + ([cv["grip"].get("frame")] if "grip" in cv else [])
+                return bool(fs) and all(str(f).split("/")[0] in again for f in fs)
+            out["supersedes"] = [c for c in out["supersedes"] if not gone(c)]
         return {k: d for k, d in out.items() if not (k in CLASS_KEYED and k != "changed" and d == {} and b[k])}
     live = man
     if again:
@@ -263,7 +280,7 @@ def main(argv: list[str]) -> int:
         man, snap = load(), snapshot(REPO)
         hold = json.loads((REPO / ATLAS).read_text())["sheets"][f"{cls}@hw"].get("bladeHold")
         man.setdefault("reimport", {})[cls] = {"id": opts["--id"], "doc": opts["--doc"], **snap["sheets"][cls],
-                                               "hold": _h(_canon(hold))}
+                                               "hold": _h(_canon(_hold(hold)))}
         from gen import hero_hw_frames_pin as PN
         from gen import hero_hw_frames_write as FW
         MANIFEST.write_text(FW.dumps(man) + "\n")

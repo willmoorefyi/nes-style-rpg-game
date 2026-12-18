@@ -66,7 +66,8 @@ describe('pass HW: the committed @hw sheets', () => {
     // D-HW42: a sheet imported from rod copies has no sword table of its own: every family is a group's
     if (hold.families.length === 0) {
       expect(Object.keys(hold.frames)).toEqual([]);
-      expect(hold.groups!.map((g) => g.name)).toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
+      // D-HW42b: a class with flail keys has the nunchaku's own group
+      expect(hold.groups!.map((g) => g.name).filter((n) => n !== 'nunchaku')).toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
     }
     const bands = Math.ceil(hero.poses.length / (s.cols ?? hero.poses.length));
     // HW-F F4 (the staff group is on): one table a hold group beside the sword table (`groups`); a group row may be

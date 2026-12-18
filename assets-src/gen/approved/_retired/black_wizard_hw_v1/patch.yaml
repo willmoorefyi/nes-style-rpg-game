@@ -1,0 +1,75 @@
+black_wizard:
+  defend:
+    file: user_art/black_wizard/hw/patch/defend.png
+    sha256: c48861faec73259e66f81c7208ccc52dd64373330509f858580aab9fed81691c
+    region: [57, 56, 62, 59]
+    src: >-
+      hand-drawn at native resolution, no image model: the fragment and its outline erased; the hand's and the
+      robe's own outline stays
+    why: >-
+      r1 finding black_wizard defend (FAIL Q6): a grey stick-like fragment out of the low hand shows under the
+      guard
+  victory_b:
+    file: user_art/black_wizard/hw/patch/victory_b.png
+    sha256: 69c5ea17491c2306e8ac522efe4ba0101fc9344e48a17bf24da3c3a7f1685b38
+    region: [19, 34, 33, 41]
+    src: >-
+      hand-drawn at native resolution, no image model: the gold px painted the robe's dark purples beside them;
+      the grey nub and its outline erased, the grey-purple px it left in the fist's lower left painted the
+      hand's tan and brown, the fist's outline closed in black
+    why: >-
+      r1 finding black_wizard victory_b (FAIL Q6): a gold fragment sticks out on the far side of the sword fist
+      (and the same line's other end, a grey nub at the fist's lower left)
+  run_a:
+    file: user_art/black_wizard/hw/patch/run_a.png
+    sha256: 17f2fe1afc63efd107a9417b40be510f89bce6e827be4895156397f6cd0b1c0a
+    region: [7, 45, 15, 50]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the dark px at the
+      fist's left edge painted black as its outline
+    why: >-
+      r1 finding black_wizard run_a (MINOR, Q6 unclear): a short diagonal stub at the trailing (sword) fist
+      shows as a tail under the guard
+  # HW-S fix round 1b: held back by gate G13's box clause until ruling R20 (an erased stub may move the figure's
+  # box up to 8 px inward)
+  ready_gauge:
+    file: user_art/black_wizard/hw/patch/ready_gauge.png
+    sha256: 2ea67d2e53a22c263496f3beac9e459aaf905a1cec327d5e6b7320dde969ae83
+    region: [9, 22, 14, 31]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick erased; the fist's own outline stays
+    why: >-
+      r1 finding black_wizard ready_gauge (MINOR): a leftover stick above the sword fist (there covered by the
+      masamune)
+  # HW-S fix round 2: art defects the round-2 blind judges failed (eval/results/r2/findings.tsv)
+  slash_follow:
+    file: user_art/black_wizard/hw/patch/slash_follow.png
+    sha256: f2587a5d6fd1cbfc731a4819d85b8184a6e06f013d1038aa2b467af5732ec2b9
+    region: [34, 41, 35, 42]
+    src: >-
+      hand-drawn at native resolution, no image model: the frame's own eye mark (two px and one under its right
+      px, the eye yellow) repeated 5 px to the right, the spacing of the two eyes of `ready`
+    why: >-
+      r2 findings black_wizard slash_follow and slash_b3 (FAIL Q6): one eye mark in the hood where the class's
+      other frames have two
+  run_b:
+    file: user_art/black_wizard/hw/patch/run_b.png
+    sha256: a04263b8e30be7e3d1fbfe70712f2a80ec18d9566cd7bde755b9f6c483782f6d
+    region: [25, 46, 31, 55]
+    src: >-
+      hand-drawn at native resolution, no image model: the 1 px holes filled with the outline's black, the 4 px
+      pocket under the cuff with the robe's darkest purple
+    why: >-
+      r2 finding black_wizard run_b (FAIL Q6): small black-ringed holes of background inside the robe, at the
+      trailing sleeve's end and in the skirt
+  slash_wind:
+    file: user_art/black_wizard/hw/patch/slash_wind.png
+    sha256: a236ec39ebce63435339eff6531a634f8992efec3a8258168ed6c243ac19e2e9
+    region: [60, 17, 65, 21]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's top outline
+      (row 22) is the drawing's own
+    why: >-
+      r2 finding black_wizard slash_wind (MINOR, both judges): a leftover hilt stub (grey, yellow, a skin tip)
+      stands on the raised fist and shows beside the sword's guard
+

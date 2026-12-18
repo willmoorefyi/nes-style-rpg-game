@@ -77,12 +77,7 @@ export const VERIFY_GROUPS: ReadonlyArray<{ why: string; files: readonly string[
       'tests/data/hwBatchD.test.ts', 'tests/data/hwBridgeRows.test.ts', 'tests/data/keepBats.test.ts',
       // D-HW36: the review twin (hero_hw_poses / hero_hw_ground, Python) places weapons as HeroWeaponView does
       'tests/data/hwGroundParity.test.ts',
-      // HW-S (the sword hold): the same twins agree on a blade hold, on a fixture sheet built off the tree by the
-      // real atlas build (hero_hw_atlas / hero_hw_blade, Python)
-      'tests/data/hwBladeHoldParity.test.ts',
-      // HW-F (the weapon families): the same twins agree on several hold tables a sheet (a hold group's planted,
-      // mid-grip and `<frame>@<animation>` rows), on a fixture sheet built off the tree by the real atlas build
-      'tests/data/hwHoldGroupParity.test.ts',
+      // (hwBladeHoldParity and hwHoldGroupParity are retired, D-HW42b: tests/data/*.retired.ts)
       // H9 (hw-weapons-v4): the weapon visibility check V1 over the committed @hw sheets and its missed-case selftest
       'tests/data/hwVisible.test.ts',
       'tests/data/kneelData.test.ts', 'tests/data/landmarkArt.test.ts', 'tests/data/longBeds.test.ts',

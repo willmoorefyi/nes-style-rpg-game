@@ -1,0 +1,41 @@
+{
+ "canvas": [
+  2688,
+  1512
+ ],
+ "keys": [
+  "RUN_C",
+  "RUN_D"
+ ],
+ "boxes": {
+  "RUN_C": [
+   58,
+   293,
+   1072,
+   1282
+  ],
+  "RUN_D": [
+   1384,
+   205,
+   2358,
+   1261
+  ]
+ },
+ "grips": {
+  "RUN_C": "front",
+  "RUN_D": "front"
+ },
+ "heights": {
+  "RUN_C": 65,
+  "RUN_D": 65
+ },
+ "k_groups": [
+  [
+   "RUN_C"
+  ],
+  [
+   "RUN_D"
+  ]
+ ],
+ "scale": 15.546
+}

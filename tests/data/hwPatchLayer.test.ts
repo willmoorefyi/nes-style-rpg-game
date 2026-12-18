@@ -82,6 +82,8 @@ describe('pass HW-S WP8a: the native patch layer', () => {
       expect(pins[pins.length - 1], `${cls}/${key}`).toBe(row.sha256);
     }
     // and no batch names a patch the recipe has dropped without a later batch (a stale scope fails the manifest check)
-    expect(batches.length > 0).toBe(rows.length > 0);
+    // D-HW42b: the last patched class (the black mage) is on rod copies, so the recipe has no row while the manifest keeps
+    // its patch batches as history (`hero_hw_frames.py check` passes on them); only a row without a batch fails here
+    if (rows.length > 0) expect(batches.length).toBeGreaterThan(0);
   });
 });

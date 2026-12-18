@@ -18,6 +18,7 @@ from PIL import Image
 
 from gen import hero_hw as H
 from gen import hero_hw_redraw_bounds as SB
+from gen.hero_hw_redraw import live_recipe as RDL
 from gen.hero_hw_redraw import (BG, CYAN, HERE, RECIPE, TOOL, YELLOW, _marker, _recorded, apply_ops, build, recipe,
                                 versions)
 
@@ -26,7 +27,7 @@ def check() -> list[str]:
     """Every recipe job rebuilds px for px into its recorded render, with the recorded layout and tool; no recorded
     hand-redraw render lacks its recipe job (an orphan), and no recipe job lacks its recorded render."""
     fails, rec, cache = [], H.recipes(), {}
-    rcp = recipe()
+    rcp = RDL()
     for cls, r in sorted(rec.items()):
         for x in r.get("renders", []):
             if x.get("tool") == TOOL and x["job"] not in (rcp.get(cls) or {}):
@@ -104,7 +105,10 @@ def selftest() -> None:
     # a source job on another guide scale, and a source figure that would overflow (or wrap past) its destination
     # slot, fail with class / job / key context before any px is copied (a real recipe job, its source reading
     # swapped in through the build cache)
-    rcp = recipe()
+    rcp = RDL()
+    if not rcp:      # D-HW42b: every redrawn class is on rod copies; the hand redraws are history, no job to swap in
+        print("hero_hw_redraw selftest: OK (no live redraw job: the source-slot cases are skipped)")
+        return
     cls = sorted(rcp)[0]
     job = sorted(rcp[cls])[0]
     src = rcp[cls][job]["from"]

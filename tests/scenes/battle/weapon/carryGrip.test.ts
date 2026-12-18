@@ -29,6 +29,7 @@ import { footRowOf, type PagedBattleMeta } from '../../../../src/rendering/battl
 import { sliceHeroSheet, type HwSheetEntry } from '../../../../src/rendering/heroSheet.js';
 import type { ItemData } from '../../../../src/types/index.js';
 import { blankPage, motion } from '../../../helpers/hwFixtures.js';
+import { rodClasses } from '../../../helpers/hwRodClasses.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
@@ -86,7 +87,7 @@ describe('D-HW39: the hammer carry', () => {
   });
 
   // D-HW42: the knight is imported from rod copies (his hammer's hold is the heavy rod copy's; no carry entry)
-  it.each(HAMMER_CLASSES.filter((c) => c !== 'knight'))('%s (D-HW39, the family named again): gripped near the head on every idle and walk frame, at that fraction', (cls) => {
+  it.each(HAMMER_CLASSES.filter((c) => !rodClasses().includes(c)))('%s (D-HW39, the family named again): gripped near the head on every idle and walk frame, at that fraction', (cls) => {
     const v = view(cls, true);
     const foot = footRowOf(atlas, `${cls}@hw`);
     for (const [f, a] of CARRIED) {

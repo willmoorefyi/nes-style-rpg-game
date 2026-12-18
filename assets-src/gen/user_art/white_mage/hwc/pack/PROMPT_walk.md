@@ -1,0 +1,58 @@
+I am making sprites for a 16-bit pixel-art RPG. Draw ONE image: a four-figure WALK cycle (2 x 2 grid) of my WHITE MAGE, holding the staff. Five images are attached, numbered 1, 2, 4, 5 and 6 by their file names; read every rule below before drawing.
+
+ATTACHED IMAGES
+
+1. `1_hero.png`, THE CHARACTER. My WHITE MAGE in several poses. This is the only authority for how the hero looks. Ignore what the hero holds in it.
+2. `2_staff.png`, THE WEAPON: a long wooden staff with a carved head, as long as the hero is tall. Draw exactly this weapon, at a size that suits the hero.
+4. `4_pose_guide`, THE POSES: a finished sheet of a DIFFERENT character, a black wizard in a blue robe and a pointed hat. Copy from it ONLY the layout, where each figure stands, the body positions, the arms, the legs, the feet, the lean and where the weapon is held. Copy NOTHING of its look: not its hair, clothes, colours or hat.
+5. `5_view.png`, MY WHITE MAGE IN THIS VIEW: the same hero already drawn in the battle view. Use it for the angle, the size and how the outfit looks from this side.
+6. `6_skeleton.png`, THE SKELETON: a grey stick mannequin in the same four moments. Copy from it ONLY the joints of each figure: where each hip, knee, ankle, shoulder, elbow and fist is. Its light and dark limbs only label its two sides; do NOT colour the hero's legs or arms that way. Ignore the staff it holds and its labels.
+
+THE CHARACTER, WHICH MUST NOT CHANGE
+
+Draw my WHITE MAGE (young adult) exactly as in image 1, in every figure. Check each item:
+
+- Hood: a WHITE hood with a pointed tip, framing the face (#E7E7DE, #EFE7DE, #D6D6CE, shade #BDBDB5 and #B5B5AD, darkest #8C8C8C and #63636B).
+- Hair: brown fringe showing under the hood (#9C6B42, dark #634231).
+- Face: young adult, skin #E7AD73, light #EFD6CE, dark eyes.
+- Robe: a long WHITE robe (the hood colours) to the ankles with wide bell sleeves; RED zigzag triangle trim (#C62139) round both sleeve cuffs and round the hem.
+- Hands: bare. Feet: brown boots just showing under the hem (#634231).
+- The robe is white with red triangles, never pink, never grey-blue. No armour, no cape, no shield.
+- Outline: a 1-pixel near-black outline (#06040A) round every shape, as in image 1.
+- Use only these colours (and the weapon's own colours). No new colours, gradients, glows or soft shading.
+
+THE STYLE, WHICH MUST NOT CHANGE
+
+- Crisp hand-placed pixel art at the SAME pixel size as image 1: every art pixel a clean square block of one colour, no anti-aliasing, no blur, no painterly shading, no noise.
+- Light from the upper left: highlights upper-left, shade lower-right.
+- Facing LEFT (toward the left edge), body turned a little toward the viewer, as in image 4.
+- The same proportions as image 1: about 5 heads tall, a big head, a sturdy body. Every figure the same size.
+
+"LEFT-side" always means the hand, arm, leg or foot nearer the LEFT edge of the image; "RIGHT-side" the one nearer the RIGHT edge.
+
+THE LAYOUT
+
+Four figures in a 2 x 2 grid, exactly where the figures stand in image 4 (the pose guide), the same size, every foot on its own row's ground line.
+
+THE FOUR FIGURES of a walk cycle in a 2 x 2 grid, at the places of image 4 (top-left CONTACT 1, top-right PASS 1, bottom-left CONTACT 2, bottom-right PASS 2). Image 4 shows the places and the size; the legs and arms below are what to draw, figure by figure.
+
+- In all four the hero walks toward the LEFT. The staff is held upright in the LEFT-side hand, exactly as image 4, and stays in that hand in all four figures. The RIGHT-side hand holds nothing: a closed fist that swings opposite to the legs, as given below.
+- The two legs are told apart by WHERE THEY JOIN THE BODY, not by colour. The NEAR leg is the one nearer the viewer: its thigh starts at the FRONT of the pelvis and is drawn OVER the far thigh where they cross. The FAR leg is on the other side of the body: its thigh starts at the BACK of the pelvis and is partly HIDDEN behind the near thigh. When a leg changes from front to back between figures, the HIP JOINS change too: the thigh that crosses in front of the other one changes. Both legs keep the hero's normal colours with the light from the upper left in every figure; the far leg may be one small step of shade cooler, the same in all four figures. Never draw one leg much darker than the other, and never show a leg swap only by changing colours: move the legs. Image 6 is the skeleton of each figure: copy its hip, knee and ankle positions.
+- Top-left, CONTACT 1: the NEAR leg is stepped FORWARD (to the left), straight, its heel just touching the ground; the FAR leg is stretched BACK (to the right), only its toe on the ground. The free arm swings FORWARD: its empty fist is in front of the stomach, just above the weapon hand. Widest stance of the cycle.
+- Top-right, PASS 1: the NEAR leg is straight down under the hips, its whole boot flat, carrying the weight; the FAR leg is bent at the knee and lifted, its boot off the ground, passing beside the near ankle on its way forward. The free fist hangs straight down at the side. The body is 1-2 pixels higher than in CONTACT 1. Narrowest stance of the cycle.
+- Bottom-left, CONTACT 2: the opposite of CONTACT 1: now the FAR leg is stepped FORWARD with its heel down, its thigh still partly behind the near thigh at the hip, and the NEAR leg is stretched BACK on its toe, its thigh drawn over the far one and angled back. The free arm swings BACK: its empty fist is behind the hip.
+- Bottom-right, PASS 2: the opposite of PASS 1: the FAR leg is straight down under the hips carrying the weight; the NEAR leg is bent and lifted, passing forward. The free fist hangs at the side.
+- ARMS: the hero has exactly TWO arms in every figure, no more: the WEAPON ARM (its hand holding the weapon, as said above) and the FREE ARM (the RIGHT-side arm, ending in the empty fist). Each arm comes out of its own shoulder and is one unbroken limb: upper arm, elbow, forearm with its bracer, fist. The free arm swings from its shoulder like a pendulum: when its fist is FORWARD there is NO arm or fist at the back or at the hip; when its fist is BACK there is NO fist in front of the body. Never draw a second free fist.
+- The robe's hem swings with the legs; both boots always show under it, so the leg positions above are clear.
+CHECK BEFORE YOU FINISH, by the skeleton, not by colour: in CONTACT 1 the near thigh angles FORWARD from the hip, in CONTACT 2 it angles BACK; in PASS 1 the near leg carries the weight, in PASS 2 the far leg does. Both legs are lit normally in every figure. The free fist is ahead of the chest in CONTACT 1 and behind the hip in CONTACT 2. The two left figures must NOT be copies of each other, and the two right figures must NOT be copies of each other: all four poses are different drawings. Count the arms in each figure: two shoulders, two arms, two hands (one on the weapon, one empty fist).
+
+ANATOMY CHECK (do this for every figure before you finish)
+
+- Exactly two arms, each coming out of its own shoulder; exactly two hands; exactly two legs and two feet, both visible.
+- The weapon is in the hand or hands this prompt names for that figure; nothing has changed hands within the sheet.
+- Every outfit part matches image 1 and the colour list above.
+- Every figure is a different drawing; none is a copy of another.
+
+BACKGROUND AND OUTPUT
+
+A flat pure magenta (#FF00FF) background filling the whole image, the same width-to-height shape as image 4. No text, labels, numbers, box lines, grid lines, ground line, shadows, motion lines, dust or effects: only the figures on plain magenta.

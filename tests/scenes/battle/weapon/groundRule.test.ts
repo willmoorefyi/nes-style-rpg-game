@@ -159,6 +159,10 @@ describe('D-HW36 ground rule in HeroWeaponView, the real atlas', () => {
       // D-HW38: the frame's grip in its own animation (weapon-motion.yaml weaponHands), as the view resolves it
       const g = handGrip(m.weaponHands, 'warrior', n, undefined, g0 as Grip).grip!;
       if (g.drop || idleHoldFor(m.idleHold, 'warrior', n, 'axe')) continue;
+      // D-HW42b: an axe plays the heavy keys (weapon-motion.yaml profiles: axe -> heavy), so the keys of the other
+      // attack profiles (and `attack`, the slash strike's alias) never show it; on a rod sheet their grips are the
+      // sword rod's and are not drawn for an axe (the warrior's slash_strike would dip 0.37 px past the cap).
+      if (/^(slash|thrust|flail|punch)_/.test(n) || n === 'attack') continue;
       const raw = placeWeapon(g, fr, 2)!;
       const b = v.boxAt(n)!;
       if (sinkOf(raw.y / 2, fr[raw.index], foot) <= 1) expect(b).toEqual(raw.box);

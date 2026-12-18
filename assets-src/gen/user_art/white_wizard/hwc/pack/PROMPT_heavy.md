@@ -1,0 +1,53 @@
+I am making sprites for a 16-bit pixel-art RPG. Draw ONE image: a three-figure two-handed HEAVY SMASH, left to right, in one row of my WHITE WIZARD, holding the hammer. Four images are attached, numbered 1, 2, 4 and 5 by their file names; read every rule below before drawing.
+
+ATTACHED IMAGES
+
+1. `1_hero.png`, THE CHARACTER. My WHITE WIZARD in several poses. This is the only authority for how the hero looks. Ignore what the hero holds in it.
+2. `2_hammer.png`, THE WEAPON: a war hammer: a heavy blunt metal head on a long wooden haft. Draw exactly this weapon, at a size that suits the hero.
+4. `4_pose_guide`, THE POSES: a finished sheet of a DIFFERENT character, a red-and-silver warrior with spiky brown hair and a shield. Copy from it ONLY the layout, where each figure stands, the body positions, the arms, the legs, the feet, the lean and where the weapon is held. Copy NOTHING of its look: not its hair, clothes, colours, shield or hat.
+5. `5_view.png`, MY WHITE WIZARD IN THIS VIEW: the same hero already drawn in the battle view. Use it for the angle, the size and how the outfit looks from this side.
+
+THE CHARACTER, WHICH MUST NOT CHANGE
+
+Draw my WHITE WIZARD (adult with silver-white hair) exactly as in image 1, in every figure. Check each item:
+
+- Hood: a WHITE hood framing the face with a GOLD trim band round its edge (white #FFFFFF, #EFEFE7, #CECECE, shade #C6C6C6, #A5A5AD, darkest #7B7B84; gold #F7DE5A, #CEAD21, dark #A57B21).
+- Hair: silver-white hair (#EFEFE7, #CECECE) under the hood.
+- Face: skin #F7C69C with shade #C6845A, dark eyes.
+- Robe: a long pure WHITE robe to the ankles with wide sleeves, gold trim bands at the collar, both cuffs and the hem.
+- Feet: gold shoes (#CEAD21, #A57B21).
+- The robe is white and gold, never cream, never yellow all over. No armour, no cape, no shield.
+- Outline: a 1-pixel near-black outline (#06040A) round every shape, as in image 1.
+- Use only these colours (and the weapon's own colours). No new colours, gradients, glows or soft shading.
+
+THE STYLE, WHICH MUST NOT CHANGE
+
+- Crisp hand-placed pixel art at the SAME pixel size as image 1: every art pixel a clean square block of one colour, no anti-aliasing, no blur, no painterly shading, no noise.
+- Light from the upper left: highlights upper-left, shade lower-right.
+- Facing LEFT (toward the left edge), body turned a little toward the viewer, as in image 4.
+- The same proportions as image 1: about 5 heads tall, a big head, a sturdy body. Every figure the same size.
+
+"LEFT-side" always means the hand, arm, leg or foot nearer the LEFT edge of the image; "RIGHT-side" the one nearer the RIGHT edge.
+
+THE LAYOUT
+
+Three figures in one row, left to right, exactly where the figures stand in image 4 (the pose guide), the same size, every foot on its own row's ground line.
+
+THE THREE FIGURES (copy each figure of image 4)
+
+In all three figures the hero holds the hammer in BOTH hands, the LEFT-side hand lower on the grip near its end and the RIGHT-side hand higher toward the head or blade. Image 4's shield on his back is not drawn.
+
+- Figure 1 (left), RAISE: a wide stance, the LEFT-side leg forward, the RIGHT-side leg back. Both arms lifted high above the RIGHT-side shoulder, the hammer raised up and back, its head or blade up at the top of the image behind and above the head.
+- Figure 2 (middle), SMASH: a deep lunge, the LEFT-side knee bent forward, the RIGHT-side leg stretched far back, the body leaning forward and down, both arms swung down in front, the hammer striking the ground ahead to the LEFT.
+- Figure 3 (right), IMPACT: dropped onto one knee: the RIGHT-side knee on the ground, the LEFT-side foot planted ahead with that knee up. Both fists low in front of the waist, the hammer slanting down-left to its head resting on the ground ahead.
+
+ANATOMY CHECK (do this for every figure before you finish)
+
+- Exactly two arms, each coming out of its own shoulder; exactly two hands; exactly two legs and two feet, both visible.
+- The weapon is in the hand or hands this prompt names for that figure; nothing has changed hands within the sheet.
+- Every outfit part matches image 1 and the colour list above.
+- Every figure is a different drawing; none is a copy of another.
+
+BACKGROUND AND OUTPUT
+
+A flat pure magenta (#FF00FF) background filling the whole image, the same width-to-height shape as image 4. No text, labels, numbers, box lines, grid lines, ground line, shadows, motion lines, dust or effects: only the figures on plain magenta.

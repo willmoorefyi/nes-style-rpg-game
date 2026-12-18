@@ -48,6 +48,23 @@ def cli_cases() -> None:
     assert HD.table(list(KEYS)).get("kneel_b") == ("drop", "kneel"), \
         "the CLI case needs hero_drawn.table's drop kneel_b of kneel"
     row = ((H.recipes().get("monk") or {}).get("grips") or {}).get("kneel") or {}
+    if not row:     # D-HW42b: the monk was imported anew from rod copies; the row the case mirrors is its retired recipe's
+        import yaml
+        old = H.HERE / "approved" / "_retired" / "monk_hw_v1" / "recipe.yaml"
+        retired = yaml.safe_load(old.read_text()) if old.exists() else {}
+        row = ((retired.get("monk") or {}).get("grips") or {}).get("kneel") or {}
+        live = H.recipes
+        H.recipes = lambda: {**live(), **retired}       # the case's batch rows are read against that recipe
+        try:
+            _cli_cases(row)
+        finally:
+            H.recipes = live
+        return
+    _cli_cases(row)
+
+
+def _cli_cases(row: dict) -> None:
+    from gen import hero_hw_frames_write as FW
     assert row.get("lock") is True, f"the CLI case needs hero_hw.yaml's monk kneel grip row to be a lock, not {row}"
     committed = F.MANIFEST
     before = _stamp(committed)

@@ -1,0 +1,425 @@
+black_mage:
+  grips:
+    cast:
+      angle: 330.0
+      at:
+      - 52.5
+      - 51
+      lock: true
+      placed:
+      - 11
+      - 6
+    chant_b:
+      angle: 330.0
+      at:
+      - 51
+      - 51.5
+      lock: true
+      placed:
+      - 13
+      - 6
+    defend:
+      at:
+      - 56
+      - 53.5
+      placed:
+      - 12
+      - 6
+    evade:
+      angle: 90.0
+      at:
+      - 66
+      - 35
+      lock: true
+      placed:
+      - 11
+      - 11
+    hurt:
+      angle: 320.0
+      at:
+      - 32
+      - 57
+      lock: true
+      placed:
+      - 19
+      - 12
+    kneel:
+      angle: 265.0
+      at:
+      - 16
+      - 58
+      lock: true
+      placed:
+      - 11
+      - 23
+    ready:
+      angle: 45.0
+      at:
+      - 22
+      - 38
+      lock: true
+      placed:
+      - 17
+      - 6
+      z: front
+    ready_gauge:
+      angle: 45.0
+      at:
+      - 17.5
+      - 35.5
+      lock: true
+      placed:
+      - 10
+      - 6
+    run_a:
+      angle: 0.0
+      at:
+      - 22
+      - 46
+      lock: true
+      placed:
+      - 12
+      - 11
+    run_b:
+      angle: 0.0
+      at:
+      - 26
+      - 42
+      lock: true
+      placed:
+      - 11
+      - 11
+    slash_follow:
+      angle: 335.0
+      at:
+      - 26.5
+      - 57.5
+      lock: true
+      placed:
+      - 13
+      - 15
+      z: front
+    slash_strike:
+      angle: 335.0
+      at:
+      - 12.5
+      - 56.35
+      lock: true
+      placed:
+      - 2
+      - 12
+    thrust_draw:
+      angle: 0.0
+      at:
+      - 36.37
+      - 44.1
+      lock: true
+      placed:
+      - 17
+      - 6
+    victory:
+      angle: 90.0
+      at:
+      - 25
+      - 18
+      lock: true
+      placed:
+      - 19
+      - 8
+    victory_b:
+      angle: 45.0
+      at:
+      - 28.2
+      - 36.3
+      lock: true
+      placed:
+      - 22
+      - 5
+      z: front
+    walk_a:
+      angle: 315.0
+      at:
+      - 19
+      - 54
+      lock: true
+      placed:
+      - 14
+      - 6
+      z: back
+    walk_b:
+      at:
+      - 27
+      - 49
+      placed:
+      - 11
+      - 6
+      z: back
+  renders:
+  - file: user_art/black_mage/hw/hw-black_mage-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: faae12409f76e589994d01f8ca28b919ab6db9bc7af35c3db68b3e0c41e8375c
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_mage/hw/hw-black_mage-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: 6ffedd3424db700afea0c174ede7b4721337fc753f0b264db31600902de12be0
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_mage/hw/hw-black_mage-b1.png
+    job: b1
+    layout:
+      boxes:
+        PUNCH_CHAMBER:
+        - 68
+        - 734
+        - 344
+        - 1010
+        PUNCH_JAB:
+        - 374
+        - 734
+        - 650
+        - 1010
+        PUNCH_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+        THRUST_DRAW:
+        - 68
+        - 398
+        - 344
+        - 674
+        THRUST_LUNGE:
+        - 374
+        - 398
+        - 650
+        - 674
+        THRUST_RECOVER:
+        - 680
+        - 398
+        - 956
+        - 674
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+        THRUST_DRAW: front
+        THRUST_LUNGE: front
+        THRUST_RECOVER: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - THRUST_DRAW
+      - THRUST_LUNGE
+      - THRUST_RECOVER
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: cccf6174318b9af54dcaf1fdecfb52faefc0d6b9471695e118a2ead1507615bd
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_mage/hw/hw-black_mage-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        SLASH_FOLLOW:
+        - 374
+        - 62
+        - 650
+        - 338
+        VICTORY_B:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        SLASH_FOLLOW: front
+        VICTORY_B: front
+      keys:
+      - VICTORY_B
+      - SLASH_FOLLOW
+      scale: 3.45
+    sha256: 4efb293d36eaee8d034462835798cff60855331404c22b1d4e2a5ed58aa17e50
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_mage/hw/hw-black_mage-fix4-walk.png
+    job: fix4-walk
+    layout:
+      boxes:
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        WALK_A: back
+      keys:
+      - WALK_A
+      scale: 3.45
+    sha256: 177c9392de5c08dc0c1cf2bc0d13bd6261e4612ab458fd4aa6adf82bd14c1544
+    tool: ChatGPT (user Drive pipeline)

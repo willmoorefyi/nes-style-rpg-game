@@ -99,7 +99,10 @@ describe('D-HW34 / D-HW35 hold: every class, every staff item, idle and kneel, f
       it(`${cls} ${frame}: every staff-family weapon planted upright through the fist, its foot on the ground line`, () => {
         const g = sheet(cls).grips![frame] as Grip;
         const foot = footRowOf(atlas, `${cls}@hw`);
-        const fist = cls === 'thief' ? THIEF_FIST[frame] : undefined;
+        // D-HW42b: the thief's kneel fists left weapon-motion.yaml with its solver sheet; the override is read from the
+        // data, so a class that still carries one is still held to it (THIEF_FIST stays as the retired values)
+        const fist = (hold.classes?.[cls]?.frames?.[frame] as { fist?: [number, number] } | undefined)?.fist;
+        if (cls === 'thief' && fist) expect(fist).toEqual(THIEF_FIST[frame]);
         const [hx, hy] = fist ?? [g.x, g.y];
         for (const s of STAVES) {
           const h = idleHoldFor(hold, cls, frame, s.family)!;

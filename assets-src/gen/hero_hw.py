@@ -81,7 +81,7 @@ def record(cls: str, job: str, render: Path, layout: Path, tool: str = TOOL, mar
     allr = recipes()
     rec = allr.setdefault(cls, {"renders": []})
     row = {"job": job, "file": str(dest.relative_to(HERE)), "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
-           "tool": tool, "layout": {k: lay[k] for k in ("keys", "boxes", "grips", "scale", "foot", "canvas", "k_from", "heights", "k_groups")
+           "tool": tool, "layout": {k: lay[k] for k in ("keys", "boxes", "grips", "scale", "foot", "canvas", "k_from", "heights", "k_groups", "key_scale", "ignore")
                                     if k in lay}}
     if marker == "rod":
         row["marker"] = "rod"
@@ -100,7 +100,21 @@ def source(r: dict) -> np.ndarray:
     data = (HERE / r["file"]).read_bytes()
     if hashlib.sha256(data).hexdigest() != r["sha256"]:
         raise SystemExit(f"{r['file']}: sha256 does not match the recipe")
-    return C.render_rgb(Image.open(HERE / r["file"]))
+    rgb = C.render_rgb(Image.open(HERE / r["file"]))
+    for x0, y0, x1, y1, col in r.get("recolour") or []:
+        # D-HW42b: a thing drawn in the rod's own green or cyan that is no rod (a green potion): its rod-coloured px
+        # inside the rect (render px) take the row's colour before anything is read
+        rgb = rgb.copy()
+        g, c = GR.masks(rgb[y0:y1, x0:x1])
+        m = GR._grow(g | c, 2)
+        rgb[y0:y1, x0:x1][m & (np.abs(rgb[y0:y1, x0:x1].astype(int) - GR.KEY.astype(int)).sum(-1) > 120)] = col
+    if (r.get("layout") or {}).get("ignore"):
+        # D-HW42b: figures of the sheet this job does not import (a sheet whose walk and run cells were redrawn on
+        # their own sheets): their rects (render px) read as background
+        rgb = rgb.copy()
+        for x0, y0, x1, y1 in r["layout"]["ignore"]:
+            rgb[y0:y1, x0:x1] = GR.KEY
+    return rgb
 
 
 def old_ready(cls: str) -> np.ndarray:
@@ -244,6 +258,11 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                 kf = float(np.median(seen))
                 if abs(kf / k - 1.0) > FIX_SCALE_TOL:
                     k, why = kf, f"the job's own size: its keys' earlier heights ({len(seen)} keys, {kf / (gpx * rs):.3f}x a1's)"
+        for x, f in (lay.get("key_scale") or {}).items():
+            # D-HW42b: a key drawn a few % too big for the 80 px cell (a raised arm, a figure lying down) is sized
+            # down by its layout's factor (render px per native px times f), logged
+            kk[(job, x)] = kk.get((job, x), k) * float(f)
+            log.append(f"{cls}/{x.lower()}: sized by the layout's key_scale {f}")
         for x in lay["keys"]:
             nat_h[x] = C.height(masks[x]) / kk.get((job, x), k)
         k_raw[job] = k
@@ -278,7 +297,11 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                 continue
             try:
                 if scheme == "rod":
-                    g = GR.find(raw, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name), own=masks[x])
+                    # D-HW42b: a recipe row's `known: [x, y]` (the job sheet's render px) names the fist where the
+                    # rod's own gaps cannot (a guard left on the rod, cyan at both ends)
+                    kn = ((rec.get("grips") or {}).get(name) or {}).get("known")
+                    g = GR.find(raw, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name), own=masks[x],
+                                **({"known": tuple(kn)} if kn else {}))
                 else:
                     g = G.find(rgb, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name))
             except G.GripError as e:
@@ -320,8 +343,14 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                 z = {"front": "front", "back": "back", "two_hand": "front", "guided": "front"}[kind]
                 gs = [{"at": tc(q["x"], q["y"]), "angle": q["angle"], "hand": q["hand"]} for q in g["grips"]]
                 grips[name] = {**gs[0], "z": z, "residual": g["residual"]}
+                if ((rec.get("grips") or {}).get(name) or {}).get("flip"):
+                    # D-HW42b: a rod drawn with cyan at both ends, its tip read at the wrong one: turned end for end
+                    grips[name]["angle"] = round((grips[name]["angle"] + 180.0) % 360.0, 2)
+                    log.append(f"{cls}/{name}: the rod's tip turned to the other end (recipe `flip`)")
                 if scheme == "rod":
                     grips[name].update({"rod": True, "rod_length": g["length"]})
+                    if rec.get("base", "sword") != "sword" and g.get("frac") is not None:
+                        grips[name]["frac"] = g["frac"]     # D-HW42b: the base rod is the class's pole (its `mid`)
                 if kind == "two_hand":
                     grips[name]["two_hand"] = True
                     grips[name]["second"] = gs[1]["at"]
@@ -401,6 +430,8 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     # nothing) is an error, so `approve` refuses the sheet
     info["bridge_grips"], bad = BR.collect(cls, rec.get("grips"), HD.table(names), names, grips)
     errors += bad
+    if rec.get("scheme") == "rod":
+        info["rod_scheme"] = {"base": rec.get("base", "sword")}
     info.update({"hand_colours": hand_cols, "class": cls, "k": k_used, "old_ready_height": h_old, "native_heights": heights, "grips": grips,
                  "kinds": kinds, "fills": fills, "palette": [[int(v) for v in c] for c in pal], "log": log,
                  "errors": errors, "poses": names})
@@ -579,7 +610,10 @@ def meta(info: dict) -> dict:
             # repair E1: written only when the recipe has a bridge row, so a sheet without one stays byte-identical
             **({"bridgeGrips": info["bridge_grips"]} if info.get("bridge_grips") else {}),
             # HW-S WP8a: the keys a native patch changed (hero_hw_patch.yaml); written only for a patched class
-            **({"patches": info["patches"]} if info.get("patches") else {})}
+            **({"patches": info["patches"]} if info.get("patches") else {}),
+            # D-HW42b: a class imported from rod copies whose type copies are not all drawn yet (recipe `scheme: rod`,
+            # `base`: the weapon type its sheets carry); written only for such a class
+            **({"rod_scheme": info["rod_scheme"]} if info.get("rod_scheme") else {})}
 
 
 def review(cls: str, frames: dict, info: dict, out: Path, s: int = 4) -> Path:

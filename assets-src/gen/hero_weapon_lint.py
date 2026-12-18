@@ -193,7 +193,10 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
         ys, xs = np.nonzero(hm)
         d = math.sqrt(float(((xs + 0.5 - g["x"]) ** 2 + (ys + 0.5 - g["y"]) ** 2).min())) if len(xs) else 99.0
         if d > HAND_R:
-            fl.append(_flag("hand", "error", f"the grip ({g['x']:.0f}, {g['y']:.0f}) is {d:.1f} px off the drawn fist"))
+            # D-HW42b: a rod copy's grip is the drawn rod's; where the holding hand is hidden behind the body (no hand
+            # px within reach, the rod still read) the miss is a warning up to 6 px
+            rodg = meta.get("rod_scheme") and d <= 6.0 and ((meta.get("grips", {}).get(n) or {}).get("rod") or n not in meta["poses"])     # ... or a bridge between two rod grips
+            fl.append(_flag("hand", "warn" if rodg else "error", f"the grip ({g['x']:.0f}, {g['y']:.0f}) is {d:.1f} px off the drawn fist"))
         h = HH.settle(cell, (g["x"], g["y"]), cols, max_move=None if n in meta["poses"] else HH.BRIDGE_MOVE) if cols else {"ok": False, "why": "no hand colours"}
         hands[n] = h
         if not h["ok"]:

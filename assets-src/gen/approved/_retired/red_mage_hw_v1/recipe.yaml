@@ -1,0 +1,529 @@
+red_mage:
+  grips:
+    chant_b:
+      angle: 345.0
+      at:
+      - 39
+      - 46
+      lock: true
+      placed:
+      - 10
+      - 6
+    evade:
+      angle: 90.0
+      at:
+      - 72.5
+      - 35.5
+      lock: true
+      placed:
+      - 28
+      - 11
+    heavy_follow:
+      angle: 0.0
+      at:
+      - 17
+      - 66
+      lock: true
+      placed:
+      - 7
+      - 19
+      second:
+      - 23.5
+      - 66
+    heavy_raise:
+      angle: 101.25
+      at:
+      - 19.4
+      - 27.8
+      lock: true
+      placed:
+      - 15
+      - 11
+      second:
+      - 21.5
+      - 17.0
+    kneel:
+      angle: 280.0
+      at:
+      - 24
+      - 55
+      lock: true
+      placed:
+      - 13
+      - 23
+    ready:
+      angle: 45.0
+      at:
+      - 24
+      - 37
+      lock: true
+      placed:
+      - 17
+      - 6
+      z: front
+    ready_gauge:
+      angle: 65.0
+      at:
+      - 12.5
+      - 33.5
+      lock: true
+      placed:
+      - 8
+      - 6
+    run_a:
+      angle: 355.0
+      at:
+      - 14
+      - 43
+      lock: true
+      placed:
+      - 0
+      - 11
+    slash_follow:
+      angle: 330.0
+      at:
+      - 43.5
+      - 57
+      lock: true
+      placed:
+      - 14
+      - 15
+    slash_strike:
+      angle: 330.0
+      at:
+      - 9.19
+      - 51.44
+      lock: true
+      placed:
+      - 3
+      - 12
+    slash_wind:
+      angle: 180.0
+      at:
+      - 55.5
+      - 30.0
+      lock: true
+      placed:
+      - 16
+      - 5
+    thrust_draw:
+      angle: 0.0
+      at:
+      - 22
+      - 41
+      lock: true
+      placed:
+      - 16
+      - 6
+      z: front
+    thrust_lunge:
+      angle: 0.0
+      at:
+      - 12.5
+      - 44
+      lock: true
+      placed:
+      - 1
+      - 18
+    thrust_recover:
+      angle: 0.0
+      at:
+      - 22
+      - 40
+      lock: true
+      placed:
+      - 9
+      - 6
+    victory:
+      angle: 90.0
+      at:
+      - 23
+      - 16
+      lock: true
+      placed:
+      - 18
+      - 7
+    victory_b:
+      angle: 60.0
+      at:
+      - 24.0
+      - 33.0
+      lock: true
+      placed:
+      - 18
+      - 6
+      z: front
+    walk_a:
+      z: back
+    walk_b:
+      z: back
+  hand_colours:
+  - - 231
+    - 173
+    - 115
+  - - 107
+    - 57
+    - 41
+  - - 148
+    - 99
+    - 57
+  palette:
+  - - 6
+    - 4
+    - 10
+  - - 33
+    - 0
+    - 33
+  - - 66
+    - 41
+    - 74
+  - - 82
+    - 33
+    - 24
+  - - 107
+    - 57
+    - 41
+  - - 115
+    - 123
+    - 132
+  - - 132
+    - 24
+    - 49
+  - - 148
+    - 99
+    - 57
+  - - 156
+    - 156
+    - 165
+  - - 189
+    - 140
+    - 123
+  - - 189
+    - 165
+    - 156
+  - - 206
+    - 41
+    - 41
+  - - 214
+    - 214
+    - 214
+  - - 231
+    - 173
+    - 115
+  renders:
+  - file: user_art/red_mage/hw/hw-red_mage-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: cc4f104fbc7cc41c291cbad316dfd6bc4bed16d842587280aa614a1de7f5c51a
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_mage/hw/hw-red_mage-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: 0b477084aca35383244d728638672645bf996e9feb676b812460583cdcf75b42
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_mage/hw/hw-red_mage-b1.png
+    job: b1
+    layout:
+      boxes:
+        HEAVY_FOLLOW:
+        - 680
+        - 398
+        - 956
+        - 674
+        HEAVY_RAISE:
+        - 68
+        - 398
+        - 344
+        - 674
+        HEAVY_STRIKE:
+        - 374
+        - 398
+        - 650
+        - 674
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+        THRUST_DRAW:
+        - 68
+        - 734
+        - 344
+        - 1010
+        THRUST_LUNGE:
+        - 374
+        - 734
+        - 650
+        - 1010
+        THRUST_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_FOLLOW: two_hand
+        HEAVY_RAISE: two_hand
+        HEAVY_STRIKE: two_hand
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+        THRUST_DRAW: front
+        THRUST_LUNGE: front
+        THRUST_RECOVER: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - HEAVY_RAISE
+      - HEAVY_STRIKE
+      - HEAVY_FOLLOW
+      - THRUST_DRAW
+      - THRUST_LUNGE
+      - THRUST_RECOVER
+      scale: 3.45
+    sha256: 995f43f7f97456865947162fe4fa312cfd96b6d7931663266680efbe944af803
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_mage/hw/hw-red_mage-b2.png
+    job: b2
+    layout:
+      boxes:
+        PUNCH_CHAMBER:
+        - 68
+        - 62
+        - 344
+        - 338
+        PUNCH_JAB:
+        - 374
+        - 62
+        - 650
+        - 338
+        PUNCH_RECOVER:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+      keys:
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: ed9a316e6e90eb997c7739369b8293079a784a0297072aad6903d360a2606d00
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_mage/hw/hw-red_mage-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        VICTORY_B:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        VICTORY_B: front
+      keys:
+      - VICTORY_B
+      scale: 3.45
+    sha256: bddd637bf5955fe950ecf4cb3154cf4cdb24648b058aae667953486f03d78888
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_mage/hw/hw-red_mage-fix2.png
+    job: fix2
+    layout:
+      boxes:
+        VICTORY_B:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        VICTORY_B: front
+      keys:
+      - VICTORY_B
+      scale: 3.45
+    sha256: b0df34c8311e34d38768ffa3ebe6f25eade2d52f2afe51659301f064318cfdb5
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/red_mage/hw/hw-red_mage-fix3-heavy.png
+    job: fix3-heavy
+    layout:
+      boxes:
+        HEAVY_RAISE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_RAISE: two_hand
+      k_from: a1
+      keys:
+      - HEAVY_RAISE
+      scale: 3.45
+    sha256: f4ec75a30136c6362c5dedf78f861d08d0400e533315ad37d2961d524d640e1a
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)

@@ -1,0 +1,107 @@
+# red_mage: HW-S fix round 1 (stubs): leftover marker stubs at the hands, from the r1 sword evaluation (eval/results/r1/findings.tsv)
+red_mage:
+  evade:
+    file: user_art/red_mage/hw/patch/evade.png
+    sha256: 0601900e02e7bba0fdf697af17c656b5595667e396149748309f7984f427e63d
+    region: [74, 25, 78, 33]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick erased; the fist's top outline closed in black,
+      the grey px left in the fist painted the glove's tan-brown
+    why: >-
+      r1 finding red_mage evade (FAIL Q6): a stub with a tan tip rises from the rear (sword) fist and shows as a
+      bump above the guard's right end
+  offhand:
+    file: user_art/red_mage/hw/patch/offhand.png
+    sha256: 24ac1bda818333d08e15273d9b56215cea555b95e218a1eb1edf198d3df6acd3
+    region: [63, 41, 66, 45]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's own right
+      outline (x 62) stays
+    why: >-
+      r1 finding red_mage offhand (FAIL Q6): a peach stub sticks out of the right side of the sword fist, just
+      above the guard
+  ready_gauge:
+    file: user_art/red_mage/hw/patch/ready_gauge.png
+    sha256: d5098c85303b0bb055b6929bd4cee5e63f71227e928e34b95f19144615d07a84
+    region: [8, 25, 13, 32]
+    src: >-
+      hand-drawn at native resolution, no image model: the stick erased; the two purple-grey px at its foot
+      painted black as the fist's top outline
+    why: >-
+      r1 finding red_mage ready_gauge (FAIL Q6): the peach tip of a stub above the fist shows as a spur above
+      the blade next to the guard
+  run_a:
+    file: user_art/red_mage/hw/patch/run_a.png
+    sha256: b2232e93407ff19dd3b404c8a62b1967effd37a2b5c1f4f402f64b6fb7715997
+    region: [3, 42, 8, 45]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's own left
+      outline (x 9) stays
+    why: >-
+      r1 finding red_mage run_a (FAIL Q6): a peach and white stub sticks out of the left side of the sword fist,
+      a few px below the blade
+  cast:
+    file: user_art/red_mage/hw/patch/cast.png
+    sha256: d4174e208f5575fb9f2d2d8135a697effb50992029d4db31cd34723a6b020261
+    region: [55, 52, 58, 55]
+    src: >-
+      hand-drawn at native resolution, no image model: the white and grey px and their outline erased; the
+      purple-grey px under the fist's corner painted black
+    why: >-
+      r1 findings red_mage cast, cast_rise, cast_release (MINOR, Q6 unclear): a white tick of two or three px at
+      the lower right of the sword fist, opposite the blade (not on `ready`, whose hand is in the same place)
+  defend:
+    file: user_art/red_mage/hw/patch/defend.png
+    sha256: 63fb2cb2a1842dfa01dbc005cfaa518be97ff7f1ca40a520d5612dc010c0a0ca
+    region: [61, 47, 65, 51]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's own right
+      outline (x 60) stays
+    why: >-
+      r1 finding red_mage defend (MINOR; the grey stub at the hip fist, there covered by the long sword's
+      guard): a grey and white stub right of the rear fist
+  run_b:
+    file: user_art/red_mage/hw/patch/run_b.png
+    sha256: d45bcc3629a60647ef94da32c408f7380065d12526dc9756a0fcf36aefe76d98
+    region: [4, 46, 6, 50]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub and its outline erased; the fist's and the
+      coat's own outline stays
+    why: >-
+      r1 finding red_mage run_b (MINOR; the grey stub at the fist, there covered by the guard): a grey stub left
+      of the sword fist
+  slash_follow:
+    file: user_art/red_mage/hw/patch/slash_follow.png
+    sha256: ff54dd52d0fdaf6556bbb08a289c5d67741897d2d5d1dc84c44a0fd887d925a5
+    region: [46, 57, 48, 60]
+    src: >-
+      hand-drawn at native resolution, no image model: the grey px painted in the glove's brown and dark brown
+      with a black outline; the grey px under the fist painted the coat's dark red
+    why: >-
+      r1 finding red_mage slash_follow (MINOR, Q6 unclear): grey px at the right edge of the sword fist,
+      opposite the blade
+  # HW-S fix round 1b: held back by gate G13's box clause until ruling R20 (an erased stub may move the figure's
+  # box up to 8 px inward)
+  victory:
+    file: user_art/red_mage/hw/patch/victory.png
+    sha256: 344509c8004b2e5a59f96f64b2af62430a396461ced3daf7d8fd2baee8e5be8e
+    region: [21, 7, 25, 12]
+    src: >-
+      hand-drawn at native resolution, no image model: the stub erased; the fist's top outline (row 13) stays
+    why: >-
+      r1 finding red_mage victory (FAIL Q6): a peach pointed stub stands on top of the raised fist, left of the
+      blade base
+  # HW-S fix round 3: art defects the final-round blind judges failed (eval/results/r3/findings.tsv)
+  cast_gather:
+    file: user_art/red_mage/hw/patch/cast_gather.png
+    sha256: c16969926f3122ef24e955c0f291e03152bb08a10dc7393f447242150e1077b4
+    region: [16, 31, 22, 39]
+    derived: true
+    src: >-
+      hand-drawn at native resolution, no image model: the spike px (22, 31) and (16-17, 39) erased; the two
+      dark purple px under them (22, 32) and (18, 39) set to the outline's black
+    why: >-
+      r3 finding red_mage cast_gather (MINOR): the empty front fist keeps two tiny outline spikes, at its top
+      and at its lower left: READY's leftover marker outline on the line through the fist, which the sword
+      covers on READY and which the bridge's warp lengthens by a px. With the sword in the other hand they show
+

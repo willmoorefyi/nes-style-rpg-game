@@ -19,6 +19,7 @@ import { stoneTextures } from '../../../../src/scenes/battle/fx/stoneTextures.js
 import { testClass } from '../../../helpers/testUtils.js';
 import { HW_POSES, WEAPON_META, blankPage, hwMeta, hwSheet, motion } from '../../../helpers/hwFixtures.js';
 import type { ItemData } from '../../../../src/types/index.js';
+import { isRodClass } from '../../../helpers/hwRodClasses.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const item = (id: string): ItemData => items.find((i) => i.id === id)!;
@@ -70,7 +71,10 @@ describe('pass HW: the weapon overlay on a party sprite', () => {
     view.frameOverride.set(0, 'defend');
     view.show(0, 'ready', false);
     const w = view.weaponView(0)!;
-    expect(layer.children.indexOf(w.weapon)).toBeGreaterThan(layer.children.indexOf(body));
+    // D-HW42b: a rod class holds the weapon in the lead hand on every frame (weaponHands: lead everywhere), so the
+    // warrior's defend now draws it behind the body, as READY does; a solver class keeps the rear hand in front.
+    if (isRodClass('warrior')) expect(layer.children.indexOf(w.weapon)).toBeLessThan(layer.children.indexOf(body));
+    else expect(layer.children.indexOf(w.weapon)).toBeGreaterThan(layer.children.indexOf(body));
     view.frameOverride.delete(0);
     view.show(0, 'hurt', false);
     render(layer);

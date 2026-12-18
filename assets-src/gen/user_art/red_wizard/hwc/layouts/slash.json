@@ -1,0 +1,49 @@
+{
+ "canvas": [
+  1858,
+  846
+ ],
+ "keys": [
+  "SLASH_WIND",
+  "SLASH_STRIKE",
+  "SLASH_FOLLOW"
+ ],
+ "boxes": {
+  "SLASH_WIND": [
+   97,
+   96,
+   447,
+   718
+  ],
+  "SLASH_STRIKE": [
+   520,
+   235,
+   1188,
+   718
+  ],
+  "SLASH_FOLLOW": [
+   1244,
+   252,
+   1760,
+   718
+  ]
+ },
+ "grips": {
+  "SLASH_WIND": "front",
+  "SLASH_STRIKE": "front",
+  "SLASH_FOLLOW": "front"
+ },
+ "heights": {
+  "SLASH_WIND": 71,
+  "SLASH_STRIKE": 64,
+  "SLASH_FOLLOW": 62
+ },
+ "k_groups": [
+  [
+   "SLASH_WIND",
+   "SLASH_STRIKE",
+   "SLASH_FOLLOW"
+  ]
+ ],
+ "scale": 7.359
+}

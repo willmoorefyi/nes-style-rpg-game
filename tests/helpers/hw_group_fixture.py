@@ -31,7 +31,7 @@ from gen import hero_hw_atlas as HWA          # noqa: E402
 from gen import hero_hw_blade as HB           # noqa: E402
 from gen.hero_hw_poses import HoldAtlas       # noqa: E402
 
-CLS = "white_mage"
+CLS = "ninja"      # D-HW42b: was white_mage, since imported from rod copies (no hold tables)
 FIX = ROOT / "tests" / "fixtures" / "hwHoldGroups" / "hold"
 GEN = ROOT / "assets-src" / "gen"
 CELL = HWA.CELL

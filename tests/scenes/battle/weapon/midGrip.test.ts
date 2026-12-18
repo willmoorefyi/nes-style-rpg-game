@@ -24,6 +24,7 @@ import { footRowOf, type PagedBattleMeta } from '../../../../src/rendering/battl
 import type { HwSheetEntry } from '../../../../src/rendering/heroSheet.js';
 import type { ItemData } from '../../../../src/types/index.js';
 import { blankPage, hwSheet, motion } from '../../../helpers/hwFixtures.js';
+import { rodClasses } from '../../../helpers/hwRodClasses.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const item = (id: string): ItemData => items.find((i) => i.id === id)!;
@@ -32,6 +33,7 @@ const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8'
 const m = motion();
 const mid = m.midGrip!;
 const sheet = (cls: string): HwSheetEntry => atlas.sheets[`${cls}@hw`] as HwSheetEntry;
+const ROD = rodClasses();
 const STAFF_CLASSES = ['warrior', 'knight', 'ninja', 'monk', 'master', 'white_mage', 'white_wizard', 'black_mage',
   'black_wizard', 'red_mage', 'red_wizard'];
 const PLANTED = m.idleHold!.holds[0].frames;
@@ -209,7 +211,7 @@ describe('D-HW37 rules S5 / S10: the staff head travels a continuous arc', () =>
     let n = 0;
     // D-HW42: the knight is imported from rod copies: his staff follows the drawn rods (a slash swings the rod 160
     // degrees between slash_wind and slash_strike, as drawn), so the arc rule of the solved holds does not bind him
-    for (const cls of STAFF_CLASSES.filter((c) => c !== 'knight')) {
+    for (const cls of STAFF_CLASSES.filter((c) => !ROD.includes(c))) {     // D-HW42b: every rod-copy class
       for (const id of STAVES) {
         for (const row of ROWS) {
           const seq = row.map((f) => [f, headAngle(cls, id, f)] as const).filter(([, a]) => a !== null) as [string, number][];
@@ -225,7 +227,8 @@ describe('D-HW37 rules S5 / S10: the staff head travels a continuous arc', () =>
         }
       }
     }
-    expect(n).toBeGreaterThan(540);      // 600 with the knight, who left this rule at D-HW42 (ten classes: exactly 600)
+    // about 60 checks a class; the rod-copy classes left this rule (D-HW42, D-HW42b)
+    expect(n).toBeGreaterThan(54 * STAFF_CLASSES.filter((c) => !ROD.includes(c)).length - 1);
   });
   it('S11: every frame with a staff angle draws the staff at that angle (no ground turn undoes it) for most frames', () => {
     let set = 0;
@@ -238,7 +241,9 @@ describe('D-HW37 rules S5 / S10: the staff head travels a continuous arc', () =>
         if (h === a) kept++;
       }
     }
-    expect(set).toBeGreaterThan(200);
+    // D-HW42b: with every class on rod copies no class has staff angles left; then there is nothing to measure
+    if (Object.keys(mid.classes ?? {}).length === 0) { expect(set).toBe(0); return; }
+    expect(set).toBeGreaterThan(18 * Object.keys(mid.classes ?? {}).length);     // about 24 angles a class left on the rule
     expect(kept / set).toBeGreaterThan(0.9);
   });
 });

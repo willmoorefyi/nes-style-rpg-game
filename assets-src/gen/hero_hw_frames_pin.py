@@ -61,7 +61,7 @@ def digest(man: dict, bid: str) -> str | None:
 
 
 # D-HW42: a class imported anew from rod copies; its `reimport` entry of the manifest (id, doc, entry, frames)
-REIMPORT: dict[str, str] = {"knight": "0826bc5a3c9f0f4811fb3af67871925e496072741d3de2fd22d5687120d91cc0"}
+REIMPORT: dict[str, str] = {"knight": "9df9c65396d45fdf2090e189b87757bb0b440c26f830a1d900fa6ad9992e6ad7", "monk": "0960657e5274bb156fd7d39657909d5fc24efdfc5ee02d961d5520d205a31739", "master": "a70dd41b152ca5c85b2e992d3b1bf24e71fcff949c881bafd4109310915e78b9", "white_mage": "65f185807845e0bb2b0b347509c185c08def7f2bda1eeaf0164fb4bd9270cafe", "white_wizard": "70b29796a6f50b8c9dfd1672e7911cf39fd27a5c05b61a94476bfacaa33d3b86", "red_mage": "7def61c9d8baa45d47fa30937550720f25b0975389f9abb83369768b20ec7b43", "red_wizard": "a954a93deb6fff960762d5321d543173f1780c1d88de8fac427b48ff02bcfd11", "ninja": "13e58503f857c50e3e899f42de501317944e80eb4fed590851158b23dc584ba0", "thief": "92f44c3b1f6b63b38d8afc026e0f5b5a2d8e6f16518a773bf4bf60d1860fb5a3", "black_wizard": "ea00d0ca548fd956d28280d59895dd7033e2ebd36cecdbb26e026bdc723f865d", "warrior": "8aeb1e28bdcbc1781c358caac2bb87a0624728590adbf6ac3dfc2052847c15f5", "black_mage": "52a166ead72afb1a3f54764030c4656cd92faffebed738f89d43e81fdac2c00f"}
 
 
 def reimport_digest(man: dict, cls: str) -> str | None:

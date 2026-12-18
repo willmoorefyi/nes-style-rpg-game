@@ -77,7 +77,10 @@ describe('D-HW36 ground rule and holds: the runtime and the review twin agree on
       && !m.idleHold!.holds[0].frames.includes(f));
     expect(staves.length).toBeGreaterThanOrEqual(150);
     const angled = staves.filter(([cls, , f]) => m.midGrip?.classes?.[cls]?.angles?.[f] !== undefined);
-    expect(angled.length).toBeGreaterThanOrEqual(250);
+    // D-HW42b: a class imported from rod copies leaves `midGrip.classes`, so the count follows the solved classes
+    // left (it was a flat 250 with five; 198 with warrior and the black mages)
+    const solved = Object.values(m.midGrip?.classes ?? {}).filter((c) => c.angles && Object.keys(c.angles).length).length;
+    expect(angled.length).toBeGreaterThanOrEqual(50 * solved);
   });
 });
 

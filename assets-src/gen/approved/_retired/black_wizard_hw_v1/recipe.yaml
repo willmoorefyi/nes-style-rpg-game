@@ -1,0 +1,680 @@
+black_wizard:
+  grips:
+    chant_b:
+      angle: 325.0
+      at:
+      - 46
+      - 52.5
+      lock: true
+      placed:
+      - 11
+      - 6
+    evade:
+      angle: 115.0
+      at:
+      - 63.77
+      - 34.23
+      lock: true
+      placed:
+      - 14
+      - 11
+    hurt:
+      angle: 310.0
+      at:
+      - 27.5
+      - 51.5
+      lock: true
+      placed:
+      - 16
+      - 12
+    item:
+      kind: none
+    kneel:
+      angle: 268.0
+      at:
+      - 16
+      - 55
+      lock: true
+      placed:
+      - 9
+      - 22
+    ready:
+      angle: 45.0
+      at:
+      - 22.0
+      - 38.0
+      lock: true
+      placed:
+      - 17
+      - 6
+      z: front
+    ready_gauge:
+      angle: 57.0
+      at:
+      - 20
+      - 34
+      lock: true
+      placed:
+      - 12
+      - 6
+    run_a:
+      angle: 335.0
+      at:
+      - 21
+      - 45
+      lock: true
+      placed:
+      - 10
+      - 10
+    slash_follow:
+      prior: 15
+    slash_strike:
+      angle: 336.0
+      at:
+      - 16
+      - 57
+      lock: true
+      placed:
+      - 3
+      - 11
+    slash_wind:
+      angle: 120.0
+      at:
+      - 64
+      - 26
+      lock: true
+      placed:
+      - 19
+      - 4
+    thrust_draw:
+      angle: 0.0
+      at:
+      - 28.5
+      - 39.5
+      lock: true
+      placed:
+      - 21
+      - 7
+      z: front
+    thrust_lunge:
+      angle: 0.0
+      at:
+      - 8.5
+      - 42.5
+      lock: true
+      placed:
+      - 4
+      - 18
+    thrust_recover:
+      angle: 0.0
+      at:
+      - 25.5
+      - 41
+      lock: true
+      placed:
+      - 17
+      - 6
+    victory:
+      angle: 90.0
+      at:
+      - 24
+      - 15
+      lock: true
+      placed:
+      - 18
+      - 5
+    victory_b:
+      angle: 55.0
+      at:
+      - 26
+      - 36
+      lock: true
+      placed:
+      - 19
+      - 5
+      z: front
+    walk_a:
+      angle: 310.0
+      at:
+      - 19.5
+      - 54
+      lock: true
+      placed:
+      - 14
+      - 6
+      z: back
+    walk_b:
+      angle: 320.0
+      at:
+      - 25
+      - 53
+      lock: true
+      placed:
+      - 14
+      - 6
+      z: back
+  hand_colours:
+  - - 231
+    - 181
+    - 132
+  - - 165
+    - 123
+    - 82
+  palette:
+  - - 6
+    - 4
+    - 10
+  - - 33
+    - 8
+    - 41
+  - - 49
+    - 16
+    - 74
+  - - 66
+    - 16
+    - 99
+  - - 82
+    - 24
+    - 123
+  - - 99
+    - 33
+    - 140
+  - - 99
+    - 82
+    - 107
+  - - 132
+    - 82
+    - 74
+  - - 132
+    - 123
+    - 156
+  - - 165
+    - 123
+    - 82
+  - - 181
+    - 165
+    - 198
+  - - 198
+    - 173
+    - 57
+  - - 231
+    - 181
+    - 132
+  renders:
+  - file: user_art/black_wizard/hw/hw-black_wizard-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: e325166a5d3e797f43a5a6abd17442e6511062cc58d1d2ece34f6c275c5e4c8b
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_wizard/hw/hw-black_wizard-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: 2a6db50faa36157b132b3b3766b7303508a61a57f128ebf5b4e5545d93b30167
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_wizard/hw/hw-black_wizard-b1.png
+    job: b1
+    layout:
+      boxes:
+        PUNCH_CHAMBER:
+        - 68
+        - 734
+        - 344
+        - 1010
+        PUNCH_JAB:
+        - 374
+        - 734
+        - 650
+        - 1010
+        PUNCH_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+        THRUST_DRAW:
+        - 68
+        - 398
+        - 344
+        - 674
+        THRUST_LUNGE:
+        - 374
+        - 398
+        - 650
+        - 674
+        THRUST_RECOVER:
+        - 680
+        - 398
+        - 956
+        - 674
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+        THRUST_DRAW: front
+        THRUST_LUNGE: front
+        THRUST_RECOVER: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - THRUST_DRAW
+      - THRUST_LUNGE
+      - THRUST_RECOVER
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: c38ed89b5d39b01ca7a2e804a0c92f5067bcb68ac6ef82e6ae79fc896227db39
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        ITEM:
+        - 374
+        - 62
+        - 650
+        - 338
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        SLASH_FOLLOW:
+        - 374
+        - 398
+        - 650
+        - 674
+        THRUST_DRAW:
+        - 68
+        - 398
+        - 344
+        - 674
+        VICTORY_B:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        ITEM: front
+        READY: front
+        SLASH_FOLLOW: front
+        THRUST_DRAW: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - ITEM
+      - VICTORY_B
+      - THRUST_DRAW
+      - SLASH_FOLLOW
+      scale: 3.45
+    sha256: dd7a7b3a4668608c3daabb993f3760aa32eda78add82a0ce8038a9348508c452
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix2.png
+    job: fix2
+    layout:
+      boxes:
+        THRUST_DRAW:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        THRUST_DRAW: front
+      keys:
+      - THRUST_DRAW
+      scale: 3.45
+    sha256: c23a4f8fbdd3bd93863524bf0c588c699b4dea46d4e62484ed8e6d14b9c5a6e1
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-cast.png
+    job: fix3-cast
+    layout:
+      boxes:
+        CAST:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+      k_from: a1
+      keys:
+      - CAST
+      scale: 3.45
+    sha256: 1abc603cc42ee0322bebf11e3eb8cf6fdb98ade607f6b3f9ac9791dc94754665
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-kneel.png
+    job: fix3-kneel
+    layout:
+      boxes:
+        KNEEL:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        KNEEL: front
+      k_from: a1
+      keys:
+      - KNEEL
+      scale: 3.45
+    sha256: 47377ea334463db2388cdc5480a01b18d943d7b1eb3736ed30151e6267d99061
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-poses-a1.png
+    job: fix3-poses-a1
+    layout:
+      boxes:
+        HURT:
+        - 374
+        - 62
+        - 650
+        - 338
+        VICTORY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HURT: front
+        VICTORY: front
+      k_from: a1
+      keys:
+      - VICTORY
+      - HURT
+      scale: 3.45
+    sha256: 321df748142851f4420b6263f516553c69ed5fd66711766f9dc47f159c3018b0
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-poses-a2.png
+    job: fix3-poses-a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 62
+        - 344
+        - 338
+        EVADE:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+      k_from: a2
+      keys:
+      - CHANT_B
+      - EVADE
+      scale: 3.45
+    sha256: 2b5aa19b4949d574ac9e8597212153f741013f676c82a7d2ba1900e65b65433f
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-ready.png
+    job: fix3-ready
+    layout:
+      boxes:
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        READY: front
+      k_from: fix1
+      keys:
+      - READY
+      scale: 3.45
+    sha256: a1c738d6a1d39f96008c89b10019150804b59ee89f680cd0b5ea4ae99ed0111f
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-thrust.png
+    job: fix3-thrust
+    layout:
+      boxes:
+        THRUST_LUNGE:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        THRUST_LUNGE: front
+      k_from: b1
+      keys:
+      - THRUST_LUNGE
+      scale: 3.45
+    sha256: fb83a3f501506f5ae5e4179b1f92968aa831ce1cf43e7107e9e6077c092a0986
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix3-walk.png
+    job: fix3-walk
+    layout:
+      boxes:
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        WALK_A: front
+        WALK_B: front
+      k_from: a2
+      keys:
+      - WALK_A
+      - WALK_B
+      scale: 3.45
+    sha256: e10eff00464bd69c18033632e485a88d4cea8929c56ff7bd661d320278b9d678
+    tool: hand redraw (hero_hw_redraw.py, repair batch D)
+  - file: user_art/black_wizard/hw/hw-black_wizard-fix4-walk.png
+    job: fix4-walk
+    layout:
+      boxes:
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        WALK_A: back
+      keys:
+      - WALK_A
+      scale: 3.45
+    sha256: 163ccca30693c6c5bc3bc161032b25c6388ccda444c295a94c6e1e8887e8c65b
+    tool: ChatGPT (user Drive pipeline)

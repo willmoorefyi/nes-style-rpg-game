@@ -1,0 +1,49 @@
+{
+ "canvas": [
+  1858,
+  846
+ ],
+ "keys": [
+  "HEAVY_RAISE",
+  "HEAVY_STRIKE",
+  "HEAVY_FOLLOW"
+ ],
+ "boxes": {
+  "HEAVY_RAISE": [
+   59,
+   57,
+   588,
+   784
+  ],
+  "HEAVY_STRIKE": [
+   493,
+   266,
+   1192,
+   784
+  ],
+  "HEAVY_FOLLOW": [
+   1237,
+   313,
+   1798,
+   784
+  ]
+ },
+ "grips": {
+  "HEAVY_RAISE": "two_hand",
+  "HEAVY_STRIKE": "two_hand",
+  "HEAVY_FOLLOW": "two_hand"
+ },
+ "heights": {
+  "HEAVY_RAISE": 65,
+  "HEAVY_STRIKE": 64,
+  "HEAVY_FOLLOW": 57
+ },
+ "k_groups": [
+  [
+   "HEAVY_RAISE",
+   "HEAVY_STRIKE",
+   "HEAVY_FOLLOW"
+  ]
+ ],
+ "scale": 8.053
+}

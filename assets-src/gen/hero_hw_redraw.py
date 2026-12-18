@@ -78,6 +78,13 @@ def recipe() -> dict:
     return (yaml.safe_load(RECIPE.read_text()) or {}) if RECIPE.exists() else {}
 
 
+def live_recipe() -> dict:
+    """D-HW42b: the hand redraws of a class since imported anew from rod copies (hero_hw.yaml `scheme: rod`) are
+    history: their renders and rows went with the class's old sheet (approved/_retired/<class>_hw_v1)."""
+    rec = H.recipes()
+    return {c: j for c, j in recipe().items() if (rec.get(c) or {}).get("scheme") != "rod"}
+
+
 def _recorded(cls: str, job: str, why: str) -> dict:
     """The recorded render row of cls / job in hero_hw.yaml, or an error naming what needed it."""
     r = next((x for x in H.recipes().get(cls, {}).get("renders", []) if x["job"] == job), None)
@@ -280,7 +287,7 @@ def main(argv: list[str]) -> int:
         if not argv:
             selftest()
         f = check()
-        print("\n".join(f) or f"hero_hw_redraw check: OK ({sum(len(j) for j in recipe().values())} jobs)")
+        print("\n".join(f) or f"hero_hw_redraw check: OK ({sum(len(j) for j in live_recipe().values())} jobs)")
         if not argv:
             v = AC.verify()
             print("\n".join(v) or "hero_hw_redraw verify: OK")

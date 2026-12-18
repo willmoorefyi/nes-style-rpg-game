@@ -1,0 +1,85 @@
+{
+ "canvas": [
+  1792,
+  2200
+ ],
+ "keys": [
+  "READY",
+  "CAST",
+  "HURT",
+  "DOWN",
+  "VICTORY",
+  "KNEEL",
+  "READY_GAUGE",
+  "VICTORY_B",
+  "DEFEND"
+ ],
+ "boxes": {
+  "READY": [
+   48,
+   171,
+   462,
+   589
+  ],
+  "CAST": [
+   650,
+   134,
+   1072,
+   589
+  ],
+  "HURT": [
+   1158,
+   195,
+   1584,
+   589
+  ],
+  "DOWN": [
+   55,
+   1080,
+   529,
+   1326
+  ],
+  "VICTORY": [
+   735,
+   653,
+   1028,
+   1282
+  ],
+  "KNEEL": [
+   1235,
+   972,
+   1573,
+   1282
+  ],
+  "READY_GAUGE": [
+   69,
+   1505,
+   474,
+   1976
+  ],
+  "VICTORY_B": [
+   741,
+   1543,
+   1047,
+   1976
+  ],
+  "DEFEND": [
+   1265,
+   1610,
+   1617,
+   1976
+  ]
+ },
+ "grips": {
+  "READY": "front",
+  "CAST": "front",
+  "HURT": "front",
+  "DOWN": "drop",
+  "VICTORY": "front",
+  "KNEEL": "front",
+  "READY_GAUGE": "front",
+  "VICTORY_B": "front",
+  "DEFEND": "front"
+ },
+ "scale": 5.971
+}

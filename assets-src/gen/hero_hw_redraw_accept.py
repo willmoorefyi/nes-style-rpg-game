@@ -164,7 +164,7 @@ def verify(root: Path = HERE, shift: dict | None = None) -> list[str]:
     Every rule of every key is evaluated: a malformed rule is a listed failure and never skips the grip / fist
     checks or another rule."""
     fails = []
-    for cls, jobs in RD.recipe().items():
+    for cls, jobs in RD.live_recipe().items():
         for job, spec in jobs.items():
             if not isinstance(spec, dict) or not isinstance(spec.get("keys"), dict):
                 fails.append(f"{cls}/{job}: no `keys` mapping in {RD.RECIPE.name}")
@@ -223,5 +223,6 @@ def selftest() -> None:
     import tempfile
     with tempfile.TemporaryDirectory() as t:                               # no approved sheets: listed per key
         got = verify(Path(t))
-        assert got and all("no approved sheet at" in g for g in got), got[:3]
+        # D-HW42b: no live redraw job is left once every redrawn class is on rod copies; then there is nothing to list
+        assert (got or not RD.live_recipe()) and all("no approved sheet at" in g for g in got), got[:3]
     print("hero_hw_redraw_accept selftest: OK")

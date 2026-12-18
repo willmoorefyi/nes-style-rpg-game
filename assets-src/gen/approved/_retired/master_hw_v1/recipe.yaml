@@ -1,0 +1,336 @@
+master:
+  grips:
+    cast:
+      prior: 45
+    flail_whirl:
+      z: front
+    flail_wind:
+      at:
+      - 20.5
+      - 17
+      placed:
+      - 12
+      - 7
+    kneel:
+      prior: 45
+    slash_follow:
+      angle: 216.0
+      at:
+      - 64.0
+      - 53.0
+      lock: true
+      placed:
+      - 17
+      - 15
+    walk_a:
+      angle: 325.0
+      at:
+      - 17.0
+      - 52.0
+      lock: true
+      placed:
+      - 14
+      - 6
+      z: back
+    walk_b:
+      z: back
+  hand_colours:
+  - - 214
+    - 148
+    - 99
+  - - 181
+    - 107
+    - 74
+  - - 148
+    - 90
+    - 57
+  - - 214
+    - 206
+    - 165
+  - - 107
+    - 66
+    - 57
+  renders:
+  - file: user_art/master/hw/hw-master-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: 5787ebe570551c159e46c24b0fff3c57173145ddfa89565ff7512b00c8716d20
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/master/hw/hw-master-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: 4a3604a4747f0b95b6b64605764c9d551106270ea6e916399a3f959e95cafd1a
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/master/hw/hw-master-b1.png
+    job: b1
+    layout:
+      boxes:
+        FLAIL_SNAP:
+        - 680
+        - 398
+        - 956
+        - 674
+        FLAIL_WHIRL:
+        - 374
+        - 398
+        - 650
+        - 674
+        FLAIL_WIND:
+        - 68
+        - 398
+        - 344
+        - 674
+        PUNCH_CHAMBER:
+        - 68
+        - 734
+        - 344
+        - 1010
+        PUNCH_JAB:
+        - 374
+        - 734
+        - 650
+        - 1010
+        PUNCH_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        FLAIL_SNAP: front
+        FLAIL_WHIRL: front
+        FLAIL_WIND: front
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - FLAIL_WIND
+      - FLAIL_WHIRL
+      - FLAIL_SNAP
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: 50b7a471a9a685d7a167343c142ac4ada634c11e635f4dd9cd7b8076ea5f240c
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/master/hw/hw-master-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        CHANT_B:
+        - 680
+        - 62
+        - 956
+        - 338
+        EVADE:
+        - 68
+        - 398
+        - 344
+        - 674
+        FLAIL_SNAP:
+        - 68
+        - 734
+        - 344
+        - 1010
+        FLAIL_WHIRL:
+        - 680
+        - 398
+        - 956
+        - 674
+        FLAIL_WIND:
+        - 374
+        - 398
+        - 650
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        CHANT_B: front
+        EVADE: front
+        FLAIL_SNAP: front
+        FLAIL_WHIRL: front
+        FLAIL_WIND: front
+        READY: front
+      keys:
+      - READY
+      - CAST
+      - CHANT_B
+      - EVADE
+      - FLAIL_WIND
+      - FLAIL_WHIRL
+      - FLAIL_SNAP
+      scale: 3.45
+    sha256: b206110f2089139e50a82eb23489b4273b306011031d64a660d7f67bac19b8c6
+    tool: ChatGPT (user Drive pipeline)

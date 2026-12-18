@@ -1,0 +1,569 @@
+ninja:
+  grips:
+    cast:
+      angle: 325.0
+      at:
+      - 57
+      - 50
+      lock: true
+      placed:
+      - 11
+      - 5
+      z: front
+    chant_b:
+      angle: 325.0
+      at:
+      - 55
+      - 53
+      lock: true
+      placed:
+      - 3
+      - 6
+      z: front
+    defend:
+      angle: 325.0
+      at:
+      - 56
+      - 47
+      lock: true
+      placed:
+      - 2
+      - 6
+      z: front
+    evade:
+      angle: 330.0
+      at:
+      - 33
+      - 51
+      lock: true
+      placed:
+      - 12
+      - 11
+    flail_wind:
+      at:
+      - 21.5
+      - 15
+      placed:
+      - 14
+      - 6
+    heavy_follow:
+      angle: 5.0
+      at:
+      - 18
+      - 70
+      lock: true
+      placed:
+      - 12
+      - 20
+      second:
+      - 26.0
+      - 71.0
+    heavy_raise:
+      angle: 100.0
+      at:
+      - 52.0
+      - 12.0
+      lock: true
+      placed:
+      - 16
+      - 9
+      second:
+      - 51.0
+      - 17.0
+    heavy_strike:
+      angle: 345.0
+      at:
+      - 15.0
+      - 57.0
+      lock: true
+      placed:
+      - 9
+      - 10
+      second:
+      - 25.0
+      - 53.0
+    hurt:
+      angle: 340.0
+      at:
+      - 34
+      - 55
+      lock: true
+      placed:
+      - 16
+      - 12
+    kneel:
+      angle: 270.0
+      at:
+      - 22.0
+      - 55.0
+      lock: true
+      placed:
+      - 11
+      - 23
+    offhand:
+      angle: 325.0
+      at:
+      - 65
+      - 48
+      lock: true
+      placed:
+      - 0
+      - 9
+      z: front
+    punch_recover:
+      angle: 90.0
+      at:
+      - 19
+      - 34
+      lock: true
+      placed:
+      - 11
+      - 6
+    ready:
+      angle: 325.0
+      at:
+      - 18.5
+      - 51.5
+      lock: true
+      placed:
+      - 12
+      - 6
+    ready_gauge:
+      at:
+      - 6
+      - 30.5
+      placed:
+      - -3
+      - 5
+    run_b:
+      angle: 30.0
+      at:
+      - 39
+      - 44
+      lock: true
+      placed:
+      - 28
+      - 10
+    slash_follow:
+      angle: 330.0
+      at:
+      - 45
+      - 57
+      lock: true
+      placed:
+      - 11
+      - 15
+    slash_strike:
+      at:
+      - 8.5
+      - 50
+      placed:
+      - 1
+      - 13
+    slash_wind:
+      angle: 101.25
+      at:
+      - 44
+      - 31
+      lock: true
+      placed:
+      - 11
+      - 5
+    thrust_draw:
+      angle: 0.0
+      at:
+      - 23.0
+      - 34.0
+      lock: true
+      placed:
+      - 10
+      - 2
+      z: front
+    thrust_recover:
+      at:
+      - 17.5
+      - 39
+      placed:
+      - 8
+      - 6
+    victory_b:
+      angle: 60.0
+      at:
+      - 25
+      - 29
+      lock: true
+      placed:
+      - 16
+      - 6
+    walk_a:
+      at:
+      - 20
+      - 52.5
+      placed:
+      - 14
+      - 6
+      z: back
+    walk_b:
+      angle: 325.0
+      at:
+      - 28.5
+      - 47.5
+      lock: true
+      placed:
+      - 17
+      - 6
+      z: back
+  hand_colours:
+  - - 231
+    - 181
+    - 140
+  - - 173
+    - 115
+    - 90
+  - - 181
+    - 148
+    - 140
+  - - 57
+    - 66
+    - 74
+  - - 41
+    - 41
+    - 49
+  renders:
+  - file: user_art/ninja/hw/hw-ninja-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: d4879dbaad80220fd1d12b58a3cc404f2cf25627d037f24dfb3dc3e1e0f5a424
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/ninja/hw/hw-ninja-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: 67a21d7dea63b7db93d99cc4ceac507967198fa710d5be609882f62c68dca8a7
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/ninja/hw/hw-ninja-b1.png
+    job: b1
+    layout:
+      boxes:
+        HEAVY_FOLLOW:
+        - 680
+        - 398
+        - 956
+        - 674
+        HEAVY_RAISE:
+        - 68
+        - 398
+        - 344
+        - 674
+        HEAVY_STRIKE:
+        - 374
+        - 398
+        - 650
+        - 674
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+        THRUST_DRAW:
+        - 68
+        - 734
+        - 344
+        - 1010
+        THRUST_LUNGE:
+        - 374
+        - 734
+        - 650
+        - 1010
+        THRUST_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_FOLLOW: two_hand
+        HEAVY_RAISE: two_hand
+        HEAVY_STRIKE: two_hand
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+        THRUST_DRAW: front
+        THRUST_LUNGE: front
+        THRUST_RECOVER: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - HEAVY_RAISE
+      - HEAVY_STRIKE
+      - HEAVY_FOLLOW
+      - THRUST_DRAW
+      - THRUST_LUNGE
+      - THRUST_RECOVER
+      scale: 3.45
+    sha256: a5cfc00abe1328d2f7c9000d3bbe5f7fab68cf219a898049026a9a5998ae983a
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/ninja/hw/hw-ninja-b2.png
+    job: b2
+    layout:
+      boxes:
+        FLAIL_SNAP:
+        - 680
+        - 62
+        - 956
+        - 338
+        FLAIL_WHIRL:
+        - 374
+        - 62
+        - 650
+        - 338
+        FLAIL_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+        PUNCH_CHAMBER:
+        - 68
+        - 398
+        - 344
+        - 674
+        PUNCH_JAB:
+        - 374
+        - 398
+        - 650
+        - 674
+        PUNCH_RECOVER:
+        - 680
+        - 398
+        - 956
+        - 674
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        FLAIL_SNAP: front
+        FLAIL_WHIRL: front
+        FLAIL_WIND: front
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+      keys:
+      - FLAIL_WIND
+      - FLAIL_WHIRL
+      - FLAIL_SNAP
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: 2484b0a0ca02a13e451c18fdd936e520a5acfffaf28b5ae583d4f518c55ceef3
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/ninja/hw/hw-ninja-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        HEAVY_FOLLOW:
+        - 374
+        - 62
+        - 650
+        - 338
+        HEAVY_STRIKE:
+        - 68
+        - 62
+        - 344
+        - 338
+        PUNCH_JAB:
+        - 68
+        - 398
+        - 344
+        - 674
+        THRUST_DRAW:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_FOLLOW: two_hand
+        HEAVY_STRIKE: two_hand
+        PUNCH_JAB: guided
+        THRUST_DRAW: front
+      keys:
+      - HEAVY_STRIKE
+      - HEAVY_FOLLOW
+      - THRUST_DRAW
+      - PUNCH_JAB
+      scale: 3.45
+    sha256: 59dbe471b85596e8515c25539d8409207a50fc4baacd3133a564ff34dbf7b04d
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/ninja/hw/hw-ninja-fix2.png
+    job: fix2
+    layout:
+      boxes:
+        PUNCH_JAB:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        PUNCH_JAB: guided
+      keys:
+      - PUNCH_JAB
+      scale: 3.45
+    sha256: bbf4892955b2f0bb3681d59133ea83b889c8a035eef64eea296621c1405d464e
+    tool: ChatGPT (user Drive pipeline)
