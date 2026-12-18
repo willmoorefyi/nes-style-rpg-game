@@ -50,7 +50,8 @@ TRADE_DX = 5.0
 OFF_SHARE = 0.85
 FLOOR_SLACK = 2          # native px a blade may dip under the feet row
 LOOP_JUMP = 90.0         # degrees between neighbours of a looping cycle
-LOOPS = (("ready", "idle_b"), ("walk_a", "ready", "walk_b"), ("run_a", "run_b"))
+LOOPS = (("ready", "idle_b"), ("walk_a", "ready", "walk_b"), ("run_a", "run_b"),
+         ("walk_a", "walk_b", "walk_c", "walk_d"), ("run_a", "run_b", "run_c", "run_d"))   # D-HW42: the 4-key cycles
 HOLE_MIN = 3              # px: an enclosed see-through gap this big is shown to the reviewer
 DRIFT_READY = 18.0        # hair-band luminance levels off READY (2026-12-10: the warrior's punch_jab was 23 off)
 DRIFT_STEP = 15.0         # ... off the previous key of a sequence
@@ -197,7 +198,9 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
         hands[n] = h
         if not h["ok"]:
             fl.append(_flag("found", "warn", f"no hand found ({h['why']}): the angle is the brief's"))
-        elif h["forearm"] is not None and g.get("align") != "locked":   # a locked grip was placed by a person
+        elif h["forearm"] is not None and g.get("align") not in ("locked", "rod"):
+            # a locked grip was placed by a person; a rod grip's angle is the drawn rod's (D-HW42: the rod copy is the
+            # weapon's line, never the hand solver's)
             align = g.get("align", "perp")
             line = HH.two_hand_line((g["x"], g["y"]), g.get("second")) if g.get("twoHand") else None
             if line is not None:
@@ -232,7 +235,9 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
             ys3 = np.nonzero(bm.any(1))[0] - CELL
             below = int(ys3.max() - e["footRow"]) if len(ys3) else 0
             if below > FLOOR_SLACK:
-                sev = "warn" if n.startswith(("kneel", "down")) else "error"
+                # D-HW42: a rod grip's line is drawn; a probe weapon longer than the drawn rod is rested on the
+                # ground by the runtime (bladeHold.placeHold), so it is shown, not refused
+                sev = "warn" if n.startswith(("kneel", "down")) or g.get("align") == "rod" else "error"
                 fl.append(_flag("floor", sev, f"the blade goes {below} px below the feet row (through the floor)"))
         if fl:
             res[n] = fl
@@ -244,6 +249,8 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
             res.setdefault(n, []).append(_flag("side", "warn", "the weapon is in the BACK fist (the front fist is the "
                                                                "sword hand in every other key): changed hands?"))
     for loop in LOOPS:
+        if len(loop) == 4 and not all(k in e["grips"] for k in loop):
+            continue        # a 2-key sheet has no 4-key cycle
         ks = [k for k in loop if k in e["grips"] and not e["grips"][k].get("drop")]
         for k1, k2 in zip(ks, ks[1:] + ks[:1]):
             d = abs(HH._diff(e["grips"][k1]["angle"], e["grips"][k2]["angle"]))

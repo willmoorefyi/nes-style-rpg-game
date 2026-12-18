@@ -1,0 +1,65 @@
+{
+ "canvas": [
+  1368,
+  1149
+ ],
+ "keys": [
+  "RUN_A",
+  "RUN_B",
+  "RUN_C",
+  "RUN_D"
+ ],
+ "boxes": {
+  "RUN_A": [
+   42,
+   62,
+   592,
+   566
+  ],
+  "RUN_B": [
+   717,
+   11,
+   1247,
+   553
+  ],
+  "RUN_C": [
+   201,
+   664,
+   647,
+   1064
+  ],
+  "RUN_D": [
+   704,
+   629,
+   1122,
+   1057
+  ]
+ },
+ "grips": {
+  "RUN_A": "front",
+  "RUN_B": "front",
+  "RUN_C": "front",
+  "RUN_D": "front"
+ },
+ "heights": {
+  "RUN_A": 67,
+  "RUN_B": 67,
+  "RUN_C": 67,
+  "RUN_D": 67
+ },
+ "k_groups": [
+  [
+   "RUN_A"
+  ],
+  [
+   "RUN_B"
+  ],
+  [
+   "RUN_C"
+  ],
+  [
+   "RUN_D"
+  ]
+ ],
+ "scale": 6.985
+}

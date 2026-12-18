@@ -60,11 +60,8 @@ idleHold:
     - families: [staff]
       frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
       animations: [idle, kneel]
-    - families: [axe, hammer]
-      frames: [kneel_in2, kneel, kneel_b]
-      minHead: 16
-      animations: [kneel]
-      forClasses: [knight]  # white_mage, white_wizard reverted after review pass 2: their planted hammer head covered the face
+    # (D-HW36's hafted kneel hold, `families: [axe, hammer]` on kneel_in2 / kneel / kneel_b with minHead 16, was the
+    # knight's alone; it left at D-HW42: his kneel's hold is the heavy rod copy's)
   angle: 90
   minHead: 6
   classes:
@@ -108,32 +105,6 @@ midGrip:
         slash_wind: 101.25
         slash_strike: 11.25
         slash_b2: 0.0  # hw-weapons-v3: at 348.75 the ground rule slid the pole about 3 px out of the fist; level, it stays in it
-        slash_follow: 326.25
-        slash_b3: 11.25
-        cast_gather: 45
-        cast_rise: 45
-        cast: 45
-        cast_release: 45
-        victory: 135
-        victory_b: 45
-        walk_a: 33.75
-        walk_b: 33.75
-        run_a: 33.75
-        run_b: 33.75
-        hurt: 33.75
-        ready_gauge: 33.75
-        defend: 33.75
-        offhand: 33.75
-        chant_b: 33.75
-        item: 33.75
-        evade: 33.75
-        ready@walk: 33.75  # D-HW38 ruling 2: READY inside the walk is carried at the walk's angle
-    knight:
-      angles:
-        slash_b1: 112.5
-        slash_wind: 112.5
-        slash_strike: 22.5
-        slash_b2: 348.75
         slash_follow: 326.25
         slash_b3: 11.25
         cast_gather: 45
@@ -410,8 +381,6 @@ carryGrip:
   classes:
     warrior:
       angles: {ready@idle: 22.5, idle_b: 22.5, walk_a: 22.5, ready@walk: 22.5, walk_b: 22.5}
-    knight:
-      angles: {ready@idle: 22.5, idle_b: 22.5, walk_a: 22.5, ready@walk: 22.5, walk_b: 22.5}
     ninja:
       angles: {ready@idle: 22.5, idle_b: 22.5, walk_a: 22.5, ready@walk: 22.5, walk_b: 22.5}
     white_mage:
@@ -449,6 +418,11 @@ weaponHands:
     kneel: [kneel_in1, kneel_in2, kneel, kneel_b]
     walk: [walk_a, ready, walk_b]                         # played walk_a, ready, walk_b, ready
     run: [run_a, run_b]
+    # D-HW42: a sheet drawn with four walk and four run keys plays walk_a .. walk_d (no READY) and run_a .. run_d; the
+    # two further keys of each are their own entries here, so a frame still has one owner and a two-key sheet plays
+    # neither
+    walk4: [walk_c, walk_d]
+    run4: [run_c, run_d]
     hurt: [hurt]
     down: [down]
     victory: [victory, victory_b]
@@ -520,68 +494,30 @@ weaponHands:
           item: {at: [54, 46], angle: 225}   # H5: the lead hand holds the potion; the rear fist is free (a blade trails)
       evade: {weaponHand: lead}
     knight:
+      # D-HW42 (2026-12-17): the knight is imported from rod copies: every frame's hold is the drawn rod's, in the
+      # sheet's hold groups (bladeHold, one a rod type), so no frame is overridden here; the one hand named is the
+      # recorded grip's. The earlier rows (H3, H5, H8, hw-weapons-v4) went with the solver sheet
+      # (assets-src/gen/approved/_retired/knight_hw_v1).
       idle: {weaponHand: lead}
-      attack_slash:
-        weaponHand: lead
-        frames:
-          slash_follow:
-            z: front
-            why: "the lead arm swings across the front of the torso, its gauntlet drawn over the chest (behind, the blade vanished)"
-          slash_b3: {z: front, why: "draws the slash_follow body: the lead gauntlet across the chest"}
+      attack_slash: {weaponHand: lead}
       attack_heavy: {weaponHand: lead}
       attack_thrust: {weaponHand: lead}
-      attack_punch:
-        weaponHand: lead   # the lead guard fist jabs; the claw stays on it (H3; it sat on the rear fist at the belt)
-        frames:
-          # (a recipe point here would refill the marker hole at the other fist, a body px change: per animation)
-          punch_chamber: {at: [21, 38.5]}   # the raised lead guard fist (x 17-25, y 35-43)
-          punch_recover: {at: [22, 39.5]}   # the lead guard fist (x 18-26, y 35-44)
-          punch_b3: {at: [22, 39.5]}   # draws the punch_recover body: the same lead guard fist
+      attack_punch: {weaponHand: lead}
       attack_core: {weaponHand: lead}
-      cast:
-        weaponHand: lead
-        # (was `layer: back`, retired by H8) the user: the holding hand hangs low behind the casting arm
-        frames:
-          # (retired by hw-weapons-v4) hw-weapons-v3 fix: the weapon is drawn from the low lead fist back across behind
-          # the body, so it reads behind it (forward, at the recorded angle, it lay wholly outside the silhouette and
-          # looked in front); a staff keeps its cast angle (midGrip)
-          # hw-weapons-v4 (user 2026-12-13: "why are both figures holding the sword at a 45 degree angle tilted upwards
-          # at the start, and then the blade rotates 180 degrees the opposite direction when the casting starts?"): the
-          # cast continues READY's forward point (22.5) in the same lead fist, settling a little lower as the stance
-          # does, at most 45 degrees a frame; behind the body by the lead hand's layer (H8). A staff keeps its cast
-          # angle (midGrip, 45)
-          cast_gather: {angle: 11.25}
-          cast_rise: {angle: 348.75}
-          cast: {angle: 348.75}
-          cast_release: {angle: 348.75}
+      cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
-      walk:
-        # hw-weapons-v4 (user 2026-12-13): as the warrior, the sword is HELD in the lead (screen-left) gauntlet on every
-        # walk frame and drawn behind the body (H8); the recorded grips are that gauntlet on all three frames (walk_a
-        # 21.3, 56.1; READY 20.3, 55.8; walk_b 25.8, 55.2, viewed at 8x), so no grip is inferred (the hand hidden on
-        # walk_b is the shield hand)
-        weaponHand: lead   # as the warrior: the rear fist swings forward on walk_a and back behind the body on walk_b
-        # retired by hw-weapons-v4 (the v3 rear-hand pin; its notes kept): hw-weapons-v3 fix: the forward-swung gauntlet
-        # on walk_a is the lead hand, not the rear; the rear gauntlet, followed down the rear arm from the cape-side
-        # shoulder (about 46, 38), is at the torso's cape side (x 42-50, y 45-52). Behind the body, a blade trails
-        # down-back at READY's carry angle (no flip) / the rear gauntlet at the cape side, partly covered; a blade
-        # trails / H7: the rear arm is hidden behind the body; the fist inferred from the rear shoulder (about 46, 38)
-        # down the swung-back arm, at READY's rear gauntlet (48, 50)
-      run: {weaponHand: rear}
+      walk: {weaponHand: lead}
+      run: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      run4: {weaponHand: lead}
       hurt: {weaponHand: lead}
-      down: {weaponHand: lead}   # dropped (a drop grip): no hand holds it; drawn on the floor in front
+      down: {weaponHand: lead}
       victory: {weaponHand: lead}
       ready_gauge: {weaponHand: lead}
-      defend: {weaponHand: rear}
-      offhand: {weaponHand: rear}
-      chant_b:
-        weaponHand: rear
-        frames:
-          chant_b: {at: [47, 51], angle: 225}   # H5: the lead hand is held out open; the rear gauntlet hangs free
-      item:
-        weaponHand: rear
-        frames:
-          item: {at: [50, 52], angle: 225}   # H5: the lead hand raises the potion; the rear fist is free
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
       evade: {weaponHand: lead}
     thief:
       idle: {weaponHand: rear}

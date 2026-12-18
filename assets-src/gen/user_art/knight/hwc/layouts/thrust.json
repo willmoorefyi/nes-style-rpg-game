@@ -1,0 +1,49 @@
+{
+ "canvas": [
+  1859,
+  846
+ ],
+ "keys": [
+  "THRUST_DRAW",
+  "THRUST_LUNGE",
+  "THRUST_RECOVER"
+ ],
+ "boxes": {
+  "THRUST_DRAW": [
+   13,
+   228,
+   550,
+   734
+  ],
+  "THRUST_LUNGE": [
+   541,
+   249,
+   1284,
+   734
+  ],
+  "THRUST_RECOVER": [
+   1249,
+   212,
+   1762,
+   734
+  ]
+ },
+ "grips": {
+  "THRUST_DRAW": "front",
+  "THRUST_LUNGE": "front",
+  "THRUST_RECOVER": "front"
+ },
+ "heights": {
+  "THRUST_DRAW": 66,
+  "THRUST_LUNGE": 55,
+  "THRUST_RECOVER": 63
+ },
+ "k_groups": [
+  [
+   "THRUST_DRAW",
+   "THRUST_LUNGE",
+   "THRUST_RECOVER"
+  ]
+ ],
+ "scale": 8.095
+}

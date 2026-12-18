@@ -178,7 +178,8 @@ describe('D-HW38: READY inside the walk is carried, not planted, and draws no pa
   it('every listed class has a redrawn sheet', () => {
     for (const cls of CLASSES) expect(sheet(cls)?.poses, cls).toBeDefined();
   });
-  it.each(CLASSES.filter((c) => kit(c).some((w) => w.family === 'staff')))('%s', (cls) => {
+  // D-HW42: a sheet with four walk keys never shows READY inside its walk (the knight)
+  it.each(CLASSES.filter((c) => kit(c).some((w) => w.family === 'staff') && !sheet(c).poses!.includes('walk_c')))('%s', (cls) => {
     const v = view(cls);
     v.setWeapon(kit(cls).find((w) => w.family === 'staff')!);
     v.show('ready', false);

@@ -114,6 +114,10 @@ def sequences(poses: list[str]) -> dict[str, tuple[list[tuple[str, int]], str | 
                      ("kneel_in2", 3), ("kneel_in1", 3)], HELD)
     out["walk"] = ([("walk_a", 8), ("ready", 8), ("walk_b", 8), ("ready", 8)], HELD)
     out["run"] = ([("run_a", 6), ("run_b", 6)], HELD)
+    if "walk_c" in poses:       # D-HW42: the 4-key cycles of a rod-copy sheet
+        out["walk"] = ([(f"walk_{c}", 8) for c in "abcd"], HELD)
+    if "run_c" in poses:
+        out["run"] = ([(f"run_{c}", 6) for c in "abcd"], HELD)
     out["poses"] = ([(n, 40) for n in ("ready_gauge", "defend", "offhand", "chant_b", "item", "evade", "hurt", "down",
                                        "victory", "victory_b")], HELD)
     return {k: v for k, v in out.items() if all(n in poses for n, _ in v[0])}

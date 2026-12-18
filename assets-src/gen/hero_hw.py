@@ -44,20 +44,21 @@ RECIPES = HERE / "hero_hw.yaml"
 CELL, FOOT = (80, 80), 76
 COLORS, SEED = 16, 0
 ORDER = ["ready", "cast", "hurt", "down", "victory", "kneel", "ready_gauge", "victory_b", "defend",
-         "walk_a", "walk_b", "offhand", "chant_b", "item", "evade", "run_a", "run_b",
+         "walk_a", "walk_b", "walk_c", "walk_d", "offhand", "chant_b", "item", "evade", "run_a", "run_b", "run_c", "run_d",
          "slash_wind", "slash_strike", "slash_follow", "heavy_raise", "heavy_strike", "heavy_follow",
          "thrust_draw", "thrust_lunge", "thrust_recover", "flail_wind", "flail_whirl", "flail_snap",
          "punch_chamber", "punch_jab", "punch_recover"]
 COLS = 8
 MARK_GROW = 6          # render px: antialias px round a marker that still lean to its colour leave the figure too
 MARK_FRINGE = 200.0    # ... within this RGB distance of a marker colour (P1 review: blue-grey / yellow-green blends)
+ROD_EDGE, ROD_EDGE_D = 3, 70.0   # render px / RGB distance: a rod's blended edge against the background (D-HW42)
 HUE_R = 14             # render px (about 4 native)
 PIECE_KEEP = 0.04      # a native piece under this share of the figure, apart from the body, is a leftover: dropped
 TOOL = "ChatGPT (user Drive pipeline)"
 # D-HW9: the blade direction each key's brief asks for (0 left, 90 up, 180 right, 270 down; build_hero_jobs.KEYS)
 PRIOR = {"ready": 315, "cast": 290, "hurt": 300, "victory": 90, "kneel": 270, "ready_gauge": 45, "victory_b": 120,
-         "defend": 180, "walk_a": 315, "walk_b": 315, "offhand": 180, "chant_b": 290, "item": 290, "evade": 90,
-         "run_a": 0, "run_b": 0, "slash_wind": 120, "slash_strike": 330, "slash_follow": 225, "heavy_raise": 110,
+         "defend": 180, "walk_a": 315, "walk_b": 315, "walk_c": 315, "walk_d": 315, "offhand": 180, "chant_b": 290, "item": 290, "evade": 90,
+         "run_a": 0, "run_b": 0, "run_c": 0, "run_d": 0, "slash_wind": 120, "slash_strike": 330, "slash_follow": 225, "heavy_raise": 110,
          "heavy_strike": 320, "heavy_follow": 280, "thrust_draw": 0, "thrust_lunge": 0, "thrust_recover": 0,
          "down": 0, "punch_chamber": 0, "punch_jab": 0, "punch_recover": 0}
 
@@ -80,7 +81,7 @@ def record(cls: str, job: str, render: Path, layout: Path, tool: str = TOOL, mar
     allr = recipes()
     rec = allr.setdefault(cls, {"renders": []})
     row = {"job": job, "file": str(dest.relative_to(HERE)), "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
-           "tool": tool, "layout": {k: lay[k] for k in ("keys", "boxes", "grips", "scale", "foot", "canvas", "k_from")
+           "tool": tool, "layout": {k: lay[k] for k in ("keys", "boxes", "grips", "scale", "foot", "canvas", "k_from", "heights", "k_groups")
                                     if k in lay}}
     if marker == "rod":
         row["marker"] = "rod"
@@ -123,6 +124,28 @@ def _marker_all(rgb: np.ndarray, fg: np.ndarray, scheme: str = "halves") -> np.n
         g[:, :-1] |= grow[:, 1:]
         grow = g
     out = m | (grow & near & fg)
+    if rod:
+        # D-HW42: a rod over the background is edged by blends of its colour and the magenta (greys: 1-2 render px a
+        # side). They are neither marker nor near it in RGB, and joined to the fist they would make the figure the
+        # rod's length wider: figure px within ROD_EDGE of the rod and of the background, on the rod-to-magenta line
+        def near_px(a: np.ndarray, r: int) -> np.ndarray:
+            o = a.copy()
+            for _ in range(r):
+                g = o.copy()
+                g[1:] |= o[:-1]
+                g[:-1] |= o[1:]
+                g[:, 1:] |= o[:, :-1]
+                g[:, :-1] |= o[:, 1:]
+                o = g
+            return o
+        mag = np.array([255.0, 0.0, 255.0], np.float32)
+
+        def seg(col) -> np.ndarray:
+            a0 = np.asarray(col, np.float32)
+            d = mag - a0
+            t = np.clip(((c - a0) * d).sum(-1) / float((d * d).sum()), 0.0, 1.0)
+            return np.sqrt(((c - (a0 + t[..., None] * d)) ** 2).sum(-1))
+        out |= fg & near_px(m, ROD_EDGE) & near_px(~fg, ROD_EDGE) & ((seg(ca) <= ROD_EDGE_D) | (seg(cb) <= ROD_EDGE_D))
     # P1 review: blends of a marker with the glove survive as teal / lime px a few px off the rod; within
     # HUE_R render px of a marker, a saturated px of a marker hue (cyan 150-210 deg, yellow-lime 50-140 deg) leaves too
     if m.any():
@@ -176,6 +199,7 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     jobs = ["a1"] + sorted(j for j in by_job if j != "a1")
     split, pix, det, log, k_used, k_raw = [], [], [], [], {}, {}
     nat_h: dict[str, float] = {}
+    kk: dict[tuple[str, str], float] = {}   # D-HW42: a key's own render px per native px, where its job gives one
     gpx = None
     for job in jobs:
         r = by_job[job]
@@ -201,6 +225,16 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
             # repair D: a hand redraw copies its keys' px out of one recorded job, so it keeps that job's scale (its
             # keys' heights may change: an erased stub above a fist is no reason to re-size the figure)
             k, why = k_raw[lay["k_from"]], f"its source job {lay['k_from']}'s render px per native px"
+        elif lay.get("heights"):
+            # D-HW42: a sheet drawn on its own canvas at its own size (specs/chatgpt_hero_sprites.md) is sized from
+            # the native heights its layout names per key (the earlier approved sheet's), the median over each of
+            # its `k_groups` (rows of one sheet drawn at different sizes); default one group
+            k, why = None, "the layout's native heights (D-HW42)"
+            for grp in lay.get("k_groups") or [list(lay["keys"])]:
+                kg = float(np.median([C.height(masks[x]) / float(lay["heights"][x]) for x in grp]))
+                for x in grp:
+                    kk[(job, x)] = kg
+            k = float(np.median([kk[(job, x)] for x in lay["keys"]]))
         else:
             k, why = gpx * rs, "a1's render px per guide px"
             seen = [C.height(masks[x]) / nat_h[x] for x in lay["keys"] if x in nat_h and nat_h[x] > 0]
@@ -211,7 +245,7 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                 if abs(kf / k - 1.0) > FIX_SCALE_TOL:
                     k, why = kf, f"the job's own size: its keys' earlier heights ({len(seen)} keys, {kf / (gpx * rs):.3f}x a1's)"
         for x in lay["keys"]:
-            nat_h[x] = C.height(masks[x]) / k
+            nat_h[x] = C.height(masks[x]) / kk.get((job, x), k)
         k_raw[job] = k
         k_used[job] = {"k": round(k, 4), "why": why, "pieces": rep["pieces"], "specks": rep["specks"]}
         split.append((job, rgb, fg, mark, masks, boxes, k, lay, raw, scheme))
@@ -224,10 +258,13 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     else:
         pal = PX.sheet_palette(pix, COLORS, SEED, detail_px=np.concatenate(det))
     figs, grips, fills, heights, kinds = {}, {}, {}, {}, {}
+    fists: list[str] = []
+    tctx: dict[str, dict] = {}      # D-HW42: what a type copy's grip is read against (hero_hw_types.type_grips)
     errors = []
     last = {x: sp[0] for sp in split for x in sp[7]["keys"]}   # jobs run a1 first, then in order: a fix job's key wins
-    for job, rgb, fg, mark, masks, boxes, k, lay, raw, scheme in split:
+    for job, rgb, fg, mark, masks, boxes, k_job, lay, raw, scheme in split:
         for x in lay["keys"]:
+            k = kk.get((job, x), k_job)
             if last[x] != job:   # D-HW32: a key a later job redrew is read from that job only (its grip, errors, figure)
                 continue
             name = x.lower()
@@ -236,6 +273,9 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
             f = _main_piece(C.native(rgb, masks[x], k, pal))
             figs[name] = f
             heights[name] = P.opaque_height(f)
+            if kind == "fist":      # D-HW42: no weapon, no marker: the grip is the drawn fist's, after the hand colours
+                fists.append(name)
+                continue
             try:
                 if scheme == "rod":
                     g = GR.find(raw, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name), own=masks[x])
@@ -269,6 +309,10 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                 errors.append(f"{cls}/{name}: the marker erase needs {fills[name]} fills (max {G.FILL_MAX})")
             ox, oy = _crop_origin(masks[x], k)
             tc = lambda px, py: [round((px - ox) / k + 1, 2), round((py - oy) / k + 1, 2)]   # noqa: E731
+            if scheme == "rod" and (g["drop"] or g["grips"]):
+                q = g["drop"] or g["grips"][0]
+                tctx[name] = {"job": job, "key": x, "mask": masks[x], "k": k, "kind": kind, "raw": (q["x"], q["y"]),
+                              "cell": tc(q["x"], q["y"]), "angle": q["angle"], "frac": g.get("frac")}
             if g["drop"]:
                 grips[name] = {"drop": {"at": tc(g["drop"]["x"], g["drop"]["y"]), "angle": g["drop"]["angle"],
                                         "length": g["drop"]["length"]}, "z": "back", "residual": g["residual"]}
@@ -336,7 +380,18 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     from gen import hero_hw_patch as HPA
     bad, info["patches"] = HPA.apply(cls, frames, log, HERE) if patch else ([], {})
     errors += bad
+    # D-HW42: before the hand fit, so a sword grip the type copies moved is then slid onto its drawn fist
+    if any(r.get("rods") for r in rec["renders"]):
+        from gen import hero_hw_types as HT
+        from gen import wip
+        if rec.get("mirror"):
+            raise SystemExit(f"{cls}: `mirror` with type rod copies is not supported (D-HW42)")
+        info["types_table"] = HT.type_grips(cls, rec, by_job, tctx, grips, log, errors,
+                                            wip.wip_dir("review", "hw", f"{cls}-types"))
     hand_cols = fit_hands(cls, frames, grips, rec, log)
+    if fists:
+        from gen import hero_hw_types as HT
+        HT.fist_grips(cls, frames, grips, [n for n in fists if n in frames], hand_cols, PRIOR, log, errors)
     for n, g in grips.items():
         if "drop" not in g:
             g["fist"] = fist_patch(frames[n], g)
@@ -356,10 +411,10 @@ def fit_hands(cls: str, frames: dict, grips: dict, rec: dict, log: list[str]) ->
     """Plan 11: each grip moved to its drawn fist and angled by its hand (hero_hand), the busy-hand keys stowed."""
     from gen import hero_hand as HH
     cols = rec.get("hand_colours") or HH.colours(frames, grips)
-    loop_keys = ("walk_a", "walk_b")          # a looping cycle with READY: they lean toward READY's blade (no flips)
+    loop_keys = ("walk_a", "walk_b", "walk_c", "walk_d")          # a looping cycle with READY: they lean toward READY's blade (no flips)
     for n in sorted(grips, key=lambda k: (k in loop_keys, ORDER.index(k) if k in ORDER else 99)):
         g = grips[n]
-        if n in HH.STOW or ((rec.get("grips") or {}).get(n) or {}).get("stow"):
+        if (n in HH.STOW and not g.get("rod")) or ((rec.get("grips") or {}).get(n) or {}).get("stow"):   # D-HW42: a rod copy draws what the hand holds
             del grips[n]
             log.append(f"{cls}/{n}: stowed (the gripping hand is busy)")
             continue

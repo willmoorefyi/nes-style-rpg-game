@@ -29,8 +29,10 @@ import { midFramesCached } from './midGrip.js';
 import { handAnimationOf, type HandGrip } from './weaponHands.js';
 
 /** One frame's hold: the grip point (native px in the cell), the 32-angle index, the layer, the fist over the hilt.
- *  HW-F: `plant`: the weapon stands upright through the point, slid along its axis until its foot is on the ground. */
-export interface BladeHoldRow { x: number; y: number; a: number; z: 'front' | 'back'; over?: boolean; plant?: boolean }
+ *  HW-F: `plant`: the weapon stands upright through the point, slid along its axis until its foot is on the ground.
+ *  D-HW42 (a class imported with per-type rod copies): `mid`: this row's own fist place along the weapon, which wins
+ *  over its table's (a staff drawn held at the butt on one key, mid-shaft on another). */
+export interface BladeHoldRow { x: number; y: number; a: number; z: 'front' | 'back'; over?: boolean; plant?: boolean; mid?: number }
 
 /** HW-F: how a table's rows are placed: `mid`, the fist's place along the weapon from its foot (0.5: a pole held at
  *  its middle; missing: the art's own grip point); `minHead`, the px of weapon a `plant` row needs above the fist. */
@@ -113,7 +115,8 @@ export function bladeGrip<T>(sheet: BladeHoldSheet<T>, family: string | undefine
   const table = holdTableFor(sheet.bladeHold, family);
   const over = row.over && row.z === 'front' ? sheet.overs?.[sheet.poses.indexOf(frame)] ?? null : null;
   const hold: HoldPlace = { ...(row.plant ? { plant: true } : {}),
-    ...(table?.mid !== undefined ? { mid: table.mid } : {}), ...(table?.minHead !== undefined ? { minHead: table.minHead } : {}) };
+    ...(row.mid !== undefined ? { mid: row.mid } : table?.mid !== undefined ? { mid: table.mid } : {}),
+    ...(table?.minHead !== undefined ? { minHead: table.minHead } : {}) };
   // the sword table's rows have none of the three: their grip is exactly the sword pass's (no `hold` key)
   return { grip: holdGrip(row), patch: false, over, anim: a, overridden: true, ...(Object.keys(hold).length ? { hold } : {}) };
 }

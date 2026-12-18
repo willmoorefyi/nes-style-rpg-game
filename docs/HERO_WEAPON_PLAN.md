@@ -1192,6 +1192,49 @@ grip by nearest source px.
   left) and the reader alone on every Gemini rod copy of the warrior, knight, black mage and black wizard. Selftest
   `python3 -I assets-src/gen/hero_grip_rod.py`; test `tests/data/hwGripRod.test.ts`.
 
+- **D-HW42 (2026-12-18, body once, grips many: a rod copy per equippable weapon type).** User rulings 2026-12-17:
+  the solver's hold tables are retired class by class in favour of rod copies; each hero gets one rod copy per weapon
+  type it can equip, never shared between heroes. Types: `sword` (sword, katana), `knife` (knife), `fencing` (rapier),
+  `heavy` (great sword, axe, hammer), `pole` (staff), special (nunchaku, its own named frames); the claw re-uses the
+  punch keys and has no rod. First class: the knight (33 drawn keys, 57 atlas frames).
+  - **Body once.** The body frames are cut from the sword rod copy only. A job's `rods: {<type>: {file, sha256}}`
+    names its other copies; `gen/hero_hw_types.py` reads each one on the same key and stores only
+    `grips[key].types[type] = {angle, rel, rod_length, frac}` (`rel` signed against the sword rod's angle, `frac` the
+    fist's place butt 0 .. tip 1). The grip point is always the body frame's own fist.
+  - **Gates per key and type** (`type_grips`): the copy's silhouette IoU against the body frame >= 0.80; its fist
+    within `NEAR_PX` 7 native px of the sword's (raised once from 6: measured 6.2-6.8 on three good keys); its angle
+    within 12 deg of the sword's where the type should match (20 for the pole). A tip read over `FLIP_DEG` 150 from
+    the sword's is turned (cyan at both ends). The only escape is the recipe's `types: {<type>: {<key>: sword}}`
+    (knight: knife / victory_b, the knife hidden behind the head). `hero_grip_rod.find(..., known=)` picks the gap by
+    the known fist (rod over the fist, rod behind the head).
+  - **`sword_fix`.** A sword rod with no fist gap whose type copies (>= 2, one gap each, spread <= 2.5 px) agree on a
+    fist over 3 px away takes their consensus (knight walk_b / _c / _d moved 7.7, 10.1, 7.6 px). The type pass runs
+    before `fit_hands`.
+  - **Atlas.** A types class has `bladeHold = {families: [], frames: {}, groups: [sword, knife, fencing, heavy, pole,
+    fist]}` (`hero_hw_types.sheet_types`): every non-drop frame a row in every group, at the frame's grip, with the
+    type's angle where drawn, else the frame's own; `over` cells from the importer's fist patch. No hold table and no
+    grip record file may exist for such a class (the build refuses). The knight's are in
+    `approved/_retired/knight_hw_v1/` with its old sheet and recipe.
+  - **Deviations from the reviewed plan** (each decided during the import):
+    1. a hold row may carry its own `mid` (the pole's fist place per key, on a 0.05 grid; the group's is the median
+       0.25): `bladeHold.ts` `row.mid ?? table.mid`, twin `hero_hw_blade.hold_place`;
+    2. the four-key loops are `weaponHands.animations.walk4` / `run4` (`walk_c`, `walk_d`, `run_c`, `run_d` in
+       `ATB_FRAMES`); the global walk / run lists are unchanged;
+    3. the claw has its own hold group `fist` (without a row the weapon-hand rule drew it behind the body);
+    4. the weapon lint treats `align: rod` grips as drawn truth (no axis check, the floor a warning), and a bridge
+       between rod grips turns from A's rod toward B's (`hero_drawn._rehand`);
+    5. the frame manifest has a `reimport` section (`hero_hw_frames.py reimport CLS --id --doc`, pinned by
+       `hero_hw_frames_pin.REIMPORT`): a re-imported class is compared with its own entry, the other 11 with the
+       baseline;
+    6. `weapon-motion.yaml`: the knight left `midGrip`, `carryGrip` and D-HW36's hafted kneel hold (the rod copies
+       draw those holds); `weaponHands.classes.knight` is `lead` on every animation, no frame override.
+  - **Known and accepted.** The run keys come from a render at about 63 % of the others' scale (walk / run bob and
+    head size accepted by the user, 2026-12-18); `kneel_in1` and `thrust_b1` fall back to their key (a bridge hole);
+    `heavy_b3`'s hand is not refit (its fist moved 13 px); the DOWN drop grip lies 4 px under the feet row, as drawn
+    (the weapon on the ground in front of the body); kneel bridges turn about 47 deg a frame.
+  - The calibration table of an import is `$TF_WIP_DIR/review/hw/<class>-types/table.txt`. Selftest
+    `python3 -I assets-src/gen/hero_hw_types.py selftest`.
+
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:
 1. **Import gates** (`hero_hw.py approve`): the cut checks, then the weapon lint's errors (W1 grip on the fist, W3 on

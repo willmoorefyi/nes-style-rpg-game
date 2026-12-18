@@ -274,6 +274,7 @@ Three vitest projects (`vitest.workspace.ts`) built from one list, `tests/tiers.
   (`weaponHands`, `midGrip`, `idleHold`, `groundRule`, the hammer carry hold `carryGrip`). The checks are the weapon
   lint's visibility error (`hero_weapon_lint.py` V1) and the tests under `tests/scenes/battle/weapon/`. Review batches
   follow `docs/sop/hw-weapon-pose-review.sop.md`.
+- Rod copies per weapon type (D-HW42 in `docs/HERO_WEAPON_PLAN.md`): a class whose recipe jobs carry `rods:` has no hold table; its body comes from the sword rod copy, each type copy gives only angle and fist place (`gen/hero_hw_types.py`), and its atlas `bladeHold` is groups only. The knight is the first; after a change to its frames re-record `hero_hw_frames.py reimport knight`.
 
 ### Running Tests
 

@@ -63,7 +63,11 @@ describe('pass HW: the committed @hw sheets', () => {
       expect(hero.overs.every((t) => t === null)).toBe(true);
       return;
     }
-    expect(hold.families.length).toBeGreaterThan(0);
+    // D-HW42: a sheet imported from rod copies has no sword table of its own: every family is a group's
+    if (hold.families.length === 0) {
+      expect(Object.keys(hold.frames)).toEqual([]);
+      expect(hold.groups!.map((g) => g.name)).toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
+    }
     const bands = Math.ceil(hero.poses.length / (s.cols ?? hero.poses.length));
     // HW-F F4 (the staff group is on): one table a hold group beside the sword table (`groups`); a group row may be
     // keyed `<frame>@<animation>` and may say `plant` (its table then has `minHead`). A frame has ONE over cell, cut

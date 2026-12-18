@@ -118,6 +118,20 @@ def _rehand(g: dict, ga: dict, img: np.ndarray, cols, name: str, log: list[str])
     bridge is A's pixels re-timed, so A's hold is the one drawn), not toward B's angle."""
     from gen import hero_hand as HH
     fit_a = ga.get("fit") or {}
+    if fit_a.get("align") == "rod":
+        # D-HW42: A's hold is a drawn rod, and so is B's: the bridge's weapon turns from A's rod toward B's by the
+        # bridge's share (the angle `_grip_through` set; A's alone when B has no rod), about the bridge's own fist
+        h = HH.settle(img, g["at"], cols, max_move=HH.BRIDGE_MOVE)
+        if h["ok"]:
+            dx, dy = h["fist"][0] - g["at"][0], h["fist"][1] - g["at"][1]
+            g["at"] = list(h["fist"])
+            if "second" in g:
+                g["second"] = [round(g["second"][0] + dx, 2), round(g["second"][1] + dy, 2)]
+        else:
+            log.append(f"{name}: hand not refit on the bridge ({h['why']}): the carried grip kept")
+        g["fit"] = {"ok": True, "forearm": h.get("forearm"), "prox": h.get("prox", list(g["at"])), "offset": 0.0,
+                    "align": "rod", "n": h.get("n", 0)}
+        return g
     g["angle"] = ga["angle"]
     if fit_a.get("align") == "locked":
         # A's grip was placed by hand (its hand's colours fail): A's angle stands, and the carried point too unless

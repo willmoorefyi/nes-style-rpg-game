@@ -40,7 +40,8 @@ const run = (...args: string[]): string => {
 const tables = existsSync(TABLES)
   ? readdirSync(TABLES).filter((f) => f.endsWith('.json') && f !== 'report.json').length : 0;
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
-const held = Object.keys(atlas.sheets).filter((id) => (atlas.sheets[id] as HwSheetEntry).bladeHold);
+// D-HW42: a sheet imported from rod copies has hold groups and no table (its sword table is empty)
+const held = Object.keys(atlas.sheets).filter((id) => (atlas.sheets[id] as HwSheetEntry).bladeHold?.families.length);
 
 describe('pass HW-S WP4: the sword hold gates', () => {
   it('the gates selftest passes (the solver\'s own table is clean; one seeded failure a gate is caught)', () => {

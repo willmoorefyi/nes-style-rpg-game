@@ -85,7 +85,8 @@ describe('D-HW39: the hammer carry', () => {
     }
   });
 
-  it.each(HAMMER_CLASSES)('%s (D-HW39, the family named again): gripped near the head on every idle and walk frame, at that fraction', (cls) => {
+  // D-HW42: the knight is imported from rod copies (his hammer's hold is the heavy rod copy's; no carry entry)
+  it.each(HAMMER_CLASSES.filter((c) => c !== 'knight'))('%s (D-HW39, the family named again): gripped near the head on every idle and walk frame, at that fraction', (cls) => {
     const v = view(cls, true);
     const foot = footRowOf(atlas, `${cls}@hw`);
     for (const [f, a] of CARRIED) {

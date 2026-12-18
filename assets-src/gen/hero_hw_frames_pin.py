@@ -60,8 +60,22 @@ def digest(man: dict, bid: str) -> str | None:
     return hashlib.sha256(json.dumps(block, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+# D-HW42: a class imported anew from rod copies; its `reimport` entry of the manifest (id, doc, entry, frames)
+REIMPORT: dict[str, str] = {"knight": "0826bc5a3c9f0f4811fb3af67871925e496072741d3de2fd22d5687120d91cc0"}
+
+
+def reimport_digest(man: dict, cls: str) -> str | None:
+    e = man.get("reimport", {}).get(cls)
+    return None if e is None else hashlib.sha256(json.dumps(e, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
 def check(man: dict, pins: dict | None = None) -> list[str]:
     fails = []
+    if pins is None:
+        for cls in sorted(set(REIMPORT) | set(man.get("reimport", {}))):
+            if reimport_digest(man, cls) != REIMPORT.get(cls):
+                fails.append(f"pin reimport {cls}: the manifest's entry is {str(reimport_digest(man, cls))[:12]}, "
+                             f"pinned {str(REIMPORT.get(cls))[:12]}; a reimport is re-pinned only on review")
     for bid, want in sorted((PINS if pins is None else pins).items()):
         got = digest(man, bid)
         if got is None:

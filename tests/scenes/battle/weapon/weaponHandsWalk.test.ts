@@ -34,6 +34,9 @@ const hands = m.weaponHands!;
 const CLASSES = Object.keys(hands.classes);
 const page = blankPage(8192, 8192);
 const WALK = ['walk_a', 'ready', 'walk_b', 'ready'];
+/** D-HW42: a sheet with four walk keys plays them (no READY); every other sheet the two keys round READY. */
+const walkOf = (cls: string): string[] => ((atlas.sheets[`${cls}@hw`] as HwSheetEntry).poses!.includes('walk_c')
+  ? ['walk_a', 'walk_b', 'walk_c', 'walk_d'] : WALK);
 const SCALE = 2;
 
 const art = (data: WeaponMotionData = m): WeaponArt => {
@@ -155,11 +158,12 @@ describe('D-HW38: consecutive walk frames turn the weapon at most 45 degrees (no
     const off: string[] = [];
     for (const w of kit(cls)) {
       v.setWeapon(w);
-      const a = WALK.map((f) => { v.show(f, false, 'walk'); return angleOf(v, wa, w); });
+      const loop = walkOf(cls);
+      const a = loop.map((f) => { v.show(f, false, 'walk'); return angleOf(v, wa, w); });
       for (let i = 0; i < a.length; i++) {
         const x = a[i];
         const y = a[(i + 1) % a.length];
-        if (x !== null && y !== null && turn(x, y) > 45) off.push(`${w.id} ${WALK[i]} ${x} -> ${WALK[(i + 1) % 4]} ${y}`);
+        if (x !== null && y !== null && turn(x, y) > 45) off.push(`${w.id} ${loop[i]} ${x} -> ${loop[(i + 1) % 4]} ${y}`);
       }
     }
     expect(off).toEqual([]);

@@ -189,9 +189,11 @@ describe('D-HW36 hafted kneel hold', () => {
   const KNEEL = ['kneel_in2', 'kneel', 'kneel_b'];
   // Review pass 2 (hw-weapons-all) reverted the white mage and white wizard (the planted hammer head covered the face):
   // the knight is the only class left; theirs follow the ground rule (pinned below).
-  it('the data: axe and hammer on the kneel (not kneel_in1) for the knight only', () => {
-    expect(hold.holds[1]).toMatchObject({ families: ['axe', 'hammer'], frames: KNEEL });
-    expect(hold.holds[1].forClasses).toEqual(['knight']);
+  // D-HW42: the knight left too (imported from rod copies: his kneel's hold is the heavy rod copy's), so no class has
+  // the hafted kneel hold and its entry is gone from the data.
+  it('the data: no hafted kneel hold is left (the knight was the last, until D-HW42)', () => {
+    expect(hold.holds.some((h) => h.families.includes('axe') || h.families.includes('hammer'))).toBe(false);
+    expect(idleHoldFor(hold, 'knight', 'kneel', 'axe')).toBeNull();
     expect(idleHoldFor(hold, 'white_mage', 'kneel', 'hammer')).toBeNull();
     expect(idleHoldFor(hold, 'white_wizard', 'kneel', 'hammer')).toBeNull();
     expect(idleHoldFor(hold, 'knight', 'kneel_in1', 'axe')).toBeNull();
@@ -199,7 +201,7 @@ describe('D-HW36 hafted kneel hold', () => {
     expect(idleHoldFor(hold, 'ninja', 'kneel', 'hammer')).toBeNull();
     expect(idleHoldFor(hold, 'knight', 'kneel', 'sword')).toBeNull();
   });
-  for (const [cls, ids] of [['knight', ['hand_axe', 'great_axe', 'light_axe', 'hammer', 'thor_hammer']]] as const) {
+  for (const [cls, ids] of [] as [string, string[]][]) {      // (the knight, until D-HW42)
     it(`${cls}: every axe and hammer planted upright through the fist on the kneel, head up, foot on the line`, () => {
       const foot = footRowOf(atlas, `${cls}@hw`);
       for (const id of ids) {

@@ -117,7 +117,14 @@ def build(approved: Path, hold_dir: Path | None = None, grip_dir: Path | None = 
         names, frames, grips, lg = sheet_frames(d)
         log += [f"{cls}: {x}" for x in lg]
         bands = (len(names) + COLS - 1) // COLS
-        hold = HB.sheet_hold(cls, d, names, frames, hold_dir, grip_dir)
+        from gen import hero_hw_types as HT
+        if HT.has_types(grips):
+            # D-HW42: a class imported with type rod copies: its holds are its grips' (no hold table, no grip record)
+            if (hold_dir / f"{cls}.json").exists() or HB.group_tables(hold_dir, cls) or (grip_dir / f"{cls}.json").exists():
+                raise SystemExit(f"hero_hw_atlas: {cls}: type rod copies and a solver hold table / grip record: remove the files")
+            hold = HT.sheet_types(cls, names, frames, grips, json.loads((d / "battle.json").read_text()).get("hand_colours"), log)
+        else:
+            hold = HB.sheet_hold(cls, d, names, frames, hold_dir, grip_dir)
         masks = hold[1] if hold else {}
         need = (3 if masks else 2) * bands          # body, fist and (only with an `over` row) the over band
         if need > MAX_ROWS:

@@ -70,7 +70,8 @@ def hold_place(hold: dict | None, family: str | None, frame: str, anim: str | No
     if row is None:
         return None
     table = table_for(hold, family)
-    return {**({"plant": True} if row.get("plant") else {}), **{k: table[k] for k in ("mid", "minHead") if k in table}}
+    return {**({"plant": True} if row.get("plant") else {}), **{k: table[k] for k in ("mid", "minHead") if k in table},
+            **({"mid": row["mid"]} if "mid" in row else {})}       # D-HW42: a row's own `mid` wins over its table's
 
 
 def base_frame(key: str) -> str:

@@ -101,8 +101,17 @@ describe('HW-F hold groups: the atlas build on the fixture', () => {
     expect(res.plain).toEqual({ entry_equal: true, bands_equal: true });
     // F4: the staff group is on. Every group of a committed sheet is a table under assets-src/gen/hero_hw_hold/<group>/
     for (const [id, s] of Object.entries(atlas.sheets)) {
-      for (const g of (s as HwSheetEntry).bladeHold?.groups ?? []) {
-        expect(existsSync(`assets-src/gen/hero_hw_hold/${g.name}/${id.replace('@hw', '')}.json`), `${id} ${g.name}`).toBe(true);
+      const hold = (s as HwSheetEntry).bladeHold;
+      const cls = id.replace('@hw', '');
+      if (hold && hold.families.length === 0) {
+        // D-HW42: a sheet imported from rod copies: its groups are its grips', and it has no table and no grip record
+        expect(existsSync(`assets-src/gen/hero_hw_hold/${cls}.json`), id).toBe(false);
+        expect(existsSync(`assets-src/gen/hero_hw_grip/${cls}.json`), id).toBe(false);
+        for (const g of hold.groups ?? []) expect(existsSync(`assets-src/gen/hero_hw_hold/${g.name}/${cls}.json`), `${id} ${g.name}`).toBe(false);
+        continue;
+      }
+      for (const g of hold?.groups ?? []) {
+        expect(existsSync(`assets-src/gen/hero_hw_hold/${g.name}/${cls}.json`), `${id} ${g.name}`).toBe(true);
       }
     }
   });

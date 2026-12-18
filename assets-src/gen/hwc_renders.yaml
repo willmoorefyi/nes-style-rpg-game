@@ -129,6 +129,24 @@ classes:
         file: user_art/knight/hwc/s1-rod.jpeg
         sha256: 461b4aeaaf06a9847c4a9f1359fde9114eef7e7356f93f781fbffde7f1aad6c4
         from: $TF_WIP_DIR/packs/gemini-knight/out/s1-rod.jpeg
+      rods:
+        note: per-weapon-type rod copies of the drawing (ChatGPT web, GPT-6.2 medium, playwright, 2026-12-17); grips only, the body is cut from the sword rod copy (body once, grips many)
+        knife:
+          file: user_art/knight/hwc/rods/s1-rod-knife.png
+          sha256: 5f798ff9e4f3cf81d9896d7ad5728c3cb8287ff3c7cdbd0ac5e0b7aed294aaba
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/s1-rod-knife.png
+        fencing:
+          file: user_art/knight/hwc/rods/s1-rod-fencing.png
+          sha256: 323d0732da4613fac00c1f4691bf8a4cd5b5d7b24f6190e0d96c8018d1440e86
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/s1-rod-fencing.png
+        heavy:
+          file: user_art/knight/hwc/rods/s1-rod-heavy.png
+          sha256: 03572120064f1dcdbabd290bcd5657fdab5e5a58e275958fb4c8b0568782dc9b
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/s1-rod-heavy.png
+        pole:
+          file: user_art/knight/hwc/rods/s1-rod-pole.png
+          sha256: 870eabcdcd08e2fcd871dc9200836c4e5e57e797c902959b39ab0ed06b2cf7b4
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/s1-rod-pole.png
     s2:
       tool: Gemini web (gemini.google.com, Nano Banana), playwright
       drawing:
@@ -140,6 +158,24 @@ classes:
         sha256: d6c9e40ed531c60ee9f4ceb8e7e1b91131295c739b3a6eab3c0b57f6f26fcf44
         from: $TF_WIP_DIR/packs/gemini-knight/out/s2-rod.jpeg
       note: S2's walk and run cells are not imported
+      rods:
+        note: per-weapon-type rod copies of the drawing (ChatGPT web, GPT-6.2 medium, playwright, 2026-12-17); grips only, the body is cut from the sword rod copy (body once, grips many)
+        knife:
+          file: user_art/knight/hwc/rods/s2-rod-knife.png
+          sha256: 0bc2998b883dfb6719b9b0ae0c4c033b6f0285edaa57c97fe350d66c46ec44f7
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/s2-rod-knife.png
+        fencing:
+          file: user_art/knight/hwc/rods/s2-rod-fencing.png
+          sha256: 8bfe243fd6704d127b4a65c94d56d26383dec1273ea9c0fc381bc945441c6e20
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/s2-rod-fencing.png
+        heavy:
+          file: user_art/knight/hwc/rods/s2-rod-heavy.png
+          sha256: 99b509d12f68bfdcc51bf8442e9bed9f7e77202458812d3390012865960a81b0
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/s2-rod-heavy.png
+        pole:
+          file: user_art/knight/hwc/rods/s2-rod-pole.png
+          sha256: 4689236623a2aa33b518f4d6ad433de5ed7c5401ae1ee4fa3677ecdd6f3c68ba
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/s2-rod-pole.png
     walk:
       tool: Gemini web (gemini.google.com, Nano Banana), playwright
       drawing:
@@ -150,6 +186,24 @@ classes:
         file: user_art/knight/hwc/walk-rod.jpeg
         sha256: 2a6a4f1e870d8e200b0cfc8dcdf927f9642b7fceb1e8b6b9f2508620f3dc8b8e
         from: $TF_WIP_DIR/packs/gemini-knight/out/walk-rod.jpeg
+      rods:
+        note: per-weapon-type rod copies of the drawing (ChatGPT web, GPT-6.2 medium, playwright, 2026-12-17); grips only, the body is cut from the sword rod copy (body once, grips many)
+        knife:
+          file: user_art/knight/hwc/rods/walk-rod-knife.png
+          sha256: 051a8cba2d7a0815601ea15ed3c3b19316bfd7505a7a74c4e56da18c5d792f3b
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/walk-rod-knife.png
+        fencing:
+          file: user_art/knight/hwc/rods/walk-rod-fencing.png
+          sha256: 47d5a848f171bdca7104d5ac17400b8b2355bc152604fa9533473b10607dadb2
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/walk-rod-fencing.png
+        heavy:
+          file: user_art/knight/hwc/rods/walk-rod-heavy.png
+          sha256: 03066881a3135f554703cc658dd00719752a8987426da5cf29a885713d66204c
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/walk-rod-heavy.png
+        pole:
+          file: user_art/knight/hwc/rods/walk-rod-pole.png
+          sha256: d00b71a80529ceb31485288f095cd7abee90cf619d601abe1839b42cb5b08804
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/walk-rod-pole.png
     run:
       tool: Gemini web (gemini.google.com, Nano Banana), playwright
       drawing:
@@ -161,6 +215,24 @@ classes:
         sha256: d3da8610caf4f8760dbaea929cd95f3f0aa5f9b08984ec06f753925828eaeda1
         from: $TF_WIP_DIR/packs/chatgpt-knight/out/run-rod.png
       note: rod copy by ChatGPT from the attached Gemini run
+      rods:
+        note: per-weapon-type rod copies of the drawing (ChatGPT web, GPT-6.2 medium, playwright, 2026-12-17); grips only, the body is cut from the sword rod copy (body once, grips many)
+        knife:
+          file: user_art/knight/hwc/rods/run-rod-knife.png
+          sha256: ccb9818b562196be3ef71c31bd18f983a016c0053ba73b38fe4ed2937381b9b2
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/run-rod-knife.png
+        fencing:
+          file: user_art/knight/hwc/rods/run-rod-fencing.png
+          sha256: 94026802f3599153e57c833ceb178b1fc4ded741aadd846fb208e9e8cf7db6bf
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/run-rod-fencing.png
+        heavy:
+          file: user_art/knight/hwc/rods/run-rod-heavy.png
+          sha256: 9b876d587418fc9102d06f31497eb2c25a381a3f5596b987c9e3ba7c86eb645b
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/run-rod-heavy.png
+        pole:
+          file: user_art/knight/hwc/rods/run-rod-pole.png
+          sha256: e33563f03cbb5f3591f52e65fedcc507a07a14d8203c5e47d6eedb357561219a
+          from: $TF_WIP_DIR/packs/chatgpt-knight/out/run-rod-pole.png
     slash:
       tool: ChatGPT web (GPT-6.2, medium thinking), playwright
       drawing:

@@ -47,6 +47,7 @@ MANIFEST = HERE / "hero_hw_frames.json"
 ATLAS = "assets/sprites/battle-characters-ai.json"
 WEAPONS = ("assets/sprites/weapons-ai.json", "assets/sprites/weapons-ai.png")
 PARTS = ("body", "fist", "grip")
+CLASS_KEYED = ("changed", "rows", "jobs", "remarked", "patches")   # a batch's {cls: ...} sections
 H8 = 8
 
 
@@ -120,8 +121,24 @@ def check(man: dict, snap: dict, atlas: dict | None = None) -> list[str]:
         for cls, fr in b["changed"].items():
             for n, row in fr.items():
                 last[(cls, n)] = (i, row)
+    again = man.get("reimport", {})
     for cls in sorted(set(snap["sheets"]) | set(base["sheets"])):
         s, t = snap["sheets"].get(cls), base["sheets"].get(cls)
+        if cls in again and s is not None:
+            # D-HW42: a class imported anew from rod copies (every frame redrawn, keys added): its expected state is
+            # the `reimport` entry alone (pinned in hero_hw_frames_pin.REIMPORT); the baseline and the batches'
+            # rows of the class are its history
+            t = again[cls]
+            if s["entry"] != t["entry"]:
+                fails.append(f"{cls}@hw: the sheet entry changed since its reimport {t['id']}")
+            if atlas is not None and _h(_canon(atlas["sheets"][f"{cls}@hw"].get("bladeHold"))) != t["hold"]:
+                fails.append(f"{cls}@hw: the hold groups (bladeHold) changed since its reimport {t['id']}")
+            for n in sorted(set(s["frames"]) | set(t["frames"])):
+                if s["frames"].get(n) != t["frames"].get(n):
+                    what = ("removed" if n not in s["frames"] else "added" if n not in t["frames"]
+                            else ", ".join(_parts(s["frames"][n], t["frames"][n])))
+                    fails.append(f"{cls}/{n}: differs from reimport {t['id']}'s approved frame ({what})")
+            continue
         if s is None or t is None:
             fails.append(f"{cls}@hw: sheet {'removed' if s is None else 'added'}")
             continue
@@ -153,9 +170,12 @@ def caveats(man: dict, snap: dict, atlas: dict | None) -> list[str]:
     (an atlas grip field's value)."""
     fails = []
     gone = {c for b in man["batches"] for c in b.get("supersedes", [])}
+    again = set(man.get("reimport", {}))        # D-HW42: a reimported class's earlier caveats went with its old sheet
     for b in man["batches"]:
         for cv in b.get("caveats", []):
             if cv["id"] in gone:
+                continue
+            if any(f.split("/")[0] in again for f in cv.get("same", []) + ([cv["grip"]["frame"]] if "grip" in cv else [])):
                 continue
             if "same" in cv:
                 ds = {snap["sheets"].get(f.split("/")[0], {}).get("frames", {}).get(f.split("/")[1]) for f in cv["same"]}
@@ -196,7 +216,18 @@ def run_check(root: Path = REPO, man: dict | None = None) -> list[str]:
         return scoped_keys(b, redraw, RM.rows_at(man, b, recs))     # R21: the rows as the batch pinned them
     snap = snapshot(root)
     _, atlas = cells(root)
-    return validate(man, keys_of, HD.table, recipe_keys) + check(man, snap, atlas) + PN.check(man) + RM.check(man, recs)
+    # D-HW42: a reimported class's rows in the batches are history: the recipe rows and keys they name are gone, so
+    # the batch validators run on the manifest without them (the pins still cover the manifest as written)
+    again = set(man.get("reimport", {}))
+    def without(b):
+        out = {k: ({c: v for c, v in d.items() if c not in again} if k in CLASS_KEYED and isinstance(d, dict) else d)
+               for k, d in b.items()}
+        return {k: d for k, d in out.items() if not (k in CLASS_KEYED and k != "changed" and d == {} and b[k])}
+    live = man
+    if again:
+        live = {**man, "batches": [w for b, w in zip(man["batches"], map(without, man["batches"]))
+                                   if w["changed"] or not b["changed"]]}
+    return validate(live, keys_of, HD.table, recipe_keys) + check(man, snap, atlas) + PN.check(man) + RM.check(live, recs)
 
 
 def summary(man: dict) -> str:
@@ -226,6 +257,18 @@ def audit(man: dict) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["reimport"]:
+        # reimport CLS --id ID --doc TEXT: (re)write the class's `reimport` entry from the built atlas (D-HW42)
+        cls, opts = argv[1], dict(zip(argv[2::2], argv[3::2]))
+        man, snap = load(), snapshot(REPO)
+        hold = json.loads((REPO / ATLAS).read_text())["sheets"][f"{cls}@hw"].get("bladeHold")
+        man.setdefault("reimport", {})[cls] = {"id": opts["--id"], "doc": opts["--doc"], **snap["sheets"][cls],
+                                               "hold": _h(_canon(hold))}
+        from gen import hero_hw_frames_pin as PN
+        from gen import hero_hw_frames_write as FW
+        MANIFEST.write_text(FW.dumps(man) + "\n")
+        print(f"reimport {cls}: {len(snap['sheets'][cls]['frames'])} frames; pin {PN.reimport_digest(man, cls)}")
+        return 0
     if argv[:1] == ["write"]:
         from gen import hero_hw_frames_write as FW
         return FW.main(argv[1:])

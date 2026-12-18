@@ -45,6 +45,7 @@ PAIR_MAX = 32.0         # native px: a two-hand key's one long gap up to this ho
 FIST_HALF = 2.0         # native px
 FILL_SPAN = 6           # native px: a rod run across the figure at most this wide is filled from its sides
 HUES = ((90.0, 150.0), (150.0, 210.0))   # green, cyan: hero_hw's fringe sweep
+BY_PERP = 4.0           # native px: a rod line this close to the known grip (`known`) passes through that fist
 PIECE_SPREAD = 2.5      # native px off the rod's line: a piece further off is not part of this rod
 OWN_TOUCH = 1.5         # native px: a rod piece this close to the key's own figure is its rod
 OWN_DROP = 8.0          # ... a dropped weapon may lie a little apart
@@ -75,8 +76,10 @@ def _grow(m: np.ndarray, n: int) -> np.ndarray:
 
 
 def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = "key",
-         prior: float | None = None, own: np.ndarray | None = None) -> dict:
-    """`own`: this key's figure mask (rod px left out). A full rod reaches into the next key's box, so with `own` only
+         prior: float | None = None, own: np.ndarray | None = None, known=None) -> dict:
+    """`known` (D-HW42): a point (render px) the fist is known to be by (the sword copy's grip): with more than one
+    gap along the rod the gap nearest it is the fist's (a staff passing behind the body), not the butt's.
+    `own`: this key's figure mask (rod px left out). A full rod reaches into the next key's box, so with `own` only
     the rod pieces that touch this figure (within OWN_TOUCH native px; OWN_DROP for a dropped weapon) are read, and
     only this figure is body."""
     x0, y0, x1, y1 = (int(v) for v in box)
@@ -179,8 +182,35 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
         if tip_pre is None:
             return sorted(gs, key=lambda g: g[1] - g[0])      # unknown tip: the shortest gaps first
         return sorted(gs, key=lambda g: tip_pre * (g[0] + g[1]))   # nearest the butt first
-    fists = [(a + b) / 2 for a, b in butt_first(fist_gaps)[:want]]
-    if len(fist_gaps) > want:
+    tn = None if known is None else float((known[0] - c[0]) * d[0] + (known[1] - c[1]) * d[1])
+    perp = None if known is None else abs(float((known[0] - c[0]) * d[1] - (known[1] - c[1]) * d[0]))
+    if tn is not None and want == 1 and gaps:
+        # D-HW42: the fist is by `known`: the gap it lies in or nearest; a fist-sized gap's middle, else (a fist drawn
+        # against the body joins the body's gap) `known` itself, kept inside that gap
+        far = lambda g: 0.0 if g[0] <= tn <= g[1] else min(abs(g[0] - tn), abs(g[1] - tn))   # noqa: E731
+        a, b = min(gaps, key=far)
+        if far((a, b)) > FIST_MAX * k and perp <= BY_PERP * k and ts[0] <= tn <= ts[-1]:
+            # every gap is far from the known grip and the rod's line runs through it: the rod is drawn over the fist
+            fists = [tn]
+            out["log"].append(f"{name}: no gap by the known grip ({far((a, b)) / k:.1f} px to the nearest); the rod "
+                              f"is drawn over the fist")
+        elif (b - a) <= FIST_MAX * k:
+            fists = [(a + b) / 2]
+        else:
+            h = FIST_HALF * k
+            fists = [float(min(max(tn, a + h), b - h))]
+            out["log"].append(f"{name}: the fist is in the {(b - a) / k:.1f} px gap by the known grip")
+        if len(gaps) > 1:
+            out["log"].append(f"{name}: {len(gaps)} gaps along the rod; the one by the known grip taken")
+    elif tn is not None and want == 1 and perp <= BY_PERP * k and ts[0] - PAIR_MAX * k <= tn <= ts[-1] + PAIR_MAX * k:
+        # no gap, and the rod's line runs through the known grip: the rod is drawn over the fist, or runs on from
+        # it behind the figure; the fist is the known grip on the line
+        fists = [tn]
+        out["log"].append(f"{name}: no gap along the rod; its line passes {perp / k:.1f} px from the known grip, "
+                          f"which is the fist")
+    else:
+        fists = [(a + b) / 2 for a, b in butt_first(fist_gaps)[:want]]
+    if tn is None and len(fist_gaps) > want:
         out["log"].append(f"{name}: {len(fist_gaps)} fist-sized gaps along the rod; "
                           f"{'the nearest the butt' if tip_pre else 'the shortest'} taken")
     if want == 2 and not fists:
@@ -237,6 +267,9 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
         p = c + f * d
         out["grips"].append({"x": float(p[0]), "y": float(p[1]), "angle": round(ang, 2), "hand": "n" if i == 0 else "f"})
     out["ring_body"] = int((ring & body).sum())
+    out["gaps"] = len(gaps)
+    # the near fist's place along the rod, butt 0 .. tip 1 (D-HW42: a staff held mid-shaft)
+    out["frac"] = round(float(min(1.0, max(0.0, (fists[0] - ends[0]) / max(1e-6, ends[1] - ends[0])))), 3)
     return out
 
 

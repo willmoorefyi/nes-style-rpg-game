@@ -7,8 +7,8 @@ import { POSE_FALLBACK, type BattlePose } from '../../../rendering/CharacterAtla
 import type { ProfileFrame } from '../../../types/weapons.js';
 
 /** The ATB keys a redrawn sheet carries (read by the Remix ATB, not by today's engine). */
-export const ATB_FRAMES = ['ready_gauge', 'victory_b', 'defend', 'walk_a', 'walk_b', 'offhand', 'chant_b', 'item',
-  'evade', 'run_a', 'run_b'] as const;
+export const ATB_FRAMES = ['ready_gauge', 'victory_b', 'defend', 'walk_a', 'walk_b', 'walk_c', 'walk_d', 'offhand',
+  'chant_b', 'item', 'evade', 'run_a', 'run_b', 'run_c', 'run_d'] as const;   // walk_c/d, run_c/d: a four-key sheet (D-HW42)
 export type AtbFrame = typeof ATB_FRAMES[number];
 
 /** A profile's bridge frames: `<p>_b1` ready -> k1, `<p>_b2` k2 -> k3, `<p>_b3` k3 -> ready. */

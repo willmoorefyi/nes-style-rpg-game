@@ -1,0 +1,445 @@
+knight:
+  grips:
+    cast:
+      prior: 25
+      z: back
+    cast_gather:
+      z: back
+    chant_b:
+      stow: true
+    evade:
+      angle: 78.75
+      at:
+      - 20.0
+      - 32.0
+      lock: true
+      placed:
+      - 9
+      - 11
+    heavy_follow:
+      angle: 5.0
+      at:
+      - 16.6
+      - 67.8
+      lock: true
+      placed:
+      - 12
+      - 24
+    heavy_strike:
+      angle: 340.0
+      at:
+      - 25.96
+      - 57.42
+      lock: true
+      placed:
+      - 16
+      - 16
+    slash_follow:
+      at:
+      - 45
+      - 57.5
+      placed:
+      - 17
+      - 16
+      prior: 330
+    victory_b:
+      at:
+      - 28.5
+      - 38.5
+      placed:
+      - 20
+      - 6
+      prior: 75
+    walk_a:
+      z: back
+  hand_colours:
+  - - 173
+    - 115
+    - 66
+  - - 148
+    - 90
+    - 57
+  - - 115
+    - 74
+    - 49
+  mirror:
+  - evade
+  palette:
+  - - 41
+    - 49
+    - 90
+  - - 6
+    - 4
+    - 10
+  - - 41
+    - 33
+    - 41
+  - - 239
+    - 206
+    - 148
+  - - 231
+    - 231
+    - 222
+  - - 173
+    - 115
+    - 66
+  - - 115
+    - 74
+    - 49
+  - - 90
+    - 90
+    - 107
+  - - 132
+    - 140
+    - 148
+  - - 82
+    - 49
+    - 49
+  - - 214
+    - 156
+    - 82
+  - - 49
+    - 99
+    - 165
+  - - 189
+    - 189
+    - 189
+  - - 74
+    - 115
+    - 74
+  - - 148
+    - 90
+    - 57
+  - - 74
+    - 115
+    - 74
+  renders:
+  - file: user_art/knight/hw/hw-knight-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST:
+        - 374
+        - 62
+        - 650
+        - 338
+        DEFEND:
+        - 680
+        - 734
+        - 956
+        - 1010
+        DOWN:
+        - 68
+        - 398
+        - 344
+        - 674
+        HURT:
+        - 680
+        - 62
+        - 956
+        - 338
+        KNEEL:
+        - 680
+        - 398
+        - 956
+        - 674
+        READY:
+        - 68
+        - 62
+        - 344
+        - 338
+        READY_GAUGE:
+        - 68
+        - 734
+        - 344
+        - 1010
+        VICTORY:
+        - 374
+        - 398
+        - 650
+        - 674
+        VICTORY_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CAST: front
+        DEFEND: back
+        DOWN: drop
+        HURT: front
+        KNEEL: front
+        READY: front
+        READY_GAUGE: front
+        VICTORY: front
+        VICTORY_B: front
+      keys:
+      - READY
+      - CAST
+      - HURT
+      - DOWN
+      - VICTORY
+      - KNEEL
+      - READY_GAUGE
+      - VICTORY_B
+      - DEFEND
+      scale: 3.45
+    sha256: ae82e7623560bb9c66aef2fe53823e39fc5d1eea5adb0d4fd18ed10791cb4613
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/knight/hw/hw-knight-a2.png
+    job: a2
+    layout:
+      boxes:
+        CHANT_B:
+        - 68
+        - 398
+        - 344
+        - 674
+        EVADE:
+        - 680
+        - 398
+        - 956
+        - 674
+        ITEM:
+        - 374
+        - 398
+        - 650
+        - 674
+        OFFHAND:
+        - 680
+        - 62
+        - 956
+        - 338
+        RUN_A:
+        - 68
+        - 734
+        - 344
+        - 1010
+        RUN_B:
+        - 374
+        - 734
+        - 650
+        - 1010
+        WALK_A:
+        - 68
+        - 62
+        - 344
+        - 338
+        WALK_B:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        CHANT_B: front
+        EVADE: front
+        ITEM: front
+        OFFHAND: back
+        RUN_A: front
+        RUN_B: front
+        WALK_A: front
+        WALK_B: front
+      keys:
+      - WALK_A
+      - WALK_B
+      - OFFHAND
+      - CHANT_B
+      - ITEM
+      - EVADE
+      - RUN_A
+      - RUN_B
+      scale: 3.45
+    sha256: 4eb83a1cbd4d9ac4380405c3aa4e360a3370a973a68928c39d2a094679a53905
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/knight/hw/hw-knight-b1.png
+    job: b1
+    layout:
+      boxes:
+        HEAVY_FOLLOW:
+        - 680
+        - 398
+        - 956
+        - 674
+        HEAVY_RAISE:
+        - 68
+        - 398
+        - 344
+        - 674
+        HEAVY_STRIKE:
+        - 374
+        - 398
+        - 650
+        - 674
+        SLASH_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        SLASH_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+        SLASH_WIND:
+        - 68
+        - 62
+        - 344
+        - 338
+        THRUST_DRAW:
+        - 68
+        - 734
+        - 344
+        - 1010
+        THRUST_LUNGE:
+        - 374
+        - 734
+        - 650
+        - 1010
+        THRUST_RECOVER:
+        - 680
+        - 734
+        - 956
+        - 1010
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_FOLLOW: two_hand
+        HEAVY_RAISE: two_hand
+        HEAVY_STRIKE: two_hand
+        SLASH_FOLLOW: front
+        SLASH_STRIKE: front
+        SLASH_WIND: front
+        THRUST_DRAW: front
+        THRUST_LUNGE: front
+        THRUST_RECOVER: front
+      keys:
+      - SLASH_WIND
+      - SLASH_STRIKE
+      - SLASH_FOLLOW
+      - HEAVY_RAISE
+      - HEAVY_STRIKE
+      - HEAVY_FOLLOW
+      - THRUST_DRAW
+      - THRUST_LUNGE
+      - THRUST_RECOVER
+      scale: 3.45
+    sha256: c3280a7f3e1e8fc9b2ad502f0613e9596ae1139e84f7b83f8e9a2a84538635fa
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/knight/hw/hw-knight-b2.png
+    job: b2
+    layout:
+      boxes:
+        PUNCH_CHAMBER:
+        - 68
+        - 62
+        - 344
+        - 338
+        PUNCH_JAB:
+        - 374
+        - 62
+        - 650
+        - 338
+        PUNCH_RECOVER:
+        - 680
+        - 62
+        - 956
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        PUNCH_CHAMBER: guided
+        PUNCH_JAB: guided
+        PUNCH_RECOVER: guided
+      keys:
+      - PUNCH_CHAMBER
+      - PUNCH_JAB
+      - PUNCH_RECOVER
+      scale: 3.45
+    sha256: 2f4071acc5cb757ada1d8bcc7ec29d86ad24db4d00192d2988391d95726b15e9
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/knight/hw/hw-knight-fix1.png
+    job: fix1
+    layout:
+      boxes:
+        PUNCH_JAB:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        PUNCH_JAB: guided
+      keys:
+      - PUNCH_JAB
+      scale: 3.45
+    sha256: be22d38f020337f0fb295c744ac3228008f5651f27bebfd41350e54052088623
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/knight/hw/hw-knight-fix2.png
+    job: fix2
+    layout:
+      boxes:
+        VICTORY:
+        - 68
+        - 62
+        - 344
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        VICTORY: front
+      keys:
+      - VICTORY
+      scale: 3.45
+    sha256: b8dabfed604c9e1dbfb7800b6657814ba6c398df34b6f035b0ac59d3ab5b4236
+    tool: ChatGPT (user Drive pipeline)
+  - file: user_art/knight/hw/hw-knight-fix3.png
+    job: fix3
+    layout:
+      boxes:
+        HEAVY_FOLLOW:
+        - 680
+        - 62
+        - 956
+        - 338
+        HEAVY_RAISE:
+        - 68
+        - 62
+        - 344
+        - 338
+        HEAVY_STRIKE:
+        - 374
+        - 62
+        - 650
+        - 338
+      canvas:
+      - 1024
+      - 1024
+      foot: 76
+      grips:
+        HEAVY_FOLLOW: two_hand
+        HEAVY_RAISE: two_hand
+        HEAVY_STRIKE: two_hand
+      keys:
+      - HEAVY_RAISE
+      - HEAVY_STRIKE
+      - HEAVY_FOLLOW
+      scale: 3.45
+    sha256: af2423a6848780476d78536878b89994dc2cf34dfa786740d842d66b26652930
+    tool: ChatGPT (user Drive pipeline)
