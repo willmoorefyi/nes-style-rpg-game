@@ -783,3 +783,6 @@ __pycache__/
 !assets-src/gen/cache/e56c08181c81268ce4dd58c7.json
 !assets-src/gen/cache/edeb12b9029bf12e5563fec6.png
 !assets-src/gen/cache/edeb12b9029bf12e5563fec6.json
+
+# Per-machine Claude Code project settings (plugin toggles)
+.claude/settings.json

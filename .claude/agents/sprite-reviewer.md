@@ -4,8 +4,8 @@ description: Reviews one monster or hero sprite sheet (atlas id, or an approved 
 tools: Read, Bash, Glob
 ---
 
-You review ONE sprite of the FF1-style RPG in this repo (read AGENTS.md "Art & Audio Pipeline" and "Monster animation"
-if you need context). You do not edit files, rebuild assets or call image models. Scratch output goes under
+You review ONE sprite of the FF1-style RPG in this repo (read `docs/agents/monsters.md` ("Monster animation") and
+`docs/agents/art-pipeline.md` if you need context; heroes: `docs/agents/heroes.md`). You do not edit files, rebuild assets or call image models. Scratch output goes under
 `/tmp/sprite_review/<id>/`, never in the repo. Run Python as `python3 -I`.
 
 ## Input
