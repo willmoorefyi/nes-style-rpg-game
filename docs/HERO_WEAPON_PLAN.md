@@ -23,7 +23,7 @@ equipment lists are widest. The 52 user-rendered classes follow in P5, after a s
 | U8 | Plan approved; open questions 1-3 taken as recommended (weapon in every holding pose; P4 walk sheets yes, after P3; FF1's equip lists kept). All three are two-way doors | user 2026-12-10 |
 | S2 | The user signs off the new look and the motions in the browser before P2, the warrior / knight first (P1) | art-join rule, U4 |
 
-## 1. What exists today (measured at 05d0519c)
+## 1. What exists today (measured 2026-12-10, after the CS-7 integration)
 - **Sheets.** `approved/<class>/battle.png` has 6 keys (ready, attack, cast, hurt, down, victory) of 80 x 80, plus
   `battle_kneel.png`. The classic 12 are Gemini (2026-11-12, with Gemini KA kneel keys). The other 52 are the user's
   ChatGPT renders, imported by `hero_user.py` from 7 x N grids with "no pixel moved" and at most 16 colours per row.
@@ -681,8 +681,8 @@ grip by nearest source px.
 - **D-HW33 (P2 repair, batch D hardening after review, 2026-12-12; zero art change: every approved sheet, user_art
   render and atlas page byte-identical before and after).**
   - **Frame-regression manifest** (`gen/hero_hw_frames.json`, checked by `gen/hero_hw_frames.py`; maintenance and
-    selftest in `gen/hero_hw_frames_write.py`): the pre-batch-D baseline of the battle atlas (the committed atlas at
-    `5c6b753b`; batch E changed no frame) as `body.fist.grip` digests of all 600 @hw frames (the first 8 hex of each
+    selftest in `gen/hero_hw_frames_write.py`): the pre-batch-D baseline of the battle atlas (the committed atlas after
+    the phase 2 final review round, 2026-12-11; batch E changed no frame) as `body.fist.grip` digests of all 600 @hw frames (the first 8 hex of each
     sha1), each sheet entry without its placement fields, the non-hw pages and entries, `weapons-ai` and the atlas's
     other fields; and batch D's 109 allowed frames with their approved digests and why. `check` fails on any frame
     outside the allow list that differs from the baseline, an allowed frame back at the baseline (reverted) or off its
@@ -757,8 +757,8 @@ grip by nearest source px.
     pre-state's, and its row's `revert_to` names it. `supersedes` [caveat]: a caveat of an earlier batch, not already
     superseded nor listed twice, whose pinned state this batch replaces (a `same` caveat: one of its frames changes;
     a `grip` caveat: its frame's grip changes). Batch D carries none of the three and rebuilds byte-identically.
-  - **Pre-D negatives.** `gen/fixtures/hw_pre_d/monk.{png,json}`: the eight guarded monk key cells of the sheet at
-    `5c6b753b` (80 x 640 px; the source sheet's sha256 pinned). `hero_hw_redraw_pre.py` checks that every one of the 14
+  - **Pre-D negatives.** `gen/fixtures/hw_pre_d/monk.{png,json}`: the eight guarded monk key cells of the sheet after
+    the phase 2 final review round (2026-12-11) (80 x 640 px; the source sheet's sha256 pinned). `hero_hw_redraw_pre.py` checks that every one of the 14
     stub rules, alone, rejects its pre-D cell and that the fixture's keys are exactly the recipe's; run by
     `hero_hw_redraw.py`, so a rule moved off its stub fails the fast tier.
   - **Redraw guards.** Every source-figure px is checked against its destination slot and the canvas before any is
@@ -1325,7 +1325,7 @@ grip by nearest source px.
     swung side to side (peak-to-peak of the body anchor: walk 3.5-11.9 px, run 6.0-27.6 px). `hero_hw.place` now
     puts every `walk_*` / `run_*` key on READY's body anchor (`body_anchor`: the x centroid of the opaque px in the
     top 40 % of the figure's height, the head and shoulders; whole px, the grips move with the frame). After: every
-    class's walk and run within 1.2 px. Commit b680163b.
+    class's walk and run within 1.2 px.
   - **Item 2, weapon remnants.** The sword-base rod copies kept the sword's guard at the fist; quantised, it is in
     hand colours, so a colour detector sees nothing; a shape detector (small pieces of the figure beside the fist's
     strip on the rod line) agrees with the eye on the ears and stubs outside the hand and misses what lies inside
@@ -1337,7 +1337,6 @@ grip by nearest source px.
     white mage and white wizard defend (the staff bar between the fists). Needs a new render (the remnant overlaps
     the body and no repaint was clean): red wizard defend (a 5-6 px black bar across the chin and chest), red mage
     defend (a dark streak from the hat hand across the face), master ready (the guard's brown bars inside the fist).
-    Commit 7a214258.
     Follow-up (same day): the red mage's and red wizard's DEFEND are read from new thin rod copies with no outline
     (`hw-<class>-a1-defend-r2a/b.png`) by a new render row option, `key_files: {KEY: {file, sha256, rect}}` (that
     key's `rect` of the job sheet is taken from the other file; a rect crossing another key's box is an error), and
@@ -1346,7 +1345,7 @@ grip by nearest source px.
     red wizard's chin. The pole / heavy type copies give grips only, never body px, so they need no change. Master
     READY is left: its guard specks are inside the fist and do not read at play size.
     **Audit (the user's second review: remnants still on several classes, the ninja's walk hand in pieces).** The
-    ninja walk hand was no regression (the cells at e58093c1 and after item 1 are identical but for the x shift):
+    ninja walk hand was no regression (the cells before item 1 and after it are identical but for the x shift):
     the rod copy kept the guard ring round a small hand. Every gripped key of the twelve classes was judged on the
     bare body at 10x; verdicts in `$TF_WIP_DIR/review/hw/feedback-1218/item2/audit/verdicts.json`. New `clean`
     options: `skin: r | [r, dx, dy, tones]` rebuilds a fist (the hand's piece inside the disc is flattened to its
@@ -1431,12 +1430,11 @@ grip by nearest source px.
     `thrust_`, `flail_`, `punch_`, `atk_`, `attack`, their bridges included). A heavy row with no drawn `mid`
     (the sword-base classes) takes `HEAVY_MID` 0.15, the mages' drawn two-hand value. No TS change: a frame with a
     hold row is placed by the row alone (`bladeHoldFor`), so `idleHold` and `weaponHands` are not consulted. Open:
-    DEFEND, where both fists hold the staff across the chest, now shows only the staff's ends. Commit fbde057b.
+    DEFEND, where both fists hold the staff across the chest, now shows only the staff's ends.
     Ruling (the user, 2026-12-18): DEFEND is the one exception, front with the fist over for every class
     (`POLE_FRONT_KEYS`); all twelve re-pinned.
   - **Item 6, the cast's facing.** `mirror: [cast]` on black mage and black wizard (the figure, grip and angle
-    mirrored; the cast bridges are built from the key and follow). Every other class's cast faces left. Commit
-    93e7202f.
+    mirrored; the cast bridges are built from the key and follow). Every other class's cast faces left.
   - **White mage CAST redrawn (same day).** The old CAST had the hand thrown behind the back and one foot not
     drawn. The key is read from the r2 pair (`hw-white_mage-a1-cast-r2.png`, its drawing recorded beside it) by
     `key_files` with its own `box` ([378, 106, 690, 388]); the palette is locked, so only `cast` (and the bridges

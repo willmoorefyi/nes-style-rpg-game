@@ -60,6 +60,7 @@ Standing rules that apply everywhere (the detail is in the guides):
 - Art and audio in `assets/sprites/`, `assets/audio/` are built from `assets-src/`; never hand-edit them. Approved sheets are never edited; archive (retire) a sprite before regenerating it.
 - World-map places are named spots, never raw cells. Balance guardrails are re-baselined and logged, never block a build; real defects are fixed.
 - Run Python tools as `python3 -I`. Browser previews: `?mute=1&scenario=<id>` (always `mute=1`).
+- No git commit hashes in code, tests, data or documents: name the pass, the decision number or the date instead (history gets rewritten; a hash then points nowhere).
 
 ---
 
