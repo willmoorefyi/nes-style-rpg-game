@@ -254,6 +254,8 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     nat_h: dict[str, float] = {}
     kk: dict[tuple[str, str], float] = {}   # D-HW42: a key's own render px per native px, where its job gives one
     gpx = None
+    bare_src: dict[str, tuple] = {}
+    bare_rep: dict[str, dict] = {}
     for job in jobs:
         r = by_job[job]
         lay = r["layout"]
@@ -277,6 +279,10 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
             log.append(f"{cls}/{job}: rod copy; {int(filled.sum())} render px of rod over the figure filled")
         boxes = C.scaled_boxes(lay, (rgb.shape[1], rgb.shape[0]))
         masks, rep = C.assign(fgc, boxes, list(lay["keys"]))
+        if r.get("bare"):   # D-HW44: these keys' bodies come from the sheet's bare copy (gen/hero_hw_bare.py)
+            from gen import hero_hw_bare as HB
+            rows = r["bare"] if isinstance(r["bare"], list) else [r["bare"]]     # one copy, or one per group of keys
+            bare_src[job] = [(o, *HB.load(HERE, r, o, lay, (rgb.shape[1], rgb.shape[0]), rec)) for o in rows]
         if job == "a1":
             k, why = P.scale(C.height(masks["READY"]), float(lay["scale"]) * rs, h_old)
             gpx = k / rs
@@ -407,6 +413,18 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                     grips[name]["second"] = gs[1]["at"]
                 if kind == "guided":
                     grips[name]["guided"] = True
+    bare_rows = [(job, *row) for job, rows in bare_src.items() for row in rows]
+    ready_rod = figs["ready"] if any("READY" in mb for _j, _o, _rgb, mb in bare_rows) else None
+    for job, o_b, rgb_b, masks_b in bare_rows:
+        # D-HW44: the body from the bare copy at the job's own scale, the rod copy's grip moved onto it
+        from gen import hero_hw_bare as HB
+        for x, m in masks_b.items():
+            if last[x] == job and x.lower() in figs:
+                # `bare.key_scale`: a bare figure drawn a little taller than the rod copy's (a fist raised higher) is sized down
+                kb = kk.get((job, x), k_raw[job]) * float((o_b.get("key_scale") or {}).get(x, 1.0))
+                fb = _main_piece(C.native(rgb_b, m, kb, pal))
+                bare_rep[x.lower()] = HB.swap(cls, x.lower(), figs, fb, grips, rec["hand_colours"], log)
+                heights[x.lower()] = P.opaque_height(fb)
     for n in rec.get("mirror") or []:
         # D-HW19: a key drawn facing the wrong way is mirrored (the facing_fix `mirror: figure` precedent), its grip too
         figs[n] = figs[n][:, ::-1].copy()
@@ -420,7 +438,7 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                 g["second"] = [round(w - g["second"][0], 2), g["second"][1]]
         log.append(f"{cls}/{n}: mirrored (recipe `mirror`, D-HW19)")
     names = [n for n in ORDER if n in figs]
-    placed, info = place(figs, names, errors, cls)
+    placed, info = place(figs, names, errors, cls, ready_rod)
     frames = dict(zip(names, placed))
     for n, (tx, ty) in zip(names, info["offsets"]):
         g = grips.get(n)
@@ -496,6 +514,8 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     errors += bad
     if rec.get("scheme") == "rod":
         info["rod_scheme"] = {"base": rec.get("base", "sword")}
+    if bare_rep:
+        info["bare"] = bare_rep
     info.update({"hand_colours": hand_cols, "class": cls, "k": k_used, "old_ready_height": h_old, "native_heights": heights, "grips": grips,
                  "kinds": kinds, "fills": fills, "palette": [[int(v) for v in c] for c in pal], "log": log,
                  "errors": errors, "poses": names})
@@ -625,10 +645,10 @@ def body_anchor(f: np.ndarray) -> float:
     return float(np.nonzero(top)[1].mean())
 
 
-def place(figs: dict, names: list[str], errors: list[str], cls: str) -> tuple[list[np.ndarray], dict]:
+def place(figs: dict, names: list[str], errors: list[str], cls: str, ref: np.ndarray | None = None) -> tuple[list[np.ndarray], dict]:
     """Every key in the 80 x 80 cell: the ready centred, each key's foot anchor on the ready's, its lowest row on FOOT;
     a key overhanging a side slides in by at most SLIDE_MAX (logged); one that still does not fit is an error."""
-    r = figs["ready"]
+    r = figs["ready"] if ref is None else ref    # D-HW44: the rod copy's READY still anchors the sheet when READY's body is a bare copy's
     x0, _, x1, _ = P._box(r)
     ax = P.foot_anchor(r) + (CELL[0] // 2 - (x0 + x1 + 1) // 2)
     out, offs, slid = [], [], {}
@@ -639,7 +659,7 @@ def place(figs: dict, names: list[str], errors: list[str], cls: str) -> tuple[li
         f = figs[n]
         bx0, by0, bx1, by1 = P._box(f)
         tx, ty = int(round(ax - P.foot_anchor(f))), FOOT - by1
-        if n.startswith(CYCLE_KEYS):
+        if n.startswith(CYCLE_KEYS) or (n == "ready" and ref is not None):   # a bare READY sits body on body with the rod copy's
             tx = int(round(body_x - body_anchor(f)))
         over = max(0, 1 - (bx0 + tx)) - max(0, bx1 + tx - (CELL[0] - 2))
         if over and abs(over) <= SLIDE_MAX:
@@ -693,6 +713,8 @@ def meta(info: dict) -> dict:
             **({"bridgeGrips": info["bridge_grips"]} if info.get("bridge_grips") else {}),
             # HW-S WP8a: the keys a native patch changed (hero_hw_patch.yaml); written only for a patched class
             **({"patches": info["patches"]} if info.get("patches") else {}),
+            # D-HW44: the keys whose body is the bare copy's, each with its check row (gen/hero_hw_bare.py)
+            **({"bare": info["bare"]} if info.get("bare") else {}),
             # D-HW42b: a class imported from rod copies whose type copies are not all drawn yet (recipe `scheme: rod`,
             # `base`: the weapon type its sheets carry); written only for such a class
             **({"rod_scheme": info["rod_scheme"]} if info.get("rod_scheme") else {})}

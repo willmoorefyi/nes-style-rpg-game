@@ -1373,6 +1373,59 @@ grip by nearest source px.
     2026-12-18 (ninja, monk, master, red mage, red wizard, white mage): no error; warnings only on frames not
     touched (red mage attack_raise, white mage atk_wind2 / attack_raise, check `side`). Still open: red wizard
     DEFEND unarmed (needs a bare no-rod render) and SLASH_FOLLOW (the dark area beside the fist).
+    **Third review (2026-12-18): the audit's eye was wrong.** The user still saw a guard above and a pommel below
+    the ninja's and the red mage's bare hand, and a black blob over the thief's face on DEFEND. At 10x the pieces
+    are there: the audit judged "a closed, outlined fist" in a fist-sized crop and read the lobes as knuckles, and a
+    `skin` row repaints only the inside of the fist, never its outline. Two changes:
+    (1) **Item 4:** READY_GAUGE joins DEFEND as a pole-group carry frame drawn in FRONT of the body, the fist over
+    (`POLE_FRONT_KEYS`, `hero_hw_types.py`); all twelve re-pinned.
+    (2) **Bare copies** (`gen/hero_hw_bare.py`, recipe render row `bare: {file, sha256, keys, key_scale?}`): the
+    drawing with every weapon removed, the hands closed fists in place and what the weapon hid drawn in. A named
+    key's BODY is cut from the bare copy at the job's own scale; its GRIP is still the rod copy's, moved by the
+    shift that lays the rod figure on the bare one. The class's `palette` and `hand_colours` are locked, the rod
+    copy's READY still anchors the sheet (`place(ref=)`; a bare READY sits body on body with it), so only the named
+    keys change (checked by pixel diff per class). Each key's check row is in the sheet's `bare` table: `shift`,
+    `drift` of the fist region, `gap` from the grip to the hand; `flag` past 2 px. A key from a bare copy has no
+    `clean` row. First batch: thief DEFEND; ninja READY, CAST, VICTORY (sized down 3 %), READY_GAUGE, DEFEND,
+    OFFHAND, CHANT_B, EVADE; red mage READY, HURT, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND, OFFHAND,
+    CHANT_B, EVADE; red wizard DEFEND, KNEEL, VICTORY_B, READY_GAUGE; monk READY, DEFEND, VICTORY_B, VICTORY.
+    Not taken: ITEM on ninja and red mage s2 (the bare copy removed the potion), CAST on red mage and monk s1 (the
+    casting hand closed into a fist). Flags looked at and accepted: ninja chant_b, red mage hurt, kneel (the fist
+    redrawn 2 px off; the hand fit moved the grip onto it). Old cells: `approved/_retired/<class>_hw_bare_v1/`.
+    Second batch: ninja SLASH, THRUST, FLAIL and HEAVY (all twelve keys); red mage WALK and RUN (eight keys);
+    master READY, CAST, HURT, READY_GAUGE, DEFEND; white mage and white wizard READY, VICTORY, KNEEL, READY_GAUGE,
+    VICTORY_B, DEFEND. Not taken: white mage CAST (the casting hand closed into a fist). Flags looked at with a
+    weapon in the hand and accepted: ninja thrust_lunge (gap 5.3: the arm drawn 3 px longer, the knife sits at the
+    wrist end of the fist), heavy_raise (2.0), red mage run_d (gap 7.8: the weapon hand is behind the body, as it
+    was; the rapier leaves the hip), master ready (drift 2.8). Old cells: `_retired/{ninja,red_mage}_hw_bare_v2/`,
+    `{master,white_mage,white_wizard}_hw_bare_v1/`.
+    Third batch (every remaining copy, and the five re-rendered with "a hand that held no weapon stays as it
+    is"): black mage s1 (all but CAST and DOWN); black wizard s1 (all but DOWN) and SLASH; master SLASH; monk s1
+    from the second copy (all but DOWN; CAST and HURT keep their open hands), s2 OFFHAND, CHANT_B, EVADE, SLASH;
+    ninja s2 from the second copy (ITEM too: the bottle is kept); red mage s1 and s2 from the second copies (CAST
+    and ITEM too), THRUST; red wizard WALK, SLASH, HEAVY, s2 OFFHAND, CHANT_B, EVADE; white mage HURT from the
+    second copy (its other keys stay on the first, whose fists are cleaner; CAST is never from a bare copy: it was
+    made from the old s1). A render row may now hold a list of `bare` rows (one copy per group of keys). The black
+    mages' copies came back at 0.63 of the drawing's size with its shape: sized to the rod copy's canvas by
+    nearest neighbour, aligned per key like the rest (black wizard CAST lay 5 px off, the rest within 2).
+    Not taken: ITEM on monk and red wizard s2 (the bottle removed; both keep the `skin` row), black mage CAST (the
+    casting hand closed). Flags accepted with a weapon in the hand: black mage and black wizard KNEEL (gap 7.8 /
+    6.7: the staff's point was above the fist before as well; it reads as the staff planted in front), ninja evade,
+    red mage thrust_recover (drift over 3 px, the weapon in the fist). Old cells and the superseded first copies:
+    `_retired/<class>_hw_bare_v1..v3/`.
+    Fourth batch (2026-12-18, the hollow fists of the four mages; 14 more copies): WALK and RUN on white mage,
+    white wizard, black mage, black wizard; OFFHAND, CHANT_B, EVADE on white wizard, black mage, black wizard; ITEM
+    on the two black mages (the bottle kept); THRUST on the two black mages. A bare copy of a sheet with `ignore`
+    rects reads them as background, like the rod copy. The black mages' copies (0.61 to 0.63 of the canvas; black
+    mage RUN 1.22 of its 1024 px rod copy) are sized by nearest; every key lay within 2 px but black wizard EVADE
+    (8 px, placed right). Black mage WALK from `hwc/walk.jpeg` is the same figure set as the rod copy (shift 0 on
+    all four). Not taken: white mage s2 (OFFHAND, CHANT_B, EVADE still have the dark slot in the copy; ITEM's
+    bottle came back empty), white wizard ITEM (bottle greyed, fist no better). Left as drawn: a few dark pixels in
+    the fist on black wizard walk_a / walk_c and the black mage's run keys (a notch, no longer a slot); black
+    wizard EVADE's far hand is now a fist. Old cells: `_retired/<class>_hw_bare_v2..v3/`.
+    White mage s2, second copy (2026-12-18): OFFHAND, CHANT_B, EVADE now from it (solid fists, open hands
+    kept). ITEM not taken: the copy's bottle is blue, which the locked palette turns grey; the red one stays.
+    Old cells: `_retired/white_mage_hw_bare_v4/`.
   - **Item 3, the staff's depth.** `hero_hw_types.sheet_types`: the pole group's row is `z: back` with no `over`
     on every carry frame and `z: front` (fist over where the hand shows) on every attack frame (`slash_`, `heavy_`,
     `thrust_`, `flail_`, `punch_`, `atk_`, `attack`, their bridges included). A heavy row with no drawn `mid`
