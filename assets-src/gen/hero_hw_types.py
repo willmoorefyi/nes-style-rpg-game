@@ -305,6 +305,7 @@ def groups_for(names: list[str], base: str = "sword") -> tuple:
 
 
 POLE_FRONT = ("slash_", "heavy_", "thrust_", "flail_", "punch_", "atk_", "attack")   # D-HW44: the attack frames
+POLE_FRONT_KEYS = ("defend",)
 HEAVY_MID = 0.15
 
 
@@ -340,7 +341,8 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
             if name == "pole":
                 # D-HW44 (item 3): a staff is carried behind the body and swung in front of it: every attack frame's
                 # row is `front` (the fist over the staff where the hand shows), every other frame's is `back`
-                row["z"] = "front" if n.startswith(POLE_FRONT) else "back"
+                # (the user's ruling, 2026-12-18: DEFEND is the one carry frame in front, both fists on the staff)
+                row["z"] = "front" if n.startswith(POLE_FRONT) or n in POLE_FRONT_KEYS else "back"
                 if row["z"] == "front" and not over and n not in masks:
                     m = _over(frames[n], g, hand_cols)
                     if m.any():

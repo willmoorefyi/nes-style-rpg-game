@@ -101,6 +101,22 @@ def source(r: dict) -> np.ndarray:
     if hashlib.sha256(data).hexdigest() != r["sha256"]:
         raise SystemExit(f"{r['file']}: sha256 does not match the recipe")
     rgb = C.render_rgb(Image.open(HERE / r["file"]))
+    for key, o in (r.get("key_files") or {}).items():
+        # D-HW44: one key's rod copy comes from another render of the same sheet (same canvas): its `rect` (render px,
+        # clear of every other key's box) is taken from that file, pinned by sha256; every other key keeps this render
+        data = (HERE / o["file"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != o["sha256"]:
+            raise SystemExit(f"{o['file']}: sha256 does not match the recipe")
+        alt = C.render_rgb(Image.open(HERE / o["file"]))
+        x0, y0, x1, y1 = o["rect"]
+        boxes = C.scaled_boxes(r["layout"], (rgb.shape[1], rgb.shape[0]))
+        for other, bx in boxes.items():
+            if other != key and not (bx[2] <= x0 or bx[0] >= x1 or bx[3] <= y0 or bx[1] >= y1):
+                raise SystemExit(f"{o['file']}: the `key_files` rect of {key} crosses {other}'s box")
+        if alt.shape != rgb.shape:
+            raise SystemExit(f"{o['file']}: not the size of {r['file']}")
+        rgb = rgb.copy()
+        rgb[y0:y1, x0:x1] = alt[y0:y1, x0:x1]
     for x0, y0, x1, y1, col in r.get("recolour") or []:
         # D-HW42b: a thing drawn in the rod's own green or cyan that is no rod (a green potion): its rod-coloured px
         # inside the rect (render px) take the row's colour before anything is read
@@ -218,6 +234,12 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     for job in jobs:
         r = by_job[job]
         lay = r["layout"]
+        for key, o in (r.get("key_files") or {}).items():
+            if o.get("box"):     # D-HW44: a key redrawn in another file sits in its own box (guide px)
+                lay = {**lay, "boxes": {**lay["boxes"], key: o["box"]}}
+                log.append(f"{cls}/{key.lower()}: read from {Path(o['file']).name} in the box {o['box']} (recipe `key_files`)")
+            else:
+                log.append(f"{cls}/{key.lower()}: read from {Path(o['file']).name} (recipe `key_files`)")
         raw = source(r)
         scheme = r.get("marker", "halves")
         fg = C.figure_mask(raw)

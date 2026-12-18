@@ -2651,12 +2651,34 @@ ninja:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
 red_mage:
+  palette:   # D-HW44: locked (the approved sheet's), so a key re-read from another rod copy leaves every other key as it is
+  - [148, 90, 49]
+  - [6, 4, 10]
+  - [173, 41, 66]
+  - [239, 181, 132]
+  - [148, 123, 90]
+  - [214, 57, 57]
+  - [189, 115, 66]
+  - [49, 24, 24]
+  - [222, 148, 140]
+  - [107, 66, 41]
+  - [231, 222, 214]
+  - [82, 41, 33]
+  - [214, 148, 132]
+  - [181, 173, 173]
+  - [140, 33, 49]
+  - [123, 123, 115]
   renders:
   - drawing:
       file: user_art/red_mage/hw/hw-red_mage-a1-drawing.png
       sha256: 021fc4d89f1905146dd2d5024c90f7f78626c3e70a1ec2ffd9e8905eaf046221
     file: user_art/red_mage/hw/hw-red_mage-a1.png
     job: a1
+    key_files:
+      DEFEND:
+        file: user_art/red_mage/hw/hw-red_mage-a1-defend-r2a.png
+        rect: [690, 950, 1132, 1390]
+        sha256: 33dc72e16cbcbd91a566ed3b413e0b18c41a35bf22fb43c98253c77374052820
     layout:
       boxes:
         CAST:
@@ -3099,12 +3121,34 @@ red_mage:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
 red_wizard:
+  palette:   # D-HW44: locked (the approved sheet's), so a key re-read from another rod copy leaves every other key as it is
+  - [173, 148, 115]
+  - [148, 24, 57]
+  - [6, 4, 10]
+  - [82, 24, 33]
+  - [123, 74, 41]
+  - [115, 107, 99]
+  - [24, 8, 16]
+  - [115, 16, 49]
+  - [189, 33, 66]
+  - [231, 206, 165]
+  - [231, 165, 66]
+  - [49, 16, 24]
+  - [247, 231, 198]
+  - [173, 107, 57]
+  - [206, 140, 123]
+  - [247, 198, 123]
   renders:
   - drawing:
       file: user_art/red_wizard/hw/hw-red_wizard-a1-drawing.png
       sha256: 6616a5c49b0e26af8896c54c502c3b7b7a72b3ce6fffa646ffb7da5cc1242b46
     file: user_art/red_wizard/hw/hw-red_wizard-a1.png
     job: a1
+    key_files:
+      DEFEND:
+        file: user_art/red_wizard/hw/hw-red_wizard-a1-defend-r2b.png
+        rect: [690, 950, 1132, 1390]
+        sha256: ecb09d5fca8f47a1ca85abc3adc438feaec5c5fb55987f5ceae9ef2ac521b325
     layout:
       boxes:
         CAST:
@@ -4406,6 +4450,23 @@ warrior:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
 white_mage:
+  palette:   # D-HW44: locked (the approved sheet's), so a key re-read from another rod copy leaves every other key as it is
+  - [181, 173, 165]
+  - [123, 74, 49]
+  - [107, 99, 99]
+  - [206, 198, 189]
+  - [247, 247, 239]
+  - [82, 49, 41]
+  - [148, 140, 132]
+  - [198, 115, 90]
+  - [231, 222, 206]
+  - [181, 115, 74]
+  - [239, 181, 123]
+  - [6, 4, 10]
+  - [156, 74, 74]
+  - [41, 16, 24]
+  - [198, 49, 57]
+  - [189, 132, 115]
   clean:
     defend: {fill: [4, 14, 2.5]}
   base: pole
@@ -4422,6 +4483,15 @@ white_mage:
       sha256: 1c05e9496999658ae3351725f81bca9035477f24d244adb98c90e0494f1f6ba4
     file: user_art/white_mage/hw/hw-white_mage-a1.png
     job: a1
+    key_files:
+      CAST:
+        box: [378, 106, 690, 388]
+        drawing:
+          file: user_art/white_mage/hw/hw-white_mage-a1-cast-r2-drawing.png
+          sha256: ba9310363894086c2239a0951ce1d26a7f50619843e0a513720a459d6530c54e
+        file: user_art/white_mage/hw/hw-white_mage-a1-cast-r2.png
+        rect: [340, 90, 720, 400]
+        sha256: 04bf3e9843617fb4c7d16b849742ae0b680fbbcdecd6fad9e6c69ef4d8fcbe15
     layout:
       boxes:
         CAST:

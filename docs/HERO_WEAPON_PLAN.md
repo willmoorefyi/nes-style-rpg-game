@@ -1338,15 +1338,29 @@ grip by nearest source px.
     the body and no repaint was clean): red wizard defend (a 5-6 px black bar across the chin and chest), red mage
     defend (a dark streak from the hat hand across the face), master ready (the guard's brown bars inside the fist).
     Commit 7a214258.
+    Follow-up (same day): the red mage's and red wizard's DEFEND are read from new thin rod copies with no outline
+    (`hw-<class>-a1-defend-r2a/b.png`) by a new render row option, `key_files: {KEY: {file, sha256, rect}}` (that
+    key's `rect` of the job sheet is taken from the other file; a rect crossing another key's box is an error), and
+    both classes' palettes are locked in the recipe (`palette:`) so every other key stays byte for byte. The rod
+    erase then fills the corridor on its own (no `clean` row): no dark bar; a faint darker band is left across the
+    red wizard's chin. The pole / heavy type copies give grips only, never body px, so they need no change. Master
+    READY is left: its guard specks are inside the fist and do not read at play size.
   - **Item 3, the staff's depth.** `hero_hw_types.sheet_types`: the pole group's row is `z: back` with no `over`
     on every carry frame and `z: front` (fist over where the hand shows) on every attack frame (`slash_`, `heavy_`,
     `thrust_`, `flail_`, `punch_`, `atk_`, `attack`, their bridges included). A heavy row with no drawn `mid`
     (the sword-base classes) takes `HEAVY_MID` 0.15, the mages' drawn two-hand value. No TS change: a frame with a
     hold row is placed by the row alone (`bladeHoldFor`), so `idleHold` and `weaponHands` are not consulted. Open:
     DEFEND, where both fists hold the staff across the chest, now shows only the staff's ends. Commit fbde057b.
+    Ruling (the user, 2026-12-18): DEFEND is the one exception, front with the fist over for every class
+    (`POLE_FRONT_KEYS`); all twelve re-pinned.
   - **Item 6, the cast's facing.** `mirror: [cast]` on black mage and black wizard (the figure, grip and angle
     mirrored; the cast bridges are built from the key and follow). Every other class's cast faces left. Commit
     93e7202f.
+  - **White mage CAST redrawn (same day).** The old CAST had the hand thrown behind the back and one foot not
+    drawn. The key is read from the r2 pair (`hw-white_mage-a1-cast-r2.png`, its drawing recorded beside it) by
+    `key_files` with its own `box` ([378, 106, 690, 388]); the palette is locked, so only `cast` (and the bridges
+    built from it) changed. The old cell and grip are retired to `approved/_retired/white_mage_hw_cast_v1/`. The
+    white mage has no type copies, so no heavy-type s1 copy is read for CAST. No other class's cast has the defect.
 
 
 - **D-HW43 (2026-12-18): ordered attack lists per weapon family.** The user: "each weapon class has an ordered list

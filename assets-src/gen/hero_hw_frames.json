@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "black_mage": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "03ba858e8949eb9976b9db160cb73c0ac151b45c",
    "frames": {
     "atk_follow": "a17d68fa.ba7def11.7e4d8fc0",
@@ -2447,11 +2447,11 @@
     "walk_c": "896558d7.2e28d438.1ba40314",
     "walk_d": "7a42b069.75570805.56a07ea3"
    },
-   "hold": "92e853d92190b794f4b652a3c4874b4d0fc1b40a",
-   "id": "hw44d-black_mage"
+   "hold": "3f2f307b2a1debc4a0a0bb384a3f09b5bf5248c3",
+   "id": "hw44f-black_mage"
   },
   "black_wizard": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "03ba858e8949eb9976b9db160cb73c0ac151b45c",
    "frames": {
     "atk_follow": "d5a94ea4.60746fca.f825fe8f",
@@ -2506,11 +2506,11 @@
     "walk_c": "b94ebf7b.d628b6f9.9d547f1e",
     "walk_d": "88b8714c.16142890.8c65a15d"
    },
-   "hold": "4fa36d74d23d624d017c21fd9c57385fd46bdb23",
-   "id": "hw44d-black_wizard"
+   "hold": "ade01b6e33726dcd3db530d374fa9c7f2605f3e6",
+   "id": "hw44f-black_wizard"
   },
   "knight": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "d53433ebaa652283dbeff0472d5aaf2972f0ee3f",
    "frames": {
     "atk_follow": "63589ada.85d82813.cba6a7f3",
@@ -2571,11 +2571,11 @@
     "walk_c": "c737e8a9.4d5e365f.7e1338cb",
     "walk_d": "22ac5217.3c8cb129.7549a6bc"
    },
-   "hold": "fdd8a65a29e9df54b64118c20513611fee0c0a26",
-   "id": "hw44d-knight"
+   "hold": "b7978f9a9ef771eddd08831a1e11d3c2a8897d62",
+   "id": "hw44f-knight"
   },
   "master": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "225170ce99d872848c0d4c348d78ea9bccb25401",
    "frames": {
     "atk_follow": "8a4d357a.1f3fa278.c4f053cb",
@@ -2630,11 +2630,11 @@
     "walk_c": "8c30c79c.40e77f56.6f73cecd",
     "walk_d": "e32ac4b7.92ffa536.3a66c8fe"
    },
-   "hold": "19d558d9811de1b818df4b16f78489410ccd80a4",
-   "id": "hw44d-master"
+   "hold": "13ec9340d239690b0077ab491485ae3c13067c25",
+   "id": "hw44f-master"
   },
   "monk": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "225170ce99d872848c0d4c348d78ea9bccb25401",
    "frames": {
     "atk_follow": "b3935d3d.7140e120.b6c6e83e",
@@ -2689,11 +2689,11 @@
     "walk_c": "c37b02a5.2819adc8.2578cad8",
     "walk_d": "9f8823d9.26af3564.5a9ffc25"
    },
-   "hold": "aba54ca26e6b4f72d63535efbe6fb2432d2f642d",
-   "id": "hw44d-monk"
+   "hold": "f9b58ecf87acfa95e071c2e6a187913d6152747f",
+   "id": "hw44f-monk"
   },
   "ninja": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "206731aea59d3e74538ca1bf3b4ce86b7da9597c",
    "frames": {
     "atk_follow": "eddf450a.26bdcd33.3a7af03d",
@@ -2760,11 +2760,11 @@
     "walk_c": "2562101f.e01d111b.eaf0797c",
     "walk_d": "e7e12e70.476ec3a2.95032c85"
    },
-   "hold": "8e1b92a15f62a38a6e61e25b9c77f23481a19c86",
-   "id": "hw44d-ninja"
+   "hold": "4489e747b73eec79c6aaf044cc6e7ab0fb50ab00",
+   "id": "hw44f-ninja"
   },
   "red_mage": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "d53433ebaa652283dbeff0472d5aaf2972f0ee3f",
    "frames": {
     "atk_follow": "8b88d4ce.cd318a58.96af9a63",
@@ -2777,7 +2777,7 @@
     "cast_release": "788249c5.fd1e55af.172dad0d",
     "cast_rise": "788249c5.fd1e55af.172dad0d",
     "chant_b": "0ddc7027.5512ca38.8dd9f74a",
-    "defend": "d11e82f4.a47c9347.6ed8f474",
+    "defend": "c8c50263.009a3fa0.08fe6784",
     "down": "b70b54c7.711da1fc.2c5c1988",
     "evade": "fae66c27.ded33609.2b7d8c0d",
     "heavy_b1": "78590a97.868d9dc5.16fed393",
@@ -2825,11 +2825,11 @@
     "walk_c": "fe2366a3.046dec2e.edb24c3a",
     "walk_d": "8981899b.e0185585.552e1177"
    },
-   "hold": "0702115104ec4e248fb5536850f0e5a4a41520d1",
-   "id": "hw44d-red_mage"
+   "hold": "5b02e01174fea0db297f1daf84bf663a1b8a68be",
+   "id": "hw44f-red_mage"
   },
   "red_wizard": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "d53433ebaa652283dbeff0472d5aaf2972f0ee3f",
    "frames": {
     "atk_follow": "ba924db4.5c9f90d2.f5aefe96",
@@ -2842,7 +2842,7 @@
     "cast_release": "6b31149b.f7958cd7.d6cd32e2",
     "cast_rise": "6b31149b.f7958cd7.d6cd32e2",
     "chant_b": "62ae0f86.6dc203d5.e85c5f95",
-    "defend": "98aec41d.71b98340.3cd71509",
+    "defend": "ec2a9799.21dbccb3.ce73ea33",
     "down": "b8f96f2b.711da1fc.f5aa16bd",
     "evade": "2ec65ad3.46be966b.31cd340f",
     "heavy_b1": "15e0c084.d299295f.cb3830a5",
@@ -2890,11 +2890,11 @@
     "walk_c": "549702ab.5e8ed5ff.f358ccad",
     "walk_d": "d73f73e6.767cb3f6.e0286471"
    },
-   "hold": "6239225eec17c131bfef61d8e28d6852a8811d27",
-   "id": "hw44d-red_wizard"
+   "hold": "63eaa6238719d692e02445d51621223c4084d5fd",
+   "id": "hw44f-red_wizard"
   },
   "thief": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "03ba858e8949eb9976b9db160cb73c0ac151b45c",
    "frames": {
     "atk_follow": "9a9896f0.c088a258.4ac16988",
@@ -2949,11 +2949,11 @@
     "walk_c": "4b2770e4.c239e86b.eb84445e",
     "walk_d": "c920ff4c.39327a01.35890b21"
    },
-   "hold": "ca5e22db760e5612ec66f766d3ce4a70153e18b8",
-   "id": "hw44d-thief"
+   "hold": "eb20a70dd8c8bee51a433de1bca92f605d0c06b6",
+   "id": "hw44f-thief"
   },
   "warrior": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "d53433ebaa652283dbeff0472d5aaf2972f0ee3f",
    "frames": {
     "atk_follow": "b01f82d0.7afba6e7.88a79b80",
@@ -3014,11 +3014,11 @@
     "walk_c": "5db766ff.0aec03a7.6182bbb2",
     "walk_d": "7d94b064.28c1a74b.dcc5a58f"
    },
-   "hold": "96f4b53be2a770840620c8f89b673eb438cfe863",
-   "id": "hw44d-warrior"
+   "hold": "e2b18cc68ee75a05580211da5a844b85a995f407",
+   "id": "hw44f-warrior"
   },
   "white_mage": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44: white mage CAST redrawn, read from the r2 pair (key_files)",
    "entry": "835005484b76667f88a6f53194a30bae1ed57ff8",
    "frames": {
     "atk_follow": "a629d3b8.50585ca2.75897a3d",
@@ -3026,10 +3026,10 @@
     "atk_wind1": "37d559d9.77715bb4.492ec017",
     "atk_wind2": "f82ee98e.7f413695.0ebcf06b",
     "attack": "30c6a928.1940a080.bd80beb8",
-    "cast": "f5325159.588e8230.af779a3b",
-    "cast_gather": "23a28c90.9c296bb4.b6787210",
-    "cast_release": "d0fd43e0.11f9831a.c6f28db6",
-    "cast_rise": "d0fd43e0.11f9831a.c6f28db6",
+    "cast": "f3910cf7.d093bf5e.352026df",
+    "cast_gather": "7c19a9e1.4ea0c6fc.3121240a",
+    "cast_release": "1acdfb1a.7073e2a9.8aa69d23",
+    "cast_rise": "1acdfb1a.7073e2a9.8aa69d23",
     "chant_b": "07fefc6c.560fc9a3.4bfb7d32",
     "defend": "7945c007.25d0b04c.8aecbe88",
     "down": "212b4a35.711da1fc.a8286146",
@@ -3073,11 +3073,11 @@
     "walk_c": "8b968865.025f6b92.7b262ac4",
     "walk_d": "89736191.9ac92d27.a540efce"
    },
-   "hold": "b65164d263981aeba7cb9dcd02da3454da2bb228",
-   "id": "hw44d-white_mage"
+   "hold": "dc0285716c6eb211080cca2cd1f43fa1cd68e07e",
+   "id": "hw44g-white_mage"
   },
   "white_wizard": {
-   "doc": "D-HW44 item 3: the pole group's rows are back on carry frames, front on attack frames; heavy rows mid 0.15",
+   "doc": "D-HW44 item 3 ruling: the pole group's defend row is front with the fist over",
    "entry": "835005484b76667f88a6f53194a30bae1ed57ff8",
    "frames": {
     "atk_follow": "635115e2.9a514f7f.5943a4e9",
@@ -3132,8 +3132,8 @@
     "walk_c": "ab3a8257.0d87b95d.ef64f9dc",
     "walk_d": "f17bd4a6.cdf02fac.886351d6"
    },
-   "hold": "6060660a65d0c59128993fdd71d382ad7efa25b6",
-   "id": "hw44d-white_wizard"
+   "hold": "a78177df7e97e3a321d3a9b3bcf00097540c14f0",
+   "id": "hw44f-white_wizard"
   }
  },
  "weapons": {
