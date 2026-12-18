@@ -421,6 +421,19 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     if fists:
         from gen import hero_hw_types as HT
         HT.fist_grips(cls, frames, grips, [n for n in fists if n in frames], hand_cols, PRIOR, log, errors)
+    # D-HW44: weapon remnants a rod copy kept (a guard's ears at the fist, a staff or streak across the body) are
+    # erased / repainted by the recipe's `clean` rows (gen/hero_hw_clean.py), on the placed key at its fitted grip, logged per key
+    if rec.get("clean"):
+        from gen import hero_hw_clean as HCL
+        for n, row in rec["clean"].items():
+            g = grips.get(n)
+            if n not in frames or not g or "drop" in g:
+                errors.append(f"{cls}/{n}: a `clean` row for a key with no cut frame or no held grip")
+                continue
+            frames[n], cnt = HCL.apply(frames[n], g, row)
+            if not cnt:
+                errors.append(f"{cls}/{n}: the `clean` row {row} changes nothing")
+            log.append(f"{cls}/{n}: {cnt} px of weapon remnant cleaned (recipe `clean` {row}, D-HW44)")
     for n, g in grips.items():
         if "drop" not in g:
             g["fist"] = fist_patch(frames[n], g)
@@ -548,6 +561,19 @@ def axis_fist(cell: np.ndarray, at, angle: float, cols) -> list[float] | None:
 SLIDE_MAX = 16   # native px a wide key (a lunge) may slide in off its foot anchor to stay inside the cell
 
 
+CYCLE_KEYS = ("walk_", "run_")   # D-HW44: the keys placed by the body anchor
+BODY_TOP = 0.4                   # ... the top share of the figure's height that is its head and shoulders
+
+
+def body_anchor(f: np.ndarray) -> float:
+    """D-HW44: the x centroid of the opaque px in the top BODY_TOP of the figure's height (head and shoulders: the
+    legs and arms swing, the bounding box and the foot anchor with them)."""
+    a = f[..., 3] > 0
+    ys = np.nonzero(a.any(1))[0]
+    top = a[ys[0]:ys[0] + max(1, int(round((ys[-1] - ys[0] + 1) * BODY_TOP)))]
+    return float(np.nonzero(top)[1].mean())
+
+
 def place(figs: dict, names: list[str], errors: list[str], cls: str) -> tuple[list[np.ndarray], dict]:
     """Every key in the 80 x 80 cell: the ready centred, each key's foot anchor on the ready's, its lowest row on FOOT;
     a key overhanging a side slides in by at most SLIDE_MAX (logged); one that still does not fit is an error."""
@@ -555,10 +581,15 @@ def place(figs: dict, names: list[str], errors: list[str], cls: str) -> tuple[li
     x0, _, x1, _ = P._box(r)
     ax = P.foot_anchor(r) + (CELL[0] // 2 - (x0 + x1 + 1) // 2)
     out, offs, slid = [], [], {}
+    # D-HW44: a walk / run key is placed by its body, not its feet (the stride moves the foot anchor by up to 27 px
+    # from frame to frame): its body anchor sits on the READY's, so the figure holds still through the cycle
+    body_x = body_anchor(r) + (ax - P.foot_anchor(r))
     for n in names:
         f = figs[n]
         bx0, by0, bx1, by1 = P._box(f)
         tx, ty = int(round(ax - P.foot_anchor(f))), FOOT - by1
+        if n.startswith(CYCLE_KEYS):
+            tx = int(round(body_x - body_anchor(f)))
         over = max(0, 1 - (bx0 + tx)) - max(0, bx1 + tx - (CELL[0] - 2))
         if over and abs(over) <= SLIDE_MAX:
             tx += over

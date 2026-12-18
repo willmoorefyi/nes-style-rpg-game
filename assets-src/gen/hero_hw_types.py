@@ -304,6 +304,10 @@ def groups_for(names: list[str], base: str = "sword") -> tuple:
     return tuple(gs)
 
 
+POLE_FRONT = ("slash_", "heavy_", "thrust_", "flail_", "punch_", "atk_", "attack")   # D-HW44: the attack frames
+HEAVY_MID = 0.15
+
+
 def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols, log: list[str],
                 base: str = "sword") -> tuple[dict, dict[str, np.ndarray]]:
     """hero_hw_blade.sheet_hold's twin for a class imported with type rod copies: (the sheet's `bladeHold` without
@@ -333,12 +337,24 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                 ty = {"rel": 0.0, "frac": g["frac"]}
             ang = g["angle"] + (ty["rel"] if ty else 0.0)
             row = {"x": g["at"][0], "y": g["at"][1], "a": angle_index(ang), "z": g["z"]}
-            if over:
+            if name == "pole":
+                # D-HW44 (item 3): a staff is carried behind the body and swung in front of it: every attack frame's
+                # row is `front` (the fist over the staff where the hand shows), every other frame's is `back`
+                row["z"] = "front" if n.startswith(POLE_FRONT) else "back"
+                if row["z"] == "front" and not over and n not in masks:
+                    m = _over(frames[n], g, hand_cols)
+                    if m.any():
+                        masks[n] = m
+                if row["z"] == "front" and n in masks:
+                    row["over"] = True
+            elif over:
                 row["over"] = True
             if name == "pole" and ty and ty.get("frac") is not None:
                 row["mid"] = round(round(ty["frac"] / MID_STEP) * MID_STEP, 2)
                 if not g.get("bridged"):
                     mids.append(row["mid"])
+            elif name == "pole" and n.startswith("heavy_"):
+                row["mid"] = HEAVY_MID      # a two-handed swing: the staff held near its butt, as the mages' drawn heavy keys
             rows[name][n] = row
     missing = [n for n in names if n in grips and "drop" not in grips[n] and any(n not in r for r in rows.values())]
     if missing:

@@ -1320,6 +1320,34 @@ grip by nearest source px.
   - **Lint.** Ninja, thief: nothing flagged. Warrior: warn `attack_raise` side. Black wizard: ERROR `atk_wind2` side
     0.507 (the staff hand's skin crossing the torso in the slash wind-up; the overhead wind-up false alarm), for the
     reviewer.
+- **D-HW44 (2026-12-18, the import fork: the user's sprite review, items 1, 2, 3, 6).**
+  - **Item 1, walk / run centring (all twelve).** The walk and run keys were placed by the foot anchor, so the body
+    swung side to side (peak-to-peak of the body anchor: walk 3.5-11.9 px, run 6.0-27.6 px). `hero_hw.place` now
+    puts every `walk_*` / `run_*` key on READY's body anchor (`body_anchor`: the x centroid of the opaque px in the
+    top 40 % of the figure's height, the head and shoulders; whole px, the grips move with the frame). After: every
+    class's walk and run within 1.2 px. Commit b680163b.
+  - **Item 2, weapon remnants.** The sword-base rod copies kept the sword's guard at the fist; quantised, it is in
+    hand colours, so a colour detector sees nothing; a shape detector (small pieces of the figure beside the fist's
+    strip on the rod line) agrees with the eye on the ears and stubs outside the hand and misses what lies inside
+    the hand or across the body. Repair is a recipe row, `hero_hw.yaml` `<class>.clean.<key>`
+    (`gen/hero_hw_clean.py`): `{half, along, max}` erases the small pieces beside the fist's strip and closes the
+    outline; `{fill: [from, to, half]}` repaints the rod's corridor over the body from its two sides. Applied on the
+    placed key at its fitted grip, logged per key; a row that changes nothing is an error. Rows: ninja cast,
+    chant_b, evade, ready, ready_gauge, thrust_draw / lunge / recover; master cast, hurt, ready_gauge, victory;
+    white mage and white wizard defend (the staff bar between the fists). Needs a new render (the remnant overlaps
+    the body and no repaint was clean): red wizard defend (a 5-6 px black bar across the chin and chest), red mage
+    defend (a dark streak from the hat hand across the face), master ready (the guard's brown bars inside the fist).
+    Commit 7a214258.
+  - **Item 3, the staff's depth.** `hero_hw_types.sheet_types`: the pole group's row is `z: back` with no `over`
+    on every carry frame and `z: front` (fist over where the hand shows) on every attack frame (`slash_`, `heavy_`,
+    `thrust_`, `flail_`, `punch_`, `atk_`, `attack`, their bridges included). A heavy row with no drawn `mid`
+    (the sword-base classes) takes `HEAVY_MID` 0.15, the mages' drawn two-hand value. No TS change: a frame with a
+    hold row is placed by the row alone (`bladeHoldFor`), so `idleHold` and `weaponHands` are not consulted. Open:
+    DEFEND, where both fists hold the staff across the chest, now shows only the staff's ends. Commit fbde057b.
+  - **Item 6, the cast's facing.** `mirror: [cast]` on black mage and black wizard (the figure, grip and angle
+    mirrored; the cast bridges are built from the key and follow). Every other class's cast faces left. Commit
+    93e7202f.
+
 
 
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
