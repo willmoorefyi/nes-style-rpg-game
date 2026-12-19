@@ -50,6 +50,7 @@ This file holds only what every session needs. The detail of each area lives in 
 | Boss forms, the Chaos fight, the colossus view | `docs/agents/chaos-boss-forms.md` | Boss Forms and the Chaos Fight (pass C) |
 | Any generated art or audio: stages, palettes, Gemini / Bedrock rules, the gen selftests, runtime atlas wiring | `docs/agents/art-pipeline.md` | Art & Audio Pipeline, AI sprite generation, Adding art for new content, Runtime wiring |
 | **Hero battle / field sprites**: user sheets, oversize and replaced poses, puppet in-betweens, facing fixes, a new class pair | `docs/agents/heroes.md` (+ `docs/HERO_WEAPON_PLAN.md` for pass HW) | the hero rows of the stage table, Adding a hero class, Sprite review files (review sheets, HW pose review, weapon placement, rod copies) |
+| **Item card pictures** (shop panel, Item menu): `item_art.yaml`, recording a sheet, the picture pages and loader | `docs/agents/item-art.md` (+ `docs/ITEM_ART_PLAN.md`) | Item art (pass IA) |
 | Monster sheets, rigs, MSR, sprite lint, hi-res textures, kneel, locks | `docs/agents/monsters.md` | Monster animation, User-rendered sheets (EF-H) |
 | The debug menu, adding a scenario, scenario families | `docs/agents/debug-scenarios.md` | Debug Menu & Battle Scenarios |
 

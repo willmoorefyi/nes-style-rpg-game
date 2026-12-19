@@ -1,0 +1,132 @@
+# Pass IA (docs/ITEM_ART_PLAN.md): the item card's card-only pictures. Written by item_portrait.py (`record`);
+# edit only `brief` and, before a sheet is recorded, an item's planned `sheet`. Briefs are written from the name,
+# description and effect fields of assets/data/items.yaml only. The order of `items` is the order on each sheet.
+sheets: {}
+items:
+  small_knife: {sheet: pw1, brief: "short plain steel blade with a single edge, simple brown wooden grip, no guard; the smallest and plainest blade"}
+  large_dagger: {sheet: pw1, brief: "long double-edged steel dagger, short brass cross-guard, dark leather grip; twice the knife's blade length"}
+  short_sword: {sheet: pw1, brief: "sturdy broad steel blade about two thirds of the long sword's length, plain iron guard, brown leather grip"}
+  long_sword: {sheet: pw1, brief: "long straight knightly blade with a central fuller, wide steel cross-guard, blue-wrapped grip, round pommel"}
+  rapier: {sheet: pw1, brief: "very thin needle-like steel blade, swept cup hilt of bright brass, slim dark grip; the thinnest blade of the sheet"}
+  sabre: {sheet: pw1, brief: "light single-edged blade with a gentle upward curve, brass knuckle-bow guard, red tassel at the pommel"}
+  katana: {sheet: pw2, brief: "slim gently curved single-edged blade with a pale wavy temper line, small round black guard, black cord-wrapped grip"}
+  masamune: {sheet: pw2, brief: "legendary very long curved blade of mirror-bright steel with a faint gold sheen, ornate gold guard, white and gold wrapped grip"}
+  giant_sword: {sheet: pw2, brief: "huge very wide two-handed slab of grey iron, blunt angled tip, long thick grip, heavy square guard; the widest blade of the sheet"}
+  sun_blade: {sheet: pw2, brief: "golden blade bright as noon, pale yellow-white edge, guard shaped like a sun disc with short rays, orange grip"}
+  defender: {sheet: pw2, brief: "broad pale steel blade with a blue inlay line, very wide guard like a small shield, blue grip, silver pommel"}
+  excalibur: {sheet: pw2, brief: "holy sword: radiant silver-white blade with a gold fuller, winged gold guard set with a blue gem, white grip"}
+  hand_axe: {sheet: pw3, brief: "short one-handed axe, single curved steel bit, plain wooden haft with a leather wrap"}
+  great_axe: {sheet: pw3, brief: "huge two-handed axe, one very large crescent steel blade with a back spike, long dark haft with iron bands"}
+  light_axe: {sheet: pw3, brief: "gleaming white-gold axe with a slender crescent blade, pale haft, small white gem at the head (a holy light against the undead)"}
+  hammer: {sheet: pw3, brief: "blunt iron hammer, square dark-grey block head, short wooden handle"}
+  thor_hammer: {sheet: pw3, brief: "heavy war hammer, broad steel head with gold bands and a yellow lightning mark, short gold-capped handle"}
+  staff: {sheet: pw3, brief: "plain straight wooden staff, slightly knotted, no ornament"}
+  cat_claw: {sheet: pw4, brief: "fist weapon: three short curved steel claws on a brown leather hand strap"}
+  wooden_nunchaku: {sheet: pw4, brief: "two hard-wood sticks joined by a short cord, laid out straight in one line"}
+  iron_nunchaku: {sheet: pw4, brief: "two dark iron bars joined by a chain of iron links, laid out straight in one line"}
+  iron_sword: {sheet: pw5, brief: "well-forged plain iron blade, dark grey with a straight edge, square iron guard, dark leather grip"}
+  mythril_sword: {sheet: pw5, brief: "slim pale blue-white mythril blade with a bright highlight, swept silver guard, blue grip"}
+  coral_sword: {sheet: pw5, brief: "blade of pink-red sea coral with a knobbly edge, pale shell-shaped guard, teal grip"}
+  flame_sword: {sheet: pw5, brief: "wavy flame-shaped blade, deep red at the guard through orange to yellow at the tip, gold guard, dark red grip"}
+  ice_brand: {sheet: pw5, brief: "jagged blade of pale blue frozen steel with icicle spikes on one edge, silver guard, dark blue grip"}
+  were_sword: {sheet: pw5, brief: "bright silver blade with a saw-toothed back edge like fangs, dark claw-shaped guard, grey fur-wrapped grip"}
+  falchion: {sheet: pw6, brief: "broad single-edged blade that widens towards a clipped tip, plain steel guard, brown grip"}
+  scimitar: {sheet: pw6, brief: "strongly curved desert blade, widest near the tip, gold crescent guard, sand-coloured grip"}
+  dragon_sword: {sheet: pw6, brief: "dark green blade with a scaled spine, guard shaped like two small dragon wings, red gem pommel"}
+  rune_sword: {sheet: pw6, brief: "dark blue-steel blade with a row of glowing pale-blue runes, plain silver guard, purple grip"}
+  vorpal_sword: {sheet: pw6, brief: "keen very narrow bright blade with a needle point, slim black guard, black and silver grip"}
+  bane_sword: {sheet: pw6, brief: "sickly green-black blade with a dripping venom-green edge, thorned dark guard, bone grip"}
+  mythril_knife: {sheet: pw7, brief: "short leaf-shaped dagger blade of pale blue-white mythril, small silver guard, blue grip"}
+  rune_knife: {sheet: pw7, brief: "straight dark-blue knife with two bright rune marks on the blade, gold crescent guard, purple grip"}
+  silver_axe: {sheet: pw7, brief: "silver war axe with two bright crescent blades, dark haft with silver bands"}
+  mythril_hammer: {sheet: pw7, brief: "war hammer with a pale blue faceted mythril head and a back spike, blue-grey haft with a silver cap"}
+  dragon_claw: {sheet: pw7, brief: "fist weapon: three long hooked talons of bone-white dragon bone on a dark green scaled hand wrap"}
+  power_staff: {sheet: pw8, brief: "stout wooden staff with a heavy iron-bound weighted head"}
+  iron_staff: {sheet: pw8, brief: "wooden staff shod with iron at both ends and banded with iron rings"}
+  wizard_staff: {sheet: pw8, brief: "gnarled dark staff whose head curls round a swirling violet orb (confusion)"}
+  heal_staff: {sheet: pw8, brief: "white staff topped with a gold ring holding a soft green gem (healing)"}
+  mage_staff: {sheet: pw8, brief: "dark red staff topped with a flame-shaped ruby held in gold prongs (fire)"}
+  potion: {sheet: pi1, brief: "small round glass flask of red liquid, cork stopper"}
+  hi_potion: {sheet: pi1, brief: "taller faceted flask of bright blue liquid, gold band round the neck, glass stopper"}
+  ether: {sheet: pi1, brief: "slender violet vial with a silver cap, a faint sparkle inside"}
+  antidote: {sheet: pi1, brief: "squat bottle of dark emerald glass with a pale leaf on its label"}
+  soft: {sheet: pi1, brief: "small clay jar of pale golden ointment, lid tied with string (cures stone)"}
+  phoenix_down: {sheet: pi1, brief: "single flame-coloured feather, red at the quill to gold at the tip"}
+  tent: {sheet: pi1, brief: "small canvas ridge tent, beige, with pegs and a dark open flap"}
+  cabin: {sheet: pi1, brief: "small log cabin with a plank roof and a door"}
+  house: {sheet: pi1, brief: "little cottage with white walls, red tiled roof, chimney and a lit window"}
+  cloth: {sheet: pi2, brief: "simple belted tunic of undyed cloth, short sleeves"}
+  robe: {sheet: pi2, brief: "long plain mage's robe, dull blue, wide sleeves and a hood"}
+  leather_armor: {sheet: pi2, brief: "vest of hardened brown leather with stitched seams and shoulder straps"}
+  wooden_armor: {sheet: pi2, brief: "cuirass of hard-wood plates lashed together with cord"}
+  chain_mail: {sheet: pi2, brief: "shirt of linked grey iron rings, short sleeves"}
+  iron_armor: {sheet: pi2, brief: "full iron plate cuirass, dark grey, with riveted shoulder guards"}
+  mythril_armor: {sheet: pi2, brief: "heavy plate cuirass of pale blue-white steel with broad shoulder plates and a raised collar"}
+  mythril_mail: {sheet: pi3, brief: "light shirt of fine pale-blue mythril links with a silver collar"}
+  flame_armor: {sheet: pi3, brief: "red-orange mail with flame-shaped shoulder plates and a gold trim"}
+  ice_armor: {sheet: pi3, brief: "pale blue mail with frosted white edges and icicle points at the shoulders"}
+  dragon_armor: {sheet: pi3, brief: "cuirass of overlapping dark green dragon scales with a ridged collar"}
+  opal_armor: {sheet: pi3, brief: "milky-white plate cuirass with a rainbow sheen and gold edges"}
+  diamond_armor: {sheet: pi3, brief: "clear faceted crystal plate cuirass with white glints and silver edges"}
+  white_robe: {sheet: pi3, brief: "long pure white robe with gold trim and a red sash"}
+  black_robe: {sheet: pi4, brief: "long black robe with ice-blue trim and a tall pointed collar"}
+  copper_bracelet: {sheet: pi4, brief: "plain band of red-brown copper"}
+  silver_armlet: {sheet: pi4, brief: "wide band of bright silver with a simple engraved line"}
+  gold_armlet: {sheet: pi4, brief: "wide band of polished gold with a raised rim"}
+  opal_armlet: {sheet: pi4, brief: "silver band set with a row of milky rainbow opals"}
+  diamond_armlet: {sheet: pi4, brief: "band of clear faceted diamond set in silver"}
+  wooden_shield: {sheet: pi5, brief: "round shield of wooden planks with an iron rim and boss"}
+  buckler: {sheet: pi5, brief: "small round steel shield with a domed centre boss; the smallest of the sheet"}
+  iron_shield: {sheet: pi5, brief: "solid dark-grey iron heater shield with rivets round the edge"}
+  mythril_shield: {sheet: pi5, brief: "light kite shield of pale blue-white mythril with a silver border"}
+  flame_shield: {sheet: pi5, brief: "red shield with a gold flame emblem and a scalloped upper edge"}
+  ice_shield: {sheet: pi5, brief: "pale blue shield with a white snow-crystal emblem and a frosted rim"}
+  aegis_shield: {sheet: pi5, brief: "round shield of polished bronze, mirror-bright, with a ring of engraved bands"}
+  diamond_shield: {sheet: pi5, brief: "kite shield with a clear faceted diamond face in a silver frame"}
+  procape: {sheet: pi5, brief: "short flowing cape of deep blue cloth with a gold clasp (a cape, not a shield)"}
+  cap: {sheet: pi6, brief: "soft brown leather cap with ear flaps"}
+  iron_helm: {sheet: pi6, brief: "plain round iron helmet with a nose guard"}
+  great_helm: {sheet: pi6, brief: "heavy flat-topped iron helmet that covers the whole face, a narrow eye slit"}
+  mythril_helm: {sheet: pi6, brief: "pale blue-white mythril helmet with a short silver crest"}
+  heal_helmet: {sheet: pi6, brief: "white helmet with gold wings at the sides and a green gem on the brow (healing)"}
+  opal_helm: {sheet: pi6, brief: "silver helmet set with milky rainbow opals round the brow"}
+  diamond_helm: {sheet: pi6, brief: "clear faceted diamond helmet with silver trim"}
+  ribbon: {sheet: pi6, brief: "red silk ribbon tied in a bow with two trailing ends"}
+  gloves: {sheet: pi7, brief: "pair of plain brown leather gloves"}
+  copper_gauntlet: {sheet: pi7, brief: "red-brown copper gauntlet with a short cuff"}
+  iron_gauntlet: {sheet: pi7, brief: "dark-grey iron gauntlet with riveted knuckle plates"}
+  silver_gauntlet: {sheet: pi7, brief: "bright silver gauntlet with a flared cuff"}
+  zeus_gauntlet: {sheet: pi7, brief: "gold gauntlet with a yellow lightning mark on the back of the hand"}
+  power_gauntlet: {sheet: pi7, brief: "heavy steel gauntlet with red bands and spiked knuckles"}
+  opal_gauntlet: {sheet: pi7, brief: "silver gauntlet set with a milky rainbow opal on the back of the hand"}
+  pro_ring: {sheet: pi7, brief: "gold finger ring with a small white gem (a ring, not a gauntlet)"}
+  lute: {sheet: pi8, brief: "princess's lute: pear-shaped wooden body, short neck, a pink ribbon tied at the head"}
+  crown: {sheet: pi8, brief: "gold king's crown set with red and blue jewels"}
+  crystal_eye: {sheet: pi8, brief: "clear crystal sphere with a pale blue iris pattern inside"}
+  herb: {sheet: pi8, brief: "bundle of dark green bitter leaves tied with twine"}
+  mystic_key: {sheet: pi8, brief: "ornate old key of blue-grey metal with a glowing rune on its bow"}
+  tnt: {sheet: pi8, brief: "small wooden cask of blasting powder with a fuse"}
+  ruby: {sheet: pi8, brief: "great red ruby, cut in facets, larger than a fist"}
+  rod: {sheet: pi8, brief: "short straight rod of grey stone-like metal with an earth-brown gem at each end"}
+  canoe: {sheet: pi8, brief: "light wooden canoe with a single paddle"}
+  levistone: {sheet: pi9, brief: "rough pale-blue stone with a faint glow, smooth on top and jagged underneath"}
+  ordeal_seal: {sheet: pi9, brief: "round wax-and-brass seal stamped with a tower emblem, a short red ribbon"}
+  cube: {sheet: pi9, brief: "small metal cube of old make with glowing cyan lines on its faces"}
+  fairy_bottle: {sheet: pi9, brief: "sealed glass bottle with a tiny point of golden light inside"}
+  oxyale: {sheet: pi9, brief: "round flask of pale shimmering fairy air with bubbles, stopped with a shell"}
+  slab: {sheet: pi9, brief: "grey stone slab carved with rows of strange angular script"}
+  chime: {sheet: pi9, brief: "small bronze hand bell with a slender handle"}
+  adamant: {sheet: pi9, brief: "lump of dark blue-black ore with hard metallic glints"}
+pending: [small_knife, large_dagger, short_sword, long_sword, rapier, sabre, katana, masamune, giant_sword,
+  sun_blade, defender, excalibur, hand_axe, great_axe, light_axe, hammer, thor_hammer, staff, cat_claw,
+  wooden_nunchaku, iron_nunchaku, iron_sword, mythril_sword, coral_sword, flame_sword, ice_brand, were_sword,
+  falchion, scimitar, dragon_sword, rune_sword, vorpal_sword, bane_sword, mythril_knife, rune_knife, silver_axe,
+  mythril_hammer, dragon_claw, power_staff, iron_staff, wizard_staff, heal_staff, mage_staff, potion, hi_potion,
+  ether, antidote, soft, phoenix_down, tent, cabin, house, cloth, robe, leather_armor, wooden_armor, chain_mail,
+  iron_armor, mythril_armor, mythril_mail, flame_armor, ice_armor, dragon_armor, opal_armor, diamond_armor,
+  white_robe, black_robe, copper_bracelet, silver_armlet, gold_armlet, opal_armlet, diamond_armlet,
+  wooden_shield, buckler, iron_shield, mythril_shield, flame_shield, ice_shield, aegis_shield, diamond_shield,
+  procape, cap, iron_helm, great_helm, mythril_helm, heal_helmet, opal_helm, diamond_helm, ribbon, gloves,
+  copper_gauntlet, iron_gauntlet, silver_gauntlet, zeus_gauntlet, power_gauntlet, opal_gauntlet, pro_ring, lute,
+  crown, crystal_eye, herb, mystic_key, tnt, ruby, rod, canoe, levistone, ordeal_seal, cube, fairy_bottle,
+  oxyale, slab, chime, adamant]

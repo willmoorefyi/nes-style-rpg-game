@@ -1,12 +1,14 @@
 {
- "version": 1,
- "pages": {
-  "px": "weapon-portraits-px.png",
-  "soft": "weapon-portraits-soft.png"
- },
+ "version": 2,
+ "pages": [
+  "item-portraits-1.png",
+  "item-portraits-2.png"
+ ],
  "frames": {
   "bane_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 722,
    "y": 2,
    "w": 284,
@@ -14,7 +16,9 @@
    "artPx": 8
   },
   "cat_claw": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 38,
    "y": 16,
    "w": 14,
@@ -22,7 +26,9 @@
    "artPx": 8
   },
   "coral_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 2,
    "y": 442,
    "w": 279,
@@ -30,7 +36,9 @@
    "artPx": 8
   },
   "defender": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 2,
    "y": 2,
    "w": 35,
@@ -38,7 +46,9 @@
    "artPx": 8
   },
   "dragon_claw": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 900,
    "y": 356,
    "w": 121,
@@ -46,7 +56,9 @@
    "artPx": 8
   },
   "dragon_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 449,
    "y": 525,
    "w": 285,
@@ -54,7 +66,9 @@
    "artPx": 8
   },
   "excalibur": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 39,
    "y": 2,
    "w": 35,
@@ -62,7 +76,9 @@
    "artPx": 8
   },
   "falchion": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 129,
    "y": 598,
    "w": 275,
@@ -70,7 +86,9 @@
    "artPx": 8
   },
   "flame_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 728,
    "y": 158,
    "w": 286,
@@ -78,7 +96,9 @@
    "artPx": 8
   },
   "giant_sword": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 54,
    "y": 16,
    "w": 46,
@@ -86,7 +106,9 @@
    "artPx": 8
   },
   "great_axe": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 76,
    "y": 2,
    "w": 42,
@@ -94,7 +116,9 @@
    "artPx": 8
   },
   "hammer": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 102,
    "y": 16,
    "w": 30,
@@ -102,7 +126,9 @@
    "artPx": 8
   },
   "hand_axe": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 120,
    "y": 2,
    "w": 31,
@@ -110,7 +136,9 @@
    "artPx": 8
   },
   "heal_staff": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 2,
    "y": 356,
    "w": 445,
@@ -118,7 +146,9 @@
    "artPx": 8
   },
   "ice_brand": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 283,
    "y": 262,
    "w": 280,
@@ -126,7 +156,9 @@
    "artPx": 8
   },
   "iron_nunchaku": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 205,
    "y": 30,
    "w": 31,
@@ -134,7 +166,9 @@
    "artPx": 6
   },
   "iron_staff": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 2,
    "y": 658,
    "w": 445,
@@ -142,7 +176,9 @@
    "artPx": 8
   },
   "iron_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 283,
    "y": 442,
    "w": 272,
@@ -150,7 +186,9 @@
    "artPx": 8
   },
   "katana": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 106,
    "y": 30,
    "w": 38,
@@ -158,7 +196,9 @@
    "artPx": 8
   },
   "large_dagger": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 37,
    "y": 30,
    "w": 21,
@@ -166,7 +206,9 @@
    "artPx": 8
   },
   "light_axe": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 153,
    "y": 2,
    "w": 34,
@@ -174,7 +216,9 @@
    "artPx": 8
   },
   "long_sword": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 134,
    "y": 16,
    "w": 34,
@@ -182,7 +226,9 @@
    "artPx": 8
   },
   "mage_staff": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 449,
    "y": 356,
    "w": 449,
@@ -190,7 +236,9 @@
    "artPx": 8
   },
   "masamune": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 206,
    "y": 16,
    "w": 39,
@@ -198,7 +246,9 @@
    "artPx": 8
   },
   "mythril_hammer": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 2,
    "y": 2,
    "w": 348,
@@ -206,7 +256,9 @@
    "artPx": 8
   },
   "mythril_knife": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 2,
    "y": 598,
    "w": 125,
@@ -214,7 +266,9 @@
    "artPx": 8
   },
   "mythril_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 2,
    "y": 262,
    "w": 279,
@@ -222,7 +276,9 @@
    "artPx": 8
   },
   "power_staff": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 2,
    "y": 525,
    "w": 445,
@@ -230,7 +286,9 @@
    "artPx": 8
   },
   "rapier": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 189,
    "y": 2,
    "w": 37,
@@ -238,7 +296,9 @@
    "artPx": 8
   },
   "rune_knife": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 736,
    "y": 525,
    "w": 172,
@@ -246,7 +306,9 @@
    "artPx": 8
   },
   "rune_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 557,
    "y": 442,
    "w": 282,
@@ -254,7 +316,9 @@
    "artPx": 8
   },
   "sabre": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 2,
    "y": 30,
    "w": 33,
@@ -262,7 +326,9 @@
    "artPx": 8
   },
   "scimitar": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 565,
    "y": 262,
    "w": 276,
@@ -270,7 +336,9 @@
    "artPx": 8
   },
   "short_sword": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 60,
    "y": 30,
    "w": 26,
@@ -278,7 +346,9 @@
    "artPx": 8
   },
   "silver_axe": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 352,
    "y": 2,
    "w": 368,
@@ -286,7 +356,9 @@
    "artPx": 8
   },
   "small_knife": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 88,
    "y": 30,
    "w": 16,
@@ -294,7 +366,9 @@
    "artPx": 8
   },
   "staff": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 146,
    "y": 30,
    "w": 57,
@@ -302,7 +376,9 @@
    "artPx": 8
   },
   "sun_blade": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 170,
    "y": 16,
    "w": 34,
@@ -310,7 +386,9 @@
    "artPx": 8
   },
   "thor_hammer": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 2,
    "y": 16,
    "w": 34,
@@ -318,7 +396,9 @@
    "artPx": 8
   },
   "vorpal_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 406,
    "y": 598,
    "w": 285,
@@ -326,7 +406,9 @@
    "artPx": 8
   },
   "were_sword": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 2,
    "y": 158,
    "w": 283,
@@ -334,7 +416,9 @@
    "artPx": 8
   },
   "wizard_staff": {
-   "page": "soft",
+   "page": 1,
+   "mode": "soft",
+   "src": "shape",
    "x": 287,
    "y": 158,
    "w": 439,
@@ -342,7 +426,9 @@
    "artPx": 8
   },
   "wooden_nunchaku": {
-   "page": "px",
+   "page": 0,
+   "mode": "px",
+   "src": "shape",
    "x": 2,
    "y": 42,
    "w": 31,
