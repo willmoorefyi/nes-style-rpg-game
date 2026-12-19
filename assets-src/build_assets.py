@@ -398,6 +398,7 @@ STAGES = {
     "fx": lambda: __import__("importlib").import_module("fx.build_fx").build(ASSETS),  # battle-fx atlas (assets-src/fx)
     "colossus": build_colossus,
     "weapons_ai": lambda: [print(f"weapons_ai: {x}") for x in __import__("gen.weapon_cut", fromlist=["build"]).build(ASSETS / "sprites")],  # pass HW
+    "weapon_portraits": lambda: [print(f"weapon_portraits: {x}") for x in __import__("gen.weapon_portrait", fromlist=["build"]).build(ASSETS / "sprites")],  # pass ID: the item cards' weapon pictures
     "vehicles": lambda: __import__("vehicles").build(ASSETS),  # code-drawn ship / airship / canoe (pass W, W1-A)
 }
 
