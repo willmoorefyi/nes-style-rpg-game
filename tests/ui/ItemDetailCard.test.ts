@@ -27,7 +27,7 @@ describe('pass ID: the item card', () => {
     expect(card.cardHeight).toBe(AREA.imageHeight + 8 + 5 * CARD_LINE_STEP);
   });
 
-  it('armour and other items: no picture and no picture area', () => {
+  it('pass IA: an item without a frame in the index (still pending): no picture and no picture area', () => {
     const { card, portraits } = make();
     card.show(item('ribbon'));
     expect(card.imageId).toBeNull();
@@ -40,15 +40,47 @@ describe('pass ID: the item card', () => {
     expect(card.cardHeight).toBe(0);
   });
 
-  it('the picture area is kept while the pages load, and nothing moves when the load ends', async () => {
+  it('pass IA: any item with a frame has the picture and its area: armour, a consumable, a key item', () => {
+    const { card } = make(stubPortraits({ extra: { ribbon: { w: 150, h: 120 }, potion: { w: 110, h: 150 }, lute: { w: 150, h: 150 } } }));
+    for (const [id, title] of [['ribbon', 'Ribbon  Helmet'], ['potion', 'Potion  Item'], ['lute', 'Lute  Item']] as const) {
+      card.show(item(id));
+      expect(card.imageId).toBe(id);
+      expect(card.lines[0]).toEqual({ text: title, y: AREA.imageHeight + 8 });
+      const r = card.imageRect!;
+      expect(r.y >= 0 && r.y + r.height <= AREA.imageHeight + 0.5 && r.x >= 0 && r.x + r.width <= AREA.width).toBe(true);
+      // a picture stored at about 150 px is shown at 1x in the shop: never shrunk, at most 2x
+      expect(card.imageScale).toBeGreaterThanOrEqual(1);
+      expect(card.imageScale).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it('pass IA: the area is decided from the index, so nothing moves when the page loads', async () => {
     const { card, portraits } = make(stubPortraits({ loaded: false }));
     card.show(item('rapier'));
     const before = card.lines;
     expect(card.imageId).toBeNull();
     expect(before[0].y).toBe(AREA.imageHeight + 8);
+    expect(portraits.loads).toBe(1);
     await portraits.finish();
     expect(card.imageId).toBe('rapier');
     expect(card.lines).toEqual(before);
+  });
+
+  it('pass IA: before the index is known no item has an area; the scene shows the card again once it is', async () => {
+    const { card, portraits } = make(stubPortraits({ index: false }));
+    card.show(item('rapier'));
+    expect(card.lines[0].y).toBe(0);
+    expect(portraits.loads).toBe(0);
+    await portraits.finishIndex();
+    card.show(item('rapier'));
+    expect(card.lines[0].y).toBe(AREA.imageHeight + 8);
+    expect(card.imageId).toBe('rapier');
+    // an index that failed to load: text cards only
+    const failed = make(stubPortraits({ index: false }));
+    await failed.portraits.finishIndex(false);
+    failed.card.show(item('rapier'));
+    expect(failed.card.lines[0].y).toBe(0);
+    expect(failed.card.imageId).toBeNull();
   });
 
   it('a load that ends after the cursor moved on draws nothing for the old item', async () => {
@@ -76,14 +108,15 @@ describe('pass ID: the item card', () => {
     err.mockRestore();
   });
 
-  it('every weapon: the pixel page at a whole number of px per art px (at most twice the sheet), the soft page at most 2', () => {
+  // the px half goes with the removals after the user's final sign-off (docs/ITEM_ART_PLAN.md 3.5)
+  it('every picture: a px frame at a whole number of px per art px (at most twice the sheet), a soft frame at most 2', () => {
     const { card } = make();
     const frames = portraitMeta().frames;
     for (const [id, f] of Object.entries(frames)) {
       for (const [w, h] of [[648, 150], [796, 220]] as const) {
         const s = portraitScale(f, w, h);
         expect(f.w * s <= w + 1e-6 && f.h * s <= h + 1e-6, `${id} fits ${w} x ${h}`).toBe(true);
-        if (f.page === 'px') {
+        if (f.mode === 'px') {
           expect(Number.isInteger(s) && s >= 1 && s <= 2 * f.artPx, `${id}: ${s}`).toBe(true);
         } else {
           expect(s, id).toBeLessThanOrEqual(2);
@@ -93,6 +126,6 @@ describe('pass ID: the item card', () => {
       expect(card.imageScale, id).toBe(portraitScale(f, AREA.width, AREA.imageHeight));
     }
     // the sheets' own size is reached in the shop: 8 display px per art px (w3: 6)
-    for (const [id, f] of Object.entries(frames)) if (f.page === 'px') expect(portraitScale(f, 648, 150), id).toBeGreaterThanOrEqual(f.artPx);
+    for (const [id, f] of Object.entries(frames)) if (f.mode === 'px') expect(portraitScale(f, 648, 150), id).toBeGreaterThanOrEqual(f.artPx);
   });
 });

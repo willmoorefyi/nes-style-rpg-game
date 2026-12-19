@@ -1,30 +1,50 @@
 import { readFileSync } from 'node:fs';
 import { Texture } from 'pixi.js';
-import type { PortraitFrame, PortraitMeta, PortraitSource } from '../../src/rendering/WeaponPortraits.js';
+import type { PortraitFrame, PortraitFrameMeta, PortraitMeta, PortraitSource } from '../../src/rendering/ItemPortraits.js';
 
-/** The committed weapon-portraits.json (pass ID). */
+/** The committed item-portraits.json (pass IA). */
 export function portraitMeta(): PortraitMeta {
-  return JSON.parse(readFileSync('assets/sprites/weapon-portraits.json', 'utf8')) as PortraitMeta;
+  return JSON.parse(readFileSync('assets/sprites/item-portraits.json', 'utf8')) as PortraitMeta;
 }
 
 export interface StubPortraits extends PortraitSource {
-  /** How many times `load` was called. */
+  /** How many times `load` (a page) was called. */
   loads: number;
-  /** Finish the pending load (`ok` false: it rejects). Only for `stubPortraits({ loaded: false })`. */
+  /** Finish the pending page load (`ok` false: it rejects). Only for `stubPortraits({ loaded: false })`. */
   finish(ok?: boolean): Promise<void>;
+  /** Make the index known (`ok` false: it stays unknown, as after a failed fetch). Only for `{ index: false }`. */
+  finishIndex(ok?: boolean): Promise<void>;
+}
+
+export interface StubOptions {
+  /** Whether the pages are loaded (default true); false keeps `frame` null until `finish()`. */
+  loaded?: boolean;
+  /** Whether the index is known (default true); false keeps `has` false until `finishIndex()`. */
+  index?: boolean;
+  /** Card-only pictures the committed index does not hold yet (a soft frame of this size), by item id. */
+  extra?: Record<string, { w: number; h: number }>;
 }
 
 /**
- * A portrait source for scene tests: the committed frames' sizes with an empty texture, nothing fetched.
- * `loaded: false` keeps `frame` null until `finish()` resolves the load.
+ * A portrait source for scene tests: the committed frames' sizes (and `extra`) with an empty texture, nothing fetched.
  */
-export function stubPortraits(o: { loaded?: boolean } = {}): StubPortraits {
-  const meta = portraitMeta();
+export function stubPortraits(o: StubOptions = {}): StubPortraits {
+  const frames: Record<string, PortraitFrameMeta> = { ...portraitMeta().frames };
+  for (const [id, s] of Object.entries(o.extra ?? {})) frames[id] = { page: 1, mode: 'soft', src: 'art', x: 0, y: 0, artPx: 4, ...s };
   let loaded = o.loaded ?? true;
+  let index = o.index ?? true;
   let settle: { resolve: () => void; reject: (e: Error) => void } | null = null;
   let pending: Promise<void> | null = null;
+  let indexSettle: (() => void) | null = null;
+  let indexPending: Promise<void> | null = null;
   const stub: StubPortraits = {
     loads: 0,
+    loadIndex(): Promise<void> {
+      if (index) return Promise.resolve();
+      indexPending ??= new Promise<void>((resolve) => { indexSettle = resolve; });
+      return indexPending;
+    },
+    has(id: string): boolean { return index && id in frames; },
     load(): Promise<void> {
       stub.loads++;
       if (loaded) return Promise.resolve();
@@ -32,17 +52,26 @@ export function stubPortraits(o: { loaded?: boolean } = {}): StubPortraits {
       return pending;
     },
     frame(id: string): PortraitFrame | null {
-      const f = meta.frames[id];
-      return loaded && f ? { texture: Texture.EMPTY, page: f.page, w: f.w, h: f.h, artPx: f.artPx } : null;
+      const f = frames[id];
+      return index && loaded && f ? { texture: Texture.EMPTY, mode: f.mode, w: f.w, h: f.h, artPx: f.artPx } : null;
     },
     async finish(ok = true): Promise<void> {
       if (ok) loaded = true;
       const s = settle;
       settle = null;
       if (s && ok) s.resolve();
-      if (s && !ok) s.reject(new Error('stub: the pages failed to load'));
+      if (s && !ok) s.reject(new Error('stub: the page failed to load'));
       await pending?.catch(() => undefined);
       pending = null;
+      await Promise.resolve();
+    },
+    async finishIndex(ok = true): Promise<void> {
+      index = ok;
+      const s: (() => void) | null = indexSettle;
+      indexSettle = null;
+      s?.();
+      await indexPending;
+      indexPending = null;
       await Promise.resolve();
     },
   };

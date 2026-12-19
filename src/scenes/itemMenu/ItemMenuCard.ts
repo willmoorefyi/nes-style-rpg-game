@@ -6,14 +6,14 @@
 import { BitmapText, Container } from 'pixi.js';
 import type { ItemData } from '../../types/index.js';
 import type { Character } from '../../entities/Character.js';
-import type { PortraitSource } from '../../rendering/WeaponPortraits.js';
+import type { PortraitSource } from '../../rendering/ItemPortraits.js';
 import { ItemDetailCard } from '../../ui/itemDetail/ItemDetailCard.js';
 import { MENU_CARD_CHARS } from '../../ui/itemDetail/itemDetailLines.js';
 import { wrapText } from '../../ui/textUtils.js';
 import { NES_FONT } from '../../ui/NESFont.js';
 import { FONT_SIZE } from '../../core/LayoutConstants.js';
 
-/** The height kept for a weapon's picture. */
+/** The height kept for a picture (the card's, and `ItemMenuPicture`'s on other rows). */
 export const MENU_IMAGE_HEIGHT = 220;
 const EQUIP_GAP = 8;
 
@@ -43,7 +43,7 @@ export class ItemMenuCard extends Container {
 
   /** The card's text lines with their top y inside the card, or [] while it is hidden. */
   get lines(): Array<{ text: string; y: number }> { return this.visible ? this.card.lines : []; }
-  /** The weapon id whose picture is drawn, or null. */
+  /** The item id whose picture is drawn, or null. */
   get imageId(): string | null { return this.visible ? this.card.imageId : null; }
   /** The `Can equip: ...` line, or '' while the card is hidden. */
   get canEquipLine(): string { return this.visible ? this.equipText.text : ''; }

@@ -1,12 +1,13 @@
 /**
- * Pass ID (the item detail view, 2026-12-18): the item card of the shop's detail panel and the Item menu: a weapon's
- * picture, then the title, the stats, the effects and the classes (`itemDetailLines`). The picture's area is kept for
- * every weapon whether the picture is loading, loaded or failed, so nothing moves when the load ends; armour and
- * other items have no picture and no area.
+ * Pass ID (the item detail view, 2026-12-18): the item card of the shop's detail panel and the Item menu: the item's
+ * picture, then the title, the stats, the effects and the classes (`itemDetailLines`). Pass IA: any item with a frame
+ * in the picture index has a picture; the area is decided from the index (`portraits.has`, which the scene fetched
+ * on entering) and kept whether the page is loading, loaded or failed, so nothing moves when the load ends. An item
+ * without a frame has no picture and no area.
  */
 import { BitmapText, Container, Sprite } from 'pixi.js';
 import type { ItemData } from '../../types/index.js';
-import type { PortraitFrame, PortraitSource } from '../../rendering/WeaponPortraits.js';
+import type { PortraitFrame, PortraitSource } from '../../rendering/ItemPortraits.js';
 import { NES_FONT } from '../NESFont.js';
 import { FONT_SIZE } from '../../core/LayoutConstants.js';
 import { detailText, gameLookups, itemDetailLines, type DetailLookups } from './itemDetailLines.js';
@@ -20,7 +21,7 @@ export interface ItemDetailCardOptions {
   /** The card's width in px (the picture is centred in it) and in characters (the text wraps to it). */
   width: number;
   chars: number;
-  /** The height kept for a weapon's picture. */
+  /** The height kept for the picture of an item that has one. */
   imageHeight: number;
   portraits: PortraitSource;
   lookups?: () => DetailLookups;
@@ -40,7 +41,7 @@ export class ItemDetailCard extends Container {
 
   /** The text lines with their top y inside the card. */
   get lines(): Array<{ text: string; y: number }> { return this.texts.map((t) => ({ text: t.text, y: t.position.y })); }
-  /** The weapon id whose picture is drawn, or null (no picture: not a weapon, still loading, or the load failed). */
+  /** The item id whose picture is drawn, or null (no picture: none in the index, still loading, or the load failed). */
   get imageId(): string | null { return this.shownImage; }
   /** The picture's rectangle inside the card as drawn, or null. */
   get imageRect(): { x: number; y: number; width: number; height: number } | null {
@@ -48,7 +49,7 @@ export class ItemDetailCard extends Container {
   }
   /** The picture's scale as drawn, or 0. */
   get imageScale(): number { return this.sprite?.scale.x ?? 0; }
-  /** The card's height: the picture area (weapons) and the text lines. */
+  /** The card's height: the picture area (an item with a picture) and the text lines. */
   get cardHeight(): number { return this.used; }
 
   clear(): void {
@@ -67,8 +68,8 @@ export class ItemDetailCard extends Container {
     this.clear();
     if (!item) return;
     this.itemId = item.id;
-    const weapon = item.type === 'weapon';
-    let y = weapon ? this.options.imageHeight + IMAGE_GAP : 0;
+    const pictured = this.options.portraits.has(item.id);
+    let y = pictured ? this.options.imageHeight + IMAGE_GAP : 0;
     const detail = itemDetailLines(item, (this.options.lookups ?? gameLookups)(), this.options.chars);
     for (const text of detailText(detail)) {
       const bt = new BitmapText({ text, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
@@ -77,15 +78,15 @@ export class ItemDetailCard extends Container {
       y += CARD_LINE_STEP;
     }
     this.used = y;
-    if (weapon) this.loadImage(item.id);
+    if (pictured) this.loadImage(item.id);
   }
 
   private loadImage(id: string): void {
     const { portraits } = this.options;
     const ready = portraits.frame(id);
     if (ready) { this.draw(id, ready); return; }
-    portraits.load().then(() => {
-      if (this.itemId !== id) return;   // the cursor moved on while the pages loaded
+    portraits.load(id).then(() => {
+      if (this.itemId !== id) return;   // the cursor moved on while the page loaded
       const frame = portraits.frame(id);
       if (frame) this.draw(id, frame);
     }).catch((err: unknown) => {

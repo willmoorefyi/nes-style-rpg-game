@@ -12,8 +12,9 @@ import { ItemEffects } from '../systems/ItemEffects.js';
 import { targetRows } from '../ui/partyTargetLabel.js';
 import { initialItemTargetIndex } from '../entities/partyTargets.js';
 import { FONT_SIZE, MENU_LINE_HEIGHT, SCREEN_MARGIN } from '../core/LayoutConstants.js';
-import { weaponPortraits, type PortraitSource } from '../rendering/WeaponPortraits.js';
-import { ItemMenuCard, isGear } from './itemMenu/ItemMenuCard.js';
+import { itemPortraits, type PortraitSource } from '../rendering/ItemPortraits.js';
+import { ItemMenuCard, MENU_IMAGE_HEIGHT, isGear } from './itemMenu/ItemMenuCard.js';
+import { ItemMenuPicture, type PictureRect } from './itemMenu/ItemMenuPicture.js';
 
 type Phase = 'selectItem' | 'selectTarget' | 'confirm';
 
@@ -38,6 +39,7 @@ export class ItemMenuScene implements Scene {
   private readonly descWindow = new HelpWindow();
   private readonly resultText: BitmapText;
   private readonly card: ItemMenuCard;
+  private readonly picture: ItemMenuPicture;
   private itemMenu!: Menu;
   private targetMenu?: Menu;
   private partyRows: BitmapText[] = [];
@@ -45,12 +47,15 @@ export class ItemMenuScene implements Scene {
   private phase: Phase = 'selectItem';
   private selectedItemId = '';
 
-  /** `portraits`: the weapon pictures of the item card (tests pass a stub). */
-  constructor(private readonly game: Game, portraits: PortraitSource = weaponPortraits) {
+  /** `portraits`: the pictures of the item card and of the other rows (tests pass a stub). */
+  constructor(private readonly game: Game, private readonly portraits: PortraitSource = itemPortraits) {
     // the card sits one cursor width in, lined up with the party rows
     this.card = new ItemMenuCard(this.partyWindow.contentWidth - MENU_LINE_HEIGHT, portraits);
     this.card.position.set(this.partyWindow.contentX + MENU_LINE_HEIGHT, this.partyWindow.contentY);
-    this.partyWindow.addChild(this.card);
+    // pass IA: a consumable's or key item's picture, bottom-aligned in the same window under the party rows
+    this.picture = new ItemMenuPicture(this.partyWindow.contentWidth - MENU_LINE_HEIGHT, portraits);
+    this.picture.position.set(this.card.position.x, this.partyWindow.contentY + this.partyWindow.contentHeight - MENU_IMAGE_HEIGHT);
+    this.partyWindow.addChild(this.card, this.picture);
     this.resultText = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
     this.resultText.position.set(this.partyWindow.contentX, this.partyWindow.contentY + 5 * MENU_LINE_HEIGHT);
     this.partyWindow.addChild(this.resultText);
@@ -63,6 +68,8 @@ export class ItemMenuScene implements Scene {
     this.resultText.text = '';
     this.showParty(false);
     this.buildItemMenu();
+    this.portraits.loadIndex().then(() => { if (this.phase === 'selectItem') this.updateDescription(); })
+      .catch((err: unknown) => console.error('Item menu: the row could not be refreshed after the picture index loaded', err));
   }
 
   /** The help bar's text (the highlighted item's description). */
@@ -86,8 +93,11 @@ export class ItemMenuScene implements Scene {
   get confirmPrompt(): string { return this.confirmBox?.prompt ?? ''; }
   /** The item card's text lines with their top y (gear under the cursor), else []. */
   get cardLines(): Array<{ text: string; y: number }> { return this.card.lines; }
-  /** The weapon id whose picture the card draws, or null. */
+  /** The item id whose picture the card draws (gear), or null. */
   get cardImage(): string | null { return this.card.imageId; }
+  /** The item id whose picture is drawn under the party rows (a consumable or key item), and where in the party window. */
+  get rowPicture(): string | null { return this.picture.imageId; }
+  get rowPictureRect(): PictureRect | null { return this.picture.imageRect; }
   /** `Can equip: <names>` under the card, or ''. */
   get canEquipLine(): string { return this.card.canEquipLine; }
   get listRect(): ItemMenuRect { return { ...ITEM_LIST_RECT }; }
@@ -175,6 +185,7 @@ export class ItemMenuScene implements Scene {
     this.descWindow.setText(gear ? `${item?.description ?? ''} Equip it from the Equip menu.`.trimStart() : item?.description ?? '');
     // pass ID: on gear the card takes the place of the party rows (and of the last result, which returns with them)
     this.card.show(this.phase === 'selectItem' ? item : undefined, this.game.party.all);
+    this.picture.show(gear ? undefined : item);
     for (const t of this.partyRows) t.visible = !this.card.visible;
     this.resultText.visible = !this.card.visible;
   }

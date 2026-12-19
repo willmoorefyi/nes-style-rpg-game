@@ -8,7 +8,7 @@ import { FONT_SIZE } from '../../core/LayoutConstants.js';
 import { ShopDetailPanel, DETAIL_RECT, type ShopRect } from './ShopDetailPanel.js';
 import { CHOICE_RECT, GOLD_RECT, listRect } from './shopLayout.js';
 import type { EquipNowPrompt } from './EquipNowPrompt.js';
-import type { PortraitSource } from '../../rendering/WeaponPortraits.js';
+import type { PortraitSource } from '../../rendering/ItemPortraits.js';
 
 /**
  * The equipment and item shop's windows and the read-only view tests use (extracted from `ShopScene`, U revision 13).
@@ -55,7 +55,7 @@ export abstract class ShopSceneView {
   get detailLines(): Array<{ text: string; y: number }> { return this.detail.lines; }
   /** The item card's text lines (title, stats, effects, classes), with their top y inside the panel (pass ID). */
   get cardLines(): Array<{ text: string; y: number }> { return this.detail.cardLines; }
-  /** The weapon id whose picture the card draws, or null. */
+  /** The item id whose picture the card draws, or null. */
   get cardImage(): string | null { return this.detail.cardImage; }
   /** The help bar's text, or '' while it is hidden. */
   get helpText(): string { return this.help.visible ? this.help.text : ''; }

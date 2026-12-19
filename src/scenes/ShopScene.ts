@@ -4,7 +4,7 @@ import { Menu, type MenuItem } from '../ui/Menu.js';
 import { QuantitySelectorUI } from '../ui/QuantitySelector.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { buyItems, sellItems, listsGear, shopHelp } from './shop/shopLists.js';
-import { weaponPortraits, type PortraitSource } from '../rendering/WeaponPortraits.js';
+import { itemPortraits, type PortraitSource } from '../rendering/ItemPortraits.js';
 import { buy, sell, maxBuyQty, sellPrice } from './shop/shopTransaction.js';
 import { ShopSceneView } from './shop/ShopSceneView.js';
 import { EquipNowPrompt, offersEquipNow } from './shop/EquipNowPrompt.js';
@@ -24,8 +24,8 @@ export class ShopScene extends ShopSceneView implements Scene {
   /** Pass ID: whether the open list has the item card beside it; decided when the list opens, kept until it closes. */
   private withPanel = false;
 
-  /** `portraits`: the weapon pictures of the item card (tests pass a stub). */
-  constructor(private readonly game: Game, private readonly shopId: string, portraits: PortraitSource = weaponPortraits) {
+  /** `portraits`: the pictures of the item card (tests pass a stub). */
+  constructor(private readonly game: Game, private readonly shopId: string, private readonly portraits: PortraitSource = itemPortraits) {
     super(portraits);
   }
 
@@ -34,6 +34,9 @@ export class ShopScene extends ShopSceneView implements Scene {
     this.message = '';
     this.buildChoiceMenu();
     this.updateGold();
+    // pass IA: the picture index, so a card knows which items have a picture before it is first shown
+    this.portraits.loadIndex().then(() => { if (this.detail.visible) this.refreshSelection(); })
+      .catch((err: unknown) => console.error('Shop: the item card could not be refreshed after the picture index loaded', err));
   }
 
   private buildChoiceMenu(): void {
@@ -62,8 +65,8 @@ export class ShopScene extends ShopSceneView implements Scene {
     this.state = this.isBuying ? 'buy' : 'sell';
     this.choiceMenu.setActive(false); // focus moves to the list: the Buy/Sell cursor turns grey (E3)
     this.itemWindow.visible = true;
-    // the card shows whenever the list holds gear: buying in an equipment shop, selling (any shop) with gear in the bag
-    this.withPanel = listsGear(this.listSource());
+    // the card shows while buying (pass IA, B2: item shops too) and while selling (any shop) with gear in the bag
+    this.withPanel = this.isBuying ? this.listSource().length > 0 : listsGear(this.listSource());
     this.buildItemMenu();
   }
 

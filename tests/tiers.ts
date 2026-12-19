@@ -97,7 +97,7 @@ export const VERIFY_GROUPS: ReadonlyArray<{ why: string; files: readonly string[
       'tests/data/siteTexturesClassic.test.ts', 'tests/data/siteTexturesCs2Rebuild.test.ts',
       'tests/data/siteTexturesCs3.test.ts', 'tests/data/siteTexturesCs4.test.ts',
       'tests/data/siteTexturesIce.test.ts', 'tests/data/siteTreasure.test.ts', 'tests/data/siteWorld.test.ts',
-      'tests/data/weaponPortraitsRebuild.test.ts',   // pass ID: the item cards' weapon pictures rebuild
+      'tests/data/itemPortraitsRebuild.test.ts',   // pass IA: the item cards' pictures rebuild
     ],
   },
   {

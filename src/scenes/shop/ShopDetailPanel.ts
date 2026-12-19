@@ -1,7 +1,7 @@
 import { BitmapText } from 'pixi.js';
 import type { ItemData } from '../../types/index.js';
 import type { Character } from '../../entities/Character.js';
-import type { PortraitSource } from '../../rendering/WeaponPortraits.js';
+import type { PortraitSource } from '../../rendering/ItemPortraits.js';
 import { Window } from '../../ui/Window.js';
 import { NES_FONT } from '../../ui/NESFont.js';
 import { ItemDetailCard, CARD_LINE_STEP } from '../../ui/itemDetail/ItemDetailCard.js';
@@ -12,15 +12,15 @@ import { FONT_SIZE } from '../../core/LayoutConstants.js';
 import { DETAIL_RECT } from './shopLayout.js';
 
 export { DETAIL_RECT, type ShopRect } from './shopLayout.js';
-/** The height kept for a weapon's picture (pass ID). */
+/** The height kept for an item's picture (pass ID). */
 export const SHOP_IMAGE_HEIGHT = 150;
 /** Between the card and the party's comparison rows. */
 const PARTY_GAP = 8;
 
 /**
- * The shop's detail panel: the item card (pass ID: a weapon's picture, the title, stats, effects and classes) and,
+ * The shop's detail panel: the item card (pass ID: the item's picture, the title, stats, effects and classes) and,
  * for gear, one comparison line per member (MS-5). The item's description is shown once, in the shop's help bar, not
- * here; an item that is not gear (a potion on the sell list) shows its title and kind only.
+ * here; an item that is not gear (a potion) shows its picture when it has one (pass IA), its title and kind.
  */
 export class ShopDetailPanel {
   readonly window = new Window({ ...DETAIL_RECT });
@@ -47,7 +47,7 @@ export class ShopDetailPanel {
   get cardLines(): Array<{ text: string; y: number }> {
     return this.card.lines.map((l) => ({ text: l.text, y: l.y + this.card.position.y }));
   }
-  /** The weapon id whose picture is drawn, or null. */
+  /** The item id whose picture is drawn, or null. */
   get cardImage(): string | null { return this.card.imageId; }
   /** The picture's rectangle inside the panel, or null. */
   get cardImageRect(): { x: number; y: number; width: number; height: number } | null {

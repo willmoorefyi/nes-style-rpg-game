@@ -10,7 +10,7 @@ import type { Game } from '../../src/core/Game.js';
 import type { MapData } from '../../src/types/index.js';
 import { createMockGame, createMapData } from '../helpers/testUtils.js';
 import { loadRealRegistries, tapInput, visibleLabels } from '../helpers/realData.js';
-import { stubPortraits } from '../helpers/portraitStub.js';
+import { stubPortraits, type StubOptions } from '../helpers/portraitStub.js';
 
 beforeAll(loadRealRegistries);
 
@@ -262,18 +262,18 @@ describe('U8: the item target cursor starts on who needs the item', () => {
 });
 
 describe('pass ID: the item card in the Item menu', () => {
-  function open(classes: Array<[string, string]>, items: Record<string, number>) {
+  function open(classes: Array<[string, string]>, items: Record<string, number>, stub: StubOptions = {}, camp = false) {
     const input = tapInput();
     const party = new PartyManager();
     for (const [name, cls] of classes) party.add(new Character({ name, classData: ClassRegistry.getClass(cls)! }));
     const inventory = new Inventory();
     for (const [id, n] of Object.entries(items)) inventory.add(id, n);
-    const game = { input, party, inventory, scenes: { pop: vi.fn(), get: vi.fn() } };
-    const portraits = stubPortraits();
+    const game = { input, party, inventory, scenes: { pop: vi.fn(), get: vi.fn(() => ({ canCamp: () => camp })) } };
+    const portraits = stubPortraits(stub);
     const menu = new ItemMenuScene(game as unknown as Game, portraits);
     menu.enter();
     const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => menu.update(1));
-    return { menu, tap };
+    return { menu, tap, portraits };
   }
 
   it('a weapon: its picture, the card text and who can equip it; a copy class is listed when its base class can', () => {
@@ -288,7 +288,7 @@ describe('pass ID: the item card in the Item menu', () => {
     expect(bottom).toBeLessThanOrEqual(menu.partyRect.height - 48);
   });
 
-  it('armour: a text card without a picture; nobody able reads "no one"', () => {
+  it('armour with no picture yet: a text card; nobody able reads "no one"', () => {
     const { menu, tap } = open([['W.MAG', 'white_mage']], { chain_mail: 1, potion: 1 });
     expect(menu.cardImage).toBeNull();
     expect(menu.cardLines.map((l) => l.text)).toEqual(['Chain Mail  Armor', 'DEF 15  EVADE -15', 'Classes: WAR RDM KNT NIN RDW']);
@@ -299,5 +299,74 @@ describe('pass ID: the item card in the Item menu', () => {
     expect(menu.cardImage).toBeNull();
     expect(menu.partyLabels).toHaveLength(1);
     expect(menu.helpText).toBe('Restores 30 HP to one ally.');
+    expect(menu.rowPicture).toBeNull();   // the Potion has no picture yet (pending)
   });
+
+  describe('pass IA (B3): the picture under the party rows on a consumable or key-item row', () => {
+  const PARTY: Array<[string, string]> = [['FGHTR', 'warrior'], ['THIEF', 'thief'], ['W.MAG', 'white_mage'], ['B.MAG', 'black_mage']];
+  const extra = { potion: { w: 110, h: 150 }, tent: { w: 150, h: 130 }, lute: { w: 150, h: 150 }, chain_mail: { w: 140, h: 150 } };
+
+  it('a consumable: the party rows stay and the picture is bottom-aligned in the party window, clear of the rows and the result line', () => {
+    const { menu } = open(PARTY, { potion: 1 }, { extra });
+    expect(menu.partyLabels).toHaveLength(4);
+    expect(menu.rowPicture).toBe('potion');
+    expect(menu.cardImage).toBeNull();
+    const r = menu.rowPictureRect!;
+    const content = { x: 24 + 36, right: menu.partyRect.width - 24, bottom: menu.partyRect.height - 24 };
+    expect(content.right - content.x).toBe(796);
+    expect(r.y + r.height).toBe(content.bottom);
+    expect(r.height).toBeLessThanOrEqual(220);
+    expect(r.x >= content.x && r.x + r.width <= content.right).toBe(true);
+    // the four party rows and the result line (row 6) end at y 24 + 6 * 36 = 240 of the window
+    expect(r.y).toBeGreaterThanOrEqual(24 + 6 * 36);
+    // a 150 px picture is shown between 1x and 2x: never shrunk (220 / 150)
+    expect(r.height / 150).toBeCloseTo(220 / 150, 5);
+  });
+
+  it('the picture stays while a target is chosen and comes back with the list', () => {
+    const { menu, tap } = open(PARTY, { potion: 2 }, { extra });
+    tap('confirm'); // the Potion: choose who
+    expect(menu.targetIndex).toBeGreaterThanOrEqual(0);
+    expect(menu.rowPicture).toBe('potion');
+    tap('confirm'); // used
+    expect(menu.resultMessage).not.toBe('');
+    expect(menu.rowPicture).toBe('potion');
+  });
+
+  it('the picture stays while the Tent asks to confirm', () => {
+    const { menu, tap } = open(PARTY, { tent: 1 }, { extra }, true);
+    tap('confirm');
+    expect(menu.confirmPrompt).not.toBe('');
+    expect(menu.rowPicture).toBe('tent');
+  });
+
+  it('a key item shows its picture; a gear row shows the card (with its own picture) and no row picture; an item with no frame shows none', () => {
+    const { menu, tap } = open(PARTY, { lute: 1, chain_mail: 1, antidote: 1 }, { extra });
+    expect(menu.rowPicture).toBe('lute');
+    expect(menu.partyLabels).toHaveLength(4);
+    tap('down'); // the Chain Mail
+    expect(menu.rowPicture).toBeNull();
+    expect(menu.rowPictureRect).toBeNull();
+    expect(menu.cardImage).toBe('chain_mail');
+    expect(menu.cardLines[0].y).toBe(220 + 8);
+    tap('down'); // the Antidote: no picture yet
+    expect(menu.rowPicture).toBeNull();
+    expect(menu.partyLabels).toHaveLength(4);
+    tap('up');
+    tap('up');
+    expect(menu.rowPicture).toBe('lute');
+  });
+
+  it('the page loads only when a row needs it; an index that arrives late shows the picture on the open row', async () => {
+    const { menu, portraits } = open(PARTY, { potion: 1 }, { extra, loaded: false });
+    expect(portraits.loads).toBe(1);
+    expect(menu.rowPicture).toBeNull();
+    await portraits.finish();
+    expect(menu.rowPicture).toBe('potion');
+    const late = open(PARTY, { potion: 1 }, { extra, index: false });
+    expect(late.menu.rowPicture).toBeNull();
+    await late.portraits.finishIndex();
+    expect(late.menu.rowPicture).toBe('potion');
+  });
+});
 });

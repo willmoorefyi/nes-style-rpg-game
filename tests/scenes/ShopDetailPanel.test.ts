@@ -11,17 +11,17 @@ import { ItemRegistry } from '../../src/data/ItemRegistry.js';
 import { ShopScene } from '../../src/scenes/ShopScene.js';
 import { ShopDetailPanel, DETAIL_RECT } from '../../src/scenes/shop/ShopDetailPanel.js';
 import { allTexts, loadRealRegistries, tapInput } from '../helpers/realData.js';
-import { stubPortraits } from '../helpers/portraitStub.js';
+import { stubPortraits, type StubOptions } from '../helpers/portraitStub.js';
 
 beforeAll(loadRealRegistries);
 
-function open(shopId: string, inv: Record<string, number> = {}) {
+function open(shopId: string, inv: Record<string, number> = {}, stub: StubOptions = {}) {
   const input = tapInput();
   const all = ['warrior', 'thief', 'white_mage', 'black_mage'].map((cls, i) => new Character({ name: `M${i}`, classData: ClassRegistry.getClass(cls)! }));
   const inventory = new Inventory();
   for (const [id, n] of Object.entries(inv)) inventory.add(id, n);
   const game = { input, inventory, party: { all, gold: 10000, addGold: vi.fn(), spendGold: vi.fn(() => true) }, events: { emit: vi.fn() }, scenes: { pop: vi.fn() } };
-  const scene = new ShopScene(game as unknown as Game, shopId, stubPortraits());
+  const scene = new ShopScene(game as unknown as Game, shopId, stubPortraits(stub));
   scene.enter();
   const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => scene.update(1));
   return { scene, tap };
@@ -55,14 +55,43 @@ describe('T6f: the help bar shows item descriptions; the detail panel does not r
     }
   });
 
-  it('an item shop has no panel while buying, but the help bar describes the item; it hides with the list', () => {
+  it('pass IA (B2): an item shop shows the panel while buying (title only until the Potion has a picture); the help bar describes the item; both hide with the list', () => {
     const { scene, tap } = open('cornelia_item');
     expect(scene.helpText).toBe('');
     tap('confirm'); // Buy: Potion
-    expect(scene.detailVisible).toBe(false);
+    expect(scene.detailVisible).toBe(true);
+    expect(scene.itemWindowRect.x + scene.itemWindowRect.width).toBeLessThanOrEqual(scene.detailWindowRect.x);
+    expect(scene.cardLines).toEqual([{ text: 'Potion  Item', y: WINDOW_PADDING }]);
+    expect(scene.cardImage).toBeNull();
+    expect(scene.detailLines).toEqual([]);
     expect(scene.helpText).toBe('Restores 30 HP to one ally.');
     tap('cancel');
+    expect(scene.detailVisible).toBe(false);
     expect(scene.helpText).toBe('');
+  });
+
+  it('pass IA (B2): buying a potion that has a picture: the picture above the title, the description on the help bar only', () => {
+    const { scene, tap } = open('cornelia_item', {}, { extra: { potion: { w: 110, h: 150 } } });
+    tap('confirm'); // Buy: Potion
+    expect(scene.cardImage).toBe('potion');
+    expect(scene.cardLines).toEqual([{ text: 'Potion  Item', y: WINDOW_PADDING + 150 + 8 }]);
+    expect(scene.detailLines).toEqual([]);
+    const shown = allTexts(scene.container).map((t) => t.text.replace(/\n/g, ' '));
+    expect(shown.filter((t) => t === 'Restores 30 HP to one ally.')).toHaveLength(1);
+  });
+
+  it('pass IA: an index that arrives after the list opened shows the picture on the open card', async () => {
+    const stub = stubPortraits({ index: false });
+    const input = tapInput();
+    const game = { input, inventory: new Inventory(), party: { all: [], gold: 10000, addGold: vi.fn(), spendGold: vi.fn(() => true) }, events: { emit: vi.fn() }, scenes: { pop: vi.fn() } };
+    const scene = new ShopScene(game as unknown as Game, 'cornelia_weapon', stub);
+    scene.enter();
+    input.tap('confirm', () => scene.update(1)); // Buy: the Wooden Nunchaku
+    expect(scene.cardImage).toBeNull();
+    expect(scene.cardLines[0].y).toBe(WINDOW_PADDING);
+    await stub.finishIndex();
+    expect(scene.cardImage).toBe('wooden_nunchaku');
+    expect(scene.cardLines[0].y).toBe(WINDOW_PADDING + 150 + 8);
   });
 
   it('selling also shows the description', () => {
@@ -84,7 +113,9 @@ describe('T6f: the help bar shows item descriptions; the detail panel does not r
     for (const f of ['ShopScene.ts', 'shop/ShopDetailPanel.ts', 'shop/shopLists.ts', 'shop/spellLearners.ts', 'MagicShopScene.ts', 'EquipScene.ts',
       // pass ID: the item menu and the item card's files
       'ItemMenuScene.ts', 'itemMenu/ItemMenuCard.ts', '../ui/itemDetail/ItemDetailCard.ts', '../ui/itemDetail/itemDetailLines.ts',
-      '../ui/itemDetail/portraitScale.ts', '../rendering/WeaponPortraits.ts', '../data/ItemDetailLabels.ts']) {
+      '../ui/itemDetail/portraitScale.ts', '../rendering/ItemPortraits.ts', '../data/ItemDetailLabels.ts',
+      // pass IA: the Item menu's picture on consumable and key rows
+      'itemMenu/ItemMenuPicture.ts']) {
       const lines = (readFileSync(resolve(root, f), 'utf-8').match(/\n/g) ?? []).length; // as `wc -l`
       expect(lines, f).toBeLessThan(250);
     }
@@ -101,7 +132,7 @@ describe('pass ID: the item card in the shop panel', () => {
     expect(scene.detailLines.map((l) => l.text)).toEqual(['M0  n/a', 'M1  n/a', 'M2  n/a', 'M3  n/a']);
   });
 
-  it('selling with gear in the bag shows the panel in any shop, with the comparison rows; a potion row shows a text card only', () => {
+  it('selling with gear in the bag shows the panel in any shop, with the comparison rows; a potion row with no picture yet shows a text card only', () => {
     const { scene, tap } = open('cornelia_item', { rapier: 1, potion: 2 });
     tap('down'); // Sell
     tap('confirm');
@@ -147,6 +178,28 @@ describe('pass ID: the item card in the shop panel', () => {
     tap('cancel');
     tap('confirm');
     expect(scene.detailVisible).toBe(false);
+  });
+
+  it('pass IA: the worst cases fit the panel once armour has pictures (re-measured: white_robe, ribbon and procape with a picture and four comparison rows inside the 536 px content)', () => {
+    const panel = new ShopDetailPanel(stubPortraits({ extra: { white_robe: { w: 130, h: 150 }, ribbon: { w: 150, h: 120 }, procape: { w: 140, h: 150 } } }));
+    const all = ['warrior', 'thief', 'white_mage', 'black_mage'].map((cls) => new Character({ name: 'FGHTR2', classData: ClassRegistry.getClass(cls)! }));
+    expect(DETAIL_RECT.height - 2 * WINDOW_PADDING).toBe(536);
+    const heights: Record<string, number> = {};
+    for (const id of ['white_robe', 'ribbon', 'procape']) {
+      panel.show(ItemRegistry.getItem(id)!, all);
+      const img = panel.cardImageRect!;
+      const card = panel.cardLines;
+      const rows = panel.lines;
+      expect(panel.cardImage, id).toBe(id);
+      expect(rows, id).toHaveLength(4);
+      expect(img.y, id).toBeGreaterThanOrEqual(WINDOW_PADDING);
+      expect(img.y + img.height, id).toBeLessThanOrEqual(card[0].y);
+      const ys = [...card, ...rows].map((l) => l.y);
+      for (let i = 1; i < ys.length; i++) expect(ys[i] - ys[i - 1], `${id} line ${i}`).toBeGreaterThanOrEqual(LINE_HEIGHT);
+      heights[id] = ys[ys.length - 1] + LINE_HEIGHT - WINDOW_PADDING;
+      expect(heights[id], id).toBeLessThanOrEqual(536);
+    }
+    expect(heights).toEqual({ white_robe: 452, ribbon: 420, procape: 420 });
   });
 
   it('the worst cases fit the panel: the picture, the card text and the party rows never overlap', () => {
