@@ -14,6 +14,7 @@ import { validateEnemyData, validateMapData, validateShopData, validateCharacter
 import { validateSpellEffects, validateStatusVisuals } from './schemaValidationFx.js';
 import type { SpellEffectsData, StatusVisualsData } from '../types/fxData.js';
 import { validateBestiary } from './bestiaryValidation.js';
+import { validateItemDetail } from '../data/ItemDetailLabels.js';
 
 export class DataLoader {
   constructor(private assets: AssetLoader) {}
@@ -112,6 +113,11 @@ export class DataLoader {
   /** assets/data/bestiary.yaml: bad keys are logged and take their defaults (validateBestiary). */
   async loadBestiary(path: string): Promise<ReturnType<typeof validateBestiary>> {
     return validateBestiary(await this.assets.loadYaml<unknown>(path), path);
+  }
+
+  /** assets/data/item-detail.yaml (pass ID): the item card's slot and weapon-family labels; bad keys are logged. */
+  async loadItemDetail(path: string): Promise<ReturnType<typeof validateItemDetail>> {
+    return validateItemDetail(await this.assets.loadYaml<unknown>(path), path);
   }
 
   private assertArray(data: unknown, typeName: string): void {

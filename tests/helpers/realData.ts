@@ -8,6 +8,7 @@ import { ClassRegistry } from '../../src/data/ClassRegistry.js';
 import { ItemRegistry } from '../../src/data/ItemRegistry.js';
 import { SpellRegistry } from '../../src/data/SpellRegistry.js';
 import { ShopRegistry } from '../../src/data/ShopRegistry.js';
+import { ItemDetailLabels, validateItemDetail, type ItemDetailLabelData } from '../../src/data/ItemDetailLabels.js';
 import type { DataLoader } from '../../src/core/DataLoader.js';
 import type { CharacterClassData, ItemData, ShopData, SpellData } from '../../src/types/index.js';
 import type { InputAction } from '../../src/core/InputManager.js';
@@ -31,6 +32,16 @@ export async function loadRealRegistries(): Promise<void> {
   await ItemRegistry.init(loader);
   await SpellRegistry.init(loader);
   await ShopRegistry.init(loader);
+  ItemDetailLabels.set(realItemLabels());
+}
+
+/** Pass ID: the item card's labels as the game loads them (item-detail.yaml and the bestiary's label maps). */
+export function realItemLabels(): ItemDetailLabelData {
+  const book = read<Pick<ItemDetailLabelData, 'elements' | 'families' | 'protections'>>('bestiary.yaml');
+  return {
+    ...validateItemDetail(read<unknown>('item-detail.yaml'), 'item-detail.yaml'),
+    elements: book.elements, families: book.families, protections: book.protections,
+  };
 }
 
 /** Every BitmapText under `root`, depth first. */

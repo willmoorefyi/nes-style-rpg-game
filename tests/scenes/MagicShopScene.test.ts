@@ -11,6 +11,7 @@ import { PartyManager } from '../../src/entities/PartyManager.js';
 import { Inventory } from '../../src/entities/Inventory.js';
 import { learnersLine } from '../../src/scenes/shop/spellLearners.js';
 import { classLabel } from '../../src/data/classLabel.js';
+import { stubPortraits } from '../helpers/portraitStub.js';
 
 beforeAll(loadRealRegistries);
 
@@ -167,7 +168,7 @@ describe('E4: learning a spell takes a spell and a member, with no slot step', (
     const shopParty = new PartyManager();
     shopParty.add(new Character({ name: 'A', classData: ClassRegistry.getClass('warrior')! }));
     const shop = new ShopScene({ input, inventory: new Inventory(), party: shopParty, events: { emit: vi.fn() },
-      scenes: { pop: vi.fn() } } as unknown as Game, 'cornelia_weapon');
+      scenes: { pop: vi.fn() } } as unknown as Game, 'cornelia_weapon', stubPortraits());
     shop.enter();
     input.tap('confirm', () => shop.update(1)); // Buy: the comparison panel opens
     expect(scene.listRect).toEqual(shop.itemWindowRect);

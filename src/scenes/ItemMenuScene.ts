@@ -12,6 +12,8 @@ import { ItemEffects } from '../systems/ItemEffects.js';
 import { targetRows } from '../ui/partyTargetLabel.js';
 import { initialItemTargetIndex } from '../entities/partyTargets.js';
 import { FONT_SIZE, MENU_LINE_HEIGHT, SCREEN_MARGIN } from '../core/LayoutConstants.js';
+import { weaponPortraits, type PortraitSource } from '../rendering/WeaponPortraits.js';
+import { ItemMenuCard, isGear } from './itemMenu/ItemMenuCard.js';
 
 type Phase = 'selectItem' | 'selectTarget' | 'confirm';
 
@@ -19,7 +21,7 @@ type Phase = 'selectItem' | 'selectTarget' | 'confirm';
 export interface ItemMenuRect { x: number; y: number; width: number; height: number }
 
 const WINDOW_HEIGHT = HELP_RECT.y - 2 * SCREEN_MARGIN;
-/** The item list (left) and the always-visible party window (right) never overlap (E7). */
+/** The item list (left) and the party window (right: the party rows, or the item card on gear, pass ID) never overlap (E7). */
 export const ITEM_LIST_RECT: ItemMenuRect = { x: SCREEN_MARGIN, y: SCREEN_MARGIN, width: 1000 - SCREEN_MARGIN, height: WINDOW_HEIGHT };
 export const ITEM_PARTY_RECT: ItemMenuRect = { x: 1016, y: SCREEN_MARGIN, width: 1896 - 1016, height: WINDOW_HEIGHT };
 
@@ -35,6 +37,7 @@ export class ItemMenuScene implements Scene {
   private readonly partyWindow = new Window({ ...ITEM_PARTY_RECT });
   private readonly descWindow = new HelpWindow();
   private readonly resultText: BitmapText;
+  private readonly card: ItemMenuCard;
   private itemMenu!: Menu;
   private targetMenu?: Menu;
   private partyRows: BitmapText[] = [];
@@ -42,7 +45,12 @@ export class ItemMenuScene implements Scene {
   private phase: Phase = 'selectItem';
   private selectedItemId = '';
 
-  constructor(private readonly game: Game) {
+  /** `portraits`: the weapon pictures of the item card (tests pass a stub). */
+  constructor(private readonly game: Game, portraits: PortraitSource = weaponPortraits) {
+    // the card sits one cursor width in, lined up with the party rows
+    this.card = new ItemMenuCard(this.partyWindow.contentWidth - MENU_LINE_HEIGHT, portraits);
+    this.card.position.set(this.partyWindow.contentX + MENU_LINE_HEIGHT, this.partyWindow.contentY);
+    this.partyWindow.addChild(this.card);
     this.resultText = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
     this.resultText.position.set(this.partyWindow.contentX, this.partyWindow.contentY + 5 * MENU_LINE_HEIGHT);
     this.partyWindow.addChild(this.resultText);
@@ -53,8 +61,8 @@ export class ItemMenuScene implements Scene {
     this.phase = 'selectItem';
     this.closeConfirm();
     this.resultText.text = '';
-    this.buildItemMenu();
     this.showParty(false);
+    this.buildItemMenu();
   }
 
   /** The help bar's text (the highlighted item's description). */
@@ -67,14 +75,21 @@ export class ItemMenuScene implements Scene {
   get itemRows(): Array<{ label: string; enabled: boolean }> {
     return this.listItems().map((i) => ({ label: i.label, enabled: i.enabled !== false }));
   }
-  /** The party window's rows (`NAME  HP cur/max  STATUS`). */
+  /** The party window's rows (`NAME  HP cur/max  STATUS`); [] while the item card is shown in their place. */
   get partyLabels(): string[] {
+    if (this.card.visible) return [];
     return this.targetMenu ? this.targetRows().map((r) => r.label) : this.partyRows.map((t) => t.text);
   }
   /** The target cursor while choosing who gets the item, or -1. */
   get targetIndex(): number { return this.targetMenu?.selectedIndex ?? -1; }
   /** The Yes/No prompt's text, or '' when none is open. */
   get confirmPrompt(): string { return this.confirmBox?.prompt ?? ''; }
+  /** The item card's text lines with their top y (gear under the cursor), else []. */
+  get cardLines(): Array<{ text: string; y: number }> { return this.card.lines; }
+  /** The weapon id whose picture the card draws, or null. */
+  get cardImage(): string | null { return this.card.imageId; }
+  /** `Can equip: <names>` under the card, or ''. */
+  get canEquipLine(): string { return this.card.canEquipLine; }
   get listRect(): ItemMenuRect { return { ...ITEM_LIST_RECT }; }
   get partyRect(): ItemMenuRect { return { ...ITEM_PARTY_RECT }; }
 
@@ -110,7 +125,7 @@ export class ItemMenuScene implements Scene {
     return targetRows(this.game.party.all);
   }
 
-  /** The party's HP and status, always shown; `asTargets` puts the cursor on it to pick who gets the item. */
+  /** The party's HP and status; `asTargets` puts the cursor on it to pick who gets the item. */
   private showParty(asTargets: boolean): void {
     for (const t of this.partyRows) this.partyWindow.removeChild(t);
     this.partyRows = [];
@@ -156,8 +171,12 @@ export class ItemMenuScene implements Scene {
 
   private updateDescription(): void {
     const item = ItemRegistry.getItem(this.itemMenu.selectedItem.value);
-    const gear = item?.type === 'weapon' || item?.type === 'armor';
-    this.descWindow.setText(gear ? 'Equip it from the Equip menu.' : item?.description ?? '');
+    const gear = isGear(item);
+    this.descWindow.setText(gear ? `${item?.description ?? ''} Equip it from the Equip menu.`.trimStart() : item?.description ?? '');
+    // pass ID: on gear the card takes the place of the party rows (and of the last result, which returns with them)
+    this.card.show(this.phase === 'selectItem' ? item : undefined, this.game.party.all);
+    for (const t of this.partyRows) t.visible = !this.card.visible;
+    this.resultText.visible = !this.card.visible;
   }
 
   private onItemSelect(item: MenuItem): void {
@@ -212,7 +231,7 @@ export class ItemMenuScene implements Scene {
   /** Back to the list, keeping its place, with the party's new HP shown. */
   private backToItems(): void {
     this.phase = 'selectItem';
-    this.buildItemMenu(true);
     this.showParty(false);
+    this.buildItemMenu(true);
   }
 }

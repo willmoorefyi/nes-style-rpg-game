@@ -1,0 +1,8 @@
+# Pass ID (the item detail view, 2026-12-18): the labels of the item card (the shop's detail panel and the Item menu)
+# that no other data file has. Element, enemy-family and protection labels are the bestiary's
+# (assets/data/bestiary.yaml: elements, families, protections), so the card says what the bestiary says.
+slots: {weapon: Weapon, armor: Armor, shield: Shield, helmet: Helmet, hands: Hands}
+weaponFamilies: {sword: Sword, great_sword: Great Sword, katana: Katana, rapier: Rapier, knife: Knife, axe: Axe,
+  hammer: Hammer, staff: Staff, nunchaku: Nunchaku, claw: Claw}
+# the kind shown after the name of an item that is not gear (the shop's sell list)
+item: Item

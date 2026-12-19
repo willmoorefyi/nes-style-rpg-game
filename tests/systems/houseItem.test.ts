@@ -14,6 +14,7 @@ import type { Game } from '../../src/core/Game.js';
 import type { MapData } from '../../src/types/index.js';
 import { createMapData, createMockGame } from '../helpers/testUtils.js';
 import { loadRealRegistries, tapInput, visibleLabels } from '../helpers/realData.js';
+import { stubPortraits } from '../helpers/portraitStub.js';
 
 beforeAll(loadRealRegistries);
 
@@ -49,7 +50,7 @@ describe('EQ: the House', () => {
     const exploration = new ExplorationScene(game as unknown as Game);
     await exploration.enter();
     game.scenes.get.mockImplementation((name: string) => (name === 'exploration' ? exploration : undefined));
-    const menu = new ItemMenuScene(game as unknown as Game);
+    const menu = new ItemMenuScene(game as unknown as Game, stubPortraits());
     menu.enter();
     const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => menu.update(1));
     tap('confirm'); // the House

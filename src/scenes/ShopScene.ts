@@ -3,7 +3,8 @@ import type { Game } from '../core/Game.js';
 import { Menu, type MenuItem } from '../ui/Menu.js';
 import { QuantitySelectorUI } from '../ui/QuantitySelector.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
-import { buyItems, sellItems, isEquipmentShop, shopHelp } from './shop/shopLists.js';
+import { buyItems, sellItems, listsGear, shopHelp } from './shop/shopLists.js';
+import { weaponPortraits, type PortraitSource } from '../rendering/WeaponPortraits.js';
 import { buy, sell, maxBuyQty, sellPrice } from './shop/shopTransaction.js';
 import { ShopSceneView } from './shop/ShopSceneView.js';
 import { EquipNowPrompt, offersEquipNow } from './shop/EquipNowPrompt.js';
@@ -20,9 +21,12 @@ export class ShopScene extends ShopSceneView implements Scene {
   private selectedItem?: ItemData;
   private selectedPrice = 0;
   private lastSelectedIndex = -1;
+  /** Pass ID: whether the open list has the item card beside it; decided when the list opens, kept until it closes. */
+  private withPanel = false;
 
-  constructor(private readonly game: Game, private readonly shopId: string) {
-    super();
+  /** `portraits`: the weapon pictures of the item card (tests pass a stub). */
+  constructor(private readonly game: Game, private readonly shopId: string, portraits: PortraitSource = weaponPortraits) {
+    super(portraits);
   }
 
   enter(): void {
@@ -58,16 +62,20 @@ export class ShopScene extends ShopSceneView implements Scene {
     this.state = this.isBuying ? 'buy' : 'sell';
     this.choiceMenu.setActive(false); // focus moves to the list: the Buy/Sell cursor turns grey (E3)
     this.itemWindow.visible = true;
+    // the card shows whenever the list holds gear: buying in an equipment shop, selling (any shop) with gear in the bag
+    this.withPanel = listsGear(this.listSource());
     this.buildItemMenu();
+  }
+
+  private listSource(): MenuItem[] {
+    return this.isBuying ? buyItems(this.shopId, this.game.party.gold, this.game.inventory) : sellItems(this.game.inventory);
   }
 
   /** `keepIndex`: rebuild with the cursor where it was (clamped), e.g. after a sale. */
   private buildItemMenu(keepIndex = false): void {
     const initialIndex = keepIndex && this.itemMenu ? this.itemMenu.selectedIndex : undefined;
     if (this.itemMenu) this.itemWindow.removeChild(this.itemMenu);
-    const items: MenuItem[] = this.isBuying
-      ? buyItems(this.shopId, this.game.party.gold, this.game.inventory)
-      : sellItems(this.game.inventory);
+    const items = this.listSource();
     if (items.length === 0) items.push({ label: '(Nothing)', value: '', enabled: false });
     this.listItems = items;
     this.itemMenu = new Menu({
@@ -82,7 +90,7 @@ export class ShopScene extends ShopSceneView implements Scene {
     });
     this.itemWindow.addChild(this.itemMenu);
     this.help.visible = true;
-    this.setDetailVisible(this.isBuying && isEquipmentShop(this.shopId));
+    this.setDetailVisible(this.withPanel);
     this.refreshSelection();
   }
 
@@ -191,7 +199,7 @@ export class ShopScene extends ShopSceneView implements Scene {
     }
   }
 
-  /** The help bar (any shop, unless a result shows) and, while buying equipment, the comparison panel follow the cursor. */
+  /** The help bar (any shop, unless a result shows) and the item card with its comparison rows follow the cursor. */
   private refreshSelection(): void {
     this.lastSelectedIndex = this.itemMenu?.selectedIndex ?? -1;
     const value = this.itemMenu?.selectedItem?.value;

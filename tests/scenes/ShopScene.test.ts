@@ -12,6 +12,7 @@ import { ItemRegistry } from '../../src/data/ItemRegistry.js';
 import { ShopRegistry } from '../../src/data/ShopRegistry.js';
 import type { ItemData, ShopData } from '../../src/types/index.js';
 import type { DataLoader } from '../../src/core/DataLoader.js';
+import { stubPortraits } from '../helpers/portraitStub.js';
 
 const mockPotion: ItemData = {
   id: 'potion',
@@ -126,7 +127,7 @@ describe('MS-5: shop layout, quantity total, result line and cursor', () => {
     const inventory = new Inventory();
     for (const [id, n] of Object.entries(inv)) inventory.add(id, n);
     const game = { input, inventory, party, events: { emit: vi.fn() }, scenes: { pop: vi.fn() } };
-    const scene = new ShopScene(game as unknown as Game, shopId);
+    const scene = new ShopScene(game as unknown as Game, shopId, stubPortraits());
     scene.enter();
     const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => scene.update(1));
     return { scene, tap, party, inventory };
@@ -141,7 +142,9 @@ describe('MS-5: shop layout, quantity total, result line and cursor', () => {
     const panel = scene.detailWindowRect;
     expect(list.x + list.width).toBeLessThanOrEqual(panel.x);
     const lines = scene.detailLines;
-    expect(lines).toHaveLength(5); // the item, then one line per member
+    expect(lines).toHaveLength(4); // one line per member (pass ID: the item's name and stats are on the card above)
+    expect(scene.cardLines[0].text.startsWith('Wooden Nunchaku')).toBe(true);
+    expect(Math.max(...scene.cardLines.map((l) => l.y))).toBeLessThan(lines[0].y);
     const contentBottom = panel.height - WINDOW_PADDING;
     for (const l of lines) expect(l.y + FONT_SIZE).toBeLessThanOrEqual(contentBottom);
     // closing the list gives it the full width back
@@ -369,11 +372,11 @@ describe('MS-5: shop layout, quantity total, result line and cursor', () => {
 
     it('the comparison panel follows each equip while the prompt repeats', async () => {
       const { scene, tap } = await buyRapiers(2);
-      expect(scene.detailLines[1].text).toMatch(/^FGHTR .*\+\d+$/);
+      expect(scene.detailLines[0].text).toMatch(/^FGHTR .*\+\d+$/);   // pass ID: the party rows start at index 0
       tap('confirm'); // FGHTR takes one; the prompt asks again for THIEF
       expect(scene.equipPromptRows).not.toEqual([]);
-      expect(scene.detailLines[1].text).toMatch(/^FGHTR .*->(\d+) {2}0$/);
-      expect(scene.detailLines[2].text).toMatch(/^THIEF .*\+\d+$/);
+      expect(scene.detailLines[0].text).toMatch(/^FGHTR .*->(\d+) {2}0$/);
+      expect(scene.detailLines[1].text).toMatch(/^THIEF .*\+\d+$/);
     });
 
     it('buying a Potion opens no prompt', async () => {

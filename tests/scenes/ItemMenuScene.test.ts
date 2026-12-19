@@ -10,6 +10,7 @@ import type { Game } from '../../src/core/Game.js';
 import type { MapData } from '../../src/types/index.js';
 import { createMockGame, createMapData } from '../helpers/testUtils.js';
 import { loadRealRegistries, tapInput, visibleLabels } from '../helpers/realData.js';
+import { stubPortraits } from '../helpers/portraitStub.js';
 
 beforeAll(loadRealRegistries);
 
@@ -27,7 +28,7 @@ async function tentOn(map: MapData) {
   const exploration = new ExplorationScene(game as unknown as Game);
   await exploration.enter();
   game.scenes.get.mockImplementation((name: string) => (name === 'exploration' ? exploration : undefined));
-  const menu = new ItemMenuScene(game as unknown as Game);
+  const menu = new ItemMenuScene(game as unknown as Game, stubPortraits());
   menu.enter();
   const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => menu.update(1));
   tap('confirm'); // the Tent (first and only item)
@@ -51,7 +52,7 @@ describe('MS-8: Tents and Cabins only where the map allows camping', () => {
 });
 
 describe('MS-7: the item menu shows descriptions and the targets\' HP and status', () => {
-  function open() {
+  function open(extra: Record<string, number> = {}) {
     const input = tapInput();
     const war = new Character({ name: 'FGHTR', classData: ClassRegistry.getClass('warrior')! });
     war.currentHp = 7;
@@ -64,8 +65,9 @@ describe('MS-7: the item menu shows descriptions and the targets\' HP and status
     const inventory = new Inventory();
     inventory.add('potion', 2);
     inventory.add('antidote', 1);
+    for (const [id, n] of Object.entries(extra)) inventory.add(id, n);
     const game = { input, party, inventory, scenes: { pop: vi.fn(), get: vi.fn() } };
-    const menu = new ItemMenuScene(game as unknown as Game);
+    const menu = new ItemMenuScene(game as unknown as Game, stubPortraits());
     menu.enter();
     const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => menu.update(1));
     return { menu, tap, war, mage };
@@ -92,6 +94,23 @@ describe('MS-7: the item menu shows descriptions and the targets\' HP and status
     tap('confirm'); // Potion
     tap('confirm'); // on FGHTR
     expect(menu.resultMessage).toContain('FGHTR recovers');
+  });
+
+  it('pass ID: the result is hidden under a card and back when the cursor returns to a consumable', () => {
+    const { menu, tap } = open({ rapier: 1 });
+    tap('confirm'); // Potion
+    tap('confirm'); // on FGHTR
+    const shows = (): boolean => visibleLabels(menu.container).some((l) => l.includes('FGHTR recovers'));
+    expect(shows()).toBe(true);
+    tap('down'); // Antidote
+    tap('down'); // Rapier: the card
+    expect(menu.cardLines.length).toBeGreaterThan(0);
+    expect(menu.resultMessage).toContain('FGHTR recovers');
+    expect(shows()).toBe(false);
+    tap('up');
+    expect(shows()).toBe(true);
+    tap('confirm'); // the Antidote is chosen: the old result clears
+    expect(menu.resultMessage).toBe('');
   });
 });
 
@@ -147,19 +166,32 @@ describe('E7: the field item menu: two columns, the cursor keeps its place, gear
     const inventory = new Inventory();
     for (const [id, n] of Object.entries(items)) inventory.add(id, n);
     const game = { input, party, inventory, scenes: { pop: vi.fn(), get: vi.fn() } };
-    const menu = new ItemMenuScene(game as unknown as Game);
+    const menu = new ItemMenuScene(game as unknown as Game, stubPortraits());
     menu.enter();
     const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => menu.update(1));
     return { menu, tap, war };
   }
 
-  it('the list and the party window do not overlap, and the party window is always shown', () => {
+  it('the list and the party window do not overlap; the party rows show on consumables and key items, the card on gear (pass ID)', () => {
     const { menu, war } = open({ potion: 2 });
     const a = menu.listRect;
     const b = menu.partyRect;
     expect(a.x + a.width <= b.x || b.x + b.width <= a.x).toBe(true);
     expect(menu.partyLabels).toHaveLength(1);
     expect(menu.partyLabels[0]).toContain(`HP   3/${String(war.maxHp).padStart(3)}`);
+    expect(menu.cardLines).toEqual([]);
+    const key = ItemRegistry.getAllByType('key')[0].id;
+    const { menu: mixed, tap } = open({ potion: 1, [key]: 1, rapier: 1 });
+    tap('down'); // the key item: still the party rows
+    expect(mixed.partyLabels).toHaveLength(1);
+    expect(mixed.cardLines).toEqual([]);
+    tap('down'); // the Rapier: the card takes their place
+    expect(mixed.partyLabels).toEqual([]);
+    expect(mixed.cardLines[0].text).toBe('Rapier');
+    expect(visibleLabels(mixed.container).some((l) => l.includes('HP   3/'))).toBe(false);
+    tap('up');
+    expect(mixed.partyLabels).toHaveLength(1);
+    expect(visibleLabels(mixed.container).some((l) => l.includes('HP   3/'))).toBe(true);
   });
 
   it('after using the item on row 3 the cursor stays on row 3', () => {
@@ -176,7 +208,8 @@ describe('E7: the field item menu: two columns, the cursor keeps its place, gear
     const { menu, tap } = open({ potion: 1, rapier: 1 });
     expect(menu.itemRows.map((r) => r.enabled)).toEqual([true, false]);
     tap('down');
-    expect(menu.helpText).toBe('Equip it from the Equip menu.');
+    // pass ID: the item's description first, then where to equip it
+    expect(menu.helpText).toBe(`${ItemRegistry.getItem('rapier')!.description} Equip it from the Equip menu.`);
   });
 });
 
@@ -199,7 +232,7 @@ describe('U8: the item target cursor starts on who needs the item', () => {
     inventory.add('phoenix_down', 1);
     inventory.add('antidote', 1);
     const game = { input, party, inventory, scenes: { pop: vi.fn(), get: vi.fn() } };
-    const menu = new ItemMenuScene(game as unknown as Game);
+    const menu = new ItemMenuScene(game as unknown as Game, stubPortraits());
     menu.enter();
     const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => menu.update(1));
     return { menu, tap, thief };
@@ -225,5 +258,46 @@ describe('U8: the item target cursor starts on who needs the item', () => {
     thief.statusTracker.apply('poison', 99);
     tap('confirm');
     expect(menu.targetIndex).toBe(1);
+  });
+});
+
+describe('pass ID: the item card in the Item menu', () => {
+  function open(classes: Array<[string, string]>, items: Record<string, number>) {
+    const input = tapInput();
+    const party = new PartyManager();
+    for (const [name, cls] of classes) party.add(new Character({ name, classData: ClassRegistry.getClass(cls)! }));
+    const inventory = new Inventory();
+    for (const [id, n] of Object.entries(items)) inventory.add(id, n);
+    const game = { input, party, inventory, scenes: { pop: vi.fn(), get: vi.fn() } };
+    const portraits = stubPortraits();
+    const menu = new ItemMenuScene(game as unknown as Game, portraits);
+    menu.enter();
+    const tap = (a: Parameters<typeof input.tap>[0]): void => input.tap(a, () => menu.update(1));
+    return { menu, tap };
+  }
+
+  it('a weapon: its picture, the card text and who can equip it; a copy class is listed when its base class can', () => {
+    expect(ClassRegistry.getClass('barbarian')!.copyOf).toBe('warrior');
+    const { menu } = open([['FGHTR', 'warrior'], ['BARB', 'barbarian'], ['W.MAG', 'white_mage'], ['B.MAG', 'black_mage']], { iron_sword: 1 });
+    expect(menu.cardImage).toBe('iron_sword');
+    expect(menu.cardLines.map((l) => l.text)).toEqual(['Iron Sword  Sword', 'ATK 13  HIT +10  CRIT 10', 'Classes: WAR RDM KNT RDW']);
+    expect(menu.canEquipLine).toBe('Can equip: FGHTR, BARB');
+    expect(menu.partyLabels).toEqual([]);
+    // the card and its last line fit the party window
+    const bottom = Math.max(...menu.cardLines.map((l) => l.y)) + 2 * 32 + 8;
+    expect(bottom).toBeLessThanOrEqual(menu.partyRect.height - 48);
+  });
+
+  it('armour: a text card without a picture; nobody able reads "no one"', () => {
+    const { menu, tap } = open([['W.MAG', 'white_mage']], { chain_mail: 1, potion: 1 });
+    expect(menu.cardImage).toBeNull();
+    expect(menu.cardLines.map((l) => l.text)).toEqual(['Chain Mail  Armor', 'DEF 15  EVADE -15', 'Classes: WAR RDM KNT NIN RDW']);
+    expect(menu.canEquipLine).toBe('Can equip: no one');
+    tap('down'); // the Potion: the party rows are back
+    expect(menu.cardLines).toEqual([]);
+    expect(menu.canEquipLine).toBe('');
+    expect(menu.cardImage).toBeNull();
+    expect(menu.partyLabels).toHaveLength(1);
+    expect(menu.helpText).toBe('Restores 30 HP to one ally.');
   });
 });

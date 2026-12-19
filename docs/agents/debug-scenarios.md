@@ -44,6 +44,7 @@ The title screen shows a **Debug** option in dev mode (`npm run dev`). It loads 
 Scenario families (see the comments in `assets/data/debug-scenarios.yaml`; field scenarios start on a map, battle ones from **Debug**):
 - `r_*` (35, R): Garland and temple balance, battle checks (heal, DARK/MUTE, shoreline), the 99 cap, shops, menus, Tent, and field starts in every act-1 map (castle, town, shops, houses, cellar, tower, overworld spots).
 - `u_*` (8, U): the 400 G kit at Garland and in the temple, the Retry trap, a fallen leader, hurt-party item targets, the shop kit, lunge rows, and the command menu.
+- `id_*` (ID): `id_item_menu` (the field Item menu at the Cornelia inn with weapons of both art styles, armour and potions in the bag: the item card). The shop's card is seen from `r_shops`.
 - `pt3_*` (PT3): `pt3_prince_asleep` / `pt3_prince_awake` (the Elfheim chamber, on the talk cell facing the bed). A field scenario may set `facing: up | down | left | right` (the hero's facing at the start; default down).
 
 ### Key Files

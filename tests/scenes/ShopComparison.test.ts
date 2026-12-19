@@ -8,6 +8,7 @@ import { ItemRegistry } from '../../src/data/ItemRegistry.js';
 import { partyAttack } from '../../src/battle/CombatStats.js';
 import type { Game } from '../../src/core/Game.js';
 import { loadRealRegistries, tapInput, visibleLabels } from '../helpers/realData.js';
+import { stubPortraits } from '../helpers/portraitStub.js';
 
 beforeAll(loadRealRegistries);
 
@@ -23,7 +24,7 @@ describe('MS-2: shop comparison respects who can equip the item', () => {
       events: { emit: vi.fn() },
       scenes: { pop: vi.fn() },
     };
-    const scene = new ShopScene(game as unknown as Game, 'cornelia_weapon');
+    const scene = new ShopScene(game as unknown as Game, 'cornelia_weapon', stubPortraits());
     scene.enter();
     input.tap('confirm', () => scene.update(1)); // Buy (Nunchaku, Knife, Staff, Rapier, Hammer)
     for (let i = 0; i < 3; i++) input.tap('down', () => scene.update(1)); // to the Rapier
@@ -47,7 +48,7 @@ describe('T4 review: the shop compares on the battle formulas (Monk unarmed / ma
       events: { emit: vi.fn() },
       scenes: { pop: vi.fn() },
     };
-    const scene = new ShopScene(game as unknown as Game, shopId);
+    const scene = new ShopScene(game as unknown as Game, shopId, stubPortraits());
     scene.enter();
     input.tap('confirm', () => scene.update(1)); // Buy: the cursor is on the first item
     scene.update(1);
@@ -61,7 +62,8 @@ describe('T4 review: the shop compares on the battle formulas (Monk unarmed / ma
     expect(compareEquip(m, ItemRegistry.getItem('wooden_nunchaku')!, 'weapon')).toEqual(
       { label: 'ATK', now: 9, next: 19, diff: 10, nowHits: 2, nextHits: 1 });
     const labels = panelFor([m]);
-    expect(labels).toContain('Wooden Nunchaku  ATK: 12');
+    expect(labels).toContain('Wooden Nunchaku  Nunchaku');   // pass ID: the item is on the card, its stat on the stats line
+    expect(labels).toContain('ATK 12  HIT +0  CRIT 1');
     expect(labels).toContain('MONK  ATK 9 (2 hits)->19 (1 hit)  +10');
   });
 

@@ -8,11 +8,12 @@ import { FONT_SIZE } from '../../core/LayoutConstants.js';
 import { ShopDetailPanel, DETAIL_RECT, type ShopRect } from './ShopDetailPanel.js';
 import { CHOICE_RECT, GOLD_RECT, listRect } from './shopLayout.js';
 import type { EquipNowPrompt } from './EquipNowPrompt.js';
+import type { PortraitSource } from '../../rendering/WeaponPortraits.js';
 
 /**
  * The equipment and item shop's windows and the read-only view tests use (extracted from `ShopScene`, U revision 13).
  * The gold window shows the gold only; the result of a deal ("Bought 2 Potions.", "You can't carry another Potion.")
- * is shown on the help bar until the next input (U9).
+ * is shown on the help bar until the next input (U9). Pass ID: the right-hand panel holds the item card.
  */
 export abstract class ShopSceneView {
   readonly container = new Container();
@@ -22,7 +23,7 @@ export abstract class ShopSceneView {
   protected readonly goldWindow = new Window({ ...GOLD_RECT });
   protected itemRect: ShopRect = listRect(false);
   protected readonly itemWindow = new Window({ ...this.itemRect });
-  protected readonly detail = new ShopDetailPanel();
+  protected readonly detail: ShopDetailPanel;
   protected readonly help = new HelpWindow();
   protected readonly goldText: BitmapText;
   protected choiceMenu!: Menu;
@@ -34,7 +35,8 @@ export abstract class ShopSceneView {
   /** The result line on the help bar, or ''. */
   protected message = '';
 
-  constructor() {
+  constructor(portraits: PortraitSource) {
+    this.detail = new ShopDetailPanel(portraits);
     this.itemWindow.visible = false;
     this.goldText = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
     this.goldText.position.set(this.goldWindow.contentX, this.goldWindow.contentY);
@@ -49,8 +51,12 @@ export abstract class ShopSceneView {
   get detailWindowRect(): ShopRect { return { ...DETAIL_RECT }; }
   /** Whether the comparison panel is shown. */
   get detailVisible(): boolean { return this.detail.visible; }
-  /** The comparison panel's lines, with their top y inside the panel. */
+  /** The panel's party comparison rows (one per member), with their top y inside the panel. */
   get detailLines(): Array<{ text: string; y: number }> { return this.detail.lines; }
+  /** The item card's text lines (title, stats, effects, classes), with their top y inside the panel (pass ID). */
+  get cardLines(): Array<{ text: string; y: number }> { return this.detail.cardLines; }
+  /** The weapon id whose picture the card draws, or null. */
+  get cardImage(): string | null { return this.detail.cardImage; }
   /** The help bar's text, or '' while it is hidden. */
   get helpText(): string { return this.help.visible ? this.help.text : ''; }
   /** The result line on the help bar ("Bought 2 Potions."), or ''. */

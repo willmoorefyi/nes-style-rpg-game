@@ -37,10 +37,12 @@ export function sellItems(inventory: Inventory): MenuItem[] {
   return entries.map(({ itemId }, i) => ({ label: labels[i], value: itemId }));
 }
 
-/** Weapon and armour shops show the comparison panel while buying. */
-export function isEquipmentShop(shopId: string): boolean {
-  const type = ShopRegistry.getShop(shopId)?.type;
-  return type === 'weapon' || type === 'armor';
+/** Pass ID: whether a buy or sell list holds a weapon or armour (the item card is then shown beside it). */
+export function listsGear(rows: readonly MenuItem[]): boolean {
+  return rows.some((row) => {
+    const item = row.value ? ItemRegistry.getItem(row.value) : undefined;
+    return !!item && slotOf(item) !== null;
+  });
 }
 
 /** The help bar for `item`: its description, with a warning first when it is gear nobody in `party` can equip (E5). */

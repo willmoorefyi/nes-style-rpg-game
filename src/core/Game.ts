@@ -8,6 +8,7 @@ import { DataLoader } from './DataLoader.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { SpellRegistry } from '../data/SpellRegistry.js';
 import { ShopRegistry } from '../data/ShopRegistry.js';
+import { ItemDetailLabels } from '../data/ItemDetailLabels.js';
 import { ClassRegistry } from '../data/ClassRegistry.js';
 import { PartyManager } from '../entities/PartyManager.js';
 import { Inventory } from '../entities/Inventory.js';
@@ -99,6 +100,7 @@ export class Game {
     await ItemRegistry.init(this.data);
     await SpellRegistry.init(this.data);
     await ShopRegistry.init(this.data);
+    await ItemDetailLabels.init(this.data);   // pass ID: the item card's labels
     await CutsceneRegistry.init(this.assets);
     
     // Initialize audio (dev ?mute=1 disables it completely, e.g. for automated browser tests)

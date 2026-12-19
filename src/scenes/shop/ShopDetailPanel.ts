@@ -1,64 +1,84 @@
 import { BitmapText } from 'pixi.js';
 import type { ItemData } from '../../types/index.js';
 import type { Character } from '../../entities/Character.js';
+import type { PortraitSource } from '../../rendering/WeaponPortraits.js';
 import { Window } from '../../ui/Window.js';
 import { NES_FONT } from '../../ui/NESFont.js';
+import { ItemDetailCard, CARD_LINE_STEP } from '../../ui/itemDetail/ItemDetailCard.js';
+import { SHOP_CARD_CHARS } from '../../ui/itemDetail/itemDetailLines.js';
 import { slotOf } from '../../entities/EquipmentRules.js';
 import { compareEquip, hitsSuffix } from '../shopComparison.js';
 import { FONT_SIZE } from '../../core/LayoutConstants.js';
 import { DETAIL_RECT } from './shopLayout.js';
 
 export { DETAIL_RECT, type ShopRect } from './shopLayout.js';
-const LINE_STEP = FONT_SIZE + 8;
+/** The height kept for a weapon's picture (pass ID). */
+export const SHOP_IMAGE_HEIGHT = 150;
+/** Between the card and the party's comparison rows. */
+const PARTY_GAP = 8;
 
 /**
- * The equipment shop's detail panel: the item and its stat, and one comparison line per member (MS-5). The item's
- * description is shown once, in the shop's help bar, not here.
+ * The shop's detail panel: the item card (pass ID: a weapon's picture, the title, stats, effects and classes) and,
+ * for gear, one comparison line per member (MS-5). The item's description is shown once, in the shop's help bar, not
+ * here; an item that is not gear (a potion on the sell list) shows its title and kind only.
  */
 export class ShopDetailPanel {
   readonly window = new Window({ ...DETAIL_RECT });
+  private readonly card: ItemDetailCard;
   private texts: BitmapText[] = [];
 
-  constructor() {
+  constructor(portraits: PortraitSource) {
     this.window.visible = false;
+    this.card = new ItemDetailCard({
+      width: this.window.contentWidth, chars: SHOP_CARD_CHARS, imageHeight: SHOP_IMAGE_HEIGHT, portraits,
+    });
+    this.card.position.set(this.window.contentX, this.window.contentY);
+    this.window.addChild(this.card);
   }
 
   get visible(): boolean { return this.window.visible; }
   set visible(v: boolean) { this.window.visible = v; }
 
-  /** The comparison lines (item, then one per member), with their top y inside the panel. */
+  /** The party's comparison lines (one per member), with their top y inside the panel. */
   get lines(): Array<{ text: string; y: number }> {
     return this.texts.map((t) => ({ text: t.text, y: t.position.y }));
+  }
+  /** The card's text lines, with their top y inside the panel. */
+  get cardLines(): Array<{ text: string; y: number }> {
+    return this.card.lines.map((l) => ({ text: l.text, y: l.y + this.card.position.y }));
+  }
+  /** The weapon id whose picture is drawn, or null. */
+  get cardImage(): string | null { return this.card.imageId; }
+  /** The picture's rectangle inside the panel, or null. */
+  get cardImageRect(): { x: number; y: number; width: number; height: number } | null {
+    const r = this.card.imageRect;
+    return r ? { ...r, x: r.x + this.card.position.x, y: r.y + this.card.position.y } : null;
   }
 
   /** Clear the panel. */
   clear(): void {
     for (const t of this.texts) this.window.removeChild(t);
     this.texts = [];
+    this.card.clear();
   }
 
-  /** Draw `item` against each member of `party` (nothing for items that fit no slot). */
+  /** Draw `item`'s card and, for gear, `item` against each member of `party`. */
   show(item: ItemData | undefined, party: readonly Character[]): void {
     this.clear();
     if (!item) return;
+    this.card.show(item);
     const slot = slotOf(item);
     if (!slot) return;
-    const isWeapon = item.type === 'weapon';
-    const statLabel = isWeapon ? 'ATK' : 'DEF';
-    const newStat = (isWeapon ? item.stats.attack : item.stats.defense) ?? 0;
 
     const cx = this.window.contentX;
-    let y = this.window.contentY;
+    let y = this.card.position.y + this.card.cardHeight + PARTY_GAP;
     const addLine = (text: string, color: number = 0xffffff): void => {
       const bt = new BitmapText({ text, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: color } });
       bt.position.set(cx, y);
       this.window.addChild(bt);
       this.texts.push(bt);
-      y += LINE_STEP;
+      y += CARD_LINE_STEP;
     };
-
-    addLine(`${item.name}  ${statLabel}: ${newStat}`);
-    y += 8;
 
     // One line per member: `NAME  ATK cur->new  +d` (MS-5), so four members fit the panel.
     const nameWidth = Math.max(0, ...party.map((c) => c.name.length));

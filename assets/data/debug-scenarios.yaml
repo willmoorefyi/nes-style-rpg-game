@@ -749,6 +749,22 @@
   items: { potion: 3 }
   gold: 100
   enemies: []
+# Pass ID (the item detail view, 2026-12-18): the field Item menu with weapons of both art styles (pixel and soft
+# sheets), armour, potions and a Tent in the bag; r_menus's start. A Barbarian (a copy of the Warrior) for "Can equip".
+- id: id_item_menu
+  name: ID - Cornelia inn, the Item menu's item card (weapons, armour, potions)
+  mode: field
+  map: cornelia
+  entrance: inn
+  party:
+    - { class: warrior, name: FGHTR, level: 4, equipment: [iron_sword, chain_mail, wooden_shield, cap], spells: [] }
+    - { class: barbarian, name: BARB, level: 4, equipment: [], spells: [] }
+    - { class: white_mage, name: W.MAG, level: 3, equipment: [hammer, cloth], spells: [{ id: cure, level: 1 }] }
+    - { class: black_mage, name: B.MAG, level: 3, equipment: [small_knife, cloth], spells: [{ id: fire, level: 1 }] }
+  items: { potion: 3, antidote: 1, tent: 1, flame_sword: 1, rapier: 1, staff: 1, wooden_nunchaku: 1, mage_staff: 1,
+    mythril_hammer: 1, excalibur: 1, chain_mail: 1, white_robe: 1, ribbon: 1, wooden_shield: 1 }
+  gold: 100
+  enemies: []
 - id: r_castle_rescued
   name: R - throne room after the rescue (T4, T6)
   mode: field
