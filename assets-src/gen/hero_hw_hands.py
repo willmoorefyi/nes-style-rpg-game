@@ -16,6 +16,7 @@ import math
 import yaml
 
 from gen.hero_hw_hold import DATA
+from gen.hero_hw_rows import class_row
 
 ANGLES = 32
 STEP = 360 / ANGLES
@@ -53,7 +54,7 @@ def hand_grip(h: dict | None, cls: str, frame: str, anim: str | None, g: dict | 
     """handGrip: (grip, patch, animation). `patch`: the atlas fist patch belongs to this grip (no moved point, not
     inferred). Grips in the atlas form ({x, y, angle, a, z, ...})."""
     a = hand_anim_of(h, frame, anim)
-    spec = (((h or {}).get("classes") or {}).get(cls) or {}).get(a) if a else None
+    spec = (class_row((h or {}).get("classes"), cls) or {}).get(a) if a else None     # D-HW48: own row, else copyOf's
     o = (spec or {}).get("frames", {}).get(frame)
     z = (o or {}).get("z") or (layer_of_hand(spec["weaponHand"]) if spec else None)
     if not o:

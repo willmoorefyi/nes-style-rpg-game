@@ -12,6 +12,7 @@
  * length). Native px of the hero's cell throughout. The Python twin is assets-src/gen/hero_hw_nunchaku.py.
  */
 import type { TwoStickData } from '../../../types/weapons.js';
+import { classRow } from '../../../data/classRows.js';
 import { ANGLE_STEP, WEAPON_ANGLES, angleIndex, namedFrame, type Grip, type WeaponFrame } from './gripPlacement.js';
 
 /** The art's measures: the fist's distance to the stick's chain end, and the stick's whole length. */
@@ -60,8 +61,8 @@ export function stickTopLeft(frames: readonly WeaponFrame[], a: number, end: rea
 /** The two sticks and the chain of class `cls` on `frame`, held at grip `g`; `floor`: the ground line (footRow + 1). */
 export function twoStickLayout(cfg: TwoStickData, cls: string, frame: string, g: Grip, stick: StickArt,
   floor: number | undefined): TwoStickLayout {
-  const tuck = cfg.tuck?.frames.includes(frame) && Object.prototype.hasOwnProperty.call(cfg.tuck.classes, cls)
-    ? cfg.tuck.classes[cls] : undefined;
+  // D-HW48: the class's own tuck row, else its `copyOf` class's (classRows.ts)
+  const tuck = cfg.tuck?.frames.includes(frame) ? classRow(cfg.tuck.classes, cls) : undefined;
   const a = tuck ? ((tuck.hold % WEAPON_ANGLES) + WEAPON_ANGLES) % WEAPON_ANGLES : angleIndex(g);
   const z = tuck ? 'front' : g.z;
   const [dx, dy] = stickDir(a);

@@ -10,13 +10,14 @@
  * `carry_for`.
  */
 import type { CarryGripData, WeaponFamily } from '../../../types/weapons.js';
+import { classRow } from '../../../data/classRows.js';
 import type { MidPose } from './midGrip.js';
 
 /** The carry grip of sheet class `cls` on `frame` inside animation `anim` with a weapon of `family`, or null. */
 export function carryGripFor(c: CarryGripData | undefined, cls: string, frame: string,
   family: WeaponFamily | undefined, anim: string | undefined): MidPose | null {
   if (!c || !family || anim === undefined || !c.families.includes(family) || !c.animations.includes(anim)) return null;
-  const angles = c.classes?.[cls]?.angles;
+  const angles = classRow(c.classes, cls)?.angles;         // D-HW48: its own row, else its `copyOf` class's
   const angle = angles?.[`${frame}@${anim}`] ?? angles?.[frame];
   return angle === undefined ? { fraction: c.fraction } : { fraction: c.fraction, angle };
 }

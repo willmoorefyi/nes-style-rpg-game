@@ -69,6 +69,16 @@ export interface WeaponMotionData {
   carryGrip?: CarryGripData;
   /** D-HW45: the families drawn as two sticks and a chain (src/scenes/battle/weapon/twoStick.ts). */
   twoStick?: TwoStickData;
+  /** D-HW48: the walk and run cycles' frame times (src/scenes/battle/weapon/heroCycles.ts). */
+  cycles?: CyclesData;
+}
+
+/** `weapon-motion.yaml` `cycles` (D-HW48; decision N5, user 2026-12-18): 60 fps frames each key of a cycle shows. */
+export interface CyclesData {
+  walk: number;
+  run: number;
+  /** A sheet with no run key plays its walk keys for the run at this share of the walk's frame time. */
+  runFromWalk: number;
 }
 
 /** `weapon-motion.yaml` `twoStick` (D-HW45, the nunchaku; user ruling 2026-12-18). Native px of the hero's cell. */

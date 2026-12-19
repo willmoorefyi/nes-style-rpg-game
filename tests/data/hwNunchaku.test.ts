@@ -10,6 +10,7 @@ import { bladeHoldFor, holdGrip, type BladeHold } from '../../src/scenes/battle/
 import { twoStickApplies, twoStickLayout, type TwoStickLayout } from '../../src/scenes/battle/weapon/twoStick.js';
 import type { WeaponAtlasMeta } from '../../src/rendering/WeaponArt.js';
 import { motion } from '../helpers/hwFixtures.js';
+import { equipClass } from '../helpers/hwClasses.js';   // also registers the classes' `copyOf` (D-HW48)
 
 const py = (...args: string[]): string => execFileSync('python3', ['-I', ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
 
@@ -23,7 +24,7 @@ describe('D-HW45: the two-stick nunchaku, Python twin', () => {
     expect(py('assets-src/gen/weapon_cut.py', 'selftest')).toContain('selftest: OK');
   });
 
-  it('parity: every frame of monk, master and ninja is laid out as the runtime lays it out', () => {
+  it('parity: every frame of every class with a nunchaku group (monk, master, ninja and their copies) is laid out as the runtime lays it out', () => {
     const twin = JSON.parse(py('assets-src/gen/hero_hw_nunchaku.py', 'layouts')) as Record<string, {
       held: { a: number; x: number; y: number; z: string }; links: [number, number][]; linkZ: string;
       second: { a: number; end: [number, number]; z: string }; tuck: boolean }>;
@@ -40,7 +41,11 @@ describe('D-HW45: the two-stick nunchaku, Python twin', () => {
       }
     }
     expect(Object.keys(mine).sort()).toEqual(Object.keys(twin).sort());
-    expect(new Set(Object.keys(mine).map((k) => k.split('/')[0]))).toEqual(new Set(['monk', 'master', 'ninja']));
+    // D-HW48: the classes come from the built atlas; a new class's sheet with a nunchaku group is a copy of one of
+    // the three classic nunchaku classes, all three of which are there
+    const laid = new Set(Object.keys(mine).map((k) => k.split('/')[0]));
+    expect(new Set([...laid].map(equipClass))).toEqual(new Set(['monk', 'master', 'ninja']));
+    for (const c of ['monk', 'master', 'ninja']) expect(laid, c).toContain(c);
     for (const [k, t] of Object.entries(twin)) {
       const m = mine[k];
       expect({ a: m.held.a, x: m.held.x, y: m.held.y, z: m.held.z }, k).toEqual(t.held);

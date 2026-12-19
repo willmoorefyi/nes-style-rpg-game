@@ -11,6 +11,7 @@
  * drawn across the torso). READY with no animation given plays as the idle frame.
  */
 import type { WeaponHand, WeaponHandsData } from '../../../types/weaponHands.js';
+import { classRow } from '../../../data/classRows.js';
 import { angleIndex, type Grip } from './gripPlacement.js';
 
 /** The animation frame `frame` plays in: `anim` when that animation shows it, else the one animation that names it,
@@ -42,11 +43,12 @@ export function handAnimationOf(h: WeaponHandsData | undefined, frame: string, a
  *  this grip; false when an override moved the point (no correct patch exists for the other hand) or hid the hand. */
 export interface HandGrip { grip: Grip | null; patch: boolean; anim?: string; overridden: boolean }
 
-/** The grip of class `cls` on `frame` inside animation `anim` (resolved by `animationOf`), from the recorded grip `g`. */
+/** The grip of class `cls` on `frame` inside animation `anim` (resolved by `animationOf`), from the recorded grip `g`.
+ *  D-HW48: the class's own `classes` row, else its `copyOf` class's (classRows.ts). */
 export function handGrip(h: WeaponHandsData | undefined, cls: string, frame: string, anim: string | undefined,
   g: Grip | undefined): HandGrip {
   const a = handAnimationOf(h, frame, anim);
-  const spec = a !== undefined ? h?.classes[cls]?.[a] : undefined;
+  const spec = a !== undefined ? classRow(h?.classes, cls)?.[a] : undefined;
   const o = spec?.frames?.[frame];
   // H8: the frame's layer is its weapon hand's unless the frame names its own (an explicit exception)
   const z = o?.z ?? (spec ? layerOfHand(spec.weaponHand) : undefined);

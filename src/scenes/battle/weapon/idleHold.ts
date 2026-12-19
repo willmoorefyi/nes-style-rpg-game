@@ -9,6 +9,7 @@
  * the hammer planted on the kneel), its own `angle` and `minHead`, and optionally the classes it holds for.
  */
 import type { IdleHoldData, WeaponFamily } from '../../../types/weapons.js';
+import { classRow } from '../../../data/classRows.js';
 import { ANGLE_STEP, angleIndex, placeWeapon, type Grip, type Placement, type WeaponFrame } from './gripPlacement.js';
 
 /** A class's resolved hold: the angle, the axis shift (native px), the head room the plant needs, and (D-HW35) the
@@ -27,7 +28,7 @@ export function idleHoldFor(hold: IdleHoldData | undefined, cls: string, frame: 
   const set = hold.holds.find((s) => s.families.includes(family) && s.frames.includes(frame)
     && (!s.forClasses || s.forClasses.includes(cls)) && (anim === undefined || !s.animations || s.animations.includes(anim)));
   if (!set) return null;
-  const c = hold.classes[cls] ?? {};
+  const c = classRow(hold.classes, cls) ?? {};             // D-HW48: its own row, else its `copyOf` class's
   // Lookup order, field by field: the class's override of this frame, then the class's own, then the default.
   const f = c.frames?.[frame] ?? {};
   // A frame override's absolute `fist` is the hold point itself: the class's `dx` (a shift of the recorded grip's

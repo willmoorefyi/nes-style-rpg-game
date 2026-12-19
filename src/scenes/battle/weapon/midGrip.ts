@@ -14,6 +14,7 @@
  * grid), which replaces the recorded grip's angle for a staff only, turning it about the same fist.
  */
 import type { MidGripData, WeaponFamily } from '../../../types/weapons.js';
+import { classRow } from '../../../data/classRows.js';
 import { ANGLE_STEP, angleIndex, type Grip, type WeaponFrame } from './gripPlacement.js';
 
 /** A frame's resolved midpoint grip: the fist's place along the pole (0 = foot, 1 = head), constant per class (S9),
@@ -26,7 +27,7 @@ export interface MidPose { fraction: number; angle?: number }
 export function midGripFor(m: MidGripData | undefined, cls: string, frame: string,
   family: WeaponFamily | undefined, anim?: string): MidPose | null {
   if (!m || !family || !m.families.includes(family)) return null;
-  const c = m.classes?.[cls] ?? {};
+  const c = classRow(m.classes, cls) ?? {};                // D-HW48: its own row, else its `copyOf` class's
   // S9: one fraction per class (its own, else the default) on every frame; S11: the frame's staff angle, if any.
   const angle = (anim !== undefined ? c.angles?.[`${frame}@${anim}`] : undefined) ?? c.angles?.[frame];
   return angle === undefined ? { fraction: c.fraction ?? m.fraction } : { fraction: c.fraction ?? m.fraction, angle };

@@ -19,13 +19,14 @@ import { footRowOf, type PagedBattleMeta } from '../../src/rendering/battleAtlas
 import type { HwSheetEntry } from '../../src/rendering/heroSheet.js';
 import type { ItemData } from '../../src/types/index.js';
 import { blankPage, hwSheet, motion } from '../helpers/hwFixtures.js';
+import { hwClasses } from '../helpers/hwClasses.js';
+import { classRow } from '../../src/data/classRows.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
 const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
 const m = motion();
-const CLASSES = ['warrior', 'knight', 'thief', 'ninja', 'monk', 'master', 'white_mage', 'white_wizard', 'black_mage',
-  'black_wizard', 'red_mage', 'red_wizard'];
+const CLASSES = hwClasses();     // D-HW48: every `@hw` sheet of the built atlas
 const WEAPONS = ['long_sword', 'great_axe', 'hand_axe', 'staff', 'hammer', 'masamune', 'giant_sword', 'wizard_staff', 'heal_staff'];
 // D-HW37: the midpoint grip's flipped and per-frame-fraction frames too (slash_wind, slash_strike, slash_b2,
 // cast_gather, walk_b, victory: weapon-motion.yaml midGrip.classes).
@@ -76,7 +77,7 @@ describe('D-HW36 ground rule and holds: the runtime and the review twin agree on
     const staves = cases.filter(([, w, f]) => items.find((i) => i.id === w)!.family === 'staff'
       && !m.idleHold!.holds[0].frames.includes(f));
     expect(staves.length).toBeGreaterThanOrEqual(150);
-    const angled = staves.filter(([cls, , f]) => m.midGrip?.classes?.[cls]?.angles?.[f] !== undefined);
+    const angled = staves.filter(([cls, , f]) => classRow(m.midGrip?.classes, cls)?.angles?.[f] !== undefined);
     // D-HW42b: a class imported from rod copies leaves `midGrip.classes`, so the count follows the solved classes
     // left (it was a flat 250 with five; 198 with warrior and the black mages)
     const solved = Object.values(m.midGrip?.classes ?? {}).filter((c) => c.angles && Object.keys(c.angles).length).length;
@@ -91,7 +92,8 @@ describe('D-HW36 ground rule and holds: the runtime and the review twin agree on
 describe('D-HW38 weapon hand rules: the runtime and the review twin agree per animation on the real atlas', () => {
   const hands = m.weaponHands!;
   const cases: [string, string, string, string][] = [];
-  for (const [cls, anims] of Object.entries(hands.classes)) {
+  for (const cls of CLASSES) {
+    const anims = classRow(hands.classes, cls) ?? {};       // D-HW48: its own row, else its `copyOf` class's
     for (const a of Object.keys(anims)) {
       for (const f of hands.animations[a]) for (const w of ['staff', 'long_sword', 'hammer', 'heal_staff']) cases.push([cls, w, f, a]);
     }
@@ -122,6 +124,6 @@ describe('D-HW38 weapon hand rules: the runtime and the review twin agree per an
       const fr = weapons.weapons[w].frames[p.index];
       expect([v.box?.x, v.box?.y, v.box?.width, v.box?.height, v.z], at).toEqual([p.x * 2, p.y * 2, fr[2] * 2, fr[3] * 2, p.z]);
     });
-    expect(cases.length).toBeGreaterThanOrEqual(150 * Object.keys(hands.classes).length);
+    expect(cases.length).toBeGreaterThanOrEqual(150 * CLASSES.length);
   });
 });

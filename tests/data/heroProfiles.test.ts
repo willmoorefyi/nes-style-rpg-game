@@ -197,6 +197,10 @@ describe('D-HW43: the attack each family plays on the committed classic sheets',
     expect(Object.entries(r!).filter(([, x]) => x.fellBack).map(([f]) => f)).toEqual([]);
   });
 
+  it('D-HW48: every `@hw` sheet of the built atlas has its pinned row (a new class\'s sheet adds its row to PLAYS)', () => {
+    expect(Object.keys(sheets).sort()).toEqual(Object.keys(PLAYS).sort());
+  });
+
   it('a class with no redrawn sheet gets no resolved row', () => {
     const none = classes.find((c) => !sheets[c.id]);
     if (none) expect(matrix[none.id].resolved).toBeUndefined();

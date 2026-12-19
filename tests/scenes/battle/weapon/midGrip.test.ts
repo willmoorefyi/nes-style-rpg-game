@@ -25,6 +25,7 @@ import type { HwSheetEntry } from '../../../../src/rendering/heroSheet.js';
 import type { ItemData } from '../../../../src/types/index.js';
 import { blankPage, hwSheet, motion } from '../../../helpers/hwFixtures.js';
 import { rodClasses } from '../../../helpers/hwRodClasses.js';
+import { equipClass, hwClasses } from '../../../helpers/hwClasses.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const item = (id: string): ItemData => items.find((i) => i.id === id)!;
@@ -34,8 +35,9 @@ const m = motion();
 const mid = m.midGrip!;
 const sheet = (cls: string): HwSheetEntry => atlas.sheets[`${cls}@hw`] as HwSheetEntry;
 const ROD = rodClasses();
-const STAFF_CLASSES = ['warrior', 'knight', 'ninja', 'monk', 'master', 'white_mage', 'white_wizard', 'black_mage',
-  'black_wizard', 'red_mage', 'red_wizard'];
+// D-HW48: every `@hw` sheet of the built atlas whose class can equip a staff (all of the classic 12 but the thief)
+const STAFF_CLASSES = hwClasses().filter((c) => items.some((i) => i.type === 'weapon' && i.family === 'staff'
+  && i.usableBy.includes(equipClass(c))));
 const PLANTED = m.idleHold!.holds[0].frames;
 
 const view = (cls: string, id: string): HeroWeaponView => {

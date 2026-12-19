@@ -19,20 +19,31 @@ import { overFrames } from '../../src/scenes/battle/weapon/bladeHold.js';
 import { profileFrame } from '../../src/scenes/battle/weapon/profileChoreography.js';
 import type { CharacterClassData, ItemData } from '../../src/types/index.js';
 import { blankPage } from '../helpers/hwFixtures.js';
+import { classicClasses, equipClass, hwClasses } from '../helpers/hwClasses.js';
 
 const meta = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
 const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const classes = parse(readFileSync('assets/data/classes.yaml', 'utf8')) as CharacterClassData[];
 const drawn = classProfiles(items, classes, validateWeaponMotion(parse(readFileSync('assets/data/weapon-motion.yaml', 'utf8'))));
-const HW = Object.keys(meta.sheets).filter((id) => id.endsWith('@hw'));
-const CLASSIC = ['warrior', 'knight', 'thief', 'ninja', 'monk', 'master', 'white_mage', 'white_wizard', 'black_mage',
-  'black_wizard', 'red_mage', 'red_wizard'];
+// D-HW48: the list is the `@hw` sheets of the built atlas, so a new class's sheet is tested the day it lands
+const HW = hwClasses().map((c) => `${c}@hw`);
 
 describe('pass HW: the committed @hw sheets', () => {
-  it('the redrawn sheets are classic classes (P1 + P2), the P1 pilots among them', () => {
-    for (const id of HW) expect(CLASSIC).toContain(id.replace('@hw', ''));
-    expect(HW).toEqual(expect.arrayContaining(['knight@hw', 'warrior@hw']));
+  it('the redrawn sheets: every classic class (P1 + P2), and only classes of classes.yaml whose original is classic', () => {
+    const classic = classicClasses();
+    for (const c of classic) expect(HW, c).toContain(`${c}@hw`);
+    for (const id of HW) {
+      const c = classes.find((x) => x.id === id.replace('@hw', ''));
+      expect(c, id).toBeDefined();
+      // D-HW48: one hop is enough for the `copyOf` fall-back: a copy's original is never a copy itself
+      expect(classic, id).toContain(equipClass(c!.id));
+    }
+    for (const c of classes) if (c.copyOf !== undefined) expect(classic, `${c.id} copyOf`).toContain(c.copyOf);
+    // THE one count of the HW tests (D-HW48): the classic 12 today. It grows with each new class's `@hw` sheet
+    // (docs/HERO_NEW_CLASS_ART_PLAN.md: the pilot pairs first); every other HW test takes its classes from `hwClasses`.
+    expect(classic).toHaveLength(12);
+    expect(HW).toHaveLength(12);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;
@@ -92,7 +103,7 @@ describe('pass HW: the committed @hw sheets', () => {
   it.each(HW)('%s: every weapon its class equips has 32 angles and places at every gripping frame', (id) => {
     const cls = id.replace('@hw', '');
     const s = meta.sheets[id] as HwSheetEntry;
-    const own = items.filter((i) => i.type === 'weapon' && i.usableBy.includes(cls));
+    const own = items.filter((i) => i.type === 'weapon' && i.usableBy.includes(equipClass(cls)));
     expect(own.length).toBeGreaterThan(0);
     for (const w of own) {
       const e = weapons.weapons[w.id];

@@ -24,6 +24,8 @@ import type { ItemData } from '../../../../src/types/index.js';
 import type { WeaponHandsData } from '../../../../src/types/weaponHands.js';
 import { heroKeys } from '../../../../src/scenes/battle/weapon/weaponProfiles.js';
 import { blankPage, motion } from '../../../helpers/hwFixtures.js';
+import { equipClass, hwClasses } from '../../../helpers/hwClasses.js';
+import { classRow } from '../../../../src/data/classRows.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
@@ -31,7 +33,10 @@ const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8'
 const raw = parse(readFileSync('assets/data/weapon-motion.yaml', 'utf8')) as Record<string, unknown>;
 const m = motion();
 const hands = m.weaponHands!;
-const CLASSES = Object.keys(hands.classes);
+// D-HW48: the classes are the `@hw` sheets of the built atlas; a class's weaponHands row is its own, else its
+// `copyOf` class's (src/data/classRows.ts)
+const CLASSES = hwClasses();
+const rowOf = (cls: string): WeaponHandsData['classes'][string] => classRow(hands.classes, cls) ?? {};
 const page = blankPage(8192, 8192);
 
 const view = (cls: string): HeroWeaponView => {
@@ -43,7 +48,7 @@ const sheet = (cls: string): HwSheetEntry => atlas.sheets[`${cls}@hw`] as HwShee
 /** The first weapon of each family the class can hold (items.yaml order). */
 const kit = (cls: string): ItemData[] => {
   const seen = new Set<string>();
-  return items.filter((i) => i.type === 'weapon' && i.family && i.usableBy.includes(cls) && weapons.weapons[i.id]
+  return items.filter((i) => i.type === 'weapon' && i.family && i.usableBy.includes(equipClass(cls)) && weapons.weapons[i.id]
     && !seen.has(i.family) && !!seen.add(i.family));
 };
 
@@ -52,7 +57,7 @@ const ALIAS_OF: Record<string, string | undefined> = { attack: 'slash_strike', a
   atk_wind2: 'slash_wind', atk_mid: 'slash_b2', atk_follow: 'slash_follow' };
 /** Ruling R5 applies: idle and the walk draw `ready` on different layers by weaponHands (monk, master). */
 const oneLayer = (cls: string): boolean => {
-  const z = (a: string): string => hands.classes[cls][a].frames?.ready?.z ?? layerOfHand(hands.classes[cls][a].weaponHand);
+  const z = (a: string): string => rowOf(cls)[a].frames?.ready?.z ?? layerOfHand(rowOf(cls)[a].weaponHand);
   return z('idle') !== z('walk');
 };
 /** HW-S FIX1: the layer of a HAND-SET lock row of the hold table (assets-src/gen/hero_hw_hold/<class>.json: `lock`
@@ -178,7 +183,7 @@ describe('D-HW38: the validator', () => {
 
 describe('D-HW38: READY inside the walk is carried, not planted, and draws no patch at the old hand', () => {
   it('every listed class has a redrawn sheet', () => {
-    for (const cls of CLASSES) expect(sheet(cls)?.poses, cls).toBeDefined();
+    for (const cls of Object.keys(hands.classes)) expect(sheet(cls)?.poses, cls).toBeDefined();
   });
   // D-HW42: a sheet with four walk keys never shows READY inside its walk (the knight)
   it.each(CLASSES.filter((c) => kit(c).some((w) => w.family === 'staff') && !sheet(c).poses!.includes('walk_c')))('%s', (cls) => {
@@ -199,7 +204,7 @@ describe('D-HW38: READY inside the walk is carried, not planted, and draws no pa
     expect(v.box).not.toEqual(idle);
     // H8: the walk's lead hand is behind the body, but on an explicit exception (the master's READY stance, H9);
     // R24: a staff row is in front where the pole could not show behind (gate G9 of the staff group holds it)
-    expect(v.z).toBe(row?.z ?? hands.classes[cls].walk.frames?.ready?.z ?? 'back');
+    expect(v.z).toBe(row?.z ?? rowOf(cls).walk.frames?.ready?.z ?? 'back');
     if (v.z === 'back') expect(v.fist.visible).toBe(false);
   });
 });
@@ -211,16 +216,19 @@ describe('D-HW38: the real data', () => {
     }
   });
 
-  it('covers the twelve classic classes', () => {
-    expect([...CLASSES].sort()).toEqual(['black_mage', 'black_wizard', 'knight', 'master', 'monk', 'ninja', 'red_mage',
-      'red_wizard', 'thief', 'warrior', 'white_mage', 'white_wizard']);
+  it('covers every class with a redrawn sheet: the classic classes by their own rows, a copy by its own or its original\'s', () => {
+    for (const cls of CLASSES) expect(classRow(hands.classes, cls), cls).toBeDefined();
+    for (const cls of CLASSES.filter((c) => equipClass(c) === c)) expect(hands.classes, cls).toHaveProperty(cls);
   });
 
   it.each(CLASSES)('%s: every animation its sheet plays has exactly one weapon hand, and only those', (cls) => {
     const poses = sheet(cls).poses!;
     const plays = Object.keys(hands.animations).filter((a) => hands.animations[a].every((f) => poses.includes(f)));
-    expect(Object.keys(hands.classes[cls]).sort()).toEqual(plays.sort());
-    for (const a of plays) expect(['lead', 'rear']).toContain(hands.classes[cls][a].weaponHand);
+    // D-HW48: a row read through `copyOf` is the original's: it may name animations this sheet does not play (a run
+    // on a sheet with no run keys), but every animation the sheet plays needs its hand; an own row is exact
+    if (Object.prototype.hasOwnProperty.call(hands.classes, cls)) expect(Object.keys(rowOf(cls)).sort()).toEqual(plays.sort());
+    else expect(Object.keys(rowOf(cls))).toEqual(expect.arrayContaining(plays));
+    for (const a of plays) expect(['lead', 'rear']).toContain(rowOf(cls)[a].weaponHand);
   });
 
   it.each(CLASSES)('%s: every frame draws its weapon on its hand side\'s layer (H8), but the listed exceptions', (cls) => {
@@ -228,7 +236,7 @@ describe('D-HW38: the real data', () => {
     const off: string[] = [];
     for (const w of kit(cls)) {
       v.setWeapon(w);
-      for (const [a, spec] of Object.entries(hands.classes[cls])) {
+      for (const [a, spec] of Object.entries(rowOf(cls))) {
         if (a === 'attack_punch' && w.family !== 'claw') continue;       // only claws play the punch keys
         for (const f of hands.animations[a]) {
           v.show(f, false, a);
@@ -268,7 +276,7 @@ describe('D-HW38: the real data', () => {
   });
 
   it.each(CLASSES)('%s: every layer exception differs from the hand side and says why (H8)', (cls) => {
-    for (const [a, spec] of Object.entries(hands.classes[cls])) {
+    for (const [a, spec] of Object.entries(rowOf(cls))) {
       for (const [f, o] of Object.entries(spec.frames ?? {})) {
         if (o.z === undefined) continue;
         expect(o.z, `${a}/${f}`).not.toBe(layerOfHand(spec.weaponHand));
@@ -280,7 +288,7 @@ describe('D-HW38: the real data', () => {
   it.each(CLASSES)('%s: an inferred grip is behind the body and draws no fist patch (H7)', (cls) => {
     const v = view(cls);
     v.setWeapon(kit(cls)[0]);
-    for (const [a, spec] of Object.entries(hands.classes[cls])) {
+    for (const [a, spec] of Object.entries(rowOf(cls))) {
       for (const [f, o] of Object.entries(spec.frames ?? {})) {
         if (!o.inferred) continue;
         v.show(f, false, a);
@@ -301,8 +309,8 @@ describe('D-HW38: the real data', () => {
     v.setWeapon(staff);
     const hidden: string[] = [];
     const played = `attack_${heroKeys(m, cls, staff, sheet(cls).poses ?? []).keys}`;
-    expect(hands.classes[cls], `${cls}: the weapon hand of the attack its staff plays`).toHaveProperty(played);
-    for (const [a] of Object.entries(hands.classes[cls])) {
+    expect(rowOf(cls), `${cls}: the weapon hand of the attack its staff plays`).toHaveProperty(played);
+    for (const [a] of Object.entries(rowOf(cls))) {
       if (a.startsWith('attack_') && a !== played) continue;     // D-HW43: heavy keys where the sheet has them, else slash
       for (const f of hands.animations[a]) {
         v.show(f, false, a);

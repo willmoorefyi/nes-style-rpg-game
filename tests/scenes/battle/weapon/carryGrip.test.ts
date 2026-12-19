@@ -30,6 +30,7 @@ import { sliceHeroSheet, type HwSheetEntry } from '../../../../src/rendering/her
 import type { ItemData } from '../../../../src/types/index.js';
 import { blankPage, motion } from '../../../helpers/hwFixtures.js';
 import { rodClasses } from '../../../helpers/hwRodClasses.js';
+import { equipClass, hwClasses } from '../../../helpers/hwClasses.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
@@ -41,8 +42,9 @@ const carry = m.carryGrip!;
 const D39 = { ...carry, families: ['hammer' as const] };
 const hands = m.weaponHands!;
 const page = blankPage(8192, 8192);
-const HAMMER_CLASSES = [...new Set(items.filter((i) => i.type === 'weapon' && i.family === 'hammer')
-  .flatMap((i) => i.usableBy))].filter((c) => hands.classes[c]).sort();
+// D-HW48: every `@hw` sheet of the built atlas whose class can equip a hammer (a copy equips as its original)
+const HAMMER_CLASSES = hwClasses().filter((c) => items.some((i) => i.type === 'weapon' && i.family === 'hammer'
+  && i.usableBy.includes(equipClass(c)))).sort();
 const hammers = items.filter((i) => i.type === 'weapon' && i.family === 'hammer' && weapons.weapons[i.id]);
 const CARRIED: [string, string][] = [['ready', 'idle'], ['idle_b', 'idle'], ['walk_a', 'walk'], ['ready', 'walk'], ['walk_b', 'walk']];
 
@@ -64,7 +66,7 @@ describe('D-HW39: the hammer carry', () => {
   it('named the hammer family only, on the idle and walk animations; HW-F (R23) retired it: no family is carried', () => {
     expect(carry.families).toEqual([]);
     expect([...carry.animations].sort()).toEqual(['idle', 'walk']);
-    expect(HAMMER_CLASSES).toEqual(['knight', 'ninja', 'warrior', 'white_mage', 'white_wizard']);
+    expect(HAMMER_CLASSES.filter((c) => equipClass(c) === c)).toEqual(['knight', 'ninja', 'warrior', 'white_mage', 'white_wizard']);
   });
 
   it.each(HAMMER_CLASSES)('%s (HW-F): no idle or walk frame is carried; each has a `haft` hold row and is placed by it alone', (cls) => {
@@ -75,7 +77,7 @@ describe('D-HW39: the hammer carry', () => {
       expect(carryGripFor(carry, cls, f, 'hammer', a), `${f}@${a}`).toBeNull();
       const row = bladeHoldFor(sheet(cls).bladeHold, 'hammer', f, a)!;
       expect(row, `${cls} ${f}@${a}: a row of the haft group`).toBeTruthy();
-      for (const w of hammers.filter((h) => h.usableBy.includes(cls))) {
+      for (const w of hammers.filter((h) => h.usableBy.includes(equipClass(cls)))) {
         v.setWeapon(w);
         old.setWeapon(w);
         v.show(f, false, a);
@@ -96,7 +98,7 @@ describe('D-HW39: the hammer carry', () => {
       expect(pose.fraction).toBeGreaterThanOrEqual(0.75);
       expect(pose.fraction).toBeLessThanOrEqual(0.85);
       expect(pose.angle, `${f}@${a}: a carried angle chosen by viewing`).toBeDefined();
-      for (const w of hammers.filter((h) => h.usableBy.includes(cls))) {
+      for (const w of hammers.filter((h) => h.usableBy.includes(equipClass(cls)))) {
         v.setWeapon(w);
         v.show(f, false, a);
         const fr = midFrames(weapons.weapons[w.id].frames, pose.fraction);

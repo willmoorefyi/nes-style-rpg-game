@@ -29,6 +29,7 @@ import yaml
 
 from gen import hero_hw_hold as HD
 from gen import hero_hw_poses as HP
+from gen.hero_hw_rows import class_row, equip_class
 
 DATA = Path(__file__).resolve().parent.parent.parent / "assets" / "data"
 MIN_SHARE = 0.25          # of the weapon's px outside the body ...
@@ -69,7 +70,7 @@ def kit(cls: str, atlas_weapons: dict) -> list[tuple[str, str]]:
     items = yaml.safe_load((DATA / "items.yaml").read_text())
     seen, out = set(), []
     for it in items:
-        if it.get("type") != "weapon" or not it.get("family") or cls not in (it.get("usableBy") or []):
+        if it.get("type") != "weapon" or not it.get("family") or equip_class(cls) not in (it.get("usableBy") or []):
             continue
         aw = atlas_weapons.get(it["id"])
         if not aw or aw["shape"] in seen:
@@ -141,7 +142,7 @@ def check_class(cls: str, at: HP.HoldAtlas | None = None) -> dict[str, list[dict
     for weapon, fam in kit(cls, at.w["weapons"]):
         attack = attack_of(motion, cls, fam, poses)
         for anim, frames in hands["animations"].items():
-            if anim not in (hands["classes"].get(cls) or {}):
+            if anim not in (class_row(hands["classes"], cls) or {}):     # D-HW48: own row, else copyOf's
                 continue
             if anim.startswith("attack_") and anim != attack:
                 continue                                   # another family's attack: never shown with this weapon

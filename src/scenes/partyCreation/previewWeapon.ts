@@ -8,6 +8,7 @@ import type { Window } from '../../ui/Window.js';
 import { buildClassPreview } from './PartyCreationViews.js';
 import type { BattleFrames } from '../../rendering/CharacterAtlas.js';
 import { ItemRegistry } from '../../data/ItemRegistry.js';
+import { classField } from '../../data/classRows.js';
 import { weaponArt, type WeaponArt } from '../../rendering/WeaponArt.js';
 import { weaponOverlayOn } from '../../core/weaponOverlay.js';
 import { HeroWeaponView } from '../battle/weapon/HeroWeaponView.js';
@@ -19,7 +20,8 @@ export function attachPreviewWeapon(win: Container, classId: string, art: Battle
   if (!art?.hero || !weaponOverlayOn() || !(pose instanceof Sprite)) return null;
   const view = new HeroWeaponView(pose, art.hero, wa);
   const show = (): void => {
-    const id = wa.motion?.classes[classId]?.preview;
+    // D-HW48: the class's own `preview`, else its `copyOf` class's (classRows.ts)
+    const id = classField(wa.motion?.classes, classId, (c) => c.preview);
     view.setWeapon(id ? ItemRegistry.getItem(id) ?? null : null);
     view.show('ready', false);
   };

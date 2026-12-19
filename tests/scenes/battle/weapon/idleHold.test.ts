@@ -23,6 +23,8 @@ import { validateWeaponMotion } from '../../../../src/core/schemaValidationWeapo
 import { footRowOf, type PagedBattleMeta } from '../../../../src/rendering/battleAtlasPages.js';
 import type { HwSheetEntry } from '../../../../src/rendering/heroSheet.js';
 import { blankPage, hwSheet, motion } from '../../../helpers/hwFixtures.js';
+import { hwClasses } from '../../../helpers/hwClasses.js';
+import { classRow } from '../../../../src/data/classRows.js';
 import type { ItemData } from '../../../../src/types/index.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
@@ -32,8 +34,7 @@ const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8'
 const m = motion();
 const hold = m.idleHold!;
 const staffHold = hold.holds[0];
-const CLASSES = ['warrior', 'knight', 'thief', 'ninja', 'monk', 'master', 'white_mage', 'white_wizard', 'black_mage',
-  'black_wizard', 'red_mage', 'red_wizard'];
+const CLASSES = hwClasses();     // D-HW48: every `@hw` sheet of the built atlas
 const STAVES = items.filter((i) => i.type === 'weapon' && i.family === 'staff' && weapons.weapons[i.id]);
 const sheet = (cls: string): HwSheetEntry => atlas.sheets[`${cls}@hw`] as HwSheetEntry;
 
@@ -101,7 +102,7 @@ describe('D-HW34 / D-HW35 hold: every class, every staff item, idle and kneel, f
         const foot = footRowOf(atlas, `${cls}@hw`);
         // D-HW42b: the thief's kneel fists left weapon-motion.yaml with its solver sheet; the override is read from the
         // data, so a class that still carries one is still held to it (THIEF_FIST stays as the retired values)
-        const fist = (hold.classes?.[cls]?.frames?.[frame] as { fist?: [number, number] } | undefined)?.fist;
+        const fist = (classRow(hold.classes, cls)?.frames?.[frame] as { fist?: [number, number] } | undefined)?.fist;
         if (cls === 'thief' && fist) expect(fist).toEqual(THIEF_FIST[frame]);
         const [hx, hy] = fist ?? [g.x, g.y];
         for (const s of STAVES) {

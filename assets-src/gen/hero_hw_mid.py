@@ -16,6 +16,7 @@ import math
 import yaml
 
 from gen.hero_hw_hold import DATA
+from gen.hero_hw_rows import class_row
 
 ANGLES = 32
 STEP = 360 / ANGLES
@@ -37,7 +38,7 @@ def mid_for(m: dict | None, cls: str, name: str, family: str | None, anim: str |
     angle keyed `<frame>@<anim>` wins inside that animation."""
     if not m or not family or family not in m["families"]:
         return None
-    c = (m.get("classes") or {}).get(cls) or {}
+    c = class_row(m.get("classes"), cls) or {}                # D-HW48: own row, else copyOf's
     angles = c.get("angles") or {}
     angle = angles.get(f"{name}@{anim}") if anim is not None else None
     return {"fraction": c.get("fraction", m["fraction"]), "angle": angle if angle is not None else angles.get(name)}
@@ -79,6 +80,6 @@ def carry_for(c: dict | None, cls: str, name: str, family: str | None, anim: str
     animation `anim` with a weapon of `family`, or None. An angle keyed `<frame>@<anim>` wins over the frame's own."""
     if not c or not family or anim is None or family not in c["families"] or anim not in c["animations"]:
         return None
-    angles = (((c.get("classes") or {}).get(cls) or {}).get("angles")) or {}
+    angles = ((class_row(c.get("classes"), cls) or {}).get("angles")) or {}
     angle = angles.get(f"{name}@{anim}")
     return {"fraction": c["fraction"], "angle": angle if angle is not None else angles.get(name)}

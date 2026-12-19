@@ -25,14 +25,20 @@ import { sliceHeroSheet, type HwSheetEntry } from '../../../../src/rendering/her
 import type { ItemData } from '../../../../src/types/index.js';
 import type { WeaponMotionData } from '../../../../src/types/weapons.js';
 import { blankPage, motion } from '../../../helpers/hwFixtures.js';
+import type { WeaponHandsData } from '../../../../src/types/weaponHands.js';
 import { isRodClass } from '../../../helpers/hwRodClasses.js';
+import { equipClass, hwClasses } from '../../../helpers/hwClasses.js';
+import { classRow } from '../../../../src/data/classRows.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
 const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
 const m = motion();
 const hands = m.weaponHands!;
-const CLASSES = Object.keys(hands.classes);
+// D-HW48: the classes are the `@hw` sheets of the built atlas; a class's weaponHands row is its own, else its
+// `copyOf` class's (src/data/classRows.ts)
+const CLASSES = hwClasses();
+const rowOf = (cls: string): WeaponHandsData['classes'][string] => classRow(hands.classes, cls) ?? {};
 const page = blankPage(8192, 8192);
 const WALK = ['walk_a', 'ready', 'walk_b', 'ready'];
 /** D-HW42: a sheet with four walk keys plays them (no READY); every other sheet the two keys round READY. */
@@ -49,7 +55,7 @@ const view = (cls: string, wa: WeaponArt): HeroWeaponView =>
   new HeroWeaponView(new Sprite(Texture.EMPTY), sliceHeroSheet(atlas, page, `${cls}@hw`)!, wa);
 const sheet = (cls: string): HwSheetEntry => atlas.sheets[`${cls}@hw`] as HwSheetEntry;
 /** Every weapon of the class's families that the atlas draws (items.yaml order), named-frame weapons left out. */
-const kit = (cls: string): ItemData[] => items.filter((i) => i.type === 'weapon' && i.family && i.usableBy.includes(cls)
+const kit = (cls: string): ItemData[] => items.filter((i) => i.type === 'weapon' && i.family && i.usableBy.includes(equipClass(cls))
   && weapons.weapons[i.id] && !weapons.weapons[i.id].named);
 const item = (id: string): ItemData => items.find((i) => i.id === id)!;
 /** HW-F F4: the family is held by a hold GROUP's table of the sheet (`bladeHold.groups`: the staff) with a row on
@@ -74,7 +80,7 @@ const turn = (a: number, b: number): number => {
 describe('D-HW38 / H8: the warrior and the knight walk with the sword in the lead hand, behind the body', () => {
   it.each(['warrior', 'knight'])('%s', (cls) => {
     // hw-weapons-v4: replaces the v3 test of the rear (shield-side) hand, which the user ruled wrong (2026-12-13)
-    expect(hands.classes[cls].walk.weaponHand).toBe('lead');
+    expect(rowOf(cls).walk.weaponHand).toBe('lead');
     const wa = art();
     const v = view(cls, wa);
     const off: string[] = [];
@@ -83,7 +89,7 @@ describe('D-HW38 / H8: the warrior and the knight walk with the sword in the lea
       const g = handGrip(hands, cls, f, 'walk', sheet(cls).grips?.[f] as Grip | undefined).grip!;
       if (g.x >= 40) off.push(`${f} grip at x ${g.x}`);
       // the lead fist is drawn on all three frames (viewed at 8x), so none is inferred; were one hidden, it would be
-      const o = hands.classes[cls].walk.frames?.[f];
+      const o = rowOf(cls).walk.frames?.[f];
       if (o?.inferred && o.z !== undefined) off.push(`${f} inferred with a layer`);
       for (const w of kit(cls)) {
         v.setWeapon(w);
@@ -98,7 +104,7 @@ describe('D-HW38 / H8: the warrior and the knight walk with the sword in the lea
 });
 
 describe('HW-F F4 (ruling R24): a weapon of a hold group walks on ONE layer (no flicker inside the walk)', () => {
-  it.each(Object.keys(hands.classes))('%s', (cls) => {
+  it.each(CLASSES)('%s', (cls) => {
     const v = view(cls, art());
     const off: string[] = [];
     for (const w of kit(cls).filter((i) => groupWalk(cls, i.family))) {
@@ -200,7 +206,7 @@ describe('D-HW36 after D-HW38: the ground rule rests a placement that comes from
     for (const w of kit(cls)) {
       v.setWeapon(w);
       for (const [a, frames] of Object.entries(hands.animations)) {
-        if (!hands.classes[cls][a]) continue;
+        if (!rowOf(cls)[a]) continue;
         for (const f of frames) {
           if (sheet(cls).grips?.[f]?.drop) continue;
           v.show(f, false, a);

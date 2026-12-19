@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT / "assets-src") not in sys.path:
     sys.path.insert(0, str(ROOT / "assets-src"))
 
+from gen.hero_hw_rows import class_row  # noqa: E402
+
 ANGLES = 32
 UP = 8                      # the 32-angle index of a stick whose chain end points up (it hangs from it)
 UP_SIN = 0.38               # sin(22.5 deg): a held stick pointing higher than this is "raised"
@@ -60,7 +62,7 @@ def layout(cfg: dict | None, cls: str, frame: str, row: dict, stick: dict, floor
         return None
     reach, length = stick["reach"], stick["length"]
     t = cfg.get("tuck") or {}
-    tuck = (t.get("classes") or {}).get(cls) if frame in (t.get("frames") or []) else None
+    tuck = class_row(t.get("classes"), cls) if frame in (t.get("frames") or []) else None    # D-HW48: own, else copyOf's
     a = (tuck["hold"] if tuck else row["a"]) % ANGLES
     dx, dy = direction(a)
     tip = (row["x"] + dx * reach, row["y"] + dy * reach)

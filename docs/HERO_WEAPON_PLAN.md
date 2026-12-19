@@ -1574,6 +1574,36 @@ grip by nearest source px.
     - Everything under `approved/` (the `_retired/<class>_hw_v1/` hold and grip tables included) and `user_art/`.
   - **Not called from** `gen/selftest.py`, `scripts/verify.sh`, `build_assets.py` or `package.json`: none named a
     removed module.
+- **D-HW48 (2026-12-18): the runtime is ready for a new class's `@hw` sheet.** Section 6 of
+  `docs/HERO_NEW_CLASS_ART_PLAN.md` and its decision N5 (the user, 2026-12-18: no run sheet for the 52 new classes).
+  No art, recipe or built asset changed.
+  - **`copyOf` fall-back for per-class weapon data.** One resolver, `src/data/classRows.ts` (`classRow`,
+    `classField`; the copies are registered by `ClassRegistry.init`, in tests by `tests/helpers/hwClasses.ts`): a
+    class's own row always wins, and a class without one reads its `copyOf` class's row. One hop is enough: only an
+    original can be copied (`schemaValidationClasses.ts`), and `tests/data/classRows.test.ts` asserts that every new
+    class copies a classic class. Readers through it: `weaponHands.classes`, `twoStick.tuck.classes`,
+    `idleHold.classes`, `midGrip.classes`, `carryGrip.classes`, and `classes.<id>.preview` (field by field, so a
+    class whose own row holds only an `override` still inherits the preview). Not inherited: `classes.<id>.override`
+    (a per-class art decision, U3, settled on each hero's card) and a hold's `forClasses` list (no hold names one
+    today). No row was written for a new class: the nunchaku tuck points and the preview weapon are measured on a
+    class's own drawing and get their own row when its sheet shows the copied one does not fit.
+  - **Python twins.** `gen/hero_hw_rows.py` (`class_row`, `equip_class`; selftest) is read by `hero_hw_hands.py`,
+    `hero_hw_hold.py`, `hero_hw_mid.py` (`mid_for`, `carry_for`), `hero_hw_nunchaku.py` and `hero_weapon_visible.py`
+    (whose `kit` now lists a copy's weapons by its original, as the game equips). The retired solver, gate and grip
+    tools (`hero_hw_solve_*`, `hero_hw_gates_*`, `hero_hw_grip_*`) still read a class by its own id: they run on the
+    classic sheets only.
+  - **Run keys alias the walk (N5).** `src/scenes/battle/weapon/heroCycles.ts` builds a sheet's walk and run loops
+    from its `poses`: a sheet with any `run_*` frame plays its own run keys (the classic 12, unchanged); a sheet with
+    none plays its walk cycle for the run, each key for `runFromWalk` of the walk's frame time. The numbers are
+    `weapon-motion.yaml` `cycles` (`walk: 8`, `run: 6`, `runFromWalk: 0.6`, so 5 frames a key; validator
+    `schemaValidationCycles.ts`). `frameIndex` (`heroFrames.ts`) gives such a sheet's walk key for a run key instead
+    of READY. Twin: `hero_hw_review.py` `sequences`, which now reads the same numbers (the weapon lint goes through
+    it). Today's battle engine plays neither cycle (they are ATB keys), so nothing on screen changed.
+  - **Tests.** The HW tests take their classes from the `@hw` sheets of the built atlas (`hwClasses`):
+    `hwAtlas`, `hwGroundParity`, `hwNunchaku`, `idleHold`, `midGrip`, `carryGrip`, `weaponHands`, `weaponHandsWalk`;
+    `heroProfiles.test.ts` fails on a sheet without a pinned `PLAYS` row. The count of sheets (12 today) is asserted
+    in one place, `hwAtlas.test.ts`, and grows with each new class. A row read through `copyOf` must name every
+    animation its sheet plays; only a class's own `weaponHands` row is held to naming no other.
 
 
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)

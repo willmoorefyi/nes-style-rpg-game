@@ -17,6 +17,8 @@ from pathlib import Path
 
 import yaml
 
+from gen.hero_hw_rows import class_row
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA = ROOT / "assets" / "data"
 ANGLES = 32
@@ -45,7 +47,7 @@ def hold_for(hold: dict, families: dict[str, str], cls: str, name: str, wid: str
                and (anim is None or "animations" not in s or anim in s["animations"])), None) if fam else None
     if hs is None:
         return None
-    c = (hold.get("classes") or {}).get(cls) or {}
+    c = class_row(hold.get("classes"), cls) or {}             # D-HW48: own row, else copyOf's
     f = (c.get("frames") or {}).get(name) or {}
 
     def pick(k, default):                       # the frame's override, then the class's, then the default

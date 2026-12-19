@@ -10,6 +10,7 @@ import { ValidationError } from './schemaValidation.js';
 import { MOTION_PROFILES, WEAPON_FAMILIES, type WeaponMotionData } from '../types/weapons.js';
 import { validateWeaponHands } from './schemaValidationWeaponHands.js';
 import { validateTwoStick } from './schemaValidationTwoStick.js';
+import { validateCycles } from './schemaValidationCycles.js';
 
 const EFFECTS = ['slash', 'impact', 'stab', 'blunt', 'whip', 'punch', 'claw', 'arrow', 'shot'];
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -65,6 +66,7 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
   if (d.midGrip !== undefined) validateMidGrip(d.midGrip, stavesPlanted(d.idleHold, d.midGrip), anims);
   if (d.carryGrip !== undefined) validateCarryGrip(d.carryGrip, anims, d.midGrip);
   if (d.twoStick !== undefined) validateTwoStick(d.twoStick, need);
+  if (d.cycles !== undefined) validateCycles(d.cycles, need);
   return data as WeaponMotionData;
 }
 

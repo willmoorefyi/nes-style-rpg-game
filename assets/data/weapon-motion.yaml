@@ -1,6 +1,9 @@
 # Pass HW (docs/HERO_WEAPON_PLAN.md 2.2, 2.3): how heroes use each weapon family in battle.
 # Read by the game (DataLoader.loadWeaponMotion, src/core/schemaValidationWeaponMotion.ts) and by the matrix
 # (src/data/heroProfiles.ts, `npm run hero-profiles`). A weapon's family is its `family` in items.yaml.
+# D-HW48: every per-class row below (`idleHold`, `midGrip`, `carryGrip`, `twoStick.tuck`, `weaponHands` `classes`, and
+# `classes.<id>.preview`) is read for a class by its own id first, else by its `copyOf` class's (classes.yaml; one hop).
+# A class's own row always wins: write one where the copied row does not fit its drawing (src/data/classRows.ts).
 
 # Each family's default profile, or (D-HW43, user 2026-12-18) an ordered list of profiles, most wanted first: the first
 # one whose drawn keys the hero's sheet carries plays, so a sheet must carry only the LAST one's keys. A staff is swung
@@ -37,6 +40,16 @@ profiles:
 
 unarmed: punch
 fallback: [punch, thrust, slash, attack]
+
+# D-HW48 (decision N5 of docs/HERO_NEW_CLASS_ART_PLAN.md, user 2026-12-18: no run sheet for the new classes): the walk
+# and run cycles' frame times, 60 fps frames each key shows. A sheet with its own run keys (the classic 12) plays them
+# at `run`. A sheet drawn with NO run key plays its walk keys for the run, each for `runFromWalk` of the walk's frame
+# time, rounded to whole frames (0.6 of 8 = 5: clearly faster than the walk, and a step shorter than a drawn run key).
+# src/scenes/battle/weapon/heroCycles.ts; twin assets-src/gen/hero_hw_review.py `sequences`.
+cycles:
+  walk: 8
+  run: 6
+  runFromWalk: 0.6
 
 # The idle hold (D-HW34, user 2026-12-12: "a staff ... would be held parallel to the body and pinned to the ground").
 # A weapon of these families is drawn upright in these hero frames (the standing hold: READY and its breathing drop),
@@ -487,6 +500,7 @@ weaponHands:
       evade: {weaponHand: lead}
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
+# D-HW48: a class without a `preview` shows its `copyOf` class's (classes.yaml); an `override` is never inherited.
 classes:
   warrior: {preview: long_sword}
   knight: {preview: long_sword}
