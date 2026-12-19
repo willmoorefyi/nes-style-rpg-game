@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "black_mage": {
-   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (hollow fists: bare copies batch 4)",
+   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",
    "entry": "03ba858e8949eb9976b9db160cb73c0ac151b45c",
    "frames": {
     "atk_follow": "a17d68fa.ba7def11.7e4d8fc0",
@@ -2400,10 +2400,10 @@
     "atk_wind1": "0b36a3c7.6e0c5d0d.6eb0245f",
     "atk_wind2": "02dfea81.b32b6661.481da01d",
     "attack": "91a03966.f101301f.af9e0694",
-    "cast": "698517cc.e62903a3.e1ac00d9",
+    "cast": "8f4cb266.eb21fc27.063dc997",
     "cast_gather": "afd5a6f3.0db9c0f4.1de5451d",
-    "cast_release": "1dcd90bc.104a4f1f.b712055b",
-    "cast_rise": "1dcd90bc.104a4f1f.b712055b",
+    "cast_release": "46b01483.d2d899cd.271b6dc1",
+    "cast_rise": "46b01483.d2d899cd.271b6dc1",
     "chant_b": "f0e14f97.82266f20.f749c28c",
     "defend": "a6d32ed8.85783192.6d542d88",
     "down": "c8095344.711da1fc.21b39339",
@@ -2447,8 +2447,8 @@
     "walk_c": "b8a0a88c.a235372a.88310f53",
     "walk_d": "9078b811.6ea85714.1374e935"
    },
-   "hold": "ed7a547e00c4f139e8005a94f4ee16de271f1142",
-   "id": "hw44-bare4-black_mage"
+   "hold": "b6629e19c0b4ecc8904293f4e9174e7efec1fd6c",
+   "id": "hw44-bare-itemcast-black_mage"
   },
   "black_wizard": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (hollow fists: bare copies batch 4)",
@@ -2634,7 +2634,7 @@
    "id": "hw44-bare3-master"
   },
   "monk": {
-   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
+   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",
    "entry": "225170ce99d872848c0d4c348d78ea9bccb25401",
    "frames": {
     "atk_follow": "819980a6.a4fbb327.5f32d5c5",
@@ -2658,7 +2658,7 @@
     "flail_wind": "dc4e4ed0.c74fff40.71150d49",
     "hurt": "c15dff1c.1b8f1593.1337b06c",
     "idle_b": "e7d80a9e.c04d16e4.c03ace7e",
-    "item": "79c85d3f.560e0301.6578a67a",
+    "item": "7c57ee32.0c15d280.6578a67a",
     "kneel": "0c35d1c8.fba1e155.42589d67",
     "kneel_b": "0e824b4f.0439845f.544b025d",
     "kneel_in1": "f0fd5194.fb191a34.b98abdc1",
@@ -2690,7 +2690,7 @@
     "walk_d": "643b9eda.b9b05492.47925732"
    },
    "hold": "729aa8053ed98b07fa80fde82792186be1444972",
-   "id": "hw44-bare3-monk"
+   "id": "hw44-bare-itemcast-monk"
   },
   "ninja": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
@@ -2829,7 +2829,7 @@
    "id": "hw44-bare3-red_mage"
   },
   "red_wizard": {
-   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
+   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",
    "entry": "d53433ebaa652283dbeff0472d5aaf2972f0ee3f",
    "frames": {
     "atk_follow": "7b3dba60.1d1b3a75.5e5e748d",
@@ -2853,7 +2853,7 @@
     "heavy_strike": "97c75738.381564af.19be152b",
     "hurt": "679b2b36.aaf8be36.09a057b7",
     "idle_b": "3093ffef.406e87de.2bcada1e",
-    "item": "20fe8fb2.9efb25b8.d8fb77af",
+    "item": "fed5cb34.14c21cc4.a84abf58",
     "kneel": "3f276875.9d6d1f50.22c973fa",
     "kneel_b": "0666e6ff.24deee10.df4ccaa8",
     "kneel_in1": "37d90f00.91136244.3e41c857",
@@ -2890,8 +2890,8 @@
     "walk_c": "4c9e72fb.295990f8.c8d93c71",
     "walk_d": "9f788bd4.1b147867.a6d4c515"
    },
-   "hold": "f942b77ea1c6b0de4df71224f06a7890d0746068",
-   "id": "hw44-bare3-red_wizard"
+   "hold": "d7e81d2a1e236fb29d4b4f6310cb05d0bbddba4c",
+   "id": "hw44-bare-itemcast-red_wizard"
   },
   "thief": {
    "doc": "D-HW44 bare copies: bodies of the named keys from the sheets' bare copies (hero_hw_bare.py), grips from the rod copies",
@@ -3018,7 +3018,7 @@
    "id": "hw44-rg-warrior"
   },
   "white_mage": {
-   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (hollow fists: white mage s2, second bare copy)",
+   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",
    "entry": "835005484b76667f88a6f53194a30bae1ed57ff8",
    "frames": {
     "atk_follow": "a629d3b8.50585ca2.75897a3d",
@@ -3042,7 +3042,7 @@
     "heavy_strike": "51868163.1710be23.0c2aa386",
     "hurt": "b67ed73e.ac86bc97.d58e5c99",
     "idle_b": "569b04f7.d11e7a00.871c55a4",
-    "item": "09d97c48.b6259e6a.eaa117ba",
+    "item": "6d34ae60.fb69d24e.16baf9ab",
     "kneel": "1cdd473b.e1df2c7c.bdd8c2ad",
     "kneel_b": "ad433703.afaf5388.bdd8c2ad",
     "kneel_in1": "def4eaa0.fd63fd6b.12d5ef33",
@@ -3073,11 +3073,11 @@
     "walk_c": "dcba41e8.9e59fd60.61cda764",
     "walk_d": "308529ab.d61f0272.74c9857e"
    },
-   "hold": "6183a530c6690ab07a78bcfd126d64cb40e38659",
-   "id": "hw44-bare5-white_mage"
+   "hold": "d04e79a8b9bef43fca769f711d7e46aefd8ca6b4",
+   "id": "hw44-bare-itemcast-white_mage"
   },
   "white_wizard": {
-   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (hollow fists: bare copies batch 4)",
+   "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",
    "entry": "835005484b76667f88a6f53194a30bae1ed57ff8",
    "frames": {
     "atk_follow": "635115e2.9a514f7f.5943a4e9",
@@ -3101,7 +3101,7 @@
     "heavy_strike": "07d47172.db202cda.6c861be2",
     "hurt": "5a43ead6.f794c06a.eb2c8ed9",
     "idle_b": "287f035a.f72b7535.bc5a6d12",
-    "item": "60cf1c29.b60a8213.e99d4b24",
+    "item": "b88d64ff.e16a6ec0.98bb3ed2",
     "kneel": "71048c6a.56b5c959.a92d8a14",
     "kneel_b": "2a1509fb.e6d4a72c.11dc3da4",
     "kneel_in1": "f0cff0e6.0b3f0d7a.70d6cebc",
@@ -3132,8 +3132,8 @@
     "walk_c": "60d002f0.cfc51bbb.3ade0b17",
     "walk_d": "5ff23bad.8fa8c952.9350a7c0"
    },
-   "hold": "06b58f09e8d9822f8f8c80dad1fe75a9abc497ec",
-   "id": "hw44-bare4-white_wizard"
+   "hold": "fc226bdf4bdb0dddd77693092f0ed615448f58c4",
+   "id": "hw44-bare-itemcast-white_wizard"
   }
  },
  "weapons": {

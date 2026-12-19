@@ -1428,6 +1428,18 @@ grip by nearest source px.
     White mage s2, second copy (2026-12-18): OFFHAND, CHANT_B, EVADE now from it (solid fists, open hands
     kept). ITEM not taken: the copy's bottle is blue, which the locked palette turns grey; the red one stays.
     Old cells: `_retired/white_mage_hw_bare_v4/`.
+    Fifth batch (2026-12-18, the keys the earlier copies lost; five copies re-rendered with "keep the red bottle" /
+    "keep the casting hand open"): ITEM on monk, red wizard, white mage and white wizard (a second `bare` row of
+    the a2 render, `hw-<class>-a2-bare-item.png`, `keys: [ITEM]`), CAST on the black mage (a second row of a1,
+    `hw-black_mage-a1-bare-cast.png`, 0.63 of the canvas, sized by nearest). Every key lay within 1 px (drift 0,
+    gap under 0.6, no flag). Monk and red wizard lose their `clean` row `item: {skin: 5}`: the bare fist is whole
+    without it. Seen at 8x, unarmed and with a weapon: the weapon hand is a solid outlined fist with no hilt or
+    slot on all five; the bottle is red on red wizard and white mage, the monk's is its old orange-brown (the
+    sheet has no red), the white wizard's is dark brown (the locked palette has no red either; before it was an
+    empty white bottle with a dark mark, so it is taken); the black mage's casting hand is open, fingers up. Only
+    those five keys changed, and the black mage's `cast_rise` / `cast_release`, which are made from CAST.
+    `sprite_lint.py --sheet` on the five: no error, no new warning. Old cells: `_retired/{monk,red_wizard,
+    white_wizard,black_mage}_hw_bare_v3/`, `white_mage_hw_bare_v5/`.
   - **Item 3, the staff's depth.** `hero_hw_types.sheet_types`: the pole group's row is `z: back` with no `over`
     on every carry frame and `z: front` (fist over where the hand shows) on every attack frame (`slash_`, `heavy_`,
     `thrust_`, `flail_`, `punch_`, `atk_`, `attack`, their bridges included). A heavy row with no drawn `mid`

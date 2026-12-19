@@ -39,9 +39,12 @@ black_mage:
   - [49, 33, 24]
   renders:
   - bare:
-      file: user_art/black_mage/hw/hw-black_mage-a1-bare.png
+    - file: user_art/black_mage/hw/hw-black_mage-a1-bare.png
       keys: [READY, HURT, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
       sha256: 9bf3488b23c6b17afbda95502cc0647d0853cbefd4ce9935c68aa390d0494398
+    - file: user_art/black_mage/hw/hw-black_mage-a1-bare-cast.png   # the fifth batch: CAST only (the casting hand kept open)
+      keys: [CAST]
+      sha256: 435009a97f190944476bf1199d9a2102e0a268bd4fa6ee3df09e410f5b20a4de
     drawing:
       file: user_art/black_mage/hw/hw-black_mage-a1-drawing.png
       sha256: 9ad0470f708dc55602839fb063b0d5370f81506f50d8751bc2c29f0ebcbdb0ee
@@ -1897,8 +1900,6 @@ master:
     pole:
       victory_b: sword
 monk:
-  clean:
-    item: {skin: 5}
   palette:   # D-HW44: locked (the approved sheet's)
   - [6, 4, 10]
   - [148, 74, 33]
@@ -2013,9 +2014,12 @@ monk:
     sha256: b7e87af1be4ba1d841f867a93b02789d40305cca935443d1a28ded5f6f6a38e8
     tool: ChatGPT (user Drive pipeline)
   - bare:
-      file: user_art/monk/hw/hw-monk-a2-bare.png
+    - file: user_art/monk/hw/hw-monk-a2-bare.png
       keys: [OFFHAND, CHANT_B, EVADE]
       sha256: ca0bd300c22bd6cb9d6353783bc15be46f90843e8461d168cc09c89911d1b68e
+    - file: user_art/monk/hw/hw-monk-a2-bare-item.png   # the fifth batch: ITEM only (the red bottle kept)
+      keys: [ITEM]
+      sha256: b3a95a69cf90eb892584ae739076893e8e92cc09359e1f79b28e55df7669f935
     drawing:
       file: user_art/monk/hw/hw-monk-a2-drawing.png
       sha256: 803e65f8c02bf892bf57e5255d4e4f850725a73188968c3b9c408a5a97286aea
@@ -3365,7 +3369,6 @@ red_wizard:
   clean:
     cast: {skin: 5}
     hurt: {skin: 5}
-    item: {skin: 5}
     ready: {skin: 5}
   palette:   # D-HW44: locked (the approved sheet's), so a key re-read from another rod copy leaves every other key as it is
   - [173, 148, 115]
@@ -3489,9 +3492,12 @@ red_wizard:
     sha256: 868c89f58b388217ace714361a67bae52f42d005c2ea2d86aacc394635f263c8
     tool: ChatGPT (user Drive pipeline)
   - bare:
-      file: user_art/red_wizard/hw/hw-red_wizard-a2-bare.png
+    - file: user_art/red_wizard/hw/hw-red_wizard-a2-bare.png
       keys: [OFFHAND, CHANT_B, EVADE]
       sha256: 8ed45b06e6d53465ed8feb3967a62a840352739d47a6eade45d3bb7bd67b5fe2
+    - file: user_art/red_wizard/hw/hw-red_wizard-a2-bare-item.png   # the fifth batch: ITEM only (the red bottle kept)
+      keys: [ITEM]
+      sha256: 6c6c959e94e30d94a7a057a4dd6d22f8f8280226ed6ccb2128938efc3a57cc9d
     drawing:
       file: user_art/red_wizard/hw/hw-red_wizard-a2-drawing.png
       sha256: 3d56511cf967d440139ae39c9e8ebfa9ed1e879e246fd48f46a0d788ef1c09e8
@@ -4880,9 +4886,12 @@ white_mage:
     sha256: 2fc751baedf754f3bf0782bfb098a35579bbb79619fae52c2ba7fd76b57b55c3
     tool: ChatGPT (user Drive pipeline)
   - bare:
-      file: user_art/white_mage/hw/hw-white_mage-a2-bare.png
+    - file: user_art/white_mage/hw/hw-white_mage-a2-bare.png
       keys: [OFFHAND, CHANT_B, EVADE]
       sha256: 1065c459e8139c59c30c15af53002eac74faa7f98b015f088e567c7ec513958a
+    - file: user_art/white_mage/hw/hw-white_mage-a2-bare-item.png   # the fifth batch: ITEM only (the red bottle kept)
+      keys: [ITEM]
+      sha256: 0c4ac9ed7c0787fc49d6599e897bda01a01c4115861d07b6a2a7673951ebd90e
     drawing:
       file: user_art/white_mage/hw/hw-white_mage-a2-drawing.png
       sha256: b2e100db1dc19725a27086f39bcc0316f21cfee6252e0dbad0bf8e847cf3a776
@@ -5308,9 +5317,12 @@ white_wizard:
     sha256: 5db6534e166ef355fa1aa5c2275482da9bd25116aaf8d7b2a18f733452468ee2
     tool: ChatGPT (user Drive pipeline)
   - bare:
-      file: user_art/white_wizard/hw/hw-white_wizard-a2-bare.png
+    - file: user_art/white_wizard/hw/hw-white_wizard-a2-bare.png
       keys: [OFFHAND, CHANT_B, EVADE]
       sha256: 5e5b9bc4e997ac2c075f2c80d6100fc41e2bbf7fdc8b132f7bb4514b962a5e3e
+    - file: user_art/white_wizard/hw/hw-white_wizard-a2-bare-item.png   # the fifth batch: ITEM only (the red bottle kept)
+      keys: [ITEM]
+      sha256: a4975adb8c7bebfc05a58a0eae1490f6988a6c1cfcb96c8431d21afc4168a8e8
     drawing:
       file: user_art/white_wizard/hw/hw-white_wizard-a2-drawing.png
       sha256: 9507040b34dcfb79c16fe069f2c8415dd617c813b728838cbd9e00b95660a7cb
