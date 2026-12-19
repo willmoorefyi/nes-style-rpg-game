@@ -30,9 +30,18 @@ export interface EquipNowConfig {
   inventory: Inventory;
   eventBus?: EventBus;
   /** Called after each member equips a copy, while the prompt may still repeat (the shop redraws its comparison). */
-  onEquipped?: () => void;
+  onEquipped?: (member: Character) => void;
   /** Called once when the prompt closes, with the refusal to show (a full bag for the worn item), if any. */
   onDone: (message?: string) => void;
+  /** Elsewhere than the shop (the Item menu's quick equip): where it sits, its title and its last row. */
+  place?: { x: number; y: number; width: number };
+  title?: string;
+  lastRow?: string;
+}
+
+/** The prompt's height for a party of `members` (the title, a row each and the last row). */
+export function equipPromptHeight(members: number): number {
+  return 2 * WINDOW_PADDING + LINE_HEIGHT + 16 + (members + 1) * MENU_LINE_HEIGHT;
 }
 
 /** A member can take the item now: the class and slot fit, and they don't already wear one. */
@@ -82,13 +91,12 @@ export class EquipNowPrompt extends Window {
   private done = false;
 
   constructor(private readonly prompt: EquipNowConfig) {
-    const rowsCount = prompt.party.length + 1;
     super({
-      x: PROMPT_X, y: PROMPT_Y, width: PROMPT_WIDTH,
-      height: 2 * WINDOW_PADDING + LINE_HEIGHT + 16 + rowsCount * MENU_LINE_HEIGHT,
+      x: prompt.place?.x ?? PROMPT_X, y: prompt.place?.y ?? PROMPT_Y, width: prompt.place?.width ?? PROMPT_WIDTH,
+      height: equipPromptHeight(prompt.party.length),
     });
     this.copies = prompt.copies;
-    const title = new BitmapText({ text: EQUIP_NOW_TITLE, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    const title = new BitmapText({ text: prompt.title ?? EQUIP_NOW_TITLE, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
     title.position.set(this.contentX, this.contentY);
     this.addChild(title);
     this.build();
@@ -104,7 +112,7 @@ export class EquipNowPrompt extends Window {
   /** The prompt's rectangle on screen (layout tests). */
   get rect(): { x: number; y: number; width: number; height: number } {
     const { x, y } = this.position;
-    return { x, y, width: PROMPT_WIDTH, height: this.contentHeight + 2 * WINDOW_PADDING };
+    return { x, y, width: this.contentWidth + 2 * WINDOW_PADDING, height: this.contentHeight + 2 * WINDOW_PADDING };
   }
 
   update(input: InputManager): void {
@@ -123,7 +131,7 @@ export class EquipNowPrompt extends Window {
       const cmp = compareEquip(c, item, slot);
       return { label: `${name}  ${cmp.label} ${cmp.now}→${cmp.next}  ${signedDiff(cmp.diff)}`, value: String(i) };
     });
-    this.rows.push({ label: NOT_NOW, value: '' });
+    this.rows.push({ label: this.prompt.lastRow ?? NOT_NOW, value: '' });
     this.menu = new Menu({
       items: this.rows,
       x: this.contentX,
@@ -144,7 +152,7 @@ export class EquipNowPrompt extends Window {
     const result = equipFromBag(member, slot, item, inventory);
     if (!result.ok) { this.finish(result.message); return; }
     this.copies--;
-    this.prompt.onEquipped?.();
+    this.prompt.onEquipped?.(member);
     if (this.copies > 0 && inventory.has(item.id) && offersEquipNow(item, party)) this.build();
     else this.finish();
   }

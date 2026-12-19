@@ -156,7 +156,7 @@ describe('E6: the Tent asks first and shows what it did', () => {
   });
 });
 
-describe('E7: the field item menu: two columns, the cursor keeps its place, gear is greyed', () => {
+describe('E7: the field item menu: two columns, the cursor keeps its place, gear can be chosen', () => {
   function open(items: Record<string, number>) {
     const input = tapInput();
     const war = new Character({ name: 'FGHTR', classData: ClassRegistry.getClass('warrior')! });
@@ -204,12 +204,12 @@ describe('E7: the field item menu: two columns, the cursor keeps its place, gear
     expect(menu.selectedIndex).toBe(2);
   });
 
-  it('weapons are greyed, and their help points to the Equip menu', () => {
+  it('weapons can be chosen (quick equip, 2026-12-19), and their help says how', () => {
     const { menu, tap } = open({ potion: 1, rapier: 1 });
-    expect(menu.itemRows.map((r) => r.enabled)).toEqual([true, false]);
+    expect(menu.itemRows.map((r) => r.enabled)).toEqual([true, true]);
     tap('down');
-    // pass ID: the item's description first, then where to equip it
-    expect(menu.helpText).toBe(`${ItemRegistry.getItem('rapier')!.description} Equip it from the Equip menu.`);
+    // pass ID: the item's description first, then how to equip it (tests/scenes/ItemMenuEquip.test.ts has the flow)
+    expect(menu.helpText).toBe(`${ItemRegistry.getItem('rapier')!.description} Confirm to equip.`);
   });
 });
 

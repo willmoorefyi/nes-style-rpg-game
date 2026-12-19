@@ -7,7 +7,7 @@ import { BitmapText, Container } from 'pixi.js';
 import type { ItemData } from '../../types/index.js';
 import type { Character } from '../../entities/Character.js';
 import type { PortraitSource } from '../../rendering/ItemPortraits.js';
-import { ItemDetailCard } from '../../ui/itemDetail/ItemDetailCard.js';
+import { CARD_LINE_STEP, ItemDetailCard } from '../../ui/itemDetail/ItemDetailCard.js';
 import { MENU_CARD_CHARS } from '../../ui/itemDetail/itemDetailLines.js';
 import { wrapText } from '../../ui/textUtils.js';
 import { NES_FONT } from '../../ui/NESFont.js';
@@ -49,6 +49,10 @@ export class ItemMenuCard extends Container {
   get canEquipLine(): string { return this.visible ? this.equipText.text : ''; }
   /** The top y of the `Can equip` line inside the card. */
   get canEquipY(): number { return this.equipText.position.y; }
+  /** The y just under the `Can equip` line (its last wrapped line) inside the card; 0 while hidden. */
+  get bottom(): number {
+    return this.visible ? this.canEquipY + this.equipText.text.split('\n').length * CARD_LINE_STEP : 0;
+  }
 
   /** Show `item`'s card for `party`, or hide it (`item` undefined or not gear). */
   show(item: ItemData | undefined, party: readonly Character[]): void {

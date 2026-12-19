@@ -1,36 +1,29 @@
 import { Container, BitmapText } from 'pixi.js';
-import type { ItemData, Scene } from '../types/index.js';
+import type { Scene } from '../types/index.js';
 import type { Game } from '../core/Game.js';
 import type { ExplorationScene } from './ExplorationScene.js';
 import { Window } from '../ui/Window.js';
 import { Menu, type MenuItem } from '../ui/Menu.js';
-import { HelpWindow, HELP_RECT } from '../ui/HelpWindow.js';
-import { ConfirmBox } from '../ui/ConfirmBox.js';
+import { HelpWindow } from '../ui/HelpWindow.js';
 import { NES_FONT } from '../ui/NESFont.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { ItemEffects } from '../systems/ItemEffects.js';
 import { targetRows } from '../ui/partyTargetLabel.js';
 import { initialItemTargetIndex } from '../entities/partyTargets.js';
-import { FONT_SIZE, MENU_LINE_HEIGHT, SCREEN_MARGIN } from '../core/LayoutConstants.js';
+import { FONT_SIZE, MENU_LINE_HEIGHT } from '../core/LayoutConstants.js';
 import { itemPortraits, type PortraitSource } from '../rendering/ItemPortraits.js';
 import { ItemMenuCard, MENU_IMAGE_HEIGHT, isGear } from './itemMenu/ItemMenuCard.js';
 import { ItemMenuPicture, type PictureRect } from './itemMenu/ItemMenuPicture.js';
 
-type Phase = 'selectItem' | 'selectTarget' | 'confirm';
+import { ItemMenuEquip, gearHelp, resultLineY } from './itemMenu/ItemMenuEquip.js';
+import { ITEM_LIST_RECT, ITEM_PARTY_RECT, type ItemMenuRect } from './itemMenu/itemMenuLayout.js';
 
-/** A window's rectangle on screen (for layout tests). */
-export interface ItemMenuRect { x: number; y: number; width: number; height: number }
+import { ItemMenuRest } from './itemMenu/ItemMenuRest.js';
 
-const WINDOW_HEIGHT = HELP_RECT.y - 2 * SCREEN_MARGIN;
-/** The item list (left) and the party window (right: the party rows, or the item card on gear, pass ID) never overlap (E7). */
-export const ITEM_LIST_RECT: ItemMenuRect = { x: SCREEN_MARGIN, y: SCREEN_MARGIN, width: 1000 - SCREEN_MARGIN, height: WINDOW_HEIGHT };
-export const ITEM_PARTY_RECT: ItemMenuRect = { x: 1016, y: SCREEN_MARGIN, width: 1896 - 1016, height: WINDOW_HEIGHT };
+export { ITEM_LIST_RECT, ITEM_PARTY_RECT, type ItemMenuRect } from './itemMenu/itemMenuLayout.js';
+export { restPrompt } from './itemMenu/ItemMenuRest.js';
 
-/** The confirm question for a party item: its data `prompt` (what resting does, E6), else "Use <name>?". */
-export function restPrompt(item: Pick<ItemData, 'name' | 'prompt'> | undefined, itemId: string): string {
-  return item?.prompt ?? `Use ${item?.name ?? itemId}?`;
-}
-
+type Phase = 'selectItem' | 'selectTarget' | 'confirm' | 'equip';
 
 export class ItemMenuScene implements Scene {
   readonly container = new Container();
@@ -43,9 +36,12 @@ export class ItemMenuScene implements Scene {
   private itemMenu!: Menu;
   private targetMenu?: Menu;
   private partyRows: BitmapText[] = [];
-  private confirmBox?: ConfirmBox;
   private phase: Phase = 'selectItem';
   private selectedItemId = '';
+  private readonly rest = new ItemMenuRest(this.container);
+  /** Quick equip: the "Equip on whom?" prompt under the card (its rows, rect and cursor), and whether the result line is its result. */
+  readonly equipPrompt = new ItemMenuEquip(this.container, ITEM_PARTY_RECT);
+  private equipResult = false;
 
   /** `portraits`: the pictures of the item card and of the other rows (tests pass a stub). */
   constructor(private readonly game: Game, private readonly portraits: PortraitSource = itemPortraits) {
@@ -64,7 +60,8 @@ export class ItemMenuScene implements Scene {
 
   enter(): void {
     this.phase = 'selectItem';
-    this.closeConfirm();
+    this.rest.close();
+    this.equipPrompt.close();
     this.resultText.text = '';
     this.showParty(false);
     this.buildItemMenu();
@@ -90,7 +87,7 @@ export class ItemMenuScene implements Scene {
   /** The target cursor while choosing who gets the item, or -1. */
   get targetIndex(): number { return this.targetMenu?.selectedIndex ?? -1; }
   /** The Yes/No prompt's text, or '' when none is open. */
-  get confirmPrompt(): string { return this.confirmBox?.prompt ?? ''; }
+  get confirmPrompt(): string { return this.rest.prompt; }
   /** The item card's text lines with their top y (gear under the cursor), else []. */
   get cardLines(): Array<{ text: string; y: number }> { return this.card.lines; }
   /** The item id whose picture the card draws (gear), or null. */
@@ -100,14 +97,16 @@ export class ItemMenuScene implements Scene {
   get rowPictureRect(): PictureRect | null { return this.picture.imageRect; }
   /** `Can equip: <names>` under the card, or ''. */
   get canEquipLine(): string { return this.card.canEquipLine; }
+  /** The screen y just under the card's last line (`Can equip`), or 0 while no card is shown. */
+  get cardBottom(): number { return this.card.visible ? ITEM_PARTY_RECT.y + this.card.position.y + this.card.bottom : 0; }
   get listRect(): ItemMenuRect { return { ...ITEM_LIST_RECT }; }
   get partyRect(): ItemMenuRect { return { ...ITEM_PARTY_RECT }; }
 
   private listItems(): MenuItem[] {
     const items: MenuItem[] = this.game.inventory.getAll().map(({ itemId, quantity }) => {
       const data = ItemRegistry.getItem(itemId);
-      // only consumables are used here; gear is changed in Equip, key items are never used (E7)
-      return { label: `${data?.name ?? itemId} x${quantity}`, value: itemId, enabled: data?.type === 'consumable' };
+      // consumables are used and gear is equipped (quick equip) from here; key items are never used (E7)
+      return { label: `${data?.name ?? itemId} x${quantity}`, value: itemId, enabled: data?.type === 'consumable' || isGear(data) };
     });
     if (items.length === 0) items.push({ label: 'No items', value: '', enabled: false });
     return items;
@@ -165,7 +164,9 @@ export class ItemMenuScene implements Scene {
 
   update(_dt: number): void {
     if (this.phase === 'confirm') {
-      this.confirmBox?.update(this.game.input);
+      this.rest.update(this.game.input);
+    } else if (this.phase === 'equip') {
+      this.equipPrompt.update(this.game.input);
     } else if (this.phase === 'selectItem') {
       const prevIdx = this.itemMenu.selectedIndex;
       this.itemMenu.update(this.game.input);
@@ -182,17 +183,31 @@ export class ItemMenuScene implements Scene {
   private updateDescription(): void {
     const item = ItemRegistry.getItem(this.itemMenu.selectedItem.value);
     const gear = isGear(item);
-    this.descWindow.setText(gear ? `${item?.description ?? ''} Equip it from the Equip menu.`.trimStart() : item?.description ?? '');
+    this.descWindow.setText(gear ? gearHelp(item) : item?.description ?? '');
     // pass ID: on gear the card takes the place of the party rows (and of the last result, which returns with them)
     this.card.show(this.phase === 'selectItem' ? item : undefined, this.game.party.all);
     this.picture.show(gear ? undefined : item);
     for (const t of this.partyRows) t.visible = !this.card.visible;
-    this.resultText.visible = !this.card.visible;
+    // a quick equip's result stays in view under the card, on the window's last line (where the prompt was)
+    this.resultText.visible = !this.card.visible || this.equipResult;
+    this.resultText.position.y = this.partyWindow.contentY + resultLineY(this.card.visible, this.partyWindow.contentHeight);
   }
 
   private onItemSelect(item: MenuItem): void {
     this.selectedItemId = item.value;
     this.resultText.text = '';
+    this.equipResult = false;
+    const data = ItemRegistry.getItem(item.value);
+    if (data && isGear(data)) {
+      this.phase = 'equip';
+      this.itemMenu.setActive(false);
+      this.equipPrompt.open(data, this.game, (message) => {
+        this.resultText.text = message;
+        this.equipResult = message !== '';
+        this.backToItems();
+      });
+      return;
+    }
     if (ItemEffects.isPartyItem(item.value)) {
       // MS-8: camping only where the map allows it (FF1: the world map); the item is kept
       const exploration = this.game.scenes.get<ExplorationScene>('exploration');
@@ -200,37 +215,18 @@ export class ItemMenuScene implements Scene {
         this.resultText.text = "You can't camp here.";
         return;
       }
-      this.askToRest(item.value);
+      this.phase = 'confirm';
+      this.itemMenu.setActive(false);
+      // Tent and Cabin ask first (E6); Yes rests the party, No keeps the item
+      this.rest.ask(item.value, this.game, (message) => {
+        this.resultText.text = message;
+        this.backToItems();
+      });
       return;
     }
     this.phase = 'selectTarget';
     this.itemMenu.setActive(false);
     this.showParty(true);
-  }
-
-  /** Tent and Cabin ask first (E6); Yes rests the party, No keeps the item. */
-  private askToRest(itemId: string): void {
-    this.phase = 'confirm';
-    this.itemMenu.setActive(false);
-    this.confirmBox = new ConfirmBox({
-      prompt: restPrompt(ItemRegistry.getItem(itemId), itemId),
-      eventBus: this.game.events,
-      onAnswer: (yes) => {
-        this.closeConfirm();
-        if (yes) {
-          const result = ItemEffects.applyPartyItemEffect(itemId, this.game.party.all, this.game.inventory);
-          this.resultText.text = result.message;
-          if (result.success && ItemEffects.offersSave(itemId)) this.game.scenes.push('saveMenu');
-        }
-        this.backToItems();
-      },
-    });
-    this.container.addChild(this.confirmBox);
-  }
-
-  private closeConfirm(): void {
-    if (this.confirmBox) this.container.removeChild(this.confirmBox);
-    this.confirmBox = undefined;
   }
 
   private onTargetSelect(item: MenuItem): void {
