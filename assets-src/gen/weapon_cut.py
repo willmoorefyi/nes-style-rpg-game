@@ -29,6 +29,7 @@ import numpy as np
 import yaml
 from PIL import Image
 
+from gen import weapon_envelope as WE
 from gen import weapon_lengthen as WL
 
 HERE = Path(__file__).resolve().parent
@@ -52,6 +53,14 @@ NAMES = {"KNIFE": "knife", "SHORT SWORD": "short_sword", "LONG SWORD": "long_swo
          "CURVED SWORD": "curved_sword", "KATANA": "katana", "GREAT AXE": "great_axe", "ROD": "rod",
          "EXCALIBUR": "excalibur", "MASAMUNE": "masamune", "DEFENDER": "defender", "SUN BLADE": "sun_blade",
          "THOR HAMMER": "thor_hammer", "LIGHT AXE": "light_axe",
+         "IRON SWORD": "iron_sword", "MYTHRIL SWORD": "mythril_sword", "CORAL SWORD": "coral_sword",   # D-HW46 (w5)
+         "FLAME SWORD": "flame_sword", "ICE BRAND": "ice_brand", "WERE SWORD": "were_sword",
+         "DRAGON SWORD": "dragon_sword", "RUNE SWORD": "rune_sword", "VORPAL SWORD": "vorpal_sword",   # w6
+         "BANE SWORD": "bane_sword", "FALCHION": "falchion", "SCIMITAR": "scimitar",
+         "IRON STAFF": "iron_staff", "POWER STAFF": "power_staff", "WIZARD STAFF": "wizard_staff",   # w7
+         "HEAL STAFF": "heal_staff", "MAGE STAFF": "mage_staff",
+         "MYTHRIL KNIFE": "mythril_knife", "RUNE KNIFE": "rune_knife", "DRAGON CLAW": "dragon_claw",   # w8
+         "SILVER AXE": "silver_axe", "MYTHRIL HAMMER": "mythril_hammer",
          "NUNCHAKU REST": "nunchaku_rest", "NUNCHAKU WIND": "nunchaku_wind", "NUNCHAKU WHIRL A": "nunchaku_whirl_a",
          "NUNCHAKU WHIRL B": "nunchaku_whirl_b", "NUNCHAKU SNAP": "nunchaku_snap"}
 # plan 2.5: the nunchaku's five drawn frames are placed at the grip by name (`named` in the atlas), never rotated.
@@ -135,7 +144,7 @@ def record(sheet: str, render: Path, layout: Path) -> Path:
     shapes = d.setdefault("shapes", {})
     for name, _ in lay["items"]:
         box = name[len("NUNCHAKU "):] if name.startswith("NUNCHAKU ") and name[9:] in lay["boxes"] else name
-        shapes[NAMES[name]] = {"sheet": sheet, "box": box}
+        shapes[NAMES[name]] = {**shapes.get(NAMES[name], {}), "sheet": sheet, "box": box}   # a row's `scale` stays
     SHAPES.write_text("# Pass HW weapon shape sheets (weapon_cut.py record). Generated; edit only `shapes` rows.\n"
                       + yaml.safe_dump(d, sort_keys=True, width=120))
     return dest
@@ -274,6 +283,8 @@ def shapes() -> dict[str, tuple[np.ndarray, tuple[float, float]]]:
         x0, y0, x1, y1 = lay["boxes"][row["box"]]
         box = (x0 * rs, y0 * rs, x1 * rs, y1 * rs)
         out[name] = cut_shape(rgb, box, float(lay["guide_px_per_art_px"]) * rs / shape_scale(name, row), name)
+        if row.get("grip_dx"):                   # D-HW46: the drawn grip dot sits too far up the handle: the fist's
+            out[name] = (out[name][0], (out[name][1][0] + float(row["grip_dx"]), out[name][1][1]))   # point moves (native px, + = to the butt)
     return out
 
 
@@ -424,7 +435,14 @@ def check() -> list[str]:
         for f in ("weapons-ai.png", "weapons-ai.json"):
             if (Path(t) / f).read_bytes() != (live / f).read_bytes():
                 fails.append(f"{f}: does not rebuild byte for byte")
-        return fails
+    sh = shapes()                                # D-HW46: a weapon on its own shape fits its family's envelope
+
+    def level(n: str):                           # `rod@staff`: the rod lengthened to the staff (the mage staves' old art)
+        if "@" in n:
+            a, b = n.split("@")
+            return turn(*WL.lengthen(*sh[a], WL.span(sh[b][0])), 0.0)
+        return turn(*sh[n], 0.0)
+    return fails + WE.check(_load(WEAPONS)["weapons"], build_frames()[0], level)
 
 
 def selftest() -> list[str]:
@@ -480,7 +498,7 @@ def selftest() -> list[str]:
     except SystemExit as e:
         if "length: stafff names a shape that is not drawn" not in str(e):
             fails.append(f"length_shape: {e}")
-    fails += WL.selftest()
+    fails += WL.selftest() + WE.selftest()
     return fails
 
 

@@ -187,6 +187,7 @@ grip region (must be ignored); the fill cap.
   sword, katana, axe, great axe, hammer, staff, rod, nunchaku, claw, plus 6 uniques: Excalibur, Masamune, Defender,
   Sun Blade, Thor Hammer, Light Axe.
   Superseded 2026-12-13 by D-HW40 (wording only): heal_staff, mage_staff and wizard_staff are full-length staffs, not rods; `rod` stays as the art shape id they are cut from (D-HW35).
+  Superseded 2026-12-18 by D-HW46: 43 shapes; every weapon but the iron nunchaku has its own drawn shape.
 - **How they're drawn.** On ChatGPT sheets at the hero's native scale, facing left, horizontal, on magenta, with the
   same cyan / yellow marker at the hilt (it gives the grip point and the blade direction).
 - **Nunchaku.** It has 5 drawn frames, each with its own grip point, not rotated: `rest` (folded, for every
@@ -194,6 +195,7 @@ grip region (must be ignored); the fill cap.
   `flail_whirl`), `snap` (`flail_snap`, `flail_b2`, `flail_b3`).
 - **Recolours.** Every other weapon is a recolour of its shape, one or two 15-bit ramps per weapon (the NES way, as
   in `monsters.yaml` variants). A **stone** ramp per shape covers the stone status (2.9).
+  Superseded 2026-12-18 by D-HW46: only large_dagger (a `steel` ramp on its own shape) and iron_nunchaku (the metal stick) are recoloured.
 - **Cutting.** `gen/weapon_cut.py`, a new `weapons_ai` stage of `build_assets.py`, cuts the shapes, applies the
   ramps and pre-rotates each rotating weapon with RotSprite (`monster_render.py`'s sampler) to **32 angles**. The
   output is 15-bit with binary alpha, packed by tight bounding box at **native** scale (`texScale: 1`, drawn x2
@@ -1538,3 +1540,27 @@ The user reviews one page per class, never every frame. Each step must pass befo
    and the open judgement calls.
 5. **Every miss becomes a check**: a defect the user finds that the gates and the reviewer passed gets a lint check
    or a checklist line (D-HW28: W9, W10, the reviewer's checklist), so it cannot pass twice.
+
+- **D-HW46 (2026-12-18): own art for every classic weapon.** The user: "Should we generate item-specific variations
+  of each classic weapon?", then accepted the plan and its three recommendations. The 22 weapons that were recolours
+  of a shared shape are drawn on their own shapes (ChatGPT web UI, the game project; sheets `user_art/weapons/`
+  w5 swords, w6 + w6b swords, w7 staves, w8 + w8b knives, claw, axe, hammer): iron, mythril, coral, flame, were,
+  dragon, rune, vorpal and bane swords, ice brand, falchion, scimitar; iron, power, wizard, heal and mage staves;
+  mythril and rune knives; dragon claw; silver axe; mythril hammer. Rulings: (U1) iron_nunchaku stays the metal
+  recolour of the stick; (U2) silver_axe and mythril_hammer are drawn at the shown size and cut at `scale: 1`
+  (the other axes and hammers keep the 1.5x cut); (U3) w5 was piloted first.
+  - **The envelope.** A `gen/weapons.yaml` row carries `envelope: <family shape>` (`rod@staff`: the rod lengthened
+    to the staff, the three mage staves' old art). All five new staves keep / carry `length: staff`: the renders
+    came back 1-2 px short and the plain shaft is lengthened to the staff's exact 57 px (the D-HW35 invariant).
+    `gen/weapon_envelope.py`, run by `weapon_cut.py check`, measures the built frame 0 against the family shape's:
+    length +-2 px, the grip's distance from the butt +-2 px (planned +-1; every drawn pommel adds 2 px behind the
+    fist, so the pilot set 2), height +3 px at most, +2 px at most above / below the grip row within 6 px of the
+    grip. So no hold, plant, mid-grip or hero data changed. `# was:` on a row is the recolour it replaced.
+  - **Redos** go on their own sheet id holding only the redone boxes (w6b: dragon, rune, vorpal, bane; w8b: the
+    hammer), so accepted shapes are never re-cut; `record` keeps a shape row's extra keys (`scale`, `grip_dx`).
+    `grip_dx: 2` on dragon_sword moves the fist's point 2 px towards the pommel (its grip dot was drawn mid-handle).
+  - **Tools.** Guides and layouts: the tools repo's `hw/wlayout.py`. Renders, prompts and layouts:
+    `$TF_WIP_DIR/packs/hw-weapons/`. Review page: `$TF_WIP_DIR/review/hw/weapons/index.html`.
+  - **Checks.** `weapon_cut.py check` and `selftest`, the 12 `hero_hw.py check`, `hero_hw_frames.py check` (the
+    manifest's `weapons.files` re-recorded), the weapon tests with `hwVisible`, `hwAtlas`, `hwGroundParity` and
+    `heroProfiles`, `npm run play`.

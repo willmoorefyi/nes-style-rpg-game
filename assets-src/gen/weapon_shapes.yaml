@@ -3,9 +3,15 @@ shapes:
   axe:
     box: AXE
     sheet: w1
+  bane_sword:
+    box: BANE SWORD
+    sheet: w6b
   claw:
     box: CLAW
     sheet: w1
+  coral_sword:
+    box: CORAL SWORD
+    sheet: w5
   curved_sword:
     box: CURVED SWORD
     sheet: w2
@@ -15,9 +21,22 @@ shapes:
   defender:
     box: DEFENDER
     sheet: w4
+  dragon_claw:
+    box: DRAGON CLAW
+    sheet: w8
+  dragon_sword:
+    box: DRAGON SWORD
+    grip_dx: 2
+    sheet: w6b
   excalibur:
     box: EXCALIBUR
     sheet: w4
+  falchion:
+    box: FALCHION
+    sheet: w6
+  flame_sword:
+    box: FLAME SWORD
+    sheet: w5
   great_axe:
     box: GREAT AXE
     sheet: w2
@@ -27,6 +46,18 @@ shapes:
   hammer:
     box: HAMMER
     sheet: w1
+  heal_staff:
+    box: HEAL STAFF
+    sheet: w7
+  ice_brand:
+    box: ICE BRAND
+    sheet: w5
+  iron_staff:
+    box: IRON STAFF
+    sheet: w7
+  iron_sword:
+    box: IRON SWORD
+    sheet: w5
   katana:
     box: KATANA
     sheet: w2
@@ -39,9 +70,22 @@ shapes:
   long_sword:
     box: LONG SWORD
     sheet: w1
+  mage_staff:
+    box: MAGE STAFF
+    sheet: w7
   masamune:
     box: MASAMUNE
     sheet: w4
+  mythril_hammer:
+    box: MYTHRIL HAMMER
+    scale: 1
+    sheet: w8b
+  mythril_knife:
+    box: MYTHRIL KNIFE
+    sheet: w8
+  mythril_sword:
+    box: MYTHRIL SWORD
+    sheet: w5
   nunchaku_rest:
     box: REST
     sheet: w3
@@ -57,15 +101,31 @@ shapes:
   nunchaku_wind:
     box: WIND
     sheet: w3
+  power_staff:
+    box: POWER STAFF
+    sheet: w7
   rapier:
     box: RAPIER
     sheet: w2
   rod:
     box: ROD
     sheet: w2
+  rune_knife:
+    box: RUNE KNIFE
+    sheet: w8
+  rune_sword:
+    box: RUNE SWORD
+    sheet: w6b
+  scimitar:
+    box: SCIMITAR
+    sheet: w6
   short_sword:
     box: SHORT SWORD
     sheet: w1
+  silver_axe:
+    box: SILVER AXE
+    scale: 1
+    sheet: w8
   staff:
     box: STAFF
     sheet: w1
@@ -75,6 +135,15 @@ shapes:
   thor_hammer:
     box: THOR HAMMER
     sheet: w4
+  vorpal_sword:
+    box: VORPAL SWORD
+    sheet: w6b
+  were_sword:
+    box: WERE SWORD
+    sheet: w5
+  wizard_staff:
+    box: WIZARD STAFF
+    sheet: w7
 sheets:
   w1:
     file: user_art/weapons/w1.png
@@ -305,4 +374,265 @@ sheets:
         - 32
       sheet: w4
     sha256: 8e0c78d3badf8d36f64c09f5dee96b7dabc8e91a9dff66921ee82f828f9be904
+    tool: ChatGPT (user Drive pipeline)
+  w5:
+    file: user_art/weapons/w5.png
+    layout:
+      boxes:
+        CORAL SWORD:
+        - 40
+        - 350
+        - 520
+        - 500
+        FLAME SWORD:
+        - 40
+        - 510
+        - 520
+        - 660
+        ICE BRAND:
+        - 40
+        - 670
+        - 520
+        - 820
+        IRON SWORD:
+        - 40
+        - 30
+        - 520
+        - 180
+        MYTHRIL SWORD:
+        - 40
+        - 190
+        - 520
+        - 340
+        WERE SWORD:
+        - 40
+        - 830
+        - 520
+        - 980
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - IRON SWORD
+        - 34
+      - - MYTHRIL SWORD
+        - 34
+      - - CORAL SWORD
+        - 34
+      - - FLAME SWORD
+        - 34
+      - - ICE BRAND
+        - 34
+      - - WERE SWORD
+        - 34
+      sheet: w5
+    sha256: 46256965aefc23b9ec9cd677567dfc84185b560b39284b173f2bdacf1b61a3a1
+    tool: ChatGPT (user Drive pipeline)
+  w6:
+    file: user_art/weapons/w6.png
+    layout:
+      boxes:
+        BANE SWORD:
+        - 40
+        - 510
+        - 600
+        - 660
+        DRAGON SWORD:
+        - 40
+        - 30
+        - 600
+        - 180
+        FALCHION:
+        - 40
+        - 670
+        - 600
+        - 820
+        RUNE SWORD:
+        - 40
+        - 190
+        - 600
+        - 340
+        SCIMITAR:
+        - 40
+        - 830
+        - 600
+        - 980
+        VORPAL SWORD:
+        - 40
+        - 350
+        - 600
+        - 500
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - DRAGON SWORD
+        - 34
+      - - RUNE SWORD
+        - 34
+      - - VORPAL SWORD
+        - 34
+      - - BANE SWORD
+        - 34
+      - - FALCHION
+        - 32
+      - - SCIMITAR
+        - 32
+      sheet: w6
+    sha256: a5ece0b1f7a7623b7839b3abcedfbb45498571e46b9cdb170fae128ce39606ae
+    tool: ChatGPT (user Drive pipeline)
+  w6b:
+    file: user_art/weapons/w6b.png
+    layout:
+      boxes:
+        BANE SWORD:
+        - 40
+        - 510
+        - 600
+        - 660
+        DRAGON SWORD:
+        - 40
+        - 30
+        - 600
+        - 180
+        RUNE SWORD:
+        - 40
+        - 190
+        - 600
+        - 340
+        VORPAL SWORD:
+        - 40
+        - 350
+        - 600
+        - 500
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - DRAGON SWORD
+        - 34
+      - - RUNE SWORD
+        - 34
+      - - VORPAL SWORD
+        - 34
+      - - BANE SWORD
+        - 34
+      sheet: w6b
+    sha256: a76af914f3bc25c187339422cb08c35557d7ec9d9f05ae1fae8d0f4737e5ab49
+    tool: ChatGPT (user Drive pipeline)
+  w7:
+    file: user_art/weapons/w7.png
+    layout:
+      boxes:
+        HEAL STAFF:
+        - 40
+        - 600
+        - 600
+        - 780
+        IRON STAFF:
+        - 40
+        - 30
+        - 600
+        - 210
+        MAGE STAFF:
+        - 40
+        - 790
+        - 600
+        - 970
+        POWER STAFF:
+        - 40
+        - 220
+        - 600
+        - 400
+        WIZARD STAFF:
+        - 40
+        - 410
+        - 600
+        - 590
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - IRON STAFF
+        - 56
+      - - POWER STAFF
+        - 56
+      - - WIZARD STAFF
+        - 56
+      - - HEAL STAFF
+        - 56
+      - - MAGE STAFF
+        - 56
+      sheet: w7
+    sha256: cff73cbacd54c860456690c6625ed37a4e40dc7e2eb42ea50adc8054e97bc4bf
+    tool: ChatGPT (user Drive pipeline)
+  w8:
+    file: user_art/weapons/w8.png
+    layout:
+      boxes:
+        DRAGON CLAW:
+        - 40
+        - 410
+        - 600
+        - 590
+        MYTHRIL HAMMER:
+        - 40
+        - 790
+        - 600
+        - 970
+        MYTHRIL KNIFE:
+        - 40
+        - 30
+        - 600
+        - 210
+        RUNE KNIFE:
+        - 40
+        - 220
+        - 600
+        - 400
+        SILVER AXE:
+        - 40
+        - 600
+        - 600
+        - 780
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - MYTHRIL KNIFE
+        - 16
+      - - RUNE KNIFE
+        - 20
+      - - DRAGON CLAW
+        - 14
+      - - SILVER AXE
+        - 45
+      - - MYTHRIL HAMMER
+        - 45
+      sheet: w8
+    sha256: 0b89607ce5d8d995a0d9dd4add6570397c762de09c8e1d304b82cc9d30056c3a
+    tool: ChatGPT (user Drive pipeline)
+  w8b:
+    file: user_art/weapons/w8b.png
+    layout:
+      boxes:
+        MYTHRIL HAMMER:
+        - 40
+        - 790
+        - 600
+        - 970
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - MYTHRIL HAMMER
+        - 45
+      sheet: w8b
+    sha256: f5ff25f62be34d95c7b7789050f0f7d434fe6cc48c2833e157bbd9e87f5f7d8a
     tool: ChatGPT (user Drive pipeline)

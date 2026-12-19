@@ -5,6 +5,8 @@
 # `grip` the handle colours (warm / saturated) likewise. No ramp: the shape's own colours.
 # `length: <shape>` (D-HW35, the user's ruling 2026-12-12: the heal, mage and wizard staves are full-length staffs) lengthens the shape's
 # plain shaft to <shape>'s length in every frame (gen/weapon_lengthen.py). Delete the three staves' `length` to revert.
+# `envelope: <shape>` (D-HW46): the weapon has its own drawn shape and must fit that family shape's envelope
+# (gen/weapon_envelope.py, checked by `weapon_cut.py check`); `# was:` is the recolour row it replaced (to revert).
 
 stand_in:          # family -> shape while the family's own shape is not drawn
   sword: long_sword
@@ -21,33 +23,33 @@ stand_in:          # family -> shape while the family's own shape is not drawn
 weapons:
   small_knife: {shape: knife}
   large_dagger: {shape: dagger, ramp: steel}
-  mythril_knife: {shape: knife, ramp: mythril}
-  rune_knife: {shape: dagger, ramp: rune}
+  mythril_knife: {shape: mythril_knife, envelope: knife}   # was: {shape: knife, ramp: mythril}
+  rune_knife: {shape: rune_knife, envelope: dagger}   # was: {shape: dagger, ramp: rune}
   wooden_nunchaku: {shape: nunchaku}
   iron_nunchaku: {shape: nunchaku, ramp: iron, metal: true}   # D-HW45: metal sticks (every colour on the ramp)
   staff: {shape: staff}
-  iron_staff: {shape: staff, ramp: iron}
-  power_staff: {shape: staff, ramp: gold}
-  wizard_staff: {shape: rod, ramp: rune, length: staff}
-  heal_staff: {shape: rod, ramp: white, length: staff}
-  mage_staff: {shape: rod, ramp: crimson, length: staff}
+  iron_staff: {shape: iron_staff, envelope: staff, length: staff}   # was: {shape: staff, ramp: iron}
+  power_staff: {shape: power_staff, envelope: staff, length: staff}   # was: {shape: staff, ramp: gold}
+  wizard_staff: {shape: wizard_staff, envelope: rod@staff, length: staff}   # was: {shape: rod, ramp: rune, length: staff}
+  heal_staff: {shape: heal_staff, envelope: rod@staff, length: staff}   # was: {shape: rod, ramp: white, length: staff}
+  mage_staff: {shape: mage_staff, envelope: rod@staff, length: staff}   # was: {shape: rod, ramp: crimson, length: staff}
   rapier: {shape: rapier}
   short_sword: {shape: short_sword}
-  iron_sword: {shape: long_sword, ramp: iron}
-  mythril_sword: {shape: long_sword, ramp: mythril}
+  iron_sword: {shape: iron_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: iron}
+  mythril_sword: {shape: mythril_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: mythril}
   long_sword: {shape: long_sword}
   sabre: {shape: curved_sword}
-  falchion: {shape: curved_sword, ramp: mythril}
-  scimitar: {shape: curved_sword, ramp: gold}
-  coral_sword: {shape: long_sword, ramp: coral}
-  flame_sword: {shape: long_sword, ramp: flame}
-  ice_brand: {shape: long_sword, ramp: ice}
-  were_sword: {shape: long_sword, ramp: silver}
-  dragon_sword: {shape: long_sword, ramp: jade}
-  rune_sword: {shape: long_sword, ramp: rune}
+  falchion: {shape: falchion, envelope: curved_sword}   # was: {shape: curved_sword, ramp: mythril}
+  scimitar: {shape: scimitar, envelope: curved_sword}   # was: {shape: curved_sword, ramp: gold}
+  coral_sword: {shape: coral_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: coral}
+  flame_sword: {shape: flame_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: flame}
+  ice_brand: {shape: ice_brand, envelope: long_sword}   # was: {shape: long_sword, ramp: ice}
+  were_sword: {shape: were_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: silver}
+  dragon_sword: {shape: dragon_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: jade}
+  rune_sword: {shape: rune_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: rune}
   sun_blade: {shape: sun_blade}
-  vorpal_sword: {shape: long_sword, ramp: dark}
-  bane_sword: {shape: long_sword, ramp: poison}
+  vorpal_sword: {shape: vorpal_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: dark}
+  bane_sword: {shape: bane_sword, envelope: long_sword}   # was: {shape: long_sword, ramp: poison}
   defender: {shape: defender}
   excalibur: {shape: excalibur}
   giant_sword: {shape: great_sword}
@@ -55,10 +57,10 @@ weapons:
   katana: {shape: katana}
   hand_axe: {shape: axe}
   great_axe: {shape: great_axe}
-  silver_axe: {shape: axe, ramp: silver}
+  silver_axe: {shape: silver_axe, envelope: axe}   # was: {shape: axe, ramp: silver}
   light_axe: {shape: light_axe}
   hammer: {shape: hammer}
-  mythril_hammer: {shape: hammer, ramp: mythril}
+  mythril_hammer: {shape: mythril_hammer, envelope: hammer}   # was: {shape: hammer, ramp: mythril}
   thor_hammer: {shape: thor_hammer}
   cat_claw: {shape: claw}
-  dragon_claw: {shape: claw, ramp: jade}
+  dragon_claw: {shape: dragon_claw, envelope: claw}   # was: {shape: claw, ramp: jade}

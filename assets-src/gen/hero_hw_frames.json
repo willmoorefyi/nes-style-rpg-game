@@ -3138,9 +3138,9 @@
  },
  "weapons": {
   "files": {
-   "weapons-ai.json": "b887a204e7b93adfb09afd8e2b9d7031089cd1bd",
-   "weapons-ai.png": "3253c52b23e3a91d21afd171085e3ae052f49739"
+   "weapons-ai.json": "987d6cd3b32e1acdcaf023a44f86d6aa0ca367f2",
+   "weapons-ai.png": "3d0471bcf6cb5d4f3fa6b09c606a49ffaee957d6"
   },
-  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s. D-HW45 (user ruling 2026-12-18): the nunchaku's 32 angle slots hold one stick (cut from its `wind` frame) instead of `rest`, a chain link is added (`twoStick`), and the iron nunchaku is metal throughout (gen/weapons.yaml metal: true); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes."
+  "why": "D-HW35 (user ruling 2026-12-12): heal_staff, mage_staff and wizard_staff are full-length staves (gen/weapons.yaml length: staff; gen/weapon_lengthen.py), 32 -> 57 px in every frame. No hero frame or grip changes; the baseline keeps the pre-batch-D weapon sha1s. D-HW45 (user ruling 2026-12-18): the nunchaku's 32 angle slots hold one stick (cut from its `wind` frame) instead of `rest`, a chain link is added (`twoStick`), and the iron nunchaku is metal throughout (gen/weapons.yaml metal: true); every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46 (user ruling 2026-12-18, the w5 pilot): iron_sword, mythril_sword, coral_sword, flame_sword, ice_brand and were_sword are drawn on their own shapes (sheet w5) inside the long sword's envelope (gen/weapon_envelope.py) instead of recolours of it; every other weapon's frames are px-identical (re-packed). No hero frame or grip changes. D-HW46, sheets w6, w6b, w7, w8, w8b (2026-12-18): dragon_sword, rune_sword, vorpal_sword, bane_sword, falchion, scimitar, the five staves beside the plain staff (all five lengthened to the staff's exact length, `length: staff`), mythril_knife, rune_knife, dragon_claw, silver_axe and mythril_hammer (the last two cut at scale 1) are drawn on their own shapes inside their family's envelope. No hero frame or grip changes."
  }
 }
