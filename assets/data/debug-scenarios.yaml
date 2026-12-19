@@ -5965,7 +5965,7 @@
   items: { potion: 10, hi_potion: 5, soft: 3, antidote: 3, canoe: 1, cube: 1, oxyale: 1 }
   gold: 5000
   enemies: []
-# pass HW P1 (docs/HERO_WEAPON_PLAN.md 3): the warrior / knight pilot; open with &weapons=1 (the redrawn sheets and
+# pass HW P1 (docs/HERO_WEAPON_PLAN.md 3): the warrior / knight pilot; the overlay is on by default since 2026-12-18, &weapons=0 turns it off (the redrawn sheets and
 # the weapon overlay). heroAnim loops every redrawn hero in place: profiles = one weapon per motion, weapons = every
 # FF1 weapon the class can equip, then bare hands.
 - id: hw_profiles

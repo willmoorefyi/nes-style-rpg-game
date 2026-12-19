@@ -318,6 +318,7 @@ Every reader of a party frame, and what it does:
 **Flags.**
 - P1-P2: overlay **off** by default, on with `?weapons=1`. The redrawn sheets are imported but used only under the
   flag; without it the old sheets play.
+  Superseded 2026-12-18 (the user's ruling): the overlay is **on** by default; `?weapons=0` turns it off (`src/core/weaponOverlay.ts`).
 - P3 flips the default to on; `?weapons=0` turns it off.
 - `&weapon=<id>` forces one weapon on every hero.
 

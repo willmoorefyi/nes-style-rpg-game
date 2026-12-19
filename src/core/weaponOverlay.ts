@@ -1,6 +1,7 @@
 /**
- * Pass HW (docs/HERO_WEAPON_PLAN.md 2.9 "Flags"): the weapon overlay switch. P1-P2: off by default, on with
- * `?weapons=1`; `&weapon=<id>` forces one weapon on every hero. Tests set it with `setWeaponOverlay`.
+ * Pass HW (docs/HERO_WEAPON_PLAN.md 2.9 "Flags"): the weapon overlay switch. On by default (the user's ruling,
+ * 2026-12-18); `?weapons=0` turns it off (the old sheets, no weapon); `&weapon=<id>` forces one weapon on every hero.
+ * Tests set it with `setWeaponOverlay`.
  */
 let forced: boolean | null = null;
 
@@ -9,7 +10,7 @@ const search = (): string => (typeof location === 'undefined' ? '' : location.se
 /** Whether redrawn `<class>@hw` sheets and the weapon overlay are used. */
 export function weaponOverlayOn(s: string = search()): boolean {
   if (forced !== null) return forced;
-  return new URLSearchParams(s).get('weapons') === '1';
+  return new URLSearchParams(s).get('weapons') !== '0';
 }
 
 /** `&weapon=<item id>`: the weapon every hero shows (null: each hero's own). */
