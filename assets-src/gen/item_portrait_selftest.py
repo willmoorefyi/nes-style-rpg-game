@@ -48,6 +48,15 @@ def selftest() -> list[str]:
                         ["p", "r"], {"p": "art"})
     if len(got) != 5 or "r: an item of items.yaml without a row" not in got[0] or not got[3].startswith("pending:"):
         fails.append(f"art_faults: {got}")
+    # a violet item with a white part on magenta: where the two meet the background, an edge px under half alpha takes
+    # the mean of its violet and white neighbours, a pink; soft_rgba drops it (4 such px without the drop), the body stays
+    im = Image.new("RGB", (240, 240), (255, 0, 255))
+    ImageDraw.Draw(im).ellipse((40, 60, 160, 180), fill=(142, 6, 224))
+    ImageDraw.Draw(im).ellipse((110, 70, 200, 170), fill=(247, 247, 253))
+    o = P.cut(np.asarray(im), [20, 20, 220, 220], 4.0, False, dot=False).astype(int)
+    pink = int(((o[..., 3] > 0) & (o[..., 3] < 255) & (o[..., 0] > 150) & (o[..., 2] > 150) & (o[..., 1] < 120)).sum())
+    if pink or int((o[..., 3] == 255).sum()) < 14000 or o.shape[:2] != (121, 161):
+        fails.append(f"a violet and white item on magenta: {pink} pink edge px, {int((o[..., 3] == 255).sum())} opaque px, {o.shape[:2]}")
     with tempfile.TemporaryDirectory() as t:
         base, path = Path(t), Path(t) / "item_art.yaml"
         IP.dump({"sheets": {}, "items": {"crystal": {"sheet": "t1", "brief": "a cyan crystal"},

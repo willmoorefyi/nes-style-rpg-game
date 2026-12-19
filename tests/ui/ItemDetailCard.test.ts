@@ -27,8 +27,8 @@ describe('pass ID: the item card', () => {
     expect(card.cardHeight).toBe(AREA.imageHeight + 8 + 5 * CARD_LINE_STEP);
   });
 
-  it('pass IA: an item without a frame in the index (still pending): no picture and no picture area', () => {
-    const { card, portraits } = make();
+  it('pass IA: an item without a frame in the index (a stub index that lacks it): no picture and no picture area', () => {
+    const { card, portraits } = make(stubPortraits({ missing: ['ribbon', 'potion'] }));
     card.show(item('ribbon'));
     expect(card.imageId).toBeNull();
     expect(card.lines[0]).toEqual({ text: 'Ribbon  Helmet', y: 0 });
@@ -52,6 +52,15 @@ describe('pass ID: the item card', () => {
       expect(card.imageScale).toBeGreaterThanOrEqual(1);
       expect(card.imageScale).toBeLessThanOrEqual(2);
     }
+  });
+
+  it('pass IA result (2026-12-19): the committed pictures in the shop area (648 x 150): measured scale 0.746 (black_robe) to 2', () => {
+    const scales = Object.entries(portraitMeta().frames).map(([id, f]) => ({ id, s: portraitScale(f, AREA.width, AREA.imageHeight) }));
+    expect(scales).toHaveLength(114);
+    const low = scales.reduce((a, b) => (b.s < a.s ? b : a));
+    expect(low.id).toBe('black_robe');
+    expect(low.s).toBeCloseTo(0.746, 3);
+    expect(Math.max(...scales.map((x) => x.s))).toBe(2);
   });
 
   it('pass IA: the area is decided from the index, so nothing moves when the page loads', async () => {
@@ -84,7 +93,7 @@ describe('pass ID: the item card', () => {
   });
 
   it('a load that ends after the cursor moved on draws nothing for the old item', async () => {
-    const { card, portraits } = make(stubPortraits({ loaded: false }));
+    const { card, portraits } = make(stubPortraits({ loaded: false, missing: ['ribbon'] }));
     card.show(item('rapier'));
     card.show(item('ribbon'));
     await portraits.finish();

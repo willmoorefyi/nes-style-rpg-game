@@ -154,3 +154,15 @@ Differences from the text above, each small:
 - Shop: the panel is shown for every buy list (any shop with stock). A sell list keeps the old rule (the panel when the bag holds gear), so a bag of only potions still sells without a panel. Whether to show it there too is open for the pilot review.
 - The scenes fetch the index on entering and show the open card again when it arrives. On the very first Item menu of a session the card can therefore be laid out once more a moment after it opens; later openings know the index at once.
 - `iprompt.py` writes `PROMPT.md` into the sheet's pack folder (the folder names the sheet).
+
+## 10. Result (2026-12-19)
+
+All 114 pictures are recorded: 17 sheets (pw1..pw8, pi1..pi9), 18 renders, no redo sheet.
+
+- pw1 was rendered twice. The first render was at the old small size; the weapon placeholders were then enlarged to fill the row, so the card shows weapons near 1x, and the second render was recorded.
+- The boxes of defender (pw2) and great_axe (pw3) were fitted to the drawing in their layout before the sheet was recorded.
+- The check thresholds in the tools repo changed: the span of a drawing is 70 to 130 % of its placeholder, the placeholder-green share 10 %.
+- The soft cut (`portrait_cut.py`) now drops an edge px that is still pink after the magenta is taken out (a violet item on magenta); the selftest has the case.
+- Built: 114 frames, all `src: art` and soft, on three pages; `pending` is empty and no frame is on a pixel page. The frame test pins 114 and 0; tests that need an item without a picture use a stub index that lacks the id (`missing` of `tests/helpers/portraitStub.ts`).
+- Layout, re-measured with the committed pictures: the shop panel's worst cases with four comparison rows use 452 px (white_robe) and 420 px (ribbon, procape) of the 536 px content. The picture area is a fixed 150 px, so a taller picture is shrunk to it: 54 of the 114 are shown below 1x in the shop (lowest: black_robe, 201 px tall, at 0.746); none in the Item menu (lowest: heal_staff at 1.07). This differs from the "never shrunk" aim of 3.2 and is open for the sign-off.
+- Still to do (section 4, step 6): the final contact sheet to the user, then the removals of 3.5 (the pixel page code and the whole-number scale rule).

@@ -55,8 +55,8 @@ describe('T6f: the help bar shows item descriptions; the detail panel does not r
     }
   });
 
-  it('pass IA (B2): an item shop shows the panel while buying (title only until the Potion has a picture); the help bar describes the item; both hide with the list', () => {
-    const { scene, tap } = open('cornelia_item');
+  it('pass IA (B2): an item shop shows the panel while buying (title only for an item the index lacks); the help bar describes the item; both hide with the list', () => {
+    const { scene, tap } = open('cornelia_item', {}, { missing: ['potion'] });
     expect(scene.helpText).toBe('');
     tap('confirm'); // Buy: Potion
     expect(scene.detailVisible).toBe(true);
@@ -70,8 +70,8 @@ describe('T6f: the help bar shows item descriptions; the detail panel does not r
     expect(scene.helpText).toBe('');
   });
 
-  it('pass IA (B2): buying a potion that has a picture: the picture above the title, the description on the help bar only', () => {
-    const { scene, tap } = open('cornelia_item', {}, { extra: { potion: { w: 110, h: 150 } } });
+  it('pass IA (B2): buying the Potion (its committed picture): the picture above the title, the description on the help bar only', () => {
+    const { scene, tap } = open('cornelia_item');
     tap('confirm'); // Buy: Potion
     expect(scene.cardImage).toBe('potion');
     expect(scene.cardLines).toEqual([{ text: 'Potion  Item', y: WINDOW_PADDING + 150 + 8 }]);
@@ -132,7 +132,7 @@ describe('pass ID: the item card in the shop panel', () => {
     expect(scene.detailLines.map((l) => l.text)).toEqual(['M0  n/a', 'M1  n/a', 'M2  n/a', 'M3  n/a']);
   });
 
-  it('selling with gear in the bag shows the panel in any shop, with the comparison rows; a potion row with no picture yet shows a text card only', () => {
+  it('selling with gear in the bag shows the panel in any shop, with the comparison rows; a potion row shows its picture and title, no rows', () => {
     const { scene, tap } = open('cornelia_item', { rapier: 1, potion: 2 });
     tap('down'); // Sell
     tap('confirm');
@@ -144,8 +144,8 @@ describe('pass ID: the item card in the shop panel', () => {
     expect(scene.detailLines).toHaveLength(4);
     expect(scene.detailLines[0].text).toMatch(/^M0 {2}ATK /);
     tap('down'); // the Potion
-    expect(scene.cardLines.map((l) => l.text)).toEqual(['Potion  Item']);
-    expect(scene.cardImage).toBeNull();
+    expect(scene.cardLines).toEqual([{ text: 'Potion  Item', y: WINDOW_PADDING + 150 + 8 }]);
+    expect(scene.cardImage).toBe('potion');
     expect(scene.detailLines).toEqual([]);
     expect(scene.helpText).toBe('Restores 30 HP to one ally.');
     expect(scene.itemWindowRect.width).toBe(width); // one width for as long as the list is open
@@ -159,7 +159,7 @@ describe('pass ID: the item card in the shop panel', () => {
     expect(scene.cardLines).toEqual([]);
   });
 
-  it('selling the last piece of gear keeps the panel (text cards); an emptied list leaves it empty', () => {
+  it('selling the last piece of gear keeps the panel; an emptied list leaves it empty', () => {
     const { scene, tap } = open('cornelia_item', { rapier: 1, potion: 1 });
     tap('down'); // Sell
     tap('confirm');
@@ -180,8 +180,8 @@ describe('pass ID: the item card in the shop panel', () => {
     expect(scene.detailVisible).toBe(false);
   });
 
-  it('pass IA: the worst cases fit the panel once armour has pictures (re-measured: white_robe, ribbon and procape with a picture and four comparison rows inside the 536 px content)', () => {
-    const panel = new ShopDetailPanel(stubPortraits({ extra: { white_robe: { w: 130, h: 150 }, ribbon: { w: 150, h: 120 }, procape: { w: 140, h: 150 } } }));
+  it('pass IA: the worst cases fit the panel with the committed pictures (re-measured 2026-12-19: white_robe, ribbon and procape with a picture and four comparison rows inside the 536 px content)', () => {
+    const panel = new ShopDetailPanel(stubPortraits());
     const all = ['warrior', 'thief', 'white_mage', 'black_mage'].map((cls) => new Character({ name: 'FGHTR2', classData: ClassRegistry.getClass(cls)! }));
     expect(DETAIL_RECT.height - 2 * WINDOW_PADDING).toBe(536);
     const heights: Record<string, number> = {};
@@ -212,15 +212,12 @@ describe('pass ID: the item card in the shop panel', () => {
       const card = panel.cardLines;
       const rows = panel.lines;
       expect(rows, id).toHaveLength(4);
-      if (ItemRegistry.getItem(id)!.type === 'weapon') {
-        expect(img, id).not.toBeNull();
-        expect(img!.x, id).toBeGreaterThanOrEqual(WINDOW_PADDING);
-        expect(img!.x + img!.width, id).toBeLessThanOrEqual(DETAIL_RECT.width - WINDOW_PADDING + 0.5);
-        expect(img!.y, id).toBeGreaterThanOrEqual(WINDOW_PADDING);
-        expect(img!.y + img!.height, id).toBeLessThanOrEqual(card[0].y);
-      } else {
-        expect(img, id).toBeNull();
-      }
+      expect(panel.cardImage, id).toBe(id);   // every item has a picture (pass IA result)
+      expect(img, id).not.toBeNull();
+      expect(img!.x, id).toBeGreaterThanOrEqual(WINDOW_PADDING);
+      expect(img!.x + img!.width, id).toBeLessThanOrEqual(DETAIL_RECT.width - WINDOW_PADDING + 0.5);
+      expect(img!.y, id).toBeGreaterThanOrEqual(WINDOW_PADDING);
+      expect(img!.y + img!.height, id).toBeLessThanOrEqual(card[0].y);
       const ys = [...card, ...rows].map((l) => l.y);
       for (let i = 1; i < ys.length; i++) expect(ys[i] - ys[i - 1], `${id} line ${i}`).toBeGreaterThanOrEqual(LINE_HEIGHT);
       expect(ys[ys.length - 1] + LINE_HEIGHT, id).toBeLessThanOrEqual(bottom);

@@ -22,10 +22,10 @@ const art = parse(readFileSync('assets-src/gen/item_art.yaml', 'utf8')) as {
 const ids = items.map((i) => i.id);
 const weapons = items.filter((i) => i.type === 'weapon').map((i) => i.id);
 const frames = Object.entries(meta.frames);
-/** The number of pictures: 43 (the weapons' battle shapes) before any card-only sheet, rising with each recorded
- *  sheet to 114 with `pending` empty. Re-pin both numbers with the sheet's record commit. */
-const FRAMES = 43;
-const PENDING = 114;
+/** The number of pictures: 114, every one a card-only picture (`src: art`), with `pending` empty (the pass IA result,
+ *  2026-12-19: all 17 sheets recorded). It was 43 battle shapes and 114 pending before the first sheet. */
+const FRAMES = 114;
+const PENDING = 0;
 
 describe('pass IA: the item picture pages', () => {
   it('every item has a picture or is pending; a card-only picture is never pending; the counts are pinned', () => {
@@ -42,6 +42,8 @@ describe('pass IA: the item picture pages', () => {
       if (f.src === 'shape') expect(weapons, `${id}: only a weapon is cut from a battle shape`).toContain(id);
     }
     for (const id of weapons) expect(id in meta.frames, `${id}: a weapon always has a picture`).toBe(true);
+    expect(frames.filter(([, f]) => f.src === 'art').length).toBe(114);
+    expect(meta.pages.length).toBe(3);
   });
 
   it('item_art.yaml: a one-line brief and a sheet for every item (43 weapons on pw1..pw8, 71 others on pi1..pi9)', () => {
@@ -96,7 +98,8 @@ describe('pass IA: the item picture pages', () => {
   });
 
   // goes with the removals after the user's final sign-off (docs/ITEM_ART_PLAN.md 3.5): the pixel page
-  it('a px page holds the hard-edged sheets at one px per art px: binary alpha', () => {
+  // since the result (2026-12-19) no frame is a battle shape, so the build emits no px page and the loop is empty
+  it('a px page holds the hard-edged sheets at one px per art px: binary alpha (no px frame is left)', () => {
     const px = frames.filter(([, f]) => f.mode === 'px');
     for (const n of new Set(px.map(([, f]) => f.page))) {
       const page = readRgbaPng(`${DIR}/${meta.pages[n]}`);
@@ -105,7 +108,7 @@ describe('pass IA: the item picture pages', () => {
       expect(part, meta.pages[n]).toBe(0);
     }
     expect(px.every(([, f]) => f.src === 'shape')).toBe(true);
-    expect(px.length).toBe(21);
+    expect(px.length).toBe(0);
   });
 
   it('the tool selftest passes (the grip-dot fill, a cyan card-only item, a recorded sheet and its redo sheet)', () => {

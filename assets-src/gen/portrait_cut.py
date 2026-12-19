@@ -135,6 +135,9 @@ def soft_rgba(sub: np.ndarray, fg: np.ndarray) -> np.ndarray:
     out = np.zeros((*sub.shape[:2], 4), np.uint8)
     out[..., :3] = np.rint(c).astype(np.uint8)
     out[..., 3] = np.rint(alpha * 255).astype(np.uint8)
+    # an edge px still pink after the defringe (a purple item on magenta) is dropped: it would read as a fringe
+    o = out.astype(np.int32)
+    out[(o[..., 3] < 255) & (o[..., 0] > 150) & (o[..., 2] > 150) & (o[..., 1] < 120)] = 0
     out[out[..., 3] == 0] = 0
     ys, xs = np.nonzero(out[..., 3] > 0)
     return out[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()

@@ -21,16 +21,20 @@ export interface StubOptions {
   loaded?: boolean;
   /** Whether the index is known (default true); false keeps `has` false until `finishIndex()`. */
   index?: boolean;
-  /** Card-only pictures the committed index does not hold yet (a soft frame of this size), by item id. */
+  /** Card-only pictures of a chosen size (a soft frame; it replaces the committed frame of that id), by item id. */
   extra?: Record<string, { w: number; h: number }>;
+  /** Item ids left out of the index: every item has a committed picture, so "no picture" needs a stub that lacks it. */
+  missing?: string[];
 }
 
 /**
- * A portrait source for scene tests: the committed frames' sizes (and `extra`) with an empty texture, nothing fetched.
+ * A portrait source for scene tests: the committed frames' sizes (with `extra`, without `missing`) and an empty
+ * texture, nothing fetched.
  */
 export function stubPortraits(o: StubOptions = {}): StubPortraits {
   const frames: Record<string, PortraitFrameMeta> = { ...portraitMeta().frames };
   for (const [id, s] of Object.entries(o.extra ?? {})) frames[id] = { page: 1, mode: 'soft', src: 'art', x: 0, y: 0, artPx: 4, ...s };
+  for (const id of o.missing ?? []) delete frames[id];
   let loaded = o.loaded ?? true;
   let index = o.index ?? true;
   let settle: { resolve: () => void; reject: (e: Error) => void } | null = null;

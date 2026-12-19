@@ -1,7 +1,75 @@
 # Pass IA (docs/ITEM_ART_PLAN.md): the item card's card-only pictures. Written by item_portrait.py (`record`);
 # edit only `brief` and, before a sheet is recorded, an item's planned `sheet`. Briefs are written from the name,
 # description and effect fields of assets/data/items.yaml only. The order of `items` is the order on each sheet.
-sheets: {}
+sheets:
+  pi1:
+    file: user_art/items/pi1.png
+    sha256: 7f8680ee7b7b044005589f03781ebf460f840ced053110fe99f689ec6885de00
+    boxes: {potion: [36, 64, 476, 325], hi_potion: [548, 64, 988, 325], ether: [1060, 64, 1500, 325], antidote: [36, 405, 476, 666], soft: [548, 405, 988, 666], phoenix_down: [1060, 405, 1500, 666], tent: [36, 746, 476, 1007], cabin: [548, 746, 988, 1007], house: [1060, 746, 1500, 1007]}
+  pw1:
+    file: user_art/items/pw1.png
+    sha256: bf248aeaf2132cd01b286f53c6cf2ec48e02b8386ea028548e88d15916352064
+    boxes: {small_knife: [40, 30, 800, 166], large_dagger: [40, 190, 800, 326], short_sword: [40, 350, 800, 486], long_sword: [40, 510, 800, 646], rapier: [40, 670, 800, 806], sabre: [40, 830, 800, 966]}
+  pw2:
+    file: user_art/items/pw2.png
+    sha256: 9e7718f0a6eea3bd13a7a2ec775ecb27a7759a447323f1d2fa1800c40eed88ad
+    boxes: {katana: [40, 30, 800, 166], masamune: [40, 190, 800, 326], giant_sword: [40, 350, 800, 486], sun_blade: [40, 510, 800, 646], defender: [40, 666, 800, 812], excalibur: [40, 830, 800, 966]}
+  pw3:
+    file: user_art/items/pw3.png
+    sha256: 2dfe8f55d810f23436577c85014adf269ef93026410bf6d3ff961518ed0e73a6
+    boxes: {hand_axe: [40, 30, 800, 166], great_axe: [40, 189, 800, 339], light_axe: [40, 350, 800, 486], hammer: [40, 510, 800, 646], thor_hammer: [40, 670, 800, 806], staff: [40, 830, 800, 966]}
+  pw4:
+    file: user_art/items/pw4.png
+    sha256: d2cdf054577926a8582ccc4adee91326527516a3c056fc70c39d316e7536f509
+    boxes: {cat_claw: [40, 30, 800, 196], wooden_nunchaku: [40, 220, 800, 386], iron_nunchaku: [40, 410, 800, 576]}
+  pw5:
+    file: user_art/items/pw5.png
+    sha256: abf7800a08ffc0dd2dfdaf82dedc8a1df19df3378e86fd466b1ecedd53853db1
+    boxes: {iron_sword: [40, 30, 800, 166], mythril_sword: [40, 190, 800, 326], coral_sword: [40, 350, 800, 486], flame_sword: [40, 510, 800, 646], ice_brand: [40, 670, 800, 806], were_sword: [40, 830, 800, 966]}
+  pw6:
+    file: user_art/items/pw6.png
+    sha256: 6fb1dd78cc8bbb8b7725e2c16e83fcea0f0d7043a2861932dd61d2fbec28236a
+    boxes: {falchion: [40, 30, 800, 166], scimitar: [40, 190, 800, 326], dragon_sword: [40, 350, 800, 486], rune_sword: [40, 510, 800, 646], vorpal_sword: [40, 670, 800, 806], bane_sword: [40, 830, 800, 966]}
+  pw7:
+    file: user_art/items/pw7.png
+    sha256: b44512973ac85dd08455dc3a75934c7aab9f40c9a60aae86234ec963dee51a82
+    boxes: {mythril_knife: [40, 30, 800, 196], rune_knife: [40, 220, 800, 386], silver_axe: [40, 410, 800, 576], mythril_hammer: [40, 600, 800, 766], dragon_claw: [40, 790, 800, 956]}
+  pw8:
+    file: user_art/items/pw8.png
+    sha256: 8723e66d2db0031a94a7df43d0bda26b3ab78ca0d82144472c6f5b6de3fedfa6
+    boxes: {power_staff: [40, 30, 800, 196], iron_staff: [40, 220, 800, 386], wizard_staff: [40, 410, 800, 576], heal_staff: [40, 600, 800, 766], mage_staff: [40, 790, 800, 956]}
+  pi2:
+    file: user_art/items/pi2.png
+    sha256: e04ce7cb9491d6549e02bdbc0c4a7d38817e5f4f394701c6adaca46954bf1545
+    boxes: {cloth: [36, 64, 476, 325], robe: [548, 64, 988, 325], leather_armor: [1060, 64, 1500, 325], wooden_armor: [36, 405, 476, 666], chain_mail: [548, 405, 988, 666], iron_armor: [1060, 405, 1500, 666], mythril_armor: [36, 746, 476, 1007]}
+  pi3:
+    file: user_art/items/pi3.png
+    sha256: fd85ff3593a2dc44c40cd6b43ff320aab30f6f0f91326ceba08f8cfcb0d9840c
+    boxes: {mythril_mail: [36, 64, 476, 325], flame_armor: [548, 64, 988, 325], ice_armor: [1060, 64, 1500, 325], dragon_armor: [36, 405, 476, 666], opal_armor: [548, 405, 988, 666], diamond_armor: [1060, 405, 1500, 666], white_robe: [36, 746, 476, 1007]}
+  pi4:
+    file: user_art/items/pi4.png
+    sha256: 64706bb50f3d7f9d5d22bf1bf7a84d8a42d21c7af609046a8522c5eee09cb816
+    boxes: {black_robe: [36, 64, 476, 325], copper_bracelet: [548, 64, 988, 325], silver_armlet: [1060, 64, 1500, 325], gold_armlet: [36, 405, 476, 666], opal_armlet: [548, 405, 988, 666], diamond_armlet: [1060, 405, 1500, 666]}
+  pi5:
+    file: user_art/items/pi5.png
+    sha256: 7de4625a6a30ab02061bec36b54d844eabf76493650a8df38bbc21c34f3561a6
+    boxes: {wooden_shield: [36, 64, 476, 325], buckler: [548, 64, 988, 325], iron_shield: [1060, 64, 1500, 325], mythril_shield: [36, 405, 476, 666], flame_shield: [548, 405, 988, 666], ice_shield: [1060, 405, 1500, 666], aegis_shield: [36, 746, 476, 1007], diamond_shield: [548, 746, 988, 1007], procape: [1060, 746, 1500, 1007]}
+  pi6:
+    file: user_art/items/pi6.png
+    sha256: a12109ecd76204c6904b4f0056b990107188ca3a76469df44456e8ba219283ba
+    boxes: {cap: [36, 64, 476, 325], iron_helm: [548, 64, 988, 325], great_helm: [1060, 64, 1500, 325], mythril_helm: [36, 405, 476, 666], heal_helmet: [548, 405, 988, 666], opal_helm: [1060, 405, 1500, 666], diamond_helm: [36, 746, 476, 1007], ribbon: [548, 746, 988, 1007]}
+  pi7:
+    file: user_art/items/pi7.png
+    sha256: 063bf721428f917f17c3b30809f0f9b39180053fd51e44f0df910004021a3a3a
+    boxes: {gloves: [36, 64, 476, 325], copper_gauntlet: [548, 64, 988, 325], iron_gauntlet: [1060, 64, 1500, 325], silver_gauntlet: [36, 405, 476, 666], zeus_gauntlet: [548, 405, 988, 666], power_gauntlet: [1060, 405, 1500, 666], opal_gauntlet: [36, 746, 476, 1007], pro_ring: [548, 746, 988, 1007]}
+  pi8:
+    file: user_art/items/pi8.png
+    sha256: 29b71a48862435aa2515d57fa09aab2b794a0e1f65bf01252c37f30f828b3fc7
+    boxes: {lute: [36, 64, 476, 325], crown: [548, 64, 988, 325], crystal_eye: [1060, 64, 1500, 325], herb: [36, 405, 476, 666], mystic_key: [548, 405, 988, 666], tnt: [1060, 405, 1500, 666], ruby: [36, 746, 476, 1007], rod: [548, 746, 988, 1007], canoe: [1060, 746, 1500, 1007]}
+  pi9:
+    file: user_art/items/pi9.png
+    sha256: 46c876d3d67f7853747d2d16fedbdf9a4d131238400465c6025a8ec3abd7caeb
+    boxes: {levistone: [36, 64, 476, 325], ordeal_seal: [548, 64, 988, 325], cube: [1060, 64, 1500, 325], fairy_bottle: [36, 405, 476, 666], oxyale: [548, 405, 988, 666], slab: [1060, 405, 1500, 666], chime: [36, 746, 476, 1007], adamant: [548, 746, 988, 1007]}
 items:
   small_knife: {sheet: pw1, brief: "short plain steel blade with a single edge, simple brown wooden grip, no guard; the smallest and plainest blade"}
   large_dagger: {sheet: pw1, brief: "long double-edged steel dagger, short brass cross-guard, dark leather grip; twice the knife's blade length"}
@@ -117,16 +185,4 @@ items:
   slab: {sheet: pi9, brief: "grey stone slab carved with rows of strange angular script"}
   chime: {sheet: pi9, brief: "small bronze hand bell with a slender handle"}
   adamant: {sheet: pi9, brief: "lump of dark blue-black ore with hard metallic glints"}
-pending: [small_knife, large_dagger, short_sword, long_sword, rapier, sabre, katana, masamune, giant_sword,
-  sun_blade, defender, excalibur, hand_axe, great_axe, light_axe, hammer, thor_hammer, staff, cat_claw,
-  wooden_nunchaku, iron_nunchaku, iron_sword, mythril_sword, coral_sword, flame_sword, ice_brand, were_sword,
-  falchion, scimitar, dragon_sword, rune_sword, vorpal_sword, bane_sword, mythril_knife, rune_knife, silver_axe,
-  mythril_hammer, dragon_claw, power_staff, iron_staff, wizard_staff, heal_staff, mage_staff, potion, hi_potion,
-  ether, antidote, soft, phoenix_down, tent, cabin, house, cloth, robe, leather_armor, wooden_armor, chain_mail,
-  iron_armor, mythril_armor, mythril_mail, flame_armor, ice_armor, dragon_armor, opal_armor, diamond_armor,
-  white_robe, black_robe, copper_bracelet, silver_armlet, gold_armlet, opal_armlet, diamond_armlet,
-  wooden_shield, buckler, iron_shield, mythril_shield, flame_shield, ice_shield, aegis_shield, diamond_shield,
-  procape, cap, iron_helm, great_helm, mythril_helm, heal_helmet, opal_helm, diamond_helm, ribbon, gloves,
-  copper_gauntlet, iron_gauntlet, silver_gauntlet, zeus_gauntlet, power_gauntlet, opal_gauntlet, pro_ring, lute,
-  crown, crystal_eye, herb, mystic_key, tnt, ruby, rod, canoe, levistone, ordeal_seal, cube, fairy_bottle,
-  oxyale, slab, chime, adamant]
+pending: []

@@ -10,7 +10,7 @@ import type { Game } from '../../src/core/Game.js';
 import type { MapData } from '../../src/types/index.js';
 import { createMockGame, createMapData } from '../helpers/testUtils.js';
 import { loadRealRegistries, tapInput, visibleLabels } from '../helpers/realData.js';
-import { stubPortraits, type StubOptions } from '../helpers/portraitStub.js';
+import { portraitMeta, stubPortraits, type StubOptions } from '../helpers/portraitStub.js';
 
 beforeAll(loadRealRegistries);
 
@@ -288,8 +288,8 @@ describe('pass ID: the item card in the Item menu', () => {
     expect(bottom).toBeLessThanOrEqual(menu.partyRect.height - 48);
   });
 
-  it('armour with no picture yet: a text card; nobody able reads "no one"', () => {
-    const { menu, tap } = open([['W.MAG', 'white_mage']], { chain_mail: 1, potion: 1 });
+  it('armour the index lacks (a stub): a text card; nobody able reads "no one"', () => {
+    const { menu, tap } = open([['W.MAG', 'white_mage']], { chain_mail: 1, potion: 1 }, { missing: ['chain_mail', 'potion'] });
     expect(menu.cardImage).toBeNull();
     expect(menu.cardLines.map((l) => l.text)).toEqual(['Chain Mail  Armor', 'DEF 15  EVADE -15', 'Classes: WAR RDM KNT NIN RDW']);
     expect(menu.canEquipLine).toBe('Can equip: no one');
@@ -299,15 +299,16 @@ describe('pass ID: the item card in the Item menu', () => {
     expect(menu.cardImage).toBeNull();
     expect(menu.partyLabels).toHaveLength(1);
     expect(menu.helpText).toBe('Restores 30 HP to one ally.');
-    expect(menu.rowPicture).toBeNull();   // the Potion has no picture yet (pending)
+    expect(menu.rowPicture).toBeNull();   // the stub index lacks the Potion
   });
 
   describe('pass IA (B3): the picture under the party rows on a consumable or key-item row', () => {
   const PARTY: Array<[string, string]> = [['FGHTR', 'warrior'], ['THIEF', 'thief'], ['W.MAG', 'white_mage'], ['B.MAG', 'black_mage']];
-  const extra = { potion: { w: 110, h: 150 }, tent: { w: 150, h: 130 }, lute: { w: 150, h: 150 }, chain_mail: { w: 140, h: 150 } };
+  // the committed pictures (every item has one); `missing` takes one out where a test needs an item without
+  const potionH = portraitMeta().frames.potion.h;
 
   it('a consumable: the party rows stay and the picture is bottom-aligned in the party window, clear of the rows and the result line', () => {
-    const { menu } = open(PARTY, { potion: 1 }, { extra });
+    const { menu } = open(PARTY, { potion: 1 });
     expect(menu.partyLabels).toHaveLength(4);
     expect(menu.rowPicture).toBe('potion');
     expect(menu.cardImage).toBeNull();
@@ -319,12 +320,13 @@ describe('pass ID: the item card in the Item menu', () => {
     expect(r.x >= content.x && r.x + r.width <= content.right).toBe(true);
     // the four party rows and the result line (row 6) end at y 24 + 6 * 36 = 240 of the window
     expect(r.y).toBeGreaterThanOrEqual(24 + 6 * 36);
-    // a 150 px picture is shown between 1x and 2x: never shrunk (220 / 150)
-    expect(r.height / 150).toBeCloseTo(220 / 150, 5);
+    // the Potion (128 px tall) fills the 220 px area: between 1x and 2x, never shrunk
+    expect(potionH).toBe(128);
+    expect(r.height / potionH).toBeCloseTo(220 / potionH, 5);
   });
 
   it('the picture stays while a target is chosen and comes back with the list', () => {
-    const { menu, tap } = open(PARTY, { potion: 2 }, { extra });
+    const { menu, tap } = open(PARTY, { potion: 2 });
     tap('confirm'); // the Potion: choose who
     expect(menu.targetIndex).toBeGreaterThanOrEqual(0);
     expect(menu.rowPicture).toBe('potion');
@@ -334,14 +336,14 @@ describe('pass ID: the item card in the Item menu', () => {
   });
 
   it('the picture stays while the Tent asks to confirm', () => {
-    const { menu, tap } = open(PARTY, { tent: 1 }, { extra }, true);
+    const { menu, tap } = open(PARTY, { tent: 1 }, {}, true);
     tap('confirm');
     expect(menu.confirmPrompt).not.toBe('');
     expect(menu.rowPicture).toBe('tent');
   });
 
   it('a key item shows its picture; a gear row shows the card (with its own picture) and no row picture; an item with no frame shows none', () => {
-    const { menu, tap } = open(PARTY, { lute: 1, chain_mail: 1, antidote: 1 }, { extra });
+    const { menu, tap } = open(PARTY, { lute: 1, chain_mail: 1, antidote: 1 }, { missing: ['antidote'] });
     expect(menu.rowPicture).toBe('lute');
     expect(menu.partyLabels).toHaveLength(4);
     tap('down'); // the Chain Mail
@@ -349,7 +351,7 @@ describe('pass ID: the item card in the Item menu', () => {
     expect(menu.rowPictureRect).toBeNull();
     expect(menu.cardImage).toBe('chain_mail');
     expect(menu.cardLines[0].y).toBe(220 + 8);
-    tap('down'); // the Antidote: no picture yet
+    tap('down'); // the Antidote: not in this stub's index
     expect(menu.rowPicture).toBeNull();
     expect(menu.partyLabels).toHaveLength(4);
     tap('up');
@@ -358,12 +360,12 @@ describe('pass ID: the item card in the Item menu', () => {
   });
 
   it('the page loads only when a row needs it; an index that arrives late shows the picture on the open row', async () => {
-    const { menu, portraits } = open(PARTY, { potion: 1 }, { extra, loaded: false });
+    const { menu, portraits } = open(PARTY, { potion: 1 }, { loaded: false });
     expect(portraits.loads).toBe(1);
     expect(menu.rowPicture).toBeNull();
     await portraits.finish();
     expect(menu.rowPicture).toBe('potion');
-    const late = open(PARTY, { potion: 1 }, { extra, index: false });
+    const late = open(PARTY, { potion: 1 }, { index: false });
     expect(late.menu.rowPicture).toBeNull();
     await late.portraits.finishIndex();
     expect(late.menu.rowPicture).toBe('potion');
