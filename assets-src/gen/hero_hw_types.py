@@ -311,7 +311,7 @@ HEAVY_MID = 0.15
 
 def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols, log: list[str],
                 base: str = "sword") -> tuple[dict, dict[str, np.ndarray]]:
-    """hero_hw_blade.sheet_hold's twin for a class imported with type rod copies: (the sheet's `bladeHold` without
+    """The atlas side of the hold of a class imported with type rod copies: (the sheet's `bladeHold` without
     `overRow`, {frame: fist mask}), from the grips alone (no hold table, no grip record). One group per rod type; a
     frame's row is its own grip point (the body's fist), at the type's angle where the frame carries the type (a
     drawn key and what is derived from it), else the frame's own rod angle (an attack key: the profile sheet's rod).

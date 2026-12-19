@@ -1,6 +1,6 @@
 """Pass HW-S (sword hold, WP8a): the native patch layer's selftest, on a synthetic hero (no atlas, no recipe).
 
-Run by `hero_hw_patch.py selftest` and by the gates' selftest (hero_hw_gates_selftest: G13). The hero is a block
+Run by `hero_hw_patch.py selftest`. The hero is a block
 figure with a black face shadow holding two 1 x 2 px gold eyes, a slot of background cut through one leg, soles on
 the foot row. The clean patch fills the slot with the leg's own colours and must pass every clause; then one fault a
 clause is seeded and each must be caught, by that clause:

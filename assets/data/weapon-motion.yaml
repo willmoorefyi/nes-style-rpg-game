@@ -110,8 +110,8 @@ midGrip:
 # not carried this way (the user named hammers).
 # RETIRED 2026-12-13 (pass HW-F, package F3, ruling R23; the user on the result: "the hammers are unacceptably placed
 # where it appears the hero is actually holding the hammer head"): `families` is empty, so no weapon is carried this
-# way. A hammer is held on the lower haft on every frame, by its row of hold group `haft`
-# (assets-src/gen/hero_hw_hold/haft/<class>.json) and, on a frame without a row, by the recorded haft grip. The
+# way. A hammer is held on the lower haft on every frame, by its row of the sheet's hold group for hafted
+# weapons (`bladeHold.groups`, from the class's rod copies since D-HW42) and, on a frame without a row, by the recorded haft grip. The
 # animations, the fraction and the per-class angles below are kept as the record of D-HW39 and are read by nothing.
 carryGrip:
   families: []

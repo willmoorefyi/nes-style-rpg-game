@@ -1,7 +1,7 @@
 /**
  * Pass HW-S (the sword hold; docs/HERO_WEAPON_PLAN.md D-HW40 is the rule set it serves): where a blade is held on a
- * hero frame. Pure. A `<class>@hw` sheet may carry a `bladeHold` table (built from gen/hero_hw_hold/<class>.json by
- * gen/hero_hw_atlas.py): per frame the grip point, the angle index and the layer of a weapon of an opted-in family
+ * hero frame. Pure. A `<class>@hw` sheet may carry a `bladeHold` table (built by gen/hero_hw_atlas.py; since D-HW42
+ * from the class's rod copies, as hold groups only: `families` and `frames` are then empty): per frame the grip point, the angle index and the layer of a weapon of an opted-in family
  * (`families`: sword, katana), and whether the fist is drawn over the hilt (`over`: the frame's cell of the over
  * band, the hand's own px). A hit replaces the recorded grip and the weapon hand override (weaponHands.ts) for that
  * weapon only; a sheet without the table, a family outside `families` and a frame without a row take the old path
@@ -128,7 +128,7 @@ export function bladeGrip<T>(sheet: BladeHoldSheet<T>, family: string | undefine
  * (`placeHeld`; `minHead` px of it above the fist, else it is drawn at its own grip, as the idle hold does). Every
  * other row places the weapon at the point: with `mid`, the frames whose grip point is moved to that fraction of the
  * weapon's length (`midFrames`), else the art's own grip point. A placement that is not planted is then rested on
- * the ground (groundRule.ts), which a solved row never needs (gate G7). With no `plant` and no `mid` (the sword
+ * the ground (groundRule.ts). With no `plant` and no `mid` (the sword
  * table) this is the placement a blade hold always had. The Python twin is hero_hw_poses.HoldAtlas.placement.
  */
 export function placeHold(g: Grip, h: HoldPlace, frames: readonly WeaponFrame[], scale: number,

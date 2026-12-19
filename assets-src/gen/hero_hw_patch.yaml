@@ -12,7 +12,7 @@
 #           kneel_in1, slash_b2, idle_b ...), not a drawn key. The patch repairs what the warp itself loses; the atlas
 #           build paints it after the warp (hero_hw_atlas.sheet_frames), the importer leaves it alone, and G13 holds
 #           it to the same clauses against the frame as derived with no patch
-# hero_hw.cut applies them after `place` and before the hand fit; gate G13 (hero_hw_gates.py, hero_hw_patch.py check)
+# hero_hw.cut applies them after `place` and before the hand fit; gate G13 (hero_hw_patch.py check)
 # holds each one to its region, the class's own colours, the figure's box, the foot row and the eye count. A changed
 # or new patch needs the approved sheet rebuilt (hero_hw.py approve <class>), the atlas (build_assets.py battle_ai)
 # and a frame manifest batch (recipe hero_hw_patch.yaml, scope `patches: {<class>: {<key>: <sha256>}}`).

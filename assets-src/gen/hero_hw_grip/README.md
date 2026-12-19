@@ -24,5 +24,8 @@ from `assets/data/weapon-motion.yaml` `weaponHands`) and whether it can (`weapon
   keeps it while the frame's digest is unchanged. On a two-hand wind-up whose weapon fist is the lower of two stacked
   fists (ruling R17: monk, ninja, black_mage `slash_wind`) it holds the second fist's rect (the other hand's box grown
   1 px), and the frame's hold row says `two_hand: true`.
-- When hero art changes under a record (a native patch, a redraw): the rebuild order is in
-  `../hero_hw_blade_hold.py`'s docstring.
+- When hero art changes under a record (a native patch, a redraw): the record is stale and is made again with
+  `propose` and `apply`.
+- Since D-HW47 (2026-12-18, `docs/HERO_WEAPON_PLAN.md`) nothing reads a record: the hold solver, its gates and the
+  atlas's hold-table reader were removed, and a class on rod copies refuses a record (`hero_hw_atlas.build`). The tool
+  and its selftest are kept until the user rules on them.

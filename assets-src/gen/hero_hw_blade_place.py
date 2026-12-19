@@ -6,9 +6,8 @@ A frame with a hold row is placed by the row alone: the idle hold (hero_hw_hold)
 angle through the row's point, its foot on the ground line (hero_hw_hold.place; `minHead` px of weapon above the
 fist, else at its own grip, as the idle hold does). Every other row places the weapon at the point: with the table's
 `mid`, on the frames whose grip point is moved to that fraction of the weapon's length (hero_hw_mid.mid_frames), else
-on the art's own grip point. A placement that is not planted is then rested on the ground (hero_hw_ground.rest), which
-a solved row never needs (gate G7). With no `plant` and no `mid` (the sword table) this is the placement a blade hold
-always had. Read by hero_hw_poses.HoldAtlas.placement and the hold solver's inputs.
+on the art's own grip point. A placement that is not planted is then rested on the ground (hero_hw_ground.rest).
+With no `plant` and no `mid` this is the placement a blade hold always had. Read by hero_hw_poses.HoldAtlas.placement.
 """
 from __future__ import annotations
 

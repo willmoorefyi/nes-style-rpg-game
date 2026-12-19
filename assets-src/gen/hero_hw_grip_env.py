@@ -32,7 +32,7 @@ class Env:
         self.root = root
         self.at = HP.HoldAtlas()
         # WP5b: "the grip as the game places it today" is the placement BEFORE any blade hold (the recorded grip, the
-        # weaponHands override, the ground rule), as the hold solver reads it (hero_hw_solve_inputs.Inputs): ruling
+        # weaponHands override, the ground rule), as the hold solver read it (removed, D-HW47): ruling
         # R9 names the weapon fist by it. A sheet built with `bladeHold` would give the solver's own output back,
         # so the hold is taken off this in-memory copy of the atlas (no file is touched).
         for entry in self.at.a["sheets"].values():

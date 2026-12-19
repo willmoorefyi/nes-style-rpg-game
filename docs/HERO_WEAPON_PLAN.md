@@ -1535,6 +1535,46 @@ grip by nearest source px.
     `hw/sword_eval/snapshot_diff.py`, `hw/fam_eval/units.py`) still read `motion["families"][fam]` as one profile
     and were not changed.
 
+- **D-HW47 (2026-12-18): the hold solver is removed.** Every one of the twelve classic heroes is on rod copies
+  (D-HW42, D-HW42b), no hold table was left, and the user approved the removal of the unused solver. Earlier entries
+  that name the files below describe the pass as it ran; the files are in the history, not in the tree.
+  - **Removed (Python, `assets-src/gen/`).** The solver: `hero_hw_blade_hold.py` (the `solve` / `check` / `selftest`
+    tool, gate G14) and the 17 `hero_hw_solve*.py` modules with their selftests. The gates G1-G15: the 14
+    `hero_hw_gates*.py` modules with their selftests. They judged only the hold tables under `hero_hw_hold/`: with
+    no table every gate ran 0 checks, except G12 and G13, which only call `hero_hw_frames.py check` and
+    `hero_hw_patch.py check` (both kept, each with its own test). The 8 intent tables `hero_hw_intent*.yaml` (read
+    by the solver and the gates only). The directory `hero_hw_hold/` (three solver reports, no table).
+  - **Removed (the atlas's table reader).** `hero_hw_blade.sheet_hold`, `group_tables`, `record_of`, `body_digest`
+    and `base_frame`, and `hero_hw_atlas.build`'s `hold_dir` / `grip_dir` arguments: they copied a hold table into
+    `bladeHold`, and nothing writes a table any more. A class that is not on rod copies now gets no `bladeHold`, as
+    it did with no table. The built atlases are byte-identical.
+  - **Removed (tests).** `tests/data/hwBladeSolve.test.ts`, `hwBladeGates.test.ts`, `hwBladeGatesHaft.test.ts`,
+    `hwHoldGroupGates.test.ts`, `hwHoldGroups.test.ts` (each ran only the removed tools), the two retired parity
+    files `hwBladeHoldParity.retired.ts` and `hwHoldGroupParity.retired.ts`, the helpers `tests/helpers/hwGates.ts`,
+    `hwGateCases.ts`, `hw_blade_fixture.py`, `hw_group_fixture.py`, and the fixtures `tests/fixtures/hwBladeHold/`
+    and `tests/fixtures/hwHoldGroups/`.
+  - **Kept, and why.**
+    - The runtime `src/scenes/battle/weapon/bladeHold.ts` and its Python twins `hero_hw_blade.py` (`table_for`,
+      `hold_for`, `hold_place`, `hold_grip`, `over_mask`, `fist_piece`) and `hero_hw_blade_place.py`: the rod classes'
+      hold groups are `bladeHold.groups` and are read through them. The entry's own `families` / `frames` (the old
+      sword table) are always empty now but stay in the format, so no atlas changes.
+    - `hero_hw_hold.py` (the idle hold, D-HW34; a module, not the removed directory), `hero_hw_mid.py`,
+      `hero_hw_ground.py`, `hero_hw_hands.py`, `hero_hw_poses.py`, `hero_hw_review.py`, `hero_hw_types.py`, the frame
+      manifest `hero_hw_frames*.py`, the weapon lint and V1: live, none imported the solver.
+    - The native patch layer `hero_hw_patch*.py` (gate G13's rules; `hero_hw.py` and the atlas build import it) and
+      `tests/data/hwPatchLayer.test.ts`.
+    - The grip record tool `hero_hw_grip*.py` (16 modules), `hero_hw_grip/README.md` and
+      `tests/data/hwGripRecord.test.ts`: kept, but **nothing reads a grip record any more** (its readers were the
+      solver, the gates and `sheet_hold`'s over masks; a rod class refuses a record). It imports no removed module
+      and its selftest passes; `hero_hw_grip_snap.over_mask` still shares `hero_hw_blade.fist_piece`. Removing it is
+      the user's call.
+    - Table-only branches in kept tests (`weaponHands.test.ts` `lockLayer`, which reads a hold table file when one
+      exists; the `bladeHold.families` cases of `hwAtlas`, `hwGroundParity`): left as they are, they pass with no
+      table.
+    - Everything under `approved/` (the `_retired/<class>_hw_v1/` hold and grip tables included) and `user_art/`.
+  - **Not called from** `gen/selftest.py`, `scripts/verify.sh`, `build_assets.py` or `package.json`: none named a
+    removed module.
+
 
 ### 11.1 Review loop (the process every hero sheet follows, 2026-12-10)
 The user reviews one page per class, never every frame. Each step must pass before the next:

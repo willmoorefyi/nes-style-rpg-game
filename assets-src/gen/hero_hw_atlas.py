@@ -6,13 +6,11 @@ row (each frame's fist patch alone, same column). Frame i sits at column i % col
 its fist at the same column of `fistRow + i // cols`. The sheet entry carries `poses`, `grips` (native px in the cell,
 the angle index on the 32-angle grid), `fistRow`, `texScale` 1. The main file and every other page are untouched.
 
-Pass HW-S (the sword hold, hero_hw_blade.py): a class with a hold table (gen/hero_hw_hold/<class>.json) also gets the
-`bladeHold` key (the table's rows, family-scoped) and, when a row draws its fist over the hilt, a third band, the over
-band, at `bladeHold.overRow`: each such frame's fist mask (the hand's own px, cut from the grip record
-gen/hero_hw_grip/<class>.json) at the frame's column. A class without a table is built exactly as before: two bands,
-no key.
-Pass HW-F (the weapon families): a class's tables of the other hold groups (gen/hero_hw_hold/<group>/<class>.json)
-become `bladeHold.groups`; a frame's over cell is cut when any table's row of it says `over`.
+Rod copies (D-HW42, hero_hw_types.py): a class imported from rod copies also gets the `bladeHold` key (its hold
+groups, one a rod type, from its grips alone) and, when a row draws its fist over the weapon, a third band, the over
+band, at `bladeHold.overRow`: each such frame's fist mask (the hand's own px) at the frame's column. Any other class
+is built with two bands and no key. (The solver's hold tables, gen/hero_hw_hold/, that used to fill `bladeHold` for
+such a class were removed with the solver, D-HW47.)
 """
 from __future__ import annotations
 
@@ -85,17 +83,13 @@ def _grip_entry(g: dict) -> dict:
 MAX_ROWS = 4096 // CELL   # band rows per page (battle_atlas.MAX_PAGE_PX)
 
 
-def build(approved: Path, hold_dir: Path | None = None, grip_dir: Path | None = None
-          ) -> tuple[list[tuple[Image.Image, list[str]]], dict, list[str]]:
+def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, list[str]]:
     """([(page, its sheet ids)], {"<class>@hw": entry with `hwPage`, the index into the pages}, log); no pages when
     no class has a hw sheet. A class's body and fist bands stay on one page; a page holds whole classes in id order
-    up to MAX_ROWS band rows (P2: nine classes overflowed one 4096 px page).
-    HW-S: `hold_dir` / `grip_dir` (default: gen/hero_hw_hold, gen/hero_hw_grip beside `approved`) hold the blade hold
-    tables and grip records; a class with a table gets `bladeHold` and, for its `over` rows, the over band on the
-    same page (so the classes after it move down, or to the next page)."""
+    up to MAX_ROWS band rows (P2: nine classes overflowed one 4096 px page). A rod class gets `bladeHold` and, for its
+    `over` rows, the over band on the same page (so the classes after it move down, or to the next page)."""
     from gen import hero_hw_blade as HB
-    hold_dir = hold_dir or approved.parent / HB.HOLD_DIR
-    grip_dir = grip_dir or approved.parent / HB.GRIP_DIR
+    grip_dir = approved.parent / HB.GRIP_DIR
     dirs = sorted(p.parent for p in approved.glob("*/hw/battle.json"))
     pages, entries, log = [], {}, []
     rows: list[np.ndarray] = []
@@ -119,14 +113,13 @@ def build(approved: Path, hold_dir: Path | None = None, grip_dir: Path | None = 
         bands = (len(names) + COLS - 1) // COLS
         from gen import hero_hw_types as HT
         meta = json.loads((d / "battle.json").read_text())
+        hold = None
         if HT.has_types(grips) or meta.get("rod_scheme"):
-            # D-HW42: a class imported with type rod copies: its holds are its grips' (no hold table, no grip record)
-            if (hold_dir / f"{cls}.json").exists() or HB.group_tables(hold_dir, cls) or (grip_dir / f"{cls}.json").exists():
-                raise SystemExit(f"hero_hw_atlas: {cls}: type rod copies and a solver hold table / grip record: remove the files")
+            # D-HW42: a class imported with type rod copies: its holds are its grips' (no grip record)
+            if (grip_dir / f"{cls}.json").exists():
+                raise SystemExit(f"hero_hw_atlas: {cls}: type rod copies and a grip record: remove the file")
             hold = HT.sheet_types(cls, names, frames, grips, meta.get("hand_colours"), log,
                                   base=(meta.get("rod_scheme") or {}).get("base", "sword"))
-        else:
-            hold = HB.sheet_hold(cls, d, names, frames, hold_dir, grip_dir)
         masks = hold[1] if hold else {}
         need = (3 if masks else 2) * bands          # body, fist and (only with an `over` row) the over band
         if need > MAX_ROWS:

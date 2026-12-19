@@ -77,7 +77,6 @@ export const VERIFY_GROUPS: ReadonlyArray<{ why: string; files: readonly string[
       'tests/data/hwBatchD.test.ts', 'tests/data/hwBridgeRows.test.ts', 'tests/data/keepBats.test.ts',
       // D-HW36: the review twin (hero_hw_poses / hero_hw_ground, Python) places weapons as HeroWeaponView does
       'tests/data/hwGroundParity.test.ts',
-      // (hwBladeHoldParity and hwHoldGroupParity are retired, D-HW42b: tests/data/*.retired.ts)
       // H9 (hw-weapons-v4): the weapon visibility check V1 over the committed @hw sheets and its missed-case selftest
       'tests/data/hwVisible.test.ts',
       'tests/data/kneelData.test.ts', 'tests/data/landmarkArt.test.ts', 'tests/data/longBeds.test.ts',

@@ -8,8 +8,8 @@ strike), the knight's `run_a`. There today's sword grip sits in the labelled fis
 hand. The weapon fist is the labelled fist that holds today's grip, so the record exchanges the two hands' entries,
 sets `crossed: true` (lead is then not the left-most fist) and says so in `note`. The answer files are not edited.
   held_by_other(f, hands)   why the frame's hands are exchanged, or None. Today's grip is the proposal's `placement`
-                            (the class's sword as the game placed it before any blade hold); the test is the hold
-                            solver's own (hero_hw_solve_inputs.other_hand): inside the other hand's box and outside
+                            (the class's sword as the game placed it before any blade hold); the test was the hold
+                            solver's own (removed, D-HW47): inside the other hand's box and outside
                             the weapon hand's. A hidden weapon hand has no box to be outside of (its point is
                             inferred, design H7): never exchanged. A weapon hand that is drawn but has no box (the
                             knight's `run_a`: no candidate was on the hand the answers call `rear`) is exchanged like
@@ -31,7 +31,7 @@ R10 = "R10: a two-hand grip, both hands on box {n}: that box is the weapon fist"
 
 
 def in_box(box: list | None, x: float, y: float) -> bool:
-    """Is the point inside the inclusive px box (hero_hw_gates_rules.in_fist's test)?"""
+    """Is the point inside the inclusive px box (the removed hold gates' fist test, D-HW47)?"""
     return box is not None and box[0] <= x <= box[2] + 1 and box[1] <= y <= box[3] + 1
 
 

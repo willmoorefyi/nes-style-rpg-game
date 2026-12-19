@@ -173,7 +173,7 @@ def selftest() -> int:
     errs = []
     at = HP.HoldAtlas()
     # HW-S WP5: the missed cases are placements of the weapon hand rules as they were in pass 1. A sheet's blade hold
-    # (gen/hero_hw_hold/<class>.json) now places a sword or katana whatever weaponHands says, so the old override
+    # (the atlas entry's `bladeHold`) now places a sword or katana whatever weaponHands says, so the old override
     # could not be rebuilt through it: the hold is taken off this in-memory copy of the atlas (no file is touched)
     # D-HW42b: a class since imported anew from rod copies (its sheet's holds are its drawn rods': no sword table) has
     # other art than in pass 1; its case is history
