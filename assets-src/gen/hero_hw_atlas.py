@@ -68,10 +68,12 @@ def sheet_frames(d: Path, patch: bool = True) -> tuple[list[str], dict[str, np.n
 
 
 def _grip_entry(g: dict) -> dict:
+    from gen import hero_hw_dual as DU
+    off = {"off": DU.entry(g)} if g.get("off") else {}      # pass RA3: a dual class's off-hand grip
     if "drop" in g:
         x, y = g["drop"]["at"]
         return {"drop": True, "x": x, "y": y, "angle": g["drop"]["angle"], "a": angle_index(g["drop"]["angle"]),
-                "z": "front"}      # plan 11: a dropped weapon lies on the floor in front of the fallen hero, in view
+                "z": "front", **off}      # plan 11: a dropped weapon lies on the floor in front of the fallen hero, in view
     e = {"x": g["at"][0], "y": g["at"][1], "angle": g["angle"], "a": angle_index(g["angle"]), "z": g["z"],
          "hand": g.get("hand", "n")}
     if g.get("two_hand"):
@@ -81,7 +83,7 @@ def _grip_entry(g: dict) -> dict:
         e["guided"] = True
     if (g.get("fit") or {}).get("ok"):
         e["align"] = g["fit"]["align"]      # plan 11: the line the lint holds the blade to
-    return e
+    return {**e, **off}
 
 
 MAX_ROWS = 4096 // CELL   # band rows per page (battle_atlas.MAX_PAGE_PX)

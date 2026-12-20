@@ -111,6 +111,9 @@ def _grip_through(g: dict | None, gb: dict | None, src: np.ndarray, coords_out: 
         if p is None:
             return None
         out["drop"]["at"] = p
+        if "off" in g:
+            from gen import hero_hw_dual as DU
+            DU.through(out, g, None, lambda pt: carry(pt, sc, coords_out), u)
         return out
     p = carry(g["at"], sc, coords_out)
     if p is None:
@@ -120,6 +123,9 @@ def _grip_through(g: dict | None, gb: dict | None, src: np.ndarray, coords_out: 
         out["second"] = carry(g["second"], sc, coords_out) or g["second"]
     if gb and "angle" in gb and "drop" not in gb:
         out["angle"] = _turn(g["angle"], gb["angle"], u)
+    if "off" in g:     # pass RA3: a dual class's off-hand grip is carried as the main one (gen/hero_hw_dual.py)
+        from gen import hero_hw_dual as DU
+        DU.through(out, g, gb, lambda pt: carry(pt, sc, coords_out), u)
     out.pop("fist", None)          # re-cut on the bridge frame by the caller
     out["bridged"] = True
     return out

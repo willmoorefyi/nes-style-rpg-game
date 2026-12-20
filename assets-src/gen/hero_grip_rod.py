@@ -268,6 +268,12 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
         if max(near.values()) == 0 and max(on.values()) == 0:
             raise G.GripError(f"{name}: the rod does not touch the figure (no fist at either end)")
         pick = max(cand, key=lambda i: (on[i], near[i]))
+        butt = 0 if tip_pre == 1 else 1
+        if hidden and tip_pre is not None and not fists and butt in cand and pick != butt and (on[butt] or near[butt]):
+            # pass RA3: the rod's cyan tip is at the picked end (it lies over a leg): the fist is at the other, the
+            # butt, which touches the figure too
+            pick = butt
+            out["log"].append(f"{name}: the rod's tip end lies on the figure; the fist is at its butt end")
         fists.append(ends[pick] + (FIST_HALF * k if pick == 1 else -FIST_HALF * k))
     fists.sort()
     fm = float(np.mean(fists))

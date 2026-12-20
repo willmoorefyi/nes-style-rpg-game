@@ -265,6 +265,9 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
     hand_m: dict[str, np.ndarray] = {}      # pass RA: per job, the hand-coloured figure px (a rod hidden behind a prop)
     bare_src: dict[str, tuple] = {}
     bare_rep: dict[str, dict] = {}
+    from gen import hero_hw_dual as DU
+    off_raw: dict[str, np.ndarray] = {}     # pass RA3: per job, the second rod's render; per key, its grip as read
+    off_rel: dict[str, dict] = {}
     for job in jobs:
         r = by_job[job]
         lay = r["layout"]
@@ -276,9 +279,11 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 log.append(f"{cls}/{key.lower()}: read from {Path(o['file']).name} (recipe `key_files`)")
         raw = source(r)
         scheme = r.get("marker", "halves")
+        rs = raw.shape[1] / lay["canvas"][0]
+        if r.get("second_rod"):     # pass RA3: a dual class's two rods are read apart (gen/hero_hw_dual.py)
+            raw, off_raw[job] = DU.split(raw, r["second_rod"], float(lay["scale"]) * rs)
         fg = C.figure_mask(raw)
         mark = _marker_all(raw, fg, scheme)
-        rs = raw.shape[1] / lay["canvas"][0]
         rgb, fgc = raw, fg & ~mark
         if scheme == "rod":
             # the full rod lies over the body where the weapon is held in front: its px with figure on both sides are
@@ -420,6 +425,14 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 q = g["drop"] or g["grips"][0]
                 tctx[name] = {"job": job, "key": x, "mask": masks[x], "k": k, "kind": kind, "raw": (q["x"], q["y"]),
                               "cell": tc(q["x"], q["y"]), "angle": q["angle"], "frac": g.get("frac")}
+            if job in off_raw and x in by_job[job]["second_rod"]["keys"] and (g["drop"] or g["grips"]):
+                q, o = g["drop"] or g["grips"][0], DU.read(off_raw[job], boxes[x], masks[x], kind, k, f"{cls}/{name}", log)
+                if o:   # kept as its offset from the main grip: the two are on one body and are placed together
+                    a, b = tc(o["x"], o["y"]), tc(q["x"], q["y"])
+                    off_rel[name] = {"d": (a[0] - b[0], a[1] - b[1]), "angle": o["angle"],
+                                     "z": "back" if o["drop"] else NC.layer(o["over_len"], o["behind"])}
+                else:
+                    errors.append(f"{cls}/{name}: the second rod is not read (redraw the key)")
             if g["drop"]:
                 grips[name] = {"drop": {"at": tc(g["drop"]["x"], g["drop"]["y"]), "angle": g["drop"]["angle"],
                                         "length": g["drop"]["length"]}, "z": "back", "residual": g["residual"]}
@@ -504,6 +517,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 g["lock"] = True
             if "prior" in o:  # plan 11: the recipe's own brief angle for this key (the hand still sets the axis)
                 g["prior"] = float(o["prior"])
+    DU.settle(grips, off_rel, log, cls)
     from gen import hero_holes as HO
     for n, g in grips.items():   # the marker stick's cut through the fist leaves a hole: filled (plan 11)
         if "drop" not in g and n in frames:

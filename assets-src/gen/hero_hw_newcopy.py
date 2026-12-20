@@ -77,7 +77,8 @@ def row_extras(lay: dict) -> dict:
     figs = (lay.get("newclass") or {}).get("figures") or {}
     out = {"key_copies": {x: list(figs[x].get("copies") or []) for x in lay["keys"] if x in figs}}
     ang = {x: float(figs[x]["angle"]) for x in lay["keys"] if x in figs and figs[x].get("angle") is not None}
-    return {**out, **({"rod_angles": ang} if ang else {})}
+    from gen import hero_hw_dual as DU
+    return {**out, **({"rod_angles": ang} if ang else {}), **DU.row_field(lay)}      # RA3: a dual class's second rod
 
 
 def guide_heights(lay: dict, approved=None) -> dict:
@@ -136,6 +137,8 @@ def selftest() -> list[str]:
     if layout_grips(lay) != {"A": "front", "B": "none", "C": "front", "D": "drop"}:
         bad.append(f"layout_grips: {layout_grips(lay)}")
     lay["newclass"]["figures"]["A"]["angle"] = 90
+    from gen import hero_hw_dual as DU
+    bad += DU.selftest()
     if row_extras(lay) != {"key_copies": {"A": ["longgun"], "B": [], "C": []}, "rod_angles": {"A": 90.0}}:
         bad.append(f"row_extras: {row_extras(lay)}")
     import json, tempfile
