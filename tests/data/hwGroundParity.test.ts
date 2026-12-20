@@ -21,6 +21,7 @@ import type { ItemData } from '../../src/types/index.js';
 import { blankPage, hwSheet, motion } from '../helpers/hwFixtures.js';
 import { hwClasses } from '../helpers/hwClasses.js';
 import { classRow } from '../../src/data/classRows.js';
+import { MOVE_ANIM, moveFrames } from '../../src/types/attackMoves.js';
 
 const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as ItemData[];
 const atlas = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
@@ -95,7 +96,8 @@ describe('D-HW38 weapon hand rules: the runtime and the review twin agree per an
   for (const cls of CLASSES) {
     const anims = classRow(hands.classes, cls) ?? {};       // D-HW48: its own row, else its `copyOf` class's
     for (const a of Object.keys(anims)) {
-      for (const f of hands.animations[a]) for (const w of ['staff', 'long_sword', 'hammer', 'heal_staff']) cases.push([cls, w, f, a]);
+      const mv = MOVE_ANIM.exec(a);                         // pass RA: a move's animation is not in the table
+      for (const f of mv ? moveFrames(mv[1]) : hands.animations[a]) for (const w of ['staff', 'long_sword', 'hammer', 'heal_staff']) cases.push([cls, w, f, a]);
     }
   }
   const py = JSON.parse(execFileSync('python3', ['-I', 'assets-src/gen/hero_hw_ground.py', '--cases', JSON.stringify(cases)],

@@ -109,7 +109,10 @@ describe('D-HW48: every reader of a per-class row', () => {
       expect(preview(c.id), c.id).toBe(m.classes[c.id]?.preview ?? m.classes[c.copyOf!].preview);
     }
     // a class with a row of its own that names no preview (an `override` only) still inherits the preview
-    expect(m.classes.legionnaire).toEqual({ override: { sword: 'thrust' } });
+    // (the fencer: the legionnaire pair's override went when its attack moves landed, pass RA)
+    expect(m.classes.fencer).toEqual({ override: { sword: 'thrust' } });
+    expect(preview('fencer')).toBe(m.classes[copyOf('fencer')!].preview);
+    expect(m.classes.legionnaire).toBeUndefined();
     expect(preview('legionnaire')).toBe(m.classes[copyOf('legionnaire')!].preview);
     // `override` (a per-class art decision, U3) is read by the class's own id only
     const withOverride = { ...m, classes: { ...m.classes, warrior: { ...m.classes.warrior, override: { sword: 'thrust' as const } } } };
