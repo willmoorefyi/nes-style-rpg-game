@@ -138,7 +138,9 @@ describe('pass HW: weapon families and motion profiles', () => {
   });
 
   it('D-HW43: a class override may be a list too, and wins over the family (the remix barbarian smashing with a bow)', () => {
-    const m: WeaponMotionData = { ...motion, classes: { ...motion.classes, barbarian: { override: { bow: ['heavy', 'slash'], staff: 'thrust' } } } };
+    // RA3: the live barbarian has its moves (a class with moves has no override), so the rule is shown without them
+    const moves = Object.fromEntries(Object.entries(motion.attackMoves ?? {}).filter(([id]) => id !== 'barbarian'));
+    const m: WeaponMotionData = { ...motion, attackMoves: moves, classes: { ...motion.classes, barbarian: { override: { bow: ['heavy', 'slash'], staff: 'thrust' } } } };
     expect(validateWeaponMotion(m)).toBe(m);
     expect(resolveProfile(m, 'barbarian', 'bow', new Set(['slash', 'heavy']))).toEqual({ keys: 'heavy', profile: 'heavy', fellBack: false });
     expect(resolveProfile(m, 'barbarian', 'bow', new Set(['slash']))).toEqual({ keys: 'slash', profile: 'slash', fellBack: false });
@@ -194,7 +196,7 @@ const PLAYS: Record<string, Record<string, string>> = {
 /** Pass RA (docs/REMIX_ATTACK_PLAN.md 6): the sheets imported in the new-class form: move keys (`mv_<id>_k1..k3`), no
  *  profile keys. Their core attack frames are their first move's, which every family plays until the class has its
  *  `attackMoves` row. */
-const MOVE_SHEETS = ['legionnaire', 'centurion', 'hunter', 'ranger'];
+const MOVE_SHEETS = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian'];
 
 describe('D-HW43: the attack each family plays on the committed classic sheets', () => {
   it.each(Object.keys(PLAYS))('%s: every equippable family resolves to its pinned profile, none through the global fallback', (id) => {

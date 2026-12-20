@@ -19,8 +19,9 @@ import { motion } from '../helpers/hwFixtures.js';
 
 const m = motion();
 const copyOf = (id: string): string | undefined => CLASS_DATA.find((c) => c.id === id)?.copyOf;
-/** A new class copying `of` (classes.yaml). */
-const aCopyOf = (of: string): string => CLASS_DATA.find((c) => c.copyOf === of)!.id;
+/** A new class copying `of` (classes.yaml) that has no weapon hands row of its own (pass RA: a class with its own
+ *  sheet, the barbarian, has one). */
+const aCopyOf = (of: string): string => CLASS_DATA.find((c) => c.copyOf === of && !m.weaponHands?.classes[c.id])!.id;
 const WARRIOR_COPY = aCopyOf('warrior');
 const MONK_COPY = aCopyOf('monk');
 const G: Grip = { x: 30, y: 40, angle: 0, a: 0, z: 'front' };
