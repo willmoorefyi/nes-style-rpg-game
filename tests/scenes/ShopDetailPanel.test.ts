@@ -9,7 +9,7 @@ import { Inventory } from '../../src/entities/Inventory.js';
 import { ClassRegistry } from '../../src/data/ClassRegistry.js';
 import { ItemRegistry } from '../../src/data/ItemRegistry.js';
 import { ShopScene } from '../../src/scenes/ShopScene.js';
-import { ShopDetailPanel, DETAIL_RECT } from '../../src/scenes/shop/ShopDetailPanel.js';
+import { ShopDetailPanel, DETAIL_RECT, SHOP_IMAGE_HEIGHT } from '../../src/scenes/shop/ShopDetailPanel.js';
 import { allTexts, loadRealRegistries, tapInput } from '../helpers/realData.js';
 import { stubPortraits, type StubOptions } from '../helpers/portraitStub.js';
 
@@ -74,7 +74,7 @@ describe('T6f: the help bar shows item descriptions; the detail panel does not r
     const { scene, tap } = open('cornelia_item');
     tap('confirm'); // Buy: Potion
     expect(scene.cardImage).toBe('potion');
-    expect(scene.cardLines).toEqual([{ text: 'Potion  Item', y: WINDOW_PADDING + 150 + 8 }]);
+    expect(scene.cardLines).toEqual([{ text: 'Potion  Item', y: WINDOW_PADDING + SHOP_IMAGE_HEIGHT + 8 }]);
     expect(scene.detailLines).toEqual([]);
     const shown = allTexts(scene.container).map((t) => t.text.replace(/\n/g, ' '));
     expect(shown.filter((t) => t === 'Restores 30 HP to one ally.')).toHaveLength(1);
@@ -91,7 +91,7 @@ describe('T6f: the help bar shows item descriptions; the detail panel does not r
     expect(scene.cardLines[0].y).toBe(WINDOW_PADDING);
     await stub.finishIndex();
     expect(scene.cardImage).toBe('wooden_nunchaku');
-    expect(scene.cardLines[0].y).toBe(WINDOW_PADDING + 150 + 8);
+    expect(scene.cardLines[0].y).toBe(WINDOW_PADDING + SHOP_IMAGE_HEIGHT + 8);
   });
 
   it('selling also shows the description', () => {
@@ -144,7 +144,7 @@ describe('pass ID: the item card in the shop panel', () => {
     expect(scene.detailLines).toHaveLength(4);
     expect(scene.detailLines[0].text).toMatch(/^M0 {2}ATK /);
     tap('down'); // the Potion
-    expect(scene.cardLines).toEqual([{ text: 'Potion  Item', y: WINDOW_PADDING + 150 + 8 }]);
+    expect(scene.cardLines).toEqual([{ text: 'Potion  Item', y: WINDOW_PADDING + SHOP_IMAGE_HEIGHT + 8 }]);
     expect(scene.cardImage).toBe('potion');
     expect(scene.detailLines).toEqual([]);
     expect(scene.helpText).toBe('Restores 30 HP to one ally.');
@@ -199,7 +199,7 @@ describe('pass ID: the item card in the shop panel', () => {
       heights[id] = ys[ys.length - 1] + LINE_HEIGHT - WINDOW_PADDING;
       expect(heights[id], id).toBeLessThanOrEqual(536);
     }
-    expect(heights).toEqual({ white_robe: 452, ribbon: 420, procape: 420 });
+    expect(heights).toEqual({ white_robe: 492, ribbon: 460, procape: 460 });   // with the 190 px picture area
   });
 
   it('the worst cases fit the panel: the picture, the card text and the party rows never overlap', () => {

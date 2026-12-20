@@ -2,13 +2,12 @@
  * Pass IA (item art; docs/agents/item-art.md): the pictures of the item card and of the Item menu
  * (assets/sprites/item-portraits-<n>.png and item-portraits.json, built by gen/item_portrait.py). The index is small:
  * a shop or the Item menu fetches it on entering, so a card knows which items have a picture before it is shown and
- * nothing moves later. A page is loaded only when a picture on it is first needed. A page holds frames of one scale
- * mode: `px` (hard-edged art at one px per art px, nearest) or `soft` (renders at source size, linear). A load that
- * fails logs one console.error; `has` then answers false (the index) or `frame` null (a page): no picture is shown.
+ * nothing moves later. A page is loaded only when a picture on it is first needed; its pictures are at source size
+ * and drawn linear. A load that fails logs one console.error; `has` then answers false (the index) or `frame` null (a page): no picture is shown.
  */
 import { Assets, Rectangle, Texture } from 'pixi.js';
 import { fetchJson } from './fetchJson.js';
-import type { PortraitMode, PortraitSize } from '../ui/itemDetail/portraitScale.js';
+import type { PortraitSize } from '../ui/itemDetail/portraitScale.js';
 
 const META = 'assets/sprites/item-portraits.json';
 const DIR = 'assets/sprites';
@@ -16,10 +15,7 @@ const DIR = 'assets/sprites';
 export interface PortraitFrameMeta {
   /** Index into `pages`. */
   page: number;
-  mode: PortraitMode;
-  /** `shape`: cut from a battle weapon shape; `art`: the item's own card-only picture. */
-  src: 'shape' | 'art';
-  x: number; y: number; w: number; h: number; artPx: number;
+  x: number; y: number; w: number; h: number;
 }
 export interface PortraitMeta { version: number; pages: string[]; frames: Record<string, PortraitFrameMeta> }
 export interface PortraitFrame extends PortraitSize { texture: Texture }
@@ -65,18 +61,18 @@ export class ItemPortraits implements PortraitSource {
     if (!f || this.pages.has(f.page) || this.pageFailed.has(f.page)) return;
     let loading = this.pageLoading.get(f.page);
     if (!loading) {
-      loading = this.fetchPage(f.page, f.mode).finally(() => { this.pageLoading.delete(f.page); });
+      loading = this.fetchPage(f.page).finally(() => { this.pageLoading.delete(f.page); });
       this.pageLoading.set(f.page, loading);
     }
     await loading;
   }
 
-  private async fetchPage(page: number, mode: PortraitMode): Promise<void> {
+  private async fetchPage(page: number): Promise<void> {
     const file = this.meta?.pages[page];
     try {
       if (!file) throw new Error(`item-portraits.json names no page ${page}`);
       const texture = await Assets.load<Texture>(`${DIR}/${file}`);
-      texture.source.scaleMode = mode === 'px' ? 'nearest' : 'linear';
+      texture.source.scaleMode = 'linear';
       this.pages.set(page, texture);
     } catch (err) {
       this.pageFailed.add(page);
@@ -91,7 +87,7 @@ export class ItemPortraits implements PortraitSource {
     let hit = this.cache.get(id);
     if (!hit) {
       const texture = new Texture({ source: page.source, frame: new Rectangle(f.x, f.y, f.w, f.h) });
-      hit = { texture, mode: f.mode, w: f.w, h: f.h, artPx: f.artPx };
+      hit = { texture, w: f.w, h: f.h };
       this.cache.set(id, hit);
     }
     return hit;

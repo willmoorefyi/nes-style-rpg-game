@@ -1,27 +1,28 @@
-"""Pass IA (item art; docs/ITEM_ART_PLAN.md): the cut every card picture shares, whether it comes from a battle weapon
-shape (gen/weapon_portrait.py) or from a card-only item sheet (gen/item_portrait.py).
+"""Pass IA (item art; docs/ITEM_ART_PLAN.md): the cut of a card picture from its card-only item sheet
+(gen/item_portrait.py), the pages and how a picture is shown.
 
 A picture is cut at the sheet's own resolution: its box grown by GROW px, reduced to the figure pieces that touch the
-box (a tip that leaves the box is whole, a neighbour never comes along). Two cuts:
-  hard   the hard-edged battle sheets, brought to the art-pixel grid as weapon_cut does (one px per art px, binary alpha)
-  soft   everything else, at source size: the magenta share taken out of the edge px (alpha)
-`dot=True` (battle shapes only) redraws the cyan grip dot from the handle on either side of it. A card-only picture
-has no grip dot, so its cyan is its own colour and is never touched or flagged.
-Also here: the shelf packer of the pages (pack_pages) and the checks on one built frame (frame_faults).
+box (a tip that leaves the box is whole, a neighbour never comes along), the magenta share taken out of the edge px
+(alpha). A card-only picture has no grip dot, so its cyan is its own colour and is never touched or flagged.
+Also here: the shelf packer of the pages (pack_pages), the checks on one built frame (frame_faults), the display
+scale (fit_scale, the twin of src/ui/itemDetail/portraitScale.ts) and the contact sheet (contact).
 """
 from __future__ import annotations
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 GROW = 12                        # render px the box grows by before the cut
 MIN_PIECE = 24                   # render px: a smaller piece is noise
 A0 = 40.0                        # RGB distance to magenta that is still background
 HOLE_MIN, HOLE_SHARE = 150, 100 / 255   # a px this bright in R and B with this magenta share is background showing through
 EDGE = 3                         # only px within EDGE of the background are ever part transparent
-DOT_RING = {"px": 2, "soft": 4}  # px round the cyan core that are replaced with it (the soft dots have a blurred rim)
 GUTTER = 2
 MAGENTA = np.array([255.0, 0.0, 255.0])
+SHOP_AREA, MENU_AREA = (648, 190), (796, 220)   # the picture areas (ShopDetailPanel.ts, ItemMenuCard.ts)
+MAX_SCALE = 2.0
+WINDOW_BLUE = (0, 0, 128)        # the windows' fill (src/ui/Window.ts)
+
 
 def _dilate(m: np.ndarray, r: int) -> np.ndarray:
     return np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * r + 1))) > 0
@@ -31,17 +32,16 @@ def _dist(rgb: np.ndarray) -> np.ndarray:
     return np.sqrt(((rgb.astype(np.float64) - MAGENTA) ** 2).sum(-1))
 
 
-def crop(rgb: np.ndarray, box, hard: bool) -> tuple[np.ndarray, np.ndarray]:
+def crop(rgb: np.ndarray, box) -> tuple[np.ndarray, np.ndarray]:
     """(the grown box of the render, the mask of the figure pieces that touch the box itself)."""
     from gen import hero_grip as G
-    from gen import monster_sheet_cut as C
     H, Wd = rgb.shape[:2]
     bx0, by0, bx1, by1 = (int(round(v)) for v in box)
     x0, y0, x1, y1 = max(0, bx0 - GROW), max(0, by0 - GROW), min(Wd, bx1 + GROW), min(H, by1 + GROW)
     sub = np.pad(rgb[y0:y1, x0:x1], ((1, 1), (1, 1), (0, 0)), constant_values=0)
     sub[[0, -1]] = sub[:, [0, -1]] = (255, 0, 255)         # a magenta border: the cut never touches the crop's edge
     x0, y0 = x0 - 1, y0 - 1
-    fg = C.figure_mask(sub) if hard else _dist(sub) > A0
+    fg = _dist(sub) > A0
     inner = np.zeros_like(fg)
     inner[by0 - y0:by1 - y0, bx0 - x0:bx1 - x0] = True
     keep = np.zeros_like(fg)
@@ -49,58 +49,6 @@ def crop(rgb: np.ndarray, box, hard: bool) -> tuple[np.ndarray, np.ndarray]:
         if (piece & inner).any():
             keep |= piece
     return sub, keep
-
-
-def fill_dot(sub: np.ndarray, fg: np.ndarray, k: float, hard: bool) -> tuple[np.ndarray, np.ndarray]:
-    """`sub` with the cyan grip dot (and DOT_RING px round it) redrawn from the handle on either side of it, along the
-    weapon's long axis: each row (or column) of the dot repeats the art px next to the dot (sampled at that px's
-    middle, `k` render px per art px). Where both sides are alike they blend (soft); where they differ they meet in
-    the middle; a side that is only outline while the other is not (a band's edge, a stick's end) is not used.
-    Returns (the new render, the replaced mask)."""
-    from gen import hero_grip as G
-    core = G.marker_masks(sub)[0] & fg
-    if not core.any():
-        return sub, core
-    reg = _dilate(core, DOT_RING["px" if hard else "soft"]) & fg
-    ys, xs = np.nonzero(core)
-    y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
-    solid = fg & ~reg
-    horizontal = solid[y0:y1 + 1].sum() / (y1 - y0 + 1) >= solid[:, x0:x1 + 1].sum() / (x1 - x0 + 1)
-    src = sub.astype(np.float64)
-    if not horizontal:
-        src, reg, solid, x0, x1 = src.transpose(1, 0, 2), reg.T, solid.T, y0, y1
-    out = src.copy()
-    luma = src[..., 0] * 0.3 + src[..., 1] * 0.59 + src[..., 2] * 0.11
-    mid = max(2, int(round(k / 2)))
-    spans = ((max(0, x0 - mid - 1), max(0, x0 - mid + 2)), (min(src.shape[1], x1 + mid - 1), min(src.shape[1], x1 + mid + 2)))
-    rows = np.unique(np.nonzero(reg)[0])
-    sides: list[dict[int, tuple[np.ndarray, float]]] = []
-    for lo, hi in spans:
-        got = {}
-        for y in rows:
-            ok = solid[y, lo:hi]
-            if ok.any():
-                got[int(y)] = (src[y, lo:hi][ok].mean(0), float(luma[y, lo:hi][ok].mean()))
-        sides.append(got)
-    for me, other in ((0, 1), (1, 0)):                 # a side that is all outline, against one that is not: unused
-        if sides[me] and sides[other] and max(v[1] for v in sides[me].values()) < 60 <= max(v[1] for v in sides[other].values()):
-            sides[me] = {}
-    near = _dilate(reg, 2) & solid
-    flat = np.median(src[near], 0) if near.any() else np.array([90.0, 60.0, 40.0])
-    for y in rows:
-        cols = np.nonzero(reg[y])[0]
-        a, b = cols.min(), cols.max()
-        left, right = sides[0].get(int(y)), sides[1].get(int(y))
-        for x in cols:
-            if left and right:
-                t = (x - a + 0.5) / (b - a + 1)
-                split = hard or np.abs(left[0] - right[0]).max() > 40
-                out[y, x] = (left[0] if t < 0.5 else right[0]) if split else left[0] * (1 - t) + right[0] * t
-            else:
-                out[y, x] = (left or right or (flat,))[0]
-    if not horizontal:
-        out, reg = out.transpose(1, 0, 2), reg.T
-    return np.clip(np.rint(out), 0, 255).astype(np.uint8), reg
 
 
 def soft_rgba(sub: np.ndarray, fg: np.ndarray) -> np.ndarray:
@@ -143,25 +91,12 @@ def soft_rgba(sub: np.ndarray, fg: np.ndarray) -> np.ndarray:
     return out[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
 
 
-def pixel_rgba(sub: np.ndarray, fg: np.ndarray, k: float) -> np.ndarray:
-    """The hard cut: the art-pixel grid, as weapon_cut.cut_shape (one palette per shape, majority colour per px)."""
-    from gen import monster_sheet_cut as C
-    from gen import pixelize as PX
-    from gen import weapon_cut as W
-    pal = PX.sheet_palette([sub[fg]], W.SHAPE_COLORS, 0)
-    nat = C.native(sub, fg, k, pal)
-    ys, xs = np.nonzero(nat[..., 3] > 0)
-    return nat[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
-
-
-def cut(rgb: np.ndarray, box, k: float, hard: bool, dot: bool = True) -> np.ndarray:
-    """The picture in `box` of the render `rgb` as RGBA; `k`: render px per art px (the hard cut and the dot fill)."""
-    sub, fg = crop(rgb, box, hard)
+def cut(rgb: np.ndarray, box) -> np.ndarray:
+    """The picture in `box` of the render `rgb` as RGBA."""
+    sub, fg = crop(rgb, box)
     if not fg.any():
         raise SystemExit("portrait_cut: no figure in the box")
-    if dot:
-        sub, _ = fill_dot(sub, fg, k, hard)
-    return pixel_rgba(sub, fg, k) if hard else soft_rgba(sub, fg)
+    return soft_rgba(sub, fg)
 
 
 def pack_pages(items: list[tuple[str, np.ndarray]], width: int, max_h: int) -> list[tuple[np.ndarray, dict[str, tuple[int, int]]]]:
@@ -193,7 +128,7 @@ def pack_pages(items: list[tuple[str, np.ndarray]], width: int, max_h: int) -> l
 
 def frame_faults(key: str, f: dict, page: np.ndarray) -> list[str]:
     """The checks on one built frame: inside its page, cropped to the picture, no pink edge (part-transparent px only:
-    opaque purple is the art's own) and, for a battle shape (`src: shape`), no cyan left of the grip dot."""
+    opaque purple is the art's own)."""
     if f["x"] < 0 or f["y"] < 0 or f["x"] + f["w"] > page.shape[1] or f["y"] + f["h"] > page.shape[0] or f["w"] < 1 or f["h"] < 1:
         return [f"{key}: its frame leaves the page"]
     fails = []
@@ -201,8 +136,39 @@ def frame_faults(key: str, f: dict, page: np.ndarray) -> list[str]:
     r, g, b, al = (img[..., i] for i in range(4))
     if ((al > 0) & (al < 255) & (r > 150) & (b > 150) & (g < 120)).any():
         fails.append(f"{key}: a pink edge px (magenta fringe)")
-    if f.get("src") == "shape" and ((al > 0) & (r < 90) & (g > 180) & (b > 180)).any():
-        fails.append(f"{key}: a cyan px (the grip dot)")
     if not (al[0] > 0).any() or not (al[-1] > 0).any() or not (al[:, 0] > 0).any() or not (al[:, -1] > 0).any():
         fails.append(f"{key}: its frame is not cropped to the picture")
     return fails
+
+
+def fit_scale(w: int, h: int, area: tuple[int, int]) -> float:
+    """The display scale of a picture in `area` (the twin of src/ui/itemDetail/portraitScale.ts): a uniform fit, at
+    most MAX_SCALE."""
+    return min(MAX_SCALE, area[0] / w, area[1] / h)
+
+
+def shown(img: np.ndarray, area: tuple[int, int]) -> Image.Image:
+    """`img` as the game draws it in `area` (premultiplied bilinear)."""
+    s = fit_scale(img.shape[1], img.shape[0], area)
+    size = (max(1, round(img.shape[1] * s)), max(1, round(img.shape[0] * s)))
+    pm = img.astype(np.float64)                             # premultiplied, as the GPU filters it
+    pm[..., :3] *= pm[..., 3:] / 255
+    big = np.asarray(Image.fromarray(np.rint(pm).astype(np.uint8)).resize(size, Image.Resampling.BILINEAR)).astype(np.float64)
+    big[..., :3] = np.where(big[..., 3:] > 0, big[..., :3] * 255 / np.maximum(big[..., 3:], 1), 0)
+    return Image.fromarray(np.clip(np.rint(big), 0, 255).astype(np.uint8))
+
+
+def contact(frames: dict[str, np.ndarray], order: list[tuple[str, str]], path, bg: tuple[int, int, int] = WINDOW_BLUE):
+    """The contact sheet: every frame of `order` ([(key, label)]) at the shop's display size on `bg`, with its label."""
+    cols, cw, ch = 3, SHOP_AREA[0] + 16, SHOP_AREA[1] + 30
+    sheet = Image.new("RGB", (cols * cw, -(-len(order) // cols) * ch), bg)
+    dr = ImageDraw.Draw(sheet)
+    for n, (key, label) in enumerate(order):
+        img = frames[key]
+        big = shown(img, SHOP_AREA)
+        x, y = (n % cols) * cw, (n // cols) * ch
+        dr.text((x + 6, y + 4), f"{label}  [x{fit_scale(img.shape[1], img.shape[0], SHOP_AREA):.3g}]", fill=(255, 255, 255))
+        sheet.paste(big, (x + 8 + (SHOP_AREA[0] - big.width) // 2, y + 22 + (SHOP_AREA[1] - big.height) // 2), big)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(path)
+    return path

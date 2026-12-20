@@ -9,7 +9,7 @@ import { portraitMeta, stubPortraits } from '../helpers/portraitStub.js';
 
 beforeAll(loadRealRegistries);
 
-const AREA = { width: 648, imageHeight: 150 };
+const AREA = { width: 648, imageHeight: 190 };
 const make = (portraits = stubPortraits()) => ({
   portraits, card: new ItemDetailCard({ ...AREA, chars: SHOP_CARD_CHARS, portraits }),
 });
@@ -48,18 +48,19 @@ describe('pass ID: the item card', () => {
       expect(card.lines[0]).toEqual({ text: title, y: AREA.imageHeight + 8 });
       const r = card.imageRect!;
       expect(r.y >= 0 && r.y + r.height <= AREA.imageHeight + 0.5 && r.x >= 0 && r.x + r.width <= AREA.width).toBe(true);
-      // a picture stored at about 150 px is shown at 1x in the shop: never shrunk, at most 2x
+      // a picture stored at about 150 px is never shrunk in the shop, at most 2x
       expect(card.imageScale).toBeGreaterThanOrEqual(1);
       expect(card.imageScale).toBeLessThanOrEqual(2);
     }
   });
 
-  it('pass IA result (2026-12-19): the committed pictures in the shop area (648 x 150): measured scale 0.746 (black_robe) to 2', () => {
+  it('pass IA result (2026-12-19): the committed pictures in the shop area (648 x 190, raised from 150 on 2026-12-19): measured scale 0.870 (heal_staff) to 2, 15 below 1', () => {
     const scales = Object.entries(portraitMeta().frames).map(([id, f]) => ({ id, s: portraitScale(f, AREA.width, AREA.imageHeight) }));
     expect(scales).toHaveLength(114);
     const low = scales.reduce((a, b) => (b.s < a.s ? b : a));
-    expect(low.id).toBe('black_robe');
-    expect(low.s).toBeCloseTo(0.746, 3);
+    expect(low.id).toBe('heal_staff');
+    expect(low.s).toBeCloseTo(0.87, 3);
+    expect(scales.filter((x) => x.s < 1)).toHaveLength(15);
     expect(Math.max(...scales.map((x) => x.s))).toBe(2);
   });
 
@@ -117,24 +118,16 @@ describe('pass ID: the item card', () => {
     err.mockRestore();
   });
 
-  // the px half goes with the removals after the user's final sign-off (docs/ITEM_ART_PLAN.md 3.5)
-  it('every picture: a px frame at a whole number of px per art px (at most twice the sheet), a soft frame at most 2', () => {
+  it('every picture fits both areas at a uniform scale of at most 2, and the card draws it at that scale', () => {
     const { card } = make();
-    const frames = portraitMeta().frames;
-    for (const [id, f] of Object.entries(frames)) {
-      for (const [w, h] of [[648, 150], [796, 220]] as const) {
+    for (const [id, f] of Object.entries(portraitMeta().frames)) {
+      for (const [w, h] of [[648, 190], [796, 220]] as const) {
         const s = portraitScale(f, w, h);
         expect(f.w * s <= w + 1e-6 && f.h * s <= h + 1e-6, `${id} fits ${w} x ${h}`).toBe(true);
-        if (f.mode === 'px') {
-          expect(Number.isInteger(s) && s >= 1 && s <= 2 * f.artPx, `${id}: ${s}`).toBe(true);
-        } else {
-          expect(s, id).toBeLessThanOrEqual(2);
-        }
+        expect(s, id).toBeLessThanOrEqual(2);
       }
       card.show(item(id));
       expect(card.imageScale, id).toBe(portraitScale(f, AREA.width, AREA.imageHeight));
     }
-    // the sheets' own size is reached in the shop: 8 display px per art px (w3: 6)
-    for (const [id, f] of Object.entries(frames)) if (f.mode === 'px') expect(portraitScale(f, 648, 150), id).toBeGreaterThanOrEqual(f.artPx);
   });
 });

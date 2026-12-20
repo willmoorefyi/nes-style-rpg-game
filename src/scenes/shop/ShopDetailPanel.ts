@@ -13,7 +13,7 @@ import { DETAIL_RECT } from './shopLayout.js';
 
 export { DETAIL_RECT, type ShopRect } from './shopLayout.js';
 /** The height kept for an item's picture (pass ID). */
-export const SHOP_IMAGE_HEIGHT = 150;
+export const SHOP_IMAGE_HEIGHT = 190;
 /** Between the card and the party's comparison rows. */
 const PARTY_GAP = 8;
 

@@ -21,7 +21,7 @@ export interface StubOptions {
   loaded?: boolean;
   /** Whether the index is known (default true); false keeps `has` false until `finishIndex()`. */
   index?: boolean;
-  /** Card-only pictures of a chosen size (a soft frame; it replaces the committed frame of that id), by item id. */
+  /** Pictures of a chosen size (it replaces the committed frame of that id), by item id. */
   extra?: Record<string, { w: number; h: number }>;
   /** Item ids left out of the index: every item has a committed picture, so "no picture" needs a stub that lacks it. */
   missing?: string[];
@@ -33,7 +33,7 @@ export interface StubOptions {
  */
 export function stubPortraits(o: StubOptions = {}): StubPortraits {
   const frames: Record<string, PortraitFrameMeta> = { ...portraitMeta().frames };
-  for (const [id, s] of Object.entries(o.extra ?? {})) frames[id] = { page: 1, mode: 'soft', src: 'art', x: 0, y: 0, artPx: 4, ...s };
+  for (const [id, s] of Object.entries(o.extra ?? {})) frames[id] = { page: 1, x: 0, y: 0, ...s };
   for (const id of o.missing ?? []) delete frames[id];
   let loaded = o.loaded ?? true;
   let index = o.index ?? true;
@@ -57,7 +57,7 @@ export function stubPortraits(o: StubOptions = {}): StubPortraits {
     },
     frame(id: string): PortraitFrame | null {
       const f = frames[id];
-      return index && loaded && f ? { texture: Texture.EMPTY, mode: f.mode, w: f.w, h: f.h, artPx: f.artPx } : null;
+      return index && loaded && f ? { texture: Texture.EMPTY, w: f.w, h: f.h } : null;
     },
     async finish(ok = true): Promise<void> {
       if (ok) loaded = true;

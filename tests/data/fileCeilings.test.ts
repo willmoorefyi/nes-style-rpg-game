@@ -74,7 +74,7 @@ const NEW_FILES = [
   'assets-src/tools/depth_bake.py',
   // pass IA (docs/ITEM_ART_PLAN.md 3.5): the card pictures' tools, the loader and the Item menu's picture
   'assets-src/gen/portrait_cut.py', 'assets-src/gen/item_portrait.py', 'assets-src/gen/item_portrait_selftest.py',
-  'assets-src/gen/weapon_portrait.py', 'src/rendering/ItemPortraits.ts', 'src/scenes/itemMenu/ItemMenuPicture.ts',
+  'src/rendering/ItemPortraits.ts', 'src/scenes/itemMenu/ItemMenuPicture.ts',
 ];
 
 describe('file-size ceilings', () => {

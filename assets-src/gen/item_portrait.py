@@ -6,15 +6,14 @@
   python3 -I assets-src/gen/item_portrait.py review      # the contact sheet under $TF_WIP_DIR/review/item-art/
   (the build: `build_assets.py item_portraits` calls build())
 
-A picture comes from the item's card-only sheet when gen/item_art.yaml records one (`sheets.<id>`: the render under
+A picture comes from the item's card-only sheet, recorded in gen/item_art.yaml (`sheets.<id>`: the render under
 gen/user_art/items/, its sha256 and the box of each item on it; `items.<id>.sheet` names the sheet an item is read
-from), else, for a weapon, from its battle shape (gen/weapon_portrait.py). `pending` lists every item with no card-only
-picture yet. `record` never touches a recorded sheet: a redo goes on its own sheet id (`pi5b`) holding only the redone
-items, and moves those items' `sheet` to it. The battle tools never read item_art.yaml.
+from). `pending` lists every item whose sheet is not recorded yet: it has no picture. `record` never touches a
+recorded sheet: a redo goes on its own sheet id (`pi5b`) holding only the redone items, and moves those items' `sheet`
+to it. The battle tools never read item_art.yaml, and this tool never reads the battle weapon shapes.
 
-Built: assets/sprites/item-portraits-<n>.png (each at most MAX_PAGE px a side; a page holds frames of one scale mode)
-and item-portraits.json: {version: 2, pages: [file, ...], frames.<item id> = {page (index), mode (px | soft), src
-(shape | art), x, y, w, h, artPx}}. Card-only pictures are soft frames; they keep their own cyan (no grip dot).
+Built: assets/sprites/item-portraits-<n>.png (each at most MAX_PAGE px a side, drawn linear at source size) and
+item-portraits.json: {version: 3, pages: [file, ...], frames.<item id> = {page (index), x, y, w, h}}.
 """
 from __future__ import annotations
 
@@ -33,16 +32,15 @@ import yaml
 from PIL import Image
 
 from gen import portrait_cut as P
-from gen import weapon_portrait as WP
 from gen.wip import wip_dir
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "item_art.yaml"
 LIVE = HERE.parent.parent / "assets" / "sprites"
 META = "item-portraits.json"
-PAGE_W = {"px": 256, "soft": 1024}
+ITEMS = HERE.parent.parent / "assets" / "data" / "items.yaml"
+PAGE_W = 1024
 MAX_PAGE = 2048
-ART_PX = 4                       # style D: about 4 screen px per art px (a description; soft frames do not use it)
 HEAD = """# Pass IA (docs/ITEM_ART_PLAN.md): the item card's card-only pictures. Written by item_portrait.py (`record`);
 # edit only `brief` and, before a sheet is recorded, an item's planned `sheet`. Briefs are written from the name,
 # description and effect fields of assets/data/items.yaml only. The order of `items` is the order on each sheet.
@@ -54,7 +52,7 @@ def page_file(n: int) -> str:
 
 
 def item_rows() -> list[dict]:
-    return yaml.safe_load(WP.ITEMS.read_text())
+    return yaml.safe_load(ITEMS.read_text())
 
 
 def load(path: Path = ART) -> dict:
@@ -101,8 +99,9 @@ def record(sheet: str, render: Path, layout: Path, path: Path = ART, base: Path 
     return dest
 
 
-def art_frames(art: dict, base: Path = HERE) -> dict[str, tuple[str, np.ndarray, int]]:
-    """{item id: ("soft", RGBA, ART_PX)} for every item whose sheet is recorded (no grip-dot fill: its cyan is its own)."""
+def frames(art: dict | None = None, base: Path = HERE) -> dict[str, np.ndarray]:
+    """{item id: RGBA} for every item whose sheet is recorded."""
+    art = load() if art is None else art
     renders: dict[str, np.ndarray] = {}
     out = {}
     for iid, row in art["items"].items():
@@ -117,53 +116,39 @@ def art_frames(art: dict, base: Path = HERE) -> dict[str, tuple[str, np.ndarray,
                 raise SystemExit(f"item_portrait: {s['file']}: sha256 does not match item_art.yaml")
             renders[row["sheet"]] = np.asarray(Image.open(base / s["file"]).convert("RGB"))
         try:
-            out[iid] = ("soft", P.cut(renders[row["sheet"]], s["boxes"][iid], float(ART_PX), False, dot=False), ART_PX)
+            out[iid] = P.cut(renders[row["sheet"]], s["boxes"][iid])
         except SystemExit as e:
             raise SystemExit(f"{e} ({iid}, sheet {row['sheet']})") from None
     return out
-
-
-def frames() -> dict[str, tuple[str, np.ndarray, int, str]]:
-    """{item id: (mode, RGBA, artPx, src)}: the card-only picture, else a weapon's battle shape."""
-    got = {k: (*v, "art") for k, v in art_frames(load()).items()}
-    rest = {i for i in WP.weapon_ids() if i not in got}
-    got.update({k: (*v, "shape") for k, v in WP.portraits(only=rest).items()} if rest else {})
-    return got
 
 
 def build(out_dir: Path) -> list[str]:
     fs = frames()
     meta, files, log = {}, [], []
     out_dir.mkdir(parents=True, exist_ok=True)
-    for mode in ("px", "soft"):
-        items = [(k, v[1]) for k, v in fs.items() if v[0] == mode]
-        if not items:
-            continue
-        width = max(PAGE_W[mode], max(img.shape[1] for _, img in items) + 2 * P.GUTTER)
-        for page, pos in P.pack_pages(items, width, MAX_PAGE):
-            n = len(files)
-            files.append(page_file(n))
-            Image.fromarray(page).save(out_dir / files[n], optimize=False)
-            for k, (x, y) in pos.items():
-                _, img, art_px, src = fs[k]
-                meta[k] = {"page": n, "mode": mode, "src": src, "x": x, "y": y, "w": int(img.shape[1]),
-                           "h": int(img.shape[0]), "artPx": art_px}
-            log.append(f"{files[n]}: {len(pos)} pictures ({mode}), {page.shape[1]} x {page.shape[0]}")
+    width = max([PAGE_W] + [img.shape[1] + 2 * P.GUTTER for img in fs.values()])
+    for page, pos in P.pack_pages(list(fs.items()), width, MAX_PAGE) if fs else []:
+        n = len(files)
+        files.append(page_file(n))
+        Image.fromarray(page).save(out_dir / files[n], optimize=False)
+        for k, (x, y) in pos.items():
+            meta[k] = {"page": n, "x": x, "y": y, "w": int(fs[k].shape[1]), "h": int(fs[k].shape[0])}
+        log.append(f"{files[n]}: {len(pos)} pictures, {page.shape[1]} x {page.shape[0]}")
     for old in out_dir.glob("item-portraits-*.png"):
         if old.name not in files:
             old.unlink()
-    (out_dir / META).write_text(json.dumps({"version": 2, "pages": files, "frames": dict(sorted(meta.items()))}, indent=1) + "\n")
+    (out_dir / META).write_text(json.dumps({"version": 3, "pages": files, "frames": dict(sorted(meta.items()))}, indent=1) + "\n")
     return log
 
 
-def art_faults(art: dict, ids: list[str], have: dict[str, str]) -> list[str]:
-    """item_art.yaml against items.yaml and the built frames (`have`: {id: src})."""
+def art_faults(art: dict, ids: list[str], have: set[str]) -> list[str]:
+    """item_art.yaml against items.yaml and the built frames (`have`: the ids with a picture)."""
     fails = [f"{i}: an item of items.yaml without a row in item_art.yaml" for i in ids if i not in art["items"]]
     fails += [f"{i}: a row of item_art.yaml that is no item" for i in art["items"] if i not in ids]
     fails += [f"{i}: no brief or no sheet" for i, r in art["items"].items() if not (r.get("brief") or "").strip() or not r.get("sheet")]
-    want = [i for i in art["items"] if have.get(i) != "art"]
+    want = [i for i in art["items"] if i not in have]
     if sorted(want) != sorted(art["pending"]):
-        fails.append(f"pending: lists {len(art['pending'])} ids, but {len(want)} items have no card-only picture "
+        fails.append(f"pending: lists {len(art['pending'])} ids, but {len(want)} items have no picture "
                      f"(differ: {sorted(set(want) ^ set(art['pending']))[:6]})")
     fails += [f"{i}: neither a picture nor in pending" for i in ids if i not in have and i not in art["pending"]]
     return fails
@@ -184,15 +169,15 @@ def check() -> list[str]:
         fails += [f"{f}: larger than {MAX_PAGE} px" for f, a in zip(meta["pages"], pages) if max(a.shape[:2]) > MAX_PAGE]
         for k, f in sorted(meta["frames"].items()):
             fails += P.frame_faults(k, f, pages[f["page"]])
-        fails += art_faults(load(), [i["id"] for i in item_rows()], {k: f["src"] for k, f in meta["frames"].items()})
+        fails += art_faults(load(), [i["id"] for i in item_rows()], set(meta["frames"]))
     return fails
 
 
 def review(out: Path | None = None) -> Path:
-    """The contact sheet: every picture at the shop's display size on the window blue, with its name and source."""
+    """The contact sheet: every picture at the shop's display size on the window blue, with its name."""
     fs = frames()
-    order = [(i["id"], f"{i['name']} ({i['id']}, {fs[i['id']][3]})") for i in item_rows() if i["id"] in fs]
-    return WP.contact({k: v[:3] for k, v in fs.items()}, order, (out or wip_dir("review", "item-art")) / "item_portraits_contact.png")
+    order = [(i["id"], f"{i['name']} ({i['id']})") for i in item_rows() if i["id"] in fs]
+    return P.contact(fs, order, (out or wip_dir("review", "item-art")) / "item_portraits_contact.png")
 
 
 def main(argv: list[str]) -> int:
@@ -201,7 +186,7 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[:1] in (["check"], ["selftest"]):
         from gen import item_portrait_selftest as S
-        f = check() if argv[0] == "check" else WP.selftest() + S.selftest()
+        f = check() if argv[0] == "check" else S.selftest()
         print("\n".join(f) or ("item_portraits: OK" if argv[0] == "check" else "item_portrait selftest: OK"))
         return 1 if f else 0
     if argv[:1] == ["review"]:

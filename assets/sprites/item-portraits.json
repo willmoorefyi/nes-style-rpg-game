@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "pages": [
   "item-portraits-1.png",
   "item-portraits-2.png",
@@ -8,1143 +8,801 @@
  "frames": {
   "adamant": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 779,
    "y": 123,
    "w": 112,
-   "h": 103,
-   "artPx": 4
+   "h": 103
   },
   "aegis_shield": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 365,
    "y": 1537,
    "w": 125,
-   "h": 125,
-   "artPx": 4
+   "h": 125
   },
   "antidote": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 531,
    "y": 1275,
    "w": 99,
-   "h": 128,
-   "artPx": 4
+   "h": 128
   },
   "bane_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 654,
    "y": 1407,
    "w": 330,
-   "h": 126,
-   "artPx": 4
+   "h": 126
   },
   "black_robe": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 2,
    "w": 139,
-   "h": 201,
-   "artPx": 4
+   "h": 201
   },
   "buckler": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 833,
    "y": 348,
    "w": 89,
-   "h": 88,
-   "artPx": 4
+   "h": 88
   },
   "cabin": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 406,
    "y": 1219,
    "w": 190,
-   "h": 155,
-   "artPx": 4
+   "h": 155
   },
   "canoe": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 448,
    "w": 155,
-   "h": 79,
-   "artPx": 4
+   "h": 79
   },
   "cap": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 731,
    "w": 156,
-   "h": 162,
-   "artPx": 4
+   "h": 162
   },
   "cat_claw": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 499,
    "y": 1843,
    "w": 179,
-   "h": 148,
-   "artPx": 4
+   "h": 148
   },
   "chain_mail": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 449,
    "y": 731,
    "w": 162,
-   "h": 161,
-   "artPx": 4
+   "h": 161
   },
   "chime": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 654,
    "y": 1791,
    "w": 82,
-   "h": 121,
-   "artPx": 4
+   "h": 121
   },
   "cloth": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 304,
    "y": 1057,
    "w": 133,
-   "h": 159,
-   "artPx": 4
+   "h": 159
   },
   "copper_bracelet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1843,
    "w": 174,
-   "h": 149,
-   "artPx": 4
+   "h": 149
   },
   "copper_gauntlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 205,
    "w": 118,
-   "h": 183,
-   "artPx": 4
+   "h": 183
   },
   "coral_sword": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 2,
    "w": 417,
-   "h": 119,
-   "artPx": 4
+   "h": 119
   },
   "crown": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 123,
    "w": 129,
-   "h": 118,
-   "artPx": 4
+   "h": 118
   },
   "crystal_eye": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 436,
    "y": 123,
    "w": 117,
-   "h": 114,
-   "artPx": 4
+   "h": 114
   },
   "cube": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 738,
    "y": 1791,
    "w": 108,
-   "h": 120,
-   "artPx": 4
+   "h": 120
   },
   "defender": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 497,
    "y": 563,
    "w": 398,
-   "h": 163,
-   "artPx": 4
+   "h": 163
   },
   "diamond_armlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 390,
    "w": 232,
-   "h": 171,
-   "artPx": 4
+   "h": 171
   },
   "diamond_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 761,
    "y": 1219,
    "w": 161,
-   "h": 154,
-   "artPx": 4
+   "h": 154
   },
   "diamond_helm": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 526,
    "y": 205,
    "w": 157,
-   "h": 174,
-   "artPx": 4
+   "h": 174
   },
   "diamond_shield": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 850,
    "y": 151,
    "w": 110,
-   "h": 143,
-   "artPx": 4
+   "h": 143
   },
   "dragon_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 598,
    "y": 1219,
    "w": 161,
-   "h": 155,
-   "artPx": 4
+   "h": 155
   },
   "dragon_claw": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 178,
    "y": 1843,
    "w": 225,
-   "h": 149,
-   "artPx": 4
+   "h": 149
   },
   "dragon_sword": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 403,
    "y": 1690,
    "w": 489,
-   "h": 150,
-   "artPx": 4
+   "h": 150
   },
   "ether": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 613,
    "y": 731,
    "w": 57,
-   "h": 160,
-   "artPx": 4
+   "h": 160
   },
   "excalibur": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1690,
    "w": 399,
-   "h": 151,
-   "artPx": 4
+   "h": 151
   },
   "fairy_bottle": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 848,
    "y": 1791,
    "w": 47,
-   "h": 120,
-   "artPx": 4
+   "h": 120
   },
   "falchion": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1917,
    "w": 568,
-   "h": 120,
-   "artPx": 4
+   "h": 120
   },
   "flame_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 672,
    "y": 731,
    "w": 161,
-   "h": 160,
-   "artPx": 4
+   "h": 160
   },
   "flame_shield": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 297,
    "w": 122,
-   "h": 143,
-   "artPx": 4
+   "h": 143
   },
   "flame_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 632,
    "y": 1275,
    "w": 367,
-   "h": 128,
-   "artPx": 4
+   "h": 128
   },
   "giant_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 243,
    "y": 297,
    "w": 567,
-   "h": 140,
-   "artPx": 4
+   "h": 140
   },
   "gloves": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 241,
    "y": 205,
    "w": 131,
-   "h": 180,
-   "artPx": 4
+   "h": 180
   },
   "gold_armlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 206,
    "y": 1219,
    "w": 198,
-   "h": 156,
-   "artPx": 4
+   "h": 156
   },
   "great_axe": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 2,
    "w": 418,
-   "h": 147,
-   "artPx": 4
+   "h": 147
   },
   "great_helm": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 685,
    "y": 205,
    "w": 143,
-   "h": 173,
-   "artPx": 4
+   "h": 173
   },
   "hammer": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 335,
    "y": 1791,
    "w": 317,
-   "h": 123,
-   "artPx": 4
+   "h": 123
   },
   "hand_axe": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 133,
    "y": 123,
    "w": 301,
-   "h": 118,
-   "artPx": 4
+   "h": 118
   },
   "heal_helmet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 236,
    "y": 390,
    "w": 231,
-   "h": 168,
-   "artPx": 4
+   "h": 168
   },
   "heal_staff": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 895,
    "w": 745,
-   "h": 160,
-   "artPx": 4
+   "h": 160
   },
   "herb": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 329,
    "y": 865,
    "w": 127,
-   "h": 136,
-   "artPx": 4
+   "h": 136
   },
   "hi_potion": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 762,
    "y": 390,
    "w": 96,
-   "h": 166,
-   "artPx": 4
+   "h": 166
   },
   "house": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 749,
    "y": 895,
    "w": 191,
-   "h": 160,
-   "artPx": 4
+   "h": 160
   },
   "ice_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 684,
    "y": 1535,
    "w": 158,
-   "h": 152,
-   "artPx": 4
+   "h": 152
   },
   "ice_brand": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 458,
    "y": 865,
    "w": 371,
-   "h": 135,
-   "artPx": 4
+   "h": 135
   },
   "ice_shield": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 856,
    "y": 2,
    "w": 116,
-   "h": 144,
-   "artPx": 4
+   "h": 144
   },
   "iron_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 160,
    "y": 731,
    "w": 158,
-   "h": 162,
-   "artPx": 4
+   "h": 162
   },
   "iron_gauntlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 122,
    "y": 205,
    "w": 117,
-   "h": 183,
-   "artPx": 4
+   "h": 183
   },
   "iron_helm": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 339,
    "y": 563,
    "w": 156,
-   "h": 164,
-   "artPx": 4
+   "h": 164
   },
   "iron_nunchaku": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 529,
    "w": 710,
-   "h": 65,
-   "artPx": 4
+   "h": 65
   },
   "iron_shield": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 126,
    "y": 297,
    "w": 115,
-   "h": 142,
-   "artPx": 4
+   "h": 142
   },
   "iron_staff": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 652,
    "w": 734,
-   "h": 49,
-   "artPx": 4
+   "h": 49
   },
   "iron_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1275,
    "w": 408,
-   "h": 130,
-   "artPx": 4
+   "h": 130
   },
   "katana": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 348,
    "w": 709,
-   "h": 98,
-   "artPx": 4
+   "h": 98
   },
   "large_dagger": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 243,
    "w": 324,
-   "h": 103,
-   "artPx": 4
+   "h": 103
   },
   "leather_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 469,
    "y": 390,
    "w": 139,
-   "h": 167,
-   "artPx": 4
+   "h": 167
   },
   "levistone": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 671,
    "y": 123,
    "w": 106,
-   "h": 105,
-   "artPx": 4
+   "h": 105
   },
   "light_axe": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 865,
    "w": 325,
-   "h": 137,
-   "artPx": 4
+   "h": 137
   },
   "long_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 332,
    "y": 1004,
    "w": 426,
-   "h": 133,
-   "artPx": 4
+   "h": 133
   },
   "lute": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 831,
    "y": 865,
    "w": 103,
-   "h": 135,
-   "artPx": 4
+   "h": 135
   },
   "mage_staff": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 151,
    "w": 745,
-   "h": 144,
-   "artPx": 4
+   "h": 144
   },
   "masamune": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 725,
    "w": 540,
-   "h": 138,
-   "artPx": 4
+   "h": 138
   },
   "mystic_key": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 405,
    "y": 1843,
    "w": 92,
-   "h": 149,
-   "artPx": 4
+   "h": 149
   },
   "mythril_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1057,
    "w": 154,
-   "h": 160,
-   "artPx": 4
+   "h": 160
   },
   "mythril_hammer": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 563,
    "w": 335,
-   "h": 166,
-   "artPx": 4
+   "h": 166
   },
   "mythril_helm": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 382,
    "y": 2,
    "w": 147,
-   "h": 192,
-   "artPx": 4
+   "h": 192
   },
   "mythril_knife": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1140,
    "w": 324,
-   "h": 133,
-   "artPx": 4
+   "h": 133
   },
   "mythril_mail": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 157,
    "y": 1379,
    "w": 149,
-   "h": 153,
-   "artPx": 4
+   "h": 153
   },
   "mythril_shield": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 749,
    "y": 151,
    "w": 99,
-   "h": 144,
-   "artPx": 4
+   "h": 144
   },
   "mythril_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1537,
    "w": 361,
-   "h": 126,
-   "artPx": 4
+   "h": 126
   },
   "opal_armlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 439,
    "y": 1057,
    "w": 230,
-   "h": 159,
-   "artPx": 4
+   "h": 159
   },
   "opal_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1379,
    "w": 153,
-   "h": 154,
-   "artPx": 4
+   "h": 154
   },
   "opal_gauntlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 847,
    "y": 2,
    "w": 117,
-   "h": 188,
-   "artPx": 4
+   "h": 188
   },
   "opal_helm": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 531,
    "y": 2,
    "w": 178,
-   "h": 192,
-   "artPx": 4
+   "h": 192
   },
   "ordeal_seal": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 542,
    "y": 1407,
    "w": 110,
-   "h": 127,
-   "artPx": 4
+   "h": 127
   },
   "oxyale": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 572,
    "y": 1917,
    "w": 93,
-   "h": 120,
-   "artPx": 4
+   "h": 120
   },
   "phoenix_down": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 610,
    "y": 390,
    "w": 150,
-   "h": 167,
-   "artPx": 4
+   "h": 167
   },
   "potion": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1407,
    "w": 94,
-   "h": 128,
-   "artPx": 4
+   "h": 128
   },
   "power_gauntlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 711,
    "y": 2,
    "w": 134,
-   "h": 190,
-   "artPx": 4
+   "h": 190
   },
   "power_staff": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 584,
    "w": 736,
-   "h": 139,
-   "artPx": 4
+   "h": 139
   },
   "pro_ring": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 830,
    "y": 205,
    "w": 158,
-   "h": 173,
-   "artPx": 4
+   "h": 173
   },
   "procape": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 412,
    "y": 1275,
    "w": 117,
-   "h": 130,
-   "artPx": 4
+   "h": 130
   },
   "rapier": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1665,
    "w": 413,
-   "h": 124,
-   "artPx": 4
+   "h": 124
   },
   "ribbon": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 671,
    "y": 1057,
    "w": 174,
-   "h": 159,
-   "artPx": 4
+   "h": 159
   },
   "robe": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 374,
    "y": 205,
    "w": 150,
-   "h": 175,
-   "artPx": 4
+   "h": 175
   },
   "rod": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 703,
    "w": 153,
-   "h": 37,
-   "artPx": 4
+   "h": 37
   },
   "ruby": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 713,
    "y": 348,
    "w": 118,
-   "h": 96,
-   "artPx": 4
+   "h": 96
   },
   "rune_knife": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 442,
    "w": 377,
-   "h": 140,
-   "artPx": 4
+   "h": 140
   },
   "rune_sword": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 421,
    "y": 2,
    "w": 471,
-   "h": 119,
-   "artPx": 4
+   "h": 119
   },
   "sabre": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 381,
    "y": 442,
    "w": 434,
-   "h": 140,
-   "artPx": 4
+   "h": 140
   },
   "scimitar": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 417,
    "y": 1665,
    "w": 373,
-   "h": 124,
-   "artPx": 4
+   "h": 124
   },
   "short_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 98,
    "y": 1407,
    "w": 442,
-   "h": 128,
-   "artPx": 4
+   "h": 128
   },
   "silver_armlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1219,
    "w": 202,
-   "h": 158,
-   "artPx": 4
+   "h": 158
   },
   "silver_axe": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 308,
    "y": 1379,
    "w": 401,
-   "h": 153,
-   "artPx": 4
+   "h": 153
   },
   "silver_gauntlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 143,
    "y": 2,
    "w": 117,
-   "h": 193,
-   "artPx": 4
+   "h": 193
   },
   "slab": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 667,
    "y": 1917,
    "w": 110,
-   "h": 120,
-   "artPx": 4
+   "h": 120
   },
   "small_knife": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 738,
    "y": 652,
    "w": 273,
-   "h": 41,
-   "artPx": 4
+   "h": 41
   },
   "soft": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 555,
    "y": 123,
    "w": 114,
-   "h": 114,
-   "artPx": 4
+   "h": 114
   },
   "staff": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 596,
    "w": 713,
-   "h": 54,
-   "artPx": 4
+   "h": 54
   },
   "sun_blade": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 422,
    "y": 2,
    "w": 432,
-   "h": 146,
-   "artPx": 4
+   "h": 146
   },
   "tent": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 544,
    "y": 725,
    "w": 195,
-   "h": 138,
-   "artPx": 4
+   "h": 138
   },
   "thor_hammer": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1004,
    "w": 328,
-   "h": 134,
-   "artPx": 4
+   "h": 134
   },
   "tnt": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 817,
    "y": 442,
    "w": 104,
-   "h": 140,
-   "artPx": 4
+   "h": 140
   },
   "vorpal_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 328,
    "y": 1140,
    "w": 664,
-   "h": 132,
-   "artPx": 4
+   "h": 132
   },
   "were_sword": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1791,
    "w": 331,
-   "h": 124,
-   "artPx": 4
+   "h": 124
   },
   "white_robe": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 320,
    "y": 731,
    "w": 127,
-   "h": 162,
-   "artPx": 4
+   "h": 162
   },
   "wizard_staff": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 2,
    "y": 1535,
    "w": 680,
-   "h": 153,
-   "artPx": 4
+   "h": 153
   },
   "wooden_armor": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 158,
    "y": 1057,
    "w": 144,
-   "h": 160,
-   "artPx": 4
+   "h": 160
   },
   "wooden_nunchaku": {
    "page": 2,
-   "mode": "soft",
-   "src": "art",
    "x": 159,
    "y": 448,
    "w": 709,
-   "h": 68,
-   "artPx": 4
+   "h": 68
   },
   "wooden_shield": {
    "page": 1,
-   "mode": "soft",
-   "src": "art",
    "x": 492,
    "y": 1537,
    "w": 125,
-   "h": 125,
-   "artPx": 4
+   "h": 125
   },
   "zeus_gauntlet": {
    "page": 0,
-   "mode": "soft",
-   "src": "art",
    "x": 262,
    "y": 2,
    "w": 118,
-   "h": 193,
-   "artPx": 4
+   "h": 193
   }
  }
 }
