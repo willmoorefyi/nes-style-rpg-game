@@ -42,9 +42,10 @@ describe('pass HW: the committed @hw sheets', () => {
     for (const c of classes) if (c.copyOf !== undefined) expect(classic, `${c.id} copyOf`).toContain(c.copyOf);
     // THE one count of the HW tests (D-HW48): the classic 12 today. It grows with each new class's `@hw` sheet
     // (docs/HERO_NEW_CLASS_ART_PLAN.md: the pilot pairs first); every other HW test takes its classes from `hwClasses`.
-    // Pass RA: 13 with the legionnaire, the first class imported in the new-class form (move keys, no profile keys).
+    // Pass RA: 14 with the legionnaire and the centurion, the first pair imported in the new-class form (move keys,
+    // no profile keys).
     expect(classic).toHaveLength(12);
-    expect(HW).toHaveLength(13);
+    expect(HW).toHaveLength(14);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;
