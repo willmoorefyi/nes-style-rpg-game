@@ -83,7 +83,8 @@ export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, 
     for (const [id, m] of Object.entries(moves)) {
       need(MOVE_ID.test(id), `${at}.moves.${id}: a move id is lower-case letters, digits and underscores, starting with a letter (it names mv_<id>_k1)`);
       validateMove(m, `${at}.moves.${id}`, sprites, need);
-      for (const f of (m as { families: string[] }).families) {
+      const fams = (m as { families: string[] | 'any' }).families;
+      for (const f of fams === 'any' ? WEAPON_FAMILIES : fams) {
         need(!owner.has(f), `${at}.moves.${id}.families: ${f} is already played by the move ${owner.get(f)}`);
         owner.set(f, id);
       }
@@ -103,7 +104,7 @@ function validateMove(m: unknown, at: string, sprites: readonly string[], need: 
   need(isObj(m), `${at}: expected an object`);
   const mm = m as Record<string, unknown>;
   onlyKeys(mm, ['families', 'path', 'sequence', 'effects', 'place', 'projectile'], at, need);
-  need(families(mm.families), `${at}.families: expected a list of families, none twice`);
+  need(mm.families === 'any' || families(mm.families), `${at}.families: expected a list of families, none twice, or any (every family)`);
   need(oneOf(MOVE_PATHS, mm.path), `${at}.path: expected one of ${MOVE_PATHS.join(', ')}`);
   need(oneOf(MOVE_PLACES, mm.place), `${at}.place: expected one of ${MOVE_PLACES.join(', ')}`);
   need(Array.isArray(mm.sequence) && mm.sequence.length > 0, `${at}.sequence: expected a list of steps`);

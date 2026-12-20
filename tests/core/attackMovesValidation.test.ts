@@ -8,7 +8,7 @@ import { parse } from 'yaml';
 import { validateWeaponMotion } from '../../src/core/schemaValidationWeaponMotion.js';
 import { validatePreviewWeapons } from '../../src/core/schemaValidationPreviewWeapons.js';
 import { HOLD_GROUPS, WEAPON_FAMILIES } from '../../src/types/weapons.js';
-import { holdGroupOf } from '../../src/data/attackMoves.js';
+import { holdGroupOf, resolveMove } from '../../src/data/attackMoves.js';
 import type { ItemData } from '../../src/types/index.js';
 import { MOTION, RAW_MOTION, ITEMS, CLASSES } from '../helpers/raIsolation.js';
 import { FIXTURE_MOVES, rawWithMoves } from '../helpers/raFixtures.js';
@@ -69,7 +69,19 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
 describe('pass RA E2: the attack moves validator', () => {
   it('the live data: the legionnaire pair has its rows and no override; the fencer pair keeps its override until its moves land', () => {
     const live = MOTION.attackMoves!;
-    expect(Object.keys(live).sort()).toEqual(['centurion', 'hunter', 'legionnaire', 'ranger']);
+    expect(Object.keys(live).sort()).toEqual(['barbarian', 'centurion', 'hunter', 'legionnaire', 'ranger']);
+    // RA3, the barbarian: one move for every family (`families: any`), a weapon in each hand, on a lunge
+    expect([live.barbarian.fallback, live.barbarian.fallbackGroup, live.barbarian.rest, Object.keys(live.barbarian.moves)]).toEqual(['cross', 'sword', 'shown', ['cross']]);
+    expect(live.barbarian.moves.cross).toMatchObject({ families: 'any', path: 'lunge', place: 'dual', effects: [{ step: 2, effect: 'slash' }] });
+    expect(live.barbarian.moves.cross.sequence).toEqual([{ key: 1, frames: 8 }, { key: 2, frames: 6 }, { key: 3, frames: 10 }]);
+    for (const f of WEAPON_FAMILIES) expect(resolveMove(MOTION, 'barbarian', f), f).toMatchObject({ id: 'cross', fallback: false });
+    expect(resolveMove(MOTION, 'barbarian', null)).toMatchObject({ id: 'cross', fallback: false, overlay: false });
+    // `any` owns every family: a second move may list none, and anything else than a list or `any` is refused
+    type RawMoves = Record<string, { moves: Record<string, Record<string, unknown>> }>;
+    const liveMoved = (change: (m: RawMoves) => void): unknown => { const raw = clone(RAW_MOTION) as { attackMoves: RawMoves }; change(raw.attackMoves); return raw; };
+    expect(() => validateWeaponMotion(liveMoved((m) => { m.barbarian.moves.chop = { ...m.barbarian.moves.cross, families: ['axe'] }; })))
+      .toThrow(/attackMoves\.barbarian\.moves\.chop\.families: axe is already played by the move cross/);
+    expect(() => validateWeaponMotion(liveMoved((m) => { m.barbarian.moves.cross.families = 'all'; }))).toThrow(/moves\.cross\.families: expected a list of families, none twice, or any/);
     // RA2, the hunter pair: a shot in place whose arrow resolves the action on arrival, a cut on the fallback, and
     // the ranger's thrown spear (the weapon's own sprite flies; key 3 hides the overlay)
     expect([live.hunter.fallback, live.hunter.fallbackGroup, Object.keys(live.hunter.moves)]).toEqual(['cut', 'knife', ['shoot', 'cut']]);

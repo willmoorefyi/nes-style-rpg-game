@@ -30,11 +30,14 @@ type Moves = Pick<WeaponMotionData, 'attackMoves'>;
 const own = <T>(o: Record<string, T> | undefined, k: string): T | undefined =>
   (o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
 
+/** The families a move plays for (`any`: every family). */
+export const moveFamilies = (m: Pick<AttackMove, 'families'>): readonly WeaponFamily[] => (m.families === 'any' ? WEAPON_FAMILIES : m.families);
+
 /** The move class `classId` plays with a weapon of `family` (null: bare hands); null when the class has no row. */
 export function resolveMove(motion: Moves | null, classId: string, family: WeaponFamily | null): ResolvedMove | null {
   const row = own(motion?.attackMoves, classId);
   if (!row) return null;
-  const listed = Object.entries(row.moves).find(([, m]) => m.families.includes(family ?? 'claw'));
+  const listed = Object.entries(row.moves).find(([, m]) => moveFamilies(m).includes(family ?? 'claw'));
   const base = { group: row.fallbackGroup, rest: row.rest, overlay: family !== null };
   if (listed) {
     const [id, move] = listed;

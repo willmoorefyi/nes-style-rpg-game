@@ -9,7 +9,7 @@ import {
   KEYS_FROM, PROFILE_KEYS, type ChainStep, type DrawnProfile, type MotionProfile, type WeaponFamily, type WeaponMotionData,
 } from '../types/weapons.js';
 import type { MovePath, MovePlace } from '../types/attackMoves.js';
-import { classFamiliesOf, sheetMoves } from './attackMoves.js';
+import { classFamiliesOf, moveFamilies, sheetMoves } from './attackMoves.js';
 
 export interface ClassProfiles {
   /** Weapon families the class can equip (Classic `usableBy`, through `copyOf`). */
@@ -91,7 +91,7 @@ export function classProfiles(items: readonly ItemData[], classes: readonly Char
     if (fams) out[c.id].classFamilies = fams;
     if (row) {
       const have = sheetMoves(poses ?? []);
-      out[c.id].moves = Object.entries(row.moves).map(([id, m]) => ({ id, families: m.families, path: m.path, place: m.place,
+      out[c.id].moves = Object.entries(row.moves).map(([id, m]) => ({ id, families: [...moveFamilies(m)], path: m.path, place: m.place,
         keys: [1, 2, 3].map((k) => `mv_${id}_k${k}`), frames: m.sequence.map((s) => s.frames), fallback: id === row.fallback,
         drawn: have.has(id) }));
     }

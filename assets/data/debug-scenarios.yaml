@@ -6059,6 +6059,16 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
+# A normal battle, as ra_legionnaire_fight: BARB crosses a long sword and a hand axe (the off hand's, `offhand`),
+# BARB2 holds a hand axe alone (an empty off fist: one weapon drawn, one hit effect).
+- id: ra_barbarian_fight
+  name: "RA3 - two barbarians (long sword and off-hand axe; an axe alone) against two goblins, a normal battle"
+  party:
+    - { class: barbarian, name: BARB, level: 20, equipment: [long_sword, leather_armor], spells: [], offhand: hand_axe }
+    - { class: barbarian, name: BARB2, level: 20, equipment: [hand_axe, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: ra_gravity
   name: "RA3 - gravity adept and void walker, their attack moves looping (the preview orb, mace and chakram)"
   party:

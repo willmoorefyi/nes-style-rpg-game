@@ -361,6 +361,27 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    barbarian:
+      # Pass RA (docs/REMIX_ATTACK_PLAN.md RA3): a new class's sheet with two rods a figure. The first rod's hold is
+      # the weapon hand's, as the legionnaire's; the second rod is the frame's `off` grip in the atlas, on the layer
+      # the importer read from the drawing (no `offHand` here: the off hand has no fist patch, so its weapon is over
+      # the body only where the rod was drawn over it).
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_cross: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
     thief:
       # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
       # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
@@ -611,6 +632,7 @@ weaponHands:
     legionnaire: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     centurion: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     ranger: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    barbarian: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
 # D-HW48: a class without a `preview` shows its `copyOf` class's (classes.yaml); an `override` is never inherited.
@@ -674,8 +696,8 @@ classFamilies:
 # moves of a class; a class with a row here and a `classes.<id>.override`; a fallback move that is in place, has a
 # projectile or uses an overlay state. A sheet that does not carry a move's keys plays the family's profile above,
 # down to the core attack key, on the move's path and timing.
-# RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; every other variant class
-# waits for its sheet.
+# RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; RA3: the barbarian; every
+# other variant class waits for its sheet. A move's `families` may be the literal `any` (every family).
 # RA2 (plan 5.2, E4 to E6), for a class with a row only:
 # - `projectile: {sprite, fromStep, returns?, tether?}`: `sprite` is a name of `projectiles.sprites` below (arrow,
 #   shot) or `weapon` (the equipped weapon's own sprite, turned to point along its travel). It leaves as step
@@ -770,6 +792,20 @@ attackMoves:
         projectile: {sprite: weapon, fromStep: 3}
         effects: [{step: arrival, effect: stab}]
         place: held
+  # RA3, the barbarian (the berserker waits for its sheet). One move for every family (`families: any`): both arms
+  # wide (key 1), the two weapons crossing in front (key 2, the hit, drawn once a hand that holds an item), the
+  # follow-through low (key 3). The off hand's weapon sits at the frame's `off` grip (`place: dual`).
+  barbarian:
+    fallback: cross
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      cross:
+        families: any
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        effects: [{step: 2, effect: slash}]
+        place: dual
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).
 # `float` (the gravity line) and `mount` (the automaton line): the weapon at the frame's recorded grip point and angle,

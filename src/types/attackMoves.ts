@@ -65,7 +65,8 @@ export function hexColour(c: string): number {
 }
 
 export interface AttackMove {
-  families: WeaponFamily[];
+  /** The families the move plays for; the literal `any` is every family (the barbarian line holds anything). */
+  families: WeaponFamily[] | 'any';
   path: MovePath;
   sequence: MoveStep[];
   effects: MoveEffect[];
