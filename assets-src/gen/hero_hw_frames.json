@@ -2602,7 +2602,7 @@
    "id": "ra1-centurion"
   },
   "hunter": {
-   "doc": "docs/REMIX_ATTACK_PLAN.md 6 (RA2, E14): imported in the new-class form (sheets A, W, C, D; groups bow, knife, longgun; moves shoot, cut; the long gun's rows are grips on the bow's body)",
+   "doc": "pass RA, first feedback round: the hunter's KNEEL from a one-figure fix render (sheet A fix kneel: the rod low and trailing behind; kneel and its derived kneel_in1, kneel_in2, kneel_b change, every other frame as at RA2)",
    "entry": "a586b91c8a38793f85be7f30078223e8cd454c96",
    "frames": {
     "atk_follow": "bf05cafb.711da1fc.66df1428",
@@ -2621,10 +2621,10 @@
     "hurt": "303849cf.711da1fc.-",
     "idle_b": "2ae3f711.711da1fc.44c7d191",
     "item": "26f8c0af.711da1fc.720946bd",
-    "kneel": "3afb31a2.711da1fc.f4c164d7",
-    "kneel_b": "ce7a997b.711da1fc.a96b6a45",
-    "kneel_in1": "e062cb25.711da1fc.e59730ec",
-    "kneel_in2": "562b2a7f.711da1fc.89a09acd",
+    "kneel": "c188ed9e.3877f163.084dc219",
+    "kneel_b": "41838550.3877f163.084dc219",
+    "kneel_in1": "07d32fd6.711da1fc.5efe2c14",
+    "kneel_in2": "d9acc01e.01c99f9c.a586ee93",
     "mv_cut_b1": "71c4ae3e.711da1fc.bf3e9da7",
     "mv_cut_b2": "dff33eba.711da1fc.0b54c1aa",
     "mv_cut_b3": "9d706b47.84731b0d.35be650c",
@@ -2647,8 +2647,8 @@
     "walk_c": "0a3b12d4.711da1fc.2a2da39d",
     "walk_d": "87c616b6.711da1fc.1b6ea463"
    },
-   "hold": "4962acc0f08c4c6f4ba4b0dcb026cfe0f0494b31",
-   "id": "ra2-hunter"
+   "hold": "0e29fb143d1d5e446cd031020777c89ae9a1e5ba",
+   "id": "ra-f-hunter-kneel"
   },
   "knight": {
    "doc": "D-HW44 item 4: the staff is in front of the body on ready_gauge (pole group), the fist over",
@@ -2948,7 +2948,7 @@
    "id": "hw44-bare3-ninja"
   },
   "ranger": {
-   "doc": "docs/REMIX_ATTACK_PLAN.md 6 (RA2, E14): imported in the new-class form (sheets A, W, C, D; groups bow, knife, sword, pole, longgun; moves kneel_shot, cut, throw; throw key 3 has no grip; the long gun's rows are grips on the bow's body)",
+   "doc": "pass RA, first feedback round: the ranger's KNEEL from a one-figure fix render (sheet A fix kneel: the rod low and trailing behind; kneel and its derived kneel_in1, kneel_in2, kneel_b change, every other frame as at RA2)",
    "entry": "f7ff804860cb49daf0efe50c280ecace546a46e4",
    "frames": {
     "atk_follow": "7bb76060.711da1fc.f618d2a3",
@@ -2967,10 +2967,10 @@
     "hurt": "3a56fdfd.711da1fc.-",
     "idle_b": "45b0ca31.711da1fc.4ed804de",
     "item": "c2c127fe.f30e4c5d.84e9a57a",
-    "kneel": "9cf6a6ff.711da1fc.9efcc80c",
-    "kneel_b": "1c182de6.711da1fc.45d6cd39",
-    "kneel_in1": "05bdafa8.711da1fc.4f6099e7",
-    "kneel_in2": "813026af.711da1fc.0ef2721c",
+    "kneel": "f4985e99.31be72c7.1cfbaea9",
+    "kneel_b": "7e101bfe.31be72c7.1cfbaea9",
+    "kneel_in1": "547acc6b.711da1fc.d1049b19",
+    "kneel_in2": "75295bdf.ae80feec.768e66a3",
     "mv_cut_b1": "6721a7fe.711da1fc.f1da1219",
     "mv_cut_b2": "4cb47997.711da1fc.abca487c",
     "mv_cut_b3": "4ad268fe.afcc5452.fa6fc2a7",
@@ -2999,8 +2999,8 @@
     "walk_c": "7ef9384f.711da1fc.8d417e46",
     "walk_d": "4dbad652.711da1fc.1c87e755"
    },
-   "hold": "2c33a2e1d6b646bacf70acdeb55f9350c976fa5e",
-   "id": "ra2-ranger"
+   "hold": "05b3628e9681b8043b91554bb86d441286831a86",
+   "id": "ra-f-ranger-kneel"
   },
   "red_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",

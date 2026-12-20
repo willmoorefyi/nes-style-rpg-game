@@ -96,6 +96,19 @@ export function sixKeyBarbarian(): HeroSheetFrames {
   return realSheet('barbarian@hw', { ...ATLAS, sheets: { ...ATLAS.sheets, 'barbarian@hw': entry } });
 }
 
+/** The live barbarian without its off over band (the atlas before the importer's half of RA-F): no `offOverRow`,
+ *  no `off.over` on any grip. */
+export function bandlessBarbarian(): HeroSheetFrames {
+  const { offOverRow: _row, ...live } = ATLAS.sheets['barbarian@hw'] as HwSheetEntry;
+  const grips = Object.fromEntries(Object.entries(live.grips ?? {}).map(([name, g]) => {
+    if (!g.off) return [name, g];
+    const { over: _over, ...off } = g.off;
+    return [name, { ...g, off }];
+  }));
+  const entry: HwSheetEntry = { ...live, grips };
+  return realSheet('barbarian@hw', { ...ATLAS, sheets: { ...ATLAS.sheets, 'barbarian@hw': entry } });
+}
+
 const rowOf = (s: FightState): string => [s.phase, s.frame, `${Math.round(s.dx)},${Math.round(s.dy)}`, s.main ?? '-', s.off ?? '-', s.hits.join('+'), s.numbers.join('+')].join('|');
 
 /** A Fight's rows, equal neighbours joined as `<n>x <row>`. */

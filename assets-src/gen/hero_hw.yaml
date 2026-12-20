@@ -1249,6 +1249,24 @@ hunter:
       sha256: 95387986a0489530c5132ca05ab77d59b000e8c514ecd32c0161d035e581396e
     copies: [knife, longgun]
     file: user_art/hunter/hw/hw-hunter-a1.png
+    fixes:
+    - bare: {file: user_art/hunter/hw/hw-hunter-a1-fix_kneel-bare.png, sha256: 6655483ac26860790c0ff469601f5ba2c6cc207a8f5a2fe017a0c924cdd7e89b}
+      file: user_art/hunter/hw/hw-hunter-a1-fix_kneel.png
+      key_copies:
+        KNEEL: [longgun, knife]
+      keys: [KNEEL]
+      layout:
+        boxes:
+          KNEEL: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {KNEEL: front}
+        keys: [KNEEL]
+        model_heights: {KNEEL: 55}
+        scale: 4.0
+      rods:
+        knife: {file: user_art/hunter/hw/hw-hunter-a1-fix_kneel-rod_knife.png, sha256: d851f46505b150aa58614172d9ca3b04a4557eb2d39dfb0e6787dec657659aad}
+        longgun: {file: user_art/hunter/hw/hw-hunter-a1-fix_kneel-rod_longgun.png, sha256: a36a48145e25d426d4104ee8b9f1307333281b316cbc32d13d92e033ffb619b5}
+      sha256: c491671df857c71d573316ef048ad0ca2501f4da8b1f80d20065a2864e8563a6
     job: a1
     key_copies:
       CAST: [longgun, knife]
@@ -3506,6 +3524,26 @@ ranger:
       sha256: e4fe7da820b1d5ce07312be84aa77533aaff97289cdaa5d729d3e2bac935b161
     copies: [knife, longgun, pole, sword]
     file: user_art/ranger/hw/hw-ranger-a1.png
+    fixes:
+    - bare: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-bare.png, sha256: a2bfad641393670733f9d126dbc6e6c5ec6d3f8762b8bae545b36c54cfc5d901}
+      file: user_art/ranger/hw/hw-ranger-a1-fix_kneel.png
+      key_copies:
+        KNEEL: [longgun, knife, sword, pole]
+      keys: [KNEEL]
+      layout:
+        boxes:
+          KNEEL: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {KNEEL: front}
+        keys: [KNEEL]
+        model_heights: {KNEEL: 55}
+        scale: 4.0
+      rods:
+        knife: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-rod_knife.png, sha256: 03d9f054145ad5bb52e444a25a4847bf41262494d113ccbf1ccda8c2bcb50a49}
+        longgun: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-rod_longgun.png, sha256: 8d97f79d3c702aa4f74636ff523abc7943222f5ad98f52e86a22414d1bc9bc13}
+        pole: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-rod_pole.png, sha256: 41063bd11c097a6f9a3aeac1e67285f6eea9b31c46261ae557f7196fe6c95625}
+        sword: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-rod_sword.png, sha256: 8c729d5577e940bc2e6c430f47bf3bdd8424f4aa650cfb9ef86063319fb6a6ca}
+      sha256: 2f6a277d7db65b7a0446678bdd917ae5e4d564e2cf14fe53e00e19ba3a8cde65
     job: a1
     key_copies:
       CAST: [longgun, knife, sword, pole]

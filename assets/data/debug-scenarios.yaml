@@ -6048,6 +6048,18 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Pass RA, first feedback round (the KNEEL fix renders): the hunter and the ranger kneel from battle start with the
+# preview bow shown (poison kneels a hero; it rises to act and kneels again), HUNT2 asleep with the preview crossbow.
+# Capture: ?mute=1&scenario=ra_hunter_kneel (&kneel=loop toggles every actor through in / hold / out).
+- id: ra_hunter_kneel
+  name: "RA-F - hunter and ranger kneeling (poisoned) with the preview bow, a sleeping hunter with the preview crossbow"
+  party:
+    - { class: hunter, name: HUNT, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_bow, status: [poison] }
+    - { class: ranger, name: RNGR, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_bow, status: [poison] }
+    - { class: hunter, name: HUNT2, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow, status: [sleep] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2, E6 to E8): the dual, float and chain lines. `offhand` (debug only, no
 # equipment slot yet) is the item a `dual` class shows in its second hand once its moves land.
 - id: ra_barbarian

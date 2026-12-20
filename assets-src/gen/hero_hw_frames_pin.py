@@ -65,8 +65,8 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             # pass RA (docs/REMIX_ATTACK_PLAN.md 6): the classes imported in the new-class form
                             "legionnaire": "6866e70cc65fefe08010dd70f1140d013cd069f6b041c389e807eecbe51023ab",
                             "centurion": "231eb16b37ad10bd410c7e998c10e54eb026b15724232281a0b8e4cebd21fe93",
-                            "hunter": "2c14c300700b3577209c9ca13779685177d18b48f1006c2b2da00ed38141a058",
-                            "ranger": "15d4a3463bc79980b5014fea04cd879e9555428298606b25891134cc42a7bc0f",
+                            "hunter": "56b1fe2e5ccad6ce1b59a43e43e2b15b4b34224b66f779836db506f77b5b4f25",
+                            "ranger": "6a5b4cf57cf0e1b28cf8fc1189cab71d60c92057759cf0edf931d542918f8855",
                             "barbarian": "5fdf0916f0a0ef25a2479b9cfc6cce0a47e12d04e39f5c8696cffa6a9183491d"}
 
 

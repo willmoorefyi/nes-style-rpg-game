@@ -531,62 +531,6 @@
     ]
    ]
   },
-  "kneel": {
-   "at": [
-    5.7,
-    41.73
-   ],
-   "angle": 89.98,
-   "hand": "n",
-   "z": "back",
-   "residual": 0.278,
-   "rod": true,
-   "rod_length": 40.7,
-   "frac": 0.561,
-   "types": {
-    "knife": {
-     "angle": 93.48,
-     "rod_length": 6.5,
-     "frac": null,
-     "rel": 3.5,
-     "z": "back"
-    },
-    "pole": {
-     "angle": 90.01,
-     "rod_length": 68.8,
-     "frac": 0.46,
-     "rel": 0.03,
-     "z": "back"
-    },
-    "sword": {
-     "angle": 89.98,
-     "rod_length": 3.4,
-     "frac": null,
-     "rel": 0.0,
-     "z": "back"
-    },
-    "longgun": {
-     "angle": 359.97,
-     "rod_length": 54.3,
-     "frac": 0.523,
-     "rel": -90.01,
-     "z": "front"
-    }
-   },
-   "fit": {
-    "ok": true,
-    "forearm": 150.15,
-    "prox": [
-     4.0,
-     43.1
-    ],
-    "offset": 0.0,
-    "align": "rod",
-    "n": 42,
-    "slide": -1.5
-   },
-   "fist": []
-  },
   "ready_gauge": {
    "at": [
     11.62,
@@ -1038,6 +982,207 @@
     [
      13,
      39
+    ]
+   ]
+  },
+  "kneel": {
+   "at": [
+    40.43,
+    66.32
+   ],
+   "angle": 182.32,
+   "hand": "n",
+   "z": "front",
+   "residual": 0.496,
+   "rod": true,
+   "rod_length": 43.3,
+   "frac": 0.449,
+   "types": {
+    "knife": {
+     "angle": 182.58,
+     "rod_length": 22.4,
+     "frac": 0.389,
+     "rel": 0.26,
+     "z": "front"
+    },
+    "pole": {
+     "angle": 182.39,
+     "rod_length": 59.4,
+     "frac": 0.351,
+     "rel": 0.07,
+     "z": "front"
+    },
+    "sword": {
+     "angle": 182.26,
+     "rod_length": 32.7,
+     "frac": 0.269,
+     "rel": -0.06,
+     "z": "front"
+    },
+    "longgun": {
+     "angle": 183.0,
+     "rod_length": 61.3,
+     "frac": null,
+     "rel": 0.68,
+     "z": "front"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     39.06,
+     65.81
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 28,
+    "slide": 0.0
+   },
+   "fist": [
+    [
+     38,
+     64
+    ],
+    [
+     38,
+     65
+    ],
+    [
+     38,
+     66
+    ],
+    [
+     38,
+     67
+    ],
+    [
+     38,
+     68
+    ],
+    [
+     38,
+     69
+    ],
+    [
+     39,
+     64
+    ],
+    [
+     39,
+     65
+    ],
+    [
+     39,
+     66
+    ],
+    [
+     39,
+     67
+    ],
+    [
+     39,
+     68
+    ],
+    [
+     39,
+     69
+    ],
+    [
+     40,
+     64
+    ],
+    [
+     40,
+     65
+    ],
+    [
+     40,
+     66
+    ],
+    [
+     40,
+     67
+    ],
+    [
+     40,
+     68
+    ],
+    [
+     40,
+     69
+    ],
+    [
+     41,
+     64
+    ],
+    [
+     41,
+     65
+    ],
+    [
+     41,
+     66
+    ],
+    [
+     41,
+     67
+    ],
+    [
+     41,
+     68
+    ],
+    [
+     41,
+     69
+    ],
+    [
+     42,
+     64
+    ],
+    [
+     42,
+     65
+    ],
+    [
+     42,
+     66
+    ],
+    [
+     42,
+     67
+    ],
+    [
+     42,
+     68
+    ],
+    [
+     42,
+     69
+    ],
+    [
+     43,
+     64
+    ],
+    [
+     43,
+     65
+    ],
+    [
+     43,
+     66
+    ],
+    [
+     43,
+     67
+    ],
+    [
+     43,
+     68
+    ],
+    [
+     43,
+     69
     ]
    ]
   },
@@ -2346,6 +2491,14 @@
    },
    "specks": 6
   },
+  "a1+fix01": {
+   "k": 7.0,
+   "why": "the sheet's own size: its keys are x1.762 sheet A's against the model",
+   "pieces": {
+    "KNEEL": 1
+   },
+   "specks": 0
+  },
   "c": {
    "k": 3.6866,
    "why": "the sheet's own size: its keys are x1.137 sheet A's against the model",
@@ -2392,10 +2545,10 @@
   "hurt": 72,
   "down": 34,
   "victory": 73,
-  "kneel": 56,
   "ready_gauge": 67,
   "victory_b": 72,
   "defend": 63,
+  "kneel": 55,
   "mv_kneel_shot_k1": 64,
   "mv_kneel_shot_k2": 63,
   "mv_kneel_shot_k3": 63,
@@ -2489,22 +2642,6 @@
     5.7
    ]
   },
-  "kneel": {
-   "shift": [
-    0,
-    0
-   ],
-   "height": [
-    55,
-    56
-   ],
-   "drift": 0.0,
-   "gap": 0.38,
-   "at": [
-    4.7,
-    20.23
-   ]
-  },
   "ready_gauge": {
    "shift": [
     0,
@@ -2551,6 +2688,22 @@
    "at": [
     4.47,
     25.45
+   ]
+  },
+  "kneel": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    55,
+    55
+   ],
+   "drift": 0.0,
+   "gap": 0.54,
+   "at": [
+    34.43,
+    45.32
    ]
   },
   "mv_kneel_shot_k1": {

@@ -24,7 +24,7 @@ import { blankPage, WEAPON_META } from '../../../helpers/hwFixtures.js';
 import { fightHarness } from '../../../helpers/fightHarness.js';
 import { CLASSES, MOTION, RAW_MOTION, sheetPoses } from '../../../helpers/raIsolation.js';
 import { SIX_KEY_CROSS, motionWithMoves, rawWithMoves } from '../../../helpers/raFixtures.js';
-import { liveFight, realSheet, sixKeyBarbarian, weaponOfFamily, type FightState } from '../../../helpers/raLiveFights.js';
+import { bandlessBarbarian, liveFight, realSheet, sixKeyBarbarian, weaponOfFamily, type FightState } from '../../../helpers/raLiveFights.js';
 
 const LIVE = RAW_MOTION.attackMoves as Record<string, unknown>;
 const SIX = motionWithMoves({ ...LIVE, barbarian: SIX_KEY_CROSS });
@@ -205,7 +205,10 @@ describe('pass RA-F, A2: the off hand\'s fist patch', () => {
   it('the loader: a cell of the off over band for each frame whose off grip says `over`, at the frame\'s column', () => {
     const hero = sixKeyBarbarian();
     const live = realSheet('barbarian@hw');
-    expect(live.offOvers.every((t) => t === null)).toBe(true);                                 // the live sheet has no band yet
+    // the live sheet carries the band since the importer's half of RA-F: a cell on each front off grip, on no other frame
+    expect(live.poses.filter((_, i) => live.offOvers[i])).toEqual(live.poses.filter((p) => live.grips[p]?.off?.z === 'front'));
+    expect(live.offOvers.some((t) => t !== null)).toBe(true);
+    expect(bandlessBarbarian().offOvers.every((t) => t === null)).toBe(true);                  // a sheet without the band
     const front = hero.poses.filter((p) => hero.grips[p]?.off?.z === 'front');
     expect(front).toEqual(expect.arrayContaining([K(1), K(2), 'mv_cross_b2', K(3), 'mv_cross_b3', K(4)]));
     expect(hero.poses.filter((_, i) => hero.offOvers[i])).toEqual(front);
@@ -224,7 +227,7 @@ describe('pass RA-F, A2: the off hand\'s fist patch', () => {
     expect(placedGrip(h, K(2), undefined, 'off').over).toBe(hero.offOvers[hero.poses.indexOf(K(2))]);
     expect(hero.grips.ready.off?.z).toBe('back');
     expect(placedGrip(h, 'ready', undefined, 'off').over).toBeUndefined();
-    expect(placedGrip({ ...h, hero: realSheet('barbarian@hw') }, K(2), undefined, 'off').over).toBeUndefined();
+    expect(placedGrip({ ...h, hero: bandlessBarbarian() }, K(2), undefined, 'off').over).toBeUndefined();
     expect(placedGrip(h, K(2), undefined, 'off').patch).toBe(false);
   });
 
