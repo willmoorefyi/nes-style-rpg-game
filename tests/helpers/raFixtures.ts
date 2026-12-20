@@ -1,7 +1,8 @@
 /**
- * Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1, 6): fixture attack moves. The live weapon-motion.yaml has no `attackMoves`
- * row until each pair's art lands, so the tests exercise moves on the live data with these rows added: the plan's own
- * hunter example, the pilot's legionnaire, a bard and a beastmaster (a claw move for bare hands).
+ * Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1, 6): fixture attack moves. The live weapon-motion.yaml has an `attackMoves`
+ * row only for the pairs whose art has landed (the legionnaire pair), so the tests exercise moves on the live data
+ * with these rows in place of the live ones: the plan's own hunter example, the pilot's legionnaire, a bard and a
+ * beastmaster (a claw move for bare hands).
  */
 import { validateWeaponMotion } from '../../src/core/schemaValidationWeaponMotion.js';
 import type { ClassMoves } from '../../src/types/attackMoves.js';

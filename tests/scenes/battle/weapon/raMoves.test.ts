@@ -1,6 +1,6 @@
 /**
  * Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1, 6: E2, E3, E9 and the isolation test's variants), on fixture moves
- * (tests/helpers/raFixtures.ts; the live data has no `attackMoves` row yet): which move a class and weapon resolve
+ * (tests/helpers/raFixtures.ts) and on the live rows of the legionnaire pair: which move a class and weapon resolve
  * to, the keys and frames a sheet with and without the move's keys shows, the move's timeline in battle (its path,
  * its sequence's timing, no advance in place, the step the action resolves on), the hold group of a weapon outside
  * the class's lists, and the preview loop.
