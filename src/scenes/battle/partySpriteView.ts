@@ -9,17 +9,19 @@ import type { Character } from '../../entities/Character.js';
 import type { ItemData } from '../../types/index.js';
 import { BATTLE_POSES, type BattleFrames, type BattlePose } from '../../rendering/CharacterAtlas.js';
 import { ItemRegistry } from '../../data/ItemRegistry.js';
-import { weaponArt, type WeaponArt } from '../../rendering/WeaponArt.js';
+import { weaponArt, type WeaponArt, type WeaponFrames } from '../../rendering/WeaponArt.js';
+import type { WeaponMotionData } from '../../types/weapons.js';
 import { forcedWeapon, weaponOverlayOn } from '../../core/weaponOverlay.js';
 import { buildPartySprite } from './partySprites.js';
 import { stoneTextures } from './fx/stoneTextures.js';
 import { REST_TEXTURES } from './ActiveHeroMarker.js';
-import { HeroWeaponView } from './weapon/HeroWeaponView.js';
+import { HeroWeaponView, type WeaponOverlay } from './weapon/HeroWeaponView.js';
+import type { OverlayState } from '../../types/attackMoves.js';
 import { frameIndex } from './weapon/heroFrames.js';
 import { profileFrame } from './weapon/profileChoreography.js';
 import { classOfSheet, heroKeys, heroWeapon } from './weapon/weaponProfiles.js';
 import { resolveMove, type ResolvedMove } from '../../data/attackMoves.js';
-import { setHeroWeaponBoxes } from './heroBody.js';
+import { setHeroWeaponBoxes, type HeroBox } from './heroBody.js';
 
 export class PartySpriteView {
   readonly sprites: Container[] = [];
@@ -31,6 +33,10 @@ export class PartySpriteView {
   /** D-HW38: the animation the overridden frame plays in (the preview loop's attack), for the weapon hand rules; the
    *  battle's own frames name their animation by themselves (weaponHands.ts `animationOf`). */
   readonly animOverride = new Map<number, string>();
+  /** Pass RA E6: the overlay state of the move's current step (the move stage, the preview loop); without one a
+   *  class with moves shows its `rest` state, every other class its weapon. */
+  readonly overlayOverride = new Map<number, OverlayState>();
+  private shown: ({ pose: BattlePose; stone: boolean } | undefined)[] = [];
 
   constructor(private readonly party: readonly Character[], private readonly art: WeaponArt = weaponArt) {}
 
@@ -95,8 +101,36 @@ export class PartySpriteView {
     return hero.poses[frameIndex(hero.poses, profileFrame(want, keys))] ?? 'ready';
   }
 
+  /** The weapon motion data (null until it has loaded). */
+  get motion(): WeaponMotionData | null { return this.art.motion; }
+  /** The atlas frames of the weapon member i shows (E4: a thrown weapon's own sprite); null without art. */
+  weaponFrames(i: number): WeaponFrames | null {
+    const w = this.weaponOf(i);
+    return w ? this.art.frames(w) : null;
+  }
+
+  /** How member i's weapon is drawn now (E6). `named` has no drawing of its own yet: it draws as `shown`. */
+  overlayOf(i: number): WeaponOverlay {
+    const o = this.overlayOverride.get(i) ?? this.moveOf(i)?.rest ?? 'shown';
+    return o === 'named' ? 'shown' : o;
+  }
+
+  /** Show member i's last pose again (its overlay state changed between two poses: a thrown weapon came back). */
+  reshow(i: number): void {
+    const s = this.shown[i];
+    if (s) this.show(i, s.pose, s.stone);
+  }
+
+  /** The weapon's box at `pose` in the sprite's parent space (E4: where a projectile leaves from); null without one. */
+  weaponRect(i: number, pose: BattlePose): HeroBox | null {
+    const sprite = this.sprites[i];
+    const box = this.weapons[i]?.boxAt(this.frameName(i, pose));
+    return box && sprite ? { x: sprite.x + box.x * sprite.scale.x, y: sprite.y + box.y * sprite.scale.y, width: box.width * sprite.scale.x, height: box.height * sprite.scale.y } : null;
+  }
+
   /** Show `pose` on member i (stone: the grey copies). */
   show(i: number, pose: BattlePose, stone: boolean): void {
+    this.shown[i] = { pose, stone };
     const art = this.arts[i];
     const sprite = this.sprites[i];
     if (!art || !(sprite instanceof Sprite)) return;
@@ -107,7 +141,7 @@ export class PartySpriteView {
       tex = art.hero.textures[art.hero.poses.indexOf(name)] ?? art.frames[0];
       if (view) {
         const mv = this.moveOf(i);   // pass RA: a class with moves holds a weapon outside its lists by its fallback group
-        view.setWeapon(this.weaponOf(i), mv ? { group: mv.group, only: mv.groupOnly } : undefined);
+        view.setWeapon(this.weaponOf(i), mv ? { group: mv.group, only: mv.groupOnly } : undefined, this.overlayOf(i));
         view.show(name, stone, this.frameOverride.has(i) ? this.animOverride.get(i) : undefined);
         setHeroWeaponBoxes(sprite, view.boxAt(this.frameName(i, 'attack')), view.box);
       }

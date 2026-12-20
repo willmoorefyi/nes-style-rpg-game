@@ -52,8 +52,9 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
     expect(() => validateWeaponMotion(withGroups({ ...groups, bow: ['bow', 'sling'] }))).toThrow(/holdGroups\.bow/);
   });
 
-  it('classFamilies: the legionnaire pair only, sword and spear; classes that exist', () => {
-    expect(MOTION.classFamilies).toEqual({ legionnaire: ['sword', 'spear'], centurion: ['sword', 'spear'] });
+  it('classFamilies: the legionnaire pair (sword, spear) and the hunter pair (bow, crossbow, knife; the ranger a sword and a spear too); classes that exist', () => {
+    expect(MOTION.classFamilies).toEqual({ legionnaire: ['sword', 'spear'], centurion: ['sword', 'spear'],
+      hunter: ['bow', 'crossbow', 'knife'], ranger: ['bow', 'crossbow', 'knife', 'sword', 'spear'] });
     for (const id of Object.keys(MOTION.classFamilies!)) expect(CLASSES.some((c) => c.id === id), id).toBe(true);
     const withFams = (f: unknown): unknown => ({ ...RAW_MOTION, classFamilies: f });
     expect(() => validateWeaponMotion(withFams({ hunter: ['bow', 'sling'] }))).toThrow(/classFamilies\.hunter/);
@@ -87,7 +88,7 @@ describe('pass RA E2: the attack moves validator', () => {
 
   it('refuses a fallback move that is in place, has a projectile, or uses an overlay state', () => {
     expect(() => validateWeaponMotion(moved((m) => { m.hunter.fallback = 'shoot'; }))).toThrow(/attackMoves\.hunter\.fallback: shoot is in place/);
-    expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.projectile = { sprite: 'knife', fromStep: 2 }; })))
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.projectile = { sprite: 'weapon', fromStep: 2 }; })))
       .toThrow(/attackMoves\.hunter\.fallback: cut has a projectile/);
     expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.sequence[1].overlay = 'hidden'; })))
       .toThrow(/attackMoves\.hunter\.fallback: cut uses an overlay state/);
@@ -136,7 +137,7 @@ describe('pass RA E2: the attack moves validator', () => {
           hover: { families: ['staff', 'orb'], path: 'lunge', place: 'float', effects: [{ step: 3, effect: 'impact' }],
             sequence: [{ key: 1, frames: 8 }, { key: 2, frames: 6 }, { key: 2, frames: 10, hold: true }, { key: 1, frames: 4 }, { key: 2, frames: 6 }, { key: 3, frames: 8 }] },
           throw: { families: ['harpoon'], path: 'place', place: 'mount', sequence: [{ key: 1, frames: 8 }, { key: 2, frames: 6, overlay: 'hidden' }, { key: 3, frames: 8 }],
-            effects: [{ step: 'arrival', effect: 'stab' }, { step: 3, effect: 'blunt' }], projectile: { sprite: 'harpoon', fromStep: 2, returns: true, tether: true } },
+            effects: [{ step: 'arrival', effect: 'stab' }, { step: 3, effect: 'blunt' }], projectile: { sprite: 'weapon', fromStep: 2, returns: true, tether: true } },
           both: { families: ['sword'], path: 'leap', place: 'dual', sequence: [{ key: 1, frames: 8 }, { key: 2, frames: 6 }], effects: [{ step: 2, effect: 'slash' }] },
         },
       },
@@ -171,9 +172,10 @@ describe('pass RA E1: the preview weapons', () => {
   const raw = parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')) as ItemData[];
   const spear = raw[0];
 
-  it('one item: the preview spear, a weapon of the spear family nobody equips', () => {
+  it('three items: the preview spear, bow and crossbow, each a weapon of its family nobody equips', () => {
     const items = validatePreviewWeapons(raw);
-    expect(items.map((i) => [i.id, i.type, i.family, i.usableBy])).toEqual([['preview_spear', 'weapon', 'spear', []]]);
+    expect(items.map((i) => [i.id, i.type, i.family, i.usableBy])).toEqual([['preview_spear', 'weapon', 'spear', []],
+      ['preview_bow', 'weapon', 'bow', []], ['preview_crossbow', 'weapon', 'crossbow', []]]);
   });
 
   it('never a Classic item: no id of items.yaml, every family is one a class family names', () => {

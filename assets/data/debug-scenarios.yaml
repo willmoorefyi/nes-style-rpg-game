@@ -6014,6 +6014,18 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
+# pass RA (RA2, E9): the hunter pair, as ra_legionnaire: the preview bow and crossbow (and, for the ranger, the
+# preview spear) of preview-weapons.yaml, then their own weapons, then bare hands. Until their sheet and their
+# `attackMoves` rows land they loop the old sheet's core attack poses.
+- id: ra_hunter
+  name: "RA2 - hunter and ranger, their attack moves looping (the preview bow and crossbow, knives, bare hands)"
+  party:
+    - { class: hunter, name: HUNT, level: 20, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: ranger, name: RNGR, level: 30, equipment: [small_knife, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

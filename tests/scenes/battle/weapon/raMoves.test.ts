@@ -256,7 +256,7 @@ describe('pass RA E3: a Fight of a class with moves plays its move', () => {
     }
   });
 
-  it('the hunter: a knife or a sabre always dashes; a bow shoots from its place and resolves after 22 frames', () => {
+  it('the hunter: a knife or a sabre always dashes; a bow shoots from its place: the arrow leaves after 22 frames and the action resolves as it lands', () => {
     for (const r of [0, 0.5, 0.99]) {
       for (const id of ['small_knife', 'sabre']) {
         const h = fightHarness(() => r, partyOf('hunter', item(id)));
@@ -264,18 +264,19 @@ describe('pass RA E3: a Fight of a class with moves plays its move', () => {
         expect(h.ctrl.attackStyle).toBe('dash');
       }
     }
-    const bow: ItemData = { ...SPEAR, id: 'preview_bow', family: 'bow' };
+    const bow = PREVIEW.find((w) => w.id === 'preview_bow')!;
     const h = fightHarness(() => 0.5, partyOf('hunter', bow));
     const xs: number[] = [];
     const poses: string[] = [];
     const setPose = h.display.setActorPose as unknown as { mock: { calls: [unknown, string | null][] } };
-    expect(h.advance()).toBe(22);
+    expect(h.advance()).toBe(22 + 18);                      // 700 px at 40 px a frame (raStage.test.ts)
+    expect(h.ctrl.attack.move).toMatchObject({ id: 'shoot', fallback: false });
     xs.push(h.hero.x);
     for (let i = 0; i < 200 && h.ctrl.animPhase !== 'round_end'; i++) { h.ctrl.updateAnimating(1); xs.push(h.hero.x); }
     for (const [, p] of setPose.mock.calls) if (p && poses[poses.length - 1] !== p) poses.push(p);
     expect(new Set(xs)).toEqual(new Set([1380]));           // place: it never left the line
     expect(poses).toEqual(['atk_wind2', 'attack', 'atk_follow', 'ready']);
-    expect(h.ctrl.attack.move).toMatchObject({ id: 'shoot', fallback: false });
+    expect(h.ctrl.attack.move).toBeNull();                  // the action is over: nothing of the move is left
   });
 
   it('the steps after the hit play before the hero goes back: the return lasts 8 frames more', () => {
@@ -365,8 +366,9 @@ describe('pass RA E9: the preview loop of a class\'s moves', () => {
     const list = playlist('moves', cls('legionnaire'), weapons(), MOTION, [], PREVIEW);
     const usable = weapons().filter((w) => w.usableBy.includes('warrior')).map((w) => w.id);
     expect(list.map((p) => p.weapon?.id ?? null)).toEqual(['preview_spear', ...usable, null]);
-    // the hunter has no class families yet: its own weapons only
-    expect(playlist('moves', cls('hunter'), weapons(), MOTION, [], PREVIEW)[0].weapon?.id).not.toBe('preview_spear');
+    // the hunter: the preview bow and crossbow, then its knives; the ranger the preview spear too
+    expect(playlist('moves', cls('hunter'), weapons(), MOTION, [], PREVIEW).slice(0, 2).map((p) => p.weapon?.id)).toEqual(['preview_bow', 'preview_crossbow']);
+    expect(playlist('moves', cls('ranger'), weapons(), MOTION, [], PREVIEW).slice(0, 3).map((p) => p.weapon?.id)).toEqual(['preview_bow', 'preview_crossbow', 'preview_spear']);
   });
 
   it('today (no row, the old sheet): every item loops the core attack poses on the timing of the profile it would play', () => {
@@ -384,9 +386,9 @@ describe('pass RA E9: the preview loop of a class\'s moves', () => {
     const list = playlist('moves', cls('legionnaire'), weapons(), M, withMoves('stab'), PREVIEW);
     expect(list[0].anim).toBe('attack_mv_stab');
     expect(list[0].seq).toEqual([
-      { frame: 'ready', frames: 12 }, { frame: 'mv_stab_b1', frames: 4 }, { frame: 'mv_stab_k1', frames: 8 },
-      { frame: 'mv_stab_k2', frames: 6, contact: true }, { frame: 'mv_stab_b2', frames: 4 }, { frame: 'mv_stab_k3', frames: 8 },
-      { frame: 'mv_stab_b3', frames: 4 },
+      { frame: 'ready', frames: 12 }, { frame: 'mv_stab_b1', frames: 4 }, { frame: 'mv_stab_k1', frames: 8, overlay: 'shown' },
+      { frame: 'mv_stab_k2', frames: 6, contact: true, overlay: 'shown' }, { frame: 'mv_stab_b2', frames: 4 },
+      { frame: 'mv_stab_k3', frames: 8, overlay: 'shown' }, { frame: 'mv_stab_b3', frames: 4 },
     ]);
     // an axe (outside its lists) and bare hands loop the same fallback move
     for (const p of list) expect(p.anim, p.weapon?.id).toBe('attack_mv_stab');

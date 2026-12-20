@@ -61,12 +61,22 @@ export function sheetMoves(frames: Iterable<string>): Set<string> {
   return out;
 }
 
-/** The sequence step (1-based) the action resolves on: the step the first effect names; an `arrival` effect resolves
- *  on the step its projectile leaves on until projectiles travel (plan E4). */
+/** The sequence step (1-based) the action resolves in: the step the first effect names; for an `arrival` effect the
+ *  step its projectile leaves on (the action then resolves when it arrives, `resolvesOnArrival`). */
 export function hitStep(move: AttackMove): number {
   const s = move.effects[0]?.step;
   const n = s === 'arrival' ? move.projectile?.fromStep : s;
   return Math.max(1, Math.min(move.sequence.length, n ?? move.sequence.length));
+}
+
+/** Plan 5.1 "Ranged" (D-RX41's row rule; nothing reads it yet): a move in place with a projectile is a ranged attack. */
+export function isRanged(move: AttackMove): boolean {
+  return move.path === 'place' && move.projectile !== undefined;
+}
+
+/** True when the action resolves as the move's projectile arrives (its first effect is on `arrival`). */
+export function resolvesOnArrival(move: AttackMove): boolean {
+  return move.effects[0]?.step === 'arrival' && move.projectile !== undefined;
 }
 
 /** A family's default hold group (weapon-motion.yaml `holdGroups`), or undefined. */

@@ -43,7 +43,8 @@ export function playlist(m: HeroAnimMode, cls: Pick<CharacterClassData, 'id' | '
       const hk = heroKeys(motion, cls.id, w, poses);
       // a class without moves (or with none drawn): the three keys on the timing of the profile it plays
       const profile = hk.profile === 'attack' ? profileFor(motion, cls.id, family, has) : hk.profile;
-      const steps = hk.move ? hk.move.move.sequence : profileSteps(motion.profiles[profile]);
+      // E6: a move's step shows its overlay state (none named: shown), as in battle (moveStage.ts)
+      const steps = hk.move ? hk.move.move.sequence.map((s) => ({ ...s, overlay: s.overlay ?? 'shown' as const })) : profileSteps(motion.profiles[profile]);
       return { weapon: w, profile: hk.profile, seq: moveSequence(hk.keys, steps, hk.move ? hitStep(hk.move.move) : 2),
         anim: hk.keys === 'attack' ? 'attack_core' : `attack_${hk.keys}` };   // a move's keys: attack_mv_<id>
     });
@@ -98,6 +99,7 @@ class HeroMotionPreview {
       view.frameOverride.set(i, at.step.frame);
       // D-HW38: the attack's frames play in its animation (weapon-motion.yaml weaponHands.animations)
       view.animOverride.set(i, at.item.anim);
+      if (at.step.overlay) view.overlayOverride.set(i, at.step.overlay); else view.overlayOverride.delete(i);
     });
   }
 

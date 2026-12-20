@@ -558,6 +558,8 @@ holdGroups:
 classFamilies:
   legionnaire: [sword, spear]
   centurion: [sword, spear]
+  hunter: [bow, crossbow, knife]
+  ranger: [bow, crossbow, knife, sword, spear]
 
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
@@ -582,4 +584,29 @@ classFamilies:
 #         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
 #         effects: [{step: 2, effect: stab}]
 #         place: held
+# RA2 (plan 5.2, E4 to E6), for a class with a row only:
+# - `projectile: {sprite, fromStep, returns?, tether?}`: `sprite` is a name of `projectiles.sprites` below (arrow,
+#   shot) or `weapon` (the equipped weapon's own sprite, turned to point along its travel). It leaves as step
+#   `fromStep` starts, flies to the target, and an effect on `step: arrival` lands when it gets there; when that is
+#   the move's first effect the action resolves on arrival. While a `weapon` projectile is away the hero's overlay is
+#   hidden: `returns: true` flies it back to the hand, else it is back when the hero next stands at READY.
+#   `tether: true` draws a line from the hand to it. A move in place with a projectile is ranged.
+# - every effect of a move is drawn on its own step in place of the one slash (slash, impact, stab, blunt, whip,
+#   punch, claw, arrow, shot), tinted by the weapon's element; none is drawn before the action has resolved (one that
+#   came due earlier is drawn with the first), and none on a miss. The damage number shows once, as the action resolves.
+# - a step's `overlay`: shown (also when it names none) | hidden (no weapon drawn) | drawn (the item's second sprite,
+#   weapons-ai.json `drawn`; the normal sprite when the item has none); `rest` is the state on every frame outside a
+#   move: before its first step and from READY on.
 attackMoves: {}
+
+# Pass RA E4 (docs/REMIX_ATTACK_PLAN.md 5.2): projectiles. `speed`: screen px a 60 fps frame; a flight lasts at least
+# `minFrames`. `sprites`: the drawn ones, a bar of `length` x `width` native px along the travel, its leading `head`
+# px in the second colour (the arrow: a shaft and its point; the shot: a bright pellet). `tether`: the line from the
+# hand to a tethered projectile. These are placeholders drawn by code until the art pass gives them sprites.
+projectiles:
+  speed: 40
+  minFrames: 6
+  sprites:
+    arrow: {length: 14, width: 1, head: 3, colours: ["#c8a868", "#f0f0f8"]}
+    shot: {length: 3, width: 2, head: 1, colours: ["#f8d870", "#ffffff"]}
+  tether: {width: 1, colour: "#b8b8c8"}

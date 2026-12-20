@@ -3,7 +3,7 @@
  * The family is a weapon's gameplay tag (`items.yaml` `family`); a profile is how a hero uses it in battle.
  */
 import type { WeaponHandsData } from './weaponHands.js';
-import type { ClassMoves } from './attackMoves.js';
+import type { ClassMoves, ProjectilesData } from './attackMoves.js';
 
 /** FF1's families, then Remix's (P6), then pass RA's 13 (docs/REMIX_ATTACK_PLAN.md 3). */
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
@@ -78,6 +78,8 @@ export interface WeaponMotionData {
   classFamilies?: Record<string, WeaponFamily[]>;
   /** Pass RA (plan 5.1): per class, its attack moves. A class with a row plays them instead of the profile map. */
   attackMoves?: Record<string, ClassMoves>;
+  /** Pass RA E4 (plan 5.2): the projectiles' speed and the drawn sprites (arrow, shot). */
+  projectiles?: ProjectilesData;
   /** D-HW34: the families held upright, foot on the floor, in the standing-hold frames (src/scenes/battle/weapon/idleHold.ts). */
   idleHold?: IdleHoldData;
   /** D-HW36: a weapon that would sink through the ground is turned toward level about its grip (groundRule.ts). */

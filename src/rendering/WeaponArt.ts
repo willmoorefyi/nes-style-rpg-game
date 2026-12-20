@@ -23,6 +23,8 @@ export interface WeaponAtlasEntry {
   named?: Record<string, WeaponFrame>; namedStone?: Record<string, WeaponFrame>;
   /** D-HW45: `frames` hold ONE stick at 32 angles; the chain link, the fist-to-chain-end reach, the stick's length. */
   twoStick?: { link: WeaponFrame; linkStone: WeaponFrame; reach: number; length: number };
+  /** Pass RA E6: the item's second sprite at the 32 angles (a bow at full draw), shown on an `overlay: drawn` step. */
+  drawn?: WeaponFrame[]; drawnStone?: WeaponFrame[];
 }
 export interface WeaponAtlasMeta {
   version: number; texScale: number; page: { file: string; w: number; h: number }; angles: number;
@@ -33,6 +35,8 @@ export interface NamedFrames { frames: Record<string, WeaponFrame>; textures: Re
 export interface TwoStickArt { link: WeaponFrame; texture: Texture; stone: Texture; reach: number; length: number }
 export interface WeaponFrames {
   frames: WeaponFrame[]; textures: Texture[]; stone: Texture[]; standIn: boolean; named?: NamedFrames; twoStick?: TwoStickArt;
+  /** Pass RA E6: the `drawn` set of an entry that carries one (undefined: the weapon has the one sprite). */
+  drawn?: WeaponFrames;
 }
 
 export class WeaponArt {
@@ -108,6 +112,7 @@ export class WeaponArt {
       const t = e.twoStick;
       out.twoStick = { link: t.link, texture: tex(t.link), stone: tex(t.linkStone), reach: t.reach, length: t.length };
     }
+    if (e.drawn) out.drawn = { frames: e.drawn, textures: e.drawn.map(tex), stone: (e.drawnStone ?? e.drawn).map(tex), standIn: out.standIn };
     this.cache.set(id, out);
     return out;
   }
@@ -119,7 +124,7 @@ const FAMILY_SHAPES: Record<string, string[]> = {
   rapier: ['rapier', 'short_sword'], knife: ['knife', 'dagger'], axe: ['axe', 'great_axe'], hammer: ['hammer'],
   staff: ['staff', 'rod'], nunchaku: ['nunchaku', 'staff'], claw: ['claw'],
   // pass RA: the pole families until each has its own drawn shape
-  spear: ['staff', 'rod'], polearm: ['staff', 'rod'], harpoon: ['staff', 'rod'],
+  spear: ['staff', 'rod'], polearm: ['staff', 'rod'], harpoon: ['staff', 'rod'], bow: ['staff', 'rod'], crossbow: ['rod', 'staff'],
 };
 
 export function standInFor(item: Pick<ItemData, 'family'>, meta: Pick<WeaponAtlasMeta, 'weapons'>): string | null {

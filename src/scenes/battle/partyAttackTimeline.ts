@@ -7,13 +7,18 @@
  * A class with moves plays the move it resolved to (weapon/moveChoreography.ts): the move's path, its sequence's
  * timing, no advance on `place`, and the action resolves as the step of its first effect starts. `?attack=` (a dev
  * override of every attack) wins over a move.
+ * Pass RA E4 to E6: the move's stage (weapon/moveStage.ts) is told each step as it starts, so it shows the step's
+ * overlay state, its projectile and its hit effects; a move whose first effect is on `arrival` resolves when its
+ * projectile has flown (the hero holds the key it left on meanwhile).
  */
 import type { Container } from 'pixi.js';
-import type { ResolvedMove } from '../../data/attackMoves.js';
+import type { DamageEvent } from '../../battle/BattleStateMachine.js';
+import { resolvesOnArrival, type ResolvedMove } from '../../data/attackMoves.js';
+import type { MoveStage } from './weapon/moveStage.js';
 import { advanceAt, advanceFrames, MIN_ATTACK_REACH, parseAttackOverride, pickAttackStyle, returnAt, RETURN_FRAMES,
   type AttackFrame, type AttackStyle } from './attackChoreography.js';
 import { measureReach } from './actionHelpers.js';
-import { moveAdvanceAt, moveAdvanceFrames, moveReturnAt, moveReturnFrames } from './weapon/moveChoreography.js';
+import { moveAdvanceAt, moveAdvanceFrames, moveReturnAt, moveReturnFrames, moveStepAt } from './weapon/moveChoreography.js';
 
 const HOME: AttackFrame = { dx: 0, dy: 0, pose: 'ready' };
 
@@ -31,11 +36,17 @@ export class PartyAttackTimeline {
   move: ResolvedMove | null = null;
   /** The last frame of the advance (where the way back starts from). */
   last: AttackFrame = HOME;
+  /** What a move shows beside the hero's frames (the controller sets it; none: frames only). */
+  stage: MoveStage | null = null;
+  /** Frames the action waits for the projectile after its step has started (0: it resolves on a step). */
+  private flight = 0;
 
-  /** A new action: the actor is at its place in line. */
+  /** A new action (or the end of one): the actor is at its place in line, nothing of a move is left on screen. */
   reset(): void {
     this.last = HOME;
     this.move = null;
+    this.flight = 0;
+    this.stage?.end();
   }
 
   /** A Fight starts: choose its path and measure its reach. `move`: what the actor's class and weapon resolve to. */
@@ -45,16 +56,29 @@ export class PartyAttackTimeline {
     if (!path) this.style = this.override ?? pickAttackStyle(this.rng);
     else if (path !== 'place') this.style = path;
     ({ dx: this.reachPx, dy: this.risePx } = measureReach(actor, target));
+    this.flight = 0;
+    if (!this.move || !this.stage) return;
+    this.stage.begin(actor, target, this.move);
+    if (resolvesOnArrival(this.move.move)) this.flight = this.stage.flightFrames;
   }
 
   /** Frames of the advance: the action resolves when they have passed. */
   get advanceFrames(): number {
-    return this.move ? moveAdvanceFrames(this.move.move) : advanceFrames(this.style);
+    return this.move ? moveAdvanceFrames(this.move.move) + this.flight : advanceFrames(this.style);
   }
 
   advanceAt(t: number, opts: { rise?: boolean }): AttackFrame {
     const reach = { dx: this.reachPx, dy: this.risePx };
-    return this.move ? moveAdvanceAt(this.move.move, t, reach, opts) : advanceAt(this.style, t, reach, opts);
+    if (!this.move) return advanceAt(this.style, t, reach, opts);
+    this.stage?.step(moveStepAt(this.move.move, 'advance', t));
+    return moveAdvanceAt(this.move.move, t, reach, opts);
+  }
+
+  /** The action resolved: a move draws its effects (true); false: the caller draws the classic slash. */
+  present(events: readonly DamageEvent[]): boolean {
+    if (!this.move || !this.stage) return false;
+    this.stage.resolved(events);
+    return true;
   }
 
   get returnFrames(): number {
@@ -62,6 +86,10 @@ export class PartyAttackTimeline {
   }
 
   returnAt(t: number): AttackFrame {
-    return this.move ? moveReturnAt(this.move.move, this.last, t) : returnAt(this.last, t, this.style);
+    if (!this.move) return returnAt(this.last, t, this.style);
+    this.stage?.step(moveStepAt(this.move.move, 'return', t));
+    const f = moveReturnAt(this.move.move, this.last, t);
+    if (f.pose === 'ready') this.stage?.ready();
+    return f;
   }
 }

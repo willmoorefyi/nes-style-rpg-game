@@ -60,6 +60,22 @@ export function moveAdvanceAt(move: AttackMove, t: number, reach: number | Attac
   return { dx: at.dx, dy: at.dy, pose };
 }
 
+/** The sequence step (1-based) that has started `t` frames into the advance (`return`: `t` frames after the
+ *  result): 0 before the first step; the hit step from the advance's end on; the last step once the steps after the
+ *  hit have played. */
+export function moveStepAt(move: AttackMove, phase: 'advance' | 'return', t: number): number {
+  const { pre, post } = moveParts(move);
+  const count = (steps: readonly MoveStep[], u: number): number => {
+    let n = 0;
+    for (let at = 0; n < steps.length && u >= at; n++) at += steps[n].frames;
+    return n;
+  };
+  if (phase === 'return') return pre.length + 1 + (t >= total(post) ? post.length : Math.max(0, count(post, t)));
+  const dur = moveAdvanceFrames(move);
+  const lead = dur - total(pre);
+  return t >= dur ? pre.length + 1 : t < lead ? 0 : count(pre, t - lead);
+}
+
 /** Frames of the way back: the steps after the hit at the contact point, then the return. */
 export function moveReturnFrames(move: AttackMove): number {
   return total(moveParts(move).post) + RETURN_FRAMES;

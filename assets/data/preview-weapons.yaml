@@ -13,3 +13,22 @@
     attack: 1
   price: 0
   usableBy: []
+# RA2 (the hunter pair): the bow and the crossbow, both stand-ins until their shapes are drawn.
+- id: preview_bow
+  name: Bow
+  description: "Preview only: the bow family's stand-in."
+  type: weapon
+  family: bow
+  stats:
+    attack: 1
+  price: 0
+  usableBy: []
+- id: preview_crossbow
+  name: Crossbow
+  description: "Preview only: the crossbow family's stand-in."
+  type: weapon
+  family: crossbow
+  stats:
+    attack: 1
+  price: 0
+  usableBy: []

@@ -22,6 +22,9 @@ import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
 import { classOfSheet } from './weaponProfiles.js';
 import { holdOf, type HoldPlace, type HoldVia } from './bladeHold.js';
 import { heldGrip, heldIdle, placeAngled, type Held } from './heldPlacement.js';
+
+/** Pass RA E6: how the weapon is drawn on a frame (`named` is not an overlay state of its own yet: it draws as `shown`). */
+export type WeaponOverlay = 'shown' | 'hidden' | 'drawn';
 import { twoStickApplies, twoStickLayout } from './twoStick.js';
 import { TwoStickSprites } from './TwoStickSprites.js';
 
@@ -32,7 +35,7 @@ export class HeroWeaponView {
   private placed: Placement | null = null;
   private barOn = false;
   private fistOn = false;
-  private item: ItemData | null = null; private via: HoldVia | undefined;
+  private item: ItemData | null = null; private via: HoldVia | undefined; private overlay: WeaponOverlay = 'shown';
   /** D-HW38: the animation the shown frame plays in (weaponHands.ts `animationOf`), or undefined (unknown). */
   private anim: string | undefined;
   /** HW-F: how the shown frame's hold row is placed (bladeHold.ts `placeHold`), or undefined (no hold applied). */
@@ -56,9 +59,16 @@ export class HeroWeaponView {
     this.order();
   }
 
-  /** Pass RA: `via`, the fallback hold group of a class with attack moves (bladeHold.ts `holdTableFor`). */
-  setWeapon(item: ItemData | null, via?: HoldVia): void { this.item = item; this.via = via; }
+  /** Pass RA: `via`, the fallback hold group of a class with attack moves (bladeHold.ts `holdTableFor`); `overlay`
+   *  (E6): `hidden` draws nothing in the hand, `drawn` the weapon's second sprite (its normal one when it has none). */
+  setWeapon(item: ItemData | null, via?: HoldVia, overlay: WeaponOverlay = 'shown'): void { this.item = item; this.via = via; this.overlay = overlay; }
   get weaponItem(): ItemData | null { return this.item; }
+  /** The weapon drawn now: none while the overlay is hidden. */
+  private get drawnItem(): ItemData | null { return this.overlay === 'hidden' ? null : this.item; }
+  private framesOf(item: ItemData): WeaponFrames | null {
+    const wf = this.art.frames(item);
+    return this.overlay === 'drawn' ? wf?.drawn ?? wf : wf;
+  }
 
   /** Show frame `name` (a column of the sheet): the weapon at its grip, the fist patch, or nothing.
    *  D-HW38: `anim` is the animation it plays in (`idle`, `walk`, `cast`, `attack_slash` ...; weapon-motion.yaml
@@ -70,11 +80,12 @@ export class HeroWeaponView {
     const g: Grip | undefined = hg.grip ?? undefined;
     this.anim = hg.anim;
     this.hold = holdOf(hg);
-    const wf = this.item && g ? this.art.frames(this.item) : null;
+    const item = this.drawnItem;
+    const wf = item && g ? this.framesOf(item) : null;
     this.whirl = wf?.named && g && name === 'flail_whirl' ? { g, wf, stone, tick: 0 } : null;
     const two = this.art.motion?.twoStick;
     const floor = this.hero.footRow === undefined ? undefined : this.hero.footRow + 1;   // the soles' bottom edge
-    this.sticks.show(two && wf?.twoStick && g && twoStickApplies(two, this.item?.family, name)
+    this.sticks.show(two && wf?.twoStick && g && twoStickApplies(two, item?.family, name)
       ? twoStickLayout(two, classOfSheet(this.hero.id), name, g, wf.twoStick, floor) : null, wf, stone, WEAPON_SCALE);
     this.placed = wf && g ? this.placeAt(name, g, wf, stone, 0) : null;
     this.weapon.visible = !!this.placed;
@@ -94,7 +105,7 @@ export class HeroWeaponView {
     this.fistOn = !!fistTex;
     this.fist.visible = this.fistOn;
     if (fistTex) this.fist.texture = stone ? stoneTextures.of(fistTex) : fistTex;
-    this.barOn = !!(this.item && g && !wf && this.art.atlasFailed);
+    this.barOn = !!(item && g && !wf && this.art.atlasFailed);
     this.bar.visible = this.barOn;
     if (this.barOn && g) {
       const [x0, y0, x1, y1] = placeholderBar(g).map((v) => v * WEAPON_SCALE);
@@ -122,7 +133,8 @@ export class HeroWeaponView {
   boxAt(name: string, anim?: string): Box | null {
     const hg = heldGrip(this.held, name, anim);
     const g = hg.grip;
-    const wf = this.item && g ? this.art.frames(this.item) : null;
+    const item = this.drawnItem;
+    const wf = item && g ? this.framesOf(item) : null;
     if (!wf || !g) return null;
     if (wf.named) {
       const f = wf.named.frames[namedFrame(name)];

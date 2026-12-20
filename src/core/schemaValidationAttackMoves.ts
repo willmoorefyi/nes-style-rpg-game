@@ -6,7 +6,7 @@
  * and a `classes.<id>.override`; a fallback move that is in place, has a projectile or uses an overlay state.
  */
 import { HIT_EFFECTS, HOLD_GROUPS, WEAPON_FAMILIES } from '../types/weapons.js';
-import { MOVE_ID, MOVE_PATHS, MOVE_PLACES, OVERLAY_STATES } from '../types/attackMoves.js';
+import { MOVE_ID, MOVE_PATHS, MOVE_PLACES, OVERLAY_STATES, WEAPON_SPRITE } from '../types/attackMoves.js';
 
 type Need = (ok: boolean, msg: string) => void;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -41,8 +41,35 @@ export function validateClassFamilies(c: unknown, need: Need): void {
   }
 }
 
-/** `attackMoves`: {<class>: {fallback, fallbackGroup, rest, moves}}; `overrides`: the classes with a `classes.<id>.override`. */
-export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, need: Need): void {
+const isColour = (v: unknown): boolean => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+
+/** `projectiles` (E4): {speed > 0, minFrames >= 1, sprites: {<name>: {length, width, head <= length, colours: two
+ *  #rrggbb}}, tether: {width, colour}}. Returns the sprite names a move's projectile may use (`weapon` beside them;
+ *  none without the section: a projectile needs its speed). */
+export function validateProjectiles(p: unknown, need: Need): string[] {
+  if (p === undefined) return [];
+  need(isObj(p), 'projectiles: expected an object');
+  const pp = p as Record<string, unknown>;
+  onlyKeys(pp, ['speed', 'minFrames', 'sprites', 'tether'], 'projectiles', need);
+  need(typeof pp.speed === 'number' && pp.speed > 0, 'projectiles.speed: expected a number > 0');
+  need(isCount(pp.minFrames), 'projectiles.minFrames: expected a positive integer');
+  need(isObj(pp.sprites), 'projectiles.sprites: expected an object');
+  for (const [name, s] of Object.entries(pp.sprites as Record<string, unknown>)) {
+    const at = `projectiles.sprites.${name}`;
+    need(name !== WEAPON_SPRITE, `${at}: ${WEAPON_SPRITE} is the equipped weapon's own sprite`);
+    need(isObj(s), `${at}: expected {length, width, head, colours}`);
+    const ss = s as Record<string, unknown>;
+    onlyKeys(ss, ['length', 'width', 'head', 'colours'], at, need);
+    need(isCount(ss.length) && isCount(ss.width) && isCount(ss.head) && ss.head <= ss.length, `${at}: expected length, width and head <= length in whole native px`);
+    need(Array.isArray(ss.colours) && ss.colours.length === 2 && ss.colours.every(isColour), `${at}.colours: expected two #rrggbb colours`);
+  }
+  need(isObj(pp.tether) && isCount((pp.tether).width) && isColour((pp.tether).colour), 'projectiles.tether: expected {width, colour: #rrggbb}');
+  return [WEAPON_SPRITE, ...Object.keys(pp.sprites as object)];
+}
+
+/** `attackMoves`: {<class>: {fallback, fallbackGroup, rest, moves}}; `overrides`: the classes with a
+ *  `classes.<id>.override`; `sprites`: the projectile sprites (`validateProjectiles`). */
+export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, sprites: readonly string[], need: Need): void {
   need(isObj(a), 'attackMoves: expected an object');
   for (const [cls, row] of Object.entries(a as Record<string, unknown>)) {
     const at = `attackMoves.${cls}`;
@@ -55,7 +82,7 @@ export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, 
     const owner = new Map<string, string>();
     for (const [id, m] of Object.entries(moves)) {
       need(MOVE_ID.test(id), `${at}.moves.${id}: a move id is lower-case letters, digits and underscores, starting with a letter (it names mv_<id>_k1)`);
-      validateMove(m, `${at}.moves.${id}`, need);
+      validateMove(m, `${at}.moves.${id}`, sprites, need);
       for (const f of (m as { families: string[] }).families) {
         need(!owner.has(f), `${at}.moves.${id}.families: ${f} is already played by the move ${owner.get(f)}`);
         owner.set(f, id);
@@ -72,7 +99,7 @@ export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, 
   }
 }
 
-function validateMove(m: unknown, at: string, need: Need): void {
+function validateMove(m: unknown, at: string, sprites: readonly string[], need: Need): void {
   need(isObj(m), `${at}: expected an object`);
   const mm = m as Record<string, unknown>;
   onlyKeys(mm, ['families', 'path', 'sequence', 'effects', 'place', 'projectile'], at, need);
@@ -96,7 +123,8 @@ function validateMove(m: unknown, at: string, need: Need): void {
     need(isObj(mm.projectile), `${at}.projectile: expected {sprite, fromStep, returns?, tether?}`);
     const p = mm.projectile as Record<string, unknown>;
     onlyKeys(p, ['sprite', 'fromStep', 'returns', 'tether'], `${at}.projectile`, need);
-    need(typeof p.sprite === 'string' && p.sprite.length > 0, `${at}.projectile.sprite: expected a sprite name`);
+    need(sprites.length > 0, `${at}.projectile: needs the projectiles section (its speed)`);
+    need(oneOf(sprites, p.sprite), `${at}.projectile.sprite: expected one of ${sprites.join(', ')}`);
     need(isStep(p.fromStep), `${at}.projectile.fromStep: expected a step of the sequence (1 to ${steps.length})`);
     for (const k of ['returns', 'tether']) if (p[k] !== undefined) need(typeof p[k] === 'boolean', `${at}.projectile.${k}: expected a boolean`);
   }

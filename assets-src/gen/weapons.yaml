@@ -20,6 +20,8 @@ stand_in:          # family -> shape while the family's own shape is not drawn
   nunchaku: staff
   claw: claw
   spear: staff       # pass RA (docs/REMIX_ATTACK_PLAN.md E1): until the spear shape is drawn (RA1's art half)
+  bow: staff         # RA2: a plain stave stands for the bow until the bow (and its bent second sprite) is drawn
+  crossbow: rod      # RA2: the short rod stands for the crossbow until its shape is drawn
 
 weapons:
   small_knife: {shape: knife}
@@ -68,3 +70,5 @@ weapons:
   # pass RA (docs/REMIX_ATTACK_PLAN.md E1): the preview-only weapons of assets/data/preview-weapons.yaml (never a
   # Classic item). The spear's shape is not drawn yet: it is cut from the staff, its family stand-in (`standIn: true`).
   preview_spear: {shape: spear}
+  preview_bow: {shape: bow}
+  preview_crossbow: {shape: crossbow}

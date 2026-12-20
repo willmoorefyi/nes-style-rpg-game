@@ -25,8 +25,29 @@ export interface MoveStep { key: 1 | 2 | 3; frames: number; hold?: boolean; over
 /** A hit effect and the sequence step (1-based; a key may repeat) it lands on, or `arrival` for a projectile's. */
 export interface MoveEffect { step: number | 'arrival'; effect: HitEffectName }
 
-/** A projectile: its sprite, the step it leaves on, whether it comes back to the hand and is tied to it by a line. */
+/** A projectile: its sprite (a name of `projectiles.sprites`, or `weapon`: the equipped weapon's own sprite), the
+ *  step it leaves on, whether it comes back to the hand and is tied to it by a line. */
 export interface MoveProjectile { sprite: string; fromStep: number; returns?: boolean; tether?: boolean }
+
+/** The projectile sprite that is the equipped weapon's own overlay sprite. */
+export const WEAPON_SPRITE = 'weapon';
+
+/** A drawn projectile (weapon-motion.yaml `projectiles.sprites`): a bar of `length` x `width` native px along its
+ *  travel, the leading `head` px in the second colour (`#rrggbb`). */
+export interface ProjectileSprite { length: number; width: number; head: number; colours: [string, string] }
+
+/** `weapon-motion.yaml` `projectiles` (pass RA E4): `speed` screen px a frame, a flight of at least `minFrames`. */
+export interface ProjectilesData {
+  speed: number;
+  minFrames: number;
+  sprites: Record<string, ProjectileSprite>;
+  tether: { width: number; colour: string };
+}
+
+/** `#rrggbb` as a number. */
+export function hexColour(c: string): number {
+  return parseInt(c.slice(1), 16);
+}
 
 export interface AttackMove {
   families: WeaponFamily[];

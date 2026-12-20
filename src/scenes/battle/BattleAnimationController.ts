@@ -7,6 +7,8 @@ import type { Window } from '../../ui/Window.js';
 import { TurnList } from './TurnList.js';
 import { RETURN_FRAMES, castAt, castReturnAt, CAST_FRAMES, type AttackFrame, type AttackStyle } from './attackChoreography.js';
 import { PartyAttackTimeline } from './partyAttackTimeline.js';
+import { MoveStage } from './weapon/moveStage.js';
+import { BattleLayers } from './BattleLayers.js';
 import { emitActionSounds } from './actionHelpers.js';
 import { ActionNumbers } from './actionNumbers.js';
 import { BattleEffects } from './BattleEffects.js';
@@ -81,6 +83,7 @@ export class BattleAnimationController {
     this.effects = new BattleEffects(mainContainer, () => display.enemySprites);
     this.turnList = new TurnList(turnListContainer, commandWindow);
     this.numbers = new ActionNumbers(battle, display, this.effects);
+    this.attack.stage = new MoveStage(BattleLayers.of(mainContainer), display, this.effects);   // pass RA E4 to E6
     if (display.enemyView) display.enemyView.onCue = (_i, cue, sprite, at) => this.fx.playCue(cue === 'hold' ? 'glint' : 'impact_dust', sprite, at);
   }
   /** The actor's sprite by battle id (party_i / enemy_i), so equal names never share a sprite. */
@@ -235,7 +238,8 @@ export class BattleAnimationController {
     const info = this.currentActionInfo;
     this.spawnFloatingTextsFromEvents(result.damageEvents); this.formView.queue(result);
     if (result.missed && this.targetSprite) this.numbers.addFloat('Miss', 'miss', this.targetSprite);
-    if (!this.animActorIsEnemy && info?.actionType === 'fight') this.numbers.slashTargets(result.damageEvents);
+    // pass RA E5: a move draws its own effects, each on its step; every other Fight the one slash
+    if (!this.animActorIsEnemy && info?.actionType === 'fight' && !this.attack.present(result.damageEvents)) this.numbers.slashTargets(result.damageEvents);
     if (info) emitActionSounds(info, result, this.emit);
     // B3: the announcement already said "X casts FIRE!"; the same line is not shown twice
     this.animMessages = result.messages.filter(m => m.text !== this.announcement);
@@ -288,6 +292,7 @@ export class BattleAnimationController {
     if (this.formView.start()) { this.animPhase = 'interlude'; return; }
     if (this.display.holds.length > 0) { this.display.holds = []; this.presentState(); }
     this.turnList.advance();
+    this.attack.reset();
     if (this.animActorSprite) this.display.setActorPose(this.animActorSprite, null);
     this.animTimer = 0; this.animActorSprite = null; this.animEnemyIndex = -1;
     const battleOver = this.battle.isOver || this.battle.livingEnemies.length === 0 || this.battle.livingParty.length === 0;

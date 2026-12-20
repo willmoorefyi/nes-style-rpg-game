@@ -12,7 +12,7 @@ import { HIT_EFFECTS, MOTION_PROFILES, WEAPON_FAMILIES, type WeaponMotionData } 
 import { validateWeaponHands } from './schemaValidationWeaponHands.js';
 import { validateTwoStick } from './schemaValidationTwoStick.js';
 import { validateCycles } from './schemaValidationCycles.js';
-import { validateAttackMoves, validateClassFamilies, validateHoldGroups } from './schemaValidationAttackMoves.js';
+import { validateAttackMoves, validateClassFamilies, validateHoldGroups, validateProjectiles } from './schemaValidationAttackMoves.js';
 
 const EFFECTS: readonly string[] = HIT_EFFECTS;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -73,7 +73,8 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
   if (d.holdGroups !== undefined) validateHoldGroups(d.holdGroups, need);
   if (d.classFamilies !== undefined) validateClassFamilies(d.classFamilies, need);
   const overrides = new Set(Object.entries(d.classes as Record<string, { override?: unknown }>).flatMap(([id, c]) => (c.override !== undefined ? [id] : [])));
-  if (d.attackMoves !== undefined) validateAttackMoves(d.attackMoves, overrides, need);
+  const sprites = validateProjectiles(d.projectiles, need);
+  if (d.attackMoves !== undefined) validateAttackMoves(d.attackMoves, overrides, sprites, need);
   return data as WeaponMotionData;
 }
 
