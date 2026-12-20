@@ -281,7 +281,7 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
                             ent["frac"] = None
                             log.append(f"{cls}/{n}: {t}: the rod ends in the fist (its other part hidden): the "
                                        f"fist's place along it is the group's")
-                        ent["z"] = NC.layer(v.get("over_len"))
+                        ent["z"] = NC.layer(v.get("over_len"), v.get("behind"))
                         log.append(f"{cls}/{n}: {t}: {v.get('over_len')} px of rod over the figure, {v.get('behind')} px "
                                    f"hidden behind it: held {ent['z']}")
                 g.setdefault("types", {})[t] = ent

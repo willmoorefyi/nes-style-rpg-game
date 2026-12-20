@@ -38,6 +38,8 @@ HAND_RUN = 2.0        # native px along the line: a shorter hand-coloured run is
 HAND_ADJ = 3.0        # native px: a hand run this close to a visible end is the fist the rod ends in (the old rule)
 REACH = 40.0          # native px past the visible rod the fist is looked for
 FIST_HALF = 2.0
+FIST_DISC = 2.5       # native px: the disc round a hidden fist that must be hand-coloured ...
+FIST_FILL = 0.6       # ... for this share (a fist is a blob; a painted line of a hand colour is not)
 
 
 def _covered(body: np.ndarray, c, d, a: float, b: float) -> float:
@@ -67,6 +69,15 @@ def far_part(p: np.ndarray, near: np.ndarray, body: np.ndarray, k: float) -> boo
     if b - a <= HIDDEN_GAP * k:              # overlapping, or parted by a fist only
         return False
     return off <= HIDDEN_SPREAD * k and turn <= HIDDEN_DEG and _covered(body | near | p, c, d, a, b) >= COVER
+
+
+def _filled(m: np.ndarray, x: float, y: float, r: float) -> float:
+    """The share of the disc of radius `r` round (x, y) that `m` fills."""
+    h, w = m.shape
+    y0, y1, x0, x1 = max(0, int(y - r)), min(h, int(y + r) + 1), max(0, int(x - r)), min(w, int(x + r) + 1)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    disc = (xx - x) ** 2 + (yy - y) ** 2 <= r * r
+    return float(m[y0:y1, x0:x1][disc].mean()) if disc.any() else 0.0
 
 
 def hidden_fist(hand: np.ndarray, body: np.ndarray, c, d, segs: list[tuple[float, float]], k: float):
@@ -104,8 +115,10 @@ def hidden_fist(hand: np.ndarray, body: np.ndarray, c, d, segs: list[tuple[float
             return None
         if _covered(body, c, d, e, near) < COVER:
             continue
+        f = near + math.copysign(min(FIST_HALF * k, (r1 - r0) / 2), (r0 + r1) / 2 - near)
+        if _filled(hand, c[0] + d[0] * f, c[1] + d[1] * f, FIST_DISC * k) < FIST_FILL:
+            continue        # strokes of a hand colour (a shield's painted laurel, a gold trim), not a fist
         if best is None or dist < best[1]:
-            f = near + math.copysign(min(FIST_HALF * k, (r1 - r0) / 2), (r0 + r1) / 2 - near)
             best = (float(f), dist)
     return (best[0], round(best[1] / k, 1)) if best else None
 
@@ -144,6 +157,16 @@ def selftest() -> list[str]:
         fails.append(f"hidden: the fist beyond the shield ({g['x']:.0f}, {g['angle']}, {new.get('hidden_fist')})")
     if not 38 <= new["length"] <= 48:
         fails.append(f"hidden: the rod's length reaches the fist ({new['length']})")
+    # a painted line of a hand colour on the shield (a laurel) is no fist: the rod ends where it is seen to
+    rgb, fg, own, hand = scene(216, 120)
+    rgb[100:230, 196:240] = SHIELD                    # the shield over the far fist ...
+    rgb[158:162, 150:170] = SKIN                      # ... and a 1 px (native) stroke of the skin's colour on it
+    fg = G._fg(rgb)
+    gr, cy = GR.masks(rgb)
+    own = fg & ~(gr | cy)
+    lau = GR.find(rgb, fg, box, "front", k, "laurel", own=own, hand=own & (rgb == np.array(SKIN, np.uint8)).all(-1))
+    if lau.get("hidden_fist") or abs(lau["grips"][0]["x"] - 124) > 6:
+        fails.append(f"hidden: a painted stroke read as the fist ({lau['grips'][0]['x']:.0f}, {lau.get('hidden_fist')})")
     # the rod ends in a fist in view at the shield's near edge: the old rule stands with or without hand colours
     rgb, fg, own, hand = scene(112, 100)
     a = GR.find(rgb, fg, box, "front", k, "adj", own=own)["grips"][0]

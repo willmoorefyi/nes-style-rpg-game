@@ -14,6 +14,7 @@ C (the attack moves; E a fourth move) and D (actions), each three ways: the ROD 
       sheets: [A, C, D, W]    # the sheets the pack plans; a sheet with no render row makes the import `partial`
       palette / hand_colours  # locked from sheet A (`lock`)
       renders: [{job, sheet, file, sha256, marker: rod, bare: {file, sha256, keys}, rods: {<group>: {file, sha256}},
+                 key_groups: {KEY: group},   # keys whose rod drawing holds another group's rod (a move of that group)
                  layout: {canvas, keys, boxes, grips, scale}}]
 
   python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir>   # every sheet whose renders are in out/
@@ -45,7 +46,7 @@ from gen import hero_hw_newfit as NF   # noqa: E402
 from gen import hero_hw_newgroups as NG   # noqa: E402
 from gen.hero_hw_newgroups import groups_for   # noqa: E402,F401
 from gen.hero_hw_newfit import (FIT_MAX, class_scale, fit_key, hand_mask, layer, line_slide,   # noqa: E402,F401
-                                sheet_scale)
+                                own_group, sheet_scale)
 
 HERE = Path(__file__).resolve().parent
 JOBS = {"A": "a1", "W": "w", "C": "c", "D": "d", "E": "e"}
@@ -136,6 +137,10 @@ def record(cls: str, pack: Path) -> list[str]:
         row = {"job": job, "sheet": s, **put[""], "tool": H.TOOL, "marker": "rod", "copies": want,
                "bare": {**put["-bare"], "keys": list(lay["keys"])},
                "layout": {**{k: lay[k] for k in LAYOUT_KEYS}, "model_heights": lay["heights"]}}
+        base = lay["newclass"].get("base_group", "sword")
+        kg = {x: f["rod"] for x, f in (lay["newclass"].get("figures") or {}).items() if f.get("rod") not in (None, base)}
+        if kg:      # keys whose rod drawing holds another group's rod than the base (a move of that group)
+            row["key_groups"] = kg
         rods = {g: put[f"-rod_{g}"] for g in want if f"-rod_{g}" in put}
         if rods:
             row["rods"] = rods

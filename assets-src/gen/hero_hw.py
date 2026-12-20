@@ -246,6 +246,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
     from gen import hero_hw_newclass as NC
     rec = rec or recipes().get(cls)
     new = NC.is_new(rec)      # pass RA E14: the new-class form (gen/hero_hw_newclass.py)
+    modelled = False          # ... whose sheet A was sized against the model's heights
     if not rec:
         raise SystemExit(f"{cls}: no recipe in {RECIPES.name}")
     by_job = {r["job"]: r for r in rec["renders"]}
@@ -293,7 +294,8 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
         if job == "a1":
             k, why = P.scale(C.height(masks["READY"]), float(lay["scale"]) * rs, h_old)
             if new:     # one scale for the class: sheet A's keys against the model's (the guide's) heights
-                k, why = NC.class_scale(float(lay["scale"]) * rs, body_m, lay, k, why)
+                k, why = NC.class_scale(float(lay["scale"]) * rs, body_m, lay, k, why, FOOT)
+                modelled = bool(lay.get("model_heights"))
             gpx = k / rs
         elif lay.get("k_from"):
             # repair D: a hand redraw copies its keys' px out of one recorded job, so it keeps that job's scale (its
@@ -317,8 +319,8 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                     kk[(job, x)] = k
         else:
             k, why = gpx * rs, "a1's render px per guide px"
-            if new:     # ... unless the sheet was drawn at another size than sheet A
-                k, why = NC.sheet_scale(k, body_m, lay, why)
+            if new and modelled:     # ... unless the sheet was drawn at another size than sheet A (both against
+                k, why = NC.sheet_scale(k, body_m, lay, why)       # the model: a class sized to its cell has no measure)
             seen = [C.height(masks[x]) / nat_h[x] for x in lay["keys"] if x in nat_h and nat_h[x] > 0]
             if seen:
                 # D-HW32: a fix job redraws keys an earlier job drew; ChatGPT draws them at its own size (P2: 11-13 %
@@ -428,9 +430,13 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 if scheme == "rod":
                     grips[name].update({"rod": True, "rod_length": g["length"]})
                     if new:     # pass RA: the layer is the drawing's (a rod over the figure: in front; else behind)
-                        grips[name]["z"] = NC.layer(g.get("over_len"))
+                        grips[name]["z"] = NC.layer(g.get("over_len"), g.get("behind"))
                         log.append(f"{cls}/{name}: {g.get('over_len')} px of rod over the figure, "
                                    f"{g.get('behind', 0.0)} px hidden behind it: held {grips[name]['z']}")
+                        grp = (by_job[job].get("key_groups") or {}).get(x)
+                        if grp:  # the key's rod is drawn as another group's (a move of that group): its own row
+                            grips[name]["types"] = {grp: NC.own_group(grips[name], g)}
+                            log.append(f"{cls}/{name}: the rod drawing holds a `{grp}` rod: the {grp} group's row")
                     if rec.get("base", "sword") != "sword" and g.get("frac") is not None:
                         grips[name]["frac"] = g["frac"]     # D-HW42b: the base rod is the class's pole (its `mid`)
                 if kind == "two_hand":

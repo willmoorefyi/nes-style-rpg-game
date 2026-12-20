@@ -4,15 +4,18 @@ the cell, the hand colours' mask, a rod grip's place in its fist and the layer o
 
 Size ("resize, never reject a pose only for size"): sheet A sets the class's scale, the guide's scale times the
 median of its keys' heights over the model's (`layout.model_heights`); a sheet drawn more than SHEET_TOL off that is
-sized on its own; a key that still leaves the cell is sized down, at most FIT_MAX.
-Layer: a rod drawn over the figure for Z_FRONT native px or more is held in front (the fist patch over the weapon);
-any other rod (clear of the figure, or passing behind it: a painted shield) is behind the body.
+sized on its own; a key that still leaves the cell is sized down, at most FIT_MAX. A pack with no model heights (its
+guide is another class's drawing) is sized so sheet A's tallest key stands in the cell.
+Layer: a rod drawn over the figure for Z_FRONT native px or more (or for Z_SOME, when none of it is hidden behind the
+figure) is held in front (the fist patch over the weapon); any other rod (clear of the figure, or passing behind it:
+a painted shield) is behind the body.
 """
 from __future__ import annotations
 
 import numpy as np
 
 Z_FRONT = 4.0       # native px of rod drawn over the figure that make a hold `front`
+Z_SOME = 2.0        # ... or this many, when more of the rod is over the figure than hidden behind it
 SHEET_TOL = 0.06    # a sheet whose keys are this far off sheet A's size against the model is sized on its own
 FIT_MAX = 1.10      # the most a single key is sized down to fit the cell
 FIST_R = 3.5        # native px: half a drawn fist along the rod (a bare fist of these sheets is 7-10 px)
@@ -26,13 +29,19 @@ def _ratio(body: dict, lay: dict, k: float) -> tuple[float, int] | None:
     return (float(np.median(rs)), len(rs)) if rs else None
 
 
-def class_scale(guide_k: float, body: dict, lay: dict, k: float, why: str) -> tuple[float, str]:
+def class_scale(guide_k: float, body: dict, lay: dict, k: float, why: str, foot: int | None = None) -> tuple[float, str]:
     """The class's render px per native px, from sheet A: the guide's scale times the median of its keys' heights
     over the model's (the guide is made of the model's cells, so the figures are meant to be the model's size; the
-    median lets a key of the card's own pose differ). Without `model_heights`: hero_hw's own rule (`k`, `why`)."""
+    median lets a key of the card's own pose differ). Without `model_heights` (a pack whose guide is another class's
+    drawing: the promoted class of a pair): hero_hw's own rule (`k`, `why`), sized down so sheet A's tallest key
+    stands in the cell (rows 1..foot - 1)."""
     r = _ratio(body, lay, guide_k)
     if r is None:
-        return k, why
+        hs = {x: float(np.ptp(np.nonzero(body[x].any(1))[0]) + 1) / k / (foot - 1) for x in lay["keys"]} if foot else {}
+        x = max(hs, key=hs.get) if hs else None
+        if x is None or hs[x] <= 1.0:
+            return k, why
+        return k * hs[x] * 1.002, f"{why}, sized x{1 / hs[x]:.3f} so sheet A's tallest key ({x}) stands in the cell"
     return guide_k * r[0], f"the model's heights (the median of {r[1]} keys: x{r[0]:.3f} the guide's scale)"
 
 
@@ -83,8 +92,20 @@ def line_slide(cell: np.ndarray, at, u, cols) -> float:
     return round(float(hi - min(FIST_R, (hi - lo) / 2)), 2)
 
 
-def layer(over_len: float | None) -> str:
-    return "front" if over_len is not None and over_len >= Z_FRONT else "back"
+def layer(over_len: float | None, behind: float | None = 0.0) -> str:
+    """`front` when the rod is drawn over the figure for Z_FRONT native px or more, or for Z_SOME and more than it is
+    hidden behind the figure (a short crossing in front of a crest or a shoulder); else `back`."""
+    o, b = over_len or 0.0, behind or 0.0
+    return "front" if o >= Z_FRONT or (o >= Z_SOME and o > b) else "back"
+
+
+def own_group(grip: dict, read: dict) -> dict:
+    """The hold-group entry (hero_hw_types `types[group]`) of a key whose ROD DRAWING holds another group's rod than
+    the class's base (a move of that group, e.g. a spear move of a sword class): the drawing's own angle, length and
+    layer; the fist's place along the rod unless the rod ends in the fist (the group's `mid` then)."""
+    frac = read.get("frac")
+    return {"angle": grip["angle"], "rel": 0.0, "rod_length": read["length"],
+            "frac": None if frac in (0.0, 1.0, None) and not read.get("gaps") else frac, "z": grip["z"]}
 
 
 def selftest() -> list[str]:
@@ -95,6 +116,13 @@ def selftest() -> list[str]:
         bad.append(f"line_slide: a grip at the fist's edge goes FIST_R in ({line_slide(c, [10.0, 19.0], (0.0, 1.0), [[240, 180, 140]])})")
     if line_slide(c, [30.0, 30.0], (0.0, 1.0), [[240, 180, 140]]) != 0.0:
         bad.append("line_slide: no hand px on the line")
-    if layer(3.9) != "back" or layer(4.0) != "front" or layer(None) != "back":
+    if layer(1.9) != "back" or layer(4.0) != "front" or layer(None) != "back" or layer(2.5) != "front" \
+            or layer(2.5, 13.0) != "back":
         bad.append("layer")
+    b = {"A": np.zeros((400, 100), bool), "B": np.zeros((400, 100), bool)}
+    b["A"][10:310] = True
+    b["B"][10:390] = True                            # 95 native px at k 4: 1.267x the 75 rows of the cell
+    k2, _why = class_scale(4.0, b, {"keys": ["A", "B"]}, 4.0, "guide scale", foot=76)
+    if abs(k2 - 4.0 * 95 / 75 * 1.002) > 1e-6 or class_scale(4.0, {"A": b["A"]}, {"keys": ["A"]}, 4.0, "w", foot=76)[0] != 4.0:
+        bad.append(f"class_scale without model heights: {k2}")
     return bad
