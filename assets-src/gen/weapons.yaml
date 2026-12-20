@@ -64,3 +64,10 @@ weapons:
   thor_hammer: {shape: thor_hammer}
   cat_claw: {shape: claw}
   dragon_claw: {shape: dragon_claw, envelope: claw}   # was: {shape: claw, ramp: jade}
+  # Pass RG (docs/REMIX_GEAR_PLAN.md 10): the Remix spears (items of assets/data/remix/items.yaml), sheet w9. No envelope:
+  # the family has no stand-in shape; each is staff-long with the staff's grip point.
+  javelin: {shape: javelin}
+  pilum: {shape: pilum}
+  mythril_spear: {shape: mythril_spear}
+  trident: {shape: trident}
+  gungnir: {shape: gungnir}

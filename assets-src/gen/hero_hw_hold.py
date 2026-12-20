@@ -28,7 +28,8 @@ def load() -> tuple[dict, dict[str, str]]:
     """(the idleHold block, {weapon id: family})."""
     hold = yaml.safe_load((DATA / "weapon-motion.yaml").read_text())["idleHold"]
     items = yaml.safe_load((DATA / "items.yaml").read_text())
-    return hold, {i["id"]: i.get("family") for i in items if i.get("type") == "weapon"}
+    from gen.items_family import families             # pass RG: the Remix gear's families too (classic ids win)
+    return hold, {**families(), **{i["id"]: i.get("family") for i in items if i.get("type") == "weapon"}}
 
 
 def load_rule() -> dict | None:

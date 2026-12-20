@@ -76,6 +76,10 @@ idleHold:
     - families: [staff]
       frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
       animations: [idle, kneel]
+    # Pass RG (docs/REMIX_GEAR_PLAN.md 10, the spear pilot): a spear stands like the staff, butt on the ground, point up
+    - families: [spear]
+      frames: [ready, idle_b, kneel_in1, kneel_in2, kneel, kneel_b]
+      animations: [idle, kneel]
     # (D-HW36's hafted kneel hold, `families: [axe, hammer]` on kneel_in2 / kneel / kneel_b with minHead 16, was the
     # knight's alone; it left at D-HW42: his kneel's hold is the heavy rod copy's)
   angle: 90
