@@ -114,9 +114,18 @@ describe('pass RA E2: the attack moves validator', () => {
     bad((m) => { m.shoot.projectile = { sprite: 'arrow', fromStep: 4 }; }, /projectile\.fromStep/);
     bad((m) => { m.shoot.projectile = { sprite: 'arrow', fromStep: 3, returns: 'yes' }; }, /projectile\.returns/);
     bad((m) => { m.cut.speed = 2; }, /moves\.cut\.speed: unknown key/);
-    bad((m) => { m.quick_cut = m.cut; delete m.cut; }, /moves\.quick_cut: a move id/);
+    bad((m) => { m.QuickCut = m.cut; delete m.cut; }, /moves\.QuickCut: a move id/);
+    bad((m) => { m['2cut'] = m.cut; delete m.cut; }, /moves\.2cut: a move id/);
+    bad((m) => { m['quick-cut'] = m.cut; delete m.cut; }, /moves\.quick-cut: a move id/);
     expect(() => validateWeaponMotion(moved((m) => { (m.hunter as unknown as Record<string, unknown>).rest = 'drawn'; }))).toThrow(/attackMoves\.hunter\.rest/);
     expect(() => validateWeaponMotion(moved((m) => { (m.hunter as unknown as Record<string, unknown>).fallbackGroup = 'club'; }))).toThrow(/fallbackGroup/);
+  });
+
+  it('a move id may carry underscores (the art cards\' shield_stab: frames mv_shield_stab_k1)', () => {
+    const m = clone(FIXTURE_MOVES);
+    m.legionnaire.moves = { shield_stab: m.legionnaire.moves.stab };
+    m.legionnaire.fallback = 'shield_stab';
+    expect(() => validateWeaponMotion(rawWithMoves(m))).not.toThrow();
   });
 
   it('parses the later phases\' fields: dual, float, mount, a repeated held key, a returning tethered projectile', () => {
@@ -145,6 +154,7 @@ describe('pass RA E2: a move\'s animation in the weapon hands table', () => {
     expect(() => validateWeaponMotion(withRow({ attack_mv_stab: { weaponHand: 'rear' } }))).not.toThrow();
     expect(() => validateWeaponMotion(withRow({ attack_mv_stab: { weaponHand: 'rear', frames: { mv_stab_k2: { angle: 0 } } } }))).not.toThrow();
     expect(() => validateWeaponMotion(withRow({ attack_mv_stab: { weaponHand: 'rear', frames: { mv_stab_b3: { at: [30, 40] } } } }))).not.toThrow();
+    expect(() => validateWeaponMotion(withRow({ attack_mv_shield_stab: { weaponHand: 'rear', frames: { mv_shield_stab_k2: { angle: 0 } } } }))).not.toThrow();
   });
 
   it('refuses a frame of another move, an unknown animation, and a move animation listed in `animations`', () => {

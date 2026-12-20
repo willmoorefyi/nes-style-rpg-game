@@ -54,7 +54,7 @@ export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, 
     const moves = r.moves as Record<string, unknown>;
     const owner = new Map<string, string>();
     for (const [id, m] of Object.entries(moves)) {
-      need(MOVE_ID.test(id), `${at}.moves.${id}: a move id is lower-case letters and digits (it names mv_<id>_k1)`);
+      need(MOVE_ID.test(id), `${at}.moves.${id}: a move id is lower-case letters, digits and underscores, starting with a letter (it names mv_<id>_k1)`);
       validateMove(m, `${at}.moves.${id}`, need);
       for (const f of (m as { families: string[] }).families) {
         need(!owner.has(f), `${at}.moves.${id}.families: ${f} is already played by the move ${owner.get(f)}`);

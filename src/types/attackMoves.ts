@@ -47,12 +47,13 @@ export interface ClassMoves {
   moves: Record<string, AttackMove>;
 }
 
-/** A move id: lower-case letters and digits (it names the frames `mv_<id>_k1`). */
-export const MOVE_ID = /^[a-z][a-z0-9]*$/;
-/** A move's frame name: `mv_<id>_k1..k3` (a key) or `mv_<id>_b1..b3` (a bridge). */
-export const MOVE_FRAME = /^mv_([a-z][a-z0-9]*)_([kb])([123])$/;
+/** A move id: lower-case letters, digits and underscores (`shield_stab`; it names the frames `mv_<id>_k1`). */
+export const MOVE_ID = /^[a-z][a-z0-9_]*$/;
+/** A move's frame name: `mv_<id>_k1..k3` (a key) or `mv_<id>_b1..b3` (a bridge). The id is read greedily, so an id
+ *  with underscores (or one that ends like a key, `feint_k1`) still parses one way: the last `_k<n>` / `_b<n>` is the key. */
+export const MOVE_FRAME = /^mv_(.+)_(k|b)([1-3])$/;
 /** A move's animation in `weaponHands`: `attack_mv_<id>`. */
-export const MOVE_ANIM = /^attack_mv_([a-z][a-z0-9]*)$/;
+export const MOVE_ANIM = /^attack_mv_([a-z][a-z0-9_]*)$/;
 
 /** The six frames of move `id` in play order: b1, k1, k2, b2, k3, b3 (as the profiles' rows of weaponHands.animations). */
 export function moveFrames(id: string): string[] {

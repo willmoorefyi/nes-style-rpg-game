@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { Container, Sprite, Texture } from 'pixi.js';
 import { hitStep, resolveMove, sheetMoves } from '../../../../src/data/attackMoves.js';
+import { MOVE_FRAME } from '../../../../src/types/attackMoves.js';
 import { classProfiles } from '../../../../src/data/heroProfiles.js';
 import { setClassCopies } from '../../../../src/data/classRows.js';
 import { PreviewWeapons } from '../../../../src/data/PreviewWeapons.js';
@@ -113,6 +114,19 @@ describe('pass RA E2: move resolution', () => {
 
   it('sheetMoves reads a move only when all three of its keys are on the sheet', () => {
     expect([...sheetMoves([...moveFramesOf('stab'), 'mv_cut_k1', 'mv_cut_k2', 'slash_wind'])]).toEqual(['stab']);
+    expect([...sheetMoves(moveFramesOf('shield_stab'))]).toEqual(['shield_stab']);
+  });
+
+  it('an id with underscores: its frames, keys and animation parse one way (the id is read greedily)', () => {
+    const moves = { ...FIXTURE_MOVES, legionnaire: { ...FIXTURE_MOVES.legionnaire, fallback: 'shield_stab', moves: { shield_stab: FIXTURE_MOVES.legionnaire.moves.stab } } };
+    const m = motionWithMoves(moves);
+    const hk = heroKeys(m, 'legionnaire', item('long_sword'), withMoves('shield_stab'));
+    expect(hk.keys).toBe('mv_shield_stab');
+    expect(CHOREO.map((p) => profileFrame(p, hk.keys))).toEqual(['mv_shield_stab_b1', 'mv_shield_stab_k1', 'mv_shield_stab_k1', 'mv_shield_stab_k2', 'mv_shield_stab_k3']);
+    for (const f of moveFramesOf('shield_stab')) expect(animationOf(m.weaponHands, f), f).toBe('attack_mv_shield_stab');
+    expect(MOVE_FRAME.exec('mv_feint_k1_b2')!.slice(1)).toEqual(['feint_k1', 'b', '2']);
+    expect(MOVE_FRAME.test('mv_stab_k4')).toBe(false);
+    expect(MOVE_FRAME.test('slash_b1')).toBe(false);
   });
 
   it('npm run hero-profiles: a class with a row lists its moves, their keys and whether its sheet draws them', () => {
