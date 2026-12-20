@@ -18,7 +18,8 @@ Per `<class>@hw` frame with a grip (bridges and aliases included), with the long
                      attack sequence by over DRIFT_STEP, or a sequence's keys on average from READY by over DRIFT_SEQ (keys
                      from different renders shaded differently)
   W5 side     warn   the weapon is in the back fist (left of it is the other hand): a weapon changing hands; keys drawn
-                     with the sword arm back by design (SIDE_EXEMPT) are skipped
+                     with the sword arm back by design (SIDE_EXEMPT) are skipped; not run for a class with a `place: dual` move
+                     (pass RA E7: it holds a weapon in each hand; its second grip is the atlas grip's `off`)
   V1 visible  error  H9 (hw-weapons-v4): a carried weapon (every art shape the class holds, every animation, every frame;
                      the review twins' placement) shows less than 25 % and fewer than 12 of its px outside the body,
                      or less than 10 % (hero_weapon_visible.py; px under the fist and, behind the body, its dark
@@ -103,6 +104,17 @@ def blade_mask(w: dict, wpage: Image.Image, g: dict, probe: str = "long_sword", 
 
 SIDE_EXEMPT = ("defend", "offhand", "hurt", "slash_wind", "slash_follow", "heavy_", "punch_chamber", "punch_recover",
                "run_")    # keys whose sword arm is drawn back or across by design (the shield forward, a wind-up)
+
+
+def dual_classes(motion: dict | None = None) -> set[str]:
+    """Pass RA E7 (docs/REMIX_ATTACK_PLAN.md): the classes with a `place: dual` move in weapon-motion.yaml
+    `attackMoves`. A dual class holds a weapon in each hand, so W5 (a weapon in the back fist: changed hands?) does not
+    apply to it (src/core/schemaValidationRemix.ts `dualClassesOf` is the twin)."""
+    if motion is None:
+        import yaml
+        motion = yaml.safe_load((Path(__file__).resolve().parents[2] / "assets" / "data" / "weapon-motion.yaml").read_text())
+    rows = (motion or {}).get("attackMoves") or {}
+    return {c for c, row in rows.items() if any((m or {}).get("place") == "dual" for m in ((row or {}).get("moves") or {}).values())}
 
 
 def grip_side(cell: np.ndarray, g: dict, cols, foot: int) -> str | None:
@@ -244,8 +256,9 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
                 fl.append(_flag("floor", sev, f"the blade goes {below} px below the feet row (through the floor)"))
         if fl:
             res[n] = fl
+    dual = cls in dual_classes()      # pass RA E7: a dual class has a weapon in each fist; W5 does not apply
     for n, g in e["grips"].items():
-        if g.get("drop") or g.get("twoHand") or n not in meta["poses"] or n.startswith(SIDE_EXEMPT):
+        if dual or g.get("drop") or g.get("twoHand") or n not in meta["poses"] or n.startswith(SIDE_EXEMPT):
             continue
         side = grip_side(cells[n], g, cols, e["footRow"])
         if side == "back":
