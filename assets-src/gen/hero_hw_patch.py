@@ -126,14 +126,6 @@ def apply(cls: str, frames: dict, log: list[str], base: Path = HERE, derived: bo
     return errors, done
 
 
-def derived_on(cls: str, name: str, img: np.ndarray, base: Path = HERE) -> np.ndarray:
-    """The derived frame `img` with the class's `derived: true` patch of frame `name` painted on, if it has one
-    (hero_hw_grip_propose rebuilds a bridge to carry its key's points and compares it with the atlas frame)."""
-    out = {name: img.copy()}
-    apply(cls, out, [], base, derived=True)
-    return out[name]
-
-
 def scope(b: dict, base: Path = HERE) -> tuple[dict, list[str]]:
     """The frame manifest's keyed frames of a hero_hw_patch.yaml batch (hero_hw_frames_validate.scoped_keys): its
     `patches` scope {cls: {key: sha256}}, each pinned to the recipe's row (its `sha256`, or one of its `was`: the

@@ -88,8 +88,6 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
     no class has a hw sheet. A class's body and fist bands stay on one page; a page holds whole classes in id order
     up to MAX_ROWS band rows (P2: nine classes overflowed one 4096 px page). A rod class gets `bladeHold` and, for its
     `over` rows, the over band on the same page (so the classes after it move down, or to the next page)."""
-    from gen import hero_hw_blade as HB
-    grip_dir = approved.parent / HB.GRIP_DIR
     dirs = sorted(p.parent for p in approved.glob("*/hw/battle.json"))
     pages, entries, log = [], {}, []
     rows: list[np.ndarray] = []
@@ -115,9 +113,7 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
         meta = json.loads((d / "battle.json").read_text())
         hold = None
         if HT.has_types(grips) or meta.get("rod_scheme"):
-            # D-HW42: a class imported with type rod copies: its holds are its grips' (no grip record)
-            if (grip_dir / f"{cls}.json").exists():
-                raise SystemExit(f"hero_hw_atlas: {cls}: type rod copies and a grip record: remove the file")
+            # D-HW42: a class imported with type rod copies: its holds are its grips'
             hold = HT.sheet_types(cls, names, frames, grips, meta.get("hand_colours"), log,
                                   base=(meta.get("rod_scheme") or {}).get("base", "sword"))
         masks = hold[1] if hold else {}

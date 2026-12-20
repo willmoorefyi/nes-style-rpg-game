@@ -1,6 +1,6 @@
 /**
  * Pass HW-S (sword hold), WP8a: the native patch layer `assets-src/gen/hero_hw_patch.py` (design 2026-12-13, section
- * 5), run through the play tier as the other Python selftests are (hwGripRecord, hwBatchD).
+ * 5), run through the play tier as the other Python selftests are (hwBatchD).
  * - `selftest`: on a synthetic hero the clean patch passes and one seeded failure a G13 clause is caught (sha, alpha,
  *   region, inside, outside, applied, size, colour, box, foot, eyes; `hero_hw_patch_selftest.py` lists them), then
  *   the importer's hook (`apply`), the manifest scope (`scope`) and a recipe `check` cannot read.

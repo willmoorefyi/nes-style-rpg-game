@@ -1567,7 +1567,8 @@ grip by nearest source px.
       `tests/data/hwGripRecord.test.ts`: kept, but **nothing reads a grip record any more** (its readers were the
       solver, the gates and `sheet_hold`'s over masks; a rod class refuses a record). It imports no removed module
       and its selftest passes; `hero_hw_grip_snap.over_mask` still shares `hero_hw_blade.fist_piece`. Removing it is
-      the user's call.
+      the user's call. **Removed on 2026-12-19 (the user's call):** the 16 modules, the README, the test, the atlas
+      build's refusal of a record beside a rod class, and `hero_hw_patch.derived_on` (its only caller was the tool).
     - Table-only branches in kept tests (`weaponHands.test.ts` `lockLayer`, which reads a hold table file when one
       exists; the `bladeHold.families` cases of `hwAtlas`, `hwGroundParity`): left as they are, they pass with no
       table.

@@ -27,7 +27,6 @@ import numpy as np
 FAMILIES = ("sword", "katana")      # the families a table opts in unless it names its own
 ANGLES = 32
 STEP = 360 / ANGLES
-GRIP_DIR = "hero_hw_grip"           # the grip records (hero_hw_grip.py), beside gen/approved
 
 
 def table_for(hold: dict | None, family: str | None) -> dict | None:
@@ -112,7 +111,7 @@ def over_mask(cell: np.ndarray, rec: dict, hand_cols) -> np.ndarray:
     dither holes and the outline ring belong to the fist), of which only the fist's own piece is kept (ruling R11,
     `fist_piece`: the piece on the record's fist centre), plus the opaque px inside each `over_extra` rect. A hidden
     hand (or one with no box) has no fist mask. The mask does not depend on the grip point or the angle: it is the
-    hand's own art. (The record tool's hero_hw_grip_snap.over_mask is the same rule on a bare box.)"""
+    hand's own art."""
     from gen.hero_hand import _mask
     opaque = cell[..., 3] > 0
     out = np.zeros(opaque.shape, bool)
