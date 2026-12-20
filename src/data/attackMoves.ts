@@ -6,7 +6,7 @@
  * and keeps the family-to-profile map, the random path and the one slash (src/data/heroProfiles.ts).
  * A row is the class's own: it is not read through `copyOf` (a move's keys are drawn on the class's own sheet).
  */
-import type { AttackMove, MoveProjectile } from '../types/attackMoves.js';
+import { moveFrames, type AttackMove, type MoveProjectile } from '../types/attackMoves.js';
 import { WEAPON_FAMILIES, type HoldGroup, type MoveKeys, type WeaponFamily, type WeaponMotionData } from '../types/weapons.js';
 
 export interface ResolvedMove {
@@ -46,14 +46,31 @@ export function resolveMove(motion: Moves | null, classId: string, family: Weapo
   return { ...base, id: row.fallback, move: row.moves[row.fallback], fallback: true, groupOnly: true, projectile: null };
 }
 
-/** The keys of move `id`: its frames are `mv_<id>_k1` .. `k3`, its bridges `mv_<id>_b1` .. `b3`. */
+/** The keys of move `id`: its frames are `mv_<id>_k1` .. `k<n>`, its bridges `mv_<id>_b1` .. `b<n>` (n: `moveKeyCount`). */
 export function moveKeys(id: string): MoveKeys {
   return `mv_${id}`;
 }
 
 export const isMoveKeys = (keys: string): keys is MoveKeys => keys.startsWith('mv_');
 
-/** The moves whose three keys a sheet carries, read from its frame names. */
+/** The keys move `move` draws (pass RA-F): the highest key its sequence names, 3 at least. */
+export function moveKeyCount(move: Pick<AttackMove, 'sequence'>): number {
+  return Math.max(3, ...move.sequence.map((s) => s.key));
+}
+
+/** True when a sheet's frames carry every key of move `id` (`keys` of them). */
+export function sheetHasMove(frames: readonly string[], id: string, keys = 3): boolean {
+  for (let k = 1; k <= keys; k++) if (!frames.includes(`mv_${id}_k${k}`)) return false;
+  return true;
+}
+
+/** The frames of class `cls`'s move `id` in play order (`moveFrames` with the row's key count; no row: three keys). */
+export function classMoveFrames(motion: Moves | null, cls: string, id: string): string[] {
+  const move = own(own(motion?.attackMoves, cls)?.moves, id);
+  return moveFrames(id, move ? moveKeyCount(move) : 3);
+}
+
+/** The moves whose first three keys a sheet carries, read from its frame names (a move of more keys: `sheetHasMove`). */
 export function sheetMoves(frames: Iterable<string>): Set<string> {
   const have = new Set(frames);
   const out = new Set<string>();
@@ -70,6 +87,14 @@ export function hitStep(move: AttackMove): number {
   const s = move.effects[0]?.step;
   const n = s === 'arrival' ? move.projectile?.fromStep : s;
   return Math.max(1, Math.min(move.sequence.length, n ?? move.sequence.length));
+}
+
+/** Pass RA-F: the step (1-based) the action is presented on: the move's `resolve`, else the step it resolves in. The
+ *  action is computed as `hitStep` starts, so each effect is drawn on its own step; the number, the result line and
+ *  the enemy's reaction wait for this one. */
+export function resolveStep(move: AttackMove): number {
+  const h = hitStep(move);
+  return Math.max(h, Math.min(move.sequence.length, move.resolve ?? h));
 }
 
 /** Plan 5.1 "Ranged" (D-RX41's row rule; nothing reads it yet): a move in place with a projectile is a ranged attack. */

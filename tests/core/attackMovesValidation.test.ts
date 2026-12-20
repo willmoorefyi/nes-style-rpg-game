@@ -140,7 +140,7 @@ describe('pass RA E2: the attack moves validator', () => {
     bad((m) => { m.cut.place = 'thrown'; }, /moves\.cut\.place/);
     bad((m) => { m.cut.families = ['sling']; }, /moves\.cut\.families/);
     bad((m) => { m.cut.sequence = []; }, /moves\.cut\.sequence/);
-    bad((m) => { m.cut.sequence = [{ key: 4, frames: 6 }]; }, /sequence\[0\]\.key/);
+    bad((m) => { m.cut.sequence = [{ key: 7, frames: 6 }]; }, /sequence\[0\]\.key/);   // RA-F: a move has at most six keys
     bad((m) => { m.cut.sequence = [{ key: 1, frames: 0 }]; }, /sequence\[0\]\.frames/);
     bad((m) => { m.cut.sequence = [{ key: 1, frames: 6, hold: 3 }]; }, /sequence\[0\]\.hold/);
     bad((m) => { m.shoot.sequence = [{ key: 1, frames: 6, overlay: 'glowing' }]; }, /sequence\[0\]\.overlay/);

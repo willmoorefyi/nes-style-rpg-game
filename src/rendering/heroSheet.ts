@@ -5,6 +5,8 @@
  * own `poses` (one column each), a `fistRow` (each frame's fist patch) and `grips`.
  * Pass HW-S: it may also carry `bladeHold` (the blade hold table, scenes/battle/weapon/bladeHold.ts) with its over
  * band (`bladeHold.overRow`): the fist's own px of each frame whose hold draws the fist over the hilt.
+ * Pass RA-F (the off hand of a `place: dual` class): `offOverRow` is one more band of the same shape, the OFF hand's
+ * fist px of each frame whose off grip says `over` (`grips.<frame>.off.over`), drawn over the off-hand weapon.
  */
 import { Rectangle, Texture } from 'pixi.js';
 import { BATTLE_POSES } from './CharacterAtlas.js';
@@ -24,8 +26,12 @@ export interface HwSheetEntry extends BattleSheetEntry {
    *  columns as the body band: frame i at column i % cols of row `overRow + floor(i / cols)`).
    *  HW-F: its `groups` are the hold tables of the other weapon families (one a hold group). */
   bladeHold?: BladeHold;
+  /** Pass RA-F: the first band row of the off hand's over band (the same columns as the body band: frame i at column
+   *  i % cols of row `offOverRow + floor(i / cols)`, a whole cell, the fist's px where they are in the body cell).
+   *  A frame has a cell there when its `grips.<frame>.off.over` is true. Missing: no off-hand patch on the sheet. */
+  offOverRow?: number;
   /** Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1, 6): a new class's sheet. The ids of the attack moves it carries (frames
-   *  `mv_<id>_k1..k3`, `mv_<id>_b1..b3`); such a sheet has no profile keys, its core attack frames are its first move's. */
+   *  `mv_<id>_k1..k<n>`, `mv_<id>_b1..b<n>`, n 3 to 6); such a sheet has no profile keys, its core attack frames are its first move's. */
   moves?: string[];
   /** Pass RA: set while the import is partial: the sheets (A, W, C, D, E) and group copies not rendered yet. */
   partial?: { sheets: string[]; copies: Record<string, string[]> };
@@ -39,6 +45,8 @@ export interface HeroSheetFrames {
   fists: (Texture | null)[];
   /** HW-S: each frame's over texture (its cell of the over band), null where the blade hold draws none. */
   overs: (Texture | null)[];
+  /** Pass RA-F: each frame's off-hand over texture (its cell of the `offOverRow` band), null where the frame has none. */
+  offOvers: (Texture | null)[];
   grips: Record<string, Grip>;
   /** HW-S: the sheet's blade hold table, when it has one. */
   bladeHold?: BladeHold;
@@ -88,6 +96,8 @@ export function sliceHeroSheet(meta: PagedBattleMeta, tex: Texture, id: string):
   const overRow = hold?.overRow;
   const over = overFrames(hold);
   const overs = poses.map((p, i) => (overRow !== undefined && over.has(p) ? at(overRow, i) : null));
-  return { id, poses, textures, fists, overs, grips: s.grips ?? {}, footRow: footRowOf(meta, id),
+  const offRow = s.offOverRow;
+  const offOvers = poses.map((p, i) => (offRow !== undefined && s.grips?.[p]?.off?.over === true ? at(offRow, i) : null));
+  return { id, poses, textures, fists, overs, offOvers, grips: s.grips ?? {}, footRow: footRowOf(meta, id),
     ...(hold ? { bladeHold: hold } : {}) };
 }

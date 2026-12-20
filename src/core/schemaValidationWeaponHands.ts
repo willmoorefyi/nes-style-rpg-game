@@ -11,7 +11,7 @@
  */
 import { ValidationError } from './schemaValidation.js';
 import type { WeaponHandsData } from '../types/weaponHands.js';
-import { MOVE_ANIM, moveFrames } from '../types/attackMoves.js';
+import { MOVE_ANIM, MOVE_KEYS_MAX, moveFrames } from '../types/attackMoves.js';
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -31,7 +31,7 @@ export function validateWeaponHands(data: unknown, dual: ReadonlySet<string> = n
     need(Array.isArray(fr) && fr.length > 0 && fr.every((f) => typeof f === 'string' && f.length > 0),
       `animations.${a}: expected a list of frame names`);
     need(new Set(fr as string[]).size === (fr as string[]).length, `animations.${a}: a frame is listed twice`);
-    need(!MOVE_ANIM.test(a), `animations.${a}: a move's animation is not listed (its frames are mv_<id>_b1, k1, k2, b2, k3, b3)`);
+    need(!MOVE_ANIM.test(a), `animations.${a}: a move's animation is not listed (its frames are mv_<id>_b1, k1, then each later key and its bridge: k2, b2, k3, b3 ...)`);
   }
   need(isObj(d.classes), 'classes: expected an object');
   for (const [cls, c] of Object.entries(d.classes as Record<string, unknown>)) {
@@ -39,7 +39,7 @@ export function validateWeaponHands(data: unknown, dual: ReadonlySet<string> = n
     // pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): a move's animation `attack_mv_<id>` is not listed: its frames are the move's
     for (const [a, v] of Object.entries(c as Record<string, unknown>)) {
       const mv = MOVE_ANIM.exec(a);
-      validateAnimation(`classes.${cls}.${a}`, v, anims[a] ?? (mv ? moveFrames(mv[1]) : undefined), dual.has(cls));
+      validateAnimation(`classes.${cls}.${a}`, v, anims[a] ?? (mv ? moveFrames(mv[1], MOVE_KEYS_MAX) : undefined), dual.has(cls));
     }
   }
   if (d.hiddenStaff !== undefined) {

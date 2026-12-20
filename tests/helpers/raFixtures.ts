@@ -49,6 +49,19 @@ export const FIXTURE_MOVES: Record<string, ClassMoves> = {
   },
 };
 
+/** Pass RA-F: the barbarian's `cross` as a six-key move (the row its six-key sheet goes live with): the main-hand
+ *  weapon swings on step 2 (a swipe, no number), the off-hand weapon on step 4, where the action is presented. */
+export const SIX_KEY_CROSS: ClassMoves = {
+  fallback: 'cross', fallbackGroup: 'sword', rest: 'shown',
+  moves: {
+    cross: {
+      families: 'any', path: 'lunge', place: 'dual', resolve: 4,
+      sequence: [{ key: 1, frames: 8 }, { key: 2, frames: 6 }, { key: 3, frames: 6 }, { key: 4, frames: 6 }, { key: 5, frames: 8 }, { key: 6, frames: 8 }],
+      effects: [{ step: 2, effect: 'slash', hand: 'main' }, { step: 4, effect: 'slash', hand: 'off' }],
+    },
+  },
+};
+
 /** The raw weapon-motion.yaml with `moves` as its `attackMoves`; the classes that gain a row lose their `override`
  *  (the validator refuses both), as they will when their moves land. */
 export function rawWithMoves(moves: Record<string, unknown> = FIXTURE_MOVES): Record<string, unknown> {

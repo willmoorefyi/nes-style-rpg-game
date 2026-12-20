@@ -20,9 +20,13 @@ export type OverlayState = typeof OVERLAY_STATES[number];
 export const MOVE_PLACES = ['held', 'dual', 'float', 'mount'] as const;
 export type MovePlace = typeof MOVE_PLACES[number];
 
-/** One step of a move's sequence: the drawn key (1 to 3, `mv_<id>_k<key>`) and the 60 fps frames it shows.
+/** Pass RA-F: a move draws 3 to 6 keys, `mv_<id>_k1..k<n>`; `n` is the highest key its sequence names. */
+export const MOVE_KEYS_MAX = 6;
+export type MoveKey = 1 | 2 | 3 | 4 | 5 | 6;
+
+/** One step of a move's sequence: the drawn key (1 to 6, `mv_<id>_k<key>`) and the 60 fps frames it shows.
  *  `hold`: the key is held still (a frozen beat; the chronomancer's `k2 held`). `overlay`: the state on this step. */
-export interface MoveStep { key: 1 | 2 | 3; frames: number; hold?: boolean; overlay?: OverlayState; frame?: NamedStepFrame }
+export interface MoveStep { key: MoveKey; frames: number; hold?: boolean; overlay?: OverlayState; frame?: NamedStepFrame }
 
 /** Pass RA E8: the item's own drawn frame an `overlay: named` step shows (`whirl` alternates the item's two whirl frames). */
 export const NAMED_STEP_FRAMES = ['rest', 'wind', 'whirl', 'snap'] as const;
@@ -32,8 +36,11 @@ export type NamedStepFrame = typeof NAMED_STEP_FRAMES[number];
  *  one cycle every `period` frames) and how far the off hand's hit effect of a dual move sits from the first (screen px). */
 export interface PlacesData { float: { bob: { amplitude: number; period: number } }; dual: { effectOffset: [number, number] } }
 
-/** A hit effect and the sequence step (1-based; a key may repeat) it lands on, or `arrival` for a projectile's. */
-export interface MoveEffect { step: number | 'arrival'; effect: HitEffectName }
+/** A hit effect and the sequence step (1-based; a key may repeat) it lands on, or `arrival` for a projectile's.
+ *  Pass RA-F, `hand` (a `place: dual` move only): the effect is one hand's swing, drawn once: `main` at the target,
+ *  `off` at the dual place's `effectOffset` from it and only when the off hand holds an item. Without it a dual
+ *  move draws the effect for each hand that holds one, on the same step. */
+export interface MoveEffect { step: number | 'arrival'; effect: HitEffectName; hand?: 'main' | 'off' }
 
 /** A projectile: its sprite (a name of `projectiles.sprites`, or `weapon`: the equipped weapon's own sprite), the
  *  step it leaves on, whether it comes back to the hand and is tied to it by a line. */
@@ -72,6 +79,10 @@ export interface AttackMove {
   effects: MoveEffect[];
   place: MovePlace;
   projectile?: MoveProjectile;
+  /** Pass RA-F: the step the action is presented on (the number, Miss, the result line, the enemy's reaction, the
+   *  sounds): at or after the first effect's step, where the action is computed (src/data/attackMoves.ts
+   *  `resolveStep`). Missing: the first effect's step. */
+  resolve?: number;
 }
 
 export interface ClassMoves {
@@ -86,13 +97,17 @@ export interface ClassMoves {
 
 /** A move id: lower-case letters, digits and underscores (`shield_stab`; it names the frames `mv_<id>_k1`). */
 export const MOVE_ID = /^[a-z][a-z0-9_]*$/;
-/** A move's frame name: `mv_<id>_k1..k3` (a key) or `mv_<id>_b1..b3` (a bridge). The id is read greedily, so an id
+/** A move's frame name: `mv_<id>_k1..k6` (a key) or `mv_<id>_b1..b6` (a bridge). The id is read greedily, so an id
  *  with underscores (or one that ends like a key, `feint_k1`) still parses one way: the last `_k<n>` / `_b<n>` is the key. */
-export const MOVE_FRAME = /^mv_(.+)_(k|b)([1-3])$/;
+export const MOVE_FRAME = /^mv_(.+)_(k|b)([1-6])$/;
 /** A move's animation in `weaponHands`: `attack_mv_<id>`. */
 export const MOVE_ANIM = /^attack_mv_([a-z][a-z0-9_]*)$/;
 
-/** The six frames of move `id` in play order: b1, k1, k2, b2, k3, b3 (as the profiles' rows of weaponHands.animations). */
-export function moveFrames(id: string): string[] {
-  return ['b1', 'k1', 'k2', 'b2', 'k3', 'b3'].map((k) => `mv_${id}_${k}`);
+/** The frames of move `id` with `keys` keys in play order (pass RA-F): the bridge in `b1` (READY to key 1), key 1,
+ *  then each later key followed by its bridge `b<i>` (to the next key; the last one back to READY). Three keys: b1,
+ *  k1, k2, b2, k3, b3 (as the profiles' rows of weaponHands.animations). */
+export function moveFrames(id: string, keys = 3): string[] {
+  const out = ['b1', 'k1'];
+  for (let i = 2; i <= keys; i++) out.push(`k${i}`, `b${i}`);
+  return out.map((k) => `mv_${id}_${k}`);
 }
