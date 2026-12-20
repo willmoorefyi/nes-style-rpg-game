@@ -18,7 +18,8 @@ C (the attack moves; E a fourth move) and D (actions), each three ways: the ROD 
                  key_groups: {KEY: group}, key_copies: {KEY: [group]}, layout: {canvas, keys, boxes, grips, scale},
                  fixes: [{keys, file, sha256, bare, rods, layout}]}]      # one- or two-figure fix renders: hero_hw_newfix.py
       (key_groups: a key whose rod drawing holds another group's rod; `marker_tol` on a file: hero_hw_newcopy.py)
-      (`oversize: [KEY]` on a render row, hand-set: a key past FIT_MAX is sized down to fit and logged, not refused)
+      (`oversize: [KEY]` on a render row, hand-set: a key past FIT_MAX is sized down to fit and logged, not refused;
+       `record` again keeps a row's hand-set fields while its render is the same file: hero_hw_newcopy.carry_hand_set)
       (`base: float` / `mount`: a rod no hand holds, layout grip kind `float`, no hand colours: hero_grip_float.py)
 
   python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir> [--fallback-group G]   # every sheet in out/
@@ -144,6 +145,7 @@ def record(cls: str, pack: Path, fallback_group: str | None = None) -> list[str]
             row["rods"] = rods
         old = next((r for r in rec["renders"] if r["job"] == job), {})
         row.update({k: old[k] for k in ("key_files", "recolour", "k_lock", "fixes") if k in old})     # hand-written rows stay
+        out += NCP.carry_hand_set(old, row, f"{cls}: sheet {s}")     # ... and the hand-set fields of an unchanged render
         rec["renders"] = sorted([r for r in rec["renders"] if r["job"] != job] + [row], key=lambda r: r["job"])
         out.append(f"{cls}: sheet {s} -> job {job}: rod drawing, bare copy"
                    + "".join(f", {g} copy" for g in rods) + "".join(f"; NO {g} copy yet" for g in want if g not in rods))

@@ -69,7 +69,7 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
 describe('pass RA E2: the attack moves validator', () => {
   it('the live data: the legionnaire pair has its rows and no override; the fencer pair keeps its override until its moves land', () => {
     const live = MOTION.attackMoves!;
-    expect(Object.keys(live).sort()).toEqual(['barbarian', 'beastmaster', 'berserker', 'centurion', 'gravity_adept', 'hunter', 'legionnaire', 'ranger', 'void_walker']);
+    expect(Object.keys(live).sort()).toEqual(['barbarian', 'beastmaster', 'berserker', 'centurion', 'gravity_adept', 'hunter', 'legionnaire', 'ranger', 'summoner', 'void_walker']);
     // RA3, the gravity pair: no hand holds the weapon, so the one move of each is its fallback too, in place: the
     // adept's flies out and back, the void walker's blinks (hidden on key 2); a Classic knife plays it with no flight
     expect([live.gravity_adept.fallback, live.gravity_adept.fallbackGroup, live.gravity_adept.rest, Object.keys(live.gravity_adept.moves)]).toEqual(['hover_strike', 'float', 'shown', ['hover_strike']]);
@@ -85,6 +85,12 @@ describe('pass RA E2: the attack moves validator', () => {
     expect(live.beastmaster.moves.lash.sequence.map((s) => s.frame)).toEqual(['wind', 'snap', undefined]);
     expect(resolveMove(MOTION, 'beastmaster', null)).toMatchObject({ id: 'rake', fallback: false, overlay: false });
     expect(resolveMove(MOTION, 'beastmaster', 'nunchaku')).toMatchObject({ id: 'cut', fallback: true, group: 'knife' });
+    // the summoner: the beastmaster's three moves, and a staff commands in place (the called beast's claw lands on step 2)
+    const { command, ...three } = live.summoner.moves;
+    expect({ ...live.summoner, moves: three }).toEqual(live.beastmaster);
+    expect(command).toMatchObject({ families: ['staff'], path: 'place', place: 'held', effects: [{ step: 2, effect: 'claw' }] });
+    expect(resolveMove(MOTION, 'summoner', 'staff')).toMatchObject({ id: 'command', fallback: false });
+    expect(resolveMove(MOTION, 'summoner', 'nunchaku')).toMatchObject({ id: 'cut', fallback: true, group: 'knife' });
     // the berserker: the barbarian's row from a leap, on its own six keys
     expect(live.berserker).toEqual({ ...live.barbarian, fallback: 'leap_cross', moves: { leap_cross: { ...live.barbarian.moves.cross, path: 'leap' } } });
     expect(resolveMove(MOTION, 'berserker', null)).toMatchObject({ id: 'leap_cross', fallback: false, overlay: false });

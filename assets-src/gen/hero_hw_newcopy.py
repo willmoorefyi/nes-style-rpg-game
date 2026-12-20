@@ -72,6 +72,27 @@ def layout_grips(lay: dict) -> dict:
     return out
 
 
+def carry_hand_set(old: dict, row: dict, tag: str) -> list[str]:
+    """`record` on a sheet that was recorded before: the row's hand-set fields are carried into the new row while the
+    render they were set for is the same file (its sha256): `oversize` and a `marker_tol` the measure does not give
+    (on the row and on a group copy), and the bare copy's `key_scale`. A field of a render that changed is dropped
+    and named in the report (it was set for the other drawing). Returns the report lines."""
+    out = []
+
+    def carry(o: dict, n: dict, keys, what: str) -> None:
+        for k in keys:
+            if k in o and k not in n:
+                if o.get("sha256") == n.get("sha256"):
+                    n[k] = o[k]
+                else:
+                    out.append(f"{tag}{what}: hand-set `{k}: {o[k]}` dropped (the render changed: set it again if it still applies)")
+    carry(old, row, ("oversize", "marker_tol"), "")
+    carry(old.get("bare") or {}, row.get("bare") or {}, ("key_scale",), " bare copy")
+    for g, n in (row.get("rods") or {}).items():
+        carry((old.get("rods") or {}).get(g) or {}, n, ("marker_tol",), f" {g} copy")
+    return out
+
+
 def row_extras(lay: dict) -> dict:
     """The recipe row's fields read from the pack's figures: `key_copies` {KEY: [groups]} (the group copies each key
     is drawn in: a move's row is copied for its own groups only) and `rod_angles` {KEY: deg} (where the figure's rod
@@ -167,6 +188,14 @@ def selftest() -> list[str]:
     ok[10:50, 20:24] = (20, 240, 20)
     if marker_tol(ok, rgb * 0 + 255) is not None:
         bad.append("marker_tol: a clean rod needs none")
+    o = {"sha256": "a", "oversize": ["K"], "marker_tol": 125.0, "bare": {"sha256": "b", "key_scale": {"K": 1.02}},
+         "rods": {"knife": {"sha256": "c", "marker_tol": 140.0}, "pole": {"sha256": "d", "marker_tol": 115.0}}}
+    n = {"sha256": "a", "bare": {"sha256": "b"}, "rods": {"knife": {"sha256": "c"}, "pole": {"sha256": "d", "marker_tol": 125.0}}}
+    if carry_hand_set(o, n, "t") or n != {**o, "rods": {"knife": o["rods"]["knife"], "pole": {"sha256": "d", "marker_tol": 125.0}}}:
+        bad.append(f"carry_hand_set: an unchanged render keeps its hand-set fields; a measured tolerance wins ({n})")
+    n = {"sha256": "x", "bare": {"sha256": "y"}, "rods": {"knife": {"sha256": "z"}}}
+    if len(carry_hand_set(o, n, "t")) != 4 or n != {"sha256": "x", "bare": {"sha256": "y"}, "rods": {"knife": {"sha256": "z"}}}:
+        bad.append("carry_hand_set: a changed render drops them, each named")
     v = {"angle": 180.0, "frac": 0.2, "drop": False, "iou": 0.5, "x": 30.0, "y": 30.0}
     a, f, fails, note = judge("longgun", v, {"cell": [10.0, 10.0], "angle": 90.0}, [], 7.0, 0.8)
     if fails or a != 180.0 or f is not None or "grips only" not in (note or ""):

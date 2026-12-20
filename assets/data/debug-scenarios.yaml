@@ -6122,9 +6122,8 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
-# RA3, the beastmaster pair's loop. The beastmaster is live: the preview whip (lash), then its Classic gear (the
-# nunchaku and staves on the fallback cut), then bare hands (rake). The summoner is not rendered yet: it has no row
-# and no sheet of its own, so it plays the classic profiles on its user sheet.
+# RA3, the beastmaster pair's loop, both on their new sheets: the preview whip (lash), then their Classic gear (the
+# nunchaku on the fallback cut; the summoner's staves on its command), then bare hands (rake).
 - id: ra_beastmaster
   name: "RA3 - beastmaster and summoner, their attack moves looping (the preview whip, their nunchaku and staves, bare hands)"
   party:
@@ -6142,6 +6141,18 @@
     - { class: beastmaster, name: BEAS, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
     - { class: beastmaster, name: BEAS2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: hand_axe }
     - { class: beastmaster, name: BEAS3, level: 20, equipment: [leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# A normal battle: SUMM cracks the preview whip in place, SUMM2 commands with a staff in place (the pole group's
+# grips; the claw lands on the enemy), SUMM3 cuts with a knife on a dash, SUMM4 rakes bare-handed on a lunge.
+- id: ra_summoner_fight
+  name: "RA3 - four summoners (the preview whip, a staff, a knife, bare hands) against two goblins, a normal battle"
+  party:
+    - { class: summoner, name: SUMM, level: 30, equipment: [iron_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: summoner, name: SUMM2, level: 30, equipment: [iron_nunchaku, leather_armor], spells: [], showWeapon: staff }
+    - { class: summoner, name: SUMM3, level: 30, equipment: [iron_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: summoner, name: SUMM4, level: 30, equipment: [leather_armor], spells: [] }
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
