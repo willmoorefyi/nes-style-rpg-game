@@ -4,15 +4,17 @@
  * profiles; the idle hold (D-HW34) names known families, frame names, an angle and per-class numbers; the midpoint
  * grip (D-HW37) names known families and fractions; the weapon hands (D-HW38) in schemaValidationWeaponHands.ts; the
  * carry grip (D-HW39, the hammer carry) names known families, weapon-hands animations, a near-head fraction and angles;
- * the two-stick nunchaku (D-HW45) in schemaValidationTwoStick.ts.
+ * the two-stick nunchaku (D-HW45) in schemaValidationTwoStick.ts; pass RA's hold groups, class families and attack
+ * moves in schemaValidationAttackMoves.ts.
  */
 import { ValidationError } from './schemaValidation.js';
-import { MOTION_PROFILES, WEAPON_FAMILIES, type WeaponMotionData } from '../types/weapons.js';
+import { HIT_EFFECTS, MOTION_PROFILES, WEAPON_FAMILIES, type WeaponMotionData } from '../types/weapons.js';
 import { validateWeaponHands } from './schemaValidationWeaponHands.js';
 import { validateTwoStick } from './schemaValidationTwoStick.js';
 import { validateCycles } from './schemaValidationCycles.js';
+import { validateAttackMoves, validateClassFamilies, validateHoldGroups } from './schemaValidationAttackMoves.js';
 
-const EFFECTS = ['slash', 'impact', 'stab', 'blunt', 'whip', 'punch', 'claw', 'arrow', 'shot'];
+const EFFECTS: readonly string[] = HIT_EFFECTS;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isProfile = (v: unknown): boolean => (MOTION_PROFILES as readonly unknown[]).includes(v);
 /** D-HW43: one profile, or a non-empty ordered list of known profiles, none twice. */
@@ -67,6 +69,11 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
   if (d.carryGrip !== undefined) validateCarryGrip(d.carryGrip, anims, d.midGrip);
   if (d.twoStick !== undefined) validateTwoStick(d.twoStick, need);
   if (d.cycles !== undefined) validateCycles(d.cycles, need);
+  // pass RA (docs/REMIX_ATTACK_PLAN.md 3, 5.1): hold groups, class families and attack moves
+  if (d.holdGroups !== undefined) validateHoldGroups(d.holdGroups, need);
+  if (d.classFamilies !== undefined) validateClassFamilies(d.classFamilies, need);
+  const overrides = new Set(Object.entries(d.classes as Record<string, { override?: unknown }>).flatMap(([id, c]) => (c.override !== undefined ? [id] : [])));
+  if (d.attackMoves !== undefined) validateAttackMoves(d.attackMoves, overrides, need);
   return data as WeaponMotionData;
 }
 

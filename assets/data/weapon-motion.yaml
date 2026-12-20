@@ -26,6 +26,21 @@ families:
   instrument: bludgeon
   tome: bludgeon
   tool: bludgeon
+  # pass RA (docs/REMIX_ATTACK_PLAN.md 3): the 13 new families. No Classic item has one; a class that uses one in
+  # Remix plays its own move (`attackMoves` below), so these rows are only what a class without moves would play.
+  polearm: thrust
+  crossbow: gun
+  pistol: gun
+  whip: flail
+  flail: flail
+  mace: bludgeon
+  kusarigama: flail
+  scythe: heavy
+  chakram: slash
+  fan: slash
+  harpoon: thrust
+  flask: bludgeon
+  orb: bludgeon
 
 # advance: the hero runs in (melee) or acts in place; frames: per drawn key, 60 fps; effect: the contact hit.
 profiles:
@@ -518,3 +533,53 @@ classes:
   centurion: {override: {sword: thrust}}
   fencer: {override: {sword: thrust}}
   duelist: {override: {sword: thrust}}
+
+# Pass RA (docs/REMIX_ATTACK_PLAN.md 3): each hold group's default families. A hold group is the set of families one
+# rod render stands for; it decides art only (which rod copy's grips a weapon takes). The first seven names are the
+# ones a `<class>@hw` sheet's `bladeHold.groups` carry; `float` (the gravity line) and `mount` (the automaton line)
+# have no default family: a class names them on its card. Every family is in exactly one group.
+holdGroups:
+  knife: [knife, pistol, fan, chakram, tool, flask]
+  sword: [sword, katana, mace]
+  fencing: [rapier]
+  heavy: [great_sword, hammer, axe, scythe]
+  pole: [staff, spear, polearm, harpoon]
+  nunchaku: [nunchaku, flail, whip, kusarigama]
+  fist: [claw]
+  longgun: [gun, crossbow]
+  bow: [bow]
+  object: [tome, orb, instrument]
+  float: []
+  mount: []
+
+# Pass RA (plan 4, 5.1): the weapon families each variant class uses in Remix. Until Remix restricts gear (RX5) only
+# the preview reads it: a `heroAnim: moves` scenario loops the preview items (preview-weapons.yaml) of these families
+# beside the class's Classic weapons. Filled pair by pair as each pair's art lands (RA1: the legionnaire pair).
+classFamilies:
+  legionnaire: [sword, spear]
+  centurion: [sword, spear]
+
+# Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
+# its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
+# (key 1 to 3 = the sheet's frames mv_<id>_k1 .. k3, each shown `frames` 60 fps frames; a key may repeat; `hold: true`
+# a frozen beat; `overlay`: shown | hidden | drawn | named), and the action resolves on the step the first of
+# `effects` names (1-based; `arrival`: a projectile's). A family in no move plays `fallback` with the grips of
+# `fallbackGroup`; bare hands play the move listing `claw`, else `fallback` with no weapon. `rest`: the overlay state
+# outside a move (shown | hidden). `place`: held | dual | float | mount. Refused by the validator: a family in two
+# moves of a class; a class with a row here and a `classes.<id>.override`; a fallback move that is in place, has a
+# projectile or uses an overlay state. A sheet that does not carry a move's keys plays the family's profile above,
+# down to the core attack key, on the move's path and timing.
+# No class has a row yet: the legionnaire pair's lands with its sheet (RA1), and their `override` above is deleted
+# then. The pilot's row will read:
+#   legionnaire:
+#     fallback: stab
+#     fallbackGroup: sword
+#     rest: shown
+#     moves:
+#       stab:
+#         families: [sword, spear]
+#         path: lunge
+#         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+#         effects: [{step: 2, effect: stab}]
+#         place: held
+attackMoves: {}

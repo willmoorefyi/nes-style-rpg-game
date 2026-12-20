@@ -1,0 +1,188 @@
+/**
+ * Pass RA (docs/REMIX_ATTACK_PLAN.md 3, 5.1, E1, E2): the validators of the hold groups, the class families, the
+ * attack moves, a move's animation in the weapon hands table, and the preview weapons.
+ */
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import { validateWeaponMotion } from '../../src/core/schemaValidationWeaponMotion.js';
+import { validatePreviewWeapons } from '../../src/core/schemaValidationPreviewWeapons.js';
+import { HOLD_GROUPS, WEAPON_FAMILIES } from '../../src/types/weapons.js';
+import { holdGroupOf } from '../../src/data/attackMoves.js';
+import type { ItemData } from '../../src/types/index.js';
+import { MOTION, RAW_MOTION, ITEMS, CLASSES } from '../helpers/raIsolation.js';
+import { FIXTURE_MOVES, rawWithMoves } from '../helpers/raFixtures.js';
+
+const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
+/** The fixture moves with one change. */
+const moved = (change: (m: typeof FIXTURE_MOVES) => void): unknown => { const m = clone(FIXTURE_MOVES); change(m); return rawWithMoves(m); };
+
+describe('pass RA E1: the 13 new families and the hold groups', () => {
+  it('29 families: the 16 before pass RA, then the 13 of plan section 3', () => {
+    expect(WEAPON_FAMILIES.slice(16)).toEqual(['polearm', 'crossbow', 'pistol', 'whip', 'flail', 'mace', 'kusarigama', 'scythe',
+      'chakram', 'fan', 'harpoon', 'flask', 'orb']);
+    expect(WEAPON_FAMILIES).toHaveLength(29);
+    for (const f of WEAPON_FAMILIES) expect(MOTION.families[f], f).toBeDefined();
+  });
+
+  it('no Classic item has a new family', () => {
+    const fresh: readonly string[] = WEAPON_FAMILIES.slice(16);
+    expect(ITEMS.filter((i) => fresh.includes(i.family ?? '')).map((i) => i.id)).toEqual([]);
+  });
+
+  it('every family has exactly one default hold group, as the plan\'s table', () => {
+    expect(Object.keys(MOTION.holdGroups!)).toEqual([...HOLD_GROUPS]);
+    expect(MOTION.holdGroups).toEqual({
+      knife: ['knife', 'pistol', 'fan', 'chakram', 'tool', 'flask'], sword: ['sword', 'katana', 'mace'], fencing: ['rapier'],
+      heavy: ['great_sword', 'hammer', 'axe', 'scythe'], pole: ['staff', 'spear', 'polearm', 'harpoon'],
+      nunchaku: ['nunchaku', 'flail', 'whip', 'kusarigama'], fist: ['claw'], longgun: ['gun', 'crossbow'], bow: ['bow'],
+      object: ['tome', 'orb', 'instrument'], float: [], mount: [],
+    });
+    for (const f of WEAPON_FAMILIES) expect(holdGroupOf(MOTION, f), f).toBeDefined();
+    expect(holdGroupOf(MOTION, 'axe')).toBe('heavy');
+    expect(holdGroupOf(MOTION, 'spear')).toBe('pole');
+  });
+
+  it('the validator refuses a family in two groups, a family in none, an unknown group', () => {
+    const groups = RAW_MOTION.holdGroups as Record<string, string[]>;
+    const withGroups = (g: unknown): unknown => ({ ...RAW_MOTION, holdGroups: g });
+    expect(() => validateWeaponMotion(withGroups({ ...groups, bow: ['bow', 'gun'] }))).toThrow(/holdGroups\.bow: gun is already in longgun/);
+    expect(() => validateWeaponMotion(withGroups({ ...groups, bow: [] }))).toThrow(/holdGroups: bow has no default hold group/);
+    expect(() => validateWeaponMotion(withGroups({ ...groups, sling: [] }))).toThrow(/holdGroups\.sling: unknown hold group/);
+    expect(() => validateWeaponMotion(withGroups({ ...groups, bow: ['bow', 'sling'] }))).toThrow(/holdGroups\.bow/);
+  });
+
+  it('classFamilies: the legionnaire pair only, sword and spear; classes that exist', () => {
+    expect(MOTION.classFamilies).toEqual({ legionnaire: ['sword', 'spear'], centurion: ['sword', 'spear'] });
+    for (const id of Object.keys(MOTION.classFamilies!)) expect(CLASSES.some((c) => c.id === id), id).toBe(true);
+    const withFams = (f: unknown): unknown => ({ ...RAW_MOTION, classFamilies: f });
+    expect(() => validateWeaponMotion(withFams({ hunter: ['bow', 'sling'] }))).toThrow(/classFamilies\.hunter/);
+    expect(() => validateWeaponMotion(withFams({ hunter: ['bow', 'bow'] }))).toThrow(/classFamilies\.hunter/);
+    expect(() => validateWeaponMotion(withFams({ hunter: ['bow', 'crossbow', 'knife'] }))).not.toThrow();
+  });
+});
+
+describe('pass RA E2: the attack moves validator', () => {
+  it('the live data has no row yet, and the legionnaire pair keeps its override until its moves land', () => {
+    expect(MOTION.attackMoves).toEqual({});
+    for (const id of ['legionnaire', 'centurion', 'fencer', 'duelist']) expect(MOTION.classes[id].override, id).toEqual({ sword: 'thrust' });
+  });
+
+  it('accepts the fixture moves (the plan\'s hunter example among them)', () => {
+    expect(() => validateWeaponMotion(rawWithMoves())).not.toThrow();
+  });
+
+  it('refuses a family in two moves of one class', () => {
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.families = ['knife', 'bow']; })))
+      .toThrow(/attackMoves\.hunter\.moves\.cut\.families: bow is already played by the move shoot/);
+    // the same family in moves of two classes is fine
+    expect(() => validateWeaponMotion(moved((m) => { m.bard.moves.flourish.families = ['rapier', 'knife', 'sword']; }))).not.toThrow();
+  });
+
+  it('refuses a class with both an attackMoves row and a classes.<id>.override', () => {
+    expect(() => validateWeaponMotion({ ...RAW_MOTION, attackMoves: { legionnaire: FIXTURE_MOVES.legionnaire } }))
+      .toThrow(/attackMoves\.legionnaire: the class also has classes\.legionnaire\.override/);
+    expect(() => validateWeaponMotion({ ...RAW_MOTION, attackMoves: { hunter: FIXTURE_MOVES.hunter } })).not.toThrow();
+  });
+
+  it('refuses a fallback move that is in place, has a projectile, or uses an overlay state', () => {
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.fallback = 'shoot'; }))).toThrow(/attackMoves\.hunter\.fallback: shoot is in place/);
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.projectile = { sprite: 'knife', fromStep: 2 }; })))
+      .toThrow(/attackMoves\.hunter\.fallback: cut has a projectile/);
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.sequence[1].overlay = 'hidden'; })))
+      .toThrow(/attackMoves\.hunter\.fallback: cut uses an overlay state/);
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.sequence[1].overlay = 'shown'; }))).not.toThrow();
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.fallback = 'slice'; }))).toThrow(/attackMoves\.hunter\.fallback: expected the id of one of its moves/);
+  });
+
+  it('refuses a malformed move: path, place, sequence, effects, projectile, ids, unknown keys', () => {
+    const bad = (change: (m: Record<string, Record<string, unknown>>) => void, re: RegExp): void => {
+      expect(() => validateWeaponMotion(moved((m) => change(m.hunter.moves as unknown as Record<string, Record<string, unknown>>)))).toThrow(re);
+    };
+    bad((m) => { m.cut.path = 'classic'; }, /moves\.cut\.path/);
+    bad((m) => { m.cut.place = 'thrown'; }, /moves\.cut\.place/);
+    bad((m) => { m.cut.families = ['sling']; }, /moves\.cut\.families/);
+    bad((m) => { m.cut.sequence = []; }, /moves\.cut\.sequence/);
+    bad((m) => { m.cut.sequence = [{ key: 4, frames: 6 }]; }, /sequence\[0\]\.key/);
+    bad((m) => { m.cut.sequence = [{ key: 1, frames: 0 }]; }, /sequence\[0\]\.frames/);
+    bad((m) => { m.cut.sequence = [{ key: 1, frames: 6, hold: 3 }]; }, /sequence\[0\]\.hold/);
+    bad((m) => { m.shoot.sequence = [{ key: 1, frames: 6, overlay: 'glowing' }]; }, /sequence\[0\]\.overlay/);
+    bad((m) => { m.cut.effects = []; }, /moves\.cut\.effects/);
+    bad((m) => { m.cut.effects = [{ step: 4, effect: 'slash' }]; }, /effects\[0\]\.step/);
+    bad((m) => { m.cut.effects = [{ step: 'arrival', effect: 'slash' }]; }, /effects\[0\]\.step: arrival needs a projectile/);
+    bad((m) => { m.cut.effects = [{ step: 2, effect: 'splash' }]; }, /effects\[0\]\.effect/);
+    bad((m) => { m.shoot.projectile = { sprite: 'arrow', fromStep: 4 }; }, /projectile\.fromStep/);
+    bad((m) => { m.shoot.projectile = { sprite: 'arrow', fromStep: 3, returns: 'yes' }; }, /projectile\.returns/);
+    bad((m) => { m.cut.speed = 2; }, /moves\.cut\.speed: unknown key/);
+    bad((m) => { m.quick_cut = m.cut; delete m.cut; }, /moves\.quick_cut: a move id/);
+    expect(() => validateWeaponMotion(moved((m) => { (m.hunter as unknown as Record<string, unknown>).rest = 'drawn'; }))).toThrow(/attackMoves\.hunter\.rest/);
+    expect(() => validateWeaponMotion(moved((m) => { (m.hunter as unknown as Record<string, unknown>).fallbackGroup = 'club'; }))).toThrow(/fallbackGroup/);
+  });
+
+  it('parses the later phases\' fields: dual, float, mount, a repeated held key, a returning tethered projectile', () => {
+    const later = {
+      gravity_adept: {
+        fallback: 'hover', fallbackGroup: 'float', rest: 'hidden',
+        moves: {
+          hover: { families: ['staff', 'orb'], path: 'lunge', place: 'float', effects: [{ step: 3, effect: 'impact' }],
+            sequence: [{ key: 1, frames: 8 }, { key: 2, frames: 6 }, { key: 2, frames: 10, hold: true }, { key: 1, frames: 4 }, { key: 2, frames: 6 }, { key: 3, frames: 8 }] },
+          throw: { families: ['harpoon'], path: 'place', place: 'mount', sequence: [{ key: 1, frames: 8 }, { key: 2, frames: 6, overlay: 'hidden' }, { key: 3, frames: 8 }],
+            effects: [{ step: 'arrival', effect: 'stab' }, { step: 3, effect: 'blunt' }], projectile: { sprite: 'harpoon', fromStep: 2, returns: true, tether: true } },
+          both: { families: ['sword'], path: 'leap', place: 'dual', sequence: [{ key: 1, frames: 8 }, { key: 2, frames: 6 }], effects: [{ step: 2, effect: 'slash' }] },
+        },
+      },
+    };
+    expect(validateWeaponMotion({ ...RAW_MOTION, attackMoves: later }).attackMoves).toEqual(later);
+  });
+});
+
+describe('pass RA E2: a move\'s animation in the weapon hands table', () => {
+  const hands = RAW_MOTION.weaponHands as { animations: Record<string, string[]>; classes: Record<string, unknown> };
+  const withRow = (row: unknown, animations = hands.animations): unknown =>
+    ({ ...RAW_MOTION, weaponHands: { ...hands, animations, classes: { ...hands.classes, legionnaire: row } } });
+
+  it('accepts attack_mv_<id> without a row in `animations`; its frames are the move\'s six', () => {
+    expect(() => validateWeaponMotion(withRow({ attack_mv_stab: { weaponHand: 'rear' } }))).not.toThrow();
+    expect(() => validateWeaponMotion(withRow({ attack_mv_stab: { weaponHand: 'rear', frames: { mv_stab_k2: { angle: 0 } } } }))).not.toThrow();
+    expect(() => validateWeaponMotion(withRow({ attack_mv_stab: { weaponHand: 'rear', frames: { mv_stab_b3: { at: [30, 40] } } } }))).not.toThrow();
+  });
+
+  it('refuses a frame of another move, an unknown animation, and a move animation listed in `animations`', () => {
+    expect(() => validateWeaponMotion(withRow({ attack_mv_stab: { weaponHand: 'rear', frames: { mv_cut_k2: { angle: 0 } } } })))
+      .toThrow(/attack_mv_stab\.frames\.mv_cut_k2: not a frame of the animation/);
+    expect(() => validateWeaponMotion(withRow({ attack_stab: { weaponHand: 'rear' } }))).toThrow(/not an animation/);
+    expect(() => validateWeaponMotion(withRow({ attack_mv_Stab: { weaponHand: 'rear' } }))).toThrow(/not an animation/);
+    expect(() => validateWeaponMotion(withRow({ idle: { weaponHand: 'lead' } }, { ...hands.animations, attack_mv_stab: ['mv_stab_k1'] })))
+      .toThrow(/animations\.attack_mv_stab: a move's animation is not listed/);
+  });
+});
+
+describe('pass RA E1: the preview weapons', () => {
+  const raw = parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')) as ItemData[];
+  const spear = raw[0];
+
+  it('one item: the preview spear, a weapon of the spear family nobody equips', () => {
+    const items = validatePreviewWeapons(raw);
+    expect(items.map((i) => [i.id, i.type, i.family, i.usableBy])).toEqual([['preview_spear', 'weapon', 'spear', []]]);
+  });
+
+  it('never a Classic item: no id of items.yaml, every family is one a class family names', () => {
+    const ids = new Set(ITEMS.map((i) => i.id));
+    const fams = new Set(Object.values(MOTION.classFamilies ?? {}).flat());
+    for (const i of validatePreviewWeapons(raw)) {
+      expect(ids.has(i.id), i.id).toBe(false);
+      expect(fams.has(i.family!), `${i.id}: ${i.family} is in a class's classFamilies`).toBe(true);
+    }
+  });
+
+  it('refuses a list that is not one, an id without the prefix, a duplicate, a non-weapon, no family, a usable item', () => {
+    expect(() => validatePreviewWeapons({ items: raw })).toThrow(/expected a list/);
+    expect(() => validatePreviewWeapons([{ ...spear, id: 'spear' }])).toThrow(/starts with preview_/);
+    expect(() => validatePreviewWeapons([{ ...spear, id: 'preview_' }])).toThrow(/starts with preview_/);
+    expect(() => validatePreviewWeapons([spear, spear])).toThrow(/listed twice/);
+    expect(() => validatePreviewWeapons([{ ...spear, type: 'armor' }])).toThrow(/expected a weapon with a family/);
+    expect(() => validatePreviewWeapons([{ ...spear, family: undefined }])).toThrow(/expected a weapon with a family/);
+    expect(() => validatePreviewWeapons([{ ...spear, family: 'sling' }])).toThrow(/preview-weapons\[0\]: ItemData\.family/);
+    expect(() => validatePreviewWeapons([{ ...spear, usableBy: ['warrior'] }])).toThrow(/usableBy must be empty/);
+  });
+});

@@ -3,11 +3,20 @@
  * The family is a weapon's gameplay tag (`items.yaml` `family`); a profile is how a hero uses it in battle.
  */
 import type { WeaponHandsData } from './weaponHands.js';
+import type { ClassMoves } from './attackMoves.js';
 
-/** FF1's families, then Remix's (P6). */
+/** FF1's families, then Remix's (P6), then pass RA's 13 (docs/REMIX_ATTACK_PLAN.md 3). */
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
-  'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool'] as const;
+  'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool',
+  'polearm', 'crossbow', 'pistol', 'whip', 'flail', 'mace', 'kusarigama', 'scythe', 'chakram', 'fan', 'harpoon',
+  'flask', 'orb'] as const;
 export type WeaponFamily = typeof WEAPON_FAMILIES[number];
+
+/** Pass RA (plan 3): the hold groups, the families one rod render stands for. The first seven are the names a
+ *  `<class>@hw` sheet's `bladeHold.groups` already carry; `float` and `mount` have no default family. */
+export const HOLD_GROUPS = ['knife', 'sword', 'fencing', 'heavy', 'pole', 'nunchaku', 'fist', 'longgun', 'bow', 'object',
+  'float', 'mount'] as const;
+export type HoldGroup = typeof HOLD_GROUPS[number];
 
 export const MOTION_PROFILES = ['slash', 'heavy', 'thrust', 'bludgeon', 'flail', 'punch', 'bow', 'gun'] as const;
 export type MotionProfile = typeof MOTION_PROFILES[number];
@@ -26,8 +35,12 @@ export const PROFILE_KEYS = {
 export type DrawnProfile = keyof typeof PROFILE_KEYS;
 export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeon: 'slash' };
 
-/** A profile's atlas frame name, e.g. `slash_strike`. */
-export type ProfileFrame = { [P in DrawnProfile]: `${P}_${typeof PROFILE_KEYS[P][number]}` }[DrawnProfile];
+/** Pass RA (plan 5.1): the keys of a class's move `<id>`: the frames `mv_<id>_k1` .. `k3`, bridges `mv_<id>_b1` .. `b3`. */
+export type MoveKeys = `mv_${string}`;
+export type MoveFrame = `${MoveKeys}_k${1 | 2 | 3}`;
+
+/** A profile's atlas frame name, e.g. `slash_strike`, or a move's key (`mv_stab_k2`). */
+export type ProfileFrame = { [P in DrawnProfile]: `${P}_${typeof PROFILE_KEYS[P][number]}` }[DrawnProfile] | MoveFrame;
 
 /** D-HW43: a family's attack motions, most wanted first: one profile, or an ordered list whose first step the hero's
  *  sheet carries plays (`staff: [heavy, bludgeon]`); only the last step's keys are required of a sheet. */
@@ -42,8 +55,11 @@ export interface ProfileMotion {
   /** Frames each drawn key shows, in play order (60 fps). */
   frames: [number, number, number];
   /** The hit effect `profileEffects` draws on the contact frame. */
-  effect: 'slash' | 'impact' | 'stab' | 'blunt' | 'whip' | 'punch' | 'claw' | 'arrow' | 'shot';
+  effect: HitEffectName;
 }
+
+export const HIT_EFFECTS = ['slash', 'impact', 'stab', 'blunt', 'whip', 'punch', 'claw', 'arrow', 'shot'] as const;
+export type HitEffectName = typeof HIT_EFFECTS[number];
 
 /** `assets/data/weapon-motion.yaml`. */
 export interface WeaponMotionData {
@@ -56,6 +72,12 @@ export interface WeaponMotionData {
   fallback: ChainStep[];
   /** Per class: family -> profile (or list) overrides (U3), and the weapon its party-creation preview shows. */
   classes: Record<string, { override?: Partial<Record<WeaponFamily, ProfileList>>; preview?: string }>;
+  /** Pass RA (plan 3): each hold group's default families; every family is in exactly one. */
+  holdGroups?: Partial<Record<HoldGroup, WeaponFamily[]>>;
+  /** Pass RA (plan 4, 5.1): per class, the weapon families it uses in Remix (the preview's items until RX5). */
+  classFamilies?: Record<string, WeaponFamily[]>;
+  /** Pass RA (plan 5.1): per class, its attack moves. A class with a row plays them instead of the profile map. */
+  attackMoves?: Record<string, ClassMoves>;
   /** D-HW34: the families held upright, foot on the floor, in the standing-hold frames (src/scenes/battle/weapon/idleHold.ts). */
   idleHold?: IdleHoldData;
   /** D-HW36: a weapon that would sink through the ground is turned toward level about its grip (groundRule.ts). */

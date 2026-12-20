@@ -1,6 +1,7 @@
 import type { AssetLoader } from './AssetLoader.js';
 import { validateWeaponMotion } from './schemaValidationWeaponMotion.js';
 import type { WeaponMotionData } from '../types/weapons.js';
+import { validatePreviewWeapons } from './schemaValidationPreviewWeapons.js';
 import type {
   CharacterClassData,
   EnemyData,
@@ -60,6 +61,11 @@ export class DataLoader {
   /** Pass HW: `assets/data/weapon-motion.yaml` (docs/HERO_WEAPON_PLAN.md 2.3). */
   async loadWeaponMotion(path: string): Promise<WeaponMotionData> {
     return validateWeaponMotion(await this.assets.loadYaml<unknown>(path));
+  }
+
+  /** Pass RA: `assets/data/preview-weapons.yaml`, the preview-only weapons (never the item registry's). */
+  async loadPreviewWeapons(path: string): Promise<ItemData[]> {
+    return validatePreviewWeapons(await this.assets.loadYaml<unknown>(path));
   }
 
   async loadSpells(path: string): Promise<SpellData[]> {

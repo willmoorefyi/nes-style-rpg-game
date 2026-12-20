@@ -1,0 +1,60 @@
+/**
+ * Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1, 5.2): a class's attack moves, `weapon-motion.yaml` `attackMoves.<class>`.
+ * A move is one attack animation of one class: the families it plays for, how the hero reaches the enemy, its keys in
+ * play order with their frame counts, the hit effects and the step each lands on. Validated by
+ * src/core/schemaValidationAttackMoves.ts, resolved by src/data/attackMoves.ts.
+ */
+import type { HitEffectName, HoldGroup, WeaponFamily } from './weapons.js';
+
+/** How the hero reaches the enemy: `place` is no advance; the others are the attack choreography's paths. */
+export const MOVE_PATHS = ['place', 'lunge', 'dash', 'leap'] as const;
+export type MovePath = typeof MOVE_PATHS[number];
+
+/** The overlay on one key (plan 5.2): the weapon's sprite, none, the item's second sprite, the item's own frames. */
+export const OVERLAY_STATES = ['shown', 'hidden', 'drawn', 'named'] as const;
+export type OverlayState = typeof OVERLAY_STATES[number];
+
+/** Where the weapon is drawn (plan 5.2). Only `held` is drawn differently from today at RA1. */
+export const MOVE_PLACES = ['held', 'dual', 'float', 'mount'] as const;
+export type MovePlace = typeof MOVE_PLACES[number];
+
+/** One step of a move's sequence: the drawn key (1 to 3, `mv_<id>_k<key>`) and the 60 fps frames it shows.
+ *  `hold`: the key is held still (a frozen beat; the chronomancer's `k2 held`). `overlay`: the state on this step. */
+export interface MoveStep { key: 1 | 2 | 3; frames: number; hold?: boolean; overlay?: OverlayState }
+
+/** A hit effect and the sequence step (1-based; a key may repeat) it lands on, or `arrival` for a projectile's. */
+export interface MoveEffect { step: number | 'arrival'; effect: HitEffectName }
+
+/** A projectile: its sprite, the step it leaves on, whether it comes back to the hand and is tied to it by a line. */
+export interface MoveProjectile { sprite: string; fromStep: number; returns?: boolean; tether?: boolean }
+
+export interface AttackMove {
+  families: WeaponFamily[];
+  path: MovePath;
+  sequence: MoveStep[];
+  effects: MoveEffect[];
+  place: MovePlace;
+  projectile?: MoveProjectile;
+}
+
+export interface ClassMoves {
+  /** The move for a family no move lists: always a plain melee move (no `place` path, projectile or overlay state). */
+  fallback: string;
+  /** The hold group whose grips a weapon outside the lists then uses. */
+  fallbackGroup: HoldGroup;
+  /** The overlay state on READY and every other frame outside a move. */
+  rest: 'shown' | 'hidden';
+  moves: Record<string, AttackMove>;
+}
+
+/** A move id: lower-case letters and digits (it names the frames `mv_<id>_k1`). */
+export const MOVE_ID = /^[a-z][a-z0-9]*$/;
+/** A move's frame name: `mv_<id>_k1..k3` (a key) or `mv_<id>_b1..b3` (a bridge). */
+export const MOVE_FRAME = /^mv_([a-z][a-z0-9]*)_([kb])([123])$/;
+/** A move's animation in `weaponHands`: `attack_mv_<id>`. */
+export const MOVE_ANIM = /^attack_mv_([a-z][a-z0-9]*)$/;
+
+/** The six frames of move `id` in play order: b1, k1, k2, b2, k3, b3 (as the profiles' rows of weaponHands.animations). */
+export function moveFrames(id: string): string[] {
+  return ['b1', 'k1', 'k2', 'b2', 'k3', 'b3'].map((k) => `mv_${id}_${k}`);
+}

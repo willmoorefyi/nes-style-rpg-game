@@ -8,6 +8,8 @@ import type { CharacterClassData, ItemData } from '../types/index.js';
 import {
   KEYS_FROM, PROFILE_KEYS, type ChainStep, type DrawnProfile, type MotionProfile, type WeaponFamily, type WeaponMotionData,
 } from '../types/weapons.js';
+import type { MovePath, MovePlace } from '../types/attackMoves.js';
+import { sheetMoves } from './attackMoves.js';
 
 export interface ClassProfiles {
   /** Weapon families the class can equip (Classic `usableBy`, through `copyOf`). */
@@ -21,6 +23,17 @@ export interface ClassProfiles {
   optional: DrawnProfile[];
   /** D-HW43: what each family (and `unarmed`) plays on the class's sheet; only when the sheet's frames were given. */
   resolved?: Partial<Record<WeaponFamily | 'unarmed', Resolved>>;
+  /** Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): the class's attack moves; only for a class with an `attackMoves` row. */
+  moves?: MoveSummary[];
+  /** Pass RA: the families the class uses in Remix (`classFamilies`); only for a class with a row. */
+  classFamilies?: WeaponFamily[];
+}
+
+/** One move of a class: the frames its sheet must carry (`keys`; the bridges are generated), and whether the sheet
+ *  given carries them (`drawn`; false without a sheet). */
+export interface MoveSummary {
+  id: string; families: WeaponFamily[]; path: MovePath; place: MovePlace; keys: string[]; frames: number[];
+  fallback: boolean; drawn: boolean;
 }
 
 export interface Resolved {
@@ -73,6 +86,14 @@ export function classProfiles(items: readonly ItemData[], classes: readonly Char
     const optional = sorted(chains.flat().map(drawnOf).filter((k) => !drawn.includes(k)), keyOrder);
     out[c.id] = { families, profiles: sorted(chains.flat(), profOrder), drawn, optional };
     const poses = sheets[c.id];
+    const row = motion.attackMoves?.[c.id];
+    if (motion.classFamilies?.[c.id]) out[c.id].classFamilies = motion.classFamilies[c.id];
+    if (row) {
+      const have = sheetMoves(poses ?? []);
+      out[c.id].moves = Object.entries(row.moves).map(([id, m]) => ({ id, families: m.families, path: m.path, place: m.place,
+        keys: [1, 2, 3].map((k) => `mv_${id}_k${k}`), frames: m.sequence.map((s) => s.frames), fallback: id === row.fallback,
+        drawn: have.has(id) }));
+    }
     if (!poses) continue;
     const has = sheetProfiles(poses);
     out[c.id].resolved = Object.fromEntries([...families, null].map((f) => [f ?? 'unarmed', resolveProfile(motion, c.id, f, has)]));

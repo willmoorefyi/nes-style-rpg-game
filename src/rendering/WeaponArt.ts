@@ -118,6 +118,8 @@ const FAMILY_SHAPES: Record<string, string[]> = {
   sword: ['long_sword', 'short_sword'], katana: ['katana', 'long_sword'], great_sword: ['great_sword', 'long_sword'],
   rapier: ['rapier', 'short_sword'], knife: ['knife', 'dagger'], axe: ['axe', 'great_axe'], hammer: ['hammer'],
   staff: ['staff', 'rod'], nunchaku: ['nunchaku', 'staff'], claw: ['claw'],
+  // pass RA: the pole families until each has its own drawn shape
+  spear: ['staff', 'rod'], polearm: ['staff', 'rod'], harpoon: ['staff', 'rod'],
 };
 
 export function standInFor(item: Pick<ItemData, 'family'>, meta: Pick<WeaponAtlasMeta, 'weapons'>): string | null {

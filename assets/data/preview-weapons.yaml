@@ -1,0 +1,15 @@
+# Pass RA (docs/REMIX_ATTACK_PLAN.md E1, E9): preview-only weapons, one per weapon family that has no Classic item yet.
+# Read ONLY by the hero motion preview (a debug scenario's `heroAnim: moves`; src/data/PreviewWeapons.ts), which loops
+# a class's attack moves with the items of its `classFamilies` (weapon-motion.yaml). They are never registered in the
+# item registry: no shop, chest, save or Equip screen can hold one, and `usableBy` stays empty. The real items of
+# each family are Remix data (RX5). An item is shaped as an items.yaml weapon; its id starts with `preview_` and its
+# overlay sprite is its row of assets-src/gen/weapons.yaml.
+- id: preview_spear
+  name: Spear
+  description: "Preview only: the spear family's stand-in."
+  type: weapon
+  family: spear
+  stats:
+    attack: 1
+  price: 0
+  usableBy: []
