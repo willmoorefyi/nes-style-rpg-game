@@ -41,6 +41,23 @@ class Atlas:
         self.w = json.loads((SPR / "weapons-ai.json").read_text())
         self.wpage = Image.open(SPR / self.w["page"]["file"]).convert("RGBA")
         self.pages: dict[int, Image.Image] = {}
+        self.offhand: str | None = None   # pass RA3: the weapon id drawn at a frame's `off` grip (a dual class)
+
+    def off_z(self, cls: str, name: str, g: dict) -> str:
+        """The off-hand weapon's layer: the `off` grip's recorded `z` (HoldAtlas: the animation's `offHand` first)."""
+        return g["z"]
+
+    def _off(self, cls: str, name: str):
+        """Pass RA3 (heldPlacement.ts, place `off`): (the off-hand weapon's image, its top-left on the canvas, its
+        layer) at frame `name`'s `off` grip, point and angle alone (no hold, no ground rule, no fist patch); None
+        without an off-hand weapon or an `off` grip."""
+        g = (self.entry(cls)["grips"].get(name) or {}).get("off")
+        if not g or not self.offhand:
+            return None
+        from gen.weapon_cut import atlas_frame
+        x, y, ww, hh, gx, gy = atlas_frame(self.w["weapons"][self.offhand], g, name)
+        return (self.wpage.crop((x, y, x + ww, y + hh)), (round(PAD + g["x"] - gx), round(PAD + g["y"] - gy)),
+                self.off_z(cls, name, g))
 
     def entry(self, cls: str) -> dict:
         return self.a["sheets"][f"{cls}@hw"]
@@ -75,10 +92,15 @@ class Atlas:
                 im.alpha_composite(two)
                 return im.resize((im.width * S, im.height * S), Image.Resampling.NEAREST), self.entry(cls)["grips"].get(name)
         body, fist, g, w = self._layers(cls, name, weapon)
+        off = self._off(cls, name)      # RA3: the off-hand weapon is next to the body on its layer (PartySpriteView)
         im = Image.new("RGBA", (CELL + 2 * PAD, CELL + 2 * PAD), BG)
         if w and g["z"] == "back":
             im.alpha_composite(*w)
+        if off and off[2] == "back":
+            im.alpha_composite(off[0], off[1])
         im.alpha_composite(body, (PAD, PAD))
+        if off and off[2] == "front":
+            im.alpha_composite(off[0], off[1])
         if w and g["z"] == "front":
             im.alpha_composite(*w)
             im.alpha_composite(fist, (PAD, PAD))
@@ -93,10 +115,10 @@ class Atlas:
         b = body.getchannel("A").getbbox()
         if b:
             boxes.append((b[0] + PAD, b[1] + PAD, b[2] + PAD, b[3] + PAD))
-        if w:
-            wb = w[0].getchannel("A").getbbox()
+        for im, at in ([w] if w else []) + [o[:2] for o in [self._off(cls, name)] if o]:
+            wb = im.getchannel("A").getbbox()
             if wb:
-                boxes.append((wb[0] + w[1][0], wb[1] + w[1][1], wb[2] + w[1][0], wb[3] + w[1][1]))
+                boxes.append((wb[0] + at[0], wb[1] + at[1], wb[2] + at[0], wb[3] + at[1]))
         if not boxes:
             return None
         return min(q[0] for q in boxes), min(q[1] for q in boxes), max(q[2] for q in boxes), max(q[3] for q in boxes)

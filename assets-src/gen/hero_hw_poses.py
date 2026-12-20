@@ -1,7 +1,7 @@
 """Pass HW: flat review sheets in the user's review format (AGENTS.md "Sprite review files", 2026-12-12).
 
   python3 -I assets-src/gen/hero_hw_poses.py <class> [<class> ...] --out DIR [--weapon ID] [--before-after]
-                                             [--name SUFFIX] [--moves]
+                                             [--name SUFFIX] [--moves] [--offhand ID]
 
 Writes DIR/<class>.png: every drawn key of the class's `<class>@hw` sheet (approved/<cls>/hw/battle.json `poses`) at
 once, each tile labelled with its key name, 4x nearest-neighbour on magenta, composed the runtime way
@@ -10,7 +10,8 @@ once, each tile labelled with its key name, 4x nearest-neighbour on magenta, com
 weapon, the old hold over the idle hold, and the ground line (the soles' bottom edge) in cyan.
 `--name SUFFIX` writes DIR/<class>_<SUFFIX>.png (one page a weapon). `--moves` (pass RA, docs/REMIX_ATTACK_PLAN.md 6)
 also writes each attack move of the sheet as the game plays it with the weapon: DIR/<class>_attack_mv_<id>[_SUFFIX].gif,
-_slow.gif and _frames.png.
+_slow.gif and _frames.png. `--offhand ID` (pass RA3, a dual class): weapon ID is drawn in the off hand too, at each
+frame's `off` grip (hero atlas, written by gen/hero_hw_dual.py), on that grip's layer, with no fist patch.
 """
 from __future__ import annotations
 
@@ -78,6 +79,13 @@ class HoldAtlas(Atlas):
         if row:
             return HB.hold_grip(row), False, HN.hand_anim_of(self.hands, name, anim)
         return HN.hand_grip(self.hands, cls, name, anim, self.entry(cls)["grips"].get(name))
+
+    def off_z(self, cls: str, name: str, g: dict) -> str:
+        """Pass RA3 (heldPlacement.ts): the animation's `offHand` layer when the class's row names one, else the
+        `off` grip's recorded `z`."""
+        a = HN.hand_anim_of(self.hands, name, self.anim)
+        hand = (((self.hands or {}).get("classes") or {}).get(cls, {}).get(a) or {}).get("offHand") if a else None
+        return HN.layer_of_hand(hand) if hand else g["z"]
 
     def frame(self, cls: str, name: str, weapon: str | None, anim: str | None = None):
         """Atlas.frame inside animation `anim` (D-HW38)."""
@@ -236,11 +244,13 @@ def main(argv: list[str]) -> int:
     forced = argv[argv.index("--weapon") + 1] if "--weapon" in argv else None
     suffix = "_" + argv[argv.index("--name") + 1] if "--name" in argv else ""
     classes = [a for i, a in enumerate(argv)
-               if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--weapon", "--name"))]
+               if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--weapon", "--name", "--offhand"))]
     if "--before-after" in argv:
         print(before_after(classes, out, forced))
         return 0
     at = HoldAtlas()
+    if "--offhand" in argv:      # pass RA3: a dual class's second weapon, at each frame's `off` grip
+        at.offhand = argv[argv.index("--offhand") + 1]
     for cls in classes:
         print(poses_sheet(at, cls, out, forced, suffix))
         if "--moves" in argv:
