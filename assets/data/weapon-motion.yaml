@@ -182,6 +182,9 @@ twoStick:
       # pass RA (RA2): the ranger copies the ninja's gear (a nunchaku) on its own sheet: its own points, chosen on its
       # READY frame as the three above (the cloak's back edge is at x 57 on the stick's row)
       ranger: {hold: 8, pit: [27, 41], stick: [48, 44], a: 30}
+      # RA3: the beastmaster copies the monk's gear on its own sheet: its own points (the back edge is at x 54 on
+      # the stick's row)
+      beastmaster: {hold: 8, pit: [31, 38], stick: [46, 40], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -369,6 +372,27 @@ weaponHands:
       idle: {weaponHand: lead}
       attack_core: {weaponHand: lead}
       attack_mv_cross: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    beastmaster:
+      # Pass RA (RA3): a new class's sheet, as the legionnaire's: every frame's hold is the drawn rod's (the whip's
+      # handle in the lead hand; the rake keys hold nothing), so no frame is overridden.
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_lash: {weaponHand: lead}
+      attack_mv_cut: {weaponHand: lead}
+      attack_mv_rake: {weaponHand: lead}
       cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
       walk: {weaponHand: lead}
@@ -652,6 +676,7 @@ weaponHands:
     ranger: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     barbarian: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     berserker: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    beastmaster: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
 # D-HW48: a class without a `preview` shows its `copyOf` class's (classes.yaml); an `override` is never inherited.
@@ -719,8 +744,8 @@ classFamilies:
 # moves of a class; a class with a row here and a `classes.<id>.override`; a fallback move that is in place, has a
 # projectile or uses an overlay state. A sheet that does not carry every key of a move plays the family's profile above,
 # down to the core attack key, on the move's path and timing.
-# RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; RA3: the barbarian and the
-# berserker; every other variant class waits for its sheet. A move's `families` may be the literal `any` (every family).
+# RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; RA3: the barbarian, the
+# berserker and the beastmaster; every other variant class waits for its sheet. A move's `families` may be the literal `any` (every family).
 # RA2 (plan 5.2, E4 to E6), for a class with a row only:
 # - `projectile: {sprite, fromStep, returns?, tether?}`: `sprite` is a name of `projectiles.sprites` below (arrow,
 #   shot) or `weapon` (the equipped weapon's own sprite, turned to point along its travel). It leaves as step
@@ -848,6 +873,34 @@ attackMoves:
         effects: [{step: 2, effect: slash, hand: main}, {step: 4, effect: slash, hand: off}]
         resolve: 4
         place: dual
+  # RA3, the beastmaster (the summoner waits for its sheet). A whip cracks in place: the handle drawn back over the
+  # shoulder (key 1, the whip's `wind` frame), the arm snapped forward (key 2, its `snap` frame and the hit), the
+  # follow-through low (key 3, the plain weapon). A knife or an axe cuts on a dash (the axe on the sword group's
+  # grips); a claw and bare hands rake on a lunge (the keys hold no rod: closed fists). Any other weapon (its Classic
+  # nunchaku) plays the cut with the knife group's grips.
+  beastmaster:
+    fallback: cut
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      lash:
+        families: [whip]
+        path: place
+        sequence: [{key: 1, frames: 8, overlay: named, frame: wind}, {key: 2, frames: 6, overlay: named, frame: snap}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: whip}]
+        place: held
+      cut:
+        families: [knife, axe]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      rake:
+        families: [claw]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: claw}]
+        place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).
 # `float` (the gravity line) and `mount` (the automaton line): the weapon at the frame's recorded grip point and angle,

@@ -69,7 +69,13 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
 describe('pass RA E2: the attack moves validator', () => {
   it('the live data: the legionnaire pair has its rows and no override; the fencer pair keeps its override until its moves land', () => {
     const live = MOTION.attackMoves!;
-    expect(Object.keys(live).sort()).toEqual(['barbarian', 'berserker', 'centurion', 'hunter', 'legionnaire', 'ranger']);
+    expect(Object.keys(live).sort()).toEqual(['barbarian', 'beastmaster', 'berserker', 'centurion', 'hunter', 'legionnaire', 'ranger']);
+    // RA3, the beastmaster: the whip cracks in place on its named frames, a knife or an axe cuts, a claw and bare hands rake
+    expect([live.beastmaster.fallback, live.beastmaster.fallbackGroup, Object.keys(live.beastmaster.moves)]).toEqual(['cut', 'knife', ['lash', 'cut', 'rake']]);
+    expect(live.beastmaster.moves.lash).toMatchObject({ families: ['whip'], path: 'place', place: 'held', effects: [{ step: 2, effect: 'whip' }] });
+    expect(live.beastmaster.moves.lash.sequence.map((s) => s.frame)).toEqual(['wind', 'snap', undefined]);
+    expect(resolveMove(MOTION, 'beastmaster', null)).toMatchObject({ id: 'rake', fallback: false, overlay: false });
+    expect(resolveMove(MOTION, 'beastmaster', 'nunchaku')).toMatchObject({ id: 'cut', fallback: true, group: 'knife' });
     // the berserker: the barbarian's row from a leap, on its own six keys
     expect(live.berserker).toEqual({ ...live.barbarian, fallback: 'leap_cross', moves: { leap_cross: { ...live.barbarian.moves.cross, path: 'leap' } } });
     expect(resolveMove(MOTION, 'berserker', null)).toMatchObject({ id: 'leap_cross', fallback: false, overlay: false });

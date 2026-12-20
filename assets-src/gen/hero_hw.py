@@ -346,7 +346,11 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
             if f > 1.0:
                 kk[(job, x)] = kk.get((job, x), k) * f
                 log.append(f"{cls}/{x.lower()}: sized down x{1 / f:.3f} to fit the {CELL[0]}x{CELL[1]} cell")
-                if f > NC.FIT_MAX and (job, x) not in fixed:     # (a key a fix render replaces is not judged)
+                if f > NC.FIT_MAX and x in (r.get("oversize") or ()):
+                    # the recipe row's `oversize` keys: a logged drawing fault, sized down as far as it takes (the
+                    # user's rule: never reject a pose only for size) until a fix render replaces the key
+                    log.append(f"{cls}/{x.lower()}: OVERSIZE: {f:.2f}x too big for the cell, past the {NC.FIT_MAX} limit (recipe `oversize`)")
+                elif f > NC.FIT_MAX and (job, x) not in fixed:     # (a key a fix render replaces is not judged)
                     errors.append(f"{cls}/{x.lower()}: {f:.2f}x too big for the cell (max {NC.FIT_MAX}: redraw the key)")
         for x, f in (lay.get("key_scale") or {}).items():
             # D-HW42b: a key drawn a few % too big for the 80 px cell (a raised arm, a figure lying down) is sized

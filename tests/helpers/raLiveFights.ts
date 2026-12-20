@@ -28,9 +28,9 @@ const ATLAS = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json'
 const WEAPONS = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
 const PREVIEW = validatePreviewWeapons(parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')));
 
-/** The classes that were live when the table was pinned, then each class as it went live (the berserker: its rows
- *  were added with its sheet; the earlier classes' rows did not change). */
-export const LIVE_CLASSES = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker'] as const;
+/** The classes that were live when the table was pinned, then each class as it went live (the berserker and the beastmaster: their rows
+ *  were added with their sheets; the earlier classes' rows did not change). */
+export const LIVE_CLASSES = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster'] as const;
 /** The classes with a `dual` move: their Fights are pinned with an off-hand axe too. */
 export const DUAL_CLASSES: readonly string[] = ['barbarian', 'berserker'];
 /** One weapon a family (the first of items.yaml, else the preview item), then bare hands. */

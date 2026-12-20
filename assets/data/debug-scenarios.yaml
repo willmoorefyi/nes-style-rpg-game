@@ -6110,6 +6110,9 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
+# RA3, the beastmaster pair's loop. The beastmaster is live: the preview whip (lash), then its Classic gear (the
+# nunchaku and staves on the fallback cut), then bare hands (rake). The summoner is not rendered yet: it has no row
+# and no sheet of its own, so it plays the classic profiles on its user sheet.
 - id: ra_beastmaster
   name: "RA3 - beastmaster and summoner, their attack moves looping (the preview whip, their nunchaku and staves, bare hands)"
   party:
@@ -6119,6 +6122,17 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
+# A normal battle, as ra_legionnaire_fight: BEAS cracks the preview whip in place (`showWeapon`: the view and the move
+# only), BEAS2 cuts with a hand axe on a dash (the sword group's grips), BEAS3 rakes bare-handed on a lunge.
+- id: ra_beastmaster_fight
+  name: "RA3 - three beastmasters (the preview whip, a hand axe, bare hands) against two goblins, a normal battle"
+  party:
+    - { class: beastmaster, name: BEAS, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: beastmaster, name: BEAS2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: hand_axe }
+    - { class: beastmaster, name: BEAS3, level: 20, equipment: [leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

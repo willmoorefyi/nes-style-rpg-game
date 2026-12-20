@@ -18,6 +18,7 @@ C (the attack moves; E a fourth move) and D (actions), each three ways: the ROD 
                  key_groups: {KEY: group}, key_copies: {KEY: [group]}, layout: {canvas, keys, boxes, grips, scale},
                  fixes: [{keys, file, sha256, bare, rods, layout}]}]      # one- or two-figure fix renders: hero_hw_newfix.py
       (key_groups: a key whose rod drawing holds another group's rod; `marker_tol` on a file: hero_hw_newcopy.py)
+      (`oversize: [KEY]` on a render row, hand-set: a key past FIT_MAX is sized down to fit and logged, not refused)
 
   python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir> [--fallback-group G]   # every sheet in out/
   python3 -I assets-src/gen/hero_hw_newclass.py lock <class>                # palette + hand colours from sheet A

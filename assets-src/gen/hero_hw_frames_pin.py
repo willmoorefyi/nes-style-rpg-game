@@ -68,7 +68,8 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "hunter": "56b1fe2e5ccad6ce1b59a43e43e2b15b4b34224b66f779836db506f77b5b4f25",
                             "ranger": "6a5b4cf57cf0e1b28cf8fc1189cab71d60c92057759cf0edf931d542918f8855",
                             "barbarian": "dfee96951ae451d30f9ce3c53ef8fe081121f34cda63650edbe3a080e65264a1",
-                            "berserker": "1f55a8f970d9368c68ccabd4f55a18d8e5eea932927d9a927613a89bbdb02517"}
+                            "berserker": "1f55a8f970d9368c68ccabd4f55a18d8e5eea932927d9a927613a89bbdb02517",
+                            "beastmaster": "6a286d67561d0c41638334ef77f9812725f87d08d8557655ef6400b3ce6196ba"}
 
 
 def reimport_digest(man: dict, cls: str) -> str | None:
