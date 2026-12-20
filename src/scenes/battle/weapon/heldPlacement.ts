@@ -34,7 +34,8 @@ export function heldGrip(h: Held, name: string, anim: string | undefined): Blade
  *  `off` (E7): the second weapon of a dual class, at the frame's `off` grip, on that grip's layer (`offZ`: the
  *  animation's `offHand` layer instead). Pass RA-F: on a `front` off grip that says `over`, the frame's cell of the
  *  sheet's off over band (the off fist's own px) is the grip's `over` texture, which the view draws over the weapon,
- *  as a blade hold's; any other off grip has no fist patch. */
+ *  as a blade hold's; any other off grip has no fist patch. The off weapon is rested on the ground as the main
+ *  hand's is (`placeApart`). */
 export type WeaponPlace = 'held' | 'float' | 'mount' | 'off';
 
 /** Frame `name`'s grip for a weapon drawn at `place`. */
@@ -75,4 +76,15 @@ export function placeAngled(h: Held, name: string, g: Grip, frames: readonly Wea
   const p = held ?? placeWeapon(mid ? midGrip(g, mid) : g, moved, WEAPON_SCALE);
   if (!p || foot === undefined || g.drop) return p;
   return restOnGround(p, moved, WEAPON_SCALE, foot, rule);
+}
+
+/** A weapon outside the weapon hand, at grip `g` of frame `name` (point and angle alone: no hold). RA-F, second
+ *  round: the off hand's (`place: off`) is then rested on the ground by the main hand's rule (`restOnGround`, the
+ *  same `groundRule`), but on a frame whose recorded grip is a `drop` (the weapons lie where they fell), as the main
+ *  hand's. A floating or mounted weapon is not in a hand and keeps no ground rule. */
+export function placeApart(h: Held, name: string, g: Grip, frames: readonly WeaponFrame[], place: WeaponPlace): Placement | null {
+  const p = placeWeapon(g, frames, WEAPON_SCALE);
+  const foot = h.hero.footRow;
+  if (!p || place !== 'off' || foot === undefined || h.hero.grips[name]?.drop) return p;
+  return restOnGround(p, frames, WEAPON_SCALE, foot, h.art.motion?.groundRule);
 }

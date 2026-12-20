@@ -42,6 +42,7 @@ class Atlas:
         self.wpage = Image.open(SPR / self.w["page"]["file"]).convert("RGBA")
         self.pages: dict[int, Image.Image] = {}
         self.offhand: str | None = None   # pass RA3: the weapon id drawn at a frame's `off` grip (a dual class)
+        self.rule: dict | None = None     # weapon-motion.yaml `groundRule` (HoldAtlas loads it; none here)
 
     def off_z(self, cls: str, name: str, g: dict) -> str:
         """The off-hand weapon's layer: the `off` grip's recorded `z` (HoldAtlas: the animation's `offHand` first)."""
@@ -49,14 +50,17 @@ class Atlas:
 
     def _off(self, cls: str, name: str):
         """Pass RA3 (heldPlacement.ts, place `off`): (the off-hand weapon's image, its top-left on the canvas, its
-        layer) at frame `name`'s `off` grip, point and angle alone (no hold, no ground rule, no fist patch); None
-        without an off-hand weapon or an `off` grip."""
-        g = (self.entry(cls)["grips"].get(name) or {}).get("off")
+        layer) at frame `name`'s `off` grip, point and angle alone (no hold, no fist patch); None without an off-hand
+        weapon or an `off` grip. With a ground rule (HoldAtlas) it is rested on the ground as the game rests it
+        (heldPlacement.ts `placeApart`, hero_hw_ground.off_place)."""
+        rec = self.entry(cls)["grips"].get(name) or {}
+        g = rec.get("off")
         if not g or not self.offhand:
             return None
-        from gen.weapon_cut import atlas_frame
-        x, y, ww, hh, gx, gy = atlas_frame(self.w["weapons"][self.offhand], g, name)
-        return (self.wpage.crop((x, y, x + ww, y + hh)), (round(PAD + g["x"] - gx), round(PAD + g["y"] - gy)),
+        from gen import hero_hw_ground as HG, hero_hw_hold as HD
+        (x, y, ww, hh, _gx, _gy), at, _i = HG.off_place(self.w["weapons"][self.offhand], rec, name,
+                                                        HD.foot_row(self.a, self.entry(cls)), self.rule)
+        return (self.wpage.crop((x, y, x + ww, y + hh)), (round(PAD + at[0]), round(PAD + at[1])),
                 self.off_z(cls, name, g))
 
     def entry(self, cls: str) -> dict:

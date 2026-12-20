@@ -10,7 +10,8 @@ HoldAtlas) leave out drop grips, named frames and the planted hold. `rule` is we
 
 prints, per case, the final placement HoldAtlas composes ({index, x, y, z} in cell native px, or null); the parity test
 (tests/data/hwGroundParity.test.ts) compares it with the runtime's. D-HW38: a case may name a fourth element, the
-animation the frame plays in.
+animation the frame plays in. With `--off` each case is the OFF hand's weapon of a dual class (the frame's `off`
+grip).
 """
 from __future__ import annotations
 
@@ -72,6 +73,31 @@ def rest(index: int, pos: tuple[float, float], frames: list, foot_row: int, rule
     return None
 
 
+def off_place(wdef: dict, rec: dict, name: str, foot_row: int, rule: dict | None
+              ) -> tuple[list, tuple[float, float], int | None]:
+    """heldPlacement.ts `placeApart`, place `off`: (the weapon's atlas frame, its top-left in cell native px, its
+    angle index or None for a named-frame weapon) of weapon entry `wdef` at the `off` grip of frame `name`'s recorded
+    grip `rec`: the point and angle alone, then rested on the ground like the main hand's, but on a `drop` frame."""
+    from gen.weapon_cut import atlas_frame
+    g = rec["off"]
+    f = atlas_frame(wdef, g, name)
+    pos = (g["x"] - f[4], g["y"] - f[5])
+    if "named" in wdef:
+        return f, pos, None
+    r = None if rec.get("drop") else rest(g["a"], pos, wdef["frames"], foot_row, rule)
+    return (wdef["frames"][r[0]], r[1], r[0]) if r else (f, pos, g["a"])
+
+
+def _off_case(at, cls: str, wid: str, name: str) -> dict | None:
+    """`--off`: the off-hand weapon `wid` on frame `name` as HoldAtlas composes it, or None without an `off` grip."""
+    from gen import hero_hw_hold as HD
+    rec = at.entry(cls)["grips"].get(name) or {}
+    if "off" not in rec:
+        return None
+    _f, pos, i = off_place(at.w["weapons"][wid], rec, name, HD.foot_row(at.a, at.entry(cls)), at.rule)
+    return {"index": i, "x": pos[0], "y": pos[1], "z": at.off_z(cls, name, rec["off"])}
+
+
 def main(argv: list[str]) -> int:
     if "--cases" not in argv:
         print(__doc__)
@@ -85,6 +111,10 @@ def main(argv: list[str]) -> int:
     for case in json.loads(argv[argv.index("--cases") + 1]):
         cls, wid, name = case[:3]
         anim = case[3] if len(case) > 3 else None      # D-HW38: the animation the frame plays in (optional)
+        if "--off" in argv:                            # the off hand of a dual class (the second ground-parity block)
+            at.anim = anim
+            out.append(_off_case(at, cls, wid, name))
+            continue
         p = at.placement(cls, name, wid, anim)
         out.append(None if p is None else {"index": p[0], "x": p[1][0], "y": p[1][1], "z": p[2]})
     print(json.dumps(out))

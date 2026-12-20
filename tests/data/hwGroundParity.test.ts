@@ -130,3 +130,46 @@ describe('D-HW38 weapon hand rules: the runtime and the review twin agree per an
     expect(cases.length).toBeGreaterThanOrEqual(150 * CLASSES.length);
   });
 });
+
+// RA-F, second round (the off hand's ground rule): the OFF hand's weapon of every `dual` class is rested on the ground
+// by the main hand's rule (heldPlacement.ts `placeApart`; twin: hero_hw_ground.off_place, `--off`). Every frame with
+// an `off` grip, a sword and two axes in the off hand; a `drop` frame is left as recorded, as the main hand's.
+describe('RA-F off-hand ground rule: the runtime and the review twin agree on every dual class', () => {
+  const OFF = ['long_sword', 'hand_axe', 'great_axe'];
+  const dual = CLASSES.filter((cls) => Object.values(m.attackMoves?.[cls]?.moves ?? {}).some((mv) => mv.place === 'dual'));
+  const gripsOf = (cls: string): Record<string, Grip> => ((atlas.sheets[`${cls}@hw`] as HwSheetEntry).grips ?? {}) as Record<string, Grip>;
+  const cases: [string, string, string][] = [];
+  for (const cls of dual) for (const w of OFF) for (const [f, g] of Object.entries(gripsOf(cls))) if (g.off) cases.push([cls, w, f]);
+  const py = JSON.parse(execFileSync('python3', ['-I', 'assets-src/gen/hero_hw_ground.py', '--off', '--cases', JSON.stringify(cases)],
+    { encoding: 'utf-8', maxBuffer: 1 << 24 })) as (Py | null)[];
+
+  it(`${cases.length} off-hand cases of ${dual.join(', ')}: every placement and layer equal, none below the tolerance`, () => {
+    expect(dual).toContain('barbarian');
+    expect(py.length).toBe(cases.length);
+    const rule = m.groundRule!;
+    const moved: string[] = [];
+    cases.forEach(([cls, w, f], k) => {
+      const wa = new WeaponArt();
+      wa.setData(weapons, blankPage(weapons.page.w, weapons.page.h), m);
+      const grips = gripsOf(cls);
+      const foot = footRowOf(atlas, `${cls}@hw`);
+      const hero = { ...hwSheet(), id: `${cls}@hw`, grips, footRow: foot, ...holdOf(cls) };
+      const v = new HeroWeaponView(new Sprite(Texture.EMPTY), hero, wa);
+      v.setWeapon(items.find((i) => i.id === w)!, undefined, { place: 'off' });
+      v.show(f, false);
+      const p = py[k]!;
+      const fr = weapons.weapons[w].frames[p.index];
+      const at = `${cls} ${w} ${f}`;
+      expect([v.box?.x, v.box?.y, v.box?.width, v.box?.height, v.z], at).toEqual([p.x * 2, p.y * 2, fr[2] * 2, fr[3] * 2, p.z]);
+      expect(v.boxAt(f), at).toEqual(v.box);
+      const raw = placeWeapon({ ...grips[f].off!, z: 'back' }, weapons.weapons[w].frames, 2)!;
+      if (grips[f].drop) return expect([p.index, v.box?.y], at).toEqual([raw.index, raw.y]);   // as recorded
+      // the low edge (native px below the soles' bottom edge) after the rule, and whether the rule moved the weapon
+      expect(Math.round(p.y) + fr[3] - (foot + 1), at).toBeLessThanOrEqual(rule.tolerance);
+      if (raw.index !== p.index || raw.y !== v.box?.y) moved.push(at);
+    });
+    // the logged defect: the barbarian's off axe went through the floor on keys 5 and 6 and their bridges
+    for (const f of ['mv_cross_k5', 'mv_cross_b5', 'mv_cross_k6', 'mv_cross_b6']) expect(moved).toContain(`barbarian hand_axe ${f}`);
+    expect(moved.length).toBeGreaterThanOrEqual(10);
+  });
+});

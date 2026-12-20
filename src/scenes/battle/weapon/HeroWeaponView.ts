@@ -23,7 +23,7 @@ import { namedFrame, namedStepFrame, placeNamed, placeWeapon, placeholderBar, un
 import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
 import { classOfSheet } from './weaponProfiles.js';
 import { holdOf, type HoldPlace, type HoldVia } from './bladeHold.js';
-import { heldIdle, placeAngled, placedGrip, type Held, type WeaponPlace } from './heldPlacement.js';
+import { heldIdle, placeApart, placeAngled, placedGrip, type Held, type WeaponPlace } from './heldPlacement.js';
 import type { NamedStepFrame } from '../../../types/attackMoves.js';
 
 /** Pass RA E6: how the weapon is drawn on a frame. */
@@ -136,9 +136,10 @@ export class HeroWeaponView {
       this.weapon.texture = (stone ? wf.named.stone : wf.named.textures)[k];
       return placeNamed(g, f, WEAPON_SCALE);
     }
-    // RA3: a floating, mounted or off-hand weapon sits at its grip point and angle alone (no hold, no ground rule)
+    // RA3: a floating, mounted or off-hand weapon sits at its grip point and angle alone (no hold); the off hand's
+    // is rested on the ground as the main hand's (heldPlacement.ts `placeApart`)
     const p = lay ? placeWeapon(lay.held, wf.frames, WEAPON_SCALE)
-      : this.where !== 'held' ? placeWeapon(g, wf.frames, WEAPON_SCALE) : placeAngled(this.held, name, g, wf.frames, this.anim, this.hold);
+      : this.where !== 'held' ? placeApart(this.held, name, g, wf.frames, this.where) : placeAngled(this.held, name, g, wf.frames, this.anim, this.hold);
     if (p) this.weapon.texture = (stone ? wf.stone : wf.textures)[p.index];
     return p;
   }
@@ -154,7 +155,7 @@ export class HeroWeaponView {
       const f = wf.named.frames[this.style.named ? namedStepFrame(this.style.named) : namedFrame(name)];
       return f ? placeNamed(g, f, WEAPON_SCALE).box : null;
     }
-    if (this.where !== 'held') return placeWeapon(g, wf.frames, WEAPON_SCALE)?.box ?? null;
+    if (this.where !== 'held') return placeApart(this.held, name, g, wf.frames, this.where)?.box ?? null;
     return placeAngled(this.held, name, g, wf.frames, hg.anim, holdOf(hg))?.box ?? null;
   }
 
