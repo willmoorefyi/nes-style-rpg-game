@@ -83,16 +83,22 @@ export interface FightState {
   flash: Container; lines: string[]; sounds: number; presented: number;
 }
 
-/** The barbarian's sheet entry with a six-key `cross` (pass RA-F; the live sheet has three keys until its render
- *  lands): keys 4 to 6 and their bridges added with the grips of keys 2 and 3, and an off over band whose cells are
- *  the frames with a `front` off grip. */
+/** Frames of the fixture sheet whose off grip is put on the front layer (the first two swings and their bridges). */
+export const FRONT_OFF = ['mv_cross_k1', 'mv_cross_k2', 'mv_cross_b2', 'mv_cross_k3', 'mv_cross_b3', 'mv_cross_k4'];
+
+/** The barbarian's six-key sheet entry as a fixture for the off hand's fist patch (pass RA-F): the live sheet (six
+ *  keys since its sheet C6 landed) with the off grip of `FRONT_OFF` on the front layer, whatever the render has
+ *  there, and an off over band (at band row 6) whose cells are the frames with a `front` off grip. */
 export function sixKeyBarbarian(): HeroSheetFrames {
   const live = ATLAS.sheets['barbarian@hw'] as HwSheetEntry;
   const grips = { ...live.grips };
-  const add = { mv_cross_k4: 'mv_cross_k2', mv_cross_k5: 'mv_cross_k3', mv_cross_k6: 'mv_cross_k3', mv_cross_b4: 'mv_cross_b2', mv_cross_b5: 'mv_cross_b3', mv_cross_b6: 'mv_cross_b3' };
-  for (const [name, from] of Object.entries(add)) grips[name] = grips[from];
-  for (const [name, g] of Object.entries(grips)) if (g.off?.z === 'front') grips[name] = { ...g, off: { ...g.off, over: true } };
-  const entry: HwSheetEntry = { ...live, poses: [...live.poses!, ...Object.keys(add)], grips, offOverRow: 6 };
+  for (const name of FRONT_OFF) if (grips[name]?.off) grips[name] = { ...grips[name], off: { ...grips[name].off!, z: 'front' } };
+  for (const [name, g] of Object.entries(grips)) {
+    if (!g.off) continue;
+    const { over: _over, ...off } = g.off;
+    grips[name] = { ...g, off: off.z === 'front' ? { ...off, over: true } : off };
+  }
+  const entry: HwSheetEntry = { ...live, grips, offOverRow: 6 };
   return realSheet('barbarian@hw', { ...ATLAS, sheets: { ...ATLAS.sheets, 'barbarian@hw': entry } });
 }
 

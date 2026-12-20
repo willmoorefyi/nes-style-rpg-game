@@ -70,10 +70,12 @@ describe('pass RA E2: the attack moves validator', () => {
   it('the live data: the legionnaire pair has its rows and no override; the fencer pair keeps its override until its moves land', () => {
     const live = MOTION.attackMoves!;
     expect(Object.keys(live).sort()).toEqual(['barbarian', 'centurion', 'hunter', 'legionnaire', 'ranger']);
-    // RA3, the barbarian: one move for every family (`families: any`), a weapon in each hand, on a lunge
+    // RA3, the barbarian: one move for every family (`families: any`), a weapon in each hand, on a lunge; six keys
+    // since the first feedback round: a swipe a hand (steps 2 and 4), presented on the second
     expect([live.barbarian.fallback, live.barbarian.fallbackGroup, live.barbarian.rest, Object.keys(live.barbarian.moves)]).toEqual(['cross', 'sword', 'shown', ['cross']]);
-    expect(live.barbarian.moves.cross).toMatchObject({ families: 'any', path: 'lunge', place: 'dual', effects: [{ step: 2, effect: 'slash' }] });
-    expect(live.barbarian.moves.cross.sequence).toEqual([{ key: 1, frames: 8 }, { key: 2, frames: 6 }, { key: 3, frames: 10 }]);
+    expect(live.barbarian.moves.cross).toMatchObject({ families: 'any', path: 'lunge', place: 'dual', resolve: 4,
+      effects: [{ step: 2, effect: 'slash', hand: 'main' }, { step: 4, effect: 'slash', hand: 'off' }] });
+    expect(live.barbarian.moves.cross.sequence).toEqual([{ key: 1, frames: 8 }, { key: 2, frames: 6 }, { key: 3, frames: 6 }, { key: 4, frames: 6 }, { key: 5, frames: 8 }, { key: 6, frames: 8 }]);
     for (const f of WEAPON_FAMILIES) expect(resolveMove(MOTION, 'barbarian', f), f).toMatchObject({ id: 'cross', fallback: false });
     expect(resolveMove(MOTION, 'barbarian', null)).toMatchObject({ id: 'cross', fallback: false, overlay: false });
     // `any` owns every family: a second move may list none, and anything else than a list or `any` is refused

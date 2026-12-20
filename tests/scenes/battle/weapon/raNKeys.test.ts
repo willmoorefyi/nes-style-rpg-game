@@ -51,7 +51,8 @@ describe('pass RA-F: a move of up to six keys, the pure parts', () => {
     expect(moveFrames('stab')).toEqual(['b1', 'k1', 'k2', 'b2', 'k3', 'b3'].map((k) => `mv_stab_${k}`));
     expect(moveFrames('cross', 6)).toEqual(['b1', 'k1', 'k2', 'b2', 'k3', 'b3', 'k4', 'b4', 'k5', 'b5', 'k6', 'b6'].map((k) => `mv_cross_${k}`));
     expect(classMoveFrames(SIX, 'barbarian', 'cross')).toHaveLength(12);
-    expect(classMoveFrames(MOTION, 'barbarian', 'cross')).toEqual(moveFrames('cross'));
+    expect(classMoveFrames(MOTION, 'barbarian', 'cross')).toEqual(moveFrames('cross', 6));     // live since its sheet C6
+    expect(classMoveFrames(MOTION, 'legionnaire', 'stab')).toEqual(moveFrames('stab'));
     expect(classMoveFrames(MOTION, 'warrior', 'cross')).toEqual(moveFrames('cross'));          // no row: three keys
     expect(['mv_cross_k6', 'mv_cross_b6', 'mv_cross_k7', 'mv_cross_b0'].map((f) => MOVE_FRAME.test(f))).toEqual([true, true, false, false]);
   });
@@ -60,7 +61,8 @@ describe('pass RA-F: a move of up to six keys, the pure parts', () => {
     expect([moveKeyCount(cross), hitStep(cross), resolveStep(cross), presentDelay(cross)]).toEqual([6, 2, 4, 12]);
     for (const cls of Object.keys(MOTION.attackMoves!)) {
       for (const [id, m] of Object.entries(MOTION.attackMoves![cls].moves)) {
-        expect([moveKeyCount(m), resolveStep(m), presentDelay(m)], `${cls}.${id}`).toEqual([3, hitStep(m), 0]);   // the live rows: as before
+        // the live rows: three keys, presented on the hit, but the barbarian's six-key cross (its second swing)
+        expect([moveKeyCount(m), resolveStep(m), presentDelay(m)], `${cls}.${id}`).toEqual(cls === 'barbarian' ? [6, 4, 12] : [3, hitStep(m), 0]);
       }
     }
     const late: AttackMove = { ...cross, resolve: 6 };
@@ -69,10 +71,11 @@ describe('pass RA-F: a move of up to six keys, the pure parts', () => {
 
   it('a sheet carries a move only with every key the move draws; without them the class plays its profile keys, as ever', () => {
     const live = sheetPoses('barbarian');
-    expect([sheetHasMove(live, 'cross'), sheetHasMove(live, 'cross', 6), sheetHasMove(sixKeyBarbarian().poses, 'cross', 6)]).toEqual([true, false, true]);
+    const three = live.filter((p) => !/^mv_cross_[kb][456]$/.test(p));                         // the sheet as it was with three keys
+    expect([sheetHasMove(three, 'cross'), sheetHasMove(three, 'cross', 6), sheetHasMove(live, 'cross', 6), sheetHasMove(sixKeyBarbarian().poses, 'cross', 6)]).toEqual([true, false, true, true]);
     const sword = weaponOfFamily('sword');
     expect(heroKeys(SIX, 'barbarian', sword, sixKeyBarbarian().poses).keys).toBe('mv_cross');
-    expect(heroKeys(SIX, 'barbarian', sword, live).keys).toBe('attack');                       // three keys on the sheet: the core attack frames
+    expect(heroKeys(SIX, 'barbarian', sword, three).keys).toBe('attack');                      // three keys on the sheet: the core attack frames
     expect(heroKeys(MOTION, 'barbarian', sword, live).keys).toBe('mv_cross');
   });
 
@@ -105,11 +108,13 @@ describe('pass RA-F: the validator\'s new rules', () => {
   };
   const steps = (...keys: number[]) => keys.map((key) => ({ key, frames: 6 }));
 
-  it('accepts the six-key row; the live rows have neither `resolve` nor a `hand`', () => {
+  it('accepts the six-key row, which is the barbarian\'s live row; the other live rows have neither `resolve` nor a `hand`', () => {
     expect(cross.resolve).toBe(4);
     expect(cross.effects.map((e) => e.hand)).toEqual(['main', 'off']);
-    for (const row of Object.values(MOTION.attackMoves!)) {
-      for (const m of Object.values(row.moves)) expect([m.resolve, m.effects.some((e) => e.hand)]).toEqual([undefined, false]);
+    expect(MOTION.attackMoves!.barbarian).toEqual(SIX.attackMoves!.barbarian);
+    for (const [cls, row] of Object.entries(MOTION.attackMoves!)) {
+      if (cls === 'barbarian') continue;
+      for (const m of Object.values(row.moves)) expect([m.resolve, m.effects.some((e) => e.hand)], cls).toEqual([undefined, false]);
     }
   });
 

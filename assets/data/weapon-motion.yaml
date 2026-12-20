@@ -796,9 +796,11 @@ attackMoves:
         projectile: {sprite: weapon, fromStep: 3}
         effects: [{step: arrival, effect: stab}]
         place: held
-  # RA3, the barbarian (the berserker waits for its sheet). One move for every family (`families: any`): both arms
-  # wide (key 1), the two weapons crossing in front (key 2, the hit, drawn once a hand that holds an item), the
-  # follow-through low (key 3). The off hand's weapon sits at the frame's `off` grip (`place: dual`).
+  # RA3, the barbarian (the berserker waits for its sheet). One move for every family (`families: any`), six keys
+  # since the first feedback round (two swings): both weapons drawn back (key 1), the main-hand weapon swung across
+  # (key 2, its swipe), the main arm through and the off arm raised (key 3), the off-hand weapon swung across (key 4,
+  # its swipe, drawn only when the off hand holds an item; the number and the enemy's reaction land here, `resolve`),
+  # the off arm through (key 5), both low (key 6). The off hand's weapon sits at the frame's `off` grip (`place: dual`).
   barbarian:
     fallback: cross
     fallbackGroup: sword
@@ -807,8 +809,9 @@ attackMoves:
       cross:
         families: any
         path: lunge
-        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 10}]
-        effects: [{step: 2, effect: slash}]
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 6}, {key: 4, frames: 6}, {key: 5, frames: 8}, {key: 6, frames: 8}]
+        effects: [{step: 2, effect: slash, hand: main}, {step: 4, effect: slash, hand: off}]
+        resolve: 4
         place: dual
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

@@ -71,8 +71,8 @@ barbarian:
     tool: ChatGPT (user Drive pipeline)
   - bare:
       file: user_art/barbarian/hw/hw-barbarian-c-bare.png
-      keys: [MV_CROSS_K1, MV_CROSS_K2, MV_CROSS_K3]
-      sha256: 34e7327d9aa65931bc431882d4ed133a31e915196e19af4a986cea8b0401981a
+      keys: [MV_CROSS_K1, MV_CROSS_K2, MV_CROSS_K3, MV_CROSS_K4, MV_CROSS_K5, MV_CROSS_K6]
+      sha256: 457fb4cdbf94f31ee8b97394008d7773e4015d4d498a084284470258e0b2dfc5
     copies: []
     file: user_art/barbarian/hw/hw-barbarian-c.png
     job: c
@@ -80,23 +80,29 @@ barbarian:
       MV_CROSS_K1: []
       MV_CROSS_K2: []
       MV_CROSS_K3: []
+      MV_CROSS_K4: []
+      MV_CROSS_K5: []
+      MV_CROSS_K6: []
     layout:
       boxes:
-        MV_CROSS_K1: [6, 134, 506, 634]
-        MV_CROSS_K2: [518, 134, 1018, 634]
-        MV_CROSS_K3: [1030, 134, 1530, 634]
-      canvas: [1536, 768]
-      grips: {MV_CROSS_K1: front, MV_CROSS_K2: front, MV_CROSS_K3: front}
-      keys: [MV_CROSS_K1, MV_CROSS_K2, MV_CROSS_K3]
-      model_heights: {MV_CROSS_K1: 68, MV_CROSS_K2: 61, MV_CROSS_K3: 59}
+        MV_CROSS_K1: [6, 6, 506, 506]
+        MV_CROSS_K2: [518, 6, 1018, 506]
+        MV_CROSS_K3: [1030, 6, 1530, 506]
+        MV_CROSS_K4: [6, 518, 506, 1018]
+        MV_CROSS_K5: [518, 518, 1018, 1018]
+        MV_CROSS_K6: [1030, 518, 1530, 1018]
+      canvas: [1536, 1024]
+      grips: {MV_CROSS_K1: front, MV_CROSS_K2: front, MV_CROSS_K3: front, MV_CROSS_K4: front, MV_CROSS_K5: front, MV_CROSS_K6: front}
+      keys: [MV_CROSS_K1, MV_CROSS_K2, MV_CROSS_K3, MV_CROSS_K4, MV_CROSS_K5, MV_CROSS_K6]
+      model_heights: {MV_CROSS_K1: 68, MV_CROSS_K2: 61, MV_CROSS_K3: 59, MV_CROSS_K4: 59, MV_CROSS_K5: 59, MV_CROSS_K6: 59}
       scale: 4.0
     marker: rod
-    rod_angles: {MV_CROSS_K1: 137.9, MV_CROSS_K2: 338.7, MV_CROSS_K3: 195.7}
+    rod_angles: {MV_CROSS_K1: 137.9, MV_CROSS_K2: 338.7, MV_CROSS_K3: 195.7, MV_CROSS_K4: 195.7, MV_CROSS_K5: 195.7, MV_CROSS_K6: 195.7}
     second_rod:
-      keys: [MV_CROSS_K1, MV_CROSS_K2, MV_CROSS_K3]
+      keys: [MV_CROSS_K1, MV_CROSS_K2, MV_CROSS_K3, MV_CROSS_K4, MV_CROSS_K5, MV_CROSS_K6]
       shaft: '#FFFF00'
       tip: '#0000FF'
-    sha256: 2ea397ae068580b746a043c50a7254984d8956097172ddb0ec9719b76c12bc67
+    sha256: dc8531c5187ec2252f89cfa3fe731a57d0ce0130ddd0ef7929a1ab335eae1a3f
     sheet: C
     tool: ChatGPT (user Drive pipeline)
   - bare:
