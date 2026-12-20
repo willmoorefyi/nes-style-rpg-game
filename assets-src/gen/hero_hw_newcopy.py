@@ -60,12 +60,14 @@ def snap(rgb: np.ndarray, tol: float) -> np.ndarray:
 
 
 def layout_grips(lay: dict) -> dict:
+    from gen import hero_grip_float as GF
     figs = (lay.get("newclass") or {}).get("figures") or {}
     out = {}
     for x in lay["keys"]:
         kind = lay["grips"][x]
         if x in figs:
             kind = "none" if figs[x].get("rod") is None else ("front" if kind == "none" else kind)
+            kind = GF.kind_of(figs[x], kind)     # a rod no hand holds (hero_grip_float.py)
         out[x] = kind
     return out
 

@@ -3,7 +3,8 @@
  * `holdGroups` (every family in exactly one known group), `classFamilies` (known families, none twice) and
  * `attackMoves`. A class's moves: a known `fallback` move, `fallbackGroup`, `rest`, and per move its families, path,
  * sequence, effects, place and projectile. Refused: a family in two moves of one class; a class with both a row here
- * and a `classes.<id>.override`; a fallback move that is in place, has a projectile or uses an overlay state.
+ * and a `classes.<id>.override`; a fallback move that is in place, has a projectile or uses an overlay state (but
+ * for a class whose fallback group is `float` or `mount`: no hand holds its weapon, so it has no melee move).
  * Pass RA-F: a move draws keys 1 to n (n at most 6), each at least once; `resolve` is a step from the first effect's
  * to the last, never with an `arrival` first effect; an effect's `hand` only on a `place: dual` move.
  */
@@ -95,6 +96,9 @@ export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, 
     need(r.rest === 'shown' || r.rest === 'hidden', `${at}.rest: expected shown or hidden`);
     need(typeof r.fallback === 'string' && isObj(moves[r.fallback]), `${at}.fallback: expected the id of one of its moves`);
     const fb = moves[r.fallback as string] as Record<string, unknown>;
+    // RA3 (plan 5.1): a class whose weapon no hand holds (fallback group float or mount: the gravity and automaton
+    // lines) has no melee move: it names its plainest move, which the rules below do not judge
+    if (r.fallbackGroup === 'float' || r.fallbackGroup === 'mount') continue;
     need(fb.path !== 'place', `${at}.fallback: ${String(r.fallback)} is in place (path: place); the fallback is a plain melee move`);
     need(fb.projectile === undefined, `${at}.fallback: ${String(r.fallback)} has a projectile; the fallback is a plain melee move`);
     need((fb.sequence as Record<string, unknown>[]).every((s) => s.overlay === undefined || s.overlay === 'shown'),

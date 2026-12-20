@@ -19,6 +19,7 @@ C (the attack moves; E a fourth move) and D (actions), each three ways: the ROD 
                  fixes: [{keys, file, sha256, bare, rods, layout}]}]      # one- or two-figure fix renders: hero_hw_newfix.py
       (key_groups: a key whose rod drawing holds another group's rod; `marker_tol` on a file: hero_hw_newcopy.py)
       (`oversize: [KEY]` on a render row, hand-set: a key past FIT_MAX is sized down to fit and logged, not refused)
+      (`base: float` / `mount`: a rod no hand holds, layout grip kind `float`, no hand colours: hero_grip_float.py)
 
   python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir> [--fallback-group G]   # every sheet in out/
   python3 -I assets-src/gen/hero_hw_newclass.py lock <class>                # palette + hand colours from sheet A
@@ -170,7 +171,11 @@ def lock(cls: str) -> list[str]:
         pal = PX.sheet_palette([rgb[m] for m in ms], H.COLORS, H.SEED, detail_px=C.detail_px(rgb, ms, k))
         rec["palette"] = [[int(v) for v in c] for c in pal]
         out.append(f"{cls}: palette locked from sheet A's bare copy ({len(rec['palette'])} colours)")
-    if not rec.get("hand_colours"):
+    from gen import hero_grip_float as GF
+    if GF.no_hands(rec):     # no hand is on a floating rod: nothing to lock (the cut reads none)
+        rec["hand_colours"] = []
+        out.append(f"{cls}: no hand colours (base group `{rec['base']}`: no hand holds the rod)")
+    elif not rec.get("hand_colours"):
         trial = {**rec, "renders": [{k: v for k, v in r.items() if k not in ("bare", "rods", "fixes")} for r in rec["renders"]]}
         _frames, info = H.cut(cls, rec=trial)
         rec["hand_colours"] = info["hand_colours"]
@@ -197,6 +202,8 @@ def selftest() -> list[str]:
     from gen import hero_hw_dual_over as DO
     from gen import hero_hw_newfix as NX
     from gen import hero_hw_newmoves as NM
+    from gen import hero_grip_float as GF
+    bad += GF.selftest()
     bad += NM.selftest() + NX.selftest(full=False) + DO.selftest()     # (the fixes on real sheets: hero_hw_newfix.py selftest)
     bad += NG.selftest() + NCP.selftest()
     bad += NF.selftest()

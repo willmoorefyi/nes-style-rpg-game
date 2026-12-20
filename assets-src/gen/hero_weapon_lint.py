@@ -193,6 +193,7 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
     e, cells = _cells(a, cls)
     meta_dir = meta_dir or Path(__file__).resolve().parent / "approved" / cls / "hw"
     meta = json.loads((meta_dir / "battle.json").read_text())
+    from gen import hero_grip_float as GF
     cols = meta.get("hand_colours") or []
     res: dict[str, list[dict]] = {}
     hands: dict[str, dict] = {}
@@ -204,7 +205,9 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
         hm = HH._mask(cell, cols) if cols else cell[..., 3] > 0
         ys, xs = np.nonzero(hm)
         d = math.sqrt(float(((xs + 0.5 - g["x"]) ** 2 + (ys + 0.5 - g["y"]) ** 2).min())) if len(xs) else 99.0
-        if d > HAND_R:
+        if GF.floats(meta, n):
+            pass        # pass RA: a rod no hand holds (hero_grip_float.py): the grip is the rod's point, off every fist
+        elif d > HAND_R:
             # D-HW42b: a rod copy's grip is the drawn rod's; where the holding hand is hidden behind the body (no hand
             # px within reach, the rod still read) the miss is a warning up to 6 px
             rodg = meta.get("rod_scheme") and d <= 6.0 and ((meta.get("grips", {}).get(n) or {}).get("rod") or n not in meta["poses"])     # ... or a bridge between two rod grips
@@ -212,7 +215,8 @@ def lint_class(cls: str, a=None, w=None, wpage=None, meta_dir: Path | None = Non
         h = HH.settle(cell, (g["x"], g["y"]), cols, max_move=None if n in meta["poses"] else HH.BRIDGE_MOVE) if cols else {"ok": False, "why": "no hand colours"}
         hands[n] = h
         if not h["ok"]:
-            fl.append(_flag("found", "warn", f"no hand found ({h['why']}): the angle is the brief's"))
+            if not GF.floats(meta, n):     # (a floating rod has no hand to find)
+                fl.append(_flag("found", "warn", f"no hand found ({h['why']}): the angle is the brief's"))
         elif h["forearm"] is not None and g.get("align") not in ("locked", "rod"):
             # a locked grip was placed by a person; a rod grip's angle is the drawn rod's (D-HW42: the rod copy is the
             # weapon's line, never the hand solver's)

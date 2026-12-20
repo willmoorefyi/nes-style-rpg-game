@@ -39,7 +39,8 @@ LIMIT = 2.0
 
 def load(here: Path, r: dict, o: dict, lay: dict, size: tuple[int, int], rec: dict) -> tuple[np.ndarray, dict[str, np.ndarray]]:
     """(the bare copy's RGB at the rod copy's size, {key: its figure mask})."""
-    if not rec.get("palette") or not rec.get("hand_colours"):
+    from gen import hero_grip_float as GF
+    if not rec.get("palette") or not (rec.get("hand_colours") or GF.no_hands(rec)):     # (a float class has no hand on a rod)
         raise SystemExit(f"{o['file']}: a `bare` copy needs the class's `palette` and `hand_colours` locked in the recipe")
     data = (here / o["file"]).read_bytes()
     if hashlib.sha256(data).hexdigest() != o["sha256"]:
@@ -122,7 +123,7 @@ def swap(cls: str, name: str, figs: dict, bare: np.ndarray, grips: dict, hand_co
         ys, xs = np.nonzero(hand)
         gap = float(np.sqrt(((xs - at[0]) ** 2 + (ys - at[1]) ** 2).min())) if len(xs) else 99.0
         row.update({"drift": round(drift, 2), "gap": round(gap, 2), "at": at})
-        if "drop" not in g and (drift > LIMIT or gap > LIMIT):
+        if "drop" not in g and not g.get("float") and (drift > LIMIT or gap > LIMIT):   # (a floating rod: no fist to be at)
             row["flag"] = True
     figs[name] = bare
     log.append(f"{cls}/{name}: body from the bare copy (D-HW44); the rod figure lies on it at {sx:+d}, {sy:+d}"

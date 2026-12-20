@@ -90,10 +90,15 @@ describe('pass HW: the committed @hw sheets', () => {
       expect(Object.keys(hold.frames)).toEqual([]);
       // D-HW42b: a class with flail keys has the nunchaku's own group
       // pass RA (RA2): a new class's own further groups (the hunter pair's bow and long gun) come before `fist`
-      expect(hold.groups!.map((g) => g.name).filter((n) => !['nunchaku', 'bow', 'longgun'].includes(n)))
+      // (RA3: the gravity pair's `float`, the group of a rod no hand holds: no families of its own, no over cell)
+      expect(hold.groups!.map((g) => g.name).filter((n) => !['nunchaku', 'bow', 'longgun', 'float'].includes(n)))
         .toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
-      const own = hold.groups!.map((g) => g.name).filter((n) => ['bow', 'longgun'].includes(n));
-      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : []);
+      const own = hold.groups!.map((g) => g.name).filter((n) => ['bow', 'longgun', 'float'].includes(n));
+      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : ['gravity_adept@hw', 'void_walker@hw'].includes(id) ? ['float'] : []);
+      if (own.includes('float')) {
+        const fl = hold.groups!.find((g) => g.name === 'float')!;
+        expect([fl.families, Object.values(fl.frames).some((r) => (r as { over?: unknown }).over)], id).toEqual([[], false]);
+      }
     }
     const bands = Math.ceil(hero.poses.length / (s.cols ?? hero.poses.length));
     // HW-F F4 (the staff group is on): one table a hold group beside the sword table (`groups`); a group row may be

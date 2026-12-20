@@ -62,11 +62,16 @@ class HoldAtlas(Atlas):
         self.exempt = False
         self.hands = HN.load()
         self.anim: str | None = None          # the animation frame() composes in (None: unknown, the recorded grip)
+        import yaml
+        from gen import hero_grip_float as GF     # pass RA3: a `place: float` class's weapon sits at its grip alone
+        self.floats = GF.float_classes(yaml.safe_load((HD.DATA / "weapon-motion.yaml").read_text()) or {})
 
     def blade(self, cls: str, name: str, weapon: str | None, anim: str | None = None) -> dict | None:
         """HW-S: the blade hold row of frame `name` for `weapon` (its family opted in by the sheet), or None.
         HW-F: inside animation `anim` (else self.anim), resolved as `grip` resolves it: a `<frame>@<animation>` row."""
         a = HN.hand_anim_of(self.hands, name, anim if anim is not None else self.anim)
+        if cls in self.floats:
+            return None
         return HB.hold_for(self.entry(cls).get("bladeHold"), self.families.get(weapon) if weapon else None, name, a)
 
     def grip(self, cls: str, name: str, anim: str | None = None,
@@ -75,6 +80,9 @@ class HoldAtlas(Atlas):
         HW-S: with `weapon`, its blade hold row first (keyed by frame, so the animation only names itself); the fist
         band's patch never belongs to a hold (`patch` False: `_layers` draws the over band's mask instead)."""
         anim = anim if anim is not None else self.anim
+        if cls in self.floats:       # heldPlacement.ts placedGrip: the recorded grip, in front, no fist patch
+            rec = self.entry(cls)["grips"].get(name)
+            return ({**rec, "z": "front"} if rec else None), False, HN.hand_anim_of(self.hands, name, anim)
         row = self.blade(cls, name, weapon, anim)
         if row:
             return HB.hold_grip(row), False, HN.hand_anim_of(self.hands, name, anim)
@@ -103,6 +111,8 @@ class HoldAtlas(Atlas):
         if not g or not weapon or g.get("drop") or "named" in self.w["weapons"][weapon]:
             return None
         frames = self.w["weapons"][weapon]["frames"]
+        if cls in self.floats:       # placeApart: the weapon's own anchor on the point; no hold, no ground rule
+            return g["a"], (g["x"] - frames[g["a"]][4], g["y"] - frames[g["a"]][5]), "front", False, False
         foot = HD.foot_row(self.a, self.entry(cls))
         held = HB.hold_place(self.entry(cls).get("bladeHold"), self.families.get(weapon), name, a)
         if held is not None:                           # HW-F: a hold row is placed by the row alone (placeHold)

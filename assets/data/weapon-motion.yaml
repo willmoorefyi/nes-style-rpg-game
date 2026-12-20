@@ -742,7 +742,8 @@ classFamilies:
 # `fallbackGroup`; bare hands play the move listing `claw`, else `fallback` with no weapon. `rest`: the overlay state
 # outside a move (shown | hidden). `place`: held | dual | float | mount. Refused by the validator: a family in two
 # moves of a class; a class with a row here and a `classes.<id>.override`; a fallback move that is in place, has a
-# projectile or uses an overlay state. A sheet that does not carry every key of a move plays the family's profile above,
+# projectile or uses an overlay state (but for a class whose `fallbackGroup` is float or mount: no hand holds its
+# weapon, it has no melee move and names its plainest). A sheet that does not carry every key of a move plays the family's profile above,
 # down to the core attack key, on the move's path and timing.
 # RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; RA3: the barbarian, the
 # berserker and the beastmaster; every other variant class waits for its sheet. A move's `families` may be the literal `any` (every family).

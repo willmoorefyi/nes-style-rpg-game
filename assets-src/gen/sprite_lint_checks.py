@@ -217,7 +217,7 @@ def check_grip(s: Sheet) -> list[tuple[str, dict]]:
     out = []
     hands = {g.get("hand", "n") for g in s.grips.values() if "at" in g and not g.get("two_hand")}
     for f, g in s.grips.items():
-        if f not in s.frames or "at" not in g:
+        if f not in s.frames or "at" not in g or g.get("float"):     # (pass RA: a floating rod is on no fist, hero_grip_float.py)
             continue
         x, y = g["at"]
         m = s.masks[f]

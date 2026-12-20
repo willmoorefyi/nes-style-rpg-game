@@ -143,6 +143,17 @@ describe('pass RA E2: the attack moves validator', () => {
     expect(() => validateWeaponMotion(moved((m) => { m.hunter.fallback = 'slice'; }))).toThrow(/attackMoves\.hunter\.fallback: expected the id of one of its moves/);
   });
 
+  it('RA3: a class no hand holds a weapon for (fallback group float or mount) names an in-place move with a projectile or an overlay state as its fallback', () => {
+    const hover = (group: string, extra: Record<string, unknown> = {}): unknown => ({ ...RAW_MOTION, attackMoves: { gravity_adept: { fallback: 'hover', fallbackGroup: group, rest: 'shown',
+      moves: { hover: { families: ['orb'], path: 'place', place: 'float', sequence: [{ key: 1, frames: 8 }, { key: 2, frames: 6, overlay: 'hidden' }, { key: 3, frames: 8 }],
+        effects: [{ step: 'arrival', effect: 'impact' }], projectile: { sprite: 'weapon', fromStep: 2, returns: true }, ...extra } } } } });
+    expect(() => validateWeaponMotion(hover('float'))).not.toThrow();
+    expect(() => validateWeaponMotion(hover('mount', { place: 'held' }))).not.toThrow();
+    expect(() => validateWeaponMotion(hover('sword'))).toThrow(/attackMoves\.gravity_adept\.fallback: hover is in place/);
+    expect(() => validateWeaponMotion({ ...RAW_MOTION, attackMoves: { gravity_adept: { fallback: 'none', fallbackGroup: 'float', rest: 'shown',
+      moves: (hover('float') as { attackMoves: { gravity_adept: { moves: unknown } } }).attackMoves.gravity_adept.moves } } })).toThrow(/fallback: expected the id of one of its moves/);
+  });
+
   it('refuses a malformed move: path, place, sequence, effects, projectile, ids, unknown keys', () => {
     const bad = (change: (m: Record<string, Record<string, unknown>>) => void, re: RegExp): void => {
       expect(() => validateWeaponMotion(moved((m) => change(m.hunter.moves as unknown as Record<string, Record<string, unknown>>)))).toThrow(re);

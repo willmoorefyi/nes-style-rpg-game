@@ -35,6 +35,7 @@ import yaml
 from PIL import Image, ImageDraw
 
 from gen import hero_grip as G
+from gen import hero_grip_float as GF
 from gen import hero_grip_rod as GR
 from gen import monster_sheet_cut as C
 from gen import monster_sheet_place as P
@@ -391,7 +392,9 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 fists.append(name)
                 continue
             try:
-                if scheme == "rod":
+                if kind == GF.KIND:     # pass RA: a rod no hand holds, the key's by its layout box (hero_grip_float.py)
+                    g = GF.find(raw, fg, boxes[x], k, f"{cls}/{name}", tip=(by_job[job].get("rod_angles") or {}).get(x))
+                elif scheme == "rod":
                     # D-HW42b: a recipe row's `known: [x, y]` (the job sheet's render px) names the fist where the
                     # rod's own gaps cannot (a guard left on the rod, cyan at both ends)
                     kn = ((rec.get("grips") or {}).get(name) or {}).get("known")
@@ -445,7 +448,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 grips[name] = {"drop": {"at": tc(g["drop"]["x"], g["drop"]["y"]), "angle": g["drop"]["angle"],
                                         "length": g["drop"]["length"]}, "z": "back", "residual": g["residual"]}
             elif g["grips"]:
-                z = {"front": "front", "back": "back", "two_hand": "front", "guided": "front"}[kind]
+                z = {"front": "front", "back": "back", "two_hand": "front", "guided": "front", GF.KIND: "front"}[kind]
                 gs = [{"at": tc(q["x"], q["y"]), "angle": q["angle"], "hand": q["hand"]} for q in g["grips"]]
                 grips[name] = {**gs[0], "z": z, "residual": g["residual"]}
                 if ((rec.get("grips") or {}).get(name) or {}).get("flip"):
@@ -454,7 +457,9 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                     log.append(f"{cls}/{name}: the rod's tip turned to the other end (recipe `flip`)")
                 if scheme == "rod":
                     grips[name].update({"rod": True, "rod_length": g["length"]})
-                    if new:     # pass RA: the layer is the drawing's (a rod over the figure: in front; else behind)
+                    if kind == GF.KIND:     # no hand, no layer rule: the engine's float place draws it in front
+                        grips[name]["float"] = True
+                    elif new:   # pass RA: the layer is the drawing's (a rod over the figure: in front; else behind)
                         grips[name]["z"] = NC.layer(g.get("over_len"), g.get("behind"))
                         log.append(f"{cls}/{name}: {g.get('over_len')} px of rod over the figure, "
                                    f"{g.get('behind', 0.0)} px hidden behind it: held {grips[name]['z']}")
@@ -528,7 +533,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
     DU.settle(grips, off_rel, log, cls)
     from gen import hero_holes as HO
     for n, g in grips.items():   # the marker stick's cut through the fist leaves a hole: filled (plan 11)
-        if "drop" not in g and n in frames:
+        if "drop" not in g and n in frames and not GF.is_float(g):
             frames[n] = HO.fill_near(frames[n], [g.get("at"), g.get("second")], log, f"{cls}/{n}")
     # HW-S WP8a: the native patch layer (gen/hero_hw_patch.yaml), after `place` and the hole fill, before the hand fit;
     # `patch=False` is the unpatched cut gate G13 compares the approved sheet with
@@ -561,7 +566,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 errors.append(f"{cls}/{n}: the `clean` row {row} changes nothing")
             log.append(f"{cls}/{n}: {cnt} px of weapon remnant cleaned (recipe `clean` {row}, D-HW44)")
     for n, g in grips.items():
-        if "drop" not in g:
+        if "drop" not in g and not GF.is_float(g):
             g["fist"] = fist_patch(frames[n], g)
     from gen import hero_bridge_rows as BR
     from gen import hero_drawn as HD
@@ -588,7 +593,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
 def fit_hands(cls: str, frames: dict, grips: dict, rec: dict, log: list[str]) -> list[list[int]]:
     """Plan 11: each grip moved to its drawn fist and angled by its hand (hero_hand), the busy-hand keys stowed."""
     from gen import hero_hand as HH
-    cols = rec.get("hand_colours") or HH.colours(frames, grips)
+    cols = rec.get("hand_colours") or ([] if GF.no_hands(rec) else HH.colours(frames, grips))
     loop_keys = ("walk_a", "walk_b", "walk_c", "walk_d")          # a looping cycle with READY: they lean toward READY's blade (no flips)
     for n in sorted(grips, key=lambda k: (k in loop_keys, ORDER.index(k) if k in ORDER else 99)):
         g = grips[n]
@@ -598,9 +603,10 @@ def fit_hands(cls: str, frames: dict, grips: dict, rec: dict, log: list[str]) ->
             continue
         if "drop" in g:
             continue
-        if g.get("lock"):
+        if g.get("lock") or GF.is_float(g):     # (a floating rod has no hand to fit: its point and angle stand)
             g["fit"] = {"ok": True, "forearm": None, "prox": list(g["at"]), "offset": 0.0, "align": "locked", "n": 0}
-            log.append(f"{cls}/{n}: locked grip {g['at']} at {g['angle']} deg")
+            log.append(f"{cls}/{n}: floating grip {[float(v) for v in g['at']]} at {g['angle']} deg" if GF.is_float(g)
+                       else f"{cls}/{n}: locked grip {g['at']} at {g['angle']} deg")
             continue
         h = HH.settle(frames[n], g["at"], cols)
         if not h["ok"]:

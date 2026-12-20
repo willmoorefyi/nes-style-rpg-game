@@ -235,6 +235,18 @@ function heroAttackLeftInset(): number {
   return Math.max(...main.map(([id, sheet]) => {
     const p = (sheet as { page?: number }).page ?? 0;
     if (!pageImg.has(p)) pageImg.set(p, readRgbaPng(`assets/sprites/${pages[p].file}`));
+    // pass RA (RA3): an `@hw` sheet has its own frame list, columns and texture scale (80 px cells at 1x, wrapped
+    // rows): its attack frame is read there, in screen px (before, its cell was read as a main-layout one, off the sheet's rows)
+    const own = sheet as { poses?: string[]; cols?: number; cell?: [number, number]; texScale?: number };
+    if (own.poses && own.cols && own.cell) {
+      const i = own.poses.indexOf('attack');
+      if (i < 0) return 0;
+      const t = own.texScale ?? meta.scale;
+      const [cw, ch] = own.cell.map(v => v * t);
+      const b = opaqueBounds(pageImg.get(p)!, (i % own.cols) * cw, (sheet.row + Math.floor(i / own.cols)) * ch, cw, ch);
+      if (!b) throw new Error(`battle-characters-ai: ${id} attack frame is empty`);
+      return b[0] * meta.scale / t;
+    }
     const bounds = opaqueBounds(pageImg.get(p)!, col * w, sheet.row * h, w, h);
     if (!bounds) throw new Error(`battle-characters-ai: ${id} attack frame is empty`);
     return bounds[0];
