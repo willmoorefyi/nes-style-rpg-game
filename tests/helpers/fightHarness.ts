@@ -1,0 +1,47 @@
+/**
+ * Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a BattleAnimationController about to play one party Fight against a mocked
+ * state machine, for the tests of the path rule and of a move's timeline.
+ */
+import { vi } from 'vitest';
+import { Container, Graphics } from 'pixi.js';
+import { BattleAnimationController, ANNOUNCE_FRAMES } from '../../src/scenes/battle/BattleAnimationController.js';
+import { holdFrames } from '../../src/scenes/battle/battleTiming.js';
+import type { BattleDisplayManager } from '../../src/scenes/battle/BattleDisplayManager.js';
+import type { BattleStateMachine } from '../../src/battle/BattleStateMachine.js';
+import type { InputManager } from '../../src/core/InputManager.js';
+import type { Window } from '../../src/ui/Window.js';
+
+const box = (x: number): Graphics => { const g = new Graphics(); g.rect(0, 0, 160, 160).fill(0xffffff); g.position.set(x, 300); return g; };
+
+/** `rng` draws the path; `party` is the display's party view (none: as the older controller tests). */
+export function fightHarness(rng: () => number, party?: unknown) {
+  const hero = box(1380);
+  const display = {
+    enemySprites: [box(600)], partySprites: [hero], enemyView: null, ...(party ? { party } : {}),
+    setActorPose: vi.fn(), isRising: () => false, flashHurt: vi.fn(), updatePartyDisplay: vi.fn(), updateEnemySprites: vi.fn(),
+    updatePartySprites: vi.fn(),
+  } as unknown as BattleDisplayManager;
+  let queued = 1;
+  let resolvedAt = -1;
+  let frame = 0;
+  const battle = {
+    allEnemies: [{ displayName: 'Goblin', currentHp: 10 }], allParty: [{ name: 'Hero', currentHp: 30 }],
+    livingEnemies: [{}], livingParty: [{}], isOver: false,
+    get actionQueueLength() { return queued; },
+    peekNextAction: () => (queued > 0 ? { actorId: 'party_0', actorName: 'Hero', actionType: 'fight', targetId: 'enemy_0', targetName: 'Goblin' } : null),
+    isNextActorAlive: () => true, nextActorLosesTurn: () => false,
+    executeNextAction: () => { queued = 0; resolvedAt = frame; return { done: true, damageEvents: [], messages: [{ text: 'Hero hits!' }], missed: false }; },
+    skipRemainingActions: vi.fn(),
+  } as unknown as BattleStateMachine;
+  const win = { contentX: 0, contentY: 0, contentWidth: 292, contentHeight: 400, addChild: vi.fn(), removeChild: vi.fn() } as unknown as Window;
+  const ctrl = new BattleAnimationController(new Container(), battle, display, { isJustPressed: () => false } as unknown as InputManager,
+    win, new Container(), () => {}, vi.fn());
+  ctrl.attackOverride = null;
+  ctrl.attackRng = rng;
+  /** Play until the action resolves; the frames from the first advance frame to the resolving one. */
+  const advance = (): number => {
+    for (frame = 0; frame < 400 && resolvedAt < 0; frame++) ctrl.updateAnimating(1);
+    return resolvedAt + 1 - holdFrames(ANNOUNCE_FRAMES);
+  };
+  return { ctrl, hero, display, advance };
+}
