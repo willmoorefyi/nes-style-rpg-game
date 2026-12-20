@@ -88,8 +88,31 @@ def _iou(a: np.ndarray, b: np.ndarray) -> float:
     return float((a & b).sum()) / max(1, int((a | b).sum()))
 
 
-def prep_copy(copy: np.ndarray, lay: dict):
-    """(fg, boxes, masks | None, error): a type copy's figures matched to the job's keys."""
+def _tidy(m: np.ndarray, k: float) -> np.ndarray:
+    """A figure mask without its loose specks: a piece under 2 x 2 native px that does not touch the largest piece,
+    or one under 6 x 6 that lies more than 6 native px from it (an erased rod's leftover edge px, a tip drawn in a
+    colour off the marker's)."""
+    from gen.pixelize import components
+    lab, n = components(m)
+    if n < 2:
+        return m
+    sizes = np.bincount(lab.ravel())[1:]
+    big = lab == int(sizes.argmax()) + 1
+    keep = big.copy()
+    r = int(round(6 * k))
+    for i, s in enumerate(sizes):
+        if s < 4 * k * k or (lab == i + 1)[big].any():
+            continue
+        ys, xs = np.nonzero(lab == i + 1)
+        near = big[max(0, ys.min() - r):ys.max() + r + 1, max(0, xs.min() - r):xs.max() + r + 1].any()
+        if s >= 36 * k * k or near:
+            keep |= lab == i + 1
+    return keep
+
+
+def prep_copy(copy: np.ndarray, lay: dict, tidy: bool = False):
+    """(fg, boxes, masks | None, error): a type copy's figures matched to the job's keys. `tidy` (a new class's
+    copies, pass RA): loose specks of an erased rod are dropped from each figure."""
     from gen import hero_grip_rod as GR
     from gen import hero_hw as HW
     from gen import monster_sheet_cut as C
@@ -102,10 +125,13 @@ def prep_copy(copy: np.ndarray, lay: dict):
         masks, _rep = C.assign(fg & ~(mark & ~filled), boxes, list(lay["keys"]))
     except SystemExit as e:
         return fg, boxes, None, str(e)
+    if tidy:
+        masks = {x: _tidy(m, float(lay["scale"]) * rs) for x, m in masks.items()}
     return fg, boxes, masks, None
 
 
-def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict) -> tuple[dict, list[str], list[str]]:
+def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict, hidden: bool = False) \
+        -> tuple[dict, list[str], list[str]]:
     """Read one type copy of a job. `keys`: {KEY: {mask (the sword copy's figure), k, raw (its grip, render px),
     kind}}. Returns ({KEY: {x, y (native px in hero_hw's crop frame), angle, length, frac, gaps, iou, drop}}, log,
     errors)."""
@@ -125,7 +151,7 @@ def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict) -> tup
         by = (x0 + (c["raw"][0] - sx0) / c["k"] * k, y1 - (sy1 - c["raw"][1]) / c["k"] * k)
         try:
             g = GR.find(copy, fg, boxes[x], c["kind"], k, f"{name}/{x.lower()}", prior.get(x.lower()), own=m,
-                        known=None if c["kind"] == "drop" else by)
+                        known=None if c["kind"] == "drop" else by, hidden=hidden)
         except G.GripError as e:
             errors.append(str(e))
             continue
@@ -137,6 +163,7 @@ def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict) -> tup
             continue
         out[x] = {"x": (q["x"] - ox) / k + 1, "y": (q["y"] - oy) / k + 1, "angle": float(q["angle"]),
                   "length": float(g["length"]), "frac": g.get("frac"), "gaps": g.get("gaps", 0),
+                  "over_len": g.get("over_len"), "behind": g.get("behind", 0.0),
                   "iou": round(_iou(c["mask"], m), 3), "drop": bool(g["drop"])}
     return out, log, errors
 
@@ -183,20 +210,22 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
         # D-HW42b: a `scheme: rod` class is imported before all its type copies are drawn (a missing type is logged,
         # its group keeps the frame's own rod angle) and may carry a `sword` / `nunchaku` copy (a staff-base class)
         loose = rec.get("scheme") == "rod"
-        TYPES_C = TYPES + (("sword", "nunchaku") if loose else ())
+        from gen import hero_hw_newclass as NC
+        new = NC.is_new(rec)       # pass RA: a new class's group copies (its own groups only; the layer from the copy)
+        TYPES_C = TYPES + (("sword", "nunchaku") if loose else ()) + (tuple(rec.get("groups") or ()) if new else ())
         rods = {t: v for t, v in (r.get("rods") or {}).items() if t in TYPES_C}
         if not rods:
             continue
         keys = {c["key"]: c for n, c in ctx.items() if c["job"] == job and n in grips}
-        for t in TYPES:
+        for t in (r.get("copies") or []) if new else TYPES:
             if t not in rods and t != rec.get("base", "sword"):
                 (log if loose else errors).append(f"{cls}/{job}: no `{t}` rod copy (rods: one per type, D-HW42)")
         copies = {t: HW.source(rods[t]) for t in TYPES_C if t in rods}
-        preps = {t: prep_copy(c, r["layout"]) for t, c in copies.items()}
+        preps = {t: prep_copy(c, r["layout"], tidy=new) for t, c in copies.items()}
         reads, logs = {}, {}
         for _pass in (0, 1):
             for t, c in copies.items():
-                reads[t], logs[t], bad = read_copy(c, preps[t], keys, f"{cls}/{job}/{t}", HW.PRIOR)
+                reads[t], logs[t], bad = read_copy(c, preps[t], keys, f"{cls}/{job}/{t}", HW.PRIOR, hidden=new)
                 logs[t] += [f"type copy: {e}" for e in bad]
             if not sword_fix(keys, reads, grips, log, cls):
                 break
@@ -245,6 +274,16 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
                 else:
                     ent = {"angle": round(ang, 2), "rod_length": v["length"], "frac": frac,
                            "rel": round(((ang - c["angle"] + 180.0) % 360.0) - 180.0, 2)}
+                    if new:
+                        if frac in (0.0, 1.0) and not v["gaps"] and not v["drop"]:
+                            # the visible rod ends in the fist: what is past the fist is hidden (a painted shield),
+                            # so the fist's place along the weapon is not known from this key: the group's own `mid`
+                            ent["frac"] = None
+                            log.append(f"{cls}/{n}: {t}: the rod ends in the fist (its other part hidden): the "
+                                       f"fist's place along it is the group's")
+                        ent["z"] = NC.layer(v.get("over_len"))
+                        log.append(f"{cls}/{n}: {t}: {v.get('over_len')} px of rod over the figure, {v.get('behind')} px "
+                                   f"hidden behind it: held {ent['z']}")
                 g.setdefault("types", {})[t] = ent
     if out_dir is not None and table:
         import json
@@ -297,7 +336,10 @@ def _over(cell: np.ndarray, g: dict, hand_cols) -> np.ndarray:
 NUNCHAKU = ("nunchaku", ("nunchaku",), "nunchaku")
 
 
-def groups_for(names: list[str], base: str = "sword") -> tuple:
+def groups_for(names: list[str], base: str = "sword", scheme: dict | None = None) -> tuple:
+    if (scheme or {}).get("form") == "newclass":      # pass RA: the class's own groups (gen/hero_hw_newclass.py)
+        from gen import hero_hw_newclass as NC
+        return NC.groups_for(scheme)
     gs = [(n, f, ("sword" if n == "sword" and base != "sword" else None if t == base else t)) for n, f, t in GROUPS]
     if any(n.startswith("flail_") for n in names):
         gs.insert(-1, NUNCHAKU)
@@ -310,7 +352,7 @@ HEAVY_MID = 0.15
 
 
 def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols, log: list[str],
-                base: str = "sword") -> tuple[dict, dict[str, np.ndarray]]:
+                base: str = "sword", scheme: dict | None = None) -> tuple[dict, dict[str, np.ndarray]]:
     """The atlas side of the hold of a class imported with type rod copies: (the sheet's `bladeHold` without
     `overRow`, {frame: fist mask}), from the grips alone (no hold table, no grip record). One group per rod type; a
     frame's row is its own grip point (the body's fist), at the type's angle where the frame carries the type (a
@@ -318,7 +360,8 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     A `front` row draws the fist over the weapon. A pole row carries the fist's place along the staff (`mid`)."""
     from gen.hero_hw_atlas import angle_index
     masks: dict[str, np.ndarray] = {}
-    GROUPS_C = groups_for(names, base)
+    GROUPS_C = groups_for(names, base, scheme)
+    new = (scheme or {}).get("form") == "newclass"
     rows: dict[str, dict[str, dict]] = {name: {} for name, _f, _t in GROUPS_C}
     mids = []
     for n in names:
@@ -338,7 +381,16 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                 ty = {"rel": 0.0, "frac": g["frac"]}
             ang = g["angle"] + (ty["rel"] if ty else 0.0)
             row = {"x": g["at"][0], "y": g["at"][1], "a": angle_index(ang), "z": g["z"]}
-            if name == "pole":
+            if new:
+                # pass RA: the layer is the drawing's, per group (a shaft behind a painted shield is behind the body)
+                row["z"] = (ty or {}).get("z", g["z"])
+                if row["z"] == "front" and n not in masks:
+                    m = _over(frames[n], g, hand_cols)
+                    if m.any():
+                        masks[n] = m
+                if row["z"] == "front" and n in masks:
+                    row["over"] = True
+            elif name == "pole":
                 # D-HW44 (item 3): a staff is carried behind the body and swung in front of it: every attack frame's
                 # row is `front` (the fist over the staff where the hand shows), every other frame's is `back`
                 # (the user's rulings, 2026-12-18: DEFEND and READY_GAUGE are the carry frames in front, the fist over)

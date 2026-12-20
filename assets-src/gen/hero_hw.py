@@ -241,8 +241,11 @@ def _crop_origin(m: np.ndarray, k: float) -> tuple[float, float]:
 
 FIX_SCALE_TOL = 0.06   # D-HW32: a fix job is re-sized from its keys' earlier heights past this
 
-def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
-    rec = recipes().get(cls)
+def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str, np.ndarray], dict]:
+    """`rec`: a recipe to cut instead of the file's (hero_hw_newclass.lock's trial cut)."""
+    from gen import hero_hw_newclass as NC
+    rec = rec or recipes().get(cls)
+    new = NC.is_new(rec)      # pass RA E14: the new-class form (gen/hero_hw_newclass.py)
     if not rec:
         raise SystemExit(f"{cls}: no recipe in {RECIPES.name}")
     by_job = {r["job"]: r for r in rec["renders"]}
@@ -254,6 +257,8 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     nat_h: dict[str, float] = {}
     kk: dict[tuple[str, str], float] = {}   # D-HW42: a key's own render px per native px, where its job gives one
     gpx = None
+    errors: list[str] = []
+    hand_m: dict[str, np.ndarray] = {}      # pass RA: per job, the hand-coloured figure px (a rod hidden behind a prop)
     bare_src: dict[str, tuple] = {}
     bare_rep: dict[str, dict] = {}
     for job in jobs:
@@ -283,8 +288,12 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
             from gen import hero_hw_bare as HB
             rows = r["bare"] if isinstance(r["bare"], list) else [r["bare"]]     # one copy, or one per group of keys
             bare_src[job] = [(o, *HB.load(HERE, r, o, lay, (rgb.shape[1], rgb.shape[0]), rec)) for o in rows]
+        # pass RA: a new class's keys are measured on their bodies (the bare copy's figures)
+        body_m = {**masks, **{x: m for _o, _rgb, mb in bare_src.get(job, []) for x, m in mb.items()}} if new else {}
         if job == "a1":
             k, why = P.scale(C.height(masks["READY"]), float(lay["scale"]) * rs, h_old)
+            if new:     # one scale for the class: sheet A's keys against the model's (the guide's) heights
+                k, why = NC.class_scale(float(lay["scale"]) * rs, body_m, lay, k, why)
             gpx = k / rs
         elif lay.get("k_from"):
             # repair D: a hand redraw copies its keys' px out of one recorded job, so it keeps that job's scale (its
@@ -308,6 +317,8 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                     kk[(job, x)] = k
         else:
             k, why = gpx * rs, "a1's render px per guide px"
+            if new:     # ... unless the sheet was drawn at another size than sheet A
+                k, why = NC.sheet_scale(k, body_m, lay, why)
             seen = [C.height(masks[x]) / nat_h[x] for x in lay["keys"] if x in nat_h and nat_h[x] > 0]
             if seen:
                 # D-HW32: a fix job redraws keys an earlier job drew; ChatGPT draws them at its own size (P2: 11-13 %
@@ -315,6 +326,14 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                 kf = float(np.median(seen))
                 if abs(kf / k - 1.0) > FIX_SCALE_TOL:
                     k, why = kf, f"the job's own size: its keys' earlier heights ({len(seen)} keys, {kf / (gpx * rs):.3f}x a1's)"
+        for x in lay["keys"] if new else []:
+            # pass RA: a key too tall or too wide for the cell is sized down to fit (logged; past FIT_MAX an error)
+            f = NC.fit_key(body_m[x], kk.get((job, x), k), CELL, FOOT)
+            if f > 1.0:
+                kk[(job, x)] = kk.get((job, x), k) * f
+                log.append(f"{cls}/{x.lower()}: sized down x{1 / f:.3f} to fit the {CELL[0]}x{CELL[1]} cell")
+                if f > NC.FIT_MAX:
+                    errors.append(f"{cls}/{x.lower()}: {f:.2f}x too big for the cell (max {NC.FIT_MAX}: redraw the key)")
         for x, f in (lay.get("key_scale") or {}).items():
             # D-HW42b: a key drawn a few % too big for the 80 px cell (a raised arm, a figure lying down) is sized
             # down by its layout's factor (render px per native px times f), logged
@@ -325,6 +344,8 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
         k_raw[job] = k
         k_used[job] = {"k": round(k, 4), "why": why, "pieces": rep["pieces"], "specks": rep["specks"]}
         split.append((job, rgb, fg, mark, masks, boxes, k, lay, raw, scheme))
+        if new and rec.get("hand_colours") and rec.get("palette"):
+            hand_m[job] = NC.hand_mask(raw, fg & ~mark, rec)
         for x in lay["keys"]:
             pix.append(rgb[masks[x]])
         det.append(C.detail_px(rgb, [masks[x] for x in lay["keys"]], k))
@@ -336,7 +357,6 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     figs, grips, fills, heights, kinds = {}, {}, {}, {}, {}
     fists: list[str] = []
     tctx: dict[str, dict] = {}      # D-HW42: what a type copy's grip is read against (hero_hw_types.type_grips)
-    errors = []
     last = {x: sp[0] for sp in split for x in sp[7]["keys"]}   # jobs run a1 first, then in order: a fix job's key wins
     for job, rgb, fg, mark, masks, boxes, k_job, lay, raw, scheme in split:
         for x in lay["keys"]:
@@ -358,7 +378,8 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                     # rod's own gaps cannot (a guard left on the rod, cyan at both ends)
                     kn = ((rec.get("grips") or {}).get(name) or {}).get("known")
                     g = GR.find(raw, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name), own=masks[x],
-                                **({"known": tuple(kn)} if kn else {}))
+                                **({"known": tuple(kn)} if kn else {}),
+                                **({"hand": hand_m[job] & masks[x]} if job in hand_m else {}), hidden=new)
                 else:
                     g = G.find(rgb, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name))
             except G.GripError as e:
@@ -406,6 +427,10 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
                     log.append(f"{cls}/{name}: the rod's tip turned to the other end (recipe `flip`)")
                 if scheme == "rod":
                     grips[name].update({"rod": True, "rod_length": g["length"]})
+                    if new:     # pass RA: the layer is the drawing's (a rod over the figure: in front; else behind)
+                        grips[name]["z"] = NC.layer(g.get("over_len"))
+                        log.append(f"{cls}/{name}: {g.get('over_len')} px of rod over the figure, "
+                                   f"{g.get('behind', 0.0)} px hidden behind it: held {grips[name]['z']}")
                     if rec.get("base", "sword") != "sword" and g.get("frac") is not None:
                         grips[name]["frac"] = g["frac"]     # D-HW42b: the base rod is the class's pole (its `mid`)
                 if kind == "two_hand":
@@ -437,7 +462,7 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
             if "second" in g:
                 g["second"] = [round(w - g["second"][0], 2), g["second"][1]]
         log.append(f"{cls}/{n}: mirrored (recipe `mirror`, D-HW19)")
-    names = [n for n in ORDER if n in figs]
+    names = NC.order(ORDER, figs, rec)
     placed, info = place(figs, names, errors, cls, ready_rod)
     frames = dict(zip(names, placed))
     for n, (tx, ty) in zip(names, info["offsets"]):
@@ -514,6 +539,10 @@ def cut(cls: str, patch: bool = True) -> tuple[dict[str, np.ndarray], dict]:
     errors += bad
     if rec.get("scheme") == "rod":
         info["rod_scheme"] = {"base": rec.get("base", "sword")}
+    if new:
+        info["rod_scheme"].update({"form": "newclass", "groups": list(rec.get("groups") or []),
+                                   **({"regroup": rec["regroup"]} if rec.get("regroup") else {})})
+        info["newclass"] = {"moves": NC.move_ids(names), **({"partial": NC.partial(rec)} if NC.partial(rec) else {})}
     if bare_rep:
         info["bare"] = bare_rep
     info.update({"hand_colours": hand_cols, "class": cls, "k": k_used, "old_ready_height": h_old, "native_heights": heights, "grips": grips,
@@ -559,6 +588,11 @@ def fit_hands(cls: str, frames: dict, grips: dict, rec: dict, log: list[str]) ->
             u = np.array([-np.cos(r), -np.sin(r)])
             s_ = float(np.dot(np.array(h["fist"]) - np.array(g["at"]), u))
             s_ = max(-ROD_SLIDE, min(ROD_SLIDE, s_))
+            if rec.get("form") == "newclass":
+                # pass RA: bare arms and legs are the hand's colours, so the hand fit's fist may be an elbow or a
+                # knee: the grip slides to the middle of the hand-coloured run it sits in on the rod's own line
+                from gen import hero_hw_newclass as NC
+                s_ = NC.line_slide(frames[n], g["at"], u, cols)
             at = [round(float(g["at"][0] + u[0] * s_), 2), round(float(g["at"][1] + u[1] * s_), 2)]
             if "second" in g:
                 g["second"] = [round(float(g["second"][0] + at[0] - g["at"][0]), 2), round(float(g["second"][1] + at[1] - g["at"][1]), 2)]
@@ -717,7 +751,9 @@ def meta(info: dict) -> dict:
             **({"bare": info["bare"]} if info.get("bare") else {}),
             # D-HW42b: a class imported from rod copies whose type copies are not all drawn yet (recipe `scheme: rod`,
             # `base`: the weapon type its sheets carry); written only for such a class
-            **({"rod_scheme": info["rod_scheme"]} if info.get("rod_scheme") else {})}
+            **({"rod_scheme": info["rod_scheme"]} if info.get("rod_scheme") else {}),
+            # pass RA E14: a new class's sheet (gen/hero_hw_newclass.py): the moves it draws, and what is not imported yet
+            **(info.get("newclass") or {})}
 
 
 def review(cls: str, frames: dict, info: dict, out: Path, s: int = 4) -> Path:
