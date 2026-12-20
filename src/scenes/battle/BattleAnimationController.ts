@@ -215,16 +215,16 @@ export class BattleAnimationController {
     }
   }
   /** Run the action in the state machine and start its effect (the status diff snapshots every combatant around it);
-   *  it is presented now, or at the effect's impact frame. */
+   *  it is presented now, or at the effect's impact frame (a move: as its `resolve` step starts). */
   private resolveAction(): void {
     this.resolved = this.early ?? this.execute();
     this.early = null;
     const { result, diff } = this.resolved;
     const info = this.currentActionInfo;
     const targets = this.targetIds.flatMap((id) => this.findActorSprite(id)?.sprite ?? []);
-    this.impactAt = info ? this.fx.play(info, result, { targetIds: this.targetIds, targets, actor: this.animActorSprite, diff }) : 0;
-    this.animTimer = 0;
-    if (this.impactAt > 0) this.animPhase = 'effect'; else this.presentAction();
+    const fxAt = info ? this.fx.play(info, result, { targetIds: this.targetIds, targets, actor: this.animActorSprite, diff }) : 0;
+    this.impactAt = Math.max(fxAt, this.lostTurn ? 0 : this.attack.resolved(result.damageEvents));   // RA-F: a move may present on a later step
+    this.animTimer = 0; if (this.impactAt > 0) this.animPhase = 'effect'; else this.presentAction();
   }
   private execute(): { result: ActionResult; diff: StatusDiff } {
     const before = statusSets(this.battle);
@@ -239,7 +239,7 @@ export class BattleAnimationController {
     this.spawnFloatingTextsFromEvents(result.damageEvents); this.formView.queue(result);
     if (result.missed && this.targetSprite) this.numbers.addFloat('Miss', 'miss', this.targetSprite);
     // pass RA E5: a move draws its own effects, each on its step; every other Fight the one slash
-    if (!this.animActorIsEnemy && info?.actionType === 'fight' && !this.attack.present(result.damageEvents)) this.numbers.slashTargets(result.damageEvents);
+    if (!this.animActorIsEnemy && info?.actionType === 'fight' && !this.attack.present()) this.numbers.slashTargets(result.damageEvents);
     if (info) emitActionSounds(info, result, this.emit);
     // B3: the announcement already said "X casts FIRE!"; the same line is not shown twice
     this.animMessages = result.messages.filter(m => m.text !== this.announcement);

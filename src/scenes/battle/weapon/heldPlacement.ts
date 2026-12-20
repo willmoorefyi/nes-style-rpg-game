@@ -32,7 +32,9 @@ export function heldGrip(h: Held, name: string, anim: string | undefined): Blade
 /** Pass RA3 (plan 5.2): where the weapon is drawn. `held`: in the weapon hand, by every rule above. `float` and
  *  `mount`: at the frame's recorded grip point and angle, over the body, with no fist patch, hand rule or hold.
  *  `off` (E7): the second weapon of a dual class, at the frame's `off` grip, on that grip's layer (`offZ`: the
- *  animation's `offHand` layer instead), with no fist patch. */
+ *  animation's `offHand` layer instead). Pass RA-F: on a `front` off grip that says `over`, the frame's cell of the
+ *  sheet's off over band (the off fist's own px) is the grip's `over` texture, which the view draws over the weapon,
+ *  as a blade hold's; any other off grip has no fist patch. */
 export type WeaponPlace = 'held' | 'float' | 'mount' | 'off';
 
 /** Frame `name`'s grip for a weapon drawn at `place`. */
@@ -43,7 +45,8 @@ export function placedGrip(h: Held, name: string, anim: string | undefined, plac
   if (place !== 'off') return { grip: rec ? { ...rec, z: 'front' } : null, patch: false, anim: a, overridden: false };
   const hand = a !== undefined ? classRow(h.art.motion?.weaponHands?.classes, classOfSheet(h.hero.id))?.[a]?.offHand : undefined;
   const grip: Grip | null = rec?.off ? { ...rec.off, z: hand ? layerOfHand(hand) : rec.off.z } : null;
-  return { grip, patch: false, anim: a, overridden: false };
+  const over = grip?.z === 'front' && rec?.off?.over ? h.hero.offOvers[h.hero.poses.indexOf(name)] ?? null : null;
+  return { grip, patch: false, anim: a, overridden: false, ...(over ? { over } : {}) };
 }
 
 /** The hold (D-HW34) of frame `name` with the held weapon in animation `anim`, or null; none without the sheet's soles row. */

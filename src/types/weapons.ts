@@ -35,9 +35,10 @@ export const PROFILE_KEYS = {
 export type DrawnProfile = keyof typeof PROFILE_KEYS;
 export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeon: 'slash' };
 
-/** Pass RA (plan 5.1): the keys of a class's move `<id>`: the frames `mv_<id>_k1` .. `k3`, bridges `mv_<id>_b1` .. `b3`. */
+/** Pass RA (plan 5.1): the keys of a class's move `<id>`: the frames `mv_<id>_k1` .. `k<n>`, bridges `mv_<id>_b1` .. `b<n>`
+ *  (pass RA-F: n is 3 to 6). */
 export type MoveKeys = `mv_${string}`;
-export type MoveFrame = `${MoveKeys}_k${1 | 2 | 3}`;
+export type MoveFrame = `${MoveKeys}_k${1 | 2 | 3 | 4 | 5 | 6}`;
 
 /** A profile's atlas frame name, e.g. `slash_strike`, or a move's key (`mv_stab_k2`). */
 export type ProfileFrame = { [P in DrawnProfile]: `${P}_${typeof PROFILE_KEYS[P][number]}` }[DrawnProfile] | MoveFrame;

@@ -8,19 +8,27 @@
  * the move's drawn keys, or, on a sheet without them, onto the family's profile keys down to the core attack key
  * (profileChoreography.ts `profileFrame`): key 1 `atk_wind2`, key 2 `attack`, key 3 `atk_follow`, the bridge-in
  * `atk_wind1`.
+ * Pass RA-F (moves of up to six keys): a frame that shows a step also names its `key`, and the party view shows that
+ * key's own frame by name (`mv_<id>_k<key>`) on a sheet that carries the move; the pose is what a sheet without the
+ * keys shows (keys 4 to 6 as a second strike and its follow). The action is computed as the hit step starts and
+ * presented `presentDelay` frames later, as the move's `resolve` step starts (`resolveStep`).
  */
 import type { BattlePose } from '../../../rendering/CharacterAtlas.js';
-import type { AttackMove, MoveStep } from '../../../types/attackMoves.js';
-import { hitStep } from '../../../data/attackMoves.js';
+import type { AttackMove, MoveKey, MoveStep } from '../../../types/attackMoves.js';
+import { hitStep, resolveStep } from '../../../data/attackMoves.js';
 import { advanceAt, advanceFrames, returnAt, RETURN_FRAMES, type AttackFrame, type AttackReach } from '../attackChoreography.js';
 
-const KEY_POSE: Record<1 | 2 | 3, BattlePose> = { 1: 'atk_wind2', 2: 'attack', 3: 'atk_follow' };
+const KEY_POSE: Record<MoveKey, BattlePose> = { 1: 'atk_wind2', 2: 'attack', 3: 'atk_follow', 4: 'attack', 5: 'atk_follow', 6: 'atk_follow' };
 export const BRIDGE_IN_POSE: BattlePose = 'atk_wind1';
 
 /** The choreography pose that stands for a move's key. */
-export function keyPose(key: 1 | 2 | 3): BattlePose {
+export function keyPose(key: MoveKey): BattlePose {
   return KEY_POSE[key];
 }
+
+/** A frame of a move's timeline: `key` is the move's key it shows (none: a bridge, the path's return, READY). */
+export interface KeyedFrame extends AttackFrame { key?: MoveKey }
+const keyed = (dx: number, dy: number, key: MoveKey): KeyedFrame => ({ dx, dy, pose: keyPose(key), key });
 
 const total = (steps: readonly MoveStep[]): number => steps.reduce((n, s) => n + s.frames, 0);
 
@@ -49,15 +57,16 @@ export function moveAdvanceFrames(move: AttackMove): number {
 }
 
 /** Pose and offset `t` frames into a move's advance (from its end on: the hit key at the contact point). */
-export function moveAdvanceAt(move: AttackMove, t: number, reach: number | AttackReach, opts: { rise?: boolean } = {}): AttackFrame {
+export function moveAdvanceAt(move: AttackMove, t: number, reach: number | AttackReach, opts: { rise?: boolean } = {}): KeyedFrame {
   const { pre, hit } = moveParts(move);
   const dur = moveAdvanceFrames(move);
   const lead = dur - total(pre);
-  const pose = t >= dur ? keyPose(hit.key) : t < lead ? BRIDGE_IN_POSE : keyPose(stepAt(pre, t - lead)!.key);
-  if (move.path === 'place') return { dx: 0, dy: 0, pose };
+  const key = t >= dur ? hit.key : t < lead ? undefined : stepAt(pre, t - lead)!.key;
+  const at = (dx: number, dy: number): KeyedFrame => (key === undefined ? { dx, dy, pose: BRIDGE_IN_POSE } : keyed(dx, dy, key));
+  if (move.path === 'place') return at(0, 0);
   const run = advanceFrames(move.path);
-  const at = advanceAt(move.path, dur > 0 ? Math.min(t, dur) * run / dur : run, reach, opts);
-  return { dx: at.dx, dy: at.dy, pose };
+  const f = advanceAt(move.path, dur > 0 ? Math.min(t, dur) * run / dur : run, reach, opts);
+  return at(f.dx, f.dy);
 }
 
 /** The sequence step (1-based) that has started `t` frames into the advance (`return`: `t` frames after the
@@ -83,17 +92,26 @@ export function movePostPlayed(move: AttackMove, since: number): number {
   return Math.max(0, Math.min(total(post), since - hit.frames));
 }
 
+/** Pass RA-F: frames from the action's computation (the hit step starts) to its presentation (the move's `resolve`
+ *  step starts): the frames of the steps between them; 0 without a later `resolve`. */
+export function presentDelay(move: AttackMove): number {
+  return total(move.sequence.slice(hitStep(move) - 1, resolveStep(move) - 1));
+}
+
 /** Frames of the way back: the steps after the hit at the contact point, then the return. */
 export function moveReturnFrames(move: AttackMove): number {
   return total(moveParts(move).post) + RETURN_FRAMES;
 }
 
 /** Pose and offset `t` frames after the result: the steps after the hit where the hero stands (`from`), then the
- *  path's return to the line (`place`: the last key, then READY, without moving). */
-export function moveReturnAt(move: AttackMove, from: AttackFrame, t: number): AttackFrame {
+ *  path's return to the line (`place`: the last key, then READY, without moving). The return's follow-through pose
+ *  shows the move's last key when that is beyond key 3 (a three-key move: `atk_follow`, its key 3, as ever). */
+export function moveReturnAt(move: AttackMove, from: AttackFrame, t: number): KeyedFrame {
   const { post } = moveParts(move);
   const hold = total(post);
-  if (t < hold) return { dx: from.dx, dy: from.dy, pose: keyPose(stepAt(post, t)!.key) };
-  if (move.path !== 'place') return returnAt(from, t - hold, move.path);
-  return { dx: 0, dy: 0, pose: (t - hold) / RETURN_FRAMES < 0.3 ? 'atk_follow' : 'ready' };
+  if (t < hold) return keyed(from.dx, from.dy, stepAt(post, t)!.key);
+  const f: AttackFrame = move.path !== 'place' ? returnAt(from, t - hold, move.path)
+    : { dx: 0, dy: 0, pose: (t - hold) / RETURN_FRAMES < 0.3 ? 'atk_follow' : 'ready' };
+  const last = move.sequence[move.sequence.length - 1].key;
+  return f.pose === 'atk_follow' && last > 3 ? { ...f, key: last } : f;
 }

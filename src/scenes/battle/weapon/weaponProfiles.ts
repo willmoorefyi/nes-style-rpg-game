@@ -6,7 +6,7 @@
 import type { ItemData } from '../../../types/index.js';
 import type { DrawnProfile, MoveKeys, WeaponMotionData } from '../../../types/weapons.js';
 import { resolveProfile, sheetProfiles, type Resolved } from '../../../data/heroProfiles.js';
-import { moveKeys, resolveMove, sheetMoves, type ResolvedMove } from '../../../data/attackMoves.js';
+import { moveKeyCount, moveKeys, resolveMove, sheetHasMove, type ResolvedMove } from '../../../data/attackMoves.js';
 
 /** The keys an attack plays: a profile's, a move's (pass RA), or the core attack key. */
 export type AttackKeys = DrawnProfile | MoveKeys | 'attack';
@@ -26,14 +26,14 @@ export function heroWeapon(own: ItemData | null, opts: { override?: ItemData | n
 /** The drawn keys a hero plays: `attack` (the core key) when the motion data is missing.
  *  Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): a class with attack moves plays its move's keys (`mv_<id>`) when the
  *  sheet carries them; on a sheet without them the family's profile chain, down to the core attack key, as a class
- *  without moves. */
+ *  without moves. Pass RA-F: a sheet carries a move when it has every key the move draws (3 to 6). */
 export function heroKeys(motion: WeaponMotionData | null, classId: string, weapon: ItemData | null,
   poses: readonly string[]): HeroKeys {
   if (!motion) return { keys: 'attack', profile: 'attack', fellBack: true };
   const chain = resolveProfile(motion, classId, weapon?.family ?? null, sheetProfiles(poses));
   const move = resolveMove(motion, classId, weapon?.family ?? null);
   if (!move) return chain;
-  return sheetMoves(poses).has(move.id) ? { ...chain, keys: moveKeys(move.id), fellBack: false, move } : { ...chain, move };
+  return sheetHasMove(poses, move.id, moveKeyCount(move.move)) ? { ...chain, keys: moveKeys(move.id), fellBack: false, move } : { ...chain, move };
 }
 
 /** The class a hero's profile overrides are read for: the sheet id without its `@hw` suffix. */

@@ -126,7 +126,8 @@ describe('pass RA E2: move resolution', () => {
     expect(CHOREO.map((p) => profileFrame(p, hk.keys))).toEqual(['mv_shield_stab_b1', 'mv_shield_stab_k1', 'mv_shield_stab_k1', 'mv_shield_stab_k2', 'mv_shield_stab_k3']);
     for (const f of moveFramesOf('shield_stab')) expect(animationOf(m.weaponHands, f), f).toBe('attack_mv_shield_stab');
     expect(MOVE_FRAME.exec('mv_feint_k1_b2')!.slice(1)).toEqual(['feint_k1', 'b', '2']);
-    expect(MOVE_FRAME.test('mv_stab_k4')).toBe(false);
+    expect(MOVE_FRAME.test('mv_stab_k6')).toBe(true);                         // RA-F: up to six keys
+    expect(MOVE_FRAME.test('mv_stab_k7')).toBe(false);
     expect(MOVE_FRAME.test('slash_b1')).toBe(false);
   });
 
@@ -213,7 +214,7 @@ describe('pass RA E3: a move\'s timeline', () => {
     expect(moveAdvanceAt(stab, n - 9, reach).pose).toBe('atk_wind1');
     expect(moveAdvanceAt(stab, n - 8, reach).pose).toBe('atk_wind2');
     expect(moveAdvanceAt(stab, n - 1, reach).pose).toBe('atk_wind2');
-    expect(moveAdvanceAt(stab, n, reach)).toEqual({ dx: -500, dy: 30, pose: 'attack' });
+    expect(moveAdvanceAt(stab, n, reach)).toEqual({ dx: -500, dy: 30, pose: 'attack', key: 2 });   // RA-F: a step's frame names its key
     for (const t of [0, 5, 12, 20, n]) {
       const { dx, dy } = advanceAt('lunge', t, reach);
       expect(moveAdvanceAt(stab, t, reach)).toMatchObject({ dx, dy });
@@ -226,7 +227,7 @@ describe('pass RA E3: a move\'s timeline', () => {
     expect(moveAdvanceFrames(slow)).toBe(30);
     expect(moveAdvanceAt(slow, 0, 400).pose).toBe('atk_wind2');
     expect(moveAdvanceAt(slow, 20, 400).pose).toBe('attack');
-    expect(moveAdvanceAt(slow, 30, 400)).toEqual({ dx: -400, dy: 0, pose: 'atk_follow' });
+    expect(moveAdvanceAt(slow, 30, 400)).toEqual({ dx: -400, dy: 0, pose: 'atk_follow', key: 3 });
     expect(moveAdvanceAt(slow, 15, 400).dx).toBeCloseTo(advanceAt('dash', 7.5, 400).dx);
   });
 
@@ -242,8 +243,8 @@ describe('pass RA E3: a move\'s timeline', () => {
   it('the way back: the steps after the hit at the contact point, then the path\'s return', () => {
     const from = { dx: -500, dy: 30, pose: 'attack' as const };
     expect(moveReturnFrames(stab)).toBe(8 + RETURN_FRAMES);
-    expect(moveReturnAt(stab, from, 0)).toEqual({ dx: -500, dy: 30, pose: 'atk_follow' });
-    expect(moveReturnAt(stab, from, 7)).toEqual({ dx: -500, dy: 30, pose: 'atk_follow' });
+    expect(moveReturnAt(stab, from, 0)).toEqual({ dx: -500, dy: 30, pose: 'atk_follow', key: 3 });
+    expect(moveReturnAt(stab, from, 7)).toEqual({ dx: -500, dy: 30, pose: 'atk_follow', key: 3 });
     expect(moveReturnAt(stab, from, 8 + RETURN_FRAMES)).toMatchObject({ dx: -0, pose: 'ready' });
     expect(Math.abs(moveReturnAt(stab, from, 8 + RETURN_FRAMES / 2).dx)).toBeLessThan(500);
   });

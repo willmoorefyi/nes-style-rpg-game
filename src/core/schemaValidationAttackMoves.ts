@@ -4,9 +4,11 @@
  * `attackMoves`. A class's moves: a known `fallback` move, `fallbackGroup`, `rest`, and per move its families, path,
  * sequence, effects, place and projectile. Refused: a family in two moves of one class; a class with both a row here
  * and a `classes.<id>.override`; a fallback move that is in place, has a projectile or uses an overlay state.
+ * Pass RA-F: a move draws keys 1 to n (n at most 6), each at least once; `resolve` is a step from the first effect's
+ * to the last, never with an `arrival` first effect; an effect's `hand` only on a `place: dual` move.
  */
 import { HIT_EFFECTS, HOLD_GROUPS, WEAPON_FAMILIES } from '../types/weapons.js';
-import { MOVE_ID, MOVE_PATHS, MOVE_PLACES, NAMED_STEP_FRAMES, OVERLAY_STATES, WEAPON_SPRITE } from '../types/attackMoves.js';
+import { MOVE_ID, MOVE_KEYS_MAX, MOVE_PATHS, MOVE_PLACES, NAMED_STEP_FRAMES, OVERLAY_STATES, WEAPON_SPRITE } from '../types/attackMoves.js';
 
 type Need = (ok: boolean, msg: string) => void;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -103,7 +105,7 @@ export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, 
 function validateMove(m: unknown, at: string, sprites: readonly string[], need: Need): void {
   need(isObj(m), `${at}: expected an object`);
   const mm = m as Record<string, unknown>;
-  onlyKeys(mm, ['families', 'path', 'sequence', 'effects', 'place', 'projectile'], at, need);
+  onlyKeys(mm, ['families', 'path', 'sequence', 'effects', 'place', 'projectile', 'resolve'], at, need);
   need(mm.families === 'any' || families(mm.families), `${at}.families: expected a list of families, none twice, or any (every family)`);
   need(oneOf(MOVE_PATHS, mm.path), `${at}.path: expected one of ${MOVE_PATHS.join(', ')}`);
   need(oneOf(MOVE_PLACES, mm.place), `${at}.place: expected one of ${MOVE_PLACES.join(', ')}`);
@@ -117,11 +119,14 @@ function validateMove(m: unknown, at: string, sprites: readonly string[], need: 
     // E8: a `named` step names the item's frame it shows, and no other step does
     need(ss.overlay === 'named' ? oneOf(NAMED_STEP_FRAMES, ss.frame) : ss.frame === undefined,
       `${sat}.frame: an overlay: named step (and no other) names one of ${NAMED_STEP_FRAMES.join(', ')}`);
-    need(ss.key === 1 || ss.key === 2 || ss.key === 3, `${sat}.key: expected 1, 2 or 3`);
+    need(isCount(ss.key) && ss.key <= MOVE_KEYS_MAX, `${sat}.key: expected a key, 1 to ${MOVE_KEYS_MAX}`);
     need(isCount(ss.frames), `${sat}.frames: expected a positive integer`);
     if (ss.hold !== undefined) need(typeof ss.hold === 'boolean', `${sat}.hold: expected a boolean`);
     if (ss.overlay !== undefined) need(oneOf(OVERLAY_STATES, ss.overlay), `${sat}.overlay: expected one of ${OVERLAY_STATES.join(', ')}`);
   });
+  // RA-F: the move's keys are 1 to the highest one named, and the sheet draws each of them: none may be skipped
+  const named = new Set(steps.map((s) => (s as { key: number }).key));
+  for (let key = 1; key <= Math.max(...named); key++) need(named.has(key), `${at}.sequence: key ${key} is never shown (a move's keys are 1 to its highest, each at least once)`);
   const isStep = (v: unknown): boolean => isCount(v) && v <= steps.length;
   if (mm.projectile !== undefined) {
     need(isObj(mm.projectile), `${at}.projectile: expected {sprite, fromStep, returns?, tether?, blink?}`);
@@ -138,11 +143,21 @@ function validateMove(m: unknown, at: string, sprites: readonly string[], need: 
   need(Array.isArray(mm.effects) && mm.effects.length > 0, `${at}.effects: expected at least one {step, effect}`);
   (mm.effects as unknown[]).forEach((e, i) => {
     const eat = `${at}.effects[${i}]`;
-    need(isObj(e), `${eat}: expected {step, effect}`);
+    need(isObj(e), `${eat}: expected {step, effect, hand?}`);
     const ee = e as Record<string, unknown>;
-    onlyKeys(ee, ['step', 'effect'], eat, need);
+    onlyKeys(ee, ['step', 'effect', 'hand'], eat, need);
+    if (ee.hand !== undefined) {
+      need(ee.hand === 'main' || ee.hand === 'off', `${eat}.hand: expected main or off`);
+      need(mm.place === 'dual', `${eat}.hand: only a place: dual move has two hands`);
+    }
     need(oneOf(HIT_EFFECTS, ee.effect), `${eat}.effect: expected one of ${HIT_EFFECTS.join(', ')}`);
     if (ee.step === 'arrival') need(mm.projectile !== undefined, `${eat}.step: arrival needs a projectile`);
     else need(isStep(ee.step), `${eat}.step: expected a step of the sequence (1 to ${steps.length}) or arrival`);
   });
+  if (mm.resolve !== undefined) {
+    const first = (mm.effects as { step: unknown }[])[0].step;
+    need(first !== 'arrival', `${at}.resolve: the action resolves as the projectile arrives (the first effect is on arrival)`);
+    need(isStep(mm.resolve) && (mm.resolve as number) >= (first as number),
+      `${at}.resolve: expected a step from the first effect's (${String(first)}) to the last (${steps.length})`);
+  }
 }

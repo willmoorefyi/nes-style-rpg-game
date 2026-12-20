@@ -11,6 +11,8 @@
  * the row alone (bladeHold.ts `placeHold`), so the idle hold, the midpoint grip and the carry grip are not consulted.
  * D-HW45: a nunchaku is two sticks and a chain on every frame but the flail keys (twoStick.ts): the weapon sprite is
  * the held stick, the chain and the second stick are TwoStickSprites' (a tucked second stick under the body).
+ * Pass RA-F: a dual class's off-hand view (`place: off`) shows the off hand's own over texture on its fist sprite
+ * (heldPlacement.ts `placedGrip`), over its weapon, where the sheet has one; nowhere else has the off hand a patch.
  */
 import { Graphics, Sprite, Texture, type Container } from 'pixi.js';
 import type { ItemData } from '../../../types/index.js';

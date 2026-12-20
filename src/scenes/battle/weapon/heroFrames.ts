@@ -14,8 +14,8 @@ export const ATB_FRAMES = ['ready_gauge', 'victory_b', 'defend', 'walk_a', 'walk
 export type AtbFrame = typeof ATB_FRAMES[number];
 
 /** A profile's bridge frames: `<p>_b1` ready -> k1, `<p>_b2` k2 -> k3, `<p>_b3` k3 -> ready. Pass RA: a move's are
- *  `mv_<id>_b1` .. `b3` (docs/REMIX_ATTACK_PLAN.md 5.1). */
-export type BridgeFrame = `${'slash' | 'heavy' | 'thrust' | 'flail' | 'punch' | 'bow' | 'gun' | MoveKeys}_b${1 | 2 | 3}`;
+ *  `mv_<id>_b1` .. `b<n>` (docs/REMIX_ATTACK_PLAN.md 5.1; pass RA-F: up to six keys, `b<i>` from key i on). */
+export type BridgeFrame = `${'slash' | 'heavy' | 'thrust' | 'flail' | 'punch' | 'bow' | 'gun'}_b${1 | 2 | 3}` | `${MoveKeys}_b${1 | 2 | 3 | 4 | 5 | 6}`;
 
 export type HeroFrame = BattlePose | ProfileFrame | BridgeFrame | AtbFrame;
 

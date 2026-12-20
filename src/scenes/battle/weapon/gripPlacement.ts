@@ -17,8 +17,9 @@ export interface Grip {
 }
 
 /** The off hand's grip (cell native px; `angle` degrees, 0 = screen-left; `a` its 32-angle index when recorded; `z`
- *  the layer of the off-hand weapon, over or under the body). */
-export interface OffGrip { x: number; y: number; angle: number; a?: number; z: 'front' | 'back' }
+ *  the layer of the off-hand weapon, over or under the body). Pass RA-F, `over`: the sheet's off over band has this
+ *  frame's cell, the off fist's own px, drawn over a `front` off-hand weapon (rendering/heroSheet.ts `offOverRow`). */
+export interface OffGrip { x: number; y: number; angle: number; a?: number; z: 'front' | 'back'; over?: boolean }
 
 /** [x, y, w, h, gx, gy]: a weapon frame's rect on its page and the hand's point inside it (native px). */
 export type WeaponFrame = [number, number, number, number, number, number];

@@ -16,12 +16,12 @@ import { buildPartySprite } from './partySprites.js';
 import { stoneTextures } from './fx/stoneTextures.js';
 import { REST_TEXTURES } from './ActiveHeroMarker.js';
 import { HeroWeaponView, type WeaponOverlay, type WeaponStyle } from './weapon/HeroWeaponView.js';
-import type { NamedStepFrame, OverlayState } from '../../types/attackMoves.js';
+import type { MoveKey, NamedStepFrame, OverlayState } from '../../types/attackMoves.js';
 import { debugOffhand, debugShownWeapon } from './weapon/offhand.js';
 import { frameIndex } from './weapon/heroFrames.js';
-import { profileFrame } from './weapon/profileChoreography.js';
+import { isAttackPose, profileFrame } from './weapon/profileChoreography.js';
 import { classOfSheet, heroKeys, heroWeapon } from './weapon/weaponProfiles.js';
-import { resolveMove, type ResolvedMove } from '../../data/attackMoves.js';
+import { isMoveKeys, resolveMove, type ResolvedMove } from '../../data/attackMoves.js';
 import { setHeroWeaponBoxes, type HeroBox } from './heroBody.js';
 
 export class PartySpriteView {
@@ -39,6 +39,10 @@ export class PartySpriteView {
   readonly overlayOverride = new Map<number, OverlayState>();
   /** Pass RA E8: the item's own frame an `overlay: named` step shows (set beside `overlayOverride`). */
   readonly namedOverride = new Map<number, NamedStepFrame>();
+  /** Pass RA-F: the key of its move a member shows now (the move stage sets it step by step): on a sheet that carries
+   *  the move an attack pose then shows that key's own frame, `mv_<id>_k<key>`, so a move may have more keys than
+   *  the choreography has poses. */
+  readonly keyOverride = new Map<number, MoveKey>();
   /** Pass RA E7: a member's off-hand item (tests, previews); else the debug scenario's (weapon/offhand.ts). */
   readonly offhandOverride = new Map<number, ItemData | null>();
   private shown: ({ pose: BattlePose; stone: boolean } | undefined)[] = [];
@@ -101,12 +105,15 @@ export class PartySpriteView {
     return i >= 0 && i < this.party.length ? resolveMove(this.art.motion, this.classOf(i), this.weaponOf(i)?.family ?? null) : null;
   }
 
-  /** The frame name member i shows for `pose` (an @hw sheet: through its weapon profile, or its move's keys). */
-  frameName(i: number, pose: string): string {
+  /** The frame name member i shows for `pose` (an @hw sheet: through its weapon profile, or its move's keys).
+   *  `key` (pass RA-F): the move's key an attack pose stands for; its own frame on a sheet that carries the move. */
+  frameName(i: number, pose: string, key?: MoveKey): string {
     const hero = this.arts[i]?.hero;
     const want = this.frameOverride.get(i) ?? pose;
     if (!hero) return want;
     const keys = heroKeys(this.art.motion, this.classOf(i), this.weaponOf(i), hero.poses).keys;
+    const named = key !== undefined && want === pose && isAttackPose(pose) && isMoveKeys(keys) ? `${keys}_k${key}` : null;
+    if (named && hero.poses.includes(named)) return named;
     return hero.poses[frameIndex(hero.poses, profileFrame(want, keys))] ?? 'ready';
   }
 
@@ -149,10 +156,11 @@ export class PartySpriteView {
     if (s) this.show(i, s.pose, s.stone);
   }
 
-  /** The weapon's box at `pose` in the sprite's parent space (E4: where a projectile leaves from); null without one. */
-  weaponRect(i: number, pose: BattlePose): HeroBox | null {
+  /** The weapon's box at `pose` (`key`: the move's key it stands for) in the sprite's parent space (E4: where a
+   *  projectile leaves from); null without one. */
+  weaponRect(i: number, pose: BattlePose, key?: MoveKey): HeroBox | null {
     const sprite = this.sprites[i];
-    const box = this.weapons[i]?.boxAt(this.frameName(i, pose));
+    const box = this.weapons[i]?.boxAt(this.frameName(i, pose, key));
     return box && sprite ? { x: sprite.x + box.x * sprite.scale.x, y: sprite.y + box.y * sprite.scale.y, width: box.width * sprite.scale.x, height: box.height * sprite.scale.y } : null;
   }
 
@@ -165,7 +173,7 @@ export class PartySpriteView {
     let tex: Texture;
     const view = this.weapons[i];
     if (art.hero) {
-      const name = this.frameName(i, pose);
+      const name = this.frameName(i, pose, this.keyOverride.get(i));
       tex = art.hero.textures[art.hero.poses.indexOf(name)] ?? art.frames[0];
       if (view) {
         const mv = this.moveOf(i);   // pass RA: a class with moves holds a weapon outside its lists by its fallback group

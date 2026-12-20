@@ -11,7 +11,7 @@ import { vi } from 'vitest';
 import { Container, Sprite } from 'pixi.js';
 import { BATTLE_POSES, characterAtlas, type BattleFrames, type BattlePose } from '../../src/rendering/CharacterAtlas.js';
 import type { PagedBattleMeta } from '../../src/rendering/battleAtlasPages.js';
-import { sliceHeroSheet, type HeroSheetFrames } from '../../src/rendering/heroSheet.js';
+import { sliceHeroSheet, type HeroSheetFrames, type HwSheetEntry } from '../../src/rendering/heroSheet.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../src/rendering/WeaponArt.js';
 import { setWeaponOverlay } from '../../src/core/weaponOverlay.js';
 import { validatePreviewWeapons } from '../../src/core/schemaValidationPreviewWeapons.js';
@@ -67,7 +67,9 @@ export function liveFight(f: LiveFight, each: (s: FightState) => void): void {
   const state = (): FightState => ({
     phase: h.ctrl.animPhase, frame: hero.poses[hero.textures.indexOf(body.texture)] ?? '?', dx: h.hero.x - 1380, dy: h.hero.y - 300,
     main: view.weaponView(0)?.z ?? null, off: view.offView(0)?.z ?? null, offView: view.offView(0), layer, body,
-    hits: h.layers.fx.flash.children.map((c) => c.label), numbers: h.ctrl.effects.floatingTexts.map((t) => t.text.text),
+    flash: h.layers.fx.flash, lines: [...h.lines], sounds: h.emit.mock.calls.length,
+    presented: (h.display.updateEnemySprites as unknown as { mock: { calls: unknown[] } }).mock.calls.length,
+    hits: h.layers.fx.flash.children.map((c) => c.label), numbers: h.ctrl.effects.floatingTexts.map((t) => (t.text as unknown as { text: string }).text),
   });
   for (let i = 0; i < 900 && h.ctrl.animPhase !== 'round_end'; i++) { h.tick(); each(state()); }
   if (h.ctrl.animPhase !== 'round_end') throw new Error('the Fight did not end');
@@ -76,6 +78,22 @@ export function liveFight(f: LiveFight, each: (s: FightState) => void): void {
 export interface FightState {
   phase: string; frame: string; dx: number; dy: number; main: string | null; off: string | null;
   offView: ReturnType<PartySpriteView['offView']>; layer: Container; body: Sprite; hits: string[]; numbers: string[];
+  /** The hit effects' layer; the message lines so far; the sound events raised; how often the enemies were redrawn
+   *  from the presented state (their reaction to the action). */
+  flash: Container; lines: string[]; sounds: number; presented: number;
+}
+
+/** The barbarian's sheet entry with a six-key `cross` (pass RA-F; the live sheet has three keys until its render
+ *  lands): keys 4 to 6 and their bridges added with the grips of keys 2 and 3, and an off over band whose cells are
+ *  the frames with a `front` off grip. */
+export function sixKeyBarbarian(): HeroSheetFrames {
+  const live = ATLAS.sheets['barbarian@hw'] as HwSheetEntry;
+  const grips = { ...live.grips };
+  const add = { mv_cross_k4: 'mv_cross_k2', mv_cross_k5: 'mv_cross_k3', mv_cross_k6: 'mv_cross_k3', mv_cross_b4: 'mv_cross_b2', mv_cross_b5: 'mv_cross_b3', mv_cross_b6: 'mv_cross_b3' };
+  for (const [name, from] of Object.entries(add)) grips[name] = grips[from];
+  for (const [name, g] of Object.entries(grips)) if (g.off?.z === 'front') grips[name] = { ...g, off: { ...g.off, over: true } };
+  const entry: HwSheetEntry = { ...live, poses: [...live.poses!, ...Object.keys(add)], grips, offOverRow: 6 };
+  return realSheet('barbarian@hw', { ...ATLAS, sheets: { ...ATLAS.sheets, 'barbarian@hw': entry } });
 }
 
 const rowOf = (s: FightState): string => [s.phase, s.frame, `${Math.round(s.dx)},${Math.round(s.dy)}`, s.main ?? '-', s.off ?? '-', s.hits.join('+'), s.numbers.join('+')].join('|');

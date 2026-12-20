@@ -37,9 +37,12 @@ export function fightHarness(rng: () => number, party?: unknown, hit: boolean | 
   } as unknown as BattleStateMachine;
   const win = { contentX: 0, contentY: 0, contentWidth: 292, contentHeight: 400, addChild: vi.fn(), removeChild: vi.fn() } as unknown as Window;
   const root = new Container();
+  /** The message window's lines, in order (the announcement, then each result line). */
+  const lines: string[] = [];
+  const emit = vi.fn();
   const layers = BattleLayers.of(root);
   const ctrl = new BattleAnimationController(root, battle, display, { isJustPressed: () => false } as unknown as InputManager,
-    win, new Container(), () => {}, vi.fn());
+    win, new Container(), (text) => { lines.push(text); }, vi.fn(), emit);
   ctrl.attackOverride = null;
   ctrl.attackRng = rng;
   /** Play until the action resolves; the frames from the first advance frame to the resolving one. */
@@ -49,5 +52,5 @@ export function fightHarness(rng: () => number, party?: unknown, hit: boolean | 
   };
   /** One frame as the battle scene runs it: the layers' clock (effects, a projectile), then the controller. */
   const tick = (): void => { layers.update(1); ctrl.updateSpellFlashes(1); ctrl.updateAnimating(1); };
-  return { ctrl, hero, display, advance, tick, layers, get resolved() { return resolvedAt >= 0; } };
+  return { ctrl, hero, display, battle, lines, emit, advance, tick, layers, get resolved() { return resolvedAt >= 0; } };
 }

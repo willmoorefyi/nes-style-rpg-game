@@ -13,6 +13,10 @@
  * Pass RA3: the steps after the hit step play while the result is shown (the stage, on the battle's frame clock:
  * the hit step for its own frames, then each later step), so a later effect lands as its step starts; the way back
  * then plays only what is left of them. Without a stage they all play on the way back, as in RA1.
+ * Pass RA-F: the action is computed as the hit step starts (`resolved`: the stage learns what it damaged at once, so
+ * each effect is drawn on its own step and none on a miss) and presented as the move's `resolve` step starts
+ * (`resolved` returns the frames until then; without a later `resolve`: 0, the same frame). A frame that shows a
+ * move's key names it to the stage, so a key beyond the third is shown by its frame name.
  */
 import type { Container } from 'pixi.js';
 import type { DamageEvent } from '../../battle/BattleStateMachine.js';
@@ -21,7 +25,7 @@ import type { MoveStage } from './weapon/moveStage.js';
 import { advanceAt, advanceFrames, MIN_ATTACK_REACH, parseAttackOverride, pickAttackStyle, returnAt, RETURN_FRAMES,
   type AttackFrame, type AttackStyle } from './attackChoreography.js';
 import { measureReach } from './actionHelpers.js';
-import { moveAdvanceAt, moveAdvanceFrames, moveReturnAt, moveReturnFrames, moveStepAt } from './weapon/moveChoreography.js';
+import { moveAdvanceAt, moveAdvanceFrames, moveReturnAt, moveReturnFrames, moveStepAt, presentDelay, type KeyedFrame } from './weapon/moveChoreography.js';
 
 const HOME: AttackFrame = { dx: 0, dy: 0, pose: 'ready' };
 
@@ -77,14 +81,26 @@ export class PartyAttackTimeline {
     const reach = { dx: this.reachPx, dy: this.risePx };
     if (!this.move) return advanceAt(this.style, t, reach, opts);
     this.stage?.step(moveStepAt(this.move.move, 'advance', t));
-    return moveAdvanceAt(this.move.move, t, reach, opts);
+    return this.keyed(moveAdvanceAt(this.move.move, t, reach, opts));
   }
 
-  /** The action resolved: a move draws its effects (true); false: the caller draws the classic slash. */
-  present(events: readonly DamageEvent[]): boolean {
-    if (!this.move || !this.stage) return false;
+  /** The frame's key, told to the stage (none: the pose alone). */
+  private keyed(f: KeyedFrame): KeyedFrame {
+    this.stage?.showKey(f.key);
+    return f;
+  }
+
+  /** The action was computed (the hit step starts): a move's stage learns what it damaged. Returns the frames until
+   *  the action is presented: those of the steps up to the move's `resolve` step (0: now; no move: now). */
+  resolved(events: readonly DamageEvent[]): number {
+    if (!this.move || !this.stage) return 0;
     this.stage.resolved(events);
-    return true;
+    return presentDelay(this.move.move);
+  }
+
+  /** The action is presented: a move draws its own effects (true); false: the caller draws the classic slash. */
+  present(): boolean {
+    return !!this.move && !!this.stage;
   }
 
   get returnFrames(): number {
@@ -101,7 +117,7 @@ export class PartyAttackTimeline {
     if (!this.move) return returnAt(this.last, t, this.style);
     const u = t + this.back();
     this.stage?.step(moveStepAt(this.move.move, 'return', u));
-    const f = moveReturnAt(this.move.move, this.last, u);
+    const f = this.keyed(moveReturnAt(this.move.move, this.last, u));
     if (f.pose === 'ready') this.stage?.ready();
     return f;
   }

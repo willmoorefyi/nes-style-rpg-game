@@ -688,13 +688,17 @@ classFamilies:
 
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
-# (key 1 to 3 = the sheet's frames mv_<id>_k1 .. k3, each shown `frames` 60 fps frames; a key may repeat; `hold: true`
-# a frozen beat; `overlay`: shown | hidden | drawn | named), and the action resolves on the step the first of
-# `effects` names (1-based; `arrival`: a projectile's). A family in no move plays `fallback` with the grips of
+# (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
+# highest it names, 3 to 6 of them, each at least once; a key may repeat; `hold: true` a frozen beat; `overlay`:
+# shown | hidden | drawn | named), and the action resolves on the step the first of `effects` names (1-based;
+# `arrival`: a projectile's). Pass RA-F: `resolve: <step>` (at or after that step, never with `arrival`) is the step
+# the action is presented on, the number, Miss, the result line and the enemy's reaction; the effects before it are
+# drawn on their own steps without a number. An effect of a `place: dual` move may name its `hand`: `main` is drawn
+# once at the target, `off` once at `places.dual.effectOffset` and only when the off hand holds an item. A family in no move plays `fallback` with the grips of
 # `fallbackGroup`; bare hands play the move listing `claw`, else `fallback` with no weapon. `rest`: the overlay state
 # outside a move (shown | hidden). `place`: held | dual | float | mount. Refused by the validator: a family in two
 # moves of a class; a class with a row here and a `classes.<id>.override`; a fallback move that is in place, has a
-# projectile or uses an overlay state. A sheet that does not carry a move's keys plays the family's profile above,
+# projectile or uses an overlay state. A sheet that does not carry every key of a move plays the family's profile above,
 # down to the core attack key, on the move's path and timing.
 # RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; RA3: the barbarian; every
 # other variant class waits for its sheet. A move's `families` may be the literal `any` (every family).

@@ -10,30 +10,30 @@
  *   back to where it left the hand and the overlay shows again, else the overlay stays hidden until READY.
  *   RA3 `blink` (the void walker): no travel; the weapon stands at the target for the flight's frames, then is gone
  *   until READY, so it is never drawn between the hero and the target.
- * - Effects: each is drawn over every enemy the attack damaged, on its step, or as the projectile arrives. None is
- *   drawn before the action has resolved (those wait for it) and none on a miss.
+ * - Effects: each is drawn over every enemy the attack damaged, on its step, or as the projectile arrives
+ *   (moveHits.ts). None is drawn before the action has resolved (those wait for it) and none on a miss.
+ * - Pass RA-F: `showKey` names the move's key the hero shows now, so the party view shows a key beyond the third by
+ *   its frame name; the timeline tells it with every frame, the stage itself while it plays the steps after the hit.
+ *   The action is computed as the hit step starts (`resolved`), so those steps and their effects play at once,
+ *   whether the action is presented then or on a later `resolve` step.
  * A class without attack moves never reaches this file (the timeline has no move).
  */
 import { Graphics, type Container } from 'pixi.js';
 import type { DamageEvent } from '../../../battle/BattleStateMachine.js';
-import { WEAPON_SPRITE, type OverlayState, type ProjectilesData } from '../../../types/attackMoves.js';
-import type { HitEffectName } from '../../../types/weapons.js';
+import { WEAPON_SPRITE, type MoveEffect, type MoveKey, type OverlayState, type ProjectilesData } from '../../../types/attackMoves.js';
 import { hitStep, type ResolvedMove } from '../../../data/attackMoves.js';
 import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
 import type { BattleLayers } from '../BattleLayers.js';
 import type { BattleEffects } from '../BattleEffects.js';
 import type { PartySpriteView } from '../partySpriteView.js';
 import { heroRect } from '../heroBody.js';
-import { colossusAt } from '../colossus/colossusProxy.js';
 import { keyPose, movePostPlayed, moveStepAt } from './moveChoreography.js';
 import type { BattlePose } from '../../../rendering/CharacterAtlas.js';
-import { hitEffect } from './hitEffects.js';
-import { effectTint } from './profileEffects.js';
+import { landEffect, targetBox } from './moveHits.js';
 import { centreOf, flightAt, flightFrames, launchPoint, type Pt } from './moveProjectile.js';
 import { aimProjectile, buildProjectile, drawTether } from './projectileSprite.js';
 
-/** Frames a hit effect stays (the classic slash's). */
-export const HIT_EFFECT_FRAMES = 12;
+export { HIT_EFFECT_FRAMES } from './moveHits.js';
 
 export interface StageDisplay {
   party?: PartySpriteView; enemySprites: Container[]; partySprites: Container[];
@@ -43,12 +43,10 @@ export interface StageDisplay {
 interface Flight { shot: Container; line: Graphics | null; frames: WeaponFrames | null; from: Pt; to: Pt; t: number; back: boolean; home: Pt; blink: boolean }
 interface Run {
   i: number; actor: Container; target: Container | null; move: ResolvedMove;
-  step: number; resolved: boolean; hits: Container[]; pending: HitEffectName[]; flight: Flight | null; away: boolean;
+  step: number; resolved: boolean; hits: Container[]; pending: MoveEffect[]; flight: Flight | null; away: boolean;
   /** Frames since the action resolved, while the stage plays the steps after the hit (`handed`: the timeline took over). */
   since: number; handed: boolean;
 }
-
-const targetBox = (s: Container) => colossusAt(s)?.slashBox() ?? heroRect(s);
 
 export class MoveStage {
   private run: Run | null = null;
@@ -81,7 +79,7 @@ export class MoveStage {
 
   private leaveFrom(r: Run, step: number, to: Pt): Pt {
     const key = r.move.move.sequence[step - 1]?.key ?? 2;
-    return launchPoint(r.move.projectile?.sprite === WEAPON_SPRITE, this.display.party?.weaponRect(r.i, keyPose(key)) ?? null, heroRect(r.actor), to);
+    return launchPoint(r.move.projectile?.sprite === WEAPON_SPRITE, this.display.party?.weaponRect(r.i, keyPose(key), key) ?? null, heroRect(r.actor), to);
   }
 
   /** Step `n` of the sequence has started (and every one before it): its overlay state, its projectile, its effects. */
@@ -92,8 +90,15 @@ export class MoveStage {
       r.step = k;
       if (r.move.move.projectile?.fromStep === k) this.launch(r);   // bare hands: no projectile, its effects land at once
       this.setOverlay(r);
-      for (const e of r.move.move.effects) if (e.step === k) this.land(r, e.effect);
+      for (const e of r.move.move.effects) if (e.step === k) this.land(r, e);
     }
+  }
+
+  /** The move's key the hero shows now (undefined: none, a bridge or the way back): the party view shows it by name. */
+  showKey(key: MoveKey | undefined): void {
+    const r = this.run;
+    if (!r) return;
+    if (key === undefined) this.display.party?.keyOverride.delete(r.i); else this.display.party?.keyOverride.set(r.i, key);
   }
 
   private setOverlay(r: Run): void {
@@ -164,7 +169,9 @@ export class MoveStage {
     const due = r.since < m.sequence[hit - 1].frames ? hit : moveStepAt(m, 'return', movePostPlayed(m, r.since));
     if (due <= r.step) return;
     this.step(due);
-    this.display.setActorPose?.(r.actor, keyPose(r.move.move.sequence[due - 1].key));
+    const key = r.move.move.sequence[due - 1].key;
+    this.showKey(key);
+    this.display.setActorPose?.(r.actor, keyPose(key));
   }
 
   /** The hero starts back: the timeline plays what is left of the steps after the hit. Returns the frames of them
@@ -178,7 +185,7 @@ export class MoveStage {
 
   /** The projectile reaches the target: its `arrival` effects; then it flies back, or is gone. */
   private arrive(r: Run): void {
-    for (const e of r.move.move.effects) if (e.step === 'arrival') this.land(r, e.effect);
+    for (const e of r.move.move.effects) if (e.step === 'arrival') this.land(r, e);
     const f = r.flight;
     if (!f) return;
     if (r.move.projectile?.returns) { f.back = true; f.t = 0; this.place(r, f); } else this.drop(r);
@@ -199,18 +206,8 @@ export class MoveStage {
     r.flight = null;
   }
 
-  private land(r: Run, effect: HitEffectName): void {
-    if (!r.resolved) { r.pending.push(effect); return; }
-    const party = this.display.party;
-    const tint = effectTint(party?.weaponOf(r.i) ?? null);
-    // E7: a dual move's two weapons strike on the same step: the off hand's effect beside the first
-    const off = r.move.move.place === 'dual' ? party?.offhandOf(r.i) ?? null : null;
-    const [ox, oy] = party?.motion?.places?.dual.effectOffset ?? [0, 0];
-    for (const s of r.hits) {
-      const box = targetBox(s);
-      this.effects.addFlash(hitEffect(effect, box, tint), HIT_EFFECT_FRAMES);
-      if (off) this.effects.addFlash(hitEffect(effect, { ...box, x: box.x + ox, y: box.y + oy }, effectTint(off)), HIT_EFFECT_FRAMES);
-    }
+  private land(r: Run, e: MoveEffect): void {
+    if (r.resolved) landEffect(this.effects, this.display.party, r.i, r.move, e, r.hits); else r.pending.push(e);
   }
 
   /** The action has resolved: a projectile still on its way out arrives now; the effects that were waiting are drawn
@@ -233,6 +230,7 @@ export class MoveStage {
     r.away = false;
     this.display.party?.overlayOverride.delete(r.i);
     this.display.party?.namedOverride.delete(r.i);
+    this.display.party?.keyOverride.delete(r.i);
   }
 
   /** The action is over (or another starts). */
