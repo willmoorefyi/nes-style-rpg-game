@@ -12,9 +12,12 @@ const isAngle = (v: unknown): boolean => Number.isInteger(v) && (v as number) >=
 export function validateTwoStick(t: unknown, need: (ok: boolean, msg: string) => void): void {
   need(isObj(t), 'twoStick: expected an object');
   const tt = t as Record<string, unknown>;
-  for (const k of Object.keys(tt)) need(['families', 'step', 'hang', 'tuck'].includes(k), `twoStick.${k}: unknown key`);
+  for (const k of Object.keys(tt)) need(['families', 'coiled', 'step', 'hang', 'tuck'].includes(k), `twoStick.${k}: unknown key`);
   need(Array.isArray(tt.families) && tt.families.every((f) => (WEAPON_FAMILIES as readonly unknown[]).includes(f)),
     'twoStick.families: expected known families');
+  // pass RA E8: the chain families that show their coiled `rest` frame at the grip instead (the whip)
+  need(tt.coiled === undefined || (Array.isArray(tt.coiled) && tt.coiled.every((f) => (WEAPON_FAMILIES as readonly unknown[]).includes(f))),
+    'twoStick.coiled: expected known families');
   need(isNum(tt.step) && tt.step >= 1, 'twoStick.step: expected a number >= 1');
   const h = tt.hang;
   need(isObj(h) && ['forward', 'drop', 'clear'].every((k) => isNum(h[k]) && (h[k] as number) >= 0),

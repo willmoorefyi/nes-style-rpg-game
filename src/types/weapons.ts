@@ -3,7 +3,7 @@
  * The family is a weapon's gameplay tag (`items.yaml` `family`); a profile is how a hero uses it in battle.
  */
 import type { WeaponHandsData } from './weaponHands.js';
-import type { ClassMoves, ProjectilesData } from './attackMoves.js';
+import type { ClassMoves, PlacesData, ProjectilesData } from './attackMoves.js';
 
 /** FF1's families, then Remix's (P6), then pass RA's 13 (docs/REMIX_ATTACK_PLAN.md 3). */
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
@@ -75,11 +75,13 @@ export interface WeaponMotionData {
   /** Pass RA (plan 3): each hold group's default families; every family is in exactly one. */
   holdGroups?: Partial<Record<HoldGroup, WeaponFamily[]>>;
   /** Pass RA (plan 4, 5.1): per class, the weapon families it uses in Remix (the preview's items until RX5). */
-  classFamilies?: Record<string, WeaponFamily[]>;
+  classFamilies?: Record<string, WeaponFamily[] | 'any'>;
   /** Pass RA (plan 5.1): per class, its attack moves. A class with a row plays them instead of the profile map. */
   attackMoves?: Record<string, ClassMoves>;
   /** Pass RA E4 (plan 5.2): the projectiles' speed and the drawn sprites (arrow, shot). */
   projectiles?: ProjectilesData;
+  /** Pass RA3 (plan 5.2): the float place's bob and the dual place's second hit effect. */
+  places?: PlacesData;
   /** D-HW34: the families held upright, foot on the floor, in the standing-hold frames (src/scenes/battle/weapon/idleHold.ts). */
   idleHold?: IdleHoldData;
   /** D-HW36: a weapon that would sink through the ground is turned toward level about its grip (groundRule.ts). */
@@ -107,7 +109,10 @@ export interface CyclesData {
 
 /** `weapon-motion.yaml` `twoStick` (D-HW45, the nunchaku; user ruling 2026-12-18). Native px of the hero's cell. */
 export interface TwoStickData {
+  /** Pass RA E8: every family drawn as a handle, chain links and a head (the nunchaku: two sticks) off its move's keys. */
   families: WeaponFamily[];
+  /** Pass RA E8: the chain families that show the item's `rest` named frame at the grip instead (the whip, coiled). */
+  coiled?: WeaponFamily[];
   /** Native px between chain links. */
   step: number;
   /** The hanging stick's top: `forward` px toward the facing side and `drop` px below the held stick's tip; under a

@@ -239,7 +239,7 @@ describe('pass RA E4: a thrown weapon', () => {
     expect(log[thrown]).toBe('hidden step_forward attack flying');
     expect(log).toContain('hidden result attack flying');                    // still away after the hit: on its way back
     const caught = log.findIndex((l, i) => i > thrown && l.startsWith('shown'));
-    expect(log[caught]).toBe('shown result attack');                         // caught while the result shows
+    expect(log[caught]).toMatch(/^shown result (attack|atk_follow)$/);       // caught while the result shows
     expect(log.slice(caught).every((l) => l.startsWith('shown'))).toBe(true);
     expect(reshow).toHaveBeenCalledTimes(1);
     expect(tether).toBe(true);
@@ -268,7 +268,7 @@ describe('pass RA E4: a thrown weapon', () => {
 });
 
 describe('pass RA E5: each effect of a move on its own step', () => {
-  it('two effects land on two steps: the first as the action resolves, the second as its step starts; one number', () => {
+  it('two effects land on two steps: the first as the action resolves, the second as its step starts (while the result shows, RA3); one number', () => {
     const h = fightHarness(() => 0.5, partyOf('hunter', item('long_sword'), hunterMoves({})), true);
     const first: Record<string, string> = {};
     let numbers = 0;
@@ -277,7 +277,7 @@ describe('pass RA E5: each effect of a move on its own step', () => {
       numbers = Math.max(numbers, h.ctrl.effects.floatingTexts.length);
       expect(labels(h.layers.fx.flash).every((l) => l.startsWith('hit.'))).toBe(true);   // never the classic slash
     });
-    expect(first).toEqual({ 'hit.slash': 'result', 'hit.impact': 'step_back' });
+    expect(first).toEqual({ 'hit.slash': 'result', 'hit.impact': 'result' });   // 6 frames apart: raPlaces.test.ts
     expect(numbers).toBe(1);
   });
 
@@ -314,7 +314,7 @@ describe('pass RA E6: the overlay states', () => {
   art.setData(meta, blankPage(1280, 64), MOTION);
   const shown = (w: ItemData, overlay?: 'shown' | 'hidden' | 'drawn') => {
     const v = new HeroWeaponView(new Sprite(Texture.EMPTY), hero, art);
-    v.setWeapon(w, undefined, overlay);
+    v.setWeapon(w, undefined, { overlay });
     v.show('ready', false);
     return { visible: v.weapon.visible, width: v.box?.width ?? null, lead: v.boxAt('ready')?.width ?? null, fist: v.fist.visible };
   };
@@ -330,7 +330,7 @@ describe('pass RA E6: the overlay states', () => {
   it('hidden: no weapon, no box, no fist patch; the weapon is still the hero\'s', () => {
     expect(shown(BOW, 'hidden')).toEqual({ visible: false, width: null, lead: null, fist: false });
     const v = new HeroWeaponView(new Sprite(Texture.EMPTY), hero, art);
-    v.setWeapon(BOW, undefined, 'hidden');
+    v.setWeapon(BOW, undefined, { overlay: 'hidden' });
     expect(v.weaponItem).toBe(BOW);
   });
 

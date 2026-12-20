@@ -1,4 +1,9 @@
 /**
+ * Pass RA E8 (docs/REMIX_ATTACK_PLAN.md 5.2): the general form. Every family of weapon-motion.yaml
+ * `twoStick.families` (the nunchaku, the flail, the kusarigama) is drawn this way on every frame but a move's
+ * `overlay: named` steps and the nunchaku's flail keys: the held piece is the handle, the hanging piece the head
+ * (the weapon art's `twoStick.head`; without one the handle's own frames, the nunchaku's second stick). A family of
+ * `twoStick.coiled` (the whip) shows its `rest` named frame at the grip instead (HeroWeaponView's named path).
  * Pass HW, D-HW45 (docs/HERO_WEAPON_PLAN.md): the two-stick nunchaku. Pure. On every frame but the flail keys (which
  * keep their drawn frames, gripPlacement.ts `namedFrame`) a nunchaku is two separate sticks and a chain: the held
  * stick through the fist at the frame's grip angle, chain links from its far tip, and the second stick hanging from
@@ -15,8 +20,9 @@ import type { TwoStickData } from '../../../types/weapons.js';
 import { classRow } from '../../../data/classRows.js';
 import { ANGLE_STEP, WEAPON_ANGLES, angleIndex, namedFrame, type Grip, type WeaponFrame } from './gripPlacement.js';
 
-/** The art's measures: the fist's distance to the stick's chain end, and the stick's whole length. */
-export interface StickArt { reach: number; length: number }
+/** The art's measures: the fist's distance to the stick's chain end, and the stick's whole length. Pass RA E8:
+ *  `head`, the far piece's length when it is not a second stick (a flail's ball), for the floor rule. */
+export interface StickArt { reach: number; length: number; head?: { length: number } }
 
 export interface TwoStickLayout {
   /** The held stick's grip: the fist's point, its 32-angle index, its layer. */
@@ -77,7 +83,7 @@ export function twoStickLayout(cfg: TwoStickData, cls: string, frame: string, g:
     // raised: clear of the fist; pointing back (screen-right): past the tip on that side; else forward of the tip
     const x = dy < -RAISED ? Math.min(tip[0] - h.forward, g.x - h.clear) : dx > RAISED ? tip[0] + h.forward : tip[0] - h.forward;
     pit = [x, tip[1] + h.drop];
-    second = { a: hangAngle(pit[1], stick.length, floor), end: pit, z };
+    second = { a: hangAngle(pit[1], stick.head?.length ?? stick.length, floor), end: pit, z };
   }
   const n = Math.max(1, Math.round(Math.hypot(pit[0] - tip[0], pit[1] - tip[1]) / cfg.step));
   const links: [number, number][] = [];

@@ -4,6 +4,8 @@
  * rear) and that hand's `layer`; a frame override names a frame of its animation and only `at`, `angle`, `z`,
  * `inferred` (H7: an inferred point is always behind the body); `hiddenStaff` gives each hidden frame a reason.
  * Pass RA: a class may name a move's animation, `attack_mv_<id>`, whose frames are the move's six (attackMoves.ts).
+ * Pass RA E7: within an animation the weapon stays in one hand, but a class with a `dual` move (`dual`, from the
+ * raw `attackMoves`) may name the second weapon's hand, `offHand` (the other hand).
  * H8 (hw-weapons-v4): the layer is derived from the weapon hand (lead: back, rear: front), so an animation states no
  * `layer`; a frame's `z` is an exception only: it differs from the hand's layer and carries its `why`.
  */
@@ -19,7 +21,7 @@ function need(ok: boolean, msg: string): void {
   if (!ok) throw new ValidationError(`weapon-motion: weaponHands.${msg}`);
 }
 
-export function validateWeaponHands(data: unknown): WeaponHandsData {
+export function validateWeaponHands(data: unknown, dual: ReadonlySet<string> = new Set()): WeaponHandsData {
   need(isObj(data), ' expected an object');
   const d = data as Record<string, unknown>;
   for (const k of Object.keys(d)) need(['animations', 'classes', 'hiddenStaff'].includes(k), `${k}: unknown key`);
@@ -37,7 +39,7 @@ export function validateWeaponHands(data: unknown): WeaponHandsData {
     // pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): a move's animation `attack_mv_<id>` is not listed: its frames are the move's
     for (const [a, v] of Object.entries(c as Record<string, unknown>)) {
       const mv = MOVE_ANIM.exec(a);
-      validateAnimation(`classes.${cls}.${a}`, v, anims[a] ?? (mv ? moveFrames(mv[1]) : undefined));
+      validateAnimation(`classes.${cls}.${a}`, v, anims[a] ?? (mv ? moveFrames(mv[1]) : undefined), dual.has(cls));
     }
   }
   if (d.hiddenStaff !== undefined) {
@@ -54,14 +56,19 @@ export function validateWeaponHands(data: unknown): WeaponHandsData {
 
 /** One class animation: {weaponHand: lead | rear, frames?: {<frame of the animation>: override}}. H8 (hw-weapons-v4):
  *  no `layer` (it is the weapon hand's: lead back, rear front). */
-function validateAnimation(at: string, v: unknown, frames: unknown): void {
+function validateAnimation(at: string, v: unknown, frames: unknown, dual: boolean): void {
   need(Array.isArray(frames), `${at}: not an animation of weaponHands.animations`);
   need(isObj(v), `${at}: expected an object`);
   const vv = v as Record<string, unknown>;
   need(vv.layer === undefined, `${at}.layer: retired (H8): the layer is the weapon hand's (lead: back, rear: front); `
     + 'a frame that differs names its own z with its why');
-  for (const k of Object.keys(vv)) need(['weaponHand', 'frames'].includes(k), `${at}.${k}: unknown key`);
+  for (const k of Object.keys(vv)) need(['weaponHand', 'offHand', 'frames'].includes(k), `${at}.${k}: unknown key`);
   need(vv.weaponHand === 'lead' || vv.weaponHand === 'rear', `${at}.weaponHand: expected lead or rear`);
+  // pass RA E7: one hand per animation, but a class whose moves are `dual` holds a second weapon in the other hand
+  if (vv.offHand !== undefined) {
+    need(dual, `${at}.offHand: only a class with a dual move holds a weapon in its second hand`);
+    need((vv.offHand === 'lead' || vv.offHand === 'rear') && vv.offHand !== vv.weaponHand, `${at}.offHand: expected the other hand than weaponHand`);
+  }
   if (vv.frames === undefined) return;
   need(isObj(vv.frames), `${at}.frames: expected an object`);
   const layer = vv.weaponHand === 'lead' ? 'back' : 'front';

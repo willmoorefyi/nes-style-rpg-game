@@ -17,14 +17,19 @@ import type { ItemData } from '../../../types/index.js';
 import type { HeroSheetFrames } from '../../../rendering/heroSheet.js';
 import { WEAPON_SCALE, type WeaponArt } from '../../../rendering/WeaponArt.js';
 import { stoneTextures } from '../fx/stoneTextures.js';
-import { namedFrame, placeNamed, placeWeapon, placeholderBar, unionBox, WHIRL_STEP, type Box, type Grip, type Placement } from './gripPlacement.js';
+import { namedFrame, namedStepFrame, placeNamed, placeWeapon, placeholderBar, unionBox, WHIRL_STEP, type Box, type Grip, type Placement } from './gripPlacement.js';
 import type { WeaponFrames } from '../../../rendering/WeaponArt.js';
 import { classOfSheet } from './weaponProfiles.js';
 import { holdOf, type HoldPlace, type HoldVia } from './bladeHold.js';
-import { heldGrip, heldIdle, placeAngled, type Held } from './heldPlacement.js';
+import { heldIdle, placeAngled, placedGrip, type Held, type WeaponPlace } from './heldPlacement.js';
+import type { NamedStepFrame } from '../../../types/attackMoves.js';
 
-/** Pass RA E6: how the weapon is drawn on a frame (`named` is not an overlay state of its own yet: it draws as `shown`). */
+/** Pass RA E6: how the weapon is drawn on a frame. */
 export type WeaponOverlay = 'shown' | 'hidden' | 'drawn';
+/** Pass RA3: `overlay` (E6); `place` (heldPlacement.ts); `named` (E8): the item's own drawn frame a move's
+ *  `overlay: named` step shows (an item without named frames: its normal sprite); `bob`: the float place's slow
+ *  rise and fall outside a move (native px, frames a cycle). */
+export interface WeaponStyle { overlay?: WeaponOverlay; place?: WeaponPlace; named?: NamedStepFrame; bob?: { amplitude: number; period: number } }
 import { twoStickApplies, twoStickLayout } from './twoStick.js';
 import { TwoStickSprites } from './TwoStickSprites.js';
 
@@ -35,13 +40,14 @@ export class HeroWeaponView {
   private placed: Placement | null = null;
   private barOn = false;
   private fistOn = false;
-  private item: ItemData | null = null; private via: HoldVia | undefined; private overlay: WeaponOverlay = 'shown';
+  private item: ItemData | null = null; private via: HoldVia | undefined; private style: WeaponStyle = {};
+  private bobTick = 0;
   /** D-HW38: the animation the shown frame plays in (weaponHands.ts `animationOf`), or undefined (unknown). */
   private anim: string | undefined;
   /** HW-F: how the shown frame's hold row is placed (bladeHold.ts `placeHold`), or undefined (no hold applied). */
   private hold: HoldPlace | undefined;
   /** A named-frame weapon (the nunchaku) on `flail_whirl`: its frames alternate while the key holds. */
-  private whirl: { g: Grip; wf: WeaponFrames; stone: boolean; tick: number } | null = null;
+  private whirl: { name: string; g: Grip; wf: WeaponFrames; stone: boolean; tick: number } | null = null;
   /** D-HW45: the chain and the second stick of a two-stick weapon (its layout is null on every other frame). */
   readonly sticks = new TwoStickSprites(() => this.body);
 
@@ -59,15 +65,17 @@ export class HeroWeaponView {
     this.order();
   }
 
-  /** Pass RA: `via`, the fallback hold group of a class with attack moves (bladeHold.ts `holdTableFor`); `overlay`
-   *  (E6): `hidden` draws nothing in the hand, `drawn` the weapon's second sprite (its normal one when it has none). */
-  setWeapon(item: ItemData | null, via?: HoldVia, overlay: WeaponOverlay = 'shown'): void { this.item = item; this.via = via; this.overlay = overlay; }
+  /** Pass RA: `via`, the fallback hold group of a class with attack moves (bladeHold.ts `holdTableFor`); `style`:
+   *  E6 `overlay` (`hidden` draws nothing in the hand, `drawn` the weapon's second sprite, its normal one when it
+   *  has none), and RA3's place, named frame and bob (`WeaponStyle`). */
+  setWeapon(item: ItemData | null, via?: HoldVia, style: WeaponStyle = {}): void { this.item = item; this.via = via; this.style = style; }
   get weaponItem(): ItemData | null { return this.item; }
   /** The weapon drawn now: none while the overlay is hidden. */
-  private get drawnItem(): ItemData | null { return this.overlay === 'hidden' ? null : this.item; }
+  private get drawnItem(): ItemData | null { return this.style.overlay === 'hidden' ? null : this.item; }
+  private get where(): WeaponPlace { return this.style.place ?? 'held'; }
   private framesOf(item: ItemData): WeaponFrames | null {
     const wf = this.art.frames(item);
-    return this.overlay === 'drawn' ? wf?.drawn ?? wf : wf;
+    return this.style.overlay === 'drawn' ? wf?.drawn ?? wf : wf;
   }
 
   /** Show frame `name` (a column of the sheet): the weapon at its grip, the fist patch, or nothing.
@@ -76,16 +84,18 @@ export class HeroWeaponView {
    *  layer or point), and with no animation (a single pose, the class preview) the frame's own animation, if it has
    *  only one, else the recorded grip. */
   show(name: string, stone: boolean, anim?: string): void {
-    const hg = heldGrip(this.held, name, anim);
+    const hg = placedGrip(this.held, name, anim, this.where);
     const g: Grip | undefined = hg.grip ?? undefined;
     this.anim = hg.anim;
     this.hold = holdOf(hg);
     const item = this.drawnItem;
     const wf = item && g ? this.framesOf(item) : null;
-    this.whirl = wf?.named && g && name === 'flail_whirl' ? { g, wf, stone, tick: 0 } : null;
+    const named = this.style.named;
+    this.whirl = wf?.named && g && (named ? named === 'whirl' : name === 'flail_whirl') ? { name, g, wf, stone, tick: 0 } : null;
     const two = this.art.motion?.twoStick;
     const floor = this.hero.footRow === undefined ? undefined : this.hero.footRow + 1;   // the soles' bottom edge
-    this.sticks.show(two && wf?.twoStick && g && twoStickApplies(two, item?.family, name)
+    // E8: a chain weapon is handle, chain and head on every frame but a `named` step (and the nunchaku's flail keys)
+    this.sticks.show(two && wf?.twoStick && g && !named && this.where === 'held' && twoStickApplies(two, item?.family, name)
       ? twoStickLayout(two, classOfSheet(this.hero.id), name, g, wf.twoStick, floor) : null, wf, stone, WEAPON_SCALE);
     this.placed = wf && g ? this.placeAt(name, g, wf, stone, 0) : null;
     this.weapon.visible = !!this.placed;
@@ -93,7 +103,7 @@ export class HeroWeaponView {
     // The fist patch is cut round the recorded grip's hand: a hold that names its own fist (the thief's front fist on
     // the kneel) holds the weapon in another hand, so that patch is not drawn (D-HW36).
     // HW-F: a hold row replaces the idle hold, so its own-fist override never applies (the row's over cell does).
-    const ownFist = !!(this.placed && !wf?.named && !this.hold && heldIdle(this.held, name, this.anim)?.fist);
+    const ownFist = !!(this.placed && !wf?.named && !this.hold && this.where === 'held' && heldIdle(this.held, name, this.anim)?.fist);
     // D-HW38: an override that moves the grip to another point or hides the hand (H7) has no correct patch (the
     // atlas holds the recorded hand's only), so none is drawn, at the old hand or the new.
     // HW-S: a blade hold draws its own over texture instead (the hand's own px, right for any grip point and angle);
@@ -118,28 +128,31 @@ export class HeroWeaponView {
   private placeAt(name: string, g: Grip, wf: WeaponFrames, stone: boolean, tick: number): Placement | null {
     const lay = this.sticks.layout;
     if (wf.named && !lay) {
-      const k = namedFrame(name, tick);
+      const k = this.style.named ? namedStepFrame(this.style.named, tick) : namedFrame(name, tick);
       const f = wf.named.frames[k];
       if (!f) return null;
       this.weapon.texture = (stone ? wf.named.stone : wf.named.textures)[k];
       return placeNamed(g, f, WEAPON_SCALE);
     }
-    const p = lay ? placeWeapon(lay.held, wf.frames, WEAPON_SCALE) : placeAngled(this.held, name, g, wf.frames, this.anim, this.hold);
+    // RA3: a floating, mounted or off-hand weapon sits at its grip point and angle alone (no hold, no ground rule)
+    const p = lay ? placeWeapon(lay.held, wf.frames, WEAPON_SCALE)
+      : this.where !== 'held' ? placeWeapon(g, wf.frames, WEAPON_SCALE) : placeAngled(this.held, name, g, wf.frames, this.anim, this.hold);
     if (p) this.weapon.texture = (stone ? wf.stone : wf.textures)[p.index];
     return p;
   }
 
   /** The weapon's box at frame `name` (the contact frame for the lunge's reach), local px; null without one. */
   boxAt(name: string, anim?: string): Box | null {
-    const hg = heldGrip(this.held, name, anim);
+    const hg = placedGrip(this.held, name, anim, this.where);
     const g = hg.grip;
     const item = this.drawnItem;
     const wf = item && g ? this.framesOf(item) : null;
     if (!wf || !g) return null;
     if (wf.named) {
-      const f = wf.named.frames[namedFrame(name)];
+      const f = wf.named.frames[this.style.named ? namedStepFrame(this.style.named) : namedFrame(name)];
       return f ? placeNamed(g, f, WEAPON_SCALE).box : null;
     }
+    if (this.where !== 'held') return placeWeapon(g, wf.frames, WEAPON_SCALE)?.box ?? null;
     return placeAngled(this.held, name, g, wf.frames, hg.anim, holdOf(hg))?.box ?? null;
   }
 
@@ -151,7 +164,7 @@ export class HeroWeaponView {
     const w = this.whirl;
     if (!w) return;
     w.tick += 1;
-    if (w.tick % WHIRL_STEP === 0) this.placed = this.placeAt('flail_whirl', w.g, w.wf, w.stone, w.tick);
+    if (w.tick % WHIRL_STEP === 0) this.placed = this.placeAt(w.name, w.g, w.wf, w.stone, w.tick);
   }
 
   /** The weapon's box in the body's local px (null: no weapon shown). */
@@ -196,9 +209,18 @@ export class HeroWeaponView {
     s.tint = b.tint;
     s.scale.set(b.scale.x, b.scale.y);
     const off = s === this.weapon && this.placed ? this.placed : { x: 0, y: 0 };
-    s.pivot.set(b.pivot.x - off.x, b.pivot.y - off.y);
+    s.pivot.set(b.pivot.x - off.x, b.pivot.y - off.y + (s === this.weapon ? this.bob() : 0));
     s.position.set(b.x, b.y);
   }
+
+  /** RA3 float: how far the weapon is lifted this render frame (it rises first), whole native px x the art scale (0 without a bob). */
+  private bob(): number {
+    const bob = this.style.bob;
+    if (!bob) { this.bobTick = 0; return 0; }
+    return Math.round(bob.amplitude * Math.sin((2 * Math.PI * this.bobTick++) / bob.period)) * WEAPON_SCALE;
+  }
+  /** The bob's lift now, texture px, up positive (tests, previews). */
+  get lift(): number { return this.weapon.pivot.y - (this.body.pivot.y - (this.placed?.y ?? 0)); }
 
   destroy(): void {
     for (const s of [this.weapon, this.fist, this.bar]) {

@@ -39,7 +39,7 @@ export const FIXTURE_MOVES: Record<string, ClassMoves> = {
     fallback: 'cut', fallbackGroup: 'knife', rest: 'shown',
     moves: {
       crack: {
-        families: ['whip'], path: 'place', sequence: [{ key: 1, frames: 8, overlay: 'named' }, { key: 2, frames: 6, overlay: 'named' }, { key: 3, frames: 8 }],
+        families: ['whip'], path: 'place', sequence: [{ key: 1, frames: 8, overlay: 'named', frame: 'wind' }, { key: 2, frames: 6, overlay: 'named', frame: 'snap' }, { key: 3, frames: 8 }],
         effects: [{ step: 2, effect: 'whip' }], place: 'held',
       },
       cut: { families: ['knife', 'axe'], path: 'dash', sequence: melee([6, 6, 8]), effects: [{ step: 2, effect: 'slash' }], place: 'held' },

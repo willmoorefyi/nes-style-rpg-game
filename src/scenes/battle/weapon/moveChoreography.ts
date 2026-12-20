@@ -76,6 +76,13 @@ export function moveStepAt(move: AttackMove, phase: 'advance' | 'return', t: num
   return t >= dur ? pre.length + 1 : t < lead ? 0 : count(pre, t - lead);
 }
 
+/** Frames of the steps after the hit that have played `since` frames after the action resolved: the hit step shows
+ *  its own frames first, then each later step its own (pass RA3: they play while the result is shown). */
+export function movePostPlayed(move: AttackMove, since: number): number {
+  const { hit, post } = moveParts(move);
+  return Math.max(0, Math.min(total(post), since - hit.frames));
+}
+
 /** Frames of the way back: the steps after the hit at the contact point, then the return. */
 export function moveReturnFrames(move: AttackMove): number {
   return total(moveParts(move).post) + RETURN_FRAMES;

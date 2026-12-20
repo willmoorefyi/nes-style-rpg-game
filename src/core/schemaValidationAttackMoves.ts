@@ -6,7 +6,7 @@
  * and a `classes.<id>.override`; a fallback move that is in place, has a projectile or uses an overlay state.
  */
 import { HIT_EFFECTS, HOLD_GROUPS, WEAPON_FAMILIES } from '../types/weapons.js';
-import { MOVE_ID, MOVE_PATHS, MOVE_PLACES, OVERLAY_STATES, WEAPON_SPRITE } from '../types/attackMoves.js';
+import { MOVE_ID, MOVE_PATHS, MOVE_PLACES, NAMED_STEP_FRAMES, OVERLAY_STATES, WEAPON_SPRITE } from '../types/attackMoves.js';
 
 type Need = (ok: boolean, msg: string) => void;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -33,11 +33,11 @@ export function validateHoldGroups(g: unknown, need: Need): void {
   for (const f of WEAPON_FAMILIES) need(seen.has(f), `holdGroups: ${f} has no default hold group`);
 }
 
-/** `classFamilies`: {<class>: [families]}, none twice. */
+/** `classFamilies`: {<class>: [families]}, none twice; or the literal `any` (every family: the barbarian line). */
 export function validateClassFamilies(c: unknown, need: Need): void {
   need(isObj(c), 'classFamilies: expected an object');
   for (const [id, fams] of Object.entries(c as Record<string, unknown>)) {
-    need(families(fams), `classFamilies.${id}: expected a list of families, none twice`);
+    need(fams === 'any' || families(fams), `classFamilies.${id}: expected a list of families, none twice, or any`);
   }
 }
 
@@ -110,9 +110,12 @@ function validateMove(m: unknown, at: string, sprites: readonly string[], need: 
   const steps = mm.sequence as unknown[];
   steps.forEach((s, i) => {
     const sat = `${at}.sequence[${i}]`;
-    need(isObj(s), `${sat}: expected {key, frames, hold?, overlay?}`);
+    need(isObj(s), `${sat}: expected {key, frames, hold?, overlay?, frame?}`);
     const ss = s as Record<string, unknown>;
-    onlyKeys(ss, ['key', 'frames', 'hold', 'overlay'], sat, need);
+    onlyKeys(ss, ['key', 'frames', 'hold', 'overlay', 'frame'], sat, need);
+    // E8: a `named` step names the item's frame it shows, and no other step does
+    need(ss.overlay === 'named' ? oneOf(NAMED_STEP_FRAMES, ss.frame) : ss.frame === undefined,
+      `${sat}.frame: an overlay: named step (and no other) names one of ${NAMED_STEP_FRAMES.join(', ')}`);
     need(ss.key === 1 || ss.key === 2 || ss.key === 3, `${sat}.key: expected 1, 2 or 3`);
     need(isCount(ss.frames), `${sat}.frames: expected a positive integer`);
     if (ss.hold !== undefined) need(typeof ss.hold === 'boolean', `${sat}.hold: expected a boolean`);
@@ -120,13 +123,16 @@ function validateMove(m: unknown, at: string, sprites: readonly string[], need: 
   });
   const isStep = (v: unknown): boolean => isCount(v) && v <= steps.length;
   if (mm.projectile !== undefined) {
-    need(isObj(mm.projectile), `${at}.projectile: expected {sprite, fromStep, returns?, tether?}`);
+    need(isObj(mm.projectile), `${at}.projectile: expected {sprite, fromStep, returns?, tether?, blink?}`);
     const p = mm.projectile as Record<string, unknown>;
-    onlyKeys(p, ['sprite', 'fromStep', 'returns', 'tether'], `${at}.projectile`, need);
+    onlyKeys(p, ['sprite', 'fromStep', 'returns', 'tether', 'blink'], `${at}.projectile`, need);
+    // RA3: a mounted weapon never leaves the body; a blink is the weapon itself, with no way back and no line
+    need(mm.place !== 'mount' || p.sprite !== WEAPON_SPRITE, `${at}.projectile: a mounted weapon never leaves the body (sprite: weapon)`);
+    need(!p.blink || (p.sprite === WEAPON_SPRITE && !p.returns && !p.tether), `${at}.projectile.blink: only the weapon's own sprite, without returns or tether`);
     need(sprites.length > 0, `${at}.projectile: needs the projectiles section (its speed)`);
     need(oneOf(sprites, p.sprite), `${at}.projectile.sprite: expected one of ${sprites.join(', ')}`);
     need(isStep(p.fromStep), `${at}.projectile.fromStep: expected a step of the sequence (1 to ${steps.length})`);
-    for (const k of ['returns', 'tether']) if (p[k] !== undefined) need(typeof p[k] === 'boolean', `${at}.projectile.${k}: expected a boolean`);
+    for (const k of ['returns', 'tether', 'blink']) if (p[k] !== undefined) need(typeof p[k] === 'boolean', `${at}.projectile.${k}: expected a boolean`);
   }
   need(Array.isArray(mm.effects) && mm.effects.length > 0, `${at}.effects: expected at least one {step, effect}`);
   (mm.effects as unknown[]).forEach((e, i) => {

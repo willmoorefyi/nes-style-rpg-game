@@ -7,7 +7,7 @@
  * A row is the class's own: it is not read through `copyOf` (a move's keys are drawn on the class's own sheet).
  */
 import type { AttackMove, MoveProjectile } from '../types/attackMoves.js';
-import type { HoldGroup, MoveKeys, WeaponFamily, WeaponMotionData } from '../types/weapons.js';
+import { WEAPON_FAMILIES, type HoldGroup, type MoveKeys, type WeaponFamily, type WeaponMotionData } from '../types/weapons.js';
 
 export interface ResolvedMove {
   id: string;
@@ -77,6 +77,12 @@ export function isRanged(move: AttackMove): boolean {
 /** True when the action resolves as the move's projectile arrives (its first effect is on `arrival`). */
 export function resolvesOnArrival(move: AttackMove): boolean {
   return move.effects[0]?.step === 'arrival' && move.projectile !== undefined;
+}
+
+/** The families class `cls` uses in Remix (`classFamilies`; the literal `any`: every family), or undefined (no row). */
+export function classFamiliesOf(motion: Pick<WeaponMotionData, 'classFamilies'> | null, cls: string): WeaponFamily[] | undefined {
+  const row = own(motion?.classFamilies, cls);
+  return row === 'any' ? [...WEAPON_FAMILIES] : row;
 }
 
 /** A family's default hold group (weapon-motion.yaml `holdGroups`), or undefined. */

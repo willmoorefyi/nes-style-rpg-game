@@ -7,7 +7,7 @@
  * own timeline (weapon-motion.yaml `frames`), played by the in-place preview loop (`heroMotionPreview.ts`).
  */
 import { PROFILE_KEYS, type DrawnProfile, type MoveKeys, type ProfileMotion } from '../../../types/weapons.js';
-import type { MoveStep, OverlayState } from '../../../types/attackMoves.js';
+import type { MoveStep, NamedStepFrame, OverlayState } from '../../../types/attackMoves.js';
 import { isMoveKeys } from '../../../data/attackMoves.js';
 
 type Keys = DrawnProfile | MoveKeys | 'attack';
@@ -37,8 +37,9 @@ export function contactFrame(keys: Keys): string {
   return keys === 'attack' ? 'attack' : `${keys}_${keyNames(keys)[1]}`;
 }
 
-/** `overlay` (pass RA E6): the overlay state a move's step shows (none: the class's rest state). */
-export interface SequenceStep { frame: string; frames: number; contact?: true; overlay?: OverlayState }
+/** `overlay` (pass RA E6): the overlay state a move's step shows (none: the class's rest state); `named` (E8): the
+ *  item's own frame an `overlay: named` step shows. */
+export interface SequenceStep { frame: string; frames: number; contact?: true; overlay?: OverlayState; named?: NamedStepFrame }
 
 /** Bridge frames hold this long in the preview timeline. */
 export const BRIDGE_FRAMES = 4;
@@ -77,7 +78,7 @@ export function moveSequence(keys: Keys, steps: readonly MoveStep[], hit: number
   steps.forEach((s, i) => {
     if (i === 0 && s.key === 1) out.push(...bridge(1));
     if (i > 0 && s.key === 3 && steps[i - 1].key === 2) out.push(...bridge(2));
-    out.push({ frame: key(s.key), frames: s.frames, ...(i === hit - 1 ? { contact: true as const } : {}), ...(s.overlay ? { overlay: s.overlay } : {}) });
+    out.push({ frame: key(s.key), frames: s.frames, ...(i === hit - 1 ? { contact: true as const } : {}), ...(s.overlay ? { overlay: s.overlay } : {}), ...(s.frame ? { named: s.frame } : {}) });
   });
   if (steps[steps.length - 1]?.key === 3) out.push(...bridge(3));
   return out;

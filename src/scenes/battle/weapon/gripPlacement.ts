@@ -11,7 +11,14 @@ export interface Grip {
   twoHand?: boolean; second?: [number, number]; guided?: boolean; drop?: boolean;
   /** D-HW38 H7: the weapon hand is hidden behind the body and this point was inferred (always `back`, no fist patch). */
   inferred?: boolean;
+  /** Pass RA E7 (`place: dual`): the OFF hand's grip on this frame, the second weapon's (`second` above is the second
+   *  fist of a two-handed hold of the ONE weapon, a different thing). Written by the importer for a dual class. */
+  off?: OffGrip;
 }
+
+/** The off hand's grip (cell native px; `angle` degrees, 0 = screen-left; `a` its 32-angle index when recorded; `z`
+ *  the layer of the off-hand weapon, over or under the body). */
+export interface OffGrip { x: number; y: number; angle: number; a?: number; z: 'front' | 'back' }
 
 /** [x, y, w, h, gx, gy]: a weapon frame's rect on its page and the hand's point inside it (native px). */
 export type WeaponFrame = [number, number, number, number, number, number];
@@ -57,6 +64,11 @@ export function namedFrame(name: string, tick = 0): NamedFrame {
     case 'flail_snap': case 'flail_b2': case 'flail_b3': return 'snap';
     default: return 'rest';
   }
+}
+
+/** Pass RA E8: the named weapon frame a move's `overlay: named` step shows (`whirl` alternates as the flail key does). */
+export function namedStepFrame(frame: 'rest' | 'wind' | 'whirl' | 'snap', tick = 0): NamedFrame {
+  return frame === 'whirl' ? (Math.floor(tick / WHIRL_STEP) % 2 ? 'whirl_b' : 'whirl_a') : frame;
 }
 
 /** A named frame at the grip (no angle: `index` is -1). */

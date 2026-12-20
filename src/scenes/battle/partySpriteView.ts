@@ -15,8 +15,9 @@ import { forcedWeapon, weaponOverlayOn } from '../../core/weaponOverlay.js';
 import { buildPartySprite } from './partySprites.js';
 import { stoneTextures } from './fx/stoneTextures.js';
 import { REST_TEXTURES } from './ActiveHeroMarker.js';
-import { HeroWeaponView, type WeaponOverlay } from './weapon/HeroWeaponView.js';
-import type { OverlayState } from '../../types/attackMoves.js';
+import { HeroWeaponView, type WeaponOverlay, type WeaponStyle } from './weapon/HeroWeaponView.js';
+import type { NamedStepFrame, OverlayState } from '../../types/attackMoves.js';
+import { debugOffhand } from './weapon/offhand.js';
 import { frameIndex } from './weapon/heroFrames.js';
 import { profileFrame } from './weapon/profileChoreography.js';
 import { classOfSheet, heroKeys, heroWeapon } from './weapon/weaponProfiles.js';
@@ -36,7 +37,13 @@ export class PartySpriteView {
   /** Pass RA E6: the overlay state of the move's current step (the move stage, the preview loop); without one a
    *  class with moves shows its `rest` state, every other class its weapon. */
   readonly overlayOverride = new Map<number, OverlayState>();
+  /** Pass RA E8: the item's own frame an `overlay: named` step shows (set beside `overlayOverride`). */
+  readonly namedOverride = new Map<number, NamedStepFrame>();
+  /** Pass RA E7: a member's off-hand item (tests, previews); else the debug scenario's (weapon/offhand.ts). */
+  readonly offhandOverride = new Map<number, ItemData | null>();
   private shown: ({ pose: BattlePose; stone: boolean } | undefined)[] = [];
+  /** Pass RA E7: the off-hand weapon's view of a member whose move is `dual` (made when it first holds one). */
+  private offs: (HeroWeaponView | null)[] = [];
 
   constructor(private readonly party: readonly Character[], private readonly art: WeaponArt = weaponArt) {}
 
@@ -62,6 +69,8 @@ export class PartySpriteView {
       this.arts[i] = built.art;
       swap(i, built.sprite);
       this.weapons[i]?.destroy();
+      this.offs[i]?.destroy();
+      this.offs[i] = null;
       this.weapons[i] = this.viewFor(built.sprite, built.art);
       if (this.weapons[i]) void this.art.load();
     }
@@ -115,6 +124,25 @@ export class PartySpriteView {
     return o === 'named' ? 'shown' : o;
   }
 
+  /** Pass RA3: how member i's weapon is drawn now: the overlay state, its move's place (`float`, `mount`; a dual
+   *  class's main hand is `held`), a `named` step's frame, and the float place's bob outside a move. A class without
+   *  moves: the plain held weapon. */
+  styleOf(i: number): WeaponStyle {
+    const place = this.moveOf(i)?.move.place;
+    const named = this.overlayOverride.get(i) === 'named' ? this.namedOverride.get(i) : undefined;
+    const bob = place === 'float' && !this.overlayOverride.has(i) ? this.art.motion?.places?.float.bob : undefined;
+    return { overlay: this.overlayOf(i), place: place === 'float' || place === 'mount' ? place : 'held', named, bob };
+  }
+
+  /** Pass RA E7: the item in member i's off hand when its move is `dual` (null: an empty fist, nothing drawn). */
+  offhandOf(i: number): ItemData | null {
+    if (this.moveOf(i)?.move.place !== 'dual') return null;
+    return this.offhandOverride.has(i) ? this.offhandOverride.get(i) ?? null : debugOffhand(i);
+  }
+
+  /** Member i's off-hand weapon view (tests, previews); null until it has held one. */
+  offView(i: number): HeroWeaponView | null { return this.offs[i] ?? null; }
+
   /** Show member i's last pose again (its overlay state changed between two poses: a thrown weapon came back). */
   reshow(i: number): void {
     const s = this.shown[i];
@@ -141,8 +169,16 @@ export class PartySpriteView {
       tex = art.hero.textures[art.hero.poses.indexOf(name)] ?? art.frames[0];
       if (view) {
         const mv = this.moveOf(i);   // pass RA: a class with moves holds a weapon outside its lists by its fallback group
-        view.setWeapon(this.weaponOf(i), mv ? { group: mv.group, only: mv.groupOnly } : undefined, this.overlayOf(i));
-        view.show(name, stone, this.frameOverride.has(i) ? this.animOverride.get(i) : undefined);
+        const via = mv ? { group: mv.group, only: mv.groupOnly } : undefined;
+        const anim = this.frameOverride.has(i) ? this.animOverride.get(i) : undefined;
+        const style = this.styleOf(i);
+        view.setWeapon(this.weaponOf(i), via, style);
+        view.show(name, stone, anim);
+        // E7: the off-hand weapon after the main one, so it sits next to the body on its layer every time
+        const off = this.offhandOf(i);
+        if (off && !this.offs[i]) this.offs[i] = new HeroWeaponView(sprite, art.hero, this.art);
+        this.offs[i]?.setWeapon(off, via, { overlay: style.overlay, place: 'off' });
+        this.offs[i]?.show(name, stone, anim);
         setHeroWeaponBoxes(sprite, view.boxAt(this.frameName(i, 'attack')), view.box);
       }
     } else {
@@ -161,6 +197,6 @@ export class PartySpriteView {
   weaponView(i: number): HeroWeaponView | null { return this.weapons[i] ?? null; }
 
   destroy(): void {
-    for (const w of this.weapons) w?.destroy();
+    for (const w of [...this.weapons, ...this.offs]) w?.destroy();
   }
 }

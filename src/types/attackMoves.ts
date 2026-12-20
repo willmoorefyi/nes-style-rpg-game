@@ -14,20 +14,35 @@ export type MovePath = typeof MOVE_PATHS[number];
 export const OVERLAY_STATES = ['shown', 'hidden', 'drawn', 'named'] as const;
 export type OverlayState = typeof OVERLAY_STATES[number];
 
-/** Where the weapon is drawn (plan 5.2). Only `held` is drawn differently from today at RA1. */
+/** Where the weapon is drawn (plan 5.2): `held` in the hand (the fist patch over it); `dual` one in each hand (the
+ *  off hand at the frame's `off` grip); `float` and `mount` at the frame's recorded grip point and angle, over the
+ *  body, with no fist patch and no hand rule (`float` bobs outside a move; `mount` never leaves the body). */
 export const MOVE_PLACES = ['held', 'dual', 'float', 'mount'] as const;
 export type MovePlace = typeof MOVE_PLACES[number];
 
 /** One step of a move's sequence: the drawn key (1 to 3, `mv_<id>_k<key>`) and the 60 fps frames it shows.
  *  `hold`: the key is held still (a frozen beat; the chronomancer's `k2 held`). `overlay`: the state on this step. */
-export interface MoveStep { key: 1 | 2 | 3; frames: number; hold?: boolean; overlay?: OverlayState }
+export interface MoveStep { key: 1 | 2 | 3; frames: number; hold?: boolean; overlay?: OverlayState; frame?: NamedStepFrame }
+
+/** Pass RA E8: the item's own drawn frame an `overlay: named` step shows (`whirl` alternates the item's two whirl frames). */
+export const NAMED_STEP_FRAMES = ['rest', 'wind', 'whirl', 'snap'] as const;
+export type NamedStepFrame = typeof NAMED_STEP_FRAMES[number];
+
+/** `weapon-motion.yaml` `places` (pass RA3): the float place's bob outside a move (`amplitude` native px up and down,
+ *  one cycle every `period` frames) and how far the off hand's hit effect of a dual move sits from the first (screen px). */
+export interface PlacesData { float: { bob: { amplitude: number; period: number } }; dual: { effectOffset: [number, number] } }
 
 /** A hit effect and the sequence step (1-based; a key may repeat) it lands on, or `arrival` for a projectile's. */
 export interface MoveEffect { step: number | 'arrival'; effect: HitEffectName }
 
 /** A projectile: its sprite (a name of `projectiles.sprites`, or `weapon`: the equipped weapon's own sprite), the
  *  step it leaves on, whether it comes back to the hand and is tied to it by a line. */
-export interface MoveProjectile { sprite: string; fromStep: number; returns?: boolean; tether?: boolean }
+export interface MoveProjectile {
+  sprite: string; fromStep: number; returns?: boolean; tether?: boolean;
+  /** Pass RA3 (the void walker): no travel. The weapon is hidden as the step starts, shown at the target for the
+   *  flight's frames (the hit lands as they end), hidden again, and back at rest when the hero next stands at READY. */
+  blink?: boolean;
+}
 
 /** The projectile sprite that is the equipped weapon's own overlay sprite. */
 export const WEAPON_SPRITE = 'weapon';

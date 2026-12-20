@@ -12,7 +12,7 @@ import type { CharacterClassData, ItemData } from '../../../types/index.js';
 import type { MotionProfile, WeaponMotionData } from '../../../types/weapons.js';
 import { ItemRegistry } from '../../../data/ItemRegistry.js';
 import { profileFor, resolveProfile, sheetProfiles } from '../../../data/heroProfiles.js';
-import { hitStep } from '../../../data/attackMoves.js';
+import { classFamiliesOf, hitStep } from '../../../data/attackMoves.js';
 import { PreviewWeapons } from '../../../data/PreviewWeapons.js';
 import { weaponArt } from '../../../rendering/WeaponArt.js';
 import { moveSequence, profileSequence, profileSteps, sequenceLength, type SequenceStep } from './profileChoreography.js';
@@ -37,7 +37,7 @@ export function playlist(m: HeroAnimMode, cls: Pick<CharacterClassData, 'id' | '
   const has = sheetProfiles(poses);
   const usable = weapons.filter((w) => w.type === 'weapon' && w.family && w.usableBy.includes(cls.copyOf ?? cls.id));
   if (m === 'moves') {
-    const fams = motion.classFamilies?.[cls.id] ?? [];
+    const fams = classFamiliesOf(motion, cls.id) ?? [];
     return [...fams.flatMap((f) => preview.filter((w) => w.family === f)), ...usable, null].map((w) => {
       const family = w?.family ?? null;
       const hk = heroKeys(motion, cls.id, w, poses);
@@ -100,6 +100,7 @@ class HeroMotionPreview {
       // D-HW38: the attack's frames play in its animation (weapon-motion.yaml weaponHands.animations)
       view.animOverride.set(i, at.item.anim);
       if (at.step.overlay) view.overlayOverride.set(i, at.step.overlay); else view.overlayOverride.delete(i);
+      if (at.step.named) view.namedOverride.set(i, at.step.named); else view.namedOverride.delete(i);
     });
   }
 

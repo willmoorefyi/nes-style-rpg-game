@@ -10,6 +10,8 @@ import { parseBoosts, type Boosts } from '../core/Boosts.js';
 import { heroMotionPreview, setHeroAnim, type HeroAnimMode } from '../scenes/battle/weapon/heroMotionPreview.js';
 import { PreviewWeapons } from '../data/PreviewWeapons.js';
 import { weaponArt } from '../rendering/WeaponArt.js';
+import { ItemRegistry } from '../data/ItemRegistry.js';
+import { setDebugOffhands } from '../scenes/battle/weapon/offhand.js';
 
 export interface DebugScenario {
   id: string;
@@ -151,6 +153,12 @@ export class DebugScenarioLoader {
     setHeroAnim(scenario.heroAnim ?? null);
     heroMotionPreview.reset();
     if (scenario.heroAnim === 'moves') await this.loadMovePreview();
+    // pass RA E7: the off-hand items of the scenario's party (an unknown id is logged and the hand stays empty)
+    setDebugOffhands(scenario.party.map((m) => {
+      const item = m.offhand ? ItemRegistry.getItem(m.offhand) ?? PreviewWeapons.all().find((w) => w.id === m.offhand) ?? null : null;
+      if (m.offhand && !item) console.error(`Debug scenario ${scenario.id}: unknown offhand item '${m.offhand}'`);
+      return item;
+    }));
     const trigger = new BattleTrigger(this.game);
     // no field scene listens over the title: end this battle here, once (victory / escape: pop back to the title;
     // defeat: Game Over, which offers Load and Title only as there is no map to retry on) (S6)
@@ -158,6 +166,7 @@ export class DebugScenarioLoader {
     const onEnd = (data: BattleEndData): void => {
       events.off('battleEnd', onEnd);
       setHeroAnim(null);
+      setDebugOffhands([]);
       trigger.onBattleEnd(data);
     };
     events.on('battleEnd', onEnd);

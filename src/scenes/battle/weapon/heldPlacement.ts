@@ -13,7 +13,8 @@ import { idleHoldFor, placeHeld, type HeldPose } from './idleHold.js';
 import { restOnGround } from './groundRule.js';
 import { midFramesCached, midGrip, midGripFor } from './midGrip.js';
 import { classOfSheet } from './weaponProfiles.js';
-import { handGrip } from './weaponHands.js';
+import { animationOf, handGrip, layerOfHand } from './weaponHands.js';
+import { classRow } from '../../../data/classRows.js';
 import { carryGripFor } from './carryGrip.js';
 import { bladeGrip, placeHold, type BladeGrip, type HoldPlace, type HoldVia } from './bladeHold.js';
 
@@ -26,6 +27,23 @@ export function heldGrip(h: Held, name: string, anim: string | undefined): Blade
   const hands = h.art.motion?.weaponHands;
   return bladeGrip(h.hero, h.item?.family, name, hands, anim, h.via)
     ?? handGrip(hands, classOfSheet(h.hero.id), name, anim, h.hero.grips[name]);
+}
+
+/** Pass RA3 (plan 5.2): where the weapon is drawn. `held`: in the weapon hand, by every rule above. `float` and
+ *  `mount`: at the frame's recorded grip point and angle, over the body, with no fist patch, hand rule or hold.
+ *  `off` (E7): the second weapon of a dual class, at the frame's `off` grip, on that grip's layer (`offZ`: the
+ *  animation's `offHand` layer instead), with no fist patch. */
+export type WeaponPlace = 'held' | 'float' | 'mount' | 'off';
+
+/** Frame `name`'s grip for a weapon drawn at `place`. */
+export function placedGrip(h: Held, name: string, anim: string | undefined, place: WeaponPlace): BladeGrip<Texture> {
+  if (place === 'held') return heldGrip(h, name, anim);
+  const rec = h.hero.grips[name];
+  const a = animationOf(h.art.motion?.weaponHands, name, anim);
+  if (place !== 'off') return { grip: rec ? { ...rec, z: 'front' } : null, patch: false, anim: a, overridden: false };
+  const hand = a !== undefined ? classRow(h.art.motion?.weaponHands?.classes, classOfSheet(h.hero.id))?.[a]?.offHand : undefined;
+  const grip: Grip | null = rec?.off ? { ...rec.off, z: hand ? layerOfHand(hand) : rec.off.z } : null;
+  return { grip, patch: false, anim: a, overridden: false };
 }
 
 /** The hold (D-HW34) of frame `name` with the held weapon in animation `anim`, or null; none without the sheet's soles row. */

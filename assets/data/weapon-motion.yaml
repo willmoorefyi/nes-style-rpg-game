@@ -162,8 +162,15 @@ carryGrip:
 # index of the direction its chain end points: 0 = screen-left, so its butt trails screen-right past the back).
 # Points chosen on each class's READY frame at 6x (src/scenes/battle/weapon/twoStick.ts; twin
 # assets-src/gen/hero_hw_nunchaku.py).
+# Pass RA E8 (docs/REMIX_ATTACK_PLAN.md 5.2): the general chain weapon. `families`: drawn as a handle, chain links and
+# a head on every frame but a move's `overlay: named` steps (and the nunchaku's flail keys); the head is the weapon
+# art's `twoStick.head`, else the handle's own frames (the nunchaku: two sticks). `coiled`: the chain families that
+# show the item's `rest` named frame at the grip instead (the whip). Both lists hold families of the `nunchaku` hold
+# group only. A move's step `{overlay: named, frame: rest | wind | whirl | snap}` shows the item's own drawn frame
+# (`whirl` alternates whirl_a and whirl_b); an item with no named frames shows its normal sprite.
 twoStick:
-  families: [nunchaku]
+  families: [nunchaku, flail, kusarigama]
+  coiled: [whip]
   step: 2
   hang: {forward: 6, drop: 3, clear: 9}
   tuck:
@@ -555,11 +562,18 @@ holdGroups:
 # Pass RA (plan 4, 5.1): the weapon families each variant class uses in Remix. Until Remix restricts gear (RX5) only
 # the preview reads it: a `heroAnim: moves` scenario loops the preview items (preview-weapons.yaml) of these families
 # beside the class's Classic weapons. Filled pair by pair as each pair's art lands (RA1: the legionnaire pair).
+# The literal `any` is every family (the barbarian line holds anything, one in each hand).
 classFamilies:
   legionnaire: [sword, spear]
   centurion: [sword, spear]
   hunter: [bow, crossbow, knife]
   ranger: [bow, crossbow, knife, sword, spear]
+  barbarian: any
+  berserker: any
+  gravity_adept: [staff, orb, sword, great_sword, hammer, mace, chakram]
+  void_walker: [staff, orb, sword, great_sword, hammer, mace, chakram]
+  beastmaster: [whip, claw, knife, axe]
+  summoner: [whip, claw, knife, axe, staff]
 
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
@@ -598,6 +612,19 @@ classFamilies:
 #   weapons-ai.json `drawn`; the normal sprite when the item has none); `rest` is the state on every frame outside a
 #   move: before its first step and from READY on.
 attackMoves: {}
+
+# Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).
+# `float` (the gravity line) and `mount` (the automaton line): the weapon at the frame's recorded grip point and angle,
+# over the body, with no fist patch, hand rule or hold. A floating weapon rises and falls `bob.amplitude` native px
+# once every `bob.period` frames on every frame outside a move; in a move a `projectile: {sprite: weapon, returns:
+# true}` carries it to the target and back, or `blink: true` (the void walker) hides it, shows it at the target for
+# the flight's frames, and hides it until READY. A mounted weapon never leaves the body (no `weapon` projectile).
+# `dual` (the barbarian line, blade dancer, sky captain): a second weapon in the off hand, at the frame's `off` grip
+# of the hero atlas (docs/agents/heroes.md); the two strike on the same step, the off hand's effect `effectOffset`
+# screen px from the first. The off-hand item is a debug scenario's `offhand` until the slot exists (E10).
+places:
+  float: {bob: {amplitude: 1, period: 96}}
+  dual: {effectOffset: [14, 10]}
 
 # Pass RA E4 (docs/REMIX_ATTACK_PLAN.md 5.2): projectiles. `speed`: screen px a 60 fps frame; a flight lasts at least
 # `minFrames`. `sprites`: the drawn ones, a bar of `length` x `width` native px along the travel, its leading `head`

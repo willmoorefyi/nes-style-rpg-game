@@ -22,17 +22,25 @@ export interface WeaponAtlasEntry {
   /** A weapon drawn per frame instead of rotated (the nunchaku, plan 2.5). */
   named?: Record<string, WeaponFrame>; namedStone?: Record<string, WeaponFrame>;
   /** D-HW45: `frames` hold ONE stick at 32 angles; the chain link, the fist-to-chain-end reach, the stick's length. */
-  twoStick?: { link: WeaponFrame; linkStone: WeaponFrame; reach: number; length: number };
+  twoStick?: { link: WeaponFrame; linkStone: WeaponFrame; reach: number; length: number } & ChainHead;
   /** Pass RA E6: the item's second sprite at the 32 angles (a bow at full draw), shown on an `overlay: drawn` step. */
   drawn?: WeaponFrame[]; drawnStone?: WeaponFrame[];
 }
+/** Pass RA E8: a chain weapon whose far piece is not a second handle (a flail's ball, a kusarigama's sickle): the
+ *  head at the 32 angles (the way its chain end points), its chain end `headReach` px from its grip point and its
+ *  whole length. Without these the far piece is the handle's own frames (the nunchaku's second stick). */
+export interface ChainHead { head?: WeaponFrame[]; headStone?: WeaponFrame[]; headReach?: number; headLength?: number }
 export interface WeaponAtlasMeta {
   version: number; texScale: number; page: { file: string; w: number; h: number }; angles: number;
   weapons: Record<string, WeaponAtlasEntry>;
 }
 
 export interface NamedFrames { frames: Record<string, WeaponFrame>; textures: Record<string, Texture>; stone: Record<string, Texture> }
-export interface TwoStickArt { link: WeaponFrame; texture: Texture; stone: Texture; reach: number; length: number }
+export interface TwoStickArt {
+  link: WeaponFrame; texture: Texture; stone: Texture; reach: number; length: number;
+  /** Pass RA E8: the far piece when it is not the handle's own frames (`ChainHead`). */
+  head?: { frames: WeaponFrame[]; textures: Texture[]; stone: Texture[]; reach: number; length: number };
+}
 export interface WeaponFrames {
   frames: WeaponFrame[]; textures: Texture[]; stone: Texture[]; standIn: boolean; named?: NamedFrames; twoStick?: TwoStickArt;
   /** Pass RA E6: the `drawn` set of an entry that carries one (undefined: the weapon has the one sprite). */
@@ -111,6 +119,7 @@ export class WeaponArt {
     if (e.twoStick) {
       const t = e.twoStick;
       out.twoStick = { link: t.link, texture: tex(t.link), stone: tex(t.linkStone), reach: t.reach, length: t.length };
+      if (t.head) out.twoStick.head = { frames: t.head, textures: t.head.map(tex), stone: (t.headStone ?? t.head).map(tex), reach: t.headReach ?? t.reach, length: t.headLength ?? t.length };
     }
     if (e.drawn) out.drawn = { frames: e.drawn, textures: e.drawn.map(tex), stone: (e.drawnStone ?? e.drawn).map(tex), standIn: out.standIn };
     this.cache.set(id, out);
@@ -125,6 +134,7 @@ const FAMILY_SHAPES: Record<string, string[]> = {
   staff: ['staff', 'rod'], nunchaku: ['nunchaku', 'staff'], claw: ['claw'],
   // pass RA: the pole families until each has its own drawn shape
   spear: ['staff', 'rod'], polearm: ['staff', 'rod'], harpoon: ['staff', 'rod'], bow: ['staff', 'rod'], crossbow: ['rod', 'staff'],
+  whip: ['nunchaku', 'staff'], orb: ['rod', 'staff'], mace: ['hammer'], chakram: ['knife', 'dagger'],
 };
 
 export function standInFor(item: Pick<ItemData, 'family'>, meta: Pick<WeaponAtlasMeta, 'weapons'>): string | null {

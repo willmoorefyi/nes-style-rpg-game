@@ -22,6 +22,9 @@ stand_in:          # family -> shape while the family's own shape is not drawn
   spear: staff       # pass RA (docs/REMIX_ATTACK_PLAN.md E1): until the spear shape is drawn (RA1's art half)
   bow: staff         # RA2: a plain stave stands for the bow until the bow (and its bent second sprite) is drawn
   crossbow: rod      # RA2: the short rod stands for the crossbow until its shape is drawn
+  orb: rod           # RA3: the short rod stands for the orb
+  mace: hammer       # RA3: the hammer stands for the mace
+  chakram: knife     # RA3: the knife stands for the chakram
 
 weapons:
   small_knife: {shape: knife}
@@ -72,3 +75,7 @@ weapons:
   preview_spear: {shape: spear}
   preview_bow: {shape: bow}
   preview_crossbow: {shape: crossbow}
+  preview_whip: {shape: nunchaku}      # RA3: the nunchaku's art stands for the whip (named frames, coiled at rest)
+  preview_orb: {shape: orb}
+  preview_mace: {shape: mace}
+  preview_chakram: {shape: chakram}

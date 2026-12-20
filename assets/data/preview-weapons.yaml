@@ -32,3 +32,41 @@
     attack: 1
   price: 0
   usableBy: []
+# RA3 (the gravity, beastmaster and barbarian lines): stand-ins until each family's shape is drawn. The whip uses
+# the nunchaku's art (its named frames: coiled at rest, the lash on a move's `named` steps).
+- id: preview_whip
+  name: Whip
+  description: "Preview only: the whip family's stand-in."
+  type: weapon
+  family: whip
+  stats:
+    attack: 1
+  price: 0
+  usableBy: []
+- id: preview_orb
+  name: Orb
+  description: "Preview only: the orb family's stand-in."
+  type: weapon
+  family: orb
+  stats:
+    attack: 1
+  price: 0
+  usableBy: []
+- id: preview_mace
+  name: Mace
+  description: "Preview only: the mace family's stand-in."
+  type: weapon
+  family: mace
+  stats:
+    attack: 1
+  price: 0
+  usableBy: []
+- id: preview_chakram
+  name: Chakram
+  description: "Preview only: the chakram family's stand-in."
+  type: weapon
+  family: chakram
+  stats:
+    attack: 1
+  price: 0
+  usableBy: []

@@ -6026,6 +6026,35 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
+# Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2, E6 to E8): the dual, float and chain lines. `offhand` (debug only, no
+# equipment slot yet) is the item a `dual` class shows in its second hand once its moves land.
+- id: ra_barbarian
+  name: "RA3 - barbarian and berserker, their attack moves looping (every family; an off-hand item each)"
+  party:
+    - { class: barbarian, name: BARB, level: 20, equipment: [hand_axe, leather_armor], spells: [], offhand: hand_axe }
+    - { class: berserker, name: BERS, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: preview_mace }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+- id: ra_gravity
+  name: "RA3 - gravity adept and void walker, their attack moves looping (the preview orb, mace and chakram)"
+  party:
+    - { class: gravity_adept, name: GRAV, level: 20, equipment: [staff], spells: [] }
+    - { class: void_walker, name: VOID, level: 30, equipment: [staff], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+- id: ra_beastmaster
+  name: "RA3 - beastmaster and summoner, their attack moves looping (the preview whip, their nunchaku and staves, bare hands)"
+  party:
+    - { class: beastmaster, name: BEAS, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+    - { class: summoner, name: SUMM, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

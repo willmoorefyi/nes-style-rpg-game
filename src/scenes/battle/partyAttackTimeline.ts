@@ -10,6 +10,9 @@
  * Pass RA E4 to E6: the move's stage (weapon/moveStage.ts) is told each step as it starts, so it shows the step's
  * overlay state, its projectile and its hit effects; a move whose first effect is on `arrival` resolves when its
  * projectile has flown (the hero holds the key it left on meanwhile).
+ * Pass RA3: the steps after the hit step play while the result is shown (the stage, on the battle's frame clock:
+ * the hit step for its own frames, then each later step), so a later effect lands as its step starts; the way back
+ * then plays only what is left of them. Without a stage they all play on the way back, as in RA1.
  */
 import type { Container } from 'pixi.js';
 import type { DamageEvent } from '../../battle/BattleStateMachine.js';
@@ -40,12 +43,15 @@ export class PartyAttackTimeline {
   stage: MoveStage | null = null;
   /** Frames the action waits for the projectile after its step has started (0: it resolves on a step). */
   private flight = 0;
+  /** Frames of the steps after the hit the stage played while the result was shown (null: the hero has not started back). */
+  private played: number | null = null;
 
   /** A new action (or the end of one): the actor is at its place in line, nothing of a move is left on screen. */
   reset(): void {
     this.last = HOME;
     this.move = null;
     this.flight = 0;
+    this.played = null;
     this.stage?.end();
   }
 
@@ -82,13 +88,20 @@ export class PartyAttackTimeline {
   }
 
   get returnFrames(): number {
-    return this.move ? moveReturnFrames(this.move.move) : RETURN_FRAMES;
+    return this.move ? moveReturnFrames(this.move.move) - this.back() : RETURN_FRAMES;
+  }
+
+  /** The hero starts back (once): the stage hands over, with the frames of the later steps it has played. */
+  private back(): number {
+    this.played ??= this.stage?.handOver() ?? 0;
+    return this.played;
   }
 
   returnAt(t: number): AttackFrame {
     if (!this.move) return returnAt(this.last, t, this.style);
-    this.stage?.step(moveStepAt(this.move.move, 'return', t));
-    const f = moveReturnAt(this.move.move, this.last, t);
+    const u = t + this.back();
+    this.stage?.step(moveStepAt(this.move.move, 'return', u));
+    const f = moveReturnAt(this.move.move, this.last, u);
     if (f.pose === 'ready') this.stage?.ready();
     return f;
   }

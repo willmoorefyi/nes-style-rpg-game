@@ -1,4 +1,6 @@
 /**
+ * Pass RA E8: the same for any chain weapon (weapon-motion.yaml `twoStick.families`): the held piece is its handle,
+ * the far piece its head (`TwoStickArt.head`), or the handle's own frames when the art has none (the nunchaku).
  * Pass HW, D-HW45: the sprites of the two-stick nunchaku beside the held stick (which is HeroWeaponView's weapon
  * sprite): the chain links and the second stick, siblings of the hero's body in its layer like the weapon itself.
  * The chain and a hanging second stick sit on the held stick's layer, under the fist; a tucked second stick (READY)
@@ -42,10 +44,12 @@ export class TwoStickSprites {
       s.position.set(Math.round(x - lx) * scale, Math.round(y - ly) * scale);
     });
     const { a, end } = this.lay.second;
-    const [x, y] = stickTopLeft(wf.frames, a, end, art.reach);
-    this.second.texture = (stone ? wf.stone : wf.textures)[a];
+    // pass RA E8: the far piece is the weapon's head when its art has one, else the handle's own frames (a nunchaku)
+    const far = art.head ?? { frames: wf.frames, textures: wf.textures, stone: wf.stone, reach: art.reach };
+    const [x, y] = stickTopLeft(far.frames, a, end, far.reach);
+    this.second.texture = (stone ? far.stone : far.textures)[a];
     this.at = { x: Math.round(x) * scale, y: Math.round(y) * scale };
-    this.size = { width: wf.frames[a][2] * scale, height: wf.frames[a][3] * scale };
+    this.size = { width: far.frames[a][2] * scale, height: far.frames[a][3] * scale };
   }
 
   /** `box` united with the second stick's (body local px). */

@@ -12,7 +12,7 @@ import { HIT_EFFECTS, MOTION_PROFILES, WEAPON_FAMILIES, type WeaponMotionData } 
 import { validateWeaponHands } from './schemaValidationWeaponHands.js';
 import { validateTwoStick } from './schemaValidationTwoStick.js';
 import { validateCycles } from './schemaValidationCycles.js';
-import { validateAttackMoves, validateClassFamilies, validateHoldGroups, validateProjectiles } from './schemaValidationAttackMoves.js';
+import { dualClassesOf, validateRemix } from './schemaValidationRemix.js';
 
 const EFFECTS: readonly string[] = HIT_EFFECTS;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -61,7 +61,7 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
   }
   // D-HW38: the weapon hands first, so a hold's `animations` and a staff angle's `<frame>@<animation>` key are checked
   // against its animations.
-  const anims = d.weaponHands !== undefined ? validateWeaponHands(d.weaponHands).animations : {};
+  const anims = d.weaponHands !== undefined ? validateWeaponHands(d.weaponHands, dualClassesOf(d.attackMoves)).animations : {};
   if (d.idleHold !== undefined) validateIdleHold(d.idleHold, anims);
   if (d.groundRule !== undefined) validateGroundRule(d.groundRule);
   // S11: a staff angle on a frame the staff is planted on would never show, so the planted frames are passed in.
@@ -70,11 +70,7 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
   if (d.twoStick !== undefined) validateTwoStick(d.twoStick, need);
   if (d.cycles !== undefined) validateCycles(d.cycles, need);
   // pass RA (docs/REMIX_ATTACK_PLAN.md 3, 5.1): hold groups, class families and attack moves
-  if (d.holdGroups !== undefined) validateHoldGroups(d.holdGroups, need);
-  if (d.classFamilies !== undefined) validateClassFamilies(d.classFamilies, need);
-  const overrides = new Set(Object.entries(d.classes as Record<string, { override?: unknown }>).flatMap(([id, c]) => (c.override !== undefined ? [id] : [])));
-  const sprites = validateProjectiles(d.projectiles, need);
-  if (d.attackMoves !== undefined) validateAttackMoves(d.attackMoves, overrides, sprites, need);
+  validateRemix(d, need);
   return data as WeaponMotionData;
 }
 

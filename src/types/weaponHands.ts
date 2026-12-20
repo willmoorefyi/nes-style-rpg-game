@@ -28,6 +28,9 @@ export interface HandFrameOverride {
  *  frame's `z` is the explicit exception. */
 export interface HandAnimation {
   weaponHand: WeaponHand;
+  /** Pass RA E7: the hand of the off-hand weapon, for a class whose moves are `dual` only (the other hand than
+   *  `weaponHand`); its layer is that hand's (H8) instead of the atlas `off` grip's recorded `z`. */
+  offHand?: WeaponHand;
   frames?: Record<string, HandFrameOverride>;
 }
 
