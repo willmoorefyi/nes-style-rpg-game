@@ -187,6 +187,11 @@ const PLAYS: Record<string, Record<string, string>> = {
   red_wizard: { sword: 'slash', katana: 'slash', great_sword: 'heavy', rapier: 'thrust', knife: 'thrust', staff: 'heavy', claw: 'punch', unarmed: 'punch' },
 };
 
+/** Pass RA (docs/REMIX_ATTACK_PLAN.md 6): the sheets imported in the new-class form: move keys (`mv_<id>_k1..k3`), no
+ *  profile keys. Their core attack frames are their first move's, which every family plays until the class has its
+ *  `attackMoves` row. */
+const MOVE_SHEETS = ['legionnaire', 'centurion'];
+
 describe('D-HW43: the attack each family plays on the committed classic sheets', () => {
   it.each(Object.keys(PLAYS))('%s: every equippable family resolves to its pinned profile, none through the global fallback', (id) => {
     const r = matrix[id].resolved;
@@ -198,7 +203,14 @@ describe('D-HW43: the attack each family plays on the committed classic sheets',
   });
 
   it('D-HW48: every `@hw` sheet of the built atlas has its pinned row (a new class\'s sheet adds its row to PLAYS)', () => {
-    expect(Object.keys(sheets).sort()).toEqual(Object.keys(PLAYS).sort());
+    expect(Object.keys(sheets).sort()).toEqual([...Object.keys(PLAYS), ...MOVE_SHEETS].sort());
+  });
+
+  it.each(MOVE_SHEETS)('pass RA: %s, a sheet of move keys, has no profile keys: every family ends on the core attack frames', (id) => {
+    expect([...sheetProfiles(sheets[id])]).toEqual([]);
+    expect(sheets[id].filter((p) => /^mv_[a-z0-9_]+_k[123]$/.test(p)).length % 3).toBe(0);
+    for (const x of Object.values(matrix[id].resolved!)) expect(x.keys).toBe('attack');
+    for (const p of ['atk_wind1', 'atk_wind2', 'atk_mid', 'attack', 'atk_follow']) expect(sheets[id]).toContain(p);
   });
 
   it('a class with no redrawn sheet gets no resolved row', () => {

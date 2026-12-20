@@ -1,12 +1,16 @@
 """Pass HW: flat review sheets in the user's review format (AGENTS.md "Sprite review files", 2026-12-12).
 
   python3 -I assets-src/gen/hero_hw_poses.py <class> [<class> ...] --out DIR [--weapon ID] [--before-after]
+                                             [--name SUFFIX] [--moves]
 
 Writes DIR/<class>.png: every drawn key of the class's `<class>@hw` sheet (approved/<cls>/hw/battle.json `poses`) at
 once, each tile labelled with its key name, 4x nearest-neighbour on magenta, composed the runtime way
 (hero_hw_review.Atlas) with weapon ID held (default: each key's sequence weapon) and the idle hold applied
 (hero_hw_hold, D-HW34). `--before-after` writes DIR/idle_before_after.png instead: each class's `ready` with the
 weapon, the old hold over the idle hold, and the ground line (the soles' bottom edge) in cyan.
+`--name SUFFIX` writes DIR/<class>_<SUFFIX>.png (one page a weapon). `--moves` (pass RA, docs/REMIX_ATTACK_PLAN.md 6)
+also writes each attack move of the sheet as the game plays it with the weapon: DIR/<class>_attack_mv_<id>[_SUFFIX].gif,
+_slow.gif and _frames.png.
 """
 from __future__ import annotations
 
@@ -25,7 +29,7 @@ from gen import hero_hw_ground as HG                                 # noqa: E40
 from gen import hero_hw_hands as HN                                  # noqa: E402
 from gen import hero_hw_hold as HD                                   # noqa: E402
 from gen import hero_hw_mid as HM                                    # noqa: E402
-from gen.hero_hw_review import BG, CELL, HELD, PAD, PROFILES, S, Atlas, label   # noqa: E402
+from gen.hero_hw_review import BG, CELL, PAD, S, Atlas, label, weapon_for   # noqa: E402
 
 COLS = 8
 GROUND = (0, 255, 255, 255)
@@ -160,9 +164,7 @@ class HoldAtlas(Atlas):
 
 
 def weapon_of(name: str, forced: str | None) -> str | None:
-    if forced:
-        return forced
-    return next((w for p, (_, _, w) in PROFILES.items() if name.startswith(p + "_")), HELD)
+    return forced or weapon_for(name)
 
 
 def crop_box(at: Atlas, cls: str, names: list[str], forced: str | None) -> tuple[int, int, int, int]:
@@ -176,7 +178,7 @@ def crop_box(at: Atlas, cls: str, names: list[str], forced: str | None) -> tuple
     return max(0, x0 - 4), max(0, y0 - 9), min(full, x1 + 4), min(full, y1 + 4)
 
 
-def poses_sheet(at: Atlas, cls: str, out: Path, forced: str | None) -> Path:
+def poses_sheet(at: Atlas, cls: str, out: Path, forced: str | None, suffix: str = "") -> Path:
     names = json.loads((ROOT / "assets-src" / "gen" / "approved" / cls / "hw" / "battle.json").read_text())["poses"]
     cx0, cy0, cx1, cy1 = crop_box(at, cls, names, forced)
     tiles = [label(at.frame(cls, n, weapon_of(n, forced))[0].crop((cx0 * S, cy0 * S, cx1 * S, cy1 * S)), n)
@@ -186,9 +188,20 @@ def poses_sheet(at: Atlas, cls: str, out: Path, forced: str | None) -> Path:
     sheet = Image.new("RGBA", (min(COLS, len(tiles)) * (tw + 4), rows * (th + 4)), BG)
     for k, t in enumerate(tiles):
         sheet.paste(t, (k % COLS * (tw + 4), k // COLS * (th + 4)))
-    p = out / f"{cls}.png"
+    p = out / f"{cls}{suffix}.png"
     sheet.save(p)
     return p
+
+
+def moves(at: Atlas, cls: str, out: Path, forced: str | None, suffix: str = "") -> list[Path]:
+    """Pass RA: every attack move of the sheet, composed with the hold groups (the weapon's own group's grips)."""
+    from gen import hero_hw_review as R
+    done = []
+    for tag, (steps, wid) in R.sequences(at.entry(cls)["poses"]).items():
+        if tag.startswith("attack_mv_"):
+            R.write(at, cls, f"{tag}{suffix}", steps, forced or wid, out)
+            done.append(out / f"{cls}_{tag}{suffix}.gif")
+    return done
 
 
 def before_after(classes: list[str], out: Path, forced: str | None) -> Path:
@@ -221,13 +234,18 @@ def main(argv: list[str]) -> int:
     out = Path(argv[argv.index("--out") + 1])
     out.mkdir(parents=True, exist_ok=True)
     forced = argv[argv.index("--weapon") + 1] if "--weapon" in argv else None
-    classes = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--weapon"))]
+    suffix = "_" + argv[argv.index("--name") + 1] if "--name" in argv else ""
+    classes = [a for i, a in enumerate(argv)
+               if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--weapon", "--name"))]
     if "--before-after" in argv:
         print(before_after(classes, out, forced))
         return 0
     at = HoldAtlas()
     for cls in classes:
-        print(poses_sheet(at, cls, out, forced))
+        print(poses_sheet(at, cls, out, forced, suffix))
+        if "--moves" in argv:
+            for p in moves(at, cls, out, forced, suffix):
+                print(p)
     return 0
 
 

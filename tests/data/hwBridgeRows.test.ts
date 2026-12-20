@@ -21,7 +21,7 @@ describe('pass HW P2 batch E: bridge rows and the summary crop', () => {
   it('E2: every committed @hw sheet\'s summary crop holds its tiles and the label bar, both modes', () => {
     const meta = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
     const n = Object.keys(meta.sheets).filter((id) => id.endsWith('@hw')).length;
-    expect(n).toBe(12);
+    expect(n).toBe(14);                                  // pass RA: the legionnaire and the centurion
     expect(run('assets-src/gen/hero_hw_summary.py')).toContain(`hero_hw_summary check: OK (${n} sheets)`);
   });
 });

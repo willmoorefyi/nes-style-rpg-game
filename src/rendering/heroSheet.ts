@@ -24,6 +24,11 @@ export interface HwSheetEntry extends BattleSheetEntry {
    *  columns as the body band: frame i at column i % cols of row `overRow + floor(i / cols)`).
    *  HW-F: its `groups` are the hold tables of the other weapon families (one a hold group). */
   bladeHold?: BladeHold;
+  /** Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1, 6): a new class's sheet. The ids of the attack moves it carries (frames
+   *  `mv_<id>_k1..k3`, `mv_<id>_b1..b3`); such a sheet has no profile keys, its core attack frames are its first move's. */
+  moves?: string[];
+  /** Pass RA: set while the import is partial: the sheets (A, W, C, D, E) and group copies not rendered yet. */
+  partial?: { sheets: string[]; copies: Record<string, string[]> };
 }
 
 /** The redrawn sheet's frames: every column by name, the fist patches, the grips. */

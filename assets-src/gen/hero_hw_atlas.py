@@ -6,6 +6,10 @@ row (each frame's fist patch alone, same column). Frame i sits at column i % col
 its fist at the same column of `fistRow + i // cols`. The sheet entry carries `poses`, `grips` (native px in the cell,
 the angle index on the 32-angle grid), `fistRow`, `texScale` 1. The main file and every other page are untouched.
 
+A new class's sheet (pass RA E14, hero_hw_newclass.py) is packed after the classic sheets on pages of its own, and
+its entry carries `moves` (the attack moves it draws: frames mv_<id>_k1..k3, b1..b3) and, while its pack is not fully
+rendered, `partial`.
+
 Rod copies (D-HW42, hero_hw_types.py): a class imported from rod copies also gets the `bladeHold` key (its hold
 groups, one a rod type, from its grips alone) and, when a row draws its fist over the weapon, a third band, the over
 band, at `bladeHold.overRow`: each such frame's fist mask (the hand's own px) at the frame's column. Any other class
@@ -89,6 +93,10 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
     up to MAX_ROWS band rows (P2: nine classes overflowed one 4096 px page). A rod class gets `bladeHold` and, for its
     `over` rows, the over band on the same page (so the classes after it move down, or to the next page)."""
     dirs = sorted(p.parent for p in approved.glob("*/hw/battle.json"))
+    # pass RA E14: a new class's sheet (recipe form `newclass`) goes after every classic sheet, on pages of their own,
+    # so a new class never moves a classic sheet: the classic pages stay byte-identical
+    fresh = {d: (json.loads((d / "battle.json").read_text()).get("rod_scheme") or {}).get("form") == "newclass" for d in dirs}
+    dirs.sort(key=lambda d: (fresh[d], d))
     pages, entries, log = [], {}, []
     rows: list[np.ndarray] = []
     ids: list[str] = []
@@ -115,12 +123,12 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
         if HT.has_types(grips) or meta.get("rod_scheme"):
             # D-HW42: a class imported with type rod copies: its holds are its grips'
             hold = HT.sheet_types(cls, names, frames, grips, meta.get("hand_colours"), log,
-                                  base=(meta.get("rod_scheme") or {}).get("base", "sword"))
+                                  base=(meta.get("rod_scheme") or {}).get("base", "sword"), scheme=meta.get("rod_scheme"))
         masks = hold[1] if hold else {}
         need = (3 if masks else 2) * bands          # body, fist and (only with an `over` row) the over band
         if need > MAX_ROWS:
             raise SystemExit(f"hero_hw_atlas: {cls}: {len(names)} frames need {need} band rows, over {MAX_ROWS}")
-        if len(rows) + need > MAX_ROWS:
+        if len(rows) + need > MAX_ROWS or (fresh[d] and ids and not fresh[approved / ids[-1][:-3] / "hw"]):
             flush()
         body = [np.zeros((CELL, CELL * COLS, 4), np.uint8) for _ in range(bands)]
         fist = [np.zeros((CELL, CELL * COLS, 4), np.uint8) for _ in range(bands)]
@@ -136,6 +144,10 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
         entries[key] = {"row": len(rows), "fistRow": len(rows) + bands, "cols": COLS, "cell": [CELL, CELL],
                         "footRow": FOOT, "texScale": 1, "inbetweens": True, "poses": names,
                         "grips": {n: _grip_entry(grips[n]) for n in names if n in grips}, "hwPage": len(pages)}
+        if meta.get("moves") is not None:     # pass RA: the moves the sheet draws; `partial`: what is not imported yet
+            entries[key]["moves"] = meta["moves"]
+            if meta.get("partial"):
+                entries[key]["partial"] = meta["partial"]
         if hold:
             entries[key]["bladeHold"] = {**hold[0], **({"overRow": len(rows) + 2 * bands} if masks else {})}
         rows += body + fist + over

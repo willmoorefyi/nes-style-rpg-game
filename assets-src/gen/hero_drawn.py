@@ -14,6 +14,11 @@ drop; cast_gather / cast_rise = ready -> cast at u 0.35 / cast -> ready at 0.35 
 kneel_in1 = ready -> kneel 0.35, kneel_in2 = kneel -> ready 0.35, kneel_b = kneel, 1 px drop. The core frames old
 readers name are aliases: attack = the first drawn profile's contact key (slash_strike, else punch_jab), atk_wind1 /
 atk_wind2 / atk_mid / atk_follow = slash_b1 / slash_wind / slash_b2 / slash_follow (punch's when there is no slash).
+
+Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): a new class's sheet draws moves, not profiles: per move <id> with its three
+keys mv_<id>_k1..k3 the bridges mv_<id>_b1 = ready -> k1, mv_<id>_b2 = k2 -> k3, mv_<id>_b3 = k3 -> ready, as a
+profile's. On a sheet with no drawn profile the core aliases are the first move's (the sheet's key order), so a reader
+that knows no moves still plays an attack.
 """
 from __future__ import annotations
 
@@ -50,9 +55,19 @@ def table(keys) -> dict[str, tuple]:
         t[f"{p}_b1"] = ("bridge", "ready", k1, U)
         t[f"{p}_b2"] = ("bridge", k2, k3, U)
         t[f"{p}_b3"] = ("bridge", k3, "ready", U)
+    from gen.hero_hw_newclass import move_ids
+    moves = [f"mv_{i}" for i in move_ids(keys)]
+    for p in moves:
+        t[f"{p}_b1"] = ("bridge", "ready", f"{p}_k1", U)
+        t[f"{p}_b2"] = ("bridge", f"{p}_k2", f"{p}_k3", U)
+        t[f"{p}_b3"] = ("bridge", f"{p}_k3", "ready", U)
     first = "slash" if "slash" in drawn else ("punch" if "punch" in drawn else (drawn[0] if drawn else None))
-    if first:
+    if first is None and moves:
+        first = moves[0]
+        k1, k2, k3 = (f"{first}_k{j}" for j in (1, 2, 3))
+    elif first:
         k1, k2, k3 = (f"{first}_{x}" for x in PROFILES[first])
+    if first:
         t["attack"] = ("alias", k2)
         t["atk_wind1"], t["atk_wind2"] = ("alias", f"{first}_b1"), ("alias", k1)
         t["atk_mid"], t["atk_follow"] = ("alias", f"{first}_b2"), ("alias", k3)
@@ -277,6 +292,14 @@ def selftest() -> list[str]:
                "punch_recover"])
     if t["attack"] != ("alias", "slash_strike") or "punch_b2" not in t or t["cast_rise"][1] != "cast":
         fails.append(f"table: {t.get('attack')}")
+    mv = ["ready", "cast", "mv_stab_k1", "mv_stab_k2", "mv_stab_k3", "mv_over_k1", "mv_over_k2", "mv_over_k3"]
+    t = table(mv)      # pass RA: a sheet of moves
+    if (t.get("mv_stab_b2") != ("bridge", "mv_stab_k2", "mv_stab_k3", U) or "mv_over_b3" not in t
+            or t.get("attack") != ("alias", "mv_stab_k2") or t.get("atk_wind1") != ("alias", "mv_stab_b1")
+            or t.get("atk_follow") != ("alias", "mv_stab_k3") or any(n.startswith(("slash_", "punch_")) for n in t)):
+        fails.append(f"table: a sheet of moves: {t}")
+    if table(mv + ["slash_wind", "slash_strike", "slash_follow"])["attack"] != ("alias", "slash_strike"):
+        fails.append("table: a drawn profile keeps the core aliases")
     from gen import hero_bridge_rows as BR
     fails += BR.selftest()     # E1: an override moves only its bridge and aliases, on the normal and fallback path
     return fails

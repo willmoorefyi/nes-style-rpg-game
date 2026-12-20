@@ -42,8 +42,10 @@ describe('pass HW: the committed @hw sheets', () => {
     for (const c of classes) if (c.copyOf !== undefined) expect(classic, `${c.id} copyOf`).toContain(c.copyOf);
     // THE one count of the HW tests (D-HW48): the classic 12 today. It grows with each new class's `@hw` sheet
     // (docs/HERO_NEW_CLASS_ART_PLAN.md: the pilot pairs first); every other HW test takes its classes from `hwClasses`.
+    // Pass RA: 14 with the legionnaire and the centurion, the first pair imported in the new-class form (move keys,
+    // no profile keys).
     expect(classic).toHaveLength(12);
-    expect(HW).toHaveLength(12);
+    expect(HW).toHaveLength(14);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;
@@ -57,6 +59,15 @@ describe('pass HW: the committed @hw sheets', () => {
       expect(t.frame.y + t.frame.height).toBeLessThanOrEqual(page.h * meta.scale);
     }
     for (const f of Object.keys(hero.grips)) expect(hero.poses).toContain(f);
+    if (s.moves) {
+      // pass RA: a new class's sheet carries its moves' keys and bridges and no profile keys; the core attack frames
+      // are aliases of its first move's
+      expect(s.moves.length, 'moves, unless the import is partial').toBeGreaterThan(s.partial ? -1 : 0);
+      expect([...sheetProfiles(hero.poses)]).toEqual([]);
+      for (const mv of s.moves) for (const k of ['k1', 'k2', 'k3', 'b1', 'b2', 'b3']) expect(hero.poses).toContain(`mv_${mv}_${k}`);
+      if (s.moves.length) for (const p of ['atk_wind1', 'atk_wind2', 'atk_mid', 'attack', 'atk_follow']) expect(hero.poses).toContain(p);
+      return;
+    }
     const have = sheetProfiles(hero.poses);
     for (const p of drawn[id.replace('@hw', '')].drawn) expect(have, p).toContain(p);
     for (const p of ['atk_wind1', 'atk_wind2', 'atk_mid', 'attack', 'atk_follow']) {

@@ -121,8 +121,26 @@ def aliased_run_frames(cy: dict) -> int:
     return max(1, int(cy["walk"] * cy["runFromWalk"] + 0.5))
 
 
+MOVE_FRAMES = (8, 6, 8)   # a move's key times until the class's `attackMoves` row gives its own (pass RA)
+
+
+def move_ids(poses: list[str]) -> list[str]:
+    """Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): the attack moves a sheet carries (`mv_<id>_k1..k3`), in sheet order."""
+    return [p[3:-3] for p in poses if p.startswith("mv_") and p.endswith("_k1")
+            and all(f"{p[:-1]}{k}" in poses for k in "23")]
+
+
+def weapon_for(name: str) -> str | None:
+    """The weapon a frame is reviewed with: its profile's (the punch: none), else the held sword (a move's too)."""
+    return next((w for p, (_, _, w) in PROFILES.items() if name.startswith(p + "_")), HELD)
+
+
 def sequences(poses: list[str]) -> dict[str, tuple[list[tuple[str, int]], str | None]]:
     out: dict[str, tuple[list[tuple[str, int]], str | None]] = {}
+    for mv in move_ids(poses):  # pass RA: a move plays as a profile does: ready, b1, k1, k2, b2, k3, b3
+        f1, f2, f3 = MOVE_FRAMES
+        out[f"attack_mv_{mv}"] = ([("ready", 12), (f"mv_{mv}_b1", 4), (f"mv_{mv}_k1", f1), (f"mv_{mv}_k2", f2),
+                                   (f"mv_{mv}_b2", 4), (f"mv_{mv}_k3", f3), (f"mv_{mv}_b3", 4)], HELD)
     for p, ((k1, k2, k3), (f1, f2, f3), wid) in PROFILES.items():
         out[f"attack_{p}"] = ([("ready", 12), (f"{p}_b1", 4), (f"{p}_{k1}", f1), (f"{p}_{k2}", f2), (f"{p}_b2", 4),
                                (f"{p}_{k3}", f3), (f"{p}_b3", 4)], wid)
@@ -236,8 +254,7 @@ def pick(at: Atlas, names: list[str], out: Path, cols: int = 6) -> Path:
     tiles = []
     for cn in names:
         cls, n = cn.split("/")
-        wid = next((w for p, (_, _, w) in PROFILES.items() if n.startswith(p + "_")), HELD)
-        im, g = at.frame(cls, n, wid)
+        im, g = at.frame(cls, n, weapon_for(n))
         tiles.append(label(im, f"{cls} " + _info(n, 0, g)))
     w, h = tiles[0].size
     sh = Image.new("RGBA", (w * min(cols, len(tiles)), h * ((len(tiles) + cols - 1) // cols)), (20, 20, 28, 255))

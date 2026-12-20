@@ -32,6 +32,7 @@ if str(Path(__file__).resolve().parent.parent) not in sys.path:   # run as a scr
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from gen import hero_grip as G   # noqa: E402
+from gen import hero_grip_hidden as HID   # noqa: E402
 
 GREEN = np.array([0, 255, 0], np.float32)
 CYAN = G.CYAN
@@ -76,8 +77,12 @@ def _grow(m: np.ndarray, n: int) -> np.ndarray:
 
 
 def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = "key",
-         prior: float | None = None, own: np.ndarray | None = None, known=None) -> dict:
-    """`known` (D-HW42): a point (render px) the fist is known to be by (the sword copy's grip): with more than one
+         prior: float | None = None, own: np.ndarray | None = None, known=None, hand: np.ndarray | None = None,
+         hidden: bool = False) -> dict:
+    """Pass RA (gen/hero_grip_hidden.py, a new class's sheets): `hidden` reads a rod piece that comes out from behind
+    the figure a little off the line as the same rod's far part; `hand`, the figure's hand-coloured px, finds a fist
+    in view farther along the line of a shaft that comes out from behind a painted prop.
+    `known` (D-HW42): a point (render px) the fist is known to be by (the sword copy's grip): with more than one
     gap along the rod the gap nearest it is the fist's (a staff passing behind the body), not the butt's.
     `own`: this key's figure mask (rod px left out). A full rod reaches into the next key's box, so with `own` only
     the rod pieces that touch this figure (within OWN_TOUCH native px; OWN_DROP for a dropped weapon) are read, and
@@ -119,6 +124,7 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
         return out
     ys, xs = np.nonzero(rod)
     c, d, rms = G.fit(xs, ys)
+    far = np.zeros(fg.shape, bool)
     if len(pieces) > 1:
         # pieces off the main line (a stray glint, a second rod) are dropped: the line is the largest piece's, and a
         # piece is kept when its mean distance from that line is small
@@ -131,6 +137,11 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
             off = float(np.abs((px - bc[0]) * bd[1] - (py - bc[1]) * bd[0]).mean())
             if off <= PIECE_SPREAD * k:
                 keep |= p
+            elif hidden and HID.far_part(p, big, body, k):
+                # pass RA: the shaft comes out from behind the figure a little off the near part's line: the same rod
+                far |= p
+                out["log"].append(f"{name}: the rod's far part comes out from behind the figure {off / k:.1f} px off "
+                                  f"its line (the near part gives the angle)")
             elif p.sum() >= STRAY_MAX * k * k:
                 ys2, xs2 = np.nonzero(p)
                 raise G.GripError(f"{name}: a second rod at x {xs2.min()}-{xs2.max()}, y {ys2.min()}-{ys2.max()} "
@@ -138,16 +149,18 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
             else:
                 out["log"].append(f"{name}: a rod-coloured piece {off / k:.1f} px off the rod's line ignored")
         if not np.array_equal(keep, rod):
-            rod = keep
+            rod = keep | far
             out["marker"] = rod
-            ys, xs = np.nonzero(rod)
+            ys, xs = np.nonzero(keep)
             c, d, rms = G.fit(xs, ys)
+            ys, xs = np.nonzero(rod)
     out["residual"] = round(rms / k, 3)
     if out["residual"] > RESIDUAL_MAX:
         raise G.GripError(f"{name}: the rod px do not lie on one line (residual {out['residual']} px, max "
                           f"{RESIDUAL_MAX}; two rods, or a bent rod)")
     ring = G._ring(rod)
     out["over_body"] = round(float((ring & body).sum()) / max(1, int(ring.sum())), 3)
+    out["over_len"] = over_length(rod, body, c, d, rms, k)
     t = (xs - c[0]) * d[0] + (ys - c[1]) * d[1]
     ts = np.sort(t)
     gaps = [(ts[i], ts[i + 1]) for i in np.nonzero(np.diff(ts) > GAP_MIN * k)[0]]
@@ -177,6 +190,7 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
     for a, b in gaps:
         if (b - a) > FIST_MAX * k:
             out["log"].append(f"{name}: the rod passes behind the figure for {(b - a) / k:.1f} px")
+    out["behind"] = round(float(sum(b - a for a, b in gaps if (b - a) > FIST_MAX * k)) / k, 1)
 
     def butt_first(gs):
         if tip_pre is None:
@@ -210,6 +224,16 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
                           f"which is the fist")
     else:
         fists = [(a + b) / 2 for a, b in butt_first(fist_gaps)[:want]]
+        if want == 1 and not fists and hand is not None:
+            # pass RA: no fist along the visible rod: the fist in view farther along its line (behind a painted prop)
+            cuts = [float(ts[0])] + [float(v) for g in gaps for v in g] + [float(ts[-1])]
+            hf = HID.hidden_fist(hand, body, c, d, list(zip(cuts[::2], cuts[1::2])), k)
+            if hf:
+                fists = [hf[0]]
+                out["hidden_fist"] = True
+                out["behind"] = round(out["behind"] + hf[1], 1)
+                out["log"].append(f"{name}: the visible rod does not end in the fist; the fist is {hf[1]} px farther "
+                                  f"along its line, the shaft between hidden behind the figure")
     if tn is None and len(fist_gaps) > want:
         out["log"].append(f"{name}: {len(fist_gaps)} fist-sized gaps along the rod; "
                           f"{'the nearest the butt' if tip_pre else 'the shortest'} taken")
@@ -223,6 +247,9 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
         if (b - a) > FIST_MAX * k / 2:
             fists = [a + (b - a) / 4, b - (b - a) / 4]     # D-HW7: two stacked fists in one fist-sized gap
     ends = [float(ts[0]), float(ts[-1])]
+    if out.get("hidden_fist"):       # the rod runs on, hidden, to the fist: its extent and length reach it
+        ends = [min(ends[0], fists[0] - FIST_HALF * k), max(ends[1], fists[0] + FIST_HALF * k)]
+        out["length"] = round((ends[1] - ends[0]) / k, 1)
     while len(fists) < want:
         # the rod ends in the hand: the fist is one fist half past the end that runs on into the figure
         cand = [0, 1]
@@ -271,6 +298,24 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
     # the near fist's place along the rod, butt 0 .. tip 1 (D-HW42: a staff held mid-shaft)
     out["frac"] = round(float(min(1.0, max(0.0, (fists[0] - ends[0]) / max(1e-6, ends[1] - ends[0])))), 3)
     return out
+
+
+def over_length(rod: np.ndarray, body: np.ndarray, c, d, rms: float, k: float) -> float:
+    """Pass RA: the native px of the rod's length drawn OVER the figure: rod px with figure px on both sides across
+    the rod (a rod that only touches the figure, ends in a fist or passes behind it has none)."""
+    ys, xs = np.nonzero(rod)
+    th = max(1.0, rms * 12 ** 0.5)                    # the rod's thickness from its spread about the line
+    off = th / 2 + max(2.0, 0.6 * k)
+    H, W = rod.shape
+    both = np.ones(len(xs), bool)
+    for sg in (-1.0, 1.0):
+        px = np.rint(xs + sg * off * d[1]).astype(int)
+        py = np.rint(ys - sg * off * d[0]).astype(int)
+        ok = (px >= 0) & (px < W) & (py >= 0) & (py < H)
+        hit = np.zeros(len(xs), bool)
+        hit[ok] = body[py[ok], px[ok]]
+        both &= hit
+    return round(float(both.sum()) / th / k, 1)
 
 
 def erase(rgb: np.ndarray, fg: np.ndarray, rod: np.ndarray, k: float) -> tuple[np.ndarray, np.ndarray]:
@@ -461,7 +506,7 @@ def selftest() -> list[str]:
     rod(rgb, fx, 280, 180, -15 * k, 15 * k)
     g = find(rgb, G._fg(rgb), box, "drop", k, "drop")
     expect(g["drop"] is not None and _diff(g["drop"]["angle"], 180) < 2, "drop: direction from the tip")
-    return fails
+    return fails + HID.selftest()     # pass RA: a rod partly hidden behind the figure
 
 
 if __name__ == "__main__":
