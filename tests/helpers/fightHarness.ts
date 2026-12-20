@@ -15,8 +15,8 @@ import { BattleLayers } from '../../src/scenes/battle/BattleLayers.js';
 const box = (x: number): Graphics => { const g = new Graphics(); g.rect(0, 0, 160, 160).fill(0xffffff); g.position.set(x, 300); return g; };
 
 /** `rng` draws the path; `party` is the display's party view (none: as the older controller tests); `hit`: the
- *  Fight damages the enemy (default: it resolves with no damage event, as a miss). */
-export function fightHarness(rng: () => number, party?: unknown, hit = false) {
+ *  Fight damages the enemy (default: it resolves with no damage event and no miss flag); `'miss'`: it misses. */
+export function fightHarness(rng: () => number, party?: unknown, hit: boolean | 'miss' = false) {
   const hero = box(1380);
   const display = {
     enemySprites: [box(600)], partySprites: [hero], enemyView: null, ...(party ? { party } : {}),
@@ -32,7 +32,7 @@ export function fightHarness(rng: () => number, party?: unknown, hit = false) {
     get actionQueueLength() { return queued; },
     peekNextAction: () => (queued > 0 ? { actorId: 'party_0', actorName: 'Hero', actionType: 'fight', targetId: 'enemy_0', targetName: 'Goblin' } : null),
     isNextActorAlive: () => true, nextActorLosesTurn: () => false,
-    executeNextAction: () => { queued = 0; resolvedAt = frame; return { done: true, damageEvents: hit ? [{ targetId: 'enemy_0', damage: 5, isHeal: false, isCrit: false }] : [], messages: [{ text: 'Hero hits!' }], missed: false }; },
+    executeNextAction: () => { queued = 0; resolvedAt = frame; return { done: true, damageEvents: hit === true ? [{ targetId: 'enemy_0', damage: 5, isHeal: false, isCrit: false }] : [], messages: [{ text: 'Hero hits!' }], missed: hit === 'miss' }; },
     skipRemainingActions: vi.fn(),
   } as unknown as BattleStateMachine;
   const win = { contentX: 0, contentY: 0, contentWidth: 292, contentHeight: 400, addChild: vi.fn(), removeChild: vi.fn() } as unknown as Window;
