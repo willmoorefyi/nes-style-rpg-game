@@ -101,6 +101,9 @@ def source(r: dict) -> np.ndarray:
     if hashlib.sha256(data).hexdigest() != r["sha256"]:
         raise SystemExit(f"{r['file']}: sha256 does not match the recipe")
     rgb = C.render_rgb(Image.open(HERE / r["file"]))
+    if r.get("marker_tol"):     # pass RA: a render whose rod colours drifted is read with its own, recorded tolerance
+        from gen import hero_hw_newcopy as NCP
+        rgb = NCP.snap(rgb, float(r["marker_tol"]))
     for key, o in (r.get("key_files") or {}).items():
         # D-HW44: one key's rod copy comes from another render of the same sheet (same canvas): its `rect` (render px,
         # clear of every other key's box) is taken from that file, pinned by sha256; every other key keeps this render
@@ -381,7 +384,8 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                     kn = ((rec.get("grips") or {}).get(name) or {}).get("known")
                     g = GR.find(raw, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name), own=masks[x],
                                 **({"known": tuple(kn)} if kn else {}),
-                                **({"hand": hand_m[job] & masks[x]} if job in hand_m else {}), hidden=new)
+                                **({"hand": hand_m[job] & masks[x]} if job in hand_m else {}), hidden=new,
+                                tip=(by_job[job].get("rod_angles") or {}).get(x))
                 else:
                     g = G.find(rgb, fg, boxes[x], kind, k, f"{cls}/{name}", PRIOR.get(name))
             except G.GripError as e:
@@ -547,6 +551,8 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
         info["rod_scheme"] = {"base": rec.get("base", "sword")}
     if new:
         info["rod_scheme"].update({"form": "newclass", "groups": list(rec.get("groups") or []),
+                                   **({"fallback_group": rec["fallback_group"]} if rec.get("fallback_group") else {}),
+                                   **({"chain": True} if rec.get("fallback_group") and NC.chain_class(cls) else {}),
                                    **({"regroup": rec["regroup"]} if rec.get("regroup") else {})})
         info["newclass"] = {"moves": NC.move_ids(names), **({"partial": NC.partial(rec)} if NC.partial(rec) else {})}
     if bare_rep:

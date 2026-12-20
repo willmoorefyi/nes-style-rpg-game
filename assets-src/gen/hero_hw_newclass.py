@@ -10,14 +10,15 @@ C (the attack moves; E a fourth move) and D (actions), each three ways: the ROD 
       base: sword
       groups: [sword, pole]   # the class's hold groups; a group but the base is read from its group copies (`rods`)
       regroup: {axe: sword}   # (optional) a family held in another group than its default
+      fallback_group: knife   # (optional) the group a weapon outside the class's groups is held in (default: base)
       moves: [stab]           # the attack moves, in card order: keys mv_<id>_k1..k3 (bridges mv_<id>_b1..b3)
       sheets: [A, C, D, W]    # the sheets the pack plans; a sheet with no render row makes the import `partial`
       palette / hand_colours  # locked from sheet A (`lock`)
       renders: [{job, sheet, file, sha256, marker: rod, bare: {file, sha256, keys}, rods: {<group>: {file, sha256}},
-                 key_groups: {KEY: group},   # keys whose rod drawing holds another group's rod (a move of that group)
-                 layout: {canvas, keys, boxes, grips, scale}}]
+                 key_groups: {KEY: group}, key_copies: {KEY: [group]}, layout: {canvas, keys, boxes, grips, scale}}]
+      (key_groups: a key whose rod drawing holds another group's rod; `marker_tol` on a file: hero_hw_newcopy.py)
 
-  python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir>   # every sheet whose renders are in out/
+  python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir> [--fallback-group G]   # every sheet in out/
   python3 -I assets-src/gen/hero_hw_newclass.py lock <class>                # palette + hand colours from sheet A
   python3 -I assets-src/gen/hero_hw_newclass.py status <class>              # imported / missing sheets and copies
   python3 -I assets-src/gen/hero_hw_newclass.py selftest
@@ -43,8 +44,9 @@ if str(Path(__file__).resolve().parent.parent) not in sys.path:
 import yaml
 
 from gen import hero_hw_newfit as NF   # noqa: E402
+from gen import hero_hw_newcopy as NCP   # noqa: E402
 from gen import hero_hw_newgroups as NG   # noqa: E402
-from gen.hero_hw_newgroups import groups_for   # noqa: E402,F401
+from gen.hero_hw_newgroups import chain_class, groups_for   # noqa: E402,F401
 from gen.hero_hw_newfit import (FIT_MAX, class_scale, fit_key, hand_mask, layer, line_slide,   # noqa: E402,F401
                                 own_group, sheet_scale)
 
@@ -101,9 +103,11 @@ def _dump(cls: str, rec: dict) -> None:
     H.RECIPES.write_text("".join(lines[:start] + block + lines[end:]))
 
 
-def record(cls: str, pack: Path) -> list[str]:
+def record(cls: str, pack: Path, fallback_group: str | None = None) -> list[str]:
     """Track every sheet of the pack whose rod drawing and bare copy are in out/; returns the report lines."""
+    from PIL import Image
     from gen import hero_hw as H
+    from gen import monster_sheet_cut as C
     lays = {p.stem.split("_", 1)[1]: json.loads(p.read_text()) for p in sorted(pack.glob("layout_*.json"))}
     if not lays:
         raise SystemExit(f"{pack}: no layout_<sheet>.json")
@@ -112,10 +116,10 @@ def record(cls: str, pack: Path) -> list[str]:
     nc = [lay.get("newclass") or {} for lay in lays.values()]
     figs = [f for n in nc for f in (n.get("figures") or {}).values()]
     base = nc[0].get("base_group", "sword")
-    groups = [base] + sorted({g for f in figs for g in f.get("copies") or []} - {base})
+    groups = [base] + sorted({g for f in figs for g in [*(f.get("copies") or []), f.get("rod")] if g} - {base})
     moves = [m for n in nc for m in (n.get("moves") or {})]
     rec.update({"form": "newclass", "scheme": "rod", "base": base, "groups": groups, "moves": moves,
-                "sheets": sorted(lays)})
+                "sheets": sorted(lays), **({"fallback_group": fallback_group} if fallback_group else {})})
     dest = HERE / "user_art" / cls / "hw"
     dest.mkdir(parents=True, exist_ok=True)
     out = []
@@ -134,9 +138,16 @@ def record(cls: str, pack: Path) -> list[str]:
             d = dest / f"hw-{cls}-{job}{suffix}.png"
             shutil.copyfile(f, d)
             put[suffix] = {"file": str(d.relative_to(HERE)), "sha256": _sha(d)}
+        for suffix in [x for x in put if x != "-bare"]:      # a dull marker: the render's own tolerance, recorded
+            tol = NCP.marker_tol(*(C.render_rgb(Image.open(HERE / put[x]["file"])) for x in (suffix, "-bare")))
+            if tol:
+                put[suffix]["marker_tol"] = tol
+                out.append(f"{cls}: sheet {s}{suffix}: dull rod colours, read with marker_tol {tol:g}")
         row = {"job": job, "sheet": s, **put[""], "tool": H.TOOL, "marker": "rod", "copies": want,
                "bare": {**put["-bare"], "keys": list(lay["keys"])},
-               "layout": {**{k: lay[k] for k in LAYOUT_KEYS}, "model_heights": lay["heights"]}}
+               "layout": {**{k: lay[k] for k in LAYOUT_KEYS}, "grips": NCP.layout_grips(lay),
+                          "model_heights": NCP.guide_heights(lay)},
+               **NCP.row_extras(lay)}
         base = lay["newclass"].get("base_group", "sword")
         kg = {x: f["rod"] for x, f in (lay["newclass"].get("figures") or {}).items() if f.get("rod") not in (None, base)}
         if kg:      # keys whose rod drawing holds another group's rod than the base (a move of that group)
@@ -204,7 +215,7 @@ def selftest() -> list[str]:
     if order(["ready", "cast", "walk_a"], figs, {"moves": ["b", "a"]}) != \
             ["ready", "walk_a", "mv_b_k1", "mv_b_k2", "mv_a_k1", "mv_a_k2"]:
         bad.append(f"order: {order(['ready', 'cast', 'walk_a'], figs, {'moves': ['b', 'a']})}")
-    bad += NG.selftest()
+    bad += NG.selftest() + NCP.selftest()
     bad += NF.selftest()
     rec = {"base": "sword", "groups": ["sword", "pole"], "sheets": ["A", "C"],
            "renders": [{"job": "a1", "sheet": "A", "copies": ["pole"]}]}
@@ -218,8 +229,8 @@ def selftest() -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if argv[:1] == ["record"] and len(argv) == 3:
-        print("\n".join(record(argv[1], Path(argv[2]).expanduser())))
+    if argv[:1] == ["record"] and len(argv) in (3, 5) and (len(argv) == 3 or argv[3] == "--fallback-group"):
+        print("\n".join(record(argv[1], Path(argv[2]).expanduser(), argv[4] if len(argv) == 5 else None)))
     elif argv[:1] == ["lock"] and len(argv) == 2:
         print("\n".join(lock(argv[1]) or [f"{argv[1]}: palette and hand colours are locked already"]))
     elif argv[:1] == ["status"] and len(argv) == 2:

@@ -25,9 +25,12 @@ ANGLES = 32
 
 
 def load() -> tuple[dict, dict[str, str]]:
-    """(the idleHold block, {weapon id: family})."""
+    """(the idleHold block, {weapon id: family}). Pass RA: the preview-only weapons (preview-weapons.yaml) too, so a
+    review page holds a preview bow by its own family's hold group."""
     hold = yaml.safe_load((DATA / "weapon-motion.yaml").read_text())["idleHold"]
     items = yaml.safe_load((DATA / "items.yaml").read_text())
+    pv = DATA / "preview-weapons.yaml"
+    items = items + ((yaml.safe_load(pv.read_text()) or []) if pv.exists() else [])
     return hold, {i["id"]: i.get("family") for i in items if i.get("type") == "weapon"}
 
 

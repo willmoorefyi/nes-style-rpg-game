@@ -130,7 +130,8 @@ def prep_copy(copy: np.ndarray, lay: dict, tidy: bool = False):
     return fg, boxes, masks, None
 
 
-def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict, hidden: bool = False) \
+def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict, hidden: bool = False, arms: bool = False,
+              tips: dict | None = None) \
         -> tuple[dict, list[str], list[str]]:
     """Read one type copy of a job. `keys`: {KEY: {mask (the sword copy's figure), k, raw (its grip, render px),
     kind}}. Returns ({KEY: {x, y (native px in hero_hw's crop frame), angle, length, frac, gaps, iou, drop}}, log,
@@ -151,7 +152,7 @@ def read_copy(copy: np.ndarray, prep, keys: dict, name: str, prior: dict, hidden
         by = (x0 + (c["raw"][0] - sx0) / c["k"] * k, y1 - (sy1 - c["raw"][1]) / c["k"] * k)
         try:
             g = GR.find(copy, fg, boxes[x], c["kind"], k, f"{name}/{x.lower()}", prior.get(x.lower()), own=m,
-                        known=None if c["kind"] == "drop" else by, hidden=hidden)
+                        known=None if c["kind"] == "drop" or arms else by, hidden=hidden, tip=(tips or {}).get(x))
         except G.GripError as e:
             errors.append(str(e))
             continue
@@ -211,6 +212,7 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
         # its group keeps the frame's own rod angle) and may carry a `sword` / `nunchaku` copy (a staff-base class)
         loose = rec.get("scheme") == "rod"
         from gen import hero_hw_newclass as NC
+        from gen import hero_hw_newcopy as NCP
         new = NC.is_new(rec)       # pass RA: a new class's group copies (its own groups only; the layer from the copy)
         TYPES_C = TYPES + (("sword", "nunchaku") if loose else ()) + (tuple(rec.get("groups") or ()) if new else ())
         rods = {t: v for t, v in (r.get("rods") or {}).items() if t in TYPES_C}
@@ -225,13 +227,22 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
         reads, logs = {}, {}
         for _pass in (0, 1):
             for t, c in copies.items():
-                reads[t], logs[t], bad = read_copy(c, preps[t], keys, f"{cls}/{job}/{t}", HW.PRIOR, hidden=new)
+                # pass RA: a move's row is copied for its own groups only (`key_copies`)
+                kc = r.get("key_copies") if new else None
+                mine = {x: c2 for x, c2 in keys.items() if t in kc.get(x, ())} if kc else keys
+                arms = new and t in NCP.ARM_GROUPS
+                tips = ({x: (NCP.FORWARD if arms else c2["angle"]) for x, c2 in mine.items() if c2["kind"] != "drop"}
+                        if new and (arms or rec.get("base", "sword") != "sword") else None)
+                reads[t], logs[t], bad = read_copy(c, preps[t], mine, f"{cls}/{job}/{t}", HW.PRIOR, hidden=new,
+                                                   arms=arms, tips=tips)
                 logs[t] += [f"type copy: {e}" for e in bad]
             if not sword_fix(keys, reads, grips, log, cls):
                 break
         for t in copies:
             log += logs[t]
             for x, c in keys.items():
+                if new and r.get("key_copies") and t not in r["key_copies"].get(x, ()):
+                    continue
                 n = x.lower()
                 g = grips[n]
                 gg = g.get("drop") or g
@@ -239,22 +250,33 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
                 same = (over.get(t) or {}).get(n) == "sword"
                 v = reads[t].get(x)
                 fail = []
+                if v is None and new and "drop" in g and rec.get("base", "sword") != "sword":
+                    log.append(f"{cls}/{n}: {t}: the dropped weapon's copy is unread: it lies as the base rod does")
+                    continue
                 if v is None:
                     fail.append("unread")
                 else:
                     dpx = float(np.hypot(v["x"] - c["cell"][0], v["y"] - c["cell"][1]))
                     ang, frac = v["angle"], v["frac"]
                     ddeg = GR._diff(ang, c["angle"])
-                    if ddeg > FLIP_DEG and not v["drop"]:
+                    judged = new and (rec.get("base", "sword") != "sword" or t in NCP.ARM_GROUPS)
+                    if judged:
+                        # pass RA: a class whose groups differ by design (hero_hw_newcopy.judge)
+                        ang, frac, fail, note = NCP.judge(t, v, c, [s_ for s_ in logs[t] if f"/{t}/{n}:" in s_],
+                                                          NEAR_PX, IOU_MIN)
+                        ddeg = GR._diff(ang, c["angle"])
+                        if note:
+                            log.append(f"{cls}/{n}: {t}: {note}")
+                    elif ddeg > FLIP_DEG and not v["drop"]:
                         # the copy holds the weapon as the sword copy does; a tip read at the other end (cyan at both
                         # ends, no cyan) is the reader's, not the drawing's
                         ang, frac, ddeg = (ang + 180.0) % 360.0, round(1.0 - frac, 3), 180.0 - ddeg
                         log.append(f"{cls}/{n}: {t}: the rod's tip read at the other end; turned to the sword's")
                     row.update({"iou": v["iou"], "dpx": round(dpx, 2), "ddeg": round(ddeg, 1), "gaps": v["gaps"],
                                 "frac": frac, "length": v["length"]})
-                    if v["iou"] < IOU_MIN:
+                    if not judged and v["iou"] < IOU_MIN:
                         fail.append(f"IoU {v['iou']} < {IOU_MIN}")
-                    if not v["drop"]:
+                    if not judged and not v["drop"]:
                         if dpx > NEAR_PX:
                             fail.append(f"{dpx:.1f} px from the sword's grip (max {NEAR_PX})")
                         if ddeg > NEAR_DEG.get(t, NEAR_DEG_DEFAULT):
@@ -364,6 +386,8 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     new = (scheme or {}).get("form") == "newclass"
     rows: dict[str, dict[str, dict]] = {name: {} for name, _f, _t in GROUPS_C}
     mids = []
+    from gen import hero_hw_newcopy as NCP
+    gmids: dict[str, list[float]] = {}      # pass RA: a new class's groups that carry the fist's place along the rod
     for n in names:
         g = grips.get(n)
         if not g or "drop" in g:
@@ -403,7 +427,18 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
                     row["over"] = True
             elif over:
                 row["over"] = True
-            if name == "pole" and ty and ty.get("frac") is not None:
+            if new and name in NCP.MID_GROUPS and name in ((scheme or {}).get("groups") or ()):
+                if name == "bow":
+                    row["mid"] = NCP.BOW_MID          # a bow is held at its middle: the weapon centred on the fist
+                else:
+                    fr = (ty or {}).get("frac") if t else g.get("frac")
+                    if fr is not None:
+                        row["mid"] = round(round(fr / MID_STEP) * MID_STEP, 2)
+                        if not g.get("bridged"):
+                            gmids.setdefault(name, []).append(row["mid"])
+            elif new:
+                pass
+            elif name == "pole" and ty and ty.get("frac") is not None:
                 row["mid"] = round(round(ty["frac"] / MID_STEP) * MID_STEP, 2)
                 if not g.get("bridged"):
                     mids.append(row["mid"])
@@ -416,6 +451,12 @@ def sheet_types(cls: str, names: list[str], frames: dict, grips: dict, hand_cols
     entry = {"families": [], "frames": {}, "groups": []}
     for name, fams, _t in GROUPS_C:
         grp = {"name": name, "families": list(fams), "frames": rows[name]}
+        if name in gmids:
+            grp["mid"] = float(np.median(gmids[name]))
+            log.append(f"{cls}: {name} mid {grp['mid']} (the median of {len(gmids[name])} drawn keys, "
+                       f"{min(gmids[name])}-{max(gmids[name])})")
+        elif name == "bow" and new and name in ((scheme or {}).get("groups") or ()):
+            grp["mid"] = NCP.BOW_MID
         if name == "pole" and mids:
             grp["mid"] = float(np.median(mids))     # a pole row with no `mid` of its own (an attack key)
             log.append(f"{cls}: pole mid {grp['mid']} (the median of {len(mids)} drawn keys, {min(mids)}-{max(mids)})")

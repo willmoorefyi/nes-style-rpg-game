@@ -78,8 +78,10 @@ def _grow(m: np.ndarray, n: int) -> np.ndarray:
 
 def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = "key",
          prior: float | None = None, own: np.ndarray | None = None, known=None, hand: np.ndarray | None = None,
-         hidden: bool = False) -> dict:
-    """Pass RA (gen/hero_grip_hidden.py, a new class's sheets): `hidden` reads a rod piece that comes out from behind
+         hidden: bool = False, tip: float | None = None) -> dict:
+    """Pass RA (RA2): `tip`, the angle the figure's rod was asked to point at, picks the tip's end of a rod that
+    shows no cyan (instead of the longer side past the fist).
+    Pass RA (gen/hero_grip_hidden.py, a new class's sheets): `hidden` reads a rod piece that comes out from behind
     the figure a little off the line as the same rod's far part; `hand`, the figure's hand-coloured px, finds a fist
     in view farther along the line of a shaft that comes out from behind a painted prop.
     `known` (D-HW42): a point (render px) the fist is known to be by (the sword copy's grip): with more than one
@@ -278,6 +280,9 @@ def find(rgb: np.ndarray, fg: np.ndarray, box, kind: str, k: float, name: str = 
         if neg.size and pos.size:
             out["log"].append(f"{name}: cyan at both ends of the rod; the tip is the end farther from the fist")
         tip_side = max(reach, key=lambda s: reach[s])
+    elif tip is not None:
+        tip_side = 1 if _diff(G.angle_of(d), tip) <= 90.0 else -1
+        out["log"].append(f"{name}: no cyan tip; the tip is the end nearer the asked {tip:.0f} deg")
     else:
         tip_side = 1 if (ends[1] - fm) >= (fm - ends[0]) else -1
         out["log"].append(f"{name}: no cyan tip; the tip is the longer side past the fist")

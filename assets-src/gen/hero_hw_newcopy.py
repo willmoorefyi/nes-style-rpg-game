@@ -1,0 +1,180 @@
+"""Pass RA, RA2 (docs/REMIX_ATTACK_PLAN.md 5.3, 6): what a new class's renders need beyond the legionnaire pair's (the
+recipe form is hero_hw_newclass.py): the hunter pair's bow, long gun and thrown spear.
+
+- Grip kinds (`layout_grips`): a pack's layout names a key's grip kind from its pose guide, so a move of the card's own
+  pose says `none` although its figure holds a rod; the kind is the figure's: no `rod` (HURT, a `no_rod` key: the
+  spear already thrown) -> `none` (no grip on that frame: the engine hides the overlay there), else the layout's kind,
+  `front` where the layout says `none`.
+- A dull marker (`marker_tol`, `snap`): a render whose rod colours drifted past hero_grip_rod.TOL is read with its own
+  tolerance, recorded on its recipe row (`marker_tol`) and applied when the file is loaded (the px within it become
+  the pure marker colours); never a hand edit of the file. Only when the sheet's bare copy has no px near it.
+- Group copies (`judge`): a classic type copy holds the weapon as the sword copy does, so its angle and hand point are
+  checked against the sword's. A new class's groups differ by design (a bow upright, a knife level): the angle is the
+  copy's own; the tip is turned only when the copy shows no cyan tip. A group of ARM_GROUPS (the long gun: two hands
+  on the rod) moves the arms, so its figure is not the base drawing's: it is imported with its grips only (the angle,
+  the fist's place along the rod), on the base body, at the base body's fist. KNOWN MISMATCH: the body px of such a
+  group are the base group's (the second hand is not on the gun); per-group body cells are not built.
+- `mid` (MID_GROUPS): a pole and a long gun carry the fist's place along the rod; a bow is held at its middle (BOW_MID).
+"""
+from __future__ import annotations
+
+import numpy as np
+
+ARM_GROUPS = ("longgun",)
+ROD_MIN = 6.0                  # native px: a copy's rod read shorter than this gives no angle
+ARM_REAR = 0.35                # a long gun's fist under this share of the rod from its butt is the rear hand
+MID_GROUPS = ("pole", "bow", "longgun")
+BOW_MID = 0.5
+TOLS = (115.0, 125.0, 140.0)   # the per-render tolerances tried, smallest first
+TOL_GAIN = 1.3                 # px within 125 over px within TOL: more than this is a dull marker
+TOL_FULL = 0.92                # the tolerance taken holds this share of the px within the widest
+TOL_GUARD = 15.0               # the bare copy has no px within the tolerance plus this
+
+
+def _dist(rgb: np.ndarray) -> np.ndarray:
+    from gen import hero_grip_rod as GR
+    c = rgb.astype(np.float32)
+    return np.minimum(np.sqrt(((c - GR.GREEN) ** 2).sum(-1)), np.sqrt(((c - GR.CYAN) ** 2).sum(-1)))
+
+
+def marker_tol(rgb: np.ndarray, bare: np.ndarray) -> float | None:
+    """The tolerance a render's rod colours need, or None (hero_grip_rod.TOL reads them, or no tolerance is safe)."""
+    from gen import hero_grip_rod as GR
+    d = _dist(rgb)
+    n = {t: int((d <= t).sum()) for t in (GR.TOL, *TOLS)}
+    if n[125.0] <= TOL_GAIN * max(1, n[GR.TOL]):
+        return None
+    t = next(t for t in TOLS if n[t] >= TOL_FULL * n[TOLS[-1]])
+    return t if int((_dist(bare) <= t + TOL_GUARD).sum()) == 0 else None
+
+
+def snap(rgb: np.ndarray, tol: float) -> np.ndarray:
+    """The render with every px within `tol` of a marker colour made that colour (the nearer of the two)."""
+    from gen import hero_grip_rod as GR
+    c = rgb.astype(np.float32)
+    dg, dc = np.sqrt(((c - GR.GREEN) ** 2).sum(-1)), np.sqrt(((c - GR.CYAN) ** 2).sum(-1))
+    out = rgb.copy()
+    out[(dg <= tol) & (dg < dc)] = GR.GREEN.astype(np.uint8)
+    out[(dc <= tol) & (dc <= dg)] = GR.CYAN.astype(np.uint8)
+    return out
+
+
+def layout_grips(lay: dict) -> dict:
+    figs = (lay.get("newclass") or {}).get("figures") or {}
+    out = {}
+    for x in lay["keys"]:
+        kind = lay["grips"][x]
+        if x in figs:
+            kind = "none" if figs[x].get("rod") is None else ("front" if kind == "none" else kind)
+        out[x] = kind
+    return out
+
+
+def row_extras(lay: dict) -> dict:
+    """The recipe row's fields read from the pack's figures: `key_copies` {KEY: [groups]} (the group copies each key
+    is drawn in: a move's row is copied for its own groups only) and `rod_angles` {KEY: deg} (where the figure's rod
+    was asked to point: the tip's end of a rod that shows no cyan)."""
+    figs = (lay.get("newclass") or {}).get("figures") or {}
+    out = {"key_copies": {x: list(figs[x].get("copies") or []) for x in lay["keys"] if x in figs}}
+    ang = {x: float(figs[x]["angle"]) for x in lay["keys"] if x in figs and figs[x].get("angle") is not None}
+    return {**out, **({"rod_angles": ang} if ang else {})}
+
+
+def guide_heights(lay: dict, approved=None) -> dict:
+    """`layout.model_heights` of a sheet: the heights its figures are meant to stand at (native px). A key guided by
+    the model's cell (`source: model:<class>`) has the pack's own height. A key guided by another class's drawing
+    (`source: drawing:<class>/<sheet>`: the promoted class of a pair) is meant to be that drawing's size: the height
+    of the same key on that class's approved sheet. A sheet with such keys is sized by them alone (its model-guided
+    keys are moves of the card's own pose: a kneeling shot on a standing model's cell)."""
+    import json
+    from pathlib import Path
+    approved = Path(approved) if approved else Path(__file__).resolve().parent / "approved"
+    figs = (lay.get("newclass") or {}).get("figures") or {}
+    out = {}
+    for x in lay["keys"]:
+        src = str((figs.get(x) or {}).get("source") or "")
+        if src.startswith("drawing:"):
+            p = approved / src[8:].split("/")[0] / "hw" / "battle.json"
+            h = (json.loads(p.read_text()).get("native_heights") or {}).get(x.lower()) if p.exists() else None
+            if h:
+                out[x] = int(h)
+    return out or dict(lay.get("heights") or {})
+
+
+FORWARD = 0.0     # hero_grip angles: 0 is screen-left, the way a hero faces: a long gun's muzzle
+
+
+def judge(t: str, v: dict, base: dict, logs: list[str], near_px: float, iou_min: float) -> tuple[float, float | None, list[str], str | None]:
+    """(angle, frac, fails, note) of group `t`'s copy read `v` of a key whose base read is `base` ({cell, angle}).
+    The tip's end of a copy that shows no cyan is the reader's (hero_grip_rod.find `tip`: the base rod's end, a long
+    gun's muzzle forward). A long gun is placed at the base body's fist, the forward hand: a read of its rear fist
+    (under ARM_REAR along the rod) gives no place along the rod (the group's `mid` stands)."""
+    ang, frac = float(v["angle"]), v["frac"]
+    note = None
+    if t in ARM_GROUPS:
+        if frac is not None and frac < ARM_REAR and not v["drop"]:
+            frac = None
+        return ang, frac, [], "the arms differ from the base drawing: grips only, on the base body" + (
+            "" if frac is not None or v["drop"] else " (the rear fist read: the group's mid)")
+    fail = []
+    if not v["drop"] and v.get("length", ROD_MIN) < ROD_MIN:
+        # a few marker px only (a dull rod): no angle can be read from them; the figure is still checked
+        ang, frac, note = float(base["angle"]), None, f"only {v['length']} px of rod read: the base rod's angle stands"
+    if v["iou"] < iou_min:
+        fail.append(f"IoU {v['iou']} < {iou_min}")
+    dpx = float(np.hypot(v["x"] - base["cell"][0], v["y"] - base["cell"][1]))
+    if not v["drop"] and dpx > near_px:
+        fail.append(f"{dpx:.1f} px from the base rod's grip (max {near_px})")
+    return ang, frac, fail, note
+
+
+def selftest() -> list[str]:
+    bad = []
+    from gen import hero_grip_rod as GR
+    lay = {"keys": ["A", "B", "C", "D"], "grips": {"A": "none", "B": "none", "C": "front", "D": "drop"},
+           "newclass": {"figures": {"A": {"rod": "bow", "copies": ["longgun"]}, "B": {"rod": None}, "C": {"rod": "knife"}}}}
+    if layout_grips(lay) != {"A": "front", "B": "none", "C": "front", "D": "drop"}:
+        bad.append(f"layout_grips: {layout_grips(lay)}")
+    lay["newclass"]["figures"]["A"]["angle"] = 90
+    if row_extras(lay) != {"key_copies": {"A": ["longgun"], "B": [], "C": []}, "rod_angles": {"A": 90.0}}:
+        bad.append(f"row_extras: {row_extras(lay)}")
+    import json, tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as td:
+        (Path(td) / "h" / "hw").mkdir(parents=True)
+        (Path(td) / "h" / "hw" / "battle.json").write_text(json.dumps({"native_heights": {"c": 61}}))
+        lay2 = {"keys": ["A", "C"], "heights": {"A": 70}, "newclass": {"figures": {
+            "A": {"source": "model:x"}, "C": {"source": "drawing:h/C"}}}}
+        if guide_heights(lay2, td) != {"C": 61} or guide_heights({"keys": ["A"], "heights": {"A": 70}}, td) != {"A": 70}:
+            bad.append(f"guide_heights: a drawing-guided key takes that drawing's height ({guide_heights(lay2, td)})")
+    rgb = np.full((60, 60, 3), (255, 0, 255), np.uint8)
+    bare = rgb.copy()
+    rgb[10:50, 20:24] = (80, 192, 48)                   # a dull green rod, 112 from pure green
+    rgb[10:14, 20:24] = (0, 255, 255)
+    if marker_tol(rgb, bare) != 115.0:
+        bad.append(f"marker_tol: a rod 112 off pure green ({marker_tol(rgb, bare)})")
+    if not GR.masks(snap(rgb, 115.0))[0][20:40, 20:24].all() or GR.masks(rgb)[0][20:40, 20:24].any():
+        bad.append("snap: the dull rod reads after the snap, not before")
+    bare[30:34, 30:34] = (70, 200, 60)
+    if marker_tol(rgb, bare) is not None:
+        bad.append("marker_tol: a figure colour near the marker's makes no tolerance safe")
+    ok = rgb.copy()
+    ok[10:50, 20:24] = (20, 240, 20)
+    if marker_tol(ok, rgb * 0 + 255) is not None:
+        bad.append("marker_tol: a clean rod needs none")
+    v = {"angle": 180.0, "frac": 0.2, "drop": False, "iou": 0.5, "x": 30.0, "y": 30.0}
+    a, f, fails, note = judge("longgun", v, {"cell": [10.0, 10.0], "angle": 90.0}, [], 7.0, 0.8)
+    if fails or a != 180.0 or f is not None or "grips only" not in (note or ""):
+        bad.append(f"judge: a long gun's copy is never refused for its figure; a rear fist gives no frac ({fails}, {f}, {note})")
+    if judge("longgun", {**v, "frac": 0.6}, {"cell": [10.0, 10.0], "angle": 90.0}, [], 7.0, 0.8)[1] != 0.6:
+        bad.append("judge: a long gun's forward fist keeps its place along the rod")
+    a, f, fails, note = judge("knife", {**v, "iou": 0.95, "x": 10.5, "y": 10.0}, {"cell": [10.0, 10.0], "angle": 20.0}, [], 7.0, 0.8)
+    if fails or a != 180.0 or f != 0.2:
+        bad.append(f"judge: a knife copy on the base figure keeps its own angle ({a}, {f}, {fails})")
+    a, f, fails, note = judge("knife", {**v, "iou": 0.95, "x": 10.5, "y": 10.0, "length": 1.5, "angle": 39.0},
+                              {"cell": [10.0, 10.0], "angle": 90.0}, [], 7.0, 0.8)
+    if fails or a != 90.0 or f is not None or not note:
+        bad.append(f"judge: a rod of a few px gives no angle ({a}, {f}, {note})")
+    if not judge("knife", v, {"cell": [10.0, 10.0], "angle": 180.0}, [], 7.0, 0.8)[2]:
+        bad.append("judge: a knife copy with another figure is refused")
+    return bad

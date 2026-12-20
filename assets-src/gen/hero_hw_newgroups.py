@@ -20,10 +20,20 @@ def families() -> dict[str, list[str]]:
     return {g: list(f) for g, f in rows.items()}
 
 
+def chain_class(cls: str) -> bool:
+    """A class whose Classic gear (its `copyOf` class's, items.yaml `usableBy`) holds a weapon of the `nunchaku` hold
+    group: its sheet carries that group (the fallback group's rod), as the three classic nunchaku classes' do."""
+    from gen.hero_hw_rows import DATA, equip_class
+    fams, eq = families().get("nunchaku", []), equip_class(cls)
+    return any(i.get("type") == "weapon" and i.get("family") in fams and eq in (i.get("usableBy") or [])
+               for i in yaml.safe_load((DATA / "items.yaml").read_text()))
+
+
 def groups_for(scheme: dict) -> tuple:
     """hero_hw_types.groups_for of a new class: (group, families, rod type | None). The classic five and `fist`
-    always (a Classic weapon outside the class's lists still gets a row: the base rod's angle), then the class's own
-    further groups; a family the recipe regroups moves to its group."""
+    always (a Classic weapon outside the class's lists still gets a row: the rod of the class's `fallback_group`,
+    else the base rod's angle; `nunchaku` too for a `chain` class), then the class's own further groups; a family the recipe regroups moves to its
+    group."""
     fam = families()
     for f, g in (scheme.get("regroup") or {}).items():
         for v in fam.values():
@@ -31,8 +41,12 @@ def groups_for(scheme: dict) -> tuple:
                 v.remove(f)
         fam.setdefault(g, []).append(f)
     own, base = list(scheme.get("groups") or []), scheme.get("base", "sword")
-    names = list(CLASSIC_GROUPS) + [g for g in own if g not in CLASSIC_GROUPS and g != "fist"] + ["fist"]
-    return tuple((n, tuple(fam.get(n, [])), n if n in own and n != base else None) for n in names)
+    fb = scheme.get("fallback_group")
+    # a class whose Classic gear holds a chain weapon (`chain`: the ninja's nunchaku on the ranger) carries its group
+    names = (list(CLASSIC_GROUPS) + (["nunchaku"] if scheme.get("chain") and "nunchaku" not in own else [])
+             + [g for g in own if g not in CLASSIC_GROUPS and g != "fist"] + ["fist"])
+    other = fb if fb in own and fb != base else None       # the rod a group the class does not own is held as
+    return tuple((n, tuple(fam.get(n, [])), (n if n != base else None) if n in own else other) for n in names)
 
 
 def selftest() -> list[str]:
@@ -45,4 +59,12 @@ def selftest() -> list[str]:
         bad.append("groups_for: regroup / the pole's families")
     if by["sword"][1] is not None or by["pole"][1] != "pole" or by["heavy"][1] is not None or by["longgun"][1] != "longgun":
         bad.append("groups_for: a group is read from a copy only when the class has it and it is not the base")
+    gs = {n: t for n, _f, t in groups_for({"base": "bow", "groups": ["bow", "knife", "longgun"], "fallback_group": "knife", "chain": True})}
+    if gs != {"sword": "knife", "knife": "knife", "fencing": "knife", "heavy": "knife", "pole": "knife", "nunchaku": "knife",
+              "bow": None, "longgun": "longgun", "fist": "knife"}:
+        bad.append(f"groups_for: a group the class does not own takes the fallback group's rod ({gs})")
+    if "nunchaku" in [n for n, _f, _t in groups_for({"base": "bow", "groups": ["bow"], "fallback_group": "knife"})]:
+        bad.append("groups_for: only a chain class carries the nunchaku group")
+    if not chain_class("ninja") or chain_class("thief") or chain_class("ranger") != chain_class("ninja"):
+        bad.append("chain_class: the ninja holds a nunchaku, the thief none; a copy as its original")
     return bad
