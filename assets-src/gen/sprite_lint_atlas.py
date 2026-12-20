@@ -25,6 +25,8 @@ SEQUENCES: dict[str, list[str]] = {
     "kneel": ["idle", "kneel_in1", "kneel_in2", "kneel", "kneel_b"],
     "charge": ["idle", "charge", "charge_b"],
     "special": ["idle", "spc_wind", "special", "spc_release", "spc_recover"],
+    # pass RA: a hero move of more than three keys (gen/hero_hw_newmoves.py): its keys 4 to 6, after the third
+    "attack_tail": ["atk_follow", "atk_k4", "atk_k5", "atk_k6"],
 }
 # The drawn keys (the rest are cut-out in-betweens of them).
 KEYS = {"idle", "atk_wind2", "attack", "attack_raise", "hurt", "cast", "kneel", "charge", "special"}
@@ -66,7 +68,8 @@ def sequences_of(have) -> dict[str, list[str]]:
     out = {}
     for name, seq in SEQUENCES.items():
         got = [f for f in seq if f in have]
-        if "idle" in have and len(got) >= 2 and (name != "heavy" or "attack_raise" in have):
+        if "idle" in have and len(got) >= 2 and (name != "heavy" or "attack_raise" in have) \
+                and (name != "attack_tail" or "atk_k4" in have):
             out[name] = got
     return out
 

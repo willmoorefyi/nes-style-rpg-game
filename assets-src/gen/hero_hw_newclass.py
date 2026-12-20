@@ -11,11 +11,12 @@ C (the attack moves; E a fourth move) and D (actions), each three ways: the ROD 
       groups: [sword, pole]   # the class's hold groups; a group but the base is read from its group copies (`rods`)
       regroup: {axe: sword}   # (optional) a family held in another group than its default
       fallback_group: knife   # (optional) the group a weapon outside the class's groups is held in (default: base)
-      moves: [stab]           # the attack moves, in card order: keys mv_<id>_k1..k3 (bridges mv_<id>_b1..b3)
+      moves: [stab]           # the attack moves, in card order: keys mv_<id>_k1..k<n>, n 3 to 6 (hero_hw_newmoves.py)
       sheets: [A, C, D, W]    # the sheets the pack plans; a sheet with no render row makes the import `partial`
       palette / hand_colours  # locked from sheet A (`lock`)
       renders: [{job, sheet, file, sha256, marker: rod, bare: {file, sha256, keys}, rods: {<group>: {file, sha256}},
-                 key_groups: {KEY: group}, key_copies: {KEY: [group]}, layout: {canvas, keys, boxes, grips, scale}}]
+                 key_groups: {KEY: group}, key_copies: {KEY: [group]}, layout: {canvas, keys, boxes, grips, scale},
+                 fixes: [{keys, file, sha256, bare, rods, layout}]}]      # one- or two-figure fix renders: hero_hw_newfix.py
       (key_groups: a key whose rod drawing holds another group's rod; `marker_tol` on a file: hero_hw_newcopy.py)
 
   python3 -I assets-src/gen/hero_hw_newclass.py record <class> <pack dir> [--fallback-group G]   # every sheet in out/
@@ -47,31 +48,15 @@ from gen import hero_hw_newfit as NF   # noqa: E402
 from gen import hero_hw_newcopy as NCP   # noqa: E402
 from gen import hero_hw_newgroups as NG   # noqa: E402
 from gen.hero_hw_newgroups import chain_class, groups_for   # noqa: E402,F401
+from gen.hero_hw_newmoves import MOVE_KEY, move_ids, move_keys, order   # noqa: E402,F401
 from gen.hero_hw_newfit import (FIT_MAX, class_scale, fit_key, hand_mask, layer, line_slide,   # noqa: E402,F401
                                 own_group, sheet_scale)
 
 HERE = Path(__file__).resolve().parent
 JOBS = {"A": "a1", "W": "w", "C": "c", "D": "d", "E": "e"}
-MOVE_KEY = re.compile(r"^mv_([a-z0-9]+(?:_[a-z0-9]+)*)_k([123])$")
 LAYOUT_KEYS = ("keys", "boxes", "grips", "scale", "canvas")
-# plan section 3: each hold group's default families (weapon-motion.yaml `holdGroups` wins once the engine half lands)
 def is_new(rec: dict | None) -> bool:
     return bool(rec) and rec.get("form") == "newclass"
-
-
-def move_ids(keys) -> list[str]:
-    """The moves a sheet draws (all three keys there), in the order of `keys`."""
-    ks = list(dict.fromkeys(keys))
-    ids = list(dict.fromkeys(m.group(1) for n in ks if (m := MOVE_KEY.match(n))))
-    return [i for i in ids if all(f"mv_{i}_k{j}" in ks for j in (1, 2, 3))]
-
-
-def order(base: list[str], figs, rec: dict | None) -> list[str]:
-    """The sheet's pose order: hero_hw.ORDER, then each move's keys (the recipe's move order, then any other)."""
-    names = [n for n in base if n in figs]
-    mv = [n for n in figs if MOVE_KEY.match(n)]
-    rank = {m: i for i, m in enumerate((rec or {}).get("moves") or [])}
-    return names + sorted(mv, key=lambda n: (rank.get(MOVE_KEY.match(n).group(1), len(rank)), n))
 
 
 def partial(rec: dict) -> dict | None:
@@ -156,7 +141,7 @@ def record(cls: str, pack: Path, fallback_group: str | None = None) -> list[str]
         if rods:
             row["rods"] = rods
         old = next((r for r in rec["renders"] if r["job"] == job), {})
-        row.update({k: old[k] for k in ("key_files", "recolour", "k_lock") if k in old})     # hand-written rows stay
+        row.update({k: old[k] for k in ("key_files", "recolour", "k_lock", "fixes") if k in old})     # hand-written rows stay
         rec["renders"] = sorted([r for r in rec["renders"] if r["job"] != job] + [row], key=lambda r: r["job"])
         out.append(f"{cls}: sheet {s} -> job {job}: rod drawing, bare copy"
                    + "".join(f", {g} copy" for g in rods) + "".join(f"; NO {g} copy yet" for g in want if g not in rods))
@@ -185,7 +170,7 @@ def lock(cls: str) -> list[str]:
         rec["palette"] = [[int(v) for v in c] for c in pal]
         out.append(f"{cls}: palette locked from sheet A's bare copy ({len(rec['palette'])} colours)")
     if not rec.get("hand_colours"):
-        trial = {**rec, "renders": [{k: v for k, v in r.items() if k not in ("bare", "rods")} for r in rec["renders"]]}
+        trial = {**rec, "renders": [{k: v for k, v in r.items() if k not in ("bare", "rods", "fixes")} for r in rec["renders"]]}
         _frames, info = H.cut(cls, rec=trial)
         rec["hand_colours"] = info["hand_colours"]
         out.append(f"{cls}: hand colours locked {rec['hand_colours']}")
@@ -208,13 +193,10 @@ def status(cls: str) -> list[str]:
 
 def selftest() -> list[str]:
     bad = []
-    ks = ["ready", "mv_stab_k1", "mv_stab_k2", "mv_stab_k3", "mv_over_hand_k1", "mv_over_hand_k2", "slash_wind"]
-    if move_ids(ks) != ["stab"]:
-        bad.append(f"move_ids: {move_ids(ks)} (a move counts with all three keys)")
-    figs = dict.fromkeys(["mv_b_k1", "walk_a", "mv_a_k2", "ready", "mv_b_k2", "mv_a_k1"])
-    if order(["ready", "cast", "walk_a"], figs, {"moves": ["b", "a"]}) != \
-            ["ready", "walk_a", "mv_b_k1", "mv_b_k2", "mv_a_k1", "mv_a_k2"]:
-        bad.append(f"order: {order(['ready', 'cast', 'walk_a'], figs, {'moves': ['b', 'a']})}")
+    from gen import hero_hw_dual_over as DO
+    from gen import hero_hw_newfix as NX
+    from gen import hero_hw_newmoves as NM
+    bad += NM.selftest() + NX.selftest(full=False) + DO.selftest()     # (the fixes on real sheets: hero_hw_newfix.py selftest)
     bad += NG.selftest() + NCP.selftest()
     bad += NF.selftest()
     rec = {"base": "sword", "groups": ["sword", "pole"], "sheets": ["A", "C"],

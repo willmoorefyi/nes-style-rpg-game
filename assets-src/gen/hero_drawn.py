@@ -15,10 +15,10 @@ kneel_in1 = ready -> kneel 0.35, kneel_in2 = kneel -> ready 0.35, kneel_b = knee
 readers name are aliases: attack = the first drawn profile's contact key (slash_strike, else punch_jab), atk_wind1 /
 atk_wind2 / atk_mid / atk_follow = slash_b1 / slash_wind / slash_b2 / slash_follow (punch's when there is no slash).
 
-Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): a new class's sheet draws moves, not profiles: per move <id> with its three
-keys mv_<id>_k1..k3 the bridges mv_<id>_b1 = ready -> k1, mv_<id>_b2 = k2 -> k3, mv_<id>_b3 = k3 -> ready, as a
-profile's. On a sheet with no drawn profile the core aliases are the first move's (the sheet's key order), so a reader
-that knows no moves still plays an attack.
+Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): a new class's sheet draws moves, not profiles: per move <id> with its n
+keys mv_<id>_k1..k<n> (3 to 6, hero_hw_newmoves.py) the bridges mv_<id>_b1 = ready -> k1 and, from the second key on,
+mv_<id>_b<i> = k<i> -> the next key (the last key's: -> ready); with three keys b2 = k2 -> k3, b3 = k3 -> ready, as a
+profile's. With no drawn profile the core aliases are the first move's first three keys (so any reader plays an attack).
 """
 from __future__ import annotations
 
@@ -55,12 +55,12 @@ def table(keys) -> dict[str, tuple]:
         t[f"{p}_b1"] = ("bridge", "ready", k1, U)
         t[f"{p}_b2"] = ("bridge", k2, k3, U)
         t[f"{p}_b3"] = ("bridge", k3, "ready", U)
-    from gen.hero_hw_newclass import move_ids
-    moves = [f"mv_{i}" for i in move_ids(keys)]
-    for p in moves:
-        t[f"{p}_b1"] = ("bridge", "ready", f"{p}_k1", U)
-        t[f"{p}_b2"] = ("bridge", f"{p}_k2", f"{p}_k3", U)
-        t[f"{p}_b3"] = ("bridge", f"{p}_k3", "ready", U)
+    from gen import hero_hw_newmoves as NM
+    moves = []
+    for i, n in NM.move_keys(list(dict.fromkeys(keys))).items():     # a move of n keys, 3 to 6 (hero_hw_newmoves.bridges)
+        moves.append(f"mv_{i}")
+        for name, (src, dst) in NM.bridges(i, n).items():
+            t[name] = ("bridge", src, dst, U)
     first = "slash" if "slash" in drawn else ("punch" if "punch" in drawn else (drawn[0] if drawn else None))
     if first is None and moves:
         first = moves[0]

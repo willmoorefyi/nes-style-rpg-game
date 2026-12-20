@@ -15,6 +15,10 @@ groups, one a rod type, from its grips alone) and, when a row draws its fist ove
 band, at `bladeHold.overRow`: each such frame's fist mask (the hand's own px) at the frame's column. Any other class
 is built with two bands and no key. (The solver's hold tables, gen/hero_hw_hold/, that used to fill `bladeHold` for
 such a class were removed with the solver, D-HW47.)
+
+A dual class (pass RA, hero_hw_dual_over.py) also gets the off-over band: the off hand's fist px of each frame whose
+off grip is `front`, at the frame's column of band row `offOverRow + i // cols` (the entry's `offOverRow`; the frame's
+`grips.<frame>.off.over`). The band is appended after the last sheet of the class's page.
 """
 from __future__ import annotations
 
@@ -69,7 +73,8 @@ def sheet_frames(d: Path, patch: bool = True) -> tuple[list[str], dict[str, np.n
 
 def _grip_entry(g: dict) -> dict:
     from gen import hero_hw_dual as DU
-    off = {"off": DU.entry(g)} if g.get("off") else {}      # pass RA3: a dual class's off-hand grip
+    # pass RA3: a dual class's off-hand grip; `over`: the frame has an off fist patch (hero_hw_dual_over.py)
+    off = {"off": {**DU.entry(g), **({"over": True} if g["off"].get("over") else {})}} if g.get("off") else {}
     if "drop" in g:
         x, y = g["drop"]["at"]
         return {"drop": True, "x": x, "y": y, "angle": g["drop"]["angle"], "a": angle_index(g["drop"]["angle"]),
@@ -103,9 +108,15 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
     rows: list[np.ndarray] = []
     ids: list[str] = []
 
+    tail: list[tuple[str, list[np.ndarray]]] = []      # pass RA: the page's off-over bands (hero_hw_dual_over.py)
+
     def flush():
         if not rows:
             return
+        for key, bands_ in tail:     # after the page's last sheet, so no sheet's row, fistRow or overRow moves
+            entries[key]["offOverRow"] = len(rows)
+            rows.extend(bands_)
+        tail.clear()
         w = max(r.shape[1] for r in rows)
         page = np.zeros((CELL * len(rows), w, 4), np.uint8)
         for i, r in enumerate(rows):
@@ -127,10 +138,15 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
             hold = HT.sheet_types(cls, names, frames, grips, meta.get("hand_colours"), log,
                                   base=(meta.get("rod_scheme") or {}).get("base", "sword"), scheme=meta.get("rod_scheme"))
         masks = hold[1] if hold else {}
-        need = (3 if masks else 2) * bands          # body, fist and (only with an `over` row) the over band
-        if need > MAX_ROWS:
+        from gen import hero_hw_dual_over as DO
+        offs = DO.masks(cls, names, frames, grips, meta.get("hand_colours"), log)   # a dual class's off fist patches
+        for n in offs:
+            grips[n]["off"]["over"] = True
+        need = ((3 if masks else 2) + (1 if offs else 0)) * bands   # body, fist, the over band (only with an `over`
+        if need > MAX_ROWS:                                         # row) and the off-over band (the page's end)
             raise SystemExit(f"hero_hw_atlas: {cls}: {len(names)} frames need {need} band rows, over {MAX_ROWS}")
-        if len(rows) + need > MAX_ROWS or (fresh[d] and ids and not fresh[approved / ids[-1][:-3] / "hw"]):
+        waiting = sum(len(b_) for _k, b_ in tail)
+        if len(rows) + waiting + need > MAX_ROWS or (fresh[d] and ids and not fresh[approved / ids[-1][:-3] / "hw"]):
             flush()
         body = [np.zeros((CELL, CELL * COLS, 4), np.uint8) for _ in range(bands)]
         fist = [np.zeros((CELL, CELL * COLS, 4), np.uint8) for _ in range(bands)]
@@ -154,5 +170,7 @@ def build(approved: Path) -> tuple[list[tuple[Image.Image, list[str]]], dict, li
             entries[key]["bladeHold"] = {**hold[0], **({"overRow": len(rows) + 2 * bands} if masks else {})}
         rows += body + fist + over
         ids.append(key)
+        if offs:
+            tail.append((key, DO.band(names, frames, offs, COLS, CELL)))
     flush()
     return pages, entries, log

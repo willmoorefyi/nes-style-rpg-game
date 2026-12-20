@@ -2392,14 +2392,14 @@
  ],
  "reimport": {
   "barbarian": {
-   "doc": "pass RA3: the barbarian's first import (two rods a figure: the off-hand grip)",
+   "doc": "pass RA, first feedback round: the barbarian's off-hand fist patch (off.over on its 13 front off-grip frames; no body, fist or hold change)",
    "entry": "911789e47cba61240c9bfa35d62db65d8aaa7141",
    "frames": {
-    "atk_follow": "38641511.711da1fc.e4cd9a18",
-    "atk_mid": "431cae80.711da1fc.e43b75a9",
+    "atk_follow": "38641511.711da1fc.67002150",
+    "atk_mid": "431cae80.711da1fc.53de6f71",
     "atk_wind1": "db3b5a3a.711da1fc.e1b96cd4",
-    "atk_wind2": "4f2e83a9.805125fd.072414d3",
-    "attack": "6a6c598d.711da1fc.6fac33f9",
+    "atk_wind2": "4f2e83a9.805125fd.e13082cb",
+    "attack": "6a6c598d.711da1fc.832d5b8d",
     "cast": "5ec99683.fbee9d7d.5831deda",
     "cast_gather": "791ec8c6.711da1fc.f53f4f8a",
     "cast_release": "910558a2.7c339c73.0418a47f",
@@ -2416,23 +2416,23 @@
     "kneel_in1": "1e103ab6.711da1fc.e9e5cb52",
     "kneel_in2": "0499c126.711da1fc.6065df8d",
     "mv_cross_b1": "db3b5a3a.711da1fc.e1b96cd4",
-    "mv_cross_b2": "431cae80.711da1fc.e43b75a9",
-    "mv_cross_b3": "baa07931.711da1fc.64ce7eb3",
-    "mv_cross_k1": "4f2e83a9.805125fd.072414d3",
-    "mv_cross_k2": "6a6c598d.711da1fc.6fac33f9",
-    "mv_cross_k3": "38641511.711da1fc.e4cd9a18",
+    "mv_cross_b2": "431cae80.711da1fc.53de6f71",
+    "mv_cross_b3": "baa07931.711da1fc.2d374a81",
+    "mv_cross_k1": "4f2e83a9.805125fd.e13082cb",
+    "mv_cross_k2": "6a6c598d.711da1fc.832d5b8d",
+    "mv_cross_k3": "38641511.711da1fc.67002150",
     "offhand": "d19355af.711da1fc.01ffaa92",
     "ready": "17b994e0.711da1fc.2d6a6fa1",
     "ready_gauge": "61328be7.711da1fc.582ac6bd",
     "victory": "9f86ff20.711da1fc.d151da26",
     "victory_b": "05b8787c.67d414d1.1ecc0ef1",
-    "walk_a": "68234ab7.711da1fc.43e35bc8",
-    "walk_b": "0577b237.711da1fc.b19abda4",
-    "walk_c": "3fd31aef.711da1fc.7143f989",
-    "walk_d": "ef65dd47.711da1fc.0fcef688"
+    "walk_a": "68234ab7.711da1fc.3d46b29e",
+    "walk_b": "0577b237.711da1fc.3fd2401b",
+    "walk_c": "3fd31aef.711da1fc.90392f69",
+    "walk_d": "ef65dd47.711da1fc.47294f24"
    },
    "hold": "3a66eee5dae7569f95736462c1c3fd99989af590",
-   "id": "ra3-barbarian"
+   "id": "ra-f-barbarian"
   },
   "black_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",

@@ -75,6 +75,8 @@ export const VERIFY_GROUPS: ReadonlyArray<{ why: string; files: readonly string[
       // pass HW P2 repairs D and E: the hand redraws' rebuild / frame manifest and the bridge-row / summary-crop
       // selftests over the committed @hw sheets (art pipeline checks, like hwAtlas and bedLong)
       'tests/data/hwBatchD.test.ts', 'tests/data/hwBridgeRows.test.ts', 'tests/data/keepBats.test.ts',
+      // pass RA: a new class's one-figure fix renders, on the legionnaire's committed sheets (three cuts, 40 s)
+      'tests/data/hwNewFix.test.ts',
       // D-HW36: the review twin (hero_hw_poses / hero_hw_ground, Python) places weapons as HeroWeaponView does
       'tests/data/hwGroundParity.test.ts',
       // H9 (hw-weapons-v4): the weapon visibility check V1 over the committed @hw sheets and its missed-case selftest

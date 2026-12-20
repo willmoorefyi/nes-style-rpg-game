@@ -249,6 +249,10 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
     from gen import hero_hw_newclass as NC
     rec = rec or recipes().get(cls)
     new = NC.is_new(rec)      # pass RA E14: the new-class form (gen/hero_hw_newclass.py)
+    if new:                   # ... whose one-figure fix renders are read as jobs of their own (gen/hero_hw_newfix.py)
+        from gen import hero_hw_newfix as NX
+        rec = NX.expand(cls, rec)
+    fixed = {(r["fix_of"], x) for r in (rec or {}).get("renders", []) if r.get("fix_of") for x in r["layout"]["keys"]}
     modelled = False          # ... whose sheet A was sized against the model's heights
     if not rec:
         raise SystemExit(f"{cls}: no recipe in {RECIPES.name}")
@@ -330,7 +334,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
             if new and modelled:     # ... unless the sheet was drawn at another size than sheet A (both against
                 k, why = NC.sheet_scale(k, body_m, lay, why)       # the model: a class sized to its cell has no measure)
             seen = [C.height(masks[x]) / nat_h[x] for x in lay["keys"] if x in nat_h and nat_h[x] > 0]
-            if seen:
+            if seen and not r.get("fix_of"):     # (a new class's fix render is sized as a sheet is: the pose may differ)
                 # D-HW32: a fix job redraws keys an earlier job drew; ChatGPT draws them at its own size (P2: 11-13 %
                 # smaller), so the job is sized from those keys' earlier native heights when that differs by > 6 %
                 kf = float(np.median(seen))
@@ -342,7 +346,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
             if f > 1.0:
                 kk[(job, x)] = kk.get((job, x), k) * f
                 log.append(f"{cls}/{x.lower()}: sized down x{1 / f:.3f} to fit the {CELL[0]}x{CELL[1]} cell")
-                if f > NC.FIT_MAX:
+                if f > NC.FIT_MAX and (job, x) not in fixed:     # (a key a fix render replaces is not judged)
                     errors.append(f"{cls}/{x.lower()}: {f:.2f}x too big for the cell (max {NC.FIT_MAX}: redraw the key)")
         for x, f in (lay.get("key_scale") or {}).items():
             # D-HW42b: a key drawn a few % too big for the 80 px cell (a raised arm, a figure lying down) is sized

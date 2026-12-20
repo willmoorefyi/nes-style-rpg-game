@@ -69,9 +69,10 @@ def read_sheet_dir(d: Path) -> tuple[str, dict[str, np.ndarray], bool]:
         gw, gh = meta["grid"]
         poses = meta.get("poses") or (["kneel"] if "kneel" in js.stem else [])
         # pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's sheet has move keys, no profile keys: its first move's
-        # three keys stand in the attack slots
+        # first three keys stand in the attack slots, a longer move's keys 4 to 6 in the `attack_tail` sequence's
         mv = (meta.get("moves") or [None])[0]
-        hw = {**HW_FRAME, **({f"mv_{mv}_k1": "atk_wind2", f"mv_{mv}_k2": "attack", f"mv_{mv}_k3": "atk_follow"} if mv else {})}
+        hw = {**HW_FRAME, **({f"mv_{mv}_k1": "atk_wind2", f"mv_{mv}_k2": "attack", f"mv_{mv}_k3": "atk_follow",
+                              **{f"mv_{mv}_k{j}": f"atk_k{j}" for j in (4, 5, 6)}} if mv else {})}
         cols = (meta.get("layout") or [1, 1])[0]
         for i, pose in enumerate(poses):
             name = hw.get(pose, pose) if meta.get("pass") == "HW" else POSE_FRAME.get(pose)

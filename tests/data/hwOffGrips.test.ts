@@ -11,8 +11,8 @@ import type { PagedBattleMeta } from '../../src/rendering/battleAtlasPages.js';
 import type { Grip } from '../../src/scenes/battle/weapon/gripPlacement.js';
 import { validateWeaponMotion } from '../../src/core/schemaValidationWeaponMotion.js';
 
-/** The fields of a built `@hw` sheet this test reads. */
-interface Sheet { poses: string[]; grips: Record<string, Grip | undefined> }
+/** The fields of a built `@hw` sheet this test reads (`grips` is optional on a sheet entry: `HwSheetEntry`). */
+interface Sheet { poses: string[]; grips?: Record<string, Grip> }
 interface Row { second_rod?: { shaft: string; tip: string; keys: string[] }; layout: { keys: string[] } }
 const meta = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
 const recipes = parse(readFileSync('assets-src/gen/hero_hw.yaml', 'utf8')) as Record<string, { renders?: Row[] }>;
@@ -26,6 +26,8 @@ const dual = Object.fromEntries(Object.entries(recipes)
   .map(([cls, rows]) => [cls, { off: rows.flatMap((r) => r.second_rod!.keys.map((k) => k.toLowerCase())),
     keys: rows.flatMap((r) => r.layout.keys.map((k) => k.toLowerCase())) }]));
 const sheet = (cls: string): Sheet => meta.sheets[`${cls}@hw`] as unknown as Sheet;
+/** A sheet's grips by frame (none: an empty table), so a frame without a grip reads as undefined. */
+const gripsOf = (s: Sheet): Record<string, Grip | undefined> => s.grips ?? {};
 
 describe('pass RA3: the off-hand grips of a two-rod sheet', () => {
   it('the barbarian is imported from two rods; every class with a dual move has a two-rod sheet', () => {
@@ -36,17 +38,18 @@ describe('pass RA3: the off-hand grips of a two-rod sheet', () => {
   });
 
   it.each(Object.keys(dual))('%s: an off grip on each second-rod key, inside the cell, and on no key without a second rod', (cls) => {
-    const e = sheet(cls);
+    const grips = gripsOf(sheet(cls));
     for (const k of dual[cls].keys) {
-      const off = e.grips[k]?.off;
+      const off = grips[k]?.off;
       if (!dual[cls].off.includes(k)) { expect(off, k).toBeUndefined(); continue; }
       expect(off, k).toBeDefined();
       expect(off!.x >= 0 && off!.x < CELL && off!.y >= 0 && off!.y <= CELL + 4, `${k} point`).toBe(true);
       expect(off!.angle >= 0 && off!.angle < 360 && Number.isInteger(off!.a) && off!.a! >= 0 && off!.a! < 32, `${k} angle`).toBe(true);
       expect(['front', 'back'], k).toContain(off!.z);
       // the two hands are apart: the off grip is not the main grip
-      const g = e.grips[k]!;
-      expect(Math.hypot(off!.x - g.x, off!.y - g.y), `${k} apart`).toBeGreaterThan(4);
+      const g = grips[k];
+      expect(g, `${k} main grip`).toBeDefined();
+      expect(Math.hypot(off!.x - g!.x, off!.y - g!.y), `${k} apart`).toBeGreaterThan(4);
     }
   });
 
@@ -54,13 +57,14 @@ describe('pass RA3: the off-hand grips of a two-rod sheet', () => {
     const e = sheet(cls);
     const moves = e.poses.filter((p) => /^mv_.+_k1$/.test(p)).map((p) => p.slice(0, -3));
     expect(moves.length).toBeGreaterThan(0);
-    for (const f of ['idle_b', ...moves.flatMap((m) => [`${m}_b1`, `${m}_b2`, `${m}_b3`])]) expect(e.grips[f]?.off, f).toBeDefined();
+    const grips = gripsOf(e);
+    for (const f of ['idle_b', ...moves.flatMap((m) => [`${m}_b1`, `${m}_b2`, `${m}_b3`])]) expect(grips[f]?.off, f).toBeDefined();
   });
 
   it('a one-rod sheet has no off grip', () => {
     for (const [id, s] of Object.entries(meta.sheets)) {
       if (!id.endsWith('@hw') || dual[id.replace('@hw', '')]) continue;
-      for (const [f, g] of Object.entries((s as unknown as Sheet).grips)) expect(g?.off, `${id} ${f}`).toBeUndefined();
+      for (const [f, g] of Object.entries(gripsOf(s as unknown as Sheet))) expect(g?.off, `${id} ${f}`).toBeUndefined();
     }
   });
 });

@@ -15,7 +15,7 @@ rod is), the second in the card's own colours (`second_rod`: yellow with a blue 
   lying on the ground: the engine places an off-hand weapon by its grip point), its angle and its layer.
 - `settle`: once the keys are placed, each off grip is put where its main grip went (the same body, the same shift).
 - `through`: a bridge's or a breathing frame's off grip, carried as its main grip is (hero_drawn).
-- `entry`: the atlas grip's `off` field.
+- `entry`: the atlas grip's `off` field. The off hand's fist patch over a front off weapon: hero_hw_dual_over.py.
 """
 from __future__ import annotations
 

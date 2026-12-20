@@ -147,9 +147,9 @@ MOVE_FRAMES = (8, 6, 8)   # a move's key times until the class's `attackMoves` r
 
 
 def move_ids(poses: list[str]) -> list[str]:
-    """Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): the attack moves a sheet carries (`mv_<id>_k1..k3`), in sheet order."""
-    return [p[3:-3] for p in poses if p.startswith("mv_") and p.endswith("_k1")
-            and all(f"{p[:-1]}{k}" in poses for k in "23")]
+    """Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): the attack moves a sheet carries (`mv_<id>_k1..k<n>`), in sheet order."""
+    from gen import hero_hw_newmoves as NM
+    return NM.move_ids(poses)
 
 
 def weapon_for(name: str) -> str | None:
@@ -159,10 +159,10 @@ def weapon_for(name: str) -> str | None:
 
 def sequences(poses: list[str]) -> dict[str, tuple[list[tuple[str, int]], str | None]]:
     out: dict[str, tuple[list[tuple[str, int]], str | None]] = {}
-    for mv in move_ids(poses):  # pass RA: a move plays as a profile does: ready, b1, k1, k2, b2, k3, b3
-        f1, f2, f3 = MOVE_FRAMES
-        out[f"attack_mv_{mv}"] = ([("ready", 12), (f"mv_{mv}_b1", 4), (f"mv_{mv}_k1", f1), (f"mv_{mv}_k2", f2),
-                                   (f"mv_{mv}_b2", 4), (f"mv_{mv}_k3", f3), (f"mv_{mv}_b3", 4)], HELD)
+    from gen import hero_hw_newmoves as NM
+    for mv, n in NM.move_keys(poses).items():  # pass RA: a move plays ready, b1, k1, k2, b2, k3, b3 ... k<n>, b<n>
+        t = dict(zip((f"mv_{mv}_k{j}" for j in range(1, n + 1)), NM.key_times(MOVE_FRAMES, n)))
+        out[f"attack_mv_{mv}"] = ([("ready", 12)] + [(f, t.get(f, 4)) for f in NM.play(mv, n)], HELD)
     for p, ((k1, k2, k3), (f1, f2, f3), wid) in PROFILES.items():
         out[f"attack_{p}"] = ([("ready", 12), (f"{p}_b1", 4), (f"{p}_{k1}", f1), (f"{p}_{k2}", f2), (f"{p}_b2", 4),
                                (f"{p}_{k3}", f3), (f"{p}_b3", 4)], wid)

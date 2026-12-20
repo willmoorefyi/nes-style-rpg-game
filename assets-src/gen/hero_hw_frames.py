@@ -97,7 +97,7 @@ def snapshot(root: Path) -> dict:
             "weapons": {Path(w).name: _h((root / w).read_bytes()) for w in WEAPONS}, "sheets": {}}
     for cls, fr in cs.items():
         e = atlas["sheets"][f"{cls}@hw"]
-        rest = {k: v for k, v in e.items() if k not in ("row", "fistRow", "page", "grips", "bladeHold")}  # HW-S: its own check
+        rest = {k: v for k, v in e.items() if k not in ("row", "fistRow", "offOverRow", "page", "grips", "bladeHold")}  # HW-S: its own check
         g = e.get("grips", {})
         snap["sheets"][cls] = {"entry": _h(_canon(rest)), "frames": {
             n: f"{_cell(b)}.{_cell(f)}.{_h(_canon(g[n]))[:H8] if n in g else '-'}" for n, (b, f) in fr.items()}}

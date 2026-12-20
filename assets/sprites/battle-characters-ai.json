@@ -36263,7 +36263,8 @@
             "y": 49.61,
             "angle": 330.16,
             "a": 29,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "walk_b": {
@@ -36279,7 +36280,8 @@
             "y": 47.24,
             "angle": 333.17,
             "a": 30,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "walk_c": {
@@ -36295,7 +36297,8 @@
             "y": 47.82,
             "angle": 330.5,
             "a": 29,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "walk_d": {
@@ -36311,7 +36314,8 @@
             "y": 46.47,
             "angle": 333.16,
             "a": 30,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "offhand": {
@@ -36370,7 +36374,8 @@
             "y": 23.33,
             "angle": 132.18,
             "a": 12,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "mv_cross_k2": {
@@ -36386,7 +36391,8 @@
             "y": 48.22,
             "angle": 31.04,
             "a": 3,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "mv_cross_k3": {
@@ -36402,7 +36408,8 @@
             "y": 60.08,
             "angle": 322.1,
             "a": 29,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "idle_b": {
@@ -36546,7 +36553,8 @@
             "y": 48.22,
             "angle": 6.91,
             "a": 1,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "mv_cross_b3": {
@@ -36562,7 +36570,8 @@
             "y": 60.08,
             "angle": 266.34,
             "a": 24,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "attack": {
@@ -36578,7 +36587,8 @@
             "y": 48.22,
             "angle": 31.04,
             "a": 3,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "atk_wind1": {
@@ -36610,7 +36620,8 @@
             "y": 23.33,
             "angle": 132.18,
             "a": 12,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "atk_mid": {
@@ -36626,7 +36637,8 @@
             "y": 48.22,
             "angle": 6.91,
             "a": 1,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         },
         "atk_follow": {
@@ -36642,7 +36654,8 @@
             "y": 60.08,
             "angle": 322.1,
             "a": 29,
-            "z": "front"
+            "z": "front",
+            "over": true
           }
         }
       },
@@ -37947,6 +37960,7 @@
         ],
         "overRow": 4
       },
+      "offOverRow": 30,
       "page": 8
     },
     "centurion@hw": {
@@ -47113,7 +47127,7 @@
     {
       "file": "battle-characters-ai-8.png",
       "w": 1920,
-      "h": 2400
+      "h": 2560
     }
   ]
 }
