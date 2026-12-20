@@ -1,0 +1,131 @@
+legionnaire:
+  base: sword
+  form: newclass
+  groups: [sword, pole]
+  hand_colours:
+  - [239, 181, 140]
+  - [165, 90, 57]
+  - [222, 148, 115]
+  - [206, 132, 74]
+  moves: [stab]
+  palette:
+  - [181, 57, 49]
+  - [132, 57, 49]
+  - [181, 165, 156]
+  - [165, 90, 57]
+  - [82, 33, 33]
+  - [239, 181, 140]
+  - [239, 173, 49]
+  - [148, 123, 115]
+  - [239, 231, 206]
+  - [255, 247, 156]
+  - [206, 132, 74]
+  - [222, 198, 181]
+  - [107, 82, 82]
+  - [6, 4, 10]
+  - [222, 148, 115]
+  - [255, 214, 90]
+  renders:
+  - bare:
+      file: user_art/legionnaire/hw/hw-legionnaire-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: f2cbabe8f98b43d728b74a0698e7855b8d4ca7b1bf8f7f925744b1bf4f01b936
+    copies: [pole]
+    file: user_art/legionnaire/hw/hw-legionnaire-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 60, DOWN: 32, HURT: 63, KNEEL: 51, READY: 69, READY_GAUGE: 67, VICTORY: 72, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rods:
+      pole: {file: user_art/legionnaire/hw/hw-legionnaire-a1-rod_pole.png, sha256: fd12a34fd649c0000fa2d7cbf72602636e9f1e7005c8916ea6093be6a261db34}
+    sha256: d0828f240f6ed39eb50a7c4c5064cfd372d082cf8e38561763318f2f3d71165d
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/legionnaire/hw/hw-legionnaire-c-bare.png
+      keys: [MV_STAB_K1, MV_STAB_K2, MV_STAB_K3]
+      sha256: 79d576356e7f0fdd29bdb0ec4d9a39929aaf514456227208307c56d2a062fadd
+    copies: [pole]
+    file: user_art/legionnaire/hw/hw-legionnaire-c.png
+    job: c
+    layout:
+      boxes:
+        MV_STAB_K1: [6, 134, 506, 634]
+        MV_STAB_K2: [518, 134, 1018, 634]
+        MV_STAB_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_STAB_K1: front, MV_STAB_K2: front, MV_STAB_K3: front}
+      keys: [MV_STAB_K1, MV_STAB_K2, MV_STAB_K3]
+      model_heights: {MV_STAB_K1: 66, MV_STAB_K2: 60, MV_STAB_K3: 64}
+      scale: 4.0
+    marker: rod
+    rods:
+      pole: {file: user_art/legionnaire/hw/hw-legionnaire-c-rod_pole.png, sha256: fbf1c7e57bdc7fc5e03643e0a4a54a0d11abd6d5f2d7f6911e0d7a335e05bc54}
+    sha256: 45511064caa7d478613b97a48031a0b7a2e95b4cfd1be4174fad7a3e1ed2f422
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/legionnaire/hw/hw-legionnaire-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 2048a90f09503e2fc07e423b6c502c3a84f9bfa1e643c0b3acc31bdf6dc42e91
+    copies: [pole]
+    file: user_art/legionnaire/hw/hw-legionnaire-d.png
+    job: d
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 65, ITEM: 69, OFFHAND: 62}
+      scale: 4.0
+    marker: rod
+    rods:
+      pole: {file: user_art/legionnaire/hw/hw-legionnaire-d-rod_pole.png, sha256: 289ab712ccfcf5b1cc3f92dff5c8f3681355da1e22c22ebb115b70563e721ba6}
+    sha256: 4e53204e00ce82d857ff2267a46b75e6ae5a89f443ea13015a4644ab513098c2
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/legionnaire/hw/hw-legionnaire-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 927d1b0fbb33cb2da480a5c5da244fcaab96a3c077b0a7b2a0cc1891e3053391
+    copies: [pole]
+    file: user_art/legionnaire/hw/hw-legionnaire-w.png
+    job: w
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 67, WALK_C: 67, WALK_D: 68}
+      scale: 4.0
+    marker: rod
+    rods:
+      pole: {file: user_art/legionnaire/hw/hw-legionnaire-w-rod_pole.png, sha256: 253f2f2d3781e31071f4b73b39217fa4ede8714fb387b8bddc7d9ca9d0486942}
+    sha256: a217c284f7c44f9650b70801cd5342751e34d0a951e8a019648f0c37af866a9f
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]

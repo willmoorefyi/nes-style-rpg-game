@@ -1,0 +1,135 @@
+centurion:
+  base: sword
+  form: newclass
+  groups: [sword, pole]
+  hand_colours:
+  - [231, 156, 107]
+  - [247, 189, 115]
+  - [198, 123, 66]
+  - [156, 90, 57]
+  moves: [shield_stab, overhand]
+  palette:
+  - [49, 16, 24]
+  - [247, 189, 115]
+  - [90, 41, 41]
+  - [198, 123, 66]
+  - [6, 4, 10]
+  - [148, 132, 123]
+  - [156, 41, 41]
+  - [239, 231, 206]
+  - [156, 90, 57]
+  - [231, 156, 57]
+  - [189, 66, 57]
+  - [181, 173, 165]
+  - [255, 214, 156]
+  - [115, 90, 90]
+  - [123, 66, 49]
+  - [231, 156, 107]
+  renders:
+  - bare:
+      file: user_art/centurion/hw/hw-centurion-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: a9a85ce6cd6f2f8bd2bd2caddccd7a0776438e9e8dd0d124125c1a3ab294efc3
+    copies: [pole]
+    file: user_art/centurion/hw/hw-centurion-a1.png
+    job: a1
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rods:
+      pole: {file: user_art/centurion/hw/hw-centurion-a1-rod_pole.png, sha256: 22487b5f7c9bb826758ca0404e6d1512b166001b28264ae9861265034aebfadf}
+    sha256: 57a660ca57722dc6e89416477dc790fe6f63abc1fbfbdfa931e3727f2ccb39d6
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/centurion/hw/hw-centurion-c-bare.png
+      keys: [MV_SHIELD_STAB_K1, MV_SHIELD_STAB_K2, MV_SHIELD_STAB_K3, MV_OVERHAND_K1, MV_OVERHAND_K2, MV_OVERHAND_K3]
+      sha256: 7b4bdae04f3f1011459cbc6bec5bb8a9f8241937b7b97ff43aeadc61036d4cbd
+    copies: []
+    file: user_art/centurion/hw/hw-centurion-c.png
+    job: c
+    key_groups: {MV_OVERHAND_K1: pole, MV_OVERHAND_K2: pole, MV_OVERHAND_K3: pole}
+    layout:
+      boxes:
+        MV_OVERHAND_K1: [6, 518, 506, 1018]
+        MV_OVERHAND_K2: [518, 518, 1018, 1018]
+        MV_OVERHAND_K3: [1030, 518, 1530, 1018]
+        MV_SHIELD_STAB_K1: [6, 6, 506, 506]
+        MV_SHIELD_STAB_K2: [518, 6, 1018, 506]
+        MV_SHIELD_STAB_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_OVERHAND_K1: two_hand, MV_OVERHAND_K2: two_hand, MV_OVERHAND_K3: two_hand, MV_SHIELD_STAB_K1: front, MV_SHIELD_STAB_K2: front,
+        MV_SHIELD_STAB_K3: front}
+      keys: [MV_SHIELD_STAB_K1, MV_SHIELD_STAB_K2, MV_SHIELD_STAB_K3, MV_OVERHAND_K1, MV_OVERHAND_K2, MV_OVERHAND_K3]
+      model_heights: {MV_OVERHAND_K1: 66, MV_OVERHAND_K2: 60, MV_OVERHAND_K3: 54, MV_SHIELD_STAB_K1: 61, MV_SHIELD_STAB_K2: 59,
+        MV_SHIELD_STAB_K3: 63}
+      scale: 4.0
+    marker: rod
+    sha256: 644fb20a1944181956b2066d28c4eb96c079f5f32129a86bd85347e7748ff279
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/centurion/hw/hw-centurion-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 18fef57b0691b4b6b9b9fbd817f24934381c6dff32fb683d8035f7a38fc65e94
+    copies: [pole]
+    file: user_art/centurion/hw/hw-centurion-d.png
+    job: d
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rods:
+      pole: {file: user_art/centurion/hw/hw-centurion-d-rod_pole.png, sha256: e2b22f67af51b2785d0db860e7d970070687d09ca1f46ee7e071f8325cee1dd4}
+    sha256: dae0d6c51e3720da8f02eff153b2eb60c23d55ac41fbff68e877ed2a9b74d95e
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/centurion/hw/hw-centurion-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: fc5cdf18b4ffe04a876f668dcb1af8f8a51d4d5794c445a9246f5ff20d219bb9
+    copies: [pole]
+    file: user_art/centurion/hw/hw-centurion-w.png
+    job: w
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rods:
+      pole: {file: user_art/centurion/hw/hw-centurion-w-rod_pole.png, sha256: e1772a7f3a1e5a9f6c46ea8fee630a97b349ea26df0f60f3ddb03830bfda72b6}
+    sha256: b4c3ec8a3fb544d906dcc1a4a07627943dc93be48d9db4319a63fc2fde51fc28
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]

@@ -5,8 +5,8 @@ hero_hw_newclass.py's selftest.
 
 `sheets`: the legionnaire's real sheets cut three times (a minute): as recorded; with a fix of sheet D's CHANT_B and
 OFFHAND made of their own cells (two figures side by side: nothing may change); and with those two figures exchanged
-plus a one-figure fix of sheet A's KNEEL showing DEFEND's figure. No fix render exists yet, so the fix sheets are
-synthetic: the slots of the recorded renders (rod drawing, bare copy, pole copy) pasted on a small canvas, in a
+plus a one-figure fix of sheet A's KNEEL showing DEFEND's figure. The class's real fixes are left out of the baseline (it is the sheets as first
+recorded) and the fix sheets are synthetic: the slots of the recorded renders (rod drawing, bare copy, pole copy) pasted on a small canvas, in a
 temporary directory. Checked: every key that is not fixed, and every frame not derived from a fixed key, is the same
 px and the same grip; the fixed keys are the fix's figures; KNEEL's derived frames (kneel_in1, kneel_in2, kneel_b)
 change; the palette and the hand colours do not; the replaced renders' rows are read as before.
@@ -152,8 +152,12 @@ def sheets() -> list[str]:
     from gen import hero_hw as H
     from gen import hero_hw_newfix as NX
     bad = []
-    rec0 = H.recipes()[CLS]
-    f0, i0 = H.cut(CLS)
+    # the sheets as first recorded: the class's real fixes (and the `types` rows that go with their keys) are left
+    # out, so the synthetic fixes below are measured against the renders they are made of
+    rec0 = {k: v for k, v in copy.deepcopy(H.recipes()[CLS]).items() if k != "types"}
+    for r in rec0["renders"]:
+        r.pop("fixes", None)
+    f0, i0 = H.cut(CLS, rec=rec0)
     if i0["errors"]:
         return [f"{CLS}: the recorded sheets do not cut: {i0['errors'][:2]}"]
     with tempfile.TemporaryDirectory() as td:

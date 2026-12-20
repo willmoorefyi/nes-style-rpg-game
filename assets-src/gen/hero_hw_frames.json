@@ -2553,7 +2553,7 @@
    "id": "hw44-bare4-black_wizard"
   },
   "centurion": {
-   "doc": "docs/REMIX_ATTACK_PLAN.md 6 (RA1, E14): imported in the new-class form (sheets A, W, C, D; groups sword, pole; moves shield_stab, overhand)",
+   "doc": "pass RA, first feedback round: the centurion's CHANT_B and OFFHAND from a two-figure fix render (sheet D fix chant_b-offhand: the shield held, the rod low or drawn back; no derived frame; the pole group's rows on the two keys stand as the sword's, so the group's default mid moves by 0.025; every other frame as at RA1)",
    "entry": "371702d5acf3f6949f1b97ec8e1c5ffcbc4b3375",
    "frames": {
     "atk_follow": "4581e43f.711da1fc.ea671647",
@@ -2565,7 +2565,7 @@
     "cast_gather": "c1f8a136.711da1fc.0a9e2b06",
     "cast_release": "8e9f0265.711da1fc.2772fdae",
     "cast_rise": "8e9f0265.711da1fc.2772fdae",
-    "chant_b": "cfb51da2.711da1fc.90146525",
+    "chant_b": "c53185ac.711da1fc.419d672b",
     "defend": "e6460f93.711da1fc.479db87e",
     "down": "fe58d43c.711da1fc.14228d1b",
     "evade": "715231d4.711da1fc.1df24732",
@@ -2588,7 +2588,7 @@
     "mv_shield_stab_k1": "e3a7a26e.711da1fc.27a3c73b",
     "mv_shield_stab_k2": "b7740c4b.711da1fc.c67d3bb6",
     "mv_shield_stab_k3": "4581e43f.711da1fc.ea671647",
-    "offhand": "719a76f0.711da1fc.2986fe8c",
+    "offhand": "accab8da.711da1fc.c0ba84c3",
     "ready": "6906a64b.711da1fc.3a109599",
     "ready_gauge": "9662a7f9.0eea49f9.4888f95e",
     "victory": "3d16b4e4.711da1fc.117477ce",
@@ -2598,8 +2598,8 @@
     "walk_c": "a9ab2bb7.711da1fc.23365f8e",
     "walk_d": "25b55089.711da1fc.b5734d9a"
    },
-   "hold": "727ac09bebcad30c76087df138a57ff8842f661c",
-   "id": "ra1-centurion"
+   "hold": "90f00ed8fa1661622392388ad9b14906a7020bdc",
+   "id": "ra-f-centurion-shield"
   },
   "hunter": {
    "doc": "pass RA, first feedback round: the hunter's KNEEL from a one-figure fix render (sheet A fix kneel: the rod low and trailing behind; kneel and its derived kneel_in1, kneel_in2, kneel_b change, every other frame as at RA2)",
@@ -2716,7 +2716,7 @@
    "id": "hw44-rg-knight"
   },
   "legionnaire": {
-   "doc": "docs/REMIX_ATTACK_PLAN.md 6 (RA1, E14): the first class imported in the new-class form (sheets A, W, C, D; groups sword, pole; move stab)",
+   "doc": "pass RA, first feedback round: the legionnaire's CHANT_B and OFFHAND from a two-figure fix render (sheet D fix chant_b-offhand: the shield held, the rod low or drawn back; no derived frame; the pole group's rows on the two keys stand as the sword's, so the group's default mid moves by 0.025; every other frame as at RA1)",
    "entry": "3836dc82369ec6f3aeb5026af45453e66a7373c8",
    "frames": {
     "atk_follow": "caff7181.711da1fc.c16a6c0f",
@@ -2728,7 +2728,7 @@
     "cast_gather": "c17c5c9f.711da1fc.887e8d0a",
     "cast_release": "fdf64611.711da1fc.ac4740bf",
     "cast_rise": "fdf64611.711da1fc.ac4740bf",
-    "chant_b": "7962dac0.711da1fc.f69095f4",
+    "chant_b": "9b5f6fe1.711da1fc.5b25f0a3",
     "defend": "ae95d98c.711da1fc.81e0fcbb",
     "down": "cf4f92d3.711da1fc.70fdebd0",
     "evade": "ce429c08.711da1fc.f669cbf0",
@@ -2745,7 +2745,7 @@
     "mv_stab_k1": "7a2912e5.711da1fc.3f8b0a76",
     "mv_stab_k2": "07f9dac0.711da1fc.87258a94",
     "mv_stab_k3": "caff7181.711da1fc.c16a6c0f",
-    "offhand": "aeba8a2a.711da1fc.7dc5a1bc",
+    "offhand": "40bdfce3.711da1fc.bb2d83b6",
     "ready": "99c19b20.711da1fc.6ad57777",
     "ready_gauge": "ce60c980.711da1fc.b74ce9db",
     "victory": "ed35fa84.711da1fc.113a71b0",
@@ -2755,8 +2755,8 @@
     "walk_c": "4e4a7876.711da1fc.136fae2b",
     "walk_d": "794298fc.711da1fc.823c88a8"
    },
-   "hold": "c06974c4cc332ccf4dc3e88bc21e4715ef5ecfc7",
-   "id": "ra1-legionnaire"
+   "hold": "090ce24f40c503bbc5b23437bab70a2aba9df22e",
+   "id": "ra-f-legionnaire-shield"
   },
   "master": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",

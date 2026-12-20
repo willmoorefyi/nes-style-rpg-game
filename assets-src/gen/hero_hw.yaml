@@ -1170,6 +1170,25 @@ centurion:
       sha256: 18fef57b0691b4b6b9b9fbd817f24934381c6dff32fb683d8035f7a38fc65e94
     copies: [pole]
     file: user_art/centurion/hw/hw-centurion-d.png
+    fixes:
+    - bare: {file: user_art/centurion/hw/hw-centurion-d-fix_chant_b-offhand-bare.png, sha256: 369c1bec3f25170ecdbd29479c8aa912fee6c0cdacb55d3c44620c88a41aeae2}
+      file: user_art/centurion/hw/hw-centurion-d-fix_chant_b-offhand.png
+      key_copies:
+        CHANT_B: [pole]
+        OFFHAND: [pole]
+      keys: [CHANT_B, OFFHAND]
+      layout:
+        boxes:
+          CHANT_B: [262, 262, 762, 762]
+          OFFHAND: [774, 262, 1274, 762]
+        canvas: [1536, 1024]
+        grips: {CHANT_B: front, OFFHAND: front}
+        keys: [CHANT_B, OFFHAND]
+        model_heights: {CHANT_B: 71, OFFHAND: 63}
+        scale: 4.0
+      rods:
+        pole: {file: user_art/centurion/hw/hw-centurion-d-fix_chant_b-offhand-rod_pole.png, sha256: 09fcb79f7fdb6d1f8d3a1ed435203cb13d590dadb68ea082f36d76f26f548862}
+      sha256: 1b2fae9387da7b90704d6956690adcc93529dd410ea29e740064178e3f03b915
     job: d
     layout:
       boxes:
@@ -1214,6 +1233,8 @@ centurion:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   sheets: [A, C, D, W]
+  types:
+    pole: {chant_b: sword, offhand: sword}
 hunter:
   base: bow
   fallback_group: knife
@@ -2012,6 +2033,25 @@ legionnaire:
       sha256: 2048a90f09503e2fc07e423b6c502c3a84f9bfa1e643c0b3acc31bdf6dc42e91
     copies: [pole]
     file: user_art/legionnaire/hw/hw-legionnaire-d.png
+    fixes:
+    - bare: {file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand-bare.png, sha256: 28a7304a58d103d7a35345f23dd91ebb912bf97c5868e807413d45ebe4881235}
+      file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand.png
+      key_copies:
+        CHANT_B: [pole]
+        OFFHAND: [pole]
+      keys: [CHANT_B, OFFHAND]
+      layout:
+        boxes:
+          CHANT_B: [262, 262, 762, 762]
+          OFFHAND: [774, 262, 1274, 762]
+        canvas: [1536, 1024]
+        grips: {CHANT_B: front, OFFHAND: front}
+        keys: [CHANT_B, OFFHAND]
+        model_heights: {CHANT_B: 70, OFFHAND: 62}
+        scale: 4.0
+      rods:
+        pole: {file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand-rod_pole.png, sha256: 5e1071f64096faab1f91416291a33d7c1e45dbb7e8e50820fecf5a6f86e095c1}
+      sha256: e052432fd46174db2005758401a9b7224edf312cb0ff6963be3e1d06db52cb6d
     job: d
     layout:
       boxes:
@@ -2056,6 +2096,8 @@ legionnaire:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   sheets: [A, C, D, W]
+  types:
+    pole: {chant_b: sword}
 master:
   clean:
     kneel: {erase: [[-2, -14, 2, -9]]}
