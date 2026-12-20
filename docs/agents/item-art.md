@@ -56,3 +56,9 @@ python3 -I assets-src/gen/item_portrait.py review     # $TF_WIP_DIR/review/item-
 - Built: 114 frames on three pages; `pending` is empty.
 - Layout re-measured with the committed pictures and the 190 px picture area: the shop panel's worst cases with four comparison rows use 492 px (white_robe) and 460 px (ribbon, procape) of DETAIL_RECT's 536 px content.
 - After the sign-off (2026-12-19): the pixel page, the battle-shape fallback (`weapon_portrait.py`, the grip-dot fill, the hard cut), the whole-number scale rule and the index fields `mode`, `src` and `artPx` were removed; the pages did not change by a byte.
+
+## Remix gear pictures (pass RG, 2026-12-20)
+
+- The 133 Remix gear records (80 weapons, 53 armour pieces; plan: `docs/REMIX_GEAR_PLAN.md`) live in `assets/data/remix/items.yaml`. No game code loads that file yet; `item_portrait.py` (`item_rows()`) and the tools repo's `items/icommon.py` read it beside `items.yaml`, so the pictures exist before the items do.
+- Sheets `rw1`..`rw19` (weapons, at most six a sheet; three or fewer for long or chained pieces, since six-row sheets of those merged) and `ri1`..`ri6` (armour, nine a sheet), rendered with Gemini from the same packs (guide, prompt, a classic sheet as the style reference). Names were painted out and the boxes fitted to the drawings before recording, as in pass IA.
+- Built: 247 frames on seven pages; `pending` is empty. `tests/data/itemPortraits.test.ts` pins 114 classic + 133 Remix; the card measures in `tests/ui/ItemDetailCard.test.ts` stay on the 114 classic items until the Remix items are in the registry (several Remix pictures, the scythes and chain weapons, will show below 1x in the shop area).

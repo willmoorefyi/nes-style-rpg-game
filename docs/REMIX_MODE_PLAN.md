@@ -786,6 +786,8 @@ Exceptions to the sanity rule are intended. The cleric is a hybrid (HP +47 %, ST
 
 ### 8.2 Weapon families
 
+**Superseded 2026-12-20 by `docs/REMIX_GEAR_PLAN.md`** (23 families, primary and secondary families per line, the weapon list). The text and table below are kept for the record.
+
 Pass HW (docs/HERO_WEAPON_PLAN.md 2.3, 2026-12-10) put a fine-grained gameplay `family` on every weapon in `items.yaml` itself (sword, katana, great_sword, rapier, knife, axe, hammer, staff, nunchaku, claw; Remix adds spear, bow, gun, instrument, tome, tool), which also drives the battle look and attack motion. The Remix equipment groups below are unions of those families (sword = {sword, katana, great_sword, rapier}; axe and hammer = {axe, hammer}; book and rod = {tome, staff}), and `remix/families.yaml` tags armour only. Originally: each existing weapon and armour item gets a `family` tag in `remix/families.yaml`. `items.yaml` has no bows, guns, instruments or spears, so those families begin empty and the classes fall back to the `copyOf` equipment list in Remix until RX5 adds a short item list. Pass CG-2 added 16 FF1 gear items. They fill existing families: the Katana (usable by the `ninja` class, so only the samurai line reaches it through `copyOf`) joins the sword family and is added to the ronin line by the family tag, the Light Axe (warrior, knight and ninja) joins the axe family and the barbarian line, and the Heal Staff and Mage Staff give the cleric and warlock lines their rods. The two books for the scholar line are still needed. No missing family is filled, so the new-item count stays 22.
 
 | Family | Classes | New items needed |

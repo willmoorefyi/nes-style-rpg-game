@@ -70,6 +70,106 @@ sheets:
     file: user_art/items/pi9.png
     sha256: 46c876d3d67f7853747d2d16fedbdf9a4d131238400465c6025a8ec3abd7caeb
     boxes: {levistone: [36, 64, 476, 325], ordeal_seal: [548, 64, 988, 325], cube: [1060, 64, 1500, 325], fairy_bottle: [36, 405, 476, 666], oxyale: [548, 405, 988, 666], slab: [1060, 405, 1500, 666], chime: [36, 746, 476, 1007], adamant: [548, 746, 988, 1007]}
+  rw1:
+    file: user_art/items/rw1.png
+    sha256: 86377ed2f2880aae22e66e91a90fef15d496861fec4c291917cbe84a1282e93d
+    boxes: {javelin: [59, 95, 780, 145], pilum: [59, 281, 779, 339], mythril_spear: [59, 444, 780, 556], trident: [59, 629, 780, 752], gungnir: [58, 819, 781, 943]}
+  rw2:
+    file: user_art/items/rw2.png
+    sha256: 16d6861965800875902d8b57ab313baa66faae4b8a164f5794815163297f9b0e
+    boxes: {pike: [59, 89, 781, 147], halberd: [59, 245, 779, 378], naginata: [59, 452, 781, 533], dragon_lance: [58, 623, 782, 753], holy_lance: [58, 816, 780, 944]}
+  rw3:
+    file: user_art/items/rw3.png
+    sha256: 0813c42501b7d13b0ff1585dfbfc8b8336fe5d8b0bb1ad5d2e0fe2d31c8c531c
+    boxes: {short_bow: [104, 53, 549, 177], long_bow: [59, 238, 645, 369], mythril_bow: [59, 424, 645, 564], killer_bow: [60, 609, 645, 754], artemis_bow: [59, 799, 646, 948]}
+  rw4:
+    file: user_art/items/rw4.png
+    sha256: 009ae4a431ba611ee9b301c8960c26de830f8c5fec0d0289a1b2a958bb7eac70
+    boxes: {light_crossbow: [59, 38, 529, 190], arbalest: [59, 228, 605, 384], mythril_crossbow: [59, 417, 605, 571], witchbane: [60, 606, 605, 762], gastraphetes: [60, 798, 604, 953]}
+  rw5:
+    file: user_art/items/rw5.png
+    sha256: 65dd8602fb161f22f47b0e9b9ab9307bd81f7c86f03c749fbc2e6d2ee49ff092
+    boxes: {matchlock: [57, 50, 614, 198], arquebus: [57, 239, 683, 400], mythril_musket: [57, 425, 768, 588], blunderbuss: [57, 609, 587, 778], long_rifle: [58, 813, 782, 976]}
+  rw6:
+    file: user_art/items/rw6.png
+    sha256: 49a00a49168a3dad2905f68eca4461900f587b67c056cf824d0b2eb2003fd201
+    boxes: {leather_whip: [58, 38, 763, 189], chain_whip: [58, 229, 759, 381], thorn_whip: [46, 409, 759, 583], fire_lash: [58, 609, 759, 760], dragon_whisker: [58, 799, 759, 949]}
+  rw7:
+    file: user_art/items/rw7.png
+    sha256: 60e58892ba2e387e68cc212cbef72b017f2d7dce84348d7288dfaee5fe21e1da
+    boxes: {cudgel: [59, 40, 740, 198], iron_mace: [59, 220, 740, 404], mythril_mace: [58, 417, 740, 582], blessed_mace: [59, 601, 740, 790], seraphs_mace: [60, 802, 740, 991]}
+  rw8:
+    file: user_art/items/rw8.png
+    sha256: f7c2522fa2813ae9a7ad68d72a7c4eda2236546905704b037cd9aef1bc213721
+    boxes: {throwing_ring: [57, 38, 209, 190], steel_chakram: [57, 228, 209, 380], mythril_chakram: [57, 417, 209, 570], moonring: [63, 607, 209, 759], rising_sun: [49, 790, 217, 959]}
+  rw9:
+    file: user_art/items/rw9.png
+    sha256: cb4652f3bc30b529a96d58b894df4a06a01e3af64c36ac8d938bd28b80613126
+    boxes: {threshing_flail: [60, 49, 707, 180], morning_star: [59, 228, 707, 382], mythril_flail: [59, 416, 707, 571], scorpion_tail: [63, 612, 704, 759], skullbreaker: [59, 799, 708, 993]}
+  rw10:
+    file: user_art/items/rw10.png
+    sha256: 241d4cc82765439194410ea0764d175d2619ff8c32a1920adbb7f2e8283b7a00
+    boxes: {claymore: [61, 27, 780, 178], zweihander: [61, 186, 780, 342], flamberge: [61, 351, 780, 500], ragnarok: [60, 509, 778, 660], ogrekiller: [63, 661, 557, 825], titans_maul: [60, 837, 557, 996]}
+  rw11:
+    file: user_art/items/rw11.png
+    sha256: 975e0d7637b5b47a0f8fbc4ec79d06b991069088516561e175f0ca874d72b0b5
+    boxes: {kodachi: [59, 59, 784, 153], uchigatana: [59, 219, 784, 315], ashura: [59, 367, 784, 475], epee: [59, 519, 784, 645], mythril_rapier: [59, 670, 784, 814], estoc: [59, 829, 784, 988]}
+  rw12:
+    file: user_art/items/rw12.png
+    sha256: cf32fd0779ced61929d659c1e7b61ee2bd0903b4d7d574a79ac7f5362beb20b5
+    boxes: {joyeuse: [61, 29, 784, 206], main_gauche: [61, 205, 784, 410], orichalcum: [61, 414, 784, 577]}
+  rw13:
+    file: user_art/items/rw13.png
+    sha256: 9d0948fd9f93ba19759196a8c2a5fc3fb0144f6c9e481f008307c189b4e217ac
+    boxes: {rowan_staff: [58, 55, 779, 178], judgement_staff: [57, 211, 779, 397], iron_knuckles: [57, 431, 375, 565], sabretooth_claw: [60, 612, 372, 755], kaiser_knuckles: [58, 801, 375, 939]}
+  rw14:
+    file: user_art/items/rw14.png
+    sha256: c6c2a0d489a42aa62a422d7c7c1ce43c9e76abc5ef4d91b4ad9b309d0a81bcbb
+    boxes: {kusarigama: [60, 41, 637, 336], shadow_chain: [60, 366, 637, 671], orochi: [60, 691, 637, 982]}
+  rw15:
+    file: user_art/items/rw15.png
+    sha256: f663802bc0a8ef403e2eaf52f1460af7e542a0b17d87844cdd466d809dd90913
+    boxes: {flintlock: [60, 60, 587, 319], duelling_pistol: [60, 390, 771, 651], gravity_pistol: [60, 676, 538, 976]}
+  rw16:
+    file: user_art/items/rw16.png
+    sha256: 79dc4ea2faeb2e723f138a2b58ec1f5820788d2c5f8862a88e82c61b1d7c5c02
+    boxes: {harvest_sickle: [60, 37, 728, 288], reapers_scythe: [60, 333, 1476, 637], soul_scythe: [60, 682, 1472, 985]}
+  rw17:
+    file: user_art/items/rw17.png
+    sha256: c8b8061e5a7e9d96fa1e27569d81f34e00c4fcd5aa84dac7a28f45ea7cdfe61b
+    boxes: {assassins_dagger: [64, 49, 771, 189], war_hammer: [64, 229, 673, 379]}
+  rw18:
+    file: user_art/items/rw18.png
+    sha256: 8123ebdc0ed56bbccdffd5116694316412218f895efc3633089e7f7eb666bd40
+    boxes: {crystal_orb: [71, 48, 289, 331], chrono_orb: [48, 375, 316, 648], palantir: [74, 693, 292, 976]}
+  ri1:
+    file: user_art/items/ri1.png
+    sha256: 6555153532023d0e50366ce0f3cd9ad85e5c7cf9a1b3498fe7f4f7b587ebfb5f
+    boxes: {motley: [158, 111, 354, 293], silk_raiment: [681, 114, 855, 292], troubadours_doublet: [1176, 103, 1384, 284], mirage_veil: [165, 453, 348, 630], prism_raiment: [679, 448, 857, 631], wolf_pelt: [1188, 446, 1364, 632], bear_hide: [156, 784, 356, 972], gigas_hide: [665, 784, 871, 971], dragonhide: [1189, 793, 1370, 963]}
+  ri2:
+    file: user_art/items/ri2.png
+    sha256: 51d22cc6071fe6c6ab8e71dff38077c9fe4ea73b3acfa7666d6f9d7df22f905e
+    boxes: {oilskin_coat: [173, 101, 340, 292], duster: [687, 99, 849, 295], buff_coat: [1195, 102, 1365, 289], mythril_greatcoat: [170, 438, 342, 635], admirals_coat: [680, 438, 855, 635], training_gi: [1192, 454, 1368, 619], shinobi_garb: [173, 798, 338, 959], masters_gi: [702, 795, 834, 961], tempest_hakama: [1203, 786, 1357, 972]}
+  ri3:
+    file: user_art/items/ri3.png
+    sha256: 68436487d779ec03c1c9c1ff1e9789a1252c50041dd9e6e2fb0d697f185ae579
+    boxes: {mandolin: [159, 96, 354, 295], silver_harp: [690, 93, 843, 297], sirens_lyre: [1200, 101, 1361, 288], primer: [176, 450, 337, 624], grimoire: [675, 446, 863, 628], lufenian_codex: [1187, 446, 1374, 628], tool_roll: [151, 799, 362, 961], mythril_tools: [666, 781, 870, 976], masters_kit: [1180, 775, 1380, 980]}
+  ri4:
+    file: user_art/items/ri4.png
+    sha256: cee98497cbbba3d4305e10df60b4b576b2bf0c2b2d59ac187c1ae62ba1c7fb69
+    boxes: {barbed_arrows: [170, 99, 344, 287], flame_arrows: [682, 100, 854, 287], silver_bolts: [1200, 107, 1361, 278], witchfire_bolts: [176, 446, 337, 619], fine_powder: [681, 454, 854, 615], mythril_shot: [1205, 460, 1359, 615], paper_fan: [148, 805, 364, 945], silk_fan: [660, 801, 876, 962], war_fan: [1172, 801, 1388, 963]}
+  ri5:
+    file: user_art/items/ri5.png
+    sha256: 29d0c06e67fce5c309aa2a0b296549cc0dad792c92eb7adebf69e33e0ca99e20
+    boxes: {travellers_cloak: [165, 85, 347, 307], elven_cloak: [671, 92, 865, 304], pointed_hat: [1161, 108, 1398, 284], tricorne: [146, 465, 366, 604], sages_hat: [649, 441, 887, 629], leather_cowl: [1172, 429, 1388, 641], plague_mask: [144, 770, 369, 982], shinobi_mask: [675, 770, 861, 982]}
+  ri6:
+    file: user_art/items/ri6.png
+    sha256: 76d4b0eb26bfac8811bb55997a276a19f5201ad84ec7427f417e17e47a02b6dd
+    boxes: {headband: [172, 119, 341, 280], silver_tiara: [676, 129, 860, 251], diadem: [1187, 118, 1373, 259], leather_bracers: [161, 457, 351, 623], archers_bracers: [667, 454, 868, 626], mythril_bracers: [1186, 454, 1374, 624], ember_ring: [182, 800, 331, 952], rime_ring: [694, 800, 843, 953], storm_ring: [1206, 800, 1355, 953]}
+  rw19:
+    file: user_art/items/rw19.png
+    sha256: 27a0af08128405c3f2b52efb4863fd220389b27612f5ddc6d5ef1f5a752099f7
+    boxes: {bronze_sword: [58, 58, 783, 171]}
 items:
   small_knife: {sheet: pw1, brief: "short plain steel blade with a single edge, simple brown wooden grip, no guard; the smallest and plainest blade"}
   large_dagger: {sheet: pw1, brief: "long double-edged steel dagger, short brass cross-guard, dark leather grip; twice the knife's blade length"}
@@ -185,4 +285,137 @@ items:
   slab: {sheet: pi9, brief: "grey stone slab carved with rows of strange angular script"}
   chime: {sheet: pi9, brief: "small bronze hand bell with a slender handle"}
   adamant: {sheet: pi9, brief: "lump of dark blue-black ore with hard metallic glints"}
+  javelin: {sheet: rw1, brief: "light throwing spear, slim ash shaft, small leaf-shaped iron head, leather grip wrap"}
+  pilum: {sheet: rw1, brief: "Roman legionary's pilum: wooden shaft, a long thin iron shank with a small pyramid point, a weighted wooden block where shank meets shaft"}
+  mythril_spear: {sheet: rw1, brief: "short spear with a pale blue-silver mythril blade, silver-banded dark shaft, small crossguard lugs"}
+  trident: {sheet: rw1, brief: "three-pronged sea trident of blue-green bronze with barbed tines, coral and shell inlay on the shaft"}
+  gungnir: {sheet: rw1, brief: "legendary golden spear with a broad rune-etched blade, twin wing-shaped lugs, a white and gold shaft"}
+  pike: {sheet: rw2, brief: "very long plain infantry pike, slim wooden shaft with a small narrow steel point and iron cheek straps"}
+  halberd: {sheet: rw2, brief: "halberd: axe blade, top spike and back hook on a long wooden shaft with steel langets"}
+  naginata: {sheet: rw2, brief: "naginata: long curved single-edged blade on a red lacquered shaft with a small round guard and gold fittings"}
+  dragon_lance: {sheet: rw2, brief: "long lance with a head shaped like a dragon's fang, green scaled shaft, small bat-wing guard"}
+  holy_lance: {sheet: rw2, brief: "long white and gold lance with a slender shining blade, a cross-shaped guard and a small blue pennant"}
+  short_bow: {sheet: rw3, brief: "small plain wooden hunting bow, strung, with a leather grip"}
+  long_bow: {sheet: rw3, brief: "tall elegant yew longbow, strung, with horn tips and a green cord grip"}
+  mythril_bow: {sheet: rw3, brief: "recurve bow with pale blue-silver mythril limbs, strung, dark wooden grip"}
+  killer_bow: {sheet: rw3, brief: "black recurve bow with jagged blade-like limb edges and a red grip, strung"}
+  artemis_bow: {sheet: rw3, brief: "ornate silver and white bow shaped like a crescent moon, gold filigree, a pale blue gem at the grip, strung"}
+  light_crossbow: {sheet: rw4, brief: "small wooden crossbow with a simple steel prod, stirrup and trigger lever"}
+  arbalest: {sheet: rw4, brief: "heavy steel-prod arbalest with a windlass crank at the stock"}
+  mythril_crossbow: {sheet: rw4, brief: "crossbow with a pale blue-silver mythril prod and silver fittings on a dark stock"}
+  witchbane: {sheet: rw4, brief: "dark ironwood crossbow with silver inlay, a prod of blackened steel, a small silver charm hanging from the stock, a silver bolt loaded"}
+  gastraphetes: {sheet: rw4, brief: "large ancient Greek belly-bow: bronze-plated composite prod, long slider stock with a curved crescent brace at the back end"}
+  matchlock: {sheet: rw5, brief: "crude matchlock gun: plain wooden stock, short iron barrel, a smouldering cord in the serpentine"}
+  arquebus: {sheet: rw5, brief: "arquebus with a curved wooden stock, longer iron barrel and brass matchlock plate"}
+  mythril_musket: {sheet: rw5, brief: "musket with a pale blue-silver mythril barrel and lock, walnut stock, silver bands"}
+  blunderbuss: {sheet: rw5, brief: "short blunderbuss with a wide flared brass bell muzzle and a stout wooden stock"}
+  long_rifle: {sheet: rw5, brief: "very long slender flintlock rifle, maple stock with brass patch box and engraved lock"}
+  leather_whip: {sheet: rw6, brief: "brown braided leather bullwhip, loosely coiled, with a wooden handle"}
+  chain_whip: {sheet: rw6, brief: "whip of steel chain links, loosely coiled, with an iron handle and a small weight at the tip"}
+  thorn_whip: {sheet: rw6, brief: "green vine whip covered in dark thorns, loosely coiled, with a wrapped handle"}
+  fire_lash: {sheet: rw6, brief: "whip of glowing orange-red cord like molten metal, loosely coiled, black handle with a brass cap"}
+  dragon_whisker: {sheet: rw6, brief: "long pale golden whip made from a dragon's whisker, loosely coiled, handle of dark red scales"}
+  cudgel: {sheet: rw7, brief: "knobbly wooden club with a thick head and a leather-wrapped grip"}
+  iron_mace: {sheet: rw7, brief: "iron mace with a round flanged head on a wooden haft"}
+  mythril_mace: {sheet: rw7, brief: "mace with a pale blue-silver mythril flanged head, silver-banded haft"}
+  blessed_mace: {sheet: rw7, brief: "white and gold mace whose head is a ring of small sun rays, with a cross finial and a blue grip"}
+  seraphs_mace: {sheet: rw7, brief: "golden mace with a head formed of six folded feathered wings round a white gem"}
+  throwing_ring: {sheet: rw8, brief: "plain flat iron throwing ring with a sharpened outer edge"}
+  steel_chakram: {sheet: rw8, brief: "steel chakram: a flat ring with a bright sharpened outer edge and a cord-wrapped grip section"}
+  mythril_chakram: {sheet: rw8, brief: "pale blue-silver mythril chakram engraved with fine wave lines"}
+  moonring: {sheet: rw8, brief: "crescent-moon shaped throwing blade of silver and dark blue with a small star cut-out"}
+  rising_sun: {sheet: rw8, brief: "golden chakram with eight flame-shaped blades round the rim like a sun, red enamel centre band"}
+  threshing_flail: {sheet: rw9, brief: "farm threshing flail: a long wooden handle joined by a short rope to a shorter wooden striking bar"}
+  morning_star: {sheet: rw9, brief: "flail with a wooden handle, a short chain and a spiked iron ball"}
+  mythril_flail: {sheet: rw9, brief: "flail with a silver-banded handle, a fine chain and a pale blue-silver studded mythril ball"}
+  scorpion_tail: {sheet: rw9, brief: "flail whose segmented chain looks like a scorpion's tail of dark chitin plates ending in a curved green-tipped stinger"}
+  skullbreaker: {sheet: rw9, brief: "heavy black iron flail with two chains, each ending in a spiked ball shaped like a skull"}
+  claymore: {sheet: rw10, brief: "two-handed Scottish claymore: long broad steel blade, down-sloping crossguard with quatrefoil ends, leather grip"}
+  zweihander: {sheet: rw10, brief: "huge two-handed sword with a wavy-edged ricasso, parrying hooks above a wide crossguard and a very long grip"}
+  flamberge: {sheet: rw10, brief: "two-handed sword with a wavy flame-shaped blade tinted orange-red, bronze swept guard"}
+  ragnarok: {sheet: rw10, brief: "legendary great sword with a wide dark blue blade edged in gold, runes down the fuller, winged gold crossguard with a red gem"}
+  ogrekiller: {sheet: rw10, brief: "massive double-bitted battle axe with dark notched steel blades, a tusk spike on top, a thick haft bound in hide"}
+  titans_maul: {sheet: rw10, brief: "huge stone-headed war maul banded with bronze, cracks glowing faintly amber, on a thick long haft"}
+  kodachi: {sheet: rw11, brief: "short Japanese sword with a slightly curved blade, small round guard and plain black cord-wrapped hilt"}
+  uchigatana: {sheet: rw11, brief: "Japanese sword with a curved blade showing a wavy temper line, round iron guard, dark blue wrapped hilt"}
+  ashura: {sheet: rw11, brief: "katana with a dark red-tinged blade, a gold guard shaped like flames and a red and black wrapped hilt"}
+  epee: {sheet: rw11, brief: "duelling epee: thin stiff triangular blade and a large plain steel bell guard"}
+  mythril_rapier: {sheet: rw11, brief: "rapier with a slim pale blue-silver mythril blade and a silver swept hilt of looping bars"}
+  estoc: {sheet: rw11, brief: "long edgeless thrusting sword with a stiff needle-like blade of square section, simple cross hilt with two finger rings"}
+  joyeuse: {sheet: rw12, brief: "royal rapier with a bright slender blade, golden cup hilt set with small blue gems, gold pommel"}
+  main_gauche: {sheet: rw12, brief: "parrying dagger with a broad triangular knuckle-guard sail and long straight quillons"}
+  orichalcum: {sheet: rw12, brief: "dagger with a broad leaf-shaped blade of red-gold orichalcum metal, ornate gold hilt"}
+  bronze_sword: {sheet: rw19, brief: "plain bronze sword for slashing: a broad straight double-edged warm golden-brown bronze blade about as long as a forearm and a half, a simple straight bronze crossguard, a brown leather-wrapped grip and a small round pommel, no ornament"}
+  assassins_dagger: {sheet: rw17, brief: "slim black stiletto dagger with a blood-red fuller line and a small skull pommel"}
+  war_hammer: {sheet: rw17, brief: "steel war hammer with a square face and a back spike on a long iron-strapped wooden haft"}
+  rowan_staff: {sheet: rw13, brief: "tall rowan-wood staff with a gently twisted top holding a cluster of red berries carved in wood, bronze foot cap"}
+  judgement_staff: {sheet: rw13, brief: "tall white and gold staff topped with a pair of balance scales framing a glowing red gem"}
+  iron_knuckles: {sheet: rw13, brief: "iron knuckle-duster: four finger rings joined in a bar with blunt studs"}
+  sabretooth_claw: {sheet: rw13, brief: "fist weapon: a leather hand strap carrying two long curved ivory sabretooth fangs"}
+  kaiser_knuckles: {sheet: rw13, brief: "ornate golden gauntlet-knuckle with an eagle crest and three short blades over the fingers"}
+  kusarigama: {sheet: rw14, brief: "kusarigama: a short sickle with a wooden handle, a long chain from its base ending in an iron weight, the chain looped loosely"}
+  shadow_chain: {sheet: rw14, brief: "kusarigama with a black sickle blade, a dark smoky-purple chain looped loosely and a spiked weight"}
+  orochi: {sheet: rw14, brief: "kusarigama whose sickle blade is a green serpent's fang, the chain made of snake-scale links ending in a snake-head weight"}
+  harvest_sickle: {sheet: rw16, brief: "short-hafted golden harvest sickle with a broad crescent blade and a grip wound with green vines"}
+  reapers_scythe: {sheet: rw16, brief: "long black scythe with a wide curved steel blade, a crooked haft and tattered grey cloth tied below the blade"}
+  soul_scythe: {sheet: rw16, brief: "long scythe with a translucent pale cyan-violet blade, a bone haft and a small skull at the joint"}
+  flintlock: {sheet: rw15, brief: "flintlock pistol with a walnut grip, steel barrel and brass trigger guard"}
+  duelling_pistol: {sheet: rw15, brief: "long-barrelled duelling pistol, dark polished wood with fine silver inlay and an octagonal barrel"}
+  gravity_pistol: {sheet: rw15, brief: "strange pistol of dark metal with a ring of small violet crystals floating round a short thick barrel"}
+  crystal_orb: {sheet: rw18, brief: "clear crystal ball held in a small bronze claw stand"}
+  chrono_orb: {sheet: rw18, brief: "glass orb with brass clock gears and an hourglass inside, in a brass ring mount"}
+  palantir: {sheet: rw18, brief: "dark smoky seeing-stone orb with a fiery eye-like glow deep inside, resting on a black carved base"}
+  motley: {sheet: ri1, brief: "jester's patchwork tunic of red, yellow and blue diamonds with small bells on the hem"}
+  silk_raiment: {sheet: ri1, brief: "light flowing silk dancing tunic in pale violet with a wide sash"}
+  troubadours_doublet: {sheet: ri1, brief: "fitted wine-red velvet doublet with puffed slashed sleeves and gold buttons"}
+  mirage_veil: {sheet: ri1, brief: "shimmering desert dancer's outfit of layered translucent turquoise veils with gold coin trim"}
+  prism_raiment: {sheet: ri1, brief: "white performer's robe-dress whose folds shine in soft rainbow bands, crystal clasp at the collar"}
+  wolf_pelt: {sheet: ri1, brief: "grey wolf-fur vest with the wolf's head as a shoulder piece, tied with leather cord"}
+  bear_hide: {sheet: ri1, brief: "heavy brown bear-fur coat with claws on the shoulders and a thick belt"}
+  gigas_hide: {sheet: ri1, brief: "thick blue-grey giant's hide jerkin with white fur trim and bone toggles"}
+  dragonhide: {sheet: ri1, brief: "vest of dark red dragon scales with a ridge of small spines along the shoulders"}
+  oilskin_coat: {sheet: ri2, brief: "plain knee-length dark yellow-brown oilskin coat with a turned-up collar"}
+  duster: {sheet: ri2, brief: "long tan leather duster coat with a shoulder cape and brass buttons"}
+  buff_coat: {sheet: ri2, brief: "thick pale buff leather soldier's coat with a wide sash and laced front"}
+  mythril_greatcoat: {sheet: ri2, brief: "long dark blue greatcoat with faintly shining silver-blue thread patterns and silver buttons"}
+  admirals_coat: {sheet: ri2, brief: "grand navy-blue admiral's coat with gold braid, epaulettes and red lining"}
+  training_gi: {sheet: ri2, brief: "plain white martial arts gi jacket with a white belt"}
+  shinobi_garb: {sheet: ri2, brief: "dark blue-black ninja jacket with wrapped sleeves and a mesh undershirt showing at the collar"}
+  masters_gi: {sheet: ri2, brief: "sleeveless orange and black master's gi with a black belt and a dragon emblem on the chest"}
+  tempest_hakama: {sheet: ri2, brief: "white jacket and wide pleated storm-blue hakama trousers with silver cloud patterns"}
+  mandolin: {sheet: ri3, brief: "small wooden mandolin with a teardrop body, a short neck, eight strings and a round sound hole"}
+  silver_harp: {sheet: ri3, brief: "small silver lap harp with fine strings and a swan-neck curve"}
+  sirens_lyre: {sheet: ri3, brief: "lyre made from a large spiral seashell and coral arms with pearl tuning pegs"}
+  primer: {sheet: ri3, brief: "thin brown leather school book with a ribbon marker and a simple star on the cover"}
+  grimoire: {sheet: ri3, brief: "thick dark purple spellbook with iron corners, a clasp and a silver sigil"}
+  lufenian_codex: {sheet: ri3, brief: "ancient sky-blue metal-bound codex with glowing white script and a round crystal set in the cover"}
+  tool_roll: {sheet: ri3, brief: "unrolled leather tool roll holding a small hammer, pliers, files and a screwdriver"}
+  mythril_tools: {sheet: ri3, brief: "open wooden tool case holding fine pale blue-silver mythril tools and tiny gears"}
+  masters_kit: {sheet: ri3, brief: "ornate brass-bound master craftsman's chest, open, with lenses, calipers, vials and gleaming tools"}
+  barbed_arrows: {sheet: ri4, brief: "leather quiver full of arrows with dark barbed heads and grey fletching"}
+  flame_arrows: {sheet: ri4, brief: "red quiver full of arrows with orange-glowing heads and red fletching"}
+  silver_bolts: {sheet: ri4, brief: "small wooden bolt case holding short crossbow bolts with bright silver heads"}
+  witchfire_bolts: {sheet: ri4, brief: "black bolt case holding short crossbow bolts with violet-glowing heads and a silver charm"}
+  fine_powder: {sheet: ri4, brief: "polished cow-horn powder horn with a brass cap and a leather carrying cord"}
+  mythril_shot: {sheet: ri4, brief: "small leather shot pouch, open, spilling pale blue-silver musket balls"}
+  paper_fan: {sheet: ri4, brief: "open folding paper fan, white with a red sun circle and bamboo ribs"}
+  silk_fan: {sheet: ri4, brief: "open folding fan of painted pink silk with cherry blossoms and a tassel"}
+  war_fan: {sheet: ri4, brief: "open folding war fan with black iron ribs and a gold leaf painted with a red disc"}
+  travellers_cloak: {sheet: ri5, brief: "plain brown hooded travelling cloak with a wooden toggle clasp"}
+  elven_cloak: {sheet: ri5, brief: "grey-green elven cloak with a leaf-shaped silver brooch"}
+  pointed_hat: {sheet: ri5, brief: "tall floppy wide-brimmed pointed wizard hat in faded blue"}
+  tricorne: {sheet: ri5, brief: "black tricorne hat with gold trim and a small white feather"}
+  sages_hat: {sheet: ri5, brief: "tall deep purple scholar's hat embroidered with gold stars and a crescent moon"}
+  leather_cowl: {sheet: ri5, brief: "brown leather hood with a short shoulder cape"}
+  plague_mask: {sheet: ri5, brief: "plague doctor's leather mask with a long beak, round glass eye lenses and a wide black hat"}
+  shinobi_mask: {sheet: ri5, brief: "dark blue ninja hood and face mask with a steel forehead plate"}
+  headband: {sheet: ri6, brief: "red cloth headband with long trailing tied ends"}
+  silver_tiara: {sheet: ri6, brief: "delicate silver tiara with a single blue gem at the front"}
+  diadem: {sheet: ri6, brief: "golden diadem with three points, set with a large red gem and small pearls"}
+  leather_bracers: {sheet: ri6, brief: "pair of plain brown leather forearm bracers with laces"}
+  archers_bracers: {sheet: ri6, brief: "pair of green leather archer's arm guards with a three-finger shooting tab"}
+  mythril_bracers: {sheet: ri6, brief: "pair of pale blue-silver mythril forearm bracers with engraved edges"}
+  ember_ring: {sheet: ri6, brief: "gold ring set with a glowing orange-red gem"}
+  rime_ring: {sheet: ri6, brief: "silver ring set with a pale icy-blue gem rimmed with frost"}
+  storm_ring: {sheet: ri6, brief: "dark steel ring set with a yellow gem crossed by a tiny lightning bolt"}
 pending: []

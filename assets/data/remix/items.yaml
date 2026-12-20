@@ -1,0 +1,136 @@
+# Remix gear (docs/REMIX_GEAR_PLAN.md, pass RG): the 80 new weapons and 53 new armour pieces. Draft records: no game
+# code loads this file yet. `stage` (S1..S8) and the stats are starting values; `trait` is plain words until the Remix
+# engine gives it fields. The item-card pictures read `id`, `name`, `type` and `slot` / `line` from here.
+- {id: javelin, name: Javelin, type: weapon, family: spear, stage: 1, stats: {attack: 9}}
+- {id: pilum, name: Pilum, type: weapon, family: spear, stage: 3, stats: {attack: 15}}
+- {id: mythril_spear, name: Mythril Spear, type: weapon, family: spear, stage: 5, stats: {attack: 23}}
+- {id: trident, name: Trident, type: weapon, family: spear, stage: 7, stats: {attack: 27}, trait: Bonus against aquatic enemies}
+- {id: gungnir, name: Gungnir, type: weapon, family: spear, stage: 8, stats: {attack: 38}}
+- {id: pike, name: Pike, type: weapon, family: polearm, stage: 1, stats: {attack: 12}}
+- {id: halberd, name: Halberd, type: weapon, family: polearm, stage: 4, stats: {attack: 22}}
+- {id: naginata, name: Naginata, type: weapon, family: polearm, stage: 5, stats: {attack: 27}}
+- {id: dragon_lance, name: Dragon Lance, type: weapon, family: polearm, stage: 7, stats: {attack: 31}, trait: Bonus against dragons}
+- {id: holy_lance, name: Holy Lance, type: weapon, family: polearm, stage: 8, stats: {attack: 40}, trait: Bonus against the undead}
+- {id: short_bow, name: Short Bow, type: weapon, family: bow, stage: 1, stats: {attack: 8}}
+- {id: long_bow, name: Long Bow, type: weapon, family: bow, stage: 3, stats: {attack: 15}}
+- {id: mythril_bow, name: Mythril Bow, type: weapon, family: bow, stage: 5, stats: {attack: 22}}
+- {id: killer_bow, name: Killer Bow, type: weapon, family: bow, stage: 7, stats: {attack: 26}, trait: High crit}
+- {id: artemis_bow, name: Artemis Bow, type: weapon, family: bow, stage: 8, stats: {attack: 36}}
+- {id: light_crossbow, name: Light Crossbow, type: weapon, family: crossbow, stage: 1, stats: {attack: 10}}
+- {id: arbalest, name: Arbalest, type: weapon, family: crossbow, stage: 4, stats: {attack: 19}}
+- {id: mythril_crossbow, name: Mythril Crossbow, type: weapon, family: crossbow, stage: 5, stats: {attack: 25}}
+- {id: witchbane, name: Witchbane, type: weapon, family: crossbow, stage: 7, stats: {attack: 27}, trait: Bonus against magical enemies}
+- {id: gastraphetes, name: Gastraphetes, type: weapon, family: crossbow, stage: 8, stats: {attack: 37}}
+- {id: matchlock, name: Matchlock, type: weapon, family: musket, stage: 1, stats: {attack: 12}}
+- {id: arquebus, name: Arquebus, type: weapon, family: musket, stage: 3, stats: {attack: 19}}
+- {id: mythril_musket, name: Mythril Musket, type: weapon, family: musket, stage: 5, stats: {attack: 27}}
+- {id: blunderbuss, name: Blunderbuss, type: weapon, family: musket, stage: 7, stats: {attack: 30}, trait: 'Low hit, high crit'}
+- {id: long_rifle, name: Long Rifle, type: weapon, family: musket, stage: 8, stats: {attack: 42}}
+- {id: leather_whip, name: Leather Whip, type: weapon, family: whip, stage: 1, stats: {attack: 8}}
+- {id: chain_whip, name: Chain Whip, type: weapon, family: whip, stage: 3, stats: {attack: 15}}
+- {id: thorn_whip, name: Thorn Whip, type: weapon, family: whip, stage: 5, stats: {attack: 22}, trait: Poison touch}
+- {id: fire_lash, name: Fire Lash, type: weapon, family: whip, stage: 7, stats: {attack: 28}, trait: Fire}
+- {id: dragon_whisker, name: Dragon Whisker, type: weapon, family: whip, stage: 8, stats: {attack: 35}, trait: Bonus against dragons}
+- {id: cudgel, name: Cudgel, type: weapon, family: mace, stage: 1, stats: {attack: 8}}
+- {id: iron_mace, name: Iron Mace, type: weapon, family: mace, stage: 3, stats: {attack: 14}}
+- {id: mythril_mace, name: Mythril Mace, type: weapon, family: mace, stage: 5, stats: {attack: 21}}
+- {id: blessed_mace, name: Blessed Mace, type: weapon, family: mace, stage: 7, stats: {attack: 25}, trait: Bonus against the undead}
+- {id: seraphs_mace, name: Seraph's Mace, type: weapon, family: mace, stage: 8, stats: {attack: 34}, trait: Casts a white spell}
+- {id: throwing_ring, name: Throwing Ring, type: weapon, family: chakram, stage: 1, stats: {attack: 7}}
+- {id: steel_chakram, name: Steel Chakram, type: weapon, family: chakram, stage: 3, stats: {attack: 14}}
+- {id: mythril_chakram, name: Mythril Chakram, type: weapon, family: chakram, stage: 5, stats: {attack: 21}}
+- {id: moonring, name: Moonring, type: weapon, family: chakram, stage: 7, stats: {attack: 26}, trait: High crit}
+- {id: rising_sun, name: Rising Sun, type: weapon, family: chakram, stage: 8, stats: {attack: 35}, trait: Fire}
+- {id: threshing_flail, name: Threshing Flail, type: weapon, family: flail, stage: 2, stats: {attack: 14}}
+- {id: morning_star, name: Morning Star, type: weapon, family: flail, stage: 4, stats: {attack: 21}}
+- {id: mythril_flail, name: Mythril Flail, type: weapon, family: flail, stage: 5, stats: {attack: 26}}
+- {id: scorpion_tail, name: Scorpion Tail, type: weapon, family: flail, stage: 7, stats: {attack: 29}, trait: Poison touch}
+- {id: skullbreaker, name: Skullbreaker, type: weapon, family: flail, stage: 8, stats: {attack: 39}}
+- {id: bronze_sword, name: Bronze Sword, type: weapon, family: sword, stage: 1, stats: {attack: 7}}
+- {id: claymore, name: Claymore, type: weapon, family: great_sword, stage: 1, stats: {attack: 13}}
+- {id: zweihander, name: Zweihander, type: weapon, family: great_sword, stage: 4, stats: {attack: 24}}
+- {id: flamberge, name: Flamberge, type: weapon, family: great_sword, stage: 7, stats: {attack: 33}, trait: Fire}
+- {id: ragnarok, name: Ragnarok, type: weapon, family: great_sword, stage: 8, stats: {attack: 44}}
+- {id: ogrekiller, name: Ogrekiller, type: weapon, family: axe, stage: 8, stats: {attack: 36}, trait: Bonus against giants}
+- {id: titans_maul, name: Titan's Maul, type: weapon, family: hammer, stage: 8, stats: {attack: 30}}
+- {id: kodachi, name: Kodachi, type: weapon, family: katana, stage: 1, stats: {attack: 10}}
+- {id: uchigatana, name: Uchigatana, type: weapon, family: katana, stage: 3, stats: {attack: 17}}
+- {id: ashura, name: Ashura, type: weapon, family: katana, stage: 5, stats: {attack: 25}}
+- {id: epee, name: Epee, type: weapon, family: rapier, stage: 3, stats: {attack: 14}}
+- {id: mythril_rapier, name: Mythril Rapier, type: weapon, family: rapier, stage: 5, stats: {attack: 20}}
+- {id: estoc, name: Estoc, type: weapon, family: rapier, stage: 7, stats: {attack: 26}, trait: Ignores part of the target's defence}
+- {id: joyeuse, name: Joyeuse, type: weapon, family: rapier, stage: 8, stats: {attack: 32}, trait: Very high crit}
+- {id: main_gauche, name: Main Gauche, type: weapon, family: knife, stage: 4, stats: {attack: 12}, trait: Evasion up}
+- {id: orichalcum, name: Orichalcum, type: weapon, family: knife, stage: 7, stats: {attack: 24}}
+- {id: assassins_dagger, name: Assassin's Dagger, type: weapon, family: knife, stage: 8, stats: {attack: 28}, trait: High crit}
+- {id: war_hammer, name: War Hammer, type: weapon, family: hammer, stage: 4, stats: {attack: 16}}
+- {id: rowan_staff, name: Rowan Staff, type: weapon, family: staff, stage: 5, stats: {attack: 17}}
+- {id: judgement_staff, name: Judgement Staff, type: weapon, family: staff, stage: 8, stats: {attack: 22}, trait: Casts a high black spell}
+- {id: iron_knuckles, name: Iron Knuckles, type: weapon, family: claw, stage: 2, stats: {attack: 8}}
+- {id: sabretooth_claw, name: Sabretooth Claw, type: weapon, family: claw, stage: 5, stats: {attack: 22}, trait: High crit}
+- {id: kaiser_knuckles, name: Kaiser Knuckles, type: weapon, family: claw, stage: 8, stats: {attack: 36}}
+- {id: kusarigama, name: Kusarigama, type: weapon, family: kusarigama, stage: 6, stats: {attack: 26}, trait: 'Bind: the hit pushes the target''s gauge back'}
+- {id: shadow_chain, name: Shadow Chain, type: weapon, family: kusarigama, stage: 7, stats: {attack: 30}, trait: Bind}
+- {id: orochi, name: Orochi, type: weapon, family: kusarigama, stage: 8, stats: {attack: 38}, trait: 'Bind, with a poison touch'}
+- {id: harvest_sickle, name: Harvest Sickle, type: weapon, family: scythe, stage: 6, stats: {attack: 24}, trait: A kill restores some of the user's points}
+- {id: reapers_scythe, name: Reaper's Scythe, type: weapon, family: scythe, stage: 7, stats: {attack: 31}, trait: Instant kill chance on a weak foe}
+- {id: soul_scythe, name: Soul Scythe, type: weapon, family: scythe, stage: 8, stats: {attack: 39}, trait: Drains HP on each hit}
+- {id: flintlock, name: Flintlock, type: weapon, family: pistol, stage: 6, stats: {attack: 24}}
+- {id: duelling_pistol, name: Duelling Pistol, type: weapon, family: pistol, stage: 7, stats: {attack: 28}}
+- {id: gravity_pistol, name: Gravity Pistol, type: weapon, family: pistol, stage: 8, stats: {attack: 34}}
+- {id: crystal_orb, name: Crystal Orb, type: weapon, family: orb, stage: 6, stats: {attack: 8}, trait: Potency up}
+- {id: chrono_orb, name: Chrono Orb, type: weapon, family: orb, stage: 7, stats: {attack: 10}, trait: Cast time down}
+- {id: palantir, name: Palantir, type: weapon, family: orb, stage: 8, stats: {attack: 14}, trait: Costs down}
+- {id: motley, name: Motley, type: armor, slot: armor, line: costume, stage: 1, stats: {defense: 3}}
+- {id: silk_raiment, name: Silk Raiment, type: armor, slot: armor, line: costume, stage: 3, stats: {defense: 8}, trait: Evasion up}
+- {id: troubadours_doublet, name: Troubadour's Doublet, type: armor, slot: armor, line: costume, stage: 5, stats: {defense: 14}, trait: Songs and dances stronger}
+- {id: mirage_veil, name: Mirage Veil, type: armor, slot: armor, line: costume, stage: 7, stats: {defense: 22}, trait: Evasion up}
+- {id: prism_raiment, name: Prism Raiment, type: armor, slot: armor, line: costume, stage: 8, stats: {defense: 30}, trait: 'Resists fire, ice and lightning'}
+- {id: wolf_pelt, name: Wolf Pelt, type: armor, slot: armor, line: hide, stage: 1, stats: {defense: 4}, trait: HP up}
+- {id: bear_hide, name: Bear Hide, type: armor, slot: armor, line: hide, stage: 3, stats: {defense: 10}, trait: HP up}
+- {id: gigas_hide, name: Gigas Hide, type: armor, slot: armor, line: hide, stage: 5, stats: {defense: 20}, trait: 'HP up, resists ice'}
+- {id: dragonhide, name: Dragonhide, type: armor, slot: armor, line: hide, stage: 7, stats: {defense: 30}, trait: 'HP up, resists fire'}
+- {id: oilskin_coat, name: Oilskin Coat, type: armor, slot: armor, line: longcoat, stage: 1, stats: {defense: 4}}
+- {id: duster, name: Duster, type: armor, slot: armor, line: longcoat, stage: 3, stats: {defense: 10}}
+- {id: buff_coat, name: Buff Coat, type: armor, slot: armor, line: longcoat, stage: 4, stats: {defense: 15}}
+- {id: mythril_greatcoat, name: Mythril-thread Greatcoat, type: armor, slot: armor, line: longcoat, stage: 5, stats: {defense: 21}}
+- {id: admirals_coat, name: Admiral's Coat, type: armor, slot: armor, line: longcoat, stage: 7, stats: {defense: 30}}
+- {id: training_gi, name: Training Gi, type: armor, slot: armor, line: garb, stage: 1, stats: {defense: 3}}
+- {id: shinobi_garb, name: Shinobi Garb, type: armor, slot: armor, line: garb, stage: 4, stats: {defense: 12}, trait: Evasion up}
+- {id: masters_gi, name: Master's Gi, type: armor, slot: armor, line: garb, stage: 6, stats: {defense: 20}, trait: Speed up}
+- {id: tempest_hakama, name: Tempest Hakama, type: armor, slot: armor, line: garb, stage: 8, stats: {defense: 30}, trait: Evasion and speed up}
+- {id: mandolin, name: Mandolin, type: armor, slot: shield, line: instrument, stage: 1, trait: Songs stronger}
+- {id: silver_harp, name: Silver Harp, type: armor, slot: shield, line: instrument, stage: 5, trait: 'Songs stronger, magic defence up'}
+- {id: sirens_lyre, name: Siren's Lyre, type: armor, slot: shield, line: instrument, stage: 7, trait: Songs stronger and last longer}
+- {id: primer, name: Primer, type: armor, slot: shield, line: tome, stage: 2, trait: Potency up}
+- {id: grimoire, name: Grimoire, type: armor, slot: shield, line: tome, stage: 5, trait: Potency up}
+- {id: lufenian_codex, name: Lufenian Codex, type: armor, slot: shield, line: tome, stage: 7, trait: 'Potency up, resists status'}
+- {id: tool_roll, name: Tool Roll, type: armor, slot: shield, line: kit, stage: 2, trait: Devices and remedies stronger}
+- {id: mythril_tools, name: Mythril Tools, type: armor, slot: shield, line: kit, stage: 5, trait: Devices and remedies stronger}
+- {id: masters_kit, name: Master's Kit, type: armor, slot: shield, line: kit, stage: 7, trait: 'Stronger, and shorter cooldowns'}
+- {id: barbed_arrows, name: Barbed Arrows, type: armor, slot: shield, line: ammunition, stage: 3, trait: Crit up}
+- {id: flame_arrows, name: Flame Arrows, type: armor, slot: shield, line: ammunition, stage: 5, trait: Fire}
+- {id: silver_bolts, name: Silver Bolts, type: armor, slot: shield, line: ammunition, stage: 4, trait: Bonus against the undead}
+- {id: witchfire_bolts, name: Witchfire Bolts, type: armor, slot: shield, line: ammunition, stage: 7, trait: Bonus against magical enemies}
+- {id: fine_powder, name: Fine Powder, type: armor, slot: shield, line: ammunition, stage: 3, trait: Hit up}
+- {id: mythril_shot, name: Mythril Shot, type: armor, slot: shield, line: ammunition, stage: 6, trait: Attack up}
+- {id: paper_fan, name: Paper Fan, type: armor, slot: shield, line: fan, stage: 1, trait: Evasion up}
+- {id: silk_fan, name: Silk Fan, type: armor, slot: shield, line: fan, stage: 4, trait: Evasion up}
+- {id: war_fan, name: War Fan, type: armor, slot: shield, line: fan, stage: 7, stats: {defense: 4}, trait: Evasion up}
+- {id: travellers_cloak, name: Traveller's Cloak, type: armor, slot: shield, line: cloak, stage: 2, stats: {defense: 2}}
+- {id: elven_cloak, name: Elven Cloak, type: armor, slot: shield, line: cloak, stage: 3, stats: {defense: 4}, trait: Evasion up}
+- {id: pointed_hat, name: Pointed Hat, type: armor, slot: helmet, line: hat, stage: 1, stats: {defense: 1}, trait: Magic defence up}
+- {id: tricorne, name: Tricorne, type: armor, slot: helmet, line: hat, stage: 4, stats: {defense: 3}, trait: Magic defence up}
+- {id: sages_hat, name: Sage's Hat, type: armor, slot: helmet, line: hat, stage: 7, stats: {defense: 6}, trait: Magic defence up}
+- {id: leather_cowl, name: Leather Cowl, type: armor, slot: helmet, line: hood, stage: 2, stats: {defense: 2}}
+- {id: plague_mask, name: Plague Mask, type: armor, slot: helmet, line: hood, stage: 5, stats: {defense: 4}, trait: Resists poison}
+- {id: shinobi_mask, name: Shinobi Mask, type: armor, slot: helmet, line: hood, stage: 6, stats: {defense: 5}, trait: Resists status}
+- {id: headband, name: Headband, type: armor, slot: helmet, line: circlet, stage: 1, stats: {defense: 1}}
+- {id: silver_tiara, name: Silver Tiara, type: armor, slot: helmet, line: circlet, stage: 5, stats: {defense: 4}, trait: Intelligence up}
+- {id: diadem, name: Diadem, type: armor, slot: helmet, line: circlet, stage: 7, stats: {defense: 6}, trait: A stat up}
+- {id: leather_bracers, name: Leather Bracers, type: armor, slot: hands, line: bracers, stage: 1, stats: {defense: 1}}
+- {id: archers_bracers, name: Archer's Bracers, type: armor, slot: hands, line: bracers, stage: 4, stats: {defense: 2}, trait: Hit up}
+- {id: mythril_bracers, name: Mythril Bracers, type: armor, slot: hands, line: bracers, stage: 5, stats: {defense: 4}, trait: Crit up}
+- {id: ember_ring, name: Ember Ring, type: armor, slot: hands, line: ring, stage: 5, stats: {defense: 4}, trait: Resists fire}
+- {id: rime_ring, name: Rime Ring, type: armor, slot: hands, line: ring, stage: 5, stats: {defense: 4}, trait: Resists ice}
+- {id: storm_ring, name: Storm Ring, type: armor, slot: hands, line: ring, stage: 6, stats: {defense: 4}, trait: Resists lightning}

@@ -1,0 +1,8 @@
+# Remix shop stock (docs/REMIX_GEAR_PLAN.md 5.1, pass RG). Draft records: no game code loads this file yet. A record
+# here replaces the classic shop of the same id in Remix mode. Ids are items.yaml's or remix/items.yaml's.
+
+# Cornelia: the classic five, the Bronze Sword (a plain slashing sword, weaker than the Rapier) and every other S1 weapon.
+- id: cornelia_weapon
+  type: weapon
+  name: Cornelia Weapons
+  inventory: [wooden_nunchaku, small_knife, staff, rapier, hammer, bronze_sword, claymore, kodachi, javelin, pike, short_bow, light_crossbow, matchlock, leather_whip, cudgel, throwing_ring]

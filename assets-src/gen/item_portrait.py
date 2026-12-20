@@ -39,6 +39,7 @@ ART = HERE / "item_art.yaml"
 LIVE = HERE.parent.parent / "assets" / "sprites"
 META = "item-portraits.json"
 ITEMS = HERE.parent.parent / "assets" / "data" / "items.yaml"
+REMIX_ITEMS = ITEMS.parent / "remix" / "items.yaml"
 PAGE_W = 1024
 MAX_PAGE = 2048
 HEAD = """# Pass IA (docs/ITEM_ART_PLAN.md): the item card's card-only pictures. Written by item_portrait.py (`record`);
@@ -52,7 +53,8 @@ def page_file(n: int) -> str:
 
 
 def item_rows() -> list[dict]:
-    return yaml.safe_load(ITEMS.read_text())
+    """The classic items and the Remix gear records (pass RG, docs/REMIX_GEAR_PLAN.md): both get card pictures."""
+    return yaml.safe_load(ITEMS.read_text()) + (yaml.safe_load(REMIX_ITEMS.read_text()) if REMIX_ITEMS.exists() else [])
 
 
 def load(path: Path = ART) -> dict:

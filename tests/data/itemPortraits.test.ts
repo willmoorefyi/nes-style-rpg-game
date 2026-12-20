@@ -13,7 +13,10 @@ import type { PortraitMeta } from '../../src/rendering/ItemPortraits.js';
 
 const DIR = 'assets/sprites';
 const meta = JSON.parse(readFileSync(`${DIR}/item-portraits.json`, 'utf8')) as PortraitMeta;
-const items = parse(readFileSync('assets/data/items.yaml', 'utf8')) as Array<{ id: string; type: string }>;
+const classic = parse(readFileSync('assets/data/items.yaml', 'utf8')) as Array<{ id: string; type: string }>;
+/** Pass RG (docs/REMIX_GEAR_PLAN.md): the Remix gear records get card pictures too; no game code loads them yet. */
+const remix = parse(readFileSync('assets/data/remix/items.yaml', 'utf8')) as Array<{ id: string; type: string }>;
+const items = [...classic, ...remix];
 const art = parse(readFileSync('assets-src/gen/item_art.yaml', 'utf8')) as {
   sheets: Record<string, { file: string; sha256: string; boxes: Record<string, number[]> }>;
   items: Record<string, { sheet: string; brief: string }>;
@@ -23,14 +26,16 @@ const ids = items.map((i) => i.id);
 const weapons = items.filter((i) => i.type === 'weapon').map((i) => i.id);
 const frames = Object.entries(meta.frames);
 /** The number of pictures: 114, every one a card-only picture, with `pending` empty (the pass IA result, 2026-12-19:
- *  all 17 sheets recorded). */
-const FRAMES = 114;
+ *  all 17 sheets recorded). Pass RG (2026-12-20) added the 133 Remix gear records and recorded their 25 sheets
+ *  (rw1..rw19, ri1..ri6), so there are 247 pictures and `pending` is empty again. */
+const FRAMES = 247;
 const PENDING = 0;
 
 describe('pass IA: the item picture pages', () => {
   it('every item has a picture or is pending, never both; the counts are pinned', () => {
-    expect(ids.length).toBe(114);
-    expect(weapons.length).toBe(43);
+    expect(classic.length).toBe(114);
+    expect(remix.length).toBe(133);
+    expect(weapons.length).toBe(43 + 80);
     expect(frames.length).toBe(FRAMES);
     expect(art.pending.length).toBe(PENDING);
     expect(new Set(art.pending).size).toBe(art.pending.length);
@@ -40,19 +45,19 @@ describe('pass IA: the item picture pages', () => {
       expect(art.pending, `${id}: an item with a picture is not pending`).not.toContain(id);
       expect(Object.keys(f).sort(), id).toEqual(['h', 'page', 'w', 'x', 'y']);
     }
-    expect(meta.pages.length).toBe(3);
+    expect(meta.pages.length).toBe(7);
   });
 
-  it('item_art.yaml: a one-line brief and a sheet for every item (43 weapons on pw1..pw8, 71 others on pi1..pi9)', () => {
+  it('item_art.yaml: a one-line brief and a sheet for every item (classic: 43 weapons on pw1..pw8, 71 others on pi1..pi9; Remix: 80 weapons on rw1..rw19, 53 others on ri1..ri6)', () => {
     expect(Object.keys(art.items).sort()).toEqual([...ids].sort());
     const sheets = new Map<string, string[]>();
     for (const [id, row] of Object.entries(art.items)) {
       expect(row.brief.trim().length, `${id}: a brief`).toBeGreaterThan(10);
       expect(row.brief.includes('\n'), `${id}: one line`).toBe(false);
-      expect(row.sheet, id).toMatch(weapons.includes(id) ? /^pw[1-8][a-z]?$/ : /^pi[1-9][a-z]?$/);
+      expect(row.sheet, id).toMatch(weapons.includes(id) ? /^(pw[1-8]|rw1?[0-9])[a-z]?$/ : /^(pi[1-9]|ri[1-6])[a-z]?$/);
       sheets.set(row.sheet, [...(sheets.get(row.sheet) ?? []), id]);
     }
-    for (const [sheet, on] of sheets) expect(on.length, `${sheet}: at most 6 rows or 9 cells`).toBeLessThanOrEqual(sheet.startsWith('pw') ? 6 : 9);
+    for (const [sheet, on] of sheets) expect(on.length, `${sheet}: at most 6 rows or 9 cells`).toBeLessThanOrEqual(/^[pr]w/.test(sheet) ? 6 : 9);
     for (const [sheet, s] of Object.entries(art.sheets)) expect(s.file, sheet).toBe(`user_art/items/${sheet}.png`);
   });
 
