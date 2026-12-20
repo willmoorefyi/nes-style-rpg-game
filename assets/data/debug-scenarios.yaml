@@ -6102,7 +6102,7 @@
   enemies: [goblin]
   heroAnim: moves
 - id: ra_gravity
-  name: "RA3 - gravity adept and void walker, their attack moves looping (the preview orb, mace and chakram)"
+  name: "RA3 - gravity adept and void walker on their own sheets, their attack moves looping (the preview orb, mace and chakram, then their other families)"
   party:
     - { class: gravity_adept, name: GRAV, level: 20, equipment: [staff], spells: [] }
     - { class: void_walker, name: VOID, level: 30, equipment: [staff], spells: [] }
@@ -6110,6 +6110,18 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
+# A normal battle, as ra_legionnaire_fight: GRAV's staff hovers, flies out, strikes and returns; VOID's preview orb
+# (`showWeapon`: the view and the move only) vanishes and strikes from beside the enemy; GRAV2's Classic knife is
+# outside the list: the same move in place with no flight (the fallback).
+- id: ra_gravity_fight
+  name: "RA3 - gravity adept (a staff), void walker (the preview orb), gravity adept (a Classic knife) against two goblins, a normal battle"
+  party:
+    - { class: gravity_adept, name: GRAV, level: 20, equipment: [staff, cloth], spells: [] }
+    - { class: void_walker, name: VOID, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_orb }
+    - { class: gravity_adept, name: GRAV2, level: 20, equipment: [small_knife, cloth], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 # RA3, the beastmaster pair's loop. The beastmaster is live: the preview whip (lash), then its Classic gear (the
 # nunchaku and staves on the fallback cut), then bare hands (rake). The summoner is not rendered yet: it has no row
 # and no sheet of its own, so it plays the classic profiles on its user sheet.

@@ -30,7 +30,7 @@ const PREVIEW = validatePreviewWeapons(parse(readFileSync('assets/data/preview-w
 
 /** The classes that were live when the table was pinned, then each class as it went live (the berserker and the beastmaster: their rows
  *  were added with their sheets; the earlier classes' rows did not change). */
-export const LIVE_CLASSES = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster'] as const;
+export const LIVE_CLASSES = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'gravity_adept', 'void_walker'] as const;
 /** The classes with a `dual` move: their Fights are pinned with an off-hand axe too. */
 export const DUAL_CLASSES: readonly string[] = ['barbarian', 'berserker'];
 /** One weapon a family (the first of items.yaml, else the preview item), then bare hands. */

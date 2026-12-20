@@ -1601,6 +1601,150 @@ centurion:
   sheets: [A, C, D, W]
   types:
     pole: {chant_b: sword, offhand: sword}
+gravity_adept:
+  base: float
+  form: newclass
+  groups: [float]
+  hand_colours: []
+  moves: [hover_strike]
+  palette:
+  - [132, 132, 148]
+  - [222, 132, 82]
+  - [189, 140, 132]
+  - [41, 24, 49]
+  - [74, 74, 99]
+  - [189, 189, 198]
+  - [156, 165, 173]
+  - [132, 99, 123]
+  - [99, 74, 173]
+  - [156, 132, 231]
+  - [6, 4, 10]
+  - [222, 222, 222]
+  - [99, 49, 74]
+  - [255, 247, 247]
+  - [239, 198, 173]
+  - [115, 41, 115]
+  renders:
+  - bare:
+      file: user_art/gravity_adept/hw/hw-gravity_adept-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: ea085e825d39f38ee06be2e6d7510a78a2e436f9ced517e3ba9b4c1a7b32ba6d
+    copies: []
+    file: user_art/gravity_adept/hw/hw-gravity_adept-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: float, DEFEND: float, DOWN: drop, HURT: none, KNEEL: float, READY: float, READY_GAUGE: float, VICTORY: float,
+        VICTORY_B: float}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 70, DEFEND: 64, DOWN: 25, HURT: 65, KNEEL: 53, READY: 70, READY_GAUGE: 72, VICTORY: 68, VICTORY_B: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {DOWN: 354.2}
+    sha256: d7bf94687a52d1fa0fb16e2498db3a5f9cbe1d4510b57ad321b19ff684946683
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/gravity_adept/hw/hw-gravity_adept-c-bare.png
+      keys: [MV_HOVER_STRIKE_K1, MV_HOVER_STRIKE_K2, MV_HOVER_STRIKE_K3]
+      sha256: cc41e23cd11693d76098993dccb7caecd3bc0978ccb447f74d7f881e7712d346
+    copies: []
+    file: user_art/gravity_adept/hw/hw-gravity_adept-c.png
+    job: c
+    key_copies:
+      MV_HOVER_STRIKE_K1: []
+      MV_HOVER_STRIKE_K2: []
+      MV_HOVER_STRIKE_K3: []
+    layout:
+      boxes:
+        MV_HOVER_STRIKE_K1: [6, 134, 506, 634]
+        MV_HOVER_STRIKE_K2: [518, 134, 1018, 634]
+        MV_HOVER_STRIKE_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_HOVER_STRIKE_K1: float, MV_HOVER_STRIKE_K2: float, MV_HOVER_STRIKE_K3: float}
+      keys: [MV_HOVER_STRIKE_K1, MV_HOVER_STRIKE_K2, MV_HOVER_STRIKE_K3]
+      model_heights: {MV_HOVER_STRIKE_K1: 70, MV_HOVER_STRIKE_K2: 70, MV_HOVER_STRIKE_K3: 70}
+      scale: 4.0
+    marker: rod
+    sha256: 40e94946905d8bf2112dba87742cfdc81fab993501c61de63b9982e80085897f
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/gravity_adept/hw/hw-gravity_adept-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 720343f46c4eb06ba94b59a249cbb9fdfe98c9d7b5331650f1e1952103361e1f
+    copies: []
+    file: user_art/gravity_adept/hw/hw-gravity_adept-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: float, EVADE: float, ITEM: float, OFFHAND: float}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 69, EVADE: 65, ITEM: 70, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    sha256: 6a680b7f26dc8393466c001f45d30c0acded5600f8506efa71dc0d4903c607fc
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/gravity_adept/hw/hw-gravity_adept-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: a7982da016ce40ea3191e084f152d6552d0c676cac7df2ee7dab0137713f5e04
+    copies: []
+    file: user_art/gravity_adept/hw/hw-gravity_adept-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: float, WALK_B: float, WALK_C: float, WALK_D: float}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 70, WALK_B: 70, WALK_C: 70, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    sha256: f8d22182adf8c3c383b7e773ba076ac67b7c0b7e48928c8fb160a564f74a9380
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
 hunter:
   base: bow
   fallback_group: knife
@@ -5518,6 +5662,151 @@ thief:
     sha256: b276283dd6b3e94112dae6d7d8b5c298fffecfb1a5be03776062830dd04cbb3f
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
+void_walker:
+  base: float
+  form: newclass
+  groups: [float]
+  hand_colours: []
+  moves: [rift_strike]
+  palette:
+  - [165, 140, 189]
+  - [231, 222, 231]
+  - [140, 115, 123]
+  - [99, 82, 99]
+  - [33, 24, 41]
+  - [6, 4, 10]
+  - [82, 66, 140]
+  - [189, 181, 214]
+  - [140, 90, 148]
+  - [49, 49, 82]
+  - [222, 189, 173]
+  - [66, 57, 107]
+  - [173, 140, 148]
+  - [255, 247, 247]
+  - [115, 90, 173]
+  - [107, 57, 115]
+  renders:
+  - bare:
+      file: user_art/void_walker/hw/hw-void_walker-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: d862f8169a43d132663ae3e0cca93594896de613ec5e73e3ec030de9071b9698
+    copies: []
+    file: user_art/void_walker/hw/hw-void_walker-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: float, DEFEND: float, DOWN: drop, HURT: none, KNEEL: float, READY: float, READY_GAUGE: float, VICTORY: float,
+        VICTORY_B: float}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {DOWN: 354.2}
+    sha256: c443ed2b52b46196b42d3b464c17f14b518b716b7ef8107928ea1cc64abb11ed
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/void_walker/hw/hw-void_walker-c-bare.png
+      keys: [MV_RIFT_STRIKE_K1, MV_RIFT_STRIKE_K2, MV_RIFT_STRIKE_K3]
+      sha256: 4beaddb71a342fc4ffc4f1215d195e7ded9b63c8e627598d447096d3083c12d6
+    copies: []
+    file: user_art/void_walker/hw/hw-void_walker-c.png
+    job: c
+    key_copies:
+      MV_RIFT_STRIKE_K1: []
+      MV_RIFT_STRIKE_K2: []
+      MV_RIFT_STRIKE_K3: []
+    layout:
+      boxes:
+        MV_RIFT_STRIKE_K1: [6, 134, 506, 634]
+        MV_RIFT_STRIKE_K2: [518, 134, 1018, 634]
+        MV_RIFT_STRIKE_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_RIFT_STRIKE_K1: float, MV_RIFT_STRIKE_K2: none, MV_RIFT_STRIKE_K3: float}
+      keys: [MV_RIFT_STRIKE_K1, MV_RIFT_STRIKE_K2, MV_RIFT_STRIKE_K3]
+      model_heights: {MV_RIFT_STRIKE_K1: 70, MV_RIFT_STRIKE_K2: 70, MV_RIFT_STRIKE_K3: 70}
+      scale: 4.0
+    marker: rod
+    oversize: [MV_RIFT_STRIKE_K2]
+    sha256: 7cdaaa7df281216cfa57ba86cc3ad5403d16065da1861df5610a725fbe8d15b6
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/void_walker/hw/hw-void_walker-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: b5640e61d9e8ccdaf21310317491cad98e3712f85f8b6bf6bb3254f4f031438a
+    copies: []
+    file: user_art/void_walker/hw/hw-void_walker-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: float, EVADE: float, ITEM: float, OFFHAND: float}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    sha256: 41514cb800b69b0f9982e7441a00e79fe360f64967d1718854957f14ce738bd3
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/void_walker/hw/hw-void_walker-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: dad59f8a3938e3ab2da45a00b5f674442bae81d449ae97976b8367417ec0ae85
+    copies: []
+    file: user_art/void_walker/hw/hw-void_walker-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: float, WALK_B: float, WALK_C: float, WALK_D: float}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    sha256: 7785c326e1e6f95d6be1601864b38ad266103d17f17712e01e5972100ed5a41d
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
 warrior:
   renders:
   - drawing:

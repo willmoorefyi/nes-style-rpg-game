@@ -69,7 +69,16 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
 describe('pass RA E2: the attack moves validator', () => {
   it('the live data: the legionnaire pair has its rows and no override; the fencer pair keeps its override until its moves land', () => {
     const live = MOTION.attackMoves!;
-    expect(Object.keys(live).sort()).toEqual(['barbarian', 'beastmaster', 'berserker', 'centurion', 'hunter', 'legionnaire', 'ranger']);
+    expect(Object.keys(live).sort()).toEqual(['barbarian', 'beastmaster', 'berserker', 'centurion', 'gravity_adept', 'hunter', 'legionnaire', 'ranger', 'void_walker']);
+    // RA3, the gravity pair: no hand holds the weapon, so the one move of each is its fallback too, in place: the
+    // adept's flies out and back, the void walker's blinks (hidden on key 2); a Classic knife plays it with no flight
+    expect([live.gravity_adept.fallback, live.gravity_adept.fallbackGroup, live.gravity_adept.rest, Object.keys(live.gravity_adept.moves)]).toEqual(['hover_strike', 'float', 'shown', ['hover_strike']]);
+    expect(live.gravity_adept.moves.hover_strike).toMatchObject({ path: 'place', place: 'float', projectile: { sprite: 'weapon', fromStep: 2, returns: true }, effects: [{ step: 'arrival', effect: 'impact' }] });
+    expect(live.void_walker.moves.rift_strike).toMatchObject({ path: 'place', place: 'float', projectile: { sprite: 'weapon', fromStep: 2, blink: true } });
+    expect(live.void_walker.moves.rift_strike.sequence.map((s) => s.overlay ?? 'shown')).toEqual(['shown', 'hidden', 'shown']);
+    expect(resolveMove(MOTION, 'gravity_adept', 'staff')).toMatchObject({ id: 'hover_strike', fallback: false, group: 'float', projectile: { returns: true } });
+    expect(resolveMove(MOTION, 'gravity_adept', 'knife')).toMatchObject({ id: 'hover_strike', fallback: true, group: 'float', projectile: null });
+    expect(resolveMove(MOTION, 'void_walker', null)).toMatchObject({ id: 'rift_strike', fallback: true, overlay: false, projectile: null });
     // RA3, the beastmaster: the whip cracks in place on its named frames, a knife or an axe cuts, a claw and bare hands rake
     expect([live.beastmaster.fallback, live.beastmaster.fallbackGroup, Object.keys(live.beastmaster.moves)]).toEqual(['cut', 'knife', ['lash', 'cut', 'rake']]);
     expect(live.beastmaster.moves.lash).toMatchObject({ families: ['whip'], path: 'place', place: 'held', effects: [{ step: 2, effect: 'whip' }] });

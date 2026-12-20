@@ -5639,5 +5639,315 @@
    "1x step_back|ready|-3,-2|-|-||Miss",
    "1x round_end|ready|0,0|-|-||Miss"
   ]
+ },
+ "gravity_adept": {
+  "short_sword/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "18x step_forward|mv_hover_strike_k2|0,0|-|-||",
+   "6x result|mv_hover_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_hover_strike_k3|0,0|-|-|hit.impact|5",
+   "6x result|mv_hover_strike_k3|0,0|-|-||5",
+   "42x result|mv_hover_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "short_sword/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "18x step_forward|mv_hover_strike_k2|0,0|-|-||",
+   "6x result|mv_hover_strike_k2|0,0|-|-||Miss",
+   "12x result|mv_hover_strike_k3|0,0|-|-||Miss",
+   "42x result|mv_hover_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "preview_spear/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "6x result|mv_hover_strike_k2|0,0|front|-|hit.impact|5",
+   "6x result|mv_hover_strike_k3|0,0|front|-|hit.impact|5",
+   "48x result|mv_hover_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "preview_spear/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "6x result|mv_hover_strike_k2|0,0|front|-||Miss",
+   "54x result|mv_hover_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "small_knife/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "6x result|mv_hover_strike_k2|0,0|front|-|hit.impact|5",
+   "6x result|mv_hover_strike_k3|0,0|front|-|hit.impact|5",
+   "48x result|mv_hover_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "small_knife/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "6x result|mv_hover_strike_k2|0,0|front|-||Miss",
+   "54x result|mv_hover_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "hand_axe/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "6x result|mv_hover_strike_k2|0,0|front|-|hit.impact|5",
+   "6x result|mv_hover_strike_k3|0,0|front|-|hit.impact|5",
+   "48x result|mv_hover_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "hand_axe/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "6x result|mv_hover_strike_k2|0,0|front|-||Miss",
+   "54x result|mv_hover_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "preview_bow/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "6x result|mv_hover_strike_k2|0,0|front|-|hit.impact|5",
+   "6x result|mv_hover_strike_k3|0,0|front|-|hit.impact|5",
+   "48x result|mv_hover_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "preview_bow/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "6x result|mv_hover_strike_k2|0,0|front|-||Miss",
+   "54x result|mv_hover_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "staff/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "17x step_forward|mv_hover_strike_k2|0,0|-|-||",
+   "6x result|mv_hover_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_hover_strike_k3|0,0|-|-|hit.impact|5",
+   "5x result|mv_hover_strike_k3|0,0|-|-||5",
+   "43x result|mv_hover_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "staff/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|front|-||",
+   "17x step_forward|mv_hover_strike_k2|0,0|-|-||",
+   "6x result|mv_hover_strike_k2|0,0|-|-||Miss",
+   "11x result|mv_hover_strike_k3|0,0|-|-||Miss",
+   "43x result|mv_hover_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_hover_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "unarmed/hit": [
+   "44x announce|ready|0,0|-|-||",
+   "1x step_forward|ready|0,0|-|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|-|-||",
+   "6x result|mv_hover_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_hover_strike_k3|0,0|-|-|hit.impact|5",
+   "48x result|mv_hover_strike_k3|0,0|-|-||5",
+   "5x step_back|mv_hover_strike_k3|0,0|-|-||5",
+   "11x step_back|ready|0,0|-|-||5",
+   "1x round_end|ready|0,0|-|-||5"
+  ],
+  "unarmed/miss": [
+   "44x announce|ready|0,0|-|-||",
+   "1x step_forward|ready|0,0|-|-||",
+   "7x step_forward|mv_hover_strike_k1|0,0|-|-||",
+   "6x result|mv_hover_strike_k2|0,0|-|-||Miss",
+   "54x result|mv_hover_strike_k3|0,0|-|-||Miss",
+   "5x step_back|mv_hover_strike_k3|0,0|-|-||Miss",
+   "11x step_back|ready|0,0|-|-||Miss",
+   "1x round_end|ready|0,0|-|-||Miss"
+  ]
+ },
+ "void_walker": {
+  "short_sword/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "18x step_forward|mv_rift_strike_k2|0,0|-|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_rift_strike_k3|0,0|-|-|hit.impact|5",
+   "48x result|mv_rift_strike_k3|0,0|-|-||5",
+   "5x step_back|mv_rift_strike_k3|0,0|-|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "short_sword/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "18x step_forward|mv_rift_strike_k2|0,0|-|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-||Miss",
+   "54x result|mv_rift_strike_k3|0,0|-|-||Miss",
+   "5x step_back|mv_rift_strike_k3|0,0|-|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "preview_spear/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_rift_strike_k3|0,0|front|-|hit.impact|5",
+   "48x result|mv_rift_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_rift_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "preview_spear/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-||Miss",
+   "54x result|mv_rift_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_rift_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "small_knife/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_rift_strike_k3|0,0|front|-|hit.impact|5",
+   "48x result|mv_rift_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_rift_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "small_knife/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-||Miss",
+   "54x result|mv_rift_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_rift_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "hand_axe/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_rift_strike_k3|0,0|front|-|hit.impact|5",
+   "48x result|mv_rift_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_rift_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "hand_axe/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-||Miss",
+   "54x result|mv_rift_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_rift_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "preview_bow/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_rift_strike_k3|0,0|front|-|hit.impact|5",
+   "48x result|mv_rift_strike_k3|0,0|front|-||5",
+   "5x step_back|mv_rift_strike_k3|0,0|front|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "preview_bow/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-||Miss",
+   "54x result|mv_rift_strike_k3|0,0|front|-||Miss",
+   "5x step_back|mv_rift_strike_k3|0,0|front|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "staff/hit": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "18x step_forward|mv_rift_strike_k2|0,0|-|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_rift_strike_k3|0,0|-|-|hit.impact|5",
+   "48x result|mv_rift_strike_k3|0,0|-|-||5",
+   "5x step_back|mv_rift_strike_k3|0,0|-|-||5",
+   "11x step_back|ready|0,0|front|-||5",
+   "1x round_end|ready|0,0|front|-||5"
+  ],
+  "staff/miss": [
+   "44x announce|ready|0,0|front|-||",
+   "1x step_forward|ready|0,0|front|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|front|-||",
+   "18x step_forward|mv_rift_strike_k2|0,0|-|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-||Miss",
+   "54x result|mv_rift_strike_k3|0,0|-|-||Miss",
+   "5x step_back|mv_rift_strike_k3|0,0|-|-||Miss",
+   "11x step_back|ready|0,0|front|-||Miss",
+   "1x round_end|ready|0,0|front|-||Miss"
+  ],
+  "unarmed/hit": [
+   "44x announce|ready|0,0|-|-||",
+   "1x step_forward|ready|0,0|-|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|-|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-|hit.impact|5",
+   "6x result|mv_rift_strike_k3|0,0|-|-|hit.impact|5",
+   "48x result|mv_rift_strike_k3|0,0|-|-||5",
+   "5x step_back|mv_rift_strike_k3|0,0|-|-||5",
+   "11x step_back|ready|0,0|-|-||5",
+   "1x round_end|ready|0,0|-|-||5"
+  ],
+  "unarmed/miss": [
+   "44x announce|ready|0,0|-|-||",
+   "1x step_forward|ready|0,0|-|-||",
+   "7x step_forward|mv_rift_strike_k1|0,0|-|-||",
+   "6x result|mv_rift_strike_k2|0,0|-|-||Miss",
+   "54x result|mv_rift_strike_k3|0,0|-|-||Miss",
+   "5x step_back|mv_rift_strike_k3|0,0|-|-||Miss",
+   "11x step_back|ready|0,0|-|-||Miss",
+   "1x round_end|ready|0,0|-|-||Miss"
+  ]
  }
 }

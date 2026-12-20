@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { Sprite, Texture } from 'pixi.js';
-import { HeroWeaponView } from '../../src/scenes/battle/weapon/HeroWeaponView.js';
+import { HeroWeaponView, type WeaponStyle } from '../../src/scenes/battle/weapon/HeroWeaponView.js';
 import { placeWeapon, type Grip } from '../../src/scenes/battle/weapon/gripPlacement.js';
 import { WeaponArt, type WeaponAtlasMeta } from '../../src/rendering/WeaponArt.js';
 import { footRowOf, type PagedBattleMeta } from '../../src/rendering/battleAtlasPages.js';
@@ -36,6 +36,13 @@ const WEAPONS = ['long_sword', 'great_axe', 'hand_axe', 'staff', 'hammer', 'masa
 const FRAMES = ['ready', 'kneel_in1', 'kneel', 'kneel_b', 'cast', 'hurt', 'walk_a', 'chant_b', 'slash_follow', 'victory_b',
   'slash_wind', 'slash_strike', 'slash_b2', 'cast_gather', 'walk_b', 'victory', 'slash_b1', 'slash_b3', 'cast_rise',
   'cast_release', 'run_a', 'run_b', 'defend', 'offhand', 'evade', 'ready_gauge'];
+
+/** Pass RA3: a class whose every move is `place: float` (the gravity pair) is drawn the float way: the weapon at the
+ *  recorded grip alone (heldPlacement.ts `placeApart`; twin: hero_hw_poses.HoldAtlas, hero_grip_float.float_classes). */
+const styleOf = (cls: string): WeaponStyle => {
+  const moves = Object.values(m.attackMoves?.[cls]?.moves ?? {});
+  return moves.length > 0 && moves.every((mv) => mv.place === 'float') ? { place: 'float' } : {};
+};
 
 interface Py { index: number; x: number; y: number; z: 'front' | 'back' }
 /** The class sheet's committed hold table (HW-S), as a part of a sliced sheet; nothing when the sheet has none. */
@@ -65,7 +72,7 @@ describe('D-HW36 ground rule and holds: the runtime and the review twin agree on
       // ground rule. The twin reads it from the atlas, so the runtime's sheet here must carry it too.
       const hero = { ...hwSheet(), id: `${cls}@hw`, grips, footRow: footRowOf(atlas, `${cls}@hw`), ...holdOf(cls) };
       const v = new HeroWeaponView(new Sprite(Texture.EMPTY), hero, wa);
-      v.setWeapon(items.find((i) => i.id === w)!);
+      v.setWeapon(items.find((i) => i.id === w)!, undefined, styleOf(cls));
       v.show(f, false);
       const b = v.box!;
       const p = py[k]!;
@@ -115,7 +122,7 @@ describe('D-HW38 weapon hand rules: the runtime and the review twin agree per an
       // ground rule. The twin reads it from the atlas, so the runtime's sheet here must carry it too.
       const hero = { ...hwSheet(), id: `${cls}@hw`, grips, footRow: footRowOf(atlas, `${cls}@hw`), ...holdOf(cls) };
       const v = new HeroWeaponView(new Sprite(Texture.EMPTY), hero, wa);
-      v.setWeapon(items.find((i) => i.id === w)!);
+      v.setWeapon(items.find((i) => i.id === w)!, undefined, styleOf(cls));
       v.show(f, false, a);
       const p = py[k];
       const at = `${cls} ${w} ${a}/${f}`;
