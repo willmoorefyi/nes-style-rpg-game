@@ -26,6 +26,7 @@ families:
   instrument: bludgeon
   tome: bludgeon
   tool: bludgeon
+  chakram: throw      # pass RG (docs/REMIX_GEAR_PLAN.md 11): thrown from the hero's place on the slash keys
 
 # advance: the hero runs in (melee) or acts in place; frames: per drawn key, 60 fps; effect: the contact hit.
 profiles:
@@ -37,6 +38,7 @@ profiles:
   punch:    {advance: true,  frames: [6, 6, 8],  effect: punch}
   bow:      {advance: false, frames: [10, 12, 8], effect: arrow}
   gun:      {advance: false, frames: [10, 6, 10], effect: shot}
+  throw:    {advance: false, frames: [8, 6, 10], effect: slash}
 
 unarmed: punch
 fallback: [punch, thrust, slash, attack]

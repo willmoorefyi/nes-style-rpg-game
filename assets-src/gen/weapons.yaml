@@ -71,3 +71,9 @@ weapons:
   mythril_spear: {shape: mythril_spear}
   trident: {shape: trident}
   gungnir: {shape: gungnir}
+  # the Remix chakrams, sheet w10: rings held at the rim (the grip dot on the right of each)
+  throwing_ring: {shape: throwing_ring}
+  steel_chakram: {shape: steel_chakram}
+  mythril_chakram: {shape: mythril_chakram}
+  moonring: {shape: moonring}
+  rising_sun: {shape: rising_sun}

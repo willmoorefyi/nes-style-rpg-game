@@ -78,6 +78,12 @@ describe('pass HW: weapon families and motion profiles', () => {
       .toEqual({ keys: 'slash', profile: 'bludgeon', fellBack: false });
   });
 
+  it('pass RG, the chakram: thrown from the hero\'s place (no advance) on the slash keys', () => {
+    expect(resolveProfile(motion, 'thief', 'chakram', new Set(['slash', 'thrust'])))
+      .toEqual({ keys: 'slash', profile: 'throw', fellBack: false });
+    expect(motion.profiles.throw.advance).toBe(false);
+  });
+
   it('class overrides (U3): the legionnaire and the fencer thrust with a sword', () => {
     for (const id of ['legionnaire', 'centurion', 'fencer', 'duelist']) {
       expect(resolveProfile(motion, id, 'sword', new Set(['slash', 'thrust'])).profile, id).toBe('thrust');

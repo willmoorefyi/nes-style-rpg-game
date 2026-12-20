@@ -6,14 +6,15 @@ import type { WeaponHandsData } from './weaponHands.js';
 
 /** FF1's families, then Remix's (P6). */
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
-  'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool'] as const;
+  'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool', 'chakram'] as const;
 export type WeaponFamily = typeof WEAPON_FAMILIES[number];
 
-export const MOTION_PROFILES = ['slash', 'heavy', 'thrust', 'bludgeon', 'flail', 'punch', 'bow', 'gun'] as const;
+export const MOTION_PROFILES = ['slash', 'heavy', 'thrust', 'bludgeon', 'flail', 'punch', 'bow', 'gun', 'throw'] as const;
 export type MotionProfile = typeof MOTION_PROFILES[number];
 
 /** The three drawn keys of each profile, in play order; the second is the contact frame. `bludgeon` draws none: it
- *  plays the `slash` keys (`KEYS_FROM`). */
+ *  plays the `slash` keys (`KEYS_FROM`), and so
+ *  does `throw` (pass RG, the chakram: the slash is the throwing arm; the hero stays in place). */
 export const PROFILE_KEYS = {
   slash: ['wind', 'strike', 'follow'],
   heavy: ['raise', 'strike', 'follow'],
@@ -24,7 +25,7 @@ export const PROFILE_KEYS = {
   gun: ['aim', 'fire', 'recover'],
 } as const;
 export type DrawnProfile = keyof typeof PROFILE_KEYS;
-export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeon: 'slash' };
+export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeon: 'slash', throw: 'slash' };
 
 /** A profile's atlas frame name, e.g. `slash_strike`. */
 export type ProfileFrame = { [P in DrawnProfile]: `${P}_${typeof PROFILE_KEYS[P][number]}` }[DrawnProfile];

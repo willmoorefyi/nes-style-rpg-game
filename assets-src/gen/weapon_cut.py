@@ -64,7 +64,9 @@ NAMES = {"KNIFE": "knife", "SHORT SWORD": "short_sword", "LONG SWORD": "long_swo
          "NUNCHAKU REST": "nunchaku_rest", "NUNCHAKU WIND": "nunchaku_wind", "NUNCHAKU WHIRL A": "nunchaku_whirl_a",
          "NUNCHAKU WHIRL B": "nunchaku_whirl_b", "NUNCHAKU SNAP": "nunchaku_snap",
          "JAVELIN": "javelin", "PILUM": "pilum", "MYTHRIL SPEAR": "mythril_spear", "TRIDENT": "trident",   # pass RG (w9)
-         "GUNGNIR": "gungnir"}
+         "GUNGNIR": "gungnir",
+         "THROWING RING": "throwing_ring", "STEEL CHAKRAM": "steel_chakram", "MYTHRIL CHAKRAM": "mythril_chakram",   # w10
+         "MOONRING": "moonring", "RISING SUN": "rising_sun"}
 # plan 2.5: the nunchaku's five drawn frames are placed at the grip by name (`named` in the atlas), never rotated.
 # D-HW45: they play on the flail keys only. Every other frame draws two separate sticks and a chain (gen/
 # hero_hw_nunchaku.py, src/scenes/battle/weapon/twoStick.ts): the 32 angle slots hold ONE stick turned about the fist

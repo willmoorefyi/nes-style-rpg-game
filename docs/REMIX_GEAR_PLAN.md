@@ -547,3 +547,18 @@ Who stabs with a spear: shieldmaiden / valkyrie and diver / abyssal knight (prim
 Calls made here, to confirm at P5: the spear is thrust underhand at chest height (the existing thrust keys), not overhand; the barbarian's butt-end hold (D-RG10) is not part of the pilot; `spear` joins no existing rod group (that would change every rod sheet's hold hash).
 
 After the pilot the same steps run per family. Families that reuse a drawn motion go first (polearm on heavy or thrust, mace on bludgeon, pistol and musket on gun, crossbow on bow); whip, flail, kusarigama, chakram, scythe and orb need new keys and come last.
+
+Pilot result (2026-12-20). P1 to P5 are done and the user accepted the hold as it is ("good enough to be visually reasonable"): the spear keeps the sword grip and P6 (spear rod copies) is dropped unless a later review asks for it. Shapes: Gemini, first render. Page: `$TF_WIP_DIR/review/hw-spear/index.html` (`gen/hero_hw_family_review.py`).
+
+## 11. The chakram pilot (2026-12-20)
+
+The second pilot, a family with no drawn reference at all and a thief-line weapon (thief: secondary; dancer and aeronaut: primary). Shown on the thief and the ninja, the two classic sheets of that line.
+
+| Step | Work | State |
+|------|------|-------|
+| C1 | Five shapes on sheet `w10` (Throwing Ring, Steel Chakram, Mythril Chakram, Moonring, Rising Sun). The guide has no reference shape to copy, so the tools repo's `hw/wlayout.py` takes `disc:14`: a plain ring 14 art px across with the grip dot on its right rim. A ring is held at the rim, and since it looks the same at every angle the sheet's recorded sword grip serves on every frame. | done (Gemini, first render) |
+| C2 | `gen/weapons.yaml` rows, the atlas rebuilt and re-pinned as for the spear. | done |
+| C3 | Family and motion: `chakram` joins `WEAPON_FAMILIES`; a new profile `throw` (`advance: false`, the slash timing) draws no keys of its own and plays the slash keys (`KEYS_FROM`, as `bludgeon` does), since the slash is a throwing arm. `families.chakram: throw`. Test: `tests/data/heroProfiles.test.ts`. | done |
+| C4 | Review page `$TF_WIP_DIR/review/hw-chakram/index.html`: idle, walk, run, kneel and throw GIFs. The throw GIF mocks the flight: from the strike key the hand is empty and the ring spins out to the left and back. | done, for the user's eye |
+| C5 | The flight in the game: the runtime reads neither `advance` nor a projectile today (every hero runs in and the weapon stays in the hand), so the chakram needs engine work: stay in place, hide the hand's weapon from the contact key, fly the spinning sprite to the target and back, land the hit when it arrives. The same piece serves the bow, crossbow, musket and pistol (`advance: false` with an arrow or shot). It comes with the Remix item loader, when a chakram can be equipped at all. | open |
+
