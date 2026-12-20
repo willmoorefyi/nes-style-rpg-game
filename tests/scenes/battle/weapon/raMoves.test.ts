@@ -23,8 +23,8 @@ import { contactFrame, moveSequence, profileFrame, profileSequence, profileSteps
 import { animationOf, handGrip } from '../../../../src/scenes/battle/weapon/weaponHands.js';
 import { bladeHoldFor, holdTableFor, type BladeHold } from '../../../../src/scenes/battle/weapon/bladeHold.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
-import { playlist } from '../../../../src/scenes/battle/weapon/heroMotionPreview.js';
-import { WeaponArt, type WeaponArt as WeaponArtType, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
+import { heroMotionPreview, playlist, setHeroAnim } from '../../../../src/scenes/battle/weapon/heroMotionPreview.js';
+import { WeaponArt, weaponArt, type WeaponArt as WeaponArtType, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
 import { ClassRegistry } from '../../../../src/data/ClassRegistry.js';
 import { ItemRegistry } from '../../../../src/data/ItemRegistry.js';
 import { Character } from '../../../../src/entities/Character.js';
@@ -397,6 +397,37 @@ describe('pass RA E9: the preview loop of a class\'s moves', () => {
     expect(playlist('profiles', cls('legionnaire'), weapons(), MOTION, [])).toEqual([]);
     const list = playlist('profiles', cls('warrior'), weapons(), MOTION, sheetPoses('warrior'));
     expect(list.map((p) => [p.profile, p.anim])).toEqual([['thrust', 'attack_thrust'], ['heavy', 'attack_heavy'], ['slash', 'attack_slash'], ['punch', 'attack_punch']]);
+  });
+
+  it('the loop itself: in `moves` a hero on an old sheet loops (spear first); in the older modes it is left alone', () => {
+    const view = partyOf('legionnaire', null, MOTION);
+    const classes = [cls('legionnaire')];
+    weaponArt.setData(null, null, MOTION);
+    PreviewWeapons.set(PREVIEW);
+    try {
+      setHeroAnim('profiles');
+      heroMotionPreview.reset();
+      heroMotionPreview.tick(view, classes, 1);
+      expect(view.frameOverride.size).toBe(0);
+      setHeroAnim('moves');
+      heroMotionPreview.reset();
+      const seen: string[] = [];
+      for (let t = 1; t < 38; t++) {                              // the spear's 38 frames: the clock runs 1 to 37
+        heroMotionPreview.tick(view, classes, 1);
+        const f = view.frameOverride.get(0)!;
+        if (seen[seen.length - 1] !== f) seen.push(f);
+        expect(view.weaponOverride.get(0)?.id).toBe('preview_spear');
+        expect(view.animOverride.get(0)).toBe('attack_core');
+      }
+      expect(seen).toEqual(['ready', 'atk_wind1', 'atk_wind2', 'attack', 'atk_follow']);
+      heroMotionPreview.tick(view, classes, 1);                    // the next item: the class's first own weapon
+      expect(view.weaponOverride.get(0)?.id).toBe(weapons().find((w) => w.usableBy.includes('warrior'))!.id);
+    } finally {
+      setHeroAnim(null);
+      heroMotionPreview.reset();
+      PreviewWeapons.set([]);
+      weaponArt.setData(null, null, MOTION);
+    }
   });
 
   it('the party view shows the preview\'s frame on an old sheet too, and answers the move of the weapon it shows', () => {
