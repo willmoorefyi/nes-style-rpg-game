@@ -4138,7 +4138,7 @@ ranger:
       file: user_art/ranger/hw/hw-ranger-c-bare.png
       keys: [MV_KNEEL_SHOT_K1, MV_KNEEL_SHOT_K2, MV_KNEEL_SHOT_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_THROW_K1, MV_THROW_K2,
         MV_THROW_K3]
-      sha256: 56804e6cc30768ba4859bf8755588f5b544babb5581b4005eddfb9f52ca33b8a
+      sha256: 367c8e39a98ef8e4988ba11bfce7bfdd13c15112d356f753e5f35769d51c2777
     copies: [longgun, sword]
     file: user_art/ranger/hw/hw-ranger-c.png
     job: c
@@ -4174,9 +4174,9 @@ ranger:
     marker: rod
     rod_angles: {MV_CUT_K1: 137.9, MV_CUT_K2: 335.9, MV_CUT_K3: 332.5}
     rods:
-      longgun: {file: user_art/ranger/hw/hw-ranger-c-rod_longgun.png, sha256: bb68d496d2fdaa1a03655e30adf39af3621ef2910dcd6588d164a63c5b5acac4}
-      sword: {file: user_art/ranger/hw/hw-ranger-c-rod_sword.png, sha256: 6193692320906125cbcca1546b014d8ad0835c822c1cb68724e49f3c9b2b8dc1}
-    sha256: 32382d5a43d7f9a1e4b922c6061578b5c3e562149863c8e6afc4d81d5fa58aac
+      longgun: {file: user_art/ranger/hw/hw-ranger-c-rod_longgun.png, sha256: e360dc9fb5d6074c156b7785ca3e0565ff41edbd3c409d6c93c14d90355db55d}
+      sword: {file: user_art/ranger/hw/hw-ranger-c-rod_sword.png, sha256: 7ae8baaa49c311d23750f129fc01c8bb37dcb386ee59d83c778452bfd0a6365d}
+    sha256: f8000d96176816b4b0a891bf1a7cf71bb2a52200d2224ee60087c09661c56655
     sheet: C
     tool: ChatGPT (user Drive pipeline)
   - bare:
