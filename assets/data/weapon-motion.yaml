@@ -498,6 +498,10 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+  # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
+  # rule), so its weapon is not shown on it.
+  hiddenStaff:
+    legionnaire: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
 # D-HW48: a class without a `preview` shows its `copyOf` class's (classes.yaml); an `override` is never inherited.

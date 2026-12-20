@@ -308,11 +308,15 @@ describe('D-HW38: the real data', () => {
     const v = view(cls);
     v.setWeapon(staff);
     const hidden: string[] = [];
-    const played = `attack_${heroKeys(m, cls, staff, sheet(cls).poses ?? []).keys}`;
+    // pass RA: a sheet with no profile keys (a new class's) plays the core attack frames
+    const keys = heroKeys(m, cls, staff, sheet(cls).poses ?? []).keys;
+    const played = keys === 'attack' ? 'attack_core' : `attack_${keys}`;
     expect(rowOf(cls), `${cls}: the weapon hand of the attack its staff plays`).toHaveProperty(played);
     for (const [a] of Object.entries(rowOf(cls))) {
       if (a.startsWith('attack_') && a !== played) continue;     // D-HW43: heavy keys where the sheet has them, else slash
       for (const f of hands.animations[a]) {
+        // pass RA: a new class's sheet has no run, item, offhand ... keys: only the frames it carries are shown
+        if (sheet(cls).moves && !sheet(cls).poses?.includes(f)) continue;
         v.show(f, false, a);
         if (!v.box && !(f in listed)) hidden.push(`${a}/${f}`);
       }
