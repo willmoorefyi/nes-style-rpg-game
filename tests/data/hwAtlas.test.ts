@@ -43,9 +43,9 @@ describe('pass HW: the committed @hw sheets', () => {
     // THE one count of the HW tests (D-HW48): the classic 12 today. It grows with each new class's `@hw` sheet
     // (docs/HERO_NEW_CLASS_ART_PLAN.md: the pilot pairs first); every other HW test takes its classes from `hwClasses`.
     // Pass RA: 14 with the legionnaire and the centurion, the first pair imported in the new-class form (move keys,
-    // no profile keys).
+    // no profile keys); 16 with the hunter and the ranger (RA2).
     expect(classic).toHaveLength(12);
-    expect(HW).toHaveLength(14);
+    expect(HW).toHaveLength(16);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;
@@ -89,7 +89,11 @@ describe('pass HW: the committed @hw sheets', () => {
     if (hold.families.length === 0) {
       expect(Object.keys(hold.frames)).toEqual([]);
       // D-HW42b: a class with flail keys has the nunchaku's own group
-      expect(hold.groups!.map((g) => g.name).filter((n) => n !== 'nunchaku')).toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
+      // pass RA (RA2): a new class's own further groups (the hunter pair's bow and long gun) come before `fist`
+      expect(hold.groups!.map((g) => g.name).filter((n) => !['nunchaku', 'bow', 'longgun'].includes(n)))
+        .toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
+      const own = hold.groups!.map((g) => g.name).filter((n) => ['bow', 'longgun'].includes(n));
+      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : []);
     }
     const bands = Math.ceil(hero.poses.length / (s.cols ?? hero.poses.length));
     // HW-F F4 (the staff group is on): one table a hold group beside the sword table (`groups`); a group row may be
