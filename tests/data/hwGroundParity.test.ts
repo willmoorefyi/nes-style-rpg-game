@@ -179,8 +179,9 @@ describe('RA-F off-hand ground rule: the runtime and the review twin agree on ev
       expect(Math.round(p.y) + fr[3] - (foot + 1), at).toBeLessThanOrEqual(BEYOND_RULE[at] ?? rule.tolerance);
       if (raw.index !== p.index || raw.y !== v.box?.y) moved.push(at);
     });
-    // the logged defect: the barbarian's off axe went through the floor on keys 5 and 6 and their bridges
-    for (const f of ['mv_cross_k5', 'mv_cross_b5', 'mv_cross_k6', 'mv_cross_b6']) expect(moved).toContain(`barbarian hand_axe ${f}`);
+    // the logged defect: the barbarian's off axe went through the floor on keys 5 and 6 and their bridges. On the
+    // corrected sheet (C7) key 6's off fist is higher: its hand axe is within the tolerance as recorded (2 px), unmoved
+    for (const f of ['mv_cross_k5', 'mv_cross_b5', 'mv_cross_b6']) expect(moved).toContain(`barbarian hand_axe ${f}`);
     expect(moved.length).toBeGreaterThanOrEqual(10);
   });
 });

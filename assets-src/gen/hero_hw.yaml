@@ -72,7 +72,7 @@ barbarian:
   - bare:
       file: user_art/barbarian/hw/hw-barbarian-c-bare.png
       keys: [MV_CROSS_K1, MV_CROSS_K2, MV_CROSS_K3, MV_CROSS_K4, MV_CROSS_K5, MV_CROSS_K6]
-      sha256: 457fb4cdbf94f31ee8b97394008d7773e4015d4d498a084284470258e0b2dfc5
+      sha256: 7c732b97fc62e47abc7e68ea88c33428be17e553c87e55fed0e0b0101da1addb
     copies: []
     file: user_art/barbarian/hw/hw-barbarian-c.png
     job: c
@@ -102,7 +102,7 @@ barbarian:
       keys: [MV_CROSS_K1, MV_CROSS_K2, MV_CROSS_K3, MV_CROSS_K4, MV_CROSS_K5, MV_CROSS_K6]
       shaft: '#FFFF00'
       tip: '#0000FF'
-    sha256: dc8531c5187ec2252f89cfa3fe731a57d0ce0130ddd0ef7929a1ab335eae1a3f
+    sha256: df8c2d05cb89fe1a4fc5ff26391d547c26669e9b677576b3847300b02981d3ad
     sheet: C
     tool: ChatGPT (user Drive pipeline)
   - bare:
