@@ -8,6 +8,8 @@ import type { Direction } from '../rendering/SpriteAnimation.js';
 import { fieldMapLoader } from './fieldTravel.js';
 import { parseBoosts, type Boosts } from '../core/Boosts.js';
 import { heroMotionPreview, setHeroAnim, type HeroAnimMode } from '../scenes/battle/weapon/heroMotionPreview.js';
+import { PreviewWeapons } from '../data/PreviewWeapons.js';
+import { weaponArt } from '../rendering/WeaponArt.js';
 
 export interface DebugScenario {
   id: string;
@@ -40,7 +42,8 @@ export interface DebugScenario {
   fieldMode?: FieldMode;
   /** Boosts for a battle scenario (src/core/Boosts.ts), e.g. `{ alwaysEscape: true }` (run_away); the rest default. */
   boosts?: Partial<Boosts>;
-  /** Pass HW P1: every redrawn hero loops its motions (`profiles`) or every weapon it can equip (`weapons`). */
+  /** Pass HW P1: every redrawn hero loops its motions (`profiles`) or every weapon it can equip (`weapons`).
+   *  Pass RA E9: `moves` loops every hero's attack moves with the preview weapons of its class families too. */
   heroAnim?: HeroAnimMode;
 }
 
@@ -132,11 +135,22 @@ export class DebugScenarioLoader {
     return { spawn: scenario.spot ? await cell(scenario.map ?? '', scenario.spot) : undefined, vehicles };
   }
 
+  /** Pass RA E9: `heroAnim: moves` needs the preview weapons and the motion data (a party of old sheets has no
+   *  weapon view to load it). A failure is logged: the loop then shows the class's own weapons, or nothing. */
+  private async loadMovePreview(): Promise<void> {
+    try {
+      await Promise.all([PreviewWeapons.load(this.game.data), weaponArt.load()]);
+    } catch (err) {
+      console.error('Debug scenario: the move preview data failed to load', err);
+    }
+  }
+
   async applyAndBattle(scenario: DebugScenario): Promise<void> {
     this.applyParty(scenario);
     if (scenario.boosts) this.game.boosts = parseBoosts(scenario.boosts);
     setHeroAnim(scenario.heroAnim ?? null);
     heroMotionPreview.reset();
+    if (scenario.heroAnim === 'moves') await this.loadMovePreview();
     const trigger = new BattleTrigger(this.game);
     // no field scene listens over the title: end this battle here, once (victory / escape: pop back to the title;
     // defeat: Game Over, which offers Load and Title only as there is no map to retry on) (S6)

@@ -18,6 +18,7 @@ import { HeroWeaponView } from './weapon/HeroWeaponView.js';
 import { frameIndex } from './weapon/heroFrames.js';
 import { profileFrame } from './weapon/profileChoreography.js';
 import { classOfSheet, heroKeys, heroWeapon } from './weapon/weaponProfiles.js';
+import { resolveMove, type ResolvedMove } from '../../data/attackMoves.js';
 import { setHeroWeaponBoxes } from './heroBody.js';
 
 export class PartySpriteView {
@@ -73,12 +74,24 @@ export class PartySpriteView {
     return heroWeapon(this.party[i]?.getEquipped('weapon') ?? null, opts);
   }
 
-  /** The frame name member i shows for `pose` (an @hw sheet: through its weapon profile). */
+  /** The class member i's weapon-motion rows are read for: its redrawn sheet's, else its own id. */
+  private classOf(i: number): string {
+    const hero = this.arts[i]?.hero;
+    return hero ? classOfSheet(hero.id) : this.party[i]?.classData.id ?? '';
+  }
+
+  /** Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1): the attack move member i plays with the weapon it shows, or null (its
+   *  class has no moves, or the motion data is not loaded). */
+  moveOf(i: number): ResolvedMove | null {
+    return i >= 0 && i < this.party.length ? resolveMove(this.art.motion, this.classOf(i), this.weaponOf(i)?.family ?? null) : null;
+  }
+
+  /** The frame name member i shows for `pose` (an @hw sheet: through its weapon profile, or its move's keys). */
   frameName(i: number, pose: string): string {
     const hero = this.arts[i]?.hero;
     const want = this.frameOverride.get(i) ?? pose;
     if (!hero) return want;
-    const keys = heroKeys(this.art.motion, classOfSheet(hero.id), this.weaponOf(i), hero.poses).keys;
+    const keys = heroKeys(this.art.motion, this.classOf(i), this.weaponOf(i), hero.poses).keys;
     return hero.poses[frameIndex(hero.poses, profileFrame(want, keys))] ?? 'ready';
   }
 
@@ -93,12 +106,15 @@ export class PartySpriteView {
       const name = this.frameName(i, pose);
       tex = art.hero.textures[art.hero.poses.indexOf(name)] ?? art.frames[0];
       if (view) {
-        view.setWeapon(this.weaponOf(i));
+        const mv = this.moveOf(i);   // pass RA: a class with moves holds a weapon outside its lists by its fallback group
+        view.setWeapon(this.weaponOf(i), mv ? { group: mv.group, only: mv.groupOnly } : undefined);
         view.show(name, stone, this.frameOverride.has(i) ? this.animOverride.get(i) : undefined);
         setHeroWeaponBoxes(sprite, view.boxAt(this.frameName(i, 'attack')), view.box);
       }
     } else {
-      tex = art.frames[BATTLE_POSES.indexOf(pose)] ?? art.frames[0];
+      // pass RA E9: the preview's frame on an old sheet too (a core pose; any other name keeps the battle's pose)
+      const over = BATTLE_POSES.indexOf(this.frameOverride.get(i) as BattlePose);
+      tex = art.frames[over >= 0 ? over : BATTLE_POSES.indexOf(pose)] ?? art.frames[0];
     }
     REST_TEXTURES.set(sprite, art.frames[0]);
     sprite.texture = stone ? stoneTextures.of(tex) : tex;

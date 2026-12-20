@@ -6001,6 +6001,19 @@
   gold: 100
   enemies: [goblin]
   heroAnim: weapons
+# pass RA (docs/REMIX_ATTACK_PLAN.md RA1, E9): the legionnaire pair's attack moves, looping in place. heroAnim: moves
+# plays, per hero, the preview weapons of its class families (weapon-motion.yaml `classFamilies`: the preview spear of
+# preview-weapons.yaml), then every weapon it can equip, then bare hands, each on the move it resolves to. Until the
+# pair's new sheet and its `attackMoves` row land, both heroes loop their old sheet's core attack poses.
+- id: ra_legionnaire
+  name: "RA1 - legionnaire and centurion, their attack moves looping (sword, the preview spear, bare hands)"
+  party:
+    - { class: legionnaire, name: LEGN, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: centurion, name: CENT, level: 30, equipment: [long_sword, iron_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

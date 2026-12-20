@@ -3,16 +3,23 @@
  * with a redrawn sheet loop in place: `profiles` plays each motion its class reaches once (slash, heavy, thrust,
  * a staff's heavy or bludgeon, punch bare-handed), `weapons` every FF1 weapon it can equip, then bare hands. The battle
  * itself runs on; only the shown frame and the held weapon are overridden.
+ * Pass RA (docs/REMIX_ATTACK_PLAN.md E9): `moves` loops a class's attack moves: the preview weapons of its
+ * `classFamilies` (weapon-motion.yaml; src/data/PreviewWeapons.ts), then every weapon it can equip, then bare hands,
+ * each on the move it resolves to (the move's own sequence). A class without moves, or a sheet without a move's keys,
+ * plays the family's profile keys down to the core attack key, so a hero whose new sheet has not landed still loops.
  */
 import type { CharacterClassData, ItemData } from '../../../types/index.js';
 import type { MotionProfile, WeaponMotionData } from '../../../types/weapons.js';
 import { ItemRegistry } from '../../../data/ItemRegistry.js';
-import { drawnOf, resolveProfile, sheetProfiles } from '../../../data/heroProfiles.js';
+import { profileFor, resolveProfile, sheetProfiles } from '../../../data/heroProfiles.js';
+import { hitStep } from '../../../data/attackMoves.js';
+import { PreviewWeapons } from '../../../data/PreviewWeapons.js';
 import { weaponArt } from '../../../rendering/WeaponArt.js';
-import { profileSequence, sequenceLength, type SequenceStep } from './profileChoreography.js';
+import { moveSequence, profileSequence, profileSteps, sequenceLength, type SequenceStep } from './profileChoreography.js';
+import { heroKeys } from './weaponProfiles.js';
 import type { PartySpriteView } from '../partySpriteView.js';
 
-export type HeroAnimMode = 'profiles' | 'weapons';
+export type HeroAnimMode = 'profiles' | 'weapons' | 'moves';
 
 let mode: HeroAnimMode | null = null;
 
@@ -20,13 +27,27 @@ let mode: HeroAnimMode | null = null;
 export function setHeroAnim(m: HeroAnimMode | null): void { mode = m; }
 export function heroAnimMode(): HeroAnimMode | null { return mode; }
 
-export interface PlayItem { weapon: ItemData | null; profile: MotionProfile; seq: SequenceStep[] }
+/** `anim`: the animation its frames play in (weapon-motion.yaml `weaponHands.animations`; a move's `attack_mv_<id>`). */
+export interface PlayItem { weapon: ItemData | null; profile: MotionProfile | 'attack'; seq: SequenceStep[]; anim: string }
 
-/** The loop of one class: its weapons (or one per profile) in items.yaml order, then bare hands. */
+/** The loop of one class: its weapons (or one per profile) in items.yaml order, then bare hands. `moves`: the
+ *  `preview` weapons of its class families first. */
 export function playlist(m: HeroAnimMode, cls: Pick<CharacterClassData, 'id' | 'copyOf'>, weapons: readonly ItemData[],
-  motion: WeaponMotionData, poses: readonly string[]): PlayItem[] {
+  motion: WeaponMotionData, poses: readonly string[], preview: readonly ItemData[] = []): PlayItem[] {
   const has = sheetProfiles(poses);
   const usable = weapons.filter((w) => w.type === 'weapon' && w.family && w.usableBy.includes(cls.copyOf ?? cls.id));
+  if (m === 'moves') {
+    const fams = motion.classFamilies?.[cls.id] ?? [];
+    return [...fams.flatMap((f) => preview.filter((w) => w.family === f)), ...usable, null].map((w) => {
+      const family = w?.family ?? null;
+      const hk = heroKeys(motion, cls.id, w, poses);
+      // a class without moves (or with none drawn): the three keys on the timing of the profile it plays
+      const profile = hk.profile === 'attack' ? profileFor(motion, cls.id, family, has) : hk.profile;
+      const steps = hk.move ? hk.move.move.sequence : profileSteps(motion.profiles[profile]);
+      return { weapon: w, profile: hk.profile, seq: moveSequence(hk.keys, steps, hk.move ? hitStep(hk.move.move) : 2),
+        anim: hk.keys === 'attack' ? 'attack_core' : `attack_${hk.keys}` };   // a move's keys: attack_mv_<id>
+    });
+  }
   const out: PlayItem[] = [];
   const seen = new Set<MotionProfile>();
   for (const w of [...usable, null]) {
@@ -35,7 +56,7 @@ export function playlist(m: HeroAnimMode, cls: Pick<CharacterClassData, 'id' | '
     if (fellBack || keys === 'attack' || profile === 'attack') continue;
     if (m === 'profiles' && seen.has(profile)) continue;
     seen.add(profile);
-    out.push({ weapon: w, profile, seq: profileSequence(keys, motion.profiles[profile]) });
+    out.push({ weapon: w, profile, seq: profileSequence(keys, motion.profiles[profile]), anim: `attack_${keys}` });
   }
   return out;
 }
@@ -66,16 +87,17 @@ class HeroMotionPreview {
     if (!mode || !weaponArt.motion) return;
     this.clock += dt;
     classes.forEach((cls, i) => {
-      const poses = view.heroPoses(i);
+      // an old sheet (no named frames) loops in `moves` only: its core attack poses
+      const poses = view.heroPoses(i) ?? (mode === 'moves' ? [] : null);
       if (!poses) return;
       let list = this.lists.get(i);
-      if (!list) this.lists.set(i, list = playlist(mode!, cls, ItemRegistry.getAllByType('weapon'), weaponArt.motion!, poses));
+      if (!list) this.lists.set(i, list = playlist(mode!, cls, ItemRegistry.getAllByType('weapon'), weaponArt.motion!, poses, PreviewWeapons.all()));
       const at = playAt(list, this.clock + i * 9);
       if (!at) return;
       view.weaponOverride.set(i, at.item.weapon);
       view.frameOverride.set(i, at.step.frame);
       // D-HW38: the attack's frames play in its animation (weapon-motion.yaml weaponHands.animations)
-      view.animOverride.set(i, `attack_${drawnOf(at.item.profile)}`);
+      view.animOverride.set(i, at.item.anim);
     });
   }
 

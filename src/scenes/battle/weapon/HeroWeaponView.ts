@@ -25,7 +25,7 @@ import { midFramesCached, midGrip, midGripFor, type MidPose } from './midGrip.js
 import { classOfSheet } from './weaponProfiles.js';
 import { handGrip } from './weaponHands.js';
 import { carryGripFor } from './carryGrip.js';
-import { bladeGrip, holdOf, placeHold, type BladeGrip, type HoldPlace } from './bladeHold.js';
+import { bladeGrip, holdOf, placeHold, type BladeGrip, type HoldPlace, type HoldVia } from './bladeHold.js';
 import { twoStickApplies, twoStickLayout } from './twoStick.js';
 import { TwoStickSprites } from './TwoStickSprites.js';
 
@@ -36,7 +36,7 @@ export class HeroWeaponView {
   private placed: Placement | null = null;
   private barOn = false;
   private fistOn = false;
-  private item: ItemData | null = null;
+  private item: ItemData | null = null; private via: HoldVia | undefined;
   /** D-HW38: the animation the shown frame plays in (weaponHands.ts `animationOf`), or undefined (unknown). */
   private anim: string | undefined;
   /** HW-F: how the shown frame's hold row is placed (bladeHold.ts `placeHold`), or undefined (no hold applied). */
@@ -60,7 +60,8 @@ export class HeroWeaponView {
     this.order();
   }
 
-  setWeapon(item: ItemData | null): void { this.item = item; }
+  /** Pass RA: `via`, the fallback hold group of a class with attack moves (bladeHold.ts `holdTableFor`). */
+  setWeapon(item: ItemData | null, via?: HoldVia): void { this.item = item; this.via = via; }
   get weaponItem(): ItemData | null { return this.item; }
 
   /** Show frame `name` (a column of the sheet): the weapon at its grip, the fist patch, or nothing.
@@ -148,7 +149,7 @@ export class HeroWeaponView {
    *  `show` and `boxAt` both come through here, so the lunge's reach follows the hold too. */
   private gripAt(name: string, anim: string | undefined): BladeGrip<Texture> {
     const hands = this.art.motion?.weaponHands;
-    return bladeGrip(this.hero, this.item?.family, name, hands, anim)
+    return bladeGrip(this.hero, this.item?.family, name, hands, anim, this.via)
       ?? handGrip(hands, classOfSheet(this.hero.id), name, anim, this.hero.grips[name]);
   }
 

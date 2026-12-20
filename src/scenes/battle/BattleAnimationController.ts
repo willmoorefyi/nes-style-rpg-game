@@ -5,9 +5,9 @@ import type { ActionResult, BattleStateMachine, DamageEvent, NextActionInfo } fr
 import type { BattleDisplayManager } from './BattleDisplayManager.js';
 import type { Window } from '../../ui/Window.js';
 import { TurnList } from './TurnList.js';
-import { advanceAt, advanceFrames, returnAt, RETURN_FRAMES, parseAttackOverride, pickAttackStyle, castAt, castReturnAt, CAST_FRAMES, type AttackFrame,
-  type AttackStyle, MIN_ATTACK_REACH } from './attackChoreography.js';
-import { emitActionSounds, measureReach } from './actionHelpers.js';
+import { RETURN_FRAMES, castAt, castReturnAt, CAST_FRAMES, type AttackFrame, type AttackStyle } from './attackChoreography.js';
+import { PartyAttackTimeline } from './partyAttackTimeline.js';
+import { emitActionSounds } from './actionHelpers.js';
 import { ActionNumbers } from './actionNumbers.js';
 import { BattleEffects } from './BattleEffects.js';
 import { ACTION_BEAT_FRAMES, ANNOUNCE_FRAMES, RESULT_FRAMES, ROUND_END_FRAMES, ConfirmSkip, holdFrames } from './battleTiming.js';
@@ -30,16 +30,13 @@ export class BattleAnimationController {
   animActorSprite: Container | null = null;
   animActorOrigX = 0;
   animActorOrigY = 0;
-  /** Melee choreography for the current party attack: drawn at random per attack unless `?attack=` forces one. */
-  attackStyle: AttackStyle = 'lunge';
-  attackOverride: AttackStyle | null = typeof location === 'undefined' ? null : parseAttackOverride(location.search);
-  /** Random source for the attack style (tests inject a fixed one). */
-  attackRng: () => number = Math.random;
-  private lastAdvance: AttackFrame = { dx: 0, dy: 0, pose: 'ready' };
-  /** BA-9: how far this melee attack advances: from the attacker's place in line to the target's right edge. */
-  attackReachPx = MIN_ATTACK_REACH;
-  /** U3: how far down (or up, < 0) it moves to meet the target's feet row. */
-  attackRisePx = 0;
+  /** The current party Fight's timeline (pass RA E3): its path (random, `?attack=`, or the class's move), reach and timing. */
+  readonly attack = new PartyAttackTimeline();
+  get attackStyle(): AttackStyle { return this.attack.style; }
+  get attackOverride(): AttackStyle | null { return this.attack.override; }
+  set attackOverride(style: AttackStyle | null) { this.attack.override = style; }
+  set attackRng(rng: () => number) { this.attack.rng = rng; }
+  get attackReachPx(): number { return this.attack.reachPx; }
   /** The sprite the current action aims at (for the miss number), or null. */
   private targetSprite: Container | null = null;
   animMessages: { text: string }[] = [];
@@ -122,11 +119,10 @@ export class BattleAnimationController {
           if (this.animActorSprite) {
             this.animActorOrigX = this.animActorSprite.x;
             this.animActorOrigY = this.animActorSprite.y;
-            this.lastAdvance = { dx: 0, dy: 0, pose: 'ready' };
-            if (info.actionType === 'fight') {
-              this.attackStyle = this.attackOverride ?? pickAttackStyle(this.attackRng);
-              ({ dx: this.attackReachPx, dy: this.attackRisePx } = measureReach(this.animActorSprite, this.targetSprite));
-            }
+            this.attack.reset();
+            // pass RA: a class with attack moves plays the move its weapon resolves to (the display's party view knows it)
+            if (info.actionType === 'fight') this.attack.begin(this.animActorSprite, this.targetSprite, found!.isEnemy ? null
+              : this.display.party?.moveOf(this.display.partySprites.indexOf(this.animActorSprite)) ?? null);
             // spells and items gather in place first; every party action then poses frame by frame in step_forward
             if (!found!.isEnemy && info.actionType !== 'fight' && !this.lostTurn) this.display.setActorPose(this.animActorSprite, 'cast_gather');
           }
@@ -143,11 +139,11 @@ export class BattleAnimationController {
       }
       case 'step_forward': {
         const melee = this.currentActionInfo?.actionType === 'fight';
-        const frames = melee ? advanceFrames(this.attackStyle) : CAST_FRAMES;
+        const frames = melee ? this.attack.advanceFrames : CAST_FRAMES;
         this.animTimer += dt;
         if (confirmSkip) this.animTimer = frames;
         const rise = { rise: this.display.isRising(this.animActorSprite) };   // D-K3: an acting kneeler rises first
-        this.placeActor(melee ? advanceAt(this.attackStyle, this.animTimer, { dx: this.attackReachPx, dy: this.attackRisePx }, rise) : castAt(this.animTimer, rise));
+        this.placeActor(melee ? this.attack.advanceAt(this.animTimer, rise) : castAt(this.animTimer, rise));
         // BA-9: the action resolves on the contact frame itself, so the number and the result line meet the blow
         if (this.animTimer >= frames) this.resolveAction();
         break;
@@ -184,12 +180,12 @@ export class BattleAnimationController {
         break;
       }
       case 'step_back': {
+        const fight = this.currentActionInfo?.actionType === 'fight' || !this.currentActionInfo;
+        const frames = fight ? this.attack.returnFrames : RETURN_FRAMES;
         this.animTimer += dt;
-        if (confirmSkip) this.animTimer = RETURN_FRAMES;
-        this.placeActor(this.currentActionInfo?.actionType === 'fight' || !this.currentActionInfo
-          ? returnAt(this.lastAdvance, this.animTimer, this.attackStyle)
-          : castReturnAt(this.lastAdvance, this.animTimer), false);
-        if (this.animTimer >= RETURN_FRAMES) {
+        if (confirmSkip) this.animTimer = frames;
+        this.placeActor(fight ? this.attack.returnAt(this.animTimer) : castReturnAt(this.attack.last, this.animTimer), false);
+        if (this.animTimer >= frames) {
           if (this.animActorSprite) this.animActorSprite.position.set(this.animActorOrigX, this.animActorOrigY);
           this.completeAction();
         }
@@ -269,7 +265,7 @@ export class BattleAnimationController {
     if (!this.animActorSprite) return;
     this.animActorSprite.position.set(this.animActorOrigX + f.dx, clampHeroY(this.animActorSprite, this.animActorOrigY + f.dy));
     this.display.setActorPose(this.animActorSprite, f.pose);
-    if (remember) this.lastAdvance = f;
+    if (remember) this.attack.last = f;
   }
   /** Preview pose art: fight lunges in the attack pose, magic plays the cast stance. False when there is nothing to play. */
   private startEnemyLunge(): boolean {

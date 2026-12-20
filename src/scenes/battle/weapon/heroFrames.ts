@@ -5,7 +5,7 @@
  * D-HW48 (decision N5): a sheet drawn with no run key shows its walk key for a run key (`run_a` -> `walk_a`).
  */
 import { POSE_FALLBACK, type BattlePose } from '../../../rendering/CharacterAtlas.js';
-import type { ProfileFrame } from '../../../types/weapons.js';
+import type { MoveKeys, ProfileFrame } from '../../../types/weapons.js';
 import { runAlias } from './heroCycles.js';
 
 /** The ATB keys a redrawn sheet carries (read by the Remix ATB, not by today's engine). */
@@ -13,8 +13,9 @@ export const ATB_FRAMES = ['ready_gauge', 'victory_b', 'defend', 'walk_a', 'walk
   'chant_b', 'item', 'evade', 'run_a', 'run_b', 'run_c', 'run_d'] as const;   // walk_c/d, run_c/d: a four-key sheet (D-HW42)
 export type AtbFrame = typeof ATB_FRAMES[number];
 
-/** A profile's bridge frames: `<p>_b1` ready -> k1, `<p>_b2` k2 -> k3, `<p>_b3` k3 -> ready. */
-export type BridgeFrame = `${'slash' | 'heavy' | 'thrust' | 'flail' | 'punch' | 'bow' | 'gun'}_b${1 | 2 | 3}`;
+/** A profile's bridge frames: `<p>_b1` ready -> k1, `<p>_b2` k2 -> k3, `<p>_b3` k3 -> ready. Pass RA: a move's are
+ *  `mv_<id>_b1` .. `b3` (docs/REMIX_ATTACK_PLAN.md 5.1). */
+export type BridgeFrame = `${'slash' | 'heavy' | 'thrust' | 'flail' | 'punch' | 'bow' | 'gun' | MoveKeys}_b${1 | 2 | 3}`;
 
 export type HeroFrame = BattlePose | ProfileFrame | BridgeFrame | AtbFrame;
 

@@ -11,6 +11,7 @@
  * drawn across the torso). READY with no animation given plays as the idle frame.
  */
 import type { WeaponHand, WeaponHandsData } from '../../../types/weaponHands.js';
+import { MOVE_FRAME } from '../../../types/attackMoves.js';
 import { classRow } from '../../../data/classRows.js';
 import { angleIndex, type Grip } from './gripPlacement.js';
 
@@ -18,6 +19,8 @@ import { angleIndex, type Grip } from './gripPlacement.js';
  *  else undefined (READY with no animation given: the frame's default grip applies). */
 export function animationOf(h: WeaponHandsData | undefined, frame: string, anim?: string): string | undefined {
   if (!h) return undefined;
+  const mv = MOVE_FRAME.exec(frame);                    // pass RA: a move's frame plays in its own animation
+  if (mv) return `attack_mv_${mv[1]}`;
   if (anim !== undefined && h.animations[anim]?.includes(frame)) return anim;
   let owner: string | undefined;
   for (const [a, frames] of Object.entries(h.animations)) {

@@ -47,20 +47,28 @@ export interface BladeHold {
   families: string[]; overRow?: number; frames: Record<string, BladeHoldRow>; groups?: BladeHoldGroup[];
 }
 
-/** HW-F: the table of the sheet that holds a weapon of `family`: the sheet's own (sword, katana) or a group's. */
-export function holdTableFor(hold: BladeHold | undefined, family: string | undefined):
+/** Pass RA (docs/REMIX_ATTACK_PLAN.md 5.1 "Hold group"): the hold group a class with attack moves falls back to: a
+ *  family with no table on the sheet takes the table named `group`; with `only` (the class's fallback move) every
+ *  family does. */
+export interface HoldVia { group: string; only?: boolean }
+
+/** HW-F: the table of the sheet that holds a weapon of `family`: the sheet's own (sword, katana) or a group's.
+ *  Pass RA: `via`, the fallback group of a class with attack moves (a sheet without that group: the family's own). */
+export function holdTableFor(hold: BladeHold | undefined, family: string | undefined, via?: HoldVia):
   (Pick<BladeHold, 'families' | 'frames'> & HoldPlace) | null {
   if (!hold || family === undefined) return null;
+  const named = via ? hold.groups?.find((g) => g.name === via.group) ?? null : null;
+  if (named && via?.only) return named;
   if (hold.families.includes(family)) return hold;
-  return hold.groups?.find((g) => g.families.includes(family)) ?? null;
+  return hold.groups?.find((g) => g.families.includes(family)) ?? named;
 }
 
 /** The sheet's hold row of `frame` for a weapon of `family`; null when the sheet has no table, the family is not
  *  opted in or the frame has no row (the recorded grip and the weapon hand rules apply).
  *  HW-F: inside animation `anim` a row keyed `<frame>@<anim>` wins over the frame's own. */
 export function bladeHoldFor(hold: BladeHold | undefined, family: string | undefined, frame: string,
-  anim?: string): BladeHoldRow | null {
-  const table = holdTableFor(hold, family);
+  anim?: string, via?: HoldVia): BladeHoldRow | null {
+  const table = holdTableFor(hold, family, via);
   if (!table) return null;
   // an own key only: a frame name must never resolve to something on Object.prototype
   const own = (k: string): BladeHoldRow | null => (Object.prototype.hasOwnProperty.call(table.frames, k) ? table.frames[k] : null);
@@ -108,11 +116,11 @@ export interface BladeHoldSheet<T> { poses: string[]; bladeHold?: BladeHold; ove
  * `mid` and `minHead` for `placeHold` (read it through `holdOf`).
  */
 export function bladeGrip<T>(sheet: BladeHoldSheet<T>, family: string | undefined, frame: string,
-  hands: WeaponHandsData | undefined, anim: string | undefined): BladeGrip<T> | null {
+  hands: WeaponHandsData | undefined, anim: string | undefined, via?: HoldVia): BladeGrip<T> | null {
   const a = handAnimationOf(hands, frame, anim);
-  const row = bladeHoldFor(sheet.bladeHold, family, frame, a);
+  const row = bladeHoldFor(sheet.bladeHold, family, frame, a, via);
   if (!row) return null;
-  const table = holdTableFor(sheet.bladeHold, family);
+  const table = holdTableFor(sheet.bladeHold, family, via);
   const over = row.over && row.z === 'front' ? sheet.overs?.[sheet.poses.indexOf(frame)] ?? null : null;
   const hold: HoldPlace = { ...(row.plant ? { plant: true } : {}),
     ...(row.mid !== undefined ? { mid: row.mid } : table?.mid !== undefined ? { mid: table.mid } : {}),
