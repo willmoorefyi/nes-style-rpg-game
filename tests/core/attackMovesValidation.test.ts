@@ -69,7 +69,21 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
 describe('pass RA E2: the attack moves validator', () => {
   it('the live data: the legionnaire pair has its rows and no override; the fencer pair keeps its override until its moves land', () => {
     const live = MOTION.attackMoves!;
-    expect(Object.keys(live).sort()).toEqual(['centurion', 'legionnaire']);
+    expect(Object.keys(live).sort()).toEqual(['centurion', 'hunter', 'legionnaire', 'ranger']);
+    // RA2, the hunter pair: a shot in place whose arrow resolves the action on arrival, a cut on the fallback, and
+    // the ranger's thrown spear (the weapon's own sprite flies; key 3 hides the overlay)
+    expect([live.hunter.fallback, live.hunter.fallbackGroup, Object.keys(live.hunter.moves)]).toEqual(['cut', 'knife', ['shoot', 'cut']]);
+    expect(live.hunter.moves.shoot).toMatchObject({ families: ['bow', 'crossbow'], path: 'place', place: 'held',
+      projectile: { sprite: 'arrow', fromStep: 3 }, effects: [{ step: 'arrival', effect: 'arrow' }] });
+    expect(live.hunter.moves.shoot.sequence[1]).toMatchObject({ key: 2, overlay: 'drawn' });
+    expect(live.hunter.moves.cut).toMatchObject({ families: ['knife'], path: 'dash', effects: [{ step: 2, effect: 'slash' }] });
+    expect([live.ranger.fallback, live.ranger.fallbackGroup, Object.keys(live.ranger.moves)]).toEqual(['cut', 'knife', ['kneel_shot', 'cut', 'throw']]);
+    expect(live.ranger.moves.cut.families).toEqual(['knife', 'sword']);
+    expect(live.ranger.moves.throw).toMatchObject({ families: ['spear'], path: 'place', projectile: { sprite: 'weapon', fromStep: 3 },
+      effects: [{ step: 'arrival', effect: 'stab' }] });
+    expect(live.ranger.moves.throw.projectile?.returns).toBeUndefined();
+    expect(live.ranger.moves.throw.sequence[2]).toMatchObject({ key: 3, overlay: 'hidden' });
+    for (const id of ['hunter', 'ranger']) expect(MOTION.classes[id]?.override, id).toBeUndefined();
     expect([live.legionnaire.fallback, live.legionnaire.fallbackGroup, Object.keys(live.legionnaire.moves)]).toEqual(['stab', 'sword', ['stab']]);
     expect(live.legionnaire.moves.stab).toMatchObject({ families: ['sword', 'spear'], path: 'lunge', place: 'held', effects: [{ step: 2, effect: 'stab' }] });
     expect([live.centurion.fallback, live.centurion.fallbackGroup, Object.keys(live.centurion.moves)]).toEqual(['shield_stab', 'sword', ['shield_stab', 'overhand']]);

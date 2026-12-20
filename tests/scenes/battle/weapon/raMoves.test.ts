@@ -137,10 +137,11 @@ describe('pass RA E2: move resolution', () => {
       { id: 'cut', families: ['knife'], path: 'dash', place: 'held', keys: ['mv_cut_k1', 'mv_cut_k2', 'mv_cut_k3'], frames: [6, 6, 8], fallback: true, drawn: true },
     ]);
     expect(m.warrior.moves).toBeUndefined();
-    const live = classProfiles(ITEMS, CLASSES, MOTION, { legionnaire: sheetPoses('legionnaire'), centurion: sheetPoses('centurion') });
-    // the live data: the legionnaire pair, whose sheets draw their moves
-    expect(Object.entries(live).filter(([, c]) => c.moves).map(([id, c]) => [id, c.moves!.map((v) => [v.id, v.drawn])]))
-      .toEqual([['legionnaire', [['stab', true]]], ['centurion', [['shield_stab', true], ['overhand', true]]]]);
+    const live = classProfiles(ITEMS, CLASSES, MOTION, Object.fromEntries(['legionnaire', 'centurion', 'hunter', 'ranger'].map((c) => [c, sheetPoses(c)])));
+    // the live data: the legionnaire pair and the hunter pair (RA2), whose sheets draw their moves
+    expect(Object.fromEntries(Object.entries(live).filter(([, c]) => c.moves).map(([id, c]) => [id, c.moves!.map((v) => [v.id, v.drawn])])))
+      .toEqual({ legionnaire: [['stab', true]], centurion: [['shield_stab', true], ['overhand', true]],
+        hunter: [['shoot', true], ['cut', true]], ranger: [['kneel_shot', true], ['cut', true], ['throw', true]] });
     expect(live.legionnaire.classFamilies).toEqual(['sword', 'spear']);
     expect(live.warrior.classFamilies).toBeUndefined();
   });

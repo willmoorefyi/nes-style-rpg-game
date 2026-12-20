@@ -179,6 +179,9 @@ twoStick:
       monk: {hold: 8, pit: [31, 38], stick: [43, 40], a: 30}
       master: {hold: 8, pit: [30, 38], stick: [50, 42], a: 30}
       ninja: {hold: 8, pit: [29, 40], stick: [46, 43], a: 30}
+      # pass RA (RA2): the ranger copies the ninja's gear (a nunchaku) on its own sheet: its own points, chosen on its
+      # READY frame as the three above (the cloak's back edge is at x 57 on the stick's row)
+      ranger: {hold: 8, pit: [27, 41], stick: [48, 44], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -304,6 +307,47 @@ weaponHands:
       attack_core: {weaponHand: lead}
       attack_mv_shield_stab: {weaponHand: lead}
       attack_mv_overhand: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    hunter:
+      # Pass RA (docs/REMIX_ATTACK_PLAN.md RA2): a new class's sheet, as the legionnaire's: every frame's hold is the
+      # drawn rod's (the bow's stave in the lead hand), so no frame is overridden.
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_shoot: {weaponHand: lead}
+      attack_mv_cut: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    ranger:
+      # Pass RA (docs/REMIX_ATTACK_PLAN.md RA2): a new class's sheet, as the legionnaire's: every frame's hold is the
+      # drawn rod's (the bow's stave in the lead hand), so no frame is overridden.
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_kneel_shot: {weaponHand: lead}
+      attack_mv_cut: {weaponHand: lead}
+      attack_mv_throw: {weaponHand: lead}
       cast: {weaponHand: lead}
       kneel: {weaponHand: lead}
       walk: {weaponHand: lead}
@@ -566,6 +610,7 @@ weaponHands:
   hiddenStaff:
     legionnaire: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     centurion: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    ranger: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
 # D-HW48: a class without a `preview` shows its `copyOf` class's (classes.yaml); an `override` is never inherited.
@@ -629,7 +674,8 @@ classFamilies:
 # moves of a class; a class with a row here and a `classes.<id>.override`; a fallback move that is in place, has a
 # projectile or uses an overlay state. A sheet that does not carry a move's keys plays the family's profile above,
 # down to the core attack key, on the move's path and timing.
-# RA1: the legionnaire pair is live (its `override` above is gone); every other variant class waits for its sheet.
+# RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; every other variant class
+# waits for its sheet.
 # RA2 (plan 5.2, E4 to E6), for a class with a row only:
 # - `projectile: {sprite, fromStep, returns?, tether?}`: `sprite` is a name of `projectiles.sprites` below (arrow,
 #   shot) or `weapon` (the equipped weapon's own sprite, turned to point along its travel). It leaves as step
@@ -675,6 +721,54 @@ attackMoves:
         path: lunge
         sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: stab}]
+        place: held
+  # RA2, the hunter pair. A bow or a crossbow is shot in place: the draw (key 1), the full draw (key 2, the weapon's
+  # `drawn` sprite), the release (key 3, the arrow leaves; the action resolves when it lands). A knife cuts on a dash;
+  # any other weapon and bare hands play the cut with the knife group's grips.
+  hunter:
+    fallback: cut
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      shoot:
+        families: [bow, crossbow]
+        path: place
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 10, overlay: drawn}, {key: 3, frames: 8}]
+        projectile: {sprite: arrow, fromStep: 3}
+        effects: [{step: arrival, effect: arrow}]
+        place: held
+      cut:
+        families: [knife]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  # The ranger shoots from one knee, cuts with a knife or a sword, and throws a spear: key 3 of the throw is drawn
+  # with an empty hand (the sheet has no grip there), the spear itself flies and is back at READY.
+  ranger:
+    fallback: cut
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      kneel_shot:
+        families: [bow, crossbow]
+        path: place
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 10, overlay: drawn}, {key: 3, frames: 8}]
+        projectile: {sprite: arrow, fromStep: 3}
+        effects: [{step: arrival, effect: arrow}]
+        place: held
+      cut:
+        families: [knife, sword]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      throw:
+        families: [spear]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8, overlay: hidden}]
+        projectile: {sprite: weapon, fromStep: 3}
+        effects: [{step: arrival, effect: stab}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

@@ -277,6 +277,10 @@ describe('D-HW38: the real data', () => {
             else if (a === 'idle' && oneLayer(cls)) want = layerOfHand(spec.weaponHand);
             else want = lockLayer(cls, f) ?? want;
           }
+          // D-HW45: a tucked two-stick weapon (READY and its breathing drop, a class with a tuck row) is held
+          // upright in FRONT of the arm, whatever the hand's layer (pass RA: the ranger's READY rod is behind)
+          const tuck = m.twoStick?.tuck;
+          if (m.twoStick?.families.includes(w.family!) && tuck?.frames.includes(f) && classRow(tuck.classes, cls)) want = 'front';
           if (v.z !== want) off.push(`${a}/${f} ${w.id} ${v.z}`);
         }
       }

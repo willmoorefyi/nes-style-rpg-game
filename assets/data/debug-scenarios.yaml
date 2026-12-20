@@ -6027,8 +6027,8 @@
   gold: 100
   enemies: [goblin, goblin]
 # pass RA (RA2, E9): the hunter pair, as ra_legionnaire: the preview bow and crossbow (and, for the ranger, the
-# preview spear) of preview-weapons.yaml, then their own weapons, then bare hands. Until their sheet and their
-# `attackMoves` rows land they loop the old sheet's core attack poses.
+# preview spear) of preview-weapons.yaml, then their own weapons, then bare hands: the hunter's `shoot` and `cut`,
+# the ranger's `kneel_shot`, `cut` and `throw` (weapon-motion.yaml `attackMoves`), on their `@hw` sheets.
 - id: ra_hunter
   name: "RA2 - hunter and ranger, their attack moves looping (the preview bow and crossbow, knives, bare hands)"
   party:
@@ -6038,6 +6038,16 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
+# A normal battle, as ra_legionnaire_fight: the hunter shoots the preview bow, the ranger throws the preview spear
+# (`showWeapon`: the view and the move only; the battle maths stays on the equipped knife).
+- id: ra_hunter_fight
+  name: "RA2 - hunter (the preview bow) and ranger (the preview spear) against two goblins, a normal battle"
+  party:
+    - { class: hunter, name: HUNT, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_bow }
+    - { class: ranger, name: RNGR, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_spear }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2, E6 to E8): the dual, float and chain lines. `offhand` (debug only, no
 # equipment slot yet) is the item a `dual` class shows in its second hand once its moves land.
 - id: ra_barbarian
