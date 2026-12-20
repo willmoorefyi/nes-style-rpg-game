@@ -136,8 +136,10 @@ describe('pass RA E2: move resolution', () => {
       { id: 'cut', families: ['knife'], path: 'dash', place: 'held', keys: ['mv_cut_k1', 'mv_cut_k2', 'mv_cut_k3'], frames: [6, 6, 8], fallback: true, drawn: true },
     ]);
     expect(m.warrior.moves).toBeUndefined();
-    const live = classProfiles(ITEMS, CLASSES, MOTION);
-    expect(Object.values(live).filter((c) => c.moves).length).toBe(0);
+    const live = classProfiles(ITEMS, CLASSES, MOTION, { legionnaire: sheetPoses('legionnaire'), centurion: sheetPoses('centurion') });
+    // the live data: the legionnaire pair, whose sheets draw their moves
+    expect(Object.entries(live).filter(([, c]) => c.moves).map(([id, c]) => [id, c.moves!.map((v) => [v.id, v.drawn])]))
+      .toEqual([['legionnaire', [['stab', true]]], ['centurion', [['shield_stab', true], ['overhand', true]]]]);
     expect(live.legionnaire.classFamilies).toEqual(['sword', 'spear']);
     expect(live.warrior.classFamilies).toBeUndefined();
   });
@@ -162,17 +164,23 @@ describe('pass RA E2 / E9: the keys a sheet plays, and the clean fallback when i
     expect(heroKeys(M, 'legionnaire', sword, [...SHEET, 'mv_stab_k1', 'mv_stab_k2']).keys).toBe('slash');
   });
 
-  it('a sheet with neither (the legionnaire\'s today: no named frames) ends on the core attack key', () => {
+  it('a sheet with neither (no named frames) ends on the core attack key', () => {
     const hk = heroKeys(M, 'legionnaire', sword, []);
     expect([hk.keys, hk.profile, hk.fellBack, hk.move?.id]).toEqual(['attack', 'attack', true, 'stab']);
     expect(CHOREO.map((p) => profileFrame(p, hk.keys))).toEqual([...CHOREO]);
-    // and the live data, where the pair has no row yet: the same core key, no move
-    const live = heroKeys(MOTION, 'legionnaire', sword, []);
-    expect([live.keys, live.move]).toEqual(['attack', undefined]);
-    expect(heroKeys(MOTION, 'legionnaire', SPEAR, []).keys).toBe('attack');
-    // their override still works on a sheet with profile keys
-    expect(heroKeys(MOTION, 'legionnaire', sword, SHEET).keys).toBe('thrust');
-    expect(heroKeys(MOTION, 'centurion', sword, SHEET).keys).toBe('thrust');
+    // the live data and the built sheets: the pair plays its moves; the centurion picks by family
+    const live = (c: string, w: ItemData): unknown[] => { const k = heroKeys(MOTION, c, w, sheetPoses(c)); return [k.keys, k.fellBack, k.move?.id]; };
+    expect(live('legionnaire', sword)).toEqual(['mv_stab', false, 'stab']);
+    expect(live('legionnaire', SPEAR)).toEqual(['mv_stab', false, 'stab']);
+    expect(live('centurion', sword)).toEqual(['mv_shield_stab', false, 'shield_stab']);
+    expect(live('centurion', SPEAR)).toEqual(['mv_overhand', false, 'overhand']);
+    // a Classic weapon outside their lists and bare hands: the fallback move
+    expect(live('legionnaire', item('hand_axe'))).toEqual(['mv_stab', false, 'stab']);
+    expect(live('centurion', item('hand_axe'))).toEqual(['mv_shield_stab', false, 'shield_stab']);
+    expect(heroKeys(MOTION, 'centurion', null, sheetPoses('centurion')).move?.id).toBe('shield_stab');
+    // the pair's old override is gone: a sheet with only profile keys slashes
+    expect(heroKeys(MOTION, 'legionnaire', sword, SHEET).keys).toBe('slash');
+    expect(heroKeys(MOTION, 'centurion', sword, SHEET).keys).toBe('slash');
   });
 
   it('a move\'s frames play in its own animation, attack_mv_<id>, and take its weapon hand', () => {
@@ -304,10 +312,10 @@ describe('pass RA E3: a Fight of a class with moves plays its move', () => {
       expect(h.advance()).toBe(advanceFrames(style));
       expect([h.ctrl.attackStyle, h.ctrl.attack.move]).toEqual([style, null]);
     }
-    // and on the live data the legionnaire has no row yet: random too
+    // and on the live data the legionnaire has its row: the lunge of its stab, whatever the roll
     const h = fightHarness(() => 0.99, partyOf('legionnaire', item('long_sword'), MOTION));
     h.advance();
-    expect([h.ctrl.attackStyle, h.ctrl.attack.move]).toEqual(['leap', null]);
+    expect([h.ctrl.attackStyle, h.ctrl.attack.move?.id]).toEqual(['lunge', 'stab']);
   });
 });
 
@@ -371,15 +379,25 @@ describe('pass RA E9: the preview loop of a class\'s moves', () => {
     expect(playlist('moves', cls('ranger'), weapons(), MOTION, [], PREVIEW).slice(0, 3).map((p) => p.weapon?.id)).toEqual(['preview_bow', 'preview_crossbow', 'preview_spear']);
   });
 
-  it('today (no row, the old sheet): every item loops the core attack poses on the timing of the profile it would play', () => {
-    const list = playlist('moves', cls('legionnaire'), weapons(), MOTION, [], PREVIEW);
-    const spear = list[0];
-    expect([spear.profile, spear.anim]).toEqual(['attack', 'attack_core']);
-    expect(spear.seq).toEqual([
-      { frame: 'ready', frames: 12 }, { frame: 'atk_wind1', frames: 4 }, { frame: 'atk_wind2', frames: 8 },
-      { frame: 'attack', frames: 6, contact: true }, { frame: 'atk_follow', frames: 8 },
+  it('the live pair on its built sheets: every item loops a move of the class on the move\'s own frames and timing', () => {
+    const frames = (id: string): string[] => ['ready', `mv_${id}_b1`, `mv_${id}_k1`, `mv_${id}_k2`, `mv_${id}_b2`, `mv_${id}_k3`, `mv_${id}_b3`];
+    const leg = playlist('moves', cls('legionnaire'), weapons(), MOTION, sheetPoses('legionnaire'), PREVIEW);
+    expect(leg[0].weapon?.id).toBe('preview_spear');
+    expect(leg[0].seq).toEqual([
+      { frame: 'ready', frames: 12 }, { frame: 'mv_stab_b1', frames: 4 }, { frame: 'mv_stab_k1', frames: 8, overlay: 'shown' },
+      { frame: 'mv_stab_k2', frames: 6, contact: true, overlay: 'shown' }, { frame: 'mv_stab_b2', frames: 4 },
+      { frame: 'mv_stab_k3', frames: 8, overlay: 'shown' }, { frame: 'mv_stab_b3', frames: 4 },
     ]);
-    for (const p of list) expect(p.seq.map((s) => s.frame), p.weapon?.id).toEqual(['ready', 'atk_wind1', 'atk_wind2', 'attack', 'atk_follow']);
+    for (const p of leg) expect([p.anim, p.seq.map((s) => s.frame)], p.weapon?.id).toEqual(['attack_mv_stab', frames('stab')]);
+    expect(leg.some((p) => p.weapon?.family === 'axe') && leg.some((p) => !p.weapon)).toBe(true);
+    // the centurion: the overhand with a spear (a longer wind), the shield stab with everything else
+    const cen = playlist('moves', cls('centurion'), weapons(), MOTION, sheetPoses('centurion'), PREVIEW);
+    for (const p of cen) {
+      const id = p.weapon?.family === 'spear' ? 'overhand' : 'shield_stab';
+      expect([p.anim, p.seq.map((s) => s.frame)], p.weapon?.id).toEqual([`attack_mv_${id}`, frames(id)]);
+      expect(p.seq[2].frames, p.weapon?.id).toBe(id === 'overhand' ? 10 : 8);
+    }
+    expect(cen.map((p) => p.weapon?.family)).toEqual(expect.arrayContaining(['spear', 'sword', 'axe', undefined]));
   });
 
   it('with its row and its keys: the move\'s own sequence on the move\'s frames, in the move\'s animation', () => {

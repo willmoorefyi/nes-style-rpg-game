@@ -22,6 +22,7 @@ import { type PagedBattleMeta } from '../../../../src/rendering/battleAtlasPages
 import { sliceHeroSheet, type HwSheetEntry } from '../../../../src/rendering/heroSheet.js';
 import type { ItemData } from '../../../../src/types/index.js';
 import type { WeaponHandsData } from '../../../../src/types/weaponHands.js';
+import { MOVE_ANIM, moveFrames } from '../../../../src/types/attackMoves.js';
 import { heroKeys } from '../../../../src/scenes/battle/weapon/weaponProfiles.js';
 import { blankPage, motion } from '../../../helpers/hwFixtures.js';
 import { equipClass, hwClasses } from '../../../helpers/hwClasses.js';
@@ -38,6 +39,13 @@ const hands = m.weaponHands!;
 const CLASSES = hwClasses();
 const rowOf = (cls: string): WeaponHandsData['classes'][string] => classRow(hands.classes, cls) ?? {};
 const page = blankPage(8192, 8192);
+/** The frames of an animation: the table's, or a move's own (pass RA: `attack_mv_<id>` is not in the table). */
+const framesOf = (a: string): string[] => {
+  const mv = MOVE_ANIM.exec(a);
+  return mv ? moveFrames(mv[1]) : hands.animations[a];
+};
+/** Pass RA: the move animations a sheet draws (its `moves`), each wanting a row beside the table's animations. */
+const moveAnims = (cls: string): string[] => (sheet(cls).moves ?? []).map((id) => `attack_mv_${id}`);
 
 const view = (cls: string): HeroWeaponView => {
   const wa = new WeaponArt();
@@ -223,7 +231,8 @@ describe('D-HW38: the real data', () => {
 
   it.each(CLASSES)('%s: every animation its sheet plays has exactly one weapon hand, and only those', (cls) => {
     const poses = sheet(cls).poses!;
-    const plays = Object.keys(hands.animations).filter((a) => hands.animations[a].every((f) => poses.includes(f)));
+    const plays = [...Object.keys(hands.animations).filter((a) => hands.animations[a].every((f) => poses.includes(f))), ...moveAnims(cls)];
+    for (const a of moveAnims(cls)) for (const f of framesOf(a)) expect(poses, `${cls}: ${a}`).toContain(f);
     // D-HW48: a row read through `copyOf` is the original's: it may name animations this sheet does not play (a run
     // on a sheet with no run keys), but every animation the sheet plays needs its hand; an own row is exact
     if (Object.prototype.hasOwnProperty.call(hands.classes, cls)) expect(Object.keys(rowOf(cls)).sort()).toEqual(plays.sort());
@@ -238,7 +247,7 @@ describe('D-HW38: the real data', () => {
       v.setWeapon(w);
       for (const [a, spec] of Object.entries(rowOf(cls))) {
         if (a === 'attack_punch' && w.family !== 'claw') continue;       // only claws play the punch keys
-        for (const f of hands.animations[a]) {
+        for (const f of framesOf(a)) {
           v.show(f, false, a);
           if (!v.box) continue;                                         // hidden: the H5 test below
           if (sheet(cls).grips?.[f]?.drop) continue;                     // dropped: no hand holds it
@@ -310,11 +319,12 @@ describe('D-HW38: the real data', () => {
     const hidden: string[] = [];
     // pass RA: a sheet with no profile keys (a new class's) plays the core attack frames
     const keys = heroKeys(m, cls, staff, sheet(cls).poses ?? []).keys;
+    // (and a class with moves plays its staff on a move's keys, `mv_<id>`: the animation attack_mv_<id>)
     const played = keys === 'attack' ? 'attack_core' : `attack_${keys}`;
     expect(rowOf(cls), `${cls}: the weapon hand of the attack its staff plays`).toHaveProperty(played);
     for (const [a] of Object.entries(rowOf(cls))) {
       if (a.startsWith('attack_') && a !== played) continue;     // D-HW43: heavy keys where the sheet has them, else slash
-      for (const f of hands.animations[a]) {
+      for (const f of framesOf(a)) {
         // pass RA: a new class's sheet has no run, item, offhand ... keys: only the frames it carries are shown
         if (sheet(cls).moves && !sheet(cls).poses?.includes(f)) continue;
         v.show(f, false, a);

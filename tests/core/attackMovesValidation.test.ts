@@ -67,9 +67,16 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
 });
 
 describe('pass RA E2: the attack moves validator', () => {
-  it('the live data has no row yet, and the legionnaire pair keeps its override until its moves land', () => {
-    expect(MOTION.attackMoves).toEqual({});
-    for (const id of ['legionnaire', 'centurion', 'fencer', 'duelist']) expect(MOTION.classes[id].override, id).toEqual({ sword: 'thrust' });
+  it('the live data: the legionnaire pair has its rows and no override; the fencer pair keeps its override until its moves land', () => {
+    const live = MOTION.attackMoves!;
+    expect(Object.keys(live).sort()).toEqual(['centurion', 'legionnaire']);
+    expect([live.legionnaire.fallback, live.legionnaire.fallbackGroup, Object.keys(live.legionnaire.moves)]).toEqual(['stab', 'sword', ['stab']]);
+    expect(live.legionnaire.moves.stab).toMatchObject({ families: ['sword', 'spear'], path: 'lunge', place: 'held', effects: [{ step: 2, effect: 'stab' }] });
+    expect([live.centurion.fallback, live.centurion.fallbackGroup, Object.keys(live.centurion.moves)]).toEqual(['shield_stab', 'sword', ['shield_stab', 'overhand']]);
+    expect(live.centurion.moves.shield_stab).toMatchObject({ families: ['sword'], path: 'lunge', effects: [{ step: 1, effect: 'blunt' }, { step: 2, effect: 'stab' }] });
+    expect(live.centurion.moves.overhand).toMatchObject({ families: ['spear'], path: 'lunge', effects: [{ step: 2, effect: 'stab' }] });
+    for (const id of ['legionnaire', 'centurion']) expect(MOTION.classes[id]?.override, id).toBeUndefined();
+    for (const id of ['fencer', 'duelist']) expect(MOTION.classes[id].override, id).toEqual({ sword: 'thrust' });
   });
 
   it('accepts the fixture moves (the plan\'s hunter example among them)', () => {
@@ -84,8 +91,8 @@ describe('pass RA E2: the attack moves validator', () => {
   });
 
   it('refuses a class with both an attackMoves row and a classes.<id>.override', () => {
-    expect(() => validateWeaponMotion({ ...RAW_MOTION, attackMoves: { legionnaire: FIXTURE_MOVES.legionnaire } }))
-      .toThrow(/attackMoves\.legionnaire: the class also has classes\.legionnaire\.override/);
+    expect(() => validateWeaponMotion({ ...RAW_MOTION, attackMoves: { fencer: FIXTURE_MOVES.legionnaire } }))
+      .toThrow(/attackMoves\.fencer: the class also has classes\.fencer\.override/);
     expect(() => validateWeaponMotion({ ...RAW_MOTION, attackMoves: { hunter: FIXTURE_MOVES.hunter } })).not.toThrow();
   });
 

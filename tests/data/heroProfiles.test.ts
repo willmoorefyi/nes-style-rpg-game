@@ -78,9 +78,13 @@ describe('pass HW: weapon families and motion profiles', () => {
       .toEqual({ keys: 'slash', profile: 'bludgeon', fellBack: false });
   });
 
-  it('class overrides (U3): the legionnaire and the fencer thrust with a sword', () => {
-    for (const id of ['legionnaire', 'centurion', 'fencer', 'duelist']) {
+  it('class overrides (U3): the fencer pair thrusts with a sword; the legionnaire pair\'s override went with its moves (pass RA)', () => {
+    for (const id of ['fencer', 'duelist']) {
       expect(resolveProfile(motion, id, 'sword', new Set(['slash', 'thrust'])).profile, id).toBe('thrust');
+    }
+    for (const id of ['legionnaire', 'centurion']) {
+      expect(motion.classes[id]?.override, id).toBeUndefined();
+      expect(resolveProfile(motion, id, 'sword', new Set(['slash', 'thrust'])).profile, id).toBe('slash');
     }
     expect(resolveProfile(motion, 'warrior', 'sword', new Set(['slash', 'thrust'])).profile).toBe('slash');
   });

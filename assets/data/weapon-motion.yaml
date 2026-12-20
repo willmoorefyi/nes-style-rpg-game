@@ -276,6 +276,47 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    legionnaire:
+      # Pass RA (docs/REMIX_ATTACK_PLAN.md RA1): a new class's sheet, imported from rod copies as the warrior's: every
+      # frame's hold is the drawn rod's, so no frame is overridden. Its own row (not the `copyOf` class's): it plays
+      # its moves' animations and has no run or profile keys.
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_stab: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    centurion:
+      # Pass RA (docs/REMIX_ATTACK_PLAN.md RA1): a new class's sheet, imported from rod copies as the warrior's: every
+      # frame's hold is the drawn rod's, so no frame is overridden. Its own row (not the `copyOf` class's): it plays
+      # its moves' animations and has no run or profile keys.
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_shield_stab: {weaponHand: lead}
+      attack_mv_overhand: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
     thief:
       # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
       # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
@@ -541,8 +582,6 @@ classes:
   black_wizard: {preview: mage_staff}
   red_mage: {preview: rapier}
   red_wizard: {preview: sabre}
-  legionnaire: {override: {sword: thrust}}
-  centurion: {override: {sword: thrust}}
   fencer: {override: {sword: thrust}}
   duelist: {override: {sword: thrust}}
 
@@ -590,19 +629,7 @@ classFamilies:
 # moves of a class; a class with a row here and a `classes.<id>.override`; a fallback move that is in place, has a
 # projectile or uses an overlay state. A sheet that does not carry a move's keys plays the family's profile above,
 # down to the core attack key, on the move's path and timing.
-# No class has a row yet: the legionnaire pair's lands with its sheet (RA1), and their `override` above is deleted
-# then. The pilot's row will read:
-#   legionnaire:
-#     fallback: stab
-#     fallbackGroup: sword
-#     rest: shown
-#     moves:
-#       stab:
-#         families: [sword, spear]
-#         path: lunge
-#         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
-#         effects: [{step: 2, effect: stab}]
-#         place: held
+# RA1: the legionnaire pair is live (its `override` above is gone); every other variant class waits for its sheet.
 # RA2 (plan 5.2, E4 to E6), for a class with a row only:
 # - `projectile: {sprite, fromStep, returns?, tether?}`: `sprite` is a name of `projectiles.sprites` below (arrow,
 #   shot) or `weapon` (the equipped weapon's own sprite, turned to point along its travel). It leaves as step
@@ -616,7 +643,39 @@ classFamilies:
 # - a step's `overlay`: shown (also when it names none) | hidden (no weapon drawn) | drawn (the item's second sprite,
 #   weapons-ai.json `drawn`; the normal sprite when the item has none); `rest` is the state on every frame outside a
 #   move: before its first step and from READY on.
-attackMoves: {}
+attackMoves:
+  # RA1, the pilot pair. The legionnaire stabs with a sword or a spear on the same three keys (the sword group's grips
+  # and the pole group's on its sheet); any other weapon and bare hands play the same move (the fallback).
+  legionnaire:
+    fallback: stab
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      stab:
+        families: [sword, spear]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+  # The centurion: with a sword the shield punches first (key 1, the blunt hit: the action resolves there) and the
+  # blade follows (key 2); with a spear an overhand thrust.
+  centurion:
+    fallback: shield_stab
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      shield_stab:
+        families: [sword]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 1, effect: blunt}, {step: 2, effect: stab}]
+        place: held
+      overhand:
+        families: [spear]
+        path: lunge
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).
 # `float` (the gravity line) and `mount` (the automaton line): the weapon at the frame's recorded grip point and angle,
