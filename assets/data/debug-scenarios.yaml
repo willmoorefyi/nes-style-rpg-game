@@ -6081,6 +6081,26 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# RA3, the berserker (the promoted barbarian, its own two-rod sheet): the leap and the two swings. BERS brings down a
+# long sword, then an off-hand hand axe; BERS2 holds a hand axe alone (one weapon drawn, one hit effect).
+- id: ra_berserker_fight
+  name: "RA3 - two berserkers (long sword and off-hand axe; an axe alone) against two goblins, a normal battle"
+  party:
+    - { class: berserker, name: BERS, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: hand_axe }
+    - { class: berserker, name: BERS2, level: 30, equipment: [hand_axe, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The loop of the berserker alone (ra_barbarian shows the pair): every family, an off-hand item, then an empty off hand.
+- id: ra_berserker
+  name: "RA3 - two berserkers, their attack move looping (every family; an off-hand axe, an empty off hand)"
+  party:
+    - { class: berserker, name: BERS, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: hand_axe }
+    - { class: berserker, name: BERS2, level: 30, equipment: [hand_axe, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
 - id: ra_gravity
   name: "RA3 - gravity adept and void walker, their attack moves looping (the preview orb, mace and chakram)"
   party:

@@ -382,6 +382,24 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    berserker:
+      # Pass RA (RA3): the promoted class of the barbarian, on its own two-rod sheet; the rules of the barbarian row.
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_leap_cross: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
     thief:
       # D-HW42b: imported from rod copies (as the knight): every frame's hold is the drawn rod's, in the sheet's
       # hold groups, so no frame is overridden here. The earlier rows went with the solver sheet
@@ -633,6 +651,7 @@ weaponHands:
     centurion: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     ranger: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     barbarian: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    berserker: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
 
 # Class overrides (U3, case by case; their keys are drawn in P5) and the party-creation preview weapon.
 # D-HW48: a class without a `preview` shows its `copyOf` class's (classes.yaml); an `override` is never inherited.
@@ -700,8 +719,8 @@ classFamilies:
 # moves of a class; a class with a row here and a `classes.<id>.override`; a fallback move that is in place, has a
 # projectile or uses an overlay state. A sheet that does not carry every key of a move plays the family's profile above,
 # down to the core attack key, on the move's path and timing.
-# RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; RA3: the barbarian; every
-# other variant class waits for its sheet. A move's `families` may be the literal `any` (every family).
+# RA1: the legionnaire pair is live (its `override` above is gone); RA2: the hunter pair; RA3: the barbarian and the
+# berserker; every other variant class waits for its sheet. A move's `families` may be the literal `any` (every family).
 # RA2 (plan 5.2, E4 to E6), for a class with a row only:
 # - `projectile: {sprite, fromStep, returns?, tether?}`: `sprite` is a name of `projectiles.sprites` below (arrow,
 #   shot) or `weapon` (the equipped weapon's own sprite, turned to point along its travel). It leaves as step
@@ -796,7 +815,7 @@ attackMoves:
         projectile: {sprite: weapon, fromStep: 3}
         effects: [{step: arrival, effect: stab}]
         place: held
-  # RA3, the barbarian (the berserker waits for its sheet). One move for every family (`families: any`), six keys
+  # RA3, the barbarian. One move for every family (`families: any`), six keys
   # since the first feedback round (two swings): both weapons drawn back (key 1), the main-hand weapon swung across
   # (key 2, its swipe), the main arm through and the off arm raised (key 3), the off-hand weapon swung across (key 4,
   # its swipe, drawn only when the off hand holds an item; the number and the enemy's reaction land here, `resolve`),
@@ -809,6 +828,22 @@ attackMoves:
       cross:
         families: any
         path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 6}, {key: 4, frames: 6}, {key: 5, frames: 8}, {key: 6, frames: 8}]
+        effects: [{step: 2, effect: slash, hand: main}, {step: 4, effect: slash, hand: off}]
+        resolve: 4
+        place: dual
+  # RA3, the berserker: the barbarian's two swings from a leap (`path: leap`), six keys: airborne, both weapons
+  # overhead (key 1), the main-hand weapon brought down (key 2, its swipe), the landing with the off arm still up
+  # (key 3), the off-hand weapon brought down (key 4, its swipe, drawn only when the off hand holds an item; the
+  # number and the enemy's reaction land here, `resolve`), the follow-through in a crouch (key 5), rising (key 6).
+  berserker:
+    fallback: leap_cross
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      leap_cross:
+        families: any
+        path: leap
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 6}, {key: 4, frames: 6}, {key: 5, frames: 8}, {key: 6, frames: 8}]
         effects: [{step: 2, effect: slash, hand: main}, {step: 4, effect: slash, hand: off}]
         resolve: 4

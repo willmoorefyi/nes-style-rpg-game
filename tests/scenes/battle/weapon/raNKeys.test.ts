@@ -30,6 +30,8 @@ const LIVE = RAW_MOTION.attackMoves as Record<string, unknown>;
 const SIX = motionWithMoves({ ...LIVE, barbarian: SIX_KEY_CROSS });
 const cross = SIX.attackMoves!.barbarian.moves.cross;
 const K = (n: number): string => `mv_cross_k${n}`;
+/** The live classes whose move has six keys and presents on its fourth step (the barbarian pair). */
+const SIX_KEY_CLASSES = ['barbarian', 'berserker'];
 
 beforeAll(async () => { await loadRealRegistries(); setClassCopies(CLASSES); });
 afterEach(() => { setWeaponOverlay(null); vi.restoreAllMocks(); });
@@ -61,8 +63,8 @@ describe('pass RA-F: a move of up to six keys, the pure parts', () => {
     expect([moveKeyCount(cross), hitStep(cross), resolveStep(cross), presentDelay(cross)]).toEqual([6, 2, 4, 12]);
     for (const cls of Object.keys(MOTION.attackMoves!)) {
       for (const [id, m] of Object.entries(MOTION.attackMoves![cls].moves)) {
-        // the live rows: three keys, presented on the hit, but the barbarian's six-key cross (its second swing)
-        expect([moveKeyCount(m), resolveStep(m), presentDelay(m)], `${cls}.${id}`).toEqual(cls === 'barbarian' ? [6, 4, 12] : [3, hitStep(m), 0]);
+        // the live rows: three keys, presented on the hit, but the barbarian pair's six-key moves (the second swing)
+        expect([moveKeyCount(m), resolveStep(m), presentDelay(m)], `${cls}.${id}`).toEqual(SIX_KEY_CLASSES.includes(cls) ? [6, 4, 12] : [3, hitStep(m), 0]);
       }
     }
     const late: AttackMove = { ...cross, resolve: 6 };
@@ -108,12 +110,12 @@ describe('pass RA-F: the validator\'s new rules', () => {
   };
   const steps = (...keys: number[]) => keys.map((key) => ({ key, frames: 6 }));
 
-  it('accepts the six-key row, which is the barbarian\'s live row; the other live rows have neither `resolve` nor a `hand`', () => {
+  it('accepts the six-key row, which is the barbarian\'s live row (the berserker\'s is the same from a leap); the other live rows have neither `resolve` nor a `hand`', () => {
     expect(cross.resolve).toBe(4);
     expect(cross.effects.map((e) => e.hand)).toEqual(['main', 'off']);
     expect(MOTION.attackMoves!.barbarian).toEqual(SIX.attackMoves!.barbarian);
     for (const [cls, row] of Object.entries(MOTION.attackMoves!)) {
-      if (cls === 'barbarian') continue;
+      if (SIX_KEY_CLASSES.includes(cls)) continue;
       for (const m of Object.values(row.moves)) expect([m.resolve, m.effects.some((e) => e.hand)], cls).toEqual([undefined, false]);
     }
   });

@@ -28,8 +28,11 @@ const ATLAS = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json'
 const WEAPONS = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as WeaponAtlasMeta;
 const PREVIEW = validatePreviewWeapons(parse(readFileSync('assets/data/preview-weapons.yaml', 'utf-8')));
 
-/** The classes that were live when the table was pinned. */
-export const LIVE_CLASSES = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian'] as const;
+/** The classes that were live when the table was pinned, then each class as it went live (the berserker: its rows
+ *  were added with its sheet; the earlier classes' rows did not change). */
+export const LIVE_CLASSES = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker'] as const;
+/** The classes with a `dual` move: their Fights are pinned with an off-hand axe too. */
+export const DUAL_CLASSES: readonly string[] = ['barbarian', 'berserker'];
 /** One weapon a family (the first of items.yaml, else the preview item), then bare hands. */
 export const FIGHT_FAMILIES = ['sword', 'spear', 'knife', 'axe', 'bow', 'staff'] as const;
 export const weaponOfFamily = (f: string): ItemData => {
@@ -129,13 +132,13 @@ export function fightRows(f: LiveFight): string[] {
   return out.map(([n, row]) => `${n}x ${row}`);
 }
 
-/** The table: {class: {<weapon id | unarmed>[+<off id>]/<hit | miss>: rows}}. The barbarian also with an off-hand axe. */
+/** The table: {class: {<weapon id | unarmed>[+<off id>]/<hit | miss>: rows}}. A dual class also with an off-hand axe. */
 export function liveFightTable(): Record<string, Record<string, string[]>> {
   const axe = weaponOfFamily('axe');
   return Object.fromEntries(LIVE_CLASSES.map((cls) => {
     const rows: [string, string[]][] = [];
     for (const w of [...FIGHT_FAMILIES.map(weaponOfFamily), null]) {
-      for (const off of cls === 'barbarian' ? [undefined, axe] : [undefined]) {
+      for (const off of DUAL_CLASSES.includes(cls) ? [undefined, axe] : [undefined]) {
         for (const outcome of ['hit', 'miss'] as const) {
           rows.push([`${w?.id ?? 'unarmed'}${off ? `+${off.id}` : ''}/${outcome}`, fightRows({ cls, weapon: w, off, outcome })]);
         }
