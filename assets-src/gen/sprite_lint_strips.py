@@ -68,9 +68,13 @@ def read_sheet_dir(d: Path) -> tuple[str, dict[str, np.ndarray], bool]:
         a = np.asarray(Image.open(png).convert("RGBA"))
         gw, gh = meta["grid"]
         poses = meta.get("poses") or (["kneel"] if "kneel" in js.stem else [])
+        # pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's sheet has move keys, no profile keys: its first move's
+        # three keys stand in the attack slots
+        mv = (meta.get("moves") or [None])[0]
+        hw = {**HW_FRAME, **({f"mv_{mv}_k1": "atk_wind2", f"mv_{mv}_k2": "attack", f"mv_{mv}_k3": "atk_follow"} if mv else {})}
         cols = (meta.get("layout") or [1, 1])[0]
         for i, pose in enumerate(poses):
-            name = HW_FRAME.get(pose, pose) if meta.get("pass") == "HW" else POSE_FRAME.get(pose)
+            name = hw.get(pose, pose) if meta.get("pass") == "HW" else POSE_FRAME.get(pose)
             x, y = (i % cols) * gw, (i // cols) * gh
             if name and name not in frames and y + gh <= a.shape[0] and x + gw <= a.shape[1]:
                 frames[name] = a[y:y + gh, x:x + gw].copy()

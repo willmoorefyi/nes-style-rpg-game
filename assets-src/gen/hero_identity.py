@@ -64,7 +64,9 @@ def report(cls: str, out: Path, s: int = 4) -> Path:
     old = _cells(HERE / "approved" / cls / "battle.png", OLD_POSES, 6)
     meta = json.loads((HERE / "approved" / cls / "hw" / "battle.json").read_text())
     new = _cells(HERE / "approved" / cls / "hw" / "battle.png", meta["poses"], meta["layout"][0])
-    pairs = [(o, NEW_OF.get(o, o)) for o in OLD_POSES if NEW_OF.get(o, o) in new and o in old]
+    # pass RA: a new class's sheet has no slash keys: the old attack key sits beside its first move's second key
+    new_of = {**NEW_OF, **({"attack": f"mv_{meta['moves'][0]}_k2"} if meta.get("moves") else {})}
+    pairs = [(o, new_of.get(o, o)) for o in OLD_POSES if new_of.get(o, o) in new and o in old]
     out.mkdir(parents=True, exist_ok=True)
     W = CELL * s
     im = Image.new("RGB", (len(pairs) * (2 * W + 24), W + 30), (56, 56, 66))
