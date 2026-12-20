@@ -6003,10 +6003,11 @@
   heroAnim: weapons
 # pass RA (docs/REMIX_ATTACK_PLAN.md RA1, E9): the legionnaire pair's attack moves, looping in place. heroAnim: moves
 # plays, per hero, the preview weapons of its class families (weapon-motion.yaml `classFamilies`: the preview spear of
-# preview-weapons.yaml), then every weapon it can equip, then bare hands, each on the move it resolves to. Until the
-# pair's new sheet and its `attackMoves` row land, both heroes loop their old sheet's core attack poses.
+# preview-weapons.yaml), then every weapon it can equip, then bare hands, each on the move it resolves to. The pair
+# is live: the legionnaire stabs with everything; the centurion plays the overhand with the spear and the shield stab
+# with a sword, and with an axe (outside its lists: the fallback move, held by the sword group) and bare hands.
 - id: ra_legionnaire
-  name: "RA1 - legionnaire and centurion, their attack moves looping (sword, the preview spear, bare hands)"
+  name: "RA1 - legionnaire and centurion, their attack moves looping (the preview spear, swords, an axe on the fallback, bare hands)"
   party:
     - { class: legionnaire, name: LEGN, level: 20, equipment: [long_sword, iron_armor], spells: [] }
     - { class: centurion, name: CENT, level: 30, equipment: [long_sword, iron_armor], spells: [] }
@@ -6014,6 +6015,17 @@
   gold: 100
   enemies: [goblin]
   heroAnim: moves
+# A normal battle, so a real Fight can be watched: the legionnaire's stab with a long sword, the centurion's overhand
+# with the preview spear. `showWeapon` (debug only) is the weapon a hero shows in place of its equipped one: a preview
+# item is in no inventory, so the centurion's battle maths stays on its long sword.
+- id: ra_legionnaire_fight
+  name: "RA1 - legionnaire (long sword) and centurion (the preview spear) against two goblins, a normal battle"
+  party:
+    - { class: legionnaire, name: LEGN, level: 20, equipment: [long_sword, iron_armor], spells: [] }
+    - { class: centurion, name: CENT, level: 30, equipment: [long_sword, iron_armor], spells: [], showWeapon: preview_spear }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 # pass RA (RA2, E9): the hunter pair, as ra_legionnaire: the preview bow and crossbow (and, for the ranger, the
 # preview spear) of preview-weapons.yaml, then their own weapons, then bare hands. Until their sheet and their
 # `attackMoves` rows land they loop the old sheet's core attack poses.

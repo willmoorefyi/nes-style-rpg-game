@@ -2,26 +2,22 @@
 recipe form is hero_hw_newclass.py).
 
 A sheet's `bladeHold.groups` carry each group's full family list, so the engine finds a weapon's table by its family.
-The lists are `weapon-motion.yaml` `holdGroups`; GROUP_FAMILIES is the same table (plan section 3) for a checkout
-whose data file has no `holdGroups` yet, and goes when it has.
+The lists are `weapon-motion.yaml` `holdGroups` (pass RA E1), the one table: the engine's validator reads the same rows.
 """
 from __future__ import annotations
 
 import yaml
 
 
-GROUP_FAMILIES = {"knife": ["knife", "pistol", "fan", "chakram", "tool", "flask"], "sword": ["sword", "katana", "mace"],
-                  "fencing": ["rapier"], "heavy": ["great_sword", "hammer", "axe", "scythe"],
-                  "pole": ["staff", "spear", "polearm", "harpoon"], "nunchaku": ["nunchaku", "flail", "whip", "kusarigama"],
-                  "fist": ["claw"], "longgun": ["gun", "crossbow"], "bow": ["bow"], "object": ["tome", "orb", "instrument"],
-                  "float": [], "mount": []}
 CLASSIC_GROUPS = ("sword", "knife", "fencing", "heavy", "pole")   # every sheet carries these (a Classic weapon's row)
 
 
 def families() -> dict[str, list[str]]:
     from gen.hero_hw_rows import DATA
     rows = (yaml.safe_load((DATA / "weapon-motion.yaml").read_text()) or {}).get("holdGroups")
-    return {g: list(f) for g, f in (rows or GROUP_FAMILIES).items()}
+    if not rows:
+        raise SystemExit("weapon-motion.yaml has no holdGroups: the hold-group table is read from it")
+    return {g: list(f) for g, f in rows.items()}
 
 
 def groups_for(scheme: dict) -> tuple:

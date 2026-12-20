@@ -24,6 +24,7 @@ import { contactFrame, moveSequence, profileFrame, profileSequence, profileSteps
 import { animationOf, handGrip } from '../../../../src/scenes/battle/weapon/weaponHands.js';
 import { bladeHoldFor, holdTableFor, type BladeHold } from '../../../../src/scenes/battle/weapon/bladeHold.js';
 import { HeroWeaponView } from '../../../../src/scenes/battle/weapon/HeroWeaponView.js';
+import { debugShownWeapon, setDebugShownWeapons } from '../../../../src/scenes/battle/weapon/offhand.js';
 import { heroMotionPreview, playlist, setHeroAnim } from '../../../../src/scenes/battle/weapon/heroMotionPreview.js';
 import { WeaponArt, weaponArt, type WeaponArt as WeaponArtType, type WeaponAtlasMeta } from '../../../../src/rendering/WeaponArt.js';
 import { ClassRegistry } from '../../../../src/data/ClassRegistry.js';
@@ -316,6 +317,33 @@ describe('pass RA E3: a Fight of a class with moves plays its move', () => {
     const h = fightHarness(() => 0.99, partyOf('legionnaire', item('long_sword'), MOTION));
     h.advance();
     expect([h.ctrl.attackStyle, h.ctrl.attack.move?.id]).toEqual(['lunge', 'stab']);
+  });
+
+  it('a debug scenario\'s showWeapon: the hero shows it in place of its equipped weapon and plays its family\'s move (ra_legionnaire_fight)', () => {
+    // no override here: the view reads the member's own weapon (none: bare hands), as a real battle does
+    const fight = (over?: ItemData): string | undefined => {
+      const view = partyOf('centurion', null, MOTION);
+      view.weaponOverride.clear();
+      if (over) view.weaponOverride.set(0, over);
+      const h = fightHarness(() => 0.5, view);
+      h.advance();
+      return `${view.weaponOf(0)?.id ?? 'bare'}: ${h.ctrl.attack.move?.id}`;
+    };
+    expect(fight()).toBe('bare: shield_stab');
+    try {
+      setDebugShownWeapons([SPEAR]);
+      expect(debugShownWeapon(0)?.id).toBe('preview_spear');
+      expect(fight()).toBe('preview_spear: overhand');
+      expect(fight(item('long_sword'))).toBe('long_sword: shield_stab');     // a preview's override still wins
+    } finally {
+      setDebugShownWeapons([]);
+    }
+    expect([debugShownWeapon(0), fight()]).toEqual([null, 'bare: shield_stab']);
+    const scenarios = parse(readFileSync('assets/data/debug-scenarios.yaml', 'utf-8')) as { id: string; heroAnim?: string; enemies: string[]; party: { class: string; equipment: string[]; showWeapon?: string }[] }[];
+    const s = scenarios.find((x) => x.id === 'ra_legionnaire_fight')!;
+    expect([s.heroAnim, s.enemies]).toEqual([undefined, ['goblin', 'goblin']]);
+    expect(s.party.map((m) => [m.class, m.equipment[0], m.showWeapon])).toEqual([['legionnaire', 'long_sword', undefined], ['centurion', 'long_sword', 'preview_spear']]);
+    for (const x of scenarios) for (const m of x.party) if (m.showWeapon) expect(PREVIEW.some((w) => w.id === m.showWeapon) || !!item(m.showWeapon), `${x.id}: ${m.showWeapon}`).toBe(true);
   });
 });
 

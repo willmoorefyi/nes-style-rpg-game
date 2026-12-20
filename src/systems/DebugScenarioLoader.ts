@@ -3,7 +3,7 @@ import { BattleTrigger, type BattleEndData } from './BattleTrigger.js';
 import type { EnemyAiPatterns } from '../scenes/battle/BattleSceneTypes.js';
 import type { StatusEffect } from '../battle/StatusEffects.js';
 import { applyDebugParty, isStatus, type DebugMember } from './debugParty.js';
-import type { FieldMode, MapData, ParkedVehicle, VehicleState } from '../types/index.js';
+import type { FieldMode, ItemData, MapData, ParkedVehicle, VehicleState } from '../types/index.js';
 import type { Direction } from '../rendering/SpriteAnimation.js';
 import { fieldMapLoader } from './fieldTravel.js';
 import { parseBoosts, type Boosts } from '../core/Boosts.js';
@@ -11,7 +11,7 @@ import { heroMotionPreview, setHeroAnim, type HeroAnimMode } from '../scenes/bat
 import { PreviewWeapons } from '../data/PreviewWeapons.js';
 import { weaponArt } from '../rendering/WeaponArt.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
-import { setDebugOffhands } from '../scenes/battle/weapon/offhand.js';
+import { setDebugOffhands, setDebugShownWeapons } from '../scenes/battle/weapon/offhand.js';
 
 export interface DebugScenario {
   id: string;
@@ -152,13 +152,16 @@ export class DebugScenarioLoader {
     if (scenario.boosts) this.game.boosts = parseBoosts(scenario.boosts);
     setHeroAnim(scenario.heroAnim ?? null);
     heroMotionPreview.reset();
-    if (scenario.heroAnim === 'moves') await this.loadMovePreview();
-    // pass RA E7: the off-hand items of the scenario's party (an unknown id is logged and the hand stays empty)
-    setDebugOffhands(scenario.party.map((m) => {
-      const item = m.offhand ? ItemRegistry.getItem(m.offhand) ?? PreviewWeapons.all().find((w) => w.id === m.offhand) ?? null : null;
-      if (m.offhand && !item) console.error(`Debug scenario ${scenario.id}: unknown offhand item '${m.offhand}'`);
+    if (scenario.heroAnim === 'moves' || scenario.party.some((m) => m.offhand || m.showWeapon)) await this.loadMovePreview();
+    // pass RA E7: the off-hand items and the shown weapons of the scenario's party (an unknown id is logged and the
+    // hand stays empty / the hero shows its own weapon)
+    const named = (id: string | undefined, field: string): ItemData | null => {
+      const item = id ? ItemRegistry.getItem(id) ?? PreviewWeapons.all().find((w) => w.id === id) ?? null : null;
+      if (id && !item) console.error(`Debug scenario ${scenario.id}: unknown ${field} item '${id}'`);
       return item;
-    }));
+    };
+    setDebugOffhands(scenario.party.map((m) => named(m.offhand, 'offhand')));
+    setDebugShownWeapons(scenario.party.map((m) => named(m.showWeapon, 'showWeapon')));
     const trigger = new BattleTrigger(this.game);
     // no field scene listens over the title: end this battle here, once (victory / escape: pop back to the title;
     // defeat: Game Over, which offers Load and Title only as there is no map to retry on) (S6)
@@ -167,6 +170,7 @@ export class DebugScenarioLoader {
       events.off('battleEnd', onEnd);
       setHeroAnim(null);
       setDebugOffhands([]);
+      setDebugShownWeapons([]);
       trigger.onBattleEnd(data);
     };
     events.on('battleEnd', onEnd);

@@ -17,7 +17,7 @@ import { stoneTextures } from './fx/stoneTextures.js';
 import { REST_TEXTURES } from './ActiveHeroMarker.js';
 import { HeroWeaponView, type WeaponOverlay, type WeaponStyle } from './weapon/HeroWeaponView.js';
 import type { NamedStepFrame, OverlayState } from '../../types/attackMoves.js';
-import { debugOffhand } from './weapon/offhand.js';
+import { debugOffhand, debugShownWeapon } from './weapon/offhand.js';
 import { frameIndex } from './weapon/heroFrames.js';
 import { profileFrame } from './weapon/profileChoreography.js';
 import { classOfSheet, heroKeys, heroWeapon } from './weapon/weaponProfiles.js';
@@ -81,12 +81,12 @@ export class PartySpriteView {
     return new HeroWeaponView(sprite, art.hero, this.art);
   }
 
-  /** The weapon member i shows (override, `&weapon=`, else its own). */
+  /** The weapon member i shows (override, `&weapon=`, else a debug scenario's `showWeapon`, else its own). */
   weaponOf(i: number): ItemData | null {
     const id = forcedWeapon();
     const forced = id ? ItemRegistry.getItem(id) ?? null : null;
     const opts = this.weaponOverride.has(i) ? { override: this.weaponOverride.get(i) ?? null, forced } : { forced };
-    return heroWeapon(this.party[i]?.getEquipped('weapon') ?? null, opts);
+    return heroWeapon(debugShownWeapon(i) ?? this.party[i]?.getEquipped('weapon') ?? null, opts);
   }
 
   /** The class member i's weapon-motion rows are read for: its redrawn sheet's, else its own id. */

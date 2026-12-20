@@ -33,6 +33,9 @@ export interface DebugMember {
   /** Pass RA E7 (debug only, no equipment slot yet): the item a `dual` class shows in its off hand in battle (an
    *  items.yaml or preview-weapons.yaml weapon id). */
   offhand?: string;
+  /** Pass RA (debug only): the weapon the hero SHOWS in battle in place of its equipped one, so a normal battle can
+   *  draw a preview-weapons.yaml item (the view and its move only; the battle maths stays on the equipment). */
+  showWeapon?: string;
 }
 
 export interface DebugPartySetup {
