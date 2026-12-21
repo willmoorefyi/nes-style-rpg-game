@@ -534,7 +534,7 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
                 g["lock"] = True
             if "prior" in o:  # plan 11: the recipe's own brief angle for this key (the hand still sets the axis)
                 g["prior"] = float(o["prior"])
-    DU.settle(grips, off_rel, log, cls)
+    DU.settle(grips, off_rel, log, cls, {n: o["off_z"] for n, o in (rec.get("grips") or {}).items() if "off_z" in o})
     from gen import hero_holes as HO
     for n, g in grips.items():   # the marker stick's cut through the fist leaves a hole: filled (plan 11)
         if "drop" not in g and n in frames and not GF.is_float(g):

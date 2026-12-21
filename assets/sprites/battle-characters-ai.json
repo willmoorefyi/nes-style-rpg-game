@@ -47388,9 +47388,2619 @@
       "offOverRow": 44,
       "page": 8
     },
-    "centurion@hw": {
+    "blade_dancer@hw": {
       "row": 30,
       "fistRow": 32,
+      "cols": 24,
+      "cell": [
+        80,
+        80
+      ],
+      "footRow": 76,
+      "texScale": 1,
+      "inbetweens": true,
+      "poses": [
+        "ready",
+        "cast",
+        "hurt",
+        "down",
+        "victory",
+        "kneel",
+        "ready_gauge",
+        "victory_b",
+        "defend",
+        "walk_a",
+        "walk_b",
+        "walk_c",
+        "walk_d",
+        "offhand",
+        "chant_b",
+        "item",
+        "evade",
+        "mv_double_spin_k1",
+        "mv_double_spin_k2",
+        "mv_double_spin_k3",
+        "mv_double_spin_k4",
+        "mv_double_spin_k5",
+        "mv_ribbon_lash_k1",
+        "mv_ribbon_lash_k2",
+        "mv_ribbon_lash_k3",
+        "idle_b",
+        "cast_gather",
+        "cast_rise",
+        "cast_release",
+        "kneel_in1",
+        "kneel_in2",
+        "kneel_b",
+        "mv_double_spin_b1",
+        "mv_double_spin_b2",
+        "mv_double_spin_b3",
+        "mv_double_spin_b4",
+        "mv_double_spin_b5",
+        "mv_ribbon_lash_b1",
+        "mv_ribbon_lash_b2",
+        "mv_ribbon_lash_b3",
+        "attack",
+        "atk_wind1",
+        "atk_wind2",
+        "atk_mid",
+        "atk_follow"
+      ],
+      "grips": {
+        "ready": {
+          "x": 16.99,
+          "y": 40.29,
+          "angle": 56.74,
+          "a": 5,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 36.72,
+            "y": 31.3,
+            "angle": 141.66,
+            "a": 13,
+            "z": "front",
+            "over": true
+          }
+        },
+        "cast": {
+          "x": 29.09,
+          "y": 49.4,
+          "angle": 330.7,
+          "a": 29,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "down": {
+          "drop": true,
+          "x": 21.41,
+          "y": 80.24,
+          "angle": 359.83,
+          "a": 0,
+          "z": "front"
+        },
+        "victory": {
+          "x": 15.1,
+          "y": 9.56,
+          "angle": 90.15,
+          "a": 8,
+          "z": "front",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 49.77,
+            "y": 41.48,
+            "angle": 106.51,
+            "a": 9,
+            "z": "front",
+            "over": true
+          }
+        },
+        "kneel": {
+          "x": 42.1,
+          "y": 63.81,
+          "angle": 192.28,
+          "a": 17,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "ready_gauge": {
+          "x": 7.52,
+          "y": 17.7,
+          "angle": 128.76,
+          "a": 11,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 36.63,
+            "y": 42.86,
+            "angle": 136.53,
+            "a": 12,
+            "z": "front",
+            "over": true
+          }
+        },
+        "victory_b": {
+          "x": 18.77,
+          "y": 43.28,
+          "angle": 68.63,
+          "a": 6,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 50.03,
+            "y": 45.66,
+            "angle": 111.43,
+            "a": 10,
+            "z": "front",
+            "over": true
+          }
+        },
+        "defend": {
+          "x": 13.71,
+          "y": 40.1,
+          "angle": 345.9,
+          "a": 31,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 43.03,
+            "y": 36.01,
+            "angle": 90.98,
+            "a": 8,
+            "z": "back"
+          }
+        },
+        "walk_a": {
+          "x": 18.45,
+          "y": 46.97,
+          "angle": 331.02,
+          "a": 29,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 49.02,
+            "y": 46.41,
+            "angle": 328.33,
+            "a": 29,
+            "z": "front",
+            "over": true
+          }
+        },
+        "walk_b": {
+          "x": 20.32,
+          "y": 48.3,
+          "angle": 331.7,
+          "a": 29,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 42.37,
+            "y": 47.39,
+            "angle": 333.38,
+            "a": 30,
+            "z": "front",
+            "over": true
+          }
+        },
+        "walk_c": {
+          "x": 18.93,
+          "y": 47.73,
+          "angle": 331.78,
+          "a": 29,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 49.2,
+            "y": 44.89,
+            "angle": 326.66,
+            "a": 29,
+            "z": "front",
+            "over": true
+          }
+        },
+        "walk_d": {
+          "x": 20.01,
+          "y": 48.46,
+          "angle": 330.94,
+          "a": 29,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 43.97,
+            "y": 47.72,
+            "angle": 334.25,
+            "a": 30,
+            "z": "front",
+            "over": true
+          }
+        },
+        "offhand": {
+          "x": 62.14,
+          "y": 24.83,
+          "angle": 36.9,
+          "a": 3,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "chant_b": {
+          "x": 11.93,
+          "y": 39.81,
+          "angle": 90.04,
+          "a": 8,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "item": {
+          "x": 10.23,
+          "y": 40.31,
+          "angle": 269.92,
+          "a": 24,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "evade": {
+          "x": 19.94,
+          "y": 40.52,
+          "angle": 36.4,
+          "a": 3,
+          "z": "front",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 68.84,
+            "y": 30.22,
+            "angle": 39.57,
+            "a": 4,
+            "z": "front",
+            "over": true
+          }
+        },
+        "mv_double_spin_k1": {
+          "x": 27.6,
+          "y": 18.96,
+          "angle": 139.38,
+          "a": 12,
+          "z": "front",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 55.04,
+            "y": 28.48,
+            "angle": 135.46,
+            "a": 12,
+            "z": "front",
+            "over": true
+          }
+        },
+        "mv_double_spin_k2": {
+          "x": 5.69,
+          "y": 28.83,
+          "angle": 359.95,
+          "a": 0,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 57.41,
+            "y": 28.9,
+            "angle": 134.39,
+            "a": 12,
+            "z": "back"
+          }
+        },
+        "mv_double_spin_k3": {
+          "x": 30.59,
+          "y": 48.87,
+          "angle": 312.17,
+          "a": 28,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 53.52,
+            "y": 20.19,
+            "angle": 134.11,
+            "a": 12,
+            "z": "back"
+          }
+        },
+        "mv_double_spin_k4": {
+          "x": 20.49,
+          "y": 47.96,
+          "angle": 308.9,
+          "a": 27,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 10.45,
+            "y": 27.48,
+            "angle": 0.07,
+            "a": 0,
+            "z": "back"
+          }
+        },
+        "mv_double_spin_k5": {
+          "x": 18.66,
+          "y": 46.1,
+          "angle": 312.44,
+          "a": 28,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 53.11,
+            "y": 45.63,
+            "angle": 228.38,
+            "a": 20,
+            "z": "back"
+          }
+        },
+        "mv_ribbon_lash_k1": {
+          "x": 21.24,
+          "y": 3.92,
+          "angle": 134.34,
+          "a": 12,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_k2": {
+          "x": 14.64,
+          "y": 23.57,
+          "angle": 359.86,
+          "a": 0,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_k3": {
+          "x": 8.89,
+          "y": 58.38,
+          "angle": 313.73,
+          "a": 28,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "idle_b": {
+          "x": 16.99,
+          "y": 41.29,
+          "angle": 56.74,
+          "a": 5,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 36.72,
+            "y": 32.3,
+            "angle": 141.66,
+            "a": 13,
+            "z": "front",
+            "over": true
+          }
+        },
+        "cast_gather": {
+          "x": 17.43,
+          "y": 39.93,
+          "angle": 26.63,
+          "a": 2,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "cast_rise": {
+          "x": 31.0,
+          "y": 49.5,
+          "angle": 0.81,
+          "a": 0,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "cast_release": {
+          "x": 31.0,
+          "y": 49.5,
+          "angle": 0.81,
+          "a": 0,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "kneel_in1": {
+          "x": 16.43,
+          "y": 40.93,
+          "angle": 104.18,
+          "a": 9,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "kneel_in2": {
+          "x": 45.1,
+          "y": 63.81,
+          "angle": 144.84,
+          "a": 13,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "kneel_b": {
+          "x": 42.1,
+          "y": 63.81,
+          "angle": 192.28,
+          "a": 17,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_double_spin_b1": {
+          "x": 18.79,
+          "y": 40.86,
+          "angle": 85.66,
+          "a": 8,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 38.72,
+            "y": 31.3,
+            "angle": 139.49,
+            "a": 12,
+            "z": "front",
+            "over": true
+          }
+        },
+        "mv_double_spin_b2": {
+          "x": 13.5,
+          "y": 27.9,
+          "angle": 343.23,
+          "a": 31,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 59.41,
+            "y": 28.9,
+            "angle": 134.29,
+            "a": 12,
+            "z": "back"
+          }
+        },
+        "mv_double_spin_b3": {
+          "x": 27.5,
+          "y": 49.0,
+          "angle": 311.03,
+          "a": 28,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 48.52,
+            "y": 19.19,
+            "angle": 87.2,
+            "a": 8,
+            "z": "back"
+          }
+        },
+        "mv_double_spin_b4": {
+          "x": 20.83,
+          "y": 48.67,
+          "angle": 310.14,
+          "a": 28,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 10.45,
+            "y": 27.48,
+            "angle": 313.98,
+            "a": 28,
+            "z": "back"
+          }
+        },
+        "mv_double_spin_b5": {
+          "x": 18.04,
+          "y": 45.12,
+          "angle": 348.94,
+          "a": 31,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 54.11,
+            "y": 45.63,
+            "angle": 198.03,
+            "a": 18,
+            "z": "back"
+          }
+        },
+        "mv_ribbon_lash_b1": {
+          "x": 17.06,
+          "y": 40.06,
+          "angle": 83.9,
+          "a": 7,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_b2": {
+          "x": 11.08,
+          "y": 26.75,
+          "angle": 343.71,
+          "a": 31,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_b3": {
+          "x": 10.17,
+          "y": 57.9,
+          "angle": 349.78,
+          "a": 31,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "attack": {
+          "x": 5.69,
+          "y": 28.83,
+          "angle": 359.95,
+          "a": 0,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 57.41,
+            "y": 28.9,
+            "angle": 134.39,
+            "a": 12,
+            "z": "back"
+          }
+        },
+        "atk_wind1": {
+          "x": 18.79,
+          "y": 40.86,
+          "angle": 85.66,
+          "a": 8,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 38.72,
+            "y": 31.3,
+            "angle": 139.49,
+            "a": 12,
+            "z": "front",
+            "over": true
+          }
+        },
+        "atk_wind2": {
+          "x": 27.6,
+          "y": 18.96,
+          "angle": 139.38,
+          "a": 12,
+          "z": "front",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 55.04,
+            "y": 28.48,
+            "angle": 135.46,
+            "a": 12,
+            "z": "front",
+            "over": true
+          }
+        },
+        "atk_mid": {
+          "x": 13.5,
+          "y": 27.9,
+          "angle": 343.23,
+          "a": 31,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 59.41,
+            "y": 28.9,
+            "angle": 134.29,
+            "a": 12,
+            "z": "back"
+          }
+        },
+        "atk_follow": {
+          "x": 30.59,
+          "y": 48.87,
+          "angle": 312.17,
+          "a": 28,
+          "z": "back",
+          "hand": "n",
+          "align": "rod",
+          "off": {
+            "x": 53.52,
+            "y": 20.19,
+            "angle": 134.11,
+            "a": 12,
+            "z": "back"
+          }
+        }
+      },
+      "moves": [
+        "double_spin",
+        "ribbon_lash"
+      ],
+      "bladeHold": {
+        "families": [],
+        "frames": {},
+        "groups": [
+          {
+            "name": "sword",
+            "families": [
+              "sword",
+              "katana",
+              "mace"
+            ],
+            "frames": {
+              "ready": {
+                "x": 16.99,
+                "y": 40.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 29.09,
+                "y": 49.4,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 15.1,
+                "y": 9.56,
+                "a": 8,
+                "z": "back"
+              },
+              "kneel": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 7.52,
+                "y": 17.7,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 18.77,
+                "y": 43.28,
+                "a": 29,
+                "z": "front"
+              },
+              "defend": {
+                "x": 13.71,
+                "y": 40.1,
+                "a": 31,
+                "z": "back"
+              },
+              "walk_a": {
+                "x": 18.45,
+                "y": 46.97,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 20.32,
+                "y": 48.3,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 18.93,
+                "y": 47.73,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 20.01,
+                "y": 48.46,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.14,
+                "y": 24.83,
+                "a": 4,
+                "z": "front"
+              },
+              "chant_b": {
+                "x": 11.93,
+                "y": 39.81,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 10.23,
+                "y": 40.31,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 19.94,
+                "y": 40.52,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k1": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k2": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_double_spin_k3": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_k4": {
+                "x": 20.49,
+                "y": 47.96,
+                "a": 27,
+                "z": "back"
+              },
+              "mv_double_spin_k5": {
+                "x": 18.66,
+                "y": 46.1,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 21.24,
+                "y": 3.92,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 14.64,
+                "y": 23.57,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 8.89,
+                "y": 58.38,
+                "a": 28,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 16.99,
+                "y": 41.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 17.43,
+                "y": 39.93,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 16.43,
+                "y": 40.93,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 45.1,
+                "y": 63.81,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_b1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "mv_double_spin_b2": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_double_spin_b3": {
+                "x": 27.5,
+                "y": 49.0,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b4": {
+                "x": 20.83,
+                "y": 48.67,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b5": {
+                "x": 18.04,
+                "y": 45.12,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 17.06,
+                "y": 40.06,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 11.08,
+                "y": 26.75,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 10.17,
+                "y": 57.9,
+                "a": 31,
+                "z": "back"
+              },
+              "attack": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              }
+            }
+          },
+          {
+            "name": "knife",
+            "families": [
+              "knife",
+              "pistol",
+              "fan",
+              "chakram",
+              "tool",
+              "flask"
+            ],
+            "frames": {
+              "ready": {
+                "x": 16.99,
+                "y": 40.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 29.09,
+                "y": 49.4,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 15.1,
+                "y": 9.56,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 7.52,
+                "y": 17.7,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 18.77,
+                "y": 43.28,
+                "a": 6,
+                "z": "back"
+              },
+              "defend": {
+                "x": 13.71,
+                "y": 40.1,
+                "a": 31,
+                "z": "back"
+              },
+              "walk_a": {
+                "x": 18.45,
+                "y": 46.97,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 20.32,
+                "y": 48.3,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 18.93,
+                "y": 47.73,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 20.01,
+                "y": 48.46,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.14,
+                "y": 24.83,
+                "a": 3,
+                "z": "back"
+              },
+              "chant_b": {
+                "x": 11.93,
+                "y": 39.81,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 10.23,
+                "y": 40.31,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 19.94,
+                "y": 40.52,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k1": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k2": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_double_spin_k3": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_k4": {
+                "x": 20.49,
+                "y": 47.96,
+                "a": 27,
+                "z": "back"
+              },
+              "mv_double_spin_k5": {
+                "x": 18.66,
+                "y": 46.1,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 21.24,
+                "y": 3.92,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 14.64,
+                "y": 23.57,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 8.89,
+                "y": 58.38,
+                "a": 28,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 16.99,
+                "y": 41.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 17.43,
+                "y": 39.93,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 16.43,
+                "y": 40.93,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 45.1,
+                "y": 63.81,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_b1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "mv_double_spin_b2": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_double_spin_b3": {
+                "x": 27.5,
+                "y": 49.0,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b4": {
+                "x": 20.83,
+                "y": 48.67,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b5": {
+                "x": 18.04,
+                "y": 45.12,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 17.06,
+                "y": 40.06,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 11.08,
+                "y": 26.75,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 10.17,
+                "y": 57.9,
+                "a": 31,
+                "z": "back"
+              },
+              "attack": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              }
+            }
+          },
+          {
+            "name": "fencing",
+            "families": [
+              "rapier"
+            ],
+            "frames": {
+              "ready": {
+                "x": 16.99,
+                "y": 40.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 29.09,
+                "y": 49.4,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 15.1,
+                "y": 9.56,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 7.52,
+                "y": 17.7,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 18.77,
+                "y": 43.28,
+                "a": 6,
+                "z": "back"
+              },
+              "defend": {
+                "x": 13.71,
+                "y": 40.1,
+                "a": 31,
+                "z": "back"
+              },
+              "walk_a": {
+                "x": 18.45,
+                "y": 46.97,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 20.32,
+                "y": 48.3,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 18.93,
+                "y": 47.73,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 20.01,
+                "y": 48.46,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.14,
+                "y": 24.83,
+                "a": 3,
+                "z": "back"
+              },
+              "chant_b": {
+                "x": 11.93,
+                "y": 39.81,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 10.23,
+                "y": 40.31,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 19.94,
+                "y": 40.52,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k1": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k2": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_double_spin_k3": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_k4": {
+                "x": 20.49,
+                "y": 47.96,
+                "a": 27,
+                "z": "back"
+              },
+              "mv_double_spin_k5": {
+                "x": 18.66,
+                "y": 46.1,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 21.24,
+                "y": 3.92,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 14.64,
+                "y": 23.57,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 8.89,
+                "y": 58.38,
+                "a": 28,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 16.99,
+                "y": 41.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 17.43,
+                "y": 39.93,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 16.43,
+                "y": 40.93,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 45.1,
+                "y": 63.81,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_b1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "mv_double_spin_b2": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_double_spin_b3": {
+                "x": 27.5,
+                "y": 49.0,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b4": {
+                "x": 20.83,
+                "y": 48.67,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b5": {
+                "x": 18.04,
+                "y": 45.12,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 17.06,
+                "y": 40.06,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 11.08,
+                "y": 26.75,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 10.17,
+                "y": 57.9,
+                "a": 31,
+                "z": "back"
+              },
+              "attack": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              }
+            }
+          },
+          {
+            "name": "heavy",
+            "families": [
+              "great_sword",
+              "hammer",
+              "axe",
+              "scythe"
+            ],
+            "frames": {
+              "ready": {
+                "x": 16.99,
+                "y": 40.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 29.09,
+                "y": 49.4,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 15.1,
+                "y": 9.56,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 7.52,
+                "y": 17.7,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 18.77,
+                "y": 43.28,
+                "a": 6,
+                "z": "back"
+              },
+              "defend": {
+                "x": 13.71,
+                "y": 40.1,
+                "a": 31,
+                "z": "back"
+              },
+              "walk_a": {
+                "x": 18.45,
+                "y": 46.97,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 20.32,
+                "y": 48.3,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 18.93,
+                "y": 47.73,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 20.01,
+                "y": 48.46,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.14,
+                "y": 24.83,
+                "a": 3,
+                "z": "back"
+              },
+              "chant_b": {
+                "x": 11.93,
+                "y": 39.81,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 10.23,
+                "y": 40.31,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 19.94,
+                "y": 40.52,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k1": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k2": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_double_spin_k3": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_k4": {
+                "x": 20.49,
+                "y": 47.96,
+                "a": 27,
+                "z": "back"
+              },
+              "mv_double_spin_k5": {
+                "x": 18.66,
+                "y": 46.1,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 21.24,
+                "y": 3.92,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 14.64,
+                "y": 23.57,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 8.89,
+                "y": 58.38,
+                "a": 28,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 16.99,
+                "y": 41.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 17.43,
+                "y": 39.93,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 16.43,
+                "y": 40.93,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 45.1,
+                "y": 63.81,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_b1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "mv_double_spin_b2": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_double_spin_b3": {
+                "x": 27.5,
+                "y": 49.0,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b4": {
+                "x": 20.83,
+                "y": 48.67,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b5": {
+                "x": 18.04,
+                "y": 45.12,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 17.06,
+                "y": 40.06,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 11.08,
+                "y": 26.75,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 10.17,
+                "y": 57.9,
+                "a": 31,
+                "z": "back"
+              },
+              "attack": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              }
+            }
+          },
+          {
+            "name": "pole",
+            "families": [
+              "staff",
+              "spear",
+              "polearm",
+              "harpoon"
+            ],
+            "frames": {
+              "ready": {
+                "x": 16.99,
+                "y": 40.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 29.09,
+                "y": 49.4,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 15.1,
+                "y": 9.56,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 7.52,
+                "y": 17.7,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 18.77,
+                "y": 43.28,
+                "a": 6,
+                "z": "back"
+              },
+              "defend": {
+                "x": 13.71,
+                "y": 40.1,
+                "a": 31,
+                "z": "back"
+              },
+              "walk_a": {
+                "x": 18.45,
+                "y": 46.97,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 20.32,
+                "y": 48.3,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 18.93,
+                "y": 47.73,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 20.01,
+                "y": 48.46,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.14,
+                "y": 24.83,
+                "a": 3,
+                "z": "back"
+              },
+              "chant_b": {
+                "x": 11.93,
+                "y": 39.81,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 10.23,
+                "y": 40.31,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 19.94,
+                "y": 40.52,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k1": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k2": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_double_spin_k3": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_k4": {
+                "x": 20.49,
+                "y": 47.96,
+                "a": 27,
+                "z": "back"
+              },
+              "mv_double_spin_k5": {
+                "x": 18.66,
+                "y": 46.1,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 21.24,
+                "y": 3.92,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 14.64,
+                "y": 23.57,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 8.89,
+                "y": 58.38,
+                "a": 28,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 16.99,
+                "y": 41.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 17.43,
+                "y": 39.93,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 16.43,
+                "y": 40.93,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 45.1,
+                "y": 63.81,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_b1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "mv_double_spin_b2": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_double_spin_b3": {
+                "x": 27.5,
+                "y": 49.0,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b4": {
+                "x": 20.83,
+                "y": 48.67,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b5": {
+                "x": 18.04,
+                "y": 45.12,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 17.06,
+                "y": 40.06,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 11.08,
+                "y": 26.75,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 10.17,
+                "y": 57.9,
+                "a": 31,
+                "z": "back"
+              },
+              "attack": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              }
+            }
+          },
+          {
+            "name": "nunchaku",
+            "families": [
+              "nunchaku",
+              "flail",
+              "whip",
+              "kusarigama"
+            ],
+            "frames": {
+              "ready": {
+                "x": 16.99,
+                "y": 40.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 29.09,
+                "y": 49.4,
+                "a": 30,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 15.1,
+                "y": 9.56,
+                "a": 8,
+                "z": "back"
+              },
+              "kneel": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 7.52,
+                "y": 17.7,
+                "a": 12,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 18.77,
+                "y": 43.28,
+                "a": 6,
+                "z": "back"
+              },
+              "defend": {
+                "x": 13.71,
+                "y": 40.1,
+                "a": 31,
+                "z": "back"
+              },
+              "walk_a": {
+                "x": 18.45,
+                "y": 46.97,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 20.32,
+                "y": 48.3,
+                "a": 30,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 18.93,
+                "y": 47.73,
+                "a": 30,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 20.01,
+                "y": 48.46,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.14,
+                "y": 24.83,
+                "a": 3,
+                "z": "back"
+              },
+              "chant_b": {
+                "x": 11.93,
+                "y": 39.81,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 10.23,
+                "y": 40.31,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 19.94,
+                "y": 40.52,
+                "a": 3,
+                "z": "back"
+              },
+              "mv_double_spin_k1": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k2": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_double_spin_k3": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_k4": {
+                "x": 20.49,
+                "y": 47.96,
+                "a": 27,
+                "z": "back"
+              },
+              "mv_double_spin_k5": {
+                "x": 18.66,
+                "y": 46.1,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 21.24,
+                "y": 3.92,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 14.64,
+                "y": 23.57,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 8.89,
+                "y": 58.38,
+                "a": 28,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 16.99,
+                "y": 41.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 17.43,
+                "y": 39.93,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 16.43,
+                "y": 40.93,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 45.1,
+                "y": 63.81,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_b1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_double_spin_b2": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_double_spin_b3": {
+                "x": 27.5,
+                "y": 49.0,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b4": {
+                "x": 20.83,
+                "y": 48.67,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b5": {
+                "x": 18.04,
+                "y": 45.12,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 17.06,
+                "y": 40.06,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 11.08,
+                "y": 26.75,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 10.17,
+                "y": 57.9,
+                "a": 31,
+                "z": "back"
+              },
+              "attack": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 7,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              }
+            }
+          },
+          {
+            "name": "fist",
+            "families": [
+              "claw"
+            ],
+            "frames": {
+              "ready": {
+                "x": 16.99,
+                "y": 40.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 29.09,
+                "y": 49.4,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 15.1,
+                "y": 9.56,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 7.52,
+                "y": 17.7,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 18.77,
+                "y": 43.28,
+                "a": 6,
+                "z": "back"
+              },
+              "defend": {
+                "x": 13.71,
+                "y": 40.1,
+                "a": 31,
+                "z": "back"
+              },
+              "walk_a": {
+                "x": 18.45,
+                "y": 46.97,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 20.32,
+                "y": 48.3,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 18.93,
+                "y": 47.73,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 20.01,
+                "y": 48.46,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.14,
+                "y": 24.83,
+                "a": 3,
+                "z": "back"
+              },
+              "chant_b": {
+                "x": 11.93,
+                "y": 39.81,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 10.23,
+                "y": 40.31,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 19.94,
+                "y": 40.52,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k1": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_k2": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_double_spin_k3": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_k4": {
+                "x": 20.49,
+                "y": 47.96,
+                "a": 27,
+                "z": "back"
+              },
+              "mv_double_spin_k5": {
+                "x": 18.66,
+                "y": 46.1,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 21.24,
+                "y": 3.92,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 14.64,
+                "y": 23.57,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 8.89,
+                "y": 58.38,
+                "a": 28,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 16.99,
+                "y": 41.29,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 17.43,
+                "y": 39.93,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.0,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 16.43,
+                "y": 40.93,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 45.1,
+                "y": 63.81,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.1,
+                "y": 63.81,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_double_spin_b1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "mv_double_spin_b2": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_double_spin_b3": {
+                "x": 27.5,
+                "y": 49.0,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b4": {
+                "x": 20.83,
+                "y": 48.67,
+                "a": 28,
+                "z": "back"
+              },
+              "mv_double_spin_b5": {
+                "x": 18.04,
+                "y": 45.12,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 17.06,
+                "y": 40.06,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 11.08,
+                "y": 26.75,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 10.17,
+                "y": 57.9,
+                "a": 31,
+                "z": "back"
+              },
+              "attack": {
+                "x": 5.69,
+                "y": 28.83,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 18.79,
+                "y": 40.86,
+                "a": 8,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 27.6,
+                "y": 18.96,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 13.5,
+                "y": 27.9,
+                "a": 31,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 30.59,
+                "y": 48.87,
+                "a": 28,
+                "z": "back"
+              }
+            }
+          }
+        ],
+        "overRow": 34
+      },
+      "offOverRow": 46,
+      "page": 8
+    },
+    "centurion@hw": {
+      "row": 36,
+      "fistRow": 38,
       "cols": 24,
       "cell": [
         80,
@@ -49327,13 +51937,2492 @@
             }
           }
         ],
-        "overRow": 34
+        "overRow": 40
       },
       "page": 8
     },
+    "dancer_hero@hw": {
+      "row": 0,
+      "fistRow": 2,
+      "cols": 24,
+      "cell": [
+        80,
+        80
+      ],
+      "footRow": 76,
+      "texScale": 1,
+      "inbetweens": true,
+      "poses": [
+        "ready",
+        "cast",
+        "hurt",
+        "down",
+        "victory",
+        "kneel",
+        "ready_gauge",
+        "victory_b",
+        "defend",
+        "walk_a",
+        "walk_b",
+        "walk_c",
+        "walk_d",
+        "offhand",
+        "chant_b",
+        "item",
+        "evade",
+        "mv_pirouette_k1",
+        "mv_pirouette_k2",
+        "mv_pirouette_k3",
+        "mv_ribbon_lash_k1",
+        "mv_ribbon_lash_k2",
+        "mv_ribbon_lash_k3",
+        "mv_throw_k1",
+        "mv_throw_k2",
+        "mv_throw_k3",
+        "idle_b",
+        "cast_gather",
+        "cast_rise",
+        "cast_release",
+        "kneel_in1",
+        "kneel_in2",
+        "kneel_b",
+        "mv_pirouette_b1",
+        "mv_pirouette_b2",
+        "mv_pirouette_b3",
+        "mv_ribbon_lash_b1",
+        "mv_ribbon_lash_b2",
+        "mv_ribbon_lash_b3",
+        "mv_throw_b1",
+        "mv_throw_b2",
+        "mv_throw_b3",
+        "attack",
+        "atk_wind1",
+        "atk_wind2",
+        "atk_mid",
+        "atk_follow"
+      ],
+      "grips": {
+        "ready": {
+          "x": 20.25,
+          "y": 41.82,
+          "angle": 55.66,
+          "a": 5,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "cast": {
+          "x": 31.26,
+          "y": 49.5,
+          "angle": 330.38,
+          "a": 29,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "down": {
+          "drop": true,
+          "x": 23.1,
+          "y": 80.19,
+          "angle": 359.84,
+          "a": 0,
+          "z": "front"
+        },
+        "victory": {
+          "x": 19.17,
+          "y": 10.76,
+          "angle": 90.02,
+          "a": 8,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "kneel": {
+          "x": 42.42,
+          "y": 63.87,
+          "angle": 192.01,
+          "a": 17,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "ready_gauge": {
+          "x": 12.09,
+          "y": 20.07,
+          "angle": 128.83,
+          "a": 11,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "victory_b": {
+          "x": 30.16,
+          "y": 28.33,
+          "angle": 166.75,
+          "a": 15,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "defend": {
+          "x": 19.53,
+          "y": 39.52,
+          "angle": 168.89,
+          "a": 15,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "walk_a": {
+          "x": 22.42,
+          "y": 51.11,
+          "angle": 331.54,
+          "a": 29,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "walk_b": {
+          "x": 22.44,
+          "y": 50.96,
+          "angle": 331.6,
+          "a": 29,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "walk_c": {
+          "x": 22.58,
+          "y": 49.26,
+          "angle": 331.83,
+          "a": 29,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "walk_d": {
+          "x": 21.27,
+          "y": 50.73,
+          "angle": 330.47,
+          "a": 29,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "offhand": {
+          "x": 62.03,
+          "y": 26.23,
+          "angle": 37.11,
+          "a": 3,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "chant_b": {
+          "x": 16.87,
+          "y": 40.5,
+          "angle": 90.04,
+          "a": 8,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "item": {
+          "x": 14.03,
+          "y": 42.48,
+          "angle": 269.97,
+          "a": 24,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "evade": {
+          "x": 25.11,
+          "y": 42.36,
+          "angle": 36.38,
+          "a": 3,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_pirouette_k1": {
+          "x": 44.85,
+          "y": 25.83,
+          "angle": 133.52,
+          "a": 12,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_pirouette_k2": {
+          "x": 11.81,
+          "y": 31.89,
+          "angle": 359.88,
+          "a": 0,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_pirouette_k3": {
+          "x": 36.35,
+          "y": 55.56,
+          "angle": 29.64,
+          "a": 3,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_k1": {
+          "x": 29.39,
+          "y": 11.61,
+          "angle": 133.97,
+          "a": 12,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_k2": {
+          "x": 22.59,
+          "y": 31.29,
+          "angle": 359.16,
+          "a": 0,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_k3": {
+          "x": 22.19,
+          "y": 61.48,
+          "angle": 315.7,
+          "a": 28,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_throw_k1": {
+          "x": 38.21,
+          "y": 32.72,
+          "angle": 179.62,
+          "a": 16,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_throw_k2": {
+          "x": 12.95,
+          "y": 31.38,
+          "angle": 359.72,
+          "a": 0,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "idle_b": {
+          "x": 20.25,
+          "y": 42.82,
+          "angle": 55.66,
+          "a": 5,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "cast_gather": {
+          "x": 20.25,
+          "y": 41.82,
+          "angle": 25.81,
+          "a": 2,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "cast_rise": {
+          "x": 31.26,
+          "y": 49.5,
+          "angle": 0.23,
+          "a": 0,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "cast_release": {
+          "x": 31.26,
+          "y": 49.5,
+          "angle": 0.23,
+          "a": 0,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "kneel_in1": {
+          "x": 18.25,
+          "y": 41.82,
+          "angle": 103.38,
+          "a": 9,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "kneel_in2": {
+          "x": 42.17,
+          "y": 64.3,
+          "angle": 144.29,
+          "a": 13,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "kneel_b": {
+          "x": 42.42,
+          "y": 63.87,
+          "angle": 192.01,
+          "a": 17,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_pirouette_b1": {
+          "x": 22.25,
+          "y": 41.82,
+          "angle": 82.91,
+          "a": 7,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_pirouette_b2": {
+          "x": 9.18,
+          "y": 33.08,
+          "angle": 10.3,
+          "a": 1,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_pirouette_b3": {
+          "x": 36.35,
+          "y": 55.56,
+          "angle": 38.75,
+          "a": 3,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_b1": {
+          "x": 22.25,
+          "y": 41.82,
+          "angle": 83.07,
+          "a": 7,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_b2": {
+          "x": 20.61,
+          "y": 33.06,
+          "angle": 343.95,
+          "a": 31,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_ribbon_lash_b3": {
+          "x": 23.19,
+          "y": 61.48,
+          "angle": 350.69,
+          "a": 31,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_throw_b1": {
+          "x": 20.25,
+          "y": 41.82,
+          "angle": 99.05,
+          "a": 9,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "mv_throw_b2": {
+          "x": 13.65,
+          "y": 31.04,
+          "angle": 359.72,
+          "a": 0,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "attack": {
+          "x": 11.81,
+          "y": 31.89,
+          "angle": 359.88,
+          "a": 0,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "atk_wind1": {
+          "x": 22.25,
+          "y": 41.82,
+          "angle": 82.91,
+          "a": 7,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "atk_wind2": {
+          "x": 44.85,
+          "y": 25.83,
+          "angle": 133.52,
+          "a": 12,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        },
+        "atk_mid": {
+          "x": 9.18,
+          "y": 33.08,
+          "angle": 10.3,
+          "a": 1,
+          "z": "back",
+          "hand": "n",
+          "align": "rod"
+        },
+        "atk_follow": {
+          "x": 36.35,
+          "y": 55.56,
+          "angle": 29.64,
+          "a": 3,
+          "z": "front",
+          "hand": "n",
+          "align": "rod"
+        }
+      },
+      "moves": [
+        "pirouette",
+        "ribbon_lash",
+        "throw"
+      ],
+      "bladeHold": {
+        "families": [],
+        "frames": {},
+        "groups": [
+          {
+            "name": "sword",
+            "families": [
+              "sword",
+              "katana",
+              "mace"
+            ],
+            "frames": {
+              "ready": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 19.17,
+                "y": 10.76,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 12.09,
+                "y": 20.07,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 30.16,
+                "y": 28.33,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "defend": {
+                "x": 19.53,
+                "y": 39.52,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "walk_a": {
+                "x": 22.42,
+                "y": 51.11,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 22.44,
+                "y": 50.96,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 22.58,
+                "y": 49.26,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 21.27,
+                "y": 50.73,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.03,
+                "y": 26.23,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "chant_b": {
+                "x": 16.87,
+                "y": 40.5,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 14.03,
+                "y": 42.48,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 25.11,
+                "y": 42.36,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k1": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k2": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_pirouette_k3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 29.39,
+                "y": 11.61,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 22.59,
+                "y": 31.29,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 22.19,
+                "y": 61.48,
+                "a": 28,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k1": {
+                "x": 38.21,
+                "y": 32.72,
+                "a": 16,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k2": {
+                "x": 12.95,
+                "y": 31.38,
+                "a": 0,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 20.25,
+                "y": 42.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 18.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 42.17,
+                "y": 64.3,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_pirouette_b2": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "mv_pirouette_b3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 20.61,
+                "y": 33.06,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 23.19,
+                "y": 61.48,
+                "a": 31,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_b1": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "mv_throw_b2": {
+                "x": 13.65,
+                "y": 31.04,
+                "a": 0,
+                "z": "back"
+              },
+              "attack": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              }
+            }
+          },
+          {
+            "name": "knife",
+            "families": [
+              "knife",
+              "pistol",
+              "fan",
+              "chakram",
+              "tool",
+              "flask"
+            ],
+            "frames": {
+              "ready": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 19.17,
+                "y": 10.76,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 12.09,
+                "y": 20.07,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 30.16,
+                "y": 28.33,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "defend": {
+                "x": 19.53,
+                "y": 39.52,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "walk_a": {
+                "x": 22.42,
+                "y": 51.11,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 22.44,
+                "y": 50.96,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 22.58,
+                "y": 49.26,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 21.27,
+                "y": 50.73,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.03,
+                "y": 26.23,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "chant_b": {
+                "x": 16.87,
+                "y": 40.5,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 14.03,
+                "y": 42.48,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 25.11,
+                "y": 42.36,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k1": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k2": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_pirouette_k3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 29.39,
+                "y": 11.61,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 22.59,
+                "y": 31.29,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 22.19,
+                "y": 61.48,
+                "a": 28,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k1": {
+                "x": 38.21,
+                "y": 32.72,
+                "a": 16,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k2": {
+                "x": 12.95,
+                "y": 31.38,
+                "a": 0,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 20.25,
+                "y": 42.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 18.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 42.17,
+                "y": 64.3,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_pirouette_b2": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "mv_pirouette_b3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 20.61,
+                "y": 33.06,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 23.19,
+                "y": 61.48,
+                "a": 31,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_b1": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "mv_throw_b2": {
+                "x": 13.65,
+                "y": 31.04,
+                "a": 0,
+                "z": "back"
+              },
+              "attack": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              }
+            }
+          },
+          {
+            "name": "fencing",
+            "families": [
+              "rapier"
+            ],
+            "frames": {
+              "ready": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 19.17,
+                "y": 10.76,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 12.09,
+                "y": 20.07,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 30.16,
+                "y": 28.33,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "defend": {
+                "x": 19.53,
+                "y": 39.52,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "walk_a": {
+                "x": 22.42,
+                "y": 51.11,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 22.44,
+                "y": 50.96,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 22.58,
+                "y": 49.26,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 21.27,
+                "y": 50.73,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.03,
+                "y": 26.23,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "chant_b": {
+                "x": 16.87,
+                "y": 40.5,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 14.03,
+                "y": 42.48,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 25.11,
+                "y": 42.36,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k1": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k2": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_pirouette_k3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 29.39,
+                "y": 11.61,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 22.59,
+                "y": 31.29,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 22.19,
+                "y": 61.48,
+                "a": 28,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k1": {
+                "x": 38.21,
+                "y": 32.72,
+                "a": 16,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k2": {
+                "x": 12.95,
+                "y": 31.38,
+                "a": 0,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 20.25,
+                "y": 42.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 18.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 42.17,
+                "y": 64.3,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_pirouette_b2": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "mv_pirouette_b3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 20.61,
+                "y": 33.06,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 23.19,
+                "y": 61.48,
+                "a": 31,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_b1": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "mv_throw_b2": {
+                "x": 13.65,
+                "y": 31.04,
+                "a": 0,
+                "z": "back"
+              },
+              "attack": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              }
+            }
+          },
+          {
+            "name": "heavy",
+            "families": [
+              "great_sword",
+              "hammer",
+              "axe",
+              "scythe"
+            ],
+            "frames": {
+              "ready": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 19.17,
+                "y": 10.76,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 12.09,
+                "y": 20.07,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 30.16,
+                "y": 28.33,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "defend": {
+                "x": 19.53,
+                "y": 39.52,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "walk_a": {
+                "x": 22.42,
+                "y": 51.11,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 22.44,
+                "y": 50.96,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 22.58,
+                "y": 49.26,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 21.27,
+                "y": 50.73,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.03,
+                "y": 26.23,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "chant_b": {
+                "x": 16.87,
+                "y": 40.5,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 14.03,
+                "y": 42.48,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 25.11,
+                "y": 42.36,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k1": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k2": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_pirouette_k3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 29.39,
+                "y": 11.61,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 22.59,
+                "y": 31.29,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 22.19,
+                "y": 61.48,
+                "a": 28,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k1": {
+                "x": 38.21,
+                "y": 32.72,
+                "a": 16,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k2": {
+                "x": 12.95,
+                "y": 31.38,
+                "a": 0,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 20.25,
+                "y": 42.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 18.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 42.17,
+                "y": 64.3,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_pirouette_b2": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "mv_pirouette_b3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 20.61,
+                "y": 33.06,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 23.19,
+                "y": 61.48,
+                "a": 31,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_b1": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "mv_throw_b2": {
+                "x": 13.65,
+                "y": 31.04,
+                "a": 0,
+                "z": "back"
+              },
+              "attack": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              }
+            }
+          },
+          {
+            "name": "pole",
+            "families": [
+              "staff",
+              "spear",
+              "polearm",
+              "harpoon"
+            ],
+            "frames": {
+              "ready": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 19.17,
+                "y": 10.76,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 12.09,
+                "y": 20.07,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 30.16,
+                "y": 28.33,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "defend": {
+                "x": 19.53,
+                "y": 39.52,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "walk_a": {
+                "x": 22.42,
+                "y": 51.11,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 22.44,
+                "y": 50.96,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 22.58,
+                "y": 49.26,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 21.27,
+                "y": 50.73,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.03,
+                "y": 26.23,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "chant_b": {
+                "x": 16.87,
+                "y": 40.5,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 14.03,
+                "y": 42.48,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 25.11,
+                "y": 42.36,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k1": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k2": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_pirouette_k3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 29.39,
+                "y": 11.61,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 22.59,
+                "y": 31.29,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 22.19,
+                "y": 61.48,
+                "a": 28,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k1": {
+                "x": 38.21,
+                "y": 32.72,
+                "a": 16,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k2": {
+                "x": 12.95,
+                "y": 31.38,
+                "a": 0,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 20.25,
+                "y": 42.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 18.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 42.17,
+                "y": 64.3,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_pirouette_b2": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "mv_pirouette_b3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 20.61,
+                "y": 33.06,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 23.19,
+                "y": 61.48,
+                "a": 31,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_b1": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "mv_throw_b2": {
+                "x": 13.65,
+                "y": 31.04,
+                "a": 0,
+                "z": "back"
+              },
+              "attack": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              }
+            }
+          },
+          {
+            "name": "nunchaku",
+            "families": [
+              "nunchaku",
+              "flail",
+              "whip",
+              "kusarigama"
+            ],
+            "frames": {
+              "ready": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 19.17,
+                "y": 10.76,
+                "a": 8,
+                "z": "back"
+              },
+              "kneel": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 12.09,
+                "y": 20.07,
+                "a": 12,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 30.16,
+                "y": 28.33,
+                "a": 31,
+                "z": "front",
+                "over": true
+              },
+              "defend": {
+                "x": 19.53,
+                "y": 39.52,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "walk_a": {
+                "x": 22.42,
+                "y": 51.11,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 22.44,
+                "y": 50.96,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 22.58,
+                "y": 49.26,
+                "a": 30,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 21.27,
+                "y": 50.73,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.03,
+                "y": 26.23,
+                "a": 3,
+                "z": "back"
+              },
+              "chant_b": {
+                "x": 16.87,
+                "y": 40.5,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 14.03,
+                "y": 42.48,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 25.11,
+                "y": 42.36,
+                "a": 3,
+                "z": "back"
+              },
+              "mv_pirouette_k1": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k2": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_pirouette_k3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 29.39,
+                "y": 11.61,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 22.59,
+                "y": 31.29,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 22.19,
+                "y": 61.48,
+                "a": 28,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k1": {
+                "x": 38.21,
+                "y": 32.72,
+                "a": 16,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k2": {
+                "x": 12.95,
+                "y": 31.38,
+                "a": 0,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 20.25,
+                "y": 42.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 18.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 42.17,
+                "y": 64.3,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_pirouette_b2": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "mv_pirouette_b3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 8,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 20.61,
+                "y": 33.06,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 23.19,
+                "y": 61.48,
+                "a": 31,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_b1": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "mv_throw_b2": {
+                "x": 13.65,
+                "y": 31.04,
+                "a": 0,
+                "z": "back"
+              },
+              "attack": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              }
+            }
+          },
+          {
+            "name": "fist",
+            "families": [
+              "claw"
+            ],
+            "frames": {
+              "ready": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 29,
+                "z": "front",
+                "over": true
+              },
+              "victory": {
+                "x": 19.17,
+                "y": 10.76,
+                "a": 8,
+                "z": "front",
+                "over": true
+              },
+              "kneel": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "ready_gauge": {
+                "x": 12.09,
+                "y": 20.07,
+                "a": 11,
+                "z": "back"
+              },
+              "victory_b": {
+                "x": 30.16,
+                "y": 28.33,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "defend": {
+                "x": 19.53,
+                "y": 39.52,
+                "a": 15,
+                "z": "front",
+                "over": true
+              },
+              "walk_a": {
+                "x": 22.42,
+                "y": 51.11,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_b": {
+                "x": 22.44,
+                "y": 50.96,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_c": {
+                "x": 22.58,
+                "y": 49.26,
+                "a": 29,
+                "z": "back"
+              },
+              "walk_d": {
+                "x": 21.27,
+                "y": 50.73,
+                "a": 29,
+                "z": "back"
+              },
+              "offhand": {
+                "x": 62.03,
+                "y": 26.23,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "chant_b": {
+                "x": 16.87,
+                "y": 40.5,
+                "a": 8,
+                "z": "back"
+              },
+              "item": {
+                "x": 14.03,
+                "y": 42.48,
+                "a": 24,
+                "z": "back"
+              },
+              "evade": {
+                "x": 25.11,
+                "y": 42.36,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k1": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_k2": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_pirouette_k3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_k1": {
+                "x": 29.39,
+                "y": 11.61,
+                "a": 12,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k2": {
+                "x": 22.59,
+                "y": 31.29,
+                "a": 0,
+                "z": "back"
+              },
+              "mv_ribbon_lash_k3": {
+                "x": 22.19,
+                "y": 61.48,
+                "a": 28,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k1": {
+                "x": 38.21,
+                "y": 32.72,
+                "a": 16,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_k2": {
+                "x": 12.95,
+                "y": 31.38,
+                "a": 0,
+                "z": "back"
+              },
+              "idle_b": {
+                "x": 20.25,
+                "y": 42.82,
+                "a": 5,
+                "z": "back"
+              },
+              "cast_gather": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 2,
+                "z": "back"
+              },
+              "cast_rise": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "cast_release": {
+                "x": 31.26,
+                "y": 49.5,
+                "a": 0,
+                "z": "front",
+                "over": true
+              },
+              "kneel_in1": {
+                "x": 18.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "kneel_in2": {
+                "x": 42.17,
+                "y": 64.3,
+                "a": 13,
+                "z": "front",
+                "over": true
+              },
+              "kneel_b": {
+                "x": 42.42,
+                "y": 63.87,
+                "a": 17,
+                "z": "front",
+                "over": true
+              },
+              "mv_pirouette_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_pirouette_b2": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "mv_pirouette_b3": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              },
+              "mv_ribbon_lash_b1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b2": {
+                "x": 20.61,
+                "y": 33.06,
+                "a": 31,
+                "z": "back"
+              },
+              "mv_ribbon_lash_b3": {
+                "x": 23.19,
+                "y": 61.48,
+                "a": 31,
+                "z": "front",
+                "over": true
+              },
+              "mv_throw_b1": {
+                "x": 20.25,
+                "y": 41.82,
+                "a": 9,
+                "z": "back"
+              },
+              "mv_throw_b2": {
+                "x": 13.65,
+                "y": 31.04,
+                "a": 0,
+                "z": "back"
+              },
+              "attack": {
+                "x": 11.81,
+                "y": 31.89,
+                "a": 0,
+                "z": "back"
+              },
+              "atk_wind1": {
+                "x": 22.25,
+                "y": 41.82,
+                "a": 7,
+                "z": "back"
+              },
+              "atk_wind2": {
+                "x": 44.85,
+                "y": 25.83,
+                "a": 12,
+                "z": "front",
+                "over": true
+              },
+              "atk_mid": {
+                "x": 9.18,
+                "y": 33.08,
+                "a": 1,
+                "z": "back"
+              },
+              "atk_follow": {
+                "x": 36.35,
+                "y": 55.56,
+                "a": 3,
+                "z": "front",
+                "over": true
+              }
+            }
+          }
+        ],
+        "overRow": 4
+      },
+      "page": 9
+    },
     "duelist@hw": {
-      "row": 36,
-      "fistRow": 38,
+      "row": 6,
+      "fistRow": 8,
       "cols": 24,
       "cell": [
         80,
@@ -51869,13 +56958,13 @@
             }
           }
         ],
-        "overRow": 40
+        "overRow": 10
       },
-      "page": 8
+      "page": 9
     },
     "fencer@hw": {
-      "row": 0,
-      "fistRow": 2,
+      "row": 12,
+      "fistRow": 14,
       "cols": 24,
       "cell": [
         80,
@@ -54028,13 +59117,13 @@
             }
           }
         ],
-        "overRow": 4
+        "overRow": 16
       },
       "page": 9
     },
     "gravity_adept@hw": {
-      "row": 6,
-      "fistRow": 8,
+      "row": 18,
+      "fistRow": 20,
       "cols": 24,
       "cell": [
         80,
@@ -55852,8 +60941,8 @@
       "page": 9
     },
     "hunter@hw": {
-      "row": 10,
-      "fistRow": 12,
+      "row": 22,
+      "fistRow": 24,
       "cols": 24,
       "cell": [
         80,
@@ -58341,13 +63430,13 @@
             }
           }
         ],
-        "overRow": 14
+        "overRow": 26
       },
       "page": 9
     },
     "inquisitor@hw": {
-      "row": 16,
-      "fistRow": 18,
+      "row": 28,
+      "fistRow": 30,
       "cols": 24,
       "cell": [
         80,
@@ -61419,13 +66508,13 @@
             }
           }
         ],
-        "overRow": 20
+        "overRow": 32
       },
       "page": 9
     },
     "legionnaire@hw": {
-      "row": 22,
-      "fistRow": 24,
+      "row": 34,
+      "fistRow": 36,
       "cols": 24,
       "cell": [
         80,
@@ -63060,13 +68149,13 @@
             }
           }
         ],
-        "overRow": 26
+        "overRow": 38
       },
       "page": 9
     },
     "ranger@hw": {
-      "row": 28,
-      "fistRow": 30,
+      "row": 40,
+      "fistRow": 42,
       "cols": 24,
       "cell": [
         80,
@@ -66101,13 +71190,13 @@
             }
           }
         ],
-        "overRow": 32
+        "overRow": 44
       },
       "page": 9
     },
     "rifleman@hw": {
-      "row": 34,
-      "fistRow": 36,
+      "row": 0,
+      "fistRow": 2,
       "cols": 24,
       "cell": [
         80,
@@ -68743,13 +73832,13 @@
             }
           }
         ],
-        "overRow": 38
+        "overRow": 4
       },
-      "page": 9
+      "page": 10
     },
     "ronin@hw": {
-      "row": 40,
-      "fistRow": 42,
+      "row": 6,
+      "fistRow": 8,
       "cols": 24,
       "cell": [
         80,
@@ -70399,13 +75488,13 @@
             }
           }
         ],
-        "overRow": 44
+        "overRow": 10
       },
-      "page": 9
+      "page": 10
     },
     "samurai@hw": {
-      "row": 0,
-      "fistRow": 2,
+      "row": 12,
+      "fistRow": 14,
       "cols": 24,
       "cell": [
         80,
@@ -73274,13 +78363,13 @@
             }
           }
         ],
-        "overRow": 4
+        "overRow": 16
       },
       "page": 10
     },
     "sky_captain@hw": {
-      "row": 6,
-      "fistRow": 8,
+      "row": 18,
+      "fistRow": 20,
       "cols": 24,
       "cell": [
         80,
@@ -76194,14 +81283,14 @@
             }
           }
         ],
-        "overRow": 10
+        "overRow": 22
       },
-      "offOverRow": 31,
+      "offOverRow": 43,
       "page": 10
     },
     "summoner@hw": {
-      "row": 12,
-      "fistRow": 15,
+      "row": 24,
+      "fistRow": 27,
       "cols": 24,
       "cell": [
         80,
@@ -78781,13 +83870,13 @@
             }
           }
         ],
-        "overRow": 18
+        "overRow": 30
       },
       "page": 10
     },
     "void_walker@hw": {
-      "row": 21,
-      "fistRow": 23,
+      "row": 33,
+      "fistRow": 35,
       "cols": 24,
       "cell": [
         80,
@@ -80401,8 +85490,8 @@
       "page": 10
     },
     "witch_hunter@hw": {
-      "row": 25,
-      "fistRow": 27,
+      "row": 37,
+      "fistRow": 39,
       "cols": 24,
       "cell": [
         80,
@@ -83040,7 +88129,7 @@
             }
           }
         ],
-        "overRow": 29
+        "overRow": 41
       },
       "page": 10
     }
@@ -83089,7 +88178,7 @@
     {
       "file": "battle-characters-ai-8.png",
       "w": 1920,
-      "h": 3680
+      "h": 3840
     },
     {
       "file": "battle-characters-ai-9.png",
@@ -83099,7 +88188,7 @@
     {
       "file": "battle-characters-ai-10.png",
       "w": 1920,
-      "h": 2640
+      "h": 3600
     }
   ]
 }

@@ -6372,6 +6372,51 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Pass RA5, the dancer pair: the pirouette on a dash, the ribbon lash, the thrown chakram; the blade dancer's double
+# spin (a second weapon in the off hand). DNCR and BLDN loop their moves.
+- id: ra_dancer_hero
+  name: "RA5 - dancer and blade dancer, their attack moves looping (the pirouette, the double spin)"
+  party:
+    - { class: dancer_hero, name: DNCR, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife, offhand: small_knife }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: DNCR turns and cuts with a knife, DNCR2 lashes the preview whip, DNCR3 throws the preview chakram,
+# DNCR4 holds a nunchaku (the monk's gear: the fallback pirouette on the knife group's grips, the second stick tucked
+# at rest). `showWeapon`: the view and the move only; the battle maths stays on the equipped nunchaku.
+- id: ra_dancer_hero_fight
+  name: "RA5 - four dancers (a knife, the preview whip, the preview chakram, a nunchaku) against two goblins"
+  party:
+    - { class: dancer_hero, name: DNCR, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: dancer_hero, name: DNCR2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: dancer_hero, name: DNCR3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_chakram }
+    - { class: dancer_hero, name: DNCR4, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The blade dancer alone, looping its moves (a sword in the weapon hand, a knife in the off hand).
+- id: ra_blade_dancer
+  name: "RA5 - blade dancer, its attack moves looping (the double spin with two blades, the ribbon lash)"
+  party:
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: long_sword, offhand: small_knife }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: BLDN spins with a sword and an off-hand knife, BLDN2 with two knives, BLDN3 lashes the preview
+# whip, BLDN4 holds a nunchaku (the master's gear: the fallback double spin on the knife group's grips).
+- id: ra_blade_dancer_fight
+  name: "RA5 - four blade dancers (sword + knife, two knives, the preview whip, a nunchaku) against two goblins"
+  party:
+    - { class: blade_dancer, name: BLDN, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: long_sword, offhand: small_knife }
+    - { class: blade_dancer, name: BLDN2, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife, offhand: small_knife }
+    - { class: blade_dancer, name: BLDN3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: blade_dancer, name: BLDN4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

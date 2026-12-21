@@ -332,7 +332,7 @@ describe('pass RA E7: place dual', () => {
     const main = hands.classes.warrior.idle.weaponHand as string;
     const other = main === 'lead' ? 'rear' : 'lead';
     expect(dualClassesOf(dual.attackMoves)).toEqual(new Set(['warrior']));
-    expect(dualClassesOf(MOTION.attackMoves)).toEqual(new Set(['barbarian', 'berserker', 'sky_captain']));     // RA3: the live barbarian pair; RA5: the sky captain
+    expect(dualClassesOf(MOTION.attackMoves)).toEqual(new Set(['barbarian', 'berserker', 'sky_captain', 'blade_dancer']));     // RA3: the live barbarian pair; RA5: the sky captain, the blade dancer
     const ok = validateWeaponMotion(withOff('warrior', other));
     expect(ok.weaponHands!.classes.warrior.idle.offHand).toBe(other);
     expect(() => validateWeaponMotion(withOff('warrior', main))).toThrow(/idle\.offHand: expected the other hand/);

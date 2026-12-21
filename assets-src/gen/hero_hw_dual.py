@@ -40,15 +40,16 @@ def swap(raw: np.ndarray, sr: dict) -> np.ndarray:
     cols = [GR.GREEN, GR.CYAN, _rgb(sr["shaft"]), _rgb(sr["tip"])]
     to = [cols[2], cols[3], cols[0], cols[1]]
     d = np.stack([np.sqrt(((c - col) ** 2).sum(-1)) for col in cols])
+    near = float(sr.get("near", NEAR))       # RA5: a hand-set `near` on a row whose outfit comes within NEAR of a rod colour
     i = d.argmin(0)
     out = c.copy()
     for n in range(4):
-        m = (i == n) & (d[n] <= NEAR)
+        m = (i == n) & (d[n] <= near)
         out[m] = c[m] + (to[n] - cols[n])       # the px keeps its own shade off the rod colour (an antialias blend)
     # a rod over the background is edged by blends of its colour and the key colour (yellow and magenta: salmon), far
     # from every rod colour: within EDGE px of a rod px, a px on a rod-to-key line takes the other rod's blend, so
     # that the reader's edge rule (hero_hw._marker_all) sees the second rod's edge as it sees the first's
-    pure = d.min(0) <= NEAR
+    pure = d.min(0) <= near
     ring = GR._grow(pure, EDGE) & ~pure
     key = np.array(GR.KEY, np.float32)
     ys, xs = np.nonzero(ring)
@@ -106,10 +107,13 @@ def read(off: np.ndarray, box, own: np.ndarray, kind: str, k: float, name: str, 
             "behind": g.get("behind", 0.0), "drop": False}
 
 
-def settle(grips: dict, rel: dict[str, dict], log: list[str], cls: str) -> None:
+def settle(grips: dict, rel: dict[str, dict], log: list[str], cls: str, zs: dict | None = None) -> None:
     """`rel[name] = {d: (dx, dy) from the main grip's point as read, angle, z}`: each key's `off` grip, at its main
-    grip's placed point plus that offset."""
+    grip's placed point plus that offset. `zs` (RA5): the recipe's hand-set `grips.<key>.off_z`, the off grip's layer."""
     for n, o in rel.items():
+        if n in (zs or {}):
+            log.append(f"{cls}/{n}: off grip read as held {o['z']}; the recipe's `off_z` says {zs[n]}")
+            o = {**o, "z": zs[n]}
         g = grips.get(n)
         if not g:
             continue
@@ -186,6 +190,10 @@ def selftest() -> list[str]:
         bad.append("swap: the second rod's edge blends are not read as the rod's edge")
     if (sw[45, 70] != edged[45, 70]).any():
         bad.append("swap: a figure px away from the rods changed")
+    warm = raw.copy()
+    warm[45, 70] = (255, 200, 60)              # an outfit px within NEAR of the yellow rod: a row's `near` keeps it
+    if (swap(warm, sr)[45, 70] == warm[45, 70]).all() or (swap(warm, {**sr, "near": 60.0})[45, 70] != warm[45, 70]).any():
+        bad.append("swap: a row's `near` narrows the colours taken as a rod's")
     lay = {"keys": ["A", "B", "C"], "newclass": {"second_rod": {"shaft": "#FFFF00", "tip": "#0000FF", "names": ["y", "b"]},
                                                   "figures": {"A": {"rod2": "sword"}, "B": {"rod2": None}, "C": {}}}}
     if row_field(lay) != {"second_rod": {"shaft": "#FFFF00", "tip": "#0000FF", "keys": ["A"]}}:
@@ -194,8 +202,8 @@ def selftest() -> list[str]:
         bad.append("row_field: a pack with no second rod gives no field")
     grips = {"ready": {"at": [20.0, 40.0], "angle": 45.0, "z": "back"}, "down": {"drop": {"at": [30.0, 70.0], "angle": 5.0}}}
     settle(grips, {"ready": {"d": (30.0, 2.0), "angle": 200.0, "z": "front"},
-                   "down": {"d": (-4.0, 3.0), "angle": 185.0, "z": "back"}}, [], "x")
-    if grips["ready"].get("off") != {"at": [50.0, 42.0], "angle": 200.0, "z": "front"} \
+                   "down": {"d": (-4.0, 3.0), "angle": 185.0, "z": "front"}}, [], "x", {"down": "back"})
+    if grips["ready"].get("off") != {"at": [50.0, 42.0], "angle": 200.0, "z": "front"} or grips["down"]["off"]["z"] != "back" \
             or grips["down"].get("off", {}).get("at") != [26.0, 73.0]:
         bad.append(f"settle: the off grip follows its main grip's placed point ({grips})")
     e = entry(grips["ready"])

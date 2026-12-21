@@ -199,6 +199,10 @@ twoStick:
       witch_hunter: {hold: 8, pit: [30, 38], stick: [42, 40], a: 30}
       # RA5: the inquisitor copies the master's gear on its own sheet (the cape's back edge is at x 56 on the stick's row)
       inquisitor: {hold: 8, pit: [32, 38], stick: [48, 40], a: 30}
+      # RA5: the dancer copies the monk's gear on its own sheet (the hair's back edge is at x 51 on the stick's row)
+      dancer_hero: {hold: 8, pit: [31, 38], stick: [43, 40], a: 30}
+      # RA5: the blade dancer copies the master's gear on its own sheet (the braid's back edge is at x 56 on the stick's row)
+      blade_dancer: {hold: 8, pit: [28, 38], stick: [48, 40], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -932,6 +936,45 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    dancer_hero:
+      # RA5: every key holds the weapon in the one weapon hand of its sheet (the layers are the sheet's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_pirouette: {weaponHand: lead}
+      attack_mv_ribbon_lash: {weaponHand: lead}
+      attack_mv_throw: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    blade_dancer:
+      # RA5: a two-rod sheet, as the barbarian's: the first rod's hold is the weapon hand's, the second rod is the frame's `off` grip in the atlas
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_double_spin: {weaponHand: lead}
+      attack_mv_ribbon_lash: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -949,6 +992,8 @@ weaponHands:
     sky_captain: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     witch_hunter: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     inquisitor: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    dancer_hero: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    blade_dancer: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -1015,6 +1060,8 @@ classFamilies:
   sky_captain: [sword, knife, pistol, gun]
   witch_hunter: [crossbow, pistol, sword, knife]
   inquisitor: [crossbow, pistol, sword, knife, mace, flail]
+  dancer_hero: [fan, knife, whip, chakram]
+  blade_dancer: [fan, knife, sword, whip]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -1469,6 +1516,54 @@ attackMoves:
         families: [flail]
         path: lunge
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: whip}]
+        place: held
+  # Pass RA5, the dancer pair. The dancer turns on a dash and cuts with a fan or a knife (the pirouette), lashes a
+  # whip on a lunge as the fencer's (the whip's `wind` and `snap` frames, the plain weapon on the follow-through) and
+  # throws a chakram in place: key 3 is drawn with an empty hand, the chakram itself flies and is back at READY. The
+  # blade dancer holds a second weapon in the off hand (`place: dual`, D-RA3): its double spin has five keys, the
+  # weapon hand's cut on key 2 and the off hand's on key 4 (the action resolves there). Its sheet has no throw: a
+  # chakram plays the double spin. Any other weapon and bare hands play the fallback with the knife group's grips.
+  dancer_hero:
+    fallback: pirouette
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      pirouette:
+        families: [fan, knife]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      ribbon_lash:
+        families: [whip]
+        path: lunge
+        sequence: [{key: 1, frames: 8, overlay: named, frame: wind}, {key: 2, frames: 6, overlay: named, frame: snap}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: whip}]
+        place: held
+      throw:
+        families: [chakram]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8, overlay: hidden}]
+        projectile: {sprite: weapon, fromStep: 3}
+        effects: [{step: arrival, effect: slash}]
+        place: held
+  blade_dancer:
+    fallback: double_spin
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      double_spin:
+        families: [fan, knife, sword]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 6}, {key: 4, frames: 6}, {key: 5, frames: 8}]
+        effects: [{step: 2, effect: slash, hand: main}, {step: 4, effect: slash, hand: off}]
+        resolve: 4
+        place: dual
+      ribbon_lash:
+        families: [whip]
+        path: lunge
+        sequence: [{key: 1, frames: 8, overlay: named, frame: wind}, {key: 2, frames: 6, overlay: named, frame: snap}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: whip}]
         place: held
 
