@@ -6,6 +6,8 @@
  */
 import type { VehicleType } from './index.js';
 import type { MapDataSiteFields, MapNPCSiteFields } from './sites.js';
+import type { SaveDataRemixFields } from './remix.js';
+export type { RemixItemFields, RemixShopFields } from './remix.js';
 export * from './sites.js';
 
 /** A cell as [x, y]. */
@@ -133,7 +135,7 @@ export interface EncounterZoneQuestFields {
 }
 
 /** The fields pass W adds to `SaveData` (version 2; W1-A). */
-export interface SaveDataQuestFields {
+export interface SaveDataQuestFields extends SaveDataRemixFields {
   vehicles?: VehicleState[];
   mode?: FieldMode;
 }

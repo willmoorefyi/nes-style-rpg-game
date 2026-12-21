@@ -23,6 +23,8 @@ export interface DetailLookups {
   spellName(id: string): string | undefined;
   /** The classic classes `usableBy` names, in classes.yaml order. */
   classes: ReadonlyArray<{ id: string; abbr: string }>;
+  /** Pass RP: every class with its base class, for an `ownClass` item (a Remix item names classes by their own ids). */
+  allClasses?: ReadonlyArray<{ id: string; abbr: string; base?: string }>;
   /** Every resist category of the game. */
   allResists: readonly string[];
 }
@@ -44,6 +46,7 @@ export function gameLookups(): DetailLookups {
     labels: ItemDetailLabels.get(),
     spellName: (id) => SpellRegistry.getSpell(id)?.name,
     classes: ClassRegistry.getAll().filter((c) => !c.copyOf).map((c) => ({ id: c.id, abbr: c.abbr ?? c.name })),
+    allClasses: ClassRegistry.getAll().map((c) => ({ id: c.id, abbr: c.abbr ?? c.name, base: c.upgradeFrom })),
     allResists: WALL_RESISTS,
   };
 }
@@ -74,6 +77,13 @@ function effectLines(item: ItemData, look: DetailLookups): string[] {
 }
 
 function classLine(item: ItemData, look: DetailLookups): string {
+  if (item.ownClass && look.allClasses) {   // a line is named once: by its base class, or its promoted class alone
+    const all = look.allClasses;
+    const can = all.filter((c) => item.usableBy.includes(c.id));
+    if (can.length === all.length) return 'Classes: all';
+    const named = can.filter((c) => !(c.base && item.usableBy.includes(c.base)));
+    return `Classes: ${named.length > 0 ? named.map((c) => c.abbr).join(' ') : 'none'}`;
+  }
   const can = look.classes.filter((c) => item.usableBy.includes(c.id));
   if (look.classes.length > 0 && can.length === look.classes.length) return 'Classes: all';
   return `Classes: ${can.length > 0 ? can.map((c) => c.abbr).join(' ') : 'none'}`;

@@ -3,6 +3,7 @@ import type { ItemData, ItemType } from '../types/index.js';
 
 export class ItemRegistry {
   private static items: Map<string, ItemData> = new Map();
+  private static overlay: Map<string, ItemData> | null = null;
   private static initialized = false;
 
   static async init(loader: DataLoader): Promise<void> {
@@ -14,15 +15,21 @@ export class ItemRegistry {
     this.initialized = true;
   }
 
+  /** Pass RP: the Remix items, on top of the classic ones while the game mode is remix (null: classic only). */
+  static setOverlay(items: Map<string, ItemData> | null): void {
+    this.overlay = items;
+  }
+
   static getItem(id: string): ItemData | undefined {
-    return this.items.get(id);
+    return this.items.get(id) ?? this.overlay?.get(id);
   }
 
   static getAllByType(type: ItemType): ItemData[] {
-    return Array.from(this.items.values()).filter(item => item.type === type);
+    return [...this.items.values(), ...(this.overlay?.values() ?? [])].filter(item => item.type === type);
   }
 
   static reset(): void {
+    this.overlay = null;
     this.items.clear();
     this.initialized = false;
   }

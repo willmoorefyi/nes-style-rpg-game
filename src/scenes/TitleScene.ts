@@ -88,7 +88,7 @@ export class TitleScene implements Scene {
       this.starting = false;
     };
     if (value === 'new') {
-      Promise.resolve(this.game.scenes.switchTo('partyCreation')).catch(failed('Failed to open party creation:'));
+      Promise.resolve(this.game.scenes.switchTo('modeSelect')).catch(failed('Failed to open the mode select:'));   // pass RP
     } else if (value === 'continue') {
       // U6: from the title nothing unsaved can be lost, so the Load prompt neither warns nor defaults to No
       Promise.resolve(this.game.scenes.push('loadMenu'))

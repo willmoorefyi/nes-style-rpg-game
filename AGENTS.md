@@ -52,6 +52,7 @@ This file holds only what every session needs. The detail of each area lives in 
 | **Hero battle / field sprites**: user sheets, oversize and replaced poses, puppet in-betweens, facing fixes, a new class pair | `docs/agents/heroes.md` (+ `docs/HERO_WEAPON_PLAN.md` for pass HW) | the hero rows of the stage table, Adding a hero class, Sprite review files (review sheets, HW pose review, weapon placement, rod copies) |
 | **Item card pictures** (shop panel, Item menu): `item_art.yaml`, recording a sheet, the picture pages and loader | `docs/agents/item-art.md` (+ `docs/ITEM_ART_PLAN.md`) | Item art (pass IA) |
 | Monster sheets, rigs, MSR, sprite lint, hi-res textures, kneel, locks | `docs/agents/monsters.md` | Monster animation, User-rendered sheets (EF-H) |
+| **Remix mode**: the mode switch, Remix shops, chest overlay, drops, the own-class equip rule | `docs/agents/remix-world.md` (+ `docs/REMIX_PLACEMENT_PLAN.md`) | Remix world (pass RP) |
 | The debug menu, adding a scenario, scenario families | `docs/agents/debug-scenarios.md` | Debug Menu & Battle Scenarios |
 
 **Keeping this file small (rule).** `AGENTS.md` is loaded into every session, so it stays under 30 KB: a pass's notes, results, rulings and previews go into the matching `docs/agents/` guide (or a new one, with a row here), never into this file.

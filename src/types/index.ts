@@ -1,7 +1,7 @@
 import type { EncounterOdds } from '../systems/encounterChance.js';
 import { Container } from 'pixi.js';
 import type { BakedMapArtQuestFields, EncounterZoneQuestFields, MapDataQuestFields, MapInspectSiteFields, MapNPCQuestFields,
-  RequiredFlagsField, SaveDataQuestFields } from './quest.js';
+  RequiredFlagsField, SaveDataQuestFields, RemixItemFields, RemixShopFields } from './quest.js';
 export * from './quest.js';
 import type { AmbientEffect } from './ambient.js'; import type { BakedRoomArt, MapDataRoomFields } from './rooms.js'; import type { BakedDepthArt } from './depth.js';
 import type { ClassicClassFields, ClassicNpcFields, ClassicSpellFields } from './classic.js';
@@ -138,7 +138,7 @@ export interface EnemyData extends EnemyRosterFields {
 
 export type ItemType = 'weapon' | 'armor' | 'consumable' | 'key';
 
-export interface ItemData {
+export interface ItemData extends RemixItemFields {
   id: string;
   name: string;
   type: ItemType;
@@ -168,7 +168,7 @@ export interface ItemData {
 
 export type ShopType = 'weapon' | 'armor' | 'item' | 'magic' | 'inn';
 
-export interface ShopData {
+export interface ShopData extends RemixShopFields {
   id: string;
   type: ShopType;
   name: string;

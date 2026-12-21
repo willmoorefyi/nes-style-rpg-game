@@ -10,6 +10,7 @@ import { Texture } from 'pixi.js';
 import { NPC, npcDrawsSprite, type NPCData } from '../entities/NPC.js';
 import type { PlaceholderTextures } from '../rendering/PlaceholderTextures.js';
 import { isPreviewAi } from '../core/artPreview.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';
 
 export const COMPILED_MANIFEST = 'assets/maps/ai/index.yaml';
 
@@ -70,7 +71,9 @@ export class MapLoader {
   /** `hasFlag` filters NPCs by their `showIf` / `hideIf` story flags (all NPCs when omitted); `place` (CS-7, M10)
    *  gives the map's NPC list for this entry (the herd moved; `FieldSites.placeHerd`). */
   async loadMap(mapId: string, hasFlag?: (flag: string) => boolean, place?: (map: MapData) => MapNPC[]): Promise<MapLoadResult> {
-    const raw = await this.dataLoader.loadMap(await this.mapPath(mapId));
+    const file = await this.dataLoader.loadMap(await this.mapPath(mapId));
+    // pass RP: in Remix mode a chest holds the overlay's item and an opened shop's keeper greets (new objects)
+    const raw = RemixWorld.mode === 'remix' ? { ...file, npcs: file.npcs.map((n) => RemixWorld.npc(n)) } : file;
     const loaded = place ? { ...raw, npcs: place(raw) } : raw;
     const mapData = hasFlag ? { ...loaded, npcs: loaded.npcs.filter((n) => npcPresent(n, hasFlag)) } : loaded;
     const collisionMap = new CollisionMap(mapData, hasFlag); // live flags: patches (GAP-2, W1-B)

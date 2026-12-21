@@ -36,6 +36,10 @@ window.onunhandledrejection = (e) => showError(`Unhandled: ${e.reason}`);
   // Click anywhere on the page to ensure canvas gets focus
   document.addEventListener('click', () => game.focusCanvas());
   game.scenes.register('title', new TitleScene(game));
+  game.scenes.registerLazy('modeSelect', async () => {   // pass RP: Classic or Remix, before the party creation
+    const { ModeSelectScene } = await import('./scenes/ModeSelectScene.js');
+    return new ModeSelectScene(game);
+  });
   game.scenes.registerLazy('partyCreation', async () => {
     const { PartyCreationScene } = await import('./scenes/PartyCreationScene.js');
     return new PartyCreationScene(game);

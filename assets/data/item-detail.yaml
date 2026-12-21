@@ -3,6 +3,9 @@
 # (assets/data/bestiary.yaml: elements, families, protections), so the card says what the bestiary says.
 slots: {weapon: Weapon, armor: Armor, shield: Shield, helmet: Helmet, hands: Hands}
 weaponFamilies: {sword: Sword, great_sword: Great Sword, katana: Katana, rapier: Rapier, knife: Knife, axe: Axe,
-  hammer: Hammer, staff: Staff, nunchaku: Nunchaku, claw: Claw}
+  hammer: Hammer, staff: Staff, nunchaku: Nunchaku, claw: Claw,
+  # pass RP: the Remix families
+  spear: Spear, polearm: Polearm, bow: Bow, crossbow: Crossbow, musket: Musket, whip: Whip, mace: Mace,
+  chakram: Chakram, flail: Flail, kusarigama: Kusarigama, scythe: Scythe, pistol: Pistol, orb: Orb}
 # the kind shown after the name of an item that is not gear (the shop's sell list)
 item: Item

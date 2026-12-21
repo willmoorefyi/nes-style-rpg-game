@@ -1,4 +1,7 @@
 import type { Game } from '../core/Game.js';
+import { rollDrop } from './remixDrops.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';
+import { foundText } from './pickupText.js';
 import type { EnemyData } from '../types/index.js';
 import { BattleScene, type BattleSceneDeps, type BattleSceneConfig } from '../scenes/BattleScene.js';
 import { GameOverScene } from '../scenes/GameOverScene.js';
@@ -65,7 +68,11 @@ export class BattleTrigger {
   /** Plays a post-victory cutscene in the field (provided by the exploration scene). */
   private cutscenePlayer: ((id: string) => Promise<void>) | null = null;
 
-  constructor(game: Game, private readonly art: MonsterArtPreload = battleArt) {
+  /** Pass RP: the monster kinds of the battle in progress (a Remix drop is rolled for them on a victory). */
+  private battleEnemyIds: string[] = [];
+
+  constructor(game: Game, private readonly art: MonsterArtPreload = battleArt,
+              private readonly dropRng: () => number = Math.random) {
     this.game = game;
   }
 
@@ -95,6 +102,7 @@ export class BattleTrigger {
     this.game.battleRetry = onEnd ? null : captureBattleSnapshot(this.game, { enemyIds, bossConfig, background, enemyAi });
     this.onBattleTriggered?.();
     this.currentBossConfig = bossConfig ?? null;
+    this.battleEnemyIds = enemies.map((e) => e.id);
 
     const spells = await this.game.data.loadSpells('assets/data/spells.yaml');
     // FW-8: the formation's atlas pages load before the battle opens, so its art draws at once (a failed or slow page
@@ -192,6 +200,12 @@ export class BattleTrigger {
         this.game.events.emit('showDialog', { text: `${member.name} reached Level ${member.level}!`, onComplete: () => {} });
       }
     });
+    // pass RP: a Remix drop (never in Classic: no table); a full bag loses it
+    const drop = rollDrop(this.battleEnemyIds, RemixWorld.drops, this.dropRng);
+    if (drop && this.game.inventory.canAdd(drop)) {
+      this.game.inventory.add(drop);
+      this.game.events.emit('showDialog', { text: foundText(drop), onComplete: () => {} });
+    }
     const cutsceneId = this.currentBossConfig?.postVictoryCutscene;
     this.currentBossConfig = null;
     this.game.scenes.pop();

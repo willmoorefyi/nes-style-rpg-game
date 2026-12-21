@@ -8,6 +8,8 @@ import { isPreNw2, NW_SAVE_VERSION, NW2_SAVE_VERSION, resetSave } from './worldR
 import { isPreSteps, STEPS_SAVE_VERSION } from './worldSteps.js';
 import { relocateRetired } from './retiredMaps.js';
 import { renameFlags } from './renamedFlags.js';
+import { RemixWorld } from '../data/remix/RemixWorld.js';
+import { isGameMode, type GameMode } from '../types/remix.js';
 
 const SAVE_KEY_PREFIX = 'ff1_save_';
 const MAX_SLOTS = 3;
@@ -35,6 +37,8 @@ export interface SaveField {
   /** Cells only: a vehicle still at a spot (`at`, NW-1, not resolved yet) refuses the save. */
   vehicles: ParkedVehicle[];
   boosts: Boosts;
+  /** Pass RP: the game mode (absent: classic). */
+  gameMode?: GameMode;
 }
 
 /** What `SaveManager.load` returns (the shape `Game.restoreState` takes). */
@@ -49,6 +53,7 @@ export interface LoadedSave {
   /** Cells, plus the reset's spot vehicles (resolved when their map loads). */
   vehicles: ParkedVehicle[];
   boosts: Boosts;
+  gameMode: GameMode;
   /** A pre-NW save moved to Cornelia (worldReset.ts): the loader sets `pendingEntrance = 'cornelia'`. */
   reset: boolean;
   /** A v4 save (the first NW world): the loader revalidates it on the NW2 world before the field opens. */
@@ -136,6 +141,7 @@ export class SaveManager {
       vehicles: (vehicles as VehicleState[]).map((v) => ({ type: v.type, map: v.map, x: v.x, y: v.y })),
       boosts: parseBoosts(field.boosts),
     };
+    if (field.gameMode === 'remix') data.gameMode = 'remix';
     if (location !== undefined) data.location = location;
     
     try {
@@ -149,7 +155,7 @@ export class SaveManager {
 
   static load(slotId: number): LoadedSave | null {
     if (slotId < 0 || slotId >= MAX_SLOTS) return null;
-    
+    const modeBefore = RemixWorld.mode;
     try {
       const raw = localStorage.getItem(`${SAVE_KEY_PREFIX}${slotId}`);
       if (!raw) return null;
@@ -166,6 +172,8 @@ export class SaveManager {
       }
       const { data, vehicles, moved } = resetSave({ ...retired.data,
         vehicles: v1 ? [] : savedVehicles(stored.vehicles) });
+      // pass RP: the save's mode goes in first: fromJSON drops gear ItemRegistry does not know (a Remix item in Classic)
+      const gameMode = RemixWorld.apply(isGameMode(stored.gameMode) ? stored.gameMode : 'classic');
       const party = PartyManager.fromJSON(data.party);
       for (const m of party.all) m.statusTracker.leaveBattle(m.currentHp <= 0);   // pass CG-1: a pre-CG save never loads asleep
       return {
@@ -178,6 +186,7 @@ export class SaveManager {
         fieldMode: v1 ? 'walking' : savedMode(data.mode),
         vehicles,
         boosts: parseBoosts(data.boosts),   // v1 / v2: none saved, the defaults
+        gameMode,
         reset: moved,
         revalidate: isPreNw2(stored),
         steps: !moved && isPreSteps(stored),
@@ -185,6 +194,7 @@ export class SaveManager {
       };
     } catch (e) {
       console.error(`Failed to load save slot ${slotId}:`, e);
+      RemixWorld.apply(modeBefore);
       return null;
     }
   }

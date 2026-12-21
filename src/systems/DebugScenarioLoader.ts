@@ -1,4 +1,5 @@
 import type { Game } from '../core/Game.js';
+import type { GameMode } from '../types/remix.js';
 import { BattleTrigger, type BattleEndData } from './BattleTrigger.js';
 import type { EnemyAiPatterns } from '../scenes/battle/BattleSceneTypes.js';
 import type { StatusEffect } from '../battle/StatusEffects.js';
@@ -42,6 +43,8 @@ export interface DebugScenario {
   boosts?: Partial<Boosts>;
   /** Pass HW P1: every redrawn hero loops its motions (`profiles`) or every weapon it can equip (`weapons`). */
   heroAnim?: HeroAnimMode;
+  /** Pass RP: the scenario runs in this game mode (default: `?gamemode=`, else classic). */
+  gameMode?: GameMode;
 }
 
 /** Choose a scenario by `?scenario=<id>` (dev URLs); falls back to the first scenario. */
@@ -158,6 +161,7 @@ export class DebugScenarioLoader {
   }
 
   private applyParty(scenario: DebugScenario): void {
+    if (scenario.gameMode) this.game.nextGameMode = scenario.gameMode;   // pass RP: taken by applyDebugParty's resetState
     applyDebugParty(this.game, scenario);
   }
 }

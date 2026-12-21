@@ -3,6 +3,7 @@ import type { ShopData } from '../types/index.js';
 
 export class ShopRegistry {
   private static shops: Map<string, ShopData> = new Map();
+  private static overlay: Map<string, ShopData> | null = null;
   private static initialized = false;
 
   static async init(loader: DataLoader): Promise<void> {
@@ -14,11 +15,17 @@ export class ShopRegistry {
     this.initialized = true;
   }
 
+  /** Pass RP: the Remix shop records, each replacing the classic shop of its id while the game mode is remix. */
+  static setOverlay(shops: Map<string, ShopData> | null): void {
+    this.overlay = shops;
+  }
+
   static getShop(id: string): ShopData | undefined {
-    return this.shops.get(id);
+    return this.overlay?.get(id) ?? this.shops.get(id);
   }
 
   static reset(): void {
+    this.overlay = null;
     this.shops.clear();
     this.initialized = false;
   }

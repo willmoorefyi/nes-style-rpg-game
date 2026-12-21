@@ -90,6 +90,7 @@ export class Character {
    * equips as its `copyOf` source (D-EQ4), and an upgraded class also keeps its base class's gear.
    */
   canEquip(item: ItemData): boolean {
+    if (item.ownClass) return item.usableBy.includes(this.classData.id);   // pass RP (D-RP12): a Remix item, by own class id
     const { upgradeFrom } = this.classData;
     const base = upgradeFrom ? ClassRegistry.getClass(upgradeFrom) : undefined;
     const inherited = base ? equipClassOf(base) : upgradeFrom;

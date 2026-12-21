@@ -1,0 +1,64 @@
+# Remix monster drops (docs/REMIX_PLACEMENT_PLAN.md 6, pass RP). In Remix mode a won battle rolls once for each
+# monster kind of the formation that is listed here, 1 in `chance`, in formation order; the first success gives the
+# item (one drop a battle at most; a full bag loses it). Every sold Remix weapon has one carrier, picked by theme and
+# by where it is met; bosses and unique treasures are never here.
+chance: 32
+drops:
+  # G1: round Cornelia
+  goblin: short_bow
+  gr_imp: light_crossbow
+  skeleton: pike
+  zombie: bronze_sword
+  ghoul: kodachi
+  werewolf: claymore
+  gr_wolf: throwing_ring
+  crazy_horse: leather_whip
+  ogre: cudgel
+  sahagin: javelin
+  buccaneer: matchlock
+  # G2: the Pravoka sea
+  sahagin_chief: threshing_flail
+  ogre_chief: iron_knuckles
+  # G3: Elfheim and the marsh
+  lizard: pilum
+  gargoyle: long_bow
+  hyenadon: arquebus
+  crawler: chain_whip
+  ghast: iron_mace
+  scorpion: steel_chakram
+  bloodbones: uchigatana
+  wraith: epee
+  # G4: Melmond and the Earth Cave
+  minotaur: halberd
+  wight: arbalest
+  hill_gigas: morning_star
+  ogre_mage: zweihander
+  cockatrice: main_gauche
+  troll: war_hammer
+  # G5: the Volcano and the Ice Cavern
+  horned_devil: mythril_spear
+  fire_gigas: naginata
+  pyrolisk: mythril_bow
+  specter: mythril_crossbow
+  lava_worm: mythril_musket
+  ochu: thorn_whip
+  mummy: mythril_mace
+  winter_wolf: mythril_chakram
+  ice_gigas: mythril_flail
+  fire_lizard: ashura
+  mindflayer: mythril_rapier
+  dark_wizard: rowan_staff
+  sabertooth: sabretooth_claw
+  # G7: the sea, the desert and the tower
+  sahagin_prince: trident
+  wyvern: dragon_lance
+  manticore: killer_bow
+  medusa: witchbane
+  sea_troll: blunderbuss
+  chimera: fire_lash
+  king_mummy: blessed_mace
+  rakshasa: moonring
+  sea_scorpion: scorpion_tail
+  black_knight: flamberge
+  guardian: estoc
+  water_naga: orichalcum

@@ -1,0 +1,88 @@
+# Remix treasure rules (docs/REMIX_PLACEMENT_PLAN.md 4; authored). assets-src/tools/remix_treasure.py reads this file and
+# writes treasure.yaml. `groups`: the dungeons, each with its gear stage (G1..G8) and its maps, shallowest first and
+# deepest last (a side site is named by its sites.yaml id). `unique`: item -> the group whose deepest free consumable
+# chest holds it (never sold, never dropped). `keep`: chest flags never changed. Only consumable chests ever change.
+seed: RP1
+keep: []
+groups:
+  - {id: cornelia, stage: 1, name: "Cornelia: the castle and the houses", maps: [cornelia-house-apprentice, cornelia-house-family, cornelia-house-farm, cornelia-house-fisher, cornelia-house-gardener, cornelia-house-knight, cornelia-house-scholar, cornelia-house-shrine, cornelia-house-tavern, cornelia-house-weaver, cornelia-castle, cornelia-castle-cellar]}
+  - {id: temple-of-fiends, stage: 1, name: "The Temple of Fiends", maps: [temple-of-fiends]}
+  - {id: cs01, stage: 1, name: "Erdrick's Crypt", maps: [a1-erdrick-crypt-b1, a1-erdrick-crypt-b2]}
+  - {id: cs02, stage: 1, name: "Rotting Row", maps: [a1-rotting-row, a1-rotting-row-b1]}
+  - {id: cs03, stage: 1, name: "The Beacon Tower and Smugglers' Cove", maps: [a1-lighthouse-1f, a1-lighthouse-2f, a1-lighthouse-3f, a1-lighthouse-grotto, a1-cove-b1, a1-cove-b2]}
+  - {id: cs04, stage: 1, name: "Howling Hollow", maps: [a1-howling-hollow, a1-howling-hollow-b1]}
+  - {id: pravoka, stage: 2, name: "Pravoka: the houses", maps: [pravoka-house-chandler, pravoka-house-cooper, pravoka-house-cottage, pravoka-house-harbormaster, pravoka-house-lighthouse, pravoka-house-loft, pravoka-house-netmaker, pravoka-house-storehouse, pravoka-house-warehouse]}
+  - {id: matoya-cave, stage: 2, name: "Matoya's Cave", maps: [matoya-cave]}
+  - {id: marsh-cave, stage: 3, name: "The Marsh Cave", maps: [marsh-cave-b1, marsh-cave-b2, marsh-cave-b3]}
+  - {id: western-keep, stage: 3, name: "The Western Keep", maps: [western-keep-1f, western-keep-2f]}
+  - {id: elfheim-vault, stage: 3, name: "The Elfheim vault", maps: [elfheim-vault]}
+  - {id: cs05, stage: 3, name: "The Elfheim Royal Barrow", maps: [elf-royal-barrow-b1, elf-royal-barrow-b2, elf-royal-barrow-b3]}
+  - {id: cs06, stage: 3, name: "The Moonwell Circle", maps: [elf-moonwell, elf-moonwell-b1]}
+  - {id: cs07, stage: 3, name: "Webwood", maps: [elf-webwood, elf-webwood-b1]}
+  - {id: cs08, stage: 3, name: "The Gloam Caverns", maps: [elf-gloam-b1, elf-gloam-b2, elf-gloam-b3]}
+  - {id: dwarf-hall, stage: 4, name: "The Dwarf hall", maps: [dwarf-hall]}
+  - {id: cavern-earth, stage: 4, name: "The Earth Cave", maps: [cavern-earth-b1, cavern-earth-b2, cavern-earth-b3, cavern-earth-b4, cavern-earth-b5]}
+  - {id: giant-tunnel, stage: 4, name: "The Giant's tunnel", maps: [giant-tunnel]}
+  - {id: melmond, stage: 4, name: "Melmond: the houses", maps: [melmond-house-healer, melmond-house-miller, melmond-house-ploughman, melmond-house-unne, melmond-house-vintner]}
+  - {id: cs09, stage: 4, name: "The Duergar Deepmine", maps: [ert-deepmine-b1, ert-deepmine-b2, ert-deepmine-b3, ert-deepmine-b4]}
+  - {id: cs10, stage: 4, name: "The Melmond Undercroft", maps: [ert-undercroft-b1, ert-undercroft-b2]}
+  - {id: cs11, stage: 4, name: "The Basilisk Mire", maps: [ert-basilisk-mire, ert-basilisk-temple]}
+  - {id: cs28, stage: 4, name: "Nerrick's Millrace", maps: [ert-millrace-b1, ert-millrace-b2, ert-millrace-b3]}
+  - {id: crescent, stage: 5, name: "Crescent Lake: the houses", maps: [crescent-house-archivist, crescent-house-astronomer, crescent-house-boatwright, crescent-house-healer, crescent-house-potter, crescent-house-tutor]}
+  - {id: gurgu, stage: 5, name: "The Volcano", maps: [gurgu-b1, gurgu-b2, gurgu-b3, gurgu-b4, gurgu-b5]}
+  - {id: ice-cavern, stage: 5, name: "The Ice Cavern", maps: [ice-cavern-b1, ice-cavern-b2, ice-cavern-b3]}
+  - {id: cs12, stage: 5, name: "The Sand-Keel", maps: [fir-sand-keel-1, fir-sand-keel-2, fir-sand-keel-3]}
+  - {id: cs13, stage: 5, name: "The Mistwood", maps: [fir-mistwood, fir-shadow-glen-homes, fir-shadow-glen]}
+  - {id: cs14, stage: 5, name: "The Ember Shrine", maps: [fir-ember-shrine-b1, fir-ember-shrine-b2]}
+  - {id: cs15, stage: 5, name: "The Frost Shrine", maps: [fir-frost-shrine-b1, fir-frost-shrine-b2]}
+  - {id: citadel, stage: 6, name: "The Citadel of Trials", maps: [citadel-1f, citadel-2f, citadel-3f]}
+  - {id: cs16, stage: 6, name: "The Stormspire", maps: [ord-stormspire-1, ord-stormspire-2, ord-stormspire-3, ord-stormspire-4]}
+  - {id: cs17, stage: 6, name: "The Roc's Eyrie", maps: [ord-roc-eyrie-b1, ord-roc-eyrie-b2]}
+  - {id: cs18, stage: 6, name: "The Hermit's Hut", maps: [ord-hermit-hut, ord-hermit-cellar]}
+  - {id: onrac, stage: 7, name: "Onrac: the houses", maps: [onrac-house-bellringer, onrac-house-healer, onrac-house-netmender, onrac-house-shipwright, onrac-house-smoker, onrac-house-tanner]}
+  - {id: gaia, stage: 7, name: "Gaia: the houses", maps: [gaia-house-beekeeper, gaia-house-healer, gaia-house-ropemaker, gaia-house-shepherd, gaia-house-spinner, gaia-house-windmiller]}
+  - {id: waterfall-cave, stage: 7, name: "The Waterfall cave", maps: [waterfall-cave]}
+  - {id: sea-shrine, stage: 7, name: "The Sea Shrine", maps: [sea-shrine-b1, sea-shrine-b2, sea-shrine-b3, sea-shrine-b4, sea-shrine-b5]}
+  - {id: mirage, stage: 7, name: "The Mirage Tower", maps: [mirage-1f, mirage-2f, mirage-3f]}
+  - {id: cs19, stage: 7, name: "The Drowned Galleon", maps: [wat-galleon-1, wat-galleon-2, wat-galleon-3, wat-galleon-4]}
+  - {id: cs20, stage: 7, name: "The Lost Oasis", maps: [wat-lost-oasis, wat-lost-oasis-ruin-b1, wat-lost-oasis-ruin-b2, wat-lost-oasis-vault]}
+  - {id: cs21, stage: 7, name: "The Hidden Lagoon", maps: [wat-lagoon, wat-lagoon-grotto-b1, wat-lagoon-grotto-b2, wat-lagoon-shrine]}
+  - {id: cs26, stage: 7, name: "Hrimfell", maps: [wat-hrimfell-approach, wat-hrimfell-1, wat-hrimfell-2, wat-hrimfell-3, wat-hrimfell-barrow]}
+  - {id: sky-castle, stage: 8, name: "The Sky Castle", maps: [sky-castle-1f, sky-castle-2f, sky-castle-3f, sky-castle-4f, sky-castle-5f]}
+  - {id: past-temple, stage: 8, name: "The Temple of Fiends in the past", maps: [past-temple-1, past-temple-2, past-temple-3, past-temple-4, past-temple-5, past-chaos]}
+  - {id: cs22, stage: 8, name: "Cairnmoor", maps: [wnd-cairnmoor-b1, wnd-cairnmoor-b2, wnd-cairnmoor-b3]}
+  - {id: cs23, stage: 8, name: "The Windworks", maps: [wnd-windworks-1, wnd-windworks-2, wnd-windworks-3, wnd-windworks-4]}
+  - {id: cs24, stage: 8, name: "The Star Vaults", maps: [wnd-star-vaults-b1, wnd-star-vaults-b2, wnd-star-vaults-b3]}
+  - {id: cs25, stage: 8, name: "Castle Nocturne", maps: [wnd-nocturne-1f, wnd-nocturne-2f, wnd-nocturne-3f, wnd-nocturne-4f, wnd-nocturne-5f, wnd-nocturne-6f]}
+  - {id: cs27, stage: 8, name: "The Tusk Barrens", maps: [wnd-tusk-barrens, wnd-tusk-cave-b1, wnd-tusk-cave-b2, wnd-tusk-calving]}
+unique:
+  kusarigama: citadel
+  crystal_orb: citadel
+  harvest_sickle: cs17
+  flintlock: cs16
+  shadow_chain: sea-shrine
+  chrono_orb: mirage
+  reapers_scythe: cs26
+  duelling_pistol: cs19
+  gungnir: sky-castle
+  seraphs_mace: sky-castle
+  rising_sun: sky-castle
+  kaiser_knuckles: sky-castle
+  prism_raiment: sky-castle
+  ragnarok: past-temple
+  titans_maul: past-temple
+  judgement_staff: past-temple
+  orochi: past-temple
+  tempest_hakama: past-temple
+  holy_lance: cs24
+  gravity_pistol: cs24
+  palantir: cs24
+  gastraphetes: cs23
+  long_rifle: cs23
+  skullbreaker: cs25
+  joyeuse: cs25
+  assassins_dagger: cs25
+  dragon_whisker: cs27
+  ogrekiller: cs27
+  artemis_bow: cs22
+  soul_scythe: cs22
