@@ -12,16 +12,16 @@ The codebase is in good technical health for its size (492 source files, 53k lin
 | A2 | Layering leaks at runtime: `rendering/` -> `scenes/battle/` (5 files), `core/` -> `systems/` (3), `data/` -> `scenes/` (2), `systems/` -> `scenes/` (2), `entities/` -> `rendering/` (2) | grep of non-type imports | W3 |
 | A3 | No guard: nothing fails on a new cycle, a new layer leak, or game code importing `node:` / `src/progression` | no ESLint; meta-tests cover only sizes | W0 |
 | A4 | 15 files import battle types from `BattleStateMachine.ts` (39 type-only cycles repo-wide); battle ids (`party_0`, `enemy_2`) built and parsed in about 27 places | battle audit 7, 8 | W2 |
-| A5 | Five dependency bags for the same four callbacks in the battle helpers, differently named | `BattleStateMachine.ts:161-183`, `:488` | W2 |
-| A6 | The battle view parses English message text (`TurnList.ts`, `battleMessageUtils.ts`, `fearAnnounce.ts`) | battle audit 1 | W2 |
+| A5 | Five dependency bags for the same four callbacks in the battle helpers, differently named | `BattleStateMachine.ts:161-183`, `:488` | not done (6) |
+| A6 | The battle view parses English message text (`TurnList.ts`, `battleMessageUtils.ts`, `fearAnnounce.ts`) | battle audit 1 | not done (6) |
 | A7 | `types/index.ts` pinned at its 442-line ceiling; fields land in whichever type file has room; holds runtime code | core audit 4 | W4 |
 | A8 | Scene names are bare strings (about 55 call sites); validators re-declare unions that exist in `types/` | core audit 8, 13; scenes audit 8 | W4 |
-| A9 | `Menu` has no `onChange` / `setItems`: 10 scenes poll `selectedIndex`, 23 sites rebuild with `removeChild` + `new Menu`, never `destroy()` | scenes audit 4 | W5 |
-| A10 | UI boilerplate: one `BitmapText` style literal 27 times; 59 empty lifecycle stubs; `eventBus` passed where it is the default | scenes audit 9, 13 | W5 |
-| A11 | Field helpers wired six ways; `ExplorationScene.exit()` not symmetric with enter; a `battleEnd` listener `clear()` does not remove; `step()` is 107 lines | scenes audit 1, 2, 6 | W6 |
+| A9 | `Menu` has no `onChange` / `setItems`: 10 scenes poll `selectedIndex`, 23 sites rebuild with `removeChild` + `new Menu`, never `destroy()` | scenes audit 4 | W5 (row destroy); polling not done (6) |
+| A10 | UI boilerplate: one `BitmapText` style literal 27 times; 59 empty lifecycle stubs; `eventBus` passed where it is the default | scenes audit 9, 13 | W5 (style literal); stubs not done (6) |
+| A11 | Field helpers wired six ways; `ExplorationScene.exit()` not symmetric with enter; a `battleEnd` listener `clear()` does not remove; `step()` is 107 lines | scenes audit 1, 2, 6 | W6 (listener, exit); the rest not done (6) |
 | A12 | Dead code: 5 never-emitted events, `AssetLoader` bundle methods, 8 unused exports in progression/sites, 2 uncalled `BattleStateMachine` methods, the `npm run validate` script (calls `tsx`, not installed) | all four audits | W7 |
 | A13 | 9 of 11 `scripts/*.ts` and both configs are not type-checked | `tsconfig.json` include | W0 |
-| A14 | Tests: about 190 `as unknown as Game`; 36 files build ad-hoc Game mocks | tooling audit 4 | W7 |
+| A14 | Tests: about 190 `as unknown as Game`; 36 files build ad-hoc Game mocks | tooling audit 4 | not done (6) |
 | A15 | Stale docs: AGENTS.md pitfall 7 (Game fields), `schemaValidation.ts` line count, an empty `src/ui/__tests__`; README tells readers to run the 8 GB full suite | core audit 6, 10; tooling audit 13 | W8 |
 
 ## 2. Constraints
@@ -143,6 +143,7 @@ W0, W1, W2, W3, W4, W5, W6, W7, W8, one at a time.
 | Moving `enemyChoreography`, the interlude steps, `setKnownHead`, the colossus index, `heroFrames` under `rendering/` | Each drags battle-view modules or shared module state with it, or is mid-change on three branches. |
 | Empty lifecycle stubs; `validateMapData` extraction; `asGame()`; one `DIRS` | Tests call the stubs; no golden first-error test; a helper that wraps the same cast gains nothing; `progression/` edits for a constant cost a mutation-cache refill. |
 | `siteStepOutcome` shared by solver and game; shared clear-tour | Reorders rule composition or shifts measured figures: behaviour questions. |
+| `Menu.onChange` and the polling sites; the `ExplorationScene.step()` split; the lost-turn fields of W6.5; deleting `npm run validate` | Found not safe or not worth it during the waves: the reasons are in section 7 (W5, W6, W7). |
 | ESLint / Prettier | A formatter run conflicts with every live branch. |
 | The 250-line ceiling policy | A project rule; its side effects (25 files at 240-250 lines, packed lines) are reported for the user to rule on. |
 | The save-migration chain (about 530 lines) | Deleting it changes behaviour for existing saves: asked of the user. |
@@ -156,4 +157,48 @@ Momus reviewed the plan twice (2026-12-21): the first draft was rejected (an une
 
 - Measured: 3 runtime cycles (the 14 validators; `CharacterAtlas` / `heroSheet` / `heroFrames`; the colossus pair) and 20 edges against the direction rules (13 of rule 1, 4 of rule 5, 3 of rule 7; none of rules 2, 3, 4, 6, 8), held as 17 `KNOWN_LEAKS` entries (four files of the C2 list are keyed by file).
 - `scripts/`, `vite.config.ts` and `vitest.workspace.ts` type-check clean with no edit (0 errors).
-- Gate: 458 files, 14,781 tests passed (21 new), 5 skipped.
+- V3 as run: `ra`, `ra-engine` and `ra-import` already conflict with mainline in 11 files (4 under `src` / `tests`), 10 commits behind it. V3 therefore compares the conflict list of `td` against that of mainline and fails on a new file; V3b ignores `tsc` errors inside the files already in conflict.
+
+### W1
+
+- The 14-file validator cycle is gone, including `schemaValidationItems.ts` (the one-line C2 exception merged cleanly with `rg-art`; no fallback). `object` (7 copies) and `isInt` (6) were character-identical and are one each; `fail` and `list` were left. `schemaValidation.ts` 404 -> 369 lines.
+
+### W2
+
+- `battle/types.ts`: 11 helpers import the leaf; the C2-list files keep the re-export. `battle/battleIds.ts`: 21 sites in 10 files (the audit's 27 counted other patterns); `SpellExecutor.ts` (C2) keeps its one literal.
+- Deleted: `getCanRun`, `clearDamageEvents`, the `'animating'` UI state. `BattleStateMachine.ts` 587 -> 555, ceiling 592 -> 560.
+
+### W3
+
+- Moved as planned. `KNOWN_CYCLES` holds only `{CharacterAtlas, heroSheet, heroFrames}`; `KNOWN_LEAKS` 17 -> 14.
+- `EnemyLayoutAi.ts`: 5 source and 13 test importers repointed (the `vi.mock` of `ColossusView.test.ts` among them); the two C2-list tests use the shim. The 28 test files that touch a moved module pass in the play and verify projects (8,392 tests).
+
+### W4
+
+- The declaration map: `Scene`, `AssetManifest` -> `scene.ts`; `StatBlock`, `CharacterClassData`, `ClassGrowth`, `ItemType`, `ItemData`, `ShopType`, `ShopData`, `EquipmentSlot` -> `content.ts`; `BossPhase`, `EnemyCombatStats`, `EnemyData`, `SpellType`, `SpellTargeting`, `SpellData` -> `combat.ts`; `ConditionalDialog`, `MapNPC`, `NPCCutscene`, `npcPresent`, `resolveNPCDialog` -> `npc.ts`; `MapTransition`, the encounter records, `ScriptedEncounter`, `MapData`, `MapInspectCell`, `BakedMapArt`, `TerrainType`, `VehicleType`, `VehicleSpawn`, `KeyItemGate` -> `map.ts`; `CharacterSaveData`, `SaveData` -> `save.ts`. `index.ts` 442 -> 14 lines, ceiling 40.
+- `SceneName`: `SceneManager<N extends string = SceneName>` instead of a branded test name. Two source edits (`FieldSystems.ts`; `ModeSelectScene.ts`, a C2 exception of one signature, merged cleanly) and the two test files with a real `SceneManager` (`<string>`; one throwaway name on a real `Game` became `_a`).
+- Arrays: `SPELL_TYPES`, `SPELL_TARGETINGS`, `SHOP_TYPES`, `TRANSITION_EFFECTS`, `VEHICLE_TYPES`. The item type and slot lists stay in `schemaValidationItems.ts` (C2). No type-level test was added: the literals are the same and the whole code base compiles against the derived unions.
+
+### W5
+
+- Done: `Menu.renderItems` destroys the rows it replaces (a test); `nesStyle()` replaces 26 literals in 22 files (two sites with an extra style field were left).
+- Not done, with the reason found in the code: `onChange` and the conversion of the nine polling sites. Their guards (`this.phase === ...`, `!this.confirmBox`) exist because a menu can be rebuilt inside its own `update()`; proving each conversion equal costs more than the three lines it saves. `setItems` and the destroy of a rebuilt menu at the 23 sites were left with it (the rows were the per-frame leak).
+
+### W6
+
+- Done: `exploration/guardBattle.ts` (`GuardWatch`) and `FieldNpcActions.clear()` cancelling it (a test; the victory test existed); the three statements in `exit()`; `MapRenderer.ready?()`.
+- Not done: the `step()` split. `ExplorationScene.ts` is at 588 of 590 lines, so the split needs its tail moved out behind one more dependency bag, the pattern finding A11 is about; it waits for the `FieldContext` design.
+- Not done: the lost-turn fields (item 5). `formatConciseResult(messages, actorName)` and `afraidSkip` are pinned by tests that feed them message text alone; switching them means rewriting those tests' inputs, which V1 forbids. It belongs with the rest of the message parsing, in a pass that owns those tests.
+
+### W7
+
+- Deleted: the `interact` and `menuClose` events; `AssetLoader.loadBundle`, `load`, `get`; `npcsToRemove`; `townOfMap`, `stageOwnsMap`, `explorationRewards`, `isMutateModule`, `siteOfMap`, `siteNumberOf`, `sortedKey`, `PlaceKey`.
+- Kept: `scripts/validate-content.ts` and `npm run validate` (five data templates under `assets/` and `docs/CONTENT_GUIDE.md` name it, and V5 forbids touching `assets/`; it runs through `npx tsx`, fetched on demand).
+
+### W8
+
+- `AGENTS.md` (the rule, the guide row, the re-measured sizes, pitfall 7, the barrel), `README.md` (the gate before the full suite), `docs/agents/architecture.md`. The audit's claim that `src/ui/__tests__` is empty was wrong; the co-located test list stands.
+
+### Totals
+
+- Runtime import cycles 3 -> 1 (16 -> 2 as madge counts paths); allowlisted leaks 17 -> 14; every wave green on `npm run play` (the last: 459 files, 14,796 tests passed, 5 skipped; baseline 457 / 14,760) and clean against the four live branches.

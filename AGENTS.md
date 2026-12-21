@@ -53,6 +53,7 @@ This file holds only what every session needs. The detail of each area lives in 
 | **Item card pictures** (shop panel, Item menu): `item_art.yaml`, recording a sheet, the picture pages and loader | `docs/agents/item-art.md` (+ `docs/ITEM_ART_PLAN.md`) | Item art (pass IA) |
 | Monster sheets, rigs, MSR, sprite lint, hi-res textures, kneel, locks | `docs/agents/monsters.md` | Monster animation, User-rendered sheets (EF-H) |
 | **Remix mode**: the mode switch, Remix shops, chest overlay, drops, the own-class equip rule | `docs/agents/remix-world.md` (+ `docs/REMIX_PLACEMENT_PLAN.md`) | Remix world (pass RP) |
+| Where a new module goes, the import direction rules, the structure guard | `docs/agents/architecture.md` (+ `docs/TECH_DEBT_PLAN.md`) | Architecture (pass TD) |
 | The debug menu, adding a scenario, scenario families | `docs/agents/debug-scenarios.md` | Debug Menu & Battle Scenarios |
 
 **Keeping this file small (rule).** `AGENTS.md` is loaded into every session, so it stays under 30 KB: a pass's notes, results, rulings and previews go into the matching `docs/agents/` guide (or a new one, with a row here), never into this file.
@@ -62,6 +63,7 @@ Standing rules that apply everywhere (the detail is in the guides):
 - Art and audio in `assets/sprites/`, `assets/audio/` are built from `assets-src/`; never hand-edit them. Approved sheets are never edited; archive (retire) a sprite before regenerating it.
 - World-map places are named spots, never raw cells. Balance guardrails are re-baselined and logged, never block a build; real defects are fixed.
 - Run Python tools as `python3 -I`. Browser previews: `?mute=1&scenario=<id>` (always `mute=1`).
+- Imports follow the direction rules of `docs/agents/architecture.md` (only `scenes/` imports `scenes/`, `battle/` is rendering-free, no runtime import cycle); `tests/data/architecture.test.ts` fails on a new leak or cycle, and its allowlists only shrink.
 - No git commit hashes in code, tests, data or documents: name the pass, the decision number or the date instead (history gets rewritten; a hash then points nowhere).
 
 ---
@@ -130,7 +132,7 @@ src/
 
 ### Key Interfaces & Types
 
-All shared types live in `src/types/index.ts`. The annotated list (per-type notes from every pass): `docs/agents/engine-types.md`.
+All shared types are exported by `src/types/index.ts`, a barrel since pass TD: a declaration goes into its domain file (`scene.ts`, `content.ts`, `combat.ts`, `npc.ts`, `map.ts`, `save.ts`, `quest.ts`, ...), never into `index.ts`. The annotated list (per-type notes from every pass): `docs/agents/engine-types.md`.
 
 ### Data Flow
 
@@ -167,9 +169,9 @@ YAML files (assets/data/*.yaml, assets/maps/*.yaml)
 ### File Size Guidelines
 
 - Source files should stay under 250 lines. If a file grows beyond this, decompose it.
-- Known exceptions being monitored (current lines / ceiling, measured at pass W INT; the TS ceilings are pinned by `tests/data/fileCeilings.test.ts`): `ExplorationScene.ts` 581 / 590 (at WR) (pass W moved its vehicles and NPC actions into `src/scenes/exploration/FieldVehicles.ts` and `FieldNpcActions.ts`), `BattleStateMachine.ts` 566 / 592, `BattleScene.ts` 541 / 594, `src/types/index.ts` 441 / 442 (pass EQ), `SpellExecutor.ts` 302 / 314 (pass EQ), `BattleAnimationController.ts` 304 / 308, `Character.ts` 270, and the Python `layouts/castle.py` 342 / 360 (PT3-B0 moved its barracks and treasury dressing to `layouts/castle_rooms.py`; the ceiling is pinned in `fileCeilings.test.ts`) and `layouts/cornelia.py` 323 / 355.
+- Known exceptions being monitored (current lines / ceiling, measured at pass W INT; the TS ceilings are pinned by `tests/data/fileCeilings.test.ts`): `ExplorationScene.ts` 588 / 590 (at TD) (pass W moved its vehicles and NPC actions into `src/scenes/exploration/FieldVehicles.ts` and `FieldNpcActions.ts`), `BattleStateMachine.ts` 555 / 560 (pass TD), `BattleScene.ts` 541 / 594, `SpellExecutor.ts` 302 / 314 (pass EQ), `BattleAnimationController.ts` 304 / 308, `Character.ts` 270, and the Python `layouts/castle.py` 342 / 360 (PT3-B0 moved its barracks and treasury dressing to `layouts/castle_rooms.py`; the ceiling is pinned in `fileCeilings.test.ts`) and `layouts/cornelia.py` 323 / 355.
 - Pass W: every file of `src/progression/`, the field rules (`src/systems/fieldRules*.ts`), `src/types/quest.ts`, `src/core/schemaValidationQuest.ts`, `FieldVehicles.ts`, `FieldNpcActions.ts`, the `layouts/world*.py` files and every `.py` under the region directories (`a1`, `elf`, `earth`, `fire`, `ordeal`, `water`, `wind`, `past`) stay under 250 lines, with no exceptions (`tests/data/questCeilings.test.ts`, which finds new files as they land).
-- Also over 250 and not split: `src/core/schemaValidation.ts` (379; pass EQ moved `validateItemData` to `schemaValidationItems.ts`), and the tools `build_map.py`, `kit.py`, `map_selftest.py` and `stage_backgrounds.py` (255).
+- Also over 250 and not split: `src/core/schemaValidation.ts` (369 at TD, which moved its primitives to `validationPrimitives.ts`; pass EQ moved `validateItemData` to `schemaValidationItems.ts`), and the tools `build_map.py`, `kit.py`, `map_selftest.py` and `stage_backgrounds.py` (255).
 - `BattleScene.ts` was decomposed from 1,169 lines to ~508 lines by extracting 6 modules into `src/scenes/battle/`. This is the model for future decomposition.
 
 ---
@@ -362,4 +364,4 @@ See `docs/PROGRESS.md` for full details.
 
 6. **Audio manifest is JSON** — `assets/data/audio-manifest.json` is the one data file that is NOT YAML. It uses a different loading path (`fetch().json()`). Don't convert it.
 
-7. **Readonly Game fields** — `Game.ts` uses private fields with getters for `party`, `inventory`, `gameFlags`. Use `Game.restoreState()` for save/load, not direct assignment.
+7. **Readonly Game fields** — `party`, `inventory` and `gameFlags` are `readonly` fields of `Game` that only `restoreState()` replaces. Use `Game.restoreState()` for save/load, not direct assignment.

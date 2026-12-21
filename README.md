@@ -28,7 +28,10 @@ npm run dev
 # Production build (outputs to dist/)
 npm run build
 
-# Run all tests (879+ tests across 76+ files)
+# The per-merge gate: build, the play tests, the travel report and the site solver (about a minute)
+npm run play
+
+# Every test (heavy: the world mutation suite needs 8 GB and several minutes)
 npm test
 ```
 
