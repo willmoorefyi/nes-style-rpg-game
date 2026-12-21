@@ -5,11 +5,11 @@ import type { Character } from '../entities/Character.js';
 import { Window } from '../ui/Window.js';
 import { Menu, type MenuItem } from '../ui/Menu.js';
 import { SpellRegistry } from '../data/SpellRegistry.js';
-import { NES_FONT } from '../ui/NESFont.js';
+import { nesStyle } from '../ui/NESFont.js';
 import { HelpWindow, HELP_RECT } from '../ui/HelpWindow.js';
 import { castFieldSpell, isFallen, isFieldSpell, isTravelSpell, type FieldTravelEffect } from '../systems/FieldSpellEffects.js';
 import { fieldMapLoader, travelTarget, travelTo } from '../systems/fieldTravel.js';
-import { GAME_WIDTH, SCREEN_MARGIN, FONT_SIZE } from '../core/LayoutConstants.js';
+import { GAME_WIDTH, SCREEN_MARGIN } from '../core/LayoutConstants.js';
 import { initialTargetIndex } from '../entities/partyTargets.js';
 import { targetRows } from '../ui/partyTargetLabel.js';
 import type { StatusEffect } from '../battle/StatusEffects.js';
@@ -55,7 +55,7 @@ export class FieldMagicScene implements Scene {
     this.spellWindow.visible = false;
     this.targetWindow.visible = false;
     // message line at the foot of the spell window: results, "No effect.", "No field spells."
-    this.messageText = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    this.messageText = new BitmapText({ text: '', style: nesStyle() });
     this.messageText.position.set(this.spellWindow.contentX, this.spellWindow.contentY + 300);
     this.spellWindow.addChild(this.messageText);
     this.help.visible = false;

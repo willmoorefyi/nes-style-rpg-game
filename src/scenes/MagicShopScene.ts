@@ -6,7 +6,7 @@ import { Menu } from '../ui/Menu.js';
 import { SpellRegistry } from '../data/SpellRegistry.js';
 import { ShopRegistry } from '../data/ShopRegistry.js';
 import type { Character } from '../entities/Character.js';
-import { NES_FONT } from '../ui/NESFont.js';
+import { nesStyle } from '../ui/NESFont.js';
 import { HelpWindow } from '../ui/HelpWindow.js';
 import { canLearn } from './shop/spellLearners.js';
 import { SpellLearnPanel, memberRows, spellRows } from './shop/SpellLearnPanel.js';
@@ -45,7 +45,7 @@ export class MagicShopScene implements Scene {
 
   constructor(private readonly game: Game, private readonly shopId: string) {
     const line = (w: Window, dy: number): BitmapText => {
-      const t = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+      const t = new BitmapText({ text: '', style: nesStyle() });
       t.position.set(w.contentX, w.contentY + dy);
       return w.addChild(t);
     };

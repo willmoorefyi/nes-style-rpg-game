@@ -12,8 +12,8 @@ import { DEFAULT_BESTIARY } from '../../core/bestiaryValidation.js';
 import { Window } from '../../ui/Window.js';
 import { Menu } from '../../ui/Menu.js';
 import { HelpWindow } from '../../ui/HelpWindow.js';
-import { NES_FONT } from '../../ui/NESFont.js';
-import { CHAR_WIDTH, FONT_SIZE } from '../../core/LayoutConstants.js';
+import { nesStyle } from '../../ui/NESFont.js';
+import { CHAR_WIDTH } from '../../core/LayoutConstants.js';
 import type { MonsterArtSource } from '../battle/AiEnemyView.js';
 import { createBattleDevClock, type BattleDevClock } from '../battle/battleDevClock.js';
 import { COMPILED_MANIFEST, resolveMapPath } from '../../systems/MapLoader.js';
@@ -44,7 +44,7 @@ interface Book { data: BestiaryData; enemies: EnemyData[]; spellNames: Map<strin
 interface Ui { book: Book; entries: BestiaryEntry[]; menu: Menu; preview: BestiaryPreview; stats: BestiaryStatsPanel;
   count: BitmapText; boss: BitmapText }
 
-const text = (s = ''): BitmapText => new BitmapText({ text: s, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+const text = (s = ''): BitmapText => new BitmapText({ text: s, style: nesStyle() });
 
 export class BestiaryScene implements Scene {
   readonly container = new Container();

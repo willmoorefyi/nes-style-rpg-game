@@ -10,8 +10,7 @@ import type { PortraitSource } from '../../rendering/ItemPortraits.js';
 import { CARD_LINE_STEP, ItemDetailCard } from '../../ui/itemDetail/ItemDetailCard.js';
 import { MENU_CARD_CHARS } from '../../ui/itemDetail/itemDetailLines.js';
 import { wrapText } from '../../ui/textUtils.js';
-import { NES_FONT } from '../../ui/NESFont.js';
-import { FONT_SIZE } from '../../core/LayoutConstants.js';
+import { nesStyle } from '../../ui/NESFont.js';
 
 /** The height kept for a picture (the card's, and `ItemMenuPicture`'s on other rows). */
 export const MENU_IMAGE_HEIGHT = 220;
@@ -36,7 +35,7 @@ export class ItemMenuCard extends Container {
   constructor(width: number, portraits: PortraitSource) {
     super();
     this.card = new ItemDetailCard({ width, chars: MENU_CARD_CHARS, imageHeight: MENU_IMAGE_HEIGHT, portraits });
-    this.equipText = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    this.equipText = new BitmapText({ text: '', style: nesStyle() });
     this.addChild(this.card, this.equipText);
     this.visible = false;
   }

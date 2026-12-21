@@ -1,6 +1,6 @@
 import { Container, BitmapText } from 'pixi.js';
 import type { Window } from '../../ui/Window.js';
-import { NES_FONT } from '../../ui/NESFont.js';
+import { nesStyle } from '../../ui/NESFont.js';
 import { FONT_SIZE } from '../../core/LayoutConstants.js';
 import { groupEnemies, enemyListCells, listColumnWidth } from './enemyList.js';
 import { fitToWidth } from './battleMessageUtils.js';
@@ -38,7 +38,7 @@ export class BattleEnemyList {
     entries.forEach((entry, i) => {
       const text = new BitmapText({
         text: fitToWidth(entry.label, column, FONT_SIZE),
-        style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff },
+        style: nesStyle(),
       });
       if (entry.alive === 0) text.tint = DEAD_TINT;
       text.position.set(cells[i].x, cells[i].y);

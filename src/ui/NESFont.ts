@@ -4,6 +4,11 @@ import { FONT_SIZE } from '../core/LayoutConstants.js';
 /** NES-authentic bitmap font name for use in BitmapText styles */
 export const NES_FONT = 'nes-font';
 
+/** The standard text style: the NES font at FONT_SIZE in `fill` (white). A fresh object each call: Pixi may destroy a text's style with it. */
+export function nesStyle(fill = 0xffffff): { fontFamily: string; fontSize: number; fill: number } {
+  return { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill };
+}
+
 /** Character set covering ASCII printable range + common RPG symbols */
 const NES_CHARS: (string | string[])[] = [
   [' ', '~'], // ASCII printable range (space through tilde)

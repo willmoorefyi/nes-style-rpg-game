@@ -3,8 +3,8 @@ import type { Scene } from '../types/index.js';
 import type { Game } from '../core/Game.js';
 import { Window } from '../ui/Window.js';
 import { HelpWindow } from '../ui/HelpWindow.js';
-import { NES_FONT } from '../ui/NESFont.js';
-import { FONT_SIZE, GAME_WIDTH, SCREEN_MARGIN, WINDOW_PADDING, MENU_LINE_HEIGHT } from '../core/LayoutConstants.js';
+import { nesStyle } from '../ui/NESFont.js';
+import { GAME_WIDTH, SCREEN_MARGIN, WINDOW_PADDING, MENU_LINE_HEIGHT } from '../core/LayoutConstants.js';
 import { getSettings, setAirshipView, setMessageSpeed, isMessageSpeed, type AirshipView, type MessageSpeed } from '../core/Settings.js';
 import { RESULT_FRAMES, holdFrames } from './battle/battleTiming.js';
 import { setSlowSession } from './exploration/mode7/mode7Toggle.js';
@@ -47,7 +47,7 @@ export class ConfigScene implements Scene {
   constructor(private readonly game: Game) {
     const width = GAME_WIDTH - 2 * SCREEN_MARGIN;
     const text = (win: Window, y = 0): BitmapText => {
-      const t = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+      const t = new BitmapText({ text: '', style: nesStyle() });
       t.position.set(win.contentX, win.contentY + y);
       win.addChild(t);
       return t;

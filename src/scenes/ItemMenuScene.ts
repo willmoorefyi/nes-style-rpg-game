@@ -5,12 +5,12 @@ import type { ExplorationScene } from './ExplorationScene.js';
 import { Window } from '../ui/Window.js';
 import { Menu, type MenuItem } from '../ui/Menu.js';
 import { HelpWindow } from '../ui/HelpWindow.js';
-import { NES_FONT } from '../ui/NESFont.js';
+import { nesStyle } from '../ui/NESFont.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { ItemEffects } from '../systems/ItemEffects.js';
 import { targetRows } from '../ui/partyTargetLabel.js';
 import { initialItemTargetIndex } from '../entities/partyTargets.js';
-import { FONT_SIZE, MENU_LINE_HEIGHT } from '../core/LayoutConstants.js';
+import { MENU_LINE_HEIGHT } from '../core/LayoutConstants.js';
 import { itemPortraits, type PortraitSource } from '../rendering/ItemPortraits.js';
 import { ItemMenuCard, MENU_IMAGE_HEIGHT, isGear } from './itemMenu/ItemMenuCard.js';
 import { ItemMenuPicture, type PictureRect } from './itemMenu/ItemMenuPicture.js';
@@ -52,7 +52,7 @@ export class ItemMenuScene implements Scene {
     this.picture = new ItemMenuPicture(this.partyWindow.contentWidth - MENU_LINE_HEIGHT, portraits);
     this.picture.position.set(this.card.position.x, this.partyWindow.contentY + this.partyWindow.contentHeight - MENU_IMAGE_HEIGHT);
     this.partyWindow.addChild(this.card, this.picture);
-    this.resultText = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    this.resultText = new BitmapText({ text: '', style: nesStyle() });
     this.resultText.position.set(this.partyWindow.contentX, this.partyWindow.contentY + 5 * MENU_LINE_HEIGHT);
     this.partyWindow.addChild(this.resultText);
     this.container.addChild(this.itemWindow, this.partyWindow, this.descWindow);
@@ -155,7 +155,7 @@ export class ItemMenuScene implements Scene {
       return;
     }
     rows.forEach((r, i) => {
-      const t = new BitmapText({ text: r.label, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+      const t = new BitmapText({ text: r.label, style: nesStyle() });
       // lined up with the menu's labels (they sit one cursor width in)
       t.position.set(this.partyWindow.contentX + MENU_LINE_HEIGHT, this.partyWindow.contentY + i * MENU_LINE_HEIGHT);
       this.partyRows.push(this.partyWindow.addChild(t));

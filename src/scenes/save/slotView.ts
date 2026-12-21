@@ -1,12 +1,12 @@
 import { BitmapText } from 'pixi.js';
 import { Window } from '../../ui/Window.js';
 import { TextRenderer } from '../../ui/TextRenderer.js';
-import { NES_FONT } from '../../ui/NESFont.js';
+import { nesStyle } from '../../ui/NESFont.js';
 import type { SlotSummary } from '../../systems/SaveManager.js';
 import { ClassRegistry } from '../../data/ClassRegistry.js';
 import { Character } from '../../entities/Character.js';
 import { classLabel } from '../../data/classLabel.js';
-import { FONT_SIZE, GAME_WIDTH, SCREEN_MARGIN } from '../../core/LayoutConstants.js';
+import { GAME_WIDTH, SCREEN_MARGIN } from '../../core/LayoutConstants.js';
 
 const FULL = GAME_WIDTH - 2 * SCREEN_MARGIN;
 /** The Save and Load screens (S5): a title, the slot list, and the highlighted slot's details. */
@@ -56,7 +56,7 @@ export function slotDetail(slot: SlotSummary | null): string[] {
 /** A window with one line of title text. */
 export function titleWindow(title: string): Window {
   const win = new Window({ ...SLOT_RECTS.title });
-  const text = new BitmapText({ text: title, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+  const text = new BitmapText({ text: title, style: nesStyle() });
   text.position.set(win.contentX, win.contentY);
   win.addChild(text);
   return win;

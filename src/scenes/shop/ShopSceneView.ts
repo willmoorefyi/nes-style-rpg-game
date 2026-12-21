@@ -3,8 +3,7 @@ import { Window } from '../../ui/Window.js';
 import type { Menu, MenuItem } from '../../ui/Menu.js';
 import type { QuantitySelectorUI } from '../../ui/QuantitySelector.js';
 import { HelpWindow } from '../../ui/HelpWindow.js';
-import { NES_FONT } from '../../ui/NESFont.js';
-import { FONT_SIZE } from '../../core/LayoutConstants.js';
+import { nesStyle } from '../../ui/NESFont.js';
 import { ShopDetailPanel, DETAIL_RECT, type ShopRect } from './ShopDetailPanel.js';
 import { CHOICE_RECT, GOLD_RECT, listRect } from './shopLayout.js';
 import type { EquipNowPrompt } from './EquipNowPrompt.js';
@@ -38,7 +37,7 @@ export abstract class ShopSceneView {
   constructor(portraits: PortraitSource) {
     this.detail = new ShopDetailPanel(portraits);
     this.itemWindow.visible = false;
-    this.goldText = new BitmapText({ text: '', style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xffffff } });
+    this.goldText = new BitmapText({ text: '', style: nesStyle() });
     this.goldText.position.set(this.goldWindow.contentX, this.goldWindow.contentY);
     this.goldWindow.addChild(this.goldText);
     this.help.visible = false;
