@@ -12,6 +12,7 @@ import { headOf } from './fx/texturePixels.js';
 import { stoneTextures } from './fx/stoneTextures.js';
 import { heroAnchor, heroRect } from './heroBody.js';
 import { colossusArrowAt, colossusIconRowTop, drawColossusBracket, labelFloor, plateColossusLabel } from './colossus/colossusCursor.js';
+import { partyId } from '../../battle/battleIds.js';
 
 /** B10: the target arrow is yellow, so it never reads as the active hero's white arrow. */
 const TARGET_ARROW = 0xffff00;
@@ -28,7 +29,7 @@ export type TargetingSound = 'cursorMove' | 'cursorSelect' | 'cursorCancel';
 /** B10: where a party-target cursor starts: the most hurt living member (lowest HP / max), by battle id. */
 export function mostHurtMemberId(party: readonly Character[]): string | undefined {
   const i = mostHurtIndex(party);
-  return i >= 0 ? `party_${i}` : undefined;
+  return i >= 0 ? partyId(i) : undefined;
 }
 
 export class BattleFieldTargeting {
@@ -81,7 +82,7 @@ export class BattleFieldTargeting {
     if (this.fieldTargetIsParty) {
       const party = this.battle.allParty;
       return party
-        .map((c, i) => ({ id: `party_${i}`, hp: c.currentHp, spriteIndex: i }))
+        .map((c, i) => ({ id: partyId(i), hp: c.currentHp, spriteIndex: i }))
         .filter(t => this.fieldTargetRevive ? t.hp <= 0 : t.hp > 0);
     }
     const allEnemies = this.battle.allEnemies;

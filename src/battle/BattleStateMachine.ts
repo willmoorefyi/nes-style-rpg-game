@@ -5,7 +5,6 @@ import type { EnemyData, SpellData } from '../types/index.js';
 import type { Inventory } from '../entities/Inventory.js';
 import type { AIBehavior } from './AIBehavior.js';
 import type { BossPattern } from './BossAI.js';
-import type { StatusTracker } from './StatusEffects.js';
 import { makeEnemyInstances } from './enemyInstances.js';
 import { sortByAgility, type Combatant } from './TurnOrder.js';
 import { selectTarget } from './EnemyAI.js';
@@ -13,7 +12,7 @@ import { calculateRunChance, type BattleCommand } from './BattleCommands.js';
 import { checkBossPhases, reservedItems, resolveActionTarget, type BattleMessage, type TargetContext } from './ActionResolution.js';
 import { ItemRegistry } from '../data/ItemRegistry.js';
 import { executeFight, type PhysicalHitDeps } from './physicalHit.js';
-import { resolvePendingForms, type FormChangeResult, type FormContext, type FormState } from './bossForms.js';
+import { resolvePendingForms, type FormChangeResult, type FormContext } from './bossForms.js';
 import { applyStartHp, setEnemyHp } from './enemyHp.js';
 import { losesTurn, type PresentHold, type TickSubject } from './StatusTick.js';
 import { runTurn } from './turnTick.js';
@@ -22,25 +21,15 @@ import { scaleReward, type BattleBoosts } from '../core/Boosts.js';
 import { ItemEffects } from '../systems/ItemEffects.js';
 import { SpellExecutor } from './SpellExecutor.js';
 
+import type { DamageEvent, EnemyInstance, QueuedAction } from './types.js';
+import { partyId } from './battleIds.js';
+
+export type { DamageEvent, EnemyInstance, QueuedAction } from './types.js';
+
 export type BattleState = 'intro' | 'command_select' | 'execution' | 'resolution' | 'victory' | 'defeat' | 'escaped';
 
 /** How a battle ended; decided only in `BattleStateMachine.finish`. */
 export type BattleOutcome = 'victory' | 'defeat' | 'escaped';
-
-export interface EnemyInstance extends FormState {
-  id: string;
-  data: EnemyData;
-  currentHp: number;
-  status: StatusTracker;
-  /** Battle-only buff/debuff tracking (e.g., evade: -20 from LOCK) */
-  buffs: Map<string, number>;
-  /** Display name with suffix for duplicates (e.g., "Goblin A") — use for messages */
-  displayName: string;
-  /** Optional AI behavior — if set, used instead of default random targeting */
-  aiBehavior?: AIBehavior;
-  /** Tracks which boss phase thresholds have been crossed (one-way) */
-  crossedPhases?: Set<number>;
-}
 
 export interface BattleConfig {
   party: Character[];
@@ -71,14 +60,6 @@ export interface BattleResult {
 }
 
 export type { BattleMessage } from './ActionResolution.js';
-
-export interface DamageEvent {
-  targetId: string;
-  damage: number;
-  isHeal: boolean;
-  isCrit: boolean;
-  spellElement?: string;
-}
 
 /** What one executed action did: its lines, its damage events, and whether a physical attack missed. */
 export interface ActionResult {
@@ -112,12 +93,6 @@ export interface NextActionInfo {
   silenced?: boolean;
 }
 
-export interface QueuedAction {
-  combatantId: string;
-  command: BattleCommand;
-  isEnemy: boolean;
-}
-
 export class BattleStateMachine {
   private _state: BattleState = 'intro';
   private party: Character[];
@@ -148,7 +123,7 @@ export class BattleStateMachine {
 
   constructor(config: BattleConfig, rng: () => number = Math.random) {
     this.party = config.party;
-    this.partyById = new Map(config.party.map((c, i) => [`party_${i}`, c]));
+    this.partyById = new Map(config.party.map((c, i) => [partyId(i), c]));
     this.enemies = makeEnemyInstances(config.enemies);
     applyStartHp(this.enemies, config.enemyHp);
     this.inventory = config.inventory;
@@ -185,7 +160,7 @@ export class BattleStateMachine {
 
   /** Get the unique battle ID for a party member by index */
   getPartyId(index: number): string {
-    return `party_${index}`;
+    return partyId(index);
   }
 
   get state(): BattleState { return this._state; }
@@ -204,8 +179,6 @@ export class BattleStateMachine {
   }
 
   get damageEvents(): DamageEvent[] { return this._damageEvents; }
-
-  clearDamageEvents(): void { this._damageEvents = []; }
 
   /** Get the unique battle ID for the current command actor */
   get currentCommandActorId(): string | null {
@@ -307,7 +280,7 @@ export class BattleStateMachine {
         this.commands.push(cmd);
       } else {
         const target = selectTarget(
-          this.party.map((c, i) => ({ id: `party_${i}`, isAlive: c.currentHp > 0 })),
+          this.party.map((c, i) => ({ id: partyId(i), isAlive: c.currentHp > 0 })),
           this.rng
         );
         if (target) {
@@ -534,11 +507,6 @@ export class BattleStateMachine {
     if (this.enemies[enemyIndex]) {
       this.enemies[enemyIndex].aiBehavior = ai;
     }
-  }
-
-  /** Whether the party can run from this battle */
-  getCanRun(): boolean {
-    return this.canRun;
   }
 
   skipRemainingActions(): void {

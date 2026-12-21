@@ -18,6 +18,7 @@ import { FxBatch, ScreenTint } from './fxRender.js';
 import type { FxSource } from './fxSource.js';
 import { heroBounds, heroLocalBounds } from '../heroBody.js';
 import type { ActionFx, ActionFxContext, FxCueId, FxCuePoint } from './index.js';
+import { isEnemyId } from '../../../battle/battleIds.js';
 
 /** Frames between the starts of an all-target effect on consecutive targets. */
 export const FX_STAGGER = 4;
@@ -54,7 +55,7 @@ export class BattleActionFx implements ActionFx {
     const spellId = info.spellId ?? result.spellId;
     const itemId = info.itemId ?? result.itemId;
     const spell = spellId ? SpellRegistry.getSpell(spellId) : undefined;
-    const attackEffect = info.actionType === 'fight' && info.actorId.startsWith('enemy_')
+    const attackEffect = info.actionType === 'fight' && isEnemyId(info.actorId)
       ? (() => { const a = this.source.attackOf(info.actorName); return a?.attack === 'ranged' ? a.attackEffect : undefined; })()
       : undefined;
     const id = effectIdFor(data, { spellId, itemId, spell, attackEffect });

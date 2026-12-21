@@ -1,10 +1,11 @@
 import type { BossPhase, SpellData } from '../types/index.js';
 import type { BattleCommand } from './BattleCommands.js';
 import type { BossPattern } from './BossAI.js';
-import type { EnemyInstance, QueuedAction } from './BattleStateMachine.js';
+import type { EnemyInstance, QueuedAction } from './types.js';
 import { retargetIfDead } from './BattleCommands.js';
 import { retargetEnemyTarget } from './EnemyAI.js';
 import { gatedFloor } from './bossForms.js';
+import { isEnemyId } from './battleIds.js';
 
 /**
  * Pieces of the round that `BattleStateMachine` delegates (revision 6): target resolution (B2), item reservation
@@ -43,7 +44,7 @@ export function resolveActionTarget(action: QueuedAction, ctx: TargetContext): v
     return;
   }
   if (action.isEnemy) return;
-  const singleSpell = cmd.type === 'magic' && cmd.targetId.startsWith('enemy_')
+  const singleSpell = cmd.type === 'magic' && isEnemyId(cmd.targetId)
     && ctx.spells.find((s) => s.id === cmd.spellId)?.targeting === 'single';
   if (cmd.type === 'fight' || singleSpell) {
     action.command = retargetIfDead(cmd, ctx.isAlive, ctx.livingEnemyIds, ctx.rng);

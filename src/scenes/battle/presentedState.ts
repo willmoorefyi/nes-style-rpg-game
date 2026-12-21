@@ -7,6 +7,7 @@ import type { NextActionInfo } from '../../battle/BattleStateMachine.js';
 import type { PresentHold } from '../../battle/StatusTick.js';
 export type { PresentHold } from '../../battle/StatusTick.js';
 import type { SpellTargeting } from '../../types/index.js';
+import { enemyId, isEnemyId, partyId } from '../../battle/battleIds.js';
 
 export interface PresentedActor { hp: number; statuses: StatusEffect[] }
 export interface PresentedState { party: PresentedActor[]; enemies: PresentedActor[] }
@@ -53,8 +54,8 @@ export function pendingHolds(holds: readonly PresentHold[], lines: readonly { te
 /** Status sets by battle id (`party_i`, `enemy_i`). */
 export function statusSets(battle: BattleStateSource): Map<string, StatusEffect[]> {
   const sets = new Map<string, StatusEffect[]>();
-  (battle.allParty ?? []).forEach((c, i) => sets.set(`party_${i}`, statusesOf(c.statusTracker)));
-  (battle.allEnemies ?? []).forEach((e, i) => sets.set(`enemy_${i}`, statusesOf(e.status)));
+  (battle.allParty ?? []).forEach((c, i) => sets.set(partyId(i), statusesOf(c.statusTracker)));
+  (battle.allEnemies ?? []).forEach((e, i) => sets.set(enemyId(i), statusesOf(e.status)));
   return sets;
 }
 
@@ -88,7 +89,7 @@ const living = (list: readonly { currentHp: number }[] | undefined, side: 'party
  * `all` spell the living other side, for `all_allies` the living own side (battle order); `self` the actor.
  */
 export function actionTargetIds(info: NextActionInfo, battle: TargetSource, targeting?: SpellTargeting): string[] {
-  const enemyActor = info.actorId.startsWith('enemy_');
+  const enemyActor = isEnemyId(info.actorId);
   const own = (): string[] => (enemyActor ? living(battle.allEnemies, 'enemy') : living(battle.allParty, 'party'));
   const other = (): string[] => (enemyActor ? living(battle.allParty, 'party') : living(battle.allEnemies, 'enemy'));
   if (targeting === 'all' || info.allTargets) return other();

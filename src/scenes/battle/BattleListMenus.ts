@@ -15,6 +15,7 @@ import { ItemRegistry } from '../../data/ItemRegistry.js';
 import { mostHurtMemberId } from './BattleFieldTargeting.js';
 import { Inventory } from '../../entities/Inventory.js';
 import { wornCastCommand, wornSpellItems } from '../../battle/itemCast.js';
+import { partyId } from '../../battle/battleIds.js';
 
 /** U14: a spell level with charges left and a learned spell. */
 function hasCastableSpell(actor: Character): boolean {
@@ -93,7 +94,7 @@ export class BattleListMenus {
       actorId,
       spells,
       enemies: battle.livingEnemies.map(e => ({ id: e.id, name: e.displayName })),
-      partyMembers: config.party.map((c, i) => ({ name: c.name, id: `party_${i}`, hp: c.currentHp })),
+      partyMembers: config.party.map((c, i) => ({ name: c.name, id: partyId(i), hp: c.currentHp })),
       contentX: this.host.listWindow.contentX,
       contentY: this.host.listWindow.contentY,
       eventBus: this.host.events,
@@ -135,7 +136,7 @@ export class BattleListMenus {
         this.closeItems();
         this.host.submit(wornCastCommand(actorId, item, this.host.spells.find((s) => s.id === item.battleSpell)));
       },
-      partyMembers: config.party.map((c, i) => ({ name: c.name, id: `party_${i}` })),
+      partyMembers: config.party.map((c, i) => ({ name: c.name, id: partyId(i) })),
       contentX: this.host.listWindow.contentX,
       contentY: this.host.listWindow.contentY,
       eventBus: this.host.events,

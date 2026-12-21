@@ -9,7 +9,7 @@ const lines = (path: string): number => readFileSync(path, 'utf-8').split('\n').
 
 const CEILINGS: [string, number][] = [
   ['src/scenes/BattleScene.ts', 594],
-  ['src/battle/BattleStateMachine.ts', 592],
+  ['src/battle/BattleStateMachine.ts', 560],
   ['src/scenes/battle/BattleAnimationController.ts', 308],
   ['src/scenes/battle/BattleDisplayManager.ts', 249],
   ['src/scenes/battle/EnemyPoseController.ts', 249],

@@ -16,6 +16,7 @@ import { colossusAt } from './colossus/colossusProxy.js';
 import { FLOAT_FONT } from './BattleSceneTypes.js';
 import { GAME_WIDTH } from '../../core/LayoutConstants.js';
 import { heroRect } from './heroBody.js';
+import { isEnemyId } from '../../battle/battleIds.js';
 
 /** C6-11 (D-C7-16): px between two numbers of one action that would meet, beyond the moved number's width. */
 export const NUMBER_SPREAD_GAP = 8;
@@ -38,7 +39,7 @@ export class ActionNumbers {
   /** A quick white slash across each enemy the melee attack hit. */
   slashTargets(events: DamageEvent[]): void {
     for (const evt of events) {
-      if (!evt.targetId.startsWith('enemy_') || evt.isHeal) continue;
+      if (!isEnemyId(evt.targetId) || evt.isHeal) continue;
       const sprite = this.display.enemySprites[parseInt(evt.targetId.split('_')[1], 10)];
       if (!sprite) continue;
       this.effects.addFlash(slashEffect(colossusAt(sprite)?.slashBox() ?? heroRect(sprite)), 12);   // a colossus: at its melee point; a hero: its body (pass CL)
@@ -50,12 +51,12 @@ export class ActionNumbers {
     const placed: NumberBox[] = [];
     for (const evt of damageEvents) {
       const idx = parseInt(evt.targetId.split('_')[1], 10);
-      const sprite: Container | undefined = evt.targetId.startsWith('enemy_') ? this.display.enemySprites[idx] : this.display.partySprites[idx];
+      const sprite: Container | undefined = isEnemyId(evt.targetId) ? this.display.enemySprites[idx] : this.display.partySprites[idx];
       if (!sprite) continue;
       if (evt.spellElement) this.effects.elementFlash(sprite, evt.spellElement);
-      if (!evt.isHeal && evt.damage > 0 && !evt.targetId.startsWith('enemy_')) this.display.flashHurt(idx);
-      if (!evt.isHeal && evt.damage > 0 && evt.targetId.startsWith('enemy_')) this.reactEnemy(idx);
-      const enemy = evt.targetId.startsWith('enemy_');
+      if (!evt.isHeal && evt.damage > 0 && !isEnemyId(evt.targetId)) this.display.flashHurt(idx);
+      if (!evt.isHeal && evt.damage > 0 && isEnemyId(evt.targetId)) this.reactEnemy(idx);
+      const enemy = isEnemyId(evt.targetId);
       const label = floatLabel(evt);
       this.addFloat(label, floatKind(evt), sprite, enemy ? this.iconRowBottom(idx, sprite) : null);
       const text = this.effects.floatingTexts[this.effects.floatingTexts.length - 1]?.text;
