@@ -11,6 +11,13 @@ shapes:
   artemis_bow:
     box: ARTEMIS BOW
     sheet: w12c
+  ashura:
+    box: ASHURA
+    sheet: w23
+  assassins_dagger:
+    box: ASSASSINS DAGGER
+    scale: 0.778
+    sheet: w24
   axe:
     box: AXE
     sheet: w1
@@ -25,6 +32,10 @@ shapes:
     box: BLUNDERBUSS
     scale: 0.833
     sheet: w14
+  bronze_sword:
+    box: BRONZE SWORD
+    scale: 0.743
+    sheet: w22
   chain_whip:
     box: CHAIN WHIP
     scale: 0.775
@@ -35,6 +46,10 @@ shapes:
   claw:
     box: CLAW
     sheet: w1
+  claymore:
+    box: CLAYMORE
+    scale: 0.821
+    sheet: w22
   coral_sword:
     box: CORAL SWORD
     sheet: w5
@@ -72,6 +87,12 @@ shapes:
     box: DUELLING PISTOL
     scale: 0.327
     sheet: w20
+  epee:
+    box: EPEE
+    sheet: w23
+  estoc:
+    box: ESTOC
+    sheet: w23
   excalibur:
     box: EXCALIBUR
     sheet: w4
@@ -82,6 +103,10 @@ shapes:
     box: FIRE LASH
     scale: 0.775
     sheet: w15
+  flamberge:
+    box: FLAMBERGE
+    scale: 0.78
+    sheet: w22
   flame_sword:
     box: FLAME SWORD
     sheet: w5
@@ -125,6 +150,10 @@ shapes:
   ice_brand:
     box: ICE BRAND
     sheet: w5
+  iron_knuckles:
+    box: IRON KNUCKLES
+    scale: 0.737
+    sheet: w24
   iron_mace:
     box: IRON MACE
     scale: 0.526
@@ -138,6 +167,16 @@ shapes:
   javelin:
     box: JAVELIN
     sheet: w9
+  joyeuse:
+    box: JOYEUSE
+    sheet: w23
+  judgement_staff:
+    box: JUDGEMENT STAFF
+    sheet: w25
+  kaiser_knuckles:
+    box: KAISER KNUCKLES
+    scale: 0.667
+    sheet: w24
   katana:
     box: KATANA
     sheet: w2
@@ -147,6 +186,9 @@ shapes:
   knife:
     box: KNIFE
     sheet: w1
+  kodachi:
+    box: KODACHI
+    sheet: w23
   kusarigama:
     box: KUSARIGAMA
     scale: 0.599
@@ -175,6 +217,10 @@ shapes:
   mage_staff:
     box: MAGE STAFF
     sheet: w7
+  main_gauche:
+    box: MAIN GAUCHE
+    scale: 0.84
+    sheet: w24
   masamune:
     box: MASAMUNE
     sheet: w4
@@ -218,6 +264,9 @@ shapes:
     box: MYTHRIL MUSKET
     scale: 0.769
     sheet: w14
+  mythril_rapier:
+    box: MYTHRIL RAPIER
+    sheet: w23
   mythril_spear:
     box: MYTHRIL SPEAR
     sheet: w9
@@ -242,6 +291,14 @@ shapes:
   nunchaku_wind:
     box: WIND
     sheet: w3
+  ogrekiller:
+    box: OGREKILLER
+    scale: 1.512
+    sheet: w25
+  orichalcum:
+    box: ORICHALCUM
+    scale: 0.778
+    sheet: w24
   orochi:
     box: OROCHI
     scale: 0.599
@@ -258,6 +315,10 @@ shapes:
   power_staff:
     box: POWER STAFF
     sheet: w7
+  ragnarok:
+    box: RAGNAROK
+    scale: 0.767
+    sheet: w22
   rapier:
     box: RAPIER
     sheet: w2
@@ -270,12 +331,19 @@ shapes:
   rod:
     box: ROD
     sheet: w2
+  rowan_staff:
+    box: ROWAN STAFF
+    sheet: w25
   rune_knife:
     box: RUNE KNIFE
     sheet: w8
   rune_sword:
     box: RUNE SWORD
     sheet: w6b
+  sabretooth_claw:
+    box: SABRETOOTH CLAW
+    scale: 0.609
+    sheet: w24
   scimitar:
     box: SCIMITAR
     sheet: w6
@@ -331,12 +399,23 @@ shapes:
   throwing_ring:
     box: THROWING RING
     sheet: w10
+  titans_maul:
+    box: TITANS MAUL
+    scale: 1
+    sheet: w25
   trident:
     box: TRIDENT
     sheet: w9
+  uchigatana:
+    box: UCHIGATANA
+    sheet: w23
   vorpal_sword:
     box: VORPAL SWORD
     sheet: w6b
+  war_hammer:
+    box: WAR HAMMER
+    scale: 1
+    sheet: w25
   were_sword:
     box: WERE SWORD
     sheet: w5
@@ -347,6 +426,10 @@ shapes:
   wizard_staff:
     box: WIZARD STAFF
     sheet: w7
+  zweihander:
+    box: ZWEIHANDER
+    scale: 0.767
+    sheet: w22
 sheets:
   w1:
     file: user_art/weapons/w1.png
@@ -977,6 +1060,215 @@ sheets:
         - 11
       sheet: w21
     sha256: f7d8bb0a628b84a0611fb4405bb2c4f80c0508999deb7501f1892f781c1c8fc1
+    tool: Gemini (web, pass RG)
+  w22:
+    file: user_art/weapons/w22.png
+    layout:
+      boxes:
+        BRONZE SWORD:
+        - 102
+        - 79
+        - 387
+        - 165
+        CLAYMORE:
+        - 102
+        - 235
+        - 554
+        - 388
+        FLAMBERGE:
+        - 103
+        - 615
+        - 583
+        - 768
+        RAGNAROK:
+        - 103
+        - 817
+        - 585
+        - 945
+        ZWEIHANDER:
+        - 102
+        - 425
+        - 584
+        - 578
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - BRONZE SWORD
+        - 26
+      - - CLAYMORE
+        - 46
+      - - ZWEIHANDER
+        - 46
+      - - FLAMBERGE
+        - 46
+      - - RAGNAROK
+        - 46
+      sheet: w22
+    sha256: 96cc979f9a4c1dc5d7dc9e65baeae8303ea2116ab0f935f3f17788fee8dca035
+    tool: Gemini (web, pass RG)
+  w23:
+    file: user_art/weapons/w23.png
+    layout:
+      boxes:
+        ASHURA:
+        - 100
+        - 328
+        - 400
+        - 400
+        EPEE:
+        - 101
+        - 462
+        - 400
+        - 547
+        ESTOC:
+        - 100
+        - 730
+        - 400
+        - 825
+        JOYEUSE:
+        - 100
+        - 868
+        - 400
+        - 963
+        KODACHI:
+        - 94
+        - 69
+        - 332
+        - 119
+        MYTHRIL RAPIER:
+        - 101
+        - 593
+        - 400
+        - 688
+        UCHIGATANA:
+        - 100
+        - 202
+        - 400
+        - 261
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - KODACHI
+        - 29
+      - - UCHIGATANA
+        - 36
+      - - ASHURA
+        - 36
+      - - EPEE
+        - 36
+      - - MYTHRIL RAPIER
+        - 36
+      - - ESTOC
+        - 36
+      - - JOYEUSE
+        - 36
+      sheet: w23
+    sha256: 29e95801235c995ff50f490806847766646777b61e19c265b19feaa37c9c69ae
+    tool: Gemini (web, pass RG)
+  w24:
+    file: user_art/weapons/w24.png
+    layout:
+      boxes:
+        ASSASSINS DAGGER:
+        - 98
+        - 385
+        - 321
+        - 466
+        IRON KNUCKLES:
+        - 100
+        - 533
+        - 245
+        - 642
+        KAISER KNUCKLES:
+        - 99
+        - 860
+        - 272
+        - 956
+        MAIN GAUCHE:
+        - 98
+        - 46
+        - 309
+        - 167
+        ORICHALCUM:
+        - 99
+        - 223
+        - 310
+        - 312
+        SABRETOOTH CLAW:
+        - 99
+        - 699
+        - 272
+        - 795
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - MAIN GAUCHE
+        - 20
+      - - ORICHALCUM
+        - 16
+      - - ASSASSINS DAGGER
+        - 20
+      - - IRON KNUCKLES
+        - 14
+      - - SABRETOOTH CLAW
+        - 14
+      - - KAISER KNUCKLES
+        - 14
+      sheet: w24
+    sha256: 4061cfbff2910aeed963d4feddc63d17970d8235550304b5541228e1b411d099
+    tool: Gemini (web, pass RG)
+  w25:
+    file: user_art/weapons/w25.png
+    layout:
+      boxes:
+        JUDGEMENT STAFF:
+        - 104
+        - 803
+        - 559
+        - 957
+        OGREKILLER:
+        - 104
+        - 47
+        - 434
+        - 194
+        ROWAN STAFF:
+        - 104
+        - 653
+        - 559
+        - 724
+        TITANS MAUL:
+        - 130
+        - 236
+        - 494
+        - 384
+        WAR HAMMER:
+        - 137
+        - 426
+        - 494
+        - 573
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - OGREKILLER
+        - 40
+      - - TITANS MAUL
+        - 45
+      - - WAR HAMMER
+        - 45
+      - - ROWAN STAFF
+        - 56
+      - - JUDGEMENT STAFF
+        - 56
+      sheet: w25
+    sha256: 0f94202111dcc14d1eb2b627456e3abaa96f25ff05bf1d2b2ee151786f29b7f7
     tool: Gemini (web, pass RG)
   w3:
     file: user_art/weapons/w3.png

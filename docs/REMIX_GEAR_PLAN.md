@@ -593,6 +593,18 @@ Checked: `weapon_cut.py check` (the atlas rebuilds byte for byte), the pins of `
 
 Not done here:
 
-- 23 new Remix weapons of families that already had shapes (Bronze Sword, four great swords, three katana, four rapiers, three knives, two hammers, two staves, three claws, Ogrekiller) have no battle shape yet: about three more sheets on the existing reference shapes.
 - The new Remix classes show no weapon until they have weapon-ready sheets (the hero sprite pass).
 - Projectile art (arrow, ball, bolt) and a hit effect per projectile.
+
+## 13. The new weapons of the existing families (2026-12-20)
+
+The 23 Remix weapons whose family already had shapes, on four Gemini sheets drawn over their family's reference shape; every Remix weapon now has a battle shape (123 in the atlas, no stand-ins).
+
+| Sheet | Weapons | Reference |
+|-------|---------|-----------|
+| `w22` | Bronze Sword; Claymore, Zweihander, Flamberge, Ragnarok | short sword; great sword |
+| `w23` | Kodachi, Uchigatana, Ashura; Epee, Mythril Rapier, Estoc, Joyeuse | katana (the Kodachi at 0.8); rapier |
+| `w24` | Main Gauche, Orichalcum, Assassin's Dagger; Iron Knuckles, Sabretooth Claw, Kaiser Knuckles | dagger; claw |
+| `w25` | Ogrekiller; Titan's Maul, War Hammer; Rowan Staff, Judgement Staff | great axe; hammer (1.5x, as the Mythril Hammer); staff |
+
+They take their family's motion, hold and grip, so nothing else changes. Gemini drew most of them larger than the reference: a shape row's `scale` brings each to its family's length, and each row of `gen/weapons.yaml` names its family envelope (`weapon_cut.py check`), except five whose guard or head is taller than the envelope allows by design (Flamberge, Zweihander, Ragnarok, Ogrekiller, Judgement Staff; length and grip still match) and the Kodachi (shorter on purpose). The Orichalcum is cut dagger-long, not knife-long: at the knife's 16 px its leaf blade does not read.

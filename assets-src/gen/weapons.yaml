@@ -125,3 +125,28 @@ weapons:
   crystal_orb: {shape: crystal_orb}
   chrono_orb: {shape: chrono_orb}
   palantir: {shape: palantir}
+  # Pass RG (docs/REMIX_GEAR_PLAN.md 13): the new Remix weapons of the families that already had shapes, sheets w22-w25,
+  # each at its family shape's length and grip (a shape row's `scale`), inside its envelope unless the row says why not.
+  bronze_sword: {shape: bronze_sword, envelope: short_sword}
+  claymore: {shape: claymore, envelope: great_sword}
+  zweihander: {shape: zweihander}   # great_sword's length and grip; its guard or head is taller than the envelope allows
+  flamberge: {shape: flamberge}   # great_sword's length and grip; its guard or head is taller than the envelope allows
+  ragnarok: {shape: ragnarok}   # great_sword's length and grip; its guard or head is taller than the envelope allows
+  kodachi: {shape: kodachi}   # a short sword: shorter than the katana on purpose
+  uchigatana: {shape: uchigatana, envelope: katana}
+  ashura: {shape: ashura, envelope: katana}
+  epee: {shape: epee, envelope: rapier}
+  mythril_rapier: {shape: mythril_rapier, envelope: rapier}
+  estoc: {shape: estoc, envelope: rapier}
+  joyeuse: {shape: joyeuse, envelope: rapier}
+  main_gauche: {shape: main_gauche, envelope: dagger}
+  orichalcum: {shape: orichalcum, envelope: dagger}
+  assassins_dagger: {shape: assassins_dagger, envelope: dagger}
+  iron_knuckles: {shape: iron_knuckles, envelope: claw}
+  sabretooth_claw: {shape: sabretooth_claw, envelope: claw}
+  kaiser_knuckles: {shape: kaiser_knuckles, envelope: claw}
+  ogrekiller: {shape: ogrekiller}   # great_axe's length and grip; its guard or head is taller than the envelope allows
+  titans_maul: {shape: titans_maul, envelope: hammer}
+  war_hammer: {shape: war_hammer, envelope: hammer}
+  rowan_staff: {shape: rowan_staff, envelope: staff, length: staff}
+  judgement_staff: {shape: judgement_staff, length: staff}   # the staff's length and grip; the scales head is taller than the envelope allows
