@@ -6,7 +6,7 @@
  * the travel frames' highest row above TRAVEL_CLEAR_Y (docs/ROSTER_FIX_PLAN.md defect 1: a tall boss attacking the top
  * hero rose under the message window); the boss then strikes a little lower.
  */
-import type { EnemySizeClass } from './EnemyLayoutAi.js';
+import type { EnemySizeClass } from '../../rendering/EnemyLayoutAi.js';
 import { BATTLE_MESSAGE_HEIGHT } from './BattleSceneTypes.js';
 
 export const ENEMY_REACH_OVERLAP = 24;

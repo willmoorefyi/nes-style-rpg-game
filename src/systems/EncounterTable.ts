@@ -1,7 +1,8 @@
 import type { EncounterEntry, EncounterGroup } from '../types/index.js';
 
-/** Most enemies in one battle (FF1). Rolled formations are cut from the end to this size. */
-export const MAX_FORMATION = 9;
+import { MAX_FORMATION } from '../core/limits.js';
+
+export { MAX_FORMATION };
 
 /** One weighted random formation from a map's (or a zone's) encounter list. */
 export class EncounterTable {

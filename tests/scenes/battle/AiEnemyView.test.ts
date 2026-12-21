@@ -10,7 +10,7 @@ import { loadStatusVisuals } from '../../helpers/statusVisuals.js';
 const VISUALS = loadStatusVisuals();
 import { BattleLayers } from '../../../src/scenes/battle/BattleLayers.js';
 import { tintOf } from '../../../src/scenes/battle/actorTint.js';
-import { computeEnemyLayoutAi } from '../../../src/scenes/battle/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi } from '../../../src/rendering/EnemyLayoutAi.js';
 import { BOSS_FRAMES, type MonsterFrame } from '../../../src/scenes/battle/enemyChoreography.js';
 import { ATTACK_FRAMES } from '../../../src/scenes/battle/EnemyPoseController.js';
 import type { MonsterFrames } from '../../../src/rendering/BattleArt.js';

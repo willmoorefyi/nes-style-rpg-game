@@ -5,7 +5,7 @@ import {
   AUTO, CUSTOM, MAX_CUSTOM, addCustom, cycleBackground, cycleClass, cycleFormation, cycleKit, cycleLevel, defaultConfig,
   enemiesOf, kitOf, levelOf, parseDeepLink, removeLastCustom, sanitizeConfig, togglePromoted, type SandboxData,
 } from '../../../src/scenes/debugSandbox/sandboxModel.js';
-import { MAX_LAYOUT } from '../../../src/scenes/battle/EnemyLayoutAi.js';
+import { MAX_LAYOUT } from '../../../src/rendering/EnemyLayoutAi.js';
 import { ROWS, changeRow, nextSpeed, rowLabel } from '../../../src/scenes/debugSandbox/sandboxRows.js';
 import { SandboxSession } from '../../../src/scenes/debugSandbox/sandboxSession.js';
 import { kitFor, kitMember, buildMember, type Kits } from '../../../src/systems/debugParty.js';

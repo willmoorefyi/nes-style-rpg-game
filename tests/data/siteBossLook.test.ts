@@ -11,7 +11,7 @@ import { parse } from 'yaml';
 import type { EnemyData } from '../../src/types/index.js';
 import { readRgbaPng } from '../helpers/pngAlpha.js';
 import { layoutInput } from '../helpers/atlasFrames.js';
-import { formationFits } from '../../src/scenes/battle/EnemyLayoutAi.js';
+import { formationFits } from '../../src/rendering/EnemyLayoutAi.js';
 import { compiled, SITES } from '../helpers/sitesRepo.js';
 
 const read = <T>(f: string): T => parse(readFileSync(f, 'utf-8')) as T;

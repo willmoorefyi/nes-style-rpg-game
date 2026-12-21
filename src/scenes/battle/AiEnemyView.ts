@@ -3,7 +3,7 @@ import type { EnemyData } from '../../types/index.js';
 import { battleArt, monsterSpriteKey, type MonsterFrames } from '../../rendering/BattleArt.js';
 import { layoutSizeOfArt, travelTopOf } from '../../rendering/monsterAnchors.js';
 import { setMeleeEdge } from './meleeEdge.js';
-import { computeEnemyLayoutAi, formationFits, type EnemyBox } from './EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, formationFits, type EnemyBox } from '../../rendering/EnemyLayoutAi.js';
 import { atlasLayout, colossusOf, formationWarning } from './formationCheck.js';
 import { EnemyActorPoses } from './colossus/enemyActorView.js';
 import type { AttackPlan, Posture, PoseCue } from './EnemyPoseController.js';

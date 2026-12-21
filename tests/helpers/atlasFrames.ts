@@ -12,7 +12,7 @@ import { headOf } from '../../src/scenes/battle/fx/texturePixels.js';
 import { BOSS_FRAMES, resolveFrame, type MonsterFrame } from '../../src/scenes/battle/enemyChoreography.js';
 import { enemyBoxInput, layoutSizeOfArt, monsterAnchors, type MonsterAnchors } from '../../src/rendering/monsterAnchors.js';
 import { monsterSpriteKey, type MonsterFrames } from '../../src/rendering/BattleArt.js';
-import type { EnemyBoxInput } from '../../src/scenes/battle/EnemyLayoutAi.js';
+import type { EnemyBoxInput } from '../../src/rendering/EnemyLayoutAi.js';
 import type { MonsterArtSource } from '../../src/scenes/battle/AiEnemyView.js';
 import type { EnemyData } from '../../src/types/index.js';
 import { opaqueBounds } from './pngAlpha.js';

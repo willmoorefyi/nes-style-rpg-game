@@ -4,7 +4,7 @@
  * `validateWindFields`.
  */
 import { ValidationError, object, isInt } from './validationPrimitives.js';
-import { MAX_CRACK_CELLS, MAX_GUST_CELLS } from '../systems/fieldRulesWind.js';
+import { MAX_CRACK_CELLS, MAX_GUST_CELLS } from './limits.js';
 
 type Rec = Record<string, unknown>;
 

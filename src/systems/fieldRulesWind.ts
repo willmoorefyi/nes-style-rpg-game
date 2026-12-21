@@ -24,14 +24,13 @@
 import { dueEncounter, fieldStep, gateAt, type FieldState } from './fieldRules.js';
 import type { MapData, MapTransition } from '../types/index.js';
 import type { GustDir, MapCrack, MapGust } from '../types/sites.js';
+import { MAX_CRACK_CELLS, MAX_GUST_CELLS } from '../core/limits.js';
 
 export type { GustDir, MapCrack, MapGust };
 
 type Cell = { x: number; y: number };
 
-export const MAX_CRACK_CELLS = 6;
-/** CS-L180: the longest drift a gust may carry the party (a step's worth of wind, never a shove). */
-export const MAX_GUST_CELLS = 2;
+export { MAX_CRACK_CELLS, MAX_GUST_CELLS };
 export const CRACK_TEXT = ['The sticks creak and split under your feet!'];
 /** CS-L181: a `once` crack giving way, and its hole stepped into again. */
 export const CRACK_BREAK_TEXT = ['The rotten sticks give way under you!'];

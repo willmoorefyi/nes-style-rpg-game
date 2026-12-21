@@ -1,4 +1,4 @@
-import { MAX_LAYOUT } from '../battle/EnemyLayoutAi.js';
+import { MAX_LAYOUT } from '../../rendering/EnemyLayoutAi.js';
 import type { EnemyAiPatterns } from '../battle/BattleSceneTypes.js';
 
 /**

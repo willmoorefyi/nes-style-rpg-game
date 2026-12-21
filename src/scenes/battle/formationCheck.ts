@@ -8,7 +8,7 @@
 import type { EnemyData } from '../../types/index.js';
 import { monsterSpriteKey, type MonsterFrames } from '../../rendering/BattleArt.js';
 import { enemyBoxInput, layoutSizeOfArt } from '../../rendering/monsterAnchors.js';
-import { formationFits, type EnemyBox, type EnemyBoxInput, type EnemySizeClass } from './EnemyLayoutAi.js';
+import { formationFits, type EnemyBox, type EnemyBoxInput, type EnemySizeClass } from '../../rendering/EnemyLayoutAi.js';
 import { colossusOf } from './colossus/colossusIndex.js';
 
 export { colossusOf };

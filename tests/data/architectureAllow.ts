@@ -30,22 +30,17 @@ export function brokenRule({ from, to }: ImportEdge): string | null {
   return null;
 }
 
-/** The runtime import cycles left, as member sets. W3 removes the colossus pair. */
+/** The runtime import cycles left, as member sets. */
 export const KNOWN_CYCLES: string[][] = [
   // the hero frame tables: all three files are on live branches
   ['src/rendering/CharacterAtlas.ts', 'src/rendering/heroSheet.ts', 'src/scenes/battle/weapon/heroFrames.ts'],
-  ['src/scenes/battle/colossus/colossusEntries.ts', 'src/scenes/battle/colossus/colossusIndex.ts'],
 ];
 /** The imports against the rules that are left: `from -> to` (or `from -> *`), and why each is still there. */
 export const KNOWN_LEAKS = new Map<string, string>([
   ['src/core/DataLoader.ts -> *',
     "the loader validates the item detail labels with the registry's own check; on a live branch"],
-  ['src/core/encounterValidation.ts -> src/systems/EncounterTable.ts',
-    'W3 moves MAX_FORMATION to core/limits.ts'],
   ['src/core/schemaValidationRooms.ts -> src/systems/fieldRules.ts',
     'a validator that checks a field rule (terrainAllows)'],
-  ['src/core/schemaValidationWind.ts -> src/systems/fieldRulesWind.ts',
-    'W3 moves the cell limits to core/limits.ts'],
   ['src/data/InterludeRegistry.ts -> src/scenes/battle/formInterlude.ts',
     "interludeProblems compiles a script with the battle view's timing tables"],
   ['src/data/interludeScripts.ts -> src/scenes/battle/colossus/colossusChoreography.ts',
@@ -66,8 +61,6 @@ export const KNOWN_LEAKS = new Map<string, string>([
     'setKnownHead shares the heads map with headOf'],
   ['src/rendering/heroSheet.ts -> *',
     'the hero frame tables live with the weapon view; on three live branches'],
-  ['src/rendering/monsterAnchors.ts -> src/scenes/battle/EnemyLayoutAi.ts',
-    'W3 moves EnemyLayoutAi.ts to rendering/'],
   ['src/systems/BattleTrigger.ts -> *',
     'it builds the battle and game-over scenes itself; on a live branch'],
   ['src/systems/DebugScenarioLoader.ts -> *',

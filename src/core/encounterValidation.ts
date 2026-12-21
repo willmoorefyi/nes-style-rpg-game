@@ -1,4 +1,4 @@
-import { MAX_FORMATION } from '../systems/EncounterTable.js';
+import { MAX_FORMATION } from './limits.js';
 import { ValidationError, isInt } from './validationPrimitives.js';
 
 /** Map encounter data: `encounters` entries and `encounterZones` (docs/FIX_PLAN_PENINSULA.md, T4c). */

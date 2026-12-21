@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { EncounterTable, MAX_FORMATION } from '../../src/systems/EncounterTable.js';
-import { MAX_LAYOUT } from '../../src/scenes/battle/EnemyLayoutAi.js';
+import { MAX_LAYOUT } from '../../src/rendering/EnemyLayoutAi.js';
 import type { EncounterEntry } from '../../src/types/index.js';
 
 describe('EncounterTable', () => {

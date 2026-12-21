@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { computeEnemyLayoutAi, formationFits, layoutSizeOf, ENEMY_AREA, TITAN_AREA, type EnemyBoxInput, type EnemyBox, type EnemySizeClass } from '../../../src/scenes/battle/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, formationFits, layoutSizeOf, ENEMY_AREA, TITAN_AREA, type EnemyBoxInput, type EnemyBox, type EnemySizeClass } from '../../../src/rendering/EnemyLayoutAi.js';
 import { seededRng } from '../../../src/scenes/battle/fx/emitterCore.js';
 import { TRAVEL_CLEAR_Y } from '../../../src/scenes/battle/enemyReach.js';
 import { monsterSpriteKey } from '../../../src/rendering/BattleArt.js';

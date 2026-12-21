@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { partySpritePosition, PARTY_FEET_Y } from '../../../src/scenes/battle/BattleDisplayManager.js';
-import { computeEnemyLayoutAi, STAGE_FEET, type EnemySizeClass } from '../../../src/scenes/battle/EnemyLayoutAi.js';
+import { computeEnemyLayoutAi, STAGE_FEET, type EnemySizeClass } from '../../../src/rendering/EnemyLayoutAi.js';
 import { STRIP_Y } from '../../../src/scenes/battle/BattleSceneTypes.js';
 
 /** docs/ART_BATTLE_PLAN.md: every actor's feet on the battle plain (y 360-745, B13); tops below the message window (120). */

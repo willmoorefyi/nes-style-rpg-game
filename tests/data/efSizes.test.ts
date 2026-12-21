@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { formationFits, layoutPass } from '../../src/scenes/battle/EnemyLayoutAi.js';
+import { formationFits, layoutPass } from '../../src/rendering/EnemyLayoutAi.js';
 import { atlas, enemyById, idleBoxOf, layoutInput } from '../helpers/atlasFrames.js';
 import { monsterSheetPng } from '../helpers/monsterAtlas.js';
 import { monsterSpriteKey } from '../../src/rendering/BattleArt.js';

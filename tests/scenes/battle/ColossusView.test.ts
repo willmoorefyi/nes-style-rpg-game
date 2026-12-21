@@ -14,11 +14,11 @@ import { BREATH_PX, GLOW_PULSE_MIN, TIMELINE_FRAMES, poseAt, type ColossusTimeli
 import { borderProblems, spansColumns, touchedSides, type ColossusFormSpec } from '../../../src/scenes/battle/colossus/colossusIndex.js';
 import { PAN_ENVELOPE, panLimits } from '../../../src/data/interludeScripts.js';
 import { AiEnemyView } from '../../../src/scenes/battle/AiEnemyView.js';
-import * as layout from '../../../src/scenes/battle/EnemyLayoutAi.js';
+import * as layout from '../../../src/rendering/EnemyLayoutAi.js';
 import { colossusEnemy, fixtureArt, fixtureIndex, HORIZON } from '../../helpers/colossusFixture.js';
 
-vi.mock('../../../src/scenes/battle/EnemyLayoutAi.js', async (orig) => {
-  const m = await orig<typeof import('../../../src/scenes/battle/EnemyLayoutAi.js')>();
+vi.mock('../../../src/rendering/EnemyLayoutAi.js', async (orig) => {
+  const m = await orig<typeof import('../../../src/rendering/EnemyLayoutAi.js')>();
   return { ...m, computeEnemyLayoutAi: vi.fn(m.computeEnemyLayoutAi), formationFits: vi.fn(m.formationFits) };
 });
 
