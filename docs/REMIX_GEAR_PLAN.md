@@ -95,7 +95,7 @@ Off-hand rule. A hero may put an item in the shield slot when (a) its line may u
 
 ## 4. Stages
 
-A weapon's stage says when the party can first get it. Shop or chest placement comes later, with the Remix shop stock (RC1).
+A weapon's stage says when the party can first get it. Shop, chest and drop placement: pass RP, `docs/REMIX_PLACEMENT_PLAN.md` (where these stages are written G1 to G8).
 
 | Stage | Where | Classic attack range (swords) |
 |-------|-------|-------------------------------|

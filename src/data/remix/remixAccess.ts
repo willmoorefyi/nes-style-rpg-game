@@ -1,0 +1,72 @@
+/**
+ * Pass RP2 (docs/REMIX_PLACEMENT_REVIEW.md F1, F2): the Remix equip table over the classic gear and classes. In Remix
+ * a classic weapon follows its family's row of access.yaml and a classic armour piece its `classic` row, by own class
+ * id (RG 2, 6.3, 6.3a); only the `unarmed` lines keep the monk's unarmed rule. Built from the classic records as
+ * copies; the classic records are never changed.
+ */
+import type { CharacterClassData, ItemData } from '../../types/index.js';
+import type { RemixAccess, RemixAccessRow } from '../../types/remix.js';
+
+/** The class ids a row of access.yaml names: both classes of its `lines`, the promoted class of its `promoted`. */
+export function classesOf(row: RemixAccessRow | undefined, access: RemixAccess): string[] {
+  if (!row) return [];
+  const pair = (line: string): [string, string] => {
+    const p = access.lines[line];
+    if (!p) throw new Error(`remix/access.yaml: unknown line ${line}`);
+    return p;
+  };
+  if (row.all) return Object.keys(access.lines).filter((l) => !row.except?.includes(l)).flatMap(pair);
+  return [...(row.lines ?? []).flatMap(pair), ...(row.promoted ?? []).map((l) => pair(l)[1])];
+}
+
+/** Who holds a classic piece in Remix. RG 6.3a: a piece no base class holds in Classic is for promoted classes only. */
+function classicUsers(item: ItemData, access: RemixAccess): string[] | null {
+  const row = access.classic[item.id];
+  if (row?.only) return row.only;
+  const users = item.type === 'weapon' ? classesOf(access.families[item.family ?? ''], access)
+    : row ? [...classesOf(access.armour[row.line], access), ...(row.also ?? []).flatMap((l) => access.lines[l] ?? [])] : null;
+  if (!users) return null;
+  const bases = new Set(Object.values(access.lines).map(([base]) => base));
+  const promotedOnly = !item.usableBy.some((id) => bases.has(id));
+  return [...new Set(promotedOnly ? users.filter((id) => !bases.has(id)) : users)];
+}
+
+/** The classic weapons and armour as Remix holds them: `usableBy` by own class id, and the retunes RG names. */
+export function classicGear(items: readonly ItemData[], access: RemixAccess): Map<string, ItemData> {
+  const out = new Map<string, ItemData>();
+  for (const item of items) {
+    if (item.type !== 'weapon' && item.type !== 'armor') continue;
+    const usableBy = classicUsers(item, access);
+    if (!usableBy) throw new Error(`remix/access.yaml: no family or classic row for ${item.id}`);
+    const attack = access.retune?.[item.id]?.attack;
+    out.set(item.id, { ...item, ...(attack !== undefined ? { stats: { ...item.stats, attack } } : {}), usableBy, ownClass: true });
+  }
+  return out;
+}
+
+/** The class records Remix changes: a class outside the `unarmed` lines loses the monk's unarmed rule (F2). */
+export function remixClasses(classes: readonly CharacterClassData[], access: RemixAccess): Map<string, CharacterClassData> {
+  const keep = new Set(access.unarmed.flatMap((l) => access.lines[l] ?? []));
+  return new Map(classes.filter((c) => c.unarmedMartial && !keep.has(c.id))
+    .map((c) => [c.id, { ...c, unarmedMartial: false }]));
+}
+
+interface Wearer {
+  name: string;
+  canEquip(item: ItemData): boolean;
+  getEquipped(slot: 'weapon' | 'armor' | 'shield' | 'helmet' | 'hands'): ItemData | null;
+  unequip(slot: 'weapon' | 'armor' | 'shield' | 'helmet' | 'hands'): ItemData | null;
+}
+
+/** A loaded Remix save: a worn piece its wearer may no longer equip goes to the bag (a save from before the table). */
+export function shedForbiddenGear(party: readonly Wearer[], bag: { add(id: string, n: number): unknown }): void {
+  for (const m of party) {
+    for (const slot of ['weapon', 'armor', 'shield', 'helmet', 'hands'] as const) {
+      const item = m.getEquipped(slot);
+      if (!item || m.canEquip(item)) continue;
+      m.unequip(slot);
+      bag.add(item.id, 1);
+      console.info(`Remix: ${m.name} may not equip ${item.name}; it goes to the bag`);
+    }
+  }
+}

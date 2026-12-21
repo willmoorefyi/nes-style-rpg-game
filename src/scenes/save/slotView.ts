@@ -23,10 +23,10 @@ export function formatPlayTime(seconds: number): string {
   return `${h}:${m.toString().padStart(2, '0')}`;
 }
 
-/** `Slot 1  Cornelia Castle 2F  0:12`, or `Slot 1  Empty`. */
+/** `Slot 1  Cornelia Castle 2F  0:12`, or `Slot 1  Empty`; a Remix save ends in `Remix` (pass RP2). */
 export function slotLabel(slot: SlotSummary | null, index: number): string {
   if (!slot) return `Slot ${index + 1}  Empty`;
-  return `Slot ${index + 1}  ${slot.location}  ${formatPlayTime(slot.playTime)}`;
+  return `Slot ${index + 1}  ${slot.location}  ${formatPlayTime(slot.playTime)}${slot.gameMode === 'remix' ? '  Remix' : ''}`;
 }
 
 /** `2026-11-14 14:03` in local time, or '' for a missing or bad date. */

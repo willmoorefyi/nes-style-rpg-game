@@ -8,6 +8,7 @@ import { isPreNw2, NW_SAVE_VERSION, NW2_SAVE_VERSION, resetSave } from './worldR
 import { isPreSteps, STEPS_SAVE_VERSION } from './worldSteps.js';
 import { relocateRetired } from './retiredMaps.js';
 import { renameFlags } from './renamedFlags.js';
+import { shedForbiddenGear } from '../data/remix/remixAccess.js';
 import { RemixWorld } from '../data/remix/RemixWorld.js';
 import { isGameMode, type GameMode } from '../types/remix.js';
 
@@ -89,6 +90,12 @@ function savedMode(raw: unknown): FieldMode {
   return mode ?? 'walking';
 }
 
+/** Pass RP2: in Remix a worn piece its wearer may no longer equip goes to the bag (remixAccess.ts). */
+function remixBag(mode: GameMode, party: PartyManager, bag: Inventory): Inventory {
+  if (mode === 'remix') shedForbiddenGear(party.all, bag);
+  return bag;
+}
+
 export interface SlotSummary {
   level: number;
   playTime: number;
@@ -98,6 +105,8 @@ export interface SlotSummary {
   location: string;
   members: Array<{ name: string; classId: string; level: number; currentHp: number }>;
   gold: number;
+  /** Pass RP2: the save's game mode (the slot label names Remix). */
+  gameMode: GameMode;
 }
 
 /** `cornelia-castle-2f` -> `Cornelia Castle 2F`: title-cased words, floor tags (`2f`, `b1`) upper-cased. */
@@ -173,12 +182,14 @@ export class SaveManager {
       const { data, vehicles, moved } = resetSave({ ...retired.data,
         vehicles: v1 ? [] : savedVehicles(stored.vehicles) });
       // pass RP: the save's mode goes in first: fromJSON drops gear ItemRegistry does not know (a Remix item in Classic)
-      const gameMode = RemixWorld.apply(isGameMode(stored.gameMode) ? stored.gameMode : 'classic');
+      const wanted = isGameMode(stored.gameMode) ? stored.gameMode : 'classic';
+      const gameMode = RemixWorld.apply(wanted);
+      if (gameMode !== wanted) throw new Error('a Remix save, and the Remix files are not loaded');   // RP2: never as Classic
       const party = PartyManager.fromJSON(data.party);
       for (const m of party.all) m.statusTracker.leaveBattle(m.currentHp <= 0);   // pass CG-1: a pre-CG save never loads asleep
       return {
         party,
-        inventory: Inventory.fromJSON(data.inventory),
+        inventory: remixBag(gameMode, party, Inventory.fromJSON(data.inventory)),
         flags: GameFlags.fromJSON(renameFlags(data.flags)),   // CS-L373: renamed flags under their new ids
         currentMap: data.currentMap,
         playerPosition: data.playerPosition,
@@ -218,6 +229,7 @@ export class SaveManager {
           location: data.location ?? mapIdLabel(data.currentMap),
           members: data.party.members.map((m) => ({ name: m.name, classId: m.classId, level: m.level, currentHp: m.currentHp })),
           gold: data.party.gold,
+          gameMode: data.gameMode === 'remix' ? 'remix' : 'classic',
         });
       } catch (e) {
         console.error(`Failed to read save slot ${i}:`, e);

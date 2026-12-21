@@ -10,17 +10,17 @@ Scope rule (user, 2026-12-20): **no map interior changes**. No layout script, ge
 
 | # | Decision | By |
 |---|----------|----|
-| D-RP1 | Remix treasure is an overlay keyed by `chestFlag` (unique across all maps, `crossFileValidation.test.ts`): a chest keeps its place, its sprite, its flag and its guard; only what is inside changes. | user (no interior changes) |
-| D-RP2 | Only chests that hold a **consumable** in Classic are candidates. Gold chests, the classic gear chests (FF1's own uniques: Masamune, the Defender, ...), the two key chests (`CHEST_ELF_T_TNT`, `CHEST_WND_D2_ADAMANT`), the guarded chest and the two `showIf` chests are never changed. | call |
-| D-RP3 | A **dungeon** is a group named in the rules file (a main dungeon's floors, a side site's maps, a town's houses and castle). Of the candidate chests a group has left after its uniques, at most half (rounded down) are replaced, cheapest consumables first, so its potion and tent supply is thinner, never gone. Unique treasures are exempt from the cap and do not count toward it. | call |
-| D-RP4 | **Unique treasures** (30): every G8 item (22) and every special-family weapon of G6 and G7 (kusarigama, scythe, pistol, orb: 8). Each sits in exactly one chest, in a dungeon named by hand (section 4.2), and is sold by no shop and dropped by no monster. | call (D-RG6 and D-RG7: specials are late and rare) |
-| D-RP5 | Every other Remix item (103) is **sold** in the town of its stage (section 5) and, where the cap leaves room, also lies once in a chest of its stage's dungeons (a free copy). | call |
+| D-RP1 | Remix treasure is an overlay keyed by `chestFlag` (unique across all maps, `crossFileValidation.test.ts`): a chest keeps its place, its sprite, its flag and its guard; only what is inside changes. No chest is added or moved. | user: no interior changes. "No chest added or moved" is a call (pass RP2, open question Q1) |
+| D-RP2 | Only chests that hold a **consumable** in Classic are candidates; a unique may also take a **gold chest** (pass RP2: most deepest floors have no consumable chest). The classic gear chests (FF1's own uniques: Masamune, the Defender, ...), the two key chests (`CHEST_ELF_T_TNT`, `CHEST_WND_D2_ADAMANT`), the guarded chest, the two `showIf` chests and a chest whose classic item an NPC of its map names are never changed. | call |
+| D-RP3 | A **dungeon** is a group named in the rules file (a main dungeon's floors, a side site's maps, a town's houses and castle). Pass RP2: beyond the authored chests (uniques, the eight `fixed` pieces) only chests of a consumable **a shop sells** change (Potion, Antidote, Soft, Tent, Cabin, House), at most half of those a group has left (rounded down, one at least), cheapest first. A chest of an item no shop sells (Hi-Potion, Ether, Phoenix Down) changes only under an authored placement: 10 in all. | call |
+| D-RP4 | **Unique treasures** (22, pass RP2): every G8 item. Each sits in exactly one chest, named by hand in `treasure-rules.yaml` (section 4.2), as deep in its dungeon as a consumable or gold chest allows; it is sold by no shop, dropped by no monster, and cannot be sold. The eight G6 and G7 special-family weapons (kusarigama, scythe, pistol, orb) keep a named chest (`fixed`) and are also sold at Onrac (G6) and Gaia (G6, G7), as D-RG7 has it. | call |
+| D-RP5 | Every other placed Remix item is **sold** in the town of its stage (G6 has no town: its pieces are sold at Onrac and Gaia) and, where the cap leaves room, also lies once in a chest of its stage's dungeons (a free copy). The 17 off-hand pieces with no stat (`pending: trait`) are placed nowhere until their trait is wired (pass RP2). | call |
 | D-RP6 | No new shop interiors. The four keepers Classic leaves closed (`dwarf_item`, `melmond_item`, `onrac_weapon`, `onrac_armor`) open in Remix. Kinds that deserve their own shop later (map work, not this pass): section 5.3. | call |
-| D-RP7 | **Drops**: each sold Remix weapon (52) has one monster that carries it, with a 1 in 32 chance per battle in which that monster kind was defeated; at most one drop per battle; bosses and form records drop nothing; a full bag loses the drop. Armour and uniques never drop. | call (user: "rare") |
+| D-RP7 | **Drops** (pass RP2): a monster drops a sold weapon or armour piece of its own gear stage or the stage below, 1 in 40 per battle in which that kind was defeated; at most one drop per battle; bosses and form records drop nothing; uniques and pending pieces never drop; G8 monsters carry G7 weapons. The line names the monster; with a full stack the piece is left behind and the line says so. | call (user: "rare") |
 | D-RP8 | The mode is `gameMode: 'classic' \| 'remix'`, chosen at New Game, stored in the save (absent: classic), kept by a battle retry. `?gamemode=remix` sets it for debug scenarios. Named `gameMode`, not `mode` as `REMIX_MODE_PLAN.md` 3.1 has it: `SaveData.mode` and `DebugScenario.mode` already exist with other meanings. | call |
 | D-RP9 | Remix items become real items in Remix mode: price, who may equip, hit and crit are filled in (section 3). Their traits ("Resists lightning", song strength, ammunition effects), the two-hand and off-hand rules and the barbarian's penalties are **not** wired: they belong to the Remix engine. Until then a Remix item is its attack or defence number. | call |
-| D-RP11 | The late optional sites (the Windworks, the Star Vaults, Castle Nocturne, the Tusk Barrens, Cairnmoor's lower floors) are `sites.yaml` band B7, open from the Sea Shrine on (gear stage G7), and they hold 12 of the G8 uniques. That is meant: an optional site with its own boss is where a top weapon can be won early. | call |
-| D-RP12 | A Remix item is equipped by the classes its record names, by their own ids (`ownClass`), not through the copy rule of pass EQ (a copy class equips as its classic source), which would hand a sword to every copy of the warrior. | call (Momus 1) |
+| D-RP11 | The late optional sites (the Windworks, the Star Vaults, Castle Nocturne, the Tusk Barrens, Cairnmoor) need only the airship (gear stage G5; `sites.yaml` gives them no gate, band B7 is a treasure band) and hold 12 of the G8 uniques. That is meant: an optional site with its own boss is where a top weapon can be won early. Pass RP2 moved each to the deepest chest its site has. | call |
+| D-RP12 | In Remix every weapon and armour piece, **classic gear included** (pass RP2), is equipped by the classes `access.yaml` names, by their own ids (`ownClass`), not through the copy rule of pass EQ. A classic piece no base class holds in Classic is for promoted classes only (RG 6.3a). Only the monk and jester lines keep the unarmed rule. | call (Momus 1; RG 2, 6.3) |
 | D-RP10 | Prices are starting values from one formula (section 3.2), a balance guardrail to re-baseline, not a pin. | call |
 
 ## 2. The mode switch (RP0)
@@ -46,25 +46,21 @@ Scope rule (user, 2026-12-20): **no map interior changes**. No layout script, ge
 Data, from `REMIX_GEAR_PLAN.md` section 2 (weapons) and 6.3 (armour):
 
 - `lines`: the 32 lines, each `[base class id, promoted class id]` as in `classes.yaml`.
-- `families.<family>`: `lines` (primary and secondary users), `promoted` (lines whose promoted class only may use it), `hit`, `crit` for the new records (table below; a classic family's are its plain shop weapon's).
-- `armour.<line>`: `lines`, `promoted`; `all: true` for armlets, caps, gloves and rings.
+- `families.<family>`: `lines` (primary and secondary users), `promoted` (lines whose promoted class only may use it). A classic weapon follows its `family` too (pass RP2).
+- `armour.<line>`: `lines`, `promoted`; `all: true` for armlets, caps, gloves (but the barbarian line, D-RG19), rings and the two "anyone" pieces. Pass RP2 added the existing lines (plate, mail, leather, robe, shield, helm, gauntlet; a plate line also wears mail).
+- `classic.<item id>`: a classic armour piece's line (RG 6.3a); `only` (the White and Black Robe), `also` (the Buckler for the red mage and fencer lines).
+- `unarmed`: the lines that keep the monk's unarmed rule (monk, jester). `retune`: RG's Remix values for classic pieces (the Giant Sword, attack 27).
 - The barbarian line is in every weapon family (D-RG10); the jester line in none.
 
-Hit and crit per family (starting values, a balance guardrail):
+### 3.3 Hit and crit per weapon (pass RP2; starting values, a balance guardrail)
 
-| Family | hit | crit | After | Family | hit | crit | After |
-|--------|-----|------|-------|--------|-----|------|-------|
-| sword | 10 | 5 | Short Sword | spear | 10 | 5 | sword |
-| great sword | 5 | 8 | | polearm | 5 | 8 | great sword |
-| katana | 15 | 15 | | bow | 15 | 5 | |
-| rapier | 5 | 4 | Rapier | crossbow | 10 | 8 | |
-| knife | 10 | 5 | Small Knife | musket | 5 | 10 | |
-| axe | 5 | 3 | Hand Axe | whip | 10 | 3 | |
-| hammer | 0 | 1 | Hammer | mace | 5 | 3 | axe |
-| staff | 0 | 1 | Staff | chakram | 15 | 5 | |
-| claw | 10 | 5 | | flail | 0 | 5 | |
-| kusarigama | 10 | 8 | | scythe | 5 | 12 | |
-| pistol | 10 | 10 | | orb | 20 | 1 | |
+Each Remix weapon has its own `hit` and `crit` in `items.yaml`: the stage's base on the classic sword curve, plus its family's offset, plus 10 crit for a "High crit" piece.
+
+| Stage | G1 | G2 | G3 | G4 | G5 | G6 | G7 | G8 |
+|---|---|---|---|---|---|---|---|---|
+| hit / crit | 10 / 5 | 10 / 8 | 10 / 11 | 10 / 14 | 15 / 17 | 20 / 21 | 25 / 25 | 35 / 35 |
+
+(After the classic swords: Scimitar 10/8, Sabre 5/12, Long Sword 10/13, Mythril Sword 15/17, Flame Sword 20/20, Sun Blade 30/24, Excalibur 35/39.) Family offsets (hit, crit): sword 0, 0; great sword -5, +3; rapier +5, +3; knife +5, -3; axe -5, +2; hammer -5, 0; staff -5, -4; katana +5, +8; claw +5, +5; spear +5, 0; polearm 0, +2; bow +5, 0; crossbow 0, -3; musket -5, +5; mace 0, -2; flail -5, 0; whip +5, -2; chakram +5, 0; kusarigama +5, +3; scythe 0, +5; pistol +5, +3; orb 0, -5.
 
 `RemixWorld` derives each record's `usableBy` (own class ids, `ownClass: true`) from it. A test checks the file against the two plan tables (every line, family and armour line present; every class id exists).
 
@@ -165,7 +161,7 @@ The four keepers of the closed shops say in Classic that the shop is shut ("Stor
 
 ### 5.2 Not sold
 
-The 30 unique treasures (section 4.2). The classic found-only gear stays found-only.
+The 22 unique treasures (section 4.2) and the 17 pending off-hand pieces. The classic found-only gear stays found-only.
 
 ### 5.3 Kinds that want their own shop later (needs a keeper and a room or a stall: map work, a later pass)
 
@@ -211,8 +207,11 @@ As built, the runtime tests are one file, `tests/systems/remixWorldRuntime.test.
 
 ## 9. Not in this pass
 
-- The Remix battle engine, item traits, two-hand and off-hand rules, the barbarian's penalties, ammunition (D-RP9).
-- Retuning classic items for Remix (new families for classic classes, D-RG11, apply to the new items only: a warrior can buy a mace, and still uses every classic sword).
+- **The Remix battle engine** (pass RX): the party of five with one hero per class line (D-RX44, D-RX45; party creation, the sandbox and the battle layout assume four), the enemy and reward multipliers (D-RX46), ATB, abilities, the carry cap (RX 10.4), the magical items (RX 10.5). Remix today is four heroes with classic battles, so it is easier than Classic, not harder; the mode select says "a preview".
+- **Item traits**, the two-hand and ammunition rules (D-RG15: a bow user can still carry a shield), the barbarian's penalties (D-RG10: he holds every weapon at full strength for now), whether a claw adds to the monk's unarmed attack (RG 5.3: until then a claw helps the automaton line only). The 17 pending off-hand pieces wait for their traits.
+- **New items** (an RG ruling and art): the primary-family stalls in the shops (sword: nothing above the Mythril Sword 23 between G3 and G7; staff between the Staff 6 and the Rowan Staff 17; knife, claw, the clockmaker's hammer, a G7 katana), a new body piece for the plate, mail and robe lines, a wider unique list (three uniques are ninja-only; there is no G8 sword; the legionnaire, rune knight and jester lines have one usable unique each).
+- **The Cat Claw retune** (RG 5.2: G3, attack 13): the item also lies in three late classic chests, which a retune would spoil; it needs a rule for classic gear chests.
+- **A mark in the shop list** for rows nobody in the party can equip (the help bar and the panel's "n/a" are the cue today).
 - New shop rooms and keepers (5.3).
 - Remix-specific gold chests, monster-in-a-box chests and a Remix kit / curve model (the progression verifier's kits stay Classic's).
 
@@ -227,3 +226,16 @@ Momus, 2026-12-21: approve with fixes. Applied: the own-class equip rule and the
 - Drops: 52 rows, 1 in 32 per battle at most one.
 - Mode: New Game opens the mode select; a save keeps its mode; `?gamemode=remix` in dev; a debug scenario may set `gameMode: remix` (`remix_cornelia_weapons`, `remix_temple_chest`).
 - Checks: `npm run play`, `tests/data/remixWorld.test.ts`, `tests/systems/remixWorldRuntime.test.ts`, `tests/scenes/ModeSelectScene.test.ts`; the headless browser run (mode select, the Cornelia counter listing the Javelin, Pike and Short Bow with their cards, the Temple of Fiends chest giving a Bronze Sword), captures under `$TF_WIP_DIR/review/remix-world/`.
+
+## 12. Pass RP2 (2026-12-21): the adversarial review's fixes
+
+The review, its ledger of 53 findings, the fix plan F1 to F10 and Momus's verdict are in `docs/REMIX_PLACEMENT_REVIEW.md`. Where this section or the reworded decisions above differ from sections 3 to 8, they rule. Classic files this pass and pass RP touch (the amendment to `REMIX_MODE_PLAN.md` 3.4): `Game.ts`, `main.ts`, `SaveManager.ts`, `MapLoader.ts`, `BattleTrigger.ts`, `DebugScenarioLoader.ts`, `TitleScene.ts`, `SaveScene.ts`, `Character.ts` (the `ownClass` line), `ItemRegistry.ts`, `ShopRegistry.ts`, `ClassRegistry.ts` (overlays), `pickupText.ts` (`article`), `shopLists.ts` (a unique is not sold), `slotView.ts`, `itemDetailLines.ts`, `types/index.ts` and `types/quest.ts` (the Remix field types), `classes.yaml` (WTH). `tests/data/remixIsolation.test.ts` pins which classic files import a Remix module.
+
+Result:
+
+- **Equip table** (F1, F2): the 43 classic weapons and 45 classic armour pieces follow `access.yaml` in Remix; the paladin holds a sword, the cleric mail and a shield, the tinker a hammer, the jester no weapon. Only the monk and jester lines fight unarmed; a beastmaster gains from her whip. A Remix save sheds gear its wearer may no longer hold into the bag.
+- **Hit and crit** (F3): per weapon (3.3). Sold Remix weapons strictly dominated by a classic weapon of the same shop that all their users hold: 0.
+- **Treasure** (F4, F5): 76 chests change (22 uniques, 7 of them in gold chests; 8 fixed pieces; 46 dealt), 40 sold items have no chest copy. Chests of an unsold consumable lost: 10 (Ether 5, Hi-Potion 2, Phoenix Down 3: the Sky Castle and the past temple have nothing else on their deep floors), against 48 before. Every unique is on the deeper half of its dungeon. The three Cornelia houses whose people name their chest keep it.
+- **Told to the player** (F6): help lines, "the" for uniques, plural names, uniques not for sale, "Remix" in the slot label, the mode select's texts, rings and four armour pieces resist their element (the classic `resist` field).
+- **Drops** (F7): 92 rows, 1 in 40; three G1 body pieces have no dropper (more G1 pieces than G1 and G2 monsters).
+- **Shops and prices** (F8): the Robe at Cornelia; the Dwarf Forge holds G1 to G3 pieces; G1 weapons 2.5 G per attack point; body armour re-priced by stage (12, 60, 200, 450, 700, 1,300, 1,500 G per defence point for G1, G3 to G8) with weight (longcoat defence / 4, hide defence / 5, costume 1, garb 0). A line's own best weapon and body piece at Cornelia: median 72 G, the dearest four together 448 G (the Claymore lines with Chain Mail).

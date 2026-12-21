@@ -4,6 +4,7 @@ import { setClassCopies } from './classRows.js';
 
 export class ClassRegistry {
   private static classes: Map<string, CharacterClassData> = new Map();
+  private static overlay: Map<string, CharacterClassData> | null = null;
   private static initialized = false;
 
   static async init(loader: DataLoader): Promise<void> {
@@ -16,19 +17,30 @@ export class ClassRegistry {
     this.initialized = true;
   }
 
+  /** Pass RP2: the class records Remix changes, in place of the classic ones while the mode is remix (null: none). */
+  static setOverlay(classes: Map<string, CharacterClassData> | null): void {
+    this.overlay = classes;
+  }
+
   static getClass(id: string): CharacterClassData | undefined {
-    return this.classes.get(id);
+    return this.overlay?.get(id) ?? this.classes.get(id);
   }
 
   static getAll(): CharacterClassData[] {
-    return Array.from(this.classes.values());
+    return Array.from(this.classes.values(), (c) => this.overlay?.get(c.id) ?? c);
   }
 
   static getAllClasses(): Map<string, CharacterClassData> {
-    return this.classes;
+    return this.overlay ? new Map(this.getAll().map((c) => [c.id, c])) : this.classes;
+  }
+
+  /** The classic records themselves, whatever the overlay. */
+  static classicClasses(): CharacterClassData[] {
+    return Array.from(this.classes.values());
   }
 
   static reset(): void {
+    this.overlay = null;
     this.classes.clear();
     setClassCopies([]);
     this.initialized = false;

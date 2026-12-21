@@ -1,7 +1,10 @@
-# Remix treasure rules (docs/REMIX_PLACEMENT_PLAN.md 4; authored). assets-src/tools/remix_treasure.py reads this file and
-# writes treasure.yaml. `groups`: the dungeons, each with its gear stage (G1..G8) and its maps, shallowest first and
-# deepest last (a side site is named by its sites.yaml id). `unique`: item -> the group whose deepest free consumable
-# chest holds it (never sold, never dropped). `keep`: chest flags never changed. Only consumable chests ever change.
+# Remix treasure rules (docs/REMIX_PLACEMENT_PLAN.md 4, docs/REMIX_PLACEMENT_REVIEW.md F4; authored).
+# assets-src/tools/remix_treasure.py reads this file and writes treasure.yaml. `groups`: the dungeons, each with its
+# gear stage (G1..G8) and its maps, shallowest first and deepest last (a side site is named by its sites.yaml id).
+# `unique`: a one-of-a-kind item -> its group and the chest that holds it (never sold, never dropped): a consumable
+# chest or a gold chest, as deep as the group has one. `fixed`: a sold item with a chest of its own (the G6 and G7
+# special-family pieces). For a new row leave `chest` out and run the tool with --propose. `keep`: chest flags never
+# changed. No gear or key chest ever changes; the other placed items take only chests of a consumable a shop sells.
 seed: RP1
 keep: []
 groups:
@@ -56,33 +59,34 @@ groups:
   - {id: cs25, stage: 8, name: "Castle Nocturne", maps: [wnd-nocturne-1f, wnd-nocturne-2f, wnd-nocturne-3f, wnd-nocturne-4f, wnd-nocturne-5f, wnd-nocturne-6f]}
   - {id: cs27, stage: 8, name: "The Tusk Barrens", maps: [wnd-tusk-barrens, wnd-tusk-cave-b1, wnd-tusk-cave-b2, wnd-tusk-calving]}
 unique:
-  kusarigama: citadel
-  crystal_orb: citadel
-  harvest_sickle: cs17
-  flintlock: cs16
-  shadow_chain: sea-shrine
-  chrono_orb: mirage
-  reapers_scythe: cs26
-  duelling_pistol: cs19
-  gungnir: sky-castle
-  seraphs_mace: sky-castle
-  rising_sun: sky-castle
-  kaiser_knuckles: sky-castle
-  prism_raiment: sky-castle
-  ragnarok: past-temple
-  titans_maul: past-temple
-  judgement_staff: past-temple
-  orochi: past-temple
-  tempest_hakama: past-temple
-  holy_lance: cs24
-  gravity_pistol: cs24
-  palantir: cs24
-  gastraphetes: cs23
-  long_rifle: cs23
-  skullbreaker: cs25
-  joyeuse: cs25
-  assassins_dagger: cs25
-  dragon_whisker: cs27
-  ogrekiller: cs27
-  artemis_bow: cs22
-  soul_scythe: cs22
+  gungnir: {group: sky-castle, chest: CHEST_WND_D2_BAY_SOUTH_EAST}   # sky-castle-4f, was cabin
+  seraphs_mace: {group: sky-castle, chest: CHEST_WND_D2_ALCOVE_EAST}   # sky-castle-5f, was ether
+  rising_sun: {group: sky-castle, chest: CHEST_WND_D2_BOILER_A}   # sky-castle-4f, was hi_potion
+  kaiser_knuckles: {group: sky-castle, chest: CHEST_WND_D2_BOILER_B}   # sky-castle-4f, was ether
+  prism_raiment: {group: sky-castle, chest: CHEST_WND_D2_BOILER_C}   # sky-castle-4f, was phoenix_down
+  ragnarok: {group: past-temple, chest: CHEST_PST_SHRINE_WEST}   # past-chaos, was ether
+  titans_maul: {group: past-temple, chest: CHEST_PST_SHRINE_EAST}   # past-chaos, was phoenix_down
+  judgement_staff: {group: past-temple, chest: CHEST_PST_EYES_COLONNADE}   # past-temple-5, was hi_potion
+  orochi: {group: past-temple, chest: CHEST_PST_EYES_CHAMBER}   # past-temple-5, was ether
+  tempest_hakama: {group: past-temple, chest: CHEST_PST_EYES_HALL}   # past-temple-5, was phoenix_down
+  holy_lance: {group: cs24, chest: CHEST_CS24_FOOT}   # wnd-star-vaults-b3, was 7565 G
+  gravity_pistol: {group: cs24, chest: CHEST_CS24_SHELVES_WEST}   # wnd-star-vaults-b2, was potion
+  palantir: {group: cs24, chest: CHEST_CS24_GLOBE}   # wnd-star-vaults-b2, was tent
+  gastraphetes: {group: cs23, chest: CHEST_CS23_STAIR_HEAD}   # wnd-windworks-4, was 8540 G
+  long_rifle: {group: cs23, chest: CHEST_CS23_WEST_GANTRY}   # wnd-windworks-3, was potion
+  skullbreaker: {group: cs25, chest: CHEST_CS25_NAVE_WEST}   # wnd-nocturne-5f, was 6395 G
+  joyeuse: {group: cs25, chest: CHEST_CS25_MIRROR_B_WEST}   # wnd-nocturne-4f, was 3590 G
+  assassins_dagger: {group: cs25, chest: CHEST_CS25_MIRROR_B_EAST}   # wnd-nocturne-4f, was 6525 G
+  dragon_whisker: {group: cs27, chest: CHEST_CS27_GALLERY_WEST}   # wnd-tusk-cave-b2, was 5460 G
+  ogrekiller: {group: cs27, chest: CHEST_CS27_GALLERY_EAST}   # wnd-tusk-cave-b2, was 8820 G
+  artemis_bow: {group: cs22, chest: CHEST_CS22_STAIR_FOOT}   # wnd-cairnmoor-b3, was antidote
+  soul_scythe: {group: cs22, chest: CHEST_CS22_OSSUARY_EAST}   # wnd-cairnmoor-b2, was potion
+fixed:
+  kusarigama: {group: citadel, chest: CHEST_ORD_O_CISTERN}   # citadel-1f, was cabin
+  harvest_sickle: {group: cs17, chest: CHEST_CS17_CLUTCH}   # ord-roc-eyrie-b2, was potion
+  flintlock: {group: cs16, chest: CHEST_CS16_EAST_LOW}   # ord-stormspire-1, was potion
+  crystal_orb: {group: citadel, chest: CHEST_ORD_O_RING_WEST}   # citadel-2f, was ether
+  shadow_chain: {group: sea-shrine, chest: CHEST_WAT_D_B4_DEEP}   # sea-shrine-b4, was cabin
+  reapers_scythe: {group: cs26, chest: CHEST_CS26_STAIR}   # wat-hrimfell-2, was cabin
+  duelling_pistol: {group: cs19, chest: CHEST_CS19_MAIN_DECK}   # wat-galleon-1, was cabin
+  chrono_orb: {group: mirage, chest: CHEST_WND_D1_ORRERY_EAST_B}   # mirage-3f, was cabin

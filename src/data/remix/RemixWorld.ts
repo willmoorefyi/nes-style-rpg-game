@@ -1,7 +1,7 @@
 /**
  * Pass RP (docs/REMIX_PLACEMENT_PLAN.md): the Remix world, an overlay on the classic data read only while the game
  * mode is remix: the Remix items (real items: price, who may equip, hit and crit), the shop records, what the chests
- * hold and the monster drops. `load` reads the five files of assets/data/remix/ once; `apply` installs or clears the
+ * hold and the monster drops. Pass RP2: also the classic gear and classes as Remix holds them (remixAccess.ts). `load` reads the five files of assets/data/remix/ once; `apply` installs or clears the
  * overlays (sync, idempotent). No map, classic record or classic file changes.
  */
 import type { AssetLoader } from '../../core/AssetLoader.js';
@@ -11,7 +11,11 @@ import { ItemRegistry } from '../ItemRegistry.js';
 import { ShopRegistry } from '../ShopRegistry.js';
 import { foundText } from '../../systems/pickupText.js';
 import type { ItemData, MapNPC, ShopData } from '../../types/index.js';
-import type { GameMode, RemixAccess, RemixAccessRow, RemixDrops, RemixTreasure } from '../../types/remix.js';
+import { ClassRegistry } from '../ClassRegistry.js';
+import { classesOf, classicGear, remixClasses } from './remixAccess.js';
+import type { GameMode, RemixAccess, RemixDrops, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
+
+export { classesOf };
 
 const DIR = 'assets/data/remix';
 
@@ -20,35 +24,41 @@ export interface RemixFiles {
   items: unknown[];
   access: RemixAccess;
   shops: unknown[];
-  treasure: { chests: RemixTreasure };
+  treasure: RemixTreasureFile;
   drops: RemixDrops;
 }
 
-/** The class ids a row of access.yaml names: both classes of its `lines`, the promoted class of its `promoted`. */
-export function classesOf(row: RemixAccessRow | undefined, access: RemixAccess): string[] {
-  if (!row) return [];
-  if (row.all) return Object.values(access.lines).flat();
-  const pair = (line: string): [string, string] => {
-    const p = access.lines[line];
-    if (!p) throw new Error(`remix/access.yaml: unknown line ${line}`);
-    return p;
-  };
-  return [...(row.lines ?? []).flatMap(pair), ...(row.promoted ?? []).map((l) => pair(l)[1])];
+const words = (id: string): string => id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+/** The help line of a Remix record, in the classic style: "Spear. ATK 9, hit +15, crit 5." No unwired trait is named. */
+function describe(item: ItemData): string {
+  const s = item.stats;
+  const nums = item.type === 'weapon'
+    ? [`ATK ${s.attack ?? 0}`, `hit +${item.hit ?? 0}`, `crit ${item.crit ?? 0}`]
+    : [`DEF ${s.defense ?? 0}`, ...(item.weight ? [`evade -${item.weight}`] : [])];
+  const resist = item.resist?.length ? ` Resists ${item.resist.join(', ')}.` : '';
+  return `${words(String(item.type === 'weapon' ? item.family : item.line))}. ${nums.join(', ')}.${resist}`;
 }
 
-/** A Remix record as a real item: who may equip it (by own class id), and a weapon's hit and crit, from access.yaml. */
-export function remixItem(rec: Record<string, unknown>, access: RemixAccess): ItemData {
+/** A Remix record as a real item: who may equip it (by own class id, access.yaml), its help line, and whether it is
+ *  one of a kind ("the" in the pickup line, never sold). */
+export function remixItem(rec: Record<string, unknown>, access: RemixAccess, unique = false): ItemData {
   const weapon = rec.type === 'weapon';
   const row = weapon ? access.families[String(rec.family)] : access.armour[String(rec.line)];
   if (!row) throw new Error(`remix item ${String(rec.id)}: no access row for ${String(weapon ? rec.family : rec.line)}`);
-  return validateItemData({
-    stats: {}, ...(weapon ? { hit: row.hit ?? 0, crit: row.crit ?? 0 } : {}), ...rec,
-    usableBy: classesOf(row, access), ownClass: true,
+  if (weapon && (typeof rec.hit !== 'number' || typeof rec.crit !== 'number')) {
+    throw new Error(`remix item ${String(rec.id)}: a weapon needs its own hit and crit`);
+  }
+  const item = validateItemData({
+    stats: {}, ...rec, usableBy: classesOf(row, access), ownClass: true,
+    ...(unique ? { unique: true, article: 'the' } : {}),
   });
+  return item.description ? item : { ...item, description: describe(item) };
 }
 
 export class RemixWorld {
   private static items = new Map<string, ItemData>();
+  private static access: RemixAccess | null = null;
   private static shops = new Map<string, ShopData>();
   private static treasure: RemixTreasure = {};
   private static dropTable: RemixDrops | null = null;
@@ -61,10 +71,13 @@ export class RemixWorld {
 
   /** Install parsed files (the loader, and tests). Throws on a bad record: Remix is then not available. */
   static install(files: RemixFiles): void {
+    const unique = new Set(files.treasure.unique ?? []);
     this.items = new Map(files.items.map((r) => {
-      const item = remixItem(r as Record<string, unknown>, files.access);
+      const rec = r as Record<string, unknown>;
+      const item = remixItem(rec, files.access, unique.has(String(rec.id)));
       return [item.id, item];
     }));
+    this.access = files.access;
     this.shops = new Map(files.shops.map((r) => {
       const shop = validateShopData(r);
       return [shop.id, shop];
@@ -78,7 +91,7 @@ export class RemixWorld {
     try {
       const [items, access, shops, treasure, drops] = await Promise.all([
         assets.loadYaml<unknown[]>(`${DIR}/items.yaml`), assets.loadYaml<RemixAccess>(`${DIR}/access.yaml`),
-        assets.loadYaml<unknown[]>(`${DIR}/shops.yaml`), assets.loadYaml<{ chests: RemixTreasure }>(`${DIR}/treasure.yaml`),
+        assets.loadYaml<unknown[]>(`${DIR}/shops.yaml`), assets.loadYaml<RemixTreasureFile>(`${DIR}/treasure.yaml`),
         assets.loadYaml<RemixDrops>(`${DIR}/drops.yaml`),
       ]);
       this.install({ items, access, shops, treasure, drops });
@@ -92,7 +105,10 @@ export class RemixWorld {
   static apply(mode: GameMode): GameMode {
     const remix = mode === 'remix' && this.ready;
     if (mode === 'remix' && !remix) console.error('Remix world: not loaded; the game runs as Classic');
-    ItemRegistry.setOverlay(remix ? this.items : null);
+    const access = remix ? this.access : null;
+    // pass RP2: the classic gear and classes as Remix holds them (copies; built from the classic records)
+    ItemRegistry.setOverlay(access ? new Map([...classicGear(ItemRegistry.classicItems(), access), ...this.items]) : null);
+    if (access || this.current === 'remix') ClassRegistry.setOverlay(access ? remixClasses(ClassRegistry.classicClasses(), access) : null);
     ShopRegistry.setOverlay(remix ? this.shops : null);
     this.current = remix ? 'remix' : 'classic';
     return this.current;
@@ -106,7 +122,10 @@ export class RemixWorld {
   static npc(n: MapNPC): MapNPC {
     if (this.current !== 'remix') return n;
     const chest = n.chestFlag ? this.treasure[n.chestFlag] : undefined;
-    if (chest && n.chestItem) return { ...n, chestItem: chest.item, dialog: [foundText(chest.item)] };
+    if (chest && (n.chestItem || n.chestGold !== undefined)) {   // pass RP2: a unique may take a gold chest
+      const { chestGold: _gold, ...rest } = n;
+      return { ...rest, chestItem: chest.item, dialog: [foundText(chest.item)] };
+    }
     const greeting = n.shopId ? this.shops.get(n.shopId)?.greeting : undefined;
     return greeting ? { ...n, dialog: greeting } : n;
   }
@@ -114,6 +133,7 @@ export class RemixWorld {
   static reset(): void {
     this.apply('classic');
     this.items = new Map();
+    this.access = null;
     this.shops = new Map();
     this.treasure = {};
     this.dropTable = null;

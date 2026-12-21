@@ -6966,8 +6966,9 @@
   spawn: [2, 6]
   facing: up
   party:
-    - { class: shieldmaiden, name: SHLD, level: 3, equipment: [rapier, leather_armor], spells: [] }
-    - { class: hunter, name: HUNT, level: 3, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: tinker, name: TINK, level: 3, equipment: [], spells: [] }
+    - { class: beastmaster, name: BEAS, level: 3, equipment: [], spells: [] }
+    - { class: shieldmaiden, name: SHLD, level: 3, equipment: [], spells: [] }
   items: { potion: 2 }
   gold: 500
   enemies: []
@@ -6979,7 +6980,19 @@
   spawn: [3, 5]
   facing: up
   party:
-    - { class: warrior, name: WAR, level: 5, equipment: [rapier, leather_armor], spells: [] }
+    - { class: warrior, name: WAR, level: 5, equipment: [rapier, chain_mail], spells: [] }
+  items: {}
+  gold: 100
+  enemies: []
+- id: remix_unique_chest
+  name: RP2 - Remix, a unique in a gold chest (the Windworks)
+  mode: field
+  gameMode: remix
+  map: wnd-windworks-4
+  spawn: [30, 34]
+  facing: right
+  party:
+    - { class: warrior, name: WAR, level: 5, equipment: [rapier, chain_mail], spells: [] }
   items: {}
   gold: 100
   enemies: []

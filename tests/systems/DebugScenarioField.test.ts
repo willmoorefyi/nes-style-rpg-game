@@ -26,6 +26,14 @@ const field: DebugScenario = {
 };
 
 describe('DebugScenarioLoader field mode', () => {
+  it('pass RP2: a scenario sets the next game mode, and one without a mode clears a stale one', async () => {
+    const game = { ...fakeGame(), nextGameMode: 'remix' as string | null };
+    await new DebugScenarioLoader(game as unknown as Game).run(field);
+    expect(game.nextGameMode).toBeNull();
+    await new DebugScenarioLoader(game as unknown as Game).run({ ...field, gameMode: 'remix' });
+    expect(game.nextGameMode).toBe('remix');
+  });
+
   it('drops the party onto the map at the spawn tile and opens exploration', async () => {
     const game = fakeGame();
     await new DebugScenarioLoader(game as unknown as Game).run(field);

@@ -22,7 +22,9 @@ export function pickupName(itemId: string): string {
 /** The name with its article: "a Potion", "an Iron Helm", "Wooden Armor", and "the Lute" for a key item. */
 export function itemPhrase(itemId: string): string {
   const name = pickupName(itemId);
-  if (ItemRegistry.getItem(itemId)?.type === 'key') return `the ${name}`;
+  const item = ItemRegistry.getItem(itemId);
+  if (item?.type === 'key') return `the ${name}`;
+  if (item?.article !== undefined) return item.article ? `${item.article} ${name}` : name;   // pass RP2: a Remix record's own
   const a = article(name);
   return a ? `${a} ${name}` : name;
 }

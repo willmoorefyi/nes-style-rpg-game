@@ -24,6 +24,12 @@ export interface RemixItemFields {
   line?: string;
   /** Plain words until the Remix engine gives the trait fields (D-RP9: not wired). */
   trait?: string;
+  /** Pass RP2: one of a kind (one chest, never sold or dropped); it cannot be sold. */
+  unique?: boolean;
+  /** Pass RP2: the pickup line's article when not "a" / "an": `the`, or none (`''`: "You found Iron Knuckles!"). */
+  article?: 'the' | '';
+  /** Pass RP2: not placed anywhere until its trait is wired (an off-hand piece with no stat). */
+  pending?: string;
 }
 
 /** A Remix shop record's extra field: what the keeper says (the shops Classic leaves closed open in Remix). */
@@ -36,14 +42,20 @@ export interface RemixAccessRow {
   lines?: string[];
   promoted?: string[];
   all?: boolean;
-  hit?: number;
-  crit?: number;
+  /** With `all`: the lines left out (D-RG19: the barbarian's hands take rings only). */
+  except?: string[];
 }
 export interface RemixAccess {
   /** line -> [base class id, promoted class id] */
   lines: Record<string, [string, string]>;
   families: Record<string, RemixAccessRow>;
   armour: Record<string, RemixAccessRow>;
+  /** Pass RP2: a classic armour piece's line (RG 6.3a); `only`: exactly these classes; `also`: extra lines. */
+  classic: Record<string, { line: string; only?: string[]; also?: string[] }>;
+  /** The lines that keep the monk's unarmed rule in Remix. */
+  unarmed: string[];
+  /** RG's Remix retunes of classic pieces. */
+  retune?: Record<string, { attack?: number }>;
 }
 
 /** remix/drops.yaml: a won battle rolls 1 in `chance` for each listed monster kind of the formation. */
@@ -54,3 +66,8 @@ export interface RemixDrops {
 
 /** remix/treasure.yaml: chest flag -> what the chest holds in Remix. */
 export type RemixTreasure = Record<string, { item: string }>;
+/** remix/treasure.yaml as a file: the chests, and the ids of the one-of-a-kind items. */
+export interface RemixTreasureFile {
+  chests: RemixTreasure;
+  unique?: string[];
+}

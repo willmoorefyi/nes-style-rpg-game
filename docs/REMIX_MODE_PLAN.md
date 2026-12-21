@@ -79,9 +79,13 @@ Non-goals for version 1. No change to maps, quest order, story flags, enemy rost
 
 ### 3.1 Mode selection and save
 
+> Superseded in part by pass RP (`docs/REMIX_PLACEMENT_PLAN.md` D-RP8, section 2): the field is `gameMode` (`Game.gameMode`, `SaveData.gameMode`) and the dev URL key `?gamemode=remix`, because `mode` already names the party's field mode; the mode select applies the mode itself.
+
 `TitleScene` (137 lines) pushes a new lazy scene `modeSelect` before `partyCreation` when the player chooses New Game. The scene shows Classic and Remix with a two-line description of each and sets `Game.mode`. `PartyCreationScene` is at exactly 250 lines and stays untouched. It ends with `switchTo('exploration')` (line 241), so the one-time party check is pushed from the Remix `exploration` factory registered in `main.ts` (section 3.4). `Game.resetState` sets the mode from the screen, `restoreState` reads it from the save, and a battle retry keeps it. A save without the field loads as classic. The Debug menu gains `?mode=remix`.
 
 ### 3.2 Data overlays
+
+> Superseded in part by passes RG and RP: `assets/data/remix/items.yaml` holds the Remix gear records, with `access.yaml`, `shops.yaml`, `treasure-rules.yaml`, `treasure.yaml` and `drops.yaml` beside it (`docs/agents/remix-world.md`); the loader is `src/data/remix/RemixWorld.ts`. Section 3.4's list of classic files is amended in `REMIX_PLACEMENT_PLAN.md` 12.
 
 All remix content sits under `assets/data/remix/`, loaded by `src/battle/remix/remixData.ts` only when `Game.mode` is remix.
 

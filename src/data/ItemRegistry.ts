@@ -21,11 +21,18 @@ export class ItemRegistry {
   }
 
   static getItem(id: string): ItemData | undefined {
-    return this.items.get(id) ?? this.overlay?.get(id);
+    return this.overlay?.get(id) ?? this.items.get(id);   // pass RP2: Remix also re-reads classic gear
   }
 
   static getAllByType(type: ItemType): ItemData[] {
-    return [...this.items.values(), ...(this.overlay?.values() ?? [])].filter(item => item.type === type);
+    const classic = [...this.items.values()].map((item) => this.overlay?.get(item.id) ?? item);
+    const added = [...(this.overlay?.values() ?? [])].filter((item) => !this.items.has(item.id));
+    return [...classic, ...added].filter(item => item.type === type);
+  }
+
+  /** The classic records themselves, whatever the overlay (pass RP2: the Remix copies are built from them). */
+  static classicItems(): ItemData[] {
+    return [...this.items.values()];
   }
 
   static reset(): void {

@@ -161,7 +161,7 @@ export class DebugScenarioLoader {
   }
 
   private applyParty(scenario: DebugScenario): void {
-    if (scenario.gameMode) this.game.nextGameMode = scenario.gameMode;   // pass RP: taken by applyDebugParty's resetState
+    this.game.nextGameMode = scenario.gameMode ?? null;   // pass RP: taken by applyDebugParty's resetState (RP2: never a stale one)
     applyDebugParty(this.game, scenario);
   }
 }

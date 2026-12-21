@@ -1,7 +1,10 @@
 # Who may equip the Remix gear (docs/REMIX_PLACEMENT_PLAN.md 3.1; from docs/REMIX_GEAR_PLAN.md 2 and 6.3). `lines`: a line
 # is its base class id and its promoted class id (classes.yaml). `families` / `armour`: `lines` may use it in both
-# classes, `promoted` only in the promoted class; `all: true` is every class. `hit` / `crit` are the family's values for
-# the Remix weapons (starting values). The barbarian line holds every weapon family (D-RG10); the jester line none.
+# classes, `promoted` only in the promoted class; `all: true` is every class. A weapon's `hit` / `crit` are its own (items.yaml). The barbarian
+# line holds every weapon family (D-RG10); the jester line none. Pass RP2 (docs/REMIX_PLACEMENT_REVIEW.md F1, F2): in Remix
+# the classic gear follows this table too: a classic weapon by its `family`, a classic armour piece by its `classic` row
+# (RG 6.3a; `only`: exactly these classes, `also`: extra lines); a piece no base class holds in Classic is for promoted
+# classes only. `all` with `except`: every line but those. `unarmed`: the lines that keep the monk's unarmed rule.
 lines:
   warrior: [warrior, knight]
   thief: [thief, ninja]
@@ -36,29 +39,41 @@ lines:
   automaton: [automaton, android]
   jester: [jester, harlequin]
 families:
-  sword: {lines: [warrior, red_mage, legionnaire, rune_knight, dark_fighter_hero, shieldmaiden, aeronaut, barbarian], promoted: [dancer_hero, cleric], hit: 10, crit: 5}
-  great_sword: {lines: [dark_fighter_hero, warrior, landsknecht, rune_knight, barbarian], promoted: [], hit: 5, crit: 8}
-  katana: {lines: [ronin, barbarian], promoted: [thief], hit: 15, crit: 15}
-  rapier: {lines: [fencer, bard, red_mage, warrior, barbarian], promoted: [], hit: 5, crit: 4}
-  knife: {lines: [thief, warlock, black_mage, diver, hunter, arquebusier, fencer, gravity_adept, scholar_hero, bard, apothecary, barbarian], promoted: [], hit: 10, crit: 5}
-  axe: {lines: [shieldmaiden, barbarian], promoted: [], hit: 5, crit: 3}
-  hammer: {lines: [tinker, clockmaker, cleric, automaton, barbarian], promoted: [], hit: 0, crit: 1}
-  staff: {lines: [white_mage, black_mage, shaman, gravity_adept, scholar_hero, apothecary, monk, red_mage, beastmaster, clockmaker, warlock, cleric, barbarian], promoted: [], hit: 0, crit: 1}
-  claw: {lines: [monk, automaton, barbarian], promoted: [], hit: 10, crit: 5}
-  spear: {lines: [shieldmaiden, diver, legionnaire, landsknecht, barbarian], promoted: [], hit: 10, crit: 5}
-  polearm: {lines: [landsknecht, ronin, barbarian], promoted: [], hit: 5, crit: 8}
-  bow: {lines: [hunter, ronin, barbarian], promoted: [], hit: 15, crit: 5}
-  crossbow: {lines: [witch_hunter, hunter, tinker, barbarian], promoted: [], hit: 10, crit: 8}
-  musket: {lines: [arquebusier, barbarian], promoted: [], hit: 5, crit: 10}
-  whip: {lines: [beastmaster, barbarian], promoted: [], hit: 10, crit: 3}
-  mace: {lines: [cleric, warrior, white_mage, witch_hunter, barbarian], promoted: [], hit: 5, crit: 3}
-  chakram: {lines: [dancer_hero, aeronaut, thief, barbarian], promoted: [], hit: 15, crit: 5}
-  flail: {lines: [witch_hunter, cleric, barbarian], promoted: [], hit: 0, crit: 5}
-  kusarigama: {lines: [barbarian], promoted: [thief], hit: 10, crit: 8}
-  scythe: {lines: [barbarian], promoted: [dark_fighter_hero, shaman, warlock], hit: 5, crit: 12}
-  pistol: {lines: [barbarian], promoted: [arquebusier, fencer, aeronaut, gravity_adept], hit: 10, crit: 10}
-  orb: {lines: [barbarian], promoted: [black_mage, clockmaker, warlock, gravity_adept, scholar_hero], hit: 20, crit: 1}
+  sword: {lines: [warrior, red_mage, legionnaire, rune_knight, dark_fighter_hero, shieldmaiden, aeronaut, barbarian], promoted: [dancer_hero, cleric]}
+  great_sword: {lines: [dark_fighter_hero, warrior, landsknecht, rune_knight, barbarian], promoted: []}
+  katana: {lines: [ronin, barbarian], promoted: [thief]}
+  rapier: {lines: [fencer, bard, red_mage, warrior, barbarian], promoted: []}
+  knife: {lines: [thief, warlock, black_mage, diver, hunter, arquebusier, fencer, gravity_adept, scholar_hero, bard, apothecary, barbarian], promoted: []}
+  axe: {lines: [shieldmaiden, barbarian], promoted: []}
+  hammer: {lines: [tinker, clockmaker, cleric, automaton, barbarian], promoted: []}
+  staff: {lines: [white_mage, black_mage, shaman, gravity_adept, scholar_hero, apothecary, monk, red_mage, beastmaster, clockmaker, warlock, cleric, barbarian], promoted: []}
+  claw: {lines: [monk, automaton, barbarian], promoted: []}
+  spear: {lines: [shieldmaiden, diver, legionnaire, landsknecht, barbarian], promoted: []}
+  polearm: {lines: [landsknecht, ronin, barbarian], promoted: []}
+  bow: {lines: [hunter, ronin, barbarian], promoted: []}
+  crossbow: {lines: [witch_hunter, hunter, tinker, barbarian], promoted: []}
+  musket: {lines: [arquebusier, barbarian], promoted: []}
+  whip: {lines: [beastmaster, barbarian], promoted: []}
+  mace: {lines: [cleric, warrior, white_mage, witch_hunter, barbarian], promoted: []}
+  chakram: {lines: [dancer_hero, aeronaut, thief, barbarian], promoted: []}
+  flail: {lines: [witch_hunter, cleric, barbarian], promoted: []}
+  kusarigama: {lines: [barbarian], promoted: [thief]}
+  scythe: {lines: [barbarian], promoted: [dark_fighter_hero, shaman, warlock]}
+  pistol: {lines: [barbarian], promoted: [arquebusier, fencer, aeronaut, gravity_adept]}
+  nunchaku: {lines: [monk, barbarian], promoted: []}
+  orb: {lines: [barbarian], promoted: [black_mage, clockmaker, warlock, gravity_adept, scholar_hero]}
 armour:
+  plate: {lines: [warrior, landsknecht, dark_fighter_hero, legionnaire, shieldmaiden, diver, rune_knight, automaton], promoted: [cleric]}
+  mail: {lines: [automaton, cleric, dark_fighter_hero, diver, landsknecht, legionnaire, red_mage, ronin, rune_knight, shieldmaiden, warrior, witch_hunter], promoted: []}
+  leather: {lines: [thief, red_mage, hunter, arquebusier, fencer, aeronaut, beastmaster, tinker, bard], promoted: []}
+  robe: {lines: [white_mage, black_mage, cleric, clockmaker, shaman, warlock, gravity_adept, scholar_hero, apothecary], promoted: []}
+  shield: {lines: [warrior, landsknecht, dark_fighter_hero, legionnaire, shieldmaiden, diver, cleric, rune_knight], promoted: []}
+  helm: {lines: [warrior, barbarian, landsknecht, dark_fighter_hero, legionnaire, shieldmaiden, diver, ronin, cleric, rune_knight, automaton], promoted: []}
+  gauntlet: {lines: [warrior, red_mage, landsknecht, dark_fighter_hero, legionnaire, shieldmaiden, diver, tinker, witch_hunter, cleric, rune_knight, automaton], promoted: []}
+  armlet: {all: true}
+  cap: {all: true}
+  gloves: {all: true, except: [barbarian]}
+  anyone: {all: true}
   costume: {lines: [dancer_hero, bard, jester], promoted: []}
   longcoat: {lines: [arquebusier, fencer, aeronaut, tinker, witch_hunter, clockmaker, apothecary], promoted: []}
   hide: {lines: [barbarian, hunter, beastmaster, shaman], promoted: []}
@@ -74,3 +89,52 @@ armour:
   circlet: {lines: [monk, white_mage, black_mage, dancer_hero, bard], promoted: []}
   bracers: {lines: [thief, monk, hunter, ronin, arquebusier, fencer, aeronaut, beastmaster, dancer_hero, shaman], promoted: []}
   ring: {all: true}
+classic:
+  cloth: {line: anyone}
+  ribbon: {line: anyone}
+  iron_armor: {line: plate}
+  mythril_armor: {line: plate}
+  flame_armor: {line: plate}
+  ice_armor: {line: plate}
+  opal_armor: {line: plate}
+  diamond_armor: {line: plate}
+  dragon_armor: {line: plate}
+  chain_mail: {line: mail}
+  mythril_mail: {line: mail}
+  leather_armor: {line: leather}
+  wooden_armor: {line: leather}
+  robe: {line: robe}
+  white_robe: {line: robe, only: [white_wizard]}
+  black_robe: {line: robe, only: [black_wizard]}
+  copper_bracelet: {line: armlet}
+  silver_armlet: {line: armlet}
+  gold_armlet: {line: armlet}
+  opal_armlet: {line: armlet}
+  diamond_armlet: {line: armlet}
+  wooden_shield: {line: shield}
+  iron_shield: {line: shield}
+  mythril_shield: {line: shield}
+  buckler: {line: shield, also: [red_mage, fencer]}
+  flame_shield: {line: shield}
+  ice_shield: {line: shield}
+  aegis_shield: {line: shield}
+  diamond_shield: {line: shield}
+  procape: {line: cloak}
+  cap: {line: cap}
+  iron_helm: {line: helm}
+  great_helm: {line: helm}
+  mythril_helm: {line: helm}
+  heal_helmet: {line: helm}
+  opal_helm: {line: helm}
+  diamond_helm: {line: helm}
+  gloves: {line: gloves}
+  copper_gauntlet: {line: gauntlet}
+  iron_gauntlet: {line: gauntlet}
+  silver_gauntlet: {line: gauntlet}
+  zeus_gauntlet: {line: gauntlet}
+  power_gauntlet: {line: gauntlet}
+  opal_gauntlet: {line: gauntlet}
+  pro_ring: {line: ring}
+unarmed: [monk, jester]
+retune:
+  giant_sword: {attack: 27}

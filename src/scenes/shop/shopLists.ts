@@ -26,12 +26,12 @@ export function buyItems(shopId: string, gold: number, inventory?: Inventory): M
   });
 }
 
-/** The party's sellable items (no key items) as `Name  xN  price G` columns, at the half-price sale value. */
+/** The party's sellable items (no key items, no Remix unique) as `Name  xN  price G` columns, at the half-price sale value. */
 export function sellItems(inventory: Inventory): MenuItem[] {
   const entries = inventory.getAll()
     .map(({ itemId, quantity }) => ({ item: ItemRegistry.getItem(itemId), itemId, quantity }))
     .filter((e): e is { item: NonNullable<typeof e.item>; itemId: string; quantity: number } =>
-      e.item != null && e.item.type !== 'key');
+      e.item != null && e.item.type !== 'key' && !e.item.unique);   // pass RP2: a one-of-a-kind Remix piece is not for sale
   const labels = columns(entries.map(({ item, quantity }) => [item.name, `x${quantity}`, `${Math.floor(item.price / 2)}G`]),
     ['left', 'left', 'right']);
   return entries.map(({ itemId }, i) => ({ label: labels[i], value: itemId }));

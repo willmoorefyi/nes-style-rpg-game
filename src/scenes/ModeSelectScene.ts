@@ -10,13 +10,16 @@ import type { GameMode } from '../types/remix.js';
 
 /** The two modes as the screen words them (pass RP, docs/REMIX_PLACEMENT_PLAN.md 2). */
 export const MODE_CHOICES: ReadonlyArray<{ mode: GameMode; label: string; lines: [string, string] }> = [
-  { mode: 'classic', label: 'Classic', lines: ['The quest as it was: the old shops,', 'the old chests, the twelve old trades of arms.'] },
-  { mode: 'remix', label: 'Remix', lines: ['New arms and armour in every town,', 'named treasures in the deep places, rare spoils.'] },
+  { mode: 'classic', label: 'Classic', lines: ['The quest as it was: the old shops and chests.', 'New classes use the gear of the class they copy.'] },
+  { mode: 'remix', label: 'Remix', lines: ['New arms and armour in shops, chests and spoils.', 'A preview: four heroes, classic battles.'] },
 ];
+/** Pass RP2: said under the window. */
+export const MODE_NOTE = 'The mode is fixed for the save.';
 
 /**
  * New Game > the mode select: Classic or Remix. The choice is `game.nextGameMode`, which the party creation's
- * `resetState()` takes; Cancel goes back to the title. Remix is greyed out when its files did not load.
+ * `resetState()` takes; the mode is also applied here (pass RP2), since the party creation reads the class records
+ * before it resets the game. Cancel goes back to the title. Remix is greyed out when its files did not load.
  */
 export class ModeSelectScene implements Scene {
   readonly container = new Container();
@@ -55,6 +58,10 @@ export class ModeSelectScene implements Scene {
       win.addChild(text);
     });
     this.container.addChild(win);
+    const note = new BitmapText({ text: MODE_NOTE, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: 0xaaaaaa } });
+    note.anchor.set(0.5);
+    note.position.set(GAME_WIDTH / 2, 340 + MODE_CHOICES.length * rowHeight + 2 * WINDOW_PADDING + 60);
+    this.container.addChild(note);
   }
 
   update(_dt: number): void {
@@ -63,6 +70,7 @@ export class ModeSelectScene implements Scene {
 
   private choose(mode: GameMode): void {
     this.game.nextGameMode = mode;
+    RemixWorld.apply(mode);
     this.leave('partyCreation');
   }
 

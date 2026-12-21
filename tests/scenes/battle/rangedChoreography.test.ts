@@ -68,7 +68,7 @@ describe('pass RG: the Remix gear drafts (previews only)', () => {
   it('loads every draft as an item and completes the draft fields; a record of an unknown family is left out and named', () => {
     RemixGear.reset();
     const out = RemixGear.install(loadYamlFile('assets/data/remix/items.yaml') as unknown[]);
-    expect(RemixGear.get('javelin')).toMatchObject({ type: 'weapon', family: 'spear', price: 45, usableBy: [] });   // the price is in the file since pass RP
+    expect(RemixGear.get('javelin')).toMatchObject({ type: 'weapon', family: 'spear', price: 22, usableBy: [] });   // the price is in the file since pass RP (RP2: the G1 scale)
     expect(RemixGear.get('rising_sun')?.family).toBe('chakram');
     expect(RemixGear.get('bronze_sword')?.stats.attack).toBe(7);
     expect(RemixGear.get('pike')?.family).toBe('polearm');

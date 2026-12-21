@@ -1,7 +1,6 @@
 import type { Game } from '../core/Game.js';
-import { rollDrop } from './remixDrops.js';
+import { dropLines, rollDrop } from './remixDrops.js';
 import { RemixWorld } from '../data/remix/RemixWorld.js';
-import { foundText } from './pickupText.js';
 import type { EnemyData } from '../types/index.js';
 import { BattleScene, type BattleSceneDeps, type BattleSceneConfig } from '../scenes/BattleScene.js';
 import { GameOverScene } from '../scenes/GameOverScene.js';
@@ -200,11 +199,14 @@ export class BattleTrigger {
         this.game.events.emit('showDialog', { text: `${member.name} reached Level ${member.level}!`, onComplete: () => {} });
       }
     });
-    // pass RP: a Remix drop (never in Classic: no table); a full bag loses it
+    // pass RP: a Remix drop (never in Classic: no table); RP2: the line names the monster, a full stack leaves it
     const drop = rollDrop(this.battleEnemyIds, RemixWorld.drops, this.dropRng);
-    if (drop && this.game.inventory.canAdd(drop)) {
-      this.game.inventory.add(drop);
-      this.game.events.emit('showDialog', { text: foundText(drop), onComplete: () => {} });
+    if (drop) {
+      const carried = this.game.inventory.canAdd(drop.item);
+      if (carried) this.game.inventory.add(drop.item);
+      for (const text of dropLines(this.enemyDataCache.get(drop.enemyId)?.name ?? drop.enemyId, drop.item, carried)) {
+        this.game.events.emit('showDialog', { text, onComplete: () => {} });
+      }
     }
     const cutsceneId = this.currentBossConfig?.postVictoryCutscene;
     this.currentBossConfig = null;
