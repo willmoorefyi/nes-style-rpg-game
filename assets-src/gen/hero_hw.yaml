@@ -5966,6 +5966,21 @@ void_walker:
       sha256: d862f8169a43d132663ae3e0cca93594896de613ec5e73e3ec030de9071b9698
     copies: []
     file: user_art/void_walker/hw/hw-void_walker-a1.png
+    fixes:
+    - bare: {file: user_art/void_walker/hw/hw-void_walker-a1-fix_down-bare.png, sha256: 1817543d98af0320c893127a9ca8e553ca39f9186a6b9b66c52fb7140b44daef}
+      file: user_art/void_walker/hw/hw-void_walker-a1-fix_down.png
+      keys: [DOWN]
+      layout:
+        boxes:
+          DOWN: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {DOWN: drop}
+        keys: [DOWN]
+        model_heights: {DOWN: 24}
+        scale: 4.0
+      marker_tol: 140.0
+      rod_angles: {DOWN: 353.9}
+      sha256: f6583a5bdf5fd87e90d4821cfb4185fc17bd46b98fb7dfe05ba41668c169f689
     job: a1
     key_copies:
       CAST: []
@@ -5992,7 +6007,7 @@ void_walker:
       grips: {CAST: float, DEFEND: float, DOWN: drop, HURT: none, KNEEL: float, READY: float, READY_GAUGE: float, VICTORY: float,
         VICTORY_B: float}
       keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
-      model_heights: {}
+      model_heights: {CAST: 76, DEFEND: 58, DOWN: 27, HURT: 70, KNEEL: 53, READY: 64, READY_GAUGE: 67, VICTORY: 71, VICTORY_B: 70}
       scale: 4.0
     marker: rod
     rod_angles: {DOWN: 354.2}
@@ -6002,7 +6017,7 @@ void_walker:
   - bare:
       file: user_art/void_walker/hw/hw-void_walker-c-bare.png
       keys: [MV_RIFT_STRIKE_K1, MV_RIFT_STRIKE_K2, MV_RIFT_STRIKE_K3]
-      sha256: 4beaddb71a342fc4ffc4f1215d195e7ded9b63c8e627598d447096d3083c12d6
+      sha256: a5d52bb74435a19ebe47bbcc13b4569871bd3101769f409853ada24303f5bd4d
     copies: []
     file: user_art/void_walker/hw/hw-void_walker-c.png
     job: c
@@ -6021,14 +6036,13 @@ void_walker:
       model_heights: {MV_RIFT_STRIKE_K1: 70, MV_RIFT_STRIKE_K2: 70, MV_RIFT_STRIKE_K3: 70}
       scale: 4.0
     marker: rod
-    oversize: [MV_RIFT_STRIKE_K2]
-    sha256: 7cdaaa7df281216cfa57ba86cc3ad5403d16065da1861df5610a725fbe8d15b6
+    sha256: 651cabd44ac5de20c89bf1327e5c1c19226f49938e72db976215d1efc5a17183
     sheet: C
     tool: ChatGPT (user Drive pipeline)
   - bare:
       file: user_art/void_walker/hw/hw-void_walker-d-bare.png
       keys: [OFFHAND, CHANT_B, ITEM, EVADE]
-      sha256: b5640e61d9e8ccdaf21310317491cad98e3712f85f8b6bf6bb3254f4f031438a
+      sha256: f098aec3b0acdb161ce810ae5a08f1a304478d597096d136e9e9c7ca50cd80d1
     copies: []
     file: user_art/void_walker/hw/hw-void_walker-d.png
     job: d
@@ -6046,16 +6060,16 @@ void_walker:
       canvas: [1024, 1024]
       grips: {CHANT_B: float, EVADE: float, ITEM: float, OFFHAND: float}
       keys: [OFFHAND, CHANT_B, ITEM, EVADE]
-      model_heights: {}
+      model_heights: {CHANT_B: 67, EVADE: 68, ITEM: 69, OFFHAND: 63}
       scale: 4.0
     marker: rod
-    sha256: 41514cb800b69b0f9982e7441a00e79fe360f64967d1718854957f14ce738bd3
+    sha256: ce4fc2e4855d2042c65e809dcb292b117cfccb91dbefb288d10b726781f47e0d
     sheet: D
     tool: ChatGPT (user Drive pipeline)
   - bare:
       file: user_art/void_walker/hw/hw-void_walker-w-bare.png
       keys: [WALK_A, WALK_B, WALK_C, WALK_D]
-      sha256: dad59f8a3938e3ab2da45a00b5f674442bae81d449ae97976b8367417ec0ae85
+      sha256: b638a0465c33d6d5dceba2238f1e4751bbc980cff6eb0ee916ce5bd158be3310
     copies: []
     file: user_art/void_walker/hw/hw-void_walker-w.png
     job: w
@@ -6073,10 +6087,10 @@ void_walker:
       canvas: [1024, 1024]
       grips: {WALK_A: float, WALK_B: float, WALK_C: float, WALK_D: float}
       keys: [WALK_A, WALK_B, WALK_C, WALK_D]
-      model_heights: {}
+      model_heights: {WALK_A: 68, WALK_B: 70, WALK_C: 67, WALK_D: 70}
       scale: 4.0
     marker: rod
-    sha256: 7785c326e1e6f95d6be1601864b38ad266103d17f17712e01e5972100ed5a41d
+    sha256: 123016cb8b0943f4795ea2ff234490039f12765a6fba256619167098786b5e69
     sheet: W
     tool: ChatGPT (user Drive pipeline)
   scheme: rod

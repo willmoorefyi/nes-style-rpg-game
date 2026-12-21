@@ -1,0 +1,145 @@
+void_walker:
+  base: float
+  form: newclass
+  groups: [float]
+  hand_colours: []
+  moves: [rift_strike]
+  palette:
+  - [165, 140, 189]
+  - [231, 222, 231]
+  - [140, 115, 123]
+  - [99, 82, 99]
+  - [33, 24, 41]
+  - [6, 4, 10]
+  - [82, 66, 140]
+  - [189, 181, 214]
+  - [140, 90, 148]
+  - [49, 49, 82]
+  - [222, 189, 173]
+  - [66, 57, 107]
+  - [173, 140, 148]
+  - [255, 247, 247]
+  - [115, 90, 173]
+  - [107, 57, 115]
+  renders:
+  - bare:
+      file: user_art/void_walker/hw/hw-void_walker-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: d862f8169a43d132663ae3e0cca93594896de613ec5e73e3ec030de9071b9698
+    copies: []
+    file: user_art/void_walker/hw/hw-void_walker-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: float, DEFEND: float, DOWN: drop, HURT: none, KNEEL: float, READY: float, READY_GAUGE: float, VICTORY: float,
+        VICTORY_B: float}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    rod_angles: {DOWN: 354.2}
+    sha256: c443ed2b52b46196b42d3b464c17f14b518b716b7ef8107928ea1cc64abb11ed
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/void_walker/hw/hw-void_walker-c-bare.png
+      keys: [MV_RIFT_STRIKE_K1, MV_RIFT_STRIKE_K2, MV_RIFT_STRIKE_K3]
+      sha256: 4beaddb71a342fc4ffc4f1215d195e7ded9b63c8e627598d447096d3083c12d6
+    copies: []
+    file: user_art/void_walker/hw/hw-void_walker-c.png
+    job: c
+    key_copies:
+      MV_RIFT_STRIKE_K1: []
+      MV_RIFT_STRIKE_K2: []
+      MV_RIFT_STRIKE_K3: []
+    layout:
+      boxes:
+        MV_RIFT_STRIKE_K1: [6, 134, 506, 634]
+        MV_RIFT_STRIKE_K2: [518, 134, 1018, 634]
+        MV_RIFT_STRIKE_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_RIFT_STRIKE_K1: float, MV_RIFT_STRIKE_K2: none, MV_RIFT_STRIKE_K3: float}
+      keys: [MV_RIFT_STRIKE_K1, MV_RIFT_STRIKE_K2, MV_RIFT_STRIKE_K3]
+      model_heights: {MV_RIFT_STRIKE_K1: 70, MV_RIFT_STRIKE_K2: 70, MV_RIFT_STRIKE_K3: 70}
+      scale: 4.0
+    marker: rod
+    oversize: [MV_RIFT_STRIKE_K2]
+    sha256: 7cdaaa7df281216cfa57ba86cc3ad5403d16065da1861df5610a725fbe8d15b6
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/void_walker/hw/hw-void_walker-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: b5640e61d9e8ccdaf21310317491cad98e3712f85f8b6bf6bb3254f4f031438a
+    copies: []
+    file: user_art/void_walker/hw/hw-void_walker-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: float, EVADE: float, ITEM: float, OFFHAND: float}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    sha256: 41514cb800b69b0f9982e7441a00e79fe360f64967d1718854957f14ce738bd3
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/void_walker/hw/hw-void_walker-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: dad59f8a3938e3ab2da45a00b5f674442bae81d449ae97976b8367417ec0ae85
+    copies: []
+    file: user_art/void_walker/hw/hw-void_walker-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: float, WALK_B: float, WALK_C: float, WALK_D: float}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {}
+      scale: 4.0
+    marker: rod
+    sha256: 7785c326e1e6f95d6be1601864b38ad266103d17f17712e01e5972100ed5a41d
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]

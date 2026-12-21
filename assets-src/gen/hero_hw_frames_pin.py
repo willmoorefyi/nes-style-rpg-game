@@ -72,7 +72,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "beastmaster": "57886075330e7f8418f8f5b3d96394f1be9903feb667da3a901995ec14ae477b",
                             "summoner": "0d778be0a5c90de2571ac1b752b926e77339ffdf31d4023ddbf4e92f31f65f07",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
-                            "void_walker": "34c941d0fc3aa0ebb13dc60f0b8bd570b08aa275065ffe42db0b91666279a965"}
+                            "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 
 
 def reimport_digest(man: dict, cls: str) -> str | None:
