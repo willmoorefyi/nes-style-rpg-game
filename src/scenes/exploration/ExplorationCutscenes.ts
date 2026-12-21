@@ -1,9 +1,6 @@
 import type { DialogManager } from '../../systems/DialogManager.js';
 import type { GameFlags } from '../../core/GameFlags.js';
 import type { Character } from '../../entities/Character.js';
-import type { NPC } from '../../entities/NPC.js';
-import type { MapNPC } from '../../types/index.js';
-import { npcPresent } from '../../types/index.js';
 import { CutsceneManager, type CutsceneDeps } from '../../systems/CutsceneManager.js';
 import { CutsceneRegistry } from '../../systems/CutsceneRegistry.js';
 import type { StageDeps } from '../../systems/cutsceneStage.js';
@@ -64,14 +61,3 @@ export async function playFieldCutscene(id: string, host: CutsceneHost): Promise
   return true;
 }
 
-/**
- * NPCs whose `showIf` / `hideIf` no longer pass after a flag change (e.g. Garland and the captive princess once
- * the battle and its cutscene are over). Callers remove these from the map.
- */
-export function npcsToRemove(npcs: readonly NPC[], defs: readonly MapNPC[], hasFlag: (flag: string) => boolean): NPC[] {
-  const byId = new Map(defs.map((d) => [d.id, d]));
-  return npcs.filter((n) => {
-    const def = byId.get(n.id);
-    return def !== undefined && !npcPresent(def, hasFlag);
-  });
-}

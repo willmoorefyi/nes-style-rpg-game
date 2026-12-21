@@ -139,10 +139,6 @@ function seenOf(id: string): string {
 
 export const vehicleKey = (v: VehicleState): string => `${v.type}:${v.map}:${v.x},${v.y}`;
 
-export function sortedKey(s: ReadonlySet<string>): string {
-  return [...s].sort().join(',');
-}
-
 /** Process-wide ids of the names a state key holds (NW-5: the compact key; only equality of keys matters), one map
  *  per namespace (TS2-3: no `${ns}${name}` string per lookup) and one counter, so each id is what it was. */
 const NAME_IDS = new Map<string, Map<string, number>>();

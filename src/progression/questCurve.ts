@@ -16,7 +16,7 @@
 import { levelForXp, xpToReach } from '../entities/ExperienceTable.js';
 import type { EncounterEntry, FieldMode, QuestStage } from '../types/index.js';
 import type { QuestPlace, QuestState } from './questTypes.js';
-import { globMatch, stageOrder } from './questData.js';
+import { stageOrder } from './questData.js';
 import { stageOfMap, townKeepers } from './questCatalog.js';
 import type { QuestEventSpec } from './questEvents.js';
 import { stageMark } from './questStates.js';
@@ -224,7 +224,3 @@ export function curveOf(ctx: QuestContext, opts: { rush?: boolean; trace?: Curve
 const CURVES = new WeakMap<QuestContext, CurveResult>();
 const RUSH_CURVES = new WeakMap<QuestContext, CurveResult>();
 
-/** Whether a map id belongs to the stage (its `maps` globs). */
-export function stageOwnsMap(s: QuestStage, mapId: string): boolean {
-  return s.maps.some((g) => globMatch(mapId, g));
-}

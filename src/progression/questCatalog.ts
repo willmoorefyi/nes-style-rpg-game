@@ -168,11 +168,6 @@ export function stageOfMap(world: QuestWorld, mapId: string): QuestStage | null 
   return world.quest.stages.find((s) => s.maps.some((g) => globMatch(mapId, g))) ?? null;
 }
 
-/** The shop town whose `maps` globs own a map id, or null (WORLD 3.4 `towns:`). */
-export function townOfMap(world: QuestWorld, mapId: string): QuestTown | null {
-  return world.quest.towns.find((t) => t.maps.some((g) => globMatch(mapId, g))) ?? null;
-}
-
 /** The loaded map ids a town owns. */
 export function townMapIds(world: QuestWorld, town: QuestTown): string[] {
   return [...world.maps.keys()].filter((id) => town.maps.some((g) => globMatch(id, g))).sort();

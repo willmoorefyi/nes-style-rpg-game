@@ -3,9 +3,7 @@ export interface GameEvents {
   battleStart: { enemies: string[] };
   battleEnd: { victory: boolean; escaped?: boolean; xpReward: number; goldReward: number };
   playerMove: { x: number; y: number };
-  interact: { targetId: string };
   menuOpen: { menu: string };
-  menuClose: { menu: string };
   // Audio events
   cursorMove: Record<string, never>;
   cursorSelect: Record<string, never>;

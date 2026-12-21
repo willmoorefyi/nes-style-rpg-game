@@ -26,10 +26,6 @@ export function isLateProofModule(m: unknown): m is LateProofModule {
   return !!m && typeof (m as { runLateProofs?: unknown }).runLateProofs === 'function';
 }
 
-export function isMutateModule(m: unknown): m is MutateModule {
-  return !!m && typeof (m as { runMutations?: unknown }).runMutations === 'function';
-}
-
 export interface VerifyArgs {
   strict: boolean;
   mutate: boolean;

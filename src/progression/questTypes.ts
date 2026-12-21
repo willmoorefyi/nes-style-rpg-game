@@ -14,9 +14,6 @@ export interface QuestPlace {
   mode: FieldMode;
 }
 
-/** `<map>:<x>,<y>:<mode>`: the search's key for a place. */
-export type PlaceKey = string;
-
 /** What an event is (the middle part of its id, e.g. `overworld:dock:a1_pravoka`, WORLD 6.4). */
 export type QuestEventKind =
   | 'npc' | 'chest' | 'gift' | 'trade' | 'battle' | 'cutscene' | 'gate' | 'dock' | 'warp' | 'transition'
