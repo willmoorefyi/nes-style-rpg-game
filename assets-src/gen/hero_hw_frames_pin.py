@@ -65,12 +65,12 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             # pass RA (docs/REMIX_ATTACK_PLAN.md 6): the classes imported in the new-class form
                             "legionnaire": "282f6ab360e0cdd6ec2364d840d4dbbf0038700e332f19cc5c279c573fe25427",
                             "centurion": "fd1b7a52a7a49ff2270bb4f44befa1bbfe97790c7647d5f099f8558bdeadf6cf",
-                            "hunter": "d61c0131799640f5d4d0b8b063c7d9e79b29496a6eacc3a91a46cc18f851eccf",
-                            "ranger": "0c8cfe0bce0be912257be2425c9887f49c8aa362c624222d775b7babf39ed8a1",
-                            "barbarian": "05620c2bd58366529ea4ad149bb40751ca15f36e2d6338ef3e74ea7cc0ab623d",
-                            "berserker": "acf8d2efda64e0f2e378cdbbf52edfd26771125e9e61d7432304bb842d21b1a6",
-                            "beastmaster": "57886075330e7f8418f8f5b3d96394f1be9903feb667da3a901995ec14ae477b",
-                            "summoner": "92bfcf405e402c7ff90aaf92c0e968228bb71598931522a55f7e07035af48fe1",
+                            "hunter": "7b563d5b84f2f02f68e9cd782f72c755746fcfdd5a0821d55fe075de9de4a48e",
+                            "ranger": "758ef406deec699d4df1be03a636a98438866b9755b6f6b2c443744bf070a899",
+                            "barbarian": "e2e6ff9783750c44e3359cd8a18133ee28f038a3c4ed36a1553050e46f3d479f",
+                            "berserker": "1149834d65bafdf849d57d532d18f65ce5b695a5d9d8826a73fe4aacf882a8cb",
+                            "beastmaster": "002e8e10e6eae389e936043fe48831bba98778267f25e2eeb42be64d2755aa59",
+                            "summoner": "bd50158bc0e25983056051e99cd7d6c9bf766c4ad032e16025f80e05b5a45ecc",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
                             "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 

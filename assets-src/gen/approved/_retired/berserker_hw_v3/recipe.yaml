@@ -1,0 +1,220 @@
+berserker:
+  base: sword
+  form: newclass
+  grips:   # hand-set (second fix round): the fix render's rods run on past the fists, their butts down over the belt,
+    # and the reader took the butt end for the grip; the point is the drawn fist's (the reader's own second find)
+    defend: {at: [23.07, 47.79], angle: 76.29, lock: true}
+  groups: [sword]
+  hand_colours:
+  - [239, 181, 140]
+  - [214, 148, 107]
+  - [173, 115, 82]
+  moves: [leap_cross]
+  palette:
+  - [82, 49, 41]
+  - [214, 148, 107]
+  - [239, 214, 181]
+  - [239, 181, 140]
+  - [49, 24, 24]
+  - [181, 173, 165]
+  - [173, 115, 82]
+  - [123, 82, 57]
+  - [239, 148, 82]
+  - [165, 82, 33]
+  - [206, 115, 41]
+  - [107, 99, 90]
+  - [140, 132, 132]
+  - [156, 74, 115]
+  - [6, 4, 10]
+  - [140, 49, 90]
+  renders:
+  - bare:
+      file: user_art/berserker/hw/hw-berserker-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 44af8b4487c22f1bf1d8f110ff255f6235729b7dfed2f48a07bf2e1e8204d1fe
+    copies: []
+    file: user_art/berserker/hw/hw-berserker-a1.png
+    fixes:
+    - bare: {file: user_art/berserker/hw/hw-berserker-a1-fix_defend-bare.png, sha256: f23e33aded3c4aa103dafb15344323396723ba5933950fe28bb74e942b4bde68}
+      file: user_art/berserker/hw/hw-berserker-a1-fix_defend.png
+      keys: [DEFEND]
+      layout:
+        boxes:
+          DEFEND: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {DEFEND: front}
+        keys: [DEFEND]
+        model_heights: {DEFEND: 62}
+        scale: 4.0
+      second_rod:
+        keys: [DEFEND]
+        shaft: '#FFFF00'
+        tip: '#0000FF'
+      sha256: 1c5ae54bf82476d191bad9882b9b70cdbbb954e6542ce08fce1cb61cb2f73983
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 74, DEFEND: 62, DOWN: 30, HURT: 71, KNEEL: 58, READY: 67, READY_GAUGE: 67, VICTORY: 76, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    marker_tol: 125.0
+    rod_angles: {CAST: 315.0, DEFEND: 329.3, DOWN: 8.6, KNEEL: 270.1, READY: 44.9, READY_GAUGE: 134.5, VICTORY: 90.0, VICTORY_B: 161.1}
+    second_rod:
+      keys: [READY, CAST, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      shaft: '#FFFF00'
+      tip: '#0000FF'
+    sha256: 725520a10e606d3e84d60313dbe4c0bbba9bc5aebf570e35714b0d816edba830
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/berserker/hw/hw-berserker-c-bare.png
+      keys: [MV_LEAP_CROSS_K1, MV_LEAP_CROSS_K2, MV_LEAP_CROSS_K3, MV_LEAP_CROSS_K4, MV_LEAP_CROSS_K5, MV_LEAP_CROSS_K6]
+      sha256: 0a822a19267c1b34db1509b033a2a8932f1d0d61728ab4081281893003c76f37
+    copies: []
+    file: user_art/berserker/hw/hw-berserker-c.png
+    job: c
+    key_copies:
+      MV_LEAP_CROSS_K1: []
+      MV_LEAP_CROSS_K2: []
+      MV_LEAP_CROSS_K3: []
+      MV_LEAP_CROSS_K4: []
+      MV_LEAP_CROSS_K5: []
+      MV_LEAP_CROSS_K6: []
+    layout:
+      boxes:
+        MV_LEAP_CROSS_K1: [6, 6, 506, 506]
+        MV_LEAP_CROSS_K2: [518, 6, 1018, 506]
+        MV_LEAP_CROSS_K3: [1030, 6, 1530, 506]
+        MV_LEAP_CROSS_K4: [6, 518, 506, 1018]
+        MV_LEAP_CROSS_K5: [518, 518, 1018, 1018]
+        MV_LEAP_CROSS_K6: [1030, 518, 1530, 1018]
+      canvas: [1536, 1024]
+      grips: {MV_LEAP_CROSS_K1: two_hand, MV_LEAP_CROSS_K2: two_hand, MV_LEAP_CROSS_K3: two_hand, MV_LEAP_CROSS_K4: two_hand,
+        MV_LEAP_CROSS_K5: two_hand, MV_LEAP_CROSS_K6: two_hand}
+      keys: [MV_LEAP_CROSS_K1, MV_LEAP_CROSS_K2, MV_LEAP_CROSS_K3, MV_LEAP_CROSS_K4, MV_LEAP_CROSS_K5, MV_LEAP_CROSS_K6]
+      model_heights: {MV_LEAP_CROSS_K1: 66, MV_LEAP_CROSS_K2: 60, MV_LEAP_CROSS_K3: 54, MV_LEAP_CROSS_K4: 54, MV_LEAP_CROSS_K5: 54,
+        MV_LEAP_CROSS_K6: 54}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_LEAP_CROSS_K1: 129.9, MV_LEAP_CROSS_K2: 325.7, MV_LEAP_CROSS_K3: 330.8, MV_LEAP_CROSS_K4: 330.8, MV_LEAP_CROSS_K5: 330.8,
+      MV_LEAP_CROSS_K6: 330.8}
+    second_rod:
+      keys: [MV_LEAP_CROSS_K1, MV_LEAP_CROSS_K2, MV_LEAP_CROSS_K3, MV_LEAP_CROSS_K4, MV_LEAP_CROSS_K5, MV_LEAP_CROSS_K6]
+      shaft: '#FFFF00'
+      tip: '#0000FF'
+    sha256: 2201f6ba3e35f2ef7d12fcdcc6075f4ed057603ea7da5ac50f44e8fe98cea1f6
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/berserker/hw/hw-berserker-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 3d83decb8d37867bd3a9ff8752192a2d2cb2ae4d7bbae77eb505ffc3a7d9d6d2
+    copies: []
+    file: user_art/berserker/hw/hw-berserker-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 69, EVADE: 68, ITEM: 70, OFFHAND: 58}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 75.9, EVADE: 25.5, ITEM: 270.1, OFFHAND: 45.5}
+    second_rod:
+      keys: [EVADE]
+      shaft: '#FFFF00'
+      tip: '#0000FF'
+    sha256: 0cfdec40c21323f1b1ab5148a17aad9af203f60be640725f4cfd7cb9242c641e
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/berserker/hw/hw-berserker-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 689252bb3732c60ebe9c0a34220469bc0bd111e4d3068d81c4a6da2aa6bfedd8
+    copies: []
+    file: user_art/berserker/hw/hw-berserker-w.png
+    fixes:
+    - bare:
+        file: user_art/berserker/hw/hw-berserker-w-fix_walk_c-bare.png
+        palette_skip:
+        - [140, 49, 90]
+        - [156, 74, 115]
+        sha256: 138423ccef79ffdcb597903947a7eec9f7c8a002eab9b9ba4c47f483ef436262
+      file: user_art/berserker/hw/hw-berserker-w-fix_walk_c.png
+      keys: [WALK_C]
+      layout:
+        boxes:
+          WALK_C: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {WALK_C: front}
+        key_scale: {WALK_C: 1.08}
+        keys: [WALK_C]
+        model_heights: {WALK_C: 71}
+        scale: 4.0
+      marker_tol: 140.0
+      second_rod:
+        keys: [WALK_C]
+        shaft: '#FFFF00'
+        tip: '#0000FF'
+      sha256: 35a1a96e0113adcf02718f005ee8b36b4be03cfad24ab932f5200a14c22e4523
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 67, WALK_B: 68, WALK_C: 69, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
+    second_rod:
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      shaft: '#FFFF00'
+      tip: '#0000FF'
+    sha256: 567018e6229117b8af5cc6d0f596be7de1563fac46be67e7338c602e3648f2c6
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]

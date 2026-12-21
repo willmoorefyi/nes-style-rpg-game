@@ -25,7 +25,10 @@ candidate import) or a render PNG. For a hero, the id is the class id (`assets-s
    For a palette variant, the base sprite in `assets-src/gen/monsters.yaml`. For a hero, the class's other approved
    frames (`battle.png`, `battle_kneel.png`, `field.png`) and its promoted / base class.
 4. Check each drawn pose against this checklist:
-   - the SAME hand holds each weapon, staff or shield in every pose (left/right relative to the body, front/back arm);
+   - the SAME hand holds each weapon, staff or shield through one sequence (left/right relative to the body, front/back
+     arm): the keys of one attack move, the frames of the walk. For a HERO, a different hand between READY (idle) and
+     a separate pose or sequence (CAST, CHANT, ITEM, an attack move, victory) is NOT a defect (see "Hero render
+     acceptance rules" below);
    - the same number of arms, legs, heads, tails, wings, horns as the idle (count them; no third fist, foot or arm; no limb gone);
    - the attack reads as one smooth motion idle -> WIND -> (SWING) -> ATTACK -> FOLLOW: no pose that snaps to an
      unrelated posture (e.g. rearing upright, then a flat lunge);
@@ -50,9 +53,11 @@ earlier review let through:
 - the weapon's handle starts INSIDE a closed fist: never at the elbow or mid-forearm, never along the arm's own line
   as if it grew out of the arm, never floating beside the hand;
 - two-handed holds: the haft passes through BOTH fists and the head is beyond the front fist;
-- the weapon stays in the same (front, screen-left) hand through a sequence, and never flips to point backward
-  between neighbouring frames (a wind-up raised over the shoulder is fine);
-- nothing goes below the feet line (a planted kneel blade may);
+- the weapon stays in the same hand through a sequence (between a move's keys, between walk frames; another hand
+  than READY's in a separate pose or sequence is fine), and never flips to point backward between neighbouring frames
+  (a wind-up raised over the shoulder is fine);
+- nothing but a pole or long rod goes below the feet line (a planted kneel blade may; a pole below the ground is
+  accepted, user 2026-12-20);
 - the weapon follows the hand (user, 2026-12-10): in front of the body when its hand is in front (even across the
   thighs or chest), behind only when the hand is drawn behind the body or shield; a blade over the FACE is a
   "placement:" fix to turn it clear, never to send it behind;
@@ -66,6 +71,14 @@ earlier review let through:
 A placement problem (the right hand, the wrong angle) can often be fixed without a redraw: say so in `problem`
 ("placement:" prefix) and say where the fist is and which way the weapon should point. A drawing problem gets a
 redraw `fix_note` as usual.
+
+## Hero render acceptance rules (user rulings 2026-12-16, restated 2026-12-21)
+`docs/agents/heroes.md` ("Sprite review files"); the full list is the tools repo's `hw/webui/newclass/ACCEPTANCE.md`.
+- NOT defects, never a `fix` verdict: the weapon in a different hand between READY (idle) and a separate pose or
+  sequence (CAST, CHANT, ITEM, an attack move, victory); a figure facing the other way in a RENDER (the cutter
+  mirrors it; a cut sheet's hero still faces LEFT); size or rod length off; a pole below the ground.
+- Defects: the weapon changing hands inside one sequence (between a move's keys, between walk frames); a rod held by
+  no fist; a third arm, or two arms from one shoulder; a walk that does not alternate feet.
 
 ## Frame -> key names
 Report on the DRAWN keys: atk_wind2 = WIND, atk_mid = SWING (bosses; else a tween), attack = ATTACK, atk_follow =

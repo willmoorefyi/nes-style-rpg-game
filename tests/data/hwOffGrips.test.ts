@@ -13,7 +13,15 @@ import { validateWeaponMotion } from '../../src/core/schemaValidationWeaponMotio
 
 /** The fields of a built `@hw` sheet this test reads (`grips` is optional on a sheet entry: `HwSheetEntry`). */
 interface Sheet { poses: string[]; grips?: Record<string, Grip> }
-interface Row { second_rod?: { shaft: string; tip: string; keys: string[] }; layout: { keys: string[] } }
+interface Rod2 { shaft: string; tip: string; keys: string[] }
+/** A render row; a one-figure fix render (`fixes`, hero_hw_newfix.py) redraws its `keys` with its own second rod or none. */
+interface Row { second_rod?: Rod2; layout: { keys: string[] }; fixes?: { keys: string[]; second_rod?: Rod2 }[] }
+/** A row's second-rod keys: its own, but a key a fix redrew is the last such fix's (h1: the dual classes' OFFHAND, CHANT_B). */
+function offKeys(r: Row): string[] {
+  const last = new Map<string, boolean>();
+  for (const f of r.fixes ?? []) for (const k of f.keys) last.set(k, !!f.second_rod?.keys.includes(k));
+  return r.layout.keys.filter((k) => last.get(k) ?? !!r.second_rod?.keys.includes(k));
+}
 const meta = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
 const recipes = parse(readFileSync('assets-src/gen/hero_hw.yaml', 'utf8')) as Record<string, { renders?: Row[] }>;
 const motion = validateWeaponMotion(parse(readFileSync('assets/data/weapon-motion.yaml', 'utf8')));
@@ -21,9 +29,9 @@ const CELL = 80;
 
 /** Per class with a second rod: the keys (lower case) that hold it, and every drawn key of those sheets. */
 const dual = Object.fromEntries(Object.entries(recipes)
-  .map(([cls, r]) => [cls, (r.renders ?? []).filter((row) => row.second_rod)] as const)
+  .map(([cls, r]) => [cls, (r.renders ?? []).filter((row) => offKeys(row).length > 0)] as const)
   .filter(([, rows]) => rows.length > 0)
-  .map(([cls, rows]) => [cls, { off: rows.flatMap((r) => r.second_rod!.keys.map((k) => k.toLowerCase())),
+  .map(([cls, rows]) => [cls, { off: rows.flatMap((r) => offKeys(r).map((k) => k.toLowerCase())),
     keys: rows.flatMap((r) => r.layout.keys.map((k) => k.toLowerCase())) }]));
 const sheet = (cls: string): Sheet => meta.sheets[`${cls}@hw`] as unknown as Sheet;
 /** A sheet's grips by frame (none: an empty table), so a frame without a grip reads as undefined. */

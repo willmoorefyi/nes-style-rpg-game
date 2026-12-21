@@ -1,0 +1,188 @@
+hunter:
+  base: bow
+  fallback_group: knife
+  form: newclass
+  groups: [bow, knife, longgun]
+  hand_colours:
+  - [247, 181, 132]
+  - [214, 156, 107]
+  - [181, 123, 90]
+  - [156, 99, 74]
+  moves: [shoot, cut]
+  palette:
+  - [140, 82, 57]
+  - [41, 16, 24]
+  - [57, 33, 24]
+  - [6, 4, 10]
+  - [247, 181, 132]
+  - [239, 206, 165]
+  - [82, 49, 41]
+  - [115, 66, 49]
+  - [156, 74, 99]
+  - [189, 173, 148]
+  - [165, 148, 140]
+  - [132, 107, 90]
+  - [255, 239, 214]
+  - [181, 123, 90]
+  - [214, 156, 107]
+  - [156, 99, 74]
+  renders:
+  - bare:
+      file: user_art/hunter/hw/hw-hunter-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 95387986a0489530c5132ca05ab77d59b000e8c514ecd32c0161d035e581396e
+    copies: [knife, longgun]
+    file: user_art/hunter/hw/hw-hunter-a1.png
+    fixes:
+    - bare: {file: user_art/hunter/hw/hw-hunter-a1-fix_kneel-bare.png, sha256: 6655483ac26860790c0ff469601f5ba2c6cc207a8f5a2fe017a0c924cdd7e89b}
+      file: user_art/hunter/hw/hw-hunter-a1-fix_kneel.png
+      key_copies:
+        KNEEL: [longgun, knife]
+      keys: [KNEEL]
+      layout:
+        boxes:
+          KNEEL: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {KNEEL: front}
+        keys: [KNEEL]
+        model_heights: {KNEEL: 55}
+        scale: 4.0
+      rods:
+        knife: {file: user_art/hunter/hw/hw-hunter-a1-fix_kneel-rod_knife.png, sha256: d851f46505b150aa58614172d9ca3b04a4557eb2d39dfb0e6787dec657659aad}
+        longgun: {file: user_art/hunter/hw/hw-hunter-a1-fix_kneel-rod_longgun.png, sha256: a36a48145e25d426d4104ee8b9f1307333281b316cbc32d13d92e033ffb619b5}
+      sha256: c491671df857c71d573316ef048ad0ca2501f4da8b1f80d20065a2864e8563a6
+    job: a1
+    key_copies:
+      CAST: [longgun, knife]
+      DEFEND: [longgun, knife]
+      DOWN: [longgun, knife]
+      HURT: []
+      KNEEL: [longgun, knife]
+      READY: [longgun, knife]
+      READY_GAUGE: [longgun, knife]
+      VICTORY: [longgun, knife]
+      VICTORY_B: [longgun, knife]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 76, DEFEND: 63, DOWN: 29, HURT: 70, KNEEL: 55, READY: 69, READY_GAUGE: 65, VICTORY: 71, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.0, DEFEND: 90.0, DOWN: 6.4, KNEEL: 90.0, READY: 90.0, READY_GAUGE: 90.0, VICTORY: 90.0, VICTORY_B: 90.0}
+    rods:
+      knife: {file: user_art/hunter/hw/hw-hunter-a1-rod_knife.png, sha256: 97450e426b8807ac90b3de98098853d2998c22945b8dc31c9f0c60d48c684d57}
+      longgun: {file: user_art/hunter/hw/hw-hunter-a1-rod_longgun.png, sha256: 29922915816e2155a90809fce170ca283166502a8a4564c0e4d67de49c4ee44d}
+    sha256: 157cfcdca5a5d10003c64f6d839a292b4143ae91aee1491ed5b5af8668d0a47f
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/hunter/hw/hw-hunter-c-bare.png
+      keys: [MV_SHOOT_K1, MV_SHOOT_K2, MV_SHOOT_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3]
+      sha256: c0800783c49cfea1f0d52ca1c2b74b0d4eef27f1163ed1e10bfaa8db5742c154
+    copies: [longgun]
+    file: user_art/hunter/hw/hw-hunter-c.png
+    job: c
+    key_copies:
+      MV_CUT_K1: []
+      MV_CUT_K2: []
+      MV_CUT_K3: []
+      MV_SHOOT_K1: [longgun]
+      MV_SHOOT_K2: [longgun]
+      MV_SHOOT_K3: [longgun]
+    key_groups: {MV_CUT_K1: knife, MV_CUT_K2: knife, MV_CUT_K3: knife}
+    layout:
+      boxes:
+        MV_CUT_K1: [6, 518, 506, 1018]
+        MV_CUT_K2: [518, 518, 1018, 1018]
+        MV_CUT_K3: [1030, 518, 1530, 1018]
+        MV_SHOOT_K1: [6, 6, 506, 506]
+        MV_SHOOT_K2: [518, 6, 1018, 506]
+        MV_SHOOT_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_CUT_K1: front, MV_CUT_K2: front, MV_CUT_K3: front, MV_SHOOT_K1: front, MV_SHOOT_K2: front, MV_SHOOT_K3: front}
+      keys: [MV_SHOOT_K1, MV_SHOOT_K2, MV_SHOOT_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3]
+      model_heights: {MV_CUT_K1: 69, MV_CUT_K2: 63, MV_CUT_K3: 61, MV_SHOOT_K1: 69, MV_SHOOT_K2: 69, MV_SHOOT_K3: 69}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_CUT_K1: 137.9, MV_CUT_K2: 335.9, MV_CUT_K3: 332.5}
+    rods:
+      longgun: {file: user_art/hunter/hw/hw-hunter-c-rod_longgun.png, sha256: d2d329ebb2d2f214f700e2e8062cf317c6a4f1b66ce9d6ad7a6887edbeed29a5}
+    sha256: 42ae555ad219b6cc67ce8d997f277c1f78122b0727ce06373df72980fcd53e61
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/hunter/hw/hw-hunter-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: e653ab163aea14801ffe5497ab024c1e09f441ac61db9f8165eafae8ff716b15
+    copies: [knife, longgun]
+    file: user_art/hunter/hw/hw-hunter-d.png
+    job: d
+    key_copies:
+      CHANT_B: [longgun, knife]
+      EVADE: [longgun, knife]
+      ITEM: [longgun, knife]
+      OFFHAND: [longgun, knife]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 68, ITEM: 68, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.0, EVADE: 90.0, ITEM: 90.0, OFFHAND: 90.0}
+    rods:
+      knife: {file: user_art/hunter/hw/hw-hunter-d-rod_knife.png, sha256: 3a3d147f2dfa3c60f5d4c81826e64c022d5161b2990418370750bb3a87f54e11}
+      longgun: {file: user_art/hunter/hw/hw-hunter-d-rod_longgun.png, sha256: f4706b718187a1a216cc5bf71d187a7cb43fee6488f38cfd23cc381341001907}
+    sha256: ec0e8545291f113a2308d7e0a7ff70b5e5a579a8cc9fdb35e3879b9129ffd857
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/hunter/hw/hw-hunter-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 4b2d9efa914c6c652152531b98cb7613eeeb91e4b68e1e7d6555968e89b2fbc3
+    copies: [knife, longgun]
+    file: user_art/hunter/hw/hw-hunter-w.png
+    job: w
+    key_copies:
+      WALK_A: [longgun, knife]
+      WALK_B: [longgun, knife]
+      WALK_C: [longgun, knife]
+      WALK_D: [longgun, knife]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 72, WALK_B: 70, WALK_C: 72, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 90.0, WALK_B: 90.0, WALK_C: 90.0, WALK_D: 90.0}
+    rods:
+      knife: {file: user_art/hunter/hw/hw-hunter-w-rod_knife.png, marker_tol: 115.0, sha256: 32f0929e4e3f3fc62b1b52cbac394c70784ee84273524cd29bdc4f4ee0d37b92}
+      longgun: {file: user_art/hunter/hw/hw-hunter-w-rod_longgun.png, sha256: a8170b8945285e731289e271f30435accb431e3b82a1482e2ebd1168766eeac9}
+    sha256: cf979c3f755a185de8d4ee4360287aac444771794d6e9adf4a92c0b956738c2a
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]

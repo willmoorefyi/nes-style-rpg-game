@@ -25,7 +25,8 @@ ROD_MIN = 6.0                  # native px: a copy's rod read shorter than this 
 ARM_REAR = 0.35                # a long gun's fist under this share of the rod from its butt is the rear hand
 MID_GROUPS = ("pole", "bow", "longgun")
 BOW_MID = 0.5
-TOLS = (115.0, 125.0, 140.0)   # the per-render tolerances tried, smallest first
+TOLS = (115.0, 125.0, 140.0, 160.0, 175.0, 190.0)   # the per-render tolerances tried, smallest first (the h1 fix
+#                                renders' rods are about 100,175,85: 155-175 off pure green; TOL_GUARD keeps it safe)
 TOL_GAIN = 1.3                 # px within 125 over px within TOL: more than this is a dull marker
 TOL_FULL = 0.92                # the tolerance taken holds this share of the px within the widest
 TOL_GUARD = 15.0               # the bare copy has no px within the tolerance plus this
@@ -38,14 +39,16 @@ def _dist(rgb: np.ndarray) -> np.ndarray:
 
 
 def marker_tol(rgb: np.ndarray, bare: np.ndarray) -> float | None:
-    """The tolerance a render's rod colours need, or None (hero_grip_rod.TOL reads them, or no tolerance is safe)."""
+    """The tolerance a render's rod colours need, or None (hero_grip_rod.TOL reads them, or no tolerance is safe): the
+    smallest safe one that holds TOL_FULL of the px within the widest safe one."""
     from gen import hero_grip_rod as GR
     d = _dist(rgb)
     n = {t: int((d <= t).sum()) for t in (GR.TOL, *TOLS)}
     if n[125.0] <= TOL_GAIN * max(1, n[GR.TOL]):
         return None
-    t = next(t for t in TOLS if n[t] >= TOL_FULL * n[TOLS[-1]])
-    return t if int((_dist(bare) <= t + TOL_GUARD).sum()) == 0 else None
+    near = float(_dist(bare).min()) - TOL_GUARD        # only the tolerances the bare copy's own colours stay clear of
+    safe = [t for t in TOLS if t < near]
+    return next(t for t in safe if n[t] >= TOL_FULL * n[safe[-1]]) if safe else None
 
 
 def snap(rgb: np.ndarray, tol: float) -> np.ndarray:
@@ -184,6 +187,11 @@ def selftest() -> list[str]:
     bare[30:34, 30:34] = (70, 200, 60)
     if marker_tol(rgb, bare) is not None:
         bad.append("marker_tol: a figure colour near the marker's makes no tolerance safe")
+    bare[30:34, 30:34] = (100, 165, 60)                 # 148 off: only 115 and 125 stay clear of it by TOL_GUARD
+    dull = rgb.copy()
+    dull[30:50, 20:24] = (85, 188, 48)                  # half the rod 118 off: the widest safe tolerance, not None
+    if marker_tol(rgb, bare) != 115.0 or marker_tol(dull, bare) != 125.0:
+        bad.append(f"marker_tol: only the safe tolerances are tried ({marker_tol(rgb, bare)}, {marker_tol(dull, bare)})")
     ok = rgb.copy()
     ok[10:50, 20:24] = (20, 240, 20)
     if marker_tol(ok, rgb * 0 + 255) is not None:
