@@ -5302,11 +5302,11 @@ summoner:
   base: nunchaku
   fallback_group: knife
   form: newclass
-  groups: [nunchaku, knife, pole, sword]
   grips:   # hand-set layers (RA3 import), as the beastmaster's: the handle rods are too short to show where they lie
     cast: {z: front}        # the fist at the hip is in front of the robe: the copies' rods are drawn over it
     mv_cut_k1: {z: front}   # the fist drawn back at the hip is in front of the mane: the sword copy's rod crosses over it
     mv_lash_k1: {z: front}  # the handle points up and back beside the hood, over the mane (the beastmaster's row)
+  groups: [nunchaku, knife, pole, sword]
   hand_colours:
   - [214, 156, 107]
   - [231, 181, 132]
@@ -5376,7 +5376,7 @@ summoner:
   - bare:
       file: user_art/summoner/hw/hw-summoner-c-bare.png
       keys: [MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_RAKE_K1, MV_RAKE_K2, MV_RAKE_K3]
-      sha256: 8d15406fcd15d0b68cf259232cd95eebaaaee92e960ded18e92e9cae2bad0102
+      sha256: c46a202aab85d4e8bc9cd9569d0fb4ffc042386c3c2ba38caac8cedd2a765a9f
     copies: [sword]
     file: user_art/summoner/hw/hw-summoner-c.png
     job: c
@@ -5406,15 +5406,14 @@ summoner:
       grips: {MV_CUT_K1: front, MV_CUT_K2: front, MV_CUT_K3: front, MV_LASH_K1: front, MV_LASH_K2: front, MV_LASH_K3: front,
         MV_RAKE_K1: none, MV_RAKE_K2: none, MV_RAKE_K3: none}
       keys: [MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_RAKE_K1, MV_RAKE_K2, MV_RAKE_K3]
-      model_heights: {MV_CUT_K1: 64, MV_CUT_K2: 75, MV_CUT_K3: 75, MV_LASH_K1: 74, MV_LASH_K2: 74, MV_LASH_K3: 69, MV_RAKE_K1: 73,
-        MV_RAKE_K2: 60, MV_RAKE_K3: 67}
+      model_heights: {MV_CUT_K1: 67, MV_CUT_K2: 75, MV_CUT_K3: 75, MV_LASH_K1: 70, MV_LASH_K2: 64, MV_LASH_K3: 68, MV_RAKE_K1: 67,
+        MV_RAKE_K2: 65, MV_RAKE_K3: 66}
       scale: 4.0
     marker: rod
     rod_angles: {MV_CUT_K1: 147.7, MV_CUT_K2: 328.3, MV_CUT_K3: 327.0, MV_LASH_K1: 101.4, MV_LASH_K2: 72.8, MV_LASH_K3: 2.6}
-    oversize: [MV_RAKE_K2]   # hand-set: the rake's reach is 1.18x the cell's width (a fix render would replace it)
     rods:
-      sword: {file: user_art/summoner/hw/hw-summoner-c-rod_sword.png, sha256: 902efe17ae1e0afcd6c12ba6353dae408b19ec3dce53b8e2d5a096bdaf63d1cc}
-    sha256: 4f3b3920400b110ae923aa9c7df34dcc74d91296b69f1bdb06490d255316c70f
+      sword: {file: user_art/summoner/hw/hw-summoner-c-rod_sword.png, sha256: 2f46084afb322a850b9f1032642124469109d2ac45c1348a11ab60f22cb49778}
+    sha256: 66726a19d7c987ae8a2111830a97f6b4369c567d28365083c8bd21b1e9cf75be
     sheet: C
     tool: ChatGPT (user Drive pipeline)
   - bare:
@@ -5482,6 +5481,26 @@ summoner:
       sha256: 09f8f26afff40f143b601dde058d5cd4db826b79fa5c6fcc07b165f1b22d550f
     copies: [knife, pole, sword]
     file: user_art/summoner/hw/hw-summoner-w.png
+    fixes:
+    - bare: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-bare.png, sha256: 06766ccca78de7a152ee3c6ad18e74927fceaa1bdef60d3e09ab59aa8e74d5e6}
+      file: user_art/summoner/hw/hw-summoner-w-fix_walk_c.png
+      key_copies:
+        WALK_C: [knife, sword, pole]
+      keys: [WALK_C]
+      layout:
+        boxes:
+          WALK_C: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {WALK_C: front}
+        keys: [WALK_C]
+        model_heights: {WALK_C: 69}
+        scale: 4.0
+      marker_tol: 140.0
+      rods:
+        knife: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_knife.png, marker_tol: 140.0, sha256: ff2a8989995b501b140e6138f15f53a9df1d65bea77e69c4cf7b2b025a58168d}
+        pole: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_pole.png, sha256: 4bd9ecd96616cc5c97c3184c2210c334cfd69d83230ede1a9cc1e44c275c5914}
+        sword: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_sword.png, marker_tol: 140.0, sha256: 19006236b8af5d8a2d5146cd181e34289acac1ab0c9c13bd7047b046b8b5e857}
+      sha256: 4fc9b744599abc7b2ea0273ad1dd9023e47d2d082b39640be687eb526272e214
     job: w
     key_copies:
       WALK_A: [knife, sword, pole]
@@ -5511,9 +5530,11 @@ summoner:
   scheme: rod
   sheets: [A, C, D, E, W]
   types:   # hand-set: DOWN's group copies drew another figure (IoU 0.72-0.74): the base rod's row stands
-    knife: {down: sword}
+    knife: {down: sword, walk_c: sword}   # walk_c: the walk fix's knife copy has a dull rod no tolerance reads (needs a one-request redo)
     pole: {down: sword}
     sword: {down: sword}
+  types_z:   # hand-set (second fix round): a group copy's layer on a key, where the copy's drawing disagrees with its sequence
+    pole: {walk_c: front}   # the walk fix's pole copy draws the staff behind the body; on WALK_A, B and D it is in front
 thief:
   palette:   # D-HW44: locked (the approved sheet's)
   - [231, 165, 90]

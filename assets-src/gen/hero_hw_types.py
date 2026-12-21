@@ -304,6 +304,10 @@ def type_grips(cls: str, rec: dict, by_job: dict, ctx: dict, grips: dict, log: l
                             log.append(f"{cls}/{n}: {t}: the rod ends in the fist (its other part hidden): the "
                                        f"fist's place along it is the group's")
                         ent["z"] = NC.layer(v.get("over_len"), v.get("behind"))
+                        zo = ((rec.get("types_z") or {}).get(t) or {}).get(n)   # hand-set: the group's layer on a key
+                        if zo in ("front", "back") and zo != ent["z"]:
+                            log.append(f"{cls}/{n}: {t}: read as held {ent['z']}; the recipe's `types_z` says {zo}")
+                            ent["z"] = zo
                         log.append(f"{cls}/{n}: {t}: {v.get('over_len')} px of rod over the figure, {v.get('behind')} px "
                                    f"hidden behind it: held {ent['z']}")
                 g.setdefault("types", {})[t] = ent
