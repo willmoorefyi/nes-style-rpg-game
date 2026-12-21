@@ -615,69 +615,69 @@
   },
   "chant_b": {
    "at": [
-    23.19,
-    50.37
+    23.32,
+    53.15
    ],
-   "angle": 334.23,
+   "angle": 333.15,
    "hand": "n",
    "z": "back",
-   "residual": 0.517,
+   "residual": 0.372,
    "rod": true,
-   "rod_length": 24.5,
+   "rod_length": 24.6,
    "types": {
     "pole": {
-     "angle": 334.23,
-     "rel": 0.0,
-     "rod_length": null,
+     "angle": 332.98,
+     "rod_length": 51.0,
      "frac": null,
-     "as": "sword"
-    }
-   },
-   "fit": {
-    "ok": true,
-    "forearm": 91.11,
-    "prox": [
-     22.62,
-     43.75
-    ],
-    "offset": 0.0,
-    "align": "rod",
-    "n": 19,
-    "slide": 2.0
-   },
-   "fist": []
-  },
-  "offhand": {
-   "at": [
-    65.03,
-    45.89
-   ],
-   "angle": 132.0,
-   "hand": "n",
-   "z": "back",
-   "residual": 0.522,
-   "rod": true,
-   "rod_length": 35.7,
-   "types": {
-    "pole": {
-     "angle": 132.3,
-     "rod_length": 56.6,
-     "frac": 0.142,
-     "rel": 0.3,
+     "rel": -0.17,
      "z": "back"
     }
    },
    "fit": {
     "ok": true,
-    "forearm": 55.34,
+    "forearm": 125.21,
     "prox": [
-     60.37,
-     41.97
+     26.83,
+     48.0
     ],
     "offset": 0.0,
     "align": "rod",
-    "n": 85,
-    "slide": 1.0
+    "n": 86,
+    "slide": 0.5
+   },
+   "fist": []
+  },
+  "offhand": {
+   "at": [
+    65.38,
+    45.16
+   ],
+   "angle": 52.74,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.4,
+   "rod": true,
+   "rod_length": 23.9,
+   "types": {
+    "pole": {
+     "angle": 50.06,
+     "rod_length": 100.3,
+     "frac": 0.394,
+     "rel": -2.68,
+     "z": "back"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 21.71,
+    "prox": [
+     59.56,
+     44.85
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 111,
+    "slide": -0.5
    },
    "fist": []
   },
@@ -749,40 +749,6 @@
    },
    "fist": []
   },
-  "walk_c": {
-   "at": [
-    16.24,
-    48.2
-   ],
-   "angle": 332.04,
-   "hand": "n",
-   "z": "back",
-   "residual": 0.469,
-   "rod": true,
-   "rod_length": 24.8,
-   "types": {
-    "pole": {
-     "angle": 330.37,
-     "rod_length": 96.0,
-     "frac": 0.491,
-     "rel": -1.67,
-     "z": "back"
-    }
-   },
-   "fit": {
-    "ok": true,
-    "forearm": 128.16,
-    "prox": [
-     20.29,
-     43.14
-    ],
-    "offset": 0.0,
-    "align": "rod",
-    "n": 57,
-    "slide": 1.0
-   },
-   "fist": []
-  },
   "walk_d": {
    "at": [
     17.21,
@@ -814,6 +780,40 @@
     "align": "rod",
     "n": 58,
     "slide": 2.0
+   },
+   "fist": []
+  },
+  "walk_c": {
+   "at": [
+    16.45,
+    46.25
+   ],
+   "angle": 333.28,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.408,
+   "rod": true,
+   "rod_length": 25.6,
+   "types": {
+    "pole": {
+     "angle": 333.28,
+     "rel": 0.0,
+     "rod_length": null,
+     "frac": null,
+     "as": "sword"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 139.99,
+    "prox": [
+     19.43,
+     41.29
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 51,
+    "slide": -1.5
    },
    "fist": []
   }
@@ -961,13 +961,13 @@
    "specks": 3
   },
   "d+fix01": {
-   "k": 4.7267,
-   "why": "the sheet's own size: its keys are x1.096 sheet A's against the model",
+   "k": 4.9357,
+   "why": "the sheet's own size: its keys are x1.145 sheet A's against the model",
    "pieces": {
     "CHANT_B": 1,
     "OFFHAND": 1
    },
-   "specks": 0
+   "specks": 2
   },
   "w": {
    "k": 5.28,
@@ -979,6 +979,14 @@
     "WALK_D": 1
    },
    "specks": 0
+  },
+  "w+fix01": {
+   "k": 4.3116,
+   "why": "a1's render px per guide px (its keys x1.004 the model's heights)",
+   "pieces": {
+    "WALK_C": 1
+   },
+   "specks": 1
   }
  },
  "old_ready_height": 71,
@@ -997,12 +1005,12 @@
   "mv_stab_k3": 64,
   "item": 68,
   "evade": 68,
-  "chant_b": 67,
-  "offhand": 66,
+  "chant_b": 70,
+  "offhand": 63,
   "walk_a": 65,
   "walk_b": 69,
-  "walk_c": 67,
-  "walk_d": 70
+  "walk_d": 70,
+  "walk_c": 69
  },
  "bare": {
   "ready": {
@@ -1229,31 +1237,30 @@
     0
    ],
    "height": [
-    67,
-    67
+    70,
+    70
    ],
    "drift": 0.0,
-   "gap": 2.05,
+   "gap": 0.77,
    "at": [
-    5.99,
-    40.5
-   ],
-   "flag": true
+    4.77,
+    46.92
+   ]
   },
   "offhand": {
    "shift": [
     0,
-    1
+    0
    ],
    "height": [
-    66,
-    66
+    63,
+    63
    ],
    "drift": 0.0,
-   "gap": 0.52,
+   "gap": 0.25,
    "at": [
-    64.36,
-    36.63
+    65.08,
+    31.76
    ]
   },
   "walk_a": {
@@ -1288,22 +1295,6 @@
     39.19
    ]
   },
-  "walk_c": {
-   "shift": [
-    0,
-    0
-   ],
-   "height": [
-    67,
-    67
-   ],
-   "drift": 0.0,
-   "gap": 0.74,
-   "at": [
-    10.12,
-    38.73
-   ]
-  },
   "walk_d": {
    "shift": [
     0,
@@ -1318,6 +1309,22 @@
    "at": [
     5.97,
     38.67
+   ]
+  },
+  "walk_c": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    69,
+    69
+   ],
+   "drift": 0.0,
+   "gap": 1.11,
+   "at": [
+    9.11,
+    39.92
    ]
   }
  },

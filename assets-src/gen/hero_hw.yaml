@@ -2581,8 +2581,8 @@ legionnaire:
     copies: [pole]
     file: user_art/legionnaire/hw/hw-legionnaire-d.png
     fixes:
-    - bare: {file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand-bare.png, sha256: 28a7304a58d103d7a35345f23dd91ebb912bf97c5868e807413d45ebe4881235}
-      file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand.png
+    - bare: {file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand-v2-bare.png, sha256: 8b0aa4b000aac6cef4f73ab38f13617dab676e02364c3e7613dddf91fa16f308}
+      file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand-v2.png
       key_copies:
         CHANT_B: [pole]
         OFFHAND: [pole]
@@ -2597,8 +2597,8 @@ legionnaire:
         model_heights: {CHANT_B: 70, OFFHAND: 62}
         scale: 4.0
       rods:
-        pole: {file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand-rod_pole.png, sha256: 5e1071f64096faab1f91416291a33d7c1e45dbb7e8e50820fecf5a6f86e095c1}
-      sha256: e052432fd46174db2005758401a9b7224edf312cb0ff6963be3e1d06db52cb6d
+        pole: {file: user_art/legionnaire/hw/hw-legionnaire-d-fix_chant_b-offhand-v2-rod_pole.png, marker_tol: 125.0, sha256: f213889d6a32a4b821d6b7de23c025dec60867a487fb5590f549edf2a0ab13e6}
+      sha256: 121e093577f1c8f7d9acae376f6e76aa3cf6db765f7f2fc4aa242ff004bcb1b6
     job: d
     layout:
       boxes:
@@ -2623,6 +2623,24 @@ legionnaire:
       sha256: 927d1b0fbb33cb2da480a5c5da244fcaab96a3c077b0a7b2a0cc1891e3053391
     copies: [pole]
     file: user_art/legionnaire/hw/hw-legionnaire-w.png
+    fixes:
+    - bare: {file: user_art/legionnaire/hw/hw-legionnaire-w-fix_walk_c-bare.png, sha256: 663dc71deaade411785a11f506b56ec4a8ca5d8508535d091dac535744722ddf}
+      file: user_art/legionnaire/hw/hw-legionnaire-w-fix_walk_c.png
+      key_copies:
+        WALK_C: [pole]
+      keys: [WALK_C]
+      layout:
+        boxes:
+          WALK_C: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {WALK_C: front}
+        keys: [WALK_C]
+        model_heights: {WALK_C: 67}
+        scale: 4.0
+      marker_tol: 140.0
+      rods:
+        pole: {file: user_art/legionnaire/hw/hw-legionnaire-w-fix_walk_c-rod_pole.png, marker_tol: 140.0, sha256: 5a52e64b03bc612ced785f40cb843bf72d93463645ade5150762cd48a4f7c6e2}
+      sha256: 3524ac2d05bb0d789c99c3fadb88d30fa2d7ddc72a6143d1b4736a03b755c22b
     job: w
     layout:
       boxes:
@@ -2644,7 +2662,7 @@ legionnaire:
   scheme: rod
   sheets: [A, C, D, W]
   types:
-    pole: {chant_b: sword}
+    pole: {walk_c: sword}
 master:
   clean:
     kneel: {erase: [[-2, -14, 2, -9]]}
