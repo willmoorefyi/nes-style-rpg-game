@@ -68,7 +68,7 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "hunter": "56b1fe2e5ccad6ce1b59a43e43e2b15b4b34224b66f779836db506f77b5b4f25",
                             "ranger": "0c8cfe0bce0be912257be2425c9887f49c8aa362c624222d775b7babf39ed8a1",
                             "barbarian": "05620c2bd58366529ea4ad149bb40751ca15f36e2d6338ef3e74ea7cc0ab623d",
-                            "berserker": "1f55a8f970d9368c68ccabd4f55a18d8e5eea932927d9a927613a89bbdb02517",
+                            "berserker": "665d12cc440236b9af99fbf57080ffa2eca0e93e4f6ce699acb74f3737135904",
                             "beastmaster": "6a286d67561d0c41638334ef77f9812725f87d08d8557655ef6400b3ce6196ba",
                             "summoner": "c90290f77aabc9493ccc69dbbc03e72c51e2b70640723f1edd4e9e5df6bce1dc",
                             "gravity_adept": "75078c2efe53f7bc9022b0f59746a4bb170c6f2acd86e8b28dca94152143cd7b",

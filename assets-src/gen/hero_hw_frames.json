@@ -2496,7 +2496,7 @@
    "id": "ra3-beastmaster"
   },
   "berserker": {
-   "doc": "pass RA3: the berserker's first import (sheets A, W, C, D; two rods a figure: the off-hand grip; sheet C the six-key leap_cross; sheet A read with marker_tol 125 for DOWN's dull rod)",
+   "doc": "pass RA-F, second fix round: the berserker's DEFEND from the fix render A-fix_defend",
    "entry": "f4a244478c9d547a387ecbcfd6d86ea9509988e7",
    "frames": {
     "atk_follow": "a1de3845.711da1fc.7b45be1a",
@@ -2509,7 +2509,7 @@
     "cast_release": "95ff1ad3.711da1fc.75f5b416",
     "cast_rise": "95ff1ad3.711da1fc.75f5b416",
     "chant_b": "ea157970.711da1fc.513567cd",
-    "defend": "49fd686a.1f287d47.b765162a",
+    "defend": "1b1f215a.70513254.d1c8f8db",
     "down": "a1f8edef.711da1fc.3948fba0",
     "evade": "abee98b1.711da1fc.b010cc4c",
     "hurt": "156e2713.711da1fc.-",
@@ -2541,8 +2541,8 @@
     "walk_c": "134424e4.711da1fc.a84941b5",
     "walk_d": "6dc122f9.711da1fc.4b02b046"
    },
-   "hold": "b2157c6d9e3bb7c0967479724896f54712a8272f",
-   "id": "ra3-berserker"
+   "hold": "4241ee60fcc23a8a43009b867d23efedf0530900",
+   "id": "ra-f2-berserker-fix"
   },
   "black_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",

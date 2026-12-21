@@ -377,6 +377,9 @@ berserker:
   base: sword
   form: newclass
   groups: [sword]
+  grips:   # hand-set (second fix round): the fix render's rods run on past the fists, their butts down over the belt,
+    # and the reader took the butt end for the grip; the point is the drawn fist's (the reader's own second find)
+    defend: {at: [23.07, 47.79], angle: 76.29, lock: true}
   hand_colours:
   - [239, 181, 140]
   - [214, 148, 107]
@@ -406,6 +409,23 @@ berserker:
       sha256: 44af8b4487c22f1bf1d8f110ff255f6235729b7dfed2f48a07bf2e1e8204d1fe
     copies: []
     file: user_art/berserker/hw/hw-berserker-a1.png
+    fixes:
+    - bare: {file: user_art/berserker/hw/hw-berserker-a1-fix_defend-bare.png, sha256: f23e33aded3c4aa103dafb15344323396723ba5933950fe28bb74e942b4bde68}
+      file: user_art/berserker/hw/hw-berserker-a1-fix_defend.png
+      keys: [DEFEND]
+      layout:
+        boxes:
+          DEFEND: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {DEFEND: front}
+        keys: [DEFEND]
+        model_heights: {DEFEND: 62}
+        scale: 4.0
+      second_rod:
+        keys: [DEFEND]
+        shaft: '#FFFF00'
+        tip: '#0000FF'
+      sha256: 1c5ae54bf82476d191bad9882b9b70cdbbb954e6542ce08fce1cb61cb2f73983
     job: a1
     key_copies:
       CAST: []
