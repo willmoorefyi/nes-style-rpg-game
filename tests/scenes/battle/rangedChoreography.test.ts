@@ -43,6 +43,8 @@ describe('pass RG: the ranged attack (a thrown chakram)', () => {
     const from = advanceAt('ranged', RANGED_FRAMES, REACH);
     const mid = returnAt(from, RETURN_FRAMES / 2, 'ranged');
     expect(mid.thrown!.dx).toBeCloseTo(from.thrown!.dx / 2);
+    expect(mid.thrown!.back).toBe(true);                    // a shot is not drawn on the way back
+    expect(from.thrown!.back).toBeUndefined();
     const end = returnAt(from, RETURN_FRAMES, 'ranged');
     expect(end).toEqual({ dx: 0, dy: 0, pose: 'ready' });
   });
@@ -55,7 +57,7 @@ describe('pass RG: the ranged attack (a thrown chakram)', () => {
   it('weapon-motion.yaml: throw does not advance and its projectile is the weapon; a projectile on an advancing profile is refused', () => {
     const motion = validateWeaponMotion(loadYamlFile('assets/data/weapon-motion.yaml'));
     expect(motion.profiles.throw).toMatchObject({ advance: false, projectile: 'weapon' });
-    expect(motion.profiles.bow.projectile).toBeUndefined();
+    for (const p of ['bow', 'gun', 'shoot'] as const) expect(motion.profiles[p]).toMatchObject({ advance: false, projectile: 'shot' });
     const bad = structuredClone(motion) as unknown as { profiles: Record<string, Record<string, unknown>> };
     bad.profiles.slash.projectile = 'weapon';
     expect(() => validateWeaponMotion(bad)).toThrow(/projectile/);
@@ -63,15 +65,17 @@ describe('pass RG: the ranged attack (a thrown chakram)', () => {
 });
 
 describe('pass RG: the Remix gear drafts (previews only)', () => {
-  it('loads the pilot weapons as items, completes the draft fields and leaves out families the engine does not know', () => {
+  it('loads every draft as an item and completes the draft fields; a record of an unknown family is left out and named', () => {
     RemixGear.reset();
     const out = RemixGear.install(loadYamlFile('assets/data/remix/items.yaml') as unknown[]);
     expect(RemixGear.get('javelin')).toMatchObject({ type: 'weapon', family: 'spear', price: 0, usableBy: [] });
     expect(RemixGear.get('rising_sun')?.family).toBe('chakram');
     expect(RemixGear.get('bronze_sword')?.stats.attack).toBe(7);
-    expect(RemixGear.get('pike')).toBeUndefined();            // polearm: not an engine family yet
-    expect(out.length).toBeGreaterThan(0);
-    expect(out.every((s) => /family/.test(s))).toBe(true);
+    expect(RemixGear.get('pike')?.family).toBe('polearm');
+    expect(RemixGear.get('motley')).toMatchObject({ type: 'armor', slot: 'armor' });
+    expect(out).toEqual([]);                                   // every Remix family is an engine family now
+    expect(RemixGear.install([{ id: 'x', name: 'X', type: 'weapon', family: 'harpoon' }])).toEqual([expect.stringMatching(/^x \(.*family/)]);
+    expect(RemixGear.get('x')).toBeUndefined();
     RemixGear.reset();
   });
 

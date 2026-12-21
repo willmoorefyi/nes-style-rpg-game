@@ -77,3 +77,51 @@ weapons:
   mythril_chakram: {shape: mythril_chakram}
   moonring: {shape: moonring}
   rising_sun: {shape: rising_sun}
+  # the other Remix families (docs/REMIX_GEAR_PLAN.md 12), sheets w11..w21; a shape's cut scale is its row in weapon_shapes.yaml
+  pike: {shape: pike}
+  halberd: {shape: halberd}
+  naginata: {shape: naginata}
+  dragon_lance: {shape: dragon_lance}
+  holy_lance: {shape: holy_lance}
+  short_bow: {shape: short_bow}
+  long_bow: {shape: long_bow}
+  mythril_bow: {shape: mythril_bow}
+  killer_bow: {shape: killer_bow}
+  artemis_bow: {shape: artemis_bow}
+  light_crossbow: {shape: light_crossbow}
+  arbalest: {shape: arbalest}
+  mythril_crossbow: {shape: mythril_crossbow}
+  witchbane: {shape: witchbane}
+  gastraphetes: {shape: gastraphetes}
+  matchlock: {shape: matchlock}
+  arquebus: {shape: arquebus}
+  mythril_musket: {shape: mythril_musket}
+  blunderbuss: {shape: blunderbuss}
+  long_rifle: {shape: long_rifle}
+  leather_whip: {shape: leather_whip}
+  chain_whip: {shape: chain_whip}
+  thorn_whip: {shape: thorn_whip}
+  fire_lash: {shape: fire_lash}
+  dragon_whisker: {shape: dragon_whisker}
+  cudgel: {shape: cudgel}
+  iron_mace: {shape: iron_mace}
+  mythril_mace: {shape: mythril_mace}
+  blessed_mace: {shape: blessed_mace}
+  seraphs_mace: {shape: seraphs_mace}
+  threshing_flail: {shape: threshing_flail}
+  morning_star: {shape: morning_star}
+  mythril_flail: {shape: mythril_flail}
+  scorpion_tail: {shape: scorpion_tail}
+  skullbreaker: {shape: skullbreaker}
+  kusarigama: {shape: kusarigama}
+  shadow_chain: {shape: shadow_chain}
+  orochi: {shape: orochi}
+  harvest_sickle: {shape: harvest_sickle}
+  reapers_scythe: {shape: reapers_scythe}
+  soul_scythe: {shape: soul_scythe}
+  flintlock: {shape: flintlock}
+  duelling_pistol: {shape: duelling_pistol}
+  gravity_pistol: {shape: gravity_pistol}
+  crystal_orb: {shape: crystal_orb}
+  chrono_orb: {shape: chrono_orb}
+  palantir: {shape: palantir}

@@ -67,6 +67,17 @@ NAMES = {"KNIFE": "knife", "SHORT SWORD": "short_sword", "LONG SWORD": "long_swo
          "GUNGNIR": "gungnir",
          "THROWING RING": "throwing_ring", "STEEL CHAKRAM": "steel_chakram", "MYTHRIL CHAKRAM": "mythril_chakram",   # w10
          "MOONRING": "moonring", "RISING SUN": "rising_sun"}
+
+
+def _remix_names() -> dict[str, str]:
+    """Pass RG: the sheet label of every Remix weapon (its name in capitals, no apostrophe) -> its id."""
+    from gen.items_family import REMIX
+    if not REMIX.exists():
+        return {}
+    return {i["name"].upper().replace("'", ""): i["id"] for i in yaml.safe_load(REMIX.read_text()) if i.get("type") == "weapon"}
+
+
+NAMES.update({k: v for k, v in _remix_names().items() if k not in NAMES})
 # plan 2.5: the nunchaku's five drawn frames are placed at the grip by name (`named` in the atlas), never rotated.
 # D-HW45: they play on the flail keys only. Every other frame draws two separate sticks and a chain (gen/
 # hero_hw_nunchaku.py, src/scenes/battle/weapon/twoStick.ts): the 32 angle slots hold ONE stick turned about the fist
@@ -162,8 +173,9 @@ def _render(s: dict) -> np.ndarray:
     return C.render_rgb(Image.open(HERE / s["file"]))
 
 
-def cut_shape(rgb: np.ndarray, box, k: float, name: str) -> tuple[np.ndarray, tuple[float, float]]:
-    """(native RGBA of the shape, grip point in it) from its box of the sheet render."""
+def cut_shape(rgb: np.ndarray, box, k: float, name: str, dot=None) -> tuple[np.ndarray, tuple[float, float]]:
+    """(native RGBA of the shape, grip point in it) from its box of the sheet render. `dot` (a shape row's `dot`, sheet
+    px; pass RG): the grip point of a drawing whose render carries no cyan dot (the strung bows, sheet w12b)."""
     from gen import hero_grip as G
     from gen import monster_sheet_cut as C
     from gen import pixelize as PX
@@ -171,10 +183,10 @@ def cut_shape(rgb: np.ndarray, box, k: float, name: str) -> tuple[np.ndarray, tu
     sub = rgb[y0:y1, x0:x1].copy()
     fg = C.figure_mask(sub)
     cy, _ = G.marker_masks(sub)
-    if not cy.any():
+    if not cy.any() and dot is None:
         raise SystemExit(f"weapon_cut: {name}: no cyan grip dot")
     ys, xs = np.nonzero(cy)
-    dot = (float(xs.mean()), float(ys.mean()))
+    dot = (float(xs.mean()), float(ys.mean())) if cy.any() else (float(dot[0]) - x0, float(dot[1]) - y0)
     ring = G._ring(cy) & fg & ~cy
     for _ in range(2):
         ring = G._ring(ring | cy) & fg & ~cy
@@ -286,7 +298,7 @@ def shapes() -> dict[str, tuple[np.ndarray, tuple[float, float]]]:
         rs = rgb.shape[1] / lay["canvas"][0]
         x0, y0, x1, y1 = lay["boxes"][row["box"]]
         box = (x0 * rs, y0 * rs, x1 * rs, y1 * rs)
-        out[name] = cut_shape(rgb, box, float(lay["guide_px_per_art_px"]) * rs / shape_scale(name, row), name)
+        out[name] = cut_shape(rgb, box, float(lay["guide_px_per_art_px"]) * rs / shape_scale(name, row), name, (row or {}).get("dot"))
         if row.get("grip_dx"):                   # D-HW46: the drawn grip dot sits too far up the handle: the fist's
             out[name] = (out[name][0], (out[name][1][0] + float(row["grip_dx"]), out[name][1][1]))   # point moves (native px, + = to the butt)
     return out

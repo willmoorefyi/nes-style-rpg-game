@@ -42,7 +42,7 @@ STAFF_GUARD = ("defend", "offhand")
 PROFILE_KEYS = {"slash": ("wind", "strike", "follow"), "heavy": ("raise", "strike", "follow"),
                 "thrust": ("draw", "lunge", "recover"), "flail": ("wind", "whirl", "snap"),
                 "punch": ("chamber", "jab", "recover")}
-KEYS_FROM = {"bludgeon": "slash", "throw": "slash"}   # types/weapons.ts KEYS_FROM
+KEYS_FROM = {"bludgeon": "slash", "throw": "slash", "shoot": "thrust", "lash": "slash"}   # types/weapons.ts KEYS_FROM
 
 
 def _profiles(poses: list[str]) -> set[str]:

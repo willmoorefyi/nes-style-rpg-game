@@ -6,15 +6,18 @@ import type { WeaponHandsData } from './weaponHands.js';
 
 /** FF1's families, then Remix's (P6). */
 export const WEAPON_FAMILIES = ['sword', 'katana', 'great_sword', 'rapier', 'knife', 'axe', 'hammer', 'staff',
-  'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool', 'chakram'] as const;
+  'nunchaku', 'claw', 'spear', 'bow', 'gun', 'instrument', 'tome', 'tool', 'chakram',
+  'polearm', 'crossbow', 'musket', 'pistol', 'whip', 'mace', 'flail', 'kusarigama', 'scythe', 'orb'] as const;
 export type WeaponFamily = typeof WEAPON_FAMILIES[number];
 
-export const MOTION_PROFILES = ['slash', 'heavy', 'thrust', 'bludgeon', 'flail', 'punch', 'bow', 'gun', 'throw'] as const;
+export const MOTION_PROFILES = ['slash', 'heavy', 'thrust', 'bludgeon', 'flail', 'punch', 'bow', 'gun', 'throw',
+  'shoot', 'lash'] as const;
 export type MotionProfile = typeof MOTION_PROFILES[number];
 
 /** The three drawn keys of each profile, in play order; the second is the contact frame. `bludgeon` draws none: it
  *  plays the `slash` keys (`KEYS_FROM`), and so
- *  does `throw` (pass RG, the chakram: the slash is the throwing arm; the hero stays in place). */
+ *  does `throw` (pass RG, the chakram: the slash is the throwing arm; the hero stays in place) and `lash` (the whip);
+ *  `shoot` plays the `thrust` keys (the arm held out: a bow, a gun or an orb on a sheet with no bow or gun keys). */
 export const PROFILE_KEYS = {
   slash: ['wind', 'strike', 'follow'],
   heavy: ['raise', 'strike', 'follow'],
@@ -25,7 +28,7 @@ export const PROFILE_KEYS = {
   gun: ['aim', 'fire', 'recover'],
 } as const;
 export type DrawnProfile = keyof typeof PROFILE_KEYS;
-export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeon: 'slash', throw: 'slash' };
+export const KEYS_FROM: Partial<Record<MotionProfile, DrawnProfile>> = { bludgeon: 'slash', throw: 'slash', shoot: 'thrust', lash: 'slash' };
 
 /** A profile's atlas frame name, e.g. `slash_strike`. */
 export type ProfileFrame = { [P in DrawnProfile]: `${P}_${typeof PROFILE_KEYS[P][number]}` }[DrawnProfile];
@@ -45,8 +48,8 @@ export interface ProfileMotion {
   /** The hit effect `profileEffects` draws on the contact frame. */
   effect: 'slash' | 'impact' | 'stab' | 'blunt' | 'whip' | 'punch' | 'claw' | 'arrow' | 'shot';
   /** Pass RG, with `advance: false`: what flies to the target. `weapon`: the weapon itself, and it comes back (the
-   *  chakram). None: nothing is drawn in the air yet (the bow's arrow and the gun's shot have no art). */
-  projectile?: 'weapon';
+   *  chakram). `shot`: a small streak that flies out and does not come back (an arrow, a ball, an orb's bolt). */
+  projectile?: 'weapon' | 'shot';
 }
 
 /** `assets/data/weapon-motion.yaml`. */

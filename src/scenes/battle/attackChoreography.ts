@@ -8,7 +8,7 @@ import { RANGED_FRAMES, rangedAdvanceAt, rangedReturnAt } from './rangedChoreogr
  * Pure data, no rendering, so it can be tested and swapped (`?attack=<style>` in dev builds).
  */
 /** `thrown` (pass RG, a ranged attack): where the weapon is, px from the hand. */
-export interface AttackFrame { dx: number; dy: number; pose: BattlePose; thrown?: { dx: number; dy: number } }
+export interface AttackFrame { dx: number; dy: number; pose: BattlePose; thrown?: { dx: number; dy: number; back?: true } }
 
 /** `ranged` (pass RG): from the hero's place (rangedChoreography.ts); never drawn at random, not in ATTACK_STYLES. */
 export type AttackStyle = 'lunge' | 'dash' | 'leap' | 'classic' | 'ranged';

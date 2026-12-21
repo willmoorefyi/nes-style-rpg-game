@@ -560,6 +560,39 @@ The second pilot, a family with no drawn reference at all and a thief-line weapo
 | C2 | `gen/weapons.yaml` rows, the atlas rebuilt and re-pinned as for the spear. | done |
 | C3 | Family and motion: `chakram` joins `WEAPON_FAMILIES`; a new profile `throw` (`advance: false`, the slash timing) draws no keys of its own and plays the slash keys (`KEYS_FROM`, as `bludgeon` does), since the slash is a throwing arm. `families.chakram: throw`. Test: `tests/data/heroProfiles.test.ts`. | done |
 | C4 | Review page `$TF_WIP_DIR/review/hw-chakram/index.html`: idle, walk, run, kneel and throw GIFs. The throw GIF mocks the flight: from the strike key the hand is empty and the ring spins out to the left and back. | done, for the user's eye |
-| C5 | The flight in the game. A profile with `advance: false` plays the new `ranged` attack (`src/scenes/battle/rangedChoreography.ts`): the hero winds up and steps into the release at its place; a profile whose `projectile` is `weapon` (the throw) then flies the weapon itself, spinning, to the target (`weapon/ThrownWeapon.ts`; the hand shows no weapon meanwhile), the hit lands when it arrives, and it flies back to the hand on the return. The bow and the gun take the same style and draw nothing in the air until an arrow or a shot has art. | done |
+| C5 | The flight in the game. A profile with `advance: false` plays the new `ranged` attack (`src/scenes/battle/rangedChoreography.ts`): the hero winds up and steps into the release at its place; a profile whose `projectile` is `weapon` (the throw) then flies the weapon itself, spinning, to the target (`weapon/ThrownWeapon.ts`; the hand shows no weapon meanwhile), the hit lands when it arrives, and it flies back to the hand on the return. The bow and the gun take the same style; their shot is section 12's streak. | done |
 | C6 | Seeing it: `RemixGear` (`src/data/RemixGear.ts`) loads the draft records for previews only, so `?mute=1&scenario=ai_party_base&weapon=rising_sun` (or `javelin`) shows a Remix weapon on every weapon-ready hero. The drafts are not in `ItemRegistry`: no shop, chest or save can hold one. Records of a family the engine does not know yet are left out. Captures: `$TF_WIP_DIR/review/hw-chakram/game_throw.gif`, `review/hw-spear/game_thrust.gif`. | done |
 
+## 12. The remaining families (2026-12-20)
+
+The other eleven Remix families, 47 weapons, each on a motion the weapon-ready sheets already carry (no new hero keys). All shapes are Gemini renders, recorded as sheets `w11` to `w21`; the atlas holds 100 weapons.
+
+| Family | Sheet | Motion (`weapon-motion.yaml`) | Stands |
+|--------|-------|-------------------------------|--------|
+| polearm (5) | `w11` | `heavy`, else `thrust` | like the staff and the spear, butt on the ground |
+| bow (5) | `w12c` | `bow`, else `shoot` | |
+| crossbow (5) | `w13` | `gun`, else `shoot` | |
+| musket (5) | `w14` | `gun`, else `shoot` | |
+| whip (5) | `w15` | `lash` (new: advances, plays the slash keys, effect `whip`) | |
+| mace (5) | `w16` | `bludgeon` | |
+| flail (5) | `w17` | `heavy`, else `bludgeon` | |
+| kusarigama (3) | `w18` | `slash` | |
+| scythe (3) | `w19` | `heavy`, else `bludgeon` | like the staff |
+| pistol (3) | `w20` | `gun`, else `shoot` | |
+| orb (3) | `w21` | `shoot` | |
+
+Calls made (mine, for the user's eye):
+
+- **`shoot`** (new profile, `advance: false`, plays the thrust keys: the arm goes out level) is the fallback of every family that fires something, for a class whose sheet has no `bow` or `gun` keys. `bow`, `gun` and `shoot` carry `projectile: shot`: a short white streak flies from the weapon to the target, one way, and the hit lands when it arrives (`weapon/ThrownWeapon.ts`, `SHOT_SIZE`). It is a placeholder until arrows, balls and bolts have art.
+- **`lash`** is the slash with the whip effect; a whip that reaches from the line (no advance) is a later choice.
+- **Sizes.** A sheet is drawn at one size per row; a shape row's `scale` brings the cut to its target length in hero px (mace 28, flail 31, whip and kusarigama 30, crossbow 36, pistol 18 to 22, the muskets and the Harvest Sickle by eye). The orbs and the bows are cut as drawn.
+- **Bows.** The first two renders (`w12`, `w12b`) lost their strings in the cut (a 1 px string, and no grip dot on the redo); neither was committed. `w12c` draws a 2 px string and the dots, and is the recorded sheet.
+- **The cutter** takes its sheet labels from the Remix records' names, so a new Remix weapon needs no `NAMES` row (`weapon_cut.py`).
+
+Checked: `weapon_cut.py check` (the atlas rebuilds byte for byte), the pins of `hero_hw_frames.json` (`weapons.files`, with its reason), `tests/data/heroProfiles.test.ts` (every Remix family resolves to a profile on every weapon-ready class), and in the game with `&weapon=<id>`: one weapon of each family, captures in `$TF_WIP_DIR/review/hw-remix-families/`.
+
+Not done here:
+
+- 23 new Remix weapons of families that already had shapes (Bronze Sword, four great swords, three katana, four rapiers, three knives, two hammers, two staves, three claws, Ogrekiller) have no battle shape yet: about three more sheets on the existing reference shapes.
+- The new Remix classes show no weapon until they have weapon-ready sheets (the hero sprite pass).
+- Projectile art (arrow, ball, bolt) and a hit effect per projectile.

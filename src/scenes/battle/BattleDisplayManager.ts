@@ -144,7 +144,7 @@ export class BattleDisplayManager {
   }
 
   /** Pass RG: the member's thrown weapon, `off` px from the hand (null: in the hand). */
-  throwWeapon(sprite: Container | null, off: { dx: number; dy: number } | null): void {
+  throwWeapon(sprite: Container | null, off: { dx: number; dy: number; back?: true } | null): void {
     const i = sprite ? this.partySprites.indexOf(sprite) : -1;
     if (i >= 0) this.party.throwWeapon(i, off);
   }

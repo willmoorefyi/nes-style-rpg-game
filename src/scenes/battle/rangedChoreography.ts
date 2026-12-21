@@ -33,6 +33,6 @@ export function rangedReturnAt(from: AttackFrame, t: number, frames: number): At
   const p = clamp01(t / frames);
   if (p >= 1) return { dx: 0, dy: 0, pose: 'ready' };
   const f: AttackFrame = { dx: from.dx * (1 - p), dy: from.dy * (1 - p), pose: p < 0.6 ? 'atk_follow' : 'ready' };
-  if (from.thrown) f.thrown = { dx: from.thrown.dx * (1 - p), dy: from.thrown.dy * (1 - p) + arc(p, 10) };
+  if (from.thrown) f.thrown = { dx: from.thrown.dx * (1 - p), dy: from.thrown.dy * (1 - p) + arc(p, 10), back: true };
   return f;
 }

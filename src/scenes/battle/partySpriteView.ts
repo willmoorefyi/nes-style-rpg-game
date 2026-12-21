@@ -89,16 +89,18 @@ export class PartySpriteView {
   /** Pass RG: member i attacks from its place (`advance: false`: a thrown chakram, a bow, a gun). */
   ranged(i: number): boolean { return this.motionOf(i)?.advance === false; }
 
-  /** Pass RG: member i's weapon in the air, `off` px from the hand (null: back in the hand). Only a profile whose
-   *  `projectile` is the weapon itself shows anything. */
-  throwWeapon(i: number, off: { dx: number; dy: number } | null): void {
+  /** Pass RG: member i's projectile, `off` px from the hand (null: none). `weapon`: the weapon itself, out and back,
+   *  the hand empty meanwhile. `shot`: a streak on the way out only. Any other profile shows nothing. */
+  throwWeapon(i: number, off: { dx: number; dy: number; back?: true } | null): void {
     const view = this.weapons[i];
     const sprite = this.sprites[i];
     const item = this.weaponOf(i);
-    const wf = view && item && off && this.motionOf(i)?.projectile === 'weapon' ? this.art.frames(item) : null;
+    const kind = off ? this.motionOf(i)?.projectile : undefined;
+    const wf = view && item && kind === 'weapon' ? this.art.frames(item) : null;
+    const on = !!off && (kind === 'shot' ? !off.back : !!wf);
     const box = this.thrown.flying ? { x: 0, y: 0, width: 0, height: 0 } : view?.box;   // read once, at the release
-    if (view) view.away = !!(wf && box);
-    if (wf && box && off && sprite instanceof Sprite) this.thrown.show(sprite, box, wf, off); else this.thrown.hide();
+    if (view) view.away = on && !!wf && !!box;
+    if (on && off && box && sprite instanceof Sprite) this.thrown.show(sprite, box, wf, off); else this.thrown.hide();
   }
 
   /** The frame name member i shows for `pose` (an @hw sheet: through its weapon profile). */
