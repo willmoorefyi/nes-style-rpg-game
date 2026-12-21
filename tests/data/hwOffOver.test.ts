@@ -13,7 +13,7 @@ import { validateWeaponMotion } from '../../src/core/schemaValidationWeaponMotio
 import { readRgbaPng, type RgbaImage } from '../helpers/pngAlpha.js';
 
 /** The fields of a built `@hw` sheet this test reads (the importer's contract with the engine's reader). */
-interface OffGrip { x: number; y: number; z: 'front' | 'back'; over?: boolean }
+interface OffGrip { x: number; y: number; a: number; z: 'front' | 'back'; over?: boolean }
 interface Sheet {
   page: number; row: number; fistRow: number; cols: number; poses: string[]; offOverRow?: number;
   grips?: Record<string, { off?: OffGrip }>; bladeHold?: { overRow?: number };
@@ -21,6 +21,9 @@ interface Sheet {
 const meta = JSON.parse(readFileSync('assets/sprites/battle-characters-ai.json', 'utf8')) as PagedBattleMeta;
 const recipes = parse(readFileSync('assets-src/gen/hero_hw.yaml', 'utf8')) as Record<string, { renders?: { second_rod?: object }[] }>;
 const motion = validateWeaponMotion(parse(readFileSync('assets/data/weapon-motion.yaml', 'utf8')));
+const weapons = JSON.parse(readFileSync('assets/sprites/weapons-ai.json', 'utf8')) as {
+  page: { file: string }; weapons: Record<string, { frames?: [number, number, number, number, number, number][] }>;
+};
 const CELL = 80;
 
 const hw = Object.fromEntries(Object.entries(meta.sheets).filter(([id]) => id.endsWith('@hw'))
@@ -89,6 +92,42 @@ describe('pass RA: the off hand\'s fist patch of a dual class', () => {
       expect(n, `${f} patch px`).toBeGreaterThanOrEqual(20);
       expect(n, `${f} patch px`).toBeLessThanOrEqual(160);
       expect(near, `${f}: px at the off grip`).toBeGreaterThan(0);
+    });
+  });
+
+  // The user's report, 2026-12-21 ("the front axe is floating on top of his hand"): the patch must hide the handle
+  // of whatever weapon the off hand holds, where the fist closes on it. A weapon's frame for the grip's angle step
+  // is drawn with its own grip px on the off grip's point (heldPlacement.ts, place `off`, before the ground rule).
+  it.each(dual)('%s: the patch box holds the off grip, and the patch covers every weapon\'s handle within 2 px of it', (cls) => {
+    const s = hw[cls];
+    const wpage = readRgbaPng(`assets/sprites/${weapons.page.file}`);
+    s.poses.forEach((f, i) => {
+      const off = offOf(s, f);
+      if (!off?.over) return;
+      const patch = new Set<number>();
+      let x0 = CELL, y0 = CELL, x1 = -1, y1 = -1;
+      for (let y = 0; y < CELL; y++) {
+        for (let x = 0; x < CELL; x++) {
+          if (px(s, s.offOverRow!, i, x, y)[3] === 0) continue;
+          patch.add(y * CELL + x);
+          x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+        }
+      }
+      expect(off.x >= x0 && off.x <= x1 + 1 && off.y >= y0 && off.y <= y1 + 1, `${f}: the grip (${off.x}, ${off.y}) in the patch box ${x0},${y0}..${x1},${y1}`).toBe(true);
+      for (const [id, w] of Object.entries(weapons.weapons)) {
+        if (!w.frames) continue;
+        const [fx, fy, fw, fh, gx, gy] = w.frames[off.a];
+        let bare = 0;
+        for (let y = 0; y < fh; y++) {
+          for (let x = 0; x < fw; x++) {
+            if (wpage.data[((fy + y) * wpage.width + fx + x) * 4 + 3] === 0) continue;
+            const cx = Math.round(off.x - gx) + x, cy = Math.round(off.y - gy) + y;     // the weapon px in the cell
+            if (Math.hypot(cx + 0.5 - off.x, cy + 0.5 - off.y) > 2) continue;
+            if (!patch.has(cy * CELL + cx)) bare++;
+          }
+        }
+        expect(bare, `${f}, ${id}: handle px at the grip the fist does not cover`).toBeLessThanOrEqual(1);
+      }
     });
   });
 

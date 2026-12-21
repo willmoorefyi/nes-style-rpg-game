@@ -11,7 +11,8 @@ weapon, the old hold over the idle hold, and the ground line (the soles' bottom 
 `--name SUFFIX` writes DIR/<class>_<SUFFIX>.png (one page a weapon). `--moves` (pass RA, docs/REMIX_ATTACK_PLAN.md 6)
 also writes each attack move of the sheet as the game plays it with the weapon: DIR/<class>_attack_mv_<id>[_SUFFIX].gif,
 _slow.gif and _frames.png. `--offhand ID` (pass RA3, a dual class): weapon ID is drawn in the off hand too, at each
-frame's `off` grip (hero atlas, written by gen/hero_hw_dual.py), on that grip's layer, with no fist patch.
+frame's `off` grip (hero atlas, written by gen/hero_hw_dual.py), on that grip's layer, under its fist patch (the
+off-over band, hero_hw_review.Atlas._off_over) on a `front` grip.
 """
 from __future__ import annotations
 

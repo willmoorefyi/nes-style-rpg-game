@@ -50,7 +50,7 @@ class Atlas:
 
     def _off(self, cls: str, name: str):
         """Pass RA3 (heldPlacement.ts, place `off`): (the off-hand weapon's image, its top-left on the canvas, its
-        layer) at frame `name`'s `off` grip, point and angle alone (no hold, no fist patch); None without an off-hand
+        layer) at frame `name`'s `off` grip, point and angle alone (no hold; its fist patch is `_off_over`); None without an off-hand
         weapon or an `off` grip. With a ground rule (HoldAtlas) it is rested on the ground as the game rests it
         (heldPlacement.ts `placeApart`, hero_hw_ground.off_place)."""
         rec = self.entry(cls)["grips"].get(name) or {}
@@ -62,6 +62,17 @@ class Atlas:
                                                         HD.foot_row(self.a, self.entry(cls)), self.rule)
         return (self.wpage.crop((x, y, x + ww, y + hh)), (round(PAD + at[0]), round(PAD + at[1])),
                 self.off_z(cls, name, g))
+
+    def _off_over(self, cls: str, name: str):
+        """Pass RA-F: frame `name`'s cell of the sheet's off-over band (the off fist's own px), drawn over a `front`
+        off-hand weapon as the game draws it (heldPlacement.ts `placedGrip`, place `off`); None when the frame's off
+        grip has no patch (`grips.<frame>.off.over`). Without it a review page shows the off weapon lying on the hand."""
+        e = self.entry(cls)
+        if not ((e["grips"].get(name) or {}).get("off") or {}).get("over") or "offOverRow" not in e:
+            return None
+        i = e["poses"].index(name)
+        c, r = i % e["cols"], e["offOverRow"] + i // e["cols"]
+        return self._page(e["page"]).crop((c * CELL, r * CELL, (c + 1) * CELL, (r + 1) * CELL))
 
     def entry(self, cls: str) -> dict:
         return self.a["sheets"][f"{cls}@hw"]
@@ -105,6 +116,9 @@ class Atlas:
         im.alpha_composite(body, (PAD, PAD))
         if off and off[2] == "front":
             im.alpha_composite(off[0], off[1])
+            patch = self._off_over(cls, name)   # RA-F: the off fist's px over the off weapon (heldPlacement.ts `over`)
+            if patch:
+                im.alpha_composite(patch, (PAD, PAD))
         if w and g["z"] == "front":
             im.alpha_composite(*w)
             im.alpha_composite(fist, (PAD, PAD))
