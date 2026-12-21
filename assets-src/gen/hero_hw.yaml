@@ -1729,7 +1729,7 @@ gravity_adept:
   - bare:
       file: user_art/gravity_adept/hw/hw-gravity_adept-d-bare.png
       keys: [OFFHAND, CHANT_B, ITEM, EVADE]
-      sha256: 720343f46c4eb06ba94b59a249cbb9fdfe98c9d7b5331650f1e1952103361e1f
+      sha256: e99f8e49cf0f63aad708c8c5ac14d2f5ed831f585f47c2eb53a5ea72313335b1
     copies: []
     file: user_art/gravity_adept/hw/hw-gravity_adept-d.png
     job: d
@@ -1750,7 +1750,7 @@ gravity_adept:
       model_heights: {CHANT_B: 69, EVADE: 65, ITEM: 70, OFFHAND: 70}
       scale: 4.0
     marker: rod
-    sha256: 6a680b7f26dc8393466c001f45d30c0acded5600f8506efa71dc0d4903c607fc
+    sha256: d513c3e42bcad8992946dda150b7d886a4ffa2b176bb830247999bf22cec6fbc
     sheet: D
     tool: ChatGPT (user Drive pipeline)
   - bare:

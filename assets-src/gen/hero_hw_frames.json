@@ -2712,7 +2712,7 @@
    "id": "ra-f-centurion-shield"
   },
   "gravity_adept": {
-   "doc": "pass RA (RA3): the gravity_adept's @hw sheet imported in the new-class form (a floating rod: hero_grip_float.py)",
+   "doc": "pass RA-F, second fix round: the gravity adept's sheet D from render D2",
    "entry": "aacd10557b6c949e2ffa2ef67e968547c9da4089",
    "frames": {
     "atk_follow": "046834c7.711da1fc.d714b50b",
@@ -2724,13 +2724,13 @@
     "cast_gather": "8ca45228.711da1fc.1bd7429c",
     "cast_release": "683fb912.711da1fc.5d585a0c",
     "cast_rise": "683fb912.711da1fc.5d585a0c",
-    "chant_b": "755444e7.711da1fc.3ccf39c9",
+    "chant_b": "09ccde62.711da1fc.443422be",
     "defend": "0d061ee2.711da1fc.a10dc40a",
     "down": "b51e000b.711da1fc.ed55eafb",
-    "evade": "4fe2a9a8.711da1fc.9a583828",
+    "evade": "01b67b71.711da1fc.120964b1",
     "hurt": "d51471cb.711da1fc.-",
     "idle_b": "e5fab299.711da1fc.981d1226",
-    "item": "8e38ba2e.711da1fc.317c08c2",
+    "item": "e95a23f6.711da1fc.502ec879",
     "kneel": "05785760.711da1fc.cb2662ac",
     "kneel_b": "8b125cd4.711da1fc.cb2662ac",
     "kneel_in1": "37ab0516.711da1fc.ebd7a54a",
@@ -2741,7 +2741,7 @@
     "mv_hover_strike_k1": "71da8124.711da1fc.9f37557a",
     "mv_hover_strike_k2": "00d80c99.711da1fc.f846159e",
     "mv_hover_strike_k3": "046834c7.711da1fc.d714b50b",
-    "offhand": "b3e6f68e.711da1fc.cfdd6aa2",
+    "offhand": "686e95c9.711da1fc.d6dcd546",
     "ready": "634cbe69.711da1fc.fe5df264",
     "ready_gauge": "7e3561e3.711da1fc.a7208f89",
     "victory": "a8f999df.711da1fc.28c57bf8",
@@ -2751,8 +2751,8 @@
     "walk_c": "7297d1d8.711da1fc.6b95aa8c",
     "walk_d": "3949f6df.711da1fc.40bdcb03"
    },
-   "hold": "66f43fe35b80e7c0e5f55326c29ef7f2b9a7f902",
-   "id": "ra3-gravity_adept"
+   "hold": "58db86080a7cc840cb31b434ef91b6668273886e",
+   "id": "ra-f2-gravity_adept-d2"
   },
   "hunter": {
    "doc": "pass RA, first feedback round: the hunter's KNEEL from a one-figure fix render (sheet A fix kneel: the rod low and trailing behind; kneel and its derived kneel_in1, kneel_in2, kneel_b change, every other frame as at RA2)",

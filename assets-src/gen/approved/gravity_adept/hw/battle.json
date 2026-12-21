@@ -293,22 +293,22 @@
   },
   "offhand": {
    "at": [
-    76.84,
-    59.53
+    1.55,
+    43.52
    ],
-   "angle": 89.99,
+   "angle": 89.97,
    "hand": "n",
    "z": "front",
-   "residual": 0.549,
+   "residual": 0.592,
    "rod": true,
-   "rod_length": 29.0,
+   "rod_length": 33.5,
    "float": true,
    "fit": {
     "ok": true,
     "forearm": null,
     "prox": [
-     76.84,
-     59.53
+     1.55,
+     43.52
     ],
     "offset": 0.0,
     "align": "locked",
@@ -317,22 +317,22 @@
   },
   "chant_b": {
    "at": [
-    74.21,
-    57.8
+    9.3,
+    46.05
    ],
    "angle": 89.99,
    "hand": "n",
    "z": "front",
-   "residual": 0.593,
+   "residual": 0.594,
    "rod": true,
-   "rod_length": 30.8,
+   "rod_length": 30.3,
    "float": true,
    "fit": {
     "ok": true,
     "forearm": null,
     "prox": [
-     74.21,
-     57.8
+     9.3,
+     46.05
     ],
     "offset": 0.0,
     "align": "locked",
@@ -341,22 +341,22 @@
   },
   "item": {
    "at": [
-    74.82,
-    61.18
+    6.85,
+    45.12
    ],
-   "angle": 90.0,
+   "angle": 89.97,
    "hand": "n",
    "z": "front",
-   "residual": 0.594,
+   "residual": 0.592,
    "rod": true,
-   "rod_length": 29.7,
+   "rod_length": 30.6,
    "float": true,
    "fit": {
     "ok": true,
     "forearm": null,
     "prox": [
-     74.82,
-     61.18
+     6.85,
+     45.12
     ],
     "offset": 0.0,
     "align": "locked",
@@ -365,13 +365,13 @@
   },
   "evade": {
    "at": [
-    5.55,
-    48.97
+    9.85,
+    44.83
    ],
-   "angle": 90.04,
+   "angle": 90.0,
    "hand": "n",
    "z": "front",
-   "residual": 0.597,
+   "residual": 0.594,
    "rod": true,
    "rod_length": 30.8,
    "float": true,
@@ -379,8 +379,8 @@
     "ok": true,
     "forearm": null,
     "prox": [
-     5.55,
-     48.97
+     9.85,
+     44.83
     ],
     "offset": 0.0,
     "align": "locked",
@@ -596,14 +596,14 @@
   },
   "d": {
    "k": 5.3208,
-   "why": "a1's render px per guide px (its keys x1.045 the model's heights)",
+   "why": "a1's render px per guide px (its keys x0.980 the model's heights)",
    "pieces": {
-    "CHANT_B": 3,
+    "CHANT_B": 1,
     "EVADE": 1,
     "ITEM": 1,
-    "OFFHAND": 2
+    "OFFHAND": 1
    },
-   "specks": 1
+   "specks": 0
   },
   "w": {
    "k": 5.3208,
@@ -631,10 +631,10 @@
   "mv_hover_strike_k1": 75,
   "mv_hover_strike_k2": 66,
   "mv_hover_strike_k3": 69,
-  "offhand": 60,
-  "chant_b": 73,
-  "item": 73,
-  "evade": 74,
+  "offhand": 63,
+  "chant_b": 67,
+  "item": 69,
+  "evade": 68,
   "walk_a": 68,
   "walk_b": 70,
   "walk_c": 67,
@@ -830,17 +830,17 @@
   "offhand": {
    "shift": [
     0,
-    0
+    1
    ],
    "height": [
-    60,
-    60
+    63,
+    63
    ],
    "drift": 0.0,
    "gap": 99.0,
    "at": [
-    74.84,
-    44.53
+    -4.45,
+    31.52
    ]
   },
   "chant_b": {
@@ -849,14 +849,14 @@
     0
    ],
    "height": [
-    73,
-    73
+    67,
+    67
    ],
    "drift": 0.0,
    "gap": 99.0,
    "at": [
-    60.21,
-    54.8
+    -6.7,
+    37.05
    ]
   },
   "item": {
@@ -865,14 +865,14 @@
     0
    ],
    "height": [
-    73,
-    73
+    69,
+    69
    ],
    "drift": 0.0,
    "gap": 99.0,
    "at": [
-    56.82,
-    58.18
+    -12.15,
+    39.12
    ]
   },
   "evade": {
@@ -881,14 +881,14 @@
     0
    ],
    "height": [
-    74,
-    74
+    68,
+    68
    ],
    "drift": 0.0,
    "gap": 99.0,
    "at": [
-    -4.45,
-    46.97
+    -9.15,
+    37.83
    ]
   },
   "walk_a": {
