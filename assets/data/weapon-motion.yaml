@@ -195,6 +195,10 @@ twoStick:
       duelist: {hold: 8, pit: [31, 39], stick: [45, 42], a: 30}
       # RA5: the sky captain copies the ninja's gear on its own sheet (the wings' back edge is at x 67 on the stick's row)
       sky_captain: {hold: 8, pit: [44, 39], stick: [58, 42], a: 30}
+      # RA5: the witch hunter copies the monk's gear on its own sheet (the coat's back edge is at x 50 on the stick's row)
+      witch_hunter: {hold: 8, pit: [30, 38], stick: [42, 40], a: 30}
+      # RA5: the inquisitor copies the master's gear on its own sheet (the cape's back edge is at x 56 on the stick's row)
+      inquisitor: {hold: 8, pit: [32, 38], stick: [48, 40], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -889,6 +893,45 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    witch_hunter:
+      # RA5: every key holds the weapon in the one weapon hand of its sheet (the layers are the sheet's grips'); the fire's two-fist hold is the forward fist's
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_fire: {weaponHand: lead}
+      attack_mv_backhand: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    inquisitor:
+      # RA5: every key holds the weapon in the one weapon hand of its sheet (the layers are the sheet's grips'); the fire's two-fist hold is the forward fist's
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_fire: {weaponHand: lead}
+      attack_mv_overhead: {weaponHand: lead}
+      attack_mv_lash: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -904,6 +947,8 @@ weaponHands:
     samurai: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     duelist: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     sky_captain: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    witch_hunter: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    inquisitor: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -968,6 +1013,8 @@ classFamilies:
   duelist: [rapier, knife, whip, pistol]
   aeronaut: [sword, knife, pistol, gun]
   sky_captain: [sword, knife, pistol, gun]
+  witch_hunter: [crossbow, pistol, sword, knife]
+  inquisitor: [crossbow, pistol, sword, knife, mace, flail]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -1375,6 +1422,54 @@ attackMoves:
         sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
         projectile: {sprite: shot, fromStep: 2}
         effects: [{step: arrival, effect: shot}]
+        place: held
+  # Pass RA5, the witch hunter pair. A crossbow or a pistol is fired in place: brought up in both fists (key 1), the
+  # shot (key 2, the bolt leaves; the action resolves when it lands), the kick (key 3); the pistol on the knife
+  # group's grips, in the forward fist. The witch hunter cuts backhand on a dash (sword, knife); the inquisitor brings
+  # a sword, a knife or a mace down overhead on a lunge and lashes a flail on a lunge (the handle on the nunchaku
+  # group's grips; the chain and the head are the two-stick drawing's). Any other weapon and bare hands play the
+  # fallback with the sword group's grips.
+  witch_hunter:
+    fallback: backhand
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      fire:
+        families: [crossbow, pistol]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: arrow, fromStep: 2}
+        effects: [{step: arrival, effect: arrow}]
+        place: held
+      backhand:
+        families: [sword, knife]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  inquisitor:
+    fallback: overhead
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      fire:
+        families: [crossbow, pistol]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: arrow, fromStep: 2}
+        effects: [{step: arrival, effect: arrow}]
+        place: held
+      overhead:
+        families: [sword, knife, mace]
+        path: lunge
+        sequence: [{key: 1, frames: 12}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      lash:
+        families: [flail]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: whip}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

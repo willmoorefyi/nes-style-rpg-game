@@ -6326,6 +6326,52 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Pass RA5, the witch hunter pair: a crossbow fired in place, a backhand cut on a dash; the inquisitor's overhead blow
+# and its lash. WTCH and INQS loop their moves.
+- id: ra_witch_hunter
+  name: "RA5 - witch hunter and inquisitor, their attack moves looping (the shot in place, the backhand, the overhead)"
+  party:
+    - { class: witch_hunter, name: WTCH, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: inquisitor, name: INQS, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: WTCH fires the preview crossbow, WTCH2 cuts backhand with a sword, WTCH3 with a knife, WTCH4 holds
+# a nunchaku (the monk's gear: the fallback backhand on the sword group's grips, the second stick tucked at rest).
+# `showWeapon`: the view and the move only; the battle maths stays on the equipped nunchaku.
+- id: ra_witch_hunter_fight
+  name: "RA5 - four witch hunters (the preview crossbow, a sword, a knife, a nunchaku) against two goblins"
+  party:
+    - { class: witch_hunter, name: WTCH, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: witch_hunter, name: WTCH2, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: long_sword }
+    - { class: witch_hunter, name: WTCH3, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: small_knife }
+    - { class: witch_hunter, name: WTCH4, level: 20, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The inquisitor alone, looping its moves.
+- id: ra_inquisitor
+  name: "RA5 - inquisitor, its attack moves looping (the shot in place, the overhead blow, the lash)"
+  party:
+    - { class: inquisitor, name: INQS, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: long_sword }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: INQS fires the preview crossbow, INQS2 brings a sword down overhead, INQS3 the preview mace, INQS4
+# holds a nunchaku (the master's gear: the fallback overhead on the sword group's grips). There is no flail item yet:
+# the lash is seen in ra_inquisitor's loop.
+- id: ra_inquisitor_fight
+  name: "RA5 - four inquisitors (the preview crossbow, a sword, the preview mace, a nunchaku) against two goblins"
+  party:
+    - { class: inquisitor, name: INQS, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: inquisitor, name: INQS2, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: long_sword }
+    - { class: inquisitor, name: INQS3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [], showWeapon: preview_mace }
+    - { class: inquisitor, name: INQS4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:
