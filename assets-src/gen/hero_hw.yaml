@@ -193,10 +193,10 @@ beastmaster:
   base: nunchaku
   fallback_group: knife
   form: newclass
-  groups: [nunchaku, knife, sword]
   grips:   # hand-set layers (RA3 import): the handle rods were drawn too short to show where they lie
     cast: {z: front}         # the fist at the hip is in front of the thigh: a weapon in it lies over the leg
     mv_lash_k1: {z: front}   # the handle points up and back, clear of the hood: nothing of the body is in front of it
+  groups: [nunchaku, knife, sword]
   hand_colours:
   - [222, 173, 115]
   - [206, 148, 99]
@@ -265,7 +265,7 @@ beastmaster:
   - bare:
       file: user_art/beastmaster/hw/hw-beastmaster-c-bare.png
       keys: [MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_RAKE_K1, MV_RAKE_K2, MV_RAKE_K3]
-      sha256: 9ab3acb97cc57ca39ce86c54d513e6a8e93fefd30fdbc566a13b1ddc06ae85f4
+      sha256: 5d56ec7a8c8e66789f8b5636f67199cb6be8b7fd56e215dc749dbaf96fc298d2
     copies: [sword]
     file: user_art/beastmaster/hw/hw-beastmaster-c.png
     job: c
@@ -299,11 +299,10 @@ beastmaster:
         MV_RAKE_K2: 71, MV_RAKE_K3: 71}
       scale: 4.0
     marker: rod
-    oversize: [MV_RAKE_K2]
     rod_angles: {MV_CUT_K1: 147.7, MV_CUT_K2: 328.3, MV_CUT_K3: 327.0, MV_LASH_K1: 101.4, MV_LASH_K2: 72.8, MV_LASH_K3: 2.6}
     rods:
-      sword: {file: user_art/beastmaster/hw/hw-beastmaster-c-rod_sword.png, sha256: 43a18dd004ef27aa07f1ff1ea856f315a6a3e5dc096c7df426420a0374e18e0a}
-    sha256: 6321b97721b3128d42abeaf98fab8fa14c6cb546bc88939abd5558db3f53e70d
+      sword: {file: user_art/beastmaster/hw/hw-beastmaster-c-rod_sword.png, sha256: 178f3dc846dc115401dcc132809d6e16bef27faa0d4c4d49c0acc9c0f4be7100}
+    sha256: 336aa039f136fc42dac3e9828b535c9d48cc6ba6feb533462d7221528ab218be
     sheet: C
     tool: ChatGPT (user Drive pipeline)
   - bare:
