@@ -12,6 +12,8 @@ export interface MapRenderer {
   readonly roomTextures?: RoomTextures;
   setCamera(camera: Camera): void;
   render(): void;
+  /** Streamed baked maps: resolves once the chunks in view are drawn (absent: nothing to wait for). */
+  ready?(): Promise<void>;
   markDirty(): void;
   /** CS-L351: baked maps only: the patch ids drawn as off whatever their flags (a cutscene's `patch_view`). */
   readonly heldPatches?: Set<string>;

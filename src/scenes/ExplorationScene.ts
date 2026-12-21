@@ -161,7 +161,7 @@ export class ExplorationScene implements Scene {
       world: this.worldContainer, fade: this.fadeOverlay, walkingMode: this.walkingMode, encounters: this.encounterSystem,
       player: () => this.player, mapData: () => this.currentMapData, loadMap: (id) => this.loadMap(id),
       setPaused: (p) => { this.paused = p; }, redraw: () => this.redraw(),
-      viewReady: () => (this.tilemap as { ready?(): Promise<void> } | null)?.ready?.() ?? Promise.resolve(), whiteout: this.whiteout, warp: this.warp,
+      viewReady: () => this.tilemap?.ready?.() ?? Promise.resolve(), whiteout: this.whiteout, warp: this.warp,
     });
     this.encounterSystem.setOnEncounter((enemies) => this.battleTrigger.triggerBattle(enemies, undefined, this.battleBackground(),
       undefined, undefined, { random: true }));   // pass CG-4: a random battle may open with an ambush
@@ -536,6 +536,8 @@ export class ExplorationScene implements Scene {
     this.rooms.clear(); this.sites.clear(); this.actors.clear();
     this.flight.clear();
     this.worldContainer.removeChildren();
+    // pass TD: what the next enter resets anyway, done when the scene is left (a guard fight's listener, the wrap hook)
+    this.dialogManager.clear(); this.npcActions.clear(); setVehicleWrapOffset(null);
   }
 
   onPause(): void {

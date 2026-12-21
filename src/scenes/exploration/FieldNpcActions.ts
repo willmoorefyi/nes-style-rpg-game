@@ -11,6 +11,7 @@ import { ClinicScene } from '../ClinicScene.js';
 import { PurchaseScene } from '../PurchaseScene.js';
 import { openShopScene } from './FieldSystems.js';
 import { fieldStateOf } from './fieldState.js';
+import { GuardWatch } from './guardBattle.js';
 
 /** What the NPC actions need from the exploration scene. */
 export interface NpcActionHost {
@@ -48,9 +49,10 @@ export class FieldNpcActions {
   /** The NPC whose post-dialog action runs once the dialog closes. */
   private pending: NPC | null = null;
 
-  constructor(private readonly host: NpcActionHost) {}
+  private readonly guard: GuardWatch;
+  constructor(private readonly host: NpcActionHost) { this.guard = new GuardWatch(host.game.events); }
 
-  clear(): void { this.pending = null; }
+  clear(): void { this.pending = null; this.guard.cancel(); }
 
   /** The NPC's map record (all its fields: trades, actionFlag, clinicPrice), else one built from the entity. */
   private def(npc: NPC): MapNPC {
@@ -161,13 +163,11 @@ export class FieldNpcActions {
    */
   private startGuardFight(npc: NPC, guard: string[], flag: string): void {
     const { game, dialog } = this.host;
-    const onEnd = (): void => {
-      game.events.off('battleEnd', onEnd);
+    this.guard.arm(() => {
       // the exploration scene's battleEnd handler ran first (registered earlier), so a victory has set the flag
       if (!game.gameFlags.has(flag)) return;   // escaped or fell: the chest stays closed
       this.openChest(npc, this.outcome(npc), (lines) => dialog.enqueue(lines));
-    };
-    game.events.on('battleEnd', onEnd);
+    });
     this.host.startEncounter({ x: npc.tileX, y: npc.tileY, enemyIds: [...guard], flag, isBoss: false,
       message: 'Monsters guard the chest!' });
   }
