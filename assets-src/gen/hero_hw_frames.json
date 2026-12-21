@@ -2496,7 +2496,7 @@
    "id": "ra-f2-beastmaster-c2"
   },
   "berserker": {
-   "doc": "pass RA-F, second fix round: the berserker's DEFEND from the fix render A-fix_defend",
+   "doc": "the berserker's WALK_C from the fix render W-fix_walk_c (third fix round, 2026-12-20)",
    "entry": "f4a244478c9d547a387ecbcfd6d86ea9509988e7",
    "frames": {
     "atk_follow": "a1de3845.711da1fc.7b45be1a",
@@ -2538,11 +2538,11 @@
     "victory_b": "9fd29fdb.f10403b0.a25172e1",
     "walk_a": "2c8dee39.711da1fc.9f025093",
     "walk_b": "58f404f8.711da1fc.bfe222f0",
-    "walk_c": "134424e4.711da1fc.a84941b5",
+    "walk_c": "5af76b88.711da1fc.01360f70",
     "walk_d": "6dc122f9.711da1fc.4b02b046"
    },
-   "hold": "4241ee60fcc23a8a43009b867d23efedf0530900",
-   "id": "ra-f2-berserker-fix"
+   "hold": "6fa6c14a6ab1cfd36ff3a99b71f2a58fb3f15987",
+   "id": "ra-f3-berserker-walk"
   },
   "black_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (bare copies, fifth batch: ITEM / CAST)",
@@ -3286,7 +3286,7 @@
    "id": "hw44-bare-itemcast-red_wizard"
   },
   "summoner": {
-   "doc": "pass RA-F, second fix round: the summoner's sheet C from render C2 and WALK_C from the fix render W-fix_walk_c",
+   "doc": "the summoner's WALK_C knife copy from the redo W-fix_walk_c-rod_knife-r2_a (third fix round, 2026-12-20)",
    "entry": "b3eedb977a31cce164d7bed5d8286368db919f9c",
    "frames": {
     "atk_follow": "bed18ecc.711da1fc.be0cd43c",
@@ -3344,7 +3344,7 @@
     "walk_d": "a8ee9e99.711da1fc.584b8e6a"
    },
    "hold": "54d3804d749bbce4c09f1fcdd0d648dc6daf22d0",
-   "id": "ra-f2-summoner-c2"
+   "id": "ra-f3-summoner-knife"
   },
   "thief": {
    "doc": "D-HW44 bare copies: bodies of the named keys from the sheets' bare copies (hero_hw_bare.py), grips from the rod copies",

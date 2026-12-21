@@ -375,10 +375,10 @@ beastmaster:
 berserker:
   base: sword
   form: newclass
-  groups: [sword]
   grips:   # hand-set (second fix round): the fix render's rods run on past the fists, their butts down over the belt,
     # and the reader took the butt end for the grip; the point is the drawn fist's (the reader's own second find)
     defend: {at: [23.07, 47.79], angle: 76.29, lock: true}
+  groups: [sword]
   hand_colours:
   - [239, 181, 140]
   - [214, 148, 107]
@@ -540,6 +540,30 @@ berserker:
       sha256: 689252bb3732c60ebe9c0a34220469bc0bd111e4d3068d81c4a6da2aa6bfedd8
     copies: []
     file: user_art/berserker/hw/hw-berserker-w.png
+    fixes:
+    - bare:
+        file: user_art/berserker/hw/hw-berserker-w-fix_walk_c-bare.png
+        palette_skip:
+        - [140, 49, 90]
+        - [156, 74, 115]
+        sha256: 138423ccef79ffdcb597903947a7eec9f7c8a002eab9b9ba4c47f483ef436262
+      file: user_art/berserker/hw/hw-berserker-w-fix_walk_c.png
+      keys: [WALK_C]
+      layout:
+        boxes:
+          WALK_C: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {WALK_C: front}
+        key_scale: {WALK_C: 1.08}
+        keys: [WALK_C]
+        model_heights: {WALK_C: 71}
+        scale: 4.0
+      marker_tol: 140.0
+      second_rod:
+        keys: [WALK_C]
+        shaft: '#FFFF00'
+        tip: '#0000FF'
+      sha256: 35a1a96e0113adcf02718f005ee8b36b4be03cfad24ab932f5200a14c22e4523
     job: w
     key_copies:
       WALK_A: []
@@ -5550,7 +5574,7 @@ summoner:
         scale: 4.0
       marker_tol: 140.0
       rods:
-        knife: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_knife.png, marker_tol: 140.0, sha256: ff2a8989995b501b140e6138f15f53a9df1d65bea77e69c4cf7b2b025a58168d}
+        knife: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_knife.png, marker_tol: 140.0, sha256: 434a622f08b2c7eb47a9ea347ffa323002251c48cb45f95c00b79605451dcef6}
         pole: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_pole.png, sha256: 4bd9ecd96616cc5c97c3184c2210c334cfd69d83230ede1a9cc1e44c275c5914}
         sword: {file: user_art/summoner/hw/hw-summoner-w-fix_walk_c-rod_sword.png, marker_tol: 140.0, sha256: 19006236b8af5d8a2d5146cd181e34289acac1ab0c9c13bd7047b046b8b5e857}
       sha256: 4fc9b744599abc7b2ea0273ad1dd9023e47d2d082b39640be687eb526272e214
@@ -5583,7 +5607,7 @@ summoner:
   scheme: rod
   sheets: [A, C, D, E, W]
   types:   # hand-set: DOWN's group copies drew another figure (IoU 0.72-0.74): the base rod's row stands
-    knife: {down: sword, walk_c: sword}   # walk_c: the walk fix's knife copy has a dull rod no tolerance reads (needs a one-request redo)
+    knife: {down: sword}
     pole: {down: sword}
     sword: {down: sword}
   types_z:   # hand-set (second fix round): a group copy's layer on a key, where the copy's drawing disagrees with its sequence

@@ -68,9 +68,9 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "hunter": "d61c0131799640f5d4d0b8b063c7d9e79b29496a6eacc3a91a46cc18f851eccf",
                             "ranger": "0c8cfe0bce0be912257be2425c9887f49c8aa362c624222d775b7babf39ed8a1",
                             "barbarian": "05620c2bd58366529ea4ad149bb40751ca15f36e2d6338ef3e74ea7cc0ab623d",
-                            "berserker": "665d12cc440236b9af99fbf57080ffa2eca0e93e4f6ce699acb74f3737135904",
+                            "berserker": "acf8d2efda64e0f2e378cdbbf52edfd26771125e9e61d7432304bb842d21b1a6",
                             "beastmaster": "57886075330e7f8418f8f5b3d96394f1be9903feb667da3a901995ec14ae477b",
-                            "summoner": "0d778be0a5c90de2571ac1b752b926e77339ffdf31d4023ddbf4e92f31f65f07",
+                            "summoner": "b1a2745c203d8f9b0fa68880abf3de90c3a917656adc93bda35f8d53b627418d",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
                             "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 

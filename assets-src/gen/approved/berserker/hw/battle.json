@@ -978,39 +978,6 @@
    },
    "fist": []
   },
-  "walk_c": {
-   "at": [
-    18.69,
-    42.31
-   ],
-   "angle": 332.35,
-   "hand": "n",
-   "z": "back",
-   "residual": 0.433,
-   "rod": true,
-   "rod_length": 29.3,
-   "off": {
-    "at": [
-     50.57,
-     46.5
-    ],
-    "angle": 328.64,
-    "z": "front"
-   },
-   "fit": {
-    "ok": true,
-    "forearm": 119.44,
-    "prox": [
-     22.0,
-     37.5
-    ],
-    "offset": 0.0,
-    "align": "rod",
-    "n": 31,
-    "slide": -0.5
-   },
-   "fist": []
-  },
   "walk_d": {
    "at": [
     19.83,
@@ -1041,6 +1008,39 @@
     "align": "rod",
     "n": 216,
     "slide": -0.5
+   },
+   "fist": []
+  },
+  "walk_c": {
+   "at": [
+    16.62,
+    44.69
+   ],
+   "angle": 340.81,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.333,
+   "rod": true,
+   "rod_length": 1.6,
+   "off": {
+    "at": [
+     50.81,
+     47.93
+    ],
+    "angle": 333.05,
+    "z": "front"
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 123.75,
+    "prox": [
+     21.07,
+     39.07
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 59,
+    "slide": 0.0
    },
    "fist": []
   }
@@ -1203,6 +1203,14 @@
     "WALK_D": 1
    },
    "specks": 12
+  },
+  "w+fix01": {
+   "k": 4.1059,
+   "why": "a1's render px per guide px (its keys x1.029 the model's heights)",
+   "pieces": {
+    "WALK_C": 1
+   },
+   "specks": 14
   }
  },
  "old_ready_height": 71,
@@ -1228,8 +1236,8 @@
   "evade": 69,
   "walk_a": 71,
   "walk_b": 73,
-  "walk_c": 73,
-  "walk_d": 73
+  "walk_d": 73,
+  "walk_c": 69
  },
  "bare": {
   "ready": {
@@ -1564,22 +1572,6 @@
     38.62
    ]
   },
-  "walk_c": {
-   "shift": [
-    0,
-    0
-   ],
-   "height": [
-    72,
-    73
-   ],
-   "drift": 0.0,
-   "gap": 0.88,
-   "at": [
-    14.25,
-    38.54
-   ]
-  },
   "walk_d": {
    "shift": [
     0,
@@ -1594,6 +1586,22 @@
    "at": [
     4.39,
     38.5
+   ]
+  },
+  "walk_c": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    69,
+    69
+   ],
+   "drift": 0.0,
+   "gap": 0.49,
+   "at": [
+    11.62,
+    37.69
    ]
   }
  },

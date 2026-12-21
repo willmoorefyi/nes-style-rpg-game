@@ -1966,11 +1966,11 @@
    "frac": 0.0,
    "types": {
     "knife": {
-     "angle": 338.64,
-     "rel": 0.0,
-     "rod_length": null,
+     "angle": 337.47,
+     "rod_length": 28.9,
      "frac": null,
-     "as": "sword"
+     "rel": -1.17,
+     "z": "back"
     },
     "pole": {
      "angle": 337.29,

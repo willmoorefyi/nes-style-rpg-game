@@ -483,7 +483,11 @@ def cut(cls: str, patch: bool = True, rec: dict | None = None) -> tuple[dict[str
             if last[x] == job and x.lower() in figs:
                 # `bare.key_scale`: a bare figure drawn a little taller than the rod copy's (a fist raised higher) is sized down
                 kb = kk.get((job, x), k_raw[job]) * float((o_b.get("key_scale") or {}).get(x, 1.0))
-                fb = _main_piece(C.native(rgb_b, m, kb, pal))
+                # `bare.palette_skip`: palette colours this copy must not take (a render whose shadows spill the
+                # background's magenta would land on the palette's purples); its px take the nearest other colour
+                skip = {tuple(c) for c in o_b.get("palette_skip") or []}
+                pal_b = np.array([c for c in pal if tuple(int(v) for v in c) not in skip], np.uint8) if skip else pal
+                fb = _main_piece(C.native(rgb_b, m, kb, pal_b))
                 bare_rep[x.lower()] = HB.swap(cls, x.lower(), figs, fb, grips, rec["hand_colours"], log)
                 heights[x.lower()] = P.opaque_height(fb)
     for n in rec.get("mirror") or []:
