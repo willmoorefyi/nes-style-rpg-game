@@ -3,7 +3,7 @@
  * re-exports `validateItemData`). Pass EQ adds the `hands` slot and the FF1 effect fields `bonusVsFamily`, `element`,
  * `battleSpell` and `resist`.
  */
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError } from './validationPrimitives.js';
 import type { ItemData } from '../types/index.js';
 import { WEAPON_FAMILIES } from '../types/weapons.js';
 

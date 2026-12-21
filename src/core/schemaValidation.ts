@@ -9,44 +9,9 @@ import { validateRooms } from './schemaValidationRooms.js';
 import { validateMapSiteFields } from './schemaValidationSites.js'; import { SITE_INSPECT_FIELDS } from '../types/sites.js';
 import { validateDepthArt } from './schemaValidationDepth.js';
 
-export class ValidationError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'ValidationError';
-  }
-}
+import { ValidationError, assertArray, assertNumber, assertObject, assertString, assertType } from './validationPrimitives.js';
 
-function formatError(path: string, expected: string, got: unknown): string {
-  const gotType = got === null ? 'null' : Array.isArray(got) ? 'array' : typeof got;
-  return `${path}: expected ${expected}, got ${gotType}`;
-}
-
-function assertType(path: string, value: unknown, expected: string): void {
-  const actual = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
-  if (actual !== expected) {
-    throw new ValidationError(formatError(path, expected, value));
-  }
-}
-
-function assertString(path: string, value: unknown): asserts value is string {
-  assertType(path, value, 'string');
-}
-
-function assertNumber(path: string, value: unknown): asserts value is number {
-  assertType(path, value, 'number');
-}
-
-function assertArray(path: string, value: unknown): asserts value is unknown[] {
-  if (!Array.isArray(value)) {
-    throw new ValidationError(formatError(path, 'array', value));
-  }
-}
-
-function assertObject(path: string, value: unknown): asserts value is Record<string, unknown> {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
-    throw new ValidationError(formatError(path, 'object', value));
-  }
-}
+export { ValidationError };
 
 /** Each listed key, when present, must be a number (the optional FF1 combat fields). */
 function assertOptionalNumbers(path: string, obj: Record<string, unknown>, keys: string[]): void {

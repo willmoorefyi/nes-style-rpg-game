@@ -30,13 +30,8 @@ export function brokenRule({ from, to }: ImportEdge): string | null {
   return null;
 }
 
-/** The runtime import cycles left, as member sets. W1 removes the validators, W3 the colossus pair. */
+/** The runtime import cycles left, as member sets. W3 removes the colossus pair. */
 export const KNOWN_CYCLES: string[][] = [
-  ['src/core/encounterValidation.ts', 'src/core/enemyRosterValidation.ts', 'src/core/mapValidators.ts',
-    'src/core/schemaValidation.ts', 'src/core/schemaValidationAmbient.ts', 'src/core/schemaValidationDepth.ts',
-    'src/core/schemaValidationFx.ts', 'src/core/schemaValidationItems.ts', 'src/core/schemaValidationQuest.ts',
-    'src/core/schemaValidationRails.ts', 'src/core/schemaValidationRooms.ts', 'src/core/schemaValidationSites.ts',
-    'src/core/schemaValidationTide.ts', 'src/core/schemaValidationWind.ts'],
   // the hero frame tables: all three files are on live branches
   ['src/rendering/CharacterAtlas.ts', 'src/rendering/heroSheet.ts', 'src/scenes/battle/weapon/heroFrames.ts'],
   ['src/scenes/battle/colossus/colossusEntries.ts', 'src/scenes/battle/colossus/colossusIndex.ts'],

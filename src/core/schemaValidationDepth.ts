@@ -3,12 +3,7 @@
  * At least one rect, each [x0, y0, x1, y1] of integers on the map with x0 <= x1, y0 <= y1; at least one layer, each
  * `{image, factor}` with a non-empty image path and 0 < factor < 1, no other keys.
  */
-import { ValidationError } from './schemaValidation.js';
-
-function object(path: string, v: unknown): Record<string, unknown> {
-  if (typeof v !== 'object' || v === null || Array.isArray(v)) throw new ValidationError(`${path}: expected object`);
-  return v as Record<string, unknown>;
-}
+import { ValidationError, object } from './validationPrimitives.js';
 
 function onlyKeys(path: string, o: Record<string, unknown>, allowed: readonly string[]): void {
   const extra = Object.keys(o).filter((k) => !allowed.includes(k));

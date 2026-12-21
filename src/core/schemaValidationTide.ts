@@ -4,17 +4,11 @@
  * `validateTideFields`. A derived flag is a site flag that no lever or chest sets (D-CS22); a timer's start flag is
  * set only by a lever that may be pulled again (never `once`), so a flame gone out can always be relit.
  */
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError, object, isInt } from './validationPrimitives.js';
 import { SITE_FLAG } from './GameFlags.js';
 
 type Rec = Record<string, unknown>;
 
-const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
-
-function object(path: string, v: unknown): Rec {
-  if (typeof v !== 'object' || v === null || Array.isArray(v)) throw new ValidationError(`${path}: expected object`);
-  return v as Rec;
-}
 
 function siteFlag(path: string, v: unknown): string {
   if (typeof v !== 'string' || !SITE_FLAG.test(v)) throw new ValidationError(`${path}: expected a site flag CS<nn>_<NAME>`);

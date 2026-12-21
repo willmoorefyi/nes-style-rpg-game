@@ -4,16 +4,10 @@
  * drift (`mist`) and the water patches of the compiled `water`. `schemaValidationSites.validateMapSiteFields` calls
  * `validateRailFields`.
  */
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError, object, isInt } from './validationPrimitives.js';
 
 type Rec = Record<string, unknown>;
 
-const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
-
-function object(path: string, v: unknown): Rec {
-  if (typeof v !== 'object' || v === null || Array.isArray(v)) throw new ValidationError(`${path}: expected object`);
-  return v as Rec;
-}
 
 function list(path: string, v: unknown): unknown[] {
   if (!Array.isArray(v) || v.length === 0) throw new ValidationError(`${path}: expected a non-empty array`);

@@ -4,7 +4,7 @@
  * sprite) are checked by tests/data/crossFileValidation.test.ts and rosterStats.test.ts.
  */
 import { ATTACK_STATUSES, PROTECT_CATEGORIES } from '../types/enemyRoster.js';
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError } from './validationPrimitives.js';
 
 /** The spec has 128 records (001-128); the site bosses (pass CS) are numbered from 129. */
 export const MAX_ENEMY_NUM = 128;

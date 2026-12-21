@@ -3,7 +3,7 @@
  * `types/quest.ts` (docks, patches, hazards, exit, world, requiredFlags, the new NPC and zone fields) and the
  * declared progression DAG, `assets/data/quest.yaml`. `validateMapData` calls `validateQuestMapFields`.
  */
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError } from './validationPrimitives.js';
 import { FIELD_MODES, SPOT_KINDS, type QuestData } from '../types/index.js';
 
 type Obj = Record<string, unknown>;

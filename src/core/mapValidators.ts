@@ -1,4 +1,4 @@
-import { ValidationError } from './schemaValidation.js';
+import { ValidationError } from './validationPrimitives.js';
 
 /**
  * Validators for the R0 shared contract (docs/FIX_PLAN_PENINSULA.md, R): conditional key-item gate messages,
