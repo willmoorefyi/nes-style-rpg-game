@@ -15,6 +15,7 @@ const ALLOWED: Record<string, string> = {
   'src/systems/SaveManager.ts': 'the save keeps the mode; applies it before the party is rebuilt',
   'src/systems/MapLoader.ts': 'passes a loaded map\'s NPCs through RemixWorld.npc in Remix',
   'src/systems/BattleTrigger.ts': 'rolls a Remix drop after a won battle',
+  'src/scenes/PartyCreationScene.ts': 'pass RE1: the party\'s size and the one-hero-per-line rule come from the mode',
   'src/systems/DebugScenarioLoader.ts': 'a debug scenario may name its game mode',
   'src/types/quest.ts': 'routes the Remix field types to the shared records (types/index.ts is at its ceiling)',
   'src/rendering/WeaponArt.ts': 'pass RG: a Remix weapon\'s battle shape reads the draft records (RemixGear)',

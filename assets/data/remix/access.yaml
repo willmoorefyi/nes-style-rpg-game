@@ -147,3 +147,23 @@ retune:
   gold_armlet: {defense: 16}
   opal_armlet: {defense: 22}
   diamond_armlet: {defense: 22}
+# Pass RE1 (docs/REMIX_ENGINE_PLAN.md): the mode's numbers (D-RX44, D-RX46) and the per-line weapon rules. `weapons`:
+# each row gives both classes of its `lines` a rule for its `families`: `attack`, `hit`, `crit` multiply the weapon's
+# own numbers; `hitPercent` replaces the class's hit curve while that family is held (the marksman rule).
+rules:
+  partySize: 5
+  xp: 1.25
+  gold: 1.25
+  enemyHp: 1.5
+  enemyDamage: 1.15
+  # REMIX_MODE_PLAN 4.11: the two intro lines that count the heroes (there are four orbs and five heroes)
+  text:
+    - ["four Warriors of Light", "Warriors of Light"]
+    - ["four young warriors reach the gates of Cornelia, each holding a darkened orb", "young warriors reach the gates of Cornelia, bearing the darkened orbs"]
+  weapons:
+    # D-RG10: the barbarian line off the axe and hammer
+    - {lines: [barbarian], families: [sword, great_sword, katana, rapier, knife, claw, spear, polearm, whip, mace, chakram, flail, kusarigama, scythe, nunchaku], attack: 0.75, hit: 0, crit: 0.5}
+    - {lines: [barbarian], families: [bow, crossbow, musket, pistol], attack: 0.5, hit: 0, crit: 0}
+    - {lines: [barbarian], families: [staff, orb], attack: 0.5, hit: 0, crit: 0.5}
+    # the marksman: a gun in the arquebusier line's hands uses the fighter's hit curve
+    - {lines: [arquebusier], families: [musket, pistol], hitPercent: {base: 10, growth: 3}}

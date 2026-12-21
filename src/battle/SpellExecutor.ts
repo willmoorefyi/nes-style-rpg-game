@@ -201,10 +201,11 @@ export class SpellExecutor {
         const char = target;
         const charId = this.getCharId(char);
         const resisted = !!spell.element && char.hasTempResist(spell.element);
-        const { damage } = magicDamage(info, {
+        const scale = (isEnemy && this.deps.enemies.find((e) => e.id === cmd.actorId)?.data.damageScale) || 1;   // RE1
+        const damage = Math.floor(scale * magicDamage(info, {
           magicDefense: partyMagicDefense(char),
           resist: resisted ? spell.element : undefined,
-        }, this.deps.rng);
+        }, this.deps.rng).damage);
         char.currentHp = char.currentHp - damage;
         this.deps.addMessage(`${char.name} takes ${damage} damage!`);
         if (charId) this.deps.addDamageEvent({ targetId: charId, damage, isHeal: false, isCrit: false, spellElement: spell.element });

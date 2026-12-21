@@ -30,7 +30,19 @@ export interface RemixItemFields {
   article?: 'the' | '';
   /** Pass RP2: not placed anywhere until its trait is wired (an off-hand piece with no stat). */
   pending?: string;
+  /** Pass RE1: what a worn piece adds (a wired trait): max HP, agility, evade, magic defence; hit%, crit and attack
+   *  (an armour piece's, added to the weapon's). */
+  bonus?: RemixBonus;
+  /** Pass RE1, ammunition: the weapon families it works with (its bonus, element and bonusVsFamily count only then). */
+  ammoFor?: string[];
+  /** Pass RE1, weapons: a status the hit may leave (chance out of 100), the share of damage healed, absorb ignored,
+   *  and a kill roll (out of 100) on a foe at or under `maxHp`. */
+  onHit?: { status: string; chance: number };
+  drain?: number;
+  pierce?: number;
+  slay?: { chance: number; maxHp: number };
 }
+export interface RemixBonus { hp?: number; agility?: number; evade?: number; magicDefense?: number; hit?: number; crit?: number; attack?: number }
 
 /** A Remix shop record's extra field: what the keeper says (the shops Classic leaves closed open in Remix). */
 export interface RemixShopFields {
@@ -56,6 +68,19 @@ export interface RemixAccess {
   unarmed: string[];
   /** RG's Remix retunes of classic pieces. */
   retune?: Record<string, RemixRetune>;
+  /** Pass RE1 (docs/REMIX_ENGINE_PLAN.md): the mode's numbers and the per-line weapon rules. */
+  rules?: RemixRules;
+}
+export interface RemixRules {
+  partySize: number;
+  xp: number;
+  gold: number;
+  enemyHp: number;
+  enemyDamage: number;
+  /** Story wording Remix replaces: [classic words, Remix words]. */
+  text?: Array<[string, string]>;
+  /** Each row gives its `lines` (both classes) a rule for its `families`. */
+  weapons: Array<{ lines: string[]; families: string[] } & import('./classic.js').WeaponRule>;
 }
 
 /** A classic piece's Remix numbers; `description` replaces the help line where numbers alone do not do. */

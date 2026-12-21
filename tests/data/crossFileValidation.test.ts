@@ -490,7 +490,9 @@ describe('debug scenarios', () => {
     });
 
   // MS-1: the loader now equips weapons and body armour too, so every listed item must fit its member
-  it.each(scenarios.map((s) => [s.id, s] as const))('%s equipment is usable by its member, one item per slot', (_id, s) => {
+  // pass RE1: a Remix scenario's gear is checked against the Remix world in tests/systems/remixEngine.test.ts
+  const classicScenarios = scenarios.filter((s) => (s as { gameMode?: string }).gameMode !== 'remix');
+  it.each(classicScenarios.map((s) => [s.id, s] as const))('%s equipment is usable by its member, one item per slot', (_id, s) => {
     const byId = new Map(items.map((i) => [i.id, i as { id: string; type: string; slot?: string; usableBy: string[] }]));
     for (const m of s.party as Array<{ class: string; name: string; equipment?: string[] }>) {
       const slots = new Set<string>();

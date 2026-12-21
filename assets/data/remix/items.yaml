@@ -5,13 +5,13 @@
 - {id: javelin, name: Javelin, type: weapon, family: spear, stage: 1, stats: {attack: 9}, price: 22, hit: 15, crit: 5}
 - {id: pilum, name: Pilum, type: weapon, family: spear, stage: 3, stats: {attack: 15}, price: 450, hit: 15, crit: 11}
 - {id: mythril_spear, name: Mythril Spear, type: weapon, family: spear, stage: 5, stats: {attack: 23}, price: 4600, hit: 20, crit: 17}
-- {id: trident, name: Trident, type: weapon, family: spear, stage: 7, stats: {attack: 22}, trait: Bonus against aquatic enemies, price: 14000, hit: 50, crit: 18}
+- {id: trident, name: Trident, type: weapon, family: spear, stage: 7, stats: {attack: 22}, trait: Bonus against aquatic enemies, price: 14000, hit: 50, crit: 18, bonusVsFamily: aquatic}
 - {id: gungnir, name: Gungnir, type: weapon, family: spear, stage: 8, stats: {attack: 30}, price: 38000, hit: 60, crit: 25}
 - {id: pike, name: Pike, type: weapon, family: polearm, stage: 1, stats: {attack: 12}, price: 30, hit: 10, crit: 7}
 - {id: halberd, name: Halberd, type: weapon, family: polearm, stage: 4, stats: {attack: 22}, price: 1500, hit: 10, crit: 16}
 - {id: naginata, name: Naginata, type: weapon, family: polearm, stage: 5, stats: {attack: 27}, price: 5400, hit: 15, crit: 19}
-- {id: dragon_lance, name: Dragon Lance, type: weapon, family: polearm, stage: 7, stats: {attack: 31}, trait: Bonus against dragons, price: 16000, hit: 25, crit: 27}
-- {id: holy_lance, name: Holy Lance, type: weapon, family: polearm, stage: 8, stats: {attack: 40}, trait: Bonus against the undead, price: 40000, hit: 35, crit: 37}
+- {id: dragon_lance, name: Dragon Lance, type: weapon, family: polearm, stage: 7, stats: {attack: 31}, trait: Bonus against dragons, price: 16000, hit: 25, crit: 27, bonusVsFamily: dragon}
+- {id: holy_lance, name: Holy Lance, type: weapon, family: polearm, stage: 8, stats: {attack: 40}, trait: Bonus against the undead, price: 40000, hit: 35, crit: 37, bonusVsFamily: undead}
 - {id: short_bow, name: Short Bow, type: weapon, family: bow, stage: 1, stats: {attack: 8}, price: 20, hit: 15, crit: 5}
 - {id: long_bow, name: Long Bow, type: weapon, family: bow, stage: 3, stats: {attack: 15}, price: 450, hit: 15, crit: 11}
 - {id: mythril_bow, name: Mythril Bow, type: weapon, family: bow, stage: 5, stats: {attack: 22}, price: 4400, hit: 20, crit: 17}
@@ -20,7 +20,7 @@
 - {id: light_crossbow, name: Light Crossbow, type: weapon, family: crossbow, stage: 1, stats: {attack: 10}, price: 25, hit: 10, crit: 2}
 - {id: arbalest, name: Arbalest, type: weapon, family: crossbow, stage: 4, stats: {attack: 19}, price: 1300, hit: 10, crit: 11}
 - {id: mythril_crossbow, name: Mythril Crossbow, type: weapon, family: crossbow, stage: 5, stats: {attack: 25}, price: 5000, hit: 15, crit: 14}
-- {id: witchbane, name: Witchbane, type: weapon, family: crossbow, stage: 7, stats: {attack: 50}, trait: Bonus against magical enemies, price: 14000, hit: 0, crit: 18}
+- {id: witchbane, name: Witchbane, type: weapon, family: crossbow, stage: 7, stats: {attack: 50}, trait: Bonus against magical enemies, price: 14000, hit: 0, crit: 18, bonusVsFamily: magical}
 - {id: gastraphetes, name: Gastraphetes, type: weapon, family: crossbow, stage: 8, stats: {attack: 60}, price: 37000, hit: 10, crit: 25, plural: Gastraphetes}
 - {id: matchlock, name: Matchlock, type: weapon, family: musket, stage: 1, stats: {attack: 12}, price: 30, hit: 5, crit: 10}
 - {id: arquebus, name: Arquebus, type: weapon, family: musket, stage: 3, stats: {attack: 19}, price: 570, hit: 5, crit: 16}
@@ -29,30 +29,30 @@
 - {id: long_rifle, name: Long Rifle, type: weapon, family: musket, stage: 8, stats: {attack: 80}, price: 42000, hit: 0, crit: 30}
 - {id: leather_whip, name: Leather Whip, type: weapon, family: whip, stage: 1, stats: {attack: 8}, price: 20, hit: 15, crit: 3}
 - {id: chain_whip, name: Chain Whip, type: weapon, family: whip, stage: 3, stats: {attack: 15}, price: 450, hit: 15, crit: 9}
-- {id: thorn_whip, name: Thorn Whip, type: weapon, family: whip, stage: 5, stats: {attack: 22}, trait: Poison touch, price: 4400, hit: 20, crit: 15}
-- {id: fire_lash, name: Fire Lash, type: weapon, family: whip, stage: 7, stats: {attack: 22}, trait: Fire, price: 14000, hit: 50, crit: 15}
-- {id: dragon_whisker, name: Dragon Whisker, type: weapon, family: whip, stage: 8, stats: {attack: 26}, trait: Bonus against dragons, price: 35000, hit: 65, crit: 20}
+- {id: thorn_whip, name: Thorn Whip, type: weapon, family: whip, stage: 5, stats: {attack: 22}, trait: Poison touch, price: 4400, hit: 20, crit: 15, onHit: {status: poison, chance: 30}}
+- {id: fire_lash, name: Fire Lash, type: weapon, family: whip, stage: 7, stats: {attack: 22}, trait: Fire, price: 14000, hit: 50, crit: 15, element: fire}
+- {id: dragon_whisker, name: Dragon Whisker, type: weapon, family: whip, stage: 8, stats: {attack: 26}, trait: Bonus against dragons, price: 35000, hit: 65, crit: 20, bonusVsFamily: dragon}
 - {id: cudgel, name: Cudgel, type: weapon, family: mace, stage: 1, stats: {attack: 8}, price: 20, hit: 10, crit: 3}
 - {id: iron_mace, name: Iron Mace, type: weapon, family: mace, stage: 3, stats: {attack: 14}, price: 420, hit: 10, crit: 9}
 - {id: mythril_mace, name: Mythril Mace, type: weapon, family: mace, stage: 5, stats: {attack: 21}, price: 4200, hit: 15, crit: 15}
-- {id: blessed_mace, name: Blessed Mace, type: weapon, family: mace, stage: 7, stats: {attack: 25}, trait: Bonus against the undead, price: 12000, hit: 25, crit: 23}
-- {id: seraphs_mace, name: Seraph's Mace, type: weapon, family: mace, stage: 8, stats: {attack: 34}, trait: Casts a white spell, price: 34000, hit: 35, crit: 33}
+- {id: blessed_mace, name: Blessed Mace, type: weapon, family: mace, stage: 7, stats: {attack: 25}, trait: Bonus against the undead, price: 12000, hit: 25, crit: 23, bonusVsFamily: undead}
+- {id: seraphs_mace, name: Seraph's Mace, type: weapon, family: mace, stage: 8, stats: {attack: 34}, trait: Casts a white spell, price: 34000, hit: 35, crit: 33, battleSpell: hel2}
 - {id: throwing_ring, name: Throwing Ring, type: weapon, family: chakram, stage: 1, stats: {attack: 7}, price: 18, hit: 15, crit: 5}
 - {id: steel_chakram, name: Steel Chakram, type: weapon, family: chakram, stage: 3, stats: {attack: 14}, price: 420, hit: 15, crit: 11}
 - {id: mythril_chakram, name: Mythril Chakram, type: weapon, family: chakram, stage: 5, stats: {attack: 21}, price: 4200, hit: 20, crit: 17}
 - {id: moonring, name: Moonring, type: weapon, family: chakram, stage: 7, stats: {attack: 20}, trait: High crit, price: 13000, hit: 55, crit: 30}
-- {id: rising_sun, name: Rising Sun, type: weapon, family: chakram, stage: 8, stats: {attack: 24}, trait: Fire, price: 35000, hit: 70, crit: 20}
+- {id: rising_sun, name: Rising Sun, type: weapon, family: chakram, stage: 8, stats: {attack: 24}, trait: Fire, price: 35000, hit: 70, crit: 20, element: fire}
 - {id: threshing_flail, name: Threshing Flail, type: weapon, family: flail, stage: 2, stats: {attack: 14}, price: 210, hit: 5, crit: 8}
 - {id: morning_star, name: Morning Star, type: weapon, family: flail, stage: 4, stats: {attack: 21}, price: 1500, hit: 5, crit: 14}
 - {id: mythril_flail, name: Mythril Flail, type: weapon, family: flail, stage: 5, stats: {attack: 26}, price: 5200, hit: 10, crit: 17}
-- {id: scorpion_tail, name: Scorpion Tail, type: weapon, family: flail, stage: 7, stats: {attack: 54}, trait: Poison touch, price: 14000, hit: 0, crit: 15}
+- {id: scorpion_tail, name: Scorpion Tail, type: weapon, family: flail, stage: 7, stats: {attack: 54}, trait: Poison touch, price: 14000, hit: 0, crit: 15, onHit: {status: poison, chance: 30}}
 - {id: skullbreaker, name: Skullbreaker, type: weapon, family: flail, stage: 8, stats: {attack: 65}, price: 39000, hit: 0, crit: 20}
 - {id: bronze_sword, name: Bronze Sword, type: weapon, family: sword, stage: 1, stats: {attack: 7}, price: 18, hit: 10, crit: 5}
 - {id: claymore, name: Claymore, type: weapon, family: great_sword, stage: 1, stats: {attack: 13}, price: 32, hit: 5, crit: 8}
 - {id: zweihander, name: Zweihander, type: weapon, family: great_sword, stage: 4, stats: {attack: 24}, price: 1700, hit: 5, crit: 17}
-- {id: flamberge, name: Flamberge, type: weapon, family: great_sword, stage: 7, stats: {attack: 62}, trait: Fire, price: 16000, hit: 0, crit: 22}
+- {id: flamberge, name: Flamberge, type: weapon, family: great_sword, stage: 7, stats: {attack: 62}, trait: Fire, price: 16000, hit: 0, crit: 22, element: fire}
 - {id: ragnarok, name: Ragnarok, type: weapon, family: great_sword, stage: 8, stats: {attack: 75}, price: 44000, hit: 5, crit: 30}
-- {id: ogrekiller, name: Ogrekiller, type: weapon, family: axe, stage: 7, stats: {attack: 68}, trait: Bonus against giants, price: 16000, hit: 0, crit: 12}
+- {id: ogrekiller, name: Ogrekiller, type: weapon, family: axe, stage: 7, stats: {attack: 68}, trait: Bonus against giants, price: 16000, hit: 0, crit: 12, bonusVsFamily: giant}
 - {id: labrys, name: Labrys, type: weapon, family: axe, stage: 8, stats: {attack: 85}, trait: A crushing blow, price: 40000, hit: 0, crit: 10}
 - {id: titans_maul, name: Titan's Maul, type: weapon, family: hammer, stage: 8, stats: {attack: 70}, price: 30000, hit: 0, crit: 15}
 - {id: kodachi, name: Kodachi, type: weapon, family: katana, stage: 1, stats: {attack: 10}, price: 25, hit: 15, crit: 13}
@@ -60,23 +60,23 @@
 - {id: ashura, name: Ashura, type: weapon, family: katana, stage: 5, stats: {attack: 25}, price: 5000, hit: 20, crit: 25}
 - {id: epee, name: Epee, type: weapon, family: rapier, stage: 3, stats: {attack: 14}, price: 420, hit: 15, crit: 14}
 - {id: mythril_rapier, name: Mythril Rapier, type: weapon, family: rapier, stage: 5, stats: {attack: 20}, price: 4000, hit: 20, crit: 20}
-- {id: estoc, name: Estoc, type: weapon, family: rapier, stage: 7, stats: {attack: 22}, trait: Ignores part of the target's defence, price: 13000, hit: 30, crit: 50}
+- {id: estoc, name: Estoc, type: weapon, family: rapier, stage: 7, stats: {attack: 22}, trait: Ignores part of the target's defence, price: 13000, hit: 30, crit: 50, pierce: 20}
 - {id: joyeuse, name: Joyeuse, type: weapon, family: rapier, stage: 8, stats: {attack: 28}, trait: Very high crit, price: 32000, hit: 40, crit: 70}
-- {id: main_gauche, name: Main Gauche, type: weapon, family: knife, stage: 4, stats: {attack: 12}, trait: Evasion up, price: 840, hit: 15, crit: 11}
+- {id: main_gauche, name: Main Gauche, type: weapon, family: knife, stage: 4, stats: {attack: 12}, trait: Evasion up, price: 840, hit: 15, crit: 11, bonus: {evade: 8}}
 - {id: orichalcum, name: Orichalcum, type: weapon, family: knife, stage: 7, stats: {attack: 18}, price: 12000, hit: 30, crit: 80}
 - {id: assassins_dagger, name: Assassin's Dagger, type: weapon, family: knife, stage: 8, stats: {attack: 22}, trait: High crit, price: 28000, hit: 40, crit: 120}
 - {id: war_hammer, name: War Hammer, type: weapon, family: hammer, stage: 4, stats: {attack: 16}, price: 1100, hit: 5, crit: 14}
 - {id: rowan_staff, name: Rowan Staff, type: weapon, family: staff, stage: 5, stats: {attack: 17}, price: 3400, hit: 10, crit: 13, plural: Rowan Staves}
-- {id: judgement_staff, name: Judgement Staff, type: weapon, family: staff, stage: 8, stats: {attack: 22}, trait: Casts a high black spell, price: 22000, hit: 30, crit: 31, plural: Judgement Staves}
+- {id: judgement_staff, name: Judgement Staff, type: weapon, family: staff, stage: 8, stats: {attack: 22}, trait: Casts a high black spell, price: 22000, hit: 30, crit: 31, plural: Judgement Staves, battleSpell: fir3}
 - {id: iron_knuckles, name: Iron Knuckles, type: weapon, family: claw, stage: 2, stats: {attack: 8}, price: 120, hit: 15, crit: 13, plural: Iron Knuckles, article: ''}
 - {id: sabretooth_claw, name: Sabretooth Claw, type: weapon, family: claw, stage: 5, stats: {attack: 22}, trait: High crit, price: 4400, hit: 20, crit: 32}
 - {id: kaiser_knuckles, name: Kaiser Knuckles, type: weapon, family: claw, stage: 8, stats: {attack: 26}, price: 36000, hit: 65, crit: 30, plural: Kaiser Knuckles, article: ''}
 - {id: kusarigama, name: Kusarigama, type: weapon, family: kusarigama, stage: 6, stats: {attack: 26}, trait: 'Bind: the hit pushes the target''s gauge back', price: 9100, hit: 25, crit: 24}
 - {id: shadow_chain, name: Shadow Chain, type: weapon, family: kusarigama, stage: 7, stats: {attack: 28}, trait: Bind, price: 15000, hit: 30, crit: 45}
-- {id: orochi, name: Orochi, type: weapon, family: kusarigama, stage: 8, stats: {attack: 34}, trait: 'Bind, with a poison touch', price: 38000, hit: 40, crit: 60}
+- {id: orochi, name: Orochi, type: weapon, family: kusarigama, stage: 8, stats: {attack: 34}, trait: 'Bind, with a poison touch', price: 38000, hit: 40, crit: 60, onHit: {status: poison, chance: 30}}
 - {id: harvest_sickle, name: Harvest Sickle, type: weapon, family: scythe, stage: 6, stats: {attack: 24}, trait: A kill restores some of the user's points, price: 8400, hit: 20, crit: 26}
-- {id: reapers_scythe, name: Reaper's Scythe, type: weapon, family: scythe, stage: 7, stats: {attack: 36}, trait: Instant kill chance on a weak foe, price: 16000, hit: 15, crit: 45}
-- {id: soul_scythe, name: Soul Scythe, type: weapon, family: scythe, stage: 8, stats: {attack: 40}, trait: Drains HP on each hit, price: 39000, hit: 20, crit: 60}
+- {id: reapers_scythe, name: Reaper's Scythe, type: weapon, family: scythe, stage: 7, stats: {attack: 36}, trait: Instant kill chance on a weak foe, price: 16000, hit: 15, crit: 45, slay: {chance: 15, maxHp: 600}}
+- {id: soul_scythe, name: Soul Scythe, type: weapon, family: scythe, stage: 8, stats: {attack: 40}, trait: Drains HP on each hit, price: 39000, hit: 20, crit: 60, drain: 0.25}
 - {id: flintlock, name: Flintlock, type: weapon, family: pistol, stage: 6, stats: {attack: 24}, price: 8400, hit: 25, crit: 24}
 - {id: duelling_pistol, name: Duelling Pistol, type: weapon, family: pistol, stage: 7, stats: {attack: 25}, price: 14000, hit: 30, crit: 60}
 - {id: gravity_pistol, name: Gravity Pistol, type: weapon, family: pistol, stage: 8, stats: {attack: 30}, price: 34000, hit: 40, crit: 80}
@@ -84,15 +84,15 @@
 - {id: chrono_orb, name: Chrono Orb, type: weapon, family: orb, stage: 7, stats: {attack: 10}, trait: Cast time down, price: 5000, hit: 25, crit: 20}
 - {id: palantir, name: Palantir, type: weapon, family: orb, stage: 8, stats: {attack: 14}, trait: Costs down, price: 14000, hit: 35, crit: 30}
 - {id: motley, name: Motley, type: armor, slot: armor, line: costume, stage: 1, stats: {defense: 3}, price: 36, weight: 1, plural: Motley, article: ''}
-- {id: silk_raiment, name: Silk Raiment, type: armor, slot: armor, line: costume, stage: 3, stats: {defense: 8}, trait: Evasion up, price: 480, weight: 1}
+- {id: silk_raiment, name: Silk Raiment, type: armor, slot: armor, line: costume, stage: 3, stats: {defense: 8}, trait: Evasion up, price: 480, weight: 1, bonus: {evade: 8}}
 - {id: troubadours_doublet, name: Troubadour's Doublet, type: armor, slot: armor, line: costume, stage: 5, stats: {defense: 14}, trait: Songs and dances stronger, price: 6300, weight: 1}
-- {id: mirage_veil, name: Mirage Veil, type: armor, slot: armor, line: costume, stage: 7, stats: {defense: 22}, trait: Evasion up, price: 29000, weight: 1}
+- {id: mirage_veil, name: Mirage Veil, type: armor, slot: armor, line: costume, stage: 7, stats: {defense: 22}, trait: Evasion up, price: 29000, weight: 1, bonus: {evade: 16}}
 - {id: prism_raiment, name: Prism Raiment, type: armor, slot: armor, line: costume, stage: 8, stats: {defense: 30}, trait: 'Resists fire, ice and lightning', price: 45000, weight: 1, resist: [fire, ice, lightning]}
-- {id: wolf_pelt, name: Wolf Pelt, type: armor, slot: armor, line: hide, stage: 1, stats: {defense: 4}, trait: HP up, price: 48, weight: 1}
-- {id: bear_hide, name: Bear Hide, type: armor, slot: armor, line: hide, stage: 3, stats: {defense: 10}, trait: HP up, price: 600, weight: 2}
-- {id: gigas_hide, name: Gigas Hide, type: armor, slot: armor, line: hide, stage: 5, stats: {defense: 20}, trait: 'HP up, resists ice', price: 9000, weight: 4, resist: [ice]}
-- {id: dragonhide, name: Dragonhide, type: armor, slot: armor, line: hide, stage: 7, stats: {defense: 30}, trait: 'HP up, resists fire', price: 39000, weight: 6, resist: [fire]}
-- {id: behemoth_hide, name: Behemoth Hide, type: armor, slot: armor, line: hide, stage: 8, stats: {defense: 36}, trait: HP up, price: 54000, weight: 7}
+- {id: wolf_pelt, name: Wolf Pelt, type: armor, slot: armor, line: hide, stage: 1, stats: {defense: 4}, trait: HP up, price: 48, weight: 1, bonus: {hp: 10}}
+- {id: bear_hide, name: Bear Hide, type: armor, slot: armor, line: hide, stage: 3, stats: {defense: 10}, trait: HP up, price: 600, weight: 2, bonus: {hp: 30}}
+- {id: gigas_hide, name: Gigas Hide, type: armor, slot: armor, line: hide, stage: 5, stats: {defense: 20}, trait: 'HP up, resists ice', price: 9000, weight: 4, resist: [ice], bonus: {hp: 50}}
+- {id: dragonhide, name: Dragonhide, type: armor, slot: armor, line: hide, stage: 7, stats: {defense: 30}, trait: 'HP up, resists fire', price: 39000, weight: 6, resist: [fire], bonus: {hp: 70}}
+- {id: behemoth_hide, name: Behemoth Hide, type: armor, slot: armor, line: hide, stage: 8, stats: {defense: 36}, trait: HP up, price: 54000, weight: 7, bonus: {hp: 80}}
 - {id: oilskin_coat, name: Oilskin Coat, type: armor, slot: armor, line: longcoat, stage: 1, stats: {defense: 4}, price: 48, weight: 1}
 - {id: duster, name: Duster, type: armor, slot: armor, line: longcoat, stage: 3, stats: {defense: 10}, price: 600, weight: 2}
 - {id: buff_coat, name: Buff Coat, type: armor, slot: armor, line: longcoat, stage: 4, stats: {defense: 15}, price: 3000, weight: 4}
@@ -100,9 +100,9 @@
 - {id: admirals_coat, name: Admiral's Coat, type: armor, slot: armor, line: longcoat, stage: 7, stats: {defense: 30}, price: 39000, weight: 8}
 - {id: skyfarers_greatcoat, name: Skyfarer's Greatcoat, type: armor, slot: armor, line: longcoat, stage: 8, stats: {defense: 36}, trait: Resists lightning, resist: [lightning], price: 54000, weight: 9}
 - {id: training_gi, name: Training Gi, type: armor, slot: armor, line: garb, stage: 1, stats: {defense: 3}, price: 36}
-- {id: shinobi_garb, name: Shinobi Garb, type: armor, slot: armor, line: garb, stage: 4, stats: {defense: 12}, trait: Evasion up, price: 2400}
-- {id: masters_gi, name: Master's Gi, type: armor, slot: armor, line: garb, stage: 6, stats: {defense: 20}, trait: Speed up, price: 14000}
-- {id: tempest_hakama, name: Tempest Hakama, type: armor, slot: armor, line: garb, stage: 8, stats: {defense: 30}, trait: Evasion and speed up, price: 45000}
+- {id: shinobi_garb, name: Shinobi Garb, type: armor, slot: armor, line: garb, stage: 4, stats: {defense: 12}, trait: Evasion up, price: 2400, bonus: {evade: 10}}
+- {id: masters_gi, name: Master's Gi, type: armor, slot: armor, line: garb, stage: 6, stats: {defense: 20}, trait: Speed up, price: 14000, bonus: {agility: 10}}
+- {id: tempest_hakama, name: Tempest Hakama, type: armor, slot: armor, line: garb, stage: 8, stats: {defense: 30}, trait: Evasion and speed up, price: 45000, bonus: {evade: 16, agility: 10}}
 - {id: studded_leather, name: Studded Leather, type: armor, slot: armor, line: leather, stage: 4, stats: {defense: 12}, price: 2400, weight: 4}
 - {id: wyvern_leather, name: Wyvern Leather, type: armor, slot: armor, line: leather, stage: 7, stats: {defense: 24}, price: 31000, weight: 5}
 - {id: drakescale_jerkin, name: Drakescale Jerkin, type: armor, slot: armor, line: leather, stage: 8, stats: {defense: 30}, trait: Resists fire, resist: [fire], price: 45000, weight: 5}
@@ -119,29 +119,29 @@
 - {id: tool_roll, name: Tool Roll, type: armor, slot: shield, line: kit, stage: 2, trait: Devices and remedies stronger, price: 150, pending: trait}
 - {id: mythril_tools, name: Mythril Tools, type: armor, slot: shield, line: kit, stage: 5, trait: Devices and remedies stronger, price: 3000, pending: trait, plural: Mythril Tools, article: ''}
 - {id: masters_kit, name: Master's Kit, type: armor, slot: shield, line: kit, stage: 7, trait: 'Stronger, and shorter cooldowns', price: 10000, pending: trait}
-- {id: barbed_arrows, name: Barbed Arrows, type: armor, slot: shield, line: ammunition, stage: 3, trait: Crit up, price: 400, pending: trait, plural: Barbed Arrows, article: ''}
-- {id: flame_arrows, name: Flame Arrows, type: armor, slot: shield, line: ammunition, stage: 5, trait: Fire, price: 3000, pending: trait, plural: Flame Arrows, article: ''}
-- {id: silver_bolts, name: Silver Bolts, type: armor, slot: shield, line: ammunition, stage: 4, trait: Bonus against the undead, price: 1000, pending: trait, plural: Silver Bolts, article: ''}
-- {id: witchfire_bolts, name: Witchfire Bolts, type: armor, slot: shield, line: ammunition, stage: 7, trait: Bonus against magical enemies, price: 10000, pending: trait, plural: Witchfire Bolts, article: ''}
-- {id: fine_powder, name: Fine Powder, type: armor, slot: shield, line: ammunition, stage: 3, trait: Hit up, price: 400, pending: trait, plural: Fine Powder, article: ''}
-- {id: mythril_shot, name: Mythril Shot, type: armor, slot: shield, line: ammunition, stage: 6, trait: Attack up, price: 6000, pending: trait, plural: Mythril Shot, article: ''}
-- {id: paper_fan, name: Paper Fan, type: armor, slot: shield, line: fan, stage: 1, trait: Evasion up, price: 50, pending: trait}
-- {id: silk_fan, name: Silk Fan, type: armor, slot: shield, line: fan, stage: 4, trait: Evasion up, price: 1000, pending: trait}
-- {id: war_fan, name: War Fan, type: armor, slot: shield, line: fan, stage: 7, stats: {defense: 4}, trait: Evasion up, price: 3200}
+- {id: barbed_arrows, name: Barbed Arrows, type: armor, slot: shield, line: ammunition, stage: 3, trait: Crit up, price: 400, plural: Barbed Arrows, article: '', ammoFor: [bow], bonus: {crit: 10}}
+- {id: flame_arrows, name: Flame Arrows, type: armor, slot: shield, line: ammunition, stage: 5, trait: Fire, price: 3000, plural: Flame Arrows, article: '', ammoFor: [bow], element: fire}
+- {id: silver_bolts, name: Silver Bolts, type: armor, slot: shield, line: ammunition, stage: 4, trait: Bonus against the undead, price: 1000, plural: Silver Bolts, article: '', ammoFor: [crossbow], bonusVsFamily: undead}
+- {id: witchfire_bolts, name: Witchfire Bolts, type: armor, slot: shield, line: ammunition, stage: 7, trait: Bonus against magical enemies, price: 10000, plural: Witchfire Bolts, article: '', ammoFor: [crossbow], bonusVsFamily: magical}
+- {id: fine_powder, name: Fine Powder, type: armor, slot: shield, line: ammunition, stage: 3, trait: Hit up, price: 400, plural: Fine Powder, article: '', ammoFor: [musket, pistol], bonus: {hit: 10}}
+- {id: mythril_shot, name: Mythril Shot, type: armor, slot: shield, line: ammunition, stage: 6, trait: Attack up, price: 6000, plural: Mythril Shot, article: '', ammoFor: [musket, pistol], bonus: {attack: 4}}
+- {id: paper_fan, name: Paper Fan, type: armor, slot: shield, line: fan, stage: 1, trait: Evasion up, price: 50, bonus: {evade: 6}}
+- {id: silk_fan, name: Silk Fan, type: armor, slot: shield, line: fan, stage: 4, trait: Evasion up, price: 1000, bonus: {evade: 10}}
+- {id: war_fan, name: War Fan, type: armor, slot: shield, line: fan, stage: 7, stats: {defense: 4}, trait: Evasion up, price: 3200, bonus: {evade: 16}}
 - {id: travellers_cloak, name: Traveller's Cloak, type: armor, slot: shield, line: cloak, stage: 2, stats: {defense: 2}, price: 80}
-- {id: elven_cloak, name: Elven Cloak, type: armor, slot: shield, line: cloak, stage: 3, stats: {defense: 4}, trait: Evasion up, price: 240}
-- {id: pointed_hat, name: Pointed Hat, type: armor, slot: helmet, line: hat, stage: 1, stats: {defense: 1}, trait: Magic defence up, price: 15}
-- {id: tricorne, name: Tricorne, type: armor, slot: helmet, line: hat, stage: 4, stats: {defense: 3}, trait: Magic defence up, price: 300}
-- {id: sages_hat, name: Sage's Hat, type: armor, slot: helmet, line: hat, stage: 7, stats: {defense: 6}, trait: Magic defence up, price: 4800}
+- {id: elven_cloak, name: Elven Cloak, type: armor, slot: shield, line: cloak, stage: 3, stats: {defense: 4}, trait: Evasion up, price: 240, bonus: {evade: 8}}
+- {id: pointed_hat, name: Pointed Hat, type: armor, slot: helmet, line: hat, stage: 1, stats: {defense: 1}, trait: Magic defence up, price: 15, bonus: {magicDefense: 5}}
+- {id: tricorne, name: Tricorne, type: armor, slot: helmet, line: hat, stage: 4, stats: {defense: 3}, trait: Magic defence up, price: 300, bonus: {magicDefense: 10}}
+- {id: sages_hat, name: Sage's Hat, type: armor, slot: helmet, line: hat, stage: 7, stats: {defense: 6}, trait: Magic defence up, price: 4800, bonus: {magicDefense: 15}}
 - {id: leather_cowl, name: Leather Cowl, type: armor, slot: helmet, line: hood, stage: 2, stats: {defense: 2}, price: 80}
 - {id: plague_mask, name: Plague Mask, type: armor, slot: helmet, line: hood, stage: 5, stats: {defense: 4}, trait: Resists poison, price: 1200, resist: [poison_stone]}
-- {id: shinobi_mask, name: Shinobi Mask, type: armor, slot: helmet, line: hood, stage: 6, stats: {defense: 5}, trait: Resists status, price: 3000}
+- {id: shinobi_mask, name: Shinobi Mask, type: armor, slot: helmet, line: hood, stage: 6, stats: {defense: 5}, trait: Resists status, price: 3000, resist: [status]}
 - {id: headband, name: Headband, type: armor, slot: helmet, line: circlet, stage: 1, stats: {defense: 1}, price: 15}
 - {id: silver_tiara, name: Silver Tiara, type: armor, slot: helmet, line: circlet, stage: 5, stats: {defense: 4}, trait: Intelligence up, price: 1200}
 - {id: diadem, name: Diadem, type: armor, slot: helmet, line: circlet, stage: 7, stats: {defense: 6}, trait: A stat up, price: 4800}
 - {id: leather_bracers, name: Leather Bracers, type: armor, slot: hands, line: bracers, stage: 1, stats: {defense: 1}, price: 15, plural: Leather Bracers, article: ''}
-- {id: archers_bracers, name: Archer's Bracers, type: armor, slot: hands, line: bracers, stage: 4, stats: {defense: 2}, trait: Hit up, price: 200, plural: Archer's Bracers, article: ''}
-- {id: mythril_bracers, name: Mythril Bracers, type: armor, slot: hands, line: bracers, stage: 5, stats: {defense: 4}, trait: Crit up, price: 1200, plural: Mythril Bracers, article: ''}
+- {id: archers_bracers, name: Archer's Bracers, type: armor, slot: hands, line: bracers, stage: 4, stats: {defense: 2}, trait: Hit up, price: 200, plural: Archer's Bracers, article: '', bonus: {hit: 10}}
+- {id: mythril_bracers, name: Mythril Bracers, type: armor, slot: hands, line: bracers, stage: 5, stats: {defense: 4}, trait: Crit up, price: 1200, plural: Mythril Bracers, article: '', bonus: {crit: 10}}
 - {id: ember_ring, name: Ember Ring, type: armor, slot: hands, line: ring, stage: 5, stats: {defense: 4}, trait: Resists fire, price: 1200, resist: [fire]}
 - {id: rime_ring, name: Rime Ring, type: armor, slot: hands, line: ring, stage: 5, stats: {defense: 4}, trait: Resists ice, price: 1200, resist: [ice]}
 - {id: storm_ring, name: Storm Ring, type: armor, slot: hands, line: ring, stage: 6, stats: {defense: 4}, trait: Resists lightning, price: 2400, resist: [lightning]}

@@ -60,11 +60,11 @@ describe('pass RP: the Remix items and who may equip them', () => {
       expect(item.usableBy.length, rec.id).toBeGreaterThan(0);
       for (const c of item.usableBy) expect(ids.has(c), `${rec.id}: ${c}`).toBe(true);
       if (item.type === 'weapon') expect(typeof rec.hit === 'number' && typeof rec.crit === 'number', rec.id).toBe(true);
-      expect(item.description, rec.id).toMatch(/^[A-Z].*(ATK|DEF) \d+/);
+      expect(item.description, rec.id).toMatch(rec.stats?.defense === undefined && rec.type === 'armor' ? /^[A-Z][a-z]+\. \S/ : /^[A-Z].*(ATK|DEF) \d+/);
       expect(classicById.has(rec.id), `${rec.id} is also a classic id`).toBe(false);
     }
-    expect(pending.size).toBe(17);   // RP2 F6: the off-hand pieces with no stat wait for their trait
-    for (const i of remix) expect(!!i.pending, i.id).toBe(i.type === 'armor' && i.stats?.defense === undefined);
+    expect(pending.size).toBe(9);   // RP2 F6, RE1: the instruments, tomes and kits wait for their abilities
+    for (const i of remix) expect(!!i.pending, i.id).toBe(i.type === 'armor' && i.stats?.defense === undefined && !i.bonus && !i.ammoFor);
     const crit = (id: string) => remixById.get(id)!.crit!;   // RP2 F3: a "High crit" piece out-crits its family's step below
     expect(crit('killer_bow')).toBeGreaterThan(crit('mythril_bow'));
     expect(crit('moonring')).toBeGreaterThan(crit('mythril_chakram'));
@@ -235,10 +235,10 @@ describe('pass RP: the Remix drops', () => {
     }
   });
 
-  it('every sold piece has a dropper but three G1 body pieces and the Ogrekiller (more pieces than monsters at G1 and at G7; logged)', () => {
+  it('every sold piece has a dropper but four G1 pieces, the Ogrekiller and the Witchfire Bolts (more pieces than monsters at G1 and at G7; logged)', () => {
     const dropped = new Set(Object.values(drops.drops));
     const none = remix.filter((i) => sold.has(i.id) && !dropped.has(i.id)).map((i) => i.id);
-    expect(none.sort()).toEqual(['motley', 'ogrekiller', 'oilskin_coat', 'training_gi']);
+    expect(none.sort()).toEqual(['motley', 'ogrekiller', 'oilskin_coat', 'paper_fan', 'training_gi', 'witchfire_bolts']);
     expect(Object.values(drops.drops).some((i) => remixById.get(i)!.type === 'armor')).toBe(true);
   });
 });

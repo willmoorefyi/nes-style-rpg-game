@@ -196,15 +196,16 @@ export class Game {
 
   /** A brand-new game: empty party, no gold, items or flags, no map yet, play time 0. */
   resetState(): void {
+    const gameMode = RemixWorld.apply(this.nextGameMode ?? urlGameMode());   // first: the mode sets the party's size
     this.restoreState({
-      party: new PartyManager(),
+      party: new PartyManager(RemixWorld.partySize),
       inventory: new Inventory(),
       flags: new GameFlags(),
       currentMap: '',
       playerPosition: { x: 0, y: 0 },
       playTime: 0,
       boosts: defaultBoosts(),
-      gameMode: this.nextGameMode ?? urlGameMode(),
+      gameMode,
     });
     this.nextGameMode = null;
     this.pendingEntrance = null;

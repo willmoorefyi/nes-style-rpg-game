@@ -41,7 +41,7 @@ Remix is an overlay. No layout script, generated map or compiled map is edited f
 
 ## Not built (placement plan section 9)
 
-The Remix engine (five heroes, enemy multipliers), item traits and the pending off-hand pieces, the barbarian's penalties, new items for the stalled families, the Cat Claw retune, a mark in the shop list, new shop rooms. The review that led to pass RP2: `docs/REMIX_PLACEMENT_REVIEW.md`.
+The ATB battle, abilities and rows, the nine pieces that wait for an ability, new items for the stalled families, the Cat Claw retune, a mark in the shop list, new shop rooms. The review that led to pass RP2: `docs/REMIX_PLACEMENT_REVIEW.md`.
 
 ## Pass RP3: the top end (2026-12-21)
 
@@ -52,3 +52,14 @@ Plan, review and measured result: `docs/REMIX_PLACEMENT_PLAN.md` section 13.
 - **The Labrys** (G8 unique axe, 85 / 0 / 10) holds the Tusk Barrens gold chest; the Ogrekiller is G7, sold at Onrac and Gaia, with no dropper.
 - **Armour tops.** Studded Leather (G4), Mystic Robe (G5), Wyvern Leather (G7) are sold; the uniques Drakescale Jerkin, Robe of Stars, Behemoth Hide, Skyfarer's Greatcoat, Starsteel Hauberk and Crystal Plate lie in Cairnmoor, the Windworks, the Star Vaults and Castle Nocturne. 28 uniques, 83 changed chests. The optional G8 sites have no free deep chest left: a further unique needs a new group or a shallow chest (as the Drakescale Jerkin, exempt by name in `remixWorld.test.ts`).
 - **Art.** Card sheets `rw20` (Labrys) and `ri7` (the nine armour pieces), battle shape sheet `w26` (Labrys, the Ogrekiller's length, grip and scale), all drawn by ChatGPT from the usual packs.
+
+## Pass RE1: the engine's first part (2026-12-21)
+
+Plan, review fixes, decisions and measurements: `docs/REMIX_ENGINE_PLAN.md` (section 8 is the build).
+
+- **Rules** are the `rules:` block of `assets/data/remix/access.yaml`, read through `RemixWorld.rules` (null in Classic): `partySize` 5, `xp` / `gold` 1.25, `enemyHp` 1.5, `enemyDamage` 1.15, `text` (the opening's reworded lines), `weapons` (per-line weapon rules).
+- **Five heroes.** `RemixWorld.partySize` sizes the party (`Game.resetState` applies the mode before it builds the party); `RemixWorld.lineTaken` greys a class line already picked. Every party screen sizes itself by the party's length with the four-hero numbers unchanged: `partySprites.ts` (`PARTY5_X`, `PARTY5_FEET_Y`), `BattlePartyPanel`, `FieldHUD`, `PartyPanel`, `FieldLeaderScene`, `ShopDetailPanel`, the creation strip. Enemy targeting uses `FIVE_WEIGHTS` when five can be hit.
+- **Multipliers.** `src/data/remix/remixBattle.ts`: `remixEnemy` copies an enemy record with scaled HP and a `damageScale` (never write the cached record), `remixRewards` multiplies the Boosts. Both are called from `BattleTrigger` only.
+- **Weapon rules.** `remixClasses` writes `weaponRules` (family -> attack / hit / crit factors, or a `hitPercent` curve) onto the Remix class records; `CombatStats.ts` reads them, so the shop, the card and the battle agree. Now: the barbarian line off the axe and hammer, the arquebusier line's marksman curve with a gun. A new weapon family needs a row for the barbarian.
+- **Traits.** Item fields `bonus`, `ammoFor`, `onHit`, `drain`, `pierce`, `slay` (`types/remix.ts`, validated in `schemaValidationItems.ts`) beside the classic `bonusVsFamily`, `element`, `battleSpell`, `resist`. Worn bonuses: `gearBonus`; a strike's element and family: `strikeTraits`; after a hit: `src/battle/weaponTraits.ts`. `RemixWorld.describe` names only wired traits; the invariant test in `tests/systems/remixEngine.test.ts` fails on a trait that is neither wired, descriptive nor waiting.
+- **Scenarios.** `remix_five_battle`, `remix_five_field`.

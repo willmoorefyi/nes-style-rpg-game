@@ -7009,3 +7009,32 @@
   items: { labrys: 1, joyeuse: 1, masamune: 1, crystal_plate: 1, robe_of_stars: 1, opal_armlet: 1 }
   gold: 100
   enemies: []
+- id: remix_five_battle
+  name: RE1 - Remix, a party of five in battle (ogres)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: knight, name: KNT, level: 20, equipment: [mythril_sword, mythril_armor], spells: [] }
+    - { class: berserker, name: BSK, level: 20, equipment: [masamune], spells: [] }
+    - { class: dragoon, name: DRG, level: 20, equipment: [], spells: [] }
+    - { class: rifleman, name: RIF, level: 20, equipment: [mythril_musket, fine_powder], spells: [] }
+    - { class: white_wizard, name: WHW, level: 20, equipment: [], spells: [cure] }
+  items: { potion: 3 }
+  gold: 100
+  enemies: [ogre, ogre, hill_gigas]
+- id: remix_five_field
+  name: RE1 - Remix, a party of five on the field (Cornelia weapon shop)
+  mode: field
+  gameMode: remix
+  map: cornelia-weapon-shop
+  spawn: [2, 6]
+  facing: up
+  party:
+    - { class: warrior, name: WAR, level: 3, equipment: [rapier, chain_mail], spells: [] }
+    - { class: barbarian, name: BRB, level: 3, equipment: [], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 3, equipment: [], spells: [] }
+    - { class: hunter, name: HUN, level: 3, equipment: [], spells: [] }
+    - { class: white_mage, name: WHM, level: 3, equipment: [], spells: [] }
+  items: { potion: 2 }
+  gold: 500
+  enemies: []

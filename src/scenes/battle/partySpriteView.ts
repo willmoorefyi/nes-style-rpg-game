@@ -39,7 +39,7 @@ export class PartySpriteView {
 
   create(layer: Container): void {
     for (let i = 0; i < this.party.length; i++) {
-      const built = buildPartySprite(this.party[i], i);
+      const built = buildPartySprite(this.party[i], i, this.party.length);
       layer.addChild(built.sprite);
       this.sprites.push(built.sprite);
       this.arts.push(built.art);
@@ -54,7 +54,7 @@ export class PartySpriteView {
   upgrade(swap: (i: number, next: Container) => void): void {
     for (let i = 0; i < this.sprites.length; i++) {
       if (this.arts[i]) continue;
-      const built = buildPartySprite(this.party[i], i);
+      const built = buildPartySprite(this.party[i], i, this.party.length);
       if (!built.art) continue;
       this.arts[i] = built.art;
       swap(i, built.sprite);

@@ -5,6 +5,7 @@
  * copies; the classic records are never changed.
  */
 import type { CharacterClassData, ItemData } from '../../types/index.js';
+import type { WeaponRule } from '../../types/classic.js';
 import type { RemixAccess, RemixAccessRow, RemixRetune } from '../../types/remix.js';
 
 /** The class ids a row of access.yaml names: both classes of its `lines`, the promoted class of its `promoted`. */
@@ -56,11 +57,30 @@ export function classicGear(items: readonly ItemData[], access: RemixAccess): Ma
   return out;
 }
 
-/** The class records Remix changes: a class outside the `unarmed` lines loses the monk's unarmed rule (F2). */
+/** The class records Remix changes: a class outside the `unarmed` lines loses the monk's unarmed rule (F2), and a
+ *  class of a `rules.weapons` row gains its weapon rules (pass RE1). */
 export function remixClasses(classes: readonly CharacterClassData[], access: RemixAccess): Map<string, CharacterClassData> {
   const keep = new Set(access.unarmed.flatMap((l) => access.lines[l] ?? []));
-  return new Map(classes.filter((c) => c.unarmedMartial && !keep.has(c.id))
-    .map((c) => [c.id, { ...c, unarmedMartial: false }]));
+  const rules = new Map<string, Record<string, WeaponRule>>();
+  for (const { lines, families, ...rule } of access.rules?.weapons ?? []) {
+    for (const id of lines.flatMap((l) => access.lines[l] ?? [])) {
+      const own = rules.get(id) ?? {};
+      for (const f of families) own[f] = rule;
+      rules.set(id, own);
+    }
+  }
+  const out = new Map<string, CharacterClassData>();
+  for (const c of classes) {
+    const unarm = c.unarmedMartial && !keep.has(c.id);
+    const weaponRules = rules.get(c.id);
+    if (unarm || weaponRules) out.set(c.id, { ...c, ...(unarm ? { unarmedMartial: false } : {}), ...(weaponRules ? { weaponRules } : {}) });
+  }
+  return out;
+}
+
+/** The line of a class (its `lines` key), or undefined. */
+export function lineOf(classId: string, access: RemixAccess): string | undefined {
+  return Object.keys(access.lines).find((l) => access.lines[l].includes(classId));
 }
 
 interface Wearer {

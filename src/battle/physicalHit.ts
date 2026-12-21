@@ -5,6 +5,7 @@ import { attackLine, resolveEnemyAttack, resolvePartyAttack } from './PhysicalAt
 import { setEnemyHp } from './enemyHp.js';
 import { executeSlam } from './slamAttack.js';
 import { applyAttackStatus } from './attackStatus.js';
+import { applyWeaponTraits } from './weaponTraits.js';
 
 /**
  * The physical hits of a battle (docs/CHAOS_FORMS_PLAN.md 2.2 item 8, A3): a party member's Fight and an enemy's
@@ -45,6 +46,7 @@ export function executePartyAttack(deps: PhysicalHitDeps, actorId: string, targe
   setEnemyHp(target, Math.max(0, target.currentHp - result.damage));
   deps.say(attackLine(actor.name, target.displayName, result));
   deps.damage({ targetId, damage: result.damage, isHeal: false, isCrit: result.critical });
+  applyWeaponTraits(deps, actor, actorId, target, result);   // pass RE1: slay, drain, touch (Remix weapons only)
   if (target.currentHp <= 0) deps.say(`${target.displayName} defeated!`);
 }
 

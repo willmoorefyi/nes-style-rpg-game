@@ -1,6 +1,7 @@
 import type { Game } from '../core/Game.js';
 import { dropLines, rollDrop } from './remixDrops.js';
 import { RemixWorld } from '../data/remix/RemixWorld.js';
+import { remixEnemy, remixRewards } from '../data/remix/remixBattle.js';
 import type { EnemyData } from '../types/index.js';
 import { BattleScene, type BattleSceneDeps, type BattleSceneConfig } from '../scenes/BattleScene.js';
 import { GameOverScene } from '../scenes/GameOverScene.js';
@@ -86,14 +87,14 @@ export class BattleTrigger {
   async triggerBattle(enemyIds: string[], bossConfig?: BossBattleConfig, background?: string,
                       enemyAi?: EnemyAiPatterns, enemyStatus?: Record<number, StatusEffect[]>,
                       options: TriggerOptions = {}): Promise<void> {
-    const enemies = await this.loadEnemyData(enemyIds);
+    const enemies = (await this.loadEnemyData(enemyIds)).map((e) => remixEnemy(e, RemixWorld.rules));   // RE1: copies
     if (enemies.length === 0) return;
 
     const party = [...this.game.party.all];
     if (party.length === 0) return;
     for (const e of enemies) this.game.gameFlags.set(seenFlag(e.id));   // the bestiary's seen marks (BS-2)
     // CHAOS_FORMS_PLAN 2.2: the form records load with the battle (Retry restarts from the root, D-U8)
-    const forms = formChain(enemies, [...this.enemyDataCache.values()]);
+    const forms = formChain(enemies, [...this.enemyDataCache.values()]).map((e) => remixEnemy(e, RemixWorld.rules));
     this.watchForms();
 
     const { onEnd, enemyHp, random } = options;
@@ -122,7 +123,7 @@ export class BattleTrigger {
       enemyAi,
       enemyStatus,
       music: bossConfig?.isBoss ? 'boss' : undefined,
-      boosts: battleBoosts(this.game.boosts),
+      boosts: remixRewards(battleBoosts(this.game.boosts), RemixWorld.rules),
       ...(forms.length > 0 ? { forms } : {}),
       ...(enemyHp ? { enemyHp } : {}),
     };

@@ -98,7 +98,9 @@ export class PartyPanel extends Window {
   refresh(members: readonly Character[], lead: Character | null = null): void {
     for (const child of this.rowsContainer.removeChildren()) child.destroy();
     this.data = members.map((m) => partyRowData(m, m === lead));
-    this.data.forEach((row, i) => this.rowsContainer.addChild(this.drawRow(row, i * this.rowHeight)));
+    // pass RE1: a party of five shares the four rows' height (134 px rows; a row's three lines use 104)
+    const pitch = members.length > 4 ? Math.floor((4 * this.rowHeight) / members.length) : this.rowHeight;
+    this.data.forEach((row, i) => this.rowsContainer.addChild(this.drawRow(row, i * pitch)));
   }
 
   private drawRow(row: PartyRowData, y: number): Container {

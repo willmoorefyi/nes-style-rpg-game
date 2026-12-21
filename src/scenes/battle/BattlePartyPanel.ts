@@ -79,8 +79,8 @@ export class BattlePartyPanel {
     this.refresh();
   }
 
-  /** Four rows share the content height. */
-  get rowHeight(): number { return Math.floor(this.window.contentHeight / 4); }
+  /** Four rows share the content height (five in a party of five, pass RE1). */
+  get rowHeight(): number { return Math.floor(this.window.contentHeight / Math.max(4, this.party.length)); }
 
   /** Redraw names and status tags from the party; a changed HP starts rolling toward the new value (6b). */
   refresh(): void {

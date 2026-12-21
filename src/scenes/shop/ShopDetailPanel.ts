@@ -72,12 +72,15 @@ export class ShopDetailPanel {
 
     const cx = this.window.contentX;
     let y = this.card.position.y + this.card.cardHeight + PARTY_GAP;
+    // pass RE1: a party of five closes its lines up when the card leaves less than five full lines
+    const room = this.window.contentY + this.window.contentHeight - y;
+    const step = party.length > 4 ? Math.min(CARD_LINE_STEP, Math.floor(room / party.length)) : CARD_LINE_STEP;
     const addLine = (text: string, color: number = 0xffffff): void => {
       const bt = new BitmapText({ text, style: { fontFamily: NES_FONT, fontSize: FONT_SIZE, fill: color } });
       bt.position.set(cx, y);
       this.window.addChild(bt);
       this.texts.push(bt);
-      y += CARD_LINE_STEP;
+      y += step;
     };
 
     // One line per member: `NAME  ATK cur->new  +d` (MS-5), so four members fit the panel.

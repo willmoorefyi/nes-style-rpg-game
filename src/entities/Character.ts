@@ -5,7 +5,7 @@ import { StatusTracker, type StatusEffect } from '../battle/StatusEffects.js';
 import { equipClassOf, slotOf } from './EquipmentRules.js';
 import { maxChargesFor, SPELL_LEVELS } from './SpellCharges.js';
 import { levelForXp, MAX_LEVEL, xpToReach } from './ExperienceTable.js';
-import { partyAttack } from '../battle/CombatStats.js';
+import { gearBonus, partyAttack } from '../battle/CombatStats.js';
 
 export interface CharacterData {
   name: string;
@@ -55,7 +55,7 @@ export class Character {
 
   get level(): number { return this._level; }
   get xp(): number { return this._xp; }
-  get currentHp(): number { return this._currentHp; }
+  get currentHp(): number { return Math.min(this._currentHp, this.maxHp); }   // RE1: gear HP may come off
   set currentHp(v: number) { this._currentHp = Math.max(0, Math.min(v, this.maxHp)); }
 
   get baseStats(): StatBlock {
@@ -72,13 +72,13 @@ export class Character {
     };
   }
 
-  get maxHp(): number { return this.baseStats.hp; }
+  get maxHp(): number { return this.baseStats.hp + gearBonus(this, 'hp'); }
 
   /** `attack` is the battle number (FF1 `partyAttack`); `defense` is the armour sum plus buffs. */
   get stats(): StatBlock & { attack: number; defense: number } {
     let defense = this.getBuffAmount('defense');
     for (const item of this.equipment.values()) defense += item?.stats?.defense ?? 0;
-    return { ...this.baseStats, attack: partyAttack(this), defense };
+    return { ...this.baseStats, agility: this.baseStats.agility + gearBonus(this, 'agility'), attack: partyAttack(this), defense };
   }
 
   getEquipped(slot: EquipmentSlot): ItemData | null {

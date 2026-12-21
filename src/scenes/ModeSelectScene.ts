@@ -11,7 +11,7 @@ import type { GameMode } from '../types/remix.js';
 /** The two modes as the screen words them (pass RP, docs/REMIX_PLACEMENT_PLAN.md 2). */
 export const MODE_CHOICES: ReadonlyArray<{ mode: GameMode; label: string; lines: [string, string] }> = [
   { mode: 'classic', label: 'Classic', lines: ['The quest as it was: the old shops and chests.', 'New classes use the gear of the class they copy.'] },
-  { mode: 'remix', label: 'Remix', lines: ['New arms and armour in shops, chests and spoils.', 'A preview: four heroes, classic battles.'] },
+  { mode: 'remix', label: 'Remix', lines: ['New arms and armour in shops, chests and spoils.', 'Five heroes, one of each class. Stronger foes.'] },
 ];
 /** Pass RP2: said under the window. */
 export const MODE_NOTE = 'The mode is fixed for the save.';

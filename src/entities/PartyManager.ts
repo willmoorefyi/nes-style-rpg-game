@@ -10,7 +10,8 @@ export class PartyManager {
   private _gold = 0;
   /** The member the player chose to lead on the field (QOL leader); null = the default rule (the first living). */
   private _fieldLeader: Character | null = null;
-  readonly maxSize = 4;
+  /** The most heroes: 4, or the Remix party's 5 (pass RE1; the caller passes the mode's size). */
+  constructor(readonly maxSize = 4) {}
 
   add(character: Character): boolean {
     if (this.members.length >= this.maxSize) return false;
@@ -79,7 +80,7 @@ export class PartyManager {
 
   /** A missing or invalid `fieldLeader` (a save from before QOL leader) loads with none chosen. */
   static fromJSON(data: { members: CharacterSaveData[]; gold: number; fieldLeader?: number }): PartyManager {
-    const party = new PartyManager();
+    const party = new PartyManager(Math.max(4, data.members.length));
     for (const memberData of data.members) {
       const char = Character.fromJSON(memberData);
       if (char) party.members.push(char);

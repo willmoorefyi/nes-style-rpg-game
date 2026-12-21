@@ -5,12 +5,15 @@ export interface AITarget {
 
 /** FF1 enemy targeting: slot weights 4/2/1/1 (50 / 25 / 12.5 / 12.5 %), over the living, in party order. */
 export const FRONT_WEIGHTS: readonly number[] = [4, 2, 1, 1];
+/** Pass RE1: a party of five (Remix): three in front at 25 %, two behind at 12.5 % (REMIX_MODE_PLAN 4.11). */
+export const FIVE_WEIGHTS: readonly number[] = [2, 2, 2, 1, 1];
+const weightsFor = (size: number): readonly number[] => (size > 4 ? FIVE_WEIGHTS : FRONT_WEIGHTS);
 
 /** Weighted pick over the living targets; each keeps the weight of its slot (`weights[i]`, 1 past the end). */
 export function selectTarget(
   targets: AITarget[],
   rng: () => number = Math.random,
-  weights: readonly number[] = FRONT_WEIGHTS,
+  weights: readonly number[] = weightsFor(targets.length),
 ): AITarget | null {
   const living = targets
     .map((t, i) => ({ t, w: t.isAlive ? weights[i] ?? 1 : 0 }))

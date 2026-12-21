@@ -17,15 +17,16 @@ chests:
   CHEST_CS07_COCOON_GLADE: {item: steel_chakram}            # elf-webwood, was potion
   CHEST_CS08_GULLET: {item: iron_mace}                      # elf-gloam-b2, was antidote
   CHEST_ERT_O_HALL_6: {item: main_gauche}                   # dwarf-hall, was potion
-  CHEST_ERT_O_HALL_7: {item: buff_coat}                     # dwarf-hall, was antidote
+  CHEST_ERT_O_HALL_7: {item: silver_bolts}                  # dwarf-hall, was antidote
   CHEST_ERT_D_B1_CRAWL: {item: war_hammer}                  # cavern-earth-b1, was potion
-  CHEST_ERT_D_B2_EAST_SHORE: {item: archers_bracers}        # cavern-earth-b2, was antidote
+  CHEST_ERT_D_B1_ORE: {item: archers_bracers}               # cavern-earth-b1, was tent
+  CHEST_ERT_D_B2_EAST_SHORE: {item: shinobi_garb}           # cavern-earth-b2, was antidote
   CHEST_ERT_D_B2_WEST_SHORE: {item: morning_star}           # cavern-earth-b2, was potion
   CHEST_ERT_D_B4_ICEFALL: {item: tricorne}                  # cavern-earth-b4, was potion
   CHEST_ERT_T_VINTNER: {item: zweihander}                   # melmond-house-vintner, was soft
   CHEST_CS09_WEST_PLATFORM_A: {item: studded_leather}       # ert-deepmine-b3, was antidote
   CHEST_CS10_COOPERS_STORE: {item: arbalest}                # ert-undercroft-b1, was tent
-  CHEST_CS11_FOWLERS_HUT: {item: shinobi_garb}              # ert-basilisk-mire, was potion
+  CHEST_CS11_FOWLERS_HUT: {item: silk_fan}                  # ert-basilisk-mire, was potion
   CHEST_CS28_GALLERY: {item: halberd}                       # ert-millrace-b3, was cabin
   CHEST_FIR_T_POTTER: {item: mythril_rapier}                # crescent-house-potter, was soft
   CHEST_FIR_D1_FLANK_WEST: {item: mythril_mace}             # gurgu-b1, was potion

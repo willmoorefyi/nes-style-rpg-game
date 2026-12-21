@@ -12,8 +12,8 @@ import { ShopRegistry } from '../ShopRegistry.js';
 import { foundText } from '../../systems/pickupText.js';
 import type { ItemData, MapNPC, ShopData } from '../../types/index.js';
 import { ClassRegistry } from '../ClassRegistry.js';
-import { classesOf, classicGear, remixClasses } from './remixAccess.js';
-import type { GameMode, RemixAccess, RemixDrops, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
+import { classesOf, classicGear, lineOf, remixClasses } from './remixAccess.js';
+import type { GameMode, RemixAccess, RemixBonus, RemixDrops, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
 
 export { classesOf };
 
@@ -30,14 +30,33 @@ export interface RemixFiles {
 
 const words = (id: string): string => id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
-/** The help line of a Remix record, in the classic style: "Spear. ATK 9, hit +15, crit 5." No unwired trait is named. */
+const BONUS_WORDS: Array<[keyof RemixBonus, string]> = [['attack', 'ATK'], ['hit', 'Hit'], ['crit', 'Crit'], ['evade', 'Evade'],
+  ['hp', 'HP'], ['agility', 'AGI'], ['magicDefense', 'M.Def']];
+
+/** What a record's wired traits do, in the help line's words (pass RE1); an unwired trait is not named. */
+function traitWords(item: ItemData): string[] {
+  const out: string[] = [];
+  if (item.battleSpell) out.push(`Use: ${item.battleSpell.toUpperCase()}`);
+  for (const [key, word] of BONUS_WORDS) if (item.bonus?.[key]) out.push(`${word} +${item.bonus[key]}`);
+  if (item.bonusVsFamily) out.push(`Strong vs ${item.bonusVsFamily}`);
+  if (item.element) out.push(`${words(item.element)}`);
+  if (item.onHit) out.push(`${words(item.onHit.status)} touch`);
+  if (item.drain) out.push('Drains HP');
+  if (item.pierce) out.push('Pierces armour');
+  if (item.slay) out.push('May slay the weak');
+  if (item.resist?.length) out.push(`Resists ${item.resist.join(', ')}`);
+  if (item.ammoFor) out.push(`With a ${item.ammoFor.join(' or ')}`);
+  return out;
+}
+
+/** The help line of a Remix record, in the classic style: "Spear. ATK 9, hit +15, crit 5. Strong vs aquatic." */
 function describe(item: ItemData): string {
   const s = item.stats;
   const nums = item.type === 'weapon'
     ? [`ATK ${s.attack ?? 0}`, `hit +${item.hit ?? 0}`, `crit ${item.crit ?? 0}`]
-    : [`DEF ${s.defense ?? 0}`, ...(item.weight ? [`evade -${item.weight}`] : [])];
-  const resist = item.resist?.length ? ` Resists ${item.resist.join(', ')}.` : '';
-  return `${words(String(item.type === 'weapon' ? item.family : item.line))}. ${nums.join(', ')}.${resist}`;
+    : [...(s.defense !== undefined || !item.bonus ? [`DEF ${s.defense ?? 0}`] : []), ...(item.weight ? [`evade -${item.weight}`] : [])];
+  const head = words(String(item.type === 'weapon' ? item.family : item.line));
+  return [head, ...(nums.length ? [nums.join(', ')] : []), ...traitWords(item)].join('. ') + '.';
 }
 
 /** A Remix record as a real item: who may equip it (by own class id, access.yaml), its help line, and whether it is
@@ -112,6 +131,20 @@ export class RemixWorld {
     ShopRegistry.setOverlay(remix ? this.shops : null);
     this.current = remix ? 'remix' : 'classic';
     return this.current;
+  }
+
+  /** Pass RE1: the mode's numbers (null in Classic), and the party's size. */
+  static get rules(): RemixRules | null { return this.current === 'remix' ? this.access?.rules ?? null : null; }
+  static get partySize(): number { return this.rules?.partySize ?? 4; }
+  /** A story line as Remix words it (`rules.text`: the lines that count four heroes); Classic: the line itself. */
+  static reword = (text: string): string =>
+    (RemixWorld.rules?.text ?? []).reduce((t, [from, to]) => t.replace(from, to), text);
+  /** True when `classId`'s line already has a hero among `picked` (D-RX45; never in Classic). */
+  static lineTaken(classId: string, picked: readonly string[]): boolean {
+    const access = this.current === 'remix' ? this.access : null;
+    if (!access) return false;
+    const line = lineOf(classId, access);
+    return line !== undefined && picked.some((id) => lineOf(id, access) === line);
   }
 
   /** The drop table in force (null in Classic). */
