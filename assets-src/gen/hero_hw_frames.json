@@ -3286,7 +3286,7 @@
    "id": "hw44-bare-itemcast-red_wizard"
   },
   "summoner": {
-   "doc": "the summoner's WALK_C knife copy from the redo W-fix_walk_c-rod_knife-r2_a (third fix round, 2026-12-20)",
+   "doc": "the summoner's command keys 1 and 3: the staff's tip up (hand audit, 2026-12-21)",
    "entry": "b3eedb977a31cce164d7bed5d8286368db919f9c",
    "frames": {
     "atk_follow": "bed18ecc.711da1fc.be0cd43c",
@@ -3309,12 +3309,12 @@
     "kneel_b": "f3d1ea02.711da1fc.70ee0c20",
     "kneel_in1": "c5cb5e52.711da1fc.6ecc30a1",
     "kneel_in2": "4489214a.711da1fc.e862e8c3",
-    "mv_command_b1": "c7d62555.711da1fc.53a8fa14",
-    "mv_command_b2": "5827dbd2.1010a822.30636d99",
-    "mv_command_b3": "e53a0096.711da1fc.adf72bbe",
-    "mv_command_k1": "b7ad08f3.711da1fc.2a619fc3",
+    "mv_command_b1": "c7d62555.711da1fc.fa407dd4",
+    "mv_command_b2": "5827dbd2.d5057a0f.52533511",
+    "mv_command_b3": "e53a0096.711da1fc.1b9e0ba4",
+    "mv_command_k1": "b7ad08f3.711da1fc.869c0af5",
     "mv_command_k2": "2b109911.ac5f322d.051f4e61",
-    "mv_command_k3": "cb1b69db.711da1fc.f2f9862d",
+    "mv_command_k3": "cb1b69db.711da1fc.dcc3746b",
     "mv_cut_b1": "76e9a546.711da1fc.ccb03c3c",
     "mv_cut_b2": "498e6f7b.711da1fc.3a503b46",
     "mv_cut_b3": "bbe33dde.711da1fc.95ea51f2",
@@ -3343,8 +3343,8 @@
     "walk_c": "6d0488cd.711da1fc.54493c8a",
     "walk_d": "a8ee9e99.711da1fc.584b8e6a"
    },
-   "hold": "54d3804d749bbce4c09f1fcdd0d648dc6daf22d0",
-   "id": "ra-f3-summoner-knife"
+   "hold": "888957b8401ea0f855339790ae73e239da032d06",
+   "id": "ra-audit-summoner-command"
   },
   "thief": {
    "doc": "D-HW44 bare copies: bodies of the named keys from the sheets' bare copies (hero_hw_bare.py), grips from the rod copies",

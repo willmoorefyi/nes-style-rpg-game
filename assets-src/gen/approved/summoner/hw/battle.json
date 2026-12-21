@@ -1558,9 +1558,9 @@
   "mv_command_k1": {
    "at": [
     18.89,
-    43.24
+    41.74
    ],
-   "angle": 270.02,
+   "angle": 90.02,
    "hand": "n",
    "z": "back",
    "residual": 0.539,
@@ -1568,14 +1568,14 @@
    "rod_length": 55.5,
    "types": {
     "pole": {
-     "angle": 270.02,
+     "angle": 90.02,
      "rel": 0.0,
      "rod_length": 55.5,
-     "frac": 0.456,
+     "frac": 0.544,
      "z": "back"
     }
    },
-   "frac": 0.456,
+   "frac": 0.544,
    "fit": {
     "ok": true,
     "forearm": 88.8,
@@ -1586,7 +1586,7 @@
     "offset": 0.0,
     "align": "rod",
     "n": 25,
-    "slide": 0.5
+    "slide": 1.0
    },
    "fist": []
   },
@@ -1773,9 +1773,9 @@
   "mv_command_k3": {
    "at": [
     19.86,
-    39.3
+    37.8
    ],
-   "angle": 270.03,
+   "angle": 90.03,
    "hand": "n",
    "z": "back",
    "residual": 0.523,
@@ -1783,14 +1783,14 @@
    "rod_length": 55.8,
    "types": {
     "pole": {
-     "angle": 270.03,
+     "angle": 90.03,
      "rel": 0.0,
      "rod_length": 55.8,
-     "frac": 0.38,
+     "frac": 0.62,
      "z": "back"
     }
    },
-   "frac": 0.38,
+   "frac": 0.62,
    "fit": {
     "ok": true,
     "forearm": 89.23,
@@ -1801,7 +1801,7 @@
     "offset": 0.0,
     "align": "rod",
     "n": 25,
-    "slide": 0.5
+    "slide": 1.0
    },
    "fist": []
   },

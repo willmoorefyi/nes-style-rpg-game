@@ -5549,6 +5549,10 @@ summoner:
       model_heights: {MV_COMMAND_K1: 72, MV_COMMAND_K2: 72, MV_COMMAND_K3: 72}
       scale: 4.0
     marker: rod
+    # hand-set (hand audit, 2026-12-21): the staff stands upright on keys 1 and 3, its tip up; the tip's cyan is too
+    # pale for the reader, which then took the longer side past the fist (the lower one) for the tip: the staff was
+    # drawn head down
+    rod_angles: {MV_COMMAND_K1: 90.0, MV_COMMAND_K3: 90.0}
     sha256: de6b37e0c9822e8daabc3b3c3530eca9dd92aeccf2426ab826502fcce707d06a
     sheet: E
     tool: ChatGPT (user Drive pipeline)
