@@ -2755,7 +2755,7 @@
    "id": "ra-f2-gravity_adept-d2"
   },
   "hunter": {
-   "doc": "pass RA, first feedback round: the hunter's KNEEL from a one-figure fix render (sheet A fix kneel: the rod low and trailing behind; kneel and its derived kneel_in1, kneel_in2, kneel_b change, every other frame as at RA2)",
+   "doc": "pass RA-F, second fix round: the hunter's sheet D long-gun copy from D-rod_longgun-r2",
    "entry": "a586b91c8a38793f85be7f30078223e8cd454c96",
    "frames": {
     "atk_follow": "bf05cafb.711da1fc.66df1428",
@@ -2800,8 +2800,8 @@
     "walk_c": "0a3b12d4.711da1fc.2a2da39d",
     "walk_d": "87c616b6.711da1fc.1b6ea463"
    },
-   "hold": "0e29fb143d1d5e446cd031020777c89ae9a1e5ba",
-   "id": "ra-f-hunter-kneel"
+   "hold": "8742508f1536a788239fc285c4a7f8226baa6a79",
+   "id": "ra-f2-hunter-longgun"
   },
   "knight": {
    "doc": "D-HW44 item 4: the staff is in front of the body on ready_gauge (pole group), the fist over",

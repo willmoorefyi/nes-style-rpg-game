@@ -1579,10 +1579,10 @@
      "z": "back"
     },
     "longgun": {
-     "angle": 359.91,
-     "rod_length": 63.6,
-     "frac": 0.698,
-     "rel": -90.09,
+     "angle": 359.99,
+     "rod_length": 68.1,
+     "frac": null,
+     "rel": -90.01,
      "z": "front"
     }
    },
@@ -1621,10 +1621,10 @@
      "z": "back"
     },
     "longgun": {
-     "angle": 0.03,
-     "rod_length": 64.6,
+     "angle": 0.02,
+     "rod_length": 69.7,
      "frac": null,
-     "rel": -89.99,
+     "rel": -90.0,
      "z": "front"
     }
    },
@@ -1663,10 +1663,10 @@
      "z": "back"
     },
     "longgun": {
-     "angle": 359.98,
-     "rod_length": 62.2,
+     "angle": 0.08,
+     "rod_length": 60.5,
      "frac": null,
-     "rel": -90.02,
+     "rel": -89.92,
      "z": "front"
     }
    },
@@ -1705,10 +1705,10 @@
      "z": "back"
     },
     "longgun": {
-     "angle": 0.09,
-     "rod_length": 46.3,
-     "frac": 0.5,
-     "rel": -89.86,
+     "angle": 0.07,
+     "rod_length": 74.2,
+     "frac": null,
+     "rel": -89.88,
      "z": "front"
     }
    },

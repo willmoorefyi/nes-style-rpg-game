@@ -1968,7 +1968,7 @@ hunter:
     rod_angles: {CHANT_B: 90.0, EVADE: 90.0, ITEM: 90.0, OFFHAND: 90.0}
     rods:
       knife: {file: user_art/hunter/hw/hw-hunter-d-rod_knife.png, sha256: 3a3d147f2dfa3c60f5d4c81826e64c022d5161b2990418370750bb3a87f54e11}
-      longgun: {file: user_art/hunter/hw/hw-hunter-d-rod_longgun.png, sha256: ec396f1100541ee46087006dc971168be8c991237e653e515f830000d6ea2023}
+      longgun: {file: user_art/hunter/hw/hw-hunter-d-rod_longgun.png, sha256: f4706b718187a1a216cc5bf71d187a7cb43fee6488f38cfd23cc381341001907}
     sha256: ec0e8545291f113a2308d7e0a7ff70b5e5a579a8cc9fdb35e3879b9129ffd857
     sheet: D
     tool: ChatGPT (user Drive pipeline)
