@@ -5,7 +5,7 @@
  * copies; the classic records are never changed.
  */
 import type { CharacterClassData, ItemData } from '../../types/index.js';
-import type { RemixAccess, RemixAccessRow } from '../../types/remix.js';
+import type { RemixAccess, RemixAccessRow, RemixRetune } from '../../types/remix.js';
 
 /** The class ids a row of access.yaml names: both classes of its `lines`, the promoted class of its `promoted`. */
 export function classesOf(row: RemixAccessRow | undefined, access: RemixAccess): string[] {
@@ -31,6 +31,19 @@ function classicUsers(item: ItemData, access: RemixAccess): string[] | null {
   return [...new Set(promotedOnly ? users.filter((id) => !bases.has(id)) : users)];
 }
 
+/** A classic piece with its Remix numbers (pass RP3); the help line's ATK / hit / DEF follow them. */
+function retuned(item: ItemData, r: RemixRetune | undefined): ItemData {
+  if (!r) return item;
+  const stats = { ...item.stats };
+  if (r.attack !== undefined) stats.attack = r.attack;
+  if (r.defense !== undefined) stats.defense = r.defense;
+  const hit = r.hit ?? item.hit;
+  const description = r.description ?? item.description
+    ?.replace(/ATK \d+(, hit \+\d+)?/, `ATK ${stats.attack}${hit ? `, hit +${hit}` : ''}`)
+    .replace(/DEF \d+/, `DEF ${stats.defense}`);
+  return { ...item, stats, ...(r.hit !== undefined ? { hit: r.hit } : {}), ...(r.crit !== undefined ? { crit: r.crit } : {}), description };
+}
+
 /** The classic weapons and armour as Remix holds them: `usableBy` by own class id, and the retunes RG names. */
 export function classicGear(items: readonly ItemData[], access: RemixAccess): Map<string, ItemData> {
   const out = new Map<string, ItemData>();
@@ -38,8 +51,7 @@ export function classicGear(items: readonly ItemData[], access: RemixAccess): Ma
     if (item.type !== 'weapon' && item.type !== 'armor') continue;
     const usableBy = classicUsers(item, access);
     if (!usableBy) throw new Error(`remix/access.yaml: no family or classic row for ${item.id}`);
-    const attack = access.retune?.[item.id]?.attack;
-    out.set(item.id, { ...item, ...(attack !== undefined ? { stats: { ...item.stats, attack } } : {}), usableBy, ownClass: true });
+    out.set(item.id, { ...retuned(item, access.retune?.[item.id]), usableBy, ownClass: true });
   }
   return out;
 }

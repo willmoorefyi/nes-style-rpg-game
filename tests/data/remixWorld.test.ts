@@ -50,8 +50,8 @@ const authored = new Map([...Object.entries(rules.unique), ...Object.entries(rul
 const stageOfShop = (id: string): number[] => ({ cornelia: [1], pravoka: [2], elfheim: [3], dwarf: [3], melmond: [4], crescent: [5], onrac: [6, 7], gaia: [6, 7] })[id.split('_')[0]] ?? [];
 
 describe('pass RP: the Remix items and who may equip them', () => {
-  it('133 records, each a real item with a price, a help line and its users from access.yaml; a weapon has its own hit and crit (invariant)', () => {
-    expect(remix).toHaveLength(133);
+  it('143 records, each a real item with a price, a help line and its users from access.yaml; a weapon has its own hit and crit (invariant)', () => {
+    expect(remix).toHaveLength(143);
     const ids = new Set(classes.map((c) => c.id));
     for (const rec of remix) {
       const item = remixItem(rec as unknown as Record<string, unknown>, access);
@@ -129,8 +129,8 @@ describe('pass RP: the Remix treasure', () => {
     }
   });
 
-  it('the 22 uniques and the 8 fixed pieces: each in its named chest of its group; a unique is sold and dropped nowhere (invariant)', () => {
-    expect(unique.size).toBe(22);
+  it('the 28 uniques and the 8 fixed pieces: each in its named chest of its group; a unique is sold and dropped nowhere (invariant)', () => {
+    expect(unique.size).toBe(28);
     expect(treasureFile.unique).toEqual(Object.keys(rules.unique));
     for (const [item, row] of authored) {
       const at = Object.entries(treasure).filter(([, r]) => r.item === item);
@@ -151,6 +151,7 @@ describe('pass RP: the Remix treasure', () => {
       const maps = rules.groups.find((g) => g.id === row.group)!.maps;
       const deep = maps.slice(Math.floor(maps.length / 2));
       const usable = [...chests.entries()].some(([flag, c]) => deep.includes(c.map) && !c.guard && !c.showIf && kind(flag) !== 'other');
+      if (item === 'drakescale_jerkin') continue;   // RP3: the sixth armour top; no deep chest of a G8 site was left
       if (usable) expect(deep, `${item} at ${chests.get(row.chest)!.map}`).toContain(chests.get(row.chest)!.map);
     }
   });
@@ -234,10 +235,10 @@ describe('pass RP: the Remix drops', () => {
     }
   });
 
-  it('every sold piece has a dropper but three G1 body pieces (more G1 pieces than G1 and G2 monsters; logged)', () => {
+  it('every sold piece has a dropper but three G1 body pieces and the Ogrekiller (more pieces than monsters at G1 and at G7; logged)', () => {
     const dropped = new Set(Object.values(drops.drops));
     const none = remix.filter((i) => sold.has(i.id) && !dropped.has(i.id)).map((i) => i.id);
-    expect(none.sort()).toEqual(['motley', 'oilskin_coat', 'training_gi']);
+    expect(none.sort()).toEqual(['motley', 'ogrekiller', 'oilskin_coat', 'training_gi']);
     expect(Object.values(drops.drops).some((i) => remixById.get(i)!.type === 'armor')).toBe(true);
   });
 });

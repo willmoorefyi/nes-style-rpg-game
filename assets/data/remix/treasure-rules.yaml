@@ -78,7 +78,14 @@ unique:
   joyeuse: {group: cs25, chest: CHEST_CS25_MIRROR_B_WEST}   # wnd-nocturne-4f, was 3590 G
   assassins_dagger: {group: cs25, chest: CHEST_CS25_MIRROR_B_EAST}   # wnd-nocturne-4f, was 6525 G
   dragon_whisker: {group: cs27, chest: CHEST_CS27_GALLERY_WEST}   # wnd-tusk-cave-b2, was 5460 G
-  ogrekiller: {group: cs27, chest: CHEST_CS27_GALLERY_EAST}   # wnd-tusk-cave-b2, was 8820 G
+  labrys: {group: cs27, chest: CHEST_CS27_GALLERY_EAST}   # wnd-tusk-cave-b2, was 8820 G
+  # Pass RP3: the armour tops, on the last free deep chests of the optional G8 sites.
+  behemoth_hide: {group: cs22, chest: CHEST_CS22_GALLERY_EAST}   # wnd-cairnmoor, was gold
+  starsteel_hauberk: {group: cs22, chest: CHEST_CS22_GALLERY_WEST}   # wnd-cairnmoor, was tent
+  skyfarers_greatcoat: {group: cs23, chest: CHEST_CS23_WEST_CRATES}   # wnd-windworks, was gold
+  crystal_plate: {group: cs23, chest: CHEST_CS23_WINCH}   # wnd-windworks, was soft
+  robe_of_stars: {group: cs24, chest: CHEST_CS24_SHELVES_EAST}   # wnd-star-vaults, was gold
+  drakescale_jerkin: {group: cs25, chest: CHEST_CS25_ORGAN}   # wnd-nocturne-3f, was tent; shallow half: no deep chest is free (RP3)
   artemis_bow: {group: cs22, chest: CHEST_CS22_STAIR_FOOT}   # wnd-cairnmoor-b3, was antidote
   soul_scythe: {group: cs22, chest: CHEST_CS22_OSSUARY_EAST}   # wnd-cairnmoor-b2, was potion
 fixed:

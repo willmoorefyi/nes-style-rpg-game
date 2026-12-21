@@ -170,6 +170,14 @@ sheets:
     file: user_art/items/rw19.png
     sha256: 27a0af08128405c3f2b52efb4863fd220389b27612f5ddc6d5ef1f5a752099f7
     boxes: {bronze_sword: [58, 58, 783, 171]}
+  rw20:
+    file: user_art/items/rw20.png
+    sha256: 8d554cd8016384a4db4d82e5f76c4727fe487eef5ad36101533a11be0ea5258c
+    boxes: {labrys: [45, 30, 699, 273]}
+  ri7:
+    file: user_art/items/ri7.png
+    sha256: b8e795d4e9a18bd6887fc74db04cba07e3e084bbeb458905d967526ab95f420b
+    boxes: {studded_leather: [36, 64, 476, 325], wyvern_leather: [548, 64, 988, 325], drakescale_jerkin: [1060, 64, 1500, 325], mystic_robe: [36, 405, 476, 666], robe_of_stars: [548, 405, 988, 666], behemoth_hide: [1060, 405, 1500, 666], skyfarers_greatcoat: [36, 746, 476, 1007], starsteel_hauberk: [548, 746, 988, 1007], crystal_plate: [1060, 746, 1500, 1007]}
 items:
   small_knife: {sheet: pw1, brief: "short plain steel blade with a single edge, simple brown wooden grip, no guard; the smallest and plainest blade"}
   large_dagger: {sheet: pw1, brief: "long double-edged steel dagger, short brass cross-guard, dark leather grip; twice the knife's blade length"}
@@ -418,4 +426,14 @@ items:
   ember_ring: {sheet: ri6, brief: "gold ring set with a glowing orange-red gem"}
   rime_ring: {sheet: ri6, brief: "silver ring set with a pale icy-blue gem rimmed with frost"}
   storm_ring: {sheet: ri6, brief: "dark steel ring set with a yellow gem crossed by a tiny lightning bolt"}
+  labrys: {sheet: rw20, brief: "colossal ancient double-headed great axe, two broad golden crescent blades engraved with a bull's horns, a long dark bronze haft with a ring pommel"}
+  studded_leather: {sheet: ri7, brief: "brown leather cuirass covered in rows of round iron studs, buckled straps at the sides"}
+  wyvern_leather: {sheet: ri7, brief: "dark green scaled leather jerkin cut from wyvern skin, bone toggles down the front"}
+  drakescale_jerkin: {sheet: ri7, brief: "sleeveless jerkin of overlapping deep red drake scales with a black leather collar and brass clasps"}
+  mystic_robe: {sheet: ri7, brief: "long violet robe with silver rune embroidery along the hem and wide sleeves"}
+  robe_of_stars: {sheet: ri7, brief: "midnight-blue hooded robe scattered with small shining gold stars and a crescent moon clasp"}
+  behemoth_hide: {sheet: ri7, brief: "heavy purple-grey beast hide mantle with a thick dark mane at the shoulders and two curved horn clasps"}
+  skyfarers_greatcoat: {sheet: ri7, brief: "long sky-blue airship captain's greatcoat with brass buttons, a fur collar and goggles hung at the lapel"}
+  starsteel_hauberk: {sheet: ri7, brief: "knee-length shirt of fine blue-silver chain mail that glitters like stars, a plain steel collar"}
+  crystal_plate: {sheet: ri7, brief: "full breastplate and pauldrons of faceted clear blue crystal edged in white gold"}
 pending: []

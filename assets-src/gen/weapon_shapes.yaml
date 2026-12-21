@@ -193,6 +193,10 @@ shapes:
     box: KUSARIGAMA
     scale: 0.599
     sheet: w18
+  labrys:
+    box: LABRYS
+    scale: 1.512
+    sheet: w26
   leather_whip:
     box: LEATHER WHIP
     scale: 0.775
@@ -1270,6 +1274,25 @@ sheets:
       sheet: w25
     sha256: 0f94202111dcc14d1eb2b627456e3abaa96f25ff05bf1d2b2ee151786f29b7f7
     tool: Gemini (web, pass RG)
+  w26:
+    file: user_art/weapons/w26.png
+    layout:
+      boxes:
+        LABRYS:
+        - 40
+        - 30
+        - 600
+        - 210
+      canvas:
+      - 1536
+      - 1024
+      guide_px_per_art_px: 8
+      items:
+      - - LABRYS
+        - 40
+      sheet: w26
+    sha256: 8cad5835f76c4d8d364979422dadab04b0d22e0c8192edaf1649ac537d68be46
+    tool: ChatGPT (user Drive pipeline)
   w3:
     file: user_art/weapons/w3.png
     layout:

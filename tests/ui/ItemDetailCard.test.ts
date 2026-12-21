@@ -55,11 +55,11 @@ describe('pass ID: the item card', () => {
   });
 
   it('pass IA result (2026-12-19): the committed pictures in the shop area (648 x 190, raised from 150 on 2026-12-19): measured scale 0.870 (heal_staff) to 2, 15 below 1', () => {
-    // the classic items only: the 133 Remix gear pictures (pass RG, 2026-12-20) are not in the registry yet
+    // the classic items only: the 143 Remix gear pictures (passes RG and RP3) are not in the classic registry
     const scales = Object.entries(portraitMeta().frames).filter(([id]) => ItemRegistry.getItem(id))
       .map(([id, f]) => ({ id, s: portraitScale(f, AREA.width, AREA.imageHeight) }));
     expect(scales).toHaveLength(114);
-    expect(Object.keys(portraitMeta().frames)).toHaveLength(114 + 133);
+    expect(Object.keys(portraitMeta().frames)).toHaveLength(114 + 143);
     const low = scales.reduce((a, b) => (b.s < a.s ? b : a));
     expect(low.id).toBe('heal_staff');
     expect(low.s).toBeCloseTo(0.87, 3);

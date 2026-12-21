@@ -146,6 +146,7 @@ weapons:
   sabretooth_claw: {shape: sabretooth_claw, envelope: claw}
   kaiser_knuckles: {shape: kaiser_knuckles, envelope: claw}
   ogrekiller: {shape: ogrekiller}   # great_axe's length and grip; its guard or head is taller than the envelope allows
+  labrys: {shape: labrys}   # pass RP3: as the Ogrekiller (the guide's reference)
   titans_maul: {shape: titans_maul, envelope: hammer}
   war_hammer: {shape: war_hammer, envelope: hammer}
   rowan_staff: {shape: rowan_staff, envelope: staff, length: staff}

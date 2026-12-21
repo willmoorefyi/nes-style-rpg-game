@@ -16,7 +16,7 @@ Remix is an overlay. No layout script, generated map or compiled map is edited f
 
 | File | Holds | Edited |
 |------|-------|--------|
-| `items.yaml` | The 133 Remix records: `stage` (G1 to G8), `family` or `line`, `price`, a weapon's own `hit` and `crit`; optional `weight`, `resist`, `plural`, `article`, `pending`. | by hand |
+| `items.yaml` | The 143 Remix records: `stage` (G1 to G8), `family` or `line`, `price`, a weapon's own `hit` and `crit`; optional `weight`, `resist`, `plural`, `article`, `pending`. | by hand |
 | `access.yaml` | Who equips what, classic gear included: class lines, weapon families, armour lines, `classic` (a classic armour piece's line), `unarmed`, `retune`. | by hand |
 | `shops.yaml` | The Remix shop records: the classic stock in its order, then the town's stage. | by hand |
 | `treasure-rules.yaml` | The seed, the dungeon groups (maps shallow to deep) with their stage, `unique` and `fixed` (item -> group and chest flag), `keep`. | by hand |
@@ -42,3 +42,13 @@ Remix is an overlay. No layout script, generated map or compiled map is edited f
 ## Not built (placement plan section 9)
 
 The Remix engine (five heroes, enemy multipliers), item traits and the pending off-hand pieces, the barbarian's penalties, new items for the stalled families, the Cat Claw retune, a mark in the shop list, new shop rooms. The review that led to pass RP2: `docs/REMIX_PLACEMENT_REVIEW.md`.
+
+## Pass RP3: the top end (2026-12-21)
+
+Plan, review and measured result: `docs/REMIX_PLACEMENT_PLAN.md` section 13.
+
+- **Weapon profiles (G7, G8).** Heavy (axe, hammer, great sword, flail, crossbow, musket: high attack, hit 0 to 10, one hit fewer), balanced (sword, polearm, mace, staff, orb), flurry (spear, chakram, claw, whip: low attack, hit 50 to 70, one hit more), precise (katana, rapier, knife, kusarigama, pistol, scythe, bow: crit 45 to 120 of 200). `tests/data/remixProfiles.test.ts` holds the shape against the stage's lance; the numbers themselves are guardrails. One hit is about 32 hit: a precise piece must not also gain a hit.
+- **Classic pieces in Remix** are changed only through `access.yaml` `retune` (`attack`, `defense`, `hit`, `crit`, optional `description`); `retuned()` in `remixAccess.ts` rewrites `ATK n[, hit +n]` and `DEF n` in the help line. Now: Masamune 50 / 50 / 100, Katana, Light Axe, Thor's Hammer, the Giant Sword, and the four armlets (12 / 16 / 22 / 22).
+- **The Labrys** (G8 unique axe, 85 / 0 / 10) holds the Tusk Barrens gold chest; the Ogrekiller is G7, sold at Onrac and Gaia, with no dropper.
+- **Armour tops.** Studded Leather (G4), Mystic Robe (G5), Wyvern Leather (G7) are sold; the uniques Drakescale Jerkin, Robe of Stars, Behemoth Hide, Skyfarer's Greatcoat, Starsteel Hauberk and Crystal Plate lie in Cairnmoor, the Windworks, the Star Vaults and Castle Nocturne. 28 uniques, 83 changed chests. The optional G8 sites have no free deep chest left: a further unique needs a new group or a shallow chest (as the Drakescale Jerkin, exempt by name in `remixWorld.test.ts`).
+- **Art.** Card sheets `rw20` (Labrys) and `ri7` (the nine armour pieces), battle shape sheet `w26` (Labrys, the Ogrekiller's length, grip and scale), all drawn by ChatGPT from the usual packs.

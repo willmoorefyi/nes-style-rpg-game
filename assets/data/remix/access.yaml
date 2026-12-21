@@ -138,3 +138,12 @@ classic:
 unarmed: [monk, jester]
 retune:
   giant_sword: {attack: 27}
+  # Pass RP3: the top-end profiles and the armlets.
+  masamune: {attack: 50, hit: 50, crit: 100, description: 'The legendary blade. ATK 50, hit +50.'}
+  katana: {attack: 30, hit: 35, crit: 70}
+  light_axe: {attack: 50, hit: 0, crit: 12}
+  thor_hammer: {attack: 45, hit: 0, crit: 15}
+  silver_armlet: {defense: 12}
+  gold_armlet: {defense: 16}
+  opal_armlet: {defense: 22}
+  diamond_armlet: {defense: 22}

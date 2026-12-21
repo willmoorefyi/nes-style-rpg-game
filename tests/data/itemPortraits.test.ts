@@ -27,15 +27,15 @@ const weapons = items.filter((i) => i.type === 'weapon').map((i) => i.id);
 const frames = Object.entries(meta.frames);
 /** The number of pictures: 114, every one a card-only picture, with `pending` empty (the pass IA result, 2026-12-19:
  *  all 17 sheets recorded). Pass RG (2026-12-20) added the 133 Remix gear records and recorded their 25 sheets
- *  (rw1..rw19, ri1..ri6), so there are 247 pictures and `pending` is empty again. */
-const FRAMES = 247;
+ *  (rw1..rw20, ri1..ri7; pass RP3 added the last of each), so there are 257 pictures and `pending` is empty again. */
+const FRAMES = 257;
 const PENDING = 0;
 
 describe('pass IA: the item picture pages', () => {
   it('every item has a picture or is pending, never both; the counts are pinned', () => {
     expect(classic.length).toBe(114);
-    expect(remix.length).toBe(133);
-    expect(weapons.length).toBe(43 + 80);
+    expect(remix.length).toBe(143);
+    expect(weapons.length).toBe(43 + 81);
     expect(frames.length).toBe(FRAMES);
     expect(art.pending.length).toBe(PENDING);
     expect(new Set(art.pending).size).toBe(art.pending.length);
@@ -48,13 +48,13 @@ describe('pass IA: the item picture pages', () => {
     expect(meta.pages.length).toBe(7);
   });
 
-  it('item_art.yaml: a one-line brief and a sheet for every item (classic: 43 weapons on pw1..pw8, 71 others on pi1..pi9; Remix: 80 weapons on rw1..rw19, 53 others on ri1..ri6)', () => {
+  it('item_art.yaml: a one-line brief and a sheet for every item (classic: 43 weapons on pw1..pw8, 71 others on pi1..pi9; Remix: 81 weapons on rw1..rw20, 62 others on ri1..ri7)', () => {
     expect(Object.keys(art.items).sort()).toEqual([...ids].sort());
     const sheets = new Map<string, string[]>();
     for (const [id, row] of Object.entries(art.items)) {
       expect(row.brief.trim().length, `${id}: a brief`).toBeGreaterThan(10);
       expect(row.brief.includes('\n'), `${id}: one line`).toBe(false);
-      expect(row.sheet, id).toMatch(weapons.includes(id) ? /^(pw[1-8]|rw1?[0-9])[a-z]?$/ : /^(pi[1-9]|ri[1-6])[a-z]?$/);
+      expect(row.sheet, id).toMatch(weapons.includes(id) ? /^(pw[1-8]|rw[12]?[0-9])[a-z]?$/ : /^(pi[1-9]|ri[1-7])[a-z]?$/);
       sheets.set(row.sheet, [...(sheets.get(row.sheet) ?? []), id]);
     }
     for (const [sheet, on] of sheets) expect(on.length, `${sheet}: at most 6 rows or 9 cells`).toBeLessThanOrEqual(/^[pr]w/.test(sheet) ? 6 : 9);

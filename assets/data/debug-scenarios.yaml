@@ -6996,3 +6996,16 @@
   items: {}
   gold: 100
   enemies: []
+- id: remix_top_end
+  name: RP3 - Remix, the top-end pieces in the bag (Item menu)
+  mode: field
+  gameMode: remix
+  map: wnd-windworks-4
+  spawn: [30, 34]
+  facing: right
+  party:
+    - { class: berserker, name: BSK, level: 34, equipment: [], spells: [] }
+    - { class: ninja, name: NIN, level: 34, equipment: [], spells: [] }
+  items: { labrys: 1, joyeuse: 1, masamune: 1, crystal_plate: 1, robe_of_stars: 1, opal_armlet: 1 }
+  gold: 100
+  enemies: []

@@ -55,8 +55,11 @@ export interface RemixAccess {
   /** The lines that keep the monk's unarmed rule in Remix. */
   unarmed: string[];
   /** RG's Remix retunes of classic pieces. */
-  retune?: Record<string, { attack?: number }>;
+  retune?: Record<string, RemixRetune>;
 }
+
+/** A classic piece's Remix numbers; `description` replaces the help line where numbers alone do not do. */
+export interface RemixRetune { attack?: number; defense?: number; hit?: number; crit?: number; description?: string }
 
 /** remix/drops.yaml: a won battle rolls 1 in `chance` for each listed monster kind of the formation. */
 export interface RemixDrops {

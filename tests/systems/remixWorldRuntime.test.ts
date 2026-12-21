@@ -71,7 +71,7 @@ describe('pass RP: Classic is untouched and the overlays swap in and out', () =>
     const beast = ClassRegistry.getClass('beastmaster');
     expect(RemixWorld.apply('remix')).toBe('remix');
     expect(item('bronze_sword').price).toBe(18);
-    expect(ItemRegistry.getAllByType('weapon')).toHaveLength(123);
+    expect(ItemRegistry.getAllByType('weapon')).toHaveLength(124);
     expect(item('rapier')).not.toBe(rapier);   // RP2 F1: Remix holds its own copy of a classic piece
     expect(item('rapier').ownClass).toBe(true);
     expect(rapier.ownClass).toBeUndefined();   // and the classic record is not touched
@@ -164,8 +164,17 @@ describe('pass RP2 F1: the classic gear follows the Remix table (RG 2, 6.3, 6.3a
     expect(masamune).toEqual(['barbarian', 'berserker', 'ninja', 'ronin', 'samurai']);
     for (const w of ItemRegistry.getAllByType('weapon')) expect(can('jester', w.id) || can('harlequin', w.id), w.id).toBe(false);
     expect(item('giant_sword').stats.attack).toBe(27);   // RG's retune
+    // pass RP3: the top-end retunes, and the help line follows the numbers
+    expect([item('masamune').stats.attack, item('masamune').hit, item('masamune').crit]).toEqual([50, 50, 100]);
+    expect(item('masamune').description).toBe('The legendary blade. ATK 50, hit +50.');
+    expect(item('light_axe').description).toBe('Use: HRM2. ATK 50.');
+    expect(item('light_axe').hit).toBe(0);
+    expect(item('giant_sword').description).toContain('ATK 27');
+    expect(item('opal_armlet').stats.defense).toBe(22);
+    expect(item('opal_armlet').description).toBe('An opal band. DEF 22, evade -1.');
     RemixWorld.apply('classic');
     expect(item('giant_sword').stats.attack).toBe(21);
+    expect([item('masamune').stats.attack, item('masamune').crit, item('opal_armlet').stats.defense]).toEqual([56, 40, 34]);
     expect([can('cleric', 'chain_mail'), can('tinker', 'hammer')]).toEqual([false, false]);   // Classic: the copy rule, unchanged
   });
 

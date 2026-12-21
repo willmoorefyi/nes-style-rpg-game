@@ -239,3 +239,99 @@ Result:
 - **Told to the player** (F6): help lines, "the" for uniques, plural names, uniques not for sale, "Remix" in the slot label, the mode select's texts, rings and four armour pieces resist their element (the classic `resist` field).
 - **Drops** (F7): 92 rows, 1 in 40; three G1 body pieces have no dropper (more G1 pieces than G1 and G2 monsters).
 - **Shops and prices** (F8): the Robe at Cornelia; the Dwarf Forge holds G1 to G3 pieces; G1 weapons 2.5 G per attack point; body armour re-priced by stage (12, 60, 200, 450, 700, 1,300, 1,500 G per defence point for G1, G3 to G8) with weight (longcoat defence / 4, hide defence / 5, costume 1, garb 0). A line's own best weapon and body piece at Cornelia: median 72 G, the dearest four together 448 G (the Claymore lines with Chain Mail).
+
+## 13. Pass RP3 (2026-12-21): the top end
+
+User rulings, 2026-12-21: saves need not stay loadable until the game is called ready; "contents swap only" is the wanted reading of D-RP1; widen the top end, mainly armour; the three weapon profiles below; Ogrekiller drops to G7 and a new legendary axe, the Labrys, tops the family; the armlet and line-top numbers below are acceptable starting values; the berserker's off-family strength is ignored for now (his penalties come with pass RX), only his axes are balanced; no top hat (the Ribbon is the helmet anyone wears).
+
+### 13.1 Why (measured at level 34 against absorb 20, evade 60)
+
+A knight-type class adds about 94 attack from strength and 109 hit from its level, so every top weapon in its hands lands 5 hits of 175 to 189 with 16 to 20 % crit: 1,055 to 1,146 a swing whatever it holds. The weapon's numbers must spread much wider to be felt; one hit more or fewer takes about 32 hit.
+
+### 13.2 Weapon profiles (G7 and G8 Remix weapons, and four classic pieces in Remix only)
+
+| Profile | Families | Attack | Hits | Crit |
+|---|---|---|---|---|
+| Heavy | axe, hammer, great sword, flail, crossbow, musket | high | one fewer than a sword | low |
+| Balanced | sword, polearm, mace, staff, orb | as it is | as it is | as it is |
+| Flurry | spear, chakram, claw, whip | low | one more | low |
+| Precise | katana, rapier, knife, kusarigama, pistol, scythe, bow | lowish | as it is | 22 to 60 % a hit (crit 45 to 120 of 200) |
+
+Numbers (attack / hit / crit; starting values, guardrails):
+
+- G8 heavy: Labrys 85 / 0 / 10, Ragnarok 75 / 5 / 30, Titan's Maul 70 / 0 / 15, Skullbreaker 65 / 0 / 20, Gastraphetes 60 / 10 / 25, Long Rifle 80 / 0 / 30.
+- G8 flurry: Gungnir 30 / 60 / 25, Rising Sun 24 / 70 / 20, Kaiser Knuckles 26 / 65 / 30, Dragon Whisker 26 / 65 / 20.
+- G8 precise: Joyeuse 28 / 40 / 70, Assassin's Dagger 22 / 40 / 120, Orochi 34 / 40 / 60, Gravity Pistol 30 / 40 / 80, Soul Scythe 40 / 20 / 60, Artemis Bow 36 / 45 / 60.
+- G7 heavy: Ogrekiller 68 / 0 / 12, Flamberge 62 / 0 / 22, Scorpion Tail 54 / 0 / 15, Witchbane 50 / 0 / 18, Blunderbuss 66 / 0 / 25.
+- G7 flurry: Trident 22 / 50 / 18, Moonring 20 / 55 / 30, Fire Lash 22 / 50 / 15.
+- G7 precise: Estoc 22 / 30 / 50, Orichalcum 18 / 30 / 80, Shadow Chain 28 / 30 / 45, Duelling Pistol 25 / 30 / 60, Reaper's Scythe 36 / 15 / 45, Killer Bow 28 / 30 / 60.
+- Balanced pieces (Holy Lance, Dragon Lance, the maces, staves and orbs) and every weapon of G1 to G6 keep their numbers.
+- Classic pieces, in Remix only (`access.yaml` `retune`, which gains `hit`, `crit` and `defense`): Masamune 50 / 50 / 100, Katana 30 / 35 / 70, Light Axe 50 / 0 / 12 (keeps its spell), Thor's Hammer 45 / 0 / 15 (keeps its spell). Excalibur and the other swords are the balanced yardstick and do not change. Classic mode reads none of this.
+- Prices do not follow the new attack values: a retuned piece keeps its price; Ogrekiller takes a G7 price (16,000 G).
+
+Check: a scratch measurement (kept out of the repo) of each piece in its primary line's promoted class, at level 29 for G7 and 34 for G8: hits, damage per hit, crit and the expected swing, before and after; the table goes into the result. Wanted: within a class type the swings stay within about 15 % of the balanced piece while the hit count and crit differ as the profile says. Where a level's hit thresholds defeat a profile, the number is moved and logged.
+
+### 13.3 The Labrys and Ogrekiller
+
+- **Labrys** (new, G8, axe, unique, "the" in its line): the double-headed great axe; takes Ogrekiller's chest in the Tusk Barrens (`CHEST_CS27_GALLERY_EAST`). Users: the axe family (the barbarian and shieldmaiden lines).
+- **Ogrekiller** becomes G7: sold at Onrac and Gaia, may drop, may lie in a G7 chest; no longer unique.
+- Art: a card picture and a battle shape for the Labrys (the axe family's motion; a sheet of its own, recorded as the earlier weapon sheets were).
+
+### 13.4 Armour
+
+Armlets in Remix only (`retune`): Silver 15 -> 12 (a call, to stay under the Gold), Gold 24 -> 16, Opal and Diamond 34 -> 22. Weight 1 and open to all, never the best body piece of a line.
+
+New pieces (`remix/items.yaml`; each by its line's rows of `access.yaml`; weight by the rule of pass RP2, plate and mail by their classic neighbours):
+
+| Piece | Line | Stage | Defence | Weight | Extra | Placed |
+|---|---|---|---|---|---|---|
+| Studded Leather | leather | G4 | 12 | 4 | | sold at Melmond |
+| Mystic Robe | robe | G5 | 14 | 2 | | sold at Crescent Lake |
+| Wyvern Leather | leather | G7 | 24 | 5 | | sold at Onrac and Gaia |
+| Drakescale Jerkin | leather | G8 | 30 | 5 | resists fire | unique |
+| Robe of Stars | robe | G8 | 28 | 2 | resists fire, ice, lightning | unique (the Star Vaults) |
+| Behemoth Hide | hide | G8 | 36 | 7 | | unique (the Tusk Barrens) |
+| Skyfarer's Greatcoat | longcoat | G8 | 36 | 9 | resists lightning | unique (the Windworks) |
+| Starsteel Hauberk | mail | G8 | 36 | 8 | | unique |
+| Crystal Plate | plate | G8 | 46 | 10 | resists fire, ice, lightning | unique |
+
+The robes are open to all nine robe lines (not wizard-only). Body tops then read: plate 46, mail 36, hide and longcoat 36, leather 30, costume and garb 30 (with their low weight), robe 28, armlet 22.
+
+Uniques become 28 (22, less Ogrekiller, plus the Labrys and six armour pieces). The optional G8 sites had five free chests on their deeper halves: Cairnmoor takes the Behemoth Hide and the Starsteel Hauberk, the Windworks the Skyfarer's Greatcoat and the Crystal Plate, the Star Vaults the Robe of Stars. The sixth, the Drakescale Jerkin, lies on Castle Nocturne's third floor (the shallow half; a named exemption in the test). The Sky Castle and the past temple get no more. The sold pieces get shop rows, and drop rows where a monster of their stage is free.
+
+Art: nine card pictures (one sheet), recorded through the item-art pipeline.
+
+### 13.5 Steps and checks
+
+1. `retune` learns `hit`, `crit`, `defense` (`remixAccess.ts`, `types/remix.ts`); a runtime test: in Remix the Masamune reads 50 / 50 / 100 and the Opal Armlet 22, in Classic 56 / 50 / 40 and 34.
+2. The records: the profile numbers, the Labrys, Ogrekiller's stage, the nine armour pieces; shops; `treasure-rules.yaml`; regenerate; drops.
+3. Tests re-pinned: the record count (143), the unique count (28), the pinned lost-consumable counts if they move, the "High crit" check; a data test that each heavy G8 piece has less hit and more attack than its stage's balanced piece, each flurry piece more hit, each precise piece more crit.
+4. Art for the ten new pieces (the shared browser: ask the other session for it at a render boundary), recorded and pinned by the pipelines' own tests.
+5. The measurement table; `npm run play`; the Remix tests; a browser look at one heavy and one precise card.
+
+Not in this pass: the berserker's penalties; new swords or katanas (the classic ones are the top); helmets; G1 to G6 weapon profiles.
+
+### 13.6 Momus review and result
+
+Momus: approve with fixes, all applied: 28 uniques, not 27; only five deep chests were free for six armour uniques (the exemption above); no G7 monster is free, so the Wyvern Leather takes the Blessed Mace's second dropper and the Ogrekiller has none (shop-only, logged in the test's name); a retuned classic piece's help line follows its Remix numbers (`retuned` in `remixAccess.ts`; this also mends the Giant Sword, which read "ATK 21" at 27); `retune` takes `hit: 0`; the item-art pins and sheet names (`rw20`, `ri7`); the profile test in a file of its own (`tests/data/remixProfiles.test.ts`, yardsticks the Dragon Lance and the Holy Lance).
+
+Measured (expected swing; level 34, absorb 20 for G8; level 29, absorb 16 for G7; the family's middle class, or the knight where it is one):
+
+| Piece | Class | Hits x damage | Crit | Swing |
+|---|---|---|---|---|
+| Excalibur (yardstick) | knight | 5 x 189 | 20 % | 1,146 |
+| Holy Lance (balanced) | landsknecht | 5 x 154 | 19 % | 931 |
+| Labrys | barbarian | 4 x 222 | 5 % | 934 |
+| Ragnarok | knight | 4 x 234 | 15 % | 1,086 |
+| Gungnir | barbarian | 6 x 139 | 13 % | 953 |
+| Kaiser Knuckles | monk | 6 x 129 | 15 % | 905 |
+| Masamune | ninja | 4 x 138 | 50 % | 865 (719 before; the berserker's 1,520 waits for his penalties) |
+| Orochi | barbarian | 5 x 145 | 30 % | 973 |
+| Dragon Lance (G7 balanced) | landsknecht | 4 x 130 | 14 % | 597 |
+| Ogrekiller | barbarian | 3 x 185 | 6 % | 591 |
+| Flamberge | knight | 3 x 200 | 11 % | 671 |
+| Trident | barbarian | 5 x 116 | 9 % | 639 |
+| Estoc | knight | 4 x 140 | 25 % | 716 |
+| Reaper's Scythe | barbarian | 4 x 137 | 23 % | 686 |
+
+Decisions log (guardrails, mine): the G7 heavies were raised from the first draft (they lost 18 % at three hits) and the Estoc, Killer Bow and Joyeuse lost the extra hit their first hit values gave them (a precise piece must not also be a flurry piece); the Soul Scythe trimmed to 40; the Silver Armlet 12; the low-hit gun classes (rifleman 3 hits at level 34, 2 at 29) stay weak with muskets, as before the pass: the family needs its own rule in pass RX.

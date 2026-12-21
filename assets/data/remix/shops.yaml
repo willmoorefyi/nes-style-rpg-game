@@ -62,7 +62,7 @@
 - id: melmond_armor
   type: armor
   name: Melmond Armor
-  inventory: [mythril_armor, silver_armlet, great_helm, copper_gauntlet, iron_gauntlet, buff_coat, shinobi_garb, tricorne, archers_bracers]
+  inventory: [mythril_armor, silver_armlet, great_helm, copper_gauntlet, iron_gauntlet, buff_coat, studded_leather, shinobi_garb, tricorne, archers_bracers]
 
 - id: melmond_item
   type: item
@@ -79,7 +79,7 @@
 - id: crescent_armor
   type: armor
   name: Crescent Armor
-  inventory: [mythril_mail, mythril_shield, buckler, mythril_helm, silver_gauntlet, troubadours_doublet, gigas_hide, mythril_greatcoat, plague_mask, silver_tiara, mythril_bracers, ember_ring, rime_ring]
+  inventory: [mythril_mail, mythril_shield, buckler, mythril_helm, silver_gauntlet, troubadours_doublet, gigas_hide, mythril_greatcoat, mystic_robe, plague_mask, silver_tiara, mythril_bracers, ember_ring, rime_ring]
 
 - id: crescent_item
   type: item
@@ -90,13 +90,13 @@
 - id: onrac_weapon
   type: weapon
   name: Onrac Weapons
-  inventory: [trident, dragon_lance, killer_bow, witchbane, blunderbuss, fire_lash, blessed_mace, moonring, scorpion_tail, flamberge, estoc, orichalcum, kusarigama, harvest_sickle, flintlock, crystal_orb]
+  inventory: [ogrekiller, trident, dragon_lance, killer_bow, witchbane, blunderbuss, fire_lash, blessed_mace, moonring, scorpion_tail, flamberge, estoc, orichalcum, kusarigama, harvest_sickle, flintlock, crystal_orb]
   greeting: ["Steel from the deep trade, friend. Have a look."]
 
 - id: onrac_armor
   type: armor
   name: Onrac Armor
-  inventory: [mirage_veil, dragonhide, admirals_coat, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring]
+  inventory: [mirage_veil, dragonhide, admirals_coat, wyvern_leather, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring]
   greeting: ["The racks are full this season. Try something on."]
 
 - id: onrac_item
@@ -108,12 +108,12 @@
 - id: gaia_weapon
   type: weapon
   name: Gaia Weapons
-  inventory: [cat_claw, trident, dragon_lance, killer_bow, witchbane, blunderbuss, fire_lash, blessed_mace, moonring, scorpion_tail, flamberge, estoc, orichalcum, kusarigama, harvest_sickle, flintlock, crystal_orb, shadow_chain, reapers_scythe, duelling_pistol, chrono_orb]
+  inventory: [cat_claw, ogrekiller, trident, dragon_lance, killer_bow, witchbane, blunderbuss, fire_lash, blessed_mace, moonring, scorpion_tail, flamberge, estoc, orichalcum, kusarigama, harvest_sickle, flintlock, crystal_orb, shadow_chain, reapers_scythe, duelling_pistol, chrono_orb]
 
 - id: gaia_armor
   type: armor
   name: Gaia Armor
-  inventory: [gold_armlet, pro_ring, mirage_veil, dragonhide, admirals_coat, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring]
+  inventory: [gold_armlet, pro_ring, mirage_veil, dragonhide, admirals_coat, wyvern_leather, masters_gi, war_fan, sages_hat, shinobi_mask, diadem, storm_ring]
 
 - id: gaia_item
   type: item

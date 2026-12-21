@@ -93,6 +93,8 @@ Ranged (the `ranged` tag of D-RX42, full damage from the rear row): bow, crossbo
 
 Off-hand rule. A hero may put an item in the shield slot when (a) its line may use that off-hand line (6.3) and (b) the weapon held is one-handed. So a hunter holding a knife may not use a quiver, and a ronin holding a katana has an empty off hand. Ammunition is the exception to (b), and each kind goes with one family only: a quiver with a bow, a bolt case with a crossbow, a powder horn with a musket (never a pistol). Off-hand weapons are drawn in battle for two lines only: the barbarian line's second weapon and the blade dancer's second sword. The blade dancer may still hold a chakram, with a fan or nothing in the off hand.
 
+**Pass RP3 (2026-12-21)** changed the G7 and G8 weapon numbers into profiles, added the Labrys and nine armour pieces and retuned the armlets: `docs/REMIX_PLACEMENT_PLAN.md` section 13 holds the current numbers; the tables here show the first design.
+
 ## 4. Stages
 
 A weapon's stage says when the party can first get it. Shop, chest and drop placement: pass RP, `docs/REMIX_PLACEMENT_PLAN.md` (where these stages are written G1 to G8).
@@ -185,7 +187,8 @@ Starting weapons. Every base class has a weapon at S1: its primary's S1 item, ex
 | S4 | Great Axe (exists) | 22 | |
 | S5 | Silver Axe (exists) | 25 | |
 | S7 | Light Axe (exists) | 28 | Casts Harm 2 |
-| S8 | Ogrekiller | 36 | Bonus against giants |
+| S7 (was S8 until pass RP3) | Ogrekiller | 68 | Bonus against giants |
+| S8 | Labrys (pass RP3) | 85 | A crushing blow |
 
 **Hammer** (blunt, steady; the tinker's and clockmaker's are wrench- and mallet-styled). 2 new.
 
@@ -607,5 +610,6 @@ The 23 Remix weapons whose family already had shapes, on four Gemini sheets draw
 | `w23` | Kodachi, Uchigatana, Ashura; Epee, Mythril Rapier, Estoc, Joyeuse | katana (the Kodachi at 0.8); rapier |
 | `w24` | Main Gauche, Orichalcum, Assassin's Dagger; Iron Knuckles, Sabretooth Claw, Kaiser Knuckles | dagger; claw |
 | `w25` | Ogrekiller; Titan's Maul, War Hammer; Rowan Staff, Judgement Staff | great axe; hammer (1.5x, as the Mythril Hammer); staff |
+| `w26` | Labrys (pass RP3) | great axe (the Ogrekiller's length, grip and scale) |
 
 They take their family's motion, hold and grip, so nothing else changes. Gemini drew most of them larger than the reference: a shape row's `scale` brings each to its family's length, and each row of `gen/weapons.yaml` names its family envelope (`weapon_cut.py check`), except five whose guard or head is taller than the envelope allows by design (Flamberge, Zweihander, Ragnarok, Ogrekiller, Judgement Staff; length and grip still match) and the Kodachi (shorter on purpose). The Orichalcum is cut dagger-long, not knife-long: at the knife's 16 px its leaf blade does not read.

@@ -42,6 +42,7 @@ drops:
   # G4 monsters
   hyenadon: arquebus                    # G3 Arquebus
   wraith: epee                          # G3 Epee
+  basilisk: studded_leather              # G4 Studded Leather
   cockatrice: main_gauche               # G4 Main Gauche
   hill_gigas: morning_star              # G4 Morning Star
   minotaur: halberd                     # G4 Halberd
@@ -53,6 +54,7 @@ drops:
   ochre_jelly: shinobi_garb             # G4 Shinobi Garb
   sphinx: buff_coat                     # G4 Buff Coat
   # G5 monsters
+  manticore: mystic_robe                # G5 Mystic Robe
   dark_wizard: rowan_staff              # G5 Rowan Staff
   fire_gigas: naginata                  # G5 Naginata
   fire_hydra: mythril_mace              # G5 Mythril Mace
@@ -100,7 +102,7 @@ drops:
   death_knight: witchbane               # G7 Witchbane
   purple_worm: shadow_chain             # G7 Shadow Chain
   spirit_naga: reapers_scythe           # G7 Reaper's Scythe
-  vampire_lord: blessed_mace            # G7 Blessed Mace
+  vampire_lord: wyvern_leather          # G7 Wyvern Leather
   air_elemental: war_fan                # G7 War Fan
   dark_fighter: dragonhide              # G7 Dragonhide
   earth_medusa: admirals_coat           # G7 Admiral's Coat
