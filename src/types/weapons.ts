@@ -44,6 +44,9 @@ export interface ProfileMotion {
   frames: [number, number, number];
   /** The hit effect `profileEffects` draws on the contact frame. */
   effect: 'slash' | 'impact' | 'stab' | 'blunt' | 'whip' | 'punch' | 'claw' | 'arrow' | 'shot';
+  /** Pass RG, with `advance: false`: what flies to the target. `weapon`: the weapon itself, and it comes back (the
+   *  chakram). None: nothing is drawn in the air yet (the bow's arrow and the gun's shot have no art). */
+  projectile?: 'weapon';
 }
 
 /** `assets/data/weapon-motion.yaml`. */

@@ -1,15 +1,19 @@
 import type { BattlePose } from '../../rendering/CharacterAtlas.js';
 import { riseEnd, riseTime } from './kneelChoreography.js';
+import { RANGED_FRAMES, rangedAdvanceAt, rangedReturnAt } from './rangedChoreography.js';
 
 /**
  * Party melee attack choreography: where the attacker is and which battle pose it shows at each frame of the
  * advance (wind-up, run in, strike) and of the return. Offsets are in screen px; dx < 0 moves toward the enemies.
  * Pure data, no rendering, so it can be tested and swapped (`?attack=<style>` in dev builds).
  */
-export interface AttackFrame { dx: number; dy: number; pose: BattlePose }
+/** `thrown` (pass RG, a ranged attack): where the weapon is, px from the hand. */
+export interface AttackFrame { dx: number; dy: number; pose: BattlePose; thrown?: { dx: number; dy: number } }
 
-export type AttackStyle = 'lunge' | 'dash' | 'leap' | 'classic';
-export const ATTACK_STYLES: readonly AttackStyle[] = ['lunge', 'dash', 'leap', 'classic'];
+/** `ranged` (pass RG): from the hero's place (rangedChoreography.ts); never drawn at random, not in ATTACK_STYLES. */
+export type AttackStyle = 'lunge' | 'dash' | 'leap' | 'classic' | 'ranged';
+export type MeleeStyle = Exclude<AttackStyle, 'ranged'>;
+export const ATTACK_STYLES: readonly MeleeStyle[] = ['lunge', 'dash', 'leap', 'classic'];
 export const DEFAULT_ATTACK_STYLE: AttackStyle = 'lunge';
 
 /** How far (px) the attacker ends up in front of its place in line: clamped to [MIN, MAX] (BA-9). */
@@ -45,7 +49,7 @@ const hop = (p: number, h: number) => -h * Math.sin(Math.PI * clamp01(p));
 interface Segment { frames: number; at: (p: number) => AttackFrame }
 
 /** The advance of each style for a reach of `D` px; every style ends at dx = -D. */
-const segments = (D: number): Record<AttackStyle, Segment[]> => ({
+const segments = (D: number): Record<MeleeStyle, Segment[]> => ({
   // draw the weapon back and coil, spring in low, then a short burst forward in the strike pose
   lunge: [
     { frames: 9, at: p => ({ dx: 12 * easeOut(p), dy: hop(p, 3), pose: p < 0.45 ? 'atk_wind1' : 'atk_wind2' }) },
@@ -71,6 +75,7 @@ const segments = (D: number): Record<AttackStyle, Segment[]> => ({
 
 /** Frame counts do not depend on the reach. */
 export function advanceFrames(style: AttackStyle): number {
+  if (style === 'ranged') return RANGED_FRAMES;
   return segments(MIN_ATTACK_REACH)[style].reduce((n, s) => n + s.frames, 0);
 }
 
@@ -81,6 +86,7 @@ export function advanceFrames(style: AttackStyle): number {
  */
 export function advanceAt(style: AttackStyle, t: number, reach: number | AttackReach = MIN_ATTACK_REACH,
   opts: { rise?: boolean } = {}): AttackFrame {
+  if (style === 'ranged') return rangedAdvanceAt(t, typeof reach === 'number' ? { dx: reach, dy: 0 } : reach);
   const f = reachedAt(style, t, reach);
   // D-K3: a kneeler rising to act holds its frame-0 offset for 6 frames, then the motion is compressed into [6, E)
   if (!opts.rise) return f;
@@ -88,13 +94,13 @@ export function advanceAt(style: AttackStyle, t: number, reach: number | AttackR
   return { ...reachedAt(style, riseTime(t, end), reach), pose: f.pose };
 }
 
-function reachedAt(style: AttackStyle, t: number, reach: number | AttackReach): AttackFrame {
+function reachedAt(style: MeleeStyle, t: number, reach: number | AttackReach): AttackFrame {
   const { dx: D, dy: rise } = typeof reach === 'number' ? { dx: reach, dy: 0 } : reach;
   const f = baseAdvanceAt(style, t, D);
   return rise === 0 ? f : { ...f, dy: f.dy + rise * clamp01(-f.dx / D) };
 }
 
-function baseAdvanceAt(style: AttackStyle, t: number, D: number): AttackFrame {
+function baseAdvanceAt(style: MeleeStyle, t: number, D: number): AttackFrame {
   let start = 0;
   const segs = segments(D)[style];
   for (const seg of segs) {
@@ -108,6 +114,7 @@ export const RETURN_FRAMES = 16;
 
 /** The way back to the line: a hop backwards from `from` (the advance's last offset, both axes), easing out. */
 export function returnAt(from: AttackFrame, t: number, style: AttackStyle): AttackFrame {
+  if (style === 'ranged') return rangedReturnAt(from, t, RETURN_FRAMES);
   const p = clamp01(t / RETURN_FRAMES);
   if (style === 'classic') return { dx: from.dx * (1 - p), dy: from.dy * (1 - p), pose: 'attack' };
   const back = 1 - easeOut(p);

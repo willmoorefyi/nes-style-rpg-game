@@ -41,6 +41,8 @@ export function validateWeaponMotion(data: unknown): WeaponMotionData {
     need(Array.isArray(mm.frames) && mm.frames.length === 3 && mm.frames.every((n) => Number.isInteger(n) && n > 0),
       `profiles.${p}.frames: expected three positive integers`);
     need(EFFECTS.includes(mm.effect as string), `profiles.${p}.effect: expected one of ${EFFECTS.join(', ')}`);
+    need(mm.projectile === undefined || (mm.projectile === 'weapon' && mm.advance === false),
+      `profiles.${p}.projectile: expected weapon, on a profile that does not advance`);
   }
   need(isProfile(d.unarmed), 'unarmed: expected a profile');
   need(Array.isArray(d.fallback) && d.fallback.length > 0 && d.fallback[d.fallback.length - 1] === 'attack'

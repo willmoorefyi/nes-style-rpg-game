@@ -34,6 +34,7 @@ export class HeroWeaponView {
   readonly fist = new Sprite(Texture.EMPTY);
   readonly bar = new Graphics();
   private placed: Placement | null = null;
+  away = false;   // pass RG: the weapon is in the air (ThrownWeapon draws it): no weapon or fist patch in the hand
   private barOn = false;
   private fistOn = false;
   private item: ItemData | null = null;
@@ -228,7 +229,7 @@ export class HeroWeaponView {
   private follow(s: Sprite | Graphics): void {
     const b = this.body;
     if (s === this.weapon) this.spin();
-    const on = s === this.weapon ? !!this.placed : s === this.fist ? this.fistOn : this.barOn;
+    const on = !this.away && (s === this.weapon ? !!this.placed : s === this.fist ? this.fistOn : this.barOn);
     s.visible = on && b.visible && !!b.parent;
     s.alpha = b.alpha;
     s.tint = b.tint;

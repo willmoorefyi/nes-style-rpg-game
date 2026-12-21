@@ -38,7 +38,7 @@ profiles:
   punch:    {advance: true,  frames: [6, 6, 8],  effect: punch}
   bow:      {advance: false, frames: [10, 12, 8], effect: arrow}
   gun:      {advance: false, frames: [10, 6, 10], effect: shot}
-  throw:    {advance: false, frames: [8, 6, 10], effect: slash}
+  throw:    {advance: false, frames: [8, 6, 10], effect: slash, projectile: weapon}   # the weapon flies and returns
 
 unarmed: punch
 fallback: [punch, thrust, slash, attack]

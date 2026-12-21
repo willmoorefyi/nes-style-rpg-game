@@ -15,6 +15,9 @@ import { buildPartySprite } from './partySprites.js';
 import { stoneTextures } from './fx/stoneTextures.js';
 import { REST_TEXTURES } from './ActiveHeroMarker.js';
 import { HeroWeaponView } from './weapon/HeroWeaponView.js';
+import { ThrownWeapon } from './weapon/ThrownWeapon.js';
+import { RemixGear } from '../../data/RemixGear.js';
+import type { ProfileMotion } from '../../types/weapons.js';
 import { frameIndex } from './weapon/heroFrames.js';
 import { profileFrame } from './weapon/profileChoreography.js';
 import { classOfSheet, heroKeys, heroWeapon } from './weapon/weaponProfiles.js';
@@ -24,6 +27,7 @@ export class PartySpriteView {
   readonly sprites: Container[] = [];
   private arts: (BattleFrames | null)[] = [];
   private weapons: (HeroWeaponView | null)[] = [];
+  private readonly thrown = new ThrownWeapon();
   /** Preview / scenario: a weapon per member (null: bare hands) and a frame shown over the pose. */
   readonly weaponOverride = new Map<number, ItemData | null>();
   readonly frameOverride = new Map<number, string>();
@@ -68,9 +72,33 @@ export class PartySpriteView {
   /** The weapon member i shows (override, `&weapon=`, else its own). */
   weaponOf(i: number): ItemData | null {
     const id = forcedWeapon();
-    const forced = id ? ItemRegistry.getItem(id) ?? null : null;
+    const forced = id ? ItemRegistry.getItem(id) ?? RemixGear.get(id) ?? null : null;   // a Remix draft: previews only
     const opts = this.weaponOverride.has(i) ? { override: this.weaponOverride.get(i) ?? null, forced } : { forced };
     return heroWeapon(this.party[i]?.getEquipped('weapon') ?? null, opts);
+  }
+
+  /** Pass RG: the motion of member i's weapon profile (null: an old sheet, no motion data, the core attack). */
+  private motionOf(i: number): ProfileMotion | null {
+    const hero = this.arts[i]?.hero;
+    const m = this.art.motion;
+    if (!hero || !m || !this.weapons[i]) return null;
+    const p = heroKeys(m, classOfSheet(hero.id), this.weaponOf(i), hero.poses).profile;
+    return p === 'attack' ? null : m.profiles[p] ?? null;
+  }
+
+  /** Pass RG: member i attacks from its place (`advance: false`: a thrown chakram, a bow, a gun). */
+  ranged(i: number): boolean { return this.motionOf(i)?.advance === false; }
+
+  /** Pass RG: member i's weapon in the air, `off` px from the hand (null: back in the hand). Only a profile whose
+   *  `projectile` is the weapon itself shows anything. */
+  throwWeapon(i: number, off: { dx: number; dy: number } | null): void {
+    const view = this.weapons[i];
+    const sprite = this.sprites[i];
+    const item = this.weaponOf(i);
+    const wf = view && item && off && this.motionOf(i)?.projectile === 'weapon' ? this.art.frames(item) : null;
+    const box = this.thrown.flying ? { x: 0, y: 0, width: 0, height: 0 } : view?.box;   // read once, at the release
+    if (view) view.away = !!(wf && box);
+    if (wf && box && off && sprite instanceof Sprite) this.thrown.show(sprite, box, wf, off); else this.thrown.hide();
   }
 
   /** The frame name member i shows for `pose` (an @hw sheet: through its weapon profile). */
@@ -112,5 +140,6 @@ export class PartySpriteView {
 
   destroy(): void {
     for (const w of this.weapons) w?.destroy();
+    this.thrown.destroy();
   }
 }

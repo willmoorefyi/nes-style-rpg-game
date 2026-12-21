@@ -124,7 +124,7 @@ export class BattleAnimationController {
             this.animActorOrigY = this.animActorSprite.y;
             this.lastAdvance = { dx: 0, dy: 0, pose: 'ready' };
             if (info.actionType === 'fight') {
-              this.attackStyle = this.attackOverride ?? pickAttackStyle(this.attackRng);
+              this.attackStyle = this.display.rangedActor(this.animActorSprite) ? 'ranged' : this.attackOverride ?? pickAttackStyle(this.attackRng);
               ({ dx: this.attackReachPx, dy: this.attackRisePx } = measureReach(this.animActorSprite, this.targetSprite));
             }
             // spells and items gather in place first; every party action then poses frame by frame in step_forward
@@ -269,6 +269,7 @@ export class BattleAnimationController {
     if (!this.animActorSprite) return;
     this.animActorSprite.position.set(this.animActorOrigX + f.dx, clampHeroY(this.animActorSprite, this.animActorOrigY + f.dy));
     this.display.setActorPose(this.animActorSprite, f.pose);
+    this.display.throwWeapon(this.animActorSprite, f.thrown ?? null);
     if (remember) this.lastAdvance = f;
   }
   /** Preview pose art: fight lunges in the attack pose, magic plays the cast stance. False when there is nothing to play. */

@@ -10,6 +10,9 @@ import type { ItemData } from '../types/index.js';
 import type { WeaponMotionData } from '../types/weapons.js';
 import type { WeaponFrame } from '../scenes/battle/weapon/gripPlacement.js';
 import { fetchJson } from './fetchJson.js';
+import { forcedWeapon } from '../core/weaponOverlay.js';
+import { ItemRegistry } from '../data/ItemRegistry.js';
+import { RemixGear } from '../data/RemixGear.js';
 
 const META = 'assets/sprites/weapons-ai.json';
 const DIR = 'assets/sprites';
@@ -63,6 +66,8 @@ export class WeaponArt {
   }
 
   private async fetchAll(): Promise<void> {
+    const want = forcedWeapon();                     // pass RG: `&weapon=<a Remix draft>` previews it
+    if (want && !ItemRegistry.getItem(want)) await RemixGear.load();
     try {
       this.motion = await new DataLoader(new AssetLoader()).loadWeaponMotion(MOTION);
     } catch (err) {
