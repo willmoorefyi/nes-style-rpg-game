@@ -1,5 +1,5 @@
 import { BitmapText, Container, Graphics } from 'pixi.js';
-import type { Scene } from '../types/index.js';
+import type { Scene, SceneName } from '../types/index.js';
 import type { Game } from '../core/Game.js';
 import { Window } from '../ui/Window.js';
 import { Menu } from '../ui/Menu.js';
@@ -74,7 +74,7 @@ export class ModeSelectScene implements Scene {
     this.leave('partyCreation');
   }
 
-  private leave(scene: string): void {
+  private leave(scene: SceneName): void {
     if (this.leaving) return;
     this.leaving = true;
     Promise.resolve(this.game.scenes.switchTo(scene)).catch((err: unknown) => {

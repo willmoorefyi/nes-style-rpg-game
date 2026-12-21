@@ -1,4 +1,4 @@
-import type { EnemyData, MapData, ShopData, StatBlock } from '../types/index.js';
+import { SHOP_TYPES, SPELL_TARGETINGS, SPELL_TYPES, TRANSITION_EFFECTS, type EnemyData, type MapData, type ShopData, type StatBlock } from '../types/index.js';
 import { validateEncounterEntries, validateEncounterOdds, validateEncounterZones } from './encounterValidation.js';
 import { validateBossPhases, validateKeyItemGates, validateScriptedEncounters } from './mapValidators.js';
 import { validateEnemyAttack } from './schemaValidationFx.js';
@@ -125,7 +125,7 @@ function validateInspect(value: unknown, width: number, height: number): void {
   });
 }
 
-const VALID_TRANSITION_EFFECTS = ['door', 'fade', 'whiteout', 'warp'];   // CS-L184: whiteout; T0 CS-L205: warp
+const VALID_TRANSITION_EFFECTS: readonly string[] = TRANSITION_EFFECTS;
 
 /** `{ default?, terrain? }`: a background id and a record of terrain name -> background id. */
 function validateBackdropTable(path: string, value: unknown): Record<string, unknown> {
@@ -289,8 +289,8 @@ export function validateCharacterClassData(data: unknown): import('../types/inde
 
 export { validateItemData } from './schemaValidationItems.js';
 
-const VALID_SPELL_TYPES = ['white', 'black'];
-const VALID_TARGETING = ['single', 'all', 'self', 'single_ally', 'all_allies'];
+const VALID_SPELL_TYPES: readonly string[] = SPELL_TYPES;
+const VALID_TARGETING: readonly string[] = SPELL_TARGETINGS;
 
 export function validateSpellData(data: unknown): import('../types/index.js').SpellData {
   assertObject('SpellData', data);
@@ -315,7 +315,7 @@ export function validateSpellData(data: unknown): import('../types/index.js').Sp
   return data as unknown as import('../types/index.js').SpellData;
 }
 
-const VALID_SHOP_TYPES = ['weapon', 'armor', 'item', 'magic', 'inn'];
+const VALID_SHOP_TYPES: readonly string[] = SHOP_TYPES;
 
 export function validateShopData(data: unknown): ShopData {
   assertObject('ShopData', data);

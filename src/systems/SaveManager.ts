@@ -1,5 +1,5 @@
 import type { FieldMode, ParkedVehicle, SaveData, VehicleState } from '../types/index.js';
-import { FIELD_MODES } from '../types/index.js';
+import { FIELD_MODES, VEHICLE_TYPES } from '../types/index.js';
 import { PartyManager } from '../entities/PartyManager.js';
 import { Inventory } from '../entities/Inventory.js';
 import { GameFlags } from '../core/GameFlags.js';
@@ -64,8 +64,6 @@ export interface LoadedSave {
   /** Pass CD: a save inside a retired map (retiredMaps.ts) loads at this entrance of its new map; else null. */
   entrance: string | null;
 }
-
-const VEHICLE_TYPES = ['canoe', 'ship', 'airship'];
 
 /** The saved vehicles that are well formed (a bad entry is logged and dropped). */
 function savedVehicles(raw: unknown): VehicleState[] {
