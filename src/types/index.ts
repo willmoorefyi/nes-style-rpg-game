@@ -1,5 +1,5 @@
 import type { EncounterOdds } from '../systems/encounterChance.js';
-import { Container } from 'pixi.js';
+import type { Container } from 'pixi.js';
 import type { BakedMapArtQuestFields, EncounterZoneQuestFields, MapDataQuestFields, MapInspectSiteFields, MapNPCQuestFields,
   RequiredFlagsField, SaveDataQuestFields, RemixItemFields, RemixShopFields } from './quest.js';
 export * from './quest.js';
