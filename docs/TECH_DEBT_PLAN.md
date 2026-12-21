@@ -202,3 +202,9 @@ Momus reviewed the plan twice (2026-12-21): the first draft was rejected (an une
 ### Totals
 
 - Runtime import cycles 3 -> 1 (16 -> 2 as madge counts paths); allowlisted leaks 17 -> 14; every wave green on `npm run play` (the last: 459 files, 14,796 tests passed, 5 skipped; baseline 457 / 14,760) and clean against the four live branches.
+
+### Final acceptance (2026-12-21)
+
+- `npm run verify` on the W8 commit: strict, mutate, reset, grind, detfull, m7, layouts, gensel and mapsel green. The `tests` check failed once on a 120 s hook timeout of `tests/data/hwBatchD.test.ts` (it shells out to a Python art tool; the browser smoke was running beside a 13 GB suite), passed alone in 79 s, and the `tests` check rerun on its own was green: 248 files, 4,797 passed, 2 skipped.
+- Browser smoke on the dev server (bound to 127.0.0.1, `?mute=1`): title, party creation, `basic_battle` through a full round, `knight_field` with the field menu and the Equip screen; no console error and no page error. A first attempt against `vite preview` of `dist/` failed on YAML fetches: the build does not copy `assets/data`, so the preview is not a way to run the game.
+- Not merged: `td` is nine commits on mainline, for the user to merge.
