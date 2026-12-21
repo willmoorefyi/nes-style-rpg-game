@@ -4,7 +4,8 @@
  * `attackMoves`. A class's moves: a known `fallback` move, `fallbackGroup`, `rest`, and per move its families, path,
  * sequence, effects, place and projectile. Refused: a family in two moves of one class; a class with both a row here
  * and a `classes.<id>.override`; a fallback move that is in place, has a projectile or uses an overlay state (but
- * for a class whose fallback group is `float` or `mount`: no hand holds its weapon, so it has no melee move).
+ * for a class whose fallback group is `float` or `mount`: no hand holds its weapon, so it has no melee move; and
+ * but for `hidden` steps of a class whose `rest` is `hidden`, the ronin line: its weapon is sheathed).
  * Pass RA-F: a move draws keys 1 to n (n at most 6), each at least once; `resolve` is a step from the first effect's
  * to the last, never with an `arrival` first effect; an effect's `hand` only on a `place: dual` move.
  */
@@ -101,7 +102,8 @@ export function validateAttackMoves(a: unknown, overrides: ReadonlySet<string>, 
     if (r.fallbackGroup === 'float' || r.fallbackGroup === 'mount') continue;
     need(fb.path !== 'place', `${at}.fallback: ${String(r.fallback)} is in place (path: place); the fallback is a plain melee move`);
     need(fb.projectile === undefined, `${at}.fallback: ${String(r.fallback)} has a projectile; the fallback is a plain melee move`);
-    need((fb.sequence as Record<string, unknown>[]).every((s) => s.overlay === undefined || s.overlay === 'shown'),
+    // RA4 (the ronin line): a class whose weapon is sheathed at rest (`rest: hidden`) may hide it on a fallback step too
+    need((fb.sequence as Record<string, unknown>[]).every((s) => s.overlay === undefined || s.overlay === 'shown' || (s.overlay === 'hidden' && r.rest === 'hidden')),
       `${at}.fallback: ${String(r.fallback)} uses an overlay state; the fallback is a plain melee move`);
   }
 }

@@ -189,6 +189,8 @@ twoStick:
       summoner: {hold: 8, pit: [33, 38], stick: [49, 40], a: 30}
       # RA4: the rifleman copies the ninja's gear on its own sheet (the back tank's edge is at x 58 on the stick's row)
       rifleman: {hold: 8, pit: [35, 39], stick: [49, 42], a: 30}
+      # RA4: the samurai copies the ninja's gear on its own sheet (the back plates' edge is at x 58 on the stick's row)
+      samurai: {hold: 8, pit: [35, 39], stick: [49, 42], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -767,6 +769,44 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    ronin:
+      # RA4: every key holds the weapon in the one weapon hand of its sheet (the layers are the sheet's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_draw_cut: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    samurai:
+      # RA4: every key holds the weapon in the one weapon hand of its sheet (the layers are the sheet's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_draw_cut: {weaponHand: lead}
+      attack_mv_overhead_draw: {weaponHand: lead}
+      attack_mv_thrust: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -779,6 +819,7 @@ weaponHands:
     summoner: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     gravity_adept: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     rifleman: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    samurai: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -839,6 +880,8 @@ classFamilies:
   arquebusier: [gun, crossbow, pistol, knife]
   rifleman: [gun, crossbow, pistol, knife]
 
+  ronin: [katana, great_sword]
+  samurai: [katana, great_sword, bow, spear]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -1112,6 +1155,46 @@ attackMoves:
         path: dash
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: slash}]
+        place: held
+  # Pass RA4, the ronin pair (plan 4: "sheathed at ready, dash, cut, resheathe"). The scabbard is painted on the body, so
+  # the weapon is not drawn outside a move (`rest: hidden`) nor on key 1 (the crouch, the hand at the scabbard's
+  # mouth); it shows on the cut (key 2, where the action resolves) and the held follow-through (key 3). Any other
+  # weapon and bare hands play the draw cut with the sword group's grips. The samurai holds the crouch longer, draws a
+  # bow above the head and looses in place (the arrow leaves on key 3), and thrusts a spear on a lunge.
+  ronin:
+    fallback: draw_cut
+    fallbackGroup: sword
+    rest: hidden
+    moves:
+      draw_cut:
+        families: [katana, great_sword]
+        path: dash
+        sequence: [{key: 1, frames: 10, overlay: hidden}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  samurai:
+    fallback: draw_cut
+    fallbackGroup: sword
+    rest: hidden
+    moves:
+      draw_cut:
+        families: [katana, great_sword]
+        path: dash
+        sequence: [{key: 1, frames: 16, overlay: hidden}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      overhead_draw:
+        families: [bow]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 10, overlay: drawn}, {key: 3, frames: 8}]
+        projectile: {sprite: arrow, fromStep: 3}
+        effects: [{step: arrival, effect: arrow}]
+        place: held
+      thrust:
+        families: [spear]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

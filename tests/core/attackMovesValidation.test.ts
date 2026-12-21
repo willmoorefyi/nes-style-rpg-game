@@ -58,7 +58,8 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
       hunter: ['bow', 'crossbow', 'knife'], ranger: ['bow', 'crossbow', 'knife', 'sword', 'spear'],
       barbarian: 'any', berserker: 'any', gravity_adept: gravity, void_walker: gravity,
       beastmaster: ['whip', 'claw', 'knife', 'axe'], summoner: ['whip', 'claw', 'knife', 'axe', 'staff'],
-      arquebusier: ['gun', 'crossbow', 'pistol', 'knife'], rifleman: ['gun', 'crossbow', 'pistol', 'knife'] });
+      arquebusier: ['gun', 'crossbow', 'pistol', 'knife'], rifleman: ['gun', 'crossbow', 'pistol', 'knife'],
+      ronin: ['katana', 'great_sword'], samurai: ['katana', 'great_sword', 'bow', 'spear'] });
     for (const id of Object.keys(MOTION.classFamilies!)) expect(CLASSES.some((c) => c.id === id), id).toBe(true);
     const withFams = (f: unknown): unknown => ({ ...RAW_MOTION, classFamilies: f });
     expect(() => validateWeaponMotion(withFams({ hunter: ['bow', 'sling'] }))).toThrow(/classFamilies\.hunter/);
@@ -70,11 +71,15 @@ describe('pass RA E1: the 13 new families and the hold groups', () => {
 describe('pass RA E2: the attack moves validator', () => {
   it('the live data: the legionnaire pair has its rows and no override; the fencer pair keeps its override until its moves land', () => {
     const live = MOTION.attackMoves!;
-    expect(Object.keys(live).sort()).toEqual(['arquebusier', 'barbarian', 'beastmaster', 'berserker', 'centurion', 'gravity_adept', 'hunter', 'legionnaire', 'ranger', 'rifleman', 'summoner', 'void_walker']);
+    expect(Object.keys(live).sort()).toEqual(['arquebusier', 'barbarian', 'beastmaster', 'berserker', 'centurion', 'gravity_adept', 'hunter', 'legionnaire', 'ranger', 'rifleman', 'ronin', 'samurai', 'summoner', 'void_walker']);
     // the arquebusier pair: the shot fired in place (a `shot` flies from the firing key), the knife cut a dash
     expect([live.arquebusier.fallback, live.arquebusier.fallbackGroup, Object.keys(live.arquebusier.moves)]).toEqual(['cut', 'knife', ['fire', 'cut']]);
     expect(live.arquebusier.moves.fire).toMatchObject({ path: 'place', families: ['gun', 'crossbow', 'pistol'], projectile: { sprite: 'shot', fromStep: 2 } });
     expect(Object.keys(live.rifleman.moves)).toEqual(['kneel_fire', 'cut']);
+    // the ronin pair: sheathed outside a move and on the draw's key 1 (the scabbard is painted), any weapon plays the draw cut
+    expect([live.ronin.fallback, live.ronin.fallbackGroup, live.ronin.rest, live.samurai.rest]).toEqual(['draw_cut', 'sword', 'hidden', 'hidden']);
+    expect(live.ronin.moves.draw_cut.sequence.map((s) => s.overlay ?? 'shown')).toEqual(['hidden', 'shown', 'shown']);
+    expect(Object.keys(live.samurai.moves)).toEqual(['draw_cut', 'overhead_draw', 'thrust']);
     // RA3, the gravity pair: no hand holds the weapon, so the one move of each is its fallback too, in place: the
     // adept's flies out and back, the void walker's blinks (hidden on key 2); a Classic knife plays it with no flight
     expect([live.gravity_adept.fallback, live.gravity_adept.fallbackGroup, live.gravity_adept.rest, Object.keys(live.gravity_adept.moves)]).toEqual(['hover_strike', 'float', 'shown', ['hover_strike']]);
@@ -160,6 +165,10 @@ describe('pass RA E2: the attack moves validator', () => {
     expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.sequence[1].overlay = 'hidden'; })))
       .toThrow(/attackMoves\.hunter\.fallback: cut uses an overlay state/);
     expect(() => validateWeaponMotion(moved((m) => { m.hunter.moves.cut.sequence[1].overlay = 'shown'; }))).not.toThrow();
+    // RA4: a class sheathed at rest (`rest: hidden`, the ronin line) may hide a fallback step; never draw or name one
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.rest = 'hidden'; m.hunter.moves.cut.sequence[0].overlay = 'hidden'; }))).not.toThrow();
+    expect(() => validateWeaponMotion(moved((m) => { m.hunter.rest = 'hidden'; m.hunter.moves.cut.sequence[1].overlay = 'drawn'; })))
+      .toThrow(/attackMoves\.hunter\.fallback: cut uses an overlay state/);
     expect(() => validateWeaponMotion(moved((m) => { m.hunter.fallback = 'slice'; }))).toThrow(/attackMoves\.hunter\.fallback: expected the id of one of its moves/);
   });
 

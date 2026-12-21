@@ -5945,6 +5945,334 @@ rifleman:
     # hand-set: the knife copies' layers on the same keys, in front as the base rod's
     knife: {evade: front, mv_cut_k1: front, mv_cut_k2: front, mv_cut_k3: front, mv_kneel_fire_k1: front, mv_kneel_fire_k2: front,
       mv_kneel_fire_k3: front, walk_a: front, walk_c: front}
+ronin:
+  base: sword
+  fallback_group: sword
+  form: newclass
+  groups: [sword, heavy]
+  hand_colours:
+  - [239, 189, 140]
+  - [231, 181, 115]
+  - [156, 115, 82]
+  moves: [draw_cut]
+  palette:
+  - [231, 181, 115]
+  - [115, 90, 74]
+  - [247, 239, 231]
+  - [181, 165, 148]
+  - [140, 123, 99]
+  - [6, 4, 10]
+  - [107, 41, 74]
+  - [148, 66, 107]
+  - [189, 140, 99]
+  - [156, 115, 82]
+  - [222, 206, 189]
+  - [239, 189, 140]
+  - [82, 74, 66]
+  - [206, 156, 107]
+  - [57, 49, 49]
+  - [41, 24, 33]
+  renders:
+  - bare:
+      file: user_art/ronin/hw/hw-ronin-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 1d943cfd101092a8075765d15026c8bf9ef97026361189ef7ba796139e55533f
+    copies: []
+    file: user_art/ronin/hw/hw-ronin-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 76, DEFEND: 63, DOWN: 29, HURT: 70, KNEEL: 55, READY: 69, READY_GAUGE: 65, VICTORY: 71, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {DEFEND: 179.8, DOWN: 6.4, KNEEL: 269.9, READY: 45.8, READY_GAUGE: 132.0, VICTORY: 90.1, VICTORY_B: 158.1}
+    sha256: 2cea30c9a87747fbdcca3e965bcad59822d3cc4be37f3c0faccacbf3a054c827
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/ronin/hw/hw-ronin-c-bare.png
+      keys: [MV_DRAW_CUT_K1, MV_DRAW_CUT_K2, MV_DRAW_CUT_K3]
+      sha256: 73500ddfb714c5f2da11841f4cd1e2d7a6c23c47b22124da193dcc7397e4e70e
+    copies: [heavy]
+    file: user_art/ronin/hw/hw-ronin-c.png
+    job: c
+    key_copies:
+      MV_DRAW_CUT_K1: [heavy]
+      MV_DRAW_CUT_K2: [heavy]
+      MV_DRAW_CUT_K3: [heavy]
+    layout:
+      boxes:
+        MV_DRAW_CUT_K1: [6, 134, 506, 634]
+        MV_DRAW_CUT_K2: [518, 134, 1018, 634]
+        MV_DRAW_CUT_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_DRAW_CUT_K1: front, MV_DRAW_CUT_K2: front, MV_DRAW_CUT_K3: front}
+      keys: [MV_DRAW_CUT_K1, MV_DRAW_CUT_K2, MV_DRAW_CUT_K3]
+      model_heights: {MV_DRAW_CUT_K1: 69, MV_DRAW_CUT_K2: 63, MV_DRAW_CUT_K3: 61}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_DRAW_CUT_K1: 137.9, MV_DRAW_CUT_K2: 335.9, MV_DRAW_CUT_K3: 332.5}
+    rods:
+      heavy: {file: user_art/ronin/hw/hw-ronin-c-rod_heavy.png, sha256: 37c9b3050fee0b54a67d66a450f21a73b9e6fb0fb6bbaeb74ed980113c29afa3}
+    sha256: 19f7708ee1b4bf17c2424876e23554e645b57e3cd3544f36996001d2d88564a1
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/ronin/hw/hw-ronin-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 4d92d41f1c7f3e7e6c5195cdd0eb59ddc855e36b3d699412c50fa80b448643fb
+    copies: []
+    file: user_art/ronin/hw/hw-ronin-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 68, ITEM: 68, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {EVADE: 23.5, OFFHAND: 46.1}
+    sha256: 9896121504ed276b1f8a6cf6ac3a0d6b208b4b106ad5b04be22d3c0bec506935
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/ronin/hw/hw-ronin-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 2f1e46e6ab4433919652d22772003a9e4165bdc33a05a9e12971ecad6a62ace0
+    copies: []
+    file: user_art/ronin/hw/hw-ronin-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 72, WALK_B: 70, WALK_C: 72, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.9, WALK_B: 330.6, WALK_C: 327.9, WALK_D: 329.5}
+    sha256: b16fc63b8948bd93677e4acc02b1d0178d8f9386ddae23afe3bf9e822007644c
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
+samurai:
+  base: sword
+  fallback_group: sword
+  form: newclass
+  grips:   # hand-set (RA4 import)
+    mv_overhead_draw_k1:   # both fists are on the bow above the head: one 21 px gap, more than a fist; the point between them
+      known: [193, 569]
+    ready: {z: back}   # behind the body as on the walk and as the ronin's (never drawn: the pair's rest is hidden); the walk test wants one layer
+  groups: [sword, bow, heavy, pole]
+  hand_colours:
+  - [181, 140, 74]
+  - [148, 107, 57]
+  - [115, 74, 57]
+  moves: [draw_cut, overhead_draw, thrust]
+  palette:
+  - [222, 99, 57]
+  - [156, 66, 49]
+  - [214, 189, 132]
+  - [74, 49, 49]
+  - [123, 49, 49]
+  - [189, 74, 57]
+  - [123, 115, 99]
+  - [41, 24, 33]
+  - [115, 74, 57]
+  - [239, 239, 231]
+  - [181, 140, 74]
+  - [222, 181, 140]
+  - [6, 4, 10]
+  - [231, 173, 74]
+  - [247, 206, 115]
+  - [148, 107, 57]
+  renders:
+  - bare:
+      file: user_art/samurai/hw/hw-samurai-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: b7f19afb3b2c1d3ee8e1419551295d9674ed9f1a0150830327bc74db552ab09b
+    copies: []
+    file: user_art/samurai/hw/hw-samurai-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 73, DEFEND: 63, DOWN: 34, HURT: 73, KNEEL: 54, READY: 68, READY_GAUGE: 71, VICTORY: 71, VICTORY_B: 73}
+      scale: 4.0
+    marker: rod
+    rod_angles: {DEFEND: 179.8, DOWN: 6.4, KNEEL: 269.9, READY: 45.8, READY_GAUGE: 132.0, VICTORY: 90.1, VICTORY_B: 158.1}
+    sha256: 9dad7db2b57660a8d461aeb2eed9f818952611d0ac677a482b0bfff27d765a1c
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/samurai/hw/hw-samurai-c-bare.png
+      keys: [MV_DRAW_CUT_K1, MV_DRAW_CUT_K2, MV_DRAW_CUT_K3, MV_OVERHEAD_DRAW_K1, MV_OVERHEAD_DRAW_K2, MV_OVERHEAD_DRAW_K3,
+        MV_THRUST_K1, MV_THRUST_K2, MV_THRUST_K3]
+      sha256: ef1d68e209045d31c4af9c5fd749dd11aec893b87ed693cf0dbdc8d3ee79cb96
+    copies: [heavy]
+    file: user_art/samurai/hw/hw-samurai-c.png
+    job: c
+    key_copies:
+      MV_DRAW_CUT_K1: [heavy]
+      MV_DRAW_CUT_K2: [heavy]
+      MV_DRAW_CUT_K3: [heavy]
+      MV_OVERHEAD_DRAW_K1: []
+      MV_OVERHEAD_DRAW_K2: []
+      MV_OVERHEAD_DRAW_K3: []
+      MV_THRUST_K1: []
+      MV_THRUST_K2: []
+      MV_THRUST_K3: []
+    key_groups: {MV_OVERHEAD_DRAW_K1: bow, MV_OVERHEAD_DRAW_K2: bow, MV_OVERHEAD_DRAW_K3: bow, MV_THRUST_K1: pole, MV_THRUST_K2: pole,
+      MV_THRUST_K3: pole}
+    layout:
+      boxes:
+        MV_DRAW_CUT_K1: [6, 6, 506, 506]
+        MV_DRAW_CUT_K2: [518, 6, 1018, 506]
+        MV_DRAW_CUT_K3: [1030, 6, 1530, 506]
+        MV_OVERHEAD_DRAW_K1: [6, 518, 506, 1018]
+        MV_OVERHEAD_DRAW_K2: [518, 518, 1018, 1018]
+        MV_OVERHEAD_DRAW_K3: [1030, 518, 1530, 1018]
+        MV_THRUST_K1: [6, 1030, 506, 1530]
+        MV_THRUST_K2: [518, 1030, 1018, 1530]
+        MV_THRUST_K3: [1030, 1030, 1530, 1530]
+      canvas: [1536, 1536]
+      grips: {MV_DRAW_CUT_K1: front, MV_DRAW_CUT_K2: front, MV_DRAW_CUT_K3: front, MV_OVERHEAD_DRAW_K1: front, MV_OVERHEAD_DRAW_K2: front,
+        MV_OVERHEAD_DRAW_K3: front, MV_THRUST_K1: front, MV_THRUST_K2: front, MV_THRUST_K3: front}
+      keys: [MV_DRAW_CUT_K1, MV_DRAW_CUT_K2, MV_DRAW_CUT_K3, MV_OVERHEAD_DRAW_K1, MV_OVERHEAD_DRAW_K2, MV_OVERHEAD_DRAW_K3,
+        MV_THRUST_K1, MV_THRUST_K2, MV_THRUST_K3]
+      model_heights: {MV_DRAW_CUT_K1: 66, MV_DRAW_CUT_K2: 66, MV_DRAW_CUT_K3: 63}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_DRAW_CUT_K1: 137.9, MV_DRAW_CUT_K2: 335.9, MV_DRAW_CUT_K3: 332.5, MV_THRUST_K1: 0.0, MV_THRUST_K2: 360.0,
+      MV_THRUST_K3: 359.9}
+    rods:
+      heavy: {file: user_art/samurai/hw/hw-samurai-c-rod_heavy.png, sha256: 99499f31eb236aee96cb9e7717228dc1c3af38a86cae3e061935c42945d2f656}
+    sha256: 88a5f9b4a8f6313b30463774f9a4bf3506bc9e2aed42a740b6384e38b6734a5d
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/samurai/hw/hw-samurai-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 445fec68c04bf9c2ae51171638d5e55c8c132c643510265a9dcdd028dbde56f4
+    copies: []
+    file: user_art/samurai/hw/hw-samurai-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 68, EVADE: 75, ITEM: 73, OFFHAND: 67}
+      scale: 4.0
+    marker: rod
+    rod_angles: {EVADE: 23.5, OFFHAND: 46.1}
+    sha256: 8308b75efbf2c1a32cb5e8c8415b4cd0ec415cbd6c41b04fe78a0f9c883cdebc
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/samurai/hw/hw-samurai-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 15fe3404947887ac95befbe692b594758964970af2b894c1e1aef807cb123a35
+    copies: []
+    file: user_art/samurai/hw/hw-samurai-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 71, WALK_B: 71, WALK_C: 71, WALK_D: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.9, WALK_B: 330.6, WALK_C: 327.9, WALK_D: 329.5}
+    sha256: 64451d84095d3b016d43ecb79859bc6a989ab3505daf827fc8cd255ba7e055d4
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
 summoner:
   base: nunchaku
   fallback_group: knife

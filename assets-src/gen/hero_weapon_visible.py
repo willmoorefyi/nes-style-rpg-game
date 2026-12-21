@@ -136,6 +136,8 @@ def check_class(cls: str, at: HP.HoldAtlas | None = None) -> dict[str, list[dict
     at = at or HP.HoldAtlas()
     motion = yaml.safe_load((DATA / "weapon-motion.yaml").read_text())
     hands = motion["weaponHands"]
+    if ((motion.get("attackMoves") or {}).get(cls) or {}).get("rest") == "hidden":
+        return {}       # pass RA4 (the ronin line): the weapon is sheathed, not drawn, on every frame outside a move
     e = at.entry(cls)
     poses = e["poses"]
     res: dict[str, list[dict]] = {}
