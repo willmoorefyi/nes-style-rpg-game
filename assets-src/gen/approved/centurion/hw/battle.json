@@ -689,45 +689,6 @@
    },
    "fist": []
   },
-  "mv_overhand_k2": {
-   "at": [
-    12.94,
-    37.0
-   ],
-   "angle": 324.83,
-   "hand": "n",
-   "z": "back",
-   "residual": 0.542,
-   "rod": true,
-   "rod_length": 38.0,
-   "types": {
-    "pole": {
-     "angle": 324.83,
-     "rel": 0.0,
-     "rod_length": 38.0,
-     "frac": null,
-     "z": "back"
-    }
-   },
-   "two_hand": true,
-   "second": [
-    9.67,
-    39.3
-   ],
-   "fit": {
-    "ok": true,
-    "forearm": 150.08,
-    "prox": [
-     18.59,
-     34.23
-    ],
-    "offset": 0.0,
-    "align": "rod",
-    "n": 48,
-    "slide": 3.0
-   },
-   "fist": []
-  },
   "mv_overhand_k3": {
    "at": [
     28.6,
@@ -764,6 +725,37 @@
     "align": "rod",
     "n": 59,
     "slide": 4.0
+   },
+   "fist": []
+  },
+  "mv_overhand_k2": {
+   "at": [
+    22.31,
+    31.91
+   ],
+   "angle": 318.64,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.379,
+   "rod": true,
+   "rod_length": 55.3,
+   "types": {
+    "pole": {
+     "angle": 318.64,
+     "rel": 0.0,
+     "rod_length": 55.3,
+     "frac": 0.201,
+     "z": "back"
+    }
+   },
+   "two_hand": true,
+   "second": [
+    18.72,
+    35.07
+   ],
+   "fit": {
+    "ok": false,
+    "why": "hand patch of 3 px"
    },
    "fist": []
   },
@@ -882,11 +874,11 @@
    "rod_length": 25.4,
    "types": {
     "pole": {
-     "angle": 50.87,
-     "rel": 0.0,
-     "rod_length": null,
-     "frac": null,
-     "as": "sword"
+     "angle": 57.3,
+     "rod_length": 63.9,
+     "frac": 0.348,
+     "rel": 6.43,
+     "z": "back"
     }
    },
    "fit": {
@@ -971,40 +963,6 @@
    },
    "fist": []
   },
-  "walk_c": {
-   "at": [
-    19.5,
-    49.74
-   ],
-   "angle": 331.78,
-   "hand": "n",
-   "z": "back",
-   "residual": 0.434,
-   "rod": true,
-   "rod_length": 23.5,
-   "types": {
-    "pole": {
-     "angle": 328.3,
-     "rod_length": 89.8,
-     "frac": 0.49,
-     "rel": -3.48,
-     "z": "back"
-    }
-   },
-   "fit": {
-    "ok": true,
-    "forearm": 135.24,
-    "prox": [
-     24.2,
-     44.6
-    ],
-    "offset": 0.0,
-    "align": "rod",
-    "n": 39,
-    "slide": 1.5
-   },
-   "fist": []
-  },
   "walk_d": {
    "at": [
     19.41,
@@ -1036,6 +994,40 @@
     "align": "rod",
     "n": 30,
     "slide": 2.0
+   },
+   "fist": []
+  },
+  "walk_c": {
+   "at": [
+    19.6,
+    46.95
+   ],
+   "angle": 334.73,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.372,
+   "rod": true,
+   "rod_length": 11.4,
+   "types": {
+    "pole": {
+     "angle": 334.73,
+     "rel": 0.0,
+     "rod_length": null,
+     "frac": null,
+     "as": "sword"
+    }
+   },
+   "fit": {
+    "ok": true,
+    "forearm": 125.31,
+    "prox": [
+     24.72,
+     38.83
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 29,
+    "slide": 1.0
    },
    "fist": []
   }
@@ -1174,6 +1166,14 @@
    },
    "specks": 1
   },
+  "c+fix01": {
+   "k": 4.6311,
+   "why": "a1's render px per guide px",
+   "pieces": {
+    "MV_OVERHAND_K2": 1
+   },
+   "specks": 0
+  },
   "d": {
    "k": 5.6713,
    "why": "a1's render px per guide px",
@@ -1204,6 +1204,14 @@
     "WALK_D": 1
    },
    "specks": 0
+  },
+  "w+fix01": {
+   "k": 4.6311,
+   "why": "a1's render px per guide px",
+   "pieces": {
+    "WALK_C": 1
+   },
+   "specks": 6
   }
  },
  "old_ready_height": 75,
@@ -1221,16 +1229,16 @@
   "mv_shield_stab_k2": 64,
   "mv_shield_stab_k3": 74,
   "mv_overhand_k1": 76,
-  "mv_overhand_k2": 72,
   "mv_overhand_k3": 76,
+  "mv_overhand_k2": 66,
   "item": 71,
   "evade": 71,
   "chant_b": 73,
   "offhand": 68,
   "walk_a": 70,
   "walk_b": 72,
-  "walk_c": 70,
-  "walk_d": 73
+  "walk_d": 73,
+  "walk_c": 72
  },
  "bare": {
   "ready": {
@@ -1435,22 +1443,6 @@
     16.27
    ]
   },
-  "mv_overhand_k2": {
-   "shift": [
-    0,
-    0
-   ],
-   "height": [
-    72,
-    72
-   ],
-   "drift": 0.0,
-   "gap": 0.95,
-   "at": [
-    6.39,
-    31.27
-   ]
-  },
   "mv_overhand_k3": {
    "shift": [
     0,
@@ -1465,6 +1457,22 @@
    "at": [
     9.76,
     16.24
+   ]
+  },
+  "mv_overhand_k2": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    65,
+    66
+   ],
+   "drift": 0.0,
+   "gap": 1.29,
+   "at": [
+    13.31,
+    20.91
    ]
   },
   "item": {
@@ -1564,22 +1572,6 @@
     43.22
    ]
   },
-  "walk_c": {
-   "shift": [
-    0,
-    0
-   ],
-   "height": [
-    70,
-    70
-   ],
-   "drift": 0.0,
-   "gap": 0.82,
-   "at": [
-    10.82,
-    43.03
-   ]
-  },
   "walk_d": {
    "shift": [
     1,
@@ -1594,6 +1586,22 @@
    "at": [
     6.17,
     43.23
+   ]
+  },
+  "walk_c": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    72,
+    72
+   ],
+   "drift": 0.0,
+   "gap": 1.56,
+   "at": [
+    10.5,
+    41.52
    ]
   }
  },

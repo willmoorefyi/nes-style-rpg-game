@@ -2663,7 +2663,7 @@
    "id": "hw44-bare4-black_wizard"
   },
   "centurion": {
-   "doc": "pass RA, first feedback round: the centurion's CHANT_B and OFFHAND from a two-figure fix render (sheet D fix chant_b-offhand: the shield held, the rod low or drawn back; no derived frame; the pole group's rows on the two keys stand as the sword's, so the group's default mid moves by 0.025; every other frame as at RA1)",
+   "doc": "pass RA-F, second fix round: the centurion's WALK_C (W-fix_walk_c), MV_OVERHAND_K2 (C-fix_mv_overhand_k2) and the second pole copy of its CHANT_B / OFFHAND fix",
    "entry": "371702d5acf3f6949f1b97ec8e1c5ffcbc4b3375",
    "frames": {
     "atk_follow": "4581e43f.711da1fc.ea671647",
@@ -2687,10 +2687,10 @@
     "kneel_in1": "02d1069b.711da1fc.45512ecd",
     "kneel_in2": "7fa93324.711da1fc.989b6bee",
     "mv_overhand_b1": "4f3711f5.711da1fc.1831ae15",
-    "mv_overhand_b2": "70619a27.711da1fc.6cc80326",
+    "mv_overhand_b2": "9635d48a.711da1fc.5be11691",
     "mv_overhand_b3": "fbcccf3f.711da1fc.10d3d66b",
     "mv_overhand_k1": "9cbf8f64.711da1fc.904f31c0",
-    "mv_overhand_k2": "0938b0da.711da1fc.d502e4cd",
+    "mv_overhand_k2": "bcbea1fa.711da1fc.42746d2b",
     "mv_overhand_k3": "1008f41e.711da1fc.4ad6e468",
     "mv_shield_stab_b1": "136c58e1.711da1fc.1aae7981",
     "mv_shield_stab_b2": "aee06059.711da1fc.4bc22d4d",
@@ -2705,11 +2705,11 @@
     "victory_b": "02b51475.71b6c4d0.0610c105",
     "walk_a": "daf4f643.711da1fc.25357d54",
     "walk_b": "b569aceb.711da1fc.e052216f",
-    "walk_c": "a9ab2bb7.711da1fc.23365f8e",
+    "walk_c": "6efda174.711da1fc.5264ca38",
     "walk_d": "25b55089.711da1fc.b5734d9a"
    },
-   "hold": "90f00ed8fa1661622392388ad9b14906a7020bdc",
-   "id": "ra-f-centurion-shield"
+   "hold": "8d728c8a2f1fcf75684e89d8b6b13bd574c084c0",
+   "id": "ra-f2-centurion-fix"
   },
   "gravity_adept": {
    "doc": "pass RA-F, second fix round: the gravity adept's sheet D from render D2",

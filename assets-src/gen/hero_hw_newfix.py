@@ -86,7 +86,9 @@ def _row(r: dict, f: dict, i: int) -> dict:
     row = {"job": job_of(r["job"], i), "sheet": r.get("sheet"), "fix_of": r["job"], "file": f["file"],
            "sha256": f["sha256"], "tool": r.get("tool"), "marker": "rod",
            "copies": sorted({g for x in keys for g in kc.get(x, [])}) if kc else list(r.get("copies") or []),
-           "bare": {**f["bare"], "keys": keys}, "layout": {x: f["layout"][x] for x in LAYOUT}}
+           "bare": {**f["bare"], "keys": keys},
+           # (`key_scale`, hand-set: a fix figure drawn larger than its sheet's is sized down, as on a D-HW42b layout)
+           "layout": {x: f["layout"][x] for x in LAYOUT + ("key_scale",) if x in f["layout"]}}
     row.update({x: f[x] for x in OWN if f.get(x)})
     if f.get("rods"):
         row["rods"] = f["rods"]

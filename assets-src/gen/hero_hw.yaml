@@ -1485,6 +1485,8 @@ black_wizard:
 centurion:
   base: sword
   form: newclass
+  grips:
+    walk_c: {z: back}
   groups: [sword, pole]
   hand_colours:
   - [231, 156, 107]
@@ -1546,6 +1548,20 @@ centurion:
       sha256: 7b4bdae04f3f1011459cbc6bec5bb8a9f8241937b7b97ff43aeadc61036d4cbd
     copies: []
     file: user_art/centurion/hw/hw-centurion-c.png
+    fixes:
+    - bare: {file: user_art/centurion/hw/hw-centurion-c-fix_mv_overhand_k2-bare.png, sha256: 23d1c6d61399dc8278308900370ad006c4a9866acd04db3261b2c6a4d7abc8d3}
+      file: user_art/centurion/hw/hw-centurion-c-fix_mv_overhand_k2.png
+      keys: [MV_OVERHAND_K2]
+      layout:
+        boxes:
+          MV_OVERHAND_K2: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {MV_OVERHAND_K2: two_hand}
+        keys: [MV_OVERHAND_K2]
+        model_heights: {MV_OVERHAND_K2: 60}
+        scale: 4.0
+      rod_angles: {MV_OVERHAND_K2: 325.7}
+      sha256: a54f94776a94a0fed17efedf1e69661b8960825e9b9e8e995df3f47f4701d8d8
     job: c
     key_groups: {MV_OVERHAND_K1: pole, MV_OVERHAND_K2: pole, MV_OVERHAND_K3: pole}
     layout:
@@ -1590,7 +1606,7 @@ centurion:
         model_heights: {CHANT_B: 71, OFFHAND: 63}
         scale: 4.0
       rods:
-        pole: {file: user_art/centurion/hw/hw-centurion-d-fix_chant_b-offhand-rod_pole.png, sha256: 09fcb79f7fdb6d1f8d3a1ed435203cb13d590dadb68ea082f36d76f26f548862}
+        pole: {file: user_art/centurion/hw/hw-centurion-d-fix_chant_b-offhand-rod_pole.png, sha256: f4ae1999608d3bff06905501c5ec6941fc4cdcfc21fde88c7ceddb6a65d1cda5}
       sha256: 1b2fae9387da7b90704d6956690adcc93529dd410ea29e740064178e3f03b915
     job: d
     layout:
@@ -1616,6 +1632,25 @@ centurion:
       sha256: fc5cdf18b4ffe04a876f668dcb1af8f8a51d4d5794c445a9246f5ff20d219bb9
     copies: [pole]
     file: user_art/centurion/hw/hw-centurion-w.png
+    fixes:
+    - bare: {file: user_art/centurion/hw/hw-centurion-w-fix_walk_c-bare.png, sha256: bd5df2586e342a3cd1177db50c726030bfea790662c407aab77e87bff8894688}
+      file: user_art/centurion/hw/hw-centurion-w-fix_walk_c.png
+      key_copies:
+        WALK_C: [pole]
+      keys: [WALK_C]
+      layout:
+        boxes:
+          WALK_C: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {WALK_C: front}
+        key_scale: {WALK_C: 1.07}
+        keys: [WALK_C]
+        model_heights: {WALK_C: 71}
+        scale: 4.0
+      marker_tol: 140.0
+      rods:
+        pole: {file: user_art/centurion/hw/hw-centurion-w-fix_walk_c-rod_pole.png, marker_tol: 125.0, sha256: 58531e9f2a7b6cb26cbc0d07d123e10328d05672bfbe59ecd024e78e61c9d852}
+      sha256: e46d7ffcbc140d4202e619c3a73c9d7bb19bfc36c3ed2da0b27b49245850714a
     job: w
     layout:
       boxes:
@@ -1637,7 +1672,7 @@ centurion:
   scheme: rod
   sheets: [A, C, D, W]
   types:
-    pole: {chant_b: sword, offhand: sword}
+    pole: {chant_b: sword, walk_c: sword}
 gravity_adept:
   base: float
   form: newclass
