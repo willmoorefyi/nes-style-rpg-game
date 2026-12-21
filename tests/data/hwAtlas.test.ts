@@ -43,9 +43,9 @@ describe('pass HW: the committed @hw sheets', () => {
     // THE one count of the HW tests (D-HW48): the classic 12 today. It grows with each new class's `@hw` sheet
     // (docs/HERO_NEW_CLASS_ART_PLAN.md: the pilot pairs first); every other HW test takes its classes from `hwClasses`.
     // Pass RA: 14 with the legionnaire and the centurion, the first pair imported in the new-class form (move keys,
-    // no profile keys); 16 with the hunter and the ranger (RA2); 17 with the barbarian (RA3); 18 with the berserker; 19 with the beastmaster; 21 with the gravity pair; 22 with the summoner; 24 with the arquebusier pair; 26 with the ronin pair.
+    // no profile keys); 16 with the hunter and the ranger (RA2); 17 with the barbarian (RA3); 18 with the berserker; 19 with the beastmaster; 21 with the gravity pair; 22 with the summoner; 24 with the arquebusier pair; 26 with the ronin pair; 28 with the fencer pair.
     expect(classic).toHaveLength(12);
-    expect(HW).toHaveLength(26);
+    expect(HW).toHaveLength(28);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;

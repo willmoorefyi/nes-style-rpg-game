@@ -6239,6 +6239,49 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Pass RA4, the fencer pair: FENC and DUEL loop their moves (the lunge, the whip's lash; the duelist's feint and its
+# pistol shot, which has no item yet: the loop shows it only when a pistol exists).
+- id: ra_fencer
+  name: "RA4 - fencer and duelist, their attack moves looping (the lunge, the lash)"
+  party:
+    - { class: fencer, name: FENC, level: 20, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: duelist, name: DUEL, level: 30, equipment: [small_knife, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: FENC lunges with a rapier, FENC2 with a knife, FENC3 lashes the preview whip (`showWeapon`: the view
+# and the move only; the battle maths stays on the equipped knife).
+- id: ra_fencer_fight
+  name: "RA4 - three fencers (a rapier, a knife, the preview whip) against two goblins, a normal battle"
+  party:
+    - { class: fencer, name: FENC, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: rapier }
+    - { class: fencer, name: FENC2, level: 20, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: fencer, name: FENC3, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_whip }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The duelist alone, looping its moves.
+- id: ra_duelist
+  name: "RA4 - duelist, its attack moves looping (the feint and lunge, the lash)"
+  party:
+    - { class: duelist, name: DUEL, level: 30, equipment: [small_knife, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: DUEL feints and lunges with a rapier, DUEL2 with a knife, DUEL3 lashes the preview whip, DUEL4
+# holds a nunchaku (the ninja's gear: the fallback lunge on the fencing group's grips, the second stick tucked).
+- id: ra_duelist_fight
+  name: "RA4 - four duelists (a rapier, a knife, the preview whip, a nunchaku) against two goblins, a normal battle"
+  party:
+    - { class: duelist, name: DUEL, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: rapier }
+    - { class: duelist, name: DUEL2, level: 30, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: duelist, name: DUEL3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_whip }
+    - { class: duelist, name: DUEL4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

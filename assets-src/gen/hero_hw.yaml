@@ -1952,6 +1952,362 @@ centurion:
   sheets: [A, C, D, W]
   types:
     pole: {chant_b: sword, walk_c: sword}
+duelist:
+  base: fencing
+  fallback_group: fencing
+  form: newclass
+  types_z:   # hand-set (RA4 import): the nunchaku copy's rod is in the raised fist in front of the head; read behind, the stick vanished (weapon lint H9)
+    nunchaku: {ready_gauge: front, victory: front}
+  groups: [fencing, knife, nunchaku]
+  hand_colours:
+  - [247, 198, 148]
+  - [206, 156, 123]
+  - [165, 132, 107]
+  - [123, 99, 82]
+  moves: [feint_lunge, lash, side_shot]
+  palette:
+  - [66, 49, 49]
+  - [82, 33, 57]
+  - [123, 99, 82]
+  - [247, 198, 148]
+  - [41, 16, 33]
+  - [255, 255, 255]
+  - [115, 41, 74]
+  - [99, 74, 57]
+  - [6, 4, 10]
+  - [206, 156, 123]
+  - [198, 165, 148]
+  - [57, 33, 41]
+  - [255, 239, 198]
+  - [198, 181, 181]
+  - [231, 231, 222]
+  - [165, 132, 107]
+  renders:
+  - bare:
+      file: user_art/duelist/hw/hw-duelist-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: d752a42db770fbfdfdfe1d9b9f5c96b7af176a4180555b7ecad14ce6cdeb9100
+    copies: [knife, nunchaku]
+    file: user_art/duelist/hw/hw-duelist-a1.png
+    job: a1
+    key_copies:
+      CAST: [knife, nunchaku]
+      DEFEND: [knife, nunchaku]
+      DOWN: [knife, nunchaku]
+      HURT: []
+      KNEEL: [knife, nunchaku]
+      READY: [knife, nunchaku]
+      READY_GAUGE: [knife, nunchaku]
+      VICTORY: [knife, nunchaku]
+      VICTORY_B: [knife, nunchaku]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 64, DOWN: 25, HURT: 71, KNEEL: 50, READY: 68, READY_GAUGE: 67, VICTORY: 71, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {DEFEND: 179.8, DOWN: 6.4, KNEEL: 269.9, READY: 45.8, READY_GAUGE: 132.0, VICTORY: 90.1, VICTORY_B: 158.1}
+    rods:
+      knife: {file: user_art/duelist/hw/hw-duelist-a1-rod_knife.png, sha256: 600370a67af01b8004c7fbbed544d587f5cec21456865ddd10eeacd8b249ee78}
+      nunchaku: {file: user_art/duelist/hw/hw-duelist-a1-rod_nunchaku.png, sha256: fcbf47db813c4f37a78cf491a02ff1597c1e62ba5b5fffa92f7fbe6815dc69e5}
+    sha256: fdad7badc37c3bf523f7b02230b5fd908d5fc3276f4fb2309820c45ca8b34d6a
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/duelist/hw/hw-duelist-c-bare.png
+      keys: [MV_FEINT_LUNGE_K1, MV_FEINT_LUNGE_K2, MV_FEINT_LUNGE_K3, MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_SIDE_SHOT_K1,
+        MV_SIDE_SHOT_K2, MV_SIDE_SHOT_K3]
+      sha256: db5aee2e203e0616248cef71936e80c7ae8dcb1d9c0f83ec6878a4ec181c8187
+    copies: [knife]
+    file: user_art/duelist/hw/hw-duelist-c.png
+    job: c
+    key_copies:
+      MV_FEINT_LUNGE_K1: [knife]
+      MV_FEINT_LUNGE_K2: [knife]
+      MV_FEINT_LUNGE_K3: [knife]
+      MV_LASH_K1: []
+      MV_LASH_K2: []
+      MV_LASH_K3: []
+      MV_SIDE_SHOT_K1: []
+      MV_SIDE_SHOT_K2: []
+      MV_SIDE_SHOT_K3: []
+    key_groups: {MV_LASH_K1: nunchaku, MV_LASH_K2: nunchaku, MV_LASH_K3: nunchaku, MV_SIDE_SHOT_K1: knife, MV_SIDE_SHOT_K2: knife,
+      MV_SIDE_SHOT_K3: knife}
+    layout:
+      boxes:
+        MV_FEINT_LUNGE_K1: [6, 6, 506, 506]
+        MV_FEINT_LUNGE_K2: [518, 6, 1018, 506]
+        MV_FEINT_LUNGE_K3: [1030, 6, 1530, 506]
+        MV_LASH_K1: [6, 518, 506, 1018]
+        MV_LASH_K2: [518, 518, 1018, 1018]
+        MV_LASH_K3: [1030, 518, 1530, 1018]
+        MV_SIDE_SHOT_K1: [6, 1030, 506, 1530]
+        MV_SIDE_SHOT_K2: [518, 1030, 1018, 1530]
+        MV_SIDE_SHOT_K3: [1030, 1030, 1530, 1530]
+      canvas: [1536, 1536]
+      grips: {MV_FEINT_LUNGE_K1: front, MV_FEINT_LUNGE_K2: front, MV_FEINT_LUNGE_K3: front, MV_LASH_K1: front, MV_LASH_K2: front,
+        MV_LASH_K3: front, MV_SIDE_SHOT_K1: front, MV_SIDE_SHOT_K2: front, MV_SIDE_SHOT_K3: front}
+      keys: [MV_FEINT_LUNGE_K1, MV_FEINT_LUNGE_K2, MV_FEINT_LUNGE_K3, MV_LASH_K1, MV_LASH_K2, MV_LASH_K3, MV_SIDE_SHOT_K1,
+        MV_SIDE_SHOT_K2, MV_SIDE_SHOT_K3]
+      model_heights: {MV_LASH_K1: 67, MV_LASH_K2: 67, MV_LASH_K3: 65}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_FEINT_LUNGE_K1: 0.0, MV_FEINT_LUNGE_K2: 360.0, MV_FEINT_LUNGE_K3: 359.9}
+    rods:
+      knife: {file: user_art/duelist/hw/hw-duelist-c-rod_knife.png, sha256: 4b81e5b8c2d43aa47c60bcfa6e631c589c6b1c1134c6f6e64f18c73bd01c930d}
+    sha256: 091f35667b05eefd0881e9184d2438ece27f5c9749ccc8547df1c889e1aeca84
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/duelist/hw/hw-duelist-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: f101a3761f42410a7156db624879a42154f6d4ef5a7e3018afd9f84d504d1e96
+    copies: [knife, nunchaku]
+    file: user_art/duelist/hw/hw-duelist-d.png
+    job: d
+    key_copies:
+      CHANT_B: [knife, nunchaku]
+      EVADE: [knife, nunchaku]
+      ITEM: [knife, nunchaku]
+      OFFHAND: [knife, nunchaku]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 69, EVADE: 69, ITEM: 70, OFFHAND: 68}
+      scale: 4.0
+    marker: rod
+    rod_angles: {EVADE: 23.5, OFFHAND: 46.1}
+    rods:
+      knife: {file: user_art/duelist/hw/hw-duelist-d-rod_knife.png, sha256: 04d995711b74c1df624195f2444f4a8f774796e62c79b4a73bbd96983f2ce6ef}
+      nunchaku: {file: user_art/duelist/hw/hw-duelist-d-rod_nunchaku.png, sha256: dccac0e002f5a4bb76a794dcef89662a4fadc8d2fd2e3a749acaeba5307702ea}
+    sha256: d30d01f317dde04939f15092857eb7c864a8576d55c98222e7f979aa325ec9df
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/duelist/hw/hw-duelist-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: ec0b022af2c1ee63e02c32de7816c8568d8ded8da294efa7282942cf84941042
+    copies: [knife, nunchaku]
+    file: user_art/duelist/hw/hw-duelist-w.png
+    job: w
+    key_copies:
+      WALK_A: [knife, nunchaku]
+      WALK_B: [knife, nunchaku]
+      WALK_C: [knife, nunchaku]
+      WALK_D: [knife, nunchaku]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 72, WALK_B: 71, WALK_C: 71, WALK_D: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.9, WALK_B: 330.6, WALK_C: 327.9, WALK_D: 329.5}
+    rods:
+      knife: {file: user_art/duelist/hw/hw-duelist-w-rod_knife.png, sha256: 5e6158050e38aa43de76590eedb5ef0c1d2789dd1ba9996ed9bd063deff05681}
+      nunchaku: {file: user_art/duelist/hw/hw-duelist-w-rod_nunchaku.png, sha256: ac40310c6d638a522660e32f3ccf107ca7d99e614219f965aa3e08c2f5fd1067}
+    sha256: 8eb2948896f42a114ed2be14d4b7c87c1188355de6a287da5f59940e57fbfd8b
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
+fencer:
+  base: fencing
+  fallback_group: fencing
+  form: newclass
+  grips:   # hand-set (RA4 import): the walk carries the blade low in the lead hand, behind the body as on WALK_A and READY (one layer, no flicker)
+    walk_b: {z: back}
+    walk_c: {z: back}
+    walk_d: {z: back}
+  groups: [fencing, knife, nunchaku]
+  hand_colours:
+  - [247, 206, 148]
+  - [222, 165, 115]
+  - [181, 132, 90]
+  - [33, 16, 24]
+  moves: [lunge, lash]
+  palette:
+  - [148, 99, 66]
+  - [181, 132, 90]
+  - [33, 16, 24]
+  - [99, 66, 49]
+  - [6, 4, 10]
+  - [247, 239, 231]
+  - [66, 49, 90]
+  - [57, 41, 41]
+  - [222, 214, 198]
+  - [222, 165, 115]
+  - [99, 90, 82]
+  - [247, 206, 148]
+  - [132, 123, 107]
+  - [123, 66, 107]
+  - [173, 173, 165]
+  - [156, 148, 140]
+  renders:
+  - bare:
+      file: user_art/fencer/hw/hw-fencer-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 9e86f797fe529369261be4ec462989719909884eed760ec317adcb00e0359743
+    copies: [knife, nunchaku]
+    file: user_art/fencer/hw/hw-fencer-a1.png
+    job: a1
+    key_copies:
+      CAST: [knife, nunchaku]
+      DEFEND: [knife, nunchaku]
+      DOWN: [knife, nunchaku]
+      HURT: []
+      KNEEL: [knife, nunchaku]
+      READY: [knife, nunchaku]
+      READY_GAUGE: [knife, nunchaku]
+      VICTORY: [knife, nunchaku]
+      VICTORY_B: [knife, nunchaku]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 76, DEFEND: 63, DOWN: 29, HURT: 70, KNEEL: 55, READY: 69, READY_GAUGE: 65, VICTORY: 71, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {DEFEND: 179.8, DOWN: 6.4, KNEEL: 269.9, READY: 45.8, READY_GAUGE: 132.0, VICTORY: 90.1, VICTORY_B: 158.1}
+    rods:
+      knife: {file: user_art/fencer/hw/hw-fencer-a1-rod_knife.png, sha256: 60025db7bfadfd938cf1b98a27dbaba0ec403480dcb88f31a7c8003ceb26d1ee}
+      nunchaku: {file: user_art/fencer/hw/hw-fencer-a1-rod_nunchaku.png, sha256: 2051297a5a03730eb34fb5ca6b342c9b3b5c7f94113487e3df7dfe6b6e291115}
+    sha256: b1c43026cf7e397ff88742fdbc5fd4c2e4ba4bc1068b8c74071f598b085c0478
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/fencer/hw/hw-fencer-c-bare.png
+      keys: [MV_LUNGE_K1, MV_LUNGE_K2, MV_LUNGE_K3, MV_LASH_K1, MV_LASH_K2, MV_LASH_K3]
+      sha256: fbdc15751615b5957bcd451e181e304322938246e45c93b9c74dbee3bf8d96d5
+    copies: [knife]
+    file: user_art/fencer/hw/hw-fencer-c.png
+    job: c
+    key_copies:
+      MV_LASH_K1: []
+      MV_LASH_K2: []
+      MV_LASH_K3: []
+      MV_LUNGE_K1: [knife]
+      MV_LUNGE_K2: [knife]
+      MV_LUNGE_K3: [knife]
+    key_groups: {MV_LASH_K1: nunchaku, MV_LASH_K2: nunchaku, MV_LASH_K3: nunchaku}
+    layout:
+      boxes:
+        MV_LASH_K1: [6, 518, 506, 1018]
+        MV_LASH_K2: [518, 518, 1018, 1018]
+        MV_LASH_K3: [1030, 518, 1530, 1018]
+        MV_LUNGE_K1: [6, 6, 506, 506]
+        MV_LUNGE_K2: [518, 6, 1018, 506]
+        MV_LUNGE_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_LASH_K1: front, MV_LASH_K2: front, MV_LASH_K3: front, MV_LUNGE_K1: front, MV_LUNGE_K2: front, MV_LUNGE_K3: front}
+      keys: [MV_LUNGE_K1, MV_LUNGE_K2, MV_LUNGE_K3, MV_LASH_K1, MV_LASH_K2, MV_LASH_K3]
+      model_heights: {MV_LASH_K1: 69, MV_LASH_K2: 69, MV_LASH_K3: 69, MV_LUNGE_K1: 69, MV_LUNGE_K2: 61, MV_LUNGE_K3: 69}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_LUNGE_K1: 359.5, MV_LUNGE_K2: 359.9, MV_LUNGE_K3: 359.9}
+    rods:
+      knife: {file: user_art/fencer/hw/hw-fencer-c-rod_knife.png, sha256: 51a2d9c37d62629c4710b2d1f29f050ca98fb5ede9e54fc2d01e14845fda809c}
+    sha256: c215f6a5d6006c861f5b191bd6167182ac62748b375dcad2e076b7f84b6824e3
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/fencer/hw/hw-fencer-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 34f260d64591f15cb934919fe10c53a1fee89f2458cf18a4eb35d5a70f2dccf0
+    copies: [knife, nunchaku]
+    file: user_art/fencer/hw/hw-fencer-d.png
+    job: d
+    key_copies:
+      CHANT_B: [knife, nunchaku]
+      EVADE: [knife, nunchaku]
+      ITEM: [knife, nunchaku]
+      OFFHAND: [knife, nunchaku]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 68, ITEM: 68, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {EVADE: 23.5, OFFHAND: 46.1}
+    rods:
+      knife: {file: user_art/fencer/hw/hw-fencer-d-rod_knife.png, sha256: 16b521529b4d2f7b5580569a07c9c817420e759c8ec16bd083f55c19a8f3b328}
+      nunchaku: {file: user_art/fencer/hw/hw-fencer-d-rod_nunchaku.png, sha256: 9a4e728261bd18929a460edb8e0ba50b4b607e3fced46bf820bfa36ec58fdd38}
+    sha256: 4e87347f3b1db0f6446f88bae0dfe27cf299b0e2c0f45c0513e37ab72647f3da
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/fencer/hw/hw-fencer-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 2eef08fa7c8f71e6bf970c23b27fe47be48db71884c9914925a72f315c8517d3
+    copies: [knife, nunchaku]
+    file: user_art/fencer/hw/hw-fencer-w.png
+    job: w
+    key_copies:
+      WALK_A: [knife, nunchaku]
+      WALK_B: [knife, nunchaku]
+      WALK_C: [knife, nunchaku]
+      WALK_D: [knife, nunchaku]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 72, WALK_B: 70, WALK_C: 72, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 330.9, WALK_B: 330.6, WALK_C: 327.9, WALK_D: 329.5}
+    rods:
+      knife: {file: user_art/fencer/hw/hw-fencer-w-rod_knife.png, sha256: 73a2b47bb531cc8da0cd9a9ef092f7fb27eafa011a48045ee803aec065ec1ba2}
+      nunchaku: {file: user_art/fencer/hw/hw-fencer-w-rod_nunchaku.png, sha256: 1d126c241dc260ba52869e0878f6e137e23e90b725c10b7860ca766003056a9a}
+    sha256: fbd336f9a7791397bd1aa53c2d819652dfac6719cb1905fc7c8b61d4bdf84f50
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
 gravity_adept:
   base: float
   form: newclass

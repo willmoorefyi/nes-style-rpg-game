@@ -44,7 +44,9 @@ describe('D-HW45: the two-stick nunchaku, Python twin', () => {
     // D-HW48: the classes come from the built atlas; a new class's sheet with a nunchaku group is a copy of one of
     // the three classic nunchaku classes, all three of which are there
     const laid = new Set(Object.keys(mine).map((k) => k.split('/')[0]));
-    expect(new Set([...laid].map(equipClass))).toEqual(new Set(['monk', 'master', 'ninja']));
+    // RA4: the fencer's nunchaku group is a whip's handle (its copyOf, the thief, holds no nunchaku: never equipped)
+    const whipOnly = (c: string): boolean => c === 'fencer';
+    expect(new Set([...laid].filter((c) => !whipOnly(c)).map(equipClass))).toEqual(new Set(['monk', 'master', 'ninja']));
     for (const c of ['monk', 'master', 'ninja']) expect(laid, c).toContain(c);
     for (const [k, t] of Object.entries(twin)) {
       const m = mine[k];

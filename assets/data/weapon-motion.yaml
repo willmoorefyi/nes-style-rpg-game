@@ -191,6 +191,8 @@ twoStick:
       rifleman: {hold: 8, pit: [35, 39], stick: [49, 42], a: 30}
       # RA4: the samurai copies the ninja's gear on its own sheet (the back plates' edge is at x 58 on the stick's row)
       samurai: {hold: 8, pit: [35, 39], stick: [49, 42], a: 30}
+      # RA4: the duelist copies the ninja's gear on its own sheet (the coat's back edge is at x 54 on the stick's row)
+      duelist: {hold: 8, pit: [31, 39], stick: [45, 42], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -807,6 +809,45 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    fencer:
+      # RA4: every key holds the weapon in the one weapon hand of its sheet (the layers are the sheet's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_lunge: {weaponHand: lead}
+      attack_mv_lash: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    duelist:
+      # RA4: every key holds the weapon in the one weapon hand of its sheet (the layers are the sheet's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_feint_lunge: {weaponHand: lead}
+      attack_mv_lash: {weaponHand: lead}
+      attack_mv_side_shot: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -820,6 +861,7 @@ weaponHands:
     gravity_adept: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     rifleman: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     samurai: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    duelist: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -840,8 +882,6 @@ classes:
   black_wizard: {preview: mage_staff}
   red_mage: {preview: rapier}
   red_wizard: {preview: sabre}
-  fencer: {override: {sword: thrust}}
-  duelist: {override: {sword: thrust}}
 
 # Pass RA (docs/REMIX_ATTACK_PLAN.md 3): each hold group's default families. A hold group is the set of families one
 # rod render stands for; it decides art only (which rod copy's grips a weapon takes). The first seven names are the
@@ -882,6 +922,8 @@ classFamilies:
 
   ronin: [katana, great_sword]
   samurai: [katana, great_sword, bow, spear]
+  fencer: [rapier, knife, whip]
+  duelist: [rapier, knife, whip, pistol]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -1195,6 +1237,52 @@ attackMoves:
         path: lunge
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: stab}]
+        place: held
+  # Pass RA4, the fencer pair. A rapier or a knife lunges (the knife on its own group's grips); a whip lashes on a
+  # lunge as the beastmaster's cracks (the handle back: the whip's `wind` frame; the arm snapped forward: its `snap`
+  # frame and the hit; the plain weapon on the follow-through). Any other weapon and bare hands lunge with the fencing
+  # group's grips. The duelist feints before its lunge (a longer first key) and fires a pistol side-on, in place (a
+  # `shot` leaves on key 2), held on the knife group's grips.
+  fencer:
+    fallback: lunge
+    fallbackGroup: fencing
+    rest: shown
+    moves:
+      lunge:
+        families: [rapier, knife]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+      lash:
+        families: [whip]
+        path: lunge
+        sequence: [{key: 1, frames: 8, overlay: named, frame: wind}, {key: 2, frames: 6, overlay: named, frame: snap}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: whip}]
+        place: held
+  duelist:
+    fallback: feint_lunge
+    fallbackGroup: fencing
+    rest: shown
+    moves:
+      feint_lunge:
+        families: [rapier, knife]
+        path: lunge
+        sequence: [{key: 1, frames: 12}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: stab}]
+        place: held
+      lash:
+        families: [whip]
+        path: lunge
+        sequence: [{key: 1, frames: 8, overlay: named, frame: wind}, {key: 2, frames: 6, overlay: named, frame: snap}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: whip}]
+        place: held
+      side_shot:
+        families: [pistol]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: shot, fromStep: 2}
+        effects: [{step: arrival, effect: shot}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

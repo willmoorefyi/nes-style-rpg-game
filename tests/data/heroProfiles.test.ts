@@ -78,11 +78,8 @@ describe('pass HW: weapon families and motion profiles', () => {
       .toEqual({ keys: 'slash', profile: 'bludgeon', fellBack: false });
   });
 
-  it('class overrides (U3): the fencer pair thrusts with a sword; the legionnaire pair\'s override went with its moves (pass RA)', () => {
-    for (const id of ['fencer', 'duelist']) {
-      expect(resolveProfile(motion, id, 'sword', new Set(['slash', 'thrust'])).profile, id).toBe('thrust');
-    }
-    for (const id of ['legionnaire', 'centurion']) {
+  it('class overrides (U3): the fencer pair\'s and the legionnaire pair\'s overrides went with their moves (pass RA, RA4)', () => {
+    for (const id of ['legionnaire', 'centurion', 'fencer', 'duelist']) {
       expect(motion.classes[id]?.override, id).toBeUndefined();
       expect(resolveProfile(motion, id, 'sword', new Set(['slash', 'thrust'])).profile, id).toBe('slash');
     }
@@ -196,7 +193,7 @@ const PLAYS: Record<string, Record<string, string>> = {
 /** Pass RA (docs/REMIX_ATTACK_PLAN.md 6): the sheets imported in the new-class form: move keys (`mv_<id>_k1..k3`), no
  *  profile keys. Their core attack frames are their first move's, which every family plays until the class has its
  *  `attackMoves` row. */
-const MOVE_SHEETS = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'summoner', 'gravity_adept', 'void_walker', 'arquebusier', 'rifleman', 'ronin', 'samurai'];
+const MOVE_SHEETS = ['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'summoner', 'gravity_adept', 'void_walker', 'arquebusier', 'rifleman', 'ronin', 'samurai', 'fencer', 'duelist'];
 
 describe('D-HW43: the attack each family plays on the committed classic sheets', () => {
   it.each(Object.keys(PLAYS))('%s: every equippable family resolves to its pinned profile, none through the global fallback', (id) => {
