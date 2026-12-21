@@ -1039,10 +1039,10 @@
    "frac": 0.242,
    "types": {
     "knife": {
-     "angle": 360.0,
-     "rod_length": 25.1,
-     "frac": 0.398,
-     "rel": 0.03,
+     "angle": 359.75,
+     "rod_length": 10.5,
+     "frac": null,
+     "rel": -0.22,
      "z": "back"
     }
    },
@@ -1219,11 +1219,11 @@
    "frac": 0.196,
    "types": {
     "knife": {
-     "angle": 0.24,
-     "rod_length": 24.8,
-     "frac": 0.38,
-     "rel": 0.26,
-     "z": "front"
+     "angle": 359.64,
+     "rod_length": 10.5,
+     "frac": null,
+     "rel": -0.34,
+     "z": "back"
     }
    },
    "fit": {
@@ -1399,10 +1399,10 @@
    "frac": 0.2,
    "types": {
     "knife": {
-     "angle": 31.22,
-     "rod_length": 24.9,
-     "frac": 0.429,
-     "rel": 8.06,
+     "angle": 25.54,
+     "rod_length": 10.4,
+     "frac": null,
+     "rel": 2.38,
      "z": "front"
     }
    },
@@ -1692,10 +1692,10 @@
    "frac": 0.25,
    "types": {
     "knife": {
-     "angle": 41.46,
-     "rod_length": 47.9,
-     "frac": 0.185,
-     "rel": -4.49,
+     "angle": 46.14,
+     "rod_length": 8.4,
+     "frac": null,
+     "rel": 0.19,
      "z": "back"
     }
    },
@@ -1727,11 +1727,11 @@
    "frac": 0.235,
    "types": {
     "knife": {
-     "angle": 80.45,
-     "rod_length": 41.4,
-     "frac": 0.232,
-     "rel": -0.18,
-     "z": "front"
+     "angle": 64.4,
+     "rod_length": 7.6,
+     "frac": null,
+     "rel": -16.23,
+     "z": "back"
     }
    },
    "fit": {
@@ -1903,10 +1903,10 @@
    "frac": 0.352,
    "types": {
     "knife": {
-     "angle": 270.13,
-     "rod_length": 26.5,
-     "frac": 0.387,
-     "rel": 0.12,
+     "angle": 270.04,
+     "rod_length": 20.7,
+     "frac": 0.394,
+     "rel": 0.03,
      "z": "back"
     }
    },
@@ -1938,10 +1938,10 @@
    "frac": 0.185,
    "types": {
     "knife": {
-     "angle": 29.8,
-     "rod_length": 28.0,
-     "frac": 0.286,
-     "rel": 2.47,
+     "angle": 31.72,
+     "rod_length": 10.8,
+     "frac": null,
+     "rel": 4.39,
      "z": "back"
     }
    },

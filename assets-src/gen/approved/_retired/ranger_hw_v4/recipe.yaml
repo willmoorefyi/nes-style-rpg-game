@@ -1,0 +1,270 @@
+ranger:
+  base: bow
+  fallback_group: knife
+  form: newclass
+  groups: [bow, knife, longgun, pole, sword]
+  hand_colours:
+  - [247, 189, 148]
+  - [173, 123, 90]
+  - [214, 156, 115]
+  moves: [kneel_shot, cut, throw]
+  palette:
+  - [247, 189, 148]
+  - [24, 16, 16]
+  - [173, 123, 90]
+  - [49, 33, 33]
+  - [6, 4, 10]
+  - [107, 66, 57]
+  - [206, 156, 148]
+  - [206, 189, 123]
+  - [214, 156, 115]
+  - [74, 82, 57]
+  - [140, 99, 74]
+  - [66, 57, 41]
+  - [99, 107, 74]
+  - [181, 165, 140]
+  - [41, 8, 41]
+  - [239, 222, 189]
+  renders:
+  - bare:
+      file: user_art/ranger/hw/hw-ranger-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: e4fe7da820b1d5ce07312be84aa77533aaff97289cdaa5d729d3e2bac935b161
+    copies: [knife, longgun, pole, sword]
+    file: user_art/ranger/hw/hw-ranger-a1.png
+    fixes:
+    - bare: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-bare.png, sha256: a2bfad641393670733f9d126dbc6e6c5ec6d3f8762b8bae545b36c54cfc5d901}
+      file: user_art/ranger/hw/hw-ranger-a1-fix_kneel.png
+      key_copies:
+        KNEEL: [longgun, knife, sword, pole]
+      keys: [KNEEL]
+      layout:
+        boxes:
+          KNEEL: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {KNEEL: front}
+        keys: [KNEEL]
+        model_heights: {KNEEL: 55}
+        scale: 4.0
+      rods:
+        knife: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-rod_knife.png, sha256: 03d9f054145ad5bb52e444a25a4847bf41262494d113ccbf1ccda8c2bcb50a49}
+        longgun: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-rod_longgun.png, sha256: 8d97f79d3c702aa4f74636ff523abc7943222f5ad98f52e86a22414d1bc9bc13}
+        pole: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-rod_pole.png, sha256: 41063bd11c097a6f9a3aeac1e67285f6eea9b31c46261ae557f7196fe6c95625}
+        sword: {file: user_art/ranger/hw/hw-ranger-a1-fix_kneel-rod_sword.png, sha256: 8c729d5577e940bc2e6c430f47bf3bdd8424f4aa650cfb9ef86063319fb6a6ca}
+      sha256: 2f6a277d7db65b7a0446678bdd917ae5e4d564e2cf14fe53e00e19ba3a8cde65
+    - bare: {file: user_art/ranger/hw/hw-ranger-a1-fix_cast-h1-bare.png, sha256: 182c54fac8f8046cc4def734dcb0e3267ffb85947237782439450324df157900}
+      file: user_art/ranger/hw/hw-ranger-a1-fix_cast-h1.png
+      key_copies:
+        CAST: [knife, sword, pole]
+      keys: [CAST]
+      layout:
+        boxes:
+          CAST: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {CAST: front}
+        key_scale: {CAST: 1.06}
+        keys: [CAST]
+        model_heights: {CAST: 75}
+        scale: 4.0
+      marker_tol: 175.0
+      rod_angles: {CAST: 90.0}
+      rods:
+        knife: {file: user_art/ranger/hw/hw-ranger-a1-fix_cast-h1-rod_knife.png, marker_tol: 175.0, sha256: 09e6c7365631eefa5a904163cf431bf2552238a09a447898b5c58a323b5b8f8a}
+        pole: {file: user_art/ranger/hw/hw-ranger-a1-fix_cast-h1-rod_pole.png, marker_tol: 175.0, sha256: 468e579fc2119b1d89bc2552292d1bae43cafe545af85f5bf37d74a52d4d6e86}
+        sword: {file: user_art/ranger/hw/hw-ranger-a1-fix_cast-h1-rod_sword.png, marker_tol: 175.0, sha256: 59fd61f7a836fb541802ab138f522fc95c990c4866ad6aaeffbc52238af2f6a4}
+      sha256: 37ed0d2c23174aedf19d4d999ae58a89876766c4b8d5280af5f1337c74d21188
+    job: a1
+    key_copies:
+      CAST: [longgun, knife, sword, pole]
+      DEFEND: [longgun, knife, sword, pole]
+      DOWN: [longgun, knife, sword, pole]
+      HURT: []
+      KNEEL: [longgun, knife, sword, pole]
+      READY: [longgun, knife, sword, pole]
+      READY_GAUGE: [longgun, knife, sword, pole]
+      VICTORY: [longgun, knife, sword, pole]
+      VICTORY_B: [longgun, knife, sword, pole]
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 62, DOWN: 30, HURT: 71, KNEEL: 55, READY: 70, READY_GAUGE: 66, VICTORY: 73, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.0, DEFEND: 90.0, DOWN: 6.4, KNEEL: 90.0, READY: 90.0, READY_GAUGE: 90.0, VICTORY: 90.0, VICTORY_B: 90.0}
+    rods:
+      knife: {file: user_art/ranger/hw/hw-ranger-a1-rod_knife.png, sha256: 311f2a105d4e5a977b1e200dda2802ddb4cd00b16b2deab73def8c2f2bf93af1}
+      longgun: {file: user_art/ranger/hw/hw-ranger-a1-rod_longgun.png, sha256: e3b2183d99dc0c9a584ccace869f9c171bc415dd3b33b9390792475357b7b726}
+      pole: {file: user_art/ranger/hw/hw-ranger-a1-rod_pole.png, sha256: e3c253ab5086b613085c12a4f7ff81f6b1e15afe3bb656563358840fc126034a}
+      sword: {file: user_art/ranger/hw/hw-ranger-a1-rod_sword.png, sha256: 9c7dfd7a549e560fddd6f494d34d32da2f221b6c88d6df87350c5b39607c4ec6}
+    sha256: 1dd56e807417512cee098f249c66d41b8a7b7828bbaea424e2b58eb41356d86d
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/ranger/hw/hw-ranger-c-bare.png
+      keys: [MV_KNEEL_SHOT_K1, MV_KNEEL_SHOT_K2, MV_KNEEL_SHOT_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_THROW_K1, MV_THROW_K2,
+        MV_THROW_K3]
+      sha256: 367c8e39a98ef8e4988ba11bfce7bfdd13c15112d356f753e5f35769d51c2777
+    copies: [longgun, sword]
+    file: user_art/ranger/hw/hw-ranger-c.png
+    fixes:
+    - bare: {file: user_art/ranger/hw/hw-ranger-c-fix_mv_cut_k1-h1-bare.png, sha256: 39ae5977626f17ad63e633a16c60926b1397cc152341ae8b16f97a9f73f5014c}
+      file: user_art/ranger/hw/hw-ranger-c-fix_mv_cut_k1-h1.png
+      key_copies:
+        MV_CUT_K1: [sword]
+      keys: [MV_CUT_K1]
+      layout:
+        boxes:
+          MV_CUT_K1: [518, 262, 1018, 762]
+        canvas: [1536, 1024]
+        grips: {MV_CUT_K1: front}
+        keys: [MV_CUT_K1]
+        model_heights: {MV_CUT_K1: 68}
+        scale: 4.0
+      rod_angles: {MV_CUT_K1: 136.3}
+      rods:
+        sword: {file: user_art/ranger/hw/hw-ranger-c-fix_mv_cut_k1-h1-rod_sword.png, marker_tol: 125.0, sha256: 53e373cae9e103fb0f0f27b1f8ab12c65d30be004687e4b668cf80adacfcf53e}
+      sha256: 8b3449f4107fdc0d13bcb4d34bcb4f93600ab6ff7aacc7116681224f76b88426
+    job: c
+    key_copies:
+      MV_CUT_K1: [sword]
+      MV_CUT_K2: [sword]
+      MV_CUT_K3: [sword]
+      MV_KNEEL_SHOT_K1: [longgun]
+      MV_KNEEL_SHOT_K2: [longgun]
+      MV_KNEEL_SHOT_K3: [longgun]
+      MV_THROW_K1: []
+      MV_THROW_K2: []
+      MV_THROW_K3: []
+    key_groups: {MV_CUT_K1: knife, MV_CUT_K2: knife, MV_CUT_K3: knife, MV_THROW_K1: pole, MV_THROW_K2: pole}
+    layout:
+      boxes:
+        MV_CUT_K1: [6, 518, 506, 1018]
+        MV_CUT_K2: [518, 518, 1018, 1018]
+        MV_CUT_K3: [1030, 518, 1530, 1018]
+        MV_KNEEL_SHOT_K1: [6, 6, 506, 506]
+        MV_KNEEL_SHOT_K2: [518, 6, 1018, 506]
+        MV_KNEEL_SHOT_K3: [1030, 6, 1530, 506]
+        MV_THROW_K1: [6, 1030, 506, 1530]
+        MV_THROW_K2: [518, 1030, 1018, 1530]
+        MV_THROW_K3: [1030, 1030, 1530, 1530]
+      canvas: [1536, 1536]
+      grips: {MV_CUT_K1: front, MV_CUT_K2: front, MV_CUT_K3: front, MV_KNEEL_SHOT_K1: front, MV_KNEEL_SHOT_K2: front, MV_KNEEL_SHOT_K3: front,
+        MV_THROW_K1: front, MV_THROW_K2: front, MV_THROW_K3: none}
+      keys: [MV_KNEEL_SHOT_K1, MV_KNEEL_SHOT_K2, MV_KNEEL_SHOT_K3, MV_CUT_K1, MV_CUT_K2, MV_CUT_K3, MV_THROW_K1, MV_THROW_K2,
+        MV_THROW_K3]
+      model_heights: {MV_CUT_K1: 67, MV_CUT_K2: 67, MV_CUT_K3: 65}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_CUT_K1: 137.9, MV_CUT_K2: 335.9, MV_CUT_K3: 332.5}
+    rods:
+      longgun: {file: user_art/ranger/hw/hw-ranger-c-rod_longgun.png, sha256: e360dc9fb5d6074c156b7785ca3e0565ff41edbd3c409d6c93c14d90355db55d}
+      sword: {file: user_art/ranger/hw/hw-ranger-c-rod_sword.png, sha256: 7ae8baaa49c311d23750f129fc01c8bb37dcb386ee59d83c778452bfd0a6365d}
+    sha256: f8000d96176816b4b0a891bf1a7cf71bb2a52200d2224ee60087c09661c56655
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/ranger/hw/hw-ranger-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 5099bf79a09fbf0d2696f41b74d18443a0aa257b59c1aca9e78c43205f6a847c
+    copies: [knife, longgun, pole, sword]
+    file: user_art/ranger/hw/hw-ranger-d.png
+    fixes:
+    - bare: {file: user_art/ranger/hw/hw-ranger-d-fix_chant_b-item-h1-bare.png, sha256: 5d9a603ce917926ed84562a9755b5ae9339d33c31c0cb63d049cbc3566b30fbe}
+      file: user_art/ranger/hw/hw-ranger-d-fix_chant_b-item-h1.png
+      key_copies:
+        CHANT_B: [longgun, knife, sword, pole]
+        ITEM: [longgun, knife, sword, pole]
+      keys: [CHANT_B, ITEM]
+      layout:
+        boxes:
+          CHANT_B: [262, 262, 762, 762]
+          ITEM: [774, 262, 1274, 762]
+        canvas: [1536, 1024]
+        grips: {CHANT_B: front, ITEM: front}
+        keys: [CHANT_B, ITEM]
+        model_heights: {CHANT_B: 70, ITEM: 67}
+        scale: 4.0
+      rod_angles: {ITEM: 90.0}
+      rods:
+        knife: {file: user_art/ranger/hw/hw-ranger-d-fix_chant_b-item-h1-rod_knife.png, marker_tol: 140.0, sha256: 9f361e535b68107f31e70d01e63cb8006af894f8b4293483d5855982f3e21a08}
+        longgun: {file: user_art/ranger/hw/hw-ranger-d-fix_chant_b-item-h1-rod_longgun.png, sha256: 537b54f26bc4d5f2cf6a0c7ab5a76b4b24afe3ef81fd37ade3e4211b7a45de28}
+        pole: {file: user_art/ranger/hw/hw-ranger-d-fix_chant_b-item-h1-rod_pole.png, sha256: aa6f894037794314dcc850b2a5319c9c4e633851bd084f85eea966fc32ce86bf}
+        sword: {file: user_art/ranger/hw/hw-ranger-d-fix_chant_b-item-h1-rod_sword.png, marker_tol: 140.0, sha256: 4a366fe044417f1c618460362fd7990046973cc94bf293050be008d52a109d69}
+      sha256: b686f9cabddeb9f178446f7ab6139d34a30ec26c3e328273ec46f45941bfd156
+    job: d
+    key_copies:
+      CHANT_B: [longgun, knife, sword, pole]
+      EVADE: [longgun, knife, sword, pole]
+      ITEM: [longgun, knife, sword, pole]
+      OFFHAND: [longgun, knife, sword, pole]
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 69, EVADE: 70, ITEM: 68, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.0, EVADE: 90.0, ITEM: 90.0, OFFHAND: 90.0}
+    rods:
+      knife: {file: user_art/ranger/hw/hw-ranger-d-rod_knife.png, sha256: 4b811f37786ef093cc01131a913b6399cecaecbaedc2c58a9ec6a9766937f2e1}
+      longgun: {file: user_art/ranger/hw/hw-ranger-d-rod_longgun.png, sha256: ee088460ca3b04202f2123fb30272957be04f62c794c6cf3289d166d7164fafd}
+      pole: {file: user_art/ranger/hw/hw-ranger-d-rod_pole.png, sha256: 29d408d7013e09219e4bcc757362371b021f321325f2eba1bdc8d5f49266ce95}
+      sword: {file: user_art/ranger/hw/hw-ranger-d-rod_sword.png, marker_tol: 125.0, sha256: 154ac5ca3763971c66f1409e2e1572589f7df6e662b9ee3191cb30ce8b0e9533}
+    sha256: d66ab8b7bc9c647385d12f4e5bb8fc54acb4d66a8fb0ec8d18dbe5d8a6e48c14
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/ranger/hw/hw-ranger-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 7019e479130dae4f9a04ca5e9920258d4c8f451a4642d4f66ef6c2c4879309bc
+    copies: [knife, longgun, pole, sword]
+    file: user_art/ranger/hw/hw-ranger-w.png
+    job: w
+    key_copies:
+      WALK_A: [longgun, knife, sword, pole]
+      WALK_B: [longgun, knife, sword, pole]
+      WALK_C: [longgun, knife, sword, pole]
+      WALK_D: [longgun, knife, sword, pole]
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 71, WALK_B: 71, WALK_C: 71, WALK_D: 71}
+      scale: 4.0
+    marker: rod
+    marker_tol: 125.0
+    rod_angles: {WALK_A: 90.0, WALK_B: 90.0, WALK_C: 90.0, WALK_D: 90.0}
+    rods:
+      knife: {file: user_art/ranger/hw/hw-ranger-w-rod_knife.png, marker_tol: 140.0, sha256: ae7a6d2404d177ad1a67e2df7cddf2035f52634eefe68d170ad203de8665b27a}
+      longgun: {file: user_art/ranger/hw/hw-ranger-w-rod_longgun.png, sha256: d11cc16a11cca785f52c0431a53d0994e50a5bbb0da59699d13a30ed1a985b48}
+      pole: {file: user_art/ranger/hw/hw-ranger-w-rod_pole.png, sha256: b9ea5da02013fc920f73603d67720bdaba478a1bb6103a10587b80b4cc67bbc0}
+      sword: {file: user_art/ranger/hw/hw-ranger-w-rod_sword.png, marker_tol: 115.0, sha256: 8b0cfa1fe86fef03f1a2af85859afb8e9ea8324bc71009e00bfd28962ef7fc7f}
+    sha256: 52da641b3442f8093043c158e1dfaf47644f1ad545344535ca95acb2c18e5cf2
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  sheets: [A, C, D, W]
+  types:
+    sword: {mv_cut_k1: sword}

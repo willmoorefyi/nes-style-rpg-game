@@ -1018,6 +1018,13 @@
      "frac": null,
      "rel": -0.04,
      "z": "back"
+    },
+    "longgun": {
+     "angle": 89.99,
+     "rod_length": 50.5,
+     "frac": 0.423,
+     "rel": -0.02,
+     "z": "back"
     }
    },
    "fit": {

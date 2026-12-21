@@ -903,162 +903,6 @@
    },
    "fist": []
   },
-  "mv_lash_k1": {
-   "at": [
-    47.94,
-    16.61
-   ],
-   "angle": 134.63,
-   "hand": "n",
-   "z": "front",
-   "residual": 0.396,
-   "rod": true,
-   "rod_length": 29.7,
-   "types": {
-    "nunchaku": {
-     "angle": 134.63,
-     "rel": 0.0,
-     "rod_length": 29.7,
-     "frac": 0.265,
-     "z": "front"
-    }
-   },
-   "frac": 0.265,
-   "fit": {
-    "ok": true,
-    "forearm": 56.8,
-    "prox": [
-     48.86,
-     19.93
-    ],
-    "offset": 0.0,
-    "align": "rod",
-    "n": 38,
-    "slide": 1.0
-   },
-   "fist": [
-    [
-     45,
-     16
-    ],
-    [
-     45,
-     17
-    ],
-    [
-     46,
-     15
-    ],
-    [
-     46,
-     16
-    ],
-    [
-     46,
-     17
-    ],
-    [
-     46,
-     18
-    ],
-    [
-     47,
-     14
-    ],
-    [
-     47,
-     15
-    ],
-    [
-     47,
-     16
-    ],
-    [
-     47,
-     17
-    ],
-    [
-     47,
-     18
-    ],
-    [
-     47,
-     19
-    ],
-    [
-     48,
-     14
-    ],
-    [
-     48,
-     15
-    ],
-    [
-     48,
-     16
-    ],
-    [
-     48,
-     17
-    ],
-    [
-     48,
-     18
-    ],
-    [
-     48,
-     19
-    ],
-    [
-     48,
-     20
-    ],
-    [
-     49,
-     14
-    ],
-    [
-     49,
-     15
-    ],
-    [
-     49,
-     16
-    ],
-    [
-     49,
-     17
-    ],
-    [
-     49,
-     18
-    ],
-    [
-     49,
-     19
-    ],
-    [
-     50,
-     15
-    ],
-    [
-     50,
-     16
-    ],
-    [
-     50,
-     17
-    ],
-    [
-     50,
-     18
-    ],
-    [
-     51,
-     17
-    ]
-   ]
-  },
   "mv_lash_k2": {
    "at": [
     4.68,
@@ -1654,6 +1498,41 @@
     "align": "rod",
     "n": 29,
     "slide": 0.5
+   },
+   "fist": []
+  },
+  "mv_lash_k1": {
+   "at": [
+    27.54,
+    20.47
+   ],
+   "angle": 137.39,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.363,
+   "rod": true,
+   "rod_length": 29.1,
+   "types": {
+    "nunchaku": {
+     "angle": 137.39,
+     "rel": 0.0,
+     "rod_length": 29.1,
+     "frac": 0.357,
+     "z": "back"
+    }
+   },
+   "frac": 0.357,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     25.6,
+     26.2
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 56,
+    "slide": 1.5
    },
    "fist": []
   },
@@ -2276,6 +2155,14 @@
    },
    "specks": 5
   },
+  "c+fix01": {
+   "k": 4.4785,
+   "why": "a1's render px per guide px (its keys x0.970 the model's heights)",
+   "pieces": {
+    "MV_LASH_K1": 1
+   },
+   "specks": 0
+  },
   "d": {
    "k": 5.0729,
    "why": "the sheet's own size: its keys are x0.925 sheet A's against the model",
@@ -2313,12 +2200,12 @@
   "mv_feint_lunge_k1": 67,
   "mv_feint_lunge_k2": 51,
   "mv_feint_lunge_k3": 70,
-  "mv_lash_k1": 67,
   "mv_lash_k2": 67,
   "mv_lash_k3": 65,
   "mv_side_shot_k1": 72,
   "mv_side_shot_k2": 72,
   "mv_side_shot_k3": 71,
+  "mv_lash_k1": 64,
   "offhand": 68,
   "chant_b": 70,
   "item": 70,
@@ -2515,22 +2402,6 @@
     38.22
    ]
   },
-  "mv_lash_k1": {
-   "shift": [
-    0,
-    0
-   ],
-   "height": [
-    67,
-    67
-   ],
-   "drift": 0.0,
-   "gap": 0.4,
-   "at": [
-    47.24,
-    8.32
-   ]
-  },
   "mv_lash_k2": {
    "shift": [
     0,
@@ -2609,6 +2480,22 @@
    "at": [
     5.04,
     29.19
+   ]
+  },
+  "mv_lash_k1": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    64,
+    64
+   ],
+   "drift": 0.0,
+   "gap": 0.66,
+   "at": [
+    6.44,
+    9.49
    ]
   },
   "offhand": {

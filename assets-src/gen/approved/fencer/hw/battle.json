@@ -759,41 +759,6 @@
    },
    "fist": []
   },
-  "mv_lash_k1": {
-   "at": [
-    47.3,
-    17.23
-   ],
-   "angle": 134.51,
-   "hand": "n",
-   "z": "back",
-   "residual": 0.437,
-   "rod": true,
-   "rod_length": 18.1,
-   "types": {
-    "nunchaku": {
-     "angle": 134.51,
-     "rel": 0.0,
-     "rod_length": 18.1,
-     "frac": null,
-     "z": "back"
-    }
-   },
-   "frac": 0.0,
-   "fit": {
-    "ok": true,
-    "forearm": null,
-    "prox": [
-     45.21,
-     17.71
-    ],
-    "offset": 0.0,
-    "align": "rod",
-    "n": 37,
-    "slide": -1.5
-   },
-   "fist": []
-  },
   "mv_lash_k2": {
    "at": [
     4.67,
@@ -861,6 +826,41 @@
     "align": "rod",
     "n": 38,
     "slide": -1.0
+   },
+   "fist": []
+  },
+  "mv_lash_k1": {
+   "at": [
+    20.2,
+    21.84
+   ],
+   "angle": 135.77,
+   "hand": "n",
+   "z": "back",
+   "residual": 0.335,
+   "rod": true,
+   "rod_length": 19.6,
+   "types": {
+    "nunchaku": {
+     "angle": 135.77,
+     "rel": 0.0,
+     "rod_length": 19.6,
+     "frac": null,
+     "z": "back"
+    }
+   },
+   "frac": 0.0,
+   "fit": {
+    "ok": true,
+    "forearm": null,
+    "prox": [
+     21.0,
+     27.17
+    ],
+    "offset": 0.0,
+    "align": "rod",
+    "n": 53,
+    "slide": -0.5
    },
    "fist": []
   },
@@ -1464,6 +1464,14 @@
    },
    "specks": 3
   },
+  "c+fix01": {
+   "k": 4.0435,
+   "why": "the sheet's own size: its keys are x0.901 sheet A's against the model",
+   "pieces": {
+    "MV_LASH_K1": 1
+   },
+   "specks": 0
+  },
   "d": {
    "k": 4.9576,
    "why": "the sheet's own size: its keys are x0.903 sheet A's against the model",
@@ -1501,9 +1509,9 @@
   "mv_lunge_k1": 73,
   "mv_lunge_k2": 63,
   "mv_lunge_k3": 70,
-  "mv_lash_k1": 67,
   "mv_lash_k2": 67,
   "mv_lash_k3": 65,
+  "mv_lash_k1": 65,
   "offhand": 68,
   "chant_b": 69,
   "item": 70,
@@ -1700,22 +1708,6 @@
     31.36
    ]
   },
-  "mv_lash_k1": {
-   "shift": [
-    0,
-    0
-   ],
-   "height": [
-    67,
-    67
-   ],
-   "drift": 0.0,
-   "gap": 0.38,
-   "at": [
-    48.35,
-    7.16
-   ]
-  },
   "mv_lash_k2": {
    "shift": [
     0,
@@ -1746,6 +1738,22 @@
    "at": [
     3.46,
     47.2
+   ]
+  },
+  "mv_lash_k1": {
+   "shift": [
+    0,
+    0
+   ],
+   "height": [
+    65,
+    65
+   ],
+   "drift": 0.0,
+   "gap": 0.66,
+   "at": [
+    7.56,
+    10.49
    ]
   },
   "offhand": {

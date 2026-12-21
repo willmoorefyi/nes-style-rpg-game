@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "arquebusier": {
-   "doc": "new class (pass RA4): sheets A, W, C, D",
+   "doc": "the redo knife copies of sheets C and D (r2): the knife in the front fist on the firing keys, knife-length on sheet D",
    "entry": "6db0a6b3a494db7aea555afd4660143f203d7055",
    "frames": {
     "atk_follow": "7620c5bf.1148a23c.8296b7e1",
@@ -2437,8 +2437,8 @@
     "walk_c": "9efc3940.f9b48b87.e8aa2298",
     "walk_d": "901edc49.747687ca.30b1bb1a"
    },
-   "hold": "7dc530f7fb0aed6431461fa57f35c00bffb78bb2",
-   "id": "ra4-arquebusier"
+   "hold": "55f4c5766ce305122b4a7f9cefcbf01f57bb8aea",
+   "id": "ra4-arquebusier-r2"
   },
   "barbarian": {
    "doc": "h1 hand fix: OFFHAND and CHANT_B hold both weapons",
@@ -2761,7 +2761,7 @@
    "id": "ra-f2-centurion-fix"
   },
   "duelist": {
-   "doc": "the duelist imported in the new-class form (sheets A, W, C, D; base fencing, knife and whip-handle copies; moves feint_lunge, lash and side_shot)",
+   "doc": "h2 hand fix: the lash's wind-up key keeps the handle in the arm of keys 2 and 3",
    "entry": "c881a5c8a2ed99711ca95d27e093ee67c9016c06",
    "frames": {
     "atk_follow": "936fd24d.711da1fc.ced45222",
@@ -2790,10 +2790,10 @@
     "mv_feint_lunge_k1": "a12fb651.711da1fc.0b5284ae",
     "mv_feint_lunge_k2": "0cea5241.6691a98f.fe2736e2",
     "mv_feint_lunge_k3": "936fd24d.711da1fc.ced45222",
-    "mv_lash_b1": "4fae897c.711da1fc.3a142b6a",
+    "mv_lash_b1": "abea1dd8.711da1fc.2fe22007",
     "mv_lash_b2": "d1bd7ec3.6a860e58.9f822d11",
     "mv_lash_b3": "021cb54b.72665170.152758df",
-    "mv_lash_k1": "932bcb25.5f7166c3.914fcc0e",
+    "mv_lash_k1": "73dae20c.711da1fc.2a5ff48a",
     "mv_lash_k2": "f929ec61.769f891c.de41ec52",
     "mv_lash_k3": "e5248369.b5eac7ff.9d635e68",
     "mv_side_shot_b1": "84102df9.711da1fc.3e349d49",
@@ -2812,11 +2812,11 @@
     "walk_c": "3cb02901.711da1fc.7365f59f",
     "walk_d": "92258aa9.711da1fc.ba100be7"
    },
-   "hold": "f03e313c52db85e58dc679e800c7569681d821c1",
-   "id": "ra4-duelist"
+   "hold": "1a49e8fae6303aa4383128a59f62d5614349fec0",
+   "id": "ra-h2-duelist"
   },
   "fencer": {
-   "doc": "the fencer imported in the new-class form (sheets A, W, C, D; base fencing, knife and whip-handle copies; moves lunge and lash)",
+   "doc": "h2 hand fix: the lash's wind-up key keeps the handle in the arm of keys 2 and 3",
    "entry": "6d60128a459a615fbad3051f6ffd4e158b48548d",
    "frames": {
     "atk_follow": "dce43183.711da1fc.284f942b",
@@ -2839,10 +2839,10 @@
     "kneel_b": "0be0fe0e.711da1fc.383d0d8e",
     "kneel_in1": "2fab2f48.711da1fc.08203a6a",
     "kneel_in2": "7b0848e7.711da1fc.f8c9aea4",
-    "mv_lash_b1": "0771adba.711da1fc.bbcd46c6",
+    "mv_lash_b1": "def86126.711da1fc.7ba8b94a",
     "mv_lash_b2": "a87c4dbc.711da1fc.20c31928",
     "mv_lash_b3": "d9786855.711da1fc.ab55a0af",
-    "mv_lash_k1": "1dd3f513.711da1fc.f1457683",
+    "mv_lash_k1": "f8f265ba.711da1fc.9b265679",
     "mv_lash_k2": "cb232362.711da1fc.b80ef170",
     "mv_lash_k3": "a07a2e8c.711da1fc.31fd576a",
     "mv_lunge_b1": "00cea9c6.711da1fc.34fd95f8",
@@ -2861,8 +2861,8 @@
     "walk_c": "fa2ae832.711da1fc.817922cf",
     "walk_d": "b1ac99ae.711da1fc.d94967d6"
    },
-   "hold": "d5a436d44a66e87107d24ef0977f38b922bf3e37",
-   "id": "ra4-fencer"
+   "hold": "5eebae7fc79d841087fd7da3f3726c969c1616ac",
+   "id": "ra-h2-fencer"
   },
   "gravity_adept": {
    "doc": "pass RA-F, second fix round: the gravity adept's sheet D from render D2",
@@ -3254,7 +3254,7 @@
    "id": "hw44-bare3-ninja"
   },
   "ranger": {
-   "doc": "h1 hand fixes: CAST, CHANT_B, ITEM and the cut's wind-up keep the weapon in READY's hand",
+   "doc": "h1 hand fix of CAST: its long-gun copy (redo r3), the long rod upright in the one fist",
    "entry": "f7ff804860cb49daf0efe50c280ecace546a46e4",
    "frames": {
     "atk_follow": "04bafe4a.711da1fc.a8c5d6c7",
@@ -3305,8 +3305,8 @@
     "walk_c": "7ef9384f.711da1fc.8d417e46",
     "walk_d": "4dbad652.711da1fc.1c87e755"
    },
-   "hold": "6b9872afcaf9e65f63bf399986df5b7c99d35df4",
-   "id": "ra-h1-ranger"
+   "hold": "4eea6316b99acddda8eeb098c4f367c165cff4dd",
+   "id": "ra-h1-ranger-r3"
   },
   "red_mage": {
    "doc": "docs/HERO_WEAPON_PLAN.md D-HW44 (third review, bare copies batch 3)",
@@ -3439,14 +3439,14 @@
    "id": "hw44-bare-itemcast-red_wizard"
   },
   "rifleman": {
-   "doc": "the rifleman imported in the new-class form (sheets A, W, C, D; base longgun, knife copies; moves kneel_fire and cut)",
+   "doc": "the redo knife copies of sheets C and D (r2): the knife in the front fist on the firing keys, knife-length on sheet D",
    "entry": "da4bac5d9ddf0eeea76fb86c095c617dc7c8711d",
    "frames": {
-    "atk_follow": "f35e1562.5e130514.b2c521ed",
-    "atk_mid": "4a69f2c9.8fd72713.545b2aa2",
+    "atk_follow": "f35e1562.3af8a75a.a8ff73d5",
+    "atk_mid": "4a69f2c9.66df5255.ff471d19",
     "atk_wind1": "48b81ce7.2bf9983f.50853471",
-    "atk_wind2": "33340834.fa5f3f7d.17979b9d",
-    "attack": "1d676a8d.22223d09.aa88a528",
+    "atk_wind2": "41bd976e.7d9e7049.f511c86d",
+    "attack": "1d676a8d.b6826126.593b89d7",
     "cast": "db32675d.80605e09.9cf3bbc8",
     "cast_gather": "4126c89d.65f1d78f.737f079e",
     "cast_release": "31777097.a067d7b8.9e58be09",
@@ -3454,7 +3454,7 @@
     "chant_b": "806f7b0e.b458ac6c.5eef0c1e",
     "defend": "e4d41d2f.456ee7bf.4632ebf8",
     "down": "86e855d1.711da1fc.27aebf59",
-    "evade": "a7ce0fe0.27ccdd59.39463d51",
+    "evade": "a7ce0fe0.dbb03d24.cc5f4ab7",
     "hurt": "92eddf70.711da1fc.-",
     "idle_b": "105f9d3d.808b5957.c60cb1d1",
     "item": "19642fd6.711da1fc.be1ca35d",
@@ -3469,11 +3469,11 @@
     "mv_cut_k2": "74a1e9fc.369f7865.30d13337",
     "mv_cut_k3": "449573f8.760f5b52.a8573463",
     "mv_kneel_fire_b1": "48b81ce7.2bf9983f.50853471",
-    "mv_kneel_fire_b2": "4a69f2c9.8fd72713.545b2aa2",
-    "mv_kneel_fire_b3": "11949be5.9ece05d3.9ac33491",
-    "mv_kneel_fire_k1": "33340834.fa5f3f7d.17979b9d",
-    "mv_kneel_fire_k2": "1d676a8d.22223d09.aa88a528",
-    "mv_kneel_fire_k3": "f35e1562.5e130514.b2c521ed",
+    "mv_kneel_fire_b2": "4a69f2c9.66df5255.ff471d19",
+    "mv_kneel_fire_b3": "11949be5.79a0843c.fea46098",
+    "mv_kneel_fire_k1": "41bd976e.7d9e7049.f511c86d",
+    "mv_kneel_fire_k2": "1d676a8d.b6826126.593b89d7",
+    "mv_kneel_fire_k3": "f35e1562.3af8a75a.a8ff73d5",
     "offhand": "a3f58027.711da1fc.b836498e",
     "ready": "c4268bf8.266535a8.492f3c43",
     "ready_gauge": "e0f52027.711da1fc.f5f18cd7",
@@ -3484,8 +3484,8 @@
     "walk_c": "37b17d53.5e984e54.30062d4c",
     "walk_d": "5fa79816.5f627a29.7d28ab0d"
    },
-   "hold": "0162f55bb04b0ea311a3c61d5d736a17d0e1080e",
-   "id": "ra4-rifleman"
+   "hold": "3eec35c066438fa598b1064a49476a095d78898d",
+   "id": "ra4-rifleman-r2"
   },
   "ronin": {
    "doc": "the ronin imported in the new-class form (sheets A, W, C, D; base sword, a heavy copy on sheet C; move draw_cut)",
@@ -3531,7 +3531,7 @@
    "id": "ra4-ronin"
   },
   "samurai": {
-   "doc": "the samurai imported in the new-class form (sheets A, W, C, D; base sword, a heavy copy on sheet C, the bow and pole rows; moves draw_cut, overhead_draw, thrust)",
+   "doc": "h2 hand fix: the move's wind-up key keeps the weapon in the arm of its other keys",
    "entry": "61f136c24972d8fc2e608e5574c51310d87912a2",
    "frames": {
     "atk_follow": "b3e29427.ab7f8e87.23f34f66",
@@ -3566,12 +3566,12 @@
     "mv_overhead_draw_k1": "a0c75813.711da1fc.28b3c9e8",
     "mv_overhead_draw_k2": "3c3283a3.711da1fc.173afce5",
     "mv_overhead_draw_k3": "ac2b9d65.711da1fc.715d79d4",
-    "mv_thrust_b1": "bd24a840.711da1fc.d4ccf6c5",
-    "mv_thrust_b2": "b872b034.711da1fc.896a0637",
-    "mv_thrust_b3": "79a2c394.fafd1d27.30da0324",
-    "mv_thrust_k1": "a8f474b0.0cfabb29.2505bbef",
+    "mv_thrust_b1": "78917da3.711da1fc.cf200c28",
+    "mv_thrust_b2": "9403053b.711da1fc.eef5a34d",
+    "mv_thrust_b3": "f18ccbe9.1f51fa65.d5850925",
+    "mv_thrust_k1": "4778371b.bf649289.1749e785",
     "mv_thrust_k2": "8e17261a.711da1fc.3af57f4a",
-    "mv_thrust_k3": "740c1d3e.dbc6fc94.a2d64589",
+    "mv_thrust_k3": "94c1a1b7.5ebc50e6.704570e1",
     "offhand": "c71988f1.711da1fc.5b3ee8c2",
     "ready": "36e72b31.711da1fc.bcd7b9ab",
     "ready_gauge": "07628db1.adcf2b85.062c13d6",
@@ -3582,8 +3582,8 @@
     "walk_c": "7a77b2cb.711da1fc.346d00fa",
     "walk_d": "a257c6c9.711da1fc.ecc7ea13"
    },
-   "hold": "5e12b7c021da9b9e2971b2332ce2f54dc993b6c9",
-   "id": "ra4-samurai"
+   "hold": "f4e3a4f1539e11517cc80bfd947cd3ee7f9f9a90",
+   "id": "ra-h2-samurai"
   },
   "summoner": {
    "doc": "h1 hand fixes: CAST and the lash's wind-up keep the weapon in READY's hand",
