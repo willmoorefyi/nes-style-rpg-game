@@ -223,7 +223,8 @@ describe('pass RA-F, A2: the off hand\'s fist patch', () => {
     const f = hero.offOvers[i]!.frame;
     // cols 24, cell 80 x 80 native px at the atlas scale 2: frame i at column i % 24 of band row 6 + floor(i / 24)
     expect([f.x, f.y, f.width, f.height]).toEqual([(i % 24) * 160, (6 + Math.floor(i / 24)) * 160, 160, 160]);
-    expect([hero.textures[i].frame.x, hero.textures[i].frame.y]).toEqual([(i % 24) * 160, Math.floor(i / 24) * 160]);   // the body cell: the same column
+    const top = Math.min(...hero.textures.map((t) => t.frame.y));                               // the sheet's own first row on its page
+    expect([hero.textures[i].frame.x, hero.textures[i].frame.y]).toEqual([(i % 24) * 160, top + Math.floor(i / 24) * 160]);   // the body cell: the same column
   });
 
   it('placedGrip(off): the patch on a front off grip that says `over`; none on a back grip, without the flag, or for the main hand', () => {

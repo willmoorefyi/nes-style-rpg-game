@@ -138,13 +138,14 @@ describe('pass RA E2: move resolution', () => {
       { id: 'cut', families: ['knife'], path: 'dash', place: 'held', keys: ['mv_cut_k1', 'mv_cut_k2', 'mv_cut_k3'], frames: [6, 6, 8], fallback: true, drawn: true },
     ]);
     expect(m.warrior.moves).toBeUndefined();
-    const live = classProfiles(ITEMS, CLASSES, MOTION, Object.fromEntries(['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'summoner', 'gravity_adept', 'void_walker'].map((c) => [c, sheetPoses(c)])));
+    const live = classProfiles(ITEMS, CLASSES, MOTION, Object.fromEntries(['legionnaire', 'centurion', 'hunter', 'ranger', 'barbarian', 'berserker', 'beastmaster', 'summoner', 'gravity_adept', 'void_walker', 'arquebusier', 'rifleman'].map((c) => [c, sheetPoses(c)])));
     // the live data: the legionnaire pair, the hunter pair (RA2) and the barbarian (RA3), whose sheets draw their moves
     expect(Object.fromEntries(Object.entries(live).filter(([, c]) => c.moves).map(([id, c]) => [id, c.moves!.map((v) => [v.id, v.drawn])])))
       .toEqual({ legionnaire: [['stab', true]], centurion: [['shield_stab', true], ['overhand', true]],
         hunter: [['shoot', true], ['cut', true]], ranger: [['kneel_shot', true], ['cut', true], ['throw', true]], barbarian: [['cross', true]],
         berserker: [['leap_cross', true]], beastmaster: [['lash', true], ['cut', true], ['rake', true]], summoner: [['lash', true], ['cut', true], ['rake', true], ['command', true]],
-        gravity_adept: [['hover_strike', true]], void_walker: [['rift_strike', true]] });
+        gravity_adept: [['hover_strike', true]], void_walker: [['rift_strike', true]],
+        arquebusier: [['fire', true], ['cut', true]], rifleman: [['kneel_fire', true], ['cut', true]] });
     // RA3: a move of `families: any` lists every family
     expect(live.barbarian.moves![0].families).toEqual([...WEAPON_FAMILIES]);
     expect(live.legionnaire.classFamilies).toEqual(['sword', 'spear']);

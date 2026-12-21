@@ -123,7 +123,7 @@ describe('D-HW45: the data', () => {
 
   it('the tucked stick passes the back of each class by a few px (read on the committed READY frame)', () => {
     // the back edge of the READY body at the stick's row, read at 6x when the points were chosen (D-HW45)
-    const back: Record<string, number> = { monk: 51, master: 59, ninja: 55, ranger: 57, beastmaster: 54, summoner: 57 };   // pass RA: the ranger's and the beastmaster pair's own sheets
+    const back: Record<string, number> = { monk: 51, master: 59, ninja: 55, ranger: 57, beastmaster: 54, summoner: 57, rifleman: 58 };   // pass RA: the ranger's and the beastmaster pair's own sheets
     for (const [cls, row] of Object.entries(cfg.tuck!.classes)) {
       const [dx] = stickDir(row.a);
       const butt = row.stick[0] - dx * STICK.length;

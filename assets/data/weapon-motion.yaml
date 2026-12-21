@@ -187,6 +187,8 @@ twoStick:
       beastmaster: {hold: 8, pit: [31, 38], stick: [46, 40], a: 30}
       # RA3: the summoner copies the master's gear on its own sheet (the mane's back edge is at x 57 on the stick's row)
       summoner: {hold: 8, pit: [33, 38], stick: [49, 40], a: 30}
+      # RA4: the rifleman copies the ninja's gear on its own sheet (the back tank's edge is at x 58 on the stick's row)
+      rifleman: {hold: 8, pit: [35, 39], stick: [49, 42], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -727,6 +729,44 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    arquebusier:
+      # Pass RA (RA4): a new class's sheet, as the hunter's: every frame's hold is the drawn rod's, so no frame is overridden.
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_fire: {weaponHand: lead}
+      attack_mv_cut: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    rifleman:
+      # Pass RA (RA4): a new class's sheet, as the hunter's: every frame's hold is the drawn rod's, so no frame is overridden.
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_kneel_fire: {weaponHand: lead}
+      attack_mv_cut: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -738,6 +778,7 @@ weaponHands:
     beastmaster: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     summoner: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     gravity_adept: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    rifleman: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -794,6 +835,9 @@ classFamilies:
   void_walker: [staff, orb, sword, great_sword, hammer, mace, chakram]
   beastmaster: [whip, claw, knife, axe]
   summoner: [whip, claw, knife, axe, staff]
+
+  arquebusier: [gun, crossbow, pistol, knife]
+  rifleman: [gun, crossbow, pistol, knife]
 
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
@@ -1029,6 +1073,46 @@ attackMoves:
         projectile: {sprite: weapon, fromStep: 2, blink: true}
         effects: [{step: arrival, effect: impact}]
         place: float
+  # RA4, the arquebusier pair. A gun, a crossbow or a pistol is fired in place: shouldering (key 1), the shot (key 2,
+  # the pellet leaves; the action resolves when it lands), the recoil (key 3). The rifleman fires from one knee. A
+  # knife cuts on a dash; any other weapon and bare hands play the cut with the knife group's grips. A pistol is held
+  # on the knife group's grips (the rear fist at the shoulder on the firing keys: the renders' knife copy).
+  arquebusier:
+    fallback: cut
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      fire:
+        families: [gun, crossbow, pistol]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: shot, fromStep: 2}
+        effects: [{step: arrival, effect: shot}]
+        place: held
+      cut:
+        families: [knife]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  rifleman:
+    fallback: cut
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      kneel_fire:
+        families: [gun, crossbow, pistol]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: shot, fromStep: 2}
+        effects: [{step: arrival, effect: shot}]
+        place: held
+      cut:
+        families: [knife]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).
 # `float` (the gravity line) and `mount` (the automaton line): the weapon at the frame's recorded grip point and angle,

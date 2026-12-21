@@ -6156,6 +6156,47 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# RA4, the arquebusier pair's loop: each attack move in turn with the preview crossbow (fire; the rifleman from one
+# knee), then their Classic gear (knives on the cut, any other weapon on the fallback cut), then bare hands.
+- id: ra_arquebusier
+  name: "RA4 - arquebusier and rifleman, their attack moves looping (the preview crossbow, knives, bare hands)"
+  party:
+    - { class: arquebusier, name: ARQB, level: 20, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle, as ra_hunter_fight: ARQB fires the preview crossbow standing, ARQB2 cuts with a knife on a dash
+# (`showWeapon`: the view and the move only; the battle maths stays on the equipped knife).
+- id: ra_arquebusier_fight
+  name: "RA4 - two arquebusiers (the preview crossbow, a knife) against two goblins, a normal battle"
+  party:
+    - { class: arquebusier, name: ARQB, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: arquebusier, name: ARQB2, level: 20, equipment: [small_knife, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The rifleman alone, looping its moves (the kneeling shot, the cut).
+- id: ra_rifleman
+  name: "RA4 - rifleman, its attack moves looping (the preview crossbow from one knee, knives, bare hands)"
+  party:
+    - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: RIFL fires the preview crossbow from one knee, RIFL2 cuts with a knife, RIFL3 holds a nunchaku
+# (the ninja's gear: the fallback cut on the knife group's grips, the second stick tucked at READY).
+- id: ra_rifleman_fight
+  name: "RA4 - three riflemen (the preview crossbow, a knife, a nunchaku) against two goblins, a normal battle"
+  party:
+    - { class: rifleman, name: RIFL, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: rifleman, name: RIFL2, level: 30, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: rifleman, name: RIFL3, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:
