@@ -595,6 +595,7 @@ Not done here:
 
 - The new Remix classes show no weapon until they have weapon-ready sheets (the hero sprite pass).
 - Projectile art (arrow, ball, bolt) and a hit effect per projectile.
+- The whip and the flail are the weakest of the set (the user, 2026-12-20): both need more work later (shape and motion).
 
 ## 13. The new weapons of the existing families (2026-12-20)
 
