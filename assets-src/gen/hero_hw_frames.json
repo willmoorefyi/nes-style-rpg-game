@@ -2392,7 +2392,7 @@
  ],
  "reimport": {
   "barbarian": {
-   "doc": "pass RA-F: the barbarian's sheet C from the corrected six-key render C7 (the off arm reaches across from the far shoulder on key 4; the C6 sheet is approved/_retired/barbarian_hw_v2)",
+   "doc": "pass RA-F, second fix round: the barbarian's VICTORY_B and DEFEND from the fix render A-fix_victory_b-defend",
    "entry": "ab81e84773ede359a621296295338e1eb79a674b",
    "frames": {
     "atk_follow": "8e0ceae6.711da1fc.acc7ff95",
@@ -2405,7 +2405,7 @@
     "cast_release": "910558a2.7c339c73.0418a47f",
     "cast_rise": "910558a2.7c339c73.0418a47f",
     "chant_b": "88639357.711da1fc.52f9ffa6",
-    "defend": "533ba9d4.8e4808d1.2d84e099",
+    "defend": "3ea6a8a2.711da1fc.3b00b41d",
     "down": "b68cf694.711da1fc.6919b7fd",
     "evade": "0f29c7f9.711da1fc.a65b24e2",
     "hurt": "bbf94367.711da1fc.-",
@@ -2431,14 +2431,14 @@
     "ready": "17b994e0.711da1fc.2d6a6fa1",
     "ready_gauge": "61328be7.711da1fc.582ac6bd",
     "victory": "9f86ff20.711da1fc.d151da26",
-    "victory_b": "05b8787c.67d414d1.1ecc0ef1",
+    "victory_b": "ca2cf770.711da1fc.fb4b5b9f",
     "walk_a": "68234ab7.711da1fc.3d46b29e",
     "walk_b": "0577b237.711da1fc.3fd2401b",
     "walk_c": "3fd31aef.711da1fc.90392f69",
     "walk_d": "ef65dd47.711da1fc.47294f24"
    },
-   "hold": "c7efce05cceb0d7ccb2539a230f10b4a2d253504",
-   "id": "ra-f-barbarian-c7"
+   "hold": "a59ba431116fb6b2d87639c5c48a1d70b62e54a7",
+   "id": "ra-f2-barbarian-fix"
   },
   "beastmaster": {
    "doc": "pass RA3: the beastmaster's first import (sheets A, W, C, D; base nunchaku, knife and sword copies; moves lash, cut, rake; W-rod_knife read with marker_tol 125; mv_rake_k2 sized down x0.83 by the recipe's oversize; DOWN's knife and sword rows stand as the base's; the layers of cast and mv_lash_k1 hand-set front)",

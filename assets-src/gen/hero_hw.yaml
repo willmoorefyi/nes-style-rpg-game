@@ -32,6 +32,24 @@ barbarian:
       sha256: 03cca494f6f3f14497db5a4313253acbbdf6394bff1d5c71a4322c2e5ae38c0b
     copies: []
     file: user_art/barbarian/hw/hw-barbarian-a1.png
+    fixes:
+    - bare: {file: user_art/barbarian/hw/hw-barbarian-a1-fix_victory_b-defend-bare.png, sha256: 61f886cc416feea25c22f80f2ed053fe24549bf491e2f35bb443e78bd6243754}
+      file: user_art/barbarian/hw/hw-barbarian-a1-fix_victory_b-defend.png
+      keys: [VICTORY_B, DEFEND]
+      layout:
+        boxes:
+          DEFEND: [774, 262, 1274, 762]
+          VICTORY_B: [262, 262, 762, 762]
+        canvas: [1536, 1024]
+        grips: {DEFEND: front, VICTORY_B: front}
+        keys: [VICTORY_B, DEFEND]
+        model_heights: {DEFEND: 60, VICTORY_B: 71}
+        scale: 4.0
+      second_rod:
+        keys: [VICTORY_B, DEFEND]
+        shaft: '#FFFF00'
+        tip: '#0000FF'
+      sha256: 1c7b5480de2e2f52c11c263a6460c4d97959d910ed1f7c9432cbdd00ee828837
     job: a1
     key_copies:
       CAST: []
