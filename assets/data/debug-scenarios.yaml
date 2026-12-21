@@ -6282,6 +6282,50 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# Pass RA5, the aeronaut pair: AERO swoops on a leap and cuts, SKYC swoops with its knife (the second weapon in the
+# off hand). They loop their moves.
+- id: ra_aeronaut
+  name: "RA5 - aeronaut and sky captain, their attack moves looping (the swoop, the shot in place)"
+  party:
+    - { class: aeronaut, name: AERO, level: 20, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [small_knife, leather_armor], spells: [], offhand: small_knife }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: AERO swoops with a sabre, AERO2 with a knife, AERO3 fires the preview crossbow in place
+# (`showWeapon`: the view and the move only; the battle maths stays on the equipped knife).
+- id: ra_aeronaut_fight
+  name: "RA5 - three aeronauts (a sabre, a knife, the preview crossbow) against two goblins, a normal battle"
+  party:
+    - { class: aeronaut, name: AERO, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: long_sword }
+    - { class: aeronaut, name: AERO2, level: 20, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: aeronaut, name: AERO3, level: 20, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The sky captain alone, looping its moves (a knife in the off hand stands in for the pistol: there is no pistol item).
+- id: ra_sky_captain
+  name: "RA5 - sky captain, its attack moves looping (the swoop, the point and fire, the flourish)"
+  party:
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: small_knife }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: SKYC points its sabre and fires from the off hand (the knife stands in for the pistol), SKYC2
+# swoops with a knife, SKYC3 spins and fires the preview crossbow in both hands, SKYC4 holds a nunchaku (the ninja's
+# gear: the fallback swoop on the sword group's grips, the second stick tucked at rest).
+- id: ra_sky_captain_fight
+  name: "RA5 - four sky captains (sabre + off hand, a knife, the preview crossbow, a nunchaku) against two goblins"
+  party:
+    - { class: sky_captain, name: SKYC, level: 30, equipment: [long_sword, leather_armor], spells: [], offhand: small_knife }
+    - { class: sky_captain, name: SKYC2, level: 30, equipment: [small_knife, leather_armor], spells: [], offhand: small_knife }
+    - { class: sky_captain, name: SKYC3, level: 30, equipment: [small_knife, leather_armor], spells: [], showWeapon: preview_crossbow }
+    - { class: sky_captain, name: SKYC4, level: 30, equipment: [wooden_nunchaku, leather_armor], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:

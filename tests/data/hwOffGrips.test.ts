@@ -61,11 +61,15 @@ describe('pass RA3: the off-hand grips of a two-rod sheet', () => {
     }
   });
 
-  it.each(Object.keys(dual))('%s: the bridges of its idle and of its moves carry the off grip between their keys', (cls) => {
+  it.each(Object.keys(dual))('%s: the bridges of its idle and of its two-rod moves carry the off grip between their keys', (cls) => {
     const e = sheet(cls);
-    const moves = e.poses.filter((p) => /^mv_.+_k1$/.test(p)).map((p) => p.slice(0, -3));
-    expect(moves.length).toBeGreaterThan(0);
     const grips = gripsOf(e);
+    // RA5: a move drawn with one rod (the sky captain's swoop and its two-handed flourish) has no off grip on its
+    // keys, and none on its bridges either: the off weapon is put away for it
+    const all = e.poses.filter((p) => /^mv_.+_k1$/.test(p)).map((p) => p.slice(0, -3));
+    const moves = all.filter((m) => grips[`${m}_k1`]?.off);
+    expect(moves.length).toBeGreaterThan(0);
+    for (const m of all.filter((x) => !moves.includes(x))) for (const b of ['b1', 'b2', 'b3']) expect(grips[`${m}_${b}`]?.off, `${m}_${b}`).toBeUndefined();
     for (const f of ['idle_b', ...moves.flatMap((m) => [`${m}_b1`, `${m}_b2`, `${m}_b3`])]) expect(grips[f]?.off, f).toBeDefined();
   });
 

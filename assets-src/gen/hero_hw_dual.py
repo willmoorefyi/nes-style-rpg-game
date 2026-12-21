@@ -124,6 +124,9 @@ def through(out: dict, g: dict, gb: dict | None, carry, u: float) -> None:
     """hero_drawn._grip_through for the off grip: `carry(point)` is the frame's warp of a source point."""
     if "off" not in g:
         return
+    if gb is not None and "off" not in gb:
+        out.pop("off", None)     # RA5: a bridge into a key that holds no second weapon (the sky captain's CAST, its
+        return                   # one-rod moves): the off weapon is already put away, as on that key
     o = dict(g["off"])
     o["at"] = carry(o["at"]) or o["at"]
     if gb and "off" in gb:
@@ -198,6 +201,10 @@ def selftest() -> list[str]:
     e = entry(grips["ready"])
     if not e or (e["x"], e["y"], e["z"]) != (50.0, 42.0, "front") or "a" not in e or entry({"at": [1, 1]}) is not None:
         bad.append(f"entry: {e}")
+    gone = {"at": [1.0, 1.0], "off": {"at": [2.0, 2.0]}}
+    through(gone, grips["ready"], {"at": [9.0, 9.0], "angle": 10.0}, lambda p: p, 0.5)     # the next key holds no second weapon
+    if "off" in gone:
+        bad.append(f"through: a bridge into a key with no off grip keeps one ({gone})")
     out: dict = {}
     through(out, grips["ready"], {"off": {"angle": 220.0}}, lambda p: [p[0] + 1.0, p[1]], 0.5)
     if out.get("off") != {"at": [51.0, 42.0], "angle": 210.0, "z": "front"}:

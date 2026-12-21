@@ -193,6 +193,8 @@ twoStick:
       samurai: {hold: 8, pit: [35, 39], stick: [49, 42], a: 30}
       # RA4: the duelist copies the ninja's gear on its own sheet (the coat's back edge is at x 54 on the stick's row)
       duelist: {hold: 8, pit: [31, 39], stick: [45, 42], a: 30}
+      # RA5: the sky captain copies the ninja's gear on its own sheet (the wings' back edge is at x 67 on the stick's row)
+      sky_captain: {hold: 8, pit: [44, 39], stick: [58, 42], a: 30}
 
 # D-HW38, the weapon hand rules (user rulings 2026-12-13, H1-H7, docs/HERO_WEAPON_PLAN.md): on every frame each hand is
 # drawn in front of the body or behind it, the weapon is drawn on the layer of the hand that holds it, and within one
@@ -848,6 +850,45 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    aeronaut:
+      # RA5: every key holds the weapon in the one weapon hand of its sheet (the layers are the sheet's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_swoop_cut: {weaponHand: lead}
+      attack_mv_fire: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    sky_captain:
+      # RA5: a two-rod sheet, as the barbarian's: the first rod's hold is the weapon hand's, the second rod is the frame's `off` grip in the atlas
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_swoop_cut: {weaponHand: lead}
+      attack_mv_point_fire: {weaponHand: lead}
+      attack_mv_flourish_fire: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -862,6 +903,7 @@ weaponHands:
     rifleman: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     samurai: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     duelist: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    sky_captain: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -924,6 +966,8 @@ classFamilies:
   samurai: [katana, great_sword, bow, spear]
   fencer: [rapier, knife, whip]
   duelist: [rapier, knife, whip, pistol]
+  aeronaut: [sword, knife, pistol, gun]
+  sky_captain: [sword, knife, pistol, gun]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -1279,6 +1323,54 @@ attackMoves:
         place: held
       side_shot:
         families: [pistol]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: shot, fromStep: 2}
+        effects: [{step: arrival, effect: shot}]
+        place: held
+  # Pass RA5, the aeronaut pair. The aeronaut swoops on a leap and cuts (sword, knife), and fires a pistol or a gun in
+  # place (a `shot` leaves on key 2; the pistol on the knife group's grips, the gun on the long gun's). Any other
+  # weapon and bare hands play the swoop with the sword group's grips. The sky captain holds a second weapon in the
+  # off hand (`place: dual` on its point-and-fire: the sabre pointed, the off hand's pistol fired, D-RA3); a knife
+  # swoops; a gun is spun and fired in both hands.
+  aeronaut:
+    fallback: swoop_cut
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      swoop_cut:
+        families: [sword, knife]
+        path: leap
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      fire:
+        families: [pistol, gun]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: shot, fromStep: 2}
+        effects: [{step: arrival, effect: shot}]
+        place: held
+  sky_captain:
+    fallback: swoop_cut
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      swoop_cut:
+        families: [knife]
+        path: leap
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      point_fire:
+        families: [sword, pistol]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
+        projectile: {sprite: shot, fromStep: 2}
+        effects: [{step: arrival, effect: shot}]
+        place: dual
+      flourish_fire:
+        families: [gun]
         path: place
         sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 10}]
         projectile: {sprite: shot, fromStep: 2}

@@ -43,9 +43,9 @@ describe('pass HW: the committed @hw sheets', () => {
     // THE one count of the HW tests (D-HW48): the classic 12 today. It grows with each new class's `@hw` sheet
     // (docs/HERO_NEW_CLASS_ART_PLAN.md: the pilot pairs first); every other HW test takes its classes from `hwClasses`.
     // Pass RA: 14 with the legionnaire and the centurion, the first pair imported in the new-class form (move keys,
-    // no profile keys); 16 with the hunter and the ranger (RA2); 17 with the barbarian (RA3); 18 with the berserker; 19 with the beastmaster; 21 with the gravity pair; 22 with the summoner; 24 with the arquebusier pair; 26 with the ronin pair; 28 with the fencer pair.
+    // no profile keys); 16 with the hunter and the ranger (RA2); 17 with the barbarian (RA3); 18 with the berserker; 19 with the beastmaster; 21 with the gravity pair; 22 with the summoner; 24 with the arquebusier pair; 26 with the ronin pair; 28 with the fencer pair; 30 with the aeronaut pair (RA5).
     expect(classic).toHaveLength(12);
-    expect(HW).toHaveLength(28);
+    expect(HW).toHaveLength(30);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;
@@ -94,7 +94,7 @@ describe('pass HW: the committed @hw sheets', () => {
       expect(hold.groups!.map((g) => g.name).filter((n) => !['nunchaku', 'bow', 'longgun', 'float'].includes(n)))
         .toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
       const own = hold.groups!.map((g) => g.name).filter((n) => ['bow', 'longgun', 'float'].includes(n));
-      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : ['arquebusier@hw', 'rifleman@hw'].includes(id) ? ['longgun'] : id === 'samurai@hw' ? ['bow'] : ['gravity_adept@hw', 'void_walker@hw'].includes(id) ? ['float'] : []);
+      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : ['arquebusier@hw', 'rifleman@hw', 'aeronaut@hw', 'sky_captain@hw'].includes(id) ? ['longgun'] : id === 'samurai@hw' ? ['bow'] : ['gravity_adept@hw', 'void_walker@hw'].includes(id) ? ['float'] : []);
       if (own.includes('float')) {
         const fl = hold.groups!.find((g) => g.name === 'float')!;
         expect([fl.families, Object.values(fl.frames).some((r) => (r as { over?: unknown }).over)], id).toEqual([[], false]);

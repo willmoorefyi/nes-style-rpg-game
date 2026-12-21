@@ -77,6 +77,8 @@ REIMPORT: dict[str, str] = {"knight": "0a146f2888eb59adb7ffae0e906f8535b3a1f2851
                             "samurai": "7308cab8190d0e64fc706f103134d78da6e58403d2035c78f697bfaf7014cec7",
                             "fencer": "6831d7b75ff4656d53d23592cd7aec5c51a7c60c8245e41fdefa2183bcfd5fb0",
                             "duelist": "2f716e613cca5d818d053a060caff449d0934479b987066bc72fc941cee9d579",
+                            "aeronaut": "4c5795297239e512fe2318045a760d759446d23fb63d241c392bfdb0c355c2e4",
+                            "sky_captain": "d82a5e6d09d36078b352c85a2904bd49d539116702de4351b1b3e42fc7dd760e",
                             "gravity_adept": "6ecff8ecd7de74d7927674769091d239842f69a37161c8cae0968ed162dbd356",
                             "void_walker": "3eea60078010fc5066d50d1424b2da309a73f9ef2206b8cb27fe51172a302c94"}
 
