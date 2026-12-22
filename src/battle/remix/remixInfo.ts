@@ -25,6 +25,7 @@ export function actionInfo(action: StagedAction, view: Pick<BattleView, 'allPart
   if (cmd.spellId) Object.assign(info, { spellId: cmd.spellId, spellName: spell?.name ?? cmd.spellId });
   if (spell?.targeting === 'all') info.allTargets = true;
   if (cmd.itemId) Object.assign(info, { itemId: cmd.itemId, itemName: ItemRegistry.getItem(cmd.itemId)?.name ?? cmd.itemId });
+  if (cmd.abilityId) info.abilityName = action.abilityName ?? cmd.abilityId;
   if (cmd.viaItem) info.itemName = ItemRegistry.getItem(cmd.viaItem)?.name ?? cmd.viaItem;
   return info;
 }

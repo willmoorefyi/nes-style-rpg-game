@@ -1,6 +1,6 @@
 /** `slam` is an enemy-only multi-target physical attack (CHAOS_FORMS_PLAN 2.2 item 9). */
-/** `row`: Remix only (step B4), the hero changes rows. */
-export type CommandType = 'fight' | 'magic' | 'item' | 'run' | 'slam' | 'row' | 'defend';
+/** `row`: Remix only (step B4), the hero changes rows. `defend`, `ability`: Remix only (the abilities pass). */
+export type CommandType = 'fight' | 'magic' | 'item' | 'run' | 'slam' | 'row' | 'defend' | 'ability';
 
 export interface BattleCommand {
   type: CommandType;
@@ -8,6 +8,8 @@ export interface BattleCommand {
   targetId?: string;
   spellId?: string;
   itemId?: string;
+  /** An `ability` command's record id (Remix, `abilities.yaml`). */
+  abilityId?: string;
   /** No menu was shown: the member's turn is certain to be lost (play-test item 3); it never executes. */
   skip?: boolean;
   /** A `magic` command cast by this worn item (FF1 item use, pass EQ 7.3: free, not stopped by silence). */

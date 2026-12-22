@@ -179,3 +179,10 @@ Plan, results and the decisions log: `docs/REMIX_ABILITIES_PLAN.md` (section 13)
 - **Harness policies** (`tests/helpers/remixAtb.ts`): `sensible` (level-1 spells; random fights), `skilled` (`remixSkilled.ts`: the strongest heal, LIFE and damage spell the pool pays for; every boss measurement), `guarded` (`skilled` plus Defend under 25 %). A new boss band is measured with `skilled`.
 - **Boss HP** is `bossHp` by stage, fitted under `skilled` (plan 15, decision 1); a Chaos change of `bossHp[8]` needs `OWN`'s `hp` moved against it.
 - Tests: `tests/battle/remix/remixCooldowns.test.ts`, the cooling rows in `tests/ui/ItemSelectionUI.test.ts`, the sustain invariant in `tests/balance/remixAbilities.test.ts`. Scenario `remix_cooldown_battle`.
+
+## The abilities pass, step A4a: the ability framework, Break, Shout (2026-12-22)
+
+- **Data**: `assets/data/remix/abilities.yaml` (`RemixAbility`: `id`, `name` of 8 characters at most, `classes`, `effect`, `target`, `cooldown` in own turns, the effect's numbers); `validateAbilities` (`src/data/remix/remixAbilities.ts`); `RemixWorld.install` puts the records on `rules.battle.abilities`. A new effect: its id in `AbilityEffect` and `ABILITY_EFFECTS`, one function in `src/battle/remix/abilities/<effect>.ts` (returns `Played`), its row in `EFFECTS` of `remixAbilities.ts`, a test file `tests/battle/remix/abilities/<effect>.test.ts`.
+- **State**: `machine.abilities` (`AbilityState`): `of(classId)`, `turnsLeft(heroId, id)`, `strike(heroId, enemyId)` (the `StrikeMods` every hero strike passes to `executeRemixAttack`). A mark that changes a roll goes there, never into a formula.
+- **Menu**: `RemixMenus` relabels its second row (`Menu.setItem`): the ability for a class with no spells, else Magic. `StagedAction.abilityName` feeds the log.
+- **Harness**: `chooseAbility` runs before every policy but `careless`; `runAtbBattle(..., { abilities: false })` for an off / on comparison (plan 16).

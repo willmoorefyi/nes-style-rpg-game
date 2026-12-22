@@ -75,7 +75,7 @@ export class RemixStage {
     const actor = sprite(action.actorId), target = sprite(info.targetId);
     const type = action.command?.type;
     const motion: Motion = !action.command || !actor || type === 'run' || (action.kind === 'lost' && !action.missed) ? 'none'
-      : action.isEnemy ? 'enemy' : type === 'fight' ? 'melee' : 'cast';
+      : action.isEnemy ? 'enemy' : type === 'fight' || (type === 'ability' && (action.kind === 'heroFight' || action.missed)) ? 'melee' : 'cast';
     const total = Math.round(action.seconds * FRAMES_PER_SECOND);
     const style: AttackStyle = motion !== 'melee' ? 'lunge' : display.rangedActor(actor) ? 'ranged' : action.missed ? MISS_STYLE
       : pickAttackStyle(this.host.rng);

@@ -27,6 +27,8 @@ export interface StagedAction {
   actorId: string;
   isEnemy: boolean;
   kind: StageKind;
+  /** An `ability` action's menu name (the log and the presenter read it). */
+  abilityName?: string;
   /** Stage time in battle seconds. */
   seconds: number;
   /** The command that ran; null when the turn was lost (asleep, stunned, afraid, came to its senses). */
@@ -86,7 +88,8 @@ export function playTurn(h: TurnHost, entry: QueueEntry): StagedAction {
   for (const e of h.enemies) if (e.currentHp > 0) checkBossPhases(e, h.bossPatterns, (line) => { h.log.messages.push(line); phase.push(line); });
   return { actorId: entry.id, isEnemy: entry.isEnemy, kind: played.kind, seconds: stageSeconds(h.rules, played.kind, played.hits),
     command, messages: [...h.log.messages], damageEvents: [...h.log.damageEvents], missed: h.log.missed, phase,
-    ...(played.next ? { nextFill: played.next } : {}) };
+    ...(played.next ? { nextFill: played.next } : {}),
+    ...(command?.abilityId ? { abilityName: h.actions.abilities.byId(command.abilityId)?.name } : {}) };
 }
 
 /** A hero's stored command, moved to a living target if its own fell while it waited. */
@@ -94,7 +97,12 @@ function heroCommand(h: TurnHost, entry: QueueEntry): BattleCommand | null {
   if (!entry.command) return null;
   const action: QueuedAction = { combatantId: entry.id, command: entry.command, isEnemy: false };
   resolveActionTarget(action, h.targets);
-  return action.command;
+  // an ability aimed at an enemy that fell while it waited moves to a living one, as a Fight does
+  const cmd = action.command, foes = h.enemies.filter((e) => e.currentHp > 0);
+  if (cmd.type === 'ability' && cmd.targetId && !cmd.targetId.startsWith('party_') && foes.length > 0 && !foes.some((e) => e.id === cmd.targetId)) {
+    return { ...cmd, targetId: foes[Math.floor(h.rng() * foes.length)].id };
+  }
+  return cmd;
 }
 
 /** The enemy chooses now: a confused one rolls its recovery, an AI picks with the enemy's own turn count, else Fight. */

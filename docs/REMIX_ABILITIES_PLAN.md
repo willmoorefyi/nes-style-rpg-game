@@ -336,3 +336,36 @@ Every other ATB pin (`remixAtb`, `remixHeroes`, `remixChaos`) held inside its to
 6. **The turn-based Remix reference** (`remixReference.test.ts`) shares `bossHp` and was re-baselined (Astos 17.7 / 34.3 %, Lich 8.7 / 14.3 %): Remix no longer plays that path, and its removal is an open item.
 7. A cooling potion raised party R's wins a little before the refit (Lich 62 to 68.5 %): a potion turn was often a worse turn than a Fight.
 8. Browser (headless, `?mute=1`; shots `a3_*.png` under `$TF_WIP_DIR/review/remix-atb/a2/`): `remix_cooldown_battle`: a Potion closed its row ("Potion x4  9s", grey), confirm on it did nothing, the Hi-Potion row stayed open and then closed for 18 s; no console warning.
+
+## 16. A4a result (2026-12-22)
+
+**Built.** The framework: `assets/data/remix/abilities.yaml` (validated by `src/data/remix/remixAbilities.ts`; a missing or bad file is logged and no class has an ability), put on `rules.battle.abilities` by `RemixWorld.install`; `CommandType 'ability'` with `abilityId`; `AbilityState` (`src/battle/remix/remixAbilityState.ts`: cooldowns in the hero's own turns, Break's stacks, Shout's aim; cleared at the battle's end, dropped on a fall or a form change); `resolveAbility` (`remixAbilities.ts`: the shared gates, then one function per effect under `src/battle/remix/abilities/`). A strike asks the state for its `StrikeMods` (a factor on the target's armour, hit % added, a factor on the damage), so no ability reaches into the formulas. `machine.submit` refuses a cooling ability; an ability aimed at an enemy that fell while it waited moves to a living one.
+
+The menu: a class that casts nothing shows its ability on the second row, where Magic stands ("Break", then "Break 2T" greyed while it cools); a mage keeps Magic; a class with neither keeps a greyed Magic row. The log reads `WAR Break>Barrow King x2 69 BRK1` and `BRB Shout Frightened`. Scenario `remix_abilities_s`.
+
+| Ability | Classes | Rule as built |
+|---|---|---|
+| Break | warrior, knight | A strike at x0.75. A landed Break takes 30 % of the target's own armour points per stack, most 2 stacks, for the battle, from every hero's strike. Cooldown 2 own turns |
+| Shout | barbarian, berserker | Every living ally: hit +20 and strikes x1.3 for 3 of its own turns. Each enemy is shaken 35 % of the time and then rolls fear as the FEAR spell does. Costs the turn. Cooldown 5 own turns |
+
+**Measured** (`tests/balance`: 26 files, 204 tests green; party S, 5 potions, `skilled`, the policy's abilities off and on).
+
+| Boss | Ability used | Win % off / on | Seconds off / on |
+|---|---|---|---|
+| Lich and two earth elementals | Shout | 79.5 / 78.5 | 40.2 / 39.4 |
+| the Ashen Queen and a fire lizard | Break | 86 / 87.5 | 36.5 / 33.1 |
+| the Tusk King and two sabertooths | Shout | 91 / 88.5 | 48 / 44.5 |
+| Lord Nocturne and two bloodbones | Shout | 84 / 87.5 | 52.7 / 48.7 |
+
+Chaos is unchanged (one enemy: no Shout; armour under 20: no Break): typical 90.75 %, aggressive 74.25 %.
+
+**Decisions log**
+
+1. **A boss fight is 4 to 6 turns a hero**, so the plan's start values could not pay: three Break stacks at cooldown 2 need seven turns, and a Shout of hit +20 alone cost party S 6 to 9 points against Lich and the Tusk King (the barbarian's turn is the party's hardest blow). Break became x0.75 / 30 % / 2 stacks (was x0.5 / 15 % / 3); Shout gained x1.3 on strikes (fitted over 1.15, 1.25, 1.35: under 1.3 it still cost points).
+2. **Shout's fear is 35 % of the FEAR roll**, not the roll itself. Fear lasts the battle and skips half a foe's turns; at FEAR's accuracy an ogre is frightened 9 times in 10, which would make Shout a better FEAR for no MP.
+3. **Bands restated for what can be measured in a short fight.** AB1 and AB2 (damage per second, landed-hit share) became: the fight is won 1.0 to 1.35 times as fast with the ability as without (measured 1.02 to 1.10). AB3 holds as written (-5 to +15 points; measured -2.5 to +3.5). Both abilities are about neutral on the win rate and shorten the fight: they pay for their turn and no more. Open to the user: if abilities should swing fights, the lever is their numbers; the bands' upper ends leave room.
+4. **The policy** (`chooseAbility`, `tests/helpers/remixAtb.ts`; on by default, `abilities: false` turns it off): Break on the largest foe with armour 20 or more, room for a stack and three of the hero's swings of life left; Shout when two or more enemies live with more than ten of the hero's swings of life between them and the aim is not up. Random fights are too short for either, so their pins did not move.
+5. **One ability a class in A4a, so no list yet**: the second row takes the ability straight to its target. The list (two or three abilities: the knight's Sentinel, the berserker's Rage, the master's Burst) comes with A4b, as do the party panel's marks beyond `DEF`.
+6. **Break's stacks show in the log line** (`BRK1`, `BRK2`), not on the target cursor's name plate (6.4): the plate has no free room beside a long name; revisit with A4b's marks.
+7. `StagedAction.abilityName` and `NextActionInfo.abilityName` carry the name to the log (the second is a classic type: one optional field). `Played` and `one` moved to `remixPlayed.ts` so the ability functions and the resolver do not import each other.
+8. Browser (headless, `?mute=1`; shots `a4_*.png` under `$TF_WIP_DIR/review/remix-atb/a2/`): `remix_abilities_s`: the warrior's Break row, its strike and `BRK1`, "Break 2T" then "Break 1T"; the barbarian's Shout, an ogre frightened, the party's aim up and gone after three turns; no console warning. (The scripted party, which only Fights, lost to the Barrow King.)

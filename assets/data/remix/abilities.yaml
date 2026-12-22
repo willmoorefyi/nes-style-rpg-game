@@ -1,0 +1,13 @@
+# Remix abilities (docs/REMIX_ABILITIES_PLAN.md 6, 7; step A4a: Break and Shout). One record per ability:
+#   id, name (the menu row, at most 8 characters), classes (the class ids that have it; a promoted class keeps its
+#   line's verb), effect (one function in src/battle/remix/abilities/), target (enemy, enemies, self, ally, allies),
+#   cooldown (own turns before it can be used again), recovery (a factor on the next fill), and the effect's numbers.
+# A class has at most three abilities.
+
+# Break: a strike at `power`; the target's armour loses `armour` of its own armour points per stack, up to `stacks`,
+# for the battle (every hero's strike on it meets the lower armour).
+- {id: break, name: Break, classes: [warrior, knight], effect: break, target: enemy, cooldown: 2, power: 0.75, armour: 0.3, stacks: 2}
+
+# Shout: every living ally's hit % rises by `hit` and its strikes deal `power` times their damage for `turns` of its own turns; each enemy is shaken `fear` of the time
+# and then rolls fear as the FEAR spell does (its magic defence, its protection). It costs the turn.
+- {id: shout, name: Shout, classes: [barbarian, berserker], effect: shout, target: allies, cooldown: 5, hit: 20, power: 1.3, turns: 3, fear: 0.35}

@@ -66,6 +66,8 @@ export interface NextActionInfo {
   spellName?: string; spellId?: string; itemId?: string;
   /** The item's display name (Potion) (B3). */
   itemName?: string;
+  /** Remix: the ability's menu name (an `ability` action). */
+  abilityName?: string;
   /** U15: a spell that hits every enemy (the turn list reads `>All`). */
   allTargets?: boolean;
   /** A magic action whose caster is silenced: the view announces an attempt, not a cast (the spell fizzles, B8). */

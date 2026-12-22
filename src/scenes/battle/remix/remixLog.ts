@@ -19,15 +19,18 @@ export const HINT_FRAMES = 150;
 
 /** The battle lines of a type or an element, as the log's short mark after the result. */
 const MARKS: Record<string, string> = { [PASSES_THROUGH]: ' thru', [WEAK]: ' WEAK', [RESISTED]: ' res', [STAGGERED]: ' STG' };
+/** Break's line, as the log's mark: the stacks now on the target. */
+const BROKEN = /'s armour breaks! \((\d)\)$/;
 
 /** One log line for an action: `ACTOR LABEL>TARGET RESULT`, fitted to `widthPx` (the turn list's rules). */
 export function logLine(info: NextActionInfo, messages: Array<{ text: string }>, widthPx: number): string {
   const row = info.actionType === 'row' ? messages.map((m) => / moves to the (rear|front)\.$/.exec(m.text)?.[1]).find(Boolean) : undefined;
   if (row) return `${info.actorName} ROW ${row}`;   // step B4
   if (info.actionType === 'defend') return `${info.actorName} DEF`;
-  const label = info.actionType === 'fight' ? '' : actionLabel(info);
+  const label = info.actionType === 'fight' ? '' : info.actionType === 'ability' ? info.abilityName ?? 'Ability' : actionLabel(info);
   // step B3b: what the target's type or element did to the action
-  const mark = Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');
+  const stacks = messages.map((m) => BROKEN.exec(m.text)?.[1]).find(Boolean);
+  const mark = (stacks ? ` BRK${stacks}` : '') + Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');
   return fitEntry(info.actorName, label, entryTarget(info), compactResult(messages, info.actorName) + mark, widthPx * (24 / LOG_FONT));
 }
 

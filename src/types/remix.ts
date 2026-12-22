@@ -147,7 +147,37 @@ export interface RemixHeroRules {
   /** Consumable id -> the share of max HP it restores at least. */
   potions?: Record<string, number>;
 }
+/** Abilities step A4: what an ability does (one function each in `src/battle/remix/abilities/`). */
+export type AbilityEffect = 'break' | 'shout';
+export type AbilityTarget = 'enemy' | 'enemies' | 'self' | 'ally' | 'allies';
+
+/** One record of `assets/data/remix/abilities.yaml` (docs/REMIX_ABILITIES_PLAN.md 6.1). */
+export interface RemixAbility {
+  id: string;
+  /** The menu row (at most 8 characters). */
+  name: string;
+  /** The class ids that have it (a promoted class keeps its line's verb). */
+  classes: string[];
+  effect: AbilityEffect;
+  target: AbilityTarget;
+  /** Own turns before it can be used again (0: none). */
+  cooldown: number;
+  /** Factor on the fill after it (absent: the weapon's own for a strike, else 1). */
+  recovery?: number;
+  /** A strike's damage factor. */
+  power?: number;
+  /** break: the share of the target's armour one stack takes, and the most stacks. */
+  armour?: number;
+  stacks?: number;
+  /** shout: hit % added to every living ally, for this many of its own turns; the share of enemies that roll FEAR at all. */
+  hit?: number;
+  turns?: number;
+  fear?: number;
+}
+
 export interface RemixBattleRules {
+  /** Abilities step A4: the ability records (`abilities.yaml`, put here by `RemixWorld.install`). */
+  abilities?: RemixAbility[];
   /** Abilities step A3: battle seconds before an item id may be used again, party-wide (`worn`: an item that casts a spell). */
   items?: { cooldown: Record<string, number>; worn?: number };
   /** A gun's shot grows by `strength / (strength + accuracyK)` (S7: Accuracy). */

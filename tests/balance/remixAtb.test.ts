@@ -100,10 +100,10 @@ describe('ATB on-level fights, party R against four random enemies of its stage 
  *  the boss tables, Lich at tempo 0.55; party S sits at the low edge of each band and party R, with three ranged heroes in the rear, above it; then the rear takes 0.7 of
  *  a strike, the user's ruling of 2026-12-22, and stage 5 and 8 bosses were eased to 2.5 and 6.2); the turn-based number beside each is a reference, not a target. */
 const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = [
-  // re-baselined at abilities step A3: the `skilled` policy (the mages' strongest spells) and boss HP refitted to it
+  // re-baselined at abilities step A3 (the `skilled` policy; boss HP refitted to it) and A4a (Break and Shout in the policy)
   { win: [100, 100], seconds: [30, 26] }, { win: [100, 100], seconds: [23, 17] }, { win: [85, 83], seconds: [34, 27] },
-  { win: [100, 97], seconds: [15, 16] }, { win: [79.5, 65], seconds: [40, 38] }, { win: [86, 60], seconds: [37, 29] },
-  { win: [91, 80.5], seconds: [48, 45] }, { win: [84, 64.5], seconds: [53, 50] },
+  { win: [100, 97], seconds: [15, 16] }, { win: [78.5, 65], seconds: [39, 38] }, { win: [87.5, 64.5], seconds: [33, 28] },
+  { win: [88.5, 80.5], seconds: [44, 45] }, { win: [87.5, 64.5], seconds: [49, 50] },
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {

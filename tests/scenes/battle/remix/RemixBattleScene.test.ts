@@ -204,6 +204,40 @@ describe('the stage', () => {
     expect(t.scene.logLines.some((l) => l.endsWith(' DEF'))).toBe(true);
   });
 
+  it('abilities step A4a: a warrior\'s second row is Break; it aims, strikes, logs its name and then reads "Break 2T", greyed', () => {
+    const t = setup(['garland']);
+    t.step(null, 12);
+    expect(t.scene.menu.heroId).toBe('party_0');
+    expect(t.scene.menu.abilityRow?.id).toBe('break');
+    t.step('down');
+    expect(t.scene.menu.commandMenu.selectedItem).toMatchObject({ label: 'Break', value: 'magic' });
+    t.step('confirm');
+    expect(t.scene.menu.state).toBe('target');
+    t.step('confirm');
+    const idle = (): string | null => (t.scene.menu.state === 'command' && t.scene.menu.heroId !== 'party_0' ? 'select' : null);
+    for (let i = 0; i < 600 && !t.scene.logLines.some((l) => / Break>Garland/.test(l)); i++) t.step(idle());
+    expect(t.scene.logLines.some((l) => /^\S+ Break>Garland/.test(l))).toBe(true);
+    for (let i = 0; i < 900 && !(t.scene.menu.state === 'command' && t.scene.menu.heroId === 'party_0'); i++) t.step(idle());
+    t.step('down');
+    expect(t.scene.menu.commandMenu.selectedItem).toMatchObject({ label: 'Break 2T', enabled: false });
+    t.step('confirm', 12);
+    expect(t.scene.menu.state).toBe('command');           // a cooling row cannot be taken
+  });
+
+  it('a class with no ability and no spells keeps a greyed Magic row; a mage keeps Magic', () => {
+    const t = setup(['garland']);
+    t.step(null, 12);
+    const rowOf = (hero: string): { label: string; enabled?: boolean } | null => {
+      for (let i = 0; i < 900; i++) {
+        if (t.scene.menu.state === 'command' && t.scene.menu.heroId === hero) { t.step('down'); return t.scene.menu.commandMenu.selectedItem; }
+        t.step(t.scene.menu.state === 'command' ? 'select' : null);
+      }
+      return null;
+    };
+    expect(rowOf('party_3')).toMatchObject({ label: 'Magic', enabled: false });   // the thief
+    expect(rowOf('party_4')).toMatchObject({ label: 'Magic', enabled: true });    // the black mage
+  });
+
   it('the side keys\' hint sits inside the command window, under the list', () => {
     const t = setup(['garland']);
     t.step(null, 12);

@@ -23,6 +23,7 @@ import { losesTurn, type TickSubject } from '../StatusTick.js';
 import type { BattleView, EnemyInstance, NextActionInfo } from '../types.js';
 import { AtbClock, type ClockUnit } from './AtbClock.js';
 import { changeForm } from './remixForms.js';
+import { AbilityState } from './remixAbilityState.js';
 import { ItemCooldowns } from './remixCooldowns.js';
 import { BattleMarks } from './remixMarks.js';
 import { Staggers } from './remixStagger.js';
@@ -60,6 +61,8 @@ export class RemixBattleMachine implements BattleView {
   /** Abilities step A1: the heroes' marks (Defend). */
   readonly marks: BattleMarks;
   private readonly cooldowns: ItemCooldowns;
+  /** Abilities step A4: cooldowns and marks (`abilitiesOf`, `abilityTurnsLeft` for the menu). */
+  readonly abilities: AbilityState;
   /** Step B6: the form records this battle can reach; the clock's units (a new form takes its own pace). */
   private readonly forms: ReadonlyMap<string, EnemyData>;
   private readonly units: ClockUnit[];
@@ -73,6 +76,7 @@ export class RemixBattleMachine implements BattleView {
     applyStartHp(this.enemies, config.enemyHp);
     this.marks = new BattleMarks(battle);
     this.cooldowns = new ItemCooldowns(battle?.items, () => this.clock.time);
+    this.abilities = new AbilityState(battle?.abilities ?? []);
     this.rows = new BattleRows(battle?.rows, this.partyById, this.enemies, config.formation);
     for (const e of this.enemies) if (e.data.ai) e.aiBehavior = dataDrivenAI(e.data.ai, spells) ?? undefined;
     this.forms = new Map((config.forms ?? []).map((f) => [f.id, f]));
@@ -96,7 +100,7 @@ export class RemixBattleMachine implements BattleView {
       rules, rng, party: this.party, enemies: this.enemies, bossPatterns: config.bossPatterns ?? new Map(), log: this.log, turns: new Map(),
       targets: { partyIds, livingEnemyIds: () => this.livingEnemies.map((e) => e.id), isAlive, spells, rng },
       actions: {
-        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, rules, battle, executor, rows: this.rows, marks: this.marks, cooldowns: this.cooldowns,
+        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, rules, battle, executor, rows: this.rows, marks: this.marks, cooldowns: this.cooldowns, abilities: this.abilities,
         stagger: (id) => this.stagger(id),
         hit: { rng, enemies: this.enemies, partyMember: (id) => this.partyById.get(id), partyIds, say, damage, missed: () => { this.log.missed = true; } },
         canRun: config.canRun ?? true, runCertain: () => !!config.boosts?.alwaysEscape || this.firstStrike.size > 0 || config.formation === 'flank',
@@ -173,6 +177,7 @@ export class RemixBattleMachine implements BattleView {
   submit(command: BattleCommand): boolean {
     const at = this.readyList.indexOf(command.actorId);
     if (this._state !== 'running' || at < 0 || this.cooldowns.blocks(command)) return false;
+    if (command.type === 'ability' && this.abilities.turnsLeft(command.actorId, command.abilityId ?? '') > 0) return false;
     if (command.type === 'item' && command.itemId) {
       if (this.freeItems(command.itemId) <= 0) return false;
       this.held.set(command.itemId, (this.held.get(command.itemId) ?? 0) + 1);
@@ -205,7 +210,7 @@ export class RemixBattleMachine implements BattleView {
     for (const id of [...this.partyById.keys(), ...this.enemies.map((e) => e.id)]) {
       if (!out(id) || id === acting) continue;
       const hero = this.partyById.get(id);
-      if (!hero || hero.currentHp <= 0) { this.clock.reset(id); this.clock.clearSpeed(id); this.marks.fell(id); }
+      if (!hero || hero.currentHp <= 0) { this.clock.reset(id); this.clock.clearSpeed(id); this.marks.fell(id); this.abilities.drop(id); }
       this.waiting.delete(id);
       this.staggers.drop(id);
       this.firstStrike.delete(id);
@@ -235,6 +240,7 @@ export class RemixBattleMachine implements BattleView {
       if (!entry.isEnemy && !entry.command && !losesTurn(this.subject(entry.id, false)!)) { this.readyList.push(entry.id); continue; }
       this.release(entry);
       this.marks.turnStarts(entry.id);
+      this.abilities.turnStarts(entry.id);
       const action = playTurn(this.host, entry);
       this.staggers.turnStarts(entry.id);
       this.firstStrike.delete(entry.id);
@@ -270,6 +276,7 @@ export class RemixBattleMachine implements BattleView {
     if (unit) unit.pace = enemyPace(fc.enemy.data, this.rules);
     this.clock.clearSpeed(id);
     if (this.staggers.drop(id)) this.waiting.delete(id);
+    this.abilities.drop(id);   // a new form: Break's stacks do not carry over
     if (!fc.arrival) return;
     const at = this.queue.findIndex((q) => q.id === id);
     if (at >= 0) this.queue.splice(at, 1);
@@ -310,6 +317,7 @@ export class RemixBattleMachine implements BattleView {
     this.staggers.clear();
     this.marks.clear();
     this.cooldowns.clear();
+    this.abilities.clear();
     const boosts = this.config.boosts ?? { gold: 1, xp: 1 };
     if (outcome === 'victory') {
       const xp = scaleReward(this.enemies.reduce((s, e) => s + e.data.xpReward, 0), boosts.xp);

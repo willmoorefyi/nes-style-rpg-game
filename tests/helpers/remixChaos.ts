@@ -14,7 +14,7 @@ import type { EnemyData } from '../../src/types/index.js';
 import { ENEMIES, SPELLS, enemyCopy } from './balanceData.js';
 import { mulberry32 } from './battlePolicies.js';
 import { chaosSeed, CHAOS_FORMS, type ChaosPolicy } from './chaosBattle.js';
-import { runAtbBattle } from './remixAtb.js';
+import { runAtbBattle, chooseAbility } from './remixAtb.js';
 import { remixParty } from './remixKits.js';
 
 const CRACK_LINE = 'The horizon groans';
@@ -69,7 +69,7 @@ export function runChaosAtb(s: number, policy: ChaosPolicy, o: ChaosAtbOptions =
   const run: ChaosAtbRun = { win: false, seconds: 0, partyTurns: 0, acts: new Map(), reachedF4: false, crackBeforeF4: false, formOrder: [root.id], arrivals: 0 };
   let crack = false, form = root.id, changed = false;
   const r = runAtbBattle(o.party ?? remixParty('S', 8, o.level ?? 40), [root], SPELLS, 'sensible', rng, {
-    forms, maxSeconds: o.maxSeconds ?? 1800, choose: (m, id) => chooseChaosAtb(m, id, policy),
+    forms, maxSeconds: o.maxSeconds ?? 1800, choose: (m, id) => chooseAbility(m, id) ?? chooseChaosAtb(m, id, policy),   // abilities step A4: the knight's Break, the berserker's Shout
     onAction: (a, m) => {
       if (changed) { changed = false; if (a.isEnemy) run.arrivals++; }
       if (a.command && !a.isEnemy) run.partyTurns++;

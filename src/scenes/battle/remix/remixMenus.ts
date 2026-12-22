@@ -10,6 +10,7 @@ import type { RemixBattleMachine } from '../../../battle/remix/RemixBattleMachin
 import type { EventBus } from '../../../core/EventBus.js';
 import type { InputManager } from '../../../core/InputManager.js';
 import type { SpellData } from '../../../types/index.js';
+import type { RemixAbility } from '../../../types/remix.js';
 import { Menu } from '../../../ui/Menu.js';
 import { NES_FONT } from '../../../ui/NESFont.js';
 import type { Window } from '../../../ui/Window.js';
@@ -54,6 +55,8 @@ export class RemixMenus {
   private readonly hint: BitmapText;
   private readonly sideRow: BitmapText;
   private side: SideCommand | null = null;
+  /** The open hero's ability on the second row (a class with no spells; abilities step A4), or null: the row is Magic. */
+  private ability: RemixAbility | null = null;
   private readonly lists: BattleListMenus;
 
   constructor(private readonly host: MenuHost) {
@@ -108,6 +111,8 @@ export class RemixMenus {
     return { row: rows.on && rows.formation !== 'surrounded', defend: marks.canDefend };
   }
   get listedItemIds(): readonly string[] { return this.lists.listedItemIds; }
+  /** The open hero's ability row, or null (its second row is Magic). */
+  get abilityRow(): RemixAbility | null { return this.ability; }
 
   update(dt: number): void {
     const { machine, input } = this.host;
@@ -162,7 +167,11 @@ export class RemixMenus {
     display.partyPanel.setActive(index);
     this.title.text = actor.classData.mp ? `${actor.name} ${actor.mp}${actor.classData.mp.name ?? 'MP'}` : actor.name;
     this.title.visible = this.menu.visible = this.hint.visible = true;
-    this.menu.setItemEnabled(1, canOpenSpells(actor));
+    // abilities step A4: a class that casts nothing shows its ability where Magic stands, with the own turns left
+    this.ability = actor.classData.mp || actor.classData.spellLevels.white + actor.classData.spellLevels.black > 0 ? null : machine.abilities.of(actor.classData.id)[0] ?? null;
+    const left = this.ability ? machine.abilities.turnsLeft(heroId, this.ability.id) : 0;
+    if (this.ability) this.menu.setItem(1, left > 0 ? `${this.ability.name} ${left}T` : this.ability.name, left === 0);
+    else this.menu.setItem(1, 'Magic', canOpenSpells(actor));
     this.menu.setItemEnabled(2, canOpenItems(config.inventory, (id) => (config.inventory?.getQuantity(id) ?? 0) - machine.freeItems(id), actor));
     this.menu.setIndex(0);
     this.guard = MENU_CONFIRM_GUARD;
@@ -176,6 +185,11 @@ export class RemixMenus {
     if (value === 'fight') {
       this.menu.visible = false;
       this.aim(false, false, (targetId) => this.submit({ type: 'fight', actorId: id, targetId }), () => { this.menu.visible = true; this.phase = 'command'; });
+    } else if (value === 'magic' && this.ability) {
+      const abilityId = this.ability.id;
+      if (this.ability.target !== 'enemy') return this.submit({ type: 'ability', actorId: id, abilityId });
+      this.menu.visible = false;
+      this.aim(false, false, (targetId) => this.submit({ type: 'ability', actorId: id, abilityId, targetId }), () => { this.menu.visible = true; this.phase = 'command'; });
     } else if (value === 'magic') this.lists.showSpells(actor);
     else if (value === 'item') this.lists.showItems(actor);
     else if (value === 'run') this.submit({ type: 'run', actorId: id });

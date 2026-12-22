@@ -15,6 +15,7 @@ import type { PhysicalHitDeps } from '../physicalHit.js';
 import type { EnemyInstance } from '../types.js';
 import { applyWeaponTraits, weaponPierce } from '../weaponTraits.js';
 import type { NextFill } from './AtbClock.js';
+import type { StrikeMods } from './remixAbilityState.js';
 import { armourMet, remixHeal, remixPhysical, remixSpellDamage } from './remixDamage.js';
 
 /** Step B3b: the piece's family is good against the target's type (a bow against a swift foe): its aim is raised by
@@ -45,12 +46,13 @@ export function remixHits(actor: Character, target: EnemyInstance): number {
 }
 
 /** The Fight's roll; `through`: the target is spectral and the strike was not enchanted, so only a share landed. */
-export function resolveRemixAttack(actor: Character, target: EnemyInstance, rng: () => number): PhysicalResult & { through: boolean } {
+export function resolveRemixAttack(actor: Character, target: EnemyInstance, rng: () => number, mods?: StrikeMods): PhysicalResult & { through: boolean } {
   const strong = strongAgainst(strikeTraits(actor), target);
   const weapon = actor.getEquipped('weapon');
-  const armour = (target.data.armour ?? 0) + (target.buffs.get('defense') ?? 0);
+  // abilities step A4: Break's stacks take a share of the copy's own armour; Shout adds to the aim
+  const armour = (target.data.armour ?? 0) * (mods?.armour ?? 1) + (target.buffs.get('defense') ?? 0);
   const rolled = remixPhysical(
-    { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent: partyHitPercent(actor) + (strong ? STRONG_HIT : 0) + typeAim(actor, target),
+    { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent: partyHitPercent(actor) + (strong ? STRONG_HIT : 0) + typeAim(actor, target) + (mods?.hit ?? 0),
       hits: remixHits(actor, target), crit: partyCrit(actor), blind: actor.statusTracker.has('blind') },
     { evade: enemyEvade(target), armour: armourMet(armour, weapon?.piercePct, weaponPierce(weapon)), helpless: target.status.isHelpless(),
       blind: target.status.has('blind') },
@@ -76,17 +78,17 @@ const scaled = (damage: number, factor: number): number => (factor === 1 ? damag
  * A hero's Fight on an enemy: the classic lines and events, the Remix damage, the weapon's traits. `factor`: the rows'
  * (step B4). Returns whether the strike landed as a key strike (the caller staggers the target).
  */
-export function executeRemixAttack(deps: PhysicalHitDeps, actorId: string, targetId: string, factor = 1, pierce?: number): boolean {
+export function executeRemixAttack(deps: PhysicalHitDeps, actorId: string, targetId: string, factor = 1, pierce?: number, mods?: StrikeMods): boolean {
   const actor = deps.partyMember(actorId);
   const target = deps.enemies.find((e) => e.id === targetId);
   if (!actor || !target || actor.currentHp <= 0 || target.currentHp <= 0) return false;
-  const rolled = resolveRemixAttack(actor, target, deps.rng);
+  const rolled = resolveRemixAttack(actor, target, deps.rng, mods);
   if (!rolled.hit) {
     deps.missed();
     deps.say(`${actor.name} missed!`);
     return false;
   }
-  const result = { ...rolled, damage: scaled(rolled.damage, factor) };
+  const result = { ...rolled, damage: scaled(rolled.damage, factor * (mods?.damage ?? 1)) };
   setEnemyHp(target, Math.max(0, target.currentHp - result.damage));
   deps.say(attackLine(actor.name, target.displayName, result));
   deps.damage({ targetId, damage: result.damage, isHeal: false, isCrit: result.critical });

@@ -16,7 +16,8 @@ import { classesOf, classicGear, lineOf, remixClasses, remixPotions } from './re
 import { remixHealOf } from '../../battle/remix/remixFight.js';
 import type { Character } from '../../entities/Character.js';
 import { withFamily } from './remixFamilies.js';
-import type { AtbRules, EnemyAtb, GameMode, RemixAccess, RemixBonus, RemixDrops, RemixEnemyFile, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
+import { validateAbilities } from './remixAbilities.js';
+import type { AtbRules, EnemyAtb, GameMode, RemixAbility, RemixAccess, RemixBonus, RemixDrops, RemixEnemyFile, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
 
 export { classesOf };
 
@@ -32,6 +33,8 @@ export interface RemixFiles {
   /** The ATB battle's files (docs/REMIX_ATB_CORE_PLAN.md): without them a Remix battle runs on the classic machine. */
   enemies?: RemixEnemyFile;
   atb?: AtbRules;
+  /** abilities.yaml (absent or malformed: logged, no class has an ability). */
+  abilities?: unknown;
 }
 
 const words = (id: string): string => id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
@@ -87,6 +90,17 @@ export function remixItem(rec: Record<string, unknown>, access: RemixAccess, uni
   return ruled.description ? ruled : { ...ruled, description: describe(ruled) };
 }
 
+/** The ability records, or none (logged) when the file is absent or bad: the battle runs without abilities. */
+function installAbilities(raw: unknown): RemixAbility[] {
+  if (raw === undefined) return [];
+  try {
+    return validateAbilities(raw);
+  } catch (err) {
+    console.error('Remix world: abilities.yaml is malformed; no class has an ability', err);
+    return [];
+  }
+}
+
 export class RemixWorld {
   private static items = new Map<string, ItemData>();
   private static access: RemixAccess | null = null;
@@ -119,6 +133,8 @@ export class RemixWorld {
     this.dropTable = files.drops;
     this.enemyFile = files.enemies ?? null;
     this.atbRules = files.atb ?? null;
+    const battle = files.access.rules?.battle;
+    if (battle) battle.abilities = installAbilities(files.abilities);
     this.ready = true;
   }
 
@@ -130,7 +146,11 @@ export class RemixWorld {
         assets.loadYaml<RemixDrops>(`${DIR}/drops.yaml`), assets.loadYaml<RemixEnemyFile>(`${DIR}/enemies.yaml`),
         assets.loadYaml<AtbRules>(`${DIR}/atb.yaml`),
       ]);
-      this.install({ items, access, shops, treasure, drops, enemies, atb });
+      const abilities = await assets.loadYaml<unknown>(`${DIR}/abilities.yaml`).catch((err: unknown) => {
+        console.error('Remix world: abilities.yaml failed to load; no class has an ability', err);
+        return undefined;
+      });
+      this.install({ items, access, shops, treasure, drops, enemies, atb, abilities });
     } catch (err) {
       this.ready = false;
       console.error('Remix world: the overlay files failed to load; Remix mode is not available', err);

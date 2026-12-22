@@ -12,6 +12,7 @@ import type { Character } from '../../src/entities/Character.js';
 import { Inventory } from '../../src/entities/Inventory.js';
 import { RemixWorld } from '../../src/data/remix/RemixWorld.js';
 import type { EnemyData, SpellData } from '../../src/types/index.js';
+import { swing } from './remixKits.js';
 import { chooseSkilled } from './remixSkilled.js';
 import type { AtbRules } from '../../src/types/remix.js';
 
@@ -25,10 +26,31 @@ const knows = (c: Character, id: string): boolean => c.getLearnedSpells().some((
 export function atbRules(): AtbRules { return readAtbRules(RemixWorld.atb); }
 
 /** One hero's command now: the classic `sensible` policy, decided for this hero alone from the field as it stands. */
-export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPolicy, rng: () => number): BattleCommand {
+/** Abilities step A4 (plan 6.5): Break on the largest foe while it has armour 20 or more, room for a stack and three of
+ *  the hero's swings of life left; Shout when two or more enemies live with more than ten of the
+ *  hero's swings of life between them and the party's aim is not raised. */
+export function chooseAbility(m: RemixBattleMachine, id: string): BattleCommand | null {
+  const actor = m.allParty[Number(id.split('_')[1])];
+  for (const a of m.abilities.of(actor.classData.id)) {
+    if (m.abilities.turnsLeft(id, a.id) > 0) continue;
+    const big = [...m.livingEnemies].sort((x, y) => y.currentHp - x.currentHp)[0];
+    if (a.effect === 'break' && big && (big.data.armour ?? 0) >= 20 && m.abilities.breakStacks(big.id) < (a.stacks ?? 1) && big.currentHp > 3 * swing(actor, big.data.armour)) {
+      return { type: 'ability', actorId: id, abilityId: a.id, targetId: big.id };
+    }
+    const life = m.livingEnemies.reduce((sum, e) => sum + e.currentHp, 0);
+    if (a.effect === 'shout' && m.livingEnemies.length >= 2 && m.abilities.aimOf(id) === 0 && life > 10 * swing(actor)) return { type: 'ability', actorId: id, abilityId: a.id };
+  }
+  return null;
+}
+
+export function chooseCommand(m: RemixBattleMachine, id: string, policy: AtbPolicy, rng: () => number, abilities = true): BattleCommand {
   const party = m.allParty, living = m.livingEnemies;
   const actor = party[Number(id.split('_')[1])];
   const waiting = m.waitingActions.map((q) => q.command);
+  if (policy !== 'careless' && abilities) {
+    const use = chooseAbility(m, id);
+    if (use) return use;
+  }
   if (policy === 'skilled' || policy === 'guarded') {
     const c = chooseSkilled(m, id), me = m.allParty[Number(id.split('_')[1])];
     const healer = m.allParty.some((x) => x !== me && x.currentHp > 0 && !!x.classData.mp && x.getLearnedSpells().some((l) => l.spellId.startsWith('cur')) && x.hasCharges(1));
@@ -78,6 +100,8 @@ export interface AtbOptions {
   /** Step B6: the form records the battle can reach; a policy of the caller's; each action as it takes the stage. */
   forms?: EnemyData[];
   choose?: (m: RemixBattleMachine, id: string) => BattleCommand;
+  /** Abilities step A4: false turns the policy's abilities off (the bands compare the two). Default on. */
+  abilities?: boolean;
   onAction?: (a: StagedAction, m: RemixBattleMachine) => void;
 }
 
@@ -94,7 +118,7 @@ export function runAtbBattle(party: Character[], enemies: EnemyData[], spells: S
   let staged = 0, waited = 0, started = 0;
   const max = opts.maxSeconds ?? 900;
   while (!m.isOver && m.clock.time < max) {
-    if (m.livingEnemies.length > 0) for (const id of [...m.ready]) m.submit(opts.choose ? opts.choose(m, id) : chooseCommand(m, id, policy, rng));
+    if (m.livingEnemies.length > 0) for (const id of [...m.ready]) m.submit(opts.choose ? opts.choose(m, id) : chooseCommand(m, id, policy, rng, opts.abilities ?? true));
     for (const id of ids) if (m.clock.isFull(id) && !fullAt.has(id) && m.stage?.action.actorId !== id) fullAt.set(id, m.clock.time);
     const dt = m.untilNext();
     if (!Number.isFinite(dt)) break;

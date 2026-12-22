@@ -6,19 +6,22 @@
 import type { Character } from '../../entities/Character.js';
 import type { Inventory } from '../../entities/Inventory.js';
 import type { SpellData } from '../../types/index.js';
-import type { StageKind } from '../../types/remix.js';
 import { ItemEffects } from '../../systems/ItemEffects.js';
 import { calculateRunChance, type BattleCommand } from '../BattleCommands.js';
 import { enemyHits, partyHits, partyMagicDefense } from '../CombatStats.js';
 import { castConfusedFire } from '../confusion.js';
 import { DEFAULT_SPELL_ACCURACY, statusHits } from '../DamageFormula.js';
 import { castLine, chargeStops, silenceStops } from '../itemCast.js';
+import { resolveAbility } from './remixAbilities.js';
+import { one, type Played } from './remixPlayed.js';
+export type { Played } from './remixPlayed.js';
+import type { AbilityState } from './remixAbilityState.js';
 import { NOT_READY, type ItemCooldowns } from './remixCooldowns.js';
 import { executeFight, type PhysicalHitDeps } from '../physicalHit.js';
 import type { SpellExecutor } from '../SpellExecutor.js';
 import { isProtected } from '../SpellStatus.js';
 import type { DamageEvent, EnemyInstance } from '../types.js';
-import type { AtbClock, NextFill, Speed } from './AtbClock.js';
+import type { AtbClock, Speed } from './AtbClock.js';
 import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
 import { STAGGERED, WEAK, executeRemixAttack, executeRemixEnemyAttack, fillAfterFight, remixHits, resolveRemixEnemyAttack } from './remixFight.js';
 import { executeSlam } from '../slamAttack.js';
@@ -42,6 +45,8 @@ export interface ActionDeps {
   marks: BattleMarks;
   /** Abilities step A3: the items' cooldowns. */
   cooldowns: ItemCooldowns;
+  /** Abilities step A4: cooldowns, Break's stacks, Shout's aim. */
+  abilities: AbilityState;
   stagger: (enemyId: string) => boolean;
   hit: PhysicalHitDeps;
   executor: SpellExecutor;
@@ -58,13 +63,12 @@ export interface ActionDeps {
 }
 
 /** What the stage plays for an action, and its hits (the stage's time grows with them). */
-export interface Played { kind: StageKind; hits: number; next?: NextFill }
-const one = (kind: StageKind): Played => ({ kind, hits: 1 });
 
 export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boolean): Played {
   if (cmd.type === 'run') return run(d, cmd);
   if (cmd.type === 'row') return row(d, cmd);
   if (cmd.type === 'defend') return defend(d, cmd);
+  if (cmd.type === 'ability') return resolveAbility(d, cmd);
   if (cmd.confused) {
     castConfusedFire({ enemies: d.enemies, spell: d.spells.find((s) => s.id === 'fire'), rng: d.rng, say: d.say, damage: d.damage }, cmd);
     return one('single');
@@ -79,7 +83,8 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
   const hits = enemy ? enemyHits(enemy) : hero ? (remix && target ? remixHits(hero, target) : partyHits(hero)) : 1;
   if (remix && target && hero) {
     const ranged = hero.getEquipped('weapon')?.reach === 'ranged';
-    const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged), d.battle?.stagger?.pierce);
+    const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged), d.battle?.stagger?.pierce,
+      d.abilities.strike(cmd.actorId, target.id));
     if (key && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
   } else if (enemy && cmd.type === 'fight' && cmd.targetId && (d.rows.on || d.battle?.heroes)) {
     executeRemixEnemyAttack(d.hit, enemy.id, cmd.targetId, d.rows.enemyStrike(enemy, cmd.targetId) * d.marks.taken(cmd.targetId), d.battle?.heroes);
