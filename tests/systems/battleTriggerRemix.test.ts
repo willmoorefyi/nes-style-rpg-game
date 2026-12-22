@@ -11,30 +11,40 @@ import { createMockGame, testEnemy } from '../helpers/testUtils.js';
 import { installRemix } from '../helpers/remixKits.js';
 
 const made = vi.hoisted(() => [] as string[]);
+const configs = vi.hoisted(() => [] as { opening?: string; formation?: string }[]);
 vi.mock('../../src/scenes/BattleScene.js', () => ({ BattleScene: class { constructor() { made.push('classic'); } } }));
-vi.mock('../../src/scenes/battle/remix/RemixBattleScene.js', () => ({ RemixBattleScene: class { constructor() { made.push('remix'); } } }));
+vi.mock('../../src/scenes/battle/remix/RemixBattleScene.js', () => ({ RemixBattleScene: class { constructor(_deps: unknown, config: { opening?: string; formation?: string }) { made.push('remix'); configs.push(config); } } }));
 
 const ROOT = testEnemy({ id: 'chaos', bossPhases: [{ hpThreshold: 0.7, patternId: 'p', form: 'chaos_orrery' }] });
 const F2 = testEnemy({ id: 'chaos_orrery', formOf: 'chaos' });
 
-function setup() {
+function setup(openingRng?: () => number) {
   const base = createMockGame();
   const game = { ...base, currentMapId: 'overworld', events: new EventBus(),
-    party: { ...base.party, all: [{ name: 'Hero', currentHp: 100, maxHp: 100 }], toJSON: () => [] } };
+    party: { ...base.party, all: [{ name: 'Hero', currentHp: 100, maxHp: 100, stats: { agility: 5, luck: 5 } }], toJSON: () => [] } };
   game.data.loadEnemies.mockResolvedValue([ROOT, F2, testEnemy()]);
-  return new BattleTrigger(game as unknown as Game, { ensure: async () => {} });
+  return new BattleTrigger(game as unknown as Game, { ensure: async () => {} }, Math.random, openingRng);
 }
 
 describe('BattleTrigger and the Remix ATB scene', () => {
   beforeAll(installRemix);
   afterAll(() => { RemixWorld.apply('classic'); });
-  beforeEach(() => { made.length = 0; });
+  beforeEach(() => { made.length = 0; configs.length = 0; });
 
   it('Remix: a plain battle opens the ATB scene; a form chain opens the classic scene', async () => {
     const trigger = setup();
     await trigger.triggerBattle(['goblin']);
     await trigger.triggerBattle(['chaos']);
     expect(made).toEqual(['remix', 'classic']);
+  });
+
+  it('step B4: a random battle\'s ambush is a Back Attack or Surrounded, drawn after the opening; a set battle has no formation', async () => {
+    const draws = (...values: number[]) => () => values.shift() ?? 0.5;
+    await setup(draws(0, 0.9)).triggerBattle(['goblin'], undefined, undefined, undefined, undefined, { random: true });
+    await setup(draws(0, 0.1)).triggerBattle(['goblin'], undefined, undefined, undefined, undefined, { random: true });
+    await setup(draws(0.5)).triggerBattle(['goblin'], undefined, undefined, undefined, undefined, { random: true });
+    await setup(draws(0, 0)).triggerBattle(['goblin']);
+    expect(configs.map((c) => [c.opening, c.formation])).toEqual([['surprised', 'back'], ['surprised', 'surrounded'], ['normal', undefined], ['normal', undefined]]);
   });
 
   it('Classic: every battle opens the classic scene', async () => {

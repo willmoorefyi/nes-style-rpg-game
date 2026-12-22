@@ -24,6 +24,7 @@ function withRule(item: ItemData, rule: RemixFamilyRule, battle: RemixBattleRule
   const pierce = item.piercePct ?? rule.pierce;
   const recovery = item.recovery ?? rule.recovery;
   const reload = item.reload ?? rule.reload;
+  const reach = item.reach ?? rule.reach;
   return {
     ...item,
     ...(stat ? { attackStat: stat } : {}),
@@ -32,5 +33,6 @@ function withRule(item: ItemData, rule: RemixFamilyRule, battle: RemixBattleRule
     ...(pierce ? { piercePct: pierce } : {}),
     ...(recovery ? { recovery } : {}),
     ...(reload ? { reload } : {}),
+    ...(reach ? { reach } : {}),
   };
 }

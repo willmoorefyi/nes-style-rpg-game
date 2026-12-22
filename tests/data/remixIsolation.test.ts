@@ -20,6 +20,7 @@ const ALLOWED: Record<string, string> = {
   'src/types/quest.ts': 'routes the Remix field types to the shared records (types/index.ts is at its ceiling)',
   'src/rendering/WeaponArt.ts': 'pass RG: a Remix weapon\'s battle shape reads the draft records (RemixGear)',
   'src/scenes/bestiary/BestiaryScene.ts': 'step B3b: in Remix the bestiary shows the Remix copies (HP, armour, ward, type)',
+  'src/scenes/FieldOrderScene.ts': 'step B4: in Remix the Order screen shows and changes each hero\'s battle row',
   'src/scenes/battle/partySpriteView.ts': 'pass RG: the preview loader shows a Remix weapon in battle (RemixGear)',
 };
 

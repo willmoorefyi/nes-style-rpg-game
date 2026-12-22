@@ -11,12 +11,11 @@ import { scaleReward } from '../../core/Boosts.js';
 import type { AIBehavior } from '../AIBehavior.js';
 import type { BattleMessage } from '../ActionResolution.js';
 import type { BattleCommand } from '../BattleCommands.js';
-import type { BattleConfig, BattleOutcome, BattleResult } from '../BattleStateMachine.js';
+import type { BattleOutcome, BattleResult } from '../BattleStateMachine.js';
 import { partyId } from '../battleIds.js';
 import { dataDrivenAI } from '../enemyAiPattern.js';
 import { applyStartHp, setEnemyHp } from '../enemyHp.js';
 import { makeEnemyInstances } from '../enemyInstances.js';
-import { openingLine } from '../openingRound.js';
 import { xpShare } from '../Rewards.js';
 import { SpellExecutor } from '../SpellExecutor.js';
 import { losesTurn, type TickSubject } from '../StatusTick.js';
@@ -25,6 +24,7 @@ import { AtbClock } from './AtbClock.js';
 import { enemyPace, heroPace } from './atbRules.js';
 import { remixSpellOn } from './remixFight.js';
 import { applyOpening, endFirstStrike } from './remixOpening.js';
+import { BattleRows, formationOpening, type RemixBattleConfig } from './remixRows.js';
 import { playTurn, type QueueEntry, type StagedAction, type TurnHost, type TurnLog } from './remixTurn.js';
 
 export type RemixState = 'intro' | 'running' | BattleOutcome;
@@ -47,14 +47,19 @@ export class RemixBattleMachine implements BattleView {
   private result: BattleResult | null = null; private messages: BattleMessage[] = [];
   private readonly log: TurnLog = { messages: [], damageEvents: [], missed: false };
   private readonly host: TurnHost;
+  /** Step B4: where everybody stands. */
+  readonly rows: BattleRows;
+  /** Enemies staggered since their own last turn (at most once between two of them). */
+  private readonly staggered = new Set<string>();
 
-  constructor(private readonly config: BattleConfig, readonly rules: AtbRules, private readonly rng: () => number = Math.random,
+  constructor(private readonly config: RemixBattleConfig, readonly rules: AtbRules, private readonly rng: () => number = Math.random,
     battle: RemixBattleRules | undefined = RemixWorld.rules?.battle) {
     const spells = config.spells ?? [];
     this.party = config.party;
     this.partyById = new Map(config.party.map((c, i) => [partyId(i), c]));
     this.enemies = makeEnemyInstances(config.enemies);
     applyStartHp(this.enemies, config.enemyHp);
+    this.rows = new BattleRows(battle?.rows, this.partyById, this.enemies, config.formation);
     for (const e of this.enemies) if (e.data.ai) e.aiBehavior = dataDrivenAI(e.data.ai, spells) ?? undefined;
     this.clock = new AtbClock(rules, [
       ...config.party.map((c, i) => ({ id: partyId(i), pace: heroPace(c.stats.agility, rules), active: () => c.currentHp > 0 && !c.statusTracker.has('stone') })),
@@ -71,9 +76,10 @@ export class RemixBattleMachine implements BattleView {
       rules, rng, party: this.party, enemies: this.enemies, bossPatterns: config.bossPatterns ?? new Map(), log: this.log, turns: new Map(),
       targets: { partyIds, livingEnemyIds: () => this.livingEnemies.map((e) => e.id), isAlive, spells, rng },
       actions: {
-        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, rules, battle, executor,
+        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, rules, battle, executor, rows: this.rows,
+        stagger: (id) => this.stagger(id, battle),
         hit: { rng, enemies: this.enemies, partyMember: (id) => this.partyById.get(id), partyIds, say, damage, missed: () => { this.log.missed = true; } },
-        canRun: config.canRun ?? true, runCertain: () => !!config.boosts?.alwaysEscape || this.firstStrike.size > 0,
+        canRun: config.canRun ?? true, runCertain: () => !!config.boosts?.alwaysEscape || this.firstStrike.size > 0 || config.formation === 'flank',
         escape: () => { this.pending = 'escaped'; }, say, damage, missed: () => this.log.missed, lines: () => this.log.messages.map((m) => m.text),
       },
       subject: (id, isEnemy) => this.subject(id, isEnemy),
@@ -104,7 +110,7 @@ export class RemixBattleMachine implements BattleView {
   setEnemyAI(index: number, ai: AIBehavior): void { if (this.enemies[index]) this.enemies[index].aiBehavior = ai; }
 
   startBattle(): void {
-    const line = openingLine(this.config.opening ?? 'normal');
+    const { line } = formationOpening(this.config);
     this.messages = [{ text: `${this.enemies.map((e) => e.displayName).join(', ')} appeared!${line ? ` ${line}` : ''}` }];
   }
 
@@ -113,7 +119,7 @@ export class RemixBattleMachine implements BattleView {
     if (this._state !== 'intro') return;
     this._state = 'running';
     this.messages = [];
-    this.firstStrike = applyOpening(this.clock, this.config.opening ?? 'normal', [...this.partyById.keys()], this.enemies.map((e) => e.id),
+    this.firstStrike = applyOpening(this.clock, formationOpening(this.config).opening, [...this.partyById.keys()], this.enemies.map((e) => e.id),
       this.rules.openingMax, this.rng);
     this.settle();
   }
@@ -201,6 +207,7 @@ export class RemixBattleMachine implements BattleView {
       if (!entry.isEnemy && !entry.command && !losesTurn(this.subject(entry.id, false)!)) { this.readyList.push(entry.id); continue; }
       this.release(entry);
       const action = playTurn(this.host, entry);
+      this.staggered.delete(entry.id);
       this.firstStrike.delete(entry.id);
       this.onStage = { action, left: action.seconds };
       if (!this.pending && this.livingEnemies.length === 0) this.pending = 'victory';
@@ -217,6 +224,21 @@ export class RemixBattleMachine implements BattleView {
     this.onStage = null;
     if (action) { this.clock.reset(action.actorId, action.nextFill); this.waiting.delete(action.actorId); }
     if (this.pending) this.finish(this.pending);
+  }
+
+  /**
+   * Step B4 (system plan 5): a key strike takes points off the enemy's gauge, once between two of its own turns and
+   * never during a first strike's freeze. An enemy that was waiting for the stage loses its place. Returns whether it did.
+   */
+  private stagger(id: string, battle: RemixBattleRules | undefined): boolean {
+    const enemy = this.enemies.find((e) => e.id === id);
+    const s = battle?.stagger;
+    if (!s || !enemy || enemy.currentHp <= 0 || this.staggered.has(id) || this.clock.isHeld(id) || this.onStage?.action.actorId === id) return false;
+    const at = this.queue.findIndex((q) => q.id === id);
+    if (at >= 0) { this.queue.splice(at, 1); this.waiting.delete(id); }
+    this.clock.take(id, enemy.data.atb?.boss ? s.boss : s.points);
+    this.staggered.add(id);
+    return true;
   }
 
   private subject(id: string, isEnemy: boolean): TickSubject | null {

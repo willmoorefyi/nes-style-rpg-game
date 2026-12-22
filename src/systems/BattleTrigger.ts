@@ -15,6 +15,7 @@ import { formChain } from '../battle/bossForms.js';
 import type { BattleConfig } from '../battle/BattleStateMachine.js';
 import { battleBoosts } from '../core/Boosts.js';
 import { openingFor } from '../battle/openingRound.js';
+import { formationFor } from '../battle/remix/remixRows.js';
 
 /** Loads the monster atlas pages a formation needs (BattleArt; tests inject their own). Never rejects. */
 export interface MonsterArtPreload {
@@ -142,7 +143,8 @@ export class BattleTrigger {
     };
     // Remix: the ATB battle (docs/REMIX_ATB_CORE_PLAN.md 3); a fight with a form chain keeps the classic scene until B6
     const atb = forms.length === 0 ? RemixWorld.atb : null;
-    const remix = atb ? openRemixScene(deps, { ...sceneConfig, atb }) : null;
+    const formation = atb ? formationFor(sceneConfig.opening ?? 'normal', this.openingRng) : undefined;   // step B4
+    const remix = atb ? openRemixScene(deps, { ...sceneConfig, atb, formation }) : null;
     const counting = !remix && onEnd ? new RoundCountingBattleScene(deps, sceneConfig) : null;
     const battleScene = remix ?? counting ?? new BattleScene(deps, sceneConfig);
     // Drop old scene references before creating new ones to prevent leaks

@@ -9,7 +9,8 @@ import type { BattleCommand } from '../BattleCommands.js';
 import { enemyEvade, HIT_MULT, hitsUnder, partyAttack, partyCrit, partyHitPercent, partyHits, strikeTraits } from '../CombatStats.js';
 import type { PhysicalResult } from '../DamageFormula.js';
 import { setEnemyHp } from '../enemyHp.js';
-import { attackLine, STRONG_ATTACK, STRONG_HIT, strongAgainst } from '../PhysicalAttack.js';
+import { applyAttackStatus } from '../attackStatus.js';
+import { attackLine, resolveEnemyAttack, STRONG_ATTACK, STRONG_HIT, strongAgainst } from '../PhysicalAttack.js';
 import type { PhysicalHitDeps } from '../physicalHit.js';
 import type { EnemyInstance } from '../types.js';
 import { applyWeaponTraits, weaponPierce } from '../weaponTraits.js';
@@ -59,17 +60,33 @@ export function resolveRemixAttack(actor: Character, target: EnemyInstance, rng:
   return { ...rolled, through, damage: through ? Math.max(1, Math.floor(rolled.damage * (target.data.physical ?? 1))) : rolled.damage };
 }
 
-/** A hero's Fight on an enemy: the classic lines and events, the Remix damage, the weapon's traits. */
-export function executeRemixAttack(deps: PhysicalHitDeps, actorId: string, targetId: string): void {
+/** Step B4 (system plan 5): the strike is the key of the target's type, or met its elemental weakness. */
+export function keyStrike(actor: Character, target: EnemyInstance, pierce = 0.6): boolean {
+  const traits = strikeTraits(actor), type = target.data.remixType;
+  if (traits?.element && strongAgainst({ element: traits.element }, target)) return true;
+  if (type === 'armoured') return (actor.getEquipped('weapon')?.piercePct ?? 0) >= pierce;
+  if (type === 'spectral') return enchantedStrike(actor, target);
+  return type === 'swift' && typeAim(actor, target) > 0;
+}
+
+/** A row's or a formation's factor on a landed strike (a landed hit never falls under 1). */
+const scaled = (damage: number, factor: number): number => (factor === 1 ? damage : Math.max(1, Math.floor(damage * factor)));
+
+/**
+ * A hero's Fight on an enemy: the classic lines and events, the Remix damage, the weapon's traits. `factor`: the rows'
+ * (step B4). Returns whether the strike landed as a key strike (the caller staggers the target).
+ */
+export function executeRemixAttack(deps: PhysicalHitDeps, actorId: string, targetId: string, factor = 1, pierce?: number): boolean {
   const actor = deps.partyMember(actorId);
   const target = deps.enemies.find((e) => e.id === targetId);
-  if (!actor || !target || actor.currentHp <= 0 || target.currentHp <= 0) return;
-  const result = resolveRemixAttack(actor, target, deps.rng);
-  if (!result.hit) {
+  if (!actor || !target || actor.currentHp <= 0 || target.currentHp <= 0) return false;
+  const rolled = resolveRemixAttack(actor, target, deps.rng);
+  if (!rolled.hit) {
     deps.missed();
     deps.say(`${actor.name} missed!`);
-    return;
+    return false;
   }
+  const result = { ...rolled, damage: scaled(rolled.damage, factor) };
   setEnemyHp(target, Math.max(0, target.currentHp - result.damage));
   deps.say(attackLine(actor.name, target.displayName, result));
   deps.damage({ targetId, damage: result.damage, isHeal: false, isCrit: result.critical });
@@ -77,11 +94,32 @@ export function executeRemixAttack(deps: PhysicalHitDeps, actorId: string, targe
   else if (strongAgainst(strikeTraits(actor), target) && strikeTraits(actor)?.element) deps.say(WEAK);
   applyWeaponTraits(deps, actor, actorId, target, result);
   if (target.currentHp <= 0) deps.say(`${target.displayName} defeated!`);
+  return keyStrike(actor, target, pierce);
+}
+
+/** An enemy's Fight on a hero with the rows' factor (step B4); otherwise the classic attack, line for line. */
+export function executeRemixEnemyAttack(deps: PhysicalHitDeps, enemyId: string, targetId: string, factor: number): void {
+  const enemy = deps.enemies.find((e) => e.id === enemyId);
+  const hero = deps.partyMember(targetId);
+  if (!enemy || !hero || enemy.currentHp <= 0 || hero.currentHp <= 0) return;
+  const rolled = resolveEnemyAttack(enemy, hero, deps.rng);
+  if (!rolled.hit) {
+    deps.missed();
+    deps.say(`${enemy.displayName} missed!`);
+    return;
+  }
+  const result = { ...rolled, damage: scaled(rolled.damage, factor) };
+  hero.currentHp = hero.currentHp - result.damage;
+  deps.say(attackLine(enemy.displayName, hero.name, result));
+  deps.damage({ targetId, damage: result.damage, isHeal: false, isCrit: result.critical });
+  if (hero.currentHp <= 0) return deps.say(`${hero.name} fell!`);
+  applyAttackStatus(enemy, hero, result.hitsLanded, deps.rng, deps.say);
 }
 
 export const PASSES_THROUGH = 'It passes through!';
 export const WEAK = 'Weak!';
 export const RESISTED = 'Resisted.';
+export const STAGGERED = 'Staggered!';
 
 /** A hero's damage spell on an enemy; a cast from a worn item uses the rules' `itemInt`. `say` gets "Weak!" or
  *  "Resisted." when the spell's element met the target's profile (before the damage line). */

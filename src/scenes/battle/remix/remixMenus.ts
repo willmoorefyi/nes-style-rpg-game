@@ -55,6 +55,7 @@ export class RemixMenus {
     this.title.position.set(w.contentX, w.contentY);
     this.menu = new Menu({
       items: [{ label: 'Fight', value: 'fight' }, { label: 'Magic', value: 'magic' }, { label: 'Item', value: 'item' },
+        { label: 'Row', value: 'row', enabled: machine.rows.on && machine.rows.formation !== 'surrounded' },
         { label: 'Run', value: 'run', enabled: config.canRun ?? true }],
       x: w.contentX, y: w.contentY + TITLE_PITCH, eventBus: host.events,
       onSelect: (item) => this.choose(item.value), onCancel: () => this.defer(),
@@ -148,6 +149,7 @@ export class RemixMenus {
       this.aim(false, false, (targetId) => this.submit({ type: 'fight', actorId: id, targetId }), () => { this.menu.visible = true; this.phase = 'command'; });
     } else if (value === 'magic') this.lists.showSpells(actor);
     else if (value === 'item') this.lists.showItems(actor);
+    else if (value === 'row') this.submit({ type: 'row', actorId: id });   // step B4: the hero changes rows; it costs the turn
     else if (value === 'run') this.submit({ type: 'run', actorId: id });
   }
 

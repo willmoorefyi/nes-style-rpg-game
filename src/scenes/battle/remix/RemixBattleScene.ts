@@ -6,7 +6,6 @@
  */
 import { Container, type BitmapText } from 'pixi.js';
 import type { Scene, SpellData } from '../../../types/index.js';
-import type { BattleConfig } from '../../../battle/BattleStateMachine.js';
 import { BossAI } from '../../../battle/BossAI.js';
 import { readAtbRules } from '../../../battle/remix/atbRules.js';
 import { RemixBattleMachine } from '../../../battle/remix/RemixBattleMachine.js';
@@ -33,11 +32,13 @@ import { getSettings } from '../../../core/Settings.js';
 import { HINT_FRAMES, RemixLog, logLine } from './remixLog.js';
 import { RemixMenus } from './remixMenus.js';
 import { RemixStage } from './remixStage.js';
+import { RemixRowView } from './remixRowView.js';
+import type { RemixBattleConfig } from '../../../battle/remix/remixRows.js';
 
 export type RemixPhase = 'intro' | 'battle' | 'escaping' | 'end';
 /** Frames battle time stops for when a hero falls. */
 export const KO_HOLD_FRAMES = 30;
-type Config = BattleSceneConfig & Pick<BattleConfig, 'enemyHp'> & { atb: AtbRules };
+type Config = BattleSceneConfig & Pick<RemixBattleConfig, 'enemyHp' | 'formation'> & { atb: AtbRules };
 
 export class RemixBattleScene implements Scene {
   readonly container = new Container();
@@ -93,10 +94,12 @@ export class RemixBattleScene implements Scene {
 
     this.display = new BattleDisplayManager(this.container, battle, config, enemyWindow);
     this.activeHero = new ActiveHeroMarker(this.layers.hud);
-    this.display.onSpriteSwap = (old, next) => this.activeHero.replace(old, next);
+    const rowView = new RemixRowView(battle.rows, () => this.display.partySprites);
+    this.display.onSpriteSwap = (old, next) => { rowView.swapped(next); this.activeHero.replace(old, next); };
     this.display.createEnemySprites();
     this.display.createPartySprites();
     this.display.updatePartyDisplay();
+    rowView.sync();
     this.runAway = new RunAwayView(this.display, battle, this.layers.fx.spell);
     const emit = (event: 'cursorMove' | 'cursorSelect' | 'cursorCancel' | 'battleHit' | 'battleMiss' | 'spellCast'): void => { deps.events.emit(event, {}); };
     const targeting = new BattleFieldTargeting(this.layers.hud, battle, this.display, deps.input, emit);
@@ -107,6 +110,7 @@ export class RemixBattleScene implements Scene {
       battle, display: this.display, effects: this.effects, numbers: new ActionNumbers(battle, this.display, this.effects), fx,
       statusFx: createStatusFx(this.layers, this.display, battle), spells: this.spells, emit,
       onPresent: (info, result) => {
+        rowView.sync();
         this.log.add(logLine(info, result.messages, this.log.widthPx));
         if (result.messages.some((m) => battle.allParty.some((c) => m.text === `${c.name} fell!`))) this.hold = Math.max(this.hold, KO_HOLD_FRAMES);
       },
@@ -226,7 +230,7 @@ export class RemixBattleScene implements Scene {
       const id = battle.getPartyId(i);
       const out = c.currentHp <= 0 || c.statusTracker.has('stone');
       const queued = id === acting || battle.waitingActions.some((q) => q.id === id);
-      return { share: battle.clock.gauge(id) / 100, speed: battle.clock.speedOf(id),
+      return { share: Math.max(0, battle.clock.gauge(id)) / 100, speed: battle.clock.speedOf(id),
         state: out ? 'out' : battle.ready.includes(id) ? 'ready' : queued ? 'queued' : 'filling' };
     });
   }

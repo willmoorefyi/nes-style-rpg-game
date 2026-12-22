@@ -100,7 +100,16 @@ function enemyCommand(h: TurnHost, id: string, say: (text: string) => void): Bat
   if (!enemy) return null;
   const living = h.enemies.filter((e) => e.currentHp > 0);
   if (enemy.status.has('confuse')) return confusedCommand(enemy, living, h.rng, say);
-  if (enemy.aiBehavior) return enemy.aiBehavior.selectAction(enemy, [...h.party], living, h.turns.get(id) ?? 1, h.rng);
-  const target = selectTarget(h.party.map((c, i) => ({ id: partyId(i), isAlive: c.currentHp > 0 })), h.rng);
-  return target ? { type: 'fight', actorId: id, targetId: target.id } : null;
+  // step B4: a hero is picked by its row's weight (front 2, rear 1), not by its slot
+  const rows = h.actions.rows;
+  const ids = h.party.map((_, i) => partyId(i));
+  const pick = (): string | undefined => selectTarget(h.party.map((c, i) => ({ id: ids[i], isAlive: c.currentHp > 0 })), h.rng,
+    rows.on ? rows.weights(ids) : undefined)?.id;
+  if (enemy.aiBehavior) {
+    const cmd = enemy.aiBehavior.selectAction(enemy, [...h.party], living, h.turns.get(id) ?? 1, h.rng);
+    // the AI picked by slot: its single hero target is drawn again by the rows
+    return cmd && rows.on && cmd.targetId && ids.includes(cmd.targetId) ? { ...cmd, targetId: pick() ?? cmd.targetId } : cmd;
+  }
+  const target = pick();
+  return target ? { type: 'fight', actorId: id, targetId: target } : null;
 }

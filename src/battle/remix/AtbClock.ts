@@ -72,6 +72,9 @@ export class AtbClock {
     this.gauges.set(id, 0);
     if (next) this.nexts.set(id, next); else this.nexts.delete(id);
   }
+  /** Take `points` (of 100) off the gauge (a stagger). The gauge may go under empty: the points are owed, so a stagger
+   *  costs the same whenever it lands (floored at empty, one that landed just after the target's turn cost nothing). */
+  take(id: string, points: number): void { this.gauges.set(id, this.gauge(id) - points); }
   /** Set the gauge to a share of a fill, 0 to 1 (the opening). */
   set(id: string, share: number): void { this.gauges.set(id, FULL * Math.min(1, Math.max(0, share))); }
   /** A held gauge does not fill (the enemies of a first strike). */

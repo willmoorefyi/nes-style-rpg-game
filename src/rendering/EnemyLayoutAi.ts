@@ -34,6 +34,8 @@ export interface EnemyBoxInput {
   /** EF-A5: the data class of a box laid out in a tier class at full size (a 2.5 `small` as `medium`, a 2.5 `large`
    *  as `huge`); passes 3 and 4 lay it out in this class. Missing: `size`. */
   dataSize?: EnemySizeClass;
+  /** Remix (step B4): the enemy stands in the rear line: its columns are the furthest from the party. */
+  rear?: boolean;
 }
 
 export interface EnemyBox {
@@ -107,10 +109,11 @@ const PASSES: Packing[] = [
 /** A box's class in a pass. */
 const classOf = (b: EnemyBoxInput, p: Packing): EnemySizeClass => (p.data ? b.dataSize ?? b.size : b.size);
 
-function columns(boxes: EnemyBoxInput[], p: Packing): Column[] {
+function columns(boxes: EnemyBoxInput[], p: Packing, lines = true): Column[] {
   const cols: Column[] = [];
-  for (const size of ORDER) {
-    const idx = boxes.map((b, i) => (classOf(b, p) === size ? i : -1)).filter((i) => i >= 0);
+  // a rear line's columns come first (the furthest from the party), then the front's; no rear box: one band, as ever
+  for (const rear of lines && boxes.some((b) => b.rear) ? [true, false] : [null]) for (const size of ORDER) {
+    const idx = boxes.map((b, i) => (classOf(b, p) === size && (rear === null || !!b.rear === rear) ? i : -1)).filter((i) => i >= 0);
     for (let c = 0; c < idx.length; c += CAPACITY[size]) {
       const items = idx.slice(c, c + CAPACITY[size]);
       const w = Math.max(...items.map((i) => {
@@ -139,6 +142,11 @@ function layout(boxes: EnemyBoxInput[]): { out: EnemyBox[]; pass: number } {
   while (pass < PASSES.length - 1 && !fits(cols, p)) {
     p = PASSES[++pass];
     cols = columns(boxes, p);
+  }
+  // a formation that cannot show two lines as well as it shows one is laid out as one (step B4)
+  if (boxes.some((b) => b.rear)) {
+    const one = PASSES.findIndex((q, i) => i === PASSES.length - 1 || fits(columns(boxes, q, false), q));
+    if (one < pass || !fits(cols, p)) { pass = one; p = PASSES[one]; cols = columns(boxes, p, false); }
   }
   const out: EnemyBox[] = new Array(boxes.length);
   let x = area.x0 + (areaW - width(cols, p)) / 2;

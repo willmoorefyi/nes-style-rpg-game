@@ -4,7 +4,7 @@
  * (the opening, a boss's phase line, the end line) takes the window while it is up.
  */
 import { BitmapText, Container } from 'pixi.js';
-import { PASSES_THROUGH, RESISTED, WEAK } from '../../../battle/remix/remixFight.js';
+import { PASSES_THROUGH, RESISTED, STAGGERED, WEAK } from '../../../battle/remix/remixFight.js';
 import type { NextActionInfo } from '../../../battle/types.js';
 import { NES_FONT } from '../../../ui/NESFont.js';
 import { BATTLE_MESSAGE_FONT } from '../BattleSceneTypes.js';
@@ -18,13 +18,15 @@ const OLD_TINT = 0x9aa0b8;
 export const HINT_FRAMES = 150;
 
 /** The battle lines of a type or an element, as the log's short mark after the result. */
-const MARKS: Record<string, string> = { [PASSES_THROUGH]: ' thru', [WEAK]: ' WEAK', [RESISTED]: ' res' };
+const MARKS: Record<string, string> = { [PASSES_THROUGH]: ' thru', [WEAK]: ' WEAK', [RESISTED]: ' res', [STAGGERED]: ' STG' };
 
 /** One log line for an action: `ACTOR LABEL>TARGET RESULT`, fitted to `widthPx` (the turn list's rules). */
 export function logLine(info: NextActionInfo, messages: Array<{ text: string }>, widthPx: number): string {
+  const row = info.actionType === 'row' ? messages.map((m) => / moves to the (rear|front)\.$/.exec(m.text)?.[1]).find(Boolean) : undefined;
+  if (row) return `${info.actorName} ROW ${row}`;   // step B4
   const label = info.actionType === 'fight' ? '' : actionLabel(info);
   // step B3b: what the target's type or element did to the action
-  const mark = Object.entries(MARKS).find(([text]) => messages.some((m) => m.text === text))?.[1] ?? '';
+  const mark = Object.entries(MARKS).filter(([text]) => messages.some((m) => m.text === text)).map(([, m]) => m).join('');
   return fitEntry(info.actorName, label, entryTarget(info), compactResult(messages, info.actorName) + mark, widthPx * (24 / LOG_FONT));
 }
 

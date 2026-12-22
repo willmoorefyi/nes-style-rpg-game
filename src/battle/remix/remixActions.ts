@@ -19,7 +19,8 @@ import { isProtected } from '../SpellStatus.js';
 import type { DamageEvent, EnemyInstance } from '../types.js';
 import type { AtbClock, NextFill, Speed } from './AtbClock.js';
 import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
-import { executeRemixAttack, fillAfterFight, remixHits } from './remixFight.js';
+import { STAGGERED, WEAK, executeRemixAttack, executeRemixEnemyAttack, fillAfterFight, remixHits } from './remixFight.js';
+import type { BattleRows } from './remixRows.js';
 
 export interface ActionDeps {
   party: readonly Character[];
@@ -32,6 +33,9 @@ export interface ActionDeps {
   rules: AtbRules;
   /** Step B2: the Remix formulas' numbers (absent: the classic formulas, a normal fill after every action). */
   battle: RemixBattleRules | undefined;
+  /** Step B4: the rows, and a stagger on an enemy (true when its gauge was moved). */
+  rows: BattleRows;
+  stagger: (enemyId: string) => boolean;
   hit: PhysicalHitDeps;
   executor: SpellExecutor;
   canRun: boolean;
@@ -52,6 +56,7 @@ const one = (kind: StageKind): Played => ({ kind, hits: 1 });
 
 export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boolean): Played {
   if (cmd.type === 'run') return run(d, cmd);
+  if (cmd.type === 'row') return row(d, cmd);
   if (cmd.confused) {
     castConfusedFire({ enemies: d.enemies, spell: d.spells.find((s) => s.id === 'fire'), rng: d.rng, say: d.say, damage: d.damage }, cmd);
     return one('single');
@@ -63,18 +68,31 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
   const target = hero && cmd.type === 'fight' ? d.enemies.find((e) => e.id === cmd.targetId) : undefined;
   const remix = !!d.battle && target?.data.armour !== undefined;   // step B2: a hero on a Remix enemy copy
   const hits = enemy ? enemyHits(enemy) : hero ? (remix && target ? remixHits(hero, target) : partyHits(hero)) : 1;
-  if (remix && cmd.targetId) executeRemixAttack(d.hit, cmd.actorId, cmd.targetId);
-  else executeFight(d.hit, cmd, isEnemy);
+  if (remix && target && hero) {
+    const ranged = hero.getEquipped('weapon')?.reach === 'ranged';
+    const key = executeRemixAttack(d.hit, cmd.actorId, target.id, d.rows.heroStrike(cmd.actorId, target, ranged), d.battle?.stagger?.pierce);
+    if (key && target.currentHp > 0 && d.stagger(target.id)) d.say(STAGGERED);
+  } else if (enemy && cmd.type === 'fight' && cmd.targetId && d.rows.on) {
+    executeRemixEnemyAttack(d.hit, enemy.id, cmd.targetId, d.rows.enemyStrike(enemy, cmd.targetId));
+  } else executeFight(d.hit, cmd, isEnemy);
   if (cmd.type === 'slam') return one('special');
   // the weapon's recovery or reload follows the swing, landed or not
   const next = hero ? fillAfterFight(hero.getEquipped('weapon'), hero.stats.agility, d.rules, d.battle) : undefined;
   return d.missed() ? { ...one('lost'), next } : { kind: isEnemy ? 'enemyFight' : 'heroFight', hits, next };
 }
 
+/** Step B4: the Row command. The hero steps to the other row; it costs the turn. */
+function row(d: ActionDeps, cmd: BattleCommand): Played {
+  const hero = d.partyById.get(cmd.actorId);
+  if (hero) d.say(`${hero.name} moves to the ${d.rows.move(cmd.actorId)}.`);
+  return one('lost');
+}
+
 function run(d: ActionDeps, cmd: BattleCommand): Played {
   const runner = d.partyById.get(cmd.actorId);
   const chance = !d.canRun || !runner ? 0 : d.runCertain() ? 1
-    : calculateRunChance(runner.stats.luck, runner.level, d.enemies.filter((e) => e.currentHp > 0).length);
+    : calculateRunChance(runner.stats.luck, runner.level, d.enemies.filter((e) => e.currentHp > 0).length)
+      * (d.rows.formation === 'surrounded' ? 0.5 : 1);   // surrounded: half the chance
   if (chance > 0 && (chance >= 1 || d.rng() < chance)) {
     d.say('Escaped!');
     d.escape();
@@ -91,6 +109,9 @@ function magic(d: ActionDeps, cmd: BattleCommand, isEnemy: boolean): Played {
   // a cast that never went off (silence, no charge, a fallen ally) has no cast line: it plays as a lost turn
   const name = !caster ? '' : 'data' in caster ? caster.displayName : caster.name;
   if (!spell || !caster || !d.lines().includes(castLine(name, spell, cmd))) return one('lost');
+  // step B4: a single-target spell that met a weakness staggers its target
+  const struck = !isEnemy && spell.effect === 'damage' && spell.targeting !== 'all' ? d.enemies.find((e) => e.id === cmd.targetId) : undefined;
+  if (struck && struck.currentHp > 0 && d.lines().includes(WEAK) && d.stagger(struck.id)) d.say(STAGGERED);
   if (spell.effect === 'revive') return one('revive');
   return one(spell.targeting === 'all' || spell.targeting === 'all_allies' ? 'all' : 'single');
 }

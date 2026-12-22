@@ -116,3 +116,16 @@ Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 12); 
 - The player's view reads the copy, never the rules: `BattleFieldTargeting` shows `typeWord`; `BattleTrigger` passes `typeHints` (`newTypeHints`, one game flag a type); the bestiary scene maps its enemies through `remixEnemy`.
 - After a change to a type's numbers or a call: `ATB_REPORT=1 npx vitest run tests/balance/remixTypes.test.ts tests/balance/remixMatchups.test.ts tests/balance/remixAtb.test.ts`, then re-baseline. Unit tests: `tests/battle/remix/remixTypes.test.ts`.
 - Scenario: `remix_types_battle`.
+
+## The ATB battle, step B4: rows, reach, formations, stagger (2026-12-22)
+
+Results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (section 13); the design: its sections 4 and 5 and `docs/REMIX_MODE_PLAN.md` 4.10.
+
+- Rows are `BattleRows` (`src/battle/remix/remixRows.ts`), owned by the machine (`machine.rows`). Ask it, never the rules: `hero(id)` (the row fought from, after the formation), `enemy(e)`, `weights(ids)`, `heroStrike(heroId, target, ranged)`, `enemyStrike(enemy, heroId)`. A new damage path of a hero or an enemy multiplies by one of the two strike factors, unless it is a spell.
+- A hero's row: `Character.row` when the player chose (the Order screen's left / right, or Row in battle), else the class default in `rules.battle.rows.rearClasses`. Add a new mage, healer, support or ranged class there.
+- Reach is a family rule (`reach: ranged` in `rules.battle.families`), or `reach` on one item. An enemy of the rear is a call in `REAR` of `assets-src/tools/remix_enemy_types.py` (re-run the tool); a ranged enemy is `RANGED` there.
+- Formations: `BattleTrigger` draws one with `formationFor` after the classic opening roll and passes `formation` in the Remix scene's config; `formationOpening` gives the gauges' opening and the line.
+- Stagger: `remixFight.keyStrike` says whether a hero's strike is the key; the machine's `stagger` takes the points (`rules.battle.stagger`), once between two of the target's turns. A new single-target action that should stagger calls `d.stagger(targetId)` in `remixActions.ts` and says `STAGGERED`.
+- Layout: `EnemyBoxInput.rear` (set by `formationCheck.boxInputOf` from the copy's `row`). Fit tests: "the rear band" in `tests/scenes/battle/EnemyLayoutAi.test.ts`.
+- After a change to the rows' or stagger's numbers: `ATB_REPORT=1 npx vitest run tests/balance/remixAtb.test.ts tests/balance/remixRows.test.ts`, then re-baseline. Unit tests: `tests/battle/remix/remixRows.test.ts`, `tests/scenes/battle/remix/remixRowView.test.ts`.
+- Scenario: `remix_rows_battle`.

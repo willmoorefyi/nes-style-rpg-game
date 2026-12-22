@@ -7048,6 +7048,19 @@
   items: { potion: 5 }
   gold: 100
   enemies: [scorpion, shadow, gargoyle]
+- id: remix_rows_battle
+  name: B4 - Remix, rows and reach (two ogres in front, an ogre mage in the rear; three heroes in the rear; Row is the fourth command)
+  mode: battle
+  gameMode: remix
+  party:
+    - { class: warrior, name: WAR, level: 14, equipment: [rapier, chain_mail], spells: [] }
+    - { class: arquebusier, name: ARQ, level: 14, equipment: [arquebus, leather_armor], spells: [] }
+    - { class: hunter, name: HNT, level: 14, equipment: [short_bow, leather_armor], spells: [] }
+    - { class: thief, name: THF, level: 14, equipment: [small_knife, leather_armor], spells: [] }
+    - { class: black_mage, name: BLM, level: 14, equipment: [small_knife, robe], spells: [{ id: fire, level: 1 }, { id: lit, level: 1 }, { id: ice, level: 2 }] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [ogre, ogre_mage, ogre]
 - id: remix_five_field
   name: RE1 - Remix, a party of five on the field (Cornelia weapon shop)
   mode: field

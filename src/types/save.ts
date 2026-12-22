@@ -12,6 +12,8 @@ export interface CharacterSaveData {
   spellCharges: number[];
   learnedSpells: Array<{ spellId: string; level: number }>;
   statusEffects?: Array<{ effect: string; duration: number }>;
+  /** Remix (step B4): the row the player chose (absent: the class's default). */
+  row?: 'front' | 'rear';
 }
 
 export interface SaveData extends SaveDataQuestFields {

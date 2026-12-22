@@ -54,6 +54,8 @@ export interface RemixItemFields {
   /** Step B3b: the strike is enchanted (it bites a spectral foe); the type the piece is strong against. */
   enchanted?: boolean;
   bonusVsType?: EnemyType;
+  /** Step B4: a ranged piece strikes from and on the rear at full strength. */
+  reach?: 'ranged';
 }
 export interface RemixBonus { hp?: number; agility?: number; evade?: number; magicDefense?: number; hit?: number; crit?: number; attack?: number }
 
@@ -110,7 +112,15 @@ export interface EnemyTypeRule {
   /** The word on the target line, and the hint said the first time the type is met. */
   word: string; hint?: string;
 }
-export interface RemixFamilyRule { stat?: 'finesse' | 'fixed'; pierce?: number; recovery?: number; reload?: number }
+export interface RemixFamilyRule { stat?: 'finesse' | 'fixed'; pierce?: number; recovery?: number; reload?: number; reach?: 'ranged' }
+/** Step B4: where a combatant stands. */
+export type Row = 'front' | 'rear';
+/** Step B4 (rows, docs/REMIX_MODE_PLAN.md 4.10): the targeting weights, the factor on a melee strike from or on the
+ *  rear and its floor, the Flank's factor on what the enemies take, and the classes that start in the rear. */
+export interface RemixRowRules { frontWeight: number; rearWeight: number; rear: number; floor: number; flank: number; rearClasses: string[] }
+/** Step B4 (stagger, docs/REMIX_BATTLE_SYSTEM_PLAN.md 5): gauge points a key strike takes (a boss's are fewer), and
+ *  the share of armour a strike must pass to be the key of an armoured foe. */
+export interface RemixStaggerRules { points: number; boss: number; pierce: number }
 export interface RemixBattleRules {
   /** A gun's shot grows by `strength / (strength + accuracyK)` (S7: Accuracy). */
   accuracyK: number;
@@ -127,6 +137,9 @@ export interface RemixBattleRules {
   enchanted: string[];
   /** Weapon family -> the type its pieces are strong against (the FF1 strong bonus). */
   bonusVsType?: Record<string, EnemyType>;
+  /** Step B4: rows and stagger (absent: neither). */
+  rows?: RemixRowRules;
+  stagger?: RemixStaggerRules;
   /** Enemy HP factor by stage: random enemies, and bosses. */
   enemyHp: Record<number, number>;
   bossHp: Record<number, number>;
@@ -154,11 +167,11 @@ export interface RemixTreasureFile {
 
 /** An enemy's ATB facts (remix/enemies.yaml; docs/REMIX_ATB_CORE_PLAN.md 1.1): its gear stage, whether it is a boss
  *  (met by name), a boss's `tempo` (default 1), and the median agility of its stage's other enemies. */
-export interface EnemyAtb { stage: number; boss?: boolean; tempo?: number; median: number; type?: EnemyType }
+export interface EnemyAtb { stage: number; boss?: boolean; tempo?: number; median: number; type?: EnemyType; row?: 'rear'; ranged?: boolean }
 /** remix/enemies.yaml as a file. */
 export interface RemixEnemyFile {
   stages: Record<number, { agility: number }>;
-  enemies: Record<string, { stage: number; boss?: boolean; tempo?: number; type?: EnemyType }>;
+  enemies: Record<string, { stage: number; boss?: boolean; tempo?: number; type?: EnemyType; row?: 'rear'; ranged?: boolean }>;
 }
 
 /** The kinds of action the stage plays (remix/atb.yaml `stage`). */

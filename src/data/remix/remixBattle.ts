@@ -18,7 +18,8 @@ export function remixEnemy(e: EnemyData, rules: RemixRules | null): EnemyData {
   if (!rules) return e;
   const atb = RemixWorld.enemyAtb(e.id);
   const b = rules.battle;
-  const base = { ...e, damageScale: rules.enemyDamage, poisonCap: rules.enemyPoisonCap, ...(atb ? { atb } : {}) };
+  const base = { ...e, damageScale: rules.enemyDamage, poisonCap: rules.enemyPoisonCap, ...(atb ? { atb } : {}),
+    ...(atb?.row ? { row: atb.row } : {}), ...(atb?.ranged ? { attack: 'ranged' as const } : {}) };
   if (!b || !atb) return { ...base, stats: { ...e.stats, hp: Math.ceil(e.stats.hp * rules.enemyHp) } };
   return typedEnemy(base, atb.type ?? 'plain', atb.stage, !!atb.boss, rules);
 }

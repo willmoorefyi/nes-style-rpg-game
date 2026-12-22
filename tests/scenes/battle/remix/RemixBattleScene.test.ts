@@ -163,11 +163,22 @@ describe('the stage', () => {
   it('Run in a first strike: the party runs off, then the battle ends as an escape', () => {
     const t = setup(['goblin', 'goblin'], { canRun: true });
     t.step(null, 12);
-    for (const key of ['down', 'down', 'down', 'confirm']) t.step(key);
+    for (const key of ['down', 'down', 'down', 'down', 'confirm']) t.step(key);
     const phases = new Set<string>();
     for (let i = 0; i < 600 && !t.ended(); i++) { t.step(t.scene.uiPhase === 'end' ? 'confirm' : null); phases.add(t.scene.uiPhase); }
     expect(phases.has('escaping')).toBe(true);
     expect(t.ended()).toMatchObject({ victory: false, escaped: true });
+  });
+
+  it('step B4, Row: the fourth command moves the hero to the rear, the log says so and the turn is spent', () => {
+    const t = setup(['garland']);
+    t.step(null, 12);
+    expect(t.scene.battle.rows.hero('party_0')).toBe('front');
+    for (const key of ['down', 'down', 'down', 'confirm']) t.step(key);
+    for (let i = 0; i < 400 && t.scene.battle.rows.hero('party_0') === 'front'; i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
+    expect(t.scene.battle.rows.hero('party_0')).toBe('rear');
+    for (let i = 0; i < 200 && !t.scene.logLines.some((l) => l.endsWith(' ROW rear')); i++) t.step(t.scene.menu.state === 'command' ? 'select' : null);
+    expect(t.scene.logLines.some((l) => l.endsWith(' ROW rear'))).toBe(true);
   });
 
   it('a boss\'s phase line shows as a banner with battle time stopped, after the action that brought it on', () => {

@@ -78,6 +78,8 @@ A **single-target** action that meets the target's elemental weakness, or is the
 
 Bound by construction: a non-boss enemy's actions fall by at most 20 %, a boss's by at most 10.7 %. Measured in B4: 10 to 18 % against a single type with its key in the party. Five heroes cannot lock an enemy.
 
+**As built (B4, section 13):** 40 points (bosses 20), and the gauge may go under empty (the points are owed). Measured: 1.4 to 7.2 % of the enemies' actions, not 10 to 18 %.
+
 ## 6. Engine and carriers
 
 - **Machine.** The Remix battle runs on its own machine under `src/battle/remix/` (D-RX3). It calls the classic resolution functions for what does not change (statuses, items, targeting, rewards) and its own for what does.
@@ -220,3 +222,39 @@ Per action the musket against armoured is 1.74 of the sword there (1.3 per secon
 7. **The player's view**: the type word on the target line; a hint the first time a type is met (one flag a type, `remix_type_met_<type>`), shown after the encounter line and before the gauges start; the log's marks `thru`, `WEAK`, `res`; the bestiary's Armour and Ward as what they take off a hit ("-50%") and the Type in Vitality's place, the hint after the description; item help lines "Passes 80% of armour", "Reloads", "Strong vs swift", "Enchanted". Classic gear worn in Remix keeps its classic help line.
 8. **Slimes**: Green Slime and Black Flan are spectral (steel a quarter, spells whole) instead of Classic's absorb 255, as planned.
 9. Scenario `remix_types_battle` (an armoured, a spectral and a swift enemy; a gunner and a caster).
+
+## 13. B4 result (2026-12-22)
+
+Built: rows and reach on both sides, the Row command, the three formations, stagger, and the enemy layout's rear band.
+
+**Where it lives.** `src/battle/remix/remixRows.ts` (`BattleRows`: the heroes' rows, the enemies' cover, the targeting weights, the factor on a strike; `defaultRow`, `formationFor`, `formationOpening`); `rules.battle.rows` and `rules.battle.stagger` in `access.yaml`; `reach: ranged` on the bow, chakram, musket, pistol and crossbow family rules; `REAR` in `assets-src/tools/remix_enemy_types.py` (writes `row: rear`); `Character.row` (saved); `RemixBattleMachine.stagger` and `AtbClock.take`; `remixFight.keyStrike`; `EnemyLayoutAi` (`rear` on a box); `remixRowView.ts` (a rear hero stands 96 px further from the enemies); `FieldOrderScene` (left / right changes the row in Remix); `BattleTrigger` rolls the formation.
+
+**Measured** (`ATB_REPORT=1 npx vitest run tests/balance/remixAtb.test.ts tests/balance/remixRows.test.ts`):
+
+| Fight | Party S before / after | Party R before / after |
+|---|---|---|
+| Astos and three gargoyles, G3 | 54 / 56 | 61.5 / 64 |
+| Vampire, G4 | 95.5 / 95 | 99.5 / 100 |
+| Lich and two earth elementals, G4 | 26.5 / 35.5 | 47.5 / 60.5 |
+| The Ashen Queen and a fire lizard, G5 | 68 / 65.5 | 71 / 92.5 |
+
+Random fights: 15 to 27 s, wins 97 to 100 %; the on-level cap 1.62 / 1.72 / 1.58. Garland, the pirates, the Tusk King and Nocturne stay at 100 %.
+
+Stagger, as the share of the enemies' actions it takes (party R with a bow, sparring foes, 12 seeds): three gargoyles 4.5 %, three scorpions 1.4 %, the Moon Sentinel 7.2 %.
+
+**Decisions log**
+
+1. **The rows live in the machine** (`BattleRows`); the player's choice is `Character.row`, and a class's default applies until one is made (`rules.battle.rows.rearClasses`). A Row command in battle is kept after the battle.
+2. **An enemy of the rear is covered only while an enemy of the front lives**, read at each strike.
+3. **An AI's single hero target is drawn again by the row weights** (one more draw): a boss pattern that names "a hero" follows the rows.
+4. **Rear calls**: Ogre Mage, Dark Wizard, Medusa, Earth Medusa, Rakshasa, Spirit Naga, Water Naga, Pyrolisk. No enemy is called ranged yet (`RANGED` is empty; the dragon keeps its field).
+5. **Stagger is 40 points (bosses 20) and may leave the gauge under empty.** With the plan's 25 / 12 and a floor at empty it took 0.6 to 2.6 % of the enemies' actions: a stagger that landed just after the target's turn cost nothing and used up the turn's one stagger, and the stage is busy 94 to 98 % of the time in a five-hero fight, so most of an enemy's turn is the wait for the stage, not the fill. Owing the points and raising them gives 1.4 to 7.2 %, still under the plan's 10 to 18 %. Raising it further is a tuning call for the abilities pass (a delay in stage places, not gauge points, is what would bite).
+6. **A queued enemy that is staggered loses its place** in the queue (the timeline shows it).
+7. **Flank** uses the first strike's gauges and freeze, x1.25 on every hero strike, and a certain Run. **Surrounded** halves the Run chance. One draw decides the formation, after the classic roll, in random battles only.
+8. **Rows make the heroes safer**: party R's three rear heroes are all ranged, so the rear costs them nothing (the Ashen Queen 71 to 92.5 %, Lich 47.5 to 60.5 %). Re-baselined; the challenge on the heroes' side is B5's.
+9. **Layout**: rear columns first (furthest from the party). A formation that needs a worse pass for two lines, or cannot fit them, is laid out as one line; a formation with no rear enemy is laid out exactly as before (the golden layouts are unchanged).
+10. The log writes a Row action as `NAME ROW rear`; a stagger adds ` STG`.
+
+**Not built**: the mirrored view of a Back Attack and the two-sided view of Surrounded (the banner line and the rules only); the step between the rows is a snap, not an animation; the Order screen shows the row as a word, with no picture.
+
+Scenario `remix_rows_battle`.

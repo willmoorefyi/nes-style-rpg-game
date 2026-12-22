@@ -17,6 +17,8 @@ export interface CharacterData {
 
 export class Character {
   readonly name: string;
+  /** Remix (step B4): the row the player chose for battle (absent: the class's default). */
+  row?: 'front' | 'rear';
   private _classData: CharacterClassData;
   private _level: number;
   private _xp: number;
@@ -236,6 +238,7 @@ export class Character {
       spellCharges: [...this.spellCharges],
       learnedSpells: this.getLearnedSpells(),
       statusEffects: this.statusTracker.toJSON(),
+      ...(this.row ? { row: this.row } : {}),
     };
   }
 
@@ -252,6 +255,7 @@ export class Character {
       currentHp: data.currentHp,
     });
 
+    if (data.row) char.row = data.row;
     // Restore equipment
     for (const [slot, itemId] of Object.entries(data.equipment)) {
       if (itemId) {
