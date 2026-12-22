@@ -34,6 +34,8 @@ export function mostHurtMemberId(party: readonly Character[]): string | undefine
 
 export class BattleFieldTargeting {
   fieldTargetIndex: number = 0;
+  /** The id under the cursor: the cursor stays on it when the target list changes under it (a Remix battle in Active mode). */
+  private fieldTargetId: string | null = null;
   fieldTargetIsParty: boolean = false;
   fieldTargetCallback: ((targetId: string) => void) | null = null;
   fieldTargetCancelCallback: (() => void) | null = null;
@@ -72,6 +74,7 @@ export class BattleFieldTargeting {
       return false;
     }
     this.fieldTargetIndex = Math.max(0, targets.findIndex(t => t.id === initialId));
+    this.fieldTargetId = targets[this.fieldTargetIndex].id;
 
     this.active = true;
     this.updateTargetArrow([], isParty, this.fieldTargetIndex);
@@ -100,13 +103,23 @@ export class BattleFieldTargeting {
       this.clearTargetArrow();
       return;
     }
+    // the list changed under the cursor (a target fell, an ally rose): stay on the same one, else on the nearest left
+    const at = targets.findIndex(t => t.id === this.fieldTargetId);
+    const index = at >= 0 ? at : Math.min(this.fieldTargetIndex, targets.length - 1);
+    if (index !== this.fieldTargetIndex || at < 0) {
+      this.fieldTargetIndex = index;
+      this.updateTargetArrow([], this.fieldTargetIsParty, index);
+    }
+    this.fieldTargetId = targets[index].id;
 
     if (this.input.isJustPressed('up')) {
       this.fieldTargetIndex = (this.fieldTargetIndex - 1 + targets.length) % targets.length;
+      this.fieldTargetId = targets[this.fieldTargetIndex].id;
       this.updateTargetArrow([], this.fieldTargetIsParty, this.fieldTargetIndex);
       this.emit('cursorMove');
     } else if (this.input.isJustPressed('down')) {
       this.fieldTargetIndex = (this.fieldTargetIndex + 1) % targets.length;
+      this.fieldTargetId = targets[this.fieldTargetIndex].id;
       this.updateTargetArrow([], this.fieldTargetIsParty, this.fieldTargetIndex);
       this.emit('cursorMove');
     } else if (this.input.isJustPressed('confirm')) {

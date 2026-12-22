@@ -69,7 +69,7 @@ Plan, review fixes, decisions and measurements: `docs/REMIX_ENGINE_PLAN.md` (sec
 Plan and results: `docs/REMIX_ATB_CORE_PLAN.md` (section 11).
 
 - `src/battle/remix/`: `RemixBattleMachine` (`begin`, `update(dt)`, `ready`, `submit`, `defer`, `freeItems`, `listOpen`, `paused`), `AtbClock`, the turn boundary (`remixTurn.ts`), the action resolver with FAST / SLOW as Haste / Slow (`remixActions.ts`), the openings on gauges, `atbPredict`. It calls the classic formulas, statuses, spells, AI and rewards; `BattleStateMachine.ts` gains nothing.
-- Numbers: `assets/data/remix/atb.yaml` (`busy`, the clamps, `ref` by stage, Haste and Slow, the stage frames). `ref` is party R's mean agility by stage and is pinned by `tests/battle/remix/atbRules.test.ts`: when a class's agility growth or the kits change, copy the test's measured values into the file.
+- Numbers: `assets/data/remix/atb.yaml` (`busy`, 2.5 since B1c, the clamps, `ref` by stage, Haste and Slow, the stage frames). `ref` is party R's mean agility by stage and is pinned by `tests/battle/remix/atbRules.test.ts`: when a class's agility growth or the kits change, copy the test's measured values into the file.
 - `remix/enemies.yaml` is generated (`python3 -I assets-src/tools/remix_enemy_types.py`): stage, `boss`, the stages' median agility. A boss's speed is its `tempo` (default 1), a hand field the tool does not write yet: add it to the tool when the first boss needs one.
 - Balance: `tests/helpers/remixAtb.ts` (`runAtbBattle`, a per-action `sensible` policy), `tests/balance/remixAtb.test.ts` (guardrails; `ATB_REPORT=1` prints the measurements), the fights of `tests/helpers/remixFights.ts`.
 - `runBattle`'s `enemyAi: true` gives enemies their spells in the turn-based harness (off for the Classic balance tests, which were measured without it).
@@ -84,3 +84,13 @@ Plan and results: `docs/REMIX_ATB_CORE_PLAN.md` (sections 3 and 12).
 - A new battle display piece that reads the machine must read `BattleView` (or a narrow host type like `ListMenuBattle`), never `BattleStateMachine`, so both scenes can use it.
 - **Scenarios.** `remix_five_battle` (a random fight), `remix_atb_boss` (Garland: spells, items, the phase line). A scenario's spells are `{ id, level }` entries; a bare id gives no spell.
 - Scene tests: `tests/scenes/battle/remix/RemixBattleScene.test.ts` (the real machine and data through `createMockBattleSceneDeps`).
+
+## The ATB battle, step B1c: Active mode and the timeline (2026-12-22)
+
+Plan and results: `docs/REMIX_ATB_CORE_PLAN.md` (sections 13 and 14).
+
+- `Settings.battleMode` (`wait` by default, `active`): Config's third row. In Active no list or cursor stops battle time; the scene reads the setting every frame. A scene test that sets it must `resetSettingsCache()` afterwards.
+- The timeline (`src/scenes/battle/remix/remixTimeline.ts`): `NEXT` and eight predicted actors under the message window; `timelineOrder(machine)` is pure. Its accuracy is a guardrail in `tests/scenes/battle/remix/remixTimeline.test.ts` (`ATB_REPORT=1` prints it).
+- The machine settles its lists on every step: a gauge that fills during an action joins the ready list or the queue then, in fill order. Do not move that back to the action's end (the order becomes id order and the heroes lose places).
+- `busy` is 2.5 since this step; after any change to the machine's ordering or the stage frames, re-run `ATB_REPORT=1 npx vitest run tests/balance/remixAtb.test.ts` and re-baseline.
+- `BattleFieldTargeting` keeps its cursor on the same target id when the target list changes under it.

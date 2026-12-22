@@ -46,7 +46,7 @@ export class RemixBattleMachine implements BattleView {
   private readonly log: TurnLog = { messages: [], damageEvents: [], missed: false };
   private readonly host: TurnHost;
 
-  constructor(private readonly config: BattleConfig, private readonly rules: AtbRules, private readonly rng: () => number = Math.random) {
+  constructor(private readonly config: BattleConfig, readonly rules: AtbRules, private readonly rng: () => number = Math.random) {
     const spells = config.spells ?? [];
     this.party = config.party;
     this.partyById = new Map(config.party.map((c, i) => [partyId(i), c]));
@@ -120,7 +120,7 @@ export class RemixBattleMachine implements BattleView {
     if (!this.listOpen) this.clock.advance(dt);
     if (this.onStage) {
       this.onStage.left -= dt;
-      if (this.onStage.left > EPSILON) return null;
+      if (this.onStage.left > EPSILON) { this.settle(); return null; }   // a gauge that fills meanwhile joins the lists now, in fill order
       this.endStage();
       if (this.isOver) return null;
     }

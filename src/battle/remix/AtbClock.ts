@@ -68,6 +68,7 @@ export class AtbClock {
   set(id: string, share: number): void { this.gauges.set(id, FULL * Math.min(1, Math.max(0, share))); }
   /** A held gauge does not fill (the enemies of a first strike). */
   hold(id: string, on: boolean): void { if (on) this.held.add(id); else this.held.delete(id); }
+  isHeld(id: string): boolean { return this.held.has(id); }
 
   /** Haste or Slow on `id`: the other one is taken off instead (they cancel); the same one starts its time again. */
   setSpeed(id: string, kind: Speed): 'set' | 'cancelled' {

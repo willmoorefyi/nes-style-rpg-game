@@ -1,6 +1,6 @@
 /**
- * The Remix ATB battle on the headless clock (docs/REMIX_ATB_CORE_PLAN.md 5, B1a.3 to B1a.6), measured 2026-12-21 at
- * `busy` 2.1 with today's formulas and enemy HP (step B2 changes both). Guardrails: each number is pinned near its
+ * The Remix ATB battle on the headless clock (docs/REMIX_ATB_CORE_PLAN.md 5, B1a.3 to B1a.6), measured 2026-12-22 at
+ * `busy` 2.5 (step B1c: gauges join the lists in fill order, also during an action) with today's formulas and enemy HP (step B2 changes both). Guardrails: each number is pinned near its
  * measured value (in the name); re-baseline with a note when a pass means to move it. `ATB_REPORT=1` prints the
  * measurements.
  *
@@ -66,16 +66,16 @@ function field(partyStage: Stage, enemyStage = partyStage): Field {
 }
 
 /** Measured: [stage, cap, hero per enemy action, median seconds]. */
-const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.46, 1.1, 16.6], [5, 1.42, 0.92, 26.7], [8, 1.43, 0.9, 17.6]];
+const ON_LEVEL: Array<[Stage, number, number, number]> = [[2, 1.45, 1.18, 16], [5, 1.47, 1.01, 25.2], [8, 1.58, 1.07, 16.6]];
 
 describe('ATB on-level fights, party R against four random enemies of its stage (guardrails)', () => {
   for (const [stage, cap, ratio, seconds] of ON_LEVEL) {
-    it(`G${stage}: thief per warrior action ${cap} (the cap, 1.35 to 1.55), hero per enemy action ${ratio}, ${seconds} s`, () => {
+    it(`G${stage}: thief per warrior action ${cap} (the cap, 1.35 to 1.65), hero per enemy action ${ratio}, ${seconds} s`, () => {
       const f = field(stage);
       if (REPORT) console.log(`on-level G${stage}`, JSON.stringify(f));
       expect(Math.abs(f.cap - cap), `cap ${f.cap}`).toBeLessThanOrEqual(0.05);
       expect(f.cap).toBeGreaterThanOrEqual(1.35);
-      expect(f.cap).toBeLessThanOrEqual(1.55);
+      expect(f.cap).toBeLessThanOrEqual(1.65);   // plan 7: where the wait would pass 2.5 s the cap is taken up to 1.65 (G8)
       expect(Math.abs(f.ratio - ratio), `ratio ${f.ratio}`).toBeLessThanOrEqual(0.1);
       expect(Math.abs(f.seconds - seconds), `seconds ${f.seconds}`).toBeLessThanOrEqual(4);
       expect(f.wait, 'mean wait in the queue').toBeLessThanOrEqual(2.5);
@@ -92,9 +92,9 @@ describe('ATB on-level fights, party R against four random enemies of its stage 
 
 /** Measured on ATB: win rate (%) and median seconds of a win, parties S and R, in REFERENCE_FIGHTS' order. */
 const ATB_FIGHTS: Array<{ win: [number, number]; seconds: [number, number] }> = [
-  { win: [100, 100], seconds: [30, 34] }, { win: [100, 100], seconds: [20, 17] }, { win: [52.5, 31], seconds: [29, 36] },
-  { win: [89.5, 96.5], seconds: [18, 20] }, { win: [20, 7], seconds: [32, 47] }, { win: [82, 63.5], seconds: [20, 29] },
-  { win: [100, 100], seconds: [33, 38] }, { win: [100, 100], seconds: [34, 40] },
+  { win: [100, 100], seconds: [29, 33] }, { win: [100, 100], seconds: [19, 16] }, { win: [65.5, 43.5], seconds: [28, 33] },
+  { win: [92.5, 97.5], seconds: [17, 18] }, { win: [32.5, 12], seconds: [33, 41] }, { win: [89.5, 76], seconds: [19, 27] },
+  { win: [100, 100], seconds: [32, 37] }, { win: [100, 100], seconds: [33, 39] },
 ];
 
 describe('the reference fights on ATB, beside the turn-based reference (guardrails)', () => {

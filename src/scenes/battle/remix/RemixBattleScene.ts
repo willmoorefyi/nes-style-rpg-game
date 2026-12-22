@@ -28,6 +28,8 @@ import { createActionFx, createStatusFx } from '../fx/index.js';
 import { diffStatuses, statusSets } from '../presentedState.js';
 import { RunAwayView } from '../RunAwayView.js';
 import { RemixGauges, type GaugeView } from './remixGauges.js';
+import { RemixTimeline } from './remixTimeline.js';
+import { getSettings } from '../../../core/Settings.js';
 import { RemixLog, logLine } from './remixLog.js';
 import { RemixMenus } from './remixMenus.js';
 import { RemixStage } from './remixStage.js';
@@ -49,6 +51,7 @@ export class RemixBattleScene implements Scene {
   private stage!: RemixStage;
   private menus!: RemixMenus;
   private gauges!: RemixGauges;
+  private timeline!: RemixTimeline;
   private log!: RemixLog;
   private messageWindow!: Window;
   private runAway!: RunAwayView;
@@ -111,6 +114,7 @@ export class RemixBattleScene implements Scene {
       listWindow: enemyWindow, display: this.display, targeting, activeHero: this.activeHero,
       notice: (text) => { this.notice = text; this.showBanner(); } });
     this.gauges = new RemixGauges(this.display.partyPanel);
+    this.timeline = new RemixTimeline(battle, this.layers.hud, this.messageWindow.contentX);
 
     battle.startBattle();
     for (const [index, statuses] of Object.entries(config.enemyStatus ?? {})) {
@@ -147,6 +151,7 @@ export class RemixBattleScene implements Scene {
       if (input.isJustPressed('confirm')) this.endBattle();
     }
     this.gauges.update(this.gaugeViews());
+    this.timeline.update(this.phase === 'battle');
   }
 
   private updateBattle(dt: number): void {
@@ -162,7 +167,7 @@ export class RemixBattleScene implements Scene {
       this.showBanner();
     } else {
       this.menus.update(dt);
-      battle.listOpen = this.menus.stopsTime;
+      battle.listOpen = this.menus.stopsTime && getSettings().battleMode === 'wait';   // Active: no list stops time (13.1)
       const before = statusSets(battle);
       const action = battle.update(dt / 60);
       if (action) {
@@ -228,6 +233,7 @@ export class RemixBattleScene implements Scene {
   get banner(): string | null { return this.log.banner; }
   get logView(): RemixLog { return this.log; }
   get gaugeBars(): RemixGauges { return this.gauges; }
+  get timelineRow(): RemixTimeline { return this.timeline; }
   get presenter(): RemixStage { return this.stage; }
   get partySprites(): readonly Container[] { return this.display.partySprites; }
   get partyPanel(): BattleDisplayManager['partyPanel'] { return this.display.partyPanel; }

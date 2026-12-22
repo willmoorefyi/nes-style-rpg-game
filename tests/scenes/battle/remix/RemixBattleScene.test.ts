@@ -4,7 +4,8 @@
  * action is presented inside its stage time; a lost turn, Run, a boss's phase line, the victory; the layout of the
  * gauges and the log; and which scene the battle trigger opens.
  */
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { resetSettingsCache, setBattleMode } from '../../../../src/core/Settings.js';
 import { RemixBattleScene } from '../../../../src/scenes/battle/remix/RemixBattleScene.js';
 import { GAUGE } from '../../../../src/scenes/battle/remix/remixGauges.js';
 import { LOG_FONT, LOG_LINES, LOG_PITCH, logLine } from '../../../../src/scenes/battle/remix/remixLog.js';
@@ -25,6 +26,7 @@ import { createMockBattleSceneDeps, createMockGame } from '../../../helpers/test
 
 beforeAll(installRemix);
 afterAll(() => { RemixWorld.apply('classic'); });
+afterEach(() => { resetSettingsCache(); });   // an Active test must not leave its mode to the next test
 
 interface Opts { opening?: Opening; canRun?: boolean; enemyHp?: Record<number, number>; before?: (party: ReturnType<typeof remixParty>) => void }
 function setup(enemies: string[], o: Opts = {}) {
@@ -223,5 +225,66 @@ describe('which scene the battle trigger opens', () => {
   it('Classic: the classic scene', async () => {
     RemixWorld.apply('classic');
     try { expect(await opened(['goblin'])).toBeInstanceOf(BattleScene); } finally { RemixWorld.apply('remix'); }
+  });
+});
+
+describe('Active mode (docs/REMIX_ATB_CORE_PLAN.md 13.1)', () => {
+  it('battle time runs with a target cursor up and with the spell list open; Pause still stops it', () => {
+    setBattleMode('active');
+    const { scene, step } = setup(['garland'], { opening: 'normal' });
+    while (scene.menu.state !== 'command') step();
+    step(null, 11);
+    step('confirm');
+    expect(scene.menu.state).toBe('target');
+    const t0 = time(scene);
+    let enemyActed = false;
+    for (let i = 0; i < 600 && !enemyActed; i++) { step(); enemyActed = scene.battle.stage?.action.isEnemy ?? false; }
+    expect(scene.menu.state).toBe('target');
+    expect(time(scene)).toBeGreaterThan(t0);
+    expect(enemyActed).toBe(true);
+    step('cancel');
+    for (let i = 0; i < 2000 && !scene.battle.ready.includes('party_4'); i++) step();
+    for (let i = 0; i < 8 && scene.menu.heroId !== 'party_4'; i++) { step(null, 11); step('select'); step(); }
+    expect(scene.menu.heroId).toBe('party_4');
+    step(null, 11); step('down'); step('confirm');
+    expect(scene.menu.state).toBe('spell_ui');
+    const t1 = time(scene);
+    step(null, 30);
+    expect(time(scene)).toBeGreaterThan(t1);
+    step('start');
+    const t2 = time(scene);
+    step(null, 30);
+    expect(time(scene)).toBe(t2);
+  });
+
+  it('the cursor stays on its target when another falls under it, and moves to one left standing when its own falls', () => {
+    setBattleMode('active');
+    const { scene, step } = setup(['goblin', 'goblin', 'goblin']);
+    const [a, b, c] = scene.battle.allEnemies;
+    step(); step(null, 11);
+    step('confirm'); step('down'); step('down');   // the cursor on the third
+    a.currentHp = 0;
+    step();
+    step('confirm'); step();
+    expect(scene.battle.stage?.action.command?.targetId).toBe(c.id);
+    step(null, 11); step('confirm'); step('down');  // the next hero's cursor on the last of the two left
+    c.currentHp = 0;
+    step();
+    step('confirm');
+    expect(scene.battle.waitingActions.some((q) => q.command?.targetId === b.id)).toBe(true);
+  });
+
+  it('a hero put to sleep with its spell list open loses the list; the next ready hero\'s menu waits out the confirm guard', () => {
+    setBattleMode('active');
+    const { scene, step, party } = setup(['garland']);
+    step();
+    for (let i = 0; i < 8 && scene.menu.heroId !== 'party_4'; i++) { step(null, 11); step('select'); step(); }
+    step(null, 11); step('down'); step('confirm');
+    expect(scene.menu.state).toBe('spell_ui');
+    party[4].statusTracker.apply('sleep');
+    step(); step();
+    expect([scene.menu.state, scene.menu.heroId]).toEqual(['command', 'party_0']);
+    step('confirm');
+    expect(scene.menu.state).toBe('command');   // the guard: the press that was meant for the list picks nothing
   });
 });

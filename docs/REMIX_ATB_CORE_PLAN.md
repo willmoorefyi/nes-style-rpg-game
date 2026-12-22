@@ -215,3 +215,68 @@ Built as section 3: in Remix every battle without a form chain opens `RemixBattl
 - A defect found by the browser run and fixed: the two Remix battle scenarios listed spells as bare ids, which the scenario format reads as no spells (Magic was grey).
 
 **Left for later steps:** Active mode and the timeline (next), the enemy's type and weakness in view (B3), rows (B4), the Chaos fight on ATB (B6).
+
+## 13. Step B1c: Active mode and the timeline (plan, 2026-12-22)
+
+Both were left out of the first playable version (section 8). The battle as built is the FF6 "Wait" behaviour the user chose: battle time runs in the root menu and stops in a list or at a target cursor.
+
+### 13.1 Active mode
+
+- **Rule.** In Active mode battle time does not stop for a list or a target cursor. It still stops for the intro, a boss's phase line, a hero's fall, the end and Pause (those are not the player's thinking time).
+- **Setting.** `Settings.battleMode: 'wait' | 'active'`, default `wait`, stored with the other settings (not in the save). An unknown stored value warns and gives the default, as the other fields do.
+- **Config.** A third row, `Remix battle   [Wait] Active`, with the help line "Remix battles: Wait stops time while a spell or item list or a target cursor is open; Active never stops it. Pause (C) works in both." The row shows in both game modes (the Config screen is reached from the title too); it has no effect in Classic.
+- **Scene.** One line: `battle.listOpen = menus.stopsTime && getSettings().battleMode === 'wait'`. The setting is read every frame, so a change takes effect in the next battle frame (the Config screen cannot be opened during a battle).
+- **Machine.** No change: `listOpen` already is the only thing a list does to it. An order whose target died while the cursor was up is re-aimed at the turn boundary (built in B1a); a hero who falls while its list is open loses the menu (`RemixMenus.update` closes it when the hero is no longer ready).
+- **Battle speed boost.** It scales the stage and the gauges together in both modes, as now (the older plan's "the gauge ignores the boost in Active" belonged to a clock that stopped during animations; with a busy stage, scaling only the animations would change the ratio of actions the fit rests on).
+
+### 13.2 The timeline
+
+- **What.** One text row along the top of the battlefield, under the message window: `NEXT` and the next 8 predicted actors, soonest first. A hero is its name in white; an enemy is `!` and its name (cut to 7 characters) in orange, so the side does not rest on colour alone. The actor on stage is first and is yellow.
+- **Prediction.** `predictOrder` (B1a) from the clock: every living combatant's gauge and fill time, `waiting` = the actor on stage, then the queue's actors, then the ready heroes in ready-list order; each action taken as `meanStage` seconds. It is a model: it does not know what an enemy will choose, a lost turn, or how long the player keeps a ready hero waiting.
+- **Module.** `src/scenes/battle/remix/remixTimeline.ts` (about 70 lines): `timelineOrder(machine, count)` (pure, tested without a renderer) and `RemixTimeline` (the row; redraws only when the order's text changes). `RemixBattleScene` adds it to the field layer and updates it each battle frame; it hides in the intro and at the end.
+- **Not now.** Icons (an art ask), cast markers (there is no cast time before B2), a Config switch to hide enemy slots (S10 of the system plan: enemy slots show).
+
+### 13.3 Acceptance
+
+1. `tests/core` settings: `battleMode` defaults to `wait`, round-trips, and an invalid stored value falls back with one warning. Config scene test: the third row toggles and saves; the help line changes with the row.
+2. Scene, Wait: time stops with the spell list open (exists). Scene, Active: with the spell list open and with a target cursor up, `clock.time` advances and an enemy action takes the stage; Pause still stops it.
+3. Scene, Active: a hero that falls while its spell list is open loses the list, and the menu opens for the next ready hero.
+4. `timelineOrder`: the actor on stage is first, queued actors follow in queue order, then ready heroes; a fallen or stoned combatant never appears; 8 entries when at least one combatant can act.
+5. Over 40 seeded autoplay battles (party R against four on-level enemies, G2 and G5, orders given the moment a hero is ready), the timeline's first entry not on stage is the next actor to take the stage in at least 85 % of the actions (reported guardrail, re-baselined with its measured value; the misses are the model's limits named in 13.2).
+6. Layout: the row is inside the field, under the message window, and its widest text (8 entries of 8 characters) fits the screen width.
+7. Browser: `remix_atb_boss` in Active mode (the gauges move with the spell list open); the timeline in both scenarios; `npm run play`.
+
+### 13.4 Review (Momus, 2026-12-22) and what changed
+
+1. A target cursor did not follow its target when the list changed under it (only possible in Active): `BattleFieldTargeting` now keeps the cursor on the same id, or on the nearest one left, for enemies and allies alike. Tested.
+2. Acceptance 5 as first written checked the queue against itself. It now scores the first predicted actor **beyond** the known line (the stage, the queue, the ready heroes) against the next such actor to take the stage; headless, on the machine, `tests/scenes/battle/remix/remixTimeline.test.ts` (play tier).
+3. The prediction takes what is left of the action on stage (`stage.left`) for the first step, and a held gauge (first strike) counts as out of play (`AtbClock.isHeld`). Its limits, stated: an actor's choice, a lost turn, Haste or Slow running out, the scale changing when someone falls, the player's delay.
+4. Config is reached from the field menu only; the row still shows in both modes (one Config screen). The scene's row count, its fall-through to message speed and its window height were two-row code and are now three-row.
+5. A missing `battleMode` in stored settings is silent (every existing player); an invalid one warns. Setter: `setBattleMode`.
+6. A timeline name keeps the letter that tells two of a kind apart ("Gobli B"). Font: `FONT_SIZE` (24); the widest row is 86 characters and fits the screen width (tested).
+7. Items: one menu is open at a time, so no reservation changes under an open item list. Silence or confusion arriving while a list is open keeps the list (the order is settled at the turn boundary, as built in B1a).
+8. Active tests reset the settings cache after each test.
+
+## 14. B1c result (2026-12-22)
+
+Built as section 13 with the changes of 13.4.
+
+**A defect of B1a found by the timeline's check, and fixed.** The machine brought full gauges into its lists only when an action ended, in id order (heroes, then enemies by index), so everyone whose gauge filled during the same action queued by id, not by who filled first. With a stage that is busy 80 to 90 % of the time that was most of the queue. Two faults came out of it: the predictor, which broke ties in the same id order, was right 63 % (G2) and 50 % (G5) of the time; and a hero whose gauge filled during an action got its menu only when that action ended, behind every enemy that filled in the same action. Now the machine settles its lists on every step (a gauge joins when it fills) and the predictor lets a full gauge keep how long it has been full. The prediction is right 98.5 % (G2) and 93.5 % (G5) of the time (guardrail 90 %).
+
+**The fit moved with it (re-baselined, `tests/balance/remixAtb.test.ts`).** Heroes no longer lose places to id order, so the fast heroes' advantage rose (thief per warrior 1.61 / 1.60 / 1.72 at `busy` 2.1, outside the band). `busy` is now **2.5**:
+
+| | G2 | G5 | G8 |
+|---|---|---|---|
+| thief per warrior action | 1.45 | 1.47 | 1.58 |
+| hero per enemy action | 1.18 | 1.01 | 1.07 |
+| median fight, s | 16.0 | 25.2 | 16.6 |
+| mean wait in the queue, s | 1.76 | 2.38 | 2.45 |
+| stage busy | 0.84 | 0.90 | 0.85 |
+
+G8's cap is over 1.55: a higher `busy` brings it down (1.48 at 3.0) but takes the wait to 2.8 s, and section 7 puts the wait first (the cap is then taken up to 1.65). The guardrail's band is 1.35 to 1.65.
+
+The reference fights on ATB (win %, S / R; before the fix in brackets): Astos 65.5 / 43.5 (52.5 / 31), Vampire 92.5 / 97.5 (89.5 / 96.5), Lich 32.5 / 12 (20 / 7), Ashen Queen 89.5 / 76 (82 / 63.5); Garland, the pirates, the Tusk King and Nocturne stay at 100. About half of the gap to the turn-based reference at the caster bosses was this ordering fault; the rest is B2's (boss `tempo`, formulas, HP).
+
+**Checks.** Settings and Config tests (13.3.1); scene tests for Active mode: time runs with a cursor up and a list open, Pause still stops it, the cursor follows its target, a hero put to sleep loses its list and the next menu waits out the confirm guard; `timelineOrder` and the layout; a machine test for the fill order. Browser (headless, `?mute=1`): Active mode with a target cursor up for 1.5 s, battle time moved and an enemy acted; the timeline row in both scenarios. `npm run play`.
+
+**Not done:** the Config row has no browser screenshot (its scene test covers it).

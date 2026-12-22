@@ -2,7 +2,7 @@
 #
 # A combatant's pace is agility ^ paceExp. The battle's scale is busy / (meanStage x the living combatants' paces), so
 # the stage would be busy `busy` of the time if nobody waited; a gauge fills in 1 / (pace x scale) seconds, clamped.
-busy: 2.1            # B, the one fitted constant (1.5): fitted 2026-12-21 on party R at stages 2, 5 and 8
+busy: 2.5
 meanStage: 1.2       # seconds: the mean stage time of an action
 paceExp: 0.45
 fill: {min: 0.8, max: 30}

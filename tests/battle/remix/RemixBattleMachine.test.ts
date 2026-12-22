@@ -78,6 +78,19 @@ describe('the ready list and the action queue', () => {
     expect(order).toEqual(['party_3', 'party_0', 'party_4']);
   });
 
+  it('gauges that fill during an action join the queue in the order they filled, not in id order (step B1c)', () => {
+    const { m } = battle(['ogre', 'ogre'], 'first');
+    m.submit({ type: 'fight', actorId: 'party_0', targetId: m.livingEnemies[0].id });
+    expect(m.update(0.001)?.actorId).toBe('party_0');
+    const [first, second] = m.allEnemies.map((e) => e.id);
+    for (const id of [first, second]) m.clock.hold(id, false);
+    m.clock.set(first, 0.9);
+    m.clock.set(second, 0.99);
+    while (m.stage?.action.actorId === 'party_0' && m.waitingActions.length < 2) m.update(1 / 60);
+    expect(m.stage?.action.actorId).toBe('party_0');   // both filled while the hero's action was still on stage
+    expect(m.waitingActions.map((q) => q.id)).toEqual([second, first]);
+  });
+
   it('an enemy chooses at its turn boundary: with its likely targets down while it waited, it aims at the one left', () => {
     const { m, party } = battle(['garland'], 'surprised');
     expect(m.ready).toEqual([]);

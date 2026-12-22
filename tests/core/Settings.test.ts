@@ -1,6 +1,6 @@
 /** F0 (docs/FEEDBACK_PLAN_2026-11-14.md §2 item 2): global settings in localStorage `ff.settings`, read once. */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { DEFAULT_AIRSHIP_VIEW, DEFAULT_MESSAGE_SPEED, SETTINGS_KEY, getSettings, resetSettingsCache, setAirshipView, setMessageSpeed, type AirshipView, type MessageSpeed } from '../../src/core/Settings.js';
+import { DEFAULT_AIRSHIP_VIEW, DEFAULT_MESSAGE_SPEED, SETTINGS_KEY, getSettings, resetSettingsCache, setBattleMode, setAirshipView, setMessageSpeed, type AirshipView, type MessageSpeed } from '../../src/core/Settings.js';
 
 function fakeStore(initial: Record<string, string> = {}) {
   const data = { ...initial };
@@ -101,10 +101,10 @@ describe('Settings', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const store = fakeStore({ [SETTINGS_KEY]: '{"messageSpeed":2}' });
     vi.stubGlobal('localStorage', store);
-    expect(getSettings()).toEqual({ messageSpeed: 2, airshipView: DEFAULT_AIRSHIP_VIEW });
+    expect(getSettings()).toEqual({ messageSpeed: 2, airshipView: DEFAULT_AIRSHIP_VIEW, battleMode: 'wait' });
     expect(warn).not.toHaveBeenCalled();
     setAirshipView('mode7');
-    expect(JSON.parse(store.data[SETTINGS_KEY])).toEqual({ messageSpeed: 2, airshipView: 'mode7' });
+    expect(JSON.parse(store.data[SETTINGS_KEY])).toEqual({ messageSpeed: 2, airshipView: 'mode7', battleMode: 'wait' });
     resetSettingsCache();
     expect(getSettings().airshipView).toBe('mode7');
     setAirshipView('topdown');
@@ -116,10 +116,27 @@ describe('Settings', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.stubGlobal('localStorage', fakeStore({ [SETTINGS_KEY]: '{"messageSpeed":4,"airshipView":"sideways"}' }));
-    expect(getSettings()).toEqual({ messageSpeed: 4, airshipView: DEFAULT_AIRSHIP_VIEW });
+    expect(getSettings()).toEqual({ messageSpeed: 4, airshipView: DEFAULT_AIRSHIP_VIEW, battleMode: 'wait' });
     expect(warn).toHaveBeenCalledTimes(1);
     setAirshipView('sideways' as AirshipView);
     expect(getSettings().airshipView).toBe(DEFAULT_AIRSHIP_VIEW);
     expect(error).toHaveBeenCalledTimes(1);
+  });
+
+  // REMIX_ATB_CORE_PLAN 13.1
+  it('battleMode: wait by default; older settings without it are silent; round trip; an invalid value warns once', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const store = fakeStore({ [SETTINGS_KEY]: '{"messageSpeed":2,"airshipView":"mode7"}' });
+    vi.stubGlobal('localStorage', store);
+    expect(getSettings().battleMode).toBe('wait');
+    expect(warn).not.toHaveBeenCalled();
+    setBattleMode('active');
+    expect(JSON.parse(store.data[SETTINGS_KEY]).battleMode).toBe('active');
+    resetSettingsCache();
+    expect(getSettings().battleMode).toBe('active');
+    store.data[SETTINGS_KEY] = '{"messageSpeed":2,"airshipView":"mode7","battleMode":"fast"}';
+    resetSettingsCache();
+    expect(getSettings()).toEqual({ messageSpeed: 2, airshipView: 'mode7', battleMode: 'wait' });
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 });
