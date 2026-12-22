@@ -5,7 +5,8 @@
  * rewards are the classic functions, called at the turn boundary (remixTurn.ts).
  */
 import type { Character } from '../../entities/Character.js';
-import type { AtbRules } from '../../types/remix.js';
+import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
+import { RemixWorld } from '../../data/remix/RemixWorld.js';
 import { scaleReward } from '../../core/Boosts.js';
 import type { AIBehavior } from '../AIBehavior.js';
 import type { BattleMessage } from '../ActionResolution.js';
@@ -22,6 +23,7 @@ import { losesTurn, type TickSubject } from '../StatusTick.js';
 import type { BattleView, EnemyInstance, NextActionInfo } from '../types.js';
 import { AtbClock } from './AtbClock.js';
 import { enemyPace, heroPace } from './atbRules.js';
+import { remixSpellOn } from './remixFight.js';
 import { applyOpening, endFirstStrike } from './remixOpening.js';
 import { playTurn, type QueueEntry, type StagedAction, type TurnHost, type TurnLog } from './remixTurn.js';
 
@@ -46,7 +48,8 @@ export class RemixBattleMachine implements BattleView {
   private readonly log: TurnLog = { messages: [], damageEvents: [], missed: false };
   private readonly host: TurnHost;
 
-  constructor(private readonly config: BattleConfig, readonly rules: AtbRules, private readonly rng: () => number = Math.random) {
+  constructor(private readonly config: BattleConfig, readonly rules: AtbRules, private readonly rng: () => number = Math.random,
+    battle: RemixBattleRules | undefined = RemixWorld.rules?.battle) {
     const spells = config.spells ?? [];
     this.party = config.party;
     this.partyById = new Map(config.party.map((c, i) => [partyId(i), c]));
@@ -62,12 +65,13 @@ export class RemixBattleMachine implements BattleView {
     const partyIds = this.party.map((_, i) => partyId(i));
     const isAlive = (id: string): boolean => (this.partyById.get(id)?.currentHp ?? this.enemies.find((e) => e.id === id)?.currentHp ?? 0) > 0;
     const executor = new SpellExecutor({ party: this.party, enemies: this.enemies, rng, addMessage: say, livingParty: () => this.livingParty,
-      livingEnemies: () => this.livingEnemies, partyById: this.partyById, addDamageEvent: damage }, spells);
+      livingEnemies: () => this.livingEnemies, partyById: this.partyById, addDamageEvent: damage,
+      enemySpellDamage: (cmd, spell, enemy) => (battle ? remixSpellOn(battle, cmd, spell, this.partyById.get(cmd.actorId), enemy, rng) : undefined) }, spells);
     this.host = {
       rules, rng, party: this.party, enemies: this.enemies, bossPatterns: config.bossPatterns ?? new Map(), log: this.log, turns: new Map(),
       targets: { partyIds, livingEnemyIds: () => this.livingEnemies.map((e) => e.id), isAlive, spells, rng },
       actions: {
-        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, executor,
+        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, rules, battle, executor,
         hit: { rng, enemies: this.enemies, partyMember: (id) => this.partyById.get(id), partyIds, say, damage, missed: () => { this.log.missed = true; } },
         canRun: config.canRun ?? true, runCertain: () => !!config.boosts?.alwaysEscape || this.firstStrike.size > 0,
         escape: () => { this.pending = 'escaped'; }, say, damage, missed: () => this.log.missed, lines: () => this.log.messages.map((m) => m.text),
@@ -209,9 +213,9 @@ export class RemixBattleMachine implements BattleView {
 
   /** The action ends: its actor's gauge starts again from empty, and a decided battle finishes. */
   private endStage(): void {
-    const id = this.onStage?.action.actorId;
+    const action = this.onStage?.action;
     this.onStage = null;
-    if (id) { this.clock.reset(id); this.waiting.delete(id); }
+    if (action) { this.clock.reset(action.actorId, action.nextFill); this.waiting.delete(action.actorId); }
     if (this.pending) this.finish(this.pending);
   }
 

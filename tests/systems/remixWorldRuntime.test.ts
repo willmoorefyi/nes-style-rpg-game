@@ -197,7 +197,7 @@ describe('pass RP2 F1: the classic gear follows the Remix table (RG 2, 6.3, 6.3a
 });
 
 describe('pass RP2 F2: only the monk and jester lines fight unarmed in Remix', () => {
-  it('a beastmaster gains from her whip; the monk is as in Classic; a promoted copy keeps the Remix record', () => {
+  it('a beastmaster gains from her whip; bare hands of the monk line are 0.6 of the Classic number (step B2); a promoted copy keeps the Remix record', () => {
     const bare = partyAttack(hero('beastmaster', 14));
     const monk = partyAttack(hero('monk', 14));
     RemixWorld.apply('remix');
@@ -206,7 +206,7 @@ describe('pass RP2 F2: only the monk and jester lines fight unarmed in Remix', (
     expect(unarmed).toBeLessThan(bare);   // no longer 2 x level
     expect(beast.equip('weapon', item('thorn_whip'))).not.toBe(false);
     expect(partyAttack(beast)).toBeGreaterThan(unarmed);
-    expect(partyAttack(hero('monk', 14))).toBe(monk);
+    expect(partyAttack(hero('monk', 14))).toBe(Math.floor(monk * 0.6));
     expect(ClassRegistry.getClass('jester')!.unarmedMartial).toBe(true);
     const up = hero('beastmaster', 14);
     expect(performUpgrade(up, ClassRegistry.getAllClasses())).toBe('Summoner');

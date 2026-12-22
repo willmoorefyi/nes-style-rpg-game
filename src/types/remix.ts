@@ -41,6 +41,16 @@ export interface RemixItemFields {
   drain?: number;
   pierce?: number;
   slay?: { chance: number; maxHp: number };
+  /** Step B2 (docs/REMIX_BATTLE_PLAN.md 2.2), written by the overlay from the weapon's family (a piece may give its
+   *  own): which stat the attack adds (absent: strength), the share of armour the strike passes, the gun rule's K, the
+   *  factor on the next fill after a Fight, and a gun's or crossbow's reload factor. */
+  attackStat?: 'finesse' | 'fixed';
+  piercePct?: number;
+  accuracyK?: number;
+  /** A finesse weapon counts this share of the wielder's agility against the strength. */
+  finesseAgility?: number;
+  recovery?: number;
+  reload?: number;
 }
 export interface RemixBonus { hp?: number; agility?: number; evade?: number; magicDefense?: number; hit?: number; crit?: number; attack?: number }
 
@@ -83,6 +93,28 @@ export interface RemixRules {
   text?: Array<[string, string]>;
   /** Each row gives its `lines` (both classes) a rule for its `families`. */
   weapons: Array<{ lines: string[]; families: string[] } & import('./classic.js').WeaponRule>;
+  /** Step B2: the hero-against-enemy formulas' numbers. */
+  battle?: RemixBattleRules;
+}
+export interface RemixFamilyRule { stat?: 'finesse' | 'fixed'; pierce?: number; recovery?: number; reload?: number }
+export interface RemixBattleRules {
+  /** A gun's shot grows by `strength / (strength + accuracyK)` (S7: Accuracy). */
+  accuracyK: number;
+  /** A spell's damage grows by `1 + INT / intScale`; a spell cast from an item uses `itemInt`. */
+  intScale: number;
+  itemInt: number;
+  /** Agility's share in a reload (S7). */
+  reloadAgility: number;
+  /** A finesse weapon adds half the better of strength and this share of agility. */
+  finesseAgility: number;
+  /** Every enemy's armour and ward until the types land (B3b). */
+  plain: { armour: number; ward: number };
+  /** Enemy HP factor by stage: random enemies, and bosses. */
+  enemyHp: Record<number, number>;
+  bossHp: Record<number, number>;
+  /** A damage spell's Remix power (absent: the spell's own). */
+  spellPower?: Record<string, number>;
+  families: Record<string, RemixFamilyRule>;
 }
 
 /** A classic piece's Remix numbers; `description` replaces the help line where numbers alone do not do. */

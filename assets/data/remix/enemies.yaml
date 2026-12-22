@@ -60,7 +60,7 @@ enemies:
   mummy: {stage: 4}
   cockatrice: {stage: 4}
   vampire: {stage: 4, boss: true}
-  lich: {stage: 4, boss: true}
+  lich: {stage: 4, boss: true, tempo: 0.5}
   wraith: {stage: 4}
   anaconda: {stage: 4}
   hyenadon: {stage: 4}

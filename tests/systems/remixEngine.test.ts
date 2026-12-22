@@ -160,7 +160,7 @@ describe('pass RE1: per-class weapon rules', () => {
     expect(ClassRegistry.getClass('knight')!.weaponRules).toBeUndefined();
   });
 
-  it('the berserker (D-RG10): the Masamune at 37 / hit 0 / crit 50; no weapon out-swings his Labrys (1,048 at level 34)', () => {
+  it('the berserker (D-RG10): the Masamune at 37 / hit 0 / crit 50; no weapon out-swings his Labrys (1,249 at level 34 by the formula of step B2)', () => {
     RemixWorld.apply('remix');
     const b = hero('berserker', 34, ['masamune']);
     const bare = hero('berserker', 34);
@@ -170,14 +170,14 @@ describe('pass RE1: per-class weapon rules', () => {
     const best = ItemRegistry.getAllByType('weapon').filter((w) => bare.canEquip(w))
       .map((w) => ({ id: w.id, s: swing(hero('berserker', 34, [w.id])) })).sort((x, y) => y.s - x.s)[0];
     expect(best.id).toBe('labrys');
-    expect(Math.round(best.s)).toBe(1048);
+    expect(Math.round(best.s)).toBe(1249);
     expect(partyCrit(hero('berserker', 34, ['long_rifle']))).toBe(0);   // he clubs with a gun
   });
 
-  it('the marksman: a rifleman with the Long Rifle has the fighter\'s four hits at level 34 (three with a knife\'s curve)', () => {
+  it('the marksman: a rifleman with the Long Rifle has three hits at level 34, from the piece\'s hit alone (step B2: a gun sets its own hits)', () => {
     RemixWorld.apply('remix');
-    expect(partyHits(hero('rifleman', 34, ['long_rifle']))).toBe(4);
-    expect(partyHitPercent(hero('rifleman', 34, ['long_rifle']))).toBe(109);
+    expect(partyHits(hero('rifleman', 34, ['long_rifle']))).toBe(3);
+    expect(partyHitPercent(hero('rifleman', 34, ['long_rifle']))).toBe(179);   // the piece's hit is 70 since B2
     expect(partyHitPercent(hero('rifleman', 34))).toBe(71);
     RemixWorld.apply('classic');
     expect(ClassRegistry.getClass('rifleman')!.weaponRules).toBeUndefined();

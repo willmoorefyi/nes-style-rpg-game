@@ -7,6 +7,7 @@
 import type { CharacterClassData, ItemData } from '../../types/index.js';
 import type { WeaponRule } from '../../types/classic.js';
 import type { RemixAccess, RemixAccessRow, RemixRetune } from '../../types/remix.js';
+import { withFamily } from './remixFamilies.js';
 
 /** The class ids a row of access.yaml names: both classes of its `lines`, the promoted class of its `promoted`. */
 export function classesOf(row: RemixAccessRow | undefined, access: RemixAccess): string[] {
@@ -52,7 +53,7 @@ export function classicGear(items: readonly ItemData[], access: RemixAccess): Ma
     if (item.type !== 'weapon' && item.type !== 'armor') continue;
     const usableBy = classicUsers(item, access);
     if (!usableBy) throw new Error(`remix/access.yaml: no family or classic row for ${item.id}`);
-    out.set(item.id, { ...retuned(item, access.retune?.[item.id]), usableBy, ownClass: true });
+    out.set(item.id, withFamily({ ...retuned(item, access.retune?.[item.id]), usableBy, ownClass: true }, access.rules?.battle));
   }
   return out;
 }

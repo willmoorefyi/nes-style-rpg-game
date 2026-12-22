@@ -15,6 +15,9 @@ export interface ClockUnit {
 }
 
 export type Speed = 'haste' | 'slow';
+/** A fill that is not the unit's usual one (step B2): a factor on its fill (a weapon's recovery), or another pace
+ *  altogether (a gun's reload). It holds until the gauge is next emptied. */
+export interface NextFill { factor?: number; pace?: number }
 export const FULL = 100;
 const EPSILON = 1e-6;
 
@@ -22,6 +25,7 @@ export class AtbClock {
   private readonly gauges = new Map<string, number>();
   private readonly speeds = new Map<string, { kind: Speed; until: number }>();
   private readonly held = new Set<string>();
+  private readonly nexts = new Map<string, NextFill>();
   private now = 0;
 
   constructor(private readonly rules: AtbRules, private readonly units: readonly ClockUnit[]) {
@@ -43,7 +47,8 @@ export class AtbClock {
     const scale = this.scale();
     if (!unit || !unit.active() || scale <= 0) return Infinity;
     const { min, max } = this.rules.fill;
-    const base = Math.min(max, Math.max(min, 1 / (unit.pace * scale)));
+    const next = this.nexts.get(id);
+    const base = Math.min(max, Math.max(min, (next?.factor ?? 1) / ((next?.pace ?? unit.pace) * scale)));
     const speed = this.speeds.get(id);
     return base / (speed ? this.rules[speed.kind].rate : 1);
   }
@@ -62,8 +67,11 @@ export class AtbClock {
 
   gauge(id: string): number { return this.gauges.get(id) ?? 0; }
   isFull(id: string): boolean { return this.gauge(id) >= FULL; }
-  /** Empty the gauge (an action ended, or the combatant fell). */
-  reset(id: string): void { this.gauges.set(id, 0); }
+  /** Empty the gauge (an action ended, or the combatant fell); `next`: the fill that follows is not the usual one. */
+  reset(id: string, next?: NextFill): void {
+    this.gauges.set(id, 0);
+    if (next) this.nexts.set(id, next); else this.nexts.delete(id);
+  }
   /** Set the gauge to a share of a fill, 0 to 1 (the opening). */
   set(id: string, share: number): void { this.gauges.set(id, FULL * Math.min(1, Math.max(0, share))); }
   /** A held gauge does not fill (the enemies of a first strike). */

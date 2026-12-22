@@ -4,6 +4,7 @@
  * turns (after the confusion roll); a hero's stored command is re-aimed if its target fell; the action resolves;
  * end-of-turn poison applies; the bosses' phases are checked. Pure logic on the battle's objects.
  */
+import type { NextFill } from './AtbClock.js';
 import type { Character } from '../../entities/Character.js';
 import type { AtbRules, StageKind } from '../../types/remix.js';
 import { checkBossPhases, resolveActionTarget, type BattleMessage, type TargetContext } from '../ActionResolution.js';
@@ -35,6 +36,8 @@ export interface StagedAction {
   missed: boolean;
   /** The boss phase lines this action brought on (also the last of `messages`): the view shows each with time stopped. */
   phase: BattleMessage[];
+  /** Step B2: the fill that follows this action when it is not the actor's usual one (a recovery, a reload). */
+  nextFill?: NextFill;
 }
 
 /** The lines and numbers of the action being resolved; the machine's deps write into it. */
@@ -79,7 +82,8 @@ export function playTurn(h: TurnHost, entry: QueueEntry): StagedAction {
   const phase: BattleMessage[] = [];
   for (const e of h.enemies) if (e.currentHp > 0) checkBossPhases(e, h.bossPatterns, (line) => { h.log.messages.push(line); phase.push(line); });
   return { actorId: entry.id, isEnemy: entry.isEnemy, kind: played.kind, seconds: stageSeconds(h.rules, played.kind, played.hits),
-    command, messages: [...h.log.messages], damageEvents: [...h.log.damageEvents], missed: h.log.missed, phase };
+    command, messages: [...h.log.messages], damageEvents: [...h.log.damageEvents], missed: h.log.missed, phase,
+    ...(played.next ? { nextFill: played.next } : {}) };
 }
 
 /** A hero's stored command, moved to a living target if its own fell while it waited. */

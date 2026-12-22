@@ -38,6 +38,11 @@ def _encounter_ids(encounters: list | None) -> set[str]:
     return {g["id"] for e in encounters or [] for g in e["groups"]}
 
 
+# A boss's tempo (docs/REMIX_ATB_CORE_PLAN.md 1; absent: 1). Step B2: Lich casts holds and sleeps; at tempo 1 the
+# reference parties win 15 to 19 % of his fight, at 0.5 45 to 54 %.
+TEMPO = {"lich": 0.5}
+
+
 def stages() -> tuple[dict[str, int], set[str], dict[int, int]]:
     enemies = yaml.safe_load((DATA / "enemies.yaml").read_text())
     rules = yaml.safe_load((DATA / "remix" / "treasure-rules.yaml").read_text())
@@ -94,7 +99,7 @@ def render() -> str:
     for s in range(1, 9):
         mine = [i for i, v in rows.items() if v == s]
         lines.append(f"  # G{s} ({len(mine)})")
-        lines += [f"  {i}: {{stage: {s}{', boss: true' if i in bosses else ''}}}" for i in mine]
+        lines += [f"  {i}: {{stage: {s}{', boss: true' if i in bosses else ''}{f', tempo: {TEMPO[i]}' if i in TEMPO else ''}}}" for i in mine]
     return "\n".join(lines) + "\n"
 
 

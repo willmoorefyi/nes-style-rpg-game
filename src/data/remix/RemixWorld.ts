@@ -13,6 +13,7 @@ import { foundText } from '../../systems/pickupText.js';
 import type { ItemData, MapNPC, ShopData } from '../../types/index.js';
 import { ClassRegistry } from '../ClassRegistry.js';
 import { classesOf, classicGear, lineOf, remixClasses } from './remixAccess.js';
+import { withFamily } from './remixFamilies.js';
 import type { AtbRules, EnemyAtb, GameMode, RemixAccess, RemixBonus, RemixDrops, RemixEnemyFile, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
 
 export { classesOf };
@@ -75,7 +76,7 @@ export function remixItem(rec: Record<string, unknown>, access: RemixAccess, uni
     stats: {}, ...rec, usableBy: classesOf(row, access), ownClass: true,
     ...(unique ? { unique: true, article: 'the' } : {}),
   });
-  return item.description ? item : { ...item, description: describe(item) };
+  return withFamily(item.description ? item : { ...item, description: describe(item) }, access.rules?.battle);
 }
 
 export class RemixWorld {

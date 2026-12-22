@@ -94,3 +94,14 @@ Plan and results: `docs/REMIX_ATB_CORE_PLAN.md` (sections 13 and 14).
 - The machine settles its lists on every step: a gauge that fills during an action joins the ready list or the queue then, in fill order. Do not move that back to the action's end (the order becomes id order and the heroes lose places).
 - `busy` is 2.5 since this step; after any change to the machine's ordering or the stage frames, re-run `ATB_REPORT=1 npx vitest run tests/balance/remixAtb.test.ts` and re-baseline.
 - `BattleFieldTargeting` keeps its cursor on the same target id when the target list changes under it.
+
+## The ATB battle, step B2: formulas, recovery, reload (2026-12-22)
+
+Plan, results and the decisions log: `docs/REMIX_BATTLE_SYSTEM_PLAN.md` (sections 2, 3 and 11).
+
+- Every number is in `rules.battle` of `assets/data/remix/access.yaml`: the constants, the plain enemy's `armour` / `ward`, `enemyHp` and `bossHp` by stage, `spellPower` overrides and the `families` table (`stat`, `pierce`, `recovery`, `reload`). `remixFamilies.withFamily` writes a family's rule onto the Remix item record; a piece's own field wins.
+- A hero's Fight on an enemy that carries `armour` goes through `src/battle/remix/remixFight.ts` (formulas in `remixDamage.ts`, pure); a hero's damage spell through the executor's `enemySpellDamage` hook. Enemy actions, heals and statuses are Classic's until B5.
+- A fixed piece (musket, pistol, crossbow): `stats.attack` is its whole damage number and `hit` sets its hits alone. Change either with the fit report beside you: `ATB_FIT=musket,pistol npx vitest run tests/balance/remixFit.test.ts` prints the attack that meets each piece's per-second target.
+- Recovery and reload are a `NextFill` given to `AtbClock.reset`; it holds until the gauge is next emptied. The first gauge is the usual one.
+- A boss's `tempo` is set in `TEMPO` of `assets-src/tools/remix_enemy_types.py` (then re-run the tool); `enemies.yaml` is its output.
+- Rates are measured against sparring foes (`tests/helpers/remixSpar.ts`): a real random fight is too short. Guardrails: `tests/balance/remixMatchups.test.ts` ("step B2 bands"), `remixAtb.test.ts`; unit tests: `tests/battle/remix/remixDamage.test.ts`, `remixFight.test.ts`.

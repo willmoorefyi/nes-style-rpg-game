@@ -7,6 +7,7 @@
  * parties also take the G8 pieces (the chest uniques) their class may hold. Spells: up to three a level of those the
  * class learns and a magic shop of the stage sells, damage and healing first.
  */
+import { armourFactor, armourMet } from '../../src/battle/remix/remixDamage.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { Character } from '../../src/entities/Character.js';
@@ -57,14 +58,15 @@ function available(stage: Stage): ItemData[] {
   return gear.filter((i) => !i.pending && (ids.has(i.id) ? (i.stage ?? 0) <= stage : stage === 8 && i.stage === 8));
 }
 
-/** The expected swing against a plain foe (absorb 10, evade 30): the weapon choice's measure. */
-function swing(c: Character): number {
-  const a = partyAttack(c), land = Math.min(1, Math.max(0, (168 + partyHitPercent(c) - 30) / 200));
-  return partyHits(c) * land * (Math.max(1, 1.5 * a - 10) + (partyCrit(c) / 200) * 1.5 * a);
+/** The expected damage of one Fight against a plain foe (armour `armour`, evade `evade`) by the Remix formula (step B2). */
+export function swing(c: Character, armour = 15, evade = 30): number {
+  const a = partyAttack(c), land = Math.min(1, Math.max(0, (168 + partyHitPercent(c) - evade) / 200));
+  const w = c.getEquipped('weapon');
+  return partyHits(c) * land * 1.5 * a * (1 + partyCrit(c) / 200) * armourFactor(armourMet(armour, w?.piercePct, w?.pierce));
 }
 
-function best(c: Character, slot: EquipmentSlot, pool: ItemData[], score: () => number): void {
-  let top = score(), pick: ItemData | null = null;
+function best(c: Character, slot: EquipmentSlot, pool: ItemData[], score: () => number, must = false): void {
+  let top = must ? -Infinity : score(), pick: ItemData | null = null;
   for (const item of pool) {
     if (slotOf(item) !== slot || !c.canEquip(item)) continue;
     const before = c.getEquipped(slot);
@@ -76,12 +78,21 @@ function best(c: Character, slot: EquipmentSlot, pool: ItemData[], score: () => 
   if (pick) c.equip(slot, pick);
 }
 
-export function remixMember(cls: string, stage: Stage, index = 0): Character {
+/** `o.weapon`: this piece whatever the stage sells; `o.families`: the weapon is the best of these families (a line's own
+ *  weapons are taken even when bare hands would score higher). */
+export function remixMember(cls: string, stage: Stage, index = 0, o: { weapon?: string; families?: string[] } = {}): Character {
   const id = stage >= 5 ? PROMOTED[cls] ?? cls : cls;
   const c = new Character({ name: `${id}${index}`, classData: ClassRegistry.getClass(id)!, level: STAGE_LEVEL[stage] });
   const pool = available(stage);
-  const home = HOME[cls];
-  best(c, 'weapon', home ? pool.filter((i) => home.includes(i.family ?? '')) : pool, () => swing(c));
+  const home = o.families ?? HOME[cls];
+  const forced = o.weapon ? ItemRegistry.getItem(o.weapon) : undefined;
+  // per action over the weapon's recovery: the choice a player makes by feel
+  const worth = (): number => {
+    const w = c.getEquipped('weapon');
+    return swing(c) / (w?.reload ? 1 + (w.reload - 1) * 0.6 : w?.recovery ?? 1);
+  };
+  if (forced) c.equip('weapon', forced);
+  else best(c, 'weapon', home ? pool.filter((i) => home.includes(i.family ?? '')) : pool, worth, !!home);
   for (const slot of ['armor', 'helmet', 'hands'] as EquipmentSlot[]) best(c, slot, pool, () => partyAbsorb(c));
   // the off hand: ammunition that suits the weapon if it raises the swing, else the best shield
   best(c, 'shield', pool, () => swing(c) * 1000 + partyAbsorb(c));

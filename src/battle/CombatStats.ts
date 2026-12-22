@@ -49,7 +49,7 @@ type BonusKey = 'hp' | 'agility' | 'evade' | 'magicDefense' | 'hit' | 'crit' | '
 
 /** The class's rule for the held weapon's family (pass RE1; Remix classes only), and a number under it. */
 function ruleOf(c: MemberView): WeaponRule | undefined {
-  const family = c.getEquipped('weapon')?.family;
+  const family = c.getEquipped('weapon')?.family ?? (isUnarmedMartial(c) ? 'unarmed' : undefined);   // step B2: bare hands have a row too
   return family ? c.classData.weaponRules?.[family] : undefined;
 }
 const under = (n: number, factor: number | undefined): number => (factor === undefined ? n : Math.floor(n * factor));
@@ -77,11 +77,17 @@ export function strikeTraits(c: Wearer): Pick<ItemData, 'bonusVsFamily' | 'eleme
   return { bonusVsFamily: weapon.bonusVsFamily ?? ammo.bonusVsFamily, element: weapon.element ?? ammo.element };
 }
 
-/** Weapon attack + ⌊STR/2⌋ + the TMPR buff; an unarmed Monk/Master gets ⌊STR/2⌋ + 2 × level. */
+/** Weapon attack + ⌊STR/2⌋ (Remix: by the weapon's `attackStat`) + the TMPR buff; an unarmed Monk/Master gets ⌊STR/2⌋ + 2 × level. */
 export function partyAttack(c: MemberView): number {
   const halfStr = Math.floor(c.baseStats.strength / 2);
   const weapon = c.getEquipped('weapon');
-  const base = isUnarmedMartial(c) ? halfStr + 2 * c.level : halfStr + under(weapon?.stats.attack ?? 0, ruleOf(c)?.attack);
+  const own = under(weapon?.stats.attack ?? 0, ruleOf(c)?.attack);
+  // step B2 (Remix records only): a finesse weapon adds the better of strength and agility; a gun's or crossbow's
+  // number is its own, raised a little by the wielder's strength ("Accuracy")
+  const stat = weapon?.attackStat;
+  const armed = stat === 'fixed' ? Math.floor(own * (1 + c.baseStats.strength / (c.baseStats.strength + (weapon?.accuracyK ?? Infinity))))
+    : stat === 'finesse' ? Math.floor(Math.max(c.baseStats.strength, c.baseStats.agility * (weapon?.finesseAgility ?? 1)) / 2) + own : halfStr + own;
+  const base = isUnarmedMartial(c) ? under(halfStr + 2 * c.level, ruleOf(c)?.attack) : armed;
   return base + c.getBuffAmount('attack') + (weapon ? gearBonus(c, 'attack') : 0);
 }
 
@@ -94,7 +100,9 @@ export function partyHitPercent(c: MemberView): number {
 
 /** 1 + ⌊hit% / 32⌋, doubled for an unarmed Monk/Master. */
 export function partyHits(c: MemberView): number {
-  const hits = 1 + Math.floor(Math.max(0, partyHitPercent(c)) / 32);
+  const weapon = c.getEquipped('weapon');
+  // step B2: a gun's or crossbow's hits come from the piece alone (S7)
+  const hits = 1 + Math.floor(Math.max(0, weapon?.attackStat === 'fixed' ? weapon.hit ?? 0 : partyHitPercent(c)) / 32);
   return hitsUnder(isUnarmedMartial(c) ? hits * 2 : hits, c.getBuffAmount(HIT_MULT));
 }
 

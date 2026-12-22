@@ -17,7 +17,9 @@ import { executeFight, type PhysicalHitDeps } from '../physicalHit.js';
 import type { SpellExecutor } from '../SpellExecutor.js';
 import { isProtected } from '../SpellStatus.js';
 import type { DamageEvent, EnemyInstance } from '../types.js';
-import type { AtbClock, Speed } from './AtbClock.js';
+import type { AtbClock, NextFill, Speed } from './AtbClock.js';
+import type { AtbRules, RemixBattleRules } from '../../types/remix.js';
+import { executeRemixAttack, fillAfterFight, remixHits } from './remixFight.js';
 
 export interface ActionDeps {
   party: readonly Character[];
@@ -27,6 +29,9 @@ export interface ActionDeps {
   inventory: Inventory | undefined;
   rng: () => number;
   clock: AtbClock;
+  rules: AtbRules;
+  /** Step B2: the Remix formulas' numbers (absent: the classic formulas, a normal fill after every action). */
+  battle: RemixBattleRules | undefined;
   hit: PhysicalHitDeps;
   executor: SpellExecutor;
   canRun: boolean;
@@ -42,7 +47,7 @@ export interface ActionDeps {
 }
 
 /** What the stage plays for an action, and its hits (the stage's time grows with them). */
-export interface Played { kind: StageKind; hits: number }
+export interface Played { kind: StageKind; hits: number; next?: NextFill }
 const one = (kind: StageKind): Played => ({ kind, hits: 1 });
 
 export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boolean): Played {
@@ -55,10 +60,15 @@ export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boole
   if (cmd.type === 'item') return item(d, cmd);
   const enemy = isEnemy ? d.enemies.find((e) => e.id === cmd.actorId) : undefined;
   const hero = isEnemy ? undefined : d.partyById.get(cmd.actorId);
-  const hits = enemy ? enemyHits(enemy) : hero ? partyHits(hero) : 1;
-  executeFight(d.hit, cmd, isEnemy);
+  const target = hero && cmd.type === 'fight' ? d.enemies.find((e) => e.id === cmd.targetId) : undefined;
+  const remix = !!d.battle && target?.data.armour !== undefined;   // step B2: a hero on a Remix enemy copy
+  const hits = enemy ? enemyHits(enemy) : hero ? (remix && target ? remixHits(hero, target) : partyHits(hero)) : 1;
+  if (remix && cmd.targetId) executeRemixAttack(d.hit, cmd.actorId, cmd.targetId);
+  else executeFight(d.hit, cmd, isEnemy);
   if (cmd.type === 'slam') return one('special');
-  return d.missed() ? one('lost') : { kind: isEnemy ? 'enemyFight' : 'heroFight', hits };
+  // the weapon's recovery or reload follows the swing, landed or not
+  const next = hero ? fillAfterFight(hero.getEquipped('weapon'), hero.stats.agility, d.rules, d.battle) : undefined;
+  return d.missed() ? { ...one('lost'), next } : { kind: isEnemy ? 'enemyFight' : 'heroFight', hits, next };
 }
 
 function run(d: ActionDeps, cmd: BattleCommand): Played {

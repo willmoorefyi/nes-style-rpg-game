@@ -10,8 +10,11 @@ import { RemixWorld } from './RemixWorld.js';
 export function remixEnemy(e: EnemyData, rules: RemixRules | null): EnemyData {
   if (!rules) return e;
   const atb = RemixWorld.enemyAtb(e.id);
-  return { ...e, stats: { ...e.stats, hp: Math.ceil(e.stats.hp * rules.enemyHp) }, damageScale: rules.enemyDamage,
-    poisonCap: rules.enemyPoisonCap, ...(atb ? { atb } : {}) };
+  const b = rules.battle;
+  // step B2: HP by the enemy's stage (bosses by their own table), and the plain armour and ward
+  const hp = b && atb ? (atb.boss ? b.bossHp : b.enemyHp)[atb.stage] ?? rules.enemyHp : rules.enemyHp;
+  return { ...e, stats: { ...e.stats, hp: Math.ceil(e.stats.hp * hp) }, damageScale: rules.enemyDamage,
+    poisonCap: rules.enemyPoisonCap, ...(atb ? { atb } : {}), ...(b ? { armour: b.plain.armour, ward: b.plain.ward } : {}) };
 }
 
 export function remixRewards<B extends { xp: number; gold: number }>(boosts: B, rules: RemixRules | null): B {

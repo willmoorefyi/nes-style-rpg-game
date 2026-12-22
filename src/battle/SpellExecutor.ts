@@ -22,6 +22,8 @@ export interface SpellExecutorDeps {
   /** Maps unique party IDs (party_0, party_1, ...) to their Character */
   partyById: Map<string, Character>;
   addDamageEvent: (event: DamageEvent) => void;
+  /** Step B2: a Remix battle's own damage for a spell on an enemy (absent, or undefined: the classic formula). */
+  enemySpellDamage?: (cmd: BattleCommand, spell: SpellData, enemy: EnemyInstance) => number | undefined;
 }
 
 // Fallback buff amounts when a spell has no `power`: FOG +8 absorb, INVS +40 evade, TMPR +14 attack,
@@ -187,12 +189,10 @@ export class SpellExecutor {
     for (const target of targets) {
       if ('data' in target) {
         const enemy = target;
-        const { damage } = magicDamage(info, {
-          magicDefense: enemy.data.stats.magicDefense,
-          weakness: enemy.data.weakness,
-          resist: enemy.data.resist,
+        const damage = (isEnemy ? undefined : this.deps.enemySpellDamage?.(cmd, spell, enemy)) ?? magicDamage(info, {
+          magicDefense: enemy.data.stats.magicDefense, weakness: enemy.data.weakness, resist: enemy.data.resist,
           elementalProfile: enemy.data.elementalProfile,
-        }, this.deps.rng);
+        }, this.deps.rng).damage;
         setEnemyHp(enemy, Math.max(0, enemy.currentHp - damage));
         this.deps.addMessage(`${enemy.displayName} takes ${damage} damage!`);
         this.deps.addDamageEvent({ targetId: enemy.id, damage, isHeal: false, isCrit: false, spellElement: spell.element });

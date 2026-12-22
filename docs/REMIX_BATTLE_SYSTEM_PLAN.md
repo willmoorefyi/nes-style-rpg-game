@@ -104,7 +104,7 @@ Each step ends on `npm run play`; B1 and B5 get their own plan and review.
 | B0 | The text fix and the `rng` parameter; Remix kits by stage (parties S and R); the harness's Remix mode on the turn-based fight; the Classic replay hash; the `BattleView` interface | Seeded turn-based Remix fights replay; Classic hash recorded; no behaviour change |
 | B1 (own plan) | ATB core: machine, clock, Wait mode, gauges, a text timeline (the icons are an art ask), Fight, Magic, Item, Run, statuses, Haste and Slow, openings on gauges, boss tempo, **a per-stage enemy tempo** (enemies act about once per average hero action at every stage), `checkBossPhases` at turn boundaries, five heroes; classic damage; the clock harness | The pinned fill times and round-concept tests of 4.1 to 4.8; RE1's six fights within 15 points of their turn-based win rates; every `bossPhases` fight completes in the harness; a browser battle |
 | B3a (beside B1) | The time-free half of the enemy types: stages, the types script, the calls for stages 6 to 8 and bosses, the per-action match-up table | `--check`; every enemy has a row |
-| B2 | Formulas, recovery, reload, the retune, enemy HP by actions to kill; every enemy plain | Section 3's bands |
+| B2 (done, section 11) | Formulas, recovery, reload, the retune, enemy HP by actions to kill; every enemy plain | Section 3's bands |
 | B3b | Types switched on; the player's view | The three-view match-up table; the fights |
 | B4 | Rows and reach on both sides, openings, stagger, the layout's rear band | Sections 4 and 5; layout fit tests |
 | B5 (own plan) | The heroes' side and heals | Its bands |
@@ -142,3 +142,44 @@ Each step ends on `npm run play`; B1 and B5 get their own plan and review.
 6. Stagger: single-target only, a reachable band (10 to 18 %), no bulwark key, the freeze and stacking rules.
 7. Rows: by call and the existing `attack: ranged`, not by a rule; rear on rear and the layout are stated.
 8. The tech-debt findings are corrected to what the code does.
+
+## 11. B2 result (2026-12-22)
+
+Built: the Remix formulas for a hero's Fight and damage spell on an enemy, weapon recovery, reload, the family table, the gun and heavy retune, enemy HP by stage, the plain enemy. Enemy attacks and spells on heroes, heals and statuses are unchanged (B5). Classic is unchanged (its replay hash test passes).
+
+**Where it lives.** `rules.battle` in `assets/data/remix/access.yaml` (the constants, `plain`, `enemyHp`, `bossHp`, `spellPower`, `families`); `src/data/remix/remixFamilies.ts` writes a family's rule onto the Remix item record; `src/battle/remix/remixDamage.ts` (pure formulas), `remixFight.ts` (the Fight, the spell, the fill after a Fight); `AtbClock.reset(id, next)` carries the one-off fill; `CombatStats.partyAttack / partyHits` read `attackStat`; `SpellExecutor` has an optional `enemySpellDamage` hook that only the Remix machine sets.
+
+**Measured** (party R unless said; `ATB_REPORT=1 npx vitest run tests/balance/remixMatchups.test.ts tests/balance/remixAtb.test.ts`, `ATB_FIT=1 npx vitest run tests/balance/remixFit.test.ts`):
+
+| | G2 | G5 | G8 |
+|---|---|---|---|
+| Random fight, median seconds | 15 | 21 | 24 |
+| Hero actions per enemy killed | 2.7 | 3.17 | 3.44 |
+| Wins | 100 % | 100 % | 100 % |
+| Musket: actions per warrior action (steady) | 0.54 | 0.69 | 0.75 |
+| Crossbow | 0.59 | 0.77 | 0.83 |
+| Knife (thief) | 1.52 | 1.7 | 1.44 |
+| Axe (barbarian) | 0.86 | 0.88 | 0.89 |
+| Thief per warrior action in real fights | 1.59 | 1.75 | 1.57 |
+
+Per second against the stage sword, steady state: musket 0.79 to 0.84 at every stage (band 0.75 to 0.85), pistol 0.78 to 0.81, crossbow 0.85 to 0.9 at G1, G5, G8 (0.69 at G4, 0.77 at G7), bow 0.85 to 1.01, whip 0.86 to 1.01, the top heavy pieces 1.0, claws 0.97 to 1.22. No hero is over 1.25.
+
+Spells, the black mage's damage to one target over the warrior's swing: FIRE 1.06 at G1, ICE 0.87 at G2; the newest all-enemy spell 0.32 to 0.37 a target at G3 and G4, 0.3 to 0.36 at G5 to G8.
+
+Reference fights on ATB (wins S / R, median seconds): Garland 100 / 100 (27, 26); nine pirates 100 / 100 (19, 17); Astos 65.5 / 70 (30, 25); the Vampire 91.5 / 99.5 (17, 16); Lich 39 / 49 (34, 34); the Ashen Queen 87.5 / 87 (22, 23); the Tusk King 100 / 100 (36, 36); Lord Nocturne 100 / 100 (36, 37).
+
+**B2 decisions log.**
+
+1. **Reload is a factor, not seconds.** The clock is relative to the battle on the field (decision of B1), so a reload in seconds would be a different share of a fight at each stage. A piece's reload is `reload` fills of a hero of its stage's reference agility (musket 3.0, crossbow 2.6, pistol 2.1), shortened by the wielder's agility by `(100 + 0.25 x AGI) / (100 + 0.25 x ref)`. The reference party's mean agility includes its fast lines, so 3.0 fills is about 1.3 to 1.85 warrior fills.
+2. **A gun's hits are the piece's** (`1 + floor(hit / 32)`): Matchlock 1, Arquebus 2, the Long Rifle 3. The marksman rule stays for the land roll only.
+3. **"Accuracy"**: a fixed piece's attack is `weapon x (1 + STR / (STR + 150))`, as ruled.
+4. **Finesse** counts agility at 0.75 (`finesseAgility`): at 1.0 the thief lines' pieces fitted to negative attack numbers.
+5. **Bare hands** of the monk and jester lines are 0.6 of the Classic number (a `rules.weapons` row on the `unarmed` family) and recover in 0.85: at 1.0 a monk dealt 1.5 to 2.75 times the warrior per second.
+6. **Enemy HP by stage** (`enemyHp` 1.3, 2.2, 2.1, 1.9, 1.7, 2.5, 2.5, 3.6 for stages 1 to 8). An enemy takes about 3 hero actions and a random fight 15 to 25 s. The plan's "2 to 3 actions" and "10 to 20 s" do not both hold under the queue's pace; the actions were kept and the seconds given up (guardrail bands 2 to 4 actions).
+7. **Boss HP** x1.5, stage 4 x1.75, stage 5 x2.5 (the Ashen Queen was won 99 % of the time at 1.5).
+8. **Lich's tempo is 0.5** (`TEMPO` in `assets-src/tools/remix_enemy_types.py`): his holds and sleeps at tempo 1 left the reference parties 15 to 19 %; his HP hardly moves that number.
+9. **Spell power overrides** (`spellPower`): one `intScale` (100) cannot serve the first spells and the late ones, so FIRE and LIT are 16, ICE 40, FIR2 and LIT2 22, ICE2 26, FIR3 42. After G2 the first single-target spells fall to 0.05 to 0.35 of a swing: single-target damage magic for the late game is the abilities pass's.
+10. **The cap guardrail was re-baselined**: thief per warrior action is now the agility cap times the knife's recovery (band 1.5 to 1.8, was 1.35 to 1.65). `busy` stays 2.5; the mean wait is 1.5 to 2.1 s.
+11. **A gun is loaded at the start**, and a random fight is one or two actions a hero, so in short fights a gunner's opening shot decides his share; the steady rates above are measured against sparring foes (`tests/helpers/remixSpar.ts`).
+12. **Not retuned**: the finesse pieces (rapier 0.66 to 0.82, knife 0.59 at G4, chakram 0.81 to 0.92 per second) and the Classic heavy pieces (the barbarian's known axe gap at G2 to G4); the stage-4 pieces sit low (Arbalest 0.69, War Hammer 0.67) because the stage-4 warrior baseline is strong. The four easy reference fights (Garland, the pirates, the Tusk King, Lord Nocturne) stay at 100 %: the final aim of every boss fight is B5's, with the heroes' side.
+13. **The turn-based path** (kept for Chaos until B6) sees the new attack stats and HP tables but not the armour formula, recovery or reload; `tests/balance/remixReference.test.ts` was re-baselined and is a reference, not a target.
