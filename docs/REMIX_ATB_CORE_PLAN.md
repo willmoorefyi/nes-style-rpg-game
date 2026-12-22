@@ -182,3 +182,15 @@ Active mode with its Config row; the timeline; then B2 (formulas, recovery, relo
 ## 10. Settled (user, 2026-12-21)
 
 The cross-stage gap is left as the model gives it (no second constant). Level-up lines show only after the battle.
+
+## 11. B1a result (2026-12-21)
+
+Built as section 2, headless; no scene uses it yet (B1b), so a Remix battle in the game still runs on the classic machine.
+
+- **Files.** `assets/data/remix/atb.yaml`; `src/battle/remix/` (`atbRules.ts`, `AtbClock.ts`, `RemixBattleMachine.ts`, `remixTurn.ts`, `remixActions.ts`, `remixOpening.ts`, `atbPredict.ts`); `remix/enemies.yaml` gains `boss: true` (47 enemies no encounter table lists) and `stages:` (each stage's median agility over its other enemies); `RemixWorld.atb` and `RemixWorld.enemyAtb`; `remixEnemy` puts `atb` on its copies. Harness `tests/helpers/remixAtb.ts`; tests `tests/battle/remix/` (34) and `tests/balance/remixAtb.test.ts` (verify tier).
+- **The fit.** `busy` (B) is 2.1, not the 1.5 to 1.9 of the simulation: real fights thin out as enemies fall, so the stage is busy 0.80 to 0.88 of the time at that value. Thief per warrior action 1.46, 1.42, 1.43 at stages 2, 5, 8 (band 1.35 to 1.55); mean wait in the queue 1.4 to 2.2 s.
+- **Relative speed.** A hero's actions per enemy action on-level: 1.10, 0.92, 0.90 (band 0.9 to 1.3; the low edge at stage 8). Cross-stage, reported: level 34 in a stage-2 area 2.16; level 6 against stage 7, 0.33 (and no win).
+- **Length.** A random four at stages 2, 5, 8: 16.6, 26.7, 17.6 s (the plan's 20 to 60: stages 2 and 8 are short with today's HP; B2 raises it). The longest reference fight is 70 s.
+- **Deviations.** (1) A boss's pace is `tempo x ref(stage)^0.45`, the reference party's mean agility compressed, not the mean of its heroes' paces (one table instead of two; 2 to 3 % apart). (2) A fallen hero's waiting action is dropped when the hero falls, not at its turn boundary (the same result; the held item is free at once). (3) `readAtbRules` is called by whoever builds the machine, not by `RemixWorld.install` (`data/` does not import `battle/`). (4) Haste on a slowed combatant takes the Slow off, and the other way round.
+- **Found.** The classic balance harness (`runBattle`) never gave enemies their data `ai`, so every boss in it only fights. The turn-based Remix reference of B0 was recorded that way; it is re-recorded with `enemyAi: true` (Astos 99.7 / 92.7 -> 75.7 / 45.3 %, Lich 86.3 / 57 -> 56.7 / 22.3 %, the Ashen Queen 96.7 / 83 -> 99.7 / 93.3 %). The Classic balance tests are left as they are (their pins were measured without it).
+- **For B2.** The caster bosses are harder on ATB than turn-based with the same formulas: Astos 52.5 / 31 % (S / R), Lich 20 / 7 %, the Ashen Queen 82 / 63.5 %, the Vampire 89.5 / 96.5 %; the four others 100 %. A boss paced at the reference party's mean acts about 1.1 times per hero action, and party S is slower than party R. The levers are the boss `tempo` in `remix/enemies.yaml` (none set yet) and B2's formulas and HP.

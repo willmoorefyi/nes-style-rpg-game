@@ -17,6 +17,7 @@ import type { Character } from '../../src/entities/Character.js';
 import { Inventory } from '../../src/entities/Inventory.js';
 import type { EnemyData, SpellData } from '../../src/types/index.js';
 import { fighterCommands } from './fighterPolicy.js';
+import { dataDrivenAI } from '../../src/battle/enemyAiPattern.js';
 
 export type Policy = 'careless' | 'sensible' | 'sleep' | 'fighter';
 
@@ -91,6 +92,9 @@ export interface RunOptions {
   maxRounds?: number;
   /** A boss form chain (`formChain`), for a fight with forms. */
   forms?: EnemyData[];
+  /** Give each enemy its data `ai` (its spells), as the battle scene does. Off by default: the classic balance tests
+   *  were measured without it (found 2026-12-21; their bosses only Fight). */
+  enemyAi?: boolean;
 }
 
 /**
@@ -103,6 +107,7 @@ export function runBattle(party: Character[], enemies: EnemyData[], spells: Spel
   const inventory = new Inventory();
   if (potions.n > 0) inventory.add('potion', potions.n);
   const bsm = new BattleStateMachine({ party, enemies, spells, inventory, canRun: false, forms: opts.forms }, rng);
+  if (opts.enemyAi) enemies.forEach((e, i) => { const ai = e.ai ? dataDrivenAI(e.ai, spells) : null; if (ai) bsm.setEnemyAI(i, ai); });
   bsm.startBattle();
   bsm.advanceFromIntro();
   const enemyTurns = new Map<string, number>();

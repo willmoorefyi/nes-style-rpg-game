@@ -1,0 +1,131 @@
+/**
+ * Resolving one Remix action (docs/REMIX_ATB_CORE_PLAN.md 2): Fight, Magic, Item and Run through the classic
+ * functions, and the two things Remix does its own way: FAST and SLOW act on the clock (Haste and Slow) instead of the
+ * hit multiplier, and Run is certain inside a first strike's window. Returns the kind of action the stage plays.
+ */
+import type { Character } from '../../entities/Character.js';
+import type { Inventory } from '../../entities/Inventory.js';
+import type { SpellData } from '../../types/index.js';
+import type { StageKind } from '../../types/remix.js';
+import { ItemEffects } from '../../systems/ItemEffects.js';
+import { calculateRunChance, type BattleCommand } from '../BattleCommands.js';
+import { enemyHits, partyHits, partyMagicDefense } from '../CombatStats.js';
+import { castConfusedFire } from '../confusion.js';
+import { DEFAULT_SPELL_ACCURACY, statusHits } from '../DamageFormula.js';
+import { castLine, chargeStops, silenceStops } from '../itemCast.js';
+import { executeFight, type PhysicalHitDeps } from '../physicalHit.js';
+import type { SpellExecutor } from '../SpellExecutor.js';
+import { isProtected } from '../SpellStatus.js';
+import type { DamageEvent, EnemyInstance } from '../types.js';
+import type { AtbClock, Speed } from './AtbClock.js';
+
+export interface ActionDeps {
+  party: readonly Character[];
+  enemies: readonly EnemyInstance[];
+  partyById: ReadonlyMap<string, Character>;
+  spells: readonly SpellData[];
+  inventory: Inventory | undefined;
+  rng: () => number;
+  clock: AtbClock;
+  hit: PhysicalHitDeps;
+  executor: SpellExecutor;
+  canRun: boolean;
+  /** The Escape boost, or a first strike's window: Run cannot fail. */
+  runCertain: () => boolean;
+  escape: () => void;
+  say: (text: string) => void;
+  damage: (e: DamageEvent) => void;
+  /** A physical attack of this action missed. */
+  missed: () => boolean;
+  /** The lines this action has said so far. */
+  lines: () => readonly string[];
+}
+
+/** What the stage plays for an action, and its hits (the stage's time grows with them). */
+export interface Played { kind: StageKind; hits: number }
+const one = (kind: StageKind): Played => ({ kind, hits: 1 });
+
+export function resolveCommand(d: ActionDeps, cmd: BattleCommand, isEnemy: boolean): Played {
+  if (cmd.type === 'run') return run(d, cmd);
+  if (cmd.confused) {
+    castConfusedFire({ enemies: d.enemies, spell: d.spells.find((s) => s.id === 'fire'), rng: d.rng, say: d.say, damage: d.damage }, cmd);
+    return one('single');
+  }
+  if (cmd.type === 'magic') return magic(d, cmd, isEnemy);
+  if (cmd.type === 'item') return item(d, cmd);
+  const enemy = isEnemy ? d.enemies.find((e) => e.id === cmd.actorId) : undefined;
+  const hero = isEnemy ? undefined : d.partyById.get(cmd.actorId);
+  const hits = enemy ? enemyHits(enemy) : hero ? partyHits(hero) : 1;
+  executeFight(d.hit, cmd, isEnemy);
+  if (cmd.type === 'slam') return one('special');
+  return d.missed() ? one('lost') : { kind: isEnemy ? 'enemyFight' : 'heroFight', hits };
+}
+
+function run(d: ActionDeps, cmd: BattleCommand): Played {
+  const runner = d.partyById.get(cmd.actorId);
+  const chance = !d.canRun || !runner ? 0 : d.runCertain() ? 1
+    : calculateRunChance(runner.stats.luck, runner.level, d.enemies.filter((e) => e.currentHp > 0).length);
+  if (chance > 0 && (chance >= 1 || d.rng() < chance)) {
+    d.say('Escaped!');
+    d.escape();
+  } else d.say('Cannot escape!');
+  return one('run');
+}
+
+function magic(d: ActionDeps, cmd: BattleCommand, isEnemy: boolean): Played {
+  const spell = d.spells.find((s) => s.id === cmd.spellId);
+  const caster = isEnemy ? d.enemies.find((e) => e.id === cmd.actorId) : d.partyById.get(cmd.actorId);
+  const speed: Speed | null = spell?.effect === 'buff_speed' ? 'haste' : spell?.effect === 'debuff_speed' ? 'slow' : null;
+  if (spell && caster && speed) speedSpell(d, cmd, spell, caster, isEnemy, speed);
+  else d.executor.execute(cmd, isEnemy);
+  // a cast that never went off (silence, no charge, a fallen ally) has no cast line: it plays as a lost turn
+  const name = !caster ? '' : 'data' in caster ? caster.displayName : caster.name;
+  if (!spell || !caster || !d.lines().includes(castLine(name, spell, cmd))) return one('lost');
+  if (spell.effect === 'revive') return one('revive');
+  return one(spell.targeting === 'all' || spell.targeting === 'all_allies' ? 'all' : 'single');
+}
+
+/**
+ * FAST and SLOW in Remix: the classic gates (silence, a fallen ally, the charge) and the cast line, then Haste on the
+ * caster's side or Slow on the other, each target of Slow rolling as a status spell does.
+ */
+function speedSpell(d: ActionDeps, cmd: BattleCommand, spell: SpellData, caster: Character | EnemyInstance, isEnemy: boolean,
+  speed: Speed): void {
+  const say = d.say;
+  const name = 'data' in caster ? caster.displayName : caster.name;
+  if (silenceStops(caster, name, cmd, isEnemy, say)) return;
+  const own = speed === 'haste';
+  const side = (enemySide: boolean): Array<{ id: string; t: Character | EnemyInstance }> => enemySide
+    ? d.enemies.map((t) => ({ id: t.id, t })) : [...d.partyById].map(([id, t]) => ({ id, t }));
+  const pool = side(own ? isEnemy : !isEnemy);
+  const wanted = spell.targeting === 'self' ? cmd.actorId : cmd.targetId;
+  const chosen = wanted ? pool.filter((x) => x.id === wanted) : pool;
+  const fallen = chosen.length === 1 && wanted && chosen[0].t.currentHp <= 0 ? chosen[0].t : null;
+  if (fallen && own) return say(`${'data' in fallen ? fallen.displayName : fallen.name} has fallen. No effect!`);
+  if (chargeStops(caster, spell, cmd, isEnemy, say)) return;
+  say(castLine(name, spell, cmd));
+  for (const { id, t } of chosen) {
+    if (t.currentHp <= 0) continue;
+    const who = 'data' in t ? t.displayName : t.name;
+    if (!own) {
+      const md = 'data' in t ? t.data.stats.magicDefense : partyMagicDefense(t);
+      const hit = statusHits(spell.accuracy ?? DEFAULT_SPELL_ACCURACY, md, d.rng);
+      if (!hit || isProtected(t, spell)) { say(`${who} is unaffected.`); continue; }
+    }
+    const done = d.clock.setSpeed(id, speed);
+    say(done === 'cancelled' ? `${who}'s speed returns to normal.` : `${who} is ${own ? 'hasted' : 'slowed'}!`);
+  }
+}
+
+/** The Item command: the classic silence rule (MUTE blocks Item), then the item's effect on the target. */
+function item(d: ActionDeps, cmd: BattleCommand): Played {
+  const user = d.partyById.get(cmd.actorId);
+  const target = cmd.targetId ? d.partyById.get(cmd.targetId) : undefined;
+  if (!cmd.itemId || !target || !d.inventory) { d.say('Cannot use item.'); return one('lost'); }
+  if (user?.statusTracker.has('silence')) { d.say(`${user.name} is silenced!`); return one('lost'); }
+  const wasDown = target.currentHp <= 0;
+  const result = ItemEffects.applyItemEffect(cmd.itemId, target, d.inventory);
+  d.say(/[.!?]$/.test(result.message) ? result.message : `${result.message}!`);
+  if (!result.success) return one('lost');
+  return one(wasDown && target.currentHp > 0 ? 'revive' : 'single');
+}

@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const REMIX = ['src/data/remix/', 'src/types/remix.ts', 'src/systems/remixDrops.ts', 'src/scenes/ModeSelectScene.ts', 'src/data/RemixGear.ts'];
+const REMIX = ['src/data/remix/', 'src/battle/remix/', 'src/types/remix.ts', 'src/systems/remixDrops.ts', 'src/scenes/ModeSelectScene.ts', 'src/data/RemixGear.ts'];
 /** The classic files that may import a Remix module (types included), and why. */
 const ALLOWED: Record<string, string> = {
   'src/core/Game.ts': 'loads the Remix files; holds and applies the game mode',

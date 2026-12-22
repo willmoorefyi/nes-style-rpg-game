@@ -5,11 +5,13 @@
  */
 import type { EnemyData } from '../../types/index.js';
 import type { RemixRules } from '../../types/remix.js';
+import { RemixWorld } from './RemixWorld.js';
 
 export function remixEnemy(e: EnemyData, rules: RemixRules | null): EnemyData {
   if (!rules) return e;
+  const atb = RemixWorld.enemyAtb(e.id);
   return { ...e, stats: { ...e.stats, hp: Math.ceil(e.stats.hp * rules.enemyHp) }, damageScale: rules.enemyDamage,
-    poisonCap: rules.enemyPoisonCap };
+    poisonCap: rules.enemyPoisonCap, ...(atb ? { atb } : {}) };
 }
 
 export function remixRewards<B extends { xp: number; gold: number }>(boosts: B, rules: RemixRules | null): B {

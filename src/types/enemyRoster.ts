@@ -50,6 +50,8 @@ export interface EnemyRosterFields {
   damageScale?: number;
   /** Remix only (set on a battle's copies): the most a poison tick takes from it (the lesser of 5 % and this). */
   poisonCap?: number;
+  /** Remix only (set on a battle's copies; remix/enemies.yaml): what the ATB clock needs to pace it. */
+  atb?: import('./remix.js').EnemyAtb;
   /** Pass CG-4: the NES formation surprise rate of the groups it leads (default 4; openingRound.ts, D-CG8). */
   surprise?: number;
   /** The bestiary number and order: FF1's spec number 1-128, or 129 on for a site boss (`baseEnemy`). */

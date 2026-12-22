@@ -63,3 +63,13 @@ Plan, review fixes, decisions and measurements: `docs/REMIX_ENGINE_PLAN.md` (sec
 - **Weapon rules.** `remixClasses` writes `weaponRules` (family -> attack / hit / crit factors, or a `hitPercent` curve) onto the Remix class records; `CombatStats.ts` reads them, so the shop, the card and the battle agree. Now: the barbarian line off the axe and hammer, the arquebusier line's marksman curve with a gun. A new weapon family needs a row for the barbarian.
 - **Traits.** Item fields `bonus`, `ammoFor`, `onHit`, `drain`, `pierce`, `slay` (`types/remix.ts`, validated in `schemaValidationItems.ts`) beside the classic `bonusVsFamily`, `element`, `battleSpell`, `resist`. Worn bonuses: `gearBonus`; a strike's element and family: `strikeTraits`; after a hit: `src/battle/weaponTraits.ts`. `RemixWorld.describe` names only wired traits; the invariant test in `tests/systems/remixEngine.test.ts` fails on a trait that is neither wired, descriptive nor waiting.
 - **Scenarios.** `remix_five_battle`, `remix_five_field`.
+
+## The ATB battle, step B1a: the headless machine (2026-12-21)
+
+Plan and results: `docs/REMIX_ATB_CORE_PLAN.md` (section 11). Not yet played by a scene (step B1b).
+
+- `src/battle/remix/`: `RemixBattleMachine` (`begin`, `update(dt)`, `ready`, `submit`, `defer`, `freeItems`, `listOpen`, `paused`), `AtbClock`, the turn boundary (`remixTurn.ts`), the action resolver with FAST / SLOW as Haste / Slow (`remixActions.ts`), the openings on gauges, `atbPredict`. It calls the classic formulas, statuses, spells, AI and rewards; `BattleStateMachine.ts` gains nothing.
+- Numbers: `assets/data/remix/atb.yaml` (`busy`, the clamps, `ref` by stage, Haste and Slow, the stage frames). `ref` is party R's mean agility by stage and is pinned by `tests/battle/remix/atbRules.test.ts`: when a class's agility growth or the kits change, copy the test's measured values into the file.
+- `remix/enemies.yaml` is generated (`python3 -I assets-src/tools/remix_enemy_types.py`): stage, `boss`, the stages' median agility. A boss's speed is its `tempo` (default 1), a hand field the tool does not write yet: add it to the tool when the first boss needs one.
+- Balance: `tests/helpers/remixAtb.ts` (`runAtbBattle`, a per-action `sensible` policy), `tests/balance/remixAtb.test.ts` (guardrails; `ATB_REPORT=1` prints the measurements), the fights of `tests/helpers/remixFights.ts`.
+- `runBattle`'s `enemyAi: true` gives enemies their spells in the turn-based harness (off for the Classic balance tests, which were measured without it).

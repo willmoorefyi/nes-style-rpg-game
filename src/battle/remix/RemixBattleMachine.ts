@@ -1,0 +1,250 @@
+/**
+ * The Remix battle (docs/REMIX_ATB_CORE_PLAN.md 1.2, 2): gauges fill in battle time, a ready hero is given a command,
+ * and one action at a time takes the stage. Headless: `update(dt)` advances the clock and the stage; a scene (or the
+ * balance harness) feeds it time and commands. The classic machine is untouched; the formulas, statuses, spells, AI and
+ * rewards are the classic functions, called at the turn boundary (remixTurn.ts).
+ */
+import type { Character } from '../../entities/Character.js';
+import type { AtbRules } from '../../types/remix.js';
+import { scaleReward } from '../../core/Boosts.js';
+import type { AIBehavior } from '../AIBehavior.js';
+import type { BattleMessage } from '../ActionResolution.js';
+import type { BattleCommand } from '../BattleCommands.js';
+import type { BattleConfig, BattleOutcome, BattleResult } from '../BattleStateMachine.js';
+import { partyId } from '../battleIds.js';
+import { dataDrivenAI } from '../enemyAiPattern.js';
+import { applyStartHp, setEnemyHp } from '../enemyHp.js';
+import { makeEnemyInstances } from '../enemyInstances.js';
+import { openingLine } from '../openingRound.js';
+import { xpShare } from '../Rewards.js';
+import { SpellExecutor } from '../SpellExecutor.js';
+import { losesTurn, type TickSubject } from '../StatusTick.js';
+import type { BattleView, EnemyInstance, NextActionInfo } from '../types.js';
+import { AtbClock } from './AtbClock.js';
+import { enemyPace, heroPace } from './atbRules.js';
+import { applyOpening, endFirstStrike } from './remixOpening.js';
+import { playTurn, type QueueEntry, type StagedAction, type TurnHost, type TurnLog } from './remixTurn.js';
+
+export type RemixState = 'intro' | 'running' | BattleOutcome;
+const EPSILON = 1e-9;
+
+export class RemixBattleMachine implements BattleView {
+  readonly clock: AtbClock;
+  /** Set by the view: a list or a target cursor is open (gauges and the stage's next start wait), or Pause. */
+  listOpen = false; paused = false;
+  private _state: RemixState = 'intro';
+  private readonly party: Character[];
+  private readonly enemies: EnemyInstance[];
+  private readonly partyById: Map<string, Character>;
+  private readonly readyList: string[] = []; private readonly queue: QueueEntry[] = [];
+  /** Combatants whose full gauge is already spoken for (ready, queued or on stage). */
+  private readonly waiting = new Set<string>();
+  private readonly held = new Map<string, number>();
+  private onStage: { action: StagedAction; left: number } | null = null;
+  private pending: BattleOutcome | null = null; private firstStrike = new Set<string>();
+  private result: BattleResult | null = null; private messages: BattleMessage[] = [];
+  private readonly log: TurnLog = { messages: [], damageEvents: [], missed: false };
+  private readonly host: TurnHost;
+
+  constructor(private readonly config: BattleConfig, private readonly rules: AtbRules, private readonly rng: () => number = Math.random) {
+    const spells = config.spells ?? [];
+    this.party = config.party;
+    this.partyById = new Map(config.party.map((c, i) => [partyId(i), c]));
+    this.enemies = makeEnemyInstances(config.enemies);
+    applyStartHp(this.enemies, config.enemyHp);
+    for (const e of this.enemies) if (e.data.ai) e.aiBehavior = dataDrivenAI(e.data.ai, spells) ?? undefined;
+    this.clock = new AtbClock(rules, [
+      ...config.party.map((c, i) => ({ id: partyId(i), pace: heroPace(c.stats.agility, rules), active: () => c.currentHp > 0 && !c.statusTracker.has('stone') })),
+      ...this.enemies.map((e) => ({ id: e.id, pace: enemyPace(e.data, rules), active: () => e.currentHp > 0 })),
+    ]);
+    const say = (text: string): void => { this.log.messages.push({ text }); };
+    const damage: TurnHost['actions']['damage'] = (e) => { this.log.damageEvents.push(e); };
+    const partyIds = this.party.map((_, i) => partyId(i));
+    const isAlive = (id: string): boolean => (this.partyById.get(id)?.currentHp ?? this.enemies.find((e) => e.id === id)?.currentHp ?? 0) > 0;
+    const executor = new SpellExecutor({ party: this.party, enemies: this.enemies, rng, addMessage: say, livingParty: () => this.livingParty,
+      livingEnemies: () => this.livingEnemies, partyById: this.partyById, addDamageEvent: damage }, spells);
+    this.host = {
+      rules, rng, party: this.party, enemies: this.enemies, bossPatterns: config.bossPatterns ?? new Map(), log: this.log, turns: new Map(),
+      targets: { partyIds, livingEnemyIds: () => this.livingEnemies.map((e) => e.id), isAlive, spells, rng },
+      actions: {
+        party: this.party, enemies: this.enemies, partyById: this.partyById, spells, inventory: config.inventory, rng, clock: this.clock, executor,
+        hit: { rng, enemies: this.enemies, partyMember: (id) => this.partyById.get(id), partyIds, say, damage, missed: () => { this.log.missed = true; } },
+        canRun: config.canRun ?? true, runCertain: () => !!config.boosts?.alwaysEscape || this.firstStrike.size > 0,
+        escape: () => { this.pending = 'escaped'; }, say, damage, missed: () => this.log.missed, lines: () => this.log.messages.map((m) => m.text),
+      },
+      subject: (id, isEnemy) => this.subject(id, isEnemy),
+      decided: () => this.pending !== null || this.livingEnemies.length === 0 || this.livingParty.length === 0,
+    };
+  }
+
+  get state(): RemixState { return this._state; }
+  get outcome(): BattleOutcome | null { return this._state === 'intro' || this._state === 'running' ? null : this._state; }
+  get isOver(): boolean { return this.outcome !== null; }
+  get battleResult(): BattleResult | null { return this.result; }
+  /** The opening line, then the end line. */
+  get currentMessages(): BattleMessage[] { return this.messages; }
+  get allParty(): Character[] { return this.party; } get allEnemies(): EnemyInstance[] { return this.enemies; }
+  get livingParty(): Character[] { return this.party.filter((c) => c.currentHp > 0); }
+  get livingEnemies(): EnemyInstance[] { return this.enemies.filter((e) => e.currentHp > 0); }
+  /** The heroes waiting for a command, in fill order (battle ids). */
+  get ready(): readonly string[] { return this.readyList; }
+  /** The actions waiting for the stage, the next first. */
+  get waitingActions(): readonly QueueEntry[] { return this.queue; }
+  /** The action on stage and the seconds it has left, or null. */
+  get stage(): { action: StagedAction; left: number } | null { return this.onStage; }
+  /** A first strike's window is open (the enemies wait; Run cannot fail). */
+  get firstStrikeOpen(): boolean { return this.firstStrike.size > 0; }
+  getPartyId(index: number): string { return partyId(index); }
+  /** The display manager's question (the colossus view): no Remix battle has one before step B6. */
+  peekNextAction(): NextActionInfo | null { return null; }
+  setEnemyAI(index: number, ai: AIBehavior): void { if (this.enemies[index]) this.enemies[index].aiBehavior = ai; }
+
+  startBattle(): void {
+    const line = openingLine(this.config.opening ?? 'normal');
+    this.messages = [{ text: `${this.enemies.map((e) => e.displayName).join(', ')} appeared!${line ? ` ${line}` : ''}` }];
+  }
+
+  /** Leave the intro: the gauges take their opening values and time runs. */
+  begin(): void {
+    if (this._state !== 'intro') return;
+    this._state = 'running';
+    this.messages = [];
+    this.firstStrike = applyOpening(this.clock, this.config.opening ?? 'normal', [...this.partyById.keys()], this.enemies.map((e) => e.id),
+      this.rules.openingMax, this.rng);
+    this.settle();
+  }
+
+  /** Advance battle time by `dt` seconds; returns the action that took the stage in this step, if one did. */
+  update(dt: number): StagedAction | null {
+    if (this._state !== 'running' || this.paused) return null;
+    if (!this.listOpen) this.clock.advance(dt);
+    if (this.onStage) {
+      this.onStage.left -= dt;
+      if (this.onStage.left > EPSILON) return null;
+      this.endStage();
+      if (this.isOver) return null;
+    }
+    this.settle();
+    return this.listOpen ? null : this.startNext();
+  }
+
+  /** Seconds to the next thing the machine will do by itself (the headless harness steps by this). */
+  untilNext(): number {
+    return Math.max(1e-4, Math.min(this.onStage ? this.onStage.left : this.queue.length ? 0 : Infinity, this.clock.untilNext()));
+  }
+
+  /** A ready hero's command joins the queue; false when the hero is not ready or the item has no free unit. */
+  submit(command: BattleCommand): boolean {
+    const at = this.readyList.indexOf(command.actorId);
+    if (this._state !== 'running' || at < 0) return false;
+    if (command.type === 'item' && command.itemId) {
+      if (this.freeItems(command.itemId) <= 0) return false;
+      this.held.set(command.itemId, (this.held.get(command.itemId) ?? 0) + 1);
+    }
+    this.readyList.splice(at, 1);
+    this.queue.push({ id: command.actorId, isEnemy: false, command });
+    return true;
+  }
+
+  /** Cancel at the root menu: the hero goes to the end of the ready list (the gauge stays full). */
+  defer(heroId: string): void {
+    const at = this.readyList.indexOf(heroId);
+    if (at >= 0) this.readyList.push(...this.readyList.splice(at, 1));
+  }
+
+  /** Units of `itemId` no waiting command holds. */
+  freeItems(itemId: string): number {
+    return (this.config.inventory?.getQuantity(itemId) ?? 0) - (this.held.get(itemId) ?? 0);
+  }
+
+  private release(entry: QueueEntry): void {
+    const id = entry.command?.type === 'item' ? entry.command.itemId : undefined;
+    if (id) this.held.set(id, Math.max(0, (this.held.get(id) ?? 0) - 1));
+  }
+
+  /** Bring the lists in line with the field: the fallen and the stone leave them, the helpless lose their menu, full gauges join. */
+  private settle(): void {
+    const acting = this.onStage?.action.actorId;
+    const out = (id: string): boolean => this.clock.fillSeconds(id) === Infinity;
+    for (const id of [...this.partyById.keys(), ...this.enemies.map((e) => e.id)]) {
+      if (!out(id) || id === acting) continue;
+      const hero = this.partyById.get(id);
+      if (!hero || hero.currentHp <= 0) { this.clock.reset(id); this.clock.clearSpeed(id); }
+      this.waiting.delete(id);
+      this.firstStrike.delete(id);
+    }
+    for (let i = this.readyList.length - 1; i >= 0; i--) {
+      const id = this.readyList[i];
+      const helpless = !out(id) && losesTurn(this.subject(id, false)!);
+      if (out(id) || helpless) this.readyList.splice(i, 1);
+      if (helpless) this.queue.push({ id, isEnemy: false });
+    }
+    for (let i = this.queue.length - 1; i >= 0; i--) if (out(this.queue[i].id)) this.release(this.queue.splice(i, 1)[0]);
+    for (const id of [...this.partyById.keys(), ...this.enemies.map((e) => e.id)]) {
+      if (out(id) || !this.clock.isFull(id) || this.waiting.has(id)) continue;
+      this.waiting.add(id);
+      const hero = this.partyById.get(id);
+      if (hero && !losesTurn(this.subject(id, false)!)) this.readyList.push(id);
+      else this.queue.push({ id, isEnemy: !hero });
+    }
+    if (this.firstStrike.size === 0) endFirstStrike(this.clock, this.enemies.map((e) => e.id));
+  }
+
+  /** The stage takes the queue's head: the turn boundary. */
+  private startNext(): StagedAction | null {
+    for (let entry = this.queue.shift(); entry; entry = this.queue.shift()) {
+      // a lost turn whose hero was cured while it waited: the hero is ready instead
+      if (!entry.isEnemy && !entry.command && !losesTurn(this.subject(entry.id, false)!)) { this.readyList.push(entry.id); continue; }
+      this.release(entry);
+      const action = playTurn(this.host, entry);
+      this.firstStrike.delete(entry.id);
+      this.onStage = { action, left: action.seconds };
+      if (!this.pending && this.livingEnemies.length === 0) this.pending = 'victory';
+      else if (!this.pending && this.livingParty.every((c) => c.statusTracker.has('stone'))) this.pending = 'defeat';
+      this.settle();
+      return action;
+    }
+    return null;
+  }
+
+  /** The action ends: its actor's gauge starts again from empty, and a decided battle finishes. */
+  private endStage(): void {
+    const id = this.onStage?.action.actorId;
+    this.onStage = null;
+    if (id) { this.clock.reset(id); this.waiting.delete(id); }
+    if (this.pending) this.finish(this.pending);
+  }
+
+  private subject(id: string, isEnemy: boolean): TickSubject | null {
+    if (isEnemy) {
+      const e = this.enemies.find((x) => x.id === id);
+      return e ? { name: e.displayName, maxHp: e.data.stats.hp, tracker: e.status, fallText: 'defeated!', poisonCap: e.data.poisonCap,
+        getHp: () => e.currentHp, setHp: (hp) => setEnemyHp(e, hp) } : null;
+    }
+    const c = this.partyById.get(id);
+    return c ? { name: c.name, maxHp: c.maxHp, tracker: c.statusTracker, fallText: 'fell!', isParty: true,
+      getHp: () => c.currentHp, setHp: (hp) => { c.currentHp = hp; } } : null;
+  }
+
+  /** The one place a Remix battle ends: the outcome, the rewards, the lists emptied, the battle-only state cleared. */
+  private finish(outcome: BattleOutcome): void {
+    if (this.isOver) return;
+    this._state = outcome;
+    this.queue.length = 0;
+    this.readyList.length = 0;
+    this.held.clear();
+    const boosts = this.config.boosts ?? { gold: 1, xp: 1 };
+    if (outcome === 'victory') {
+      const xp = scaleReward(this.enemies.reduce((s, e) => s + e.data.xpReward, 0), boosts.xp);
+      const gold = scaleReward(this.enemies.reduce((s, e) => s + e.data.goldReward, 0), boosts.gold);
+      const share = xpShare(xp, this.livingParty.length);
+      this.result = { victory: true, xpReward: xp, xpPerMember: share, goldReward: gold };
+      this.messages = [{ text: `Victory! ${share} XP each, ${gold} Gold.` }];
+    } else {
+      this.result = { victory: false, escaped: outcome === 'escaped', xpReward: 0, xpPerMember: 0, goldReward: 0 };
+      this.messages = outcome === 'defeat' ? [{ text: 'Game Over...' }] : [];
+    }
+    for (const c of this.party) c.clearBattleState();
+    for (const c of this.party) c.statusTracker.leaveBattle(c.currentHp <= 0);
+  }
+}

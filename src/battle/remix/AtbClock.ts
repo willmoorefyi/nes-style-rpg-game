@@ -1,0 +1,93 @@
+/**
+ * The Remix battle's clock (docs/REMIX_ATB_CORE_PLAN.md 1.1): one gauge per combatant, filled in battle seconds.
+ *
+ * The battle has one scale, `busy / (meanStage x the paces of the combatants in play)`, read fresh on every step, so
+ * a battle keeps its tempo as it thins out. A gauge fills in `1 / (pace x scale)` seconds, clamped; Haste and Slow
+ * multiply the combatant's own rate after that and never enter the sum. Pure: no rendering, no random draw.
+ */
+import type { AtbRules } from '../../types/remix.js';
+
+export interface ClockUnit {
+  id: string;
+  pace: number;
+  /** In play: alive and not stone. A unit out of play neither fills nor counts in the scale. */
+  active: () => boolean;
+}
+
+export type Speed = 'haste' | 'slow';
+export const FULL = 100;
+const EPSILON = 1e-6;
+
+export class AtbClock {
+  private readonly gauges = new Map<string, number>();
+  private readonly speeds = new Map<string, { kind: Speed; until: number }>();
+  private readonly held = new Set<string>();
+  private now = 0;
+
+  constructor(private readonly rules: AtbRules, private readonly units: readonly ClockUnit[]) {
+    for (const u of units) this.gauges.set(u.id, 0);
+  }
+
+  /** Battle seconds so far. */
+  get time(): number { return this.now; }
+
+  /** The battle's scale now. */
+  scale(): number {
+    const sum = this.units.reduce((s, u) => s + (u.active() ? u.pace : 0), 0);
+    return sum > 0 ? this.rules.busy / (this.rules.meanStage * sum) : 0;
+  }
+
+  /** Seconds an empty gauge of `id` takes to fill now (Infinity out of play). */
+  fillSeconds(id: string): number {
+    const unit = this.units.find((u) => u.id === id);
+    const scale = this.scale();
+    if (!unit || !unit.active() || scale <= 0) return Infinity;
+    const { min, max } = this.rules.fill;
+    const base = Math.min(max, Math.max(min, 1 / (unit.pace * scale)));
+    const speed = this.speeds.get(id);
+    return base / (speed ? this.rules[speed.kind].rate : 1);
+  }
+
+  /** Advance battle time: every unit in play and not held fills; Haste and Slow run out. */
+  advance(dt: number): void {
+    if (dt <= 0) return;
+    for (const u of this.units) {
+      if (!u.active() || this.held.has(u.id)) continue;
+      const next = (this.gauges.get(u.id) ?? 0) + (FULL * dt) / this.fillSeconds(u.id);
+      this.gauges.set(u.id, next > FULL - EPSILON ? FULL : next);
+    }
+    this.now += dt;
+    for (const [id, s] of this.speeds) if (s.until <= this.now + EPSILON) this.speeds.delete(id);
+  }
+
+  gauge(id: string): number { return this.gauges.get(id) ?? 0; }
+  isFull(id: string): boolean { return this.gauge(id) >= FULL; }
+  /** Empty the gauge (an action ended, or the combatant fell). */
+  reset(id: string): void { this.gauges.set(id, 0); }
+  /** Set the gauge to a share of a fill, 0 to 1 (the opening). */
+  set(id: string, share: number): void { this.gauges.set(id, FULL * Math.min(1, Math.max(0, share))); }
+  /** A held gauge does not fill (the enemies of a first strike). */
+  hold(id: string, on: boolean): void { if (on) this.held.add(id); else this.held.delete(id); }
+
+  /** Haste or Slow on `id`: the other one is taken off instead (they cancel); the same one starts its time again. */
+  setSpeed(id: string, kind: Speed): 'set' | 'cancelled' {
+    const has = this.speeds.get(id);
+    if (has && has.kind !== kind) { this.speeds.delete(id); return 'cancelled'; }
+    this.speeds.set(id, { kind, until: this.now + this.rules[kind].seconds });
+    return 'set';
+  }
+  speedOf(id: string): Speed | null { return this.speeds.get(id)?.kind ?? null; }
+  /** Take Haste or Slow off (the combatant fell). */
+  clearSpeed(id: string): void { this.speeds.delete(id); }
+
+  /** Seconds until the next gauge in play fills or a Haste or Slow runs out (Infinity when nothing will): the headless jump. */
+  untilNext(): number {
+    let best = Infinity;
+    for (const u of this.units) {
+      if (!u.active() || this.held.has(u.id) || this.isFull(u.id)) continue;
+      best = Math.min(best, ((FULL - this.gauge(u.id)) / FULL) * this.fillSeconds(u.id));
+    }
+    for (const s of this.speeds.values()) best = Math.min(best, s.until - this.now);
+    return best;
+  }
+}

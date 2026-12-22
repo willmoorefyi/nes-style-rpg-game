@@ -101,3 +101,36 @@ export interface RemixTreasureFile {
   chests: RemixTreasure;
   unique?: string[];
 }
+
+/** An enemy's ATB facts (remix/enemies.yaml; docs/REMIX_ATB_CORE_PLAN.md 1.1): its gear stage, whether it is a boss
+ *  (met by name), a boss's `tempo` (default 1), and the median agility of its stage's other enemies. */
+export interface EnemyAtb { stage: number; boss?: boolean; tempo?: number; median: number }
+/** remix/enemies.yaml as a file. */
+export interface RemixEnemyFile {
+  stages: Record<number, { agility: number }>;
+  enemies: Record<string, { stage: number; boss?: boolean; tempo?: number }>;
+}
+
+/** The kinds of action the stage plays (remix/atb.yaml `stage`). */
+export type StageKind = 'heroFight' | 'enemyFight' | 'single' | 'revive' | 'all' | 'special' | 'lost' | 'run';
+/** remix/atb.yaml: the ATB clock's numbers (docs/REMIX_ATB_CORE_PLAN.md 1). */
+export interface AtbRules {
+  /** B: the share of time the stage would be busy if nobody waited (the one fitted constant). */
+  busy: number;
+  /** The mean stage time of an action, in seconds. */
+  meanStage: number;
+  /** A pace is agility to this power. */
+  paceExp: number;
+  /** The clamps of a gauge's fill time, in seconds. */
+  fill: { min: number; max: number };
+  /** The clamps of an enemy's own agility over its stage's median. */
+  personal: { min: number; max: number };
+  /** Stage -> the reference party's mean agility at the stage's level. */
+  ref: Record<number, number>;
+  haste: { rate: number; seconds: number };
+  slow: { rate: number; seconds: number };
+  /** The share of a fill a gauge may start with in a normal opening. */
+  openingMax: number;
+  /** Frames at 60 a second; `perHit` for each hit after the first, up to `max`. */
+  stage: Record<StageKind, { frames: number; perHit?: number; max?: number }>;
+}

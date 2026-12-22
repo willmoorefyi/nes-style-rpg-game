@@ -13,7 +13,7 @@ import { foundText } from '../../systems/pickupText.js';
 import type { ItemData, MapNPC, ShopData } from '../../types/index.js';
 import { ClassRegistry } from '../ClassRegistry.js';
 import { classesOf, classicGear, lineOf, remixClasses } from './remixAccess.js';
-import type { GameMode, RemixAccess, RemixBonus, RemixDrops, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
+import type { AtbRules, EnemyAtb, GameMode, RemixAccess, RemixBonus, RemixDrops, RemixEnemyFile, RemixRules, RemixTreasure, RemixTreasureFile } from '../../types/remix.js';
 
 export { classesOf };
 
@@ -26,6 +26,9 @@ export interface RemixFiles {
   shops: unknown[];
   treasure: RemixTreasureFile;
   drops: RemixDrops;
+  /** The ATB battle's files (docs/REMIX_ATB_CORE_PLAN.md): without them a Remix battle runs on the classic machine. */
+  enemies?: RemixEnemyFile;
+  atb?: AtbRules;
 }
 
 const words = (id: string): string => id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
@@ -81,6 +84,8 @@ export class RemixWorld {
   private static shops = new Map<string, ShopData>();
   private static treasure: RemixTreasure = {};
   private static dropTable: RemixDrops | null = null;
+  private static enemyFile: RemixEnemyFile | null = null;
+  private static atbRules: AtbRules | null = null;
   private static ready = false;
   private static current: GameMode = 'classic';
 
@@ -103,17 +108,20 @@ export class RemixWorld {
     }));
     this.treasure = files.treasure.chests;
     this.dropTable = files.drops;
+    this.enemyFile = files.enemies ?? null;
+    this.atbRules = files.atb ?? null;
     this.ready = true;
   }
 
   static async load(assets: Pick<AssetLoader, 'loadYaml'>): Promise<void> {
     try {
-      const [items, access, shops, treasure, drops] = await Promise.all([
+      const [items, access, shops, treasure, drops, enemies, atb] = await Promise.all([
         assets.loadYaml<unknown[]>(`${DIR}/items.yaml`), assets.loadYaml<RemixAccess>(`${DIR}/access.yaml`),
         assets.loadYaml<unknown[]>(`${DIR}/shops.yaml`), assets.loadYaml<RemixTreasureFile>(`${DIR}/treasure.yaml`),
-        assets.loadYaml<RemixDrops>(`${DIR}/drops.yaml`),
+        assets.loadYaml<RemixDrops>(`${DIR}/drops.yaml`), assets.loadYaml<RemixEnemyFile>(`${DIR}/enemies.yaml`),
+        assets.loadYaml<AtbRules>(`${DIR}/atb.yaml`),
       ]);
-      this.install({ items, access, shops, treasure, drops });
+      this.install({ items, access, shops, treasure, drops, enemies, atb });
     } catch (err) {
       this.ready = false;
       console.error('Remix world: the overlay files failed to load; Remix mode is not available', err);
@@ -147,6 +155,14 @@ export class RemixWorld {
     return line !== undefined && picked.some((id) => lineOf(id, access) === line);
   }
 
+  /** The ATB clock's numbers (null in Classic, or when the file is not installed). */
+  static get atb(): AtbRules | null { return this.current === 'remix' ? this.atbRules : null; }
+  /** An enemy's ATB facts (remix/enemies.yaml), or undefined in Classic or for an unknown id. */
+  static enemyAtb(id: string): EnemyAtb | undefined {
+    const row = this.current === 'remix' ? this.enemyFile?.enemies[id] : undefined;
+    return row && this.enemyFile ? { ...row, median: this.enemyFile.stages[row.stage].agility } : undefined;
+  }
+
   /** The drop table in force (null in Classic). */
   static get drops(): RemixDrops | null { return this.current === 'remix' ? this.dropTable : null; }
 
@@ -170,6 +186,8 @@ export class RemixWorld {
     this.shops = new Map();
     this.treasure = {};
     this.dropTable = null;
+    this.enemyFile = null;
+    this.atbRules = null;
     this.ready = false;
   }
 }
