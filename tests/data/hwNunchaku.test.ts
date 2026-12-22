@@ -46,7 +46,7 @@ describe('D-HW45: the two-stick nunchaku, Python twin', () => {
     const laid = new Set(Object.keys(mine).map((k) => k.split('/')[0]));
     // RA4: the fencer's nunchaku group is a whip's handle (its copyOf, the thief, holds no nunchaku: never equipped);
     // the same for the flail classes of the fourth shared-rod round (white mage and white wizard copies)
-    const whipOnly = (c: string): boolean => ['fencer', 'cleric', 'paladin', 'clockmaker', 'chronomancer', 'plague_doctor'].includes(c);
+    const whipOnly = (c: string): boolean => ['fencer', 'cleric', 'paladin', 'clockmaker', 'chronomancer', 'plague_doctor', 'druid'].includes(c);
     expect(new Set([...laid].filter((c) => !whipOnly(c)).map(equipClass))).toEqual(new Set(['monk', 'master', 'ninja']));
     for (const c of ['monk', 'master', 'ninja']) expect(laid, c).toContain(c);
     for (const [k, t] of Object.entries(twin)) {

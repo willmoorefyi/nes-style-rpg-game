@@ -1246,6 +1246,82 @@ weaponHands:
       chant_b: {weaponHand: lead}
       item: {weaponHand: lead}
       evade: {weaponHand: lead}
+    shaman:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_stamp_sweep: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    druid:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_thump: {weaponHand: lead}
+      attack_mv_hook_pull: {weaponHand: lead}
+      attack_mv_vine_lash: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    bard:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_strum: {weaponHand: lead}
+      attack_mv_flourish_cut: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
+    virtuoso:
+      # the shared rod (ruling 2026-12-21): every key holds the weapon in the one weapon hand of its sheet (the layers are the base rod's grips')
+      idle: {weaponHand: lead}
+      attack_core: {weaponHand: lead}
+      attack_mv_windmill_strum: {weaponHand: lead}
+      attack_mv_flourish_cut: {weaponHand: lead}
+      cast: {weaponHand: lead}
+      kneel: {weaponHand: lead}
+      walk: {weaponHand: lead}
+      walk4: {weaponHand: lead}
+      hurt: {weaponHand: lead}
+      down: {weaponHand: lead}
+      victory: {weaponHand: lead}
+      ready_gauge: {weaponHand: lead}
+      defend: {weaponHand: lead}
+      offhand: {weaponHand: lead}
+      chant_b: {weaponHand: lead}
+      item: {weaponHand: lead}
+      evade: {weaponHand: lead}
   # Pass RA (docs/REMIX_ATTACK_PLAN.md 6): a new class's HURT key is drawn with open hands and no rod (the pack's
   # rule), so its weapon is not shown on it.
   hiddenStaff:
@@ -1279,6 +1355,10 @@ weaponHands:
     chronomancer: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     apothecary: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     plague_doctor: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    shaman: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    druid: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    bard: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
+    virtuoso: {hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"}
     void_walker:
       hurt: "the HURT key of a new class's sheet holds no rod: the weapon is not drawn on it"
       mv_rift_strike_k2: "the rift strike's key 2 is drawn with the hands flung wide and no rod: the weapon has vanished into the rift"
@@ -1377,6 +1457,10 @@ classFamilies:
   chronomancer: [rapier, staff, flail, chakram]
   apothecary: [flask, knife, tool]
   plague_doctor: [flask, knife, tool, staff, flail]
+  shaman: [staff, mace, spear, knife]
+  druid: [staff, mace, spear, knife, scythe, whip]
+  bard: [instrument, rapier, knife]
+  virtuoso: [instrument, rapier, knife]
 # Pass RA (plan 5.1): a class's attack moves. A class with a row plays, for a Fight, the move whose `families` lists
 # its weapon's family: the move's `path` (place | lunge | dash | leap) instead of the random pick, its `sequence`
 # (key 1 to 6 = the sheet's frames mv_<id>_k1 .. k6, each shown `frames` 60 fps frames; a move's keys are 1 to the
@@ -2170,6 +2254,81 @@ attackMoves:
         path: lunge
         sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
         effects: [{step: 2, effect: whip}]
+        place: held
+  # The shaman pair on the shared rod (one pole rod, no copies). The shaman stamps and sweeps on a lunge with a staff,
+  # a mace, a spear or a knife. The druid thumps with a staff, a mace or a spear, hooks and pulls with a knife or a
+  # scythe, and lashes a vine (a whip, with the whip's wind and snap frames), each on a lunge. Any other weapon and
+  # bare hands play the first move, on the knife group's grips (shaman) or the sword group's (druid).
+  shaman:
+    fallback: stamp_sweep
+    fallbackGroup: knife
+    rest: shown
+    moves:
+      stamp_sweep:
+        families: [staff, mace, spear, knife]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+  druid:
+    fallback: thump
+    fallbackGroup: sword
+    rest: shown
+    moves:
+      thump:
+        families: [staff, mace, spear]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+      hook_pull:
+        families: [knife, scythe]
+        path: lunge
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+      vine_lash:
+        families: [whip]
+        path: lunge
+        sequence: [{key: 1, frames: 8, overlay: named, frame: wind}, {key: 2, frames: 6, overlay: named, frame: snap}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: whip}]
+        place: held
+  # The bard pair on the shared rod (one object rod: the instrument held by its neck; no copies). The strum (the
+  # virtuoso's windmill strum) in place with an instrument, a blunt hit at the target; the flourish cut on a dash
+  # with a rapier or a knife. Any other weapon and bare hands play the flourish cut on the fencing group's grips.
+  bard:
+    fallback: flourish_cut
+    fallbackGroup: fencing
+    rest: shown
+    moves:
+      strum:
+        families: [instrument]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+      flourish_cut:
+        families: [rapier, knife]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
+        place: held
+  virtuoso:
+    fallback: flourish_cut
+    fallbackGroup: fencing
+    rest: shown
+    moves:
+      windmill_strum:
+        families: [instrument]
+        path: place
+        sequence: [{key: 1, frames: 10}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: blunt}]
+        place: held
+      flourish_cut:
+        families: [rapier, knife]
+        path: dash
+        sequence: [{key: 1, frames: 8}, {key: 2, frames: 6}, {key: 3, frames: 8}]
+        effects: [{step: 2, effect: slash}]
         place: held
 
 # Pass RA3 (docs/REMIX_ATTACK_PLAN.md 5.2): a move's `place`. `held`: in the weapon hand (the rules above).

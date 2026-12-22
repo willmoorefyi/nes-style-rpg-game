@@ -62,7 +62,7 @@ Sheets: A stock poses, W walk, C attack moves, D action poses (OFFHAND, CHANT_B,
 | RA-I-053 | blade_dancer | C, throw row | The card lists a throw; sheet C has no such row. The chakram plays double_spin and is left out of the class's families. | design | Render the row, or take the throw off the card | open |
 | RA-I-054 | blade_dancer | A, VICTORY_B, READY_GAUGE, VICTORY | VICTORY_B's base rod reads 69 degrees where the brief asked 167 (the sword copy 331); READY_GAUGE's second rod is blue at both ends; VICTORY's second rod is half hidden behind the hip. | N1 / importer | None unless a weapon visibly flips | deferred |
 
-## 1.3 Shared-rod classes (diver to plague doctor; one rod, mostly Gemini)
+## 1.3 Shared-rod classes (diver to virtuoso; one rod, mostly Gemini)
 
 | Id | Class | Sheet / key | What is wrong | Kind | Proposed fix | Status |
 |----|-------|-------------|---------------|------|--------------|--------|
@@ -91,3 +91,9 @@ Sheets: A stock poses, W walk, C attack moves, D action poses (OFFHAND, CHANT_B,
 | RA-I-082 | plague_doctor | W, WALK_A and WALK_C | Costume drift (both attempts): the stride frames draw the coat hip-length over trousers; the passing frames and sheet A have it knee-length. Strip at 4x in its `REVIEW.html` section. | design | Likely a sheet W redraw with the coat's hem stated (RA-I-304) | needs user |
 | RA-I-083 | plague_doctor | W, pole copy | The copy's figures do not register on the base (IoU 0.50 to 0.56): the level pole reaches far out both sides. `types` gives the staff the knife rod's grip on the walk (the copy lies on the same line). | importer | None unless the staff's carry looks wrong; see RA-I-115 | deferred |
 | RA-I-084 | plague_doctor | E, MV_CENSER_SWING_K2; C, MV_CANE_RAP_K1 / K3 | The body-only copy of censer swing K2 is one box 3 px off (found 19 px along); the fist is 3.3 px off the rod's grip (FLAG), 2.7 px on the cane rap's keys 1 and 3. | importer | None unless visible | deferred |
+| RA-I-085 | druid | A, all nine keys | Wrong headdress: sheet A draws two curved horns (the shaman's); the card asks for branching stag antlers, which sheets W, D and C have. The headdress changes whenever the druid leaves READY. Strip at 4x in its `REVIEW.html` section. | design | Redraw sheet A (drawing and bare copy) with the antlers; re-record the class | open |
+| RA-I-086 | druid | D, CHANT_B | The body-only copy lost the arm that reached across the rod (one fist left); the drawing has two fists on the staff. The grip reads on the lower hand (0.6 px). | D3 (bare copy) | With RA-I-085's redraw if the missing arm shows; else none | deferred |
+| RA-I-087 | bard, virtuoso | A, KNEEL and DEFEND | The rods have cyan at both ends (KNEEL reads reversed at render); the reader takes the end farther from the fist as the tip. DEFEND's rod is opposite the card. | N1 | None | deferred |
+| RA-I-088 | bard, virtuoso | A, READY and the carry | The base rod is the instrument's neck: with any other weapon the blade points down and back across the legs on READY (bard). No instrument exists to judge the hold it was drawn for. | design | Judge with an instrument shape (RA-I-217); a fencing hold by rule if blades look wrong | needs user |
+| RA-I-089 | virtuoso | A, DOWN | The dropped rod runs under the fallen figure's hand; the piece on the hand's far side is turned to background by a `recolour` box so the rod reads as dropped. | importer | Done at import (hand-set) | closed |
+| RA-I-090 | virtuoso | A bare (VICTORY), C bare (MV_FLOURISH_CUT_K3) | The body-only copies are one box 3 to 4 px off (logged at render); the importer registered both with no flag. | importer | None | closed |

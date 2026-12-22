@@ -50,7 +50,8 @@ describe('pass HW: the committed @hw sheets', () => {
     // 42 with the shield pair (shieldmaiden, valkyrie) and the tinker pair (tinker, machinist: a kept long-gun copy)
     // 46 with the cleric pair (cleric, paladin) and the clockmaker pair (clockmaker, chronomancer): kept pole copies
     // 48 with the apothecary pair (apothecary; plague_doctor with a kept pole copy)
-    expect(HW).toHaveLength(48);
+    // 52 with the shaman pair and the bard pair (no kept copies)
+    expect(HW).toHaveLength(52);
   });
   it.each(HW)('%s: frames and fists inside the page, every grip on a frame, the class profiles drawn', (id) => {
     const s = meta.sheets[id] as HwSheetEntry;
@@ -95,11 +96,12 @@ describe('pass HW: the committed @hw sheets', () => {
       expect(Object.keys(hold.frames)).toEqual([]);
       // D-HW42b: a class with flail keys has the nunchaku's own group
       // pass RA (RA2): a new class's own further groups (the hunter pair's bow and long gun) come before `fist`
+      // (the bard pair's `object`: the first classes whose base rod is the object group's)
       // (RA3: the gravity pair's `float`, the group of a rod no hand holds: no families of its own, no over cell)
-      expect(hold.groups!.map((g) => g.name).filter((n) => !['nunchaku', 'bow', 'longgun', 'float'].includes(n)))
+      expect(hold.groups!.map((g) => g.name).filter((n) => !['nunchaku', 'bow', 'longgun', 'float', 'object'].includes(n)))
         .toEqual(['sword', 'knife', 'fencing', 'heavy', 'pole', 'fist']);
-      const own = hold.groups!.map((g) => g.name).filter((n) => ['bow', 'longgun', 'float'].includes(n));
-      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : ['arquebusier@hw', 'rifleman@hw', 'aeronaut@hw', 'sky_captain@hw', 'witch_hunter@hw', 'inquisitor@hw', 'tinker@hw', 'machinist@hw'].includes(id) ? ['longgun'] : id === 'samurai@hw' ? ['bow'] : ['gravity_adept@hw', 'void_walker@hw'].includes(id) ? ['float'] : []);
+      const own = hold.groups!.map((g) => g.name).filter((n) => ['bow', 'longgun', 'float', 'object'].includes(n));
+      expect(own, id).toEqual(['hunter@hw', 'ranger@hw'].includes(id) ? ['bow', 'longgun'] : ['arquebusier@hw', 'rifleman@hw', 'aeronaut@hw', 'sky_captain@hw', 'witch_hunter@hw', 'inquisitor@hw', 'tinker@hw', 'machinist@hw'].includes(id) ? ['longgun'] : id === 'samurai@hw' ? ['bow'] : ['gravity_adept@hw', 'void_walker@hw'].includes(id) ? ['float'] : ['bard@hw', 'virtuoso@hw'].includes(id) ? ['object'] : []);
       if (own.includes('float')) {
         const fl = hold.groups!.find((g) => g.name === 'float')!;
         expect([fl.families, Object.values(fl.frames).some((r) => (r as { over?: unknown }).over)], id).toEqual([[], false]);

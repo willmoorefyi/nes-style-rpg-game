@@ -51,8 +51,8 @@ describe('the shared rod: the rule (weapon-motion.yaml sharedRod)', () => {
 });
 
 describe('the shared rod: the atlas is the base rod plus the rule', () => {
-  it('the diver pair, the lance pair, the shield pair, the tinker pair, the cleric pair, the clockmaker pair and the apothecary pair are the shared-rod classes; the classes imported with copies carry no rule', () => {
-    expect(SHARED.sort()).toEqual(['abyssal_knight', 'diver', 'dragoon', 'landsknecht', 'machinist', 'shieldmaiden', 'tinker', 'valkyrie'].concat(['cleric', 'paladin', 'clockmaker', 'chronomancer', 'apothecary', 'plague_doctor']).sort());
+  it('the diver pair, the lance pair, the shield pair, the tinker pair, the cleric pair, the clockmaker pair, the apothecary pair, the shaman pair and the bard pair are the shared-rod classes; the classes imported with copies carry no rule', () => {
+    expect(SHARED.sort()).toEqual(['abyssal_knight', 'diver', 'dragoon', 'landsknecht', 'machinist', 'shieldmaiden', 'tinker', 'valkyrie'].concat(['cleric', 'paladin', 'clockmaker', 'chronomancer', 'apothecary', 'plague_doctor', 'shaman', 'druid', 'bard', 'virtuoso']).sort());
     expect(WITH_COPIES).toHaveLength(22);
     for (const c of WITH_COPIES) expect(schemeOf(c)?.shared, c).toBeUndefined();
   });

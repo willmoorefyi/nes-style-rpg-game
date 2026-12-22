@@ -953,6 +953,170 @@ barbarian:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   sheets: [A, C, D, W]
+bard:
+  base: object
+  fallback_group: fencing
+  form: newclass
+  groups: [object, fencing, knife]
+  hand_colours:
+  - [239, 198, 156]
+  - [173, 115, 74]
+  - [206, 156, 90]
+  - [181, 140, 107]
+  moves: [strum, flourish_cut]
+  palette:
+  - [6, 4, 10]
+  - [140, 90, 66]
+  - [132, 33, 107]
+  - [173, 57, 99]
+  - [82, 115, 107]
+  - [90, 57, 49]
+  - [206, 156, 90]
+  - [49, 66, 66]
+  - [206, 173, 156]
+  - [231, 115, 148]
+  - [247, 239, 214]
+  - [239, 198, 156]
+  - [181, 140, 107]
+  - [173, 115, 74]
+  - [115, 74, 57]
+  - [66, 90, 82]
+  renders:
+  - bare:
+      file: user_art/bard/hw/hw-bard-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: a625e1100a1523f3fe22da6f26729121c345b0a6c68bb5a843d8c7cfdcb432c1
+    copies: []
+    file: user_art/bard/hw/hw-bard-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      key_scale: {CAST: 1.03}   # hand-set: the raised arm left the cell's top
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 75, DEFEND: 62, DOWN: 35, HURT: 67, KNEEL: 58, READY: 70, READY_GAUGE: 67, VICTORY: 71, VICTORY_B: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.3, DEFEND: 36.6, DOWN: 6.1, KNEEL: 190.0, READY: 45.5, READY_GAUGE: 135.6, VICTORY: 90.0, VICTORY_B: 165.5}
+    sha256: 7bb8630fdc159a9007843972b993cba2c062615dc9fcfe5aafb0e095b69c1162
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/bard/hw/hw-bard-c-bare.png
+      keys: [MV_STRUM_K1, MV_STRUM_K2, MV_STRUM_K3, MV_FLOURISH_CUT_K1, MV_FLOURISH_CUT_K2, MV_FLOURISH_CUT_K3]
+      sha256: 41e5ab1acaac6486a5b50d07cc458a4520aca3e2a8509f48f28bd4f01945fcb1
+    copies: []
+    file: user_art/bard/hw/hw-bard-c.png
+    job: c
+    key_copies:
+      MV_FLOURISH_CUT_K1: []
+      MV_FLOURISH_CUT_K2: []
+      MV_FLOURISH_CUT_K3: []
+      MV_STRUM_K1: []
+      MV_STRUM_K2: []
+      MV_STRUM_K3: []
+    key_groups: {MV_FLOURISH_CUT_K1: fencing, MV_FLOURISH_CUT_K2: fencing, MV_FLOURISH_CUT_K3: fencing}
+    layout:
+      boxes:
+        MV_FLOURISH_CUT_K1: [6, 518, 506, 1018]
+        MV_FLOURISH_CUT_K2: [518, 518, 1018, 1018]
+        MV_FLOURISH_CUT_K3: [1030, 518, 1530, 1018]
+        MV_STRUM_K1: [6, 6, 506, 506]
+        MV_STRUM_K2: [518, 6, 1018, 506]
+        MV_STRUM_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_FLOURISH_CUT_K1: front, MV_FLOURISH_CUT_K2: front, MV_FLOURISH_CUT_K3: front, MV_STRUM_K1: front, MV_STRUM_K2: front,
+        MV_STRUM_K3: front}
+      key_scale: {MV_FLOURISH_CUT_K3: 1.05}   # hand-set: the raised blade arm left the cell's top
+      keys: [MV_STRUM_K1, MV_STRUM_K2, MV_STRUM_K3, MV_FLOURISH_CUT_K1, MV_FLOURISH_CUT_K2, MV_FLOURISH_CUT_K3]
+      model_heights: {MV_FLOURISH_CUT_K1: 68, MV_FLOURISH_CUT_K2: 64, MV_FLOURISH_CUT_K3: 63, MV_STRUM_K1: 70, MV_STRUM_K2: 70,
+        MV_STRUM_K3: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_FLOURISH_CUT_K1: 138.5, MV_FLOURISH_CUT_K2: 333.0, MV_FLOURISH_CUT_K3: 336.8}
+    sha256: 0debff8ac9e2c1117bc8c3da38a6f1b9f5746a81d0ca0e71ee4a1a698a0cc0ab
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/bard/hw/hw-bard-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 0b3ebd2b1aa957b4c95f8640f68afd30bd488df26acd3a77b7797bf44c30e487
+    copies: []
+    file: user_art/bard/hw/hw-bard-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 73, EVADE: 68, ITEM: 67, OFFHAND: 67}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.1, EVADE: 27.4, ITEM: 270.0, OFFHAND: 36.3}
+    sha256: bd7fc2438673f658c9404c1b2f8ca0852b2d83fa685e2b47a78c2d18bc0b500c
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/bard/hw/hw-bard-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: 97ea6d4898acdcae6a278ca0073b8390f7e1597c2e38775c9183ae96caa504c1
+    copies: []
+    file: user_art/bard/hw/hw-bard-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 70, WALK_B: 70, WALK_C: 70, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 329.9, WALK_B: 329.9, WALK_C: 329.7, WALK_D: 329.8}
+    sha256: 43769d014863dd237973595f3cb1dd8e6ad42937a73700b117cde445da2d55a0
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 beastmaster:
   base: nunchaku
   fallback_group: knife
@@ -3751,6 +3915,177 @@ dragoon:
     marker: rod
     rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
     sha256: ab9417502e49a103cb67415833605c0fb78e55a8b428c386a951e1e2a54f8ecd
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
+druid:
+  base: pole
+  fallback_group: sword
+  form: newclass
+  groups: [pole, heavy, knife, nunchaku, sword]
+  hand_colours:
+  - [239, 198, 156]
+  - [206, 156, 107]
+  - [156, 115, 74]
+  - [173, 140, 90]
+  moves: [thump, hook_pull, vine_lash]
+  palette:
+  - [239, 198, 156]
+  - [115, 82, 57]
+  - [6, 4, 10]
+  - [123, 74, 107]
+  - [49, 16, 49]
+  - [206, 156, 107]
+  - [74, 57, 49]
+  - [132, 99, 66]
+  - [156, 115, 74]
+  - [165, 156, 148]
+  - [231, 214, 181]
+  - [90, 74, 49]
+  - [247, 239, 222]
+  - [57, 41, 33]
+  - [173, 140, 90]
+  - [140, 140, 74]
+  renders:
+  - bare:
+      file: user_art/druid/hw/hw-druid-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: 5b5d3edafa8bbebbdf1fc6faa4c8ad1e08d7471faa95ee2af0ab2cd495df92dd
+    copies: []
+    file: user_art/druid/hw/hw-druid-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {DEFEND: 65, DOWN: 30, HURT: 60, KNEEL: 58, READY: 71, READY_GAUGE: 71, VICTORY: 74, VICTORY_B: 72}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.0, DEFEND: 198.9, DOWN: 354.2, KNEEL: 190.0, READY: 90.0, READY_GAUGE: 29.2, VICTORY: 127.5, VICTORY_B: 158.0}
+    sha256: dfb7348adf086defc59685066b77aade14fde6d6e021fc7a382d88bd62266e53
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/druid/hw/hw-druid-c-bare.png
+      keys: [MV_THUMP_K1, MV_THUMP_K2, MV_THUMP_K3, MV_HOOK_PULL_K1, MV_HOOK_PULL_K2, MV_HOOK_PULL_K3, MV_VINE_LASH_K1, MV_VINE_LASH_K2,
+        MV_VINE_LASH_K3]
+      sha256: fa57db537a2811a110fb5278a3f1570260e0568aab7d784bf3c3b1e6d658a131
+    copies: []
+    file: user_art/druid/hw/hw-druid-c.png
+    job: c
+    key_copies:
+      MV_HOOK_PULL_K1: []
+      MV_HOOK_PULL_K2: []
+      MV_HOOK_PULL_K3: []
+      MV_THUMP_K1: []
+      MV_THUMP_K2: []
+      MV_THUMP_K3: []
+      MV_VINE_LASH_K1: []
+      MV_VINE_LASH_K2: []
+      MV_VINE_LASH_K3: []
+    key_groups: {MV_HOOK_PULL_K1: knife, MV_HOOK_PULL_K2: knife, MV_HOOK_PULL_K3: knife, MV_VINE_LASH_K1: nunchaku, MV_VINE_LASH_K2: nunchaku,
+      MV_VINE_LASH_K3: nunchaku}
+    layout:
+      boxes:
+        MV_HOOK_PULL_K1: [6, 518, 506, 1018]
+        MV_HOOK_PULL_K2: [518, 518, 1018, 1018]
+        MV_HOOK_PULL_K3: [1030, 518, 1530, 1018]
+        MV_THUMP_K1: [6, 6, 506, 506]
+        MV_THUMP_K2: [518, 6, 1018, 506]
+        MV_THUMP_K3: [1030, 6, 1530, 506]
+        MV_VINE_LASH_K1: [6, 1030, 506, 1530]
+        MV_VINE_LASH_K2: [518, 1030, 1018, 1530]
+        MV_VINE_LASH_K3: [1030, 1030, 1530, 1530]
+      canvas: [1536, 1536]
+      grips: {MV_HOOK_PULL_K1: front, MV_HOOK_PULL_K2: front, MV_HOOK_PULL_K3: front, MV_THUMP_K1: front, MV_THUMP_K2: front,
+        MV_THUMP_K3: front, MV_VINE_LASH_K1: front, MV_VINE_LASH_K2: front, MV_VINE_LASH_K3: front}
+      keys: [MV_THUMP_K1, MV_THUMP_K2, MV_THUMP_K3, MV_HOOK_PULL_K1, MV_HOOK_PULL_K2, MV_HOOK_PULL_K3, MV_VINE_LASH_K1, MV_VINE_LASH_K2,
+        MV_VINE_LASH_K3]
+      model_heights: {MV_HOOK_PULL_K1: 72, MV_HOOK_PULL_K2: 66, MV_HOOK_PULL_K3: 60, MV_THUMP_K1: 70, MV_THUMP_K2: 70, MV_THUMP_K3: 70,
+        MV_VINE_LASH_K1: 70, MV_VINE_LASH_K2: 70, MV_VINE_LASH_K3: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_HOOK_PULL_K1: 121.0, MV_HOOK_PULL_K2: 334.2, MV_HOOK_PULL_K3: 194.7}
+    sha256: 32bc57ce50f26aeaec1041da298960ce54d01e13c6ff312d401b5574b6f6ba0c
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/druid/hw/hw-druid-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 6c8097b0315b9602c4eee2806abaa8c1b798b5483be2d63da29ad143791a1eb0
+    copies: []
+    file: user_art/druid/hw/hw-druid-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {EVADE: 69, OFFHAND: 68}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.0, EVADE: 67.8, ITEM: 90.0, OFFHAND: 104.4}
+    sha256: 800a7a967af7622ff196e1a89b2f23fa5ce4f6f1d7a99262e860611fd2def238
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/druid/hw/hw-druid-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: d6d059eb964c70242cf485183bb85025f77e7730baa9ff6ca64751a39eef7511
+    copies: []
+    file: user_art/druid/hw/hw-druid-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 69, WALK_B: 72, WALK_C: 68, WALK_D: 71}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 83.0, WALK_B: 82.7, WALK_C: 83.0, WALK_D: 82.7}
+    sha256: fcdd35da1624517f7a5a62628559d961777e56d080f7d4850c0dd4942599ee78
     sheet: W
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
@@ -9376,6 +9711,159 @@ samurai:
     tool: ChatGPT (user Drive pipeline)
   scheme: rod
   sheets: [A, C, D, W]
+shaman:
+  base: pole
+  fallback_group: knife
+  form: newclass
+  groups: [pole, knife, sword]
+  hand_colours:
+  - [239, 198, 156]
+  - [214, 165, 115]
+  - [173, 123, 82]
+  - [140, 99, 66]
+  moves: [stamp_sweep]
+  palette:
+  - [140, 99, 66]
+  - [57, 16, 41]
+  - [156, 107, 74]
+  - [90, 57, 49]
+  - [90, 107, 107]
+  - [239, 198, 156]
+  - [156, 115, 99]
+  - [115, 74, 57]
+  - [66, 41, 41]
+  - [189, 140, 99]
+  - [165, 173, 181]
+  - [6, 4, 10]
+  - [165, 173, 173]
+  - [214, 165, 115]
+  - [247, 231, 214]
+  - [173, 123, 82]
+  renders:
+  - bare:
+      file: user_art/shaman/hw/hw-shaman-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: d3cb740e640b9f56818ce8331b6b1d0a0ae1393d25178fa194e8d97683e14bd0
+    copies: []
+    file: user_art/shaman/hw/hw-shaman-a1.png
+    job: a1
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 70, DEFEND: 64, DOWN: 25, HURT: 65, KNEEL: 53, READY: 70, READY_GAUGE: 72, VICTORY: 68, VICTORY_B: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 90.0, DEFEND: 198.9, DOWN: 354.2, KNEEL: 190.0, READY: 90.0, READY_GAUGE: 29.2, VICTORY: 127.5, VICTORY_B: 158.0}
+    sha256: 8e8aae4e7bbdcb2d77d799025ff1f00001cab7742d1c6327c2a6568f3c3c1428
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/shaman/hw/hw-shaman-c-bare.png
+      keys: [MV_STAMP_SWEEP_K1, MV_STAMP_SWEEP_K2, MV_STAMP_SWEEP_K3]
+      sha256: 3f8e94a062be844fbc5d4ecceb6291ae1d2e4e0e167a0352ce4ac94c5d80b970
+    copies: []
+    file: user_art/shaman/hw/hw-shaman-c.png
+    job: c
+    key_copies:
+      MV_STAMP_SWEEP_K1: []
+      MV_STAMP_SWEEP_K2: []
+      MV_STAMP_SWEEP_K3: []
+    layout:
+      boxes:
+        MV_STAMP_SWEEP_K1: [6, 134, 506, 634]
+        MV_STAMP_SWEEP_K2: [518, 134, 1018, 634]
+        MV_STAMP_SWEEP_K3: [1030, 134, 1530, 634]
+      canvas: [1536, 768]
+      grips: {MV_STAMP_SWEEP_K1: front, MV_STAMP_SWEEP_K2: front, MV_STAMP_SWEEP_K3: front}
+      keys: [MV_STAMP_SWEEP_K1, MV_STAMP_SWEEP_K2, MV_STAMP_SWEEP_K3]
+      model_heights: {MV_STAMP_SWEEP_K1: 71, MV_STAMP_SWEEP_K2: 66, MV_STAMP_SWEEP_K3: 61}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_STAMP_SWEEP_K1: 121.0, MV_STAMP_SWEEP_K2: 334.7, MV_STAMP_SWEEP_K3: 193.8}
+    sha256: 28a580a0d35b40881eddca76a3d7c54af6bc43d6d0d75302a7df82efebf4e6ce
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/shaman/hw/hw-shaman-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 07352c1c606e566dfaf14ce468f71fec409d1eca646abb457153584f52555411
+    copies: []
+    file: user_art/shaman/hw/hw-shaman-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 70, EVADE: 65, ITEM: 70, OFFHAND: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.0, EVADE: 67.8, ITEM: 90.0, OFFHAND: 104.4}
+    sha256: 3b3b3d402344e8df06e6823ae6d2483356fb8a276a2761513ffa1a05d76a18d1
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/shaman/hw/hw-shaman-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: a98b4ce591fc7a66c37a31d1a53f46874e617a87db5977196cac6ac2580c12a5
+    copies: []
+    file: user_art/shaman/hw/hw-shaman-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 70, WALK_B: 70, WALK_C: 70, WALK_D: 70}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 83.0, WALK_B: 82.7, WALK_C: 83.0, WALK_D: 82.7}
+    sha256: 1dcdfbdaa3dab88237b072121e28ae49ef6ad85d36d9c0a746b58d4cac5fd0e0
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
 shieldmaiden:
   base: pole
   fallback_group: sword
@@ -10763,6 +11251,170 @@ valkyrie:
     marker: rod
     rod_angles: {WALK_A: 332.2, WALK_B: 331.8, WALK_C: 332.1, WALK_D: 331.7}
     sha256: 1c51e38c0d8870181c550aa1dfa8991c2d5351bd2fd9e37560ff8e7425472838
+    sheet: W
+    tool: ChatGPT (user Drive pipeline)
+  scheme: rod
+  shared_rod: true
+  sheets: [A, C, D, W]
+virtuoso:
+  base: object
+  fallback_group: fencing
+  form: newclass
+  groups: [object, fencing, knife]
+  hand_colours:
+  - [231, 181, 140]
+  - [165, 115, 82]
+  - [198, 148, 99]
+  - [132, 90, 66]
+  moves: [windmill_strum, flourish_cut]
+  palette:
+  - [6, 4, 10]
+  - [66, 107, 107]
+  - [49, 24, 49]
+  - [189, 132, 123]
+  - [181, 41, 132]
+  - [198, 148, 99]
+  - [239, 123, 165]
+  - [41, 74, 82]
+  - [66, 57, 66]
+  - [82, 49, 41]
+  - [107, 66, 57]
+  - [156, 148, 132]
+  - [239, 231, 214]
+  - [132, 90, 66]
+  - [231, 181, 140]
+  - [165, 115, 82]
+  renders:
+  - bare:
+      file: user_art/virtuoso/hw/hw-virtuoso-a1-bare.png
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      sha256: e0b24f5652bbc2dbcd9e6271c46967e13072ecb4e00ee1b46acad4f591cabbd6
+    copies: []
+    file: user_art/virtuoso/hw/hw-virtuoso-a1.png
+    job: a1
+    recolour: [[222, 1246, 250, 1268, [255, 0, 255]]]   # hand-set: DOWN's dropped rod runs under the fallen figure's hand, so a short piece of it shows on the hand's far side (a `drop` rod with a gap is refused): that piece reads as background, the rod is the part beyond the hand
+    key_copies:
+      CAST: []
+      DEFEND: []
+      DOWN: []
+      HURT: []
+      KNEEL: []
+      READY: []
+      READY_GAUGE: []
+      VICTORY: []
+      VICTORY_B: []
+    layout:
+      boxes:
+        CAST: [518, 6, 1018, 506]
+        DEFEND: [1030, 1030, 1530, 1530]
+        DOWN: [6, 518, 506, 1018]
+        HURT: [1030, 6, 1530, 506]
+        KNEEL: [1030, 518, 1530, 1018]
+        READY: [6, 6, 506, 506]
+        READY_GAUGE: [6, 1030, 506, 1530]
+        VICTORY: [518, 518, 1018, 1018]
+        VICTORY_B: [518, 1030, 1018, 1530]
+      canvas: [1536, 1536]
+      grips: {CAST: front, DEFEND: front, DOWN: drop, HURT: none, KNEEL: front, READY: front, READY_GAUGE: front, VICTORY: front,
+        VICTORY_B: front}
+      key_scale: {CAST: 1.03}   # hand-set: the raised arm left the cell's top
+      keys: [READY, CAST, HURT, DOWN, VICTORY, KNEEL, READY_GAUGE, VICTORY_B, DEFEND]
+      model_heights: {CAST: 74, DEFEND: 64, DOWN: 35, HURT: 68, KNEEL: 59, READY: 72, READY_GAUGE: 69, VICTORY: 72, VICTORY_B: 74}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CAST: 315.3, DEFEND: 36.6, DOWN: 6.1, KNEEL: 190.0, READY: 45.5, READY_GAUGE: 135.6, VICTORY: 90.0, VICTORY_B: 165.5}
+    sha256: ea144c67bfda1277b451e899dc66333b3f9ccd3080343bf06214d1cc7b76d002
+    sheet: A
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/virtuoso/hw/hw-virtuoso-c-bare.png
+      keys: [MV_WINDMILL_STRUM_K1, MV_WINDMILL_STRUM_K2, MV_WINDMILL_STRUM_K3, MV_FLOURISH_CUT_K1, MV_FLOURISH_CUT_K2, MV_FLOURISH_CUT_K3]
+      sha256: 9434cca40071a4672696f0b861083e6c140984e5f30e8f057a99aa513a0ae14e
+    copies: []
+    file: user_art/virtuoso/hw/hw-virtuoso-c.png
+    job: c
+    key_copies:
+      MV_FLOURISH_CUT_K1: []
+      MV_FLOURISH_CUT_K2: []
+      MV_FLOURISH_CUT_K3: []
+      MV_WINDMILL_STRUM_K1: []
+      MV_WINDMILL_STRUM_K2: []
+      MV_WINDMILL_STRUM_K3: []
+    key_groups: {MV_FLOURISH_CUT_K1: fencing, MV_FLOURISH_CUT_K2: fencing, MV_FLOURISH_CUT_K3: fencing}
+    layout:
+      boxes:
+        MV_FLOURISH_CUT_K1: [6, 518, 506, 1018]
+        MV_FLOURISH_CUT_K2: [518, 518, 1018, 1018]
+        MV_FLOURISH_CUT_K3: [1030, 518, 1530, 1018]
+        MV_WINDMILL_STRUM_K1: [6, 6, 506, 506]
+        MV_WINDMILL_STRUM_K2: [518, 6, 1018, 506]
+        MV_WINDMILL_STRUM_K3: [1030, 6, 1530, 506]
+      canvas: [1536, 1024]
+      grips: {MV_FLOURISH_CUT_K1: front, MV_FLOURISH_CUT_K2: front, MV_FLOURISH_CUT_K3: front, MV_WINDMILL_STRUM_K1: front,
+        MV_WINDMILL_STRUM_K2: front, MV_WINDMILL_STRUM_K3: front}
+      key_scale: {MV_WINDMILL_STRUM_K1: 1.03, MV_WINDMILL_STRUM_K3: 1.03, MV_FLOURISH_CUT_K2: 1.03}   # hand-set: the hat's plume left the cell's top
+      keys: [MV_WINDMILL_STRUM_K1, MV_WINDMILL_STRUM_K2, MV_WINDMILL_STRUM_K3, MV_FLOURISH_CUT_K1, MV_FLOURISH_CUT_K2, MV_FLOURISH_CUT_K3]
+      model_heights: {MV_FLOURISH_CUT_K1: 75, MV_FLOURISH_CUT_K2: 75, MV_FLOURISH_CUT_K3: 73}
+      scale: 4.0
+    marker: rod
+    rod_angles: {MV_FLOURISH_CUT_K1: 138.5, MV_FLOURISH_CUT_K2: 333.0, MV_FLOURISH_CUT_K3: 336.8}
+    sha256: 8c00628f24eb4c7c1bcaf9a4f26f7ba0520fe8d44ca083f33d2c9d763b7245db
+    sheet: C
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/virtuoso/hw/hw-virtuoso-d-bare.png
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      sha256: 6958d539d655696201a55e1e3c9bc8b87ba3fcaf681bd4f0dc8efcd848548be4
+    copies: []
+    file: user_art/virtuoso/hw/hw-virtuoso-d.png
+    job: d
+    key_copies:
+      CHANT_B: []
+      EVADE: []
+      ITEM: []
+      OFFHAND: []
+    layout:
+      boxes:
+        CHANT_B: [518, 6, 1018, 506]
+        EVADE: [518, 518, 1018, 1018]
+        ITEM: [6, 518, 506, 1018]
+        OFFHAND: [6, 6, 506, 506]
+      canvas: [1024, 1024]
+      grips: {CHANT_B: front, EVADE: front, ITEM: front, OFFHAND: front}
+      keys: [OFFHAND, CHANT_B, ITEM, EVADE]
+      model_heights: {CHANT_B: 72, EVADE: 72, ITEM: 72, OFFHAND: 66}
+      scale: 4.0
+    marker: rod
+    rod_angles: {CHANT_B: 90.1, EVADE: 27.4, ITEM: 270.0, OFFHAND: 36.3}
+    sha256: d1121ad84d2a7180e945ce0d32bb8a359d424a83a3b0a00af5f5678ed6eae846
+    sheet: D
+    tool: ChatGPT (user Drive pipeline)
+  - bare:
+      file: user_art/virtuoso/hw/hw-virtuoso-w-bare.png
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      sha256: c3d8f5caae9cf86e761e215e0a7840338094d9e22e98c8f191fbd959cac91451
+    copies: []
+    file: user_art/virtuoso/hw/hw-virtuoso-w.png
+    job: w
+    key_copies:
+      WALK_A: []
+      WALK_B: []
+      WALK_C: []
+      WALK_D: []
+    layout:
+      boxes:
+        WALK_A: [6, 6, 506, 506]
+        WALK_B: [518, 6, 1018, 506]
+        WALK_C: [6, 518, 506, 1018]
+        WALK_D: [518, 518, 1018, 1018]
+      canvas: [1024, 1024]
+      grips: {WALK_A: front, WALK_B: front, WALK_C: front, WALK_D: front}
+      keys: [WALK_A, WALK_B, WALK_C, WALK_D]
+      model_heights: {WALK_A: 73, WALK_B: 73, WALK_C: 73, WALK_D: 73}
+      scale: 4.0
+    marker: rod
+    rod_angles: {WALK_A: 329.9, WALK_B: 329.9, WALK_C: 329.7, WALK_D: 329.8}
+    sha256: fd1098648fcc6844e3c885b04321a70d5f2fefcda5e07fad85553cc2268e6919
     sheet: W
     tool: ChatGPT (user Drive pipeline)
   scheme: rod

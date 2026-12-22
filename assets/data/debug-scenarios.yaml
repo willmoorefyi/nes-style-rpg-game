@@ -6730,6 +6730,94 @@
   items: { potion: 5 }
   gold: 100
   enemies: [goblin, goblin]
+# The shaman pair on the shared rod (one pole rod, no copies): SHMN and DRUD loop their moves (the preview mace, the
+# preview spear and whip, then their Classic weapons, then bare hands).
+- id: ra_shaman
+  name: "RA shared rod - shaman and druid, their attack moves looping (the stamp sweep, the thump, the hook pull, the vine lash)"
+  party:
+    - { class: shaman, name: SHMN, level: 20, equipment: [staff, cloth], spells: [] }
+    - { class: druid, name: DRUD, level: 30, equipment: [staff, cloth], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: SHMN stamps and sweeps with its staff, SHMN2 the preview mace (the sword group's place on the pole
+# rod), SHMN3 the preview spear, SHMN4 a small knife.
+- id: ra_shaman_fight
+  name: "RA shared rod - four shamans (a staff, the preview mace, the preview spear, a small knife) against two goblins"
+  party:
+    - { class: shaman, name: SHMN, level: 20, equipment: [staff, cloth], spells: [] }
+    - { class: shaman, name: SHMN2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+    - { class: shaman, name: SHMN3, level: 20, equipment: [staff, cloth], spells: [], showWeapon: preview_spear }
+    - { class: shaman, name: SHMN4, level: 20, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The druid alone, looping its moves.
+- id: ra_druid
+  name: "RA shared rod - druid, its attack moves looping (the thump, the hook pull, the vine lash)"
+  party:
+    - { class: druid, name: DRUD, level: 30, equipment: [staff, cloth], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: DRUD thumps with its staff, DRUD2 hooks and pulls with a small knife, DRUD3 lashes the preview
+# whip (the vine lash, the whip's wind and snap frames), DRUD4 thumps with the preview mace.
+- id: ra_druid_fight
+  name: "RA shared rod - four druids (a staff, a small knife, the preview whip, the preview mace) against two goblins"
+  party:
+    - { class: druid, name: DRUD, level: 30, equipment: [staff, cloth], spells: [] }
+    - { class: druid, name: DRUD2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
+    - { class: druid, name: DRUD3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_whip }
+    - { class: druid, name: DRUD4, level: 30, equipment: [staff, cloth], spells: [], showWeapon: preview_mace }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The bard pair on the shared rod (one object rod, the instrument held by its neck; no copies): BARD and VIRT loop
+# their moves (a rapier, then their Classic weapons, then bare hands). There is no instrument item yet: the strum
+# and the windmill strum are seen in the loops only when one exists.
+- id: ra_bard
+  name: "RA shared rod - bard and virtuoso, their attack moves looping (the flourish cut, the strum, the windmill strum)"
+  party:
+    - { class: bard, name: BARD, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: virtuoso, name: VIRT, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: BARD cuts with a rapier, BARD2 a small knife, BARD3 a long sword (no move lists it: the fallback
+# flourish cut on the fencing group's grips), BARD4 its staff (the rule's hold).
+- id: ra_bard_fight
+  name: "RA shared rod - four bards (a rapier, a small knife, a long sword, a staff) against two goblins"
+  party:
+    - { class: bard, name: BARD, level: 20, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: bard, name: BARD2, level: 20, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
+    - { class: bard, name: BARD3, level: 20, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+    - { class: bard, name: BARD4, level: 20, equipment: [staff, cloth], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
+# The virtuoso alone, looping its moves.
+- id: ra_virtuoso
+  name: "RA shared rod - virtuoso, its attack moves looping (the flourish cut, the windmill strum)"
+  party:
+    - { class: virtuoso, name: VIRT, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin]
+  heroAnim: moves
+# A normal battle: VIRT cuts with a rapier, VIRT2 a small knife, VIRT3 a long sword, VIRT4 its staff.
+- id: ra_virtuoso_fight
+  name: "RA shared rod - four virtuosos (a rapier, a small knife, a long sword, a staff) against two goblins"
+  party:
+    - { class: virtuoso, name: VIRT, level: 30, equipment: [staff, cloth], spells: [], showWeapon: rapier }
+    - { class: virtuoso, name: VIRT2, level: 30, equipment: [staff, cloth], spells: [], showWeapon: small_knife }
+    - { class: virtuoso, name: VIRT3, level: 30, equipment: [staff, cloth], spells: [], showWeapon: long_sword }
+    - { class: virtuoso, name: VIRT4, level: 30, equipment: [staff, cloth], spells: [] }
+  items: { potion: 5 }
+  gold: 100
+  enemies: [goblin, goblin]
 - id: hw_pilot_fight
   name: "HW P1 - a normal fight: warrior (long sword), knight (great sword), thief and white mage"
   party:
