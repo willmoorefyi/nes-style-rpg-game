@@ -147,11 +147,11 @@ describe('Spell Effects', () => {
   });
 
   describe('debuff_speed (SLOW)', () => {
-    it('decreases enemy agility by 10', () => {
+    it('takes the enemy\'s hit multiplier down (FF1: one hit)', () => {
       const mage = createMage('Mage', 2);
       const battle = castSpell([mage], [goblin], slowSpell, 'party_0', 'enemy_0', [slowSpell]);
       const enemy = battle.allEnemies[0];
-      expect(enemy.buffs.get('agility')).toBe(-10);
+      expect(enemy.buffs.get('hitMult')).toBe(-1);
       expect(battle.currentMessages.some(m => m.text.includes("Goblin's speed decreased!"))).toBe(true);
     });
   });

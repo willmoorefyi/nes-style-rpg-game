@@ -15,10 +15,10 @@ import { partyMagicDefense } from './CombatStats.js';
 type SpellTarget = Character | EnemyInstance;
 type Deps = Pick<SpellExecutorDeps, 'rng' | 'addMessage'>;
 
-// Fallback debuff amounts when a spell has no `power`: LOCK -20 evade, SLOW -10 agility
+// Fallback debuff amounts when a spell has no `power`: LOCK -20 evade, SLOW the hit multiplier (FF1: one hit)
 const DEBUFF_FALLBACK: Record<string, { stat: string; amount: number; label: string }> = {
   debuff_evade: { stat: 'evade', amount: -20, label: 'evasion' },
-  debuff_speed: { stat: 'agility', amount: -10, label: 'speed' },
+  debuff_speed: { stat: 'hitMult', amount: -1, label: 'speed' },
 };
 
 function nameOf(t: SpellTarget): string {

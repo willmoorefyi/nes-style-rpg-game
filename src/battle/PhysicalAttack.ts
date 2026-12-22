@@ -4,7 +4,7 @@ import type { EnemyInstance } from './BattleStateMachine.js';
 import { physicalAttack, type PhysicalResult } from './DamageFormula.js';
 import {
   enemyAbsorb, enemyAccuracy, enemyAttack, enemyCrit, enemyEvade, enemyHits,
-  partyAbsorb, partyAttack, partyCrit, partyEvade, partyHitPercent, partyHits, strikeTraits,
+  partyAbsorb, partyAttack, partyCrit, partyEvade, partyHitPercent, partyHits, strikeTraits, hitsUnder, HIT_MULT,
 } from './CombatStats.js';
 import { weaponPierce } from './weaponTraits.js';
 
@@ -33,7 +33,7 @@ export function resolvePartyAttack(actor: Character, target: EnemyInstance, rng:
   const hitPercent = partyHitPercent(actor) + (strong ? STRONG_HIT : 0);
   return physicalAttack(
     { attack: partyAttack(actor) + (strong ? STRONG_ATTACK : 0), hitPercent,
-      hits: strong ? 1 + Math.floor(Math.max(0, hitPercent) / 32) : partyHits(actor), crit: partyCrit(actor),
+      hits: strong ? hitsUnder(1 + Math.floor(Math.max(0, hitPercent) / 32), actor.getBuffAmount(HIT_MULT)) : partyHits(actor), crit: partyCrit(actor),
       blind: actor.statusTracker.has('blind') },
     { evade: enemyEvade(target), absorb: Math.max(0, enemyAbsorb(target) - weaponPierce(actor.getEquipped('weapon'))), helpless: target.status.isHelpless(),
       blind: target.status.has('blind') },

@@ -95,7 +95,15 @@ export function partyHitPercent(c: MemberView): number {
 /** 1 + ⌊hit% / 32⌋, doubled for an unarmed Monk/Master. */
 export function partyHits(c: MemberView): number {
   const hits = 1 + Math.floor(Math.max(0, partyHitPercent(c)) / 32);
-  return isUnarmedMartial(c) ? hits * 2 : hits;
+  return hitsUnder(isUnarmedMartial(c) ? hits * 2 : hits, c.getBuffAmount(HIT_MULT));
+}
+
+/** The battle buff FAST and SLOW write (FF1's hit multiplier, facts "Buffs/debuffs"): +1 per FAST, -1 per SLOW. */
+export const HIT_MULT = 'hitMult';
+
+/** FF1's hit multiplier on a hit count: 1 by default, 2 under FAST (never more), 0 under SLOW; always at least one hit. */
+export function hitsUnder(hits: number, buff: number): number {
+  return Math.max(1, hits * Math.min(2, Math.max(0, 1 + buff)));
 }
 
 function armourSum(c: MemberView, field: 'weight' | 'defense'): number {
@@ -150,7 +158,7 @@ export function enemyAbsorb(e: EnemyInstance): number {
 
 /** The data's hits plus the battle-only `hits` buff (a boss phase, B1). */
 export function enemyHits(e: EnemyInstance): number {
-  return (e.data.stats.hits ?? 1) + (e.buffs.get('hits') ?? 0);
+  return hitsUnder((e.data.stats.hits ?? 1) + (e.buffs.get('hits') ?? 0), e.buffs.get(HIT_MULT) ?? 0);
 }
 
 export function enemyCrit(data: EnemyData): number {

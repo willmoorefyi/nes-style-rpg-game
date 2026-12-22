@@ -25,13 +25,13 @@ export interface SpellExecutorDeps {
 }
 
 // Fallback buff amounts when a spell has no `power`: FOG +8 absorb, INVS +40 evade, TMPR +14 attack,
-// FAST +10 agility. A spell's `power` above 0 is the amount (RUSE is +80 evade, self).
+// FAST the hit multiplier (FF1: twice the hits). A spell's `power` above 0 is the amount (RUSE is +80 evade, self).
 // All buffs last the entire battle (no turn countdown), matching FF1 behavior
 export const BUFF_VALUES: Record<string, { stat: string; amount: number; label: string }> = {
   buff_defense: { stat: 'defense', amount: 8, label: 'defense' },
   buff_evade:   { stat: 'evade', amount: 40, label: 'evasion' },
   buff_attack:  { stat: 'attack', amount: 14, label: 'attack' },
-  buff_speed:   { stat: 'agility', amount: 10, label: 'speed' },
+  buff_speed:   { stat: 'hitMult', amount: 1, label: 'speed' },
 };
 
 export class SpellExecutor {

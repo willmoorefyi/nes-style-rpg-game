@@ -40,6 +40,8 @@ The NES FF1 facts behind them are cited in the plan (DIS: Disch's disassembly; M
   red piranha is shown at 2.5 (Scale2x, its sheet untouched; open for the user's veto). Its pack is the tools repo's
   `specs/piranha_pack/`.
 
+- **FAST and SLOW (fixed 2026-12-21, found by pass TD).** They wrote an `agility` buff that nothing read, so they did nothing. They now drive FF1's hit multiplier (`HIT_MULT`, `hitsUnder` in `CombatStats.ts`; facts "Buffs/debuffs"): FAST doubles the target's hits (two casts are still x2), SLOW and SLO2 take an attack down to one hit; both end with the battle and work for either side. Lich, Astos, the Clay Golem and Chaos cast FAST on themselves, so those fights are harder: the Chaos win bands were re-baselined (typical 94.8 -> 61.5 %, aggressive 91.8 -> 56.8 %; the test's policies never cast FAST for the party); the other balance bounds held. `tests/battle/hitMultiplier.test.ts`.
+
 ### Boosts (pass CHT)
 
 Player-side "cheats" in the Pixel Remaster style: field menu > **Cheats** (QF, playtest 2026-11-22: the user looked
